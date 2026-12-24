@@ -6,8 +6,8 @@
 static u32 lsc_init_cnt;
 LSCObject lsc_obj[16];
 /* read through a volatile lvalue so the access is not optimised away */
-const char *const volatile lbl_800922C0 = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
-extern s32 lbl_8018AE14[];
+const char *const volatile lsc_build = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
+extern s32 sjcrs_saved_interrupts[];
 
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
@@ -45,16 +45,16 @@ void LSC_Finish(void) {
 }
 
 void LSC_Init(void) {
-    f64 loc_8[1];
+    f64 critical_state[1];
     u32 value;
 
-    (void)lbl_800922C0;
-    LSC_LockCrs(&loc_8);
+    (void)lsc_build;
+    LSC_LockCrs(&critical_state);
     if ((s32)lsc_init_cnt == 0) {
         memset(lsc_obj, 0, sizeof(lsc_obj));
         LSC_EntryErrFunc(0, 0);
     }
     value = lsc_init_cnt;
     lsc_init_cnt = value + 1;
-    LSC_UnlockCrs(&loc_8);
+    LSC_UnlockCrs(&critical_state);
 }

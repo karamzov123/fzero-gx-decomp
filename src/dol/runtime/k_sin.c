@@ -6,9 +6,9 @@ extern double ldexp(double, int);
 
 extern double floor(double);
 
-extern const int lbl_80095590[];
+extern const int init_jk[];
 
-extern const double lbl_800955A0[];
+extern const double PIo2[];
 
 static const double zero = 0.0;
 
@@ -31,8 +31,8 @@ f64 __kernel_sin(f64 x, f64 y, u32 mode) {
         } words;
     } value;
     f64 z;
-    f64 x2;
-    f64 x3;
+    f64 x_squared;
+    f64 x_cubed;
     f64 t;
     f64 p;
 
@@ -44,17 +44,17 @@ f64 __kernel_sin(f64 x, f64 y, u32 mode) {
     }
 
     z = value.d;
-    x2 = z * z;
-    x3 = x2 * z;
-    p = x2 * ((x2 * ((1.58969099521155e-10 * x2) + (-2.5050760253406863e-08))) + 2.7557313707070068e-06) + (-0.0001984126982985795);
-    p = x2 * p + 0.00833333333332249;
+    x_squared = z * z;
+    x_cubed = x_squared * z;
+    p = x_squared * ((x_squared * ((1.58969099521155e-10 * x_squared) + (-2.5050760253406863e-08))) + 2.7557313707070068e-06) + (-0.0001984126982985795);
+    p = x_squared * p + 0.00833333333332249;
 
     if ((s32)mode == 0) {
-        p = x3 * (x2 * p + (-0.16666666666666632)) + z;
+        p = x_cubed * (x_squared * p + (-0.16666666666666632)) + z;
         return p;
     } else {
         f64 t;
-        t = x3 * p;
-        return z - ((x2 * (0.5 * y - t) - y) - (-0.16666666666666632) * x3);
+        t = x_cubed * p;
+        return z - ((x_squared * (0.5 * y - t) - y) - (-0.16666666666666632) * x_cubed);
     }
 }

@@ -13,13 +13,13 @@ typedef struct SFXZWork {
 s32 sscanf(const char *text, const char *format, ...);
 unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
-SFXZWork lbl_12_bss_568;
+SFXZWork sfxz_work;
 
 void SFXZ_MakeOrgZ32Table(SFXZObject *object, u32 near_z, u32 far_z, u32 *table);
 void sfxzmv_MakeOrgZ32TblByDirect(SFXZObject *object, u32 near_z, u32 far_z, u32 *table);
 
-/* fzgx:begin SFXZ_IsClipRangeValid */
-s32 SFXZ_IsClipRangeValid(const SFXZObject *object) {
+/* fzgx:begin SFXZ_IsZclipSet */
+s32 SFXZ_IsZclipSet(const SFXZObject *object) {
     f32 near_clip = object->near_clip;
     f32 far_clip = object->far_clip;
     s32 result = 1;
@@ -29,17 +29,17 @@ s32 SFXZ_IsClipRangeValid(const SFXZObject *object) {
     }
     return result;
 }
-/* fzgx:end SFXZ_IsClipRangeValid */
+/* fzgx:end SFXZ_IsZclipSet */
 
-/* fzgx:begin SFXZ_GetClipRange */
-void SFXZ_GetClipRange(SFXZObject *object, f32 *near_clip, f32 *far_clip) {
+/* fzgx:begin SFXZ_GetZclip */
+void SFXZ_GetZclip(SFXZObject *object, f32 *near_clip, f32 *far_clip) {
     *near_clip = object->near_clip;
     *far_clip = object->far_clip;
 }
-/* fzgx:end SFXZ_GetClipRange */
+/* fzgx:end SFXZ_GetZclip */
 
-/* fzgx:begin SFXZ_SetClipRange */
-void SFXZ_SetClipRange(SFXZObject *object, f32 near_clip, f32 far_clip) {
+/* fzgx:begin SFXZ_SetZclip */
+void SFXZ_SetZclip(SFXZObject *object, f32 near_clip, f32 far_clip) {
     s32 valid = 1;
 
     if (far_clip <= near_clip) {
@@ -54,7 +54,7 @@ void SFXZ_SetClipRange(SFXZObject *object, f32 near_clip, f32 far_clip) {
     object->near_clip = near_clip;
     object->far_clip = far_clip;
 }
-/* fzgx:end SFXZ_SetClipRange */
+/* fzgx:end SFXZ_SetZclip */
 
 /* fzgx:begin SFXZ_MakeZ32Table */
 static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *table) {
@@ -74,7 +74,7 @@ static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *tabl
     }
     near_clip = object->near_clip;
     far_clip = object->far_clip;
-    if (lbl_12_bss_568.use_direct_conversion == 1) {
+    if (sfxz_work.use_direct_conversion == 1) {
         for (i = 0; i < 0x100; i++) {
             table[i] = z_table[i] & 0x7FFFFF80;
             table[i] <<= 1;
@@ -153,7 +153,7 @@ static void sfxz_MakeZ16Tbl(SFXZObject *object, u32 near_z, u32 far_z, u16 *tabl
     }
     near_clip = object->near_clip;
     far_clip = object->far_clip;
-    if (lbl_12_bss_568.use_direct_conversion == 1) {
+    if (sfxz_work.use_direct_conversion == 1) {
         for (i = 0; i < 0x100; i++) {
             table[i] = z_table[i] >> 15;
         }
@@ -317,15 +317,15 @@ void SFXZ_ParseTagInfo(SFXZObject *object, u8 *data, s32 size) {
 void SFXZ_Destroy(SFXZObject *object) {
     if (object != 0) {
         object->active = 0;
-        lbl_12_bss_568.active_count--;
+        sfxz_work.active_count--;
     }
 }
 /* fzgx:end SFXZ_Destroy */
 
 /* fzgx:begin SFXZ_Create */
 static inline SFXZObject *sfxz_FindFreeObject(void) {
-    SFXZObject *object = lbl_12_bss_568.objects;
-    s32 remaining = lbl_12_bss_568.capacity;
+    SFXZObject *object = sfxz_work.objects;
+    s32 remaining = sfxz_work.capacity;
 
     while (remaining > 0) {
         if (object->active == 0) {
@@ -343,22 +343,22 @@ SFXZObject *SFXZ_Create(void) {
     if (object != 0) {
         object->near_clip = 0.0f;
         object->far_clip = 0.0f;
-        lbl_12_bss_568.active_count++;
+        sfxz_work.active_count++;
         object->active = 1;
     }
     return object;
 }
 /* fzgx:end SFXZ_Create */
 
-/* fzgx:begin SFXZ_StubA */
-void SFXZ_StubA(void) {
+/* fzgx:begin SFXZ_Finish */
+void SFXZ_Finish(void) {
 }
-/* fzgx:end SFXZ_StubA */
+/* fzgx:end SFXZ_Finish */
 
-/* fzgx:begin SFXZ_StubB */
-void SFXZ_StubB(void) {
-    memset(&lbl_12_bss_568, 0, sizeof(lbl_12_bss_568));
-    lbl_12_bss_568.capacity = 8;
-    lbl_12_bss_568.use_direct_conversion = 0;
+/* fzgx:begin SFXZ_Init */
+void SFXZ_Init(void) {
+    memset(&sfxz_work, 0, sizeof(sfxz_work));
+    sfxz_work.capacity = 8;
+    sfxz_work.use_direct_conversion = 0;
 }
-/* fzgx:end SFXZ_StubB */
+/* fzgx:end SFXZ_Init */

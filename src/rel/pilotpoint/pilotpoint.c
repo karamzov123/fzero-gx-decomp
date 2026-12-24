@@ -47,11 +47,11 @@ typedef struct PPScene {
 
 #include "game/pad.h"
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
-extern s16 fn_1_12C710(u32);
+extern s16 sels_get_chara_car(u32);
 
 /* sprite tint, copied as one word into a packet's color */
 
@@ -63,18 +63,18 @@ typedef struct PPVec {
 
 /* camera eye and target */
 typedef struct PPCamera {
-    u32 unk_0;
-    PPVec unk_4;
-    PPVec unk_10;
+    u32 flags;
+    PPVec eye;
+    PPVec target;
     u8 pad_1C[8];
 } PPCamera;
 
-extern void fn_8006F038(PPVec *, PPVec *, s16);
+extern void mathutil_mtxA_from_view_look_at_roll(PPVec *, PPVec *, s16);
 extern void CalcSingleLight(LightDef *);
-extern void fn_1_151BDC(void *);
+extern void parts_set_color_record(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void fn_1_A514C(s32);
+extern void sound_play_pilot_exchange_se(s32);
 #include "game/mode.h"
 
 #include "game/sound_streams.h"
@@ -82,147 +82,146 @@ extern void fn_1_A514C(s32);
 
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void fn_1_407C(void);
-extern void timer_set_flag_da6(void);
-extern void fn_1_41A8(void);
+extern void event_exec(void);
+extern void timer_set_main_events_done(void);
+extern void event_exit(void);
 extern void LightMain(void *);
-extern void game_b_load_extra_by_index(u32);
-extern void game_b_free_extra(u32);
-extern void fn_1_48418(int);
-extern void fn_1_484CC(int);
-extern void fn_1_479F0(s16);
-extern void fn_1_47A60(s16);
-extern void fn_1_159440(int, int);
-extern void fn_1_1596DC(int);
-extern void fn_8006CE1C(f32);
-extern void fn_1_A8F78(void);
+extern void scene_models_load(u32);
+extern void scene_models_free(u32);
+extern void bitmap_create_heap(int);
+extern void bitmap_destroy_heap(int);
+extern void load_mode_bitmaps(s16);
+extern void load_free_mode_bitmaps(s16);
+extern void bitmap_cache_open(int, int);
+extern void bitmap_cache_close(int);
+extern void screen_fade_set_alpha(f32);
+extern void debug_text_clear(void);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *h, u8 track);
-extern void fn_1_3EF14(RaceState *);
-extern void fn_1_12F1E8(s32 value);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
-extern void fn_1_13DC54(void);
-extern void fn_1_13B328(u32 buttons, s32 alternate);
-extern void fn_1_138120(void *);
-extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
-typedef struct fn_14_1090_Result {
-    u32 unk_0;
-    u32 unk_4;
-} fn_14_1090_Result;
+extern void game_get_race_state(RaceState *);
+extern void sels_set_time_limit(s32 value);
+extern void SelS_DispPolygonBG(void *);
+extern void SelS_DispSpriteBG(void);
+extern void sels_disp_ac_card_icons(void);
+extern void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
+extern void sels_disp_message_bar_full(void *);
+extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
+typedef struct PPCardSerial {
+    u32 serial_high;
+    u32 serial_low;
+} PPCardSerial;
 #include "game/pad_state.h"
-extern s32 lbl_1_bss_7180C;
-extern void fn_1_49514(GXColor color);
-extern void fn_1_4CF3C(f32, const char *, ...);
-extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_4FD64(void);
-extern s32 fn_1_B7F58(fn_14_1090_Result *);
+extern s32 memcard_enabled;
+extern void font_set_color(GXColor color);
+extern void font_printf_fit_width(f32, const char *, ...);
+extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
+extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
+extern void sprite_draw_buffer(void);
+extern s32 memcard_get_game_card_serial(PPCardSerial *);
 
-extern s32 fn_1_155F8C(void);
-extern s32 fn_1_F1B94(void);
-extern s32 fn_1_F1B84(void);
-extern u8 fn_14_DC2C(void);
-extern void fn_14_DC28(void);
+extern s32 ranking_get_new_record_index(void);
+extern s32 ghost_get_result(void);
+extern s32 ghost_get_staff_result(void);
+extern u8 pilotpoint_get_player_index(void);
+extern void pilotpoint_result_noop(void);
 
 /* one reward entry of .data 0x2AB4: a part id and its flags */
-typedef struct fn_14_2590_Entry {
-    s16 unk_0;
-    u32 unk_4;
-} fn_14_2590_Entry;
+typedef struct PPOffer {
+    s16 id;
+    u32 flags;
+} PPOffer;
 
 /* the rewards of this visit (.bss 0x110) */
-typedef struct fn_14_2590_Obj110 {
-    u32 unk_0;
-    s16 unk_4;
-    s16 unk_6;
-    fn_14_2590_Entry unk_8[8];
-    u32 unk_48;
-    u32 unk_4C;
-} fn_14_2590_Obj110;
+typedef struct PPExchange {
+    u32 flags;
+    s16 cursor;
+    s16 return_cursor;
+    PPOffer offers[8];
+    u32 flash_start_frame;
+    u32 flash_time;
+} PPExchange;
 
-typedef struct fn_14_2C80_Rec {
-    Rob unk_0[3];
-} fn_14_2C80_Rec;
+typedef struct PPPilotModels {
+    Rob robs[3];
+} PPPilotModels;
 
 /* Lap-rank sprite of one score category: name table, position and scale. */
-typedef struct fn_14_1090_Sprite {
+typedef struct PPScoreSprite {
     char **names;
     s32 x;
     s32 y;
     f32 scale_x;
     f32 scale_y;
-} fn_14_1090_Sprite;
+} PPScoreSprite;
 
-/* One score category: current points, previous points and per-step increment. */
 /* One score category: points counted so far, points still to count and the per-frame step,
  * plus where its number is printed. */
-typedef struct fn_14_1090_Score {
+typedef struct PPScore {
     s32 cur;
-    s32 prev;
+    s32 remaining;
     s32 step;
     s32 x;
     s32 y;
     f32 scale_x;
     f32 scale_y;
-} fn_14_1090_Score;
+} PPScore;
 
 /* Display order of the score categories and how many frames each phase of a row takes. */
-typedef struct fn_14_1090_Row {
+typedef struct PPScoreRow {
     s32 index;
-    s32 always;
+    s32 hide_if_zero;
     u8 mask;
     u8 pad_9[3];
-    s32 unk_C;
+    s32 unread_word;
     s32 sprite_frames;
     s32 count_frames;
     s32 wait_frames;
-} fn_14_1090_Row;
-extern u8 fn_14_DF70(void);
-extern u32 lbl_801A63C0;
-extern s16 fn_1_12C930(s16);
-extern s16 fn_1_12CB04(s16);
-extern s16 fn_1_12CCB0(s16, s16);
-extern u16 fn_1_A5D88(void);
-extern u32 game_b_strtable_find(StringTable *, const char *);
-extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
-extern s16 fn_1_14F19C(s16, s16, u32);
-extern s16 fn_1_14D5CC(s16, u32, u32);
-extern u32 fn_1_14D6D8(s16);
-extern void fn_1_12B4EC(s16, s16);
+} PPScoreRow;
+extern u8 pilotpoint_has_password(void);
+extern u32 game_rand_seed;
+extern s16 sels_get_car_chara_id(s16);
+extern s16 sels_get_partner_num(s16);
+extern s16 sels_get_partner_chara_id(s16, s16);
+extern u16 screen_get_fb_width(void);
+extern u32 strtable_find(StringTable *, const char *);
+extern MachineRecord *game_get_machine_records_ptr(void);
+extern void ax_get_random_parts_and_car(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
+extern s16 parts_get_flagged_index_in_kind(s16, s16, u32);
+extern s16 parts_get_random_flagged(s16, u32, u32);
+extern u32 parts_get_flags(s16);
+extern void sels_set_default_part_colors(s16, s16);
 
-/* a machine's catalogue entry, filled by fn_1_14E9E4 */
-typedef struct PPMachineInfo {
-    s16 unk_0;
+/* a machine's catalogue entry, filled by parts_get_info */
+typedef struct PPPartInfo {
+    s16 id;
     s16 kind;
     f32 weight;
-    s16 unk_8;
+    s16 grade;
     u8 pad_A[0x6];
-} PPMachineInfo;
+} PPPartInfo;
 
 /* a scissor rectangle for a sprite's vertex callback */
 typedef struct PPRect {
     s16 x, y, w, h;
 } PPRect;
 
-extern void fn_1_14E9E4(s16, PPMachineInfo *);
-extern char *fn_1_14EA74(s16, char *, s16);
-extern s16 fn_1_14F344(s16);
-extern u16 fn_1_A5DB0(void);
+extern void parts_get_info(s16, PPPartInfo *);
+extern char *parts_get_name(s16, char *, s16);
+extern s16 parts_get_kind(s16);
+extern u16 screen_get_xfb_height(void);
 
 
-extern void fn_1_13EF64(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-extern char *fn_1_13F72C(f32, s16, char *);
-extern void *fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
-extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
-extern void fn_1_1380F0(void *);
-extern void fn_1_13D02C(void);
+extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
+extern char *sels_get_weight_class_text(f32, s16, char *);
+extern void *parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
+extern char *parts_get_car_name(s16, s16, s16, char *, s16);
+extern void sels_disp_message_bar(void *);
+extern void sels_disp_time_left(void);
 
-extern s32 fn_1_12F228(void);
-extern s32 lbl_1_bss_7180C;
-extern s16 fn_1_12CB04(s16);
+extern s32 sels_is_time_over(void);
+extern s32 memcard_enabled;
+extern s16 sels_get_partner_num(s16);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {
@@ -232,55 +231,55 @@ typedef struct PPReward {
     u16 image;
 } PPReward;
 
-extern s32 fn_1_F8334(s16);
-extern void fn_1_F83F0(s16);
-extern void fn_1_F8B50(void);
-void fn_14_220(void);
-void fn_14_268(void);
-void fn_14_2A0(void);
-void fn_14_2FC(void);
-void fn_14_380(void);
-void fn_14_900(void);
-void fn_14_904(void);
-void fn_14_1090(void);
-void fn_14_258C(void);
-void fn_14_7E04(void);
-void fn_14_7EAC(void);
-void fn_14_80B4(void);
-void fn_14_B398(void);
-void fn_14_B400(void);
-void fn_14_B480(void);
-void fn_14_8600(void);
-void fn_14_8A54(void);
-void fn_14_A1F4(void);
-void fn_14_A244(void);
-void fn_14_A2A4(void);
-void fn_14_A398(void);
-void fn_14_BCDC(void);
-void fn_14_BCF8(void);
-void fn_14_C4F4(void);
-void fn_14_C4F8(void);
-void fn_14_C518(void);
-void fn_14_C698(void);
-void fn_14_C69C(fn_14_1090_Sprite *, f32);
-void fn_14_C850(fn_14_1090_Score *, f32);
-void fn_14_CC70(s32);
-void fn_14_D2EC(s32);
-void fn_14_D600(s32);
-void fn_14_D914(s32);
-void fn_14_315C(u32);
-void fn_14_316C(s16 *, s16 *, s16 *);
-void fn_14_3230(s16 *arg0, s16 *arg1, s16 *arg2);
-s16 fn_14_32DC(s16 *out);
-s16 fn_14_3334(s16 *out);
-s16 fn_14_3384(s16 *out);
-s16 fn_14_33DC(s16 *out);
+extern s32 game_progress_is_part_in_shop(s16);
+extern void game_progress_add_part_to_shop(s16);
+extern void game_progress_reset_shop_music_to_mute_city(void);
+void pilotpoint_mode_main(void);
+void pilotpoint_update_timers(void);
+void pilotpoint_submode_init(void);
+void pilotpoint_prepare_init(void);
+void pilotpoint_prepare_main(void);
+void pilotpoint_prepare_exit(void);
+void pilotpoint_result_point_init(void);
+void pilotpoint_result_point_main(void);
+void pilotpoint_result_point_exit(void);
+void pilotpoint_garage_init(void);
+void pilotpoint_garage_main(void);
+void pilotpoint_garage_exit(void);
+void pilotpoint_password_init(void);
+void pilotpoint_password_main(void);
+void pilotpoint_password_exit(void);
+void pilotpoint_machine_get_init(void);
+void pilotpoint_machine_get_main(void);
+void pilotpoint_machine_get_exit(void);
+void pilotpoint_memcard_init(void);
+void pilotpoint_memcard_main(void);
+void pilotpoint_memcard_exit(void);
+void pilotpoint_gameover_init(void);
+void pilotpoint_gameover_main(void);
+void pilotpoint_gameover_exit(void);
+void pilotpoint_dest_init(void);
+void pilotpoint_dest_main(void);
+void pilotpoint_dest_exit(void);
+void pilotpoint_draw_points_label(PPScoreSprite *, f32);
+void pilotpoint_draw_points_number(PPScore *, f32);
+void pilotpoint_draw_pilot_rank_up(s32);
+void pilotpoint_draw_points_reached(s32);
+void pilotpoint_draw_pilot_title_promoted(s32);
+void pilotpoint_draw_pilot_title_up(s32);
+void pilotpoint_set_flash_time(u32);
+void pilotpoint_get_preview_part_slots(s16 *, s16 *, s16 *);
+void pilotpoint_get_replaced_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *booster_slot);
+s16 pilotpoint_get_bought_parts(s16 *out);
+s16 pilotpoint_get_offer_parts(s16 *out);
+s16 pilotpoint_get_bought_pilots(s16 *out);
+s16 pilotpoint_get_offer_pilots(s16 *out);
 
-Rob *fn_14_342C(void);
-Rob *fn_14_34A8(void);
-char *fn_14_DC6C(s16, s16);
+Rob *pilotpoint_get_preview_pilot(void);
+Rob *pilotpoint_get_pilot_not_kept(void);
+char *pilotpoint_get_text(s16, s16);
 /* names of the link states, for the debug display */
-char *lbl_14_data_200[45] = {
+char *pilotpoint_link_state_names[45] = {
     "NON",
     "MASTER RECV",
     "MASTER SEND",
@@ -328,17 +327,17 @@ char *lbl_14_data_200[45] = {
     "ERROR",
 };
 /* the scenes of the pilot point screen: name, init, main, exit */
-PPScene lbl_14_data_308[8] = {
-    {"prepare", fn_14_2FC, fn_14_380, fn_14_900},
-    {"result_point", fn_14_904, fn_14_1090, fn_14_258C},
-    {"garage", fn_14_7E04, fn_14_7EAC, fn_14_80B4},
-    {"password", fn_14_B398, fn_14_B400, fn_14_B480},
-    {"machine_get", fn_14_8600, fn_14_8A54, fn_14_A1F4},
-    {"memcard", fn_14_A244, fn_14_A2A4, fn_14_A398},
-    {"gameover", fn_14_BCDC, fn_14_BCF8, fn_14_C4F4},
-    {"dest", fn_14_C4F8, fn_14_C518, fn_14_C698},
+PPScene pilotpoint_submodes[8] = {
+    {"prepare", pilotpoint_prepare_init, pilotpoint_prepare_main, pilotpoint_prepare_exit},
+    {"result_point", pilotpoint_result_point_init, pilotpoint_result_point_main, pilotpoint_result_point_exit},
+    {"garage", pilotpoint_garage_init, pilotpoint_garage_main, pilotpoint_garage_exit},
+    {"password", pilotpoint_password_init, pilotpoint_password_main, pilotpoint_password_exit},
+    {"machine_get", pilotpoint_machine_get_init, pilotpoint_machine_get_main, pilotpoint_machine_get_exit},
+    {"memcard", pilotpoint_memcard_init, pilotpoint_memcard_main, pilotpoint_memcard_exit},
+    {"gameover", pilotpoint_gameover_init, pilotpoint_gameover_main, pilotpoint_gameover_exit},
+    {"dest", pilotpoint_dest_init, pilotpoint_dest_main, pilotpoint_dest_exit},
 };
-char *lbl_14_data_6C8[13][6] = {
+char *pilotpoint_garage_texts[13][6] = {
     {"You have the required Pilot Points. Please select the parts or the pilot. ", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD\x81" "B\x8C\xF0\x8A\xB7\x82\xB5\x82\xBD\x82\xA2\x83p\x81[\x83" "c\x82\xE2\x83p\x83" "C\x83\x8D\x83" "b\x83g\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x89\xBA\x82\xB3\x82\xA2\x81" "B"},
     {"You can exchange your Pilot Points for parts items. \nYou will spend your Pilot Points as you get the new parts. \nThe original parts \x81iformer pilot\x81j will be scrapped \x81ifired\x81j. \nPlease think carefully before making any decisions. ", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x83p\x81[\x83" "c\x93\x99\x82\xC9\x8C\xF0\x8A\xB7\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B\n\x8C\xF0\x8A\xB7\x82\xB7\x82\xE9\x82\xC6\x83|\x83" "C\x83\x93\x83g\x82\xCD\x8F\xC1\x94\xEF\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81" "B\n\x95\xCF\x8DX\x91O\x82\xCC\x83p\x81[\x83" "c\x81i\x83p\x83" "C\x83\x8D\x83" "b\x83g\x81j\x82\xCD\x94p\x8A\xFC\x8F\x88\x95\xAA\x81i\x89\xF0\x8C\xD9\x81j\x82\xB3\x82\xEA\x82\xDC\x82\xB7\x81" "B\n\x82\xE6\x82\xAD\x8Dl\x82\xA6\x82\xC4\x8C\x88\x92\xE8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
     {"PILOT POINTS", "", "", "", "", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g"},
@@ -353,33 +352,33 @@ char *lbl_14_data_6C8[13][6] = {
     {"Weight", "", "", "", "", "\x83" "E\x83G\x83" "C\x83g"},
     {"EXIT", "", "", "", "", "\x83" "C\x83O\x83W\x83" "b\x83g"},
 };
-char *lbl_14_data_808[6] = {"PLACE", "PLACE", "PLACE", "PLACE", "PLACE", "PLACE"};
-char *lbl_14_data_828[6] = {"DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY"};
-char *lbl_14_data_84C[6] = {"TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME"};
-char *lbl_14_data_86C[6] = {"RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN"};
-char *lbl_14_data_894[6] = {"SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING"};
-char *lbl_14_data_8B4[6] = {"BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER"};
-char *lbl_14_data_8D8[6] = {"MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED"};
-char *lbl_14_data_8FC[6] = {"CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION"};
-char *lbl_14_data_920[6] = {"TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME"};
-char *lbl_14_data_944[6] = {"STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST"};
-char *lbl_14_data_964[6] = {"SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL"};
-char *lbl_14_data_984[6] = {"TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL"};
-char *lbl_14_data_9B4[6] = {"CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS"};
-char *lbl_14_data_A28[6] = {"          more\npoints to get\nthe parts.", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x83Q\x83" "b\x83g\x82\xDC\x82\xC5\n            pts"};
-char *lbl_14_data_A7C[6] = {"Parts can be\n       gained", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x82\xF0\x83Q\x83" "b\x83g\n        \x82\xC5\x82\xAB\x82\xDC\x82\xB7"};
-char *lbl_14_data_A9C[6] = {"NAME", "NAME", "NAME", "NAME", "NAME", "NAME"};
-char *lbl_14_data_AC0[6] = {"PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK"};
-char *lbl_14_data_AE0[6] = {"Great!", "Great!", "Great!", "Great!", "Great!", "Great!"};
-char *lbl_14_data_B4C[6] = {"Pilot Rank upgraded!", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
-char *lbl_14_data_B74[6] = {"Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!"};
-char *lbl_14_data_BD4[6] = {"You have the required\nPilot Points!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
-char *lbl_14_data_BF8[6] = {"Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!"};
-char *lbl_14_data_C54[6] = {"Promoted to Pilot Title!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
-char *lbl_14_data_C9C[6] = {"Pilot Title upgraded!", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD"};
-char *lbl_14_data_D50[6] = {"You can customize your original machine as you earn the required Pilot Points. ", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"};
+char *pilotpoint_label_place_texts[6] = {"PLACE", "PLACE", "PLACE", "PLACE", "PLACE", "PLACE"};
+char *pilotpoint_label_destroy_texts[6] = {"DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY", "DESTROY"};
+char *pilotpoint_label_total_time_texts[6] = {"TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME", "TOTAL TIME"};
+char *pilotpoint_label_rank_in_texts[6] = {"RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN", "RANK IN"};
+char *pilotpoint_label_safe_driving_texts[6] = {"SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING", "SAFE DRIVING"};
+char *pilotpoint_label_booster_texts[6] = {"BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER", "BOOSTER"};
+char *pilotpoint_label_max_speed_texts[6] = {"MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED", "MAX SPEED"};
+char *pilotpoint_label_champion_texts[6] = {"CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION", "CHAMPION"};
+char *pilotpoint_label_target_time_texts[6] = {"TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME", "TARGET TIME"};
+char *pilotpoint_label_staff_ghost_texts[6] = {"STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST", "STAFF GHOST"};
+char *pilotpoint_label_special_texts[6] = {"SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL", "SPECIAL"};
+char *pilotpoint_label_total_texts[6] = {"TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL", "TOTAL"};
+char *pilotpoint_label_current_points_texts[6] = {"CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS", "CURRENT PILOT POINTS"};
+char *pilotpoint_label_points_to_parts_texts[6] = {"          more\npoints to get\nthe parts.", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x83Q\x83" "b\x83g\x82\xDC\x82\xC5\n            pts"};
+char *pilotpoint_label_parts_gained_texts[6] = {"Parts can be\n       gained", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "UNTIL GET PARTS", "\x83p\x81[\x83" "c\x82\xF0\x83Q\x83" "b\x83g\n        \x82\xC5\x82\xAB\x82\xDC\x82\xB7"};
+char *pilotpoint_name_texts[6] = {"NAME", "NAME", "NAME", "NAME", "NAME", "NAME"};
+char *pilotpoint_pilot_rank_texts[6] = {"PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK", "PILOT RANK"};
+char *pilotpoint_great_texts[6] = {"Great!", "Great!", "Great!", "Great!", "Great!", "Great!"};
+char *pilotpoint_rank_upgraded_texts[6] = {"Pilot Rank upgraded!", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "PILOT RANK\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xE3\x82\xAA\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
+char *pilotpoint_congratulation_texts[6] = {"Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!", "Congratulation!"};
+char *pilotpoint_points_reached_texts[6] = {"You have the required\nPilot Points!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xAA\n\x92\x99\x82\xDC\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
+char *pilotpoint_wonderful_texts[6] = {"Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!", "Wonderful!"};
+char *pilotpoint_title_promoted_texts[6] = {"Promoted to Pilot Title!", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83\x89\x83\x93\x83N\x82\xAA\x8F\xCC\x8D\x86\x82\xC9\n\x95\xCF\x82\xED\x82\xE8\x82\xDC\x82\xB5\x82\xBD"};
+char *pilotpoint_title_upgraded_texts[6] = {"Pilot Title upgraded!", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD", "\x90V\x82\xBD\x82\xC8\x8F\xCC\x8D\x86\x82\xF0\x93\xBE\x82\xDC\x82\xB5\x82\xBD"};
+char *pilotpoint_help_message_texts[6] = {"You can customize your original machine as you earn the required Pilot Points. ", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B", "\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8BK\x92\xE8\x90\x94\x92\x99\x82\xDF\x82\xE9\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xF0\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"};
 /* memory card messages: English, German, French, Spanish, Italian, Japanese */
-char *lbl_14_data_27FC[29][6] = {
+char *pilotpoint_memcard_texts[29][6] = {
     {"Now Loading. \n\tDo not pull out the Memory Card. \n\tIt can damage the file. \n", "Now Loading GER", "Now Loading FRA", "Now Loading SPA", "Now Loading ITA", "\x83\x8D\x81[\x83h\x92\x86\x82\xC5\x82\xB7\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n\x83t\x83@\x83" "C\x83\x8B\x82\xAA\x89\xF3\x82\xEA\x82\xE9\x82\xB1\x82\xC6\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
     {"Failed to load. \n\tPlease remove the Memory Card. \n", "Load Failed GER", "Load Failed FRA", "Load Failed SPA", "Load Failed ITA", "\x83\x8D\x81[\x83h\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
     {"This Memory Card can not be used. \n\tThere is no F-ZERO GX game data. \n\tPlease remove the Memory Card. \n", "No File GER", "No File FRA", "No File SPA", "No File ITA", "\x82\xB1\x82\xCC\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xCD\x8Eg\x97p\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x82" "e\x81|\x82y\x82" "d\x82q\x82n \x82" "f\x82w\x82\xCC\x83Q\x81[\x83\x80\x83" "f\x81[\x83^\x82\xAA\x93\xFC\x82\xC1\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x94\xB2\x82\xA2\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"},
@@ -410,7 +409,7 @@ char *lbl_14_data_27FC[29][6] = {
     {"Failed to read/write\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA", "\x83\x8A\x81[\x83h\x81^\x83\x89\x83" "C\x83g\x82\xC9\x8E\xB8\x94s\x82\xB5\x82\xDC\x82\xB5\x82\xBD\n"},
     {"Please insert the Memory Card\nbefore you insert the F-ZERO LICENSE CARD.\n", "Read Write falied GER", "Read Write failed FRA", "Read Write failed SPA", "Read Write failed ITA", "\x83\x81\x83\x82\x83\x8A\x81|\x83J\x81[\x83h\x82\xF0\x82\xB2\x8Eg\x97p\x82\xB7\x82\xE9\x95\xFB\x82\xCD\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x90\xE6\x82\xC9\x8D\xB7\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2"},
 };
-fn_14_2590_Entry lbl_14_data_2AB4[8] = {
+PPOffer pilotpoint_offer_templates[8] = {
     {-1, 0x24},
     {-1, 0x8},
     {-1, 0x2A},
@@ -420,24 +419,24 @@ fn_14_2590_Entry lbl_14_data_2AB4[8] = {
     {-1, 0x2A},
     {-1, 0x30},
 };
-fn_14_1090_Sprite lbl_14_data_2AF4 = {lbl_14_data_A7C, 533, 337, 0.45f, 0.55f};
-fn_14_1090_Sprite lbl_14_data_2B08[14] = {
-    {lbl_14_data_808, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_828, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_84C, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_86C, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_894, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_8B4, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_8D8, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_8FC, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_920, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_944, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_964, 136, 0, 0.5f, 0.5f},
-    {lbl_14_data_984, 136, 336, 0.7f, 0.7f},
-    {lbl_14_data_9B4, 136, 380, 0.5f, 0.7f},
-    {lbl_14_data_A28, 533, 335, 0.45f, 0.55f},
+PPScoreSprite pilotpoint_parts_gained_sprite = {pilotpoint_label_parts_gained_texts, 533, 337, 0.45f, 0.55f};
+PPScoreSprite pilotpoint_label_sprites[14] = {
+    {pilotpoint_label_place_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_destroy_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_total_time_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_rank_in_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_safe_driving_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_booster_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_max_speed_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_champion_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_target_time_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_staff_ghost_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_special_texts, 136, 0, 0.5f, 0.5f},
+    {pilotpoint_label_total_texts, 136, 336, 0.7f, 0.7f},
+    {pilotpoint_label_current_points_texts, 136, 380, 0.5f, 0.7f},
+    {pilotpoint_label_points_to_parts_texts, 533, 335, 0.45f, 0.55f},
 };
-fn_14_1090_Score lbl_14_data_2C20[14] = {
+PPScore pilotpoint_score_counters[14] = {
     {0, 0, 0, 504, 0, 0.6f, 0.6666666f},
     {0, 0, 0, 504, 0, 0.6f, 0.6666666f},
     {0, 0, 0, 504, 0, 0.6f, 0.6666666f},
@@ -453,7 +452,7 @@ fn_14_1090_Score lbl_14_data_2C20[14] = {
     {0, 0, 0, 504, 380, 0.8f, 0.8333333f},
     {0, 0, 0, 597, 344, 0.45f, 0.5833333f},
 };
-fn_14_1090_Row lbl_14_data_2DA8[14] = {
+PPScoreRow pilotpoint_score_rows[14] = {
     {11, 0, 0x3, {0}, 0, 0, 0, 0},
     {12, 0, 0x3, {0}, 0, 0, 0, 0},
     {13, 0, 0x3, {0}, 0, 0, 0, 0},
@@ -469,346 +468,346 @@ fn_14_1090_Row lbl_14_data_2DA8[14] = {
     {9, 1, 0x2, {0}, 25, 10, 5, 10},
     {10, 1, 0x3, {0}, 25, 10, 5, 10},
 };
-u32 lbl_14_data_2F30 = 0x80000000;
-s16 lbl_14_data_2F34 = 30;
-s16 lbl_14_data_2F36 = 1;
-u32 lbl_14_data_2F38 = 0x2;
-u32 lbl_14_data_2F3C = 0x10000;
-u32 lbl_14_data_2F40 = 0x40000000;
-u32 lbl_14_data_2F44 = 0x80000000;
-s32 lbl_14_data_2F48 = -1;
-s32 lbl_14_data_2F4C[6] = {-1, -1, -1, -1, -1, -1};
-u32 lbl_14_data_2F64[6] = {0x8D00, 0x8D01, 0x8D02, 0x8D03, 0x8D04, 0x8D05};
-u32 lbl_14_data_2F7C[3] = {0x8D12, 0x8D11, 0x8D13};
-u32 lbl_14_data_2F88[10] = {0x8D06, 0x8D07, 0x8D08, 0x8D09, 0x8D0A, 0x8D0B, 0x8D0C, 0x8D0D, 0x8D0E, 0x8D0F};
+u32 pilotpoint_part_flag_mask = 0x80000000;
+s16 pilotpoint_unused_s16_thirty = 30;
+s16 pilotpoint_part_lod = 1;
+u32 pilotpoint_part_lod_mask = 0x2;
+u32 pilotpoint_unused_u32_bit16 = 0x10000;
+u32 pilotpoint_pilot_lod_mask = 0x40000000;
+u32 pilotpoint_pilot_color_mask = 0x80000000;
+s32 pilotpoint_garage_disp_event = -1;
+s32 pilotpoint_rob_events[6] = {-1, -1, -1, -1, -1, -1};
+u32 pilotpoint_reward_kind0_images[6] = {0x8D00, 0x8D01, 0x8D02, 0x8D03, 0x8D04, 0x8D05};
+u32 pilotpoint_reward_part_images[3] = {0x8D12, 0x8D11, 0x8D13};
+u32 pilotpoint_reward_kind1_images[10] = {0x8D06, 0x8D07, 0x8D08, 0x8D09, 0x8D0A, 0x8D0B, 0x8D0C, 0x8D0D, 0x8D0E, 0x8D0F};
 
-s32 lbl_14_bss_0 = 0;
-s32 lbl_14_bss_4 = 0;
-s32 lbl_14_bss_8 = 0;
-s32 lbl_14_bss_C = 0;
-s32 lbl_14_bss_10 = 0;
-void *lbl_14_bss_14 = 0;
-void *lbl_14_bss_18 = NULL;
-TaskManager *lbl_14_bss_1C;
-TaskManager *lbl_14_bss_20;
-s32 lbl_14_bss_24;
-s32 lbl_14_bss_28;
-s32 lbl_14_bss_2C;
-s32 lbl_14_bss_30;
-s32 lbl_14_bss_34;
-s32 lbl_14_bss_38;
-s32 lbl_14_bss_3C;
-s32 lbl_14_bss_40;
-s32 lbl_14_bss_44;
-s32 lbl_14_bss_48;
-s32 lbl_14_bss_4C;
-s32 lbl_14_bss_50;
-s32 lbl_14_bss_54;
-char lbl_14_bss_58[0x14];
-char lbl_14_bss_6C[0x40];
-char lbl_14_bss_AC[0x40];
-s32 lbl_14_bss_EC;
-s32 lbl_14_bss_F0;
-s32 lbl_14_bss_F4;
-s32 lbl_14_bss_F8;
-s32 lbl_14_bss_FC;
-s32 lbl_14_bss_100;
-s32 lbl_14_bss_104;
-s32 lbl_14_bss_108;
-fn_14_2590_Obj110 lbl_14_bss_110;
-s16 lbl_14_bss_160;
-s16 lbl_14_bss_162;
-s16 lbl_14_bss_164;
-s16 lbl_14_bss_166;
-MachineRecord lbl_14_bss_180 __attribute__((aligned(32)));
-void *lbl_14_bss_8340; /* MachineParts records */
-MachineParts *lbl_14_bss_8344;
-RenderView *lbl_14_bss_8348;
-RenderView *lbl_14_bss_834C;
-fn_14_2C80_Rec *lbl_14_bss_8350;
-Rob lbl_14_bss_8354[3];
-RenderView lbl_14_bss_91F4[1];
-RenderView lbl_14_bss_9258[1];
-s32 lbl_14_bss_92BC;
-s32 lbl_14_bss_92C0;
-PPCamera lbl_14_bss_92C4;
-PPRect lbl_14_bss_92E8;
-PPRect lbl_14_bss_92F0;
-s32 lbl_14_bss_92F8;
-PPReward lbl_14_bss_92FC[54];
+s32 pilotpoint_submode_timer = 0;
+s32 pilotpoint_result_skipped = 0;
+s32 pilotpoint_result_frame = 0;
+s32 pilotpoint_result_row_y = 0;
+s32 pilotpoint_result_row_count = 0;
+void *pilotpoint_light_buffer = 0;
+void *pilotpoint_machine_get_ring_model = NULL;
+TaskManager *pilotpoint_calc_event_manager;
+TaskManager *pilotpoint_disp_event_manager;
+s32 pilotpoint_prepare_frame_width;
+s32 pilotpoint_prepare_frame_height;
+s32 pilotpoint_prepare_frame_width_step;
+s32 pilotpoint_prepare_frame_height_step;
+s32 pilotpoint_prepare_fade_timer;
+s32 pilotpoint_show_target_time;
+s32 pilotpoint_show_champion;
+s32 pilotpoint_count_end_frame;
+s32 pilotpoint_points_goal;
+s32 pilotpoint_points;
+s32 pilotpoint_points_reached;
+s32 pilotpoint_points_reached_timer;
+s32 pilotpoint_unread_reached_goal;
+char pilotpoint_pilot_name[0x14];
+char pilotpoint_old_title[0x40];
+char pilotpoint_new_title[0x40];
+s32 pilotpoint_rank_up_pending;
+s32 pilotpoint_rank_up_timer;
+s32 pilotpoint_title_promoted_timer;
+s32 pilotpoint_title_up_timer;
+s32 pilotpoint_title_promoted;
+s32 pilotpoint_title_upgraded;
+s32 pilotpoint_old_rank;
+s32 pilotpoint_new_rank;
+PPExchange pilotpoint_exchange;
+s16 pilotpoint_offer_part_set_count;
+s16 pilotpoint_offer_pilot_count;
+s16 pilotpoint_part_model_count;
+s16 pilotpoint_pilot_model_count;
+MachineRecord pilotpoint_preview_record __attribute__((aligned(32)));
+void *pilotpoint_preview_part_models; /* MachineParts records */
+MachineParts *pilotpoint_offer_part_models;
+RenderView *pilotpoint_offer_part_views;
+RenderView *pilotpoint_offer_pilot_views;
+PPPilotModels *pilotpoint_offer_pilot_models;
+Rob pilotpoint_current_pilot_models[3];
+RenderView pilotpoint_machine_view[1];
+RenderView pilotpoint_pilot_view[1];
+s32 pilotpoint_garage_intro_timer;
+s32 pilotpoint_garage_intro_shown;
+PPCamera pilotpoint_camera;
+PPRect pilotpoint_offer_pilot_scissor;
+PPRect pilotpoint_preview_pilot_scissor;
+s32 pilotpoint_next_submode;
+PPReward pilotpoint_rewards[54];
 
 /* fzgx:begin _prolog */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     RaceState race;
 
-    lbl_1_bss_7167C = fn_14_220;
-    lbl_1_bss_71680 = fn_14_268;
-    lbl_1_bss_71684 = fn_14_2A0;
+    rel_loader_mode_main = pilotpoint_mode_main;
+    rel_loader_mode_draw = pilotpoint_update_timers;
+    rel_loader_submode_init = pilotpoint_submode_init;
 
-    lbl_14_bss_14 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
-    light_init_buf(lbl_14_bss_14);
+    pilotpoint_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
+    light_init_buf(pilotpoint_light_buffer);
 
-    lbl_14_bss_1C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 788);
-    fn_1_3CF0(lbl_14_bss_1C, 0x80);
+    pilotpoint_calc_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 788);
+    event_init(pilotpoint_calc_event_manager, 0x80);
 
-    lbl_14_bss_20 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 789);
-    fn_1_3CF0(lbl_14_bss_20, 0x80);
+    pilotpoint_disp_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 789);
+    event_init(pilotpoint_disp_event_manager, 0x80);
 
-    fn_1_435C(lbl_14_bss_20);
-    fn_1_3F8C("LightMain", LightMain, lbl_14_bss_14, 2);
+    event_set_manager(pilotpoint_disp_event_manager);
+    event_set("LightMain", LightMain, pilotpoint_light_buffer, 2);
 
-    game_b_load_extra_by_index(1);
-    fn_1_48418(2);
-    fn_1_479F0(13);
-    fn_1_479F0(1);
-    fn_1_159440(2, 0);
+    scene_models_load(1);
+    bitmap_create_heap(2);
+    load_mode_bitmaps(13);
+    load_mode_bitmaps(1);
+    bitmap_cache_open(2, 0);
 
-    lbl_1_bss_96A = SCENE_ID(0xAC);
-    fn_8006CE1C(0.0f);
+    mode_next_submode = SCENE_ID(0xAC);
+    screen_fade_set_alpha(0.0f);
 
-    fn_1_A8F78();
+    debug_text_clear();
     sound_scene_begin();
 
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x1F);
-    fn_14_DC2C();
-    fn_1_3EF14(&race);
+    sound_bgm_play(sound_streams->bgm, 0x1F);
+    pilotpoint_get_player_index();
+    game_get_race_state(&race);
 }
 /* fzgx:end _prolog */
 
 /* fzgx:begin _epilog */
 void _epilog(void) {
-    fn_1_435C(lbl_14_bss_1C);
-    fn_1_41A8();
-    fn_1_435C(lbl_14_bss_20);
-    fn_1_41A8();
-    fn_1_1596DC(2);
-    fn_1_47A60(1);
-    fn_1_47A60(13);
-    fn_1_484CC(2);
-    game_b_free_extra(1);
+    event_set_manager(pilotpoint_calc_event_manager);
+    event_exit();
+    event_set_manager(pilotpoint_disp_event_manager);
+    event_exit();
+    bitmap_cache_close(2);
+    load_free_mode_bitmaps(1);
+    load_free_mode_bitmaps(13);
+    bitmap_destroy_heap(2);
+    scene_models_free(1);
     sound_scene_end();
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_14, "pilotpoint.c", 860);
-    lbl_14_bss_14 = 0;
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_light_buffer, "pilotpoint.c", 860);
+    pilotpoint_light_buffer = 0;
 }
 /* fzgx:end _epilog */
 
-/* fzgx:begin fn_14_220 */
-void fn_14_220(void) {
-    fn_1_435C(lbl_14_bss_1C);
-    fn_1_407C();
-    timer_set_flag_da6();
-    fn_1_435C(lbl_14_bss_20);
-    fn_1_407C();
+/* fzgx:begin pilotpoint_mode_main */
+void pilotpoint_mode_main(void) {
+    event_set_manager(pilotpoint_calc_event_manager);
+    event_exec();
+    timer_set_main_events_done();
+    event_set_manager(pilotpoint_disp_event_manager);
+    event_exec();
 }
-/* fzgx:end fn_14_220 */
+/* fzgx:end pilotpoint_mode_main */
 
-/* fzgx:begin fn_14_268 */
-void fn_14_268(void) {
-    lbl_14_bss_0--;
-    if (lbl_1_bss_8B3A0.unk_124 != 0xFFFFFFFFU) {
-        lbl_1_bss_8B3A0.unk_124--;
+/* fzgx:begin pilotpoint_update_timers */
+void pilotpoint_update_timers(void) {
+    pilotpoint_submode_timer--;
+    if (race_select.time_left != 0xFFFFFFFFU) {
+        race_select.time_left--;
     }
 }
-/* fzgx:end fn_14_268 */
+/* fzgx:end pilotpoint_update_timers */
 
-/* fzgx:begin fn_14_2A0 */
-void fn_14_2A0(void) {
+/* fzgx:begin pilotpoint_submode_init */
+void pilotpoint_submode_init(void) {
     PPScene *scene;
     s32 index;
 
-    scene = lbl_14_data_308;
-    index = lbl_1_bss_962;
+    scene = pilotpoint_submodes;
+    index = mode_current_submode;
     scene += index - SCENE_ID(172);
-    lbl_1_bss_71688 = scene->main;
-    lbl_1_bss_7168C = scene->exit;
+    rel_loader_submode_main = scene->main;
+    rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end fn_14_2A0 */
+/* fzgx:end pilotpoint_submode_init */
 
-/* fzgx:begin fn_14_2FC */
-void fn_14_2FC(void) {
-    u32 v0;
+/* fzgx:begin pilotpoint_prepare_init */
+void pilotpoint_prepare_init(void) {
+    u32 old_flags;
 
-    lbl_14_bss_0 = 60;
-    v0 = lbl_1_bss_8B3A0.flags;
-    lbl_14_bss_24 = 24;
-    lbl_14_bss_28 = 24;
-    lbl_14_bss_2C = 16;
-    lbl_14_bss_30 = 16;
-    lbl_14_bss_34 = 12;
-    lbl_1_bss_8B3A0.flags = v0 | 0x40000000;
-    fn_1_12F1E8(539);
-    lbl_1_bss_8B3A0.flags = v0;
+    pilotpoint_submode_timer = 60;
+    old_flags = race_select.flags;
+    pilotpoint_prepare_frame_width = 24;
+    pilotpoint_prepare_frame_height = 24;
+    pilotpoint_prepare_frame_width_step = 16;
+    pilotpoint_prepare_frame_height_step = 16;
+    pilotpoint_prepare_fade_timer = 12;
+    race_select.flags = old_flags | 0x40000000;
+    sels_set_time_limit(539);
+    race_select.flags = old_flags;
     sound_se_play(0xA9110000);
 }
-/* fzgx:end fn_14_2FC */
+/* fzgx:end pilotpoint_prepare_init */
 
-/* fzgx:begin fn_14_380 */
-void fn_14_380(void) {
-    f32 v1;
-    f32 v0;
-    f32 v18;
-    f32 v5;
-    f32 v9;
-    f32 v11;
-    f32 v13;
-    f64 v16;
-    f32 v17;
-    f32 v19;
-    f32 v21;
-    f32 v23;
-    f32 v25;
-    f32 v27;
-    f32 v29;
-    f32 v31;
-    f32 v33;
-    f32 v35;
-    f32 v37;
-    f32 v39;
-    f32 v41;
-    f32 v43;
-    f32 v45;
-    f32 v47;
-    f32 v49;
-    FontDrawPacket loc_8;
+/* fzgx:begin pilotpoint_prepare_main */
+void pilotpoint_prepare_main(void) {
+    f32 label_y;
+    f32 label_x;
+    f32 alpha;
+    f32 middle_corner;
+    f32 title_corner;
+    f32 lower_corner;
+    f32 bottom_corner;
+    f64 fade_length;
+    f32 max_alpha;
+    f32 left_size_1;
+    f32 left_size_2;
+    f32 left_size_3;
+    f32 left_size_4;
+    f32 left_size_5;
+    f32 left_size_6;
+    f32 left_size_7;
+    f32 left_size_8;
+    f32 right_size_1;
+    f32 right_size_2;
+    f32 right_size_3;
+    f32 right_size_4;
+    f32 right_size_5;
+    f32 right_size_6;
+    f32 wide_corner;
+    f32 right_size_8;
+    FontDrawPacket packet;
 
-    fn_1_133DBC(NULL);
-    fn_1_134AD4();
-    fn_1_13DC54();
-    fn_1_13B328(0x1000000, 1);
-    fn_1_138120(lbl_14_data_D50[lbl_801A66B4]);
-    loc_8 = lbl_1_rodata_26F8;
-    v0 = 167.0f;
-    v1 = 38.0f;
-    loc_8.image = 0x10000 - 28155;
-    loc_8.x = v0;
-    loc_8.y = v1;
-    loc_8.z = 90.0f;
-    loc_8.flags = 10;
-    fn_1_4F734(&loc_8);
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0x10000 - 25045;
-    loc_8.flags = 10;
-    lbl_14_bss_28 += lbl_14_bss_30;
-    if (lbl_14_bss_28 > 190) {
-        lbl_14_bss_28 = 190;
-        lbl_14_bss_24 += lbl_14_bss_2C;
+    SelS_DispPolygonBG(NULL);
+    SelS_DispSpriteBG();
+    sels_disp_ac_card_icons();
+    sels_disp_ac_button_guide(0x1000000, 1);
+    sels_disp_message_bar_full(pilotpoint_help_message_texts[main_language]);
+    packet = sprite_default_packet;
+    label_x = 167.0f;
+    label_y = 38.0f;
+    packet.image = 0x10000 - 28155;
+    packet.x = label_x;
+    packet.y = label_y;
+    packet.z = 90.0f;
+    packet.flags = 10;
+    SprToBuf(&packet);
+    packet = sprite_default_packet;
+    packet.image = 0x10000 - 25045;
+    packet.flags = 10;
+    pilotpoint_prepare_frame_height += pilotpoint_prepare_frame_height_step;
+    if (pilotpoint_prepare_frame_height > 190) {
+        pilotpoint_prepare_frame_height = 190;
+        pilotpoint_prepare_frame_width += pilotpoint_prepare_frame_width_step;
     }
-    if (lbl_14_bss_24 > 396) {
-        lbl_14_bss_24 = 396;
+    if (pilotpoint_prepare_frame_width > 396) {
+        pilotpoint_prepare_frame_width = 396;
     }
-    loc_8.x = 320.0f;
-    loc_8.y = 216.0f;
-    v5 = 8.0f;
-    fn_1_50164(&loc_8, lbl_14_bss_24, lbl_14_bss_28, v5, v5);
-    loc_8.x = 320.0f;
-    loc_8.y = 96.0f;
-    v9 = 8.0f;
-    fn_1_50164(&loc_8, lbl_14_bss_24, 38.0f, v9, v9);
-    loc_8.x = 320.0f;
-    loc_8.y = 336.0f;
-    v11 = 8.0f;
-    fn_1_50164(&loc_8, lbl_14_bss_24, 38.0f, v11, v11);
-    loc_8.x = 320.0f;
-    loc_8.y = 380.0f;
-    v13 = 8.0f;
-    fn_1_50164(&loc_8, lbl_14_bss_24, 38.0f, v13, v13);
-    if (lbl_14_bss_24 == 396 && lbl_14_bss_28 == 190) {
-        v16 = 12.0;
-        v17 = 1.0f;
-        v18 = v16 - lbl_14_bss_34;
-        v18 /= v16;
-        if (v18 > v17) {
-            v18 = v17;
+    packet.x = 320.0f;
+    packet.y = 216.0f;
+    middle_corner = 8.0f;
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, pilotpoint_prepare_frame_height, middle_corner, middle_corner);
+    packet.x = 320.0f;
+    packet.y = 96.0f;
+    title_corner = 8.0f;
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, title_corner, title_corner);
+    packet.x = 320.0f;
+    packet.y = 336.0f;
+    lower_corner = 8.0f;
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, lower_corner, lower_corner);
+    packet.x = 320.0f;
+    packet.y = 380.0f;
+    bottom_corner = 8.0f;
+    sprite_draw_nine_slice(&packet, pilotpoint_prepare_frame_width, 38.0f, bottom_corner, bottom_corner);
+    if (pilotpoint_prepare_frame_width == 396 && pilotpoint_prepare_frame_height == 190) {
+        fade_length = 12.0;
+        max_alpha = 1.0f;
+        alpha = fade_length - pilotpoint_prepare_fade_timer;
+        alpha /= fade_length;
+        if (alpha > max_alpha) {
+            alpha = max_alpha;
         }
-        loc_8.alpha = v18;
-        loc_8.x = 99.0f;
-        loc_8.y = 96.0f;
-        v19 = 30.0f;
-        fn_1_50164(&loc_8, v19, v19, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 140.0f;
-        v21 = 30.0f;
-        fn_1_50164(&loc_8, v21, v21, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 178.0f;
-        v23 = 30.0f;
-        fn_1_50164(&loc_8, v23, v23, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 216.0f;
-        v25 = 30.0f;
-        fn_1_50164(&loc_8, v25, v25, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 254.0f;
-        v27 = 30.0f;
-        fn_1_50164(&loc_8, v27, v27, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 292.0f;
-        v29 = 30.0f;
-        fn_1_50164(&loc_8, v29, v29, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 336.0f;
-        v31 = 30.0f;
-        fn_1_50164(&loc_8, v31, v31, 8.0f, 8.0f);
-        loc_8.x = 99.0f;
-        loc_8.y = 380.0f;
-        v33 = 30.0f;
-        fn_1_50164(&loc_8, v33, v33, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 96.0f;
-        v35 = 30.0f;
-        fn_1_50164(&loc_8, v35, v35, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 140.0f;
-        v37 = 30.0f;
-        fn_1_50164(&loc_8, v37, v37, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 178.0f;
-        v39 = 30.0f;
-        fn_1_50164(&loc_8, v39, v39, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 216.0f;
-        v41 = 30.0f;
-        fn_1_50164(&loc_8, v41, v41, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 254.0f;
-        v43 = 30.0f;
-        fn_1_50164(&loc_8, v43, v43, 8.0f, 8.0f);
-        loc_8.x = 541.0f;
-        loc_8.y = 292.0f;
-        v45 = 30.0f;
-        fn_1_50164(&loc_8, v45, v45, 8.0f, 8.0f);
-        loc_8.x = 575.0f;
-        loc_8.y = 336.0f;
-        v47 = 8.0f;
-        fn_1_50164(&loc_8, 98.0f, 42.0f, v47, v47);
-        loc_8.x = 541.0f;
-        loc_8.y = 380.0f;
-        v49 = 30.0f;
-        fn_1_50164(&loc_8, v49, v49, 8.0f, 8.0f);
-        lbl_14_bss_34--;
+        packet.alpha = alpha;
+        packet.x = 99.0f;
+        packet.y = 96.0f;
+        left_size_1 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_1, left_size_1, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 140.0f;
+        left_size_2 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_2, left_size_2, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 178.0f;
+        left_size_3 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_3, left_size_3, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 216.0f;
+        left_size_4 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_4, left_size_4, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 254.0f;
+        left_size_5 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_5, left_size_5, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 292.0f;
+        left_size_6 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_6, left_size_6, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 336.0f;
+        left_size_7 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_7, left_size_7, 8.0f, 8.0f);
+        packet.x = 99.0f;
+        packet.y = 380.0f;
+        left_size_8 = 30.0f;
+        sprite_draw_nine_slice(&packet, left_size_8, left_size_8, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 96.0f;
+        right_size_1 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_1, right_size_1, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 140.0f;
+        right_size_2 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_2, right_size_2, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 178.0f;
+        right_size_3 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_3, right_size_3, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 216.0f;
+        right_size_4 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_4, right_size_4, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 254.0f;
+        right_size_5 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_5, right_size_5, 8.0f, 8.0f);
+        packet.x = 541.0f;
+        packet.y = 292.0f;
+        right_size_6 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_6, right_size_6, 8.0f, 8.0f);
+        packet.x = 575.0f;
+        packet.y = 336.0f;
+        wide_corner = 8.0f;
+        sprite_draw_nine_slice(&packet, 98.0f, 42.0f, wide_corner, wide_corner);
+        packet.x = 541.0f;
+        packet.y = 380.0f;
+        right_size_8 = 30.0f;
+        sprite_draw_nine_slice(&packet, right_size_8, right_size_8, 8.0f, 8.0f);
+        pilotpoint_prepare_fade_timer--;
     }
-    if (lbl_14_bss_0 < 0) {
-        lbl_1_bss_96A = SCENE_ID(173);
+    if (pilotpoint_submode_timer < 0) {
+        mode_next_submode = SCENE_ID(173);
     }
 }
-/* fzgx:end fn_14_380 */
+/* fzgx:end pilotpoint_prepare_main */
 
-/* fzgx:begin fn_14_900 */
-// fn_14_900: empty in retail (single blr).
-void fn_14_900(void) {
+/* fzgx:begin pilotpoint_prepare_exit */
+// pilotpoint_prepare_exit: empty in retail (single blr).
+void pilotpoint_prepare_exit(void) {
 }
-/* fzgx:end fn_14_900 */
+/* fzgx:end pilotpoint_prepare_exit */
 
-/* fzgx:begin fn_14_904 */
-void fn_14_904(void) {
+/* fzgx:begin pilotpoint_result_point_init */
+void pilotpoint_result_point_init(void) {
     RaceState race;
     GamePlayer *player;
     s32 rank;
-    fn_14_1090_Score *score;
+    PPScore *score;
     s32 i;
-    fn_14_1090_Row *row;
+    PPScoreRow *row;
     s32 total;
     u8 mask;
     u32 oldFlags;
@@ -816,92 +815,92 @@ void fn_14_904(void) {
     s32 limit;
     s32 cap;
 
-    lbl_14_bss_38 = 0;
-    lbl_14_bss_3C = 0;
-    score = lbl_14_data_2C20;
+    pilotpoint_show_target_time = 0;
+    pilotpoint_show_champion = 0;
+    score = pilotpoint_score_counters;
     for (i = 0; i < 14; i++, score++) {
         score->cur = 0;
         score->step = 0;
-        score->prev = 0;
+        score->remaining = 0;
     }
-    fn_1_3EF14(&race);
-    player = &race.unk_D4[fn_14_DC2C()];
-    lbl_14_data_2C20[0].cur = player->unk_84 / 10 * 10;
-    lbl_14_data_2C20[1].cur = player->unk_86 / 10 * 10;
-    lbl_14_data_2C20[2].cur = player->unk_88 / 10 * 10;
-    if (race.unk_5 == 2) {
-        rank = fn_1_155F8C() + 1;
-        if (rank == 0 || (race.unk_0 & 0x1000) == 0) {
-            lbl_14_data_2C20[3].cur = 0;
+    game_get_race_state(&race);
+    player = &race.players[pilotpoint_get_player_index()];
+    pilotpoint_score_counters[0].cur = player->place_points / 10 * 10;
+    pilotpoint_score_counters[1].cur = player->destroy_points / 10 * 10;
+    pilotpoint_score_counters[2].cur = player->total_time_points / 10 * 10;
+    if (race.mode == 2) {
+        rank = ranking_get_new_record_index() + 1;
+        if (rank == 0 || (race.flags & 0x1000) == 0) {
+            pilotpoint_score_counters[3].cur = 0;
         } else if (rank == 1) {
-            lbl_14_data_2C20[3].cur = 5000;
+            pilotpoint_score_counters[3].cur = 5000;
         } else if (rank == 2) {
-            lbl_14_data_2C20[3].cur = 4000;
+            pilotpoint_score_counters[3].cur = 4000;
         } else if (rank == 3) {
-            lbl_14_data_2C20[3].cur = 3000;
+            pilotpoint_score_counters[3].cur = 3000;
         } else if (rank == 4) {
-            lbl_14_data_2C20[3].cur = 2000;
+            pilotpoint_score_counters[3].cur = 2000;
         } else if (rank == 5) {
-            lbl_14_data_2C20[3].cur = 1500;
+            pilotpoint_score_counters[3].cur = 1500;
         } else if (rank >= 6 && rank <= 30) {
-            lbl_14_data_2C20[3].cur = 999 - (rank - 5) * 10;
+            pilotpoint_score_counters[3].cur = 999 - (rank - 5) * 10;
         } else {
-            lbl_14_data_2C20[3].cur = 0;
+            pilotpoint_score_counters[3].cur = 0;
         }
     } else {
-        lbl_14_data_2C20[3].cur = 0;
+        pilotpoint_score_counters[3].cur = 0;
     }
-    lbl_14_data_2C20[3].cur = lbl_14_data_2C20[3].cur / 10 * 10;
-    lbl_14_data_2C20[4].cur = player->unk_8C / 10 * 10;
-    lbl_14_data_2C20[5].cur = player->unk_8E / 10 * 10;
-    lbl_14_data_2C20[6].cur = player->unk_98 / 10 * 10;
-    if (lbl_14_bss_3C != 0) {
-        lbl_14_data_2C20[7].cur = (s32)player->unk_90 / 10 * 10;
+    pilotpoint_score_counters[3].cur = pilotpoint_score_counters[3].cur / 10 * 10;
+    pilotpoint_score_counters[4].cur = player->safe_driving_points / 10 * 10;
+    pilotpoint_score_counters[5].cur = player->booster_points / 10 * 10;
+    pilotpoint_score_counters[6].cur = player->max_speed_points / 10 * 10;
+    if (pilotpoint_show_champion != 0) {
+        pilotpoint_score_counters[7].cur = (s32)player->champion_points / 10 * 10;
     } else {
-        lbl_14_data_2C20[7].cur = 0;
+        pilotpoint_score_counters[7].cur = 0;
     }
-    if (lbl_14_bss_38 != 0) {
-        lbl_14_data_2C20[8].cur = (s32)player->unk_94 / 10 * 10;
+    if (pilotpoint_show_target_time != 0) {
+        pilotpoint_score_counters[8].cur = (s32)player->target_time_points / 10 * 10;
     } else {
-        lbl_14_data_2C20[8].cur = 0;
+        pilotpoint_score_counters[8].cur = 0;
     }
-    if (race.unk_5 == 2) {
-        if (fn_1_F1B84() == 1 && player->unk_E[0] != 254) {
-            lbl_14_data_2C20[9].cur = 50000;
+    if (race.mode == 2) {
+        if (ghost_get_staff_result() == 1 && player->race_places[0] != 254) {
+            pilotpoint_score_counters[9].cur = 50000;
         } else {
-            lbl_14_data_2C20[9].cur = 0;
+            pilotpoint_score_counters[9].cur = 0;
         }
     } else {
-        lbl_14_data_2C20[9].cur = 0;
+        pilotpoint_score_counters[9].cur = 0;
     }
-    lbl_14_data_2C20[10].cur = player->unk_9C / 10 * 10;
-    if (race.unk_5 == 2 && fn_1_F1B84() == 0 && fn_1_F1B94() == 1) {
-        if (lbl_1_bss_8B3A0.unk_9C == 3) {
-            lbl_14_data_2C20[10].cur += 3000;
-        } else if (lbl_1_bss_8B3A0.unk_9C == 2) {
-            lbl_14_data_2C20[10].cur += 2000;
-        } else if (lbl_1_bss_8B3A0.unk_9C == 1) {
-            lbl_14_data_2C20[10].cur += 1000;
+    pilotpoint_score_counters[10].cur = player->special_points / 10 * 10;
+    if (race.mode == 2 && ghost_get_staff_result() == 0 && ghost_get_result() == 1) {
+        if (race_select.ghost_choice == 3) {
+            pilotpoint_score_counters[10].cur += 3000;
+        } else if (race_select.ghost_choice == 2) {
+            pilotpoint_score_counters[10].cur += 2000;
+        } else if (race_select.ghost_choice == 1) {
+            pilotpoint_score_counters[10].cur += 1000;
         }
     }
-    lbl_1_bss_8B3A0.unk_9C = 0;
-    lbl_14_bss_10 = 0;
-    mask = (lbl_1_bss_8B3A0.mode == 9) ? 1 : 2;
-    for (i = 0, row = lbl_14_data_2DA8; i < 14; i++, row++) {
-        score = &lbl_14_data_2C20[row->index];
-        if (score->cur + score->prev != 0 || row->always == 0) {
+    race_select.ghost_choice = 0;
+    pilotpoint_result_row_count = 0;
+    mask = (race_select.mode == 9) ? 1 : 2;
+    for (i = 0, row = pilotpoint_score_rows; i < 14; i++, row++) {
+        score = &pilotpoint_score_counters[row->index];
+        if (score->cur + score->remaining != 0 || row->hide_if_zero == 0) {
             if ((row->mask & mask) != 0) {
                 if (!(row->index == 11 || row->index == 12 || row->index == 13)) {
-                    lbl_14_bss_10++;
+                    pilotpoint_result_row_count++;
                 }
             }
         }
     }
-    product = 25.0 * lbl_14_bss_10;
-    lbl_14_bss_40 = 60.0 + product;
+    product = 25.0 * pilotpoint_result_row_count;
+    pilotpoint_count_end_frame = 60.0 + product;
     total = 0;
     for (i = 0; i < 14; i++) {
-        fn_14_1090_Row *row = lbl_14_data_2DA8;
+        PPScoreRow *row = pilotpoint_score_rows;
         s32 j;
 
         for (j = 0; j < 14; j++, row++) {
@@ -909,59 +908,59 @@ void fn_14_904(void) {
                 break;
             }
         }
-        total += lbl_14_data_2C20[i].cur;
-        lbl_14_data_2C20[i].prev = lbl_14_data_2C20[i].cur;
-        lbl_14_data_2C20[i].step = lbl_14_data_2C20[i].prev / (row->count_frames - 1);
-        lbl_14_data_2C20[i].cur = 0;
+        total += pilotpoint_score_counters[i].cur;
+        pilotpoint_score_counters[i].remaining = pilotpoint_score_counters[i].cur;
+        pilotpoint_score_counters[i].step = pilotpoint_score_counters[i].remaining / (row->count_frames - 1);
+        pilotpoint_score_counters[i].cur = 0;
     }
-    lbl_14_data_2C20[11].step = total / 29.0;
+    pilotpoint_score_counters[11].step = total / 29.0;
     cap = 99900;
     limit = 100000;
-    lbl_14_data_2C20[12].cur = cap;
-    lbl_14_bss_44 = limit;
-    lbl_14_bss_48 = cap;
-    lbl_14_data_2C20[13].cur = 100;
-    lbl_14_bss_4C = 0;
-    lbl_14_bss_50 = 0;
+    pilotpoint_score_counters[12].cur = cap;
+    pilotpoint_points_goal = limit;
+    pilotpoint_points = cap;
+    pilotpoint_score_counters[13].cur = 100;
+    pilotpoint_points_reached = 0;
+    pilotpoint_points_reached_timer = 0;
     if (total + cap - limit >= 0) {
-        lbl_14_bss_4C = 1;
-        lbl_14_bss_50 = 240;
-        lbl_14_bss_54 = limit;
+        pilotpoint_points_reached = 1;
+        pilotpoint_points_reached_timer = 240;
+        pilotpoint_unread_reached_goal = limit;
     }
-    sprintf(lbl_14_bss_58, "\x82\xBF\x82\xE6\x82\xCC\x82\xD3\x82\xB6\x82\xBA\x82\xAB\x82\xE6");
-    sprintf(lbl_14_bss_6C, "\x82\xA2\x82\xEB\x82\xCD\x82\xC9\x83\x89\x83" "C\x83Z\x83\x93\x83X");
-    sprintf(lbl_14_bss_AC, "\x82\xD9\x82\xD6\x82\xC6\x83\x89\x83" "C\x83Z\x83\x93\x83X");
+    sprintf(pilotpoint_pilot_name, "\x82\xBF\x82\xE6\x82\xCC\x82\xD3\x82\xB6\x82\xBA\x82\xAB\x82\xE6");
+    sprintf(pilotpoint_old_title, "\x82\xA2\x82\xEB\x82\xCD\x82\xC9\x83\x89\x83" "C\x83Z\x83\x93\x83X");
+    sprintf(pilotpoint_new_title, "\x82\xD9\x82\xD6\x82\xC6\x83\x89\x83" "C\x83Z\x83\x93\x83X");
     if (total >= 0) {
-        lbl_14_bss_EC = 0;
-        lbl_14_bss_F0 = 0;
+        pilotpoint_rank_up_pending = 0;
+        pilotpoint_rank_up_timer = 0;
     }
-    lbl_14_bss_F4 = 0;
-    lbl_14_bss_F8 = 0;
-    lbl_14_bss_FC = 0;
-    lbl_14_bss_100 = 0;
-    if (lbl_14_bss_104 < 20 && lbl_14_bss_108 >= 20) {
-        lbl_14_bss_FC = 1;
-        lbl_14_bss_F4 = 240;
-        lbl_14_bss_EC = 0;
-        lbl_14_bss_F0 = 0;
-    } else if (lbl_14_bss_104 != lbl_14_bss_108 && lbl_14_bss_108 >= 20) {
-        lbl_14_bss_100 = 1;
-        lbl_14_bss_F8 = 240;
-        lbl_14_bss_EC = 0;
-        lbl_14_bss_F0 = 0;
+    pilotpoint_title_promoted_timer = 0;
+    pilotpoint_title_up_timer = 0;
+    pilotpoint_title_promoted = 0;
+    pilotpoint_title_upgraded = 0;
+    if (pilotpoint_old_rank < 20 && pilotpoint_new_rank >= 20) {
+        pilotpoint_title_promoted = 1;
+        pilotpoint_title_promoted_timer = 240;
+        pilotpoint_rank_up_pending = 0;
+        pilotpoint_rank_up_timer = 0;
+    } else if (pilotpoint_old_rank != pilotpoint_new_rank && pilotpoint_new_rank >= 20) {
+        pilotpoint_title_upgraded = 1;
+        pilotpoint_title_up_timer = 240;
+        pilotpoint_rank_up_pending = 0;
+        pilotpoint_rank_up_timer = 0;
     }
-    fn_14_DC28();
-    oldFlags = lbl_1_bss_8B3A0.flags;
-    lbl_14_bss_0 = 0x924;
-    lbl_14_bss_8 = 0;
-    lbl_14_bss_4 = 0;
-    lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
-    fn_1_12F1E8(0x923);
-    lbl_1_bss_8B3A0.flags = oldFlags;
+    pilotpoint_result_noop();
+    oldFlags = race_select.flags;
+    pilotpoint_submode_timer = 0x924;
+    pilotpoint_result_frame = 0;
+    pilotpoint_result_skipped = 0;
+    race_select.flags = oldFlags | 0x40000000;
+    sels_set_time_limit(0x923);
+    race_select.flags = oldFlags;
 }
-/* fzgx:end fn_14_904 */
+/* fzgx:end pilotpoint_result_point_init */
 
-/* fzgx:begin fn_14_1090 */
+/* fzgx:begin pilotpoint_result_point_main */
 /* fade-in of a rank banner from its countdown: (t - 18) / 18, clamped to [0, 1] */
 
 #define PP_FADE(t) PP_CLAMP((f32)((t) - 18.0) / 18.0)
@@ -971,212 +970,212 @@ void fn_14_904(void) {
 /* Pilot-point result screen, one frame: the frame grid, the pilot name and rank banners, then the
  * score rows counting up into the total (11), which then drains into the banked points (12). */
 
-void fn_14_1090(void) {
+void pilotpoint_result_point_main(void) {
     FontDrawPacket pkt;
     FontDrawPacket frame;
-    fn_14_1090_Score *scores;
+    PPScore *scores;
     u32 i;
     u32 elapsed;
-    fn_14_1090_Sprite *sprite;
-    fn_14_1090_Score *score;
-    fn_14_1090_Row *row;
+    PPScoreSprite *sprite;
+    PPScore *score;
+    PPScoreRow *row;
     s32 shown;
     s32 mask;  /* 1 when the game mode is 9, else 2; tested against each row's u8 mask */
     f32 alpha;
     f32 t;
     u32 oldFlags;
 
-    fn_1_133DBC(NULL);
-    fn_1_134AD4();
-    fn_1_13DC54();
-    fn_1_13B328(0x1000000, 1);
-    fn_1_138120(lbl_14_data_D50[lbl_801A66B4]);
-    pkt = lbl_1_rodata_26F8;
+    SelS_DispPolygonBG(NULL);
+    SelS_DispSpriteBG();
+    sels_disp_ac_card_icons();
+    sels_disp_ac_button_guide(0x1000000, 1);
+    sels_disp_message_bar_full(pilotpoint_help_message_texts[main_language]);
+    pkt = sprite_default_packet;
     pkt.image = 0x9205;
     pkt.x = 167.0f;
     pkt.y = 38.0f;
     pkt.z = 90.0f;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
-    frame = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    frame = sprite_default_packet;
     frame.image = 0x9E2B;
     frame.flags = 10;
     frame.x = 320.0f;
     frame.y = 96.0f;
-    fn_1_50164(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
     frame.x = 320.0f;
     frame.y = 216.0f;
-    fn_1_50164(&frame, 396.0f, 190.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 396.0f, 190.0f, 8.0f, 8.0f);
     frame.x = 320.0f;
     frame.y = 336.0f;
-    fn_1_50164(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
     frame.x = 320.0f;
     frame.y = 380.0f;
-    fn_1_50164(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 396.0f, 38.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 96.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 140.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 178.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 216.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 254.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 292.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 336.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 99.0f;
     frame.y = 380.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 96.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 140.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 178.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 216.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 254.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 292.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
     frame.x = 575.0f;
     frame.y = 336.0f;
-    fn_1_50164(&frame, 98.0f, 42.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 98.0f, 42.0f, 8.0f, 8.0f);
     frame.x = 541.0f;
     frame.y = 380.0f;
-    fn_1_50164(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&frame, 30.0f, 30.0f, 8.0f, 8.0f);
 
-    mask = (lbl_1_bss_8B3A0.mode == 9) ? 1 : 2;
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_4965C(2);
-    if (lbl_14_bss_EC != 0 && lbl_14_bss_F0 < 120) {
-        alpha = PP_FADE(lbl_14_bss_F0);
-    } else if (lbl_14_bss_FC != 0 && lbl_14_bss_F4 < 120) {
-        alpha = PP_FADE(lbl_14_bss_F4);
-    } else if (lbl_14_bss_100 != 0 && lbl_14_bss_F8 < 120) {
-        alpha = PP_FADE(lbl_14_bss_F8);
+    mask = (race_select.mode == 9) ? 1 : 2;
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_style(2);
+    if (pilotpoint_rank_up_pending != 0 && pilotpoint_rank_up_timer < 120) {
+        alpha = PP_FADE(pilotpoint_rank_up_timer);
+    } else if (pilotpoint_title_promoted != 0 && pilotpoint_title_promoted_timer < 120) {
+        alpha = PP_FADE(pilotpoint_title_promoted_timer);
+    } else if (pilotpoint_title_upgraded != 0 && pilotpoint_title_up_timer < 120) {
+        alpha = PP_FADE(pilotpoint_title_up_timer);
     } else {
         alpha = 1.0f;
     }
 
-    fn_1_4955C(0.5f, 0.5f);
-    fn_1_495C8(8);
+    font_set_scale(0.5f, 0.5f);
+    font_set_align(8);
     {
         GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_496FC(136.0f, 96.0f);
-    fn_1_4AE0C("%s ", lbl_14_data_A9C[lbl_801A66B4]);
-    fn_1_4955C(0.5f, 0.55f);
+    font_set_pos(136.0f, 96.0f);
+    font_printf("%s ", pilotpoint_name_texts[main_language]);
+    font_set_scale(0.5f, 0.55f);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_58);
-    fn_1_495A0(1.0f);
+    font_printf_fit_width(108.0f, "%s", pilotpoint_pilot_name);
+    font_set_alpha(1.0f);
 
-    fn_1_4955C(0.5f, 0.5f);
+    font_set_scale(0.5f, 0.5f);
     {
         GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_496FC(300.0f, 96.0f);
-    fn_1_4CF3C(80.0f, "%s ", lbl_14_data_AC0[lbl_801A66B4]);
-    fn_1_4955C(0.5f, 0.55f);
+    font_set_pos(300.0f, 96.0f);
+    font_printf_fit_width(80.0f, "%s ", pilotpoint_pilot_rank_texts[main_language]);
+    font_set_scale(0.5f, 0.55f);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_495A0(alpha);
-    fn_1_496FC(400.0f, 96.0f);
-    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_6C);
-    pkt = lbl_1_rodata_26F8;
+    font_set_alpha(alpha);
+    font_set_pos(400.0f, 96.0f);
+    font_printf_fit_width(108.0f, "%s", pilotpoint_old_title);
+    pkt = sprite_default_packet;
     pkt.image = 0x9500;
-    fn_1_51564(0, 0, 20, 20, 10, 4);
-    fn_1_5158C(&pkt, pkt.image, lbl_14_bss_104 % 10, lbl_14_bss_104 / 10);
+    sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
+    sprite_set_cell(&pkt, pkt.image, pilotpoint_old_rank % 10, pilotpoint_old_rank / 10);
     pkt.x = 388.0f;
     pkt.y = 97.0f;
     pkt.z = 0.05f;
     pkt.flags = 10;
     pkt.alpha = alpha;
-    fn_1_4F734(&pkt);
-    fn_1_495A0(1.0f);
+    SprToBuf(&pkt);
+    font_set_alpha(1.0f);
 
-    fn_1_4955C(0.5f, 0.5f);
+    font_set_scale(0.5f, 0.5f);
     {
         GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_496FC(300.0f, 96.0f);
-    fn_1_4CF3C(80.0f, "%s ", lbl_14_data_AC0[lbl_801A66B4]);
-    fn_1_4955C(0.5f, 0.55f);
+    font_set_pos(300.0f, 96.0f);
+    font_printf_fit_width(80.0f, "%s ", pilotpoint_pilot_rank_texts[main_language]);
+    font_set_scale(0.5f, 0.55f);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
     alpha = 1.0f - alpha;
-    fn_1_495A0(alpha);
-    fn_1_496FC(400.0f, 96.0f);
-    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_AC);
-    pkt = lbl_1_rodata_26F8;
+    font_set_alpha(alpha);
+    font_set_pos(400.0f, 96.0f);
+    font_printf_fit_width(108.0f, "%s", pilotpoint_new_title);
+    pkt = sprite_default_packet;
     pkt.image = 0x9500;
-    fn_1_51564(0, 0, 20, 20, 10, 4);
-    fn_1_5158C(&pkt, pkt.image, lbl_14_bss_108 % 10, lbl_14_bss_108 / 10);
+    sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
+    sprite_set_cell(&pkt, pkt.image, pilotpoint_new_rank % 10, pilotpoint_new_rank / 10);
     pkt.x = 388.0f;
     pkt.y = 97.0f;
     pkt.z = 0.05f;
     pkt.flags = 10;
     pkt.alpha = alpha;
-    fn_1_4F734(&pkt);
-    fn_1_495A0(1.0f);
+    SprToBuf(&pkt);
+    font_set_alpha(1.0f);
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    row = lbl_14_data_2DA8;
-    lbl_14_bss_C = 139;
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    row = pilotpoint_score_rows;
+    pilotpoint_result_row_y = 139;
     elapsed = 0;
     for (i = 0; i < 14; i++, row++) {
-        score = &lbl_14_data_2C20[row->index];
-        scores = lbl_14_data_2C20;  /* loop-invariant: hoisted after the mask conversion, live to the end */
-        sprite = &lbl_14_data_2B08[row->index];
+        score = &pilotpoint_score_counters[row->index];
+        scores = pilotpoint_score_counters;  /* loop-invariant: hoisted after the mask conversion, live to the end */
+        sprite = &pilotpoint_label_sprites[row->index];
         shown = 0;
-        if ((score->cur + score->prev != 0 || row->always == 0) && (row->mask & (u8)mask)) {
+        if ((score->cur + score->remaining != 0 || row->hide_if_zero == 0) && (row->mask & (u8)mask)) {
             {
                 GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-                fn_1_49514(c);
+                font_set_color(c);
             }
-            fn_1_495C8(8);
+            font_set_align(8);
             if (sprite->y == 0) {
-                fn_1_496FC(sprite->x, lbl_14_bss_C);
+                font_set_pos(sprite->x, pilotpoint_result_row_y);
             } else {
-                fn_1_496FC(sprite->x, sprite->y);
+                font_set_pos(sprite->x, sprite->y);
             }
-            fn_1_4955C(sprite->scale_x, sprite->scale_y);
-            if (elapsed > lbl_14_bss_8) {
+            font_set_scale(sprite->scale_x, sprite->scale_y);
+            if (elapsed > pilotpoint_result_frame) {
                 t = 0.0f;
-            } else if (elapsed + row->sprite_frames <= lbl_14_bss_8) {
+            } else if (elapsed + row->sprite_frames <= pilotpoint_result_frame) {
                 t = 1.0f;
             } else {
-                t = (lbl_14_bss_8 - elapsed) / (f32)row->sprite_frames;
+                t = (pilotpoint_result_frame - elapsed) / (f32)row->sprite_frames;
             }
             if (t > 0.0f && sprite->x != -1 && sprite->y != -1) {
                 if (t < 1.0f) {
@@ -1185,75 +1184,75 @@ void fn_14_1090(void) {
                 if (row->index == 13 && scores[13].cur <= 0) {
                     {
                         GXColor c = {0xFF, 0x80, 0x80, 0xFF};
-                        fn_1_49514(c);
+                        font_set_color(c);
                     }
-                    fn_14_C69C(&lbl_14_data_2AF4, 1.0f);
+                    pilotpoint_draw_points_label(&pilotpoint_parts_gained_sprite, 1.0f);
                     {
                         GXColor c = {0xA0, 0xFF, 0x00, 0xFF};
-                        fn_1_49514(c);
+                        font_set_color(c);
                     }
                 } else {
-                    fn_14_C69C(sprite, t);
+                    pilotpoint_draw_points_label(sprite, t);
                     if (row->index != 11 && (u32)(row->index - 12) > 1) {
                         shown = 1;
                     }
                 }
             }
             elapsed += row->sprite_frames;
-            fn_1_495C8(10);
+            font_set_align(10);
             {
                 GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(c);
+                font_set_color(c);
             }
             if (score->y == 0) {
-                fn_1_496FC(score->x, lbl_14_bss_C);
+                font_set_pos(score->x, pilotpoint_result_row_y);
             } else {
-                fn_1_496FC(score->x, score->y);
+                font_set_pos(score->x, score->y);
             }
-            fn_1_4955C(score->scale_x, score->scale_y);
-            if (elapsed > lbl_14_bss_8) {
+            font_set_scale(score->scale_x, score->scale_y);
+            if (elapsed > pilotpoint_result_frame) {
                 t = 0.0f;
-            } else if (elapsed + row->count_frames <= lbl_14_bss_8) {
+            } else if (elapsed + row->count_frames <= pilotpoint_result_frame) {
                 t = 1.0f;
             } else {
-                t = (lbl_14_bss_8 - elapsed) / (f32)row->count_frames;
+                t = (pilotpoint_result_frame - elapsed) / (f32)row->count_frames;
             }
             if (t > 0.0f) {
                 if (row->index != 11 && (u32)(row->index - 12) > 1) {
                     if (score->step >= 0) {
-                        if (score->prev <= score->step) {
-                            score->cur += score->prev;
-                            scores[11].cur += score->prev;
-                            if (score->step != 0 || score->prev != 0) {
+                        if (score->remaining <= score->step) {
+                            score->cur += score->remaining;
+                            scores[11].cur += score->remaining;
+                            if (score->step != 0 || score->remaining != 0) {
                                 sound_se_play(0xA9010B00);
                             }
-                            score->prev = 0;
+                            score->remaining = 0;
                             score->step = 0;
                         } else {
                             score->cur += score->step;
                             scores[11].cur += score->step;
-                            score->prev -= score->step;
+                            score->remaining -= score->step;
                             sound_se_play(0xA9010A00);
                         }
                     } else {
-                        if (score->prev >= score->step) {
-                            score->cur += score->prev;
-                            scores[11].cur += score->prev;
-                            if (score->step != 0 || score->prev != 0) {
+                        if (score->remaining >= score->step) {
+                            score->cur += score->remaining;
+                            scores[11].cur += score->remaining;
+                            if (score->step != 0 || score->remaining != 0) {
                                 sound_se_play(0xA9010B00);
                             }
-                            score->prev = 0;
+                            score->remaining = 0;
                             score->step = 0;
                         } else {
                             score->cur += score->step;
                             scores[11].cur += score->step;
-                            score->prev -= score->step;
+                            score->remaining -= score->step;
                             sound_se_play(0xA9010A00);
                         }
                     }
                 }
                 if (row->index != 13 || scores[13].cur > 0) {
-                    fn_14_C850(score, t);
+                    pilotpoint_draw_points_number(score, t);
                     if (row->index != 11 && (u32)(row->index - 12) > 1) {
                         shown = 1;
                     }
@@ -1262,17 +1261,17 @@ void fn_14_1090(void) {
             elapsed += row->count_frames;
             elapsed += row->wait_frames;
             if (shown) {
-                lbl_14_bss_C += 22;
+                pilotpoint_result_row_y += 22;
             }
         }
     }
 
-    if (lbl_14_bss_8 >= lbl_14_bss_40) {
-        fn_14_1090_Score *bank = lbl_14_data_2C20;
+    if (pilotpoint_result_frame >= pilotpoint_count_end_frame) {
+        PPScore *bank = pilotpoint_score_counters;
         if (scores[11].step > 0) {
             if (scores[11].cur <= scores[11].step) {
                 bank[12].cur += scores[11].cur;
-                lbl_14_bss_48 += scores[11].cur;
+                pilotpoint_points += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
                     sound_se_play(0xA9010800);
                 }
@@ -1281,13 +1280,13 @@ void fn_14_1090(void) {
             } else {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
-                lbl_14_bss_48 += scores[11].step;
+                pilotpoint_points += scores[11].step;
                 sound_se_play(0xA9010700);
             }
         } else {
             if (scores[11].cur >= scores[11].step) {
                 bank[12].cur += scores[11].cur;
-                lbl_14_bss_48 += scores[11].cur;
+                pilotpoint_points += scores[11].cur;
                 if (scores[11].step != 0 || scores[11].cur != 0) {
                     sound_se_play(0xA9010800);
                 }
@@ -1296,310 +1295,310 @@ void fn_14_1090(void) {
             } else {
                 bank[12].cur += scores[11].step;
                 scores[11].cur -= scores[11].step;
-                lbl_14_bss_48 += scores[11].step;
+                pilotpoint_points += scores[11].step;
                 sound_se_play(0xA9010700);
             }
         }
     }
-    scores[13].cur = lbl_14_bss_44 - lbl_14_bss_48;
+    scores[13].cur = pilotpoint_points_goal - pilotpoint_points;
     if (scores[13].cur < 0) {
         scores[13].cur = 0;
     }
 
-    if (lbl_14_bss_8 >= 90.0 + lbl_14_bss_40 && lbl_14_bss_F0 > 0) {
-        if (lbl_14_bss_F0 == 240) {
+    if (pilotpoint_result_frame >= 90.0 + pilotpoint_count_end_frame && pilotpoint_rank_up_timer > 0) {
+        if (pilotpoint_rank_up_timer == 240) {
             sound_se_play(0xA9150300);
         }
-        lbl_14_bss_F0--;
-        lbl_14_bss_8--;
-        fn_1_4FD64();
-        fn_14_CC70(lbl_14_bss_F0);
-    } else if (lbl_14_bss_8 >= 90.0 + lbl_14_bss_40 && lbl_14_bss_50 > 0) {
-        lbl_14_bss_50--;
-        lbl_14_bss_8--;
-        fn_1_4FD64();
-        fn_14_D2EC(lbl_14_bss_50);
-    } else if (lbl_14_bss_8 >= 90.0 + lbl_14_bss_40 && lbl_14_bss_F4 > 0) {
-        lbl_14_bss_F4--;
-        lbl_14_bss_8--;
-        fn_1_4FD64();
-        fn_14_D600(lbl_14_bss_F4);
-    } else if (lbl_14_bss_8 >= 90.0 + lbl_14_bss_40 && lbl_14_bss_F8 > 0) {
-        lbl_14_bss_F8--;
-        lbl_14_bss_8--;
-        fn_1_4FD64();
-        fn_14_D914(lbl_14_bss_F8);
+        pilotpoint_rank_up_timer--;
+        pilotpoint_result_frame--;
+        sprite_draw_buffer();
+        pilotpoint_draw_pilot_rank_up(pilotpoint_rank_up_timer);
+    } else if (pilotpoint_result_frame >= 90.0 + pilotpoint_count_end_frame && pilotpoint_points_reached_timer > 0) {
+        pilotpoint_points_reached_timer--;
+        pilotpoint_result_frame--;
+        sprite_draw_buffer();
+        pilotpoint_draw_points_reached(pilotpoint_points_reached_timer);
+    } else if (pilotpoint_result_frame >= 90.0 + pilotpoint_count_end_frame && pilotpoint_title_promoted_timer > 0) {
+        pilotpoint_title_promoted_timer--;
+        pilotpoint_result_frame--;
+        sprite_draw_buffer();
+        pilotpoint_draw_pilot_title_promoted(pilotpoint_title_promoted_timer);
+    } else if (pilotpoint_result_frame >= 90.0 + pilotpoint_count_end_frame && pilotpoint_title_up_timer > 0) {
+        pilotpoint_title_up_timer--;
+        pilotpoint_result_frame--;
+        sprite_draw_buffer();
+        pilotpoint_draw_pilot_title_up(pilotpoint_title_up_timer);
     }
 
-    if (lbl_14_bss_4 == 0 && ((lbl_1_bss_D58.pressed.buttons >> 8) & 1)) {
-        if (lbl_14_bss_8 < 30.0 + lbl_14_bss_40) {
-            lbl_14_bss_8 = 2.0 + (30.0 + lbl_14_bss_40);
-            lbl_14_bss_0 = 540 - lbl_14_bss_8;
-            for (i = 0, row = lbl_14_data_2DA8; i < 14; i++, row++) {
+    if (pilotpoint_result_skipped == 0 && ((pad_any_buttons.pressed.buttons >> 8) & 1)) {
+        if (pilotpoint_result_frame < 30.0 + pilotpoint_count_end_frame) {
+            pilotpoint_result_frame = 2.0 + (30.0 + pilotpoint_count_end_frame);
+            pilotpoint_submode_timer = 540 - pilotpoint_result_frame;
+            for (i = 0, row = pilotpoint_score_rows; i < 14; i++, row++) {
                 s32 index = row->index;
-                score = &lbl_14_data_2C20[index];
+                score = &pilotpoint_score_counters[index];
                 if (index != 11 && (u32)(index - 12) > 1) {
-                    score->cur += score->prev;
-                    scores[11].cur += score->prev;
-                    score->prev = 0;
+                    score->cur += score->remaining;
+                    scores[11].cur += score->remaining;
+                    score->remaining = 0;
                 }
             }
-            for (i = 0, row = lbl_14_data_2DA8; i < 14; i++, row++) {
+            for (i = 0, row = pilotpoint_score_rows; i < 14; i++, row++) {
                 if (row->index == 11 || row->index == 12 || row->index == 13) {
                     if (scores[11].cur > 0) {
-                        lbl_14_data_2C20[12].cur += scores[11].cur;
-                        lbl_14_bss_48 += scores[11].cur;
+                        pilotpoint_score_counters[12].cur += scores[11].cur;
+                        pilotpoint_points += scores[11].cur;
                         scores[11].step = 0;
                         scores[11].cur = 0;
                     } else {
-                        lbl_14_data_2C20[12].cur += scores[11].cur;
-                        lbl_14_bss_48 += scores[11].cur;
+                        pilotpoint_score_counters[12].cur += scores[11].cur;
+                        pilotpoint_points += scores[11].cur;
                         scores[11].step = 0;
                         scores[11].cur = 0;
                     }
                 }
             }
-            oldFlags = lbl_1_bss_8B3A0.flags;
-            lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
-            fn_1_12F1E8(lbl_14_bss_0);
-            lbl_1_bss_8B3A0.flags = oldFlags;
+            oldFlags = race_select.flags;
+            race_select.flags = oldFlags | 0x40000000;
+            sels_set_time_limit(pilotpoint_submode_timer);
+            race_select.flags = oldFlags;
         } else {
-            lbl_14_bss_4 = 1;
-            oldFlags = lbl_1_bss_8B3A0.flags;
-            lbl_1_bss_8B3A0.flags = oldFlags | 0x40000000;
-            fn_1_12F1E8(0);
-            lbl_1_bss_8B3A0.flags = oldFlags;
+            pilotpoint_result_skipped = 1;
+            oldFlags = race_select.flags;
+            race_select.flags = oldFlags | 0x40000000;
+            sels_set_time_limit(0);
+            race_select.flags = oldFlags;
         }
     }
 
-    lbl_14_bss_8++;
-    if (scores[11].cur == 0 && lbl_14_bss_8 >= 30.0 + lbl_14_bss_40 && lbl_14_bss_F0 <= 0 &&
-        lbl_14_bss_50 <= 0 && lbl_14_bss_F4 <= 0 && lbl_14_bss_F8 <= 0 && lbl_14_bss_0 > 120) {
-        lbl_14_bss_0 = 120;
+    pilotpoint_result_frame++;
+    if (scores[11].cur == 0 && pilotpoint_result_frame >= 30.0 + pilotpoint_count_end_frame && pilotpoint_rank_up_timer <= 0 &&
+        pilotpoint_points_reached_timer <= 0 && pilotpoint_title_promoted_timer <= 0 && pilotpoint_title_up_timer <= 0 && pilotpoint_submode_timer > 120) {
+        pilotpoint_submode_timer = 120;
     }
-    if (lbl_14_bss_4 != 0 || lbl_14_bss_0 <= 0) {
-        if (lbl_14_bss_4C != 0) {
-            lbl_1_bss_96A = SCENE_ID(0xAE);
+    if (pilotpoint_result_skipped != 0 || pilotpoint_submode_timer <= 0) {
+        if (pilotpoint_points_reached != 0) {
+            mode_next_submode = SCENE_ID(0xAE);
         } else {
-            fn_14_1090_Result result;
-            result.unk_4 = 0;
-            result.unk_0 = 0;
-            if (lbl_1_bss_7180C != 0 && fn_1_B7F58(&result) != 0) {
-                lbl_1_bss_96A = SCENE_ID(0xB0);
-                lbl_1_bss_6EAB4 |= 0x28;
-            } else if (fn_14_DF70() == 0) {
-                lbl_1_bss_96A = SCENE_ID(0xB2);
-                lbl_1_bss_6EAB4 |= 0x28;
+            PPCardSerial result;
+            result.serial_low = 0;
+            result.serial_high = 0;
+            if (memcard_enabled != 0 && memcard_get_game_card_serial(&result) != 0) {
+                mode_next_submode = SCENE_ID(0xB0);
+                sound_fade_flags |= 0x28;
+            } else if (pilotpoint_has_password() == 0) {
+                mode_next_submode = SCENE_ID(0xB2);
+                sound_fade_flags |= 0x28;
             } else {
-                lbl_1_bss_96A = SCENE_ID(0xAF);
-                lbl_1_bss_6EAB4 |= 0x20;
+                mode_next_submode = SCENE_ID(0xAF);
+                sound_fade_flags |= 0x20;
             }
         }
     }
 }
-/* fzgx:end fn_14_1090 */
+/* fzgx:end pilotpoint_result_point_main */
 
-/* fzgx:begin fn_14_258C */
-s32 lbl_14_bss_10C = 0;
+/* fzgx:begin pilotpoint_result_point_exit */
+s32 pilotpoint_garage_confirm_pressed = 0;
 
-// fn_14_258C: empty in retail (single blr).
+// pilotpoint_result_point_exit: empty in retail (single blr).
 
-void fn_14_258C(void) {
+void pilotpoint_result_point_exit(void) {
 }
-/* fzgx:end fn_14_258C */
+/* fzgx:end pilotpoint_result_point_exit */
 
-/* fzgx:begin fn_14_2590 */
-/* narrower than archive.c's definitions (s32 fn_1_128B00, u32 fn_14_DC2C): retail passes and compares the
+/* fzgx:begin pilotpoint_init_offers */
+/* narrower than archive.c's definitions (s32 ax_get_default_part_or_car, u32 pilotpoint_get_player_index): retail passes and compares the
  * results without re-extending them, so they are declared as the values they hold */
 
-/* fills lbl_14_bss_110's eight entries from .data 0x2AB4: each flag-8 entry gets a random id of its category
- * (fn_1_14D5CC) not among the three fn_1_128B60 returned for it, each flag-0x10 entry a random fn_1_14D670 id;
- * then sets a random stock colour (0-3) on the current garage record (fn_1_12B4EC) and the record copy at
- * lbl_14_bss_180. The declaration order gives retail's callee-saved registers. */
+/* fills pilotpoint_exchange's eight entries from .data 0x2AB4: each flag-8 entry gets a random id of its category
+ * (parts_get_random_flagged) not among the three ax_get_random_parts_and_car returned for it, each flag-0x10 entry a random car_get_random_non_default id;
+ * then sets a random stock colour (0-3) on the current garage record (sels_set_default_part_colors) and the record copy at
+ * pilotpoint_preview_record. The declaration order gives retail's callee-saved registers. */
 
-void fn_14_2590(void) {
+void pilotpoint_init_offers(void) {
     s16 m;
     u8 ids[3][3];
-    s16 count10;
+    s16 pilot_count;
     s16 i;
     s16 k;
     s16 j;
     u8 machine;
     u32 used[3];
-    s16 count8;
+    s16 part_count;
     s16 n;
     MachineRecord *rec;
     u32 mask;
 
-    mask = lbl_14_data_2F30;
-    count8 = 0;
-    count10 = 0;
-    fn_80008BEC(used, 0, sizeof(used));
-    fn_80008BEC(ids, 0, sizeof(ids));
-    fn_1_128B60(&ids[0][0], &ids[0][1], &ids[0][2], &ids[1][0], &ids[1][1], &ids[1][2], &ids[2][0], &ids[2][1], &ids[2][2], &machine);
-    ids[0][0] = fn_1_14F270(ids[0][0], 0, mask);
-    ids[0][1] = fn_1_14F270(ids[0][1], 0, mask);
-    ids[0][2] = fn_1_14F270(ids[0][2], 0, mask);
-    ids[1][0] = fn_1_14F270(ids[1][0], 1, mask);
-    ids[1][1] = fn_1_14F270(ids[1][1], 1, mask);
-    ids[1][2] = fn_1_14F270(ids[1][2], 1, mask);
-    ids[2][0] = fn_1_14F270(ids[2][0], 2, mask);
-    ids[2][1] = fn_1_14F270(ids[2][1], 2, mask);
-    ids[2][2] = fn_1_14F270(ids[2][2], 2, mask);
+    mask = pilotpoint_part_flag_mask;
+    part_count = 0;
+    pilot_count = 0;
+    mem_util_set(used, 0, sizeof(used));
+    mem_util_set(ids, 0, sizeof(ids));
+    ax_get_random_parts_and_car(&ids[0][0], &ids[0][1], &ids[0][2], &ids[1][0], &ids[1][1], &ids[1][2], &ids[2][0], &ids[2][1], &ids[2][2], &machine);
+    ids[0][0] = parts_get_flagged_part_of_kind(ids[0][0], 0, mask);
+    ids[0][1] = parts_get_flagged_part_of_kind(ids[0][1], 0, mask);
+    ids[0][2] = parts_get_flagged_part_of_kind(ids[0][2], 0, mask);
+    ids[1][0] = parts_get_flagged_part_of_kind(ids[1][0], 1, mask);
+    ids[1][1] = parts_get_flagged_part_of_kind(ids[1][1], 1, mask);
+    ids[1][2] = parts_get_flagged_part_of_kind(ids[1][2], 1, mask);
+    ids[2][0] = parts_get_flagged_part_of_kind(ids[2][0], 2, mask);
+    ids[2][1] = parts_get_flagged_part_of_kind(ids[2][1], 2, mask);
+    ids[2][2] = parts_get_flagged_part_of_kind(ids[2][2], 2, mask);
 
-    fn_80008BEC(&lbl_14_bss_110, 0, sizeof(lbl_14_bss_110));
-    fn_80008BA8(lbl_14_bss_110.unk_8, lbl_14_data_2AB4, sizeof(lbl_14_bss_110.unk_8));
-    for (k = 0; k < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); k++) {
-        if (lbl_14_bss_110.unk_8[k].unk_4 & 8) {
-            count8++;
+    mem_util_set(&pilotpoint_exchange, 0, sizeof(pilotpoint_exchange));
+    mem_util_copy(pilotpoint_exchange.offers, pilotpoint_offer_templates, sizeof(pilotpoint_exchange.offers));
+    for (k = 0; k < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); k++) {
+        if (pilotpoint_exchange.offers[k].flags & 8) {
+            part_count++;
         }
-        if (lbl_14_bss_110.unk_8[k].unk_4 & 0x10) {
-            count10++;
+        if (pilotpoint_exchange.offers[k].flags & 0x10) {
+            pilot_count++;
         }
     }
-    lbl_14_bss_110.unk_6 = 1;
-    lbl_14_bss_110.unk_0 |= 0x80000000;
-    lbl_14_bss_160 = count8 / 3;
-    lbl_14_bss_162 = count10;
-    lbl_14_bss_164 = lbl_14_bss_160 + 1;
-    lbl_14_bss_166 = lbl_14_bss_162 + 1;
+    pilotpoint_exchange.return_cursor = 1;
+    pilotpoint_exchange.flags |= 0x80000000;
+    pilotpoint_offer_part_set_count = part_count / 3;
+    pilotpoint_offer_pilot_count = pilot_count;
+    pilotpoint_part_model_count = pilotpoint_offer_part_set_count + 1;
+    pilotpoint_pilot_model_count = pilotpoint_offer_pilot_count + 1;
 
     k = 0;
-    for (i = 0; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 8) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
+        if (pilotpoint_exchange.offers[i].flags & 8) {
             do {
-                lbl_14_bss_110.unk_8[i].unk_0 = fn_1_14D5CC(k, mask, 0x10000000);
-            } while (lbl_14_bss_110.unk_8[i].unk_0 == ids[k][0] ||
-                     lbl_14_bss_110.unk_8[i].unk_0 == ids[k][1] ||
-                     lbl_14_bss_110.unk_8[i].unk_0 == ids[k][2] ||
-                     lbl_14_bss_110.unk_8[i].unk_0 == fn_1_14F270(fn_1_128B00(k), k, mask) ||
-                     (used[k] & (1 << fn_1_14F19C(lbl_14_bss_110.unk_8[i].unk_0, k, mask))));
-            used[k] |= 1 << fn_1_14F19C(lbl_14_bss_110.unk_8[i].unk_0, k, mask);
-            if (lbl_14_bss_110.unk_8[i].unk_4 & 0x20) {
+                pilotpoint_exchange.offers[i].id = parts_get_random_flagged(k, mask, 0x10000000);
+            } while (pilotpoint_exchange.offers[i].id == ids[k][0] ||
+                     pilotpoint_exchange.offers[i].id == ids[k][1] ||
+                     pilotpoint_exchange.offers[i].id == ids[k][2] ||
+                     pilotpoint_exchange.offers[i].id == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(k), k, mask) ||
+                     (used[k] & (1 << parts_get_flagged_index_in_kind(pilotpoint_exchange.offers[i].id, k, mask))));
+            used[k] |= 1 << parts_get_flagged_index_in_kind(pilotpoint_exchange.offers[i].id, k, mask);
+            if (pilotpoint_exchange.offers[i].flags & 0x20) {
                 k++;
             }
         }
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x10) {
+        if (pilotpoint_exchange.offers[i].flags & 0x10) {
             do {
-                lbl_14_bss_110.unk_8[i].unk_0 = fn_1_14D670();
-            } while (lbl_14_bss_110.unk_8[i].unk_0 == fn_1_128B00(3) ||
-                     lbl_14_bss_110.unk_8[i].unk_0 == machine);
+                pilotpoint_exchange.offers[i].id = car_get_random_non_default();
+            } while (pilotpoint_exchange.offers[i].id == ax_get_default_part_or_car(3) ||
+                     pilotpoint_exchange.offers[i].id == machine);
         }
     }
 
-    ids[0][0] = lbl_14_bss_110.unk_8[1].unk_0;
-    ids[0][1] = lbl_14_bss_110.unk_8[2].unk_0;
-    ids[1][0] = lbl_14_bss_110.unk_8[3].unk_0;
-    ids[1][1] = lbl_14_bss_110.unk_8[4].unk_0;
-    ids[2][0] = lbl_14_bss_110.unk_8[5].unk_0;
-    ids[2][1] = lbl_14_bss_110.unk_8[6].unk_0;
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    n = (lbl_801A63C0 >> 16) & 3;
+    ids[0][0] = pilotpoint_exchange.offers[1].id;
+    ids[0][1] = pilotpoint_exchange.offers[2].id;
+    ids[1][0] = pilotpoint_exchange.offers[3].id;
+    ids[1][1] = pilotpoint_exchange.offers[4].id;
+    ids[2][0] = pilotpoint_exchange.offers[5].id;
+    ids[2][1] = pilotpoint_exchange.offers[6].id;
+    game_rand_seed = game_rand_seed * 0x676A4B6B + 0x33CB;
+    n = (game_rand_seed >> 16) & 3;
 
-    rec = fn_1_36AD0() + fn_14_DC2C();
+    rec = game_get_machine_records_ptr() + pilotpoint_get_player_index();
     rec->flags |= (1U << 31) | (1U << 30);
     for (k = 0; k < 3; k++) {
-        rec->parts[k].id = fn_1_14F270(fn_1_128B00(k), k, mask);
+        rec->parts[k].id = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(k), k, mask);
     }
-    fn_1_12B4EC(fn_14_DC2C(), n);
+    sels_set_default_part_colors(pilotpoint_get_player_index(), n);
 
     for (k = 0; k < 3; k++) {
         for (j = 0; j < 0x19; j++) {
-            if (!(fn_1_14D6D8(fn_1_14F270(j, k, mask)) & 0x80000000)) {
+            if (!(parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & 0x80000000)) {
                 continue;
             }
-            if (fn_1_14D6D8(fn_1_14F270(j, k, mask)) & 0x10000000) {
+            if (parts_get_flags(parts_get_flagged_part_of_kind(j, k, mask)) & 0x10000000) {
                 continue;
             }
-            lbl_14_bss_180.parts[k].id = fn_1_14F270(j, k, mask);
+            pilotpoint_preview_record.parts[k].id = parts_get_flagged_part_of_kind(j, k, mask);
             for (m = 0; m < 1; m++) {
-                lbl_14_bss_180.parts[k].colors[m] =
-                    fn_1_151BE8(lbl_14_bss_180.parts[k].id, n % 4 + m);
+                pilotpoint_preview_record.parts[k].colors[m] =
+                    parts_get_default_color(pilotpoint_preview_record.parts[k].id, n % 4 + m);
             }
             break;
         }
     }
-    lbl_14_bss_180.flags |= (1U << 31) | (1U << 30);
+    pilotpoint_preview_record.flags |= (1U << 31) | (1U << 30);
 
     switch (n) {
     case 0:
-        lbl_14_data_2F44 = 0x80000000;
+        pilotpoint_pilot_color_mask = 0x80000000;
         break;
     case 1:
-        lbl_14_data_2F44 = 0x40000000;
+        pilotpoint_pilot_color_mask = 0x40000000;
         break;
     case 2:
-        lbl_14_data_2F44 = 0x20000000;
+        pilotpoint_pilot_color_mask = 0x20000000;
         break;
     case 3:
-        lbl_14_data_2F44 = 0x10000000;
+        pilotpoint_pilot_color_mask = 0x10000000;
         break;
     default:
-        lbl_14_data_2F44 = 0x80000000;
+        pilotpoint_pilot_color_mask = 0x80000000;
         break;
     }
-    fn_14_315C(0xF);
+    pilotpoint_set_flash_time(0xF);
 }
-/* fzgx:end fn_14_2590 */
+/* fzgx:end pilotpoint_init_offers */
 
 /* The allocated record table, typed.
- * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; fn_14_2AFC and fn_14_6758 read it
- * through this and fn_14_4008 casts it in place, which is the only combination found that matches all three. */
-static inline MachineParts *pilotpoint_records(void) {
-    return lbl_14_bss_8340;
+ * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; pilotpoint_collect_exchange_results and pilotpoint_draw_machine_specs read it
+ * through this and pilotpoint_preview_machine_view_callback casts it in place, which is the only combination found that matches all three. */
+static inline MachineParts *pilotpoint_get_preview_part_models(void) {
+    return pilotpoint_preview_part_models;
 }
-/* fzgx:begin fn_14_2AFC */
-void fn_14_2AFC(void) {
-    s32 v5;
-    s16 loc_10[6];
+/* fzgx:begin pilotpoint_collect_exchange_results */
+void pilotpoint_collect_exchange_results(void) {
+    s32 unused_int;
+    s16 ids[6];
     s16 loc_C[2];
     s16 loc_A;
-    s16 loc_8;
-    u8 * t9;
-    fn_14_316C(loc_C, &loc_A, &loc_8);
-    loc_C[0] = pilotpoint_records()[loc_C[0]][0].index;
-    loc_A = pilotpoint_records()[loc_A][1].index;
-    loc_8 = pilotpoint_records()[loc_8][2].index;
-    fn_14_342C();
-    fn_14_3230(loc_C, &loc_A, &loc_8);
+    s16 booster_part;
+    u8 * unused_byte_ptr;
+    pilotpoint_get_preview_part_slots(loc_C, &loc_A, &booster_part);
+    loc_C[0] = pilotpoint_get_preview_part_models()[loc_C[0]][0].index;
+    loc_A = pilotpoint_get_preview_part_models()[loc_A][1].index;
+    booster_part = pilotpoint_get_preview_part_models()[booster_part][2].index;
+    pilotpoint_get_preview_pilot();
+    pilotpoint_get_replaced_part_slots(loc_C, &loc_A, &booster_part);
     if (loc_C[0] != 15) {
-        loc_C[0] = pilotpoint_records()[loc_C[0]][0].index;
+        loc_C[0] = pilotpoint_get_preview_part_models()[loc_C[0]][0].index;
     }
     if (loc_A != 15) {
-        loc_A = pilotpoint_records()[loc_A][1].index;
+        loc_A = pilotpoint_get_preview_part_models()[loc_A][1].index;
     }
-    if (loc_8 != 15) {
-        loc_8 = pilotpoint_records()[loc_8][2].index;
+    if (booster_part != 15) {
+        booster_part = pilotpoint_get_preview_part_models()[booster_part][2].index;
     }
-    fn_14_34A8();
-    loc_10[0] = 75;
-    loc_10[1] = 75;
-    loc_10[2] = 75;
-    fn_14_32DC(loc_10);
-    loc_10[0] = 75;
-    loc_10[1] = 75;
-    loc_10[2] = 75;
-    loc_10[3] = 75;
-    loc_10[4] = 75;
-    loc_10[5] = 75;
-    fn_14_3334(loc_10);
-    loc_10[0] = 41;
-    fn_14_3384(loc_10);
-    loc_10[0] = 41;
-    fn_14_33DC(loc_10);
-    fn_1_36AD0()[fn_14_DC2C() & 0xFF].flags |= (1U << 31) | (1U << 30);
+    pilotpoint_get_pilot_not_kept();
+    ids[0] = 75;
+    ids[1] = 75;
+    ids[2] = 75;
+    pilotpoint_get_bought_parts(ids);
+    ids[0] = 75;
+    ids[1] = 75;
+    ids[2] = 75;
+    ids[3] = 75;
+    ids[4] = 75;
+    ids[5] = 75;
+    pilotpoint_get_offer_parts(ids);
+    ids[0] = 41;
+    pilotpoint_get_bought_pilots(ids);
+    ids[0] = 41;
+    pilotpoint_get_offer_pilots(ids);
+    game_get_machine_records_ptr()[pilotpoint_get_player_index() & 0xFF].flags |= (1U << 31) | (1U << 30);
 }
-/* fzgx:end fn_14_2AFC */
+/* fzgx:end pilotpoint_collect_exchange_results */
 
-/* fzgx:begin fn_14_2C80 */
+/* fzgx:begin pilotpoint_load_offer_models */
 /* narrower than archive.c's s32 definition: retail passes the result on without re-extending it */
 
-/* sets up what fn_14_80B4 tears down: five fn_1_4630 blocks (pilotpoint.c lines 0x888-0x88D) sized by the
- * lbl_14_bss_160 counts, the slot table fn_1_14D8DC reads, and the elements at lbl_14_bss_8354 and *lbl_14_bss_8350
- * for each machine id (fn_1_12C930 gives its pilot's picture), each with a "RobExec" task (task_add, fn_1_3F8C).
- * The lbl_14_bss_8354 loop moves elem on by j + 1 elements per pass, as retail's accumulating add does. */
+/* sets up what pilotpoint_garage_exit tears down: five alloc_zeroed_from_heap blocks (pilotpoint.c lines 0x888-0x88D) sized by the
+ * pilotpoint_offer_part_set_count counts, the slot table parts_load_cars reads, and the elements at pilotpoint_current_pilot_models and *pilotpoint_offer_pilot_models
+ * for each machine id (sels_get_car_chara_id gives its pilot's picture), each with a "RobExec" task (task_add, event_set).
+ * The pilotpoint_current_pilot_models loop moves elem on by j + 1 elements per pass, as retail's accumulating add does. */
 
-void fn_14_2C80(void) {
+void pilotpoint_load_offer_models(void) {
     s16 np;
     u32 mask;
     u32 word;
@@ -1612,245 +1611,245 @@ void fn_14_2C80(void) {
     PartSelection slots[3];
     Rob *elem;
 
-    mask = lbl_14_data_2F30;
-    lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * sizeof(MachineParts), "pilotpoint.c", 0x888);
-    lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * sizeof(MachineParts), "pilotpoint.c", 0x889);
-    lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
-    lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(RenderView), "pilotpoint.c", 0x88B);
-    lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(fn_14_2C80_Rec), "pilotpoint.c", 0x88D);
+    mask = pilotpoint_part_flag_mask;
+    pilotpoint_preview_part_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x888);
+    pilotpoint_offer_part_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_part_model_count * sizeof(MachineParts), "pilotpoint.c", 0x889);
+    pilotpoint_offer_part_views = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_part_set_count * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
+    pilotpoint_offer_pilot_views = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(RenderView), "pilotpoint.c", 0x88B);
+    pilotpoint_offer_pilot_models = alloc_zeroed_from_heap(__OSCurrHeap, pilotpoint_offer_pilot_count * sizeof(PPPilotModels), "pilotpoint.c", 0x88D);
 
-    word = lbl_14_data_2F38;
+    word = pilotpoint_part_lod_mask;
     for (j = 0; j < 3; j++) {
-        slots[0].indices[j] = fn_1_14F270(fn_1_128B00(j), j, mask);
+        slots[0].indices[j] = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(j), j, mask);
     }
     slots[0].lod_mask = word;
-    machine = fn_1_128B00(j);
+    machine = ax_get_default_part_or_car(j);
 
     np = 0;
     j = 1;
     col = 0;
-    for (i = 0; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 8) {
-            slots[j].indices[col] = lbl_14_bss_110.unk_8[i].unk_0;
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
+        if (pilotpoint_exchange.offers[i].flags & 8) {
+            slots[j].indices[col] = pilotpoint_exchange.offers[i].id;
             slots[j].lod_mask = word;
-            if (lbl_14_bss_110.unk_8[i].unk_4 & 0x20) {
+            if (pilotpoint_exchange.offers[i].flags & 0x20) {
                 j = 1;
                 col++;
             } else {
                 j++;
             }
         }
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x10) {
-            machines[np] = lbl_14_bss_110.unk_8[i].unk_0;
+        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+            machines[np] = pilotpoint_exchange.offers[i].id;
             np++;
         }
     }
-    fn_1_14D8DC(slots, *(MachineParts *)lbl_14_bss_8340, lbl_14_bss_164);
-    fn_1_14D8DC(slots, *lbl_14_bss_8344, lbl_14_bss_164);
+    parts_load_cars(slots, *(MachineParts *)pilotpoint_preview_part_models, pilotpoint_part_model_count);
+    parts_load_cars(slots, *pilotpoint_offer_part_models, pilotpoint_part_model_count);
 
     {
         char name[8] = "CAR_SEL";
 
-        elem = lbl_14_bss_8354;
+        elem = pilotpoint_current_pilot_models;
         n = 0;
-        fn_1_8F198(elem, fn_1_12C930(machine), lbl_14_data_2F40, lbl_14_data_2F44);
-        fn_1_435C(lbl_14_bss_1C);
-        lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
-        fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
-        for (j = 0; j < fn_1_12CB04(machine); j++) {
+        rob_load(elem, sels_get_car_chara_id(machine), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
+        event_set_manager(pilotpoint_calc_event_manager);
+        pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+        rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
+        for (j = 0; j < sels_get_partner_num(machine); j++) {
             elem = &elem[j] + 1;
-            fn_1_8F198(elem, fn_1_12CCB0(machine, j), lbl_14_data_2F40, lbl_14_data_2F44);
-            fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
-            fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
+            rob_load(elem, sels_get_partner_chara_id(machine, j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
+            event_set_manager(pilotpoint_calc_event_manager);
+            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         }
-        for (i = 0; i < lbl_14_bss_162; i++) {
-            elem = lbl_14_bss_8350[i].unk_0;
-            fn_1_8F198(elem, fn_1_12C930(machines[i]), lbl_14_data_2F40, lbl_14_data_2F44);
-            fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
-            fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
-            for (j = 0; j < fn_1_12CB04(machines[i]); j++) {
-                elem = &lbl_14_bss_8350[i].unk_0[j] + 1;
-                fn_1_8F198(elem, fn_1_12CCB0(machines[i], j), lbl_14_data_2F40, lbl_14_data_2F44);
-                fn_1_435C(lbl_14_bss_1C);
-                lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
-                fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
+        for (i = 0; i < pilotpoint_offer_pilot_count; i++) {
+            elem = pilotpoint_offer_pilot_models[i].robs;
+            rob_load(elem, sels_get_car_chara_id(machines[i]), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
+            event_set_manager(pilotpoint_calc_event_manager);
+            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
+            for (j = 0; j < sels_get_partner_num(machines[i]); j++) {
+                elem = &pilotpoint_offer_pilot_models[i].robs[j] + 1;
+                rob_load(elem, sels_get_partner_chara_id(machines[i], j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
+                event_set_manager(pilotpoint_calc_event_manager);
+                pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+                rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             }
         }
     }
 
-    fn_1_12BF7C(lbl_14_bss_8348, lbl_14_bss_160 * 3, (fn_1_A5D88() >> 2) & 0x3FFF, 0x78);
-    fn_1_12BF7C(lbl_14_bss_834C, lbl_14_bss_162, (fn_1_A5D88() >> 2) & 0x3FFF, 0x78);
-    fn_1_12BF7C(lbl_14_bss_91F4, 1, fn_1_A5D88(), 0x1E0);
-    fn_1_12BF7C(lbl_14_bss_9258, 1, (fn_1_A5D88() >> 1) & 0x7FFF, 0xF0);
+    sels_init_views(pilotpoint_offer_part_views, pilotpoint_offer_part_set_count * 3, (screen_get_fb_width() >> 2) & 0x3FFF, 0x78);
+    sels_init_views(pilotpoint_offer_pilot_views, pilotpoint_offer_pilot_count, (screen_get_fb_width() >> 2) & 0x3FFF, 0x78);
+    sels_init_views(pilotpoint_machine_view, 1, screen_get_fb_width(), 0x1E0);
+    sels_init_views(pilotpoint_pilot_view, 1, (screen_get_fb_width() >> 1) & 0x7FFF, 0xF0);
 }
-/* fzgx:end fn_14_2C80 */
+/* fzgx:end pilotpoint_load_offer_models */
 
-/* fzgx:begin fn_14_315C */
-void fn_14_315C(u32 arg0) {
-    lbl_14_bss_110.unk_4C = arg0;
+/* fzgx:begin pilotpoint_set_flash_time */
+void pilotpoint_set_flash_time(u32 flash_time) {
+    pilotpoint_exchange.flash_time = flash_time;
 }
-/* fzgx:end fn_14_315C */
+/* fzgx:end pilotpoint_set_flash_time */
 
-/* fzgx:begin fn_14_316C */
-void fn_14_316C(s16 *arg0, s16 *arg1, s16 *arg2) {
-    s16 v8;
-    s16 v5;
+/* fzgx:begin pilotpoint_get_preview_part_slots */
+void pilotpoint_get_preview_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *booster_slot) {
+    s16 kind;
+    s16 part_slot;
     u32 flags;
     s16 i;
-    s16 v1;
-    s16 v0;
+    s16 part_index;
+    s16 cursor_index;
 
-    v0 = lbl_14_bss_110.unk_4;
-    *arg0 = *arg1 = *arg2 = 0;
-    v1 = 0;
+    cursor_index = pilotpoint_exchange.cursor;
+    *body_slot = *cockpit_slot = *booster_slot = 0;
+    part_index = 0;
     i = 0;
 
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x8) != 0) {
-            if ((flags & 0x40) != 0 || i == v0) {
-                v8 = v1 / lbl_14_bss_160;
-                v5 = v1 % lbl_14_bss_160 + 1;
-                switch (v8) {
+            if ((flags & 0x40) != 0 || i == cursor_index) {
+                kind = part_index / pilotpoint_offer_part_set_count;
+                part_slot = part_index % pilotpoint_offer_part_set_count + 1;
+                switch (kind) {
                 case 0:
-                    *arg0 = v5;
+                    *body_slot = part_slot;
                     break;
                 case 1:
-                    *arg1 = v5;
+                    *cockpit_slot = part_slot;
                     break;
                 case 2:
-                    *arg2 = v5;
+                    *booster_slot = part_slot;
                     break;
                 }
             }
-            v1++;
+            part_index++;
         }
         i++;
     }
 }
-/* fzgx:end fn_14_316C */
+/* fzgx:end pilotpoint_get_preview_part_slots */
 
-/* fzgx:begin fn_14_3230 */
-void fn_14_3230(s16 *arg0, s16 *arg1, s16 *arg2) {
-    s16 count;
+/* fzgx:begin pilotpoint_get_replaced_part_slots */
+void pilotpoint_get_replaced_part_slots(s16 *body_slot, s16 *cockpit_slot, s16 *booster_slot) {
+    s16 offer_index;
     s16 index;
 
     index = 0;
-    count = 0;
+    offer_index = 0;
 
-    *arg2 = 15;
-    *arg1 = 15;
-    *arg0 = 15;
+    *booster_slot = 15;
+    *cockpit_slot = 15;
+    *body_slot = 15;
 
-    while (count < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        if ((lbl_14_bss_110.unk_8[count].unk_4 & 0x8) && (lbl_14_bss_110.unk_8[count].unk_4 & 0x40)) {
-            s16 quotient = index / lbl_14_bss_160;
+    while (offer_index < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        if ((pilotpoint_exchange.offers[offer_index].flags & 0x8) && (pilotpoint_exchange.offers[offer_index].flags & 0x40)) {
+            s16 quotient = index / pilotpoint_offer_part_set_count;
             switch (quotient) {
             case 0:
-                *arg0 = 0;
+                *body_slot = 0;
                 break;
             case 1:
-                *arg1 = 0;
+                *cockpit_slot = 0;
                 break;
             case 2:
-                *arg2 = 0;
+                *booster_slot = 0;
                 break;
             }
         }
-        index++, count++;
+        index++, offer_index++;
     }
 }
-/* fzgx:end fn_14_3230 */
+/* fzgx:end pilotpoint_get_replaced_part_slots */
 
-/* fzgx:begin fn_14_32DC */
-s16 fn_14_32DC(s16 *out) {
+/* fzgx:begin pilotpoint_get_bought_parts */
+s16 pilotpoint_get_bought_parts(s16 *out) {
     s16 i;
     s16 count;
 
     count = 0;
     i = 0;
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        if ((lbl_14_bss_110.unk_8[i].unk_4 & 0x8) && (lbl_14_bss_110.unk_8[i].unk_4 & 0x40)) {
-            out[count++] = lbl_14_bss_110.unk_8[i].unk_0;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        if ((pilotpoint_exchange.offers[i].flags & 0x8) && (pilotpoint_exchange.offers[i].flags & 0x40)) {
+            out[count++] = pilotpoint_exchange.offers[i].id;
         }
         i++;
     }
     return count;
 }
-/* fzgx:end fn_14_32DC */
+/* fzgx:end pilotpoint_get_bought_parts */
 
-/* fzgx:begin fn_14_3334 */
-s16 fn_14_3334(s16 *out) {
+/* fzgx:begin pilotpoint_get_offer_parts */
+s16 pilotpoint_get_offer_parts(s16 *out) {
     s16 i;
     s16 count;
 
     count = 0;
     i = 0;
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x8) {
-            out[count++] = lbl_14_bss_110.unk_8[i].unk_0;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        if (pilotpoint_exchange.offers[i].flags & 0x8) {
+            out[count++] = pilotpoint_exchange.offers[i].id;
         }
         i++;
     }
     return count;
 }
-/* fzgx:end fn_14_3334 */
+/* fzgx:end pilotpoint_get_offer_parts */
 
-/* fzgx:begin fn_14_3384 */
-s16 fn_14_3384(s16 *out) {
+/* fzgx:begin pilotpoint_get_bought_pilots */
+s16 pilotpoint_get_bought_pilots(s16 *out) {
     s16 i;
     s16 count;
     u32 flags;
 
     count = 0;
     i = 0;
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
-            out[count++] = lbl_14_bss_110.unk_8[i].unk_0;
+            out[count++] = pilotpoint_exchange.offers[i].id;
         }
         i++;
     }
     return count;
 }
-/* fzgx:end fn_14_3384 */
+/* fzgx:end pilotpoint_get_bought_pilots */
 
-/* fzgx:begin fn_14_33DC */
-s16 fn_14_33DC(s16 *out) {
+/* fzgx:begin pilotpoint_get_offer_pilots */
+s16 pilotpoint_get_offer_pilots(s16 *out) {
     s16 i;
     s16 count;
 
     count = 0;
     i = 0;
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x10) {
-            out[count++] = lbl_14_bss_110.unk_8[i].unk_0;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+            out[count++] = pilotpoint_exchange.offers[i].id;
         }
         i++;
     }
     return count;
 }
-/* fzgx:end fn_14_33DC */
+/* fzgx:end pilotpoint_get_offer_pilots */
 
-/* fzgx:begin fn_14_342C */
-Rob *fn_14_342C(void) {
+/* fzgx:begin pilotpoint_get_preview_pilot */
+Rob *pilotpoint_get_preview_pilot(void) {
     Rob *result;
     u32 flags;
     s16 i;
     s16 count;
     s16 target;
 
-    target = lbl_14_bss_110.unk_4;
-    result = lbl_14_bss_8354;
+    target = pilotpoint_exchange.cursor;
+    result = pilotpoint_current_pilot_models;
     count = 0;
 
-    for (i = 0; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
+        flags = pilotpoint_exchange.offers[i].flags;
         if (flags & 0x10) {
             if ((flags & 0x40) || i == target) {
-                result = &lbl_14_bss_8350->unk_0[count];
+                result = &pilotpoint_offer_pilot_models->robs[count];
                 break;
             }
             count++;
@@ -1858,135 +1857,135 @@ Rob *fn_14_342C(void) {
     }
     return result;
 }
-/* fzgx:end fn_14_342C */
+/* fzgx:end pilotpoint_get_preview_pilot */
 
-/* fzgx:begin fn_14_34A8 */
-Rob *fn_14_34A8(void) {
+/* fzgx:begin pilotpoint_get_pilot_not_kept */
+Rob *pilotpoint_get_pilot_not_kept(void) {
     Rob *result;
     u32 flags;
     s16 i;
 
-    result = lbl_14_bss_8350->unk_0;
+    result = pilotpoint_offer_pilot_models->robs;
     i = 0;
-    while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+        flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
-            result = lbl_14_bss_8354;
+            result = pilotpoint_current_pilot_models;
             break;
         }
         i++;
     }
     return result;
 }
-/* fzgx:end fn_14_34A8 */
+/* fzgx:end pilotpoint_get_pilot_not_kept */
 
-/* fzgx:begin fn_14_34FC */
-static inline s32 wrap34(s32 i, s32 min, s32 max) {
+/* fzgx:begin pilotpoint_garage_control */
+static inline s32 pilotpoint_wrap_index(s32 i, s32 min, s32 max) {
     return i > max ? min : i < min ? max : i;
 }
 
-static inline s32 available34(u32 flags) {
-    s16 price;
+static inline s32 pilotpoint_can_afford_offer(u32 flags) {
+    s16 cost;
     if (flags & 4) return 1;
-    if (flags & 8) price = 15000;
-    else if (flags & 16) price = 20000;
-    else price = -1;
-    if (price > 99900) return 0;
+    if (flags & 8) cost = 15000;
+    else if (flags & 16) cost = 20000;
+    else cost = -1;
+    if (cost > 99900) return 0;
     return 1;
 }
 
-u32 fn_14_34FC(void) {
-    fn_14_2590_Obj110 *sel;
-    f32 v0;
-    f32 v1;
+u32 pilotpoint_garage_control(void) {
+    PPExchange *sel;
+    f32 intro_timer;
+    f32 intro_fraction;
     s16 direction;
-    s16 horizontal;
+    s16 vertical;
     s16 old;
     s16 candidate;
     s16 count;
     s16 i;
     s16 parent;
     u32 result;
-    f64 v3;
+    f64 intro_fraction_abs;
 
-    sel = &lbl_14_bss_110;
-    v0 = lbl_14_bss_92BC;
-    v1 = (v0 - 10.0f) / 20.0f;
+    sel = &pilotpoint_exchange;
+    intro_timer = pilotpoint_garage_intro_timer;
+    intro_fraction = (intro_timer - 10.0f) / 20.0f;
     result = 0;
     direction = 0;
-    horizontal = 0;
-    old = sel->unk_4;
-    if (lbl_14_bss_92C0 == 1) {
-        if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || lbl_14_bss_92BC > 300) {
+    vertical = 0;
+    old = sel->cursor;
+    if (pilotpoint_garage_intro_shown == 1) {
+        if (((pad_buttons[0].pressed.buttons >> 8) & 1) || pilotpoint_garage_intro_timer > 300) {
             sound_se_play(0xA9010100);
-            lbl_14_bss_92C0 = 0;
-            lbl_14_bss_92BC = 0;
+            pilotpoint_garage_intro_shown = 0;
+            pilotpoint_garage_intro_timer = 0;
         }
         return 0;
     }
-    v3 = PPC_FABS(v1);
-    if (v3 <= 1.0 && v3 >= 0.0) return 0;
-    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) direction = 1;
-    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) direction--;
-    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) horizontal = -1;
-    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) horizontal++;
-    sel->unk_4 = wrap34(sel->unk_4 + direction, 0, 7);
-    while ((lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 1) || !available34(lbl_14_bss_110.unk_8[sel->unk_4].unk_4)) {
+    intro_fraction_abs = PPC_FABS(intro_fraction);
+    if (intro_fraction_abs <= 1.0 && intro_fraction_abs >= 0.0) return 0;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) direction = 1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) direction--;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) vertical = -1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) vertical++;
+    sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
+    while ((pilotpoint_exchange.offers[sel->cursor].flags & 1) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
         if (!direction) direction = 1;
-        sel->unk_4 = wrap34(sel->unk_4 + direction, 0, 7);
+        sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
     }
-    lbl_14_bss_110.unk_0 = (lbl_14_bss_110.unk_8[lbl_14_bss_110.unk_4].unk_4 & 4) ? (lbl_14_bss_110.unk_0 | 0x80000000) : (lbl_14_bss_110.unk_0 & 0x7FFFFFFF);
-    if (lbl_14_bss_110.unk_0 & 0x80000000) {
-        if (horizontal < 0) {
-            candidate = lbl_14_bss_110.unk_6;
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
+    if (pilotpoint_exchange.flags & 0x80000000) {
+        if (vertical < 0) {
+            candidate = pilotpoint_exchange.return_cursor;
             count = 0;
-            while ((lbl_14_bss_110.unk_8[candidate].unk_4 & 1) || !available34(lbl_14_bss_110.unk_8[candidate].unk_4)) {
-                candidate = wrap34(candidate + 1, 1, 7);
+            while ((pilotpoint_exchange.offers[candidate].flags & 1) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[candidate].flags)) {
+                candidate = pilotpoint_wrap_index(candidate + 1, 1, 7);
                 if (count > 10) { candidate = 0; break; }
                 count++;
             }
-            sel->unk_4 = candidate;
+            sel->cursor = candidate;
         }
-    } else if (horizontal > 0) {
-        lbl_14_bss_110.unk_6 = sel->unk_4;
-        sel->unk_4 = 0;
+    } else if (vertical > 0) {
+        pilotpoint_exchange.return_cursor = sel->cursor;
+        sel->cursor = 0;
     }
-    lbl_14_bss_110.unk_0 = (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 4) ? (lbl_14_bss_110.unk_0 | 0x80000000) : (lbl_14_bss_110.unk_0 & 0x7FFFFFFF);
-    if (sel->unk_4 != old) sound_se_play(0xA9010000);
-    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-        parent = sel->unk_4;
-        if (lbl_14_bss_110.unk_8[parent].unk_4 & 4) {
+    pilotpoint_exchange.flags = (pilotpoint_exchange.offers[sel->cursor].flags & 4) ? (pilotpoint_exchange.flags | 0x80000000) : (pilotpoint_exchange.flags & 0x7FFFFFFF);
+    if (sel->cursor != old) sound_se_play(0xA9010000);
+    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+        parent = sel->cursor;
+        if (pilotpoint_exchange.offers[parent].flags & 4) {
             result = 1;
             sound_se_play(0xA9010200);
-        } else if (available34(lbl_14_bss_110.unk_8[parent].unk_4) == 1) {
-            lbl_14_bss_110.unk_8[parent].unk_4 |= 0x40;
-            while (lbl_14_bss_110.unk_8[parent].unk_4 & 2) parent--;
-            lbl_14_bss_110.unk_8[parent].unk_4 |= 1;
-            lbl_14_bss_110.unk_48 = lbl_801A66A0;
-            lbl_14_bss_110.unk_0 &= ~0x60000000;
-            if (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 8) {
-                lbl_14_bss_110.unk_0 |= 0x40000000;
+        } else if (pilotpoint_can_afford_offer(pilotpoint_exchange.offers[parent].flags) == 1) {
+            pilotpoint_exchange.offers[parent].flags |= 0x40;
+            while (pilotpoint_exchange.offers[parent].flags & 2) parent--;
+            pilotpoint_exchange.offers[parent].flags |= 1;
+            pilotpoint_exchange.flash_start_frame = game_frame_count;
+            pilotpoint_exchange.flags &= ~0x60000000;
+            if (pilotpoint_exchange.offers[sel->cursor].flags & 8) {
+                pilotpoint_exchange.flags |= 0x40000000;
                 sound_se_play(0xA9110400);
             }
-            if (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 16) {
-                lbl_14_bss_110.unk_0 |= 0x20000000;
-                fn_1_A514C(lbl_14_bss_110.unk_8[sel->unk_4].unk_0);
+            if (pilotpoint_exchange.offers[sel->cursor].flags & 16) {
+                pilotpoint_exchange.flags |= 0x20000000;
+                sound_play_pilot_exchange_se(pilotpoint_exchange.offers[sel->cursor].id);
             }
         }
     }
-    for (i = 0; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
-        if (!(lbl_14_bss_110.unk_8[i].unk_4 & 1)) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
+        if (!(pilotpoint_exchange.offers[i].flags & 1)) {
             parent = i;
-            while (lbl_14_bss_110.unk_8[parent].unk_4 & 2) parent--;
-            if (lbl_14_bss_110.unk_8[parent].unk_4 & 1) lbl_14_bss_110.unk_8[i].unk_4 |= 1;
+            while (pilotpoint_exchange.offers[parent].flags & 2) parent--;
+            if (pilotpoint_exchange.offers[parent].flags & 1) pilotpoint_exchange.offers[i].flags |= 1;
         }
     }
     return result;
 }
-/* fzgx:end fn_14_34FC */
+/* fzgx:end pilotpoint_garage_control */
 
-/* fzgx:begin fn_14_3AE8 */
-s32 fn_14_3AE8(s16 *arg0) {
+/* fzgx:begin pilotpoint_offer_part_view_callback */
+s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
     PPVec *eye;
     s16 slot;
     s16 kind;
@@ -1996,124 +1995,124 @@ s32 fn_14_3AE8(s16 *arg0) {
     s32 v;
     s32 q;
     f32 sc;
-    f32 m0;
-    f32 m1;
+    f32 scaled_dir_x;
+    f32 scaled_dir_y;
     u32 ang;
 
-    v = *arg0;
-    q = v / lbl_14_bss_160;
+    v = *view_index;
+    q = v / pilotpoint_offer_part_set_count;
     kind = q;
-    slot = v - q * lbl_14_bss_160 + 1;
+    slot = v - q * pilotpoint_offer_part_set_count + 1;
 
-    eye = &lbl_14_bss_92C4.unk_4;
-    fn_80008BEC(eye, 0, sizeof(PPVec));
-    at = &lbl_14_bss_92C4.unk_10;
-    fn_80008BEC(at, 0, sizeof(PPVec));
+    eye = &pilotpoint_camera.eye;
+    mem_util_set(eye, 0, sizeof(PPVec));
+    at = &pilotpoint_camera.target;
+    mem_util_set(at, 0, sizeof(PPVec));
 
     if (kind == 0) {
         PPVec pos = {0.0f, 5.4117646f, -3.2470589f};
-        fn_80008BA8(eye, &pos, sizeof(PPVec));
+        mem_util_copy(eye, &pos, sizeof(PPVec));
     } else {
         PPVec pos = {0.0f, 5.0f, -3.0f};
-        fn_80008BA8(eye, &pos, sizeof(PPVec));
+        mem_util_copy(eye, &pos, sizeof(PPVec));
     }
     {
         PPVec target = {0.0f, 0.0f, 0.0f};
-        fn_80008BA8(at, &target, sizeof(PPVec));
+        mem_util_copy(at, &target, sizeof(PPVec));
     }
-    fn_8006F038(eye, at, 0);
-    lbl_8006DCDC();
+    mathutil_mtxA_from_view_look_at_roll(eye, at, 0);
+    mathutil_mtxA_to_mtxB();
 
     sc = 0.7f;
-    light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.dir[0] * sc;
-    m1 = lbl_1_data_1E5C0.dir[1] * sc;
-    light.dir[0] = m0 - m1;
-    light.dir[1] = m0 + m1;
-    light.dir[2] = lbl_1_data_1E5C0.dir[2];
+    light = light_menu_def;
+    scaled_dir_x = light_menu_def.dir[0] * sc;
+    scaled_dir_y = light_menu_def.dir[1] * sc;
+    light.dir[0] = scaled_dir_x - scaled_dir_y;
+    light.dir[1] = scaled_dir_x + scaled_dir_y;
+    light.dir[2] = light_menu_def.dir[2];
     CalcSingleLight(&light);
-    fn_1_151BDC(&lbl_14_bss_180);
-    lbl_8006DCA4();
+    parts_set_color_record(&pilotpoint_preview_record);
+    mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    ang = lbl_801A66A0 % 360;
+    ang = game_frame_count % 360;
     mathutil_mtxA_rotate_y(182.04445f * ang);
     {
         static const PPVec zero = {0.0f, 0.0f, 0.0f};
-        void *zc = 0;
-        void *z8 = 0;
+        void *cockpit_out = 0;
+        void *booster_out = 0;
 
         rot = zero;
 
         switch (kind) {
         case 0:
-            fn_1_14DE80(lbl_14_bss_8344[slot], &zc, &z8, lbl_14_data_2F36, 1.0f);
+            parts_draw_body(pilotpoint_offer_part_models[slot], &cockpit_out, &booster_out, pilotpoint_part_lod, 1.0f);
             break;
         case 1:
-            fn_1_14E054(lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
+            parts_draw_cockpit(pilotpoint_offer_part_models[slot], &rot, pilotpoint_part_lod, 1.0f);
             break;
         case 2:
-            fn_1_14E198(lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
+            parts_draw_booster(pilotpoint_offer_part_models[slot], &rot, pilotpoint_part_lod, 1.0f);
             break;
         }
     }
     return 0;
 }
-/* fzgx:end fn_14_3AE8 */
+/* fzgx:end pilotpoint_offer_part_view_callback */
 
-/* fzgx:begin fn_14_3DF0 */
-s32 fn_14_3DF0(s16 *arg0) {
+/* fzgx:begin pilotpoint_offer_pilot_view_callback */
+s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
     Rob *obj;
     s16 id;
     s32 off;
     s16 i;
     LightDef light;
     f32 sc;
-    f32 m0;
-    f32 m1;
+    f32 scaled_dir_x;
+    f32 scaled_dir_y;
 
-    obj = lbl_14_bss_8350[*arg0].unk_0;
-    id = fn_1_12C710(obj->character);
-    lbl_14_bss_92C4.unk_4.x = 0.55 * -lbl_8006D188(0xEEE);
-    lbl_14_bss_92C4.unk_4.y = 0.83f;
-    lbl_14_bss_92C4.unk_4.z = 0.55 * -lbl_8006D188(0x4EEE);
-    lbl_14_bss_92C4.unk_10.x = 0.0f;
+    obj = pilotpoint_offer_pilot_models[*pilot_index].robs;
+    id = sels_get_chara_car(obj->character);
+    pilotpoint_camera.eye.x = 0.55 * -mathutil_sin(0xEEE);
+    pilotpoint_camera.eye.y = 0.83f;
+    pilotpoint_camera.eye.z = 0.55 * -mathutil_sin(0x4EEE);
+    pilotpoint_camera.target.x = 0.0f;
     if (id == 10) {
-        lbl_14_bss_92C4.unk_10.x = 0.06666667f;
+        pilotpoint_camera.target.x = 0.06666667f;
     }
-    lbl_14_bss_92C4.unk_10.y = 0.83f;
-    lbl_14_bss_92C4.unk_10.z = 0.0f;
-    fn_8006F038(&lbl_14_bss_92C4.unk_4, &lbl_14_bss_92C4.unk_10, 0);
-    lbl_8006DCDC();
+    pilotpoint_camera.target.y = 0.83f;
+    pilotpoint_camera.target.z = 0.0f;
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
 
     sc = 0.7f;
-    light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.dir[0] * sc;
-    m1 = lbl_1_data_1E5C0.dir[1] * sc;
-    light.dir[0] = m0 - m1;
-    light.dir[1] = m0 + m1;
-    light.dir[2] = lbl_1_data_1E5C0.dir[2];
+    light = light_menu_def;
+    scaled_dir_x = light_menu_def.dir[0] * sc;
+    scaled_dir_y = light_menu_def.dir[1] * sc;
+    light.dir[0] = scaled_dir_x - scaled_dir_y;
+    light.dir[1] = scaled_dir_x + scaled_dir_y;
+    light.dir[2] = light_menu_def.dir[2];
     CalcSingleLight(&light);
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
 
     obj->pos.x = 0.0f;
     obj->pos.y = 0.0f;
     obj->pos.z = 0.0f;
-    fn_1_9250C(obj);
-    for (i = 0, off = 0; i < fn_1_12CB04(id); i++) {
+    rob_draw(obj);
+    for (i = 0, off = 0; i < sels_get_partner_num(id); i++) {
         obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
         obj->pos.x = 0.0f;
         obj->pos.y = 0.0f;
         obj->pos.z = 0.0f;
-        fn_1_9250C(obj);
+        rob_draw(obj);
         off += sizeof(*obj);
     }
     return 0;
 }
-/* fzgx:end fn_14_3DF0 */
+/* fzgx:end pilotpoint_offer_pilot_view_callback */
 
-/* fzgx:begin fn_14_4008 */
-s32 fn_14_4008(void) {
-    LightDef *camera;
+/* fzgx:begin pilotpoint_preview_machine_view_callback */
+s32 pilotpoint_preview_machine_view_callback(void) {
+    LightDef *light_def;
     LightDef light;
     f32 y;
     f32 x;
@@ -2124,78 +2123,78 @@ s32 fn_14_4008(void) {
     s16 b;
     s16 c;
 
-    fn_80008BEC(&lbl_14_bss_92C4.unk_4, 0, sizeof(PPVec));
-    fn_80008BEC(&lbl_14_bss_92C4.unk_10, 0, sizeof(PPVec));
+    mem_util_set(&pilotpoint_camera.eye, 0, sizeof(PPVec));
+    mem_util_set(&pilotpoint_camera.target, 0, sizeof(PPVec));
     {
         PPVec eye = {0.0f, 10.0f, -5.0f};
-        fn_80008BA8(&lbl_14_bss_92C4.unk_4, &eye, sizeof(PPVec));
+        mem_util_copy(&pilotpoint_camera.eye, &eye, sizeof(PPVec));
     }
     {
         PPVec at = {0.0f, 0.0f, 0.0f};
-        fn_80008BA8(&lbl_14_bss_92C4.unk_10, &at, sizeof(PPVec));
+        mem_util_copy(&pilotpoint_camera.target, &at, sizeof(PPVec));
     }
-    fn_8006F038(&lbl_14_bss_92C4.unk_4, &lbl_14_bss_92C4.unk_10, 0);
-    lbl_8006DCDC();
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
 
-    camera = &lbl_1_data_1E5C0;
+    light_def = &light_menu_def;
     scale = 0.7f;
-    x = camera->dir[0] * scale;
-    y = camera->dir[1] * scale;
-    light = *camera;
+    x = light_def->dir[0] * scale;
+    y = light_def->dir[1] * scale;
+    light = *light_def;
     light.dir[0] = x - y;
     light.dir[1] = x + y;
-    light.dir[2] = camera->dir[2];
+    light.dir[2] = light_def->dir[2];
     CalcSingleLight(&light);
 
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
+    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
 
     sel0 = 0;
     sel1 = 0;
-    fn_14_316C(&a, &b, &c);
+    pilotpoint_get_preview_part_slots(&a, &b, &c);
 
-    if (((MachineParts *)lbl_14_bss_8340)[a][0].index == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
+    if (((MachineParts *)pilotpoint_preview_part_models)[a][0].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(0), 0, 0x80000000)) {
+        parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
-        fn_1_151BDC(&lbl_14_bss_180);
+        parts_set_color_record(&pilotpoint_preview_record);
     }
-    fn_1_14DE80(((MachineParts *)lbl_14_bss_8340)[a], &sel0, &sel1, lbl_14_data_2F36, 1.0f);
-    lbl_8006DAEC();
+    parts_draw_body(((MachineParts *)pilotpoint_preview_part_models)[a], &sel0, &sel1, pilotpoint_part_lod, 1.0f);
+    mathutil_mtxA_push();
 
-    if (((MachineParts *)lbl_14_bss_8340)[b][1].index == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
+    if (((MachineParts *)pilotpoint_preview_part_models)[b][1].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(1), 1, 0x80000000)) {
+        parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
-        fn_1_151BDC(&lbl_14_bss_180);
+        parts_set_color_record(&pilotpoint_preview_record);
     }
-    fn_1_14E054(((MachineParts *)lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
-    lbl_8006DBE4();
+    parts_draw_cockpit(((MachineParts *)pilotpoint_preview_part_models)[b], sel0, pilotpoint_part_lod, 1.0f);
+    mathutil_mtxA_peek();
 
-    if (((MachineParts *)lbl_14_bss_8340)[c][2].index == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
-        fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
+    if (((MachineParts *)pilotpoint_preview_part_models)[c][2].index == parts_get_flagged_part_of_kind(ax_get_default_part_or_car(2), 2, 0x80000000)) {
+        parts_set_color_record(game_get_machine_records_ptr() + pilotpoint_get_player_index());
     } else {
-        fn_1_151BDC(&lbl_14_bss_180);
+        parts_set_color_record(&pilotpoint_preview_record);
     }
-    fn_1_14E198(((MachineParts *)lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
-    lbl_8006DC20();
+    parts_draw_booster(((MachineParts *)pilotpoint_preview_part_models)[c], sel1, pilotpoint_part_lod, 1.0f);
+    mathutil_mtx_stack_drop();
     return 0;
 }
-/* fzgx:end fn_14_4008 */
+/* fzgx:end pilotpoint_preview_machine_view_callback */
 
-/* fzgx:begin fn_14_4460 */
-/* Same search as fn_14_342C: the selected or active machine's element. */
-static inline Rob *fn_14_4460_find(void) {
+/* fzgx:begin pilotpoint_preview_pilot_view_callback */
+/* Same search as pilotpoint_get_preview_pilot: the selected or active machine's element. */
+static inline Rob *pilotpoint_find_preview_pilot(void) {
     u32 flags;
     s16 i;
     s16 count = 0;
-    s16 sel = lbl_14_bss_110.unk_4;
-    Rob *target = lbl_14_bss_8354;
+    s16 sel = pilotpoint_exchange.cursor;
+    Rob *target = pilotpoint_current_pilot_models;
 
-    for (i = count; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+    for (i = count; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
+        flags = pilotpoint_exchange.offers[i].flags;
         if (flags & 0x10) {
             if ((flags & 0x40) || i == sel) {
-                return &lbl_14_bss_8350->unk_0[count];
+                return &pilotpoint_offer_pilot_models->robs[count];
             }
             count++;
         }
@@ -2203,285 +2202,285 @@ static inline Rob *fn_14_4460_find(void) {
     return target;
 }
 
-s32 fn_14_4460(void) {
+s32 pilotpoint_preview_pilot_view_callback(void) {
     Rob *obj;
     s16 id;
     s32 off;
     s16 i;
     LightDef light;
     f32 sc;
-    f32 m0;
-    f32 m1;
+    f32 scaled_dir_x;
+    f32 scaled_dir_y;
 
-    obj = fn_14_4460_find();
-    id = fn_1_12C710(obj->character);
-    lbl_14_bss_92C4.unk_4.x = 0.55 * -lbl_8006D188(0xEEE);
-    lbl_14_bss_92C4.unk_4.y = 0.83f;
-    lbl_14_bss_92C4.unk_4.z = 0.55 * -lbl_8006D188(0x4EEE);
-    lbl_14_bss_92C4.unk_10.x = 0.0f;
+    obj = pilotpoint_find_preview_pilot();
+    id = sels_get_chara_car(obj->character);
+    pilotpoint_camera.eye.x = 0.55 * -mathutil_sin(0xEEE);
+    pilotpoint_camera.eye.y = 0.83f;
+    pilotpoint_camera.eye.z = 0.55 * -mathutil_sin(0x4EEE);
+    pilotpoint_camera.target.x = 0.0f;
     if (id == 10) {
-        lbl_14_bss_92C4.unk_10.x = 0.06666667f;
+        pilotpoint_camera.target.x = 0.06666667f;
     }
-    lbl_14_bss_92C4.unk_10.y = 0.83f;
-    lbl_14_bss_92C4.unk_10.z = 0.0f;
-    fn_8006F038(&lbl_14_bss_92C4.unk_4, &lbl_14_bss_92C4.unk_10, 0);
-    lbl_8006DCDC();
+    pilotpoint_camera.target.y = 0.83f;
+    pilotpoint_camera.target.z = 0.0f;
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
 
     sc = 0.7f;
-    light = lbl_1_data_1E5C0;
-    m0 = lbl_1_data_1E5C0.dir[0] * sc;
-    m1 = lbl_1_data_1E5C0.dir[1] * sc;
-    light.dir[0] = m0 - m1;
-    light.dir[1] = m0 + m1;
-    light.dir[2] = lbl_1_data_1E5C0.dir[2];
+    light = light_menu_def;
+    scaled_dir_x = light_menu_def.dir[0] * sc;
+    scaled_dir_y = light_menu_def.dir[1] * sc;
+    light.dir[0] = scaled_dir_x - scaled_dir_y;
+    light.dir[1] = scaled_dir_x + scaled_dir_y;
+    light.dir[2] = light_menu_def.dir[2];
     CalcSingleLight(&light);
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
 
     obj->pos.x = 0.0f;
     obj->pos.y = 0.0f;
     obj->pos.z = 0.0f;
-    fn_1_9250C(obj);
-    for (i = 0, off = 0; i < fn_1_12CB04(id); i++) {
+    rob_draw(obj);
+    for (i = 0, off = 0; i < sels_get_partner_num(id); i++) {
         obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
         obj->pos.x = 0.0f;
         obj->pos.y = 0.0f;
         obj->pos.z = 0.0f;
-        fn_1_9250C(obj);
+        rob_draw(obj);
         off += sizeof(*obj);
     }
     return 0;
 }
-/* fzgx:end fn_14_4460 */
+/* fzgx:end pilotpoint_preview_pilot_view_callback */
 
-/* fzgx:begin fn_14_46D4 */
-void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
+/* fzgx:begin pilotpoint_draw_cursor */
+void pilotpoint_draw_cursor(s16 x, s16 y, s16 z, s32 mode) {
     FontDrawPacket pkt;
     GXColor white = {255, 255, 255, 255};
     GXColor magenta = {255, 0, 255, 255};
 
     if (mode == 0) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.flags = 0x5;
         pkt.x = x - 52;
         pkt.y = y - 43;
         pkt.z = z;
         pkt.image = 0x8403;
         pkt.color = magenta;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x5;
         pkt.x = x - 52;
         pkt.y = y - 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
         pkt.color = white;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
         pkt.flags = 0x80007;
         pkt.x = x + 52;
         pkt.y = y - 43;
         pkt.z = z;
         pkt.image = 0x8403;
         pkt.color = magenta;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x80007;
         pkt.x = x + 52;
         pkt.y = y - 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
         pkt.color = white;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x10000D;
         pkt.x = x - 52;
         pkt.y = y + 43;
         pkt.z = z;
         pkt.image = 0x8403;
         pkt.color = magenta;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x10000D;
         pkt.x = x - 52;
         pkt.y = y + 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
         pkt.color = white;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x18000F;
         pkt.x = x + 52;
         pkt.y = y + 43;
         pkt.z = z;
         pkt.image = 0x8403;
         pkt.color = magenta;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.flags = 0x18000F;
         pkt.x = x + 52;
         pkt.y = y + 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
         pkt.color = white;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
         return;
     }
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x5;
     pkt.x = x - 111;
     pkt.y = y - 27;
     pkt.z = z;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x5;
     pkt.x = x - 87;
     pkt.y = y - 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x5;
     pkt.x = x - 87;
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x5;
     pkt.x = x - 111;
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 111;
     pkt.y = y - 27;
     pkt.z = z;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 87;
     pkt.y = y - 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 87;
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x80007;
     pkt.x = x + 111;
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 111;
     pkt.y = y + 27;
     pkt.z = z;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 87;
     pkt.y = y + 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 87;
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x10000D;
     pkt.x = x - 111;
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 111;
     pkt.y = y + 27;
     pkt.z = z;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8403;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 87;
     pkt.y = y + 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
     pkt.color = magenta;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 24, 0, 8, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 24, 0, 8, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 87;
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
     pkt.color = white;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8402;
-    fn_1_51678(&pkt, pkt.image, 0, 0, 24, 20);
+    sprite_set_image_rect(&pkt, pkt.image, 0, 0, 24, 20);
     pkt.flags = 0x18000F;
     pkt.x = x + 111;
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.color = white;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 }
-/* fzgx:end fn_14_46D4 */
+/* fzgx:end pilotpoint_draw_cursor */
 
-/* fzgx:begin fn_14_58C4 */
-static inline s16 fn_14_58C4_cost(u32 flags) {
+/* fzgx:begin pilotpoint_draw_offer_text */
+static inline s16 pilotpoint_get_offer_cost(u32 flags) {
     if (flags & 8) {
         return 15000;
     } else if (flags & 16) {
@@ -2490,121 +2489,121 @@ static inline s16 fn_14_58C4_cost(u32 flags) {
     return -1;
 }
 
-void fn_14_58C4(s16 x, s16 y) {
+void pilotpoint_draw_offer_text(s16 x, s16 y) {
     char name[0x44];
-    PPMachineInfo info;
+    PPPartInfo info;
     s16 cur;
     u32 flags;
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.458333343f, 0.458333343f);
-    fn_1_495C8(9);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.458333343f, 0.458333343f);
+    font_set_align(9);
     {
         GXColor c = {0, 255, 0, 0};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_496FC(x + 85, y + 10);
-    fn_1_4AE0C(fn_14_DC6C(3, 0));
-    fn_1_496FC(x + 251, y + 10);
-    fn_1_4AE0C(fn_14_DC6C(4, 0));
-    fn_1_496FC(x + 417, y + 10);
-    fn_1_4AE0C(fn_14_DC6C(5, 0));
-    fn_1_496FC(x + 545, y + 10);
-    fn_1_4AE0C(fn_14_DC6C(10, 0));
+    font_set_pos(x + 85, y + 10);
+    font_printf(pilotpoint_get_text(3, 0));
+    font_set_pos(x + 251, y + 10);
+    font_printf(pilotpoint_get_text(4, 0));
+    font_set_pos(x + 417, y + 10);
+    font_printf(pilotpoint_get_text(5, 0));
+    font_set_pos(x + 545, y + 10);
+    font_printf(pilotpoint_get_text(10, 0));
     {
         GXColor c = {255, 255, 255, 0};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_496FC(x + 85, y + 91);
-    fn_1_4AE0C("%dpts", fn_14_58C4_cost(lbl_14_bss_110.unk_8[1].unk_4));
-    fn_1_496FC(x + 251, y + 91);
-    fn_1_4AE0C("%dpts", fn_14_58C4_cost(lbl_14_bss_110.unk_8[3].unk_4));
-    fn_1_496FC(x + 417, y + 91);
-    fn_1_4AE0C("%dpts", fn_14_58C4_cost(lbl_14_bss_110.unk_8[5].unk_4));
-    fn_1_496FC(x + 545, y + 91);
-    fn_1_4AE0C("%dpts", fn_14_58C4_cost(lbl_14_bss_110.unk_8[7].unk_4));
+    font_set_pos(x + 85, y + 91);
+    font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[1].flags));
+    font_set_pos(x + 251, y + 91);
+    font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[3].flags));
+    font_set_pos(x + 417, y + 91);
+    font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[5].flags));
+    font_set_pos(x + 545, y + 91);
+    font_printf("%dpts", pilotpoint_get_offer_cost(pilotpoint_exchange.offers[7].flags));
     {
         GXColor c = {255, 255, 255, 0};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4955C(0.666666687f, 0.666666687f);
-    fn_1_496FC(x + 167, y + 121);
-    fn_1_4AE0C(fn_14_DC6C(12, 0));
-    cur = lbl_14_bss_110.unk_4;
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    flags = lbl_14_bss_110.unk_8[cur].unk_4;
+    font_set_scale(0.666666687f, 0.666666687f);
+    font_set_pos(x + 167, y + 121);
+    font_printf(pilotpoint_get_text(12, 0));
+    cur = pilotpoint_exchange.cursor;
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    flags = pilotpoint_exchange.offers[cur].flags;
     if (flags & 8) {
 
-        fn_1_14E9E4(lbl_14_bss_110.unk_8[cur].unk_0, &info);
-        fn_1_4955C(0.616993487f, 0.666666687f);
-        fn_1_495C8(8);
+        parts_get_info(pilotpoint_exchange.offers[cur].id, &info);
+        font_set_scale(0.616993487f, 0.666666687f);
+        font_set_align(8);
         {
             GXColor c = {0, 255, 0, 0};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        fn_1_496FC(x + 8, y + 156);
-        fn_1_4962C();
+        font_set_pos(x + 8, y + 156);
+        font_enable_uppercase();
         {
             s16 kinds[3] = {6, 7, 8};
-            fn_1_4AE0C(fn_14_DC6C(kinds[info.kind], 0));
+            font_printf(pilotpoint_get_text(kinds[info.kind], 0));
         }
-        fn_1_4962C();
-        fn_1_496FC(x + 87, y + 156);
-        fn_1_4955C(0.416666657f, 0.833333313f);
-        fn_1_495C8(8);
+        font_enable_uppercase();
+        font_set_pos(x + 87, y + 156);
+        font_set_scale(0.416666657f, 0.833333313f);
+        font_set_align(8);
         {
             GXColor c = {255, 255, 255, 0};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        fn_1_4AE0C("%s", fn_1_14EA74(lbl_14_bss_110.unk_8[cur].unk_0, name, lbl_801A66B4));
-        fn_1_496FC(x + 326, y + 156);
-        fn_1_4955C(0.486274511f, 0.666666687f);
-        fn_1_495C8(10);
-        fn_1_4AE0C("%dkg\n", (s16)info.weight);
+        font_printf("%s", parts_get_name(pilotpoint_exchange.offers[cur].id, name, main_language));
+        font_set_pos(x + 326, y + 156);
+        font_set_scale(0.486274511f, 0.666666687f);
+        font_set_align(10);
+        font_printf("%dkg\n", (s16)info.weight);
     } else if (flags & 0x10) {
-        fn_1_4955C(0.616993487f, 0.666666687f);
-        fn_1_495C8(8);
+        font_set_scale(0.616993487f, 0.666666687f);
+        font_set_align(8);
         {
             GXColor c = {0, 255, 0, 0};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        fn_1_496FC(x + 8, y + 156);
-        fn_1_4AE0C(fn_14_DC6C(10, 0));
-        fn_1_496FC(x + 87, y + 156);
-        fn_1_4955C(0.416666657f, 0.833333313f);
-        fn_1_495C8(8);
+        font_set_pos(x + 8, y + 156);
+        font_printf(pilotpoint_get_text(10, 0));
+        font_set_pos(x + 87, y + 156);
+        font_set_scale(0.416666657f, 0.833333313f);
+        font_set_align(8);
         {
             GXColor c = {255, 255, 255, 0};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        switch (lbl_801A66B4) {
+        switch (main_language) {
         case 5:
-            fn_1_4AE0C("%s", lbl_1_data_21078[fn_1_12C930(lbl_14_bss_110.unk_8[cur].unk_0)]);
+            font_printf("%s", rob_chara_names_japanese[sels_get_car_chara_id(pilotpoint_exchange.offers[cur].id)]);
             break;
         case 0:
         default:
-            fn_1_4AE0C("%s", lbl_1_data_212A8[fn_1_12C930(lbl_14_bss_110.unk_8[cur].unk_0)]);
+            font_printf("%s", rob_chara_names[sels_get_car_chara_id(pilotpoint_exchange.offers[cur].id)]);
             break;
         }
     }
 }
-/* fzgx:end fn_14_58C4 */
+/* fzgx:end pilotpoint_draw_offer_text */
 
-/* fzgx:begin fn_14_600C */
-void fn_14_600C(void) {
-    fn_80074188(lbl_14_bss_92E8.x, lbl_14_bss_92E8.y, lbl_14_bss_92E8.w, lbl_14_bss_92E8.h);
+/* fzgx:begin pilotpoint_set_offer_pilot_scissor */
+void pilotpoint_set_offer_pilot_scissor(void) {
+    gx_cache_set_scissor(pilotpoint_offer_pilot_scissor.x, pilotpoint_offer_pilot_scissor.y, pilotpoint_offer_pilot_scissor.w, pilotpoint_offer_pilot_scissor.h);
 }
-/* fzgx:end fn_14_600C */
+/* fzgx:end pilotpoint_set_offer_pilot_scissor */
 
-/* fzgx:begin fn_14_6044 */
-/* A pilot entry is highlighted unless its time limit (15000/20000 frames) is exceeded. */
+/* fzgx:begin pilotpoint_draw_offers */
+/* An offer can be bought if its cost is within the point limit. */
 
-void fn_14_6044(s16 arg0, s16 arg1) {
+void pilotpoint_draw_offers(s16 x, s16 y) {
     s16 cnt0;
     s16 cnt1;
     f32 scale;
@@ -2615,104 +2614,104 @@ void fn_14_6044(s16 arg0, s16 arg1) {
 
     cnt0 = 0;
     cnt1 = 0;
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_14_bss_92E8.x = arg0 + 0x202;
-    lbl_14_bss_92E8.y = (arg1 + 16) * scale;
-    lbl_14_bss_92E8.w = 62;
-    lbl_14_bss_92E8.h = 62.0f * scale;
-    spr = lbl_1_rodata_26F8;
+    scale = screen_get_xfb_height() / 480.0f;
+    pilotpoint_offer_pilot_scissor.x = x + 0x202;
+    pilotpoint_offer_pilot_scissor.y = (y + 16) * scale;
+    pilotpoint_offer_pilot_scissor.w = 62;
+    pilotpoint_offer_pilot_scissor.h = 62.0f * scale;
+    spr = sprite_default_packet;
     spr.flags = 10;
-    spr.y = arg1 + 0x31;
+    spr.y = y + 0x31;
     for (i = 0; (u32)i < 8; i++) {
-        spr.x = arg0 + 0x2e + (s32)((u32)i - 1) * 0x4e + ((s32)((u32)i - 1) / 2) * 10;
+        spr.x = x + 0x2e + (s32)((u32)i - 1) * 0x4e + ((s32)((u32)i - 1) / 2) * 10;
         spr.z = 50.0f;
         spr.scale_y = 1.0f;
         spr.scale_x = 1.0f;
-        if (i == lbl_14_bss_110.unk_4) {
+        if (i == pilotpoint_exchange.cursor) {
             spr.z -= spr.scale_y;
         }
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+        flags = pilotpoint_exchange.offers[i].flags;
         {
             GXColor white = {255, 255, 255, 255};
             spr.color = white;
         }
-        if ((flags & 1) || !available34(flags)) {
+        if ((flags & 1) || !pilotpoint_can_afford_offer(flags)) {
             GXColor gray = {63, 63, 63, 63};
             spr.color = gray;
         }
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 8) {
+        if (pilotpoint_exchange.offers[i].flags & 8) {
             savedY = spr.y;
-            if (fn_1_14F344(lbl_14_bss_110.unk_8[i].unk_0) == 0) {
+            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 0) {
                 spr.y += 5.0f;
             }
-            if (fn_1_14F344(lbl_14_bss_110.unk_8[i].unk_0) == 1) {
+            if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 1) {
                 spr.y += 7.0f;
             }
-            fn_1_8D3F8(&lbl_14_bss_8348[cnt0], &spr, (RenderViewCallback)fn_14_3AE8, &cnt0);
+            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, (RenderViewCallback)pilotpoint_offer_part_view_callback, &cnt0);
             spr.y = savedY;
             cnt0++;
         }
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x10) {
-            spr.x = arg0 + 0x221;
+        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+            spr.x = x + 0x221;
             spr.flags |= 0x4000000;
-            spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_14_600C;
-            fn_1_8D3F8(&lbl_14_bss_834C[cnt1], &spr, (RenderViewCallback)fn_14_3DF0, &cnt1);
+            spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
+            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, (RenderViewCallback)pilotpoint_offer_pilot_view_callback, &cnt1);
             cnt1++;
         }
-        if (i == lbl_14_bss_110.unk_4) {
-            if (lbl_14_bss_110.unk_8[i].unk_4 & 4) {
-                fn_14_46D4(arg0 + 0xa7, arg1 + 0x79, 1.0f + spr.z, 1);
+        if (i == pilotpoint_exchange.cursor) {
+            if (pilotpoint_exchange.offers[i].flags & 4) {
+                pilotpoint_draw_cursor(x + 0xa7, y + 0x79, 1.0f + spr.z, 1);
             } else {
-                fn_14_46D4(spr.x, spr.y, 1.0f + spr.z, 0);
+                pilotpoint_draw_cursor(spr.x, spr.y, 1.0f + spr.z, 0);
             }
         }
     }
 }
-/* fzgx:end fn_14_6044 */
+/* fzgx:end pilotpoint_draw_offers */
 
-/* fzgx:begin fn_14_645C */
-void fn_14_645C(void) {
-    fn_80074188(lbl_14_bss_92F0.x, lbl_14_bss_92F0.y, lbl_14_bss_92F0.w, lbl_14_bss_92F0.h);
+/* fzgx:begin pilotpoint_set_preview_pilot_scissor */
+void pilotpoint_set_preview_pilot_scissor(void) {
+    gx_cache_set_scissor(pilotpoint_preview_pilot_scissor.x, pilotpoint_preview_pilot_scissor.y, pilotpoint_preview_pilot_scissor.w, pilotpoint_preview_pilot_scissor.h);
 }
-/* fzgx:end fn_14_645C */
+/* fzgx:end pilotpoint_set_preview_pilot_scissor */
 
-/* fzgx:begin fn_14_6494 */
-/* Draws the points total: the label in green, the value in white. MWCC inlines it into fn_14_7584, the only
+/* fzgx:begin pilotpoint_draw_pilot_view */
+/* Draws the points total: the label in green, the value in white. MWCC inlines it into pilotpoint_garage_disp, the only
  * caller. The link strips this out-of-line copy (strip_allow.txt); its literals and strings stay here. */
-static void draw_points_total(f32 label_x, f32 value_x, f32 y, s32 points) {
-    fn_1_496FC(label_x, y);
-    fn_1_4955C(0.666666687f, 0.666666687f);
-    fn_1_495C8(8);
+static void pilotpoint_draw_points_total(f32 label_x, f32 value_x, f32 y, s32 points) {
+    font_set_pos(label_x, y);
+    font_set_scale(0.666666687f, 0.666666687f);
+    font_set_align(8);
     {
         GXColor c = {0, 255, 0, 0};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C(fn_14_DC6C(2, 0));
-    fn_1_496FC(value_x, y);
-    fn_1_4955C(0.480392188f, 0.833333313f);
-    fn_1_495C8(10);
+    font_printf(pilotpoint_get_text(2, 0));
+    font_set_pos(value_x, y);
+    font_set_scale(0.480392188f, 0.833333313f);
+    font_set_align(10);
     {
         GXColor c = {255, 255, 255, 0};
-        fn_1_49514(c);
+        font_set_color(c);
     }
     if (PPC_ABS(points) > 1) {
-        fn_1_4AE0C("%dpts\n", points);
+        font_printf("%dpts\n", points);
     } else {
-        fn_1_4AE0C("%dpt\n", points);
+        font_printf("%dpt\n", points);
     }
 }
 
 /* Index of the first lit entry that is either marked 0x40 or is the current
  * one; the caller does not use the result (retail keeps the loop anyway). */
 
-static inline s16 fn_14_6494_find(void) {
+static inline s16 pilotpoint_find_preview_pilot_index(void) {
     s16 i;
     s16 cur;
 
-    cur = lbl_14_bss_110.unk_4;
+    cur = pilotpoint_exchange.cursor;
     for (i = 0; i < 8U; i++) {
-        if (lbl_14_bss_110.unk_8[i].unk_4 & 0x10) {
-            if (lbl_14_bss_110.unk_8[i].unk_4 & 0x40) {
+        if (pilotpoint_exchange.offers[i].flags & 0x10) {
+            if (pilotpoint_exchange.offers[i].flags & 0x40) {
                 break;
             }
             if (i == cur) {
@@ -2723,43 +2722,43 @@ static inline s16 fn_14_6494_find(void) {
     return i;
 }
 
-static inline s32 fn_14_6494_expired(void) {
-    if (lbl_14_bss_110.unk_48 == 0xFFFFFFFF) {
+static inline s32 pilotpoint_is_flash_over(void) {
+    if (pilotpoint_exchange.flash_start_frame == 0xFFFFFFFF) {
         return 1;
     }
-    if (lbl_801A66A0 - lbl_14_bss_110.unk_48 > lbl_14_bss_110.unk_4C) {
-        lbl_14_bss_110.unk_48 = 0xFFFFFFFF;
+    if (game_frame_count - pilotpoint_exchange.flash_start_frame > pilotpoint_exchange.flash_time) {
+        pilotpoint_exchange.flash_start_frame = 0xFFFFFFFF;
         return 1;
     }
     return 0;
 }
 
-void fn_14_6494(void) {
+void pilotpoint_draw_pilot_view(void) {
     FontDrawPacket s;
     f32 scale;
 
-    s = lbl_1_rodata_26F8;
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_14_bss_92F0.x = 0x117;
-    lbl_14_bss_92F0.w = 0x54;
-    lbl_14_bss_92F0.y = 314.0f * scale;
-    lbl_14_bss_92F0.h = 84.0f * scale;
+    s = sprite_default_packet;
+    scale = screen_get_xfb_height() / 480.0f;
+    pilotpoint_preview_pilot_scissor.x = 0x117;
+    pilotpoint_preview_pilot_scissor.w = 0x54;
+    pilotpoint_preview_pilot_scissor.y = 314.0f * scale;
+    pilotpoint_preview_pilot_scissor.h = 84.0f * scale;
     s.x = 321.0f;
     s.y = 356.0f;
     s.z = 50.0f;
 
-    fn_14_6494_find();
+    pilotpoint_find_preview_pilot_index();
 
     s.flags = 0x0400000A;
     s.scale_y = 0.75f;
     s.scale_x = 0.75f;
-    s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_14_645C;
-    fn_1_8D3F8(lbl_14_bss_9258, &s, (RenderViewCallback)fn_14_4460, NULL);
+    s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_preview_pilot_scissor;
+    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, (RenderViewCallback)pilotpoint_preview_pilot_view_callback, NULL);
 
     {
     GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
     GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-    s = lbl_1_rodata_26F8;
+    s = sprite_default_packet;
     s.image = 18;
     s.flags = 10;
     s.x = 321.0f;
@@ -2767,21 +2766,21 @@ void fn_14_6494(void) {
     s.z = 51.0f;
     s.color = magenta;
     s.alpha = 0.3f;
-    if ((lbl_14_bss_110.unk_0 & 0x20000000) && !fn_14_6494_expired()) {
-        if (lbl_801A66A0 % 3 != 0) {
+    if ((pilotpoint_exchange.flags & 0x20000000) && !pilotpoint_is_flash_over()) {
+        if (game_frame_count % 3 != 0) {
             s.color = c;
         }
-        fn_1_50164(&s, 88.0f, 88.0f, 2.0f, 2.0f);
-    } else if (lbl_14_bss_110.unk_8[lbl_14_bss_110.unk_4].unk_4 & 0x10) {
-        fn_1_50164(&s, 88.0f, 88.0f, 2.0f, 2.0f);
+        sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
+    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 0x10) {
+        sprite_draw_nine_slice(&s, 88.0f, 88.0f, 2.0f, 2.0f);
     }
     }
 }
-/* fzgx:end fn_14_6494 */
+/* fzgx:end pilotpoint_draw_pilot_view */
 
-/* fzgx:begin fn_14_6758 */
+/* fzgx:begin pilotpoint_draw_machine_specs */
 #include "rel/main_rel/selection_text.h"
-static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
+static inline void pilotpoint_get_bought_part_slots(s16 *pa, s16 *pb, s16 *pc) {
     s16 quot;
     s16 slot;
     s32 div;
@@ -2794,12 +2793,12 @@ static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
     i = 0;
 
     while ((u32)i < 8) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
+        flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x8) != 0) {
             if ((flags & 0x40) != 0) {
-                div = count / lbl_14_bss_160;
+                div = count / pilotpoint_offer_part_set_count;
                 quot = div;
-                slot = count % lbl_14_bss_160 + 1;
+                slot = count % pilotpoint_offer_part_set_count + 1;
                 switch (quot) {
                 case 0:
                     *pa = slot;
@@ -2818,234 +2817,234 @@ static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
     }
 }
 
-/* The chosen machine's own graph: its parts, its stats and the yellow outline (the active one follows in fn_14_6758). */
+/* The chosen machine's own graph: its parts, its stats and the yellow outline (the active one follows in pilotpoint_draw_machine_specs). */
 static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec) {
     static const GXColor color = {0xFF, 0xFF, 0x00, 0x00};
 
     s16 a, b, c;
 
-    fn_14_316C(&a, &b, &c);
-    a = pilotpoint_records()[a][0].index;
-    b = pilotpoint_records()[b][1].index;
-    c = pilotpoint_records()[c][2].index;
-    fn_1_13EF64(x + 0x4B, y + 0x4B, 10, fn_1_14F6F8(a, b, c, rec), 0x8401, color, 0, 0.3f);
+    pilotpoint_get_preview_part_slots(&a, &b, &c);
+    a = pilotpoint_get_preview_part_models()[a][0].index;
+    b = pilotpoint_get_preview_part_models()[b][1].index;
+    c = pilotpoint_get_preview_part_models()[c][2].index;
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 10, parts_calc_car_parameters(a, b, c, rec), 0x8401, color, 0, 0.3f);
 }
 
-void fn_14_6758(s16 x, s16 y) {
+void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     static const GXColor active_color = {0xFF, 0x00, 0x00, 0x00};
     MachineParameterRecord disp;
     FontDrawPacket pkt;
     char text[0x40];
     char name[0x40];
-    PPMachineInfo info0;
-    PPMachineInfo info1;
+    PPPartInfo info0;
+    PPPartInfo info1;
     s16 weight;
-    s16 a0, b0, c0;
-    s16 a1, b1, c1;
+    s16 preview_body, preview_cockpit, preview_booster;
+    s16 bought_body, bought_cockpit, bought_booster;
 
-    fn_14_316C(&a0, &b0, &c0);
-    a0 = pilotpoint_records()[a0][0].index;
-    b0 = pilotpoint_records()[b0][1].index;
-    c0 = pilotpoint_records()[c0][2].index;
+    pilotpoint_get_preview_part_slots(&preview_body, &preview_cockpit, &preview_booster);
+    preview_body = pilotpoint_get_preview_part_models()[preview_body][0].index;
+    preview_cockpit = pilotpoint_get_preview_part_models()[preview_cockpit][1].index;
+    preview_booster = pilotpoint_get_preview_part_models()[preview_booster][2].index;
 
-    fn_14_6758_GetActive(&a1, &b1, &c1);
-    a1 = pilotpoint_records()[a1][0].index;
-    b1 = pilotpoint_records()[b1][1].index;
-    c1 = pilotpoint_records()[c1][2].index;
+    pilotpoint_get_bought_part_slots(&bought_body, &bought_cockpit, &bought_booster);
+    bought_body = pilotpoint_get_preview_part_models()[bought_body][0].index;
+    bought_cockpit = pilotpoint_get_preview_part_models()[bought_cockpit][1].index;
+    bought_booster = pilotpoint_get_preview_part_models()[bought_booster][2].index;
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_496FC(x + 0x92, y + 0xB);
-    fn_1_4955C(0.41666666f, 0.41666666f);
-    fn_1_495C8(8);
-    fn_1_49590(0.5f);
-    fn_1_4AE0C("%s\n", fn_1_14FEAC(a0, b0, c0, text, lbl_801A66B4));
-    fn_1_49590(1.0f);
-    fn_1_4962C();
-    fn_1_494DC(0x23);
-    fn_1_496FC(x + 0x92, y + 0x15);
-    fn_1_495C8(0);
-    fn_1_4955C(0.92156863f, 1.0f);
-    fn_1_4AE0C("%s\n", fn_1_14FEAC(a0, b0, c0, text, 0));
-    fn_1_49644();
+    font_reset();
+    font_enable_shadow();
+    font_set_pos(x + 0x92, y + 0xB);
+    font_set_scale(0.41666666f, 0.41666666f);
+    font_set_align(8);
+    font_set_space_scale(0.5f);
+    font_printf("%s\n", parts_get_car_name(preview_body, preview_cockpit, preview_booster, text, main_language));
+    font_set_space_scale(1.0f);
+    font_enable_uppercase();
+    font_set_type(0x23);
+    font_set_pos(x + 0x92, y + 0x15);
+    font_set_align(0);
+    font_set_scale(0.92156863f, 1.0f);
+    font_printf("%s\n", parts_get_car_name(preview_body, preview_cockpit, preview_booster, text, 0));
+    font_disable_uppercase();
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.5f, 0.5f);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.5f, 0.5f);
 
-    fn_1_14E9E4(a0, &info0);
+    parts_get_info(preview_body, &info0);
     weight = 0;
     weight += info0.weight;
-    fn_1_496FC(x + 0x9E, y + 0x3E);
-    fn_1_495C8(8);
-    fn_1_4AE0C(fn_14_DC6C(6, 0));
-    fn_1_496FC(x + 0xF2, y + 0x3E);
-    fn_1_495C8(9);
+    font_set_pos(x + 0x9E, y + 0x3E);
+    font_set_align(8);
+    font_printf(pilotpoint_get_text(6, 0));
+    font_set_pos(x + 0xF2, y + 0x3E);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info0.unk_8, text, lbl_801A66B4));
-    fn_1_14E9E4(a1, &info1);
-    fn_1_496FC(x + 0xDC, y + 0x3E);
-    fn_1_495C8(9);
+    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
+    parts_get_info(bought_body, &info1);
+    font_set_pos(x + 0xDC, y + 0x3E);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info1.unk_8, text, lbl_801A66B4));
-    pkt = lbl_1_rodata_26F8;
+    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x3E;
     pkt.scale_x *= 0.5f;
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
 
-    fn_1_14E9E4(c0, &info0);
+    parts_get_info(preview_booster, &info0);
     weight += info0.weight;
-    fn_1_496FC(x + 0x9E, y + 0x4F);
-    fn_1_495C8(8);
-    fn_1_4AE0C(fn_14_DC6C(8, 0));
-    fn_1_496FC(x + 0xF2, y + 0x4F);
-    fn_1_495C8(9);
+    font_set_pos(x + 0x9E, y + 0x4F);
+    font_set_align(8);
+    font_printf(pilotpoint_get_text(8, 0));
+    font_set_pos(x + 0xF2, y + 0x4F);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info0.unk_8, text, lbl_801A66B4));
-    fn_1_14E9E4(c1, &info1);
-    fn_1_496FC(x + 0xDC, y + 0x4F);
-    fn_1_495C8(9);
+    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
+    parts_get_info(bought_booster, &info1);
+    font_set_pos(x + 0xDC, y + 0x4F);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info1.unk_8, text, lbl_801A66B4));
-    pkt = lbl_1_rodata_26F8;
+    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x4F;
     pkt.scale_x *= 0.5f;
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
 
-    fn_1_14E9E4(b0, &info0);
+    parts_get_info(preview_cockpit, &info0);
     weight += info0.weight;
-    fn_1_496FC(x + 0x9E, y + 0x60);
-    fn_1_495C8(8);
-    fn_1_4AE0C(fn_14_DC6C(9, 0));
-    fn_1_496FC(x + 0xF2, y + 0x60);
-    fn_1_495C8(9);
+    font_set_pos(x + 0x9E, y + 0x60);
+    font_set_align(8);
+    font_printf(pilotpoint_get_text(9, 0));
+    font_set_pos(x + 0xF2, y + 0x60);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info0.unk_8, text, lbl_801A66B4));
-    fn_1_14E9E4(b1, &info1);
-    fn_1_496FC(x + 0xDC, y + 0x60);
-    fn_1_495C8(9);
+    font_printf("%s", parts_get_grade_name(info0.grade, text, main_language));
+    parts_get_info(bought_cockpit, &info1);
+    font_set_pos(x + 0xDC, y + 0x60);
+    font_set_align(9);
     {
         GXColor c = {0xFF, 0x00, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("%s", fn_1_14EE00(info1.unk_8, text, lbl_801A66B4));
-    pkt = lbl_1_rodata_26F8;
+    font_printf("%s", parts_get_grade_name(info1.grade, text, main_language));
+    pkt = sprite_default_packet;
     pkt.image = 0x9A0C;
     pkt.x = x + 0xE6;
     pkt.y = y + 0x60;
     pkt.scale_x *= 0.5f;
     pkt.scale_y *= 0.5f;
     pkt.flags = 0x8000A;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_495C8(1);
-    fn_1_49590(0.5f);
-    fn_1_496FC(x + 0xBD, y + 0x82);
-    if (lbl_801A66B4 == 5) {
-        fn_1_495C8(2);
-        fn_1_496FC(x + 0xF8, y + 0x82);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_align(1);
+    font_set_space_scale(0.5f);
+    font_set_pos(x + 0xBD, y + 0x82);
+    if (main_language == 5) {
+        font_set_align(2);
+        font_set_pos(x + 0xF8, y + 0x82);
     }
-    switch (lbl_801A66B4) {
+    switch (main_language) {
     case 0:
-        fn_1_4955C(0.5f, 0.5f);
+        font_set_scale(0.5f, 0.5f);
         break;
     case 5:
     default:
-        fn_1_4955C(0.5f, 0.5f);
+        font_set_scale(0.5f, 0.5f);
         break;
     }
-    fn_1_4AE0C(fn_1_13F72C(weight, lbl_801A66B4, name));
+    font_printf(sels_get_weight_class_text(weight, main_language, name));
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_495C8(0);
-    fn_1_49590(0.5f);
-    fn_1_4955C(0.45882353f, 0.5f);
-    fn_1_496FC(x + 0x92, y + 0x6E);
-    fn_1_4AE0C(fn_14_DC6C(0xB, 0));
-    fn_1_4AE0C(" ");
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_align(0);
+    font_set_space_scale(0.5f);
+    font_set_scale(0.45882353f, 0.5f);
+    font_set_pos(x + 0x92, y + 0x6E);
+    font_printf(pilotpoint_get_text(0xB, 0));
+    font_printf(" ");
     {
         GXColor c = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_49590(1.0f);
-    fn_1_4AE0C("%4d", weight);
+    font_set_space_scale(1.0f);
+    font_printf("%4d", weight);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_4AE0C("kg");
+    font_printf("kg");
 
     draw_selected_graph(x, y, &disp);
-    fn_14_6758_GetActive(&a1, &b1, &c1);
-    a1 = pilotpoint_records()[a1][0].index;
-    b1 = pilotpoint_records()[b1][1].index;
-    c1 = pilotpoint_records()[c1][2].index;
-    fn_1_13EF64(x + 0x4B, y + 0x4B, 11, fn_1_14F6F8(a1, b1, c1, &disp), 0x8401, active_color, 0, 0.3f);
+    pilotpoint_get_bought_part_slots(&bought_body, &bought_cockpit, &bought_booster);
+    bought_body = pilotpoint_get_preview_part_models()[bought_body][0].index;
+    bought_cockpit = pilotpoint_get_preview_part_models()[bought_cockpit][1].index;
+    bought_booster = pilotpoint_get_preview_part_models()[bought_booster][2].index;
+    sels_disp_param_graph(x + 0x4B, y + 0x4B, 11, parts_calc_car_parameters(bought_body, bought_cockpit, bought_booster, &disp), 0x8401, active_color, 0, 0.3f);
 }
-/* fzgx:end fn_14_6758 */
+/* fzgx:end pilotpoint_draw_machine_specs */
 
-/* fzgx:begin fn_14_7584 */
-/* Draws the license card slot: the card sprite and its flashing frame (compare fn_14_6494). MWCC inlines it
- * into fn_14_7584, the only caller. The link strips this out-of-line copy (strip_allow.txt); its literals stay
+/* fzgx:begin pilotpoint_garage_disp */
+/* Draws the preview window of the offered machine (compare pilotpoint_draw_pilot_view). MWCC inlines it
+ * into pilotpoint_garage_disp, the only caller. The link strips this out-of-line copy (strip_allow.txt); its literals stay
  * here. */
-static void draw_card(void) {
+static void pilotpoint_draw_machine_view(void) {
     FontDrawPacket s;
 
-    s = lbl_1_rodata_26F8;
+    s = sprite_default_packet;
     s.x = 492.0f;
     s.y = 332.0f;
     s.z = 40.0f;
     s.flags = 10;
-    fn_1_8D3F8(lbl_14_bss_91F4, &s, (RenderViewCallback)fn_14_4008, NULL);
+    render_view_draw_as_sprite(pilotpoint_machine_view, &s, (RenderViewCallback)pilotpoint_preview_machine_view_callback, NULL);
 
     {
     static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
     GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-    s = lbl_1_rodata_26F8;
+    s = sprite_default_packet;
     s.image = 0x8404;
     s.flags = 10;
     s.x = 492.0f;
@@ -3053,13 +3052,13 @@ static void draw_card(void) {
     s.z = 41.0f;
     s.color = pink;
     s.alpha = 0.3f;
-    if ((lbl_14_bss_110.unk_0 & 0x40000000) && !fn_14_6494_expired()) {
-        if (lbl_801A66A0 % 3 != 0) {
+    if ((pilotpoint_exchange.flags & 0x40000000) && !pilotpoint_is_flash_over()) {
+        if (game_frame_count % 3 != 0) {
             s.color = c;
         }
-        fn_1_50164(&s, 238.0f, 156.0f, 8.0f, 8.0f);
-    } else if (lbl_14_bss_110.unk_8[lbl_14_bss_110.unk_4].unk_4 & 8) {
-        fn_1_50164(&s, 238.0f, 156.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
+    } else if (pilotpoint_exchange.offers[pilotpoint_exchange.cursor].flags & 8) {
+        sprite_draw_nine_slice(&s, 238.0f, 156.0f, 8.0f, 8.0f);
     }
     }
 }
@@ -3069,150 +3068,150 @@ static void draw_card(void) {
 /* Per-screen-mode layout (title bar edge width, text scale) and the
  * fade-in / fade-out alphas for the title bar and the headline text. */
 
-static inline void fn_14_7584_setup(s16 *edge, f32 *scale, f32 *barAlpha, f32 *textAlpha) {
+static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 *box_scale, f32 *textAlpha) {
 
     *scale = 1.0f;
-    *edge = 470;
-    switch (lbl_801A66B4) {
+    *box_width = 470;
+    switch (main_language) {
     case 0:
-        *edge *= 1.2901961f; *scale *= 0.83137256f;
+        *box_width *= 1.2901961f; *scale *= 0.83137256f;
         break;
     }
-    if (lbl_14_bss_92C0 != 0) {
+    if (pilotpoint_garage_intro_shown != 0) {
         
-        *barAlpha = clamp01(lbl_14_bss_92BC / 10.0f);
-        *textAlpha = clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
+        *box_scale = clamp01(pilotpoint_garage_intro_timer / 10.0f);
+        *textAlpha = clamp01((pilotpoint_garage_intro_timer - 10.0f) / 20.0f);
     } else {
         
-        *barAlpha = 1.0f - clamp01((lbl_14_bss_92BC - 10.0f) / 20.0f);
-        *textAlpha = 1.0f - clamp01(lbl_14_bss_92BC / 10.0f);
+        *box_scale = 1.0f - clamp01((pilotpoint_garage_intro_timer - 10.0f) / 20.0f);
+        *textAlpha = 1.0f - clamp01(pilotpoint_garage_intro_timer / 10.0f);
     }
 }
 
 #define PP_MAX(a, b) ((a) > (b) ? (a) : (b))
-void fn_14_7584(void) {
-    f32 v1;
-    f32 v11;
-    f32 v0;
-    FontDrawPacket loc_C4;
-    FontDrawPacket loc_6C;
-    s16 edge;
+void pilotpoint_garage_disp(void) {
+    f32 text_alpha;
+    f32 box_scale;
+    f32 text_scale;
+    FontDrawPacket packet;
+    FontDrawPacket points_packet;
+    s16 box_width;
 
-    fn_14_7584_setup(&edge, &v0, &v11, &v1);
-    if (0.0f != v11) {
-        loc_C4 = lbl_1_rodata_26F8;
-        loc_C4.image = 0x8407;
-        loc_C4.x = 320.0f;
-        loc_C4.y = 240.0f;
-        loc_C4.z = 0.01f;
-        loc_C4.flags = 10;
-        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
-        loc_C4.z = 0.02f;
-        loc_C4.alpha = 0.5f;
-        fn_1_50164(&loc_C4, PP_MAX(edge * v11, 8.001f), PP_MAX(100.0f * v11, 8.001f), 8.0f, 8.0f);
+    pilotpoint_calc_garage_intro(&box_width, &text_scale, &box_scale, &text_alpha);
+    if (0.0f != box_scale) {
+        packet = sprite_default_packet;
+        packet.image = 0x8407;
+        packet.x = 320.0f;
+        packet.y = 240.0f;
+        packet.z = 0.01f;
+        packet.flags = 10;
+        sprite_draw_nine_slice(&packet, PP_MAX(box_width * box_scale, 8.001f), PP_MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
+        packet.z = 0.02f;
+        packet.alpha = 0.5f;
+        sprite_draw_nine_slice(&packet, PP_MAX(box_width * box_scale, 8.001f), PP_MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
     }
-    if (0.0f != v1) {
-        fn_1_49410();
-        fn_1_495C8(9);
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4954C(0.0001f);
-        fn_1_495A0(v1);
-        fn_1_4955C((16.0f * v0) / 24.0f, 0.6666666865348816f);
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4AE0C(fn_14_DC6C(1, lbl_801A66B4));
+    if (0.0f != text_alpha) {
+        font_reset();
+        font_set_align(9);
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_z(0.0001f);
+        font_set_alpha(text_alpha);
+        font_set_scale((16.0f * text_scale) / 24.0f, 0.6666666865348816f);
+        font_set_pos(320.0f, 240.0f);
+        font_printf(pilotpoint_get_text(1, main_language));
     }
-    fn_14_58C4(24,73);
-    fn_14_6044(24,73);
-    loc_C4 = lbl_1_rodata_26F8;
-    loc_C4.image = 0x8406;
-    loc_C4.x = 24.0f;
-    loc_C4.y = 73.0f;
-    loc_C4.z = 90.0f;
-    fn_1_4F734(&loc_C4);
-    loc_6C = lbl_1_rodata_26F8;
-    loc_6C.image = 0x8407;
-    loc_6C.x = 368.0f;
-    loc_6C.y = 193.0f;
-    loc_6C.z = 90.0f;
-    fn_1_50164(&loc_6C, 248.0f, 36.0f, 8.0f, 8.0f);
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_49590(0.5f);
-    draw_points_total(376.0f, 608.0f, 211.0f, 99900);
-    fn_14_6494();
-    draw_card();
-    fn_14_6758(20,257);
-    loc_C4 = lbl_1_rodata_26F8;
-    loc_C4.image = 0x8400;
-    loc_C4.x = 20.0f;
-    loc_C4.y = 257.0f;
-    loc_C4.z = 90.0f;
-    fn_1_4F734(&loc_C4);
-    loc_C4 = lbl_1_rodata_26F8;
-    loc_C4.image = 0x8405;
-    loc_C4.x = 176.0f;
-    loc_C4.y = 239.0f;
-    loc_C4.z = 90.0f;
-    fn_1_4F734(&loc_C4);
-    loc_C4 = lbl_1_rodata_26F8;
-    loc_C4.image = 0x9203;
-    loc_C4.x = 167.0f;
-    loc_C4.y = 38.0f;
-    loc_C4.z = 90.0f;
-    loc_C4.flags = 10;
-    fn_1_4F734(&loc_C4);
-    fn_1_1380F0(fn_14_DC6C(0, lbl_801A66B4));
-    fn_1_133DBC(0);
-    fn_1_134AD4();
-    fn_1_13B328(0x40800000,1);
-    fn_1_13D02C();
+    pilotpoint_draw_offer_text(24,73);
+    pilotpoint_draw_offers(24,73);
+    packet = sprite_default_packet;
+    packet.image = 0x8406;
+    packet.x = 24.0f;
+    packet.y = 73.0f;
+    packet.z = 90.0f;
+    SprToBuf(&packet);
+    points_packet = sprite_default_packet;
+    points_packet.image = 0x8407;
+    points_packet.x = 368.0f;
+    points_packet.y = 193.0f;
+    points_packet.z = 90.0f;
+    sprite_draw_nine_slice(&points_packet, 248.0f, 36.0f, 8.0f, 8.0f);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_space_scale(0.5f);
+    pilotpoint_draw_points_total(376.0f, 608.0f, 211.0f, 99900);
+    pilotpoint_draw_pilot_view();
+    pilotpoint_draw_machine_view();
+    pilotpoint_draw_machine_specs(20,257);
+    packet = sprite_default_packet;
+    packet.image = 0x8400;
+    packet.x = 20.0f;
+    packet.y = 257.0f;
+    packet.z = 90.0f;
+    SprToBuf(&packet);
+    packet = sprite_default_packet;
+    packet.image = 0x8405;
+    packet.x = 176.0f;
+    packet.y = 239.0f;
+    packet.z = 90.0f;
+    SprToBuf(&packet);
+    packet = sprite_default_packet;
+    packet.image = 0x9203;
+    packet.x = 167.0f;
+    packet.y = 38.0f;
+    packet.z = 90.0f;
+    packet.flags = 10;
+    SprToBuf(&packet);
+    sels_disp_message_bar(pilotpoint_get_text(0, main_language));
+    SelS_DispPolygonBG(0);
+    SelS_DispSpriteBG();
+    sels_disp_ac_button_guide(0x40800000,1);
+    sels_disp_time_left();
 }
-/* fzgx:end fn_14_7584 */
+/* fzgx:end pilotpoint_garage_disp */
 
-/* fzgx:begin fn_14_7E04 */
-void fn_14_7E04(void) {
-    fn_14_2590();
-    fn_14_2C80();
-    fn_1_12F1E8(2400);
-    fn_1_435C(lbl_14_bss_20);
-    lbl_14_data_2F48 = fn_1_3F8C("pilotpoint_garage_disp", (TaskCallback)fn_14_7584, 0, 8);
-    lbl_14_bss_92F8 = -1;
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 15);
-    lbl_14_bss_92C0 = 1;
-    lbl_14_bss_92BC = 0;
+/* fzgx:begin pilotpoint_garage_init */
+void pilotpoint_garage_init(void) {
+    pilotpoint_init_offers();
+    pilotpoint_load_offer_models();
+    sels_set_time_limit(2400);
+    event_set_manager(pilotpoint_disp_event_manager);
+    pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", (TaskCallback)pilotpoint_garage_disp, 0, 8);
+    pilotpoint_next_submode = -1;
+    sound_bgm_play(sound_streams->bgm, 15);
+    pilotpoint_garage_intro_shown = 1;
+    pilotpoint_garage_intro_timer = 0;
     sound_se_play(0xA9072A00);
 }
-/* fzgx:end fn_14_7E04 */
+/* fzgx:end pilotpoint_garage_init */
 
-/* fzgx:begin fn_14_7EAC */
-void fn_14_7EAC(void) {
+/* fzgx:begin pilotpoint_garage_main */
+void pilotpoint_garage_main(void) {
     s32 result;
     s32 t;
     s16 i;
-    fn_14_1090_Result local;
+    PPCardSerial local;
 
-    lbl_14_bss_92BC++;
-    if (lbl_801A66C0 < 30) {
+    pilotpoint_garage_intro_timer++;
+    if (game_mode_frame_count < 30) {
         result = 1;
-    } else if (fn_1_4C10() != 0) {
-        if (lbl_14_bss_10C == 0) {
-            u16 flags = lbl_1_bss_9F8[lbl_1_bss_8B3A0.port].pressed.buttons;
+    } else if (fade_is_active() != 0) {
+        if (pilotpoint_garage_confirm_pressed == 0) {
+            u16 flags = pad_buttons[race_select.port].pressed.buttons;
 
             if ((flags >> 8) & 1) {
-                lbl_14_bss_10C = 1;
+                pilotpoint_garage_confirm_pressed = 1;
             }
         }
         result = 1;
     } else {
-        fn_14_2590_Obj110 *p = &lbl_14_bss_110;
+        PPExchange *p = &pilotpoint_exchange;
 
-        if (p->unk_48 == -1) {
+        if (p->flash_start_frame == -1) {
             t = 1;
-        } else if (lbl_801A66A0 - p->unk_48 > p->unk_4C) {
-            p->unk_48 = -1;
+        } else if (game_frame_count - p->flash_start_frame > p->flash_time) {
+            p->flash_start_frame = -1;
             t = 1;
         } else {
             t = 0;
@@ -3224,143 +3223,143 @@ void fn_14_7EAC(void) {
         }
     }
     if (result == 0) {
-        if (lbl_14_bss_92F8 != -1) {
-            lbl_1_bss_96A = lbl_14_bss_92F8;
-            lbl_14_bss_92F8 = -1;
-        } else if ((s16)fn_14_34FC() != 0 || fn_1_12F228() != 0) {
-            local.unk_4 = 0;
-            local.unk_0 = 0;
+        if (pilotpoint_next_submode != -1) {
+            mode_next_submode = pilotpoint_next_submode;
+            pilotpoint_next_submode = -1;
+        } else if ((s16)pilotpoint_garage_control() != 0 || sels_is_time_over() != 0) {
+            local.serial_low = 0;
+            local.serial_high = 0;
             for (i = 0; i < 8u; i++) {
-                if (lbl_14_bss_110.unk_8[i].unk_4 & 4) {
-                    lbl_14_bss_110.unk_4 = i;
+                if (pilotpoint_exchange.offers[i].flags & 4) {
+                    pilotpoint_exchange.cursor = i;
                     break;
                 }
             }
-            if (lbl_1_bss_7180C != 0 && fn_1_B7F58(&local) != 0) {
-                lbl_14_bss_92F8 = SCENE_ID(0xB0);
-                lbl_1_bss_6EAB4 |= 0x2C;
-            } else if ((fn_14_DF70() & 0xFF) == 0) {
-                lbl_1_bss_96A = SCENE_ID(0xB2);
+            if (memcard_enabled != 0 && memcard_get_game_card_serial(&local) != 0) {
+                pilotpoint_next_submode = SCENE_ID(0xB0);
+                sound_fade_flags |= 0x2C;
+            } else if ((pilotpoint_has_password() & 0xFF) == 0) {
+                mode_next_submode = SCENE_ID(0xB2);
             } else {
-                lbl_1_bss_96A = SCENE_ID(0xAF);
+                mode_next_submode = SCENE_ID(0xAF);
             }
-            fn_1_12F1E8(0);
+            sels_set_time_limit(0);
         }
     }
 }
-/* fzgx:end fn_14_7EAC */
+/* fzgx:end pilotpoint_garage_main */
 
-/* fzgx:begin fn_14_80B4 */
-/* the three elements at lbl_14_bss_8354, then each record at *lbl_14_bss_8350 with its sub-elements; one helper
+/* fzgx:begin pilotpoint_garage_exit */
+/* the three elements at pilotpoint_current_pilot_models, then each record at *pilotpoint_offer_pilot_models with its sub-elements; one helper
  * for both loops (j counts the first) gives retail's register colours */
 
-static inline void elems_free(void) {
+static inline void pilotpoint_free_pilot_models(void) {
     s16 i;
     s16 j;
     Rob *elem;
     s16 h;
 
     for (j = 0; j < 3; j++) {
-        fn_1_8F494(&lbl_14_bss_8354[j]);
+        rob_free(&pilotpoint_current_pilot_models[j]);
     }
-    for (i = 0; i < lbl_14_bss_162; i++) {
-        elem = lbl_14_bss_8350[i].unk_0;
-        h = fn_1_12C710(elem->character);
-        fn_1_8F494(elem);
-        for (j = 0; j < fn_1_12CB04(h); j++) {
-            fn_1_8F494(&lbl_14_bss_8350[i].unk_0[j] + 1);
+    for (i = 0; i < pilotpoint_offer_pilot_count; i++) {
+        elem = pilotpoint_offer_pilot_models[i].robs;
+        h = sels_get_chara_car(elem->character);
+        rob_free(elem);
+        for (j = 0; j < sels_get_partner_num(h); j++) {
+            rob_free(&pilotpoint_offer_pilot_models[i].robs[j] + 1);
         }
     }
 }
 
-void fn_14_80B4(void) {
+void pilotpoint_garage_exit(void) {
     s16 i;
 
-    if (lbl_14_data_2F48 != -1) {
-        fn_1_435C(lbl_14_bss_20);
-        fn_1_426C(lbl_14_data_2F48);
-        lbl_14_data_2F48 = -1;
+    if (pilotpoint_garage_disp_event != -1) {
+        event_set_manager(pilotpoint_disp_event_manager);
+        event_remove(pilotpoint_garage_disp_event);
+        pilotpoint_garage_disp_event = -1;
     }
-    for (i = 0; i < sizeof(lbl_14_data_2F4C) / sizeof(lbl_14_data_2F4C[0]); i++) {
-        if (lbl_14_data_2F4C[i] != -1) {
-            fn_1_435C(lbl_14_bss_1C);
-            fn_1_426C(lbl_14_data_2F4C[i]);
-            lbl_14_data_2F4C[i] = -1;
+    for (i = 0; i < sizeof(pilotpoint_rob_events) / sizeof(pilotpoint_rob_events[0]); i++) {
+        if (pilotpoint_rob_events[i] != -1) {
+            event_set_manager(pilotpoint_calc_event_manager);
+            event_remove(pilotpoint_rob_events[i]);
+            pilotpoint_rob_events[i] = -1;
         }
     }
-    fn_1_14DC68(*(MachineParts *)lbl_14_bss_8340, lbl_14_bss_164);
-    fn_1_14DC68(*lbl_14_bss_8344, lbl_14_bss_164);
-    elems_free();
-    fn_1_12C000(lbl_14_bss_8348, lbl_14_bss_160 * 3);
-    fn_1_12C000(lbl_14_bss_834C, lbl_14_bss_162);
-    fn_1_12C000(lbl_14_bss_91F4, 1);
-    fn_1_12C000(lbl_14_bss_9258, 1);
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8350, "pilotpoint.c", 0x90C);
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_834C, "pilotpoint.c", 0x90E);
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8348, "pilotpoint.c", 0x90F);
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8340, "pilotpoint.c", 0x910);
-    fn_1_46B4(__OSCurrHeap, lbl_14_bss_8344, "pilotpoint.c", 0x911);
-    fn_14_2AFC();
+    parts_free_cars(*(MachineParts *)pilotpoint_preview_part_models, pilotpoint_part_model_count);
+    parts_free_cars(*pilotpoint_offer_part_models, pilotpoint_part_model_count);
+    pilotpoint_free_pilot_models();
+    sels_free_views(pilotpoint_offer_part_views, pilotpoint_offer_part_set_count * 3);
+    sels_free_views(pilotpoint_offer_pilot_views, pilotpoint_offer_pilot_count);
+    sels_free_views(pilotpoint_machine_view, 1);
+    sels_free_views(pilotpoint_pilot_view, 1);
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_offer_pilot_models, "pilotpoint.c", 0x90C);
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_offer_pilot_views, "pilotpoint.c", 0x90E);
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_offer_part_views, "pilotpoint.c", 0x90F);
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_preview_part_models, "pilotpoint.c", 0x910);
+    alloc_free_to_heap(__OSCurrHeap, pilotpoint_offer_part_models, "pilotpoint.c", 0x911);
+    pilotpoint_collect_exchange_results();
 }
-/* fzgx:end fn_14_80B4 */
+/* fzgx:end pilotpoint_garage_exit */
 
-/* fzgx:begin fn_14_82E4 */
-void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
+/* fzgx:begin pilotpoint_draw_countdown */
+void pilotpoint_draw_countdown(s16 x_offset, s16 y_offset, s16 frames) {
     f32 x;
     s32 n;
     f32 t;
     s32 d;
 
-    t = lbl_8006D188(65536.0f * (((s32)lbl_801A66A0 % 60) % 120) / 120.0f);
-    n = arg2 / 60;
-    fn_1_49410();
-    x = 320.0f + arg0;
-    fn_1_496FC(x, 240.0f + arg1);
-    fn_1_494DC(0x17);
-    fn_1_495C8(9);
-    fn_1_4954C(5.0f);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4AE0C("%d", d = n / 10);
-    fn_1_496FC(x, 240.0f + arg1);
+    t = mathutil_sin(65536.0f * (((s32)game_frame_count % 60) % 120) / 120.0f);
+    n = frames / 60;
+    font_reset();
+    x = 320.0f + x_offset;
+    font_set_pos(x, 240.0f + y_offset);
+    font_set_type(0x17);
+    font_set_align(9);
+    font_set_z(5.0f);
+    font_set_scale(0.7f, 0.7f);
+    font_printf("%d", d = n / 10);
+    font_set_pos(x, 240.0f + y_offset);
     {
         GXColor c = {0x00, 0x00, 0xFA, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
     t = 0.3f + (0.4f * t);
-    fn_1_495A0(t);
-    fn_1_494DC(0x18);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(9.0f);
-    fn_1_4AE0C("%d", d);
-    fn_1_49410();
+    font_set_alpha(t);
+    font_set_type(0x18);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(9.0f);
+    font_printf("%d", d);
+    font_reset();
     x = 20.0f + x;
-    fn_1_496FC(x, 240.0f + arg1);
+    font_set_pos(x, 240.0f + y_offset);
     {
         GXColor c = {0xFA, 0xFA, 0xFA, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_494DC(0x17);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(5.0f);
-    fn_1_4AE0C("%d", d = n % 10);
-    fn_1_496FC(x, 240.0f + arg1);
+    font_set_type(0x17);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(5.0f);
+    font_printf("%d", d = n % 10);
+    font_set_pos(x, 240.0f + y_offset);
     {
         GXColor c = {0x00, 0x00, 0xFA, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_495A0(t);
-    fn_1_494DC(0x18);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(9.0f);
-    fn_1_4AE0C("%d", d);
+    font_set_alpha(t);
+    font_set_type(0x18);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(9.0f);
+    font_printf("%d", d);
 }
-/* fzgx:end fn_14_82E4 */
+/* fzgx:end pilotpoint_draw_countdown */
 
-/* fzgx:begin fn_14_8600 */
-static inline u8 fn_14_8600_AddGroup(s16 index, u16 type, s32 kind) {
+/* fzgx:begin pilotpoint_machine_get_init */
+static inline u8 pilotpoint_add_part_rewards(s16 index, u16 type, s32 kind) {
     PPReward *p;
     u8 count = 0;
     u32 mask = 1;
@@ -3369,19 +3368,19 @@ static inline u8 fn_14_8600_AddGroup(s16 index, u16 type, s32 kind) {
     u32 bit;
 
     highBit = 0x80000000;
-    lbl_14_bss_92FC[index].kind = type;
-    lbl_14_bss_92FC[index].id = 0;
-    lbl_14_bss_92FC[index].image = lbl_14_data_2F7C[kind];
+    pilotpoint_rewards[index].kind = type;
+    pilotpoint_rewards[index].id = 0;
+    pilotpoint_rewards[index].image = pilotpoint_reward_part_images[kind];
 
-    p = &lbl_14_bss_92FC[index];
+    p = &pilotpoint_rewards[index];
     for (i = 0; mask != 0 && i < 12; i++) {
         bit = 31 - PPC_CNTLZW(mask);
         if (bit < 12) {
             p->kind = type;
-            p->id = fn_1_14F270(bit, kind, 0x80000000);
-            p->image = lbl_14_data_2F7C[kind];
-            if (fn_1_F8334(p->id) == 0) {
-                fn_1_F83F0(p->id);
+            p->id = parts_get_flagged_part_of_kind(bit, kind, 0x80000000);
+            p->image = pilotpoint_reward_part_images[kind];
+            if (game_progress_is_part_in_shop(p->id) == 0) {
+                game_progress_add_part_to_shop(p->id);
                 p++;
                 count++;
             }
@@ -3391,211 +3390,211 @@ static inline u8 fn_14_8600_AddGroup(s16 index, u16 type, s32 kind) {
     return count;
 }
 
-void fn_14_8600(void) {
+void pilotpoint_machine_get_init(void) {
     s32 n;
     u8 tick;
 
-    fn_1_47F74(0x8D);
-    fn_1_47F74(0x97);
-    fn_80008BEC(lbl_14_bss_92FC, 0xFF, sizeof(lbl_14_bss_92FC));
+    bitmap_load(0x8D);
+    bitmap_load(0x97);
+    mem_util_set(pilotpoint_rewards, 0xFF, sizeof(pilotpoint_rewards));
 
     n = 0;
     tick = OSGetTick() % 6;
-    lbl_14_bss_92FC[n].kind = 0;
-    lbl_14_bss_92FC[n].id = 0x20;
-    lbl_14_bss_92FC[n].image = lbl_14_data_2F64[tick];
-    n += lbl_14_bss_92FC[n].image != 0x8D00;
+    pilotpoint_rewards[n].kind = 0;
+    pilotpoint_rewards[n].id = 0x20;
+    pilotpoint_rewards[n].image = pilotpoint_reward_kind0_images[tick];
+    n += pilotpoint_rewards[n].image != 0x8D00;
 
-    lbl_14_bss_92FC[(s16)n].kind = 1;
-    lbl_14_bss_92FC[(s16)n].id = OSGetTick() % 10 + 0x1F;
-    lbl_14_bss_92FC[(s16)n].image = lbl_14_data_2F88[lbl_14_bss_92FC[(s16)n].id - 0x1F];
+    pilotpoint_rewards[(s16)n].kind = 1;
+    pilotpoint_rewards[(s16)n].id = OSGetTick() % 10 + 0x1F;
+    pilotpoint_rewards[(s16)n].image = pilotpoint_reward_kind1_images[pilotpoint_rewards[(s16)n].id - 0x1F];
     n = n + 1;
 
-    n += fn_14_8600_AddGroup(n, 2, 0);
-    n += fn_14_8600_AddGroup(n, 3, 1);
-    n += fn_14_8600_AddGroup(n, 4, 2);
+    n += pilotpoint_add_part_rewards(n, 2, 0);
+    n += pilotpoint_add_part_rewards(n, 3, 1);
+    n += pilotpoint_add_part_rewards(n, 4, 2);
 
-    lbl_14_bss_92FC[(s16)n].kind = 5;
-    lbl_14_bss_92FC[(s16)n].id = 0;
-    lbl_14_bss_92FC[(s16)n].image = 0x8D10;
-    fn_1_F8B50();
+    pilotpoint_rewards[(s16)n].kind = 5;
+    pilotpoint_rewards[(s16)n].id = 0;
+    pilotpoint_rewards[(s16)n].image = 0x8D10;
+    game_progress_reset_shop_music_to_mute_city();
     n = (s16)n + 1;
-    lbl_14_bss_92FC[(s16)n].kind = 6;
-    lbl_14_bss_92FC[(s16)n].id = 0;
-    lbl_14_bss_92FC[(s16)n].image = 0x8D15;
-    lbl_14_bss_92FC[(s16)n + 1].kind = 0xFFFF;
-    lbl_14_bss_92FC[(s16)n + 1].id = 0xFF;
-    lbl_14_bss_92FC[(s16)n + 1].image = 0xFFFF;
+    pilotpoint_rewards[(s16)n].kind = 6;
+    pilotpoint_rewards[(s16)n].id = 0;
+    pilotpoint_rewards[(s16)n].image = 0x8D15;
+    pilotpoint_rewards[(s16)n + 1].kind = 0xFFFF;
+    pilotpoint_rewards[(s16)n + 1].id = 0xFF;
+    pilotpoint_rewards[(s16)n + 1].image = 0xFFFF;
 
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 29);
+    sound_bgm_play(sound_streams->bgm, 29);
 
-    if (lbl_801A66B4 == 5) {
-        game_b_load_extra_by_index(4);
-        if (lbl_1_bss_38460[SCENE_MODELS_OPERATION] != NULL) {
-            lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
+    if (main_language == 5) {
+        scene_models_load(4);
+        if (scene_models[SCENE_MODELS_OPERATION] != NULL) {
+            pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
         }
     } else {
-        game_b_load_extra_by_index(5);
-        if (lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != NULL) {
-            lbl_14_bss_18 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
+        scene_models_load(5);
+        if (scene_models[SCENE_MODELS_OPERATION_US] != NULL) {
+            pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[10].model;
         }
     }
 }
-/* fzgx:end fn_14_8600 */
+/* fzgx:end pilotpoint_machine_get_init */
 
-/* fzgx:begin fn_14_8A54 */
+/* fzgx:begin pilotpoint_machine_get_main */
 #include "rel/main_rel/car_name.h"
 #include "game/rand.h"
-extern s32 fn_1_B7E98(s32);
-extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
+extern s32 memcard_is_card_inserted(s32);
+extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 extern void save_perspective(void);
 extern f32 get_aspect_ratio(void);
 extern void set_perspective(f32, f32, f32, f32);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void restore_perspective(void);
-extern s32 fn_1_F8D10(void);
-extern void fn_1_F8D38(s32);
-extern void fn_1_56298(f32, f32, f32, f32);
-extern void fn_1_55FF0(f32);
+extern s32 game_progress_get_tickets(void);
+extern void game_progress_set_tickets(s32);
+extern void objput_set_add_color(f32, f32, f32, f32);
+extern void objput_set_alpha(f32);
 
 static f32 pp_fade = 1.0f;
 static s16 pp_timer = 3720;
-static f32 pp_title_fade = 0.1f;
+static f32 pp_message_fade = 0.1f;
 /* Unknown retail object: .data 0x3070, 4 bytes (0.1f). No code or data in any REL refers to it. */
-f32 lbl_14_data_3070 = 0.1f;
+f32 pilotpoint_unused_f32_tenth = 0.1f;
 static s32 pp_first = 1;
 
 /* Unknown retail object: .bss 0x9440, 4 bytes. No code or data in any REL refers to it. */
-u32 lbl_14_bss_9440 = 0;
+u32 pilotpoint_unused_u32 = 0;
 static u8 pp_closed = 0;
 static u8 pp_skip = 0;
 static s16 pp_reward = 0;
 /* Unknown retail object: .bss 0x9448, 8 bytes. No code or data in any REL refers to it. */
-s64 lbl_14_bss_9448 = 0;
+s64 pilotpoint_unused_s64 = 0;
 static u8 pp_frame = 0;
-s16 lbl_14_bss_9452;
-s32 lbl_14_bss_9454;
-#define MSG(i) lbl_14_data_27FC[i][lbl_801A66B4]
-#define KIND lbl_14_bss_92FC[pp_reward].kind
+s16 pilotpoint_memcard_disp_event;
+s32 pilotpoint_memcard_save_requested;
+#define MSG(i) pilotpoint_memcard_texts[i][main_language]
+#define KIND pilotpoint_rewards[pp_reward].kind
 
-static void draw_bar(f32 scale) {
+static void pilotpoint_draw_name_frame(f32 scale) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xC;
     pkt.x = 320.0f;
     pkt.y = 402.0f;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    fn_1_50A90(&pkt, 7, 7, (400.0f * scale), (36.0f * scale));
+    sprite_draw_nine_slice_tiled(&pkt, 7, 7, (400.0f * scale), (36.0f * scale));
 }
 
-static void draw_frame(f32 alpha, f32 y) {
+static void pilotpoint_draw_message_frame(f32 scale, f32 y) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xC;
     pkt.x = 320.0f;
     pkt.y = y;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    if (lbl_801A66B4 != 5) {
-        fn_1_50A90(&pkt, 7, 7, (548.0f * alpha), (134.0f * alpha));
+    if (main_language != 5) {
+        sprite_draw_nine_slice_tiled(&pkt, 7, 7, (548.0f * scale), (134.0f * scale));
     } else {
-        fn_1_50A90(&pkt, 7, 7, (586.0f * alpha), (134.0f * alpha));
+        sprite_draw_nine_slice_tiled(&pkt, 7, 7, (586.0f * scale), (134.0f * scale));
     }
 }
 
-static void draw_box(s16 n) {
+static void pilotpoint_draw_ticket_frame(s16 n) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xC;
     pkt.x = 449.0f;
     pkt.y = 329.0f;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    fn_1_50A90(&pkt, 7, 7, (14.21f * n), (3.2f * n));
+    sprite_draw_nine_slice_tiled(&pkt, 7, 7, (14.21f * n), (3.2f * n));
 }
 
 /* Unknown retail object: .rodata 0x314, 4 bytes (colour 00 80 80 FF). No code or data in any REL refers to it. */
-const GXColor lbl_14_rodata_314 = {0x00, 0x80, 0x80, 0xFF};
+const GXColor pilotpoint_unused_color_teal = {0x00, 0x80, 0x80, 0xFF};
 
-#define FN_14_8A54_DRAW_MODEL(v, scale) \
+#define PILOTPOINT_DRAW_RING_MODEL(v, scale) \
     save_perspective(); \
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f); \
-    fn_1_56000(1, 7, 1); \
-    lbl_8006D758(); \
-    lbl_8006E0A4(v); \
-    lbl_8006E14C(scale); \
-    fn_80072558(); \
-    fn_1_556B8(lbl_14_bss_18); \
-    fn_1_56000(1, 3, 1); \
+    objput_set_z_mode(1, 7, 1); \
+    mathutil_mtxA_from_identity(); \
+    mathutil_mtxA_translate(v); \
+    mathutil_mtxA_scale_uniform(scale); \
+    gxutil_load_pos_nrm_mtxA(); \
+    objput_draw_model_immediate(pilotpoint_machine_get_ring_model); \
+    objput_set_z_mode(1, 3, 1); \
     restore_perspective()
 
-void fn_14_8A54(void) {
+void pilotpoint_machine_get_main(void) {
     FontDrawPacket pkt;
 
-    fn_1_133DBC(NULL);
-    if ((pp_closed == 0 && fn_1_B7E98(1) == 0) || pp_timer < 120) {
-        if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_timer < 3240 && pp_timer >= 120) {
+    SelS_DispPolygonBG(NULL);
+    if ((pp_closed == 0 && memcard_is_card_inserted(1) == 0) || pp_timer < 120) {
+        if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_timer < 3240 && pp_timer >= 120) {
             pp_timer = 119;
-            pp_title_fade = 1.0f;
+            pp_message_fade = 1.0f;
         }
         if (pp_timer <= 120 && pp_timer > 0) {
             if (pp_timer < 15) {
                 pp_fade -= 0.06f;
             }
-            draw_frame(pp_fade, 375.0f);
-            if (1.0f == pp_title_fade) {
+            pilotpoint_draw_message_frame(pp_fade, 375.0f);
+            if (1.0f == pp_message_fade) {
                 if (1.0f == pp_fade) {
-                    fn_14_82E4(-20, 180, 0);
+                    pilotpoint_draw_countdown(-20, 180, 0);
                 }
-                fn_1_49410();
-                fn_1_49590(0.5f);
-                fn_1_495C8(9);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(7.0f);
-                fn_1_495B0(0x80000000);
-                if (lbl_801A66B4 != 5) {
+                font_reset();
+                font_set_space_scale(0.5f);
+                font_set_align(9);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(7.0f);
+                font_enable_flags(0x80000000);
+                if (main_language != 5) {
                     if (pp_fade >= 0.2f) {
-                        fn_1_4955C(0.8f * pp_fade, 0.8f * pp_fade);
-                        fn_1_496FC(320.0f, 370.0f);
-                        fn_1_4AE0C(MSG(9));
+                        font_set_scale(0.8f * pp_fade, 0.8f * pp_fade);
+                        font_set_pos(320.0f, 370.0f);
+                        font_printf(MSG(9));
                     }
                 } else if (pp_fade >= 0.2f) {
-                    fn_1_496FC(320.0f, 375.0f);
-                    fn_1_4955C(0.8f * pp_fade, 0.8f * pp_fade);
-                    fn_1_4AE0C(MSG(9));
+                    font_set_pos(320.0f, 375.0f);
+                    font_set_scale(0.8f * pp_fade, 0.8f * pp_fade);
+                    font_printf(MSG(9));
                 }
             }
         } else if (pp_timer > 120) {
-            if (pp_title_fade < 1.0f) {
-                pp_title_fade += 0.06f;
+            if (pp_message_fade < 1.0f) {
+                pp_message_fade += 0.06f;
             }
-            draw_frame(pp_title_fade, 375.0f);
-            if (1.0f == pp_title_fade) {
-                fn_14_82E4(-20, 180, pp_timer - 120);
-                fn_1_49410();
-                fn_1_49590(0.5f);
-                if (lbl_801A66B4 == 0) {
-                    fn_1_4955C(0.8f * pp_title_fade, 0.8f * pp_title_fade);
-                    fn_1_496FC(320.0f, 358.0f);
+            pilotpoint_draw_message_frame(pp_message_fade, 375.0f);
+            if (1.0f == pp_message_fade) {
+                pilotpoint_draw_countdown(-20, 180, pp_timer - 120);
+                font_reset();
+                font_set_space_scale(0.5f);
+                if (main_language == 0) {
+                    font_set_scale(0.8f * pp_message_fade, 0.8f * pp_message_fade);
+                    font_set_pos(320.0f, 358.0f);
                 } else {
-                    fn_1_496FC(320.0f, 360.0f);
-                    fn_1_4955C(pp_title_fade, pp_title_fade);
+                    font_set_pos(320.0f, 360.0f);
+                    font_set_scale(pp_message_fade, pp_message_fade);
                 }
-                fn_1_49590(0.5f);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(7.0f);
-                fn_1_495C8(9);
-                fn_1_495B0(0x80000000);
-                fn_1_4AE0C(MSG(11));
+                font_set_space_scale(0.5f);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(7.0f);
+                font_set_align(9);
+                font_enable_flags(0x80000000);
+                font_printf(MSG(11));
             }
-        } else if (fn_14_DF70() == 0) {
-            lbl_1_bss_96A = SCENE_ID(0xB2);
+        } else if (pilotpoint_has_password() == 0) {
+            mode_next_submode = SCENE_ID(0xB2);
         } else {
-            lbl_1_bss_96A = SCENE_ID(0xAF);
+            mode_next_submode = SCENE_ID(0xAF);
         }
         if (pp_timer > 0) {
             pp_timer--;
@@ -3604,10 +3603,10 @@ void fn_14_8A54(void) {
     }
 
     if (pp_closed == 0) {
-        draw_frame(pp_title_fade, 375.0f);
-        if (pp_title_fade <= 1.0f && pp_title_fade > 0.1f) {
-            pp_title_fade -= 0.06f;
-        } else if (pp_title_fade <= 0.1f) {
+        pilotpoint_draw_message_frame(pp_message_fade, 375.0f);
+        if (pp_message_fade <= 1.0f && pp_message_fade > 0.1f) {
+            pp_message_fade -= 0.06f;
+        } else if (pp_message_fade <= 0.1f) {
             pp_closed = 1;
         }
     }
@@ -3618,79 +3617,79 @@ void fn_14_8A54(void) {
 
             pp_fade -= 0.06f;
             n = (pp_fade - 0.1f) / 0.06f;
-            draw_bar(pp_fade);
-            draw_box(n);
-            FN_14_8A54_DRAW_MODEL(&eye, 0.23f * pp_fade);
+            pilotpoint_draw_name_frame(pp_fade);
+            pilotpoint_draw_ticket_frame(n);
+            PILOTPOINT_DRAW_RING_MODEL(&eye, 0.23f * pp_fade);
         } else {
-            lbl_1_bss_96A = SCENE_ID(0xB1);
+            mode_next_submode = SCENE_ID(0xB1);
         }
     }
     if (pp_closed != 0) {
         LightDef light;
         PPVec eye;
 
-        pkt = lbl_1_rodata_26F8;
-        light = lbl_1_data_1E5C0;
+        pkt = sprite_default_packet;
+        light = light_menu_def;
         eye.x = 0.02f;
         eye.y = -8.8f;
         eye.z = -60.0f;
-        lbl_8006DCDC();
+        mathutil_mtxA_to_mtxB();
         {
             f32 k = 0.7f;
-            light.dir[0] = lbl_1_data_1E5C0.dir[0] * k - lbl_1_data_1E5C0.dir[1] * k;
-            light.dir[1] = lbl_1_data_1E5C0.dir[0] * k + lbl_1_data_1E5C0.dir[1] * k;
-            light.dir[2] = lbl_1_data_1E5C0.dir[2];
+            light.dir[0] = light_menu_def.dir[0] * k - light_menu_def.dir[1] * k;
+            light.dir[1] = light_menu_def.dir[0] * k + light_menu_def.dir[1] * k;
+            light.dir[2] = light_menu_def.dir[2];
         }
         CalcSingleLight(&light);
         if (pp_frame < 10 && pp_first != 0) {
-            FN_14_8A54_DRAW_MODEL(&eye, 0.03f + 0.02f * pp_frame);
-            draw_box(pp_frame);
-            draw_bar(0.1f + 0.09f * pp_frame);
+            PILOTPOINT_DRAW_RING_MODEL(&eye, 0.03f + 0.02f * pp_frame);
+            pilotpoint_draw_ticket_frame(pp_frame);
+            pilotpoint_draw_name_frame(0.1f + 0.09f * pp_frame);
             pp_frame++;
             return;
         }
         if (pp_frame >= 65 || (pp_frame < 45 && KIND != -1)) {
-            FN_14_8A54_DRAW_MODEL(&eye, 0.23f);
+            PILOTPOINT_DRAW_RING_MODEL(&eye, 0.23f);
         }
         if (KIND != -1) {
             pp_first = 0;
-            draw_bar(1.0f);
-            draw_box(10);
+            pilotpoint_draw_name_frame(1.0f);
+            pilotpoint_draw_ticket_frame(10);
         }
         if (pp_frame == 10 && KIND != -1) {
             sound_se_play(0xA9150200);
         }
         if (KIND != -1) {
-            fn_1_496FC(383.0f, 321.0f);
-            fn_1_4955C(0.6f, 0.7f);
-            fn_1_495B0(0x80000000);
-            fn_1_49590(0.5f);
-            fn_1_4AE0C("Tickets");
+            font_set_pos(383.0f, 321.0f);
+            font_set_scale(0.6f, 0.7f);
+            font_enable_flags(0x80000000);
+            font_set_space_scale(0.5f);
+            font_printf("Tickets");
         }
         if (KIND != -1) {
-            fn_1_49590(1.0f);
+            font_set_space_scale(1.0f);
             if (KIND != 6) {
-                fn_1_496FC(381.0f, 324.0f);
-                fn_1_4955C(0.55f, 0.55f);
-                fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
+                font_set_pos(381.0f, 324.0f);
+                font_set_scale(0.55f, 0.55f);
+                font_printf("\x81\x40%9u\n", game_progress_get_tickets());
             } else {
-                fn_1_496FC(381.0f, 324.0f);
-                fn_1_4955C(0.55f, 0.55f);
+                font_set_pos(381.0f, 324.0f);
+                font_set_scale(0.55f, 0.55f);
                 if (pp_frame >= 105 && pp_frame < 125) {
-                    fn_1_F8D38(fn_1_F8D10() + 1);
-                    fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
+                    game_progress_set_tickets(game_progress_get_tickets() + 1);
+                    font_printf("\x81\x40%9u\n", game_progress_get_tickets());
                     sound_se_play(0xA9010700);
                 } else if (pp_frame >= 125) {
-                    fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
+                    font_printf("\x81\x40%9u\n", game_progress_get_tickets());
                 } else {
-                    fn_1_4AE0C("\x81\x40%9u\n", fn_1_F8D10());
+                    font_printf("\x81\x40%9u\n", game_progress_get_tickets());
                 }
             }
         }
         if (KIND != -1) {
             s16 kind = KIND;
 
-            pkt.image = lbl_14_bss_92FC[pp_reward].image;
+            pkt.image = pilotpoint_rewards[pp_reward].image;
             pkt.x = 320.0f;
             pkt.y = 140.0f;
             pkt.z = 10.0f;
@@ -3706,25 +3705,25 @@ void fn_14_8A54(void) {
                 if (kind == 6) {
                     if (pp_frame >= 150 && pp_frame < 165) {
                         pkt.scale_x = pkt.scale_y = 1.0f - 0.06f * (pp_frame - 150);
-                        fn_1_4F734(&pkt);
+                        SprToBuf(&pkt);
                     }
                     if (pp_frame >= 65 && pp_frame < 150) {
                         pkt.scale_x = pkt.scale_y = 1.0f;
-                        fn_1_4F734(&pkt);
+                        SprToBuf(&pkt);
                     }
                 }
                 if (pp_frame < 80) {
-                    fn_1_4F734(&pkt);
+                    SprToBuf(&pkt);
                 }
             } else {
                 s32 prev = 0;
                 s32 next = 0;
 
                 if (pp_reward > 0) {
-                    prev = lbl_14_bss_92FC[pp_reward - 1].kind == KIND;
+                    prev = pilotpoint_rewards[pp_reward - 1].kind == KIND;
                 }
                 if (pp_reward < 54) {
-                    next = kind == lbl_14_bss_92FC[pp_reward + 1].kind;
+                    next = kind == pilotpoint_rewards[pp_reward + 1].kind;
                 }
                 if (prev == 0 && next != 0) {
                     if (pp_frame < 25 && pp_frame >= 10) {
@@ -3732,10 +3731,10 @@ void fn_14_8A54(void) {
                     } else {
                         pkt.scale_x = pkt.scale_y = 1.0f;
                     }
-                    fn_1_4F734(&pkt);
+                    SprToBuf(&pkt);
                 } else if (prev != 0 && next != 0) {
                     pkt.scale_x = pkt.scale_y = 1.0f;
-                    fn_1_4F734(&pkt);
+                    SprToBuf(&pkt);
                 } else if (prev != 0 && next == 0) {
                     if (pp_frame < 80 && pp_frame >= 65) {
                         pkt.scale_x = pkt.scale_y = 1.0f - 0.06f * (pp_frame - 65);
@@ -3743,7 +3742,7 @@ void fn_14_8A54(void) {
                         pkt.scale_x = pkt.scale_y = 1.0f;
                     }
                     if (pp_frame < 80) {
-                        fn_1_4F734(&pkt);
+                        SprToBuf(&pkt);
                     }
                 } else {
                     if (pp_frame < 80 && pp_frame >= 65) {
@@ -3753,7 +3752,7 @@ void fn_14_8A54(void) {
                         pkt.scale_x = pkt.scale_y = 0.1f + 0.06f * (pp_frame - 10);
                     }
                     if (pp_frame < 80) {
-                        fn_1_4F734(&pkt);
+                        SprToBuf(&pkt);
                     }
                 }
             }
@@ -3766,7 +3765,7 @@ void fn_14_8A54(void) {
             dir = pp_reward % 2 == 0 ? 100 : -100;
             t = pp_frame - 25;
             pkt.image = 0x8D14;
-            pkt.x = 320.0f + dir * lbl_8006D188(32768.0f * (t / 20.0f));
+            pkt.x = 320.0f + dir * mathutil_sin(32768.0f * (t / 20.0f));
             pkt.y = 140.0f + 10.0f * t;
             pkt.z = 7.0f;
             pkt.rotation_z = (pp_frame - 45) << 12;
@@ -3778,7 +3777,7 @@ void fn_14_8A54(void) {
                 pkt.alpha = 0.7f - 0.07f * (t - 10.0f) * one;
             }
             pkt.flags = 0xA;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         } else if (pp_frame < 65 && pp_frame >= 45) {
             pkt.image = 0x8D14;
             pkt.x = 320.0f;
@@ -3800,59 +3799,59 @@ void fn_14_8A54(void) {
             if (pp_frame == 51) {
                 sound_se_play(0xA9000800);
             }
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
         if (pp_frame >= 45 && pp_frame < 65) {
-            f32 s = lbl_8006D188(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
+            f32 s = mathutil_sin(32768.0f * ((s16)(pp_frame - 45) / 20.0f));
 
             save_perspective();
             set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
-            fn_1_56000(1, 7, 1);
-            lbl_8006D758();
-            lbl_8006E0A4(&eye);
-            lbl_8006E14C(0.23f);
-            fn_80072558();
-            fn_1_56298(0.5f * s, 0.5f * s, 0.5f * s, 0.0f);
-            fn_1_55FF0(1.0f - 0.2f * s);
-            fn_1_556B8(lbl_14_bss_18);
-            fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
-            fn_1_56000(1, 3, 1);
+            objput_set_z_mode(1, 7, 1);
+            mathutil_mtxA_from_identity();
+            mathutil_mtxA_translate(&eye);
+            mathutil_mtxA_scale_uniform(0.23f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_set_add_color(0.5f * s, 0.5f * s, 0.5f * s, 0.0f);
+            objput_set_alpha(1.0f - 0.2f * s);
+            objput_draw_model_immediate(pilotpoint_machine_get_ring_model);
+            objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
+            objput_set_z_mode(1, 3, 1);
             restore_perspective();
         }
         if (pp_frame >= 25) {
             f32 sc = 0.2f * (pp_frame - 25);
             char buf[64];
 
-            fn_1_495C8(9);
+            font_set_align(9);
             if (sc >= 1.0f) {
                 sc = 1.0f;
             }
-            fn_1_4955C(sc, sc);
-            fn_1_496FC(320.0f, 402.0f);
+            font_set_scale(sc, sc);
+            font_set_pos(320.0f, 402.0f);
             switch (KIND) {
             case 0:
-                fn_1_4AE0C("%s", lbl_1_data_2BD54[lbl_14_bss_92FC[pp_reward].id][lbl_801A66B4]);
+                font_printf("%s", background_course_names_by_language[pilotpoint_rewards[pp_reward].id][main_language]);
                 break;
             case 1:
-                fn_1_4AE0C("%s", fn_1_7F49C(lbl_14_bss_92FC[pp_reward].id, lbl_801A66B4, buf));
+                font_printf("%s", car_get_name(pilotpoint_rewards[pp_reward].id, main_language, buf));
                 break;
             case 2:
             case 3:
             case 4:
-                fn_1_4AE0C("%s", fn_1_14EA74(lbl_14_bss_92FC[pp_reward].id, buf, lbl_801A66B4));
+                font_printf("%s", parts_get_name(pilotpoint_rewards[pp_reward].id, buf, main_language));
                 break;
             case 6:
-                if (lbl_801A66B4 != 5) {
-                    fn_1_4AE0C("%s", "F-ZERO Tickets");
+                if (main_language != 5) {
+                    font_printf("%s", "F-ZERO Tickets");
                 } else {
-                    fn_1_4AE0C("%s", "\x82\x65\x81\x7C\x82\x79\x82\x64\x82\x71\x82\x6E\x83\x60\x83\x50\x83\x62\x83\x67");
+                    font_printf("%s", "\x82\x65\x81\x7C\x82\x79\x82\x64\x82\x71\x82\x6E\x83\x60\x83\x50\x83\x62\x83\x67");
                 }
                 break;
             case 5:
-                if (lbl_801A66B4 != 5) {
-                    fn_1_4AE0C("%s", "Special BGM");
+                if (main_language != 5) {
+                    font_printf("%s", "Special BGM");
                 } else {
-                    fn_1_4AE0C("%s", "\x83\x7E\x83\x85\x81\x5B\x83\x67\x83\x56\x83\x65\x83\x42\x82\xCC\x82\x61\x82\x66\x82\x6C");
+                    font_printf("%s", "\x83\x7E\x83\x85\x81\x5B\x83\x67\x83\x56\x83\x65\x83\x42\x82\xCC\x82\x61\x82\x66\x82\x6C");
                 }
                 break;
             }
@@ -3865,82 +3864,82 @@ void fn_14_8A54(void) {
         }
     }
 }
-/* fzgx:end fn_14_8A54 */
+/* fzgx:end pilotpoint_machine_get_main */
 
-/* fzgx:begin fn_14_A1F4 */
-extern u8 fn_1_B7C00(void);
-extern s32 fn_1_B7C6C(u32);
+/* fzgx:begin pilotpoint_machine_get_exit */
+extern u8 memcard_get_busy_slots(void);
+extern s32 memcard_get_probe_result(u32);
 extern void sync_game_progress_save(void);
-extern void fn_1_B7CE4(u32, void *);
-extern void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param);
-extern s32 fn_1_B7CD4(void);
-void fn_14_A3DC(void);
+extern void memcard_make_file_comment(u32, void *);
+extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
+extern s32 memcard_has_succeeded(void);
+void pilotpoint_memcard_disp(void);
 
 
-void fn_14_A1F4(void) {
-    fn_1_48140(151);
-    fn_1_48140(141);
-    if (lbl_801A66B4 == 5) {
-        game_b_free_extra(4);
+void pilotpoint_machine_get_exit(void) {
+    bitmap_free(151);
+    bitmap_free(141);
+    if (main_language == 5) {
+        scene_models_free(4);
     } else {
-        game_b_free_extra(5);
+        scene_models_free(5);
     }
 }
-/* fzgx:end fn_14_A1F4 */
+/* fzgx:end pilotpoint_machine_get_exit */
 
-/* fzgx:begin fn_14_A244 */
-void fn_14_A244(void) {
-    fn_1_47F74(151);
-    fn_1_12F1E8(4800);
-    fn_1_435C(lbl_14_bss_20);
-    lbl_14_bss_9452 = fn_1_3F8C("pilotpoint_memcard_disp", (TaskCallback)fn_14_A3DC, 0, 8);
+/* fzgx:begin pilotpoint_memcard_init */
+void pilotpoint_memcard_init(void) {
+    bitmap_load(151);
+    sels_set_time_limit(4800);
+    event_set_manager(pilotpoint_disp_event_manager);
+    pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", (TaskCallback)pilotpoint_memcard_disp, 0, 8);
 }
-/* fzgx:end fn_14_A244 */
+/* fzgx:end pilotpoint_memcard_init */
 
-/* fzgx:begin fn_14_A2A4 */
-void fn_14_A2A4(void) {
+/* fzgx:begin pilotpoint_memcard_main */
+void pilotpoint_memcard_main(void) {
     MemcardRequest cfg;
-    u8 state[64];
+    u8 comment[64];
 
-    fn_1_133DBC(0);
-    if (fn_1_B7C00()) {
+    SelS_DispPolygonBG(0);
+    if (memcard_get_busy_slots()) {
         return;
     }
-    if (fn_1_12F228()) {
-        lbl_1_bss_96A = fn_14_DF70() ? SCENE_ID(0xaf) : SCENE_ID(0xb2);
+    if (sels_is_time_over()) {
+        mode_next_submode = pilotpoint_has_password() ? SCENE_ID(0xaf) : SCENE_ID(0xb2);
         return;
     }
-    if (fn_1_B7E98(1)) {
-        if (fn_1_B7C6C(1) == 0 && lbl_14_bss_9454 == 0) {
+    if (memcard_is_card_inserted(1)) {
+        if (memcard_get_probe_result(1) == 0 && pilotpoint_memcard_save_requested == 0) {
             sync_game_progress_save();
-            fn_1_B7CE4(1, state);
-            cfg.file = 1;
-            cfg.comment = (char *)state;
-            cfg.buffer = &lbl_1_bss_718E0;
+            memcard_make_file_comment(1, comment);
+            cfg.file_type = 1;
+            cfg.comment = (char *)comment;
+            cfg.buffer = &memcard_game_data;
             cfg.flags = 0xA004;
-            fn_1_AA6D8(0, 1, &cfg);
-            lbl_14_bss_9454 = 1;
+            memcard_start_request(0, 1, &cfg);
+            pilotpoint_memcard_save_requested = 1;
             return;
         }
     } else {
-        lbl_14_bss_9454 = 0;
+        pilotpoint_memcard_save_requested = 0;
     }
-    fn_1_B7CD4();
+    memcard_has_succeeded();
 }
-/* fzgx:end fn_14_A2A4 */
+/* fzgx:end pilotpoint_memcard_main */
 
-/* fzgx:begin fn_14_A398 */
-void fn_14_A398(void) {
-    fn_1_48140(151);
-    fn_1_435C(lbl_14_bss_20);
-    fn_1_426C(lbl_14_bss_9452);
+/* fzgx:begin pilotpoint_memcard_exit */
+void pilotpoint_memcard_exit(void) {
+    bitmap_free(151);
+    event_set_manager(pilotpoint_disp_event_manager);
+    event_remove(pilotpoint_memcard_disp_event);
 }
-/* fzgx:end fn_14_A398 */
+/* fzgx:end pilotpoint_memcard_exit */
 
-/* fzgx:begin fn_14_A3DC */
+/* fzgx:begin pilotpoint_memcard_disp */
 extern s32 CARDProbeEx(s32, s32 *, s32 *);
-extern s32 fn_1_B7EC4(s32);
-extern s32 fn_1_B7C5C(void);
+extern s32 memcard_is_card_available(s32);
+extern s32 memcard_get_result(void);
 
 static f32 pp_card_text_fade = 1.0f;
 static f32 pp_card_fade = 0.1f;
@@ -3949,69 +3948,69 @@ static s16 pp_card_delay = 480;
 static s16 pp_card_timeout = 3600;
 
 /* Unknown retail object: .bss 0x9458, 1 byte. No code or data in any REL refers to it. */
-u8 lbl_14_bss_9458 = 0;
-static u8 lbl_14_bss_9459 = 0;
-static u8 lbl_14_bss_945A = 0;
-static u8 lbl_14_bss_945B = 0;
-static u8 lbl_14_bss_945C = 0;
+u8 pilotpoint_unused_u8 = 0;
+static u8 pilotpoint_cleared_on_no_card = 0;
+static u8 pilotpoint_cleared_on_card_busy = 0;
+static u8 pilotpoint_unread_card_busy = 0;
+static u8 pilotpoint_save_succeeded = 0;
 
 /* Unknown retail object: .rodata 0x384, 4 bytes (colour FF FF FF FF). No code or data in any REL refers to it. */
-const GXColor lbl_14_rodata_384 = {0xFF, 0xFF, 0xFF, 0xFF};
+const GXColor pilotpoint_unused_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 
-#define MSG2(i) lbl_14_data_27FC[i][lbl_801A66B4]
+#define MSG2(i) pilotpoint_memcard_texts[i][main_language]
 
-void fn_14_A3DC(void) {
+void pilotpoint_memcard_disp(void) {
     char *msg;
     s32 result;
 
-    if (fn_1_B7E98(1) == 0 && lbl_14_bss_945C == 0) {
+    if (memcard_is_card_inserted(1) == 0 && pilotpoint_save_succeeded == 0) {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
         }
-        lbl_14_bss_9459 = 0;
-        lbl_14_bss_945B = 0;
-        if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
+        pilotpoint_cleared_on_no_card = 0;
+        pilotpoint_unread_card_busy = 0;
+        if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_card_delay == 0 && pp_card_timeout > 0) {
             pp_card_timeout = 0;
         }
-        draw_frame(pp_card_text_fade, 240.0f);
+        pilotpoint_draw_message_frame(pp_card_text_fade, 240.0f);
         if (pp_card_text_fade >= 0.8f) {
-            fn_14_82E4(-20, 48, pp_card_timeout);
+            pilotpoint_draw_countdown(-20, 48, pp_card_timeout);
         }
         if (pp_card_timeout == 0) {
             if (pp_card_timer > 15) {
                 pp_card_text_fade = 1.0f;
             }
-            fn_1_496FC(320.0f, 215.0f);
-            fn_1_49410();
-            fn_1_49590(0.5f);
-            fn_1_4955C(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
-            fn_1_49738(fn_1_5233C);
-            fn_1_49748(7.0f);
-            fn_1_495C8(9);
-            fn_1_495B0(0x80000000);
+            font_set_pos(320.0f, 215.0f);
+            font_reset();
+            font_set_space_scale(0.5f);
+            font_set_scale(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
+            font_set_vertex_callback(sprite_outline_callback);
+            font_set_vertex_callback_param(7.0f);
+            font_set_align(9);
+            font_enable_flags(0x80000000);
             msg = MSG2(9);
             if (pp_card_timer > 0 && pp_card_timer < 15) {
                 pp_card_text_fade -= 0.06f;
             } else if (pp_card_timer == 0) {
-                fn_1_12F1E8(0);
+                sels_set_time_limit(0);
             }
-            fn_1_496FC(320.0f, 240.0f);
-            fn_1_4955C(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
-            fn_1_495C8(9);
-            fn_1_49738(fn_1_5233C);
-            fn_1_49748(7.0f);
-            fn_1_4AE0C(msg);
+            font_set_pos(320.0f, 240.0f);
+            font_set_scale(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
+            font_set_align(9);
+            font_set_vertex_callback(sprite_outline_callback);
+            font_set_vertex_callback_param(7.0f);
+            font_printf(msg);
             pp_card_timer--;
         } else {
-            fn_1_49410();
-            fn_1_496FC(320.0f, 226.0f);
-            fn_1_4955C(0.8f, 0.8f);
-            fn_1_49590(0.5f);
-            fn_1_49738(fn_1_5233C);
-            fn_1_49748(7.0f);
-            fn_1_495C8(9);
-            fn_1_495B0(0x80000000);
-            fn_1_4AE0C(MSG2(11));
+            font_reset();
+            font_set_pos(320.0f, 226.0f);
+            font_set_scale(0.8f, 0.8f);
+            font_set_space_scale(0.5f);
+            font_set_vertex_callback(sprite_outline_callback);
+            font_set_vertex_callback_param(7.0f);
+            font_set_align(9);
+            font_enable_flags(0x80000000);
+            font_printf(MSG2(11));
             pp_card_timeout--;
             if (pp_card_delay > 0) {
                 pp_card_delay--;
@@ -4021,109 +4020,109 @@ void fn_14_A3DC(void) {
         if (pp_card_timer > 15) {
             pp_card_text_fade = 1.0f;
         }
-        draw_frame(pp_card_text_fade, 240.0f);
-        fn_1_496FC(320.0f, 215.0f);
-        fn_1_49410();
-        fn_1_4955C(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
-        fn_1_49590(0.5f);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_495C8(9);
-        fn_1_495B0(0x80000000);
+        pilotpoint_draw_message_frame(pp_card_text_fade, 240.0f);
+        font_set_pos(320.0f, 215.0f);
+        font_reset();
+        font_set_scale(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
+        font_set_space_scale(0.5f);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_align(9);
+        font_enable_flags(0x80000000);
         msg = MSG2(9);
         if (pp_card_timer > 0 && pp_card_timer < 15) {
             pp_card_text_fade -= 0.06f;
         } else if (pp_card_timer == 0) {
-            fn_1_12F1E8(0);
+            sels_set_time_limit(0);
         }
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_4AE0C(msg);
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_printf(msg);
         pp_card_timer--;
     } else if (CARDProbeEx(1, NULL, NULL) == -2) {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
         }
-        draw_frame(pp_card_fade, 240.0f);
-        fn_14_82E4(-20, 48, pp_card_timeout);
-        fn_1_49410();
-        fn_1_4955C(0.8f * pp_card_fade, 0.8f * pp_card_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        fn_1_496FC(320.0f, 220.0f);
-        fn_1_4954C(1.0f);
-        fn_1_4AE0C(MSG2(6));
+        pilotpoint_draw_message_frame(pp_card_fade, 240.0f);
+        pilotpoint_draw_countdown(-20, 48, pp_card_timeout);
+        font_reset();
+        font_set_scale(0.8f * pp_card_fade, 0.8f * pp_card_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        font_set_pos(320.0f, 220.0f);
+        font_set_z(1.0f);
+        font_printf(MSG2(6));
         if (pp_card_timeout > 0) {
             pp_card_timeout--;
         }
-    } else if (fn_1_B7EC4(1) == 0 && fn_1_B7E98(1) != 0) {
+    } else if (memcard_is_card_available(1) == 0 && memcard_is_card_inserted(1) != 0) {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
         }
-        draw_frame(pp_card_fade, 240.0f);
-        fn_1_49410();
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.8f * pp_card_fade, 0.8f * pp_card_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        fn_1_4AE0C(MSG2(12));
-    } else if (fn_1_B7C00()) {
+        pilotpoint_draw_message_frame(pp_card_fade, 240.0f);
+        font_reset();
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.8f * pp_card_fade, 0.8f * pp_card_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        font_printf(MSG2(12));
+    } else if (memcard_get_busy_slots()) {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
         }
-        draw_frame(pp_card_fade, 240.0f);
-        lbl_14_bss_945A = 0;
-        lbl_14_bss_945B = 1;
-        fn_1_49410();
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.8f * pp_card_fade, 0.8f * pp_card_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        fn_1_4AE0C(MSG2(12));
-    } else if (fn_1_B7CD4()) {
+        pilotpoint_draw_message_frame(pp_card_fade, 240.0f);
+        pilotpoint_cleared_on_card_busy = 0;
+        pilotpoint_unread_card_busy = 1;
+        font_reset();
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.8f * pp_card_fade, 0.8f * pp_card_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        font_printf(MSG2(12));
+    } else if (memcard_has_succeeded()) {
         if (pp_card_timer > 15) {
             pp_card_text_fade = 1.0f;
         }
-        draw_frame(pp_card_text_fade, 240.0f);
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.8f * pp_card_fade, 0.8f * pp_card_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+        pilotpoint_draw_message_frame(pp_card_text_fade, 240.0f);
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.8f * pp_card_fade, 0.8f * pp_card_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
         msg = MSG2(13);
         if (pp_card_timer > 0 && pp_card_timer < 15) {
             pp_card_text_fade -= 0.06f;
         } else if (pp_card_timer == 0) {
-            fn_1_12F1E8(0);
+            sels_set_time_limit(0);
         }
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_4AE0C(msg);
-        lbl_14_bss_945C = 1;
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.8f * pp_card_text_fade, 0.8f * pp_card_text_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_printf(msg);
+        pilotpoint_save_succeeded = 1;
         pp_card_timer--;
     } else {
         if (pp_card_fade < 1.0f) {
             pp_card_fade += 0.1f;
         }
         if (pp_card_delay == 0) {
-            if ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) && pp_card_timeout > 0) {
+            if ((pad_any_buttons.pressed.buttons >> 8 & 1) && pp_card_timeout > 0) {
                 pp_card_timeout = 0;
             }
         } else {
@@ -4132,165 +4131,165 @@ void fn_14_A3DC(void) {
         if (pp_card_timeout > 0) {
             pp_card_timeout--;
         }
-        result = fn_1_B7C5C();
+        result = memcard_get_result();
         if (pp_card_fade > 0.2f) {
-            draw_frame(pp_card_fade, 240.0f);
-            fn_14_82E4(-20, 48, pp_card_timeout);
+            pilotpoint_draw_message_frame(pp_card_fade, 240.0f);
+            pilotpoint_draw_countdown(-20, 48, pp_card_timeout);
         }
-        fn_1_49410();
-        fn_1_4955C(0.8f * pp_card_fade, 0.8f * pp_card_fade);
-        fn_1_495C8(9);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(7.0f);
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        if (fn_1_B7E98(1) == 0 && lbl_14_bss_945C != 0) {
-            lbl_14_bss_945C = 0;
+        font_reset();
+        font_set_scale(0.8f * pp_card_fade, 0.8f * pp_card_fade);
+        font_set_align(9);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(7.0f);
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        if (memcard_is_card_inserted(1) == 0 && pilotpoint_save_succeeded != 0) {
+            pilotpoint_save_succeeded = 0;
         }
         switch (result) {
         case -4:
-            fn_1_496FC(320.0f, 227.0f);
+            font_set_pos(320.0f, 227.0f);
             msg = MSG2(2);
             break;
         case -5:
-            if (lbl_801A66B4 != 5) {
-                fn_1_496FC(328.0f, 234.0f);
+            if (main_language != 5) {
+                font_set_pos(328.0f, 234.0f);
             } else {
-                fn_1_496FC(320.0f, 227.0f);
+                font_set_pos(320.0f, 227.0f);
             }
             msg = MSG2(5);
             break;
         case -6:
         case -124:
-            if (lbl_801A66B4 != 5) {
-                fn_1_496FC(332.0f, 227.0f);
+            if (main_language != 5) {
+                font_set_pos(332.0f, 227.0f);
             } else {
-                fn_1_496FC(320.0f, 227.0f);
+                font_set_pos(320.0f, 227.0f);
             }
             msg = MSG2(3);
             break;
         case -13:
-            if (lbl_801A66B4 != 5) {
-                fn_1_496FC(317.0f, 227.0f);
+            if (main_language != 5) {
+                font_set_pos(317.0f, 227.0f);
             } else {
-                fn_1_496FC(320.0f, 227.0f);
+                font_set_pos(320.0f, 227.0f);
             }
             msg = MSG2(4);
             break;
         case -119:
-            if (lbl_801A66B4 != 5) {
-                fn_1_496FC(310.0f, 234.0f);
+            if (main_language != 5) {
+                font_set_pos(310.0f, 234.0f);
             } else {
-                fn_1_496FC(315.0f, 227.0f);
+                font_set_pos(315.0f, 227.0f);
             }
             msg = MSG2(8);
             break;
         default:
-            fn_1_496FC(320.0f, 227.0f);
+            font_set_pos(320.0f, 227.0f);
             msg = MSG2(14);
             break;
         }
-        fn_1_4AE0C(msg);
+        font_printf(msg);
     }
 }
-/* fzgx:end fn_14_A3DC */
+/* fzgx:end pilotpoint_memcard_disp */
 
-/* fzgx:begin fn_14_B398 */
+/* fzgx:begin pilotpoint_password_init */
 typedef struct PPRecord {
-    u8 unk_0;
-    u8 unk_1;
-    u16 unk_2;
-    u8 unk_4;
+    u8 minutes;
+    u8 seconds;
+    u16 milliseconds;
+    u8 car;
     u8 pad_5[0x3];
-    u8 unk_8;
+    u8 balance;
     u8 pad_9[0x15];
 } PPRecord;
 
-extern u8 fn_1_128DD8(u8);
-extern void fn_1_128E8C(u8, PPRecord *);
-extern void fn_1_159AE0(void);
-void fn_14_DC90(f32);
-extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);
-extern u8 *fn_1_15AC00(void);
+extern u8 ax_get_course_index(u8);
+extern void ax_get_dummy_course_record(u8, PPRecord *);
+extern void password_encode(void);
+void pilotpoint_draw_card_messages(f32);
+extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
+extern u8 *password_get_string(void);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
-extern u8 fn_1_15B3E8(void);
-extern u8 fn_1_15B3F8(void);
-extern u8 fn_1_15B408(void);
-extern s16 fn_1_14F090(s16, s16);
+extern u8 password_get_body(void);
+extern u8 password_get_cockpit(void);
+extern u8 password_get_booster(void);
+extern s16 parts_get_part_of_kind(s16, s16);
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
 
-s32 lbl_14_bss_9460;
-PPRecord lbl_14_bss_9464;
+s32 pilotpoint_card_expired;
+PPRecord pilotpoint_password_record;
 
-void fn_14_B484(void);
+void pilotpoint_draw_password(void);
 
-void fn_14_B398(void) {
-    lbl_14_bss_9460 = 0;
-    lbl_14_bss_0 = 480;
-    fn_1_128E8C(fn_1_128DD8(lbl_1_bss_8B3A0.unk_90), &lbl_14_bss_9464);
-    fn_1_159AE0();
+void pilotpoint_password_init(void) {
+    pilotpoint_card_expired = 0;
+    pilotpoint_submode_timer = 480;
+    ax_get_dummy_course_record(ax_get_course_index(race_select.course), &pilotpoint_password_record);
+    password_encode();
     sound_se_play(0xA9122800);
 }
-/* fzgx:end fn_14_B398 */
+/* fzgx:end pilotpoint_password_init */
 
-/* fzgx:begin fn_14_B400 */
-void fn_14_B400(void) {
-    fn_1_133DBC(NULL);
-    fn_1_13DC54();
-    fn_14_B484();
-    fn_14_DC90(1.0f);
-    if (lbl_14_bss_0 < 420 && ((lbl_1_bss_D58.pressed.buttons >> 8 & 1) != 0 || lbl_14_bss_0 < 0)) {
-        lbl_1_bss_96A = SCENE_ID(178);
-        lbl_1_bss_6EAB4 |= 44;
+/* fzgx:begin pilotpoint_password_main */
+void pilotpoint_password_main(void) {
+    SelS_DispPolygonBG(NULL);
+    sels_disp_ac_card_icons();
+    pilotpoint_draw_password();
+    pilotpoint_draw_card_messages(1.0f);
+    if (pilotpoint_submode_timer < 420 && ((pad_any_buttons.pressed.buttons >> 8 & 1) != 0 || pilotpoint_submode_timer < 0)) {
+        mode_next_submode = SCENE_ID(178);
+        sound_fade_flags |= 44;
     }
 }
-/* fzgx:end fn_14_B400 */
+/* fzgx:end pilotpoint_password_main */
 
-/* fzgx:begin fn_14_B480 */
-// fn_14_B480: empty in retail (single blr).
+/* fzgx:begin pilotpoint_password_exit */
+// pilotpoint_password_exit: empty in retail (single blr).
 
-void fn_14_B480(void) {
+void pilotpoint_password_exit(void) {
 }
-/* fzgx:end fn_14_B480 */
+/* fzgx:end pilotpoint_password_exit */
 
-/* fzgx:begin fn_14_B484 */
-/* draws the record password screen: eight images (0x9100-0x9106) offset by dx while lbl_14_bss_0 (480 from
- * fn_14_B398) is above 450, the "Your Record PASSWORD" / "MACHINE DATA" / "BEST TOTAL TIME" captions, the website
- * notice in Japanese when lbl_801A66B4 is 5 and in English otherwise, the string from fn_1_15AC00 (scaled down past
- * 500.0f wide), the time in lbl_14_bss_9464 as minutes'seconds"milliseconds, and fn_1_1358BC with the part ids
- * fn_1_14F090 gives */
-void fn_14_B484(void) {
+/* fzgx:begin pilotpoint_draw_password */
+/* draws the record password screen: eight images (0x9100-0x9106) offset by dx while pilotpoint_submode_timer (480 from
+ * pilotpoint_password_init) is above 450, the "Your Record PASSWORD" / "MACHINE DATA" / "BEST TOTAL TIME" captions, the website
+ * notice in Japanese when main_language is 5 and in English otherwise, the string from password_get_string (scaled down past
+ * 500.0f wide), the time in pilotpoint_password_record as minutes'seconds"milliseconds, and sels_disp_car_name_by_parts with the part ids
+ * parts_get_part_of_kind gives */
+void pilotpoint_draw_password(void) {
     f32 dx;
     f32 wave;
     f32 w;
     f32 y;
-    u32 cup;
-    s32 cell;
+    u32 course;
+    s32 car;
     s32 v;
     u32 ms;
     s32 i;
     FontDrawPacket pkt;
 
-    if (lbl_14_bss_0 > 450) {
-        dx = 0.03333333507180214f * (640.0f * (30 - (480 - lbl_14_bss_0)));
+    if (pilotpoint_submode_timer > 450) {
+        dx = 0.03333333507180214f * (640.0f * (30 - (480 - pilotpoint_submode_timer)));
     } else {
         dx = 0.0f;
     }
-    cup = fn_1_128DD8(lbl_1_bss_8B3A0.unk_90);
-    ms = lbl_14_bss_9464.unk_1 * 1000 + lbl_14_bss_9464.unk_0 * 60000 + lbl_14_bss_9464.unk_2;
-    cell = lbl_14_bss_9464.unk_4;
-    v = lbl_14_bss_9464.unk_8;
-    wave = 0.15f * lbl_8006D188(lbl_801A66A0 * 0x444);
+    course = ax_get_course_index(race_select.course);
+    ms = pilotpoint_password_record.seconds * 1000 + pilotpoint_password_record.minutes * 60000 + pilotpoint_password_record.milliseconds;
+    car = pilotpoint_password_record.car;
+    v = pilotpoint_password_record.balance;
+    wave = 0.15f * mathutil_sin(game_frame_count * 0x444);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9105;
     pkt.x = 48.0f - dx;
     pkt.y = 87.0f;
     pkt.z = 0.101f;
     pkt.flags = 5;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9104;
     pkt.x = 320.0f - dx;
     pkt.y = 153.0f;
@@ -4300,9 +4299,9 @@ void fn_14_B484(void) {
     pkt.color.g = 0xFF;
     pkt.color.b = 0xFF;
     pkt.alpha = 0.3f + wave;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9104;
     pkt.x = 320.0f - dx;
     pkt.y = 153.0f;
@@ -4312,349 +4311,349 @@ void fn_14_B484(void) {
     pkt.color.g = 0xFF;
     pkt.color.b = 0xFF;
     pkt.alpha = 0.3f + wave;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9102;
     pkt.x = 346.0f - dx;
     pkt.y = 217.0f;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9103;
     pkt.x = (346.0f + ((v - 50) * 15 / 50)) - dx;
     pkt.y = 217.0f;
     pkt.flags = 10;
     pkt.z -= 0.001f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9100;
-    fn_1_51678(&pkt, pkt.image, 0, cup * 36, fn_1_48690(pkt.image), 36);
+    sprite_set_image_rect(&pkt, pkt.image, 0, course * 36, bitmap_get_image_width(pkt.image), 36);
     pkt.x = 228.0f - dx;
     pkt.y = 105.0f;
     pkt.scale_x *= 0.8f;
     pkt.scale_y *= 0.8f;
     pkt.flags = 10;
     pkt.z = 0.099f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9101;
-    fn_1_51678(&pkt, pkt.image, 0, cup * 28, fn_1_48690(pkt.image), 28);
+    sprite_set_image_rect(&pkt, pkt.image, 0, course * 28, bitmap_get_image_width(pkt.image), 28);
     pkt.x = 466.0f - dx;
     pkt.y = 105.0f;
     pkt.flags = 10;
     pkt.z = 0.099f;
     pkt.scale_x *= 0.8f;
     pkt.scale_y *= 0.8f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9106;
-    fn_1_51564(0, 0, 64, 64, 6, 7);
-    i = cell < 0 ? 0 : (cell > 41 ? 41 : cell);
-    fn_1_5158C(&pkt, pkt.image, i % 6, i / 6);
+    sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
+    i = car < 0 ? 0 : (car > 41 ? 41 : car);
+    sprite_set_cell(&pkt, pkt.image, i % 6, i / 6);
     pkt.x = 286.0f - dx;
     pkt.y = 217.0f;
     pkt.flags = 10;
     pkt.z = 0.099f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    fn_1_49410();
+    font_reset();
     {
         GXColor c = {0x00, 0xFF, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_495C8(9);
-    fn_1_496FC(320.0f + dx, 52.0f);
-    fn_1_4955C(0.6666666865348816f, 0.5833333134651184f);
-    fn_1_495B0(0x80000000);
-    fn_1_4AE0C("Your Record PASSWORD");
-    fn_1_53B14(NULL, 320.0f + dx, 52.0f, 488.0f, 28.0f, 0.101f);
-    fn_1_496FC(226.0f - dx, 189.0f);
-    fn_1_4955C(0.5f, 0.4166666567325592f);
-    fn_1_4AE0C("MACHINE DATA");
-    fn_1_496FC(470.0f - dx, 189.0f);
-    fn_1_4AE0C("BEST TOTAL TIME");
+    font_set_align(9);
+    font_set_pos(320.0f + dx, 52.0f);
+    font_set_scale(0.6666666865348816f, 0.5833333134651184f);
+    font_enable_flags(0x80000000);
+    font_printf("Your Record PASSWORD");
+    sprite_draw_frame(NULL, 320.0f + dx, 52.0f, 488.0f, 28.0f, 0.101f);
+    font_set_pos(226.0f - dx, 189.0f);
+    font_set_scale(0.5f, 0.4166666567325592f);
+    font_printf("MACHINE DATA");
+    font_set_pos(470.0f - dx, 189.0f);
+    font_printf("BEST TOTAL TIME");
 
-    fn_1_49410();
+    font_reset();
     {
         GXColor c = {0xFF, 0x80, 0x00, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_495C8(9);
-    fn_1_496FC(320.0f + dx, 280.0f);
-    fn_1_495B0(0x80000000);
-    fn_1_4955C(0.5f, 0.5f);
-    if (lbl_801A66B4 == 5) {
+    font_set_align(9);
+    font_set_pos(320.0f + dx, 280.0f);
+    font_enable_flags(0x80000000);
+    font_set_scale(0.5f, 0.5f);
+    if (main_language == 5) {
         /* the same notice in Japanese, as Shift-JIS bytes */
-        fn_1_4AE0C("\202e\201|\202y\202d\202q\202n\214\366\216\256\203y\201[\203W\201w"
+        font_printf("\202e\201|\202y\202d\202q\202n\214\366\216\256\203y\201[\203W\201w"
                    "/bcffff00/http://f-zero.jp//bcff8000/"
                    "\201x\202\305\203p\203X\203\217\201[\203h\202\360\n"
                    "\223\374\227\315\202\267\202\352\202\316\201A\203C\203\223\203^\201[\203l\203b\203g"
                    "\203\211\203\223\203L\203\223\203O\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B");
     } else {
-        fn_1_4AE0C("Enter your password at the F-ZERO official website\n"
+        font_printf("Enter your password at the F-ZERO official website\n"
                    "(/bcffff00/http://f-zero.jp/bcff8000/) to join the Internet Ranking! ");
     }
-    fn_1_53B14(NULL, 320.0f + dx, 280.0f, 488.0f, 44.0f, 0.101f);
+    sprite_draw_frame(NULL, 320.0f + dx, 280.0f, 488.0f, 44.0f, 0.101f);
 
-    fn_1_49410();
-    fn_1_495FC();
+    font_reset();
+    font_enable_shadow();
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_1_495C8(9);
-    fn_1_495B0(0x80000000);
-    fn_1_4954C(0.09f);
-    fn_1_496FC(272.0f + (48.0f - dx), 151.0f);
-    fn_1_4955C(1.25f, 1.0833333730697632f);
-    w = fn_1_4B040((const char *)fn_1_15AC00());
+    font_set_align(9);
+    font_enable_flags(0x80000000);
+    font_set_z(0.09f);
+    font_set_pos(272.0f + (48.0f - dx), 151.0f);
+    font_set_scale(1.25f, 1.0833333730697632f);
+    w = font_get_width((const char *)password_get_string());
     if (w > 500.0f) {
-        fn_1_4955C(30.0f * (500.0f / w) / 24.0f, 1.0833333730697632f);
+        font_set_scale(30.0f * (500.0f / w) / 24.0f, 1.0833333730697632f);
     }
-    fn_1_4AE0C("%s", fn_1_15AC00());
-    fn_1_496FC(422.0f + (48.0f - dx), 217.0f);
-    fn_1_4955C(1.0f, 1.0833333730697632f);
-    fn_1_4AE0C("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
+    font_printf("%s", password_get_string());
+    font_set_pos(422.0f + (48.0f - dx), 217.0f);
+    font_set_scale(1.0f, 1.0833333730697632f);
+    font_printf("%01d'%02d\"%03d", ms / 1000 / 60, ms / 1000 % 60, ms % 1000);
     /* through a local: retail converts 217.0f at run time (fctiwz), where a literal argument is folded */
     y = 217.0f;
-    fn_1_1358BC(166.0f - dx, y, 10, cell, 0.9f, 0.9f, lbl_801A66B4, fn_1_14F090(0, fn_1_15B3E8()),
-                fn_1_14F090(1, fn_1_15B3F8()), fn_1_14F090(2, fn_1_15B408()), 0.1f);
+    sels_disp_car_name_by_parts(166.0f - dx, y, 10, car, 0.9f, 0.9f, main_language, parts_get_part_of_kind(0, password_get_body()),
+                parts_get_part_of_kind(1, password_get_cockpit()), parts_get_part_of_kind(2, password_get_booster()), 0.1f);
 }
-/* fzgx:end fn_14_B484 */
+/* fzgx:end pilotpoint_draw_password */
 
-/* fzgx:begin fn_14_BCDC */
-void fn_14_BCDC(void) {
-    lbl_14_bss_9460 = 0;
-    lbl_14_bss_0 = 366;
+/* fzgx:begin pilotpoint_gameover_init */
+void pilotpoint_gameover_init(void) {
+    pilotpoint_card_expired = 0;
+    pilotpoint_submode_timer = 366;
 }
-/* fzgx:end fn_14_BCDC */
+/* fzgx:end pilotpoint_gameover_init */
 
-/* fzgx:begin fn_14_BCF8 */
-void fn_14_BCF8(void) {
+/* fzgx:begin pilotpoint_gameover_main */
+void pilotpoint_gameover_main(void) {
     s32 dx;
     s32 dy;
     f32 t;
-    f32 y;
+    f32 y_or_alpha;
     FontDrawPacket pkt;
 
     dx = -5.0f + 10.0f * (rand15() / 32767.0f);
     dy = -5.0f + 10.0f * (rand15() / 32767.0f);
-    fn_1_133DBC(NULL);
-    fn_1_13DC54();
-    fn_1_13B328(0, 1);
-    if (lbl_14_bss_0 == 336.0) {
+    SelS_DispPolygonBG(NULL);
+    sels_disp_ac_card_icons();
+    sels_disp_ac_button_guide(0, 1);
+    if (pilotpoint_submode_timer == 336.0) {
         sound_se_play(0xA9150100);
-    } else if (lbl_14_bss_0 == 318.0) {
+    } else if (pilotpoint_submode_timer == 318.0) {
         sound_se_play(0xA9150100);
-    } else if (lbl_14_bss_0 == 306.0) {
+    } else if (pilotpoint_submode_timer == 306.0) {
         sound_se_play(0xA9150000);
         sound_se_play(0xA9110600);
     }
-    if (lbl_14_bss_0 > 336.0) {
-        t = (f32)(366.0 - lbl_14_bss_0) / 29.0;
-        pkt = lbl_1_rodata_26F8;
+    if (pilotpoint_submode_timer > 336.0) {
+        t = (f32)(366.0 - pilotpoint_submode_timer) / 29.0;
+        pkt = sprite_default_packet;
         pkt.image = 0x9208;
         pkt.x = 320.0f;
         pkt.flags = 14;
-        y = t * (224.0f * t * t);
-        pkt.y = y;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        y_or_alpha = t * (224.0f * t * t);
+        pkt.y = y_or_alpha;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y;
+        pkt.y = 448.0f - y_or_alpha;
         pkt.flags = 6;
-        fn_1_4F734(&pkt);
-    } else if (lbl_14_bss_0 > 318.0) {
-        t = lbl_8006D0B4((f32)(336.0 - lbl_14_bss_0) / 17.0);
-        t = lbl_8006D188(16384.0f + 32768.0f * t);
+        SprToBuf(&pkt);
+    } else if (pilotpoint_submode_timer > 318.0) {
+        t = mathutil_sqrt((f32)(336.0 - pilotpoint_submode_timer) / 17.0);
+        t = mathutil_sin(16384.0f + 32768.0f * t);
         t = PPC_FABS(t);
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x9208;
         pkt.x = 320.0f;
-        y = 204.0f + 20.0f * t;
-        pkt.y = y;
+        y_or_alpha = 204.0f + 20.0f * t;
+        pkt.y = y_or_alpha;
         pkt.flags = 14;
-        fn_1_4F734(&pkt);
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+        pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y;
+        pkt.y = 448.0f - y_or_alpha;
         pkt.flags = 6;
-        fn_1_4F734(&pkt);
-    } else if (lbl_14_bss_0 > 306.0) {
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+    } else if (pilotpoint_submode_timer > 306.0) {
+        pkt = sprite_default_packet;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.flags = 14;
         pkt.image = 0x9208;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
         pkt.flags = 6;
         pkt.image = 0x9207;
-        fn_1_4F734(&pkt);
-    } else if (lbl_14_bss_0 > 300) {
-        pkt = lbl_1_rodata_26F8;
+        SprToBuf(&pkt);
+    } else if (pilotpoint_submode_timer > 300) {
+        pkt = sprite_default_packet;
         pkt.x = dx + 320;
         pkt.y = dy + 224;
         pkt.flags = 14;
         pkt.image = 0x9208;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
         pkt.flags = 6;
         pkt.image = 0x9207;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     } else {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.flags = 14;
         pkt.image = 0x9208;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
         pkt.flags = 6;
         pkt.image = 0x9207;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (lbl_801A66C0 == 66.0) {
-        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 39);
+    if (game_mode_frame_count == 66.0) {
+        sound_bgm_play(sound_streams->bgm, 39);
     }
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495C8(9);
-    fn_1_495B0(0x80000000);
-    y = 1.0f;
-    if (lbl_14_bss_0 > 300) {
-        y = 0.0f;
-    } else if (lbl_14_bss_0 > 270.0) {
-        y -= (f32)((f32)(lbl_14_bss_0 - 270.0) / 30.0);
+    font_reset();
+    font_enable_shadow();
+    font_set_align(9);
+    font_enable_flags(0x80000000);
+    y_or_alpha = 1.0f;
+    if (pilotpoint_submode_timer > 300) {
+        y_or_alpha = 0.0f;
+    } else if (pilotpoint_submode_timer > 270.0) {
+        y_or_alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
     }
-    fn_1_495A0(y);
+    font_set_alpha(y_or_alpha);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_14_DC90(y);
-    pkt = lbl_1_rodata_26F8;
+    pilotpoint_draw_card_messages(y_or_alpha);
+    pkt = sprite_default_packet;
     pkt.image = 0x9201;
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    if (lbl_14_bss_0 > 318.0) {
+    if (pilotpoint_submode_timer > 318.0) {
         pkt.scale_x = 0.0f;
         pkt.scale_y = 0.0f;
         pkt.alpha = 0.0f;
-    } else if (lbl_14_bss_0 > 306.0) {
-        t = lbl_8006D0B4((f32)(lbl_14_bss_0 - 300 - 6.0) / 12.0);
+    } else if (pilotpoint_submode_timer > 306.0) {
+        t = mathutil_sqrt((f32)(pilotpoint_submode_timer - 300 - 6.0) / 12.0);
         pkt.scale_x = 1.0f + t;
         pkt.scale_y = 1.0f + t;
         pkt.alpha = 1.0f - t;
-    } else if (lbl_14_bss_0 > 300) {
+    } else if (pilotpoint_submode_timer > 300) {
         pkt.x = 320.0f + dx;
         pkt.y = 224.0f + dy;
     }
-    fn_1_4F734(&pkt);
-    if (lbl_14_bss_0 < 0) {
-        lbl_1_bss_96A = SCENE_ID(179);
+    SprToBuf(&pkt);
+    if (pilotpoint_submode_timer < 0) {
+        mode_next_submode = SCENE_ID(179);
     }
 }
-/* fzgx:end fn_14_BCF8 */
+/* fzgx:end pilotpoint_gameover_main */
 
-/* fzgx:begin fn_14_C4F4 */
+/* fzgx:begin pilotpoint_gameover_exit */
 
 
-// fn_14_C4F4: empty in retail (single blr).
-void fn_14_C4F4(void) {
+// pilotpoint_gameover_exit: empty in retail (single blr).
+void pilotpoint_gameover_exit(void) {
 }
-/* fzgx:end fn_14_C4F4 */
+/* fzgx:end pilotpoint_gameover_exit */
 
-/* fzgx:begin fn_14_C4F8 */
-void fn_14_C4F8(void) {
-    lbl_14_bss_0 = 60;
-    lbl_1_bss_6EAB4 |= 44;
+/* fzgx:begin pilotpoint_dest_init */
+void pilotpoint_dest_init(void) {
+    pilotpoint_submode_timer = 60;
+    sound_fade_flags |= 44;
 }
-/* fzgx:end fn_14_C4F8 */
+/* fzgx:end pilotpoint_dest_init */
 
-/* fzgx:begin fn_14_C518 */
-void fn_14_C518(void) {
+/* fzgx:begin pilotpoint_dest_main */
+void pilotpoint_dest_main(void) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 14;
     pkt.image = 0x9208;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     pkt.flags = 6;
     pkt.image = 0x9207;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x9201;
     pkt.x = 320.0f;
     pkt.y = 224.0f;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    fn_1_4F734(&pkt);
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495C8(9);
-    fn_1_495B0(0x80000000);
+    SprToBuf(&pkt);
+    font_reset();
+    font_enable_shadow();
+    font_set_align(9);
+    font_enable_flags(0x80000000);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-        fn_1_49514(c);
+        font_set_color(c);
     }
-    fn_14_DC90(1.0f);
-    if (lbl_14_bss_0 > 0) {
-        fn_8006CE1C(1.0f - lbl_14_bss_0 / 60.0f);
+    pilotpoint_draw_card_messages(1.0f);
+    if (pilotpoint_submode_timer > 0) {
+        screen_fade_set_alpha(1.0f - pilotpoint_submode_timer / 60.0f);
     } else {
-        lbl_1_bss_968 = 10;
+        mode_next = 10;
     }
 }
-/* fzgx:end fn_14_C518 */
+/* fzgx:end pilotpoint_dest_main */
 
-/* fzgx:begin fn_14_C698 */
-// fn_14_C698: empty in retail (single blr).
+/* fzgx:begin pilotpoint_dest_exit */
+// pilotpoint_dest_exit: empty in retail (single blr).
 
-void fn_14_C698(void) {
+void pilotpoint_dest_exit(void) {
 }
-/* fzgx:end fn_14_C698 */
+/* fzgx:end pilotpoint_dest_exit */
 
-/* fzgx:begin fn_14_C69C */
-void fn_14_C69C(fn_14_1090_Sprite *sprite, f32 t) {
+/* fzgx:begin pilotpoint_draw_points_label */
+void pilotpoint_draw_points_label(PPScoreSprite *sprite, f32 t) {
     char buf[256];
 
     if (sprite->y != 0 || 1.0f == t) {
-        sprintf(buf, "%s", sprite->names[lbl_801A66B4]);
-        fn_1_4AE0C(buf);
+        sprintf(buf, "%s", sprite->names[main_language]);
+        font_printf(buf);
         return;
     }
     if (t < 0.6f) {
-        f32 len = strlen(sprite->names[lbl_801A66B4]);
+        f32 len = strlen(sprite->names[main_language]);
         u32 n = len * t;
-        strncpy(buf, sprite->names[lbl_801A66B4], n);
-        if ((lbl_801A66A0 & 3) < 2) {
+        strncpy(buf, sprite->names[main_language], n);
+        if ((game_frame_count & 3) < 2) {
             buf[n] = '_';
             buf[n + 1] = 0;
         } else {
             buf[n] = 0;
         }
-    } else if ((lbl_801A66A0 & 3) < 2) {
-        sprintf(buf, "%s_", sprite->names[lbl_801A66B4]);
+    } else if ((game_frame_count & 3) < 2) {
+        sprintf(buf, "%s_", sprite->names[main_language]);
     } else {
-        sprintf(buf, "%s", sprite->names[lbl_801A66B4]);
+        sprintf(buf, "%s", sprite->names[main_language]);
     }
-    fn_1_4AE0C(buf);
+    font_printf(buf);
 }
-/* fzgx:end fn_14_C69C */
+/* fzgx:end pilotpoint_draw_points_label */
 
-/* fzgx:begin fn_14_C850 */
-void fn_14_C850(fn_14_1090_Score *score, f32 t) {
+/* fzgx:begin pilotpoint_draw_points_number */
+void pilotpoint_draw_points_number(PPScore *score, f32 t) {
     char buf[2];
     u32 total;
-    f32 t2;
+    f32 t_squared;
     u32 i;
     u32 len;
     u8 c;
@@ -4665,16 +4664,16 @@ void fn_14_C850(fn_14_1090_Score *score, f32 t) {
 
     if (score != NULL && 0.0f != t) {
         if (1.0f == t || score->cur == 0) {
-            fn_1_4955C(score->scale_x, score->scale_y);
-            fn_1_4AE0C("%d", score->cur);
+            font_set_scale(score->scale_x, score->scale_y);
+            font_printf("%d", score->cur);
             return;
         }
         if (score->y == 0) {
-            y = lbl_14_bss_C;
+            y = pilotpoint_result_row_y;
         } else {
             y = score->y;
         }
-        t2 = t * t;
+        t_squared = t * t;
         for (k = 0, len = 10; k < 10; k++) {
             if (PPC_FABS((f32)score->cur) < len) {
                 len = k + 1;
@@ -4697,68 +4696,68 @@ void fn_14_C850(fn_14_1090_Score *score, f32 t) {
                 c = '0' + value % 10;
                 value = value / 10;
             }
-            if ((i + 2) / (f32)total < t2) {
-                fn_1_496FC(score->x - offset, y);
-                fn_1_4955C(score->scale_x, score->scale_y);
-                fn_1_4AE0C("%c", c);
+            if ((i + 2) / (f32)total < t_squared) {
+                font_set_pos(score->x - offset, y);
+                font_set_scale(score->scale_x, score->scale_y);
+                font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + fn_1_4B068(buf);
-            } else if ((f32)i / total < t2) {
-                fn_1_496FC(score->x - offset, y);
-                fn_1_4955C(score->scale_x, score->scale_y);
+                offset = offset + font_get_max_width(buf);
+            } else if ((f32)i / total < t_squared) {
+                font_set_pos(score->x - offset, y);
+                font_set_scale(score->scale_x, score->scale_y);
                 c = '0' + rand15() % 10;
-                fn_1_4AE0C("%c", c);
+                font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + fn_1_4B068(buf);
+                offset = offset + font_get_max_width(buf);
             }
             i++;
         }
     }
 }
-/* fzgx:end fn_14_C850 */
+/* fzgx:end pilotpoint_draw_points_number */
 
-/* fzgx:begin fn_14_CC70 */
+/* fzgx:begin pilotpoint_draw_pilot_rank_up */
 
-void fn_14_CC70(s32 frame) {
+void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
     FontDrawPacket pkt;
     f32 t;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9E2B;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    if (frame > 222.0) {
+    if (frames_left > 222.0) {
         f32 alpha;
 
-        alpha = (f32)(240 - frame) / 18.0;
+        alpha = (f32)(240 - frames_left) / 18.0;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha = alpha * alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    } else if (frame > 18.0) {
-        if (222.0 == frame) {
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+    } else if (frames_left > 18.0) {
+        if (222.0 == frames_left) {
             sound_se_play(0xA9110100);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        fn_1_50164(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_49590(0.5f);
-        fn_1_495C8(9);
-        fn_1_4955C(0.7f, 0.7f);
-        fn_1_496FC(320.0f, 207.0f);
-        fn_1_4AE0C("%s", lbl_14_data_B4C[lbl_801A66B4]);
-        if (frame < 168.0 && frame > 138.0) {
-            t = frame - 138.0;
+        sprite_draw_nine_slice(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_space_scale(0.5f);
+        font_set_align(9);
+        font_set_scale(0.7f, 0.7f);
+        font_set_pos(320.0f, 207.0f);
+        font_printf("%s", pilotpoint_rank_upgraded_texts[main_language]);
+        if (frames_left < 168.0 && frames_left > 138.0) {
+            t = frames_left - 138.0;
             t /= 30.0;
             t = 0.5 - PPC_FABS(t - 0.5f);
             t *= 2.0f;
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
 #if VERSION == VERSION_JPN
             pkt.image = 0x944C;
 #else
@@ -4770,52 +4769,52 @@ void fn_14_CC70(s32 frame) {
             pkt.scale_x = 5.0f * t * t;
             pkt.scale_y = pkt.scale_x;
             pkt.z = 0.09f - 0.05f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
-        if (frame > 153.0) {
-            fn_1_4955C(0.7f, 0.7f);
-            fn_1_496FC(320.0f, 264.0f);
-            fn_1_4AE0C("%s", lbl_14_bss_6C);
-            pkt = lbl_1_rodata_26F8;
+        if (frames_left > 153.0) {
+            font_set_scale(0.7f, 0.7f);
+            font_set_pos(320.0f, 264.0f);
+            font_printf("%s", pilotpoint_old_title);
+            pkt = sprite_default_packet;
             pkt.image = 0x9500;
-            fn_1_51564(0, 0, 20, 20, 10, 4);
-            fn_1_5158C(&pkt, pkt.image, lbl_14_bss_104 % 10, lbl_14_bss_104 / 10);
+            sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
+            sprite_set_cell(&pkt, pkt.image, pilotpoint_old_rank % 10, pilotpoint_old_rank / 10);
             pkt.x = 230.0f;
             pkt.y = 264.0f;
             pkt.z = 0.05f;
             pkt.flags = 10;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
             pkt.x = 410.0f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         } else {
-            fn_1_4965C(2);
-            fn_1_496FC(320.0f, 264.0f);
-            fn_1_4955C(0.7f, 0.7f);
+            font_set_style(2);
+            font_set_pos(320.0f, 264.0f);
+            font_set_scale(0.7f, 0.7f);
             {
                 GXColor c = {0xFF, 0xFF, 0x40, 0xFF};
-                fn_1_49514(c);
+                font_set_color(c);
             }
-            fn_1_4AE0C("%s", lbl_14_bss_AC);
-            fn_1_4965C(0);
+            font_printf("%s", pilotpoint_new_title);
+            font_set_style(0);
             {
                 GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_49514(c);
+                font_set_color(c);
             }
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0x9500;
-            fn_1_51564(0, 0, 20, 20, 10, 4);
-            fn_1_5158C(&pkt, pkt.image, lbl_14_bss_108 % 10, lbl_14_bss_108 / 10);
+            sprite_set_cell_grid(0, 0, 20, 20, 10, 4);
+            sprite_set_cell(&pkt, pkt.image, pilotpoint_new_rank % 10, pilotpoint_new_rank / 10);
             pkt.x = 230.0f;
             pkt.y = 264.0f;
             pkt.z = 0.05f;
             pkt.flags = 10;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
             pkt.x = 410.0f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        pkt = lbl_1_rodata_26F8;
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        pkt = sprite_default_packet;
         pkt.image = 0x9202;
         pkt.z = 0.07f;
         pkt.x = 320.0f;
@@ -4824,7 +4823,7 @@ void fn_14_CC70(s32 frame) {
             f32 fade;
             f32 square;
 
-            fade = frame - 204.0;
+            fade = frames_left - 204.0;
             fade /= 18.0;
             t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
             pkt.flags = 10;
@@ -4834,59 +4833,59 @@ void fn_14_CC70(s32 frame) {
             pkt.scale_x = 1.0f + 2.0f * t;
             pkt.scale_y = pkt.scale_x;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     } else {
-        pkt.alpha = (f32)frame / 18.0;
+        pkt.alpha = (f32)frames_left / 18.0;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = pkt.alpha * pkt.alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }
-/* fzgx:end fn_14_CC70 */
+/* fzgx:end pilotpoint_draw_pilot_rank_up */
 
-/* fzgx:begin fn_14_D2EC */
+/* fzgx:begin pilotpoint_draw_points_reached */
 
-void fn_14_D2EC(s32 frame) {
+void pilotpoint_draw_points_reached(s32 frames_left) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9E2B;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    if (frame > 222.0) {
-        f32 alpha = (f32)(240 - frame) / 18.0;
+    if (frames_left > 222.0) {
+        f32 alpha = (f32)(240 - frames_left) / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    } else if (frame > 18.0) {
-        if (222.0 == frame) {
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+    } else if (frames_left > 18.0) {
+        if (222.0 == frames_left) {
             sound_se_play(0xA9110300);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        fn_1_50164(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_49590(0.5f);
-        fn_1_495C8(9);
-        fn_1_4955C(0.8f, 0.8f);
-        fn_1_496FC(320.0f, 244.0f);
-        fn_1_4AE0C(lbl_14_data_BD4[lbl_801A66B4]);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        pkt = lbl_1_rodata_26F8;
+        sprite_draw_nine_slice(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_space_scale(0.5f);
+        font_set_align(9);
+        font_set_scale(0.8f, 0.8f);
+        font_set_pos(320.0f, 244.0f);
+        font_printf(pilotpoint_points_reached_texts[main_language]);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        pkt = sprite_default_packet;
         pkt.image = 0x9200;
         pkt.z = 0.07f;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
         {
             f32 t = 0.0f;
-            f32 fade = frame - 204.0;
+            f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
             t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
@@ -4900,61 +4899,61 @@ void fn_14_D2EC(s32 frame) {
                 scale = 1.0f + 2.0f * t;
                 pkt.scale_x = scale;
                 pkt.scale_y = scale;
-                fn_1_4F734(&pkt);
+                SprToBuf(&pkt);
             }
         }
     } else {
-        f32 alpha = (f32)frame / 18.0;
+        f32 alpha = (f32)frames_left / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }
-/* fzgx:end fn_14_D2EC */
+/* fzgx:end pilotpoint_draw_points_reached */
 
-/* fzgx:begin fn_14_D600 */
-void fn_14_D600(s32 frame) {
+/* fzgx:begin pilotpoint_draw_pilot_title_promoted */
+void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9E2B;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    if (frame > 222.0) {
-        f32 alpha = (f32)(240 - frame) / 18.0;
+    if (frames_left > 222.0) {
+        f32 alpha = (f32)(240 - frames_left) / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    } else if (frame > 18.0) {
-        if (222.0 == frame) {
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+    } else if (frames_left > 18.0) {
+        if (222.0 == frames_left) {
             sound_se_play(0xA9110200);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        fn_1_50164(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_49590(0.5f);
-        fn_1_495C8(9);
-        fn_1_4955C(0.8f, 0.8f);
-        fn_1_496FC(320.0f, 244.0f);
-        fn_1_4AE0C(lbl_14_data_C54[lbl_801A66B4]);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        pkt = lbl_1_rodata_26F8;
+        sprite_draw_nine_slice(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_space_scale(0.5f);
+        font_set_align(9);
+        font_set_scale(0.8f, 0.8f);
+        font_set_pos(320.0f, 244.0f);
+        font_printf(pilotpoint_title_promoted_texts[main_language]);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        pkt = sprite_default_packet;
         pkt.image = 0x9206;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
         {
             f32 t = 0.0f;
-            f32 fade = frame - 204.0;
+            f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
             t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
@@ -4969,61 +4968,61 @@ void fn_14_D600(s32 frame) {
                 pkt.z = 0.07f;
                 pkt.scale_x = scale;
                 pkt.scale_y = scale;
-                fn_1_4F734(&pkt);
+                SprToBuf(&pkt);
             }
         }
     } else {
-        f32 alpha = (f32)frame / 18.0;
+        f32 alpha = (f32)frames_left / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }
-/* fzgx:end fn_14_D600 */
+/* fzgx:end pilotpoint_draw_pilot_title_promoted */
 
-/* fzgx:begin fn_14_D914 */
-void fn_14_D914(s32 frame) {
+/* fzgx:begin pilotpoint_draw_pilot_title_up */
+void pilotpoint_draw_pilot_title_up(s32 frames_left) {
     FontDrawPacket pkt;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x9E2B;
     pkt.flags = 10;
     pkt.z = 0.09f;
-    if (frame > 222.0) {
-        f32 alpha = (f32)(240 - frame) / 18.0;
+    if (frames_left > 222.0) {
+        f32 alpha = (f32)(240 - frames_left) / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
-    } else if (frame > 18.0) {
-        if (222.0 == frame) {
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+    } else if (frames_left > 18.0) {
+        if (222.0 == frames_left) {
             sound_se_play(0xA9110200);
         }
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        fn_1_50164(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_49590(0.5f);
-        fn_1_495C8(9);
-        fn_1_4955C(0.8f, 0.8f);
-        fn_1_496FC(320.0f, 244.0f);
-        fn_1_4AE0C(lbl_14_data_C9C[lbl_801A66B4]);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        pkt = lbl_1_rodata_26F8;
+        sprite_draw_nine_slice(&pkt, 300.0f, 160.0f, 8.0f, 8.0f);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_space_scale(0.5f);
+        font_set_align(9);
+        font_set_scale(0.8f, 0.8f);
+        font_set_pos(320.0f, 244.0f);
+        font_printf(pilotpoint_title_upgraded_texts[main_language]);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        pkt = sprite_default_packet;
         pkt.image = 0x9206;
         pkt.x = 320.0f;
         pkt.y = 179.0f;
         {
             f32 t = 0.0f;
-            f32 fade = frame - 204.0;
+            f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
             t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
@@ -5038,151 +5037,151 @@ void fn_14_D914(s32 frame) {
                 pkt.z = 0.07f;
                 pkt.scale_x = scale;
                 pkt.scale_y = scale;
-                fn_1_4F734(&pkt);
+                SprToBuf(&pkt);
             }
         }
     } else {
-        f32 alpha = (f32)frame / 18.0;
+        f32 alpha = (f32)frames_left / 18.0;
 
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
         pkt.alpha *= alpha;
-        fn_1_50164(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }
-/* fzgx:end fn_14_D914 */
+/* fzgx:end pilotpoint_draw_pilot_title_up */
 
-/* fzgx:begin fn_14_DC28 */
+/* fzgx:begin pilotpoint_result_noop */
 /* not referenced: 6-language notices */
-char *lbl_14_data_3290[6] = {"Please unfasten your seatbelt.\n", "", "", "", "", "\x83V\x81[\x83g\x83x\x83\x8B\x83g\x82\xF0\x82\xCD\x82\xB8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
-char *lbl_14_data_32FC[6] = {"Your F-ZERO LICENSE CARD has expired.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xAA\x8Eg\x97p\x90\xA7\x8C\xC0\x82\xC9\x92" "B\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"};
-char *lbl_14_data_3370[6] = {"You can transfer your play data by renewing\n", "", "", "", "", "\x82\xB1\x82\xCC\x83" "f\x81[\x83^\x82\xC5\x88\xF8\x82\xAB\x91\xB1\x82\xAB\x83v\x83\x8C\x83" "C\x82\xB7\x82\xE9\x8F\xEA\x8D\x87\x82\xCD\x8E\x9F\x89\xF1\x82\xCC\n"};
-char *lbl_14_data_33F0[6] = {"your F-ZERO LICENSE CARD when you play next time.\n", "", "", "", "", "\x83v\x83\x8C\x83" "C\x8E\x9E\x82\xC9\x81u\x83J\x81[\x83h\x82\xCC\x88\xF8\x82\xAB\x8Cp\x82\xAC\x81v\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
-char *lbl_14_data_3448[6] = {"Please take your cards.\n", "", "", "", "", "\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
-char *lbl_14_data_34AC[6] = {"Please take your Memory Card.\n", "", "", "", "", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
-char *lbl_14_data_351C[6] = {"Please take your F-ZERO LICENSE CARD.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
+char *pilotpoint_unfasten_seatbelt_texts[6] = {"Please unfasten your seatbelt.\n", "", "", "", "", "\x83V\x81[\x83g\x83x\x83\x8B\x83g\x82\xF0\x82\xCD\x82\xB8\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
+char *pilotpoint_card_expired_texts[6] = {"Your F-ZERO LICENSE CARD has expired.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xAA\x8Eg\x97p\x90\xA7\x8C\xC0\x82\xC9\x92" "B\x82\xB5\x82\xDC\x82\xB5\x82\xBD\x81" "B\n"};
+char *pilotpoint_card_renew_texts_1[6] = {"You can transfer your play data by renewing\n", "", "", "", "", "\x82\xB1\x82\xCC\x83" "f\x81[\x83^\x82\xC5\x88\xF8\x82\xAB\x91\xB1\x82\xAB\x83v\x83\x8C\x83" "C\x82\xB7\x82\xE9\x8F\xEA\x8D\x87\x82\xCD\x8E\x9F\x89\xF1\x82\xCC\n"};
+char *pilotpoint_card_renew_texts_2[6] = {"your F-ZERO LICENSE CARD when you play next time.\n", "", "", "", "", "\x83v\x83\x8C\x83" "C\x8E\x9E\x82\xC9\x81u\x83J\x81[\x83h\x82\xCC\x88\xF8\x82\xAB\x8Cp\x82\xAC\x81v\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B\n"};
+char *pilotpoint_take_cards_texts[6] = {"Please take your cards.\n", "", "", "", "", "\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
+char *pilotpoint_take_memcard_texts[6] = {"Please take your Memory Card.\n", "", "", "", "", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
+char *pilotpoint_take_license_card_texts[6] = {"Please take your F-ZERO LICENSE CARD.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
 
-// fn_14_DC28: empty in retail (single blr).
+// pilotpoint_result_noop: empty in retail (single blr).
 
-void fn_14_DC28(void) {
+void pilotpoint_result_noop(void) {
 }
-/* fzgx:end fn_14_DC28 */
+/* fzgx:end pilotpoint_result_noop */
 
-/* fzgx:begin fn_14_DC2C */
+/* fzgx:begin pilotpoint_get_player_index */
 
-u8 fn_14_DC2C(void) {
+u8 pilotpoint_get_player_index(void) {
     RaceState local;
     u32 result;
 
-    fn_1_3EF14(&local);
-    if (local.unk_1472 != 0) {
+    game_get_race_state(&local);
+    if (local.pilot_point_use_first_player != 0) {
         result = 0;
     } else {
-        result = local.unk_1471;
+        result = local.pilot_point_player;
     }
     return result;
 }
-/* fzgx:end fn_14_DC2C */
+/* fzgx:end pilotpoint_get_player_index */
 
-/* fzgx:begin fn_14_DC6C */
-char *fn_14_DC6C(s16 group, s16 lang) {
-    return lbl_14_data_6C8[group][lang];
+/* fzgx:begin pilotpoint_get_text */
+char *pilotpoint_get_text(s16 group, s16 lang) {
+    return pilotpoint_garage_texts[group][lang];
 }
-/* fzgx:end fn_14_DC6C */
+/* fzgx:end pilotpoint_get_text */
 
-/* fzgx:begin fn_14_DC90 */
+/* fzgx:begin pilotpoint_draw_card_messages */
 static inline GXColor with_alpha(GXColor c, f32 alpha) {
     c.a = 255.0f * alpha;
     return c;
 }
 
-extern void fn_1_4D0A0(void);
-extern void fn_1_4D10C(GXColor color, f32 p1, f32 p2);
+extern void font_begin_text_bounds(void);
+extern void font_draw_frame_at_z(GXColor color, f32 z, f32 padding);
 
 /* Unknown retail objects: .rodata 0x4F4..0x514, nine colours. No code or data in any REL refers to them. */
-const GXColor lbl_14_rodata_4F4[9] = {
+const GXColor pilotpoint_unused_green_white_colors[9] = {
     {0x19, 0xFF, 0x19, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF},
     {0x19, 0xFF, 0x19, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF},
     {0x19, 0xFF, 0x19, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, {0x19, 0xFF, 0x19, 0xFF},
 };
 
-void fn_14_DC90(f32 alpha) {
+void pilotpoint_draw_card_messages(f32 alpha) {
     FontDrawPacket pkt;
 
-    if (lbl_1_bss_962 != SCENE_ID(0xAF)) {
-        fn_1_4D0A0();
+    if (mode_current_submode != SCENE_ID(0xAF)) {
+        font_begin_text_bounds();
     } else {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x9E2B;
         pkt.x = 320.0f;
         pkt.y = 375.0f;
         pkt.z = 0.08f;
         pkt.flags = 10;
         pkt.alpha = alpha;
-        fn_1_50164(&pkt, 428.0f, 130.0f, 8.0f, 8.0f);
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495C8(9);
-        fn_1_495B0(0x80000000);
+        sprite_draw_nine_slice(&pkt, 428.0f, 130.0f, 8.0f, 8.0f);
+        font_reset();
+        font_enable_shadow();
+        font_set_align(9);
+        font_enable_flags(0x80000000);
     }
-    fn_1_49590(0.5f);
-    fn_1_4954C(0.07f);
-    if (fn_1_B7E98(1) != 0) {
-        if (lbl_14_bss_9460 != 0) {
-            fn_1_496FC(320.0f, 364.0f);
-            fn_1_4955C(0.5416667f, 0.5416667f);
+    font_set_space_scale(0.5f);
+    font_set_z(0.07f);
+    if (memcard_is_card_inserted(1) != 0) {
+        if (pilotpoint_card_expired != 0) {
+            font_set_pos(320.0f, 364.0f);
+            font_set_scale(0.5416667f, 0.5416667f);
             {
                 GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_49514(c);
+                font_set_color(c);
             }
-            fn_1_4AE0C(lbl_14_data_32FC[lbl_801A66B4]);
-            fn_1_4AE0C(lbl_14_data_3370[lbl_801A66B4]);
-            fn_1_4AE0C(lbl_14_data_33F0[lbl_801A66B4]);
+            font_printf(pilotpoint_card_expired_texts[main_language]);
+            font_printf(pilotpoint_card_renew_texts_1[main_language]);
+            font_printf(pilotpoint_card_renew_texts_2[main_language]);
         } else {
-            fn_1_496FC(320.0f, 375.0f);
+            font_set_pos(320.0f, 375.0f);
         }
-        fn_1_4955C(0.5416667f, 0.5416667f);
+        font_set_scale(0.5416667f, 0.5416667f);
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        fn_1_4AE0C(lbl_14_data_34AC[lbl_801A66B4]);
+        font_printf(pilotpoint_take_memcard_texts[main_language]);
         {
-            GXColor unread_520 = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
-            GXColor unread_524 = {0xFF, 0xFF, 0xFF, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
-            GXColor unread_528 = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
+            GXColor unused_green_color = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
+            GXColor unused_white_color = {0xFF, 0xFF, 0xFF, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
+            GXColor unused_other_green_color = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
         }
-    } else if (lbl_14_bss_9460 != 0) {
-        fn_1_496FC(320.0f, 364.0f);
-        fn_1_4955C(0.5416667f, 0.5416667f);
+    } else if (pilotpoint_card_expired != 0) {
+        font_set_pos(320.0f, 364.0f);
+        font_set_scale(0.5416667f, 0.5416667f);
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_49514(c);
+            font_set_color(c);
         }
-        fn_1_4AE0C(lbl_14_data_32FC[lbl_801A66B4]);
-        fn_1_4AE0C(lbl_14_data_3370[lbl_801A66B4]);
-        fn_1_4AE0C(lbl_14_data_33F0[lbl_801A66B4]);
+        font_printf(pilotpoint_card_expired_texts[main_language]);
+        font_printf(pilotpoint_card_renew_texts_1[main_language]);
+        font_printf(pilotpoint_card_renew_texts_2[main_language]);
     }
-    if ((lbl_14_bss_9460 != 0 || fn_1_B7E98(1) != 0) && lbl_1_bss_962 != SCENE_ID(0xAF)) {
+    if ((pilotpoint_card_expired != 0 || memcard_is_card_inserted(1) != 0) && mode_current_submode != SCENE_ID(0xAF)) {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
 
-        fn_1_4D10C(with_alpha(white, alpha), 0.08f, 30.0f);
+        font_draw_frame_at_z(with_alpha(white, alpha), 0.08f, 30.0f);
     }
 }
-/* fzgx:end fn_14_DC90 */
+/* fzgx:end pilotpoint_draw_card_messages */
 
-/* fzgx:begin fn_14_DF70 */
-u8 fn_14_DF70(void) {
+/* fzgx:begin pilotpoint_has_password */
+u8 pilotpoint_has_password(void) {
     PPRecord rec;
 
-    if (lbl_1_bss_8B3A0.mode == 9) {
+    if (race_select.mode == 9) {
         return 0;
     }
-    fn_1_128E8C(fn_1_128DD8(lbl_1_bss_8B3A0.unk_90), &rec);
-    if (rec.unk_0 == 8 && rec.unk_1 == 44 && rec.unk_2 == 287) {
+    ax_get_dummy_course_record(ax_get_course_index(race_select.course), &rec);
+    if (rec.minutes == 8 && rec.seconds == 44 && rec.milliseconds == 287) {
         return 0;
     }
     return 1;
 }
-/* fzgx:end fn_14_DF70 */
+/* fzgx:end pilotpoint_has_password */

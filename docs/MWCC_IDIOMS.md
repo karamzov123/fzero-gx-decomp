@@ -1349,7 +1349,7 @@ if GX's own bytes ask for it.
   The reverse holds too: fn_1_D2FC0 has a base of its own, so the file ended before it.
 - `FLAG_CLEAR` (same header) is inferred, not an accepted original. `word &= ~MASK` is the normal spelling. The
   macro is for the sites where retail loads the pointer again between the read and the store (the three
-  name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `fn_1_1D0CC`). Each use
+  name_entry.c files), or uses rlwinm although the mask constant is in a register (coli.c `coli_test_cylinder_road`). Each use
   needs a ruling. F-Zero AX has the same reload in its name entry code; that supports the macro but does not
   prove it.
 
@@ -1370,8 +1370,8 @@ if GX's own bytes ask for it.
   block boundary between the definition and the use keeps `p` in a register, even when the branch that made the boundary is
   deleted later: `if (c) goto next; next:`, `while (1) { ...; break; }` and a one-iteration `for` all do it and leave no
   instruction. `do { } while (0)`, `if (1)`, an empty `if (c) { }` and inline functions do not. That is what retail shows in
-  sel_static_disp.c `fn_1_13EA9C`: there it is a switch on a local that holds a constant.
-- Look for `extern` declarations inside functions that disagree with the definition. sasnd_voice.c declared `fn_8005D258` as
+  sel_static_disp.c `sels_disp_own_player_name`: there it is a switch on a local that holds a constant.
+- Look for `extern` declarations inside functions that disagree with the definition. sasnd_voice.c declared `SndCalcSlotVolume` as
   `s32 (..., u32, ...)` in two callers and defined it as `s16 (..., u8, ...)`; with the one true prototype the callers also
   need no `(s16)` re-assignment of the result.
 - Spill choice, GC/1.3.2: copies merged before colouring still count as neighbours. A callee whose result is assigned
@@ -1421,7 +1421,7 @@ the one that sees physical registers, runs only where something changed after th
 - A bare expression statement without effect never reaches the back end. A dead inline-assembly result does.
 - Sign in retail: two instructions in an order that the first schedule cannot give (both values are loaded before
   either is used, so they have different registers, and the final order still interleaves them), or the reverse.
-  car.c `fn_1_8A1B4` is the first case: retail scheduled the block of the first distance twice. Its distance helper
+  car.c `car_update_progress` is the first case: retail scheduled the block of the first distance twice. Its distance helper
   supplies the deleted instruction: `if (!out_pos) return 0.0f;` with the address of a local (next rule).
 - Forcing the second schedule in the instrumented build shows at once whether this is the cause; it is not a way to
   find the statement.
@@ -1571,7 +1571,7 @@ MWCC forms the address of a local where it is used (`addi r3,r1,40` at the call)
 such an address is replaced by it, across any number of calls, by the passes behind `opt_propagation`; pointer
 analysis off alone does not stop that (GC/2.5), and passing the pointer through an inline function's parameter
 does not either. Only a basic-block boundary between definition and use keeps the pointer; see "Two more levers from
-the near-miss pass" for one that leaves no instruction (sel_static_disp.c fn_1_13EA9C, a switch on a local constant).
+the near-miss pass" for one that leaves no instruction (sel_static_disp.c sels_disp_own_player_name, a switch on a local constant).
 
 ### lg.c was built by a compiler we do not have, and a model of it exists
 
@@ -1664,12 +1664,12 @@ Read from the CC0 compiler source (doldecomp/mweppc) and checked with `irolog.py
 
 Five wrapper devices fell in one session to products of ordinary choices, after single changes had failed on each:
 
-- pilotpoint.c `fn_14_6758`: the zeros of three out-parameters written as one chain after the first load, and the last
+- pilotpoint.c `pilotpoint_draw_machine_specs`: the zeros of three out-parameters written as one chain after the first load, and the last
   part of the drawing in a helper that owns its colour constant. The out-of-line function and three inlined copies agree.
-- bg_san_d.c `fn_1_DC764`: an `s16` for a value the callee returns as `s16`, **and** `if/else` for a sign instead of `?:`.
+- bg_san_d.c `bg_for_draw_green_light`: an `s16` for a value the callee returns as `s16`, **and** `if/else` for a sign instead of `?:`.
   Each alone leaves 13 to 15 words.
-- car.c `fn_1_7FAA8`: a late `extsb` of an `s32` parameter is the `s8` parameter of an inlined helper.
-- mmu.c `fn_800075AC`: flags computed after the page count, and a base variable besides the running address.
+- car.c `car_calc_load_size`: a late `extsb` of an `s32` parameter is the `s8` parameter of an inlined helper.
+- mmu.c `mmu_set_write_protect`: flags computed after the page count, and a base variable besides the running address.
 - mpv_cdec.c `read_block`: every row read the same way; folding the last step into `s + st` changed the schedule.
 
 `tools/consolidate/fastscore.py` ranks such products (about 7,000 candidates a minute).
@@ -1677,6 +1677,6 @@ Five wrapper devices fell in one session to products of ordinary choices, after 
 ## A copy across a signedness change is not propagated (2026-12-23)
 
 `u32 p = param;` with an `s32` parameter keeps its own register (GC/2.5 `-O4,p`); with a `u32` parameter the copy is
-propagated and the parameter's register is used. `fn_1_12D404` needed the surviving copy: the earlier source got it by
+propagated and the parameter's register is used. `sels_load_player_robs` needed the surviving copy: the earlier source got it by
 assigning an unrelated argument to the parameter afterwards, and the real cause was only `s32 priority` in the
 prototype. When retail copies a parameter that is never changed, try the other signedness before anything else.

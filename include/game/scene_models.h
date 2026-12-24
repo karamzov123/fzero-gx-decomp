@@ -6,7 +6,7 @@
 #include "version.h"
 #include "dol/av_model_archive.h"
 
-/* init/<name>.gma: one slot per name in lbl_1_data_66A0 */
+/* init/<name>.gma: one slot per name in scene_model_names */
 enum {
     SCENE_MODELS_PTNFZ,
     SCENE_MODELS_SEL,
@@ -48,9 +48,9 @@ enum {
     EFFECT_MODEL_62 = VERSION_SELECT(62, 62, 58)
 };
 
-extern AvModelArchive *lbl_1_bss_38454; /* init/common.gma */
-extern AvModelArchive *lbl_1_bss_38458; /* init/efcmdl.gma, loaded for races */
-extern AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
-extern void *lbl_1_bss_6D82C; /* carcmntex.tpl */
+extern AvModelArchive *common_models; /* init/common.gma */
+extern AvModelArchive *effect_models; /* init/efcmdl.gma, loaded for races */
+extern AvModelArchive *scene_models[SCENE_MODELS_COUNT];
+extern void *car_common_textures; /* carcmntex.tpl */
 
 #endif

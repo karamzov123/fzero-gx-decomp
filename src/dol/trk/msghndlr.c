@@ -33,12 +33,12 @@ extern s32 TRKTargetSingleStep(u32, u32);
 extern s32 TRKTargetStepOutOfRange(u32, u32, u32);
 extern DSError TRKTargetAccessDefault(u32, u32, TRKBuffer *, size_t *, BOOL);
 extern DSError TRKTargetAccessExtended1(u32, u32, TRKBuffer *, size_t *, BOOL);
-extern s32 TRKTargetAccessFP(u32 arg0, u32 arg1, TRKBuffer *arg2, size_t *arg3, s32 arg4);
+extern s32 TRKTargetAccessFP(u32 buffer, u32 lastRegister, TRKBuffer *message, size_t *registersLengthPtr, s32 read);
 extern s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, size_t *bytesReadOrWritten, BOOL readRegisters);
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
-extern s32 TRKTargetAccessMemory(uintptr_t arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
+extern s32 TRKTargetAccessMemory(uintptr_t buffer, u32 lastRegister, u32 *message, u32 registersLengthPtr, s32 read);
 extern void MWTRACE(u32, ...);
 extern s32 usr_puts_serial(const char *message);
 extern void SetUseSerialIO(u32 serialIO);
@@ -103,79 +103,79 @@ s32 TRKDoStop(TRKBuffer *message) {
     return 0;
 }
 
-s32 TRKDoStep(TRKBuffer *arg0) {
-    u8 v0;
-    u8 v4;
-    u32 v5;
-    u32 v1;
-    u32 v2;
-    struct { u8 a[64]; } loc_108;
-    struct { u8 a[64]; } loc_C8;
-    struct { u8 a[64]; } loc_88;
-    struct { u8 a[64]; } loc_48;
-    struct { u8 a[64]; } loc_8;
-    TRKSetBufferPosition(arg0, 0);
-    v0 = arg0->data[8];
-    v1 = *(u32 *)((u8 *)arg0 + 32);
-    v2 = *(u32 *)((u8 *)arg0 + 36);
-    switch (v0) {
+s32 TRKDoStep(TRKBuffer *buffer) {
+    u8 option;
+    u8 count;
+    u32 pc_or_result;
+    u32 rangeStart;
+    u32 rangeEnd;
+    struct { u8 a[64]; } countReply;
+    struct { u8 a[64]; } rangeReply;
+    struct { u8 a[64]; } optionReply;
+    struct { u8 a[64]; } runningReply;
+    struct { u8 a[64]; } ackReply;
+    TRKSetBufferPosition(buffer, 0);
+    option = buffer->data[8];
+    rangeStart = *(u32 *)((u8 *)buffer + 32);
+    rangeEnd = *(u32 *)((u8 *)buffer + 36);
+    switch (option) {
     case 0:
     case 16:
-        v4 = arg0->data[12];
-        if (v4 < 1) {
-            memset(&loc_108, 0, 64);
-            loc_108.a[4] = 128;
-            *(u32 *)&loc_108 = 64;
-            loc_108.a[8] = 17;
-            TRKWriteUARTN(&loc_108, 64);
+        count = buffer->data[12];
+        if (count < 1) {
+            memset(&countReply, 0, 64);
+            countReply.a[4] = 128;
+            *(u32 *)&countReply = 64;
+            countReply.a[8] = 17;
+            TRKWriteUARTN(&countReply, 64);
             return 0;
         }
         break;
     case 1:
     case 17:
-        v5 = TRKTargetGetPC();
-        if (v5 < v1 || v5 > v2) {
-            memset(&loc_C8, 0, 64);
-            loc_C8.a[4] = 128;
-            *(u32 *)&loc_C8 = 64;
-            loc_C8.a[8] = 17;
-            TRKWriteUARTN(&loc_C8, 64);
+        pc_or_result = TRKTargetGetPC();
+        if (pc_or_result < rangeStart || pc_or_result > rangeEnd) {
+            memset(&rangeReply, 0, 64);
+            rangeReply.a[4] = 128;
+            *(u32 *)&rangeReply = 64;
+            rangeReply.a[8] = 17;
+            TRKWriteUARTN(&rangeReply, 64);
             return 0;
         }
         break;
     default:
-        memset(&loc_88, 0, 64);
-        loc_88.a[4] = 128;
-        *(u32 *)&loc_88 = 64;
-        loc_88.a[8] = 18;
-        TRKWriteUARTN(&loc_88, 64);
+        memset(&optionReply, 0, 64);
+        optionReply.a[4] = 128;
+        *(u32 *)&optionReply = 64;
+        optionReply.a[8] = 18;
+        TRKWriteUARTN(&optionReply, 64);
         return 0;
     }
     if (!TRKTargetStopped()) {
-        memset(&loc_48, 0, 64);
-        loc_48.a[4] = 128;
-        *(u32 *)&loc_48 = 64;
-        loc_48.a[8] = 22;
-        TRKWriteUARTN(&loc_48, 64);
+        memset(&runningReply, 0, 64);
+        runningReply.a[4] = 128;
+        *(u32 *)&runningReply = 64;
+        runningReply.a[8] = 22;
+        TRKWriteUARTN(&runningReply, 64);
         return 0;
     }
-    memset(&loc_8, 0, 64);
-    loc_8.a[4] = 128;
-    *(u32 *)&loc_8 = 64;
-    loc_8.a[8] = 0;
-    TRKWriteUARTN(&loc_8, 64);
-    v5 = 0;
-    switch (v0) {
+    memset(&ackReply, 0, 64);
+    ackReply.a[4] = 128;
+    *(u32 *)&ackReply = 64;
+    ackReply.a[8] = 0;
+    TRKWriteUARTN(&ackReply, 64);
+    pc_or_result = 0;
+    switch (option) {
     case 0:
     case 16:
-        v5 = TRKTargetSingleStep(v4, v0 == 16);
+        pc_or_result = TRKTargetSingleStep(count, option == 16);
         break;
     case 1:
     case 17:
-        v5 = TRKTargetStepOutOfRange(v1, v2, v0 == 17);
+        pc_or_result = TRKTargetStepOutOfRange(rangeStart, rangeEnd, option == 17);
         break;
     }
-    return v5;
+    return pc_or_result;
 }
 
 s32 TRKDoContinue(TRKBuffer *message) {
@@ -225,29 +225,29 @@ static inline DSError TRKSendACK(TRKBuffer *message) {
     return result;
 }
 
-s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
+s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     TRKBuffer *self;
-    TRKReplyBuffer buf1;
-    TRKReplyBuffer buf0;
-    TRKReplyBuffer buf2;
+    TRKReplyBuffer ack_reply;
+    TRKReplyBuffer range_error_reply;
+    TRKReplyBuffer error_reply;
     size_t size;
     s32 result;
-    u16 f1C;
-    u16 f20;
+    u16 first_register;
+    u16 last_register;
 
-    self = arg0;
+    self = buffer;
     result = self->data[8];
-    f1C = *(u16 *)((u8 *)self + 0x1C);
-    f20 = *(u16 *)((u8 *)self + 0x20);
+    first_register = *(u16 *)((u8 *)self + 0x1C);
+    last_register = *(u16 *)((u8 *)self + 0x20);
 
     TRKSetBufferPosition(self, 0);
 
-    if (f1C > f20) {
-        memset(&buf0, 0, 0x40);
-        buf0.flag = 0x80;
-        buf0.length = 0x40;
-        buf0.status = 0x14;
-        TRKWriteUARTN(&buf0, 0x40);
+    if (first_register > last_register) {
+        memset(&range_error_reply, 0, 0x40);
+        range_error_reply.flag = 0x80;
+        range_error_reply.length = 0x40;
+        range_error_reply.status = 0x14;
+        TRKWriteUARTN(&range_error_reply, 0x40);
         return 0;
     }
 
@@ -255,16 +255,16 @@ s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
 
     switch (result) {
     case 0:
-        result = TRKTargetAccessDefault(f1C, f20, self, &size, 0);
+        result = TRKTargetAccessDefault(first_register, last_register, self, &size, 0);
         break;
     case 1:
-        result = TRKTargetAccessFP(f1C, f20, self, &size, 0);
+        result = TRKTargetAccessFP(first_register, last_register, self, &size, 0);
         break;
     case 2:
-        result = TRKTargetAccessExtended1(f1C, f20, self, &size, 0);
+        result = TRKTargetAccessExtended1(first_register, last_register, self, &size, 0);
         break;
     case 3:
-        result = TRKTargetAccessExtended2(f1C, f20, self, &size, 0);
+        result = TRKTargetAccessExtended2(first_register, last_register, self, &size, 0);
         break;
     default:
         result = 0x703;
@@ -274,11 +274,11 @@ s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
     TRKResetBuffer(self, 0);
 
     if (result == 0) {
-        memset(&buf1, 0, 0x40);
-        buf1.length = 0x40;
-        buf1.flag = 0x80;
-        buf1.status = result;
-        result = TRKAppendBuffer(self, &buf1, 0x40);
+        memset(&ack_reply, 0, 0x40);
+        ack_reply.length = 0x40;
+        ack_reply.flag = 0x80;
+        ack_reply.status = result;
+        result = TRKAppendBuffer(self, &ack_reply, 0x40);
     }
 
     if (result != 0) {
@@ -309,52 +309,52 @@ s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
             break;
         }
 
-        memset(&buf2, 0, 0x40);
-        buf2.flag = 0x80;
-        buf2.length = 0x40;
-        buf2.status = result;
-        TRKWriteUARTN(&buf2, 0x40);
+        memset(&error_reply, 0, 0x40);
+        error_reply.flag = 0x80;
+        error_reply.length = 0x40;
+        error_reply.status = result;
+        TRKWriteUARTN(&error_reply, 0x40);
         return 0;
     }
 
     return TRKSendACK(self);
 }
 
-s32 TRKDoReadRegisters(TRKBuffer *arg0) {
-    s32 v10;
+s32 TRKDoReadRegisters(TRKBuffer *buffer) {
+    s32 error;
     s32 replyError;
-    TRKReplyBuffer loc_8C;
-    TRKReplyBuffer loc_4C;
-    TRKReplyBuffer loc_C;
-    size_t loc_8;
-    if (*(u16 *)((u8 *)arg0 + 28) > *(u16 *)((u8 *)arg0 + 32)) {
-        memset(&loc_4C, 0, 64);
-        loc_4C.flag = 128;
-        loc_4C.length = 64;
-        loc_4C.status = 20;
-        TRKWriteUARTN(&loc_4C, 64);
+    TRKReplyBuffer reply;
+    TRKReplyBuffer rangeReply;
+    TRKReplyBuffer errorReply;
+    size_t access_length;
+    if (*(u16 *)((u8 *)buffer + 28) > *(u16 *)((u8 *)buffer + 32)) {
+        memset(&rangeReply, 0, 64);
+        rangeReply.flag = 128;
+        rangeReply.length = 64;
+        rangeReply.status = 20;
+        TRKWriteUARTN(&rangeReply, 64);
         return 0;
     }
-    loc_8C.flag = 128;
-    *(u32 *)&loc_8C = 1128;
-    TRKResetBuffer(arg0, 0);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    TRKAppendBuffer_ui8(arg0, (const u8 *)&loc_8C, 64);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    v10 = TRKTargetAccessDefault(0, 36, arg0, &loc_8, 1);
-    MWTRACE(4, "DoReadRegisters : Error reading  default regs 0x%08x\n", v10);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessFP(0, 33, arg0, &loc_8, 1);
-    MWTRACE(4, "DoReadRegisters : Error FP regs 0x%08x\n", v10);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessExtended1(0, 96, arg0, &loc_8, 1);
-    MWTRACE(4, "DoReadRegisters : Error extended1 regs 0x%08x\n", v10);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessExtended2(0, 31, arg0, &loc_8, 1);
-    MWTRACE(4, "DoReadRegisters : Error extended2 regs 0x%08x\n", v10);
-    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (v10) {
-        switch (v10) {
+    reply.flag = 128;
+    *(u32 *)&reply = 1128;
+    TRKResetBuffer(buffer, 0);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    TRKAppendBuffer_ui8(buffer, (const u8 *)&reply, 64);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    error = TRKTargetAccessDefault(0, 36, buffer, &access_length, 1);
+    MWTRACE(4, "DoReadRegisters : Error reading  default regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    if (!error) error = TRKTargetAccessFP(0, 33, buffer, &access_length, 1);
+    MWTRACE(4, "DoReadRegisters : Error FP regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    if (!error) error = TRKTargetAccessExtended1(0, 96, buffer, &access_length, 1);
+    MWTRACE(4, "DoReadRegisters : Error extended1 regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    if (!error) error = TRKTargetAccessExtended2(0, 31, buffer, &access_length, 1);
+    MWTRACE(4, "DoReadRegisters : Error extended2 regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    if (error) {
+        switch (error) {
         case 1795: replyError = 18; break;
         case 1793: replyError = 20; break;
         case 1794: replyError = 21; break;
@@ -363,14 +363,14 @@ s32 TRKDoReadRegisters(TRKBuffer *arg0) {
         case 1798: replyError = 32; break;
         default: replyError = 3; break;
         }
-        memset(&loc_C, 0, 64);
-        loc_C.flag = 128;
-        loc_C.length = 64;
-        loc_C.status = replyError;
-        TRKWriteUARTN(&loc_C, 64);
+        memset(&errorReply, 0, 64);
+        errorReply.flag = 128;
+        errorReply.length = 64;
+        errorReply.status = replyError;
+        TRKWriteUARTN(&errorReply, 64);
         return 0;
     }
-    return TRKSendACK(arg0);
+    return TRKSendACK(buffer);
 }
 
 typedef struct TRKMemoryRequest {

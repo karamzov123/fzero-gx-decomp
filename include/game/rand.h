@@ -8,11 +8,11 @@
  * draws random numbers inlines this step, and the 26 module copies were byte-identical, so it is one header inline.
  *
  * REVIEW NOTE: the function's name and the header are ours; no retail string or symbol names them. */
-extern u32 lbl_801A63C0;
+extern u32 game_rand_seed;
 
 static inline s32 rand15(void) {
-    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    return (lbl_801A63C0 >> 16) & 0x7FFF;
+    game_rand_seed = game_rand_seed * 0x676A4B6B + 0x33CB;
+    return (game_rand_seed >> 16) & 0x7FFF;
 }
 
 #endif

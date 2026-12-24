@@ -35,19 +35,19 @@ BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock *block) {
 }
 
 static inline DVDCommandBlock *PopWaitingQueuePrio(s32 prio) {
-    DVDCommandBlock *tmp;
+    DVDCommandBlock *block;
     BOOL enabled;
     DVDCommandBlock *q;
 
     enabled = OSDisableInterrupts();
     q = (DVDCommandBlock *)&WaitingQueue[prio];
-    tmp = q->next;
-    q->next = tmp->next;
-    tmp->next->prev = q;
+    block = q->next;
+    q->next = block->next;
+    block->next->prev = q;
     OSRestoreInterrupts(enabled);
-    tmp->next = NULL;
-    tmp->prev = NULL;
-    return tmp;
+    block->next = NULL;
+    block->prev = NULL;
+    return block;
 }
 
 DVDCommandBlock *__DVDPopWaitingQueue(void) {

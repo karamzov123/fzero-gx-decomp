@@ -159,7 +159,7 @@ def name_pairs(urel, rrel, text, blocks_by_sec, skip=(), skip_data=()):
 
     A call or table entry that leaves the unit names an object the region symbols.txt may only
     know by its dtk auto name; the unit's object refers to it by the USA name. The USA size is
-    not copied: the callee can differ in size in the region (it does for fn_1_103B0 in GFZJ01)."""
+    not copied: the callee can differ in size in the region (it does for live_camera_update_stage_shot in GFZJ01)."""
     out, conflicts = {}, 0
 
     def add(u, r):

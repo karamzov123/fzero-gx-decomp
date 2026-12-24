@@ -9,7 +9,7 @@ struct SfdTransportInterface;
 typedef struct SfdHeaderInf {
     s8 is_sofdec;
     s8 is_valid;
-    u8 unknown_02[2];
+    u8 unused_after_is_valid[2];
     const struct SfdTransportInterface *system;
     const struct SfdTransportInterface *video;
     const struct SfdTransportInterface *audio;
@@ -20,9 +20,9 @@ typedef struct SfdHeaderInf {
     int frame_rate;
     int vbv_size;
     s8 channel_count;
-    u8 unknown_29[3];
+    u8 unused_after_channel_count[3];
     int sample_rate;
-    u8 unknown_30[0x10];
+    u8 unused_tail[0x10];
 } SfdHeaderInf;
 
 #endif

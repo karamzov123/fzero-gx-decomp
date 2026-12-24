@@ -10,7 +10,7 @@ BOOL OSDisableInterrupts(void);
 
 BOOL OSRestoreInterrupts(BOOL level);
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 OSSramEx *__OSLockSramEx();
 
@@ -19,7 +19,7 @@ s32 __CARDVerify(CARDControl *card);
 /* --- dol/IsCard.c --- */
 extern u16 __CARDVendorID;
 
-static u32 lbl_8012ABC0[8] = {
+static u32 card_sector_size_table[8] = {
     0x00002000U, 0x00004000U, 0x00008000U, 0x00010000U, 0x00020000U, 0x00040000U, 0x00000000U, 0x00000000U
 };
 
@@ -45,7 +45,7 @@ BOOL IsCard(u32 id) {
         return 0;
         break;
     }
-    sectorSize = lbl_8012ABC0[(id & 0x00003800) >> 11];
+    sectorSize = card_sector_size_table[(id & 0x00003800) >> 11];
     if (sectorSize == 0) {
         return 0;
     }
@@ -76,7 +76,7 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
     if (GameChoice & 0x80) {
         return -3;
     }
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     enabled = OSDisableInterrupts();
     probe = EXIProbeEx(chan);
     if (probe == -1) {
@@ -104,7 +104,7 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
             *memSize = (s32)(id & 0xfc);
         }
         if (sectorSize) {
-            *sectorSize = lbl_8012ABC0[(id & 0x00003800) >> 11];
+            *sectorSize = card_sector_size_table[(id & 0x00003800) >> 11];
         }
         result = 0;
     } else {
@@ -119,7 +119,7 @@ s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
 OSSramEx *__OSLockSramEx();
 
-static u32 lbl_8012ABE0[8] = {
+static u32 card_latency_table[8] = {
     0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U, 0x00000100U, 0x00000200U
 };
 
@@ -138,7 +138,7 @@ s32 DoMount(s32 chan) {
     int i;
     u8 checkSum;
     int step;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (card->mountStep == 0) {
         if (EXIGetID(chan, 0, &id) == 0) {
             result = -3;
@@ -152,9 +152,9 @@ s32 DoMount(s32 chan) {
         }
         card->cid = id;
         card->size = (u16)(id & 0xFC);
-        card->sectorSize = lbl_8012ABC0[(id & 0x00003800) >> 11];
+        card->sectorSize = card_sector_size_table[(id & 0x00003800) >> 11];
         card->cBlock = (u16)((card->size * 1024 * 1024 / 8) / card->sectorSize);
-        card->latency = lbl_8012ABE0[(id & 0x00000700) >> 8];
+        card->latency = card_latency_table[(id & 0x00000700) >> 8];
         result = __CARDClearStatus(chan);
         if (result < 0) {
             goto error; // fzgx-allow: S1 SDK error cleanup path
@@ -236,7 +236,7 @@ s32 DoMount(s32 chan);
 void __CARDMountCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     switch (result) {
     case 0:
         if (++card->mountStep < (5 + 2)) {
@@ -288,7 +288,7 @@ s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
     if (GameChoice & 0x80) {
         return -3;
     }
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     enabled = OSDisableInterrupts();
     if (card->result == -1) {
         OSRestoreInterrupts(enabled);
@@ -337,7 +337,7 @@ s32 CARDMount(s32 chan, void *workArea, CARDCallback detachCallback) {
 void DoUnmount(s32 chan, s32 result) {
     CARDControl *card;
     BOOL enabled;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     enabled = OSDisableInterrupts();
     if (card->attached) {
         EXISetExiCallback(chan, 0);

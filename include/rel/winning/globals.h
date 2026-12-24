@@ -7,7 +7,7 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_15_bss_0: .bss size 0x2, referenced by 27 functions, shape {'object': 489}
-extern u16 lbl_15_bss_0;
+// winning_unused_u32: .bss size 0x2, referenced by 27 functions, shape {'object': 489}
+extern u16 winning_unused_u32;
 
 #endif  // REL_WINNING_GLOBALS_H

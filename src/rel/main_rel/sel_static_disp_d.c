@@ -20,27 +20,27 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/game.h"
 
-extern u32 lbl_801A63C0;
+extern u32 game_rand_seed;
 #include "game/scene_models.h"
 extern u8 __lower_map[];
 extern char *strtok(char *string, const char *delimiters);
 #include "msl/stdlib.h"
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
-extern void fn_80071718(void *arg0);
-extern void fn_800711A8(void *arg0);
+extern void av_load_free_texture_list(void *list);
+extern void av_load_free_model_archive(void *archive);
 #ifdef __MWERKS__
-extern MachineRecord *fn_1_36AD0(void);
+extern MachineRecord *game_get_machine_records_ptr(void);
 #else
-extern MachineRecord *fn_1_36AD0(void);
-#define fn_1_36AD0() (fn_1_36AD0)()
+extern MachineRecord *game_get_machine_records_ptr(void);
+#define game_get_machine_records_ptr() (game_get_machine_records_ptr)()
 #endif
-extern void fn_1_55210(void *value);
-extern void fn_1_55FF0(f32 scale);
-extern void fn_1_8019C(void *arg0);
-extern void fn_1_12AB38(const char *arg0);
-extern void fn_1_151C3C(s16 index, s16 row);
-extern void fn_1_151C78(void);
-extern void *fn_1_D3884(const char *name);
+extern void objput_draw_model(void *value);
+extern void objput_set_alpha(f32 alpha);
+extern void car_init_common_textures(void *model);
+extern void archive_change_dir(const char *path);
+extern void parts_set_color_callback(s16 kind, s16 part_id);
+extern void parts_clear_color_callback(void);
+extern void *mdlload_texture_list(const char *name);
 
 /* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
@@ -51,9 +51,9 @@ enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
 typedef struct {
     s16 id;
     s16 kind;
-    f32 weight; /* 0 in the tables; fn_1_14E9E4 takes it from the part's figures */
-    s16 performance;
-    s16 points;
+    f32 weight; /* 0 in the tables; parts_get_info takes it from the part's figures */
+    s16 grade;
+    s16 cost;
     u32 flags;
 } PartInfo;
 
@@ -69,36 +69,36 @@ typedef struct {
     NameCacheEntry entries[20];
 } NameCache;
 
-u32 fn_1_14D6D8(s16 part);
-void fn_1_14DEC8(CarPart *parts, void **cockpit, void **booster, s16 index, int arg4, f32 alpha);
-void fn_1_14E09C(CarPart *parts, void *origin, s16 index, int arg3, f32 alpha);
-void fn_1_14E1E0(CarPart *parts, void *origin, s16 index, int arg3, f32 alpha);
-int fn_1_14E8A4(const PartInfo *a, const PartInfo *b);
-int fn_1_14E8CC(const PartInfo *a, const PartInfo *b);
-int fn_1_14E8F4(const PartInfo *a, const PartInfo *b);
-int fn_1_14E91C(const PartInfo *a, const PartInfo *b);
-int fn_1_14E944(const PartInfo *a, const PartInfo *b);
-s32 fn_1_14E96C(const PartInfo *a, const PartInfo *b);
-s32 fn_1_14E9A8(const PartInfo *a, const PartInfo *b);
-s16 fn_1_14F01C(s16 kind);
-s16 fn_1_14F090(s16 kind, s16 index);
-s16 fn_1_14F344(s16 part);
-MachineParameterRecord *fn_1_14F608(s16 part);
-MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
-s32 fn_1_14FD6C(s32 *a, s32 *b);
-void fn_1_14FD7C(u32 *codes, u32 count);
-char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out);
-s32 fn_1_14FE48(char *text, char *delimiters);
+u32 parts_get_flags(s16 part);
+void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha);
+void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha);
+void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha);
+int parts_compare_kind(const PartInfo *a, const PartInfo *b);
+int parts_compare_cost(const PartInfo *a, const PartInfo *b);
+int parts_compare_cost_desc(const PartInfo *a, const PartInfo *b);
+int parts_compare_grade(const PartInfo *a, const PartInfo *b);
+int parts_compare_grade_desc(const PartInfo *a, const PartInfo *b);
+s32 parts_compare_weight(const PartInfo *a, const PartInfo *b);
+s32 parts_compare_weight_desc(const PartInfo *a, const PartInfo *b);
+s16 parts_get_count_of_kind(s16 kind);
+s16 parts_get_part_of_kind(s16 kind, s16 index);
+s16 parts_get_kind(s16 part);
+MachineParameterRecord *parts_get_parameters(s16 part);
+MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
+s32 parts_compare_name_code(s32 *a, s32 *b);
+void parts_sort_name_codes(u32 *codes, u32 count);
+char *parts_get_word(char *text, char *delimiters, s16 index, char *out);
+s32 parts_get_word_count(char *text, char *delimiters);
 
-s32 lbl_1_bss_8E6B0[77]; /* the part codes of the named machines, in rising order */
-NameCache lbl_1_bss_8E7E4;
+s32 parts_name_codes[77]; /* the part codes of the named machines, in rising order */
+NameCache parts_name_cache;
 
 /* A name in the six languages: every one but Japanese uses the English name. */
 #define NAME(english, japanese) { english, english, english, english, english, japanese }
 #define NO_NAME(english, japanese) { english, "", "", "", "", japanese }
 
 /* Names of the 77 machines that a set of three parts makes (Shift-JIS Japanese), in the order of their part codes. */
-char *lbl_1_data_44818[77][6] = {
+char *parts_combination_names[77][6] = {
     NO_NAME("Gladiator", "\203\117\203\211\203\146\203\102\203\107\201\133\203\136\201\133"),
     NO_NAME("Jabberwock", "\203\127\203\203\203\157\203\105\203\110\203\142\203\116"),
     NO_NAME("Final Evolution", "\203\164\203\100\203\103\203\151\203\213\201\100\203\107\203\173\203\212\203\205\201\133\203\126\203\207\203\223"),
@@ -177,7 +177,7 @@ char *lbl_1_data_44818[77][6] = {
     NO_NAME("Ground Wave", "\203\117\203\211\203\223\203\150\201\100\203\105\203\106\203\103\203\165"),
     NO_NAME("Fantasista", "\203\164\203\100\203\223\203\136\203\127\203\130\203\136"),
 };
-u8 lbl_1_data_44F50[8] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }; /* Unknown retail object: nothing reads it. */
+u8 sel_static_disp_d_pad_0[8] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }; /* Unknown retail object: nothing reads it. */
 
 /* The runtime library's tolower. */
 static inline int to_lower(int c) {
@@ -275,7 +275,7 @@ static inline int to_lower(int c) {
 }
 
 /* The parts by number. The functions that use this list read the kinds only; its last column is not the points that
- * fn_1_14E9E4's list has there. */
+ * parts_get_info's list has there. */
 #define PART_INFO { \
     { 0, 0, 0.0f, 7, 0 }, { 1, 0, 0.0f, 9, 0 }, { 2, 0, 0.0f, 3, 0 }, { 3, 0, 0.0f, 1, 0 },                     \
     { 4, 0, 0.0f, 9, 0 }, { 5, 0, 0.0f, 3, 0 }, { 6, 0, 0.0f, 3, 0 }, { 7, 0, 0.0f, 5, 0 },                     \
@@ -298,45 +298,45 @@ static inline int to_lower(int c) {
     { 72, 2, 0.0f, 5, 18 }, { 73, 2, 0.0f, 7, 3 }, { 74, 2, 0.0f, 1, 3 },                                       \
 }
 
-/* fzgx:begin fn_1_14D5CC */
+/* fzgx:begin parts_get_random_flagged */
 // Keep sampling candidates until one satisfies the required and forbidden flags.
-s16 fn_1_14D5CC(s16 arg0, u32 required_mask, u32 forbidden_mask) {
+s16 parts_get_random_flagged(s16 kind, u32 required_mask, u32 forbidden_mask) {
     s16 candidate_index;
-    s32 random_value;
+    s32 random_or_flags;
 
     do {
-        lbl_801A63C0 = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-        random_value = (lbl_801A63C0 >> 16) & 0x7fff;
+        game_rand_seed = game_rand_seed * 0x676a4b6b + 0x33cb;
+        random_or_flags = (game_rand_seed >> 16) & 0x7fff;
         candidate_index =
-            fn_1_14F090(arg0, (random_value % fn_1_14F01C(arg0)));
-        random_value = fn_1_14D6D8(candidate_index);
-    } while ((required_mask & random_value) == 0 ||
-             (forbidden_mask & fn_1_14D6D8(candidate_index)) != 0);
+            parts_get_part_of_kind(kind, (random_or_flags % parts_get_count_of_kind(kind)));
+        random_or_flags = parts_get_flags(candidate_index);
+    } while ((required_mask & random_or_flags) == 0 ||
+             (forbidden_mask & parts_get_flags(candidate_index)) != 0);
 
     return candidate_index;
 }
-/* fzgx:end fn_1_14D5CC */
+/* fzgx:end parts_get_random_flagged */
 
-/* fzgx:begin fn_1_14D670 */
-s16 fn_1_14D670(void) {
+/* fzgx:begin car_get_random_non_default */
+s16 car_get_random_non_default(void) {
     u32 value;
     s32 sample;
     s16 result;
 
     do {
-        value = lbl_801A63C0 * 0x676a4b6b + 0x33cb;
-        lbl_801A63C0 = value;
+        value = game_rand_seed * 0x676a4b6b + 0x33cb;
+        game_rand_seed = value;
         sample = (value >> 16) & 0x7fff;
         result = sample % 30;
     } while (result == 2 || (u16)(result - 4) <= 2);
 
     return result;
 }
-/* fzgx:end fn_1_14D670 */
+/* fzgx:end car_get_random_non_default */
 
-/* fzgx:begin fn_1_14D6D8 */
+/* fzgx:begin parts_get_flags */
 /* A part's flags: which game rewards it, and how its name goes into a machine's. */
-u32 fn_1_14D6D8(s16 index) {
+u32 parts_get_flags(s16 index) {
     u32 flags[75] = {
         0x80000000, 0x10000000, 0x80000000, 0x80000000, 0x80000000, 0x80000000, 0x00000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
         0x60000000, 0x80000000, 0x90000000, 0x00000000, 0x20000000, 0x20000000, 0x80000000, 0x80000000, 0x10000000,  /* fzgx-allow: A1 flag words, not addresses */
@@ -351,10 +351,10 @@ u32 fn_1_14D6D8(s16 index) {
 
     return flags[index];
 }
-/* fzgx:end fn_1_14D6D8 */
+/* fzgx:end parts_get_flags */
 
-/* fzgx:begin fn_1_14D728 */
-void fn_1_14D728(PartSelection *source, CarPart *displays) {
+/* fzgx:begin parts_load_car */
+void parts_load_car(PartSelection *selection, CarPart *parts) {
     char *names[75] = PART_FILES;
     s16 kind;
     s16 lod;
@@ -366,8 +366,8 @@ void fn_1_14D728(PartSelection *source, CarPart *displays) {
     char fmi[0x20];
 
     for (kind = 0; kind < PART_KINDS; kind++) {
-        part = source->indices[kind];
-        displays[kind].index = part;
+        part = selection->indices[kind];
+        parts[kind].index = part;
         if (part == -1) {
             continue;
         }
@@ -376,77 +376,77 @@ void fn_1_14D728(PartSelection *source, CarPart *displays) {
             names[part][i] = to_lower(c);
         }
         for (lod = 0; lod < 4; lod++) {
-            if (displays[kind].unk_344[lod] == NULL && (source->lod_mask & (1 << lod)) != 0) {
+            if (parts[kind].lods[lod] == NULL && (selection->lod_mask & (1 << lod)) != 0) {
                 if (lod == 0) {
                     sprintf(gma, "parts_%s.gma", names[part], lod);
                 } else {
                     sprintf(gma, "parts_%s_0%d.gma", names[part], lod + 1);
                 }
-                model = fn_1_12ADA0(gma, displays[kind].unk_340);
-                displays[kind].unk_344[lod] = model;
-                fn_1_8019C(displays[kind].unk_344[lod]);
+                model = archive_load_gma(gma, parts[kind].textures);
+                parts[kind].lods[lod] = model;
+                car_init_common_textures(parts[kind].lods[lod]);
             }
         }
         sprintf(fmi, "parts_%s.fmi", names[part]);
-        fn_1_12A7C4(fmi, displays[kind].data, sizeof(displays[kind].data));
+        archive_copy_file(fmi, parts[kind].data, sizeof(parts[kind].data));
     }
 }
-/* fzgx:end fn_1_14D728 */
+/* fzgx:end parts_load_car */
 
-/* fzgx:begin fn_1_14D8DC */
+/* fzgx:begin parts_load_cars */
 /* The texture that every part shares.
- * REVIEW NOTE: inferred helper. fn_1_14D8DC and, through it, fn_1_14D994 have this code at their start. */
-static inline void load_texture(void) {
-    if (lbl_1_bss_6D82C == 0) {
-        fn_1_12AB38("vehicle/");
-        lbl_1_bss_6D82C = fn_1_D3884("carcmntex.tpl");
-        fn_1_12AB38("..");
+ * REVIEW NOTE: inferred helper. parts_load_cars and, through it, parts_load_all have this code at their start. */
+static inline void parts_load_common_texture(void) {
+    if (car_common_textures == 0) {
+        archive_change_dir("vehicle/");
+        car_common_textures = mdlload_texture_list("carcmntex.tpl");
+        archive_change_dir("..");
     }
 }
 
-void fn_1_14D8DC(PartSelection *selections, CarPart *parts, s16 count) {
+void parts_load_cars(PartSelection *selections, CarPart *parts, s16 count) {
     s16 i;
 
-    load_texture();
-    fn_1_12AB38("vehicle_parts/");
+    parts_load_common_texture();
+    archive_change_dir("vehicle_parts/");
     for (i = 0; i < count; i++) {
-        fn_1_14D728(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
+        parts_load_car(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
     }
-    fn_1_12AB38("..");
+    archive_change_dir("..");
 }
-/* fzgx:end fn_1_14D8DC */
+/* fzgx:end parts_load_cars */
 
-/* fzgx:begin fn_1_14D994 */
+/* fzgx:begin parts_load_all */
 /* Parts 0-24 are bodies, 25-49 cockpits and 50-74 boosters: one of each makes a car.
  * REVIEW NOTE: inferred helper. Retail works the three numbers out from the 32-bit value of the loop's s16 counter. */
-static inline void select_car(PartSelection *selection, s32 car, u32 lod_mask) {
+static inline void parts_set_selection(PartSelection *selection, s32 car, u32 lod_mask) {
     selection->lod_mask = lod_mask;
     selection->indices[PART_BODY] = car;
     selection->indices[PART_COCKPIT] = car + 25;
     selection->indices[PART_BOOSTER] = car + 50;
 }
 
-void fn_1_14D994(CarPart *parts, u32 lod_mask, int flag) {
+void parts_load_all(CarPart *parts, u32 lod_mask, int load_texture) {
     PartSelection selections[25];
     s16 i;
 
     for (i = 0; i < 25; i++) {
-        select_car(&selections[i], i, lod_mask);
+        parts_set_selection(&selections[i], i, lod_mask);
     }
-    if (flag) {
-        fn_1_14D8DC(selections, parts, 25);
+    if (load_texture) {
+        parts_load_cars(selections, parts, 25);
     } else {
-        fn_1_12AB38("vehicle_parts/");
+        archive_change_dir("vehicle_parts/");
         for (i = 0; i < 25; i++) {
-            fn_1_14D728(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
+            parts_load_car(&selections[i], ((CarPart (*)[PART_KINDS])parts)[i]);
         }
-        fn_1_12AB38("..");
+        archive_change_dir("..");
     }
 }
-/* fzgx:end fn_1_14D994 */
+/* fzgx:end parts_load_all */
 
-/* fzgx:begin fn_1_14DB48 */
-void fn_1_14DB48(MachineRecord *record, CarPart *parts, u32 lod_mask) {
+/* fzgx:begin parts_load_custom_car */
+void parts_load_custom_car(MachineRecord *record, CarPart *parts, u32 lod_mask) {
     PartSelection selection;
 
     if ((record->flags & (1u << 31)) == 0 || (record->flags & (1u << 30)) == 0) {
@@ -456,57 +456,57 @@ void fn_1_14DB48(MachineRecord *record, CarPart *parts, u32 lod_mask) {
     selection.indices[0] = record->parts[0].id;
     selection.indices[1] = record->parts[1].id;
     selection.indices[2] = record->parts[2].id;
-    fn_1_12AB38("vehicle_parts/");
-    fn_1_14D728(&selection, parts);
-    fn_1_12AB38("..");
+    archive_change_dir("vehicle_parts/");
+    parts_load_car(&selection, parts);
+    archive_change_dir("..");
 }
-/* fzgx:end fn_1_14DB48 */
+/* fzgx:end parts_load_custom_car */
 
-/* fzgx:begin fn_1_14DBCC */
-void fn_1_14DBCC(CarPart *parts) {
+/* fzgx:begin parts_free_car */
+void parts_free_car(CarPart *parts) {
     s16 i;
     s16 j;
 
     for (i = 0; i < PART_KINDS; i++) {
         for (j = 0; j < 4; j++) {
-            if (parts[i].unk_344[j] != NULL) {
-                fn_800711A8(parts[i].unk_344[j]);
-                parts[i].unk_344[j] = NULL;
+            if (parts[i].lods[j] != NULL) {
+                av_load_free_model_archive(parts[i].lods[j]);
+                parts[i].lods[j] = NULL;
             }
         }
-        if (parts[i].unk_340 != NULL) {
-            fn_80071718(parts[i].unk_340);
-            parts[i].unk_340 = NULL;
+        if (parts[i].textures != NULL) {
+            av_load_free_texture_list(parts[i].textures);
+            parts[i].textures = NULL;
         }
     }
 }
-/* fzgx:end fn_1_14DBCC */
+/* fzgx:end parts_free_car */
 
-/* fzgx:begin fn_1_14DC68 */
-void fn_1_14DC68(CarPart *parts, s16 count) {
+/* fzgx:begin parts_free_cars */
+void parts_free_cars(CarPart *parts, s16 count) {
     s16 i;
 
-    if (lbl_1_bss_6D82C != 0) {
-        fn_80071718(lbl_1_bss_6D82C);
-        lbl_1_bss_6D82C = 0;
+    if (car_common_textures != 0) {
+        av_load_free_texture_list(car_common_textures);
+        car_common_textures = 0;
     }
-    fn_1_12AB38("vehicle_parts/");
+    archive_change_dir("vehicle_parts/");
     for (i = 0; i < count; i++) {
-        fn_1_14DBCC(((CarPart (*)[PART_KINDS])parts)[i]);
+        parts_free_car(((CarPart (*)[PART_KINDS])parts)[i]);
     }
-    fn_1_12AB38("..");
+    archive_change_dir("..");
 }
-/* fzgx:end fn_1_14DC68 */
+/* fzgx:end parts_free_cars */
 
-/* fzgx:begin fn_1_14DD68 */
+/* fzgx:begin parts_get_cockpit_point */
 /* A part's record of the body: where the cockpit and the booster go.
  * REVIEW NOTE: inferred helper. The two functions below are the same but for the offset. */
-static inline void *find_point(CarPart *parts, int offset) {
+static inline void *parts_find_body_point(CarPart *parts, int offset) {
     void *found = NULL;
     s16 i;
 
     for (i = 0; i < PART_KINDS; i++) {
-        if (fn_1_14F344(parts[i].index) == PART_BODY) {
+        if (parts_get_kind(parts[i].index) == PART_BODY) {
             found = (u8 *)&parts[i] + offset;
             break;
         }
@@ -514,181 +514,181 @@ static inline void *find_point(CarPart *parts, int offset) {
     return found;
 }
 
-void *fn_1_14DD68(CarPart *parts) {
-    return find_point(parts, 0x23C);
+void *parts_get_cockpit_point(CarPart *parts) {
+    return parts_find_body_point(parts, 0x23C);
 }
-/* fzgx:end fn_1_14DD68 */
+/* fzgx:end parts_get_cockpit_point */
 
-/* fzgx:begin fn_1_14DDF4 */
-void *fn_1_14DDF4(CarPart *parts) {
-    return find_point(parts, 0x228);
+/* fzgx:begin parts_get_booster_point */
+void *parts_get_booster_point(CarPart *parts) {
+    return parts_find_body_point(parts, 0x228);
 }
-/* fzgx:end fn_1_14DDF4 */
+/* fzgx:end parts_get_booster_point */
 
-/* fzgx:begin fn_1_14DE80 */
-void fn_1_14DE80(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
-    fn_1_14DEC8(parts, cockpit, booster, lod, 0, alpha);
+/* fzgx:begin parts_draw_body */
+void parts_draw_body(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
+    parts_draw_body_common(parts, cockpit, booster, lod, 0, alpha);
 }
-/* fzgx:end fn_1_14DE80 */
+/* fzgx:end parts_draw_body */
 
-/* fzgx:begin fn_1_14DEA4 */
-void fn_1_14DEA4(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
-    fn_1_14DEC8(parts, cockpit, booster, lod, 1, alpha);
+/* fzgx:begin parts_draw_body_immediate */
+void parts_draw_body_immediate(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
+    parts_draw_body_common(parts, cockpit, booster, lod, 1, alpha);
 }
-/* fzgx:end fn_1_14DEA4 */
+/* fzgx:end parts_draw_body_immediate */
 
-/* fzgx:begin fn_1_14DEC8 */
-void fn_1_14DEC8(CarPart *parts, void **cockpit, void **booster, s16 lod, int arg4, f32 alpha) {
+/* fzgx:begin parts_draw_body_common */
+void parts_draw_body_common(CarPart *parts, void **cockpit, void **booster, s16 lod, int immediate, f32 alpha) {
     s16 i;
-    int same;
-    void *value;
+    int opaque;
+    void *model;
 
-    same = alpha == 1.0f;
-    if (!same) {
-        fn_1_55FF0(alpha);
+    opaque = alpha == 1.0f;
+    if (!opaque) {
+        objput_set_alpha(alpha);
     }
     for (i = 0; i < PART_KINDS; i++) {
-        if (fn_1_14F344(parts[i].index) == PART_BODY) {
-            value = *parts[i].unk_344[lod]->unk_8;
-            if (value != NULL) {
-                fn_80072558();
-                fn_1_151C3C(PART_BODY, parts[i].index);
-                if (same || arg4 != 0) {
-                    fn_1_556B8(value);
+        if (parts_get_kind(parts[i].index) == PART_BODY) {
+            model = *parts[i].lods[lod]->entries;
+            if (model != NULL) {
+                gxutil_load_pos_nrm_mtxA();
+                parts_set_color_callback(PART_BODY, parts[i].index);
+                if (opaque || immediate != 0) {
+                    objput_draw_model_immediate(model);
                 } else {
-                    fn_1_55210(value);
+                    objput_draw_model(model);
                 }
-                fn_1_151C78();
-                *cockpit = fn_1_14DD68(parts);
-                *booster = fn_1_14DDF4(parts);
+                parts_clear_color_callback();
+                *cockpit = parts_get_cockpit_point(parts);
+                *booster = parts_get_booster_point(parts);
                 break;
             }
         }
     }
 }
-/* fzgx:end fn_1_14DEC8 */
+/* fzgx:end parts_draw_body_common */
 
-/* fzgx:begin fn_1_14E054 */
-void fn_1_14E054(CarPart *parts, void *origin, s16 lod, f32 alpha) {
-    fn_1_14E09C(parts, origin, lod, 0, alpha);
+/* fzgx:begin parts_draw_cockpit */
+void parts_draw_cockpit(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    parts_draw_cockpit_common(parts, origin, lod, 0, alpha);
 }
-/* fzgx:end fn_1_14E054 */
+/* fzgx:end parts_draw_cockpit */
 
-/* fzgx:begin fn_1_14E078 */
-void fn_1_14E078(CarPart *parts, void *origin, s16 lod, f32 alpha) {
-    fn_1_14E09C(parts, origin, lod, 1, alpha);
+/* fzgx:begin parts_draw_cockpit_immediate */
+void parts_draw_cockpit_immediate(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    parts_draw_cockpit_common(parts, origin, lod, 1, alpha);
 }
-/* fzgx:end fn_1_14E078 */
+/* fzgx:end parts_draw_cockpit_immediate */
 
-/* fzgx:begin fn_1_14E09C */
-void fn_1_14E09C(CarPart *parts, void *origin, s16 lod, int arg3, f32 alpha) {
+/* fzgx:begin parts_draw_cockpit_common */
+void parts_draw_cockpit_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
-    int same;
-    void *value;
+    int opaque;
+    void *model;
 
-    same = alpha == 1.0f;
+    opaque = alpha == 1.0f;
     if (origin != NULL) {
-        if (!same) {
-            fn_1_55FF0(alpha);
+        if (!opaque) {
+            objput_set_alpha(alpha);
         }
         for (i = 0; i < PART_KINDS; i++) {
-            if (fn_1_14F344(parts[i].index) == PART_COCKPIT) {
-                value = *parts[i].unk_344[lod]->unk_8;
-                if (value != NULL) {
-                    lbl_8006E0A4(origin);
-                    fn_80072558();
-                    fn_1_151C3C(PART_COCKPIT, parts[i].index);
-                    if (same || arg3 != 0) {
-                        fn_1_556B8(value);
+            if (parts_get_kind(parts[i].index) == PART_COCKPIT) {
+                model = *parts[i].lods[lod]->entries;
+                if (model != NULL) {
+                    mathutil_mtxA_translate(origin);
+                    gxutil_load_pos_nrm_mtxA();
+                    parts_set_color_callback(PART_COCKPIT, parts[i].index);
+                    if (opaque || immediate != 0) {
+                        objput_draw_model_immediate(model);
                     } else {
-                        fn_1_55210(value);
+                        objput_draw_model(model);
                     }
-                    fn_1_151C78();
+                    parts_clear_color_callback();
                 }
             }
         }
     }
 }
-/* fzgx:end fn_1_14E09C */
+/* fzgx:end parts_draw_cockpit_common */
 
-/* fzgx:begin fn_1_14E198 */
-void fn_1_14E198(CarPart *parts, void *origin, s16 lod, f32 alpha) {
-    fn_1_14E1E0(parts, origin, lod, 0, alpha);
+/* fzgx:begin parts_draw_booster */
+void parts_draw_booster(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    parts_draw_booster_common(parts, origin, lod, 0, alpha);
 }
-/* fzgx:end fn_1_14E198 */
+/* fzgx:end parts_draw_booster */
 
-/* fzgx:begin fn_1_14E1BC */
-void fn_1_14E1BC(CarPart *parts, void *origin, s16 lod, f32 alpha) {
-    fn_1_14E1E0(parts, origin, lod, 1, alpha);
+/* fzgx:begin parts_draw_booster_immediate */
+void parts_draw_booster_immediate(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    parts_draw_booster_common(parts, origin, lod, 1, alpha);
 }
-/* fzgx:end fn_1_14E1BC */
+/* fzgx:end parts_draw_booster_immediate */
 
-/* fzgx:begin fn_1_14E1E0 */
-void fn_1_14E1E0(CarPart *parts, void *origin, s16 lod, int arg3, f32 alpha) {
+/* fzgx:begin parts_draw_booster_common */
+void parts_draw_booster_common(CarPart *parts, void *origin, s16 lod, int immediate, f32 alpha) {
     s16 i;
-    int same;
-    void *value;
+    int opaque;
+    void *model;
 
-    same = alpha == 1.0f;
+    opaque = alpha == 1.0f;
     if (origin != NULL) {
-        if (!same) {
-            fn_1_55FF0(alpha);
+        if (!opaque) {
+            objput_set_alpha(alpha);
         }
         for (i = 0; i < PART_KINDS; i++) {
-            if (fn_1_14F344(parts[i].index) == PART_BOOSTER) {
-                value = *parts[i].unk_344[lod]->unk_8;
-                if (value != NULL) {
-                    lbl_8006E0A4(origin);
-                    fn_80072558();
-                    fn_1_151C3C(PART_BOOSTER, parts[i].index);
-                    if (same || arg3 != 0) {
-                        fn_1_556B8(value);
+            if (parts_get_kind(parts[i].index) == PART_BOOSTER) {
+                model = *parts[i].lods[lod]->entries;
+                if (model != NULL) {
+                    mathutil_mtxA_translate(origin);
+                    gxutil_load_pos_nrm_mtxA();
+                    parts_set_color_callback(PART_BOOSTER, parts[i].index);
+                    if (opaque || immediate != 0) {
+                        objput_draw_model_immediate(model);
                     } else {
-                        fn_1_55210(value);
+                        objput_draw_model(model);
                     }
-                    fn_1_151C78();
+                    parts_clear_color_callback();
                 }
             }
         }
     }
 }
-/* fzgx:end fn_1_14E1E0 */
+/* fzgx:end parts_draw_booster_common */
 
-/* fzgx:begin fn_1_14E2DC */
-void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha) {
+/* fzgx:begin parts_draw_car */
+void parts_draw_car(CarPart *parts, s16 lod, f32 alpha) {
     void *cockpit = NULL;
     void *booster = NULL;
 
-    fn_1_14DEC8(parts, &cockpit, &booster, lod, 0, alpha);
-    lbl_8006DAEC();
-    fn_1_14E09C(parts, cockpit, lod, 0, alpha);
-    lbl_8006DBE4();
-    fn_1_14E1E0(parts, booster, lod, 0, alpha);
-    lbl_8006DC20();
+    parts_draw_body_common(parts, &cockpit, &booster, lod, 0, alpha);
+    mathutil_mtxA_push();
+    parts_draw_cockpit_common(parts, cockpit, lod, 0, alpha);
+    mathutil_mtxA_peek();
+    parts_draw_booster_common(parts, booster, lod, 0, alpha);
+    mathutil_mtx_stack_drop();
 }
-/* fzgx:end fn_1_14E2DC */
+/* fzgx:end parts_draw_car */
 
-/* fzgx:begin fn_1_14E5E4 */
-void fn_1_14E5E4(CarPart *parts, s16 lod, f32 alpha) {
+/* fzgx:begin parts_draw_car_immediate */
+void parts_draw_car_immediate(CarPart *parts, s16 lod, f32 alpha) {
     void *cockpit = NULL;
     void *booster = NULL;
 
-    fn_1_14DEC8(parts, &cockpit, &booster, lod, 1, alpha);
-    lbl_8006DAEC();
-    fn_1_14E09C(parts, cockpit, lod, 1, alpha);
-    lbl_8006DBE4();
-    fn_1_14E1E0(parts, booster, lod, 1, alpha);
-    lbl_8006DC20();
+    parts_draw_body_common(parts, &cockpit, &booster, lod, 1, alpha);
+    mathutil_mtxA_push();
+    parts_draw_cockpit_common(parts, cockpit, lod, 1, alpha);
+    mathutil_mtxA_peek();
+    parts_draw_booster_common(parts, booster, lod, 1, alpha);
+    mathutil_mtx_stack_drop();
 }
-/* fzgx:end fn_1_14E5E4 */
+/* fzgx:end parts_draw_car_immediate */
 
-/* fzgx:begin fn_1_14E8A4 */
+/* fzgx:begin parts_compare_kind */
 /* The seven orders of the parts list, and their names. Nothing reads either table; each of the other name tables
  * belongs to a function, so a function of this file probably used them that the link left out. */
-void *lbl_1_data_45214[7] = {
-    fn_1_14E8A4, fn_1_14E8CC, fn_1_14E8F4, fn_1_14E91C, fn_1_14E944, fn_1_14E96C, fn_1_14E9A8,
+void *parts_compare_funcs[7] = {
+    parts_compare_kind, parts_compare_cost, parts_compare_cost_desc, parts_compare_grade, parts_compare_grade_desc, parts_compare_weight, parts_compare_weight_desc,
 };
-char *const lbl_1_rodata_9C34[7][6] = {
+char *const parts_sort_order_names[7][6] = {
     NAME("C", "\203\146\203\164\203\110\203\213\203\147\217\207"),
     NAME("P", "\203\174\203\103\203\223\203\147\217\207"),
     NAME("RP", "\203\174\203\103\203\223\203\147\213\164\217\207"),
@@ -698,70 +698,70 @@ char *const lbl_1_rodata_9C34[7][6] = {
     NAME("RW", "\203\105\203\107\203\103\203\147\213\164\217\207"),
 };
 
-int fn_1_14E8A4(const PartInfo *a, const PartInfo *b) {
+int parts_compare_kind(const PartInfo *a, const PartInfo *b) {
     if (a->kind == b->kind) {
         return a->id - b->id;
     }
     return a->kind - b->kind;
 }
-/* fzgx:end fn_1_14E8A4 */
+/* fzgx:end parts_compare_kind */
 
-/* fzgx:begin fn_1_14E8CC */
-int fn_1_14E8CC(const PartInfo *a, const PartInfo *b) {
-    if (a->points == b->points) {
+/* fzgx:begin parts_compare_cost */
+int parts_compare_cost(const PartInfo *a, const PartInfo *b) {
+    if (a->cost == b->cost) {
         return a->id - b->id;
     }
-    return a->points - b->points;
+    return a->cost - b->cost;
 }
-/* fzgx:end fn_1_14E8CC */
+/* fzgx:end parts_compare_cost */
 
-/* fzgx:begin fn_1_14E8F4 */
-int fn_1_14E8F4(const PartInfo *a, const PartInfo *b) {
-    if (a->points == b->points) {
+/* fzgx:begin parts_compare_cost_desc */
+int parts_compare_cost_desc(const PartInfo *a, const PartInfo *b) {
+    if (a->cost == b->cost) {
         return a->id - b->id;
     }
-    return b->points - a->points;
+    return b->cost - a->cost;
 }
-/* fzgx:end fn_1_14E8F4 */
+/* fzgx:end parts_compare_cost_desc */
 
-/* fzgx:begin fn_1_14E91C */
-int fn_1_14E91C(const PartInfo *a, const PartInfo *b) {
-    if (a->performance == b->performance) {
+/* fzgx:begin parts_compare_grade */
+int parts_compare_grade(const PartInfo *a, const PartInfo *b) {
+    if (a->grade == b->grade) {
         return a->id - b->id;
     }
-    return a->performance - b->performance;
+    return a->grade - b->grade;
 }
-/* fzgx:end fn_1_14E91C */
+/* fzgx:end parts_compare_grade */
 
-/* fzgx:begin fn_1_14E944 */
-int fn_1_14E944(const PartInfo *a, const PartInfo *b) {
-    if (a->performance == b->performance) {
+/* fzgx:begin parts_compare_grade_desc */
+int parts_compare_grade_desc(const PartInfo *a, const PartInfo *b) {
+    if (a->grade == b->grade) {
         return a->id - b->id;
     }
-    return b->performance - a->performance;
+    return b->grade - a->grade;
 }
-/* fzgx:end fn_1_14E944 */
+/* fzgx:end parts_compare_grade_desc */
 
-/* fzgx:begin fn_1_14E96C */
-s32 fn_1_14E96C(const PartInfo *a, const PartInfo *b) {
+/* fzgx:begin parts_compare_weight */
+s32 parts_compare_weight(const PartInfo *a, const PartInfo *b) {
     if (a->weight == b->weight) {
         return a->id - b->id;
     }
     return a->weight - b->weight;
 }
-/* fzgx:end fn_1_14E96C */
+/* fzgx:end parts_compare_weight */
 
-/* fzgx:begin fn_1_14E9A8 */
-s32 fn_1_14E9A8(const PartInfo *a, const PartInfo *b) {
+/* fzgx:begin parts_compare_weight_desc */
+s32 parts_compare_weight_desc(const PartInfo *a, const PartInfo *b) {
     if (a->weight == b->weight) {
         return a->id - b->id;
     }
     return b->weight - a->weight;
 }
-/* fzgx:end fn_1_14E9A8 */
+/* fzgx:end parts_compare_weight_desc */
 
-/* fzgx:begin fn_1_14E9E4 */
-void fn_1_14E9E4(s16 part, PartInfo *out) {
+/* fzgx:begin parts_get_info */
+void parts_get_info(s16 part, PartInfo *out) {
     PartInfo info[75] = {
         { 0, 0, 0.0f, 7, 8, 0x80000000 }, { 1, 0, 0.0f, 9, 15, 0x10000000 }, { 2, 0, 0.0f, 3, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
         { 3, 0, 0.0f, 1, 8, 0x80000000 }, { 4, 0, 0.0f, 9, 8, 0x80000000 }, { 5, 0, 0.0f, 3, 8, 0x80000000 },  /* fzgx-allow: A1 flag words, not addresses */
@@ -790,67 +790,67 @@ void fn_1_14E9E4(s16 part, PartInfo *out) {
         { 72, 2, 0.0f, 5, 8, 0x80000012 }, { 73, 2, 0.0f, 7, 15, 0x10000003 }, { 74, 2, 0.0f, 1, 7, 0x00000003 },  /* fzgx-allow: A1 flag words, not addresses */
     };
 
-    info[part].weight = fn_1_14F608(part)->weight;
-    fn_80008BA8(out, &info[part], sizeof(PartInfo));
+    info[part].weight = parts_get_parameters(part)->weight;
+    mem_util_copy(out, &info[part], sizeof(PartInfo));
 }
-/* fzgx:end fn_1_14E9E4 */
+/* fzgx:end parts_get_info */
 
-/* fzgx:begin fn_1_14EA74 */
-char *fn_1_14EA74(s16 part, char *out, s16 language) {
+/* fzgx:begin parts_get_name */
+char *parts_get_name(s16 part, char *out, s16 language) {
     char first[0x40];
     char second[0x40];
     char *names[75][6] = PART_NAMES;
 
-    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
-        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, first));
+    if ((s16)parts_get_word_count(names[part][language], " ") < 2) {
+        sprintf(out, "%s", parts_get_word(names[part][language], " ", 0, first));
     } else {
-        if (fn_1_14F344(part) == PART_BODY) {
-            fn_1_14FDAC(names[part][language], " ", 0, first);
-            fn_1_14FDAC(names[part][language], " ", 1, second);
+        if (parts_get_kind(part) == PART_BODY) {
+            parts_get_word(names[part][language], " ", 0, first);
+            parts_get_word(names[part][language], " ", 1, second);
             if ((u8)second[0] == '-') {
                 sprintf(out, "%s%s", first, second);
             } else {
                 sprintf(out, "%s %s", first, second);
             }
         }
-        sprintf(out, "%s %s", fn_1_14FDAC(names[part][language], " ", 0, first),
-                fn_1_14FDAC(names[part][language], " ", 1, second));
+        sprintf(out, "%s %s", parts_get_word(names[part][language], " ", 0, first),
+                parts_get_word(names[part][language], " ", 1, second));
     }
     return out;
 }
-/* fzgx:end fn_1_14EA74 */
+/* fzgx:end parts_get_name */
 
-/* fzgx:begin fn_1_14EBF8 */
-char *fn_1_14EBF8(s16 part, char *out, s16 language) {
+/* fzgx:begin parts_get_second_name */
+char *parts_get_second_name(s16 part, char *out, s16 language) {
     char *names[75][6] = PART_NAMES;
     char first[0x40];
     char second[0x40];
 
-    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
-        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, first));
+    if ((s16)parts_get_word_count(names[part][language], " ") < 2) {
+        sprintf(out, "%s", parts_get_word(names[part][language], " ", 0, first));
     } else {
-        sprintf(out, "%s %s", fn_1_14FDAC(names[part][language], " ", 2, first),
-                fn_1_14FDAC(names[part][language], " ", 3, second));
+        sprintf(out, "%s %s", parts_get_word(names[part][language], " ", 2, first),
+                parts_get_word(names[part][language], " ", 3, second));
     }
     return out;
 }
-/* fzgx:end fn_1_14EBF8 */
+/* fzgx:end parts_get_second_name */
 
-/* fzgx:begin fn_1_14ED00 */
-char *fn_1_14ED00(s16 part, char *out, s16 language) {
+/* fzgx:begin parts_get_name_third_word */
+char *parts_get_name_third_word(s16 part, char *out, s16 language) {
     char buffer[0x40];
     char *names[75][6] = PART_NAMES;
 
-    if ((s16)fn_1_14FE48(names[part][language], " ") < 2) {
-        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 0, buffer));
+    if ((s16)parts_get_word_count(names[part][language], " ") < 2) {
+        sprintf(out, "%s", parts_get_word(names[part][language], " ", 0, buffer));
     } else {
-        sprintf(out, "%s", fn_1_14FDAC(names[part][language], " ", 2, buffer));
+        sprintf(out, "%s", parts_get_word(names[part][language], " ", 2, buffer));
     }
     return out;
 }
-/* fzgx:end fn_1_14ED00 */
+/* fzgx:end parts_get_name_third_word */
 
-/* fzgx:begin fn_1_14EE00 */
+/* fzgx:begin parts_get_grade_name */
 #define GRADE(text) { text, text, text, text, text, text }
 #define GRADE_NAMES { \
     GRADE("A+"),                                                                                                \
@@ -864,9 +864,9 @@ char *fn_1_14ED00(s16 part, char *out, s16 language) {
     GRADE("E+"),                                                                                                \
     GRADE("E"),                                                                                                 \
 }
-char *const lbl_1_rodata_B6A4[10][6] = GRADE_NAMES; /* Unknown retail object: nothing reads this copy. */
+char *const parts_grade_names_unread[10][6] = GRADE_NAMES; /* Unknown retail object: nothing reads this copy. */
 
-char *fn_1_14EE00(s16 grade, char *out, s16 language) {
+char *parts_get_grade_name(s16 grade, char *out, s16 language) {
     char *names[10][6] = GRADE_NAMES;
 
     switch (grade) {
@@ -891,10 +891,10 @@ char *fn_1_14EE00(s16 grade, char *out, s16 language) {
     strcpy(out, names[grade][language]);
     return out;
 }
-/* fzgx:end fn_1_14EE00 */
+/* fzgx:end parts_get_grade_name */
 
-/* fzgx:begin fn_1_14EEC4 */
-char *fn_1_14EEC4(s16 kind, char *out, s16 language) {
+/* fzgx:begin parts_get_kind_name */
+char *parts_get_kind_name(s16 kind, char *out, s16 language) {
     char *names[PART_KINDS][6] = {
 #if VERSION == VERSION_PAL
         { "Body", "Panzerung", "Carrosserie", "Armaz\363n", "Scocca", "\203\173\203\146\203\102" },
@@ -910,33 +910,33 @@ char *fn_1_14EEC4(s16 kind, char *out, s16 language) {
     strcpy(out, names[kind][language]);
     return out;
 }
-/* fzgx:end fn_1_14EEC4 */
+/* fzgx:end parts_get_kind_name */
 
-/* fzgx:begin fn_1_14EF40 */
-s16 fn_1_14EF40(s16 body, s16 cockpit, s16 booster) {
+/* fzgx:begin parts_get_total_weight */
+s16 parts_get_total_weight(s16 body, s16 cockpit, s16 booster) {
     PartInfo info;
     s16 total;
 
-    fn_1_14E9E4(body, &info);
+    parts_get_info(body, &info);
     total = info.weight;
-    fn_1_14E9E4(cockpit, &info);
+    parts_get_info(cockpit, &info);
     total += info.weight;
-    fn_1_14E9E4(booster, &info);
+    parts_get_info(booster, &info);
     total += info.weight;
     return total;
 }
-/* fzgx:end fn_1_14EF40 */
+/* fzgx:end parts_get_total_weight */
 
-/* fzgx:begin fn_1_14F014 */
-// fn_1_14F014: returns a constant.
-int fn_1_14F014(void) {
+/* fzgx:begin parts_get_count */
+// parts_get_count: returns a constant.
+int parts_get_count(void) {
     return 75;
 }
-/* fzgx:end fn_1_14F014 */
+/* fzgx:end parts_get_count */
 
-/* fzgx:begin fn_1_14F01C */
+/* fzgx:begin parts_get_count_of_kind */
 // Count the parts of one kind.
-s16 fn_1_14F01C(s16 kind) {
+s16 parts_get_count_of_kind(s16 kind) {
     PartInfo info[75] = PART_INFO;
     s16 count;
     s16 i;
@@ -948,11 +948,11 @@ s16 fn_1_14F01C(s16 kind) {
     }
     return count;
 }
-/* fzgx:end fn_1_14F01C */
+/* fzgx:end parts_get_count_of_kind */
 
-/* fzgx:begin fn_1_14F090 */
+/* fzgx:begin parts_get_part_of_kind */
 // Find the part number of the index-th part of one kind.
-s16 fn_1_14F090(s16 kind, s16 index) {
+s16 parts_get_part_of_kind(s16 kind, s16 index) {
     PartInfo info[75] = PART_INFO;
     s16 i;
     s16 count;
@@ -967,34 +967,34 @@ s16 fn_1_14F090(s16 kind, s16 index) {
     }
     return -1;
 }
-/* fzgx:end fn_1_14F090 */
+/* fzgx:end parts_get_part_of_kind */
 
-/* fzgx:begin fn_1_14F118 */
-const PartInfo lbl_1_rodata_C238[75] = PART_INFO; /* Unknown retail object: nothing reads this copy. */
+/* fzgx:begin parts_get_index_in_kind */
+const PartInfo parts_info_unread[75] = PART_INFO; /* Unknown retail object: nothing reads this copy. */
 
-// Returns the index of the first table entry matching the requested value.
-s16 fn_1_14F118(s16 value, s16 table) {
+// The place of a part among the parts of its kind, or -1.
+s16 parts_get_index_in_kind(s16 part, s16 kind) {
     s16 index;
 
-    for (index = 0; index < fn_1_14F01C(table); index++) {
-        if (fn_1_14F090(table, index) == value) {
+    for (index = 0; index < parts_get_count_of_kind(kind); index++) {
+        if (parts_get_part_of_kind(kind, index) == part) {
             return index;
         }
     }
     return -1;
 }
-/* fzgx:end fn_1_14F118 */
+/* fzgx:end parts_get_index_in_kind */
 
-/* fzgx:begin fn_1_14F19C */
-// Returns the ordinal among enabled entries for the requested value, or -1 if absent.
-s16 fn_1_14F19C(s16 wanted, s16 kind, u32 mask) {
+/* fzgx:begin parts_get_flagged_index_in_kind */
+// The place of a part among the flagged parts of its kind, or -1.
+s16 parts_get_flagged_index_in_kind(s16 wanted, s16 kind, u32 mask) {
     s16 i;
     s16 count;
     s16 part;
 
-    for (i = 0, count = 0; i < fn_1_14F01C(kind); i++) {
-        part = fn_1_14F090(kind, i);
-        if (mask & fn_1_14D6D8(part)) {
+    for (i = 0, count = 0; i < parts_get_count_of_kind(kind); i++) {
+        part = parts_get_part_of_kind(kind, i);
+        if (mask & parts_get_flags(part)) {
             if (part == wanted) {
                 return count;
             }
@@ -1003,18 +1003,18 @@ s16 fn_1_14F19C(s16 wanted, s16 kind, u32 mask) {
     }
     return -1;
 }
-/* fzgx:end fn_1_14F19C */
+/* fzgx:end parts_get_flagged_index_in_kind */
 
-/* fzgx:begin fn_1_14F270 */
-s16 fn_1_14F270(s16 wanted, s16 kind, u32 mask) {
+/* fzgx:begin parts_get_flagged_part_of_kind */
+s16 parts_get_flagged_part_of_kind(s16 index, s16 kind, u32 mask) {
     s16 i;
     s16 count;
     s16 part;
 
-    for (i = 0, count = 0; i < fn_1_14F01C(kind); i++) {
-        part = fn_1_14F090(kind, i);
-        if (mask & fn_1_14D6D8(part)) {
-            if (count == wanted) {
+    for (i = 0, count = 0; i < parts_get_count_of_kind(kind); i++) {
+        part = parts_get_part_of_kind(kind, i);
+        if (mask & parts_get_flags(part)) {
+            if (count == index) {
                 return part;
             }
             count++;
@@ -1022,42 +1022,42 @@ s16 fn_1_14F270(s16 wanted, s16 kind, u32 mask) {
     }
     return -1;
 }
-/* fzgx:end fn_1_14F270 */
+/* fzgx:end parts_get_flagged_part_of_kind */
 
-/* fzgx:begin fn_1_14F344 */
-s16 fn_1_14F344(s16 part) {
+/* fzgx:begin parts_get_kind */
+s16 parts_get_kind(s16 part) {
     PartInfo info[75] = PART_INFO;
 
     return info[part].kind;
 }
-/* fzgx:end fn_1_14F344 */
+/* fzgx:end parts_get_kind */
 
-/* fzgx:begin fn_1_14F38C */
+/* fzgx:begin parts_copy_from_record */
 typedef struct {
-    u8 unk0[2];
-    s16 unk2;
-    u8 unk4[8];
+    u8 index_bytes[2];
+    s16 car;
+    u8 lod_mask_and_color[8];
     u32 flags;
     s16 parts[PART_KINDS];
-} fn_1_14F38C_StaticDisp;
+} PartsGameEntry;
 
-void fn_1_14F38C(fn_1_14F38C_StaticDisp *disp, MachineRecord *record) {
+void parts_copy_from_record(PartsGameEntry *entry, MachineRecord *record) {
     s16 i;
 
-    if (disp->unk2 > 0x28) {
+    if (entry->car > 0x28) {
         for (i = 0; i < PART_KINDS; i++) {
-            disp->parts[i] = record->parts[i].id;
-            if (fn_1_14F118(disp->parts[i], i) == -1) {
-                disp->parts[i] = fn_1_14F090(i, 0);
+            entry->parts[i] = record->parts[i].id;
+            if (parts_get_index_in_kind(entry->parts[i], i) == -1) {
+                entry->parts[i] = parts_get_part_of_kind(i, 0);
             }
         }
-        disp->flags |= 0x04000000;
+        entry->flags |= 0x04000000;
     }
 }
-/* fzgx:end fn_1_14F38C */
+/* fzgx:end parts_copy_from_record */
 
-/* fzgx:begin fn_1_14F46C */
-void fn_1_14F46C(PartSelection *selection, u8 *unused) {
+/* fzgx:begin parts_queue_car_files */
+void parts_queue_car_files(PartSelection *selection, u8 *unused) {
     char *names[75] = PART_FILES;
     s16 i;
     s16 k;
@@ -1075,7 +1075,7 @@ void fn_1_14F46C(PartSelection *selection, u8 *unused) {
             names[part][j] = to_lower(c);
         }
         sprintf(tpl, "parts_%s.tpl", names[part]);
-        fn_1_465D0(tpl, 1);
+        load_queue_file(tpl, 1);
         for (k = 0; k < 4; k++) {
             if (selection->lod_mask & (1 << k)) {
                 if (k == 0) {
@@ -1083,19 +1083,19 @@ void fn_1_14F46C(PartSelection *selection, u8 *unused) {
                 } else {
                     sprintf(gma, "parts_%s_0%d.gma", names[part], k + 1);
                 }
-                fn_1_465D0(gma, 1);
+                load_queue_file(gma, 1);
             }
         }
         sprintf(fmi, "parts_%s.fmi", names[part]);
-        fn_1_465D0(fmi, 1);
+        load_queue_file(fmi, 1);
     }
 }
-/* fzgx:end fn_1_14F46C */
+/* fzgx:end parts_queue_car_files */
 
-/* fzgx:begin fn_1_14F608 */
-MachineParameterRecord *fn_1_14F608(s16 part) {
+/* fzgx:begin parts_get_parameters */
+MachineParameterRecord *parts_get_parameters(s16 part) {
     MachineParameterRecord *base;
-    s16 kind = fn_1_14F344(part);
+    s16 kind = parts_get_kind(part);
 
     switch (kind) {
     case PART_BODY:
@@ -1111,16 +1111,16 @@ MachineParameterRecord *fn_1_14F608(s16 part) {
         base = (MachineParameterRecord *)0x23801F04; /* fzgx-allow: A2 table base literal matches retail */
         break;
     }
-    return &base[fn_1_14F118(part, kind)];
+    return &base[parts_get_index_in_kind(part, kind)];
 }
-/* fzgx:end fn_1_14F608 */
+/* fzgx:end parts_get_parameters */
 
-/* fzgx:begin fn_1_14F6F8 */
-// Blends three static display entries into one output record.
-MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out) {
-    MachineParameterRecord *x = fn_1_14F608(body);
-    MachineParameterRecord *y = fn_1_14F608(cockpit);
-    MachineParameterRecord *z = fn_1_14F608(booster);
+/* fzgx:begin parts_calc_car_parameters */
+// Adds up the parameters of three parts to those of a car.
+MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out) {
+    MachineParameterRecord *x = parts_get_parameters(body);
+    MachineParameterRecord *y = parts_get_parameters(cockpit);
+    MachineParameterRecord *z = parts_get_parameters(booster);
     f32 blend;
     f32 rate;
     s32 i;
@@ -1138,47 +1138,47 @@ MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineP
         blend *= 0.0002142857265425846f;
     }
     blend += 1.0f;
-    out->unk_8 = x->unk_8 + y->unk_8 + z->unk_8;
-    out->unk_C = x->unk_C + y->unk_C + z->unk_C;
-    out->unk_1C = x->unk_1C + y->unk_1C + z->unk_1C;
-    out->unk_18 = x->unk_18 + y->unk_18 + z->unk_18;
-    out->unk_18 += 0.3f * out->unk_18 * rate;
-    out->unk_20 = x->unk_20 + y->unk_20 + z->unk_20;
-    out->unk_20 -= 0.3f * out->unk_20 * rate;
-    out->unk_24 = x->unk_24 + y->unk_24 + z->unk_24;
-    out->unk_28 = x->unk_28 + y->unk_28 + z->unk_28;
-    out->unk_2C = x->unk_2C + y->unk_2C + z->unk_2C;
-    out->unk_30 = x->unk_30 + y->unk_30 + z->unk_30;
-    out->unk_34 = (x->unk_34 + y->unk_34 + z->unk_34) * blend;
-    out->unk_38 = x->unk_38 + y->unk_38 + z->unk_38;
-    out->unk_3C = x->unk_3C + y->unk_3C + z->unk_3C;
-    out->unk_40 = x->unk_40 + y->unk_40 + z->unk_40;
-    out->unk_44 = x->unk_44 * y->unk_44;
-    out->unk_48 = x->unk_48 + y->unk_48 + z->unk_48;
-    out->unk_10 = x->unk_10 + x->unk_10 * rate;
-    out->unk_14 = x->unk_14 + x->unk_14 * rate;
-    out->unk_4C = y->unk_4C;
-    out->unk_50 = y->unk_50;
-    out->unk_49 = x->unk_49 | y->unk_49 | z->unk_49;
+    out->accel_power = x->accel_power + y->accel_power + z->accel_power;
+    out->top_speed_factor = x->top_speed_factor + y->top_speed_factor + z->top_speed_factor;
+    out->slip_scale = x->slip_scale + y->slip_scale + z->slip_scale;
+    out->grip_factor = x->grip_factor + y->grip_factor + z->grip_factor;
+    out->grip_factor += 0.3f * out->grip_factor * rate;
+    out->steer_torque = x->steer_torque + y->steer_torque + z->steer_torque;
+    out->steer_torque -= 0.3f * out->steer_torque * rate;
+    out->slide_steer_torque = x->slide_steer_torque + y->slide_steer_torque + z->slide_steer_torque;
+    out->slide_yaw_scale = x->slide_yaw_scale + y->slide_yaw_scale + z->slide_yaw_scale;
+    out->steer_yaw_scale = x->steer_yaw_scale + y->steer_yaw_scale + z->steer_yaw_scale;
+    out->drift_torque_scale = x->drift_torque_scale + y->drift_torque_scale + z->drift_torque_scale;
+    out->boost_power = (x->boost_power + y->boost_power + z->boost_power) * blend;
+    out->boost_duration = x->boost_duration + y->boost_duration + z->boost_duration;
+    out->side_speed_drag = x->side_speed_drag + y->side_speed_drag + z->side_speed_drag;
+    out->engine_speed_loss = x->engine_speed_loss + y->engine_speed_loss + z->engine_speed_loss;
+    out->damage_scale = x->damage_scale * y->damage_scale;
+    out->grip_frames = x->grip_frames + y->grip_frames + z->grip_frames;
+    out->grip_limit = x->grip_limit + x->grip_limit * rate;
+    out->drift_grip_limit = x->drift_grip_limit + x->drift_grip_limit * rate;
+    out->camera_follow_rate = y->camera_follow_rate;
+    out->camera_up_rate = y->camera_up_rate;
+    out->body_flags = x->body_flags | y->body_flags | z->body_flags;
     for (i = 0; i < 4; i++) {
-        out->wheel_pos[i] = x->wheel_pos[i];
+        out->corner_pos[i] = x->corner_pos[i];
         out->point_pos[i] = x->point_pos[i];
     }
     return out;
 }
-/* fzgx:end fn_1_14F6F8 */
+/* fzgx:end parts_calc_car_parameters */
 
-/* fzgx:begin fn_1_14FC80 */
-void fn_1_14FC80(s16 index, MachineParameterRecord *out) {
-    MachineRecord *record = fn_1_36AD0() + index;
+/* fzgx:begin parts_calc_record_parameters */
+void parts_calc_record_parameters(s16 index, MachineParameterRecord *out) {
+    MachineRecord *record = game_get_machine_records_ptr() + index;
 
-    fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);
+    parts_calc_car_parameters(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);
 }
-/* fzgx:end fn_1_14FC80 */
+/* fzgx:end parts_calc_record_parameters */
 
-/* fzgx:begin fn_1_14FCE4 */
+/* fzgx:begin parts_init_name_codes */
 /* Fill in the part codes of the named machines. */
-void fn_1_14FCE4(u32 *out, s16 count) {
+void parts_init_name_codes(u32 *out, s16 count) {
     u32 codes[77] = {
         0x0434, 0x05C9, 0x06AC, 0x08C5, 0x0AED, 0x0C4A, 0x0CD2, 0x0DE4, 0x0F15, 0x10A1, 0x11F6, 0x1500, 0x18C9,
         0x1900, 0x1963, 0x1C01, 0x1C23, 0x1CA0, 0x1E75, 0x2277, 0x2544, 0x258B, 0x2611, 0x26C5, 0x2890, 0x28A0,
@@ -1188,29 +1188,29 @@ void fn_1_14FCE4(u32 *out, s16 count) {
         0x5090, 0x5246, 0x5317, 0x54D2, 0x554E, 0x59A7, 0x5AEC, 0x5D60, 0x5D8F, 0x5E71, 0x6255, 0x62D8,
     };
 
-    fn_1_14FD7C(codes, 77);
-    fn_80008BA8(out, codes, count << 2);
+    parts_sort_name_codes(codes, 77);
+    mem_util_copy(out, codes, count << 2);
 }
-/* fzgx:end fn_1_14FCE4 */
+/* fzgx:end parts_init_name_codes */
 
-/* fzgx:begin fn_1_14FD6C */
-s32 fn_1_14FD6C(s32 *a, s32 *b) {
+/* fzgx:begin parts_compare_name_code */
+s32 parts_compare_name_code(s32 *a, s32 *b) {
     return *a - *b;
 }
-/* fzgx:end fn_1_14FD6C */
+/* fzgx:end parts_compare_name_code */
 
-/* fzgx:begin fn_1_14FD7C */
-void fn_1_14FD7C(u32 *codes, u32 count) {
+/* fzgx:begin parts_sort_name_codes */
+void parts_sort_name_codes(u32 *codes, u32 count) {
     s16 n = count;
-    void *compare = fn_1_14FD6C;
+    void *compare = parts_compare_name_code;
 
     qsort(codes, n, 4, compare);
 }
-/* fzgx:end fn_1_14FD7C */
+/* fzgx:end parts_sort_name_codes */
 
-/* fzgx:begin fn_1_14FDAC */
+/* fzgx:begin parts_get_word */
 /* The index-th word of a text, or all of it if it has fewer. */
-char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out) {
+char *parts_get_word(char *text, char *delimiters, s16 index, char *out) {
     char copy[0x40];
     char *cursor;
     s16 i;
@@ -1228,11 +1228,11 @@ char *fn_1_14FDAC(char *text, char *delimiters, s16 index, char *out) {
     strcpy(out, text);
     return out;
 }
-/* fzgx:end fn_1_14FDAC */
+/* fzgx:end parts_get_word */
 
-/* fzgx:begin fn_1_14FE48 */
+/* fzgx:begin parts_get_word_count */
 /* The number of words in a text. */
-s32 fn_1_14FE48(char *text, char *delimiters) {
+s32 parts_get_word_count(char *text, char *delimiters) {
     char copy[0x40];
     char *cursor;
     s32 count;
@@ -1244,27 +1244,27 @@ s32 fn_1_14FE48(char *text, char *delimiters) {
     }
     return count;
 }
-/* fzgx:end fn_1_14FE48 */
+/* fzgx:end parts_get_word_count */
 
-/* fzgx:begin fn_1_14FEAC */
+/* fzgx:begin parts_get_car_name */
 /* The name of a machine made of three parts. */
-char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
+char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
     NameCache *cache;
     s16 i;
     s16 k;
-    char *w0;
-    char *w1;
-    char *w2;
+    char *first_word_out;
+    char *second_word_out;
+    char *third_word_out;
     u32 code;
     u32 flags;
-    char *grade;
+    char *suffix;
     char *second;
     char *first;
     s32 *found;
     s16 index;
-    char word2[2][0x20];
-    char word1[2][0x20];
-    char word0[2][0x20];
+    char booster_words[2][0x20];
+    char cockpit_words[2][0x20];
+    char body_words[2][0x20];
     char name2[0x40];
     char name1[0x40];
     char name0[0x40];
@@ -1273,60 +1273,60 @@ char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
 
     code = (body << 10) | ((cockpit - 25) << 5) | (booster - 50);
     key = (s16)code;
-    found = bsearch(&key, lbl_1_bss_8E6B0, 77, 4, fn_1_14FD6C);
+    found = bsearch(&key, parts_name_codes, 77, 4, parts_compare_name_code);
     if (found == NULL) {
         index = -1;
     } else {
-        index = (s32)((const u8 *)found - (const u8 *)lbl_1_bss_8E6B0) / 4;
+        index = (s32)((const u8 *)found - (const u8 *)parts_name_codes) / 4;
     }
     if (index != -1) {
-        strcpy(out, lbl_1_data_44818[index][language]);
+        strcpy(out, parts_combination_names[index][language]);
     } else {
-        cache = &lbl_1_bss_8E7E4;
+        cache = &parts_name_cache;
         for (i = 0; i < 20; i++) {
             if (cache->entries[i].code == code && language == cache->entries[i].language) {
                 strcpy(out, cache->entries[i].name);
                 return out;
             }
         }
-        grade = NULL;
-        flags = fn_1_14D6D8(booster);
+        suffix = NULL;
+        flags = parts_get_flags(booster);
         if (flags & 8) {
-            fn_1_14EBF8(body, name0, language);
+            parts_get_second_name(body, name0, language);
         } else {
-            fn_1_14EA74(body, name0, language);
+            parts_get_name(body, name0, language);
         }
         if (flags & 4) {
-            fn_1_14EBF8(booster, name2, language);
+            parts_get_second_name(booster, name2, language);
         } else {
-            fn_1_14EA74(booster, name2, language);
+            parts_get_name(booster, name2, language);
         }
         if (flags & 0x10) {
-            fn_1_14EBF8(cockpit, name1, language);
+            parts_get_second_name(cockpit, name1, language);
         } else {
-            fn_1_14EA74(cockpit, name1, language);
+            parts_get_name(cockpit, name1, language);
         }
-        w0 = word0[0];
-        w1 = word1[0];
-        w2 = word2[0];
+        first_word_out = body_words[0];
+        second_word_out = cockpit_words[0];
+        third_word_out = booster_words[0];
         for (k = 0; k < 2; k++) {
-            fn_1_14FDAC(name0, " ", k, w0);
-            fn_1_14FDAC(name1, " ", k, w1);
-            fn_1_14FDAC(name2, " ", k, w2);
-            w0 += 0x20;
-            w1 += 0x20;
-            w2 += 0x20;
+            parts_get_word(name0, " ", k, first_word_out);
+            parts_get_word(name1, " ", k, second_word_out);
+            parts_get_word(name2, " ", k, third_word_out);
+            first_word_out += 0x20;
+            second_word_out += 0x20;
+            third_word_out += 0x20;
         }
-        first = word0[0];
-        second = word1[1];
+        first = body_words[0];
+        second = cockpit_words[1];
         if (flags & 1) {
-            first = word1[0];
-            second = word0[1];
+            first = cockpit_words[0];
+            second = body_words[1];
         }
         if (flags & 2) {
-            grade = fn_1_14ED00(booster, name2, language);
+            suffix = parts_get_name_third_word(booster, name2, language);
         }
-        sprintf(out, "%s %s%s", first, second, grade);
+        sprintf(out, "%s %s%s", first, second, suffix);
         strcpy(cache->entries[cache->next].name, out);
         cache->entries[cache->next].code = code;
         cache->entries[cache->next].language = language;
@@ -1335,17 +1335,17 @@ char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
     }
     return out;
 }
-/* fzgx:end fn_1_14FEAC */
+/* fzgx:end parts_get_car_name */
 
-/* fzgx:begin fn_1_1502BC */
+/* fzgx:begin parts_load_car_emblems */
 typedef struct {
     void *model;
     void *texture;
 } PartEmblem;
 
-/* REVIEW NOTE: inferred helpers, this one and free_emblems. Each call site passes one part's row and the code of the
+/* REVIEW NOTE: inferred helpers, this one and parts_free_emblems. Each call site passes one part's row and the code of the
  * row has registers and a name table of its own. */
-static void load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
+static void parts_load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
     s16 i;
     s16 j;
     char *names[75] = PART_FILES;
@@ -1364,51 +1364,51 @@ static void load_emblems(PartEmblem *emblems, s16 part, s16 mask) {
                 sprintf(buffer, "parts_%s_emb.gma", names[part]);
             }
             emblems[j].texture = NULL;
-            emblems[j].model = fn_1_12ADA0(buffer, emblems[j].texture);
-            fn_1_8019C(emblems[j].model);
+            emblems[j].model = archive_load_gma(buffer, emblems[j].texture);
+            car_init_common_textures(emblems[j].model);
         }
     }
 }
 
-PartEmblem (*fn_1_1502BC(PartEmblem (*emblems)[6], s16 *parts, s16 mask))[6] {
+PartEmblem (*parts_load_car_emblems(PartEmblem (*emblems)[6], s16 *parts, s16 mask))[6] {
     s16 i;
 
-    fn_1_12AB38("vehicle_parts/");
+    archive_change_dir("vehicle_parts/");
     for (i = 0; i < 3; i++) {
-        load_emblems(emblems[i], parts[i], mask);
+        parts_load_emblems(emblems[i], parts[i], mask);
     }
-    fn_1_12AB38("..");
+    archive_change_dir("..");
     return emblems;
 }
-/* fzgx:end fn_1_1502BC */
+/* fzgx:end parts_load_car_emblems */
 
-/* fzgx:begin fn_1_150464 */
-static inline void free_emblems(PartEmblem *emblems) {
+/* fzgx:begin parts_free_car_emblems */
+static inline void parts_free_emblems(PartEmblem *emblems) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
         if (emblems[i].model != NULL) {
-            fn_800711A8(emblems[i].model);
+            av_load_free_model_archive(emblems[i].model);
             emblems[i].model = NULL;
         }
         if (emblems[i].texture != NULL) {
-            fn_80071718(emblems[i].texture);
+            av_load_free_texture_list(emblems[i].texture);
             emblems[i].texture = NULL;
         }
     }
 }
 
-void fn_1_150464(PartEmblem (*emblems)[6]) {
+void parts_free_car_emblems(PartEmblem (*emblems)[6]) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        free_emblems(emblems[i]);
+        parts_free_emblems(emblems[i]);
     }
 }
 
 /* Unknown retail objects: the formats of a printout of part numbers that nothing calls. */
-char lbl_1_data_46388[] = "P[%d]: %s , %s , %s\n";
-char lbl_1_data_463A0[] = "P[%d] Invalid ...\n";
-char lbl_1_data_463B4[] = "%3d ";
-char lbl_1_data_463BC[] = "%3d\n";
-/* fzgx:end fn_1_150464 */
+char sels_str_debug_player_three_names[] = "P[%d]: %s , %s , %s\n";
+char sels_str_debug_invalid_player[] = "P[%d] Invalid ...\n";
+char sels_str_format_3d_space[] = "%3d ";
+char sels_str_format_3d_newline[] = "%3d\n";
+/* fzgx:end parts_free_car_emblems */

@@ -23,8 +23,8 @@ typedef struct SfdErrorInfo {
     SfdErrorFn callback;
     void *callback_object;
     int first_error;
-    int field_0C;
-    int field_10;
+    int error_count;
+    int recovered_count;
 } SfdErrorInfo;
 
 typedef int (*SfdTransportFn)(SfdHandle *handle);
@@ -61,13 +61,13 @@ typedef struct SfdBufferCreateConfig {
     const SfdTransportSetup *transport_setup;
     u8 *memory;
     int buffer_sizes[7];
-    int field_24;
-    int ring_alignment;
+    int unused_word;
+    int pack_size;
 } SfdBufferCreateConfig;
 
 typedef struct SfdCreateConfig {
     SfdBufferCreateConfig buffer;
-    int picture_user_buffer_minimum;
+    int frame_count;
     int maximum_width;
     int maximum_height;
     int video_output_format;
@@ -77,24 +77,24 @@ typedef struct SfdCreateConfig {
 
 /* SFD_GetHdrInf: what the stream headers say. */
 typedef struct SfdPlaybackSettings {
-    int values_00[5];
+    int video_values[5];
     int frame_rate_code;
-    int values_18[10];
+    int stream_values[10];
 } SfdPlaybackSettings;
 
 /* SFD_GetPlyInf: counters of the playback. */
 typedef struct SfdPlaybackRuntime {
     int decoded_pictures;
     int skipped_pictures;
-    int field_08;
-    int field_0C;
-    int field_10;
+    int mpv_decoded_count;
+    int mpv_skipped_count;
+    int empty_macroblock_pictures;
     int frame_outstanding;
     int buffer_pause;
     int buffer_pause_count;
-    int field_20;
-    int field_24;
-    int field_28[6];
+    int input_short;
+    int no_free_frame;
+    int copied_words[6];
 } SfdPlaybackRuntime;
 
 typedef s32 (*SfdTimeSourceFn)(SfdHandle *handle, s32 *value, s32 *scale);
@@ -115,32 +115,32 @@ typedef struct SfdTimerState {
     SfdTimeUnit stream_time;
     SfdTimeUnit current_time;
     SfdTimeUnit video_start_time;
-    SfdTimeUnit elapsed_time;
+    SfdTimeUnit output_start_time;
     s32 start_time_value;
     s32 start_time_scale;
-    s32 field_114;
+    s32 scr_base;
     s32 audio_start_pts;
-    s32 history_fields[3];
-    s32 history_samples[32];
-    s32 window_enabled;
-    s32 window_fields[3];
-    s32 window_samples[32];
+    s32 concat_fields[3];
+    s32 concat_times[32];
+    s32 total_sample_rate;
+    s32 total_fields[3];
+    s32 total_samples[32];
     s32 video_end_value;
     s32 video_end_scale;
-    s32 field_240;
-    s32 field_244;
+    s32 max_frame_time_value;
+    s32 max_frame_time_scale;
     s32 current_time_value;
     s32 current_time_scale;
     s32 interval_last;
     s32 interval_estimate;
     s32 interval_max;
     s32 interval_min;
-    s32 field_260;
+    s32 cleared_word_after_interval_min;
     s32 video_clock_sample;
     s32 speed;
-    s32 field_26C;
-    s32 field_270;
-    s32 field_274;
+    s32 force_startable;
+    s32 cleared_word_after_force_startable;
+    s32 unread_one;
     s32 frame_time_repeat_count;
     float previous_frame_time;
     s32 previous_frame_ready;
@@ -152,7 +152,7 @@ typedef struct SfdTimerState {
     volatile s32 current_clock_sample;
     volatile s32 clock_sample_scale;
     SFTST_Work test_work;
-    u8 unknown_460[0x20];
+    u8 unused_tail[0x20];
 } SfdTimerState;
 
 typedef struct SfdPtsQueue {
@@ -169,7 +169,7 @@ typedef struct SfdBufferSupply {
     u8 *buffer;
     int buffer_size;
     int extra_size;
-    int field_14;
+    int nonpositive_word;
 } SfdBufferSupply;
 
 typedef struct SfdBufferRing {
@@ -196,18 +196,18 @@ typedef struct SfdVideoFrame {
 typedef struct SfdBufferVideo {
     u8 *buffer;
     int buffer_size;
-    int field_08;
-    int field_0C;
+    int cleared_word_08;
+    int cleared_word_0C;
     SfdVideoFrame *frames;
 } SfdBufferVideo;
 
 typedef struct SfdBufferAudio {
     u8 *buffer;
     int buffer_size;
-    int fields_08[7];
-    int field_24;
-    int field_28;
-    int field_2C;
+    int cleared_words[7];
+    int cleared_word_24;
+    int cleared_word_28;
+    int cleared_word_2C;
 } SfdBufferAudio;
 
 typedef union SfdBufferWork {
@@ -226,15 +226,15 @@ typedef struct SfdBufferState {
     SfdBufferWork work;
     int input_transport;
     int output_transport;
-    int field_54[8];
+    int unused_words[8];
 } SfdBufferState;
 
 /* Data that a transport can take or give: two chunks and three words. */
 typedef struct SfdBufferTransfer {
     SJCK chunks[2];
-    int field_10;
+    int cleared_word_10;
     int total;
-    int field_18;
+    int cleared_word_18;
 } SfdBufferTransfer;
 
 typedef struct SfdTransportState {
@@ -242,12 +242,12 @@ typedef struct SfdTransportState {
     int terminated;
     void *context;
     const SfdTransportInterface *interface;
-    int parameter_10;
-    int parameter_14;
-    int parameter_18;
-    int parameter_1C;
-    int state;
-    u8 unknown_24[0x20];
+    int input_buffer;
+    int output_buffer;
+    int audio_output_buffer;
+    int user_output_buffer;
+    int end_position;
+    u8 unused_tail[0x20];
 } SfdTransportState;
 
 /* How the audio transport sets and gets pan and volume (SFD_tr_ao_auto_p). */
@@ -276,7 +276,7 @@ typedef struct SfdRawHeader {
 typedef struct SfdSeeVideo {
     int active;
     int byte_rate;
-    int field_08;
+    int fixed_flag;
     SfdTimeUnit initial_time;
     SfdRawHeader raw_header;
 } SfdSeeVideo;
@@ -285,7 +285,7 @@ typedef struct SfdSeeVideo {
 typedef struct SfdSeeAudio {
     int active;
     int byte_rate;
-    int field_08;
+    int fixed_flag;
     int channel_count;
     int sample_rate;
     int sample_count;
@@ -298,7 +298,7 @@ typedef struct SfdSeeTiming {
     int discovered_time_scale;
     int video_enabled;
     int audio_enabled;
-    int field_18;
+    int unused_word;
     int file_size;
     int total_time_value;
     int total_time_scale;
@@ -316,34 +316,34 @@ typedef struct SfdSystemHeaders {
 typedef struct SfdSeeSystem {
     int active;
     int byte_rate;
-    int rate_bound;
+    int fixed_flag;
     int video_bound;
     int audio_bound;
     int scr_base;
-    int video_pts_baseline;
+    int pts_baseline;
     int first_video_stream;
     int first_audio_stream;
     SfdSystemHeaders headers;
-    u8 unknown_18C[0x98];
+    u8 unused_tail[0x98];
 } SfdSeeSystem;
 
 /* The work of a seek: what is known of the movie (the start of SFD_EntrySeek's buffer). */
 typedef struct SfdSeeWork {
     int analyzed;
     int byte_rate;
-    int field_08;
+    int fixed_flag;
     SfdHeaderState header;
     SfdSeeSystem system;
     SfdSeeVideo video;
     SfdSeeAudio audio;
-    u8 unknown_0D14[0x80];
+    u8 unused_after_audio[0x80];
     SfdSeeTiming timing;
 } SfdSeeWork;
 
 typedef struct SfdSeekRequest {
-    int field_00;
+    int cleared_word;
     int position;
-    int field_08;
+    int position_scale;
 } SfdSeekRequest;
 
 typedef struct SfdSeekState {
@@ -356,7 +356,7 @@ typedef struct SfdTimerSummary {
     s64 minimum;
     s64 maximum;
     int count;
-    int field_1C;
+    int unused_tail;
 } SfdTimerSummary;
 
 /* The context of transport 1 (sfd_mps.c). */
@@ -366,20 +366,20 @@ typedef struct SfmpsWork {
     struct MpsHandle *decoder;
     int max_video_bound;
     int max_audio_bound;
-    int video_pts_baseline;
+    int pts_baseline;
     int audio_pts_baseline;
     int concat_count;
     int previous_video_stream;
     int previous_audio_stream;
     int first_video_stream;
     int first_audio_stream;
-    int selected_video_id;
-    int selected_audio_id;
+    int selected_video_stream;
+    int selected_audio_stream;
     int delimiter_state;
     SJ *element_outputs[0x44];
     SfmpsElementFn element_callback;
     void *element_argument;
-    u8 unknown_14C[0x1C];
+    u8 unused_tail[0x1C];
 } SfmpsWork;
 
 /* The context of transport 3 (sfd_adxt.c). */
@@ -401,8 +401,8 @@ typedef struct SfadxtWork {
     SfdAdxtParameters parameters;
     int maximum_time_value;
     int maximum_time_scale;
-    int paused;
-    int discarded_samples;
+    int start_pending;
+    int samples_to_discard;
     int header_inserted;
     int sample_offset;
     SfadxtCopyFn copy;
@@ -418,22 +418,22 @@ struct SfdHandle {
     int requested_state;
     int paused;
     int pause_count;
-    u8 unknown_0058[0x20];
+    u8 unused_after_pause_count[0x20];
     SfdHeaderState header_state;
     SfdPlaybackSettings playback_settings;
     SfdPlaybackRuntime playback_runtime;
     SfdErrorInfo error_info;
-    int conditions_primary[100];
-    int conditions_secondary[100];
+    int conditions[100];
+    int default_conditions[100];
     SfdTimerState timer_state;
     SfdBufferState buffers[8];
     SfdVideoFrame video_frames[16];
     SfdTransportState transports[9];
     SfmpsWork mps_work;
-    u8 unknown_1E6C[0x54];
+    u8 unused_after_mps_work[0x54];
     SfdMpvFrameWork mpv_work;
     SfadxtWork adxt_work;
-    u8 unknown_2858[0x60];
+    u8 unused_after_adxt_work[0x60];
     SfdAudioOutput audio_output;
     SfdUserOutput user_output;
     SfdSeekState seek_state;
@@ -442,15 +442,15 @@ struct SfdHandle {
 
 typedef struct SfdTimerLibraryWork {
     s32 vsync_count;
-    s32 field_04;
-    s32 source;
+    s32 cleared_word;
+    s32 vsync_frequency;
 } SfdTimerLibraryWork;
 
 typedef struct SfdLibraryWork {
     int default_conditions[100];
     const SfdTransportRegistry *transport_registry_source;
-    int timer_source;
-    int field_198;
+    int vsync_frequency;
+    int cleared_word;
     SfdErrorInfo error_info;
     SfdTimerLibraryWork timer_work;
     int buffer_work;
@@ -460,13 +460,13 @@ typedef struct SfdLibraryWork {
     SfdHandle *handles[8];
 } SfdLibraryWork;
 
-extern SfdLibraryWork lbl_12_bss_7C64; /* SFLIB_libwork */
+extern SfdLibraryWork SFLIB_libwork; /* SFLIB_libwork */
 
-int sflib_CheckHandle(SfdHandle *handle);              /* SFLIB_CheckHn */
-int sflib_RecordError(SfdHandle *handle, int error);   /* SFLIB_SetErr */
-void sflib_ClearErrorInfo(SfdErrorInfo *info);            /* SFLIB_InitErrInf */
-void sflib_Lock(int *token);                    /* SFLIB_UnlockCs */
-void sflib_Unlock(int *token);                    /* SFLIB_LockCs */
+int SFLIB_CheckHn(SfdHandle *handle);
+int SFLIB_SetErr(SfdHandle *handle, int error);
+void SFLIB_InitErrInf(SfdErrorInfo *info);
+void SFLIB_UnlockCs(int *token);                    /* SFLIB_UnlockCs */
+void SFLIB_LockCs(int *token);                    /* SFLIB_LockCs */
 int SFBUF_GetTermFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetTermFlg */
 void SFBUF_SetTermFlg(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
 int SFBUF_GetPrepFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */

@@ -8,32 +8,32 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_3_bss_F0: .bss size 0x30, referenced by 40 functions, shape {'object': 206}
+// customize_state: .bss size 0x30, referenced by 40 functions, shape {'object': 206}
 #include "rel/customize/customize_state.h"
 
-// lbl_3_bss_140: .bss size 0x20704, referenced by 30 functions, shape {'object': 52}
-extern MachineRecord lbl_3_bss_140[4];
+// customize_garage: .bss size 0x20704, referenced by 30 functions, shape {'object': 52}
+extern MachineRecord customize_garage[4];
 
-// lbl_3_bss_0: .bss size 0x8, referenced by 26 functions, shape {'object': 365}
+// customize_garage_save_requested: .bss size 0x8, referenced by 26 functions, shape {'object': 365}
 typedef struct {
-    u32 unk_0;  // 1 loads, 12 stores
-    u32 unk_4;  // 1 loads, 1 stores
-} Obj_3_bss_0;
-extern Obj_3_bss_0 lbl_3_bss_0;
+    u32 save_requested;  // 1 loads, 12 stores
+    u32 slot4_save_requested;  // 1 loads, 1 stores
+} CustomizeSaveRequestView;
+extern CustomizeSaveRequestView customize_garage_save_requested;
 
-// lbl_3_data_0: .data size 0xA8, referenced by 22 functions, shape {'object': 109}
+// customize_car_shop_map: .data size 0xA8, referenced by 22 functions, shape {'object': 109}
 typedef struct {
-    u16 unk_0;  // 4 loads, 0 stores
+    u16 car_id_0;  // 4 loads, 0 stores
     u8 pad_2[0x6];
-    u16 unk_8;  // 4 loads, 0 stores
+    u16 car_id_4;  // 4 loads, 0 stores
     u8 pad_A[0x6];
-    u16 unk_10;  // 4 loads, 0 stores
-    u16 unk_12;  // 8 loads, 0 stores
+    u16 car_id_8;  // 4 loads, 0 stores
+    u16 car_id_9;  // 8 loads, 0 stores
     u8 pad_14[0x94];
-} Obj_3_data_0;
-extern Obj_3_data_0 lbl_3_data_0;
+} CustomizeCarMapView;
+extern CustomizeCarMapView customize_car_shop_map;
 
-// lbl_3_bss_20850: .bss size 0x4, referenced by 22 functions, shape {'object': 29}
-extern u32 lbl_3_bss_20850;
+// customize_disp_event_manager: .bss size 0x4, referenced by 22 functions, shape {'object': 29}
+extern u32 customize_disp_event_manager;
 
 #endif  // REL_CUSTOMIZE_GLOBALS_H

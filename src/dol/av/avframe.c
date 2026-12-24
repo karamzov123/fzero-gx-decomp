@@ -9,8 +9,8 @@
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 
-extern u32 lbl_801A6CE0;
-extern u32 lbl_801A6CE4;
+extern u32 av_system_flags;
+extern u32 av_system_fifo_size;
 
 extern void VISetNextFrameBuffer(void *);
 extern void GXSetDrawDone(void);
@@ -24,34 +24,34 @@ extern void *GXSetDrawDoneCallback(void (*)(void));
 extern void *GXGetGPFifo(void);
 extern void *GXGetCPUFifo(void);
 extern void GXSaveCPUFifo(void *fifo);
-extern void fn_80072B28(u8);
+extern void gx_cache_set_color_update(u8);
 extern void GXCopyDisp(void* dest, u8 clear);
 extern void GXSetDrawSync(u16 token);
-extern void fn_80072BD0(u8 beforeTexture);
-extern void fn_800723F8(void);
+extern void gx_cache_set_z_comp_loc(u8 beforeTexture);
+extern void gxutil_reset_vtx_desc_cache(void);
 
-void fn_8007001C(void);
-s32 fn_80070068(void);
-void fn_800700B4(void);
-void fn_800700F4(void);
-void fn_80070100(void);
+void av_frame_set_default_z_alpha(void);
+s32 av_frame_switch_cpu_fifo(void);
+void av_frame_wait_gp_read_idle(void);
+void av_frame_draw_done_callback(void);
+void av_frame_set_default_vtx_fmt(void);
 
 typedef void (*AvTimeoutCallback)(void);
 
-void *lbl_801A6CD8;
-u32 lbl_801A6CD4;
-u32 lbl_801A6CD0;
-u32 lbl_801A6CCC;
-u32 lbl_801A6CC8;
-u16 lbl_801A6CC6;
-u16 lbl_801A6CC4;
-u32 lbl_801A6CC0;
-u16 lbl_801A6CBC;
-u32 lbl_801A6CB8;
-u8 lbl_801A6CB4;
-AvTimeoutCallback lbl_801A6CB0;
+void *av_frame_fifo_start_ptr;
+u32 av_frame_fifo_used;
+u32 av_frame_retrace_interval;
+u32 av_frame_begin_retrace_count;
+u32 av_frame_begin_tick;
+u16 av_frame_draw_sync_received;
+u16 av_frame_draw_sync_token;
+u32 av_frame_longest_interval;
+u16 av_frame_longest_object;
+u32 av_frame_interval_start_tick;
+u8 av_frame_draw_done;
+AvTimeoutCallback av_frame_timeout_callback;
 
-AvVertexAttrFormat lbl_8015A860[12] = {
+AvVertexAttrFormat av_frame_default_vtx_fmt[12] = {
     { 0x09, 1, 4, 0 }, { 0x0A, 0, 4, 0 }, { 0x0B, 1, 5, 0 }, { 0x0D, 1, 4, 0 },
     { 0x0E, 1, 4, 0 }, { 0x0F, 1, 4, 0 }, { 0x10, 1, 4, 0 }, { 0x11, 1, 4, 0 },
     { 0x12, 1, 4, 0 }, { 0x13, 1, 4, 0 }, { 0x14, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
@@ -61,173 +61,173 @@ AvVertexAttrFormat avVertexAttrsPacked[12] = {
     { 0x0E, 1, 3, 13 }, { 0x0F, 1, 3, 13 }, { 0x10, 1, 4, 0 }, { 0x11, 1, 4, 0 },
     { 0x12, 1, 4, 0 }, { 0x13, 1, 4, 0 }, { 0x14, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
 };
-AvVertexAttrFormat avVertexAttrsPositionNormal[3] = {
+AvVertexAttrFormat avVertexAttrsPositionTex0[3] = {
     { 0x09, 1, 4, 0 }, { 0x0D, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
 };
 
-void fn_8006FCB4(void) {
+void av_frame_init(void) {
     VISetBlack(0);
-    GXSetDrawDoneCallback(fn_800700F4);
-    lbl_801A6CB4 = 0;
+    GXSetDrawDoneCallback(av_frame_draw_done_callback);
+    av_frame_draw_done = 0;
     GXDrawDone();
-    lbl_801A6CD0 = 1;
-    lbl_801A6CCC = -1;
-    lbl_801A6CC6 = 0;
-    lbl_801A6CC4 = 0;
-    fn_80070100();
-    fn_8007001C();
-    lbl_801A6CD4 = 0;
+    av_frame_retrace_interval = 1;
+    av_frame_begin_retrace_count = -1;
+    av_frame_draw_sync_received = 0;
+    av_frame_draw_sync_token = 0;
+    av_frame_set_default_vtx_fmt();
+    av_frame_set_default_z_alpha();
+    av_frame_fifo_used = 0;
 }
 
-void fn_8006FD1C(void) {
-    void *value_c;
-    void *value_8;
+void av_frame_begin(void) {
+    void *fifo_read_ptr;
+    void *fifo_write_ptr;
 
-    lbl_801A6CB4 = 0;
+    av_frame_draw_done = 0;
     GXSetDrawDone();
 
-    if ((lbl_801A6CE0 & 0x04) != 0) {
-        GXGetFifoPtrs(GXGetGPFifo(), &value_c, &value_8);
+    if ((av_system_flags & 0x04) != 0) {
+        GXGetFifoPtrs(GXGetGPFifo(), &fifo_read_ptr, &fifo_write_ptr);
         GXSaveCPUFifo(GXGetCPUFifo());
-        fn_800700B4();
-        GXSetGPFifo(lbl_801A6D30->fifos[(u32)fn_80070068()]);
+        av_frame_wait_gp_read_idle();
+        GXSetGPFifo(av_system_display->fifos[(u32)av_frame_switch_cpu_fifo()]);
     }
 
-    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
-    lbl_801A6CD8 = value_8;
-    fn_80072B28(1);
-    fn_8007001C();
-    GXCopyDisp(lbl_801A6D30->currentBuffer, 1);
-    fn_80070100();
-    lbl_801A6CCC = VIGetRetraceCount();
-    lbl_801A6CC8 = OSGetTick();
-    lbl_801A6CC6 = 0;
-    lbl_801A6CC4 = 0;
-    lbl_801A6CB8 = OSGetTick();
-    lbl_801A6CC0 = 0;
-    lbl_801A6CBC = 0;
+    GXGetFifoPtrs(GXGetCPUFifo(), &fifo_read_ptr, &fifo_write_ptr);
+    av_frame_fifo_start_ptr = fifo_write_ptr;
+    gx_cache_set_color_update(1);
+    av_frame_set_default_z_alpha();
+    GXCopyDisp(av_system_display->currentBuffer, 1);
+    av_frame_set_default_vtx_fmt();
+    av_frame_begin_retrace_count = VIGetRetraceCount();
+    av_frame_begin_tick = OSGetTick();
+    av_frame_draw_sync_received = 0;
+    av_frame_draw_sync_token = 0;
+    av_frame_interval_start_tick = OSGetTick();
+    av_frame_longest_interval = 0;
+    av_frame_longest_object = 0;
 }
 
-s32 fn_8006FDEC(void) {
-    void *value_c;
-    void *value_8;
+s32 av_frame_wait_draw_done(void) {
+    void *fifo_read_ptr;
+    void *fifo_write_ptr;
     s32 ret;
-    OSTime t0;
+    OSTime start_time;
 
     ret = 0;
-    t0 = OSGetTime();
+    start_time = OSGetTime();
 
-    while (lbl_801A6CB4 == 0) {
-        if (OSGetTime() - t0 > (OSTime)OS_TIMER_CLOCK) {
+    while (av_frame_draw_done == 0) {
+        if (OSGetTime() - start_time > (OSTime)OS_TIMER_CLOCK) {
             OSReport("\t[warning]\tGP WAIT Timeout... (sending object %d/%d)\n"
-                 "\tlong interval object No.%d = %d micro sec.\n", lbl_801A6CC6, lbl_801A6CC4, lbl_801A6CBC,
-                     (lbl_801A6CC0 << 3) / (OS_TIMER_CLOCK / 125000));
-            if (lbl_801A6CB0 != 0) {
-                lbl_801A6CB0();
+                 "\tlong interval object No.%d = %d micro sec.\n", av_frame_draw_sync_received, av_frame_draw_sync_token, av_frame_longest_object,
+                     (av_frame_longest_interval << 3) / (OS_TIMER_CLOCK / 125000));
+            if (av_frame_timeout_callback != 0) {
+                av_frame_timeout_callback();
             }
             ret = 1;
             break;
         }
     }
 
-    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
+    GXGetFifoPtrs(GXGetCPUFifo(), &fifo_read_ptr, &fifo_write_ptr);
 
-    if ((uintptr_t)lbl_801A6CD8 > (uintptr_t)value_8) {
-        lbl_801A6CD4 = (u32)(lbl_801A6CE4 + (uintptr_t)value_8 - (uintptr_t)lbl_801A6CD8);
+    if ((uintptr_t)av_frame_fifo_start_ptr > (uintptr_t)fifo_write_ptr) {
+        av_frame_fifo_used = (u32)(av_system_fifo_size + (uintptr_t)fifo_write_ptr - (uintptr_t)av_frame_fifo_start_ptr);
     } else {
-        lbl_801A6CD4 = (u32)((uintptr_t)value_8 - (uintptr_t)lbl_801A6CD8);
+        av_frame_fifo_used = (u32)((uintptr_t)fifo_write_ptr - (uintptr_t)av_frame_fifo_start_ptr);
     }
 
     return ret;
 }
 
-void fn_8006FEFC(void) {
-    while (VIGetRetraceCount() - lbl_801A6CCC < lbl_801A6CD0 - 1) {
+void av_frame_show_buffer(void) {
+    while (VIGetRetraceCount() - av_frame_begin_retrace_count < av_frame_retrace_interval - 1) {
     }
 
-    VISetNextFrameBuffer(lbl_801A6D30->currentBuffer);
+    VISetNextFrameBuffer(av_system_display->currentBuffer);
     VIFlush();
     VIWaitForRetrace();
 
-    if ((lbl_801A6CE0 & 0x20) == 0) {
-        lbl_801A6D30->currentBuffer = lbl_801A6D30->frameBuffers[lbl_801A6D30->nextBuffer];
-        lbl_801A6D30->nextBuffer ^= 1;
+    if ((av_system_flags & 0x20) == 0) {
+        av_system_display->currentBuffer = av_system_display->frameBuffers[av_system_display->nextBuffer];
+        av_system_display->nextBuffer ^= 1;
     }
 
-    lbl_801A6D30->frameCount++;
+    av_system_display->frameCount++;
 }
 
-void fn_8006FF8C(s32 value) {
-    if (value != 0 || ((value = lbl_801A6CE0) & 0x10) != 0) {
-        lbl_801A6CE0 |= 0x20;
+void av_frame_set_buffer_hold(s32 value) {
+    if (value != 0 || ((value = av_system_flags) & 0x10) != 0) {
+        av_system_flags |= 0x20;
     } else {
-        lbl_801A6CE0 = value & ~0x20;
+        av_system_flags = value & ~0x20;
     }
 }
 
-u32 fn_8006FFBC(void) {
-    return lbl_801A6CD4;
+u32 av_frame_get_fifo_used(void) {
+    return av_frame_fifo_used;
 }
 
-void fn_8006FFC4(u32 arg0) {
-    lbl_801A6CD0 = arg0;
+void av_frame_set_retrace_interval(u32 interval) {
+    av_frame_retrace_interval = interval;
 }
 
-AvTimeoutCallback fn_8006FFCC(AvTimeoutCallback callback) {
-    AvTimeoutCallback previous = lbl_801A6CB0;
+AvTimeoutCallback av_frame_set_timeout_callback(AvTimeoutCallback callback) {
+    AvTimeoutCallback previous = av_frame_timeout_callback;
 
-    lbl_801A6CB0 = callback;
+    av_frame_timeout_callback = callback;
     return previous;
 }
 
-u16 fn_8006FFDC(void) {
-    u16 temp_r31;
+u16 av_frame_set_draw_sync(void) {
+    u16 token;
 
-    temp_r31 = lbl_801A6CC4;
-    GXSetDrawSync(lbl_801A6CC4);
-    (lbl_801A6CC4) += 1;
-    return temp_r31;
+    token = av_frame_draw_sync_token;
+    GXSetDrawSync(av_frame_draw_sync_token);
+    (av_frame_draw_sync_token) += 1;
+    return token;
 }
 
-void fn_8007001C(void) {
-    fn_80074918(1, 3, 1);
+void av_frame_set_default_z_alpha(void) {
+    gx_cache_set_z_mode(1, 3, 1);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
-    fn_80072BD0(1);
+    gx_cache_set_z_comp_loc(1);
 }
 
-s32 fn_80070068(void) {
-    void *v0;
-    void *t0;
-    t0 = GXGetCPUFifo();
-    v0 = lbl_801A6D30->fifos[0];
-    if (t0 != v0) {
-        GXSetCPUFifo(v0);
+s32 av_frame_switch_cpu_fifo(void) {
+    void *fifo;
+    void *cpu_fifo;
+    cpu_fifo = GXGetCPUFifo();
+    fifo = av_system_display->fifos[0];
+    if (cpu_fifo != fifo) {
+        GXSetCPUFifo(fifo);
         return 1;
     } else {
-        GXSetCPUFifo(lbl_801A6D30->fifos[1]);
+        GXSetCPUFifo(av_system_display->fifos[1]);
         return 0;
     }
 }
 
-void fn_800700B4(void) {
-    u8 v3;
-    u8 v2;
-    u8 v1;
-    u8 v0;
+void av_frame_wait_gp_read_idle(void) {
+    u8 water_mark_status;
+    u8 read_idle;
+    u8 command_idle;
+    u8 breakpoint;
 
     do {
-        GXGetGPStatus(&v3, &v3, &v2, &v1, &v0);
-    } while (v2 != 1);
+        GXGetGPStatus(&water_mark_status, &water_mark_status, &read_idle, &command_idle, &breakpoint);
+    } while (read_idle != 1);
 }
 
-void fn_800700F4(void) {
-    lbl_801A6CB4 = 1;
+void av_frame_draw_done_callback(void) {
+    av_frame_draw_done = 1;
 }
 
-void fn_80070100(void) {
+void av_frame_set_default_vtx_fmt(void) {
     GXClearVtxDesc();
-    fn_800723F8();
-    fn_800726C0(0, lbl_8015A860);
-    fn_800726C0(1, avVertexAttrsPacked);
-    fn_800726C0(7, avVertexAttrsPositionNormal);
+    gxutil_reset_vtx_desc_cache();
+    gxutil_set_vtx_attr_fmt_list(0, av_frame_default_vtx_fmt);
+    gxutil_set_vtx_attr_fmt_list(1, avVertexAttrsPacked);
+    gxutil_set_vtx_attr_fmt_list(7, avVertexAttrsPositionTex0);
 }

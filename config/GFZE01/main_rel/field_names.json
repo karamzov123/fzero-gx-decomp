@@ -1,0 +1,140 @@
+{
+  "BackgroundViewLod": {
+    "8": "near",
+    "C": "far"
+  },
+  "FadeWork": {
+    "0": "duration",
+    "1": "timer",
+    "2": "step",
+    "3": "flags",
+    "4": "start_alpha",
+    "6": "event_id",
+    "8": "color",
+    "C": "event_manager"
+  },
+  "GameCameraEntry": {
+    "2": "car_index",
+    "8": "pers",
+    "C": "asp",
+    "10": "pos_x",
+    "A4": "view_preset",
+    "A8": "state"
+  },
+  "LiveCamera": {
+    "2": "shot",
+    "6": "car_index"
+  },
+  "Obj_1_bss_26314": {
+    "115": "rank",
+    "1D4": "best_lap_min",
+    "1D5": "best_lap_sec",
+    "1D6": "best_lap_msec",
+    "1E0": "race_min",
+    "1E1": "race_sec",
+    "1E2": "race_msec"
+  },
+  "Obj_1_bss_3BE0_Target": {
+    "8": "sect_count",
+    "C": "sects",
+    "48": "placed_object_count",
+    "54": "placed_objects"
+  },
+  "Obj_1_bss_6D838_Target": {
+    "0": "flags",
+    "1BC": "ground_normal_x",
+    "1C0": "ground_normal_y",
+    "1C4": "ground_normal_z",
+    "475": "camera_slot",
+    "484": "cpu_driver",
+    "49C": "progress",
+    "58C": "flags2"
+  },
+  "Obj_1_bss_7ACA0": {
+    "0": "lap_time",
+    "4": "best_lap_time",
+    "8": "list_scroll_timer",
+    "9": "best_lap",
+    "A": "prev_best_lap",
+    "B": "fade_timer"
+  },
+  "Obj_1_bss_7ACD8_Target": {
+    "4": "car_index",
+    "8": "stock_car",
+    "10": "shown_rank",
+    "14": "rank",
+    "18": "player",
+    "1C": "change_delay",
+    "38": "shake_timer",
+    "3C": "hop_timer"
+  },
+  "Obj_1_bss_84428": {
+    "0": "active",
+    "4": "timer",
+    "6": "interval",
+    "8": "spawn_max",
+    "A": "coin_max",
+    "10": "box_center",
+    "1C": "box_size"
+  },
+  "Obj_1_bss_F68_Target": {
+    "0": "flags",
+    "48": "mode",
+    "49": "view_count",
+    "4A": "current_view",
+    "4B": "split_type_2p",
+    "4C": "layout_3p",
+    "4D": "type",
+    "58": "viewport_scale"
+  },
+  "Obj_1_data_1C670": {
+    "0": "line_width",
+    "14": "line_tex_offset"
+  },
+  "Obj_1_data_1DFA4": {
+    "0": "time",
+    "4": "frame",
+    "8": "course_id"
+  },
+  "Obj_1_data_2A7E0": {
+    "0": "index",
+    "2": "add_color",
+    "6": "steps",
+    "C": "frames",
+    "1C": "frames_f32",
+    "2C": "material_callbacks",
+    "38": "view_hook",
+    "3C": "work",
+    "48": "lap_mask",
+    "4C": "view_count_mask",
+    "50": "draw_area_mask",
+    "58": "underwater",
+    "5C": "car",
+    "60": "view",
+    "68": "saved_ord_entries",
+    "6C": "saved_ord_max",
+    "70": "grid_car_count",
+    "74": "start_board_active",
+    "78": "grid_mtxs",
+    "7C": "grid_model",
+    "80": "board_model",
+    "84": "force_4_views",
+    "88": "view_count",
+    "8C": "view_lod",
+    "A0": "difficulty_mask"
+  },
+  "Obj_1_data_3D648": {
+    "4": "x",
+    "6": "y",
+    "8": "screen_y",
+    "10": "cols",
+    "12": "rows",
+    "14": "cell_size",
+    "16": "draw_x",
+    "18": "draw_y",
+    "20": "alpha",
+    "21": "red",
+    "22": "green",
+    "23": "blue"
+  }
+}

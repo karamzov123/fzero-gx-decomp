@@ -10,7 +10,7 @@
 #include "rel/customize/emblem_editor.h"
 #include "font.h"
 
-/* one saved canvas of the undo ring (lbl_3_bss_A17D4) */
+/* one saved canvas of the undo ring (emblem_maker_undo_entries) */
 typedef struct EmblemEntry {
     u32 flags;
     u8 tool;
@@ -18,63 +18,63 @@ typedef struct EmblemEntry {
     u8 x;
     u8 y;
     GXColor color;
-    u32 unk_C;
-    u32 unk_10;
+    u32 restore_skip_gate;
+    u32 cleared_word;
     u8 *canvas;
 } EmblemEntry;
 
 #include "game/game_main.h"
 #include "game/mode.h"
-extern GamePad lbl_1_bss_9F8[4];
+extern GamePad pad_buttons[4];
 
 #include "game/sound_streams.h"
 
 #include "rel/main_rel/task_manager.h"
 extern void sound_bgm_play_new(void *, u32);
-extern void fn_1_4CC0(void);
-extern int fn_1_B7E98(int);
-extern u8 fn_1_B8338(int);
-extern s32 fn_1_B8EDC(u32);
-extern void fn_1_1317C4(void);
-extern s32 fn_1_1318B8(void);
-extern s32 fn_1_1318D4(void);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
-extern void fn_1_13ABA8(u32 arg0);
-extern s32 fn_1_F7BE4(s16);
-extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-extern void fn_8006CE1C(f32);
-extern void fn_3_1857C(void);
-extern void fn_3_18614(void);
-extern void fn_3_18960(s16);
-extern void fn_3_19C50(void);
-extern u8 fn_3_19C94(void);
-extern u8 fn_3_19CE0(void);
-extern void fn_3_19D50(void);
+extern void fade_clear_active(void);
+extern int memcard_is_card_inserted(int);
+extern u8 memcard_read_space_info(int);
+extern s32 memcard_draw_space_warning(u32);
+extern void custom_memcard_start_garage_load(void);
+extern s32 custom_memcard_is_garage_loading(void);
+extern s32 custom_memcard_update_garage_load(void);
+extern void SelS_DispPolygonBG(void *);
+extern void SelS_DispSpriteBG(void);
+extern void sels_disp_button_guide(u32 canvases);
+extern s32 game_progress_is_car_owned(s16);
+extern void sprite_draw_nine_slice_tiled(void *canvases, u32 calc_manager, u32 disp_manager, u32 width, u32 height);
+extern void screen_fade_set_alpha(f32);
+extern void toolkit_init(void);
+extern void toolkit_update(void);
+extern void toolkit_draw(s16);
+extern void toolkit_exit(void);
+extern u8 toolkit_get_tool(void);
+extern u8 toolkit_is_selecting(void);
+extern void toolkit_cycle_pen_size(void);
 extern void customize_editor_init(void);
 extern void customize_editor_free_previews(void);
-extern void customize_editor_refresh_preview(void);
+extern void customize_editor_update(void);
 extern void customize_editor_draw_window(s16);
 extern void color_picker_init(void);
 extern void color_picker_update(void);
 extern void color_picker_set_color(GXColor);
 extern GXColor color_picker_get_color(void);
-extern void color_picker_reset_blend(void);
+extern void color_picker_use_custom_color(void);
 extern void color_picker_draw(s16);
-extern void emb_memcard_draw_preview(void);
+extern void emb_memcard_draw(void);
 extern void emblem_canvas_init(u16, u16, u8, u32);
 
 void emblem_maker_calc(void);
 void emblem_maker_disp(void);
-void fn_3_139F0(void);
-u32 fn_3_13D98(const char *path, u8 **out);
-u32 fn_3_13EA4(const char *path, u8 **out);
-void fn_3_14080(void);
-void fn_3_142C4(void);
-u8 fn_3_14600(void);
+void emblem_maker_draw_help(void);
+u32 emblem_maker_load_samples(const char *path, u8 **out);
+u32 emblem_maker_load_chara_samples(const char *path, u8 **out);
+void emblem_maker_alloc_undo(void);
+void emblem_maker_free_undo(void);
+u8 emblem_maker_matches_undo(void);
 
 /* help text: [row][language] */
-static const char *lbl_3_data_345C[10][6] = {
+static const char *emblem_maker_help_text[10][6] = {
 #if VERSION == VERSION_PAL
     {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
 #else
@@ -131,124 +131,124 @@ static const char *lbl_3_data_345C[10][6] = {
 #endif
 };
 
-u32 lbl_3_bss_A1768 = 0;
-u8 **lbl_3_bss_A176C = 0; /* the samples */
-u8 **lbl_3_bss_A1770 = 0; /* the canvases of the undo ring */
-u8 **lbl_3_bss_A1774 = 0;
-u8 lbl_3_bss_A1778;
-TaskManager *lbl_3_bss_A177C;
-TaskManager *lbl_3_bss_A1780;
-u8 **lbl_3_bss_A1784;
-u32 lbl_3_bss_A1788;
-u32 lbl_3_bss_A178C[3];
-s32 lbl_3_bss_A1798;
-s32 lbl_3_bss_A179C;
-EmblemEditor lbl_3_bss_A17A0;
-s16 lbl_3_bss_A17CC;
-u8 lbl_3_bss_A17D0[2];
-s16 lbl_3_bss_A17D2;
-EmblemEntry lbl_3_bss_A17D4[128];
+u32 emblem_maker_cleared_u32 = 0;
+u8 **emblem_maker_samples = 0; /* the samples */
+u8 **emblem_maker_undo_canvases = 0; /* the canvases of the undo ring */
+u8 **emblem_maker_undo_unused_buffers = 0;
+u8 emblem_maker_canvas_index;
+TaskManager *emblem_maker_calc_event_manager;
+TaskManager *emblem_maker_disp_event_manager;
+u8 **emblem_maker_canvases;
+u32 emblem_maker_calc_event;
+u32 emblem_maker_disp_events[3];
+s32 emblem_maker_memcard_visible;
+s32 emb_memcard_done;
+EmblemEditor emblem_maker_editor;
+s16 emblem_maker_sample_count;
+u8 emblem_maker_card_lacks_space[2];
+s16 emblem_maker_quit_timer;
+EmblemEntry emblem_maker_undo_entries[128];
 
-#define EDITOR lbl_3_bss_A17A0
+#define EDITOR emblem_maker_editor
 /* the entry of the undo ring in use */
-#define UNDO lbl_3_bss_A17D4[EDITOR.unk_1A]
+#define UNDO emblem_maker_undo_entries[EDITOR.undo_pos]
 
-u8 fn_3_1307C(void) {
-    return lbl_3_bss_A1778;
+u8 emblem_maker_get_canvas_index(void) {
+    return emblem_maker_canvas_index;
 }
 
-void fn_3_1308C(u8 **arg0, TaskManager *arg1, TaskManager *arg2) {
-    lbl_3_bss_A177C = arg1;
-    lbl_3_bss_A1780 = arg2;
-    lbl_3_bss_A176C = arg0;
-    lbl_3_bss_A1784 = arg0;
+void emblem_maker_setup(u8 **canvases, TaskManager *calc_manager, TaskManager *disp_manager) {
+    emblem_maker_calc_event_manager = calc_manager;
+    emblem_maker_disp_event_manager = disp_manager;
+    emblem_maker_samples = canvases;
+    emblem_maker_canvases = canvases;
 }
 
-void fn_3_130A8(void) {
-    lbl_3_bss_A177C = 0;
-    lbl_3_bss_A1780 = 0;
-    lbl_3_bss_A1768 = 0;
-    lbl_3_bss_A1784 = 0;
+void emblem_maker_clear_event_managers(void) {
+    emblem_maker_calc_event_manager = 0;
+    emblem_maker_disp_event_manager = 0;
+    emblem_maker_cleared_u32 = 0;
+    emblem_maker_canvases = 0;
 }
 
-void fn_3_130C8(void) {
+void emblem_maker_init(void) {
     s16 n;
     u8 i;
 
-    fn_8006CE1C(0.0f);
-    fn_1_435C(lbl_3_bss_A177C);
-    lbl_3_bss_A1788 = fn_1_3F8C("emblem_maker_calc", (TaskCallback)emblem_maker_calc, 0, 5);
-    fn_1_435C(lbl_3_bss_A1780);
-    lbl_3_bss_A178C[1] = fn_1_3F8C("emblem_maker_disp", (TaskCallback)emblem_maker_disp, 0, 5);
-    lbl_3_bss_A1778 = 0;
-    lbl_3_bss_A1798 = 0;
-    lbl_3_bss_A179C = 0;
+    screen_fade_set_alpha(0.0f);
+    event_set_manager(emblem_maker_calc_event_manager);
+    emblem_maker_calc_event = event_set("emblem_maker_calc", (TaskCallback)emblem_maker_calc, 0, 5);
+    event_set_manager(emblem_maker_disp_event_manager);
+    emblem_maker_disp_events[1] = event_set("emblem_maker_disp", (TaskCallback)emblem_maker_disp, 0, 5);
+    emblem_maker_canvas_index = 0;
+    emblem_maker_memcard_visible = 0;
+    emb_memcard_done = 0;
     emblem_canvas_init(0x40, 0x40, 0x10, 5);
-    fn_3_1857C();
+    toolkit_init();
     customize_editor_init();
     color_picker_init();
-    fn_3_14080();
-    lbl_3_bss_A1784 = &EDITOR.canvas;
-    fn_1_47F74(0x86);
-    sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
-    EDITOR.canvas = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
-    fn_80008BEC(EDITOR.canvas, 0, 0x2000);
+    emblem_maker_alloc_undo();
+    emblem_maker_canvases = &EDITOR.canvas;
+    bitmap_load(0x86);
+    sound_bgm_play_new(sound_streams->bgm, 8);
+    EDITOR.canvas = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
+    mem_util_set(EDITOR.canvas, 0, 0x2000);
     EDITOR.start_x = 0;
     EDITOR.start_y = 0;
     EDITOR.x = 0x20;
     EDITOR.y = 0x20;
     EDITOR.turn = 0;
     EDITOR.flags = 0;
-    EDITOR.unk_18 = 0;
-    EDITOR.unk_16 = 0;
-    EDITOR.unk_1A = 0;
-    EDITOR.unk_14 = 0;
-    EDITOR.unk_28 = 0;
-    lbl_3_bss_A17CC = 0;
-    lbl_3_bss_A176C = fn_1_45D0(__OSCurrHeap, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
-    n = fn_3_13D98("./emblem/sample.bin", lbl_3_bss_A176C);
-    lbl_3_bss_A17CC = n + fn_3_13EA4("./emblem/chara.bin", lbl_3_bss_A176C + n);
-    for (i = lbl_3_bss_A17CC; i < 0xee; i++) {
-        lbl_3_bss_A176C[i] = 0;
+    EDITOR.undo_oldest = 0;
+    EDITOR.undo_newest = 0;
+    EDITOR.undo_pos = 0;
+    EDITOR.time = 0;
+    EDITOR.port = 0;
+    emblem_maker_sample_count = 0;
+    emblem_maker_samples = alloc_from_heap(__OSCurrHeap, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
+    n = emblem_maker_load_samples("./emblem/sample.bin", emblem_maker_samples);
+    emblem_maker_sample_count = n + emblem_maker_load_chara_samples("./emblem/chara.bin", emblem_maker_samples + n);
+    for (i = emblem_maker_sample_count; i < 0xee; i++) {
+        emblem_maker_samples[i] = 0;
     }
-    lbl_3_bss_A17D0[0] = fn_1_B7E98(0) ? fn_1_B8338(0) : 0;
-    if (fn_1_B7E98(1)) {
-        lbl_3_bss_A17D0[1] = fn_1_B8338(1);
+    emblem_maker_card_lacks_space[0] = memcard_is_card_inserted(0) ? memcard_read_space_info(0) : 0;
+    if (memcard_is_card_inserted(1)) {
+        emblem_maker_card_lacks_space[1] = memcard_read_space_info(1);
     } else {
-        lbl_3_bss_A17D0[1] = 0;
+        emblem_maker_card_lacks_space[1] = 0;
     }
-    fn_1_1317C4();
+    custom_memcard_start_garage_load();
 }
 
-void fn_3_1338C(void) {
+void emblem_maker_exit(void) {
     u8 i;
     u8 *v;
 
-    fn_1_435C(lbl_3_bss_A177C);
-    fn_1_426C(lbl_3_bss_A1788);
-    fn_1_435C(lbl_3_bss_A1780);
-    fn_1_426C(lbl_3_bss_A178C[1]);
+    event_set_manager(emblem_maker_calc_event_manager);
+    event_remove(emblem_maker_calc_event);
+    event_set_manager(emblem_maker_disp_event_manager);
+    event_remove(emblem_maker_disp_events[1]);
     customize_editor_free_previews();
-    fn_3_19C50();
-    fn_3_142C4();
-    fn_1_46B4(__OSCurrHeap, EDITOR.canvas, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
-    for (i = 0; i < lbl_3_bss_A17CC; i++) {
-        v = lbl_3_bss_A176C[i];
+    toolkit_exit();
+    emblem_maker_free_undo();
+    alloc_free_to_heap(__OSCurrHeap, EDITOR.canvas, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
+    for (i = 0; i < emblem_maker_sample_count; i++) {
+        v = emblem_maker_samples[i];
         if (v != 0) {
-            fn_1_46B4(__OSCurrHeap, v, "emblem.c", VERSION_SELECT(0xd6, 0xd6, 0xd8));
+            alloc_free_to_heap(__OSCurrHeap, v, "emblem.c", VERSION_SELECT(0xd6, 0xd6, 0xd8));
         }
     }
-    fn_1_46B4(__OSCurrHeap, lbl_3_bss_A176C, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
-    fn_1_48140(0x86);
+    alloc_free_to_heap(__OSCurrHeap, emblem_maker_samples, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
+    bitmap_free(0x86);
 }
 
-void fn_3_1349C(void) {
-    fn_1_4CC0();
+void emblem_maker_main(void) {
+    fade_clear_active();
     if ((EDITOR.flags & 0x20000000) != 0) {
-        if (lbl_3_bss_A17D2 > 0) {
-            lbl_3_bss_A17D2--;
-            if (lbl_3_bss_A17D2 == 0) {
-                lbl_1_bss_96A = 0x5c;
+        if (emblem_maker_quit_timer > 0) {
+            emblem_maker_quit_timer--;
+            if (emblem_maker_quit_timer == 0) {
+                mode_next_submode = 0x5c;
                 EDITOR.flags &= ~0x20000000;
             }
         }
@@ -259,64 +259,64 @@ void emblem_maker_calc(void) {
     s32 v;
     u8 saved;
 
-    if (fn_1_1318B8() != 0) return;
-    if (lbl_3_bss_A17D0[0] != 0) return;
-    if (lbl_3_bss_A17D0[1] != 0) return;
+    if (custom_memcard_is_garage_loading() != 0) return;
+    if (emblem_maker_card_lacks_space[0] != 0) return;
+    if (emblem_maker_card_lacks_space[1] != 0) return;
 
     if (EDITOR.flags & 0x40000000) {
-        fn_1_4A00(1, 15, lbl_3_bss_A1780);
+        fade_begin(1, 15, emblem_maker_disp_event_manager);
         EDITOR.flags &= ~0x40000000;
-        lbl_3_bss_A17D2 = 15;
+        emblem_maker_quit_timer = 15;
         EDITOR.flags |= 0x20000000;
         return;
     }
 
-    if (fn_3_19C94() != 16 && fn_3_19C94() != 15 && fn_3_19C94() != 11) {
+    if (toolkit_get_tool() != 16 && toolkit_get_tool() != 15 && toolkit_get_tool() != 11) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
-            if ((lbl_1_bss_9F8[EDITOR.unk_28].pressed.buttons >> 11) & 1) {
+            if ((pad_buttons[EDITOR.port].pressed.buttons >> 11) & 1) {
                 if (EDITOR.flags & 0x80000000) {
                     EDITOR.flags &= ~0x80000000;
                 } else {
                     EDITOR.flags |= 0x80000000;
                 }
             }
-            if ((lbl_1_bss_9F8[EDITOR.unk_28].pressed.buttons >> 4) & 1) {
+            if ((pad_buttons[EDITOR.port].pressed.buttons >> 4) & 1) {
                 sound_se_play(0xA9150600);
-                fn_3_19D50();
+                toolkit_cycle_pen_size();
             }
         }
     }
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
-        if ((lbl_1_bss_9F8[EDITOR.unk_28].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[EDITOR.port].pressed.buttons >> 9) & 1) {
             EDITOR.flags &= ~0x02000000;
         }
         return;
     }
 
-    if (((lbl_1_bss_9F8[EDITOR.unk_28].pressed.buttons >> 12) & 1) &&
-        fn_3_19C94() != 16 && fn_3_19C94() != 15 &&
-        fn_3_19C94() != 17 && fn_3_19C94() != 12) {
+    if (((pad_buttons[EDITOR.port].pressed.buttons >> 12) & 1) &&
+        toolkit_get_tool() != 16 && toolkit_get_tool() != 15 &&
+        toolkit_get_tool() != 17 && toolkit_get_tool() != 12) {
         EDITOR.flags |= 0x02000000;
         return;
     }
 
-    v = EDITOR.unk_14 + 1;
-    EDITOR.unk_14 = (v < 0) ? 0 : (v > 120 ? 120 : v);
+    v = EDITOR.time + 1;
+    EDITOR.time = (v < 0) ? 0 : (v > 120 ? 120 : v);
     if (EDITOR.flags & 0x60000000) return;
 
-    saved = fn_3_19CE0();
-    fn_3_18614();
-    if (fn_3_19C94() == 16 || fn_3_19C94() == 15 || fn_3_19C94() == 12 ||
-        fn_3_19C94() == 17 || fn_3_19C94() == 11) {
+    saved = toolkit_is_selecting();
+    toolkit_update();
+    if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15 || toolkit_get_tool() == 12 ||
+        toolkit_get_tool() == 17 || toolkit_get_tool() == 11) {
         return;
     }
-    if (saved != 0 && fn_3_19CE0() == 0) {
+    if (saved != 0 && toolkit_is_selecting() == 0) {
         color_picker_update();
     } else {
-        customize_editor_refresh_preview();
+        customize_editor_update();
         color_picker_update();
     }
 }
@@ -326,55 +326,55 @@ void emblem_maker_disp(void) {
     s32 c;
     s32 n;
 
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
-        fn_1_13ABA8(0x20000000);
+        sels_disp_button_guide(0x20000000);
     } else {
-        if (fn_3_19C94() == 9) {
-            if (fn_3_19CE0() == 0) {
-                fn_1_13ABA8(VERSION_SELECT(0x2A200000, 0x25100000, 0x2A200000));
+        if (toolkit_get_tool() == 9) {
+            if (toolkit_is_selecting() == 0) {
+                sels_disp_button_guide(VERSION_SELECT(0x2A200000, 0x25100000, 0x2A200000));
             } else {
-                fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
+                sels_disp_button_guide(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
             }
-        } else if (fn_3_19C94() == 10) {
-            if (fn_3_19CE0() == 0) {
-                fn_1_13ABA8(VERSION_SELECT(0x29200000, 0x24900000, 0x29200000));
+        } else if (toolkit_get_tool() == 10) {
+            if (toolkit_is_selecting() == 0) {
+                sels_disp_button_guide(VERSION_SELECT(0x29200000, 0x24900000, 0x29200000));
             } else {
-                fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
+                sels_disp_button_guide(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
             }
-        } else if (fn_3_19C94() == 16 || fn_3_19C94() == 15
-                   || fn_3_19C94() == 12 || fn_3_19C94() == 17) {
-            fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+        } else if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15
+                   || toolkit_get_tool() == 12 || toolkit_get_tool() == 17) {
+            sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         } else {
-            fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
+            sels_disp_button_guide(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
         }
     }
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = VERSION_SELECT(0x8606, 0x8606, 0x8605);
     pkt.x = 165.0f;
     pkt.y = 38.0f;
     pkt.z = 50.0f;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    if (fn_1_1318D4() != 0) {
+    if (custom_memcard_update_garage_load() != 0) {
         return;
     }
 
-    if (lbl_3_bss_A17D0[0] != 0) {
-        if (fn_1_B8EDC(0) != 0) {
-            lbl_3_bss_A17D0[0] = 0;
+    if (emblem_maker_card_lacks_space[0] != 0) {
+        if (memcard_draw_space_warning(0) != 0) {
+            emblem_maker_card_lacks_space[0] = 0;
         }
-    } else if (lbl_3_bss_A17D0[1] != 0) {
-        if (fn_1_B8EDC(1) != 0) {
-            lbl_3_bss_A17D0[1] = 0;
+    } else if (emblem_maker_card_lacks_space[1] != 0) {
+        if (memcard_draw_space_warning(1) != 0) {
+            emblem_maker_card_lacks_space[1] = 0;
         }
     } else {
-        n = EDITOR.unk_14 - 15;
+        n = EDITOR.time - 15;
         if (n < 0) {
             c = 0;
         } else {
@@ -383,121 +383,121 @@ void emblem_maker_disp(void) {
                 c = n;
             }
         }
-        fn_3_18960(c);
-        customize_editor_draw_window(EDITOR.unk_14);
-        color_picker_draw(EDITOR.unk_14);
-        emb_memcard_draw_preview();
+        toolkit_draw(c);
+        customize_editor_draw_window(EDITOR.time);
+        color_picker_draw(EDITOR.time);
+        emb_memcard_draw();
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(EDITOR.flags, 7, 31, 31)) {
-            fn_3_139F0();
+            emblem_maker_draw_help();
         }
     }
 }
 
-void fn_3_139F0(void) {
+void emblem_maker_draw_help(void) {
     FontDrawPacket pkt;
     u8 i;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xc;
     pkt.x = 320.0f;
     pkt.y = 240.0f;
     pkt.z = 10.0f;
     pkt.flags = 10;
-    fn_1_50A90(&pkt, 7, 7, 0x250, 0x136);
-    fn_1_496FC(320.0f, 90.0f);
-    fn_1_49410();
-    fn_1_495C8(1);
-    fn_1_4955C(0.8f, 0.8f);
-    pkt = lbl_1_rodata_26F8;
+    sprite_draw_nine_slice_tiled(&pkt, 7, 7, 0x250, 0x136);
+    font_set_pos(320.0f, 90.0f);
+    font_reset();
+    font_set_align(1);
+    font_set_scale(0.8f, 0.8f);
+    pkt = sprite_default_packet;
     pkt.image = VERSION_SELECT(0x8602, 0x8602, 0x863F);
     pkt.x = 148.0f;
     pkt.y = 148.0f;
     pkt.z = 9.0f;
     pkt.flags = 5;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     for (i = 0; i < 3; i++) {
-        fn_1_49410();
-        fn_1_495C8(0);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        fn_1_4955C(0.6666667f, 0.6666667f);
-        fn_1_4954C(7.0f);
-        fn_1_495B0(0x80000000);
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
+        font_reset();
+        font_set_align(0);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        font_set_scale(0.6666667f, 0.6666667f);
+        font_set_z(7.0f);
+        font_enable_flags(0x80000000);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
             if (i == 0 || i == 2) {
-                fn_1_4955C(0.55f, 0.55f);
+                font_set_scale(0.55f, 0.55f);
             } else {
-                fn_1_4955C(0.6f, 0.6f);
+                font_set_scale(0.6f, 0.6f);
             }
 #else
-            fn_1_4955C(0.6f, 0.6f);
+            font_set_scale(0.6f, 0.6f);
 #endif
-            fn_1_496FC(49.0f, 0x91 + i * 99 + i * 3);
+            font_set_pos(49.0f, 0x91 + i * 99 + i * 3);
         } else {
-            fn_1_496FC(49.0f, i * 100 + 0x93);
+            font_set_pos(49.0f, i * 100 + 0x93);
         }
-        fn_1_4AE0C("%s\n", lbl_3_data_345C[i][lbl_801A66B4]);
+        font_printf("%s\n", emblem_maker_help_text[i][main_language]);
     }
     for (i = 3; i < 9; i++) {
-        fn_1_49410();
-        fn_1_495C8(0);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(8.0f);
-        fn_1_4955C(0.6666667f, 0.6666667f);
-        fn_1_495B0(0x80000000);
-        fn_1_4954C(7.0f);
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
-            fn_1_4955C(0.6f, 0.6f);
-            fn_1_496FC(458.0f, 0x91 + (i - 3) * 40 + (i - 3));
+        font_reset();
+        font_set_align(0);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(8.0f);
+        font_set_scale(0.6666667f, 0.6666667f);
+        font_enable_flags(0x80000000);
+        font_set_z(7.0f);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
+            font_set_scale(0.6f, 0.6f);
+            font_set_pos(458.0f, 0x91 + (i - 3) * 40 + (i - 3));
         } else {
-            fn_1_496FC(458.0f, 0x8f + (i - 3) * 40 + (i - 3));
+            font_set_pos(458.0f, 0x8f + (i - 3) * 40 + (i - 3));
         }
-        fn_1_4AE0C("%s\n", lbl_3_data_345C[i][lbl_801A66B4]);
+        font_printf("%s\n", emblem_maker_help_text[i][main_language]);
     }
-    fn_1_49410();
-    fn_1_494DC(5);
-    fn_1_495C8(1);
-    fn_1_4954C(7.0f);
-    fn_1_496FC(320.0f, 110.0f);
+    font_reset();
+    font_set_type(5);
+    font_set_align(1);
+    font_set_z(7.0f);
+    font_set_pos(320.0f, 110.0f);
 #if VERSION == VERSION_PAL
-    fn_1_4A0D8(lbl_3_data_345C[9][lbl_801A66B4]);
+    font_print(emblem_maker_help_text[9][main_language]);
 #else
-    fn_1_4AE0C("%s", lbl_3_data_345C[9][lbl_801A66B4]);
+    font_printf("%s", emblem_maker_help_text[9][main_language]);
 #endif
 }
 
-u32 fn_3_13D98(const char *path, u8 **out) {
-    u8 header[0x60];
+u32 emblem_maker_load_samples(const char *path, u8 **out) {
+    u8 file[0x60];
     u8 buffer[0x2000] __attribute__((aligned(32)));
     u8 i;
     u32 count;
     u32 size;
 
-    if (fn_1_45730((void *)path, header) != 0) {
-        size = fn_1_45B2C(header);
+    if (load_open((void *)path, file) != 0) {
+        size = load_get_size(file);
         count = size >> 13;
         if (count >= 0xc2) {
             count = 0xc2;
         }
         if (size != 0) {
             for (i = 0; i < count; i++) {
-                lbl_3_bss_A176C[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
-                fn_80008BEC(lbl_3_bss_A176C[i], 0, 0x2000);
-                fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
-                fn_80008BA8(lbl_3_bss_A176C[i], buffer, 0x2000);
+                emblem_maker_samples[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
+                mem_util_set(emblem_maker_samples[i], 0, 0x2000);
+                load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                mem_util_copy(emblem_maker_samples[i], buffer, 0x2000);
             }
-            fn_1_45850(header);
+            load_close(file);
         }
     }
     return count;
 }
 
-u32 fn_3_13EA4(const char *path, u8 **out) {
-    u8 header[0x60];
+u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
+    u8 file[0x60];
     u8 buffer[0x2000] __attribute__((aligned(32)));
     u8 i;
     u8 count;
@@ -505,138 +505,138 @@ u32 fn_3_13EA4(const char *path, u8 **out) {
     u32 size;
 
     count = 0;
-    if (fn_1_45730((void *)path, header) != 0) {
-        size = fn_1_45B2C(header);
+    if (load_open((void *)path, file) != 0) {
+        size = load_get_size(file);
         limit = size >> 13;
         if (limit >= 0x2c) {
             limit = 0x2c;
         }
         if (size != 0) {
             for (i = 0; i < limit; i++) {
-                if ((i == limit - 3 && fn_1_F7BE4(0x15) != 0) ||
-                    (i == limit - 2 && fn_1_F7BE4(0x21) != 0) ||
-                    (i == limit - 1 && fn_1_F7BE4(0x21) != 0) ||
-                    (fn_1_F7BE4(i) != 0)) {
-                    out[count] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
-                    fn_80008BEC(out[count], 0, 0x2000);
-                    fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
-                    fn_80008BA8(out[count], buffer, 0x2000);
+                if ((i == limit - 3 && game_progress_is_car_owned(0x15) != 0) ||
+                    (i == limit - 2 && game_progress_is_car_owned(0x21) != 0) ||
+                    (i == limit - 1 && game_progress_is_car_owned(0x21) != 0) ||
+                    (game_progress_is_car_owned(i) != 0)) {
+                    out[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
+                    mem_util_set(out[count], 0, 0x2000);
+                    load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                    mem_util_copy(out[count], buffer, 0x2000);
                     count++;
                 }
             }
         }
-        fn_1_45850(header);
+        load_close(file);
     }
     return count;
 }
 
-void fn_3_14008(void) {
+void emblem_maker_request_quit(void) {
     EDITOR.flags |= 0x40000000;
 }
 
-u8 *fn_3_1401C(void) {
+u8 *emblem_maker_get_canvas(void) {
     return EDITOR.canvas;
 }
 
-u8 *fn_3_1402C(u8 index) {
-    if (lbl_3_bss_A17CC <= index) {
+u8 *emblem_maker_get_sample(u8 index) {
+    if (emblem_maker_sample_count <= index) {
         return 0;
     }
-    return lbl_3_bss_A176C[index];
+    return emblem_maker_samples[index];
 }
 
-u8 fn_3_14064(void) {
-    return lbl_3_bss_A17CC;
+u8 emblem_maker_get_sample_count(void) {
+    return emblem_maker_sample_count;
 }
 
-EmblemEditor *fn_3_14074(void) {
+EmblemEditor *emblem_maker_get_editor(void) {
     return &EDITOR;
 }
 
-void fn_3_14080(void) {
+void emblem_maker_alloc_undo(void) {
     u8 i = 0;
 
-    lbl_3_bss_A1770 = fn_1_45D0(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
-    lbl_3_bss_A1774 = fn_1_45D0(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
+    emblem_maker_undo_canvases = alloc_from_heap(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
+    emblem_maker_undo_unused_buffers = alloc_from_heap(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
     for (; i < 128; i++) {
-        lbl_3_bss_A1770[i] = fn_1_45D0(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
-        lbl_3_bss_A1774[i] = 0;
-        fn_80008BEC(lbl_3_bss_A1770[i], 0, 0x2000);
-        fn_80008BEC(&lbl_3_bss_A17D4[i], 0, sizeof(lbl_3_bss_A17D4[i]));
-        lbl_3_bss_A17D4[i].canvas = lbl_3_bss_A1770[i];
-        lbl_3_bss_A17D4[i].x = 31;
-        lbl_3_bss_A17D4[i].y = 31;
-        lbl_3_bss_A17D4[i].color = color_picker_get_color();
-        lbl_3_bss_A17D4[i].unk_10 = 0;
+        emblem_maker_undo_canvases[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
+        emblem_maker_undo_unused_buffers[i] = 0;
+        mem_util_set(emblem_maker_undo_canvases[i], 0, 0x2000);
+        mem_util_set(&emblem_maker_undo_entries[i], 0, sizeof(emblem_maker_undo_entries[i]));
+        emblem_maker_undo_entries[i].canvas = emblem_maker_undo_canvases[i];
+        emblem_maker_undo_entries[i].x = 31;
+        emblem_maker_undo_entries[i].y = 31;
+        emblem_maker_undo_entries[i].color = color_picker_get_color();
+        emblem_maker_undo_entries[i].cleared_word = 0;
     }
 }
 
-void fn_3_141A8(u32 flags) {
+void emblem_maker_undo_redo(u32 flags) {
     if (!((flags & 0x80000000) | (flags & 0x40000000))) {
         return;
     }
     if (flags & 0x40000000) {
         flags = 0; /* retail clears the request before the second test */
-        if (EDITOR.unk_1A + 1 == 128) {
-            EDITOR.unk_1A = 0;
+        if (EDITOR.undo_pos + 1 == 128) {
+            EDITOR.undo_pos = 0;
         } else {
-            EDITOR.unk_1A++;
+            EDITOR.undo_pos++;
         }
     }
     if (flags & 0x80000000) {
-        if (EDITOR.unk_1A - 1 < 0) {
-            EDITOR.unk_1A = 127;
+        if (EDITOR.undo_pos - 1 < 0) {
+            EDITOR.undo_pos = 127;
         } else {
-            EDITOR.unk_1A--;
+            EDITOR.undo_pos--;
         }
     }
     if (UNDO.flags & 0x20000000) {
         return;
     }
-    fn_80008BA8(EDITOR.canvas, UNDO.canvas, 0x2000);
+    mem_util_copy(EDITOR.canvas, UNDO.canvas, 0x2000);
     EDITOR.x = UNDO.x;
     EDITOR.y = UNDO.y;
-    color_picker_reset_blend();
+    color_picker_use_custom_color();
     color_picker_set_color(UNDO.color);
 }
 
-void fn_3_142C4(void) {
+void emblem_maker_free_undo(void) {
     u8 i;
 
     for (i = 0; i < 0x80; i++) {
-        if (lbl_3_bss_A1770[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1770[i], "emblem.c", VERSION_SELECT(0x321, 0x326, 0x310));
-            lbl_3_bss_A1770[i] = 0;
+        if (emblem_maker_undo_canvases[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, emblem_maker_undo_canvases[i], "emblem.c", VERSION_SELECT(0x321, 0x326, 0x310));
+            emblem_maker_undo_canvases[i] = 0;
         }
 
-        if (lbl_3_bss_A1774[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1774[i], "emblem.c", VERSION_SELECT(0x326, 0x32b, 0x315));
-            lbl_3_bss_A1774[i] = 0;
+        if (emblem_maker_undo_unused_buffers[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, emblem_maker_undo_unused_buffers[i], "emblem.c", VERSION_SELECT(0x326, 0x32b, 0x315));
+            emblem_maker_undo_unused_buffers[i] = 0;
         }
     }
 
-    if (lbl_3_bss_A1774 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1774, "emblem.c", VERSION_SELECT(0x32e, 0x333, 0x31d));
-        lbl_3_bss_A1774 = 0;
+    if (emblem_maker_undo_unused_buffers != 0) {
+        alloc_free_to_heap(__OSCurrHeap, emblem_maker_undo_unused_buffers, "emblem.c", VERSION_SELECT(0x32e, 0x333, 0x31d));
+        emblem_maker_undo_unused_buffers = 0;
     }
 
-    if (lbl_3_bss_A1770 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_3_bss_A1770, "emblem.c", VERSION_SELECT(0x334, 0x339, 0x323));
-        lbl_3_bss_A1770 = 0;
+    if (emblem_maker_undo_canvases != 0) {
+        alloc_free_to_heap(__OSCurrHeap, emblem_maker_undo_canvases, "emblem.c", VERSION_SELECT(0x334, 0x339, 0x323));
+        emblem_maker_undo_canvases = 0;
     }
 }
 
-u8 fn_3_1441C(void) {
-    return EDITOR.unk_1A == EDITOR.unk_18;
+u8 emblem_maker_is_undo_oldest(void) {
+    return EDITOR.undo_pos == EDITOR.undo_oldest;
 }
 
-u8 fn_3_1443C(void) {
-    return EDITOR.unk_1A == EDITOR.unk_16;
+u8 emblem_maker_is_undo_newest(void) {
+    return EDITOR.undo_pos == EDITOR.undo_newest;
 }
 
-void fn_3_1445C(void) {
+void emblem_maker_push_undo(void) {
     if (!(EDITOR.flags & 0x04000000)) {
-        if (fn_3_14600()) {
+        if (emblem_maker_matches_undo()) {
             return;
         }
     } else {
@@ -644,38 +644,38 @@ void fn_3_1445C(void) {
     }
 
     EDITOR.flags |= 0x10000000;
-    if (EDITOR.unk_1A + 1 == 128) {
-        EDITOR.unk_1A = 0;
+    if (EDITOR.undo_pos + 1 == 128) {
+        EDITOR.undo_pos = 0;
     } else {
-        EDITOR.unk_1A++;
+        EDITOR.undo_pos++;
     }
-    if (EDITOR.unk_1A == EDITOR.unk_16) {
-        if (EDITOR.unk_16 + 1 == 128) {
-            EDITOR.unk_16 = 0;
+    if (EDITOR.undo_pos == EDITOR.undo_newest) {
+        if (EDITOR.undo_newest + 1 == 128) {
+            EDITOR.undo_newest = 0;
         } else {
-            EDITOR.unk_16++;
+            EDITOR.undo_newest++;
         }
     }
-    if (EDITOR.unk_1A != EDITOR.unk_16) {
-        EDITOR.unk_16 = EDITOR.unk_1A;
+    if (EDITOR.undo_pos != EDITOR.undo_newest) {
+        EDITOR.undo_newest = EDITOR.undo_pos;
     }
-    if (EDITOR.unk_18 == EDITOR.unk_16) {
-        EDITOR.unk_18++;
+    if (EDITOR.undo_oldest == EDITOR.undo_newest) {
+        EDITOR.undo_oldest++;
     }
-    if (EDITOR.unk_18 == 127) {
-        EDITOR.unk_18 = 0;
+    if (EDITOR.undo_oldest == 127) {
+        EDITOR.undo_oldest = 0;
     }
-    if (UNDO.unk_C < 0x2000 && UNDO.unk_C != 0) {
+    if (UNDO.restore_skip_gate < 0x2000 && UNDO.restore_skip_gate != 0) {
         UNDO.flags = 0x20000000;
     }
     UNDO.x = EDITOR.x;
     UNDO.y = EDITOR.y;
     UNDO.color = color_picker_get_color();
-    UNDO.tool = fn_3_19C94();
-    fn_80008BA8(UNDO.canvas, EDITOR.canvas, 0x2000);
+    UNDO.tool = toolkit_get_tool();
+    mem_util_copy(UNDO.canvas, EDITOR.canvas, 0x2000);
 }
 
-u8 fn_3_14600(void) {
+u8 emblem_maker_matches_undo(void) {
     if (EDITOR.tool == 11 || EDITOR.tool == 16 || EDITOR.tool == 15) {
         return 0;
     }
@@ -688,5 +688,5 @@ u8 fn_3_14600(void) {
 }
 
 /* empty in retail too */
-void fn_3_146BC(s16 time) {
+void emblem_maker_draw_undo(s16 time) {
 }

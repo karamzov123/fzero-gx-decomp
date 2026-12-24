@@ -15,55 +15,55 @@
 #include "game/effect.h"
 
 #include "game/game_main.h"
-extern u32 lbl_801A63C0;
+extern u32 game_rand_seed;
 
-extern s32 fn_1_66B8(void *arg0, f32 arg1);
-extern u16 fn_1_584AC(void);
-/* one step of the executable's random generator, lbl_801A63C0 */
+extern s32 camera_is_sphere_visible(void *sphere_pos, f32 radius);
+extern u16 effect_rand15(void);
+/* one step of the executable's random generator, game_rand_seed */
 /* a random number in 0..1 */
-#define RAND() ((u16)fn_1_584AC() / 32767.0f)
+#define RAND() ((u16)effect_rand15() / 32767.0f)
 
-/* distance from p to the nearest viewport camera (fn_1_58C4 viewports, fn_1_681C positions) */
+/* distance from p to the nearest view (camera_get_view_count views, camera_get_view_pos positions) */
 static inline f32 nearest_camera(Vec3 *p) {
     Vec3 cam;
     u32 n;
     u32 i;
     f32 best;
 
-    n = fn_1_58C4();
-    fn_1_681C(0, &cam);
-    best = lbl_8006D0B4(mathutil_vec_distance_sq(p, &cam));
+    n = camera_get_view_count();
+    camera_get_view_pos(0, &cam);
+    best = mathutil_sqrt(mathutil_vec_distance_sq(p, &cam));
     for (i = 1; i < n; i++) {
-        fn_1_681C(i, &cam);
-        best = best < lbl_8006D0B4(mathutil_vec_distance_sq(p, &cam)) ? best : lbl_8006D0B4(mathutil_vec_distance_sq(p, &cam));
+        camera_get_view_pos(i, &cam);
+        best = best < mathutil_sqrt(mathutil_vec_distance_sq(p, &cam)) ? best : mathutil_sqrt(mathutil_vec_distance_sq(p, &cam));
     }
     return best;
 }
 
-void bg_lig_spawn_line_particle(Vec3 *a, Vec3 *b, s16 kind) {
+void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind) {
     EffectObject desc;
     f32 s;
 
-    if (fn_1_66B8(a, 4.0f) == 0 && fn_1_66B8(b, 4.0f) == 0) {
+    if (camera_is_sphere_visible(a, 4.0f) == 0 && camera_is_sphere_visible(b, 4.0f) == 0) {
         return;
     }
     if (nearest_camera(a) < 2000.0f || nearest_camera(b) < 2000.0f) {
         return;
     }
     memset(&desc, 0, sizeof(desc));
-    desc.id = 0;
+    desc.car_index = 0;
     desc.type = 0x13;
-    desc.view_mask = 0xFFFF;
+    desc.view_count_mask = 0xFFFF;
     desc.end = *a;
-    desc.unk_94 = *b;
+    desc.per_type_vec_a = *b;
     desc.pos = *b;
     {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
         desc.vel = zero;
     }
     desc.scale = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
-    desc.unk_30 = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
-    desc.unk_B2 = kind;
+    desc.roll_factor = 1.0 + 0.2 * (rand15() / 32767.0f - 0.5);
+    desc.per_type_state = kind;
     s = 0.8f + 0.2f * RAND();
     desc.color.x = 255.0f * (0.5f * (1.0f + s)) / 255.0f;
     desc.color.y = 224.0f * s / 255.0f;
@@ -71,17 +71,17 @@ void bg_lig_spawn_line_particle(Vec3 *a, Vec3 *b, s16 kind) {
     desc.dir.x = 0.8f * (RAND() - 0.5f);
     desc.dir.y = 0.8f * (RAND() - 0.5f);
     desc.dir.z = 0.8f * (RAND() - 0.5f);
-    lbl_8006D668(&desc.dir);
-    desc.unk_AC = 20;
-    fn_1_58E3C(&desc);
+    mathutil_vec_normalize_len(&desc.dir);
+    desc.per_type_short_a = 20;
+    effect_spawn(&desc);
 }
 
 /* LOST CODE (docs/LOST_CODE.md): a function that seems to spawn particles is gone. Only its vectors and numbers are
  * left.
  * STRIPPED-FUNCTION STAND-IN, not original code.
  * Retail .rodata 0x63C8..0x643B holds pooled aggregates and literals from dead-stripped
- * particle spawner(s) between bg_lig_spawn_line_particle and bg_lig_spawn_spark_particle (800.0f, 60.0f and 182.04444885253906
- * are reused by bg_lig_spawn_spark_particle). The linker strips these functions (strip_allow.txt). */
+ * particle spawner(s) between bg_lig_spawn_thunder and bg_lig_spawn_smoke (800.0f, 60.0f and 182.04444885253906
+ * are reused by bg_lig_spawn_smoke). The linker strips these functions (strip_allow.txt). */
 void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *out_f) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
     Vec3 zero = {0.0f, 0.0f, 0.0f};
@@ -104,7 +104,7 @@ void bg_lig_b_stripped_spawner_a(Vec3 *out_up, Vec3 *out_zero, f64 *out_d, f32 *
 
 /* LOST CODE (docs/LOST_CODE.md): a second function of the same kind is gone. Only one vector is left.
  * STRIPPED-FUNCTION STAND-IN, not original code (see bg_lig_b_stripped_spawner_a).
- * Measured: an unused initialised vector in bg_lig_spawn_spark_particle leaves the same image. With bg_lig_spawn_spark_particle's zero vector it would
+ * Measured: an unused initialised vector in bg_lig_spawn_smoke leaves the same image. With bg_lig_spawn_smoke's zero vector it would
  * repeat the up and zero pair of bg_lig_b_stripped_spawner_a, but no function in retail shows such an unused vector. */
 void bg_lig_b_stripped_spawner_b(Vec3 *out_up) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
@@ -118,7 +118,7 @@ static inline Vec3 zero_vec(void) {
 }
 
 
-void bg_lig_spawn_spark_particle(Vec3 *pos, f32 scale) {
+void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
     EffectObject desc;
     f32 pos_range = 10.0f;
     f32 vel_range = 0.02f;
@@ -127,19 +127,19 @@ void bg_lig_spawn_spark_particle(Vec3 *pos, f32 scale) {
     f64 rise;
     u8 n;
 
-    if (lbl_801A66A0 % 20 == 0) {
-        if (fn_1_66B8(pos, 20.0f * scale) != 0) {
+    if (game_frame_count % 20 == 0) {
+        if (camera_is_sphere_visible(pos, 20.0f * scale) != 0) {
             if (nearest_camera(pos) > 800.0f) {
                 return;
             }
             memset(&desc, 0, sizeof(desc));
-            desc.id = 0;
+            desc.car_index = 0;
             desc.type = 13;
-            desc.view_mask = 0xFFFF;
+            desc.view_count_mask = 0xFFFF;
             rise = 0.09;
             rise *= scale;
             speed = rise;
-            desc.model = lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
+            desc.model = effect_models->entries[EFFECT_MODEL_45].model;
             n = 1;
             while (n != 0) {
                 desc.pos = *pos;
@@ -151,7 +151,7 @@ void bg_lig_spawn_spark_particle(Vec3 *pos, f32 scale) {
                 desc.vel.x += vel_range * (RAND() - 0.5);
                 desc.vel.z += vel_range * (RAND() - 0.5);
                 desc.vel.y += 0.1 + speed * RAND();
-                desc.unk_B2 = 14;
+                desc.per_type_state = 14;
                 desc.pos.x -= desc.vel.x;
                 desc.pos.y -= desc.vel.y;
                 desc.pos.z -= desc.vel.z;
@@ -163,8 +163,8 @@ void bg_lig_spawn_spark_particle(Vec3 *pos, f32 scale) {
                 desc.color.z = 255.0f * tint / 255.0f;
                 desc.end.x = 0.05 + 0.02 * RAND();
                 desc.end.y = 0.2f;
-                desc.unk_AC = 182.04444885253906 * (RAND() - 0.5);
-                fn_1_58E3C(&desc);
+                desc.per_type_short_a = 182.04444885253906 * (RAND() - 0.5);
+                effect_spawn(&desc);
                 n--;
             }
         }

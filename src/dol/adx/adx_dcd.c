@@ -278,7 +278,7 @@ s32 ADX_ScanInfoCode(const u8 *buffer, s32 length, s16 *data_length) {
 
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
-extern f64 fn_80087E80(f64 value);
+extern f64 cos_double(f64 value);
 
 void ADX_GetCoefficient(s32 cutoff, s32 sample_rate, s16 *coefficient0, s16 *coefficient1) {
     f32 v;
@@ -286,7 +286,7 @@ void ADX_GetCoefficient(s32 cutoff, s32 sample_rate, s16 *coefficient0, s16 *coe
     f32 d;
     f32 e;
     f32 t;
-    ang = (f32)fn_80087E80(6.28318548f * (f32)cutoff / (f32)sample_rate);
+    ang = (f32)cos_double(6.28318548f * (f32)cutoff / (f32)sample_rate);
     d = sqrtf(2.0f) - ang;
     e = sqrtf(2.0f) - 1.0f;
     v = sqrtf((d + e) * (d - e));
@@ -296,8 +296,8 @@ void ADX_GetCoefficient(s32 cutoff, s32 sample_rate, s16 *coefficient0, s16 *coe
 }
 
 /* ADX_SetDecodeSteAsMonoSw */
-s32 lbl_8017B028;
+s32 adx_decode_ste_as_mono_sw;
 
-void fn_80046F7C(u32 value) {
-    lbl_8017B028 = value;
+void ADX_SetDecodeSteAsMonoSw(u32 value) {
+    adx_decode_ste_as_mono_sw = value;
 }

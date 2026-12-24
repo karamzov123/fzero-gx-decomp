@@ -7,48 +7,48 @@
 /* The customize scene's shared state, defined in customize.c. */
 typedef struct CustomizeState {
     u32 flags;
-    s16 unk_4;
+    s16 top_menu_item;
     s16 controller;
-    s16 index;
+    s16 garage_slot;
     s16 language; /* 5 is Japanese, 0 English */
-    s16 unk_C;
-    s16 choice[11]; /* indexed by unk_C */
+    s16 menu_level;
+    s16 choice[11]; /* indexed by menu_level */
     u32 status;     /* 0x80000000 while a transition runs, the lower bits say which */
-    s16 unk_28;
-    s16 timer; /* of the transition, out of duration; negative for one that moves back */
-    s16 duration;
+    s16 anim_step;
+    s16 anim_pos; /* of the transition, out of duration; negative for one that moves back */
+    s16 anim_end;
     u8 pad_2E[2];
 } CustomizeState;
 
 /* an entry record */
 typedef struct CustomizeEntry {
     u8 pad_0[0x324];
-    s32 value;
+    s32 archive_id;
     u8 pad_328[0x68];
     u32 flags;
     u8 pad_394[0xC];
-    CarPart *unk_3A0;
-    void *unk_3A4;
+    CarPart *parts;
+    void *emblem_models;
     u8 pad_3A8[0x12];
-    s16 unk_3BA;
+    s16 lod;
     u8 pad_3BC[0x84];
 } CustomizeEntry;
 
 /* a machine model being shown */
 typedef struct CustomizeModel {
     CustomizeEntry *entry;
-    u8 unk_4;
+    u8 part_count;
     u8 pad_5[7];
-    u32 unk_C;
+    u32 flags;
     u8 pad_10[0x10420 - 0x10];
-    u32 unk_10420;
-    int (*unk_10424)(void *);
-    void (*unk_10428)(void *, void *, f32);
-    void (*unk_1042C)(void *, void *);
+    u32 should_skip;
+    int (*can_draw)(void *);
+    void (*render)(void *, void *, f32);
+    void (*draw)(void *, void *);
     u8 pad_10430[0x10];
 } CustomizeModel;
 
-/* a part record of the shop, filled by fn_1_14E9E4 */
+/* a part record of the shop, filled by parts_get_info */
 typedef struct CustomizeItem {
     s16 id;
     s16 kind;
@@ -58,11 +58,11 @@ typedef struct CustomizeItem {
     u8 pad_C[4];
 } CustomizeItem;
 
-extern CustomizeState lbl_3_bss_F0;
-extern CustomizeEntry *lbl_3_bss_20854;
-extern CustomizeEntry lbl_3_bss_20860[4];
-extern CustomizeModel lbl_3_bss_2C7C0[4];
-extern CustomizeItem lbl_3_bss_6D8C0[75];
-extern CustomizeItem lbl_3_bss_7E6F0[75];
+extern CustomizeState customize_state;
+extern CustomizeEntry *customize_car_models;
+extern CustomizeEntry customize_garage_car_models[4];
+extern CustomizeModel customize_garage_projections[4];
+extern CustomizeItem customize_part_infos[75];
+extern CustomizeItem customize_shop_parts[75];
 
 #endif

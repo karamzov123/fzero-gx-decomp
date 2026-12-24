@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* The cup that is being raced (game.c). */
-u8 fn_1_3FC9C(void);
+/* The class chosen for the Grand Prix, 0-3 (game.c). */
+u8 game_get_class(void);
 
 #endif

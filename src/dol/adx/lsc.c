@@ -13,7 +13,7 @@ struct LSCStatCallback {
     void *argument;
 };
 
-struct LSCStatCallback lbl_80188A78;
+struct LSCStatCallback lsc_stat_callback;
 
 extern LSCObject lsc_obj[LSC_MAX_OBJECTS];
 
@@ -32,12 +32,12 @@ void LSC_SetLpFlg(LSCObject *lsc, s32 loop) {
 }
 
 void LSC_CallStatFunc(void) {
-    if (lbl_80188A78.func != NULL) {
-        lbl_80188A78.func(lbl_80188A78.object, lbl_80188A78.argument);
+    if (lsc_stat_callback.func != NULL) {
+        lsc_stat_callback.func(lsc_stat_callback.object, lsc_stat_callback.argument);
     }
 }
 
-s32 fn_800567AC(LSCObject *lsc) {
+s32 LSC_GetFlowLimit(LSCObject *lsc) {
     if (lsc == NULL) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return -1;
@@ -55,7 +55,7 @@ void LSC_SetFlowLimit(LSCObject *lsc, s32 limit) {
     }
 }
 
-s32 fn_80056850(LSCObject *lsc, s32 stream_id) {
+s32 LSC_GetStmRdSct(LSCObject *lsc, s32 stream_id) {
     s32 i;
 
     if (lsc == NULL) {
@@ -74,7 +74,7 @@ s32 fn_80056850(LSCObject *lsc, s32 stream_id) {
     return lsc->stream_info[i].read_sectors;
 }
 
-s32 fn_80056950(LSCObject *lsc, s32 stream_id) {
+s32 LSC_GetStmStat(LSCObject *lsc, s32 stream_id) {
     s32 i;
 
     if (lsc == NULL) {
@@ -93,7 +93,7 @@ s32 fn_80056950(LSCObject *lsc, s32 stream_id) {
     return lsc->stream_info[i].state;
 }
 
-const char *fn_80056A50(LSCObject *lsc, s32 stream_id) {
+const char *LSC_GetStmFname(LSCObject *lsc, s32 stream_id) {
     s32 i;
 
     if (lsc == NULL) {
@@ -112,7 +112,7 @@ const char *fn_80056A50(LSCObject *lsc, s32 stream_id) {
     return lsc->stream_info[i].filename;
 }
 
-s32 fn_80056B50(LSCObject *lsc, s32 index) {
+s32 LSC_GetStmId(LSCObject *lsc, s32 index) {
     if (lsc == NULL) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return -1;
@@ -163,8 +163,7 @@ static inline void lsc_ResetEntries(LSCObject *lsc) {
     }
 }
 
-/* LSC_Stop */
-void fn_80056CD0(LSCObject *lsc) {
+void LSC_Stop(LSCObject *lsc) {
     if (lsc == NULL) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return;
@@ -190,7 +189,7 @@ void LSC_Start(LSCObject *lsc) {
     }
     LSC_LockCrs(&critical_state);
     if (lsc->state != 0) {
-        fn_80056CD0(lsc);
+        LSC_Stop(lsc);
     }
     if (lsc->stream_count > 0) {
         lsc->state = 2;
@@ -258,7 +257,7 @@ void LSC_SetStmHndl(LSCObject *lsc, ADXStream *stream) {
 
 void LSC_Destroy(LSCObject *lsc) {
     if (lsc != NULL) {
-        fn_80056CD0(lsc);
+        LSC_Stop(lsc);
         lsc->used = 0;
         memset(lsc, 0, sizeof(LSCObject));
     }

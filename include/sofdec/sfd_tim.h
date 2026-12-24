@@ -13,7 +13,7 @@ typedef struct SfdTimeCode {
     s32 frame_offset;
 } SfdTimeCode;
 
-extern const s32 lbl_12_rodata_E10[9];
+extern const s32 SFTIM_prate[9];
 void SFTIM_Tc2Time(SfdTimeCode *timecode, s32 *value, s32 *scale);
 
 #endif

@@ -9,52 +9,52 @@ typedef struct RelModule {
     void *bss;
 } RelModule;
 
-extern u32 fn_1_451C(void);
-extern void fn_1_A5AA0(const char *path, RelModule *rel);
-extern void rel_unlink_module(RelModule *rel);
+extern u32 alloc_recreate_main_heap(void);
+extern void rel_load_module(const char *path, RelModule *rel);
+extern void RelDest(RelModule *rel);
 
-char *lbl_1_data_35A70[18] = {
+char *rel_loader_module_names[18] = {
     "advertise", "sel", "", "option", "test", "customize", "car_colchg", "acsetup", "movie",
     "story", "title", "testmode", "replay", "pilotpoint", "winning", "profile", "interview", "",
 };
 
-u32 lbl_1_bss_71670;
-RelModule lbl_1_bss_71674;
-void (*lbl_1_bss_7167C)(void);
-void (*lbl_1_bss_71680)(void);
-void (*lbl_1_bss_71684)(void);
-void (*lbl_1_bss_71688)(void);
-void (*lbl_1_bss_7168C)(void);
+u32 rel_loader_main_heap;
+RelModule rel_loader_module;
+void (*rel_loader_mode_main)(void);
+void (*rel_loader_mode_draw)(void);
+void (*rel_loader_submode_init)(void);
+void (*rel_loader_submode_main)(void);
+void (*rel_loader_submode_exit)(void);
 
 // Initialize the driver state and format its startup data.
 void rel_loader_load(void) {
     char buffer[0x48];
 
-    lbl_1_bss_71670 = fn_1_451C();
-    sprintf(buffer, VERSION_SELECT("fze.%s.rel", "fzp.%s.rel", "fz.%s.rel"), lbl_1_data_35A70[lbl_1_bss_960]);
-    fn_1_A5AA0(buffer, &lbl_1_bss_71674);
+    rel_loader_main_heap = alloc_recreate_main_heap();
+    sprintf(buffer, VERSION_SELECT("fze.%s.rel", "fzp.%s.rel", "fz.%s.rel"), rel_loader_module_names[mode_current]);
+    rel_load_module(buffer, &rel_loader_module);
 }
 
-void rel_loader_call_hook_0(void) {
-    lbl_1_bss_7167C();
+void rel_loader_call_mode_main(void) {
+    rel_loader_mode_main();
 }
 
-void rel_loader_call_hook_1(void) {
-    lbl_1_bss_71680();
+void rel_loader_call_mode_draw(void) {
+    rel_loader_mode_draw();
 }
 
 void rel_loader_unload(void) {
-    rel_unlink_module(&lbl_1_bss_71674);
+    RelDest(&rel_loader_module);
 }
 
-void rel_loader_call_hook_2(void) {
-    lbl_1_bss_71684();
+void rel_loader_call_submode_init(void) {
+    rel_loader_submode_init();
 }
 
-void rel_loader_scene_main(void) {
-    lbl_1_bss_71688();
+void rel_loader_call_submode_main(void) {
+    rel_loader_submode_main();
 }
 
-void rel_loader_call_hook_3(void) {
-    lbl_1_bss_7168C();
+void rel_loader_call_submode_exit(void) {
+    rel_loader_submode_exit();
 }

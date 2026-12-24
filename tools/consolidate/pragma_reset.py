@@ -2,7 +2,7 @@
 
 A block that sets `#pragma KIND off` (or on, or N) without a matching `#pragma KIND reset` leaks
 the setting into every later block of the same compile.  Each function builds as its own unit
-today, so the leak is invisible until the TU collapses (it cost fn_1_11E98 its `fmadds` in
+today, so the leak is invisible until the TU collapses (it cost live_camera_init_rival_shot its `fmadds` in
 live_camera.c).  For each unit this walks its blocks in compile order, tracking a stack of settings
 per pragma kind (`reset` pops one), and rewrites the blocks so that:
 

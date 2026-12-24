@@ -45,8 +45,8 @@ typedef struct MemPoolObj {
     FixStart fix_start[6];
 } MemPoolObj;
 
-MemPoolObj lbl_801A3380 __attribute__((aligned(8))); /* protopool */
-u8 lbl_801A6DD8 __attribute__((aligned(8)));         /* protopool initialized */
+MemPoolObj protopool __attribute__((aligned(8))); /* protopool */
+u8 protopool_init __attribute__((aligned(8)));         /* protopool initialized */
 
 static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
 
@@ -465,12 +465,12 @@ static void init_pool_obj(MemPoolObj *pool) {
 }
 
 static MemPoolObj *get_malloc_pool(void) {
-    if (!lbl_801A6DD8) {
-        init_pool_obj(&lbl_801A3380);
-        lbl_801A6DD8 = 1;
+    if (!protopool_init) {
+        init_pool_obj(&protopool);
+        protopool_init = 1;
     }
 
-    return &lbl_801A3380;
+    return &protopool;
 }
 
 void *allocate_from_fixed_pools(MemPoolObj *pool, unsigned long size) {

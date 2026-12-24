@@ -5,7 +5,7 @@
 #include "rel/main_rel/bitmap_resource.h"
 #include "rel/main_rel/load.h"
 
-s32 lbl_1_data_67F0[15][10][2] __attribute__((aligned(8))) = {
+s32 load_mode_bitmap_sets[15][10][2] __attribute__((aligned(8))) = {
     {{-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
     {{154, 0}, {160, 0}, {155, 0}, {158, 0}, {159, 0}, {149, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}},
     {{187, 1}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
@@ -23,13 +23,13 @@ s32 lbl_1_data_67F0[15][10][2] __attribute__((aligned(8))) = {
     {{161, 0}, {148, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
 };
 
-BitmapHeap lbl_1_data_6CA0[3] __attribute__((aligned(8))) = {
+BitmapHeap bitmap_heaps[3] __attribute__((aligned(8))) = {
     {-1, NULL, 0},
     {-1, NULL, 0x118C30},
     {-1, NULL, 0x33450},
 };
 
-BitmapResource lbl_1_data_FCD4[188] __attribute__((aligned(4))) = {
+BitmapResource bitmap_records[188] __attribute__((aligned(4))) = {
 {
     0x00000000U,
     {"bmp_e/bmp_com.tpl.lz", "bmp_g/bmp_com.tpl.lz", "bmp_f/bmp_com.tpl.lz", "bmp_s/bmp_com.tpl.lz", "bmp_i/bmp_com.tpl.lz", "bmp/bmp_com.tpl.lz", "BMP_COM"},
@@ -1160,7 +1160,7 @@ BitmapResource lbl_1_data_FCD4[188] __attribute__((aligned(4))) = {
 }
 };
 
-const char *lbl_1_data_11BA8[] __attribute__((aligned(8))) = {
+const char *bitmap_com_image_names[] __attribute__((aligned(8))) = {
     "bmp_com_cursor",
     "bmp_com_icon_memca",
     "bmp_com_window",
@@ -1182,14 +1182,14 @@ const char *lbl_1_data_11BA8[] __attribute__((aligned(8))) = {
     "bmp_white_mask8x8"
 };
 
-const char *lbl_1_data_11C3C[] __attribute__((aligned(4))) = {
+const char *bitmap_adv_image_names[] __attribute__((aligned(4))) = {
     "bmp_adv_chosaku",
     "bmp_adv_logo_gc_s",
     "bmp_adv_start",
     "bmp_adv_logo_gc_w_s"
 };
 
-const char *lbl_1_data_11DA8[] __attribute__((aligned(8))) = {
+const char *bitmap_advac_image_names[] __attribute__((aligned(8))) = {
     "bmp_advac_credit",
     "bmp_advac_credit_num",
     "bmp_advac_logo_ac",
@@ -1208,653 +1208,653 @@ const char *lbl_1_data_11DA8[] __attribute__((aligned(8))) = {
     "bmp_advac_logo_ac_w_s"
 };
 
-const char *lbl_1_data_11E24[] __attribute__((aligned(4))) = {
+const char *bitmap_advgc_image_names[] __attribute__((aligned(4))) = {
     "bmp_advgc_logo_gc",
     "bmp_advgc_hardware",
     "bmp_advgc_logo_gc_w"
 };
 
-const char *lbl_1_data_11E44[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_arobin_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_arobin"
 };
 
-const char *lbl_1_data_11E58[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_bbull_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_bbull"
 };
 
-const char *lbl_1_data_11E70[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_bfalcon_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_bfalcon"
 };
 
-const char *lbl_1_data_11E84[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_bfang_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_bfang"
 };
 
-const char *lbl_1_data_11E98[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_cbear_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_cbear"
 };
 
-const char *lbl_1_data_11EB0[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_custom_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_custom"
 };
 
-const char *lbl_1_data_11EC4[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_danc_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_danc"
 };
 
-const char *lbl_1_data_11ED8[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_darks_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_darks"
 };
 
-const char *lbl_1_data_11EEC[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_dclaw_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_dclaw"
 };
 
-const char *lbl_1_data_11F00[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_fats_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_fats"
 };
 
-const char *lbl_1_data_11F18[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_fsting_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_fsting"
 };
 
-const char *lbl_1_data_11F2C[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_gfox_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_gfox"
 };
 
-const char *lbl_1_data_11F40[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_gpan_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_gpan"
 };
 
-const char *lbl_1_data_11F54[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_gstar_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_gstar"
 };
 
-const char *lbl_1_data_11F68[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_gtaxi_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_gtaxi"
 };
 
-const char *lbl_1_data_11F7C[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_hhawk_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_hhawk"
 };
 
-const char *lbl_1_data_11F94[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_hspeed_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_hspeed"
 };
 
-const char *lbl_1_data_11FAC[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_itiger_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_itiger"
 };
 
-const char *lbl_1_data_11FC0[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_kmete_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_kmete"
 };
 
-const char *lbl_1_data_11FD4[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_lwy_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_lwy"
 };
 
-const char *lbl_1_data_11FE8[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_mgull_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_mgull"
 };
 
-const char *lbl_1_data_11FFC[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_mhurr_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_mhurr"
 };
 
-const char *lbl_1_data_12010[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_mty_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_mty"
 };
 
-const char *lbl_1_data_12024[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_mwolf_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_mwolf"
 };
 
-const char *lbl_1_data_12038[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_nthun_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_nthun"
 };
 
-const char *lbl_1_data_1204C[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_pinks_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_pinks"
 };
 
-const char *lbl_1_data_12064[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_prabbit_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_prabbit"
 };
 
-const char *lbl_1_data_12078[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_qmete_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_qmete"
 };
 
-const char *lbl_1_data_1208C[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_rainp_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_rainp"
 };
 
-const char *lbl_1_data_120A0[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_rgaze_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_rgaze"
 };
 
-const char *lbl_1_data_120B4[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_rrock_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_rrock"
 };
 
-const char *lbl_1_data_120C8[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_sang_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_sang"
 };
 
-const char *lbl_1_data_120DC[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_scarp_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_scarp"
 };
 
-const char *lbl_1_data_120F0[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_smoon_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_smoon"
 };
 
-const char *lbl_1_data_12104[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_sphan_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_sphan"
 };
 
-const char *lbl_1_data_12118[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_spira_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_spira"
 };
 
-const char *lbl_1_data_1212C[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_srat_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_srat"
 };
 
-const char *lbl_1_data_12140[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_tnori_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_tnori"
 };
 
-const char *lbl_1_data_12154[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_wboar_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_wboar"
 };
 
-const char *lbl_1_data_12168[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_wcat_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_wcat"
 };
 
-const char *lbl_1_data_12180[] __attribute__((aligned(8))) = {
+const char *bitmap_cardt_wgoose_image_names[] __attribute__((aligned(8))) = {
     "bmp_cardt_wgoose"
 };
 
-const char *lbl_1_data_12194[] __attribute__((aligned(4))) = {
+const char *bitmap_cardt_wwasp_image_names[] __attribute__((aligned(4))) = {
     "bmp_cardt_wwasp"
 };
 
-const char *lbl_1_data_121B0[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_arobin_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_arobin"
 };
 
-const char *lbl_1_data_121CC[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_bbull_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_bbull"
 };
 
-const char *lbl_1_data_121E8[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_bfalcon_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_bfalcon"
 };
 
-const char *lbl_1_data_12204[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_bfang_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_bfang"
 };
 
-const char *lbl_1_data_12220[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_cbear_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_cbear"
 };
 
-const char *lbl_1_data_1223C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_danc_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_danc"
 };
 
-const char *lbl_1_data_12258[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_darks_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_darks"
 };
 
-const char *lbl_1_data_12274[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_dclaw_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_dclaw"
 };
 
-const char *lbl_1_data_12290[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_fats_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_fats"
 };
 
-const char *lbl_1_data_122AC[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_fsting_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_fsting"
 };
 
-const char *lbl_1_data_122C8[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_gfox_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_gfox"
 };
 
-const char *lbl_1_data_122E4[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_gpan_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_gpan"
 };
 
-const char *lbl_1_data_12300[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_gstar_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_gstar"
 };
 
-const char *lbl_1_data_1231C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_gtaxi_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_gtaxi"
 };
 
-const char *lbl_1_data_12338[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_hhawk_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_hhawk"
 };
 
-const char *lbl_1_data_12354[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_hspeed_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_hspeed"
 };
 
-const char *lbl_1_data_12370[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_itiger_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_itiger"
 };
 
-const char *lbl_1_data_1238C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_kmete_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_kmete"
 };
 
-const char *lbl_1_data_123A4[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_lwy_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_lwy"
 };
 
-const char *lbl_1_data_123C0[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_mgull_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_mgull"
 };
 
-const char *lbl_1_data_123DC[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_mhurr_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_mhurr"
 };
 
-const char *lbl_1_data_123F4[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_mty_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_mty"
 };
 
-const char *lbl_1_data_12410[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_mwolf_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_mwolf"
 };
 
-const char *lbl_1_data_1242C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_nthun_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_nthun"
 };
 
-const char *lbl_1_data_12448[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_pinks_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_pinks"
 };
 
-const char *lbl_1_data_12464[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_prabbit_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_prabbit"
 };
 
-const char *lbl_1_data_12480[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_qmete_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_qmete"
 };
 
-const char *lbl_1_data_1249C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_rainp_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_rainp"
 };
 
-const char *lbl_1_data_124B8[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_rgaze_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_rgaze"
 };
 
-const char *lbl_1_data_124D4[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_rrock_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_rrock"
 };
 
-const char *lbl_1_data_124F0[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_sang_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_sang"
 };
 
-const char *lbl_1_data_1250C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_scarp_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_scarp"
 };
 
-const char *lbl_1_data_12528[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_smoon_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_smoon"
 };
 
-const char *lbl_1_data_12544[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_sphan_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_sphan"
 };
 
-const char *lbl_1_data_12560[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_spira_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_spira"
 };
 
-const char *lbl_1_data_1257C[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_srat_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_srat"
 };
 
-const char *lbl_1_data_12598[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_tnori_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_tnori"
 };
 
-const char *lbl_1_data_125B4[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_wboar_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_wboar"
 };
 
-const char *lbl_1_data_125D0[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_wcat_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_wcat"
 };
 
-const char *lbl_1_data_125EC[] __attribute__((aligned(4))) = {
+const char *bitmap_carname_wgoose_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_carname_wgoose"
 };
 
-const char *lbl_1_data_12608[] __attribute__((aligned(8))) = {
+const char *bitmap_carname_wwasp_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel_carname_wwasp"
 };
 
-const char *lbl_1_data_1265C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_arrow_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_arrow0",
     "bmp_chara_arrow1",
     "bmp_chara_arrow2",
     "bmp_chara_arrow3"
 };
 
-const char *lbl_1_data_126AC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_baba_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_baba0",
     "bmp_chara_baba1",
     "bmp_chara_baba2",
     "bmp_chara_baba3"
 };
 
-const char *lbl_1_data_1270C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_beastman_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_beastman0",
     "bmp_chara_beastman1",
     "bmp_chara_beastman2",
     "bmp_chara_beastman3"
 };
 
-const char *lbl_1_data_1276C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_billy_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_billy0",
     "bmp_chara_billy1",
     "bmp_chara_billy2",
     "bmp_chara_billy3"
 };
 
-const char *lbl_1_data_127CC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_blood_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_blood0",
     "bmp_chara_blood1",
     "bmp_chara_blood2",
     "bmp_chara_blood3"
 };
 
-const char *lbl_1_data_1281C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_boss_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_boss0",
     "bmp_chara_boss1",
     "bmp_chara_boss2",
     "bmp_chara_boss3"
 };
 
-const char *lbl_1_data_1287C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_clash_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_clash0",
     "bmp_chara_clash1",
     "bmp_chara_clash2",
     "bmp_chara_clash3"
 };
 
-const char *lbl_1_data_128CC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_dai_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_dai0",
     "bmp_chara_dai1",
     "bmp_chara_dai2",
     "bmp_chara_dai3"
 };
 
-const char *lbl_1_data_1292C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_daigoroh_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_daigoroh0",
     "bmp_chara_daigoroh1",
     "bmp_chara_daigoroh2",
     "bmp_chara_daigoroh3"
 };
 
-const char *lbl_1_data_1298C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_digiboy_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_digiboy0",
     "bmp_chara_digiboy1",
     "bmp_chara_digiboy2",
     "bmp_chara_digiboy3"
 };
 
-const char *lbl_1_data_129DC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_don_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_don0",
     "bmp_chara_don1",
     "bmp_chara_don2",
     "bmp_chara_don3"
 };
 
-const char *lbl_1_data_12A2C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_draq_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_draq0",
     "bmp_chara_draq1",
     "bmp_chara_draq2",
     "bmp_chara_draq3"
 };
 
-const char *lbl_1_data_12A7C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_ead_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_ead0",
     "bmp_chara_ead1",
     "bmp_chara_ead2",
     "bmp_chara_ead3"
 };
 
-const char *lbl_1_data_12ADC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_falcon_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_falcon0",
     "bmp_chara_falcon1",
     "bmp_chara_falcon2",
     "bmp_chara_falcon3"
 };
 
-const char *lbl_1_data_12B3C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_gazelle_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_gazelle0",
     "bmp_chara_gazelle1",
     "bmp_chara_gazelle2",
     "bmp_chara_gazelle3"
 };
 
-const char *lbl_1_data_12B8C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_gen_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_gen0",
     "bmp_chara_gen1",
     "bmp_chara_gen2",
     "bmp_chara_gen3"
 };
 
-const char *lbl_1_data_12BDC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_goma_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_goma0",
     "bmp_chara_goma1",
     "bmp_chara_goma2",
     "bmp_chara_goma3"
 };
 
-const char *lbl_1_data_12C3C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_gordon_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_gordon0",
     "bmp_chara_gordon1",
     "bmp_chara_gordon2",
     "bmp_chara_gordon3"
 };
 
-const char *lbl_1_data_12C9C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_goroh_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_goroh0",
     "bmp_chara_goroh1",
     "bmp_chara_goroh2",
     "bmp_chara_goroh3"
 };
 
-const char *lbl_1_data_12CFC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_guster_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_guster0",
     "bmp_chara_guster1",
     "bmp_chara_guster2",
     "bmp_chara_guster3"
 };
 
-const char *lbl_1_data_12D4C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_jack_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_jack0",
     "bmp_chara_jack1",
     "bmp_chara_jack2",
     "bmp_chara_jack3"
 };
 
-const char *lbl_1_data_12DAC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_james_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_james0",
     "bmp_chara_james1",
     "bmp_chara_james2",
     "bmp_chara_james3"
 };
 
-const char *lbl_1_data_12DFC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_jody_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_jody0",
     "bmp_chara_jody1",
     "bmp_chara_jody2",
     "bmp_chara_jody3"
 };
 
-const char *lbl_1_data_12E4C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_kate_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_kate0",
     "bmp_chara_kate1",
     "bmp_chara_kate2",
     "bmp_chara_kate3"
 };
 
-const char *lbl_1_data_12E9C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_leon_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_leon0",
     "bmp_chara_leon1",
     "bmp_chara_leon2",
     "bmp_chara_leon3"
 };
 
-const char *lbl_1_data_12EEC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_lily_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_lily0",
     "bmp_chara_lily1",
     "bmp_chara_lily2",
     "bmp_chara_lily3"
 };
 
-const char *lbl_1_data_12F4C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_michael_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_michael0",
     "bmp_chara_michael1",
     "bmp_chara_michael2",
     "bmp_chara_michael3"
 };
 
-const char *lbl_1_data_12F9C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_mrs_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_mrs0",
     "bmp_chara_mrs1",
     "bmp_chara_mrs2",
     "bmp_chara_mrs3"
 };
 
-const char *lbl_1_data_12FFC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_neelsen_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_neelsen0",
     "bmp_chara_neelsen1",
     "bmp_chara_neelsen2",
     "bmp_chara_neelsen3"
 };
 
-const char *lbl_1_data_1305C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_octman_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_octman0",
     "bmp_chara_octman1",
     "bmp_chara_octman2",
     "bmp_chara_octman3"
 };
 
-const char *lbl_1_data_130AC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_pico_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_pico0",
     "bmp_chara_pico1",
     "bmp_chara_pico2",
     "bmp_chara_pico3"
 };
 
-const char *lbl_1_data_130FC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_pj_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_pj0",
     "bmp_chara_pj1",
     "bmp_chara_pj2",
     "bmp_chara_pj3"
 };
 
-const char *lbl_1_data_1315C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_prisia_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_prisia0",
     "bmp_chara_prisia1",
     "bmp_chara_prisia2",
     "bmp_chara_prisia3"
 };
 
-const char *lbl_1_data_131AC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_qqq_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_qqq0",
     "bmp_chara_qqq1",
     "bmp_chara_qqq2",
     "bmp_chara_qqq3"
 };
 
-const char *lbl_1_data_131FC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_rex_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_rex0",
     "bmp_chara_rex1",
     "bmp_chara_rex2",
     "bmp_chara_rex3"
 };
 
-const char *lbl_1_data_1325C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_roger_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_roger0",
     "bmp_chara_roger1",
     "bmp_chara_roger2",
     "bmp_chara_roger3"
 };
 
-const char *lbl_1_data_132AC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_san_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_san0",
     "bmp_chara_san1",
     "bmp_chara_san2",
     "bmp_chara_san3"
 };
 
-const char *lbl_1_data_1330C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_shadow_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_shadow0",
     "bmp_chara_shadow1",
     "bmp_chara_shadow2",
     "bmp_chara_shadow3"
 };
 
-const char *lbl_1_data_1336C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_sherlock_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_sherlock0",
     "bmp_chara_sherlock1",
     "bmp_chara_sherlock2",
     "bmp_chara_sherlock3"
 };
 
-const char *lbl_1_data_133BC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_shio_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_shio0",
     "bmp_chara_shio1",
     "bmp_chara_shio2",
     "bmp_chara_shio3"
 };
 
-const char *lbl_1_data_1341C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_spade_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_spade0",
     "bmp_chara_spade1",
     "bmp_chara_spade2",
     "bmp_chara_spade3"
 };
 
-const char *lbl_1_data_1347C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_stewart_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_stewart0",
     "bmp_chara_stewart1",
     "bmp_chara_stewart2",
     "bmp_chara_stewart3"
 };
 
-const char *lbl_1_data_134DC[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_tanaka_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_tanaka0",
     "bmp_chara_tanaka1",
     "bmp_chara_tanaka2",
     "bmp_chara_tanaka3"
 };
 
-const char *lbl_1_data_1352C[] __attribute__((aligned(4))) = {
+const char *bitmap_cha_zoda_image_names[] __attribute__((aligned(4))) = {
     "bmp_chara_zoda0",
     "bmp_chara_zoda1",
     "bmp_chara_zoda2",
     "bmp_chara_zoda3"
 };
 
-const char *lbl_1_data_1425C[] __attribute__((aligned(4))) = {
+const char *bitmap_compo_image_names[] __attribute__((aligned(4))) = {
     "bmp_go_00000",
     "bmp_go_00001",
     "bmp_go_00002",
@@ -2067,7 +2067,7 @@ const char *lbl_1_data_1425C[] __attribute__((aligned(4))) = {
     "bmp_go_00209"
 };
 
-const char *lbl_1_data_14648[] __attribute__((aligned(8))) = {
+const char *bitmap_conf_image_names[] __attribute__((aligned(8))) = {
     "bmp_conf_waku_graph",
     "bmp_conf_graph",
     "bmp_conf_selector",
@@ -2079,7 +2079,7 @@ const char *lbl_1_data_14648[] __attribute__((aligned(8))) = {
     "bmp_conf_face"
 };
 
-const char *lbl_1_data_14740[] __attribute__((aligned(8))) = {
+const char *bitmap_cus_image_names[] __attribute__((aligned(8))) = {
     "bmp_cus_icon_emblem",
     "bmp_cus_icon_garage",
     "bmp_cus_icon_shop",
@@ -2092,7 +2092,7 @@ const char *lbl_1_data_14740[] __attribute__((aligned(8))) = {
     "bmp_cus_asc_shop_s"
 };
 
-const char *lbl_1_data_14C78[] __attribute__((aligned(8))) = {
+const char *bitmap_emb_image_names[] __attribute__((aligned(8))) = {
     "bmp_emb_arrow",
     "bmp_emb_c",
 #if VERSION != VERSION_JPN
@@ -2164,7 +2164,7 @@ const char *lbl_1_data_14C78[] __attribute__((aligned(8))) = {
 #endif
 };
 
-const char *lbl_1_data_1501C[] __attribute__((aligned(4))) = {
+const char *bitmap_end_image_names[] __attribute__((aligned(4))) = {
     "bmp_end_hardware",
     "bmp_end_mv_00",
     "bmp_end_mv_01",
@@ -2209,7 +2209,7 @@ const char *lbl_1_data_1501C[] __attribute__((aligned(4))) = {
     "bmp_end_mv_40"
 };
 
-const char *lbl_1_data_151B4[] __attribute__((aligned(4))) = {
+const char *bitmap_face_image_names[] __attribute__((aligned(4))) = {
     "bmp_falcon_cv0_0",
     "bmp_falcon_cv0_1",
     "bmp_falcon_cv0_2",
@@ -2224,7 +2224,7 @@ const char *lbl_1_data_151B4[] __attribute__((aligned(4))) = {
     "bmp_falcon_cv3_2"
 };
 
-const char *lbl_1_data_1550C[] __attribute__((aligned(4))) = {
+const char *bitmap_gar_image_names[] __attribute__((aligned(4))) = {
     "bmp_gar_arrow",
     "bmp_gar_arrow_b",
     "bmp_gar_cursor",
@@ -2270,17 +2270,17 @@ const char *lbl_1_data_1550C[] __attribute__((aligned(4))) = {
     "bmp_gar_question"
 };
 
-const char *lbl_1_data_155DC[] __attribute__((aligned(4))) = {
+const char *bitmap_gov_image_names[] __attribute__((aligned(4))) = {
     "bmp_gov_gameover",
     "bmp_gov_light_2"
 };
 
-const char *lbl_1_data_15600[] __attribute__((aligned(8))) = {
+const char *bitmap_gra_image_names[] __attribute__((aligned(8))) = {
     "bmp_gra_dummy",
     "bmp_gra_bg"
 };
 
-const char *lbl_1_data_156AC[] __attribute__((aligned(4))) = {
+const char *bitmap_int_image_names[] __attribute__((aligned(4))) = {
     "bmp_int_adress",
     "bmp_int_asc_live",
     "bmp_int_live",
@@ -2293,7 +2293,7 @@ const char *lbl_1_data_156AC[] __attribute__((aligned(4))) = {
     "bmp_int_w"
 };
 
-const char *lbl_1_data_15874[] __attribute__((aligned(4))) = {
+const char *bitmap_item_image_names[] __attribute__((aligned(4))) = {
     "bmp_item_course00",
     "bmp_item_course01",
     "bmp_item_course02",
@@ -2318,7 +2318,7 @@ const char *lbl_1_data_15874[] __attribute__((aligned(4))) = {
     "bmp_item_ticket"
 };
 
-const char *lbl_1_data_1591C[] __attribute__((aligned(4))) = {
+const char *bitmap_logo_image_names[] __attribute__((aligned(4))) = {
     "bmp_logo_nintendo",
     "bmp_logo_sega",
     "bmp_logo_adx_b",
@@ -2326,7 +2326,7 @@ const char *lbl_1_data_1591C[] __attribute__((aligned(4))) = {
     "bmp_logo_rating"
 };
 
-const char *lbl_1_data_15A44[] __attribute__((aligned(4))) = {
+const char *bitmap_name_image_names[] __attribute__((aligned(4))) = {
     "bmp_name_cursor_top",
     "bmp_name_cursor_under",
     "bmp_name_down",
@@ -2344,7 +2344,7 @@ const char *lbl_1_data_15A44[] __attribute__((aligned(4))) = {
     "bmp_name_end_light"
 };
 
-const char *lbl_1_data_15BDC[] __attribute__((aligned(4))) = {
+const char *bitmap_opt_image_names[] __attribute__((aligned(4))) = {
     "bmp_opt_cont",
     "bmp_opt_cursor",
     "bmp_opt_handle",
@@ -2366,7 +2366,7 @@ const char *lbl_1_data_15BDC[] __attribute__((aligned(4))) = {
     "bmp_opt_monitor_vehicle_cv0"
 };
 
-const char *lbl_1_data_15C9C[] __attribute__((aligned(4))) = {
+const char *bitmap_pas_image_names[] __attribute__((aligned(4))) = {
     "bmp_pas_area",
     "bmp_pas_course",
     "bmp_pas_graph",
@@ -2376,7 +2376,7 @@ const char *lbl_1_data_15C9C[] __attribute__((aligned(4))) = {
     "bmp_pas_vehicle_cv0"
 };
 
-const char *lbl_1_data_15D64[] __attribute__((aligned(4))) = {
+const char *bitmap_pil_image_names[] __attribute__((aligned(4))) = {
     "bmp_pil_cong",
     "bmp_pil_gameover",
     "bmp_pil_great",
@@ -2388,7 +2388,7 @@ const char *lbl_1_data_15D64[] __attribute__((aligned(4))) = {
     "bmp_pil_gate_top"
 };
 
-const char *lbl_1_data_15E04[] __attribute__((aligned(4))) = {
+const char *bitmap_pro_image_names[] __attribute__((aligned(4))) = {
 #if VERSION != VERSION_JPN
     "bmp_pro_next",
 #endif
@@ -2403,7 +2403,7 @@ const char *lbl_1_data_15E04[] __attribute__((aligned(4))) = {
 #endif
 };
 
-const char *lbl_1_data_16538[] __attribute__((aligned(8))) = {
+const char *bitmap_rac_image_names[] __attribute__((aligned(8))) = {
     "bmp_rac_asc_energy",
     "bmp_rac_asc_kmh",
     "bmp_rac_asc_lap",
@@ -2502,11 +2502,11 @@ const char *lbl_1_data_16538[] __attribute__((aligned(8))) = {
 #endif
 };
 
-const char *lbl_1_data_166B4[] __attribute__((aligned(4))) = {
+const char *bitmap_rank_image_names[] __attribute__((aligned(4))) = {
     "bmp_rank_icon"
 };
 
-const char *lbl_1_data_16748[] __attribute__((aligned(8))) = {
+const char *bitmap_rep_image_names[] __attribute__((aligned(8))) = {
     "bmp_rep_arrow",
 #if VERSION != VERSION_JPN
     "bmp_rep_asc_kmh",
@@ -2525,7 +2525,7 @@ const char *lbl_1_data_16748[] __attribute__((aligned(8))) = {
 #endif
 };
 
-const char *lbl_1_data_16C64[] __attribute__((aligned(4))) = {
+const char *bitmap_res_image_names[] __attribute__((aligned(4))) = {
     "bmp_res_arrow",
     "bmp_res_arrow_down",
     "bmp_res_arrow_up",
@@ -2596,7 +2596,7 @@ const char *lbl_1_data_16C64[] __attribute__((aligned(4))) = {
 #endif
 };
 
-const char *lbl_1_data_16ED0[] __attribute__((aligned(8))) = {
+const char *bitmap_resac_image_names[] __attribute__((aligned(8))) = {
     "bmp_resac_area",
     "bmp_resac_asc_cup_ac",
     "bmp_resac_asc_this",
@@ -2617,7 +2617,7 @@ const char *lbl_1_data_16ED0[] __attribute__((aligned(8))) = {
     "bmp_resac_num"
 };
 
-const char *lbl_1_data_17024[] __attribute__((aligned(4))) = {
+const char *bitmap_resgc_image_names[] __attribute__((aligned(4))) = {
     "bmp_res_asc_time_best",
     "bmp_resgc_asc_cup",
     "bmp_resgc_asc_ss",
@@ -2639,7 +2639,7 @@ const char *lbl_1_data_17024[] __attribute__((aligned(4))) = {
 #endif
 };
 
-const char *lbl_1_data_17374[] __attribute__((aligned(4))) = {
+const char *bitmap_sel_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel_arrow",
     "bmp_sel_bg_bottom",
     "bmp_sel_bg_bottom_mode",
@@ -2681,14 +2681,14 @@ const char *lbl_1_data_17374[] __attribute__((aligned(4))) = {
     "bmp_sel_weight_num"
 };
 
-const char *lbl_1_data_17474[] __attribute__((aligned(4))) = {
+const char *bitmap_sel1p_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel1p_bottom_frame",
     "bmp_sel1p_bottom_frame_wide",
     "bmp_sel1p_deco_side_wide",
     "bmp_sel1p_setting"
 };
 
-const char *lbl_1_data_174FC[] __attribute__((aligned(4))) = {
+const char *bitmap_sel1w_image_names[] __attribute__((aligned(4))) = {
     "bmp_sel1p_window_cover_l",
     "bmp_sel1p_window_cover_r",
     "bmp_sel1p_window_l",
@@ -2696,7 +2696,7 @@ const char *lbl_1_data_174FC[] __attribute__((aligned(4))) = {
     "bmp_sel1p_window_mask"
 };
 
-const char *lbl_1_data_176B8[] __attribute__((aligned(8))) = {
+const char *bitmap_sel4p_image_names[] __attribute__((aligned(8))) = {
     "bmp_sel4P_cross",
     "bmp_sel4p_balance_2p",
     "bmp_sel4p_balance_4p",
@@ -2723,7 +2723,7 @@ const char *lbl_1_data_176B8[] __attribute__((aligned(8))) = {
     "bmp_sel4p_wide"
 };
 
-const char *lbl_1_data_17B18[] __attribute__((aligned(8))) = {
+const char *bitmap_selac_image_names[] __attribute__((aligned(8))) = {
     "bmp_selac_asc_other",
     "bmp_selac_bar",
     "bmp_selac_bg_bottom_mode_ac",
@@ -2772,7 +2772,7 @@ const char *lbl_1_data_17B18[] __attribute__((aligned(8))) = {
     "bmp_selac_monitor_vehicle_cv0"
 };
 
-const char *lbl_1_data_18168[] __attribute__((aligned(8))) = {
+const char *bitmap_selaf_image_names[] __attribute__((aligned(8))) = {
     "bmp_selaf_accelon",
     "bmp_selaf_arrow",
     "bmp_selaf_arrow_b",
@@ -2842,11 +2842,11 @@ const char *lbl_1_data_18168[] __attribute__((aligned(8))) = {
     "bmp_selaf_w"
 };
 
-const char *lbl_1_data_18284[] __attribute__((aligned(4))) = {
+const char *bitmap_selfa_image_names[] __attribute__((aligned(4))) = {
     "bmp_selfa_face"
 };
 
-const char *lbl_1_data_1872C[] __attribute__((aligned(4))) = {
+const char *bitmap_selgf_image_names[] __attribute__((aligned(4))) = {
     "bmp_selgf_course_icon",
     "bmp_selgf_course_icon_e3",
     "bmp_selgf_cup_icon_a",
@@ -2903,7 +2903,7 @@ const char *lbl_1_data_1872C[] __attribute__((aligned(4))) = {
 #endif
 };
 
-const char *lbl_1_data_18840[] __attribute__((aligned(8))) = {
+const char *bitmap_selta_image_names[] __attribute__((aligned(8))) = {
     "bmp_selta_arrow",
     "bmp_selta_graph",
     "bmp_selta_num",
@@ -2911,7 +2911,7 @@ const char *lbl_1_data_18840[] __attribute__((aligned(8))) = {
     "bmp_selta_waku"
 };
 
-const char *lbl_1_data_18B14[] __attribute__((aligned(4))) = {
+const char *bitmap_shop_image_names[] __attribute__((aligned(4))) = {
     "bmp_shop_asc",
     "bmp_shop_asc_waku",
     "bmp_shop_card",
@@ -2951,95 +2951,95 @@ const char *lbl_1_data_18B14[] __attribute__((aligned(4))) = {
     "bmp_shop_question"
 };
 
-const char *lbl_1_data_18BB8[] __attribute__((aligned(8))) = {
+const char *bitmap_sstg_sto01_image_names[] __attribute__((aligned(8))) = {
     "bmp_sstg_sto01"
 };
 
-const char *lbl_1_data_18BCC[] __attribute__((aligned(4))) = {
+const char *bitmap_sstg_sto02_image_names[] __attribute__((aligned(4))) = {
     "bmp_sstg_sto02"
 };
 
-const char *lbl_1_data_18BE0[] __attribute__((aligned(8))) = {
+const char *bitmap_sstg_sto03_image_names[] __attribute__((aligned(8))) = {
     "bmp_sstg_sto03"
 };
 
-const char *lbl_1_data_18BF4[] __attribute__((aligned(4))) = {
+const char *bitmap_sstg_sto04_image_names[] __attribute__((aligned(4))) = {
     "bmp_sstg_sto04"
 };
 
-const char *lbl_1_data_18C08[] __attribute__((aligned(8))) = {
+const char *bitmap_sstg_sto05_image_names[] __attribute__((aligned(8))) = {
     "bmp_sstg_sto05"
 };
 
-const char *lbl_1_data_18C1C[] __attribute__((aligned(4))) = {
+const char *bitmap_sstg_sto06_image_names[] __attribute__((aligned(4))) = {
     "bmp_sstg_sto06"
 };
 
-const char *lbl_1_data_18C30[] __attribute__((aligned(8))) = {
+const char *bitmap_sstg_sto07_image_names[] __attribute__((aligned(8))) = {
     "bmp_sstg_sto07"
 };
 
-const char *lbl_1_data_18C44[] __attribute__((aligned(4))) = {
+const char *bitmap_sstg_sto08_image_names[] __attribute__((aligned(4))) = {
     "bmp_sstg_sto08"
 };
 
-const char *lbl_1_data_18C58[] __attribute__((aligned(8))) = {
+const char *bitmap_sstg_sto09_image_names[] __attribute__((aligned(8))) = {
     "bmp_sstg_sto09"
 };
 
-const char *lbl_1_data_18C6C[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_big_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_big_bg"
 };
 
-const char *lbl_1_data_18C80[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_cas_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_cas_bg"
 };
 
-const char *lbl_1_data_18C94[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_com_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_com_bg"
 };
 
-const char *lbl_1_data_18CA8[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_ele_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_ele_bg"
 };
 
-const char *lbl_1_data_18CBC[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_fir_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_fir_bg"
 };
 
-const char *lbl_1_data_18CD0[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_for_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_for_bg"
 };
 
-const char *lbl_1_data_18CE4[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_lig_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_lig_bg"
 };
 
-const char *lbl_1_data_18CF8[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_met_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_met_bg"
 };
 
-const char *lbl_1_data_18D0C[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_mut_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_mut_bg"
 };
 
-const char *lbl_1_data_18D20[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_por_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_por_bg"
 };
 
-const char *lbl_1_data_18D34[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_rai_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_rai_bg"
 };
 
-const char *lbl_1_data_18D48[] __attribute__((aligned(8))) = {
+const char *bitmap_stg_san_image_names[] __attribute__((aligned(8))) = {
     "bmp_stg_san_bg"
 };
 
-const char *lbl_1_data_18D5C[] __attribute__((aligned(4))) = {
+const char *bitmap_stg_tow_image_names[] __attribute__((aligned(4))) = {
     "bmp_stg_tow_bg"
 };
 
-const char *lbl_1_data_18FA0[] __attribute__((aligned(8))) = {
+const char *bitmap_sto_image_names[] __attribute__((aligned(8))) = {
     "bmp_sto_900",
     "bmp_sto_accelon",
     "bmp_sto_arrow",
@@ -3077,7 +3077,7 @@ const char *lbl_1_data_18FA0[] __attribute__((aligned(8))) = {
     "bmp_sto_window"
 };
 
-const char *lbl_1_data_19084[] __attribute__((aligned(4))) = {
+const char *bitmap_view_image_names[] __attribute__((aligned(4))) = {
     "bmp_view_area",
     "bmp_view_lap",
     "bmp_view_lap_num",
@@ -3085,52 +3085,52 @@ const char *lbl_1_data_19084[] __attribute__((aligned(4))) = {
     "bmp_view_num"
 };
 
-const char **lbl_1_data_19098[188] __attribute__((aligned(8))) = {
-    lbl_1_data_11BA8, lbl_1_data_11C3C, lbl_1_data_11DA8, lbl_1_data_11E24,
-    lbl_1_data_11E44, lbl_1_data_11E58, lbl_1_data_11E70, lbl_1_data_11E84,
-    lbl_1_data_11E98, lbl_1_data_11EB0, lbl_1_data_11EC4, lbl_1_data_11ED8,
-    lbl_1_data_11EEC, lbl_1_data_11F00, lbl_1_data_11F18, lbl_1_data_11F2C,
-    lbl_1_data_11F40, lbl_1_data_11F54, lbl_1_data_11F68, lbl_1_data_11F7C,
-    lbl_1_data_11F94, lbl_1_data_11FAC, lbl_1_data_11FC0, lbl_1_data_11FD4,
-    lbl_1_data_11FE8, lbl_1_data_11FFC, lbl_1_data_12010, lbl_1_data_12024,
-    lbl_1_data_12038, lbl_1_data_1204C, lbl_1_data_12064, lbl_1_data_12078,
-    lbl_1_data_1208C, lbl_1_data_120A0, lbl_1_data_120B4, lbl_1_data_120C8,
-    lbl_1_data_120DC, lbl_1_data_120F0, lbl_1_data_12104, lbl_1_data_12118,
-    lbl_1_data_1212C, lbl_1_data_12140, lbl_1_data_12154, lbl_1_data_12168,
-    lbl_1_data_12180, lbl_1_data_12194, lbl_1_data_121B0, lbl_1_data_121CC,
-    lbl_1_data_121E8, lbl_1_data_12204, lbl_1_data_12220, lbl_1_data_1223C,
-    lbl_1_data_12258, lbl_1_data_12274, lbl_1_data_12290, lbl_1_data_122AC,
-    lbl_1_data_122C8, lbl_1_data_122E4, lbl_1_data_12300, lbl_1_data_1231C,
-    lbl_1_data_12338, lbl_1_data_12354, lbl_1_data_12370, lbl_1_data_1238C,
-    lbl_1_data_123A4, lbl_1_data_123C0, lbl_1_data_123DC, lbl_1_data_123F4,
-    lbl_1_data_12410, lbl_1_data_1242C, lbl_1_data_12448, lbl_1_data_12464,
-    lbl_1_data_12480, lbl_1_data_1249C, lbl_1_data_124B8, lbl_1_data_124D4,
-    lbl_1_data_124F0, lbl_1_data_1250C, lbl_1_data_12528, lbl_1_data_12544,
-    lbl_1_data_12560, lbl_1_data_1257C, lbl_1_data_12598, lbl_1_data_125B4,
-    lbl_1_data_125D0, lbl_1_data_125EC, lbl_1_data_12608, lbl_1_data_1265C,
-    lbl_1_data_126AC, lbl_1_data_1270C, lbl_1_data_1276C, lbl_1_data_127CC,
-    lbl_1_data_1281C, lbl_1_data_1287C, lbl_1_data_128CC, lbl_1_data_1292C,
-    lbl_1_data_1298C, lbl_1_data_129DC, lbl_1_data_12A2C, lbl_1_data_12A7C,
-    lbl_1_data_12ADC, lbl_1_data_12B3C, lbl_1_data_12B8C, lbl_1_data_12BDC,
-    lbl_1_data_12C3C, lbl_1_data_12C9C, lbl_1_data_12CFC, lbl_1_data_12D4C,
-    lbl_1_data_12DAC, lbl_1_data_12DFC, lbl_1_data_12E4C, lbl_1_data_12E9C,
-    lbl_1_data_12EEC, lbl_1_data_12F4C, lbl_1_data_12F9C, lbl_1_data_12FFC,
-    lbl_1_data_1305C, lbl_1_data_130AC, lbl_1_data_130FC, lbl_1_data_1315C,
-    lbl_1_data_131AC, lbl_1_data_131FC, lbl_1_data_1325C, lbl_1_data_132AC,
-    lbl_1_data_1330C, lbl_1_data_1336C, lbl_1_data_133BC, lbl_1_data_1341C,
-    lbl_1_data_1347C, lbl_1_data_134DC, lbl_1_data_1352C, lbl_1_data_1425C,
-    lbl_1_data_14648, lbl_1_data_14740, lbl_1_data_14C78, lbl_1_data_1501C,
-    lbl_1_data_151B4, lbl_1_data_1550C, lbl_1_data_155DC, lbl_1_data_15600,
-    lbl_1_data_156AC, lbl_1_data_15874, lbl_1_data_1591C, lbl_1_data_15A44,
-    lbl_1_data_15BDC, lbl_1_data_15C9C, lbl_1_data_15D64, lbl_1_data_15E04,
-    lbl_1_data_16538, lbl_1_data_166B4, lbl_1_data_16748, lbl_1_data_16C64,
-    lbl_1_data_16ED0, lbl_1_data_17024, lbl_1_data_17374, lbl_1_data_17474,
-    lbl_1_data_174FC, lbl_1_data_176B8, lbl_1_data_17B18, lbl_1_data_18168,
-    lbl_1_data_18284, lbl_1_data_1872C, lbl_1_data_18840, lbl_1_data_18B14,
-    lbl_1_data_18BB8, lbl_1_data_18BCC, lbl_1_data_18BE0, lbl_1_data_18BF4,
-    lbl_1_data_18C08, lbl_1_data_18C1C, lbl_1_data_18C30, lbl_1_data_18C44,
-    lbl_1_data_18C58, lbl_1_data_18C6C, lbl_1_data_18C80, lbl_1_data_18C94,
-    lbl_1_data_18CA8, lbl_1_data_18CBC, lbl_1_data_18CD0, lbl_1_data_18CE4,
-    lbl_1_data_18CF8, lbl_1_data_18D0C, lbl_1_data_18D20, lbl_1_data_18D34,
-    lbl_1_data_18D48, lbl_1_data_18D5C, lbl_1_data_18FA0, lbl_1_data_19084,
+const char **bitmap_image_names[188] __attribute__((aligned(8))) = {
+    bitmap_com_image_names, bitmap_adv_image_names, bitmap_advac_image_names, bitmap_advgc_image_names,
+    bitmap_cardt_arobin_image_names, bitmap_cardt_bbull_image_names, bitmap_cardt_bfalcon_image_names, bitmap_cardt_bfang_image_names,
+    bitmap_cardt_cbear_image_names, bitmap_cardt_custom_image_names, bitmap_cardt_danc_image_names, bitmap_cardt_darks_image_names,
+    bitmap_cardt_dclaw_image_names, bitmap_cardt_fats_image_names, bitmap_cardt_fsting_image_names, bitmap_cardt_gfox_image_names,
+    bitmap_cardt_gpan_image_names, bitmap_cardt_gstar_image_names, bitmap_cardt_gtaxi_image_names, bitmap_cardt_hhawk_image_names,
+    bitmap_cardt_hspeed_image_names, bitmap_cardt_itiger_image_names, bitmap_cardt_kmete_image_names, bitmap_cardt_lwy_image_names,
+    bitmap_cardt_mgull_image_names, bitmap_cardt_mhurr_image_names, bitmap_cardt_mty_image_names, bitmap_cardt_mwolf_image_names,
+    bitmap_cardt_nthun_image_names, bitmap_cardt_pinks_image_names, bitmap_cardt_prabbit_image_names, bitmap_cardt_qmete_image_names,
+    bitmap_cardt_rainp_image_names, bitmap_cardt_rgaze_image_names, bitmap_cardt_rrock_image_names, bitmap_cardt_sang_image_names,
+    bitmap_cardt_scarp_image_names, bitmap_cardt_smoon_image_names, bitmap_cardt_sphan_image_names, bitmap_cardt_spira_image_names,
+    bitmap_cardt_srat_image_names, bitmap_cardt_tnori_image_names, bitmap_cardt_wboar_image_names, bitmap_cardt_wcat_image_names,
+    bitmap_cardt_wgoose_image_names, bitmap_cardt_wwasp_image_names, bitmap_carname_arobin_image_names, bitmap_carname_bbull_image_names,
+    bitmap_carname_bfalcon_image_names, bitmap_carname_bfang_image_names, bitmap_carname_cbear_image_names, bitmap_carname_danc_image_names,
+    bitmap_carname_darks_image_names, bitmap_carname_dclaw_image_names, bitmap_carname_fats_image_names, bitmap_carname_fsting_image_names,
+    bitmap_carname_gfox_image_names, bitmap_carname_gpan_image_names, bitmap_carname_gstar_image_names, bitmap_carname_gtaxi_image_names,
+    bitmap_carname_hhawk_image_names, bitmap_carname_hspeed_image_names, bitmap_carname_itiger_image_names, bitmap_carname_kmete_image_names,
+    bitmap_carname_lwy_image_names, bitmap_carname_mgull_image_names, bitmap_carname_mhurr_image_names, bitmap_carname_mty_image_names,
+    bitmap_carname_mwolf_image_names, bitmap_carname_nthun_image_names, bitmap_carname_pinks_image_names, bitmap_carname_prabbit_image_names,
+    bitmap_carname_qmete_image_names, bitmap_carname_rainp_image_names, bitmap_carname_rgaze_image_names, bitmap_carname_rrock_image_names,
+    bitmap_carname_sang_image_names, bitmap_carname_scarp_image_names, bitmap_carname_smoon_image_names, bitmap_carname_sphan_image_names,
+    bitmap_carname_spira_image_names, bitmap_carname_srat_image_names, bitmap_carname_tnori_image_names, bitmap_carname_wboar_image_names,
+    bitmap_carname_wcat_image_names, bitmap_carname_wgoose_image_names, bitmap_carname_wwasp_image_names, bitmap_cha_arrow_image_names,
+    bitmap_cha_baba_image_names, bitmap_cha_beastman_image_names, bitmap_cha_billy_image_names, bitmap_cha_blood_image_names,
+    bitmap_cha_boss_image_names, bitmap_cha_clash_image_names, bitmap_cha_dai_image_names, bitmap_cha_daigoroh_image_names,
+    bitmap_cha_digiboy_image_names, bitmap_cha_don_image_names, bitmap_cha_draq_image_names, bitmap_cha_ead_image_names,
+    bitmap_cha_falcon_image_names, bitmap_cha_gazelle_image_names, bitmap_cha_gen_image_names, bitmap_cha_goma_image_names,
+    bitmap_cha_gordon_image_names, bitmap_cha_goroh_image_names, bitmap_cha_guster_image_names, bitmap_cha_jack_image_names,
+    bitmap_cha_james_image_names, bitmap_cha_jody_image_names, bitmap_cha_kate_image_names, bitmap_cha_leon_image_names,
+    bitmap_cha_lily_image_names, bitmap_cha_michael_image_names, bitmap_cha_mrs_image_names, bitmap_cha_neelsen_image_names,
+    bitmap_cha_octman_image_names, bitmap_cha_pico_image_names, bitmap_cha_pj_image_names, bitmap_cha_prisia_image_names,
+    bitmap_cha_qqq_image_names, bitmap_cha_rex_image_names, bitmap_cha_roger_image_names, bitmap_cha_san_image_names,
+    bitmap_cha_shadow_image_names, bitmap_cha_sherlock_image_names, bitmap_cha_shio_image_names, bitmap_cha_spade_image_names,
+    bitmap_cha_stewart_image_names, bitmap_cha_tanaka_image_names, bitmap_cha_zoda_image_names, bitmap_compo_image_names,
+    bitmap_conf_image_names, bitmap_cus_image_names, bitmap_emb_image_names, bitmap_end_image_names,
+    bitmap_face_image_names, bitmap_gar_image_names, bitmap_gov_image_names, bitmap_gra_image_names,
+    bitmap_int_image_names, bitmap_item_image_names, bitmap_logo_image_names, bitmap_name_image_names,
+    bitmap_opt_image_names, bitmap_pas_image_names, bitmap_pil_image_names, bitmap_pro_image_names,
+    bitmap_rac_image_names, bitmap_rank_image_names, bitmap_rep_image_names, bitmap_res_image_names,
+    bitmap_resac_image_names, bitmap_resgc_image_names, bitmap_sel_image_names, bitmap_sel1p_image_names,
+    bitmap_sel1w_image_names, bitmap_sel4p_image_names, bitmap_selac_image_names, bitmap_selaf_image_names,
+    bitmap_selfa_image_names, bitmap_selgf_image_names, bitmap_selta_image_names, bitmap_shop_image_names,
+    bitmap_sstg_sto01_image_names, bitmap_sstg_sto02_image_names, bitmap_sstg_sto03_image_names, bitmap_sstg_sto04_image_names,
+    bitmap_sstg_sto05_image_names, bitmap_sstg_sto06_image_names, bitmap_sstg_sto07_image_names, bitmap_sstg_sto08_image_names,
+    bitmap_sstg_sto09_image_names, bitmap_stg_big_image_names, bitmap_stg_cas_image_names, bitmap_stg_com_image_names,
+    bitmap_stg_ele_image_names, bitmap_stg_fir_image_names, bitmap_stg_for_image_names, bitmap_stg_lig_image_names,
+    bitmap_stg_met_image_names, bitmap_stg_mut_image_names, bitmap_stg_por_image_names, bitmap_stg_rai_image_names,
+    bitmap_stg_san_image_names, bitmap_stg_tow_image_names, bitmap_sto_image_names, bitmap_view_image_names,
 };

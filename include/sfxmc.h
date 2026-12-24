@@ -210,13 +210,13 @@ static inline void sfxmc_add_row1(const void *coef, const void *pred, void *dst)
 }
 
 static inline void sfxmc_avg_row0(const void *pred0, const void *pred1, void *dst) {
-    const u8 *p0 = (const u8 *)pred0;
-    const u8 *p1 = (const u8 *)pred1;
+    const u8 *pred_bytes_a = (const u8 *)pred0;
+    const u8 *pred_bytes_b = (const u8 *)pred1;
     u8 *d = (u8 *)dst;
     s32 bias = (s32)sfxmc_bias_val;
     s32 i;
     for (i = 0; i < 8; i++) {
-        d[i] = sfxmc_clamp_u8(((s32)p0[i] + (s32)p1[i] + bias) >> 1);
+        d[i] = sfxmc_clamp_u8(((s32)pred_bytes_a[i] + (s32)pred_bytes_b[i] + bias) >> 1);
     }
 }
 
@@ -226,13 +226,13 @@ static inline void sfxmc_avg_row1(const void *pred0, const void *pred1, void *ds
 
 static inline void sfxmc_avg_add_row0(const void *coef, const void *pred0, const void *pred1, void *dst) {
     const s16 *c = (const s16 *)coef;
-    const u8 *p0 = (const u8 *)pred0;
-    const u8 *p1 = (const u8 *)pred1;
+    const u8 *pred_bytes_a = (const u8 *)pred0;
+    const u8 *pred_bytes_b = (const u8 *)pred1;
     u8 *d = (u8 *)dst;
     s32 bias = (s32)sfxmc_bias_val;
     s32 i;
     for (i = 0; i < 8; i++) {
-        d[i] = sfxmc_clamp_u8((((s32)p0[i] + (s32)p1[i] + bias) >> 1) + (s32)c[i]);
+        d[i] = sfxmc_clamp_u8((((s32)pred_bytes_a[i] + (s32)pred_bytes_b[i] + bias) >> 1) + (s32)c[i]);
     }
 }
 

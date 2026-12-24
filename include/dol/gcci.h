@@ -8,7 +8,7 @@ typedef struct GcCiReadMode {
     u32 reserved;
 } GcCiReadMode;
 
-extern GcCiReadMode lbl_801322C8;
+extern GcCiReadMode gcci_read_mode;
 void gcCiSetRdMode(u32 unused0, u32 unused1, u32 unused2, s32 synchronous);
 
 CvFsInterface* gcCiGetInterface(void);

@@ -82,7 +82,7 @@ follow [the source-import policy](SOURCE_IMPORT_POLICY.md).
 
 ### Exception: the cftyp422_ppc.c converters
 
-`fn_12_3CB74` and `fn_12_3D144` are whole-function asm, although retail compiled them as C with asm statements. No C
+`CFT_Ycc420plnToArgb8888Tbl` and `CFT_Ycc420plnToArgb8888` are whole-function asm, although retail compiled them as C with asm statements. No C
 form matches yet. They are a recorded exception, not evidence that the original was assembly.
 
 ## 3. Compiler-diff devices

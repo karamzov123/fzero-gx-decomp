@@ -8,20 +8,19 @@ typedef struct TRKBuffer {
     u8 data[(0x800 + 0x80)];
 } TRKBuffer;
 
-extern TRKBuffer lbl_801A36E8[3];
-extern u32 lbl_801A5098[6];
-extern u8 lbl_800956C0[400];
-extern char lbl_80095850[];
-extern char lbl_8009586C[];
+extern TRKBuffer gTRKMsgBufs[3];
+extern u32 gTRKFramingState[6];
+extern char trk_str_dispatch_command[];
+extern char trk_str_dispatch_complete[];
 
 extern void MWTRACE(u32, ...);
-extern void *TRKGetBuffer(s32 arg0);
+extern void *TRKGetBuffer(s32 index);
 extern s32 TRKPollUART(void);
 extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
-extern s32 TRKSetBufferPosition(void *value, u32 arg1);
+extern s32 TRKSetBufferPosition(void *value, u32 position);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
-extern uintptr_t TRKReleaseBuffer(u32 arg0);
+extern uintptr_t TRKReleaseBuffer(u32 index);
 extern u32 GetTRKConnected(void);
 /* MetroTRK declares OSReport non-variadically so MWCC omits crclr 6 at the call site. */
 extern void OSReport(const char *);
@@ -53,23 +52,23 @@ s32 TRKTestForPacket(void);
 void usr_put_initialize(void) {
 }
 
-s32 usr_puts_serial(const char *arg0) {
+s32 usr_puts_serial(const char *str) {
     s32 rc = 0;
     s8 ch;
     s32 r;
     struct {
         u8 a[2];
-    } loc_8;
+    } charString;
 
-    while (rc == 0 && (ch = *arg0++) != 0) {
+    while (rc == 0 && (ch = *str++) != 0) {
         r = GetTRKConnected();
-        loc_8.a[0] = ch;
-        loc_8.a[1] = '\0';
+        charString.a[0] = ch;
+        charString.a[1] = '\0';
         SetTRKConnected(0);
-        OSReport((const char *)&loc_8);
+        OSReport((const char *)&charString);
         SetTRKConnected(r);
         rc = 0;
     }
     return rc;
 }
-s32 TRKDispatchMessage(TRKBuffer *arg0);
+s32 TRKDispatchMessage(TRKBuffer *buffer);

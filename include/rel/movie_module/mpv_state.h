@@ -5,10 +5,10 @@
 #include "sofdec/mpv_context.h"
 
 typedef struct {
-    MPVContext *movie; /* the handle last checked (mpvlib_mpvobj) */
+    MPVContext *handle; /* the handle last checked (mpvlib_mpvobj) */
     u8 unrecovered[8];
-} MovieSelection;
+} MpvLastHandle;
 
-extern MovieSelection lbl_12_bss_5280;
+extern MpvLastHandle mpv_last_handle;
 
 #endif

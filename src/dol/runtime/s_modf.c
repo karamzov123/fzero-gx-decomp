@@ -37,46 +37,46 @@ extern double j0(double);
 static const double one = 1.0;
 
 double modf(double x, double *iptr) {
-    int i0;
-    int i1;
-    int j0;
+    int hi_word;
+    int lo_word;
+    int exponent;
     unsigned int i;
-    i0 = *(int *)&x;
-    i1 = *(1 + (int *)&x);
-    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
-    if (j0 < 20) {
-        if (j0 < 0) {
-            *(int *)iptr = i0 & 0x80000000;
+    hi_word = *(int *)&x;
+    lo_word = *(1 + (int *)&x);
+    exponent = ((hi_word >> 20) & 0x7ff) - 0x3ff;
+    if (exponent < 20) {
+        if (exponent < 0) {
+            *(int *)iptr = hi_word & 0x80000000;
             *(1 + (int *)iptr) = 0;
             return x;
         } else {
-            i = 0x000fffff >> j0;
-            if (((i0 & i) | i1) == 0) {
+            i = 0x000fffff >> exponent;
+            if (((hi_word & i) | lo_word) == 0) {
                 *iptr = x;
                 *(int *)&x &= 0x80000000;
                 *(1 + (int *)&x) = 0;
                 return x;
             } else {
-                *(int *)iptr = i0 & ~i;
+                *(int *)iptr = hi_word & ~i;
                 *(1 + (int *)iptr) = 0;
                 return x - *iptr;
             }
         }
-    } else if (j0 > 51) {
+    } else if (exponent > 51) {
         *iptr = x * one;
         *(int *)&x &= 0x80000000;
         *(1 + (int *)&x) = 0;
         return x;
     } else {
-        i = (unsigned int)0xffffffff >> (j0 - 20);
-        if ((i1 & i) == 0) {
+        i = (unsigned int)0xffffffff >> (exponent - 20);
+        if ((lo_word & i) == 0) {
             *iptr = x;
             *(int *)&x &= 0x80000000;
             *(1 + (int *)&x) = 0;
             return x;
         } else {
-            *(int *)iptr = i0;
-            *(1 + (int *)iptr) = i1 & ~i;
+            *(int *)iptr = hi_word;
+            *(1 + (int *)iptr) = lo_word & ~i;
             return x - *iptr;
         }
     }

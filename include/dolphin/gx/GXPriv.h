@@ -34,51 +34,51 @@ typedef struct _GXTexObj {
     u32 user_data;
     u32 texture_format;
     u32 tlut_name;
-    u16 texture_time_count;
+    u16 texture_tile_count;
     u8 texture_tile_type;
     u8 texture_flags;
 } GXTexObj;
 
-struct fn_80036058_Arg0 {
+struct GXUnusedWordCView {
     u8 pad_0[0xC];
-    u32 unk_C;
+    u32 image3;
 };
 
-typedef struct Fn80036070Data {
+typedef struct GXTexObjAllView {
     u32 flags;
     u8 pad_04[4];
     u32 dimensions;
-    u32 scaled_value;
+    u32 texture_address;
     u8 pad_10[4];
-    u32 value_14;
+    u32 format;
     u8 pad_18[7];
-    u8 enabled;
-} Fn80036070Data;
+    u8 texture_flags;
+} GXTexObjAllView;
 
-struct fn_800360D8_Arg0 {
+struct GXTexObjDataView {
     u8 pad_0[0xC];
-    u32 unk_C;
+    u32 image3;
 };
 
-struct GXGetTexObjWidth_Arg0 {
+struct GXTexObjWidthView {
     u8 pad_0[0x8];
-    u32 unk_8;
+    u32 image0;
 };
 
-struct GXGetTexObjHeight_Arg0 {
+struct GXTexObjHeightView {
     u8 pad_0[0x8];
-    u32 unk_8;
+    u32 image0;
 };
 
-struct fn_80036104_Arg0 {
+struct GXTexObjFmtView {
     u8 pad_0[0x14];
-    u32 unk_14;
+    u32 fmt;
 };
 
-typedef struct Fn8003610CData {
+typedef struct GXTexObjLODView {
     u32 flags;
     u32 packed;
-} Fn8003610CData;
+} GXTexObjLODView;
 
 typedef enum _GXTexMapID {
     GX_TEXMAP0,
@@ -234,13 +234,13 @@ typedef struct _GXTlutObj {
 typedef struct _GXTexRegion {
     u32 tmem_even;
     u32 tmem_odd;
-    u32 unk8;
+    u32 unused_word;
     u8 enable;
     u8 is_32bit;
 } GXTexRegion;
 
 typedef struct _GXTlutRegion {
-    u32 unk0;
+    u32 loadTlut1;
     GXTlutObj tlutObj;
 } GXTlutRegion;
 
@@ -359,11 +359,11 @@ typedef union {
 typedef void (*GXBreakPtCallback)(void);
 
 struct GXInitFifoBase_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
+    u32 base;
+    u32 top;
+    u32 size;
     u8 pad_C[0x10];
-    u32 unk_1C;
+    u32 count;
 };
 
 typedef enum _GXVtxFmt {
@@ -837,7 +837,7 @@ typedef struct _GXFifoObj {
     u8 fifo_wrap;
     u8 cpu_fifo_ready;
     u8 gp_fifo_ready;
-    u8 field_0x23[93];
+    u8 unused_tail[93];
 } GXFifoObj;
 
 typedef volatile u16 vu16;

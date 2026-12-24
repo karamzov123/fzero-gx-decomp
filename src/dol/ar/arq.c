@@ -25,42 +25,42 @@ typedef struct ARQRequest {
 
 void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
-s32 lbl_801A6A24;
-u32 lbl_801A6A20;
-ARQCallback lbl_801A6A1C;
-ARQCallback lbl_801A6A18;
-ARQRequest *lbl_801A6A14;
-ARQRequest *lbl_801A6A10;
-struct ARQRequest *lbl_801A6A0C;
-ARQRequest *lbl_801A6A08;
-struct ARQRequest *lbl_801A6A04;
-ARQRequest *lbl_801A6A00;
+s32 __ARQ_init_flag;
+u32 __ARQChunkSize;
+ARQCallback __ARQCallbackLo;
+ARQCallback __ARQCallbackHi;
+ARQRequest *__ARQRequestPendingLo;
+ARQRequest *__ARQRequestPendingHi;
+struct ARQRequest *__ARQRequestTailLo;
+ARQRequest *__ARQRequestQueueLo;
+struct ARQRequest *__ARQRequestTailHi;
+ARQRequest *__ARQRequestQueueHi;
 
 void __ARQServiceQueueLo(void) {
-    if ((lbl_801A6A14 == 0) && (lbl_801A6A08)) {
-        lbl_801A6A14 = lbl_801A6A08;
-        lbl_801A6A08 = lbl_801A6A08->next;
+    if ((__ARQRequestPendingLo == 0) && (__ARQRequestQueueLo)) {
+        __ARQRequestPendingLo = __ARQRequestQueueLo;
+        __ARQRequestQueueLo = __ARQRequestQueueLo->next;
     }
-    if (lbl_801A6A14) {
-        if (lbl_801A6A14->length <= lbl_801A6A20) {
-            if (lbl_801A6A14->type == 0x00)
-                ARStartDMA(lbl_801A6A14->type, lbl_801A6A14->source, lbl_801A6A14->dest,
-                           lbl_801A6A14->length);
+    if (__ARQRequestPendingLo) {
+        if (__ARQRequestPendingLo->length <= __ARQChunkSize) {
+            if (__ARQRequestPendingLo->type == 0x00)
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->source, __ARQRequestPendingLo->dest,
+                           __ARQRequestPendingLo->length);
             else
-                ARStartDMA(lbl_801A6A14->type, lbl_801A6A14->dest, lbl_801A6A14->source,
-                           lbl_801A6A14->length);
-            lbl_801A6A1C = lbl_801A6A14->callback;
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->dest, __ARQRequestPendingLo->source,
+                           __ARQRequestPendingLo->length);
+            __ARQCallbackLo = __ARQRequestPendingLo->callback;
         } else {
-            if (lbl_801A6A14->type == 0x00)
-                ARStartDMA(lbl_801A6A14->type, lbl_801A6A14->source, lbl_801A6A14->dest,
-                           lbl_801A6A20);
+            if (__ARQRequestPendingLo->type == 0x00)
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->source, __ARQRequestPendingLo->dest,
+                           __ARQChunkSize);
             else
-                ARStartDMA(lbl_801A6A14->type, lbl_801A6A14->dest, lbl_801A6A14->source,
-                           lbl_801A6A20);
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->dest, __ARQRequestPendingLo->source,
+                           __ARQChunkSize);
         }
-        lbl_801A6A14->length -= lbl_801A6A20;
-        lbl_801A6A14->source += lbl_801A6A20;
-        lbl_801A6A14->dest += lbl_801A6A20;
+        __ARQRequestPendingLo->length -= __ARQChunkSize;
+        __ARQRequestPendingLo->source += __ARQChunkSize;
+        __ARQRequestPendingLo->dest += __ARQChunkSize;
     }
 }
 
@@ -75,47 +75,47 @@ static inline void __ARQPopTaskQueueHi(void);
 void __ARQServiceQueueLo(void);
 
 static inline void __ARQPopTaskQueueHi(void) {
-    if (lbl_801A6A00) {
-        if (lbl_801A6A00->type == 0x00) {
-            ARStartDMA(lbl_801A6A00->type, lbl_801A6A00->source, lbl_801A6A00->dest,
-                       lbl_801A6A00->length);
+    if (__ARQRequestQueueHi) {
+        if (__ARQRequestQueueHi->type == 0x00) {
+            ARStartDMA(__ARQRequestQueueHi->type, __ARQRequestQueueHi->source, __ARQRequestQueueHi->dest,
+                       __ARQRequestQueueHi->length);
         } else {
-            ARStartDMA(lbl_801A6A00->type, lbl_801A6A00->dest, lbl_801A6A00->source,
-                       lbl_801A6A00->length);
+            ARStartDMA(__ARQRequestQueueHi->type, __ARQRequestQueueHi->dest, __ARQRequestQueueHi->source,
+                       __ARQRequestQueueHi->length);
         }
-        lbl_801A6A18 = lbl_801A6A00->callback;
-        lbl_801A6A10 = lbl_801A6A00;
-        lbl_801A6A00 = lbl_801A6A00->next;
+        __ARQCallbackHi = __ARQRequestQueueHi->callback;
+        __ARQRequestPendingHi = __ARQRequestQueueHi;
+        __ARQRequestQueueHi = __ARQRequestQueueHi->next;
     }
 }
 
 void __ARQInterruptServiceRoutine(void) {
-    if (lbl_801A6A18) {
-        (*lbl_801A6A18)((u32)lbl_801A6A10);
-        lbl_801A6A10 = 0;
-        lbl_801A6A18 = 0;
-    } else if (lbl_801A6A1C) {
-        (*lbl_801A6A1C)((u32)lbl_801A6A14);
-        lbl_801A6A14 = 0;
-        lbl_801A6A1C = 0;
+    if (__ARQCallbackHi) {
+        (*__ARQCallbackHi)((u32)__ARQRequestPendingHi);
+        __ARQRequestPendingHi = 0;
+        __ARQCallbackHi = 0;
+    } else if (__ARQCallbackLo) {
+        (*__ARQCallbackLo)((u32)__ARQRequestPendingLo);
+        __ARQRequestPendingLo = 0;
+        __ARQCallbackLo = 0;
     }
     __ARQPopTaskQueueHi();
-    if (lbl_801A6A10 == 0)
+    if (__ARQRequestPendingHi == 0)
         __ARQServiceQueueLo();
 }
 
 void ARQInit(void) {
-    if (lbl_801A6A24 != 1) {
+    if (__ARQ_init_flag != 1) {
         OSRegisterVersion(__ARQVersion);
-        lbl_801A6A08 = 0;
-        lbl_801A6A00 = 0;
-        lbl_801A6A20 = 4096;
+        __ARQRequestQueueLo = 0;
+        __ARQRequestQueueHi = 0;
+        __ARQChunkSize = 4096;
         ARRegisterDMACallback(__ARQInterruptServiceRoutine);
-        lbl_801A6A10 = 0;
-        lbl_801A6A14 = 0;
-        lbl_801A6A18 = 0;
-        lbl_801A6A1C = 0;
-        lbl_801A6A24 = 1;
+        __ARQRequestPendingHi = 0;
+        __ARQRequestPendingLo = 0;
+        __ARQCallbackHi = 0;
+        __ARQCallbackLo = 0;
+        __ARQ_init_flag = 1;
     }
 }
 void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest,
@@ -135,25 +135,25 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uint
     enabled = OSDisableInterrupts();
     switch (priority) {
     case 0:
-        if (lbl_801A6A08) {
-            lbl_801A6A0C->next = request;
+        if (__ARQRequestQueueLo) {
+            __ARQRequestTailLo->next = request;
         } else {
-            lbl_801A6A08 = request;
+            __ARQRequestQueueLo = request;
         }
-        lbl_801A6A0C = request;
+        __ARQRequestTailLo = request;
         break;
     case 1:
-        if (lbl_801A6A00) {
-            lbl_801A6A04->next = request;
+        if (__ARQRequestQueueHi) {
+            __ARQRequestTailHi->next = request;
         } else {
-            lbl_801A6A00 = request;
+            __ARQRequestQueueHi = request;
         }
-        lbl_801A6A04 = request;
+        __ARQRequestTailHi = request;
         break;
     }
-    if ((lbl_801A6A10 == 0) && (lbl_801A6A14 == 0)) {
+    if ((__ARQRequestPendingHi == 0) && (__ARQRequestPendingLo == 0)) {
         __ARQPopTaskQueueHi();
-        if (lbl_801A6A10 == 0) {
+        if (__ARQRequestPendingHi == 0) {
             __ARQServiceQueueLo();
         }
     }
@@ -162,12 +162,12 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uint
 
 void ARQSetChunkSize(u32 size) {
     if ((size & 0x1F) != 0) {
-        lbl_801A6A20 = size + (32 - (size & 0x1F));
+        __ARQChunkSize = size + (32 - (size & 0x1F));
         return;
     }
-    lbl_801A6A20 = size;
+    __ARQChunkSize = size;
 }
 
 u32 ARQGetChunkSize(void) {
-    return lbl_801A6A20;
+    return __ARQChunkSize;
 }

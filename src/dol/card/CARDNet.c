@@ -2,25 +2,25 @@
 #include <dolphin/card/CARDPriv.h>
 
 /* --- dol/__CARDSetStatusExAsync.c --- */
-typedef struct fn_8003043C_Entry {
-    u8 name[4];
+typedef struct CARDNetDirEntry {
+    u8 gameName[4];
     u8 company[2];
-    u8 unk_6;
-    u8 gameVersion;
+    u8 unused_byte;
+    u8 bannerFormat;
     u8 fileName[0x20];
-    u32 unk_28;
-    u32 unk_2c;
-    u16 unk_30;
-    u16 unk_32;
-    u8 unk_34;
-    u8 unk_35;
+    u32 time;
+    u32 iconAddr;
+    u16 iconFormat;
+    u16 iconSpeed;
+    u8 permission;
+    u8 copyTimes;
     u8 pad_36[6];
-    u32 unk_3c;
-} fn_8003043C_Entry;
+    u32 commentAddr;
+} CARDNetDirEntry;
 
 extern s32 __CARDGetControlBlock(s32 chan, CARDControl **card);
 
-s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDNetDirEntry *src, CARDCallback callback);
 
 /* --- dol/CARDNet.c --- */
 u16 __CARDVendorID = 0xFFFF;
@@ -49,9 +49,9 @@ s32 CARDGetSerialNo(s32 chan, u64 *serialNo) {
     return __CARDPutControlBlock(card, 0);
 }
 
-struct fn_80030754_Local {
+struct CARDAttrDirEntry {
     u8 pad_0[0x34];
-    u8 unk_34;
+    u8 permission;
     u8 pad_35[0x0B];
 };
 extern s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *stat);
@@ -61,7 +61,7 @@ extern s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *stat);
 #endif
 
 s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback) {
-    struct fn_80030754_Local local;
+    struct CARDAttrDirEntry local;
     s32 result;
 #if VERSION == VERSION_PAL
     if (attr & ~__CARDPermMask) {
@@ -73,16 +73,16 @@ s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback)
         return result;
     }
 #if VERSION == VERSION_PAL
-    if ((CARDCheckAttr(local.unk_34, 0x20) && !CARDCheckAttr(attr, 0x20)) ||
-        (CARDCheckAttr(local.unk_34, 0x40) && !CARDCheckAttr(attr, 0x40))) {
+    if ((CARDCheckAttr(local.permission, 0x20) && !CARDCheckAttr(attr, 0x20)) ||
+        (CARDCheckAttr(local.permission, 0x40) && !CARDCheckAttr(attr, 0x40))) {
         return -10;
     }
     if ((CARDCheckAttr(attr, 0x20) && CARDCheckAttr(attr, 0x40)) ||
-        (CARDCheckAttr(attr, 0x20) && CARDCheckAttr(local.unk_34, 0x40)) ||
-        (CARDCheckAttr(attr, 0x40) && CARDCheckAttr(local.unk_34, 0x20))) {
+        (CARDCheckAttr(attr, 0x20) && CARDCheckAttr(local.permission, 0x40)) ||
+        (CARDCheckAttr(attr, 0x40) && CARDCheckAttr(local.permission, 0x20))) {
         return -10;
     }
 #endif
-    local.unk_34 = attr;
-    return __CARDSetStatusExAsync(chan, fileNo, (fn_8003043C_Entry *)&local, callback);
+    local.permission = attr;
+    return __CARDSetStatusExAsync(chan, fileNo, (CARDNetDirEntry *)&local, callback);
 }

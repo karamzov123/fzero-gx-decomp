@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-char *fn_1_7F49C(s16 machine, s16 language, char *name);
+char *car_get_name(s16 car, s16 language, char *name);
 
 #endif

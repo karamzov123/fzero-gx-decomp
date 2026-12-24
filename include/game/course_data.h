@@ -7,7 +7,7 @@
 #include "rel/main_rel/background_curve.h"
 
 /* The course file "stage/COLI_COURSE%02d.lz". stcoli.c loads it, turns its file offsets into addresses and owns the
- * one loaded copy (lbl_1_bss_3BE0); the collision, car, camera and background code read it through these types. */
+ * one loaded copy (stcoli_data); the collision, car, camera and background code read it through these types. */
 
 struct AvModel;
 
@@ -39,13 +39,13 @@ typedef struct CourseTrackCurves {
 typedef struct CourseTrackNode {
     /* 0x00 */ u32 flags;
     /* 0x04 */ CourseTrackCurves *curves;
-    /* 0x08 */ void *unk_08;
+    /* 0x08 */ void *relocated_ptr;
     /* 0x0C */ s32 child_count;
     /* 0x10 */ struct CourseTrackNode *children;
     /* 0x14 */ Vec3 scale;
     /* 0x20 */ Vec3 rot;
     /* 0x2C */ Vec3 pos;
-    /* 0x38 */ u32 unk_38;
+    /* 0x38 */ u32 draw_area_flags;
     /* 0x3C */ u8 pad_3C[0x10];
     /* 0x4C */ s32 branch;
 } CourseTrackNode;
@@ -98,7 +98,7 @@ typedef struct CourseObjectAnim {
     /* 0x064 */ CourseObjectTrack rot[3];
     /* 0x0AC */ CourseObjectTrack pos[3];
     /* 0x0F4 */ CourseObjectTrack visible;
-    /* 0x10C */ CourseObjectTrack alpha;
+    /* 0x10C */ CourseObjectTrack transparency;
 } CourseObjectAnim;
 
 /* The texture scroll speeds of a placed object, and where the object was before this frame (for the collision with
@@ -117,9 +117,9 @@ typedef struct CourseMotionRange {
     /* 0x00 */ s32 lo;
     /* 0x04 */ s32 hi;
     /* 0x08 */ u8 motion;
-    /* 0x09 */ u8 unk_9;
+    /* 0x09 */ u8 lap_flags;
     /* 0x0A */ u8 pad_A;
-    /* 0x0B */ s8 hold;
+    /* 0x0B */ s8 trigger_area;
     /* 0x0C */ s32 frame[4];
 } CourseMotionRange;
 
@@ -133,7 +133,7 @@ typedef struct CourseObjectSkeleton {
 /* A placed object (0x40 bytes). */
 typedef struct CourseObject {
     /* 0x00 */ u32 flags;
-    /* 0x04 */ u32 view_mask;
+    /* 0x04 */ u32 draw_area_mask;
     /* 0x08 */ CourseModelSet *models;
     /* 0x0C */ Vec3 pos;
     /* 0x18 */ s16 rot_x;
@@ -141,7 +141,7 @@ typedef struct CourseObject {
     /* 0x1C */ s16 rot_z;
     /* 0x1E */ u16 anim_flags; /* 1: hold the last frame of the animation */
     /* 0x20 */ Vec3 scale;
-    /* 0x2C */ f32 alpha; /* 1: invisible */
+    /* 0x2C */ f32 transparency; /* 1: invisible */
     /* 0x30 */ CourseObjectAnim *anim;
     /* 0x34 */ CourseObjectMotion *motion;
     /* 0x38 */ CourseObjectSkeleton *skeleton;
@@ -159,8 +159,8 @@ typedef struct CourseInstance {
 } CourseInstance;
 
 typedef struct CourseCellExtra {
-    /* 0x00 */ Vec3 unk_00;
-    /* 0x0C */ f32 unk_0C;
+    /* 0x00 */ Vec3 center;
+    /* 0x0C */ f32 radius;
 } CourseCellExtra;
 
 /* The static collision and scenery of a course (cell 0) or of one of its moving parts (0x4B0 bytes). */
@@ -183,19 +183,19 @@ typedef struct CourseCell {
     /* 0x078 */ void *quads; /* 0x70 bytes each */
     /* 0x07C */ s16 **quad_grids[14];
     /* 0x0B4 */ u8 pad_0B4[4];
-    /* 0x0B8 */ void *unk_0B8;
+    /* 0x0B8 */ void *first_relocated_ptr;
     /* 0x0BC */ u8 pad_0BC[4];
-    /* 0x0C0 */ void *unk_0C0;
+    /* 0x0C0 */ void *second_relocated_ptr;
     /* 0x0C4 */ u8 pad_0C4[4];
-    /* 0x0C8 */ void *unk_0C8;
+    /* 0x0C8 */ void *third_relocated_ptr;
     /* 0x0CC */ u8 pad_0CC[4];
-    /* 0x0D0 */ void *unk_0D0;
+    /* 0x0D0 */ void *fourth_relocated_ptr;
     /* 0x0D4 */ u32 instance_count;
     /* 0x0D8 */ CourseInstance *instances;
     /* 0x0DC */ u32 model_count;
     /* 0x0E0 */ CourseModelSet **models;
     /* 0x0E4 */ u8 pad_0E4[4];
-    /* 0x0E8 */ void *unk_0E8;
+    /* 0x0E8 */ void *fifth_relocated_ptr;
     /* 0x0EC */ u8 pad_0EC[8];
     /* 0x0F4 */ CourseCellExtra *extra;
     /* 0x0F8 */ u8 pad_0F8[0xC];
@@ -220,9 +220,9 @@ typedef struct CourseCellState {
     /* 0x2A */ s16 previous_rot_z;
     /* 0x2C */ u8 matrix[0x30];
     /* 0x5C */ u8 previous_matrix[0x30];
-    /* 0x8C */ Vec3 unk_8C;
-    /* 0x98 */ f32 unk_98;
-    /* 0x9C */ u32 unk_9C; /* kept when the cells are reset */
+    /* 0x8C */ Vec3 center;
+    /* 0x98 */ f32 radius;
+    /* 0x9C */ u32 kept_on_reset; /* kept when the cells are reset */
 } CourseCellState;
 
 /* A box that sets flags for what is inside it. */
@@ -277,33 +277,33 @@ typedef struct CourseModelRecord {
 } CourseModelRecord;
 
 typedef struct CourseRecord70 {
-    /* 0x00 */ void *unk_00;
+    /* 0x00 */ void *relocated_ptr_00;
     /* 0x04 */ u8 pad_04[0x20];
-    /* 0x24 */ void *unk_24;
+    /* 0x24 */ void *relocated_ptr_24;
     /* 0x28 */ u8 pad_28[4];
-    /* 0x2C */ void *unk_2C;
+    /* 0x2C */ void *relocated_ptr_2C;
     /* 0x30 */ u8 pad_30[4];
-    /* 0x34 */ void *unk_34;
+    /* 0x34 */ void *relocated_ptr_34;
     /* 0x38 */ u8 pad_38[4];
-    /* 0x3C */ void *unk_3C;
+    /* 0x3C */ void *relocated_ptr_3C;
     /* 0x40 */ u8 pad_40[4];
-    /* 0x44 */ void *unk_44;
+    /* 0x44 */ void *relocated_ptr_44;
     /* 0x48 */ u8 pad_48[4];
-    /* 0x4C */ void *unk_4C;
+    /* 0x4C */ void *relocated_ptr_4C;
     /* 0x50 */ u8 pad_50[4];
-    /* 0x54 */ void *unk_54;
+    /* 0x54 */ void *relocated_ptr_54;
     /* 0x58 */ u8 pad_58[4];
-    /* 0x5C */ void *unk_5C;
+    /* 0x5C */ void *relocated_ptr_5C;
     /* 0x60 */ u8 pad_60[0x10];
 } CourseRecord70;
 
 typedef struct CourseRecordA0 {
     /* 0x00 */ u8 pad_00[0xC];
-    /* 0x0C */ void *unk_0C;
+    /* 0x0C */ void *relocated_ptr_0C;
     /* 0x10 */ u8 pad_10[4];
-    /* 0x14 */ void *unk_14;
+    /* 0x14 */ void *relocated_ptr_14;
     /* 0x18 */ u8 pad_18[4];
-    /* 0x1C */ void *unk_1C;
+    /* 0x1C */ void *relocated_ptr_1C;
     /* 0x20 */ u8 pad_20[0x80];
 } CourseRecordA0;
 
@@ -313,17 +313,17 @@ typedef struct CourseFile {
     /* 0x08 */ s32 segment_count;
     /* 0x0C */ CourseSegment *segments;
     /* 0x10 */ u8 pad_10[4];
-    /* 0x14 */ void *unk_14;
+    /* 0x14 */ void *cpu_zone_list;
     /* 0x18 */ s32 cell_count;
     /* 0x1C */ CourseCell *cells;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ void *unk_24;
+    /* 0x20 */ void *relocated_ptr_20;
+    /* 0x24 */ void *min_y;
     /* 0x28 */ u8 pad_28[4];
-    /* 0x2C */ void *unk_2C;
+    /* 0x2C */ void *relocated_ptr_2C;
     /* 0x30 */ u8 pad_30[0xC];
-    /* 0x3C */ void *unk_3C;
+    /* 0x3C */ void *relocated_ptr_3C;
     /* 0x40 */ u8 pad_40[4];
-    /* 0x44 */ void *unk_44;
+    /* 0x44 */ void *relocated_ptr_44;
     /* 0x48 */ s32 object_count;
     /* 0x4C */ s32 first_solid_object;
     /* 0x50 */ s32 first_trigger_object;

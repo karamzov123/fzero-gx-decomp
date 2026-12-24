@@ -25,7 +25,7 @@
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/selection_text.h"
 
-extern RenderView lbl_3_bss_241E0[4];
+extern RenderView customize_render_views[4];
 typedef struct {
     s16 count;
     s16 items[26];
@@ -39,38 +39,38 @@ typedef struct {
     s16 index;
     s16 scroll;
     s16 sel[3];
-    s16 level;
-    s16 machine;
+    s16 channel;
+    s16 car;
 } CustomizePanel;
-extern CustomizePanel lbl_3_bss_20;
-extern MachineRecord lbl_3_bss_140[4];
-extern s16 lbl_3_bss_20844;
-extern u32 lbl_3_bss_20848;
-extern MachineParts lbl_3_bss_21960[4];
+extern CustomizePanel customize_panel;
+extern MachineRecord customize_garage[4];
+extern s16 customize_shop_top_choice;
+extern u32 customize_parts_lod_shift;
+extern MachineParts customize_garage_part_models[4];
 /* the 7x7 machine select grid */
 typedef struct {
     s16 id;
     u16 pad_2;
     u32 flags;
 } CustomizeGridCell;
-extern CustomizeGridCell lbl_3_bss_2C584[7][7];
-extern s16 lbl_3_bss_7EBA0;
-extern CustomizeStockParts lbl_3_bss_6DE20;
-/* an entry of the other shop list, filled by fn_1_F8D5C */
+extern CustomizeGridCell customize_car_map_cells[7][7];
+extern s16 customize_shop_part_count;
+extern CustomizeStockParts customize_part_models;
+/* an entry of the other shop list, filled by game_progress_get_item */
 typedef struct {
     s16 id;
     s16 kind;
     s16 cost;
-    s16 unk_6;
-    s16 unk_8;
-} CustomizeCourse;
-extern CustomizeCourse lbl_3_bss_7E084[44];
-extern s16 lbl_3_bss_7E23C;
-extern s16 lbl_3_bss_18;
-extern s16 lbl_3_data_C4;
+    s16 content_id;
+    s16 ghost_course_id;
+} CustomizeShopItem;
+extern CustomizeShopItem customize_shop_items[44];
+extern s16 customize_shop_item_count;
+extern s16 customize_garage_anim_counter;
+extern s16 customize_cursor_car;
 
 /* ---- main.rel ---- */
-/* a loaded model: textures with flag 0x20000 take their matrix from fn_1_560F0 */
+/* a loaded model: textures with flag 0x20000 take their matrix from objput_set_tex_mtx */
 typedef struct {
     u32 flags;
     u8 pad_4[0x1C];
@@ -83,17 +83,17 @@ typedef struct {
 } CustomizeShape;
 
 typedef struct {
-    s16 unk_0;  // 2 loads, 7 stores
-    s16 unk_2;  // 2 loads, 7 stores
-    s16 unk_4;  // 3 loads, 10 stores
-    s16 unk_6;  // 2 loads, 7 stores
-} Obj_3_bss_A2460;
+    s16 x;  // 2 loads, 7 stores
+    s16 y;  // 2 loads, 7 stores
+    s16 width;  // 3 loads, 10 stores
+    s16 height;  // 2 loads, 7 stores
+} ScissorRect;
 typedef struct {
-    u32 unk_0;
+    u32 flags;
     Vec3 eye;
     Vec3 target;
     u8 pad_1C[0x8];
-} Obj_3_bss_A2468;
+} CustomizeViewCamera;
 #include "game/name_tables.h"
 
 #include "game/game_main.h"
@@ -103,115 +103,115 @@ typedef struct {
 
 
 #include "mathutil_data.h"
-extern s32 lbl_3_bss_7EC04;
+extern s32 customize_parts_cust_dialog_active;
 
-extern s32 lbl_3_bss_24370;
+extern s32 customize_shown_tickets;
 
-extern s32 lbl_1_data_416B8[41][3];
+extern s32 sels_stock_car_ratings[41][3];
 #include "game/mode.h"
 
-extern s16 lbl_3_bss_7EBAC;
-extern s16 lbl_3_bss_7EBB0[41];
-extern s16 lbl_3_bss_7EC02;
-extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
-extern void fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
-extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
-extern void fn_1_51914(const FontDrawPacket *src);
-extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_51990(FontDrawPacket *);
-extern void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-extern u16 fn_1_A5DB0(void);
-extern s8 fn_1_A5DC4(void);
+extern s16 customize_owned_car_count;
+extern s16 customize_owned_cars[41];
+extern s16 customize_owned_car_list_count;
+extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
+extern void parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
+extern void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
+extern void sprite_add_mask(const FontDrawPacket *src);
+extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
+extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
+extern void sprite_use_mask(FontDrawPacket *);
+extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
+extern u16 screen_get_xfb_height(void);
+extern s8 screen_is_wide(void);
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
-extern void fn_1_50164(void *, f32, f32, f32, f32);
-extern void fn_8006F038(Vec3 *, Vec3 *, s16);
+extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
+extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-void fn_3_1F81C(void);
-extern void fn_1_55FF0(f32);
-extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
-extern s16 fn_1_F22E4(s32 arg);
-extern u32 fn_1_56018(s32);
-extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);
-extern void fn_1_55210(void *);
-extern void fn_1_553C4(void *obj, s32 index);
-extern void fn_1_560F0(s32, void *);
-extern void fn_1_151BDC(void *);
-extern void fn_1_FCFA4(void *);
-extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
-s32 fn_3_1FF7C(void);
-extern s32 fn_3_837C(s16);
-void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
-void fn_3_26A34(s16 x, s16 y, s16 z);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
-extern void fn_1_13ABA8(u32 arg0);
-extern void fn_1_138120(void *);
-extern char *fn_1_14EA74(s16, char *, s16);
+void customize_draw_base(void);
+extern void objput_set_alpha(f32);
+extern void car_draw(void *, s8, void *, s16, u8, f32);
+extern s16 ghost_get_staff_car_type(s32 course);
+extern u32 objput_load_or_clear_tex_mtxs(s32);
+extern void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
+extern void objput_draw_model(void *);
+extern void objput_draw_model_at_entry(void *obj, s32 index);
+extern void objput_set_tex_mtx(s32, void *);
+extern void parts_set_color_record(void *);
+extern void EmbProjectionDummyObjPutMain(void *);
+extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
+s32 customize_color_change_view_callback(void);
+extern s32 customize_is_garage_slot_changed(s16);
+void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
+void customize_draw_color_sliders(s16 x, s16 y, s16 z);
+extern void SelS_DispPolygonBG(void *);
+extern void SelS_DispSpriteBG(void);
+extern void sels_disp_button_guide(u32 buttons);
+extern void sels_disp_message_bar_full(void *);
+extern char *parts_get_name(s16, char *, s16);
 extern f32 get_aspect_ratio(void);
-s32 fn_3_1EFE4(void);
-void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
-extern void fn_3_7A08(s16 *, s16 *, int);
-void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
-extern void fn_1_54278(s32, s32);
-extern void fn_1_5428C(f32);
-extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
-void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected);
-extern void fn_1_5621C(f32, f32, f32, f32);
-s32 fn_3_1EC2C(void);
-void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
-void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
-extern u32 fn_1_151E20(u32, s16);
-extern void debug_draw_begin(void);
-extern void debug_draw_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
-extern void debug_draw_end(void);
-extern void fn_1_4E0F4(void);
-extern u8 fn_1_B7C00(void);
-extern s32 fn_1_F8158(s32);
-extern s32 fn_1_F809C(s32);
-extern s32 fn_1_F965C(s16);
-extern s32 fn_1_F9028(s16);
-extern char *fn_1_F8DC4(s16, s16, char *);
-extern char * fn_1_F8E30(s16, s16, char *);
-extern s16 fn_1_12C930(s16);
-s32 fn_3_1F958(void);
-void fn_3_24138(s16 x, s16 y, s16 z);
-extern s16 fn_1_F7B80(void);
-extern s32 fn_1_F7BE4(s16);
-void fn_3_24BC0(s16 machine, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
-extern void fn_1_151E74(u32 *, s16, int);
-void fn_3_268D0(const struct FontDrawPacket *packet, struct FontVertex *vertices);
-extern s32 fn_1_F7EDC(s16);
-extern u32 fn_1_8D5F0(s16);
-extern s32 fn_1_F7C48(s16);
-extern s16 fn_1_8D640(s16);
-s32 fn_3_20374(Vec3 *);
-void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
-void fn_3_28378(s16 x, s16 y, s16 z, s32 image);
-s32 fn_3_20748(Vec3 *);
-void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 icon, s16 left, s16 right);
-s32 fn_3_20B3C(s16 *);
-void fn_3_1D338(s16 kind);
+s32 customize_item_shop_view_callback(void);
+void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
+extern void customize_get_visible_range(s16 *, s16 *, int);
+void customize_draw_item_shop_list(s16 x, s16 y, s16 z);
+extern void sprite_set_offset(s32, s32);
+extern void sprite_set_alpha_scale(f32);
+extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
+void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected);
+extern void objput_set_mul_color(f32, f32, f32, f32);
+s32 customize_parts_shop_view_callback(void);
+void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
+void customize_draw_parts_shop_list(s16 x, s16 y, s16 z);
+extern u32 parts_get_color_byte(u32, s16);
+extern void draw2d_begin(void);
+extern void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left);
+extern void draw2d_end(void);
+extern void sprite_setup_gx(void);
+extern u8 memcard_get_busy_slots(void);
+extern s32 game_progress_is_part_new(s32);
+extern s32 game_progress_is_part_owned(s32);
+extern s32 game_progress_is_item_new(s16);
+extern s32 game_progress_is_item_owned(s16);
+extern char *game_progress_get_item_kind_name(s16, s16, char *);
+extern char * game_progress_get_item_name(s16, s16, char *);
+extern s16 sels_get_car_chara_id(s16);
+s32 customize_parts_select_view_callback(void);
+void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
+extern s16 game_progress_count_owned_cars(void);
+extern s32 game_progress_is_car_owned(s16);
+void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
+extern void parts_set_color_byte(u32 *, s16, int);
+void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices);
+extern s32 game_progress_is_car_owned_or_in_shop(s16);
+extern u32 car_get_kind_flags(s16);
+extern s32 game_progress_is_car_new(s16);
+extern s16 car_get_cost(s16);
+s32 customize_car_shop_view_callback(Vec3 *);
+void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 value, s16 id, s16 unavailable, s16 level, s16 special, u32 icon, s16 left, s16 right);
+void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);
+s32 customize_car_select_view_callback(Vec3 *);
+void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right);
+s32 customize_garage_view_callback(s16 *);
+void customize_draw_garage_menu(s16 kind);
 /* The original calls here leave out the second argument, the flag every other caller but one sets to 1: r4 holds
  * whatever was last in it. A host build passes the 1. */
 #ifdef __MWERKS__
-extern void fn_3_0(s16 slot);
-#define LOAD_SLOT(slot) fn_3_0(slot)
+extern void customize_set_parts_from_garage_slot(s16 slot);
+#define LOAD_SLOT(slot) customize_set_parts_from_garage_slot(slot)
 #else
-extern void fn_3_0(s16 slot, s32 check);
-#define LOAD_SLOT(slot) fn_3_0(slot, 1)
+extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
+#define LOAD_SLOT(slot) customize_set_parts_from_garage_slot(slot, 1)
 #endif
-extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-extern void fn_80077B04(f32);
-void fn_3_2C290(CustomizeModel *model);
-extern s16 fn_1_14EF40(s16, s16, s16);
-/* The two screen-mode words of fn_1_13ABA8; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
+extern void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
+extern void av_disp_set_alpha(f32);
+void customize_emblem_paste_view_callback(CustomizeModel *projection);
+extern s16 parts_get_total_weight(s16, s16, s16);
+/* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
 #define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
 
@@ -225,7 +225,7 @@ extern s16 fn_1_14EF40(s16, s16, s16);
 #define TOOLKIT_B_EURO(de, fr, es, it) "", "", "", ""
 #endif
 
-CustomizeMessage lbl_3_data_4648[VERSION_SELECT(55, 55, 51)] = {
+CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
     {{
         "Really\077\n",
         "",
@@ -546,18 +546,18 @@ CustomizeMessage lbl_3_data_4648[VERSION_SELECT(55, 55, 51)] = {
 #endif
 };
 
-Obj_3_bss_A2460 lbl_3_bss_A2460;
-Obj_3_bss_A2468 lbl_3_bss_A2468;
+ScissorRect customize_scissor_rect;
+CustomizeViewCamera customize_view_camera;
 
 /* Loads the scene light turned 45 degrees about the vertical axis. */
-static void toolkit_b_turn_light(void) {
+static void customize_load_light(void) {
     LightDef *src;
     LightDef light;
     f32 k;
     f32 a;
     f32 b;
 
-    src = &lbl_1_data_1E5C0;
+    src = &light_menu_def;
     k = 0.7f;
     a = src->dir[0] * k;
     b = src->dir[1] * k;
@@ -569,159 +569,159 @@ static void toolkit_b_turn_light(void) {
 }
 
 /* Unknown retail object: .rodata 0x76C..0x77B holds four marker colours that no code in this TU reads. */
-const GXColor lbl_3_rodata_76C = {0xFF, 0xFF, 0xFF, 0x00};
-const GXColor lbl_3_rodata_770 = {0xFF, 0xFF, 0x00, 0x00};
-const GXColor lbl_3_rodata_774 = {0xFF, 0x00, 0x00, 0x00};
-const GXColor lbl_3_rodata_778 = {0x00, 0x00, 0xFF, 0x00};
-Obj_3_bss_A2460 lbl_3_bss_A248C;
-Vec3 lbl_3_bss_A2498;
-Vec3 lbl_3_bss_A24A4;
-S16Vec3 lbl_3_bss_A24B0;
+const GXColor customize_unused_color_white = {0xFF, 0xFF, 0xFF, 0x00};
+const GXColor customize_unused_color_yellow = {0xFF, 0xFF, 0x00, 0x00};
+const GXColor customize_unused_color_red = {0xFF, 0x00, 0x00, 0x00};
+const GXColor customize_unused_color_blue = {0x00, 0x00, 0xFF, 0x00};
+ScissorRect customize_slot_scissor_rect;
+Vec3 customize_emblem_paste_view_eye;
+Vec3 customize_emblem_paste_view_target;
+S16Vec3 customize_emblem_paste_view_angles;
 
 /* The stat labels of the machine list. GFZP01 indexes them by the language (the Japanese setting shows
-   the English column) and prints them through fn_1_4CF3C with a width; the weight line becomes
-   "%s %4dkg" and calls the four-scale gauge fn_1_136E04. */
+   the English column) and prints them through font_printf_fit_width with a width; the weight line becomes
+   "%s %4dkg" and calls the four-scale gauge sels_disp_weight_class_fit. */
 #if VERSION == VERSION_PAL
-extern void fn_1_4CF3C(f32 x, const char *format, ...);
-extern void fn_1_136E04(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, FontVertexCallback arg8);
-#define TOOLKIT_B_PRINT(text, width) fn_1_4CF3C((width), (text))
+extern void font_printf_fit_width(f32 limit, const char *format, ...);
+extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
+#define TOOLKIT_B_PRINT(text, width) font_printf_fit_width((width), (text))
 #define TOOLKIT_B_NAME_X 446.0f
 #define TOOLKIT_B_LABEL_X 390.0f
 #define TOOLKIT_B_LABEL_SCALE 0.40625f
-#define TOOLKIT_B_LABEL(row) fn_1_4CF3C(54.0f, fn_3_2B750((row), mode == 5 ? 0 : mode))
+#define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == 5 ? 0 : language))
 #define TOOLKIT_B_WEIGHT(level) \
-    fn_1_4AE0C("%s %4dkg\n", fn_3_2B750(TOOLKIT_B_MSG(0x20), mode), (level)); \
-    fn_1_136E04(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, color)
+    font_printf("%s %4dkg\n", customize_get_message(TOOLKIT_B_MSG(0x20), language), (level)); \
+    sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, callback)
 #else
-#define TOOLKIT_B_PRINT(text, width) fn_1_4AE0C(text)
+#define TOOLKIT_B_PRINT(text, width) font_printf(text)
 #define TOOLKIT_B_NAME_X 441.0f
 #define TOOLKIT_B_LABEL_X 395.0f
 #define TOOLKIT_B_LABEL_SCALE 0.48749998f
-#define TOOLKIT_B_LABEL(row) fn_1_4AE0C(fn_3_2B750((row), 0))
+#define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), 0))
 #define TOOLKIT_B_WEIGHT(level) \
-    fn_1_4AE0C("Weight %4dkg\n", (level)); \
-    fn_1_136714(100.0f, 13.0f, alpha, (level), 300, 381, 2, color)
+    font_printf("Weight %4dkg\n", (level)); \
+    sels_disp_weight_class(100.0f, 13.0f, alpha, (level), 300, 381, 2, callback)
 #endif
 
-void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha) {
+void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallback callback, f32 alpha) {
     char text[0x40];
     FontDrawPacket packet;
     FontDrawPacket icon;
     MachineParameterRecord desc;
-    s16 mode;
-    s16 count;
+    s16 language;
+    s16 weight;
     s32 col;
     s32 row;
 
     if (a == -1 || b == -1 || c == -1) {
-        fn_3_1C8D0(id, color, alpha);
+        customize_draw_car_spec(id, callback, alpha);
         return;
     }
 
-    mode = lbl_3_bss_F0.language;
+    language = customize_state.language;
 #if VERSION != VERSION_JPN
-    if (lbl_3_bss_F0.language == 5)
+    if (customize_state.language == 5)
 #endif
     {
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_495C8(1);
-        fn_1_4955C(0.45833334f, 0.45833334f);
-        fn_1_496FC(284.0f, 329.0f);
-        fn_1_4954C(100.0f);
-        if (color != NULL) {
-            fn_1_49738(color);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_align(1);
+        font_set_scale(0.45833334f, 0.45833334f);
+        font_set_pos(284.0f, 329.0f);
+        font_set_z(100.0f);
+        if (callback != NULL) {
+            font_set_vertex_callback(callback);
         }
-        fn_1_495A0(alpha);
-        fn_1_4AE0C("%s\n", fn_1_14FEAC(a, b, c, text, mode));
+        font_set_alpha(alpha);
+        font_printf("%s\n", parts_get_car_name(a, b, c, text, language));
     }
 
 #if VERSION != VERSION_JPN
-    fn_1_49410();
+    font_reset();
 #endif
-    fn_1_495C8(9);
-    fn_1_494DC(0x23);
-    fn_1_4962C();
-    fn_1_4955C(0.9166667f, 0.9166667f);
-    fn_1_496FC(284.0f, 360.0f);
-    fn_1_4954C(100.0f);
-    if (color != NULL) {
-        fn_1_49738(color);
+    font_set_align(9);
+    font_set_type(0x23);
+    font_enable_uppercase();
+    font_set_scale(0.9166667f, 0.9166667f);
+    font_set_pos(284.0f, 360.0f);
+    font_set_z(100.0f);
+    if (callback != NULL) {
+        font_set_vertex_callback(callback);
     }
-    fn_1_495A0(alpha);
-    fn_1_4AE0C("%s\n", fn_1_14FEAC(a, b, c, text, 0));
+    font_set_alpha(alpha);
+    font_printf("%s\n", parts_get_car_name(a, b, c, text, 0));
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4954C(100.0f);
-    fn_1_4955C(0.5416667f, 0.5416667f);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_z(100.0f);
+    font_set_scale(0.5416667f, 0.5416667f);
     {
         FontColor color0 = {0xFF, 0xF2, 0x00, 0xFF};
-        fn_1_49514(color0);
+        font_set_color(color0);
     }
-    if (color != NULL) {
-        fn_1_49738(color);
+    if (callback != NULL) {
+        font_set_vertex_callback(callback);
     }
-    fn_1_495A0(alpha);
+    font_set_alpha(alpha);
 
-    fn_1_496FC(TOOLKIT_B_NAME_X, 332.0f);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[a].grade, text, mode));
-    fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[c].grade, text, mode));
-    fn_1_496FC(TOOLKIT_B_NAME_X, 358.0f);
-    fn_1_4AE0C("%s\n", fn_1_14EE00(lbl_3_bss_6D8C0[b].grade, text, mode));
+    font_set_pos(TOOLKIT_B_NAME_X, 332.0f);
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[a].grade, text, language));
+    font_set_pos(TOOLKIT_B_NAME_X, 345.0f);
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[c].grade, text, language));
+    font_set_pos(TOOLKIT_B_NAME_X, 358.0f);
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[b].grade, text, language));
 
-    count = fn_1_14EF40(a, b, c);
-    fn_1_14F6F8(a, b, c, &desc);
+    weight = parts_get_total_weight(a, b, c);
+    parts_calc_car_parameters(a, b, c, &desc);
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4954C(100.0f);
-    fn_1_4955C(TOOLKIT_B_LABEL_SCALE, 0.5416667f);
-    if (color != NULL) {
-        fn_1_49738(color);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_z(100.0f);
+    font_set_scale(TOOLKIT_B_LABEL_SCALE, 0.5416667f);
+    if (callback != NULL) {
+        font_set_vertex_callback(callback);
     }
-    fn_1_495A0(alpha);
-    fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+    font_set_alpha(alpha);
+    font_set_pos(TOOLKIT_B_LABEL_X, 331.0f);
     TOOLKIT_B_LABEL(0x1A);
-    fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+    font_set_pos(TOOLKIT_B_LABEL_X, 345.0f);
     TOOLKIT_B_LABEL(0x1D);
-    fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+    font_set_pos(TOOLKIT_B_LABEL_X, 359.0f);
     TOOLKIT_B_LABEL(0x1B);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x8903;
     packet.x = 320.0f;
     packet.y = 362.0f;
     packet.z = 200.0f;
     packet.flags = 10;
-    if (color != NULL) {
-        packet.vertex_callback = color;
+    if (callback != NULL) {
+        packet.vertex_callback = callback;
         packet.flags |= 0x04000000;
     }
     packet.alpha = alpha;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_496FC(323.0f, 381.0f);
-    fn_1_4954C(100.0f);
-    fn_1_4955C(0.5416667f, 0.5416667f);
-    if (color != NULL) {
-        fn_1_49738(color);
+    font_reset();
+    font_enable_shadow();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_pos(323.0f, 381.0f);
+    font_set_z(100.0f);
+    font_set_scale(0.5416667f, 0.5416667f);
+    if (callback != NULL) {
+        font_set_vertex_callback(callback);
     }
-    fn_1_495A0(alpha);
-    TOOLKIT_B_WEIGHT(count);
+    font_set_alpha(alpha);
+    TOOLKIT_B_WEIGHT(weight);
 
-    icon = lbl_1_rodata_26F8;
+    icon = sprite_default_packet;
     icon.image = 0x890F;
     row = id / 6;
     col = id % 6;
@@ -729,87 +729,87 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     icon.y = 0.007843138f + row / 7.0f;
     icon.scale_x *= 0.14901961f;
     icon.scale_y *= 0.12941177f;
-    fn_1_51914(&icon);
+    sprite_add_mask(&icon);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0xA000;
     packet.flags = 10;
-    fn_1_51564(0, 0, 0x78, 0x78, 6, 7);
-    fn_1_5158C(&packet, packet.image, col, row);
+    sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
+    sprite_set_cell(&packet, packet.image, col, row);
     packet.x = 132.0f;
     packet.y = 362.0f;
     packet.z = 150.0f;
     packet.scale_x *= 0.8f;
     packet.scale_y *= 0.8f;
-    fn_1_51990(&packet);
-    if (color != NULL) {
-        packet.vertex_callback = color;
+    sprite_use_mask(&packet);
+    if (callback != NULL) {
+        packet.vertex_callback = callback;
         packet.flags |= 0x04000000;
     }
     packet.alpha = alpha;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, color1, color, 0.3f * alpha);
+        sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, 0x8906, color1, callback, 0.3f * alpha);
     }
 }
 
-#define SWAP_KIND(v) \
+#define SET_RATING_GRADE(v) \
     switch (v) { \
-    case 0: kind = 1; break; \
-    case 1: kind = 1; break; \
-    case 2: kind = 3; break; \
-    case 3: kind = 5; break; \
-    case 4: kind = 7; break; \
-    case 5: kind = 9; break; \
+    case 0: grade = 1; break; \
+    case 1: grade = 1; break; \
+    case 2: grade = 3; break; \
+    case 3: grade = 5; break; \
+    case 4: grade = 7; break; \
+    case 5: grade = 9; break; \
     }
 
 #define BAR(IMG, X, Y, Z, FLAGS) \
-    packet = lbl_1_rodata_26F8; \
+    packet = sprite_default_packet; \
     packet.image = IMG; \
     packet.x = X; \
     packet.y = Y; \
     packet.z = Z; \
     packet.flags = FLAGS; \
-    if (color != NULL) { \
-        packet.vertex_callback = color; \
+    if (callback != NULL) { \
+        packet.vertex_callback = callback; \
         packet.flags |= 0x04000000; \
     } \
     packet.alpha = alpha; \
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
-void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
+void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
     MachineParameterRecord desc;
     FontDrawPacket packet;
     FontDrawPacket icon;
     char text[0x40];
-    s16 mode;
-    s16 level;
-    s16 kind;
+    s16 language;
+    s16 weight;
+    s16 grade;
     s32 idx;
     s32 col;
     s32 row;
 
-    mode = lbl_3_bss_F0.language;
+    language = customize_state.language;
     if (id == -1) {
 #if VERSION != VERSION_JPN
-        if (lbl_3_bss_F0.language == 5)
+        if (customize_state.language == 5)
 #endif
         {
-            fn_1_49410();
-            fn_1_495FC();
-            fn_1_495B0(0x80000000);
-            fn_1_4965C(2);
-            fn_1_495C8(1);
-            fn_1_4955C(0.45833334f, 0.45833334f);
-            fn_1_496FC(320.0f, 380.0f);
-            fn_1_4954C(100.0f);
-            if (color != NULL) {
-                fn_1_49738(color);
+            font_reset();
+            font_enable_shadow();
+            font_enable_flags(0x80000000);
+            font_set_style(2);
+            font_set_align(1);
+            font_set_scale(0.45833334f, 0.45833334f);
+            font_set_pos(320.0f, 380.0f);
+            font_set_z(100.0f);
+            if (callback != NULL) {
+                font_set_vertex_callback(callback);
             }
-            fn_1_495A0(alpha);
-            fn_1_4AE0C(fn_3_2B750(0xF, mode));
+            font_set_alpha(alpha);
+            font_printf(customize_get_message(0xF, language));
         }
         BAR(0x891F, 320.0f, 362.0f, 200.0f, 0xF)
         BAR(0x891F, 320.0f, 362.0f, 200.0f, 0x8000D)
@@ -827,99 +827,99 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         };
 
 #if VERSION != VERSION_JPN
-        if (lbl_3_bss_F0.language == 5)
+        if (customize_state.language == 5)
 #endif
         {
-            fn_1_49410();
-            fn_1_495FC();
-            fn_1_495B0(0x80000000);
-            fn_1_4965C(2);
-            fn_1_495C8(1);
-            fn_1_4955C(0.45833334f, 0.45833334f);
-            fn_1_496FC(284.0f, 329.0f);
-            fn_1_4954C(100.0f);
-            if (color != NULL) {
-                fn_1_49738(color);
+            font_reset();
+            font_enable_shadow();
+            font_enable_flags(0x80000000);
+            font_set_style(2);
+            font_set_align(1);
+            font_set_scale(0.45833334f, 0.45833334f);
+            font_set_pos(284.0f, 329.0f);
+            font_set_z(100.0f);
+            if (callback != NULL) {
+                font_set_vertex_callback(callback);
             }
-            fn_1_495A0(alpha);
-            fn_1_4AE0C("%s\n", fn_1_7F49C(id, mode, text));
+            font_set_alpha(alpha);
+            font_printf("%s\n", car_get_name(id, language, text));
         }
 
-        packet = lbl_1_rodata_26F8;
+        packet = sprite_default_packet;
         idx = id;
         packet.image = images[idx];
         packet.x = 284.0f;
         packet.y = 360.0f;
         packet.z = 100.0f;
         packet.flags = 10;
-        if (color != NULL) {
+        if (callback != NULL) {
             packet.flags |= 0x04000000;
-            packet.vertex_callback = fn_3_240A4;
+            packet.vertex_callback = customize_set_slot_scissor;
         }
         packet.alpha = alpha;
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
 
-        fn_80008BA8(&desc, &lbl_1_data_28060.entries[idx], sizeof(desc));
-        level = lbl_1_data_28060.entries[idx].weight;
+        mem_util_copy(&desc, &machine_parameters.entries[idx], sizeof(desc));
+        weight = machine_parameters.entries[idx].weight;
 
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4954C(100.0f);
-        fn_1_4955C(0.5416667f, 0.5416667f);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_z(100.0f);
+        font_set_scale(0.5416667f, 0.5416667f);
         {
             FontColor color0 = {0xFF, 0xF2, 0x00, 0xFF};
-            fn_1_49514(color0);
+            font_set_color(color0);
         }
-        if (color != NULL) {
-            fn_1_49738(color);
+        if (callback != NULL) {
+            font_set_vertex_callback(callback);
         }
-        fn_1_495A0(alpha);
+        font_set_alpha(alpha);
 
-        SWAP_KIND(lbl_1_data_416B8[idx][0])
-        fn_1_496FC(TOOLKIT_B_NAME_X, 331.0f);
-        fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
-        SWAP_KIND(lbl_1_data_416B8[idx][1])
-        fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
-        fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
-        SWAP_KIND(lbl_1_data_416B8[idx][2])
-        fn_1_496FC(TOOLKIT_B_NAME_X, 359.0f);
-        fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
+        SET_RATING_GRADE(sels_stock_car_ratings[idx][0])
+        font_set_pos(TOOLKIT_B_NAME_X, 331.0f);
+        font_printf("%s\n", parts_get_grade_name(grade, text, language));
+        SET_RATING_GRADE(sels_stock_car_ratings[idx][1])
+        font_set_pos(TOOLKIT_B_NAME_X, 345.0f);
+        font_printf("%s\n", parts_get_grade_name(grade, text, language));
+        SET_RATING_GRADE(sels_stock_car_ratings[idx][2])
+        font_set_pos(TOOLKIT_B_NAME_X, 359.0f);
+        font_printf("%s\n", parts_get_grade_name(grade, text, language));
 
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4954C(100.0f);
-        fn_1_4955C(0.40625f, 0.5416667f);
-        if (color != NULL) {
-            fn_1_49738(color);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_z(100.0f);
+        font_set_scale(0.40625f, 0.5416667f);
+        if (callback != NULL) {
+            font_set_vertex_callback(callback);
         }
-        fn_1_495A0(alpha);
-        fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+        font_set_alpha(alpha);
+        font_set_pos(TOOLKIT_B_LABEL_X, 331.0f);
         TOOLKIT_B_LABEL(0x1A);
-        fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+        font_set_pos(TOOLKIT_B_LABEL_X, 345.0f);
         TOOLKIT_B_LABEL(0x1D);
-        fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+        font_set_pos(TOOLKIT_B_LABEL_X, 359.0f);
         TOOLKIT_B_LABEL(0x1B);
 
         BAR(0x8903, 320.0f, 362.0f, 200.0f, 10)
 
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_496FC(323.0f, 381.0f);
-        fn_1_4954C(100.0f);
-        fn_1_4955C(0.5416667f, 0.5416667f);
-        if (color != NULL) {
-            fn_1_49738(color);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_pos(323.0f, 381.0f);
+        font_set_z(100.0f);
+        font_set_scale(0.5416667f, 0.5416667f);
+        if (callback != NULL) {
+            font_set_vertex_callback(callback);
         }
-        fn_1_495A0(alpha);
-        TOOLKIT_B_WEIGHT(level);
+        font_set_alpha(alpha);
+        TOOLKIT_B_WEIGHT(weight);
 
-        icon = lbl_1_rodata_26F8;
+        icon = sprite_default_packet;
         icon.image = 0x890F;
         col = id % 6;
         row = id / 6;
@@ -927,52 +927,52 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         icon.y = 0.007843138f + row / 7.0f;
         icon.scale_x *= 0.14901961f;
         icon.scale_y *= 0.12941177f;
-        fn_1_51914(&icon);
+        sprite_add_mask(&icon);
 
-        packet = lbl_1_rodata_26F8;
+        packet = sprite_default_packet;
         packet.image = 0xA000;
         packet.flags = 10;
-        fn_1_51564(0, 0, 0x78, 0x78, 6, 7);
-        fn_1_5158C(&packet, packet.image, col, row);
+        sprite_set_cell_grid(0, 0, 0x78, 0x78, 6, 7);
+        sprite_set_cell(&packet, packet.image, col, row);
         packet.x = 132.0f;
         packet.y = 362.0f;
         packet.z = 150.0f;
         packet.scale_x *= 0.8f;
         packet.scale_y *= 0.8f;
-        fn_1_51990(&packet);
-        if (color != NULL) {
-            packet.vertex_callback = color;
+        sprite_use_mask(&packet);
+        if (callback != NULL) {
+            packet.vertex_callback = callback;
             packet.flags |= 0x04000000;
         }
         packet.alpha = alpha;
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-            fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, color1, color, 0.3f * alpha);
+            sels_disp_param_graph(0x1FB, 0x16A, 100, &desc, 0x8906, color1, callback, 0.3f * alpha);
         }
     }
 }
 
-#undef SWAP_KIND
+#undef SET_RATING_GRADE
 #undef BAR
 
 #define SETUP_SPRITE(id, xv, yv, zv)                                          \
     do {                                                                      \
-        sprite = lbl_1_rodata_26F8;                                           \
+        sprite = sprite_default_packet;                                           \
         sprite.image = id;                                                   \
         sprite.x = xv;                                                      \
         sprite.y = yv;                                                      \
         sprite.z = zv;                                                      \
         sprite.flags = 10;                                                    \
-        if (!fn_1_A5DC4()) {                                                  \
-            sprite.vertex_callback = fn_3_2406C;                                         \
+        if (!screen_is_wide()) {                                                  \
+            sprite.vertex_callback = customize_set_scissor;                                         \
             sprite.flags |= 0x04000000;                                       \
         }                                                                     \
     } while (0)
 
 #define TOOLKIT_B_PULSE() \
-    lbl_8006D188(16384.0f + 65536.0f * (lbl_801A66A8 % 60) / 60.0f)
+    mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)
 #define SET_COLOR()                                                           \
     do {                                                                      \
         sprite.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();                   \
@@ -982,7 +982,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-void fn_3_1D338(s16 kind) {
+void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
     s16 full;
     f32 scale;
@@ -990,57 +990,57 @@ void fn_3_1D338(s16 kind) {
     f32 height;
 
     full = 640;
-    scale = fn_1_A5DB0() / 480.0f;
+    scale = screen_get_xfb_height() / 480.0f;
     width = 640.0f;
     height = 62.0f;
-    if (fn_1_A5DC4()) {
+    if (screen_is_wide()) {
         full *= 1.3411765f;
         width *= 1.3411765f;
     }
-    if ((lbl_3_bss_F0.status & 0x80000000) &&
-        (lbl_3_bss_F0.status & 0x20000000)) {
-        if (lbl_3_bss_F0.timer < 8.0f) {
+    if ((customize_state.status & 0x80000000) &&
+        (customize_state.status & 0x20000000)) {
+        if (customize_state.anim_pos < 8.0f) {
             height = 8.0f;
-            width = CLAMP(full * (f32)lbl_3_bss_F0.timer / 8.0f, 8.0f, full);
-        } else if (lbl_3_bss_F0.timer < 16) {
-            height = CLAMP(62.0f * (lbl_3_bss_F0.timer - 8.0f) / 8.0f, 8.0f, 62.0f);
+            width = CLAMP(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
+        } else if (customize_state.anim_pos < 16) {
+            height = CLAMP(62.0f * (customize_state.anim_pos - 8.0f) / 8.0f, 8.0f, 62.0f);
             width = full;
         } else {
             height = 62.0f;
             width = full;
         }
-    } else if ((lbl_3_bss_F0.status & 0x80000000) &&
-               (lbl_3_bss_F0.status & 0x10000000)) {
-        if (lbl_3_bss_F0.timer < 8.0f) {
-            height = CLAMP(62.0f * (1.0f - lbl_3_bss_F0.timer / 8.0f), 8.0f, 62.0f);
+    } else if ((customize_state.status & 0x80000000) &&
+               (customize_state.status & 0x10000000)) {
+        if (customize_state.anim_pos < 8.0f) {
+            height = CLAMP(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
             width = full;
-        } else if (lbl_3_bss_F0.timer < 16) {
+        } else if (customize_state.anim_pos < 16) {
             height = 8.0f;
-            width = CLAMP(full * (1.0f - (lbl_3_bss_F0.timer - 8.0f) / 8.0f), 8.0f, full);
+            width = CLAMP(full * (1.0f - (customize_state.anim_pos - 8.0f) / 8.0f), 8.0f, full);
         } else {
             width = 8.0f;
             height = 8.0f;
         }
     }
-    lbl_3_bss_A2460.unk_0 = 320.0f - width / 2.0f;
-    lbl_3_bss_A2460.unk_4 = width;
-    lbl_3_bss_A2460.unk_2 = (215.0f - height / 2.0f) * scale;
-    lbl_3_bss_A2460.unk_6 = height * scale;
+    customize_scissor_rect.x = 320.0f - width / 2.0f;
+    customize_scissor_rect.width = width;
+    customize_scissor_rect.y = (215.0f - height / 2.0f) * scale;
+    customize_scissor_rect.height = height * scale;
 
-    sprite = lbl_1_rodata_26F8;
+    sprite = sprite_default_packet;
     sprite.image = 0x8929;
     sprite.x = 320.0f;
     sprite.y = 215.0f;
     sprite.z = 100.0f;
     sprite.flags = 10;
-    fn_1_50164(&sprite, width, height, 3.0f, 3.0f);
+    sprite_draw_nine_slice(&sprite, width, height, 3.0f, 3.0f);
 
-    if (fn_1_A5DC4()) {
-        if (lbl_3_bss_F0.status & 0x80000000) {
-            if (lbl_3_bss_F0.status & 0x20000000) {
+    if (screen_is_wide()) {
+        if (customize_state.status & 0x80000000) {
+            if (customize_state.status & 0x20000000) {
                 return;
             }
-            if (lbl_3_bss_F0.status & 0x10000000) {
+            if (customize_state.status & 0x10000000) {
                 return;
             }
         }
@@ -1051,74 +1051,74 @@ void fn_3_1D338(s16 kind) {
     switch (kind) {
     case 0:
         SETUP_SPRITE(0x8920, 180.0f, 215.0f, 90.0f);
-        fn_1_50164(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 180.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 0) {
+        if (customize_state.choice[customize_state.menu_level] == 0) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
         SETUP_SPRITE(0x8920, 460.0f, 215.0f, 90.0f);
-        fn_1_50164(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 460.0f, 215.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 1) {
+        if (customize_state.choice[customize_state.menu_level] == 1) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 240.0f, 44.0f, 7.0f, 7.0f);
 
-        fn_1_49410();
-        fn_1_495C8(9);
-        fn_1_4955C(0.6666667f, 0.6666667f);
+        font_reset();
+        font_set_align(9);
+        font_set_scale(0.6666667f, 0.6666667f);
 #if VERSION == VERSION_JPN
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
             break;
         case 0:
         default:
-            fn_1_49590(0.5f);
-            fn_1_4955C(0.46666667f, 0.6666667f);
+            font_set_space_scale(0.5f);
+            font_set_scale(0.46666667f, 0.6666667f);
             break;
         }
-        fn_1_496FC(180.0f, 215.0f);
-        fn_1_4954C(80.0f);
-        fn_1_4955C(0.60784316f, 0.60784316f);
+        font_set_pos(180.0f, 215.0f);
+        font_set_z(80.0f);
+        font_set_scale(0.60784316f, 0.60784316f);
 #else
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
-            fn_1_4955C(0.60784316f, 0.60784316f);
+            font_set_scale(0.60784316f, 0.60784316f);
             break;
         case 0:
         default:
-            fn_1_4966C(-3.0f, 0.0f);
-            fn_1_49590(0.5f);
-            fn_1_4955C(0.61960787f, 0.5058824f);
+            font_set_spacing(-3.0f, 0.0f);
+            font_set_space_scale(0.5f);
+            font_set_scale(0.61960787f, 0.5058824f);
             break;
         }
-        fn_1_496FC(180.0f, 215.0f);
-        fn_1_4954C(80.0f);
+        font_set_pos(180.0f, 215.0f);
+        font_set_z(80.0f);
 #endif
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
-        fn_1_4AE0C(fn_3_2B750(16, lbl_3_bss_F0.language));
-        fn_1_496FC(460.0f, 215.0f);
-        fn_1_4954C(80.0f);
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        font_printf(customize_get_message(16, customize_state.language));
+        font_set_pos(460.0f, 215.0f);
+        font_set_z(80.0f);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
-        fn_1_4AE0C(fn_3_2B750(17, lbl_3_bss_F0.language));
+        font_printf(customize_get_message(17, customize_state.language));
         break;
     case 1:
     case 2:
@@ -1126,66 +1126,66 @@ void fn_3_1D338(s16 kind) {
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 100.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 0) {
+        if (customize_state.choice[customize_state.menu_level] == 0) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         SETUP_SPRITE(0x8920, 250.0f, 216.0f, 90.0f);
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 250.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
         if (kind == 2) {
             sprite.alpha = 0.2f;
         }
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 1) {
+        if (customize_state.choice[customize_state.menu_level] == 1) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         SETUP_SPRITE(0x8920, 400.0f, 216.0f, 90.0f);
-        fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 400.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 2) {
+        if (customize_state.choice[customize_state.menu_level] == 2) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
         SETUP_SPRITE(0x8920, 550.0f, 216.0f, 90.0f);
-        fn_1_50164(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 8.0f, 8.0f);
 
         SETUP_SPRITE(0x8913, 550.0f, 216.0f, 89.9f);
         sprite.alpha = 0.5f;
-        if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == 3) {
+        if (customize_state.choice[customize_state.menu_level] == 3) {
             SET_COLOR();
         } else {
             sprite.color = (GXColor){0, 0, 0, 0};
         }
-        fn_1_50164(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
+        sprite_draw_nine_slice(&sprite, 140.0f, 44.0f, 7.0f, 7.0f);
 
-        fn_1_49410();
-        fn_1_495C8(9);
-        fn_1_4955C(0.6666667f, 0.6666667f);
-        switch (lbl_3_bss_F0.language) {
+        font_reset();
+        font_set_align(9);
+        font_set_scale(0.6666667f, 0.6666667f);
+        switch (customize_state.language) {
         case 5:
             break;
 #if VERSION == VERSION_PAL
@@ -1198,184 +1198,184 @@ void fn_3_1D338(s16 kind) {
         case 0:
         default:
 #endif
-            fn_1_49590(0.5f);
-            fn_1_4955C(0.46666667f, 0.6666667f);
+            font_set_space_scale(0.5f);
+            font_set_scale(0.46666667f, 0.6666667f);
             break;
         }
-        fn_1_496FC(100.0f, 216.0f);
-        fn_1_4954C(80.0f);
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        font_set_pos(100.0f, 216.0f);
+        font_set_z(80.0f);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
         if (kind == 2) {
-            fn_1_495A0(0.2f);
+            font_set_alpha(0.2f);
         }
-        TOOLKIT_B_PRINT(fn_3_2B750(11, lbl_3_bss_F0.language), 133.0f);
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        TOOLKIT_B_PRINT(customize_get_message(11, customize_state.language), 133.0f);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
-        fn_1_496FC(250.0f, 216.0f);
-        fn_1_4954C(80.0f);
+        font_set_pos(250.0f, 216.0f);
+        font_set_z(80.0f);
         if (kind == 2) {
-            fn_1_495A0(0.2f);
+            font_set_alpha(0.2f);
         }
-        TOOLKIT_B_PRINT(fn_3_2B750(12, lbl_3_bss_F0.language), 133.0f);
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        TOOLKIT_B_PRINT(customize_get_message(12, customize_state.language), 133.0f);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
-        fn_1_496FC(400.0f, 216.0f);
-        fn_1_4954C(80.0f);
-        fn_1_495A0(1.0f);
-        TOOLKIT_B_PRINT(fn_3_2B750(13, lbl_3_bss_F0.language), 133.0f);
-        if (!fn_1_A5DC4()) {
-            fn_1_49738(fn_3_240DC);
+        font_set_pos(400.0f, 216.0f);
+        font_set_z(80.0f);
+        font_set_alpha(1.0f);
+        TOOLKIT_B_PRINT(customize_get_message(13, customize_state.language), 133.0f);
+        if (!screen_is_wide()) {
+            font_set_vertex_callback(customize_set_scissor_outline);
         } else {
-            fn_1_49738(fn_1_5233C);
+            font_set_vertex_callback(sprite_outline_callback);
         }
-        fn_1_496FC(550.0f, 216.0f);
-        fn_1_4954C(80.0f);
-        fn_1_495A0(1.0f);
-        TOOLKIT_B_PRINT(fn_3_2B750(14, lbl_3_bss_F0.language), 133.0f);
+        font_set_pos(550.0f, 216.0f);
+        font_set_z(80.0f);
+        font_set_alpha(1.0f);
+        TOOLKIT_B_PRINT(customize_get_message(14, customize_state.language), 133.0f);
     }
 }
 
 #undef SETUP_SPRITE
 #undef SET_COLOR
 
-s32 fn_3_1EC2C(void) {
+s32 customize_parts_shop_view_callback(void) {
     CustomizeItem *item;
 
-    item = &lbl_3_bss_7E6F0[lbl_3_bss_20.index];
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    item = &customize_shop_parts[customize_panel.index];
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
-    lbl_8006DCA4();
-    lbl_8006E0B4(0.0f, -0.5f, 0.0f);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_3_1F81C();
+    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    customize_draw_base();
 
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-    fn_1_55FF0(lbl_3_bss_18 / 10.0f);
+    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    objput_set_alpha(customize_garage_anim_counter / 10.0f);
     {
-        void *booster = NULL;
         void *cockpit = NULL;
+        void *booster = NULL;
         Vec3 origin = {0.0f, 0.0f, 0.0f};
 
         switch (item->kind) {
         case 0:
-            fn_1_14DE80(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &booster, &cockpit, lbl_3_bss_20848, 1.0f);
+            parts_draw_body(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &cockpit, &booster, customize_parts_lod_shift, 1.0f);
             break;
         case 1:
-            fn_1_14E054(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
+            parts_draw_cockpit(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &origin, customize_parts_lod_shift, 1.0f);
             break;
         case 2:
-            fn_1_14E198(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
+            parts_draw_booster(customize_part_models.machines[parts_get_index_in_kind(item->id, item->kind)], &origin, customize_parts_lod_shift, 1.0f);
             break;
         }
     }
     return 0;
 }
 
-s32 fn_3_1EFE4(void) {
-    CustomizeCourse *item;
+s32 customize_item_shop_view_callback(void) {
+    CustomizeShopItem *item;
     CustomizeShape *shape;
     CustomizeEntry *machine;
     s16 id;
 
-    item = &lbl_3_bss_7E084[lbl_3_bss_20.index];
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    item = &customize_shop_items[customize_panel.index];
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
-    lbl_8006DCA4();
-    lbl_8006E0B4(0.0f, -0.5f, 0.0f);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_3_1F81C();
+    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    customize_draw_base();
 
-    if (lbl_3_bss_7E23C > 0) {
+    if (customize_shop_item_count > 0) {
         switch (item->kind) {
         case 0:
-            shape = (CustomizeShape *)lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[4].model;
-            fn_1_56018(1);
-            lbl_8006D784(lbl_801A6D00->unk_60);
-            lbl_801A6D00->unk_60[0][3] = (60.0f - lbl_801A66A0 % 120) / 60.0f;
-            fn_1_560F0(0, lbl_801A6D00->unk_60);
-            fn_1_56018(1);
-            lbl_8006D784(lbl_801A6D00->unk_60);
-            lbl_801A6D00->unk_60[1][3] = (3.75f - (lbl_801A66A0 % 60) / 8) / 3.5f;
-            fn_1_560F0(1, lbl_801A6D00->unk_60);
-            fn_1_56018(1);
-            lbl_8006D784(lbl_801A6D00->unk_60);
-            lbl_801A6D00->unk_60[0][3] = (60.0f - lbl_801A66A0 % 120) / 60.0f;
-            fn_1_560F0(2, lbl_801A6D00->unk_60);
-            fn_1_56018(1);
-            lbl_8006D784(lbl_801A6D00->unk_60);
-            lbl_801A6D00->unk_60[0][3] = -((60.0f - lbl_801A66A0 % 120) / 60.0f);
-            fn_1_560F0(3, lbl_801A6D00->unk_60);
+            shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[4].model;
+            objput_load_or_clear_tex_mtxs(1);
+            mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
+            av_system_mathutil_data->scratchMtx[0][3] = (60.0f - game_frame_count % 120) / 60.0f;
+            objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
+            objput_load_or_clear_tex_mtxs(1);
+            mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
+            av_system_mathutil_data->scratchMtx[1][3] = (3.75f - (game_frame_count % 60) / 8) / 3.5f;
+            objput_set_tex_mtx(1, av_system_mathutil_data->scratchMtx);
+            objput_load_or_clear_tex_mtxs(1);
+            mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
+            av_system_mathutil_data->scratchMtx[0][3] = (60.0f - game_frame_count % 120) / 60.0f;
+            objput_set_tex_mtx(2, av_system_mathutil_data->scratchMtx);
+            objput_load_or_clear_tex_mtxs(1);
+            mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
+            av_system_mathutil_data->scratchMtx[0][3] = -((60.0f - game_frame_count % 120) / 60.0f);
+            objput_set_tex_mtx(3, av_system_mathutil_data->scratchMtx);
 
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-            lbl_8006E14C(0.5f);
-            lbl_8006E0B4(0.0f, 0.2f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)), 0.0f);
-            fn_80072558();
-            fn_1_55210(shape);
+            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_scale_uniform(0.5f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model(shape);
             break;
         case 1:
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            fn_1_7B558(1, 1, 210, 17, 208, 208, 1.0f);
+            stage_draw_select(1, 1, 210, 17, 208, 208, 1.0f);
             break;
         case 2:
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-            fn_80072558();
-            id = fn_1_F22E4(item->unk_8);
-            machine = &lbl_3_bss_20854[id];
+            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            gxutil_load_pos_nrm_mtxA();
+            id = ghost_get_staff_car_type(item->ghost_course_id);
+            machine = &customize_car_models[id];
             if (id < 0 || id > 40) {
                 machine = NULL;
             }
             if (machine == NULL) {
                 return 0;
             }
-            fn_1_870BC(machine, 1, machine, 0, 4, 0.5f);
+            car_draw(machine, 1, machine, 0, 4, 0.5f);
             break;
         case 3:
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
             mathutil_mtxA_rotate_y(0x8000);
-            lbl_8006E14C(1.0f + 0.05f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)));
-            lbl_8006E14C(0.5f);
-            lbl_8006E0B4(0.0f, 0.2f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)), 0.0f);
-            fn_80072558();
-            fn_1_55210(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[2].model);
+            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)));
+            mathutil_mtxA_scale_uniform(0.5f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[2].model);
 
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             mathutil_mtxA_rotate_x(0x2000);
-            mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 * 3 % 360));
-            lbl_8006E14C(0.5f);
-            fn_80072558();
-            fn_1_553C4(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[3].model, 1);
+            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count * 3 % 360));
+            mathutil_mtxA_scale_uniform(0.5f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_at_entry(scene_models[SCENE_MODELS_CUSTOM]->entries[3].model, 1);
             break;
         }
     }
@@ -1383,27 +1383,27 @@ s32 fn_3_1EFE4(void) {
 }
 
 /* The stand under the machine: its textures with flag 0x20000 slide along x. */
-void fn_3_1F81C(void) {
+void customize_draw_base(void) {
     s16 i;
     CustomizeShape *shape;
     CustomizeTexture *texture;
 
-    shape = (CustomizeShape *)lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[0].model;
+    shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[0].model;
     texture = shape->textures;
     for (i = 0; i < shape->texture_count; i++, texture++) {
         if (texture->flags & 0x20000) {
-            fn_1_56018(1);
-            lbl_8006D784(lbl_801A6D00->unk_60);
-            lbl_801A6D00->unk_60[0][3] = 1.0f - lbl_8006D188((s32)(182.04445f * (lbl_801A66A0 % 180)) + 0x4000);
-            fn_1_560F0(0, lbl_801A6D00->unk_60);
+            objput_load_or_clear_tex_mtxs(1);
+            mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
+            av_system_mathutil_data->scratchMtx[0][3] = 1.0f - mathutil_sin((s32)(182.04445f * (game_frame_count % 180)) + 0x4000);
+            objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
         }
     }
-    fn_80072558();
-    fn_1_55210(shape);
+    gxutil_load_pos_nrm_mtxA();
+    objput_draw_model(shape);
 }
 
 /* The three chosen parts: the category being picked blinks, the other two are faint unless all are shown. */
-s32 fn_3_1F958(void) {
+s32 customize_parts_select_view_callback(void) {
     s16 i;
     s16 index;
     s16 controller;
@@ -1415,122 +1415,122 @@ s32 fn_3_1F958(void) {
     void *booster;
     f32 mtx[3][4];
 
-    index = lbl_3_bss_F0.index;
-    controller = lbl_3_bss_F0.controller;
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    index = customize_state.garage_slot;
+    controller = customize_state.controller;
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
-    lbl_8006DCA4();
-    lbl_8006E0B4(0.0f, -0.5f, 0.0f);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_3_1F81C();
+    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    customize_draw_base();
 
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-    lbl_8006DB74(mtx);
+    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_to_mtx(mtx);
     for (i = 0; i < 25; i++) {
-        if (lbl_3_bss_20.variants[0] == i) {
+        if (customize_panel.variants[0] == i) {
             saved = 0;
-            blink = lbl_3_bss_18 / 10.0f;
+            blink = customize_garage_anim_counter / 10.0f;
             /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 20 diff lines in this function */
-            show_all = (PAD_BIT(lbl_1_bss_9F8[controller].held.buttons, 10) && lbl_3_bss_7EC04 == 0) ? 1 : 0;
+            show_all = (PAD_BIT(pad_buttons[controller].held.buttons, 10) && customize_parts_cust_dialog_active == 0) ? 1 : 0;
             cockpit = NULL;
             booster = NULL;
-            if ((lbl_3_bss_140[index].flags & 0x80000000) | (lbl_3_bss_140[index].flags & 0x40000000)) {
+            if ((customize_garage[index].flags & 0x80000000) | (customize_garage[index].flags & 0x40000000)) {
                 saved = 1;
             }
 
-            fn_1_151BDC(NULL);
-            if (saved == 1 && lbl_3_bss_20.parts[0].id == lbl_3_bss_140[index].parts[0].id) {
-                fn_1_151BDC(&lbl_3_bss_140[index]);
+            parts_set_color_record(NULL);
+            if (saved == 1 && customize_panel.parts[0].id == customize_garage[index].parts[0].id) {
+                parts_set_color_record(&customize_garage[index]);
             }
-            if (lbl_3_bss_20.category == 0) {
+            if (customize_panel.category == 0) {
                 alpha = blink;
             } else if (show_all) {
                 alpha = 1.0f;
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14DEA4(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[0]], &cockpit, &booster, lbl_3_bss_20848, alpha);
-            lbl_8006DAEC();
+            parts_draw_body_immediate(customize_part_models.machines[customize_panel.variants[0]], &cockpit, &booster, customize_parts_lod_shift, alpha);
+            mathutil_mtxA_push();
 
-            fn_1_151BDC(NULL);
-            if (saved == 1 && lbl_3_bss_20.parts[1].id == lbl_3_bss_140[index].parts[1].id) {
-                fn_1_151BDC(&lbl_3_bss_140[index]);
+            parts_set_color_record(NULL);
+            if (saved == 1 && customize_panel.parts[1].id == customize_garage[index].parts[1].id) {
+                parts_set_color_record(&customize_garage[index]);
             }
-            if (lbl_3_bss_20.category == 1) {
+            if (customize_panel.category == 1) {
                 alpha = blink;
             } else if (show_all) {
                 alpha = 1.0f;
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E078(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[1]], cockpit, lbl_3_bss_20848, alpha);
-            lbl_8006DB30();
+            parts_draw_cockpit_immediate(customize_part_models.machines[customize_panel.variants[1]], cockpit, customize_parts_lod_shift, alpha);
+            mathutil_mtxA_pop();
 
-            fn_1_151BDC(NULL);
-            if (saved == 1 && lbl_3_bss_20.parts[2].id == lbl_3_bss_140[index].parts[2].id) {
-                fn_1_151BDC(&lbl_3_bss_140[index]);
+            parts_set_color_record(NULL);
+            if (saved == 1 && customize_panel.parts[2].id == customize_garage[index].parts[2].id) {
+                parts_set_color_record(&customize_garage[index]);
             }
-            if (lbl_3_bss_20.category == 2) {
+            if (customize_panel.category == 2) {
                 alpha = blink;
             } else if (show_all) {
                 alpha = 1.0f;
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E1BC(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[2]], booster, lbl_3_bss_20848, alpha);
+            parts_draw_booster_immediate(customize_part_models.machines[customize_panel.variants[2]], booster, customize_parts_lod_shift, alpha);
         }
     }
-    if (lbl_3_bss_20.category < 3) {
-        lbl_8006DBAC(mtx);
-        fn_80072558();
-        fn_1_FCFA4(&lbl_3_bss_2C7C0[index]);
+    if (customize_panel.category < 3) {
+        mathutil_mtxA_from_mtx(mtx);
+        gxutil_load_pos_nrm_mtxA();
+        EmbProjectionDummyObjPutMain(&customize_garage_projections[index]);
     }
     return 0;
 }
 
-s32 fn_3_1FF7C(void) {
+s32 customize_color_change_view_callback(void) {
     s16 index;
 
-    index = lbl_3_bss_F0.index;
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    index = customize_state.garage_slot;
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
-    lbl_8006DCA4();
-    lbl_8006E0B4(0.0f, -0.5f, 0.0f);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate_xyz(0.0f, -0.5f, 0.0f);
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_3_1F81C();
+    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    customize_draw_base();
 
-    lbl_8006DCA4();
+    mathutil_mtxA_from_mtxB();
     mathutil_mtxA_rotate_x(0x2000);
-    mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-    lbl_8006DB74(lbl_801A6D00->unk_60);
-    fn_1_151BDC(&lbl_3_bss_140[index]);
-    fn_1_14E2DC(lbl_3_bss_21960[index], lbl_3_bss_20848, 1.0f);
-    lbl_8006DBAC(lbl_801A6D00->unk_60);
-    fn_80072558();
-    fn_1_FCFA4(&lbl_3_bss_2C7C0[lbl_3_bss_F0.index]);
+    mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+    mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
+    parts_set_color_record(&customize_garage[index]);
+    parts_draw_car(customize_garage_part_models[index], customize_parts_lod_shift, 1.0f);
+    mathutil_mtxA_from_mtx(av_system_mathutil_data->scratchMtx);
+    gxutil_load_pos_nrm_mtxA();
+    EmbProjectionDummyObjPutMain(&customize_garage_projections[customize_state.garage_slot]);
     return 0;
 }
 
 /* The machine select grid. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90026F74) keeps the two
    cell sizes in locals and centres each axis by half a cell times the cell count minus one; GX's constants
    are the folded products. */
-s32 fn_3_20374(Vec3 *origin) {
+s32 customize_car_shop_view_callback(Vec3 *origin) {
     Vec3 base = *origin;
     f32 width = 3.517647f;
     f32 depth = 3.517647f;
@@ -1542,55 +1542,55 @@ s32 fn_3_20374(Vec3 *origin) {
     s16 id;
     s32 dim;
 
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    lbl_3_bss_A2468.target.y = base.y;
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    customize_view_camera.target.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
-            id = lbl_3_bss_2C584[row][col].id;
+            id = customize_car_map_cells[row][col].id;
             dim = 0;
-            if (id == -1 || (lbl_3_bss_2C584[row][col].flags & 0x40000000) ||
-                (lbl_3_bss_2C584[row][col].flags & 0x80000000)) {
+            if (id == -1 || (customize_car_map_cells[row][col].flags & 0x40000000) ||
+                (customize_car_map_cells[row][col].flags & 0x80000000)) {
                 continue;
             }
-            if (lbl_3_bss_2C584[row][col].flags & 0x08000000) {
+            if (customize_car_map_cells[row][col].flags & 0x08000000) {
                 dim = 1;
             }
-            fn_80008BA8(&pos, &base, 12);
+            mem_util_copy(&pos, &base, 12);
             pos.x += col * width - 6.0f * (0.5f * width);
             pos.z += row * depth - 5.0f * (0.5f * depth);
-            lbl_8006D7DC(&pos);
+            mathutil_mtxA_from_translate(&pos);
             mathutil_mtxA_rotate_x(182.04445f * (315.0f - 2.0f * pos.z));
-            if (lbl_3_data_C4 == id && dim != 1) {
-                mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-                lbl_8006E14C(1.3f);
+            if (customize_cursor_car == id && dim != 1) {
+                mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+                mathutil_mtxA_scale_uniform(1.3f);
             } else {
                 mathutil_mtxA_rotate_y(0x6000);
             }
-            lbl_8006E14C(0.6f);
-            lbl_8006DB74(mtx);
-            lbl_8006DFE8(mtx);
-            fn_80072558();
-            machine = &lbl_3_bss_20854[id];
+            mathutil_mtxA_scale_uniform(0.6f);
+            mathutil_mtxA_to_mtx(mtx);
+            mathutil_mtxA_from_mtxB_mult_right(mtx);
+            gxutil_load_pos_nrm_mtxA();
+            machine = &customize_car_models[id];
             if (machine == NULL) {
                 return 0;
             }
             if (dim == 1) {
-                fn_1_5621C(0.627451f, 0.627451f, 0.627451f, 0.7529412f);
+                objput_set_mul_color(0.627451f, 0.627451f, 0.627451f, 0.7529412f);
             }
-            fn_1_870BC(machine, 1, machine, 0, 4, 1.0f);
-            fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+            car_draw(machine, 1, machine, 0, 4, 1.0f);
+            objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
     return 0;
 }
 
 /* The same grid for the garage, rows 3.6 apart, only the visible rows (AX fzD.customize.rel 0x900273A0). */
-s32 fn_3_20748(Vec3 *origin) {
+s32 customize_car_select_view_callback(Vec3 *origin) {
     Vec3 base = *origin;
     f32 width = 3.517647f;
     f32 depth = 3.6f;
@@ -1603,22 +1603,22 @@ s32 fn_3_20748(Vec3 *origin) {
     s16 col;
     s16 id;
 
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    lbl_3_bss_A2468.target.y = base.y;
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    customize_view_camera.target.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
-            id = lbl_3_bss_2C584[row][col].id;
-            if (id == -1 || (lbl_3_bss_2C584[row][col].flags & 0x40000000) ||
-                (lbl_3_bss_2C584[row][col].flags & 0x80000000)) {
+            id = customize_car_map_cells[row][col].id;
+            if (id == -1 || (customize_car_map_cells[row][col].flags & 0x40000000) ||
+                (customize_car_map_cells[row][col].flags & 0x80000000)) {
                 continue;
             }
-            fn_3_7A08(&first, &last, 3);
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000)) {
+            customize_get_visible_range(&first, &last, 3);
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
                 if (row < first - 1 || row > last + 1) {
                     continue;
                 }
@@ -1627,119 +1627,119 @@ s32 fn_3_20748(Vec3 *origin) {
                     continue;
                 }
             }
-            fn_80008BA8(&pos, &base, 12);
+            mem_util_copy(&pos, &base, 12);
             pos.x += col * width - 6.0f * (0.5f * width);
             pos.z += row * depth - 5.0f * (0.5f * depth);
-            lbl_8006D7DC(&pos);
+            mathutil_mtxA_from_translate(&pos);
             mathutil_mtxA_rotate_x(182.04445f * (315.0f - 2.0f * pos.z));
-            if (lbl_3_data_C4 == id) {
-                mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-                lbl_8006E14C(1.3f);
+            if (customize_cursor_car == id) {
+                mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+                mathutil_mtxA_scale_uniform(1.3f);
             } else {
                 mathutil_mtxA_rotate_y(0x6000);
             }
-            lbl_8006E14C(0.6f);
-            lbl_8006DB74(mtx);
-            lbl_8006DFE8(mtx);
-            fn_80072558();
-            machine = &lbl_3_bss_20854[id];
+            mathutil_mtxA_scale_uniform(0.6f);
+            mathutil_mtxA_to_mtx(mtx);
+            mathutil_mtxA_from_mtxB_mult_right(mtx);
+            gxutil_load_pos_nrm_mtxA();
+            machine = &customize_car_models[id];
             if (machine == NULL) {
                 return 0;
             }
-            fn_1_870BC(machine, 1, machine, 0, 4, 1.0f);
+            car_draw(machine, 1, machine, 0, 4, 1.0f);
         }
     }
     return 0;
 }
 
 /* Unknown retail object: .rodata 0xA1C..0xA3F holds three camera vectors that no code in this TU reads. */
-const f32 lbl_3_rodata_A1C = 0.0f;
-const f32 lbl_3_rodata_A20 = 10.0f;
-const f32 lbl_3_rodata_A24 = -5.0f;
-const f32 lbl_3_rodata_A28 = 0.0f;
-const f32 lbl_3_rodata_A2C = 0.0f;
-const f32 lbl_3_rodata_A30 = 0.0f;
-const f32 lbl_3_rodata_A34 = 0.0f;
-const f32 lbl_3_rodata_A38 = 0.0f;
-const f32 lbl_3_rodata_A3C = 0.0f;
+const f32 customize_unused_float_run_a_0 = 0.0f;
+const f32 customize_unused_float_run_a_1 = 10.0f;
+const f32 customize_unused_float_run_a_2 = -5.0f;
+const f32 customize_unused_float_run_a_3 = 0.0f;
+const f32 customize_unused_float_run_a_4 = 0.0f;
+const f32 customize_unused_float_run_a_5 = 0.0f;
+const f32 customize_unused_float_run_a_6 = 0.0f;
+const f32 customize_unused_float_run_a_7 = 0.0f;
+const f32 customize_unused_float_run_a_8 = 0.0f;
 
-s32 fn_3_20B3C(s16 *selected) {
+s32 customize_garage_view_callback(s16 *selected) {
     s16 order[4] = {0, 3, 2, 1};
     s16 base[4] = {0, 1, 2, 3};
     f32 mtx[3][4];
     s16 i;
     Vec3 pos;
-    MachineRecord *player;
+    MachineRecord *record;
     CustomizeEntry *machine;
     f32 radius;
-    f32 sine;
+    f32 bin_angle;
     s16 angle;
     s16 start;
-    u8 kind;
+    u8 emblem_count;
 
-    fn_80008BEC(&lbl_3_bss_A2468.eye, 0, 12);
-    fn_80008BEC(&lbl_3_bss_A2468.target, 0, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.eye, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
-    fn_80008BA8(&lbl_3_bss_A2468.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    fn_8006F038(&lbl_3_bss_A2468.eye, &lbl_3_bss_A2468.target, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    mem_util_set(&customize_view_camera.eye, 0, 12);
+    mem_util_set(&customize_view_camera.target, 0, 12);
+    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
+    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
     radius = 5.2117648f;
     for (i = 0; i < 4; i++) {
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x40000000)) {
-            start = lbl_3_bss_F0.timer;
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x40000000)) {
+            start = customize_state.anim_pos;
         } else {
             start = base[*selected] * 90;
         }
         pos.y = 0.0f;
         angle = start + order[i] * 90;
         angle %= 360;
-        sine = 182.04445f * angle;
-        pos.x = -radius * lbl_8006D188(sine);
-        pos.z = -radius * lbl_8006D188((s32)sine + 0x4000);
-        lbl_8006DCA4();
+        bin_angle = 182.04445f * angle;
+        pos.x = -radius * mathutil_sin(bin_angle);
+        pos.z = -radius * mathutil_sin((s32)bin_angle + 0x4000);
+        mathutil_mtxA_from_mtxB();
         pos.y -= 0.5f;
-        lbl_8006E0A4(&pos);
-        mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-        fn_3_1F81C();
+        mathutil_mtxA_translate(&pos);
+        mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+        customize_draw_base();
 
-        lbl_8006DCA4();
-        lbl_8006E0A4(&pos);
-        player = &lbl_3_bss_140[i];
-        if (!(player->flags & 0x80000000)) {
+        mathutil_mtxA_from_mtxB();
+        mathutil_mtxA_translate(&pos);
+        record = &customize_garage[i];
+        if (!(record->flags & 0x80000000)) {
             mathutil_mtxA_rotate_y(0x82D8);
-            lbl_8006E14C(1.0f + 0.05f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)));
-            lbl_8006E14C(0.5f);
-            lbl_8006E0B4(0.0f, 0.2f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 4 % 360)), 0.0f);
-            fn_80072558();
-            fn_1_55210(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[1].model);
-        } else if (player->flags & 0x40000000) {
-            fn_1_151BDC(player);
-            mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-            lbl_8006DB74(mtx);
-            fn_1_55FF0(lbl_3_bss_18 / 10.0f);
-            fn_1_14E2DC(lbl_3_bss_21960[i], lbl_3_bss_20848, 1.0f);
-            kind = player->entrant.emblem_count;
-            if (kind != 0 && kind <= 4) {
-                machine = lbl_3_bss_2C7C0[i].entry;
-                if (machine != NULL && machine->unk_3A4 != NULL) {
-                    machine->unk_3A0 = lbl_3_bss_21960[i];
+            mathutil_mtxA_scale_uniform(1.0f + 0.05f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)));
+            mathutil_mtxA_scale_uniform(0.5f);
+            mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model(scene_models[SCENE_MODELS_CUSTOM]->entries[1].model);
+        } else if (record->flags & 0x40000000) {
+            parts_set_color_record(record);
+            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            mathutil_mtxA_to_mtx(mtx);
+            objput_set_alpha(customize_garage_anim_counter / 10.0f);
+            parts_draw_car(customize_garage_part_models[i], customize_parts_lod_shift, 1.0f);
+            emblem_count = record->entrant.emblem_count;
+            if (emblem_count != 0 && emblem_count <= 4) {
+                machine = customize_garage_projections[i].entry;
+                if (machine != NULL && machine->emblem_models != NULL) {
+                    machine->parts = customize_garage_part_models[i];
                     machine->flags |= 0x04000000;
-                    lbl_8006DBAC(mtx);
-                    fn_1_FCFA4(&lbl_3_bss_2C7C0[i]);
+                    mathutil_mtxA_from_mtx(mtx);
+                    EmbProjectionDummyObjPutMain(&customize_garage_projections[i]);
                     machine->flags &= ~0x04000000;
-                    machine->unk_3A0 = NULL;
+                    machine->parts = NULL;
                 }
             }
         } else {
-            mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-            fn_1_870BC(&lbl_3_bss_20860[i], 1, &lbl_3_bss_20860[i], 0, 4, 1.0f);
-            kind = player->entrant.emblem_count;
-            if (kind != 0 && kind <= 4) {
-                machine = lbl_3_bss_2C7C0[i].entry;
-                if (machine != NULL && machine->unk_3A4 != NULL) {
-                    fn_1_FCFA4(&lbl_3_bss_2C7C0[i]);
+            mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+            car_draw(&customize_garage_car_models[i], 1, &customize_garage_car_models[i], 0, 4, 1.0f);
+            emblem_count = record->entrant.emblem_count;
+            if (emblem_count != 0 && emblem_count <= 4) {
+                machine = customize_garage_projections[i].entry;
+                if (machine != NULL && machine->emblem_models != NULL) {
+                    EmbProjectionDummyObjPutMain(&customize_garage_projections[i]);
                 }
             }
         }
@@ -1749,29 +1749,29 @@ s32 fn_3_20B3C(s16 *selected) {
 
 /* The style every list on these pages is written in. */
 #define TEXT_STYLE() \
-    fn_1_49410(); \
-    fn_1_495B0(0x80000000); \
-    fn_1_4965C(2); \
-    fn_1_4955C(0.5f, 0.5f)
+    font_reset(); \
+    font_enable_flags(0x80000000); \
+    font_set_style(2); \
+    font_set_scale(0.5f, 0.5f)
 
 #define TEXT_COLOR(r, g, b, a) \
     do { \
         FontColor color = {r, g, b, a}; \
-        fn_1_49514(color); \
+        font_set_color(color); \
     } while (0)
 
 /* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */
-const f32 lbl_3_rodata_A6C = 0.0f;
-const f32 lbl_3_rodata_A70 = 0.0f;
-const f32 lbl_3_rodata_A74 = -0.21176471f;
-const f32 lbl_3_rodata_A78 = 0.0f;
-const f32 lbl_3_rodata_A7C = 0.0f;
-const f32 lbl_3_rodata_A80 = 0.0f;
-const f32 lbl_3_rodata_A84 = 0.0f;
-const f32 lbl_3_rodata_A88 = 0.0f;
-const f32 lbl_3_rodata_A8C = 0.0f;
+const f32 customize_unused_float_run_b_0 = 0.0f;
+const f32 customize_unused_float_run_b_1 = 0.0f;
+const f32 customize_unused_float_run_b_2 = -0.21176471f;
+const f32 customize_unused_float_run_b_3 = 0.0f;
+const f32 customize_unused_float_run_b_4 = 0.0f;
+const f32 customize_unused_float_run_b_5 = 0.0f;
+const f32 customize_unused_float_run_b_6 = 0.0f;
+const f32 customize_unused_float_run_b_7 = 0.0f;
+const f32 customize_unused_float_run_b_8 = 0.0f;
 
-void fn_3_21300(s16 x, s16 y, s16 z) {
+void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
     s16 first;
@@ -1791,159 +1791,159 @@ void fn_3_21300(s16 x, s16 y, s16 z) {
     s16 is_new;
     s16 owned;
 
-    language = lbl_3_bss_F0.language;
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_3_bss_A2460.unk_0 = 30;
-    lbl_3_bss_A2460.unk_2 = 266.0f * scale;
-    lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_6 = 120.0f * scale;
-    fn_3_7A08(&first, &last, 6);
+    language = customize_state.language;
+    scale = screen_get_xfb_height() / 480.0f;
+    customize_scissor_rect.x = 30;
+    customize_scissor_rect.y = 266.0f * scale;
+    customize_scissor_rect.width = 640;
+    customize_scissor_rect.height = 120.0f * scale;
+    customize_get_visible_range(&first, &last, 6);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xA321;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
-    fn_1_50190(&pkt, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    sprite_draw_nine_slice_margins(&pkt, 547.0f, 173.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA317;
         pkt.x = 223.0f;
         pkt.y = 257.0f;
         pkt.z = 10.0f;
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (last < lbl_3_bss_7EBA0 - 1) {
-        pkt = lbl_1_rodata_26F8;
+    if (last < customize_shop_part_count - 1) {
+        pkt = sprite_default_packet;
         pkt.image = 0xA317;
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
-    scroll = 20.0f * lbl_3_bss_20.scroll;
+    scroll = 20.0f * customize_panel.scroll;
     TEXT_STYLE();
-    fn_1_496FC(x - 137, y - 82);
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_pos(x - 137, y - 82);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C(fn_3_2B750(22, language));
+    font_printf(customize_get_message(22, language));
     TEXT_STYLE();
 #if VERSION == VERSION_PAL
-    fn_1_496FC(x + 30, y - 82);
+    font_set_pos(x + 30, y - 82);
 #else
-    fn_1_496FC(x + 41, y - 82);
+    font_set_pos(x + 41, y - 82);
 #endif
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+    font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
     TEXT_STYLE();
 #if VERSION == VERSION_JPN
-    fn_1_496FC(x + 98, y - 82);
+    font_set_pos(x + 98, y - 82);
 #elif VERSION == VERSION_PAL
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     case 5:
-        fn_1_496FC(x + 98, y - 82);
+        font_set_pos(x + 98, y - 82);
         break;
     case 0:
-        fn_1_496FC(x + 92, y - 82);
+        font_set_pos(x + 92, y - 82);
         break;
     default:
-        fn_1_496FC(x + 87, y - 82);
+        font_set_pos(x + 87, y - 82);
         break;
     }
 #else
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     default:
     case 5:
-        fn_1_496FC(x + 98, y - 82);
+        font_set_pos(x + 98, y - 82);
         break;
     case 0:
-        fn_1_496FC(x + 92, y - 82);
+        font_set_pos(x + 92, y - 82);
         break;
     }
 #endif
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
 #if VERSION == VERSION_PAL
-    switch (lbl_3_bss_7E6F0[lbl_3_bss_20.index].kind) {
+    switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language), fn_3_2B750(26, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == 5 ? 0 : language));
         break;
     case 1:
-        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language), fn_3_2B750(28, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == 5 ? 0 : language));
         break;
     case 2:
-        fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), language),
-                   fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
+                   customize_get_message(TOOLKIT_B_MSG_BOOSTER, language == 5 ? 0 : language));
         break;
     }
 #else
-    fn_1_4AE0C("%s", fn_3_2B750(TOOLKIT_B_MSG(33), language));
-    switch (lbl_3_bss_7E6F0[lbl_3_bss_20.index].kind) {
+    font_printf("%s", customize_get_message(TOOLKIT_B_MSG(33), language));
+    switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        fn_1_4AE0C("(%s)", fn_3_2B750(26, 0));
+        font_printf("(%s)", customize_get_message(26, 0));
         break;
     case 1:
-        fn_1_4AE0C("(%s)", fn_3_2B750(28, 0));
+        font_printf("(%s)", customize_get_message(28, 0));
         break;
     case 2:
-        fn_1_4AE0C("(%s)", fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, 0));
+        font_printf("(%s)", customize_get_message(TOOLKIT_B_MSG_BOOSTER, 0));
         break;
     }
 #endif
     TEXT_STYLE();
 #if VERSION == VERSION_JPN
-    fn_1_496FC(x + 207, y - 82);
+    font_set_pos(x + 207, y - 82);
 #else
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     default:
     case 5:
-        fn_1_496FC(x + 207, y - 82);
+        font_set_pos(x + 207, y - 82);
         break;
     case 0:
-        fn_1_496FC(x + 227, y - 82);
+        font_set_pos(x + 227, y - 82);
         break;
     }
 #endif
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), language));
+    font_printf(customize_get_message(TOOLKIT_B_MSG(34), language));
 
-    for (i = 0; i < lbl_3_bss_7EBA0; i++) {
-        id = lbl_3_bss_7E6F0[i].id;
-        kind = lbl_3_bss_7E6F0[i].kind;
-        weight = lbl_3_bss_7E6F0[i].weight;
-        grade = lbl_3_bss_7E6F0[i].grade;
-        cost = lbl_3_bss_7E6F0[i].cost;
-        is_new = fn_1_F8158(id);
-        owned = fn_1_F809C(id);
+    for (i = 0; i < customize_shop_part_count; i++) {
+        id = customize_shop_parts[i].id;
+        kind = customize_shop_parts[i].kind;
+        weight = customize_shop_parts[i].weight;
+        grade = customize_shop_parts[i].grade;
+        cost = customize_shop_parts[i].cost;
+        is_new = game_progress_is_part_new(id);
+        owned = game_progress_is_part_owned(id);
         if (i < first - 2 || i > last + 2) {
             continue;
         }
-        if (i == lbl_3_bss_20.index) {
-            pkt = lbl_1_rodata_26F8;
+        if (i == customize_panel.index) {
+            pkt = sprite_default_packet;
             pkt.image = 0xA31E;
             pkt.x = x - 271;
             pkt.y = scroll + (y - 51 + i * 20);
@@ -1954,119 +1954,119 @@ void fn_3_21300(s16 x, s16 y, s16 z) {
             pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
         if (is_new) {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA30B;
             pkt.x = x - 269;
             pkt.y = scroll + (y - 45 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            SprToBuf(&pkt);
         }
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_495C8(9);
-        fn_1_4955C(0.5f, 0.5f);
-        fn_1_496FC(x - 202, row_y = scroll + (y - 40 + i * 20));
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        pkt = lbl_1_rodata_26F8;
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_align(9);
+        font_set_scale(0.5f, 0.5f);
+        font_set_pos(x - 202, row_y = scroll + (y - 40 + i * 20));
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        pkt = sprite_default_packet;
         switch (kind) {
         case 0:
             pkt.image = 0xA316;
-            fn_1_4AE0C(fn_3_2B750(26, language));
+            font_printf(customize_get_message(26, language));
             break;
         case 1:
             pkt.image = 0xA314;
-            fn_1_4AE0C(fn_3_2B750(28, language));
+            font_printf(customize_get_message(28, language));
             break;
         case 2:
             pkt.image = 0xA313;
-            fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, language));
+            font_printf(customize_get_message(TOOLKIT_B_MSG_BOOSTER, language));
             break;
         }
         pkt.x = x - 202;
         pkt.y = row_y;
         pkt.z = 11.0f;
         pkt.flags = 0x0400000A;
-        pkt.vertex_callback = fn_3_2406C;
-        fn_1_50164(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
+        pkt.vertex_callback = customize_set_scissor;
+        sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
         TEXT_STYLE();
-        fn_1_496FC(x - 153, row_y = scroll + (y - 47 + i * 20));
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        fn_1_4AE0C("%s", fn_1_14EA74(id, text, language));
+        font_set_pos(x - 153, row_y = scroll + (y - 47 + i * 20));
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        font_printf("%s", parts_get_name(id, text, language));
         TEXT_STYLE();
-        fn_1_496FC(x + 19, row_y);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        fn_1_4AE0C("%4dkg", weight);
+        font_set_pos(x + 19, row_y);
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        font_printf("%4dkg", weight);
         TEXT_STYLE();
-        fn_1_496FC(x + 105, row_y);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
+        font_set_pos(x + 105, row_y);
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
         TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
-        fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
+        font_printf("%s", parts_get_grade_name(grade, text, language));
 
         if (owned) {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA30F;
             pkt.x = x + 233;
             pkt.y = scroll + (y - 39 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x0400000A;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            SprToBuf(&pkt);
         } else {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA302;
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 48 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
+            pkt.vertex_callback = customize_set_scissor;
             pkt.scale_x = pkt.scale_y = 0.8f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
 
             cost = CLAMP(cost, 0, 99);
             digit = cost / 10 % 10;
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA31F;
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_51564(0, 0, 12, 16, 10, 9);
-            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
+            sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+            SprToBuf(&pkt);
 
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA31F;
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_51564(0, 0, 12, 16, 10, 9);
+            pkt.vertex_callback = customize_set_scissor;
+            sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             digit = cost % 10;
-            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-            fn_1_4F734(&pkt);
+            sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+            SprToBuf(&pkt);
         }
     }
 }
 
-void fn_3_225F8(s16 x, s16 y, s16 z) {
+void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
     s16 first;
@@ -2084,79 +2084,79 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
     s16 is_new;
     s16 owned;
 
-    language = lbl_3_bss_F0.language;
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_3_bss_A2460.unk_0 = 30;
-    lbl_3_bss_A2460.unk_2 = 286.0f * scale;
-    lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_6 = 100.0f * scale;
-    fn_3_7A08(&first, &last, 5);
+    language = customize_state.language;
+    scale = screen_get_xfb_height() / 480.0f;
+    customize_scissor_rect.x = 30;
+    customize_scissor_rect.y = 286.0f * scale;
+    customize_scissor_rect.width = 640;
+    customize_scissor_rect.height = 100.0f * scale;
+    customize_get_visible_range(&first, &last, 5);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xA321;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
-    fn_1_50190(&pkt, 547.0f, 153.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    sprite_draw_nine_slice_margins(&pkt, 547.0f, 153.0f, 7.0f, 7.0f, 23.0f, 7.0f);
     if (first > 0) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA317;
         pkt.x = 223.0f;
         pkt.y = 277.0f;
         pkt.z = 10.0f;
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (last < lbl_3_bss_7E23C - 1) {
-        pkt = lbl_1_rodata_26F8;
+    if (last < customize_shop_item_count - 1) {
+        pkt = sprite_default_packet;
         pkt.image = 0xA317;
         pkt.x = 223.0f;
         pkt.y = 395.0f;
         pkt.z = 10.0f;
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
-    scroll = 20.0f * lbl_3_bss_20.scroll;
+    scroll = 20.0f * customize_panel.scroll;
     TEXT_STYLE();
-    fn_1_496FC(x - 153, y - 72);
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_pos(x - 153, y - 72);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C(fn_3_2B750(21, language));
+    font_printf(customize_get_message(21, language));
     TEXT_STYLE();
-    fn_1_496FC(x + 204, y - 72);
-    fn_1_4954C(10.0f);
-    fn_1_49748(1.0f);
+    font_set_pos(x + 204, y - 72);
+    font_set_z(10.0f);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(34), language));
+    font_printf(customize_get_message(TOOLKIT_B_MSG(34), language));
 
-    for (i = 0; i < lbl_3_bss_7E23C; i++) {
-        id = lbl_3_bss_7E084[i].id;
-        kind = lbl_3_bss_7E084[i].kind;
-        cost = lbl_3_bss_7E084[i].cost;
-        is_new = fn_1_F965C(id);
-        owned = fn_1_F9028(id);
+    for (i = 0; i < customize_shop_item_count; i++) {
+        id = customize_shop_items[i].id;
+        kind = customize_shop_items[i].kind;
+        cost = customize_shop_items[i].cost;
+        is_new = game_progress_is_item_new(id);
+        owned = game_progress_is_item_owned(id);
         if (i < first - 2 || i > last + 2) {
             continue;
         }
-        if (i == lbl_3_bss_20.index) {
-            pkt = lbl_1_rodata_26F8;
+        if (i == customize_panel.index) {
+            pkt = sprite_default_packet;
             pkt.image = 0xA31E;
             pkt.x = x - 271;
             pkt.y = scroll + (y - 40 + i * 20);
@@ -2168,29 +2168,29 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
             pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
             pkt.alpha = 0.5f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
         if (is_new) {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA30B;
             pkt.x = x - 269;
             pkt.y = scroll + (y - 35 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            SprToBuf(&pkt);
         }
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_495C8(9);
-        fn_1_4955C(0.5f, 0.5f);
-        fn_1_496FC(x - 202, row_y = scroll + (y - 30 + i * 20));
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        pkt = lbl_1_rodata_26F8;
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_align(9);
+        font_set_scale(0.5f, 0.5f);
+        font_set_pos(x - 202, row_y = scroll + (y - 30 + i * 20));
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        pkt = sprite_default_packet;
         switch (kind) {
         case 0:
             pkt.image = 0xA315;
@@ -2205,65 +2205,65 @@ void fn_3_225F8(s16 x, s16 y, s16 z) {
             pkt.image = 0xA314;
             break;
         }
-        TOOLKIT_B_PRINT(fn_1_F8DC4(kind, language, text), 73.0f);
+        TOOLKIT_B_PRINT(game_progress_get_item_kind_name(kind, language, text), 73.0f);
         pkt.x = x - 202;
         pkt.y = row_y;
         pkt.z = 11.0f;
         pkt.flags = 0x0400000A;
-        pkt.vertex_callback = fn_3_2406C;
-        fn_1_50164(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
+        pkt.vertex_callback = customize_set_scissor;
+        sprite_draw_nine_slice(&pkt, 80.0f, 16.0f, 6.0f, 6.0f);
 
         TEXT_STYLE();
-        fn_1_496FC(x - 153, scroll + (y - 37 + i * 20));
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        fn_1_4AE0C(fn_1_F8E30(id, language, text));
+        font_set_pos(x - 153, scroll + (y - 37 + i * 20));
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        font_printf(game_progress_get_item_name(id, language, text));
 
         if (owned) {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA30F;
             pkt.x = x + 233;
             pkt.y = scroll + (y - 29 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x0400000A;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            SprToBuf(&pkt);
         } else {
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA302;
             pkt.x = x + 204;
             pkt.y = row_y = scroll + (y - 38 + i * 20);
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
+            pkt.vertex_callback = customize_set_scissor;
             pkt.scale_x = pkt.scale_y = 0.8f;
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
 
             cost = CLAMP(cost, 0, 99);
             digit = cost / 10 % 10;
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA31F;
             pkt.x = x + 236;
             pkt.y = row_y;
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_51564(0, 0, 12, 16, 10, 9);
-            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-            fn_1_4F734(&pkt);
+            pkt.vertex_callback = customize_set_scissor;
+            sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
+            sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+            SprToBuf(&pkt);
 
-            pkt = lbl_1_rodata_26F8;
+            pkt = sprite_default_packet;
             pkt.image = 0xA31F;
             pkt.x = x + 248;
             pkt.y = row_y;
             pkt.z = 10.0f;
             pkt.flags = 0x04000000;
-            pkt.vertex_callback = fn_3_2406C;
-            fn_1_51564(0, 0, 12, 16, 10, 9);
+            pkt.vertex_callback = customize_set_scissor;
+            sprite_set_cell_grid(0, 0, 12, 16, 10, 9);
             digit = cost % 10;
-            fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-            fn_1_4F734(&pkt);
+            sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+            SprToBuf(&pkt);
         }
     }
 }
@@ -2274,39 +2274,39 @@ void CD_PartsShopDisp(void) {
     s16 last;
     f32 length;
 
-    fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].clear = 0;
-    lbl_3_bss_241E0[0].fill = 0;
-    lbl_3_bss_241E0[0].left = 0.0f;
-    lbl_3_bss_241E0[0].top = -71.0f;
-    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+    SelS_DispPolygonBG((void *)1);
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 0.0f;
+    customize_render_views[0].top = -71.0f;
+    customize_render_views[0].width = customize_render_views[0].scissor_width;
+    customize_render_views[0].height = customize_render_views[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
+    customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1EC2C, NULL);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
+    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_parts_shop_view_callback, NULL);
+    customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
 #if VERSION == VERSION_JPN
-    if (lbl_3_bss_7EBA0 > 6)
+    if (customize_shop_part_count > 6)
 #endif
     {
-        length = CLAMP(6.0f / lbl_3_bss_7EBA0, 0.0f, 1.0f);
-        fn_3_7A08(&first, &last, 6);
-        fn_3_23724(594, 230, 10, 16.0f, 172.0f, (first + last) / 2.0f / (lbl_3_bss_7EBA0 - 1.0f), length);
+        length = CLAMP(6.0f / customize_shop_part_count, 0.0f, 1.0f);
+        customize_get_visible_range(&first, &last, 6);
+        customize_draw_scroll_bar(594, 230, 10, 16.0f, 172.0f, (first + last) / 2.0f / (customize_shop_part_count - 1.0f), length);
     }
-    fn_3_21300(303, 316, 200);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    pkt = lbl_1_rodata_26F8;
+    customize_draw_parts_shop_list(303, 316, 200);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    pkt = sprite_default_packet;
     pkt.image = 0xA310;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 }
 
 /* A vertical scroll bar: position and length are fractions of the list. */
-void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length) {
+void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length) {
     FontDrawPacket pkt;
     f32 bottom;
     f32 travel;
@@ -2315,36 +2315,36 @@ void fn_3_23724(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 le
 
     bottom = height - 4.0f;
     travel = bottom - 24.0f;
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8921;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 6;
-    fn_1_50190(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
+    sprite_draw_nine_slice_margins(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
     size = travel * CLAMP(length, 0.0f, 1.0f);
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8902;
     pkt.x = x;
     offset = CLAMP(24.0f + travel * CLAMP(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
     pkt.y = y + offset;
     pkt.z = z - 1;
     pkt.flags = 10;
-    fn_1_50164(&pkt, 12.0f, size, 5.0f, 5.0f);
+    sprite_draw_nine_slice(&pkt, 12.0f, size, 5.0f, 5.0f);
 }
 
 /* The four tabs of the machine page: three part categories and the pilot. */
-void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
+void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
     FontDrawPacket pkt;
     char text[64];
     s16 i;
     s16 language;
 
-    language = lbl_3_bss_F0.language;
+    language = customize_state.language;
     for (i = 0; i < 4; i++) {
         s16 labels[4] = {23, 24, 25, TOOLKIT_B_MSG(31)};
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8904;
         pkt.x = x + i * step;
         pkt.y = y;
@@ -2353,9 +2353,9 @@ void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         if (no_pilot == 1 && i == 3) {
             pkt.alpha = 0.2f;
         }
-        fn_1_50164(&pkt, 127.0f, 40.0f, 8.0f, 8.0f);
-        if (lbl_3_bss_20.category == i) {
-            pkt = lbl_1_rodata_26F8;
+        sprite_draw_nine_slice(&pkt, 127.0f, 40.0f, 8.0f, 8.0f);
+        if (customize_panel.category == i) {
+            pkt = sprite_default_packet;
             pkt.image = 0x8913;
             pkt.x = x + i * step;
             pkt.y = y;
@@ -2368,17 +2368,17 @@ void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             pkt.color.r = 40.0f + 40.0f * TOOLKIT_B_PULSE();
             pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
-            fn_1_50164(&pkt, 127.0f, 40.0f, 7.0f, 7.0f);
+            sprite_draw_nine_slice(&pkt, 127.0f, 40.0f, 7.0f, 7.0f);
         }
 
-        fn_1_49410();
-        fn_1_495C8(1);
+        font_reset();
+        font_set_align(1);
 #if VERSION == VERSION_JPN
-        fn_1_4955C(0.5416667f, 0.5416667f);
+        font_set_scale(0.5416667f, 0.5416667f);
 #elif VERSION == VERSION_PAL
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
-            fn_1_4955C(0.5416667f, 0.5416667f);
+            font_set_scale(0.5416667f, 0.5416667f);
             break;
         case 0:
         case 1:
@@ -2386,94 +2386,94 @@ void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         case 3:
         case 4:
         default:
-            fn_1_4955C(0.45833334f, 0.5416667f);
+            font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
 #else
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
         default:
-            fn_1_4955C(0.5416667f, 0.5416667f);
+            font_set_scale(0.5416667f, 0.5416667f);
             break;
         case 0:
-            fn_1_4955C(0.45833334f, 0.5416667f);
+            font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
 #endif
-        fn_1_4966C(-2.0f, 0.0f);
+        font_set_spacing(-2.0f, 0.0f);
         TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
-        fn_1_496FC(pkt.x, pkt.y - 15.0f);
-        fn_1_4954C(pkt.z - 1.0f);
-        fn_1_49738(fn_1_5233C);
+        font_set_pos(pkt.x, pkt.y - 15.0f);
+        font_set_z(pkt.z - 1.0f);
+        font_set_vertex_callback(sprite_outline_callback);
         if (no_pilot == 1 && i == 3) {
-            fn_1_495A0(0.2f);
+            font_set_alpha(0.2f);
         }
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 0:
         default:
-            fn_1_49590(0.5f);
+            font_set_space_scale(0.5f);
             break;
         case 5:
             break;
         }
-        TOOLKIT_B_PRINT(fn_3_2B750(labels[i], language), 99.0f);
+        TOOLKIT_B_PRINT(customize_get_message(labels[i], language), 99.0f);
 
-        fn_1_49410();
-        fn_1_495C8(1);
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.41666666f, 0.5f);
+        font_reset();
+        font_set_align(1);
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.41666666f, 0.5f);
         TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
-        fn_1_496FC(pkt.x, pkt.y + 5.0f - 1.0f);
-        fn_1_4954C(pkt.z - 1.0f);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(1.0f);
+        font_set_pos(pkt.x, pkt.y + 5.0f - 1.0f);
+        font_set_z(pkt.z - 1.0f);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(1.0f);
         if (no_pilot == 1 && i == 3) {
-            fn_1_495A0(0.2f);
+            font_set_alpha(0.2f);
         }
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 0:
         default:
-            fn_1_49590(0.5f);
+            font_set_space_scale(0.5f);
             break;
         case 5:
             break;
         }
         if (i == 3) {
-            s16 machine = lbl_3_bss_20.machine;
+            s16 machine = customize_panel.car;
 
-            switch (lbl_3_bss_F0.language) {
+            switch (customize_state.language) {
             case 5:
-                fn_1_4AE0C("%s\n", lbl_1_data_21078[fn_1_12C930(machine)]);
+                font_printf("%s\n", rob_chara_names_japanese[sels_get_car_chara_id(machine)]);
                 break;
             default:
-                fn_1_4AE0C("%s\n", lbl_1_data_212A8[fn_1_12C930(machine)]);
+                font_printf("%s\n", rob_chara_names[sels_get_car_chara_id(machine)]);
                 break;
             }
         } else {
-            fn_1_4AE0C("%s", fn_1_14EA74(lbl_3_bss_6D8C0[lbl_3_bss_20.parts[i].id].id, text, language));
+            font_printf("%s", parts_get_name(customize_part_infos[customize_panel.parts[i].id].id, text, language));
         }
     }
 }
 
-void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+void customize_set_scissor(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
-    fn_80074188(lbl_3_bss_A2460.unk_0, lbl_3_bss_A2460.unk_2, lbl_3_bss_A2460.unk_4, lbl_3_bss_A2460.unk_6);
+    gx_cache_set_scissor(customize_scissor_rect.x, customize_scissor_rect.y, customize_scissor_rect.width, customize_scissor_rect.height);
 }
 
-void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+void customize_set_slot_scissor(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
     (void)vertices;
-    fn_80074188(lbl_3_bss_A248C.unk_0, lbl_3_bss_A248C.unk_2, lbl_3_bss_A248C.unk_4, lbl_3_bss_A248C.unk_6);
+    gx_cache_set_scissor(customize_slot_scissor_rect.x, customize_slot_scissor_rect.y, customize_slot_scissor_rect.width, customize_slot_scissor_rect.height);
 }
 
-void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
-    fn_80074188(lbl_3_bss_A2460.unk_0, lbl_3_bss_A2460.unk_2, lbl_3_bss_A2460.unk_4, lbl_3_bss_A2460.unk_6);
-    fn_1_5233C(packet, vertices);
+void customize_set_scissor_outline(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+    gx_cache_set_scissor(customize_scissor_rect.x, customize_scissor_rect.y, customize_scissor_rect.width, customize_scissor_rect.height);
+    sprite_outline_callback(packet, vertices);
 }
 
-void fn_3_24138(s16 x, s16 y, s16 z) {
+void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     char text[64];
     s16 first;
@@ -2488,140 +2488,140 @@ void fn_3_24138(s16 x, s16 y, s16 z) {
     s16 weight;
     s16 grade;
 
-    language = lbl_3_bss_F0.language;
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_3_bss_A2460.unk_0 = 38;
-    lbl_3_bss_A2460.unk_2 = 161.0f * scale;
-    lbl_3_bss_A2460.unk_4 = 260;
-    lbl_3_bss_A2460.unk_6 = 127.0f * scale;
+    language = customize_state.language;
+    scale = screen_get_xfb_height() / 480.0f;
+    customize_scissor_rect.x = 38;
+    customize_scissor_rect.y = 161.0f * scale;
+    customize_scissor_rect.width = 260;
+    customize_scissor_rect.height = 127.0f * scale;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8921;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
-    fn_1_50190(&pkt, 278.0f, 184.0f, 7.0f, 7.0f, 23.0f, 7.0f);
-    if (lbl_3_bss_20.category != 4) {
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
-        fn_1_496FC(47.0f, 127.0f);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(1.0f);
+    sprite_draw_nine_slice_margins(&pkt, 278.0f, 184.0f, 7.0f, 7.0f, 23.0f, 7.0f);
+    if (customize_panel.category != 4) {
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
+        font_set_pos(47.0f, 127.0f);
+        font_set_z(10.0f);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(1.0f);
         TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-        fn_1_4AE0C("%s", fn_1_14EEC4(lbl_3_bss_20.category, text, language));
+        font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-        fn_1_496FC(216.0f, 127.0f);
+        font_set_pos(216.0f, 127.0f);
 #elif VERSION == VERSION_PAL
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
-            fn_1_496FC(216.0f, 127.0f);
+            font_set_pos(216.0f, 127.0f);
             break;
         case 0:
         default:
-            fn_1_496FC(197.0f, 127.0f);
+            font_set_pos(197.0f, 127.0f);
             break;
         }
 #else
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
         default:
-            fn_1_496FC(216.0f, 127.0f);
+            font_set_pos(216.0f, 127.0f);
             break;
         case 0:
-            fn_1_496FC(197.0f, 127.0f);
+            font_set_pos(197.0f, 127.0f);
             break;
         }
 #endif
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(1.0f);
+        font_set_z(10.0f);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(1.0f);
         TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+        font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-        fn_1_496FC(269.0f, 127.0f);
+        font_set_pos(269.0f, 127.0f);
 #elif VERSION == VERSION_PAL
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
-            fn_1_496FC(269.0f, 127.0f);
+            font_set_pos(269.0f, 127.0f);
             break;
         case 0:
         default:
-            fn_1_496FC(250.0f, 127.0f);
+            font_set_pos(250.0f, 127.0f);
             break;
         }
 #else
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         case 5:
         default:
-            fn_1_496FC(269.0f, 127.0f);
+            font_set_pos(269.0f, 127.0f);
             break;
         case 0:
-            fn_1_496FC(250.0f, 127.0f);
+            font_set_pos(250.0f, 127.0f);
             break;
         }
 #endif
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(1.0f);
+        font_set_z(10.0f);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(1.0f);
         TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-        TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), language), 50.0f);
+        TOOLKIT_B_PRINT(customize_get_message(TOOLKIT_B_MSG(33), language), 50.0f);
     }
 
-    fn_3_7A08(&first, &last, 6);
+    customize_get_visible_range(&first, &last, 6);
     if (first > 0) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x890D;
         pkt.x = 181.0f;
         pkt.y = 152.0f;
         pkt.z = 10.0f;
         pkt.flags = 10;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end < 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (last < lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1) {
-        pkt = lbl_1_rodata_26F8;
+    if (last < customize_panel.choices[customize_panel.category].count - 1) {
+        pkt = sprite_default_packet;
         pkt.image = 0x890D;
         pkt.x = 181.0f;
         pkt.y = 297.0f;
         pkt.z = 10.0f;
         pkt.flags = 0x10000A;
         pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x08000000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x08000000) && customize_state.anim_end > 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
-    scroll = 23.0f * lbl_3_bss_20.scroll;
-    for (i = 0; i < lbl_3_bss_20.choices[lbl_3_bss_20.category].count; i++) {
-        item = lbl_3_bss_20.choices[lbl_3_bss_20.category].items[i];
-        weight = lbl_3_bss_6D8C0[item].weight;
-        grade = lbl_3_bss_6D8C0[item].grade;
-        if (item == lbl_3_bss_20.parts[lbl_3_bss_20.category].id) {
-            pkt = lbl_1_rodata_26F8;
+    scroll = 23.0f * customize_panel.scroll;
+    for (i = 0; i < customize_panel.choices[customize_panel.category].count; i++) {
+        item = customize_panel.choices[customize_panel.category].items[i];
+        weight = customize_part_infos[item].weight;
+        grade = customize_part_infos[item].grade;
+        if (item == customize_panel.parts[customize_panel.category].id) {
+            pkt = sprite_default_packet;
             pkt.image = 0x891E;
             pkt.x = x - 137;
             pkt.y = scroll + (y - 57 + i * 23);
@@ -2632,46 +2632,46 @@ void fn_3_24138(s16 x, s16 y, s16 z) {
             pkt.color.g = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();
             pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
         row_y = scroll + (161 + i * 23);
-        fn_1_496FC(38.0f, row_y);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        fn_1_4AE0C("%s", fn_1_14EA74(item, text, language));
+        font_set_pos(38.0f, row_y);
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        font_printf("%s", parts_get_name(item, text, language));
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
-        fn_1_496FC(198.0f, row_y);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
-        fn_1_4AE0C("%4dkg\n", weight);
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
+        font_set_pos(198.0f, row_y);
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
+        font_printf("%4dkg\n", weight);
 
-        fn_1_49410();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.45833334f, 0.45833334f);
-        fn_1_496FC(276.0f, row_y);
-        fn_1_4954C(10.0f);
-        fn_1_49738(fn_3_240DC);
-        fn_1_49748(1.0f);
+        font_reset();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.45833334f, 0.45833334f);
+        font_set_pos(276.0f, row_y);
+        font_set_z(10.0f);
+        font_set_vertex_callback(customize_set_scissor_outline);
+        font_set_vertex_callback_param(1.0f);
         TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
-        fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
+        font_printf("%s", parts_get_grade_name(grade, text, language));
     }
 }
 
-/* One machine card of the garage row: the frame in four mirrored corners, the machine's picture, its number
-   and its name in the font's condensed letters. */
-void fn_3_24BC0(s16 machine, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale) {
+/* One pilot card: the frame in four mirrored corners, the pilot's portrait, the car number
+   and name in the font's condensed letters. */
+void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale) {
     FontDrawPacket pkt;
     char name[64];
     s32 number;
@@ -2679,54 +2679,54 @@ void fn_3_24BC0(s16 machine, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon
     s16 i;
     f32 ratio;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8919;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x0400000F;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8919;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x0408000D;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8919;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x04100007;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_4F734(&pkt);
-    pkt = lbl_1_rodata_26F8;
+    SprToBuf(&pkt);
+    pkt = sprite_default_packet;
     pkt.image = 0x8919;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x04180005;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     {
     u32 pictures[44] = {
@@ -2736,91 +2736,91 @@ void fn_3_24BC0(s16 machine, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon
         0x5E00, 0x7F00, 0x5F00, 0x7700, 0x7000, 0x7600, 0x7800, 0x7D00, 0x6700, 0x7B00, 0x6600,
     };
 
-    pkt = lbl_1_rodata_26F8;
-    pkt.image = pictures[fn_1_12C930(machine)];
+    pkt = sprite_default_packet;
+    pkt.image = pictures[sels_get_car_chara_id(car)];
     pkt.x = x;
     pkt.y = y;
     pkt.z = z - 1;
     pkt.alpha = alpha;
     pkt.flags = 0x0400000A;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.scale_x *= 0.75f;
     pkt.scale_y *= 0.75f;
     pkt.scale_x *= icon_scale;
     pkt.scale_y *= icon_scale;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
     }
 
-    number = machine == 30 ? 0 : machine > 30 ? machine : machine + 1;
-    pkt = lbl_1_rodata_26F8;
+    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 37.0f * scale;
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x04000005;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_51564(0, 0, 12, 16, 10, 1);
+    sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
     digit = number / 10;
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    number = machine == 30 ? 0 : machine > 30 ? machine : machine + 1;
-    pkt = lbl_1_rodata_26F8;
+    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 26.0f * scale;
     pkt.y = y - 74.0f * scale;
     pkt.z = z;
     pkt.alpha = alpha;
     pkt.flags = 0x04000005;
-    pkt.vertex_callback = fn_3_2406C;
+    pkt.vertex_callback = customize_set_scissor;
     pkt.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
     pkt.scale_x *= scale;
     pkt.scale_y *= scale;
-    fn_1_51564(0, 0, 12, 16, 10, 1);
+    sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
     digit = number % 10;
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    if (lbl_1_bss_962 != 93) {
-        fn_1_49410();
-        fn_1_494DC(9);
-        fn_1_495C8(1);
-        fn_1_496FC(x, y + 63.0f * scale);
-        fn_1_4954C(z);
-        fn_1_4962C();
-        fn_1_495A0(alpha);
+    if (mode_current_submode != 93) {
+        font_reset();
+        font_set_type(9);
+        font_set_align(1);
+        font_set_pos(x, y + 63.0f * scale);
+        font_set_z(z);
+        font_enable_uppercase();
+        font_set_alpha(alpha);
         TEXT_COLOR(0x00, 0xFF, 0xFF, 0x00);
-        fn_1_49738(fn_3_2406C);
-        for (i = 0; i < strlen(lbl_1_data_212A8[fn_1_12C930(machine)]); i++) {
-            if ((u8)lbl_1_data_212A8[fn_1_12C930(machine)][i] == '&') {
+        font_set_vertex_callback(customize_set_scissor);
+        for (i = 0; i < strlen(rob_chara_names[sels_get_car_chara_id(car)]); i++) {
+            if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '&') {
                 name[i] = '_';
-            } else if ((u8)lbl_1_data_212A8[fn_1_12C930(machine)][i] == 0x8145u) { /* the two-byte middle dot; never true of one byte */
+            } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == 0x8145u) { /* the two-byte middle dot; never true of one byte */
                 name[i] = '^';
-            } else if ((u8)lbl_1_data_212A8[fn_1_12C930(machine)][i] == '-') {
+            } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '-') {
                 name[i] = '\\';
-            } else if ((u8)lbl_1_data_212A8[fn_1_12C930(machine)][i] == '.') {
+            } else if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '.') {
                 name[i] = '[';
             } else {
-                name[i] = lbl_1_data_212A8[fn_1_12C930(machine)][i];
+                name[i] = rob_chara_names[sels_get_car_chara_id(car)][i];
             }
         }
         name[i] = '\0';
-        ratio = 70.0f / fn_1_4B040(name) < 1.0f ? 70.0f / fn_1_4B040(name) : 1.0f;
-        fn_1_4955C(ratio, 1.0f);
-        fn_1_4AE0C("%s\n", name);
+        ratio = 70.0f / font_get_width(name) < 1.0f ? 70.0f / font_get_width(name) : 1.0f;
+        font_set_scale(ratio, 1.0f);
+        font_printf("%s\n", name);
     }
 }
 
 void CD_PartsSelDisp(void) {
-    s16 mode;
+    s16 language;
     FontDrawPacket packet;
 
-    mode = lbl_3_bss_F0.language;
-    if (lbl_3_bss_20.category != 3) {
+    language = customize_state.language;
+    if (customize_panel.category != 3) {
         s16 first;
         s16 last;
         f32 ratio;
@@ -2828,35 +2828,35 @@ void CD_PartsSelDisp(void) {
         s16 i;
         s16 cat;
 
-        fn_1_133DBC((void *)1);
-        lbl_3_bss_241E0[0].clear = 0;
-        lbl_3_bss_241E0[0].fill = 0;
-        lbl_3_bss_241E0[0].left = 147.0f;
-        lbl_3_bss_241E0[0].top = 0.0f;
-        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
-        fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1F958, NULL);
-        fn_3_24138(166, 214, 200);
-        cat = lbl_3_bss_20.category;
+        SelS_DispPolygonBG((void *)1);
+        customize_render_views[0].clear = 0;
+        customize_render_views[0].fill = 0;
+        customize_render_views[0].left = 147.0f;
+        customize_render_views[0].top = 0.0f;
+        customize_render_views[0].width = customize_render_views[0].scissor_width;
+        customize_render_views[0].height = customize_render_views[0].scissor_height;
+        render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_parts_select_view_callback, NULL);
+        customize_draw_parts_select_list(166, 214, 200);
+        cat = customize_panel.category;
 #if VERSION == VERSION_JPN
-        if (lbl_3_bss_20.choices[cat].count > 6.0f) {
+        if (customize_panel.choices[cat].count > 6.0f) {
 #endif
-        ratio = CLAMP(6.0f / lbl_3_bss_20.choices[cat].count, 0.0f, 1.0f);
-        for (i = 0; i < lbl_3_bss_20.choices[cat].count; i++) {
-            if (lbl_3_bss_20.choices[cat].items[i] == lbl_3_bss_20.parts[cat].id) {
+        ratio = CLAMP(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
+        for (i = 0; i < customize_panel.choices[cat].count; i++) {
+            if (customize_panel.choices[cat].items[i] == customize_panel.parts[cat].id) {
                 break;
             }
         }
-        fn_3_7A08(&first, &last, 6);
-        scroll = ((first + last) / 2.0f) / (lbl_3_bss_20.choices[lbl_3_bss_20.category].count - 1.0f);
-        fn_3_23724(317, 122, 10, 16.0f, 184.0f, scroll, ratio);
+        customize_get_visible_range(&first, &last, 6);
+        scroll = ((first + last) / 2.0f) / (customize_panel.choices[customize_panel.category].count - 1.0f);
+        customize_draw_scroll_bar(317, 122, 10, 16.0f, 184.0f, scroll, ratio);
 #if VERSION == VERSION_JPN
         }
 #endif
-        fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(39), mode));
+        sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(39), language));
     } else {
         f32 pulse;
-        f32 slideCenter;
+        f32 progress;
         f32 shiftX;
         f32 slide;
         f32 alpha;
@@ -2870,151 +2870,151 @@ void CD_PartsSelDisp(void) {
         s16 i;
         s16 machine;
 
-        heightScale = fn_1_A5DB0() / 480.0f;
-        if (fn_1_A5DC4()) {
-            lbl_3_bss_A2460.unk_4 = 373;
-            if (fn_1_F7B80() < 5) {
-                lbl_3_bss_A2460.unk_4 = 220;
+        heightScale = screen_get_xfb_height() / 480.0f;
+        if (screen_is_wide()) {
+            customize_scissor_rect.width = 373;
+            if (game_progress_count_owned_cars() < 5) {
+                customize_scissor_rect.width = 220;
             }
         } else {
-            lbl_3_bss_A2460.unk_4 = 520;
-            if (lbl_3_bss_7EBAC < 5) {
-                lbl_3_bss_A2460.unk_4 = 290;
+            customize_scissor_rect.width = 520;
+            if (customize_owned_car_count < 5) {
+                customize_scissor_rect.width = 290;
             }
         }
-        lbl_3_bss_A2460.unk_0 = 320.0f - lbl_3_bss_A2460.unk_4 / 2.0f;
-        lbl_3_bss_A2460.unk_6 = 201;
-        lbl_3_bss_A2460.unk_2 = (216.0f - lbl_3_bss_A2460.unk_6 / 2.0f) * heightScale;
-        fn_1_133DBC((void *)1);
-        if (!((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x01000000))) {
-            packet = lbl_1_rodata_26F8;
+        customize_scissor_rect.x = 320.0f - customize_scissor_rect.width / 2.0f;
+        customize_scissor_rect.height = 201;
+        customize_scissor_rect.y = (216.0f - customize_scissor_rect.height / 2.0f) * heightScale;
+        SelS_DispPolygonBG((void *)1);
+        if (!((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000))) {
+            packet = sprite_default_packet;
             packet.image = 0x890D;
             packet.x = 320.0f;
             packet.y = 122.0f;
             packet.z = 200.0f;
             packet.flags = 0x0010000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x06000000)) {
-                pulse = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
             }
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
 
-            packet = lbl_1_rodata_26F8;
+            packet = sprite_default_packet;
             packet.image = 0x890D;
             packet.x = 320.0f;
             packet.y = 304.0f;
             packet.z = 200.0f;
             packet.flags = 0x0000000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x06000000)) {
-                pulse = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.5f * pulse;
                 packet.scale_y *= 1.0f + 0.5f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
             }
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
 
-            packet = lbl_1_rodata_26F8;
+            packet = sprite_default_packet;
             packet.image = 0x8900;
             packet.x = 40.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
             packet.flags = 0x0008000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x06000000)) {
-                pulse = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
             }
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
 
-            packet = lbl_1_rodata_26F8;
+            packet = sprite_default_packet;
             packet.image = 0x8900;
             packet.x = 600.0f;
             packet.y = 216.0f;
             packet.z = 200.0f;
             packet.flags = 0x0000000A;
             packet.color = (GXColor){0x00, 0xFF, 0xFF, 0x00};
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x06000000)) {
-                pulse = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x06000000)) {
+                pulse = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
                 packet.scale_x *= 1.0f + 0.3f * pulse;
                 packet.scale_y *= 1.0f + 0.3f * pulse;
                 packet.alpha = 1.0f - 0.5f * pulse;
             }
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
         }
 
         alpha = iconScale = scale = 1.0f;
         offset = 0;
-        if (lbl_3_bss_F0.status & 0x80000000) {
-            slideCenter = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
-            if (lbl_3_bss_F0.status & 0x01000000) {
-                alpha *= slideCenter;
-                machine = lbl_3_bss_20.machine;
+        if (customize_state.status & 0x80000000) {
+            progress = (f32)customize_state.anim_pos / customize_state.anim_end;
+            if (customize_state.status & 0x01000000) {
+                alpha *= progress;
+                machine = customize_panel.car;
             } else {
-                scale = 1.0f - (1.0f - 0.9f) * slideCenter;
-                alpha = 1.0f - (1.0f - 0.5f) * slideCenter;
-                iconScale = 1.0f - (1.0f - 0.66f) * slideCenter;
+                scale = 1.0f - (1.0f - 0.9f) * progress;
+                alpha = 1.0f - (1.0f - 0.5f) * progress;
+                iconScale = 1.0f - (1.0f - 0.66f) * progress;
                 for (i = 0; i < 41; i++) {
-                    if (lbl_3_bss_20.machine == lbl_3_bss_7EBB0[i]) {
+                    if (customize_panel.car == customize_owned_cars[i]) {
                         index = i;
                         break;
                     }
                 }
-                if (lbl_3_bss_F0.status & 0x04000000) {
-                    offset = -102.0f * slideCenter;
+                if (customize_state.status & 0x04000000) {
+                    offset = -102.0f * progress;
                     do {
                         s32 next = index - 1;
-                        s32 last = lbl_3_bss_7EC02 - 1;
+                        s32 last = customize_owned_car_list_count - 1;
                         if (next > last) {
                             next = 0;
                         } else if (next < 0) {
                             next = last;
                         }
                         index = next;
-                    } while (!fn_1_F7BE4(lbl_3_bss_7EBB0[index]));
-                } else if (lbl_3_bss_F0.status & 0x02000000) {
-                    offset = 102.0f * slideCenter;
+                    } while (!game_progress_is_car_owned(customize_owned_cars[index]));
+                } else if (customize_state.status & 0x02000000) {
+                    offset = 102.0f * progress;
                     do {
                         s32 next = index + 1;
-                        s32 last = lbl_3_bss_7EC02 - 1;
+                        s32 last = customize_owned_car_list_count - 1;
                         if (next > last) {
                             next = 0;
                         } else if (next < 0) {
                             next = last;
                         }
                         index = next;
-                    } while (!fn_1_F7BE4(lbl_3_bss_7EBB0[index]));
+                    } while (!game_progress_is_car_owned(customize_owned_cars[index]));
                 }
-                machine = lbl_3_bss_20.machine;
+                machine = customize_panel.car;
             }
         } else {
-            machine = lbl_3_bss_20.machine;
+            machine = customize_panel.car;
         }
         slot = 0.0f;
         for (i = 0; i < 41; i++) {
-            if (machine == lbl_3_bss_7EBB0[i]) {
+            if (machine == customize_owned_cars[i]) {
                 index = i;
                 break;
             }
         }
-        fn_3_24BC0(machine, 320.0f + offset, 216, 200, alpha, scale, iconScale);
+        customize_draw_pilot_card(machine, 320.0f + offset, 216, 200, alpha, scale, iconScale);
 
         slot -= 1.0f;
         shiftX = 102.0f * slot;
         scale = 0.9f;
         alpha = 0.5f;
         iconScale = 0.66f;
-        if (lbl_3_bss_F0.status & 0x80000000) {
-            slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
-            if (lbl_3_bss_F0.status & 0x01000000) {
+        if (customize_state.status & 0x80000000) {
+            slide = (f32)customize_state.anim_pos / customize_state.anim_end;
+            if (customize_state.status & 0x01000000) {
                 shiftX *= slide;
                 alpha *= slide;
-            } else if (lbl_3_bss_F0.status & 0x02000000) {
+            } else if (customize_state.status & 0x02000000) {
                 scale = 0.9f + (1.0f - 0.9f) * slide;
                 alpha = 0.5f + (1.0f - 0.5f) * slide;
                 iconScale = 0.66f + (1.0f - 0.66f) * slide;
@@ -3022,130 +3022,130 @@ void CD_PartsSelDisp(void) {
         }
         neighbor = index - 1;
         if (neighbor < 0) {
-            neighbor += lbl_3_bss_7EC02;
+            neighbor += customize_owned_car_list_count;
         }
-        fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 210, alpha, scale, iconScale);
-        if (lbl_3_bss_7EBAC >= 5) {
+        customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 210, alpha, scale, iconScale);
+        if (customize_owned_car_count >= 5) {
             slot -= 1.0f;
             shiftX = 102.0f * slot;
             alpha = 0.5f;
             scale = 0.9f;
             iconScale = 0.66f;
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x01000000)) {
-                slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+                slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
             }
             neighbor = index - 2;
             if (neighbor < 0) {
-                neighbor += lbl_3_bss_7EC02;
+                neighbor += customize_owned_car_list_count;
             }
-            fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
+            customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
             slot -= 1.0f;
             shiftX = 102.0f * slot;
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x01000000)) {
-                slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+                slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
             }
             neighbor = index - 3;
             if (neighbor < 0) {
-                neighbor += lbl_3_bss_7EC02;
+                neighbor += customize_owned_car_list_count;
             }
-            fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
+            customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
         }
 
         scale = 0.9f;
         alpha = 0.5f;
         slot = 1.0f;
         shiftX = 102.0f * slot;
-        if (lbl_3_bss_F0.status & 0x80000000) {
-            slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
-            if (lbl_3_bss_F0.status & 0x01000000) {
+        if (customize_state.status & 0x80000000) {
+            slide = (f32)customize_state.anim_pos / customize_state.anim_end;
+            if (customize_state.status & 0x01000000) {
                 shiftX *= slide;
                 alpha *= slide;
-            } else if (lbl_3_bss_F0.status & 0x04000000) {
+            } else if (customize_state.status & 0x04000000) {
                 scale = 0.9f + (1.0f - 0.9f) * slide;
                 alpha = 0.5f + (1.0f - 0.5f) * slide;
                 iconScale = 0.66f + (1.0f - 0.66f) * slide;
             }
         }
         neighbor = index + 1;
-        if (neighbor > lbl_3_bss_7EC02 - 1) {
-            neighbor -= lbl_3_bss_7EC02;
+        if (neighbor > customize_owned_car_list_count - 1) {
+            neighbor -= customize_owned_car_list_count;
         }
-        fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 210, alpha, scale, iconScale);
-        if (lbl_3_bss_7EBAC >= 5) {
+        customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 210, alpha, scale, iconScale);
+        if (customize_owned_car_count >= 5) {
             slot += 1.0f;
             shiftX = 102.0f * slot;
             alpha = 0.5f;
             scale = 0.9f;
             iconScale = 0.66f;
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x01000000)) {
-                slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+                slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
             }
             neighbor = index + 2;
-            if (neighbor > lbl_3_bss_7EC02 - 1) {
-                neighbor -= lbl_3_bss_7EC02;
+            if (neighbor > customize_owned_car_list_count - 1) {
+                neighbor -= customize_owned_car_list_count;
             }
-            fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
+            customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
             slot += 1.0f;
             shiftX = 102.0f * slot;
-            if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x01000000)) {
-                slide = (f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration;
+            if ((customize_state.status & 0x80000000) && (customize_state.status & 0x01000000)) {
+                slide = (f32)customize_state.anim_pos / customize_state.anim_end;
                 shiftX *= slide;
                 alpha *= slide;
             }
             neighbor = index + 3;
-            if (neighbor > lbl_3_bss_7EC02 - 1) {
-                neighbor -= lbl_3_bss_7EC02;
+            if (neighbor > customize_owned_car_list_count - 1) {
+                neighbor -= customize_owned_car_list_count;
             }
-            fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
+            customize_draw_pilot_card(customize_owned_cars[neighbor], 320.0f + shiftX + offset, 216, 220, alpha, scale, iconScale);
         }
-        fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(38), mode));
+        sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(38), language));
     }
-    fn_1_134AD4();
-    if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
-        fn_1_13ABA8(TOOLKIT_B_MODE_B);
+    SelS_DispSpriteBG();
+    if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
+        sels_disp_button_guide(TOOLKIT_B_MODE_B);
     } else {
-        fn_1_13ABA8(TOOLKIT_B_MODE_A);
+        sels_disp_button_guide(TOOLKIT_B_MODE_A);
     }
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x890C;
     packet.x = 95.0f;
     packet.y = 16.0f;
     packet.z = 10.0f;
-    fn_1_4F734(&packet);
-    fn_3_23A1C(90, 90, 10, 151, 0);
-    fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id, lbl_3_bss_20.parts[2].id, NULL, 1.0f);
+    SprToBuf(&packet);
+    customize_draw_category_tabs(90, 90, 10, 151, 0);
+    customize_draw_custom_car_spec(customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
 }
 
 /* Draws a colour slider's bar in place of the packet's own quad: from the packet's colour on the left to the
-   colour stored in unk_54 on the right. */
-void fn_3_268D0(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+   colour stored in vertex_callback_param on the right. */
+void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     GXColor right;
     u32 value;
 
     (void)vertices;
-    fn_80008BA8(&value, (void *)&packet->unk_54, 4);
-    right.r = fn_1_151E20(value, 0);
-    right.g = fn_1_151E20(value, 1);
-    right.b = fn_1_151E20(value, 2);
+    mem_util_copy(&value, (void *)&packet->vertex_callback_param, 4);
+    right.r = parts_get_color_byte(value, 0);
+    right.g = parts_get_color_byte(value, 1);
+    right.b = parts_get_color_byte(value, 2);
     right.a = 255;
-    debug_draw_begin();
-    if (fn_1_A5DC4()) {
-        debug_draw_rect_grad(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
+    draw2d_begin();
+    if (screen_is_wide()) {
+        draw2d_rect_grad(packet->x - 37.0f, packet->y - 6.0f, 129, 11, packet->color, right, right, packet->color);
     } else {
-        debug_draw_rect_grad(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
+        draw2d_rect_grad(packet->x - 84.0f, packet->y - 6.0f, 170, 11, packet->color, right, right, packet->color);
     }
-    debug_draw_end();
-    fn_1_4E0F4();
+    draw2d_end();
+    sprite_setup_gx();
 }
 
 /* The colour panel of the selected part: the picture, the mixed colour and one slider for each component. */
-void fn_3_26A34(s16 x, s16 y, s16 z) {
+void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
     FontDrawPacket pkt;
     u32 full;
     s16 i;
@@ -3154,57 +3154,57 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     f32 front;
 
     front = z - 10;
-    color = lbl_3_bss_20.parts[lbl_3_bss_20.category].colors[lbl_3_bss_20.sel[lbl_3_bss_20.category]];
+    color = customize_panel.parts[customize_panel.category].colors[customize_panel.sel[customize_panel.category]];
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8904;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z;
     pkt.flags = 10;
-    fn_1_50190(&pkt, 278.0f, 116.0f, 8.0f, 8.0f, 30.0f, 8.0f);
+    sprite_draw_nine_slice_margins(&pkt, 278.0f, 116.0f, 8.0f, 8.0f, 30.0f, 8.0f);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8910;
     pkt.x = 34.0f;
     pkt.y = 195.0f;
     pkt.z = z - 10;
     pkt.scale_y *= 0.9f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x8912;
     pkt.x = 270.0f;
     pkt.y = 202.0f;
     pkt.z = front;
     pkt.flags = 10;
-    fn_1_50164(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
+    sprite_draw_nine_slice(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     back = 1.0f + front;
     pkt.image = 0x12;
     pkt.x = 270.0f;
     pkt.y = 202.0f;
     pkt.z = back;
-    pkt.color.r = fn_1_151E20(color, 0);
-    pkt.color.g = fn_1_151E20(color, 1);
-    pkt.color.b = fn_1_151E20(color, 2);
+    pkt.color.r = parts_get_color_byte(color, 0);
+    pkt.color.g = parts_get_color_byte(color, 1);
+    pkt.color.b = parts_get_color_byte(color, 2);
     pkt.flags = 10;
-    fn_1_50164(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
+    sprite_draw_nine_slice(&pkt, 40.0f, 14.0f, 3.0f, 3.0f);
 
     for (i = 0; i < 3; i++) {
-        u32 level = fn_1_151E20(color, i);
+        u32 level = parts_get_color_byte(color, i);
         s16 names[3] = {TOOLKIT_B_MSG(35), TOOLKIT_B_MSG(36), TOOLKIT_B_MSG(37)};
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8912;
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
         pkt.z = front;
         pkt.flags = 10;
-        fn_1_50164(&pkt, 172.0f, 12.0f, 3.0f, 3.0f);
+        sprite_draw_nine_slice(&pkt, 172.0f, 12.0f, 3.0f, 3.0f);
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x12;
         pkt.x = 204.0f;
         pkt.y = i * 24 + 238;
@@ -3213,55 +3213,55 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
         pkt.alpha = 0.0f;
         pkt.scale_x *= 21.5f;
         pkt.scale_y *= 1.5f;
-        pkt.color.r = fn_1_151E20(color, 0);
-        pkt.color.g = fn_1_151E20(color, 1);
-        pkt.color.b = fn_1_151E20(color, 2);
+        pkt.color.r = parts_get_color_byte(color, 0);
+        pkt.color.g = parts_get_color_byte(color, 1);
+        pkt.color.b = parts_get_color_byte(color, 2);
         pkt.color.a = 255;
-        fn_1_151E74(&full, 0, pkt.color.r);
-        fn_1_151E74(&full, 1, pkt.color.g);
-        fn_1_151E74(&full, 2, pkt.color.b);
+        parts_set_color_byte(&full, 0, pkt.color.r);
+        parts_set_color_byte(&full, 1, pkt.color.g);
+        parts_set_color_byte(&full, 2, pkt.color.b);
         switch (i) {
         case 0:
             pkt.color.r = 0;
-            fn_1_151E74(&full, 0, 255);
+            parts_set_color_byte(&full, 0, 255);
             break;
         case 1:
             pkt.color.g = 0;
-            fn_1_151E74(&full, 1, 255);
+            parts_set_color_byte(&full, 1, 255);
             break;
         case 2:
             pkt.color.b = 0;
-            fn_1_151E74(&full, 2, 255);
+            parts_set_color_byte(&full, 2, 255);
             break;
         }
-        fn_80008BA8(&pkt.unk_54, &full, 4);
-        pkt.vertex_callback = fn_3_268D0;
-        fn_1_4F734(&pkt);
+        mem_util_copy(&pkt.vertex_callback_param, &full, 4);
+        pkt.vertex_callback = customize_draw_color_slider_bar;
+        SprToBuf(&pkt);
 
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_4955C(0.5f, 0.5f);
-        fn_1_496FC(48.0f, i * 24 + 232);
-        fn_1_4954C(front);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_scale(0.5f, 0.5f);
+        font_set_pos(48.0f, i * 24 + 232);
+        font_set_z(front);
         TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
-        if (i == lbl_3_bss_20.level) {
+        if (i == customize_panel.channel) {
             TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
         }
-        fn_1_4AE0C(fn_3_2B750(names[i], lbl_3_bss_F0.language));
-        fn_1_4AE0C(" %3d\n", level);
+        font_printf(customize_get_message(names[i], customize_state.language));
+        font_printf(" %3d\n", level);
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8911;
         pkt.x = 117.0f + 166.0f * level / 255.0f;
         pkt.y = i * 24 + 244;
         pkt.z = front;
         pkt.color = (GXColor){0xFF, 0xF2, 0x00, 0x00};
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
 
-        if (i == lbl_3_bss_20.level) {
-            pkt = lbl_1_rodata_26F8;
+        if (i == customize_panel.channel) {
+            pkt = sprite_default_packet;
             pkt.image = 0x891E;
             pkt.x = 29.0f;
             pkt.y = i * 24 + 228;
@@ -3272,7 +3272,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
             pkt.scale_x = 34.25f;
             pkt.scale_y = 2.5f;
             pkt.alpha = 0.35f + 0.15f * TOOLKIT_B_PULSE();
-            fn_1_4F734(&pkt);
+            SprToBuf(&pkt);
         }
     }
 }
@@ -3286,153 +3286,153 @@ void CD_ColChgDisp(void) {
     s16 weight;
     s16 grade;
 
-    language = lbl_3_bss_F0.language;
-    fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].clear = 0;
-    lbl_3_bss_241E0[0].fill = 0;
-    lbl_3_bss_241E0[0].left = 147.0f;
-    lbl_3_bss_241E0[0].top = 0.0f;
-    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1FF7C, NULL);
-    fn_1_134AD4();
-    if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
-        fn_1_13ABA8(TOOLKIT_B_MODE_B);
+    language = customize_state.language;
+    SelS_DispPolygonBG((void *)1);
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 147.0f;
+    customize_render_views[0].top = 0.0f;
+    customize_render_views[0].width = customize_render_views[0].scissor_width;
+    customize_render_views[0].height = customize_render_views[0].scissor_height;
+    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_color_change_view_callback, NULL);
+    SelS_DispSpriteBG();
+    if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
+        sels_disp_button_guide(TOOLKIT_B_MODE_B);
     } else {
-        fn_1_13ABA8(TOOLKIT_B_MODE_A);
+        sels_disp_button_guide(TOOLKIT_B_MODE_A);
     }
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(45), lbl_3_bss_F0.language));
-    fn_3_23A1C(90, 90, 10, 151, 1);
+    sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(45), customize_state.language));
+    customize_draw_category_tabs(90, 90, 10, 151, 1);
 
-    item = lbl_3_bss_20.parts[lbl_3_bss_20.category].id;
-    weight = lbl_3_bss_6D8C0[item].weight;
-    grade = lbl_3_bss_6D8C0[item].grade;
-    pkt = lbl_1_rodata_26F8;
+    item = customize_panel.parts[customize_panel.category].id;
+    weight = customize_part_infos[item].weight;
+    grade = customize_part_infos[item].grade;
+    pkt = sprite_default_packet;
     pkt.image = 0x8904;
     pkt.x = 27.0f;
     pkt.y = 122.0f;
     pkt.z = 200.0f;
-    fn_1_50190(&pkt, 278.0f, 64.0f, 8.0f, 8.0f, 30.0f, 8.0f);
+    sprite_draw_nine_slice_margins(&pkt, 278.0f, 64.0f, 8.0f, 8.0f, 30.0f, 8.0f);
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
-    fn_1_496FC(38.0f, 128.0f);
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
+    font_set_pos(38.0f, 128.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-    fn_1_4AE0C("%s", fn_1_14EEC4(lbl_3_bss_20.category, text, language));
+    font_printf("%s", parts_get_kind_name(customize_panel.category, text, language));
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-    fn_1_496FC(214.0f, 128.0f);
+    font_set_pos(214.0f, 128.0f);
 #elif VERSION == VERSION_PAL
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     case 5:
-        fn_1_496FC(214.0f, 128.0f);
+        font_set_pos(214.0f, 128.0f);
         break;
     case 0:
     default:
-        fn_1_496FC(194.0f, 128.0f);
+        font_set_pos(194.0f, 128.0f);
         break;
     }
 #else
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     default:
     case 5:
-        fn_1_496FC(214.0f, 128.0f);
+        font_set_pos(214.0f, 128.0f);
         break;
     case 0:
-        fn_1_496FC(194.0f, 128.0f);
+        font_set_pos(194.0f, 128.0f);
         break;
     }
 #endif
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-    fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(32), language));
+    font_printf(customize_get_message(TOOLKIT_B_MSG(32), language));
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
 #if VERSION == VERSION_JPN
-    fn_1_496FC(269.0f, 128.0f);
+    font_set_pos(269.0f, 128.0f);
 #elif VERSION == VERSION_PAL
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     case 5:
-        fn_1_496FC(269.0f, 128.0f);
+        font_set_pos(269.0f, 128.0f);
         break;
     case 0:
     default:
-        fn_1_496FC(249.0f, 128.0f);
+        font_set_pos(249.0f, 128.0f);
         break;
     }
 #else
-    switch (lbl_3_bss_F0.language) {
+    switch (customize_state.language) {
     default:
     case 5:
-        fn_1_496FC(269.0f, 128.0f);
+        font_set_pos(269.0f, 128.0f);
         break;
     case 0:
-        fn_1_496FC(249.0f, 128.0f);
+        font_set_pos(249.0f, 128.0f);
         break;
     }
 #endif
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0x19, 0xFF, 0x19, 0x00);
-    TOOLKIT_B_PRINT(fn_3_2B750(TOOLKIT_B_MSG(33), language), 52.0f);
+    TOOLKIT_B_PRINT(customize_get_message(TOOLKIT_B_MSG(33), language), 52.0f);
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
-    fn_1_496FC(38.0f, 157.0f);
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
-    fn_1_4AE0C("%s", fn_1_14EA74(item, text, language));
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
+    font_set_pos(38.0f, 157.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
+    font_printf("%s", parts_get_name(item, text, language));
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
-    fn_1_496FC(214.0f, 157.0f);
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
-    fn_1_4AE0C("%4dkg\n", weight);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
+    font_set_pos(214.0f, 157.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
+    font_printf("%4dkg\n", weight);
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.45833334f, 0.45833334f);
-    fn_1_496FC(282.0f, 157.0f);
-    fn_1_4954C(199.0f);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.45833334f, 0.45833334f);
+    font_set_pos(282.0f, 157.0f);
+    font_set_z(199.0f);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
     TEXT_COLOR(0xFF, 0xFF, 0x00, 0x00);
-    fn_1_4AE0C("%s", fn_1_14EE00(grade, text, language));
+    font_printf("%s", parts_get_grade_name(grade, text, language));
 
-    fn_3_26A34(166, 248, 200);
-    pkt = lbl_1_rodata_26F8;
+    customize_draw_color_sliders(166, 248, 200);
+    pkt = sprite_default_packet;
     pkt.image = 0x890C;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
-    fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id, lbl_3_bss_20.parts[2].id, NULL, 1.0f);
+    SprToBuf(&pkt);
+    customize_draw_custom_car_spec(customize_panel.car, customize_panel.parts[0].id, customize_panel.parts[1].id, customize_panel.parts[2].id, NULL, 1.0f);
 }
 
-void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_new, s16 owned,
+void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned,
                 u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
     f32 back;
@@ -3441,9 +3441,9 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
     f32 pulse;
 
     back = z - 20;
-    clip = fn_3_2406C;
+    clip = customize_set_scissor;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = icon;
     pkt.x = x;
     pkt.y = y;
@@ -3454,10 +3454,10 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    if (sold_out) {
-        pkt = lbl_1_rodata_26F8;
+    if (unavailable) {
+        pkt = sprite_default_packet;
         pkt.image = 0xA324;
         pkt.x = x;
         pkt.y = y - 10;
@@ -3468,11 +3468,11 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     } else {
         cost = CLAMP(cost, 0, 99);
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA302;
         pkt.x = x - 27;
         pkt.y = y + 16;
@@ -3483,10 +3483,10 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
         }
         pkt.scale_x = pkt.scale_y = 0.8f;
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
 
         digit = cost / 10 % 10;
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA31F;
         pkt.x = x + 3;
         pkt.y = y + 16;
@@ -3496,12 +3496,12 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_51564(0, 0, 12, 16, 10, 1);
-        fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-        fn_1_4F734(&pkt);
+        sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
+        sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+        SprToBuf(&pkt);
 
         cost = cost % 10;
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA31F;
         pkt.x = x + 15;
         pkt.y = y + 16;
@@ -3511,29 +3511,29 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_51564(0, 0, 12, 16, 10, 1);
-        fn_1_5158C(&pkt, pkt.image, cost % 10, cost / 10);
-        fn_1_4F734(&pkt);
+        sprite_set_cell_grid(0, 0, 12, 16, 10, 1);
+        sprite_set_cell(&pkt, pkt.image, cost % 10, cost / 10);
+        SprToBuf(&pkt);
     }
 
     if (is_new) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA30C;
         pkt.x = x;
         pkt.y = y - 10;
         pkt.z = z + 1;
         pkt.flags = 10;
-        pkt.rotation_z = 182.04445f * (lbl_801A66A0 % 360);
-        pulse = 0.125f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 2 % 360));
+        pkt.rotation_z = 182.04445f * (game_frame_count % 360);
+        pulse = 0.125f * mathutil_sin(182.04445f * (game_frame_count * 2 % 360));
         pkt.scale_x = pkt.scale_y = 1.0f + pulse;
         if (clip != NULL) {
             pkt.vertex_callback = clip;
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA30B;
         pkt.x = x;
         pkt.y = y - 10;
@@ -3544,11 +3544,11 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (owned) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA30F;
         pkt.x = x;
         pkt.y = y - 10;
@@ -3559,11 +3559,11 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (left) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA323;
         pkt.x = x - 26;
         if (left > 1) {
@@ -3578,11 +3578,11 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (right) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0xA323;
         pkt.x = x + 26;
         if (right > 1) {
@@ -3597,18 +3597,18 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 sold_out, s16 is_
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 }
 
 /* An outline: the same sprite drawn in four mirrored corners. */
-void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
+void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
     FontDrawPacket pkt;
     FontVertexCallback clip;
 
-    clip = fn_3_2406C;
+    clip = customize_set_scissor;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = image;
     pkt.x = x - 8;
     pkt.y = y - 1;
@@ -3619,9 +3619,9 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = image;
     pkt.x = x + 8;
     pkt.y = y - 1;
@@ -3632,9 +3632,9 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = image;
     pkt.x = x - 8;
     pkt.y = y + 1;
@@ -3645,9 +3645,9 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = image;
     pkt.x = x + 8;
     pkt.y = y + 1;
@@ -3658,7 +3658,7 @@ void fn_3_28378(s16 x, s16 y, s16 z, s32 image) {
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 }
 
 /* The machine shop: the 7x7 grid, three rows at a time. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel
@@ -3672,13 +3672,13 @@ void CD_CarShopDisp(void) {
     s16 i;
     s16 col;
     s16 offset;
-    s32 all_shown;
+    s32 has_ax_car;
     s16 left;
     s16 right;
     s16 x;
     s16 y;
     s16 id;
-    s16 sold_out;
+    s16 unavailable;
     s16 owned;
     s16 is_new;
     u32 icon;
@@ -3687,62 +3687,62 @@ void CD_CarShopDisp(void) {
     f32 scale;
     f32 wave;
 
-    all_shown = 0;
+    has_ax_car = 0;
     for (i = 0; i < 41; i++) {
-        if ((fn_1_8D5F0(i) & 0x10000000) && fn_1_F7EDC(i)) {
-            all_shown = 1;
+        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned_or_in_shop(i)) {
+            has_ax_car = 1;
             break;
         }
     }
-    if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000)) {
-        direction = lbl_3_bss_F0.unk_28 > 0 ? -1 : 1;
-        offset = 76.0f * (lbl_3_bss_20.scroll - direction) + 76.0f * direction * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration);
+    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
+        direction = customize_state.anim_step > 0 ? -1 : 1;
+        offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
-        offset = lbl_3_bss_20.scroll * 76;
+        offset = customize_panel.scroll * 76;
     }
 
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_0 = 0;
-    lbl_3_bss_A2460.unk_6 = 229.0f * scale;
-    lbl_3_bss_A2460.unk_2 = 74.0f * scale;
+    scale = screen_get_xfb_height() / 480.0f;
+    customize_scissor_rect.width = 640;
+    customize_scissor_rect.x = 0;
+    customize_scissor_rect.height = 229.0f * scale;
+    customize_scissor_rect.y = 74.0f * scale;
     {
         Vec3 origin = {0.0f, -20.0f, 0.0f};
 
-        view = lbl_1_rodata_26F8;
+        view = sprite_default_packet;
         view.x = 320.0f;
         view.y = 299.0f + offset;
         view.z = 80.0f;
         view.flags = 10;
         view.flags |= 0x04000000;
-        view.vertex_callback = fn_3_2406C;
-        lbl_3_bss_241E0[0].clear = 1;
-        lbl_3_bss_241E0[0].fill = 1;
-        lbl_3_bss_241E0[0].left = lbl_3_bss_241E0[0].top = 0.0f;
-        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+        view.vertex_callback = customize_set_scissor;
+        customize_render_views[0].clear = 1;
+        customize_render_views[0].fill = 1;
+        customize_render_views[0].left = customize_render_views[0].top = 0.0f;
+        customize_render_views[0].width = customize_render_views[0].scissor_width;
+        customize_render_views[0].height = customize_render_views[0].scissor_height;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0[0].aspect = 1.3333334f;
+        customize_render_views[0].aspect = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, (RenderViewCallback)fn_3_20374, &origin);
+        render_view_draw_as_sprite(&customize_render_views[0], &view, (RenderViewCallback)customize_car_shop_view_callback, &origin);
     }
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    pkt = lbl_1_rodata_26F8;
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    pkt = sprite_default_packet;
     pkt.image = 0xA310;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     last_row = 3;
-    if (all_shown == 1) {
+    if (has_ax_car == 1) {
         last_row = 5;
     }
-    fn_3_7A08(&first, &last, 3);
-    if (first > 0 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0)) {
-        pkt = lbl_1_rodata_26F8;
+    customize_get_visible_range(&first, &last, 3);
+    if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
+        pkt = sprite_default_packet;
         pkt.image = 0xA30D;
         pkt.x = 320.0f;
         pkt.y = 69.0f;
@@ -3750,17 +3750,17 @@ void CD_CarShopDisp(void) {
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        fn_1_51678(&pkt, 0xA30D, 0, 0, 20, 12);
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        sprite_set_image_rect(&pkt, 0xA30D, 0, 0, 20, 12);
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (last < last_row || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0)) {
-        pkt = lbl_1_rodata_26F8;
+    if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
+        pkt = sprite_default_packet;
         pkt.image = 0xA30D;
         pkt.x = 320.0f;
         pkt.y = 309.0f;
@@ -3768,32 +3768,32 @@ void CD_CarShopDisp(void) {
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        fn_1_51678(&pkt, 0xA30D, 20, 0, 20, 12);
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        sprite_set_image_rect(&pkt, 0xA30D, 20, 0, 20, 12);
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
+    customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
 
     for (i = 0; i < 7; i++) {
         for (col = 0; col < 7; col++) {
             left = 0;
-            id = lbl_3_bss_2C584[i][col].id;
-            sold_out = (lbl_3_bss_2C584[i][col].flags & 0x80000000) ? 1 : 0;
-            owned = (lbl_3_bss_2C584[i][col].flags & 0x08000000) ? 1 : 0;
-            is_new = fn_1_F7C48(id);
+            id = customize_car_map_cells[i][col].id;
+            unavailable = (customize_car_map_cells[i][col].flags & 0x80000000) ? 1 : 0;
+            owned = (customize_car_map_cells[i][col].flags & 0x08000000) ? 1 : 0;
+            is_new = game_progress_is_car_new(id);
             icon = 0xA305;
             if (owned == 1) {
                 is_new = 0;
             }
-            if (fn_1_8D5F0(id) & 0x10000000) {
+            if (car_get_kind_flags(id) & 0x10000000) {
                 icon = 0xA306;
             }
-            if (id != -1 && !(lbl_3_bss_2C584[i][col].flags & 0x40000000)) {
+            if (id != -1 && !(customize_car_map_cells[i][col].flags & 0x40000000)) {
                 x = 74 + col * 82;
                 y = 113 + i * 76;
                 if (col == 0) {
@@ -3801,30 +3801,30 @@ void CD_CarShopDisp(void) {
                 }
                 if (col == 6) {
                     right = 2;
-                } else if ((all_shown == 0 && id == 30) || (all_shown == 1 && id == 40)) {
+                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == 40)) {
                     right = 2;
                 } else {
                     right = 1;
                 }
-                fn_3_278F8(x, y + offset, 90, fn_1_8D640(id), id, sold_out, is_new, owned, icon, left, right);
-                if (id == lbl_3_data_C4) {
-                    fn_3_28378(x, y - 10 + offset, 81, 0xA30E);
+                customize_draw_car_shop_cell(x, y + offset, 90, car_get_cost(id), id, unavailable, is_new, owned, icon, left, right);
+                if (id == customize_cursor_car) {
+                    customize_draw_selector(x, y - 10 + offset, 81, 0xA30E);
                 }
             }
         }
     }
-    fn_3_1C8D0(fn_1_F7EDC(lbl_3_data_C4) ? lbl_3_data_C4 : -1, NULL, 1.0f);
+    customize_draw_car_spec(game_progress_is_car_owned_or_in_shop(customize_cursor_car) ? customize_cursor_car : -1, NULL, 1.0f);
 }
 
-void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 icon, s16 left, s16 right) {
+void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right) {
     FontDrawPacket pkt;
     f32 back;
     FontVertexCallback clip;
 
     back = z - 20;
-    clip = fn_3_2406C;
+    clip = customize_set_scissor;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = icon;
     pkt.x = x;
     pkt.y = y;
@@ -3835,10 +3835,10 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
         pkt.flags |= 0x04000000;
     }
     pkt.alpha = 1.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    if (locked) {
-        pkt = lbl_1_rodata_26F8;
+    if (unavailable) {
+        pkt = sprite_default_packet;
         pkt.image = 0x892A;
         pkt.x = x;
         pkt.y = y;
@@ -3849,26 +3849,26 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (is_new) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8908;
         pkt.x = x;
         pkt.y = y;
         pkt.z = z + 1;
         pkt.flags = 10;
-        pkt.rotation_z = 182.04445f * (lbl_801A66A0 % 360);
-        pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * lbl_8006D188(182.04445f * (lbl_801A66A0 * 2 % 360));
+        pkt.rotation_z = 182.04445f * (game_frame_count % 360);
+        pkt.scale_x = pkt.scale_y = 1.0f + 0.125f * mathutil_sin(182.04445f * (game_frame_count * 2 % 360));
         if (clip != NULL) {
             pkt.vertex_callback = clip;
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
 
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8907;
         pkt.x = x;
         pkt.y = y;
@@ -3879,11 +3879,11 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (left) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8923;
         pkt.x = x - 26;
         if (left > 1) {
@@ -3898,11 +3898,11 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     if (right) {
-        pkt = lbl_1_rodata_26F8;
+        pkt = sprite_default_packet;
         pkt.image = 0x8923;
         pkt.x = x + 26;
         if (right > 1) {
@@ -3917,7 +3917,7 @@ void fn_3_28EBC(s16 x, s16 y, s16 z, s16 unused, s16 locked, s16 is_new, u32 ico
             pkt.flags |= 0x04000000;
         }
         pkt.alpha = 1.0f;
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 }
 
@@ -3934,71 +3934,71 @@ void CD_FZCarSelDisp(void) {
     s16 right;
     s16 i;
     s16 left;
-    s16 locked;
+    s16 unavailable;
     s16 x;
     s16 y;
     s16 id;
-    s32 all_shown;
+    s32 has_ax_car;
     f32 scale;
     f32 wave;
 
-    all_shown = 0;
+    has_ax_car = 0;
     for (i = 0; i < 41; i++) {
-        if ((fn_1_8D5F0(i) & 0x10000000) && fn_1_F7BE4(i)) {
-            all_shown = 1;
+        if ((car_get_kind_flags(i) & 0x10000000) && game_progress_is_car_owned(i)) {
+            has_ax_car = 1;
             break;
         }
     }
-    if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000)) {
-        direction = lbl_3_bss_F0.unk_28 > 0 ? -1 : 1;
-        offset = 76.0f * (lbl_3_bss_20.scroll - direction) + 76.0f * direction * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration);
+    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000)) {
+        direction = customize_state.anim_step > 0 ? -1 : 1;
+        offset = 76.0f * (customize_panel.scroll - direction) + 76.0f * direction * ((f32)customize_state.anim_pos / customize_state.anim_end);
     } else {
-        offset = lbl_3_bss_20.scroll * 76;
+        offset = customize_panel.scroll * 76;
     }
 
-    scale = fn_1_A5DB0() / 480.0f;
-    lbl_3_bss_A2460.unk_4 = 640;
-    lbl_3_bss_A2460.unk_0 = 0;
-    lbl_3_bss_A2460.unk_6 = 229.0f * scale;
-    lbl_3_bss_A2460.unk_2 = 74.0f * scale;
+    scale = screen_get_xfb_height() / 480.0f;
+    customize_scissor_rect.width = 640;
+    customize_scissor_rect.x = 0;
+    customize_scissor_rect.height = 229.0f * scale;
+    customize_scissor_rect.y = 74.0f * scale;
     {
         Vec3 origin = {0.0f, -20.0f, 0.0f};
 
-        view = lbl_1_rodata_26F8;
+        view = sprite_default_packet;
         view.x = 320.0f;
         view.y = 308.0f + offset;
         view.z = 80.0f;
         view.flags = 10;
-        lbl_3_bss_241E0[0].clear = 1;
-        lbl_3_bss_241E0[0].fill = 1;
-        lbl_3_bss_241E0[0].left = lbl_3_bss_241E0[0].top = 0.0f;
-        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+        customize_render_views[0].clear = 1;
+        customize_render_views[0].fill = 1;
+        customize_render_views[0].left = customize_render_views[0].top = 0.0f;
+        customize_render_views[0].width = customize_render_views[0].scissor_width;
+        customize_render_views[0].height = customize_render_views[0].scissor_height;
         view.flags |= 0x04000000;
-        view.vertex_callback = fn_3_2406C;
+        view.vertex_callback = customize_set_scissor;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0[0].aspect = 1.3333334f;
+        customize_render_views[0].aspect = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, (RenderViewCallback)fn_3_20748, &origin);
+        render_view_draw_as_sprite(&customize_render_views[0], &view, (RenderViewCallback)customize_car_select_view_callback, &origin);
     }
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_B);
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(42), lbl_3_bss_F0.language));
-    pkt = lbl_1_rodata_26F8;
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_B);
+    sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(42), customize_state.language));
+    pkt = sprite_default_packet;
     pkt.image = 0x890C;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     last_row = 4;
-    if (all_shown == 1) {
+    if (has_ax_car == 1) {
         last_row = 5;
     }
-    fn_3_7A08(&first, &last, 3);
-    if (first > 0 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0)) {
-        pkt = lbl_1_rodata_26F8;
+    customize_get_visible_range(&first, &last, 3);
+    if (first > 0 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0)) {
+        pkt = sprite_default_packet;
         pkt.image = 0x8909;
         pkt.x = 320.0f;
         pkt.y = 69.0f;
@@ -4006,17 +4006,17 @@ void CD_FZCarSelDisp(void) {
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        fn_1_51678(&pkt, 0x8909, 0, 0, 20, 12);
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration < 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        sprite_set_image_rect(&pkt, 0x8909, 0, 0, 20, 12);
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end < 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
-    if (last < last_row || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0)) {
-        pkt = lbl_1_rodata_26F8;
+    if (last < last_row || ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0)) {
+        pkt = sprite_default_packet;
         pkt.image = 0x8909;
         pkt.x = 320.0f;
         pkt.y = 309.0f;
@@ -4024,22 +4024,22 @@ void CD_FZCarSelDisp(void) {
         pkt.scale_x = pkt.scale_y = 1.0f;
         pkt.alpha = 1.0f;
         pkt.flags = 10;
-        fn_1_51678(&pkt, 0x8909, 20, 0, 20, 12);
-        if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x00800000) && lbl_3_bss_F0.duration > 0) {
-            wave = lbl_8006D188(182.04445f * (180.0f * ((f32)lbl_3_bss_F0.timer / lbl_3_bss_F0.duration)));
+        sprite_set_image_rect(&pkt, 0x8909, 20, 0, 20, 12);
+        if ((customize_state.status & 0x80000000) && (customize_state.status & 0x00800000) && customize_state.anim_end > 0) {
+            wave = mathutil_sin(182.04445f * (180.0f * ((f32)customize_state.anim_pos / customize_state.anim_end)));
             pkt.scale_x *= 1.0f + 0.5f * wave;
             pkt.scale_y *= 1.0f + 0.5f * wave;
             pkt.alpha = 1.0f - 0.5f * wave;
         }
-        fn_1_4F734(&pkt);
+        SprToBuf(&pkt);
     }
 
     for (i = 0; i < 7; i++) {
         for (col = 0; col < 7; col++) {
             left = 0;
-            id = lbl_3_bss_2C584[i][col].id;
-            locked = (lbl_3_bss_2C584[i][col].flags & 0x80000000) ? 1 : 0;
-            if (id != -1 && !(lbl_3_bss_2C584[i][col].flags & 0x40000000)) {
+            id = customize_car_map_cells[i][col].id;
+            unavailable = (customize_car_map_cells[i][col].flags & 0x80000000) ? 1 : 0;
+            if (id != -1 && !(customize_car_map_cells[i][col].flags & 0x40000000)) {
                 x = 74 + col * 82;
                 y = 113 + i * 76;
                 if (col == 0) {
@@ -4047,31 +4047,31 @@ void CD_FZCarSelDisp(void) {
                 }
                 if (col == 6) {
                     right = 2;
-                } else if ((all_shown == 0 && id == 30) || (all_shown == 1 && id == 40)) {
+                } else if ((has_ax_car == 0 && id == 30) || (has_ax_car == 1 && id == 40)) {
                     right = 2;
                 } else {
                     right = 1;
                 }
-                fn_3_28EBC(x, y + offset, 90, id, locked, 0, 0x8905, left, right);
-                if (id == lbl_3_data_C4) {
-                    fn_3_28378(x, y + offset, 81, 0x890B);
+                customize_draw_car_select_cell(x, y + offset, 90, id, unavailable, 0, 0x8905, left, right);
+                if (id == customize_cursor_car) {
+                    customize_draw_selector(x, y + offset, 81, 0x890B);
                 }
             }
         }
     }
-    fn_3_1C8D0(fn_1_F7BE4(lbl_3_data_C4) ? lbl_3_data_C4 : -1, NULL, 1.0f);
+    customize_draw_car_spec(game_progress_is_car_owned(customize_cursor_car) ? customize_cursor_car : -1, NULL, 1.0f);
 }
 
 /* Shows what garage slot `index` holds. A function of its own in AX's debug build (GFZJ8P Rev C,
    fzD.customize.rel 0x90021D1C); GX has it inlined in CD_SaveNoSel. */
-static inline void toolkit_b_draw_slot(s16 index, FontVertexCallback clip, f32 alpha) {
-    if (!(lbl_3_bss_140[index].flags & 0x80000000)) {
-        fn_3_1C278(-1, -1, -1, -1, clip, alpha);
-    } else if (!(lbl_3_bss_140[index].flags & 0x40000000)) {
-        fn_3_1C278(lbl_3_bss_140[index].car, -1, -1, -1, clip, alpha);
+static inline void customize_draw_garage_slot_spec(s16 index, FontVertexCallback clip, f32 alpha) {
+    if (!(customize_garage[index].flags & 0x80000000)) {
+        customize_draw_custom_car_spec(-1, -1, -1, -1, clip, alpha);
+    } else if (!(customize_garage[index].flags & 0x40000000)) {
+        customize_draw_custom_car_spec(customize_garage[index].car, -1, -1, -1, clip, alpha);
     } else {
-        fn_3_1C278(lbl_3_bss_140[index].car, lbl_3_bss_140[index].parts[0].id, lbl_3_bss_140[index].parts[1].id,
-                   lbl_3_bss_140[index].parts[2].id, clip, alpha);
+        customize_draw_custom_car_spec(customize_garage[index].car, customize_garage[index].parts[0].id, customize_garage[index].parts[1].id,
+                   customize_garage[index].parts[2].id, clip, alpha);
     }
 }
 
@@ -4085,157 +4085,157 @@ void CD_SaveNoSel(void) {
     s16 direction;
     s16 slot;
 
-    fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].clear = 0;
-    lbl_3_bss_241E0[0].fill = 0;
-    lbl_3_bss_241E0[0].left = 0.0f;
-    lbl_3_bss_241E0[0].top = -98.0f;
-    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+    SelS_DispPolygonBG((void *)1);
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 0.0f;
+    customize_render_views[0].top = -98.0f;
+    customize_render_views[0].width = customize_render_views[0].scissor_width;
+    customize_render_views[0].height = customize_render_views[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
+    customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_20B3C, &lbl_3_bss_F0.index);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), lbl_3_bss_F0.language));
-    if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x80000000)) {
-        if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x10000000))) {
-            fn_3_1D338(0);
+    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_garage_view_callback, &customize_state.garage_slot);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));
+    if (!(customize_garage[customize_state.garage_slot].flags & 0x80000000)) {
+        if (customize_state.menu_level == 1 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x10000000))) {
+            customize_draw_garage_menu(0);
         }
-    } else if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x10000000))) {
-        if (!(lbl_3_bss_140[lbl_3_bss_F0.index].flags & 0x40000000)) {
-            fn_3_1D338(2);
+    } else if (customize_state.menu_level == 1 || ((customize_state.status & 0x80000000) && (customize_state.status & 0x10000000))) {
+        if (!(customize_garage[customize_state.garage_slot].flags & 0x40000000)) {
+            customize_draw_garage_menu(2);
         } else {
-            fn_3_1D338(1);
+            customize_draw_garage_menu(1);
         }
-    } else if (lbl_3_bss_F0.unk_C == 2) {
+    } else if (customize_state.menu_level == 2) {
         s16 answers[2] = {2, 1};
 
-        fn_1_49410();
-        fn_1_495C8(1);
-        fn_1_496FC(320.0f, 240.0f);
+        font_reset();
+        font_set_align(1);
+        font_set_pos(320.0f, 240.0f);
         TEXT_COLOR(0xFF, 0x00, 0x00, 0x00);
-        fn_1_4AE0C(fn_3_2B750(0, lbl_3_bss_F0.language));
+        font_printf(customize_get_message(0, customize_state.language));
         TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
         for (i = 0; i <= 1; i++) {
             TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
-            if (lbl_3_bss_F0.choice[lbl_3_bss_F0.unk_C] == i) {
+            if (customize_state.choice[customize_state.menu_level] == i) {
                 TEXT_COLOR(0x00, 0xFF, 0x00, 0x00);
             }
-            fn_1_4AE0C(fn_3_2B750(answers[i], lbl_3_bss_F0.language));
+            font_printf(customize_get_message(answers[i], customize_state.language));
             TEXT_COLOR(0xFF, 0xFF, 0xFF, 0x00);
         }
     }
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0x890C;
     pkt.x = 95.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    scale = fn_1_A5DB0() / 480.0f;
-    turn = PPC_FABS((f32)(lbl_3_bss_F0.duration - lbl_3_bss_F0.timer)) / 90.0;
-    open = PPC_FABS(lbl_8006D188((s32)(182.04445f * (180.0f * turn)) + 0x4000));
-    fade = PPC_FABS(lbl_8006D188(182.04445f * (90.0f * turn)));
-    lbl_3_bss_A248C.unk_4 = 640;
-    lbl_3_bss_A248C.unk_0 = 320.0f - lbl_3_bss_A248C.unk_4 / 2.0f;
-    lbl_3_bss_A248C.unk_6 = 100.0f * open;
-    lbl_3_bss_A248C.unk_2 = (362.0f - lbl_3_bss_A248C.unk_6 / 2.0f) * scale;
-    if ((lbl_3_bss_F0.status & 0x80000000) && (lbl_3_bss_F0.status & 0x40000000)) {
-        direction = lbl_3_bss_F0.duration > lbl_3_bss_F0.timer ? -1 : 1;
-        slot = (lbl_3_bss_F0.index + direction + 4) % 4;
+    scale = screen_get_xfb_height() / 480.0f;
+    turn = PPC_FABS((f32)(customize_state.anim_end - customize_state.anim_pos)) / 90.0;
+    open = PPC_FABS(mathutil_sin((s32)(182.04445f * (180.0f * turn)) + 0x4000));
+    fade = PPC_FABS(mathutil_sin(182.04445f * (90.0f * turn)));
+    customize_slot_scissor_rect.width = 640;
+    customize_slot_scissor_rect.x = 320.0f - customize_slot_scissor_rect.width / 2.0f;
+    customize_slot_scissor_rect.height = 100.0f * open;
+    customize_slot_scissor_rect.y = (362.0f - customize_slot_scissor_rect.height / 2.0f) * scale;
+    if ((customize_state.status & 0x80000000) && (customize_state.status & 0x40000000)) {
+        direction = customize_state.anim_end > customize_state.anim_pos ? -1 : 1;
+        slot = (customize_state.garage_slot + direction + 4) % 4;
         LOAD_SLOT(slot);
-        toolkit_b_draw_slot(slot, NULL, fade);
-        LOAD_SLOT(lbl_3_bss_F0.index);
-        toolkit_b_draw_slot(lbl_3_bss_F0.index, NULL, 1.0f - fade);
+        customize_draw_garage_slot_spec(slot, NULL, fade);
+        LOAD_SLOT(customize_state.garage_slot);
+        customize_draw_garage_slot_spec(customize_state.garage_slot, NULL, 1.0f - fade);
     } else {
-        toolkit_b_draw_slot(lbl_3_bss_F0.index, NULL, 1.0f);
+        customize_draw_garage_slot_spec(customize_state.garage_slot, NULL, 1.0f);
     }
 }
 
-/* The point total, counting down one a frame to the amount and five digits wide. */
-void fn_3_2A2F8(s16 x, s16 y, s16 z, s16 step, s32 amount) {
+/* The ticket total, counting down one a frame to the amount and five digits wide. */
+void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
     FontDrawPacket pkt;
     s32 digit;
 
     amount = CLAMP(amount, 0, 99999);
-    lbl_3_bss_24370 = lbl_3_bss_24370 - 1 > amount ? lbl_3_bss_24370 - 1 : amount;
+    customize_shown_tickets = customize_shown_tickets - 1 > amount ? customize_shown_tickets - 1 : amount;
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xA302;
     pkt.x = x - 50;
     pkt.y = y;
     pkt.z = z - 1;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xA311;
     pkt.x = x - 63;
     pkt.y = y - 15;
     pkt.z = z;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    digit = lbl_3_bss_24370 % 10;
-    pkt = lbl_1_rodata_26F8;
+    digit = customize_shown_tickets % 10;
+    pkt = sprite_default_packet;
     pkt.image = 0xA300;
     pkt.x = x + step * 3 + 3;
     pkt.y = y;
     pkt.z = z - 2;
-    fn_1_51564(0, 0, 16, 20, 10, 1);
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell_grid(0, 0, 16, 20, 10, 1);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    digit = lbl_3_bss_24370 / 10 % 10;
-    pkt = lbl_1_rodata_26F8;
+    digit = customize_shown_tickets / 10 % 10;
+    pkt = sprite_default_packet;
     pkt.image = 0xA300;
     pkt.x = x + step * 2 + 3;
     pkt.y = y;
     pkt.z = z - 2;
-    fn_1_51564(0, 0, 16, 20, 10, 1);
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell_grid(0, 0, 16, 20, 10, 1);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    digit = lbl_3_bss_24370 / 100 % 10;
-    pkt = lbl_1_rodata_26F8;
+    digit = customize_shown_tickets / 100 % 10;
+    pkt = sprite_default_packet;
     pkt.image = 0xA300;
     pkt.x = x + step + 3;
     pkt.y = y;
     pkt.z = z - 2;
-    fn_1_51564(0, 0, 16, 20, 10, 1);
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell_grid(0, 0, 16, 20, 10, 1);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    digit = lbl_3_bss_24370 / 1000 % 10;
-    pkt = lbl_1_rodata_26F8;
+    digit = customize_shown_tickets / 1000 % 10;
+    pkt = sprite_default_packet;
     pkt.image = 0xA300;
     pkt.x = x + 3;
     pkt.y = y;
     pkt.z = z - 2;
-    fn_1_51564(0, 0, 16, 20, 10, 1);
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell_grid(0, 0, 16, 20, 10, 1);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 
-    digit = lbl_3_bss_24370 / 10000 % 10;
-    pkt = lbl_1_rodata_26F8;
+    digit = customize_shown_tickets / 10000 % 10;
+    pkt = sprite_default_packet;
     pkt.image = 0xA300;
     pkt.x = x - step + 3;
     pkt.y = y;
     pkt.z = z - 2;
-    fn_1_51564(0, 0, 16, 20, 10, 1);
-    fn_1_5158C(&pkt, pkt.image, digit % 10, digit / 10);
-    fn_1_4F734(&pkt);
+    sprite_set_cell_grid(0, 0, 16, 20, 10, 1);
+    sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
+    SprToBuf(&pkt);
 }
 
-static void fn_3_2AAF4_frame(FontDrawPacket *packet, s32 selected) {
+static void customize_set_shop_top_frame(FontDrawPacket *packet, s32 selected) {
     packet->scale_x *= 56.350002f;
     packet->scale_y *= 9.45f;
     packet->flags = 10;
     if (selected) {
-        packet->color.r = (40.0f + (40.0f * lbl_8006D188(16384.0f + 65536.0f * (lbl_801A66A8 % 60) / 60.0f)));
-        packet->color.g = (80.0f + (80.0f * lbl_8006D188(16384.0f + 65536.0f * (lbl_801A66A8 % 60) / 60.0f)));
-        packet->color.b = (80.0f + (80.0f * lbl_8006D188(16384.0f + 65536.0f * (lbl_801A66A8 % 60) / 60.0f)));
+        packet->color.r = (40.0f + (40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
+        packet->color.g = (80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
+        packet->color.b = (80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
     } else {
         packet->color = (GXColor){0, 0, 0, 0};
     }
@@ -4247,95 +4247,95 @@ void CD_ShopTopDisp(void) {
     s16 i;
     s16 language;
 
-    language = lbl_3_bss_F0.language;
-    sprite = lbl_1_rodata_26F8;
+    language = customize_state.language;
+    sprite = sprite_default_packet;
     sprite.image = 0xA310;
     sprite.x = 63.0f;
     sprite.y = 17.0f;
     sprite.z = 10.0f;
-    fn_1_4F734(&sprite);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
+    SprToBuf(&sprite);
+    customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
     for (i = 0; i < 3; i++) {
-        s32 selected = lbl_3_bss_20844 == i ? 1 : 0;
+        s32 selected = customize_shop_top_choice == i ? 1 : 0;
         u32 icons[3] = {0xA309, 0xA307, 0xA308};
         u32 titles[3] = {0xA31C, 0xA318, 0xA31A};
         u32 glows[3] = {0xA31D, 0xA319, 0xA31B};
 
-        frame = lbl_1_rodata_26F8;
+        frame = sprite_default_packet;
         frame.image = 0xA31E;
         frame.x = 317.0f;
         frame.y = (s16)(138 + i * 98);
         frame.z = 200.0f;
-        fn_3_2AAF4_frame(&frame, selected);
+        customize_set_shop_top_frame(&frame, selected);
         frame.alpha = 0.5f;
-        fn_1_4F734(&frame);
+        SprToBuf(&frame);
 
-        frame = lbl_1_rodata_26F8;
+        frame = sprite_default_packet;
         frame.image = 0xA30A;
         frame.x = 317.0f;
         frame.y = (s16)(138 + i * 98);
         frame.z = 199.0f;
         frame.flags = 10;
-        fn_1_50A90(&frame, 30, 28, 460, 84);
+        sprite_draw_nine_slice_tiled(&frame, 30, 28, 460, 84);
 
-        sprite = lbl_1_rodata_26F8;
+        sprite = sprite_default_packet;
         sprite.image = 0xA320;
         sprite.x = 131.0f;
         sprite.y = 112 + i * 98;
         sprite.z = 190.0f;
-        fn_1_50164(&sprite, 72.0f, 54.0f, 8.0f, 8.0f);
+        sprite_draw_nine_slice(&sprite, 72.0f, 54.0f, 8.0f, 8.0f);
 
-        sprite = lbl_1_rodata_26F8;
+        sprite = sprite_default_packet;
         sprite.image = icons[i];
         sprite.x = 167.0f;
         sprite.y = 139 + i * 98;
         sprite.z = 180.0f;
         sprite.flags = 10;
-        fn_1_4F734(&sprite);
+        SprToBuf(&sprite);
 
-        sprite = lbl_1_rodata_26F8;
+        sprite = sprite_default_packet;
         sprite.image = titles[i];
         sprite.x = 211.0f;
         sprite.y = 119 + i * 98;
         sprite.z = 190.0f;
-        fn_1_4F734(&sprite);
+        SprToBuf(&sprite);
 
-        sprite = lbl_1_rodata_26F8;
+        sprite = sprite_default_packet;
         sprite.image = glows[i];
         sprite.x = 211.0f;
         sprite.y = 119 + i * 98;
         sprite.z = 190.1f;
         sprite.color = (GXColor){255, 242, 0, 255};
         sprite.alpha = 0.5f;
-        fn_1_4F734(&sprite);
+        SprToBuf(&sprite);
 
-        fn_1_49410();
-        fn_1_496FC(211.0f, 149 + i * 98);
-        fn_1_4954C(190.0f);
+        font_reset();
+        font_set_pos(211.0f, 149 + i * 98);
+        font_set_z(190.0f);
 #if VERSION == VERSION_JPN
-        fn_1_4955C(0.5f, 0.5f);
+        font_set_scale(0.5f, 0.5f);
 #else
-        switch (lbl_3_bss_F0.language) {
+        switch (customize_state.language) {
         default:
         case 5:
-            fn_1_4955C(0.5f, 0.5f);
+            font_set_scale(0.5f, 0.5f);
             break;
         case 0:
-            fn_1_49590(0.5f);
-            fn_1_4966C(-2.0f, 0.0f);
-            fn_1_4955C(0.4862745f, 0.6117647f);
+            font_set_space_scale(0.5f);
+            font_set_spacing(-2.0f, 0.0f);
+            font_set_scale(0.4862745f, 0.6117647f);
             break;
         }
 #endif
         switch (i) {
-        case 0: TOOLKIT_B_PRINT(fn_3_2B750(18, language), 322.0f); break;
-        case 1: TOOLKIT_B_PRINT(fn_3_2B750(19, language), 322.0f); break;
-        case 2: TOOLKIT_B_PRINT(fn_3_2B750(20, language), 322.0f); break;
+        case 0: TOOLKIT_B_PRINT(customize_get_message(18, language), 322.0f); break;
+        case 1: TOOLKIT_B_PRINT(customize_get_message(19, language), 322.0f); break;
+        case 2: TOOLKIT_B_PRINT(customize_get_message(20, language), 322.0f); break;
         }
     }
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
 }
 
 void CD_ItemShopDisp(void) {
@@ -4347,89 +4347,89 @@ void CD_ItemShopDisp(void) {
     f32 alpha;
     f32 time;
 
-    fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].clear = 0;
-    lbl_3_bss_241E0[0].fill = 0;
-    lbl_3_bss_241E0[0].left = 0.0f;
-    lbl_3_bss_241E0[0].top = -71.0f;
-    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
-    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+    SelS_DispPolygonBG((void *)1);
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 0.0f;
+    customize_render_views[0].top = -71.0f;
+    customize_render_views[0].width = customize_render_views[0].scissor_width;
+    customize_render_views[0].height = customize_render_views[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
+    customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1EFE4, NULL);
-    fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
+    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_item_shop_view_callback, NULL);
+    customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
 #if VERSION == VERSION_JPN
-    if (lbl_3_bss_7E23C > 5)
+    if (customize_shop_item_count > 5)
 #endif
     {
-        length = CLAMP(5.0f / lbl_3_bss_7E23C, 0.0f, 1.0f);
-        fn_3_7A08(&first, &last, 5);
-        position = (first + last) / 2.0f / (lbl_3_bss_7E23C - 1.0f);
-        fn_3_23724(594, 250, 10, 16.0f, 152.0f, position, length);
+        length = CLAMP(5.0f / customize_shop_item_count, 0.0f, 1.0f);
+        customize_get_visible_range(&first, &last, 5);
+        position = (first + last) / 2.0f / (customize_shop_item_count - 1.0f);
+        customize_draw_scroll_bar(594, 250, 10, 16.0f, 152.0f, position, length);
     }
-    fn_3_225F8(303, 326, 200);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    pkt = lbl_1_rodata_26F8;
+    customize_draw_item_shop_list(303, 326, 200);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    pkt = sprite_default_packet;
     pkt.image = 0xA310;
     pkt.x = 63.0f;
     pkt.y = 16.0f;
     pkt.z = 10.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    if (lbl_3_bss_7E23C == 0) {
+    if (customize_shop_item_count == 0) {
         alpha = 1.0f;
-        if (lbl_801A66C0 < 25) {
-            time = lbl_801A66C0 / 25.0f;
-            fn_1_54278(320.0f * (1.0f - time) * (1.0f - time), 0);
+        if (game_mode_frame_count < 25) {
+            time = game_mode_frame_count / 25.0f;
+            sprite_set_offset(320.0f * (1.0f - time) * (1.0f - time), 0);
             alpha = time * time;
         } else {
-            fn_1_54278(0, 0);
+            sprite_set_offset(0, 0);
         }
-        fn_1_5428C(alpha);
+        sprite_set_alpha_scale(alpha);
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
 
-            fn_1_53BD8(&white, 320.0f, 240.0f, 300.0f, 100.0f, 0.1f);
+            sprite_draw_window(&white, 320.0f, 240.0f, 300.0f, 100.0f, 0.1f);
         }
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_495C8(9);
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4954C(0.001f);
-        fn_1_495A0(alpha);
-        fn_1_4955C(0.75f, 0.75f);
-        fn_1_4AE0C(fn_3_2B750(TOOLKIT_B_MSG(50), lbl_3_bss_F0.language));
-        fn_1_54278(0, 0);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_align(9);
+        font_set_pos(320.0f, 240.0f);
+        font_set_z(0.001f);
+        font_set_alpha(alpha);
+        font_set_scale(0.75f, 0.75f);
+        font_printf(customize_get_message(TOOLKIT_B_MSG(50), customize_state.language));
+        sprite_set_offset(0, 0);
     }
 }
 
-char *fn_3_2B750(s16 message, s16 language) {
-    return lbl_3_data_4648[message].text[language];
+char *customize_get_message(s16 message, s16 language) {
+    return customize_messages[message].text[language];
 }
 
-// fn_3_2B774: empty in retail (single blr).
+// customize_main_noop: empty in retail (single blr).
 
-void fn_3_2B774(void) {
+void customize_main_noop(void) {
 }
 
 /* Unknown retail object: .rodata 0xE10 is a zero colour that no code in this TU reads. */
-const GXColor lbl_3_rodata_E10 = {0, 0, 0, 0};
+const GXColor customize_unused_color_zero = {0, 0, 0, 0};
 
-void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
+void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     FontDrawPacket pkt;
     s16 left;
     s16 top;
 
     left = x - 90;
     top = y - 112;
-    if (fn_1_B7C00() != 0) {
+    if (memcard_get_busy_slots() != 0) {
         return;
     }
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 18;
     pkt.x = x;
     pkt.y = y;
@@ -4445,17 +4445,17 @@ void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.alpha = 0.5f;
     pkt.scale_x = 20.0f;
     pkt.scale_y = 27.0f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 0xA109;
     pkt.x = x;
     pkt.y = y;
     pkt.z = z - 1;
     pkt.flags = 10;
-    fn_1_50A90(&pkt, 30, 28, 180, 224);
+    sprite_draw_nine_slice_tiled(&pkt, 30, 28, 180, 224);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     switch (item) {
     case 0:
         pkt.image = 0x8506;
@@ -4474,9 +4474,9 @@ void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.y = top + 53;
     pkt.z = z - 3;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     switch (item) {
     case 0:
         pkt.image = 0x8507;
@@ -4497,37 +4497,37 @@ void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.color = (GXColor){255, 208, 0, 0};
     pkt.flags = 10;
     pkt.alpha = 0.5f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
 #if VERSION != VERSION_JPN
-    if (lbl_3_bss_F0.language == 5)
+    if (customize_state.language == 5)
 #endif
     {
-        fn_1_49410();
-        fn_1_495FC();
-        fn_1_495B0(0x80000000);
-        fn_1_4965C(2);
-        fn_1_495C8(9);
-        fn_1_4955C(0.5f, 0.5f);
-        fn_1_496FC(left + 90, top + 92);
-        fn_1_4954C(z - 2);
+        font_reset();
+        font_enable_shadow();
+        font_enable_flags(0x80000000);
+        font_set_style(2);
+        font_set_align(9);
+        font_set_scale(0.5f, 0.5f);
+        font_set_pos(left + 90, top + 92);
+        font_set_z(z - 2);
         switch (item) {
         case 0:
-            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(46)].text[lbl_3_bss_F0.language]);
+            font_printf(customize_messages[TOOLKIT_B_MSG(46)].text[customize_state.language]);
             break;
         case 1:
-            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(47)].text[lbl_3_bss_F0.language]);
+            font_printf(customize_messages[TOOLKIT_B_MSG(47)].text[customize_state.language]);
             break;
         case 2:
-            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(48)].text[lbl_3_bss_F0.language]);
+            font_printf(customize_messages[TOOLKIT_B_MSG(48)].text[customize_state.language]);
             break;
         default:
-            fn_1_4AE0C(lbl_3_data_4648[TOOLKIT_B_MSG(46)].text[lbl_3_bss_F0.language]);
+            font_printf(customize_messages[TOOLKIT_B_MSG(46)].text[customize_state.language]);
             break;
         }
     }
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     switch (item) {
     case 0:
         pkt.image = 0x8501;
@@ -4546,15 +4546,15 @@ void fn_3_2B778(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     pkt.y = top + 154;
     pkt.z = z - 3;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 12;
     pkt.x = left + 90;
     pkt.y = top + 154;
     pkt.z = z - 2;
     pkt.flags = 10;
-    fn_1_50164(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
 }
 
 void CustomizeMemcardDisp(void) {
@@ -4563,37 +4563,37 @@ void CustomizeMemcardDisp(void) {
 #endif
     FontDrawPacket packet;
 #if VERSION != VERSION_JPN
-    u8 buttons;
+    u8 busy_slots;
 #endif
 
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
-    fn_1_13ABA8(0);
-    packet = lbl_1_rodata_26F8;
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(0);
+    packet = sprite_default_packet;
     packet.image = 0x8503;
     packet.x = 167.0f;
     packet.y = 38.0f;
     packet.z = 10.0f;
     packet.flags = 10;
-    fn_1_4F734(&packet);
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
+    SprToBuf(&packet);
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
 #if VERSION == VERSION_JPN
     /* "Accessing the Memory Card." */
-    fn_1_138120("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
+    sels_disp_message_bar_full("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
 #else
-    if (lbl_801A66B4 == 0) {
-        buttons = fn_1_B7C00();
-        if (buttons & 1) {
-            sprintf(text, "%s %s", fn_3_2B750(52, lbl_801A66B4), fn_3_2B750(53, lbl_801A66B4));
-        } else if (buttons & 2) {
-            sprintf(text, "%s %s", fn_3_2B750(52, lbl_801A66B4), fn_3_2B750(54, lbl_801A66B4));
+    if (main_language == 0) {
+        busy_slots = memcard_get_busy_slots();
+        if (busy_slots & 1) {
+            sprintf(text, "%s %s", customize_get_message(52, main_language), customize_get_message(53, main_language));
+        } else if (busy_slots & 2) {
+            sprintf(text, "%s %s", customize_get_message(52, main_language), customize_get_message(54, main_language));
         } else {
-            sprintf(text, "%s.", lbl_3_data_4648[52].text[(s16)lbl_801A66B4]);
+            sprintf(text, "%s.", customize_messages[52].text[(s16)main_language]);
         }
     } else {
-        sprintf(text, "%s.", fn_3_2B750(52, lbl_801A66B4));
+        sprintf(text, "%s.", customize_get_message(52, main_language));
     }
-    fn_1_138120(text);
+    sels_disp_message_bar_full(text);
 #endif
 }
 
@@ -4602,94 +4602,94 @@ void CustomizeTopDisp(void) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        fn_3_2B778(128 + i * 192, 236, 10, i, lbl_3_bss_F0.unk_4 == i);
+        customize_draw_top_menu_item(128 + i * 192, 236, 10, i, customize_state.top_menu_item == i);
     }
-    fn_1_133DBC((void *)1);
-    fn_1_134AD4();
-    fn_1_13ABA8(TOOLKIT_B_MODE_A);
-    pkt = lbl_1_rodata_26F8;
+    SelS_DispPolygonBG((void *)1);
+    SelS_DispSpriteBG();
+    sels_disp_button_guide(TOOLKIT_B_MODE_A);
+    pkt = sprite_default_packet;
     pkt.image = 0x8503;
     pkt.x = 167.0f;
     pkt.y = 38.0f;
     pkt.z = 10.0f;
     pkt.flags = 10;
-    fn_1_4F734(&pkt);
-    fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(49), lbl_3_bss_F0.language));
+    SprToBuf(&pkt);
+    sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(49), customize_state.language));
 }
 
 /* Frame counter of the machine view, a file-scope variable defined here with its initialiser (.bss order: MWCC places an
    initialised definition where it stands, which puts the counter ahead of the view's two vectors as in retail; defined
-   without the initialiser it would come after them). fn_3_2C290 turns -counter into the
+   without the initialiser it would come after them). customize_emblem_paste_view_callback turns -counter into the
    fade level, clamped to 0..15, written in place as F-Zero AX's debug build does (GFZJ8P Rev C, fzD.customize.rel 0x90036820). */
-s16 lbl_3_bss_A2494 = 0;
+s16 customize_emblem_paste_view_frame = 0;
 
-/* The machine view of fn_3_2C73C. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
+/* The machine view of customize_draw_emblem_paste_view. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
    stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
-void fn_3_2C290(CustomizeModel *model) {
+void customize_emblem_paste_view_callback(CustomizeModel *projection) {
     CustomizeEntry *entry;
     f32 distance = 5.2117648f;
     s16 angle;
     f32 mtx[3][4];
     Vec3 pos;
 
-    entry = model->entry;
-    fn_8006F038(&lbl_3_bss_A2498, &lbl_3_bss_A24A4, 0);
-    lbl_8006DCDC();
-    toolkit_b_turn_light();
+    entry = projection->entry;
+    mathutil_mtxA_from_view_look_at_roll(&customize_emblem_paste_view_eye, &customize_emblem_paste_view_target, 0);
+    mathutil_mtxA_to_mtxB();
+    customize_load_light();
 
     angle = 0;
     angle %= 360;
     pos.y = 0.0f;
-    pos.x = -distance * lbl_8006D188(182.04445f * angle);
-    pos.z = -distance * lbl_8006D188((s32)(182.04445f * angle) + 0x4000);
-    lbl_8006DCA4();
+    pos.x = -distance * mathutil_sin(182.04445f * angle);
+    pos.z = -distance * mathutil_sin((s32)(182.04445f * angle) + 0x4000);
+    mathutil_mtxA_from_mtxB();
     pos.y -= 0.5f;
-    lbl_8006E0A4(&pos);
-    mathutil_mtxA_rotate_y(182.04445f * (360 - lbl_801A66A0 % 360));
-    fn_80077B04(1.0f - CLAMP(-lbl_3_bss_A2494, 0, 15) / 15.0f);
-    if (lbl_3_bss_A2494 >= -1) {
-        fn_3_1F81C();
+    mathutil_mtxA_translate(&pos);
+    mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
+    av_disp_set_alpha(1.0f - CLAMP(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
+    if (customize_emblem_paste_view_frame >= -1) {
+        customize_draw_base();
     }
-    fn_80077B04(1.0f);
+    av_disp_set_alpha(1.0f);
 
-    lbl_8006DCA4();
-    lbl_8006E0A4(&pos);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate(&pos);
     if (entry->flags & 0x04000000) {
-        mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-        lbl_8006DB74(mtx);
-        fn_1_14E2DC(entry->unk_3A0, 0, 1.0f);
-        lbl_8006DBAC(mtx);
-        fn_1_FCFA4(model);
+        mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+        mathutil_mtxA_to_mtx(mtx);
+        parts_draw_car(entry->parts, 0, 1.0f);
+        mathutil_mtxA_from_mtx(mtx);
+        EmbProjectionDummyObjPutMain(projection);
     } else {
-        mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 % 360));
-        fn_1_870BC(entry, 0, entry, 0, 4, 1.0f);
-        fn_1_FCFA4(model);
+        mathutil_mtxA_rotate_y(182.04445f * (game_frame_count % 360));
+        car_draw(entry, 0, entry, 0, 4, 1.0f);
+        EmbProjectionDummyObjPutMain(projection);
     }
 }
 
-void fn_3_2C73C(void *colors, CustomizeModel *model, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
+void customize_draw_emblem_paste_view(void *colors, CustomizeModel *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
     CustomizeEntry *entry;
     f32 t;
     f32 ratio;
     f32 rest;
 
-    entry = model->entry;
+    entry = projection->entry;
     t = CLAMP(time, 0.0f, duration);
     ratio = t / duration;
     rest = 1.0f - ratio;
-    lbl_3_bss_A24B0 = angles;
-    lbl_3_bss_A2498.x = from.x * rest + to.x * ratio;
-    lbl_3_bss_A2498.y = from.y * rest + to.y * ratio;
-    lbl_3_bss_A2498.z = from.z * rest + to.z * ratio;
-    lbl_3_bss_A24A4 = (Vec3){0.0f, 0.0f, 0.0f};
-    lbl_3_bss_A2494 = t;
-    lbl_3_bss_241E0[0].clear = 0;
-    lbl_3_bss_241E0[0].fill = 0;
-    lbl_3_bss_241E0[0].left = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    lbl_3_bss_241E0[0].top = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    customize_emblem_paste_view_angles = angles;
+    customize_emblem_paste_view_eye.x = from.x * rest + to.x * ratio;
+    customize_emblem_paste_view_eye.y = from.y * rest + to.y * ratio;
+    customize_emblem_paste_view_eye.z = from.z * rest + to.z * ratio;
+    customize_emblem_paste_view_target = (Vec3){0.0f, 0.0f, 0.0f};
+    customize_emblem_paste_view_frame = t;
+    customize_render_views[0].clear = 0;
+    customize_render_views[0].fill = 0;
+    customize_render_views[0].left = 14.0f * CLAMP(t, 0.0f, 10.0f);
+    customize_render_views[0].top = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
     if (entry->flags & 0x04000000) {
-        fn_1_151BDC(colors);
+        parts_set_color_record(colors);
     }
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_2C290, model);
+    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_emblem_paste_view_callback, projection);
 }
 

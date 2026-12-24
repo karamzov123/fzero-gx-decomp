@@ -5,27 +5,27 @@
 
 
 typedef struct PerfLines {
-    f32 unk_0[3];
-    f32 unk_C;
-    f32 unk_10[2];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40[3];
-    f32 unk_4C;
-    f32 unk_50[3];
-    f32 unk_5C;
-    f32 unk_60[9];
-    f32 unk_84;
-    f32 unk_88;
-    f32 unk_8C;
+    f32 left_edge[3];
+    f32 left_edge_y1;
+    f32 base_edge_start[2];
+    f32 base_edge_x1;
+    f32 base_edge_y1;
+    f32 right_edge_x0;
+    f32 right_edge_y0;
+    f32 right_edge_x1;
+    f32 right_edge_y1;
+    f32 top_edge_x0;
+    f32 top_edge_y0;
+    f32 top_edge_x1;
+    f32 top_edge_y1;
+    f32 frame_line1[3];
+    f32 frame_line1_y1;
+    f32 frame_line2[3];
+    f32 frame_line2_y1;
+    f32 unread_line_points[9];
+    f32 unread_line_y0;
+    f32 unread_line_x;
+    f32 unread_line_y1;
 } PerfLines;
 
 typedef struct PerfDrawState {
@@ -35,17 +35,17 @@ typedef struct PerfDrawState {
     u8 pad_8C[0x4];
 } PerfDrawState;
 
-typedef struct PerfRecord {
+typedef struct PerfEntry {
     u8 id;
     u8 pad[3];
     u32 start;
     u32 end;
-    u32 valueC;
-    u32 value10;
-    s32 flag;
-    u32 value18;
-    u32 value1C;
-    u32 cacheMisses[4];
+    u32 gpStart;
+    u32 gpEnd;
+    s32 split;
+    u32 firstStart;
+    u32 firstGpStart;
+    u32 cacheMissCycles[4];
     u32 instructions[4];
     u32 cpReq[2];
     u32 tcReq[2];
@@ -61,15 +61,15 @@ typedef struct PerfRecord {
     u32 xfWaitOut[2];
     u32 rasBusy[2];
     u32 rasClocks[2];
-} PerfRecord;
+} PerfEntry;
 
 #include "dolphin/perf_event.h"
 
 typedef struct PerfFrame {
-    PerfRecord *records;
+    PerfEntry *records;
     u32 count;
     u32 ticks;
-    u32 other;
+    u32 cacheMissCycles;
 } PerfFrame;
 
 typedef union PerfWGPipe {
@@ -79,7 +79,7 @@ typedef union PerfWGPipe {
     f32 F32;
 } PerfWGPipe;
 
-PerfLines lbl_8012B658 = {
+PerfLines perf_draw_grid_lines = {
     {0.0f, 0.0f, 0.0f}, 10.0f,
     {0.0f, 0.0f}, 616.0f, 0.0f, 616.0f, 0.0f, 616.0f, 10.0f,
     0.0f, 10.0f, 616.0f, 10.0f,
@@ -88,45 +88,45 @@ PerfLines lbl_8012B658 = {
     {616.0f, 0.0f, 616.0f, 10.0f, 0.0f, 0.0f, 616.0f, 0.0f, 0.0f},
     0.0f, 616.0f, 0.0f,
 };
-PerfDrawState lbl_80178C18;
-u32 lbl_801A6590 = 3;
-f32 lbl_801A6594 = 205.333328f;
-GXColor lbl_801A6598 = {200, 200, 200, 200};
-GXColor lbl_801A659C = {25, 25, 25, 200};
-GXColor lbl_801A65A0 = {255, 0, 255, 200};
-GXColor lbl_801A65A4 = {0, 100, 255, 200};
-GXColor lbl_801A65A8 = {0, 150, 0, 200};
-GXColor lbl_801A65AC = {0, 0, 0, 200};
-GXColor lbl_801A65B0 = {50, 50, 50, 200};
-GXColor lbl_801A65B4 = {0, 0, 90, 170};
-GXColor lbl_801A65B8 = {90, 0, 0, 170};
-GXColor lbl_801A65BC = {200, 100, 0, 170};
-GXColor lbl_801A65C0 = {200, 0, 200, 200};
-GXColor lbl_801A65C4 = {0, 200, 0, 200};
-GXColor lbl_801A65C8 = {255, 255, 0, 200};
-GXColor lbl_801A65CC = {0, 100, 100, 200};
-GXColor lbl_801A65D0 = {200, 0, 0, 200};
-GXColor lbl_801A65D4 = {150, 150, 50, 200};
-GXColor lbl_801A65D8 = {255, 255, 255, 200};
-GXColor lbl_801A65DC = {0, 0, 200, 200};
-GXColor lbl_801A65E0 = {0, 255, 255, 200};
-GXColor lbl_801A65E4 = {200, 100, 100, 200};
-GXColor lbl_801A65E8 = {0, 200, 0, 170};
-GXColor lbl_801A65EC = {200, 200, 0, 170};
-u32 lbl_801A65F0 = 1;
-s32 lbl_801A65F4 = 1;
-s32 lbl_801A65F8 = 1;
-s32 lbl_801A65FC = 1;
-s32 lbl_801A6600[2] = {1, 0};
-extern u32 lbl_801A6C44;
-extern PerfFrame *lbl_801A6C4C;
-extern u32 lbl_801A6C54;
-void (*lbl_801A6C74)(void);
-f32 lbl_801A6C70;
-u32 lbl_801A6C6C;
-u32 lbl_801A6C68;
-f32 lbl_801A6C64;
-u32 lbl_801A6C60;
+PerfDrawState perf_draw_state;
+u32 perf_draw_num_video_frames = 3;
+f32 perf_draw_pixels_per_frame = 205.333328f;
+GXColor perf_draw_time_bg_color = {200, 200, 200, 200};
+GXColor perf_draw_grid_color = {25, 25, 25, 200};
+GXColor perf_draw_total_color = {255, 0, 255, 200};
+GXColor perf_draw_gp_time_color = {0, 100, 255, 200};
+GXColor perf_draw_cpu_time_color = {0, 150, 0, 200};
+GXColor perf_draw_link_color = {0, 0, 0, 200};
+GXColor perf_draw_bandwidth_bg_color = {50, 50, 50, 200};
+GXColor perf_draw_ipc_bg_color = {0, 0, 90, 170};
+GXColor perf_draw_wait_bg_color = {90, 0, 0, 170};
+GXColor perf_draw_ipc_color = {200, 100, 0, 170};
+GXColor perf_draw_cp_req_color = {200, 0, 200, 200};
+GXColor perf_draw_tc_req_color = {0, 200, 0, 200};
+GXColor perf_draw_cpu_rd_req_color = {255, 255, 0, 200};
+GXColor perf_draw_cpu_wr_req_color = {0, 100, 100, 200};
+GXColor perf_draw_dsp_req_color = {200, 0, 0, 200};
+GXColor perf_draw_io_req_color = {150, 150, 50, 200};
+GXColor perf_draw_vi_req_color = {255, 255, 255, 200};
+GXColor perf_draw_pe_req_color = {0, 0, 200, 200};
+GXColor perf_draw_rf_req_color = {0, 255, 255, 200};
+GXColor perf_draw_fi_req_color = {200, 100, 100, 200};
+GXColor perf_draw_xf_color = {0, 200, 0, 170};
+GXColor perf_draw_ras_color = {200, 200, 0, 170};
+u32 perf_draw_auto_scale = 1;
+s32 perf_draw_show_bandwidth = 1;
+s32 perf_draw_show_ipc = 1;
+s32 perf_draw_show_xf = 1;
+s32 perf_draw_show_ras[2] = {1, 0};
+extern u32 perf_current_frame;
+extern PerfFrame *perf_frames;
+extern u32 perf_num_events;
+void (*perf_draw_callback)(void);
+f32 perf_draw_prev_bar_x;
+u32 perf_draw_show_key;
+u32 perf_draw_bandwidth_clocks;
+f32 perf_draw_top_y;
+u32 perf_draw_graph_ticks;
 
 extern void PSMTXIdentity(void *);
 extern u32 GXSetProjection(void *, u32);
@@ -135,7 +135,7 @@ extern void GXSetTevOrder(u32 stage, u32 coord, u32 map, u32 color);
 extern void GXSetTevOp(u32 stage, u32 mode);
 extern void GXSetVtxDesc(u32 attr, u32 type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
-extern void GXSetChanCtrl(u32 chan, u8 enable, u32 amb_src, u32 mat_src, u32 light_mask, u32 diff_fn, u32 attn_fn);
+extern void GXSetChanCtrl(u32 chan, u8 enable, u32 amb_src, u32 mat_src, u32 lod_mask, u32 diff_fn, u32 attn_fn);
 extern void GXSetNumTexGens(u8);
 extern void GXSetNumChans(u8);
 extern void GXSetNumTevStages(u8);
@@ -157,34 +157,34 @@ extern u32 __OSCoreClock;
 extern volatile PerfWGPipe __GXWGFifo; /* fzgx-allow: S2 hardware GX write-gather pipe register */
 #endif
 
-void __PERFDrawInit(void (*arg0)(void)) {
+void __PERFDrawInit(void (*callback)(void)) {
     u32 counter;
 
-    PSMTXIdentity(&lbl_80178C18);
-    counter = lbl_801A6C54;
-    lbl_801A6C74 = arg0;
-    lbl_801A6C60 = __OSCoreClock / 60 * 3;
-    lbl_801A6C64 = ((counter + 1) * 7);
-    lbl_801A6C68 = __OSBusClock / 120;
-    lbl_8012B658.unk_5C = lbl_801A6C64;
-    lbl_8012B658.unk_4C = lbl_801A6C64;
-    lbl_8012B658.unk_3C = lbl_801A6C64;
-    lbl_8012B658.unk_34 = lbl_801A6C64;
-    lbl_8012B658.unk_2C = lbl_801A6C64;
-    lbl_8012B658.unk_C = lbl_801A6C64;
-    lbl_8012B658.unk_38 = 616.0f;
-    lbl_8012B658.unk_28 = 616.0f;
-    lbl_8012B658.unk_20 = 616.0f;
-    lbl_8012B658.unk_18 = 616.0f;
-    lbl_8012B658.unk_84 = ((counter + 2) * 19);
-    lbl_8012B658.unk_8C = lbl_8012B658.unk_84;
+    PSMTXIdentity(&perf_draw_state);
+    counter = perf_num_events;
+    perf_draw_callback = callback;
+    perf_draw_graph_ticks = __OSCoreClock / 60 * 3;
+    perf_draw_top_y = ((counter + 1) * 7);
+    perf_draw_bandwidth_clocks = __OSBusClock / 120;
+    perf_draw_grid_lines.frame_line2_y1 = perf_draw_top_y;
+    perf_draw_grid_lines.frame_line1_y1 = perf_draw_top_y;
+    perf_draw_grid_lines.top_edge_y1 = perf_draw_top_y;
+    perf_draw_grid_lines.top_edge_y0 = perf_draw_top_y;
+    perf_draw_grid_lines.right_edge_y1 = perf_draw_top_y;
+    perf_draw_grid_lines.left_edge_y1 = perf_draw_top_y;
+    perf_draw_grid_lines.top_edge_x1 = 616.0f;
+    perf_draw_grid_lines.right_edge_x1 = 616.0f;
+    perf_draw_grid_lines.right_edge_x0 = 616.0f;
+    perf_draw_grid_lines.base_edge_x1 = 616.0f;
+    perf_draw_grid_lines.unread_line_y0 = ((counter + 2) * 19);
+    perf_draw_grid_lines.unread_line_y1 = perf_draw_grid_lines.unread_line_y0;
 }
 
 
 void PERFPreDraw(void) {
     u32 i;
     u32 j;
-    PerfDrawState *p = &lbl_80178C18;
+    PerfDrawState *p = &perf_draw_state;
 
     GXGetProjectionv(p->pSave);
     for (i = 0; i < 4; i++) {
@@ -214,15 +214,15 @@ void PERFPreDraw(void) {
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
 }
 
-static inline f32 fn_8003EC44_Height(u32 ticks, f32 scale) {
-    return 140.0f * ((f32)ticks / ((f32)lbl_801A6C68 * scale));
+static inline f32 BarHeight(u32 ticks, f32 scale) {
+    return 140.0f * ((f32)ticks / ((f32)perf_draw_bandwidth_clocks * scale));
 }
 
-static inline f32 fn_8003EC44_Coord(u32 ticks) {
-    return 616.0f * ((f32)ticks / (f32)lbl_801A6C60);
+static inline f32 TicksToX(u32 ticks) {
+    return 616.0f * ((f32)ticks / (f32)perf_draw_graph_ticks);
 }
 
-static inline f32 fn_8003EC44_Fabs(f32 x) {
+static inline f32 FabsInline(f32 x) {
     (*(int *)&x) &= 0x7fffffff;
     return x;
 }
@@ -245,7 +245,7 @@ static inline f32 fn_8003EC44_Fabs(f32 x) {
         __GXWGFifo.F32 = -1.0f;        \
     } while (0)
 
-void DrawBWBar(PerfRecord *s) {
+void DrawBWBar(PerfEntry *s) {
     u32 delta;
     u32 interval;
     f32 bwscale;
@@ -260,95 +260,95 @@ void DrawBWBar(PerfRecord *s) {
     u32 instructions;
     f32 ipc;
     f32 ipcscale;
-    u32 misses;
+    u32 missCycles;
 
-    interval = s->value10 - s->valueC;
+    interval = s->gpEnd - s->gpStart;
     bwscale = (f32)interval / (__OSCoreClock / 60);
-    lastY = 7.0f + lbl_801A6C64;
-    x1 = fn_8003EC44_Coord(s->valueC);
-    x2 = fn_8003EC44_Coord(s->value10);
-    if (fn_8003EC44_Fabs(lbl_801A6C70 - x1) < 1.0f) {
-        x1 = lbl_801A6C70;
+    lastY = 7.0f + perf_draw_top_y;
+    x1 = TicksToX(s->gpStart);
+    x2 = TicksToX(s->gpEnd);
+    if (FabsInline(perf_draw_prev_bar_x - x1) < 1.0f) {
+        x1 = perf_draw_prev_bar_x;
     }
-    lbl_801A6C70 = x2;
+    perf_draw_prev_bar_x = x2;
 
-    if (lbl_801A65F4) {
+    if (perf_draw_show_bandwidth) {
         delta = s->cpReq[1] - s->cpReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C0);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cp_req_color);
             lastY += height;
         }
         delta = s->tcReq[1] - s->tcReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C4);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_tc_req_color);
             lastY += height;
         }
         delta = s->cpuRdReq[1] - s->cpuRdReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C8);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cpu_rd_req_color);
             lastY += height;
         }
         delta = s->cpuWrReq[1] - s->cpuWrReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65CC);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cpu_wr_req_color);
             lastY += height;
         }
         delta = s->dspReq[1] - s->dspReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D0);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_dsp_req_color);
             lastY += height;
         }
         delta = s->ioReq[1] - s->ioReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D4);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_io_req_color);
             lastY += height;
         }
         delta = s->viReq[1] - s->viReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D8);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_vi_req_color);
             lastY += height;
         }
         delta = s->peReq[1] - s->peReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65DC);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_pe_req_color);
             lastY += height;
         }
         delta = s->rfReq[1] - s->rfReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65E0);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_rf_req_color);
             lastY += height;
         }
         s->fiReq[0] /= 2;
         s->fiReq[1] /= 2;
         delta = s->fiReq[1] - s->fiReq[0];
-        height = fn_8003EC44_Height(delta, bwscale);
+        height = BarHeight(delta, bwscale);
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65E4);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_fi_req_color);
         }
     }
 
-    if (lbl_801A65F8) {
+    if (perf_draw_show_ipc) {
         instructions = s->instructions[1] - s->instructions[0];
         ipc = (f32)instructions / (f32)interval;
         ipcscale = ipc / 2.0f;
-        misses = s->cacheMisses[1] - s->cacheMisses[0];
-        lastY = 7.0f + (140.0f + (7.0f + lbl_801A6C64));
+        missCycles = s->cacheMissCycles[1] - s->cacheMissCycles[0];
+        lastY = 7.0f + (140.0f + (7.0f + perf_draw_top_y));
         height = ipcscale * 50.0f;
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65BC);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_ipc_color);
         }
-        GXSetChanMatColor(4, lbl_801A65A8);
+        GXSetChanMatColor(4, perf_draw_cpu_time_color);
         GXBegin(128, 0, 4);
-        height = (50.0f * (f32)misses) / (f32)interval;
+        height = (50.0f * (f32)missCycles) / (f32)interval;
         __GXWGFifo.F32 = x1;
         __GXWGFifo.F32 = (50.0f + lastY) - height;
         __GXWGFifo.F32 = -1.0f;
@@ -365,25 +365,25 @@ void DrawBWBar(PerfRecord *s) {
 
     rasclocks = s->rasClocks[1] - s->rasClocks[0];
 
-    if (lbl_801A65FC) {
-        lastY = 14.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64)));
+    if (perf_draw_show_xf) {
+        lastY = 14.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y)));
         xfI = s->xfWaitIn[1] - s->xfWaitIn[0];
         xfO = s->xfWaitOut[1] - s->xfWaitOut[0];
         if (rasclocks >= (u32)(xfO + xfI)) {
             xfI = rasclocks - (xfO + xfI);
             height = (50.0f * xfI) / rasclocks;
             if (height > 1.0f) {
-                PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65E8);
+                PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_xf_color);
             }
         }
     }
 
-    if (lbl_801A6600[0]) {
-        lastY = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64))));
+    if (perf_draw_show_ras[0]) {
+        lastY = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y))));
         rasBusy = s->rasBusy[1] - s->rasBusy[0];
         height = (50.0f * (f32)rasBusy) / rasclocks;
         if (height > 1.0f) {
-            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65EC);
+            PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_ras_color);
         }
     }
 }
@@ -400,78 +400,78 @@ void DrawKey(void) {
 
     x1 = 595.4667f;
     x2 = 616.0f;
-    lastY = 7.0f + lbl_801A6C64;
+    lastY = 7.0f + perf_draw_top_y;
     bwscale = 1.0f;
     foo[0] = 0;
-    foo[1] = lbl_801A6C68 / 10;
+    foo[1] = perf_draw_bandwidth_clocks / 10;
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C0);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cp_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C4);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_tc_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65C8);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cpu_rd_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65CC);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_cpu_wr_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D0);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_dsp_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D4);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_io_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65D8);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_vi_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65DC);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_pe_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65E0);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_rf_req_color);
         lastY += height;
     }
 
     delta = (foo[1] - foo[0]);
-    height = fn_8003EC44_Height(delta, bwscale);
+    height = BarHeight(delta, bwscale);
     if (height > 1.0f) {
-        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65E4);
+        PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_fi_req_color);
         lastY += height;
     }
 }
@@ -482,12 +482,12 @@ static inline void position(f32 x, f32 y, f32 z) {
     __GXWGFifo.F32 = z;
 }
 
-#define DATA(n) (*(f32 *)(p_lbl_8012B658 + (n)))
+#define DATA(n) (*(f32 *)(grid_data + (n)))
 
 void PERFDumpScreen(void) {
-    u8 *p_lbl_8012B658;
-    PerfRecord *records;
-    PerfRecord *record;
+    u8 *grid_data;
+    PerfEntry *records;
+    PerfEntry *record;
     PerfEvent *desc;
     u32 i;
     u32 j;
@@ -496,26 +496,26 @@ void PERFDumpScreen(void) {
     u32 delta;
     u32 e;
     f32 total;
-    f32 height;
+    f32 panel_y;
     f32 x;
 
-    p_lbl_8012B658 = (u8 *)&lbl_8012B658;
-    if (lbl_801A6C74 != 0) {
-        records = lbl_801A6C4C[lbl_801A6C44].records;
-        if ((s32)lbl_801A65F0 != 0) {
-            lbl_801A6590 = lbl_801A6C4C[lbl_801A6C44].ticks / (__OSCoreClock / 60) + 1;
+    grid_data = (u8 *)&perf_draw_grid_lines;
+    if (perf_draw_callback != 0) {
+        records = perf_frames[perf_current_frame].records;
+        if ((s32)perf_draw_auto_scale != 0) {
+            perf_draw_num_video_frames = perf_frames[perf_current_frame].ticks / (__OSCoreClock / 60) + 1;
         }
-        lbl_801A6C60 = (__OSCoreClock / 60) * lbl_801A6590;
-        lbl_801A6594 = 616.0f / lbl_801A6590;
-        total = fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].ticks);
-        GXLoadPosMtxImm(&lbl_80178C18, 0);
-        GXSetChanMatColor(4, lbl_801A6598);
+        perf_draw_graph_ticks = (__OSCoreClock / 60) * perf_draw_num_video_frames;
+        perf_draw_pixels_per_frame = 616.0f / perf_draw_num_video_frames;
+        total = TicksToX(perf_frames[perf_current_frame].ticks);
+        GXLoadPosMtxImm(&perf_draw_state, 0);
+        GXSetChanMatColor(4, perf_draw_time_bg_color);
         GXBegin(0x80, 0, 4);
         position(0.0f, 0.0f, -1.0f);
-        position(0.0f, lbl_801A6C64, -1.0f);
-        position(616.0f, lbl_801A6C64, -1.0f);
+        position(0.0f, perf_draw_top_y, -1.0f);
+        position(616.0f, perf_draw_top_y, -1.0f);
         position(616.0f, 0.0f, -1.0f);
-        GXSetChanMatColor(4, lbl_801A659C);
+        GXSetChanMatColor(4, perf_draw_grid_color);
         GXSetLineWidth(12, 0);
         GXBegin(0xA8, 0, 8);
         position(DATA(0), DATA(4), -1.0f);
@@ -526,166 +526,166 @@ void PERFDumpScreen(void) {
         position(DATA(40), DATA(44), -1.0f);
         position(DATA(48), DATA(52), -1.0f);
         position(DATA(56), DATA(60), -1.0f);
-        if (lbl_801A6590 > 1) {
-            GXBegin(0xA8, 0, (u16)((lbl_801A6590 - 1) * 2));
-            for (j = 1; j < lbl_801A6590; j++) {
-                x = fn_8003EC44_Coord(j * (__OSCoreClock / 60));
+        if (perf_draw_num_video_frames > 1) {
+            GXBegin(0xA8, 0, (u16)((perf_draw_num_video_frames - 1) * 2));
+            for (j = 1; j < perf_draw_num_video_frames; j++) {
+                x = TicksToX(j * (__OSCoreClock / 60));
                 position(x, DATA(0x44), -1.0f);
                 position(x, DATA(0x4C), -1.0f);
             }
         }
-        GXSetChanMatColor(4, lbl_801A65A0);
+        GXSetChanMatColor(4, perf_draw_total_color);
         GXSetLineWidth(32, 0);
         GXBegin(0xA8, 0, 2);
         position(0.0f, 0.0f, -1.0f);
         position(total, 0.0f, -1.0f);
-        GXSetChanMatColor(4, lbl_801A65A8);
+        GXSetChanMatColor(4, perf_draw_cpu_time_color);
         GXBegin(0xA8, 0, 2);
         position(0.0f, 0.0f, -1.0f);
-        position(fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].other), 0.0f, -1.0f);
-        if ((s32)lbl_801A65F4 != 0) {
-            height = 7.0f + lbl_801A6C64;
-            GXSetChanMatColor(4, lbl_801A65B0);
+        position(TicksToX(perf_frames[perf_current_frame].cacheMissCycles), 0.0f, -1.0f);
+        if ((s32)perf_draw_show_bandwidth != 0) {
+            panel_y = 7.0f + perf_draw_top_y;
+            GXSetChanMatColor(4, perf_draw_bandwidth_bg_color);
             GXBegin(0x80, 0, 4);
-            position(0.0f, height, -1.0f);
-            position(0.0f, 140.0f + height, -1.0f);
-            position(total, 140.0f + height, -1.0f);
-            position(total, height, -1.0f);
+            position(0.0f, panel_y, -1.0f);
+            position(0.0f, 140.0f + panel_y, -1.0f);
+            position(total, 140.0f + panel_y, -1.0f);
+            position(total, panel_y, -1.0f);
         }
-        if ((s32)lbl_801A65F8 != 0) {
-            height = 7.0f + (140.0f + (7.0f + lbl_801A6C64));
-            GXSetChanMatColor(4, lbl_801A65B4);
+        if ((s32)perf_draw_show_ipc != 0) {
+            panel_y = 7.0f + (140.0f + (7.0f + perf_draw_top_y));
+            GXSetChanMatColor(4, perf_draw_ipc_bg_color);
             GXBegin(0x80, 0, 4);
-            position(0.0f, height, -1.0f);
-            position(0.0f, 50.0f + height, -1.0f);
-            position(total, 50.0f + height, -1.0f);
-            position(total, height, -1.0f);
-            GXSetChanMatColor(4, lbl_801A65AC);
+            position(0.0f, panel_y, -1.0f);
+            position(0.0f, 50.0f + panel_y, -1.0f);
+            position(total, 50.0f + panel_y, -1.0f);
+            position(total, panel_y, -1.0f);
+            GXSetChanMatColor(4, perf_draw_link_color);
             GXSetLineWidth(6, 0);
             GXBegin(0xA8, 0, 2);
-            position(0.0f, 25.0f + height, -1.0f);
-            position(total, 25.0f + height, -1.0f);
+            position(0.0f, 25.0f + panel_y, -1.0f);
+            position(total, 25.0f + panel_y, -1.0f);
         }
-        if ((s32)lbl_801A65FC != 0) {
-            height = 14.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64)));
-            GXSetChanMatColor(4, lbl_801A65B8);
+        if ((s32)perf_draw_show_xf != 0) {
+            panel_y = 14.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y)));
+            GXSetChanMatColor(4, perf_draw_wait_bg_color);
             GXBegin(0x80, 0, 4);
-            position(0.0f, height, -1.0f);
-            position(0.0f, 50.0f + height, -1.0f);
-            position(total, 50.0f + height, -1.0f);
-            position(total, height, -1.0f);
+            position(0.0f, panel_y, -1.0f);
+            position(0.0f, 50.0f + panel_y, -1.0f);
+            position(total, 50.0f + panel_y, -1.0f);
+            position(total, panel_y, -1.0f);
         }
-        if ((s32)lbl_801A6600[0] != 0) {
-            height = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64))));
-            GXSetChanMatColor(4, lbl_801A65B8);
+        if ((s32)perf_draw_show_ras[0] != 0) {
+            panel_y = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y))));
+            GXSetChanMatColor(4, perf_draw_wait_bg_color);
             GXBegin(0x80, 0, 4);
-            position(0.0f, height, -1.0f);
-            position(0.0f, 50.0f + height, -1.0f);
-            position(total, 50.0f + height, -1.0f);
-            position(total, height, -1.0f);
+            position(0.0f, panel_y, -1.0f);
+            position(0.0f, 50.0f + panel_y, -1.0f);
+            position(total, 50.0f + panel_y, -1.0f);
+            position(total, panel_y, -1.0f);
         }
 
-        for (i = 0; i < lbl_801A6C4C[lbl_801A6C44].count; i++) {
+        for (i = 0; i < perf_frames[perf_current_frame].count; i++) {
             record = &records[i];
             id = record->id;
             if (id == 0xFF) {
                 DrawBWBar(record);
             } else {
-                desc = &lbl_801A6C48[id];
-                switch (desc->unk04) {
+                desc = &perf_events[id];
+                switch (desc->type) {
                 case 1:
-                    GXSetChanMatColor(4, desc->unk0C);
+                    GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
                     GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;
-                    position(fn_8003EC44_Coord(record->start), y, -1.0f);
-                    position(fn_8003EC44_Coord(record->end), y, -1.0f);
-                    delta = record->cacheMisses[3] - record->cacheMisses[2];
+                    position(TicksToX(record->start), y, -1.0f);
+                    position(TicksToX(record->end), y, -1.0f);
+                    delta = record->cacheMissCycles[3] - record->cacheMissCycles[2];
                     if (delta != 0) {
                         e = delta + record->start;
-                        x = fn_8003EC44_Coord(e);
-                        GXSetChanMatColor(4, lbl_801A65A8);
+                        x = TicksToX(e);
+                        GXSetChanMatColor(4, perf_draw_cpu_time_color);
                         GXBegin(0xA8, 0, 2);
-                        position(fn_8003EC44_Coord(record->start), y, -1.0f);
+                        position(TicksToX(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
-                    if (record->value10 != 0) {
-                        if (record->flag == 0) {
-                            GXSetChanMatColor(4, lbl_801A65A4);
+                    if (record->gpEnd != 0) {
+                        if (record->split == 0) {
+                            GXSetChanMatColor(4, perf_draw_gp_time_color);
                             GXSetLineWidth(32, 0);
                             GXBegin(0xA8, 0, 2);
-                            position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                            position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                             DrawBWBar(record);
-                            GXSetChanMatColor(4, lbl_801A65AC);
+                            GXSetChanMatColor(4, perf_draw_link_color);
                             GXSetLineWidth(6, 0);
                             GXBegin(0xA8, 0, 4);
-                            position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->start), y, -1.0f);
-                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->end), y, -1.0f);
+                            position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->start), y, -1.0f);
+                            position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->end), y, -1.0f);
                         } else {
-                            GXSetChanMatColor(4, lbl_801A65A4);
+                            GXSetChanMatColor(4, perf_draw_gp_time_color);
                             GXSetLineWidth(32, 0);
                             GXBegin(0xA8, 0, 2);
-                            position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                            position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                             DrawBWBar(record);
-                            GXSetChanMatColor(4, lbl_801A65AC);
+                            GXSetChanMatColor(4, perf_draw_link_color);
                             GXSetLineWidth(6, 0);
                             GXBegin(0xA8, 0, 4);
-                            position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->value18), y, -1.0f);
-                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            position(fn_8003EC44_Coord(record->end), y, -1.0f);
+                            position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->firstStart), y, -1.0f);
+                            position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
+                            position(TicksToX(record->end), y, -1.0f);
                         }
                     }
                     break;
                 case 0:
-                    GXSetChanMatColor(4, desc->unk0C);
+                    GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
                     GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;
-                    position(fn_8003EC44_Coord(record->start), y, -1.0f);
-                    position(fn_8003EC44_Coord(record->end), y, -1.0f);
-                    delta = record->cacheMisses[3] - record->cacheMisses[2];
+                    position(TicksToX(record->start), y, -1.0f);
+                    position(TicksToX(record->end), y, -1.0f);
+                    delta = record->cacheMissCycles[3] - record->cacheMissCycles[2];
                     if (delta != 0) {
                         e = delta + record->start;
-                        x = fn_8003EC44_Coord(e);
-                        GXSetChanMatColor(4, lbl_801A65A8);
+                        x = TicksToX(e);
+                        GXSetChanMatColor(4, perf_draw_cpu_time_color);
                         GXBegin(0xA8, 0, 2);
-                        position(fn_8003EC44_Coord(record->start), y, -1.0f);
+                        position(TicksToX(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
                     break;
                 case 2:
-                    if (record->flag == 0) {
-                        GXSetChanMatColor(4, lbl_801A65A4);
+                    if (record->split == 0) {
+                        GXSetChanMatColor(4, perf_draw_gp_time_color);
                         GXSetLineWidth(32, 0);
                         GXBegin(0xA8, 0, 2);
-                        position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
-                        position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                        position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
+                        position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                         DrawBWBar(record);
                     } else {
-                        GXSetChanMatColor(4, lbl_801A65A4);
+                        GXSetChanMatColor(4, perf_draw_gp_time_color);
                         GXSetLineWidth(32, 0);
                         GXBegin(0xA8, 0, 2);
-                        position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
-                        position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                        position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
+                        position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                         DrawBWBar(record);
                     }
                     break;
                 }
             }
         }
-        if ((s32)lbl_801A6C6C != 0) {
+        if ((s32)perf_draw_show_key != 0) {
             DrawKey();
         }
     }
 }
 
 void PERFPostDraw(void) {
-    PerfDrawState *p = &lbl_80178C18;
+    PerfDrawState *p = &perf_draw_state;
 
     p->mProj[0][0] = 0.0f;
     p->mProj[0][1] = 0.0f;
@@ -711,9 +711,9 @@ void PERFPostDraw(void) {
     p->mProj[2][3] = p->pSave[6];
     p->mProj[3][2] = -1.0f;
     GXSetProjection(p->mProj, 0);
-    lbl_801A6C74();
+    perf_draw_callback();
 }
 
-void PERFSetDrawBWBarKey(u32 arg0) {
-    lbl_801A6C6C = arg0;
+void PERFSetDrawBWBarKey(u32 show_key) {
+    perf_draw_show_key = show_key;
 }

@@ -13,7 +13,7 @@ typedef struct TaskNode {
     struct TaskNode *next;           /* 0x08 */
     struct TaskNode *prev;           /* 0x0C */
     u32 id;                          /* 0x10: index in the manager's nodes */
-    u32 mask;                        /* 0x14: tested against the manager's flag_mask */
+    u32 mask;                        /* 0x14: tested against the manager's run_mask */
     void (*on_free)(void *, u32);    /* 0x18 */
     u32 time;                        /* 0x1C: run time in microseconds */
     const char *name;                /* 0x20 */
@@ -25,8 +25,8 @@ typedef struct TaskManager {
     TaskNode *base;       /* 0x04: nodes */
     TaskNode *current;    /* 0x08: the running task */
     u32 count;            /* 0x0C */
-    u32 skip_mask;        /* 0x10: one bit for each priority not to run */
-    u32 flag_mask;        /* 0x14 */
+    u32 level_skip_mask;        /* 0x10: one bit for each priority not to run */
+    u32 run_mask;        /* 0x14 */
     TaskNode *lists[32];  /* 0x18: head node of each priority */
     TaskNode nodes[32];   /* 0x98: the head nodes; the tasks follow */
 } TaskManager;

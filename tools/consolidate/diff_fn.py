@@ -89,7 +89,7 @@ def resolve_unit(version: str, sym: str) -> str | None:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="?", help="objdiff unit name (or SYM alone to resolve from report.json)")
-    parser.add_argument("symbol", nargs="?", help="function symbol name (e.g. fn_1_92554)")
+    parser.add_argument("symbol", nargs="?", help="function symbol name (e.g. rob_draw_common)")
     parser.add_argument("--version", default="GFZE01", help="build version for report.json (default: GFZE01)")
     parser.add_argument("--limit", type=int, default=40, help="max differing rows to print (default: 40)")
     args = parser.parse_args(argv)

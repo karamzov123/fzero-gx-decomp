@@ -4,7 +4,7 @@
 #include "game/vec3.h"
 
 /* The fixed camera, which FixCameraExec runs (0xA0 bytes). */
-typedef struct BgForCamera {
+typedef struct FixCamera {
     Vec3 pos;           /* 0x00 */
     Vec3 prevPos;       /* 0x0C */
     Vec3 target;        /* 0x18 */
@@ -13,10 +13,10 @@ typedef struct BgForCamera {
     f32 aspect;         /* 0x34 */
     f32 near;           /* 0x38 */
     f32 far;            /* 0x3C */
-    f32 projMtx[3][4];  /* 0x40 */
+    f32 prevViewMtx[3][4];  /* 0x40 */
     f32 viewMtx[3][4];  /* 0x70 */
-} BgForCamera;
+} FixCamera;
 
-extern BgForCamera lbl_1_bss_7ADE8;
+extern FixCamera fix_camera_pose;
 
 #endif

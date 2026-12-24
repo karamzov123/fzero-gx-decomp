@@ -12,60 +12,60 @@
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/background_curve.h"
 
-/* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
- * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
+/* One 0x1A8-byte entry of the six physics tables at phys_pylon_objs. Every phys.c view of it (the
+ * collision, landing, hit and debug blocks) is this record. */
 typedef struct PhysObj {
     struct AvModel *model;
-    f32 unk_4;
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10[4];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    Vec3 unk_88;
-    Vec3 unk_94;
-    Vec3 unk_A0;
-    s32 unk_AC[4];
-    u32 unk_BC;
-    u32 unk_C0;
-    f32 unk_C4[3][4];
-    Vec3 unk_F4;
-    s32 unk_100[4];
-    Vec3 unk_110;
-    Vec3 unk_11C;
-    Vec3 unk_128;
+    f32 alpha;
+    s16 id;
+    s16 type;
+    s16 shape;
+    s16 placed_object_index;
+    s16 extra_placed_object_indices[4];
+    f32 restitution;
+    f32 mass;
+    f32 static_friction;
+    f32 kinetic_friction;
+    f32 air_drag;
+    Vec3 force;
+    Vec3 accel;
+    Vec3 vel;
+    f32 speed;
+    Vec3 pos;
+    Vec3 prev_pos;
+    Vec3 ang_vel;
+    Vec3 rot;
+    f32 radius;
+    Vec3 local_hit_point;
+    Vec3 home_pos;
+    Vec3 home_normal;
+    s32 home_sects[4];
+    u32 vanish_delay;
+    u32 vanish_start_time;
+    f32 mtx[3][4];
+    Vec3 scale;
+    s32 sects[4];
+    Vec3 stage_hit_pos;
+    Vec3 stage_hit_normal;
+    Vec3 normal;
     u8 pad_134[0x4];
-    u64 unk_138;
-    u32 unk_140;
-    void *unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u32 unk_154;
-    u32 unk_158;
-    s32 unk_15C;
-    BackgroundCurve *unk_160;
-    Vec3 *unk_164;
-    Vec3 *unk_168;
-    Vec3 *unk_16C;
-    Vec3 unk_170;
+    u64 flags;
+    u32 coli_group_mask;
+    void *hit_partner;
+    u32 hit_car_mask;
+    u32 stage_hit_time;
+    u32 land_time;
+    u32 age;
+    u32 cleared_word;
+    s32 curve_frame;
+    BackgroundCurve *curves;
+    Vec3 *curve_base_scale;
+    Vec3 *curve_base_rot;
+    Vec3 *curve_base_pos;
+    Vec3 car_momentum_after_hit;
     u8 pad_17C[0x24];
-    f32 unk_1A0;
-    f32 unk_1A4;
+    f32 cylinder_radius;
+    f32 cylinder_height;
 } PhysObj;
 
 typedef struct {
@@ -75,34 +75,34 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0xA];
-    s16 unk_A;
+    s16 type;
     u8 pad_C[0xC];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
+    f32 restitution;
+    f32 mass;
+    f32 static_friction;
+    f32 kinetic_friction;
+    f32 air_drag;
 } PhysDebugObj;
 
 
 typedef struct {
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} Sig_fn_8006F828_Fn8006F828Data;
+    f32 x;
+    f32 y;
+    f32 z;
+} PhysScreenPos;
 
 /* Callees whose retail definitions live outside phys.c; one declaration for every block. */
 typedef void (*Cb)(const char *, ...);
 #include "dol/mem_util.h"
-/* fn_8006F828 takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and lbl_8006DCA4 (an
+/* mathutil_mtxA_project_to_screen_culled takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and mathutil_mtxA_from_mtxB (an
  * asm kernel reading the locked cache) takes nothing while its callers still pass r3/r4: both stay
  * unprototyped, as retail calls them. */
-extern void fn_8006F828();
-extern void lbl_8006DCA4();
-extern void fn_1_E4A38(PhysObj *base, s16 x, s16 y, Cb cb);
+extern void mathutil_mtxA_project_to_screen_culled();
+extern void mathutil_mtxA_from_mtxB();
+extern void phys_print_info(PhysObj *base, s16 x, s16 y, Cb cb);
 
-/* Retail holds the physics tables as separate scalars (lbl_1_bss_7AE88 .. lbl_1_bss_7AEB4: six {object array
- * pointer u32, entry count s16} pairs, then the 0x294-byte lbl_1_bss_7AEB8 object) addressed off one base
+/* Retail holds the physics tables as separate scalars (phys_pylon_objs .. phys_etank_count: six {object array
+ * pointer u32, entry count s16} pairs, then the 0x294-byte phys_shadow object) addressed off one base
  * register. The units that are not yet merged into the TU reach them through
  * these aggregate types. */
 typedef struct PhysTableSlot {
@@ -115,28 +115,28 @@ typedef struct PhysTables {
     PhysTableSlot slot[6];
 } PhysTables;
 
-/* The 0x290-byte block behind the lbl_1_bss_7AEB8 flag word. */
-typedef struct PhysScreenBlock {
+/* The 0x290-byte block behind the phys_shadow flag word. */
+typedef struct PhysShadowBlock {
     f32 mtx[10][12];
     s16 count;
     u8 pad_1E2[0x6];
-    f32 unk_1E8;
-    f32 unk_1EC;
-    f32 unk_1F0;
-    f32 unk_1F4;
-    f32 unk_1F8;
-    f32 unk_1FC;
-    f32 unk_200;
-    f32 unk_204;
-    f32 unk_208;
+    f32 light_top;
+    f32 light_bottom;
+    f32 light_left;
+    f32 light_right;
+    f32 light_near;
+    f32 light_scale_s;
+    f32 light_scale_t;
+    f32 light_trans_s;
+    f32 light_trans_t;
     RenderView view;
-    u8 unk_270[0x20];
-} PhysScreenBlock;
+    u8 tex_obj[0x20];
+} PhysShadowBlock;
 
-/* lbl_1_bss_7AEB8: the flag word and the block, one retail object. */
-typedef struct PhysScreenState {
+/* phys_shadow: the flag word and the block, one retail object. */
+typedef struct PhysShadowState {
     u32 flags;
-    PhysScreenBlock block;
-} PhysScreenState;
+    PhysShadowBlock block;
+} PhysShadowState;
 
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H

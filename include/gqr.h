@@ -6,7 +6,7 @@
 /* Graphics quantization register access as inline-assembly helpers, inlined into the
  * caller (MWCC has no mfspr/mtspr intrinsic: __mfspr compiles to a call). The SDK THP
  * decoder's __THPGQRSetup/__THPGQRRestore are written the same way. Retail main's image
- * decoder (fn_8003CBB0 and siblings) saves GQR2/5/6/7 into its context, loads the
+ * decoder (JpegDecDecodeYUVPlanes and siblings) saves GQR2/5/6/7 into its context, loads the
  * dequantization formats with `li; oris` and restores the saved words at the end.
  * Kept in its own header so no widely included header gains inlines (include/ppc_ops.h). */
 

@@ -53,10 +53,10 @@ OSTime __OSTimeToSystemTime(OSTime time) {
     return result;
 }
 
-s32 lbl_80123AF0[12] __attribute__((aligned(16))) = {
+s32 os_year_days[12] __attribute__((aligned(16))) = {
     0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334
 };
-s32 lbl_80123B20[12] = {
+s32 os_leap_year_days[12] = {
     0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335
 };
 
@@ -86,7 +86,7 @@ void GetDates(s32 days, OSCalendarTime *cal) {
     days -= totalDays;
     cal->year = year;
     cal->yday = days;
-    p_days = IsLeapYear(year) ? lbl_80123B20 : lbl_80123AF0;
+    p_days = IsLeapYear(year) ? os_leap_year_days : os_year_days;
     month = 12;
     while (days < p_days[--month]) {
         ;

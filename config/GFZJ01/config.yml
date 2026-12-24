@@ -1,16 +1,16 @@
-# dtk misses the atan table reference of lbl_8006D24C (see config/GFZE01/config.yml).
+# dtk misses the atan table reference of mathutil_atan2 (see config/GFZE01/config.yml).
 add_relocations:
 - source: .text:0x8006D318
   type: ha
-  target: lbl_80152860
+  target: mathutil_atan_table
 - source: .text:0x8006D31C
   type: l
-  target: lbl_80152860
+  target: mathutil_atan_table
 detect_objects: true
 detect_strings: true
 extract:
-- symbol: lbl_80095EC0
-  header: assets/lbl_80095EC0.inc
+- symbol: boot_picture_image
+  header: assets/boot_picture_image.inc
   header_type: raw
 hash: c5038e2646940df528ed7f1b9f315e3069853040
 ldscript_template: config/GFZJ01/ldscript.tpl

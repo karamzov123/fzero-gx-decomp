@@ -2,7 +2,7 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 /* --- dol/FormatCallback.c --- */
 void FormatCallback(s32 chan, s32 result);
@@ -10,7 +10,7 @@ void FormatCallback(s32 chan, s32 result);
 void FormatCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }

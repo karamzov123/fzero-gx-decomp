@@ -6,8 +6,8 @@
 void SFSET_SetCond(SfdHandle *handle, int condition, int value);
 
 int SFD_GetHnStat(SfdHandle *handle) {
-    if (sflib_CheckHandle(handle) != 0) {
-        sflib_RecordError(0, 0xFF000111);
+    if (SFLIB_CheckHn(handle) != 0) {
+        SFLIB_SetErr(0, 0xFF000111);
     }
     return handle->playback_state;
 }
@@ -24,7 +24,7 @@ static int sfset_CanSet(SfdHandle *handle, int condition, int value) {
 
 static void sfset_SetCondDef(SfdHandle *handle, int condition, int value) {
     if (sfset_CanSet(handle, condition, value) != 0) {
-        handle->conditions_secondary[condition] = value;
+        handle->default_conditions[condition] = value;
     }
 }
 
@@ -33,22 +33,22 @@ static void sfset_SetCondAll(int condition, int value) {
     int i;
     SfdHandle *handle;
 
-    slot = lbl_12_bss_7C64.handles;
+    slot = SFLIB_libwork.handles;
     for (i = 0; i < 8; i++, slot++) {
         handle = *slot;
         if (handle != 0) {
             SFSET_SetCond(handle, condition, value);
         }
     }
-    lbl_12_bss_7C64.default_conditions[condition] = value;
+    SFLIB_libwork.default_conditions[condition] = value;
 }
 
 int SFD_SetCond(SfdHandle *handle, int condition, int value) {
     if (handle == 0) {
         sfset_SetCondAll(condition, value);
     } else {
-        if (sflib_CheckHandle(handle) != 0) {
-            return sflib_RecordError(0, 0xFF000112);
+        if (SFLIB_CheckHn(handle) != 0) {
+            return SFLIB_SetErr(0, 0xFF000112);
         }
         SFSET_SetCond(handle, condition, value);
         sfset_SetCondDef(handle, condition, value);
@@ -58,38 +58,38 @@ int SFD_SetCond(SfdHandle *handle, int condition, int value) {
 
 void SFSET_SetCond(SfdHandle *handle, int condition, int value) {
     if (sfset_CanSet(handle, condition, value) != 0) {
-        handle->conditions_primary[condition] = value;
+        handle->conditions[condition] = value;
     }
 }
 
 int SFD_GetCond(SfdHandle *handle, int condition, int *value) {
     if (handle == 0) {
-        *value = lbl_12_bss_7C64.default_conditions[condition];
+        *value = SFLIB_libwork.default_conditions[condition];
     } else {
-        if (sflib_CheckHandle(handle) != 0) {
-            return sflib_RecordError(0, 0xFF000113);
+        if (SFLIB_CheckHn(handle) != 0) {
+            return SFLIB_SetErr(0, 0xFF000113);
         }
-        *value = handle->conditions_primary[condition];
+        *value = handle->conditions[condition];
     }
     return 0;
 }
 
 int SFSET_GetCond(SfdHandle *handle, int condition) {
-    return handle->conditions_primary[condition];
+    return handle->conditions[condition];
 }
 
 /* SFD_GetHdrInf */
-int SFD_GetPlaybackSettings(SfdHandle *handle, SfdPlaybackSettings *output) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000114);
+int SFD_GetStreamInf(SfdHandle *handle, SfdPlaybackSettings *output) {
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000114);
     }
     *output = handle->playback_settings;
     return 0;
 }
 
 int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000119);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000119);
     }
     *output = handle->playback_runtime;
     return 0;
@@ -98,8 +98,8 @@ int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
 int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
     void *context;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000117);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000117);
     }
     context = handle->transports[transport].context;
     if (context == 0) {
@@ -112,8 +112,8 @@ int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
 
 /* Takes the raw bytes of the Sofdec header. */
 int SFD_GetRawHeader(SfdHandle *handle, void **data, u32 *size) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF00011C);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF00011C);
     }
     if (handle->header_state.processed != 0) {
         *data = handle->header_state.raw_header;

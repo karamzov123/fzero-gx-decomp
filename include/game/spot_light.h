@@ -48,10 +48,10 @@ typedef struct SpotLightList {
     SpotLight lights[32];
 } SpotLightList;
 
-void fn_1_103090(SpotLight *light);
-void fn_1_1030A4(SpotLight *light);
-void fn_1_1030D4(SpotLight *light, u32 arg);
-void fn_1_103264(SpotLight *light, u32 arg);
+void spot_light_init_peek(SpotLight *light);
+void spot_light_exit(SpotLight *light);
+void spot_light_update_rot(SpotLight *light, u32 view_count_mask);
+void spot_light_draw(SpotLight *light, u32 view_count_mask);
 
 typedef struct CourseFlarePeek {
     PeekZNode node;
@@ -70,8 +70,8 @@ typedef struct CourseFlare {
     struct AvModel *model;
 } CourseFlare;
 
-void fn_1_103D28(CourseFlare *flare, f32 target, u32 count);
-void fn_1_103F10(CourseFlare *flare);
-void fn_1_103F58(CourseFlare *flare);
+void sun_flare_init(CourseFlare *flare, f32 target, u32 count);
+void sun_flare_exit(CourseFlare *flare);
+void sun_flare_draw(CourseFlare *flare);
 
 #endif

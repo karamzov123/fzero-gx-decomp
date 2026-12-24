@@ -1,0 +1,18 @@
+{
+  "NameEntryWork": {
+    "C": "port",
+    "D": "page",
+    "E": "letter_index",
+    "F": "row",
+    "10": "dial_speed",
+    "11": "dial_angle",
+    "12": "cursor_x",
+    "14": "up_arrow_timer",
+    "15": "down_arrow_timer",
+    "16": "left_arrow_timer",
+    "17": "right_arrow_timer",
+    "20": "erase_bits",
+    "3B": "page_count",
+    "3C": "pages"
+  }
+}

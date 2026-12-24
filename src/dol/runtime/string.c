@@ -38,8 +38,8 @@ char *strcpy(char *dst, const char *src) {
     unsigned long w;
     unsigned long t;
     unsigned long align;
-    unsigned long k1;
-    unsigned long k2;
+    unsigned long high_bits_mask;
+    unsigned long carry_addend;
 
     fromb = (unsigned char *)src;
     destb = (unsigned char *)dst;
@@ -64,11 +64,11 @@ char *strcpy(char *dst, const char *src) {
 
     w = *((int *)(fromb));
 
-    k2 = K2;
-    k1 = K1;
+    carry_addend = K2;
+    high_bits_mask = K1;
 
-    t = w + k2;
-    t &= k1;
+    t = w + carry_addend;
+    t &= high_bits_mask;
     if (t) {
         goto bytecopy; /* MSL: unaligned operands take the byte loop */
     }
@@ -79,8 +79,8 @@ char *strcpy(char *dst, const char *src) {
         *(++((int *)(destb))) = w;
         w = *(++((int *)(fromb)));
 
-        t = w + k2;
-        t &= k1;
+        t = w + carry_addend;
+        t &= high_bits_mask;
         if (t) {
             goto adjust; /* MSL: the word holds the end of the string */
         }
@@ -94,7 +94,7 @@ bytecopy:
     {
         unsigned int *wd = (unsigned int *)destb;
         const unsigned int *ws = (const unsigned int *)fromb;
-        while (!(t = w + k2, t & k1)) {
+        while (!(t = w + carry_addend, t & high_bits_mask)) {
             *wd++ = w;
             w = *++ws;
         }
@@ -167,16 +167,16 @@ char *strncat(char *dst, const char *src, size_t n) {
     return dst;
 }
 
-int strcmp(const char *str1, const char *str2) {
-    unsigned char *left = (unsigned char *)str1;
-    unsigned char *right = (unsigned char *)str2;
-    unsigned long align, l1, r1, x;
-    unsigned long k1, k2;
+int strcmp(const char *lhs_str, const char *rhs_str) {
+    unsigned char *left = (unsigned char *)lhs_str;
+    unsigned char *right = (unsigned char *)rhs_str;
+    unsigned long align, left_value, right_value, x;
+    unsigned long high_bits_mask, carry_addend;
 
-    l1 = *left;
-    r1 = *right;
-    if (l1 - r1) {
-        return l1 - r1;
+    left_value = *left;
+    right_value = *right;
+    if (left_value - right_value) {
+        return left_value - right_value;
     }
 
     if ((align = ((int)left & 3)) != ((int)right & 3)) {
@@ -184,16 +184,16 @@ int strcmp(const char *str1, const char *str2) {
     }
 
     if (align) {
-        if (l1 == 0) {
+        if (left_value == 0) {
             return 0;
         }
         for (align = 3 - align; align; align--) {
-            l1 = *(++left);
-            r1 = *(++right);
-            if (l1 - r1) {
-                return l1 - r1;
+            left_value = *(++left);
+            right_value = *(++right);
+            if (left_value - right_value) {
+                return left_value - right_value;
             }
-            if (l1 == 0) {
+            if (left_value == 0) {
                 return 0;
             }
         }
@@ -201,21 +201,21 @@ int strcmp(const char *str1, const char *str2) {
         right++;
     }
 
-    l1 = *(int *)left;
-    r1 = *(int *)right;
-    k2 = K2;
-    k1 = K1;
-    x = l1 + k2;
-    if (x & k1) {
+    left_value = *(int *)left;
+    right_value = *(int *)right;
+    carry_addend = K2;
+    high_bits_mask = K1;
+    x = left_value + carry_addend;
+    if (x & high_bits_mask) {
         goto adjust; /* MSL: the word holds the end of the string */
     }
 
 #ifdef __MWERKS__
-    while (l1 == r1) {
-        l1 = *(++((int *)(left)));
-        r1 = *(++((int *)(right)));
-        x = l1 + k2;
-        if (x & k1) {
+    while (left_value == right_value) {
+        left_value = *(++((int *)(left)));
+        right_value = *(++((int *)(right)));
+        x = left_value + carry_addend;
+        if (x & high_bits_mask) {
             goto adjust; /* MSL: the word holds the end of the string */
         }
     }
@@ -223,11 +223,11 @@ int strcmp(const char *str1, const char *str2) {
     {
         const unsigned int *wl = (const unsigned int *)left;
         const unsigned int *wr = (const unsigned int *)right;
-        while (l1 == r1) {
-            l1 = *++wl;
-            r1 = *++wr;
-            x = l1 + k2;
-            if (x & k1) {
+        while (left_value == right_value) {
+            left_value = *++wl;
+            right_value = *++wr;
+            x = left_value + carry_addend;
+            if (x & high_bits_mask) {
                 left = (const unsigned char *)wl;
                 right = (const unsigned char *)wr;
                 goto adjust; /* MSL: the word holds the end of the string */
@@ -236,30 +236,30 @@ int strcmp(const char *str1, const char *str2) {
     }
 #endif
 
-    if (l1 > r1) {
+    if (left_value > right_value) {
         return 1;
     }
     return -1;
 
 adjust:
-    l1 = *left;
-    r1 = *right;
-    if (l1 - r1) {
-        return l1 - r1;
+    left_value = *left;
+    right_value = *right;
+    if (left_value - right_value) {
+        return left_value - right_value;
     }
 
 bytecopy:
-    if (l1 == 0) {
+    if (left_value == 0) {
         return 0;
     }
 
     do {
-        l1 = *(++left);
-        r1 = *(++right);
-        if (l1 - r1) {
-            return l1 - r1;
+        left_value = *(++left);
+        right_value = *(++right);
+        if (left_value - right_value) {
+            return left_value - right_value;
         }
-        if (l1 == 0) {
+        if (left_value == 0) {
             return 0;
         }
     } while (1);
@@ -366,24 +366,24 @@ char *strtok(char *string, const char *delimiters) {
 }
 
 char *strstr(const char *str, const char *pat) {
-    const unsigned char *s1 = (const unsigned char *)str - 1;
-    const unsigned char *p1 = (const unsigned char *)pat - 1;
-    unsigned long firstc, c1, c2;
+    const unsigned char *str_ptr = (const unsigned char *)str - 1;
+    const unsigned char *pat_start = (const unsigned char *)pat - 1;
+    unsigned long firstc, str_char, pat_char;
 
-    if (pat == 0 || !(firstc = *++p1)) {
+    if (pat == 0 || !(firstc = *++pat_start)) {
         return (char *)str;
     }
 
-    while ((c1 = *++s1) != 0) {
-        if (c1 == firstc) {
-            const unsigned char *s2 = s1 - 1;
-            const unsigned char *p2 = p1 - 1;
+    while ((str_char = *++str_ptr) != 0) {
+        if (str_char == firstc) {
+            const unsigned char *match_ptr = str_ptr - 1;
+            const unsigned char *pat_ptr = pat_start - 1;
 
-            while ((c1 = *++s2) == (c2 = *++p2) && c1) {
+            while ((str_char = *++match_ptr) == (pat_char = *++pat_ptr) && str_char) {
             }
 
-            if (!c2) {
-                return (char *)s1;
+            if (!pat_char) {
+                return (char *)str_ptr;
             }
         }
     }

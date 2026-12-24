@@ -87,7 +87,7 @@ sfd_Min  # sfd_con.c
 sfd_SearchAudioFrame  # sfd_con.c
 sfd_SearchPack  # sfd_con.c
 sfd_SearchPacket  # sfd_con.c
-sfh_is_free  # sfh_main.c, inlined in fn_12_32EAC
+sfh_is_free  # sfh_main.c, inlined in SFH_IsSfdHeader
 sfmpvf_IsEarlier  # sfd_mpvf.c
 sfpl2_PauseSub  # sfd_pl2.c
 sfply_ChkCrePara  # sfd_ply.c

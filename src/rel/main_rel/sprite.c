@@ -10,9 +10,9 @@
 #include "rel/main_rel/sprite_color.h"
 #include "version.h"
 #include "dolphin/types.h"
-#define lbl_1_bss_4C688 globals_h_lbl_1_bss_4C688
+#define sprite_objects sprite_objects_header_decl
 #include "rel/main_rel/globals.h"
-#undef lbl_1_bss_4C688
+#undef sprite_objects
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
@@ -21,39 +21,39 @@
 #include "psvec_fill.h"
 
 
-/* fn_1_487EC */
+/* font_init */
 typedef struct { u32 dummy[8]; } GXTexObj;
 
 
 
 
 
-/* fn_1_492F0 */
+/* font_apply_style */
 typedef struct ShapeParams {
-    u32 flags;
+    u32 image;
     u8 pad[12];
-    f32 width;
-    f32 height;
+    f32 scale_x;
+    f32 scale_y;
 } ShapeParams;
 
 
 /* sprite object, .bss 4C688[64] */
 typedef struct Sprite {
     s32 active;
-    u8 unk_4;
-    u16 unk_6;
+    u8 cleared_byte;
+    u16 state;
     FontDrawPacket packet;
-    u32 unk_60;
-    u32 unk_64;
-    u32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
+    u32 car_index;
+    u32 cleared_word_a;
+    u32 cleared_word_b;
+    f32 cleared_float_a;
+    f32 cleared_float_b;
+    f32 cleared_float_c;
     void (*update)(struct Sprite *);
     void (*draw)(struct Sprite *);
 } Sprite;
 
-/* fn_1_4E220 */
+/* sprite_load_mask_stage */
 typedef enum {
     GX_TF_I4 = 0x0,
     GX_TF_I8 = 0x1,
@@ -83,7 +83,7 @@ typedef enum {
     GX_TF_A8 = GX_CTF_A8,
 } GXTexFmt;
 
-/* fn_1_4E220 */
+/* sprite_load_mask_stage */
 typedef enum {
     GX_CLAMP,
     GX_REPEAT,
@@ -91,93 +91,93 @@ typedef enum {
     GX_MAX_TEXWRAPMODE,
 } GXTexWrapMode;
 
-/* fn_1_4E220 */
+/* sprite_load_mask_stage */
 typedef struct {
     f32 m[12];
 } Mtx;
 
 
-/* fn_1_4EDAC */
+/* sprite_draw_quad */
 typedef struct DrawFields {
-    u32 id;
-    f32 x, y, depth;
+    u32 image;
+    f32 x, y, z;
     f32 scale_x, scale_y;
     f32 u0, v0, u1, v1;
     s16 angle_z, angle_y;
     f32 alpha;
     u32 flags;
-    f32 pivot;
+    f32 wide_anchor_x;
     GXColor color, add_color;
     s32 format;
     u16 width, height;
-    u32 image;
-    FontDrawPacket *texture;
+    u32 pixels;
+    FontDrawPacket *mask;
     void (*callback)(FontDrawPacket *, Vec3 *);
 } DrawFields;
 
 
 
-/* fn_1_519FC */
+/* sprite_to_viewport_x */
 typedef struct {
     u8 pad0[0xc];
     f32 x;
     f32 y;
     u8 pad1[4];
-    f32 z;
-    f32 w;
-} fn_1_51C74_FontData;
+    f32 scale_x;
+    f32 scale_y;
+} SpritePlacement;
 
 
 
-/* fn_1_5233C */
-struct ShadowEntry { GXColor color; f32 x, y; };
+/* sprite_outline_callback */
+struct OutlineStyle { GXColor color; f32 x, y; };
 
-/* fn_1_52718 */
+/* sprite_additive_callback */
 typedef struct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
+    u32 image;
+    f32 x;
+    f32 y;
     u8 pad_C[0x4];
-    f32 unk_10;
-    f32 unk_14;
+    f32 scale_x;
+    f32 scale_y;
     u8 pad_18[0x10];
-    s16 unk_28;
-} FontState_52718;
+    s16 rotation_z;
+} SpriteMaskPacket;
 
 
-/* fn_1_53FE4 */
+/* sprite_draw_rank_icon */
 typedef struct {
-    u32 p;
+    u32 image;
     u8 pad[0xC];
-    f32 f10, f14, f18, f1c, f20, f24;
-} Fn53Obj;
+    f32 scale_x, scale_y, u0, v0, u1, v1;
+} RankIconPacket;
 
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern int fn_1_159588(int arg);
-extern s32 fn_1_3F164(void);
-extern u16 fn_1_486C4(u32);
-extern s32 fn_1_486F8(u32);
-extern u16 fn_1_A5D88(void);
-extern u16 fn_1_A5DB0(void);
-extern s8 fn_1_A5DC4();
-extern s32 fn_1_A6F1C(void);
+extern int bitmap_cache_load(int id);
+extern s32 game_is_paused2(void);
+extern u16 bitmap_get_image_height(u32);
+extern s32 bitmap_get_image_format(u32);
+extern u16 screen_get_fb_width(void);
+extern u16 screen_get_xfb_height(void);
+extern s8 screen_is_wide();
+extern s32 screen_get_mode(void);
 extern f32 get_aspect_ratio(void);
 extern void save_perspective(void);
 extern void restore_perspective(void);
 extern void GXSetTevColor(u32, GXColor);
-extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_800737E4(void *, s32);
+extern void gx_cache_set_tev_swap_mode_table(s32, s32, s32, s32, s32);
+extern void gx_cache_set_projection(void *, s32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
-extern void lbl_8006DD7C(void);
+extern void mathutil_mtxA_invert(void);
 #include "game/game_main.h"
 
 #include "game/scene_work.h"
@@ -186,236 +186,236 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 #include "msl/stdlib.h"
 
-void fn_1_48D80(FontDrawPacket *packet);
-void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
-void fn_1_4954C(f32 value);
-void fn_1_4955C(f32 value1, f32 value2);
-void fn_1_496FC(f32 value1, f32 value2);
-void fn_1_49738(FontVertexCallback callback);
-f32 fn_1_4B068(const char *text);
-f32 fn_1_4B090(const char *text);
-f32 *fn_1_4DCD0(void);
-f32 *fn_1_4DCE0(void);
-f32 *fn_1_4DCF0(void);
-f32 *fn_1_4DD00(void);
-f32 *fn_1_4DD10(void);
-s16 *fn_1_4DD20(void);
-f32 *fn_1_4DD30(void);
-u8 *fn_1_4DD40(void);
-u8 *fn_1_4DD50(void);
-u8 *fn_1_4DD60(void);
-u8 *fn_1_4DD70(void);
-u8 *fn_1_4DD80(void);
-u8 *fn_1_4DD90(void);
-u16 *fn_1_4DDA0(void);
-u32 *fn_1_4DDB0(void);
-void fn_1_4DDC0(void);
-Sprite *fn_1_4DE04(void);
-void fn_1_4DE44(void);
-void fn_1_4DEC0(void);
-Sprite *fn_1_4DF60(void);
-void fn_1_4E060(void);
-int fn_1_4E0A4(u16 *left, u16 *right);
-void fn_1_4E0F4(void);
-void fn_1_4E220(FontDrawPacket *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-void fn_1_4E500(void);
-void fn_1_4E638(s32 arg);
-void fn_1_4E6F4(void);
-s32 fn_1_4E724(FontDrawPacket *arg);
-s32 fn_1_4E92C(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels);
-s32 fn_1_4EB74(const FontDrawPacket *self);
-s32 fn_1_4EC74(const FontDrawPacket *packet);
-void fn_1_4F724(void);
-s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-void fn_1_4FD64(void);
-void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
-void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy);
-void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
-void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
-void fn_1_51914(const FontDrawPacket *src);
-void fn_1_51990(FontDrawPacket *packet);
-f32 fn_1_519AC(u32 format);
-f32 fn_1_519FC(f32 x);
-f32 fn_1_51AC0(f32 y);
-f32 fn_1_51B84(f32 w);
-f32 fn_1_51BFC(f32 h);
-void fn_1_51C74(fn_1_51C74_FontData *obj);
-void fn_1_51E60(FontDrawPacket *src);
-void fn_1_52070(u32 value);
-void fn_1_52088(void);
-void fn_1_520A0(void);
-void fn_1_520CC(void);
-f32 fn_1_520F8(s32 value);
-f32 fn_1_521B8(s32 value);
-void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex);
-void fn_1_52270(const FontDrawPacket *packet);
-void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1);
-void fn_1_52690(const FontDrawPacket *packet, FontVertex *vertices);
-void fn_1_52718(const FontDrawPacket *packet);
-void fn_1_527B4(void);
-void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...);
-void fn_1_52B68(const FontDrawPacket *arg0, FontVertex *arg1);
-void fn_1_52B8C(const FontDrawPacket *arg0, FontVertex *arg1);
-void fn_1_52BB0(const FontDrawPacket *arg0, FontVertex *arg1);
-void fn_1_52BD4(const FontDrawPacket *arg0, FontVertex *arg1);
-void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2);
-void fn_1_530C8(const FontDrawPacket *arg0, FontVertex *vertices);
-void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
-void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
+void TEXSprPut_Sub(FontDrawPacket *packet);
+void font_apply_style(ShapeParams *params, f32 out[4][3]);
+void font_set_z(f32 value);
+void font_set_scale(f32 value1, f32 value2);
+void font_set_pos(f32 value1, f32 value2);
+void font_set_vertex_callback(FontVertexCallback callback);
+f32 font_get_max_width(const char *text);
+f32 font_get_height(const char *text);
+f32 *sprite_get_object0_x_ptr(void);
+f32 *sprite_get_object0_y_ptr(void);
+f32 *sprite_get_object0_z_ptr(void);
+f32 *sprite_get_object0_scale_x_ptr(void);
+f32 *sprite_get_object0_scale_y_ptr(void);
+s16 *sprite_get_object0_rotation_z_ptr(void);
+f32 *sprite_get_object0_alpha_ptr(void);
+u8 *sprite_get_object0_color_r_ptr(void);
+u8 *sprite_get_object0_color_g_ptr(void);
+u8 *sprite_get_object0_color_b_ptr(void);
+u8 *sprite_get_object0_color_add_r_ptr(void);
+u8 *sprite_get_object0_color_add_g_ptr(void);
+u8 *sprite_get_object0_color_add_b_ptr(void);
+u16 *sprite_get_object0_state_ptr(void);
+u32 *sprite_get_object0_unread_word_ptr(void);
+void sprite_init_objects(void);
+Sprite *sprite_reset_objects(void);
+void sprite_update_objects(void);
+void sprite_draw_objects(void);
+Sprite *sprite_alloc_object(void);
+void sprite_exit_objects(void);
+int sprite_compare_z(u16 *left, u16 *right);
+void sprite_setup_gx(void);
+void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx);
+void sprite_begin_draw(void);
+void sprite_set_projection(s32 perspective);
+void sprite_end_draw(void);
+s32 sprite_draw_now(FontDrawPacket *packet);
+s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels);
+s32 sprite_draw_image(const FontDrawPacket *self);
+s32 sprite_draw_pixels(const FontDrawPacket *packet);
+void sprite_clear_buffer(void);
+s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
+void sprite_draw_buffer(void);
+void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
+void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
+void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
+void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
+void sprite_set_cell_grid(u16 origin_x, u16 origin_y, u16 width, u16 height, u16 columns, u16 rows);
+void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
+void sprite_add_mask(const FontDrawPacket *src);
+void sprite_use_mask(FontDrawPacket *packet);
+f32 sprite_get_format_pixel_size(u32 format);
+f32 sprite_to_viewport_x(f32 x);
+f32 sprite_to_viewport_y(f32 y);
+f32 sprite_to_viewport_width(f32 w);
+f32 sprite_to_viewport_height(f32 h);
+void sprite_object_to_viewport(SpritePlacement *obj);
+void sprite_draw_in_viewport(FontDrawPacket *src);
+void sprite_set_wide_anchor(u32 value);
+void sprite_clear_wide_anchor(void);
+void sprite_save_wide_anchor(void);
+void sprite_restore_wide_anchor(void);
+f32 sprite_get_wide_x(s32 value);
+f32 sprite_get_wide_width(s32 value);
+void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
+void sprite_two_color_callback(const FontDrawPacket *packet);
+void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct FontVertex *vertices);
+void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_additive_callback(const FontDrawPacket *packet);
+void sprite_gradient_callback(void);
+void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
+void sprite_round_outline_callback_0deg(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_round_outline_callback_22deg(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_round_outline_callback_45deg(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_round_outline_callback_67deg(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *vertices, s16 angle);
+void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
+void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
 
-void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
-void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
-void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
-void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
-void fn_1_53FE4(void *arg, u8 idx);
-char *fn_1_5415C(u32 number, s32 column);
-char *fn_1_5417C(u32 number);
-char *fn_1_541A8(u32 number, s32 column);
-void fn_1_54278(s32 arg0, s32 arg1);
-void fn_1_5428C(f32 value);
-s32 fn_1_54298(void);
-s32 fn_1_542A8(void);
-f32 fn_1_542B8(void);
+void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
+void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale);
+void sprite_draw_rank_icon(void *packet, u8 idx);
+char *ordinal_get_suffix_for_language(u32 number, s32 column);
+char *ordinal_get_suffix(u32 number);
+char *ordinal_lookup_suffix(u32 number, s32 column);
+void sprite_set_offset(s32 x, s32 y);
+void sprite_set_alpha_scale(f32 value);
+s32 sprite_get_offset_x(void);
+s32 sprite_get_offset_y(void);
+f32 sprite_get_alpha_scale(void);
 
 /* TU B (sprite.c) .bss */
-FontDrawPacket *lbl_1_bss_4C678 = NULL;
-s32 lbl_1_bss_4C67C = 0;
-s32 lbl_1_bss_4C680 = 0;
-s32 lbl_1_bss_4C684 = 0;
-Sprite lbl_1_bss_4C688[64];
-GXTexObj lbl_1_bss_4E688;
-s32 lbl_1_bss_4E6A8;
-s32 lbl_1_bss_4E6AC;
-GXTexObj lbl_1_bss_4E6B0;
-s16 lbl_1_bss_646D4;
-s16 lbl_1_bss_646D6;
-s16 lbl_1_bss_646D8;
-s16 lbl_1_bss_646DA;
-s16 lbl_1_bss_646DC;
-s16 lbl_1_bss_646DE;
-s32 lbl_1_bss_646E0;
-s32 lbl_1_bss_646E4;
-GXTexObj lbl_1_bss_646E8;
+FontDrawPacket *sprite_last_mask = NULL;
+s32 sprite_buf_over_reported = 0;
+s32 sprite_offset_x = 0;
+s32 sprite_offset_y = 0;
+Sprite sprite_objects[64];
+GXTexObj sprite_mask_tex_obj;
+s32 sprite_wide_anchor_enabled;
+s32 sprite_wide_anchor_x;
+GXTexObj sprite_pixels_tex_obj;
+s16 sprite_cell_origin_x;
+s16 sprite_cell_origin_y;
+s16 sprite_cell_width;
+s16 sprite_cell_height;
+s16 sprite_cell_columns;
+s16 sprite_cell_rows;
+s32 sprite_saved_wide_anchor_enabled;
+s32 sprite_saved_wide_anchor_x;
+GXTexObj sprite_callback_tex_obj;
 /* Unknown retail object: 8 bytes of .bss that nothing reads. The next object (ord_tbl.c's table) starts 8 bytes
- * past the end of lbl_1_bss_646E8 in all three regions; in GFZP01 that address is not 16-byte aligned, so these
+ * past the end of sprite_callback_tex_obj in all three regions; in GFZP01 that address is not 16-byte aligned, so these
  * bytes are not padding. */
-u8 lbl_1_bss_64708[8];
-extern FontDrawPacket *lbl_1_data_1C504;
+u8 sprite_unused_8_bytes[8];
+extern FontDrawPacket *sprite_buf;
 
 /* TU B .rodata: the default sprite packet */
-const FontDrawPacket lbl_1_rodata_26F8 = {
+const FontDrawPacket sprite_default_packet = {
     0, 0.0f, 0.0f, 0.1f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 1.0f, 5, 0.0f,
     {0xFF, 0xFF, 0xFF, 0xFF}, {0, 0, 0, 0},
 };
 
-/* fzgx:begin fn_1_4DCD0 */
+/* fzgx:begin sprite_get_object0_x_ptr */
 /* accessors of the first sprite object's packet fields */
 
-f32 *fn_1_4DCD0(void) {
-    return &lbl_1_bss_4C688[0].packet.x;
+f32 *sprite_get_object0_x_ptr(void) {
+    return &sprite_objects[0].packet.x;
 }
-/* fzgx:end fn_1_4DCD0 */
+/* fzgx:end sprite_get_object0_x_ptr */
 
-/* fzgx:begin fn_1_4DCE0 */
-f32 *fn_1_4DCE0(void) {
-    return &lbl_1_bss_4C688[0].packet.y;
+/* fzgx:begin sprite_get_object0_y_ptr */
+f32 *sprite_get_object0_y_ptr(void) {
+    return &sprite_objects[0].packet.y;
 }
-/* fzgx:end fn_1_4DCE0 */
+/* fzgx:end sprite_get_object0_y_ptr */
 
-/* fzgx:begin fn_1_4DCF0 */
-f32 *fn_1_4DCF0(void) {
-    return &lbl_1_bss_4C688[0].packet.z;
+/* fzgx:begin sprite_get_object0_z_ptr */
+f32 *sprite_get_object0_z_ptr(void) {
+    return &sprite_objects[0].packet.z;
 }
-/* fzgx:end fn_1_4DCF0 */
+/* fzgx:end sprite_get_object0_z_ptr */
 
-/* fzgx:begin fn_1_4DD00 */
-f32 *fn_1_4DD00(void) {
-    return &lbl_1_bss_4C688[0].packet.scale_x;
+/* fzgx:begin sprite_get_object0_scale_x_ptr */
+f32 *sprite_get_object0_scale_x_ptr(void) {
+    return &sprite_objects[0].packet.scale_x;
 }
-/* fzgx:end fn_1_4DD00 */
+/* fzgx:end sprite_get_object0_scale_x_ptr */
 
-/* fzgx:begin fn_1_4DD10 */
-f32 *fn_1_4DD10(void) {
-    return &lbl_1_bss_4C688[0].packet.scale_y;
+/* fzgx:begin sprite_get_object0_scale_y_ptr */
+f32 *sprite_get_object0_scale_y_ptr(void) {
+    return &sprite_objects[0].packet.scale_y;
 }
-/* fzgx:end fn_1_4DD10 */
+/* fzgx:end sprite_get_object0_scale_y_ptr */
 
-/* fzgx:begin fn_1_4DD20 */
-s16 *fn_1_4DD20(void) {
-    return &lbl_1_bss_4C688[0].packet.rotation_z;
+/* fzgx:begin sprite_get_object0_rotation_z_ptr */
+s16 *sprite_get_object0_rotation_z_ptr(void) {
+    return &sprite_objects[0].packet.rotation_z;
 }
-/* fzgx:end fn_1_4DD20 */
+/* fzgx:end sprite_get_object0_rotation_z_ptr */
 
-/* fzgx:begin fn_1_4DD30 */
-f32 *fn_1_4DD30(void) {
-    return &lbl_1_bss_4C688[0].packet.alpha;
+/* fzgx:begin sprite_get_object0_alpha_ptr */
+f32 *sprite_get_object0_alpha_ptr(void) {
+    return &sprite_objects[0].packet.alpha;
 }
-/* fzgx:end fn_1_4DD30 */
+/* fzgx:end sprite_get_object0_alpha_ptr */
 
-/* fzgx:begin fn_1_4DD40 */
-u8 *fn_1_4DD40(void) {
-    return &lbl_1_bss_4C688[0].packet.color.r;
+/* fzgx:begin sprite_get_object0_color_r_ptr */
+u8 *sprite_get_object0_color_r_ptr(void) {
+    return &sprite_objects[0].packet.color.r;
 }
-/* fzgx:end fn_1_4DD40 */
+/* fzgx:end sprite_get_object0_color_r_ptr */
 
-/* fzgx:begin fn_1_4DD50 */
-u8 *fn_1_4DD50(void) {
-    return &lbl_1_bss_4C688[0].packet.color.g;
+/* fzgx:begin sprite_get_object0_color_g_ptr */
+u8 *sprite_get_object0_color_g_ptr(void) {
+    return &sprite_objects[0].packet.color.g;
 }
-/* fzgx:end fn_1_4DD50 */
+/* fzgx:end sprite_get_object0_color_g_ptr */
 
-/* fzgx:begin fn_1_4DD60 */
-u8 *fn_1_4DD60(void) {
-    return &lbl_1_bss_4C688[0].packet.color.b;
+/* fzgx:begin sprite_get_object0_color_b_ptr */
+u8 *sprite_get_object0_color_b_ptr(void) {
+    return &sprite_objects[0].packet.color.b;
 }
-/* fzgx:end fn_1_4DD60 */
+/* fzgx:end sprite_get_object0_color_b_ptr */
 
-/* fzgx:begin fn_1_4DD70 */
-u8 *fn_1_4DD70(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add.r;
+/* fzgx:begin sprite_get_object0_color_add_r_ptr */
+u8 *sprite_get_object0_color_add_r_ptr(void) {
+    return &sprite_objects[0].packet.color_add.r;
 }
-/* fzgx:end fn_1_4DD70 */
+/* fzgx:end sprite_get_object0_color_add_r_ptr */
 
-/* fzgx:begin fn_1_4DD80 */
-u8 *fn_1_4DD80(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add.g;
+/* fzgx:begin sprite_get_object0_color_add_g_ptr */
+u8 *sprite_get_object0_color_add_g_ptr(void) {
+    return &sprite_objects[0].packet.color_add.g;
 }
-/* fzgx:end fn_1_4DD80 */
+/* fzgx:end sprite_get_object0_color_add_g_ptr */
 
-/* fzgx:begin fn_1_4DD90 */
-u8 *fn_1_4DD90(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add.b;
+/* fzgx:begin sprite_get_object0_color_add_b_ptr */
+u8 *sprite_get_object0_color_add_b_ptr(void) {
+    return &sprite_objects[0].packet.color_add.b;
 }
-/* fzgx:end fn_1_4DD90 */
+/* fzgx:end sprite_get_object0_color_add_b_ptr */
 
-/* fzgx:begin fn_1_4DDA0 */
-u16 *fn_1_4DDA0(void) {
-    return &lbl_1_bss_4C688[0].unk_6;
+/* fzgx:begin sprite_get_object0_state_ptr */
+u16 *sprite_get_object0_state_ptr(void) {
+    return &sprite_objects[0].state;
 }
-/* fzgx:end fn_1_4DDA0 */
+/* fzgx:end sprite_get_object0_state_ptr */
 
-/* fzgx:begin fn_1_4DDB0 */
-u32 *fn_1_4DDB0(void) {
-    return &lbl_1_bss_4C688[0].unk_60;
+/* fzgx:begin sprite_get_object0_unread_word_ptr */
+u32 *sprite_get_object0_unread_word_ptr(void) {
+    return &sprite_objects[0].car_index;
 }
-/* fzgx:end fn_1_4DDB0 */
+/* fzgx:end sprite_get_object0_unread_word_ptr */
 
-/* fzgx:begin fn_1_4DDC0 */
-void fn_1_4DDC0(void) {
-    Sprite *sprite = lbl_1_bss_4C688;
+/* fzgx:begin sprite_init_objects */
+void sprite_init_objects(void) {
+    Sprite *sprite = sprite_objects;
     s32 i;
 
     for (i = 0; i < 64; i++, sprite++) {
         sprite->active = 0;
     }
 }
-/* fzgx:end fn_1_4DDC0 */
+/* fzgx:end sprite_init_objects */
 
-/* fzgx:begin fn_1_4DE04 */
-Sprite *fn_1_4DE04(void) {
-    Sprite *sprite = lbl_1_bss_4C688;
+/* fzgx:begin sprite_reset_objects */
+Sprite *sprite_reset_objects(void) {
+    Sprite *sprite = sprite_objects;
     s32 i;
 
     for (i = 0; i < 64; i++, sprite++) {
@@ -423,15 +423,15 @@ Sprite *fn_1_4DE04(void) {
     }
     return sprite;
 }
-/* fzgx:end fn_1_4DE04 */
+/* fzgx:end sprite_reset_objects */
 
-/* fzgx:begin fn_1_4DE44 */
-void fn_1_4DE44(void) {
+/* fzgx:begin sprite_update_objects */
+void sprite_update_objects(void) {
     int i;
     Sprite *sprite;
 
-    if (fn_1_3F164() == 0) {
-        sprite = lbl_1_bss_4C688;
+    if (game_is_paused2() == 0) {
+        sprite = sprite_objects;
         for (i = 0; i < 64; i++, sprite++) {
             if (sprite->active != 0 && sprite->update != NULL) {
                 sprite->update(sprite);
@@ -439,23 +439,23 @@ void fn_1_4DE44(void) {
         }
     }
 }
-/* fzgx:end fn_1_4DE44 */
+/* fzgx:end sprite_update_objects */
 
-/* fzgx:begin fn_1_4DEC0 */
-void fn_1_4DEC0(void) {
+/* fzgx:begin sprite_draw_objects */
+void sprite_draw_objects(void) {
     FontDrawPacket packet;
     void (*draw)(Sprite *);
     s32 i;
     Sprite *sprite;
 
     i = 0;
-    sprite = lbl_1_bss_4C688;
+    sprite = sprite_objects;
     do {
         if (sprite->active != 0) {
             draw = sprite->draw;
             if (draw == NULL) {
                 packet = sprite->packet;
-                fn_1_4F734(&packet);
+                SprToBuf(&packet);
             } else {
                 draw(sprite);
             }
@@ -464,14 +464,14 @@ void fn_1_4DEC0(void) {
         sprite++;
     } while (i < 64);
 }
-/* fzgx:end fn_1_4DEC0 */
+/* fzgx:end sprite_draw_objects */
 
-/* fzgx:begin fn_1_4DF60 */
-Sprite *fn_1_4DF60(void) {
+/* fzgx:begin sprite_alloc_object */
+Sprite *sprite_alloc_object(void) {
     int i;
     Sprite *sprite;
 
-    sprite = lbl_1_bss_4C688;
+    sprite = sprite_objects;
     for (i = 0; i < 64; i++, sprite++) {
         if (sprite->active == 0) {
             break;
@@ -483,34 +483,34 @@ Sprite *fn_1_4DF60(void) {
     }
 
     sprite->active = 1;
-    sprite->packet = lbl_1_rodata_26F8;
-    sprite->unk_6 = 0;
-    sprite->unk_68 = 0;
-    sprite->unk_64 = 0;
-    sprite->unk_60 = 0;
-    sprite->unk_74 = 0.0f;
-    sprite->unk_70 = 0.0f;
-    sprite->unk_6C = 0.0f;
+    sprite->packet = sprite_default_packet;
+    sprite->state = 0;
+    sprite->cleared_word_b = 0;
+    sprite->cleared_word_a = 0;
+    sprite->car_index = 0;
+    sprite->cleared_float_c = 0.0f;
+    sprite->cleared_float_b = 0.0f;
+    sprite->cleared_float_a = 0.0f;
     sprite->draw = NULL;
     sprite->update = NULL;
-    sprite->unk_4 = 0;
+    sprite->cleared_byte = 0;
     return sprite;
 }
-/* fzgx:end fn_1_4DF60 */
+/* fzgx:end sprite_alloc_object */
 
-/* fzgx:begin fn_1_4E060 */
-void fn_1_4E060(void) {
-    Sprite *sprite = lbl_1_bss_4C688;
+/* fzgx:begin sprite_exit_objects */
+void sprite_exit_objects(void) {
+    Sprite *sprite = sprite_objects;
     u32 i;
 
     for (i = 0; i < 64; i++, sprite++) {
         sprite->active = 0;
     }
 }
-/* fzgx:end fn_1_4E060 */
+/* fzgx:end sprite_exit_objects */
 
-/* fzgx:begin fn_1_4E0A4 */
-int fn_1_4E0A4(u16 *left, u16 *right) {
+/* fzgx:begin sprite_compare_z */
+int sprite_compare_z(u16 *left, u16 *right) {
     u16 left_index;
     FontDrawPacket *packets;
     u16 right_index;
@@ -518,7 +518,7 @@ int fn_1_4E0A4(u16 *left, u16 *right) {
     f32 right_value;
 
     left_index = *left;
-    packets = lbl_1_data_1C504;
+    packets = sprite_buf;
     right_index = *right;
 
     left_value = packets[left_index].z;
@@ -531,155 +531,155 @@ int fn_1_4E0A4(u16 *left, u16 *right) {
     }
     return 1;
 }
-/* fzgx:end fn_1_4E0A4 */
+/* fzgx:end sprite_compare_z */
 
-/* fzgx:begin fn_1_4E0F4 */
-void fn_1_4E0F4(void) {
-    fn_800724C8();
-    fn_8007245C(0x2200);
-    fn_80074788(0);
-    fn_80074660(1);
-    fn_80073678(1);
-    fn_80073898(0);
-    fn_80073C6C(0);
-    fn_800745A4(0, 1, 4, 0x3c, 0, 0x7d);
-    fn_800734A8(0, 0, 0, 0xff);
-    fn_80072AB0(0, 0, 0);
-    fn_80072C24(0, 0xf, 2, 8, 4);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 1, 4, 2);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_80074918(1, 7, 0);
-    fn_800728A8(1, 4, 5, 0);
-    fn_800720B0(0);
-    fn_80072864(2);
+/* fzgx:begin sprite_setup_gx */
+void sprite_setup_gx(void) {
+    gxutil_draw_noop();
+    gxutil_set_vtx_desc_direct(0x2200);
+    gx_cache_set_num_chans(0);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_ind_stages(0);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_tev_order(0, 0, 0, 0xff);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_color_in(0, 0xf, 2, 8, 4);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 1, 4, 2);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_z_mode(1, 7, 0);
+    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_cull_mode(2);
 }
-/* fzgx:end fn_1_4E0F4 */
+/* fzgx:end sprite_setup_gx */
 
-/* fzgx:begin fn_1_4E220 */
-void fn_1_4E220(FontDrawPacket *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+/* fzgx:begin sprite_load_mask_stage */
+void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx) {
     Mtx mtx;
-    u32 v1;
-    s32 v2;
+    u32 tex_coord_id;
+    s32 tex_mtx_id;
     u32 image;
     BitmapImages *images;
-    u32 v7;
+    u32 stage_id;
     f32 size;
     f32 width;
     f32 height;
 
-    lbl_8006D7F4(arg0->x, arg0->y, 0.0f);
-    lbl_8006E15C(arg0->scale_x, arg0->scale_y, 1.0f);
-    if (arg0->rotation_z != 0) {
-        mathutil_mtxA_rotate_z(arg0->rotation_z);
+    mathutil_mtxA_from_translate_xyz(mask->x, mask->y, 0.0f);
+    mathutil_mtxA_scale_xyz(mask->scale_x, mask->scale_y, 1.0f);
+    if (mask->rotation_z != 0) {
+        mathutil_mtxA_rotate_z(mask->rotation_z);
     }
-    lbl_8006DD7C();
-    lbl_8006DB74(&mtx);
-    v1 = arg2 & 0xFF;
-    v2 = arg4 & 0xFF;
-    fn_800745A4(v1, 1, 4, v2, 0, 125);
-    GXLoadTexMtxImm(&mtx, v2, 1);
-    if (arg0->flags & 0x800000) {
-        size = fn_1_519AC(arg0->format);
-        width = arg0->width;
-        height = arg0->height;
+    mathutil_mtxA_invert();
+    mathutil_mtxA_to_mtx(&mtx);
+    tex_coord_id = tex_coord & 0xFF;
+    tex_mtx_id = tex_mtx & 0xFF;
+    gx_cache_set_tex_coord_gen2(tex_coord_id, 1, 4, tex_mtx_id, 0, 125);
+    GXLoadTexMtxImm(&mtx, tex_mtx_id, 1);
+    if (mask->flags & 0x800000) {
+        size = sprite_get_format_pixel_size(mask->format);
+        width = mask->width;
+        height = mask->height;
         size = width * size;
         size = height * size;
-        DCFlushRange(arg0->pixels, (u32)size);
+        DCFlushRange(mask->pixels, (u32)size);
         {
-            u32 w = arg0->width, h = arg0->height;
-            GXInitTexObj(&lbl_1_bss_4E688, arg0->pixels, w, h, (GXTexFmt)arg0->format, GX_CLAMP, GX_CLAMP, 0);
+            u32 w = mask->width, h = mask->height;
+            GXInitTexObj(&sprite_mask_tex_obj, mask->pixels, w, h, (GXTexFmt)mask->format, GX_CLAMP, GX_CLAMP, 0);
         }
-        fn_80073778(&lbl_1_bss_4E688, arg3 & 0xFF);
+        gx_cache_load_tex_obj(&sprite_mask_tex_obj, tex_map & 0xFF);
     } else {
-        image = arg0->image;
-        images = lbl_1_data_FCD4[(image >> 8) & 0xFFFF].images;
-        if (!(0.0f != arg0->scale_x && 0.0f != arg0->scale_y && images != 0)) {
+        image = mask->image;
+        images = bitmap_records[(image >> 8) & 0xFFFF].images;
+        if (!(0.0f != mask->scale_x && 0.0f != mask->scale_y && images != 0)) {
             return;
         } else {
-            fn_80073778(images->textures[image & 0xFF], arg3 & 0xFF);
+            gx_cache_load_tex_obj(images->textures[image & 0xFF], tex_map & 0xFF);
         }
     }
-    v7 = arg1 & 0xFF;
-    fn_80073C6C(v7);
-    fn_800734A8(v7, v1, arg3 & 0xFF, 255);
-    if ((GXTexFmt)arg0->format == GX_TF_I4 || (GXTexFmt)arg0->format == GX_TF_I8) {
-        fn_80072C24(v7, 15, 15, 15, 0);
-        fn_80072D64(v7, 0, 0, 0, 1, 0);
-        fn_80072CC4(v7, 7, 0, 4, 7);
-        fn_80072E20(v7, 0, 0, 0, 1, 0);
+    stage_id = tev_stage & 0xFF;
+    gx_cache_set_tev_direct(stage_id);
+    gx_cache_set_tev_order(stage_id, tex_coord_id, tex_map & 0xFF, 255);
+    if ((GXTexFmt)mask->format == GX_TF_I4 || (GXTexFmt)mask->format == GX_TF_I8) {
+        gx_cache_set_tev_color_in(stage_id, 15, 15, 15, 0);
+        gx_cache_set_tev_color_op(stage_id, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(stage_id, 7, 0, 4, 7);
+        gx_cache_set_tev_alpha_op(stage_id, 0, 0, 0, 1, 0);
     } else {
-        fn_800729B0(2, 0, 0, 0, 0);
-        fn_80072AB0(v7, 0, 2);
-        fn_80072C24(v7, 8, 15, 0, 15);
-        fn_80072D64(v7, 8, 0, 0, 1, 0);
-        fn_80072CC4(v7, 4, 7, 0, 7);
-        fn_80072E20(v7, 14, 0, 0, 1, 0);
+        gx_cache_set_tev_swap_mode_table(2, 0, 0, 0, 0);
+        gx_cache_set_tev_swap_mode(stage_id, 0, 2);
+        gx_cache_set_tev_color_in(stage_id, 8, 15, 0, 15);
+        gx_cache_set_tev_color_op(stage_id, 8, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(stage_id, 4, 7, 0, 7);
+        gx_cache_set_tev_alpha_op(stage_id, 14, 0, 0, 1, 0);
     }
 }
-/* fzgx:end fn_1_4E220 */
+/* fzgx:end sprite_load_mask_stage */
 
-/* fzgx:begin fn_1_4E500 */
-void fn_1_4E500(void) {
+/* fzgx:begin sprite_begin_draw */
+void sprite_begin_draw(void) {
     save_perspective();
-    fn_1_4E0F4();
-    lbl_8006D758();
-    fn_80072558();
+    sprite_setup_gx();
+    mathutil_mtxA_from_identity();
+    gxutil_load_pos_nrm_mtxA();
 }
-/* fzgx:end fn_1_4E500 */
+/* fzgx:end sprite_begin_draw */
 
-/* fzgx:begin fn_1_4E638 */
-void fn_1_4E638(s32 arg) {
+/* fzgx:begin sprite_set_projection */
+void sprite_set_projection(s32 perspective) {
 
-    if (arg != 0) {
-        C_MTXPerspective( (void *)((f32 *)(lbl_801A6D00->unk_c8)),
+    if (perspective != 0) {
+        C_MTXPerspective( (void *)((f32 *)(av_system_mathutil_data->projection)),
                     55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
-        fn_800737E4(lbl_801A6D00->unk_c8, 0);
+        gx_cache_set_projection(av_system_mathutil_data->projection, 0);
     } else {
-        C_MTXOrtho(lbl_801A6D00->unk_c8,
+        C_MTXOrtho(av_system_mathutil_data->projection,
                     0.0f, 480.0f, 0.0f, 640.0f,
                     0.0f, 90000.0f);
-        fn_800737E4(lbl_801A6D00->unk_c8, 1);
+        gx_cache_set_projection(av_system_mathutil_data->projection, 1);
     }
 }
-/* fzgx:end fn_1_4E638 */
+/* fzgx:end sprite_set_projection */
 
-/* fzgx:begin fn_1_4E6F4 */
-void fn_1_4E6F4(void) {
+/* fzgx:begin sprite_end_draw */
+void sprite_end_draw(void) {
     restore_perspective();
-    fn_80074918(1, 3, 1);
+    gx_cache_set_z_mode(1, 3, 1);
 }
-/* fzgx:end fn_1_4E6F4 */
+/* fzgx:end sprite_end_draw */
 
-/* fzgx:begin fn_1_4E724 */
-s32 fn_1_4E724(FontDrawPacket *arg) {
-    FontDrawPacket local = *arg;
+/* fzgx:begin sprite_draw_now */
+s32 sprite_draw_now(FontDrawPacket *packet) {
+    FontDrawPacket local = *packet;
     s32 ret;
 
-    fn_1_4E500();
+    sprite_begin_draw();
 
-    if (lbl_1_bss_4E6A8 != 0) {
+    if (sprite_wide_anchor_enabled != 0) {
         local.flags |= 0x08000000;
-        local.depth = lbl_1_bss_4E6AC;
+        local.wide_anchor_x = sprite_wide_anchor_x;
     }
 
-    lbl_801A6D00->unk_197 = 0xff;
+    av_system_mathutil_data->projectionKind = 0xff;
 
     if (local.flags & 0x00800000) {
-        ret = fn_1_4EC74(&local);
+        ret = sprite_draw_pixels(&local);
     } else {
-        ret = fn_1_4EB74(&local);
+        ret = sprite_draw_image(&local);
     }
 
     restore_perspective();
-    fn_80074918(1, 3, 1);
+    gx_cache_set_z_mode(1, 3, 1);
 
     return ret;
 }
-/* fzgx:end fn_1_4E724 */
+/* fzgx:end sprite_draw_now */
 
-/* fzgx:begin fn_1_4E92C */
-s32 fn_1_4E92C(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels) {
+/* fzgx:begin sprite_draw_pixels_now */
+s32 sprite_draw_pixels_now(const FontDrawPacket *src, u32 format, s16 width, s16 height, void *pixels) {
     FontDrawPacket packet = *src;
 
     packet.format = format;
@@ -687,12 +687,12 @@ s32 fn_1_4E92C(const FontDrawPacket *src, u32 format, s16 width, s16 height, voi
     packet.width = width;
     packet.height = height;
     packet.pixels = pixels;
-    return fn_1_4E724(&packet);
+    return sprite_draw_now(&packet);
 }
-/* fzgx:end fn_1_4E92C */
+/* fzgx:end sprite_draw_pixels_now */
 
-/* fzgx:begin fn_1_4EB74 */
-s32 fn_1_4EB74(const FontDrawPacket *self) {
+/* fzgx:begin sprite_draw_image */
+s32 sprite_draw_image(const FontDrawPacket *self) {
     u32 index;
     BitmapImageInfo *info;
     f32 x;
@@ -702,43 +702,43 @@ s32 fn_1_4EB74(const FontDrawPacket *self) {
         return 0;
     }
 
-    fn_1_159588(self->image);
+    bitmap_cache_load(self->image);
 
     index = (self->image >> 8) & 0xffff;
-    if (lbl_1_data_FCD4[index].loaded == 0) {
+    if (bitmap_records[index].loaded == 0) {
         return 0;
     }
 
-    info = &lbl_1_data_FCD4[index].images->info[self->image & 0xff];
+    info = &bitmap_records[index].images->info[self->image & 0xff];
     x = info->width;
     y = info->height;
-    fn_80073778((void *)(lbl_1_data_FCD4[index].images->textures[self->image & 0xff]), 0);
-    fn_1_4EDAC((FontDrawPacket *)self, x, y);
+    gx_cache_load_tex_obj((void *)(bitmap_records[index].images->textures[self->image & 0xff]), 0);
+    sprite_draw_quad((FontDrawPacket *)self, x, y);
     return 1;
 }
-/* fzgx:end fn_1_4EB74 */
+/* fzgx:end sprite_draw_image */
 
-/* fzgx:begin fn_1_4EC74 */
+/* fzgx:begin sprite_draw_pixels */
 /* the const packet lets MWCC (GC/2.x) load packet->flags ahead of the r31 save, as retail does */
 
-s32 fn_1_4EC74(const FontDrawPacket *packet) {
+s32 sprite_draw_pixels(const FontDrawPacket *packet) {
     if (packet->flags & 0x2000000) {
         return 0;
     }
     DCFlushRange(packet->pixels,
-                 (packet->height * (packet->width * fn_1_519AC(packet->format))));
+                 (packet->height * (packet->width * sprite_get_format_pixel_size(packet->format))));
     {
         u32 width = packet->width, height = packet->height;
-        GXInitTexObj(&lbl_1_bss_4E6B0, packet->pixels, width, height, packet->format, 0, 0, 0);
+        GXInitTexObj(&sprite_pixels_tex_obj, packet->pixels, width, height, packet->format, 0, 0, 0);
     }
-    GXInitTexObjLOD(&lbl_1_bss_4E6B0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    fn_80073778(&lbl_1_bss_4E6B0, 0);
-    fn_1_4EDAC((FontDrawPacket *)packet, packet->width, packet->height);
+    GXInitTexObjLOD(&sprite_pixels_tex_obj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    gx_cache_load_tex_obj(&sprite_pixels_tex_obj, 0);
+    sprite_draw_quad((FontDrawPacket *)packet, packet->width, packet->height);
     return 1;
 }
-/* fzgx:end fn_1_4EC74 */
+/* fzgx:end sprite_draw_pixels */
 
-/* fzgx:begin fn_1_4EDAC */
+/* fzgx:begin sprite_draw_quad */
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
@@ -750,158 +750,158 @@ static inline void draw_vertex(Vec3 *v, f32 u, f32 t) {
     GXTexCoord2f32(u, t);
 }
 
-static inline u32 draw_perspective(FontDrawPacket *packet) {
+static inline u32 sprite_is_perspective(FontDrawPacket *packet) {
     u32 result = (packet->flags >> 18) & 1;
     return result;
 }
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
-    MathutilData *v0;
-    f32 v1;
-    Vec3 *v2;
+void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_height) {
+    MathutilData *mathutil;
+    f32 zero_or_x;
+    Vec3 *corners;
     u8 perspective;
-    f32 y, depth, u0, u1, t0, t1;
+    f32 y, depth, u0, u1, v0, v1;
     GXColor add_color, color;
     u32 flags;
-    DrawFields *packet = (DrawFields *)arg0;
-    perspective = draw_perspective(arg0);
-    v0 = lbl_801A6D00;
-    v1 = 0.0f;
-    v2 = (Vec3 *)v0->unk_98;
-    psvec_fill4(v2, v1);
+    DrawFields *packet = (DrawFields *)sprite_packet;
+    perspective = sprite_is_perspective(sprite_packet);
+    mathutil = av_system_mathutil_data;
+    zero_or_x = 0.0f;
+    corners = (Vec3 *)mathutil->quadCorners;
+    psvec_fill4(corners, zero_or_x);
     if (perspective) {
-        C_MTXPerspective(lbl_801A6D00->unk_c8, 55.0f, get_aspect_ratio(),
+        C_MTXPerspective(av_system_mathutil_data->projection, 55.0f, get_aspect_ratio(),
             0.1f, 90000.0f);
-        fn_800737E4(lbl_801A6D00->unk_c8, 0);
+        gx_cache_set_projection(av_system_mathutil_data->projection, 0);
     } else {
-        C_MTXOrtho(lbl_801A6D00->unk_c8, v1, 480.0f,
-            v1, 640.0f, v1, 90000.0f);
-        fn_800737E4(lbl_801A6D00->unk_c8, 1);
+        C_MTXOrtho(av_system_mathutil_data->projection, zero_or_x, 480.0f,
+            zero_or_x, 640.0f, zero_or_x, 90000.0f);
+        gx_cache_set_projection(av_system_mathutil_data->projection, 1);
     }
-    flags = arg0->flags;
-    lbl_801A6D00->unk_197 = perspective;
-    if ((flags & 0x1000000) && packet->texture) {
-        fn_80074660(2);
-        fn_80073678(2);
-        fn_1_4E220((void *)packet->texture, 1, 1, 1, 0x21);
+    flags = sprite_packet->flags;
+    av_system_mathutil_data->projectionKind = perspective;
+    if ((flags & 0x1000000) && packet->mask) {
+        gx_cache_set_num_tex_gens(2);
+        gx_cache_set_num_tev_stages(2);
+        sprite_load_mask_stage((void *)packet->mask, 1, 1, 1, 0x21);
     } else {
-        fn_80073678(1);
+        gx_cache_set_num_tev_stages(1);
     }
-    v1 = packet->x;
+    zero_or_x = packet->x;
     y = packet->y;
-    depth = -packet->depth;
+    depth = -packet->z;
     u0 = packet->u0;
     u1 = packet->u1;
-    t0 = packet->v0;
-    t1 = packet->v1;
-    switch (arg0->flags & 3) {
+    v0 = packet->v0;
+    v1 = packet->v1;
+    switch (sprite_packet->flags & 3) {
     case 0:
     case 1:
     default:
-        v2[0].x = v2[2].x = 0.0f;
-        v2[1].x = v2[3].x = arg1;
+        corners[0].x = corners[2].x = 0.0f;
+        corners[1].x = corners[3].x = quad_width;
         break;
     case 2: {
-        f32 right;
-        f32 left;
-        left = -arg1 / 2.0;
-        right = arg1 / 2.0;
-        v2[0].x = v2[2].x = left;
-        v2[1].x = v2[3].x = right;
+        f32 bottom;
+        f32 top;
+        top = -quad_width / 2.0;
+        bottom = quad_width / 2.0;
+        corners[0].x = corners[2].x = top;
+        corners[1].x = corners[3].x = bottom;
         break;
     }
     case 3: {
-        f32 right;
-        f32 left;
-        left = -arg1;
-        right = 0.0f;
-        v2[0].x = v2[2].x = left;
-        v2[1].x = v2[3].x = right;
+        f32 bottom;
+        f32 top;
+        top = -quad_width;
+        bottom = 0.0f;
+        corners[0].x = corners[2].x = top;
+        corners[1].x = corners[3].x = bottom;
         break;
     }
     }
-    switch ((arg0->flags >> 2) & 3) {
+    switch ((sprite_packet->flags >> 2) & 3) {
     case 0:
     case 1:
     default:
-        v2[0].y = v2[1].y = 0.0f;
-        v2[2].y = v2[3].y = arg2;
+        corners[0].y = corners[1].y = 0.0f;
+        corners[2].y = corners[3].y = quad_height;
         break;
     case 2: {
-        f32 right;
-        f32 left;
-        left = -arg2 / 2.0;
-        right = arg2 / 2.0;
-        v2[0].y = v2[1].y = left;
-        v2[2].y = v2[3].y = right;
+        f32 bottom;
+        f32 top;
+        top = -quad_height / 2.0;
+        bottom = quad_height / 2.0;
+        corners[0].y = corners[1].y = top;
+        corners[2].y = corners[3].y = bottom;
         break;
     }
     case 3: {
-        f32 right;
-        f32 left;
-        left = -arg2;
-        right = 0.0f;
-        v2[0].y = v2[1].y = left;
-        v2[2].y = v2[3].y = right;
+        f32 bottom;
+        f32 top;
+        top = -quad_height;
+        bottom = 0.0f;
+        corners[0].y = corners[1].y = top;
+        corners[2].y = corners[3].y = bottom;
         break;
     }
     }
-    if ((arg0->flags & 0x8000000) && (fn_1_A6F1C() == 1 || fn_1_A6F1C() == 2)) {
-        lbl_8006D7F4(packet->pivot, 0.0f, 0.0f);
-        lbl_8006E15C(0.75f, 1.0f, 1.0f);
-        lbl_8006E0B4(v1 - packet->pivot, y, 0.0f);
+    if ((sprite_packet->flags & 0x8000000) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
+        mathutil_mtxA_from_translate_xyz(packet->wide_anchor_x, 0.0f, 0.0f);
+        mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
+        mathutil_mtxA_translate_xyz(zero_or_x - packet->wide_anchor_x, y, 0.0f);
     } else {
-        lbl_8006D7F4(v1, y, 0.0f);
+        mathutil_mtxA_from_translate_xyz(zero_or_x, y, 0.0f);
     }
     if (packet->angle_z)
         mathutil_mtxA_rotate_z((s16)-packet->angle_z);
     if (packet->angle_y)
         mathutil_mtxA_rotate_y((s16)-packet->angle_y);
-    lbl_8006E15C(packet->scale_x, packet->scale_y, 1.0f);
-    lbl_8006E1B0((void *)&v2[0], (void *)&v2[0]);
-    lbl_8006E1B0((void *)&v2[1], (void *)&v2[1]);
-    lbl_8006E1B0((void *)&v2[2], (void *)&v2[2]);
-    lbl_8006E1B0((void *)&v2[3], (void *)&v2[3]);
-    fn_1_492F0((void *)arg0, (void *)v2);
+    mathutil_mtxA_scale_xyz(packet->scale_x, packet->scale_y, 1.0f);
+    mathutil_mtxA_tf_point((void *)&corners[0], (void *)&corners[0]);
+    mathutil_mtxA_tf_point((void *)&corners[1], (void *)&corners[1]);
+    mathutil_mtxA_tf_point((void *)&corners[2], (void *)&corners[2]);
+    mathutil_mtxA_tf_point((void *)&corners[3], (void *)&corners[3]);
+    font_apply_style((void *)sprite_packet, (void *)corners);
     if (perspective) {
         f32 scratch;
         f32 scale;
         f32 cy;
         f32 cx;
         f32 vx;
-        scale = 0.002405626 * packet->depth;
-        vx = v2[0].x;
+        scale = 0.002405626 * packet->z;
+        vx = corners[0].x;
         cx = 320.0f;
         cy = 240.0f;
         scratch = vx - cx;
-        v2[0].x = scratch * scale;
-        scratch = v2[0].y - cy;
-        v2[0].y = -(scratch * scale);
-        scratch = v2[1].x - cx;
-        v2[1].x = scratch * scale;
-        scratch = v2[1].y - cy;
-        v2[1].y = -(scratch * scale);
-        scratch = v2[2].x - cx;
-        v2[2].x = scratch * scale;
-        scratch = v2[2].y - cy;
-        v2[2].y = -(scratch * scale);
-        scratch = v2[3].x - cx;
-        v2[3].x = scratch * scale;
-        scratch = v2[3].y - cy;
-        v2[3].y = -(scratch * scale);
+        corners[0].x = scratch * scale;
+        scratch = corners[0].y - cy;
+        corners[0].y = -(scratch * scale);
+        scratch = corners[1].x - cx;
+        corners[1].x = scratch * scale;
+        scratch = corners[1].y - cy;
+        corners[1].y = -(scratch * scale);
+        scratch = corners[2].x - cx;
+        corners[2].x = scratch * scale;
+        scratch = corners[2].y - cy;
+        corners[2].y = -(scratch * scale);
+        scratch = corners[3].x - cx;
+        corners[3].x = scratch * scale;
+        scratch = corners[3].y - cy;
+        corners[3].y = -(scratch * scale);
     }
-    if (arg0->flags & 0x80000) {
+    if (sprite_packet->flags & 0x80000) {
         u0 = packet->u1;
         u1 = packet->u0;
     }
-    if (arg0->flags & 0x100000) {
-        t0 = packet->v1;
-        t1 = packet->v0;
+    if (sprite_packet->flags & 0x100000) {
+        v0 = packet->v1;
+        v1 = packet->v0;
     }
-    if (!(arg0->flags & 0x800000) && !(arg0->flags & 0x10000000) &&
-        (fn_1_486F8(packet->id) == 0 || fn_1_486F8(packet->id) == 1)) {
+    if (!(sprite_packet->flags & 0x800000) && !(sprite_packet->flags & 0x10000000) &&
+        (bitmap_get_image_format(packet->image) == 0 || bitmap_get_image_format(packet->image) == 1)) {
         color.r = 0;
         color.g = 0;
         color.b = 0;
@@ -920,301 +920,301 @@ void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
         GXSetTevColor(1, color);
         GXSetTevColor(2, packet->add_color);
     }
-    if ((arg0->flags & 0x4000000) && packet->callback)
-        packet->callback(arg0, v2);
+    if ((sprite_packet->flags & 0x4000000) && packet->callback)
+        packet->callback(sprite_packet, corners);
     if (!perspective) {
-        v2[0].z = v2[1].z = v2[2].z = v2[3].z = depth;
+        corners[0].z = corners[1].z = corners[2].z = corners[3].z = depth;
     }
     GXBegin(0x80, 7, 4);
-    draw_vertex(&v2[0], u0, t0);
-    draw_vertex(&v2[1], u1, t0);
-    draw_vertex(&v2[3], u1, t1);
-    draw_vertex(&v2[2], u0, t1);
-    fn_80072AB0(1, 0, 0);
-    if ((arg0->flags & 0x1000000) && packet->texture) {
-        fn_1_4E0F4();
-        fn_80074660(1);
-        fn_80072AB0(1, 0, 0);
+    draw_vertex(&corners[0], u0, v0);
+    draw_vertex(&corners[1], u1, v0);
+    draw_vertex(&corners[3], u1, v1);
+    draw_vertex(&corners[2], u0, v1);
+    gx_cache_set_tev_swap_mode(1, 0, 0);
+    if ((sprite_packet->flags & 0x1000000) && packet->mask) {
+        sprite_setup_gx();
+        gx_cache_set_num_tex_gens(1);
+        gx_cache_set_tev_swap_mode(1, 0, 0);
     }
-    if (arg0->flags & 0x4000000) {
+    if (sprite_packet->flags & 0x4000000) {
         u32 height;
-        fn_1_4E0F4();
-        height = fn_1_A5DB0();
-        fn_80074188(0, 0, fn_1_A5D88(), height);
+        sprite_setup_gx();
+        height = screen_get_xfb_height();
+        gx_cache_set_scissor(0, 0, screen_get_fb_width(), height);
     }
 }
-/* fzgx:end fn_1_4EDAC */
+/* fzgx:end sprite_draw_quad */
 
-/* fzgx:begin fn_1_4F724 */
+/* fzgx:begin sprite_clear_buffer */
 /* sprite packet buffer */
 #define SPRITE_CAPACITY VERSION_SELECT(0x400, 0x600, 0x400)
-FontDrawPacket lbl_1_bss_4E6D0[SPRITE_CAPACITY];
-u32 lbl_1_data_1C500 = SPRITE_CAPACITY;
-FontDrawPacket *lbl_1_data_1C504 = lbl_1_bss_4E6D0;
-f32 lbl_1_data_1C508 = 1.0f;
-u16 lbl_1_bss_646D0;
-u16 lbl_1_bss_646D2;
+FontDrawPacket sprite_default_buf[SPRITE_CAPACITY];
+u32 sprite_buf_capacity = SPRITE_CAPACITY;
+FontDrawPacket *sprite_buf = sprite_default_buf;
+f32 sprite_alpha_scale = 1.0f;
+u16 sprite_saved_buf_count;
+u16 sprite_buf_count;
 
 /* Switches to another packet buffer; the default one must be active. The USA and Japan links strip this
    function and the next one, which only PAL calls. */
 void SprBufChg(FontDrawPacket *packets, u32 capacity) {
-    if (lbl_1_data_1C504 != lbl_1_bss_4E6D0) {
+    if (sprite_buf != sprite_default_buf) {
         OSPanic("sprite.c", 889, "You must do SprBufUnChg() before using SprBufChg()");
     }
-    lbl_1_bss_646D0 = lbl_1_bss_646D2;
-    lbl_1_data_1C504 = packets;
-    lbl_1_bss_646D2 = 0;
-    lbl_1_data_1C500 = capacity;
+    sprite_saved_buf_count = sprite_buf_count;
+    sprite_buf = packets;
+    sprite_buf_count = 0;
+    sprite_buf_capacity = capacity;
 }
 
 /* Goes back to the default buffer and the packet count it had. */
 void SprBufUnChg(void) {
-    lbl_1_data_1C504 = lbl_1_bss_4E6D0;
-    lbl_1_bss_646D2 = lbl_1_bss_646D0;
-    lbl_1_data_1C500 = SPRITE_CAPACITY;
+    sprite_buf = sprite_default_buf;
+    sprite_buf_count = sprite_saved_buf_count;
+    sprite_buf_capacity = SPRITE_CAPACITY;
 }
 
-// Clear the font state value before the next initialization.
+// Drop all buffered sprites.
 
-void fn_1_4F724(void) {
-    lbl_1_bss_646D2 = 0;
+void sprite_clear_buffer(void) {
+    sprite_buf_count = 0;
 }
-/* fzgx:end fn_1_4F724 */
+/* fzgx:end sprite_clear_buffer */
 
-/* fzgx:begin fn_1_4F734 */
-int fn_1_4F734(FontDrawPacket *input) {
+/* fzgx:begin SprToBuf */
+int SprToBuf(FontDrawPacket *input) {
     if (input->image >= 0xffff0000u)
         return 0;
     if (input->flags & 0x20000) {
-        return fn_1_4E724(input);
+        return sprite_draw_now(input);
     } else {
-        u16 count = lbl_1_bss_646D2;
+        u16 count = sprite_buf_count;
         FontDrawPacket *dst;
-        if (count >= lbl_1_data_1C500) {
-            if (!lbl_1_bss_4C67C) {
+        if (count >= sprite_buf_capacity) {
+            if (!sprite_buf_over_reported) {
                 OSReport("*** SprToBuf : SPRITE BUFFER OVER !! ***\n");
-                lbl_1_bss_4C67C = 1;
+                sprite_buf_over_reported = 1;
             }
             return 0;
         }
-        dst = &lbl_1_data_1C504[count];
-        fn_80008BA8(dst, input, 0x58);
-        dst->x += fn_1_54298();
-        dst->y += fn_1_542A8();
-        dst->alpha *= fn_1_542B8();
-        if (lbl_1_bss_4E6A8) {
+        dst = &sprite_buf[count];
+        mem_util_copy(dst, input, 0x58);
+        dst->x += sprite_get_offset_x();
+        dst->y += sprite_get_offset_y();
+        dst->alpha *= sprite_get_alpha_scale();
+        if (sprite_wide_anchor_enabled) {
             dst->flags |= 0x08000000;
-            dst->depth = lbl_1_bss_4E6AC;
+            dst->wide_anchor_x = sprite_wide_anchor_x;
         }
-        lbl_1_bss_646D2++;
+        sprite_buf_count++;
         return 1;
     }
 }
-/* fzgx:end fn_1_4F734 */
+/* fzgx:end SprToBuf */
 
-/* fzgx:begin fn_1_4FC50 */
-s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels) {
+/* fzgx:begin sprite_add_pixels */
+s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels) {
     FontDrawPacket *entry;
     u16 index;
 
     if (obj->image >= 0xffff0000) {
         return 0;
     }
-    index = lbl_1_bss_646D2;
-    if (index >= lbl_1_data_1C500) {
+    index = sprite_buf_count;
+    if (index >= sprite_buf_capacity) {
         return 0;
     }
 
-    entry = &lbl_1_data_1C504[index];
-    fn_80008BA8(entry, obj, 0x58);
+    entry = &sprite_buf[index];
+    mem_util_copy(entry, obj, 0x58);
     entry->flags |= (u32)1 << 23;
     entry->format = format;
     entry->width = width;
     entry->height = height;
     entry->pixels = pixels;
 
-    if (lbl_1_bss_4E6A8 != 0) {
+    if (sprite_wide_anchor_enabled != 0) {
         entry->flags |= (u32)1 << 27;
-        entry->depth = lbl_1_bss_4E6AC;
+        entry->wide_anchor_x = sprite_wide_anchor_x;
     }
 
-    lbl_1_bss_646D2++;
+    sprite_buf_count++;
     return 1;
 }
-/* fzgx:end fn_1_4FC50 */
+/* fzgx:end sprite_add_pixels */
 
-/* fzgx:begin fn_1_4FD64 */
-void fn_1_4FD64(void) {
+/* fzgx:begin sprite_draw_buffer */
+void sprite_draw_buffer(void) {
     u16 *a;
     s32 i;
-    a = lbl_801A66CC->unk_8B8;
-    for (i = 0; i < lbl_1_bss_646D2; i++) {
+    a = game_scene_work->sorted_packets;
+    for (i = 0; i < sprite_buf_count; i++) {
         a[i] = i;
     }
-    qsort(a, lbl_1_bss_646D2, 2, (int (*)(const void *, const void *))fn_1_4E0A4);
-    fn_1_4E500();
-    lbl_801A6D00->unk_197 = 0xFF;
-    for (i = 0; i < lbl_1_bss_646D2; i++) {
-        FontDrawPacket *e = &lbl_1_data_1C504[a[i]];
+    qsort(a, sprite_buf_count, 2, (int (*)(const void *, const void *))sprite_compare_z);
+    sprite_begin_draw();
+    av_system_mathutil_data->projectionKind = 0xFF;
+    for (i = 0; i < sprite_buf_count; i++) {
+        FontDrawPacket *e = &sprite_buf[a[i]];
         if (e->flags & 0x2000000) continue;
         if (e->flags & 0x400000) {
-            fn_1_48D80(e);
+            TEXSprPut_Sub(e);
         } else if (e->flags & 0x800000) {
-            fn_1_4EC74(e);
+            sprite_draw_pixels(e);
         } else {
-            fn_1_4EB74(e);
+            sprite_draw_image(e);
         }
     }
     restore_perspective();
-    fn_80074918(1, 3, 1);
-    lbl_1_bss_646D2 = 0;
+    gx_cache_set_z_mode(1, 3, 1);
+    sprite_buf_count = 0;
 }
-/* fzgx:end fn_1_4FD64 */
+/* fzgx:end sprite_draw_buffer */
 
-/* fzgx:begin fn_1_50164 */
-void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b) {
-    fn_1_50190(packet, width, height, a, a, b, b);
+/* fzgx:begin sprite_draw_nine_slice */
+void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b) {
+    sprite_draw_nine_slice_margins(packet, width, height, a, a, b, b);
 }
-/* fzgx:end fn_1_50164 */
+/* fzgx:end sprite_draw_nine_slice */
 
-/* fzgx:begin fn_1_50190 */
+/* fzgx:begin sprite_draw_nine_slice_margins */
 
-void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     FontDrawPacket part;
-    f32 temp_f31;
-    f32 var_f30;
-    f32 temp_f29;
-    f32 temp_f28;
-    f32 temp_f27;
-    f32 temp_f26;
-    f32 temp_f25;
-    f32 temp_f28_2;
-    f32 temp_f30_2;
+    f32 center_x;
+    f32 top_y;
+    f32 center_scale_x;
+    f32 center_scale_y;
+    f32 src_right_x;
+    f32 center_width_or_right_x;
+    f32 src_center_width;
+    f32 src_bottom_y;
+    f32 bottom_y;
     f32 half;
-    f32 temp_f24;
-    f32 temp_f23;
+    f32 src_center_height;
+    f32 image_width;
     f32 inner_h;
-    f32 var_f22;
-    f32 temp_f30;
-    u32 temp_r4;
-    u32 temp_r0;
-    u32 temp_r0_2;
+    f32 left_x;
+    f32 middle_y;
+    u32 flags;
+    u32 x_align;
+    u32 y_align;
 
-    temp_f23 = fn_1_48690(packet->image);
-    temp_f24 = (fn_1_486C4(packet->image) - farg4) - farg5;
-    temp_f25 = (temp_f23 - farg2) - farg3;
-    temp_f26 = (farg0 - farg2) - farg3;
+    image_width = bitmap_get_image_width(packet->image);
+    src_center_height = (bitmap_get_image_height(packet->image) - farg4) - farg5;
+    src_center_width = (image_width - farg2) - farg3;
+    center_width_or_right_x = (farg0 - farg2) - farg3;
     inner_h = (farg1 - farg4) - farg5;
-    if (farg0 <= 0.0f || farg1 <= 0.0f || temp_f25 <= 0.0f || temp_f24 <= 0.0f || temp_f26 <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
+    if (farg0 <= 0.0f || farg1 <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || center_width_or_right_x <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
         return;
     }
     {
-        temp_r4 = packet->flags;
-        temp_r0 = temp_r4 & 3;
-        switch (temp_r0) {
+        flags = packet->flags;
+        x_align = flags & 3;
+        switch (x_align) {
         case 1:
         default:
-            var_f22 = packet->x;
+            left_x = packet->x;
             break;
         case 2:
             half = farg0 / 2.0f;
-            var_f22 = packet->x - half;
+            left_x = packet->x - half;
             break;
         case 3:
-            var_f22 = packet->x - farg0;
+            left_x = packet->x - farg0;
             break;
         }
-        temp_r0_2 = (temp_r4 >> 2U) & 3;
-        switch (temp_r0_2) {
+        y_align = (flags >> 2U) & 3;
+        switch (y_align) {
         case 1:
         default:
-            var_f30 = packet->y;
+            top_y = packet->y;
             break;
         case 2:
             half = farg1 / 2.0f;
-            var_f30 = packet->y - half;
+            top_y = packet->y - half;
             break;
         case 3:
-            var_f30 = packet->y - farg1;
+            top_y = packet->y - farg1;
             break;
         }
         part = *packet;
-        fn_1_51678(&part, packet->image, 0, 0, farg2, farg4);
-        part.x = var_f22;
-        part.y = var_f30;
+        sprite_set_image_rect(&part, packet->image, 0, 0, farg2, farg4);
+        part.x = left_x;
+        part.y = top_y;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, farg2, 0, temp_f25, farg4);
-        temp_f29 = temp_f26;
-        temp_f29 /= temp_f25;
-        part.y = var_f30;
-        temp_f31 = var_f22 + farg2;
+        sprite_set_image_rect(&part, packet->image, farg2, 0, src_center_width, farg4);
+        center_scale_x = center_width_or_right_x;
+        center_scale_x /= src_center_width;
+        part.y = top_y;
+        center_x = left_x + farg2;
         part.flags &= 0xFFFFFFF0;
-        part.x = temp_f31;
-        part.scale_x *= temp_f29;
-        fn_1_4F734(&part);
+        part.x = center_x;
+        part.scale_x *= center_scale_x;
+        SprToBuf(&part);
         part = *packet;
-        temp_f27 = farg2;
-        temp_f27 += temp_f25;
-        fn_1_51678(&part, packet->image, temp_f27, 0, farg3, farg4);
-        temp_f26 = temp_f26 + temp_f31;
-        part.y = var_f30;
-        part.x = temp_f26;
+        src_right_x = farg2;
+        src_right_x += src_center_width;
+        sprite_set_image_rect(&part, packet->image, src_right_x, 0, farg3, farg4);
+        center_width_or_right_x = center_width_or_right_x + center_x;
+        part.y = top_y;
+        part.x = center_width_or_right_x;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, 0, farg4, farg2, temp_f24);
-        temp_f28 = inner_h / temp_f24;
-        part.x = var_f22;
-        temp_f30 = var_f30 + farg4;
+        sprite_set_image_rect(&part, packet->image, 0, farg4, farg2, src_center_height);
+        center_scale_y = inner_h / src_center_height;
+        part.x = left_x;
+        middle_y = top_y + farg4;
         part.flags &= 0xFFFFFFF0;
-        part.y = temp_f30;
-        part.scale_y *= temp_f28;
-        fn_1_4F734(&part);
+        part.y = middle_y;
+        part.scale_y *= center_scale_y;
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, farg2, farg4, temp_f25, temp_f24);
-        part.x = temp_f31;
-        part.y = temp_f30;
-        part.scale_x *= temp_f29;
-        part.scale_y *= temp_f28;
+        sprite_set_image_rect(&part, packet->image, farg2, farg4, src_center_width, src_center_height);
+        part.x = center_x;
+        part.y = middle_y;
+        part.scale_x *= center_scale_x;
+        part.scale_y *= center_scale_y;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, temp_f27, farg4, farg3, temp_f24);
-        part.x = temp_f26;
-        part.y = temp_f30;
-        part.scale_y *= temp_f28;
+        sprite_set_image_rect(&part, packet->image, src_right_x, farg4, farg3, src_center_height);
+        part.x = center_width_or_right_x;
+        part.y = middle_y;
+        part.scale_y *= center_scale_y;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        temp_f28_2 = farg4 + temp_f24;
-        fn_1_51678(&part, packet->image, 0, temp_f28_2, farg2, farg5);
-        temp_f30_2 = inner_h + temp_f30;
-        part.x = var_f22;
-        part.y = temp_f30_2;
+        src_bottom_y = farg4 + src_center_height;
+        sprite_set_image_rect(&part, packet->image, 0, src_bottom_y, farg2, farg5);
+        bottom_y = inner_h + middle_y;
+        part.x = left_x;
+        part.y = bottom_y;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, farg2, temp_f28_2, temp_f25, farg5);
-        part.x = temp_f31;
-        part.y = temp_f30_2;
-        part.scale_x *= temp_f29;
+        sprite_set_image_rect(&part, packet->image, farg2, src_bottom_y, src_center_width, farg5);
+        part.x = center_x;
+        part.y = bottom_y;
+        part.scale_x *= center_scale_x;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
         part = *packet;
-        fn_1_51678(&part, packet->image, temp_f27, temp_f28_2, farg3, farg5);
-        part.x = temp_f26;
-        part.y = temp_f30_2;
+        sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, farg3, farg5);
+        part.x = center_width_or_right_x;
+        part.y = bottom_y;
         part.flags &= 0xFFFFFFF0;
-        fn_1_4F734(&part);
+        SprToBuf(&part);
     }
 }
 
-/* fzgx:end fn_1_50190 */
+/* fzgx:end sprite_draw_nine_slice_margins */
 
-/* fzgx:begin fn_1_508C4 */
-void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
+/* fzgx:begin sprite_draw_tiled */
+void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
     FontDrawPacket work;
     s32 x;
     s32 y;
@@ -1230,8 +1230,8 @@ void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
     y_start = obj->y;
     y_end = (obj->y + dy);
 
-    width = (obj->scale_x * fn_1_48690(obj->image));
-    height = (obj->scale_y * fn_1_486C4(obj->image));
+    width = (obj->scale_x * bitmap_get_image_width(obj->image));
+    height = (obj->scale_y * bitmap_get_image_height(obj->image));
 
     for (y = y_start; y < y_end; y += height) {
         for (x = x_start; x < x_end; x += width) {
@@ -1241,146 +1241,146 @@ void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
             work = *obj;
             h = MIN(y_end - y, height);
             w = MIN(x_end - x, width);
-            fn_1_51678(&work, obj->image, 0, 0, w, h);
+            sprite_set_image_rect(&work, obj->image, 0, 0, w, h);
             work.x = x;
             work.y = y;
-            fn_1_4F734(&work);
+            SprToBuf(&work);
         }
     }
 }
-/* fzgx:end fn_1_508C4 */
+/* fzgx:end sprite_draw_tiled */
 
-/* fzgx:begin fn_1_50A90 */
+/* fzgx:begin sprite_draw_nine_slice_tiled */
 
-#define COPY() (packet = *(FontDrawPacket *)arg0)
+#define COPY() (packet = *(FontDrawPacket *)sprite_packet)
 
-#define SETUP(a,b,c,d) fn_1_51678(&packet, *(u32 *)arg0, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
+#define SETUP(a,b,c,d) sprite_set_image_rect(&packet, *(u32 *)sprite_packet, (s16)(a), (s16)(b), (s16)(c), (s16)(d))
 
-#define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
+#define DRAW() SprToBuf((FontDrawPacket *)&packet)
 
-typedef struct fn_1_50A90_Obj {
-    u32 tex;        /* 0x00 */
+typedef struct NineSlicePacket {
+    u32 image;        /* 0x00 */
     f32 x;          /* 0x04 */
     f32 y;          /* 0x08 */
     u8 pad_0C[0x24];
-    u32 align;      /* 0x30 (48) */
-} fn_1_50A90_Obj;
+    u32 flags;      /* 0x30 (48) */
+} NineSlicePacket;
 
-void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    fn_1_50A90_Obj *obj = (fn_1_50A90_Obj *)arg0;
+void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height) {
+    NineSlicePacket *obj = (NineSlicePacket *)sprite_packet;
     f32 texBottom;
-    u32 v6;
+    u32 dst_height;
     f32 ratioX;
-    u32 v4;
-    s32 v0;
-    u32 v1;
-    u32 v3;
-    u32 v2;
+    u32 dst_width;
+    s32 positive_mask;
+    u32 corner_width;
+    u32 corner_height;
+    u32 min_width;
     f32 posX;
     f32 posRX;
-    u32 v5;
+    u32 min_height;
     f32 texRight;
     f32 rightX;
     f32 bottomY;
     f32 innerX;
     f32 innerY;
     f32 remainderX;
-    f32 endTex;
-    f32 v13;
+    f32 bottomTexY;
+    f32 image_height;
     f32 ratioY;
-    f32 endTexY;
+    f32 rightTexX;
     f32 posRY;
-    f32 v8;
-    u32 v9;
-    u32 v10;
-    u32 v11;
-    f32 v14;
-    f32 v15;
-    f32 v16;
-    f32 v17;
-    f32 v18;
+    f32 image_width;
+    u32 image_height_int;
+    u32 flags;
+    u32 x_align;
+    f32 src_center_width;
+    f32 src_center_height;
+    f32 inner_width;
+    f32 inner_height;
+    f32 left_x;
     f32 y;
     f32 remainderY;
     f32 posY;
     s16 i;
     s16 count;
     FontDrawPacket packet;
-    u16 t0;
-    u16 t1;
-    v0 = ((s32)((-arg1) & ~arg1) >> 31);
-    v1 = (arg1 & v0);
-    v2 = (v1 << 1);
-    v3 = (arg2 & ((s32)((-arg2) & ~arg2) >> 31));
-    v4 = v2;
-    if ((s32)arg3 > (s32)v2) {
-        v4 = arg3;
+    u16 raw_image_width;
+    u16 raw_image_height;
+    positive_mask = ((s32)((-border_width) & ~border_width) >> 31);
+    corner_width = (border_width & positive_mask);
+    min_width = (corner_width << 1);
+    corner_height = (border_height & ((s32)((-border_height) & ~border_height) >> 31));
+    dst_width = min_width;
+    if ((s32)width > (s32)min_width) {
+        dst_width = width;
     }
-    v5 = (v3 << 1);
-    v6 = v5;
-    if ((s32)arg4 > (s32)v5) {
-        v6 = arg4;
+    min_height = (corner_height << 1);
+    dst_height = min_height;
+    if ((s32)height > (s32)min_height) {
+        dst_height = height;
     }
-    t0 = fn_1_48690(*(u32 *)(arg0));
-    v8 = (u32)(t0 & 0xFFFF);
-    t1 = fn_1_486C4(*(u32 *)(arg0));
-    v9 = (t1 & 0xFFFF);
-    v10 = obj->align;
-    v11 = (v10 & 0x3);
-    v13 = v9;
-    v14 = (v8 - (s32)v2);
-    v15 = (v13 - (s32)v5);
-    v16 = (s32)(v4 - v2);
-    v17 = (s32)(v6 - v5);
-    switch (v11) {
+    raw_image_width = bitmap_get_image_width(*(u32 *)(sprite_packet));
+    image_width = (u32)(raw_image_width & 0xFFFF);
+    raw_image_height = bitmap_get_image_height(*(u32 *)(sprite_packet));
+    image_height_int = (raw_image_height & 0xFFFF);
+    flags = obj->flags;
+    x_align = (flags & 0x3);
+    image_height = image_height_int;
+    src_center_width = (image_width - (s32)min_width);
+    src_center_height = (image_height - (s32)min_height);
+    inner_width = (s32)(dst_width - min_width);
+    inner_height = (s32)(dst_height - min_height);
+    switch (x_align) {
     case 1:
-    default: v18 = obj->x; break;
-    case 2: v18 = obj->x - ((s32)v4 / 2); break;
-    case 3: v18 = obj->x - (s32)v4; break;
+    default: left_x = obj->x; break;
+    case 2: left_x = obj->x - ((s32)dst_width / 2); break;
+    case 3: left_x = obj->x - (s32)dst_width; break;
     }
-    switch ((v10 >> 2) & 3) {
+    switch ((flags >> 2) & 3) {
     case 1:
     default: y = obj->y; break;
-    case 2: y = obj->y - ((s32)v6 / 2); break;
-    case 3: y = obj->y - (s32)v6; break;
+    case 2: y = obj->y - ((s32)dst_height / 2); break;
+    case 3: y = obj->y - (s32)dst_height; break;
     }
     COPY();
-    SETUP(0, 0, v1, v3);
-    packet.x = v18;
+    SETUP(0, 0, corner_width, corner_height);
+    packet.x = left_x;
     packet.y = y;
     packet.flags &= ~15;
     DRAW();
 
     COPY();
-    texRight = v8 - (s32)v1;
-    SETUP(texRight, 0, v1, v3);
-    innerX = v18 + (s32)v1;
-    rightX = v16 + innerX;
+    texRight = image_width - (s32)corner_width;
+    SETUP(texRight, 0, corner_width, corner_height);
+    innerX = left_x + (s32)corner_width;
+    rightX = inner_width + innerX;
     packet.x = rightX;
     packet.y = y;
     packet.flags &= ~15;
     DRAW();
 
     COPY();
-    texBottom = v13 - (s32)v3;
-    SETUP(0, texBottom, v1, v3);
-    innerY = y + (s32)v3;
-    bottomY = v17 + innerY;
-    packet.x = v18;
+    texBottom = image_height - (s32)corner_height;
+    SETUP(0, texBottom, corner_width, corner_height);
+    innerY = y + (s32)corner_height;
+    bottomY = inner_height + innerY;
+    packet.x = left_x;
     packet.y = bottomY;
     packet.flags &= ~15;
     DRAW();
 
     COPY();
-    SETUP(texRight, texBottom, v1, v3);
+    SETUP(texRight, texBottom, corner_width, corner_height);
     packet.x = rightX;
     packet.y = bottomY;
     packet.flags &= ~15;
     DRAW();
 
     COPY();
-    SETUP(v1, v3, v14, v15);
-    ratioX = v16 / v14;
-    ratioY = v17 / v15;
+    SETUP(corner_width, corner_height, src_center_width, src_center_height);
+    ratioX = inner_width / src_center_width;
+    ratioY = inner_height / src_center_height;
     packet.x = innerX;
     packet.y = innerY;
     packet.flags &= ~15;
@@ -1388,96 +1388,96 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     packet.scale_y *= ratioY;
     DRAW();
 
-    if ((0.0f) != v16) {
+    if ((0.0f) != inner_width) {
         count = ratioX;
         i = 0;
-        endTex = (s32)v3 + v15;
+        bottomTexY = (s32)corner_height + src_center_height;
         while (i < count) {
             COPY();
-            SETUP(v1, 0, v14, v3);
-            posX = innerX + (f32)(i * v14);
+            SETUP(corner_width, 0, src_center_width, corner_height);
+            posX = innerX + (f32)(i * src_center_width);
             packet.x = posX;
             packet.y = y;
             packet.flags &= ~15;
             DRAW();
             COPY();
-            SETUP(v1, endTex, v14, v3);
+            SETUP(corner_width, bottomTexY, src_center_width, corner_height);
             packet.x = posX;
             packet.y = bottomY;
             packet.flags &= ~15;
             DRAW();
             i++;
         }
-        remainderX = v16 - (f32)(v14 * count);
+        remainderX = inner_width - (f32)(src_center_width * count);
         COPY();
-        SETUP(v1, 0, remainderX, v3);
-        posRX = innerX + (f32)(i * v14);
+        SETUP(corner_width, 0, remainderX, corner_height);
+        posRX = innerX + (f32)(i * src_center_width);
         packet.x = posRX;
         packet.y = y;
         packet.flags &= ~15;
         DRAW();
         COPY();
-        SETUP(v1, endTex, remainderX, v3);
+        SETUP(corner_width, bottomTexY, remainderX, corner_height);
         packet.x = posRX;
         packet.y = bottomY;
         packet.flags &= ~15;
         DRAW();
     }
-    if ((0.0f) != v17) {
+    if ((0.0f) != inner_height) {
         s16 iY;
         s16 countY;
         countY = ratioY;
         iY = 0;
-        endTexY = (s32)v1 + v14;
+        rightTexX = (s32)corner_width + src_center_width;
         while (iY < countY) {
             COPY();
-            SETUP(0, v3, v1, v15);
-            posY = innerY + (f32)(iY * v15);
-            packet.x = v18;
+            SETUP(0, corner_height, corner_width, src_center_height);
+            posY = innerY + (f32)(iY * src_center_height);
+            packet.x = left_x;
             packet.y = posY;
             packet.flags &= ~15;
             DRAW();
             COPY();
-            SETUP(endTexY, v3, v1, v15);
+            SETUP(rightTexX, corner_height, corner_width, src_center_height);
             packet.x = rightX;
             packet.y = posY;
             packet.flags &= ~15;
             DRAW();
             iY++;
         }
-        remainderY = v17 - (f32)(v15 * countY);
+        remainderY = inner_height - (f32)(src_center_height * countY);
         COPY();
-        SETUP(0, v3, v1, remainderY);
-        posRY = innerY + (f32)(iY * v15);
-        packet.x = v18;
+        SETUP(0, corner_height, corner_width, remainderY);
+        posRY = innerY + (f32)(iY * src_center_height);
+        packet.x = left_x;
         packet.y = posRY;
         packet.flags &= ~15;
         DRAW();
         COPY();
-        SETUP(endTexY, v3, v1, remainderY);
+        SETUP(rightTexX, corner_height, corner_width, remainderY);
         packet.x = rightX;
         packet.y = posRY;
         packet.flags &= ~15;
         DRAW();
     }
 }
-/* fzgx:end fn_1_50A90 */
+/* fzgx:end sprite_draw_nine_slice_tiled */
 
-/* fzgx:begin fn_1_51564 */
+/* fzgx:begin sprite_set_cell_grid */
 
-// Update the six halfwords that define the active font state.
+// Describe the grid of cells in an image, for sprite_set_cell.
 
-void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth) {
-    lbl_1_bss_646D4 = first;
-    lbl_1_bss_646D6 = second;
-    lbl_1_bss_646D8 = third;
-    lbl_1_bss_646DA = fourth;
-    lbl_1_bss_646DC = fifth;
-    lbl_1_bss_646DE = sixth;
+void sprite_set_cell_grid(u16 origin_x, u16 origin_y, u16 width, u16 height, u16 columns, u16 rows) {
+    sprite_cell_origin_x = origin_x;
+    sprite_cell_origin_y = origin_y;
+    sprite_cell_width = width;
+    sprite_cell_height = height;
+    sprite_cell_columns = columns;
+    sprite_cell_rows = rows;
 }
-/* fzgx:end fn_1_51564 */
+/* fzgx:end sprite_set_cell_grid */
 
-/* fzgx:begin fn_1_5158C */
+/* fzgx:begin sprite_set_cell */
 static inline int in_range(int value, int lower, int upper)
 {
     if (value > upper) {
@@ -1486,9 +1486,9 @@ static inline int in_range(int value, int lower, int upper)
     return value >= lower;
 }
 
-void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y)
+void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y)
 {
-    int max_x = lbl_1_bss_646DC - 1;
+    int max_x = sprite_cell_columns - 1;
     int max_y;
     int coordinate = x;
     if (!in_range(coordinate, 0, max_x)) {
@@ -1499,7 +1499,7 @@ void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y)
         }
         x = coordinate;
     }
-    max_y = lbl_1_bss_646DE - 1;
+    max_y = sprite_cell_rows - 1;
     coordinate = y;
     if (!in_range(coordinate, 0, max_y)) {
         if (y < 0) {
@@ -1509,19 +1509,19 @@ void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y)
         }
         y = coordinate;
     }
-    fn_1_51678((void *)packet, color, lbl_1_bss_646D4 + x * lbl_1_bss_646D8,
-        lbl_1_bss_646D6 + y * lbl_1_bss_646DA,
-        lbl_1_bss_646D8, lbl_1_bss_646DA);
+    sprite_set_image_rect((void *)packet, image, sprite_cell_origin_x + x * sprite_cell_width,
+        sprite_cell_origin_y + y * sprite_cell_height,
+        sprite_cell_width, sprite_cell_height);
 }
-/* fzgx:end fn_1_5158C */
+/* fzgx:end sprite_set_cell */
 
-/* fzgx:begin fn_1_51678 */
-void fn_1_51678(FontDrawPacket *p, u32 image, s16 x, s16 y, s16 width, s16 height) {
+/* fzgx:begin sprite_set_image_rect */
+void sprite_set_image_rect(FontDrawPacket *p, u32 image, s16 x, s16 y, s16 width, s16 height) {
     f32 inv_height, inv_width;
     s32 texture_height, texture_width;
     p->image = image;
-    texture_height = (s16)fn_1_486C4(image);
-    texture_width = (s16)fn_1_48690(image);
+    texture_height = (s16)bitmap_get_image_height(image);
+    texture_width = (s16)bitmap_get_image_width(image);
     inv_width = 1.0f / texture_width;
     inv_height = 1.0f / texture_height;
     {
@@ -1538,10 +1538,10 @@ void fn_1_51678(FontDrawPacket *p, u32 image, s16 x, s16 y, s16 width, s16 heigh
     p->u1 = inv_width * (x + width);
     p->v1 = inv_height * (y + height);
 }
-/* fzgx:end fn_1_51678 */
+/* fzgx:end sprite_set_image_rect */
 
-/* fzgx:begin fn_1_517EC */
-void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) { f32 inv_height, inv_width;
+/* fzgx:begin sprite_set_rect */
+void sprite_set_rect(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height) { f32 inv_height, inv_width;
     inv_width = 1.0f / texture_width;
     inv_height = 1.0f / texture_height;
     p->scale_x *= width * inv_width;
@@ -1554,27 +1554,27 @@ void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 text
 #undef COPY
 #undef SETUP
 #undef DRAW
-/* fzgx:end fn_1_517EC */
+/* fzgx:end sprite_set_rect */
 
-/* fzgx:begin fn_1_51914 */
-void fn_1_51914(const FontDrawPacket *src) {
+/* fzgx:begin sprite_add_mask */
+void sprite_add_mask(const FontDrawPacket *src) {
     FontDrawPacket packet = *src;
 
-    lbl_1_bss_4C678 = &lbl_1_data_1C504[lbl_1_bss_646D2];
+    sprite_last_mask = &sprite_buf[sprite_buf_count];
     packet.flags |= 0x2000000;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 }
-/* fzgx:end fn_1_51914 */
+/* fzgx:end sprite_add_mask */
 
-/* fzgx:begin fn_1_51990 */
-void fn_1_51990(FontDrawPacket *packet) {
-    packet->secondary = lbl_1_bss_4C678;
+/* fzgx:begin sprite_use_mask */
+void sprite_use_mask(FontDrawPacket *packet) {
+    packet->mask = sprite_last_mask;
     packet->flags |= 0x01000000;
 }
-/* fzgx:end fn_1_51990 */
+/* fzgx:end sprite_use_mask */
 
-/* fzgx:begin fn_1_519AC */
-f32 fn_1_519AC(u32 format) {
+/* fzgx:begin sprite_get_format_pixel_size */
+f32 sprite_get_format_pixel_size(u32 format) {
     switch (format) {
     case 0:
     case 14:
@@ -1599,16 +1599,16 @@ f32 fn_1_519AC(u32 format) {
 /* ordinal suffixes: rows 1st, 2nd, 3rd, nth; one column per language (PAL drops the French one) */
 #define FRENCH_SUFFIX VERSION_SELECT(".", "", ".")
 
-char *font_ordinal_suffix[4][6] = {
+char *ordinal_suffixes[4][6] = {
     {"st", ".", FRENCH_SUFFIX, ".", ".", ""},
     {"nd", ".", FRENCH_SUFFIX, ".", ".", ""},
     {"rd", ".", FRENCH_SUFFIX, ".", ".", ""},
     {"th", ".", FRENCH_SUFFIX, ".", ".", ""},
 };
-/* fzgx:end fn_1_519AC */
+/* fzgx:end sprite_get_format_pixel_size */
 
-/* fzgx:begin fn_1_519FC */
-f32 fn_1_519FC(f32 x) {
+/* fzgx:begin sprite_to_viewport_x */
+f32 sprite_to_viewport_x(f32 x) {
     f32 viewport[6];
     f32 left;
     f32 width;
@@ -1616,12 +1616,12 @@ f32 fn_1_519FC(f32 x) {
     GXGetViewportv(viewport);
     left = viewport[0];
     width = viewport[2];
-    return x * width / fn_1_A5D88() + 640.0f * left / fn_1_A5D88();
+    return x * width / screen_get_fb_width() + 640.0f * left / screen_get_fb_width();
 }
-/* fzgx:end fn_1_519FC */
+/* fzgx:end sprite_to_viewport_x */
 
-/* fzgx:begin fn_1_51AC0 */
-f32 fn_1_51AC0(f32 y) {
+/* fzgx:begin sprite_to_viewport_y */
+f32 sprite_to_viewport_y(f32 y) {
     f32 viewport[6];
     f32 top;
     f32 height;
@@ -1629,135 +1629,135 @@ f32 fn_1_51AC0(f32 y) {
     GXGetViewportv(viewport);
     top = viewport[1];
     height = viewport[3];
-    return y * height / fn_1_A5DB0() + 480.0f * top / fn_1_A5DB0();
+    return y * height / screen_get_xfb_height() + 480.0f * top / screen_get_xfb_height();
 }
-/* fzgx:end fn_1_51AC0 */
+/* fzgx:end sprite_to_viewport_y */
 
-/* fzgx:begin fn_1_51B84 */
-f32 fn_1_51B84(f32 w) {
+/* fzgx:begin sprite_to_viewport_width */
+f32 sprite_to_viewport_width(f32 w) {
     f32 viewport[6];
     f32 width;
 
     GXGetViewportv(viewport);
     width = viewport[2];
-    return w * width / fn_1_A5D88();
+    return w * width / screen_get_fb_width();
 }
-/* fzgx:end fn_1_51B84 */
+/* fzgx:end sprite_to_viewport_width */
 
-/* fzgx:begin fn_1_51BFC */
-f32 fn_1_51BFC(f32 h) {
+/* fzgx:begin sprite_to_viewport_height */
+f32 sprite_to_viewport_height(f32 h) {
     f32 viewport[6];
     f32 height;
 
     GXGetViewportv(viewport);
     height = viewport[3];
-    return h * height / fn_1_A5DB0();
+    return h * height / screen_get_xfb_height();
 }
-/* fzgx:end fn_1_51BFC */
+/* fzgx:end sprite_to_viewport_height */
 
-/* fzgx:begin fn_1_51C74 */
-void fn_1_51C74(fn_1_51C74_FontData *obj) {
-    obj->x = fn_1_519FC(obj->x);
-    obj->y = fn_1_51AC0(obj->y);
-    obj->z = fn_1_51B84(obj->z);
-    obj->w = fn_1_51BFC(obj->w);
+/* fzgx:begin sprite_object_to_viewport */
+void sprite_object_to_viewport(SpritePlacement *obj) {
+    obj->x = sprite_to_viewport_x(obj->x);
+    obj->y = sprite_to_viewport_y(obj->y);
+    obj->scale_x = sprite_to_viewport_width(obj->scale_x);
+    obj->scale_y = sprite_to_viewport_height(obj->scale_y);
 }
-/* fzgx:end fn_1_51C74 */
+/* fzgx:end sprite_object_to_viewport */
 
-/* fzgx:begin fn_1_51E60 */
-void fn_1_51E60(FontDrawPacket *src) {
+/* fzgx:begin sprite_draw_in_viewport */
+void sprite_draw_in_viewport(FontDrawPacket *src) {
     FontDrawPacket packet;
 
     packet = *src;
-    packet.x = fn_1_519FC(packet.x);
-    packet.y = fn_1_51AC0(packet.y);
-    packet.scale_x = fn_1_51B84(packet.scale_x);
-    packet.scale_y = fn_1_51BFC(packet.scale_y);
-    fn_1_4F734(&packet);
+    packet.x = sprite_to_viewport_x(packet.x);
+    packet.y = sprite_to_viewport_y(packet.y);
+    packet.scale_x = sprite_to_viewport_width(packet.scale_x);
+    packet.scale_y = sprite_to_viewport_height(packet.scale_y);
+    SprToBuf(&packet);
 }
-/* fzgx:end fn_1_51E60 */
+/* fzgx:end sprite_draw_in_viewport */
 
-/* fzgx:begin fn_1_52070 */
-void fn_1_52070(u32 value) {
-    lbl_1_bss_4E6A8 = 1;
-    lbl_1_bss_4E6AC = value;
+/* fzgx:begin sprite_set_wide_anchor */
+void sprite_set_wide_anchor(u32 value) {
+    sprite_wide_anchor_enabled = 1;
+    sprite_wide_anchor_x = value;
 }
-/* fzgx:end fn_1_52070 */
+/* fzgx:end sprite_set_wide_anchor */
 
-/* fzgx:begin fn_1_52088 */
-void fn_1_52088(void) {
-    lbl_1_bss_4E6A8 = 0;
-    lbl_1_bss_4E6AC = 0;
+/* fzgx:begin sprite_clear_wide_anchor */
+void sprite_clear_wide_anchor(void) {
+    sprite_wide_anchor_enabled = 0;
+    sprite_wide_anchor_x = 0;
 }
-/* fzgx:end fn_1_52088 */
+/* fzgx:end sprite_clear_wide_anchor */
 
-/* fzgx:begin fn_1_520A0 */
-void fn_1_520A0(void) {
-    u32 value_a;
-    u32 value_b;
+/* fzgx:begin sprite_save_wide_anchor */
+void sprite_save_wide_anchor(void) {
+    u32 anchor_enabled;
+    u32 anchor_x;
 
-    value_a = lbl_1_bss_4E6A8;
-    value_b = lbl_1_bss_4E6AC;
-    lbl_1_bss_646E0 = value_a;
-    lbl_1_bss_646E4 = value_b;
+    anchor_enabled = sprite_wide_anchor_enabled;
+    anchor_x = sprite_wide_anchor_x;
+    sprite_saved_wide_anchor_enabled = anchor_enabled;
+    sprite_saved_wide_anchor_x = anchor_x;
 }
-/* fzgx:end fn_1_520A0 */
+/* fzgx:end sprite_save_wide_anchor */
 
-/* fzgx:begin fn_1_520CC */
-void fn_1_520CC(void) {
-    u32 value_a;
-    u32 value_b;
+/* fzgx:begin sprite_restore_wide_anchor */
+void sprite_restore_wide_anchor(void) {
+    u32 anchor_enabled;
+    u32 anchor_x;
 
-    value_a = lbl_1_bss_646E0;
-    value_b = lbl_1_bss_646E4;
-    lbl_1_bss_4E6A8 = value_a;
-    lbl_1_bss_4E6AC = value_b;
+    anchor_enabled = sprite_saved_wide_anchor_enabled;
+    anchor_x = sprite_saved_wide_anchor_x;
+    sprite_wide_anchor_enabled = anchor_enabled;
+    sprite_wide_anchor_x = anchor_x;
 }
-/* fzgx:end fn_1_520CC */
+/* fzgx:end sprite_restore_wide_anchor */
 
-/* fzgx:begin fn_1_520F8 */
-f32 fn_1_520F8(s32 value) {
+/* fzgx:begin sprite_get_wide_x */
+f32 sprite_get_wide_x(s32 value) {
     s32 base;
     f32 scaled;
 
-    if ((s8)fn_1_A5DC4(value) && lbl_1_bss_4E6A8 != 0) {
-        base = lbl_1_bss_4E6AC;
+    if ((s8)screen_is_wide(value) && sprite_wide_anchor_enabled != 0) {
+        base = sprite_wide_anchor_x;
         scaled = (value - base) * 0.75f;
         return base + scaled;
     }
     return value;
 }
-/* fzgx:end fn_1_520F8 */
+/* fzgx:end sprite_get_wide_x */
 
-/* fzgx:begin fn_1_521B8 */
-// Convert a font value to its scaled coordinate when the font system is active.
+/* fzgx:begin sprite_get_wide_width */
+// A width, times 0.75 on a wide screen with the wide anchor on.
 
-f32 fn_1_521B8(s32 value) {
-    if ((s8)fn_1_A5DC4(value) && lbl_1_bss_4E6A8 != 0) {
+f32 sprite_get_wide_width(s32 value) {
+    if ((s8)screen_is_wide(value) && sprite_wide_anchor_enabled != 0) {
         return 0.75f * value;
     }
 
     return value;
 }
-/* fzgx:end fn_1_521B8 */
+/* fzgx:end sprite_get_wide_width */
 
-/* fzgx:begin fn_1_52250 */
-void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex) {
+/* fzgx:begin sprite_skew_callback */
+void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
     f32 addend;
     f32 current;
 
     current = vertex[0].x;
-    addend = packet->unk_54;
+    addend = packet->vertex_callback_param;
     current = current + addend;
     vertex[0].x = current;
     current = vertex[1].x;
     current = current + addend;
     vertex[1].x = current;
 }
-/* fzgx:end fn_1_52250 */
+/* fzgx:end sprite_skew_callback */
 
-/* fzgx:begin fn_1_52270 */
-void fn_1_52270(const FontDrawPacket *packet) {
+/* fzgx:begin sprite_two_color_callback */
+void sprite_two_color_callback(const FontDrawPacket *packet) {
     GXColor add;
     GXColor color;
 
@@ -1771,25 +1771,25 @@ void fn_1_52270(const FontDrawPacket *packet) {
     add.a = 0;
     GXSetTevColor(1, color);
     GXSetTevColor(2, add);
-    fn_80072C24(0, 4, 2, 8, 15);
-    fn_80072CC4(0, 7, 7, 7, 1);
+    gx_cache_set_tev_color_in(0, 4, 2, 8, 15);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
 }
-/* fzgx:end fn_1_52270 */
+/* fzgx:end sprite_two_color_callback */
 
-/* fzgx:begin fn_1_5233C */
+/* fzgx:begin sprite_outline_callback */
 #if VERSION == VERSION_PAL
-#define SHADOW_VERTEX(x, y, u, v)                                                                                      \
-    GXPosition3f32(x, y, -(0.1f + arg0->z));                                                                           \
+#define OUTLINE_VERTEX(x, y, u, v)                                                                                      \
+    GXPosition3f32(x, y, -(0.1f + sprite_packet->z));                                                                           \
     GXTexCoord2f32(u, v)
 #else
-#define SHADOW_VERTEX(x, y, u, v)                                                                                      \
+#define OUTLINE_VERTEX(x, y, u, v)                                                                                      \
     GXPosition3f32(x, y, -(0.1f + packet.z));                                                                          \
     GXTexCoord2f32(packet.u, packet.v)
 #endif
 
 /* Draws the sprite's outline: its shape four times, moved up, down, left and right, in the style's colour. */
-void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
-    struct ShadowEntry table[] = {
+void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct FontVertex *vertices) {
+    struct OutlineStyle table[] = {
         {{0x00, 0x00, 0x00, 0x00}, 2.0f, 2.0f},
         {{0x00, 0x00, 0x00, 0x00}, 1.0f, 1.0f},
         {{0x9B, 0x00, 0x00, 0x00}, 2.0f, 2.0f},
@@ -1810,74 +1810,74 @@ void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
     FontDrawPacket packet;
 #endif
     GXColor color;
-    GXColor c0;
-    GXColor c1;
-    struct ShadowEntry *entry;
+    GXColor outline_color;
+    GXColor transparent_color;
+    struct OutlineStyle *entry;
     f32 dx, dy;
 
-    entry = &table[(u32)arg0->unk_54];
-    if (!(arg0->flags & 0x10000000)) {
+    entry = &table[(u32)sprite_packet->vertex_callback_param];
+    if (!(sprite_packet->flags & 0x10000000)) {
 #if VERSION != VERSION_PAL
-        packet = *arg0;
+        packet = *sprite_packet;
 #endif
         dx = entry->x;
         dy = entry->y;
 #if VERSION == VERSION_PAL
-        flip = arg0->flags & 0x80000;
-        u0 = flip ? arg0->u1 : arg0->u0;
-        u1 = flip ? arg0->u0 : arg0->u1;
-        flip = arg0->flags & 0x100000;
-        v0 = flip ? arg0->v1 : arg0->v0;
-        v1 = flip ? arg0->v0 : arg0->v1;
+        flip = sprite_packet->flags & 0x80000;
+        u0 = flip ? sprite_packet->u1 : sprite_packet->u0;
+        u1 = flip ? sprite_packet->u0 : sprite_packet->u1;
+        flip = sprite_packet->flags & 0x100000;
+        v0 = flip ? sprite_packet->v1 : sprite_packet->v0;
+        v1 = flip ? sprite_packet->v0 : sprite_packet->v1;
 #endif
-        c0 = entry->color;
-        GXSetTevColor(2, c0);
+        outline_color = entry->color;
+        GXSetTevColor(2, outline_color);
         GXBegin(0x80, 7, 16);
-        SHADOW_VERTEX(arg1[0].x, arg1[0].y - dy, u0, v0);
-        SHADOW_VERTEX(arg1[1].x, arg1[1].y - dy, u1, v0);
-        SHADOW_VERTEX(arg1[3].x, arg1[3].y - dy, u1, v1);
-        SHADOW_VERTEX(arg1[2].x, arg1[2].y - dy, u0, v1);
-        SHADOW_VERTEX(arg1[0].x, arg1[0].y + dy, u0, v0);
-        SHADOW_VERTEX(arg1[1].x, arg1[1].y + dy, u1, v0);
-        SHADOW_VERTEX(arg1[3].x, arg1[3].y + dy, u1, v1);
-        SHADOW_VERTEX(arg1[2].x, arg1[2].y + dy, u0, v1);
-        SHADOW_VERTEX(arg1[0].x - dx, arg1[0].y, u0, v0);
-        SHADOW_VERTEX(arg1[1].x - dx, arg1[1].y, u1, v0);
-        SHADOW_VERTEX(arg1[3].x - dx, arg1[3].y, u1, v1);
-        SHADOW_VERTEX(arg1[2].x - dx, arg1[2].y, u0, v1);
-        SHADOW_VERTEX(arg1[0].x + dx, arg1[0].y, u0, v0);
-        SHADOW_VERTEX(arg1[1].x + dx, arg1[1].y, u1, v0);
-        SHADOW_VERTEX(arg1[3].x + dx, arg1[3].y, u1, v1);
-        SHADOW_VERTEX(arg1[2].x + dx, arg1[2].y, u0, v1);
+        OUTLINE_VERTEX(vertices[0].x, vertices[0].y - dy, u0, v0);
+        OUTLINE_VERTEX(vertices[1].x, vertices[1].y - dy, u1, v0);
+        OUTLINE_VERTEX(vertices[3].x, vertices[3].y - dy, u1, v1);
+        OUTLINE_VERTEX(vertices[2].x, vertices[2].y - dy, u0, v1);
+        OUTLINE_VERTEX(vertices[0].x, vertices[0].y + dy, u0, v0);
+        OUTLINE_VERTEX(vertices[1].x, vertices[1].y + dy, u1, v0);
+        OUTLINE_VERTEX(vertices[3].x, vertices[3].y + dy, u1, v1);
+        OUTLINE_VERTEX(vertices[2].x, vertices[2].y + dy, u0, v1);
+        OUTLINE_VERTEX(vertices[0].x - dx, vertices[0].y, u0, v0);
+        OUTLINE_VERTEX(vertices[1].x - dx, vertices[1].y, u1, v0);
+        OUTLINE_VERTEX(vertices[3].x - dx, vertices[3].y, u1, v1);
+        OUTLINE_VERTEX(vertices[2].x - dx, vertices[2].y, u0, v1);
+        OUTLINE_VERTEX(vertices[0].x + dx, vertices[0].y, u0, v0);
+        OUTLINE_VERTEX(vertices[1].x + dx, vertices[1].y, u1, v0);
+        OUTLINE_VERTEX(vertices[3].x + dx, vertices[3].y, u1, v1);
+        OUTLINE_VERTEX(vertices[2].x + dx, vertices[2].y, u0, v1);
 #if VERSION == VERSION_PAL
-        color.r = arg0->color.r;
-        color.g = arg0->color.g;
-        color.b = arg0->color.b;
+        color.r = sprite_packet->color.r;
+        color.g = sprite_packet->color.g;
+        color.b = sprite_packet->color.b;
 #else
         color.r = packet.color.r;
         color.g = packet.color.g;
         color.b = packet.color.b;
 #endif
         color.a = 0;
-        c1 = color;
-        GXSetTevColor(2, c1);
+        transparent_color = color;
+        GXSetTevColor(2, transparent_color);
     }
 }
-#undef SHADOW_VERTEX
-/* fzgx:end fn_1_5233C */
+#undef OUTLINE_VERTEX
+/* fzgx:end sprite_outline_callback */
 
-/* fzgx:begin fn_1_52690 */
-void fn_1_52690(const FontDrawPacket *packet, FontVertex *vertices) {
+/* fzgx:begin sprite_load_pixels_callback */
+void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     u32 width = packet->width, height = packet->height;
 
-    GXInitTexObj(&lbl_1_bss_646E8, packet->pixels, width, height, packet->format, 0, 0, 0);
-    GXInitTexObjLOD(&lbl_1_bss_646E8, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    fn_80073778(&lbl_1_bss_646E8, 0);
+    GXInitTexObj(&sprite_callback_tex_obj, packet->pixels, width, height, packet->format, 0, 0, 0);
+    GXInitTexObjLOD(&sprite_callback_tex_obj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    gx_cache_load_tex_obj(&sprite_callback_tex_obj, 0);
 }
-/* fzgx:end fn_1_52690 */
+/* fzgx:end sprite_load_pixels_callback */
 
-/* fzgx:begin fn_1_52718 */
-void fn_1_52718(const FontDrawPacket *packet) {
+/* fzgx:begin sprite_additive_callback */
+void sprite_additive_callback(const FontDrawPacket *packet) {
     GXColor color;
 
     color.r = packet->color.r;
@@ -1886,62 +1886,62 @@ void fn_1_52718(const FontDrawPacket *packet) {
     color.a = 255.0f * packet->alpha;
     GXSetTevColor(1, color);
     GXSetTevColor(2, packet->color_add);
-    fn_800728A8(1, 1, 1, 0);
+    gx_cache_set_blend_mode(1, 1, 1, 0);
 }
-/* fzgx:end fn_1_52718 */
+/* fzgx:end sprite_additive_callback */
 
-/* fzgx:begin fn_1_527B4 */
-void fn_1_527B4(void) {
+/* fzgx:begin sprite_gradient_callback */
+void sprite_gradient_callback(void) {
     u8 scratch[0x30];
-    FontState_52718 *state;
+    SpriteMaskPacket *state;
     BitmapResource *entry;
     BitmapImages *obj;
     u32 value;
     u32 index;
 
-    state = (FontState_52718 *)lbl_1_bss_4C678;
+    state = (SpriteMaskPacket *)sprite_last_mask;
     if (state != 0) {
-        fn_80074918(1, 3, 1);
-        lbl_8006D7F4(state->unk_4, state->unk_8, 0.0f);
-        lbl_8006E15C(state->unk_10, state->unk_14, 1.0f);
-        mathutil_mtxA_rotate_z(state->unk_28);
-        lbl_8006DD7C();
-        lbl_8006DB74((void *)&scratch[0]);
-        fn_800745A4(1, 1, 4, 0x21, 0, 0x7d);
+        gx_cache_set_z_mode(1, 3, 1);
+        mathutil_mtxA_from_translate_xyz(state->x, state->y, 0.0f);
+        mathutil_mtxA_scale_xyz(state->scale_x, state->scale_y, 1.0f);
+        mathutil_mtxA_rotate_z(state->rotation_z);
+        mathutil_mtxA_invert();
+        mathutil_mtxA_to_mtx((void *)&scratch[0]);
+        gx_cache_set_tex_coord_gen2(1, 1, 4, 0x21, 0, 0x7d);
         GXLoadTexMtxImm(&scratch[0], 0x21, 1);
-        value = state->unk_0;
+        value = state->image;
         index = (value >> 8) & 0xffff;
-        entry = lbl_1_data_FCD4;
+        entry = bitmap_records;
         entry += index;
         obj = entry->images;
-        if (0.0f == state->unk_10 ||
-            0.0f == state->unk_14 ||
+        if (0.0f == state->scale_x ||
+            0.0f == state->scale_y ||
             obj == 0) {
             return;
         }
-        fn_80073778((void *)(((u8 *)obj->textures + ((value & 0xff) << 5))), 1);
+        gx_cache_load_tex_obj((void *)(((u8 *)obj->textures + ((value & 0xff) << 5))), 1);
     }
-    fn_80074660(2);
-    fn_80073678(2);
-    fn_80073C6C(1);
-    fn_800734A8(1, 1, 1, 0xff);
-    fn_80072C24(0, 0xf, 0xf, 0xf, 0xf);
-    fn_80072C24(1, 4, 0xc, 8, 0xf);
-    fn_80072D64(1, 0, 0, 0, 1, 0);
-    fn_80072CC4(1, 7, 7, 7, 0);
-    fn_80072E20(1, 0, 0, 0, 1, 0);
+    gx_cache_set_num_tex_gens(2);
+    gx_cache_set_num_tev_stages(2);
+    gx_cache_set_tev_direct(1);
+    gx_cache_set_tev_order(1, 1, 1, 0xff);
+    gx_cache_set_tev_color_in(0, 0xf, 0xf, 0xf, 0xf);
+    gx_cache_set_tev_color_in(1, 4, 0xc, 8, 0xf);
+    gx_cache_set_tev_color_op(1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(1, 7, 7, 7, 0);
+    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
 }
-/* fzgx:end fn_1_527B4 */
+/* fzgx:end sprite_gradient_callback */
 
-/* fzgx:begin fn_1_52968 */
+/* fzgx:begin sprite_printf_outline */
 // Draw formatted text as four rotated layers (one vertex callback each, each
 
-// slightly deeper), then the top layer through fn_1_530C8 unless mode 5.
+// slightly deeper), then, unless the language is Japanese, a layer 3 lower through sprite_round_outline_bottom_callback.
 
-void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...) {
+void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...) {
     char buffer[4096];
     __va_list args;
-    FontVertexCallback callbacks[4] = { fn_1_52B68, fn_1_52B8C, fn_1_52BB0, fn_1_52BD4 };
+    FontVertexCallback callbacks[4] = { sprite_round_outline_callback_0deg, sprite_round_outline_callback_22deg, sprite_round_outline_callback_45deg, sprite_round_outline_callback_67deg };
     u32 i;
     f32 step;
 
@@ -1950,225 +1950,225 @@ void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...) {
     PPC_VA_END(args);
 
     for (i = 0; i < 4; i++) {
-        fn_1_496FC(x, y);
-        fn_1_49738(callbacks[i]);
+        font_set_pos(x, y);
+        font_set_vertex_callback(callbacks[i]);
         step = 0.1f * (s32)i;
-        fn_1_4954C(depth + step);
-        fn_1_4A0D8(buffer);
+        font_set_z(depth + step);
+        font_print(buffer);
     }
 
 #if VERSION != VERSION_JPN
-    if ((s32)(lbl_801A66B4) != 5) {
-        fn_1_496FC(x, (y + 3));
-        fn_1_49738(fn_1_530C8);
-        fn_1_4954C(0.5f + depth);
-        fn_1_4A0D8(buffer);
+    if ((s32)(main_language) != 5) {
+        font_set_pos(x, (y + 3));
+        font_set_vertex_callback(sprite_round_outline_bottom_callback);
+        font_set_z(0.5f + depth);
+        font_print(buffer);
     }
 #endif
 }
-/* fzgx:end fn_1_52968 */
+/* fzgx:end sprite_printf_outline */
 
-/* fzgx:begin fn_1_52B68 */
-void fn_1_52B68(const FontDrawPacket *arg0, FontVertex *arg1) {
-    fn_1_52BF8(arg0, arg1, 0);
+/* fzgx:begin sprite_round_outline_callback_0deg */
+void sprite_round_outline_callback_0deg(const FontDrawPacket *packet, FontVertex *vertices) {
+    sprite_setup_round_outline_tev(packet, vertices, 0);
 }
-/* fzgx:end fn_1_52B68 */
+/* fzgx:end sprite_round_outline_callback_0deg */
 
-/* fzgx:begin fn_1_52B8C */
-void fn_1_52B8C(const FontDrawPacket *arg0, FontVertex *arg1) {
-    fn_1_52BF8(arg0, arg1, 0x1000);
+/* fzgx:begin sprite_round_outline_callback_22deg */
+void sprite_round_outline_callback_22deg(const FontDrawPacket *packet, FontVertex *vertices) {
+    sprite_setup_round_outline_tev(packet, vertices, 0x1000);
 }
-/* fzgx:end fn_1_52B8C */
+/* fzgx:end sprite_round_outline_callback_22deg */
 
-/* fzgx:begin fn_1_52BB0 */
-void fn_1_52BB0(const FontDrawPacket *arg0, FontVertex *arg1) {
-    fn_1_52BF8(arg0, arg1, 0x2000);
+/* fzgx:begin sprite_round_outline_callback_45deg */
+void sprite_round_outline_callback_45deg(const FontDrawPacket *packet, FontVertex *vertices) {
+    sprite_setup_round_outline_tev(packet, vertices, 0x2000);
 }
-/* fzgx:end fn_1_52BB0 */
+/* fzgx:end sprite_round_outline_callback_45deg */
 
-/* fzgx:begin fn_1_52BD4 */
-void fn_1_52BD4(const FontDrawPacket *arg0, FontVertex *arg1) {
-    fn_1_52BF8(arg0, arg1, 0x3000);
+/* fzgx:begin sprite_round_outline_callback_67deg */
+void sprite_round_outline_callback_67deg(const FontDrawPacket *packet, FontVertex *vertices) {
+    sprite_setup_round_outline_tev(packet, vertices, 0x3000);
 }
-/* fzgx:end fn_1_52BD4 */
+/* fzgx:end sprite_round_outline_callback_67deg */
 
-/* fzgx:begin fn_1_52BF8 */
-void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2) {
-    s16 s = arg2;
+/* fzgx:begin sprite_setup_round_outline_tev */
+void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *vertices, s16 angle) {
+    s16 s = angle;
 #if VERSION == VERSION_JPN
-    s32 t1;
-    s32 t2;
-    s32 t3;
+    s32 angle_odd_quarter;
+    s32 angle_half;
+    s32 angle_three_quarters;
 #else
-    s32 t1;
-    s32 t2;
+    s32 angle_odd_quarter;
+    s32 angle_half;
 #endif
 
-    (void)arg1;
-    lbl_8006D758();
-#if VERSION == VERSION_JPN
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(s + lbl_801A66A0 * 50 + 0x4000));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(s + lbl_801A66A0 * 50));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x1EU), (1U));
-    t1 = s + 0x4000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t1 + lbl_801A66A0 * 50 + 0x4000));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t1 + lbl_801A66A0 * 50));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x21U), (1U));
-    t2 = s + 0x8000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t2 + lbl_801A66A0 * 50 + 0x4000));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t2 + lbl_801A66A0 * 50));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x24U), (1U));
-    t3 = s + 0xC000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t3 + lbl_801A66A0 * 50 + 0x4000));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t3 + lbl_801A66A0 * 50));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x27U), (1U));
-#else
-    t1 = s + 0x4000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t1));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(arg2));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x1EU), (1U));
-    t2 = s + 0x8000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t2));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t1));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x21U), (1U));
-    t1 = s + 0xC000;
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188(t1));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t2));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x24U), (1U));
-    (lbl_801A6D00->mtxA[0][3]) = ((arg0->unk_54) * lbl_8006D188((s + 0x10000)));
-    (lbl_801A6D00->mtxA[1][3]) = ((arg0->unk_54) * lbl_8006D188(t1));
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, (0x27U), (1U));
-#endif
-    fn_8007245C((0x2200U));
-    fn_80073678((5U));
-    fn_80074660((4U));
-    fn_800745A4((0U), (1), (4), (0x1EU), (0U), (0x7DU));
-    fn_800745A4((1U), (1), (4), (0x21U), (0U), (0x7DU));
-    fn_800745A4((2U), (1), (4), (0x24U), (0U), (0x7DU));
-    fn_800745A4((3U), (1), (4), (0x27U), (0U), (0x7DU));
-    fn_80073C6C((0));
-    fn_80073C6C((1));
-    fn_80073C6C((2));
-    fn_80073C6C((3));
-    fn_80073C6C((4));
-    fn_800734A8((0U), (0U), (0U), (0xFFU));
-    fn_800734A8((1U), (1U), (0U), (0xFFU));
-    fn_800734A8((2U), (2U), (0U), (0xFFU));
-    fn_800734A8((3U), (3U), (0U), (0xFFU));
-    fn_800734A8((4U), (0xFFU), (0xFFU), (0xFFU));
-    fn_80072C24((0), (0xF), (0xF), (0xF), (8));
-    fn_80072D64((0U), (0U), (0U), (0U), (1U), (0U));
-    fn_80072CC4((0U), (7U), (7U), (7U), (4U));
-    fn_80072E20((0), (0), (0), (0), (1U), (0));
-    fn_80072C24((1), (0xF), (8), (0xC), (0));
-    fn_80072D64((1U), (0U), (0U), (0U), (1U), (0U));
-    fn_80072CC4((1U), (4U), (7U), (7U), (0U));
-    fn_80072E20((1), (0), (0), (0), (1U), (0));
-    fn_80072C24((2), (0xF), (8), (0xC), (0));
-    fn_80072D64((2U), (0U), (0U), (0U), (1U), (0U));
-    fn_80072CC4((2U), (4U), (7U), (7U), (0U));
-    fn_80072E20((2), (0), (0), (0), (1U), (0));
-    fn_80072C24((3), (0xF), (8), (0xC), (0));
-    fn_80072D64((3U), (0U), (0U), (0U), (1U), (0U));
-    fn_80072CC4((3U), (4U), (7U), (7U), (0U));
-    fn_80072E20((3), (0), (0), (0), (1U), (0));
-    fn_80072C24((4), (0xF), (2), (0), (4));
-    fn_80072D64((4U), (0U), (0U), (0U), (1U), (0U));
-    fn_80072CC4((4U), (7U), (1U), (0U), (2U));
-    fn_80072E20((4), (0), (0), (0), (1U), (0));
-    fn_80074918((1U), (3), (1U));
-}
-/* fzgx:end fn_1_52BF8 */
-
-#if VERSION != VERSION_JPN
-/* fzgx:begin fn_1_530C8 */
-void fn_1_530C8(const FontDrawPacket *arg0, FontVertex *vertices) {
     (void)vertices;
-    lbl_8006D758();
-    lbl_801A6D00->mtxA[0][3] = arg0->unk_54 * lbl_8006D188(-6144);
-    lbl_801A6D00->mtxA[1][3] = 0.125f + arg0->unk_54 * lbl_8006D188(-22528);
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
-    lbl_801A6D00->mtxA[0][3] = arg0->unk_54 * lbl_8006D188(-2048);
-    lbl_801A6D00->mtxA[1][3] = 0.125f + arg0->unk_54 * lbl_8006D188(-18432);
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 33, 1);
-    lbl_801A6D00->mtxA[0][3] = arg0->unk_54 * lbl_8006D188(2048);
-    lbl_801A6D00->mtxA[1][3] = 0.125f + arg0->unk_54 * lbl_8006D188(-14336);
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 36, 1);
-    lbl_801A6D00->mtxA[0][3] = arg0->unk_54 * lbl_8006D188(6144);
-    lbl_801A6D00->mtxA[1][3] = 0.125f + arg0->unk_54 * lbl_8006D188(-10240);
-    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 39, 1);
-    fn_8007245C(8704);
-    fn_80073678(5);
-    fn_80074660(4);
-    fn_800745A4(0, 1, 4, 30, 0, 125);
-    fn_800745A4(1, 1, 4, 33, 0, 125);
-    fn_800745A4(2, 1, 4, 36, 0, 125);
-    fn_800745A4(3, 1, 4, 39, 0, 125);
-    fn_80073C6C(0);
-    fn_80073C6C(1);
-    fn_80073C6C(2);
-    fn_80073C6C(3);
-    fn_80073C6C(4);
-    fn_800734A8(0, 0, 0, 255);
-    fn_800734A8(1, 1, 0, 255);
-    fn_800734A8(2, 2, 0, 255);
-    fn_800734A8(3, 3, 0, 255);
-    fn_800734A8(4, 255, 255, 255);
-    fn_80072C24(0, 15, 15, 15, 8);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 7, 7, 4);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_80072C24(1, 15, 8, 12, 0);
-    fn_80072D64(1, 0, 0, 0, 1, 0);
-    fn_80072CC4(1, 4, 7, 7, 0);
-    fn_80072E20(1, 0, 0, 0, 1, 0);
-    fn_80072C24(2, 15, 8, 12, 0);
-    fn_80072D64(2, 0, 0, 0, 1, 0);
-    fn_80072CC4(2, 4, 7, 7, 0);
-    fn_80072E20(2, 0, 0, 0, 1, 0);
-    fn_80072C24(3, 15, 8, 12, 0);
-    fn_80072D64(3, 0, 0, 0, 1, 0);
-    fn_80072CC4(3, 4, 7, 7, 0);
-    fn_80072E20(3, 0, 0, 0, 1, 0);
-    fn_80072C24(4, 15, 2, 0, 4);
-    fn_80072D64(4, 0, 0, 0, 1, 0);
-    fn_80072CC4(4, 7, 1, 0, 2);
-    fn_80072E20(4, 0, 0, 0, 1, 0);
-    fn_80074918(1, 3, 1);
+    mathutil_mtxA_from_identity();
+#if VERSION == VERSION_JPN
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(s + game_frame_count * 50 + 0x4000));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(s + game_frame_count * 50));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x1EU), (1U));
+    angle_odd_quarter = s + 0x4000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter + game_frame_count * 50 + 0x4000));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter + game_frame_count * 50));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x21U), (1U));
+    angle_half = s + 0x8000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half + game_frame_count * 50 + 0x4000));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half + game_frame_count * 50));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x24U), (1U));
+    angle_three_quarters = s + 0xC000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_three_quarters + game_frame_count * 50));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x27U), (1U));
+#else
+    angle_odd_quarter = s + 0x4000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x1EU), (1U));
+    angle_half = s + 0x8000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x21U), (1U));
+    angle_odd_quarter = s + 0xC000;
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x24U), (1U));
+    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin((s + 0x10000)));
+    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, (0x27U), (1U));
+#endif
+    gxutil_set_vtx_desc_direct((0x2200U));
+    gx_cache_set_num_tev_stages((5U));
+    gx_cache_set_num_tex_gens((4U));
+    gx_cache_set_tex_coord_gen2((0U), (1), (4), (0x1EU), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((1U), (1), (4), (0x21U), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((2U), (1), (4), (0x24U), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((3U), (1), (4), (0x27U), (0U), (0x7DU));
+    gx_cache_set_tev_direct((0));
+    gx_cache_set_tev_direct((1));
+    gx_cache_set_tev_direct((2));
+    gx_cache_set_tev_direct((3));
+    gx_cache_set_tev_direct((4));
+    gx_cache_set_tev_order((0U), (0U), (0U), (0xFFU));
+    gx_cache_set_tev_order((1U), (1U), (0U), (0xFFU));
+    gx_cache_set_tev_order((2U), (2U), (0U), (0xFFU));
+    gx_cache_set_tev_order((3U), (3U), (0U), (0xFFU));
+    gx_cache_set_tev_order((4U), (0xFFU), (0xFFU), (0xFFU));
+    gx_cache_set_tev_color_in((0), (0xF), (0xF), (0xF), (8));
+    gx_cache_set_tev_color_op((0U), (0U), (0U), (0U), (1U), (0U));
+    gx_cache_set_tev_alpha_in((0U), (7U), (7U), (7U), (4U));
+    gx_cache_set_tev_alpha_op((0), (0), (0), (0), (1U), (0));
+    gx_cache_set_tev_color_in((1), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_color_op((1U), (0U), (0U), (0U), (1U), (0U));
+    gx_cache_set_tev_alpha_in((1U), (4U), (7U), (7U), (0U));
+    gx_cache_set_tev_alpha_op((1), (0), (0), (0), (1U), (0));
+    gx_cache_set_tev_color_in((2), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_color_op((2U), (0U), (0U), (0U), (1U), (0U));
+    gx_cache_set_tev_alpha_in((2U), (4U), (7U), (7U), (0U));
+    gx_cache_set_tev_alpha_op((2), (0), (0), (0), (1U), (0));
+    gx_cache_set_tev_color_in((3), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_color_op((3U), (0U), (0U), (0U), (1U), (0U));
+    gx_cache_set_tev_alpha_in((3U), (4U), (7U), (7U), (0U));
+    gx_cache_set_tev_alpha_op((3), (0), (0), (0), (1U), (0));
+    gx_cache_set_tev_color_in((4), (0xF), (2), (0), (4));
+    gx_cache_set_tev_color_op((4U), (0U), (0U), (0U), (1U), (0U));
+    gx_cache_set_tev_alpha_in((4U), (7U), (1U), (0U), (2U));
+    gx_cache_set_tev_alpha_op((4), (0), (0), (0), (1U), (0));
+    gx_cache_set_z_mode((1U), (3), (1U));
 }
-/* fzgx:end fn_1_530C8 */
+/* fzgx:end sprite_setup_round_outline_tev */
+
+#if VERSION != VERSION_JPN
+/* fzgx:begin sprite_round_outline_bottom_callback */
+void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVertex *vertices) {
+    (void)vertices;
+    mathutil_mtxA_from_identity();
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(-6144);
+    av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-22528);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 1);
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(-2048);
+    av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-18432);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 33, 1);
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(2048);
+    av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-14336);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 36, 1);
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(6144);
+    av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-10240);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 39, 1);
+    gxutil_set_vtx_desc_direct(8704);
+    gx_cache_set_num_tev_stages(5);
+    gx_cache_set_num_tex_gens(4);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 30, 0, 125);
+    gx_cache_set_tex_coord_gen2(1, 1, 4, 33, 0, 125);
+    gx_cache_set_tex_coord_gen2(2, 1, 4, 36, 0, 125);
+    gx_cache_set_tex_coord_gen2(3, 1, 4, 39, 0, 125);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_direct(1);
+    gx_cache_set_tev_direct(2);
+    gx_cache_set_tev_direct(3);
+    gx_cache_set_tev_direct(4);
+    gx_cache_set_tev_order(0, 0, 0, 255);
+    gx_cache_set_tev_order(1, 1, 0, 255);
+    gx_cache_set_tev_order(2, 2, 0, 255);
+    gx_cache_set_tev_order(3, 3, 0, 255);
+    gx_cache_set_tev_order(4, 255, 255, 255);
+    gx_cache_set_tev_color_in(0, 15, 15, 15, 8);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 4);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_in(1, 15, 8, 12, 0);
+    gx_cache_set_tev_color_op(1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(1, 4, 7, 7, 0);
+    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_in(2, 15, 8, 12, 0);
+    gx_cache_set_tev_color_op(2, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(2, 4, 7, 7, 0);
+    gx_cache_set_tev_alpha_op(2, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_in(3, 15, 8, 12, 0);
+    gx_cache_set_tev_color_op(3, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(3, 4, 7, 7, 0);
+    gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_in(4, 15, 2, 0, 4);
+    gx_cache_set_tev_color_op(4, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(4, 7, 1, 0, 2);
+    gx_cache_set_tev_alpha_op(4, 0, 0, 0, 1, 0);
+    gx_cache_set_z_mode(1, 3, 1);
+}
+/* fzgx:end sprite_round_outline_bottom_callback */
 #endif
 
-/* fzgx:begin fn_1_535A0 */
+/* fzgx:begin sprite_draw_rect_outline */
 
 /* font.h declares the packet colour as u8[4]; it holds a GXColor */
 
-#define FN_1_535A0_COLOR(packet) ((packet).color)
+#define SPRITE_PACKET_COLOR(packet) ((packet).color)
 
-void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness) {
+void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness) {
     FontDrawPacket packet;
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y;
     packet.z = z;
     packet.scale_x *= width / 8.0f;
     packet.scale_y *= thickness / 8.0f;
-    FN_1_535A0_COLOR(packet) = color;
-    fn_1_4F734(&packet);
+    SPRITE_PACKET_COLOR(packet) = color;
+    SprToBuf(&packet);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y;
     packet.z = z;
     packet.scale_x *= thickness / 8.0f;
     packet.scale_y *= height / 8.0f;
-    FN_1_535A0_COLOR(packet) = color;
-    fn_1_4F734(&packet);
+    SPRITE_PACKET_COLOR(packet) = color;
+    SprToBuf(&packet);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y + height;
@@ -2176,10 +2176,10 @@ void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 t
     packet.scale_x *= width / 8.0f;
     packet.scale_y *= thickness / 8.0f;
     packet.flags = 0xD;
-    FN_1_535A0_COLOR(packet) = color;
-    fn_1_4F734(&packet);
+    SPRITE_PACKET_COLOR(packet) = color;
+    SprToBuf(&packet);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0x12;
     packet.x = x + width;
     packet.y = y;
@@ -2187,19 +2187,19 @@ void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 t
     packet.scale_x *= thickness / 8.0f;
     packet.scale_y *= height / 8.0f;
     packet.flags = 0x7;
-    FN_1_535A0_COLOR(packet) = color;
-    fn_1_4F734(&packet);
+    SPRITE_PACKET_COLOR(packet) = color;
+    SprToBuf(&packet);
 }
-#undef FN_1_535A0_COLOR
-/* fzgx:end fn_1_535A0 */
+#undef SPRITE_PACKET_COLOR
+/* fzgx:end sprite_draw_rect_outline */
 
-/* fzgx:begin fn_1_53830 */
-void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
-    u32 t = lbl_801A66A0 % period;
+/* fzgx:begin sprite_calc_pulse_colors */
+void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
+    u32 t = game_frame_count % period;
     f32 f;
     u8 c;
     if (t < period / 2) {
-        f = lbl_8006D188((65536.0f * t / period));
+        f = mathutil_sin((65536.0f * t / period));
         c = (val * f);
         a->b = c;
         a->g = c;
@@ -2210,7 +2210,7 @@ void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
             *b = white;
         }
     } else {
-        f = lbl_8006D188((65536.0f * t / period));
+        f = mathutil_sin((65536.0f * t / period));
         f = ((1.0f - x) * f);
         f = 1.0f + f;
         c = (255.0f * f);
@@ -2224,19 +2224,19 @@ void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
         }
     }
 }
-/* fzgx:end fn_1_53830 */
+/* fzgx:end sprite_calc_pulse_colors */
 
-/* fzgx:begin fn_1_539CC */
+/* fzgx:begin color_blend */
 /* LOST CODE (docs/LOST_CODE.md): the function that used 80 and 60 is gone. Two uses are plausible and nothing
    decides between them.
    STRIPPED-FUNCTION STAND-IN, not original code. A bulk explicit-data replacement failed the retail hash.
    This stripped placeholder preserves literals (.rodata 283C 80.0f and 2840
-   60.0f, first used after fn_1_53830 and referenced by no retail code). Body unknown. */
+   60.0f, first used after sprite_calc_pulse_colors and referenced by no retail code). Body unknown. */
 static f32 sprite_scale_80_60(f32 x) {
     return x * 80.0f / 60.0f;
 }
 
-GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t) {
+GXColor color_blend(const GXColor *a, const GXColor *b, f32 t) {
     GXColor color;
     color.r = a->r * t + b->r * ((1.0f) - t);
     color.g = a->g * t + b->g * ((1.0f) - t);
@@ -2244,12 +2244,12 @@ GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t) {
     color.a = a->a * t + b->a * ((1.0f) - t);
     return color;
 }
-/* fzgx:end fn_1_539CC */
+/* fzgx:end color_blend */
 
-/* fzgx:begin fn_1_53B14 */
-void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
+/* fzgx:begin sprite_draw_frame */
+void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 {
-    FontDrawPacket params = lbl_1_rodata_26F8;
+    FontDrawPacket params = sprite_default_packet;
 
     params.image = 12;
     params.x = a;
@@ -2260,14 +2260,14 @@ void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
         params.color = *(GXColor *)color;
     }
     params.flags = 10;
-    fn_1_50190(&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice_margins(&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
 }
-/* fzgx:end fn_1_53B14 */
+/* fzgx:end sprite_draw_frame */
 
-/* fzgx:begin fn_1_53BD8 */
-void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
+/* fzgx:begin sprite_draw_window */
+void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 {
-	FontDrawPacket params = lbl_1_rodata_26F8;
+	FontDrawPacket params = sprite_default_packet;
 
 	params.image = 2;
 	params.x = a;
@@ -2278,31 +2278,31 @@ void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 		params.color = *(GXColor *)color;
 	}
 	params.flags = 10;
-	fn_1_50190(&params, c, d, 13.0f, 13.0f, 26.0f, 26.0f);
+	sprite_draw_nine_slice_margins(&params, c, d, 13.0f, 13.0f, 26.0f, 26.0f);
 }
-/* fzgx:end fn_1_53BD8 */
+/* fzgx:end sprite_draw_window */
 
-/* fzgx:begin fn_1_53C9C */
-void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t)
+/* fzgx:begin sprite_draw_text_in_frame */
+void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t)
 {
     f32 s_local = s;
     FontDrawPacket p;
-    f32 tmp_call5;
+    f32 text_width;
     f32 a, b;
     if (z < 0.01f) {
         z = 0.01f;
     }
-    fn_1_496FC(x, y);
-    fn_1_4954C(z - 0.0005);
-    fn_1_4955C(t, t);
-    fn_1_495C8(9);
-    fn_1_4A0D8(id);
-    tmp_call5 = fn_1_4B068(id);
-    a = tmp_call5;
+    font_set_pos(x, y);
+    font_set_z(z - 0.0005);
+    font_set_scale(t, t);
+    font_set_align(9);
+    font_print(text);
+    text_width = font_get_max_width(text);
+    a = text_width;
     s_local = s_local * t;
     a = s_local + a;
-    b = s_local + fn_1_4B090(id);
-    p = lbl_1_rodata_26F8;
+    b = s_local + font_get_height(text);
+    p = sprite_default_packet;
     p.image = 12;
     p.x = x;
     p.y = y;
@@ -2312,29 +2312,29 @@ void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t)
         p.color = *(GXColor *)color;
     }
     p.flags = 10;
-    fn_1_50190(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice_margins(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
 }
-/* fzgx:end fn_1_53C9C */
+/* fzgx:end sprite_draw_text_in_frame */
 
-/* fzgx:begin fn_1_53E40 */
-void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h)
+/* fzgx:begin sprite_draw_text_in_window */
+void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale)
 {
 	f32 total;
-	f32 delta;
+	f32 box_height;
 
 	if (z < 0.01f) {
 		z = 0.01f;
 	}
-	fn_1_496FC(x, y);
-	fn_1_4954C((z - 0.0005));
-	fn_1_4955C(h, h);
-	fn_1_495C8(9);
-	fn_1_4A0D8(name);
-	total = w * h + fn_1_4B068(name);
-	delta = w * h + fn_1_4B090(name);
+	font_set_pos(x, y);
+	font_set_z((z - 0.0005));
+	font_set_scale(scale, scale);
+	font_set_align(9);
+	font_print(name);
+	total = padding * scale + font_get_max_width(name);
+	box_height = padding * scale + font_get_height(name);
 
 	{
-		FontDrawPacket rec = lbl_1_rodata_26F8;
+		FontDrawPacket rec = sprite_default_packet;
 
 		rec.image = 2;
 		rec.x = x;
@@ -2346,57 +2346,57 @@ void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h)
 		}
 		rec.flags = 10;
 
-		fn_1_50190(&rec, total, delta, 13.0f, 13.0f, 26.0f, 26.0f);
+		sprite_draw_nine_slice_margins(&rec, total, box_height, 13.0f, 13.0f, 26.0f, 26.0f);
 	}
 }
-/* fzgx:end fn_1_53E40 */
+/* fzgx:end sprite_draw_text_in_window */
 
-/* fzgx:begin fn_1_53FE4 */
+/* fzgx:begin sprite_draw_rank_icon */
 /* The packet arrives untyped and is copied into a typed local. */
-void fn_1_53FE4(void *arg, u8 idx) {
+void sprite_draw_rank_icon(void *packet, u8 idx) {
     u32 p;
-    s16 h;
     s16 w;
-    f32 iw;
+    s16 h;
     f32 ih;
+    f32 iw;
     s16 x;
     s16 y;
-    Fn53Obj *obj;
-    obj = arg;
-    p = obj->p;
+    RankIconPacket *obj;
+    obj = packet;
+    p = obj->image;
     x = (idx % 10) * 20;
     y = (idx / 10) * 20;
-    w = fn_1_486C4(p);
-    h = fn_1_48690(p);
-    ih = 1.0f / h;
+    h = bitmap_get_image_height(p);
+    w = bitmap_get_image_width(p);
     iw = 1.0f / w;
-    obj->f10 = obj->f10 * (20.0f * ih);
-    obj->f14 = obj->f14 * (20.0f * iw);
-    obj->f18 = x * ih;
-    obj->f1c = y * iw;
-    obj->f20 = ih * (x + 20);
-    obj->f24 = iw * (y + 20);
-    fn_1_4F734((void *)((FontDrawPacket *)obj));
+    ih = 1.0f / h;
+    obj->scale_x = obj->scale_x * (20.0f * iw);
+    obj->scale_y = obj->scale_y * (20.0f * ih);
+    obj->u0 = x * iw;
+    obj->v0 = y * ih;
+    obj->u1 = iw * (x + 20);
+    obj->v1 = ih * (y + 20);
+    SprToBuf((void *)((FontDrawPacket *)obj));
 }
 
-/* fzgx:end fn_1_53FE4 */
+/* fzgx:end sprite_draw_rank_icon */
 
-/* fzgx:begin fn_1_5415C */
-char *fn_1_5415C(u32 number, s32 column) {
-    return fn_1_541A8(number, column);
+/* fzgx:begin ordinal_get_suffix_for_language */
+char *ordinal_get_suffix_for_language(u32 number, s32 column) {
+    return ordinal_lookup_suffix(number, column);
 }
-/* fzgx:end fn_1_5415C */
+/* fzgx:end ordinal_get_suffix_for_language */
 
-/* fzgx:begin fn_1_5417C */
-char *fn_1_5417C(u32 number) {
-    return fn_1_541A8(number, lbl_801A66B4);
+/* fzgx:begin ordinal_get_suffix */
+char *ordinal_get_suffix(u32 number) {
+    return ordinal_lookup_suffix(number, main_language);
 }
-/* fzgx:end fn_1_5417C */
+/* fzgx:end ordinal_get_suffix */
 
-/* fzgx:begin fn_1_541A8 */
+/* fzgx:begin ordinal_lookup_suffix */
 // Select the localized form for a number and column, including the special 10–20 range.
 
-char *fn_1_541A8(u32 number, s32 column) {
+char *ordinal_lookup_suffix(u32 number, s32 column) {
     s32 is_special;
     u32 remainder;
     s32 row_index;
@@ -2426,38 +2426,38 @@ char *fn_1_541A8(u32 number, s32 column) {
         }
     }
 
-    row = font_ordinal_suffix[row_index];
+    row = ordinal_suffixes[row_index];
     return row[column < 0 ? 0 : (column > 5 ? 5 : column)];
 }
-/* fzgx:end fn_1_541A8 */
+/* fzgx:end ordinal_lookup_suffix */
 
-/* fzgx:begin fn_1_54278 */
-void fn_1_54278(s32 arg0, s32 arg1) {
-    lbl_1_bss_4C680 = arg0;
-    lbl_1_bss_4C684 = arg1;
+/* fzgx:begin sprite_set_offset */
+void sprite_set_offset(s32 x, s32 y) {
+    sprite_offset_x = x;
+    sprite_offset_y = y;
 }
-/* fzgx:end fn_1_54278 */
+/* fzgx:end sprite_set_offset */
 
-/* fzgx:begin fn_1_5428C */
-void fn_1_5428C(f32 value) {
-    lbl_1_data_1C508 = value;
+/* fzgx:begin sprite_set_alpha_scale */
+void sprite_set_alpha_scale(f32 value) {
+    sprite_alpha_scale = value;
 }
-/* fzgx:end fn_1_5428C */
+/* fzgx:end sprite_set_alpha_scale */
 
-/* fzgx:begin fn_1_54298 */
-s32 fn_1_54298(void) {
-    return lbl_1_bss_4C680;
+/* fzgx:begin sprite_get_offset_x */
+s32 sprite_get_offset_x(void) {
+    return sprite_offset_x;
 }
-/* fzgx:end fn_1_54298 */
+/* fzgx:end sprite_get_offset_x */
 
-/* fzgx:begin fn_1_542A8 */
-s32 fn_1_542A8(void) {
-    return lbl_1_bss_4C684;
+/* fzgx:begin sprite_get_offset_y */
+s32 sprite_get_offset_y(void) {
+    return sprite_offset_y;
 }
-/* fzgx:end fn_1_542A8 */
+/* fzgx:end sprite_get_offset_y */
 
-/* fzgx:begin fn_1_542B8 */
-f32 fn_1_542B8(void) {
-    return lbl_1_data_1C508;
+/* fzgx:begin sprite_get_alpha_scale */
+f32 sprite_get_alpha_scale(void) {
+    return sprite_alpha_scale;
 }
-/* fzgx:end fn_1_542B8 */
+/* fzgx:end sprite_get_alpha_scale */

@@ -14,8 +14,8 @@
 #define RTC_FREQ 3
 
 /* retail name of the SRAM control block (.bss) */
-SramControlBlock Scb_8015BFC0 __attribute__((aligned(32)));
-#define Scb Scb_8015BFC0
+SramControlBlock OSRtcSramBlock __attribute__((aligned(32)));
+#define Scb OSRtcSramBlock
 
 BOOL WriteSram(void *buffer, u32 offset, u32 size);
 

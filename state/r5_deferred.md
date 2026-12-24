@@ -4,4 +4,4 @@ Clusters checked during R5 typing batches that should be skipped by routine `vie
 
 | Cluster | Views | Reason |
 |---|---:|---|
-| `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full` | 13 | Unaligned big-endian byte-stream reads (`p + 2`, `p - 1`, `p - 3`) for MPEG-2 motion compensation, not struct views. |
+| `src/rel/movie_module/mpv_mcy.c:MPVMC16_OneRef1p` | 13 | Unaligned big-endian byte-stream reads (`p + 2`, `p - 1`, `p - 3`) for MPEG-2 motion compensation, not struct views. |

@@ -16,7 +16,7 @@
    "anchor_refs": [],
    "functions": [
     "_prolog",
-    "prolog_calc_key",
+    "prolog_calc_constant",
     "sample_lz_decode",
     "sample_lz_decode_impl"
    ],

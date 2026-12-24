@@ -11,7 +11,7 @@ typedef union MPVABDECCoefficients {
 typedef struct MPVABDECContext {
     u32 bit_buffer;
     u32 next_buffer;
-    s32 bit_count;
+    s32 bit_offset;
     const u32* stream;
     const u32* run_level_8;
     const s16* run_level_4;
@@ -23,8 +23,8 @@ typedef struct MPVABDECContext {
     const s8* scan;
     const s16* dc_sign_masks;
     const f32* coefficient_scale;
-    u8 field_0x38[0x1B0];
-    s32 decode_mode;
+    u8 group_table_to_temporal_reference[0x1B0];
+    s32 picture_type;
 } MPVABDECContext;
 
 typedef struct MPVABDECBlock {
@@ -34,7 +34,7 @@ typedef struct MPVABDECBlock {
     u32 code_length;
     s32 first_scan;
     s32 current_scan;
-    u8 field_0x18[4];
+    u8 unused_bytes[4];
     MPVABDECCoefficients* coefficients;
     const u8* quant_matrix;
     s32 quantizer_scale;

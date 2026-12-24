@@ -3,7 +3,7 @@
 #include "dolphin/types.h"
 
 /* volume steps of a fade, indexed by its time */
-const u16 lbl_80092C38[132] = {
+const u16 snd_fade_step_table[132] = {
     0xA3D7, 0x6D3A, 0x51EB, 0x4189, 0x369D, 0x2ECF, 0x28F5, 0x2468, 0x20C4, 0x1DCA, 0x1B4E, 0x1934,
     0x1767, 0x15D8, 0x147A, 0x1346, 0x1234, 0x113F, 0x1062, 0x0F9A, 0x0EE5, 0x0E3F, 0x0DA7, 0x0D1B,
     0x0C9A, 0x0C22, 0x0BB3, 0x0B4C, 0x0AEC, 0x0A92, 0x0A3D, 0x09EE, 0x09A3, 0x095C, 0x091A, 0x08D8,
@@ -18,7 +18,7 @@ const u16 lbl_80092C38[132] = {
 };
 /* 4,200 signed 16-bit samples of concatenated oscillator waveforms: a 64-sample sine cycle at the
  * start, a sawtooth ramp at +0x440, noise, and a constant tail. It is copied to ARAM at init. */
-const s16 lbl_80092D40[4200] = {
+const s16 snd_wave_table[4200] = {
 #include "sasnd/wave_table.inc"
 };
-const s16 *const lbl_801A7348 = lbl_80092D40;
+const s16 *const snd_wave_table_ptr = snd_wave_table;

@@ -2,7 +2,7 @@
 
 typedef THPDecoder ThpDec;
 
-const u8 lbl_8008FF50[80] __attribute__((aligned(16))) = {
+const u8 jpeg_dec_zigzag_order[80] __attribute__((aligned(16))) = {
     0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
     12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
     35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51,
@@ -14,15 +14,15 @@ static const f64 quantScale[8] = {
     1.0, 0.78569495677948, 0.5411961078643799, 0.27589938044548035
 };
 
-u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts);
-u8 fn_8003A680(ThpDec *arg0, u8 arg1);
-s32 fn_8003A760(ThpDec *arg0, u8 arg1);
-s32 fn_8003A91C(ThpDec *d);
+u8 JpegDecBuildHuffSizes(ThpDec *d, u8 idx, u8 *counts);
+u8 JpegDecBuildHuffCodes(ThpDec *decoder, u8 tabIndex);
+s32 JpegDecBuildHuffLookup(ThpDec *decoder, u8 tabIndex);
+s32 JpegDecSetupMcu(ThpDec *d);
 
 /* Rounds a / b up, as a signed division. */
 #define THPROUNDUP(a, b) (((s32)(a) + ((s32)(b) - 1)) / (s32)(b))
 
-u8 fn_80039C40(ThpDec *d) {
+u8 JpegDecReadFrameHeader(ThpDec *d) {
     u8 i;
     u32 b;
     ThpComp *c;
@@ -55,58 +55,58 @@ u8 fn_80039C40(ThpDec *d) {
         d->maxV = (d->maxV > c->v) ? d->maxV : c->v;
     }
     b = THPROUNDUP(d->height, d->maxV * 8);
-    d->unk_7A8 = THPROUNDUP(d->height, b);
+    d->mcuHeight = THPROUNDUP(d->height, b);
     {
         u8 k;
         for (k = 0; k < d->numComp; k++) {
-            (d->comps)[k].w8 = THPROUNDUP(d->width * (d->comps)[k].h, d->maxH);
-            (d->comps)[k].hC = THPROUNDUP(d->height * (d->comps)[k].v, d->maxV);
+            (d->comps)[k].width = THPROUNDUP(d->width * (d->comps)[k].h, d->maxH);
+            (d->comps)[k].height = THPROUNDUP(d->height * (d->comps)[k].v, d->maxV);
         }
     }
     return 0;
 }
 
-u8 fn_80039E48(ThpDec *arg0) {
-    u16 v2;
-    u8 v4;
-    u32 v5;
-    u16 v20;
-    u16 v19;
-    u16 v22;
+u8 JpegDecReadQuantTables(ThpDec *decoder) {
+    u16 length;
+    u8 id;
+    u32 i;
+    u16 k;
+    u16 row;
+    u16 col;
     union { f64 alignment; f32 values[64]; } quantBuffer;
     /* Preserve the existing MWCC stack layout; direct scale loads below match retail. */
     const f64 *scale;
-    v2 = (arg0->ptr[0] << 8) | arg0->ptr[1];
-    arg0->ptr += 2;
+    length = (decoder->ptr[0] << 8) | decoder->ptr[1];
+    decoder->ptr += 2;
     scale = quantScale;
-    v2 -= 2;
+    length -= 2;
     do {
-        v4 = *arg0->ptr++;
-        for (v5 = 0; (u16)v5 < 64; v5 += 8) {
-            quantBuffer.values[lbl_8008FF50[v5]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 1)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 2)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 3)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 4)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 5)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 6)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 7)]] = (f32)(u32)*arg0->ptr++;
+        id = *decoder->ptr++;
+        for (i = 0; (u16)i < 64; i += 8) {
+            quantBuffer.values[jpeg_dec_zigzag_order[i]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 1)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 2)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 3)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 4)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 5)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 6)]] = (f32)(u32)*decoder->ptr++;
+            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 7)]] = (f32)(u32)*decoder->ptr++;
         }
-        arg0->validQuantTabs |= 1 << v4;
-        v20 = 0;
-        for (v19 = 0; v19 < 8; v19++) {
-            for (v22 = 0; v22 < 8; v22++) {
-                arg0->quant[v4][v20] = quantScale[v22] *
-                    ((f64)quantBuffer.values[v20] * quantScale[v19]);
-                v20++;
+        decoder->validQuantTabs |= 1 << id;
+        k = 0;
+        for (row = 0; row < 8; row++) {
+            for (col = 0; col < 8; col++) {
+                decoder->quant[id][k] = quantScale[col] *
+                    ((f64)quantBuffer.values[k] * quantScale[row]);
+                k++;
             }
         }
-        v2 -= 65;
-    } while (v2);
+        length -= 65;
+    } while (length);
     return 0;
 }
 
-u8 fn_8003A1CC(ThpDec *info) {
+u8 JpegDecReadHuffTables(ThpDec *info) {
     u8 tabClass;
     u8 id;
     u8 i;
@@ -142,13 +142,13 @@ u8 fn_8003A1CC(ThpDec *info) {
             info->ptr++;
         }
 
-        if ((err = fn_8003A4E8(info, tabIndex, bits)) != 0) {
+        if ((err = JpegDecBuildHuffSizes(info, tabIndex, bits)) != 0) {
             return err;
         }
-        if ((err = fn_8003A680(info, tabIndex)) != 0) {
+        if ((err = JpegDecBuildHuffCodes(info, tabIndex)) != 0) {
             return err;
         }
-        fn_8003A760(info, tabIndex);
+        JpegDecBuildHuffLookup(info, tabIndex);
         length -= numVals + 17;
         info->validHuffmanTabs |= 1 << tabIndex;
     } while (length);
@@ -156,7 +156,7 @@ u8 fn_8003A1CC(ThpDec *info) {
     return 0;
 }
 
-s32 fn_8003A3D4(ThpDec *d) {
+s32 JpegDecReadScanHeader(ThpDec *d) {
     u8 count;
     u8 i;
 
@@ -170,8 +170,8 @@ s32 fn_8003A3D4(ThpDec *d) {
         s32 hi;
         u16 val;
         s32 lo;
-        u16 unk8;
-        s16 shift;
+        u16 comp_width;
+        s16 lines;
         s32 diff;
 
         d->ptr++;
@@ -188,16 +188,16 @@ s32 fn_8003A3D4(ThpDec *d) {
         }
 
         diff = d->maxV - d->comps[i].v;
-        unk8 = d->comps[i].w8;
-        shift = 16 >> diff;
-        d->comps[i].buf = d->heap;
-        d->heap += ((u16)unk8) * ((u16)shift);
+        comp_width = d->comps[i].width;
+        lines = 16 >> diff;
+        d->comps[i].base = d->heap;
+        d->heap += ((u16)comp_width) * ((u16)lines);
     }
 
     d->ptr += 3;
-    return fn_8003A91C(d);
+    return JpegDecSetupMcu(d);
 }
-u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts) {
+u8 JpegDecBuildHuffSizes(ThpDec *d, u8 idx, u8 *counts) {
     s32 j;
     s32 p;
     s32 l;
@@ -223,27 +223,27 @@ u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts) {
     return 0;
 }
 
-u8 fn_8003A680(ThpDec *arg0, u8 arg1) {
+u8 JpegDecBuildHuffCodes(ThpDec *decoder, u8 tabIndex) {
     s32 length;
     s32 k;
     s32 code;
 
     k = 0;
-    length = arg0->huff[arg1].huffsize[0];
-    while (arg0->huff[arg1].huffsize[k] != 0) {
-        while (arg0->huff[arg1].huffsize[k] == length) {
+    length = decoder->huff[tabIndex].huffsize[0];
+    while (decoder->huff[tabIndex].huffsize[k] != 0) {
+        while (decoder->huff[tabIndex].huffsize[k] == length) {
             k++;
         }
         length++;
     }
-    arg0->huff[arg1].huffcode = (s32 *)arg0->heap;
-    arg0->heap += k * 4;
+    decoder->huff[tabIndex].huffcode = (s32 *)decoder->heap;
+    decoder->heap += k * 4;
     k = 0;
     code = 0;
-    length = arg0->huff[arg1].huffsize[0];
-    while (arg0->huff[arg1].huffsize[k] != 0) {
-        while (arg0->huff[arg1].huffsize[k] == length) {
-            arg0->huff[arg1].huffcode[k++] = code;
+    length = decoder->huff[tabIndex].huffsize[0];
+    while (decoder->huff[tabIndex].huffsize[k] != 0) {
+        while (decoder->huff[tabIndex].huffsize[k] == length) {
+            decoder->huff[tabIndex].huffcode[k++] = code;
             code++;
         }
         code <<= 1;
@@ -252,8 +252,8 @@ u8 fn_8003A680(ThpDec *arg0, u8 arg1) {
     return 0;
 }
 
-s32 fn_8003A760(ThpDec *arg0, u8 arg1) {
-    ThpHuffTab *p = &arg0->huff[arg1];
+s32 JpegDecBuildHuffLookup(ThpDec *decoder, u8 tabIndex) {
+    ThpHuffTab *p = &decoder->huff[tabIndex];
     s32 acc = 0;
     s32 i;
 
@@ -273,7 +273,7 @@ s32 fn_8003A760(ThpDec *arg0, u8 arg1) {
 
 #define CEIL_DIV(a, b) (((b) - 1 + (a)) / (b))
 
-s32 fn_8003A91C(ThpDec *d) {
+s32 JpegDecSetupMcu(ThpDec *d) {
     u32 i;
     s32 n;
 
@@ -301,10 +301,10 @@ s32 fn_8003A91C(ThpDec *d) {
 }
 
 /* IDCT workspace: one 8x8 block of pass-1 results as paired singles */
-f32 lbl_801788C0[64] __attribute__((aligned(32)));
-void fn_8003B63C(u8 *self, u8 idx, s16 *out);
+f32 jpeg_dec_idct_workspace[64] __attribute__((aligned(32)));
+void JpegDecDecodeBlock(u8 *self, u8 idx, s16 *out);
 
-u8 fn_8003AB08(THPDecoder *dec) {
+u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
     register f32 kBias;
     register f32 kC8;
     register f32 kC6;
@@ -313,7 +313,7 @@ u8 fn_8003AB08(THPDecoder *dec) {
     u32 i;
     register f32 *ws;
     register u32 stride;
-    register u32 tmp;
+    register u32 coef_word;
     u8 c;
     u8 x;
     register f32 *q;
@@ -329,7 +329,7 @@ u8 fn_8003AB08(THPDecoder *dec) {
 
     for (x = 0; x < dec->mcux; x++) {
         for (b = 0; b < dec->nblocks; b++) {
-            fn_8003B63C((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
+            JpegDecDecodeBlock((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
         }
         blk = 0;
         for (c = 0; c < dec->numComp; c++) {
@@ -341,28 +341,28 @@ u8 fn_8003AB08(THPDecoder *dec) {
             ThpComp *comp;
             register u8 *out;
             comp = &dec->comps[c];
-            y = (s32)dec->unk_7AA >> (dec->maxV - comp->v);
+            y = (s32)dec->outputY >> (dec->maxV - comp->v);
             for (row = 0; row < comp->vs; row++, y += 8) {
                 register s16 *in;
                 xoff = x * comp->hpix;
                 for (col = 0; col < comp->hs; col++) {
                     in = (s16 *)dec->blocks[blk + col];
                     q = dec->quant[dec->comps[c].tq];
-                    ws = lbl_801788C0 - 2;
+                    ws = jpeg_dec_idct_workspace - 2;
                     for (i = 0; i < 8; i++) {
 #ifdef __MWERKS__
                         asm {
-                            lwz tmp, 0xc(in)
-                            cmpwi tmp, 0x0
+                            lwz coef_word, 0xc(in)
+                            cmpwi coef_word, 0x0
                             bne pass1_full
-                            lwz tmp, 0x8(in)
-                            cmpwi tmp, 0x0
+                            lwz coef_word, 0x8(in)
+                            cmpwi coef_word, 0x0
                             bne pass1_full
-                            lwz tmp, 0x4(in)
-                            cmpwi tmp, 0x0
+                            lwz coef_word, 0x4(in)
+                            cmpwi coef_word, 0x0
                             bne pass1_half
-                            lhz tmp, 0x2(in)
-                            cmpwi tmp, 0x0
+                            lhz coef_word, 0x2(in)
+                            cmpwi coef_word, 0x0
                             bne pass1_quarter
                             psq_l f9, 0x0(in), 1, 5
                             lfs f8, 0x0(q)
@@ -481,10 +481,10 @@ u8 fn_8003AB08(THPDecoder *dec) {
                         }
 #endif
                     }
-                    stride = dec->comps[c].w8;
+                    stride = dec->comps[c].width;
                     obase = dec->comps[c].dest;
                     off = xoff + y * stride;
-                    ws = lbl_801788C0;
+                    ws = jpeg_dec_idct_workspace;
                     for (i = 0; i < 4; i++) {
 #ifdef __MWERKS__
                         asm {
@@ -547,7 +547,7 @@ u8 fn_8003AB08(THPDecoder *dec) {
                 blk += (u8)comp->hs;
             }
         }
-        if (dec->unk_41E) {
+        if (dec->restartEnabled) {
             dec->restartLeft--;
             if (dec->restartLeft == 0) {
                 dec->restartLeft = dec->restart;
@@ -558,12 +558,12 @@ u8 fn_8003AB08(THPDecoder *dec) {
             }
         }
     }
-    dec->unk_7A6++;
-    dec->unk_7AA += dec->unk_7A8;
-    return dec->unk_7A6 < dec->mcuy ? 0 : 1;
+    dec->mcuRow++;
+    dec->outputY += dec->mcuHeight;
+    return dec->mcuRow < dec->mcuy ? 0 : 1;
 }
 
-u8 fn_8003B010(THPDecoder *dec) {
+u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
     register f32 ft10;
     register f32 ft11;
     register f32 ft12;
@@ -573,15 +573,15 @@ u8 fn_8003B010(THPDecoder *dec) {
     register f32 kC6;
     register f32 kC2;
     register f32 kSqrt2;
-    register u32 t1;
-    register u8 *out2;
+    register u32 coefs_4_5;
+    register u8 *lower_half_out;
     register u32 stride;
     register f32 *q;
     u8 c;
     u8 x;
-    register u32 t0;
+    register u32 high_coef_bits;
     register f32 *wsbase;
-    register u32 t2;
+    register u32 coefs_2_3;
     register f32 *ws;
     register s16 *in;
     register u8 *out;
@@ -594,9 +594,9 @@ u8 fn_8003B010(THPDecoder *dec) {
     ThpComp *comp;
     register u32 xoff;
     u8 blk;
-    register u32 off2;
+    register u32 lower_half_off;
 
-    wsbase = lbl_801788C0;
+    wsbase = jpeg_dec_idct_workspace;
     kSqrt2 = 1.4142135f;
     kC2 = 1.847759f;
     kC6 = 1.0823922f;
@@ -605,18 +605,18 @@ u8 fn_8003B010(THPDecoder *dec) {
 
     for (x = 0; x < dec->mcux; x++) {
         for (b = 0; b < dec->nblocks; b++) {
-            fn_8003B63C((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
+            JpegDecDecodeBlock((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
         }
         blk = 0;
         for (c = 0; c < dec->numComp; c++) {
             comp = &dec->comps[c];
-            y = (s32)dec->unk_7AA >> (dec->maxV - comp->v);
+            y = (s32)dec->outputY >> (dec->maxV - comp->v);
             for (row = 0; row < comp->vs; row++, y += 8) {
                 xoff = x * comp->hpix * 4;
                 for (col = 0; col < comp->hs; col++) {
                     in = (s16 *)dec->blocks[blk + col];
                     q = dec->quant[dec->comps[c].tq];
-                    ws = lbl_801788C0 - 2;
+                    ws = jpeg_dec_idct_workspace - 2;
 #ifdef __MWERKS__
                     asm {
                         li stride, 0x8
@@ -625,15 +625,15 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_l f7, 0x0(in), 0, 5
                         psq_l f6, 0x0(q), 0, 0
                         ps_mul f7, f7, f6
-                        lwz t0, 0xc(in)
-                        lwz t1, 0x8(in)
-                        or t0, t0, t1
-                        lwz t2, 0x4(in)
+                        lwz high_coef_bits, 0xc(in)
+                        lwz coefs_4_5, 0x8(in)
+                        or high_coef_bits, high_coef_bits, coefs_4_5
+                        lwz coefs_2_3, 0x4(in)
                         lhz stride, 0x2(in)
                     p1_1:
-                        cmpwi t0, 0x0
+                        cmpwi high_coef_bits, 0x0
                         bne p1_4
-                        cmpwi t2, 0x0
+                        cmpwi coefs_2_3, 0x0
                         bne p1_3
                         cmpwi stride, 0x0
                         bne p1_2
@@ -652,7 +652,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                         ps_merge00 f2, f7, f7
                         addi q, q, 0x20
                         ps_sub f1, kC2, kC6
-                        lwz t2, 0x4(in)
+                        lwz coefs_2_3, 0x4(in)
                         ps_msub ft12, f7, kSqrt2, ft13
                         lhz stride, 0x2(in)
                         ps_merge11 ft10, f7, ft13
@@ -662,15 +662,15 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_l f7, 0x0(in), 0, 5
                         ps_merge11 f9, ft12, ft11
                         ps_sub ft10, f2, ft10
-                        lwz t0, 0xc(in)
+                        lwz high_coef_bits, 0xc(in)
                         ps_add f3, f2, f9
-                        lwz t1, 0x8(in)
+                        lwz coefs_4_5, 0x8(in)
                         ps_sub f9, f2, f9
                         psq_stu f8, 0x8(ws), 0, 0
                         ps_merge10 f9, f9, f9
                         psq_stu f3, 0x8(ws), 0, 0
                         ps_merge10 ft10, ft10, ft10
-                        or t0, t0, t1
+                        or high_coef_bits, high_coef_bits, coefs_4_5
                         psq_stu f9, 0x8(ws), 0, 0
                         ps_mul f7, f7, f6
                         psq_stu ft10, 0x8(ws), 0, 0
@@ -684,15 +684,15 @@ u8 fn_8003B010(THPDecoder *dec) {
                         addi q, q, 0x20
                         ps_sub ft12, f7, f1
                         ps_add ft13, f7, f1
-                        lwz t0, 0xc(in)
+                        lwz high_coef_bits, 0xc(in)
                         ps_madd ft11, f1, kSqrt2, ft12
                         ps_nmsub ft10, f1, kSqrt2, ft13
                         ps_mul f3, ft12, kC2
                         ps_merge00 ft11, ft13, ft11
-                        lwz t1, 0x8(in)
+                        lwz coefs_4_5, 0x8(in)
                         ps_nmsub f9, f1, kC8, f3
                         ps_merge00 ft10, ft10, ft12
-                        lwz t2, 0x4(in)
+                        lwz coefs_2_3, 0x4(in)
                         ps_sub f9, f9, ft13
                         ps_nmsub f8, f7, kC6, f3
                         lhz stride, 0x2(in)
@@ -707,7 +707,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_stu f2, 0x8(ws), 0, 0
                         ps_add f4, ft10, ft12
                         ps_sub f1, ft10, ft12
-                        or t0, t0, t1
+                        or high_coef_bits, high_coef_bits, coefs_4_5
                         psq_stu f4, 0x8(ws), 0, 0
                         ps_merge10 f1, f1, f1
                         ps_merge10 ft11, ft11, ft11
@@ -735,16 +735,16 @@ u8 fn_8003B010(THPDecoder *dec) {
                         ps_add f4, ft11, f9
                         ps_sub ft12, ft11, f9
                         ps_msub ft13, f8, kSqrt2, f9
-                        lwz t0, 0xc(in)
+                        lwz high_coef_bits, 0xc(in)
                         ps_sub f3, f8, ft10
                         ps_add f1, ft10, ft13
                         ps_sub ft13, ft10, ft13
                         ps_mul f3, f3, kC2
-                        lwz t1, 0x8(in)
+                        lwz coefs_4_5, 0x8(in)
                         ps_merge00 f1, f4, f1
                         ps_nmsub f9, ft10, kC8, f3
                         ps_msub ft11, f8, kC6, f3
-                        lwz t2, 0x4(in)
+                        lwz coefs_2_3, 0x4(in)
                         ps_sub f9, f9, f4
                         ps_merge00 ft13, ft13, ft12
                         lhz stride, 0x2(in)
@@ -764,13 +764,13 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_stu f9, 0x8(ws), 0, 0
                         ps_merge10 f4, f4, f4
                         psq_stu ft10, 0x8(ws), 0, 0
-                        or t0, t0, t1
+                        or high_coef_bits, high_coef_bits, coefs_4_5
                         psq_stu f4, 0x8(ws), 0, 0
                         bdnz p1_1
                     p1_done:
                     }
 #endif
-                    stride = dec->comps[c].w8;
+                    stride = dec->comps[c].width;
                     ws = wsbase;
                     in = (void *)dec->comps[c].dest;
 #ifdef __MWERKS__
@@ -779,18 +779,18 @@ u8 fn_8003B010(THPDecoder *dec) {
                         mullw off, stride, y
                         psq_l f6, 0x80(ws), 0, 0
                         psq_l f5, 0x40(ws), 0, 0
-                        slwi off2, stride, 2
+                        slwi lower_half_off, stride, 2
                         ps_add f9, f7, f6
                         add off, off, xoff
                         psq_l f4, 0xc0(ws), 0, 0
                         ps_sub f3, f7, f6
-                        add off2, off, off2
+                        add lower_half_off, off, lower_half_off
                         ps_add f9, f9, kBias
                         li cnt, 0x3
                         ps_add f8, f5, f4
                         add out, in, off
                         ps_sub f2, f5, f4
-                        add out2, in, off2
+                        add lower_half_out, in, lower_half_off
                         ps_add f4, f9, f8
                         mtctr cnt
                         ps_add f3, f3, kBias
@@ -830,24 +830,24 @@ u8 fn_8003B010(THPDecoder *dec) {
                         ps_add f3, ft13, ft10
                         ps_add ft11, ft11, ft10
                         psq_stu f3, 0x8(out), 0, 6
-                        addi off2, off2, 0x2
+                        addi lower_half_off, lower_half_off, 0x2
                         ps_sub f2, ft12, ft11
                         ps_add f3, ft12, ft11
                         psq_stu f2, 0x8(out), 0, 6
                         ps_sub f2, ft13, ft10
                         ps_add f9, f7, f6
-                        psq_st f3, 0x0(out2), 0, 6
+                        psq_st f3, 0x0(lower_half_out), 0, 6
                         ps_sub f3, f7, f6
                         ps_add f9, f9, kBias
-                        psq_stu f2, 0x8(out2), 0, 6
+                        psq_stu f2, 0x8(lower_half_out), 0, 6
                         ps_add f8, f5, f4
                         ps_sub f2, f5, f4
-                        psq_stu f1, 0x8(out2), 0, 6
+                        psq_stu f1, 0x8(lower_half_out), 0, 6
                         add out, in, off
                         ps_add f4, f9, f8
-                        psq_stu f0, 0x8(out2), 0, 6
+                        psq_stu f0, 0x8(lower_half_out), 0, 6
                         ps_add f3, f3, kBias
-                        add out2, in, off2
+                        add lower_half_out, in, lower_half_off
                         bdnz p2_0
                         psq_l ft11, 0x20(ws), 0, 0
                         ps_msub f2, f2, kSqrt2, f8
@@ -871,7 +871,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                         psq_st f2, 0x0(out), 0, 6
                         ps_sub f9, f9, f8
                         ps_msub ft11, ft11, kC6, f3
-                        psq_st f0, 0x18(out2), 0, 6
+                        psq_st f0, 0x18(lower_half_out), 0, 6
                         ps_add f2, f1, f9
                         ps_msub ft10, ft10, kSqrt2, f9
                         ps_sub f1, f1, f9
@@ -880,12 +880,12 @@ u8 fn_8003B010(THPDecoder *dec) {
                         ps_add ft11, ft11, ft10
                         psq_st f3, 0x10(out), 0, 6
                         ps_sub f2, ft12, ft11
-                        psq_st f1, 0x10(out2), 0, 6
+                        psq_st f1, 0x10(lower_half_out), 0, 6
                         ps_add f3, ft12, ft11
                         psq_st f2, 0x18(out), 0, 6
                         ps_sub f2, ft13, ft10
-                        psq_st f3, 0x0(out2), 0, 6
-                        psq_st f2, 0x8(out2), 0, 6
+                        psq_st f3, 0x0(lower_half_out), 0, 6
+                        psq_st f2, 0x8(lower_half_out), 0, 6
                     }
 #endif
                     xoff += 32;
@@ -893,7 +893,7 @@ u8 fn_8003B010(THPDecoder *dec) {
                 blk += (u8)comp->hs;
             }
         }
-        if (dec->unk_41E) {
+        if (dec->restartEnabled) {
             dec->restartLeft--;
             if (dec->restartLeft == 0) {
                 dec->restartLeft = dec->restart;
@@ -904,9 +904,9 @@ u8 fn_8003B010(THPDecoder *dec) {
             }
         }
     }
-    dec->unk_7A6++;
-    dec->unk_7AA += dec->unk_7A8;
-    return dec->unk_7A6 < dec->mcuy ? 0 : 1;
+    dec->mcuRow++;
+    dec->outputY += dec->mcuHeight;
+    return dec->mcuRow < dec->mcuy ? 0 : 1;
 }
 
 #include "ppc_intrinsics.h"
@@ -914,9 +914,9 @@ u8 fn_8003B010(THPDecoder *dec) {
 
 struct ThpTable {
     u8 pad_0[0x10];
-    u32 unk_10;
-    s32 unk_14[0x12];
-    u32 unk_5c[0x13];
+    u32 vals;
+    s32 maxcode[0x12];
+    u32 valptr[0x13];
 };
 
 struct ThpRoot {
@@ -924,30 +924,30 @@ struct ThpRoot {
     struct ThpTable table[0x100];
 };
 
-struct BlockState {
+struct CompState {
     u8 dc_table;
     u8 ac_table;
     s16 predictor;
     u8 pad_4[0x2c];
 };
 
-struct BlockStates {
+struct CompStates {
     u8 pad_0[0x6c4];
-    struct BlockState block[0x100];
+    struct CompState comp[0x100];
 };
 
-extern const u8 lbl_8008FF50[80];
+extern const u8 jpeg_dec_zigzag_order[80];
 
-u32 fn_8003B798(THPDecoder *arg0, u32 arg1);
-s32 fn_8003B8A8(struct ThpRoot *self, u8 index);
-s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data);
+u32 JpegDecReadBits(THPDecoder *decoder, u32 count);
+s32 JpegDecDecodeHuffDc(struct ThpRoot *self, u8 index);
+s32 JpegDecDecodeHuffAc(THPDecoder *decoder, struct ThpTable *data);
 
-void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
-    u8 *tab;
+void JpegDecDecodeBlock(u8 *self, u8 idx, s16 *out) {
+    u8 *comp;
     struct ThpTable *d;
     s32 off;
     s32 n;
-    struct BlockStates *state;
+    struct CompStates *state;
     s16 v;
     s32 i;
     s32 r;
@@ -958,40 +958,40 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
 
     PPC_DCBZ(out, 0);
     off = idx * 0x30;
-    tab = self + off;
-    selector = (tab[0x6c4] & 0x7F) << 1;
+    comp = self + off;
+    selector = (comp[0x6c4] & 0x7F) << 1;
     PPC_DCBZ(out, 0x20);
-    n = fn_8003B8A8((struct ThpRoot *)self, selector);
+    n = JpegDecDecodeHuffDc((struct ThpRoot *)self, selector);
     PPC_DCBZ(out, 0x40);
     v = 0;
     PPC_DCBZ(out, 0x60);
-    d = (struct ThpTable *)(self + (u8)((tab[0x6c5] << 1) + 1) * 0xa8 + 0x420);
+    d = (struct ThpTable *)(self + (u8)((comp[0x6c5] << 1) + 1) * 0xa8 + 0x420);
     if (n != 0) {
-        v = fn_8003B798((THPDecoder *)self, n & 0xFF);
+        v = JpegDecReadBits((THPDecoder *)self, n & 0xFF);
         if (PPC_CNTLZW(v) > (32 - n)) {
             v = (-1 << n) + v;
             v++;
         }
     }
     {
-        state = (struct BlockStates *)(self + off);
-        v = state->block[0].predictor + v;
-        state->block[0].predictor = v;
+        state = (struct CompStates *)(self + off);
+        v = state->comp[0].predictor + v;
+        state->comp[0].predictor = v;
         out[0] = v;
     }
     i = 1;
     while (i < 64) {
-        r = fn_8003B930((THPDecoder *)self, d);
+        r = JpegDecDecodeHuffAc((THPDecoder *)self, d);
         m = r & 0xF;
         t = r >> 4;
         if (m != 0) {
             i += t;
-            w = fn_8003B798((THPDecoder *)self, m);
+            w = JpegDecReadBits((THPDecoder *)self, m);
             if (PPC_CNTLZW(w) > (32 - m)) {
                 w = (-1 << m) + w;
                 w++;
             }
-            out[(lbl_8008FF50)[i]] = w;
+            out[(jpeg_dec_zigzag_order)[i]] = w;
         } else {
             if (t == 15) {
                 i += 15;
@@ -1003,91 +1003,91 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     }
 }
 
-u32 fn_8003B798(THPDecoder *arg0, u32 arg1) {
+u32 JpegDecReadBits(THPDecoder *decoder, u32 count) {
     u32 v;
     u32 n;
     s32 i;
 
-    v = fn_8003D42C(arg0);
-    n = arg1 & 0xFF;
+    v = JpegDecReadBit(decoder);
+    n = count & 0xFF;
     if (n == 1) {
         return v;
     }
     if (n == 2) {
-        return (v << 1) + fn_8003D42C(arg0);
+        return (v << 1) + JpegDecReadBit(decoder);
     }
     if (n == 3) {
-        v = (v << 1) + fn_8003D42C(arg0);
-        return (v << 1) + fn_8003D42C(arg0);
+        v = (v << 1) + JpegDecReadBit(decoder);
+        return (v << 1) + JpegDecReadBit(decoder);
     }
-    v = (v << 1) + fn_8003D42C(arg0);
-    v = (v << 1) + fn_8003D42C(arg0);
-    v = (v << 1) + fn_8003D42C(arg0);
+    v = (v << 1) + JpegDecReadBit(decoder);
+    v = (v << 1) + JpegDecReadBit(decoder);
+    v = (v << 1) + JpegDecReadBit(decoder);
     if (n == 4) {
         return v;
     }
     for (i = 4; i < (s32)n; i++) {
-        v = (v << 1) + fn_8003D42C(arg0);
+        v = (v << 1) + JpegDecReadBit(decoder);
     }
     return v;
 }
 
-s32 fn_8003B8A8(struct ThpRoot *self, u8 index) {
+s32 JpegDecDecodeHuffDc(struct ThpRoot *self, u8 index) {
     struct ThpTable *table;
     s32 value;
     u32 i;
 
     table = &self->table[index];
     i = 1;
-    value = fn_8003D42C((THPDecoder *)self);
-    while (value > table->unk_14[i]) {
+    value = JpegDecReadBit((THPDecoder *)self);
+    while (value > table->maxcode[i]) {
         value <<= 1;
-        value |= fn_8003D42C((THPDecoder *)self);
+        value |= JpegDecReadBit((THPDecoder *)self);
         i++;
     }
-    return ((u8 *)(value + table->unk_5c[i]))[table->unk_10];
+    return ((u8 *)(value + table->valptr[i]))[table->vals];
 }
 
-s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data) {
+s32 JpegDecDecodeHuffAc(THPDecoder *decoder, struct ThpTable *data) {
     u8 *cursor;
     int result;
     int index;
     index = 1;
-    result = fn_8003D42C(decoder);
+    result = JpegDecReadBit(decoder);
     cursor = (u8 *)data + 4;
 
     while (result > *(int *)(cursor + 0x14)) {
         result <<= 1;
-        result |= fn_8003D42C(decoder);
+        result |= JpegDecReadBit(decoder);
         cursor += 4;
         index += 1;
     }
-    return *(u8 *)((((result) + (data->unk_5c[index])) + data->unk_10));
+    return *(u8 *)((((result) + (data->valptr[index])) + data->vals));
 }
 
-void fn_8003B9AC(register void *d, register void *a, register void *b, register void *c, u32 n) {
-    register f32 k0 = 16.5f;
-    register f32 k1 = 0.8595f;
-    register f32 k2 = 0.8757f;
-    register f32 k3 = 0.878f;
+void JpegDecConvRow422ToYUY2(register void *d, register void *a, register void *b, register void *c, u32 n) {
+    register f32 level_offset = 16.5f;
+    register f32 y_scale = 0.8595f;
+    register f32 cb_scale = 0.8757f;
+    register f32 cr_scale = 0.878f;
     u32 i;
 
     for (i = 0; i < n; i += 4) {
-        psq2_merge4(d, a, b, c, k0, k1, k2, k3)
+        psq2_merge4(d, a, b, c, level_offset, y_scale, cb_scale, cr_scale)
     }
 }
 
-void fn_8003BB30(register void *d, register void *a, register void *b, register void *c, u32 n) {
-    register f32 k0 = 16.5f;
-    register f32 k1 = 0.8595f;
-    register f32 k2 = 0.8757f;
-    register f32 k3 = 0.878f;
-    register f32 t1, t2, t3;
+void JpegDecConvRow444ToYUY2(register void *d, register void *a, register void *b, register void *c, u32 n) {
+    register f32 level_offset = 16.5f;
+    register f32 y_scale = 0.8595f;
+    register f32 cb_scale = 0.8757f;
+    register f32 cr_scale = 0.878f;
+    register f32 pair_a, pair_b, pair_c;
     u32 i;
 
-    psq27_merge2_setup(k1, k2, k3)
+    psq27_merge2_setup(y_scale, cb_scale, cr_scale)
     for (i = 0; i < n; i += 2) {
-        psq27_merge2(d, a, b, c, k0, t1, t2, t3)
+        psq27_merge2(d, a, b, c, level_offset, pair_a, pair_b, pair_c)
     }
 }
 
@@ -1099,7 +1099,7 @@ static const f32 sCbToG = -0.34414f;
 static const f32 sCbToB = 1.772f;
 
 #ifdef __MWERKS__
-asm void fn_8003BCE4(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
+asm void JpegDecConvTileRow422ToRGBA8(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
     nofralloc
     lfs f0, sYCbCrBias
     lfs f1, sCrToR
@@ -1160,11 +1160,11 @@ static void host_yuv_row(u8 *out, const u8 *y, const u8 *u, const u8 *v, const u
     }
 }
 
-void fn_8003BCE4(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 2); }
+void JpegDecConvTileRow422ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 2); }
 #endif
 
 #ifdef __MWERKS__
-asm void fn_8003BD78(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
+asm void JpegDecConvTileRow444ToRGBA8(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
     nofralloc
     lfs f0, sYCbCrBias
     lfs f1, sCrToR
@@ -1209,5 +1209,5 @@ asm void fn_8003BD78(register u8 *out, register u8 *y, register u8 *u, register 
     blr
 }
 #else
-void fn_8003BD78(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 1); }
+void JpegDecConvTileRow444ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 1); }
 #endif

@@ -8,15 +8,15 @@ typedef struct MwsHeaderInf {
     int file_type;
     int width;
     int height;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1C;
+    int frame_rate;
+    int sample_rate;
+    int channel_count;
+    int max_frame_number;
 } MwsHeaderInf;
 
 /* Platform boundary: save/restore slots 2 through 7 of the GQR image. */
-void fn_12_33664(const u32 saved[8]);
-void fn_12_33698(u32 saved[8]);
-void UTY_GetHeaderInfo(const void *data, u32 size, MwsHeaderInf *inf);
+void UTY_RestoreGqr(const u32 saved[8]);
+void UTY_SaveGqr(u32 saved[8]);
+void UTY_GetMaxFrmNum(const void *data, u32 size, MwsHeaderInf *inf);
 
 #endif

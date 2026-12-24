@@ -8,7 +8,7 @@
 char *strcpy(char *destination, const char *source);
 int sprintf(char *destination, const char *format, ...);
 
-extern int lbl_12_bss_6988; /* sfadxt_stat */
+extern int sfadxt_stat; /* sfadxt_stat */
 
 int sftst_debout_siz = 0;
 char *sftst_debout_buf = 0;
@@ -42,7 +42,7 @@ void SFTST_Create(SFTST_Work *work) {
     memset(work, 0, sizeof(*work));
     work->test_enabled = 1;
     work->paused = 0;
-    work->reset_history = 0;
+    work->adjust_mode = 0;
     work->adjust_enabled = 1;
     work->average_count = 10;
     sftst_ResetHistory(work);
@@ -63,17 +63,17 @@ void SFTST_Create(SFTST_Work *work) {
     work->previous_sample = -1;
     work->adjusted_time = 0;
     work->maximum_time = 0;
-    work->adjustment_count = 0;
+    work->limit_adjustments = 0;
     work->positive_adjustments = 0;
     work->negative_adjustments = 0;
     work->history_resets = 0;
     work->excess_resets = 0;
     work->average = 0;
     work->adjusted_average = 0;
-    work->front_max = 0;
-    work->front_min = 0;
-    work->rear_max = 0;
-    work->rear_min = 0;
+    work->diff_l_max = 0;
+    work->diff_l_min = 0;
+    work->diff_a_max = 0;
+    work->diff_a_min = 0;
     sftst_InitDebout();
 }
 
@@ -159,10 +159,10 @@ static void sftst_Debout(SFTST_Work *work) {
                          (int)work->sample_time.value, (int)(work->sample_time.value & 0x7FFFFFFF),
                          (int)work->maximum_time, (int)work->input_time.value, (int)work->output_time.value,
                          (int)(work->input_time.value - work->output_time.value),
-                         (int)(work->maximum_time - work->output_time.value), work->front_max, work->front_min,
-                         work->rear_max, work->rear_min, work->paused, work->reset_history, work->history_resets,
-                         work->excess_resets, work->adjustment_count, work->positive_adjustments,
-                         work->negative_adjustments, work->average, work->adjusted_average, lbl_12_bss_6988);
+                         (int)(work->maximum_time - work->output_time.value), work->diff_l_max, work->diff_l_min,
+                         work->diff_a_max, work->diff_a_min, work->paused, work->adjust_mode, work->history_resets,
+                         work->excess_resets, work->limit_adjustments, work->positive_adjustments,
+                         work->negative_adjustments, work->average, work->adjusted_average, sfadxt_stat);
         strcpy(sftst_debout_write, message);
         sftst_debout_write += length;
         if (sftst_debout_write >= sftst_debout_buf + sftst_debout_siz - 0x400) {
@@ -189,10 +189,10 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
     }
     master->value = SFTST_MAX(work->maximum_time, master->value);
     if (work->paused == 1) {
-        work->reset_history = 0;
-    } else if (work->reset_history == 0) {
+        work->adjust_mode = 0;
+    } else if (work->adjust_mode == 0) {
         if (master->value > work->maximum_time) {
-            work->reset_history = 1;
+            work->adjust_mode = 1;
             if (work->previous_sample == -1) {
                 adjustment = sftst_Scale(&work->adjustment_start, master->scale);
             } else {
@@ -202,7 +202,7 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
             work->adjusted_time = master->value + adjustment;
             sftst_ResetHistory(work);
         } else if (work->adjust_enabled == 0) {
-            work->reset_history = 1;
+            work->adjust_mode = 1;
         }
     }
     work->maximum_time = SFTST_MAX(work->maximum_time, master->value);
@@ -211,7 +211,7 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
     } else {
         estimated = work->adjusted_time + (sample->value - work->previous_sample) * master->scale / sample->scale;
     }
-    if (work->reset_history == 0) {
+    if (work->adjust_mode == 0) {
         if (work->maximum_time < estimated) {
             if (work->adjust_enabled != 0) {
                 work->previous_sample = sample->value;
@@ -220,7 +220,7 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
                 work->previous_sample = sample->value;
                 work->adjusted_time = work->output_time.value;
             }
-            work->adjustment_count++;
+            work->limit_adjustments++;
         }
     } else if (work->adjust_enabled == 1) {
         s64 distance;
@@ -271,12 +271,12 @@ void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_
     work->sample_time = *sample;
     work->output_time = *output;
     difference = master->value - output->value;
-    if (work->reset_history == 0) {
-        work->front_max = SFTST_MAX(work->front_max, difference);
-        work->front_min = SFTST_MIN(work->front_min, difference);
+    if (work->adjust_mode == 0) {
+        work->diff_l_max = SFTST_MAX(work->diff_l_max, difference);
+        work->diff_l_min = SFTST_MIN(work->diff_l_min, difference);
     } else {
-        work->rear_max = SFTST_MAX(work->rear_max, difference);
-        work->rear_min = SFTST_MIN(work->rear_min, difference);
+        work->diff_a_max = SFTST_MAX(work->diff_a_max, difference);
+        work->diff_a_min = SFTST_MIN(work->diff_a_min, difference);
     }
     sftst_Debout(work);
 }

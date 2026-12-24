@@ -6,12 +6,12 @@
 
 /* A measured event of the PERF library: its name, bar type, last sample and bar colour. */
 typedef struct PerfEvent {
-    u32 unk00;
-    s32 unk04;
-    s32 unk08;
-    GXColor unk0C;
+    u32 unread_event_word;
+    s32 type;
+    s32 sample;
+    GXColor color;
 } PerfEvent;
 
-extern PerfEvent *lbl_801A6C48;
+extern PerfEvent *perf_events;
 
 #endif

@@ -5,11 +5,11 @@
 
 #ifdef __MWERKS__
 
-/* Truncate to integer through a stack word pair (recovered 2026-11-07, fn_1_144F40).
+/* Truncate to integer through a stack word pair (recovered 2026-11-07, result_draw_list).
  *
- * Retail's fractional-part code `x - (f32)trunc(x)` (main_rel sel_static_disp fn_1_144F40,
- * and the same shape in fn_1_139440) converts with fctiwz but homes the result in a
- * 4-byte-aligned 8-byte slot among the declared locals (fn_1_144F40: stfd f0, 0xc(r1);
+ * Retail's fractional-part code `x - (f32)trunc(x)` (main_rel sel_static_disp result_draw_list,
+ * and the same shape in sels_disp_accel_graph) converts with fctiwz but homes the result in a
+ * 4-byte-aligned 8-byte slot among the declared locals (result_draw_list: stfd f0, 0xc(r1);
  * lwz r5, 0x10(r1), below the 0x58-byte packet local), not in MWCC's 8-aligned conversion
  * temp area above the locals. Those are the only two 4-aligned fctiwz homes in the
  * whole game. A plain (s32) cast, block locals, struct/array carriers, out-parameters and

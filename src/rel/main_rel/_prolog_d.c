@@ -10,11 +10,11 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/heap.h"
 
-extern void timer_slot_start(u32 arg0);
+extern void timer_slot_start(u32 timer_index);
 extern u32 timer_slot_elapsed_us(s32);
-extern void fn_1_43A4(void);
-extern void fn_1_4370(void *context);
-extern void fn_1_4374(TaskManager *manager, TaskNode *node);
+extern void event_free_current_node(void);
+extern void event_level_separator(void *context);
+extern void event_free_node(TaskManager *manager, TaskNode *node);
 
 /* The strings after not_initialized belong to a listing function that retail does not keep. */
 typedef struct TaskStrings {
@@ -30,9 +30,9 @@ typedef struct TaskStrings {
     char list_time[0x10];
 } TaskStrings;
 
-TaskStrings lbl_1_data_2B80 __attribute__((aligned(8))) = {
+TaskStrings event_strings __attribute__((aligned(8))) = {
     " -- Level Separator --",
-    lbl_1_data_2B80.separator,
+    event_strings.separator,
     "Event: init : event number is zero.\n",
     "**not initialized**",
     "Event: Warning : no set event.\n",
@@ -43,12 +43,12 @@ TaskStrings lbl_1_data_2B80 __attribute__((aligned(8))) = {
     "%10.10s:%5d\n",
 };
 
-void *lbl_1_bss_DA8 = 0;        /* the manager that is running its tasks */
-void *lbl_1_bss_DAC;            /* the manager the functions below work on */
-u32 lbl_1_bss_DB0[2] __attribute__((aligned(8)));
+void *event_running_manager = 0;        /* the manager that is running its tasks */
+void *event_manager;            /* the manager the functions below work on */
+u32 event_create_mask[2] __attribute__((aligned(8)));
 
-void fn_1_3CF0(TaskManager *buf, u32 count) {
-    TaskStrings *data = &lbl_1_data_2B80;
+void event_init(TaskManager *buf, u32 count) {
+    TaskStrings *data = &event_strings;
     TaskNode *e;
     TaskManager *mgr;
     TaskNode *prev;
@@ -58,8 +58,8 @@ void fn_1_3CF0(TaskManager *buf, u32 count) {
     if (count == 0) {
         OSReport(data->no_tasks);
     }
-    lbl_1_bss_DAC = buf;
-    mgr = lbl_1_bss_DAC;
+    event_manager = buf;
+    mgr = event_manager;
     buf->current = NULL;
     nodes = buf->nodes;
     if (count == 0) {
@@ -69,8 +69,8 @@ void fn_1_3CF0(TaskManager *buf, u32 count) {
     }
     mgr->base = nodes;
     mgr->count = count;
-    mgr->skip_mask = 0;
-    mgr->flag_mask = 0;
+    mgr->level_skip_mask = 0;
+    mgr->run_mask = 0;
 
     /* extra nodes: a doubly linked free list */
     prev = NULL;
@@ -90,7 +90,7 @@ void fn_1_3CF0(TaskManager *buf, u32 count) {
     /* fixed nodes */
     for (i = 0; i < 32; i++) {
         mgr->lists[i] = &nodes[i];
-        nodes[i].func = fn_1_4370;
+        nodes[i].func = event_level_separator;
         nodes[i].on_free = NULL;
         nodes[i].next = NULL;
         nodes[i].prev = NULL;
@@ -101,8 +101,8 @@ void fn_1_3CF0(TaskManager *buf, u32 count) {
 }
 
 // Retrieves an entry from the free list and links it into the indexed list.
-s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority) {
-    TaskManager *manager = lbl_1_bss_DAC;
+s32 event_set(const char *name, TaskCallback callback, void *context, u32 priority) {
+    TaskManager *manager = event_manager;
     TaskNode *entry = manager->free_list;
     TaskNode *link;
 
@@ -119,7 +119,7 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
     entry->on_free = NULL;
     entry->time = 0;
     entry->name = name;
-    entry->mask = lbl_1_bss_DB0[0];
+    entry->mask = event_create_mask[0];
 
     if (entry->next != 0) {
         entry->next->prev = entry;
@@ -131,17 +131,17 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
 }
 
 // Sets the function called when the task goes away.
-TaskNode *fn_1_4010(u32 arg0, void (*on_free)(void *, u32)) {
-    TaskManager *manager = lbl_1_bss_DAC;
-    TaskNode *entry = &manager->base[arg0];
+TaskNode *event_set_free_func(u32 id, void (*on_free)(void *, u32)) {
+    TaskManager *manager = event_manager;
+    TaskNode *entry = &manager->base[id];
 
     entry->on_free = on_free;
     return entry;
 }
 
 // Changes the running task's function, unless the task has ended.
-TaskCallback fn_1_4030(TaskCallback func) {
-    TaskNode *task = ((TaskManager *)lbl_1_bss_DA8)->current;
+TaskCallback event_set_current_func(TaskCallback func) {
+    TaskNode *task = ((TaskManager *)event_running_manager)->current;
     TaskCallback old = task->func;
 
     if (old == NULL) {
@@ -152,14 +152,14 @@ TaskCallback fn_1_4030(TaskCallback func) {
 }
 
 // Ends the running task.
-TaskNode *fn_1_4060(void) {
-    TaskNode *task = ((TaskManager *)lbl_1_bss_DA8)->current;
+TaskNode *event_finish_current(void) {
+    TaskNode *task = ((TaskManager *)event_running_manager)->current;
 
     task->func = NULL;
     return task;
 }
 
-void fn_1_407C(void) {
+void event_exec(void) {
     TaskManager *manager;
     s32 skip;
     u8 flags;
@@ -167,28 +167,28 @@ void fn_1_407C(void) {
     TaskNode *task;
     TaskCallback func;
 
-    manager = lbl_1_bss_DAC;
-    skip = manager->skip_mask;
-    flags = manager->flag_mask;
+    manager = event_manager;
+    skip = manager->level_skip_mask;
+    flags = manager->run_mask;
     for (i = 0; i < 32; i++) {
         if (!(skip & (1 << i))) {
             task = manager->lists[i]->next;
             while (task != NULL) {
                 func = task->func;
                 manager->current = task;
-                lbl_1_bss_DAC = manager;
-                lbl_1_bss_DA8 = manager;
+                event_manager = manager;
+                event_running_manager = manager;
                 if (((flags == 0) || ((u8)(flags & task->mask) != 0)) && (func != NULL)) {
                     timer_slot_start(5U);
                     func(task->arg);
                     task->time = task->time + timer_slot_elapsed_us(5);
                 }
-                lbl_1_bss_DAC = manager;
-                lbl_1_bss_DA8 = manager;
+                event_manager = manager;
+                event_running_manager = manager;
                 if (manager->current == task) {
                     task = task->next;
                     if (func == NULL) {
-                        fn_1_43A4();
+                        event_free_current_node();
                     }
                 } else {
                     task = NULL;
@@ -197,91 +197,91 @@ void fn_1_407C(void) {
         }
     }
     manager->current = NULL;
-    lbl_1_bss_DAC = manager;
-    lbl_1_bss_DA8 = NULL;
+    event_manager = manager;
+    event_running_manager = NULL;
 }
 
-void fn_1_41A8(void) {
+void event_exit(void) {
     TaskManager *manager;
     int i;
     TaskNode *node;
     void (*on_free)(void *, u32);
 
-    manager = lbl_1_bss_DAC;
+    manager = event_manager;
     if (manager != 0) {
         for (i = 0; i < 32; i++) {
             node = manager->lists[i]->next;
             while (node != 0) {
                 on_free = node->on_free;
                 manager->current = node;
-                lbl_1_bss_DAC = manager;
-                lbl_1_bss_DA8 = manager;
+                event_manager = manager;
+                event_running_manager = manager;
                 if (on_free != 0) {
                     on_free(node->arg, 1);
                 }
-                lbl_1_bss_DAC = manager;
-                lbl_1_bss_DA8 = manager;
+                event_manager = manager;
+                event_running_manager = manager;
                 node = node->next;
-                fn_1_43A4();
+                event_free_current_node();
             }
         }
         manager->current = 0;
-        lbl_1_bss_DAC = manager;
-        lbl_1_bss_DA8 = 0;
+        event_manager = manager;
+        event_running_manager = 0;
     }
 }
 
-void fn_1_426C(u32 arg0) {
-    TaskManager *manager = lbl_1_bss_DAC;
-    TaskNode *node = &manager->base[arg0];
+void event_remove(u32 id) {
+    TaskManager *manager = event_manager;
+    TaskNode *node = &manager->base[id];
     void (*on_free)(void *, u32);
 
-    if (arg0 < 32 || node->func == NULL) {
+    if (id < 32 || node->func == NULL) {
         return;
     }
 
     on_free = node->on_free;
     if (on_free != NULL) {
-        TaskManager *saved = lbl_1_bss_DA8;
-        lbl_1_bss_DA8 = manager;
+        TaskManager *saved = event_running_manager;
+        event_running_manager = manager;
         on_free(node->arg, 1);
-        lbl_1_bss_DAC = manager;
-        lbl_1_bss_DA8 = saved;
+        event_manager = manager;
+        event_running_manager = saved;
     }
-    fn_1_4374(manager, node);
+    event_free_node(manager, node);
 }
 
 // Sets the priorities that do not run.
-void fn_1_4310(u32 arg0) {
-    ((TaskManager *)lbl_1_bss_DAC)->skip_mask = arg0;
+void event_set_level_skip_mask(u32 mask) {
+    ((TaskManager *)event_manager)->level_skip_mask = mask;
 }
 
-void fn_1_4324(u32 arg0) {
-    ((TaskManager *)lbl_1_bss_DAC)->flag_mask = arg0;
+void event_set_run_mask(u32 mask) {
+    ((TaskManager *)event_manager)->run_mask = mask;
 }
 
-u32 fn_1_4338(void) {
-    return ((TaskManager *)lbl_1_bss_DAC)->flag_mask;
+u32 event_get_run_mask(void) {
+    return ((TaskManager *)event_manager)->run_mask;
 }
 
 // Gives the current manager.
-TaskManager *fn_1_434C(void) {
-    return lbl_1_bss_DAC;
+TaskManager *event_get_manager(void) {
+    return event_manager;
 }
 
 // Changes the current manager and gives the old one.
-TaskManager *fn_1_435C(TaskManager *manager) {
-    TaskManager *old = lbl_1_bss_DAC;
-    lbl_1_bss_DAC = manager;
+TaskManager *event_set_manager(TaskManager *manager) {
+    TaskManager *old = event_manager;
+    event_manager = manager;
     return old;
 }
 
-// fn_1_4370: empty in retail (single blr).
-void fn_1_4370(void *context) {
+// event_level_separator: empty in retail (single blr).
+void event_level_separator(void *context) {
 }
 
 // Unlinks a task and puts it on the free list.
-void fn_1_4374(TaskManager *manager, TaskNode *node) {
+void event_free_node(TaskManager *manager, TaskNode *node) {
     TaskNode *prev;
     TaskNode *next;
 
@@ -297,10 +297,10 @@ void fn_1_4374(TaskManager *manager, TaskNode *node) {
 }
 
 // Likewise for the running task.
-void fn_1_43A4(void) {
+void event_free_current_node(void) {
     TaskNode *next;
     TaskNode *prev;
-    TaskManager *manager = lbl_1_bss_DA8;
+    TaskManager *manager = event_running_manager;
     TaskNode *node = manager->current;
     TaskNode *head;
 
@@ -322,11 +322,11 @@ void fn_1_43A4(void) {
 }
 
 // Store the incoming value in the shared startup state.
-void fn_1_43E8(u32 arg0) {
-    lbl_1_bss_DB0[0] = arg0;
+void event_set_create_mask(u32 mask) {
+    event_create_mask[0] = mask;
 }
 
 // Clear the first startup word used by the main REL state.
-void fn_1_43F4(void) {
-    lbl_1_bss_DB0[0] = 0;
+void event_clear_create_mask(void) {
+    event_create_mask[0] = 0;
 }

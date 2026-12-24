@@ -13,59 +13,41 @@ typedef struct {
     f32 z;
 } FaceInit;
 
-// lbl_1_bss_7ACD8: .bss size 0x4, 7 refs from face.c
+// face_entries: .bss size 0x4, 7 refs from face.c
 typedef struct {
-    u32 unk_0;  // 8 loads, 8 stores
-    u32 unk_4;  // 13 loads, 4 stores
-    u32 unk_8;  // 0 loads, 3 stores
+    u32 flags;  // 8 loads, 8 stores
+    u32 car_index;  // 13 loads, 4 stores
+    u32 stock_car;  // 0 loads, 3 stores
     u8 pad_C[0x4];
-    u32 unk_10;  // 7 loads, 4 stores
-    u32 unk_14;  // 7 loads, 4 stores
-    u32 unk_18;  // 0 loads, 6 stores
-    u32 unk_1C;  // 2 loads, 5 stores
+    u32 shown_rank;  // 7 loads, 4 stores
+    u32 rank;  // 7 loads, 4 stores
+    u32 player;  // 0 loads, 6 stores
+    u32 change_delay;  // 2 loads, 5 stores
     u8 pad_20[0xC];
     FaceInit pos;
-    u32 unk_38;  // 3 loads, 5 stores
-    u32 unk_3C;  // 1 loads, 8 stores
+    u32 shake_timer;  // 3 loads, 5 stores
+    u32 hop_timer;  // 1 loads, 8 stores
     u8 pad_40[0x20];
     void *texture;
-} Obj_1_bss_7ACD8_Target;
-extern Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8;
+} FaceListEntry;
+extern FaceListEntry *face_entries;
 
-// lbl_1_data_3D924: .data size 0x4, 7 refs from face.c
-extern u32 lbl_1_data_3D924;
+// face_heap: .data size 0x4, 7 refs from face.c
+extern u32 face_heap;
 
-// lbl_1_data_3DA2C: .data size 0xD4, 5 refs from face.c (own data block)
-extern u8 lbl_1_data_3DA2C[0xD4];
+// face_entry_count: .bss size 0x1, 3 refs from face.c
+extern u8 face_entry_count;
 
-// lbl_1_bss_7ACE5: .bss size 0x1, 3 refs from face.c
-extern u8 lbl_1_bss_7ACE5;
+// face_players_only: .bss size 0x4, 2 refs from face.c
+extern u32 face_players_only;
 
-// lbl_1_bss_7ACE8: .bss size 0x4, 2 refs from face.c
-extern u32 lbl_1_bss_7ACE8;
-
-// lbl_1_bss_7ACF0: .bss size 0x8, 2 refs from face.c
-extern uintptr_t lbl_1_bss_7ACF0;
+// face_heap_memory: .bss size 0x8, 2 refs from face.c
+extern uintptr_t face_heap_memory;
 
 typedef struct FaceWindowModule {
     void *data;
     void *aux;
 } FaceWindowModule;
-extern FaceWindowModule lbl_1_bss_7ACF8;
-
-// lbl_1_data_3DB58: .data size 0x33, 1 refs from face.c (own data block)
-extern u8 lbl_1_data_3DB58[0x33];
-
-// lbl_1_data_3DB8C: .data size 0x33, 1 refs from face.c (own data block)
-extern u8 lbl_1_data_3DB8C[0x33];
-
-// lbl_1_data_3DB00: .data size 0x2C, 1 refs from face.c (own data block)
-extern u8 lbl_1_data_3DB00[0x2C];
-
-// lbl_1_data_3DB40: .data size 0x18, 1 refs from face.c (own data block)
-extern u8 lbl_1_data_3DB40[0x18];
-
-// lbl_1_data_3DB2C: .data size 0x12, 1 refs from face.c (own data block)
-extern u8 lbl_1_data_3DB2C[0x12];
+extern FaceWindowModule window_loader_module;
 
 #endif  // REL_MAIN_REL_FACE_H

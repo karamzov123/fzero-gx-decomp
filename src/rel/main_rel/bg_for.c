@@ -10,12 +10,12 @@
 
 
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
+extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 
-BgForCamera lbl_1_bss_7ADE8;
+FixCamera fix_camera_pose;
 
-s32 bg_for_add_spot_light(s32 type, CourseObject *data) {
-    BgForWork *work = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
+s32 bg_for_register_entry(s32 type, CourseObject *data) {
+    BgForWork *work = (BgForWork *)current_background.work;
 
     switch (type) {
     case 0:
@@ -63,7 +63,7 @@ s32 bg_for_add_spot_light(s32 type, CourseObject *data) {
     return 1;
 }
 
-void bg_for_init_camera(BgForCamera *camera, f32 aspect) {
+void fix_camera_init(FixCamera *camera, f32 aspect) {
     camera->pos = (Vec3){0.0f, 0.0f, 10.0f};
     camera->target = (Vec3){0.0f, 0.0f, 0.0f};
     camera->up = (Vec3){0.0f, 1.0f, 0.0f};
@@ -73,19 +73,19 @@ void bg_for_init_camera(BgForCamera *camera, f32 aspect) {
     camera->far = 90000.0f;
 }
 
-void FixCameraExec(BgForCamera *camera) {
-    lbl_8006DAEC();
+void FixCameraExec(FixCamera *camera) {
+    mathutil_mtxA_push();
     camera->prevPos = camera->pos;
-    lbl_8006DD14(camera->viewMtx, camera->projMtx);
+    mathutil_mtx_copy(camera->viewMtx, camera->prevViewMtx);
     set_perspective(camera->fovy, camera->aspect, camera->near, camera->far);
-    fn_8006F1F0( (&camera->pos), (&camera->up), (&camera->target));
-    lbl_8006DB74(camera->viewMtx);
-    lbl_8006DCDC();
-    lbl_8006DB30();
+    mathutil_mtxA_from_view_look_at_up( (&camera->pos), (&camera->up), (&camera->target));
+    mathutil_mtxA_to_mtx(camera->viewMtx);
+    mathutil_mtxA_to_mtxB();
+    mathutil_mtxA_pop();
 }
 
-void bg_for_set_camera_pose(Vec3 *pos, Vec3 *target, Vec3 *up) {
-    lbl_1_bss_7ADE8.pos = *pos;
-    lbl_1_bss_7ADE8.target = *target;
-    lbl_1_bss_7ADE8.up = *up;
+void fix_camera_set_pose(Vec3 *pos, Vec3 *target, Vec3 *up) {
+    fix_camera_pose.pos = *pos;
+    fix_camera_pose.target = *target;
+    fix_camera_pose.up = *up;
 }

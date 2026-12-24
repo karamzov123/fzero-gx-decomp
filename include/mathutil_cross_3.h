@@ -11,8 +11,8 @@
  *
  * Evidence (owner approved sibling kernels 2026-12-12): SMB1 src/mathutil.h and our
  * mathutil_vec_cross_prod.h have this fmuls/fnmsubs body and the a.y, b.z, a.z, b.x, a.x,
- * b.y operand order, but load both vectors from memory; retail effect_car fn_1_6D7BC and
- * fn_1_71D0C load both vectors in this operand order, the b loads scheduled apart from the a loads
+ * b.y operand order, but load both vectors from memory; retail effect_car effect_car_spawn_thunder02 and
+ * effect_car_spawn_ufo_thunder02 load both vectors in this operand order, the b loads scheduled apart from the a loads
  * (a C kernel, not one contiguous asm block); the results stay in place. An `__fnmsubs` chain in C allocates the results to
  * freed operand registers instead of in place.
  * The result registers are declared after the operands: MWCC numbers the last-declared

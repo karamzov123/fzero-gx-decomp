@@ -1,4 +1,4 @@
-/* Built with -inline on,noauto,deferred: retail calls the small queue push fn_80065A7C, and functions and .bss
+/* Built with -inline on,noauto,deferred: retail calls the small queue push SndPushOutCommand, and functions and .bss
  * are in reverse source order. */
 #include "byte_order.h"
 #include "sasnd/sasnd.h"
@@ -28,47 +28,47 @@ typedef struct SndFileHeader {
     u32 version;
     u32 size; /* of the data after the first 0x20 bytes */
     u8 pad_10[0x34];
-    u32 unk_44;
+    u32 loadedId;
     u8 pad_48;
-    u8 trackCount;
+    u8 slotCount;
     u8 pad_4A[2];
-    u8 unk_4C;
-    u8 unk_4D;
+    u8 bankId;
+    u8 fxBankId;
     u8 pad_4E[2];
-    u32 unk_50;
-    u32 unk_54;
+    u32 copiedWordA;
+    u32 copiedWordB;
 } SndFileHeader;
 #else
 /* sound bank file header: magics "gcax" and "DTPK" at +0x0, "TBLD" at +0xA4 */
 typedef struct SndFileHeader {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
+    u32 magic;
+    u32 type;
+    u32 version;
     u8 pad_C[0x98];
-    u32 unk_A4;
+    u32 tableMagic;
     u8 pad_A8[4];
-    u32 unk_AC;
+    u32 bankDataSize;
     u8 pad_B0[0x10];
-    u32 unk_C0;
-    u32 unk_C4;
+    u32 bankAreaSize;
+    u32 tableLoadedId;
     u8 pad_C8;
-    u8 unk_C9;
+    u8 slotCount;
     u8 pad_CA[2];
-    u8 unk_CC;
-    u8 unk_CD;
+    u8 bankId;
+    u8 fxBankId;
     u8 pad_CE[2];
-    u32 unk_D0;
-    u32 unk_D4;
+    u32 tableCopiedWordA;
+    u32 tableCopiedWordB;
 } SndFileHeader;
 
 /* the block after the TBLD data: magic "PCMD" at +0x4 */
 typedef struct SndFileChunk {
-    u32 unk_0;
-    u32 unk_4;
+    u32 magic;
+    u32 type;
     u8 pad_8[4];
-    u32 unk_C;
+    u32 size;
     u8 pad_10[0x10];
-    u32 unk_20;
+    u32 waveAreaSize;
 } SndFileChunk;
 #endif
 
@@ -90,72 +90,72 @@ extern s32 AXFXChorusShutdown(void *);
 extern int AXFXDelayShutdown(void *);
 extern void MIXSetInput(void *, s32);
 extern s32 MIXGetInput(void *);
-extern void fn_8005CBF4(u32);
-extern void fn_8005FCD8(u32);
+extern void SndKillVoices(u32);
+extern void SndKillVoice(u32);
 #if VERSION == VERSION_PAL
-extern void fn_80061D38(void);
-extern void fn_80061DA8(void);
-extern void fn_80061DF8(void);
-extern void fn_80061E28(void);
-extern void fn_80061E64(void);
-extern void fn_80061FB4(void);
+extern void SndExecDriverCommand(void);
+extern void SndExecNoteOn(void);
+extern void SndExecNoteOff(void);
+extern void SndExecPitchBend(void);
+extern void SndExecProgramChange(void);
+extern void SndExecControlChange(void);
 #else
-extern void fn_8005FDE0(u32);
+extern void SndExecCommand(u32);
 #endif
-extern void fn_8006060C(u32 bank);
-extern void fn_800622B0(void);
-extern void fn_800631EC(void);
-extern void fn_80064D4C(u8 channel, u8 kind);
-extern void fn_800657F4(u8);
-extern s32 fn_80069CE4(u32, s32, s16);
-extern void fn_8006A1F8(void);
+extern void SndStopBankTracks(u32 bank);
+extern void SndReleaseAllTracks(void);
+extern void SndInitTracks(void);
+extern void SndFreeBankSlots(u8 channel, u8 kind);
+extern void SndInitBankMix(u8);
+extern s32 SndExecMixCommand(u32, s32, s16);
+extern void SndInitMix(void);
 
-extern const u16 lbl_80092C38[132];
-extern const s16 *const lbl_801A7348;
+extern const u16 snd_fade_step_table[132];
+extern const s16 *const snd_wave_table_ptr;
 /* The TU is built with deferred inlining, which emits functions and .bss objects from the last to the first, so
  * both stand here in the reverse of their address order. */
-SndState lbl_80193B48;
-ARQRequest lbl_80193B28;
-ARQRequest lbl_80193B08;
-AXFX_REVERBSTD lbl_801939B4;
-AXFX_REVERBSTD lbl_80193860;
-AXFX_REVERBHI lbl_80193680;
-AXFX_REVERBHI lbl_801934A0;
-AXFX_CHORUS lbl_80193404;
-AXFX_CHORUS lbl_80193368;
-AXFX_DELAY lbl_80193308;
-AXFX_DELAY lbl_801932A8;
+SndState snd_state_storage;
+ARQRequest snd_init_arq_request;
+ARQRequest snd_wave_arq_request;
+AXFX_REVERBSTD snd_aux_a_reverb_std;
+AXFX_REVERBSTD snd_aux_b_reverb_std;
+AXFX_REVERBHI snd_aux_a_reverb_hi;
+AXFX_REVERBHI snd_aux_b_reverb_hi;
+AXFX_CHORUS snd_aux_a_chorus;
+AXFX_CHORUS snd_aux_b_chorus;
+AXFX_DELAY snd_aux_a_delay;
+AXFX_DELAY snd_aux_b_delay;
 #if VERSION == VERSION_PAL
-AXFX_REVERBHI_DPL2 lbl_801964A8;
+AXFX_REVERBHI_DPL2 snd_aux_a_reverb_hi_dpl2;
 #endif
-SndState *lbl_801A6C80;
-volatile s32 lbl_801A6C7C; /* Updated asynchronously by the ARQ callback while polling. */
-BOOL lbl_801A6C78;
-static const char lbl_80092BD8[] =
+SndState *sndState;
+volatile s32 sndArqBusy; /* Updated asynchronously by the ARQ callback while polling. */
+BOOL sndSavedInterrupts;
+static const char snd_str_version[] =
     VERSION_SELECT("\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n", "\nsasnd Ver 1.30 Build:Jun  2 2003 14:39:42\n",
                    "\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n");
-static const char lbl_80092C08[] = "Cannot open %s";
-static const char lbl_80092C18[] = "Not Sound Allocation Size %d";
-const char *const lbl_801A7328 = lbl_80092BD8;
-u8 lbl_801A6608[4] = {0xFF, 0xFF, 0xFF, 0xFF};
+static const char snd_str_cannot_open[] = "Cannot open %s";
+static const char snd_str_not_sound_allocation_size[] = "Not Sound Allocation Size %d";
+const char *const snd_version_string = snd_str_version;
+u8 sndSeqEndMarker[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 
-void fn_80065A7C(u32 arg0);
-void fn_80065AC4(u32 request);
-void fn_80065AD0(u32 request);
-s32 fn_80065B08(u32 *size);
-void fn_80067F68(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, uintptr_t arg5);
-void fn_80068EB4(void);
-void fn_800692A4(u32 arg0);
-void fn_8006953C(u32 cmd);
+void SndPushOutCommand(u32 command);
+void SndArqCallback(u32 request);
+void SndArqFreeCallback(u32 request);
+s32 SndInitAreas(u32 *size);
+void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aramBase, uintptr_t version);
+void SndRunSeqs(void);
+void SndStopSeqs(u32 cmd);
+void SndExecSeqCommand(u32 cmd);
 #if VERSION == VERSION_PAL
-void fn_800675D4(void);
+void SndUpdateVoices(void);
 #endif
 
-void fn_80069AE0(void) {
-    u32 flags = lbl_801A6C80->command;
+void SndForwardSeqCommand(void) {
+    u32 command = sndState->command;
 
-    if ((flags & 0x40) == 0) {
-        fn_8006953C(flags);
+    if ((command & 0x40) == 0) {
+        SndExecSeqCommand(command);
     }
 }
 
@@ -163,9 +163,9 @@ static inline void PauseSeq(u32 cmd) {
     u8 i;
 
     for (i = 0; i < 16; i++) {
-        if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
-            !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
-            lbl_801A6C80->seq[i].flags |= 1;
+        if ((cmd & 0xF) == sndState->seq[i].bank && (s32)sndState->seq[i].flags != 0 &&
+            !(sndState->seq[i].headerFlags & 0x80)) {
+            sndState->seq[i].flags |= 1;
         }
     }
 }
@@ -173,9 +173,9 @@ static inline void PauseSeq(u32 cmd) {
 static inline void ResumeSeq(u32 cmd) {
     u8 i;
             for (i = 0; i < 16; i++) {
-                if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
-                    !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
-                    lbl_801A6C80->seq[i].flags &= ~1;
+                if ((cmd & 0xF) == sndState->seq[i].bank && (s32)sndState->seq[i].flags != 0 &&
+                    !(sndState->seq[i].headerFlags & 0x80)) {
+                    sndState->seq[i].flags &= ~1;
                 }
             }
 }
@@ -183,16 +183,16 @@ static inline void ResumeSeq(u32 cmd) {
 static inline void FadeOutSeq(u32 cmd) {
     u8 i;
     for (i = 0; i < 16; i++) {
-        if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0x80) &&
-            (cmd & 0xF) == lbl_801A6C80->seq[i].chan) {
-            lbl_801A6C80->seq[i].flags |= 6;
-            lbl_801A6C80->seq[i].volStep = lbl_80092C38[(cmd >> 8) & 0x7F];
-            lbl_801A6C80->seq[i].volStep = (lbl_801A6C80->seq[i].volStep ^ 0xFFFFFFFF) + 1;
+        if ((s32)sndState->seq[i].flags != 0 && (sndState->seq[i].headerFlags & 0x80) &&
+            (cmd & 0xF) == sndState->seq[i].bank) {
+            sndState->seq[i].flags |= 6;
+            sndState->seq[i].volStep = snd_fade_step_table[(cmd >> 8) & 0x7F];
+            sndState->seq[i].volStep = (sndState->seq[i].volStep ^ 0xFFFFFFFF) + 1;
         }
     }
 }
 
-void fn_8006953C(u32 cmd) {
+void SndExecSeqCommand(u32 cmd) {
     u8 idx;
     u8 *d;
     s8 found;
@@ -206,7 +206,7 @@ void fn_8006953C(u32 cmd) {
     u8 *tbl;
     u32 sub;
     u8 flags;
-    u8 * rec_2;
+    u8 * seq_data;
 
     found = -1;
 
@@ -216,7 +216,7 @@ void fn_8006953C(u32 cmd) {
         }
         switch (cmd & 0x00FF0000) {
         case 0:
-            fn_800692A4(cmd);
+            SndStopSeqs(cmd);
             break;
         case 0x20000:
             PauseSeq(cmd);
@@ -227,8 +227,8 @@ void fn_8006953C(u32 cmd) {
         case 0x60000:
             break;
         case 0x90000:
-            lbl_801A6C80->unk_458 = cmd & 0xF;
-            lbl_801A6C80->unk_448 = lbl_80092C38[((0x7F) & ((cmd >> 8)))];
+            sndState->fadeInBank = cmd & 0xF;
+            sndState->fadeInStep = snd_fade_step_table[((0x7F) & ((cmd >> 8)))];
             break;
         case 0xA0000:
             FadeOutSeq(cmd);
@@ -239,11 +239,11 @@ void fn_8006953C(u32 cmd) {
 
     hit = 0;
     for (i = 0; i < 16; i++) {
-        d = (u8 *)lbl_801A6C80->chan[i].bank;
+        d = (u8 *)sndState->bankState[i].bank;
         if (d == NULL) {
             continue;
         }
-        p = &((SndBank *)d)->eventOffset;
+        p = &((SndBank *)d)->seqOffset;
         ofs = 4;
         tbl = (u8 *)(*p + (uintptr_t)d);
         for (j = 0; j <= tbl[0]; ofs += 4, j++) {
@@ -269,20 +269,20 @@ void fn_8006953C(u32 cmd) {
     if (off == 0) {
         return;
     }
-    rec_2 = tbl + off;
+    seq_data = tbl + off;
     idx = 0x7F;
-    flags = rec_2[0];
+    flags = seq_data[0];
     if (!(flags & 0x80)) {
         for (i = 0; i < 16; i++) {
-            if ((s32)lbl_801A6C80->seq[i].flags != 0 && lbl_801A6C80->seq[i].chan == found &&
-                !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
+            if ((s32)sndState->seq[i].flags != 0 && sndState->seq[i].bank == found &&
+                !(sndState->seq[i].headerFlags & 0x80)) {
                 idx = i;
                 break;
             }
         }
     } else if ((flags & 0x10) == 0x10) {
         for (i = 0; i < 16; i++) {
-            if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0xF) == (flags & 0xF)) {
+            if ((s32)sndState->seq[i].flags != 0 && (sndState->seq[i].headerFlags & 0xF) == (flags & 0xF)) {
                 idx = i;
                 break;
             }
@@ -290,7 +290,7 @@ void fn_8006953C(u32 cmd) {
     }
     if (idx == 0x7F) {
         for (i = 0; i < 16; i++) {
-            if ((s32)lbl_801A6C80->seq[i].flags == 0) {
+            if ((s32)sndState->seq[i].flags == 0) {
                 idx = i;
                 break;
             }
@@ -298,126 +298,126 @@ void fn_8006953C(u32 cmd) {
     }
     if (idx == 0x7F) {
         for (i = 0; i < 16; i++) {
-            if (lbl_801A6C80->seq[i].flags2 & 0x80) {
+            if (sndState->seq[i].headerFlags & 0x80) {
                 idx = i;
                 break;
             }
         }
     }
 
-    lbl_801A6C80->seq[idx].chan = found;
-    lbl_801A6C80->seq[idx].tempo = 0x10000;
-    lbl_801A6C80->seq[idx].cmd = cmd;
-    lbl_801A6C80->seq[idx].wait = 0;
-    lbl_801A6C80->seq[idx].flags2 = rec_2[0];
-    if (!(lbl_801A6C80->seq[idx].flags2 & 0x80)) {
-        lbl_801A6C80->seq[idx].flags = 0x90;
-        lbl_801A6C80->seq[idx].base = rec_2;
-        lbl_801A6C80->seq[idx].loop = (uintptr_t)(rec_2 + 4);
-        lbl_801A6C80->seq[idx].cur = lbl_801A6608;
-        if (lbl_801A6C80->unk_448 == 0) {
-            lbl_801A6C80->seq[idx].vol = 0x7F0000;
-            lbl_801A6C80->seq[idx].prevVol = 0x7F0000;
-        } else if (lbl_801A6C80->unk_458 == found) {
-            lbl_801A6C80->seq[idx].volStep = lbl_801A6C80->unk_448;
-            lbl_801A6C80->seq[idx].vol = 0;
-            lbl_801A6C80->seq[idx].prevVol = 0;
-            lbl_801A6C80->seq[idx].flags ^= 0x98;
-            lbl_801A6C80->unk_448 = 0;
+    sndState->seq[idx].bank = found;
+    sndState->seq[idx].tempo = 0x10000;
+    sndState->seq[idx].cmd = cmd;
+    sndState->seq[idx].wait = 0;
+    sndState->seq[idx].headerFlags = seq_data[0];
+    if (!(sndState->seq[idx].headerFlags & 0x80)) {
+        sndState->seq[idx].flags = 0x90;
+        sndState->seq[idx].base = seq_data;
+        sndState->seq[idx].order = (uintptr_t)(seq_data + 4);
+        sndState->seq[idx].cur = sndSeqEndMarker;
+        if (sndState->fadeInStep == 0) {
+            sndState->seq[idx].vol = 0x7F0000;
+            sndState->seq[idx].prevVol = 0x7F0000;
+        } else if (sndState->fadeInBank == found) {
+            sndState->seq[idx].volStep = sndState->fadeInStep;
+            sndState->seq[idx].vol = 0;
+            sndState->seq[idx].prevVol = 0;
+            sndState->seq[idx].flags ^= 0x98;
+            sndState->fadeInStep = 0;
         } else {
-            lbl_801A6C80->seq[idx].vol = 0x7F0000;
-            lbl_801A6C80->seq[idx].prevVol = 0x7F0000;
+            sndState->seq[idx].vol = 0x7F0000;
+            sndState->seq[idx].prevVol = 0x7F0000;
         }
     } else {
-        lbl_801A6C80->seq[idx].flags = 0x80;
-        lbl_801A6C80->seq[idx].loop = 0xFF000000;
-        lbl_801A6C80->seq[idx].cur = rec_2 + 1;
+        sndState->seq[idx].flags = 0x80;
+        sndState->seq[idx].order = 0xFF000000;
+        sndState->seq[idx].cur = seq_data + 1;
     }
-    fn_80068EB4();
+    SndRunSeqs();
     }
 #if VERSION != VERSION_PAL
-    else if (lbl_801A6C80->callback != NULL) {
-        lbl_801A6C80->callback(-3, cmd);
+    else if (sndState->errorCallback != NULL) {
+        sndState->errorCallback(-3, cmd);
     }
 #endif
 }
 
-void fn_800692A4(u32 arg0) {
-    u32 v0;
-    u32 v2;
-    u32 v1;
+void SndStopSeqs(u32 cmd) {
+    u32 opcode;
+    u32 keepUnflagged;
+    u32 bank;
     u8 i;
 
-    if ((arg0 & 0xFF00) > 0x1900) return;
-    v0 = arg0 & ~0xFF;
-    v1 = arg0 & 0xF;
-    v2 = arg0 & 0x80;
-    switch (v0) {
+    if ((cmd & 0xFF00) > 0x1900) return;
+    opcode = cmd & ~0xFF;
+    bank = cmd & 0xF;
+    keepUnflagged = cmd & 0x80;
+    switch (opcode) {
     case (s32)0xA0000100:
         for (i = 0; i < 16; i++) {
-            if (v2 == 0) {
-                lbl_801A6C80->seq[i].flags = 0;
+            if (keepUnflagged == 0) {
+                sndState->seq[i].flags = 0;
             } else {
-                if (v1 == lbl_801A6C80->seq[i].chan) {
-                    if ((lbl_801A6C80->seq[i].flags2 & 0x80) != 0) {
-                        lbl_801A6C80->seq[i].flags = 0;
+                if (bank == sndState->seq[i].bank) {
+                    if ((sndState->seq[i].headerFlags & 0x80) != 0) {
+                        sndState->seq[i].flags = 0;
                     }
                 } else {
-                    lbl_801A6C80->seq[i].flags = 0;
+                    sndState->seq[i].flags = 0;
                 }
             }
         }
         break;
     case (s32)0xA0000200:
         for (i = 0; i < 16; i++) {
-            if ((lbl_801A6C80->seq[i].flags2 & 0x80) == 0) {
-                if (v2 == 0) {
-                    lbl_801A6C80->seq[i].flags = 0;
-                } else if (v1 != lbl_801A6C80->seq[i].chan) {
-                    lbl_801A6C80->seq[i].flags = 0;
+            if ((sndState->seq[i].headerFlags & 0x80) == 0) {
+                if (keepUnflagged == 0) {
+                    sndState->seq[i].flags = 0;
+                } else if (bank != sndState->seq[i].bank) {
+                    sndState->seq[i].flags = 0;
                 }
             }
         }
         break;
     case (s32)0xA0000300:
         for (i = 0; i < 16; i++) {
-            if ((lbl_801A6C80->seq[i].flags2 & 0x80) != 0)
-                lbl_801A6C80->seq[i].flags = 0;
+            if ((sndState->seq[i].headerFlags & 0x80) != 0)
+                sndState->seq[i].flags = 0;
         }
         break;
     case (s32)0xA0001100:
         for (i = 0; i < 16; i++) {
-            if (v1 == lbl_801A6C80->seq[i].chan) {
-                if (v2 == 0) {
-                    lbl_801A6C80->seq[i].flags = 0;
-                } else if ((lbl_801A6C80->seq[i].flags2 & 0x80) != 0) {
-                    lbl_801A6C80->seq[i].flags = 0;
+            if (bank == sndState->seq[i].bank) {
+                if (keepUnflagged == 0) {
+                    sndState->seq[i].flags = 0;
+                } else if ((sndState->seq[i].headerFlags & 0x80) != 0) {
+                    sndState->seq[i].flags = 0;
                 }
             }
         }
         break;
     case (s32)0xA0001200:
-        if (v2 != 0) return;
+        if (keepUnflagged != 0) return;
         for (i = 0; i < 16; i++) {
-            if (v1 == lbl_801A6C80->seq[i].chan &&
-                (lbl_801A6C80->seq[i].flags2 & 0x80) == 0)
-                lbl_801A6C80->seq[i].flags = 0;
+            if (bank == sndState->seq[i].bank &&
+                (sndState->seq[i].headerFlags & 0x80) == 0)
+                sndState->seq[i].flags = 0;
         }
         break;
     case (s32)0xA0001300:
         for (i = 0; i < 16; i++) {
-            if (v1 == lbl_801A6C80->seq[i].chan &&
-                (lbl_801A6C80->seq[i].flags2 & 0x80) != 0)
-                lbl_801A6C80->seq[i].flags = 0;
+            if (bank == sndState->seq[i].bank &&
+                (sndState->seq[i].headerFlags & 0x80) != 0)
+                sndState->seq[i].flags = 0;
         }
         break;
     }
 }
 
-/* Sentinel stored in SeqTrack.loop: no return address pending. */
-#define SEQ_NO_LOOP 0xFF000000u
+/* Sentinel stored in SndSeq.order: no return address pending. */
+#define SEQ_NO_ORDER 0xFF000000u
 
-void fn_80068EB4(void) {
+void SndRunSeqs(void) {
     u8 i;
     u8 *q;
     u8 *p;
@@ -425,98 +425,98 @@ void fn_80068EB4(void) {
     u32 msg;
     u32 w;
     u32 cmd;
-    u32 arg;
+    u32 operand;
     s32 c;
     u32 s;
     u32 b;
     u32 lo;
     u32 more;
-    u32 b0;
-    u32 b1;
+    u32 first_byte;
+    u32 second_byte;
 
     for (i = 0; i < 16; i++) {
-        flags = ((i)[lbl_801A6C80->seq]).flags;
+        flags = ((i)[sndState->seq]).flags;
         if (flags == 0) {
             continue;
         }
         if (flags & 2) {
-            ((i)[lbl_801A6C80->seq]).vol += ((i)[lbl_801A6C80->seq]).volStep;
-            if (((i)[lbl_801A6C80->seq]).vol < 0) {
-                ((i)[lbl_801A6C80->seq]).vol = 0;
-            } else if (((i)[lbl_801A6C80->seq]).vol > 0x7F0000) {
-                ((i)[lbl_801A6C80->seq]).vol = 0x7F0000;
+            ((i)[sndState->seq]).vol += ((i)[sndState->seq]).volStep;
+            if (((i)[sndState->seq]).vol < 0) {
+                ((i)[sndState->seq]).vol = 0;
+            } else if (((i)[sndState->seq]).vol > 0x7F0000) {
+                ((i)[sndState->seq]).vol = 0x7F0000;
             }
         }
-        if (((i)[lbl_801A6C80->seq]).flags & 2) {
-            ((i)[lbl_801A6C80->seq]).vol &= 0x7F0000;
-            if (((i)[lbl_801A6C80->seq]).vol != ((i)[lbl_801A6C80->seq]).prevVol) {
-                ((i)[lbl_801A6C80->seq]).prevVol = ((i)[lbl_801A6C80->seq]).vol;
-                fn_80065A7C((((i)[lbl_801A6C80->seq]).vol << 8) | 0xA01C0000 | ((i)[lbl_801A6C80->seq]).chan);
-                if (((i)[lbl_801A6C80->seq]).vol == 0) {
-                    fn_80065A7C(((i)[lbl_801A6C80->seq]).chan | 0xA0000000 | 0x1200);
-                    ((i)[lbl_801A6C80->seq]).flags = 0;
-                } else if (((i)[lbl_801A6C80->seq]).vol == 0x7F0000) {
-                    ((i)[lbl_801A6C80->seq]).flags &= 0xF9;
+        if (((i)[sndState->seq]).flags & 2) {
+            ((i)[sndState->seq]).vol &= 0x7F0000;
+            if (((i)[sndState->seq]).vol != ((i)[sndState->seq]).prevVol) {
+                ((i)[sndState->seq]).prevVol = ((i)[sndState->seq]).vol;
+                SndPushOutCommand((((i)[sndState->seq]).vol << 8) | 0xA01C0000 | ((i)[sndState->seq]).bank);
+                if (((i)[sndState->seq]).vol == 0) {
+                    SndPushOutCommand(((i)[sndState->seq]).bank | 0xA0000000 | 0x1200);
+                    ((i)[sndState->seq]).flags = 0;
+                } else if (((i)[sndState->seq]).vol == 0x7F0000) {
+                    ((i)[sndState->seq]).flags &= 0xF9;
                 }
             }
         }
-        if ((((i)[lbl_801A6C80->seq]).wait >> 16) > 0) {
+        if ((((i)[sndState->seq]).wait >> 16) > 0) {
             continue;
         }
-        p = ((i)[lbl_801A6C80->seq]).cur;
+        p = ((i)[sndState->seq]).cur;
     top:
         /* labels: the event parser restarts from two nested loops */
         q = p;
         c = *p;
         if (c == 0xFF) {
-            p = (u8 *)((i)[lbl_801A6C80->seq]).loop;
-            if ((uintptr_t)p == SEQ_NO_LOOP) {
-                ((i)[lbl_801A6C80->seq]).flags = 0;
+            p = (u8 *)((i)[sndState->seq]).order;
+            if ((uintptr_t)p == SEQ_NO_ORDER) {
+                ((i)[sndState->seq]).flags = 0;
                 continue;
             }
             for (;;) {
                 w = BE32(*(u32 *)p);
                 p += 4;
                 cmd = w >> 24;
-                arg = w & 0xFFFFFF;
+                operand = w & 0xFFFFFF;
                 if (cmd == 0) {
                     break;
                 }
                 if (cmd != 0x80) {
-                    p = ((i)[lbl_801A6C80->seq]).base + arg;
+                    p = ((i)[sndState->seq]).base + operand;
                     if (cmd != 0x90) {
-                        if (arg == 0) {
-                            ((i)[lbl_801A6C80->seq]).flags = 0;
+                        if (operand == 0) {
+                            ((i)[sndState->seq]).flags = 0;
                             goto next; /* leave both loops */
                         }
-                        ((i)[lbl_801A6C80->seq]).loop = SEQ_NO_LOOP;
+                        ((i)[sndState->seq]).order = SEQ_NO_ORDER;
                         goto top; /* resume parsing at p */
                     }
                 } else {
-                    fn_80065A7C((arg << 8) | ((i)[lbl_801A6C80->seq]).chan | 0x80);
-                    if (((i)[lbl_801A6C80->seq]).flags & 0x18) {
+                    SndPushOutCommand((operand << 8) | ((i)[sndState->seq]).bank | 0x80);
+                    if (((i)[sndState->seq]).flags & 0x18) {
                         msg = 0xA01C0000;
-                        if (((i)[lbl_801A6C80->seq]).flags & 8) {
-                            ((i)[lbl_801A6C80->seq]).flags &= 0xF5;
+                        if (((i)[sndState->seq]).flags & 8) {
+                            ((i)[sndState->seq]).flags &= 0xF5;
                         } else {
-                            ((i)[lbl_801A6C80->seq]).flags &= 0xEF;
+                            ((i)[sndState->seq]).flags &= 0xEF;
                             msg |= 0x7F00;
                         }
-                        msg |= ((i)[lbl_801A6C80->seq]).chan;
-                        fn_80065A7C(msg);
+                        msg |= ((i)[sndState->seq]).bank;
+                        SndPushOutCommand(msg);
                     }
                 }
             }
-            /* command 0: call, the return address goes to loop */
-            ((i)[lbl_801A6C80->seq]).loop = (uintptr_t)p;
-            p = ((i)[lbl_801A6C80->seq]).base + arg;
+            /* command 0: call, the return address goes to order */
+            ((i)[sndState->seq]).order = (uintptr_t)p;
+            p = ((i)[sndState->seq]).base + operand;
             goto top; /* resume parsing at p */
         }
         if (c & 0x80) {
-            ((i)[lbl_801A6C80->seq]).status = *q;
+            ((i)[sndState->seq]).status = *q;
             s = *q++;
         } else {
-            s = ((i)[lbl_801A6C80->seq]).status;
+            s = ((i)[sndState->seq]).status;
         }
         b = *q++;
         lo = b & 0x7F;
@@ -535,18 +535,18 @@ void fn_80068EB4(void) {
             msg = (msg & 0xFF00FFFF) | (lo << 8);
             break;
         case 0xD0:
-            if (((i)[lbl_801A6C80->seq]).flags2 & 0x80) {
-                b1 = ((1)[q]);
-                b0 = ((0)[q]);
+            if (((i)[sndState->seq]).headerFlags & 0x80) {
+                second_byte = ((1)[q]);
+                first_byte = ((0)[q]);
                 q += 2;
                 msg &= 0xBFFFFFFF;
-                msg |= ((b0 & 0x7F) << 8) | ((b1 & 0x7F) << 4);
-                more = b1 & 0x80;
+                msg |= ((first_byte & 0x7F) << 8) | ((second_byte & 0x7F) << 4);
+                more = second_byte & 0x80;
             }
             break;
         }
-        msg |= ((i)[lbl_801A6C80->seq]).chan;
-        fn_80065A7C(msg);
+        msg |= ((i)[sndState->seq]).bank;
+        SndPushOutCommand(msg);
         if (more & 0x80) {
             p = q;
             goto top; /* another event follows without a delta time */
@@ -557,15 +557,15 @@ void fn_80068EB4(void) {
             msg = ((msg & 0x7F) << 7) | (b & 0x7F);
             msg &= 0x3FFF;
         }
-        ((i)[lbl_801A6C80->seq]).wait += msg << 16;
-        ((i)[lbl_801A6C80->seq]).cur = q;
+        ((i)[sndState->seq]).wait += msg << 16;
+        ((i)[sndState->seq]).cur = q;
     next:;
     }
 }
 
 #if VERSION == VERSION_PAL
 /* Advances the sequencers by the time since the last call. */
-BOOL fn_8006A3A4(void) {
+BOOL SndUpdateSeqTimers(void) {
     BOOL ticked = FALSE;
     u32 tick = OSGetTick();
     u32 elapsed;
@@ -573,233 +573,233 @@ BOOL fn_8006A3A4(void) {
     s32 active;
 
     /* OSTicksToMilliseconds, rounded */
-    elapsed = floor((f32)(0.5 + (f32)(((tick - lbl_801A6C80->lastTick) * 8) / (OS_TIMER_CLOCK / 125000)) / 1000.0));
-    lbl_801A6C80->elapsed = elapsed;
+    elapsed = floor((f32)(0.5 + (f32)(((tick - sndState->lastTick) * 8) / (OS_TIMER_CLOCK / 125000)) / 1000.0));
+    sndState->elapsed = elapsed;
     if (elapsed != 0) {
         for (i = 0; i < 0x10; i++) {
-            active = lbl_801A6C80->seq[i].flags;
+            active = sndState->seq[i].flags;
             if (active != 0 && !(active & 1)) {
-                lbl_801A6C80->seq[i].wait -= lbl_801A6C80->seq[i].tempo * elapsed;
-                lbl_801A6C80->frames++;
+                sndState->seq[i].wait -= sndState->seq[i].tempo * elapsed;
+                sndState->frames++;
             }
         }
         ticked = TRUE;
     }
-    lbl_801A6C80->lastTick = tick;
+    sndState->lastTick = tick;
     return ticked;
 }
 #endif
 
-s32 fn_80068BFC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aram_base) {
     BOOL enabled;
     u32 *buffer;
     u32 i;
-    uintptr_t arg5 = (uintptr_t)lbl_801A7328;
-    lbl_801A6C78 = 0;
-    lbl_801A6C7C = 0;
-    lbl_801A6C80 = &lbl_80193B48;
-    fn_80067F68(arg0,arg1,arg2,arg3,arg4,arg5);
-    fn_800631EC();
-    if (arg1 == 0) return -1;
-    if (arg2 == 0) return -2;
-    lbl_801A6C80->unk_194 = arg1;
-    lbl_801A6C80->unk_23C = arg2 - 0x21e0;
-    lbl_801A6C80->unk_454 = arg0;
-    if (arg0 != 0) {
-        if (arg3 == 0) return -3;
-        if (arg4 == 0) return -4;
-        lbl_801A6C80->unk_1A0 = arg4;
-        lbl_801A6C80->unk_1A4 = lbl_801A6C80->unk_1A0;
-        lbl_801A6C80->unk_100 = arg3;
+    uintptr_t version = (uintptr_t)snd_version_string;
+    sndSavedInterrupts = 0;
+    sndArqBusy = 0;
+    sndState = &snd_state_storage;
+    SndInitState(externalMemory,bankRamSize,waveRamSize,bankRam,aram_base,version);
+    SndInitTracks();
+    if (bankRamSize == 0) return -1;
+    if (waveRamSize == 0) return -2;
+    sndState->bankRamSize = bankRamSize;
+    sndState->waveRamSize = waveRamSize - 0x21e0;
+    sndState->externalMemory = externalMemory;
+    if (externalMemory != 0) {
+        if (bankRam == 0) return -3;
+        if (aram_base == 0) return -4;
+        sndState->aramBase = aram_base;
+        sndState->silenceAddr = sndState->aramBase;
+        sndState->bankRam = bankRam;
     } else {
-        lbl_801A6C80->unk_1A0 = ARAlloc(arg2);
-        lbl_801A6C80->unk_1A4 = lbl_801A6C80->unk_1A0;
+        sndState->aramBase = ARAlloc(waveRamSize);
+        sndState->silenceAddr = sndState->aramBase;
         enabled = OSDisableInterrupts();
-        lbl_801A6C80->unk_100 = (uintptr_t)OSAllocFromHeap(__OSCurrHeap,arg1);
+        sndState->bankRam = (uintptr_t)OSAllocFromHeap(__OSCurrHeap,bankRamSize);
         OSRestoreInterrupts(enabled);
     }
-    arg4 = OSDisableInterrupts();
+    aram_base = OSDisableInterrupts();
     buffer = (u32 *)OSAllocFromHeap(__OSCurrHeap,0x100);
-    OSRestoreInterrupts(arg4);
+    OSRestoreInterrupts(aram_base);
     for (i = 0; i < 64; i++) buffer[i] = 0;
-    lbl_801A6C7C = 1;
-    ARQPostRequest(&lbl_80193B28,0,0,1,(uintptr_t)buffer,lbl_801A6C80->unk_1A4,0x100,fn_80065AD0);
-    while (lbl_801A6C7C != 0) {}
-    lbl_801A6C7C = 1;
-    ARQPostRequest(&lbl_80193B28,0,0,1,(uintptr_t)lbl_801A7348,lbl_801A6C80->unk_1A4 + 0x100,0x20e0,fn_80065AC4);
-    while (lbl_801A6C7C != 0) {}
-    lbl_801A6C80->unk_1AC[0] = lbl_801A6C80->unk_1A4 + 0x21e0;
-    lbl_801A6C80->unk_1A8 = lbl_801A6C80->unk_1A4 + 0x100;
-    lbl_801A6C80->unk_104[0] = lbl_801A6C80->unk_100;
+    sndArqBusy = 1;
+    ARQPostRequest(&snd_init_arq_request,0,0,1,(uintptr_t)buffer,sndState->silenceAddr,0x100,SndArqFreeCallback);
+    while (sndArqBusy != 0) {}
+    sndArqBusy = 1;
+    ARQPostRequest(&snd_init_arq_request,0,0,1,(uintptr_t)snd_wave_table_ptr,sndState->silenceAddr + 0x100,0x20e0,SndArqCallback);
+    while (sndArqBusy != 0) {}
+    sndState->waveArea[0] = sndState->silenceAddr + 0x21e0;
+    sndState->builtinWaveAddr = sndState->silenceAddr + 0x100;
+    sndState->bankArea[0] = sndState->bankRam;
     AXRegisterAuxACallback(0,0);
     AXRegisterAuxBCallback(0,0);
     return 0;
 }
 
-void fn_80067F68(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, uintptr_t arg5) {
+void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aramBase, uintptr_t version) {
     u32 i;
     u32 j;
     u32 k;
 
-    lbl_801A6C80->outCount = 0;
-    lbl_801A6C80->inCount = 0;
-    lbl_801A6C80->outRead = 0;
-    lbl_801A6C80->inWrite = 0;
-    lbl_801A6C80->command = 0;
-    lbl_801A6C80->outWrite = 0;
-    lbl_801A6C80->unk_44C = 1;
-    lbl_801A6C80->ready = 1;
-    lbl_801A6C80->inRead = 0;
-    lbl_801A6C80->unk_448 = 0;
-    lbl_801A6C80->frames = 0;
-    lbl_801A6C80->unk_45F = 0;
-    lbl_801A6C80->unk_460 = 0;
-    lbl_801A6C80->masterVolume = 0x7F;
-    lbl_801A6C80->unk_462 = 1;
-    lbl_801A6C80->unk_463 = 1;
-    lbl_801A6C80->budget = 0x40;
-    lbl_801A6C80->busy = 0;
-    lbl_801A6C80->unk_470 = 0xFF;
-    lbl_801A6C80->unk_471 = 0xFF;
-    lbl_801A6C80->unk_472 = 0xFF;
-    lbl_801A6C80->unk_473 = 0xFF;
-    lbl_801A6C80->unk_46C = 0;
-    lbl_801A6C80->unk_465 = 0;
-    lbl_801A6C80->unk_5B18 = 0;
+    sndState->outCount = 0;
+    sndState->inCount = 0;
+    sndState->outRead = 0;
+    sndState->inWrite = 0;
+    sndState->command = 0;
+    sndState->outWrite = 0;
+    sndState->voiceSerial = 1;
+    sndState->ready = 1;
+    sndState->inRead = 0;
+    sndState->fadeInStep = 0;
+    sndState->frames = 0;
+    sndState->areasReady = 0;
+    sndState->slotsInUse = 0;
+    sndState->masterVolume = 0x7F;
+    sndState->stereo = 1;
+    sndState->outputMode = 1;
+    sndState->budget = 0x40;
+    sndState->busy = 0;
+    sndState->auxAFxType = 0xFF;
+    sndState->auxBFxType = 0xFF;
+    sndState->curFxBankId = 0xFF;
+    sndState->curFxIndex = 0xFF;
+    sndState->rejectedCommand = 0;
+    sndState->clearedByte = 0;
+    sndState->commandCallback = 0;
 #if VERSION != VERSION_PAL
-    lbl_801A6C80->callback = 0;
-    lbl_801A6C80->unk_5B20 = -1;
+    sndState->errorCallback = 0;
+    sndState->fxHeap = -1;
 #endif
 
     for (i = 0; i < 64; i++) {
-        lbl_801A6C80->inQueue[i] = 0;
-        lbl_801A6C80->outQueue[i] = 0;
+        sndState->inQueue[i] = 0;
+        sndState->outQueue[i] = 0;
     }
 
     for (i = 0; i < 64; i++) {
-        lbl_801A6C80->voice[i].state = 0xFF;
-        lbl_801A6C80->voice[i].note = 0;
-        lbl_801A6C80->voice[i].hdr = 0;
-        lbl_801A6C80->voice[i].obj = 0;
-        lbl_801A6C80->voice[i].active = 0;
-        lbl_801A6C80->voice[i].link0 = 0xFF;
-        lbl_801A6C80->voice[i].link1 = 0xFF;
+        sndState->voice[i].type = 0xFF;
+        sndState->voice[i].note = 0;
+        sndState->voice[i].layer = 0;
+        sndState->voice[i].obj = 0;
+        sndState->voice[i].playState = 0;
+        sndState->voice[i].link0 = 0xFF;
+        sndState->voice[i].link1 = 0xFF;
     }
 
     for (i = 0; i < 64; i++) {
-        lbl_801A6C80->slot[i].unk_0 = 0;
-        lbl_801A6C80->slot[i].unk_2 = 0;
-        lbl_801A6C80->slot[i].unk_11 = 0x40;
-        lbl_801A6C80->slot[i].unk_12 = 0;
-        lbl_801A6C80->slot[i].unk_13 = 0;
-        lbl_801A6C80->slot[i].unk_14 = 0;
-        lbl_801A6C80->slot[i].unk_15 = 0;
+        sndState->slot[i].used = 0;
+        sndState->slot[i].cullWhenSilent = 0;
+        sndState->slot[i].pitchBend = 0x40;
+        sndState->slot[i].sustain = 0;
+        sndState->slot[i].modulation = 0;
+        sndState->slot[i].unreadController2 = 0;
+        sndState->slot[i].clearedByte = 0;
     }
 
     for (i = 0; i < 16; i++) {
-        lbl_801A6C80->chan[i].unk_0 = -1;
-        lbl_801A6C80->chan[i].bank = 0;
-        lbl_801A6C80->chan[i].id = 0xFF;
-        lbl_801A6C80->chan[i].unk_E = 0xFF;
-        lbl_801A6C80->mix[i].unk_8 = 0xFF;
-        lbl_801A6C80->mix[i].unk_A = 0x7F;
-        lbl_801A6C80->mix[i].unk_B = 0x7F;
-        lbl_801A6C80->mix[i].unk_C = 0x40;
-        lbl_801A6C80->mix[i].unk_D = 0x40;
-        lbl_801A6C80->unk_184[i] = 0;
-        lbl_801A6C80->unk_104[i] = 0;
-        lbl_801A6C80->unk_144[i] = 0;
-        lbl_801A6C80->unk_22C[i] = 0;
-        lbl_801A6C80->unk_1AC[i] = 0;
-        lbl_801A6C80->unk_1EC[i] = 0;
+        sndState->bankState[i].loadedId = -1;
+        sndState->bankState[i].bank = 0;
+        sndState->bankState[i].id = 0xFF;
+        sndState->bankState[i].fxBankId = 0xFF;
+        sndState->mix[i].selectedIndex = 0xFF;
+        sndState->mix[i].selectedVolume = 0x7F;
+        sndState->mix[i].defaultVolume = 0x7F;
+        sndState->mix[i].selectedVolumeBias = 0x40;
+        sndState->mix[i].defaultVolumeBias = 0x40;
+        sndState->bankAreaUsed[i] = 0;
+        sndState->bankArea[i] = 0;
+        sndState->bankAreaSize[i] = 0;
+        sndState->waveAreaUsed[i] = 0;
+        sndState->waveArea[i] = 0;
+        sndState->waveAreaSize[i] = 0;
         for (j = 0; j < 16; j++) {
             for (k = 0; k < 4; k++) {
-                lbl_801A6C80->voiceMap[i][j][k] = 0xFF;
+                sndState->slotMap[i][j][k] = 0xFF;
             }
         }
     }
 
     for (i = 0; i < 16; i++) {
-        lbl_801A6C80->seq[i].flags = 0;
+        sndState->seq[i].flags = 0;
     }
 
-    lbl_801A6C80->unk_5A10 = 0;
-    lbl_801A6C80->unk_5A12 = 0;
+    sndState->masterLevel = 0;
+    sndState->pendingMasterLevel = 0;
     for (i = 0; i < 16; i++) {
-        lbl_801A6C80->chanLevel[i] = 0;
-        lbl_801A6C80->unk_5A34[i] = 0;
-        lbl_801A6C80->unk_5A54[i] = 0;
-        lbl_801A6C80->unk_5AB4[i] = 0;
-        lbl_801A6C80->unk_5AD4[i] = 0;
+        sndState->bankLevel[i] = 0;
+        sndState->unflaggedSlotLevel[i] = 0;
+        sndState->flaggedSlotLevel[i] = 0;
+        sndState->pendingUnflaggedSlotLevel[i] = 0;
+        sndState->pendingFlaggedSlotLevel[i] = 0;
     }
     for (i = 0; i < 16; i++) {
-        lbl_801A6C80->trackLevel[i] = 0;
-        lbl_801A6C80->unk_5A94[i] = 0;
-        lbl_801A6C80->trackLevelInit[i] = 0;
+        sndState->trackLevel[i] = 0;
+        sndState->clearedBankHalfwords[i] = 0;
+        sndState->trackLevelPending[i] = 0;
     }
 
-    fn_8006A1F8();
+    SndInitMix();
 }
 
-u32 fn_80067DE4(void) {
+u32 SndExit(void) {
 	SndState *base;
-	SndState *base_2;
+	SndState *state;
 	u32 val;
 	char buf[0x404];
 
-	base = lbl_801A6C80;
+	base = sndState;
 	base->command = 0xA0000110;
 
-	fn_8005CBF4(0xA0000100);
-	fn_800622B0();
-	fn_80069CE4(0x10, 0xA0000500, 0);
+	SndKillVoices(0xA0000100);
+	SndReleaseAllTracks();
+	SndExecMixCommand(0x10, 0xA0000500, 0);
 
-	base_2 = lbl_801A6C80;
-	if (base_2->unk_454 == 0) {
-		OSFreeToHeap(__OSCurrHeap, (void *)base_2->unk_100);
+	state = sndState;
+	if (state->externalMemory == 0) {
+		OSFreeToHeap(__OSCurrHeap, (void *)state->bankRam);
 		ARFree(&val);
-		base_2 = lbl_801A6C80;
-		if (base_2->unk_23C != val) {
-			sprintf(buf, lbl_80092C18, val);
+		state = sndState;
+		if (state->waveRamSize != val) {
+			sprintf(buf, snd_str_not_sound_allocation_size, val);
 			return val;
 		}
 	}
 
-	base_2 = lbl_801A6C80;
-	switch (base_2->unk_470) {
+	state = sndState;
+	switch (state->auxAFxType) {
 	case 0:
-		AXFXReverbStdShutdown(&lbl_801939B4);
+		AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
 		break;
 	case 1:
-		AXFXReverbHiShutdown(&lbl_80193680);
+		AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
 		break;
 	case 2:
-		AXFXChorusShutdown(&lbl_80193404);
+		AXFXChorusShutdown(&snd_aux_a_chorus);
 		break;
 	case 3:
-		AXFXDelayShutdown(&lbl_80193308);
+		AXFXDelayShutdown(&snd_aux_a_delay);
 		break;
 #if VERSION == VERSION_PAL
 	case 4:
-		AXFXReverbHiShutdownDpl2(&lbl_801964A8);
+		AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
 		break;
 #endif
 	}
 	AXRegisterAuxACallback(0, 0);
 
-	base_2 = lbl_801A6C80;
-	switch (base_2->unk_471) {
+	state = sndState;
+	switch (state->auxBFxType) {
 	case 0:
-		AXFXReverbStdShutdown(&lbl_80193860);
+		AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
 		break;
 	case 1:
-		AXFXReverbHiShutdown(&lbl_801934A0);
+		AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
 		break;
 	case 2:
-		AXFXChorusShutdown(&lbl_80193368);
+		AXFXChorusShutdown(&snd_aux_b_chorus);
 		break;
 	case 3:
-		AXFXDelayShutdown(&lbl_801932A8);
+		AXFXDelayShutdown(&snd_aux_b_delay);
 		break;
 	}
 	AXRegisterAuxBCallback(0, 0);
@@ -809,37 +809,37 @@ u32 fn_80067DE4(void) {
 #if VERSION == VERSION_PAL
 
 static inline void PushOut(u32 msg) {
-    if (lbl_801A6C80->outCount < 0x40) {
-        lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = msg;
-        lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3F;
-        lbl_801A6C80->outCount++;
+    if (sndState->outCount < 0x40) {
+        sndState->outQueue[sndState->outWrite] = msg;
+        sndState->outWrite = (sndState->outWrite + 1) & 0x3F;
+        sndState->outCount++;
     }
 }
 
 /* Runs one event of the output queue. */
-static inline void HandleEvent(u32 msg) {
-    lbl_801A6C80->command = msg;
+static inline void ExecCommand(u32 msg) {
+    sndState->command = msg;
     if ((msg >> 24) >= 0x80) {
         switch ((msg >> 24) & 0xF0) {
         case 0x80:
-            fn_80061DF8();
+            SndExecNoteOff();
             break;
         case 0x90:
-            fn_80061DA8();
+            SndExecNoteOn();
             break;
         case 0xA0:
-            fn_80061D38();
+            SndExecDriverCommand();
             break;
         case 0xB0:
-            fn_80061FB4();
+            SndExecControlChange();
             break;
         case 0xC0:
-            fn_80061E64();
+            SndExecProgramChange();
             break;
         case 0xD0:
             break;
         case 0xE0:
-            fn_80061E28();
+            SndExecPitchBend();
             break;
         case 0xF0:
             break;
@@ -847,167 +847,167 @@ static inline void HandleEvent(u32 msg) {
     }
 }
 
-void fn_80067974(void) {
+void SndUpdate(void) {
     u32 msg;
     u8 n;
 
-    if (lbl_801A6C80->ready != 1) {
+    if (sndState->ready != 1) {
         return;
     }
-    lbl_801A6C80->ready = 0;
-    fn_8006A3A4();
-    fn_800675D4();
+    sndState->ready = 0;
+    SndUpdateSeqTimers();
+    SndUpdateVoices();
 
-    n = lbl_801A6C80->budget;
-    if (lbl_801A6C80->inCount != 0) {
+    n = sndState->budget;
+    if (sndState->inCount != 0) {
         do {
-            msg = lbl_801A6C80->inQueue[lbl_801A6C80->inRead];
+            msg = sndState->inQueue[sndState->inRead];
             if ((msg >> 24) == 0xA0) {
                 PushOut(msg | 0x40);
-                fn_8006953C(msg | 0x40);
+                SndExecSeqCommand(msg | 0x40);
             } else if ((msg >> 24) < 0xA8) {
                 PushOut(msg);
             } else if ((msg >> 24) < 0xAD) {
-                fn_8006953C(msg);
+                SndExecSeqCommand(msg);
             } else {
                 PushOut(msg);
             }
             n--;
-            lbl_801A6C80->inQueue[lbl_801A6C80->inRead] = 0;
-            lbl_801A6C80->inRead = (lbl_801A6C80->inRead + 1) & 0x3F;
-            lbl_801A6C80->inCount--;
-        } while (lbl_801A6C80->inCount != 0 && n != 0);
+            sndState->inQueue[sndState->inRead] = 0;
+            sndState->inRead = (sndState->inRead + 1) & 0x3F;
+            sndState->inCount--;
+        } while (sndState->inCount != 0 && n != 0);
     }
 
-    if (lbl_801A6C80->outCount != 0) {
+    if (sndState->outCount != 0) {
         do {
-            msg = lbl_801A6C80->outQueue[lbl_801A6C80->outRead];
-            HandleEvent(msg);
-            lbl_801A6C80->outQueue[lbl_801A6C80->outRead] = 0;
-            lbl_801A6C80->outRead = (lbl_801A6C80->outRead + 1) & 0x3F;
-            lbl_801A6C80->outCount--;
-        } while (lbl_801A6C80->outCount != 0);
+            msg = sndState->outQueue[sndState->outRead];
+            ExecCommand(msg);
+            sndState->outQueue[sndState->outRead] = 0;
+            sndState->outRead = (sndState->outRead + 1) & 0x3F;
+            sndState->outCount--;
+        } while (sndState->outCount != 0);
     }
 
-    fn_80068EB4();
-    lbl_801A6C80->ready = 1;
+    SndRunSeqs();
+    sndState->ready = 1;
 }
 #else
-void fn_80067974(void) {
+void SndUpdate(void) {
     u32 tick;
     u32 elapsed;
     u8 i;
     u8 n;
-    SndNote *motion;
+    SndNote *note;
     u32 msg;
     s32 r;
     s32 active;
     u16 count;
     u8 type;
 
-    if (lbl_801A6C80->ready != 1) {
+    if (sndState->ready != 1) {
         return;
     }
-    lbl_801A6C80->ready = 0;
+    sndState->ready = 0;
     tick = OSGetTick();
     /* OSTicksToMilliseconds, rounded */
-    elapsed = floor((f32)(0.5 + (f32)(((tick - lbl_801A6C80->lastTick) * 8) / (OS_TIMER_CLOCK / 125000)) / 1000.0));
-    lbl_801A6C80->elapsed = elapsed;
+    elapsed = floor((f32)(0.5 + (f32)(((tick - sndState->lastTick) * 8) / (OS_TIMER_CLOCK / 125000)) / 1000.0));
+    sndState->elapsed = elapsed;
     if (elapsed != 0) {
         for (i = 0; i < 0x10; i++) {
-            active = lbl_801A6C80->seq[i].flags;
+            active = sndState->seq[i].flags;
             if (active != 0 && !(active & 1)) {
-                lbl_801A6C80->seq[i].wait -= lbl_801A6C80->seq[i].tempo * elapsed;
+                sndState->seq[i].wait -= sndState->seq[i].tempo * elapsed;
             }
         }
     }
-    lbl_801A6C80->lastTick = tick;
+    sndState->lastTick = tick;
 
     for (i = 0; i < 0x40; i++) {
-        type = lbl_801A6C80->voice[i].state;
+        type = sndState->voice[i].type;
         if (type == 0xFF) {
             continue;
         }
-        if (((SndAxVoice *)lbl_801A6C80->voice[i].obj)->state == 0) {
-            if (type != 4 || lbl_801A6C80->voice[i].active != 0) {
-                fn_8005FCD8(i);
+        if (((SndAxVoice *)sndState->voice[i].obj)->state == 0) {
+            if (type != 4 || sndState->voice[i].playState != 0) {
+                SndKillVoice(i);
             }
-        } else if (lbl_801A6C80->voice[i].active == 2) {
+        } else if (sndState->voice[i].playState == 2) {
             if (type == 3) {
-                r = MIXGetInput(lbl_801A6C80->voice[i].obj);
-                if (lbl_801A6C80->voice[i].unk_E == 0 || r <= -450) {
-                    fn_8005FCD8(i);
+                r = MIXGetInput(sndState->voice[i].obj);
+                if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
+                    SndKillVoice(i);
                 } else {
-                    lbl_801A6C80->voice[i].unk_E--;
-                    r += lbl_801A6C80->voice[i].step;
-                    MIXSetInput(lbl_801A6C80->voice[i].obj, r);
+                    sndState->voice[i].releaseCountOrStage--;
+                    r += sndState->voice[i].step;
+                    MIXSetInput(sndState->voice[i].obj, r);
                 }
-            } else if (lbl_801A6C80->voice[i].unk_E == 2 && lbl_801A6C80->voice[i].unk_BC == (s32)0xFC400000) {
-                fn_8005FCD8(i);
+            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envLevel == (s32)0xFC400000) {
+                SndKillVoice(i);
             }
-        } else if (lbl_801A6C80->voice[i].active == 1) {
-            if (lbl_801A6C80->voice[i].unk_E == 0 && lbl_801A6C80->voice[i].unk_BC == 0) {
-                motion = lbl_801A6C80->voice[i].note;
-                lbl_801A6C80->voice[i].unk_B4 = motion->unk_E << 16;
-                lbl_801A6C80->voice[i].unk_B8 = motion->unk_10 << 16;
-                lbl_801A6C80->voice[i].unk_E = 1;
+        } else if (sndState->voice[i].playState == 1) {
+            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envLevel == 0) {
+                note = sndState->voice[i].note;
+                sndState->voice[i].envRate = note->decayRate << 16;
+                sndState->voice[i].envTarget = note->sustainLevel << 16;
+                sndState->voice[i].releaseCountOrStage = 1;
             }
         }
     }
 
-    n = lbl_801A6C80->budget;
-    if (lbl_801A6C80->inCount != 0) {
+    n = sndState->budget;
+    if (sndState->inCount != 0) {
         do {
-            msg = lbl_801A6C80->inQueue[lbl_801A6C80->inRead];
+            msg = sndState->inQueue[sndState->inRead];
             if ((msg >> 24) == 0xA0) {
-                if (lbl_801A6C80->outCount < 0x40) {
-                    lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = msg | 0x40;
-                    lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3F;
-                    lbl_801A6C80->outCount++;
+                if (sndState->outCount < 0x40) {
+                    sndState->outQueue[sndState->outWrite] = msg | 0x40;
+                    sndState->outWrite = (sndState->outWrite + 1) & 0x3F;
+                    sndState->outCount++;
                 }
-                fn_8006953C(msg | 0x40);
+                SndExecSeqCommand(msg | 0x40);
             } else if ((msg >> 24) < 0xA8) {
-                if (lbl_801A6C80->outCount < 0x40) {
-                    lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = msg;
-                    lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3F;
-                    lbl_801A6C80->outCount++;
+                if (sndState->outCount < 0x40) {
+                    sndState->outQueue[sndState->outWrite] = msg;
+                    sndState->outWrite = (sndState->outWrite + 1) & 0x3F;
+                    sndState->outCount++;
                 }
             } else if ((msg >> 24) < 0xAD) {
-                fn_8006953C(msg);
+                SndExecSeqCommand(msg);
             } else {
-                if (lbl_801A6C80->outCount < 0x40) {
-                    lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = msg;
-                    lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3F;
-                    lbl_801A6C80->outCount++;
+                if (sndState->outCount < 0x40) {
+                    sndState->outQueue[sndState->outWrite] = msg;
+                    sndState->outWrite = (sndState->outWrite + 1) & 0x3F;
+                    sndState->outCount++;
                 }
             }
             n--;
-            lbl_801A6C80->inQueue[lbl_801A6C80->inRead] = 0;
-            lbl_801A6C80->inRead = (lbl_801A6C80->inRead + 1) & 0x3F;
-            lbl_801A6C80->inCount--;
-        } while (lbl_801A6C80->inCount != 0 && n != 0);
+            sndState->inQueue[sndState->inRead] = 0;
+            sndState->inRead = (sndState->inRead + 1) & 0x3F;
+            sndState->inCount--;
+        } while (sndState->inCount != 0 && n != 0);
     }
 
-    if (lbl_801A6C80->outCount != 0) {
+    if (sndState->outCount != 0) {
         do {
-            fn_8005FDE0(lbl_801A6C80->outQueue[lbl_801A6C80->outRead]);
-            lbl_801A6C80->outQueue[lbl_801A6C80->outRead] = 0;
-            lbl_801A6C80->outRead = (lbl_801A6C80->outRead + 1) & 0x3F;
-            lbl_801A6C80->outCount--;
-        } while (lbl_801A6C80->outCount != 0);
+            SndExecCommand(sndState->outQueue[sndState->outRead]);
+            sndState->outQueue[sndState->outRead] = 0;
+            sndState->outRead = (sndState->outRead + 1) & 0x3F;
+            sndState->outCount--;
+        } while (sndState->outCount != 0);
     }
 
-    fn_80068EB4();
-    lbl_801A6C80->frames++;
-    lbl_801A6C80->ready = 1;
+    SndRunSeqs();
+    sndState->frames++;
+    sndState->ready = 1;
 }
 #endif
 
-s32 fn_80067898(u32 value) {
+s32 SndSendCommand(u32 value) {
     s32 result = 0;
     SndState *queue;
 
-    queue = lbl_801A6C80;
+    queue = sndState;
     if (queue->busy != 0) {
         return -3;
     }
@@ -1016,32 +1016,32 @@ s32 fn_80067898(u32 value) {
     if ((value & 0x80000000) == 0) {
         result = -2;
     } else {
-        lbl_801A6C78 = OSDisableInterrupts();
-        queue = lbl_801A6C80;
+        sndSavedInterrupts = OSDisableInterrupts();
+        queue = sndState;
         if (queue->inCount < 0x40 && queue->inQueue[queue->inWrite] == 0) {
             queue->inQueue[queue->inWrite] = value;
-            queue = lbl_801A6C80;
+            queue = sndState;
             queue->inWrite = (queue->inWrite + 1) & 0x3f;
-            queue = lbl_801A6C80;
+            queue = sndState;
             queue->inCount++;
         } else {
             result = -1;
         }
-        OSRestoreInterrupts(lbl_801A6C78);
+        OSRestoreInterrupts(sndSavedInterrupts);
     }
 
-    queue = lbl_801A6C80;
+    queue = sndState;
     queue->busy = 0;
     return result;
 }
 
-s32 fn_800674FC(u16 id, s32 command, s16 value) {
+s32 SndSendSystemCommand(u16 id, s32 command, s16 value) {
     s32 result;
     u32 message;
     s32 i;
-    u16 port;
+    u16 bank;
 
-    port = id;
+    bank = id;
     message = (id & 0x1F) + command;
     if (command & 0x00FF0000) {
         switch (command) {
@@ -1064,24 +1064,24 @@ s32 fn_800674FC(u16 id, s32 command, s16 value) {
             message += ((value - 1) & 0xF) << 8;
             break;
         case 0xA0310000:
-            lbl_801A6C80->unk_5A12 = value;
+            sndState->pendingMasterLevel = value;
             break;
         case 0xA0340000:
-            if (port & 0x10) {
+            if (bank & 0x10) {
                 for (i = 0; i < 16; i++) {
-                    lbl_801A6C80->unk_5AB4[i] = value;
+                    sndState->pendingUnflaggedSlotLevel[i] = value;
                 }
             } else {
-                lbl_801A6C80->unk_5AB4[(u16)id] = value;
+                sndState->pendingUnflaggedSlotLevel[(u16)id] = value;
             }
             break;
         case 0xA0400000:
-            if (port & 0x10) {
+            if (bank & 0x10) {
                 for (i = 0; i < 16; i++) {
-                    lbl_801A6C80->unk_5AD4[i] = value;
+                    sndState->pendingFlaggedSlotLevel[i] = value;
                 }
             } else {
-                lbl_801A6C80->unk_5AD4[(u16)id] = value;
+                sndState->pendingFlaggedSlotLevel[(u16)id] = value;
             }
             break;
         case 0xA0020000:
@@ -1093,36 +1093,36 @@ s32 fn_800674FC(u16 id, s32 command, s16 value) {
     }
 
     result = 0;
-    if (lbl_801A6C80->busy) {
+    if (sndState->busy) {
         result = -3;
     } else {
-        lbl_801A6C80->busy = -1;
+        sndState->busy = -1;
         if (!(message & 0x80000000)) {
             result = -2;
         } else {
-            lbl_801A6C78 = OSDisableInterrupts();
-            if (lbl_801A6C80->inCount < 64 && lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] == 0) {
-                lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] = message;
-                lbl_801A6C80->inWrite = (lbl_801A6C80->inWrite + 1) & 0x3F;
-                lbl_801A6C80->inCount++;
+            sndSavedInterrupts = OSDisableInterrupts();
+            if (sndState->inCount < 64 && sndState->inQueue[sndState->inWrite] == 0) {
+                sndState->inQueue[sndState->inWrite] = message;
+                sndState->inWrite = (sndState->inWrite + 1) & 0x3F;
+                sndState->inCount++;
             } else {
                 result = -1;
             }
-            OSRestoreInterrupts(lbl_801A6C78);
+            OSRestoreInterrupts(sndSavedInterrupts);
         }
-        lbl_801A6C80->busy = 0;
+        sndState->busy = 0;
     }
     return result;
 }
 
-s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting) {
     s32 ret;
     s32 val;
 
-    val = (0x1F & arg0) + ((((arg1 - 1) & 0xF) << 24));
-    val = val + arg2;
-    if (arg2 != 0) {
-        switch (arg2) {
+    val = (0x1F & bank) + ((((part - 1) & 0xF) << 24));
+    val = val + command;
+    if (command != 0) {
+        switch (command) {
         case 0xB0780000:
             break;
         case 0xB0270000:
@@ -1131,49 +1131,49 @@ s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
         case 0xB00E0000:
         case 0xB02D0000:
         case 0xB02E0000:
-            val += (arg3 & 0x7F) << 8;
+            val += (setting & 0x7F) << 8;
             break;
         case 0xA0110000:
         case 0xB00A0000:
         case 0xB02A0000:
-            val += ((arg3 + 0x40) & 0x7F) << 8;
+            val += ((setting + 0x40) & 0x7F) << 8;
             break;
         default:
             return -2;
         }
     }
     ret = 0;
-    if (lbl_801A6C80->busy != 0) {
+    if (sndState->busy != 0) {
         ret = -3;
     } else {
-        lbl_801A6C80->busy = -1;
+        sndState->busy = -1;
         if ((val & 0x80000000) == 0) {
             ret = -2;
         } else {
-            lbl_801A6C78 = OSDisableInterrupts();
-            if (lbl_801A6C80->inCount < 0x40 && lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] == 0) {
-                lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] = val;
-                lbl_801A6C80->inWrite = (lbl_801A6C80->inWrite + 1) & 0x3F;
-                lbl_801A6C80->inCount++;
+            sndSavedInterrupts = OSDisableInterrupts();
+            if (sndState->inCount < 0x40 && sndState->inQueue[sndState->inWrite] == 0) {
+                sndState->inQueue[sndState->inWrite] = val;
+                sndState->inWrite = (sndState->inWrite + 1) & 0x3F;
+                sndState->inCount++;
             } else {
                 ret = -1;
             }
-            OSRestoreInterrupts(lbl_801A6C78);
+            OSRestoreInterrupts(sndSavedInterrupts);
         }
-        lbl_801A6C80->busy = 0;
+        sndState->busy = 0;
     }
     return ret;
 }
 
-s32 fn_800672E4(u32 arg0, s32 arg1) {
-    if (arg0 >= 0x10) {
+s32 SndGetBankVolume(u32 bankIndex, s32 command) {
+    if (bankIndex >= 0x10) {
         return -0x80;
     }
-    switch (arg1) {
+    switch (command) {
     case (s32)0xA0040000:
-        return lbl_801A6C80->mix[arg0].unk_A;
+        return sndState->mix[bankIndex].selectedVolume;
     case (s32)0xA0100000:
-        return lbl_801A6C80->mix[arg0].unk_B;
+        return sndState->mix[bankIndex].defaultVolume;
     default:
         return -0x80;
     }
@@ -1181,42 +1181,42 @@ s32 fn_800672E4(u32 arg0, s32 arg1) {
 
 #if VERSION == VERSION_PAL
 /* Copies bank file image arg0 and wave file image arg1 into areas arg2. */
-s32 fn_800686C4(SndFileHeader *hdr, SndFileHeader *wave, u32 arg2) {
+s32 SndLoadBankAndWaves(SndFileHeader *hdr, SndFileHeader *wave, u32 bankIndex) {
     s32 ret = 0;
     s32 idx;
     SndFileHeader *info;
     u8 *bank;
 
-    if (arg2 >= 16) {
+    if (bankIndex >= 16) {
         return -1;
     }
-    if (lbl_801A6C80->unk_45F == 0) {
+    if (sndState->areasReady == 0) {
         return -4;
     }
-    if (lbl_801A6C80->chan[arg2].unk_0 == 0xFFFFFFFF) {
+    if (sndState->bankState[bankIndex].loadedId == 0xFFFFFFFF) {
         if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
             ret = -2;
         } else if (hdr->version < 0x23C0000) {
             ret = -9;
         } else {
-            if (lbl_801A6C80->unk_144[arg2] >= hdr->size + 0x20 && lbl_801A6C80->unk_184[arg2] == 0) {
-                idx = arg2;
+            if (sndState->bankAreaSize[bankIndex] >= hdr->size + 0x20 && sndState->bankAreaUsed[bankIndex] == 0) {
+                idx = bankIndex;
             }
             if (idx >= 0) {
-                if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40 && ret == 0) {
-                    bank = (u8 *)lbl_801A6C80->unk_104[arg2];
+                if (sndState->slotsInUse + hdr->slotCount <= 0x40 && ret == 0) {
+                    bank = (u8 *)sndState->bankArea[bankIndex];
                     memcpy(bank, hdr, hdr->size + 0x20);
-                    info = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
-                    lbl_801A6C80->unk_460 += info->trackCount;
-                    lbl_801A6C80->unk_184[arg2] = 1;
-                    lbl_801A6C80->chan[arg2].bank = (SndBank *)bank;
-                    lbl_801A6C80->chan[arg2].unk_C = info->trackCount;
-                    lbl_801A6C80->chan[arg2].unk_0 = info->unk_44;
-                    lbl_801A6C80->chan[arg2].id = info->unk_4C;
-                    lbl_801A6C80->chan[arg2].unk_E = info->unk_4D;
-                    lbl_801A6C80->unk_478 = info->unk_50;
-                    lbl_801A6C80->unk_47C = info->unk_54;
-                    fn_800657F4(arg2);
+                    info = (SndFileHeader *)sndState->bankArea[bankIndex];
+                    sndState->slotsInUse += info->slotCount;
+                    sndState->bankAreaUsed[bankIndex] = 1;
+                    sndState->bankState[bankIndex].bank = (SndBank *)bank;
+                    sndState->bankState[bankIndex].slotCount = info->slotCount;
+                    sndState->bankState[bankIndex].loadedId = info->loadedId;
+                    sndState->bankState[bankIndex].id = info->bankId;
+                    sndState->bankState[bankIndex].fxBankId = info->fxBankId;
+                    sndState->firstCopiedHeaderWord = info->copiedWordA;
+                    sndState->secondCopiedHeaderWord = info->copiedWordB;
+                    SndInitBankMix(bankIndex);
                 } else {
                     ret = -5;
                 }
@@ -1230,22 +1230,22 @@ s32 fn_800686C4(SndFileHeader *hdr, SndFileHeader *wave, u32 arg2) {
 
     if (ret == 0) {
         idx = -1;
-        if (lbl_801A6C80->unk_1EC[arg2] >= wave->size + 0x20) {
-            idx = arg2;
+        if (sndState->waveAreaSize[bankIndex] >= wave->size + 0x20) {
+            idx = bankIndex;
         }
         if (idx >= 0) {
             if (wave->magic != 'gcax' || wave->type != 'PCMD') {
                 ret = -8;
             }
             if (ret == 0) {
-                lbl_801A6C80->unk_22C[idx] = 1;
-                lbl_801A6C80->chan[arg2].base = lbl_801A6C80->unk_1AC[idx];
+                sndState->waveAreaUsed[idx] = 1;
+                sndState->bankState[bankIndex].base = sndState->waveArea[idx];
                 if (wave->size != 0) {
-                    lbl_801A6C7C = 1;
-                    ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)wave, lbl_801A6C80->unk_1AC[idx], wave->size + 0x20,
-                                   fn_80065AC4);
+                    sndArqBusy = 1;
+                    ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)wave, sndState->waveArea[idx], wave->size + 0x20,
+                                   SndArqCallback);
                     while (1) {
-                        if (lbl_801A6C7C == 0) {
+                        if (sndArqBusy == 0) {
                             break;
                         }
                     }
@@ -1260,14 +1260,14 @@ s32 fn_800686C4(SndFileHeader *hdr, SndFileHeader *wave, u32 arg2) {
 
 #define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = OSAllocFromHeap(__OSCurrHeap, sz); OSRestoreInterrupts(en); }
 
-/* Size of bank area i. The helper is inferred: fn_80065F34 of the older versions reads its free space through
+/* Size of bank area i. The helper is inferred: SndLoadBankFile of the older versions reads its free space through
  * the same kind of inline. */
 static inline s32 AreaSize(SndState *state, u32 i) {
-    return state->unk_144[i];
+    return state->bankAreaSize[i];
 }
 
 /* Loads wave file arg1 into wave area arg2, then bank file arg0 into bank area arg2. */
-s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
+s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
     u32 size;
     s32 len;
     SndFileHeader *hdr;
@@ -1284,42 +1284,42 @@ s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
     u8 *buf;
     u8 *bank;
 
-    if (arg2 >= 16) {
+    if (bankIndex >= 16) {
         return -1;
     }
-    if (lbl_801A6C80->unk_45F == 0) {
+    if (sndState->areasReady == 0) {
         return -4;
     }
-    if (lbl_801A6C80->unk_144[arg2] == 0) {
+    if (sndState->bankAreaSize[bankIndex] == 0) {
         return -6;
     }
-    if (lbl_801A6C80->chan[arg2].unk_0 == 0xFFFFFFFF) {
+    if (sndState->bankState[bankIndex].loadedId == 0xFFFFFFFF) {
         if (!DVDOpen(waveName, &fi)) {
             char msg[0x400];
-            sprintf(msg, lbl_80092C08, waveName);
+            sprintf(msg, snd_str_cannot_open, waveName);
             return -1;
         }
-        hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+        hdr = (SndFileHeader *)sndState->bankArea[bankIndex];
         len = DVDReadPrio(&fi, hdr, 0x20, 0, 2);
         DCInvalidateRange(hdr, len);
         idx = -1;
         if (hdr->type == 'PCMD') {
             size = hdr->size + 0x20;
-            if (lbl_801A6C80->unk_1EC[arg2] >= size && lbl_801A6C80->unk_22C[arg2] == 0) {
-                idx = arg2;
+            if (sndState->waveAreaSize[bankIndex] >= size && sndState->waveAreaUsed[bankIndex] == 0) {
+                idx = bankIndex;
             }
             if (idx >= 0) {
-                lbl_801A6C80->unk_22C[idx] = 1;
-                lbl_801A6C80->chan[idx].base = lbl_801A6C80->unk_1AC[idx];
+                sndState->waveAreaUsed[idx] = 1;
+                sndState->bankState[idx].base = sndState->waveArea[idx];
                 if (size != 0) {
                     SND_ALLOC(buf, size);
                     if (buf != NULL) {
                         len = DVDReadPrio(&fi, buf, size, 0, 2);
                         DCInvalidateRange(buf, len);
-                        lbl_801A6C7C = 1;
-                        ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, lbl_801A6C80->unk_1AC[idx], size, fn_80065AD0);
+                        sndArqBusy = 1;
+                        ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, sndState->waveArea[idx], size, SndArqFreeCallback);
                         while (1) {
-                            if (lbl_801A6C7C == 0) {
+                            if (sndArqBusy == 0) {
                                 break;
                             }
                         }
@@ -1340,50 +1340,50 @@ s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
                             buf = NULL;
                         }
                         if (buf != NULL) {
-                            dst = lbl_801A6C80->unk_1AC[idx];
+                            dst = sndState->waveArea[idx];
                             while ((s32)(rem - size) > 0) {
                                 len = DVDReadPrio(&fi, buf, size, off, 2);
                                 off += len;
                                 rem -= len;
                                 DCInvalidateRange(buf, len);
-                                lbl_801A6C7C = 1;
-                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, size, fn_80065AC4);
-                                while (lbl_801A6C7C != 0) {
+                                sndArqBusy = 1;
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, size, SndArqCallback);
+                                while (sndArqBusy != 0) {
                                 }
                                 dst += len;
                             }
                             if (rem >= 0) {
                                 len = DVDReadPrio(&fi, buf, rem, off, 2);
                                 DCInvalidateRange(buf, len);
-                                lbl_801A6C7C = 1;
-                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, rem, fn_80065AD0);
+                                sndArqBusy = 1;
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, rem, SndArqFreeCallback);
                                 while (1) {
-                                    if (lbl_801A6C7C == 0) {
+                                    if (sndArqBusy == 0) {
                                         break;
                                     }
                                 }
                             }
-                        } else if ((chunk = AreaSize(lbl_801A6C80, arg2)) != 0) {
-                            buf = (u8 *)lbl_801A6C80->unk_104[arg2];
-                            dst = lbl_801A6C80->unk_1AC[idx];
+                        } else if ((chunk = AreaSize(sndState, bankIndex)) != 0) {
+                            buf = (u8 *)sndState->bankArea[bankIndex];
+                            dst = sndState->waveArea[idx];
                             while ((s32)(rem - chunk) >= 0) {
                                 len = DVDReadPrio(&fi, buf, chunk, off, 2);
                                 off += len;
                                 rem -= len;
                                 DCInvalidateRange(buf, len);
-                                lbl_801A6C7C = 1;
-                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, chunk, fn_80065AC4);
-                                while (lbl_801A6C7C != 0) {
+                                sndArqBusy = 1;
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, chunk, SndArqCallback);
+                                while (sndArqBusy != 0) {
                                 }
                                 dst += len;
                             }
                             if (rem != 0) {
                                 len = DVDReadPrio(&fi, buf, rem, off, 2);
                                 DCInvalidateRange(buf, len);
-                                lbl_801A6C7C = 1;
-                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (u32)buf, dst, rem, fn_80065AC4);
+                                sndArqBusy = 1;
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, rem, SndArqCallback);
                                 while (1) {
-                                    if (lbl_801A6C7C == 0) {
+                                    if (sndArqBusy == 0) {
                                         break;
                                     }
                                 }
@@ -1406,10 +1406,10 @@ s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
         if (ret == 0) {
             if (!DVDOpen(bankName, &fi)) {
                 char msg[0x400];
-                sprintf(msg, lbl_80092C08, bankName);
+                sprintf(msg, snd_str_cannot_open, bankName);
                 return -1;
             }
-            hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
+            hdr = (SndFileHeader *)sndState->bankArea[bankIndex];
             len = DVDReadPrio(&fi, hdr, 0xC0, 0, 2);
             DCInvalidateRange(hdr, len);
             if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
@@ -1417,24 +1417,24 @@ s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
             } else if (hdr->version < 0x23C0000) {
                 ret = -9;
             } else {
-                if (lbl_801A6C80->unk_144[arg2] >= hdr->size + 0x20 && lbl_801A6C80->unk_184[arg2] == 0) {
-                    idx = arg2;
+                if (sndState->bankAreaSize[bankIndex] >= hdr->size + 0x20 && sndState->bankAreaUsed[bankIndex] == 0) {
+                    idx = bankIndex;
                 }
                 if (idx >= 0) {
-                    if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40 && ret == 0) {
-                        bank = (u8 *)lbl_801A6C80->unk_104[arg2];
+                    if (sndState->slotsInUse + hdr->slotCount <= 0x40 && ret == 0) {
+                        bank = (u8 *)sndState->bankArea[bankIndex];
                         DVDReadPrio(&fi, bank, hdr->size + 0x20, 0, 2);
-                        info = (SndFileHeader *)lbl_801A6C80->unk_104[arg2];
-                        lbl_801A6C80->unk_460 += info->trackCount;
-                        lbl_801A6C80->unk_184[arg2] = 1;
-                        lbl_801A6C80->chan[arg2].bank = (SndBank *)bank;
-                        lbl_801A6C80->chan[arg2].unk_C = info->trackCount;
-                        lbl_801A6C80->chan[arg2].unk_0 = info->unk_44;
-                        lbl_801A6C80->chan[arg2].id = info->unk_4C;
-                        lbl_801A6C80->chan[arg2].unk_E = info->unk_4D;
-                        lbl_801A6C80->unk_478 = info->unk_50;
-                        lbl_801A6C80->unk_47C = info->unk_54;
-                        fn_800657F4(arg2);
+                        info = (SndFileHeader *)sndState->bankArea[bankIndex];
+                        sndState->slotsInUse += info->slotCount;
+                        sndState->bankAreaUsed[bankIndex] = 1;
+                        sndState->bankState[bankIndex].bank = (SndBank *)bank;
+                        sndState->bankState[bankIndex].slotCount = info->slotCount;
+                        sndState->bankState[bankIndex].loadedId = info->loadedId;
+                        sndState->bankState[bankIndex].id = info->bankId;
+                        sndState->bankState[bankIndex].fxBankId = info->fxBankId;
+                        sndState->firstCopiedHeaderWord = info->copiedWordA;
+                        sndState->secondCopiedHeaderWord = info->copiedWordB;
+                        SndInitBankMix(bankIndex);
                     } else {
                         ret = -5;
                     }
@@ -1451,35 +1451,35 @@ s32 fn_80068030(char *bankName, char *waveName, u32 arg2) {
 }
 
 /* Opens the bank that is already in memory area arg0. */
-s32 fn_80067EC0(u32 arg0) {
+s32 SndAttachBank(u32 bankIndex) {
     s32 ret = 0;
     SndFileHeader *hdr;
 
-    if (arg0 >= 16) {
+    if (bankIndex >= 16) {
         return -1;
     }
-    if (lbl_801A6C80->unk_45F == 0) {
+    if (sndState->areasReady == 0) {
         return -4;
     }
-    if (lbl_801A6C80->chan[arg0].unk_0 == 0xFFFFFFFF) {
-        if (lbl_801A6C80->unk_184[arg0] == 0) {
-            hdr = (SndFileHeader *)lbl_801A6C80->unk_104[arg0];
+    if (sndState->bankState[bankIndex].loadedId == 0xFFFFFFFF) {
+        if (sndState->bankAreaUsed[bankIndex] == 0) {
+            hdr = (SndFileHeader *)sndState->bankArea[bankIndex];
             if (hdr->magic != 'gcax' || hdr->type != 'DTPK') {
                 ret = -2;
             } else if (hdr->version < 0x23C0000) {
                 ret = -7;
             } else {
-                if (lbl_801A6C80->unk_460 + hdr->trackCount <= 0x40) {
-                    lbl_801A6C80->unk_460 += hdr->trackCount;
-                    lbl_801A6C80->unk_184[arg0] = 1;
-                    lbl_801A6C80->chan[arg0].bank = (SndBank *)hdr;
-                    lbl_801A6C80->chan[arg0].unk_C = hdr->trackCount;
-                    lbl_801A6C80->chan[arg0].unk_0 = hdr->unk_44;
-                    lbl_801A6C80->chan[arg0].id = hdr->unk_4C;
-                    lbl_801A6C80->chan[arg0].unk_E = hdr->unk_4D;
-                    lbl_801A6C80->unk_478 = hdr->unk_50;
-                    lbl_801A6C80->unk_47C = hdr->unk_54;
-                    fn_800657F4(arg0);
+                if (sndState->slotsInUse + hdr->slotCount <= 0x40) {
+                    sndState->slotsInUse += hdr->slotCount;
+                    sndState->bankAreaUsed[bankIndex] = 1;
+                    sndState->bankState[bankIndex].bank = (SndBank *)hdr;
+                    sndState->bankState[bankIndex].slotCount = hdr->slotCount;
+                    sndState->bankState[bankIndex].loadedId = hdr->loadedId;
+                    sndState->bankState[bankIndex].id = hdr->bankId;
+                    sndState->bankState[bankIndex].fxBankId = hdr->fxBankId;
+                    sndState->firstCopiedHeaderWord = hdr->copiedWordA;
+                    sndState->secondCopiedHeaderWord = hdr->copiedWordB;
+                    SndInitBankMix(bankIndex);
                 } else {
                     ret = -5;
                 }
@@ -1494,7 +1494,7 @@ s32 fn_80067EC0(u32 arg0) {
 }
 
 /* Divides the bank memory and the wave memory into 16 areas each. An area in use keeps its size. */
-s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
+s32 SndSetAreaSizes(u32 *bankSize, u32 *waveSize) {
     u32 *size = bankSize;
     s32 ret = 0;
     u32 total = 0;
@@ -1504,13 +1504,13 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
     u32 next;
 
     for (i = 1; i < 16; i++) {
-        if (lbl_801A6C80->unk_184[i - 1] == 1) {
+        if (sndState->bankAreaUsed[i - 1] == 1) {
             used = i - 1;
             break;
         }
     }
     for (i = 1; i < 16; i++, size++) {
-        if (lbl_801A6C80->unk_144[i - 1] != *size) {
+        if (sndState->bankAreaSize[i - 1] != *size) {
             first = i - 1;
             break;
         }
@@ -1524,10 +1524,10 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
     if (used < first && ret == 0) {
         for (i = 1; i < 16; i++, bankSize++) {
             total += *bankSize;
-            next = lbl_801A6C80->unk_104[i - 1] + *bankSize;
-            if (total <= lbl_801A6C80->unk_194) {
-                lbl_801A6C80->unk_144[i - 1] = *bankSize;
-                lbl_801A6C80->unk_104[i] = next;
+            next = sndState->bankArea[i - 1] + *bankSize;
+            if (total <= sndState->bankRamSize) {
+                sndState->bankAreaSize[i - 1] = *bankSize;
+                sndState->bankArea[i] = next;
             } else {
                 ret = -1;
                 break;
@@ -1535,9 +1535,9 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
         }
         if (ret == 0) {
             total += *bankSize;
-            lbl_801A6C80->unk_144[15] = *bankSize;
-            lbl_801A6C80->unk_198 = (u8 *)(lbl_801A6C80->unk_104[0] + total);
-            lbl_801A6C80->unk_19C = lbl_801A6C80->unk_194 - total;
+            sndState->bankAreaSize[15] = *bankSize;
+            sndState->scratch = (u8 *)(sndState->bankArea[0] + total);
+            sndState->scratchSize = sndState->bankRamSize - total;
         }
     } else {
         ret = -2;
@@ -1547,7 +1547,7 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
         size = waveSize;
         first = 16;
         for (i = 1; i < 16; i++, size++) {
-            if (lbl_801A6C80->unk_1EC[i - 1] != *size) {
+            if (sndState->waveAreaSize[i - 1] != *size) {
                 first = i - 1;
                 break;
             }
@@ -1562,76 +1562,76 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
         if (used < first && ret == 0) {
             for (i = 1; i < 16; i++, waveSize++) {
                 total += *waveSize;
-                next = lbl_801A6C80->unk_1AC[i - 1] + *waveSize;
-                if (total <= lbl_801A6C80->unk_23C) {
-                    lbl_801A6C80->unk_1AC[i] = (u32)next;
-                    lbl_801A6C80->unk_1EC[i - 1] = *waveSize;
+                next = sndState->waveArea[i - 1] + *waveSize;
+                if (total <= sndState->waveRamSize) {
+                    sndState->waveArea[i] = (u32)next;
+                    sndState->waveAreaSize[i - 1] = *waveSize;
                 } else {
                     ret = -5;
                     break;
                 }
             }
             if (ret == 0) {
-                lbl_801A6C80->unk_1EC[15] = *waveSize;
+                sndState->waveAreaSize[15] = *waveSize;
             }
         } else {
             ret = -6;
         }
         if (ret == 0) {
-            lbl_801A6C80->unk_45F = 1;
+            sndState->areasReady = 1;
         }
     }
     return ret;
 }
 
-s32 fn_80065D70(u32 arg0) {
+s32 SndFreeBank(u32 bankIndex) {
     s32 ret = 0;
 
-    if (arg0 >= 16) {
+    if (bankIndex >= 16) {
         ret = -1;
-    } else if (lbl_801A6C80->chan[arg0].unk_0 != 0xFFFFFFFF) {
-        fn_8006060C(arg0);
-        fn_80064D4C(arg0, 0);
-        fn_80064D4C(arg0, 1);
-        lbl_801A6C80->unk_460 -= lbl_801A6C80->chan[arg0].unk_C;
-        lbl_801A6C80->chan[arg0].unk_0 = -1;
-        lbl_801A6C80->chan[arg0].unk_E = 0xFF;
-        lbl_801A6C80->chan[arg0].id = 0xFF;
-        lbl_801A6C80->chan[arg0].unk_C = 0;
-        lbl_801A6C80->unk_184[arg0] = 0;
-        lbl_801A6C80->chan[arg0].bank = NULL;
-        lbl_801A6C80->unk_22C[arg0] = 0;
-        lbl_801A6C80->chan[arg0].base = 0;
+    } else if (sndState->bankState[bankIndex].loadedId != 0xFFFFFFFF) {
+        SndStopBankTracks(bankIndex);
+        SndFreeBankSlots(bankIndex, 0);
+        SndFreeBankSlots(bankIndex, 1);
+        sndState->slotsInUse -= sndState->bankState[bankIndex].slotCount;
+        sndState->bankState[bankIndex].loadedId = -1;
+        sndState->bankState[bankIndex].fxBankId = 0xFF;
+        sndState->bankState[bankIndex].id = 0xFF;
+        sndState->bankState[bankIndex].slotCount = 0;
+        sndState->bankAreaUsed[bankIndex] = 0;
+        sndState->bankState[bankIndex].bank = NULL;
+        sndState->waveAreaUsed[bankIndex] = 0;
+        sndState->bankState[bankIndex].base = 0;
     } else {
         ret = -2;
     }
     return ret;
 }
 #else
-static inline s32 inline_fn_80065D70(u32 arg0) {
+static inline s32 FreeBank(u32 bankIndex) {
     s32 ret;
     u32 i;
 
     ret = 0;
-    if (arg0 >= 16) {
+    if (bankIndex >= 16) {
         ret = -1;
-    } else if (lbl_801A6C80->chan[arg0].unk_0 != 0xFFFFFFFF) {
-        fn_8006060C(arg0);
-        fn_80064D4C(arg0, 0);
-        fn_80064D4C(arg0, 1);
-        lbl_801A6C80->unk_460 -= lbl_801A6C80->chan[arg0].unk_C;
-        lbl_801A6C80->chan[arg0].unk_0 = -1;
-        lbl_801A6C80->chan[arg0].unk_E = 0xFF;
-        lbl_801A6C80->chan[arg0].id = 0xFF;
-        lbl_801A6C80->chan[arg0].unk_C = 0;
+    } else if (sndState->bankState[bankIndex].loadedId != 0xFFFFFFFF) {
+        SndStopBankTracks(bankIndex);
+        SndFreeBankSlots(bankIndex, 0);
+        SndFreeBankSlots(bankIndex, 1);
+        sndState->slotsInUse -= sndState->bankState[bankIndex].slotCount;
+        sndState->bankState[bankIndex].loadedId = -1;
+        sndState->bankState[bankIndex].fxBankId = 0xFF;
+        sndState->bankState[bankIndex].id = 0xFF;
+        sndState->bankState[bankIndex].slotCount = 0;
         for (i = 0; i < 16; i++) {
-            if (lbl_801A6C80->unk_104[i] == (uintptr_t)lbl_801A6C80->chan[arg0].bank) {
-                lbl_801A6C80->unk_184[i] = 0;
-                lbl_801A6C80->chan[arg0].bank = NULL;
+            if (sndState->bankArea[i] == (uintptr_t)sndState->bankState[bankIndex].bank) {
+                sndState->bankAreaUsed[i] = 0;
+                sndState->bankState[bankIndex].bank = NULL;
             }
-            if (lbl_801A6C80->unk_1AC[i] == lbl_801A6C80->chan[arg0].base) {
-                lbl_801A6C80->unk_22C[i] = 0;
-                lbl_801A6C80->chan[arg0].base = 0;
+            if (sndState->waveArea[i] == sndState->bankState[bankIndex].base) {
+                sndState->waveAreaUsed[i] = 0;
+                sndState->bankState[bankIndex].base = 0;
             }
         }
     } else {
@@ -1640,15 +1640,15 @@ static inline s32 inline_fn_80065D70(u32 arg0) {
     return ret;
 }
 
-s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
+s32 SndLoadBank(SndFileHeader *data, u32 bankIndex) {
     u32 size;
     u32 word;
     s32 ret;
-    s32 slot2;
+    s32 waveArea;
     u32 i;
     u32 off;
-    s32 slot;
-    u32 key;
+    s32 bankArea;
+    u32 areaSize;
     u8 count;
     uintptr_t dst;
     SndFileChunk *chunk;
@@ -1656,17 +1656,17 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
     uintptr_t src;
 
     ret = 0;
-    if (arg1 >= 16) {
+    if (bankIndex >= 16) {
         return -1;
     }
-    if (lbl_801A6C80->chan[arg1].unk_0 == 0xFFFFFFFF) {
+    if (sndState->bankState[bankIndex].loadedId == 0xFFFFFFFF) {
         off = 0x20;
-        if (data->unk_0 == 'gcax') {
-            if (data->unk_4 == 'DTPK') {
-                if (data->unk_8 >= 0x2280000) {
-                    if (lbl_801A6C80->unk_45F == 0) {
+        if (data->magic == 'gcax') {
+            if (data->type == 'DTPK') {
+                if (data->version >= 0x2280000) {
+                    if (sndState->areasReady == 0) {
                         off = 0xA0;
-                        if (fn_80065B08((u32 *)((u8 *)data + 0x20)) != 0) {
+                        if (SndInitAreas((u32 *)((u8 *)data + 0x20)) != 0) {
                             ret = -4;
                         }
                     } else {
@@ -1679,33 +1679,33 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
                 ret = -2;
             }
             off += 0x20;
-            if (data->unk_A4 == 'TBLD' && ret == 0) {
-                slot = -1;
-                count = data->unk_C9;
-                size = data->unk_AC;
-                key = data->unk_C0;
-                word = data->unk_C4;
-                if (lbl_801A6C80->unk_460 + count <= 0x40) {
+            if (data->tableMagic == 'TBLD' && ret == 0) {
+                bankArea = -1;
+                count = data->slotCount;
+                size = data->bankDataSize;
+                areaSize = data->bankAreaSize;
+                word = data->tableLoadedId;
+                if (sndState->slotsInUse + count <= 0x40) {
                     for (i = 0; i < 16; i++) {
-                        if (lbl_801A6C80->unk_144[i] == key && lbl_801A6C80->unk_184[i] == 0) {
-                            slot = i;
+                        if (sndState->bankAreaSize[i] == areaSize && sndState->bankAreaUsed[i] == 0) {
+                            bankArea = i;
                             break;
                         }
                     }
-                    if (slot >= 0) {
-                        dst = lbl_801A6C80->unk_104[slot];
+                    if (bankArea >= 0) {
+                        dst = sndState->bankArea[bankArea];
                         memcpy((void *)dst, (u8 *)data + off, size);
                         off += size;
-                        lbl_801A6C80->unk_184[slot] = 1;
-                        lbl_801A6C80->chan[arg1].bank = (SndBank *)dst;
-                        lbl_801A6C80->chan[arg1].unk_C = count;
-                        lbl_801A6C80->chan[arg1].unk_0 = word;
-                        lbl_801A6C80->chan[arg1].id = data->unk_CC;
-                        lbl_801A6C80->chan[arg1].unk_E = data->unk_CD;
-                        lbl_801A6C80->unk_478 = data->unk_D0;
-                        lbl_801A6C80->unk_47C = data->unk_D4;
-                        lbl_801A6C80->unk_460 += count;
-                        fn_800657F4(arg1);
+                        sndState->bankAreaUsed[bankArea] = 1;
+                        sndState->bankState[bankIndex].bank = (SndBank *)dst;
+                        sndState->bankState[bankIndex].slotCount = count;
+                        sndState->bankState[bankIndex].loadedId = word;
+                        sndState->bankState[bankIndex].id = data->bankId;
+                        sndState->bankState[bankIndex].fxBankId = data->fxBankId;
+                        sndState->firstCopiedHeaderWord = data->tableCopiedWordA;
+                        sndState->secondCopiedHeaderWord = data->tableCopiedWordB;
+                        sndState->slotsInUse += count;
+                        SndInitBankMix(bankIndex);
                     } else {
                         ret = -6;
                     }
@@ -1713,38 +1713,38 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
                     ret = -5;
                 }
             }
-            slot2 = -1;
+            waveArea = -1;
             if (ret == 0) {
                 chunk = (SndFileChunk *)((uintptr_t)data + off);
-                if (chunk->unk_4 == 'PCMD') {
-                    length = chunk->unk_C;
-                    key = chunk->unk_20;
+                if (chunk->type == 'PCMD') {
+                    length = chunk->size;
+                    areaSize = chunk->waveAreaSize;
                     for (i = 0; i < 16; i++) {
-                        if (lbl_801A6C80->unk_1EC[i] == key && lbl_801A6C80->unk_22C[i] == 0) {
-                            slot2 = i;
+                        if (sndState->waveAreaSize[i] == areaSize && sndState->waveAreaUsed[i] == 0) {
+                            waveArea = i;
                             break;
                         }
                     }
-                    if (slot2 >= 0) {
-                        lbl_801A6C80->unk_22C[slot2] = 1;
+                    if (waveArea >= 0) {
+                        sndState->waveAreaUsed[waveArea] = 1;
                         src = (uintptr_t)data + (off + 0x20);
-                        lbl_801A6C80->chan[arg1].base = lbl_801A6C80->unk_1AC[slot2];
+                        sndState->bankState[bankIndex].base = sndState->waveArea[waveArea];
                         if (length != 0) {
-                            lbl_801A6C7C = 1;
-                            ARQPostRequest(&lbl_80193B08, 0, 0, 1, src, lbl_801A6C80->unk_1AC[slot2], length,
-                                           fn_80065AC4);
+                            sndArqBusy = 1;
+                            ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, src, sndState->waveArea[waveArea], length,
+                                           SndArqCallback);
                             while (1) {
-                                if (lbl_801A6C7C == 0) {
+                                if (sndArqBusy == 0) {
                                     break;
                                 }
                             }
                         }
                     } else {
-                        inline_fn_80065D70(arg1);
+                        FreeBank(bankIndex);
                         ret = -7;
                     }
                 } else {
-                    inline_fn_80065D70(arg1);
+                    FreeBank(bankIndex);
                     ret = -2;
                 }
             }
@@ -1758,19 +1758,19 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
 }
 
 #define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = OSAllocFromHeap(__OSCurrHeap, sz); OSRestoreInterrupts(en); }
-s32 fn_80065F34(char *name, u32 slot) {
+s32 SndLoadBankFile(char *name, u32 bankIndex) {
     u32 i;
     char msg[0x400];
     u32 id;
     u32 *hdr;
     u32 off;
-    u32 key_2;
+    u32 waveAreaSize;
     s32 idx;
     s32 cnt;
     u32 size;
     u32 psize;
     s32 read_len;
-    u32 key;
+    u32 bankAreaSize;
     s32 pidx;
     s32 ret;
     u8 *bank;
@@ -1785,12 +1785,12 @@ s32 fn_80065F34(char *name, u32 slot) {
     DVDFileInfo fi;
 
     ret = 0;
-    if (slot >= 16) {
+    if (bankIndex >= 16) {
         return -1;
     }
-    if (lbl_801A6C80->chan[slot].unk_0 + 0x10000 == 65535) {
+    if (sndState->bankState[bankIndex].loadedId + 0x10000 == 65535) {
         if (!DVDOpen(name, &fi)) {
-            sprintf(msg, lbl_80092C08, name);
+            sprintf(msg, snd_str_cannot_open, name);
             return -1;
         }
         SND_ALLOC(hdr, 0x20);
@@ -1800,13 +1800,13 @@ s32 fn_80065F34(char *name, u32 slot) {
         if (hdr[0] == 0x67636178) {
             if (hdr[1] == 0x4454504B) {
                 if (hdr[2] >= 0x2280000) {
-                    if (lbl_801A6C80->unk_45F == 0) {
+                    if (sndState->areasReady == 0) {
                         OSFreeToHeap(__OSCurrHeap, hdr);
                         SND_ALLOC(hdr, 0x80);
                         n = DVDReadPrio(&fi, hdr, 0x80, off, 2);
                         off += n;
                         DCInvalidateRange(hdr, n);
-                        if (fn_80065B08(hdr) != 0) {
+                        if (SndInitAreas(hdr) != 0) {
                             ret = -4;
                         }
                     } else {
@@ -1825,34 +1825,34 @@ s32 fn_80065F34(char *name, u32 slot) {
             off += 0x20;
             DCInvalidateRange(hdr, n);
             if (hdr[1] == 0x54424C44 && ret == 0) {
-                p = lbl_801A6C80;
+                p = sndState;
                 idx = -1;
                 cnt = (hdr[10] >> 16) & 0xFF;
                 size = hdr[3];
-                key = hdr[8];
+                bankAreaSize = hdr[8];
                 id = hdr[9];
-                if (p->unk_460 + cnt <= 0x40) {
+                if (p->slotsInUse + cnt <= 0x40) {
                     for (i = 0; i < 16; i++) {
-                        if (lbl_801A6C80->unk_144[i] == key && lbl_801A6C80->unk_184[i] == 0) {
+                        if (sndState->bankAreaSize[i] == bankAreaSize && sndState->bankAreaUsed[i] == 0) {
                             idx = i;
                             break;
                         }
                     }
                     if (idx >= 0) {
-                        bank = (u8 *)p->unk_104[idx];
+                        bank = (u8 *)p->bankArea[idx];
                         n = DVDReadPrio(&fi, bank, size, off, 2);
                         off += n;
                         DCInvalidateRange(bank, n);
-                        lbl_801A6C80->unk_184[idx] = 1;
-                        lbl_801A6C80->chan[slot].bank = (SndBank *)bank;
-                        lbl_801A6C80->chan[slot].unk_C = cnt;
-                        lbl_801A6C80->chan[slot].unk_0 = id;
-                        lbl_801A6C80->chan[slot].id = hdr[11] >> 24;
-                        lbl_801A6C80->chan[slot].unk_E = (hdr[11] >> 16) & 0xFF;
-                        lbl_801A6C80->unk_478 = hdr[12];
-                        lbl_801A6C80->unk_47C = hdr[13];
-                        lbl_801A6C80->unk_460 += cnt;
-                        fn_800657F4(slot);
+                        sndState->bankAreaUsed[idx] = 1;
+                        sndState->bankState[bankIndex].bank = (SndBank *)bank;
+                        sndState->bankState[bankIndex].slotCount = cnt;
+                        sndState->bankState[bankIndex].loadedId = id;
+                        sndState->bankState[bankIndex].id = hdr[11] >> 24;
+                        sndState->bankState[bankIndex].fxBankId = (hdr[11] >> 16) & 0xFF;
+                        sndState->firstCopiedHeaderWord = hdr[12];
+                        sndState->secondCopiedHeaderWord = hdr[13];
+                        sndState->slotsInUse += cnt;
+                        SndInitBankMix(bankIndex);
                     } else {
                         ret = -6;
                     }
@@ -1869,27 +1869,27 @@ s32 fn_80065F34(char *name, u32 slot) {
                 off += 0x20;
                 DCInvalidateRange(hdr, n);
                 if (hdr[1] == 0x50434D44) {
-                    p = lbl_801A6C80;
+                    p = sndState;
                     psize = hdr[3];
-                    key_2 = hdr[8];
+                    waveAreaSize = hdr[8];
                     for (i = 0; i < 16; i++) {
-                        if (lbl_801A6C80->unk_1EC[i] == key_2 && lbl_801A6C80->unk_22C[i] == 0) {
+                        if (sndState->waveAreaSize[i] == waveAreaSize && sndState->waveAreaUsed[i] == 0) {
                             pidx = i;
                             break;
                         }
                     }
                     if (pidx >= 0) {
-                        p->unk_22C[pidx] = 1;
-                        lbl_801A6C80->chan[slot].base = lbl_801A6C80->unk_1AC[pidx];
+                        p->waveAreaUsed[pidx] = 1;
+                        sndState->bankState[bankIndex].base = sndState->waveArea[pidx];
                         if (psize != 0) {
                             SND_ALLOC(buf, psize);
                             if (buf != NULL) {
                                 n = DVDReadPrio(&fi, buf, psize, off, 2);
                                 DCInvalidateRange(buf, n);
-                                lbl_801A6C7C = 1;
-                                ARQPostRequest(&lbl_80193B08, 0, 0, 1, (uintptr_t)buf, lbl_801A6C80->unk_1AC[pidx], psize, fn_80065AD0);
+                                sndArqBusy = 1;
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, sndState->waveArea[pidx], psize, SndArqFreeCallback);
                                 while (1) {
-                                    if (lbl_801A6C7C == 0) {
+                                    if (sndArqBusy == 0) {
                                         break;
                                     }
                                 }
@@ -1910,69 +1910,69 @@ s32 fn_80065F34(char *name, u32 slot) {
                                 }
                                 if (buf != NULL) {
                                     read_len = psize;
-                                    dst = lbl_801A6C80->unk_1AC[pidx];
+                                    dst = sndState->waveArea[pidx];
                                     while ((s32)(rem - psize) > 0) {
                                         n = DVDReadPrio(&fi, buf, read_len, off, 2);
                                         off += n;
                                         rem -= n;
                                         DCInvalidateRange(buf, n);
-                                        lbl_801A6C7C = 1;
-                                        ARQPostRequest(&lbl_80193B08, 0, 0, 1, (uintptr_t)buf, dst, psize, fn_80065AC4);
-                                        while (lbl_801A6C7C != 0) {
+                                        sndArqBusy = 1;
+                                        ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, psize, SndArqCallback);
+                                        while (sndArqBusy != 0) {
                                         }
                                         dst += n;
                                     }
                                     if (rem >= 0) {
                                         n = DVDReadPrio(&fi, buf, rem, off, 2);
                                         DCInvalidateRange(buf, n);
-                                        lbl_801A6C7C = 1;
-                                        ARQPostRequest(&lbl_80193B08, 0, 0, 1, (uintptr_t)buf, dst, rem, fn_80065AD0);
+                                        sndArqBusy = 1;
+                                        ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqFreeCallback);
                                         while (1) {
-                                            if (lbl_801A6C7C == 0) {
+                                            if (sndArqBusy == 0) {
                                                 break;
                                             }
                                         }
                                     }
                                 } else {
-                                    if (lbl_801A6C80->unk_19C != 0) {
-                                        psize = lbl_801A6C80->unk_19C;
-                                        buf = lbl_801A6C80->unk_198;
-                                        dst = lbl_801A6C80->unk_1AC[pidx];
+                                    if (sndState->scratchSize != 0) {
+                                        psize = sndState->scratchSize;
+                                        buf = sndState->scratch;
+                                        dst = sndState->waveArea[pidx];
                                         while ((s32)(rem - psize) >= 0) {
                                             n = DVDReadPrio(&fi, buf, psize, off, 2);
                                             off += n;
                                             rem -= n;
                                             DCInvalidateRange(buf, n);
-                                            lbl_801A6C7C = 1;
-                                            ARQPostRequest(&lbl_80193B08, 0, 0, 1, (uintptr_t)buf, dst, psize, fn_80065AC4);
-                                            while (lbl_801A6C7C != 0) {
+                                            sndArqBusy = 1;
+                                            ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, psize, SndArqCallback);
+                                            while (sndArqBusy != 0) {
                                             }
                                             dst += n;
                                         }
                                         if (rem != 0) {
                                             n = DVDReadPrio(&fi, buf, rem, off, 2);
                                             DCInvalidateRange(buf, n);
-                                            lbl_801A6C7C = 1;
-                                            ARQPostRequest(&lbl_80193B08, 0, 0, 1, (uintptr_t)buf, dst, rem, fn_80065AC4);
+                                            sndArqBusy = 1;
+                                            ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqCallback);
                                             while (1) {
-                                                if (lbl_801A6C7C == 0) {
+                                                if (sndArqBusy == 0) {
                                                     break;
                                                 }
                                             }
                                         }
                                     } else {
-                                        inline_fn_80065D70(slot);
+                                        FreeBank(bankIndex);
                                         ret = -8;
                                     }
                                 }
                             }
                         }
                     } else {
-                        inline_fn_80065D70(slot);
+                        FreeBank(bankIndex);
                         ret = -7;
                     }
                 } else {
-                    inline_fn_80065D70(slot);
+                    FreeBank(bankIndex);
                     ret = -2;
                 }
             }
@@ -1987,30 +1987,30 @@ s32 fn_80065F34(char *name, u32 slot) {
     return ret;
 }
 
-s32 fn_80065D70(u32 arg0) {
+s32 SndFreeBank(u32 bankIndex) {
     s32 ret;
     u32 i;
 
     ret = 0;
-    if (arg0 >= 16) {
+    if (bankIndex >= 16) {
         ret = -1;
-    } else if (lbl_801A6C80->chan[arg0].unk_0 + 0x10000 != 65535) {
-        fn_8006060C(arg0);
-        fn_80064D4C(arg0, 0);
-        fn_80064D4C(arg0, 1);
-        lbl_801A6C80->unk_460 -= lbl_801A6C80->chan[arg0].unk_C;
-        lbl_801A6C80->chan[arg0].unk_0 = -1;
-        lbl_801A6C80->chan[arg0].unk_E = 0xFF;
-        lbl_801A6C80->chan[arg0].id = 0xFF;
-        lbl_801A6C80->chan[arg0].unk_C = 0;
+    } else if (sndState->bankState[bankIndex].loadedId + 0x10000 != 65535) {
+        SndStopBankTracks(bankIndex);
+        SndFreeBankSlots(bankIndex, 0);
+        SndFreeBankSlots(bankIndex, 1);
+        sndState->slotsInUse -= sndState->bankState[bankIndex].slotCount;
+        sndState->bankState[bankIndex].loadedId = -1;
+        sndState->bankState[bankIndex].fxBankId = 0xFF;
+        sndState->bankState[bankIndex].id = 0xFF;
+        sndState->bankState[bankIndex].slotCount = 0;
         for (i = 0; i < 16; i++) {
-            if (lbl_801A6C80->unk_104[i] == (uintptr_t)lbl_801A6C80->chan[arg0].bank) {
-                lbl_801A6C80->unk_184[i] = 0;
-                lbl_801A6C80->chan[arg0].bank = NULL;
+            if (sndState->bankArea[i] == (uintptr_t)sndState->bankState[bankIndex].bank) {
+                sndState->bankAreaUsed[i] = 0;
+                sndState->bankState[bankIndex].bank = NULL;
             }
-            if (lbl_801A6C80->unk_1AC[i] == lbl_801A6C80->chan[arg0].base) {
-                lbl_801A6C80->unk_22C[i] = 0;
-                lbl_801A6C80->chan[arg0].base = 0;
+            if (sndState->waveArea[i] == sndState->bankState[bankIndex].base) {
+                sndState->waveAreaUsed[i] = 0;
+                sndState->bankState[bankIndex].base = 0;
             }
         }
     } else {
@@ -2019,8 +2019,8 @@ s32 fn_80065D70(u32 arg0) {
     return ret;
 }
 
-/* Divides the bank memory and the wave memory into 16 areas each; 1.30 does it in fn_800678E4. */
-s32 fn_80065B08(u32 *size) {
+/* Divides the bank memory and the wave memory into 16 areas each; 1.30 does it in SndSetAreaSizes. */
+s32 SndInitAreas(u32 *size) {
     s32 ret = 0;
     s32 i;
     uintptr_t next;
@@ -2028,10 +2028,10 @@ s32 fn_80065B08(u32 *size) {
 
     for (i = 1; i < 16; i++) {
         total += *size;
-        next = lbl_801A6C80->unk_104[i - 1] + *size;
-        lbl_801A6C80->unk_144[i - 1] = *size;
-        if (next <= lbl_801A6C80->unk_104[0] + lbl_801A6C80->unk_194) {
-            lbl_801A6C80->unk_104[i] = next;
+        next = sndState->bankArea[i - 1] + *size;
+        sndState->bankAreaSize[i - 1] = *size;
+        if (next <= sndState->bankArea[0] + sndState->bankRamSize) {
+            sndState->bankArea[i] = next;
         } else {
             ret = -1;
             break;
@@ -2040,15 +2040,15 @@ s32 fn_80065B08(u32 *size) {
     }
     if (ret == 0) {
         total += *size;
-        lbl_801A6C80->unk_144[15] = *size;
+        sndState->bankAreaSize[15] = *size;
         size++;
-        lbl_801A6C80->unk_198 = (u8 *)(lbl_801A6C80->unk_104[0] + total);
-        lbl_801A6C80->unk_19C = lbl_801A6C80->unk_194 - total;
+        sndState->scratch = (u8 *)(sndState->bankArea[0] + total);
+        sndState->scratchSize = sndState->bankRamSize - total;
         for (i = 1; i < 16; i++) {
-            next = lbl_801A6C80->unk_1AC[i - 1] + *size;
-            lbl_801A6C80->unk_1EC[i - 1] = *size;
-            if (next <= lbl_801A6C80->unk_1AC[0] + lbl_801A6C80->unk_23C) {
-                lbl_801A6C80->unk_1AC[i] = (u32)next;
+            next = sndState->waveArea[i - 1] + *size;
+            sndState->waveAreaSize[i - 1] = *size;
+            if (next <= sndState->waveArea[0] + sndState->waveRamSize) {
+                sndState->waveArea[i] = (u32)next;
             } else {
                 ret = -1;
                 break;
@@ -2056,74 +2056,74 @@ s32 fn_80065B08(u32 *size) {
             size++;
         }
         if (ret == 0) {
-            lbl_801A6C80->unk_1EC[15] = *size;
+            sndState->waveAreaSize[15] = *size;
         }
     }
     if (ret == 0) {
-        lbl_801A6C80->unk_45F = 1;
+        sndState->areasReady = 1;
     }
     return ret;
 }
 #endif
 
-void fn_80065AD0(u32 request) {
+void SndArqFreeCallback(u32 request) {
     u32 source = ((ARQRequest *)request)->source;
 
     if (source != 0) {
         OSFreeToHeap(__OSCurrHeap, (void *)source);
     }
-    lbl_801A6C7C = 0;
+    sndArqBusy = 0;
 }
 
-void fn_80065AC4(u32 request) {
-    lbl_801A6C7C = 0;
+void SndArqCallback(u32 request) {
+    sndArqBusy = 0;
 }
 
-void fn_80065A7C(u32 arg0) {
-    if (lbl_801A6C80->outCount >= 0x40) {
+void SndPushOutCommand(u32 command) {
+    if (sndState->outCount >= 0x40) {
         return;
     }
-    lbl_801A6C80->outQueue[lbl_801A6C80->outWrite] = arg0;
-    lbl_801A6C80->outWrite = (lbl_801A6C80->outWrite + 1) & 0x3f;
-    lbl_801A6C80->outCount = lbl_801A6C80->outCount + 1;
+    sndState->outQueue[sndState->outWrite] = command;
+    sndState->outWrite = (sndState->outWrite + 1) & 0x3f;
+    sndState->outCount = sndState->outCount + 1;
 }
 
 #if VERSION == VERSION_PAL
 /* Frees the voices that ended and steps the ones that fade out. */
-void fn_800675D4(void) {
+void SndUpdateVoices(void) {
     u8 i;
     u8 type;
     s32 r;
-    SndNote *motion;
+    SndNote *note;
 
     for (i = 0; i < 0x40; i++) {
-        type = lbl_801A6C80->voice[i].state;
+        type = sndState->voice[i].type;
         if (type == 0xFF) {
             continue;
         }
-        if (((SndAxVoice *)lbl_801A6C80->voice[i].obj)->state == 0) {
-            if (type != 4 || lbl_801A6C80->voice[i].active != 0) {
-                fn_8005FCD8(i);
+        if (((SndAxVoice *)sndState->voice[i].obj)->state == 0) {
+            if (type != 4 || sndState->voice[i].playState != 0) {
+                SndKillVoice(i);
             }
-        } else if (lbl_801A6C80->voice[i].active == 2) {
+        } else if (sndState->voice[i].playState == 2) {
             if (type == 3) {
-                r = MIXGetInput(lbl_801A6C80->voice[i].obj);
-                if (lbl_801A6C80->voice[i].unk_E == 0 || r <= -450) {
-                    fn_8005FCD8(i);
+                r = MIXGetInput(sndState->voice[i].obj);
+                if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
+                    SndKillVoice(i);
                 } else {
-                    lbl_801A6C80->voice[i].unk_E--;
-                    r += lbl_801A6C80->voice[i].step;
-                    MIXSetInput(lbl_801A6C80->voice[i].obj, r);
+                    sndState->voice[i].releaseCountOrStage--;
+                    r += sndState->voice[i].step;
+                    MIXSetInput(sndState->voice[i].obj, r);
                 }
-            } else if (lbl_801A6C80->voice[i].unk_E == 2 && lbl_801A6C80->voice[i].unk_BC == (s32)0xFC400000) {
-                fn_8005FCD8(i);
+            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envLevel == (s32)0xFC400000) {
+                SndKillVoice(i);
             }
-        } else if (lbl_801A6C80->voice[i].active == 1) {
-            if (lbl_801A6C80->voice[i].unk_E == 0 && lbl_801A6C80->voice[i].unk_BC == 0) {
-                motion = lbl_801A6C80->voice[i].note;
-                lbl_801A6C80->voice[i].unk_B4 = motion->unk_E << 16;
-                lbl_801A6C80->voice[i].unk_B8 = motion->unk_10 << 16;
-                lbl_801A6C80->voice[i].unk_E = 1;
+        } else if (sndState->voice[i].playState == 1) {
+            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envLevel == 0) {
+                note = sndState->voice[i].note;
+                sndState->voice[i].envRate = note->decayRate << 16;
+                sndState->voice[i].envTarget = note->sustainLevel << 16;
+                sndState->voice[i].releaseCountOrStage = 1;
             }
         }
     }
@@ -2133,44 +2133,44 @@ void fn_800675D4(void) {
 static inline s32 QueuePush(u32 value) {
     s32 status = 0;
 
-    if (lbl_801A6C80->busy != 0) {
+    if (sndState->busy != 0) {
         status = -3;
     } else {
-        lbl_801A6C80->busy = -1;
+        sndState->busy = -1;
         if ((value & 0x80000000) == 0) {
             status = -2;
         } else {
             BOOL enabled;
             enabled = OSDisableInterrupts();
-            lbl_801A6C78 = enabled;
-            if (lbl_801A6C80->inCount < 64 && lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] == 0) {
-                lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] = value;
-                lbl_801A6C80->inWrite = (lbl_801A6C80->inWrite + 1) & 0x3F;
-                lbl_801A6C80->inCount = lbl_801A6C80->inCount + 1;
+            sndSavedInterrupts = enabled;
+            if (sndState->inCount < 64 && sndState->inQueue[sndState->inWrite] == 0) {
+                sndState->inQueue[sndState->inWrite] = value;
+                sndState->inWrite = (sndState->inWrite + 1) & 0x3F;
+                sndState->inCount = sndState->inCount + 1;
             } else {
                 status = -1;
             }
-            OSRestoreInterrupts(lbl_801A6C78);
+            OSRestoreInterrupts(sndSavedInterrupts);
         }
-        lbl_801A6C80->busy = 0;
+        sndState->busy = 0;
     }
     return status;
 }
 
-s32 fn_800658B4(s32 arg0, u32 arg1) {
+s32 SndSendFxCommand(s32 command, u32 fx_word) {
     s32 status;
     u32 lab_t0;
-    switch (arg0) {
+    switch (command) {
     case 0xA4000000:
-        lab_t0 = (arg1 & 0x7F00) - 0x5B900000;
+        lab_t0 = (fx_word & 0x7F00) - 0x5B900000;
         status = QueuePush(lab_t0);
         if (status != 0) {
             return status;
         }
-        arg1 = ((arg1 & 0x7F) << 8) - 0x5C000000;
+        fx_word = ((fx_word & 0x7F) << 8) - 0x5C000000;
         break;
     default:
         return -2;
     }
-    return QueuePush(arg1);
+    return QueuePush(fx_word);
 }

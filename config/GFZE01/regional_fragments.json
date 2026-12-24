@@ -56,7 +56,7 @@
           "ghost_get_region_state_a",
           4
         ],
-        ".bss": "rgn_lbl_1_bss_7B140"
+        ".bss": "ghost_region_state_a"
       }
     },
     "split_next_for": {

@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef int (*fn_8007E96C_Compare)(const void *, const void *);
+typedef int (*BsearchCompareFunc)(const void *, const void *);
 
 /* MSL bsearch */
 void *bsearch(const void *key, const void *table_base, u32 num_members, u32 member_size,
-                  fn_8007E96C_Compare compare_members) {
+                  BsearchCompareFunc compare_members) {
     u32 left;
     u32 right;
     u32 mid;

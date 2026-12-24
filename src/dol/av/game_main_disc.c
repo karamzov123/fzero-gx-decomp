@@ -13,17 +13,17 @@
 #include "dolphin/gx.h"
 
 struct Mtx44Struct {
-    f32 unk_0;
+    f32 m00;
     u8 pad_4[0x4];
-    f32 unk_8;
-    f32 unk_C;
+    f32 m02;
+    f32 m03;
     u8 pad_10[0x4];
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
+    f32 m11;
+    f32 m12;
+    f32 m13;
     u8 pad_20[0x8];
-    f32 unk_28;
-    f32 unk_2C;
+    f32 m22;
+    f32 m23;
     u8 pad_30[0x10];
 };
 
@@ -44,7 +44,7 @@ typedef struct OSFontHeader {
     u16 cellWidth; u16 cellHeight; u32 sheetSize;
     u16 sheetFormat; u16 sheetColumn; u16 sheetRow; u16 sheetWidth;
     u16 sheetHeight; u16 widthTable; u32 sheetImage; u32 sheetFullSize;
-    u8 c0; u8 c1; u8 c2; u8 c3;
+    u8 code0_intensity; u8 code1_intensity; u8 code2_intensity; u8 code3_intensity;
 } OSFontHeader;
 
 typedef struct StringGroup {
@@ -53,40 +53,40 @@ typedef struct StringGroup {
 } StringGroup;
 
 typedef struct {
-    u16 unk00;
-    u8 unk02[7];
-    s8 unk09;
+    u16 button;
+    u8 flags_to_right_paddle[7];
+    s8 err;
 } Rec8;
 
 typedef struct {
-    u16 unk00;
-    u8 unk02[8];
-    s8 unk0A;
+    u16 button;
+    u8 stickX_to_analogB[8];
+    s8 err;
 } RecC;
 
 #define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
 
 #include "mathutil_data.h"
-FontGlyph lbl_8015B940[128];
+FontGlyph game_disc_font_glyphs[128];
 
-StringGroup *lbl_801A66F4;
-u32 lbl_801A66F0;
-s16 lbl_801A66EC;
-void (*lbl_801A66E8)(void);
-void (*lbl_801A66E4)(void);
-void (*lbl_801A66E0)(void);
-s32 (*lbl_801A66DC)(void);
-u8 lbl_801A66DB;
-u8 lbl_801A66DA;
-u8 lbl_801A66D9;
+StringGroup *disc_message_groups;
+u32 disc_message_group_count;
+s16 disc_font_glyph_count;
+void (*disc_error_begin_callback)(void);
+void (*disc_error_end_callback)(void);
+void (*disc_error_poll_callback)(void);
+s32 (*disc_error_skip_callback)(void);
+u8 disc_read_busy;
+u8 disc_error_reset_pressed;
+u8 disc_error_reset_hold_frames;
 #if VERSION != VERSION_JPN
-u8 lbl_801A66D8;
+u8 disc_error_in_poll_callback;
 #endif
 
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
+extern void gxutil_set_fog(f32 start, f32 buffer, s32 length);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_800737E4(struct Mtx44Struct *, s32);
+extern void gx_cache_set_projection(struct Mtx44Struct *, s32);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern u16 OSGetFontEncode(void);
@@ -96,38 +96,38 @@ extern void *OSAllocFromArenaLo(u32, u32);
 extern char *OSGetFontTexel(char *, void *, s32, s32, s32 *);
 extern void DCStoreRange(void *, u32);
 extern s32 DVDGetDriveStatus(void);
-extern void fn_80007B68(void);
-extern s32 fn_8006FDEC(void);
-extern void fn_8006FEFC(void);
-extern void fn_8006FD1C(void);
+extern void render_claim_black_clear_color(void);
+extern s32 av_frame_wait_draw_done(void);
+extern void av_frame_show_buffer(void);
+extern void av_frame_begin(void);
 extern s32 OSGetResetSwitchState(void);
 extern void PADRead(void *);
-extern void fn_8006B470(void *);
-extern void (*fn_8006FFCC(void (*)(void)))(void);
+extern void LGRead(void *);
+extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 extern void OSResetSystem(int, u32, int);
-s32 fn_80006334(u8 *arg0);
-void fn_8000659C(void);
-void fn_80006914(void (*arg0)(void));
-void fn_8000691C(void);
-void fn_80006AEC(s32 (*arg0)(void));
+s32 disc_error_is_wide_char(u8 *str);
+void disc_error_check(void);
+void disc_error_set_poll_callback(void (*callback)(void));
+void disc_error_check_reset(void);
+void disc_error_set_skip_callback(s32 (*callback)(void));
 
 #if VERSION == VERSION_JPN
-char *lbl_80121F1C[2] = {
+char *discCoverOpenEnglish[2] = {
     "The Disc Cover is open.",
     "If you continue to play the game, please close the Disc Cover.",
 };
 
-char *lbl_801A63D8[2] = {
+char *insertDiscEnglish[2] = {
     "Please insert",
     "the F-ZERO GX Game Disc.",
 };
 
-char *lbl_801A63E0[2] = {
+char *wrongDiscEnglish[2] = {
     "Please insert",
     "the F-ZERO GX Game Disc.",
 };
 
-char *lbl_80121FC8[5] = {
+char *discReadErrorEnglish[5] = {
     "The Game Disc could not be read.",
     "",
     "Please read",
@@ -135,7 +135,7 @@ char *lbl_80121FC8[5] = {
     "for more information.",
 };
 
-char *lbl_80122030[6] = {
+char *discFatalErrorEnglish[6] = {
     "An error has occurred.",
     "",
     "Press the POWER Button to turn off",
@@ -144,7 +144,7 @@ char *lbl_80122030[6] = {
     "Follow the instructions in the Instruction Booklet.",
 };
 
-char *lbl_801A63EC[1] = {
+char *readingDiscEnglish[1] = {
     "Now reading Game Disc.",
 };
 #endif
@@ -187,23 +187,23 @@ char *readingDiscJapanese[1] = {
 #endif
 
 #if VERSION != VERSION_JPN
-char *lbl_80121F1C[3] = {
+char *discCoverOpenEnglish[3] = {
     "The Disc Cover is open.",
     "If you want to continue the game,",
     "please close the Disc Cover.",
 };
 
-char *lbl_801A63D8[2] = {
+char *insertDiscEnglish[2] = {
     "Please insert",
     "the F-ZERO GX Game Disc.",
 };
 
-char *lbl_801A63E0[2] = {
+char *wrongDiscEnglish[2] = {
     "Please insert",
     "the F-ZERO GX Game Disc.",
 };
 
-char *lbl_80121FC8[5] = {
+char *discReadErrorEnglish[5] = {
     "The Game Disc could not be read.",
     "",
     "Please read",
@@ -211,7 +211,7 @@ char *lbl_80121FC8[5] = {
     "for more information.",
 };
 
-char *lbl_80122030[5] = {
+char *discFatalErrorEnglish[5] = {
     "An error has occurred.",
     "",
     "Turn the power off and refer to",
@@ -219,7 +219,7 @@ char *lbl_80122030[5] = {
     "for further instructions.",
 };
 
-char *lbl_801A63EC[1] = {
+char *readingDiscEnglish[1] = {
     VERSION_SELECT("Reading the Game Disc.", "Reading the Game Disc...", NULL),
 };
 #endif
@@ -371,22 +371,22 @@ StringGroup discMessagesJapanese[6] = {
 #endif
 
 #if VERSION == VERSION_JPN
-StringGroup lbl_8012205C[6] = {
-    {lbl_80121F1C, 2},
-    {lbl_801A63D8, 2},
-    {lbl_801A63E0, 2},
-    {lbl_80121FC8, 5},
-    {lbl_80122030, 6},
-    {lbl_801A63EC, 1},
+StringGroup discMessagesEnglish[6] = {
+    {discCoverOpenEnglish, 2},
+    {insertDiscEnglish, 2},
+    {wrongDiscEnglish, 2},
+    {discReadErrorEnglish, 5},
+    {discFatalErrorEnglish, 6},
+    {readingDiscEnglish, 1},
 };
 #else
-StringGroup lbl_8012205C[6] = {
-    {lbl_80121F1C, 3},
-    {lbl_801A63D8, 2},
-    {lbl_801A63E0, 2},
-    {lbl_80121FC8, 5},
-    {lbl_80122030, 5},
-    {lbl_801A63EC, 1},
+StringGroup discMessagesEnglish[6] = {
+    {discCoverOpenEnglish, 3},
+    {insertDiscEnglish, 2},
+    {wrongDiscEnglish, 2},
+    {discReadErrorEnglish, 5},
+    {discFatalErrorEnglish, 5},
+    {readingDiscEnglish, 1},
 };
 #endif
 
@@ -429,10 +429,10 @@ StringGroup discMessagesItalian[6] = {
 #endif
 
 static inline FontGlyph *find_glyph(s32 code) {
-    FontGlyph *glyph = lbl_8015B940;
+    FontGlyph *glyph = game_disc_font_glyphs;
     s32 i;
 
-    for (i = 0; i < lbl_801A66EC; i++, glyph++) {
+    for (i = 0; i < disc_font_glyph_count; i++, glyph++) {
         if (glyph->code == code) {
             return glyph;
         }
@@ -452,10 +452,10 @@ static inline void CacheText(u8 *text) {
     u32 code;
     u32 width;
 
-    count = lbl_801A66EC;
+    count = disc_font_glyph_count;
     while (*text != 0) {
         start = text;
-        if (fn_80006334(text)) {
+        if (disc_error_is_wide_char(text)) {
             code = BE16(*(u16 *)text);
             text += 2;
         } else {
@@ -463,7 +463,7 @@ static inline void CacheText(u8 *text) {
             text++;
         }
         if (code == 32) continue;
-        glyph = lbl_8015B940;
+        glyph = game_disc_font_glyphs;
         for (i = 0; i < count; i++, glyph++) {
             if (glyph->code == code) break;
         }
@@ -475,14 +475,14 @@ static inline void CacheText(u8 *text) {
         glyph->width = width;
         count++;
     }
-    lbl_801A66EC = count;
+    disc_font_glyph_count = count;
 }
 
 /* Builds the glyph cache from the messages of all five languages. */
 static void InitFontCache(void) {
     StringGroup *group;
     void *font;
-    void *temp;
+    void *font_load_buffer;
     uintptr_t arena;
     s32 groupIndex;
     u32 language;
@@ -491,33 +491,33 @@ static void InitFontCache(void) {
 
     arena = (uintptr_t)OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
-    temp = OSAllocFromArenaHi(0x3000, 32);
-    OSLoadFont((OSFontHeader *)font, temp);
+    font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
+    OSLoadFont((OSFontHeader *)font, font_load_buffer);
     for (language = 0; language <= 4; language++) {
         switch (language) {
         case 0:
-            lbl_801A66F4 = lbl_8012205C;
-            lbl_801A66F0 = 6;
+            disc_message_groups = discMessagesEnglish;
+            disc_message_group_count = 6;
             break;
         case 1:
-            lbl_801A66F4 = discMessagesGerman;
-            lbl_801A66F0 = 6;
+            disc_message_groups = discMessagesGerman;
+            disc_message_group_count = 6;
             break;
         case 2:
-            lbl_801A66F4 = discMessagesFrench;
-            lbl_801A66F0 = 6;
+            disc_message_groups = discMessagesFrench;
+            disc_message_group_count = 6;
             break;
         case 3:
-            lbl_801A66F4 = discMessagesSpanish;
-            lbl_801A66F0 = 6;
+            disc_message_groups = discMessagesSpanish;
+            disc_message_group_count = 6;
             break;
         case 4:
-            lbl_801A66F4 = discMessagesItalian;
-            lbl_801A66F0 = 6;
+            disc_message_groups = discMessagesItalian;
+            disc_message_group_count = 6;
             break;
         }
-        group = lbl_801A66F4;
-        for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
+        group = disc_message_groups;
+        for (groupIndex = 0; groupIndex < (s32)disc_message_group_count; groupIndex++, group++) {
             strings = group->lines;
             for (stringIndex = 0; stringIndex < group->numStrings; stringIndex++, strings++) {
                 CacheText((u8 *)*strings);
@@ -528,33 +528,33 @@ static void InitFontCache(void) {
 }
 #endif
 
-void fn_80005EDC(void) {
+void disc_error_setup_draw(void) {
     GXColor color = {0, 255, 0, 255};
     struct Mtx44Struct mtx;
 
-    fn_8007245C(8704);
-    fn_80074788(0);
-    fn_80074660(1);
-    fn_80073678(1);
-    fn_80073C6C(0);
-    fn_80072EDC(0, 0);
-    fn_800745A4(0, 1, 4, 60, 0, 125);
-    fn_800734A8(0, 0, 0, 255);
-    fn_80072AB0(0, 0, 0);
-    fn_80072C24(0, 15, 2, 8, 4);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 1, 4, 2);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_800747D0(4, 0, 0, 0, 0, 2, 2);
+    gxutil_set_vtx_desc_direct(8704);
+    gx_cache_set_num_chans(0);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_op(0, 0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
+    gx_cache_set_tev_order(0, 0, 0, 255);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_color_in(0, 15, 2, 8, 4);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 1, 4, 2);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
     GXSetTevColor(1, color);
-    fn_80074918(1, 7, 0);
-    fn_800728A8(1, 4, 5, 0);
-    fn_80071ED4(0.0f, 100.0f, 0);
-    fn_80072864(2);
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
+    gx_cache_set_z_mode(1, 7, 0);
+    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gxutil_set_fog(0.0f, 100.0f, 0);
+    gx_cache_set_cull_mode(2);
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
     C_MTXOrtho(&mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
-    fn_800737E4(&mtx, 1);
+    gx_cache_set_projection(&mtx, 1);
     color.r = 255;
     color.g = 255;
     color.b = 255;
@@ -567,7 +567,7 @@ void fn_80005EDC(void) {
     GXSetTevColor(2, color);
 }
 
-void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
+void disc_error_draw_string(f32 x, f32 y, f32 z, u8 *str) {
     GXTexObj obj;
     FontGlyph *glyph;
     u32 code;
@@ -577,7 +577,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
 
     nz = -z;
     while (*str != 0) {
-        if (fn_80006334(str)) {
+        if (disc_error_is_wide_char(str)) {
             code = BE16(*(u16 *)str);
             str += 2;
         } else {
@@ -594,7 +594,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
         }
         GXInitTexObj(&obj, glyph->image, 24, 24, 0, 0, 0, 0);
         GXInvalidateTexAll();
-        fn_80073778(&obj, 0);
+        gx_cache_load_tex_obj(&obj, 0);
         y2 = 24.0 + y;
         x2 = x + glyph->width;
         GXBegin(0x80, 7, 4);
@@ -629,47 +629,47 @@ static void show_message(s32 msg) {
     StringGroup *group;
     s32 i;
 
-    fn_80007B68();
-    switch (lbl_801A66B4) {
+    render_claim_black_clear_color();
+    switch (main_language) {
     case 0:
-        lbl_801A66F4 = lbl_8012205C;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesEnglish;
+        disc_message_group_count = 6;
         break;
     case 1:
-        lbl_801A66F4 = discMessagesGerman;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesGerman;
+        disc_message_group_count = 6;
         break;
     case 2:
-        lbl_801A66F4 = discMessagesFrench;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesFrench;
+        disc_message_group_count = 6;
         break;
     case 3:
-        lbl_801A66F4 = discMessagesSpanish;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesSpanish;
+        disc_message_group_count = 6;
         break;
     case 4:
-        lbl_801A66F4 = discMessagesItalian;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesItalian;
+        disc_message_group_count = 6;
         break;
     }
     if (msg >= 0) {
-        fn_80005EDC();
-        group = &lbl_801A66F4[msg];
+        disc_error_setup_draw();
+        group = &disc_message_groups[msg];
         for (i = 0; i < group->numStrings; i++) {
             s32 width = get_text_width((u8 *)group->lines[i]);
             f32 x = 320.0 - 0.5 * width;
             f32 y = 240.0 - 0.5 * (24.0 * group->numStrings) + 24.0 * i;
 
-            fn_800060D8(x, y, 10.0f, (u8 *)group->lines[i]);
+            disc_error_draw_string(x, y, 10.0f, (u8 *)group->lines[i]);
         }
     }
-    fn_8006FDEC();
-    fn_8006FEFC();
-    fn_8006FD1C();
+    av_frame_wait_draw_done();
+    av_frame_show_buffer();
+    av_frame_begin();
 }
 
-s32 fn_80006334(u8 *arg0) {
-    if (OSGetFontEncode() == 1 && (*arg0 & 0x80)) {
+s32 disc_error_is_wide_char(u8 *str) {
+    if (OSGetFontEncode() == 1 && (*str & 0x80)) {
         return 1;
     }
     return 0;
@@ -687,7 +687,7 @@ s32 get_text_width(u8 *str) {
         if (strcmp((char *)str, "\x81\x41") == 0) {
             break;
         }
-        if (fn_80006334(str)) {
+        if (disc_error_is_wide_char(str)) {
             code = BE16(*(u16 *)str);
             str += 2;
         } else {
@@ -706,8 +706,8 @@ s32 get_text_width(u8 *str) {
     return width;
 }
 #else
-s32 fn_80006334(u8 *arg0) {
-    return ((*arg0 >> 7) & 0x1);
+s32 disc_error_is_wide_char(u8 *str) {
+    return ((*str >> 7) & 0x1);
 }
 
 static inline u32 is_wide(u8 *str) {
@@ -746,16 +746,16 @@ static inline s32 get_text_width(u8 *str) {
 }
 #endif
 
-void fn_80006340(s32 result, DVDFileInfo *fileInfo) {
+void disc_read_done_callback(s32 result, DVDFileInfo *fileInfo) {
     if (result == -1) { return; }
-    lbl_801A66DB = 0;
+    disc_read_busy = 0;
 }
 
-s32 fn_80006354(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset) {
-    lbl_801A66DB = 1;
-    DVDReadAsyncPrio(fileInfo, buffer, length, offset, fn_80006340, 2);
-    while ((s8)lbl_801A66DB != 0) {
-        fn_8000659C();
+s32 disc_read_sync(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset) {
+    disc_read_busy = 1;
+    DVDReadAsyncPrio(fileInfo, buffer, length, offset, disc_read_done_callback, 2);
+    while ((s8)disc_read_busy != 0) {
+        disc_error_check();
     }
     return fileInfo->length;
 }
@@ -763,9 +763,9 @@ s32 fn_80006354(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset) {
 #if VERSION != VERSION_PAL
 /* Builds the glyph cache for every string group. Written as a static helper:
  * its locals are inline-scope objects, which coalesce the allocation results
- * the way retail does (as plain locals of fn_800063AC they leave two copies). */
+ * the way retail does (as plain locals of disc_error_init they leave two copies). */
 static inline void InitFontCache(void) {
-    void *temp;
+    void *font_load_buffer;
     u32 code;
     s32 i;
     u32 width;
@@ -781,27 +781,27 @@ static inline void InitFontCache(void) {
     uintptr_t arena;
 
     if (OSGetFontEncode() == 1) {
-        lbl_801A66F4 = VERSION_SELECT(lbl_8012205C, lbl_8012205C, discMessagesJapanese);
-        lbl_801A66F0 = 6;
+        disc_message_groups = VERSION_SELECT(discMessagesEnglish, discMessagesEnglish, discMessagesJapanese);
+        disc_message_group_count = 6;
     } else {
-        lbl_801A66F4 = lbl_8012205C;
-        lbl_801A66F0 = 6;
+        disc_message_groups = discMessagesEnglish;
+        disc_message_group_count = 6;
     }
     arena = (uintptr_t)OSGetArenaHi();
     if (OSGetFontEncode() == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
-        temp = OSAllocFromArenaHi(0x4D000, 32);
+        font_load_buffer = OSAllocFromArenaHi(0x4D000, 32);
     } else {
         font = OSAllocFromArenaHi(0x10120, 32);
-        temp = OSAllocFromArenaHi(0x3000, 32);
+        font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
     }
-    OSLoadFont((OSFontHeader *)font, temp);
-    group = lbl_801A66F4;
-    for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
+    OSLoadFont((OSFontHeader *)font, font_load_buffer);
+    group = disc_message_groups;
+    for (groupIndex = 0; groupIndex < (s32)disc_message_group_count; groupIndex++, group++) {
         strings = group->lines;
         for (stringIndex = 0; stringIndex < group->numStrings; stringIndex++, strings++) {
             text = (u8 *)*strings;
-            count = lbl_801A66EC;
+            count = disc_font_glyph_count;
             while ((code = *text) != 0) {
                 start = text;
                 if (code & 0x80) {
@@ -811,7 +811,7 @@ static inline void InitFontCache(void) {
                     text++;
                 }
                 if (code == 32) continue;
-                glyph = lbl_8015B940;
+                glyph = game_disc_font_glyphs;
                 for (i = 0; i < count; i++, glyph++) {
                     if (glyph->code == code) break;
                 }
@@ -823,24 +823,24 @@ static inline void InitFontCache(void) {
                 glyph->width = width;
                 count++;
             }
-            lbl_801A66EC = count;
+            disc_font_glyph_count = count;
         }
     }
     OSSetArenaHi((void *)arena);
-    fn_80006914(fn_8000691C);
-    fn_80006AEC(0);
+    disc_error_set_poll_callback(disc_error_check_reset);
+    disc_error_set_skip_callback(0);
 }
 #endif
 
-void fn_800063AC(void) {
+void disc_error_init(void) {
 #if VERSION == VERSION_PAL
-    lbl_801A66F4 = lbl_8012205C;
-    lbl_801A66F0 = 6;
+    disc_message_groups = discMessagesEnglish;
+    disc_message_group_count = 6;
 #endif
     InitFontCache();
 #if VERSION == VERSION_PAL
-    fn_80006914(fn_8000691C);
-    fn_80006AEC(0);
+    disc_error_set_poll_callback(disc_error_check_reset);
+    disc_error_set_skip_callback(0);
 #endif
 }
 
@@ -849,19 +849,19 @@ static inline void show_message(s32 msg) {
     StringGroup *group;
     s32 i;
 
-    fn_80007B68();
+    render_claim_black_clear_color();
     if (msg >= 0) {
-        fn_80005EDC();
-        group = &lbl_801A66F4[msg];
+        disc_error_setup_draw();
+        group = &disc_message_groups[msg];
         for (i = 0; i < group->numStrings; i++) {
-            fn_800060D8(320.0 - 0.5 * get_text_width((u8 *)group->lines[i]),
+            disc_error_draw_string(320.0 - 0.5 * get_text_width((u8 *)group->lines[i]),
                         240.0 - 0.5 * (24.0 * group->numStrings) + 24.0 * i,
                         10.0f, (u8 *)group->lines[i]);
         }
     }
-    fn_8006FDEC();
-    fn_8006FEFC();
-    fn_8006FD1C();
+    av_frame_wait_draw_done();
+    av_frame_show_buffer();
+    av_frame_begin();
 }
 #endif
 
@@ -875,12 +875,12 @@ static inline BOOL is_done(s32 status, s32 shown) {
     return FALSE;
 }
 
-void fn_8000659C(void) {
+void disc_error_check(void) {
     s32 status;
     s32 shown;
     s32 msg;
 
-    if (lbl_801A66DC != NULL && lbl_801A66DC() != 0) {
+    if (disc_error_skip_callback != NULL && disc_error_skip_callback() != 0) {
         return;
     }
     msg = -1;
@@ -889,11 +889,11 @@ void fn_8000659C(void) {
         status = DVDGetDriveStatus();
         if (status != -1) {
 #if VERSION != VERSION_JPN
-            lbl_801A66D8 = 1;
+            disc_error_in_poll_callback = 1;
 #endif
-            lbl_801A66E0();
+            disc_error_poll_callback();
 #if VERSION != VERSION_JPN
-            lbl_801A66D8 = 0;
+            disc_error_in_poll_callback = 0;
 #endif
         }
         switch (status) {
@@ -923,97 +923,97 @@ void fn_8000659C(void) {
         }
         if (msg >= 0) {
             if (!shown) {
-                if (lbl_801A66E8 != NULL) {
-                    lbl_801A66E8();
+                if (disc_error_begin_callback != NULL) {
+                    disc_error_begin_callback();
                 }
                 shown = 1;
             }
             show_message(msg);
         }
     } while (!is_done(status, shown));
-    if (shown && lbl_801A66E4 != NULL) {
-        lbl_801A66E4();
+    if (shown && disc_error_end_callback != NULL) {
+        disc_error_end_callback();
     }
 }
 
-void (*fn_800068F4(void (*value)(void)))(void) {
-    void (*old_value)(void) = lbl_801A66E8;
-    lbl_801A66E8 = value;
+void (*disc_error_set_begin_callback(void (*value)(void)))(void) {
+    void (*old_value)(void) = disc_error_begin_callback;
+    disc_error_begin_callback = value;
     return old_value;
 }
 
-void (*fn_80006904(void (*arg0)(void)))(void) {
-    void (*v0)(void) = lbl_801A66E4;
-    lbl_801A66E4 = arg0;
-    return v0;
+void (*disc_error_set_end_callback(void (*callback)(void)))(void) {
+    void (*previous)(void) = disc_error_end_callback;
+    disc_error_end_callback = callback;
+    return previous;
 }
 
-void fn_80006914(void (*arg0)(void)) {
-    lbl_801A66E0 = arg0;
+void disc_error_set_poll_callback(void (*callback)(void)) {
+    disc_error_poll_callback = callback;
 }
 
-void fn_8000691C(void) {
-    RecC sp30[4];
-    Rec8 sp8[4];
+void disc_error_check_reset(void) {
+    RecC pads[4];
+    Rec8 wheels[4];
     RecC *p;
     u32 j;
     u32 i;
     u32 n;
     f64 d;
 
-    PADRead(sp30);
-    fn_8006B470(sp8);
+    PADRead(pads);
+    LGRead(wheels);
 
-    p = sp30;
+    p = pads;
     for (j = 0; j < 4; j++) {
-        if (sp8[j].unk09 != -1) {
-            p[j].unk00 = sp8[j].unk00;
-            p[j].unk0A = 0;
+        if (wheels[j].err != -1) {
+            p[j].button = wheels[j].button;
+            p[j].err = 0;
         }
     }
     for (j = 0; j < 4; j++) {
-        if (p[j].unk0A == -3) {
-            p[j].unk00 = 0;
+        if (p[j].err == -3) {
+            p[j].button = 0;
         }
     }
 
-    if (lbl_801A66DA == 1 && OSGetResetSwitchState() == 0) {
-        lbl_801A66D9 = 255;
+    if (disc_error_reset_pressed == 1 && OSGetResetSwitchState() == 0) {
+        disc_error_reset_hold_frames = 255;
     }
     if (OSGetResetSwitchState() != 0) {
-        lbl_801A66DA = 1;
+        disc_error_reset_pressed = 1;
     }
 
-    d = lbl_801A66D9;
+    d = disc_error_reset_hold_frames;
     if (d > 30.0) {
         VIWaitForRetrace();
         VISetBlack(1);
-        fn_8006FFCC(0);
-        fn_8006FDEC();
-        fn_8006FEFC();
+        av_frame_set_timeout_callback(0);
+        av_frame_wait_draw_done();
+        av_frame_show_buffer();
         OSResetSystem(0, 0, 0);
     }
 
     n = 0;
     for (i = 4; i != 0; i--) {
-        if ((p->unk00 & 0x1600) == 0x1600) {
-            lbl_801A66D9++;
+        if ((p->button & 0x1600) == 0x1600) {
+            disc_error_reset_hold_frames++;
             break;
         }
         p++;
         n++;
     }
     if (n == 4) {
-        lbl_801A66D9 = 0;
+        disc_error_reset_hold_frames = 0;
     }
 }
 
-void fn_80006AEC(s32 (*arg0)(void)) {
-    lbl_801A66DC = arg0;
+void disc_error_set_skip_callback(s32 (*callback)(void)) {
+    disc_error_skip_callback = callback;
 }
 
 #if VERSION != VERSION_JPN
-int fn_80006AF4(void) {
-    return lbl_801A66D8;
+int disc_error_is_in_poll_callback(void) {
+    return disc_error_in_poll_callback;
 }
 #endif

@@ -10,11 +10,11 @@ typedef struct SISteeringControl {
     u32 outputBytes;
     u32 inputBytes;
     void (*callback)(s32, s32);
-    s32 ret; /* also the channel's last SIReadSteering error */
+    s32 status; /* also the channel's last SIReadSteering error */
     u8 pad1C[8];
     void (*proc)(s32);
 } SISteeringControl;
 
-extern SISteeringControl lbl_8015CC10[4];
+extern SISteeringControl si_steering_control[4];
 
 #endif

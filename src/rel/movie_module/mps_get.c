@@ -1,102 +1,102 @@
 #include "types.h"
 
-typedef struct fn_12_68D4_MovieValues {
-    u32 value_00;
-    u32 value_04;
-    u32 value_08;
-    u32 value_0c;
-    u32 value_10;
-    u32 value_14;
-    u32 value_18;
-    u32 value_1c;
-} fn_12_68D4_MovieValues;
+typedef struct MpsHeaderWords {
+    u32 copied_word_0;
+    u32 copied_word_1;
+    u32 copied_word_2;
+    u32 copied_word_3;
+    u32 copied_word_4;
+    u32 copied_word_5;
+    u32 copied_word_6;
+    u32 copied_word_7;
+} MpsHeaderWords;
 
-typedef struct fn_12_68D4_MovieModule {
+typedef struct MpsLastSysHdHandle {
     u8 _pad00[0x20];
-    fn_12_68D4_MovieValues values;
-} fn_12_68D4_MovieModule;
+    MpsHeaderWords values;
+} MpsLastSysHdHandle;
 
-typedef struct fn_12_696C_MovieValues {
-    u32 value_00;
-    u32 value_04;
-    u32 value_08;
-    u32 value_0c;
-    u32 value_10;
-    u32 value_14;
-    u32 value_18;
-    u32 value_1c;
-} fn_12_696C_MovieValues;
+typedef struct MpsSystemHeaderView {
+    u32 header_length;
+    u32 rate_bound;
+    u32 audio_bound;
+    u32 video_bound;
+    u32 fixed_flag;
+    u32 csps_flag;
+    u32 audio_lock_flag;
+    u32 video_lock_flag;
+} MpsSystemHeaderView;
 
-typedef struct fn_12_696C_MovieModule {
+typedef struct MpsSysHdsHandle {
     u8 _pad00[0x40];
-    fn_12_696C_MovieValues values[1];
-} fn_12_696C_MovieModule;
+    MpsSystemHeaderView values[1];
+} MpsSysHdsHandle;
 
-typedef struct fn_12_6A18_MovieValues {
-    u32 value_14;
-    u32 value_18;
-    u32 value_1c;
-} fn_12_6A18_MovieValues;
+typedef struct MpsPackHeaderView {
+    u32 is_mpeg1;
+    u32 scr;
+    u32 mux_rate;
+} MpsPackHeaderView;
 
-typedef struct fn_12_6A18_MovieModule {
+typedef struct MpsPackHdHandle {
     u8 pad[0x14];
-    fn_12_6A18_MovieValues values;
-} fn_12_6A18_MovieModule;
-extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
+    MpsPackHeaderView values;
+} MpsPackHdHandle;
+extern intptr_t mps_check_handle_invalid(uintptr_t handle);
 extern s32 mps_set_error(void *movie, s32 value);
 
 typedef struct {
     u8 pad_00[0xa0];
-    fn_12_68D4_MovieValues values;
-} fn_12_683C_MovieModule;
+    MpsHeaderWords values;
+} MpsPketHdHandle;
 
-int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (mps_check_handle_invalid((uintptr_t)module)) {
+int MPS_GetPketHd(MpsPketHdHandle *handle, MpsHeaderWords *result) {
+    if (mps_check_handle_invalid((uintptr_t)handle)) {
         return mps_set_error(0, 0xff020203);
     }
-    *result = module->values;
+    *result = handle->values;
     return 0;
 }
 
 
-int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (mps_check_handle_invalid( (uintptr_t)(fn_12_68D4_MovieModule *)(module))) {
+int MPS_GetLastSysHd(MpsLastSysHdHandle *handle, MpsHeaderWords *result) {
+    if (mps_check_handle_invalid( (uintptr_t)(MpsLastSysHdHandle *)(handle))) {
         return mps_set_error(0, 0xff020202);
     }
-    *result = module->values;
+    *result = handle->values;
     return 0;
 }
 
 
 
 
-int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, int index) {
-    if (mps_check_handle_invalid( (uintptr_t)(fn_12_696C_MovieModule *)(module))) {
+int MPS_GetSysHd(MpsSysHdsHandle *handle, MpsSystemHeaderView *result, int index) {
+    if (mps_check_handle_invalid( (uintptr_t)(MpsSysHdsHandle *)(handle))) {
         return mps_set_error(0, 0xff020202);
     }
-    *result = module->values[index];
+    *result = handle->values[index];
     return 0;
 }
 
-/* --- rel/movie_module/MPS_GetValuesAt14.c --- */
-/* --- rel/movie_module/MPS_GetValuesAt14.c --- */
+/* --- rel/movie_module/MPS_GetPackHd.c --- */
+/* --- rel/movie_module/MPS_GetPackHd.c --- */
 
 
 
-int MPS_GetValuesAt14(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
-    if (mps_check_handle_invalid( (uintptr_t)(fn_12_6A18_MovieModule *)(module))) {
+int MPS_GetPackHd(MpsPackHdHandle *handle, MpsPackHeaderView *result) {
+    if (mps_check_handle_invalid( (uintptr_t)(MpsPackHdHandle *)(handle))) {
         return mps_set_error(0, 0xff020201);
     }
-    *result = module->values;
+    *result = handle->values;
     return 0;
 }
 
-/* --- rel/movie_module/MPS_Noop6A88.c --- */
-// MPS_Noop6A88: empty in retail (single blr).
-void MPS_Noop6A88(void) {
+/* --- rel/movie_module/mps_get_finish_noop.c --- */
+// mps_get_finish_noop: empty in retail (single blr).
+void mps_get_finish_noop(void) {
 }
 
-/* --- rel/movie_module/MPS_Noop6A8C.c --- */
-// MPS_Noop6A8C: empty in retail (single blr).
-void MPS_Noop6A8C(void) {
+/* --- rel/movie_module/mps_get_init_noop.c --- */
+// mps_get_init_noop: empty in retail (single blr).
+void mps_get_init_noop(void) {
 }

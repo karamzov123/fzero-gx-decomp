@@ -18,14 +18,14 @@ typedef struct {
     BackgroundCurveKey *keys;
 } BackgroundCurve;
 
-/* The curve's value at t. The callers show the parameter order: fn_1_E2DCC (phys.c) and fn_8_B380 (operation.c) match
+/* The curve's value at t. The callers show the parameter order: phys_copy_placements (phys.c) and license_card_show_page_ax_exchange (operation.c) match
  * only with the time first. */
 f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys);
 
 /* The same with a cursor that remembers the last key used. All callers compile the same for every place of t. */
 f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t);
 
-/* The curve's slope at t. fn_1_1C0D0 (coli.c) matches only with the time first. */
-f32 bg_curve_eval_one(f32 t, s32 count, BackgroundCurveKey *keys);
+/* The curve's slope at t. coli_test_modulated_road_tilted_walls (coli.c) matches only with the time first. */
+f32 bg_curve_eval_slope(f32 t, s32 count, BackgroundCurveKey *keys);
 
 #endif

@@ -10,14 +10,14 @@
  * separate file for the functions instead would have to cut sfd_mpv.c's code in two places. */
 #include "sofdec/sfd_mpv_tables.h"
 
-const int lbl_12_rodata_C10[9] = {
+const int sfmpv_round_frame_rates[9] = {
     0, 24, 24, 25, 30, 30, 50, 60, 60
 };
 
-const SfdDropFrameTiming lbl_12_rodata_C34 = {
+const SfdDropFrameTiming sfmpv_drop_frame_timing_29970 = {
     107892, 17982, 1800, 1798, 28, 30, 10, 2
 };
 
-const SfdDropFrameTiming lbl_12_rodata_C54 = {
+const SfdDropFrameTiming sfmpv_drop_frame_timing_59940 = {
     215784, 35964, 3600, 3596, 56, 60, 10, 4
 };

@@ -38,52 +38,52 @@ typedef struct {
 
 /* one background's callbacks, indexed by background number (row 0 is empty) */
 typedef struct {
-    void (*unk_0)(void);
-    void (*unk_4)(void);
-    void (*unk_8)(void);
-    void (*unk_C)(void);
-    void (*unk_10)(void);
-    void (*unk_14)(void);
-    void (*unk_18)(void);
-    s32 (*unk_1C)(u32, void *); /* name filter, see fn_1_9CF78 */
-    s32 (*unk_20)(s32, CourseObject *);
+    void (*load)(void);
+    void (*init)(void);
+    void (*start)(void);
+    void (*update)(void);
+    void (*exit)(void);
+    void (*draw)(void);
+    void (*noop)(void);
+    s32 (*register_model)(u32, void *); /* name filter, see background_for_each_named_model */
+    s32 (*register_entry)(s32, CourseObject *);
 } BackgroundHandlers;
 
 typedef struct {
     char *name;
-    s32 count;
-    u8 *indices;
+    s32 center_joint;
+    u8 *joints;
 } BackgroundAnimModel;
 
 
-extern void fn_1_46DC4(char *path);
-extern AvModelArchive *lbl_1_bss_384B4;
-extern struct AvTextureList *lbl_1_bss_384B8;
-extern void fn_1_17920(s32 index, f32 t, void *arg1);
+extern void load_unlock_file(char *path);
+extern AvModelArchive *background_model_archive;
+extern struct AvTextureList *background_texture_list;
+extern void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
 #ifdef __MWERKS__
-extern void fn_1_D76F0(const f32 *pos, s32 index);
+extern void bg_san_set_creature_prev_pos(const f32 *pos, s32 index);
 #else
-extern void fn_1_D76F0(const f32 *pos, s16 index);
+extern void bg_san_set_creature_prev_pos(const f32 *pos, s16 index);
 #endif
-extern void fn_1_D7758(void *pos, f32 scale);
-extern void fn_80007AB4(GXColor color);
-extern void fn_1_9D0EC(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
-extern u32 game_b_strtable_find(void *table, char *name);
-extern void fn_1_9DB04(void);
-extern s32 fn_1_3FC48(void);
-extern s32 fn_1_9D230();
+extern void bg_san_spawn_dust(void *pos, f32 scale);
+extern void render_claim_clear_color(GXColor color);
+extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
+extern u32 strtable_find(void *table, char *name);
+extern void background_draw_start_grid(void);
+extern s32 game_is_rolling_start(void);
+extern s32 background_is_3p_or_4p();
 
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_9CCE8_Vec3;
+} MtxOriginVec;
 
 typedef struct {
     u8 pad[0x1e];
     u8 count;
-} Burner;
+} JointModel;
 
 
 typedef struct {
@@ -94,7 +94,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_9C724_Vec;
+} ViewSetupVec;
 
 
 typedef s32 (*FilterCallback)(u32, void *);
@@ -103,298 +103,298 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn183D28Vec3;
+} DrawMtxVec;
 
 
 typedef struct {
     u32 x;
     u32 y;
     u32 z;
-} Sig_fn_1_D7724_Vec3Bits;
+} CreaturePosBits;
 
 
 typedef struct {
     u8 pad_0[0x214];
-    u16 unk_214;
-} fn_1_9C724_Car;
+    u16 restart_timer;
+} CarBodyRestartView;
 
 typedef struct {
     u8 pad_0[0xB8];
-    s32 unk_B8;
+    s32 followed_sect;
     u8 pad_BC[0x84];
-    s32 unk_140;
-} fn_1_9C724_Progress;
+    s32 restart_sect;
+} CarProgressSectView;
 
 typedef struct {
-    u8 unk_00[8];
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
-    f32 unk_14;
-} Sig_fn_1_555D0_Object;
+    u8 start_to_flags[8];
+    u32 center_x;
+    u32 center_y;
+    u32 center_z;
+    f32 radius;
+} AvModelCullView;
 
 typedef s32 (*FilterCallback)(u32, void *);
-extern void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset);
-extern void fn_1_9CC6C(void *arg0, s32 arg1);
+extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
+extern void background_draw_objects(void *objects, s32 object_count);
 #ifdef __MWERKS__
-extern void lbl_8006D7B0(void);
+extern void mathutil_mtxA_set_3x3_identity(void);
 #else
-extern void lbl_8006D7B0(void);
-#define lbl_8006D7B0() (lbl_8006D7B0)()
+extern void mathutil_mtxA_set_3x3_identity(void);
+#define mathutil_mtxA_set_3x3_identity() (mathutil_mtxA_set_3x3_identity)()
 #endif
-extern s32 lbl_8006D24C(f32, f32);
+extern s32 mathutil_atan2(f32, f32);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
 #else
 extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
-extern s32 fn_8006FC5C(const char *, const char *, s32);
-extern s32 fn_8006FC1C(const char *, const char *);
-extern u32 fn_1_9D260();
-extern s16 fn_1_3F0C8(void);
-extern u8 lbl_1_bss_8E51D;
-extern u8 fn_1_7B074(void);
-extern s32 fn_8006FDEC(void);
-extern void fn_80071718(void *textures);
-extern void fn_800711A8(void *archive);
-extern void fn_1_9D360(Burner *burner, Skeleton *skeleton, u8 *indices);
+extern s32 mathutil_strn_equal(const char *, const char *, s32);
+extern s32 mathutil_str_equal(const char *, const char *);
+extern u32 background_get_view_count_mask();
+extern s16 game_get_submode(void);
+extern u8 result_mode;
+extern u8 stage_is_file_load_disabled(void);
+extern s32 av_frame_wait_draw_done(void);
+extern void av_load_free_texture_list(void *textures);
+extern void av_load_free_model_archive(void *archive);
+extern void background_draw_joint_model_func(JointModel *burner, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
-extern void fn_1_862D4(u32 arg0, void *arg1);
-extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern void lbl_8006D848(f32);
-extern u32 lbl_801A63C0;
+extern void car_get_pos(u32 index, void *out);
+extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
+extern void mathutil_mtxA_from_scale_uniform(f32);
+extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/story_progress.h"
-extern void fn_1_9D9E4(void);
-extern void fn_1_102FD0(void);
-extern void fn_1_9AD20(void);
-extern s16 fn_1_7B054(void);
-extern void fn_1_103030(void);
-extern void fn_1_9AD54(void);
-extern void fn_1_103058(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_103054(void);
-extern void fn_1_9D2EC(void);
-extern void *fn_1_D3A4C(void *name);
-extern void *fn_1_D3768(void *name, void *user);
-extern u32 fn_80077D40(void *archive);
-extern u32 fn_80077BD4();
-extern void fn_1_9CF78(void *arg0, FilterCallback arg1);
-extern void fn_1_9D994(int);
-extern s8 fn_1_86624(void);
-extern void fn_1_9ADCC(CourseObjectSkeleton *, s32);
-extern intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value);
-extern s32 fn_1_6F84(void);
-extern u32 fn_1_20A5C(void *, void *);
-extern void *fn_1_79E54(CourseModelSet *arg0, u32 *outId, f32 *outF, s32 advance, f32 scale);
-extern void *fn_1_7A240(CourseModelSet *arg0, u32 *outId, f32 *outF, CourseModelSet *arg3, f32 scale);
-extern void lbl_8006D1BC(s32, f32 *, f32 *);
-extern void lbl_8006D9E8(f32 x, f32 y, f32 z);
+extern void background_init_start_grid(void);
+extern void bg_common_init(void);
+extern void background_reset_object_anims(void);
+extern s16 stage_get_course_id(void);
+extern void bg_common_update(void);
+extern void background_update_common(void);
+extern void bg_common_draw(void);
+extern void background_draw_common(void);
+extern void bg_common_exit(void);
+extern void background_free_model_files(void);
+extern void *mdlload_texture_list_lz_unbuffered(void *name);
+extern void *mdlload_model_archive_lz_unbuffered(void *name, void *user);
+extern u32 av_disp_calc_tex_size(void *list);
+extern u32 av_disp_calc_vtx_num();
+extern void background_for_each_named_model(void *name_rules, FilterCallback callback);
+extern void background_find_start_models(int);
+extern s8 car_get_count(void);
+extern void background_start_object_motion(CourseObjectSkeleton *, s32);
+extern intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 value);
+extern s32 camera_is_live_course_shot(void);
+extern u32 coli_find_nearest_sect(void *, void *);
+extern void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *outId, f32 *outF, s32 advance, f32 scale);
+extern void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *outId, f32 *outF, CourseModelSet *threshold_table, f32 scale);
+extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
+extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void fn_1_566EC(int enable, u8 alpha);
-extern void fn_1_9CCE8(s32 arg0);
-extern void fn_1_9CD6C(void *arg0, f32 arg1);
+extern void objput_set_dst_alpha(int enable, u8 alpha);
+extern void background_apply_billboard(s32 mode);
+extern void background_pull_mtx_toward_view(void *center, f32 radius);
 #ifdef __MWERKS__
-extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
+extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s32);
 #else
-extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s16);
+extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s16);
 #endif
-extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
-extern uintptr_t fn_1_5638C(uintptr_t callback);
-extern void fn_1_5631C(const u32 *);
-extern void fn_1_5616C(s32 index, f32 x, f32 y);
-extern u32 fn_1_56018(s32 enable);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_55FC4(f32 scale);
-extern void fn_1_55FF0(f32 scale);
-extern void fn_1_553C4(void *obj, s32 index);
-extern void fn_1_55210(void *value);
-extern void fn_1_9D3E8(void *arg0, void *arg1, void *arg2);
-extern void fn_1_55678(void *value);
-extern void fn_80077E0C(void *);
-extern void fn_80076134(void);
-extern void fn_80077E7C(void *);
-extern u32 fn_1_8C5DC(u32 index);
-extern s32 fn_1_7000(void);
-extern void *fn_1_86254(int index);
-extern void *fn_1_8627C(s32 index);
-extern u32 fn_1_864E8(int index);
-extern u32 camera_forward_status(void);
-extern u8 fn_1_12850(void);
-extern u32 fn_1_1FC98(void *pos, u32 mask);
-extern u32 camera_is_mode_0x0b(void);
-extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
+extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
+extern uintptr_t objput_set_material_callback(uintptr_t callback);
+extern void objput_set_add_color_u8(const u32 *);
+extern void objput_set_tex_mtx_from_translate_xy(s32 index, f32 x, f32 y);
+extern u32 objput_load_or_clear_tex_mtxs(s32 enable);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_cull_radius_scale(f32 scale);
+extern void objput_set_alpha(f32 scale);
+extern void objput_draw_model_at_entry(void *obj, s32 index);
+extern void objput_draw_model(void *value);
+extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
+extern void objput_draw_model_geometry(void *value);
+extern void av_disp_setup_first_material(void *);
+extern void av_material_load_sphere_map_mtxs(void);
+extern void av_disp_draw_model_geometry(void *);
+extern u32 car_get_lap(u32 index);
+extern s32 camera_is_live_stage_shot(void);
+extern void *car_get_body(int index);
+extern void *car_get_progress(s32 index);
+extern u32 car_get_flags(int index);
+extern u32 camera_get_current_view_flags(void);
+extern u8 live_camera_get_course_record_kind(void);
+extern u32 coli_get_draw_area_flags(void *pos, u32 mask);
+extern u32 camera_is_fix_mode(void);
+extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
-extern u8 * fn_1_14F04(void);
-extern void fn_1_85C58(s32 index, f32 arg1);
-extern void fn_80006E10(const char *path);
-extern s32 fn_1_9D93C(s32 arg0, void **arg1);
-extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
-extern void fn_80077F8C(Burner *);
-extern f32 (**fn_80077A18(void))[4];
+extern u8 * coli_get_state(void);
+extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
+extern void av_file_change_dir(const char *path);
+extern s32 background_register_start_model(s32 rule_index, void **entry);
+extern void objput_draw_model_culled_mtxA(AvModelCullView *);
+extern void av_disp_draw_model(JointModel *);
+extern f32 (**av_disp_get_mtx_table(void))[4];
 
-extern void fn_1_D3C00(void);
-extern void fn_1_D3C04(void);
-extern void fn_1_D3C58(void);
-extern void fn_1_D3CF4(void);
-extern void fn_1_D3DDC(void);
-extern void fn_1_D3E08(void);
-extern void fn_1_D3E8C(void);
-extern s32 fn_1_D5C68(u32, void *);
-extern s32 bg_lig_select_light(s32, CourseObject *);
-extern void fn_1_D720C(void);
-extern void fn_1_D7274(void);
-extern void fn_1_D744C(void);
-extern void fn_1_D74C4(void);
-extern void fn_1_D75CC(void);
-extern void fn_1_D7688(void);
-extern void fn_1_D76EC(void);
-extern s32 fn_1_D8F4C(u32, void *);
-extern s32 fn_1_D8FC4(s32, CourseObject *);
-extern void bg_san_dispatch_init(void);
-extern void bg_san_setup_lights(void);
-extern void bg_san_apply_transition(void);
-extern void bg_san_update_scene(void);
-extern void bg_san_reset_cas_slots(void);
-extern void bg_san_draw_scene(void);
+extern void bg_lig_load(void);
+extern void bg_lig_init(void);
+extern void bg_lig_start(void);
+extern void bg_lig_update(void);
+extern void bg_lig_exit(void);
+extern void bg_lig_draw(void);
+extern void bg_lig_noop(void);
+extern s32 bg_lig_register_model(u32, void *);
+extern s32 bg_lig_register_entry(s32, CourseObject *);
+extern void bg_san_load(void);
+extern void bg_san_init(void);
+extern void bg_san_start(void);
+extern void bg_san_update(void);
+extern void bg_san_exit(void);
+extern void bg_san_draw(void);
 extern void bg_san_noop(void);
-extern s32 bg_san_handle_event_a(u32, void *);
-extern s32 bg_san_handle_event_b(s32, CourseObject *);
-extern void fn_1_DAD68(void);
-extern void fn_1_DAD6C(void);
-extern void fn_1_DADA8(void);
-extern void fn_1_DAE24(void);
-extern void fn_1_DAEF8(void);
-extern void fn_1_DAEFC(void);
-extern void fn_1_DAF90(void);
-extern s32 fn_1_DC1B8(u32, void *);
-extern s32 fn_1_DC1C0(s32, CourseObject *);
-extern void fn_1_DC204(void);
-extern void fn_1_DC208(void);
-extern void fn_1_DC264(void);
-extern void fn_1_DC268(void);
-extern void fn_1_DC2F8(void);
-extern void fn_1_DC33C(void);
-extern void fn_1_DC3A0(void);
-extern s32 fn_1_DCB9C(u32, void *);
-extern s32 bg_for_add_spot_light(s32, CourseObject *);
-extern void spline_b_noop_a(void);
-extern void spline_b_stage_a(void);
-extern void spline_b_noop_b(void);
-extern void spline_b_update(void);
-extern void spline_b_noop_c(void);
-extern void spline_b_stage_b(void);
-extern void spline_b_noop_d(void);
-extern s32 spline_b_const_a(u32, void *);
-extern s32 spline_b_const_b(s32, CourseObject *);
-extern void bg_cas_setup_view(void);
-extern void bg_cas_reset_splines(void);
-extern void bg_cas_stub_a(void);
-extern void bg_cas_scene_enter(void);
-extern void bg_cas_scene_update(void);
-extern void bg_cas_scene_exit(void);
-extern void bg_cas_stub_b(void);
-extern s32 bg_cas_event_a(u32, void *);
-extern s32 bg_cas_event_b(s32, CourseObject *);
-extern void fn_1_FE5E0(void);
-extern void fn_1_FE5E4(void);
-extern void fn_1_FE640(void);
-extern void fn_1_FE644(void);
-extern void fn_1_FE780(void);
-extern void fn_1_FE784(void);
-extern void fn_1_FE7D4(void);
-extern s32 fn_1_101348(u32, void *);
-extern s32 fn_1_1013A0(s32, CourseObject *);
-extern void fn_1_1013C0(void);
-extern void fn_1_1013C4(void);
-extern void fn_1_101400(void);
-extern void fn_1_101404(void);
-extern void fn_1_101424(void);
-extern void fn_1_101428(void);
-extern void fn_1_101448(void);
-extern s32 fn_1_10144C(u32, void *);
-extern s32 fn_1_101454(s32, CourseObject *);
-extern void fn_1_150500(void);
-extern void fn_1_150518(void);
-extern void fn_1_150570(void);
-extern void fn_1_150574(void);
-extern void fn_1_1505B4(void);
-extern void fn_1_150608(void);
-extern void fn_1_150650(void);
-extern s32 fn_1_151764(u32, void *);
-extern s32 fn_1_15176C(s32, CourseObject *);
-extern void fn_1_153988(void);
-extern void fn_1_15398C(void);
-extern void fn_1_1539D0(void);
-extern void fn_1_153A28(void);
-extern void fn_1_153AAC(void);
-extern void fn_1_153AB0(void);
-extern void fn_1_153AF4(void);
-extern s32 fn_1_1543E8(u32, void *);
-extern s32 fn_1_154410(s32, CourseObject *);
-extern void ranking_c_noop_1586A8(void);
-extern void ranking_c_init(void);
-extern void ranking_c_noop_158980(void);
-extern void ranking_c_update(void);
-extern void ranking_c_noop_15903C(void);
-extern void ranking_c_finish(void);
-extern void ranking_c_noop_159060(void);
-extern s32 ranking_c_return_zero(u32, void *);
-extern s32 ranking_c_spawn_object(s32, CourseObject *);
-extern void fn_1_15B428(void);
-extern void fn_1_15B42C(void);
-extern void fn_1_15B4F8(void);
-extern void fn_1_15B4FC(void);
-extern void fn_1_15B51C(void);
-extern void fn_1_15B520(void);
-extern void fn_1_15B540(void);
-extern s32 fn_1_15B698(u32, void *);
-extern s32 bg_win_register_entry(s32, CourseObject *);
-extern LightPair lbl_1_data_1E968;
-extern LightPair lbl_1_data_1E974;
-extern LightPair lbl_1_data_1E980;
-extern LightPair lbl_1_data_1E98C;
-extern LightPair lbl_1_data_1E998;
-extern LightPair lbl_1_data_1E9A4;
-extern LightPair lbl_1_data_1E9B0;
-extern LightPair lbl_1_data_1E9BC;
-extern LightPair lbl_1_data_1E9C8;
-extern LightPair lbl_1_data_1E9D4;
-extern LightPair lbl_1_data_1E9E0;
-extern LightPair lbl_1_data_1E9EC;
-extern LightPair lbl_1_data_1E9F8;
-extern LightPair lbl_1_data_1EA04;
-extern LightPair lbl_1_data_1EA10;
-extern LightPair lbl_1_data_1EA1C;
-extern LightPair lbl_1_data_1EA34;
-extern LightPair lbl_1_data_1EA40;
-extern LightPair lbl_1_data_1EA4C;
-extern LightPair lbl_1_data_1EA58;
-extern LightPair lbl_1_data_1EA64;
-extern LightPair lbl_1_data_1ED48;
-extern LightPair lbl_1_data_1ED54;
-extern LightPair lbl_1_data_1ED60;
-extern LightPair lbl_1_data_1ED6C;
-extern LightPair lbl_1_data_1ED78;
-extern LightPair lbl_1_data_1ED84;
-extern LightPair lbl_1_data_1ED90;
-extern LightPair lbl_1_data_1ED9C;
-extern LightPair lbl_1_data_1EDA8;
-extern LightPair lbl_1_data_1EDB4;
-extern LightPair lbl_1_data_1EDC0;
-extern LightPair lbl_1_data_1EDCC;
-extern LightPair lbl_1_data_1EDD8;
-extern LightPair lbl_1_data_1EDE4;
-extern LightPair lbl_1_data_1EDF0;
-extern LightPair lbl_1_data_1EDFC;
-extern LightPair lbl_1_data_1EE08;
-extern LightPair lbl_1_data_1EE14;
-extern LightPair lbl_1_data_1EE20;
-extern LightPair lbl_1_data_1EE2C;
-extern LightPair lbl_1_data_1EE38;
+extern s32 bg_san_register_model(u32, void *);
+extern s32 bg_san_register_entry(s32, CourseObject *);
+extern void bg_big_load(void);
+extern void bg_big_init(void);
+extern void bg_big_start(void);
+extern void bg_big_update(void);
+extern void bg_big_exit(void);
+extern void bg_big_draw(void);
+extern void bg_big_noop(void);
+extern s32 bg_big_register_model(u32, void *);
+extern s32 bg_big_register_entry(s32, CourseObject *);
+extern void bg_por_load(void);
+extern void bg_por_init(void);
+extern void bg_por_start(void);
+extern void bg_por_update(void);
+extern void bg_por_exit(void);
+extern void bg_por_draw(void);
+extern void bg_por_noop(void);
+extern s32 bg_por_register_model(u32, void *);
+extern s32 bg_por_register_entry(s32, CourseObject *);
+extern void bg_for_load(void);
+extern void bg_for_init(void);
+extern void bg_for_start(void);
+extern void bg_for_update(void);
+extern void bg_for_exit(void);
+extern void bg_for_draw(void);
+extern void bg_for_noop(void);
+extern s32 bg_for_register_model(u32, void *);
+extern s32 bg_for_register_entry(s32, CourseObject *);
+extern void bg_fir_load(void);
+extern void bg_fir_init(void);
+extern void bg_fir_start(void);
+extern void bg_fir_update(void);
+extern void bg_fir_exit(void);
+extern void bg_fir_draw(void);
+extern void bg_fir_noop(void);
+extern s32 bg_fir_register_model(u32, void *);
+extern s32 bg_fir_register_entry(s32, CourseObject *);
+extern void bg_cas_load(void);
+extern void bg_cas_init(void);
+extern void bg_cas_start(void);
+extern void bg_cas_update(void);
+extern void bg_cas_exit(void);
+extern void bg_cas_draw(void);
+extern void bg_cas_noop(void);
+extern s32 bg_cas_register_model(u32, void *);
+extern s32 bg_cas_register_entry(s32, CourseObject *);
+extern void bg_met_load(void);
+extern void bg_met_init(void);
+extern void bg_met_start(void);
+extern void bg_met_update(void);
+extern void bg_met_exit(void);
+extern void bg_met_draw(void);
+extern void bg_met_noop(void);
+extern s32 bg_met_register_model(u32, void *);
+extern s32 bg_met_register_entry(s32, CourseObject *);
+extern void bg_mut_load(void);
+extern void bg_mut_init(void);
+extern void bg_mut_start(void);
+extern void bg_mut_update(void);
+extern void bg_mut_exit(void);
+extern void bg_mut_draw(void);
+extern void bg_mut_noop(void);
+extern s32 bg_mut_register_model(u32, void *);
+extern s32 bg_mut_register_entry(s32, CourseObject *);
+extern void bg_aur_load(void);
+extern void bg_aur_init(void);
+extern void bg_aur_start(void);
+extern void bg_aur_exit(void);
+extern void bg_aur_update(void);
+extern void bg_aur_draw(void);
+extern void bg_aur_noop(void);
+extern s32 bg_aur_register_model(u32, void *);
+extern s32 bg_aur_register_entry(s32, CourseObject *);
+extern void bg_tow_load(void);
+extern void bg_tow_init(void);
+extern void bg_tow_start(void);
+extern void bg_tow_update(void);
+extern void bg_tow_exit(void);
+extern void bg_tow_draw(void);
+extern void bg_tow_noop(void);
+extern s32 bg_tow_register_model(u32, void *);
+extern s32 bg_tow_register_entry(s32, CourseObject *);
+extern void bg_rai_load(void);
+extern void bg_rai_init(void);
+extern void bg_rai_start(void);
+extern void bg_rai_update(void);
+extern void bg_rai_exit(void);
+extern void bg_rai_draw(void);
+extern void bg_rai_noop(void);
+extern s32 bg_rai_register_model(u32, void *);
+extern s32 bg_rai_register_entry(s32, CourseObject *);
+extern void bg_win_gx_load(void);
+extern void bg_win_gx_init(void);
+extern void bg_win_gx_start(void);
+extern void bg_win_gx_update(void);
+extern void bg_win_gx_exit(void);
+extern void bg_win_gx_draw(void);
+extern void bg_win_gx_noop(void);
+extern s32 bg_win_gx_register_model(u32, void *);
+extern s32 bg_win_gx_register_entry(s32, CourseObject *);
+extern LightPair light_scene_pair_00_null;
+extern LightPair light_scene_pair_01_mute_city;
+extern LightPair light_scene_pair_02_port_town;
+extern LightPair light_scene_pair_03_port_town;
+extern LightPair light_scene_pair_04_big_blue;
+extern LightPair light_scene_pair_05_big_blue;
+extern LightPair light_scene_pair_06_lightning;
+extern LightPair light_scene_pair_07_lightning;
+extern LightPair light_scene_pair_08_sand_ocean;
+extern LightPair light_scene_pair_09_sand_ocean;
+extern LightPair light_scene_pair_10_green_plant;
+extern LightPair light_scene_pair_11_fire_field;
+extern LightPair light_scene_pair_12_fire_field;
+extern LightPair light_scene_pair_13_casino_palace;
+extern LightPair light_scene_pair_14_outer_space;
+extern LightPair light_scene_pair_15_aeropolis;
+extern LightPair light_scene_pair_16_cosmo_terminal;
+extern LightPair light_scene_pair_17_mute_city;
+extern LightPair light_scene_pair_18_mute_city;
+extern LightPair light_scene_pair_19_phantom_road;
+extern LightPair light_scene_pair_20_mute_city;
+extern LightPair light_car_pair_00_null;
+extern LightPair light_car_pair_01_mute_city;
+extern LightPair light_car_pair_02_port_town;
+extern LightPair light_car_pair_03_port_town;
+extern LightPair light_car_pair_04_big_blue;
+extern LightPair light_car_pair_05_big_blue;
+extern LightPair light_car_pair_06_lightning;
+extern LightPair light_car_pair_07_lightning;
+extern LightPair light_car_pair_08_sand_ocean;
+extern LightPair light_car_pair_09_sand_ocean;
+extern LightPair light_car_pair_10_green_plant;
+extern LightPair light_car_pair_11_fire_field;
+extern LightPair light_car_pair_12_fire_field;
+extern LightPair light_car_pair_13_casino_palace;
+extern LightPair light_car_pair_14_outer_space;
+extern LightPair light_car_pair_15_aeropolis;
+extern LightPair light_car_pair_16_cosmo_terminal;
+extern LightPair light_car_pair_17_mute_city;
+extern LightPair light_car_pair_18_mute_city;
+extern LightPair light_car_pair_19_phantom_road;
+extern LightPair light_car_pair_20_mute_city;
 
-static BackgroundNameRule lbl_1_data_2A10C[] = {
+static BackgroundNameRule background_big_model_rules[] = {
     {1, "OCE_LIGHTMAP_A"},
     {1, "OCE_WAVE_PAT_B"},
     {0, "OCE_NAMI_"},
@@ -402,7 +402,7 @@ static BackgroundNameRule lbl_1_data_2A10C[] = {
     {0, "BIGBLUE_RENZ_FREA01"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A1AC[] = {
+static BackgroundNameRule background_big_entry_rules[] = {
     {2, "_ltmp"},
     {2, "_ltmp2"},
     {0, "OCE_CASCADE_"},
@@ -414,11 +414,11 @@ static BackgroundNameRule lbl_1_data_2A1AC[] = {
     {0, "BIGBLUE_SUN01"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A200[] = {
+static BackgroundNameRule background_lig_model_rules[] = {
     {1, "___"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A2AC[] = {
+static BackgroundNameRule background_lig_entry_rules[] = {
     {0, "PATLAMP_A"},
     {0, "PATLAMP_B"},
     {0, "PATLAMP_C"},
@@ -432,20 +432,20 @@ static BackgroundNameRule lbl_1_data_2A2AC[] = {
     {0, "REPAIRPOINT"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A30C[] = {
+static BackgroundNameRule background_empty_model_rules[] = {
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A31C[] = {
+static BackgroundNameRule background_flag_entry_rules[] = {
     {0, "FLAG"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A35C[] = {
+static BackgroundNameRule background_for_model_rules[] = {
     {1, "FOR_EFF_HA01"},
     {0, "FOR_RENZ_FREA"},
     {0, "FOR_EFF_GRNLIG"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A384[] = {
+static BackgroundNameRule background_for_entry_rules[] = {
     {0, "FOR_SUN"},
     {0, "PATLAMP_A"},
     {0, "PATLAMP_B"},
@@ -453,57 +453,57 @@ static BackgroundNameRule lbl_1_data_2A384[] = {
     {0, "PATLAMP_D"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A3B4[] = {
+static BackgroundNameRule background_por_model_rules[] = {
     {1, "___"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A3CC[] = {
+static BackgroundNameRule background_por_entry_rules[] = {
     {0, "S_SHIP"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A41C[] = {
+static BackgroundNameRule background_san_model_rules[] = {
     {1, "SAN_WAVE_PAT_M"},
     {1, "SAN_WAVE_PAT_S"},
     {1, "GOROFRAG_vtx"},
     {1, "GOROFRAG2_vtx"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A444[] = {
+static BackgroundNameRule background_san_entry_rules[] = {
     {0, "PATLAMP_A"},
     {0, "PATLAMP_B"},
     {0, "PATLAMP_C"},
     {0, "PATLAMP_D"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A46C[] = {
+static BackgroundNameRule background_fir_model_rules[] = {
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A474[] = {
+static BackgroundNameRule background_fir_entry_rules[] = {
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A484[] = {
+static BackgroundNameRule background_cas_model_rules[] = {
     {0, "DICE"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A49C[] = {
+static BackgroundNameRule background_cas_entry_rules[] = {
     {0, "COIN"},
     {0, "DICE"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A4E8[] = {
+static BackgroundNameRule background_met_model_rules[] = {
     {1, "MET_COMET02"},
     {1, "EFF_ROCKFIRE_A_R2S1"},
     {1, "EFF_ROCKFIRE_B_R2S1"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A518[] = {
+static BackgroundNameRule background_met_entry_rules[] = {
     {0, "MET_BIGSTAR01"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A528[] = {
+static BackgroundNameRule background_ele_model_rules[] = {
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A580[] = {
+static BackgroundNameRule background_ele_entry_rules[] = {
     {0, "PATLAMP_A"},
     {0, "PATLAMP_B"},
     {0, "PATLAMP_C"},
@@ -515,11 +515,11 @@ static BackgroundNameRule lbl_1_data_2A580[] = {
     {0, "ELV_BOX01_A_LOD"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A5DC[] = {
+static BackgroundNameRule background_tow_model_rules[] = {
     {0, "WINDOW01"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A62C[] = {
+static BackgroundNameRule background_tow_entry_rules[] = {
     {0, "WINDOW01"},
     {0, "SEARCH01"},
     {0, "SEARCH_ARM01"},
@@ -528,14 +528,14 @@ static BackgroundNameRule lbl_1_data_2A62C[] = {
     {0, "FLASH01"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A664[] = {
+static BackgroundNameRule background_rai_model_rules[] = {
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A674[] = {
+static BackgroundNameRule background_rai_entry_rules[] = {
     {0, "CUBE"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A6C0[] = {
+static BackgroundNameRule background_win_gx_model_rules[] = {
     {0, "FTV_LOGO"},
     {1, "FTV_RING"},
     {1, "FTV_RING_F"},
@@ -543,7 +543,7 @@ static BackgroundNameRule lbl_1_data_2A6C0[] = {
     {1, "FTV_RING_T"},
     {3, NULL},
 };
-static BackgroundNameRule lbl_1_data_2A774[] = {
+static BackgroundNameRule background_win_gx_entry_rules[] = {
     {0, "CARDISP"},
     {0, "GALDISP"},
     {0, "WINNER01"},
@@ -557,8 +557,8 @@ static BackgroundNameRule lbl_1_data_2A774[] = {
     {0, "MUT_CITY_LIGHTS"},
     {3, NULL},
 };
-Obj_1_data_2A7E0 lbl_1_data_2A7E0 __attribute__((aligned(32))) = {0, {0x80, 0x80, 0x80, 0x00}};
-BackgroundColor lbl_1_data_2A884[21] = {
+BackgroundState current_background __attribute__((aligned(32))) = {0, {0x80, 0x80, 0x80, 0x00}};
+BackgroundColor background_add_colors[21] = {
     {0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0xFF},
     {0x00, 0x00, 0x00, 0xFF},
@@ -581,53 +581,53 @@ BackgroundColor lbl_1_data_2A884[21] = {
     {0x00, 0x00, 0x00, 0xFF},
     {0x00, 0x00, 0x00, 0xFF},
 };
-LightPair *lbl_1_data_2A8D8[21] = {
-    &lbl_1_data_1E968,
-    &lbl_1_data_1E974,
-    &lbl_1_data_1E980,
-    &lbl_1_data_1E98C,
-    &lbl_1_data_1E998,
-    &lbl_1_data_1E9A4,
-    &lbl_1_data_1E9B0,
-    &lbl_1_data_1E9BC,
-    &lbl_1_data_1E9C8,
-    &lbl_1_data_1E9D4,
-    &lbl_1_data_1E9E0,
-    &lbl_1_data_1E9EC,
-    &lbl_1_data_1E9F8,
-    &lbl_1_data_1EA04,
-    &lbl_1_data_1EA10,
-    &lbl_1_data_1EA1C,
-    &lbl_1_data_1EA34,
-    &lbl_1_data_1EA40,
-    &lbl_1_data_1EA4C,
-    &lbl_1_data_1EA58,
-    &lbl_1_data_1EA64,
+LightPair *background_course_lights[21] = {
+    &light_scene_pair_00_null,
+    &light_scene_pair_01_mute_city,
+    &light_scene_pair_02_port_town,
+    &light_scene_pair_03_port_town,
+    &light_scene_pair_04_big_blue,
+    &light_scene_pair_05_big_blue,
+    &light_scene_pair_06_lightning,
+    &light_scene_pair_07_lightning,
+    &light_scene_pair_08_sand_ocean,
+    &light_scene_pair_09_sand_ocean,
+    &light_scene_pair_10_green_plant,
+    &light_scene_pair_11_fire_field,
+    &light_scene_pair_12_fire_field,
+    &light_scene_pair_13_casino_palace,
+    &light_scene_pair_14_outer_space,
+    &light_scene_pair_15_aeropolis,
+    &light_scene_pair_16_cosmo_terminal,
+    &light_scene_pair_17_mute_city,
+    &light_scene_pair_18_mute_city,
+    &light_scene_pair_19_phantom_road,
+    &light_scene_pair_20_mute_city,
 };
-LightPair *lbl_1_data_2A92C[21] = {
-    &lbl_1_data_1ED48,
-    &lbl_1_data_1ED54,
-    &lbl_1_data_1ED60,
-    &lbl_1_data_1ED6C,
-    &lbl_1_data_1ED78,
-    &lbl_1_data_1ED84,
-    &lbl_1_data_1ED90,
-    &lbl_1_data_1ED9C,
-    &lbl_1_data_1EDA8,
-    &lbl_1_data_1EDB4,
-    &lbl_1_data_1EDC0,
-    &lbl_1_data_1EDCC,
-    &lbl_1_data_1EDD8,
-    &lbl_1_data_1EDE4,
-    &lbl_1_data_1EDF0,
-    &lbl_1_data_1EDFC,
-    &lbl_1_data_1EE08,
-    &lbl_1_data_1EE14,
-    &lbl_1_data_1EE20,
-    &lbl_1_data_1EE2C,
-    &lbl_1_data_1EE38,
+LightPair *background_car_lights[21] = {
+    &light_car_pair_00_null,
+    &light_car_pair_01_mute_city,
+    &light_car_pair_02_port_town,
+    &light_car_pair_03_port_town,
+    &light_car_pair_04_big_blue,
+    &light_car_pair_05_big_blue,
+    &light_car_pair_06_lightning,
+    &light_car_pair_07_lightning,
+    &light_car_pair_08_sand_ocean,
+    &light_car_pair_09_sand_ocean,
+    &light_car_pair_10_green_plant,
+    &light_car_pair_11_fire_field,
+    &light_car_pair_12_fire_field,
+    &light_car_pair_13_casino_palace,
+    &light_car_pair_14_outer_space,
+    &light_car_pair_15_aeropolis,
+    &light_car_pair_16_cosmo_terminal,
+    &light_car_pair_17_mute_city,
+    &light_car_pair_18_mute_city,
+    &light_car_pair_19_phantom_road,
+    &light_car_pair_20_mute_city,
 };
-char *lbl_1_data_2AA24[22] = {
+char *background_venue_names[22] = {
     "NULL",
     "MUTE CITY",
     "PORT TOWN",
@@ -655,7 +655,7 @@ char *lbl_1_data_2AA24[22] = {
     "MUTE CITY",
     NULL,
 };
-char *lbl_1_data_2AB54[22] = {
+char *background_venue_names_jp[22] = {
     "NULL",
     "\203~\203\205\201[\203g \203V\203e\203B",
     "\203|\201[\203g \203^\203E\203\223",
@@ -683,31 +683,31 @@ char *lbl_1_data_2AB54[22] = {
     "\203~\203\205\201[\203g \203V\203e\203B",
     NULL,
 };
-BackgroundHandlers lbl_1_data_2ABAC[22] = {
+BackgroundHandlers background_handlers[22] = {
     {0},
-    {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
-    {fn_1_DAD68, fn_1_DAD6C, fn_1_DADA8, fn_1_DAE24, fn_1_DAEF8, fn_1_DAEFC, fn_1_DAF90, fn_1_DC1B8, fn_1_DC1C0},
-    {fn_1_DAD68, fn_1_DAD6C, fn_1_DADA8, fn_1_DAE24, fn_1_DAEF8, fn_1_DAEFC, fn_1_DAF90, fn_1_DC1B8, fn_1_DC1C0},
-    {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
-    {bg_san_dispatch_init, bg_san_setup_lights, bg_san_apply_transition, bg_san_update_scene, bg_san_reset_cas_slots, bg_san_draw_scene, bg_san_noop, bg_san_handle_event_a, bg_san_handle_event_b},
-    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, bg_lig_select_light},
-    {fn_1_D3C00, fn_1_D3C04, fn_1_D3C58, fn_1_D3CF4, fn_1_D3DDC, fn_1_D3E08, fn_1_D3E8C, fn_1_D5C68, bg_lig_select_light},
-    {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
-    {fn_1_D720C, fn_1_D7274, fn_1_D744C, fn_1_D74C4, fn_1_D75CC, fn_1_D7688, fn_1_D76EC, fn_1_D8F4C, fn_1_D8FC4},
-    {fn_1_DC204, fn_1_DC208, fn_1_DC264, fn_1_DC268, fn_1_DC2F8, fn_1_DC33C, fn_1_DC3A0, fn_1_DCB9C, bg_for_add_spot_light},
-    {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
-    {spline_b_noop_a, spline_b_stage_a, spline_b_noop_b, spline_b_update, spline_b_noop_c, spline_b_stage_b, spline_b_noop_d, spline_b_const_a, spline_b_const_b},
-    {bg_cas_setup_view, bg_cas_reset_splines, bg_cas_stub_a, bg_cas_scene_enter, bg_cas_scene_update, bg_cas_scene_exit, bg_cas_stub_b, bg_cas_event_a, bg_cas_event_b},
-    {fn_1_FE5E0, fn_1_FE5E4, fn_1_FE640, fn_1_FE644, fn_1_FE780, fn_1_FE784, fn_1_FE7D4, fn_1_101348, fn_1_1013A0},
-    {fn_1_153988, fn_1_15398C, fn_1_1539D0, fn_1_153A28, fn_1_153AAC, fn_1_153AB0, fn_1_153AF4, fn_1_1543E8, fn_1_154410},
-    {fn_1_150500, fn_1_150518, fn_1_150570, fn_1_1505B4, fn_1_150574, fn_1_150608, fn_1_150650, fn_1_151764, fn_1_15176C},
-    {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
-    {fn_1_1013C0, fn_1_1013C4, fn_1_101400, fn_1_101404, fn_1_101424, fn_1_101428, fn_1_101448, fn_1_10144C, fn_1_101454},
-    {ranking_c_noop_1586A8, ranking_c_init, ranking_c_noop_158980, ranking_c_update, ranking_c_noop_15903C, ranking_c_finish, ranking_c_noop_159060, ranking_c_return_zero, ranking_c_spawn_object},
-    {fn_1_15B428, fn_1_15B42C, fn_1_15B4F8, fn_1_15B4FC, fn_1_15B51C, fn_1_15B520, fn_1_15B540, fn_1_15B698, bg_win_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
+    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop, bg_por_register_model, bg_por_register_entry},
+    {bg_por_load, bg_por_init, bg_por_start, bg_por_update, bg_por_exit, bg_por_draw, bg_por_noop, bg_por_register_model, bg_por_register_entry},
+    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop, bg_big_register_model, bg_big_register_entry},
+    {bg_big_load, bg_big_init, bg_big_start, bg_big_update, bg_big_exit, bg_big_draw, bg_big_noop, bg_big_register_model, bg_big_register_entry},
+    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop, bg_lig_register_model, bg_lig_register_entry},
+    {bg_lig_load, bg_lig_init, bg_lig_start, bg_lig_update, bg_lig_exit, bg_lig_draw, bg_lig_noop, bg_lig_register_model, bg_lig_register_entry},
+    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop, bg_san_register_model, bg_san_register_entry},
+    {bg_san_load, bg_san_init, bg_san_start, bg_san_update, bg_san_exit, bg_san_draw, bg_san_noop, bg_san_register_model, bg_san_register_entry},
+    {bg_for_load, bg_for_init, bg_for_start, bg_for_update, bg_for_exit, bg_for_draw, bg_for_noop, bg_for_register_model, bg_for_register_entry},
+    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop, bg_fir_register_model, bg_fir_register_entry},
+    {bg_fir_load, bg_fir_init, bg_fir_start, bg_fir_update, bg_fir_exit, bg_fir_draw, bg_fir_noop, bg_fir_register_model, bg_fir_register_entry},
+    {bg_cas_load, bg_cas_init, bg_cas_start, bg_cas_update, bg_cas_exit, bg_cas_draw, bg_cas_noop, bg_cas_register_model, bg_cas_register_entry},
+    {bg_met_load, bg_met_init, bg_met_start, bg_met_update, bg_met_exit, bg_met_draw, bg_met_noop, bg_met_register_model, bg_met_register_entry},
+    {bg_tow_load, bg_tow_init, bg_tow_start, bg_tow_update, bg_tow_exit, bg_tow_draw, bg_tow_noop, bg_tow_register_model, bg_tow_register_entry},
+    {bg_aur_load, bg_aur_init, bg_aur_start, bg_aur_update, bg_aur_exit, bg_aur_draw, bg_aur_noop, bg_aur_register_model, bg_aur_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
+    {bg_mut_load, bg_mut_init, bg_mut_start, bg_mut_update, bg_mut_exit, bg_mut_draw, bg_mut_noop, bg_mut_register_model, bg_mut_register_entry},
+    {bg_rai_load, bg_rai_init, bg_rai_start, bg_rai_update, bg_rai_exit, bg_rai_draw, bg_rai_noop, bg_rai_register_model, bg_rai_register_entry},
+    {bg_win_gx_load, bg_win_gx_init, bg_win_gx_start, bg_win_gx_update, bg_win_gx_exit, bg_win_gx_draw, bg_win_gx_noop, bg_win_gx_register_model, bg_win_gx_register_entry},
     {0},
 };
-char *lbl_1_data_2AF74[22] = {
+char *background_file_names[22] = {
     NULL,
     "bg_mut",
     "bg_por",
@@ -731,58 +731,58 @@ char *lbl_1_data_2AF74[22] = {
     "bg_win_gx",
     NULL,
 };
-u32 lbl_1_data_2AFCC[22] = {
+u32 background_work_sizes[22] = {
     0x0, 0x4, 0x202C0, 0x202C0, 0x18B0, 0x18B0, 0xFD80, 0xFD80, 0x1C60, 0x1C60, 0x226C, 0x764, 0x764, 0x174, 0x1B1E8, 0x1704, 0x2748, 0x4, 0x4, 0x157CC, 0x128, 0x0,
 };
-BackgroundNameRule *lbl_1_data_2B024[22] = {
+BackgroundNameRule *background_model_rules[22] = {
     NULL,
-    lbl_1_data_2A30C,
-    lbl_1_data_2A3B4,
-    lbl_1_data_2A3B4,
-    lbl_1_data_2A10C,
-    lbl_1_data_2A10C,
-    lbl_1_data_2A200,
-    lbl_1_data_2A200,
-    lbl_1_data_2A41C,
-    lbl_1_data_2A41C,
-    lbl_1_data_2A35C,
-    lbl_1_data_2A46C,
-    lbl_1_data_2A46C,
-    lbl_1_data_2A484,
-    lbl_1_data_2A4E8,
-    lbl_1_data_2A5DC,
-    lbl_1_data_2A528,
-    lbl_1_data_2A30C,
-    lbl_1_data_2A30C,
-    lbl_1_data_2A664,
-    lbl_1_data_2A6C0,
-    NULL,
-};
-BackgroundNameRule *lbl_1_data_2B07C[22] = {
-    NULL,
-    lbl_1_data_2A31C,
-    lbl_1_data_2A3CC,
-    lbl_1_data_2A3CC,
-    lbl_1_data_2A1AC,
-    lbl_1_data_2A1AC,
-    lbl_1_data_2A2AC,
-    lbl_1_data_2A2AC,
-    lbl_1_data_2A444,
-    lbl_1_data_2A444,
-    lbl_1_data_2A384,
-    lbl_1_data_2A474,
-    lbl_1_data_2A474,
-    lbl_1_data_2A49C,
-    lbl_1_data_2A518,
-    lbl_1_data_2A62C,
-    lbl_1_data_2A580,
-    lbl_1_data_2A31C,
-    lbl_1_data_2A31C,
-    lbl_1_data_2A674,
-    lbl_1_data_2A774,
+    background_empty_model_rules,
+    background_por_model_rules,
+    background_por_model_rules,
+    background_big_model_rules,
+    background_big_model_rules,
+    background_lig_model_rules,
+    background_lig_model_rules,
+    background_san_model_rules,
+    background_san_model_rules,
+    background_for_model_rules,
+    background_fir_model_rules,
+    background_fir_model_rules,
+    background_cas_model_rules,
+    background_met_model_rules,
+    background_tow_model_rules,
+    background_ele_model_rules,
+    background_empty_model_rules,
+    background_empty_model_rules,
+    background_rai_model_rules,
+    background_win_gx_model_rules,
     NULL,
 };
-u8 lbl_1_data_2B0D4[0x70] = {
+BackgroundNameRule *background_entry_rules[22] = {
+    NULL,
+    background_flag_entry_rules,
+    background_por_entry_rules,
+    background_por_entry_rules,
+    background_big_entry_rules,
+    background_big_entry_rules,
+    background_lig_entry_rules,
+    background_lig_entry_rules,
+    background_san_entry_rules,
+    background_san_entry_rules,
+    background_for_entry_rules,
+    background_fir_entry_rules,
+    background_fir_entry_rules,
+    background_cas_entry_rules,
+    background_met_entry_rules,
+    background_tow_entry_rules,
+    background_ele_entry_rules,
+    background_flag_entry_rules,
+    background_flag_entry_rules,
+    background_rai_entry_rules,
+    background_win_gx_entry_rules,
+    NULL,
+};
+u8 background_index_by_course[0x70] = {
     0x08, 0x01, 0x01, 0x01, 0x01, 0x0F, 0x02, 0x02, 0x06, 0x06, 0x0A, 0x0A, 0x06, 0x02, 0x04, 0x0B,
     0x0D, 0x0B, 0x0B, 0x0E, 0x0E, 0x0F, 0x10, 0x06, 0x10, 0x08, 0x08, 0x04, 0x13, 0x0D, 0x08, 0x0F,
     0x0E, 0x02, 0x06, 0x0A, 0x11, 0x12, 0x09, 0x0D, 0x05, 0x07, 0x03, 0x01, 0x0C, 0x13, 0x00, 0x00,
@@ -791,10 +791,10 @@ u8 lbl_1_data_2B0D4[0x70] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-u8 lbl_1_data_2B144[0x18] = {
+u8 background_venue_ids[0x18] = {
     0x00, 0x01, 0x02, 0x02, 0x03, 0x03, 0x04, 0x04, 0x05, 0x05, 0x06, 0x07, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0C, 0x0D, 0x01, 0x00, 0x00, 0x00,
 };
-char *lbl_1_data_2B2B8[111] = {
+char *background_course_names[111] = {
     "---",
     "Twist Road",
     "---",
@@ -914,7 +914,7 @@ char *lbl_1_data_2B2B8[111] = {
 #else
 #define BG_LANG(lang, name) lang " " name
 #endif
-char *lbl_1_data_2BD54[111][6] = {
+char *background_course_names_by_language[111][6] = {
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"Twist Road", BG_LANG("GER", "Twist Road"), BG_LANG("FRE", "Twist Road"), BG_LANG("SPA", "Twist Road"), BG_LANG("ITA", "Twist Road"), "\203c\203C\203X\203g\203\215\201[\203h"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
@@ -1027,38 +1027,38 @@ char *lbl_1_data_2BD54[111][6] = {
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
     {"---", "---", "---", "---", "---", "\226\242\222\350"},
 };
-static u8 lbl_1_data_2C7BC[4] = {0x01, 0x02, 0x03, 0x04};
-static u8 lbl_1_data_2C7C0[36] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23};
-static u8 lbl_1_data_2C7E4[4] = {0x00, 0x01, 0x02, 0x00};
-static u8 lbl_1_data_2C7E8[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00};
-static u8 lbl_1_data_2C7F0[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-static BackgroundAnimModel lbl_1_data_2C830[5] = {
-    {"BIGFISH01", 3, lbl_1_data_2C7BC},
-    {"WORM", 9, lbl_1_data_2C7C0},
-    {"KING_COBRA", 0, lbl_1_data_2C7E4},
-    {"SAND_FISH", 1, lbl_1_data_2C7E8},
-    {"SAND_BIRD", 1, lbl_1_data_2C7F0},
+static u8 background_bigfish_joint_ids[4] = {0x01, 0x02, 0x03, 0x04};
+static u8 background_worm_joint_ids[36] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23};
+static u8 background_king_cobra_joint_ids[4] = {0x00, 0x01, 0x02, 0x00};
+static u8 background_sand_fish_joint_ids[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00};
+static u8 background_sand_bird_joint_ids[8] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+static BackgroundAnimModel background_anim_models[5] = {
+    {"BIGFISH01", 3, background_bigfish_joint_ids},
+    {"WORM", 9, background_worm_joint_ids},
+    {"KING_COBRA", 0, background_king_cobra_joint_ids},
+    {"SAND_FISH", 1, background_sand_fish_joint_ids},
+    {"SAND_BIRD", 1, background_sand_bird_joint_ids},
 };
-static char lbl_1_data_2C86C[4] = {0, 0, 0, 0};
-static CourseModelLod lbl_1_data_2C870[1] = {
-    {0, lbl_1_data_2C86C, (struct AvModel *)1, 900.0f},
+static char background_lod_empty_name[4] = {0, 0, 0, 0};
+static CourseModelLod background_lod_entries_1view[1] = {
+    {0, background_lod_empty_name, (struct AvModel *)1, 900.0f},
 };
-static CourseModelSet lbl_1_data_2C880 = {0x102, 1, lbl_1_data_2C870, 0};
-static CourseModelLod lbl_1_data_2C890[1] = {
-    {0, lbl_1_data_2C86C, (struct AvModel *)1, 400.0f},
+static CourseModelSet background_lod_table_1view = {0x102, 1, background_lod_entries_1view, 0};
+static CourseModelLod background_lod_entries_2view[1] = {
+    {0, background_lod_empty_name, (struct AvModel *)1, 400.0f},
 };
-static CourseModelSet lbl_1_data_2C8A0 = {0x102, 1, lbl_1_data_2C890, 0};
-static CourseModelLod lbl_1_data_2C8B0[1] = {
-    {0, lbl_1_data_2C86C, (struct AvModel *)1, 200.0f},
+static CourseModelSet background_lod_table_2view = {0x102, 1, background_lod_entries_2view, 0};
+static CourseModelLod background_lod_entries_multiview[1] = {
+    {0, background_lod_empty_name, (struct AvModel *)1, 200.0f},
 };
-static CourseModelSet lbl_1_data_2C8C0 = {0x102, 1, lbl_1_data_2C8B0, 0};
-static CourseModelLod lbl_1_data_2C8D0[2] = {
-    {0, lbl_1_data_2C86C, (struct AvModel *)1, 1000.0f},
-    {0, lbl_1_data_2C86C, 0, 500.0f},
+static CourseModelSet background_lod_table_multiview = {0x102, 1, background_lod_entries_multiview, 0};
+static CourseModelLod background_lod_entries_view_lod[2] = {
+    {0, background_lod_empty_name, (struct AvModel *)1, 1000.0f},
+    {0, background_lod_empty_name, 0, 500.0f},
 };
-static CourseModelSet lbl_1_data_2C8F0 = {0x3, 2, lbl_1_data_2C8D0, 0};
-BackgroundFog lbl_1_data_2C900 = {0, 0, 0.0f, 0.0f};
-BackgroundFog lbl_1_data_2C910[37] = {
+static CourseModelSet background_lod_table_view_lod = {0x3, 2, background_lod_entries_view_lod, 0};
+BackgroundViewLod background_default_view_lod = {0, 0, 0.0f, 0.0f};
+BackgroundViewLod background_view_lods[37] = {
     {0, 0, 0.0f, 0.0f},
     {1, 1, 200.0f, 300.0f},
     {0, 0, 0.0f, 0.0f},
@@ -1098,20 +1098,20 @@ BackgroundFog lbl_1_data_2C910[37] = {
     {0, 1, 1000.0f, 2000.0f},
 };
 
-Vec lbl_1_bss_6EA10[4];
-u32 lbl_1_bss_6EA40[4];
-u32 lbl_1_bss_6EA50;
-u32 lbl_1_bss_6EA54;
-CourseModelSet lbl_1_bss_6EA58;
-CourseModelSet lbl_1_bss_6EA68;
-MotionArchive **lbl_1_bss_6EA78; /* the motions of each kind of skeleton */
-void **lbl_1_bss_6EA7C; /* the skeleton files */
+Vec background_last_car_pos[4];
+u32 background_last_draw_areas[4];
+u32 background_tex_size;
+u32 background_vtx_num;
+CourseModelSet background_saved_lod_a;
+CourseModelSet background_saved_lod_b;
+MotionArchive **background_motions; /* the motions of each kind of skeleton */
+void **background_skeletons; /* the skeleton files */
 
-extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
+extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 
 static inline void srand(u32 seed)
 {
-    lbl_801A63C0 = seed ^ 0xCAE87FB5;
+    game_rand_seed = seed ^ 0xCAE87FB5;
 }
 
 static inline Vec vec_zero(void)
@@ -1120,163 +1120,163 @@ static inline Vec vec_zero(void)
     return v;
 }
 
-void fn_1_9A1E8(void)
+void background_init(void)
 {
-    s16 index = lbl_1_data_2A7E0.unk_0;
-    Obj_1_data_2A7E0_At3C *s3c = lbl_1_data_2A7E0.unk_3C;
-    u32 seed = lbl_1_data_2A7E0.unk_40;
-    u8 *matrices = lbl_1_data_2A7E0.unk_78;
-    void *s7c = lbl_1_data_2A7E0.unk_7C;
-    void *s80 = lbl_1_data_2A7E0.unk_80;
-    u8 s70 = lbl_1_data_2A7E0.unk_70;
+    s16 index = current_background.index;
+    BackgroundWork *saved_work = current_background.work;
+    u32 seed = current_background.rand_seed;
+    u8 *matrices = current_background.grid_mtxs;
+    void *saved_grid_model = current_background.grid_model;
+    void *saved_board_model = current_background.board_model;
+    u8 saved_grid_car_count = current_background.grid_car_count;
     u32 next;
     s16 course;
-    BackgroundFog *color;
+    BackgroundViewLod *view_lod;
     s32 i;
-    u32 viewports;
+    u32 view_count;
     s32 mode;
 
-    fn_80008BEC(&lbl_1_data_2A7E0, 0, sizeof(Obj_1_data_2A7E0));
-    lbl_1_data_2A7E0.unk_0 = index;
-    lbl_1_data_2A7E0.unk_3C = s3c;
-    lbl_1_data_2A7E0.unk_40 = seed;
-    lbl_1_data_2A7E0.unk_78 = matrices;
-    lbl_1_data_2A7E0.unk_7C = s7c;
-    lbl_1_data_2A7E0.unk_80 = s80;
-    lbl_1_data_2A7E0.unk_70 = s70;
+    mem_util_set(&current_background, 0, sizeof(BackgroundState));
+    current_background.index = index;
+    current_background.work = saved_work;
+    current_background.rand_seed = seed;
+    current_background.grid_mtxs = matrices;
+    current_background.grid_model = saved_grid_model;
+    current_background.board_model = saved_board_model;
+    current_background.grid_car_count = saved_grid_car_count;
     for (i = 0; i < 4; i++) {
-        lbl_1_data_2A7E0.unk_6[i] = 0;
-        lbl_1_data_2A7E0.unk_C[i] = 0;
-        lbl_1_data_2A7E0.unk_1C[i] = 0.0f;
+        current_background.steps[i] = 0;
+        current_background.frames[i] = 0;
+        current_background.frames_f32[i] = 0.0f;
     }
-    lbl_1_data_2A7E0.unk_2 = lbl_1_data_2A884[lbl_1_data_2A7E0.unk_0 > 0 ? lbl_1_data_2A7E0.unk_0 : 0];
+    current_background.add_color = background_add_colors[current_background.index > 0 ? current_background.index : 0];
     for (i = 0; i < 4; i++) {
-        lbl_1_bss_6EA10[i] = vec_zero();
-        lbl_1_bss_6EA40[i] = 0;
+        background_last_car_pos[i] = vec_zero();
+        background_last_draw_areas[i] = 0;
     }
     next = rand15();
     srand(seed);
-    lbl_1_data_2A7E0.unk_44 = rand15();
-    fn_1_9D9E4();
-    fn_1_102FD0();
-    if (lbl_1_data_2A7E0.unk_0 > 0) {
-        lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_4();
+    current_background.wobble_phase = rand15();
+    background_init_start_grid();
+    bg_common_init();
+    if (current_background.index > 0) {
+        background_handlers[current_background.index].init();
     } else {
-        fn_1_9AD20();
+        background_reset_object_anims();
     }
-    lbl_1_data_2A7E0.unk_40 = lbl_801A66A0 + rand15();
+    current_background.rand_seed = game_frame_count + rand15();
     srand(next);
-    course = fn_1_7B054();
-    if (lbl_1_data_2A7E0.unk_84 != 0) {
-        viewports = 4;
+    course = stage_get_course_id();
+    if (current_background.force_4_views != 0) {
+        view_count = 4;
     } else {
-        viewports = fn_1_58C4();
+        view_count = camera_get_view_count();
     }
-    lbl_1_data_2A7E0.unk_88 = viewports;
-    color = &lbl_1_data_2C900;
+    current_background.view_count = view_count;
+    view_lod = &background_default_view_lod;
     if ((u32)course < 37) {
-        color = &lbl_1_data_2C910[course];
+        view_lod = &background_view_lods[course];
     }
-    lbl_1_data_2A7E0.unk_8C = *color;
-    lbl_1_data_2A7E0.unk_9C = 0.0f;
-    mode = lbl_1_bss_960;
-    if (mode == 9 && lbl_1_bss_84.unk_14 != 0) {
-        lbl_1_data_2A7E0.unk_9C = *lbl_1_bss_84.unk_14;
-        lbl_1_bss_84.unk_14 = 0;
+    current_background.view_lod = *view_lod;
+    current_background.anim_time_offset = 0.0f;
+    mode = mode_current;
+    if (mode == 9 && hud_story_source.anim_time_offset != 0) {
+        current_background.anim_time_offset = *hud_story_source.anim_time_offset;
+        hud_story_source.anim_time_offset = 0;
     }
-    lbl_1_data_2A7E0.unk_A0 = 0xF00;
+    current_background.difficulty_mask = 0xF00;
     if (mode == 9) {
-        switch (lbl_1_bss_9C.difficulty) {
+        switch (story_progress.difficulty) {
         case 0:
-            lbl_1_data_2A7E0.unk_A0 = 0x100;
+            current_background.difficulty_mask = 0x100;
             break;
         case 1:
-            lbl_1_data_2A7E0.unk_A0 = 0x200;
+            current_background.difficulty_mask = 0x200;
             break;
         case 2:
-            lbl_1_data_2A7E0.unk_A0 = 0x400;
+            current_background.difficulty_mask = 0x400;
             break;
         }
     }
 }
 
-void fn_1_9A508(void) {
-    s32 index = lbl_1_data_2A7E0.unk_0;
+void background_init_common(void) {
+    s32 index = current_background.index;
 
-    fn_1_9AD20();
-    fn_1_9D0EC(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count, lbl_1_data_2B07C[index], lbl_1_data_2ABAC[index].unk_20);
+    background_reset_object_anims();
+    background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count, background_entry_rules[index], background_handlers[index].register_entry);
 }
 
-extern void fn_1_10302C(void);
+extern void bg_common_start(void);
 
-void fn_1_9A578(void) {
-    if (lbl_1_data_2A7E0.unk_0 > 0) {
-        fn_1_10302C();
-        lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_8();
+void background_start(void) {
+    if (current_background.index > 0) {
+        bg_common_start();
+        background_handlers[current_background.index].start();
     }
 }
 
-/* The BackGroundCalc task (priority 23). Stores the viewport count, advances four frame counters (each by its
- * step byte; counter 1 holds while fn_1_3F0C8 returns 0x27) that wrap at 6885000 and are mirrored as floats,
- * then runs the background's update handler while its index is positive and fn_1_9D230 is 0 (fewer than three
- * viewports), and fn_1_9AD54 otherwise. */
+/* The BackGroundCalc task (priority 23). Stores the view count, advances four frame counters (each by its
+ * step byte; counter 1 holds while game_get_submode returns 0x27) that wrap at 6885000 and are mirrored as floats,
+ * then runs the background's update handler while its index is positive and background_is_3p_or_4p is 0 (fewer than three
+ * views), and background_update_common otherwise. */
 void BackGroundCalc(void) {
     u32 viewports;
     s32 i;
 
-    if (lbl_1_data_2A7E0.unk_84 != 0) {
+    if (current_background.force_4_views != 0) {
         viewports = 4;
     } else {
-        viewports = fn_1_58C4();
+        viewports = camera_get_view_count();
     }
-    lbl_1_data_2A7E0.unk_88 = viewports;
-    lbl_1_data_2C8D0[0].threshold = lbl_1_data_2A7E0.unk_8C.unk_C;
-    lbl_1_data_2C8D0[1].threshold = lbl_1_data_2A7E0.unk_8C.unk_8;
+    current_background.view_count = viewports;
+    background_lod_entries_view_lod[0].threshold = current_background.view_lod.far;
+    background_lod_entries_view_lod[1].threshold = current_background.view_lod.near;
     for (i = 0; i < 4; i++) {
-        lbl_1_data_2A7E0.unk_6[i] = 0;
+        current_background.steps[i] = 0;
         switch (i) {
         case 1:
-            if ((s16)fn_1_3F0C8() != 0x27) {
-                lbl_1_data_2A7E0.unk_6[i] = 1;
+            if ((s16)game_get_submode() != 0x27) {
+                current_background.steps[i] = 1;
             }
             break;
         default:
-            lbl_1_data_2A7E0.unk_6[i] = 1;
+            current_background.steps[i] = 1;
             break;
         }
-        lbl_1_data_2A7E0.unk_C[i] += lbl_1_data_2A7E0.unk_6[i];
-        if (lbl_1_data_2A7E0.unk_C[i] >= 6885000) {
-            lbl_1_data_2A7E0.unk_C[i] = 0;
+        current_background.frames[i] += current_background.steps[i];
+        if (current_background.frames[i] >= 6885000) {
+            current_background.frames[i] = 0;
         }
-        lbl_1_data_2A7E0.unk_1C[i] = lbl_1_data_2A7E0.unk_C[i];
+        current_background.frames_f32[i] = current_background.frames[i];
     }
-    lbl_1_data_2A7E0.unk_44++;
-    if (lbl_1_bss_960 == 10) {
-        lbl_1_data_2A7E0.unk_6[1] = 0;
-        lbl_1_data_2A7E0.unk_C[1] = 6885000;
-        lbl_1_data_2A7E0.unk_1C[1] = 6885000.0f;
+    current_background.wobble_phase++;
+    if (mode_current == 10) {
+        current_background.steps[1] = 0;
+        current_background.frames[1] = 6885000;
+        current_background.frames_f32[1] = 6885000.0f;
     }
-    fn_1_103030();
-    if (lbl_1_data_2A7E0.unk_0 > 0) {
-        fn_1_9D260();
-        if ((s32)fn_1_9D230() == 0) {
-            lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_C();
+    bg_common_update();
+    if (current_background.index > 0) {
+        background_get_view_count_mask();
+        if ((s32)background_is_3p_or_4p() == 0) {
+            background_handlers[current_background.index].update();
             return;
         }
     }
-    fn_1_9AD54();
+    background_update_common();
 }
 
-void fn_1_9A770(void) {
-    void (*callback)(void) = (void (*)(void))lbl_1_data_2A7E0.unk_38;
+void background_call_view_hook(void) {
+    void (*callback)(void) = (void (*)(void))current_background.view_hook;
 
     if (callback != NULL) {
         callback();
     }
 }
 
-void fn_1_9A7A8(BackgroundColor *color) {
-    lbl_1_data_2A7E0.unk_2 = *color;
+void background_set_add_color(BackgroundColor *color) {
+    current_background.add_color = *color;
 }
 
 void BackGroundDisp(void) {
@@ -1284,152 +1284,152 @@ void BackGroundDisp(void) {
     f32 near;
     f32 far;
 
-    if (lbl_1_data_2A7E0.unk_84 != 0) {
+    if (current_background.force_4_views != 0) {
         viewports = 4;
     } else {
-        viewports = fn_1_58C4();
+        viewports = camera_get_view_count();
     }
-    far = lbl_1_data_2A7E0.unk_8C.unk_C;
-    near = lbl_1_data_2A7E0.unk_8C.unk_8;
-    lbl_1_data_2A7E0.unk_88 = viewports;
-    lbl_1_data_2C8D0[0].threshold = far;
-    lbl_1_data_2C8D0[1].threshold = near;
-    fn_1_103058();
-    if (lbl_1_data_2A7E0.unk_0 > 0 && (fn_1_9D260(), (s32)fn_1_9D230() == 0)) {
-        lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_14();
+    far = current_background.view_lod.far;
+    near = current_background.view_lod.near;
+    current_background.view_count = viewports;
+    background_lod_entries_view_lod[0].threshold = far;
+    background_lod_entries_view_lod[1].threshold = near;
+    bg_common_draw();
+    if (current_background.index > 0 && (background_get_view_count_mask(), (s32)background_is_3p_or_4p() == 0)) {
+        background_handlers[current_background.index].draw();
     } else {
-        fn_1_9AD88();
+        background_draw_common();
     }
 }
 
-void fn_1_9A864(void) {
-    if (lbl_1_data_2A7E0.unk_78 != NULL) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_data_2A7E0.unk_78, "background.c", 0x281);
-        lbl_1_data_2A7E0.unk_78 = NULL;
+void background_unload(void) {
+    if (current_background.grid_mtxs != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, current_background.grid_mtxs, "background.c", 0x281);
+        current_background.grid_mtxs = NULL;
     }
-    fn_1_103054();
-    if (lbl_1_data_2A7E0.unk_0 > 0) {
-        lbl_1_data_2ABAC[lbl_1_data_2A7E0.unk_0].unk_10();
+    bg_common_exit();
+    if (current_background.index > 0) {
+        background_handlers[current_background.index].exit();
     }
-    if (lbl_1_data_2A7E0.unk_3C != NULL) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_data_2A7E0.unk_3C, "background.c", 0x28F);
-        lbl_1_data_2A7E0.unk_3C = NULL;
+    if (current_background.work != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, current_background.work, "background.c", 0x28F);
+        current_background.work = NULL;
     }
-    if (lbl_1_bss_384B8 != 0 || lbl_1_bss_384B4 != 0) {
-        fn_1_9D2EC();
+    if (background_texture_list != 0 || background_model_archive != 0) {
+        background_free_model_files();
     }
-    lbl_1_data_2A7E0.unk_38 = 0;
-    lbl_1_data_2A7E0.unk_0 = -1;
+    current_background.view_hook = 0;
+    current_background.index = -1;
 }
 
-void fn_1_9A958(int index, int flag) {
+void background_preload(int course_id, int flag) {
     char buffer_a[0x20];
     char buffer_b[0x20];
-    int bg = lbl_1_data_2B0D4[index];
+    int bg = background_index_by_course[course_id];
     char *name;
 
-    if (lbl_1_data_2A7E0.unk_0 != bg) {
-        name = lbl_1_data_2AF74[bg];
+    if (current_background.index != bg) {
+        name = background_file_names[bg];
         if (name != NULL) {
             sprintf(buffer_a, "%s%s.tpl.lz", "bg/", name);
             sprintf(buffer_b, "%s%s.gma.lz", "bg/", name);
             if (flag != 0) {
-                fn_1_465D0(buffer_a, 2);
-                fn_1_465D0(buffer_b, 2);
+                load_queue_file(buffer_a, 2);
+                load_queue_file(buffer_b, 2);
             } else {
-                fn_1_465D0(buffer_a, 1);
-                fn_1_465D0(buffer_b, 1);
+                load_queue_file(buffer_a, 1);
+                load_queue_file(buffer_b, 1);
             }
         }
     }
 }
 
-void fn_1_9AA2C(int index) {
-    char *name = lbl_1_data_2AF74[lbl_1_data_2B0D4[index]];
+void background_unlock_files(int course_id) {
+    char *name = background_file_names[background_index_by_course[course_id]];
     char buffer_b[0x20];
     char buffer_a[0x20];
 
     if (name != NULL) {
         sprintf(buffer_b, "%s%s.tpl.lz", "bg/", name);
         sprintf(buffer_a, "%s%s.gma.lz", "bg/", name);
-        fn_1_46DC4(buffer_b);
-        fn_1_46DC4(buffer_a);
+        load_unlock_file(buffer_b);
+        load_unlock_file(buffer_a);
     }
 }
 
-void fn_1_9AABC(int mode) {
-    s32 index = lbl_1_data_2B0D4[mode];
+void background_load(int course_id) {
+    s32 index = background_index_by_course[course_id];
     char *name;
     char buffer_b[0x20];
     char buffer_a[0x20];
 
-    if (lbl_1_data_2A7E0.unk_0 == index) {
+    if (current_background.index == index) {
         return;
     }
-    fn_1_9A864();
-    if (index > 0 && (name = lbl_1_data_2AF74[index]) != NULL && !fn_1_7B074()) {
+    background_unload();
+    if (index > 0 && (name = background_file_names[index]) != NULL && !stage_is_file_load_disabled()) {
         sprintf(buffer_b, "%s%s.tpl.lz", "bg/", name);
         sprintf(buffer_a, "%s%s.gma.lz", "bg/", name);
-        lbl_1_bss_6EA50 = fn_80077D40(lbl_1_bss_384B8 = fn_1_D3A4C(buffer_b));
-        lbl_1_bss_6EA54 = fn_80077BD4(lbl_1_bss_384B4 = fn_1_D3768(buffer_a, lbl_1_bss_384B8));
-        if (lbl_1_bss_384B8 == 0 || lbl_1_bss_384B4 == 0) {
-            fn_1_9D2EC();
+        background_tex_size = av_disp_calc_tex_size(background_texture_list = mdlload_texture_list_lz_unbuffered(buffer_b));
+        background_vtx_num = av_disp_calc_vtx_num(background_model_archive = mdlload_model_archive_lz_unbuffered(buffer_a, background_texture_list));
+        if (background_texture_list == 0 || background_model_archive == 0) {
+            background_free_model_files();
             index = 0;
         }
     }
     if (index > 0) {
-        if (lbl_1_data_2AFCC[index] != 0) {
-            lbl_1_data_2A7E0.unk_3C = fn_1_4630(__OSCurrHeap, lbl_1_data_2AFCC[index], "background.c", 0x26E);
-            fn_1_9CF78(lbl_1_data_2B024[index], lbl_1_data_2ABAC[index].unk_1C);
+        if (background_work_sizes[index] != 0) {
+            current_background.work = alloc_zeroed_from_heap(__OSCurrHeap, background_work_sizes[index], "background.c", 0x26E);
+            background_for_each_named_model(background_model_rules[index], background_handlers[index].register_model);
         }
-        lbl_1_data_2ABAC[index].unk_0();
+        background_handlers[index].load();
     }
-    lbl_1_data_2A7E0.unk_78 = fn_1_45D0(__OSCurrHeap, 0x5A0, "background.c", 0x278);
-    fn_1_9D994(mode);
-    lbl_1_data_2A7E0.unk_0 = index;
+    current_background.grid_mtxs = alloc_from_heap(__OSCurrHeap, 0x5A0, "background.c", 0x278);
+    background_find_start_models(course_id);
+    current_background.index = index;
 }
 
-void fn_1_9AD20(void) {
-    fn_1_9AF80( lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count, 1);
+void background_reset_object_anims(void) {
+    background_update_object_anims( stcoli_data->objects, stcoli_data->object_count, 1);
 }
 
-void fn_1_9AD54(void) {
-    fn_1_9AF80( lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count, 0);
+void background_update_common(void) {
+    background_update_object_anims( stcoli_data->objects, stcoli_data->object_count, 0);
 }
 
-// Seed the temporary value, then notify the active burner using its shared state.
-void fn_1_9AD88(void) {
+// Claims a black clear colour, then draws the objects of the course.
+void background_draw_common(void) {
     GXColor color = {0, 0, 0, 255};
 
-    fn_80007AB4(color);
-    fn_1_9CC6C(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count);
+    render_claim_clear_color(color);
+    background_draw_objects(stcoli_data->objects, stcoli_data->object_count);
 }
 
-void fn_1_9ADCC(CourseObjectSkeleton *arg0, s32 arg1) {
+void background_start_object_motion(CourseObjectSkeleton *skeleton_set, s32 by_trigger_area) {
     s32 i;
     CourseMotionRange *entry;
     s32 *slotp;
     s32 value;
-    u32 temp_word;
-    char temp[3];
+    u32 car_pos;
+    char motion_name[3];
     u32 ret;
 
-    entry = arg0->ranges;
+    entry = skeleton_set->ranges;
     i = 0;
-    while (i < arg0->count) {
-        if ((entry->unk_9 & lbl_1_data_2A7E0.unk_48) != 0 &&
-            (arg1 == 0 || entry->hold >= 0)) {
-            slotp = &entry->frame[lbl_1_data_2A7E0.unk_60];
+    while (i < skeleton_set->count) {
+        if ((entry->lap_flags & current_background.lap_mask) != 0 &&
+            (by_trigger_area == 0 || entry->trigger_area >= 0)) {
+            slotp = &entry->frame[current_background.view];
             if (*slotp == -1) {
-                if (arg1 == 0) {
-                    if (entry->hold < 0) {
+                if (by_trigger_area == 0) {
+                    if (entry->trigger_area < 0) {
                         value = 1;
                     } else {
                         value = 0;
                     }
                 } else {
-                    fn_1_862D4(lbl_1_data_2A7E0.unk_5C, &temp_word);
-                    if ((1 << (entry->hold + 0x10)) & fn_1_1FB80(&temp_word, -65536)) {
+                    car_get_pos(current_background.car, &car_pos);
+                    if ((1 << (entry->trigger_area + 0x10)) & coli_get_trigger_area_flags(&car_pos, -65536)) {
                         value = 1;
                     } else {
                         value = 0;
@@ -1439,34 +1439,34 @@ void fn_1_9ADCC(CourseObjectSkeleton *arg0, s32 arg1) {
                     s32 j;
                     Skeleton *skeleton;
                     CourseMotionRange *scan;
-                    s32 slot;
+                    s32 view;
                     u8 c;
 
-                    scan = arg0->ranges;
+                    scan = skeleton_set->ranges;
                     j = 0;
-                    while (j < arg0->count) {
-                        slot = lbl_1_data_2A7E0.unk_60;
-                        if (scan->frame[slot] >= 0) {
-                            if ((scan->unk_9 & 1) != 0) {
-                                scan->frame[slot] = -2;
+                    while (j < skeleton_set->count) {
+                        view = current_background.view;
+                        if (scan->frame[view] >= 0) {
+                            if ((scan->lap_flags & 1) != 0) {
+                                scan->frame[view] = -2;
                             } else {
-                                scan->frame[slot] = -1;
+                                scan->frame[view] = -1;
                             }
                         }
                         j++;
                         scan++;
                     }
                     *slotp = 0;
-                    skeleton = arg0->skeleton;
+                    skeleton = skeleton_set->skeleton;
                     c = entry->motion;
-                    temp[0] = 0x4d;
-                    temp[1] = (c + 0x30);
-                    temp[2] = 0;
-                    ret = game_b_strtable_find(&skeleton->motions->names, temp);
+                    motion_name[0] = 0x4d;
+                    motion_name[1] = (c + 0x30);
+                    motion_name[2] = 0;
+                    ret = strtable_find(&skeleton->motions->names, motion_name);
                     if (ret == 0xffffffff) {
                         ret = 0;
                     }
-                    fn_1_4270C(skeleton, 0, ret & 0xffff);
+                    skl_set_motion(skeleton, 0, ret & 0xffff);
                     return;
                 }
             }
@@ -1476,18 +1476,18 @@ void fn_1_9ADCC(CourseObjectSkeleton *arg0, s32 arg1) {
     }
 }
 
-/* one keyframe track: a cursor per player slot, then the key list */
+/* one keyframe track: a cursor per view, then the key list */
 
-static inline void fn_1_9AF80_tick(s32 *frame, s32 start, s32 end, s32 hold, s32 wrap) {
+static inline void background_advance_anim_frames(s32 *frame, s32 start, s32 end, s32 wait_trigger, s32 once) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (frame[i] != -1 && frame[i] != -2) {
             frame[i]++;
             if (frame[i] >= end) {
-                if (wrap) {
+                if (once) {
                     frame[i] = -2;
-                } else if (hold) {
+                } else if (wait_trigger) {
                     frame[i] = -1;
                 } else {
                     frame[i] = start;
@@ -1497,7 +1497,7 @@ static inline void fn_1_9AF80_tick(s32 *frame, s32 start, s32 end, s32 hold, s32
     }
 }
 
-static s32 fn_1_9AF80_restart(CourseObjectSkeleton *list) {
+static s32 background_update_playing_motion(CourseObjectSkeleton *list) {
     s32 found = 0;
     s32 j = 0;
     CourseMotionRange *entry = list->ranges;
@@ -1505,10 +1505,10 @@ static s32 fn_1_9AF80_restart(CourseObjectSkeleton *list) {
     s32 *frame;
 
     for (; j < list->count; j++, entry++) {
-        frame = &entry->frame[lbl_1_data_2A7E0.unk_60];
+        frame = &entry->frame[current_background.view];
         if (*frame >= 0) {
             owner->motion.frame = (f32)entry->lo + (*frame % (entry->hi - entry->lo));
-            fn_1_42E74(owner);
+            skl_update(owner);
             found = 1;
             break;
         }
@@ -1516,7 +1516,7 @@ static s32 fn_1_9AF80_restart(CourseObjectSkeleton *list) {
     return found;
 }
 
-static inline void fn_1_9AF80_copy(CourseObject *obj) {
+static inline void background_copy_object_transform(CourseObject *obj) {
     CourseObjectMotion *dest = obj->motion;
 
     dest->pos = obj->pos;
@@ -1526,18 +1526,18 @@ static inline void fn_1_9AF80_copy(CourseObject *obj) {
     dest->scale = obj->scale;
 }
 
-void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
+void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
     s32 j;
     CourseObject *first;
     CourseObjectAnim *anim;
     CourseObjectSkeleton *list;
     CourseMotionRange *entry;
-    CourseMesh *flags;
+    CourseMesh *mesh;
     u32 mask;
     u32 bit;
-    u32 slot;
-    s32 player;
-    s32 player2;
+    u32 view;
+    s32 car;
+    s32 car2;
     s32 i;
     s32 done;
     s32 frame;
@@ -1551,7 +1551,7 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
         return;
     }
     first = obj;
-    mask = fn_1_9D260();
+    mask = background_get_view_count_mask();
     if (reset) {
         s32 n;
 
@@ -1565,7 +1565,7 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
             if (list) {
                 entry = list->ranges;
                 for (j = 0; j < list->count; j++, entry++) {
-                    if (entry->hold >= 0) {
+                    if (entry->trigger_area >= 0) {
                         entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = -1;
                     }
                 }
@@ -1577,13 +1577,13 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
 
     for (i = 0; i < count; i++, obj++) {
         if (count != 1 && (obj->flags & 0x20000)) {
-            flags = obj->models->mesh;
-            fn_1_9AF80_copy(obj);
+            mesh = obj->models->mesh;
+            background_copy_object_transform(obj);
             if (obj->flags & 0x20000000) {
                 obj->flags &= ~0x20000000;
                 obj->flags |= 0x40000000;
             }
-            if (flags && (flags->flags & 0x4000) && !(obj->anim_flags & lbl_1_data_2A7E0.unk_A0)) {
+            if (mesh && (mesh->flags & 0x4000) && !(obj->anim_flags & current_background.difficulty_mask)) {
                 continue;
             }
         }
@@ -1600,24 +1600,24 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
         if (count != 1) {
             done = 0;
             if (obj->flags & 0x40000) {
-                if (lbl_1_data_2A7E0.unk_6[(obj->anim_flags >> 14) & 3] != 0) {
-                    fn_1_9AF80_tick(anim->frame, anim->start, anim->end, 1, obj->anim_flags & 1);
+                if (current_background.steps[(obj->anim_flags >> 14) & 3] != 0) {
+                    background_advance_anim_frames(anim->frame, anim->start, anim->end, 1, obj->anim_flags & 1);
                 }
                 done = 1;
             }
             if (list) {
                 entry = list->ranges;
                 for (j = 0; j < list->count; j++, entry++) {
-                    if (lbl_1_data_2A7E0.unk_6[(obj->anim_flags >> 14) & 3] != 0) {
+                    if (current_background.steps[(obj->anim_flags >> 14) & 3] != 0) {
                         if (list->ranges->lo == 0 && list->ranges->hi == 0) {
                             if (list->skeleton) {
                                 frame = (s32)list->skeleton->motion.frame + 1;
                                 entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = frame;
                             }
                         } else if (anim) {
-                            fn_1_9AF80_tick(entry->frame, anim->start, anim->end, entry->hold, obj->anim_flags & 1);
+                            background_advance_anim_frames(entry->frame, anim->start, anim->end, entry->trigger_area, obj->anim_flags & 1);
                         } else {
-                            fn_1_9AF80_tick(entry->frame, entry->lo, entry->hi, entry->hold, obj->anim_flags & 1);
+                            background_advance_anim_frames(entry->frame, entry->lo, entry->hi, entry->trigger_area, obj->anim_flags & 1);
                         }
                     }
                 }
@@ -1628,17 +1628,17 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
             }
         }
         obj->flags |= bit;
-        slot = lbl_1_data_2A7E0.unk_60;
+        view = current_background.view;
         if (list && list->skeleton) {
-            player = lbl_1_data_2A7E0.unk_5C;
-            if (player >= 0 && player < fn_1_86624() && slot < 4) {
+            car = current_background.car;
+            if (car >= 0 && car < car_get_count() && view < 4) {
                 obj->flags &= ~0x800000;
-                fn_1_9ADCC(list, 1);
-                if (fn_1_9AF80_restart(list)) {
+                background_start_object_motion(list, 1);
+                if (background_update_playing_motion(list)) {
                     obj->flags |= 0x800000;
                 } else {
-                    fn_1_9ADCC(list, 0);
-                    if (fn_1_9AF80_restart(list)) {
+                    background_start_object_motion(list, 0);
+                    if (background_update_playing_motion(list)) {
                         obj->flags |= 0x800000;
                     }
                 }
@@ -1648,14 +1648,14 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
             continue;
         }
         if (obj->flags & 0x40000) {
-            player2 = lbl_1_data_2A7E0.unk_5C;
-            if ((obj->flags & 0xE0) && !(obj->flags & lbl_1_data_2A7E0.unk_48)) {
+            car2 = current_background.car;
+            if ((obj->flags & 0xE0) && !(obj->flags & current_background.lap_mask)) {
                 obj->flags &= ~0x800000;
-            } else if (player2 >= 0 && player2 < fn_1_86624() && slot < 4) {
-                cur = &anim->frame[slot];
+            } else if (car2 >= 0 && car2 < car_get_count() && view < 4) {
+                cur = &anim->frame[view];
                 if (*cur == -1) {
-                    fn_1_862D4(player2, loc);
-                    if (anim->mask & fn_1_1FB80(loc, 0xFFFF0000)) {
+                    car_get_pos(car2, loc);
+                    if (anim->mask & coli_get_trigger_area_flags(loc, 0xFFFF0000)) {
                         *cur = 0;
                     }
                 }
@@ -1671,7 +1671,7 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
                 continue;
             }
         } else {
-            now = lbl_1_data_2A7E0.unk_1C[(obj->anim_flags >> 14) & 3];
+            now = current_background.frames_f32[(obj->anim_flags >> 14) & 3];
         }
         t = now - anim->start;
         len = anim->end - anim->start;
@@ -1685,50 +1685,50 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
         t += anim->start;
         t /= 60.0f;
         if (obj->anim_flags & 0x80) {
-            if (lbl_1_bss_960 == 9 && lbl_1_bss_84.unk_14 != 0) {
-                lbl_1_data_2A7E0.unk_9C -= *lbl_1_bss_84.unk_14;
-                lbl_1_bss_84.unk_14 = 0;
+            if (mode_current == 9 && hud_story_source.anim_time_offset != 0) {
+                current_background.anim_time_offset -= *hud_story_source.anim_time_offset;
+                hud_story_source.anim_time_offset = 0;
             }
-            t -= lbl_1_data_2A7E0.unk_9C;
+            t -= current_background.anim_time_offset;
         }
         if (anim->visible.keys &&
-            bg_curve_eval_cursor(anim->visible.count, anim->visible.keys, &anim->visible.cursor[slot], t) < 0.5) {
+            bg_curve_eval_cursor(anim->visible.count, anim->visible.keys, &anim->visible.cursor[view], t) < 0.5) {
             obj->flags &= ~0x800000;
             continue;
         }
-        if (anim->alpha.keys) {
-            obj->alpha = bg_curve_eval_cursor(anim->alpha.count, anim->alpha.keys, &anim->alpha.cursor[slot], t);
-            if (obj->alpha >= 1.0) {
+        if (anim->transparency.keys) {
+            obj->transparency = bg_curve_eval_cursor(anim->transparency.count, anim->transparency.keys, &anim->transparency.cursor[view], t);
+            if (obj->transparency >= 1.0) {
                 obj->flags &= ~0x800000;
                 continue;
             }
         }
         if (anim->scale[0].keys) {
-            obj->scale.x = bg_curve_eval_cursor(anim->scale[0].count, anim->scale[0].keys, &anim->scale[0].cursor[slot], t);
+            obj->scale.x = bg_curve_eval_cursor(anim->scale[0].count, anim->scale[0].keys, &anim->scale[0].cursor[view], t);
         }
         if (anim->scale[1].keys) {
-            obj->scale.y = bg_curve_eval_cursor(anim->scale[1].count, anim->scale[1].keys, &anim->scale[1].cursor[slot], t);
+            obj->scale.y = bg_curve_eval_cursor(anim->scale[1].count, anim->scale[1].keys, &anim->scale[1].cursor[view], t);
         }
         if (anim->scale[2].keys) {
-            obj->scale.z = bg_curve_eval_cursor(anim->scale[2].count, anim->scale[2].keys, &anim->scale[2].cursor[slot], t);
+            obj->scale.z = bg_curve_eval_cursor(anim->scale[2].count, anim->scale[2].keys, &anim->scale[2].cursor[view], t);
         }
         if (anim->rot[0].keys) {
-            obj->rot_x = 182.04445f * bg_curve_eval_cursor(anim->rot[0].count, anim->rot[0].keys, &anim->rot[0].cursor[slot], t);
+            obj->rot_x = 182.04445f * bg_curve_eval_cursor(anim->rot[0].count, anim->rot[0].keys, &anim->rot[0].cursor[view], t);
         }
         if (anim->rot[1].keys) {
-            obj->rot_y = 182.04445f * bg_curve_eval_cursor(anim->rot[1].count, anim->rot[1].keys, &anim->rot[1].cursor[slot], t);
+            obj->rot_y = 182.04445f * bg_curve_eval_cursor(anim->rot[1].count, anim->rot[1].keys, &anim->rot[1].cursor[view], t);
         }
         if (anim->rot[2].keys) {
-            obj->rot_z = 182.04445f * bg_curve_eval_cursor(anim->rot[2].count, anim->rot[2].keys, &anim->rot[2].cursor[slot], t);
+            obj->rot_z = 182.04445f * bg_curve_eval_cursor(anim->rot[2].count, anim->rot[2].keys, &anim->rot[2].cursor[view], t);
         }
         if (anim->pos[0].keys) {
-            obj->pos.x = bg_curve_eval_cursor(anim->pos[0].count, anim->pos[0].keys, &anim->pos[0].cursor[slot], t);
+            obj->pos.x = bg_curve_eval_cursor(anim->pos[0].count, anim->pos[0].keys, &anim->pos[0].cursor[view], t);
         }
         if (anim->pos[1].keys) {
-            obj->pos.y = bg_curve_eval_cursor(anim->pos[1].count, anim->pos[1].keys, &anim->pos[1].cursor[slot], t);
+            obj->pos.y = bg_curve_eval_cursor(anim->pos[1].count, anim->pos[1].keys, &anim->pos[1].cursor[view], t);
         }
         if (anim->pos[2].keys) {
-            obj->pos.z = bg_curve_eval_cursor(anim->pos[2].count, anim->pos[2].keys, &anim->pos[2].cursor[slot], t);
+            obj->pos.z = bg_curve_eval_cursor(anim->pos[2].count, anim->pos[2].keys, &anim->pos[2].cursor[view], t);
         }
     }
 
@@ -1736,233 +1736,234 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
         obj = first;
         for (i = 0; i < count; i++) {
             if (obj->flags & 0x20000) {
-                fn_1_9AF80_copy(obj);
+                background_copy_object_transform(obj);
             }
             obj++;
         }
     }
 }
 
-typedef struct fn_1_11544_LiveCamVec fn_1_11544_LiveCamVec;
+typedef struct BackgroundSweepPrevPos BackgroundSweepPrevPos;
 
 
-extern s32 fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, void *, void *, void *);
+extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
-#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SCALE_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
+void background_draw_object_range(CourseObject *objects, u32 first, u32 last, DrawMtxVec *mtx) {
     static CourseModelLod keys_a[4] = {
-        {0, lbl_1_data_2C86C, 0, 240.0f},
-        {0, lbl_1_data_2C86C, 0, 300.0f},
-        {0, lbl_1_data_2C86C, 0, 750.0f},
-        {0, lbl_1_data_2C86C, 0, 1000.0f},
+        {0, background_lod_empty_name, 0, 240.0f},
+        {0, background_lod_empty_name, 0, 300.0f},
+        {0, background_lod_empty_name, 0, 750.0f},
+        {0, background_lod_empty_name, 0, 1000.0f},
     };
     static CourseModelSet fx_a = {0x41, 4, keys_a, 0};
     static CourseModelLod keys_b[4] = {
-        {0, lbl_1_data_2C86C, 0, 150.0f},
-        {0, lbl_1_data_2C86C, 0, 250.0f},
-        {0, lbl_1_data_2C86C, 0, 500.0f},
-        {0, lbl_1_data_2C86C, 0, 700.0f},
+        {0, background_lod_empty_name, 0, 150.0f},
+        {0, background_lod_empty_name, 0, 250.0f},
+        {0, background_lod_empty_name, 0, 500.0f},
+        {0, background_lod_empty_name, 0, 700.0f},
     };
     static CourseModelSet fx_b = {0x41, 4, keys_b, 0};
-    s32 v0;
-    u32 v16;
-    Obj_1_data_2A7E0 *state;
-    u32 v15;
+    s32 use_view_lod;
+    u32 wobble_offset;
+    BackgroundState *state;
+    u32 object_index;
     s32 texture_active;
-    s32 v14;
+    s32 creature_count;
     s32 light_active;
     struct AvModel *previous;
-    s32 v33;
-    struct AvModel *v31;
-    CourseObjectMotion *v32;
-    s32 v18;
-    CourseObject *v10;
-    u32 v12;
-#define v13 arg0
-    u32 v17;
-    f32 v20;
-    void *v21;
-    u32 v26, v29;
-    CourseModelSet *v27;
-    CourseModelSet *v30;
-#define v28 v31
-#define v34 arg1
-    CourseObjectSkeleton *v35, *v36;
-    void *v37;
+    s32 skinned_flags;
+    struct AvModel *model;
+    CourseObjectMotion *motion;
+    s32 slot_index;
+    CourseObject *first_object;
+    u32 first_wobble_offset;
+#define drawn_object objects
+    u32 object_flags;
+    f32 max_scale;
+    void *object_mtx;
+    u32 billboard_flags, view_count;
+    CourseModelSet *model_set;
+    CourseModelSet *lod_table;
+#define selected_lod_model model
+#define frustum_visible first
+    CourseObjectSkeleton *object_skeleton, *creature_skeleton;
+    void *scratch_ptr;
     void **light_table;
     u8 *color;
-    Vec3f loc_48;
-    Sig_fn_1_D7724_Vec3Bits loc_3C;
-    u32 loc_30[3];
-    f32 loc_2C;
-    u32 loc_28;
-    f32 loc_24;
-    f32 loc_20;
-    u32 loc_1C;
-    u32 loc_18;
-    GXColor loc_14;
-    GXColor loc_10;
-    s32 loc_54;
+    Vec3f creature_pos;
+    CreaturePosBits creature_prev_pos;
+    u32 sweep_normal[3];
+    f32 draw_alpha;
+    u32 lod_id;
+    f32 wobble_sin;
+    f32 wobble_cos;
+    u32 sweep_ratio;
+    u32 creature_sect;
+    GXColor zero_add_color;
+    GXColor zero_add_color_after;
+    s32 model_sets_swapped;
     void **light;
 
     previous = 0;
     texture_active = 0;
-    v14 = 0;
-    v0 = 0;
-    if (lbl_1_data_2A7E0.unk_8C.unk_4 != 0 && fn_1_9D230(arg0->flags) != 0) {
-        v0 = 1;
+    creature_count = 0;
+    use_view_lod = 0;
+    if (current_background.view_lod.use_lod_3p_4p != 0 && background_is_3p_or_4p(objects->flags) != 0) {
+        use_view_lod = 1;
     }
-    loc_54 = 0;
-    fn_1_566EC(1, 255);
-    fn_800720B0(0);
-    if (arg3 == 0) {
+    model_sets_swapped = 0;
+    objput_set_dst_alpha(1, 255);
+    gxutil_set_fog_enable(0);
+    if (mtx == 0) {
         GXInvalidateTexAll();
-        if (fn_1_7B054() == 17 && fn_1_6F84() != 0) {
+        if (stage_get_course_id() == 17 && camera_is_live_course_shot() != 0) {
             /* the pointer is re-read after the first struct store (it may alias) */
-#define RES_OBJ (lbl_1_bss_3BE0->model_sets)
-            loc_54 = 1;
+#define RES_OBJ (stcoli_data->model_sets)
+            model_sets_swapped = 1;
             keys_a[0].model = RES_OBJ[25].lods->model;
             keys_b[0].model = RES_OBJ[42].lods->model;
-            lbl_1_bss_6EA58 = RES_OBJ[25];
-            lbl_1_bss_6EA68 = RES_OBJ[42];
+            background_saved_lod_a = RES_OBJ[25];
+            background_saved_lod_b = RES_OBJ[42];
             RES_OBJ[25] = fx_a;
             RES_OBJ[42] = fx_b;
         }
     }
-    v10 = arg0 + arg1;
-    state = &lbl_1_data_2A7E0;
-    light_table = state->unk_2C;
-    color = (u8 *)&state->unk_2;
-    v12 = arg1 << 12;
-    v13 = v10;
-    v15 = arg1;
-    v16 = v12;
-#define OBJ v13
-    while ((s32)v15 <= (s32)arg2) {
+    first_object = objects + first;
+    state = &current_background;
+    light_table = state->material_callbacks;
+    color = (u8 *)&state->add_color;
+    first_wobble_offset = first << 12;
+    drawn_object = first_object;
+    object_index = first;
+    wobble_offset = first_wobble_offset;
+#define OBJ drawn_object
+    while ((s32)object_index <= (s32)last) {
         if ((OBJ->flags & 0x40000) != 0 || OBJ->skeleton != 0)
-            fn_1_9AF80(OBJ, 1, 0);
-        v17 = OBJ->flags;
-        if ((v17 & 0x800000) == 0) goto next; /* Keep the verified branch to next. */
-        if ((OBJ->view_mask & STATE.unk_50) == 0) goto next; /* Keep the verified branch to next. */
-        if ((v17 & 0xE0) != 0 && (v17 & STATE.unk_48) == 0) goto next; /* Keep the verified branch to next. */
-        if ((v17 & 0x80000000) != 0) goto next; /* Keep the verified branch to next. */
-        if (arg3 != 0) {
-            lbl_8006DFE8(arg3);
-            v20 = 1.0f;
+            background_update_object_anims(OBJ, 1, 0);
+        object_flags = OBJ->flags;
+        if ((object_flags & 0x800000) == 0) goto next; /* Keep the verified branch to next. */
+        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) goto next; /* Keep the verified branch to next. */
+        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) goto next; /* Keep the verified branch to next. */
+        if ((object_flags & 0x80000000) != 0) goto next; /* Keep the verified branch to next. */
+        if (mtx != 0) {
+            mathutil_mtxA_from_mtxB_mult_right(mtx);
+            max_scale = 1.0f;
         } else {
-            if ((v17 & 0x100000) != 0) {
-                lbl_8006D1BC((s16)(v16 + (STATE.unk_44 << 8)), &loc_24, &loc_20);
-                lbl_8006D9E8(loc_24, 0.0f, loc_20);
+            if ((object_flags & 0x100000) != 0) {
+                mathutil_sin_cos_split((s16)(wobble_offset + (STATE.wobble_phase << 8)), &wobble_sin, &wobble_cos);
+                mathutil_mtxA_from_mtxB_translate_xyz(wobble_sin, 0.0f, wobble_cos);
             } else {
-                lbl_8006DCA4();
+                mathutil_mtxA_from_mtxB();
             }
-            v21 = OBJ->matrix;
-            if (v21 != 0) {
-                lbl_8006DFC4(v21);
+            object_mtx = OBJ->matrix;
+            if (object_mtx != 0) {
+                mathutil_mtxA_mult_right(object_mtx);
             } else {
-                lbl_8006E0A4(&OBJ->pos);
+                mathutil_mtxA_translate(&OBJ->pos);
                 mathutil_mtxA_rotate_z(OBJ->rot_z);
                 mathutil_mtxA_rotate_y(OBJ->rot_y);
                 mathutil_mtxA_rotate_x(OBJ->rot_x);
-                lbl_8006E13C(&OBJ->scale);
+                mathutil_mtxA_scale(&OBJ->scale);
             }
             /* the field reads stay expression temporaries (CSE'd by the
-               compiler) so the conditional result is copied into v20 */
+               compiler) so the conditional result is copied into max_scale */
+#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SCALE_X (OBJ->scale.x)
 #define SCALE_Y (OBJ->scale.y)
 #define SCALE_Z (OBJ->scale.z)
-            v20 = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
-            v26 = OBJ->flags;
-            if ((v26 & 0x300) != 0) fn_1_9CCE8((v26 >> 8) & 3);
+            max_scale = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            billboard_flags = OBJ->flags;
+            if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
-        v27 = OBJ->models;
-        if ((v27->flags & 0x100) != 0) {
-            v29 = STATE.unk_88;
-            if (v29 == 1) v30 = &lbl_1_data_2C880;
+        model_set = OBJ->models;
+        if ((model_set->flags & 0x100) != 0) {
+            view_count = STATE.view_count;
+            if (view_count == 1) lod_table = &background_lod_table_1view;
             else {
-                v30 = &lbl_1_data_2C8C0;
-                if (v29 == 2) v30 = &lbl_1_data_2C8A0;
+                lod_table = &background_lod_table_multiview;
+                if (view_count == 2) lod_table = &background_lod_table_2view;
             }
-            v28 = (struct AvModel *)fn_1_7A240(v27, &loc_28, &loc_2C, v30, v20);
-        } else if (STATE.unk_88 >= 3) {
-            if (v0 != 0 && (OBJ->flags & 0x200000) == 0 && (v27->flags & 0x40) == 0) {
-                v28 = (struct AvModel *)fn_1_7A240(v27, &loc_28, &loc_2C, &lbl_1_data_2C8F0, v20);
-            } else if ((v27->flags & 0x41) != 0) {
-                v28 = (struct AvModel *)fn_1_79E54(v27, &loc_28, &loc_2C, STATE.unk_54, v20);
+            selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
+        } else if (STATE.view_count >= 3) {
+            if (use_view_lod != 0 && (OBJ->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
+                selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
+            } else if ((model_set->flags & 0x41) != 0) {
+                selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
             } else {
-                v28 = (struct AvModel *)fn_1_79C88(v27, &loc_28, STATE.unk_54, v20);
-                loc_2C = 1.0f;
+                selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+                draw_alpha = 1.0f;
             }
-        } else if ((v27->flags & 0x41) != 0) {
-            v28 = (struct AvModel *)fn_1_79E54(v27, &loc_28, &loc_2C, STATE.unk_54, v20);
+        } else if ((model_set->flags & 0x41) != 0) {
+            selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
         } else {
-            v28 = (struct AvModel *)fn_1_79C88(v27, &loc_28, STATE.unk_54, v20);
-            loc_2C = 1.0f;
+            selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+            draw_alpha = 1.0f;
         }
-        v31 = v28;
+        model = selected_lod_model;
         if ((OBJ->flags & 0x40000000) != 0)
-            v31 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[32].model;
-        if (v31 == 0) goto next; /* Keep the verified branch to next. */
-        loc_2C = (f32)(loc_2C * (1.0 - OBJ->alpha));
+            model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
+        if (model == 0) goto next; /* Keep the verified branch to next. */
+        draw_alpha = (f32)(draw_alpha * (1.0 - OBJ->transparency));
         if ((OBJ->flags & 0x400) != 0)
-            fn_1_9CD6C(&v31->center, v31->radius * v20);
-        v32 = OBJ->motion;
-        v33 = v31->flags & 0xC;
-        if (v33 != 0) {
-            v35 = OBJ->skeleton;
-            if (v35->skeleton == 0) goto next; /* Keep the verified branch to next. */
-            lbl_8006DAEC();
-            v36 = OBJ->skeleton;
-            if (v36->kind == 1) {
-                if ((s16)v14 < 4) {
-                    lbl_8006DAEC();
-                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[29].mtx);
-                    psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-                    lbl_8006DCA4();
-                    v37 = &loc_48;
-                    fn_8006E250((Vec3f *)v37, (Vec3f *)v37);
-                    fn_1_D7724(&loc_3C, v14);
-                    loc_18 = fn_1_20A5C(&loc_48, &loc_1C);
-                    if (fn_1_15578(&loc_48, (fn_1_11544_LiveCamVec *)&loc_3C, &loc_1C, loc_30, 0x440200, &loc_18, 1, 0, 0, 0) != 0)
-                        fn_1_D7758(&loc_48, 1.0f);
-                    fn_1_D76F0((f32 *)&loc_48, v14);
-                    v14++;
-                    lbl_8006DB30();
+            background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
+        motion = OBJ->motion;
+        skinned_flags = model->flags & 0xC;
+        if (skinned_flags != 0) {
+            object_skeleton = OBJ->skeleton;
+            if (object_skeleton->skeleton == 0) goto next; /* Keep the verified branch to next. */
+            mathutil_mtxA_push();
+            creature_skeleton = OBJ->skeleton;
+            if (creature_skeleton->kind == 1) {
+                if ((s16)creature_count < 4) {
+                    mathutil_mtxA_push();
+                    mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[29].mtx);
+                    psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+                    mathutil_mtxA_from_mtxB();
+                    scratch_ptr = &creature_pos;
+                    mathutil_mtxA_rigid_inv_tf_point((Vec3f *)scratch_ptr, (Vec3f *)scratch_ptr);
+                    bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
+                    creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
+                    if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                        bg_san_spawn_dust(&creature_pos, 1.0f);
+                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    creature_count++;
+                    mathutil_mtxA_pop();
                 }
-            } else if (v36->kind == 3) {
-                if ((s16)v14 < 4) {
-                    lbl_8006DAEC();
-                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[5].mtx);
-                    psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-                    lbl_8006DCA4();
-                    fn_8006E250(&loc_48, &loc_48);
-                    fn_1_D7724(&loc_3C, v14);
-                    loc_18 = fn_1_20A5C(&loc_48, &loc_1C);
-                    if (fn_1_15578(&loc_48, (fn_1_11544_LiveCamVec *)&loc_3C, &loc_1C, loc_30, 0x440200, &loc_18, 1, 0, 0, 0) != 0)
-                        fn_1_D7758(&loc_48, 0.4f);
-                    fn_1_D76F0((f32 *)&loc_48, v14);
-                    v14++;
-                    lbl_8006DB30();
+            } else if (creature_skeleton->kind == 3) {
+                if ((s16)creature_count < 4) {
+                    mathutil_mtxA_push();
+                    mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[5].mtx);
+                    psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+                    mathutil_mtxA_from_mtxB();
+                    mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
+                    bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
+                    creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
+                    if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
+                        bg_san_spawn_dust(&creature_pos, 0.4f);
+                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    creature_count++;
+                    mathutil_mtxA_pop();
                 }
             }
-            v35 = OBJ->skeleton;
-            v37 = v35->skeleton->joints;
-            v37 = (SkeletonJoint *)v37 + lbl_1_data_2C830[v35->kind].count;
-            lbl_8006DFC4(((SkeletonJoint *)v37)->mtx);
-            v34 = test_scaled_sphere_in_frustum(&v31->center, v31->radius, v20);
-            lbl_8006DB30();
+            object_skeleton = OBJ->skeleton;
+            scratch_ptr = object_skeleton->skeleton->joints;
+            scratch_ptr = (SkeletonJoint *)scratch_ptr + background_anim_models[object_skeleton->kind].center_joint;
+            mathutil_mtxA_mult_right(((SkeletonJoint *)scratch_ptr)->mtx);
+            frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
+            mathutil_mtxA_pop();
         } else {
-            v34 = test_scaled_sphere_in_frustum(&v31->center, v31->radius, v20);
+            frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
         }
-        if ((s32)v34 == 0) goto next; /* Keep the verified branch to next. */
-        fn_80072558();
+        if ((s32)frustum_visible == 0) goto next; /* Keep the verified branch to next. */
+        gxutil_load_pos_nrm_mtxA();
         light_active = 0;
         if ((OBJ->flags & 0xE000000) != 0) {
-            for (v18 = 0, light = light_table; v18 < 3; v18++, light++) {
-                if (*light != 0 && ((PPC_RLWNM(OBJ->flags, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
-                    fn_1_5638C((uintptr_t)*light);
+            for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
+                if (*light != 0 && ((PPC_RLWNM(OBJ->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
+                    objput_set_material_callback((uintptr_t)*light);
                     light_active = 1;
                 }
             }
@@ -1973,124 +1974,124 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         } else {
             {
                 GXColor black = {0, 0, 0, 0};
-                loc_14 = black;
+                zero_add_color = black;
             }
-            c = (const u32 *)&loc_14;
+            c = (const u32 *)&zero_add_color;
         }
-        fn_1_5631C(c);
+        objput_set_add_color_u8(c);
         }
-        if (v32 != 0 && (OBJ->flags & 0x1E000) != 0) {
+        if (motion != 0 && (OBJ->flags & 0x1E000) != 0) {
             f32 factor = 0.016666668f;
-            for (v18 = 0; v18 < 4; v18++) {
-                f32 *p = v32->uv_scroll[v18];
+            for (slot_index = 0; slot_index < 4; slot_index++) {
+                f32 *p = motion->uv_scroll[slot_index];
                 if (p != 0) {
-                    f32 t = factor * STATE.unk_1C[0];
-                    fn_1_5616C(v18, p[0] * t, p[1] * t);
+                    f32 t = factor * STATE.frames_f32[0];
+                    objput_set_tex_mtx_from_translate_xy(slot_index, p[0] * t, p[1] * t);
                 }
             }
             texture_active = 1;
         } else if (texture_active != 0) {
             texture_active = 0;
-            fn_1_56018(0);
+            objput_load_or_clear_tex_mtxs(0);
         }
-        if ((OBJ->flags & 0x800) != 0) fn_1_56000(1, 3, 0);
-        fn_1_55FC4(v20);
-        fn_1_55FF0(loc_2C);
-        v17 = OBJ->flags;
-        if ((v17 & 0x400000) != 0) {
-            fn_1_56000(1, 3, 0);
-            if (v33 == 0) fn_1_556B8(v31);
-            fn_1_56000(1, 3, 1);
-            fn_1_55FC4(v20);
-            fn_1_55FF0(loc_2C);
-            if (STATE.unk_64 != 0)
-                fn_1_553C4(v31, STATE.unk_58);
+        if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
+        objput_set_cull_radius_scale(max_scale);
+        objput_set_alpha(draw_alpha);
+        object_flags = OBJ->flags;
+        if ((object_flags & 0x400000) != 0) {
+            objput_set_z_mode(1, 3, 0);
+            if (skinned_flags == 0) objput_draw_model_immediate(model);
+            objput_set_z_mode(1, 3, 1);
+            objput_set_cull_radius_scale(max_scale);
+            objput_set_alpha(draw_alpha);
+            if (STATE.ord_entries_halved != 0)
+                objput_draw_model_at_entry(model, STATE.underwater);
             else {
-                lbl_801A66CC->depthOffset = 0.0f;
-                fn_1_55210(v31);
+                game_scene_work->depthOffset = 0.0f;
+                objput_draw_model(model);
             }
             previous = 0;
-        } else if ((v17 & 0x80010) != 0) {
-            fn_1_566EC(1, 128);
-            if (STATE.unk_64 != 0)
-                lbl_801A66CC->depthOffset = -90000.0f;
-            if (v33 != 0) {
-                v35 = OBJ->skeleton;
-                fn_1_9D3E8(v31, v35->skeleton, (void *)lbl_1_data_2C830[v35->kind].indices);
-            } else fn_1_55210(v31);
-            fn_1_566EC(1, 255);
+        } else if ((object_flags & 0x80010) != 0) {
+            objput_set_dst_alpha(1, 128);
+            if (STATE.ord_entries_halved != 0)
+                game_scene_work->depthOffset = -90000.0f;
+            if (skinned_flags != 0) {
+                object_skeleton = OBJ->skeleton;
+                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
+            } else objput_draw_model(model);
+            objput_set_dst_alpha(1, 255);
             previous = 0;
         } else {
-            if (STATE.unk_64 != 0)
-                lbl_801A66CC->depthOffset = 0.0f;
-            if (v31->translucentCount == 0 && (loc_28 & 0x18) != 0 && 1.0f == loc_2C) {
-                if (previous != v31) fn_80077E0C(v31);
-                if ((loc_28 & 0x10) != 0) fn_80076134();
-                fn_1_55678(v31);
-                previous = v31;
-            } else if (v33 != 0) {
-                v35 = OBJ->skeleton;
-                fn_1_9D3E8(v31, v35->skeleton, (void *)lbl_1_data_2C830[v35->kind].indices);
+            if (STATE.ord_entries_halved != 0)
+                game_scene_work->depthOffset = 0.0f;
+            if (model->translucentCount == 0 && (lod_id & 0x18) != 0 && 1.0f == draw_alpha) {
+                if (previous != model) av_disp_setup_first_material(model);
+                if ((lod_id & 0x10) != 0) av_material_load_sphere_map_mtxs();
+                objput_draw_model_geometry(model);
+                previous = model;
+            } else if (skinned_flags != 0) {
+                object_skeleton = OBJ->skeleton;
+                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
                 previous = 0;
             } else if ((OBJ->flags & 0x200000) != 0) {
-                fn_1_556B8(v31);
+                objput_draw_model_immediate(model);
                 previous = 0;
             } else if ((OBJ->models->flags & 0x20) != 0) {
-                fn_80077E7C(v31);
+                av_disp_draw_model_geometry(model);
                 previous = 0;
             } else {
-                fn_1_55210(v31);
+                objput_draw_model(model);
                 previous = 0;
             }
         }
         if ((OBJ->flags & 0x1000000) != 0) {
             {
                 GXColor black = {0, 0, 0, 0};
-                loc_10 = black;
+                zero_add_color_after = black;
             }
-            fn_1_5631C((const u32 *)&loc_10);
+            objput_set_add_color_u8((const u32 *)&zero_add_color_after);
         }
-        if ((OBJ->flags & 0x800) != 0) fn_1_56000(1, 3, 1);
-        if (light_active != 0) fn_1_5638C(0);
+        if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
+        if (light_active != 0) objput_set_material_callback(0);
 next:
-        v16 += 0x1000;
-        v15++;
-        v13++;
+        wobble_offset += 0x1000;
+        object_index++;
+        drawn_object++;
     }
 #undef OBJ
-    if (texture_active != 0) fn_1_56018(0);
-    if (STATE.unk_64 != 0)
-        lbl_801A66CC->depthOffset = 0.0f;
-    fn_1_566EC(0, 0);
-    if (loc_54 != 0) {
-        lbl_1_bss_3BE0->model_sets[25] = lbl_1_bss_6EA58;
-        lbl_1_bss_3BE0->model_sets[42] = lbl_1_bss_6EA68;
+    if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
+    if (STATE.ord_entries_halved != 0)
+        game_scene_work->depthOffset = 0.0f;
+    objput_set_dst_alpha(0, 0);
+    if (model_sets_swapped != 0) {
+        stcoli_data->model_sets[25] = background_saved_lod_a;
+        stcoli_data->model_sets[42] = background_saved_lod_b;
     }
 }
 #undef STATE
-#undef BURNER_MAX
-#undef v13
-#undef v28
-#undef v34
+#undef SCALE_MAX
+#undef drawn_object
+#undef selected_lod_model
+#undef frustum_visible
 #undef RES_OBJ
 #undef SCALE_X
 #undef SCALE_Y
 #undef SCALE_Z
 
 
-/* Builds the draw-group mask placed objects are tested against (Big Blue swaps its above- and under-water
- * groups by camera height) and records the followed machine and viewport slot for this frame.
+/* Builds the draw area mask placed objects are tested against (Big Blue swaps its above- and under-water
+ * areas by camera height) and records the followed car and view for this frame.
  * REVIEW NOTE: the vec_set_xyz call is inferred. The counterpart in F-Zero AX (disc GFZJ8P Rev C, main.dol, 80008f78)
  * has no branch for this camera mode, so it shows nothing about the call. With plain stores 5 rows differ. */
 
-void fn_1_9C724(void) {
-    static s32 lbl_1_data_2CC2C = -1;
-    fn_1_9C724_Vec eye;
-    fn_1_9C724_Vec pos;
-    fn_1_9C724_Progress *progress;
-    fn_1_9C724_Car *car;
-    Obj_1_data_2A7E0 *data;
-    u32 viewports;
+void background_setup_view(void) {
+    static s32 background_view_car = -1;
+    ViewSetupVec eye;
+    ViewSetupVec pos;
+    CarProgressSectView *progress;
+    CarBodyRestartView *car;
+    BackgroundState *data;
+    u32 view_count;
     s32 slot;
     s32 bits;
     u32 group;
@@ -2099,34 +2100,34 @@ void fn_1_9C724(void) {
     s32 target;
     u32 draw_mask;
     u32 flags;
-    u16 car_flag;
-    s32 use_alt;
+    u16 restart_timer;
+    s32 use_restart_sect;
     s32 index;
     CourseSegment *table;
     CourseTrackNode *part;
     s32 t;
     u32 off;
 
-    viewports = fn_1_58C4();
-    slot = ((s32)fn_1_5910());
-    target = camera_get_mode();
-    lbl_1_data_2CC2C = target;
+    view_count = camera_get_view_count();
+    slot = ((s32)camera_get_current_view());
+    target = camera_get_current_view_car();
+    background_view_car = target;
     if (target == 0xFF) {
         target = -1;
     }
     underwater = 0;
-    if (lbl_1_data_2A7E0.unk_0 == 4) {
-        lbl_8006DAEC();
-        lbl_8006DCA4();
-        fn_8006E294( (fn_1_9CCE8_Vec3 *)(fn_1_9C724_Vec *)(&eye));
-        lbl_8006DB30();
-        if ((fn_1_7B054() == 14 && eye.y < 100.0f) || (fn_1_7B054() == 27 && eye.y < -401.0f)) {
+    if (current_background.index == 4) {
+        mathutil_mtxA_push();
+        mathutil_mtxA_from_mtxB();
+        mathutil_mtxA_rigid_inv_tf_origin( (MtxOriginVec *)(ViewSetupVec *)(&eye));
+        mathutil_mtxA_pop();
+        if ((stage_get_course_id() == 14 && eye.y < 100.0f) || (stage_get_course_id() == 27 && eye.y < -401.0f)) {
             underwater = 1;
         }
     }
     bits = 0x80;
-    if (target >= 0 && target < fn_1_86624()) {
-        t = ((s32)fn_1_8C5DC(target)) + 1;
+    if (target >= 0 && target < car_get_count()) {
+        t = ((s32)car_get_lap(target)) + 1;
         if (t <= 1) {
             bits = 0x20;
         } else if (t == 2) {
@@ -2136,52 +2137,52 @@ void fn_1_9C724(void) {
     stored = 0;
     group = 0;
     draw_mask = 0;
-    if ((lbl_1_data_2A7E0.unk_8C.unk_0 == 0 && lbl_1_data_2A7E0.unk_88 >= 3) || fn_1_7000() != 0 || target == -1) {
+    if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = 0x80000000;
-    } else if (lbl_1_bss_3BE0 != NULL && target >= 0) {
-        car = ((fn_1_9C724_Car *)fn_1_86254(target));
-        progress = ((fn_1_9C724_Progress *)fn_1_8627C(target));
-        fn_1_862D4(target, (void *)(fn_1_9C724_Vec *)(&pos));
-        flags = fn_1_864E8(target);
-        car_flag = car != NULL ? car->unk_214 : 0;
-        if (progress != NULL && progress->unk_B8 >= 0) {
-            table = lbl_1_bss_3BE0->segments;
-            use_alt = 0;
-            if (car_flag != 0 && progress->unk_140 >= 0) {
-                use_alt = 1;
+    } else if (stcoli_data != NULL && target >= 0) {
+        car = ((CarBodyRestartView *)car_get_body(target));
+        progress = ((CarProgressSectView *)car_get_progress(target));
+        car_get_pos(target, (void *)(ViewSetupVec *)(&pos));
+        flags = car_get_flags(target);
+        restart_timer = car != NULL ? car->restart_timer : 0;
+        if (progress != NULL && progress->followed_sect >= 0) {
+            table = stcoli_data->segments;
+            use_restart_sect = 0;
+            if (restart_timer != 0 && progress->restart_sect >= 0) {
+                use_restart_sect = 1;
             }
-            index = use_alt ? progress->unk_140 : progress->unk_B8;
+            index = use_restart_sect ? progress->restart_sect : progress->followed_sect;
             /* an integer sum: with table[index] the compiler adds the member's offset last (3 words differ) */
             part = ((CourseSegment *)(index * sizeof(CourseSegment) + (uintptr_t)table))->track;
             if (part != NULL) {
-                group = part->unk_38;
+                group = part->draw_area_flags;
             }
         }
-        if (fn_1_6F84() != 0) {
-            if (camera_forward_status() & 0x80000000) {
-                (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot] = pos;
-                lbl_1_bss_6EA40[slot] = group;
-            } else if (fn_1_12850() == 3) {
-                pos = (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot];
-                group = lbl_1_bss_6EA40[slot];
+        if (camera_is_live_course_shot() != 0) {
+            if (camera_get_current_view_flags() & 0x80000000) {
+                (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
+                background_last_draw_areas[slot] = group;
+            } else if (live_camera_get_course_record_kind() == 3) {
+                pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
+                group = background_last_draw_areas[slot];
             } else {
-                lbl_1_bss_6EA40[slot] |= fn_1_1FC98( (void *)(fn_1_9C724_Vec *)(&pos), 0x7FFFFFFF);
-                lbl_1_bss_6EA40[slot] |= group;
-                stored = lbl_1_bss_6EA40[slot];
+                background_last_draw_areas[slot] |= coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+                background_last_draw_areas[slot] |= group;
+                stored = background_last_draw_areas[slot];
             }
-        } else if (((s32)camera_is_mode_0x0b()) != 0) {
+        } else if (((s32)camera_is_fix_mode()) != 0) {
             vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
-            group = lbl_1_bss_3BE0->segments->track != NULL ? lbl_1_bss_3BE0->segments->track->unk_38 : 0;
-        } else if (car_flag == 0 && (flags & 0x800)) {
-            pos = (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot];
-            group = lbl_1_bss_6EA40[slot];
+            group = stcoli_data->segments->track != NULL ? stcoli_data->segments->track->draw_area_flags : 0;
+        } else if (restart_timer == 0 && (flags & 0x800)) {
+            pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
+            group = background_last_draw_areas[slot];
         } else {
-            (((fn_1_9C724_Vec *)&lbl_1_bss_6EA10))[slot] = pos;
-            lbl_1_bss_6EA40[slot] = group;
+            (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
+            background_last_draw_areas[slot] = group;
         }
-        draw_mask = fn_1_1FC98( (void *)(fn_1_9C724_Vec *)(&pos), 0x7FFFFFFF);
-        if (lbl_1_data_2A7E0.unk_0 == 4) {
-            if (fn_1_7B054() == 27) {
+        draw_mask = coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+        if (current_background.index == 4) {
+            if (stage_get_course_id() == 27) {
                 draw_mask &= 0x7FFFFFF9;
                 draw_mask |= underwater ? 4 : 2;
             } else {
@@ -2195,60 +2196,60 @@ void fn_1_9C724(void) {
     if (draw_mask == 0) {
         draw_mask = 0x80000000;
     }
-    lbl_1_data_2A7E0.unk_48 = bits;
-    lbl_1_data_2A7E0.unk_4C = (u32)fn_1_9D260(&lbl_1_data_2A7E0);
-    data = &lbl_1_data_2A7E0;
-    data->unk_50 = draw_mask;
-    data->unk_54 = data->unk_88 > 1;
-    data->unk_58 = underwater;
-    data->unk_5C = target;
-    data->unk_60 = slot;
-    off = fn_1_6F84() == 0;
-    lbl_1_data_2A7E0.unk_64 = off;
-    lbl_1_data_2A7E0.unk_68 = lbl_801A66CC->entries;
-    lbl_1_data_2A7E0.unk_6C = lbl_801A66CC->maxEntries;
+    current_background.lap_mask = bits;
+    current_background.view_count_mask = (u32)background_get_view_count_mask(&current_background);
+    data = &current_background;
+    data->draw_area_mask = draw_mask;
+    data->multi_view = data->view_count > 1;
+    data->underwater = underwater;
+    data->car = target;
+    data->view = slot;
+    off = camera_is_live_course_shot() == 0;
+    current_background.ord_entries_halved = off;
+    current_background.saved_ord_entries = game_scene_work->entries;
+    current_background.saved_ord_max = game_scene_work->maxEntries;
     if (off) {
-        lbl_801A66CC->maxEntries = lbl_801A66CC->maxEntries >> 1;
-        lbl_801A66CC->entries += lbl_801A66CC->maxEntries;
+        game_scene_work->maxEntries = game_scene_work->maxEntries >> 1;
+        game_scene_work->entries += game_scene_work->maxEntries;
     }
-    if (viewports == 1 && fn_1_3F0C8() == 42) {
-        data->unk_54 = 1;
-    }
-}
-
-
-void fn_1_9CC40(void) {
-    lbl_801A66CC->entries = lbl_1_data_2A7E0.unk_68;
-    lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
-}
-
-// Initializes the burner state and copies the current burner position into the global state.
-void fn_1_9CC6C(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        fn_1_9DB04();
-        fn_1_9C724();
-        fn_1_9BBE4(arg0, 0, arg1 - 1, 0);
-        lbl_801A66CC->entries = lbl_1_data_2A7E0.unk_68;
-        lbl_801A66CC->maxEntries = lbl_1_data_2A7E0.unk_6C;
+    if (view_count == 1 && game_get_submode() == 42) {
+        data->multi_view = 1;
     }
 }
 
-void fn_1_9CCE8(s32 arg0) {
-    fn_1_9CCE8_Vec3 value;
+
+void background_restore_ord_tbl(void) {
+    game_scene_work->entries = current_background.saved_ord_entries;
+    game_scene_work->maxEntries = current_background.saved_ord_max;
+}
+
+// Sets up the view, then draws the objects of the course.
+void background_draw_objects(void *objects, s32 object_count) {
+    if (objects != 0) {
+        background_draw_start_grid();
+        background_setup_view();
+        background_draw_object_range(objects, 0, object_count - 1, 0);
+        game_scene_work->entries = current_background.saved_ord_entries;
+        game_scene_work->maxEntries = current_background.saved_ord_max;
+    }
+}
+
+void background_apply_billboard(s32 mode) {
+    MtxOriginVec value;
     s32 result;
 
-    switch (arg0) {
+    switch (mode) {
     case 1:
-        lbl_8006D7B0();
+        mathutil_mtxA_set_3x3_identity();
         break;
     case 2:
-        fn_8006E294(&value);
-        result = lbl_8006D24C(value.z, value.y);
+        mathutil_mtxA_rigid_inv_tf_origin(&value);
+        result = mathutil_atan2(value.z, value.y);
         mathutil_mtxA_rotate_x((result - 0x4000));
         break;
     case 3:
-        fn_8006E294(&value);
-        result = lbl_8006D24C(value.x, value.z);
+        mathutil_mtxA_rigid_inv_tf_origin(&value);
+        result = mathutil_atan2(value.x, value.z);
         mathutil_mtxA_rotate_y(result);
         break;
     default:
@@ -2260,33 +2261,33 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_9CD6C_Vec3;
+} PullVec;
 
-void fn_1_9CD6C(void *arg0, f32 arg1) {
-    fn_1_9CD6C_Vec3 value;
+void background_pull_mtx_toward_view(void *center, f32 radius) {
+    PullVec value;
     f32 x;
     f32 y;
     f32 z;
     f32 squared;
     f32 length;
 
-    lbl_8006E1B0(arg0, &value);
+    mathutil_mtxA_tf_point(center, &value);
     x = value.x;
     y = value.y;
     z = value.z;
     squared = x * x;
     squared += y * y;
     squared += z * z;
-    length = lbl_8006D0B4(squared);
+    length = mathutil_sqrt(squared);
 
-    if (length > 0.01f + arg1) {
-        lbl_8006DB74(lbl_801A6D00->unk_60);
-        lbl_8006D848((length - arg1) / length);
-        lbl_8006DFC4(lbl_801A6D00->unk_60);
+    if (length > 0.01f + radius) {
+        mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
+        mathutil_mtxA_from_scale_uniform((length - radius) / length);
+        mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
     }
 }
 
-void *fn_1_9CE1C(const char *arg0, s32 arg1) {
+void *background_find_model(const char *name, s32 match_type) {
     AvModelArchive *table;
     AvModelEntry *entries;
     s32 found;
@@ -2295,7 +2296,7 @@ void *fn_1_9CE1C(const char *arg0, s32 arg1) {
     s32 input_length;
     s32 entry_length;
 
-    table = lbl_1_bss_384B4;
+    table = background_model_archive;
     if (table == 0) {
         return 0;
     }
@@ -2303,12 +2304,12 @@ void *fn_1_9CE1C(const char *arg0, s32 arg1) {
     entries = table->entries;
     found = 0;
 
-    switch (arg1) {
+    switch (match_type) {
     case 0:
         count = table->count;
         while (count > 0) {
             entry = entries->name;
-            if (fn_8006FC5C(entry, arg0, strlen(arg0)) != 0) {
+            if (mathutil_strn_equal(entry, name, strlen(name)) != 0) {
                 found = 1;
                 break;
             }
@@ -2319,7 +2320,7 @@ void *fn_1_9CE1C(const char *arg0, s32 arg1) {
     case 1:
         count = table->count;
         while (count > 0) {
-            if (fn_8006FC1C(entries->name, arg0) != 0) {
+            if (mathutil_str_equal(entries->name, name) != 0) {
                 found = 1;
                 break;
             }
@@ -2332,9 +2333,9 @@ void *fn_1_9CE1C(const char *arg0, s32 arg1) {
         while (count > 0) {
             entry = entries->name;
             entry_length = strlen(entry);
-            input_length = strlen(arg0);
+            input_length = strlen(name);
             if (input_length <= entry_length &&
-                fn_8006FC5C(entry + (entry_length - input_length), arg0, input_length) != 0) {
+                mathutil_strn_equal(entry + (entry_length - input_length), name, input_length) != 0) {
                 found = 1;
                 break;
             }
@@ -2356,8 +2357,8 @@ typedef struct {
     const char *str;
 } NameFilter;
 
-void fn_1_9CF78(void *arg0, FilterCallback arg1) {
-    static AvModelArchive **tables[] = {&lbl_1_bss_384B4, NULL};
+void background_for_each_named_model(void *name_rules, FilterCallback callback) {
+    static AvModelArchive **tables[] = {&background_model_archive, NULL};
     s32 n;
     u32 idx;
     AvModelEntry *e;
@@ -2382,21 +2383,21 @@ void fn_1_9CF78(void *arg0, FilterCallback arg1) {
         for (; n > 0; n--, e++) {
             s = e->name;
             slen = strlen(s);
-            q = (NameFilter *)arg0;
+            q = (NameFilter *)name_rules;
             for (idx = 0; q->str != 0; idx++, q++) {
                 switch (q->type) {
                 case 0:
-                    res = fn_8006FC5C(s, q->str, strlen(q->str));
+                    res = mathutil_strn_equal(s, q->str, strlen(q->str));
                     break;
                 case 1:
-                    res = fn_8006FC1C(s, q->str);
+                    res = mathutil_str_equal(s, q->str);
                     break;
                 case 2: {
                     s32 len = strlen(q->str);
                     if (len > slen) {
                         res = 0;
                     } else {
-                        res = fn_8006FC5C(s + (slen - len), q->str, len);
+                        res = mathutil_strn_equal(s + (slen - len), q->str, len);
                     }
                     break;
                 }
@@ -2405,7 +2406,7 @@ void fn_1_9CF78(void *arg0, FilterCallback arg1) {
                     break;
                 }
                 if (res != 0) {
-                    ok = arg1(idx, e);
+                    ok = callback(idx, e);
                 }
                 if (ok == 0) {
                     break;
@@ -2423,11 +2424,11 @@ void fn_1_9CF78(void *arg0, FilterCallback arg1) {
 }
 
 
-void fn_1_9D0EC(CourseObject *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*arg3)(s32, CourseObject *)) {
+void background_for_each_named_object(CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*filter)(s32, CourseObject *)) {
     s32 len;
-    s32 (*cb)(s32, CourseObject *) = arg3;
-    BackgroundNameRule *rules = arg2;
-    s32 count = arg1;
+    s32 (*cb)(s32, CourseObject *) = filter;
+    BackgroundNameRule *rules = name_rules;
+    s32 count = object_count;
     s32 i;
     s32 result;
     BackgroundNameRule *r;
@@ -2435,7 +2436,7 @@ void fn_1_9D0EC(CourseObject *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*ar
 
     result = 1;
     while (count > 0) {
-        name = arg0->models->lods->name;
+        name = objects->models->lods->name;
         len = strlen(name);
         r = rules;
         i = 0;
@@ -2443,17 +2444,17 @@ void fn_1_9D0EC(CourseObject *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*ar
             s32 ok;
             switch (r->type) {
             case 0:
-                ok = fn_8006FC5C(name, r->name, strlen(r->name));
+                ok = mathutil_strn_equal(name, r->name, strlen(r->name));
                 break;
             case 1:
-                ok = fn_8006FC1C(name, r->name);
+                ok = mathutil_str_equal(name, r->name);
                 break;
             case 2: {
                 s32 l = strlen(r->name);
                 if (l > len) {
                     ok = 0;
                 } else {
-                    ok = fn_8006FC5C(name + (len - l), r->name, l);
+                    ok = mathutil_strn_equal(name + (len - l), r->name, l);
                 }
                 break;
             }
@@ -2462,7 +2463,7 @@ void fn_1_9D0EC(CourseObject *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*ar
                 break;
             }
             if (ok) {
-                result = cb(i, arg0);
+                result = cb(i, objects);
                 if (!result) {
                     break;
                 }
@@ -2477,70 +2478,70 @@ void fn_1_9D0EC(CourseObject *arg0, s32 arg1, BackgroundNameRule *arg2, s32 (*ar
             break;
         }
         count--;
-        arg0++;
+        objects++;
     }
 }
 
-s32 fn_1_9D230(void) {
-    return (fn_1_9D260() & 0xC) != 0;
+s32 background_is_3p_or_4p(void) {
+    return (background_get_view_count_mask() & 0xC) != 0;
 }
 
-u32 fn_1_9D260(void) {
+u32 background_get_view_count_mask(void) {
     u32 mode;
     u32 result;
 
-    mode = lbl_1_data_2A7E0.unk_88;
+    mode = current_background.view_count;
     if (mode >= 1 && mode <= 4) {
         result = 1 << (mode - 1);
     } else {
         result = 1;
     }
 
-    if (mode == 1 && (s16)fn_1_3F0C8() == 0x2a &&
-        lbl_1_bss_8E51D != 0xa && lbl_1_bss_8E51D != 0x8) {
+    if (mode == 1 && (s16)game_get_submode() == 0x2a &&
+        result_mode != 0xa && result_mode != 0x8) {
         result = 2;
     }
 
     return result;
 }
 
-void fn_1_9D2EC(void) {
-    if (!fn_1_7B074()) {
-        fn_8006FDEC();
-        if (lbl_1_bss_384B8 != 0) {
-            fn_80071718(lbl_1_bss_384B8);
-            lbl_1_bss_384B8 = 0;
+void background_free_model_files(void) {
+    if (!stage_is_file_load_disabled()) {
+        av_frame_wait_draw_done();
+        if (background_texture_list != 0) {
+            av_load_free_texture_list(background_texture_list);
+            background_texture_list = 0;
         }
-        if (lbl_1_bss_384B4 != 0) {
-            fn_800711A8(lbl_1_bss_384B4);
-            lbl_1_bss_384B4 = 0;
+        if (background_model_archive != 0) {
+            av_load_free_model_archive(background_model_archive);
+            background_model_archive = 0;
         }
     }
 }
 
-// Builds the burner's entry pointers from its index list, then finalizes it.
-void fn_1_9D360(Burner *burner, Skeleton *skeleton, u8 *indices) {
+// Builds the joint_model's entry pointers from its index list, then finalizes it.
+void background_draw_joint_model_func(JointModel *joint_model, Skeleton *skeleton, u8 *indices) {
     f32 (**out)[4];
     s32 i;
 
-    out = fn_80077A18();
+    out = av_disp_get_mtx_table();
     i = 0;
-    while (i < burner->count) {
+    while (i < joint_model->count) {
         *out = skeleton->joints[indices[i]].mtx;
         out++;
         i++;
     }
-    fn_80077F8C(burner);
+    av_disp_draw_model(joint_model);
 }
 
-void fn_1_9D3E8(void *arg0, void *arg1, void *arg2) {
-    fn_1_55A84((void (*)(void))fn_1_9D360, arg0, arg1, arg2);
+void background_draw_joint_model(void *model, void *skeleton, void *joint_indices) {
+    objput_draw_model_with_func((void (*)(void))background_draw_joint_model_func, model, skeleton, joint_indices);
 }
 
 
 /* looks up the entry named "M<n>" (n from byte 8 of the animator's +0xC record) in its skeleton's +0x24 table
- * and passes its index to fn_1_4270C, index 0 when there is no such entry */
-static inline void fn_1_9D420_motion(CourseObjectSkeleton *anim) {
+ * and passes its index to skl_set_motion, index 0 when there is no such entry */
+static inline void background_start_named_motion(CourseObjectSkeleton *anim) {
     Skeleton *skel;
     char key[3];
     u32 index;
@@ -2551,14 +2552,14 @@ static inline void fn_1_9D420_motion(CourseObjectSkeleton *anim) {
     key[0] = 'M';
     key[1] = c + '0';
     key[2] = 0;
-    index = game_b_strtable_find(&skel->motions->names, key);
+    index = strtable_find(&skel->motions->names, key);
     if (index == 0xFFFFFFFF) {
         index = 0;
     }
-    fn_1_4270C(skel, 0, index & 0xFFFF);
+    skl_set_motion(skel, 0, index & 0xFFFF);
 }
 
-void fn_1_9D420(CourseObject *obj, s32 count) {
+void background_load_skeletons(CourseObject *obj, s32 count) {
     s32 skl_size;
     s32 mta_size;
     u8 info[0x60];
@@ -2569,80 +2570,80 @@ void fn_1_9D420(CourseObject *obj, s32 count) {
     u32 diff;
     u32 nlen;
     u32 mlen;
-    char *model;
+    char *model_name;
     u16 **skl;
     MotionArchive **mta;
 
-    fn_80006E10("motion");
-    lbl_1_bss_6EA78 = fn_1_4630(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D3);
-    lbl_1_bss_6EA7C = fn_1_4630(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D4);
+    av_file_change_dir("motion");
+    background_motions = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D3);
+    background_skeletons = alloc_zeroed_from_heap(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D4);
     for (i = 0; i < count; i++, obj++) {
         if ((obj->flags & 0x1000) && obj->skeleton != NULL) {
             for (j = 0; j < 5; j++) {
-                name = lbl_1_data_2C830[j].name;
-                model = obj->models->lods->name;
+                name = background_anim_models[j].name;
+                model_name = obj->models->lods->name;
                 nlen = strlen(name);
-                mlen = strlen(model);
+                mlen = strlen(model_name);
                 diff = mlen - nlen;
-                if (((diff == 5 && fn_8006FC5C(&model[mlen - 5], "_SKL0", strlen("_SKL0")) != 0) ||
-                     (diff == 4 && fn_8006FC5C(&model[mlen - 4], "_SKL", strlen("_SKL")) != 0)) &&
-                    fn_8006FC5C(name, model, nlen) != 0) {
-                    skl = (u16 **)lbl_1_bss_6EA7C;
+                if (((diff == 5 && mathutil_strn_equal(&model_name[mlen - 5], "_SKL0", strlen("_SKL0")) != 0) ||
+                     (diff == 4 && mathutil_strn_equal(&model_name[mlen - 4], "_SKL", strlen("_SKL")) != 0)) &&
+                    mathutil_strn_equal(name, model_name, nlen) != 0) {
+                    skl = (u16 **)background_skeletons;
                     if (skl[j] == NULL) {
                         sprintf(path, "%s.skl", name);
-                        if (fn_1_45730(path, info) != 0) {
-                            skl_size = fn_1_45B2C(info);
+                        if (load_open(path, info) != 0) {
+                            skl_size = load_get_size(info);
                             skl_size = (skl_size + 0x1F) & ~0x1F;
-                            skl[j] = fn_1_45D0(__OSCurrHeap, skl_size, "background.c", 0x8F5);
-                            fn_1_458A0(info, skl[j], skl_size, 0);
-                            fn_1_45850(info);
+                            skl[j] = alloc_from_heap(__OSCurrHeap, skl_size, "background.c", 0x8F5);
+                            load_read(info, skl[j], skl_size, 0);
+                            load_close(info);
                         }
                     }
                     if (skl[j] != NULL) {
                         obj->skeleton->kind = j;
                         obj->skeleton->skeleton =
-                            fn_1_45D0(__OSCurrHeap, *skl[j] * sizeof(SkeletonJoint) + sizeof(Skeleton), "background.c", 0x8FC);
-                        fn_1_4247C(obj->skeleton->skeleton, (SkeletonJoint *)(obj->skeleton->skeleton + 1), skl[j]);
+                            alloc_from_heap(__OSCurrHeap, *skl[j] * sizeof(SkeletonJoint) + sizeof(Skeleton), "background.c", 0x8FC);
+                        skl_init(obj->skeleton->skeleton, (SkeletonJoint *)(obj->skeleton->skeleton + 1), skl[j]);
                     }
-                    mta = lbl_1_bss_6EA78;
+                    mta = background_motions;
                     if (mta[j] == NULL) {
                         sprintf(path, "%s_test.mta", name);
-                        if (fn_1_45730(path, info) != 0) {
-                            mta_size = fn_1_45B2C(info);
+                        if (load_open(path, info) != 0) {
+                            mta_size = load_get_size(info);
                             mta_size = (mta_size + 0x1F) & ~0x1F;
-                            mta[j] = fn_1_45D0(__OSCurrHeap, mta_size, "background.c", 0x907);
-                            fn_1_458A0(info, mta[j], mta_size, 0);
-                            fn_1_45850(info);
+                            mta[j] = alloc_from_heap(__OSCurrHeap, mta_size, "background.c", 0x907);
+                            load_read(info, mta[j], mta_size, 0);
+                            load_close(info);
                         }
                     }
                     if (mta[j] != NULL) {
-                        fn_1_426E4(obj->skeleton->skeleton, mta[j]);
-                        fn_1_9D420_motion(obj->skeleton);
+                        skl_set_motion_table(obj->skeleton->skeleton, mta[j]);
+                        background_start_named_motion(obj->skeleton);
                     }
                     break;
                 }
             }
         }
     }
-    fn_80006E10("..");
+    av_file_change_dir("..");
 }
 
 
-void fn_1_9D77C(CourseObject *items, s32 count) {
+void background_free_skeletons(CourseObject *items, s32 count) {
     s32 i;
     MotionArchive **first;
     u16 **second;
 
-    first = lbl_1_bss_6EA78;
-    second = (u16 **)lbl_1_bss_6EA7C;
+    first = background_motions;
+    second = (u16 **)background_skeletons;
 
     for (i = 0; i < 5; i++) {
-        if (lbl_1_bss_6EA78 != 0 && first != 0 && *first != 0) {
-            fn_1_46B4(__OSCurrHeap, *first, "background.c", 0x922);
+        if (background_motions != 0 && first != 0 && *first != 0) {
+            alloc_free_to_heap(__OSCurrHeap, *first, "background.c", 0x922);
             *first = 0;
         }
-        if (lbl_1_bss_6EA7C != 0 && second != 0 && *second != 0) {
-            fn_1_46B4(__OSCurrHeap, *second, "background.c", 0x923);
+        if (background_skeletons != 0 && second != 0 && *second != 0) {
+            alloc_free_to_heap(__OSCurrHeap, *second, "background.c", 0x923);
             *second = 0;
         }
         first++;
@@ -2654,34 +2655,34 @@ void fn_1_9D77C(CourseObject *items, s32 count) {
         if ((items->flags & 0x1000) != 0 &&
             items->skeleton != 0 &&
             items->skeleton->skeleton != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)items->skeleton->skeleton, "background.c", 0x92b);
+            alloc_free_to_heap(__OSCurrHeap, (void *)items->skeleton->skeleton, "background.c", 0x92b);
             items->skeleton->skeleton = 0;
         }
         i++;
         items++;
     }
 
-    if (lbl_1_bss_6EA78 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA78, "background.c", 0x92e);
-        lbl_1_bss_6EA78 = 0;
+    if (background_motions != 0) {
+        alloc_free_to_heap(__OSCurrHeap, background_motions, "background.c", 0x92e);
+        background_motions = 0;
     }
-    if (lbl_1_bss_6EA7C != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA7C, "background.c", 0x92f);
-        lbl_1_bss_6EA7C = 0;
+    if (background_skeletons != 0) {
+        alloc_free_to_heap(__OSCurrHeap, background_skeletons, "background.c", 0x92f);
+        background_skeletons = 0;
     }
 }
 
-s32 fn_1_9D93C(s32 arg0, void **arg1) {
-    if (arg0 == 0) {
-        lbl_1_data_2A7E0.unk_80 = *arg1;
+s32 background_register_start_model(s32 rule_index, void **entry) {
+    if (rule_index == 0) {
+        current_background.board_model = *entry;
     } else {
-        lbl_1_data_2A7E0.unk_7C = *arg1;
+        current_background.grid_model = *entry;
     }
     {
         s32 result;
         result = 0;
-        if (lbl_1_data_2A7E0.unk_80 == 0 ||
-            lbl_1_data_2A7E0.unk_7C == 0) {
+        if (current_background.board_model == 0 ||
+            current_background.grid_model == 0) {
             result = 1;
         }
         return result;
@@ -2689,9 +2690,9 @@ s32 fn_1_9D93C(s32 arg0, void **arg1) {
 }
 
 /* Retail TU .data objects in retail order: MWCC addresses them off one section base
-   lbl_1_data_2A0C0, so the unit defines them; its copy is dropped at integration. */
+   burner_str_oce_lightmap_a, so the unit defines them; its copy is dropped at integration. */
 
-void fn_1_9D994(int arg0) {
+void background_find_start_models(int course_id) {
     static BackgroundNameRule board_rules[] = {
         {1, "S_BOARD"},
         {1, "S_GRID"},
@@ -2704,58 +2705,58 @@ void fn_1_9D994(int arg0) {
     };
     void *table;
 
-    lbl_1_data_2A7E0.unk_80 = 0;
-    lbl_1_data_2A7E0.unk_7C = 0;
+    current_background.board_model = 0;
+    current_background.grid_model = 0;
     table = board_rules;
-    if (arg0 == 0x2b) {
+    if (course_id == 0x2b) {
         table = board2_rules;
     }
-    fn_1_9CF78(table, (FilterCallback)fn_1_9D93C);
+    background_for_each_named_model(table, (FilterCallback)background_register_start_model);
 }
 
 typedef struct {
     u8 pad[0x468];
     f32 value;
-} Fn14F04Result;
+} ColiStateGridView;
 
-void fn_1_9D9E4(void) {
+void background_init_start_grid(void) {
     f32 value;
     s32 offset;
     s32 i;
     s32 count;
-    Fn14F04Result *result;
+    ColiStateGridView *result;
 
     value = 0.0f;
-    lbl_1_data_2A7E0.unk_74 = 1;
-    if (lbl_1_bss_960 == 9) {
-        lbl_1_data_2A7E0.unk_70 = fn_1_86624();
+    current_background.start_board_active = 1;
+    if (mode_current == 9) {
+        current_background.grid_car_count = car_get_count();
     } else {
-        lbl_1_data_2A7E0.unk_70 = 0x1e;
+        current_background.grid_car_count = 0x1e;
     }
 
-    if (lbl_1_bss_3BE0 != 0) {
-        result = (Fn14F04Result *)fn_1_14F04();
-        count = lbl_1_bss_3BE0->segment_count;
+    if (stcoli_data != 0) {
+        result = (ColiStateGridView *)coli_get_state();
+        count = stcoli_data->segment_count;
         if (count > 0) {
             count--;
         } else {
             count = 0;
         }
-        fn_1_17920(count, 1.0f, 0);
+        coli_calc_road_frames(count, 1.0f, 0);
         value = result->value;
     }
 
     i = 0;
     offset = 0;
-    while (i < (s8)lbl_1_data_2A7E0.unk_70) {
-        fn_1_85C58(i, value);
-        lbl_8006DB74(lbl_1_data_2A7E0.unk_78 + offset);
+    while (i < (s8)current_background.grid_car_count) {
+        car_calc_mtxA_from_grid_slot(i, value);
+        mathutil_mtxA_to_mtx(current_background.grid_mtxs + offset);
         offset += 0x30;
         i++;
     }
 }
 
-void fn_1_9DB04(void) {
+void background_draw_start_grid(void) {
     static BackgroundCurveKey keys[5] = {
         {1, 0.0f, 0.0f, 0.0f, 0.0f},
         {1, 3.0f, 0.0f, 0.0f, 0.0f},
@@ -2773,19 +2774,19 @@ void fn_1_9DB04(void) {
     s32 i;
     f32 x;
 
-    if ((s32)lbl_1_data_2A7E0.unk_74 != 0) {
-        x = (f32)(lbl_1_data_2A7E0.unk_1C[0] / 60.0);
+    if ((s32)current_background.start_board_active != 0) {
+        x = (f32)(current_background.frames_f32[0] / 60.0);
         if (x > keys[4].time) {
-            lbl_1_data_2A7E0.unk_74 = 0;
+            current_background.start_board_active = 0;
         }
         angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
-        /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
-        if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
+        /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
+        if (3.0 == x && (s16)game_get_submode() == 0x28) {
             sound_se_play(0xa9091700);
         }
 #else
-        if (3.0 == x && (s16)fn_1_3F0C8() == 0x28 && fn_1_3FC48() == 0) {
+        if (3.0 == x && (s16)game_get_submode() == 0x28 && game_is_rolling_start() == 0) {
             sound_se_play(0xa9091700);
         }
 #endif
@@ -2793,12 +2794,12 @@ void fn_1_9DB04(void) {
         angle = 0;
     }
 
-    for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
+    for (i = 0; i < (s8)current_background.grid_car_count; i++) {
         f32 cmp;
-        lbl_8006DFE8(lbl_1_data_2A7E0.unk_78 + i * 0x30);
-        if (lbl_1_data_2A7E0.unk_7C != 0) {
-            lbl_8006E1B0((u8 *)lbl_1_data_2A7E0.unk_7C + 8, v);
-            cmp = ((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_7C)->unk_14;
+        mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs + i * 0x30);
+        if (current_background.grid_model != 0) {
+            mathutil_mtxA_tf_point((u8 *)current_background.grid_model + 8, v);
+            cmp = ((AvModelCullView *)current_background.grid_model)->radius;
         } else {
             cmp = 0.0f;
             psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
@@ -2814,25 +2815,25 @@ void fn_1_9DB04(void) {
             if (arr[i] > 1.0f) {
                 arr[i] = 1.0f;
             }
-            if (lbl_1_data_2A7E0.unk_7C != 0) {
-                fn_1_55FF0(arr[i]);
-                fn_1_566EC(1, 0x80);
-                fn_1_555D0(lbl_1_data_2A7E0.unk_7C);
-                fn_1_566EC(0, 0);
+            if (current_background.grid_model != 0) {
+                objput_set_alpha(arr[i]);
+                objput_set_dst_alpha(1, 0x80);
+                objput_draw_model_culled_mtxA(current_background.grid_model);
+                objput_set_dst_alpha(0, 0);
             }
         }
     }
 
-    if (lbl_1_data_2A7E0.unk_80 != 0 && (s32)lbl_1_data_2A7E0.unk_74 != 0) {
-        for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
+    if (current_background.board_model != 0 && (s32)current_background.start_board_active != 0) {
+        for (i = 0; i < (s8)current_background.grid_car_count; i++) {
             if (arr[i] <= 0.0f) {
                 continue;
             }
-            lbl_8006DFE8(lbl_1_data_2A7E0.unk_78 + i * 0x30);
-            lbl_8006E0B4(0.0f, 0.05f, 2.75f);
+            mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs + i * 0x30);
+            mathutil_mtxA_translate_xyz(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
-            fn_1_55FF0(arr[i]);
-            fn_1_555D0(lbl_1_data_2A7E0.unk_80);
+            objput_set_alpha(arr[i]);
+            objput_draw_model_culled_mtxA(current_background.board_model);
         }
     }
 }

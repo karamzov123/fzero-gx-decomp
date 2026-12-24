@@ -5,7 +5,7 @@
 
 /* acc += v * s, in place: the paired-single multiply-add of psvec_scale_add with the accumulator as its own
  * destination. One pointer parameter fewer than psvec_scale_add(acc, v, s, acc) means one argument copy fewer
- * in the inlined code; the emitted kernel is the same (fn_1_105CC8). */
+ * in the inlined code; the emitted kernel is the same (rain_spawn_drop). */
 #ifdef __MWERKS__
 static inline void psvec_madd(register void *acc, const register void *v, register f32 s) {
     register f32 axy, vxy, az, vz;

@@ -13,18 +13,18 @@ typedef struct AvFile {
 
 typedef s32 (*AvReadCallback)(DVDFileInfo *info, void *addr, s32 length, s32 offset);
 
-void fn_80006AFC(void);
-void fn_80006B30(AvReadCallback callback);
-BOOL fn_80006B70(const char *path, AvFile *file);
-BOOL fn_80006C2C(s32 entry, AvFile *file);
+void av_file_init(void);
+void av_file_set_read_func(AvReadCallback callback);
+BOOL av_file_open(const char *path, AvFile *file);
+BOOL av_file_fast_open(s32 entry, AvFile *file);
 /* The next five leave their result unset for a resident file, as the original does. */
-s32 fn_80006CE4(AvFile *file);
-s32 fn_80006D1C(AvFile *file, void *addr, s32 length, s32 offset);
-s32 fn_80006DAC(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio);
-u32 fn_80006DE8(AvFile *file);
-u32 fn_80006DFC(AvFile *file);
-void fn_80006E10(const char *path);
-void fn_80006FE0(char *buf, u32 size);
-s32 fn_8000700C(const char *path);
+s32 av_file_close(AvFile *file);
+s32 av_file_read(AvFile *file, void *addr, s32 length, s32 offset);
+s32 av_file_read_async(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio);
+u32 av_file_get_size(AvFile *file);
+u32 av_file_get_start_addr(AvFile *file);
+void av_file_change_dir(const char *path);
+void av_file_get_current_dir(char *buf, u32 size);
+s32 av_file_path_to_entrynum(const char *path);
 
 #endif

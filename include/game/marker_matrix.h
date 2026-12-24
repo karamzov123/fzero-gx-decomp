@@ -8,6 +8,6 @@ typedef struct GMtx {
     f32 m[3][4];
 } GMtx;
 
-extern GMtx lbl_1_bss_7CA58[5];
+extern GMtx ghost_draw_mtxs[5];
 
 #endif

@@ -6,7 +6,7 @@
 #ifdef __MWERKS__
 
 /* fpscr_floor returning f32, converting in place (`fctiw x, x`): retail's stcoli
- * grid lookup (fn_1_20A5C) converts in the input register and turns the result back
+ * grid lookup (coli_find_nearest_sect) converts in the input register and turns the result back
  * into a float before the caller's integer conversion. Kept out of fpscr.h because
  * every inline a header defines shifts MWCC's anonymous literal numbering (@N) in
  * the units that include it, which breaks their recorded pool mappings. */

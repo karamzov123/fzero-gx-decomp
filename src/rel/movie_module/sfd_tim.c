@@ -7,7 +7,7 @@
 typedef void (*SfdTimeCodeFn)(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 
 typedef struct SfdFrameTime {
-    u8 unknown_00[0x14];
+    u8 width_to_picture_type[0x14];
     s32 value;
     s32 scale;
 } SfdFrameTime;
@@ -34,10 +34,10 @@ s32 SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, s32 value, s32 scale);
 void sftim_IsGetFrmTime(SfdHandle *handle, s32 value, s32 scale, s32 *ready, s32 adjustment);
 void SFTIM_InitTtu(SfdTimeUnit *unit, s32 value);
 
-const s32 lbl_12_rodata_E10[9] = { /* SFTIM_prate */
+const s32 SFTIM_prate[9] = { /* SFTIM_prate */
     1, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000
 };
-const SfdTimeCodeFn lbl_12_rodata_E34[9][2] = { /* sftim_tc2time */
+const SfdTimeCodeFn sftim_tc2time[9][2] = { /* sftim_tc2time */
     {0, 0},
     {sftim_Tc2Time23N, sftim_Tc2Time23D},
     {sftim_Tc2TimeN, sftim_Tc2TimeN},
@@ -49,15 +49,15 @@ const SfdTimeCodeFn lbl_12_rodata_E34[9][2] = { /* sftim_tc2time */
     {sftim_Tc2TimeN, sftim_Tc2TimeN}
 };
 
-s32 lbl_12_bss_1B73C; /* sftim_as_pts */
-s32 lbl_12_bss_1B738; /* sftim_a_sample */
-s32 lbl_12_bss_1B734; /* sftim_v_time */
-s32 lbl_12_bss_1B730; /* sftim_v_sample */
+s32 sftim_as_pts; /* sftim_as_pts */
+s32 sftim_a_sample; /* sftim_a_sample */
+s32 sftim_v_time; /* sftim_v_time */
+s32 sftim_v_sample; /* sftim_v_sample */
 
-void SFTIM_Init(SfdTimerLibraryWork *work, s32 source) {
+void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency) {
     work->vsync_count = 0;
-    work->field_04 = 0;
-    work->source = source;
+    work->cleared_word = 0;
+    work->vsync_frequency = vsync_frequency;
 }
 
 void SFTIM_Finish(SfdTimerLibraryWork *work) {
@@ -78,40 +78,40 @@ void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state) {
     SFTIM_InitTtu(&state->maximum_time, -1);
     SFTIM_InitTtu(&state->stream_time, -1);
     SFTIM_InitTtu(&state->video_start_time, -1);
-    SFTIM_InitTtu(&state->elapsed_time, 0x7FFFFFFF);
+    SFTIM_InitTtu(&state->output_start_time, 0x7FFFFFFF);
     state->start_time_value = 0;
     state->start_time_scale = 0;
-    state->field_114 = -1;
+    state->scr_base = -1;
     state->audio_start_pts = -1;
-    state->history_fields[0] = 0;
-    state->history_fields[1] = 0;
-    state->history_fields[2] = 0;
+    state->concat_fields[0] = 0;
+    state->concat_fields[1] = 0;
+    state->concat_fields[2] = 0;
     for (i = 0; i < 32; i++) {
-        state->history_samples[i] = 0;
+        state->concat_times[i] = 0;
     }
-    state->window_enabled = 1;
-    state->window_fields[0] = 0;
-    state->window_fields[1] = 0;
-    state->window_fields[2] = 0;
+    state->total_sample_rate = 1;
+    state->total_fields[0] = 0;
+    state->total_fields[1] = 0;
+    state->total_fields[2] = 0;
     for (i = 0; i < 32; i++) {
-        state->window_samples[i] = 0;
+        state->total_samples[i] = 0;
     }
     state->video_end_value = -5;
     state->video_end_scale = 1;
-    state->field_240 = -5;
-    state->field_244 = 1;
+    state->max_frame_time_value = -5;
+    state->max_frame_time_scale = 1;
     state->current_time_value = -5;
     state->current_time_scale = 1;
     state->interval_last = -5;
     state->interval_estimate = 0x7FFFFFFF;
     state->interval_max = 0;
     state->interval_min = 0x7FFFFFFF;
-    state->field_260 = 0;
+    state->cleared_word_after_interval_min = 0;
     state->video_clock_sample = 0;
     state->speed = 1000;
-    state->field_26C = 0;
-    state->field_270 = 0;
-    state->field_274 = 1;
+    state->force_startable = 0;
+    state->cleared_word_after_force_startable = 0;
+    state->unread_one = 1;
     state->frame_time_repeat_count = 100;
     state->previous_frame_time = -1.0f;
     state->previous_frame_ready = 0;
@@ -217,14 +217,14 @@ static s32 sftim_CallTimeFn(SfdHandle *handle, s32 *value, s32 *scale) {
     s32 source;
     s32 result;
 
-    sflib_Unlock(&token);
+    SFLIB_LockCs(&token);
     source = SFSET_GetCond(handle, 15);
     get_time = timer->time_sources[source];
     if (get_time == 0) {
         get_time = sftim_GetTimeNone;
     }
     result = get_time(handle, value, scale);
-    sflib_Lock(&token);
+    SFLIB_UnlockCs(&token);
     return result;
 }
 
@@ -254,11 +254,11 @@ static void sftim_VbInHn(SfdHandle *handle) {
 }
 
 void SFTIM_VbIn(void) {
-    SfdHandle **handles = lbl_12_bss_7C64.handles;
+    SfdHandle **handles = SFLIB_libwork.handles;
     s32 i;
     SfdHandle *handle;
 
-    lbl_12_bss_7C64.timer_work.vsync_count++;
+    SFLIB_libwork.timer_work.vsync_count++;
     for (i = 0; i < 8; i++) {
         handle = handles[i];
         if (handle != 0) {
@@ -281,10 +281,10 @@ static s32 sftim_CheckStagnant(SfdHandle *handle) {
     if (threshold == 0) {
         return 0;
     }
-    library = &lbl_12_bss_7C64.timer_work;
+    library = &SFLIB_libwork.timer_work;
     if (SFSET_GetCond(handle, 0x47) == 1) {
         elapsed = timer->video_clock_sample - timer->previous_clock_sample;
-        scale = library->source;
+        scale = library->vsync_frequency;
     } else {
         elapsed = timer->current_clock_sample - timer->previous_clock_sample;
         scale = timer->clock_sample_scale;
@@ -297,7 +297,7 @@ static s32 sftim_CheckStagnant(SfdHandle *handle) {
 
 s32 SFTIM_IsStagnant(SfdHandle *handle) {
     if (sftim_CheckStagnant(handle) != 0) {
-        sflib_RecordError(handle, 0xFF000222);
+        SFLIB_SetErr(handle, 0xFF000222);
         return 1;
     }
     return 0;
@@ -310,8 +310,8 @@ s32 SFTIM_GetAudioStartSample(SfdTimerState *state, s32 sample_rate) {
         return -1;
     }
     sample = UTY_MulDiv(state->audio_start_pts, sample_rate, 22500);
-    lbl_12_bss_1B73C = state->audio_start_pts;
-    lbl_12_bss_1B738 = sample;
+    sftim_as_pts = state->audio_start_pts;
+    sftim_a_sample = sample;
     return sample;
 }
 
@@ -320,10 +320,10 @@ s32 SFTIM_GetVideoStartSample(SfdTimerState *state, s32 sample_rate, s32 *active
     s32 scale;
     s32 sample;
 
-    *active = state->elapsed_time.active;
+    *active = state->output_start_time.active;
     if (*active != 0) {
-        value = state->elapsed_time.value;
-        scale = state->elapsed_time.scale;
+        value = state->output_start_time.value;
+        scale = state->output_start_time.scale;
     } else if (state->video_start_time.value >= 0) {
         value = state->video_start_time.value;
         scale = state->video_start_time.scale;
@@ -331,8 +331,8 @@ s32 SFTIM_GetVideoStartSample(SfdTimerState *state, s32 sample_rate, s32 *active
         return -1;
     }
     sample = UTY_MulDiv(value, sample_rate, scale);
-    lbl_12_bss_1B734 = value;
-    lbl_12_bss_1B730 = sample;
+    sftim_v_time = value;
+    sftim_v_sample = sample;
     return sample;
 }
 
@@ -342,15 +342,15 @@ void SFTIM_SetStartTime(SfdTimerState *state, s32 value, s32 scale) {
 }
 
 s32 SFD_GetTime(SfdHandle *handle, s32 *value, s32 *scale) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000121);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000121);
     }
     return SFTIM_GetTimeSub(handle, value, scale);
 }
 
 s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale) {
     SfdTimerState *timer = &handle->timer_state;
-    SfdTimeUnit *elapsed = &timer->elapsed_time;
+    SfdTimeUnit *output_start = &timer->output_start_time;
     s32 result;
 
     result = SFTIM_GetTime(handle, value, scale);
@@ -359,8 +359,8 @@ s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale) {
     }
     if (*scale == timer->start_time_scale) {
         *value += timer->start_time_value;
-    } else if (elapsed->active != 0) {
-        *value += UTY_MulDiv(elapsed->value, *scale, elapsed->scale);
+    } else if (output_start->active != 0) {
+        *value += UTY_MulDiv(output_start->value, *scale, output_start->scale);
     }
     return result;
 }
@@ -393,7 +393,7 @@ s32 sftim_GetTimeVsync(SfdHandle *handle, s32 *value, s32 *scale) {
         return 0;
     }
     *value = handle->timer_state.video_clock_sample;
-    *scale = lbl_12_bss_7C64.timer_work.source;
+    *scale = SFLIB_libwork.timer_work.vsync_frequency;
     return 0;
 }
 
@@ -451,11 +451,11 @@ void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, s32 index) {
 
 void SFTIM_Tc2Time(SfdTimeCode *timecode, s32 *value, s32 *scale) {
     s32 code = timecode->frame_rate_code;
-    s32 rate = lbl_12_rodata_E10[code];
-    SfdTimeCodeFn convert = lbl_12_rodata_E34[code][timecode->drop_frame];
+    s32 rate = SFTIM_prate[code];
+    SfdTimeCodeFn convert = sftim_tc2time[code][timecode->drop_frame];
 
     if (convert == 0) {
-        sflib_RecordError(0, 0xFF000221);
+        SFLIB_SetErr(0, 0xFF000221);
         *value = 0;
         *scale = 1;
         return;
@@ -535,7 +535,7 @@ void SFTIM_Pause(SfdHandle *handle, s32 state) {
         break;
     case 2:
         SFTIM_GetTimeOneFrmVideo(handle, &value, &scale);
-        increment = UTY_MulDiv(lbl_12_bss_7C64.timer_work.source, value, scale);
+        increment = UTY_MulDiv(SFLIB_libwork.timer_work.vsync_frequency, value, scale);
         handle->timer_state.video_clock_sample += increment;
         handle->timer_state.frame_clock += increment;
         increment = UTY_MulDiv(handle->timer_state.clock_sample_scale, value, scale);
@@ -552,7 +552,7 @@ void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale) {
         *scale = 29970;
     } else {
         *value = 1000;
-        *scale = lbl_12_rodata_E10[code];
+        *scale = SFTIM_prate[code];
     }
 }
 
@@ -560,14 +560,14 @@ s32 SFD_GetFps(SfdHandle *handle, s32 *frame_rate) {
     s32 code;
 
     *frame_rate = -1;
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF00011B);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF00011B);
     }
     code = handle->playback_settings.frame_rate_code;
     if (code == 0) {
         return 0;
     }
-    *frame_rate = lbl_12_rodata_E10[code];
+    *frame_rate = SFTIM_prate[code];
     return 0;
 }
 
@@ -581,10 +581,10 @@ s32 SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame_time) {
 s32 SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, s32 value, s32 scale) {
     s32 ready;
 
-    if (handle->conditions_primary[14] != 0) {
+    if (handle->conditions[14] != 0) {
         return 1;
     }
-    sftim_IsGetFrmTime(handle, value, scale, &ready, handle->conditions_primary[44]);
+    sftim_IsGetFrmTime(handle, value, scale, &ready, handle->conditions[44]);
     return ready;
 }
 
@@ -601,7 +601,7 @@ void sftim_IsGetFrmTime(SfdHandle *handle, s32 value, s32 scale, s32 *ready, s32
     float target_time;
     float current_time;
 
-    library = &lbl_12_bss_7C64.timer_work;
+    library = &SFLIB_libwork.timer_work;
     SFTIM_GetTime(handle, &clock_value, &clock_scale);
     if (clock_scale == 1) {
         if (clock_value == -2) {
@@ -611,7 +611,7 @@ void sftim_IsGetFrmTime(SfdHandle *handle, s32 value, s32 scale, s32 *ready, s32
             *ready = 1;
         } else {
             frame_clock = timer->frame_clock;
-            if (SFD_CmpTime(value, scale, frame_clock, library->source) != 0) {
+            if (SFD_CmpTime(value, scale, frame_clock, library->vsync_frequency) != 0) {
                 *ready = 1;
             } else {
                 *ready = 0;
@@ -619,11 +619,11 @@ void sftim_IsGetFrmTime(SfdHandle *handle, s32 value, s32 scale, s32 *ready, s32
         }
         return;
     }
-    clock_rate = library->source;
+    clock_rate = library->vsync_frequency;
     clock_value += (clock_scale * adjustment) / clock_rate;
     target_time = 10000.0f * (float)value / (float)scale;
     current_time = 10000.0f * (float)clock_value / (float)clock_scale;
-    if (handle->conditions_primary[15] != 1) {
+    if (handle->conditions[15] != 1) {
         sftim_JudgeFrmTime(handle, target_time, current_time, ready);
     } else if (target_time <= current_time) {
         *ready = 1;
@@ -637,7 +637,7 @@ static void sftim_JudgeFrmTime(SfdHandle *handle, float target_time, float curre
     float tolerance;
     s32 repeat_count;
 
-    tolerance = handle->conditions_primary[46];
+    tolerance = handle->conditions[46];
     if (current_time + tolerance < target_time) {
         *ready = 0;
     } else if (current_time - tolerance >= target_time) {
@@ -662,7 +662,7 @@ static void sftim_JudgeFrmTime(SfdHandle *handle, float target_time, float curre
 }
 
 static s32 sftim_IsNtscFilm(SfdHandle *handle) {
-    return lbl_12_bss_7C64.timer_work.source == 59940 && handle->playback_settings.frame_rate_code <= 2 &&
+    return SFLIB_libwork.timer_work.vsync_frequency == 59940 && handle->playback_settings.frame_rate_code <= 2 &&
            handle->timer_state.speed == 1000;
 }
 

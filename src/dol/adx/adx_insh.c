@@ -3,15 +3,12 @@
 #include "sofdec/adxt.h"
 
 
-/* --- dol/ADXERR_Init.c --- */
-/* --- dol/ADXERR_Init.c --- */
 void ADXERR_Init(void);
 
-/* --- dol/ADXT_ExecFsSvr.c --- */
-struct fn_80047608_lbl_8017B158 {
-    u32 unk_0;
+struct AdxtFsSvrStep {
+    u32 step;
 };
-extern struct fn_80047608_lbl_8017B158 lbl_8017B158[];
+extern struct AdxtFsSvrStep adxt_fs_server_step[];
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXSTM_ExecServer(void);
@@ -46,11 +43,11 @@ extern void ADXSJE_Stop(AdxSjeHandle *encoder);
 
 extern void ADXSJE_ExecServer(void);
 
-extern unsigned char lbl_8017B160[0x40];
+extern unsigned char adxt_sfa_header_input_buffer[0x40];
 
-extern unsigned char lbl_8017B1A0[0x400];
+extern unsigned char adxt_sfa_header_output_buffer[0x400];
 
-void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int sample_count) {
+void ADXT_InsertHdrSfa(ADXTHandle *adxt, int channels, int sample_rate, int sample_count) {
     SJ *inputs[2];
     SJCK header;
     SJCK destination;
@@ -58,15 +55,15 @@ void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int s
     SJ *destination_stream;
     AdxSjeHandle *encoder;
     ADXSJE_Init();
-    header_stream = SJRBF_Create(lbl_8017B1A0, sizeof(lbl_8017B1A0), 0);
-    inputs[0] = SJMEM_Create(lbl_8017B160, 0x20);
-    inputs[1] = SJMEM_Create(lbl_8017B160 + 0x20, 0x20);
-    destination_stream = decoder->input_sj;
+    header_stream = SJRBF_Create(adxt_sfa_header_output_buffer, sizeof(adxt_sfa_header_output_buffer), 0);
+    inputs[0] = SJMEM_Create(adxt_sfa_header_input_buffer, 0x20);
+    inputs[1] = SJMEM_Create(adxt_sfa_header_input_buffer + 0x20, 0x20);
+    destination_stream = adxt->input_sj;
     encoder = ADXSJE_Create(2, inputs, header_stream);
     ADXSJE_SetConfigSfa(encoder, channels, sample_rate, sample_count);
     ADXSJE_Start(encoder);
     ADXSJE_ExecServer();
-    header_stream->interface->get_chunk(header_stream, 1, sizeof(lbl_8017B1A0), &header);
+    header_stream->interface->get_chunk(header_stream, 1, sizeof(adxt_sfa_header_output_buffer), &header);
     if (header.len == 0) {
         for (;;) {
         }
@@ -87,5 +84,5 @@ void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int s
     ADXSJE_Finish();
 }
 
-unsigned char lbl_8017B1A0[0x400];
-unsigned char lbl_8017B160[0x40];
+unsigned char adxt_sfa_header_output_buffer[0x400];
+unsigned char adxt_sfa_header_input_buffer[0x40];

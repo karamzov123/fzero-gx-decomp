@@ -13,14 +13,14 @@ resolve, not that the game runs: nobody has run a host build.
 
 | Group | Symbols | Used by | What a port does |
 |---|---|---|---|
-| Hardware registers | `__AIRegs` `__DIRegs` `__DSPRegs` `__DVDRegs` `__EXIRegs` `__MEMRegs` `__PIRegs` `__SIRegs` `__VIRegs` `DAT_cc003000` | SDK files only (`dolphin/hw_regs.h`) | Replace the SDK file with the platform's own AI, DVD, DSP, EXI, PAD and VI layer. Do not emulate the registers. |
+| Hardware registers | `__AIRegs` `__DIRegs` `__DSPRegs` `__DVDRegs` `__EXIRegs` `__MEMRegs` `__PIRegs` `__SIRegs` `__VIRegs` `OSResetPIRegs` | SDK files only (`dolphin/hw_regs.h`) | Replace the SDK file with the platform's own AI, DVD, DSP, EXI, PAD and VI layer. Do not emulate the registers. |
 | Graphics FIFO | `GXWGFifo` `__GXWGFifo` | `dolphin/gx.h` `GX_WRITE_*`, `gxutil.c`, `avdisp.c`, `psvec_fifo.h`, `perfdraw.c` | Send the `GX_WRITE_*` macros to the port's command stream. This is the one boundary that game code reaches through inline functions. |
-| OS low memory | `__OSActiveThreadQueue` `__OSBusClock` `__OSCoreClock` `__OSCurrentContext` `__OSCurrentThread` `__OSDeviceCode` `__OSFPUContext` `__OSModuleInfoList` `__OSStringTable` `__OSTVMode` `__OSWirelessPadFixMode` `__EXIProbeStartTime` `__gUnknown800030E3` `DAT_800030e2` `OS_REBOOT_BOOL` `GameChoice` | SDK files | Ordinary variables: `AT_EXTERN T x AT_ADDRESS(a);` is a plain `extern` on a host, so define each once. `DAT_800030e2` and `OS_REBOOT_BOOL` are the same byte. |
-| Boot and reset | `BOOT_REGION_START` `BOOT_REGION_END` `UNK_817FFFF8` `UNK_817FFFFC` | `OS.c`, `OSReboot.c` | Not needed: a port does not reboot into the IPL. |
+| OS low memory | `__OSActiveThreadQueue` `__OSBusClock` `__OSCoreClock` `__OSCurrentContext` `__OSCurrentThread` `__OSDeviceCode` `__OSFPUContext` `__OSModuleInfoList` `__OSStringTable` `__OSTVMode` `__OSWirelessPadFixMode` `__EXIProbeStartTime` `PADGameChoice` `OSResetRebootFlag` `OS_REBOOT_BOOL` `GameChoice` | SDK files | Ordinary variables: `AT_EXTERN T x AT_ADDRESS(a);` is a plain `extern` on a host, so define each once. `OSResetRebootFlag` and `OS_REBOOT_BOOL` are the same byte. |
+| Boot and reset | `BOOT_REGION_START` `BOOT_REGION_END` `OSRebootClearedWord` `OSRebootHotResetCode` | `OS.c`, `OSReboot.c` | Not needed: a port does not reboot into the IPL. |
 | Linker symbols | `__ArenaLo` `__ArenaHi` `_stack_addr` `_stack_end` `_ctors` `_dtors` `_rom_copy_info` `_bss_init_info` | `__start.c`, `OS.c`, `OSThread.c`, runtime | The host's loader does this work. Give `OSInit` an arena from the host allocator. |
 | Exception vectors | `__DBVECTOR` `__OSDBINTSTART` `__OSDBINTEND` `__OSDBJUMPEND` `__OSEVStart` `__OSEVEnd` `__OSEVSetNumber` `__OSSystemCallVectorStart` `__OSSystemCallVectorEnd` | `OS.c`, `OSSync.c` | Labels inside assembly that is copied to low memory. Not needed. |
 | Debugger | `gTRKInterruptVectorTable` `TRKAccessFile` `TRKOpenFile` `TRKCloseFile` `TRKPositionFile` | `src/dol/trk/` | MetroTRK, the devkit debugger. Leave it out. |
-| Assembly function | `fn_8003D4C0` | `ranking_d.c` | Returns `GQR4 ^ GQR5 ^ GQR6 ^ GQR7` (`src/dol/fn_8003D4C0.s`), so its value depends on what the program last wrote to those registers. |
+| Assembly function | `password_get_console_hash` | `ranking_d.c` | Returns `GQR4 ^ GQR5 ^ GQR6 ^ GQR7` (`src/dol/password_get_console_hash.s`), so its value depends on what the program last wrote to those registers. |
 | C library | `sqrtf` `fmaf` | host branches of `msl/math.h` and the fused-multiply helpers | Link libm. |
 | Never called | `ADXSTM_GetNumSctIbuf` | `ADXT_GetIbufRemainTime` in `adx_tlk.c`, which the original linker removed | A body that is never reached, or drop the caller. |
 

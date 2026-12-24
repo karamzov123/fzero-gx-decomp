@@ -29,8 +29,8 @@ typedef struct RainWork {
     GXColor end_color;
 } RainWork;
 
-void fn_1_105AB8(RainWork *rain, s32 view);                                            /* fills a view's lines */
-void fn_1_106084(RainWork *rain, s32 view, f32 brightness, f32 distance, f32 limit);   /* moves them */
-void fn_1_1067A8(RainWork *rain, f32 distance, f32 limit);                             /* draws them */
+void rain_init_view(RainWork *rain, s32 view);                                            /* fills a view's lines */
+void rain_update_view(RainWork *rain, s32 view, f32 brightness, f32 distance, f32 limit);   /* moves them */
+void rain_draw_view(RainWork *rain, f32 distance, f32 limit);                             /* draws them */
 
 #endif

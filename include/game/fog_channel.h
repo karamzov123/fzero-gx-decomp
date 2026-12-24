@@ -12,7 +12,7 @@ typedef struct FogKey {
     u8 g;
     u8 b;
     s8 enabled;
-    s32 unk_10;   /* 0x10: frames into the fade, 0x20 when done */
+    s32 fade_frame;   /* 0x10: frames into the fade, 0x20 when done */
 } FogKey;
 
 /* One view's fog and the preset it is fading to. */
@@ -21,6 +21,6 @@ typedef struct FogChannel {
     struct FogChannel *src;
 } FogChannel;
 
-extern FogChannel lbl_1_bss_6D620[4];
+extern FogChannel stage_view_fogs[4];
 
 #endif

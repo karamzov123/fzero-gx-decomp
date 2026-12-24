@@ -2,17 +2,17 @@
 #include "types.h"
 #include "dolphin/os/OSAlloc.h"
 
-typedef struct AvDispTexObject {
+typedef struct AvTexture {
     u32 flags;
     u16 index;
     u16 pad06;
-    u32 value;
-} AvDispTexObject;
+    u32 object;
+} AvTexture;
 
-typedef struct AvDispTexEntry {
+typedef struct AvTextureList {
     u32 pad00;
-    void *data;
-} AvDispTexEntry;
+    void *entries;
+} AvTextureList;
 
 /* SDK DVDFileInfo. */
 typedef struct DVDFileInfo {
@@ -22,51 +22,51 @@ typedef struct DVDFileInfo {
     void *callback;
 } DVDFileInfo;
 
-DVDFileInfo lbl_8019E210;
+DVDFileInfo av_support_dvd_file;
 
 
-extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
+extern void av_load_init_tex_obj(AvTexture *, void *, AvTextureList *);
 extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
 extern s32 DVDReadPrio(DVDFileInfo *file, void *buffer, s32 length, s32 offset, s32 priority);
 extern BOOL DVDClose(DVDFileInfo *file);
 
-void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {
-    if (obj->flags & 0x00200000) {
-        obj->value = 0;
-    } else if (entry == 0) {
-        obj->value = 0;
+void av_support_init_layer_texture(AvTexture *layer, AvTextureList *list) {
+    if (layer->flags & 0x00200000) {
+        layer->object = 0;
+    } else if (list == 0) {
+        layer->object = 0;
     } else {
-        fn_800718BC(obj, (u8 *)entry->data + obj->index * 16, entry);
+        av_load_init_tex_obj(layer, (u8 *)list->entries + layer->index * 16, list);
     }
 }
 
-void *fn_80071C64(u32 size) {
+void *av_support_default_alloc(u32 size) {
     return OSAllocFromHeap(__OSCurrHeap, size);
 }
 
-void fn_80071C8C(void *ptr) {
+void av_support_default_free(void *ptr) {
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
-DVDFileInfo *fn_80071CB4(void) {
-    return &lbl_8019E210;
+DVDFileInfo *av_support_default_get_handle(void) {
+    return &av_support_dvd_file;
 }
 
-BOOL fn_80071CC0(const char *path, DVDFileInfo *file) {
+BOOL av_support_default_open(const char *path, DVDFileInfo *file) {
     return DVDOpen(path, file);
 }
 
-u32 fn_80071CE0(DVDFileInfo *file) {
+u32 av_support_default_get_size(DVDFileInfo *file) {
     return file->length;
 }
 
-s32 fn_80071CE8(DVDFileInfo *file, void *buffer, s32 length, s32 offset) {
+s32 av_support_default_read(DVDFileInfo *file, void *buffer, s32 length, s32 offset) {
     return DVDReadPrio(file, buffer, length, offset, 2);
 }
 
-BOOL fn_80071D0C(DVDFileInfo *file) {
+BOOL av_support_default_close(DVDFileInfo *file) {
     return DVDClose(file);
 }
 
-void fn_80071D2C(DVDFileInfo *file) {
+void av_support_default_after_close(DVDFileInfo *file) {
 }

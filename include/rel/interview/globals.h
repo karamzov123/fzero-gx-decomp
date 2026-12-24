@@ -8,10 +8,10 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_17_bss_0: .bss size 0x1, referenced by 33 functions, shape {'object': 643}
-extern u8 lbl_17_bss_0;
+// interview_camera_frozen: .bss size 0x1, referenced by 33 functions, shape {'object': 643}
+extern u8 interview_camera_frozen;
 
-// lbl_17_data_0: .data size 0x1A4, referenced by 25 functions, shape {'object': 6}
-extern InterviewCameraMove lbl_17_data_0[5];
+// interview_camera_default: .data size 0x1A4, referenced by 25 functions, shape {'object': 6}
+extern InterviewCameraMove interview_camera_default[5];
 
 #endif  // REL_INTERVIEW_GLOBALS_H

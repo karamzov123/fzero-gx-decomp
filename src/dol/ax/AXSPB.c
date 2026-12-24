@@ -4,20 +4,20 @@
 #include "dolphin/os/OSCache.h"
 #include "dolphin/ax.h"
 
-AXSPB lbl_80164D20 __attribute__((aligned(32))); /* __AXStudio */
+AXSPB __AXStudio __attribute__((aligned(32))); /* __AXStudio */
 
-s32 lbl_801A6B58; /* __AXSpbABS */
-s32 lbl_801A6B54; /* __AXSpbABR */
-s32 lbl_801A6B50; /* __AXSpbABL */
-s32 lbl_801A6B4C; /* __AXSpbAAS */
-s32 lbl_801A6B48; /* __AXSpbAAR */
-s32 lbl_801A6B44; /* __AXSpbAAL */
-s32 lbl_801A6B40; /* __AXSpbAS */
-s32 lbl_801A6B3C; /* __AXSpbAR */
-s32 lbl_801A6B38; /* __AXSpbAL */
+s32 __AXSpbABS; /* __AXSpbABS */
+s32 __AXSpbABR; /* __AXSpbABR */
+s32 __AXSpbABL; /* __AXSpbABL */
+s32 __AXSpbAAS; /* __AXSpbAAS */
+s32 __AXSpbAAR; /* __AXSpbAAR */
+s32 __AXSpbAAL; /* __AXSpbAAL */
+s32 __AXSpbAS; /* __AXSpbAS */
+s32 __AXSpbAR; /* __AXSpbAR */
+s32 __AXSpbAL; /* __AXSpbAL */
 
 uintptr_t __AXGetStudio(void) {
-    return (uintptr_t)&lbl_80164D20;
+    return (uintptr_t)&__AXStudio;
 }
 
 void __AXDepopFade(s32 *hostSum, s32 *dspVolume, s16 *dspDelta) {
@@ -44,34 +44,34 @@ void __AXDepopFade(s32 *hostSum, s32 *dspVolume, s16 *dspDelta) {
 }
 
 void __AXPrintStudio(void) {
-    __AXDepopFade(&lbl_801A6B38, (void *)&lbl_80164D20.dpopLHi, &lbl_80164D20.dpopLDelta);
-    __AXDepopFade(&lbl_801A6B3C, (void *)&lbl_80164D20.dpopRHi, &lbl_80164D20.dpopRDelta);
-    __AXDepopFade(&lbl_801A6B40, (void *)&lbl_80164D20.dpopSHi, &lbl_80164D20.dpopSDelta);
-    __AXDepopFade(&lbl_801A6B44, (void *)&lbl_80164D20.dpopALHi, &lbl_80164D20.dpopALDelta);
-    __AXDepopFade(&lbl_801A6B48, (void *)&lbl_80164D20.dpopARHi, &lbl_80164D20.dpopARDelta);
-    __AXDepopFade(&lbl_801A6B4C, (void *)&lbl_80164D20.dpopASHi, &lbl_80164D20.dpopASDelta);
-    __AXDepopFade(&lbl_801A6B50, (void *)&lbl_80164D20.dpopBLHi, &lbl_80164D20.dpopBLDelta);
-    __AXDepopFade(&lbl_801A6B54, (void *)&lbl_80164D20.dpopBRHi, &lbl_80164D20.dpopBRDelta);
-    __AXDepopFade(&lbl_801A6B58, (void *)&lbl_80164D20.dpopBSHi, &lbl_80164D20.dpopBSDelta);
-    DCFlushRange(&lbl_80164D20, sizeof(lbl_80164D20));
+    __AXDepopFade(&__AXSpbAL, (void *)&__AXStudio.dpopLHi, &__AXStudio.dpopLDelta);
+    __AXDepopFade(&__AXSpbAR, (void *)&__AXStudio.dpopRHi, &__AXStudio.dpopRDelta);
+    __AXDepopFade(&__AXSpbAS, (void *)&__AXStudio.dpopSHi, &__AXStudio.dpopSDelta);
+    __AXDepopFade(&__AXSpbAAL, (void *)&__AXStudio.dpopALHi, &__AXStudio.dpopALDelta);
+    __AXDepopFade(&__AXSpbAAR, (void *)&__AXStudio.dpopARHi, &__AXStudio.dpopARDelta);
+    __AXDepopFade(&__AXSpbAAS, (void *)&__AXStudio.dpopASHi, &__AXStudio.dpopASDelta);
+    __AXDepopFade(&__AXSpbABL, (void *)&__AXStudio.dpopBLHi, &__AXStudio.dpopBLDelta);
+    __AXDepopFade(&__AXSpbABR, (void *)&__AXStudio.dpopBRHi, &__AXStudio.dpopBRDelta);
+    __AXDepopFade(&__AXSpbABS, (void *)&__AXStudio.dpopBSHi, &__AXStudio.dpopBSDelta);
+    DCFlushRange(&__AXStudio, sizeof(__AXStudio));
 }
 
 void __AXSPBInit(void) {
-    lbl_801A6B38 = lbl_801A6B3C = lbl_801A6B40 = lbl_801A6B44 = lbl_801A6B48 = lbl_801A6B4C = lbl_801A6B50 =
-        lbl_801A6B54 = lbl_801A6B58 = 0;
+    __AXSpbAL = __AXSpbAR = __AXSpbAS = __AXSpbAAL = __AXSpbAAR = __AXSpbAAS = __AXSpbABL =
+        __AXSpbABR = __AXSpbABS = 0;
 }
 
 void __AXSPBQuit(void) {
 }
 
 void __AXDepopVoice(AXPB *p) {
-    lbl_801A6B38 += p->dpop.aL;
-    lbl_801A6B44 += p->dpop.aAuxAL;
-    lbl_801A6B50 += p->dpop.aAuxBL;
-    lbl_801A6B3C += p->dpop.aR;
-    lbl_801A6B48 += p->dpop.aAuxAR;
-    lbl_801A6B54 += p->dpop.aAuxBR;
-    lbl_801A6B40 += p->dpop.aS;
-    lbl_801A6B4C += p->dpop.aAuxAS;
-    lbl_801A6B58 += p->dpop.aAuxBS;
+    __AXSpbAL += p->dpop.aL;
+    __AXSpbAAL += p->dpop.aAuxAL;
+    __AXSpbABL += p->dpop.aAuxBL;
+    __AXSpbAR += p->dpop.aR;
+    __AXSpbAAR += p->dpop.aAuxAR;
+    __AXSpbABR += p->dpop.aAuxBR;
+    __AXSpbAS += p->dpop.aS;
+    __AXSpbAAS += p->dpop.aAuxAS;
+    __AXSpbABS += p->dpop.aAuxBS;
 }

@@ -6,50 +6,50 @@
 
 #include "types.h"
 
-typedef struct Sig_ADXT_Stop_AdxSjdHandle Sig_ADXT_Stop_AdxSjdHandle;
-typedef struct Sig_ADXT_Stop_ADXStream Sig_ADXT_Stop_ADXStream;
-typedef struct Sig_ADXT_Stop_AXRNAHandle Sig_ADXT_Stop_AXRNAHandle;
+typedef struct AdxtStopSjdHandle AdxtStopSjdHandle;
+typedef struct AdxtStopStream AdxtStopStream;
+typedef struct AdxtStopRna AdxtStopRna;
 
-typedef struct Sig_ADXT_Stop_SJCK {
+typedef struct AdxtStopSjChunk {
     unsigned char *data;
     int len;
-} Sig_ADXT_Stop_SJCK;
+} AdxtStopSjChunk;
 
-typedef void (*Sig_ADXT_Stop_SJErrorCallback)(void *object, int error);
-typedef struct Sig_ADXT_Stop_SJInterface Sig_ADXT_Stop_SJInterface;
-typedef struct Sig_ADXT_Stop_SJ Sig_ADXT_Stop_SJ;
+typedef void (*AdxtStopSjErrorFunc)(void *object, int error);
+typedef struct AdxtStopSjInterface AdxtStopSjInterface;
+typedef struct AdxtStopSj AdxtStopSj;
 
-struct Sig_ADXT_Stop_SJInterface {
+struct AdxtStopSjInterface {
     void *reserved[3];
-    void (*destroy)(Sig_ADXT_Stop_SJ *sj);
-    const void *(*get_uuid)(Sig_ADXT_Stop_SJ *sj);
-    void (*reset)(Sig_ADXT_Stop_SJ *sj);
-    void (*get_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, int max_size, Sig_ADXT_Stop_SJCK *chunk);
-    void (*unget_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
-    void (*put_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, Sig_ADXT_Stop_SJCK *chunk);
-    int (*get_num_data)(Sig_ADXT_Stop_SJ *sj, int channel);
-    int (*is_get_chunk)(Sig_ADXT_Stop_SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(Sig_ADXT_Stop_SJ *sj, Sig_ADXT_Stop_SJErrorCallback callback, void *object);
+    void (*destroy)(AdxtStopSj *sj);
+    const void *(*get_uuid)(AdxtStopSj *sj);
+    void (*reset)(AdxtStopSj *sj);
+    void (*get_chunk)(AdxtStopSj *sj, int channel, int max_size, AdxtStopSjChunk *chunk);
+    void (*unget_chunk)(AdxtStopSj *sj, int channel, AdxtStopSjChunk *chunk);
+    void (*put_chunk)(AdxtStopSj *sj, int channel, AdxtStopSjChunk *chunk);
+    int (*get_num_data)(AdxtStopSj *sj, int channel);
+    int (*is_get_chunk)(AdxtStopSj *sj, int channel, int size, int *available);
+    void (*entry_error_func)(AdxtStopSj *sj, AdxtStopSjErrorFunc callback, void *object);
 };
 
-struct Sig_ADXT_Stop_SJ {
-    const Sig_ADXT_Stop_SJInterface *interface;
+struct AdxtStopSj {
+    const AdxtStopSjInterface *interface;
 };
 
-typedef struct Sig_ADXT_Stop_ADX_AMP Sig_ADXT_Stop_ADX_AMP;
-typedef struct Sig_ADXT_Stop_LSCObject Sig_ADXT_Stop_LSCObject;
+typedef struct AdxtStopAmp AdxtStopAmp;
+typedef struct AdxtStopLsc AdxtStopLsc;
 
-typedef struct Sig_ADXT_Stop_ADXTHandle {
+typedef struct AdxtStopHandle {
     s8 used;
     s8 status;
     s8 stream_type;
     s8 maximum_channels;
-    Sig_ADXT_Stop_AdxSjdHandle *decoder;
-    Sig_ADXT_Stop_ADXStream *stream;
-    Sig_ADXT_Stop_AXRNAHandle *rna;
-    Sig_ADXT_Stop_SJ *stream_sj;
-    Sig_ADXT_Stop_SJ *input_sj;
-    Sig_ADXT_Stop_SJ *output_sj[2];
+    AdxtStopSjdHandle *decoder;
+    AdxtStopStream *stream;
+    AdxtStopRna *rna;
+    AdxtStopSj *stream_sj;
+    AdxtStopSj *input_sj;
+    AdxtStopSj *output_sj[2];
     u8 *input_buffer;
     s32 input_buffer_size;
     s32 input_extra_size;
@@ -61,18 +61,18 @@ typedef struct Sig_ADXT_Stop_ADXTHandle {
     s16 minimum_buffer_sectors;
     s16 output_volume;
     s16 output_pan[2];
-    s16 field_46;
+    s16 cleared_46;
     s32 maximum_decode_samples;
     s32 loop_count;
     s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
+    s32 cleared_54;
+    s32 cleared_58;
+    s32 cleared_5C;
     s16 error_code;
     u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
+    s32 cleared_64;
+    s16 cleared_68;
+    s16 cleared_6A;
     s8 stream_loop_enabled;
     s8 auto_receiver;
     u8 reserved_6E[2];
@@ -80,13 +80,13 @@ typedef struct Sig_ADXT_Stop_ADXTHandle {
     s8 decoder_ready;
     s8 paused;
     u8 reserved_73;
-    Sig_ADXT_Stop_ADX_AMP *amplifier;
-    Sig_ADXT_Stop_SJ *amplifier_input[2];
-    Sig_ADXT_Stop_SJ *amplifier_output[2];
+    AdxtStopAmp *amplifier;
+    AdxtStopSj *amplifier_input[2];
+    AdxtStopSj *amplifier_output[2];
     s32 time_offset;
     s32 eos_sector;
     s32 loop_sample_count;
-    Sig_ADXT_Stop_LSCObject *linked_stream_controller;
+    AdxtStopLsc *linked_stream_controller;
     s8 link_enabled;
     u8 reserved_99[3];
     u32 playback_time;
@@ -94,11 +94,11 @@ typedef struct Sig_ADXT_Stop_ADXTHandle {
     s32 linked_decoded_samples;
     s8 pending_stream_start;
     u8 reserved_A9[3];
-    u8 *work_end;
+    u8 *filename_buffer;
     const char *pending_filename;
     void *pending_directory;
     s32 pending_file_offset;
     s32 pending_file_sectors;
-} Sig_ADXT_Stop_ADXTHandle;
+} AdxtStopHandle;
 
 #endif  // GAME_MAIN_REL_ADXT_STOP_TYPES_H

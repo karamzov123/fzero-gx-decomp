@@ -17,7 +17,7 @@ extern void ADXSTM_Destroy(ADXStream *stream);
 void ADXF_Close(ADXFFile *file);
 
 /* ADXF_GetFnameRangeEx: the archive, directory and sector range that hold file `flid` of partition `ptid` */
-s32 fn_8004F818(s32 ptid, s32 flid, char *filename, void **directory, s32 *offset, s32 *sector_count) {
+s32 ADXF_GetFnameRangeEx(s32 ptid, s32 flid, char *filename, void **directory, s32 *offset, s32 *sector_count) {
     s32 result;
     u32 *vals;
     s32 i;
@@ -27,10 +27,10 @@ s32 fn_8004F818(s32 ptid, s32 flid, char *filename, void **directory, s32 *offse
     if (ptid < 0 || ptid >= 0x100) {
         ADXERR_CallErrFunc1("E9040828:'ptid' is range outside.");
         result = -3;
-    } else if (lbl_80186768[ptid] == 0) {
+    } else if (adxf_partitions[ptid] == 0) {
         ADXERR_CallErrFunc1("E9040828:'ptid' is range outside.");
         result = -3;
-    } else if (flid < 0 || flid >= lbl_80186768[ptid]->count) {
+    } else if (flid < 0 || flid >= adxf_partitions[ptid]->count) {
         ADXERR_CallErrFunc1("E9040828:'flid' is range outside.");
         result = -3;
     } else {
@@ -44,7 +44,7 @@ s32 fn_8004F818(s32 ptid, s32 flid, char *filename, void **directory, s32 *offse
         return result;
     }
 
-    entry = lbl_80186768[ptid];
+    entry = adxf_partitions[ptid];
     if (entry->type == 1) {
         vals = entry->files.wide.sectors;
         sum = entry->files.wide.first;
@@ -69,24 +69,24 @@ s32 fn_8004F818(s32 ptid, s32 flid, char *filename, void **directory, s32 *offse
 static inline void adxf_SetCmdHstry(s32 command, s32 phase, ADXFFile *file, s32 position,
                                     s32 length) {
     ADXFCommandRecord *history;
-    lbl_80186640 %= 16;
-    history = &lbl_80186664[lbl_80186640];
+    adxf_history_next %= 16;
+    history = &adxf_history[adxf_history_next];
     if (phase == 0) {
-        lbl_80186644[command]++;
+        adxf_command_counts[command]++;
     }
     history->command = command;
     history->phase = phase;
-    history->sequence = lbl_80186644[command];
+    history->sequence = adxf_command_counts[command];
     history->file = file;
     history->position = position;
     history->length = length;
-    lbl_80186640++;
+    adxf_history_next++;
 }
 
 static inline void adxf_CloseSjStm(ADXFFile *file) {
     SJ *stream;
     if (file->sj != 0 && file->sjflag == 0) {
-        if (lbl_80186764 == 1) {
+        if (adxf_ocbi_flag == 1) {
             ADXF_Ocbi(file->buf, file->bsize);
         }
         stream = file->sj;
@@ -116,8 +116,8 @@ void ADXF_ExecServer(void) {
     s32 index;
     ADXCRS_Lock();
     for (index = 0; index < 16; index++) {
-        if (lbl_80186B68[index].used == 1) {
-            adxf_ExecOne(&lbl_80186B68[index]);
+        if (adxf_obj[index].used == 1) {
+            adxf_ExecOne(&adxf_obj[index]);
         }
     }
     ADXCRS_Unlock();
@@ -154,8 +154,8 @@ void ADXF_CloseAll(void) {
     s32 index;
 
     for (index = 0; index < 16; index++) {
-        if (lbl_80186B68[index].used == 1) {
-            ADXF_Close(&lbl_80186B68[index]);
+        if (adxf_obj[index].used == 1) {
+            ADXF_Close(&adxf_obj[index]);
         }
     }
 }

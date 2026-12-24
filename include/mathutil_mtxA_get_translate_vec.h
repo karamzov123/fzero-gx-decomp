@@ -10,10 +10,10 @@
  * mathutil_mtxA_get_translate_cols.h.
  *
  * Evidence (sibling kernels with retail call-site evidence, owner 2026-12-12): this exact
- * six-instruction sequence appears at more than 30 retail main_rel sites (coli fn_1_18784
- * and fn_1_203E4, coli_b fn_1_22F90/2A694/2BF8C, phys fn_1_DE9C4/DF2A4/E2DCC, effect
- * fn_1_59B90/5AF28/5D718/5EB98, background, bg_common, rob, get_line, driver, shadowmap,
- * motasglist_b). At coli fn_1_18784 the C spelling `psvec_set(dst, m[11], m[7], m[3])` cannot
+ * six-instruction sequence appears at more than 30 retail main_rel sites (coli coli_enter_node
+ * and coli_calc_mtxA_on_road, coli_b car_phys_reset/2A694/2BF8C, phys phys_move_obj_by_curves/DF2A4/E2DCC, effect
+ * effect_draw_carstab_srip01/5AF28/5D718/5EB98, background, bg_common, rob, get_line, driver, shadowmap,
+ * motasglist_b). At coli coli_enter_node the C spelling `psvec_set(dst, m[11], m[7], m[3])` cannot
  * match with propagation on: the constant base is forwarded into a late lowering temp and takes
  * r5 where retail's base is a low-numbered web in r6 (capture: v37 vs v88). Passing the base into
  * an asm operand keeps it one web, and the merge must write the loaded x register (one asm

@@ -2,5 +2,5 @@
 
 
 /* --- dol/MWTRACE.c --- */
-void MWTRACE(u32 arg0, ...) {
+void MWTRACE(u32 level, ...) {
 }

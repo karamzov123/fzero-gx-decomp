@@ -6,14 +6,14 @@
 /* Values a story mission hands to the HUD and the background: mission action 17 sets one member at a time and the
  * readers skip the members that are still null. */
 typedef struct HudSource {
-    s32 *unk_0;   /* a mission timer */
-    f32 *unk_4;   /* a car's unk_17C */
-    u8 *unk_8;    /* a car's unk_49C */
-    u8 *unk_C;    /* the mission's course */
-    u32 unk_10;
-    f32 *unk_14;
+    s32 *timer;   /* a mission timer */
+    f32 *speed;   /* a car's unk_17C */
+    u8 *progress;    /* a car's unk_49C */
+    u8 *race_state;    /* the mission's course */
+    u32 speed_target_or_slot;
+    f32 *anim_time_offset;
 } HudSource;
 
-extern HudSource lbl_1_bss_84;
+extern HudSource hud_story_source;
 
 #endif

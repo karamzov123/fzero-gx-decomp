@@ -65,7 +65,7 @@ typedef struct Rob {
     /* 0x018 */ u32 flags;
     /* 0x01C */ MotaList *motion_list;
     /* 0x020 */ void *motion_list_file; /* .mal */
-    /* 0x024 */ s32 unk_24;
+    /* 0x024 */ s32 cleared_24;
     /* 0x028 */ s32 hand_motion;        /* the default motion of each slot */
     /* 0x02C */ s32 face_motion;
     /* 0x030 */ s32 lip_motion;
@@ -101,20 +101,20 @@ CHECK_OFFSET(Rob, character, 0x88);
 CHECK_OFFSET(Rob, slots, 0x148);
 CHECK_OFFSET(Rob, speech, 0x488);
 
-void fn_1_8E728(Rob *rob, u8 color);
-void fn_1_8E4A4(s32 character, u32 lod_mask, u32 color_mask);
-void fn_1_8F198(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
-void fn_1_8F45C(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
-void fn_1_8F494(Rob *rob);
+void rob_set_color(Rob *rob, u8 color);
+void rob_preload(s32 character, u32 lod_mask, u32 color_mask);
+void rob_load(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
+void rob_load_without_arc(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
+void rob_free(Rob *rob);
 void RobExec(void *rob);        /* tasks */
 void RobDispClip(void *rob);
-void fn_1_9250C(Rob *rob);
-void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name);
-void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend);
-char *fn_1_950E8(RobSlot *slot);
-s32 fn_1_95120(RobSlot *slot);
-void fn_1_97204(Rob *rob, const char *name);
-void fn_1_9724C(Rob *rob);
-s16 fn_1_97F1C(Rob *rob, s16 index);
+void rob_draw(Rob *rob);
+void rob_set_motion_by_name(Rob *rob, RobSlot *slot, const char *name);
+void rob_blend_to_motion_by_name(Rob *rob, RobSlot *slot, const char *name, f32 blend);
+char *rob_get_motion_name(RobSlot *slot);
+s32 rob_is_motion_at_end(RobSlot *slot);
+void rob_start_talk(Rob *rob, const char *name);
+void rob_stop_talk(Rob *rob);
+s16 rob_load_lip_archive(Rob *rob, s16 index);
 
 #endif  // GAME_ROB_H

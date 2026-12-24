@@ -15,7 +15,7 @@
 
 
 
-typedef struct Sig_fn_8001CF80_PADStatus {
+typedef struct PADStatusRawView {
     u16 button;
     s8 stickX;
     s8 stickY;
@@ -26,207 +26,205 @@ typedef struct Sig_fn_8001CF80_PADStatus {
     u8 analogA;
     u8 analogB;
     s8 err;
-} Sig_fn_8001CF80_PADStatus;
+} PADStatusRawView;
 
-struct fn_1_1FE8_Arg1 {
-    s8 unk_0; s8 unk_1; s8 unk_2; s8 unk_3;
-    u8 unk_4; u8 unk_5; u8 unk_6; u8 unk_7;
+struct PadAxesView {
+    s8 stickX; s8 stickY; s8 substickX; s8 substickY;
+    u8 triggerLeft; u8 triggerRight; u8 analogA; u8 analogB;
 };
 
-extern void fn_1_15665C(s32 id, s32 index);
-extern void fn_1_156730(s32 index);
+extern void force_effect_init_wheel(s32 id, s32 index);
+extern void force_effect_remove_wheel(s32 index);
 extern void reset_check(void *);
 extern void PADRead(void *);
 extern u32 SIProbe(s32 chan);
-extern s32 fn_8006B294(s32 index, u32 *out);
-extern void fn_8006B470(void *);
+extern s32 LGOpen(s32 index, u32 *out);
+extern void LGRead(void *);
 extern BOOL PADRecalibrate(u32 mask);
 extern int PADReset(u32 mask);
-extern s32 fn_1_3EFA8(void);
-extern u8 pad_get_port_map(u32 arg0);
-extern u32 pad_update_stick_dir(u16 *state, s8 *values, u32 flags);
-extern s8 pad_update_repeat(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3);
-extern void fn_1_15659C();
-extern void pad_poll_raw(Sig_fn_8001CF80_PADStatus *pads);
+extern s32 game_is_paused(void);
+extern u8 pad_get_controller_kind(u32 port);
+extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
+extern s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous);
+extern void force_effect_init();
+extern void pad_poll_raw(PADStatusRawView *pads);
 extern void PADClamp(PADStatus *pads);
 extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
-extern s32 fn_1_3FC28(void);
-extern void pad_update_axes(PadAxes *axes);
-extern void fn_1_F2820(PadControl *controls, u8 *newly, u8 *previous);
-extern void pad_update_all(void);
+extern s32 game_is_replay_enabled(void);
+extern void pad_update_controls(PadAxes *axes);
+extern void replay_update_input(PadControl *controls, u8 *newly, u8 *previous);
+extern void pad_update_repeat(void);
 extern s32 reset_is_requested(void);
 
 
 /* Owned .rodata, .data, .bss for _prolog_b.c */
-const StickPoint lbl_1_rodata_70[8] = {
+const StickPoint pad_default_stick_gate[8] = {
     { 108, 0 }, { 108, 108 }, { 0, 108 }, { -108, 108 },
     { -108, 0 }, { -108, -108 }, { 0, -108 }, { 108, -108 },
 };
 
-const PadConfig lbl_1_rodata_80 = {
+const PadConfig pad_default_config = {
     0x0010, 0x0004, 0x0020, 0x8000, 0x00200000, 0x00100000, 0x80000000, 0x80000000, 0x00000800,
 };
 
-u8 lbl_1_data_2A40[12] __attribute__((aligned(8))) = {
+u8 main_replay_event_str_overtake[12] __attribute__((aligned(8))) = {
     0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-char lbl_1_data_2A4C[5] __attribute__((aligned(4))) = "JUMP";
-char lbl_1_data_2A54[9] __attribute__((aligned(4))) = "ENEMYHIT";
-char lbl_1_data_2A60[8] __attribute__((aligned(8))) = "WALLHIT";
-char lbl_1_data_2A68[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-char lbl_1_data_2A74[6] __attribute__((aligned(4))) = "START";
-char lbl_1_data_2A7C[5] __attribute__((aligned(4))) = "GOAL";
+char main_replay_event_str_jump[5] __attribute__((aligned(4))) = "JUMP";
+char main_replay_event_str_enemyhit[9] __attribute__((aligned(4))) = "ENEMYHIT";
+char main_replay_event_str_wallhit[8] __attribute__((aligned(8))) = "WALLHIT";
+char main_replay_event_str_sidebyside[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
+char main_replay_event_str_start[6] __attribute__((aligned(4))) = "START";
+char main_replay_event_str_goal[5] __attribute__((aligned(4))) = "GOAL";
 struct {
     u8 *names[8];
     u32 pad[6];
-} lbl_1_data_2A88 __attribute__((aligned(8))) = {
+} main_replay_event_names __attribute__((aligned(8))) = {
     {
-    (u8 *)&lbl_1_data_2A40,
-    (u8 *)&lbl_1_data_2A4C,
-    (u8 *)&lbl_1_data_2A54,
-    (u8 *)&lbl_1_data_2A60,
-    (u8 *)&lbl_1_data_2A68,
-    (u8 *)&lbl_1_data_2A74,
-    (u8 *)&lbl_1_data_2A7C,
+    (u8 *)&main_replay_event_str_overtake,
+    (u8 *)&main_replay_event_str_jump,
+    (u8 *)&main_replay_event_str_enemyhit,
+    (u8 *)&main_replay_event_str_wallhit,
+    (u8 *)&main_replay_event_str_sidebyside,
+    (u8 *)&main_replay_event_str_start,
+    (u8 *)&main_replay_event_str_goal,
     (u8 *)"LAP",
     },
     {0},
 };
 
-StickPoint lbl_1_data_2AC0[4][8] __attribute__((aligned(8))) = {
+StickPoint pad_main_stick_gates[4][8] __attribute__((aligned(8))) = {
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
 };
-StickPoint lbl_1_data_2B00[4][8] = {
+StickPoint pad_sub_stick_gates[4][8] = {
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
     { { 75, 0 }, { 53, 53 }, { 0, 75 }, { -53, 53 }, { -75, 0 }, { -53, -53 }, { 0, -75 }, { 53, -53 } },
 };
-StickRange lbl_1_data_2B40[4] __attribute__((aligned(8))) = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
-StickRange lbl_1_data_2B48[4] = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
-StickRange lbl_1_data_2B50[4] __attribute__((aligned(8))) = { { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 } };
-StickRange lbl_1_data_2B58[4] __attribute__((aligned(8))) = { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } };
-u8 lbl_1_data_2B60[4] __attribute__((aligned(8))) = { 1, 1, 1, 1 };
-u8 lbl_1_data_2B64 __attribute__((aligned(4))) = 1;
-u32 lbl_1_data_2B68[4] __attribute__((aligned(8))) = { 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU };
-u8 lbl_1_data_2B78[8] __attribute__((aligned(8))) = { 1, 1, 1, 1, 0, 0, 0, 0 };
+StickRange pad_main_stick_dead_zones[4] __attribute__((aligned(8))) = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
+StickRange pad_sub_stick_dead_zones[4] = { { 8, 8 }, { 8, 8 }, { 8, 8 }, { 8, 8 } };
+StickRange pad_axis_max_ranges[4] __attribute__((aligned(8))) = { { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 }, { 0x78, 0x78 } };
+StickRange pad_axis_dead_zones[4] __attribute__((aligned(8))) = { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } };
+u8 pad_wheel_steering_settings[4] __attribute__((aligned(8))) = { 1, 1, 1, 1 };
+u8 pad_polled_since_retrace __attribute__((aligned(4))) = 1;
+u32 pad_wheel_handles[4] __attribute__((aligned(8))) = { 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU };
+u8 pad_controller_kinds[8] __attribute__((aligned(8))) = { 1, 1, 1, 1, 0, 0, 0, 0 };
 
 
-u32 lbl_1_bss_978 __attribute__((aligned(8))) = 0;
-u32 lbl_1_bss_97C = 0;
-u32 lbl_1_bss_980[4] __attribute__((aligned(8)));
-u16 lbl_1_bss_990[4] __attribute__((aligned(8)));
-PADStatus lbl_1_bss_998[4];
-PADStatus lbl_1_bss_9C8[4] __attribute__((aligned(8)));
-GamePad lbl_1_bss_9F8[4];
-PadPortAxes lbl_1_bss_A48[4];
-PadControl lbl_1_bss_A88[4];
-PadConfig lbl_1_bss_AA0[4][3] __attribute__((aligned(8)));
-PadAxisValues lbl_1_bss_BF0[4];
-PadAnalog lbl_1_bss_C70[4];
-u8 lbl_1_bss_CC0[4] __attribute__((aligned(8)));
-static u8 lbl_1_bss_CC4[4][13];
-static u8 lbl_1_bss_CF8[4][12];
-static u8 lbl_1_bss_D28[4][12];
-GamePad lbl_1_bss_D58 __attribute__((aligned(8)));
-static u8 lbl_1_bss_D6C;
-u8 lbl_1_bss_D70[8] __attribute__((aligned(8)));
+u32 pad_reset_bits __attribute__((aligned(8))) = 0;
+u32 pad_recalibrate_bits = 0;
+u32 pad_si_types[4] __attribute__((aligned(8)));
+u16 pad_retrace_pending_buttons[4] __attribute__((aligned(8)));
+PADStatus pad_raw_status[4];
+PADStatus pad_status[4] __attribute__((aligned(8)));
+GamePad pad_buttons[4];
+PadPortAxes pad_axes[4];
+PadControl pad_controls[4];
+PadConfig pad_configs[4][3] __attribute__((aligned(8)));
+PadAxisValues pad_axis_values[4];
+PadAnalog pad_analog[4];
+u8 pad_new_requests[4] __attribute__((aligned(8)));
+static u8 pad_button_repeat_timers[4][13];
+static u8 pad_axis_repeat_timers[4][12];
+static u8 pad_axis_repeat_levels[4][12];
+GamePad pad_any_buttons __attribute__((aligned(8)));
+static u8 pad_reset_skip_polls;
+u8 pad_wheel_steering_on[8] __attribute__((aligned(8)));
 
 
-extern const struct fn_1_1304_lbl_1_rodata_9C_pool {
-    f32 unk_0;
-} lbl_1_rodata_9C;
+extern const struct PrologUnusedFloatView {
+    f32 unused_float;
+} prolog_unused_float;
 
 
 typedef struct PadSrc {
     u16 button;
     u8 flags;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-    u8 b6;
-    u8 b7;
-    u8 b8;
+    u8 wheel;
+    u8 accel;
+    u8 brake;
+    u8 combined;
+    u8 left_paddle;
+    u8 right_paddle;
     s8 err;
 } PadSrc;
 
 
-#define resetBits lbl_1_bss_978
-#define recalBits lbl_1_bss_97C
-#define siType lbl_1_bss_980
-#define heldButtons lbl_1_bss_990
-#define padReady lbl_1_data_2B64
-#define gbaIds lbl_1_data_2B68
-#define gbaStates lbl_1_data_2B78
+#define resetBits pad_reset_bits
+#define recalBits pad_recalibrate_bits
+#define siType pad_si_types
+#define pending_buttons pad_retrace_pending_buttons
+#define padPolledSinceRetrace pad_polled_since_retrace
 
 /* layout primer: touches the .bss objects in retail order */
 
-void pad_poll_raw(Sig_fn_8001CF80_PADStatus *pads) {
+void pad_poll_raw(PADStatusRawView *pads) {
     s32 i;
     u32 r;
     u32 chan;
     u32 bits;
     u32 t;
-    Sig_fn_8001CF80_PADStatus old[4];
+    PADStatusRawView old[4];
     PadSrc src[4];
     u32 lab_t2;
 
-    fn_80008BA8(old, pads, sizeof(old));
+    mem_util_copy(old, pads, sizeof(old));
     PADRead(pads);
 
     for (i = 0; i < 4; i++) {
         siType[i] = SIProbe(i);
         switch (siType[i]) {
         case 0x08000000:
-            if (gbaIds[i] == -1) {
-                fn_8006B294(i, &gbaIds[i]);
-                fn_1_15665C(gbaIds[i], i);
-                gbaStates[i] = 0;
+            if (pad_wheel_handles[i] == -1) {
+                LGOpen(i, &pad_wheel_handles[i]);
+                force_effect_init_wheel(pad_wheel_handles[i], i);
+                pad_controller_kinds[i] = 0;
             }
             break;
         case 0x09000000:
         case 0x88000000:
         case 0x8B100000:
-            if (gbaStates[i] != 1) {
-                gbaStates[i] = 1;
+            if (pad_controller_kinds[i] != 1) {
+                pad_controller_kinds[i] = 1;
             }
             break;
         case 0x80:
         case 0x8:
         default:
-            if (gbaStates[i] != 0) {
-                if (gbaIds[i] != -1) {
-                    fn_1_156730(i);
-                    gbaIds[i] = -1;
+            if (pad_controller_kinds[i] != 0) {
+                if (pad_wheel_handles[i] != -1) {
+                    force_effect_remove_wheel(i);
+                    pad_wheel_handles[i] = -1;
                 }
-                gbaStates[i] = 0;
+                pad_controller_kinds[i] = 0;
             }
             break;
         }
     }
 
-    if (gbaIds[0] != -1 || gbaIds[1] != -1 || gbaIds[2] != -1 || gbaIds[3] != -1) {
-        fn_8006B470(src);
+    if (pad_wheel_handles[0] != -1 || pad_wheel_handles[1] != -1 || pad_wheel_handles[2] != -1 || pad_wheel_handles[3] != -1) {
+        LGRead(src);
         for (i = 0; i < 4; i++) {
             if (src[i].err != -1) {
                 if (src[i].flags & 8) {
-                    gbaStates[i] = 3;
+                    pad_controller_kinds[i] = 3;
                 } else {
-                    gbaStates[i] = 2;
+                    pad_controller_kinds[i] = 2;
                 }
                 pads[i].button = src[i].button;
-                pads[i].stickX = src[i].b3;
+                pads[i].stickX = src[i].wheel;
                 pads[i].stickY = 0;
                 pads[i].substickX = 0;
                 pads[i].substickY = 0;
-                pads[i].triggerLeft = src[i].b7;
-                pads[i].triggerRight = src[i].b8;
+                pads[i].triggerLeft = src[i].left_paddle;
+                pads[i].triggerRight = src[i].right_paddle;
                 if (src[i].flags & 8) {
-                    pads[i].analogA = 0.392156869f * src[i].b4;
-                    pads[i].analogB = 0.392156869f * src[i].b5;
+                    pads[i].analogA = 0.392156869f * src[i].accel;
+                    pads[i].analogB = 0.392156869f * src[i].brake;
                 } else {
                     pads[i].analogA = 0;
                     pads[i].analogB = 0;
@@ -239,18 +237,18 @@ void pad_poll_raw(Sig_fn_8001CF80_PADStatus *pads) {
     for (i = 0; i < 4; i++) {
         if (pads[i].err == -3) {
             if (old[i].err) {
-                fn_80008BEC(&pads[i], 0, 12);
+                mem_util_set(&pads[i], 0, 12);
             } else {
                 lab_t2 = 12;
-                fn_80008BA8(&pads[i], &old[i], lab_t2);
+                mem_util_copy(&pads[i], &old[i], lab_t2);
             }
         }
     }
 
-    padReady = 1;
+    padPolledSinceRetrace = 1;
     for (i = 0; i < 4; i++) {
-        pads[i].button |= heldButtons[i];
-        heldButtons[i] = 0;
+        pads[i].button |= pending_buttons[i];
+        pending_buttons[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         if (pads[i].err == -1) {
@@ -314,13 +312,13 @@ void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) 
         if (s < 0.0f || t < 0.0f) {
             continue;
         }
-        n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
+        n = s * pad_default_stick_gate[i].x + t * pad_default_stick_gate[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
-        n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
+        n = s * pad_default_stick_gate[i].y + t * pad_default_stick_gate[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
@@ -332,33 +330,33 @@ void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) 
 
 #define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
 
-s8 pad_clamp_axis(s8 arg0, u8 *arg1, u8 *arg2) {
+s8 pad_clamp_axis(s8 axis, u8 *max, u8 *dead) {
     s32 val;
     s32 diff;
     BOOL is_neg;
     u32 total;
     s32 res;
 
-    if (arg0 == 0) {
+    if (axis == 0) {
         return 0;
     }
 
-    if (arg0 < 0) {
-        val = CLAMP(arg0, -arg1[1], 0);
-        if (val >= -arg2[1]) {
+    if (axis < 0) {
+        val = CLAMP(axis, -max[1], 0);
+        if (val >= -dead[1]) {
             return 0;
         }
-        diff = PPC_ABS(val) - arg2[1];
+        diff = PPC_ABS(val) - dead[1];
         is_neg = TRUE;
-        total = arg1[1] - arg2[1];
+        total = max[1] - dead[1];
     } else {
-        val = CLAMP(arg0, 0, arg1[0]);
-        if (val <= arg2[0]) {
+        val = CLAMP(axis, 0, max[0]);
+        if (val <= dead[0]) {
             return 0;
         }
-        diff = val - arg2[0];
+        diff = val - dead[0];
         is_neg = FALSE;
-        total = arg1[0] - arg2[0];
+        total = max[0] - dead[0];
     }
 
     res = (s8)((diff * 100.0f) / total);
@@ -369,86 +367,86 @@ s8 pad_clamp_axis(s8 arg0, u8 *arg1, u8 *arg2) {
 }
 
 void pad_update_analog_bits(u8 *values, u32 flags, u16 *result) {
-    u8 value0;
-    u8 value1;
-    s32 value2;
-    s32 value3;
+    u8 stick_x;
+    u8 stick_y;
+    s32 analog_first;
+    s32 analog_second;
     u32 mask;
     s32 limit;
 
     *result = 0;
     mask = flags & 0xffff;
 
-    value0 = values[2];
-    value1 = values[3];
+    stick_x = values[2];
+    stick_y = values[3];
     limit = (flags & 1) ? -15 : -20;
-    if ((s8)value0 < limit) {
+    if ((s8)stick_x < limit) {
         *result |= 1;
     }
 
     limit = ((mask >> 1) & 1) ? 15 : 20;
-    if ((s8)value0 > limit) {
+    if ((s8)stick_x > limit) {
         *result |= 2;
     }
 
     limit = ((mask >> 2) & 1) ? -15 : -20;
-    if ((s8)value1 < limit) {
+    if ((s8)stick_y < limit) {
         *result |= 4;
     }
 
     limit = ((mask >> 3) & 1) ? 15 : 20;
-    if ((s8)value1 > limit) {
+    if ((s8)stick_y > limit) {
         *result |= 8;
     }
 
-    value0 = values[4];
-    value1 = values[5];
+    stick_x = values[4];
+    stick_y = values[5];
     limit = ((mask >> 4) & 1) ? -15 : -20;
-    if ((s8)value0 < limit) {
+    if ((s8)stick_x < limit) {
         *result |= 16;
     }
 
     limit = ((mask >> 5) & 1) ? 15 : 20;
-    if ((s8)value0 > limit) {
+    if ((s8)stick_x > limit) {
         *result |= 32;
     }
 
     limit = ((mask >> 6) & 1) ? -15 : -20;
-    if ((s8)value1 < limit) {
+    if ((s8)stick_y < limit) {
         *result |= 64;
     }
 
     limit = ((mask >> 7) & 1) ? 15 : 20;
-    if ((s8)value1 > limit) {
+    if ((s8)stick_y > limit) {
         *result |= 128;
     }
 
-    value2 = values[6];
-    value3 = values[7];
+    analog_first = values[6];
+    analog_second = values[7];
     limit = ((mask >> 8) & 1) ? 40 : 80;
-    if (value2 > limit) {
+    if (analog_first > limit) {
         *result |= 256;
     }
 
     limit = ((mask >> 9) & 1) ? 40 : 80;
-    if (value3 > limit) {
+    if (analog_second > limit) {
         *result |= 512;
     }
 
-    value2 = values[8];
-    value3 = values[9];
+    analog_first = values[8];
+    analog_second = values[9];
     limit = ((mask >> 10) & 1) ? 70 : 90;
-    if (value2 > limit) {
+    if (analog_first > limit) {
         *result |= 1024;
     }
 
     limit = ((mask >> 11) & 1) ? 70 : 90;
-    if (value3 > limit) {
+    if (analog_second > limit) {
         *result |= 2048;
     }
 }
 
-u32 pad_update_stick_dir(u16 *state, s8 *values, u32 flags) {
+u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags) {
     u32 result;
     u32 selected;
 
@@ -537,74 +535,74 @@ u32 pad_update_stick_dir(u16 *state, s8 *values, u32 flags) {
 #endif  // GAME_MAIN_REL__PROLOG_TYPES_H
 
 
-const u8 lbl_1_rodata_C4[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 0x14, 0x15 };
+const u8 pad_signed_axis_button_bits[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 0x14, 0x15 };
 
-s8 pad_update_repeat(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3) {
-    u32 v1 = (u16)arg2;
-    s8 v5 = 0;
-    u8 *v7;
-    u16 v2;
-    u32 v6;
-    u32 v3;
-    s32 v0;
-    if ((arg2 >> 15) & 1) return 0;
-    v6 = v1 & 15;
-    if (v6) {
-        v2 = *arg0;
-        v3 = PPC_CNTLZW(v6);
-        while (v6 != 0) {
-            v7 = (u8 *)&lbl_1_rodata_C4[(31-v3)*2];
-            if (BIT_TEST_MSB(v2, v7[0])) v5 -= 25;
-            if (BIT_TEST_MSB(v2, v7[1])) v5 += 25;
-            v6 &= ~(0x80000000U >> v3);
-            v3 = PPC_CNTLZW(v6);
+s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous) {
+    u32 binding_bits = (u16)binding;
+    s8 result = 0;
+    u8 *bit_pair;
+    u16 buttons;
+    u32 button_bits;
+    u32 bit_index;
+    s32 sum;
+    if ((binding >> 15) & 1) return 0;
+    button_bits = binding_bits & 15;
+    if (button_bits) {
+        buttons = *state;
+        bit_index = PPC_CNTLZW(button_bits);
+        while (button_bits != 0) {
+            bit_pair = (u8 *)&pad_signed_axis_button_bits[(31-bit_index)*2];
+            if (BIT_TEST_MSB(buttons, bit_pair[0])) result -= 25;
+            if (BIT_TEST_MSB(buttons, bit_pair[1])) result += 25;
+            button_bits &= ~(0x80000000U >> bit_index);
+            bit_index = PPC_CNTLZW(button_bits);
         }
     }
-    if (v5 != 0) {
-        v0 = arg3 + v5;
-        v5 = (v0 < -100) ? -100 : ((v0 > 100) ? 100 : v0);
+    if (result != 0) {
+        sum = previous + result;
+        result = (sum < -100) ? -100 : ((sum > 100) ? 100 : sum);
     }
-    v1 = arg2 & 0x3f0;
-    if (!v1) return v5;
-    if ((v1 >> 4) & 1) { if (v5 < PPC_ABS(arg1->unk_0)) v5 = arg1->unk_0; }
-    if ((v1 >> 5) & 1) { if (v5 < PPC_ABS(arg1->unk_1)) v5 = arg1->unk_1; }
-    if ((v1 >> 6) & 1) { if (v5 < PPC_ABS(arg1->unk_2)) v5 = arg1->unk_2; }
-    if ((v1 >> 7) & 1) { if (v5 < PPC_ABS(arg1->unk_3)) v5 = arg1->unk_3; }
-    if ((v1 >> 8) & 1) { if (v5 < PPC_ABS(arg1->unk_5 - arg1->unk_4)) v5 = arg1->unk_5 - arg1->unk_4; }
-    if ((v1 >> 9) & 1) { s32 v27 = arg1->unk_6 - arg1->unk_7; if (v5 < PPC_ABS(v27)) v5 = v27; }
-    return v5;
+    binding_bits = binding & 0x3f0;
+    if (!binding_bits) return result;
+    if ((binding_bits >> 4) & 1) { if (result < PPC_ABS(axes->stickX)) result = axes->stickX; }
+    if ((binding_bits >> 5) & 1) { if (result < PPC_ABS(axes->stickY)) result = axes->stickY; }
+    if ((binding_bits >> 6) & 1) { if (result < PPC_ABS(axes->substickX)) result = axes->substickX; }
+    if ((binding_bits >> 7) & 1) { if (result < PPC_ABS(axes->substickY)) result = axes->substickY; }
+    if ((binding_bits >> 8) & 1) { if (result < PPC_ABS(axes->triggerRight - axes->triggerLeft)) result = axes->triggerRight - axes->triggerLeft; }
+    if ((binding_bits >> 9) & 1) { s32 diff = axes->analogA - axes->analogB; if (result < PPC_ABS(diff)) result = diff; }
+    return result;
 }
 
 
 #define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
 
-struct fn_1_1FE8_Arg1;
+struct PadAxesView;
 
-/* Ideal octagonal gate of the control stick. */
+/* Buttons per action: kind, then the bits of the rlwnm shift. */
 
-static const u8 lbl_1_rodata_CC[10][3] = {
+static const u8 pad_action_buttons[10][3] = {
     { 1, 0x1F, 0x1E }, { 1, 0x1D, 0x1C }, { 1, 0x16, 0x17 }, { 1, 0x14, 0x15 }, { 0, 0x1F, 0x1E },
     { 0, 0x1D, 0x1C }, { 0, 0x1B, 0x1A }, { 0, 0x19, 0x18 }, { 0, 0x17, 0x16 }, { 0, 0x14, 0x15 },
 };
 
 
-/* REVIEW NOTE: input_update_buttons, is_pressed, input_update_floats and input_update_replay are inferred. Retail inlines
+/* REVIEW NOTE: pad_update_buttons, is_pressed, pad_update_analog and pad_update_replay are inferred. Retail inlines
    them, so only their code and the order in which they first use the .bss arrays and the 0.1 constant survive. */
 
 /* per port: the button words and the stick bytes */
-static void input_update_buttons(void) {
+static void pad_update_buttons(void) {
     PADStatus *pad;
     GamePad *buttons;
     PadPortAxes *stick;
     u32 port;
 
-    pad_poll_raw((Sig_fn_8001CF80_PADStatus *)lbl_1_bss_998);
-    fn_80008BA8(lbl_1_bss_9C8, lbl_1_bss_998, sizeof(lbl_1_bss_9C8));
-    PADClamp(lbl_1_bss_998);
+    pad_poll_raw((PADStatusRawView *)pad_raw_status);
+    mem_util_copy(pad_status, pad_raw_status, sizeof(pad_status));
+    PADClamp(pad_raw_status);
 
-    pad = lbl_1_bss_998;
-    buttons = lbl_1_bss_9F8;
-    stick = lbl_1_bss_A48;
+    pad = pad_raw_status;
+    buttons = pad_buttons;
+    stick = pad_axes;
     for (port = 0; port < 4; port++) {
         buttons->prev = buttons->held;
         buttons->held.buttons = pad->button;
@@ -628,19 +626,19 @@ static void input_update_buttons(void) {
     }
 }
 
-static inline s8 axis_from_digital(s8 arg0, StickRange *max, StickRange *dead) {
+static inline s8 clamp_wheel_axis(s8 axis, StickRange *max, StickRange *dead) {
     s32 val;
     s32 diff;
     BOOL is_neg;
     u32 total;
     s32 res;
 
-    if (arg0 == 0) {
+    if (axis == 0) {
         return 0;
     }
 
-    if (arg0 < 0) {
-        val = CLAMP(arg0, -max->y, 0);
+    if (axis < 0) {
+        val = CLAMP(axis, -max->y, 0);
         if (val >= -dead->y) {
             return 0;
         }
@@ -648,7 +646,7 @@ static inline s8 axis_from_digital(s8 arg0, StickRange *max, StickRange *dead) {
         is_neg = TRUE;
         total = max->y - dead->y;
     } else {
-        val = CLAMP(arg0, 0, max->x);
+        val = CLAMP(axis, 0, max->x);
         if (val <= dead->x) {
             return 0;
         }
@@ -690,13 +688,13 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRang
         if (s < 0.0f || t < 0.0f) {
             continue;
         }
-        n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
+        n = s * pad_default_stick_gate[i].x + t * pad_default_stick_gate[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
-        n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
+        n = s * pad_default_stick_gate[i].y + t * pad_default_stick_gate[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
@@ -743,7 +741,7 @@ static inline s32 button_direction(u16 *state, u16 flags) {
     bits = flags;
     n = PPC_CNTLZW(bits);
     while (bits != 0) {
-        e = lbl_1_rodata_CC[31 - n];
+        e = pad_action_buttons[31 - n];
         if (e[0] == 0) {
             v = state[1];
         } else {
@@ -785,7 +783,7 @@ static inline BOOL button_combo(u16 *state, PadAxes *axes, u16 flags) {
         v = state[0];
         n = PPC_CNTLZW(bits);
         while (bits != 0) {
-            e = &lbl_1_rodata_C4[(31 - n) * 2];
+            e = &pad_signed_axis_button_bits[(31 - n) * 2];
             if (BIT_TEST_MSB(v, e[0]) && BIT_TEST_MSB(v, e[1])) {
                 return TRUE;
             }
@@ -813,7 +811,7 @@ static inline BOOL button_combo(u16 *state, PadAxes *axes, u16 flags) {
     return FALSE;
 }
 
-void pad_update_axes(PadAxes *axes) {
+void pad_update_controls(PadAxes *axes) {
     u32 i;
     GamePad *buttons;
     PadAxes *out;
@@ -822,23 +820,23 @@ void pad_update_axes(PadAxes *axes) {
     const PadConfig *cfg;
     s32 dir;
 
-    if (fn_1_3EFA8() != 0) {
+    if (game_is_paused() != 0) {
         return;
     }
     out = axes;
-    pad = lbl_1_bss_9C8;
-    buttons = lbl_1_bss_9F8;
-    control = lbl_1_bss_A88;
+    pad = pad_status;
+    buttons = pad_buttons;
+    control = pad_controls;
     for (i = 0; i < 4; i++, pad++, buttons++, control++, out++) {
         if (pad->err == -1) {
-            fn_80008BEC(control, 0, sizeof(PadControl));
-            fn_80008BEC(out, 0, sizeof(PadAxes));
+            mem_util_set(control, 0, sizeof(PadControl));
+            mem_util_set(out, 0, sizeof(PadAxes));
             continue;
         }
         out->triggerLeft = CLAMP(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
         out->triggerRight = CLAMP(pad->triggerRight - 16, 0, 184) * 0.54347825f;
-        if (lbl_1_data_2B78[i] == 2 || lbl_1_data_2B78[i] == 3) {
-            out->stickX = axis_from_digital(pad->stickX, &lbl_1_data_2B50[i], &lbl_1_data_2B58[i]);
+        if (pad_controller_kinds[i] == 2 || pad_controller_kinds[i] == 3) {
+            out->stickX = clamp_wheel_axis(pad->stickX, &pad_axis_max_ranges[i], &pad_axis_dead_zones[i]);
             out->stickY = 0;
             out->substickX = 0;
             out->substickY = 0;
@@ -847,48 +845,48 @@ void pad_update_axes(PadAxes *axes) {
             out->stickY = pad->stickY;
             out->substickX = pad->substickX;
             out->substickY = pad->substickY;
-            stick_to_gate(&out->stickX, &out->stickY, lbl_1_data_2AC0[i], &lbl_1_data_2B40[i]);
-            stick_to_gate(&out->substickX, &out->substickY, lbl_1_data_2B00[i], &lbl_1_data_2B48[i]);
+            stick_to_gate(&out->stickX, &out->stickY, pad_main_stick_gates[i], &pad_main_stick_dead_zones[i]);
+            stick_to_gate(&out->substickX, &out->substickY, pad_sub_stick_gates[i], &pad_sub_stick_dead_zones[i]);
         }
         out->analogA = pad->analogA;
         out->analogB = pad->analogB;
-        switch (pad_get_port_map(i)) {
+        switch (pad_get_controller_kind(i)) {
         default:
-            cfg = &lbl_1_bss_AA0[i][0];
+            cfg = &pad_configs[i][0];
             break;
         case 2:
-            cfg = &lbl_1_bss_AA0[i][1];
+            cfg = &pad_configs[i][1];
             break;
         case 3:
-            cfg = &lbl_1_bss_AA0[i][2];
+            cfg = &pad_configs[i][2];
             break;
         case 4:
-            cfg = &lbl_1_rodata_80;
+            cfg = &pad_default_config;
             break;
         }
-        control->pitch = pad_update_stick_dir(&buttons->held.buttons, (s8 *)out, cfg->stick[0]);
-        control->side = pad_update_stick_dir(&buttons->held.buttons, (s8 *)out, cfg->stick[1]);
-        control->steer = pad_update_repeat(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[0], control->steer);
-        control->brake = pad_update_repeat(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[1], control->brake);
-        control->accel = pad_update_repeat(&buttons->held.buttons, (struct fn_1_1FE8_Arg1 *)out, cfg->button[2], control->accel);
+        control->accel = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[0]);
+        control->brake = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[1]);
+        control->steer = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[0], control->steer);
+        control->slide = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[1], control->slide);
+        control->pitch = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[2], control->pitch);
         control->requests = 0;
-        if (button_held(&buttons->held.buttons, cfg->stick[2])) {
+        if (button_held(&buttons->held.buttons, cfg->button_bindings[2])) {
             control->requests |= 0x80;
         }
-        if (button_held(&buttons->held.buttons, cfg->stick[3])) {
+        if (button_held(&buttons->held.buttons, cfg->button_bindings[3])) {
             control->requests |= 0x20;
         }
-        if (button_held(&buttons->held.buttons, cfg->stick[4])) {
+        if (button_held(&buttons->held.buttons, cfg->button_bindings[4])) {
             control->requests |= 0x40;
         }
-        dir = button_direction(&buttons->held.buttons, cfg->button[3]);
+        dir = button_direction(&buttons->held.buttons, cfg->axis_bindings[3]);
         if (dir > 0) {
             control->requests |= 0x01;
         }
         if (dir < 0) {
             control->requests |= 0x02;
         }
-        if (button_combo(&buttons->held.buttons, out, cfg->button[1])) {
+        if (button_combo(&buttons->held.buttons, out, cfg->axis_bindings[1])) {
             control->requests |= 0x10;
         }
     }
@@ -901,36 +899,36 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef struct {
-u16 enable0;
-u16 enable1;
+u16 held_buttons;
+u16 held_analog;
 u16 pad4;
 u16 pad6;
-u16 held0;
-u16 held1;
+u16 pressed_buttons;
+u16 pressed_analog;
 u16 padC;
 u16 padE;
-u16 out0;
-u16 out1;
-} Fn1_2F04_Bits;
+u16 repeat_buttons;
+u16 repeat_analog;
+} GamePadRepeatView;
 
 /* per port: the record bytes and the stick values as floats */
-static void input_update_floats(PadAxes *src, PADStatus *pad) {
+static void pad_update_analog(PadAxes *src, PADStatus *pad) {
     PadControl *control;
     PadAxisValues *axis;
     PadAnalog *value;
     u32 port;
 
-    control = lbl_1_bss_A88;
-    axis = lbl_1_bss_BF0;
-    value = lbl_1_bss_C70;
+    control = pad_controls;
+    axis = pad_axis_values;
+    value = pad_analog;
     for (port = 0; port < 4; port++) {
         value->steer = control->steer / 100.0f;
+        value->pitch = control->pitch / 100.0f;
+        value->slide = control->slide / 100.0f;
         value->accel = control->accel / 100.0f;
         value->brake = control->brake / 100.0f;
-        value->pitch = control->pitch / 100.0f;
-        value->side = control->side / 100.0f;
         if (pad->err == -1) {
-            fn_80008BEC(axis, 0, sizeof(PadAxisValues));
+            mem_util_set(axis, 0, sizeof(PadAxisValues));
         } else {
             axis->stickX = src->stickX / 100.0f;
             axis->stickY = src->stickY / 100.0f;
@@ -950,9 +948,9 @@ static void input_update_floats(PadAxes *src, PADStatus *pad) {
 }
 
 /* the replay hook records the records or, during playback, overwrites them */
-static void input_update_replay(void) {
-    if (fn_1_3FC28()) {
-        fn_1_F2820(lbl_1_bss_A88, lbl_1_bss_CC0, lbl_1_bss_7EFD8.buttons);
+static void pad_update_replay(void) {
+    if (game_is_replay_enabled()) {
+        replay_update_input(pad_controls, pad_new_requests, replay_state.buttons);
     }
 }
 
@@ -960,72 +958,72 @@ static void input_update_replay(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-void pad_update_all(void) {
-Fn1_2F04_Bits *bits;
+void pad_update_repeat(void) {
+GamePadRepeatView *bits;
 s8 *axes;
 u32 i;
 u8 *t;
 s32 j;
 u32 sh;
-s32 held;
-u8 *t2;
+s32 pressed;
+u8 *repeat_timer;
 u8 *lv;
 u32 mask;
 s32 k;
-s32 held2;
+s32 analog_pressed;
 u8 cur;
 s32 sh2;
 u8 old;
 u8 level;
-bits = (Fn1_2F04_Bits *)(lbl_1_bss_9F8);
-axes = (s8 *)(&lbl_1_bss_A48);
+bits = (GamePadRepeatView *)(pad_buttons);
+axes = (s8 *)(&pad_axes);
 for (i = 0; i < 4; i++, bits++, axes += 16) {
-if (lbl_1_bss_9C8[i].err == -1) {
-fn_80008BEC(bits, 0, 20);
+if (pad_status[i].err == -1) {
+mem_util_set(bits, 0, 20);
 } else {
-t = lbl_1_bss_CC4[i];
+t = pad_button_repeat_timers[i];
 for (j = 0; j < 13; t++, j++) {
 sh = 31 - j;
 if (sh == 24) {
 continue;
 }
-if (BIT_TEST(bits->held0, j) ) {
+if (BIT_TEST(bits->pressed_buttons, j) ) {
 *t = 0;
-held = 1;
+pressed = 1;
 } else {
-held = 0;
+pressed = 0;
 if (*t != 0) {
 (*t)--;
 }
 }
-if (*t != 0 || !BIT_TEST(bits->enable0, j) ) {
-bits->out0 &= ~(0x80000000 >> sh);
+if (*t != 0 || !BIT_TEST(bits->held_buttons, j) ) {
+bits->repeat_buttons &= ~(0x80000000 >> sh);
 } else {
-if (held) {
+if (pressed) {
 *t = 20;
 } else {
 *t = 4;
 }
-bits->out0 |= 0x80000000 >> sh;
+bits->repeat_buttons |= 0x80000000 >> sh;
 }
 }
-t2 = lbl_1_bss_CF8[i];
-lv = lbl_1_bss_D28[i];
-for (k = 0; k < 12; t2++, lv++, k++) {
-if (BIT_TEST(bits->held1, k) ) {
-*t2 = 0;
-held2 = 1;
+repeat_timer = pad_axis_repeat_timers[i];
+lv = pad_axis_repeat_levels[i];
+for (k = 0; k < 12; repeat_timer++, lv++, k++) {
+if (BIT_TEST(bits->pressed_analog, k) ) {
+*repeat_timer = 0;
+analog_pressed = 1;
 } else {
-held2 = 0;
-if (*t2 != 0) {
-(*t2)--;
+analog_pressed = 0;
+if (*repeat_timer != 0) {
+(*repeat_timer)--;
 }
 }
 sh2 = 31 - k;
 mask = 0x80000000 >> sh2;
-bits->out1 &= ~mask;
-cur = *t2;
-if (cur == 0 && BIT_TEST(bits->enable1, k) ) {
+bits->repeat_analog &= ~mask;
+cur = *repeat_timer;
+if (cur == 0 && BIT_TEST(bits->held_analog, k) ) {
 old = *lv;
 switch (sh2) {
 case 31:
@@ -1049,18 +1047,18 @@ level = 72;
 break;
 }
 *lv = level;
-if (held2) {
-*t2 = 20;
+if (analog_pressed) {
+*repeat_timer = 20;
 } else if (level >= 30 && level >= old) {
-if (lbl_1_data_2B78[i] == 1) {
-*t2 = (level * -4 + 340) / 13;
+if (pad_controller_kinds[i] == 1) {
+*repeat_timer = (level * -4 + 340) / 13;
 } else {
-*t2 = (level * -17 + 1350) / 42;
+*repeat_timer = (level * -17 + 1350) / 42;
 }
 } else {
 continue;
 }
-bits->out1 |= mask;
+bits->repeat_analog |= mask;
 }
 }
 }
@@ -1068,20 +1066,20 @@ bits->out1 |= mask;
 }
 
 
-void pad_sync_rumble(void) {
-    u8 *p_lbl_1_bss_978;
-    p_lbl_1_bss_978 = (u8 *)&lbl_1_bss_978;
-    fn_80008BEC((p_lbl_1_bss_978 + 80), 0, 48);
-    fn_80008BEC((p_lbl_1_bss_978 + 32), 0, 48);
-    fn_80008BEC((p_lbl_1_bss_978 + 128), 0, 80);
-    fn_80008BEC((p_lbl_1_bss_978 + 208), 0, 64);
-    fn_80008BEC((p_lbl_1_bss_978 + 272), 0, 24);
-    fn_80008BEC((p_lbl_1_bss_978 + 840), 0, 4);
-    fn_80008BEC((p_lbl_1_bss_978 + 844), 0, 52);
-    fn_80008BEC((p_lbl_1_bss_978 + 896), 0, 48);
-    fn_80008BEC((p_lbl_1_bss_978 + 944), 0, 48);
-    fn_80008BEC((p_lbl_1_bss_978 + 24), 0, 8);
-    fn_1_15659C();
+void pad_init(void) {
+    u8 *pad_bss;
+    pad_bss = (u8 *)&pad_reset_bits;
+    mem_util_set((pad_bss + 80), 0, 48);
+    mem_util_set((pad_bss + 32), 0, 48);
+    mem_util_set((pad_bss + 128), 0, 80);
+    mem_util_set((pad_bss + 208), 0, 64);
+    mem_util_set((pad_bss + 272), 0, 24);
+    mem_util_set((pad_bss + 840), 0, 4);
+    mem_util_set((pad_bss + 844), 0, 52);
+    mem_util_set((pad_bss + 896), 0, 48);
+    mem_util_set((pad_bss + 944), 0, 48);
+    mem_util_set((pad_bss + 24), 0, 8);
+    force_effect_init();
 }
 
 
@@ -1103,36 +1101,36 @@ void pad_sync_rumble(void) {
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one section base */
 
 
-void pad_update_connections(void) {
+void pad_update(void) {
     u8 previous[4];
     PadAxes axes[4];
     u8 *prev;
     PADStatus *raw;
 
-    input_update_buttons();
+    pad_update_buttons();
 
     /* replay mode (rule flag 0x00800000), not paused: the replay keeps last frame's request bits */
-    if (fn_1_3FC28() && !fn_1_3EFA8()) {
+    if (game_is_replay_enabled() && !game_is_paused()) {
         PadControl *control;
         u32 port;
 
-        control = lbl_1_bss_A88;
+        control = pad_controls;
         for (port = 0; port < 4; port++) {
-            lbl_1_bss_7EFD8.buttons[port] = control->requests;
+            replay_state.buttons[port] = control->requests;
             control++;
         }
     }
-    /* each record's request bits before pad_update_axes rebuilds the records */
+    /* each record's request bits before pad_update_controls rebuilds the records */
     prev = previous;
-    previous[0] = lbl_1_bss_A88[0].requests;
-    previous[1] = lbl_1_bss_A88[1].requests;
-    previous[2] = lbl_1_bss_A88[2].requests;
-    previous[3] = lbl_1_bss_A88[3].requests;
-    pad_update_axes(axes);
-    input_update_replay();
+    previous[0] = pad_controls[0].requests;
+    previous[1] = pad_controls[1].requests;
+    previous[2] = pad_controls[2].requests;
+    previous[3] = pad_controls[3].requests;
+    pad_update_controls(axes);
+    pad_update_replay();
 
-    raw = lbl_1_bss_9C8;
-    input_update_floats(axes, raw);
+    raw = pad_status;
+    pad_update_analog(axes, raw);
 
     /* request bits 0x04/0x08: final two control channels past 0.97; .bss 0xCC0[port]: bits newly set */
     {
@@ -1141,16 +1139,16 @@ void pad_update_connections(void) {
         PadControl *control;
         PadAnalog *value;
 
-        control = lbl_1_bss_A88;
-        newly = lbl_1_bss_CC0;
-        value = lbl_1_bss_C70;
+        control = pad_controls;
+        newly = pad_new_requests;
+        value = pad_analog;
         for (port = 0; port < 4; port++, control++) {
-            if (value->pitch > 0.97) {
+            if (value->accel > 0.97) {
                 control->requests |= 0x04;
             } else {
                 control->requests &= ~0x04;
             }
-            if (value->side > 0.97) {
+            if (value->brake > 0.97) {
                 control->requests |= 0x08;
             } else {
                 control->requests &= ~0x08;
@@ -1162,22 +1160,22 @@ void pad_update_connections(void) {
         }
     }
 
-    pad_update_all();
+    pad_update_repeat();
 
     /* .bss 0xD58: every connected port's button words ORed */
-    fn_80008BEC((&lbl_1_bss_D58), 0, sizeof(GamePad));
+    mem_util_set((&pad_any_buttons), 0, sizeof(GamePad));
     {
         GamePad *buttons;
         u32 port;
         u32 k;
 
-        buttons = lbl_1_bss_9F8;
+        buttons = pad_buttons;
         for (port = 0; port < 4; port++) {
             if (raw->err != -1) {
                 /* held, previous, pressed, released, unk_10 */
                 for (k = 0; k < 5; k++) {
-                    ((&lbl_1_bss_D58.held))[k].buttons |= (&buttons->held)[k].buttons;
-                    ((&lbl_1_bss_D58.held))[k].analog |= (&buttons->held)[k].analog;
+                    ((&pad_any_buttons.held))[k].buttons |= (&buttons->held)[k].buttons;
+                    ((&pad_any_buttons.held))[k].analog |= (&buttons->held)[k].analog;
                 }
             }
             raw++;
@@ -1188,13 +1186,13 @@ void pad_update_connections(void) {
 
 
 
-struct fn_1_3920_In {
+struct LGStatusPollView {
     u16 val;
     u8 pad[7];
     u8 flag;
 };
 
-struct fn_1_3920_Out {
+struct PADStatusPollView {
     u16 val;
     u8 pad[8];
     u8 flag;
@@ -1204,35 +1202,35 @@ struct fn_1_3920_Out {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-void pad_update_merged(void) {
+void pad_poll_in_retrace(void) {
     u8 flag;
     u32 *q;
     u32 i;
-    struct fn_1_3920_Out out[4];
-    struct fn_1_3920_In in[4];
+    struct PADStatusPollView out[4];
+    struct LGStatusPollView in[4];
 
     
-    flag = lbl_1_data_2B64;
+    flag = pad_polled_since_retrace;
     if (reset_is_requested() == 0) {
-        lbl_1_data_2B64 = 0;
+        pad_polled_since_retrace = 0;
         if (flag != 0) {
-            lbl_1_bss_D6C = 0;
-        } else if (lbl_1_bss_D6C < 4) {
-            lbl_1_bss_D6C = lbl_1_bss_D6C + 1;
+            pad_reset_skip_polls = 0;
+        } else if (pad_reset_skip_polls < 4) {
+            pad_reset_skip_polls = pad_reset_skip_polls + 1;
         } else {
             PADRead(out);
             i = 0;
-            q = lbl_1_bss_980;
+            q = pad_si_types;
             do {
                 *q = SIProbe(i);
                 i++;
                 q++;
             } while (i < 4);
-            if (lbl_1_data_2B68[0] + 0x10000 != 0xffff
-                    || lbl_1_data_2B68[1] + 0x10000 != 0xffff
-                    || lbl_1_data_2B68[2] + 0x10000 != 0xffff
-                    || lbl_1_data_2B68[3] + 0x10000 != 0xffff) {
-                fn_8006B470(in);
+            if (pad_wheel_handles[0] + 0x10000 != 0xffff
+                    || pad_wheel_handles[1] + 0x10000 != 0xffff
+                    || pad_wheel_handles[2] + 0x10000 != 0xffff
+                    || pad_wheel_handles[3] + 0x10000 != 0xffff) {
+                LGRead(in);
                 for (i = 0; i < 4; i++) {
                     if ((s8)in[i].flag != -1) {
                         out[i].val = in[i].val;
@@ -1246,7 +1244,7 @@ void pad_update_merged(void) {
                 }
             }
             {
-                u16 *m = lbl_1_bss_990;
+                u16 *m = pad_retrace_pending_buttons;
                 m[0] |= out[0].val;
                 m[1] |= out[1].val;
                 m[2] |= out[2].val;
@@ -1258,7 +1256,7 @@ void pad_update_merged(void) {
 }
 
 /* Default bindings of the three controller kinds. */
-const PadConfig lbl_1_rodata_108[3] __attribute__((aligned(8))) = {
+const PadConfig pad_default_config_block[3] __attribute__((aligned(8))) = {
     {{0x0010, 0x0100, 0x0020, 0x0002}, {0x100, 0x200, 0x400, 0x10, 0x800}},
 #if VERSION == VERSION_JPN
     {{0x0010, 0x0100, 0x0002, 0x0008}, {0x100, 0x200, 0x80000000, 0x80000000, 0x800}},
@@ -1268,24 +1266,24 @@ const PadConfig lbl_1_rodata_108[3] __attribute__((aligned(8))) = {
     {{0x0010, 0x0100, 0x0002, 0x0008}, {0x400000, 0x800000, 0x80000000, 0x80000000, 0x100}},
 };
 
-void pad_init_state(void) {
+void pad_reset_configs(void) {
     u32 i;
 
-    fn_80008BEC(lbl_1_bss_AA0, 0, sizeof(lbl_1_bss_AA0));
+    mem_util_set(pad_configs, 0, sizeof(pad_configs));
     i = 0;
     do {
-        fn_80008BA8(lbl_1_bss_AA0[i], (void *)lbl_1_rodata_108, sizeof(lbl_1_rodata_108));
+        mem_util_copy(pad_configs[i], (void *)pad_default_config_block, sizeof(pad_default_config_block));
         i++;
     } while (i < 4);
 }
 
-u8 pad_get_port_map(u32 arg0) {
-    return *((u8 *)&lbl_1_data_2B78 + arg0);
+u8 pad_get_controller_kind(u32 port) {
+    return *((u8 *)&pad_controller_kinds + port);
 }
 
-void pad_reset_rumble_flag(void) {
-    lbl_1_bss_990[0] = 0;
-    lbl_1_bss_990[1] = 0;
-    lbl_1_bss_990[2] = 0;
-    lbl_1_bss_990[3] = 0;
+void pad_clear_pending_buttons(void) {
+    pad_retrace_pending_buttons[0] = 0;
+    pad_retrace_pending_buttons[1] = 0;
+    pad_retrace_pending_buttons[2] = 0;
+    pad_retrace_pending_buttons[3] = 0;
 }

@@ -6,11 +6,11 @@
 /* --- dol/ADXGC_SetAdjsfreqFlg.c --- */
 extern void ADXRNA_SetAdjsfreqFlg(void *rna, s32 enabled);
 
-struct fn_8004ED18_Arg0 {
+struct AdxgcTalkView {
     u8 pad_0[0xC];
-    void *unk_C;
+    void *rna;
 };
 
-void ADXGC_SetAdjsfreqFlg(struct fn_8004ED18_Arg0 *arg0, s32 enabled) {
-    ADXRNA_SetAdjsfreqFlg(arg0->unk_C, enabled);
+void ADXGC_SetAdjsfreqFlg(struct AdxgcTalkView *adxt, s32 enabled) {
+    ADXRNA_SetAdjsfreqFlg(adxt->rna, enabled);
 }

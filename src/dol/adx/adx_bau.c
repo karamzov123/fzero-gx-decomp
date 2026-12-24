@@ -2,7 +2,7 @@
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
-s16 lbl_8012B6F8[256] = {
+s16 adxb_ulaw_table[256] = {
     -32124, -31100, -30076, -29052, -28028, -27004, -25980, -24956,
     -23932, -22908, -21884, -20860, -19836, -18812, -17788, -16764,
     -15996, -15484, -14972, -14460, -13948, -13436, -12924, -12412,
@@ -42,13 +42,13 @@ void ADXB_ExecOneAu16(AdxBasicDecoder *d);
 void *AU_GetInfo(void *header, s32 length, s32 *rate, s32 *channels, s32 *bits, s32 *samples,
                   s32 *codec);
 
-void ADXB_ExecOneAu(AdxBasicDecoder *arg0) {
-    if (arg0->codec_type == 2) {
-        ADXB_ExecOneAuUlaw(arg0);
-    } else if (arg0->codec_type == 1) {
-        ADXB_ExecOneAu8(arg0);
+void ADXB_ExecOneAu(AdxBasicDecoder *decoder) {
+    if (decoder->codec_type == 2) {
+        ADXB_ExecOneAuUlaw(decoder);
+    } else if (decoder->codec_type == 1) {
+        ADXB_ExecOneAu8(decoder);
     } else {
-        ADXB_ExecOneAu16(arg0);
+        ADXB_ExecOneAu16(decoder);
     }
 }
 
@@ -69,12 +69,12 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
             for (i = 0; i < count; i++) {
-                left[i] = lbl_8012B6F8[input[i * 2]];
-                right[i] = lbl_8012B6F8[input[i * 2 + 1]];
+                left[i] = adxb_ulaw_table[input[i * 2]];
+                right[i] = adxb_ulaw_table[input[i * 2 + 1]];
             }
         } else {
             for (i = 0; i < count; i++)
-                left[i] = lbl_8012B6F8[input[i]];
+                left[i] = adxb_ulaw_table[input[i]];
         }
         d->decoded_samples = count;
         d->decoded_data_length = count * d->channel_count;
@@ -208,15 +208,15 @@ s32 ADXB_DecodeHeaderAu(AdxBasicDecoder *d, u8 *input, s32 length) {
     return data_length;
 }
 
-s32 ADXB_CheckAu(const u8 *arg0) {
-    u32 v0;
-    if (memcmp(arg0, ".snd", 4) == 0 ||
-        memcmp(arg0, ".sd", 4) == 0) {
-        v0 = 1;
+s32 ADXB_CheckAu(const u8 *input) {
+    u32 is_match;
+    if (memcmp(input, ".snd", 4) == 0 ||
+        memcmp(input, ".sd", 4) == 0) {
+        is_match = 1;
     } else {
-        v0 = 0;
+        is_match = 0;
     }
-    return v0;
+    return is_match;
 }
 
 #define LE32(p)                                                         \

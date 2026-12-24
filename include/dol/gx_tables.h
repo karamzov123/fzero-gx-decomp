@@ -13,8 +13,8 @@ extern GXRenderModeObj GXMpal480IntDf;
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
-extern GXRenderModeObj *lbl_801A6CF4; /* the render mode in use */
-extern GXRenderModeObj lbl_8019E150;  /* the one in use after the overscan adjustment */
+extern GXRenderModeObj *av_system_render_mode_ptr; /* the render mode in use */
+extern GXRenderModeObj av_system_render_mode;  /* the one in use after the overscan adjustment */
 
 void VIConfigure(const GXRenderModeObj *rm);
 void GXAdjustForOverscan(const GXRenderModeObj *rmin, GXRenderModeObj *rmout, u16 hor, u16 ver);

@@ -296,7 +296,7 @@ FROM = {}; SITE = {}; ROOMY = {}
 STOP = re.compile(r'ppc_intrinsics\.h|\bppc_\w+|\b__\w+Regs\b|PPCWGPipe|__OSCurrHeap|OSSetCurrentHeap|OSCreateHeap'
                   # lengths, file numbers and status codes that one mistyped caller or a reused scratch local feeds
                   r'|^R:fn_80006DE8$|^P:_*CARD\w+:|^R:DVDGetDriveStatus|^P:DVDReadAsyncPrio:4|^R:cvFsTell|^R:MIX|'
-                  r'^R:LSC_Destroy|^P:fn_1_96230:|^R:MPVUMC_|^R:SIReset')
+                  r'^R:LSC_Destroy|^P:rob_load_or_preload_models:|^R:MPVUMC_|^R:SIReset')
 
 
 def addresses(edges):
@@ -343,7 +343,7 @@ def census(ver):
     from concurrent.futures import ThreadPoolExecutor
     files = sorted(str(p) for p in pathlib.Path('src').rglob('*.c')); hits = collections.defaultdict(set)
     with tempfile.TemporaryDirectory() as td:
-        inc = pathlib.Path(td) / 'assets'; inc.mkdir(); (inc / 'lbl_80095EC0.inc').write_text('0')
+        inc = pathlib.Path(td) / 'assets'; inc.mkdir(); (inc / 'boot_picture_image.inc').write_text('0')
         base = ['-std=c11', '-fsyntax-only', '-ffreestanding', f'-DBUILD_VERSION={VER[ver]}', f'-DVERSION_{ver}', '-Iinclude',
                 f'-Ibuild/{ver}/include', f'-I{td}']
         runs = [['gcc', *base, '-Wint-to-pointer-cast', '-Wpointer-to-int-cast'],

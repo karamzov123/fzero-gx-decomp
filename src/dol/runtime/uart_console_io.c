@@ -7,9 +7,9 @@
 /* --- dol/__close_console.c --- */
 /* --- dol/__write_console.c --- */
 extern u32 OSGetConsoleType(void);
-s32 lbl_801A6DE8 __attribute__((aligned(8)));
-extern s32 InitializeUART(u32 arg);
-extern s32 WriteUARTN(const void *arg0, unsigned long arg1);
+s32 uart_console_initialized __attribute__((aligned(8)));
+extern s32 InitializeUART(u32 baud_rate);
+extern s32 WriteUARTN(const void *buf, unsigned long len);
 extern s32 __TRK_write_console(void *handle, void *buffer, size_t *count, void *idle);
 
 static int __init_uart_console(void);
@@ -38,11 +38,11 @@ int __close_console(u32 handle) {
 static int __init_uart_console(void) {
     int result = 0;
 
-    if (lbl_801A6DE8 == 0) {
+    if (uart_console_initialized == 0) {
         result = InitializeUART(0xE100);
 
         if (result == 0) {
-            lbl_801A6DE8 = 1;
+            uart_console_initialized = 1;
         }
     }
 

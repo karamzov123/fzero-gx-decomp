@@ -49,7 +49,7 @@ Measured on **2026-12-19** at `c699a686e` (USA `GFZE01`; objdiff report and
 | Stripped-function stand-ins | 39, counted apart from devices ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
 | Platform boundary (R4, REL source) | 0 hardware-address literals, 0 intrinsic calls |
 | Portable C (R5, REL source) | 295 byte-offset views, 90 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
-| Naming (R7) | 4,977 of 7,384 functions still named `fn_` |
+| Naming (R7) | 0 of 7,384 functions still named `fn_` |
 | Lint | 0 findings |
 
 The binary is finished. The source is not yet complete: matching bytes does not prove the C is
@@ -91,8 +91,7 @@ TU fidelity (R1) and build independence (R3) are done. Remaining work:
    layouts. `tools/consolidate/views_census.py --skip state/r5_deferred.md` lists the clusters.
 4. **Platform boundary** (R4): REL source has no hardware literals or intrinsics left; keep it so.
 5. **Assembly**: keep assembly only where the original was assembly (evidence per function).
-6. **Naming** (R7): replace the 4,977 `fn_` names with names from retail strings, asserts and the
-   F-Zero AX reference build.
+6. **Naming** (R7): every function has a name; correct names where new evidence shows a better one.
 
 Pull requests are welcome; every change must keep the 16-target hash check, lint and the three
 region builds green. Agents may pull and merge open PRs through those gates unless the owner says

@@ -6,11 +6,11 @@
 #include "dolphin/hw_regs.h"
 #include "ppc_intrinsics.h"
 
-extern u32 lbl_801A6BF0;
+extern u32 gx_cpu_fifo;
 
 GXFifoObj*GXGetCPUFifo(void);
 
-extern u32 lbl_801A6BF4;
+extern u32 gx_gp_fifo;
 
 GXFifoObj*GXGetGPFifo(void);
 

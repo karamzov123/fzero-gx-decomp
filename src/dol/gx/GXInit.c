@@ -19,7 +19,7 @@ GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback);
 GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback);
 void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd);
 void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size);
-u32 GXGetTexObjFmt(void *arg0);
+u32 GXGetTexObjFmt(void *obj);
 void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s,
                   GXTexWrapMode wrap_t, GXBool mipmap);
 void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
@@ -192,7 +192,7 @@ static u16 DefaultTexData[] __attribute__((aligned(32))) = {
 #endif
 
 /* Defined ahead of GXResetFuncInfo: initialized .data is laid out in definition order. */
-static GXVtxAttrFmtList lbl_8012AC44[] = {
+static GXVtxAttrFmtList gx_default_vat_list[] = {
     {GX_VA_POS, GX_POS_XYZ, GX_F32, 0},
     {GX_VA_NRM, GX_NRM_XYZ, GX_F32, 0},
     {GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0},
@@ -207,7 +207,7 @@ static GXVtxAttrFmtList lbl_8012AC44[] = {
     {GX_VA_TEX7, GX_TEX_ST, GX_F32, 0},
     {GX_VA_NULL, 0, 0, 0},
 };
-static f32 lbl_8012AD14[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
+static f32 gx_default_proj_data[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
 #if VERSION == VERSION_PAL
 static u32 GXTexRegionAddrTable[] = {
     0x00000, 0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x08000, 0x18000,
@@ -612,7 +612,7 @@ void __GXInitGX(void) {
     }
 
     for (i = GX_VTXFMT0; i < GX_MAX_VTXFMT; i++) {
-        GXSetVtxAttrFmtv(i, lbl_8012AC44);
+        GXSetVtxAttrFmtv(i, gx_default_vat_list);
     }
 
     GXSetLineWidth(6, GX_TO_ZERO);
@@ -643,7 +643,7 @@ void __GXInitGX(void) {
     GXLoadTexMtxImm(identity_mtx, GX_IDENTITY, GX_MTX3x4);
     GXLoadTexMtxImm(identity_mtx, GX_PTIDENTITY, GX_MTX3x4);
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->xfbHeight, 0.0f, 1.0f);
-    GXSetProjectionv(lbl_8012AD14);
+    GXSetProjectionv(gx_default_proj_data);
     GXSetCoPlanar(FALSE);
     GXSetCullMode(GX_CULL_BACK);
     GXSetClipMode(GX_CLIP_ENABLE);

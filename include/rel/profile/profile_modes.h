@@ -14,18 +14,18 @@ typedef void (*ProfileModeCallback)(void);
 
 typedef struct {
     char name[32];
-    ProfileModeCallback enter;
+    ProfileModeCallback init;
     ProfileModeCallback update;
-    ProfileModeCallback leave;
-} ProfileMode;
+    ProfileModeCallback exit;
+} ProfileSubmode;
 
-extern ProfileMode lbl_16_data_82C1C[6];
-extern char lbl_16_data_82D24[12];
-extern char lbl_16_data_82D30[4];
-extern char lbl_16_data_82D34[8];
-extern s32 lbl_16_data_82B00;
-extern s32 lbl_16_data_82B04;
-extern s32 lbl_16_data_82B08[2];
-extern u32 lbl_16_data_82B54[41];
+extern ProfileSubmode profile_submodes[6];
+extern char profile_str_vehicle_dir[12];
+extern char profile_str_parent_dir[4];
+extern char profile_str_rob_exec[8];
+extern s32 profile_disp_event_id;
+extern s32 profile_driver_rob_event;
+extern s32 profile_partner_rob_events[2];
+extern u32 profile_car_bitmap_ids[41];
 
 #endif

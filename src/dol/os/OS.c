@@ -47,7 +47,7 @@ typedef struct BI2Debug {
     int trackLocation;
     int trackSize;
     u32 countryCode;
-    u8 unk[8];
+    u8 unusedAfterCountryCode[8];
     u32 padSpec;
 } BI2Debug;
 
@@ -160,7 +160,7 @@ f64 ZeroF;
 BOOL __OSIsGcam;
 u32 *BI2DebugFlagHolder;
 u32 *BI2DebugFlag;
-OSBootInfo *BootInfo_801A6748;
+OSBootInfo *OSBootInfoPtr;
 
 /* Assembly in the original: the SDK's os.c writes __OSFPRInit as a CodeWarrior asm
  * function (MSR/HID2 access, paired-single and FPSCR initialisation, no compiler frame). */
@@ -248,10 +248,10 @@ void __OSFPRInit(void) {  }
 #endif
 
 u32 OSGetConsoleType() {
-    if (BootInfo_801A6748 == ((void *)0) || BootInfo_801A6748->consoleType == 0) {
+    if (OSBootInfoPtr == ((void *)0) || OSBootInfoPtr->consoleType == 0) {
         return 0x10000002;
     }
-    return BootInfo_801A6748->consoleType;
+    return OSBootInfoPtr->consoleType;
 }
 
 void ClearArena(void) {
@@ -308,7 +308,7 @@ void OSInit(void) {
         PPCDisableSpeculation();
         PPCSetFpNonIEEEMode();
         BI2DebugFlag = 0;
-        BootInfo_801A6748 = (OSBootInfo *)(0x8000 << 16);
+        OSBootInfoPtr = (OSBootInfo *)(0x8000 << 16);
         __DVDLongFileNameFlag = (u32)0;
         DebugInfo = (BI2Debug *)*((u32 *)FZGX_ADDR___OSBI2Pointer);
         if (DebugInfo != ((void *)0)) {
@@ -316,21 +316,21 @@ void OSInit(void) {
             __PADSpec = (u32)DebugInfo->padSpec;
             *((u8 *)FZGX_ADDR___OSBI2DebugFlag) = (u8)*BI2DebugFlag;
             *((u8 *)FZGX_ADDR___OSPadSpecByte) = (u8)__PADSpec;
-        } else if (BootInfo_801A6748->arenaHi) {
+        } else if (OSBootInfoPtr->arenaHi) {
             BI2DebugFlagHolder = (u32 *)*((u8 *)FZGX_ADDR___OSBI2DebugFlag);
             BI2DebugFlag = (u32 *)&BI2DebugFlagHolder;
             __PADSpec = (u32) * ((u8 *)FZGX_ADDR___OSPadSpecByte);
         }
         __DVDLongFileNameFlag = 1;
-        OSSetArenaLo((BootInfo_801A6748->arenaLo == ((void *)0)) ? __ArenaLo
-                                                                 : BootInfo_801A6748->arenaLo);
-        if ((BootInfo_801A6748->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
+        OSSetArenaLo((OSBootInfoPtr->arenaLo == ((void *)0)) ? __ArenaLo
+                                                                 : OSBootInfoPtr->arenaLo);
+        if ((OSBootInfoPtr->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
             (*BI2DebugFlag < 2)) {
             debugArenaLo = (char *)(((uintptr_t)_stack_addr + 0x1f) & ~0x1f);
             OSSetArenaLo(debugArenaLo);
         }
-        OSSetArenaHi((BootInfo_801A6748->arenaHi == ((void *)0)) ? __ArenaHi
-                                                                 : BootInfo_801A6748->arenaHi);
+        OSSetArenaHi((OSBootInfoPtr->arenaHi == ((void *)0)) ? __ArenaHi
+                                                                 : OSBootInfoPtr->arenaHi);
         OSExceptionInit();
         __OSInitSystemCall();
         OSInitAlarm();
@@ -352,11 +352,11 @@ void OSInit(void) {
         OSReport("Kernel built : %s %s\n", VERSION_SELECT("Mar 17 2003", "Jul 23 2003", "Mar 17 2003"),
                  VERSION_SELECT("04:20:41", "11:27:16", "04:20:41"));
         OSReport("Console Type : ");
-        if (BootInfo_801A6748 == ((void *)0) ||
-            (inputConsoleType = BootInfo_801A6748->consoleType) == 0) {
+        if (OSBootInfoPtr == ((void *)0) ||
+            (inputConsoleType = OSBootInfoPtr->consoleType) == 0) {
             inputConsoleType = 0x10000002;
         } else {
-            inputConsoleType = BootInfo_801A6748->consoleType;
+            inputConsoleType = OSBootInfoPtr->consoleType;
         }
         switch (inputConsoleType & 0xF0000000) {
         case 0x00000000:
@@ -387,7 +387,7 @@ void OSInit(void) {
             OSReport("%08x\n", inputConsoleType);
             break;
         }
-        OSReport("Memory %d MB\n", (u32)BootInfo_801A6748->memorySize >> 0x14U);
+        OSReport("Memory %d MB\n", (u32)OSBootInfoPtr->memorySize >> 0x14U);
         OSReport("Arena : 0x%x - 0x%x\n", OSGetArenaLo(), OSGetArenaHi());
         OSRegisterVersion(__OSVersion);
         if (BI2DebugFlag && ((*BI2DebugFlag) >= 2)) {

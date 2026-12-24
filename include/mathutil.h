@@ -15,7 +15,7 @@
 #ifdef __MWERKS__
 
 /* a*a + b*b + c*c in one accumulator register (fmuls; fmadds; fmadds).
- * Validated 2026-11-07 (GC/1.3.2 -O4,p): retail main_rel fn_1_D9224 squares a
+ * Validated 2026-11-07 (GC/1.3.2 -O4,p): retail main_rel bg_san_init_flag squares a
  * literal 0.0f z with `fmadds f1, K, K, f1`, K a pool load. In C, MWCC always folds
  * a product of two constants, so only this asm form keeps the multiply. */
 static inline f32 mathutil_sum_of_sq_3(register f32 a, register f32 b, register f32 c) {

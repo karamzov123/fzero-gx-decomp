@@ -4,8 +4,8 @@
 #include "sofdec/lsc.h"
 
 /* read through a volatile lvalue so the access is not optimised away */
-extern volatile uintptr_t lbl_800922C0[];
-extern s32 lbl_8018AE14[];
+extern volatile uintptr_t lsc_build[];
+extern s32 sjcrs_saved_interrupts[];
 
 extern void LSC_Destroy(void *);
 extern void LSC_CallErrFunc(const char *format, ...);

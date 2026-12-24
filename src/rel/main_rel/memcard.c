@@ -1,23 +1,17 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 /* the TU defines these objects; header declarations are renamed out of the way */
-#define lbl_1_bss_716C0 hdr_bss_716C0
-#define lbl_1_bss_716C8 hdr_bss_716C8
-#define lbl_1_bss_71808 hdr_bss_71808
-#define lbl_1_bss_718B1 hdr_bss_718B1
-#define lbl_1_bss_718B4 hdr_bss_718B4
-#define lbl_1_bss_7730A hdr_bss_7730A
-#define lbl_1_bss_7A380 hdr_bss_7A380
-#define lbl_1_data_35AC8 hdr_data_35AC8
-#define lbl_1_data_3B74C hdr_data_3B74C
-#define lbl_1_data_3C1E4 hdr_data_3C1E4
-#define lbl_1_data_3C7B8 hdr_data_3C7B8
-#define lbl_1_data_3C7C4 hdr_data_3C7C4
-#define lbl_1_data_3C89C hdr_data_3C89C
-#define lbl_1_data_3CF40 hdr_data_3CF40
-#define lbl_1_data_3D108 hdr_data_3D108
-#define lbl_1_data_3D11C hdr_data_3D11C
-#define lbl_1_data_3D124 hdr_data_3D124
+#define memcard_buffers_swapped memcard_buffers_swapped_header_decl
+#define memcard_slots memcard_slots_header_decl
+#define memcard_draw_count memcard_draw_count_header_decl
+#define memcard_last_slot memcard_last_slot_header_decl
+#define memcard_last_result memcard_last_result_header_decl
+#define memcard_game_slot memcard_game_slot_header_decl
+#define memcard_menu_buffer memcard_menu_buffer_header_decl
+#define memcard_unused_u32_04040400 memcard_unused_u32_header_decl
+#define memcard_captions memcard_captions_header_decl
+#define memcard_message_slide_timer memcard_message_slide_timer_header_decl
+#define memcard_default_car_ids memcard_default_car_ids_header_decl
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/course_background.h"
 #include "game/save_data.h"
@@ -58,43 +52,37 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "font.h"
-#undef lbl_1_bss_716C0
-#undef lbl_1_bss_716C8
-#undef lbl_1_bss_71808
-#undef lbl_1_bss_718B1
-#undef lbl_1_bss_718B4
-#undef lbl_1_bss_7730A
-#undef lbl_1_bss_7A380
-#undef lbl_1_data_35AC8
-#undef lbl_1_data_3B74C
-#undef lbl_1_data_3C1E4
-#undef lbl_1_data_3C7B8
-#undef lbl_1_data_3C7C4
-#undef lbl_1_data_3C89C
-#undef lbl_1_data_3CF40
-#undef lbl_1_data_3D108
-#undef lbl_1_data_3D11C
-#undef lbl_1_data_3D124
+#undef memcard_buffers_swapped
+#undef memcard_slots
+#undef memcard_draw_count
+#undef memcard_last_slot
+#undef memcard_last_result
+#undef memcard_game_slot
+#undef memcard_menu_buffer
+#undef memcard_unused_u32_04040400
+#undef memcard_captions
+#undef memcard_message_slide_timer
+#undef memcard_default_car_ids
 
 /* One kind of file the game keeps on a card. */
-typedef struct MemcardKind {
+typedef struct MemcardFileType {
     char name[31];
     u8 index;
     char file[28];
-    u8 unk_3C;
-    u8 unk_3D;
-    u8 unk_3E;
-    u8 caption; /* row of the caption table lbl_1_data_3B74C */
-    u32 unk_40;
-    s32 unk_44;
-    u32 unk_48;
-} MemcardKind;
+    u8 unused_byte;
+    u8 unused_byte_before_version;
+    u8 version;
+    u8 caption; /* row of the caption table memcard_captions */
+    u32 data_size;
+    s32 transfer_offset;
+    u32 transfer_size;
+} MemcardFileType;
 
 /* A file as it is on the card. */
 typedef struct MemcardFile {
     u16 checksum;             /* 0x0000: of everything after it */
     u8 type;                  /* 0x0002 */
-    u8 version;               /* 0x0003: must equal MemcardKind.unk_3E */
+    u8 version;               /* 0x0003: must equal MemcardFileType.unk_3E */
     char title[0x20];         /* 0x0004: what the console shows, and the comment under it */
     char comment[0x3C];       /* 0x0024 */
     u8 banner[0x1800];        /* 0x0060 */
@@ -104,7 +92,7 @@ typedef struct MemcardFile {
 
 /* A file's data on its way to or from a card, and the state of the request that moves it. */
 typedef struct CardWork {
-    u8 unk_0;
+    u8 file_type;
     u8 selection;             /* 0x01: highlighted answer while the task asks a question */
     u16 timeout;              /* 0x02: frames left for the operation, 0 when it is done */
     s32 result;               /* 0x04: CARD result code, or the answer to a question */
@@ -120,16 +108,16 @@ typedef struct CardWork {
         };
     };
     CARDStat stat;            /* 0x20 */
-    const MemcardKind *kind;  /* 0x8C */
+    const MemcardFileType *kind;  /* 0x8C */
     u8 *dest;                 /* 0x90: where a load puts the data */
     MemcardFile *buffer;      /* 0x94: the file as it is on the card */
     char fileName[0x20];      /* 0x98: without its extension */
     u32 dataSize;             /* 0xB8 */
     char newName[0x20];       /* 0xBC: likewise, for a rename */
-    MemcardFile *verifyBuffer; /* 0xDC: what was read back to check a write */
-    u32 unk_E0;
-    u32 unk_E4;
-    u32 unk_E8;
+    MemcardFile *fileBuffer; /* 0xDC: what was read back to check a write */
+    u32 transfer_offset;
+    u32 transfer_size;
+    u32 file_types;
 } CardWork;
 
 CHECK_SIZE(CardWork, 0xF0);
@@ -137,37 +125,37 @@ CHECK_SIZE(CardWork, 0xF0);
 /* The state machine of one card slot. */
 typedef struct CardTask {
     u8 chan;                  /* 0x00 */
-    s8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 mounted;               /* 0x07 */
-    s16 unk_8;
-    s16 unk_A;
-    void *workArea;           /* 0x0C: the CARD library's, while the card is mounted */
+    s8 probe_result;
+    u8 mode;
+    u8 submode_request;
+    u8 submode;
+    u8 prev_submode;
+    u8 retry_submode;
+    u8 detached;               /* 0x07 */
+    s16 message_row;
+    s16 sub_message_row;
+    void *workArea;           /* 0x0C: the CARD library's, while the card is detached */
     CARDFileInfo fileInfo;    /* 0x10 */
     CardWork *work;           /* 0x24 */
-    s8 unk_28;
-    u8 unk_29;
+    s8 delay_timer;
+    u8 unused_byte;
     u8 flags;                 /* 0x2A */
-    s8 unk_2B;
-    u8 unk_2C;
-    u8 unk_2D;
+    s8 prev_probe_result;
+    u8 file_no;
+    u8 entry_count;
     u8 pad_2E[2];
     u32 startBytes;           /* 0x30: CARDGetXferredBytes when the operation began */
-    f32 unk_34;
+    f32 prev_progress;
     f32 progress;             /* 0x38: 0 to 1 */
     s32 freeBlocks;           /* 0x3C */
     s32 freeFiles;            /* 0x40 */
     u8 pad_44[4];
-    s64 time;                 /* 0x48 */
-    s32 unk_50;
-    char unk_54[0x20];
+    s64 game_card_serial;                 /* 0x48 */
+    s32 has_game_card_serial;
+    char game_comment[0x20];
     u8 pad_74[0x24];
 #if VERSION != VERSION_JPN
-    u64 serial;               /* 0x98: serial number of the mounted card: absent in the Japanese release */
+    u64 serial;               /* 0x98: serial number of the detached card: absent in the Japanese release */
 #endif
 } CardTask;
 
@@ -176,35 +164,35 @@ CHECK_SIZE(CardTask, VERSION_SELECT(0xA0, 0xA0, 0x98));
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
 
-/* fn_1_AA6D8 */
+/* memcard_start_request */
 /* One file of a list to delete. */
-typedef struct CardDeleteEntry {
-    s32 unk_0;                /* 0x00: zero for an empty row */
-    u8 file;                  /* 0x04: index into lbl_1_rodata_4AE0 */
+typedef struct MemcardCheckEntry {
+    s32 used;                /* 0x00: zero for an empty row */
+    u8 file;                  /* 0x04: index into memcard_file_types */
     u8 pad_5[3];
-    const MemcardKind *kind;  /* 0x08 */
+    const MemcardFileType *kind;  /* 0x08 */
     u8 name[0x20];            /* 0x0C: end of the file name, empty for any */
-    s32 unk_2C;
-} CardDeleteEntry;
+    s32 found;
+} MemcardCheckEntry;
 
-/* fn_1_AA6D8 */
-typedef void (*DriverFunc)(MemcardRequest *, CardTask *);
+/* memcard_start_request */
+typedef void (*MemcardStartFunc)(MemcardRequest *, CardTask *);
 
 
-/* fn_1_ABB4C */
+/* memcard_update_overwrite_query */
 typedef struct {
-u16 unk_0; /* 22 loads, 0 stores */
-u16 unk_2; /* 35 loads, 0 stores */
+u16 held_buttons; /* 22 loads, 0 stores */
+u16 held_analog; /* 35 loads, 0 stores */
 u8 pad_4[0x4];
-u16 unk_8; /* 108 loads, 0 stores */
-u16 unk_A; /* 22 loads, 0 stores */
+u16 pressed_buttons; /* 108 loads, 0 stores */
+u16 pressed_analog; /* 22 loads, 0 stores */
 u8 pad_C[0x4];
-u16 unk_10; /* 56 loads, 0 stores */
-u16 unk_12; /* 53 loads, 0 stores */
+u16 repeat_buttons; /* 56 loads, 0 stores */
+u16 repeat_analog; /* 53 loads, 0 stores */
 u8 pad_14[0x3C];
-} Obj_1_bss_9F8_fn_1_ABB4C;
+} GamePadOverwriteQuery;
 
-/* fn_1_AECCC */
+/* memcard_update_save_sector_mode */
 typedef struct MemcardPathBuf {
     u32 w[0x13];
 } MemcardPathBuf;
@@ -215,10 +203,10 @@ typedef struct MemcardGhostFile {
     u8 car;
     u8 course;
     u8 pad_2062[2];
-    u8 unk_2064;
-    u8 unk_2065;
-    u8 unk_2066;
-    u8 unk_2067;
+    u8 has_parts;
+    u8 body_part;
+    u8 cockpit_part;
+    u8 booster_part;
     u8 pad_2068[0x1C];
     u8 minutes;
     u8 seconds;
@@ -236,161 +224,161 @@ typedef struct MemcardSerialBuf {
     u16 serial_16;
 } MemcardSerialBuf;
 
-/* fn_1_B171C */
-typedef struct UnkBuf8_1_B277C {
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    u8 m4;
-    u8 m5;
-    u8 m6;
-    u8 m7;
-} UnkBuf8_1_B277C;
+/* memcard_update_list_mode */
+typedef struct McReplayInfo {
+    u8 course_id;
+    u8 race_mode;
+    u8 class_id;
+    u8 car;
+    u8 has_records;
+    u8 body_part;
+    u8 cockpit_part;
+    u8 booster_part;
+} McReplayInfo;
 
-/* fn_1_B171C */
-typedef struct UnkHdr10_1_B277C {
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    u16 m4;
-    u8 m5;
-    u8 m6;
-    u8 m7;
-    u8 m8;
+/* memcard_update_list_mode */
+typedef struct McGhostInfo {
+    u8 car;
+    u8 course;
+    u8 time_min;
+    u8 time_sec;
+    u16 time_ms;
+    u8 has_parts;
+    u8 body_part;
+    u8 cockpit_part;
+    u8 booster_part;
     u8 pad[2];
-} UnkHdr10_1_B277C;
+} McGhostInfo;
 
-/* fn_1_B171C */
-typedef struct UnkOut16_1_B277C {
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    u8 m4;
-    u8 m5;
+/* memcard_update_list_mode */
+typedef struct McReplayHeaderFields {
+    u8 course_id;
+    u8 racer_count;
+    u8 human_count;
+    u8 race_mode;
+    u8 class_id;
+    u8 car;
     u8 pad6[3];
-    u8 m9;
+    u8 has_records;
     u8 pad10[3];
-    u8 m13;
-    u8 m14;
-    u8 m15;
-} UnkOut16_1_B277C;
+    u8 body_part;
+    u8 cockpit_part;
+    u8 booster_part;
+} McReplayHeaderFields;
 
-/* fn_1_B3900 */
-/* fn_1_B5310 */
+/* memcard_update_delete_mode */
+/* memcard_draw_slot_select */
 
 
-/* fn_1_B6B28 */
+/* memcard_draw */
 typedef struct {
     char *pad[0x25 * 6];
     char *slot_a;
     char *pad_a[5];
     char *slot_b;
     char *pad_b[5];
-} CardSlotStrings_1_B6B28;
+} MemcardSlotCaptions;
 
-/* fn_1_B7CD4 */
+/* memcard_has_succeeded */
 typedef struct {
     u8 pad_0[0xc];
-    u32 hour;
-    u32 min;
-    s32 msec;
+    u32 mday;
+    u32 mon;
+    s32 year;
     u8 pad_18[0x10];
-} CalTime_1_B7CE4;
+} CalDateView;
 
 
-/* fn_1_B9DE8 */
+/* memcard_init_file_menu */
 typedef struct {
     u8 pad_0[0x1A];
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 mark_card;
+    s16 mark_index;
     u8 pad_1E[4];
-    u8 unk_22;
+    u8 state;
     u8 pad_23[0x19];
-    u8 unk_3C;
-    u8 unk_3D;
-} MemcardArg_B9DE8;
+    u8 sort;
+    u8 sort_request;
+} MemcardMenuInit;
 
 
-/* fn_1_BA144 */
+/* memcard_update_file_menu */
 typedef unsigned long long u64_L;
 
-/* fn_1_BA144 */
+/* memcard_update_file_menu */
 typedef struct {
-u32 unk_0;
-u8 unk_4;
+u32 flags;
+u8 options;
 u8 pad_5[0xF];
-u8 unk_14;
+u8 action;
 u8 pad_15[0x33];
-} fn_1_EF4F8_Obj_1_bss_7ECB4;
+} MemcardMenuUpdate;
 
 
-/* fn_1_BA144 */
+/* memcard_update_file_menu */
 typedef struct BAState {
-u32 unk_0;
-u8 unk_4;
-s8 unk_5;
+u32 flags;
+u8 options;
+s8 listed_cards;
 u8 pad_6[0xE];
-s8 unk_14;
+s8 action;
 u8 pad_15;
-s16 unk_16, unk_18, unk_1A, unk_1C;
-u8 unk_1E[2];
-u8 unk_20[2];
-u8 unk_22;
+s16 card, cursor, mark_card, mark_index;
+u8 card_present[2];
+u8 prev_card_present[2];
+u8 state;
 u8 pad_23[0xD];
-s16 unk_30[2];
-s32 unk_34;
+s16 count[2];
+s32 option_cursor;
 u8 pad_38[4];
-u8 unk_3C, unk_3D, unk_3E;
+u8 sort, sort_request, hidden;
 u8 pad_3F;
-s32 unk_40[2];
+s32 result[2];
 } BAState;
 
-/* fn_1_BB974 */
+/* memcard_sort_files_by_type */
 #if VERSION == VERSION_JPN
-#define MC_USED(f) ((f).type)
+#define MC_CORRUPT(f) ((f).type)
 #else
-#define MC_USED(f) ((f).used)
+#define MC_CORRUPT(f) ((f).corrupt)
 #endif
 
-/* fn_1_BB974 */
+/* memcard_sort_files_by_type */
 typedef struct {
-    u8 unk_0, unk_1, unk_2, unk_3, unk_4, unk_5, unk_6, unk_7;
+    u8 course, race_mode, difficulty, car_type, is_custom, body_id, cockpit_id, booster_id;
 } McFileKey;
 
 
-/* fn_1_BC29C */
+/* memcard_free_file_menu */
 typedef struct {
-    u8 unk_0, unk_1, unk_2, unk_3;
-    u16 unk_4;
-    u8 unk_6, unk_7, unk_8, unk_9;
+    u8 car_type, course, min, sec;
+    u16 ms;
+    u8 is_custom, body_id, cockpit_id, booster_id;
 } McGhostA;
 
-/* fn_1_BC29C */
+/* memcard_free_file_menu */
 typedef struct {
-    u8 unk_0, unk_1;
+    u8 car_type, course;
     u8 pad_2[2];
-    u8 unk_4, unk_5, unk_6, unk_7;
+    u8 is_custom, body_id, cockpit_id, booster_id;
     u8 pad_8[0x1C];
-    u8 unk_24, unk_25;
-    u16 unk_26;
+    u8 min, sec;
+    u16 ms;
 } McGhostB;
 
-/* fn_1_BC29C */
+/* memcard_free_file_menu */
 typedef struct {
     u32 flags;                  /* 0x00 */
     s8 options;                 /* 0x04 */
     u8 pad_5[0xF];
-    s8 option_lit;              /* 0x14 */
+    s8 action;              /* 0x14 */
     u8 pad_15;
     s16 card;                   /* 0x16 */
     s16 cursor;                 /* 0x18 */
     s16 mark_card;              /* 0x1A */
     s16 mark_index;             /* 0x1C */
-    u8 unk_1E[2];               /* 0x1E */
-    u8 unk_20[2];               /* 0x20 */
+    u8 card_present[2];               /* 0x1E */
+    u8 prev_card_present[2];               /* 0x20 */
     s8 state;                   /* 0x22 */
     u8 pad_23[9];
     s16 top[2];                 /* 0x2C */
@@ -403,41 +391,41 @@ typedef struct {
     s32 result[2];              /* 0x40 */
 } McMenu;
 
-/* fn_1_BED04 */
+/* memcard_draw_frame_left */
 typedef struct {
     u8 pad_0[0x14];
-    s8 type;
-    s16 first;
-    s16 second;
-    s16 third;
-    s16 fourth;
-} Fn1C0510Obj;
+    s8 action;
+    s16 card;
+    s16 cursor;
+    s16 mark_card;
+    s16 mark_index;
+} MemcardMenuAction;
 
-/* fn_1_BED04 */
+/* memcard_draw_frame_left */
 typedef struct {
-    u8 unk0[0x16];
-    s16 unk16;
-} Fn1C132CObject;
+    u8 start_to_action[0x16];
+    s16 card;
+} MemcardMenuDelete;
 
-/* fn_1_BED04 */
+/* memcard_draw_frame_left */
 typedef struct TimeParts {
     u32 unused;
-    u32 field_4;
-    u32 field_8;
-    u32 field_C;
-    u32 field_10;
-    u32 field_14;
-    u32 spare_18;
-    u32 spare_1C;
+    u32 min;
+    u32 hour;
+    u32 mday;
+    u32 mon;
+    u32 year;
+    u32 wday;
+    u32 yday;
 } TimeParts;
 
 
-/* fn_1_C023C */
+/* memcard_draw_list_car_name */
 typedef struct {
     u32 w[16];
-} Fn1C023CBuf;
+} MemcardCarNameBuf;
 
-/* fn_1_C062C */
+/* memcard_start_file_save */
 typedef struct {
     s32 sec;
     s32 min;
@@ -451,64 +439,64 @@ typedef struct {
     s32 usec;
 } CalTime;
 
-/* fn_1_C062C */
+/* memcard_start_file_save */
 typedef struct {
     u8 pad_0[0x5C];
 } FileInfo;
 
-/* fn_1_C062C */
+/* memcard_start_file_save */
 typedef struct {
     u8 pad_0[8];
-    void *unk_8;
-    u32 unk_C;
-    s32 unk_10;
+    void *buffer;
+    u32 size;
+    s32 file_type;
     u8 pad_14[2];
-    s16 unk_16;
+    s16 card;
     u8 pad_18[2];
-    s16 unk_1A;
-    s16 unk_1C;
+    s16 mark_card;
+    s16 mark_index;
     u8 pad_1E[0x12];
-    s16 unk_30[4];
-} SaveReq;
+    s16 count[4];
+} MemcardMenuSave;
 
-/* fn_1_C0B0C */
+/* memcard_load_selected_file */
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    void *unk_8;
-    u32 unk_C;
+    u32 flags;
+    u32 options_and_pad;
+    void *buffer;
+    u32 size;
     u8 pad_10[0xA];
-    s16 unk_1A;
-    s16 unk_1C;
-} MemcardRequest_C0B0C;
+    s16 mark_card;
+    s16 mark_index;
+} MemcardMenuLoad;
 
-/* fn_1_C1394 */
-typedef struct McName {
-    u32 unk_0;
-    u32 unk_4;
-} McName;
+/* memcard_finish_file_action */
+typedef struct McFileKeyWords {
+    u32 course_mode_car_word;
+    u32 custom_parts_word;
+} McFileKeyWords;
 
-/* fn_1_C1394 */
+/* memcard_finish_file_action */
 typedef struct McState {
     u8 pad_0[5];
-    u8 unk_5;
+    u8 listed_cards;
     u8 pad_6[0xE];
-    s8 unk_14;
+    s8 action;
     u8 pad_15;
-    s16 unk_16;
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
-    u8 unk_1E;
-    u8 unk_1F;
+    s16 card;
+    s16 cursor;
+    s16 mark_card;
+    s16 mark_index;
+    u8 card_present_a;
+    u8 card_present_b;
     u8 pad_20[2];
-    u8 unk_22;
+    u8 state;
     u8 pad_23[0x19];
-    u8 unk_3C;
-    u8 unk_3D;
+    u8 sort;
+    u8 sort_request;
 } McState;
 
-/* fn_1_C3378 */
+/* memcard_reset_game_data */
 typedef struct CARDFileInfo_L_C3378 {
     s32 chan;
     s32 fileNo;
@@ -518,53 +506,53 @@ typedef struct CARDFileInfo_L_C3378 {
     u16 padding;
 } CARDFileInfo_L_C3378;
 
-extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-extern void fn_1_49514(); /* font.c: callers pass a GXColor by value or a u32 pointer */
+extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
+extern void font_set_color(); /* font.c: callers pass a GXColor by value or a u32 pointer */
 extern s32 CARDFormatAsync(s32 chan, CARDCallback callback);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
-extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
-extern void *fn_1_154E34(s32 *);
-extern u16 fn_1_1563E8(const u8 *, u32);
-extern void fn_1_1596DC(u32);
-extern void pad_init_state(void);
+extern void parts_get_car_name(u8, u8, u8, u32 *, s16);
+extern void *rep_memcard_get_data(s32 *);
+extern u16 memcard_calc_crc16(const u8 *, u32);
+extern void bitmap_cache_close(u32);
+extern void pad_reset_configs(void);
 
 
-extern void fn_1_484CC(u32);
-extern s32 fn_1_485A8(s32);
-extern u16 fn_1_486C4(u32);
-extern void fn_1_49528(GXColor);
-extern void fn_1_4CE48(f32, const char *);
-extern void fn_1_4CF3C(f32, const char *, ...);
-extern void fn_1_4D0A0(void);
-extern void fn_1_4D274(GXColor color, f32 value);
-extern void fn_1_4D2AC(GXColor color, f32 arg1, f32 arg2);
-extern void fn_1_4D494(void);
-extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
-extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, void *);
-extern void fn_1_4FD64(void);
+extern void bitmap_destroy_heap(u32);
+extern s32 bitmap_is_loaded(s32);
+extern u16 bitmap_get_image_height(u32);
+extern void font_set_add_color(GXColor);
+extern void font_print_fit_width(f32, const char *);
+extern void font_printf_fit_width(f32, const char *, ...);
+extern void font_begin_text_bounds(void);
+extern void font_draw_window(GXColor color, f32 value);
+extern void font_draw_window_at_z(GXColor color, f32 z, f32 padding);
+extern void font_begin_highlight_bounds(void);
+extern void font_draw_highlight(GXColor color, f32 z, f32 ofs);
+extern s32 sprite_add_pixels(FontDrawPacket *, u32, u16, u16, void *);
+extern void sprite_draw_buffer(void);
 
-extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_1_52070(u32);
-extern void fn_1_520A0(void);
-extern void fn_1_520CC(void);
-extern void fn_1_52270(const FontDrawPacket *packet);
-extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
-extern void fn_1_54278(s32 arg0, s32 arg1);
-extern void fn_1_5428C(f32 arg0);
-extern void fn_1_7F49C(u8, s16, u32 *);
+extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
+extern void sprite_set_wide_anchor(u32);
+extern void sprite_save_wide_anchor(void);
+extern void sprite_restore_wide_anchor(void);
+extern void sprite_two_color_callback(const FontDrawPacket *packet);
+extern void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32);
+extern void sprite_set_offset(s32 x, s32 y);
+extern void sprite_set_alpha_scale(f32 value);
+extern void car_get_name(u8, s16, u32 *);
 extern void sound_se_play_always(u32);
-extern void fn_1_A6840(u8 value);
-extern u32 fn_1_A6F1C(void);
-extern void fn_1_F4810(void *arg0, void *arg1, u8 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, u8 *arg7, u8 *arg8);
+extern void screen_set_mode(u8 value);
+extern u32 screen_get_mode(void);
+extern void replay_unpack_header(void *stream, void *course_id, u8 *cars, void *human_count, void *race_mode, void *class_id, void *racer_count, u8 *has_records, u8 *part_ids);
 extern void RumbleSetEnableMask(u8 value);
 extern s32 is_game_progress_dirty(void);
 extern s32 sync_game_progress_save(void);
 extern void load_game_progress_from_save(void);
-extern s32 fn_80006354(void *, void *, u32, u32);
-extern GXColor fn_80007F70(GXColor from, GXColor to, f32 speed, s32 counter);
-extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
+extern s32 disc_read_sync(void *, void *, u32, u32);
+extern GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter);
+extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));
@@ -578,187 +566,187 @@ extern s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback ca
 #include "game/name_tables.h"
 
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
 #include "game/game_main.h"
 
 extern char *strncat(char *, const char *, unsigned long);
 
-void fn_1_AA590(void);
-void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param);
-void fn_1_AAB98(void);
-void fn_1_AAEB0(CardTask *arg0);
-void fn_1_AAF18(void);
-void fn_1_AAF1C(CardTask *obj);
-void fn_1_AB434(void);
-void fn_1_AB438(CardTask *data);
-void fn_1_AB458(void);
-void fn_1_AB45C(int index);
-void fn_1_AB478(CardTask *obj);
-void fn_1_AB4F4(CardTask *arg);
-void fn_1_AB598(CardTask *arg);
-void fn_1_AB5CC(CardTask *arg);
-void fn_1_AB61C(CardTask *arg);
-void fn_1_AB64C(CardTask *arg);
-void fn_1_AB75C(CardTask *arg);
-void fn_1_AB7C4(CardTask *arg);
-void fn_1_AB870(CardTask *arg);
-void fn_1_AB880(CardTask *arg);
-void fn_1_AB8D8(CardTask *arg);
-void fn_1_AB93C(CardTask *arg);
-void fn_1_AB98C(CardTask *arg);
-void fn_1_AB99C(CardTask *arg);
-void fn_1_ABA14(CardTask *arg);
-void fn_1_ABA24(CardTask *arg);
-void fn_1_ABA9C(CardTask *arg);
-void fn_1_ABAAC(CardTask *arg);
-void fn_1_ABB24(CardTask *arg);
-void fn_1_ABB4C(CardTask *arg);
-void fn_1_ABC5C(CardTask *arg);
-void fn_1_ABC98(CardTask *arg);
-void fn_1_ABCE8(CardTask *arg);
-void fn_1_ABD58(CardTask *arg);
-void fn_1_ABDA8(CardTask *arg);
-void fn_1_ABDB8(CardTask *arg);
-void fn_1_ABE14(CardTask *arg);
-void fn_1_ABE88(void *arg0);
-void fn_1_ABF44(CardTask *arg);
-void fn_1_AC000(CardTask *target);
-void fn_1_AC12C(CardTask *request);
-void fn_1_AC188(CardTask *target);
-void fn_1_AC294(CardTask *target);
-void fn_1_AC2D8(CardTask *target);
-void fn_1_AC328(CardTask *target);
-void fn_1_AC38C(CardTask *target);
-void fn_1_AC3DC(CardTask *target);
-void fn_1_AC464(CardTask *target);
-void fn_1_AC4B4(CardTask *target);
-void fn_1_AC4C4(CardTask *target);
-void fn_1_AC53C(CardTask *arg0);
-void fn_1_AC6A4(void);
-void fn_1_AC6A8(CardTask *data);
-void fn_1_AC6C8(void);
-void fn_1_AC6CC(CardTask *self);
-void fn_1_AC6DC(void);
-void fn_1_AC6E0(CardTask *data);
-void fn_1_AC700(void);
-void fn_1_AC704(void *r3);
-void fn_1_AC74C(void *r3);
-void fn_1_AC79C(CardTask *arg0);
-void fn_1_AC904(void);
-void fn_1_AC908(CardTask *state);
-void fn_1_AC928(void);
-uintptr_t fn_1_AC92C(CardTask *arg0);
-void fn_1_AC960(CardTask *obj);
-void fn_1_ACA00(CardTask *self);
-void fn_1_ACA1C(CardTask *state);
-void fn_1_ACA78(void *arg0);
-void fn_1_ACD00(void);
-void fn_1_ACD04(CardTask *obj);
-void fn_1_ACE7C(void);
-void fn_1_ACE80(CardTask* obj);
-void fn_1_ACEBC(CardTask* obj);
-void fn_1_ACF0C(CardTask* obj);
-void fn_1_ACF2C(void);
-void fn_1_ACF30(CardTask* obj);
-void fn_1_AD098(void);
-void fn_1_AD09C(void);
-void fn_1_AD0A0(void *arg0);
-void fn_1_AD140(u8 *status_byte);
-void fn_1_AD164(void);
-void fn_1_AD168(CardTask *obj);
-void fn_1_AD1AC(CardTask *object);
-void fn_1_AD1E4(MemcardRequest *request, CardTask *object);
-void fn_1_AD264(CardTask *a);
-void fn_1_AEC34(MemcardRequest *request, CardTask *operation);
-void fn_1_AECCC(CardTask *arg0);
-void fn_1_B03A8(void *arg0, void *arg1);
-void fn_1_B03CC(CardTask *arg0);
-void fn_1_B1710(MemcardRequest *request, CardTask *task);
-void fn_1_B171C(void *arg0);
-void fn_1_B22AC(CardTask *ctx, s32 kind);
-void fn_1_B2770(MemcardRequest *request, CardTask *task);
-void fn_1_B277C(CardTask *ctx);
-void fn_1_B38F4(MemcardRequest *request, CardTask *task);
-void fn_1_B3900(CardTask *arg0);
-void fn_1_B40B4(MemcardRequest *request, CardTask *task);
-void fn_1_B40C0(void *arg0);
-void fn_1_B4AC0(void);
-void fn_1_B5258(char *destination, void *unused, const char *source, const char *suffix);
-void fn_1_B5310(void);
-void fn_1_B5654(void);
-void fn_1_B5A3C(void);
-void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex);
-void fn_1_B5F20(void);
-void fn_1_B6B28(void);
-u8 fn_1_B7C00(void);
-u32 fn_1_B7C5C(void);
-s32 fn_1_B7C6C(u32 arg0);
-s32 fn_1_B7CD4(void);
-void fn_1_B7CE4(s32 arg0, char *arg1);
-void fn_1_B7E14(void *memory_card_state);
-int fn_1_B7E48(void);
-int fn_1_B7E98(int index);
-s32 fn_1_B7EC4(s32 index);
-s32 fn_1_B7EF8(void);
-u32 fn_1_B7F08(void);
-void fn_1_B7F24(void);
-int fn_1_B7F58(s64 *time);
-u32 fn_1_B7FC8(void);
-void fn_1_B7FDC(u8 unused);
-int fn_1_B800C(s32 index);
-void fn_1_B80F0(s32 index);
-u32 fn_1_B8170(s32 card);
-u8 fn_1_B8338(s32 chan);
-int fn_1_B88C4(void);
-void fn_1_B8E84(s32 card, u8 *out_flags, s32 *out_a, s32 *out_b);
-s32 fn_1_B8EDC(s32 index);
-void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3);
-void fn_1_B9BE0(void);
-void fn_1_B9C0C(void);
-void fn_1_B9C38(s32 index);
-void fn_1_B9CCC(s32 index, s32 flags);
-void fn_1_B9DE8(MemcardArg_B9DE8 *arg0);
-s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0);
-void fn_1_BB974(void *unused);
-void fn_1_BC29C(void *unused);
-void fn_1_BC310(McMenu *menu);
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color);
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
-void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4);
-void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
-void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial);
-void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z);
-void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
-void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2);
-void fn_1_BFCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6);
-void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
-void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale);
-void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused);
-void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, f32 unused);
-void fn_1_C0510(Fn1C0510Obj *obj);
-void fn_1_C062C(SaveReq *req, McFile *first, McFile *second);
-void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2);
-void fn_1_C0E00(SaveReq *req, McFile *first, McFile *second);
-void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2);
-void fn_1_C1394(McState *state);
-void fn_1_C17CC(void *unused0, void *unused1, void *unused2);
-void fn_1_C17D0(void *arg0, McFile *file, McFile *prev);
-void fn_1_C1ACC(uintptr_t arg0, McFile *arg1, void *unused2);
-void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale);
-void fn_1_C23CC(void *base0, u32 stride0, u32 arg2, void *base1, u32 stride1, u32 count_add, u32 offset, u32 count);
-void fn_1_C2454(void);
-s32 fn_1_C24A4(void);
-void fn_1_C3378(void);
-void fn_1_C34F0(void);
-u32 fn_1_C3688(void);
-void fn_1_C36EC(void);
-void fn_1_C37A0(void);
+void memcard_init(void);
+void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
+void memcard_update_slot_select(void);
+void memcard_enter_halt(CardTask *card_slot);
+void memcard_update_halt(void);
+void memcard_enter_error(CardTask *obj);
+void memcard_update_error(void);
+void memcard_enter_nosave_exit(CardTask *data);
+void memcard_update_nosave_exit(void);
+void memcard_detach_callback(int index);
+void memcard_enter_mount(CardTask *obj);
+void memcard_update_mount(CardTask *task);
+void memcard_enter_check(CardTask *task);
+void memcard_update_check(CardTask *task);
+void memcard_enter_format_query(CardTask *task);
+void memcard_update_format_query(CardTask *task);
+void memcard_enter_format(CardTask *task);
+void memcard_update_format(CardTask *task);
+void memcard_enter_get_serial(CardTask *task);
+void memcard_update_get_serial(CardTask *task);
+void memcard_enter_delete_tmp(CardTask *task);
+void memcard_update_delete_tmp(CardTask *task);
+void memcard_enter_check_free(CardTask *task);
+void memcard_update_check_free(CardTask *task);
+void memcard_enter_nofile_checkfree(CardTask *task);
+void memcard_update_nofile_checkfree(CardTask *task);
+void memcard_enter_check_exist(CardTask *task);
+void memcard_update_check_exist(CardTask *task);
+void memcard_enter_overwrite_query(CardTask *task);
+void memcard_update_overwrite_query(CardTask *task);
+void memcard_enter_delete_file(CardTask *task);
+void memcard_update_delete_file(CardTask *task);
+void memcard_enter_create_tmp(CardTask *task);
+void memcard_update_create_tmp(CardTask *task);
+void memcard_enter_get_stat(CardTask *task);
+void memcard_update_get_stat(CardTask *task);
+void memcard_enter_save_tmp(CardTask *task);
+void memcard_update_save_tmp(void *card_slot);
+void memcard_enter_save_sector_tmp(CardTask *task);
+void memcard_update_save_sector_tmp(CardTask *target);
+void memcard_enter_save_header_tmp(CardTask *task);
+void memcard_update_save_header_tmp(CardTask *target);
+void memcard_enter_set_stat(CardTask *target);
+void memcard_update_set_stat(CardTask *target);
+void memcard_enter_delete_old(CardTask *target);
+void memcard_update_delete_old(CardTask *target);
+void memcard_enter_rename(CardTask *target);
+void memcard_update_rename(CardTask *target);
+void memcard_enter_check_free_last(CardTask *target);
+void memcard_update_check_free_last(CardTask *target);
+void memcard_enter_save_end(CardTask *card_slot);
+void memcard_update_save_end(void);
+void memcard_enter_noload_exit(CardTask *data);
+void memcard_update_noload_exit(void);
+void memcard_enter_noload_exit_nomsg(CardTask *self);
+void memcard_update_noload_exit_nomsg(void);
+void memcard_enter_format_end(CardTask *data);
+void memcard_update_format_end(void);
+void memcard_enter_load_file(void *task);
+void memcard_update_load_file(void *task);
+void memcard_enter_load_end(CardTask *card_slot);
+void memcard_update_load_end(void);
+void memcard_enter_nolist_exit(CardTask *state);
+void memcard_update_nolist_exit(void);
+uintptr_t memcard_enter_get_list(CardTask *card_slot);
+void memcard_update_get_list(CardTask *obj);
+void memcard_enter_get_list_nobar(CardTask *self);
+void memcard_update_get_list_nobar(CardTask *state);
+void memcard_enter_list_end(void *card_slot);
+void memcard_update_list_end(void);
+void memcard_enter_check_end(CardTask *obj);
+void memcard_update_check_end(void);
+void memcard_enter_delete_name(CardTask* obj);
+void memcard_update_delete_name(CardTask* obj);
+void memcard_enter_nodel_exit(CardTask* obj);
+void memcard_update_nodel_exit(void);
+void memcard_enter_delete_end(CardTask* obj);
+void memcard_update_delete_end(void);
+void memcard_enter_get_list_middle(void);
+void memcard_update_get_list_middle(void *card_slot);
+void memcard_enter_encoding(u8 *chan);
+void memcard_update_encoding(void);
+void memcard_enter_attribute(CardTask *obj);
+void memcard_update_attribute(CardTask *object);
+void memcard_start_save_mode(MemcardRequest *request, CardTask *object);
+void memcard_update_save_mode(CardTask *a);
+void memcard_start_save_sector_mode(MemcardRequest *request, CardTask *operation);
+void memcard_update_save_sector_mode(CardTask *card_slot);
+void memcard_start_load_mode(void *request, void *card_slot);
+void memcard_update_load_mode(CardTask *card_slot);
+void memcard_start_list_mode(MemcardRequest *request, CardTask *task);
+void memcard_update_list_mode(void *card_slot);
+void memcard_add_list_entry(CardTask *ctx, s32 file_type);
+void memcard_start_list_and_load_mode(MemcardRequest *request, CardTask *task);
+void memcard_update_list_and_load_mode(CardTask *ctx);
+void memcard_start_delete_mode(MemcardRequest *request, CardTask *task);
+void memcard_update_delete_mode(CardTask *card_slot);
+void memcard_start_check_mode(MemcardRequest *request, CardTask *task);
+void memcard_update_check_mode(void *card_slot);
+void memcard_update(void);
+void memcard_replace_text(char *destination, void *text, const char *placeholder, const char *replacement);
+void memcard_draw_slot_select(void);
+void memcard_draw_format_query(void);
+void memcard_draw_overwrite_query(void);
+void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
+void memcard_draw_access_progress(void);
+void memcard_draw(void);
+u8 memcard_get_busy_slots(void);
+u32 memcard_get_result(void);
+s32 memcard_get_probe_result(u32 chan);
+s32 memcard_has_succeeded(void);
+void memcard_make_file_comment(s32 file_type, char *comment);
+void memcard_set_game_comment(void *comment);
+int memcard_is_writing(void);
+int memcard_is_card_inserted(int index);
+s32 memcard_is_card_available(s32 index);
+s32 memcard_has_corrupt_file(void);
+u32 memcard_has_error(void);
+void memcard_forget_game_card(void);
+int memcard_get_game_card_serial(s64 *serial);
+u32 memcard_get_save_timestamp(void);
+void memcard_toggle_font_encode(u8 unused);
+int memcard_mount_and_check(s32 index);
+void memcard_unmount(s32 index);
+u32 memcard_find_existing_files(s32 card);
+u8 memcard_read_space_info(s32 chan);
+int memcard_read_last_slot_space_info(void);
+void memcard_get_space_info(s32 file_type, u8 *out_exists, s32 *out_free_blocks, s32 *out_free_files);
+s32 memcard_draw_space_warning(s32 index);
+void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result);
+void memcard_init_file_lists(void);
+void memcard_free_file_lists(void);
+void memcard_clear_file_list(s32 index);
+void memcard_request_file_list(s32 index, s32 flags);
+void memcard_init_file_menu(MemcardMenuInit *menu);
+s32 memcard_update_file_menu(MemcardMenuUpdate *menu);
+void memcard_sort_files_by_type(void *unused);
+void memcard_free_file_menu(void *unused);
+void memcard_draw_file_menu(McMenu *menu);
+void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color);
+void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
+void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color);
+void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint);
+void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z);
+void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z);
+void memcard_draw_course_title(s32 course, s32 x, s32 y, f32 text_scale, f32 z);
+void memcard_draw_course_name(s32 course, s32 x, s32 y, f32 text_scale, f32 z);
+void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f32 z);
+void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scroll_ratio, f32 visible_ratio);
+void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale);
+void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused);
+void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused);
+void memcard_start_file_action(MemcardMenuAction *obj);
+void memcard_start_file_save(MemcardMenuSave *menu, McFile *first, McFile *second);
+void memcard_load_selected_file(MemcardMenuLoad *menu, void *unused1, void *unused2);
+void memcard_start_file_copy(MemcardMenuSave *menu, McFile *first, McFile *second);
+void memcard_start_file_delete(MemcardMenuDelete *object, McFile *data, void *unused2);
+void memcard_finish_file_action(McState *state);
+void memcard_finish_file_save(void *unused0, void *unused1, void *unused2);
+void memcard_add_copied_file(void *menu, McFile *file, McFile *src);
+void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2);
+void *memcard_scale_texture(void *src, u32 w, u32 h, f32 scale);
+void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1, u32 stride1, u32 height, u32 dst_x, u32 y);
+void memcard_init_game_save(void);
+s32 memcard_update_game_save(void);
+void memcard_reset_game_data(void);
+void memcard_apply_game_data(void);
+u32 memcard_make_timestamp(void);
+void memcard_store_race_settings(void);
+void memcard_recover_tmp_file(void);
 
 /* TU M data objects (mkdefs.py) */
-static const MemcardKind lbl_1_rodata_4AE0[6] = {
+static const MemcardFileType memcard_file_types[6] = {
     { "f_zero_debug", 0, VERSION_SELECT("sys_e.bin", "sys_e.bin", "sys.bin"), 0, 0, 0x03, MC_RAW(0x50), 4, -1, -1 },
     { "f_zero", 1, VERSION_SELECT("sys_e.bin", "sys_e.bin", "sys.bin"), 0, 0, 0x0B, MC_RAW(0x4F), 0x59E0, -1, -1 },
     { "fzg", 2, VERSION_SELECT("gho_e.bin", "gho_e.bin", "gho.bin"), 0, 0, 0x01, MC_RAW(0x53), 0, -1, -1 },
@@ -766,1479 +754,1478 @@ static const MemcardKind lbl_1_rodata_4AE0[6] = {
     { "fze", 4, VERSION_SELECT("emb_e.bin", "emb_e.bin", "emb.bin"), 0, 0, 0x01, MC_RAW(0x52), 0, -1, -1 },
     { "fzr", 5, VERSION_SELECT("rep_e.bin", "rep_e.bin", "rep.bin"), 0, 0, VERSION_SELECT(0x04, 0x04, 0x03), MC_RAW(0x51), 0, -1, -1 },
 };
-/* card buffer swap flag: tested and cleared throughout the TU, never set here */
-static u8 lbl_1_bss_716C0 = 0;
+/* set while list-and-load has exchanged its two buffers */
+static u8 memcard_buffers_swapped = 0;
 /* Unknown retail object: 4 unread bytes */
-static u32 lbl_1_bss_716C4 = 0;
-static CardTask lbl_1_bss_716C8[2];
-static u32 lbl_1_bss_71808;
-s32 lbl_1_bss_7180C;
-static CardTask lbl_1_bss_71810;
-static u8 lbl_1_bss_718B0;
-static u8 lbl_1_bss_718B1;
-static u8 lbl_1_bss_718B2;
-static s32 lbl_1_bss_718B4;
-static u8 lbl_1_bss_718B8;
-static u8 lbl_1_bss_718B9;
-static s32 lbl_1_bss_718BC;
-SaveRaceSelect *lbl_1_bss_718C0;
-/* 32-byte aligned like lbl_1_bss_77380: the card transfer buffer at +0x55C2 is handed to CARD */
-SaveData lbl_1_bss_718E0 __attribute__((aligned(32)));
-static s32 lbl_1_bss_772C0[2];
-static u8 lbl_1_bss_772C8[0x40];
-static volatile u8 lbl_1_bss_77308; /* fzgx-allow: S2 retail reloads it after a store to another variable */
-static u8 lbl_1_bss_77309;
-static s8 lbl_1_bss_7730A;
-s32 lbl_1_bss_77310;
-static u8 lbl_1_bss_77314;
-static s32 lbl_1_bss_77318;
-static s32 lbl_1_bss_7731C;
-static s32 lbl_1_bss_77320;
-static s32 lbl_1_bss_77324;
-static s32 lbl_1_bss_77328[3];
-static s32 lbl_1_bss_77334;
-static u8 lbl_1_bss_77338;
-static u8 lbl_1_bss_77339;
-static u32 lbl_1_bss_7733C[2];
-static s32 lbl_1_bss_77344[2][6];
-/* 32-byte aligned (retail leaves 12 bytes after lbl_1_bss_77344): CARD transfers need 32-byte aligned buffers */
-McFile lbl_1_bss_77380[2][128] __attribute__((aligned(32)));
-static void *lbl_1_bss_7A380;
+static u32 memcard_unused_u32 = 0;
+static CardTask memcard_slots[2];
+static u32 memcard_draw_count;
+s32 memcard_enabled;
+static CardTask memcard_pending_request;
+static u8 memcard_pad_port;
+static u8 memcard_last_slot;
+static u8 memcard_slot_cursor;
+static s32 memcard_last_result;
+static u8 memcard_succeeded;
+static u8 memcard_corrupt_file;
+static s32 memcard_file_menu_wave_frames;
+SaveRaceSelect *memcard_race_settings;
+/* 32-byte aligned like memcard_files: the card transfer buffer at +0x55C2 is handed to CARD */
+SaveData memcard_game_data __attribute__((aligned(32)));
+static s32 memcard_shown_message_rows[2];
+static u8 memcard_saving_file_name[0x40];
+static volatile u8 memcard_slot_answer; /* fzgx-allow: S2 retail reloads it after a store to another variable */
+static u8 memcard_pad_pressed;
+static s8 memcard_game_slot;
+s32 memcard_sector_reading;
+static u8 memcard_progress_sounds;
+static s32 memcard_access_fade_timer;
+static s32 memcard_slot_select_slide_timer;
+static s32 memcard_format_query_slide_timer;
+static s32 memcard_overwrite_query_slide_timer;
+static s32 memcard_access_slide_timer[3];
+static s32 memcard_space_warning_frame;
+static u8 memcard_space_warning_opening;
+static u8 memcard_space_slot;
+static u32 memcard_existing_files[2];
+static s32 memcard_needed_blocks[2][6];
+/* 32-byte aligned (retail leaves 12 bytes after memcard_needed_blocks): CARD transfers need 32-byte aligned buffers */
+McFile memcard_files[2][128] __attribute__((aligned(32)));
+static void *memcard_menu_buffer;
 /* MWCC lays out unreferenced .bss objects in reverse definition order. */
-u32 lbl_1_bss_7AC40 __attribute__((aligned(32)));
-u32 lbl_1_bss_7AC20[8] __attribute__((aligned(32)));
-static u64 lbl_1_bss_7A388[2];
-static u8 lbl_1_bss_7A398;
-static McFileKey lbl_1_bss_7A39C[2][127];
-static u8 lbl_1_bss_7AB8C;
-static u32 lbl_1_bss_7AB90;
-static char lbl_1_bss_7AB94[0x20];
-static u32 lbl_1_bss_7ABB4;
-static u32 lbl_1_bss_7ABB8;
+u32 debug_save_buffer __attribute__((aligned(32)));
+u32 debug_save_last[8] __attribute__((aligned(32)));
+static u64 memcard_menu_slot_serials[2];
+static u8 memcard_file_menu_space_warning;
+static McFileKey memcard_file_keys[2][127];
+static u8 memcard_delete_cursor;
+static u32 memcard_saved_file_time;
+static char memcard_saved_file_name[0x20];
+static u32 memcard_saved_file_type;
+static u32 memcard_saved_file_size;
 /* accepted shortcut: only byte 0 is read or written; the next object starts 8 bytes on (Unknown retail object) */
-static u8 lbl_1_bss_7ABBC[8];
-static u8 lbl_1_bss_7ABC4;
-static u32 lbl_1_bss_7ABC8;
+static u8 memcard_game_save_started[8];
+static u8 memcard_game_save_warning_shown;
+static u32 memcard_game_save_delay_frames;
 /* accepted shortcut: only byte 0 is read or written; the rest of the extent to the TU end is unread (Unknown retail object) */
-static u8 lbl_1_bss_7ABCC[84];
-static u32 lbl_1_data_35AC8 = 67371008;
-static char lbl_1_data_35ACC[12] = "OVERTAKE";
-static char lbl_1_data_35AD8[8] = "JUMP";
-static char lbl_1_data_35AE0[12] = "ENEMYHIT";
-static char lbl_1_data_35AEC[8] = "WALLHIT";
-static char lbl_1_data_35AF4[12] = "SIDEBYSIDE";
-static char lbl_1_data_35B00[8] = "START";
-static char lbl_1_data_35B08[8] = "GOAL";
-static char lbl_1_data_35B10[4] = "LAP";
-static char *lbl_1_data_35B14[8] = {lbl_1_data_35ACC, lbl_1_data_35AD8, lbl_1_data_35AE0, lbl_1_data_35AEC, lbl_1_data_35AF4, lbl_1_data_35B00, lbl_1_data_35B08, lbl_1_data_35B10};
+static u8 memcard_game_save_cancelled[84];
+static u32 memcard_unused_u32_04040400 = 67371008;
+static char memcard_replay_event_str_overtake[12] = "OVERTAKE";
+static char memcard_replay_event_str_jump[8] = "JUMP";
+static char memcard_replay_event_str_enemyhit[12] = "ENEMYHIT";
+static char memcard_replay_event_str_wallhit[8] = "WALLHIT";
+static char memcard_replay_event_str_sidebyside[12] = "SIDEBYSIDE";
+static char memcard_replay_event_str_start[8] = "START";
+static char memcard_replay_event_str_goal[8] = "GOAL";
+static char memcard_replay_event_str_lap[4] = "LAP";
+static char *memcard_replay_event_names[8] = {memcard_replay_event_str_overtake, memcard_replay_event_str_jump, memcard_replay_event_str_enemyhit, memcard_replay_event_str_wallhit, memcard_replay_event_str_sidebyside, memcard_replay_event_str_start, memcard_replay_event_str_goal, memcard_replay_event_str_lap};
 #if VERSION != VERSION_JPN
-static char lbl_1_data_35B34[20] = "./memcard/emb_e.bin";
+static char memcard_path_emb_e_bin[20] = "./memcard/emb_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char pal_data_36AD8[] = "./memcard/emb_g.bin";
-static char pal_data_36AEC[] = "./memcard/emb_f.bin";
-static char pal_data_36B00[] = "./memcard/emb_s.bin";
-static char pal_data_36B14[] = "./memcard/emb_i.bin";
+static char memcard_path_emb_g_bin[] = "./memcard/emb_g.bin";
+static char memcard_path_emb_f_bin[] = "./memcard/emb_f.bin";
+static char memcard_path_emb_s_bin[] = "./memcard/emb_s.bin";
+static char memcard_path_emb_i_bin[] = "./memcard/emb_i.bin";
 #endif
-static char lbl_1_data_35B48[20] = "./memcard/emb.bin";
+static char memcard_path_emb_bin[20] = "./memcard/emb.bin";
 #if VERSION == VERSION_JPN
-static char *lbl_1_data_35B5C[6] = {
-    lbl_1_data_35B48, lbl_1_data_35B48, lbl_1_data_35B48, lbl_1_data_35B48, lbl_1_data_35B48, lbl_1_data_35B48,
+static char *memcard_emblem_file_paths[6] = {
+    memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin, memcard_path_emb_bin,
 };
 #else
-static char *lbl_1_data_35B5C[6] = {lbl_1_data_35B34, VERSION_SELECT(lbl_1_data_35B34, pal_data_36AD8, lbl_1_data_35B34), VERSION_SELECT(lbl_1_data_35B34, pal_data_36AEC, lbl_1_data_35B34), VERSION_SELECT(lbl_1_data_35B34, pal_data_36B00, lbl_1_data_35B34), VERSION_SELECT(lbl_1_data_35B34, pal_data_36B14, lbl_1_data_35B34), lbl_1_data_35B48};
+static char *memcard_emblem_file_paths[6] = {memcard_path_emb_e_bin, VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_g_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_f_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_s_bin, memcard_path_emb_e_bin), VERSION_SELECT(memcard_path_emb_e_bin, memcard_path_emb_i_bin, memcard_path_emb_e_bin), memcard_path_emb_bin};
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_35B74[20] = "./memcard/gho_e.bin";
+static char memcard_path_gho_e_bin[20] = "./memcard/gho_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char pal_data_36B68[] = "./memcard/gho_g.bin";
-static char pal_data_36B7C[] = "./memcard/gho_f.bin";
-static char pal_data_36B90[] = "./memcard/gho_s.bin";
-static char pal_data_36BA4[] = "./memcard/gho_i.bin";
+static char memcard_path_gho_g_bin[] = "./memcard/gho_g.bin";
+static char memcard_path_gho_f_bin[] = "./memcard/gho_f.bin";
+static char memcard_path_gho_s_bin[] = "./memcard/gho_s.bin";
+static char memcard_path_gho_i_bin[] = "./memcard/gho_i.bin";
 #endif
-static char lbl_1_data_35B88[20] = "./memcard/gho.bin";
+static char memcard_path_gho_bin[20] = "./memcard/gho.bin";
 #if VERSION == VERSION_JPN
-static char *lbl_1_data_35B9C[6] = {
-    lbl_1_data_35B88, lbl_1_data_35B88, lbl_1_data_35B88, lbl_1_data_35B88, lbl_1_data_35B88, lbl_1_data_35B88,
+static char *memcard_ghost_file_paths[6] = {
+    memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin, memcard_path_gho_bin,
 };
 #else
-static char *lbl_1_data_35B9C[6] = {lbl_1_data_35B74, VERSION_SELECT(lbl_1_data_35B74, pal_data_36B68, lbl_1_data_35B74), VERSION_SELECT(lbl_1_data_35B74, pal_data_36B7C, lbl_1_data_35B74), VERSION_SELECT(lbl_1_data_35B74, pal_data_36B90, lbl_1_data_35B74), VERSION_SELECT(lbl_1_data_35B74, pal_data_36BA4, lbl_1_data_35B74), lbl_1_data_35B88};
+static char *memcard_ghost_file_paths[6] = {memcard_path_gho_e_bin, VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_g_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_f_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_s_bin, memcard_path_gho_e_bin), VERSION_SELECT(memcard_path_gho_e_bin, memcard_path_gho_i_bin, memcard_path_gho_e_bin), memcard_path_gho_bin};
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_35BB4[20] = "./memcard/rep_e.bin";
+static char memcard_path_rep_e_bin[20] = "./memcard/rep_e.bin";
 #endif
 #if VERSION == VERSION_PAL
-static char pal_data_36BF8[] = "./memcard/rep_g.bin";
-static char pal_data_36C0C[] = "./memcard/rep_f.bin";
-static char pal_data_36C20[] = "./memcard/rep_s.bin";
-static char pal_data_36C34[] = "./memcard/rep_i.bin";
+static char memcard_path_rep_g_bin[] = "./memcard/rep_g.bin";
+static char memcard_path_rep_f_bin[] = "./memcard/rep_f.bin";
+static char memcard_path_rep_s_bin[] = "./memcard/rep_s.bin";
+static char memcard_path_rep_i_bin[] = "./memcard/rep_i.bin";
 #endif
-static char lbl_1_data_35BC8[20] = "./memcard/rep.bin";
+static char memcard_path_rep_bin[20] = "./memcard/rep.bin";
 #if VERSION == VERSION_JPN
-static char *lbl_1_data_35BDC[6] = {
-    lbl_1_data_35BC8, lbl_1_data_35BC8, lbl_1_data_35BC8, lbl_1_data_35BC8, lbl_1_data_35BC8, lbl_1_data_35BC8,
+static char *memcard_replay_file_paths[6] = {
+    memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin, memcard_path_rep_bin,
 };
 #else
-static char *lbl_1_data_35BDC[6] = {lbl_1_data_35BB4, VERSION_SELECT(lbl_1_data_35BB4, pal_data_36BF8, lbl_1_data_35BB4), VERSION_SELECT(lbl_1_data_35BB4, pal_data_36C0C, lbl_1_data_35BB4), VERSION_SELECT(lbl_1_data_35BB4, pal_data_36C20, lbl_1_data_35BB4), VERSION_SELECT(lbl_1_data_35BB4, pal_data_36C34, lbl_1_data_35BB4), lbl_1_data_35BC8};
+static char *memcard_replay_file_paths[6] = {memcard_path_rep_e_bin, VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_g_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_f_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_s_bin, memcard_path_rep_e_bin), VERSION_SELECT(memcard_path_rep_e_bin, memcard_path_rep_i_bin, memcard_path_rep_e_bin), memcard_path_rep_bin};
 #endif
 #if VERSION == VERSION_JPN
 /* Unknown retail object: the Japanese executable keeps this caption table, and nothing in it reads the table */
-static char *jpn_data_35B50[4][6] = {
+static char *memcard_unread_jpn_captions[4][6] = {
     {"SAVE", "", "", "", "", "\203Z\201[\203u"},
     {"LOAD", "", "", "", "", "\203\215\201[\203h"},
     {"COPY", "", "", "", "", "\203R\203s\201["},
     {"DEL", "", "", "", "", "\202\257 \202\267"},
 };
 #endif
-static char lbl_1_data_35BF4[VERSION_SELECT(80, 80, 36)] = VERSION_SELECT("A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "There is no Memory Card in SLOT. ");
-static char lbl_1_data_35C44[] = VERSION_SELECT("NOCARD GER", "Es ist keine Memory Card (Speicherkarte)\nin SLOT eingesteckt. Bitte\nstecke eine Memory Card\n (Speicherkarte) in SLOT ein.", "NOCARD GER");
-static char lbl_1_data_35C50[] = VERSION_SELECT("NOCARD FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "NOCARD FRA");
-static char lbl_1_data_35C5C[] = VERSION_SELECT("NOCARD SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria). Inserta una Memory Card.", "NOCARD SPA");
-static char lbl_1_data_35C68[] = VERSION_SELECT("NOCARD ITA", "Nello Slot A non \350 inserita\nalcuna Memory Card (Scheda Memoria). Inserisci una\nMemory Card (Scheda Memoria).", "NOCARD ITA");
-static char lbl_1_data_35C74[108] = "SLOT\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_35CE0[VERSION_SELECT(68, 68, 68)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported. \nReplace with a Memory Card. ");
-static char lbl_1_data_35D24[] = VERSION_SELECT("WRONGDEVICE GER", "Das Objekt in SLOT wird nicht als\nMemory Card (Speicherkarte) anerkannt.\nBitte stecke eine Memory Card ein.", "WRONGDEVICE GER");
-static char lbl_1_data_35D34[] = VERSION_SELECT("WRONGDEVICE FRA", "L'objet ins\351r\351 dans le SLOT n'est pas valide.\nRemplacez-le par une Memory Card (carte m\351moire).", "WRONGDEVICE FRA");
-static char lbl_1_data_35D44[] = VERSION_SELECT("WRONGDEVICE SPA", "El objeto insertado en la SLOT no es v\341lido.\nInserta una Memory Card (tarjeta de memoria).", "WRONGDEVICE SPA");
-static char lbl_1_data_35D54[] = VERSION_SELECT("WRONGDEVICE ITA", "L'oggetto presente nello SLOT non \350 idoneo.\nInserisci una Memory Card (Scheda Memoria) idonea.", "WRONGDEVICE ITA");
-static char lbl_1_data_35D64[96] = "SLOT\202\311\202\315\n\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_35DC4[VERSION_SELECT(112, 112, 124)] = VERSION_SELECT("A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "An error has occurred. \n\nTurn the power off and refer to the\nNintendo GameCube Instruction Booklet\nfor more information. ");
-static char lbl_1_data_35E34[12] = "FATAL GER";
-static char lbl_1_data_35E40[12] = "FATAL FRA";
-static char lbl_1_data_35E4C[12] = "FATAL SPA";
-static char lbl_1_data_35E58[12] = "FATAL ITA";
-static char lbl_1_data_35E64[232] = "\222v[\202\277]\226\275[\202\337\202\242]\223I[\202\304\202\253]\202\310\203G\203\211\201[\202\252\213N[\202\250]\202\261\202\350\202\334\202\265\202\275\201B\n\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203p\203\217\201[\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\n\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\360\202n\202e\202e\202\311\202\265\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\216\346[\202\306]\202\350\210\265[\202\240\202\302\202\251]\202\242\220\340[\202\271\202\302]\226\276[\202\337\202\242]\217\221[\202\265\202\345]\202\314\n\216w[\202\265]\216\246[\202\266]\202\311\217][\202\265\202\275\202\252]\202\301\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_35F4C[VERSION_SELECT(88, 88, 16)] = VERSION_SELECT("This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "Version Error. ");
-static char lbl_1_data_35FA4[12] = "VERSION GER";
-static char lbl_1_data_35FB0[12] = "VERSION FRA";
-static char lbl_1_data_35FBC[12] = "VERSION SPA";
-static char lbl_1_data_35FC8[12] = "VERSION ITA";
-static char lbl_1_data_35FD4[104] = "\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252\210\341[\202\277\202\252]\202\242\202\334\202\267\201B\n\203I\203v\203V\203\207\203\223\202\314\203Q\201[\203\200\203f\201[\203^\202\305\n\203f\201[\203^\202\360\203Z\201[\203u\202\265\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_3603C[] = VERSION_SELECT("\203\237 \201c Continue without loading\n  \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry");
-static char lbl_1_data_36070[] = VERSION_SELECT("CAPTION_LOAD_RETRY GER", "\203\237-Knopf: Ohne Laden fortfahren\n\203\262-Knopf: Wiederholen", "CAPTION_LOAD_RETRY GER");
-static char lbl_1_data_36088[] = VERSION_SELECT("CAPTION_LOAD_RETRY FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer", "CAPTION_LOAD_RETRY FRA");
-static char lbl_1_data_360A0[] = VERSION_SELECT("CAPTION_LOAD_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo", "CAPTION_LOAD_RETRY SPA");
-static char lbl_1_data_360B8[] = VERSION_SELECT("CAPTION_LOAD_RETRY ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova", "CAPTION_LOAD_RETRY ITA");
-static char lbl_1_data_360D0[40] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_360F8[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry");
-static char lbl_1_data_36128[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
-static char lbl_1_data_36140[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
-static char lbl_1_data_36158[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
-static char lbl_1_data_36170[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
-static char lbl_1_data_36188[40] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_361B0[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
-static char lbl_1_data_361E0[] = VERSION_SELECT("CAPTION_LIST_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_LIST_RETRY GER");
-static char lbl_1_data_361F8[] = VERSION_SELECT("CAPTION_LIST_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_LIST_RETRY FRA");
-static char lbl_1_data_36210[] = VERSION_SELECT("CAPTION_LIST_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_LIST_RETRY SPA");
-static char lbl_1_data_36228[] = VERSION_SELECT("CAPTION_LIST_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_LIST_RETRY ITA");
-static char lbl_1_data_36240[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_36270[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry");
-static char lbl_1_data_362A0[] = VERSION_SELECT("CAPTION_DELETE_RETRY GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen ", "CAPTION_DELETE_RETRY GER");
-static char lbl_1_data_362BC[] = VERSION_SELECT("CAPTION_DELETE_RETRY FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer", "CAPTION_DELETE_RETRY FRA");
-static char lbl_1_data_362D8[] = VERSION_SELECT("CAPTION_DELETE_RETRY SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo", "CAPTION_DELETE_RETRY SPA");
-static char lbl_1_data_362F4[] = VERSION_SELECT("CAPTION_DELETE_RETRY ITA", "\203\237: Prosegui senza cancellare\n \203\262: Riprova", "CAPTION_DELETE_RETRY ITA");
-static char lbl_1_data_36310[40] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_36338[VERSION_SELECT(52, 52, 44)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry");
-static char lbl_1_data_3636C[28] = "CAPTION_DELETE_RETRY GER";
-static char lbl_1_data_36388[28] = "CAPTION_DELETE_RETRY FRA";
-static char lbl_1_data_363A4[28] = "CAPTION_DELETE_RETRY SPA";
-static char lbl_1_data_363C0[28] = "CAPTION_DELETE_RETRY ITA";
-static char lbl_1_data_363DC[44] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_36408[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_3644C[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_RETRY_CHOICE GER");
-static char lbl_1_data_3646C[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LOAD_RETRY_CHOICE FRA");
-static char lbl_1_data_3648C[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LOAD_RETRY_CHOICE SPA");
-static char lbl_1_data_364AC[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LOAD_RETRY_CHOICE ITA");
-static char lbl_1_data_364CC[68] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36510[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36554[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_RETRY_CHOICE GER");
-static char lbl_1_data_36574[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_SAVE_RETRY_CHOICE FRA");
-static char lbl_1_data_36594[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_SAVE_RETRY_CHOICE SPA");
-static char lbl_1_data_365B4[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_SAVE_RETRY_CHOICE ITA");
-static char lbl_1_data_365D4[68] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36618[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
-static char lbl_1_data_36648[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LIST_RETRY_CHOICE GER");
-static char lbl_1_data_36668[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LIST_RETRY_CHOICE FRA");
-static char lbl_1_data_36688[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LIST_RETRY_CHOICE SPA");
-static char lbl_1_data_366A8[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LIST_RETRY_CHOICE ITA");
-static char lbl_1_data_366C8[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_366F8[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_3673C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_RETRY_CHOICE GER");
-static char lbl_1_data_3675C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_DELETE_RETRY_CHOICE FRA");
-static char lbl_1_data_3677C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_DELETE_RETRY_CHOICE SPA");
-static char lbl_1_data_3679C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_DELETE_RETRY_CHOICE ITA");
-static char lbl_1_data_367BC[68] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36800[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36844[32] = "CAPTION_DELETE_RETRY_CHOICE GER";
-static char lbl_1_data_36864[32] = "CAPTION_DELETE_RETRY_CHOICE FRA";
-static char lbl_1_data_36884[32] = "CAPTION_DELETE_RETRY_CHOICE SPA";
-static char lbl_1_data_368A4[32] = "CAPTION_DELETE_RETRY_CHOICE ITA";
-static char lbl_1_data_368C4[68] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36908[VERSION_SELECT(32, 32, 20)] = VERSION_SELECT("Please press the \203\237 Button. ", "Please press the \203\237 Button. ", "Please press \203\237. ");
-static char lbl_1_data_36928[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf dr\374cken.", "CAPTION_A GER");
-static char lbl_1_data_36938[] = VERSION_SELECT("CAPTION_A FRA", "Appuyez sur \203\237.", "CAPTION_A FRA");
-static char lbl_1_data_36948[] = VERSION_SELECT("CAPTION_A SPA", "Pulsa \203\237.", "CAPTION_A SPA");
-static char lbl_1_data_36958[] = VERSION_SELECT("CAPTION_A ITA", "Premi \203\237.", "CAPTION_A ITA");
-static char lbl_1_data_36968[28] = "\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_36984[VERSION_SELECT(20, 20, 16)] = VERSION_SELECT("\203\237 \201c Delete file", "\203\237 \201c Delete file", "\203\237 \201c Delete. ");
-static char lbl_1_data_36998[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf: L\366schen", "CAPTION_A GER");
-static char lbl_1_data_369A8[] = VERSION_SELECT("CAPTION_A FRA", "\203\237: Effacer", "CAPTION_A FRA");
-static char lbl_1_data_369B8[] = VERSION_SELECT("CAPTION_A SPA", "\203\237: borrar", "CAPTION_A SPA");
-static char lbl_1_data_369C8[] = VERSION_SELECT("CAPTION_A ITA", "\203\237: Cancella", "CAPTION_A ITA");
-static char lbl_1_data_369D8[16] = "\203\237\201c\217\301[\202\257]\202\267";
-static char lbl_1_data_369E8[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36A1C[] = VERSION_SELECT("CAPTION_LOAD_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_CHOICE GER");
-static char lbl_1_data_36A34[] = VERSION_SELECT("CAPTION_LOAD_CHOICE FRA", "\203\237: Continuer sans charger\n\203\264: Choisir le Slot", "CAPTION_LOAD_CHOICE FRA");
-static char lbl_1_data_36A4C[] = VERSION_SELECT("CAPTION_LOAD_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\264: elegir ranura", "CAPTION_LOAD_CHOICE SPA");
-static char lbl_1_data_36A64[] = VERSION_SELECT("CAPTION_LOAD_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\264: Scegli Slot", "CAPTION_LOAD_CHOICE ITA");
-static char lbl_1_data_36A7C[52] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36AB0[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36AE4[] = VERSION_SELECT("CAPTION_SAVE_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_CHOICE GER");
-static char lbl_1_data_36AFC[] = VERSION_SELECT("CAPTION_SAVE_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\264: Choisir le Slot", "CAPTION_SAVE_CHOICE FRA");
-static char lbl_1_data_36B14[] = VERSION_SELECT("CAPTION_SAVE_CHOICE SPA", "\203\237: continuar sin guardar\n\203\264: elegir ranura", "CAPTION_SAVE_CHOICE SPA");
-static char lbl_1_data_36B2C[] = VERSION_SELECT("CAPTION_SAVE_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\264: Scegli Slot", "CAPTION_SAVE_CHOICE ITA");
-static char lbl_1_data_36B44[52] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36B78[VERSION_SELECT(32, 32, 36)] = VERSION_SELECT("\203\237 \201c Continue without saving", "\203\237 \201c Continue without saving", "\203\237 \201c Quit without reading the list");
-static char lbl_1_data_36B98[] = VERSION_SELECT("CAPTION_LIST_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren", "CAPTION_LIST_CHOICE GER");
-static char lbl_1_data_36BB0[] = VERSION_SELECT("CAPTION_LIST_CHOICE FRA", "\203\237: Continuer sans sauvegarder", "CAPTION_LIST_CHOICE FRA");
-static char lbl_1_data_36BC8[] = VERSION_SELECT("CAPTION_LIST_CHOICE SPA", "\203\237: continuar sin guardar", "CAPTION_LIST_CHOICE SPA");
-static char lbl_1_data_36BE0[] = VERSION_SELECT("CAPTION_LIST_CHOICE ITA", "\203\237: Prosegui senza salvare", "CAPTION_LIST_CHOICE ITA");
-static char lbl_1_data_36BF8[36] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
-static char lbl_1_data_36C1C[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without deleting\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36C50[] = VERSION_SELECT("CAPTION_DELETE_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_CHOICE GER");
-static char lbl_1_data_36C6C[] = VERSION_SELECT("CAPTION_DELETE_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\264: Choisir le Slot", "CAPTION_DELETE_CHOICE FRA");
-static char lbl_1_data_36C88[] = VERSION_SELECT("CAPTION_DELETE_CHOICE SPA", "\203\237: continuar sin borrar\n\203\264: elegir ranura", "CAPTION_DELETE_CHOICE SPA");
-static char lbl_1_data_36CA4[] = VERSION_SELECT("CAPTION_DELETE_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\264: Scegli Slot", "CAPTION_DELETE_CHOICE ITA");
-static char lbl_1_data_36CC0[48] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36CF0[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot");
-static char lbl_1_data_36D28[28] = "CAPTION_DELETE_CHOICE GER";
-static char lbl_1_data_36D44[28] = "CAPTION_DELETE_CHOICE FRA";
-static char lbl_1_data_36D60[28] = "CAPTION_DELETE_CHOICE SPA";
-static char lbl_1_data_36D7C[28] = "CAPTION_DELETE_CHOICE ITA";
-static char lbl_1_data_36D98[56] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
-static char lbl_1_data_36DD0[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char lbl_1_data_36E10[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LOAD_RETRY_FORMAT GER");
-static char lbl_1_data_36E30[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LOAD_RETRY_FORMAT FRA");
-static char lbl_1_data_36E50[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LOAD_RETRY_FORMAT SPA");
-static char lbl_1_data_36E70[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LOAD_RETRY_FORMAT ITA");
-static char lbl_1_data_36E90[64] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char lbl_1_data_36ED0[VERSION_SELECT(60, 60, 56)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char lbl_1_data_36F0C[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren ", "CAPTION_SAVE_RETRY_FORMAT GER");
-static char lbl_1_data_36F2C[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_SAVE_RETRY_FORMAT FRA");
-static char lbl_1_data_36F4C[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_SAVE_RETRY_FORMAT SPA");
-static char lbl_1_data_36F6C[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_SAVE_RETRY_FORMAT ITA");
-static char lbl_1_data_36F8C[64] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char lbl_1_data_36FCC[VERSION_SELECT(60, 60, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char lbl_1_data_37008[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LIST_RETRY_FORMAT GER");
-static char lbl_1_data_37028[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LIST_RETRY_FORMAT FRA");
-static char lbl_1_data_37048[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LIST_RETRY_FORMAT SPA");
-static char lbl_1_data_37068[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LIST_RETRY_FORMAT ITA");
-static char lbl_1_data_37088[68] = "\203\237\201c\203\212\203X\203g\202\360\202\306\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char lbl_1_data_370CC[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char lbl_1_data_3710C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_DELETE_RETRY_FORMAT GER");
-static char lbl_1_data_3712C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_DELETE_RETRY_FORMAT FRA");
-static char lbl_1_data_3714C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_DELETE_RETRY_FORMAT SPA");
-static char lbl_1_data_3716C[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_DELETE_RETRY_FORMAT ITA");
-static char lbl_1_data_3718C[60] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char lbl_1_data_371C8[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Format");
-static char lbl_1_data_37208[32] = "CAPTION_DELETE_RETRY_FORMAT GER";
-static char lbl_1_data_37228[32] = "CAPTION_DELETE_RETRY_FORMAT FRA";
-static char lbl_1_data_37248[32] = "CAPTION_DELETE_RETRY_FORMAT SPA";
-static char lbl_1_data_37268[32] = "CAPTION_DELETE_RETRY_FORMAT ITA";
-static char lbl_1_data_37288[64] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
-static char lbl_1_data_372C8[] = VERSION_SELECT("\203\237 \201c Begin without saveing\n\203\262 \201c Try again", "\203\237 \201c Begin without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry");
-static char lbl_1_data_372F4[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
-static char lbl_1_data_3730C[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
-static char lbl_1_data_37324[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: comenzar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
-static char lbl_1_data_3733C[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
-static char lbl_1_data_37354[44] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
-static char lbl_1_data_37380[VERSION_SELECT(92, 92, 76)] = VERSION_SELECT("\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry\n\203\264 \201c Manage Memory Card");
-static char lbl_1_data_373DC[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n\203\262-Knopf: Erneut versuchen\n\203\264-Knopf: Reset und Zugriff auf den Memory Card- (Speicherkarten) Men\374bildschirm", "CAPTION_SAVE_RETRY GER");
-static char lbl_1_data_373F4[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Red\351marrer la console et acc\351der\n \340 l'Ecran Memory Card (carte m\351moire)", "CAPTION_SAVE_RETRY FRA");
-static char lbl_1_data_3740C[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: reiniciar e ir a la pantalla Memory Card (tarjeta de memoria)", "CAPTION_SAVE_RETRY SPA");
-static char lbl_1_data_37424[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova\n\203\264: Accedi allo schermo Memory Card (Scheda Memoria)", "CAPTION_SAVE_RETRY ITA");
-static char lbl_1_data_3743C[108] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C\n\203\264\201c\203\212\203Z\203b\203g\202\265\202\304\226{[\202\331\202\361]\221\314[\202\275\202\242]\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\326";
-static char lbl_1_data_374A8[VERSION_SELECT(48, 48, 52)] = VERSION_SELECT("Choose the Slot with the Memory Card inserted. ", "Choose the Slot with the Memory Card inserted. ", "Please select the Slot\ncontaining the Memory Card. ");
-static char lbl_1_data_374D8[] = VERSION_SELECT("CHOICE_SLOT GER", "W\344hle den Steckplatz, in dem eine\n Memory Card (Speicherkarte) eingesteckt ist.", "CHOICE_SLOT GER");
-static char lbl_1_data_374E8[] = VERSION_SELECT("CHOICE_SLOT FRA", "Choisir le Slot contenant la Memory Card\n (carte m\351moire). ", "CHOICE_SLOT FRA");
-static char lbl_1_data_374F8[] = VERSION_SELECT("CHOICE_SLOT SPA", "Selecciona la ranura que contiene la\n Memory Card (tarjeta de memoria).", "CHOICE_SLOT SPA");
-static char lbl_1_data_37508[] = VERSION_SELECT("CHOICE_SLOT ITA", "Scegli lo Slot in cui \350 inserita\n una Memory Card (Scheda Memoria).", "CHOICE_SLOT ITA");
-static char lbl_1_data_37518[56] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\275\203X\203\215\203b\203g\202\360\n\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_37550[VERSION_SELECT(84, 84, 80)] = VERSION_SELECT("Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Please use \203\255 or \203\265\nand press \203\237 to select. \nYou can cancel by pressing \203\240. ");
-static char lbl_1_data_375A4[] = VERSION_SELECT("CAPTION_CHOICE GER", "Benutze \203\255 oder \203\265 zum Ausw\344hlen.\n Dr\374cke \203\237-Knopf, um deine\n Wahl zu best\344tigen und \203\240-Knopf zum Widerrufen.", "CAPTION_CHOICE GER");
-static char lbl_1_data_375B8[] = VERSION_SELECT("CAPTION_CHOICE FRA", "S\351lectionner avec \203\255 ou \203\265.\n Appuyer sur \203\237 pour confirmer\n ou sur \203\240 pour annuler.", "CAPTION_CHOICE FRA");
-static char lbl_1_data_375CC[] = VERSION_SELECT("CAPTION_CHOICE SPA", "Elige una opci\363n con \203\255 o \203\265.\n Pulsa \203\237 para confirmar y\n\203\240 para cancelar.", "CAPTION_CHOICE SPA");
-static char lbl_1_data_375E0[] = VERSION_SELECT("CAPTION_CHOICE ITA", "\203\255 e \203\265: Seleziona.\n \203\237: Conferma. \203\240: Annulla. ", "CAPTION_CHOICE ITA");
-static char lbl_1_data_375F4[72] = "\203\255\202\251\203\265\202\305\221I[\202\246\202\347]\202\361\202\305\201A\203\237\202\305\214\210[\202\253]\202\337\202\304\202\255\202\276\202\263\202\242\201B\n\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B";
-static char lbl_1_data_3763C[VERSION_SELECT(68, 68, 52)] = VERSION_SELECT("The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "FILE Data has not been saved\nin the Memory Card. ");
-static char lbl_1_data_37680[] = VERSION_SELECT("NOSAVE_EXIT GER", "Der Speichervorgang der FILE-\nDaten auf die Memory Card\n(Speicherkarte) in SLOT wurde abgebrochen.", "NOSAVE_EXIT GER");
-static char lbl_1_data_37690[] = VERSION_SELECT("NOSAVE_EXIT FRA", "La sauvegarde des donn\351es FILE sur\nla Memory Card dans le SLOT\n a \351t\351 annul\351e. ", "NOSAVE_EXIT FRA");
-static char lbl_1_data_376A0[] = VERSION_SELECT("NOSAVE_EXIT SPA", "No se han guardado los datos FILE en\nla Memory Card (tarjeta de memoria)\n de la SLOT.", "NOSAVE_EXIT SPA");
-static char lbl_1_data_376B0[] = VERSION_SELECT("NOSAVE_EXIT ITA", "Il salvataggio della lista dei\n dati della Memory Card (Scheda Memoria)\n nello SLOT \350 stato annullato. ", "NOSAVE_EXIT ITA");
-static char lbl_1_data_376C0[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\326\202\314\203Z\201[\203u\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_37704[VERSION_SELECT(56, 56, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis incompatible with\nthe GAME_NAME game. ");
-static char lbl_1_data_3773C[] = VERSION_SELECT("WRONG_SECTOR GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_SECTOR GER");
-static char lbl_1_data_37750[] = VERSION_SELECT("WRONG_SECTOR FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_SECTOR FRA");
-static char lbl_1_data_37764[] = VERSION_SELECT("WRONG_SECTOR SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_SECTOR SPA");
-static char lbl_1_data_37778[] = VERSION_SELECT("WRONG_SECTOR ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_SECTOR ITA");
-static char lbl_1_data_3778C[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
-static char lbl_1_data_377D0[VERSION_SELECT(56, 56, 56)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT is damaged\nand cannot be used. ");
-static char lbl_1_data_37808[] = VERSION_SELECT("WRONG_CARD GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_CARD GER");
-static char lbl_1_data_37818[] = VERSION_SELECT("WRONG_CARD FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_CARD FRA");
-static char lbl_1_data_37828[] = VERSION_SELECT("WRONG_CARD SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_CARD SPA");
-static char lbl_1_data_37838[] = VERSION_SELECT("WRONG_CARD ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_CARD ITA");
-static char lbl_1_data_37848[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
-static char lbl_1_data_3788C[VERSION_SELECT(96, 96, 84)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT is formatted\nfor another market\nand needs to be formatted. ");
-static char lbl_1_data_378EC[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
-static char lbl_1_data_378FC[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es corrompues et a\n besoin d'\352tre format\351e.", "ENCODING FRA");
-static char lbl_1_data_3790C[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados y hay que\n formatearla. ", "ENCODING SPA");
-static char lbl_1_data_3791C[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata.", "ENCODING ITA");
-static char lbl_1_data_3792C[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_37984[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT is corrupt\nand needs to be formatted. \nOK\077");
+static char memcard_caption_nocard[VERSION_SELECT(80, 80, 36)] = VERSION_SELECT("A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "A Memory Card is not inserted in SLOT.\nPlease properly insert a Memory Card.", "There is no Memory Card in SLOT. ");
+static char memcard_caption_nocard_ger[] = VERSION_SELECT("NOCARD GER", "Es ist keine Memory Card (Speicherkarte)\nin SLOT eingesteckt. Bitte\nstecke eine Memory Card\n (Speicherkarte) in SLOT ein.", "NOCARD GER");
+static char memcard_caption_nocard_fra[] = VERSION_SELECT("NOCARD FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "NOCARD FRA");
+static char memcard_caption_nocard_spa[] = VERSION_SELECT("NOCARD SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria). Inserta una Memory Card.", "NOCARD SPA");
+static char memcard_caption_nocard_ita[] = VERSION_SELECT("NOCARD ITA", "Nello Slot A non \350 inserita\nalcuna Memory Card (Scheda Memoria). Inserisci una\nMemory Card (Scheda Memoria).", "NOCARD ITA");
+static char memcard_caption_nocard_jpn[108] = "SLOT\202\311\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_wrongdevice[VERSION_SELECT(68, 68, 68)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported. \nReplace with a Memory Card. ");
+static char memcard_caption_wrongdevice_ger[] = VERSION_SELECT("WRONGDEVICE GER", "Das Objekt in SLOT wird nicht als\nMemory Card (Speicherkarte) anerkannt.\nBitte stecke eine Memory Card ein.", "WRONGDEVICE GER");
+static char memcard_caption_wrongdevice_fra[] = VERSION_SELECT("WRONGDEVICE FRA", "L'objet ins\351r\351 dans le SLOT n'est pas valide.\nRemplacez-le par une Memory Card (carte m\351moire).", "WRONGDEVICE FRA");
+static char memcard_caption_wrongdevice_spa[] = VERSION_SELECT("WRONGDEVICE SPA", "El objeto insertado en la SLOT no es v\341lido.\nInserta una Memory Card (tarjeta de memoria).", "WRONGDEVICE SPA");
+static char memcard_caption_wrongdevice_ita[] = VERSION_SELECT("WRONGDEVICE ITA", "L'oggetto presente nello SLOT non \350 idoneo.\nInserisci una Memory Card (Scheda Memoria) idonea.", "WRONGDEVICE ITA");
+static char memcard_caption_wrongdevice_jpn[96] = "SLOT\202\311\202\315\n\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_fatal[VERSION_SELECT(112, 112, 124)] = VERSION_SELECT("A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "A fatal error has occured.\nTurn the power off and refer to the Nintendo GameCube\nhardware manual for details. ", "An error has occurred. \n\nTurn the power off and refer to the\nNintendo GameCube Instruction Booklet\nfor more information. ");
+static char memcard_caption_fatal_ger[12] = "FATAL GER";
+static char memcard_caption_fatal_fra[12] = "FATAL FRA";
+static char memcard_caption_fatal_spa[12] = "FATAL SPA";
+static char memcard_caption_fatal_ita[12] = "FATAL ITA";
+static char memcard_caption_fatal_jpn[232] = "\222v[\202\277]\226\275[\202\337\202\242]\223I[\202\304\202\253]\202\310\203G\203\211\201[\202\252\213N[\202\250]\202\261\202\350\202\334\202\265\202\275\201B\n\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203p\203\217\201[\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\n\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\360\202n\202e\202e\202\311\202\265\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\216\346[\202\306]\202\350\210\265[\202\240\202\302\202\251]\202\242\220\340[\202\271\202\302]\226\276[\202\337\202\242]\217\221[\202\265\202\345]\202\314\n\216w[\202\265]\216\246[\202\266]\202\311\217][\202\265\202\275\202\252]\202\301\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_version[VERSION_SELECT(88, 88, 16)] = VERSION_SELECT("This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "This data version is incorrect.\nSave game data again in the Game Data menu in Options. ", "Version Error. ");
+static char memcard_caption_version_ger[12] = "VERSION GER";
+static char memcard_caption_version_fra[12] = "VERSION FRA";
+static char memcard_caption_version_spa[12] = "VERSION SPA";
+static char memcard_caption_version_ita[12] = "VERSION ITA";
+static char memcard_caption_version_jpn[104] = "\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252\210\341[\202\277\202\252]\202\242\202\334\202\267\201B\n\203I\203v\203V\203\207\203\223\202\314\203Q\201[\203\200\203f\201[\203^\202\305\n\203f\201[\203^\202\360\203Z\201[\203u\202\265\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_load_retry[] = VERSION_SELECT("\203\237 \201c Continue without loading\n  \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n \203\262 \201c Try again ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry");
+static char memcard_caption_load_retry_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY GER", "\203\237-Knopf: Ohne Laden fortfahren\n\203\262-Knopf: Wiederholen", "CAPTION_LOAD_RETRY GER");
+static char memcard_caption_load_retry_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer", "CAPTION_LOAD_RETRY FRA");
+static char memcard_caption_load_retry_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo", "CAPTION_LOAD_RETRY SPA");
+static char memcard_caption_load_retry_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova", "CAPTION_LOAD_RETRY ITA");
+static char memcard_caption_load_retry_jpn[40] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_save_retry[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry");
+static char memcard_caption_save_retry_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_save_retry_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_save_retry_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_save_retry_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_save_retry_jpn[40] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_list_retry[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving\n\203\262 \201c Try again", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
+static char memcard_caption_list_retry_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "CAPTION_LIST_RETRY GER");
+static char memcard_caption_list_retry_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_LIST_RETRY FRA");
+static char memcard_caption_list_retry_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo", "CAPTION_LIST_RETRY SPA");
+static char memcard_caption_list_retry_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova", "CAPTION_LIST_RETRY ITA");
+static char memcard_caption_list_retry_jpn[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_delete_retry[VERSION_SELECT(48, 48, 44)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry");
+static char memcard_caption_delete_retry_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen ", "CAPTION_DELETE_RETRY GER");
+static char memcard_caption_delete_retry_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer", "CAPTION_DELETE_RETRY FRA");
+static char memcard_caption_delete_retry_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo", "CAPTION_DELETE_RETRY SPA");
+static char memcard_caption_delete_retry_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY ITA", "\203\237: Prosegui senza cancellare\n \203\262: Riprova", "CAPTION_DELETE_RETRY ITA");
+static char memcard_caption_delete_retry_jpn[40] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_check_retry[VERSION_SELECT(52, 52, 44)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry");
+static char memcard_caption_check_retry_ger[28] = "CAPTION_DELETE_RETRY GER";
+static char memcard_caption_check_retry_fra[28] = "CAPTION_DELETE_RETRY FRA";
+static char memcard_caption_check_retry_spa[28] = "CAPTION_DELETE_RETRY SPA";
+static char memcard_caption_check_retry_ita[28] = "CAPTION_DELETE_RETRY ITA";
+static char memcard_caption_check_retry_jpn[44] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_load_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_load_retry_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_RETRY_CHOICE GER");
+static char memcard_caption_load_retry_choice_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LOAD_RETRY_CHOICE FRA");
+static char memcard_caption_load_retry_choice_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LOAD_RETRY_CHOICE SPA");
+static char memcard_caption_load_retry_choice_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LOAD_RETRY_CHOICE ITA");
+static char memcard_caption_load_retry_choice_jpn[68] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_save_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_save_retry_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_RETRY_CHOICE GER");
+static char memcard_caption_save_retry_choice_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_SAVE_RETRY_CHOICE FRA");
+static char memcard_caption_save_retry_choice_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_SAVE_RETRY_CHOICE SPA");
+static char memcard_caption_save_retry_choice_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_SAVE_RETRY_CHOICE ITA");
+static char memcard_caption_save_retry_choice_jpn[68] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_list_retry_choice[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry");
+static char memcard_caption_list_retry_choice_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LIST_RETRY_CHOICE GER");
+static char memcard_caption_list_retry_choice_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_LIST_RETRY_CHOICE FRA");
+static char memcard_caption_list_retry_choice_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_LIST_RETRY_CHOICE SPA");
+static char memcard_caption_list_retry_choice_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_LIST_RETRY_CHOICE ITA");
+static char memcard_caption_list_retry_choice_jpn[48] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_delete_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_delete_retry_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_RETRY_CHOICE GER");
+static char memcard_caption_delete_retry_choice_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Choisir le Slot", "CAPTION_DELETE_RETRY_CHOICE FRA");
+static char memcard_caption_delete_retry_choice_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: elegir ranura", "CAPTION_DELETE_RETRY_CHOICE SPA");
+static char memcard_caption_delete_retry_choice_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Scegli Slot", "CAPTION_DELETE_RETRY_CHOICE ITA");
+static char memcard_caption_delete_retry_choice_jpn[68] = "\203\237\201c\217\301[\202\257]\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_check_retry_choice[VERSION_SELECT(68, 68, 64)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Choose Slot ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Choose a Slot");
+static char memcard_caption_check_retry_choice_ger[32] = "CAPTION_DELETE_RETRY_CHOICE GER";
+static char memcard_caption_check_retry_choice_fra[32] = "CAPTION_DELETE_RETRY_CHOICE FRA";
+static char memcard_caption_check_retry_choice_spa[32] = "CAPTION_DELETE_RETRY_CHOICE SPA";
+static char memcard_caption_check_retry_choice_ita[32] = "CAPTION_DELETE_RETRY_CHOICE ITA";
+static char memcard_caption_check_retry_choice_jpn[68] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_press_a[VERSION_SELECT(32, 32, 20)] = VERSION_SELECT("Please press the \203\237 Button. ", "Please press the \203\237 Button. ", "Please press \203\237. ");
+static char memcard_caption_press_a_ger[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf dr\374cken.", "CAPTION_A GER");
+static char memcard_caption_press_a_fra[] = VERSION_SELECT("CAPTION_A FRA", "Appuyez sur \203\237.", "CAPTION_A FRA");
+static char memcard_caption_press_a_spa[] = VERSION_SELECT("CAPTION_A SPA", "Pulsa \203\237.", "CAPTION_A SPA");
+static char memcard_caption_press_a_ita[] = VERSION_SELECT("CAPTION_A ITA", "Premi \203\237.", "CAPTION_A ITA");
+static char memcard_caption_press_a_jpn[28] = "\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_delete_file[VERSION_SELECT(20, 20, 16)] = VERSION_SELECT("\203\237 \201c Delete file", "\203\237 \201c Delete file", "\203\237 \201c Delete. ");
+static char memcard_caption_delete_file_ger[] = VERSION_SELECT("CAPTION_A GER", "\203\237-Knopf: L\366schen", "CAPTION_A GER");
+static char memcard_caption_delete_file_fra[] = VERSION_SELECT("CAPTION_A FRA", "\203\237: Effacer", "CAPTION_A FRA");
+static char memcard_caption_delete_file_spa[] = VERSION_SELECT("CAPTION_A SPA", "\203\237: borrar", "CAPTION_A SPA");
+static char memcard_caption_delete_file_ita[] = VERSION_SELECT("CAPTION_A ITA", "\203\237: Cancella", "CAPTION_A ITA");
+static char memcard_caption_delete_file_jpn[16] = "\203\237\201c\217\301[\202\257]\202\267";
+static char memcard_caption_load_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without loading\n\203\264 \201c Choose a Slot");
+static char memcard_caption_load_choice_ger[] = VERSION_SELECT("CAPTION_LOAD_CHOICE GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_LOAD_CHOICE GER");
+static char memcard_caption_load_choice_fra[] = VERSION_SELECT("CAPTION_LOAD_CHOICE FRA", "\203\237: Continuer sans charger\n\203\264: Choisir le Slot", "CAPTION_LOAD_CHOICE FRA");
+static char memcard_caption_load_choice_spa[] = VERSION_SELECT("CAPTION_LOAD_CHOICE SPA", "\203\237: continuar sin cargar el archivo\n\203\264: elegir ranura", "CAPTION_LOAD_CHOICE SPA");
+static char memcard_caption_load_choice_ita[] = VERSION_SELECT("CAPTION_LOAD_CHOICE ITA", "\203\237: Prosegui senza caricare\n\203\264: Scegli Slot", "CAPTION_LOAD_CHOICE ITA");
+static char memcard_caption_load_choice_jpn[52] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_save_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without saving\n\203\264 \201c Choose a Slot");
+static char memcard_caption_save_choice_ger[] = VERSION_SELECT("CAPTION_SAVE_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_SAVE_CHOICE GER");
+static char memcard_caption_save_choice_fra[] = VERSION_SELECT("CAPTION_SAVE_CHOICE FRA", "\203\237: Continuer sans sauvegarder\n\203\264: Choisir le Slot", "CAPTION_SAVE_CHOICE FRA");
+static char memcard_caption_save_choice_spa[] = VERSION_SELECT("CAPTION_SAVE_CHOICE SPA", "\203\237: continuar sin guardar\n\203\264: elegir ranura", "CAPTION_SAVE_CHOICE SPA");
+static char memcard_caption_save_choice_ita[] = VERSION_SELECT("CAPTION_SAVE_CHOICE ITA", "\203\237: Prosegui senza salvare\n\203\264: Scegli Slot", "CAPTION_SAVE_CHOICE ITA");
+static char memcard_caption_save_choice_jpn[52] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_list_choice[VERSION_SELECT(32, 32, 36)] = VERSION_SELECT("\203\237 \201c Continue without saving", "\203\237 \201c Continue without saving", "\203\237 \201c Quit without reading the list");
+static char memcard_caption_list_choice_ger[] = VERSION_SELECT("CAPTION_LIST_CHOICE GER", "\203\237-Knopf: Ohne Speichern fortfahren", "CAPTION_LIST_CHOICE GER");
+static char memcard_caption_list_choice_fra[] = VERSION_SELECT("CAPTION_LIST_CHOICE FRA", "\203\237: Continuer sans sauvegarder", "CAPTION_LIST_CHOICE FRA");
+static char memcard_caption_list_choice_spa[] = VERSION_SELECT("CAPTION_LIST_CHOICE SPA", "\203\237: continuar sin guardar", "CAPTION_LIST_CHOICE SPA");
+static char memcard_caption_list_choice_ita[] = VERSION_SELECT("CAPTION_LIST_CHOICE ITA", "\203\237: Prosegui senza salvare", "CAPTION_LIST_CHOICE ITA");
+static char memcard_caption_list_choice_jpn[36] = "\203\237\201c\203\212\203X\203g\202\360\216\346[\202\306]\202\347\202\270\202\311\217I[\202\250]\202\355\202\351";
+static char memcard_caption_delete_choice[VERSION_SELECT(52, 52, 52)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without erasing\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without deleting\n\203\264 \201c Choose a Slot");
+static char memcard_caption_delete_choice_ger[] = VERSION_SELECT("CAPTION_DELETE_CHOICE GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\264-Knopf: Steckplatz w\344hlen", "CAPTION_DELETE_CHOICE GER");
+static char memcard_caption_delete_choice_fra[] = VERSION_SELECT("CAPTION_DELETE_CHOICE FRA", "\203\237: Continuer sans effacer\n\203\264: Choisir le Slot", "CAPTION_DELETE_CHOICE FRA");
+static char memcard_caption_delete_choice_spa[] = VERSION_SELECT("CAPTION_DELETE_CHOICE SPA", "\203\237: continuar sin borrar\n\203\264: elegir ranura", "CAPTION_DELETE_CHOICE SPA");
+static char memcard_caption_delete_choice_ita[] = VERSION_SELECT("CAPTION_DELETE_CHOICE ITA", "\203\237: Prosegui senza cancellare\n\203\264: Scegli Slot", "CAPTION_DELETE_CHOICE ITA");
+static char memcard_caption_delete_choice_jpn[48] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_check_choice[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot ", "\203\237 \201c Continue without checking\n\203\264 \201c Choose a Slot");
+static char memcard_caption_check_choice_ger[28] = "CAPTION_DELETE_CHOICE GER";
+static char memcard_caption_check_choice_fra[28] = "CAPTION_DELETE_CHOICE FRA";
+static char memcard_caption_check_choice_spa[28] = "CAPTION_DELETE_CHOICE SPA";
+static char memcard_caption_check_choice_ita[28] = "CAPTION_DELETE_CHOICE ITA";
+static char memcard_caption_check_choice_jpn[56] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\264\201c\203X\203\215\203b\203g\202\360\221I[\202\246\202\347]\202\324";
+static char memcard_caption_load_retry_format[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without loading\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_load_retry_format_ger[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Laden fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LOAD_RETRY_FORMAT GER");
+static char memcard_caption_load_retry_format_fra[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT FRA", "\203\237: Continuer sans charger\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LOAD_RETRY_FORMAT FRA");
+static char memcard_caption_load_retry_format_spa[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LOAD_RETRY_FORMAT SPA");
+static char memcard_caption_load_retry_format_ita[] = VERSION_SELECT("CAPTION_LOAD_RETRY_FORMAT ITA", "\203\237: Prosegui senza caricare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LOAD_RETRY_FORMAT ITA");
+static char memcard_caption_load_retry_format_jpn[64] = "\203\237\201c\203\215\201[\203h\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_save_retry_format[VERSION_SELECT(60, 60, 56)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_save_retry_format_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren ", "CAPTION_SAVE_RETRY_FORMAT GER");
+static char memcard_caption_save_retry_format_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_SAVE_RETRY_FORMAT FRA");
+static char memcard_caption_save_retry_format_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_SAVE_RETRY_FORMAT SPA");
+static char memcard_caption_save_retry_format_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_SAVE_RETRY_FORMAT ITA");
+static char memcard_caption_save_retry_format_jpn[64] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_list_retry_format[VERSION_SELECT(60, 60, 64)] = VERSION_SELECT("\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without saving\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Quit without reading the list\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_list_retry_format_ger[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT GER", "\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_LIST_RETRY_FORMAT GER");
+static char memcard_caption_list_retry_format_fra[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT FRA", "\203\237: Continuer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_LIST_RETRY_FORMAT FRA");
+static char memcard_caption_list_retry_format_spa[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT SPA", "\203\237: continuar sin guardar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_LIST_RETRY_FORMAT SPA");
+static char memcard_caption_list_retry_format_ita[] = VERSION_SELECT("CAPTION_LIST_RETRY_FORMAT ITA", "\203\237: Prosegui senza salvare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_LIST_RETRY_FORMAT ITA");
+static char memcard_caption_list_retry_format_jpn[68] = "\203\237\201c\203\212\203X\203g\202\360\202\306\202\347\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_delete_retry_format[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without erasing\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without deleting\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_delete_retry_format_ger[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT GER", "\203\237-Knopf: Ohne L\366schen fortfahren\n \203\262-Knopf: Wiederholen\n \203\264-Knopf: Formatieren", "CAPTION_DELETE_RETRY_FORMAT GER");
+static char memcard_caption_delete_retry_format_fra[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT FRA", "\203\237: Continuer sans effacer\n\203\262: R\351essayer\n\203\264: Formater", "CAPTION_DELETE_RETRY_FORMAT FRA");
+static char memcard_caption_delete_retry_format_spa[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT SPA", "\203\237: continuar sin borrar\n\203\262: volver a intentarlo\n\203\264: formatear", "CAPTION_DELETE_RETRY_FORMAT SPA");
+static char memcard_caption_delete_retry_format_ita[] = VERSION_SELECT("CAPTION_DELETE_RETRY_FORMAT ITA", "\203\237: Prosegui senza cancellare\n\203\262: Riprova\n\203\264: Formatta", "CAPTION_DELETE_RETRY_FORMAT ITA");
+static char memcard_caption_delete_retry_format_jpn[60] = "\203\237\201c\202\257\202\263\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_check_retry_format[VERSION_SELECT(64, 64, 60)] = VERSION_SELECT("\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Try again\n\203\264 \201c Format ", "\203\237 \201c Continue without checking\n\203\262 \201c Retry\n\203\264 \201c Format");
+static char memcard_caption_check_retry_format_ger[32] = "CAPTION_DELETE_RETRY_FORMAT GER";
+static char memcard_caption_check_retry_format_fra[32] = "CAPTION_DELETE_RETRY_FORMAT FRA";
+static char memcard_caption_check_retry_format_spa[32] = "CAPTION_DELETE_RETRY_FORMAT SPA";
+static char memcard_caption_check_retry_format_ita[32] = "CAPTION_DELETE_RETRY_FORMAT ITA";
+static char memcard_caption_check_retry_format_jpn[64] = "\203\237\201c\203`\203F\203b\203N\202\271\202\270\202\311\217I[\202\250]\202\355\202\351\n\203\262\201c\203\212\203g\203\211\203C \203\264\201c\203t\203H\201[\203}\203b\203g\202\267\202\351";
+static char memcard_caption_begin_retry[] = VERSION_SELECT("\203\237 \201c Begin without saveing\n\203\262 \201c Try again", "\203\237 \201c Begin without saving\n\203\262 \201c Try again", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry");
+static char memcard_caption_begin_retry_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n \203\262-Knopf: Wiederholen", "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_begin_retry_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer", "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_begin_retry_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: comenzar sin guardar\n\203\262: volver a intentarlo", "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_begin_retry_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova", "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_begin_retry_jpn[44] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C";
+static char memcard_caption_begin_retry_reset[VERSION_SELECT(92, 92, 76)] = VERSION_SELECT("\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Begin without saving\n\203\262 \201c Try again\n\203\264 \201c Reset and access system Memory Card screen", "\203\237 \201c Continue without saving new file\n\203\262 \201c Retry\n\203\264 \201c Manage Memory Card");
+static char memcard_caption_begin_retry_reset_ger[] = VERSION_SELECT("CAPTION_SAVE_RETRY GER", "\203\237-Knopf: Ohne Speichern starten\n\203\262-Knopf: Erneut versuchen\n\203\264-Knopf: Reset und Zugriff auf den Memory Card- (Speicherkarten) Men\374bildschirm", "CAPTION_SAVE_RETRY GER");
+static char memcard_caption_begin_retry_reset_fra[] = VERSION_SELECT("CAPTION_SAVE_RETRY FRA", "\203\237: Commencer sans sauvegarder\n\203\262: R\351essayer\n\203\264: Red\351marrer la console et acc\351der\n \340 l'Ecran Memory Card (carte m\351moire)", "CAPTION_SAVE_RETRY FRA");
+static char memcard_caption_begin_retry_reset_spa[] = VERSION_SELECT("CAPTION_SAVE_RETRY SPA", "\203\237: continuar sin cargar el archivo\n\203\262: volver a intentarlo\n\203\264: reiniciar e ir a la pantalla Memory Card (tarjeta de memoria)", "CAPTION_SAVE_RETRY SPA");
+static char memcard_caption_begin_retry_reset_ita[] = VERSION_SELECT("CAPTION_SAVE_RETRY ITA", "\203\237: Inizia senza salvare\n\203\262: Riprova\n\203\264: Accedi allo schermo Memory Card (Scheda Memoria)", "CAPTION_SAVE_RETRY ITA");
+static char memcard_caption_begin_retry_reset_jpn[108] = "\203\237\201c\203Z\201[\203u\202\271\202\270\202\311\216n[\202\315\202\266]\202\337\202\351 \203\262\201c\203\212\203g\203\211\203C\n\203\264\201c\203\212\203Z\203b\203g\202\265\202\304\226{[\202\331\202\361]\221\314[\202\275\202\242]\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\326";
+static char memcard_caption_choice_slot[VERSION_SELECT(48, 48, 52)] = VERSION_SELECT("Choose the Slot with the Memory Card inserted. ", "Choose the Slot with the Memory Card inserted. ", "Please select the Slot\ncontaining the Memory Card. ");
+static char memcard_caption_choice_slot_ger[] = VERSION_SELECT("CHOICE_SLOT GER", "W\344hle den Steckplatz, in dem eine\n Memory Card (Speicherkarte) eingesteckt ist.", "CHOICE_SLOT GER");
+static char memcard_caption_choice_slot_fra[] = VERSION_SELECT("CHOICE_SLOT FRA", "Choisir le Slot contenant la Memory Card\n (carte m\351moire). ", "CHOICE_SLOT FRA");
+static char memcard_caption_choice_slot_spa[] = VERSION_SELECT("CHOICE_SLOT SPA", "Selecciona la ranura que contiene la\n Memory Card (tarjeta de memoria).", "CHOICE_SLOT SPA");
+static char memcard_caption_choice_slot_ita[] = VERSION_SELECT("CHOICE_SLOT ITA", "Scegli lo Slot in cui \350 inserita\n una Memory Card (Scheda Memoria).", "CHOICE_SLOT ITA");
+static char memcard_caption_choice_slot_jpn[56] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\275\203X\203\215\203b\203g\202\360\n\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_choice[VERSION_SELECT(84, 84, 80)] = VERSION_SELECT("Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Use  \203\255 or \203\265to select.\nPress the \203\237 Button to confirm and the \203\240 Button cancel. ", "Please use \203\255 or \203\265\nand press \203\237 to select. \nYou can cancel by pressing \203\240. ");
+static char memcard_caption_choice_ger[] = VERSION_SELECT("CAPTION_CHOICE GER", "Benutze \203\255 oder \203\265 zum Ausw\344hlen.\n Dr\374cke \203\237-Knopf, um deine\n Wahl zu best\344tigen und \203\240-Knopf zum Widerrufen.", "CAPTION_CHOICE GER");
+static char memcard_caption_choice_fra[] = VERSION_SELECT("CAPTION_CHOICE FRA", "S\351lectionner avec \203\255 ou \203\265.\n Appuyer sur \203\237 pour confirmer\n ou sur \203\240 pour annuler.", "CAPTION_CHOICE FRA");
+static char memcard_caption_choice_spa[] = VERSION_SELECT("CAPTION_CHOICE SPA", "Elige una opci\363n con \203\255 o \203\265.\n Pulsa \203\237 para confirmar y\n\203\240 para cancelar.", "CAPTION_CHOICE SPA");
+static char memcard_caption_choice_ita[] = VERSION_SELECT("CAPTION_CHOICE ITA", "\203\255 e \203\265: Seleziona.\n \203\237: Conferma. \203\240: Annulla. ", "CAPTION_CHOICE ITA");
+static char memcard_caption_choice_jpn[72] = "\203\255\202\251\203\265\202\305\221I[\202\246\202\347]\202\361\202\305\201A\203\237\202\305\214\210[\202\253]\202\337\202\304\202\255\202\276\202\263\202\242\201B\n\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B";
+static char memcard_caption_nosave_exit[VERSION_SELECT(68, 68, 52)] = VERSION_SELECT("The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "The FILE Data save to the Memory Card\nin SLOT has been cancelled.", "FILE Data has not been saved\nin the Memory Card. ");
+static char memcard_caption_nosave_exit_ger[] = VERSION_SELECT("NOSAVE_EXIT GER", "Der Speichervorgang der FILE-\nDaten auf die Memory Card\n(Speicherkarte) in SLOT wurde abgebrochen.", "NOSAVE_EXIT GER");
+static char memcard_caption_nosave_exit_fra[] = VERSION_SELECT("NOSAVE_EXIT FRA", "La sauvegarde des donn\351es FILE sur\nla Memory Card dans le SLOT\n a \351t\351 annul\351e. ", "NOSAVE_EXIT FRA");
+static char memcard_caption_nosave_exit_spa[] = VERSION_SELECT("NOSAVE_EXIT SPA", "No se han guardado los datos FILE en\nla Memory Card (tarjeta de memoria)\n de la SLOT.", "NOSAVE_EXIT SPA");
+static char memcard_caption_nosave_exit_ita[] = VERSION_SELECT("NOSAVE_EXIT ITA", "Il salvataggio della lista dei\n dati della Memory Card (Scheda Memoria)\n nello SLOT \350 stato annullato. ", "NOSAVE_EXIT ITA");
+static char memcard_caption_nosave_exit_jpn[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\326\202\314\203Z\201[\203u\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_wrong_sector[VERSION_SELECT(56, 56, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis incompatible with\nthe GAME_NAME game. ");
+static char memcard_caption_wrong_sector_ger[] = VERSION_SELECT("WRONG_SECTOR GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_SECTOR GER");
+static char memcard_caption_wrong_sector_fra[] = VERSION_SELECT("WRONG_SECTOR FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_SECTOR FRA");
+static char memcard_caption_wrong_sector_spa[] = VERSION_SELECT("WRONG_SECTOR SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_SECTOR SPA");
+static char memcard_caption_wrong_sector_ita[] = VERSION_SELECT("WRONG_SECTOR ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_SECTOR ITA");
+static char memcard_caption_wrong_sector_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_wrong_card[VERSION_SELECT(56, 56, 56)] = VERSION_SELECT("The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT\nis damaged and cannot be used.", "The Memory Card in SLOT is damaged\nand cannot be used. ");
+static char memcard_caption_wrong_card_ger[] = VERSION_SELECT("WRONG_CARD GER", "Die Memory Card (Speicherkarte) in SLOT ist\nbesch\344digt und kann nicht verwendet werden.", "WRONG_CARD GER");
+static char memcard_caption_wrong_card_fra[] = VERSION_SELECT("WRONG_CARD FRA", "La Memory Card (carte m\351moire) dans le SLOT\nest endommag\351e et ne peut \352tre utilis\351e.", "WRONG_CARD FRA");
+static char memcard_caption_wrong_card_spa[] = VERSION_SELECT("WRONG_CARD SPA", "La Memory Card (tarjeta de memoria) de la SLOT\nest\341 da\361ada y no puede utilizarse.\nInserta otra Memory Card.", "WRONG_CARD SPA");
+static char memcard_caption_wrong_card_ita[] = VERSION_SELECT("WRONG_CARD ITA", "La Memory Card (Scheda Memoria) nello SLOT \350\ndanneggiata e non pu\362 essere utilizzata.", "WRONG_CARD ITA");
+static char memcard_caption_wrong_card_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_encoding_query[VERSION_SELECT(96, 96, 84)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?", "The Memory Card in SLOT is formatted\nfor another market\nand needs to be formatted. ");
+static char memcard_caption_encoding_query_ger[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
+static char memcard_caption_encoding_query_fra[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es corrompues et a\n besoin d'\352tre format\351e.", "ENCODING FRA");
+static char memcard_caption_encoding_query_spa[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados y hay que\n formatearla. ", "ENCODING SPA");
+static char memcard_caption_encoding_query_ita[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata.", "ENCODING ITA");
+static char memcard_caption_encoding_query_jpn[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_encoding[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT\nis corrupted and must be formatted.", "The Memory Card in SLOT is corrupt\nand needs to be formatted. \nOK\077");
 #if VERSION != VERSION_JPN
-static char lbl_1_data_379C0[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
+static char memcard_caption_encoding_ger[] = VERSION_SELECT("ENCODING GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.", "ENCODING GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_379D0[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es\n corrompues et a besoin d'\352tre format\351e.", "ENCODING FRA");
+static char memcard_caption_encoding_fra[] = VERSION_SELECT("ENCODING FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient des donn\351es\n corrompues et a besoin d'\352tre format\351e.", "ENCODING FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_379E0[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados\n y hay que formatearla.", "ENCODING SPA");
+static char memcard_caption_encoding_spa[] = VERSION_SELECT("ENCODING SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT contiene datos da\361ados\n y hay que formatearla.", "ENCODING SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_379F0[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati\n e deve essere formattata.", "ENCODING ITA");
+static char memcard_caption_encoding_ita[] = VERSION_SELECT("ENCODING ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati\n e deve essere formattata.", "ENCODING ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_37A00[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_encoding_jpn[88] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\302\202\251]\202\246\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\223\374[\202\242]\202\352\222\274[\202\310\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_37A58[96] = "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?";
+static char memcard_caption_format_query[96] = "The Memory Card in SLOT\nis corrupted and must be formatted.\nOK to format the Memory Card now?";
 #endif
-static char lbl_1_data_37AB8[] = VERSION_SELECT("FORMAT_QUERY GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.\nSoll sie jetzt formatiert werden\077", "FORMAT_QUERY GER");
-static char lbl_1_data_37ACC[] = VERSION_SELECT("FORMAT_QUERY FRA", "La Memory Card (carte m\351moire) dans le SLOT\n contient des donn\351es corrompues et a besoin\n d'\352tre format\351e. Voulez-vous la formater\077", "FORMAT_QUERY FRA");
-static char lbl_1_data_37AE0[] = VERSION_SELECT("FORMAT_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT est\341 da\361ada y hay\n que formatearla. \277Deseas formatearla\077", "FORMAT_QUERY SPA");
-static char lbl_1_data_37AF4[] = VERSION_SELECT("FORMAT_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata. Vuoi formattare\077", "FORMAT_QUERY ITA");
-static char lbl_1_data_37B08[108] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\203f\201[\203^\202\252\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\203t\203H\201[\203}\203b\203g\202\252\225K\227v\202\305\202\267\201B\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char lbl_1_data_37B74[VERSION_SELECT(40, 40, 48)] = VERSION_SELECT("OK to format the\nMemory Card in SLOT?", "OK to format the\nMemory Card in SLOT?", "Do you want to format\nthe Memory Card in SLOT\077");
-static char lbl_1_data_37B9C[20] = "FORMAT_QUERY2 GER";
-static char lbl_1_data_37BB0[20] = "FORMAT_QUERY2 FRA";
-static char lbl_1_data_37BC4[20] = "FORMAT_QUERY2 SPA";
-static char lbl_1_data_37BD8[20] = "FORMAT_QUERY2 ITA";
-static char lbl_1_data_37BEC[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char lbl_1_data_37C28[8] = "Slot A";
-static char lbl_1_data_37C30[] = VERSION_SELECT("SLOT_A GER", "Steckplatz A", "SLOT_A GER");
-static char lbl_1_data_37C3C[] = VERSION_SELECT("SLOT_A FRA", "Slot A", "SLOT_A FRA");
-static char lbl_1_data_37C48[] = VERSION_SELECT("SLOT_A SPA", "Ranura A", "SLOT_A SPA");
-static char lbl_1_data_37C54[] = VERSION_SELECT("SLOT_A ITA", "Slot A", "SLOT_A ITA");
-static char lbl_1_data_37C60[12] = "\203X\203\215\203b\203g\202`";
-static char lbl_1_data_37C6C[8] = "Slot B";
-static char lbl_1_data_37C74[] = VERSION_SELECT("SLOT_B GER", "Steckplatz B", "SLOT_B GER");
-static char lbl_1_data_37C80[] = VERSION_SELECT("SLOT_B FRA", "Slot B", "SLOT_B FRA");
-static char lbl_1_data_37C8C[] = VERSION_SELECT("SLOT_B SPA", "Ranura B", "SLOT_B SPA");
-static char lbl_1_data_37C98[] = VERSION_SELECT("SLOT_B ITA", "Slot B", "SLOT_B ITA");
-static char lbl_1_data_37CA4[12] = "\203X\203\215\203b\203g\202a";
-static char lbl_1_data_37CB0[4] = "YES";
-static char lbl_1_data_37CB4[] = VERSION_SELECT("HAI GER", "JA", "HAI GER");
-static char lbl_1_data_37CBC[] = VERSION_SELECT("HAI FRA", "OUI", "HAI FRA");
-static char lbl_1_data_37CC4[] = VERSION_SELECT("HAI SPA", "S\315", "HAI SPA");
-static char lbl_1_data_37CCC[] = VERSION_SELECT("HAI ITA", "S\315", "HAI ITA");
-static char lbl_1_data_37CD4[8] = "\202\315\202\242";
-static char lbl_1_data_37CDC[] = VERSION_SELECT("NO", "NO\n", "NO");
-static char lbl_1_data_37CE0[] = VERSION_SELECT("IIE GER", "NEIN", "IIE GER");
-static char lbl_1_data_37CE8[] = VERSION_SELECT("IIE FRA", "NON", "IIE FRA");
-static char lbl_1_data_37CF0[] = VERSION_SELECT("IIE SPA", "NO", "IIE SPA");
-static char lbl_1_data_37CF8[] = VERSION_SELECT("IIE ITA", "NO", "IIE ITA");
-static char lbl_1_data_37D00[8] = "\202\242\202\242\202\246";
-static char lbl_1_data_37D08[VERSION_SELECT(60, 60, 44)] = VERSION_SELECT("Formatting of the Memory Card in SLOT\nhas been cancelled.", "Formatting of the Memory Card in SLOT\nhas been cancelled.", "Stopped formatting Memory Card\nin SLOT. ");
-static char lbl_1_data_37D44[] = VERSION_SELECT("FORMAT_CANCEL GER", "Der Formatiervorgang der Memory Card (Speicherkarte)\n in SLOT wurde abgebrochen.", "FORMAT_CANCEL GER");
-static char lbl_1_data_37D58[] = VERSION_SELECT("FORMAT_CANCEL FRA", "Le formatage de la Memory Card (carte m\351moire)\n dans le SLOT a \351t\351 annul\351.", "FORMAT_CANCEL FRA");
-static char lbl_1_data_37D6C[] = VERSION_SELECT("FORMAT_CANCEL SPA", "Se ha cancelado el formateo de la Memory Card\n (tarjeta de memoria) insertada en la SLOT.", "FORMAT_CANCEL SPA");
-static char lbl_1_data_37D80[] = VERSION_SELECT("FORMAT_CANCEL ITA", "La formattazione della Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "FORMAT_CANCEL ITA");
-static char lbl_1_data_37D94[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_37DD4[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
-static char lbl_1_data_37F64[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz\nauf der Memory Card (Speicherkarte) in SLOT. \nF-ZERO GX ben\366tigt den nachstehenden Platz\nzum Speichern der verschiedenen Dateien\nund Bl\366cke:\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "NOENT GER");
-static char lbl_1_data_37F70[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le SLOT pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le\ncontenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire).) L'espace libre\nn\351cessaire pour sauvegarder les donn\351es varie\nen fonction du type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "NOENT FRA");
-static char lbl_1_data_37F7C[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria) de la SLOT. Para guardar cada\ntipo de datos, F-ZERO GX requiere:\nDatos del juego: 1 archivo y 4 bloques\nDatos del garaje: 1 archivo y 18 bloques\nDatos de nave fantasma: 1 archivo y 3 bloques\nDatos de escudos: 1 archivo y 3 bloques\nDatos de repetici\363n: 1 archivo y de 3 a 13 bloques", "NOENT SPA");
-static char lbl_1_data_37F88[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente per salvare tutti i nuovi\ntipi di dati. \310 possibile cancellare i dati di F-ZERO\nche si trovano nella Memory Card (Scheda Memoria).\nVai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory\nCard (Scheda Memoria).\nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file and 18 blocchi\nDati fantasma: 1 file and 3 blocchi\nDati simbolo: 1 file and 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "NOENT ITA");
-static char lbl_1_data_37F94[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
-static char lbl_1_data_381E4[VERSION_SELECT(228, 228, 172)] = VERSION_SELECT("There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are no files available\non this Memory Card. ");
-static char lbl_1_data_382C8[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz auf\nder Memory Card (Speicherkarte) in SLOT. Um FILE-Daten\nzu speichern, werden mindestens 1 Datei und REQUIRED Bl\366cke\nben\366tigt. Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte\nder Memory Card zu verwalten.", "NOENT GER");
-static char lbl_1_data_382D4[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte\nm\351moire), utilisez l'Ecran Memory Card (carte m\351moire).", "NOENT FRA");
-static char lbl_1_data_382E0[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta\nde memoria). Para guardar los datos FILE, se requiere el\nmenos 1 archivo y REQUIRED bloques. Ve a la pantalla Memory\nCard (tarjeta de memoria) para reorganizar el contenido de\nla Memory Card.", "NOENT SPA");
-static char lbl_1_data_382EC[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "NOENT ITA");
-static char lbl_1_data_382F8[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char lbl_1_data_38454[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
-static char lbl_1_data_385E4[] = VERSION_SELECT("INSSPACE GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory Card\n(Speicherkarte) in SLOT, um alle neuen Dateien zu speichern.\nBereits bestehende F-ZERO Dateien k\366nnten evtl. gel\366scht oder\n\374berschrieben werden. (Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte der Memory\nCard (Speicherkarte) zu verwalten.) Um eine neue Datei anzulegen,\nwird die nachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "INSSPACE GER");
-static char lbl_1_data_385F4[] = VERSION_SELECT("INSSPACE FRA", "Il n'y a pas assez d'espace libre sur la Memory Card (carte m\351moire)\ndans le SLOT pour sauvegarder tous les types de fichiers. Les fichiers\nF-ZERO existants peuvent \352tre effac\351s ou remplac\351s. (Pour\ng\351rer le contenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire.) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction\ndu type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "INSSPACE FRA");
-static char lbl_1_data_38604[] = VERSION_SELECT("INSSPACE SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de memoria).\nEs posible que se borren o sobrescriban archivos existentes de F-ZERO.\nPara reorganizar el contenido de la Memory Card (tarjeta de memoria),\nve a la pantalla Memory Card (tarjeta de memoria) de la consola\nNintendo GameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:\nDatos del juego: 1archivo y 4 bloques\nDatos del garaje: 1archivo y 18 bloques\nDatos de nave fantasma: 1archivo y 3 bloques\nDatos de escudos: 1archivo y 3 bloques\nDatos de repetici\363n: 1archivo y de 3 a 13 bloques", "INSSPACE SPA");
-static char lbl_1_data_38614[] = VERSION_SELECT("INSSPACE ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello SLOT\n\350 insufficiente per salvare tutti i nuovi tipi di dati. \310 possibile\ncancellare i dati di F-ZERO che si trovano nella Memory Card\n(Scheda Memoria). Vai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory Card\n(Scheda Memoria). \nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file e 18 blocchi\nDati fantasma: 1 file e 3 blocchi\nDati simbolo: 1 file e 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "INSSPACE ITA");
-static char lbl_1_data_38624[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
-static char lbl_1_data_38874[VERSION_SELECT(228, 228, 176)] = VERSION_SELECT("The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are FREE block(s) available\non this Memory Card. ");
-static char lbl_1_data_38958[] = VERSION_SELECT("INSSPACE_REPLAY GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory\nCard (Speicherkarte) in SLOT. Um FILE-Daten zu speichern,\nwerden mindestens 1 Datei und REQUIRED Bl\366cke ben\366tigt.\nBitte rufe den Memory Card (Speicherkarten)-Bildschirm deines\nNintendo GameCube auf, um die Inhalte der Memory Card\n(Speicherkarte) zu verwalten.", "INSSPACE_REPLAY GER");
-static char lbl_1_data_3896C[] = VERSION_SELECT("INSSPACE_REPLAY FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte m\351moire),\nutilisez l'Ecran Memory Card (carte m\351moire).", "INSSPACE_REPLAY FRA");
-static char lbl_1_data_38980[] = VERSION_SELECT("INSSPACE_REPLAY SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de\nmemoria). Para guardar los datos FILE, se requiere el menos 1 archivo\ny REQUIRED bloques. Ve a la pantalla Memory Card (tarjeta de memoria)\npara reorganizar el contenido de la Memory Card.", "INSSPACE_REPLAY SPA");
-static char lbl_1_data_38994[] = VERSION_SELECT("INSSPACE_REPLAY ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "INSSPACE_REPLAY ITA");
-static char lbl_1_data_389A8[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char lbl_1_data_38B04[VERSION_SELECT(84, 84, 44)] = VERSION_SELECT("There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "The FILE Data exists in SLOT. \nOverwrite\077");
-static char lbl_1_data_38B58[] = VERSION_SELECT("OVERWRITE_QUERY GER", "Auf der Memory Card (Speicherkarte) in SLOT\nsind bereits Fuhrpark-Daten vorhanden.\nIst es in Ordnung, diese Daten zu \374berschreiben\077", "OVERWRITE_QUERY GER");
-static char lbl_1_data_38B6C[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient d\351j\340 des donn\351es FILE.\nRemplacer la sauvegarde existante\077", "OVERWRITE_QUERY FRA");
-static char lbl_1_data_38B80[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\nSLOT ya contiene datos FILE.\n\277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
-static char lbl_1_data_38B94[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene gi\340 dati FILE.\n Vuoi sovrascrivere i dati presenti\077", "OVERWRITE_QUERY ITA");
-static char lbl_1_data_38BA8[96] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\202\267\202\305\202\311FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\267\201B\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char lbl_1_data_38C08[VERSION_SELECT(40, 40, 32)] = VERSION_SELECT("The FILE Data overwrite\nwas canceled.", "The FILE Data overwrite\nwas canceled.", "Stopped saving over FILE Data. ");
-static char lbl_1_data_38C30[] = VERSION_SELECT("OVERWRITE_CANCEL GER", "Das \334berschreiben der\n FILE-Daten wurde abgebrochen.", "OVERWRITE_CANCEL GER");
-static char lbl_1_data_38C48[] = VERSION_SELECT("OVERWRITE_CANCEL FRA", "Le remplacement des donn\351es\n FILE a \351t\351 annul\351.", "OVERWRITE_CANCEL FRA");
-static char lbl_1_data_38C60[] = VERSION_SELECT("OVERWRITE_CANCEL SPA", "No se han sobrescrito\n los datos FILE.", "OVERWRITE_CANCEL SPA");
-static char lbl_1_data_38C78[] = VERSION_SELECT("OVERWRITE_CANCEL ITA", "La sovrascrittura dei dati\n FILE \350 stata annullata.", "OVERWRITE_CANCEL ITA");
-static char lbl_1_data_38C90[60] = "FILE\203f\201[\203^\202\314\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_38CCC[VERSION_SELECT(52, 52, 56)] = VERSION_SELECT("FILE Data was saved to\nthe Memory Card in SLOT. ", "FILE Data was saved to\nthe Memory Card in SLOT. ", "Finished saving FILE Data\ninto Memory Card in SLOT. ");
-static char lbl_1_data_38D00[] = VERSION_SELECT("SAVE_END GER", "Die FILE-Daten wurden auf\ndie Memory Card (Speicherkarte)\nin SLOT gespeichert.", "SAVE_END GER");
-static char lbl_1_data_38D10[] = VERSION_SELECT("SAVE_END FRA", "Les donn\351es FILE ont \351t\351\n sauvegard\351es sur la Memory Card\n (carte m\351moire) dans le SLOT.", "SAVE_END FRA");
-static char lbl_1_data_38D20[] = VERSION_SELECT("SAVE_END SPA", "Se han guardado los datos FILE\n en la Memory Card (tarjeta\n de memoria) de la SLOT.", "SAVE_END SPA");
-static char lbl_1_data_38D30[] = VERSION_SELECT("SAVE_END ITA", "I dati FILE sono stati salvati\n nella Memory Card (Scheda\n Memoria) nello SLOT.", "SAVE_END ITA");
-static char lbl_1_data_38D40[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\326\nFILE\203f\201[\203^\202\314\203Z\201[\203u\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
-static char lbl_1_data_38D80[24] = "Free blocks in SLOT:";
-static char lbl_1_data_38D98[] = VERSION_SELECT("REMAIN_BLOCKS GER", "Freie Bl\366cke in SLOT:", "REMAIN_BLOCKS GER");
-static char lbl_1_data_38DAC[] = VERSION_SELECT("REMAIN_BLOCKS FRA", "Blocs libres dans le SLOT:", "REMAIN_BLOCKS FRA");
-static char lbl_1_data_38DC0[] = VERSION_SELECT("REMAIN_BLOCKS SPA", "Bloques libres en la SLOT:", "REMAIN_BLOCKS SPA");
-static char lbl_1_data_38DD4[] = VERSION_SELECT("REMAIN_BLOCKS ITA", "Blocchi liberi nello SLOT:", "REMAIN_BLOCKS ITA");
-static char lbl_1_data_38DE8[28] = "SLOT\202\314\213\363[\202\240]\202\253\203u\203\215\203b\203N\201F";
-static char lbl_1_data_38E04[8] = "Blocks:";
-static char lbl_1_data_38E0C[] = VERSION_SELECT("BLOCKS GER", "Bl\366cke:", "BLOCKS GER");
-static char lbl_1_data_38E18[] = VERSION_SELECT("BLOCKS FRA", "Blocs:", "BLOCKS FRA");
-static char lbl_1_data_38E24[] = VERSION_SELECT("BLOCKS SPA", "Bloques:", "BLOCKS SPA");
-static char lbl_1_data_38E30[] = VERSION_SELECT("BLOCKS ITA", "Blocchi:", "BLOCKS ITA");
-static char lbl_1_data_38E3C[12] = "\203u\203\215\203b\203N\201F";
-static char lbl_1_data_38E48[VERSION_SELECT(56, 56, 44)] = VERSION_SELECT("Loading FILE Data from\nthe Memory Card was cancelled. ", "Loading FILE Data from\nthe Memory Card was cancelled. ", "Could not load FILE Data\nfrom Memory Card. ");
-static char lbl_1_data_38E80[] = VERSION_SELECT("NOLOAD_EXIT GER", "Der Ladevorgang der Spielstand-Daten\n von der Memory Card (Speicherkarte)\n wurde abgebrochen.", "NOLOAD_EXIT GER");
-static char lbl_1_data_38E90[] = VERSION_SELECT("NOLOAD_EXIT FRA", "Le chargement des donn\351es\n de jeu a \351t\351 annul\351.", "NOLOAD_EXIT FRA");
-static char lbl_1_data_38EA0[] = VERSION_SELECT("NOLOAD_EXIT SPA", "No se han cargado los\n datos del juego.", "NOLOAD_EXIT SPA");
-static char lbl_1_data_38EB0[] = VERSION_SELECT("NOLOAD_EXIT ITA", "Il caricamento dei dati dalla\n Memory Card (Scheda Memoria) \350 stato annullato. ", "NOLOAD_EXIT ITA");
-static char lbl_1_data_38EC0[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\203\215\201[\203h\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_38F04[VERSION_SELECT(44, 44, 44)] = VERSION_SELECT("The Memory Card in SLOT has been formatted.", "The Memory Card in SLOT has been formatted.", "Finished formatting Memory Card\nin SLOT. ");
-static char lbl_1_data_38F30[] = VERSION_SELECT("FORMAT_END GER", "Die Memory Card (Speicherkarte)\n in SLOT wurde formatiert.", "FORMAT_END GER");
-static char lbl_1_data_38F40[] = VERSION_SELECT("FORMAT_END FRA", "Le formatage de la Memory Card\n (carte m\351moire) dans le SLOT a r\351ussi.", "FORMAT_END FRA");
-static char lbl_1_data_38F50[] = VERSION_SELECT("FORMAT_END SPA", "Se ha formateado la Memory Card\n (tarjeta de memoria) de la SLOT.", "FORMAT_END SPA");
-static char lbl_1_data_38F60[] = VERSION_SELECT("FORMAT_END ITA", "La Memory Card (Scheda Memoria)\n nello SLOT \350 stata formattata.", "FORMAT_END ITA");
-static char lbl_1_data_38F70[56] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
-static char lbl_1_data_38FA8[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "Finished loading FILE Data\nfrom Memory Card in SLOT. ");
-static char lbl_1_data_38FE8[] = VERSION_SELECT("LOAD_END GER", "Die FILE-Daten wurden von der\n Memory Card (Speicherkarte)\n in SLOT geladen.", "LOAD_END GER");
-static char lbl_1_data_38FF8[] = VERSION_SELECT("LOAD_END FRA", "Le chargement des donn\351es\n FILE contenues sur la Memory Card (carte m\351moire)\n dans le SLOT a r\351ussi.", "LOAD_END FRA");
-static char lbl_1_data_39008[] = VERSION_SELECT("LOAD_END SPA", "Se han cargado los datos FILE\n de la Memory Card (tarjeta\n de memoria) insertada en la SLOT.", "LOAD_END SPA");
-static char lbl_1_data_39018[] = VERSION_SELECT("LOAD_END ITA", "I dati FILE sono stati caricati\n dalla Memory Card (Scheda\n Memoria) nello SLOT.", "LOAD_END ITA");
-static char lbl_1_data_39028[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\nFILE\203f\201[\203^\202\314\203\215\201[\203h\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
-static char lbl_1_data_3906C[VERSION_SELECT(88, 88, 48)] = VERSION_SELECT("The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "This FILE Data is corrupt\nand must be deleted. ");
-static char lbl_1_data_390C4[] = VERSION_SELECT("DATA_BROKEN GER", "Die FILE-Daten sind\n fehlerhaft und m\374ssen\n gel\366scht werden.", "DATA_BROKEN GER");
-static char lbl_1_data_390D4[] = VERSION_SELECT("DATA_BROKEN FRA", "La Memory Card (carte m\351moire) dans\n le SLOT contient des donn\351es FILE\n corrompues qui doivent \352tre effac\351es.", "DATA_BROKEN FRA");
-static char lbl_1_data_390E4[] = VERSION_SELECT("DATA_BROKEN SPA", "Los datos FILE est\341n da\361ados\n y hay que borrarlos.", "DATA_BROKEN SPA");
-static char lbl_1_data_390F4[] = VERSION_SELECT("DATA_BROKEN ITA", "I dati FILE sono danneggiati\n e devono essere cancellati.", "DATA_BROKEN ITA");
-static char lbl_1_data_39104[68] = "FILE\203f\201[\203^\202\252\202\261\202\355\202\352\202\304\202\242\202\334\202\267\201B\n\203t\203@\203C\203\213\202\360\217\301[\202\265\202\345\202\244]\213\216[ \202\253\202\345]\202\265\202\334\202\267\201B";
-static char lbl_1_data_39148[VERSION_SELECT(72, 72, 64)] = VERSION_SELECT("The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card was removed. \nThe operation has been stopped. ");
-static char lbl_1_data_39190[] = VERSION_SELECT("DETACH GER", "Die Memory Card (Speicherkarte) in SLOT\n wurde entfernt. Zugriff auf die\n Memory Card (Speicherkarte)\n wurde abgebrochen.", "DETACH GER");
-static char lbl_1_data_3919C[] = VERSION_SELECT("DETACH FRA", "La Memory Card (carte m\351moire) dans\n le SLOT a \351t\351 retir\351e.\n L'acc\350s \340 la Memory Card\n (carte m\351moire) a \351t\351 annul\351.", "DETACH FRA");
-static char lbl_1_data_391A8[] = VERSION_SELECT("DETACH SPA", "Se ha extra\355do la Memory Card\n (tarjeta de memoria) de la SLOT.\n Se ha detenido el proceso.", "DETACH SPA");
-static char lbl_1_data_391B4[] = VERSION_SELECT("DETACH ITA", "La Memory Card (Scheda Memoria)\n \350 stata rimossa dallo SLOT. Interrotto\n l'accesso alla Memory Card (Scheda Memoria).", "DETACH ITA");
-static char lbl_1_data_391C0[84] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\334\202\265\202\275\201B\n\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\267\201B";
-static char lbl_1_data_39214[VERSION_SELECT(52, 52, 32)] = VERSION_SELECT("There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data in SLOT. ");
-static char lbl_1_data_39248[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine FILE-Daten.", "NOFILE GER");
-static char lbl_1_data_39254[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es FILE.", "NOFILE FRA");
-static char lbl_1_data_39260[] = VERSION_SELECT("NOFILE SPA", "No existen datos FILE en la\nMemory Card (tarjeta\n de memoria) de la SLOT.", "NOFILE SPA");
-static char lbl_1_data_3926C[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati FILE.", "NOFILE ITA");
-static char lbl_1_data_39278[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
-static char lbl_1_data_392AC[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("There is no Replay Data on\nthe Memory Card in SLOT. ", "There is no Replay Data on\nthe Memory Card in SLOT. ", "Could not read the list of the FILE Data\nin SLOT. ");
+static char memcard_caption_format_query_ger[] = VERSION_SELECT("FORMAT_QUERY GER", "Die Memory Card (Speicherkarte) in SLOT\nist fehlerhaft und muss formatiert werden.\nSoll sie jetzt formatiert werden\077", "FORMAT_QUERY GER");
+static char memcard_caption_format_query_fra[] = VERSION_SELECT("FORMAT_QUERY FRA", "La Memory Card (carte m\351moire) dans le SLOT\n contient des donn\351es corrompues et a besoin\n d'\352tre format\351e. Voulez-vous la formater\077", "FORMAT_QUERY FRA");
+static char memcard_caption_format_query_spa[] = VERSION_SELECT("FORMAT_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\n SLOT est\341 da\361ada y hay\n que formatearla. \277Deseas formatearla\077", "FORMAT_QUERY SPA");
+static char memcard_caption_format_query_ita[] = VERSION_SELECT("FORMAT_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene dati danneggiati e deve\n essere formattata. Vuoi formattare\077", "FORMAT_QUERY ITA");
+static char memcard_caption_format_query_jpn[108] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\203f\201[\203^\202\252\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\203t\203H\201[\203}\203b\203g\202\252\225K\227v\202\305\202\267\201B\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_format_query2[VERSION_SELECT(40, 40, 48)] = VERSION_SELECT("OK to format the\nMemory Card in SLOT?", "OK to format the\nMemory Card in SLOT?", "Do you want to format\nthe Memory Card in SLOT\077");
+static char memcard_caption_format_query2_ger[20] = "FORMAT_QUERY2 GER";
+static char memcard_caption_format_query2_fra[20] = "FORMAT_QUERY2 FRA";
+static char memcard_caption_format_query2_spa[20] = "FORMAT_QUERY2 SPA";
+static char memcard_caption_format_query2_ita[20] = "FORMAT_QUERY2 ITA";
+static char memcard_caption_format_query2_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203t\203H\201[\203}\203b\203g\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_slot_a[8] = "Slot A";
+static char memcard_caption_slot_a_ger[] = VERSION_SELECT("SLOT_A GER", "Steckplatz A", "SLOT_A GER");
+static char memcard_caption_slot_a_fra[] = VERSION_SELECT("SLOT_A FRA", "Slot A", "SLOT_A FRA");
+static char memcard_caption_slot_a_spa[] = VERSION_SELECT("SLOT_A SPA", "Ranura A", "SLOT_A SPA");
+static char memcard_caption_slot_a_ita[] = VERSION_SELECT("SLOT_A ITA", "Slot A", "SLOT_A ITA");
+static char memcard_caption_slot_a_jpn[12] = "\203X\203\215\203b\203g\202`";
+static char memcard_caption_slot_b[8] = "Slot B";
+static char memcard_caption_slot_b_ger[] = VERSION_SELECT("SLOT_B GER", "Steckplatz B", "SLOT_B GER");
+static char memcard_caption_slot_b_fra[] = VERSION_SELECT("SLOT_B FRA", "Slot B", "SLOT_B FRA");
+static char memcard_caption_slot_b_spa[] = VERSION_SELECT("SLOT_B SPA", "Ranura B", "SLOT_B SPA");
+static char memcard_caption_slot_b_ita[] = VERSION_SELECT("SLOT_B ITA", "Slot B", "SLOT_B ITA");
+static char memcard_caption_slot_b_jpn[12] = "\203X\203\215\203b\203g\202a";
+static char memcard_caption_yes[4] = "YES";
+static char memcard_caption_yes_ger[] = VERSION_SELECT("HAI GER", "JA", "HAI GER");
+static char memcard_caption_yes_fra[] = VERSION_SELECT("HAI FRA", "OUI", "HAI FRA");
+static char memcard_caption_yes_spa[] = VERSION_SELECT("HAI SPA", "S\315", "HAI SPA");
+static char memcard_caption_yes_ita[] = VERSION_SELECT("HAI ITA", "S\315", "HAI ITA");
+static char memcard_caption_yes_jpn[8] = "\202\315\202\242";
+static char memcard_caption_no[] = VERSION_SELECT("NO", "NO\n", "NO");
+static char memcard_caption_no_ger[] = VERSION_SELECT("IIE GER", "NEIN", "IIE GER");
+static char memcard_caption_no_fra[] = VERSION_SELECT("IIE FRA", "NON", "IIE FRA");
+static char memcard_caption_no_spa[] = VERSION_SELECT("IIE SPA", "NO", "IIE SPA");
+static char memcard_caption_no_ita[] = VERSION_SELECT("IIE ITA", "NO", "IIE ITA");
+static char memcard_caption_no_jpn[8] = "\202\242\202\242\202\246";
+static char memcard_caption_format_cancel[VERSION_SELECT(60, 60, 44)] = VERSION_SELECT("Formatting of the Memory Card in SLOT\nhas been cancelled.", "Formatting of the Memory Card in SLOT\nhas been cancelled.", "Stopped formatting Memory Card\nin SLOT. ");
+static char memcard_caption_format_cancel_ger[] = VERSION_SELECT("FORMAT_CANCEL GER", "Der Formatiervorgang der Memory Card (Speicherkarte)\n in SLOT wurde abgebrochen.", "FORMAT_CANCEL GER");
+static char memcard_caption_format_cancel_fra[] = VERSION_SELECT("FORMAT_CANCEL FRA", "Le formatage de la Memory Card (carte m\351moire)\n dans le SLOT a \351t\351 annul\351.", "FORMAT_CANCEL FRA");
+static char memcard_caption_format_cancel_spa[] = VERSION_SELECT("FORMAT_CANCEL SPA", "Se ha cancelado el formateo de la Memory Card\n (tarjeta de memoria) insertada en la SLOT.", "FORMAT_CANCEL SPA");
+static char memcard_caption_format_cancel_ita[] = VERSION_SELECT("FORMAT_CANCEL ITA", "La formattazione della Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "FORMAT_CANCEL ITA");
+static char memcard_caption_format_cancel_jpn[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_noent[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
+static char memcard_caption_noent_ger[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz\nauf der Memory Card (Speicherkarte) in SLOT. \nF-ZERO GX ben\366tigt den nachstehenden Platz\nzum Speichern der verschiedenen Dateien\nund Bl\366cke:\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "NOENT GER");
+static char memcard_caption_noent_fra[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le SLOT pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le\ncontenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire).) L'espace libre\nn\351cessaire pour sauvegarder les donn\351es varie\nen fonction du type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "NOENT FRA");
+static char memcard_caption_noent_spa[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria) de la SLOT. Para guardar cada\ntipo de datos, F-ZERO GX requiere:\nDatos del juego: 1 archivo y 4 bloques\nDatos del garaje: 1 archivo y 18 bloques\nDatos de nave fantasma: 1 archivo y 3 bloques\nDatos de escudos: 1 archivo y 3 bloques\nDatos de repetici\363n: 1 archivo y de 3 a 13 bloques", "NOENT SPA");
+static char memcard_caption_noent_ita[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente per salvare tutti i nuovi\ntipi di dati. \310 possibile cancellare i dati di F-ZERO\nche si trovano nella Memory Card (Scheda Memoria).\nVai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory\nCard (Scheda Memoria).\nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file and 18 blocchi\nDati fantasma: 1 file and 3 blocchi\nDati simbolo: 1 file and 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "NOENT ITA");
+static char memcard_caption_noent_jpn[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
+static char memcard_caption_noent_file[VERSION_SELECT(228, 228, 172)] = VERSION_SELECT("There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is not enough free space on the\nMemory Card in SLOT. To save FILE Data,\nyou need at least 1 file and REQUIRED blocks.\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are no files available\non this Memory Card. ");
+static char memcard_caption_noent_file_ger[] = VERSION_SELECT("NOENT GER", "Es befindet sich nicht gen\374gend freier Platz auf\nder Memory Card (Speicherkarte) in SLOT. Um FILE-Daten\nzu speichern, werden mindestens 1 Datei und REQUIRED Bl\366cke\nben\366tigt. Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte\nder Memory Card zu verwalten.", "NOENT GER");
+static char memcard_caption_noent_file_fra[] = VERSION_SELECT("NOENT FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte\nm\351moire), utilisez l'Ecran Memory Card (carte m\351moire).", "NOENT FRA");
+static char memcard_caption_noent_file_spa[] = VERSION_SELECT("NOENT SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta\nde memoria). Para guardar los datos FILE, se requiere el\nmenos 1 archivo y REQUIRED bloques. Ve a la pantalla Memory\nCard (tarjeta de memoria) para reorganizar el contenido de\nla Memory Card.", "NOENT SPA");
+static char memcard_caption_noent_file_ita[] = VERSION_SELECT("NOENT ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "NOENT ITA");
+static char memcard_caption_noent_file_jpn[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_insspace[VERSION_SELECT(400, 400, 228)] = VERSION_SELECT("The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "The Memory Card in SLOT does not have\nenough free space. F-ZERO GX requires the\nfollowing to save its different types of data:\n(To manage files on the Memory Card,\nplease go to the Nintendo GameCube\nMemory Card management screen.)\nGame Data: 1 File and 4 Blocks\nGarage Data: 1 File and 18 Blocks\nGhost Data: 1 File and 3 Blocks\nEmblem Data: 1 File and 3 Blocks\nReplay Data: 1 File and 3\201`13 Blocks", "There is insufficient space to save\nall types of new files in SLOT. \n\nGAME_NAME requires:\n1 file and 2 blocks to save Game Data\n1 file and 2 to 10 blocks\nto save Replay Data. \nExisting Game Data may be\nloaded and overwritten. \n");
+static char memcard_caption_insspace_ger[] = VERSION_SELECT("INSSPACE GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory Card\n(Speicherkarte) in SLOT, um alle neuen Dateien zu speichern.\nBereits bestehende F-ZERO Dateien k\366nnten evtl. gel\366scht oder\n\374berschrieben werden. (Bitte rufe den Memory Card (Speicherkarten)-\nBildschirm deines Nintendo GameCube auf, um die Inhalte der Memory\nCard (Speicherkarte) zu verwalten.) Um eine neue Datei anzulegen,\nwird die nachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten: 1 freie Datei und 4 Bl\366cke\nFuhrpark-Daten: 1 freie Datei und 18 Bl\366cke\nGeist-Daten: 1 freie Datei und 3 Bl\366cke\nAbzeichen-Daten: 1 freie Datei und 3 Bl\366cke\nReplay-Daten: 1 freie Datei und 3 ~ 13 Bl\366cke", "INSSPACE GER");
+static char memcard_caption_insspace_fra[] = VERSION_SELECT("INSSPACE FRA", "Il n'y a pas assez d'espace libre sur la Memory Card (carte m\351moire)\ndans le SLOT pour sauvegarder tous les types de fichiers. Les fichiers\nF-ZERO existants peuvent \352tre effac\351s ou remplac\351s. (Pour\ng\351rer le contenu de votre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire.) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction\ndu type de donn\351es \340 sauvegarder:\nDonn\351es de jeu:   1 fichier et 4 blocs\nDonn\351es du garage:  1 fichier et 18 blocs\nDonn\351es du fant\364me:   1 fichier et 3 blocs\nDonn\351es de l'embl\350me: 1 fichier et 3 blocs\nDonn\351es de la course:   1 fichier et 3\201`13 blocs", "INSSPACE FRA");
+static char memcard_caption_insspace_spa[] = VERSION_SELECT("INSSPACE SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de memoria).\nEs posible que se borren o sobrescriban archivos existentes de F-ZERO.\nPara reorganizar el contenido de la Memory Card (tarjeta de memoria),\nve a la pantalla Memory Card (tarjeta de memoria) de la consola\nNintendo GameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:\nDatos del juego: 1archivo y 4 bloques\nDatos del garaje: 1archivo y 18 bloques\nDatos de nave fantasma: 1archivo y 3 bloques\nDatos de escudos: 1archivo y 3 bloques\nDatos de repetici\363n: 1archivo y de 3 a 13 bloques", "INSSPACE SPA");
+static char memcard_caption_insspace_ita[] = VERSION_SELECT("INSSPACE ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello SLOT\n\350 insufficiente per salvare tutti i nuovi tipi di dati. \310 possibile\ncancellare i dati di F-ZERO che si trovano nella Memory Card\n(Scheda Memoria). Vai allo schermo Memory Card (Scheda Memoria) del\nNintendo GameCube per organizzare i dati della Memory Card\n(Scheda Memoria). \nDati di gioco: 1 file e 4 blocchi\nDati garage: 1 file e 18 blocchi\nDati fantasma: 1 file e 3 blocchi\nDati simbolo: 1 file e 3 blocchi\nDati replay: 1 file e da 3 a 13 blocchi", "INSSPACE ITA");
+static char memcard_caption_insspace_jpn[592] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nF-ZERO GX\202\314\212e[\202\251\202\255]\203t\203@\203C\203\213\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n  \203Q\201[\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202S\203u\203\215\203b\203N\n \203K\203\214\201[\203W\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202P\202W\203u\203\215\203b\203N\n \203S\201[\203X\203g\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n\203G\203\223\203u\203\214\203\200\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\203u\203\215\203b\203N\n  \203\212\203v\203\214\203C\203f\201[\203^:\203t\203@\203C\203\213\202P\202\302\202\306\202R\201`\202P\202R\203u\203\215\203b\203N\n";
+static char memcard_caption_insspace_replay[VERSION_SELECT(228, 228, 176)] = VERSION_SELECT("The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "The Memory Card in SLOT does not\nhave enough free space. At least 1 file\nand REQUIRED blocks are needed to save\nFILE Data. (To manage files on the Memory\nCard, please go to the Nintendo GameCube\nMemory Card management screen.)", "There is insufficient space\nto save this Replay Data. \n\nThis Replay Data requires\n1 file and REQUIRED blocks to save. \nThere are FREE block(s) available\non this Memory Card. ");
+static char memcard_caption_insspace_replay_ger[] = VERSION_SELECT("INSSPACE_REPLAY GER", "Es befindet sich nicht gen\374gend freier Platz auf der Memory\nCard (Speicherkarte) in SLOT. Um FILE-Daten zu speichern,\nwerden mindestens 1 Datei und REQUIRED Bl\366cke ben\366tigt.\nBitte rufe den Memory Card (Speicherkarten)-Bildschirm deines\nNintendo GameCube auf, um die Inhalte der Memory Card\n(Speicherkarte) zu verwalten.", "INSSPACE_REPLAY GER");
+static char memcard_caption_insspace_replay_fra[] = VERSION_SELECT("INSSPACE_REPLAY FRA", "Il n'y a pas assez d'espace libre sur  la Memory Card\n(carte m\351moire) dans le SLOT. 1 fichier et REQUIRED blocs\nsont n\351cessaires pour sauvegarder les donn\351es FILE.\nPour g\351rer le contenu de votre Memory Card (carte m\351moire),\nutilisez l'Ecran Memory Card (carte m\351moire).", "INSSPACE_REPLAY FRA");
+static char memcard_caption_insspace_replay_spa[] = VERSION_SELECT("INSSPACE_REPLAY SPA", "No hay suficiente espacio libre en la Memory Card (tarjeta de\nmemoria). Para guardar los datos FILE, se requiere el menos 1 archivo\ny REQUIRED bloques. Ve a la pantalla Memory Card (tarjeta de memoria)\npara reorganizar el contenido de la Memory Card.", "INSSPACE_REPLAY SPA");
+static char memcard_caption_insspace_replay_ita[] = VERSION_SELECT("INSSPACE_REPLAY ITA", "Lo spazio libero nella Memory Card (Scheda Memoria)\nnello SLOT \350 insufficiente. Per salvare F-ZERO GX sono\nnecessari 1 file e REQUIRED blocchi. Vai allo schermo Memory\nCard (Scheda Memoria) del Nintendo GameCube per\norganizzare i dati della Memory Card.", "INSSPACE_REPLAY ITA");
+static char memcard_caption_insspace_replay_jpn[348] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\nFILE\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\311\202\315\n\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306REQUIRED\203u\203\215\203b\203N\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_overwrite_query[VERSION_SELECT(84, 84, 44)] = VERSION_SELECT("There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "There is already FILE Data\non the Memory Card in SLOT.\nOK to save over this data?", "The FILE Data exists in SLOT. \nOverwrite\077");
+static char memcard_caption_overwrite_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER", "Auf der Memory Card (Speicherkarte) in SLOT\nsind bereits Fuhrpark-Daten vorhanden.\nIst es in Ordnung, diese Daten zu \374berschreiben\077", "OVERWRITE_QUERY GER");
+static char memcard_caption_overwrite_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire) dans le\n SLOT contient d\351j\340 des donn\351es FILE.\nRemplacer la sauvegarde existante\077", "OVERWRITE_QUERY FRA");
+static char memcard_caption_overwrite_query_spa[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "La Memory Card (tarjeta de memoria) de la\nSLOT ya contiene datos FILE.\n\277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
+static char memcard_caption_overwrite_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "La Memory Card (Scheda Memoria) nello\n SLOT contiene gi\340 dati FILE.\n Vuoi sovrascrivere i dati presenti\077", "OVERWRITE_QUERY ITA");
+static char memcard_caption_overwrite_query_jpn[96] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\202\267\202\305\202\311FILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\267\201B\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_overwrite_cancel[VERSION_SELECT(40, 40, 32)] = VERSION_SELECT("The FILE Data overwrite\nwas canceled.", "The FILE Data overwrite\nwas canceled.", "Stopped saving over FILE Data. ");
+static char memcard_caption_overwrite_cancel_ger[] = VERSION_SELECT("OVERWRITE_CANCEL GER", "Das \334berschreiben der\n FILE-Daten wurde abgebrochen.", "OVERWRITE_CANCEL GER");
+static char memcard_caption_overwrite_cancel_fra[] = VERSION_SELECT("OVERWRITE_CANCEL FRA", "Le remplacement des donn\351es\n FILE a \351t\351 annul\351.", "OVERWRITE_CANCEL FRA");
+static char memcard_caption_overwrite_cancel_spa[] = VERSION_SELECT("OVERWRITE_CANCEL SPA", "No se han sobrescrito\n los datos FILE.", "OVERWRITE_CANCEL SPA");
+static char memcard_caption_overwrite_cancel_ita[] = VERSION_SELECT("OVERWRITE_CANCEL ITA", "La sovrascrittura dei dati\n FILE \350 stata annullata.", "OVERWRITE_CANCEL ITA");
+static char memcard_caption_overwrite_cancel_jpn[60] = "FILE\203f\201[\203^\202\314\n\217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_save_end[VERSION_SELECT(52, 52, 56)] = VERSION_SELECT("FILE Data was saved to\nthe Memory Card in SLOT. ", "FILE Data was saved to\nthe Memory Card in SLOT. ", "Finished saving FILE Data\ninto Memory Card in SLOT. ");
+static char memcard_caption_save_end_ger[] = VERSION_SELECT("SAVE_END GER", "Die FILE-Daten wurden auf\ndie Memory Card (Speicherkarte)\nin SLOT gespeichert.", "SAVE_END GER");
+static char memcard_caption_save_end_fra[] = VERSION_SELECT("SAVE_END FRA", "Les donn\351es FILE ont \351t\351\n sauvegard\351es sur la Memory Card\n (carte m\351moire) dans le SLOT.", "SAVE_END FRA");
+static char memcard_caption_save_end_spa[] = VERSION_SELECT("SAVE_END SPA", "Se han guardado los datos FILE\n en la Memory Card (tarjeta\n de memoria) de la SLOT.", "SAVE_END SPA");
+static char memcard_caption_save_end_ita[] = VERSION_SELECT("SAVE_END ITA", "I dati FILE sono stati salvati\n nella Memory Card (Scheda\n Memoria) nello SLOT.", "SAVE_END ITA");
+static char memcard_caption_save_end_jpn[64] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\326\nFILE\203f\201[\203^\202\314\203Z\201[\203u\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_remain_blocks[24] = "Free blocks in SLOT:";
+static char memcard_caption_remain_blocks_ger[] = VERSION_SELECT("REMAIN_BLOCKS GER", "Freie Bl\366cke in SLOT:", "REMAIN_BLOCKS GER");
+static char memcard_caption_remain_blocks_fra[] = VERSION_SELECT("REMAIN_BLOCKS FRA", "Blocs libres dans le SLOT:", "REMAIN_BLOCKS FRA");
+static char memcard_caption_remain_blocks_spa[] = VERSION_SELECT("REMAIN_BLOCKS SPA", "Bloques libres en la SLOT:", "REMAIN_BLOCKS SPA");
+static char memcard_caption_remain_blocks_ita[] = VERSION_SELECT("REMAIN_BLOCKS ITA", "Blocchi liberi nello SLOT:", "REMAIN_BLOCKS ITA");
+static char memcard_caption_remain_blocks_jpn[28] = "SLOT\202\314\213\363[\202\240]\202\253\203u\203\215\203b\203N\201F";
+static char memcard_caption_blocks[8] = "Blocks:";
+static char memcard_caption_blocks_ger[] = VERSION_SELECT("BLOCKS GER", "Bl\366cke:", "BLOCKS GER");
+static char memcard_caption_blocks_fra[] = VERSION_SELECT("BLOCKS FRA", "Blocs:", "BLOCKS FRA");
+static char memcard_caption_blocks_spa[] = VERSION_SELECT("BLOCKS SPA", "Bloques:", "BLOCKS SPA");
+static char memcard_caption_blocks_ita[] = VERSION_SELECT("BLOCKS ITA", "Blocchi:", "BLOCKS ITA");
+static char memcard_caption_blocks_jpn[12] = "\203u\203\215\203b\203N\201F";
+static char memcard_caption_noload_exit[VERSION_SELECT(56, 56, 44)] = VERSION_SELECT("Loading FILE Data from\nthe Memory Card was cancelled. ", "Loading FILE Data from\nthe Memory Card was cancelled. ", "Could not load FILE Data\nfrom Memory Card. ");
+static char memcard_caption_noload_exit_ger[] = VERSION_SELECT("NOLOAD_EXIT GER", "Der Ladevorgang der Spielstand-Daten\n von der Memory Card (Speicherkarte)\n wurde abgebrochen.", "NOLOAD_EXIT GER");
+static char memcard_caption_noload_exit_fra[] = VERSION_SELECT("NOLOAD_EXIT FRA", "Le chargement des donn\351es\n de jeu a \351t\351 annul\351.", "NOLOAD_EXIT FRA");
+static char memcard_caption_noload_exit_spa[] = VERSION_SELECT("NOLOAD_EXIT SPA", "No se han cargado los\n datos del juego.", "NOLOAD_EXIT SPA");
+static char memcard_caption_noload_exit_ita[] = VERSION_SELECT("NOLOAD_EXIT ITA", "Il caricamento dei dati dalla\n Memory Card (Scheda Memoria) \350 stato annullato. ", "NOLOAD_EXIT ITA");
+static char memcard_caption_noload_exit_jpn[68] = "FILE\203f\201[\203^\202\314\n\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\203\215\201[\203h\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_format_end[VERSION_SELECT(44, 44, 44)] = VERSION_SELECT("The Memory Card in SLOT has been formatted.", "The Memory Card in SLOT has been formatted.", "Finished formatting Memory Card\nin SLOT. ");
+static char memcard_caption_format_end_ger[] = VERSION_SELECT("FORMAT_END GER", "Die Memory Card (Speicherkarte)\n in SLOT wurde formatiert.", "FORMAT_END GER");
+static char memcard_caption_format_end_fra[] = VERSION_SELECT("FORMAT_END FRA", "Le formatage de la Memory Card\n (carte m\351moire) dans le SLOT a r\351ussi.", "FORMAT_END FRA");
+static char memcard_caption_format_end_spa[] = VERSION_SELECT("FORMAT_END SPA", "Se ha formateado la Memory Card\n (tarjeta de memoria) de la SLOT.", "FORMAT_END SPA");
+static char memcard_caption_format_end_ita[] = VERSION_SELECT("FORMAT_END ITA", "La Memory Card (Scheda Memoria)\n nello SLOT \350 stata formattata.", "FORMAT_END ITA");
+static char memcard_caption_format_end_jpn[56] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203t\203H\201[\203}\203b\203g\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_load_end[VERSION_SELECT(64, 64, 56)] = VERSION_SELECT("The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "The FILE Data has been loaded\nfrom the Memory Card in SLOT. ", "Finished loading FILE Data\nfrom Memory Card in SLOT. ");
+static char memcard_caption_load_end_ger[] = VERSION_SELECT("LOAD_END GER", "Die FILE-Daten wurden von der\n Memory Card (Speicherkarte)\n in SLOT geladen.", "LOAD_END GER");
+static char memcard_caption_load_end_fra[] = VERSION_SELECT("LOAD_END FRA", "Le chargement des donn\351es\n FILE contenues sur la Memory Card (carte m\351moire)\n dans le SLOT a r\351ussi.", "LOAD_END FRA");
+static char memcard_caption_load_end_spa[] = VERSION_SELECT("LOAD_END SPA", "Se han cargado los datos FILE\n de la Memory Card (tarjeta\n de memoria) insertada en la SLOT.", "LOAD_END SPA");
+static char memcard_caption_load_end_ita[] = VERSION_SELECT("LOAD_END ITA", "I dati FILE sono stati caricati\n dalla Memory Card (Scheda\n Memoria) nello SLOT.", "LOAD_END ITA");
+static char memcard_caption_load_end_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\251\202\347\202\314\nFILE\203f\201[\203^\202\314\203\215\201[\203h\202\252\217I[\202\250]\202\355\202\350\202\334\202\265\202\275\201B";
+static char memcard_caption_data_broken[VERSION_SELECT(88, 88, 48)] = VERSION_SELECT("The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "The F-ZERO GX FILE Data on\nthe Memory Card in SLOT\nis corrupted and must be deleted.", "This FILE Data is corrupt\nand must be deleted. ");
+static char memcard_caption_data_broken_ger[] = VERSION_SELECT("DATA_BROKEN GER", "Die FILE-Daten sind\n fehlerhaft und m\374ssen\n gel\366scht werden.", "DATA_BROKEN GER");
+static char memcard_caption_data_broken_fra[] = VERSION_SELECT("DATA_BROKEN FRA", "La Memory Card (carte m\351moire) dans\n le SLOT contient des donn\351es FILE\n corrompues qui doivent \352tre effac\351es.", "DATA_BROKEN FRA");
+static char memcard_caption_data_broken_spa[] = VERSION_SELECT("DATA_BROKEN SPA", "Los datos FILE est\341n da\361ados\n y hay que borrarlos.", "DATA_BROKEN SPA");
+static char memcard_caption_data_broken_ita[] = VERSION_SELECT("DATA_BROKEN ITA", "I dati FILE sono danneggiati\n e devono essere cancellati.", "DATA_BROKEN ITA");
+static char memcard_caption_data_broken_jpn[68] = "FILE\203f\201[\203^\202\252\202\261\202\355\202\352\202\304\202\242\202\334\202\267\201B\n\203t\203@\203C\203\213\202\360\217\301[\202\265\202\345\202\244]\213\216[ \202\253\202\345]\202\265\202\334\202\267\201B";
+static char memcard_caption_detach[VERSION_SELECT(72, 72, 64)] = VERSION_SELECT("The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card in SLOT was removed.\nMemory Card access was stopped. ", "The Memory Card was removed. \nThe operation has been stopped. ");
+static char memcard_caption_detach_ger[] = VERSION_SELECT("DETACH GER", "Die Memory Card (Speicherkarte) in SLOT\n wurde entfernt. Zugriff auf die\n Memory Card (Speicherkarte)\n wurde abgebrochen.", "DETACH GER");
+static char memcard_caption_detach_fra[] = VERSION_SELECT("DETACH FRA", "La Memory Card (carte m\351moire) dans\n le SLOT a \351t\351 retir\351e.\n L'acc\350s \340 la Memory Card\n (carte m\351moire) a \351t\351 annul\351.", "DETACH FRA");
+static char memcard_caption_detach_spa[] = VERSION_SELECT("DETACH SPA", "Se ha extra\355do la Memory Card\n (tarjeta de memoria) de la SLOT.\n Se ha detenido el proceso.", "DETACH SPA");
+static char memcard_caption_detach_ita[] = VERSION_SELECT("DETACH ITA", "La Memory Card (Scheda Memoria)\n \350 stata rimossa dallo SLOT. Interrotto\n l'accesso alla Memory Card (Scheda Memoria).", "DETACH ITA");
+static char memcard_caption_detach_jpn[84] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\334\202\265\202\275\201B\n\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\222\206[\202\277\202\343]\216~[\202\244\202\265]\202\265\202\334\202\267\201B";
+static char memcard_caption_nofile[VERSION_SELECT(52, 52, 32)] = VERSION_SELECT("There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data on\nthe Memory Card in SLOT. ", "There is no FILE Data in SLOT. ");
+static char memcard_caption_nofile_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine FILE-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es FILE.", "NOFILE FRA");
+static char memcard_caption_nofile_spa[] = VERSION_SELECT("NOFILE SPA", "No existen datos FILE en la\nMemory Card (tarjeta\n de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati FILE.", "NOFILE ITA");
+static char memcard_caption_nofile_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_replay[VERSION_SELECT(56, 56, 52)] = VERSION_SELECT("There is no Replay Data on\nthe Memory Card in SLOT. ", "There is no Replay Data on\nthe Memory Card in SLOT. ", "Could not read the list of the FILE Data\nin SLOT. ");
 #if VERSION != VERSION_JPN
-static char lbl_1_data_392E4[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Replay-Daten.", "NOFILE GER");
-#endif
-#if VERSION != VERSION_JPN
-static char lbl_1_data_392F0[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de la course.", "NOFILE FRA");
+static char memcard_caption_nofile_replay_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Replay-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_392FC[] = VERSION_SELECT("NOFILE SPA", "No hay de repetici\363n en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_replay_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de la course.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39308[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati replay.", "NOFILE ITA");
+static char memcard_caption_nofile_replay_spa[] = VERSION_SELECT("NOFILE SPA", "No hay de repetici\363n en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39314[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_replay_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati replay.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39348[52] = "There is no Ghost Data on\nthe Memory Card in SLOT. ";
+static char memcard_caption_nofile_replay_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3937C[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Geist-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_ghost[52] = "There is no Ghost Data on\nthe Memory Card in SLOT. ";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39388[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es du fant\364me.", "NOFILE FRA");
+static char memcard_caption_nofile_ghost_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Geist-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39394[] = VERSION_SELECT("NOFILE SPA", "No hay datos de nave fantasma en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_ghost_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es du fant\364me.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_393A0[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati fantasma.", "NOFILE ITA");
+static char memcard_caption_nofile_ghost_spa[] = VERSION_SELECT("NOFILE SPA", "No hay datos de nave fantasma en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_393AC[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_ghost_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati fantasma.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_393E0[56] = "There is no Emblem Data on\nthe Memory Card in SLOT. ";
+static char memcard_caption_nofile_ghost_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39418[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Abzeichen-Daten.", "NOFILE GER");
+static char memcard_caption_nofile_emblem[56] = "There is no Emblem Data on\nthe Memory Card in SLOT. ";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39424[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de l'embl\350me.", "NOFILE FRA");
+static char memcard_caption_nofile_emblem_ger[] = VERSION_SELECT("NOFILE GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Abzeichen-Daten.", "NOFILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39430[] = VERSION_SELECT("NOFILE SPA", "No hay del escudo en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
+static char memcard_caption_nofile_emblem_fra[] = VERSION_SELECT("NOFILE FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne contient pas\n de donn\351es de l'embl\350me.", "NOFILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3943C[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati simbolo.", "NOFILE ITA");
+static char memcard_caption_nofile_emblem_spa[] = VERSION_SELECT("NOFILE SPA", "No hay del escudo en la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOFILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_39448[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_nofile_emblem_ita[] = VERSION_SELECT("NOFILE ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT non si trovano dati simbolo.", "NOFILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3947C[60] = "Unable to get the data list\non the Memory Card in SLOT. ";
+static char memcard_caption_nofile_emblem_jpn[52] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\nFILE\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\201B";
 #endif
-static char lbl_1_data_394B8[] = VERSION_SELECT("NOLIST_EXIT GER", "Die Liste der Daten konnte auf\n die Memory Card (Speicherkarte)\n in SLOT nicht gespeichert werden.", "NOLIST_EXIT GER");
-static char lbl_1_data_394C8[] = VERSION_SELECT("NOLIST_EXIT FRA", "Impossible d'obtenir la liste des\n donn\351es contenues sur la Memory\n Card (carte m\351moire) dans le SLOT.", "NOLIST_EXIT FRA");
-static char lbl_1_data_394D8[] = VERSION_SELECT("NOLIST_EXIT SPA", "No se han podido leer los\n datos de la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOLIST_EXIT SPA");
-static char lbl_1_data_394E8[] = VERSION_SELECT("NOLIST_EXIT ITA", "Impossibile caricare la lista\n dei dati della Memory Card\n (Scheda Memoria) nello SLOT.", "NOLIST_EXIT ITA");
-static char lbl_1_data_394F8[40] = "SLOT\202\314\203f\201[\203^\203\212\203X\203g\202\252\n\202\306\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B";
-static char lbl_1_data_39520[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("There is no data on\nthe Memory Card in SLOT. ", "There is no data on\nthe Memory Card in SLOT. ", "There is no FILE Data\nin Memory Card in SLOT. ");
-static char lbl_1_data_39550[] = VERSION_SELECT("LIST_NO_EXIST GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Spielstand-Daten.", "LIST_NO_EXIST GER");
-static char lbl_1_data_39564[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Aucune donn\351e sur la Memory Card\n (carte m\351moire) dans le SLOT.", "LIST_NO_EXIST FRA");
-static char lbl_1_data_39578[] = VERSION_SELECT("LIST_NO_EXIST SPA", "No existen en la  Memory Card\n (tarjeta de memoria) de la SLOT.", "LIST_NO_EXIST SPA");
-static char lbl_1_data_3958C[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT  non vi sono dati.", "LIST_NO_EXIST ITA");
-static char lbl_1_data_395A0[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B";
-static char lbl_1_data_395DC[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The data list on the Memory Card\nin SLOT has been loaded.", "The data list on the Memory Card\nin SLOT has been loaded.", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
-static char lbl_1_data_39618[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der\n Memory Card (Speicherkarte)\n in SLOT wurde geladen.", "LIST_END GER");
-static char lbl_1_data_39628[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es\n contenues sur la Memory Card\n (carte m\351moire) dans le\n SLOT a \351t\351 charg\351e.", "LIST_END FRA");
-static char lbl_1_data_39638[] = VERSION_SELECT("LIST_END SPA", "Se han cargado los datos\n de la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "LIST_END SPA");
-static char lbl_1_data_39648[] = VERSION_SELECT("LIST_END ITA", "\310 stata caricata la lista\n dei dati della Memory Card\n (Scheda Memoria) che si trova\n nello SLOT. ", "LIST_END ITA");
-static char lbl_1_data_39658[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B";
-static char lbl_1_data_39694[VERSION_SELECT(40, 40, 16)] = VERSION_SELECT("Done checking the Memory Card in SLOT.", "Done checking the Memory Card in SLOT.", "CHECK_END_ENG");
-static char lbl_1_data_396BC[] = VERSION_SELECT("CHECK_END GER", "\334berpr\374fung der\n Memory Card (Speicherkarte)\n in SLOT abgeschlossen.", "CHECK_END GER");
-static char lbl_1_data_396CC[] = VERSION_SELECT("CHECK_END FRA", "V\351rification de la\n Memory Card (carte m\351moire)\n dans le SLOT termin\351e.", "CHECK_END FRA");
-static char lbl_1_data_396DC[] = VERSION_SELECT("CHECK_END SPA", "Se ha efectuado la\n comprobaci\363n de la Memory Card\n (tarjeta de memoria) de la SLOT.", "CHECK_END SPA");
-static char lbl_1_data_396EC[] = VERSION_SELECT("CHECK_END ITA", "Il controllo della Memory\n Card (Scheda Memoria) nello\n SLOT \350 stato completato.", "CHECK_END ITA");
-static char lbl_1_data_396FC[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203`\203F\203b\203N\202\252[\202\265]\217I[\202\343\202\244]\227\271[\202\350\202\345]\202\265[\202\244]\202\334\202\265\202\275\201B";
-static char lbl_1_data_39740[VERSION_SELECT(64, 64, 40)] = VERSION_SELECT("FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "Did not delete the FILE Data in SLOT. ");
-static char lbl_1_data_39780[] = VERSION_SELECT("NODEL_EXIT GER", "Der L\366schvorgang der\n FILE-Daten auf der Memory Card\n (Speicherkarte) wurde abgebrochen.", "NODEL_EXIT GER");
-static char lbl_1_data_39790[] = VERSION_SELECT("NODEL_EXIT FRA", "L'effacement des donn\351es\n FILE sur la Memory Card (carte\n m\351moire) dans le SLOT a \351t\351 annul\351.", "NODEL_EXIT FRA");
-static char lbl_1_data_397A0[] = VERSION_SELECT("NODEL_EXIT SPA", "No se han borrado los datos FILE de\n la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "NODEL_EXIT SPA");
-static char lbl_1_data_397B0[] = VERSION_SELECT("NODEL_EXIT ITA", "La cancellazione dei dati FILE\n nella Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "NODEL_EXIT ITA");
-static char lbl_1_data_397C0[64] = "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_39800[VERSION_SELECT(56, 56, 40)] = VERSION_SELECT("1 FILE Data was erased from the Memory Card in SLOT.", "1 FILE Data was erased from the Memory Card in SLOT.", "Deleted a file in the FILE Data\nin SLOT");
-static char lbl_1_data_39838[] = VERSION_SELECT("DELETE_END GER", "Von der Memory Card (Speicherkarte)\n in SLOT wurde 1 Datei der\n FILE-Daten gel\366scht.", "DELETE_END GER");
-static char lbl_1_data_39848[] = VERSION_SELECT("DELETE_END FRA", "Les donn\351es FILE ont \351t\351\n effac\351es de la Memory Card\n (carte m\351moire) dans le SLOT.", "DELETE_END FRA");
-static char lbl_1_data_39858[] = VERSION_SELECT("DELETE_END SPA", "Se ha borrado 1 archivo de\ndatos FILE de la Memory Card\n(tarjeta de memoria) insertada\n en la SLOT. ", "DELETE_END SPA");
-static char lbl_1_data_39868[] = VERSION_SELECT("DELETE_END ITA", "Cancellato 1 file di dati\n FILE della Memory Card\n (Scheda Memoria) nello SLOT.", "DELETE_END ITA");
-static char lbl_1_data_39878[40] = "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
-static char lbl_1_data_398A0[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW FORMATTING", "NOW FORMATTING", "Now formatting");
-static char lbl_1_data_398B0[] = VERSION_SELECT("FORMAT_NOW GER", "FORMATIERVORGANG...", "FORMAT_NOW GER");
-static char lbl_1_data_398C0[] = VERSION_SELECT("FORMAT_NOW FRA", "FORMATAGE EN  COURS", "FORMAT_NOW FRA");
-static char lbl_1_data_398D0[] = VERSION_SELECT("FORMAT_NOW SPA", "FORMATEANDO...", "FORMAT_NOW SPA");
-static char lbl_1_data_398E0[] = VERSION_SELECT("FORMAT_NOW ITA", "FORMATTAZIONE IN CORSO", "FORMAT_NOW ITA");
-static char lbl_1_data_398F0[16] = "NOW FORMATTING";
-static char lbl_1_data_39900[VERSION_SELECT(12, 12, 12)] = VERSION_SELECT("NOW SAVING", "NOW SAVING", "Now saving");
-static char lbl_1_data_3990C[] = VERSION_SELECT("SAVE_NOW GER", "SPEICHERVORGANG...", "SAVE_NOW GER");
-static char lbl_1_data_3991C[] = VERSION_SELECT("SAVE_NOW FRA", "SAUVEGARDE EN COURS", "SAVE_NOW FRA");
-static char lbl_1_data_3992C[] = VERSION_SELECT("SAVE_NOW SPA", "GUARDANDO...", "SAVE_NOW SPA");
-static char lbl_1_data_3993C[] = VERSION_SELECT("SAVE_NOW ITA", "SALVATAGGIO IN CORSO", "SAVE_NOW ITA");
-static char lbl_1_data_3994C[12] = "NOW SAVING";
-static char lbl_1_data_39958[VERSION_SELECT(16, 16, 24)] = VERSION_SELECT("NOW MAKING LIST", "NOW MAKING LIST", " Now reading the list");
-static char lbl_1_data_39968[] = VERSION_SELECT("LIST_NOW GER", "LISTE WIRD ERSTELLT...", "LIST_NOW GER");
-static char lbl_1_data_39978[] = VERSION_SELECT("LIST_NOW FRA", "CREATION DE LA LISTE EN COURS", "LIST_NOW FRA");
-static char lbl_1_data_39988[] = VERSION_SELECT("LIST_NOW SPA", "CREANDO LISTA...", "LIST_NOW SPA");
-static char lbl_1_data_39998[] = VERSION_SELECT("LIST_NOW ITA", "PREPARAZIONE LISTA", "LIST_NOW ITA");
-static char lbl_1_data_399A8[16] = "NOW MAKING LIST";
-static char lbl_1_data_399B8[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW CHECKING", "NOW CHECKING", " Now checking");
-static char lbl_1_data_399C8[16] = "LIST_NOW GER";
-static char lbl_1_data_399D8[16] = "LIST_NOW FRA";
-static char lbl_1_data_399E8[16] = "LIST_NOW SPA";
-static char lbl_1_data_399F8[16] = "LIST_NOW ITA";
-static char lbl_1_data_39A08[16] = "NOW CHECKING";
-static char lbl_1_data_39A18[VERSION_SELECT(84, 84, 88)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Loading FILE Data from Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
-static char lbl_1_data_39A6C[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
-static char lbl_1_data_39A78[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
-static char lbl_1_data_39A84[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
-static char lbl_1_data_39A90[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
-static char lbl_1_data_39A9C[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
-static char lbl_1_data_39B04[VERSION_SELECT(84, 84, 76)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
-static char lbl_1_data_39B58[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
-static char lbl_1_data_39B64[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
-static char lbl_1_data_39B70[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
-static char lbl_1_data_39B7C[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
-static char lbl_1_data_39B88[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
-static char lbl_1_data_39BF0[VERSION_SELECT(44, 44, 40)] = VERSION_SELECT("OK to save FILE to the Memory Card in SLOT?", "OK to save FILE to the Memory Card in SLOT?", "Do you want to save\nFILE Data in SLOT\077");
-static char lbl_1_data_39C1C[] = VERSION_SELECT("SAVE_QUERY GER", "Sollen die FILE-Daten auf die\n Memory Card (Speicherkarte)\n in SLOT gespeichert werden\077", "SAVE_QUERY GER");
-static char lbl_1_data_39C2C[] = VERSION_SELECT("SAVE_QUERY FRA", "Voulez-vous sauvegarder les\n donn\351es FILE sur la Memory Card\n (carte m\351moire) dans le SLOT\077", "SAVE_QUERY FRA");
-static char lbl_1_data_39C3C[] = VERSION_SELECT("SAVE_QUERY SPA", "\277Seguro que deseas guardar\n los datos FILE en la Memory Card (tarjeta\n de memoria) de la SLOT\077", "SAVE_QUERY SPA");
-static char lbl_1_data_39C4C[] = VERSION_SELECT("SAVE_QUERY ITA", "Vuoi salvare i dati FILE nella\n Memory Card (Scheda\n Memoria) nello SLOT\077", "SAVE_QUERY ITA");
-static char lbl_1_data_39C5C[44] = "SLOT\202\311FILE\202\360\203Z\201[\203u\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
-static char lbl_1_data_39C88[VERSION_SELECT(48, 48, 60)] = VERSION_SELECT("If you start now,\nyou will not be able to save.", "If you start now,\nyou will not be able to save.", "You can't save data if you\nstart with this Memory Card. ");
-static char lbl_1_data_39CB8[] = VERSION_SELECT("CANNOT_SAVE GER", "Wenn du jetzt beginnst,\n kannst du nicht mehr speichern!", "CANNOT_SAVE GER");
-static char lbl_1_data_39CC8[] = VERSION_SELECT("CANNOT_SAVE FRA", "Votre partie ne pourra pas \352tre\n sauvegard\351e si vous commencez maintenant.", "CANNOT_SAVE FRA");
-static char lbl_1_data_39CD8[] = VERSION_SELECT("CANNOT_SAVE SPA", "Si comienzas a jugar ahora,\n no podr\341s guardar datos.", "CANNOT_SAVE SPA");
-static char lbl_1_data_39CE8[] = VERSION_SELECT("CANNOT_SAVE ITA", "Se inizi il gioco ora\n non potrai salvare.", "CANNOT_SAVE ITA");
-static char lbl_1_data_39CF8[52] = "\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
-static char lbl_1_data_39D2C[VERSION_SELECT(152, 152, 72)] = VERSION_SELECT("There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "No Memory Card Detected. \nYou can't save data\nwithout a Memory Card. ");
-static char lbl_1_data_39DC4[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Es sind keine Memory Cards (Speicherkarten)\nordnungsgem\344\337 eingesteckt. Bitte \374berpr\374fe die\nVerbindungen oder stecke eine Memory Card (Speicherkarte)\nein. Wenn du jetzt beginnst, kannst du nicht speichern.", "CANNOT_SAVE_NOCARD GER");
-static char lbl_1_data_39DDC[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "Aucune Memory Card (carte m\351moire) n'est d\351tect\351e.\nVeuillez v\351rifier qu'une Memory Card (carte m\351moire)\nest bien ins\351r\351e. Sans Memory Card (carte m\351moire)\nvotre partie ne pourra pas \352tre sauvegard\351e.", "CANNOT_SAVE_NOCARD FRA");
-static char lbl_1_data_39DF4[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "No se ha detectado ninguna Memory Card (tarjeta de\nmemoria). Comprueba las conexiones o inserta una Memory\nCard. Si comienzas a jugar ahora, no podr\341s guardar datos.", "CANNOT_SAVE_NOCARD SPA");
-static char lbl_1_data_39E0C[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "Nello SLOT non \350 inserita alcuna Memory Card (Scheda\nMemoria) o la Memory Card (Scheda Memoria) non \350 inserita\ncorrettamente. Se inizi il gioco ora non potrai salvare.", "CANNOT_SAVE_NOCARD ITA");
-static char lbl_1_data_39E24[140] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
-static char lbl_1_data_39EB0[VERSION_SELECT(68, 68, 44)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "You can't save data\nwithout a Memory Card. ");
-static char lbl_1_data_39EF4[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card ein.", "CANNOT_SAVE_NOCARD GER");
-static char lbl_1_data_39F0C[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "L'objet ins\351r\351 dans le SLOT\n n'est pas valide.  Remplacez-le par\n une Memory Card (carte m\351moire).", "CANNOT_SAVE_NOCARD FRA");
-static char lbl_1_data_39F24[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "El objeto insertado en la SLOT no\n es v\341lido.  Inserta una Memory\n Card (tarjeta de memoria).", "CANNOT_SAVE_NOCARD SPA");
-static char lbl_1_data_39F3C[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "L'oggetto presente nello SLOT non\n \350 idoneo. Inserisci una Memory\n Card (Scheda Memoria) idonea.", "CANNOT_SAVE_NOCARD ITA");
-static char lbl_1_data_39F54[80] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_39FA4[VERSION_SELECT(116, 116, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "This card isn't a same card. ");
-static char lbl_1_data_3A018[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
-static char lbl_1_data_3A01C[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
-static char lbl_1_data_3A020[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
-static char lbl_1_data_3A024[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
-static char lbl_1_data_3A028[188] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B(\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u\201A\n\203\215\201[\203h\202\315\201A\203I\203v\203V\203\207\203\223\202\314\203\201\203\202\203\212\201[\203J\201[\203h\n\203\201\203j\203\205\201[\202\251\202\347\211\302[\202\251]\224\\[\202\314\202\244]\202\305\202\267\201B)";
-static char lbl_1_data_3A0E4[VERSION_SELECT(120, 120, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "This card isn't a same card. ");
-static char lbl_1_data_3A15C[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
-static char lbl_1_data_3A160[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
-static char lbl_1_data_3A164[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
-static char lbl_1_data_3A168[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
-static char lbl_1_data_3A16C[92] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B";
-static char lbl_1_data_3A1C8[8] = "Data";
-static char lbl_1_data_3A1D0[] = VERSION_SELECT("File GER", "Daten", "File GER");
-static char lbl_1_data_3A1DC[] = VERSION_SELECT("File FRA", "Donn\351es", "File FRA");
-static char lbl_1_data_3A1E8[] = VERSION_SELECT("File SPA", "datos", "File SPA");
-static char lbl_1_data_3A1F4[] = VERSION_SELECT("File ITA", "Dati", "File ITA");
-static char lbl_1_data_3A200[8] = "\203f\201[\203^";
-static char lbl_1_data_3A208[8] = "Game";
-static char lbl_1_data_3A210[] = VERSION_SELECT("System GER", "Spiel", "System GER");
-static char lbl_1_data_3A21C[] = VERSION_SELECT("System FRA", "de jeu", "System FRA");
-static char lbl_1_data_3A228[] = VERSION_SELECT("System SPA", "del juego", "System SPA");
-static char lbl_1_data_3A234[] = VERSION_SELECT("System ITA", "di gioco", "System ITA");
-static char lbl_1_data_3A240[8] = "\203Q\201[\203\200";
-static char lbl_1_data_3A248[8] = "Debug";
-static char lbl_1_data_3A250[12] = "Debug GER";
-static char lbl_1_data_3A25C[12] = "Debug FRA";
-static char lbl_1_data_3A268[12] = "Debug SPA";
-static char lbl_1_data_3A274[12] = "Debug ITA";
-static char lbl_1_data_3A280[12] = "\203f\203o\203b\203O";
-static char lbl_1_data_3A28C[8] = "Replay";
-static char lbl_1_data_3A294[] = VERSION_SELECT("Replay GER", "Replay", "Replay GER");
-static char lbl_1_data_3A2A0[] = VERSION_SELECT("Replay FRA", "de la course", "Replay FRA");
-static char lbl_1_data_3A2AC[] = VERSION_SELECT("Replay SPA", "de repetici\363n", "Replay SPA");
-static char lbl_1_data_3A2B8[] = VERSION_SELECT("Replay ITA", "replay", "Replay ITA");
-static char lbl_1_data_3A2C4[12] = "\203\212\203v\203\214\203C";
-static char lbl_1_data_3A2D0[8] = "Emblem";
-static char lbl_1_data_3A2D8[] = VERSION_SELECT("Emblem GER", "Abzeichen", "Emblem GER");
-static char lbl_1_data_3A2E4[] = VERSION_SELECT("Emblem FRA", "de l'embl\350me", "Emblem FRA");
-static char lbl_1_data_3A2F0[] = VERSION_SELECT("Emblem SPA", "de escudos", "Emblem SPA");
-static char lbl_1_data_3A2FC[] = VERSION_SELECT("Emblem ITA", "simbolo", "Emblem ITA");
-static char lbl_1_data_3A308[12] = "\203G\203\223\203u\203\214\203\200";
-static char lbl_1_data_3A314[8] = "Ghost";
-static char lbl_1_data_3A31C[] = VERSION_SELECT("Ghost GER", "Geist", "Ghost GER");
-static char lbl_1_data_3A328[] = VERSION_SELECT("Ghost FRA", "du fant\364me", "Ghost FRA");
-static char lbl_1_data_3A334[] = VERSION_SELECT("Ghost SPA", "de nave fantasma", "Ghost SPA");
-static char lbl_1_data_3A340[] = VERSION_SELECT("Ghost ITA", "fantasma", "Ghost ITA");
+#if VERSION != VERSION_JPN
+static char memcard_caption_nolist_exit[60] = "Unable to get the data list\non the Memory Card in SLOT. ";
+#endif
+static char memcard_caption_nolist_exit_ger[] = VERSION_SELECT("NOLIST_EXIT GER", "Die Liste der Daten konnte auf\n die Memory Card (Speicherkarte)\n in SLOT nicht gespeichert werden.", "NOLIST_EXIT GER");
+static char memcard_caption_nolist_exit_fra[] = VERSION_SELECT("NOLIST_EXIT FRA", "Impossible d'obtenir la liste des\n donn\351es contenues sur la Memory\n Card (carte m\351moire) dans le SLOT.", "NOLIST_EXIT FRA");
+static char memcard_caption_nolist_exit_spa[] = VERSION_SELECT("NOLIST_EXIT SPA", "No se han podido leer los\n datos de la Memory Card\n (tarjeta de memoria) de la SLOT.", "NOLIST_EXIT SPA");
+static char memcard_caption_nolist_exit_ita[] = VERSION_SELECT("NOLIST_EXIT ITA", "Impossibile caricare la lista\n dei dati della Memory Card\n (Scheda Memoria) nello SLOT.", "NOLIST_EXIT ITA");
+static char memcard_caption_nolist_exit_jpn[40] = "SLOT\202\314\203f\201[\203^\203\212\203X\203g\202\252\n\202\306\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B";
+static char memcard_caption_list_no_exist[VERSION_SELECT(48, 48, 48)] = VERSION_SELECT("There is no data on\nthe Memory Card in SLOT. ", "There is no data on\nthe Memory Card in SLOT. ", "There is no FILE Data\nin Memory Card in SLOT. ");
+static char memcard_caption_list_no_exist_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Auf der Memory Card (Speicherkarte)\n in SLOT befinden sich keine Spielstand-Daten.", "LIST_NO_EXIST GER");
+static char memcard_caption_list_no_exist_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Aucune donn\351e sur la Memory Card\n (carte m\351moire) dans le SLOT.", "LIST_NO_EXIST FRA");
+static char memcard_caption_list_no_exist_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "No existen en la  Memory Card\n (tarjeta de memoria) de la SLOT.", "LIST_NO_EXIST SPA");
+static char memcard_caption_list_no_exist_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT  non vi sono dati.", "LIST_NO_EXIST ITA");
+static char memcard_caption_list_no_exist_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B";
+static char memcard_caption_list_end[VERSION_SELECT(60, 60, 68)] = VERSION_SELECT("The data list on the Memory Card\nin SLOT has been loaded.", "The data list on the Memory Card\nin SLOT has been loaded.", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
+static char memcard_caption_list_end_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der\n Memory Card (Speicherkarte)\n in SLOT wurde geladen.", "LIST_END GER");
+static char memcard_caption_list_end_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es\n contenues sur la Memory Card\n (carte m\351moire) dans le\n SLOT a \351t\351 charg\351e.", "LIST_END FRA");
+static char memcard_caption_list_end_spa[] = VERSION_SELECT("LIST_END SPA", "Se han cargado los datos\n de la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "LIST_END SPA");
+static char memcard_caption_list_end_ita[] = VERSION_SELECT("LIST_END ITA", "\310 stata caricata la lista\n dei dati della Memory Card\n (Scheda Memoria) che si trova\n nello SLOT. ", "LIST_END ITA");
+static char memcard_caption_list_end_jpn[60] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B";
+static char memcard_caption_check_end[VERSION_SELECT(40, 40, 16)] = VERSION_SELECT("Done checking the Memory Card in SLOT.", "Done checking the Memory Card in SLOT.", "CHECK_END_ENG");
+static char memcard_caption_check_end_ger[] = VERSION_SELECT("CHECK_END GER", "\334berpr\374fung der\n Memory Card (Speicherkarte)\n in SLOT abgeschlossen.", "CHECK_END GER");
+static char memcard_caption_check_end_fra[] = VERSION_SELECT("CHECK_END FRA", "V\351rification de la\n Memory Card (carte m\351moire)\n dans le SLOT termin\351e.", "CHECK_END FRA");
+static char memcard_caption_check_end_spa[] = VERSION_SELECT("CHECK_END SPA", "Se ha efectuado la\n comprobaci\363n de la Memory Card\n (tarjeta de memoria) de la SLOT.", "CHECK_END SPA");
+static char memcard_caption_check_end_ita[] = VERSION_SELECT("CHECK_END ITA", "Il controllo della Memory\n Card (Scheda Memoria) nello\n SLOT \350 stato completato.", "CHECK_END ITA");
+static char memcard_caption_check_end_jpn[68] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203`\203F\203b\203N\202\252[\202\265]\217I[\202\343\202\244]\227\271[\202\350\202\345]\202\265[\202\244]\202\334\202\265\202\275\201B";
+static char memcard_caption_nodel_exit[VERSION_SELECT(64, 64, 40)] = VERSION_SELECT("FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "FILE Data deletion on the Memory Card\nin SLOT was cancelled.", "Did not delete the FILE Data in SLOT. ");
+static char memcard_caption_nodel_exit_ger[] = VERSION_SELECT("NODEL_EXIT GER", "Der L\366schvorgang der\n FILE-Daten auf der Memory Card\n (Speicherkarte) wurde abgebrochen.", "NODEL_EXIT GER");
+static char memcard_caption_nodel_exit_fra[] = VERSION_SELECT("NODEL_EXIT FRA", "L'effacement des donn\351es\n FILE sur la Memory Card (carte\n m\351moire) dans le SLOT a \351t\351 annul\351.", "NODEL_EXIT FRA");
+static char memcard_caption_nodel_exit_spa[] = VERSION_SELECT("NODEL_EXIT SPA", "No se han borrado los datos FILE de\n la Memory Card (tarjeta de\n memoria) insertada en la SLOT.", "NODEL_EXIT SPA");
+static char memcard_caption_nodel_exit_ita[] = VERSION_SELECT("NODEL_EXIT ITA", "La cancellazione dei dati FILE\n nella Memory Card (Scheda Memoria)\n nello SLOT \350 stata annullata.", "NODEL_EXIT ITA");
+static char memcard_caption_nodel_exit_jpn[64] = "SLOT\202\314FILE\203f\201[\203^\202\314\215\355[\202\263\202\255]\217\234[\202\266\202\345]\202\360\222\206[\202\277\202\343\202\244]\216~[\202\265]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_delete_end[VERSION_SELECT(56, 56, 40)] = VERSION_SELECT("1 FILE Data was erased from the Memory Card in SLOT.", "1 FILE Data was erased from the Memory Card in SLOT.", "Deleted a file in the FILE Data\nin SLOT");
+static char memcard_caption_delete_end_ger[] = VERSION_SELECT("DELETE_END GER", "Von der Memory Card (Speicherkarte)\n in SLOT wurde 1 Datei der\n FILE-Daten gel\366scht.", "DELETE_END GER");
+static char memcard_caption_delete_end_fra[] = VERSION_SELECT("DELETE_END FRA", "Les donn\351es FILE ont \351t\351\n effac\351es de la Memory Card\n (carte m\351moire) dans le SLOT.", "DELETE_END FRA");
+static char memcard_caption_delete_end_spa[] = VERSION_SELECT("DELETE_END SPA", "Se ha borrado 1 archivo de\ndatos FILE de la Memory Card\n(tarjeta de memoria) insertada\n en la SLOT. ", "DELETE_END SPA");
+static char memcard_caption_delete_end_ita[] = VERSION_SELECT("DELETE_END ITA", "Cancellato 1 file di dati\n FILE della Memory Card\n (Scheda Memoria) nello SLOT.", "DELETE_END ITA");
+static char memcard_caption_delete_end_jpn[40] = "SLOT\202\314FILE\203f\201[\203^\202\360\202P\202\302\217\301[\202\257]\202\265\202\334\202\265\202\275\201B";
+static char memcard_caption_format_now[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW FORMATTING", "NOW FORMATTING", "Now formatting");
+static char memcard_caption_format_now_ger[] = VERSION_SELECT("FORMAT_NOW GER", "FORMATIERVORGANG...", "FORMAT_NOW GER");
+static char memcard_caption_format_now_fra[] = VERSION_SELECT("FORMAT_NOW FRA", "FORMATAGE EN  COURS", "FORMAT_NOW FRA");
+static char memcard_caption_format_now_spa[] = VERSION_SELECT("FORMAT_NOW SPA", "FORMATEANDO...", "FORMAT_NOW SPA");
+static char memcard_caption_format_now_ita[] = VERSION_SELECT("FORMAT_NOW ITA", "FORMATTAZIONE IN CORSO", "FORMAT_NOW ITA");
+static char memcard_caption_format_now_jpn[16] = "NOW FORMATTING";
+static char memcard_caption_save_now[VERSION_SELECT(12, 12, 12)] = VERSION_SELECT("NOW SAVING", "NOW SAVING", "Now saving");
+static char memcard_caption_save_now_ger[] = VERSION_SELECT("SAVE_NOW GER", "SPEICHERVORGANG...", "SAVE_NOW GER");
+static char memcard_caption_save_now_fra[] = VERSION_SELECT("SAVE_NOW FRA", "SAUVEGARDE EN COURS", "SAVE_NOW FRA");
+static char memcard_caption_save_now_spa[] = VERSION_SELECT("SAVE_NOW SPA", "GUARDANDO...", "SAVE_NOW SPA");
+static char memcard_caption_save_now_ita[] = VERSION_SELECT("SAVE_NOW ITA", "SALVATAGGIO IN CORSO", "SAVE_NOW ITA");
+static char memcard_caption_save_now_jpn[12] = "NOW SAVING";
+static char memcard_caption_list_now[VERSION_SELECT(16, 16, 24)] = VERSION_SELECT("NOW MAKING LIST", "NOW MAKING LIST", " Now reading the list");
+static char memcard_caption_list_now_ger[] = VERSION_SELECT("LIST_NOW GER", "LISTE WIRD ERSTELLT...", "LIST_NOW GER");
+static char memcard_caption_list_now_fra[] = VERSION_SELECT("LIST_NOW FRA", "CREATION DE LA LISTE EN COURS", "LIST_NOW FRA");
+static char memcard_caption_list_now_spa[] = VERSION_SELECT("LIST_NOW SPA", "CREANDO LISTA...", "LIST_NOW SPA");
+static char memcard_caption_list_now_ita[] = VERSION_SELECT("LIST_NOW ITA", "PREPARAZIONE LISTA", "LIST_NOW ITA");
+static char memcard_caption_list_now_jpn[16] = "NOW MAKING LIST";
+static char memcard_caption_check_now[VERSION_SELECT(16, 16, 16)] = VERSION_SELECT("NOW CHECKING", "NOW CHECKING", " Now checking");
+static char memcard_caption_check_now_ger[16] = "LIST_NOW GER";
+static char memcard_caption_check_now_fra[16] = "LIST_NOW FRA";
+static char memcard_caption_check_now_spa[16] = "LIST_NOW SPA";
+static char memcard_caption_check_now_ita[16] = "LIST_NOW ITA";
+static char memcard_caption_check_now_jpn[16] = "NOW CHECKING";
+static char memcard_caption_access_load[VERSION_SELECT(84, 84, 88)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Loading FILE Data from Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
+static char memcard_caption_access_load_ger[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
+static char memcard_caption_access_load_fra[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
+static char memcard_caption_access_load_spa[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
+static char memcard_caption_access_load_ita[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
+static char memcard_caption_access_load_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
+static char memcard_caption_access[VERSION_SELECT(84, 84, 76)] = VERSION_SELECT("Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing the Memory Card in SLOT.\nDo not touch the Memory Card or POWER Button.", "Accessing Memory Card. \nDo not touch the Memory Card\nor the POWER Button. ");
+static char memcard_caption_access_ger[] = VERSION_SELECT("ACCESS GER", "Zugriff auf die Memory Card (Speicherkarte) in\nSLOT. Bitte entferne nicht die Memory Card\n(Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "ACCESS GER");
+static char memcard_caption_access_fra[] = VERSION_SELECT("ACCESS FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le\nSLOT en cours... Veuillez ne pas toucher \340 la\nMemory Card (carte m\351moire) ni au bouton POWER.", "ACCESS FRA");
+static char memcard_caption_access_spa[] = VERSION_SELECT("ACCESS SPA", "Se van a guardar los datos. No toques\nni la Memory Card (tarjeta de\nmemoria) ni el Bot\363n POWER.", "ACCESS SPA");
+static char memcard_caption_access_ita[] = VERSION_SELECT("ACCESS ITA", "Accesso alla Memory Card (Scheda Memoria) nello\nSLOT in corso. Non toccare la Memory Card\n(Scheda Memoria) o il pulsante POWER.", "ACCESS ITA");
+static char memcard_caption_access_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206[\202\277\202\343\202\244]\202\305\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d[\202\305\202\361]\214\271[\202\260\202\361]\202\311\220G[\202\263\202\355]\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B\n";
+static char memcard_caption_save_query[VERSION_SELECT(44, 44, 40)] = VERSION_SELECT("OK to save FILE to the Memory Card in SLOT?", "OK to save FILE to the Memory Card in SLOT?", "Do you want to save\nFILE Data in SLOT\077");
+static char memcard_caption_save_query_ger[] = VERSION_SELECT("SAVE_QUERY GER", "Sollen die FILE-Daten auf die\n Memory Card (Speicherkarte)\n in SLOT gespeichert werden\077", "SAVE_QUERY GER");
+static char memcard_caption_save_query_fra[] = VERSION_SELECT("SAVE_QUERY FRA", "Voulez-vous sauvegarder les\n donn\351es FILE sur la Memory Card\n (carte m\351moire) dans le SLOT\077", "SAVE_QUERY FRA");
+static char memcard_caption_save_query_spa[] = VERSION_SELECT("SAVE_QUERY SPA", "\277Seguro que deseas guardar\n los datos FILE en la Memory Card (tarjeta\n de memoria) de la SLOT\077", "SAVE_QUERY SPA");
+static char memcard_caption_save_query_ita[] = VERSION_SELECT("SAVE_QUERY ITA", "Vuoi salvare i dati FILE nella\n Memory Card (Scheda\n Memoria) nello SLOT\077", "SAVE_QUERY ITA");
+static char memcard_caption_save_query_jpn[44] = "SLOT\202\311FILE\202\360\203Z\201[\203u\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H";
+static char memcard_caption_cannot_save[VERSION_SELECT(48, 48, 60)] = VERSION_SELECT("If you start now,\nyou will not be able to save.", "If you start now,\nyou will not be able to save.", "You can't save data if you\nstart with this Memory Card. ");
+static char memcard_caption_cannot_save_ger[] = VERSION_SELECT("CANNOT_SAVE GER", "Wenn du jetzt beginnst,\n kannst du nicht mehr speichern!", "CANNOT_SAVE GER");
+static char memcard_caption_cannot_save_fra[] = VERSION_SELECT("CANNOT_SAVE FRA", "Votre partie ne pourra pas \352tre\n sauvegard\351e si vous commencez maintenant.", "CANNOT_SAVE FRA");
+static char memcard_caption_cannot_save_spa[] = VERSION_SELECT("CANNOT_SAVE SPA", "Si comienzas a jugar ahora,\n no podr\341s guardar datos.", "CANNOT_SAVE SPA");
+static char memcard_caption_cannot_save_ita[] = VERSION_SELECT("CANNOT_SAVE ITA", "Se inizi il gioco ora\n non potrai salvare.", "CANNOT_SAVE ITA");
+static char memcard_caption_cannot_save_jpn[52] = "\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
+static char memcard_caption_cannot_save_nocard[VERSION_SELECT(152, 152, 72)] = VERSION_SELECT("There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "There are no Memory Cards inserted properly.\nPlease check connections or insert a Memory Card.\nIf you start now, you will not be able to save the game.", "No Memory Card Detected. \nYou can't save data\nwithout a Memory Card. ");
+static char memcard_caption_cannot_save_nocard_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Es sind keine Memory Cards (Speicherkarten)\nordnungsgem\344\337 eingesteckt. Bitte \374berpr\374fe die\nVerbindungen oder stecke eine Memory Card (Speicherkarte)\nein. Wenn du jetzt beginnst, kannst du nicht speichern.", "CANNOT_SAVE_NOCARD GER");
+static char memcard_caption_cannot_save_nocard_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "Aucune Memory Card (carte m\351moire) n'est d\351tect\351e.\nVeuillez v\351rifier qu'une Memory Card (carte m\351moire)\nest bien ins\351r\351e. Sans Memory Card (carte m\351moire)\nvotre partie ne pourra pas \352tre sauvegard\351e.", "CANNOT_SAVE_NOCARD FRA");
+static char memcard_caption_cannot_save_nocard_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "No se ha detectado ninguna Memory Card (tarjeta de\nmemoria). Comprueba las conexiones o inserta una Memory\nCard. Si comienzas a jugar ahora, no podr\341s guardar datos.", "CANNOT_SAVE_NOCARD SPA");
+static char memcard_caption_cannot_save_nocard_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "Nello SLOT non \350 inserita alcuna Memory Card (Scheda\nMemoria) o la Memory Card (Scheda Memoria) non \350 inserita\ncorrettamente. Se inizi il gioco ora non potrai salvare.", "CANNOT_SAVE_NOCARD ITA");
+static char memcard_caption_cannot_save_nocard_jpn[140] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\202\261\202\314\202\334\202\334\216n[\202\315\202\266]\202\337\202\275\217\352[\202\316]\215\207[\202\240\202\242]\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361";
+static char memcard_caption_cannot_save_wrongdevice[VERSION_SELECT(68, 68, 44)] = VERSION_SELECT("The device in SLOT is not supported.\nPlease insert a Memory Card.", "The device in SLOT is not supported.\nPlease insert a Memory Card.", "You can't save data\nwithout a Memory Card. ");
+static char memcard_caption_cannot_save_wrongdevice_ger[] = VERSION_SELECT("CANNOT_SAVE_NOCARD GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card ein.", "CANNOT_SAVE_NOCARD GER");
+static char memcard_caption_cannot_save_wrongdevice_fra[] = VERSION_SELECT("CANNOT_SAVE_NOCARD FRA", "L'objet ins\351r\351 dans le SLOT\n n'est pas valide.  Remplacez-le par\n une Memory Card (carte m\351moire).", "CANNOT_SAVE_NOCARD FRA");
+static char memcard_caption_cannot_save_wrongdevice_spa[] = VERSION_SELECT("CANNOT_SAVE_NOCARD SPA", "El objeto insertado en la SLOT no\n es v\341lido.  Inserta una Memory\n Card (tarjeta de memoria).", "CANNOT_SAVE_NOCARD SPA");
+static char memcard_caption_cannot_save_wrongdevice_ita[] = VERSION_SELECT("CANNOT_SAVE_NOCARD ITA", "L'oggetto presente nello SLOT non\n \350 idoneo. Inserisci una Memory\n Card (Scheda Memoria) idonea.", "CANNOT_SAVE_NOCARD ITA");
+static char memcard_caption_cannot_save_wrongdevice_jpn[80] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_game_data_not_loaded_options[VERSION_SELECT(116, 116, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\nhas been removed.", "This card isn't a same card. ");
+static char memcard_caption_game_data_not_loaded_options_ger[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
+static char memcard_caption_game_data_not_loaded_options_fra[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
+static char memcard_caption_game_data_not_loaded_options_spa[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
+static char memcard_caption_game_data_not_loaded_options_ita[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
+static char memcard_caption_game_data_not_loaded_options_jpn[188] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B(\203Q\201[\203\200\203f\201[\203^\202\314\203Z\201[\203u\201A\n\203\215\201[\203h\202\315\201A\203I\203v\203V\203\207\203\223\202\314\203\201\203\202\203\212\201[\203J\201[\203h\n\203\201\203j\203\205\201[\202\251\202\347\211\302[\202\251]\224\\[\202\314\202\244]\202\305\202\267\201B)";
+static char memcard_caption_game_data_not_loaded[VERSION_SELECT(120, 120, 32)] = VERSION_SELECT("Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "Either Game Data was not loaded\nor the original Memory Card,\nfrom which the Game data was loaded,\n has been removed.", "This card isn't a same card. ");
+static char memcard_caption_game_data_not_loaded_ger[] = VERSION_SELECT("GER", "Entweder konnten die Spielstand-Daten nicht geladen\n werden oder die urspr\374nglich eingesteckte Memory\n Card (Speicherkarte), von der die Spielstand-Daten\n geladen worden waren, wurde entfernt.", "GER");
+static char memcard_caption_game_data_not_loaded_fra[] = VERSION_SELECT("FRA", "Soit le chargement de la partie a \351chou\351,\n soit la Memory Card (carte m\351moire) contenant\n la sauvegarde a \351t\351 retir\351e.", "FRA");
+static char memcard_caption_game_data_not_loaded_spa[] = VERSION_SELECT("SPA", "No se han cargado los datos del juego o se ha\n extra\355do la Memory Card (tarjeta de memoria)\n que conten\355a dichos datos.", "SPA");
+static char memcard_caption_game_data_not_loaded_ita[] = VERSION_SELECT("ITA", "I dati di gioco non sono stati caricati,\n oppure \350 stata rimossa la Memory Card\n (Scheda Memoria) da cui il gioco \350 stato\n caricato inizialmente.", "ITA");
+static char memcard_caption_game_data_not_loaded_jpn[92] = "\203Q\201[\203\200\203f\201[\203^\202\252\203\215\201[\203h\202\263\202\352\202\304\202\242\202\310\202\242\202\251\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\n\202\305\202\315\202\240\202\350\202\334\202\271\202\361\201B";
+static char memcard_caption_file[8] = "Data";
+static char memcard_caption_file_ger[] = VERSION_SELECT("File GER", "Daten", "File GER");
+static char memcard_caption_file_fra[] = VERSION_SELECT("File FRA", "Donn\351es", "File FRA");
+static char memcard_caption_file_spa[] = VERSION_SELECT("File SPA", "datos", "File SPA");
+static char memcard_caption_file_ita[] = VERSION_SELECT("File ITA", "Dati", "File ITA");
+static char memcard_caption_file_jpn[8] = "\203f\201[\203^";
+static char memcard_caption_system[8] = "Game";
+static char memcard_caption_system_ger[] = VERSION_SELECT("System GER", "Spiel", "System GER");
+static char memcard_caption_system_fra[] = VERSION_SELECT("System FRA", "de jeu", "System FRA");
+static char memcard_caption_system_spa[] = VERSION_SELECT("System SPA", "del juego", "System SPA");
+static char memcard_caption_system_ita[] = VERSION_SELECT("System ITA", "di gioco", "System ITA");
+static char memcard_caption_system_jpn[8] = "\203Q\201[\203\200";
+static char memcard_caption_debug[8] = "Debug";
+static char memcard_caption_debug_ger[12] = "Debug GER";
+static char memcard_caption_debug_fra[12] = "Debug FRA";
+static char memcard_caption_debug_spa[12] = "Debug SPA";
+static char memcard_caption_debug_ita[12] = "Debug ITA";
+static char memcard_caption_debug_jpn[12] = "\203f\203o\203b\203O";
+static char memcard_caption_replay[8] = "Replay";
+static char memcard_caption_replay_ger[] = VERSION_SELECT("Replay GER", "Replay", "Replay GER");
+static char memcard_caption_replay_fra[] = VERSION_SELECT("Replay FRA", "de la course", "Replay FRA");
+static char memcard_caption_replay_spa[] = VERSION_SELECT("Replay SPA", "de repetici\363n", "Replay SPA");
+static char memcard_caption_replay_ita[] = VERSION_SELECT("Replay ITA", "replay", "Replay ITA");
+static char memcard_caption_replay_jpn[12] = "\203\212\203v\203\214\203C";
+static char memcard_caption_emblem[8] = "Emblem";
+static char memcard_caption_emblem_ger[] = VERSION_SELECT("Emblem GER", "Abzeichen", "Emblem GER");
+static char memcard_caption_emblem_fra[] = VERSION_SELECT("Emblem FRA", "de l'embl\350me", "Emblem FRA");
+static char memcard_caption_emblem_spa[] = VERSION_SELECT("Emblem SPA", "de escudos", "Emblem SPA");
+static char memcard_caption_emblem_ita[] = VERSION_SELECT("Emblem ITA", "simbolo", "Emblem ITA");
+static char memcard_caption_emblem_jpn[12] = "\203G\203\223\203u\203\214\203\200";
+static char memcard_caption_ghost[8] = "Ghost";
+static char memcard_caption_ghost_ger[] = VERSION_SELECT("Ghost GER", "Geist", "Ghost GER");
+static char memcard_caption_ghost_fra[] = VERSION_SELECT("Ghost FRA", "du fant\364me", "Ghost FRA");
+static char memcard_caption_ghost_spa[] = VERSION_SELECT("Ghost SPA", "de nave fantasma", "Ghost SPA");
+static char memcard_caption_ghost_ita[] = VERSION_SELECT("Ghost ITA", "fantasma", "Ghost ITA");
 #if VERSION == VERSION_PAL
-static char pal_data_40378[] = "\203S\201[\203X\203g";
-static char pal_data_40384[] = "Replay";
-static char pal_data_4038C[] = "Replay";
-static char pal_data_40394[] = "Donn\351es de la course";
-static char pal_data_403AC[] = "Datos de repetici\363n";
-static char pal_data_403C0[] = "Dati replay";
-static char pal_data_403CC[] = "\203\212\203v\203\214\203C";
-static char pal_data_403D8[] = "Emblem";
-static char pal_data_403E0[] = "Abzeichen";
-static char pal_data_403EC[] = "Donn\351es de l'embl\350me";
-static char pal_data_40404[] = "Datos de escudos";
-static char pal_data_40418[] = "Dati simbolo";
-static char pal_data_40428[] = "\203G\203\223\203u\203\214\203\200";
-static char pal_data_40434[] = "Ghost";
-static char pal_data_4043C[] = "Geist";
-static char pal_data_40444[] = "Donn\351es du fant\364me";
-static char pal_data_40458[] = "Datos de nave fantasma";
-static char pal_data_40470[] = "Dati fantasma";
+static char memcard_caption_ghost_jpn[] = "\203S\201[\203X\203g";
+static char memcard_caption_replay_data[] = "Replay";
+static char memcard_caption_replay_data_ger[] = "Replay";
+static char memcard_caption_replay_data_fra[] = "Donn\351es de la course";
+static char memcard_caption_replay_data_spa[] = "Datos de repetici\363n";
+static char memcard_caption_replay_data_ita[] = "Dati replay";
+static char memcard_caption_replay_data_jpn[] = "\203\212\203v\203\214\203C";
+static char memcard_caption_emblem_data[] = "Emblem";
+static char memcard_caption_emblem_data_ger[] = "Abzeichen";
+static char memcard_caption_emblem_data_fra[] = "Donn\351es de l'embl\350me";
+static char memcard_caption_emblem_data_spa[] = "Datos de escudos";
+static char memcard_caption_emblem_data_ita[] = "Dati simbolo";
+static char memcard_caption_emblem_data_jpn[] = "\203G\203\223\203u\203\214\203\200";
+static char memcard_caption_ghost_data[] = "Ghost";
+static char memcard_caption_ghost_data_ger[] = "Geist";
+static char memcard_caption_ghost_data_fra[] = "Donn\351es du fant\364me";
+static char memcard_caption_ghost_data_spa[] = "Datos de nave fantasma";
+static char memcard_caption_ghost_data_ita[] = "Dati fantasma";
 #endif
-static char lbl_1_data_3A34C[12] = "\203S\201[\203X\203g";
-static char lbl_1_data_3A358[VERSION_SELECT(8, 8, 8)] = VERSION_SELECT("Garage", "Garage", "Custom");
-static char lbl_1_data_3A360[] = VERSION_SELECT("Custom GER", "Fuhrpark", "Custom GER");
-static char lbl_1_data_3A36C[] = VERSION_SELECT("Custom FRA", "Donn\351es du garage", "Custom FRA");
-static char lbl_1_data_3A378[] = VERSION_SELECT("Custom SPA", "Datos del garaje", "Custom SPA");
-static char lbl_1_data_3A384[] = VERSION_SELECT("Custom ITA", "Dati Garage", "Custom ITA");
-static char lbl_1_data_3A390[12] = "\203K\203\214\201[\203W";
-static char lbl_1_data_3A39C[8] = "Game";
-static char lbl_1_data_3A3A4[] = VERSION_SELECT("Game GER", "Spiel", "Game GER");
-static char lbl_1_data_3A3B0[] = VERSION_SELECT("Game FRA", "Donn\351es de jeu", "Game FRA");
-static char lbl_1_data_3A3BC[] = VERSION_SELECT("Game SPA", "Datos del juego", "Game SPA");
-static char lbl_1_data_3A3C8[] = VERSION_SELECT("Game ITA", "Dati di gioco", "Game ITA");
+static char memcard_caption_ghost_data_jpn[12] = "\203S\201[\203X\203g";
+static char memcard_caption_custom[VERSION_SELECT(8, 8, 8)] = VERSION_SELECT("Garage", "Garage", "Custom");
+static char memcard_caption_custom_ger[] = VERSION_SELECT("Custom GER", "Fuhrpark", "Custom GER");
+static char memcard_caption_custom_fra[] = VERSION_SELECT("Custom FRA", "Donn\351es du garage", "Custom FRA");
+static char memcard_caption_custom_spa[] = VERSION_SELECT("Custom SPA", "Datos del garaje", "Custom SPA");
+static char memcard_caption_custom_ita[] = VERSION_SELECT("Custom ITA", "Dati Garage", "Custom ITA");
+static char memcard_caption_custom_jpn[12] = "\203K\203\214\201[\203W";
+static char memcard_caption_game[8] = "Game";
+static char memcard_caption_game_ger[] = VERSION_SELECT("Game GER", "Spiel", "Game GER");
+static char memcard_caption_game_fra[] = VERSION_SELECT("Game FRA", "Donn\351es de jeu", "Game FRA");
+static char memcard_caption_game_spa[] = VERSION_SELECT("Game SPA", "Datos del juego", "Game SPA");
+static char memcard_caption_game_ita[] = VERSION_SELECT("Game ITA", "Dati di gioco", "Game ITA");
 #if VERSION == VERSION_PAL
-static char pal_data_40520[] = "\203Q\201[\203\200";
-static char pal_data_40528[] = "Garage";
-static char pal_data_40530[] = "Fuhrpark";
-static char pal_data_4053C[] = "du garage";
-static char pal_data_40548[] = "del garaje";
-static char pal_data_40554[] = "Garage";
-static char pal_data_4055C[] = "\203K\203\214\201[\203W";
-static char pal_data_40568[] = "Game";
-static char pal_data_40570[] = "Spiel";
-static char pal_data_40578[] = "de jeu";
-static char pal_data_40580[] = "del juego";
-static char pal_data_4058C[] = "di gioco";
+static char memcard_caption_game_jpn[] = "\203Q\201[\203\200";
+static char memcard_caption_of_garage[] = "Garage";
+static char memcard_caption_of_garage_ger[] = "Fuhrpark";
+static char memcard_caption_of_garage_fra[] = "du garage";
+static char memcard_caption_of_garage_spa[] = "del garaje";
+static char memcard_caption_of_garage_ita[] = "Garage";
+static char memcard_caption_of_garage_jpn[] = "\203K\203\214\201[\203W";
+static char memcard_caption_of_game[] = "Game";
+static char memcard_caption_of_game_ger[] = "Spiel";
+static char memcard_caption_of_game_fra[] = "de jeu";
+static char memcard_caption_of_game_spa[] = "del juego";
+static char memcard_caption_of_game_ita[] = "di gioco";
 #endif
-static char lbl_1_data_3A3D4[8] = "\203Q\201[\203\200";
-static char lbl_1_data_3A3DC[VERSION_SELECT(324, 324, 4)] = VERSION_SELECT("There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "ENG");
-static char lbl_1_data_3A520[] = VERSION_SELECT("GER", "Es befindet sich nicht gen\374gend freier Platz auf der\nMemory Card (Speicherkarte) in %s, um alle neuen\nDateien zu speichern. Bereits bestehende F-ZERO Dateien k\366nnten\nevtl. gel\366scht oder \374berschrieben werden. (Bitte rufe\nden Memory Card (Speicherkarten)-Bildschirm deines Nintendo\nGameCube auf, um die Inhalte der Memory Card (Speicherkarte)\nzu verwalten.) Um eine neue Datei anzulegen, wird die\nnachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten:", "GER");
-static char lbl_1_data_3A524[] = VERSION_SELECT("FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le %s pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le contenu\nde votre Memory Card (carte m\351moire), utilisez l'Ecran\nMemory Card (carte m\351moire).) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction du type de\ndonn\351es \340 sauvegarder:", "FRA");
-static char lbl_1_data_3A528[] = VERSION_SELECT("SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria). Es posible que se borren o sobrescriban\narchivos existentes de F-ZERO. Para reorganizar el contenido\nde la Memory Card (tarjeta de memoria), ve a la pantalla\nMemory Card (tarjeta de memoria) de la consola Nintendo\nGameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:", "SPA");
-static char lbl_1_data_3A52C[] = VERSION_SELECT("ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello\n%s \350 insufficiente per salvare tutti i nuovi tipi di dati.\n\310 possibile cancellare i dati di F-ZERO che si trovano nella\nMemory Card (Scheda Memoria). Vai allo schermo Memory Card\n(Scheda Memoria) del Nintendo GameCube per organizzare i dati\ndella Memory Card (Scheda Memoria).  Dati di gioco:", "ITA");
-static char lbl_1_data_3A530[368] = "\202\242\202\255\202\302\202\251\202\314\203f\201[\203^\202\315\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\201B\n%s\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
-static char lbl_1_data_3A6A0[] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/            /bcffffff/ Blocks", "ENG");
-static char lbl_1_data_3A6E4[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/         /bcffffff/ Bl\366cke", "GER");
-static char lbl_1_data_3A6E8[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/        /bcffffff/ blocs", "FRA");
-static char lbl_1_data_3A6EC[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/         /bcffffff/ bloques", "SPA");
-static char lbl_1_data_3A6F0[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e     /bcffa0a0/             /bcffffff/ blocchi", "ITA");
-static char lbl_1_data_3A6F4[68] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
-static char lbl_1_data_3A738[VERSION_SELECT(68, 68, 4)] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "ENG");
-static char lbl_1_data_3A77C[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/\202R\201`\202P\202R/bcffffff/ Bl\366cke", "GER");
-static char lbl_1_data_3A780[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/\202R\201`\202P\202R/bcffffff/ blocs", "FRA");
-static char lbl_1_data_3A784[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/\202R a \202P\202R/bcffffff/ bloques", "SPA");
-static char lbl_1_data_3A788[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e da /bcffa0a0/\202R a \202P\202R/bcffffff/ blocchi", "ITA");
-static char lbl_1_data_3A78C[72] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
-static char lbl_1_data_3A7D4[VERSION_SELECT(56, 56, 16)] = VERSION_SELECT("No Memory Card in SLOT.\nPlease insert a Memory Card.", "No Memory Card in SLOT.\nPlease insert a Memory Card.", "NO MEMORY CARD");
-static char lbl_1_data_3A80C[] = VERSION_SELECT("GER", "Es befindet sich keine Memory Card\n (Speicherkarte) in SLOT.\n Bitte stecke eine Memory\n Card (Speicherkarte) ein.", "GER");
-static char lbl_1_data_3A810[] = VERSION_SELECT("FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "FRA");
-static char lbl_1_data_3A814[] = VERSION_SELECT("SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la SLOT.\n Inserta una Memory Card.", "SPA");
-static char lbl_1_data_3A818[] = VERSION_SELECT("ITA", "Nello SLOT non \350 inserita alcuna\n Memory Card (Scheda Memoria). Inserisci\n una Memory Card (Scheda Memoria).", "ITA");
-static char lbl_1_data_3A81C[88] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_3A874[8] = "SAVE";
-static char lbl_1_data_3A87C[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
-static char lbl_1_data_3A880[] = VERSION_SELECT("FRA", "SAUVEGARDER", "FRA");
-static char lbl_1_data_3A884[] = VERSION_SELECT("SPA", "GUARDAR", "SPA");
-static char lbl_1_data_3A888[] = VERSION_SELECT("ITA", "SALVA", "ITA");
-static char lbl_1_data_3A88C[8] = "\203Z\201[\203u";
-static char lbl_1_data_3A894[8] = "LOAD";
-static char lbl_1_data_3A89C[] = VERSION_SELECT("GER", "LADEN", "GER");
-static char lbl_1_data_3A8A0[] = VERSION_SELECT("FRA", "CHARGER", "FRA");
-static char lbl_1_data_3A8A4[] = VERSION_SELECT("SPA", "CARGAR", "SPA");
-static char lbl_1_data_3A8A8[] = VERSION_SELECT("ITA", "CARICA", "ITA");
-static char lbl_1_data_3A8AC[8] = "\203\215\201[\203h";
-static char lbl_1_data_3A8B4[8] = "COPY";
-static char lbl_1_data_3A8BC[] = VERSION_SELECT("GER", "KOPIEREN", "GER");
-static char lbl_1_data_3A8C0[] = VERSION_SELECT("FRA", "COPIER", "FRA");
-static char lbl_1_data_3A8C4[] = VERSION_SELECT("SPA", "COPIAR", "SPA");
-static char lbl_1_data_3A8C8[] = VERSION_SELECT("ITA", "COPIA", "ITA");
-static char lbl_1_data_3A8CC[8] = "\203R\203s\201[";
-static char lbl_1_data_3A8D4[VERSION_SELECT(8, 8, 4)] = VERSION_SELECT("ERASE", "ERASE", "DEL");
-static char lbl_1_data_3A8DC[] = VERSION_SELECT("GER", "L\326SCHEN", "GER");
-static char lbl_1_data_3A8E0[] = VERSION_SELECT("FRA", "EFFACER", "FRA");
-static char lbl_1_data_3A8E4[] = VERSION_SELECT("SPA", "BORRAR", "SPA");
-static char lbl_1_data_3A8E8[] = VERSION_SELECT("ITA", "CANCELLA", "ITA");
-static char lbl_1_data_3A8EC[8] = "\202\257 \202\267";
-static char lbl_1_data_3A8F4[VERSION_SELECT(52, 52, 28)] = VERSION_SELECT("This Memory Card cannot be used.\nPlease remove it. ", "This Memory Card cannot be used.\nPlease remove it. ", "This memory card can't use");
-static char lbl_1_data_3A928[] = VERSION_SELECT("GER", "Diese Memory Card (Speicherkarte)\n kann nicht verwendet werden.\n Bitte entferne sie aus SLOT.", "GER");
-static char lbl_1_data_3A92C[] = VERSION_SELECT("FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne peut \352tre\n utilis\351e.  Veuillez la retirer du SLOT. ", "FRA");
-static char lbl_1_data_3A930[] = VERSION_SELECT("SPA", "No se puede utilizar esta Memory Card\n (tarjeta de memoria).\n Extr\341ela de la SLOT.", "SPA");
-static char lbl_1_data_3A934[] = VERSION_SELECT("ITA", "L'oggetto presente non \350 idoneo.\n Inserisci una Memory Card\n (Scheda Memoria) idonea.", "ITA");
-static char lbl_1_data_3A938[84] = "\202\261\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\224\262[\202\312]\202\242\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_3A98C[VERSION_SELECT(84, 84, 28)] = VERSION_SELECT("Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "This memory card can't use");
-static char lbl_1_data_3A9E0[] = VERSION_SELECT("GER", "Zugriff auf die Memory Card (Speicherkarte) in Steckplatz A. Bitte entferne nicht die Memory Card (Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "GER");
-static char lbl_1_data_3A9E4[] = VERSION_SELECT("FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le Slot A en cours... Veuillez ne pas toucher \340 la Memory Card (carte m\351moire) ni au bouton POWER.", "FRA");
-static char lbl_1_data_3A9E8[] = VERSION_SELECT("SPA", "Se van a guardar los datos. No toques ni la Memory Card (tarjeta de memoria) ni el Bot\363n POWER.", "SPA");
-static char lbl_1_data_3A9EC[] = VERSION_SELECT("ITA", "Accesso alla Memory Card (Scheda Memoria) nello Slot A in corso. Non toccare la Memory Card (Scheda Memoria) o il pulsante POWER.", "ITA");
-static char lbl_1_data_3A9F0[76] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d\214\271\202\311\220G\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_3AA3C[8] = "Saving";
-static char lbl_1_data_3AA44[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
-static char lbl_1_data_3AA48[] = VERSION_SELECT("FRA", "Sauvegarde en cours", "FRA");
-static char lbl_1_data_3AA4C[] = VERSION_SELECT("SPA", "Guardando", "SPA");
-static char lbl_1_data_3AA50[] = VERSION_SELECT("ITA", "Salvataggio", "ITA");
-static char lbl_1_data_3AA54[12] = "\203Z\201[\203u\222\206";
-static char lbl_1_data_3AA60[VERSION_SELECT(64, 64, 48)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "There is no FILE Data\nin Memory Card in SLOT. ");
-static char lbl_1_data_3AAA0[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Daten auf\n der Memory Card (Speicherkarte)\n in SLOT sind fehlerhaft.", "LIST_NO_EXIST GER");
-static char lbl_1_data_3AAB4[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX\n sur la Memory Card (carte m\351moire)\n dans le SLOT sont corrompus.", "LIST_NO_EXIST FRA");
-static char lbl_1_data_3AAC8[] = VERSION_SELECT("LIST_NO_EXIST SPA", "Algunos archivos de F-ZERO GX\n contenidos en la Memory Card (tarjeta de\n memoria) de la SLOT est\341n da\361ados.", "LIST_NO_EXIST SPA");
-static char lbl_1_data_3AADC[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati di F-ZERO GX nella\n Memory Card (Scheda Memoria)\n nello SLOT sono danneggiati.", "LIST_NO_EXIST ITA");
-static char lbl_1_data_3AAF0[220] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
-static char lbl_1_data_3ABCC[VERSION_SELECT(124, 124, 68)] = VERSION_SELECT("The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
-static char lbl_1_data_3AC48[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft.", "LIST_END GER");
-static char lbl_1_data_3AC58[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la Memory\nCard (carte m\351moire) dans le SLOT a \351t\351 lue.\nCertains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.", "LIST_END FRA");
-static char lbl_1_data_3AC68[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. La Memory Card\nde la SLOT contiene archivos da\361ados de\nF-ZERO GX. ", "LIST_END SPA");
-static char lbl_1_data_3AC78[] = VERSION_SELECT("LIST_END ITA", "La lista dei dati della Memory Card (Scheda\nMemoria) nello SLOT \350 stata caricata. Alcuni\ndati nella Memory Card (Scheda Memoria) nello\nSLOT sono danneggiati.", "LIST_END ITA");
-static char lbl_1_data_3AC88[224] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
-static char lbl_1_data_3AD68[VERSION_SELECT(112, 112, 4)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "ENG");
+static char memcard_caption_of_game_jpn[8] = "\203Q\201[\203\200";
+static char memcard_caption_not_enough_space[VERSION_SELECT(324, 324, 4)] = VERSION_SELECT("There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "There is not enough free space on the Memory Card\nin %s to save all types of new files.\nExisting F-ZERO GX files may be erased or overwritten.\n(To manage files on the Memory Card, please go to\nthe Memory Card management screen.) In order to save\na new file, the following number of free files\nand blocks must be available:", "ENG");
+static char memcard_caption_not_enough_space_ger[] = VERSION_SELECT("GER", "Es befindet sich nicht gen\374gend freier Platz auf der\nMemory Card (Speicherkarte) in %s, um alle neuen\nDateien zu speichern. Bereits bestehende F-ZERO Dateien k\366nnten\nevtl. gel\366scht oder \374berschrieben werden. (Bitte rufe\nden Memory Card (Speicherkarten)-Bildschirm deines Nintendo\nGameCube auf, um die Inhalte der Memory Card (Speicherkarte)\nzu verwalten.) Um eine neue Datei anzulegen, wird die\nnachstehende Anzahl an freien Dateien und Bl\366cken ben\366tigt.\nSpielstand-Daten:", "GER");
+static char memcard_caption_not_enough_space_fra[] = VERSION_SELECT("FRA", "Il n'y a pas assez d'espace libre sur la Memory Card\n(carte m\351moire) dans le %s pour sauvegarder tous les\ntypes de fichiers. Les fichiers F-ZERO existants peuvent\n\352tre effac\351s ou remplac\351s. (Pour g\351rer le contenu\nde votre Memory Card (carte m\351moire), utilisez l'Ecran\nMemory Card (carte m\351moire).) L'espace libre n\351cessaire\npour sauvegarder les donn\351es varie en fonction du type de\ndonn\351es \340 sauvegarder:", "FRA");
+static char memcard_caption_not_enough_space_spa[] = VERSION_SELECT("SPA", "No hay suficiente espacio libre en la Memory Card\n(tarjeta de memoria). Es posible que se borren o sobrescriban\narchivos existentes de F-ZERO. Para reorganizar el contenido\nde la Memory Card (tarjeta de memoria), ve a la pantalla\nMemory Card (tarjeta de memoria) de la consola Nintendo\nGameCube. Para guardar nuevos datos, se requiere el siguiente\nn\372mero de archivos y bloques libres:", "SPA");
+static char memcard_caption_not_enough_space_ita[] = VERSION_SELECT("ITA", "Lo spazio libero nella Memory Card (Scheda Memoria) nello\n%s \350 insufficiente per salvare tutti i nuovi tipi di dati.\n\310 possibile cancellare i dati di F-ZERO che si trovano nella\nMemory Card (Scheda Memoria). Vai allo schermo Memory Card\n(Scheda Memoria) del Nintendo GameCube per organizzare i dati\ndella Memory Card (Scheda Memoria).  Dati di gioco:", "ITA");
+static char memcard_caption_not_enough_space_jpn[368] = "\202\242\202\255\202\302\202\251\202\314\203f\201[\203^\202\315\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\201B\n%s\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\213\363[\202\240]\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\n\203t\203@\203C\203\213\220\224[\202\267\202\244]\202\314\220\247[\202\271\202\242]\214\300[\202\260\202\361]\202\360\211z[\202\261]\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\n\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255[\202\267\202\255]\202\310\202\255\202\306\202\340\210\310[\202\242]\211\272[\202\251]\202\314\213\363[\202\240]\202\253\227e[\202\346\202\244 ]\227\312[\202\350\202\345\202\244]\202\252\225K[\202\320\202\302]\227v[\202\346\202\244]\202\305\202\267\201B\n(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346[\202\252]\226\312[\202\337\202\361]\202\305\215s[\202\250\202\261]\202\310\202\301\202\304\202\255\202\276\202\263\202\242)\n";
+static char memcard_caption_file_blocks[] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/            /bcffffff/ Blocks", "ENG");
+static char memcard_caption_file_blocks_ger[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/         /bcffffff/ Bl\366cke", "GER");
+static char memcard_caption_file_blocks_fra[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/        /bcffffff/ blocs", "FRA");
+static char memcard_caption_file_blocks_spa[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/         /bcffffff/ bloques", "SPA");
+static char memcard_caption_file_blocks_ita[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e     /bcffa0a0/             /bcffffff/ blocchi", "ITA");
+static char memcard_caption_file_blocks_jpn[68] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/%4d/bcffffff/\203u\203\215\203b\203N";
+static char memcard_caption_file_block_range[VERSION_SELECT(68, 68, 4)] = VERSION_SELECT("/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/\202R\201`%2d/bcffffff/ Blocks", "ENG");
+static char memcard_caption_file_block_range_ger[] = VERSION_SELECT("GER", "/bcffa0a0/1/bcffffff/ Datei und /bcffa0a0/\202R\201`\202P\202R/bcffffff/ Bl\366cke", "GER");
+static char memcard_caption_file_block_range_fra[] = VERSION_SELECT("FRA", "/bcffa0a0/1/bcffffff/ fichier et /bcffa0a0/\202R\201`\202P\202R/bcffffff/ blocs", "FRA");
+static char memcard_caption_file_block_range_spa[] = VERSION_SELECT("SPA", "/bcffa0a0/1/bcffffff/ archivo y /bcffa0a0/\202R a \202P\202R/bcffffff/ bloques", "SPA");
+static char memcard_caption_file_block_range_ita[] = VERSION_SELECT("ITA", "/bcffa0a0/1/bcffffff/ file e da /bcffa0a0/\202R a \202P\202R/bcffffff/ blocchi", "ITA");
+static char memcard_caption_file_block_range_jpn[72] = "\203t\203@\203C\203\213/bcffa0a0/1/bcffffff/\202\302 \202\306/bcffa0a0/\202R\201`%2d/bcffffff/\203u\203\215\203b\203N";
+static char memcard_caption_no_memory_card[VERSION_SELECT(56, 56, 16)] = VERSION_SELECT("No Memory Card in SLOT.\nPlease insert a Memory Card.", "No Memory Card in SLOT.\nPlease insert a Memory Card.", "NO MEMORY CARD");
+static char memcard_caption_no_memory_card_ger[] = VERSION_SELECT("GER", "Es befindet sich keine Memory Card\n (Speicherkarte) in SLOT.\n Bitte stecke eine Memory\n Card (Speicherkarte) ein.", "GER");
+static char memcard_caption_no_memory_card_fra[] = VERSION_SELECT("FRA", "Aucune Memory Card (carte m\351moire)\n n'est d\351tect\351e. Veuillez ins\351rer\n une Memory Card (carte m\351moire).", "FRA");
+static char memcard_caption_no_memory_card_spa[] = VERSION_SELECT("SPA", "No se ha detectado ninguna Memory Card\n (tarjeta de memoria) en la SLOT.\n Inserta una Memory Card.", "SPA");
+static char memcard_caption_no_memory_card_ita[] = VERSION_SELECT("ITA", "Nello SLOT non \350 inserita alcuna\n Memory Card (Scheda Memoria). Inserisci\n una Memory Card (Scheda Memoria).", "ITA");
+static char memcard_caption_no_memory_card_jpn[88] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\220\332[\202\271\202\302]\221\261[\202\274\202\255]\202\360\212m[\202\251\202\255]\224F[\202\311\202\361]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_save[8] = "SAVE";
+static char memcard_caption_save_ger[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
+static char memcard_caption_save_fra[] = VERSION_SELECT("FRA", "SAUVEGARDER", "FRA");
+static char memcard_caption_save_spa[] = VERSION_SELECT("SPA", "GUARDAR", "SPA");
+static char memcard_caption_save_ita[] = VERSION_SELECT("ITA", "SALVA", "ITA");
+static char memcard_caption_save_jpn[8] = "\203Z\201[\203u";
+static char memcard_caption_load[8] = "LOAD";
+static char memcard_caption_load_ger[] = VERSION_SELECT("GER", "LADEN", "GER");
+static char memcard_caption_load_fra[] = VERSION_SELECT("FRA", "CHARGER", "FRA");
+static char memcard_caption_load_spa[] = VERSION_SELECT("SPA", "CARGAR", "SPA");
+static char memcard_caption_load_ita[] = VERSION_SELECT("ITA", "CARICA", "ITA");
+static char memcard_caption_load_jpn[8] = "\203\215\201[\203h";
+static char memcard_caption_copy[8] = "COPY";
+static char memcard_caption_copy_ger[] = VERSION_SELECT("GER", "KOPIEREN", "GER");
+static char memcard_caption_copy_fra[] = VERSION_SELECT("FRA", "COPIER", "FRA");
+static char memcard_caption_copy_spa[] = VERSION_SELECT("SPA", "COPIAR", "SPA");
+static char memcard_caption_copy_ita[] = VERSION_SELECT("ITA", "COPIA", "ITA");
+static char memcard_caption_copy_jpn[8] = "\203R\203s\201[";
+static char memcard_caption_erase[VERSION_SELECT(8, 8, 4)] = VERSION_SELECT("ERASE", "ERASE", "DEL");
+static char memcard_caption_erase_ger[] = VERSION_SELECT("GER", "L\326SCHEN", "GER");
+static char memcard_caption_erase_fra[] = VERSION_SELECT("FRA", "EFFACER", "FRA");
+static char memcard_caption_erase_spa[] = VERSION_SELECT("SPA", "BORRAR", "SPA");
+static char memcard_caption_erase_ita[] = VERSION_SELECT("ITA", "CANCELLA", "ITA");
+static char memcard_caption_erase_jpn[8] = "\202\257 \202\267";
+static char memcard_caption_card_unusable[VERSION_SELECT(52, 52, 28)] = VERSION_SELECT("This Memory Card cannot be used.\nPlease remove it. ", "This Memory Card cannot be used.\nPlease remove it. ", "This memory card can't use");
+static char memcard_caption_card_unusable_ger[] = VERSION_SELECT("GER", "Diese Memory Card (Speicherkarte)\n kann nicht verwendet werden.\n Bitte entferne sie aus SLOT.", "GER");
+static char memcard_caption_card_unusable_fra[] = VERSION_SELECT("FRA", "La Memory Card (carte m\351moire)\n dans le SLOT ne peut \352tre\n utilis\351e.  Veuillez la retirer du SLOT. ", "FRA");
+static char memcard_caption_card_unusable_spa[] = VERSION_SELECT("SPA", "No se puede utilizar esta Memory Card\n (tarjeta de memoria).\n Extr\341ela de la SLOT.", "SPA");
+static char memcard_caption_card_unusable_ita[] = VERSION_SELECT("ITA", "L'oggetto presente non \350 idoneo.\n Inserisci una Memory Card\n (Scheda Memoria) idonea.", "ITA");
+static char memcard_caption_card_unusable_jpn[84] = "\202\261\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\224\262[\202\312]\202\242\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_access_slot_a[VERSION_SELECT(84, 84, 28)] = VERSION_SELECT("Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.", "This memory card can't use");
+static char memcard_caption_access_slot_a_ger[] = VERSION_SELECT("GER", "Zugriff auf die Memory Card (Speicherkarte) in Steckplatz A. Bitte entferne nicht die Memory Card (Speicherkarte) und bet\344tige nicht den POWER-Schalter.", "GER");
+static char memcard_caption_access_slot_a_fra[] = VERSION_SELECT("FRA", "Acc\350s \340 la Memory Card (carte m\351moire) dans le Slot A en cours... Veuillez ne pas toucher \340 la Memory Card (carte m\351moire) ni au bouton POWER.", "FRA");
+static char memcard_caption_access_slot_a_spa[] = VERSION_SELECT("SPA", "Se van a guardar los datos. No toques ni la Memory Card (tarjeta de memoria) ni el Bot\363n POWER.", "SPA");
+static char memcard_caption_access_slot_a_ita[] = VERSION_SELECT("ITA", "Accesso alla Memory Card (Scheda Memoria) nello Slot A in corso. Non toccare la Memory Card (Scheda Memoria) o il pulsante POWER.", "ITA");
+static char memcard_caption_access_slot_a_jpn[76] = "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B\203\201\203\202\203\212\201[\203J\201[\203h\202\342\223d\214\271\202\311\220G\202\347\202\310\202\242\202\305\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_saving[8] = "Saving";
+static char memcard_caption_saving_ger[] = VERSION_SELECT("GER", "SPEICHERN", "GER");
+static char memcard_caption_saving_fra[] = VERSION_SELECT("FRA", "Sauvegarde en cours", "FRA");
+static char memcard_caption_saving_spa[] = VERSION_SELECT("SPA", "Guardando", "SPA");
+static char memcard_caption_saving_ita[] = VERSION_SELECT("ITA", "Salvataggio", "ITA");
+static char memcard_caption_saving_jpn[12] = "\203Z\201[\203u\222\206";
+static char memcard_caption_broken_files[VERSION_SELECT(64, 64, 48)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\n", "There is no FILE Data\nin Memory Card in SLOT. ");
+static char memcard_caption_broken_files_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Daten auf\n der Memory Card (Speicherkarte)\n in SLOT sind fehlerhaft.", "LIST_NO_EXIST GER");
+static char memcard_caption_broken_files_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX\n sur la Memory Card (carte m\351moire)\n dans le SLOT sont corrompus.", "LIST_NO_EXIST FRA");
+static char memcard_caption_broken_files_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "Algunos archivos de F-ZERO GX\n contenidos en la Memory Card (tarjeta de\n memoria) de la SLOT est\341n da\361ados.", "LIST_NO_EXIST SPA");
+static char memcard_caption_broken_files_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati di F-ZERO GX nella\n Memory Card (Scheda Memoria)\n nello SLOT sono danneggiati.", "LIST_NO_EXIST ITA");
+static char memcard_caption_broken_files_jpn[220] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\n\203f\201[\203^\202\2521\202\302\202\340\202\240\202\350\202\334\202\271\202\361\202\305\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
+static char memcard_caption_list_end_broken[VERSION_SELECT(124, 124, 68)] = VERSION_SELECT("The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.)", "Finished reading\nthe list of the FILE Data\non Memory Card in SLOT. ");
+static char memcard_caption_list_end_broken_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft.", "LIST_END GER");
+static char memcard_caption_list_end_broken_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la Memory\nCard (carte m\351moire) dans le SLOT a \351t\351 lue.\nCertains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.", "LIST_END FRA");
+static char memcard_caption_list_end_broken_spa[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. La Memory Card\nde la SLOT contiene archivos da\361ados de\nF-ZERO GX. ", "LIST_END SPA");
+static char memcard_caption_list_end_broken_ita[] = VERSION_SELECT("LIST_END ITA", "La lista dei dati della Memory Card (Scheda\nMemoria) nello SLOT \350 stata caricata. Alcuni\ndati nella Memory Card (Scheda Memoria) nello\nSLOT sono danneggiati.", "LIST_END ITA");
+static char memcard_caption_list_end_broken_jpn[224] = "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\314\n\203f\201[\203^\203\212\203X\203g\202\360\223\307[\202\346]\202\335\202\261\202\335\202\334\202\265\202\275\201B\n(\202\261\202\355\202\352\202\275\203f\201[\203^\202\252\221\266[\202\273\202\361]\215\335[\202\264\202\242]\202\265\202\304\202\242\202\334\202\267\201B\n\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340[\202\310\202\242]\227e[\202\346\202\244]\202\360\220\256[\202\271\202\242]\227\235[\202\350]\202\267\202\351\202\311\202\315\201A\n\226{[\202\331\202\361]\221\314[\202\275\202\242]\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\202\250\202\261\202\310\202\301\202\304\202\255\202\276\202\263\202\242)";
+static char memcard_caption_broken_files_options[VERSION_SELECT(112, 112, 4)] = VERSION_SELECT("Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options to manage the Memory Card.", "ENG");
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3ADD8[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Dateien auf der Memory\nCard (Speicherkarte) in SLOT sind fehlerhaft.\nDu kannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten.", "LIST_NO_EXIST GER");
-#endif
-#if VERSION != VERSION_JPN
-static char lbl_1_data_3ADEC[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.\nPour g\351rer le contenu de votre Memory Card\n(carte m\351moire), utilisez l'Ecran Memory Card\n(carte m\351moire) depuis le menu d'options. ", "LIST_NO_EXIST FRA");
+static char memcard_caption_broken_files_options_ger[] = VERSION_SELECT("LIST_NO_EXIST GER", "Einige F-ZERO GX Dateien auf der Memory\nCard (Speicherkarte) in SLOT sind fehlerhaft.\nDu kannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten.", "LIST_NO_EXIST GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AE00[] = VERSION_SELECT("LIST_NO_EXIST SPA", "La Memory Card (tarjeta de memoria) de la SLOT\ncontiene archivos da\361ados de F-ZERO GX. Ve a\nOptions para reorganizar la Memory\nCard (tarjeta de memoria). ", "LIST_NO_EXIST SPA");
+static char memcard_caption_broken_files_options_fra[] = VERSION_SELECT("LIST_NO_EXIST FRA", "Certains fichiers F-ZERO GX sur la Memory Card\n(carte m\351moire) dans le SLOT sont corrompus.\nPour g\351rer le contenu de votre Memory Card\n(carte m\351moire), utilisez l'Ecran Memory Card\n(carte m\351moire) depuis le menu d'options. ", "LIST_NO_EXIST FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AE14[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare\nla Memory Card (Scheda Memoria) vai allo\nschermo Memory Card (Scheda Memoria)\ndal menu Opzioni.", "LIST_NO_EXIST ITA");
+static char memcard_caption_broken_files_options_spa[] = VERSION_SELECT("LIST_NO_EXIST SPA", "La Memory Card (tarjeta de memoria) de la SLOT\ncontiene archivos da\361ados de F-ZERO GX. Ve a\nOptions para reorganizar la Memory\nCard (tarjeta de memoria). ", "LIST_NO_EXIST SPA");
 #endif
 #if VERSION != VERSION_JPN
-static u8 lbl_1_data_3AE28[4] = {0x00, 0x00, 0x00, 0x00};
+static char memcard_caption_broken_files_options_ita[] = VERSION_SELECT("LIST_NO_EXIST ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare\nla Memory Card (Scheda Memoria) vai allo\nschermo Memory Card (Scheda Memoria)\ndal menu Opzioni.", "LIST_NO_EXIST ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AE2C[168] = "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options manage the Memory Card.)";
+static u8 memcard_caption_broken_files_options_jpn[4] = {0x00, 0x00, 0x00, 0x00};
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AED4[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft. Du\nkannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten)", "LIST_END GER");
+static char memcard_caption_list_end_broken_options[168] = "The data list on the Memory Card in SLOT\nhas been read. (Some F-ZERO GX files on\nthe Memory Card in SLOT are corrupted.\nPlease go to Options manage the Memory Card.)";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AEE4[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la\nMemory Card (carte m\351moire) dans le SLOT\na \351t\351 lue. Certains fichiers F-ZERO GX\nsur la Memory Card (carte m\351moire) dans le\nSLOT sont corrompus. Pour g\351rer le contenu de\nvotre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire) depuis\nle menu d'options.", "LIST_END FRA");
+static char memcard_caption_list_end_broken_options_ger[] = VERSION_SELECT("LIST_END GER", "Die Liste der Daten von der Memory Card\n(Speicherkarte) in SLOT wurde gelesen.\n(Einige F-ZERO GX Dateien auf der Memory Card\n(Speicherkarte) in SLOT sind fehlerhaft. Du\nkannst unter dem Men\374punkt Optionen die\nDaten der Memory Card (Speicherkarte) verwalten)", "LIST_END GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AEF4[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. (La Memory Card de\nla SLOT contiene archivos da\361ados de F-ZERO GX.\nVe a Options para reorganizar la Memory Card\n(tarjeta de memoria).", "LIST_END SPA");
+static char memcard_caption_list_end_broken_options_fra[] = VERSION_SELECT("LIST_END FRA", "La liste des donn\351es contenues sur la\nMemory Card (carte m\351moire) dans le SLOT\na \351t\351 lue. Certains fichiers F-ZERO GX\nsur la Memory Card (carte m\351moire) dans le\nSLOT sont corrompus. Pour g\351rer le contenu de\nvotre Memory Card (carte m\351moire), utilisez\nl'Ecran Memory Card (carte m\351moire) depuis\nle menu d'options.", "LIST_END FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AF04[] = VERSION_SELECT("LIST_END ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare la\nMemory Card (Scheda Memoria) vai allo schermo\nMemory Card (Scheda Memoria) dal menu Opzioni.", "LIST_END ITA");
+static char memcard_caption_list_end_broken_options_spa[] = VERSION_SELECT("LIST_END SPA", "Se han le\355do los datos de la Memory Card\n(tarjeta de memoria) de la SLOT. (La Memory Card de\nla SLOT contiene archivos da\361ados de F-ZERO GX.\nVe a Options para reorganizar la Memory Card\n(tarjeta de memoria).", "LIST_END SPA");
 #endif
 #if VERSION != VERSION_JPN
-static u8 lbl_1_data_3AF14[4] = {0x00, 0x00, 0x00, 0x00};
+static char memcard_caption_list_end_broken_options_ita[] = VERSION_SELECT("LIST_END ITA", "Alcuni dati nella Memory Card (Scheda Memoria)\nnello SLOT sono danneggiati. Per organizzare la\nMemory Card (Scheda Memoria) vai allo schermo\nMemory Card (Scheda Memoria) dal menu Opzioni.", "LIST_END ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3AF18[168] = "No Memory Card found in Slot A. Please re-insert the\noriginal Memory Card from which the Game data was loaded.\n\203\237 Button \201c Retry\n\203\240 Button \201c Continue without saving";
-#endif
-static char lbl_1_data_3AFC0[] = VERSION_SELECT("LIST_END GER", "Es befindet sich keine Memory Card (Speicherkarte)\nin Slot A. Bitte stecke die urspr\374ngliche\nMemory Card (Speicherkarte), von der die\nSpielstand-Daten geladen wurden, wieder ein.\n\203\237-Knopf: Wiederholen\n\203\240-Knopf: Ohne Speichern fortfahren", "LIST_END GER");
-static char lbl_1_data_3AFD0[] = VERSION_SELECT("LIST_END FRA", "Aucune Memory Card (carte m\351moire) n'est\nd\351tect\351e dans le Slot A. Veuillez ins\351rer\nla Memory Card (carte m\351moire) contenant la\nsauvegarde utilis\351e pour la partie en cours.\n\203\237 - R\351essayer\n\203\240 - Continuer sans sauvegarder", "LIST_END FRA");
-static char lbl_1_data_3AFE0[] = VERSION_SELECT("LIST_END SPA", "No se ha detectado ninguna Memory Card\n(tarjeta de memoria) en la Ranura A. Inserta la\nMemory Card que contiene los datos del juego.\n\203\237: volver a intentar\n\203\240: continuar sin guardar", "LIST_END SPA");
-static char lbl_1_data_3AFF0[] = VERSION_SELECT("LIST_END ITA", "Nello Slot A non \350 inserita alcuna Memory\nCard (Scheda Memoria). Inserisci la Memory Card\n(Scheda memoria) originale dalla quale sono\nstati caricati i dati di gioco.\n\203\237: Riprova\n\203\240: Continua senza salvare ", "LIST_END ITA");
-static char lbl_1_data_3B000[184] = "\203X\203\215\203b\203g\202`\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\304\202\242\202\334\202\267\201B\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203X\203\215\203b\203g\202`\202\311\202\263\202\265\202\304\203\237\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203L\203\203\203\223\203Z\203\213\202\267\202\351\202\311\202\315\203\240\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
-static char lbl_1_data_3B0B8[VERSION_SELECT(40, 40, 4)] = VERSION_SELECT("Are you sure you\nwant to delete this?", "Are you sure you\nwant to delete this?", "ENG");
-static char lbl_1_data_3B0E0[] = VERSION_SELECT("LIST_END GER", "M\366chtest du das\n wirklich l\366schen\077", "LIST_END GER");
-static char lbl_1_data_3B0F0[] = VERSION_SELECT("LIST_END FRA", "Confirmer l'effacement\077", "LIST_END FRA");
-static char lbl_1_data_3B100[] = VERSION_SELECT("LIST_END SPA", "\277Seguro que quieres\n borrar estos datos\077", "LIST_END SPA");
-static char lbl_1_data_3B110[] = VERSION_SELECT("LIST_END ITA", "Questi dati di gioco\n verranno cancellati.\nVuoi proseguire\077", "LIST_END ITA");
-static char lbl_1_data_3B120[48] = "\226{[\202\331\202\361]\223\226[\202\306\202\244]\202\311\217\301[\202\257]\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?";
-static char lbl_1_data_3B150[VERSION_SELECT(72, 72, 4)] = VERSION_SELECT("The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "ENG");
-static char lbl_1_data_3B198[] = VERSION_SELECT("LIST_END GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card\n (Speicherkarte) ein.", "LIST_END GER");
-static char lbl_1_data_3B1A8[] = VERSION_SELECT("LIST_END FRA", "L'objet ins\351r\351 dans\n le SLOT n'est pas valide.\n  Remplacez-le par une Memory\n Card (carte m\351moire).", "LIST_END FRA");
-static char lbl_1_data_3B1B8[] = VERSION_SELECT("LIST_END SPA", "El objeto insertado en la\n SLOT no es v\341lido.\n Inserta una Memory\n Card (tarjeta de memoria). ", "LIST_END SPA");
-static char lbl_1_data_3B1C8[] = VERSION_SELECT("LIST_END ITA", "L'oggetto presente nello SLOT\n non \350 idoneo.\n Inserisci una Memory\n Card (Scheda Memoria) idonea.", "LIST_END ITA");
-static char lbl_1_data_3B1D8[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\202\261\202\314\202\334\202\334\202\305\202\315\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
-static char lbl_1_data_3B240[VERSION_SELECT(56, 56, 4)] = VERSION_SELECT("Created Emblems cannot be\nsaved to this Memory Card.", "Created Emblems cannot be\nsaved to this Memory Card.", "ENG");
-static char lbl_1_data_3B278[] = VERSION_SELECT("LIST_END GER", "Die erstellten Abzeichen k\366nnen\n nicht auf diese Memory Card\n (Speicherkarte) gespeichert werden.", "LIST_END GER");
-static char lbl_1_data_3B288[] = VERSION_SELECT("LIST_END FRA", "Les embl\350mes cr\351\351s ne\n peuvent pas \352tre sauvegard\351s\n  sur la Memory Card (carte m\351moire).", "LIST_END FRA");
-static char lbl_1_data_3B298[] = VERSION_SELECT("LIST_END SPA", "No se pueden guardar los\n escudos que has creado en esta\n Memory Card (tarjeta de memoria).", "LIST_END SPA");
-static char lbl_1_data_3B2A8[] = VERSION_SELECT("LIST_END ITA", "I simboli creati non possono\n essere salvati nella Memory\n Card (Scheda Memoria).", "LIST_END ITA");
-static char lbl_1_data_3B2B8[72] = "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
-static char lbl_1_data_3B300[44] = "The FILE Data exists in SLOT. \nOverwrite?";
-static char lbl_1_data_3B32C[] = VERSION_SELECT("OVERWRITE_QUERY GER", "In SLOT gibt es bereits FILE-Daten.\n Sollen diese \374berschrieben\n werden\077", "OVERWRITE_QUERY GER");
-static char lbl_1_data_3B340[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire)\n dans le SLOT contient d\351j\340 des\n donn\351es FILE. Remplacer\n la sauvegarde\077", "OVERWRITE_QUERY FRA");
-static char lbl_1_data_3B354[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "Ya existen datos FILE en la SLOT.\n \277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
-static char lbl_1_data_3B368[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT vi sono gi\340\n dati FILE. Vuoi sovrascriverli\077", "OVERWRITE_QUERY ITA");
-static char lbl_1_data_3B37C[48] = "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
-#if VERSION != VERSION_JPN
-static char lbl_1_data_3B3AC[20] = "Create a New File";
+static u8 memcard_caption_list_end_broken_options_jpn[4] = {0x00, 0x00, 0x00, 0x00};
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B3C0[] = VERSION_SELECT("NEW_CREATE GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE GER");
+static char memcard_caption_original_card_missing[168] = "No Memory Card found in Slot A. Please re-insert the\noriginal Memory Card from which the Game data was loaded.\n\203\237 Button \201c Retry\n\203\240 Button \201c Continue without saving";
+#endif
+static char memcard_caption_original_card_missing_ger[] = VERSION_SELECT("LIST_END GER", "Es befindet sich keine Memory Card (Speicherkarte)\nin Slot A. Bitte stecke die urspr\374ngliche\nMemory Card (Speicherkarte), von der die\nSpielstand-Daten geladen wurden, wieder ein.\n\203\237-Knopf: Wiederholen\n\203\240-Knopf: Ohne Speichern fortfahren", "LIST_END GER");
+static char memcard_caption_original_card_missing_fra[] = VERSION_SELECT("LIST_END FRA", "Aucune Memory Card (carte m\351moire) n'est\nd\351tect\351e dans le Slot A. Veuillez ins\351rer\nla Memory Card (carte m\351moire) contenant la\nsauvegarde utilis\351e pour la partie en cours.\n\203\237 - R\351essayer\n\203\240 - Continuer sans sauvegarder", "LIST_END FRA");
+static char memcard_caption_original_card_missing_spa[] = VERSION_SELECT("LIST_END SPA", "No se ha detectado ninguna Memory Card\n(tarjeta de memoria) en la Ranura A. Inserta la\nMemory Card que contiene los datos del juego.\n\203\237: volver a intentar\n\203\240: continuar sin guardar", "LIST_END SPA");
+static char memcard_caption_original_card_missing_ita[] = VERSION_SELECT("LIST_END ITA", "Nello Slot A non \350 inserita alcuna Memory\nCard (Scheda Memoria). Inserisci la Memory Card\n(Scheda memoria) originale dalla quale sono\nstati caricati i dati di gioco.\n\203\237: Riprova\n\203\240: Continua senza salvare ", "LIST_END ITA");
+static char memcard_caption_original_card_missing_jpn[184] = "\203X\203\215\203b\203g\202`\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\252\224\262[\202\312]\202\251\202\352\202\304\202\242\202\334\202\267\201B\n\203Q\201[\203\200\203f\201[\203^\202\360\203\215\201[\203h\202\265\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\203X\203\215\203b\203g\202`\202\311\202\263\202\265\202\304\203\237\203{\203^\203\223\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203L\203\203\203\223\203Z\203\213\202\267\202\351\202\311\202\315\203\240\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B";
+static char memcard_caption_delete_query[VERSION_SELECT(40, 40, 4)] = VERSION_SELECT("Are you sure you\nwant to delete this?", "Are you sure you\nwant to delete this?", "ENG");
+static char memcard_caption_delete_query_ger[] = VERSION_SELECT("LIST_END GER", "M\366chtest du das\n wirklich l\366schen\077", "LIST_END GER");
+static char memcard_caption_delete_query_fra[] = VERSION_SELECT("LIST_END FRA", "Confirmer l'effacement\077", "LIST_END FRA");
+static char memcard_caption_delete_query_spa[] = VERSION_SELECT("LIST_END SPA", "\277Seguro que quieres\n borrar estos datos\077", "LIST_END SPA");
+static char memcard_caption_delete_query_ita[] = VERSION_SELECT("LIST_END ITA", "Questi dati di gioco\n verranno cancellati.\nVuoi proseguire\077", "LIST_END ITA");
+static char memcard_caption_delete_query_jpn[48] = "\226{[\202\331\202\361]\223\226[\202\306\202\244]\202\311\217\301[\202\257]\202\265\202\304\202\340\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?";
+static char memcard_caption_not_memory_card[VERSION_SELECT(72, 72, 4)] = VERSION_SELECT("The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "The device in SLOT is not a Memory Card.\nPlease insert a Memory Card.", "ENG");
+static char memcard_caption_not_memory_card_ger[] = VERSION_SELECT("LIST_END GER", "Das Objekt in SLOT wird nicht als\n Memory Card (Speicherkarte) anerkannt.\n Bitte stecke eine Memory Card\n (Speicherkarte) ein.", "LIST_END GER");
+static char memcard_caption_not_memory_card_fra[] = VERSION_SELECT("LIST_END FRA", "L'objet ins\351r\351 dans\n le SLOT n'est pas valide.\n  Remplacez-le par une Memory\n Card (carte m\351moire).", "LIST_END FRA");
+static char memcard_caption_not_memory_card_spa[] = VERSION_SELECT("LIST_END SPA", "El objeto insertado en la\n SLOT no es v\341lido.\n Inserta una Memory\n Card (tarjeta de memoria). ", "LIST_END SPA");
+static char memcard_caption_not_memory_card_ita[] = VERSION_SELECT("LIST_END ITA", "L'oggetto presente nello SLOT\n non \350 idoneo.\n Inserisci una Memory\n Card (Scheda Memoria) idonea.", "LIST_END ITA");
+static char memcard_caption_not_memory_card_jpn[104] = "\203\201\203\202\203\212\201[\203J\201[\203h\210\310\212O\202\314\202\340\202\314\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\265\202\275\201B\n\202\261\202\314\202\334\202\334\202\305\202\315\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_emblem_not_saved[VERSION_SELECT(56, 56, 4)] = VERSION_SELECT("Created Emblems cannot be\nsaved to this Memory Card.", "Created Emblems cannot be\nsaved to this Memory Card.", "ENG");
+static char memcard_caption_emblem_not_saved_ger[] = VERSION_SELECT("LIST_END GER", "Die erstellten Abzeichen k\366nnen\n nicht auf diese Memory Card\n (Speicherkarte) gespeichert werden.", "LIST_END GER");
+static char memcard_caption_emblem_not_saved_fra[] = VERSION_SELECT("LIST_END FRA", "Les embl\350mes cr\351\351s ne\n peuvent pas \352tre sauvegard\351s\n  sur la Memory Card (carte m\351moire).", "LIST_END FRA");
+static char memcard_caption_emblem_not_saved_spa[] = VERSION_SELECT("LIST_END SPA", "No se pueden guardar los\n escudos que has creado en esta\n Memory Card (tarjeta de memoria).", "LIST_END SPA");
+static char memcard_caption_emblem_not_saved_ita[] = VERSION_SELECT("LIST_END ITA", "I simboli creati non possono\n essere salvati nella Memory\n Card (Scheda Memoria).", "LIST_END ITA");
+static char memcard_caption_emblem_not_saved_jpn[72] = "\202\261\202\314\202\334\202\334\202\305\202\315\203G\203\223\203u\203\214\203\200\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\252\225\333[\202\331]\221\266[\202\274\202\361]\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_overwrite_slot_query[44] = "The FILE Data exists in SLOT. \nOverwrite?";
+static char memcard_caption_overwrite_slot_query_ger[] = VERSION_SELECT("OVERWRITE_QUERY GER", "In SLOT gibt es bereits FILE-Daten.\n Sollen diese \374berschrieben\n werden\077", "OVERWRITE_QUERY GER");
+static char memcard_caption_overwrite_slot_query_fra[] = VERSION_SELECT("OVERWRITE_QUERY FRA", "La Memory Card (carte m\351moire)\n dans le SLOT contient d\351j\340 des\n donn\351es FILE. Remplacer\n la sauvegarde\077", "OVERWRITE_QUERY FRA");
+static char memcard_caption_overwrite_slot_query_spa[] = VERSION_SELECT("OVERWRITE_QUERY SPA", "Ya existen datos FILE en la SLOT.\n \277Deseas sobrescribirlos\077", "OVERWRITE_QUERY SPA");
+static char memcard_caption_overwrite_slot_query_ita[] = VERSION_SELECT("OVERWRITE_QUERY ITA", "Nella Memory Card (Scheda Memoria)\n nello SLOT vi sono gi\340\n dati FILE. Vuoi sovrascriverli\077", "OVERWRITE_QUERY ITA");
+static char memcard_caption_overwrite_slot_query_jpn[48] = "    \217\343[\202\244\202\355]\217\221[\202\252]\202\253\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H    ";
+#if VERSION != VERSION_JPN
+static char memcard_caption_new_create[20] = "Create a New File";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B3D0[] = VERSION_SELECT("NEW_CREATE FRA", "Cr\351er un nouveau fichier", "NEW_CREATE FRA");
+static char memcard_caption_new_create_ger[] = VERSION_SELECT("NEW_CREATE GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B3E0[] = VERSION_SELECT("NEW_CREATE SPA", "Crear un nuevo archivo", "NEW_CREATE SPA");
+static char memcard_caption_new_create_fra[] = VERSION_SELECT("NEW_CREATE FRA", "Cr\351er un nouveau fichier", "NEW_CREATE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B3F0[] = VERSION_SELECT("NEW_CREATE ITA", "Crea nuovi dati di gioco.", "NEW_CREATE ITA");
+static char memcard_caption_new_create_spa[] = VERSION_SELECT("NEW_CREATE SPA", "Crear un nuevo archivo", "NEW_CREATE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B400[12] = "\220V\213K\215\354\220\254";
+static char memcard_caption_new_create_ita[] = VERSION_SELECT("NEW_CREATE ITA", "Crea nuovi dati di gioco.", "NEW_CREATE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B40C[20] = "Create a new file.";
+static char memcard_caption_new_create_jpn[12] = "\220V\213K\215\354\220\254";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B420[] = VERSION_SELECT("NEW_CREATE_DO GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE_DO GER");
+static char memcard_caption_new_create_do[20] = "Create a new file.";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B434[] = VERSION_SELECT("NEW_CREATE_DO FRA", "Cr\351er un nouveau fichier", "NEW_CREATE_DO FRA");
+static char memcard_caption_new_create_do_ger[] = VERSION_SELECT("NEW_CREATE_DO GER", "Neue Spielstand-Daten erstellen.", "NEW_CREATE_DO GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B448[] = VERSION_SELECT("NEW_CREATE_DO SPA", "Crea un nuevo archivo.", "NEW_CREATE_DO SPA");
+static char memcard_caption_new_create_do_fra[] = VERSION_SELECT("NEW_CREATE_DO FRA", "Cr\351er un nouveau fichier", "NEW_CREATE_DO FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B45C[] = VERSION_SELECT("NEW_CREATE_DO ITA", "Crea nuovi dati di gioco.", "NEW_CREATE_DO ITA");
+static char memcard_caption_new_create_do_spa[] = VERSION_SELECT("NEW_CREATE_DO SPA", "Crea un nuevo archivo.", "NEW_CREATE_DO SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B470[32] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B";
+static char memcard_caption_new_create_do_ita[] = VERSION_SELECT("NEW_CREATE_DO ITA", "Crea nuovi dati di gioco.", "NEW_CREATE_DO ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B490[28] = "Cannot create a new file.";
+static char memcard_caption_new_create_do_jpn[32] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B4AC[] = VERSION_SELECT("NEW_CREATE_DONT GER", "Es konnten keine neuen Spielstand-Daten erstellt werden.", "NEW_CREATE_DONT GER");
+static char memcard_caption_new_create_dont[28] = "Cannot create a new file.";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B4C0[] = VERSION_SELECT("NEW_CREATE_DONT FRA", "La cr\351ation du fichier a \351chou\351.", "NEW_CREATE_DONT FRA");
+static char memcard_caption_new_create_dont_ger[] = VERSION_SELECT("NEW_CREATE_DONT GER", "Es konnten keine neuen Spielstand-Daten erstellt werden.", "NEW_CREATE_DONT GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B4D4[] = VERSION_SELECT("NEW_CREATE_DONT SPA", "No se puede crear un nuevo archivo.", "NEW_CREATE_DONT SPA");
+static char memcard_caption_new_create_dont_fra[] = VERSION_SELECT("NEW_CREATE_DONT FRA", "La cr\351ation du fichier a \351chou\351.", "NEW_CREATE_DONT FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B4E8[] = VERSION_SELECT("NEW_CREATE_DONT ITA", "Non \350 possibile creare nuovi dati di gioco.", "NEW_CREATE_DONT ITA");
+static char memcard_caption_new_create_dont_spa[] = VERSION_SELECT("NEW_CREATE_DONT SPA", "No se puede crear un nuevo archivo.", "NEW_CREATE_DONT SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B4FC[36] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
+static char memcard_caption_new_create_dont_ita[] = VERSION_SELECT("NEW_CREATE_DONT ITA", "Non \350 possibile creare nuovi dati di gioco.", "NEW_CREATE_DONT ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B520[32] = "%d block(s) of space available.";
+static char memcard_caption_new_create_dont_jpn[36] = "\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B540[] = VERSION_SELECT("FREE_SPACE GER", "Freie Bl\366cke zur Verf\374gung: %d.", "FREE_SPACE GER");
+static char memcard_caption_free_space[32] = "%d block(s) of space available.";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B550[] = VERSION_SELECT("FREE_SPACE FRA", "%d bloc(s) libre(s) disponible(s).", "FREE_SPACE FRA");
+static char memcard_caption_free_space_ger[] = VERSION_SELECT("FREE_SPACE GER", "Freie Bl\366cke zur Verf\374gung: %d.", "FREE_SPACE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B560[] = VERSION_SELECT("FREE_SPACE SPA", "Bloques libres: %d", "FREE_SPACE SPA");
+static char memcard_caption_free_space_fra[] = VERSION_SELECT("FREE_SPACE FRA", "%d bloc(s) libre(s) disponible(s).", "FREE_SPACE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B570[] = VERSION_SELECT("FREE_SPACE ITA", "Blocchi disponibili: %d.", "FREE_SPACE ITA");
+static char memcard_caption_free_space_spa[] = VERSION_SELECT("FREE_SPACE SPA", "Bloques libres: %d", "FREE_SPACE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B580[20] = "\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N";
+static char memcard_caption_free_space_ita[] = VERSION_SELECT("FREE_SPACE ITA", "Blocchi disponibili: %d.", "FREE_SPACE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B594[52] = "%d block(s) needed. (%d free block(s) available)";
+static char memcard_caption_free_space_jpn[20] = "\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B5C8[] = VERSION_SELECT("FREE_NEED_SPACE GER", "Ben\366tigte Bl\366cke: %d (freie Bl\366cke zur Verf\374gung: %d)", "FREE_NEED_SPACE GER");
+static char memcard_caption_free_need_space[52] = "%d block(s) needed. (%d free block(s) available)";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B5DC[] = VERSION_SELECT("FREE_NEED_SPACE FRA", "%d blocs n\351cessaires. %d bloc(s) libre(s) disponible(s).", "FREE_NEED_SPACE FRA");
+static char memcard_caption_free_need_space_ger[] = VERSION_SELECT("FREE_NEED_SPACE GER", "Ben\366tigte Bl\366cke: %d (freie Bl\366cke zur Verf\374gung: %d)", "FREE_NEED_SPACE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B5F0[] = VERSION_SELECT("FREE_NEED_SPACE SPA", "Bloques requeridos: %d (Bloques disponibles: %d)", "FREE_NEED_SPACE SPA");
+static char memcard_caption_free_need_space_fra[] = VERSION_SELECT("FREE_NEED_SPACE FRA", "%d blocs n\351cessaires. %d bloc(s) libre(s) disponible(s).", "FREE_NEED_SPACE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B604[] = VERSION_SELECT("FREE_NEED_SPACE ITA", "Blocchi necessari: %d. Blocchi disponibili: %d.", "FREE_NEED_SPACE ITA");
+static char memcard_caption_free_need_space_spa[] = VERSION_SELECT("FREE_NEED_SPACE SPA", "Bloques requeridos: %d (Bloques disponibles: %d)", "FREE_NEED_SPACE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B618[36] = "%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)";
+static char memcard_caption_free_need_space_ita[] = VERSION_SELECT("FREE_NEED_SPACE ITA", "Blocchi necessari: %d. Blocchi disponibili: %d.", "FREE_NEED_SPACE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B63C[16] = "Corrupt File";
+static char memcard_caption_free_need_space_jpn[36] = "%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B64C[] = VERSION_SELECT("BROKEN_FILE GER", "Fehlerhafte Datei", "BROKEN_FILE GER");
+static char memcard_caption_broken_file[16] = "Corrupt File";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B65C[] = VERSION_SELECT("BROKEN_FILE FRA", "Fichier corrompu", "BROKEN_FILE FRA");
+static char memcard_caption_broken_file_ger[] = VERSION_SELECT("BROKEN_FILE GER", "Fehlerhafte Datei", "BROKEN_FILE GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B66C[] = VERSION_SELECT("BROKEN_FILE SPA", "Archivo da\361ado", "BROKEN_FILE SPA");
+static char memcard_caption_broken_file_fra[] = VERSION_SELECT("BROKEN_FILE FRA", "Fichier corrompu", "BROKEN_FILE FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B67C[] = VERSION_SELECT("BROKEN_FILE ITA", "Dati danneggiati", "BROKEN_FILE ITA");
+static char memcard_caption_broken_file_spa[] = VERSION_SELECT("BROKEN_FILE SPA", "Archivo da\361ado", "BROKEN_FILE SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B68C[16] = "\211\363\202\352\202\275\203t\203@\203C\203\213";
+static char memcard_caption_broken_file_ita[] = VERSION_SELECT("BROKEN_FILE ITA", "Dati danneggiati", "BROKEN_FILE ITA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B69C[44] = "This file is corrupted and must be deleted.";
+static char memcard_caption_broken_file_jpn[16] = "\211\363\202\352\202\275\203t\203@\203C\203\213";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B6C8[] = VERSION_SELECT("BROKEN_FILE_DEL GER", "Die Datei ist fehlerhaft und muss gel\366scht werden.", "BROKEN_FILE_DEL GER");
+static char memcard_caption_broken_file_del[44] = "This file is corrupted and must be deleted.";
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B6DC[] = VERSION_SELECT("BROKEN_FILE_DEL FRA", "Ce fichier est corrompu et doit \352tre effac\351.", "BROKEN_FILE_DEL FRA");
+static char memcard_caption_broken_file_del_ger[] = VERSION_SELECT("BROKEN_FILE_DEL GER", "Die Datei ist fehlerhaft und muss gel\366scht werden.", "BROKEN_FILE_DEL GER");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B6F0[] = VERSION_SELECT("BROKEN_FILE_DEL SPA", "Este archivo contiene datos\nda\361ados y hay que eliminarlo.", "BROKEN_FILE_DEL SPA");
+static char memcard_caption_broken_file_del_fra[] = VERSION_SELECT("BROKEN_FILE_DEL FRA", "Ce fichier est corrompu et doit \352tre effac\351.", "BROKEN_FILE_DEL FRA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B704[] = VERSION_SELECT("BROKEN_FILE_DEL ITA", "Questi dati sono danneggiati\ne devono essere cancellati.", "BROKEN_FILE_DEL ITA");
+static char memcard_caption_broken_file_del_spa[] = VERSION_SELECT("BROKEN_FILE_DEL SPA", "Este archivo contiene datos\nda\361ados y hay que eliminarlo.", "BROKEN_FILE_DEL SPA");
 #endif
 #if VERSION != VERSION_JPN
-static char lbl_1_data_3B718[52] = "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
+static char memcard_caption_broken_file_del_ita[] = VERSION_SELECT("BROKEN_FILE_DEL ITA", "Questi dati sono danneggiati\ne devono essere cancellati.", "BROKEN_FILE_DEL ITA");
+#endif
+#if VERSION != VERSION_JPN
+static char memcard_caption_broken_file_del_jpn[52] = "\202\261\202\314\203t\203@\203C\203\213\202\315\211\363\202\352\202\304\202\242\202\351\202\314\202\305\217\301\202\267\225K\227v\202\252\202\240\202\350\202\334\202\267\201B";
 #endif
 #if VERSION == VERSION_PAL
-static char pal_data_439AC[] = "ACCESS COMPLETE";
-static char pal_data_439BC[] = "ZUGRIFF ABGESCHLOSSEN!";
-static char pal_data_439D4[] = "ACCES TERMINE";
-static char pal_data_439E4[] = "ACCESO COMPLETO";
-static char pal_data_439F4[] = "ACCESSO COMPLETO";
-static char pal_data_43A08[4] = "";
-static char pal_data_43A0C[] = "WARNING";
-static char pal_data_43A14[] = "ACHTUNG!";
-static char pal_data_43A20[] = "ATTENTION";
-static char pal_data_43A2C[] = "AVISO";
-static char pal_data_43A34[] = "ATTENZIONE";
-static char pal_data_43A40[4] = "";
+static char memcard_caption_access_complete[] = "ACCESS COMPLETE";
+static char memcard_caption_access_complete_ger[] = "ZUGRIFF ABGESCHLOSSEN!";
+static char memcard_caption_access_complete_fra[] = "ACCES TERMINE";
+static char memcard_caption_access_complete_spa[] = "ACCESO COMPLETO";
+static char memcard_caption_access_complete_ita[] = "ACCESSO COMPLETO";
+static char memcard_caption_access_complete_jpn[4] = "";
+static char memcard_caption_warning[] = "WARNING";
+static char memcard_caption_warning_ger[] = "ACHTUNG!";
+static char memcard_caption_warning_fra[] = "ATTENTION";
+static char memcard_caption_warning_spa[] = "AVISO";
+static char memcard_caption_warning_ita[] = "ATTENZIONE";
+static char memcard_caption_warning_jpn[4] = "";
 #endif
 #if VERSION == VERSION_JPN
-static char *lbl_1_data_3B74C[100][6] = {
-    lbl_1_data_35BF4, lbl_1_data_35C44, lbl_1_data_35C50, lbl_1_data_35C5C, lbl_1_data_35C68, lbl_1_data_35C74,
-    lbl_1_data_35CE0, lbl_1_data_35D24, lbl_1_data_35D34, lbl_1_data_35D44, lbl_1_data_35D54, lbl_1_data_35D64,
-    lbl_1_data_35DC4, lbl_1_data_35E34, lbl_1_data_35E40, lbl_1_data_35E4C, lbl_1_data_35E58, lbl_1_data_35E64,
-    lbl_1_data_35F4C, lbl_1_data_35FA4, lbl_1_data_35FB0, lbl_1_data_35FBC, lbl_1_data_35FC8, lbl_1_data_35FD4,
-    lbl_1_data_3603C, lbl_1_data_36070, lbl_1_data_36088, lbl_1_data_360A0, lbl_1_data_360B8, lbl_1_data_360D0,
-    lbl_1_data_360F8, lbl_1_data_36128, lbl_1_data_36140, lbl_1_data_36158, lbl_1_data_36170, lbl_1_data_36188,
-    lbl_1_data_361B0, lbl_1_data_361E0, lbl_1_data_361F8, lbl_1_data_36210, lbl_1_data_36228, lbl_1_data_36240,
-    lbl_1_data_36270, lbl_1_data_362A0, lbl_1_data_362BC, lbl_1_data_362D8, lbl_1_data_362F4, lbl_1_data_36310,
-    lbl_1_data_36338, lbl_1_data_3636C, lbl_1_data_36388, lbl_1_data_363A4, lbl_1_data_363C0, lbl_1_data_363DC,
-    lbl_1_data_36408, lbl_1_data_3644C, lbl_1_data_3646C, lbl_1_data_3648C, lbl_1_data_364AC, lbl_1_data_364CC,
-    lbl_1_data_36510, lbl_1_data_36554, lbl_1_data_36574, lbl_1_data_36594, lbl_1_data_365B4, lbl_1_data_365D4,
-    lbl_1_data_36618, lbl_1_data_36648, lbl_1_data_36668, lbl_1_data_36688, lbl_1_data_366A8, lbl_1_data_366C8,
-    lbl_1_data_366F8, lbl_1_data_3673C, lbl_1_data_3675C, lbl_1_data_3677C, lbl_1_data_3679C, lbl_1_data_367BC,
-    lbl_1_data_36800, lbl_1_data_36844, lbl_1_data_36864, lbl_1_data_36884, lbl_1_data_368A4, lbl_1_data_368C4,
-    lbl_1_data_36908, lbl_1_data_36928, lbl_1_data_36938, lbl_1_data_36948, lbl_1_data_36958, lbl_1_data_36968,
-    lbl_1_data_36984, lbl_1_data_36998, lbl_1_data_369A8, lbl_1_data_369B8, lbl_1_data_369C8, lbl_1_data_369D8,
-    lbl_1_data_369E8, lbl_1_data_36A1C, lbl_1_data_36A34, lbl_1_data_36A4C, lbl_1_data_36A64, lbl_1_data_36A7C,
-    lbl_1_data_36AB0, lbl_1_data_36AE4, lbl_1_data_36AFC, lbl_1_data_36B14, lbl_1_data_36B2C, lbl_1_data_36B44,
-    lbl_1_data_36B78, lbl_1_data_36B98, lbl_1_data_36BB0, lbl_1_data_36BC8, lbl_1_data_36BE0, lbl_1_data_36BF8,
-    lbl_1_data_36C1C, lbl_1_data_36C50, lbl_1_data_36C6C, lbl_1_data_36C88, lbl_1_data_36CA4, lbl_1_data_36CC0,
-    lbl_1_data_36CF0, lbl_1_data_36D28, lbl_1_data_36D44, lbl_1_data_36D60, lbl_1_data_36D7C, lbl_1_data_36D98,
-    lbl_1_data_36DD0, lbl_1_data_36E10, lbl_1_data_36E30, lbl_1_data_36E50, lbl_1_data_36E70, lbl_1_data_36E90,
-    lbl_1_data_36ED0, lbl_1_data_36F0C, lbl_1_data_36F2C, lbl_1_data_36F4C, lbl_1_data_36F6C, lbl_1_data_36F8C,
-    lbl_1_data_36FCC, lbl_1_data_37008, lbl_1_data_37028, lbl_1_data_37048, lbl_1_data_37068, lbl_1_data_37088,
-    lbl_1_data_370CC, lbl_1_data_3710C, lbl_1_data_3712C, lbl_1_data_3714C, lbl_1_data_3716C, lbl_1_data_3718C,
-    lbl_1_data_371C8, lbl_1_data_37208, lbl_1_data_37228, lbl_1_data_37248, lbl_1_data_37268, lbl_1_data_37288,
-    lbl_1_data_372C8, lbl_1_data_372F4, lbl_1_data_3730C, lbl_1_data_37324, lbl_1_data_3733C, lbl_1_data_37354,
-    lbl_1_data_37380, lbl_1_data_373DC, lbl_1_data_373F4, lbl_1_data_3740C, lbl_1_data_37424, lbl_1_data_3743C,
-    lbl_1_data_374A8, lbl_1_data_374D8, lbl_1_data_374E8, lbl_1_data_374F8, lbl_1_data_37508, lbl_1_data_37518,
-    lbl_1_data_37550, lbl_1_data_375A4, lbl_1_data_375B8, lbl_1_data_375CC, lbl_1_data_375E0, lbl_1_data_375F4,
-    lbl_1_data_3763C, lbl_1_data_37680, lbl_1_data_37690, lbl_1_data_376A0, lbl_1_data_376B0, lbl_1_data_376C0,
-    lbl_1_data_37704, lbl_1_data_3773C, lbl_1_data_37750, lbl_1_data_37764, lbl_1_data_37778, lbl_1_data_3778C,
-    lbl_1_data_377D0, lbl_1_data_37808, lbl_1_data_37818, lbl_1_data_37828, lbl_1_data_37838, lbl_1_data_37848,
-    lbl_1_data_3788C, lbl_1_data_378EC, lbl_1_data_378FC, lbl_1_data_3790C, lbl_1_data_3791C, lbl_1_data_3792C,
-    lbl_1_data_37984, lbl_1_data_37AB8, lbl_1_data_37ACC, lbl_1_data_37AE0, lbl_1_data_37AF4, lbl_1_data_37B08,
-    lbl_1_data_37B74, lbl_1_data_37B9C, lbl_1_data_37BB0, lbl_1_data_37BC4, lbl_1_data_37BD8, lbl_1_data_37BEC,
-    lbl_1_data_37C28, lbl_1_data_37C30, lbl_1_data_37C3C, lbl_1_data_37C48, lbl_1_data_37C54, lbl_1_data_37C60,
-    lbl_1_data_37C6C, lbl_1_data_37C74, lbl_1_data_37C80, lbl_1_data_37C8C, lbl_1_data_37C98, lbl_1_data_37CA4,
-    lbl_1_data_37CB0, lbl_1_data_37CB4, lbl_1_data_37CBC, lbl_1_data_37CC4, lbl_1_data_37CCC, lbl_1_data_37CD4,
-    lbl_1_data_37CDC, lbl_1_data_37CE0, lbl_1_data_37CE8, lbl_1_data_37CF0, lbl_1_data_37CF8, lbl_1_data_37D00,
-    lbl_1_data_37D08, lbl_1_data_37D44, lbl_1_data_37D58, lbl_1_data_37D6C, lbl_1_data_37D80, lbl_1_data_37D94,
-    lbl_1_data_37DD4, lbl_1_data_37F64, lbl_1_data_37F70, lbl_1_data_37F7C, lbl_1_data_37F88, lbl_1_data_37F94,
-    lbl_1_data_381E4, lbl_1_data_382C8, lbl_1_data_382D4, lbl_1_data_382E0, lbl_1_data_382EC, lbl_1_data_382F8,
-    lbl_1_data_38454, lbl_1_data_385E4, lbl_1_data_385F4, lbl_1_data_38604, lbl_1_data_38614, lbl_1_data_38624,
-    lbl_1_data_38874, lbl_1_data_38958, lbl_1_data_3896C, lbl_1_data_38980, lbl_1_data_38994, lbl_1_data_389A8,
-    lbl_1_data_38B04, lbl_1_data_38B58, lbl_1_data_38B6C, lbl_1_data_38B80, lbl_1_data_38B94, lbl_1_data_38BA8,
-    lbl_1_data_38C08, lbl_1_data_38C30, lbl_1_data_38C48, lbl_1_data_38C60, lbl_1_data_38C78, lbl_1_data_38C90,
-    lbl_1_data_38CCC, lbl_1_data_38D00, lbl_1_data_38D10, lbl_1_data_38D20, lbl_1_data_38D30, lbl_1_data_38D40,
-    lbl_1_data_38D80, lbl_1_data_38D98, lbl_1_data_38DAC, lbl_1_data_38DC0, lbl_1_data_38DD4, lbl_1_data_38DE8,
-    lbl_1_data_38E04, lbl_1_data_38E0C, lbl_1_data_38E18, lbl_1_data_38E24, lbl_1_data_38E30, lbl_1_data_38E3C,
-    lbl_1_data_38E48, lbl_1_data_38E80, lbl_1_data_38E90, lbl_1_data_38EA0, lbl_1_data_38EB0, lbl_1_data_38EC0,
-    lbl_1_data_38F04, lbl_1_data_38F30, lbl_1_data_38F40, lbl_1_data_38F50, lbl_1_data_38F60, lbl_1_data_38F70,
-    lbl_1_data_38FA8, lbl_1_data_38FE8, lbl_1_data_38FF8, lbl_1_data_39008, lbl_1_data_39018, lbl_1_data_39028,
-    lbl_1_data_3906C, lbl_1_data_390C4, lbl_1_data_390D4, lbl_1_data_390E4, lbl_1_data_390F4, lbl_1_data_39104,
-    lbl_1_data_39148, lbl_1_data_39190, lbl_1_data_3919C, lbl_1_data_391A8, lbl_1_data_391B4, lbl_1_data_391C0,
-    lbl_1_data_39214, lbl_1_data_39248, lbl_1_data_39254, lbl_1_data_39260, lbl_1_data_3926C, lbl_1_data_39278,
-    lbl_1_data_392AC, lbl_1_data_394B8, lbl_1_data_394C8, lbl_1_data_394D8, lbl_1_data_394E8, lbl_1_data_394F8,
-    lbl_1_data_39520, lbl_1_data_39550, lbl_1_data_39564, lbl_1_data_39578, lbl_1_data_3958C, lbl_1_data_395A0,
-    lbl_1_data_395DC, lbl_1_data_39618, lbl_1_data_39628, lbl_1_data_39638, lbl_1_data_39648, lbl_1_data_39658,
-    lbl_1_data_39694, lbl_1_data_396BC, lbl_1_data_396CC, lbl_1_data_396DC, lbl_1_data_396EC, lbl_1_data_396FC,
-    lbl_1_data_39740, lbl_1_data_39780, lbl_1_data_39790, lbl_1_data_397A0, lbl_1_data_397B0, lbl_1_data_397C0,
-    lbl_1_data_39800, lbl_1_data_39838, lbl_1_data_39848, lbl_1_data_39858, lbl_1_data_39868, lbl_1_data_39878,
-    lbl_1_data_398A0, lbl_1_data_398B0, lbl_1_data_398C0, lbl_1_data_398D0, lbl_1_data_398E0, lbl_1_data_398F0,
-    lbl_1_data_39900, lbl_1_data_3990C, lbl_1_data_3991C, lbl_1_data_3992C, lbl_1_data_3993C, lbl_1_data_3994C,
-    lbl_1_data_39958, lbl_1_data_39968, lbl_1_data_39978, lbl_1_data_39988, lbl_1_data_39998, lbl_1_data_399A8,
-    lbl_1_data_399B8, lbl_1_data_399C8, lbl_1_data_399D8, lbl_1_data_399E8, lbl_1_data_399F8, lbl_1_data_39A08,
-    lbl_1_data_39A18, lbl_1_data_39A6C, lbl_1_data_39A78, lbl_1_data_39A84, lbl_1_data_39A90, lbl_1_data_39A9C,
-    lbl_1_data_39B04, lbl_1_data_39B58, lbl_1_data_39B64, lbl_1_data_39B70, lbl_1_data_39B7C, lbl_1_data_39B88,
-    lbl_1_data_39BF0, lbl_1_data_39C1C, lbl_1_data_39C2C, lbl_1_data_39C3C, lbl_1_data_39C4C, lbl_1_data_39C5C,
-    lbl_1_data_39C88, lbl_1_data_39CB8, lbl_1_data_39CC8, lbl_1_data_39CD8, lbl_1_data_39CE8, lbl_1_data_39CF8,
-    lbl_1_data_39D2C, lbl_1_data_39DC4, lbl_1_data_39DDC, lbl_1_data_39DF4, lbl_1_data_39E0C, lbl_1_data_39E24,
-    lbl_1_data_39EB0, lbl_1_data_39EF4, lbl_1_data_39F0C, lbl_1_data_39F24, lbl_1_data_39F3C, lbl_1_data_39F54,
-    lbl_1_data_39FA4, lbl_1_data_3A018, lbl_1_data_3A01C, lbl_1_data_3A020, lbl_1_data_3A024, lbl_1_data_3A028,
-    lbl_1_data_3A0E4, lbl_1_data_3A15C, lbl_1_data_3A160, lbl_1_data_3A164, lbl_1_data_3A168, lbl_1_data_3A16C,
-    lbl_1_data_3A1C8, lbl_1_data_3A1D0, lbl_1_data_3A1DC, lbl_1_data_3A1E8, lbl_1_data_3A1F4, lbl_1_data_3A200,
-    lbl_1_data_3A208, lbl_1_data_3A210, lbl_1_data_3A21C, lbl_1_data_3A228, lbl_1_data_3A234, lbl_1_data_3A240,
-    lbl_1_data_3A248, lbl_1_data_3A250, lbl_1_data_3A25C, lbl_1_data_3A268, lbl_1_data_3A274, lbl_1_data_3A280,
-    lbl_1_data_3A28C, lbl_1_data_3A294, lbl_1_data_3A2A0, lbl_1_data_3A2AC, lbl_1_data_3A2B8, lbl_1_data_3A2C4,
-    lbl_1_data_3A2D0, lbl_1_data_3A2D8, lbl_1_data_3A2E4, lbl_1_data_3A2F0, lbl_1_data_3A2FC, lbl_1_data_3A308,
-    lbl_1_data_3A314, lbl_1_data_3A31C, lbl_1_data_3A328, lbl_1_data_3A334, lbl_1_data_3A340, lbl_1_data_3A34C,
-    lbl_1_data_3A358, lbl_1_data_3A360, lbl_1_data_3A36C, lbl_1_data_3A378, lbl_1_data_3A384, lbl_1_data_3A390,
-    lbl_1_data_3A39C, lbl_1_data_3A3A4, lbl_1_data_3A3B0, lbl_1_data_3A3BC, lbl_1_data_3A3C8, lbl_1_data_3A3D4,
-    lbl_1_data_3A3DC, lbl_1_data_3A520, lbl_1_data_3A524, lbl_1_data_3A528, lbl_1_data_3A52C, lbl_1_data_3A530,
-    lbl_1_data_3A6A0, lbl_1_data_3A6E4, lbl_1_data_3A6E8, lbl_1_data_3A6EC, lbl_1_data_3A6F0, lbl_1_data_3A6F4,
-    lbl_1_data_3A738, lbl_1_data_3A77C, lbl_1_data_3A780, lbl_1_data_3A784, lbl_1_data_3A788, lbl_1_data_3A78C,
-    lbl_1_data_3A7D4, lbl_1_data_3A80C, lbl_1_data_3A810, lbl_1_data_3A814, lbl_1_data_3A818, lbl_1_data_3A81C,
-    lbl_1_data_3A874, lbl_1_data_3A87C, lbl_1_data_3A880, lbl_1_data_3A884, lbl_1_data_3A888, lbl_1_data_3A88C,
-    lbl_1_data_3A894, lbl_1_data_3A89C, lbl_1_data_3A8A0, lbl_1_data_3A8A4, lbl_1_data_3A8A8, lbl_1_data_3A8AC,
-    lbl_1_data_3A8B4, lbl_1_data_3A8BC, lbl_1_data_3A8C0, lbl_1_data_3A8C4, lbl_1_data_3A8C8, lbl_1_data_3A8CC,
-    lbl_1_data_3A8D4, lbl_1_data_3A8DC, lbl_1_data_3A8E0, lbl_1_data_3A8E4, lbl_1_data_3A8E8, lbl_1_data_3A8EC,
-    lbl_1_data_3A8F4, lbl_1_data_3A928, lbl_1_data_3A92C, lbl_1_data_3A930, lbl_1_data_3A934, lbl_1_data_3A938,
-    lbl_1_data_3A98C, lbl_1_data_3A9E0, lbl_1_data_3A9E4, lbl_1_data_3A9E8, lbl_1_data_3A9EC, lbl_1_data_3A9F0,
-    lbl_1_data_3AA3C, lbl_1_data_3AA44, lbl_1_data_3AA48, lbl_1_data_3AA4C, lbl_1_data_3AA50, lbl_1_data_3AA54,
-    lbl_1_data_3AA60, lbl_1_data_3AAA0, lbl_1_data_3AAB4, lbl_1_data_3AAC8, lbl_1_data_3AADC, lbl_1_data_3AAF0,
-    lbl_1_data_3ABCC, lbl_1_data_3AC48, lbl_1_data_3AC58, lbl_1_data_3AC68, lbl_1_data_3AC78, lbl_1_data_3AC88,
-    lbl_1_data_3AD68, lbl_1_data_3AFC0, lbl_1_data_3AFD0, lbl_1_data_3AFE0, lbl_1_data_3AFF0, lbl_1_data_3B000,
-    lbl_1_data_3B0B8, lbl_1_data_3B0E0, lbl_1_data_3B0F0, lbl_1_data_3B100, lbl_1_data_3B110, lbl_1_data_3B120,
-    lbl_1_data_3B150, lbl_1_data_3B198, lbl_1_data_3B1A8, lbl_1_data_3B1B8, lbl_1_data_3B1C8, lbl_1_data_3B1D8,
-    lbl_1_data_3B240, lbl_1_data_3B278, lbl_1_data_3B288, lbl_1_data_3B298, lbl_1_data_3B2A8, lbl_1_data_3B2B8,
-    lbl_1_data_3B300, lbl_1_data_3B32C, lbl_1_data_3B340, lbl_1_data_3B354, lbl_1_data_3B368, lbl_1_data_3B37C,
+static char *memcard_captions[100][6] = {
+    memcard_caption_nocard, memcard_caption_nocard_ger, memcard_caption_nocard_fra, memcard_caption_nocard_spa, memcard_caption_nocard_ita, memcard_caption_nocard_jpn,
+    memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra, memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn,
+    memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa, memcard_caption_fatal_ita, memcard_caption_fatal_jpn,
+    memcard_caption_version, memcard_caption_version_ger, memcard_caption_version_fra, memcard_caption_version_spa, memcard_caption_version_ita, memcard_caption_version_jpn,
+    memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra, memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn,
+    memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra, memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn,
+    memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra, memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn,
+    memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra, memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn,
+    memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra, memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn,
+    memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra, memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn,
+    memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra, memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn,
+    memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra, memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn,
+    memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger, memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa, memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn,
+    memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra, memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita, memcard_caption_check_retry_choice_jpn,
+    memcard_caption_press_a, memcard_caption_press_a_ger, memcard_caption_press_a_fra, memcard_caption_press_a_spa, memcard_caption_press_a_ita, memcard_caption_press_a_jpn,
+    memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra, memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn,
+    memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra, memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn,
+    memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra, memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn,
+    memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra, memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn,
+    memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra, memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn,
+    memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra, memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn,
+    memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra, memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn,
+    memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra, memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn,
+    memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra, memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn,
+    memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger, memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa, memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn,
+    memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra, memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita, memcard_caption_check_retry_format_jpn,
+    memcard_caption_begin_retry, memcard_caption_begin_retry_ger, memcard_caption_begin_retry_fra, memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita, memcard_caption_begin_retry_jpn,
+    memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger, memcard_caption_begin_retry_reset_fra, memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita, memcard_caption_begin_retry_reset_jpn,
+    memcard_caption_choice_slot, memcard_caption_choice_slot_ger, memcard_caption_choice_slot_fra, memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita, memcard_caption_choice_slot_jpn,
+    memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra, memcard_caption_choice_spa, memcard_caption_choice_ita, memcard_caption_choice_jpn,
+    memcard_caption_nosave_exit, memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra, memcard_caption_nosave_exit_spa, memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn,
+    memcard_caption_wrong_sector, memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra, memcard_caption_wrong_sector_spa, memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn,
+    memcard_caption_wrong_card, memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra, memcard_caption_wrong_card_spa, memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn,
+    memcard_caption_encoding_query, memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra, memcard_caption_encoding_query_spa, memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn,
+    memcard_caption_encoding, memcard_caption_format_query_ger, memcard_caption_format_query_fra, memcard_caption_format_query_spa, memcard_caption_format_query_ita, memcard_caption_format_query_jpn,
+    memcard_caption_format_query2, memcard_caption_format_query2_ger, memcard_caption_format_query2_fra, memcard_caption_format_query2_spa, memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn,
+    memcard_caption_slot_a, memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa, memcard_caption_slot_a_ita, memcard_caption_slot_a_jpn,
+    memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra, memcard_caption_slot_b_spa, memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn,
+    memcard_caption_yes, memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa, memcard_caption_yes_ita, memcard_caption_yes_jpn,
+    memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa, memcard_caption_no_ita, memcard_caption_no_jpn,
+    memcard_caption_format_cancel, memcard_caption_format_cancel_ger, memcard_caption_format_cancel_fra, memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita, memcard_caption_format_cancel_jpn,
+    memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra, memcard_caption_noent_spa, memcard_caption_noent_ita, memcard_caption_noent_jpn,
+    memcard_caption_noent_file, memcard_caption_noent_file_ger, memcard_caption_noent_file_fra, memcard_caption_noent_file_spa, memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn,
+    memcard_caption_insspace, memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa, memcard_caption_insspace_ita, memcard_caption_insspace_jpn,
+    memcard_caption_insspace_replay, memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra, memcard_caption_insspace_replay_spa, memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn,
+    memcard_caption_overwrite_query, memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra, memcard_caption_overwrite_query_spa, memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn,
+    memcard_caption_overwrite_cancel, memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra, memcard_caption_overwrite_cancel_spa, memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn,
+    memcard_caption_save_end, memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa, memcard_caption_save_end_ita, memcard_caption_save_end_jpn,
+    memcard_caption_remain_blocks, memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra, memcard_caption_remain_blocks_spa, memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn,
+    memcard_caption_blocks, memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa, memcard_caption_blocks_ita, memcard_caption_blocks_jpn,
+    memcard_caption_noload_exit, memcard_caption_noload_exit_ger, memcard_caption_noload_exit_fra, memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita, memcard_caption_noload_exit_jpn,
+    memcard_caption_format_end, memcard_caption_format_end_ger, memcard_caption_format_end_fra, memcard_caption_format_end_spa, memcard_caption_format_end_ita, memcard_caption_format_end_jpn,
+    memcard_caption_load_end, memcard_caption_load_end_ger, memcard_caption_load_end_fra, memcard_caption_load_end_spa, memcard_caption_load_end_ita, memcard_caption_load_end_jpn,
+    memcard_caption_data_broken, memcard_caption_data_broken_ger, memcard_caption_data_broken_fra, memcard_caption_data_broken_spa, memcard_caption_data_broken_ita, memcard_caption_data_broken_jpn,
+    memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra, memcard_caption_detach_spa, memcard_caption_detach_ita, memcard_caption_detach_jpn,
+    memcard_caption_nofile, memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa, memcard_caption_nofile_ita, memcard_caption_nofile_jpn,
+    memcard_caption_nofile_replay, memcard_caption_nolist_exit_ger, memcard_caption_nolist_exit_fra, memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita, memcard_caption_nolist_exit_jpn,
+    memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger, memcard_caption_list_no_exist_fra, memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita, memcard_caption_list_no_exist_jpn,
+    memcard_caption_list_end, memcard_caption_list_end_ger, memcard_caption_list_end_fra, memcard_caption_list_end_spa, memcard_caption_list_end_ita, memcard_caption_list_end_jpn,
+    memcard_caption_check_end, memcard_caption_check_end_ger, memcard_caption_check_end_fra, memcard_caption_check_end_spa, memcard_caption_check_end_ita, memcard_caption_check_end_jpn,
+    memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger, memcard_caption_nodel_exit_fra, memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita, memcard_caption_nodel_exit_jpn,
+    memcard_caption_delete_end, memcard_caption_delete_end_ger, memcard_caption_delete_end_fra, memcard_caption_delete_end_spa, memcard_caption_delete_end_ita, memcard_caption_delete_end_jpn,
+    memcard_caption_format_now, memcard_caption_format_now_ger, memcard_caption_format_now_fra, memcard_caption_format_now_spa, memcard_caption_format_now_ita, memcard_caption_format_now_jpn,
+    memcard_caption_save_now, memcard_caption_save_now_ger, memcard_caption_save_now_fra, memcard_caption_save_now_spa, memcard_caption_save_now_ita, memcard_caption_save_now_jpn,
+    memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra, memcard_caption_list_now_spa, memcard_caption_list_now_ita, memcard_caption_list_now_jpn,
+    memcard_caption_check_now, memcard_caption_check_now_ger, memcard_caption_check_now_fra, memcard_caption_check_now_spa, memcard_caption_check_now_ita, memcard_caption_check_now_jpn,
+    memcard_caption_access_load, memcard_caption_access_load_ger, memcard_caption_access_load_fra, memcard_caption_access_load_spa, memcard_caption_access_load_ita, memcard_caption_access_load_jpn,
+    memcard_caption_access, memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa, memcard_caption_access_ita, memcard_caption_access_jpn,
+    memcard_caption_save_query, memcard_caption_save_query_ger, memcard_caption_save_query_fra, memcard_caption_save_query_spa, memcard_caption_save_query_ita, memcard_caption_save_query_jpn,
+    memcard_caption_cannot_save, memcard_caption_cannot_save_ger, memcard_caption_cannot_save_fra, memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita, memcard_caption_cannot_save_jpn,
+    memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger, memcard_caption_cannot_save_nocard_fra, memcard_caption_cannot_save_nocard_spa, memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn,
+    memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger, memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa, memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn,
+    memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger, memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa, memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn,
+    memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger, memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa, memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn,
+    memcard_caption_file, memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa, memcard_caption_file_ita, memcard_caption_file_jpn,
+    memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra, memcard_caption_system_spa, memcard_caption_system_ita, memcard_caption_system_jpn,
+    memcard_caption_debug, memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa, memcard_caption_debug_ita, memcard_caption_debug_jpn,
+    memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra, memcard_caption_replay_spa, memcard_caption_replay_ita, memcard_caption_replay_jpn,
+    memcard_caption_emblem, memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa, memcard_caption_emblem_ita, memcard_caption_emblem_jpn,
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn,
+    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn,
+    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_of_game_jpn,
+    memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra, memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn,
+    memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra, memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn,
+    memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra, memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn,
+    memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra, memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn,
+    memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa, memcard_caption_save_ita, memcard_caption_save_jpn,
+    memcard_caption_load, memcard_caption_load_ger, memcard_caption_load_fra, memcard_caption_load_spa, memcard_caption_load_ita, memcard_caption_load_jpn,
+    memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa, memcard_caption_copy_ita, memcard_caption_copy_jpn,
+    memcard_caption_erase, memcard_caption_erase_ger, memcard_caption_erase_fra, memcard_caption_erase_spa, memcard_caption_erase_ita, memcard_caption_erase_jpn,
+    memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra, memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn,
+    memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra, memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn,
+    memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa, memcard_caption_saving_ita, memcard_caption_saving_jpn,
+    memcard_caption_broken_files, memcard_caption_broken_files_ger, memcard_caption_broken_files_fra, memcard_caption_broken_files_spa, memcard_caption_broken_files_ita, memcard_caption_broken_files_jpn,
+    memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger, memcard_caption_list_end_broken_fra, memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita, memcard_caption_list_end_broken_jpn,
+    memcard_caption_broken_files_options, memcard_caption_original_card_missing_ger, memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa, memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn,
+    memcard_caption_delete_query, memcard_caption_delete_query_ger, memcard_caption_delete_query_fra, memcard_caption_delete_query_spa, memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn,
+    memcard_caption_not_memory_card, memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra, memcard_caption_not_memory_card_spa, memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn,
+    memcard_caption_emblem_not_saved, memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra, memcard_caption_emblem_not_saved_spa, memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn,
+    memcard_caption_overwrite_slot_query, memcard_caption_overwrite_slot_query_ger, memcard_caption_overwrite_slot_query_fra, memcard_caption_overwrite_slot_query_spa, memcard_caption_overwrite_slot_query_ita, memcard_caption_overwrite_slot_query_jpn,
 };
 #else
-static char *lbl_1_data_3B74C[VERSION_SELECT(113, 120, 113)][6] = {lbl_1_data_35BF4, lbl_1_data_35C44, lbl_1_data_35C50, lbl_1_data_35C5C, lbl_1_data_35C68, lbl_1_data_35C74, lbl_1_data_35CE0, lbl_1_data_35D24, lbl_1_data_35D34, lbl_1_data_35D44, lbl_1_data_35D54, lbl_1_data_35D64, lbl_1_data_35DC4, lbl_1_data_35E34, lbl_1_data_35E40, lbl_1_data_35E4C, lbl_1_data_35E58, lbl_1_data_35E64, lbl_1_data_35F4C, lbl_1_data_35FA4, lbl_1_data_35FB0, lbl_1_data_35FBC, lbl_1_data_35FC8, lbl_1_data_35FD4, lbl_1_data_3603C, lbl_1_data_36070, lbl_1_data_36088, lbl_1_data_360A0, lbl_1_data_360B8, lbl_1_data_360D0, lbl_1_data_360F8, lbl_1_data_36128, lbl_1_data_36140, lbl_1_data_36158, lbl_1_data_36170, lbl_1_data_36188, lbl_1_data_361B0, lbl_1_data_361E0, lbl_1_data_361F8, lbl_1_data_36210, lbl_1_data_36228, lbl_1_data_36240, lbl_1_data_36270, lbl_1_data_362A0, lbl_1_data_362BC, lbl_1_data_362D8, lbl_1_data_362F4, lbl_1_data_36310, lbl_1_data_36338, lbl_1_data_3636C, lbl_1_data_36388, lbl_1_data_363A4, lbl_1_data_363C0, lbl_1_data_363DC, lbl_1_data_36408, lbl_1_data_3644C, lbl_1_data_3646C, lbl_1_data_3648C, lbl_1_data_364AC, lbl_1_data_364CC, lbl_1_data_36510, lbl_1_data_36554, lbl_1_data_36574, lbl_1_data_36594, lbl_1_data_365B4, lbl_1_data_365D4, lbl_1_data_36618, lbl_1_data_36648, lbl_1_data_36668, lbl_1_data_36688, lbl_1_data_366A8, lbl_1_data_366C8, lbl_1_data_366F8, lbl_1_data_3673C, lbl_1_data_3675C, lbl_1_data_3677C, lbl_1_data_3679C, lbl_1_data_367BC, lbl_1_data_36800, lbl_1_data_36844, lbl_1_data_36864, lbl_1_data_36884, lbl_1_data_368A4, lbl_1_data_368C4, lbl_1_data_36908, lbl_1_data_36928, lbl_1_data_36938, lbl_1_data_36948, lbl_1_data_36958, lbl_1_data_36968, lbl_1_data_36984, lbl_1_data_36998, lbl_1_data_369A8, lbl_1_data_369B8, lbl_1_data_369C8, lbl_1_data_369D8, lbl_1_data_369E8, lbl_1_data_36A1C, lbl_1_data_36A34, lbl_1_data_36A4C, lbl_1_data_36A64, lbl_1_data_36A7C, lbl_1_data_36AB0, lbl_1_data_36AE4, lbl_1_data_36AFC, lbl_1_data_36B14, lbl_1_data_36B2C, lbl_1_data_36B44, lbl_1_data_36B78, lbl_1_data_36B98, lbl_1_data_36BB0, lbl_1_data_36BC8, lbl_1_data_36BE0, lbl_1_data_36BF8, lbl_1_data_36C1C, lbl_1_data_36C50, lbl_1_data_36C6C, lbl_1_data_36C88, lbl_1_data_36CA4, lbl_1_data_36CC0, lbl_1_data_36CF0, lbl_1_data_36D28, lbl_1_data_36D44, lbl_1_data_36D60, lbl_1_data_36D7C, lbl_1_data_36D98, lbl_1_data_36DD0, lbl_1_data_36E10, lbl_1_data_36E30, lbl_1_data_36E50, lbl_1_data_36E70, lbl_1_data_36E90, lbl_1_data_36ED0, lbl_1_data_36F0C, lbl_1_data_36F2C, lbl_1_data_36F4C, lbl_1_data_36F6C, lbl_1_data_36F8C, lbl_1_data_36FCC, lbl_1_data_37008, lbl_1_data_37028, lbl_1_data_37048, lbl_1_data_37068, lbl_1_data_37088, lbl_1_data_370CC, lbl_1_data_3710C, lbl_1_data_3712C, lbl_1_data_3714C, lbl_1_data_3716C, lbl_1_data_3718C, lbl_1_data_371C8, lbl_1_data_37208, lbl_1_data_37228, lbl_1_data_37248, lbl_1_data_37268, lbl_1_data_37288, lbl_1_data_372C8, lbl_1_data_372F4, lbl_1_data_3730C, lbl_1_data_37324, lbl_1_data_3733C, lbl_1_data_37354, lbl_1_data_37380, lbl_1_data_373DC, lbl_1_data_373F4, lbl_1_data_3740C, lbl_1_data_37424, lbl_1_data_3743C, lbl_1_data_374A8, lbl_1_data_374D8, lbl_1_data_374E8, lbl_1_data_374F8, lbl_1_data_37508, lbl_1_data_37518, lbl_1_data_37550, lbl_1_data_375A4, lbl_1_data_375B8, lbl_1_data_375CC, lbl_1_data_375E0, lbl_1_data_375F4, lbl_1_data_3763C, lbl_1_data_37680, lbl_1_data_37690, lbl_1_data_376A0, lbl_1_data_376B0, lbl_1_data_376C0, lbl_1_data_37704, lbl_1_data_3773C, lbl_1_data_37750, lbl_1_data_37764, lbl_1_data_37778, lbl_1_data_3778C, lbl_1_data_377D0, lbl_1_data_37808, lbl_1_data_37818, lbl_1_data_37828, lbl_1_data_37838, lbl_1_data_37848, lbl_1_data_3788C, lbl_1_data_378EC, lbl_1_data_378FC, lbl_1_data_3790C, lbl_1_data_3791C, lbl_1_data_3792C, lbl_1_data_37984, lbl_1_data_379C0, lbl_1_data_379D0, lbl_1_data_379E0, lbl_1_data_379F0, lbl_1_data_37A00, lbl_1_data_37A58, lbl_1_data_37AB8, lbl_1_data_37ACC, lbl_1_data_37AE0, lbl_1_data_37AF4, lbl_1_data_37B08, lbl_1_data_37B74, lbl_1_data_37B9C, lbl_1_data_37BB0, lbl_1_data_37BC4, lbl_1_data_37BD8, lbl_1_data_37BEC, lbl_1_data_37C28, lbl_1_data_37C30, lbl_1_data_37C3C, lbl_1_data_37C48, lbl_1_data_37C54, lbl_1_data_37C60, lbl_1_data_37C6C, lbl_1_data_37C74, lbl_1_data_37C80, lbl_1_data_37C8C, lbl_1_data_37C98, lbl_1_data_37CA4, lbl_1_data_37CB0, lbl_1_data_37CB4, lbl_1_data_37CBC, lbl_1_data_37CC4, lbl_1_data_37CCC, lbl_1_data_37CD4, lbl_1_data_37CDC, lbl_1_data_37CE0, lbl_1_data_37CE8, lbl_1_data_37CF0, lbl_1_data_37CF8, lbl_1_data_37D00, lbl_1_data_37D08, lbl_1_data_37D44, lbl_1_data_37D58, lbl_1_data_37D6C, lbl_1_data_37D80, lbl_1_data_37D94, lbl_1_data_37DD4, lbl_1_data_37F64, lbl_1_data_37F70, lbl_1_data_37F7C, lbl_1_data_37F88, lbl_1_data_37F94, lbl_1_data_381E4, lbl_1_data_382C8, lbl_1_data_382D4, lbl_1_data_382E0, lbl_1_data_382EC, lbl_1_data_382F8, lbl_1_data_38454, lbl_1_data_385E4, lbl_1_data_385F4, lbl_1_data_38604, lbl_1_data_38614, lbl_1_data_38624, lbl_1_data_38874, lbl_1_data_38958, lbl_1_data_3896C, lbl_1_data_38980, lbl_1_data_38994, lbl_1_data_389A8, lbl_1_data_38B04, lbl_1_data_38B58, lbl_1_data_38B6C, lbl_1_data_38B80, lbl_1_data_38B94, lbl_1_data_38BA8, lbl_1_data_38C08, lbl_1_data_38C30, lbl_1_data_38C48, lbl_1_data_38C60, lbl_1_data_38C78, lbl_1_data_38C90, lbl_1_data_38CCC, lbl_1_data_38D00, lbl_1_data_38D10, lbl_1_data_38D20, lbl_1_data_38D30, lbl_1_data_38D40, lbl_1_data_38D80, lbl_1_data_38D98, lbl_1_data_38DAC, lbl_1_data_38DC0, lbl_1_data_38DD4, lbl_1_data_38DE8, lbl_1_data_38E04, lbl_1_data_38E0C, lbl_1_data_38E18, lbl_1_data_38E24, lbl_1_data_38E30, lbl_1_data_38E3C, lbl_1_data_38E48, lbl_1_data_38E80, lbl_1_data_38E90, lbl_1_data_38EA0, lbl_1_data_38EB0, lbl_1_data_38EC0, lbl_1_data_38F04, lbl_1_data_38F30, lbl_1_data_38F40, lbl_1_data_38F50, lbl_1_data_38F60, lbl_1_data_38F70, lbl_1_data_38FA8, lbl_1_data_38FE8, lbl_1_data_38FF8, lbl_1_data_39008, lbl_1_data_39018, lbl_1_data_39028, lbl_1_data_3906C, lbl_1_data_390C4, lbl_1_data_390D4, lbl_1_data_390E4, lbl_1_data_390F4, lbl_1_data_39104, lbl_1_data_39148, lbl_1_data_39190, lbl_1_data_3919C, lbl_1_data_391A8, lbl_1_data_391B4, lbl_1_data_391C0, lbl_1_data_39214, lbl_1_data_39248, lbl_1_data_39254, lbl_1_data_39260, lbl_1_data_3926C, lbl_1_data_39278, lbl_1_data_392AC, lbl_1_data_392E4, lbl_1_data_392F0, lbl_1_data_392FC, lbl_1_data_39308, lbl_1_data_39314, lbl_1_data_39348, lbl_1_data_3937C, lbl_1_data_39388, lbl_1_data_39394, lbl_1_data_393A0, lbl_1_data_393AC, lbl_1_data_393E0, lbl_1_data_39418, lbl_1_data_39424, lbl_1_data_39430, lbl_1_data_3943C, lbl_1_data_39448, lbl_1_data_3947C, lbl_1_data_394B8, lbl_1_data_394C8, lbl_1_data_394D8, lbl_1_data_394E8, lbl_1_data_394F8, lbl_1_data_39520, lbl_1_data_39550, lbl_1_data_39564, lbl_1_data_39578, lbl_1_data_3958C, lbl_1_data_395A0, lbl_1_data_395DC, lbl_1_data_39618, lbl_1_data_39628, lbl_1_data_39638, lbl_1_data_39648, lbl_1_data_39658, lbl_1_data_39694, lbl_1_data_396BC, lbl_1_data_396CC, lbl_1_data_396DC, lbl_1_data_396EC, lbl_1_data_396FC, lbl_1_data_39740, lbl_1_data_39780, lbl_1_data_39790, lbl_1_data_397A0, lbl_1_data_397B0, lbl_1_data_397C0, lbl_1_data_39800, lbl_1_data_39838, lbl_1_data_39848, lbl_1_data_39858, lbl_1_data_39868, lbl_1_data_39878, lbl_1_data_398A0, lbl_1_data_398B0, lbl_1_data_398C0, lbl_1_data_398D0, lbl_1_data_398E0, lbl_1_data_398F0, lbl_1_data_39900, lbl_1_data_3990C, lbl_1_data_3991C, lbl_1_data_3992C, lbl_1_data_3993C, lbl_1_data_3994C, lbl_1_data_39958, lbl_1_data_39968, lbl_1_data_39978, lbl_1_data_39988, lbl_1_data_39998, lbl_1_data_399A8, lbl_1_data_399B8, lbl_1_data_399C8, lbl_1_data_399D8, lbl_1_data_399E8, lbl_1_data_399F8, lbl_1_data_39A08, lbl_1_data_39A18, lbl_1_data_39A6C, lbl_1_data_39A78, lbl_1_data_39A84, lbl_1_data_39A90, lbl_1_data_39A9C, lbl_1_data_39B04, lbl_1_data_39B58, lbl_1_data_39B64, lbl_1_data_39B70, lbl_1_data_39B7C, lbl_1_data_39B88, lbl_1_data_39BF0, lbl_1_data_39C1C, lbl_1_data_39C2C, lbl_1_data_39C3C, lbl_1_data_39C4C, lbl_1_data_39C5C, lbl_1_data_39C88, lbl_1_data_39CB8, lbl_1_data_39CC8, lbl_1_data_39CD8, lbl_1_data_39CE8, lbl_1_data_39CF8, lbl_1_data_39D2C, lbl_1_data_39DC4, lbl_1_data_39DDC, lbl_1_data_39DF4, lbl_1_data_39E0C, lbl_1_data_39E24, lbl_1_data_39EB0, lbl_1_data_39EF4, lbl_1_data_39F0C, lbl_1_data_39F24, lbl_1_data_39F3C, lbl_1_data_39F54, lbl_1_data_39FA4, lbl_1_data_3A018, lbl_1_data_3A01C, lbl_1_data_3A020, lbl_1_data_3A024, lbl_1_data_3A028, lbl_1_data_3A0E4, lbl_1_data_3A15C, lbl_1_data_3A160, lbl_1_data_3A164, lbl_1_data_3A168, lbl_1_data_3A16C, lbl_1_data_3A1C8, lbl_1_data_3A1D0, lbl_1_data_3A1DC, lbl_1_data_3A1E8, lbl_1_data_3A1F4, lbl_1_data_3A200, lbl_1_data_3A208, lbl_1_data_3A210, lbl_1_data_3A21C, lbl_1_data_3A228, lbl_1_data_3A234, lbl_1_data_3A240, lbl_1_data_3A248, lbl_1_data_3A250, lbl_1_data_3A25C, lbl_1_data_3A268, lbl_1_data_3A274, lbl_1_data_3A280, lbl_1_data_3A28C, lbl_1_data_3A294, lbl_1_data_3A2A0, lbl_1_data_3A2AC, lbl_1_data_3A2B8, lbl_1_data_3A2C4, lbl_1_data_3A2D0, lbl_1_data_3A2D8, lbl_1_data_3A2E4, lbl_1_data_3A2F0, lbl_1_data_3A2FC, lbl_1_data_3A308, 
+static char *memcard_captions[VERSION_SELECT(113, 120, 113)][6] = {memcard_caption_nocard, memcard_caption_nocard_ger, memcard_caption_nocard_fra, memcard_caption_nocard_spa, memcard_caption_nocard_ita, memcard_caption_nocard_jpn, memcard_caption_wrongdevice, memcard_caption_wrongdevice_ger, memcard_caption_wrongdevice_fra, memcard_caption_wrongdevice_spa, memcard_caption_wrongdevice_ita, memcard_caption_wrongdevice_jpn, memcard_caption_fatal, memcard_caption_fatal_ger, memcard_caption_fatal_fra, memcard_caption_fatal_spa, memcard_caption_fatal_ita, memcard_caption_fatal_jpn, memcard_caption_version, memcard_caption_version_ger, memcard_caption_version_fra, memcard_caption_version_spa, memcard_caption_version_ita, memcard_caption_version_jpn, memcard_caption_load_retry, memcard_caption_load_retry_ger, memcard_caption_load_retry_fra, memcard_caption_load_retry_spa, memcard_caption_load_retry_ita, memcard_caption_load_retry_jpn, memcard_caption_save_retry, memcard_caption_save_retry_ger, memcard_caption_save_retry_fra, memcard_caption_save_retry_spa, memcard_caption_save_retry_ita, memcard_caption_save_retry_jpn, memcard_caption_list_retry, memcard_caption_list_retry_ger, memcard_caption_list_retry_fra, memcard_caption_list_retry_spa, memcard_caption_list_retry_ita, memcard_caption_list_retry_jpn, memcard_caption_delete_retry, memcard_caption_delete_retry_ger, memcard_caption_delete_retry_fra, memcard_caption_delete_retry_spa, memcard_caption_delete_retry_ita, memcard_caption_delete_retry_jpn, memcard_caption_check_retry, memcard_caption_check_retry_ger, memcard_caption_check_retry_fra, memcard_caption_check_retry_spa, memcard_caption_check_retry_ita, memcard_caption_check_retry_jpn, memcard_caption_load_retry_choice, memcard_caption_load_retry_choice_ger, memcard_caption_load_retry_choice_fra, memcard_caption_load_retry_choice_spa, memcard_caption_load_retry_choice_ita, memcard_caption_load_retry_choice_jpn, memcard_caption_save_retry_choice, memcard_caption_save_retry_choice_ger, memcard_caption_save_retry_choice_fra, memcard_caption_save_retry_choice_spa, memcard_caption_save_retry_choice_ita, memcard_caption_save_retry_choice_jpn, memcard_caption_list_retry_choice, memcard_caption_list_retry_choice_ger, memcard_caption_list_retry_choice_fra, memcard_caption_list_retry_choice_spa, memcard_caption_list_retry_choice_ita, memcard_caption_list_retry_choice_jpn, memcard_caption_delete_retry_choice, memcard_caption_delete_retry_choice_ger, memcard_caption_delete_retry_choice_fra, memcard_caption_delete_retry_choice_spa, memcard_caption_delete_retry_choice_ita, memcard_caption_delete_retry_choice_jpn, memcard_caption_check_retry_choice, memcard_caption_check_retry_choice_ger, memcard_caption_check_retry_choice_fra, memcard_caption_check_retry_choice_spa, memcard_caption_check_retry_choice_ita, memcard_caption_check_retry_choice_jpn, memcard_caption_press_a, memcard_caption_press_a_ger, memcard_caption_press_a_fra, memcard_caption_press_a_spa, memcard_caption_press_a_ita, memcard_caption_press_a_jpn, memcard_caption_delete_file, memcard_caption_delete_file_ger, memcard_caption_delete_file_fra, memcard_caption_delete_file_spa, memcard_caption_delete_file_ita, memcard_caption_delete_file_jpn, memcard_caption_load_choice, memcard_caption_load_choice_ger, memcard_caption_load_choice_fra, memcard_caption_load_choice_spa, memcard_caption_load_choice_ita, memcard_caption_load_choice_jpn, memcard_caption_save_choice, memcard_caption_save_choice_ger, memcard_caption_save_choice_fra, memcard_caption_save_choice_spa, memcard_caption_save_choice_ita, memcard_caption_save_choice_jpn, memcard_caption_list_choice, memcard_caption_list_choice_ger, memcard_caption_list_choice_fra, memcard_caption_list_choice_spa, memcard_caption_list_choice_ita, memcard_caption_list_choice_jpn, memcard_caption_delete_choice, memcard_caption_delete_choice_ger, memcard_caption_delete_choice_fra, memcard_caption_delete_choice_spa, memcard_caption_delete_choice_ita, memcard_caption_delete_choice_jpn, memcard_caption_check_choice, memcard_caption_check_choice_ger, memcard_caption_check_choice_fra, memcard_caption_check_choice_spa, memcard_caption_check_choice_ita, memcard_caption_check_choice_jpn, memcard_caption_load_retry_format, memcard_caption_load_retry_format_ger, memcard_caption_load_retry_format_fra, memcard_caption_load_retry_format_spa, memcard_caption_load_retry_format_ita, memcard_caption_load_retry_format_jpn, memcard_caption_save_retry_format, memcard_caption_save_retry_format_ger, memcard_caption_save_retry_format_fra, memcard_caption_save_retry_format_spa, memcard_caption_save_retry_format_ita, memcard_caption_save_retry_format_jpn, memcard_caption_list_retry_format, memcard_caption_list_retry_format_ger, memcard_caption_list_retry_format_fra, memcard_caption_list_retry_format_spa, memcard_caption_list_retry_format_ita, memcard_caption_list_retry_format_jpn, memcard_caption_delete_retry_format, memcard_caption_delete_retry_format_ger, memcard_caption_delete_retry_format_fra, memcard_caption_delete_retry_format_spa, memcard_caption_delete_retry_format_ita, memcard_caption_delete_retry_format_jpn, memcard_caption_check_retry_format, memcard_caption_check_retry_format_ger, memcard_caption_check_retry_format_fra, memcard_caption_check_retry_format_spa, memcard_caption_check_retry_format_ita, memcard_caption_check_retry_format_jpn, memcard_caption_begin_retry, memcard_caption_begin_retry_ger, memcard_caption_begin_retry_fra, memcard_caption_begin_retry_spa, memcard_caption_begin_retry_ita, memcard_caption_begin_retry_jpn, memcard_caption_begin_retry_reset, memcard_caption_begin_retry_reset_ger, memcard_caption_begin_retry_reset_fra, memcard_caption_begin_retry_reset_spa, memcard_caption_begin_retry_reset_ita, memcard_caption_begin_retry_reset_jpn, memcard_caption_choice_slot, memcard_caption_choice_slot_ger, memcard_caption_choice_slot_fra, memcard_caption_choice_slot_spa, memcard_caption_choice_slot_ita, memcard_caption_choice_slot_jpn, memcard_caption_choice, memcard_caption_choice_ger, memcard_caption_choice_fra, memcard_caption_choice_spa, memcard_caption_choice_ita, memcard_caption_choice_jpn, memcard_caption_nosave_exit, memcard_caption_nosave_exit_ger, memcard_caption_nosave_exit_fra, memcard_caption_nosave_exit_spa, memcard_caption_nosave_exit_ita, memcard_caption_nosave_exit_jpn, memcard_caption_wrong_sector, memcard_caption_wrong_sector_ger, memcard_caption_wrong_sector_fra, memcard_caption_wrong_sector_spa, memcard_caption_wrong_sector_ita, memcard_caption_wrong_sector_jpn, memcard_caption_wrong_card, memcard_caption_wrong_card_ger, memcard_caption_wrong_card_fra, memcard_caption_wrong_card_spa, memcard_caption_wrong_card_ita, memcard_caption_wrong_card_jpn, memcard_caption_encoding_query, memcard_caption_encoding_query_ger, memcard_caption_encoding_query_fra, memcard_caption_encoding_query_spa, memcard_caption_encoding_query_ita, memcard_caption_encoding_query_jpn, memcard_caption_encoding, memcard_caption_encoding_ger, memcard_caption_encoding_fra, memcard_caption_encoding_spa, memcard_caption_encoding_ita, memcard_caption_encoding_jpn, memcard_caption_format_query, memcard_caption_format_query_ger, memcard_caption_format_query_fra, memcard_caption_format_query_spa, memcard_caption_format_query_ita, memcard_caption_format_query_jpn, memcard_caption_format_query2, memcard_caption_format_query2_ger, memcard_caption_format_query2_fra, memcard_caption_format_query2_spa, memcard_caption_format_query2_ita, memcard_caption_format_query2_jpn, memcard_caption_slot_a, memcard_caption_slot_a_ger, memcard_caption_slot_a_fra, memcard_caption_slot_a_spa, memcard_caption_slot_a_ita, memcard_caption_slot_a_jpn, memcard_caption_slot_b, memcard_caption_slot_b_ger, memcard_caption_slot_b_fra, memcard_caption_slot_b_spa, memcard_caption_slot_b_ita, memcard_caption_slot_b_jpn, memcard_caption_yes, memcard_caption_yes_ger, memcard_caption_yes_fra, memcard_caption_yes_spa, memcard_caption_yes_ita, memcard_caption_yes_jpn, memcard_caption_no, memcard_caption_no_ger, memcard_caption_no_fra, memcard_caption_no_spa, memcard_caption_no_ita, memcard_caption_no_jpn, memcard_caption_format_cancel, memcard_caption_format_cancel_ger, memcard_caption_format_cancel_fra, memcard_caption_format_cancel_spa, memcard_caption_format_cancel_ita, memcard_caption_format_cancel_jpn, memcard_caption_noent, memcard_caption_noent_ger, memcard_caption_noent_fra, memcard_caption_noent_spa, memcard_caption_noent_ita, memcard_caption_noent_jpn, memcard_caption_noent_file, memcard_caption_noent_file_ger, memcard_caption_noent_file_fra, memcard_caption_noent_file_spa, memcard_caption_noent_file_ita, memcard_caption_noent_file_jpn, memcard_caption_insspace, memcard_caption_insspace_ger, memcard_caption_insspace_fra, memcard_caption_insspace_spa, memcard_caption_insspace_ita, memcard_caption_insspace_jpn, memcard_caption_insspace_replay, memcard_caption_insspace_replay_ger, memcard_caption_insspace_replay_fra, memcard_caption_insspace_replay_spa, memcard_caption_insspace_replay_ita, memcard_caption_insspace_replay_jpn, memcard_caption_overwrite_query, memcard_caption_overwrite_query_ger, memcard_caption_overwrite_query_fra, memcard_caption_overwrite_query_spa, memcard_caption_overwrite_query_ita, memcard_caption_overwrite_query_jpn, memcard_caption_overwrite_cancel, memcard_caption_overwrite_cancel_ger, memcard_caption_overwrite_cancel_fra, memcard_caption_overwrite_cancel_spa, memcard_caption_overwrite_cancel_ita, memcard_caption_overwrite_cancel_jpn, memcard_caption_save_end, memcard_caption_save_end_ger, memcard_caption_save_end_fra, memcard_caption_save_end_spa, memcard_caption_save_end_ita, memcard_caption_save_end_jpn, memcard_caption_remain_blocks, memcard_caption_remain_blocks_ger, memcard_caption_remain_blocks_fra, memcard_caption_remain_blocks_spa, memcard_caption_remain_blocks_ita, memcard_caption_remain_blocks_jpn, memcard_caption_blocks, memcard_caption_blocks_ger, memcard_caption_blocks_fra, memcard_caption_blocks_spa, memcard_caption_blocks_ita, memcard_caption_blocks_jpn, memcard_caption_noload_exit, memcard_caption_noload_exit_ger, memcard_caption_noload_exit_fra, memcard_caption_noload_exit_spa, memcard_caption_noload_exit_ita, memcard_caption_noload_exit_jpn, memcard_caption_format_end, memcard_caption_format_end_ger, memcard_caption_format_end_fra, memcard_caption_format_end_spa, memcard_caption_format_end_ita, memcard_caption_format_end_jpn, memcard_caption_load_end, memcard_caption_load_end_ger, memcard_caption_load_end_fra, memcard_caption_load_end_spa, memcard_caption_load_end_ita, memcard_caption_load_end_jpn, memcard_caption_data_broken, memcard_caption_data_broken_ger, memcard_caption_data_broken_fra, memcard_caption_data_broken_spa, memcard_caption_data_broken_ita, memcard_caption_data_broken_jpn, memcard_caption_detach, memcard_caption_detach_ger, memcard_caption_detach_fra, memcard_caption_detach_spa, memcard_caption_detach_ita, memcard_caption_detach_jpn, memcard_caption_nofile, memcard_caption_nofile_ger, memcard_caption_nofile_fra, memcard_caption_nofile_spa, memcard_caption_nofile_ita, memcard_caption_nofile_jpn, memcard_caption_nofile_replay, memcard_caption_nofile_replay_ger, memcard_caption_nofile_replay_fra, memcard_caption_nofile_replay_spa, memcard_caption_nofile_replay_ita, memcard_caption_nofile_replay_jpn, memcard_caption_nofile_ghost, memcard_caption_nofile_ghost_ger, memcard_caption_nofile_ghost_fra, memcard_caption_nofile_ghost_spa, memcard_caption_nofile_ghost_ita, memcard_caption_nofile_ghost_jpn, memcard_caption_nofile_emblem, memcard_caption_nofile_emblem_ger, memcard_caption_nofile_emblem_fra, memcard_caption_nofile_emblem_spa, memcard_caption_nofile_emblem_ita, memcard_caption_nofile_emblem_jpn, memcard_caption_nolist_exit, memcard_caption_nolist_exit_ger, memcard_caption_nolist_exit_fra, memcard_caption_nolist_exit_spa, memcard_caption_nolist_exit_ita, memcard_caption_nolist_exit_jpn, memcard_caption_list_no_exist, memcard_caption_list_no_exist_ger, memcard_caption_list_no_exist_fra, memcard_caption_list_no_exist_spa, memcard_caption_list_no_exist_ita, memcard_caption_list_no_exist_jpn, memcard_caption_list_end, memcard_caption_list_end_ger, memcard_caption_list_end_fra, memcard_caption_list_end_spa, memcard_caption_list_end_ita, memcard_caption_list_end_jpn, memcard_caption_check_end, memcard_caption_check_end_ger, memcard_caption_check_end_fra, memcard_caption_check_end_spa, memcard_caption_check_end_ita, memcard_caption_check_end_jpn, memcard_caption_nodel_exit, memcard_caption_nodel_exit_ger, memcard_caption_nodel_exit_fra, memcard_caption_nodel_exit_spa, memcard_caption_nodel_exit_ita, memcard_caption_nodel_exit_jpn, memcard_caption_delete_end, memcard_caption_delete_end_ger, memcard_caption_delete_end_fra, memcard_caption_delete_end_spa, memcard_caption_delete_end_ita, memcard_caption_delete_end_jpn, memcard_caption_format_now, memcard_caption_format_now_ger, memcard_caption_format_now_fra, memcard_caption_format_now_spa, memcard_caption_format_now_ita, memcard_caption_format_now_jpn, memcard_caption_save_now, memcard_caption_save_now_ger, memcard_caption_save_now_fra, memcard_caption_save_now_spa, memcard_caption_save_now_ita, memcard_caption_save_now_jpn, memcard_caption_list_now, memcard_caption_list_now_ger, memcard_caption_list_now_fra, memcard_caption_list_now_spa, memcard_caption_list_now_ita, memcard_caption_list_now_jpn, memcard_caption_check_now, memcard_caption_check_now_ger, memcard_caption_check_now_fra, memcard_caption_check_now_spa, memcard_caption_check_now_ita, memcard_caption_check_now_jpn, memcard_caption_access_load, memcard_caption_access_load_ger, memcard_caption_access_load_fra, memcard_caption_access_load_spa, memcard_caption_access_load_ita, memcard_caption_access_load_jpn, memcard_caption_access, memcard_caption_access_ger, memcard_caption_access_fra, memcard_caption_access_spa, memcard_caption_access_ita, memcard_caption_access_jpn, memcard_caption_save_query, memcard_caption_save_query_ger, memcard_caption_save_query_fra, memcard_caption_save_query_spa, memcard_caption_save_query_ita, memcard_caption_save_query_jpn, memcard_caption_cannot_save, memcard_caption_cannot_save_ger, memcard_caption_cannot_save_fra, memcard_caption_cannot_save_spa, memcard_caption_cannot_save_ita, memcard_caption_cannot_save_jpn, memcard_caption_cannot_save_nocard, memcard_caption_cannot_save_nocard_ger, memcard_caption_cannot_save_nocard_fra, memcard_caption_cannot_save_nocard_spa, memcard_caption_cannot_save_nocard_ita, memcard_caption_cannot_save_nocard_jpn, memcard_caption_cannot_save_wrongdevice, memcard_caption_cannot_save_wrongdevice_ger, memcard_caption_cannot_save_wrongdevice_fra, memcard_caption_cannot_save_wrongdevice_spa, memcard_caption_cannot_save_wrongdevice_ita, memcard_caption_cannot_save_wrongdevice_jpn, memcard_caption_game_data_not_loaded_options, memcard_caption_game_data_not_loaded_options_ger, memcard_caption_game_data_not_loaded_options_fra, memcard_caption_game_data_not_loaded_options_spa, memcard_caption_game_data_not_loaded_options_ita, memcard_caption_game_data_not_loaded_options_jpn, memcard_caption_game_data_not_loaded, memcard_caption_game_data_not_loaded_ger, memcard_caption_game_data_not_loaded_fra, memcard_caption_game_data_not_loaded_spa, memcard_caption_game_data_not_loaded_ita, memcard_caption_game_data_not_loaded_jpn, memcard_caption_file, memcard_caption_file_ger, memcard_caption_file_fra, memcard_caption_file_spa, memcard_caption_file_ita, memcard_caption_file_jpn, memcard_caption_system, memcard_caption_system_ger, memcard_caption_system_fra, memcard_caption_system_spa, memcard_caption_system_ita, memcard_caption_system_jpn, memcard_caption_debug, memcard_caption_debug_ger, memcard_caption_debug_fra, memcard_caption_debug_spa, memcard_caption_debug_ita, memcard_caption_debug_jpn, memcard_caption_replay, memcard_caption_replay_ger, memcard_caption_replay_fra, memcard_caption_replay_spa, memcard_caption_replay_ita, memcard_caption_replay_jpn, memcard_caption_emblem, memcard_caption_emblem_ger, memcard_caption_emblem_fra, memcard_caption_emblem_spa, memcard_caption_emblem_ita, memcard_caption_emblem_jpn, 
 #if VERSION == VERSION_PAL
-    lbl_1_data_3A314, lbl_1_data_3A31C, lbl_1_data_3A328, lbl_1_data_3A334, lbl_1_data_3A340, pal_data_40378,
-    pal_data_40384, pal_data_4038C, pal_data_40394, pal_data_403AC, pal_data_403C0, pal_data_403CC,
-    pal_data_403D8, pal_data_403E0, pal_data_403EC, pal_data_40404, pal_data_40418, pal_data_40428,
-    pal_data_40434, pal_data_4043C, pal_data_40444, pal_data_40458, pal_data_40470, lbl_1_data_3A34C,
-    lbl_1_data_3A358, lbl_1_data_3A360, lbl_1_data_3A36C, lbl_1_data_3A378, lbl_1_data_3A384, lbl_1_data_3A390,
-    lbl_1_data_3A39C, lbl_1_data_3A3A4, lbl_1_data_3A3B0, lbl_1_data_3A3BC, lbl_1_data_3A3C8, pal_data_40520,
-    pal_data_40528, pal_data_40530, pal_data_4053C, pal_data_40548, pal_data_40554, pal_data_4055C,
-    pal_data_40568, pal_data_40570, pal_data_40578, pal_data_40580, pal_data_4058C, lbl_1_data_3A3D4
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_jpn,
+    memcard_caption_replay_data, memcard_caption_replay_data_ger, memcard_caption_replay_data_fra, memcard_caption_replay_data_spa, memcard_caption_replay_data_ita, memcard_caption_replay_data_jpn,
+    memcard_caption_emblem_data, memcard_caption_emblem_data_ger, memcard_caption_emblem_data_fra, memcard_caption_emblem_data_spa, memcard_caption_emblem_data_ita, memcard_caption_emblem_data_jpn,
+    memcard_caption_ghost_data, memcard_caption_ghost_data_ger, memcard_caption_ghost_data_fra, memcard_caption_ghost_data_spa, memcard_caption_ghost_data_ita, memcard_caption_ghost_data_jpn,
+    memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn,
+    memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_game_jpn,
+    memcard_caption_of_garage, memcard_caption_of_garage_ger, memcard_caption_of_garage_fra, memcard_caption_of_garage_spa, memcard_caption_of_garage_ita, memcard_caption_of_garage_jpn,
+    memcard_caption_of_game, memcard_caption_of_game_ger, memcard_caption_of_game_fra, memcard_caption_of_game_spa, memcard_caption_of_game_ita, memcard_caption_of_game_jpn
 #else
-    lbl_1_data_3A314, lbl_1_data_3A31C, lbl_1_data_3A328, lbl_1_data_3A334, lbl_1_data_3A340, lbl_1_data_3A34C, lbl_1_data_3A358, lbl_1_data_3A360, lbl_1_data_3A36C, lbl_1_data_3A378, lbl_1_data_3A384, lbl_1_data_3A390, lbl_1_data_3A39C, lbl_1_data_3A3A4, lbl_1_data_3A3B0, lbl_1_data_3A3BC, lbl_1_data_3A3C8, lbl_1_data_3A3D4
+    memcard_caption_ghost, memcard_caption_ghost_ger, memcard_caption_ghost_fra, memcard_caption_ghost_spa, memcard_caption_ghost_ita, memcard_caption_ghost_data_jpn, memcard_caption_custom, memcard_caption_custom_ger, memcard_caption_custom_fra, memcard_caption_custom_spa, memcard_caption_custom_ita, memcard_caption_custom_jpn, memcard_caption_game, memcard_caption_game_ger, memcard_caption_game_fra, memcard_caption_game_spa, memcard_caption_game_ita, memcard_caption_of_game_jpn
 #endif
-, lbl_1_data_3A3DC, lbl_1_data_3A520, lbl_1_data_3A524, lbl_1_data_3A528, lbl_1_data_3A52C, lbl_1_data_3A530, lbl_1_data_3A6A0, lbl_1_data_3A6E4, lbl_1_data_3A6E8, lbl_1_data_3A6EC, lbl_1_data_3A6F0, lbl_1_data_3A6F4, lbl_1_data_3A738, lbl_1_data_3A77C, lbl_1_data_3A780, lbl_1_data_3A784, lbl_1_data_3A788, lbl_1_data_3A78C, lbl_1_data_3A7D4, lbl_1_data_3A80C, lbl_1_data_3A810, lbl_1_data_3A814, lbl_1_data_3A818, lbl_1_data_3A81C, lbl_1_data_3A874, lbl_1_data_3A87C, lbl_1_data_3A880, lbl_1_data_3A884, lbl_1_data_3A888, lbl_1_data_3A88C, lbl_1_data_3A894, lbl_1_data_3A89C, lbl_1_data_3A8A0, lbl_1_data_3A8A4, lbl_1_data_3A8A8, lbl_1_data_3A8AC, lbl_1_data_3A8B4, lbl_1_data_3A8BC, lbl_1_data_3A8C0, lbl_1_data_3A8C4, lbl_1_data_3A8C8, lbl_1_data_3A8CC, lbl_1_data_3A8D4, lbl_1_data_3A8DC, lbl_1_data_3A8E0, lbl_1_data_3A8E4, lbl_1_data_3A8E8, lbl_1_data_3A8EC, lbl_1_data_3A8F4, lbl_1_data_3A928, lbl_1_data_3A92C, lbl_1_data_3A930, lbl_1_data_3A934, lbl_1_data_3A938, lbl_1_data_3A98C, lbl_1_data_3A9E0, lbl_1_data_3A9E4, lbl_1_data_3A9E8, lbl_1_data_3A9EC, lbl_1_data_3A9F0, lbl_1_data_3AA3C, lbl_1_data_3AA44, lbl_1_data_3AA48, lbl_1_data_3AA4C, lbl_1_data_3AA50, lbl_1_data_3AA54, lbl_1_data_3AA60, lbl_1_data_3AAA0, lbl_1_data_3AAB4, lbl_1_data_3AAC8, lbl_1_data_3AADC, lbl_1_data_3AAF0, lbl_1_data_3ABCC, lbl_1_data_3AC48, lbl_1_data_3AC58, lbl_1_data_3AC68, lbl_1_data_3AC78, lbl_1_data_3AC88, lbl_1_data_3AD68, lbl_1_data_3ADD8, lbl_1_data_3ADEC, lbl_1_data_3AE00, lbl_1_data_3AE14, (char *)lbl_1_data_3AE28, lbl_1_data_3AE2C, lbl_1_data_3AED4, lbl_1_data_3AEE4, lbl_1_data_3AEF4, lbl_1_data_3AF04, (char *)lbl_1_data_3AF14, lbl_1_data_3AF18, lbl_1_data_3AFC0, lbl_1_data_3AFD0, lbl_1_data_3AFE0, lbl_1_data_3AFF0, lbl_1_data_3B000, lbl_1_data_3B0B8, lbl_1_data_3B0E0, lbl_1_data_3B0F0, lbl_1_data_3B100, lbl_1_data_3B110, lbl_1_data_3B120, lbl_1_data_3B150, lbl_1_data_3B198, lbl_1_data_3B1A8, lbl_1_data_3B1B8, lbl_1_data_3B1C8, lbl_1_data_3B1D8, lbl_1_data_3B240, lbl_1_data_3B278, lbl_1_data_3B288, lbl_1_data_3B298, lbl_1_data_3B2A8, lbl_1_data_3B2B8, lbl_1_data_3B300, lbl_1_data_3B32C, lbl_1_data_3B340, lbl_1_data_3B354, lbl_1_data_3B368, lbl_1_data_3B37C, lbl_1_data_3B3AC, lbl_1_data_3B3C0, lbl_1_data_3B3D0, lbl_1_data_3B3E0, lbl_1_data_3B3F0, lbl_1_data_3B400, lbl_1_data_3B40C, lbl_1_data_3B420, lbl_1_data_3B434, lbl_1_data_3B448, lbl_1_data_3B45C, lbl_1_data_3B470, lbl_1_data_3B490, lbl_1_data_3B4AC, lbl_1_data_3B4C0, lbl_1_data_3B4D4, lbl_1_data_3B4E8, lbl_1_data_3B4FC, lbl_1_data_3B520, lbl_1_data_3B540, lbl_1_data_3B550, lbl_1_data_3B560, lbl_1_data_3B570, lbl_1_data_3B580, lbl_1_data_3B594, lbl_1_data_3B5C8, lbl_1_data_3B5DC, lbl_1_data_3B5F0, lbl_1_data_3B604, lbl_1_data_3B618, lbl_1_data_3B63C, lbl_1_data_3B64C, lbl_1_data_3B65C, lbl_1_data_3B66C, lbl_1_data_3B67C, lbl_1_data_3B68C, lbl_1_data_3B69C, lbl_1_data_3B6C8, lbl_1_data_3B6DC, lbl_1_data_3B6F0, lbl_1_data_3B704, lbl_1_data_3B718
+, memcard_caption_not_enough_space, memcard_caption_not_enough_space_ger, memcard_caption_not_enough_space_fra, memcard_caption_not_enough_space_spa, memcard_caption_not_enough_space_ita, memcard_caption_not_enough_space_jpn, memcard_caption_file_blocks, memcard_caption_file_blocks_ger, memcard_caption_file_blocks_fra, memcard_caption_file_blocks_spa, memcard_caption_file_blocks_ita, memcard_caption_file_blocks_jpn, memcard_caption_file_block_range, memcard_caption_file_block_range_ger, memcard_caption_file_block_range_fra, memcard_caption_file_block_range_spa, memcard_caption_file_block_range_ita, memcard_caption_file_block_range_jpn, memcard_caption_no_memory_card, memcard_caption_no_memory_card_ger, memcard_caption_no_memory_card_fra, memcard_caption_no_memory_card_spa, memcard_caption_no_memory_card_ita, memcard_caption_no_memory_card_jpn, memcard_caption_save, memcard_caption_save_ger, memcard_caption_save_fra, memcard_caption_save_spa, memcard_caption_save_ita, memcard_caption_save_jpn, memcard_caption_load, memcard_caption_load_ger, memcard_caption_load_fra, memcard_caption_load_spa, memcard_caption_load_ita, memcard_caption_load_jpn, memcard_caption_copy, memcard_caption_copy_ger, memcard_caption_copy_fra, memcard_caption_copy_spa, memcard_caption_copy_ita, memcard_caption_copy_jpn, memcard_caption_erase, memcard_caption_erase_ger, memcard_caption_erase_fra, memcard_caption_erase_spa, memcard_caption_erase_ita, memcard_caption_erase_jpn, memcard_caption_card_unusable, memcard_caption_card_unusable_ger, memcard_caption_card_unusable_fra, memcard_caption_card_unusable_spa, memcard_caption_card_unusable_ita, memcard_caption_card_unusable_jpn, memcard_caption_access_slot_a, memcard_caption_access_slot_a_ger, memcard_caption_access_slot_a_fra, memcard_caption_access_slot_a_spa, memcard_caption_access_slot_a_ita, memcard_caption_access_slot_a_jpn, memcard_caption_saving, memcard_caption_saving_ger, memcard_caption_saving_fra, memcard_caption_saving_spa, memcard_caption_saving_ita, memcard_caption_saving_jpn, memcard_caption_broken_files, memcard_caption_broken_files_ger, memcard_caption_broken_files_fra, memcard_caption_broken_files_spa, memcard_caption_broken_files_ita, memcard_caption_broken_files_jpn, memcard_caption_list_end_broken, memcard_caption_list_end_broken_ger, memcard_caption_list_end_broken_fra, memcard_caption_list_end_broken_spa, memcard_caption_list_end_broken_ita, memcard_caption_list_end_broken_jpn, memcard_caption_broken_files_options, memcard_caption_broken_files_options_ger, memcard_caption_broken_files_options_fra, memcard_caption_broken_files_options_spa, memcard_caption_broken_files_options_ita, (char *)memcard_caption_broken_files_options_jpn, memcard_caption_list_end_broken_options, memcard_caption_list_end_broken_options_ger, memcard_caption_list_end_broken_options_fra, memcard_caption_list_end_broken_options_spa, memcard_caption_list_end_broken_options_ita, (char *)memcard_caption_list_end_broken_options_jpn, memcard_caption_original_card_missing, memcard_caption_original_card_missing_ger, memcard_caption_original_card_missing_fra, memcard_caption_original_card_missing_spa, memcard_caption_original_card_missing_ita, memcard_caption_original_card_missing_jpn, memcard_caption_delete_query, memcard_caption_delete_query_ger, memcard_caption_delete_query_fra, memcard_caption_delete_query_spa, memcard_caption_delete_query_ita, memcard_caption_delete_query_jpn, memcard_caption_not_memory_card, memcard_caption_not_memory_card_ger, memcard_caption_not_memory_card_fra, memcard_caption_not_memory_card_spa, memcard_caption_not_memory_card_ita, memcard_caption_not_memory_card_jpn, memcard_caption_emblem_not_saved, memcard_caption_emblem_not_saved_ger, memcard_caption_emblem_not_saved_fra, memcard_caption_emblem_not_saved_spa, memcard_caption_emblem_not_saved_ita, memcard_caption_emblem_not_saved_jpn, memcard_caption_overwrite_slot_query, memcard_caption_overwrite_slot_query_ger, memcard_caption_overwrite_slot_query_fra, memcard_caption_overwrite_slot_query_spa, memcard_caption_overwrite_slot_query_ita, memcard_caption_overwrite_slot_query_jpn, memcard_caption_new_create, memcard_caption_new_create_ger, memcard_caption_new_create_fra, memcard_caption_new_create_spa, memcard_caption_new_create_ita, memcard_caption_new_create_jpn, memcard_caption_new_create_do, memcard_caption_new_create_do_ger, memcard_caption_new_create_do_fra, memcard_caption_new_create_do_spa, memcard_caption_new_create_do_ita, memcard_caption_new_create_do_jpn, memcard_caption_new_create_dont, memcard_caption_new_create_dont_ger, memcard_caption_new_create_dont_fra, memcard_caption_new_create_dont_spa, memcard_caption_new_create_dont_ita, memcard_caption_new_create_dont_jpn, memcard_caption_free_space, memcard_caption_free_space_ger, memcard_caption_free_space_fra, memcard_caption_free_space_spa, memcard_caption_free_space_ita, memcard_caption_free_space_jpn, memcard_caption_free_need_space, memcard_caption_free_need_space_ger, memcard_caption_free_need_space_fra, memcard_caption_free_need_space_spa, memcard_caption_free_need_space_ita, memcard_caption_free_need_space_jpn, memcard_caption_broken_file, memcard_caption_broken_file_ger, memcard_caption_broken_file_fra, memcard_caption_broken_file_spa, memcard_caption_broken_file_ita, memcard_caption_broken_file_jpn, memcard_caption_broken_file_del, memcard_caption_broken_file_del_ger, memcard_caption_broken_file_del_fra, memcard_caption_broken_file_del_spa, memcard_caption_broken_file_del_ita, memcard_caption_broken_file_del_jpn
 #if VERSION == VERSION_PAL
-    , pal_data_439AC, pal_data_439BC, pal_data_439D4, pal_data_439E4, pal_data_439F4, pal_data_43A08,
-    pal_data_43A0C, pal_data_43A14, pal_data_43A20, pal_data_43A2C, pal_data_43A34, pal_data_43A40
+    , memcard_caption_access_complete, memcard_caption_access_complete_ger, memcard_caption_access_complete_fra, memcard_caption_access_complete_spa, memcard_caption_access_complete_ita, memcard_caption_access_complete_jpn,
+    memcard_caption_warning, memcard_caption_warning_ger, memcard_caption_warning_fra, memcard_caption_warning_spa, memcard_caption_warning_ita, memcard_caption_warning_jpn
 #endif
 };
 #endif
-static s32 lbl_1_data_3C1E4 = 100;
-static char lbl_1_data_3C1E8[16] = "MEMMODE_SAVE";
-static char lbl_1_data_3C1F8[20] = "MEMMODE_SAVE_SECTOR";
-static char lbl_1_data_3C20C[16] = "MEMMODE_LOAD";
-static char lbl_1_data_3C21C[16] = "MEMMODE_LIST";
-static char lbl_1_data_3C22C[24] = "MEMMODE_LIST_AND_LOAD";
-static char lbl_1_data_3C244[16] = "MEMMODE_DELETE";
-static char lbl_1_data_3C254[16] = "MEMMODE_CHECK";
-static char *lbl_1_data_3C264[8] = {lbl_1_data_3C1E8, lbl_1_data_3C1F8, lbl_1_data_3C20C, lbl_1_data_3C21C, lbl_1_data_3C22C, lbl_1_data_3C244, lbl_1_data_3C254, 0};
-static char lbl_1_data_3C284[12] = "MEMSUB_HALT";
-static char lbl_1_data_3C290[16] = "MEMSUB_ERROR";
-static char lbl_1_data_3C2A0[20] = "MEMSUB_NOSAVE_EXIT";
-static char lbl_1_data_3C2B4[16] = "MEMSUB_MOUNT";
-static char lbl_1_data_3C2C4[16] = "MEMSUB_CHECK";
-static char lbl_1_data_3C2D4[20] = "MEMSUB_FORMAT_QUERY";
-static char lbl_1_data_3C2E8[16] = "MEMSUB_FORMAT";
-static char lbl_1_data_3C2F8[20] = "MEMSUB_GET_SERIAL";
-static char lbl_1_data_3C30C[20] = "MEMSUB_DELETE_TMP";
-static char lbl_1_data_3C320[20] = "MEMSUB_CHECK_FREE";
-static char lbl_1_data_3C334[20] = "MEMSUB_CHECK_EXIST";
-static char lbl_1_data_3C348[24] = "MEMSUB_OVERWRITE_QUERY";
-static char lbl_1_data_3C360[20] = "MEMSUB_DELETE_FILE";
-static char lbl_1_data_3C374[20] = "MEMSUB_CREATE_TMP";
-static char lbl_1_data_3C388[16] = "MEMSUB_GET_STAT";
-static char lbl_1_data_3C398[16] = "MEMSUB_SAVE_TMP";
-static char lbl_1_data_3C3A8[16] = "MEMSUB_SET_STAT";
-static char lbl_1_data_3C3B8[20] = "MEMSUB_DELETE_OLD";
-static char lbl_1_data_3C3CC[16] = "MEMSUB_RENAME";
-static char lbl_1_data_3C3DC[24] = "MEMSUB_CHECK_FREE_LAST";
-static char lbl_1_data_3C3F4[16] = "MEMSUB_SAVE_END";
-static char lbl_1_data_3C404[20] = "MEMSUB_NOLOAD_EXIT";
-static char lbl_1_data_3C418[20] = "MEMSUB_FORMAT_END";
-static char lbl_1_data_3C42C[20] = "MEMSUB_LOAD_FILE";
-static char lbl_1_data_3C440[16] = "MEMSUB_LOAD_END";
-static char lbl_1_data_3C450[16] = "MEMSUB_GET_LIST";
-static char lbl_1_data_3C460[16] = "MEMSUB_LIST_END";
-static char lbl_1_data_3C470[20] = "MEMSUB_NOLIST_EXIT";
-static char lbl_1_data_3C484[20] = "MEMSUB_DELETE_NAME";
-static char lbl_1_data_3C498[20] = "MEMSUB_DELETE_END";
-static char lbl_1_data_3C4AC[20] = "MEMSUB_NODEL_EXIT";
-static char lbl_1_data_3C4C0[24] = "MEMSUB_NOFILE_CHECKFREE";
-static char lbl_1_data_3C4D8[28] = "MEMSUB_NOLOAD_EXIT_NOMSG";
-static char lbl_1_data_3C4F4[24] = "MEMSUB_GET_LIST_MIDDLE";
-static char lbl_1_data_3C50C[20] = "MEMSUB_CHECK_END";
-static char lbl_1_data_3C520[24] = "MEMSUB_GET_LIST_NOBAR";
-static char lbl_1_data_3C538[24] = "MEMSUB_SAVE_SECTOR_TMP";
-static char lbl_1_data_3C550[24] = "MEMSUB_SAVE_HEADER_TMP";
-static char lbl_1_data_3C568[16] = "MEMSUB_ENCODING";
-static char lbl_1_data_3C578[20] = "MEMSUB_ATTRIBUTE";
-static char *lbl_1_data_3C58C[41] = {lbl_1_data_3C284, lbl_1_data_3C290, lbl_1_data_3C2A0, lbl_1_data_3C2B4, lbl_1_data_3C2C4, lbl_1_data_3C2D4, lbl_1_data_3C2E8, lbl_1_data_3C2F8, lbl_1_data_3C30C, lbl_1_data_3C320, lbl_1_data_3C334, lbl_1_data_3C348, lbl_1_data_3C360, lbl_1_data_3C374, lbl_1_data_3C388, lbl_1_data_3C398, lbl_1_data_3C3A8, lbl_1_data_3C3B8, lbl_1_data_3C3CC, lbl_1_data_3C3DC, lbl_1_data_3C3F4, lbl_1_data_3C404, lbl_1_data_3C418, lbl_1_data_3C42C, lbl_1_data_3C440, lbl_1_data_3C450, lbl_1_data_3C460, lbl_1_data_3C470, lbl_1_data_3C484, lbl_1_data_3C498, lbl_1_data_3C4AC, lbl_1_data_3C4C0, lbl_1_data_3C4D8, lbl_1_data_3C4F4, lbl_1_data_3C50C, lbl_1_data_3C520, lbl_1_data_3C538, lbl_1_data_3C550, lbl_1_data_3C568, lbl_1_data_3C578, 0};
+static s32 memcard_message_slide_timer = 100;
+static char memcard_str_memmode_save[16] = "MEMMODE_SAVE";
+static char memcard_str_memmode_save_sector[20] = "MEMMODE_SAVE_SECTOR";
+static char memcard_str_memmode_load[16] = "MEMMODE_LOAD";
+static char memcard_str_memmode_list[16] = "MEMMODE_LIST";
+static char memcard_str_memmode_list_and_load[24] = "MEMMODE_LIST_AND_LOAD";
+static char memcard_str_memmode_delete[16] = "MEMMODE_DELETE";
+static char memcard_str_memmode_check[16] = "MEMMODE_CHECK";
+static char *memcard_mode_names[8] = {memcard_str_memmode_save, memcard_str_memmode_save_sector, memcard_str_memmode_load, memcard_str_memmode_list, memcard_str_memmode_list_and_load, memcard_str_memmode_delete, memcard_str_memmode_check, 0};
+static char memcard_str_memsub_halt[12] = "MEMSUB_HALT";
+static char memcard_str_memsub_error[16] = "MEMSUB_ERROR";
+static char memcard_str_memsub_nosave_exit[20] = "MEMSUB_NOSAVE_EXIT";
+static char memcard_str_memsub_mount[16] = "MEMSUB_MOUNT";
+static char memcard_str_memsub_check[16] = "MEMSUB_CHECK";
+static char memcard_str_memsub_format_query[20] = "MEMSUB_FORMAT_QUERY";
+static char memcard_str_memsub_format[16] = "MEMSUB_FORMAT";
+static char memcard_str_memsub_get_serial[20] = "MEMSUB_GET_SERIAL";
+static char memcard_str_memsub_delete_tmp[20] = "MEMSUB_DELETE_TMP";
+static char memcard_str_memsub_check_free[20] = "MEMSUB_CHECK_FREE";
+static char memcard_str_memsub_check_exist[20] = "MEMSUB_CHECK_EXIST";
+static char memcard_str_memsub_overwrite_query[24] = "MEMSUB_OVERWRITE_QUERY";
+static char memcard_str_memsub_delete_file[20] = "MEMSUB_DELETE_FILE";
+static char memcard_str_memsub_create_tmp[20] = "MEMSUB_CREATE_TMP";
+static char memcard_str_memsub_get_stat[16] = "MEMSUB_GET_STAT";
+static char memcard_str_memsub_save_tmp[16] = "MEMSUB_SAVE_TMP";
+static char memcard_str_memsub_set_stat[16] = "MEMSUB_SET_STAT";
+static char memcard_str_memsub_delete_old[20] = "MEMSUB_DELETE_OLD";
+static char memcard_str_memsub_rename[16] = "MEMSUB_RENAME";
+static char memcard_str_memsub_check_free_last[24] = "MEMSUB_CHECK_FREE_LAST";
+static char memcard_str_memsub_save_end[16] = "MEMSUB_SAVE_END";
+static char memcard_str_memsub_noload_exit[20] = "MEMSUB_NOLOAD_EXIT";
+static char memcard_str_memsub_format_end[20] = "MEMSUB_FORMAT_END";
+static char memcard_str_memsub_load_file[20] = "MEMSUB_LOAD_FILE";
+static char memcard_str_memsub_load_end[16] = "MEMSUB_LOAD_END";
+static char memcard_str_memsub_get_list[16] = "MEMSUB_GET_LIST";
+static char memcard_str_memsub_list_end[16] = "MEMSUB_LIST_END";
+static char memcard_str_memsub_nolist_exit[20] = "MEMSUB_NOLIST_EXIT";
+static char memcard_str_memsub_delete_name[20] = "MEMSUB_DELETE_NAME";
+static char memcard_str_memsub_delete_end[20] = "MEMSUB_DELETE_END";
+static char memcard_str_memsub_nodel_exit[20] = "MEMSUB_NODEL_EXIT";
+static char memcard_str_memsub_nofile_checkfree[24] = "MEMSUB_NOFILE_CHECKFREE";
+static char memcard_str_memsub_noload_exit_nomsg[28] = "MEMSUB_NOLOAD_EXIT_NOMSG";
+static char memcard_str_memsub_get_list_middle[24] = "MEMSUB_GET_LIST_MIDDLE";
+static char memcard_str_memsub_check_end[20] = "MEMSUB_CHECK_END";
+static char memcard_str_memsub_get_list_nobar[24] = "MEMSUB_GET_LIST_NOBAR";
+static char memcard_str_memsub_save_sector_tmp[24] = "MEMSUB_SAVE_SECTOR_TMP";
+static char memcard_str_memsub_save_header_tmp[24] = "MEMSUB_SAVE_HEADER_TMP";
+static char memcard_str_memsub_encoding[16] = "MEMSUB_ENCODING";
+static char memcard_str_memsub_attribute[20] = "MEMSUB_ATTRIBUTE";
+static char *memcard_submode_names[41] = {memcard_str_memsub_halt, memcard_str_memsub_error, memcard_str_memsub_nosave_exit, memcard_str_memsub_mount, memcard_str_memsub_check, memcard_str_memsub_format_query, memcard_str_memsub_format, memcard_str_memsub_get_serial, memcard_str_memsub_delete_tmp, memcard_str_memsub_check_free, memcard_str_memsub_check_exist, memcard_str_memsub_overwrite_query, memcard_str_memsub_delete_file, memcard_str_memsub_create_tmp, memcard_str_memsub_get_stat, memcard_str_memsub_save_tmp, memcard_str_memsub_set_stat, memcard_str_memsub_delete_old, memcard_str_memsub_rename, memcard_str_memsub_check_free_last, memcard_str_memsub_save_end, memcard_str_memsub_noload_exit, memcard_str_memsub_format_end, memcard_str_memsub_load_file, memcard_str_memsub_load_end, memcard_str_memsub_get_list, memcard_str_memsub_list_end, memcard_str_memsub_nolist_exit, memcard_str_memsub_delete_name, memcard_str_memsub_delete_end, memcard_str_memsub_nodel_exit, memcard_str_memsub_nofile_checkfree, memcard_str_memsub_noload_exit_nomsg, memcard_str_memsub_get_list_middle, memcard_str_memsub_check_end, memcard_str_memsub_get_list_nobar, memcard_str_memsub_save_sector_tmp, memcard_str_memsub_save_header_tmp, memcard_str_memsub_encoding, memcard_str_memsub_attribute, 0};
 #if VERSION == VERSION_JPN
-static void *lbl_1_data_3C630[8] = {
-    (void *)fn_1_AD1E4, (void *)fn_1_AEC34, (void *)fn_1_B03A8, (void *)fn_1_B1710, (void *)fn_1_B2770, (void *)fn_1_B38F4,
-    (void *)fn_1_B40B4, 0,
+static void *memcard_mode_start_funcs[8] = {
+    (void *)memcard_start_save_mode, (void *)memcard_start_save_sector_mode, (void *)memcard_start_load_mode, (void *)memcard_start_list_mode, (void *)memcard_start_list_and_load_mode, (void *)memcard_start_delete_mode,
+    (void *)memcard_start_check_mode, 0,
 };
 #else
-static void *lbl_1_data_3C630[8] = {(void *)fn_1_AD1E4, (void *)fn_1_AEC34, (void *)fn_1_B03A8, (void *)fn_1_B1710, (void *)fn_1_B2770, (void *)fn_1_B38F4, (void *)fn_1_B40B4, 0};
+static void *memcard_mode_start_funcs[8] = {(void *)memcard_start_save_mode, (void *)memcard_start_save_sector_mode, (void *)memcard_start_load_mode, (void *)memcard_start_list_mode, (void *)memcard_start_list_and_load_mode, (void *)memcard_start_delete_mode, (void *)memcard_start_check_mode, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *lbl_1_data_3C650[8] = {
-    (void *)fn_1_AD264, (void *)fn_1_AECCC, (void *)fn_1_B03CC, (void *)fn_1_B171C, (void *)fn_1_B277C, (void *)fn_1_B3900,
-    (void *)fn_1_B40C0, 0,
+static void *memcard_mode_update_funcs[8] = {
+    (void *)memcard_update_save_mode, (void *)memcard_update_save_sector_mode, (void *)memcard_update_load_mode, (void *)memcard_update_list_mode, (void *)memcard_update_list_and_load_mode, (void *)memcard_update_delete_mode,
+    (void *)memcard_update_check_mode, 0,
 };
 #else
-static void *lbl_1_data_3C650[8] = {(void *)fn_1_AD264, (void *)fn_1_AECCC, (void *)fn_1_B03CC, (void *)fn_1_B171C, (void *)fn_1_B277C, (void *)fn_1_B3900, (void *)fn_1_B40C0, 0};
+static void *memcard_mode_update_funcs[8] = {(void *)memcard_update_save_mode, (void *)memcard_update_save_sector_mode, (void *)memcard_update_load_mode, (void *)memcard_update_list_mode, (void *)memcard_update_list_and_load_mode, (void *)memcard_update_delete_mode, (void *)memcard_update_check_mode, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *lbl_1_data_3C670[41] = {
-    (void *)fn_1_AAEB0, (void *)fn_1_AAF1C, (void *)fn_1_AB438, (void *)fn_1_AB478, (void *)fn_1_AB598, (void *)fn_1_AB61C,
-    (void *)fn_1_AB75C, (void *)fn_1_AB870, (void *)fn_1_AB8D8, (void *)fn_1_AB98C, (void *)fn_1_ABA9C, (void *)fn_1_ABB24,
-    (void *)fn_1_ABC5C, (void *)fn_1_ABCE8, (void *)fn_1_ABDA8, (void *)fn_1_ABE14, (void *)fn_1_AC294, (void *)fn_1_AC328,
-    (void *)fn_1_AC3DC, (void *)fn_1_AC4B4, (void *)fn_1_AC53C, (void *)fn_1_AC6A8, (void *)fn_1_AC6E0, (void *)fn_1_AC704,
-    (void *)fn_1_AC79C, (void *)fn_1_AC92C, (void *)fn_1_ACA78, (void *)fn_1_AC908, (void *)fn_1_ACE80, (void *)fn_1_ACF30,
-    (void *)fn_1_ACF0C, (void *)fn_1_ABA14, (void *)fn_1_AC6CC, (void *)fn_1_AD09C, (void *)fn_1_ACD04, (void *)fn_1_ACA00,
-    (void *)fn_1_ABF44, (void *)fn_1_AC12C, (void *)fn_1_AD140, (void *)fn_1_AD168, 0,
+static void *memcard_submode_enter_funcs[41] = {
+    (void *)memcard_enter_halt, (void *)memcard_enter_error, (void *)memcard_enter_nosave_exit, (void *)memcard_enter_mount, (void *)memcard_enter_check, (void *)memcard_enter_format_query,
+    (void *)memcard_enter_format, (void *)memcard_enter_get_serial, (void *)memcard_enter_delete_tmp, (void *)memcard_enter_check_free, (void *)memcard_enter_check_exist, (void *)memcard_enter_overwrite_query,
+    (void *)memcard_enter_delete_file, (void *)memcard_enter_create_tmp, (void *)memcard_enter_get_stat, (void *)memcard_enter_save_tmp, (void *)memcard_enter_set_stat, (void *)memcard_enter_delete_old,
+    (void *)memcard_enter_rename, (void *)memcard_enter_check_free_last, (void *)memcard_enter_save_end, (void *)memcard_enter_noload_exit, (void *)memcard_enter_format_end, (void *)memcard_enter_load_file,
+    (void *)memcard_enter_load_end, (void *)memcard_enter_get_list, (void *)memcard_enter_list_end, (void *)memcard_enter_nolist_exit, (void *)memcard_enter_delete_name, (void *)memcard_enter_delete_end,
+    (void *)memcard_enter_nodel_exit, (void *)memcard_enter_nofile_checkfree, (void *)memcard_enter_noload_exit_nomsg, (void *)memcard_enter_get_list_middle, (void *)memcard_enter_check_end, (void *)memcard_enter_get_list_nobar,
+    (void *)memcard_enter_save_sector_tmp, (void *)memcard_enter_save_header_tmp, (void *)memcard_enter_encoding, (void *)memcard_enter_attribute, 0,
 };
 #else
-static void *lbl_1_data_3C670[41] = {(void *)fn_1_AAEB0, (void *)fn_1_AAF1C, (void *)fn_1_AB438, (void *)fn_1_AB478, (void *)fn_1_AB598, (void *)fn_1_AB61C, (void *)fn_1_AB75C, (void *)fn_1_AB870, (void *)fn_1_AB8D8, (void *)fn_1_AB98C, (void *)fn_1_ABA9C, (void *)fn_1_ABB24, (void *)fn_1_ABC5C, (void *)fn_1_ABCE8, (void *)fn_1_ABDA8, (void *)fn_1_ABE14, (void *)fn_1_AC294, (void *)fn_1_AC328, (void *)fn_1_AC3DC, (void *)fn_1_AC4B4, (void *)fn_1_AC53C, (void *)fn_1_AC6A8, (void *)fn_1_AC6E0, (void *)fn_1_AC704, (void *)fn_1_AC79C, (void *)fn_1_AC92C, (void *)fn_1_ACA78, (void *)fn_1_AC908, (void *)fn_1_ACE80, (void *)fn_1_ACF30, (void *)fn_1_ACF0C, (void *)fn_1_ABA14, (void *)fn_1_AC6CC, (void *)fn_1_AD09C, (void *)fn_1_ACD04, (void *)fn_1_ACA00, (void *)fn_1_ABF44, (void *)fn_1_AC12C, (void *)fn_1_AD140, (void *)fn_1_AD168, 0};
+static void *memcard_submode_enter_funcs[41] = {(void *)memcard_enter_halt, (void *)memcard_enter_error, (void *)memcard_enter_nosave_exit, (void *)memcard_enter_mount, (void *)memcard_enter_check, (void *)memcard_enter_format_query, (void *)memcard_enter_format, (void *)memcard_enter_get_serial, (void *)memcard_enter_delete_tmp, (void *)memcard_enter_check_free, (void *)memcard_enter_check_exist, (void *)memcard_enter_overwrite_query, (void *)memcard_enter_delete_file, (void *)memcard_enter_create_tmp, (void *)memcard_enter_get_stat, (void *)memcard_enter_save_tmp, (void *)memcard_enter_set_stat, (void *)memcard_enter_delete_old, (void *)memcard_enter_rename, (void *)memcard_enter_check_free_last, (void *)memcard_enter_save_end, (void *)memcard_enter_noload_exit, (void *)memcard_enter_format_end, (void *)memcard_enter_load_file, (void *)memcard_enter_load_end, (void *)memcard_enter_get_list, (void *)memcard_enter_list_end, (void *)memcard_enter_nolist_exit, (void *)memcard_enter_delete_name, (void *)memcard_enter_delete_end, (void *)memcard_enter_nodel_exit, (void *)memcard_enter_nofile_checkfree, (void *)memcard_enter_noload_exit_nomsg, (void *)memcard_enter_get_list_middle, (void *)memcard_enter_check_end, (void *)memcard_enter_get_list_nobar, (void *)memcard_enter_save_sector_tmp, (void *)memcard_enter_save_header_tmp, (void *)memcard_enter_encoding, (void *)memcard_enter_attribute, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *lbl_1_data_3C714[41] = {
-    (void *)fn_1_AAF18, (void *)fn_1_AB434, (void *)fn_1_AB458, (void *)fn_1_AB4F4, (void *)fn_1_AB5CC, (void *)fn_1_AB64C,
-    (void *)fn_1_AB7C4, (void *)fn_1_AB880, (void *)fn_1_AB93C, (void *)fn_1_AB99C, (void *)fn_1_ABAAC, (void *)fn_1_ABB4C,
-    (void *)fn_1_ABC98, (void *)fn_1_ABD58, (void *)fn_1_ABDB8, (void *)fn_1_ABE88, (void *)fn_1_AC2D8, (void *)fn_1_AC38C,
-    (void *)fn_1_AC464, (void *)fn_1_AC4C4, (void *)fn_1_AC6A4, (void *)fn_1_AC6C8, (void *)fn_1_AC700, (void *)fn_1_AC74C,
-    (void *)fn_1_AC904, (void *)fn_1_AC960, (void *)fn_1_ACD00, (void *)fn_1_AC928, (void *)fn_1_ACEBC, (void *)fn_1_AD098,
-    (void *)fn_1_ACF2C, (void *)fn_1_ABA24, (void *)fn_1_AC6DC, (void *)fn_1_AD0A0, (void *)fn_1_ACE7C, (void *)fn_1_ACA1C,
-    (void *)fn_1_AC000, (void *)fn_1_AC188, (void *)fn_1_AD164, (void *)fn_1_AD1AC, 0,
+static void *memcard_submode_update_funcs[41] = {
+    (void *)memcard_update_halt, (void *)memcard_update_error, (void *)memcard_update_nosave_exit, (void *)memcard_update_mount, (void *)memcard_update_check, (void *)memcard_update_format_query,
+    (void *)memcard_update_format, (void *)memcard_update_get_serial, (void *)memcard_update_delete_tmp, (void *)memcard_update_check_free, (void *)memcard_update_check_exist, (void *)memcard_update_overwrite_query,
+    (void *)memcard_update_delete_file, (void *)memcard_update_create_tmp, (void *)memcard_update_get_stat, (void *)memcard_update_save_tmp, (void *)memcard_update_set_stat, (void *)memcard_update_delete_old,
+    (void *)memcard_update_rename, (void *)memcard_update_check_free_last, (void *)memcard_update_save_end, (void *)memcard_update_noload_exit, (void *)memcard_update_format_end, (void *)memcard_update_load_file,
+    (void *)memcard_update_load_end, (void *)memcard_update_get_list, (void *)memcard_update_list_end, (void *)memcard_update_nolist_exit, (void *)memcard_update_delete_name, (void *)memcard_update_delete_end,
+    (void *)memcard_update_nodel_exit, (void *)memcard_update_nofile_checkfree, (void *)memcard_update_noload_exit_nomsg, (void *)memcard_update_get_list_middle, (void *)memcard_update_check_end, (void *)memcard_update_get_list_nobar,
+    (void *)memcard_update_save_sector_tmp, (void *)memcard_update_save_header_tmp, (void *)memcard_update_encoding, (void *)memcard_update_attribute, 0,
 };
 #else
-static void *lbl_1_data_3C714[41] = {(void *)fn_1_AAF18, (void *)fn_1_AB434, (void *)fn_1_AB458, (void *)fn_1_AB4F4, (void *)fn_1_AB5CC, (void *)fn_1_AB64C, (void *)fn_1_AB7C4, (void *)fn_1_AB880, (void *)fn_1_AB93C, (void *)fn_1_AB99C, (void *)fn_1_ABAAC, (void *)fn_1_ABB4C, (void *)fn_1_ABC98, (void *)fn_1_ABD58, (void *)fn_1_ABDB8, (void *)fn_1_ABE88, (void *)fn_1_AC2D8, (void *)fn_1_AC38C, (void *)fn_1_AC464, (void *)fn_1_AC4C4, (void *)fn_1_AC6A4, (void *)fn_1_AC6C8, (void *)fn_1_AC700, (void *)fn_1_AC74C, (void *)fn_1_AC904, (void *)fn_1_AC960, (void *)fn_1_ACD00, (void *)fn_1_AC928, (void *)fn_1_ACEBC, (void *)fn_1_AD098, (void *)fn_1_ACF2C, (void *)fn_1_ABA24, (void *)fn_1_AC6DC, (void *)fn_1_AD0A0, (void *)fn_1_ACE7C, (void *)fn_1_ACA1C, (void *)fn_1_AC000, (void *)fn_1_AC188, (void *)fn_1_AD164, (void *)fn_1_AD1AC, 0};
+static void *memcard_submode_update_funcs[41] = {(void *)memcard_update_halt, (void *)memcard_update_error, (void *)memcard_update_nosave_exit, (void *)memcard_update_mount, (void *)memcard_update_check, (void *)memcard_update_format_query, (void *)memcard_update_format, (void *)memcard_update_get_serial, (void *)memcard_update_delete_tmp, (void *)memcard_update_check_free, (void *)memcard_update_check_exist, (void *)memcard_update_overwrite_query, (void *)memcard_update_delete_file, (void *)memcard_update_create_tmp, (void *)memcard_update_get_stat, (void *)memcard_update_save_tmp, (void *)memcard_update_set_stat, (void *)memcard_update_delete_old, (void *)memcard_update_rename, (void *)memcard_update_check_free_last, (void *)memcard_update_save_end, (void *)memcard_update_noload_exit, (void *)memcard_update_format_end, (void *)memcard_update_load_file, (void *)memcard_update_load_end, (void *)memcard_update_get_list, (void *)memcard_update_list_end, (void *)memcard_update_nolist_exit, (void *)memcard_update_delete_name, (void *)memcard_update_delete_end, (void *)memcard_update_nodel_exit, (void *)memcard_update_nofile_checkfree, (void *)memcard_update_noload_exit_nomsg, (void *)memcard_update_get_list_middle, (void *)memcard_update_check_end, (void *)memcard_update_get_list_nobar, (void *)memcard_update_save_sector_tmp, (void *)memcard_update_save_header_tmp, (void *)memcard_update_encoding, (void *)memcard_update_attribute, 0};
 #endif
 /* lbl_1_data_3C8E0..3CB50: jump table (compiler-generated) */
 /* lbl_1_data_3CB68..3CC04: jump table (compiler-generated) */
 /* lbl_1_data_3CC0C..3CDE0: jump table (compiler-generated) */
 /* lbl_1_data_3CEF4..3CF18: jump table (compiler-generated) */
 
-void fn_1_AA590(void)
+void memcard_init(void)
 {
 
     int i;
-    CardTask *e = lbl_1_bss_716C8;
-    lbl_1_bss_71808 = 0;
-    lbl_1_bss_7180C = 1;
+    CardTask *e = memcard_slots;
+    memcard_draw_count = 0;
+    memcard_enabled = 1;
     for (i = 0; i < 2; i++, e++) {
         e->workArea = 0;
         e->work = 0;
         e->chan = i;
-        e->unk_2 = 0xff; e->unk_3 = 0xff; e->unk_4 = 0xff; e->unk_5 = 0xff; e->unk_6 = 0xff;
-        e->mounted = 0;
-        e->unk_8 = -1;
-        e->unk_A = -1;
+        e->mode = 0xff; e->submode_request = 0xff; e->submode = 0xff; e->prev_submode = 0xff; e->retry_submode = 0xff;
+        e->detached = 0;
+        e->message_row = -1;
+        e->sub_message_row = -1;
         e->startBytes = 0;
-        e->unk_34 = 0.0f;
+        e->prev_progress = 0.0f;
         e->progress = 0.0f;
         e->flags = 0;
-        e->unk_1 = -3;
-        e->unk_2B = -3;
+        e->probe_result = -3;
+        e->prev_probe_result = -3;
         e->freeBlocks = -1;
         e->freeFiles = -1;
-        e->time = 0;
-        e->unk_50 = 0;
+        e->game_card_serial = 0;
+        e->has_game_card_serial = 0;
     }
-    lbl_1_bss_71810 = lbl_1_bss_716C8[0];
-    lbl_1_bss_71810.chan = 2;
-    lbl_1_bss_718B0 = 0xff;
-    lbl_1_bss_718B1 = 5;
-    lbl_1_bss_718B2 = 0xff;
-    lbl_1_bss_718B4 = 0;
-    lbl_1_bss_718B8 = 0;
-    lbl_1_bss_718B9 = 0;
-    lbl_1_bss_718BC = 0;
-    fn_1_C3378();
-    lbl_1_bss_718C0 = (SaveRaceSelect *)lbl_1_bss_718E0.unk_55C2;
-    lbl_1_data_3C1E4 = 100;
-    lbl_1_bss_772C0[0] = -1;
-    lbl_1_bss_772C0[1] = -1;
+    memcard_pending_request = memcard_slots[0];
+    memcard_pending_request.chan = 2;
+    memcard_pad_port = 0xff;
+    memcard_last_slot = 5;
+    memcard_slot_cursor = 0xff;
+    memcard_last_result = 0;
+    memcard_succeeded = 0;
+    memcard_corrupt_file = 0;
+    memcard_file_menu_wave_frames = 0;
+    memcard_reset_game_data();
+    memcard_race_settings = (SaveRaceSelect *)memcard_game_data.race_settings;
+    memcard_message_slide_timer = 100;
+    memcard_shown_message_rows[0] = -1;
+    memcard_shown_message_rows[1] = -1;
 }
-#undef lbl_1_data_3C1E4
 
-void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param) {
+void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
     CardTask *entry;
     s32 has0;
     s32 has1;
     s32 v;
 
-    if (param->file == 1) {
+    if (param->file_type == 1) {
         slot = 0;
     }
     switch (slot) {
     case 0:
     case 1:
-        entry = lbl_1_bss_716C8;
-        lbl_1_bss_718B1 = slot;
+        entry = memcard_slots;
+        memcard_last_slot = slot;
         entry += slot;
         break;
     case 4:
-        if (lbl_1_bss_718B1 == 0 || lbl_1_bss_718B1 == 1) {
-            entry = lbl_1_bss_716C8;
-            entry += lbl_1_bss_718B1;
+        if (memcard_last_slot == 0 || memcard_last_slot == 1) {
+            entry = memcard_slots;
+            entry += memcard_last_slot;
             break;
         }
         {
-            CardTask *pair = lbl_1_bss_716C8;
-            has0 = pair[0].unk_1 != -3;
-            has1 = pair[1].unk_1 != -3;
+            CardTask *pair = memcard_slots;
+            has0 = pair[0].probe_result != -3;
+            has1 = pair[1].probe_result != -3;
             if (has0 && !has1) {
-                lbl_1_bss_718B1 = 0;
+                memcard_last_slot = 0;
                 entry = pair;
                 break;
             }
         }
         if (has1 && !has0) {
-            lbl_1_bss_718B1 = 1;
-            entry = lbl_1_bss_716C8;
+            memcard_last_slot = 1;
+            entry = memcard_slots;
             entry += 1;
             break;
         }
-        lbl_1_bss_718B1 = 0;
+        memcard_last_slot = 0;
         /* fallthrough */
     case 2:
     use_extra:
-        lbl_1_bss_718B2 = 2;
-        entry = &lbl_1_bss_71810;
+        memcard_slot_cursor = 2;
+        entry = &memcard_pending_request;
         break;
     case 3:
-        if (lbl_1_bss_718B1 == 0 || lbl_1_bss_718B1 == 1) {
-            entry = lbl_1_bss_716C8;
-            entry += lbl_1_bss_718B1;
+        if (memcard_last_slot == 0 || memcard_last_slot == 1) {
+            entry = memcard_slots;
+            entry += memcard_last_slot;
             break;
         }
         goto use_extra; /* fzgx-allow: S1 case 3 shares case 2's tail; retail jumps into it rather than duplicating the block */
     }
 
-    entry->work = ((void *)fn_1_4630(__OSCurrHeap, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
-    if (param->file == 0) {
+    entry->work = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
+    if (param->file_type == 0) {
         param->flags = 4;
     }
     entry->work->flags = param->flags;
-    entry->work->unk_0 = param->file;
-    entry->work->kind = &lbl_1_rodata_4AE0[param->file];
+    entry->work->file_type = param->file_type;
+    entry->work->kind = &memcard_file_types[param->file_type];
     {
         CardWork *obj = entry->work;
-        v = obj->kind->unk_44;
+        v = obj->kind->transfer_offset;
         if (v == -1) {
-            obj->unk_E0 = 0;
+            obj->transfer_offset = 0;
         } else {
-            obj->unk_E0 = v;
+            obj->transfer_offset = v;
         }
     }
-    entry->unk_2 = kind;
-    lbl_1_bss_718B8 = 0;
-    lbl_1_bss_718B9 = 0;
-    lbl_1_bss_772C8[0] = 0;
+    entry->mode = mode;
+    memcard_succeeded = 0;
+    memcard_corrupt_file = 0;
+    memcard_saving_file_name[0] = 0;
 
-    if (kind == 6) {
+    if (mode == 6) {
         s32 i;
         entry->work->flags |= 0x20;
         entry->work->buffer = param->buffer;
         for (i = 0; i < 0x7F; i++) {
-            CardDeleteEntry *sub = &((CardDeleteEntry *)entry->work->buffer)[i];
-            if (sub->unk_0 != 0) {
-                sub->kind = &lbl_1_rodata_4AE0[sub->file];
-                sub->unk_2C = 0;
+            MemcardCheckEntry *sub = &((MemcardCheckEntry *)entry->work->buffer)[i];
+            if (sub->used != 0) {
+                sub->kind = &memcard_file_types[sub->file];
+                sub->found = 0;
             }
         }
-    } else if (kind == 3 || kind == 4) {
+    } else if (mode == 3 || mode == 4) {
         entry->work->flags |= 0x20;
-        entry->work->unk_E8 = param->unk_20;
+        entry->work->file_types = param->file_types;
         entry->work->buffer = param->buffer;
-        lbl_1_bss_716C0 = 0;
-    } else if (kind == 5) {
+        memcard_buffers_swapped = 0;
+    } else if (mode == 5) {
         entry->work->flags |= 0x20;
         strcpy((void *)entry->work->fileName, (void *)entry->work->kind->name);
         strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
         strcat((void *)entry->work->fileName, (void *)((char *)((u8 *)".dat")));
     } else {
         CardWork *obj = entry->work;
-        u32 size = obj->kind->unk_40;
+        u32 size = obj->kind->data_size;
         if (size == 0) {
             obj->flags |= 0x20;
             entry->work->dataSize = param->size;
             entry->work->size = (param->size + 0x405F) & ~0x1FFF;
-            entry->work->unk_E4 = entry->work->size;
+            entry->work->transfer_size = entry->work->size;
             strcpy((void *)entry->work->fileName, (void *)entry->work->kind->name);
             strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
-            if (kind == 0) {
-                strcpy((void *)lbl_1_bss_772C8, (void *)entry->work->fileName);
+            if (mode == 0) {
+                strcpy((void *)memcard_saving_file_name, (void *)entry->work->fileName);
             }
             if (entry->work->flags & 0x1000) {
                 strcpy((void *)entry->work->newName, (void *)entry->work->kind->name);
-                strncat(entry->work->newName, param->old_name, 0x1F - ((unsigned long)strlen(entry->work->newName)));
+                strncat(entry->work->newName, param->new_name, 0x1F - ((unsigned long)strlen(entry->work->newName)));
             }
             entry->work->buffer = param->buffer;
         } else {
             obj->dataSize = size;
-            entry->work->size = (entry->work->kind->unk_40 + 0x405F) & ~0x1FFF;
-            if (entry->work->kind->unk_44 != -1) {
-                entry->work->unk_E4 = entry->work->kind->unk_48;
+            entry->work->size = (entry->work->kind->data_size + 0x405F) & ~0x1FFF;
+            if (entry->work->kind->transfer_offset != -1) {
+                entry->work->transfer_size = entry->work->kind->transfer_size;
             } else {
-                entry->work->unk_E4 = entry->work->size;
+                entry->work->transfer_size = entry->work->size;
             }
             strcpy((void *)entry->work->fileName, (void *)entry->work->kind->name);
-            if (kind == 0) {
-                strcpy((void *)lbl_1_bss_772C8, (void *)entry->work->fileName);
+            if (mode == 0) {
+                strcpy((void *)memcard_saving_file_name, (void *)entry->work->fileName);
             }
-            entry->work->buffer = fn_1_45D0(__OSCurrHeap, entry->work->size, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x3A8));
-            fn_80008BEC(entry->work->buffer, 0, entry->work->size);
+            entry->work->buffer = alloc_from_heap(__OSCurrHeap, entry->work->size, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x3A8));
+            mem_util_set(entry->work->buffer, 0, entry->work->size);
         }
     }
 
-    ((DriverFunc *)(((u8 *)lbl_1_data_3C630)))[kind](param, entry);
+    ((MemcardStartFunc *)(((u8 *)memcard_mode_start_funcs)))[mode](param, entry);
 }
 
-static inline int fn_1_AAB98_confirm(void) {
-    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
+static inline int memcard_poll_slot_confirm(void) {
+    if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
         sound_se_play_always(0xA9011100);
         return 1;
     }
     return 0;
 }
 
-static inline void fn_1_AAB98_setTone(CardTask *e) {
-    switch (e->unk_2) {
+static inline void memcard_request_exit_submode(CardTask *e) {
+    switch (e->mode) {
     case 2:
-        e->unk_3 = 0x20;
+        e->submode_request = 0x20;
         break;
     case 0:
     case 1:
-        e->unk_3 = 2;
+        e->submode_request = 2;
         break;
     case 3:
     case 4:
-        e->unk_3 = 0x1B;
+        e->submode_request = 0x1B;
         break;
     case 5:
-        e->unk_3 = 0x1E;
+        e->submode_request = 0x1E;
         break;
     }
 }
 
-static inline int fn_1_AAB98_tick(CardTask *e) {
+static inline int memcard_wait_confirm_delay(CardTask *e) {
     if (!(e->flags & 1)) {
-        e->unk_28 = 12;
+        e->delay_timer = 12;
         e->flags |= 1;
         return 0;
     }
-    if (e->unk_28 > 0) {
-        e->unk_28--;
+    if (e->delay_timer > 0) {
+        e->delay_timer--;
         return 0;
     }
     return 1;
 }
 
-static inline void fn_1_AAB98_clear(CardTask *e) {
-    e->unk_4 = 0xFF;
-    e->unk_5 = 0xFF;
-    e->unk_6 = 0xFF;
-    e->mounted = 0;
-    e->unk_8 = -1;
-    e->unk_A = -1;
+static inline void memcard_reset_slot_state(CardTask *e) {
+    e->submode = 0xFF;
+    e->prev_submode = 0xFF;
+    e->retry_submode = 0xFF;
+    e->detached = 0;
+    e->message_row = -1;
+    e->sub_message_row = -1;
     e->startBytes = 0;
-    e->unk_34 = 0.0f;
+    e->prev_progress = 0.0f;
     e->progress = 0.0f;
     e->flags &= ~4;
     e->freeBlocks = -1;
     e->freeFiles = -1;
 }
 
-static inline void fn_1_AAB98_commit(void) {
-    CardTask *e = &lbl_1_bss_716C8[lbl_1_bss_718B2];
-    CardTask *cur = &lbl_1_bss_71810;
+static inline void memcard_commit_slot_select(void) {
+    CardTask *e = &memcard_slots[memcard_slot_cursor];
+    CardTask *cur = &memcard_pending_request;
 
-    e->unk_2 = cur->unk_2;
-    e->unk_3 = cur->unk_3;
-    e->unk_4 = 0xFF;
-    e->unk_5 = 0xFF;
-    e->unk_6 = 0xFF;
-    e->mounted = 0;
-    lbl_1_bss_718B1 = lbl_1_bss_718B2;
+    e->mode = cur->mode;
+    e->submode_request = cur->submode_request;
+    e->submode = 0xFF;
+    e->prev_submode = 0xFF;
+    e->retry_submode = 0xFF;
+    e->detached = 0;
+    memcard_last_slot = memcard_slot_cursor;
     e->work = cur->work;
-    if (lbl_1_bss_77308 == 2) {
+    if (memcard_slot_answer == 2) {
         e->flags |= 4;
         if (e->work != NULL) {
             e->work->flags &= ~4;
@@ -2247,53 +2234,53 @@ static inline void fn_1_AAB98_commit(void) {
     }
     cur->work->flags &= ~2;
     cur->work = NULL;
-    cur->unk_2 = 0xFF;
-    cur->unk_3 = 0xFF;
-    fn_1_AAB98_clear(&lbl_1_bss_71810);
-    lbl_1_bss_718B2 = 0xFF;
+    cur->mode = 0xFF;
+    cur->submode_request = 0xFF;
+    memcard_reset_slot_state(&memcard_pending_request);
+    memcard_slot_cursor = 0xFF;
 }
 
-void fn_1_AAB98(void) {
+void memcard_update_slot_select(void) {
     u8 idx;
-    int active;
+    int is_game_file;
     GamePad *input;
 
-    idx = lbl_1_bss_718B1;
-    active = 0;
-    if (idx == 0 && lbl_1_bss_716C8[0].work != NULL) {
-        if (((lbl_1_bss_716C8))[0].work->unk_0 == 1) {
-            active = 1;
+    idx = memcard_last_slot;
+    is_game_file = 0;
+    if (idx == 0 && memcard_slots[0].work != NULL) {
+        if (((memcard_slots))[0].work->file_type == 1) {
+            is_game_file = 1;
         } else {
-            active = 0;
+            is_game_file = 0;
         }
     }
 
-    if (idx == 0 && active) {
-        lbl_1_bss_77308 = 1;
-        lbl_1_bss_718B2 = 0;
-    } else if (lbl_1_bss_77308 == 0) {
-        input = &lbl_1_bss_9F8[0];
-        if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && lbl_1_bss_718B2 == 1) {
+    if (idx == 0 && is_game_file) {
+        memcard_slot_answer = 1;
+        memcard_slot_cursor = 0;
+    } else if (memcard_slot_answer == 0) {
+        input = &pad_buttons[0];
+        if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && memcard_slot_cursor == 1) {
             sound_se_play_always(0xA9011300);
-            lbl_1_bss_718B2 = 0;
-        } else if ((((input->repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) &&
-                   lbl_1_bss_718B2 == 0) {
+            memcard_slot_cursor = 0;
+        } else if ((((input->repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) &&
+                   memcard_slot_cursor == 0) {
             sound_se_play_always(0xA9011300);
-            lbl_1_bss_718B2 = 1;
+            memcard_slot_cursor = 1;
         }
-        lbl_1_bss_77308 = fn_1_AAB98_confirm();
+        memcard_slot_answer = memcard_poll_slot_confirm();
     }
 
-    switch (lbl_1_bss_77308) {
+    switch (memcard_slot_answer) {
     case 2:
-        fn_1_AAB98_setTone(&lbl_1_bss_71810);
-        lbl_1_bss_718B2 = 0;
+        memcard_request_exit_submode(&memcard_pending_request);
+        memcard_slot_cursor = 0;
         /* fallthrough */
     case 1:
-        if (lbl_1_bss_77308 == 1 && !fn_1_AAB98_tick(&lbl_1_bss_71810)) {
+        if (memcard_slot_answer == 1 && !memcard_wait_confirm_delay(&memcard_pending_request)) {
             break;
         }
-        fn_1_AAB98_commit();
+        memcard_commit_slot_select();
         break;
     case 0:
     default:
@@ -2301,170 +2288,170 @@ void fn_1_AAB98(void) {
     }
 }
 
-static char lbl_1_data_3C7CC[12] = "F-ZERO GX";
-static char lbl_1_data_3C7D8[12] = "./memcard/";
-static char lbl_1_data_3C7E4[8] = "sys.bin";
-static char lbl_1_data_3C7EC[12] = "sys_e.bin";
+static char memcard_str_fzero_gx[12] = "F-ZERO GX";
+static char memcard_str_path_memcard_dir[12] = "./memcard/";
+static char memcard_str_sys_bin[8] = "sys.bin";
+static char memcard_str_sys_e_bin[12] = "sys_e.bin";
 #if VERSION == VERSION_PAL
-static char pal_data_44B98[] = "sys_g.bin";
-static char pal_data_44BA4[] = "gho_e.bin";
-static char pal_data_44BB0[] = "gho_g.bin";
-static char pal_data_44BBC[] = "gar_e.bin";
-static char pal_data_44BC8[] = "gar_g.bin";
-static char pal_data_44BD4[] = "emb_e.bin";
-static char pal_data_44BE0[] = "emb_g.bin";
-static char pal_data_44BEC[] = "rep_e.bin";
-static char pal_data_44BF8[] = "rep_g.bin";
-static char pal_data_44C04[] = "sys_f.bin";
-static char pal_data_44C10[] = "gho_f.bin";
-static char pal_data_44C1C[] = "gar_f.bin";
-static char pal_data_44C28[] = "emb_f.bin";
-static char pal_data_44C34[] = "rep_f.bin";
-static char pal_data_44C40[] = "sys_s.bin";
-static char pal_data_44C4C[] = "gho_s.bin";
-static char pal_data_44C58[] = "gar_s.bin";
-static char pal_data_44C64[] = "emb_s.bin";
-static char pal_data_44C70[] = "rep_s.bin";
-static char pal_data_44C7C[] = "sys_i.bin";
-static char pal_data_44C88[] = "gho_i.bin";
-static char pal_data_44C94[] = "gar_i.bin";
-static char pal_data_44CA0[] = "emb_i.bin";
-static char pal_data_44CAC[] = "rep_i.bin";
+static char memcard_str_pal_sys_g_bin[] = "sys_g.bin";
+static char memcard_str_pal_gho_e_bin[] = "gho_e.bin";
+static char memcard_str_pal_gho_g_bin[] = "gho_g.bin";
+static char memcard_str_pal_gar_e_bin[] = "gar_e.bin";
+static char memcard_str_pal_gar_g_bin[] = "gar_g.bin";
+static char memcard_str_pal_emb_e_bin[] = "emb_e.bin";
+static char memcard_str_pal_emb_g_bin[] = "emb_g.bin";
+static char memcard_str_pal_rep_e_bin[] = "rep_e.bin";
+static char memcard_str_pal_rep_g_bin[] = "rep_g.bin";
+static char memcard_str_pal_sys_f_bin[] = "sys_f.bin";
+static char memcard_str_pal_gho_f_bin[] = "gho_f.bin";
+static char memcard_str_pal_gar_f_bin[] = "gar_f.bin";
+static char memcard_str_pal_emb_f_bin[] = "emb_f.bin";
+static char memcard_str_pal_rep_f_bin[] = "rep_f.bin";
+static char memcard_str_pal_sys_s_bin[] = "sys_s.bin";
+static char memcard_str_pal_gho_s_bin[] = "gho_s.bin";
+static char memcard_str_pal_gar_s_bin[] = "gar_s.bin";
+static char memcard_str_pal_emb_s_bin[] = "emb_s.bin";
+static char memcard_str_pal_rep_s_bin[] = "rep_s.bin";
+static char memcard_str_pal_sys_i_bin[] = "sys_i.bin";
+static char memcard_str_pal_gho_i_bin[] = "gho_i.bin";
+static char memcard_str_pal_gar_i_bin[] = "gar_i.bin";
+static char memcard_str_pal_emb_i_bin[] = "emb_i.bin";
+static char memcard_str_pal_rep_i_bin[] = "rep_i.bin";
 #endif
-static char lbl_1_data_3C7F8[24] = "DVDOpen: cannot open.\n";
-static char lbl_1_data_3C810[24] = "avDVDRead: cannot read";
+static char memcard_str_dvd_cannot_open[24] = "DVDOpen: cannot open.\n";
+static char memcard_str_dvd_cannot_read[24] = "avDVDRead: cannot read";
 
 #if VERSION == VERSION_PAL
-/* GFZP01 only: USA inlines this header/banner loader at six sites (fn_1_AD264 x5, fn_1_AECCC); PAL calls it and picks the localized file by language. */
-static void fn_1_AB4F4_pal(CardTask *a) {
+/* GFZP01 only: USA inlines this header/banner loader at six sites (memcard_update_save_mode x5, memcard_update_save_sector_mode); PAL calls it and picks the localized file by language. */
+static void memcard_build_file_header(CardTask *a) {
     DVDFileInfo info;
     char path[0x40];
-    const MemcardKind *node = a->work->kind;
+    const MemcardFileType *kind = a->work->kind;
 
-    a->work->buffer->type = a->work->unk_0;
-    a->work->buffer->version = node->unk_3E;
-    strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-    strcpy(path, lbl_1_data_3C7D8);
-    if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-        strcat(path, lbl_1_data_3C7EC);
+    a->work->buffer->type = a->work->file_type;
+    a->work->buffer->version = kind->version;
+    strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+    strcpy(path, memcard_str_path_memcard_dir);
+    if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+        strcat(path, memcard_str_sys_e_bin);
     } else {
-        strcat(path, node->file);
+        strcat(path, kind->file);
     }
-    if (lbl_801A66B4 != 0) {
-        strcpy(path, lbl_1_data_3C7D8);
+    if (main_language != 0) {
+        strcpy(path, memcard_str_path_memcard_dir);
     }
-    if (lbl_801A66B4 == 1) {
-        if (strcmp(node->file, lbl_1_data_3C7EC) == 0) {
-            strcat(path, pal_data_44B98);
+    if (main_language == 1) {
+        if (strcmp(kind->file, memcard_str_sys_e_bin) == 0) {
+            strcat(path, memcard_str_pal_sys_g_bin);
         }
-         else if (strcmp(node->file, pal_data_44BA4) == 0) {
-            strcat(path, pal_data_44BB0);
+         else if (strcmp(kind->file, memcard_str_pal_gho_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gho_g_bin);
         }
-         else if (strcmp(node->file, pal_data_44BBC) == 0) {
-            strcat(path, pal_data_44BC8);
+         else if (strcmp(kind->file, memcard_str_pal_gar_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gar_g_bin);
         }
-         else if (strcmp(node->file, pal_data_44BD4) == 0) {
-            strcat(path, pal_data_44BE0);
+         else if (strcmp(kind->file, memcard_str_pal_emb_e_bin) == 0) {
+            strcat(path, memcard_str_pal_emb_g_bin);
         }
-         else if (strcmp(node->file, pal_data_44BEC) == 0) {
-            strcat(path, pal_data_44BF8);
+         else if (strcmp(kind->file, memcard_str_pal_rep_e_bin) == 0) {
+            strcat(path, memcard_str_pal_rep_g_bin);
         }
-    } else if (lbl_801A66B4 == 2) {
-        if (strcmp(node->file, lbl_1_data_3C7EC) == 0) {
-            strcat(path, pal_data_44C04);
+    } else if (main_language == 2) {
+        if (strcmp(kind->file, memcard_str_sys_e_bin) == 0) {
+            strcat(path, memcard_str_pal_sys_f_bin);
         }
-         else if (strcmp(node->file, pal_data_44BA4) == 0) {
-            strcat(path, pal_data_44C10);
+         else if (strcmp(kind->file, memcard_str_pal_gho_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gho_f_bin);
         }
-         else if (strcmp(node->file, pal_data_44BBC) == 0) {
-            strcat(path, pal_data_44C1C);
+         else if (strcmp(kind->file, memcard_str_pal_gar_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gar_f_bin);
         }
-         else if (strcmp(node->file, pal_data_44BD4) == 0) {
-            strcat(path, pal_data_44C28);
+         else if (strcmp(kind->file, memcard_str_pal_emb_e_bin) == 0) {
+            strcat(path, memcard_str_pal_emb_f_bin);
         }
-         else if (strcmp(node->file, pal_data_44BEC) == 0) {
-            strcat(path, pal_data_44C34);
+         else if (strcmp(kind->file, memcard_str_pal_rep_e_bin) == 0) {
+            strcat(path, memcard_str_pal_rep_f_bin);
         }
-    } else if (lbl_801A66B4 == 3) {
-        if (strcmp(node->file, lbl_1_data_3C7EC) == 0) {
-            strcat(path, pal_data_44C40);
+    } else if (main_language == 3) {
+        if (strcmp(kind->file, memcard_str_sys_e_bin) == 0) {
+            strcat(path, memcard_str_pal_sys_s_bin);
         }
-         else if (strcmp(node->file, pal_data_44BA4) == 0) {
-            strcat(path, pal_data_44C4C);
+         else if (strcmp(kind->file, memcard_str_pal_gho_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gho_s_bin);
         }
-         else if (strcmp(node->file, pal_data_44BBC) == 0) {
-            strcat(path, pal_data_44C58);
+         else if (strcmp(kind->file, memcard_str_pal_gar_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gar_s_bin);
         }
-         else if (strcmp(node->file, pal_data_44BD4) == 0) {
-            strcat(path, pal_data_44C64);
+         else if (strcmp(kind->file, memcard_str_pal_emb_e_bin) == 0) {
+            strcat(path, memcard_str_pal_emb_s_bin);
         }
-         else if (strcmp(node->file, pal_data_44BEC) == 0) {
-            strcat(path, pal_data_44C70);
+         else if (strcmp(kind->file, memcard_str_pal_rep_e_bin) == 0) {
+            strcat(path, memcard_str_pal_rep_s_bin);
         }
-    } else if (lbl_801A66B4 == 4) {
-        if (strcmp(node->file, lbl_1_data_3C7EC) == 0) {
-            strcat(path, pal_data_44C7C);
+    } else if (main_language == 4) {
+        if (strcmp(kind->file, memcard_str_sys_e_bin) == 0) {
+            strcat(path, memcard_str_pal_sys_i_bin);
         }
-         else if (strcmp(node->file, pal_data_44BA4) == 0) {
-            strcat(path, pal_data_44C88);
+         else if (strcmp(kind->file, memcard_str_pal_gho_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gho_i_bin);
         }
-         else if (strcmp(node->file, pal_data_44BBC) == 0) {
-            strcat(path, pal_data_44C94);
+         else if (strcmp(kind->file, memcard_str_pal_gar_e_bin) == 0) {
+            strcat(path, memcard_str_pal_gar_i_bin);
         }
-         else if (strcmp(node->file, pal_data_44BD4) == 0) {
-            strcat(path, pal_data_44CA0);
+         else if (strcmp(kind->file, memcard_str_pal_emb_e_bin) == 0) {
+            strcat(path, memcard_str_pal_emb_i_bin);
         }
-         else if (strcmp(node->file, pal_data_44BEC) == 0) {
-            strcat(path, pal_data_44CAC);
+         else if (strcmp(kind->file, memcard_str_pal_rep_e_bin) == 0) {
+            strcat(path, memcard_str_pal_rep_i_bin);
         }
     }
     if (!DVDOpen(path, &info)) {
-        OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+        OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
     }
     if (a->work->flags & 0x20) {
-        if (fn_80006354(&info, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-            OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+        if (disc_read_sync(&info, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+            OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
         }
     } else {
-        if (fn_80006354(&info, a->work->buffer->banner, 0x2000, 0) == 0) {
-            OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+        if (disc_read_sync(&info, a->work->buffer->banner, 0x2000, 0) == 0) {
+            OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
         }
     }
     DVDClose(&info);
 }
 #endif
 
-void fn_1_AAEB0(CardTask *arg0) {
-    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", arg0->chan, arg0->work->result, lbl_1_data_3C58C[arg0->unk_5]);
+void memcard_enter_halt(CardTask *card_slot) {
+    OSReport("%1d Wrong Submode.\nresult: %d\nsubmode:%s\n", card_slot->chan, card_slot->work->result, memcard_submode_names[card_slot->prev_submode]);
     OSPanic("memcard.c", MC_LINE(1322), "halt.\n");
 }
 
-// fn_1_AAF18: empty in retail (single blr).
+// memcard_update_halt: empty in retail (single blr).
 
-void fn_1_AAF18(void) {
+void memcard_update_halt(void) {
 }
 
-void fn_1_AAF1C(CardTask *obj)
+void memcard_enter_error(CardTask *obj)
 {
 switch (obj->work->result) {
 case -2:
-obj->unk_8 = 1;
+obj->message_row = 1;
 break;
 case -3:
-obj->unk_8 = 0;
+obj->message_row = 0;
 break;
 case -6:
 case -5:
-obj->unk_8 = MC_RAW(0x20);
+obj->message_row = MC_RAW(0x20);
 break;
 case -0xd:
-obj->unk_8 = MC_RAW(0x21);
+obj->message_row = MC_RAW(0x21);
 break;
 case -8:
 switch (obj->work->kind->caption) {
 case MC_RAW(0x50):
 default:
-obj->unk_8 = MC_RAW(0x2b);
+obj->message_row = MC_RAW(0x2b);
 break;
 case MC_RAW(0x4F):
 case MC_RAW(0x51):
@@ -2475,7 +2462,7 @@ case 0x59:
 #else
 case MC_RAW(0x54):
 #endif
-obj->unk_8 = MC_RAW(0x2a);
+obj->message_row = MC_RAW(0x2a);
 break;
 }
 break;
@@ -2483,7 +2470,7 @@ case -9:
 switch (obj->work->kind->caption) {
 case MC_RAW(0x50):
 default:
-obj->unk_8 = MC_RAW(0x2d);
+obj->message_row = MC_RAW(0x2d);
 break;
 case MC_RAW(0x4F):
 case MC_RAW(0x51):
@@ -2494,66 +2481,66 @@ case 0x59:
 #else
 case MC_RAW(0x54):
 #endif
-obj->unk_8 = MC_RAW(0x2c);
+obj->message_row = MC_RAW(0x2c);
 break;
 }
 break;
 case -4:
-obj->unk_8 = MC_RAW(0x38);
+obj->message_row = MC_RAW(0x38);
 break;
 case -0x7b:
-obj->unk_8 = MC_RAW(0x37);
+obj->message_row = MC_RAW(0x37);
 break;
 case -0x7c:
-obj->unk_8 = MC_RAW(0x36);
+obj->message_row = MC_RAW(0x36);
 break;
 case -0x7d:
-obj->unk_8 = MC_RAW(0x2f);
+obj->message_row = MC_RAW(0x2f);
 break;
 case -0x7e:
-obj->unk_8 = MC_RAW(0x29);
+obj->message_row = MC_RAW(0x29);
 break;
 case -0x7f:
-obj->unk_8 = MC_RAW(0x1f);
+obj->message_row = MC_RAW(0x1f);
 break;
 case -0x77:
-if (lbl_1_bss_960 == 3) {
-obj->unk_8 = MC_RAW(0x4d);
+if (mode_current == 3) {
+obj->message_row = MC_RAW(0x4d);
 } else {
-obj->unk_8 = MC_RAW(0x4c);
+obj->message_row = MC_RAW(0x4c);
 }
 break;
 case -0x80:
-obj->unk_8 = 2;
+obj->message_row = 2;
 break;
 case -0x7a:
-obj->unk_8 = 3;
+obj->message_row = 3;
 break;
 default:
 OSReport("result: %d\n", obj->work->result);
 OSPanic("memcard.c", MC_LINE(0x5a3), "Wrong error occured.\n");
 break;
 }
-switch (obj->unk_2) {
+switch (obj->mode) {
 case 2:
 switch (obj->work->flags & 0xc03) {
 case 0x802:
-obj->unk_A = 0xf;
+obj->sub_message_row = 0xf;
 break;
 case 3:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 1:
-obj->unk_A = 4;
+obj->sub_message_row = 4;
 break;
 case 2:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 0x400:
-obj->unk_A = 0x15;
+obj->sub_message_row = 0x15;
 break;
 default:
-obj->unk_A = 4;
+obj->sub_message_row = 4;
 break;
 }
 break;
@@ -2561,19 +2548,19 @@ case 0:
 case 1:
 switch (obj->work->flags & 0x403) {
 case 3:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 1:
-obj->unk_A = 5;
+obj->sub_message_row = 5;
 break;
 case 2:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 0x400:
-obj->unk_A = 0x16;
+obj->sub_message_row = 0x16;
 break;
 default:
-obj->unk_A = 5;
+obj->sub_message_row = 5;
 break;
 }
 break;
@@ -2581,60 +2568,60 @@ case 3:
 case 4:
 switch (obj->work->flags & 0x403) {
 case 0x800:
-obj->unk_A = 0xf;
+obj->sub_message_row = 0xf;
 break;
 case 3:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 1:
-obj->unk_A = 6;
+obj->sub_message_row = 6;
 break;
 case 2:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 0x400:
-obj->unk_A = 0x17;
+obj->sub_message_row = 0x17;
 break;
 default:
-obj->unk_A = 6;
+obj->sub_message_row = 6;
 break;
 }
 break;
 case 5:
 switch (obj->work->flags & 0x403) {
 case 3:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 1:
-obj->unk_A = 7;
+obj->sub_message_row = 7;
 break;
 case 2:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 0x400:
-obj->unk_A = 0x18;
+obj->sub_message_row = 0x18;
 break;
 default:
-obj->unk_A = 7;
+obj->sub_message_row = 7;
 break;
 }
 break;
 case 6:
 switch (obj->work->flags & 0x403) {
 case 3:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 1:
-obj->unk_A = 8;
+obj->sub_message_row = 8;
 break;
 case 2:
-obj->unk_A = 0xe;
+obj->sub_message_row = 0xe;
 break;
 case 0x400:
-obj->unk_A = 0x19;
+obj->sub_message_row = 0x19;
 break;
 default:
-obj->unk_A = 8;
+obj->sub_message_row = 8;
 break;
 }
 break;
@@ -2647,89 +2634,89 @@ obj->work->flags &= ~4;
 obj->work->timeout = 0;
 }
 
-// fn_1_AB434: empty in retail (single blr).
+// memcard_update_error: empty in retail (single blr).
 
-void fn_1_AB434(void) {
+void memcard_update_error(void) {
 }
 
-void fn_1_AB438(CardTask *data) {
-    data->unk_8 = 30;
-    data->unk_A = 14;
+void memcard_enter_nosave_exit(CardTask *data) {
+    data->message_row = 30;
+    data->sub_message_row = 14;
     data->flags |= 4;
 }
 
-// fn_1_AB458: empty in retail (single blr).
+// memcard_update_nosave_exit: empty in retail (single blr).
 
-void fn_1_AB458(void) {
+void memcard_update_nosave_exit(void) {
 }
 
-void fn_1_AB45C(int index) {
-    lbl_1_bss_716C8[index].mounted = 1;
+void memcard_detach_callback(int index) {
+    memcard_slots[index].detached = 1;
 }
 
 /* VIEWS */
-void fn_1_AB478(CardTask *obj) {
-    obj->workArea = fn_1_45D0(__OSCurrHeap, 0xA000,
+void memcard_enter_mount(CardTask *obj) {
+    obj->workArea = alloc_from_heap(__OSCurrHeap, 0xA000,
                            (void *)"memcard.c", MC_LINE(0x657));
     obj->work->timeout = 0x12c;
-    obj->mounted = 0;
-    CARDMountAsync(obj->chan, obj->workArea, (CARDCallback)fn_1_AB45C, 0);
+    obj->detached = 0;
+    CARDMountAsync(obj->chan, obj->workArea, (CARDCallback)memcard_detach_callback, 0);
 }
 
-void fn_1_AB4F4(CardTask *arg) {
+void memcard_update_mount(CardTask *task) {
     int status;
 
-    status = CARDGetResultCode(arg->chan);
-    arg->work->result = status;
-    if (arg->work->result == -3 && arg->unk_1 == -2) {
-        arg->work->result = arg->unk_1;
+    status = CARDGetResultCode(task->chan);
+    task->work->result = status;
+    if (task->work->result == -3 && task->probe_result == -2) {
+        task->work->result = task->probe_result;
     }
 #if VERSION == VERSION_PAL
-    if (arg->work->result != -1) {
-        while (CARDGetSerialNo(arg->chan, &arg->serial) == -1) {
+    if (task->work->result != -1) {
+        while (CARDGetSerialNo(task->chan, &task->serial) == -1) {
         }
     }
 #elif VERSION == VERSION_USA
-    if (arg->work->result != -1 &&
-        CARDGetSerialNo(arg->chan, &arg->serial)) {
-        arg->serial = 0;
+    if (task->work->result != -1 &&
+        CARDGetSerialNo(task->chan, &task->serial)) {
+        task->serial = 0;
     }
 #endif
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_AB598(CardTask *arg) {
-    arg->work->timeout = 300;
-    CARDCheckAsync(arg->chan, 0);
+void memcard_enter_check(CardTask *task) {
+    task->work->timeout = 300;
+    CARDCheckAsync(task->chan, 0);
 }
 
-// fn_1_AB5CC: main_rel .text:0x000AB5CC size 0x50
+// memcard_update_check: main_rel .text:0x000AB5CC size 0x50
 
 // Load byte from arg, call CARDGetResultCode, store result at struct offset 0x4, clear offset 0x2 if not -1.
 
-void fn_1_AB5CC(CardTask *arg) {
-    u8 byte_val = arg->chan;
+void memcard_update_check(CardTask *task) {
+    u8 byte_val = task->chan;
     int result = CARDGetResultCode(byte_val);
 
-    CardWork *s = arg->work;
+    CardWork *s = task->work;
     s->result = result;
 
-    s = arg->work;
+    s = task->work;
     if (s->result != -1) {
         s->timeout = 0;
     }
 }
 
-void fn_1_AB61C(CardTask *arg) {
-    CardWork *state = arg->work;
+void memcard_enter_format_query(CardTask *task) {
+    CardWork *state = task->work;
     state->selection = 1;
-    arg->unk_8 = -1;
-    arg->unk_A = -1;
-    arg->flags = arg->flags & 0xFE;
+    task->message_row = -1;
+    task->sub_message_row = -1;
+    task->flags = task->flags & 0xFE;
 #if VERSION != VERSION_JPN
-    arg->flags = 0;
+    task->flags = 0;
 #endif
 }
 
@@ -2737,253 +2724,253 @@ void fn_1_AB61C(CardTask *arg) {
 
 #define DATA_A9011100 0xA9011100
 
-void fn_1_AB64C(CardTask *arg) {
+void memcard_update_format_query(CardTask *task) {
     CardWork *state;
     s32 value;
 
-    if ((arg->flags & 1) == 0) {
-        state = arg->work;
-        if ((PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) != 0 ||
-             PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0) != 0) &&
+    if ((task->flags & 1) == 0) {
+        state = task->work;
+        if ((PAD_BIT(pad_buttons[0].repeat.buttons, 0) != 0 ||
+             PAD_BIT(pad_buttons[0].repeat.analog, 0) != 0) &&
             state->selection == 1) {
             sound_se_play_always(DATA_A9011300);
             state->selection = 0;
         /* Volatile prevents the compiler from reusing the first status read. */
-        } else if ((PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) != 0 ||
-                    PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1) != 0) &&
+        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, 1) != 0 ||
+                    PAD_BIT(pad_buttons[0].repeat.analog, 1) != 0) &&
                    state->selection == 0) {
             sound_se_play_always(DATA_A9011300);
             state->selection = 1;
         }
 
-        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) != 0) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) != 0) {
             sound_se_play_always(DATA_A9011100);
             value = 1;
         } else {
             value = 0;
         }
-        state = arg->work;
+        state = task->work;
         state->result = value;
-        state = arg->work;
+        state = task->work;
         if (state->result == 2) {
             state->selection = 1;
         }
     }
 }
 
-// fn_1_AB75C: main_rel .text:0x000AB75C size 0x68
+// memcard_enter_format: main_rel .text:0x000AB75C size 0x68
 
-void fn_1_AB75C(CardTask *arg) {
-    arg->work->timeout = 0x12c;
-    arg->startBytes = CARDGetXferredBytes(arg->chan);
-    arg->progress = 0.0f;
-    arg->flags |= 2;
-    CARDFormatAsync(arg->chan, 0);
+void memcard_enter_format(CardTask *task) {
+    task->work->timeout = 0x12c;
+    task->startBytes = CARDGetXferredBytes(task->chan);
+    task->progress = 0.0f;
+    task->flags |= 2;
+    CARDFormatAsync(task->chan, 0);
 }
 
-void fn_1_AB7C4(CardTask *arg) {
-    arg->work->result = CARDGetResultCode(arg->chan);
-    arg->progress = (s32)(CARDGetXferredBytes(arg->chan) - arg->startBytes) / 40960.0f;
-    if (arg->work->result != -1) {
-        arg->flags &= ~2;
-        arg->work->timeout = 0;
-        arg->flags &= ~16;
+void memcard_update_format(CardTask *task) {
+    task->work->result = CARDGetResultCode(task->chan);
+    task->progress = (s32)(CARDGetXferredBytes(task->chan) - task->startBytes) / 40960.0f;
+    if (task->work->result != -1) {
+        task->flags &= ~2;
+        task->work->timeout = 0;
+        task->flags &= ~16;
     }
 }
 
-// fn_1_AB870: main_rel .text:0x000AB870 size 0x10
+// memcard_enter_get_serial: main_rel .text:0x000AB870 size 0x10
 
-void fn_1_AB870(CardTask *arg) {
-    arg->work->timeout = 0x12c;
+void memcard_enter_get_serial(CardTask *task) {
+    task->work->timeout = 0x12c;
 }
 
-// fn_1_AB880: main_rel .text:0x000AB880 size 0x58
+// memcard_update_get_serial: main_rel .text:0x000AB880 size 0x58
 
-void fn_1_AB880(CardTask *arg) {
-    CardWork *s = arg->work;
-    int result = CARDGetSerialNo(arg->chan, (u64 *)((u8 *)s + 0x18));
+void memcard_update_get_serial(CardTask *task) {
+    CardWork *s = task->work;
+    int result = CARDGetSerialNo(task->chan, (u64 *)((u8 *)s + 0x18));
 
-    s = arg->work;
+    s = task->work;
     s->result = result;
 
-    s = arg->work;
+    s = task->work;
     if (s->result != -1) {
         s->timeout = 0;
     }
 }
 
-void fn_1_AB8D8(CardTask *arg) {
+void memcard_enter_delete_tmp(CardTask *task) {
     char data[0x40];
 
-    strcpy(data, arg->work->fileName);
+    strcpy(data, task->work->fileName);
     strcat(data, ".000");
-    ((u16 *)arg->work)[1] = 0x12c;
-    CARDDeleteAsync(arg->chan, data, 0);
+    ((u16 *)task->work)[1] = 0x12c;
+    CARDDeleteAsync(task->chan, data, 0);
 }
 
-// fn_1_AB93C: main_rel .text:0x000AB93C size 0x50
+// memcard_update_delete_tmp: main_rel .text:0x000AB93C size 0x50
 
-void fn_1_AB93C(CardTask *arg) {
-    u8 byte_val = arg->chan;
+void memcard_update_delete_tmp(CardTask *task) {
+    u8 byte_val = task->chan;
     int result = CARDGetResultCode(byte_val);
 
-    CardWork *s = arg->work;
+    CardWork *s = task->work;
     s->result = result;
 
-    s = arg->work;
+    s = task->work;
     if (s->result != -1) {
         s->timeout = 0;
     }
 }
 
-void fn_1_AB98C(CardTask *arg) {
-    arg->work->timeout = 300;
+void memcard_enter_check_free(CardTask *task) {
+    task->work->timeout = 300;
 }
 
-void fn_1_AB99C(CardTask *arg) {
-    s32 result = CARDFreeBlocks(arg->chan, &arg->work->freeBytes,
-        &arg->work->freeFiles);
-    arg->work->result = result;
-    if (arg->work->result == 0) {
-        arg->work->flags |= 0x80;
+void memcard_update_check_free(CardTask *task) {
+    s32 result = CARDFreeBlocks(task->chan, &task->work->freeBytes,
+        &task->work->freeFiles);
+    task->work->result = result;
+    if (task->work->result == 0) {
+        task->work->flags |= 0x80;
     }
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
-    }
-}
-
-void fn_1_ABA14(CardTask *arg) {
-    arg->work->timeout = 0x12c;
-}
-
-void fn_1_ABA24(CardTask *arg) {
-    s32 result = CARDFreeBlocks(arg->chan, &arg->work->freeBytes,
-        &arg->work->freeFiles);
-    arg->work->result = result;
-    if (arg->work->result == 0) {
-        arg->work->flags |= 0x80;
-    }
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_ABA9C(CardTask *arg) {
-    arg->work->timeout = 0x12c;
+void memcard_enter_nofile_checkfree(CardTask *task) {
+    task->work->timeout = 0x12c;
 }
 
-void fn_1_ABAAC(CardTask *arg) {
+void memcard_update_nofile_checkfree(CardTask *task) {
+    s32 result = CARDFreeBlocks(task->chan, &task->work->freeBytes,
+        &task->work->freeFiles);
+    task->work->result = result;
+    if (task->work->result == 0) {
+        task->work->flags |= 0x80;
+    }
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
+    }
+}
+
+void memcard_enter_check_exist(CardTask *task) {
+    task->work->timeout = 0x12c;
+}
+
+void memcard_update_check_exist(CardTask *task) {
     char local[0x40];
 
-    strcpy(local, arg->work->fileName);
+    strcpy(local, task->work->fileName);
     strcat(local, ".dat");
-    arg->work->result =
-        CARDOpen(arg->chan, local, &arg->fileInfo);
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+    task->work->result =
+        CARDOpen(task->chan, local, &task->fileInfo);
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_ABB24(CardTask *arg) {
-    arg->work->selection = 1;
-    arg->unk_8 = -1;
-    arg->unk_A = -1;
-    arg->flags &= 0xfe;
+void memcard_enter_overwrite_query(CardTask *task) {
+    task->work->selection = 1;
+    task->message_row = -1;
+    task->sub_message_row = -1;
+    task->flags &= 0xfe;
 }
 #undef DATA_A9011300
 #undef DATA_A9011100
 
 /* VIEWS */
-/* lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
+/* pad_buttons: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
 
-void fn_1_ABB4C(CardTask *arg) {
+void memcard_update_overwrite_query(CardTask *task) {
 CardWork *state;
 s32 value;
-if ((arg->flags & 1) == 0) {
-state = arg->work;
-if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_10 & 1) != 0 ||
-(((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_12 & 1) != 0) &&
+if ((task->flags & 1) == 0) {
+state = task->work;
+if (((((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_buttons & 1) != 0 ||
+(((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_analog & 1) != 0) &&
 state->selection == 1) {
 sound_se_play_always(0xA9011300 );
 state->selection = 0;
 /* Volatile prevents the compiler from reusing the first status read. */
-} else if ((((*((u16 *)&((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_10) >> 1) & 1) != 0 ||
-((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_12 >> 1) & 1) != 0) &&
+} else if ((((*((u16 *)&((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_buttons) >> 1) & 1) != 0 ||
+((((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_analog >> 1) & 1) != 0) &&
 state->selection == 0) {
 sound_se_play_always(0xA9011300 );
 state->selection = 1;
 }
-if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_8 >> 8) & 1) != 0) {
+if (((((GamePadOverwriteQuery *)&pad_buttons[0])->pressed_buttons >> 8) & 1) != 0) {
 sound_se_play_always(0xA9011100 );
 value = 1;
 } else {
 value = 0;
 }
-state = arg->work;
+state = task->work;
 state->result = value;
-state = arg->work;
+state = task->work;
 if (state->result == 2) {
 state->selection = 1;
 }
 }
 }
 
-void fn_1_ABC5C(CardTask *arg) {
+void memcard_enter_delete_file(CardTask *task) {
     CardTask *state;
 
-    state = (CardTask *)arg;
+    state = (CardTask *)task;
     state->work->timeout = 0x12c;
-    CARDFastDeleteAsync(arg->chan, arg->fileInfo.fileNo, 0);
+    CARDFastDeleteAsync(task->chan, task->fileInfo.fileNo, 0);
 }
 
-void fn_1_ABC98(CardTask *arg) {
-    arg->work->result = CARDGetResultCode(arg->chan);
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+void memcard_update_delete_file(CardTask *task) {
+    task->work->result = CARDGetResultCode(task->chan);
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_ABCE8(CardTask *arg) {
+void memcard_enter_create_tmp(CardTask *task) {
     char local[0x40];
 
-    strcpy(local, arg->work->fileName);
+    strcpy(local, task->work->fileName);
     strcat(local, ".000");
-    arg->work->timeout = 0x12c;
-    CARDCreateAsync(arg->chan, local, (u32)arg->work->size,
-        &arg->fileInfo, 0);
+    task->work->timeout = 0x12c;
+    CARDCreateAsync(task->chan, local, (u32)task->work->size,
+        &task->fileInfo, 0);
 }
 
-void fn_1_ABD58(CardTask *arg) {
-    arg->work->result = CARDGetResultCode(arg->chan);
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+void memcard_update_create_tmp(CardTask *task) {
+    task->work->result = CARDGetResultCode(task->chan);
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_ABDA8(CardTask *arg) {
-    arg->work->timeout = 0x12c;
+void memcard_enter_get_stat(CardTask *task) {
+    task->work->timeout = 0x12c;
 }
 
-// Loads the payload into its result buffer and clears the stale offset on success.
+// Read the status of the file and clear the timeout when the card has answered.
 
-void fn_1_ABDB8(CardTask *arg) {
-    arg->work->result =
-        CARDGetStatus(arg->chan, arg->fileInfo.fileNo, &arg->work->stat);
-    if (arg->work->result != -1) {
-        arg->work->timeout = 0;
+void memcard_update_get_stat(CardTask *task) {
+    task->work->result =
+        CARDGetStatus(task->chan, task->fileInfo.fileNo, &task->work->stat);
+    if (task->work->result != -1) {
+        task->work->timeout = 0;
     }
 }
 
-void fn_1_ABE14(CardTask *arg) {
-    arg->work->timeout = 300;
-    arg->startBytes = ((s32)CARDGetXferredBytes(arg->chan));
-    arg->progress = 0.0f;
-    arg->flags |= 2;
-    CARDWriteAsync(&arg->fileInfo, arg->work->buffer, arg->work->size, 0, 0);
+void memcard_enter_save_tmp(CardTask *task) {
+    task->work->timeout = 300;
+    task->startBytes = ((s32)CARDGetXferredBytes(task->chan));
+    task->progress = 0.0f;
+    task->flags |= 2;
+    CARDWriteAsync(&task->fileInfo, task->work->buffer, task->work->size, 0, 0);
 }
 
-void fn_1_ABE88(void *arg0) {
-    CardTask *obj = (CardTask *)arg0;
+void memcard_update_save_tmp(void *card_slot) {
+    CardTask *obj = (CardTask *)card_slot;
     obj->work->result = CARDGetResultCode(obj->chan);
     obj->progress = (f32)(s32)(CARDGetXferredBytes(obj->chan) - obj->startBytes) / (u32)(obj->work->size + 0x2000);
     if ((s32)obj->work->result != -1) {
@@ -2992,39 +2979,39 @@ void fn_1_ABE88(void *arg0) {
     }
 }
 
-void fn_1_ABF44(CardTask *arg) {
-    char work[0x40];
+void memcard_enter_save_sector_tmp(CardTask *task) {
+    char path[0x40];
     s32 value;
     u8 *data;
     s32 aligned;
 
-    arg->work->timeout = 300;
-    strcpy(work, arg->work->fileName);
-    strcat(work, ".dat");
-    value = CARDOpen(arg->chan, work, &arg->fileInfo);
-    arg->work->result = value;
-    arg->startBytes = CARDGetXferredBytes(arg->chan);
-    arg->progress = 0.0f;
-    arg->flags |= 2;
-    data = (u8 *)arg->work->buffer + arg->work->kind->unk_44;
-    aligned = (arg->work->kind->unk_48 + 0x1fff) & ~0x1fff;
-    CARDWriteAsync(&arg->fileInfo, data, aligned,
-                arg->work->kind->unk_44, 0);
+    task->work->timeout = 300;
+    strcpy(path, task->work->fileName);
+    strcat(path, ".dat");
+    value = CARDOpen(task->chan, path, &task->fileInfo);
+    task->work->result = value;
+    task->startBytes = CARDGetXferredBytes(task->chan);
+    task->progress = 0.0f;
+    task->flags |= 2;
+    data = (u8 *)task->work->buffer + task->work->kind->transfer_offset;
+    aligned = (task->work->kind->transfer_size + 0x1fff) & ~0x1fff;
+    CARDWriteAsync(&task->fileInfo, data, aligned,
+                task->work->kind->transfer_offset, 0);
 }
 
-void fn_1_AC000(CardTask *target) {
+void memcard_update_save_sector_tmp(CardTask *target) {
     f32 numerator;
     f32 denominator;
     f32 ratio;
 
     target->work->result = CARDGetResultCode(target->chan);
 
-    ratio = ((target->work->kind->unk_48 + 0x1fff) & ~0x1fff);
-    denominator = (((target->work->kind->unk_48 + 0x1fff) & ~0x1fff) + 0x4000);
+    ratio = ((target->work->kind->transfer_size + 0x1fff) & ~0x1fff);
+    denominator = (((target->work->kind->transfer_size + 0x1fff) & ~0x1fff) + 0x4000);
     ratio = ratio / denominator;
 
     numerator = (s32)(CARDGetXferredBytes(target->chan) - target->startBytes);
-    denominator = (((target->work->kind->unk_48 + 0x1fff) & ~0x1fff) + 0x2000);
+    denominator = (((target->work->kind->transfer_size + 0x1fff) & ~0x1fff) + 0x2000);
     target->progress = ratio * numerator / denominator;
 
     if (target->work->result != -1 && target->work->result != 0) {
@@ -3033,20 +3020,20 @@ void fn_1_AC000(CardTask *target) {
     }
 }
 
-// Initializes the request state, records the backing resource, and starts its transfer.
+// Set the timeout, note the bytes transferred so far and write the header of the temporary file.
 
-void fn_1_AC12C(CardTask *request) {
-    request->work->timeout = 300;
-    request->startBytes = CARDGetXferredBytes(request->chan);
-    CARDWriteAsync(&request->fileInfo, request->work->buffer, 0x4000, 0, 0);
+void memcard_enter_save_header_tmp(CardTask *task) {
+    task->work->timeout = 300;
+    task->startBytes = CARDGetXferredBytes(task->chan);
+    CARDWriteAsync(&task->fileInfo, task->work->buffer, 0x4000, 0, 0);
 }
 
 /* VIEWS */
-void fn_1_AC188(CardTask *target) {
+void memcard_update_save_header_tmp(CardTask *target) {
     f32 fraction;
     int rounded;
 
-    rounded = (target->work->kind->unk_48 + 0x1fff) & ~0x1fff;
+    rounded = (target->work->kind->transfer_size + 0x1fff) & ~0x1fff;
     fraction = (u32)rounded;
     fraction = fraction / (u32)(rounded + 0x4000);
     target->work->result = CARDGetResultCode(target->chan);
@@ -3058,19 +3045,19 @@ void fn_1_AC188(CardTask *target) {
     }
 }
 
-void fn_1_AC294(CardTask *target) {
+void memcard_enter_set_stat(CardTask *target) {
     target->work->timeout = 300;
     CARDSetStatusAsync(target->chan, target->fileInfo.fileNo, &target->work->stat, 0);
 }
 
-void fn_1_AC2D8(CardTask *target) {
+void memcard_update_set_stat(CardTask *target) {
     target->work->result = CARDGetResultCode(target->chan);
     if (target->work->result != -1) {
         target->work->timeout = 0;
     }
 }
 
-void fn_1_AC328(CardTask *target) {
+void memcard_enter_delete_old(CardTask *target) {
     char data[0x40];
 
     strcpy(data, target->work->fileName);
@@ -3079,37 +3066,37 @@ void fn_1_AC328(CardTask *target) {
     CARDDeleteAsync(target->chan, data, 0);
 }
 
-void fn_1_AC38C(CardTask *target) {
+void memcard_update_delete_old(CardTask *target) {
     target->work->result = CARDGetResultCode(target->chan);
     if (target->work->result != -1) {
         target->work->timeout = 0;
     }
 }
 
-void fn_1_AC3DC(CardTask *target) {
-    char data1[0x40];
-    char data2[0x40];
+void memcard_enter_rename(CardTask *target) {
+    char old_file_name[0x40];
+    char new_file_name[0x40];
 
-    strcpy(data1, target->work->fileName);
-    strcpy(data2, target->work->fileName);
-    strcat(data1, ".000");
-    strcat(data2, ".dat");
+    strcpy(old_file_name, target->work->fileName);
+    strcpy(new_file_name, target->work->fileName);
+    strcat(old_file_name, ".000");
+    strcat(new_file_name, ".dat");
     target->work->timeout = 300;
-    CARDRenameAsync(target->chan, data1, data2, 0);
+    CARDRenameAsync(target->chan, old_file_name, new_file_name, 0);
 }
 
-void fn_1_AC464(CardTask *target) {
+void memcard_update_rename(CardTask *target) {
     target->work->result = CARDGetResultCode(target->chan);
     if (target->work->result != -1) {
         target->work->timeout = 0;
     }
 }
 
-void fn_1_AC4B4(CardTask *target) {
+void memcard_enter_check_free_last(CardTask *target) {
     target->work->timeout = 300;
 }
 
-void fn_1_AC4C4(CardTask *target) {
+void memcard_update_check_free_last(CardTask *target) {
     target->work->result =
         CARDFreeBlocks(target->chan, (s32 *)&target->work->freeBytes, (s32 *)&target->work->freeFiles);
     if (target->work->result == 0) {
@@ -3120,99 +3107,99 @@ void fn_1_AC4C4(CardTask *target) {
     }
 }
 
-void fn_1_AC53C(CardTask *arg0) {
-    MemcardFile *temp_r4;
-    MemcardFile *temp_r5_2;
-    CardWork *card;
-    CardWork *card_2;
-    CardWork *card_3;
-    CardWork *card_4;
+void memcard_enter_save_end(CardTask *card_slot) {
+    MemcardFile *spare_buffer;
+    MemcardFile *swap_buffer;
+    CardWork *work;
+    CardWork *status_work;
+    CardWork *buffer_work;
+    CardWork *swap_work;
 
-    if (arg0->workArea != 0) {
+    if (card_slot->workArea != 0) {
         do {
 
-        } while (CARDUnmount(arg0->chan) == -1);
-        fn_1_46B4(__OSCurrHeap, arg0->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
-        arg0->mounted = 0;
-        arg0->workArea = NULL;
-        card = arg0->work;
-        card->serialLo = 0;
-        card->serialHi = 0;
+        } while (CARDUnmount(card_slot->chan) == -1);
+        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        card_slot->detached = 0;
+        card_slot->workArea = NULL;
+        work = card_slot->work;
+        work->serialLo = 0;
+        work->serialHi = 0;
     }
-    card_2 = arg0->work;
-    if (card_2->flags & 0x80) {
-        arg0->freeBlocks = (s32)card_2->freeBytes / 8192;
-        arg0->freeFiles = arg0->work->freeFiles;
+    status_work = card_slot->work;
+    if (status_work->flags & 0x80) {
+        card_slot->freeBlocks = (s32)status_work->freeBytes / 8192;
+        card_slot->freeFiles = card_slot->work->freeFiles;
     }
-    card_3 = arg0->work;
-    if (!(card_3->flags & 0x20)) {
-        fn_1_46B4(__OSCurrHeap, card_3->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+    buffer_work = card_slot->work;
+    if (!(buffer_work->flags & 0x20)) {
+        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
-    if (arg0->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
-            card_4 = arg0->work;
-            temp_r5_2 = card_4->buffer;
-            card_4->buffer = card_4->verifyBuffer;
-            card_4->verifyBuffer = temp_r5_2;
-            lbl_1_bss_716C0 = 0;
+    if (card_slot->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
+            swap_work = card_slot->work;
+            swap_buffer = swap_work->buffer;
+            swap_work->buffer = swap_work->fileBuffer;
+            swap_work->fileBuffer = swap_buffer;
+            memcard_buffers_swapped = 0;
         }
-        temp_r4 = arg0->work->verifyBuffer;
-        if (temp_r4 != 0) {
-            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
-            arg0->work->verifyBuffer = NULL;
+        spare_buffer = card_slot->work->fileBuffer;
+        if (spare_buffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            card_slot->work->fileBuffer = NULL;
         }
     }
-    arg0->unk_8 = MC_RAW(0x30);
-    arg0->unk_A = 0xE;
-    arg0->flags |= 4;
+    card_slot->message_row = MC_RAW(0x30);
+    card_slot->sub_message_row = 0xE;
+    card_slot->flags |= 4;
 }
 
-// fn_1_AC6A4: empty in retail (single blr).
+// memcard_update_save_end: empty in retail (single blr).
 
-void fn_1_AC6A4(void) {
+void memcard_update_save_end(void) {
 }
 
-void fn_1_AC6A8(CardTask *data) {
-    data->unk_8 = MC_RAW(0x33);
-    data->unk_A = 0xe;
+void memcard_enter_noload_exit(CardTask *data) {
+    data->message_row = MC_RAW(0x33);
+    data->sub_message_row = 0xe;
     data->flags |= 4;
 }
 
-// fn_1_AC6C8: empty in retail (single blr).
+// memcard_update_noload_exit: empty in retail (single blr).
 
-void fn_1_AC6C8(void) {
+void memcard_update_noload_exit(void) {
 }
 
-void fn_1_AC6CC(CardTask *self) {
+void memcard_enter_noload_exit_nomsg(CardTask *self) {
     self->flags |= 4;
 }
 
-// fn_1_AC6DC: empty in retail (single blr).
+// memcard_update_noload_exit_nomsg: empty in retail (single blr).
 
-void fn_1_AC6DC(void) {
+void memcard_update_noload_exit_nomsg(void) {
 }
 
-// fn_1_AC6E0: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
+// memcard_enter_format_end: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
 
-void fn_1_AC6E0(CardTask *data) {
-    data->unk_8 = MC_RAW(0x34);
-    data->unk_A = 0xe;
+void memcard_enter_format_end(CardTask *data) {
+    data->message_row = MC_RAW(0x34);
+    data->sub_message_row = 0xe;
     data->flags |= 4;
 }
 
-// fn_1_AC700: empty in retail (single blr).
+// memcard_update_format_end: empty in retail (single blr).
 
-void fn_1_AC700(void) {
+void memcard_update_format_end(void) {
 }
 
-void fn_1_AC704(void *r3) {
-    CardTask *obj = (CardTask *)r3;
+void memcard_enter_load_file(void *task) {
+    CardTask *obj = (CardTask *)task;
     obj->work->timeout = 0x12c;
     CARDReadAsync(&obj->fileInfo, obj->work->buffer, obj->work->size, 0, 0);
 }
 
-void fn_1_AC74C(void *r3) {
-    CardTask *obj = (CardTask *)r3;
+void memcard_update_load_file(void *task) {
+    CardTask *obj = (CardTask *)task;
     s32 result;
 
     result = CARDGetResultCode(obj->chan);
@@ -3222,236 +3209,236 @@ void fn_1_AC74C(void *r3) {
     }
 }
 
-void fn_1_AC79C(CardTask *arg0) {
-    MemcardFile *temp_r4;
-    MemcardFile *temp_r5_2;
-    CardWork *card;
-    CardWork *card_2;
-    CardWork *card_3;
-    CardWork *card_4;
+void memcard_enter_load_end(CardTask *card_slot) {
+    MemcardFile *spare_buffer;
+    MemcardFile *swap_buffer;
+    CardWork *work;
+    CardWork *status_work;
+    CardWork *buffer_work;
+    CardWork *swap_work;
 
-    if (arg0->workArea != 0) {
+    if (card_slot->workArea != 0) {
         do {
 
-        } while (CARDUnmount(arg0->chan) == -1);
-        fn_1_46B4(__OSCurrHeap, arg0->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
-        arg0->mounted = 0;
-        arg0->workArea = NULL;
-        card = arg0->work;
-        card->serialLo = 0;
-        card->serialHi = 0;
+        } while (CARDUnmount(card_slot->chan) == -1);
+        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        card_slot->detached = 0;
+        card_slot->workArea = NULL;
+        work = card_slot->work;
+        work->serialLo = 0;
+        work->serialHi = 0;
     }
-    card_2 = arg0->work;
-    if (card_2->flags & 0x80) {
-        arg0->freeBlocks = (s32)card_2->freeBytes / 8192;
-        arg0->freeFiles = arg0->work->freeFiles;
+    status_work = card_slot->work;
+    if (status_work->flags & 0x80) {
+        card_slot->freeBlocks = (s32)status_work->freeBytes / 8192;
+        card_slot->freeFiles = card_slot->work->freeFiles;
     }
-    card_3 = arg0->work;
-    if (!(card_3->flags & 0x20)) {
-        fn_1_46B4(__OSCurrHeap, card_3->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+    buffer_work = card_slot->work;
+    if (!(buffer_work->flags & 0x20)) {
+        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
-    if (arg0->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
-            card_4 = arg0->work;
-            temp_r5_2 = card_4->buffer;
-            card_4->buffer = card_4->verifyBuffer;
-            card_4->verifyBuffer = temp_r5_2;
-            lbl_1_bss_716C0 = 0;
+    if (card_slot->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
+            swap_work = card_slot->work;
+            swap_buffer = swap_work->buffer;
+            swap_work->buffer = swap_work->fileBuffer;
+            swap_work->fileBuffer = swap_buffer;
+            memcard_buffers_swapped = 0;
         }
-        temp_r4 = arg0->work->verifyBuffer;
-        if (temp_r4 != 0) {
-            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
-            arg0->work->verifyBuffer = NULL;
+        spare_buffer = card_slot->work->fileBuffer;
+        if (spare_buffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            card_slot->work->fileBuffer = NULL;
         }
     }
-    arg0->unk_8 = MC_RAW(0x35);
-    arg0->unk_A = 0xE;
-    arg0->flags |= 4;
+    card_slot->message_row = MC_RAW(0x35);
+    card_slot->sub_message_row = 0xE;
+    card_slot->flags |= 4;
 }
 
-// fn_1_AC904: empty in retail (single blr).
+// memcard_update_load_end: empty in retail (single blr).
 
-void fn_1_AC904(void) {
+void memcard_update_load_end(void) {
 }
 
-void fn_1_AC908(CardTask *state) {
-    state->unk_8 = MC_RAW(0x3c);
-    state->unk_A = 0xe;
+void memcard_enter_nolist_exit(CardTask *state) {
+    state->message_row = MC_RAW(0x3c);
+    state->sub_message_row = 0xe;
     state->flags |= 4;
 }
 
-// fn_1_AC928: empty in retail (single blr).
+// memcard_update_nolist_exit: empty in retail (single blr).
 
-void fn_1_AC928(void) {
+void memcard_update_nolist_exit(void) {
 }
 
-uintptr_t fn_1_AC92C(CardTask *arg0) {
-    CardWork *v0;
-    arg0->unk_2C = 0;
-    arg0->unk_2D = 0;
-    arg0->progress = 0.0f;
-    arg0->flags = (arg0->flags | 2);
-    v0 = arg0->work;
-    v0->timeout = 300;
-    return (uintptr_t)v0;
+uintptr_t memcard_enter_get_list(CardTask *card_slot) {
+    CardWork *job;
+    card_slot->file_no = 0;
+    card_slot->entry_count = 0;
+    card_slot->progress = 0.0f;
+    card_slot->flags = (card_slot->flags | 2);
+    job = card_slot->work;
+    job->timeout = 300;
+    return (uintptr_t)job;
 }
 
-void fn_1_AC960(CardTask *obj) {
+void memcard_update_get_list(CardTask *obj) {
     s32 result;
 
-    result = CARDGetStatus(obj->chan, obj->unk_2C,
+    result = CARDGetStatus(obj->chan, obj->file_no,
                           &obj->work->stat);
     obj->work->result = result;
-    obj->progress = (obj->unk_2C / 126.0);
-    if (obj->unk_2C == 0x7e) {
+    obj->progress = (obj->file_no / 126.0);
+    if (obj->file_no == 0x7e) {
         obj->flags = obj->flags & 0xfffffffd;
         obj->work->timeout = 0;
     }
 }
 
 /* VIEWS */
-void fn_1_ACA00(CardTask *self) {
-    self->unk_2C = 0;
-    self->unk_2D = 0;
+void memcard_enter_get_list_nobar(CardTask *self) {
+    self->file_no = 0;
+    self->entry_count = 0;
     self->work->timeout = 300;
 }
 
-void fn_1_ACA1C(CardTask *state) {
-    state->work->result = CARDGetStatus(state->chan, state->unk_2C,
+void memcard_update_get_list_nobar(CardTask *state) {
+    state->work->result = CARDGetStatus(state->chan, state->file_no,
         &state->work->stat);
-    if (state->unk_2C == 0x7e) {
+    if (state->file_no == 0x7e) {
         state->work->timeout = 0;
     }
 }
 
-void fn_1_ACA78(void *arg0) {
-    CardTask *obj = (CardTask *)arg0;
-    s32 var_r30;
-    MemcardFile *temp_r4;
-    MemcardFile *temp_r5_2;
-    McFile *var_r3;
-    u8 temp_r0;
-    u8 temp_r0_2;
-    CardWork *temp_r3;
-    CardWork *temp_r3_2;
-    CardWork *temp_r3_3;
-    CardWork *temp_r3_4;
-    CardWork *temp_r5;
-    CardWork *temp_r6;
+void memcard_enter_list_end(void *card_slot) {
+    CardTask *obj = (CardTask *)card_slot;
+    s32 intact_count;
+    MemcardFile *spare_buffer;
+    MemcardFile *swap_buffer;
+    McFile *entry_ptr;
+    u8 entry_count;
+    u8 file_type;
+    CardWork *unmounted_job;
+    CardWork *space_job;
+    CardWork *corrupt_job;
+    CardWork *listed_job;
+    CardWork *free_job;
+    CardWork *swap_job;
 
     if (obj->workArea != 0) {
         do {
 
         } while (CARDUnmount(obj->chan) == -1);
-        fn_1_46B4(__OSCurrHeap, obj->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
-        obj->mounted = 0;
+        alloc_free_to_heap(__OSCurrHeap, obj->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        obj->detached = 0;
         obj->workArea = NULL;
-        temp_r3 = obj->work;
-        temp_r3->serialLo = 0;
-        temp_r3->serialHi = 0;
+        unmounted_job = obj->work;
+        unmounted_job->serialLo = 0;
+        unmounted_job->serialHi = 0;
     }
-    temp_r3_2 = obj->work;
-    if (temp_r3_2->flags & 0x80) {
-        obj->freeBlocks = ((s32)temp_r3_2->freeBytes / 8192);
+    space_job = obj->work;
+    if (space_job->flags & 0x80) {
+        obj->freeBlocks = ((s32)space_job->freeBytes / 8192);
         obj->freeFiles = obj->work->freeFiles;
     }
-    temp_r5 = obj->work;
-    if (!(temp_r5->flags & 0x20)) {
-        fn_1_46B4(__OSCurrHeap, temp_r5->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+    free_job = obj->work;
+    if (!(free_job->flags & 0x20)) {
+        alloc_free_to_heap(__OSCurrHeap, free_job->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
     }
-    if (obj->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
-            temp_r6 = obj->work;
-            temp_r5_2 = temp_r6->buffer;
-            temp_r6->buffer = temp_r6->verifyBuffer;
-            temp_r6->verifyBuffer = temp_r5_2;
-            lbl_1_bss_716C0 = 0;
+    if (obj->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
+            swap_job = obj->work;
+            swap_buffer = swap_job->buffer;
+            swap_job->buffer = swap_job->fileBuffer;
+            swap_job->fileBuffer = swap_buffer;
+            memcard_buffers_swapped = 0;
         }
-        temp_r4 = obj->work->verifyBuffer;
-        if (temp_r4 != 0) {
-            fn_1_46B4(__OSCurrHeap, temp_r4, (const char *)("memcard.c"), MC_LINE(0x3DE));
-            obj->work->verifyBuffer = NULL;
+        spare_buffer = obj->work->fileBuffer;
+        if (spare_buffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            obj->work->fileBuffer = NULL;
         }
     }
 #if VERSION == VERSION_JPN
-    if (fn_1_B7EF8() != 0) {
-        temp_r3_3 = obj->work;
-        temp_r3_3->flags = (temp_r3_3->flags & 0xFFFFFFFB);
-        if (obj->unk_2D == 0) {
-            obj->unk_8 = MC_ID(0x61);
+    if (memcard_has_corrupt_file() != 0) {
+        corrupt_job = obj->work;
+        corrupt_job->flags = (corrupt_job->flags & 0xFFFFFFFB);
+        if (obj->entry_count == 0) {
+            obj->message_row = MC_ID(0x61);
         } else {
-            obj->unk_8 = MC_ID(0x62);
+            obj->message_row = MC_ID(0x62);
         }
     } else {
-        temp_r3_4 = obj->work;
-        temp_r3_4->flags = (temp_r3_4->flags | 4);
-        if (obj->unk_2D == 0) {
-            obj->unk_8 = 0x39;
+        listed_job = obj->work;
+        listed_job->flags = (listed_job->flags | 4);
+        if (obj->entry_count == 0) {
+            obj->message_row = 0x39;
         } else {
-            obj->unk_8 = 0x3A;
+            obj->message_row = 0x3A;
         }
     }
 #else
-    var_r30 = 0;
-    temp_r0 = obj->unk_2D;
-    var_r3 = (McFile *)obj->work->buffer;
+    intact_count = 0;
+    entry_count = obj->entry_count;
+    entry_ptr = (McFile *)obj->work->buffer;
     {
-        s32 n = temp_r0;
+        s32 n = entry_count;
         s32 i;
         for (i = 0; i < n; i++) {
-            if (var_r3->used == 0) {
-                var_r30 += 1;
+            if (entry_ptr->corrupt == 0) {
+                intact_count += 1;
             }
-            var_r3++;
+            entry_ptr++;
         }
     }
-    if (fn_1_B7EF8() != 0) {
-        temp_r3_3 = obj->work;
-        temp_r3_3->flags = (temp_r3_3->flags & 0xFFFFFFFB);
-        if (var_r30 == 0) {
-            if (lbl_1_bss_960 == 1) {
-                obj->unk_8 = MC_ID(0x63);
+    if (memcard_has_corrupt_file() != 0) {
+        corrupt_job = obj->work;
+        corrupt_job->flags = (corrupt_job->flags & 0xFFFFFFFB);
+        if (intact_count == 0) {
+            if (mode_current == 1) {
+                obj->message_row = MC_ID(0x63);
             } else {
-                obj->unk_8 = MC_ID(0x61);
+                obj->message_row = MC_ID(0x61);
             }
-        } else if (lbl_1_bss_960 == 1) {
-            obj->unk_8 = MC_ID(0x64);
+        } else if (mode_current == 1) {
+            obj->message_row = MC_ID(0x64);
         } else {
-            obj->unk_8 = MC_ID(0x62);
+            obj->message_row = MC_ID(0x62);
         }
     } else {
-        temp_r3_4 = obj->work;
-        temp_r3_4->flags = (temp_r3_4->flags | 4);
-        if (var_r30 == 0) {
-            obj->unk_8 = 0x3D;
+        listed_job = obj->work;
+        listed_job->flags = (listed_job->flags | 4);
+        if (intact_count == 0) {
+            obj->message_row = 0x3D;
         } else {
-            obj->unk_8 = 0x3E;
+            obj->message_row = 0x3E;
         }
     }
-    if (obj->unk_8 == 0x3D) {
-        temp_r0_2 = obj->work->unk_0;
-        if (temp_r0_2 == 5) {
-            obj->unk_8 = 0x39;
-        } else if (temp_r0_2 == 2) {
-            obj->unk_8 = 0x3A;
-        } else if (temp_r0_2 == 4) {
-            obj->unk_8 = 0x3B;
+    if (obj->message_row == 0x3D) {
+        file_type = obj->work->file_type;
+        if (file_type == 5) {
+            obj->message_row = 0x39;
+        } else if (file_type == 2) {
+            obj->message_row = 0x3A;
+        } else if (file_type == 4) {
+            obj->message_row = 0x3B;
         }
     }
 #endif
-    obj->unk_A = 0xE;
+    obj->sub_message_row = 0xE;
     obj->flags = (obj->flags | 4);
 }
 
-// fn_1_ACD00: empty in retail (single blr).
+// memcard_update_list_end: empty in retail (single blr).
 
-void fn_1_ACD00(void) {
+void memcard_update_list_end(void) {
 }
 
 /* VIEWS */
 // Reset completed card work and mark the operation ready for its next state.
 
-void fn_1_ACD04(CardTask *obj) {
+void memcard_enter_check_end(CardTask *obj) {
     int result;
 
     if (obj->workArea != 0) {
@@ -3459,8 +3446,8 @@ void fn_1_ACD04(CardTask *obj) {
             result = CARDUnmount(obj->chan);
         } while (result == -1);
 
-        fn_1_46B4(__OSCurrHeap, obj->workArea, "memcard.c", MC_LINE(0x3c8));
-        obj->mounted = 0;
+        alloc_free_to_heap(__OSCurrHeap, obj->workArea, "memcard.c", MC_LINE(0x3c8));
+        obj->detached = 0;
         obj->workArea = 0;
 
         {
@@ -3477,48 +3464,48 @@ void fn_1_ACD04(CardTask *obj) {
     }
 
     if ((obj->work->flags & 0x20) == 0) {
-        fn_1_46B4(__OSCurrHeap, obj->work->buffer,
+        alloc_free_to_heap(__OSCurrHeap, obj->work->buffer,
                   "memcard.c", MC_LINE(0x3d4));
     }
 
-    if (obj->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
+    if (obj->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
             void *previous_buffer;
             CardWork *card_state;
 
             card_state = obj->work;
             previous_buffer = card_state->buffer;
-            card_state->buffer = card_state->verifyBuffer;
-            card_state->verifyBuffer = previous_buffer;
-            lbl_1_bss_716C0 = 0;
+            card_state->buffer = card_state->fileBuffer;
+            card_state->fileBuffer = previous_buffer;
+            memcard_buffers_swapped = 0;
         }
 
-        if (obj->work->verifyBuffer != 0) {
-            fn_1_46B4(__OSCurrHeap, obj->work->verifyBuffer,
+        if (obj->work->fileBuffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, obj->work->fileBuffer,
                       "memcard.c", MC_LINE(0x3de));
-            obj->work->verifyBuffer = 0;
+            obj->work->fileBuffer = 0;
         }
     }
 
-    obj->unk_8 = MC_RAW(0x3f);
-    obj->unk_A = 0xe;
+    obj->message_row = MC_RAW(0x3f);
+    obj->sub_message_row = 0xe;
     obj->flags |= 4;
     obj->work->flags |= 4;
 }
 
-// fn_1_ACE7C: empty in retail (single blr).
+// memcard_update_check_end: empty in retail (single blr).
 
-void fn_1_ACE7C(void) {
+void memcard_update_check_end(void) {
 }
 
-// fn_1_ACE80: writes 0x12c to pointed structure, then calls CARDDeleteAsync
+// memcard_enter_delete_name: writes 0x12c to pointed structure, then calls CARDDeleteAsync
 
-void fn_1_ACE80(CardTask* obj) {
+void memcard_enter_delete_name(CardTask* obj) {
     obj->work->timeout = 0x12c;
     CARDDeleteAsync(obj->chan, obj->work->fileName, 0);
 }
 
-void fn_1_ACEBC(CardTask* obj) {
+void memcard_update_delete_name(CardTask* obj) {
     s32 value;
     value = CARDGetResultCode(obj->chan);
     (obj->work)->result = value;
@@ -3527,25 +3514,25 @@ void fn_1_ACEBC(CardTask* obj) {
     }
 }
 
-void fn_1_ACF0C(CardTask* obj) {
-    obj->unk_8 = MC_RAW(0x40);
-    obj->unk_A = 0xE;
+void memcard_enter_nodel_exit(CardTask* obj) {
+    obj->message_row = MC_RAW(0x40);
+    obj->sub_message_row = 0xE;
     obj->flags |= 0x4;
 }
 
-// fn_1_ACF2C: empty in retail (single blr).
+// memcard_update_nodel_exit: empty in retail (single blr).
 
-void fn_1_ACF2C(void) {
+void memcard_update_nodel_exit(void) {
 }
 
-// Cleans up pending card data, updates state values, and marks the object ready.
+// Unmount the card, free its work area and keep the new free space.
 
-void fn_1_ACF30(CardTask* obj) {
+void memcard_enter_delete_end(CardTask* obj) {
     if (obj->workArea != 0) {
         do {
             if (CARDUnmount(obj->chan) != -1) {
-                fn_1_46B4(__OSCurrHeap, obj->workArea, "memcard.c", MC_LINE(0x3C8));
-                obj->mounted = 0;
+                alloc_free_to_heap(__OSCurrHeap, obj->workArea, "memcard.c", MC_LINE(0x3C8));
+                obj->detached = 0;
                 obj->workArea = 0;
                 {
                     CardWork* state = obj->work;
@@ -3562,94 +3549,94 @@ void fn_1_ACF30(CardTask* obj) {
         obj->freeFiles = obj->work->freeFiles;
     }
     if ((obj->work->flags & 0x20) == 0) {
-        fn_1_46B4(__OSCurrHeap, obj->work->buffer, "memcard.c", MC_LINE(0x3D4));
+        alloc_free_to_heap(__OSCurrHeap, obj->work->buffer, "memcard.c", MC_LINE(0x3D4));
     }
-    if (obj->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
-            void* temp;
+    if (obj->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
+            void* swap_buffer;
             CardWork* state;
             state = obj->work;
-            temp = state->buffer;
-            state->buffer = state->verifyBuffer;
-            state->verifyBuffer = temp;
-            lbl_1_bss_716C0 = 0;
+            swap_buffer = state->buffer;
+            state->buffer = state->fileBuffer;
+            state->fileBuffer = swap_buffer;
+            memcard_buffers_swapped = 0;
         }
-        if (obj->work->verifyBuffer != 0) {
-            fn_1_46B4(__OSCurrHeap, obj->work->verifyBuffer, "memcard.c", MC_LINE(0x3DE));
-            obj->work->verifyBuffer = 0;
+        if (obj->work->fileBuffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, obj->work->fileBuffer, "memcard.c", MC_LINE(0x3DE));
+            obj->work->fileBuffer = 0;
         }
     }
-    obj->unk_8 = MC_RAW(0x41);
-    obj->unk_A = 0xE;
+    obj->message_row = MC_RAW(0x41);
+    obj->sub_message_row = 0xE;
     obj->flags |= 0x4;
 }
 
-// fn_1_AD098: empty in retail (single blr).
+// memcard_update_delete_end: empty in retail (single blr).
 
-void fn_1_AD098(void) {
+void memcard_update_delete_end(void) {
 }
 
-// fn_1_AD09C: empty in retail (single blr).
+// memcard_enter_get_list_middle: empty in retail (single blr).
 
-void fn_1_AD09C(void) {
+void memcard_enter_get_list_middle(void) {
 }
 
-void fn_1_AD0A0(void *arg0) {
-    CardTask *obj = (CardTask *)arg0;
-    u8 temp_r4;
+void memcard_update_get_list_middle(void *card_slot) {
+    CardTask *obj = (CardTask *)card_slot;
+    u8 file_no;
 
-    temp_r4 = obj->unk_2C;
-    if (temp_r4 < 0x7FU) {
-        obj->work->result = CARDGetStatus(obj->chan, temp_r4, &obj->work->stat);
+    file_no = obj->file_no;
+    if (file_no < 0x7FU) {
+        obj->work->result = CARDGetStatus(obj->chan, file_no, &obj->work->stat);
     }
-    obj->progress = obj->unk_2C / 126.0f;
-    if (obj->unk_2C == 0x7E) {
+    obj->progress = obj->file_no / 126.0f;
+    if (obj->file_no == 0x7E) {
         obj->flags = obj->flags & 0xFFFFFFFD;
         obj->work->timeout = 0;
     }
 }
 
-// Dispatches the memory-card status byte to the shared status handler.
+// Switch the font encoding and try again.
 
-void fn_1_AD140(u8 *status_byte) {
-    fn_1_B7FDC(*status_byte);
+void memcard_enter_encoding(u8 *chan) {
+    memcard_toggle_font_encode(*chan);
 }
 
-// fn_1_AD164: empty in retail (single blr).
+// memcard_update_encoding: empty in retail (single blr).
 
-void fn_1_AD164(void) {
+void memcard_update_encoding(void) {
 }
 
-void fn_1_AD168(CardTask *obj) {
-    if (obj->work->unk_0 == 1) {
+void memcard_enter_attribute(CardTask *obj) {
+    if (obj->work->file_type == 1) {
         CARDSetAttributesAsync(obj->chan, obj->fileInfo.fileNo, 0x1c, 0);
     }
 }
 
-// Store the generated value in the object's output record.
+// Read the result of the running card operation.
 
-void fn_1_AD1AC(CardTask *object) {
+void memcard_update_attribute(CardTask *object) {
     object->work->result = CARDGetResultCode(object->chan);
 }
 
-// Copy pending data when the object is not already marked, then advance its state.
+// Copy comment and data into the file image, first submode = 3.
 
-void fn_1_AD1E4(MemcardRequest *request, CardTask *object) {
+void memcard_start_save_mode(MemcardRequest *request, CardTask *object) {
     if ((object->work->flags & 0x20) == 0) {
         if (request->comment != 0) {
             strncpy(object->work->buffer->comment,
                         request->comment, 0x20);
         }
-        fn_80008BA8(object->work->buffer->data,
+        mem_util_copy(object->work->buffer->data,
                     request->buffer, object->work->dataSize);
     }
-    object->unk_3 = 3;
+    object->submode_request = 3;
 }
 
 /* VIEWS */
-void fn_1_AD264(CardTask *a)
+void memcard_update_save_mode(CardTask *a)
 {
-    s32 wait;
+    s32 done;
     s8 timer;
 #if VERSION != VERSION_PAL
     char path1[0x40];
@@ -3664,37 +3651,37 @@ void fn_1_AD264(CardTask *a)
     DVDFileInfo info5;
 #endif
 
-    if (a->unk_4 == 0xFF) {
+    if (a->submode == 0xFF) {
         return;
     }
 
-    switch (a->unk_4) {
+    switch (a->submode) {
     default:
-        OSReport(("submode    : %d\n"), a->unk_4);
-        OSReport(("submode req: %d\n"), a->unk_3);
+        OSReport(("submode    : %d\n"), a->submode);
+        OSReport(("submode req: %d\n"), a->submode_request);
         OSPanic(("memcard.c"), MC_LINE(2653), ("submode error!!\n"));
         break;
 
     case 1: {
         a->work->flags &= ~0x200;
         if (a->work->flags & 0x8000) {
-            a->unk_3 = 2;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (a->work->flags & 0x800)) {
-            a->unk_3 = 12;
+            a->submode_request = 2;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (a->work->flags & 0x800)) {
+            a->submode_request = 12;
             a->work->flags &= ~0x800;
             a->work->flags &= ~2;
             a->work->flags |= 0x200;
             a->flags &= ~4;
-            a->unk_8 = -1;
-            a->unk_A = -1;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            a->unk_3 = 2;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(a->work->flags & 2)) {
-            if (VERSION_SELECT(1, 1, a->unk_5 == 3) && a->workArea != 0) {
+            a->message_row = -1;
+            a->sub_message_row = -1;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            a->submode_request = 2;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(a->work->flags & 2)) {
+            if (VERSION_SELECT(1, 1, a->prev_submode == 3) && a->workArea != 0) {
                 while (CARDUnmount(a->chan) == -1) {
                 }
-                fn_1_46B4(__OSCurrHeap, a->workArea, ("memcard.c"), MC_LINE(2681));
-                a->mounted = 0;
+                alloc_free_to_heap(__OSCurrHeap, a->workArea, ("memcard.c"), MC_LINE(2681));
+                a->detached = 0;
                 a->workArea = 0;
                 {
                     CardWork *mgr = a->work;
@@ -3702,24 +3689,24 @@ void fn_1_AD264(CardTask *a)
                 }
             }
 #if VERSION == VERSION_JPN
-            if (a->unk_6 != 0xFF) {
-                a->unk_3 = a->unk_6;
-                a->unk_6 = 0xFF;
+            if (a->retry_submode != 0xFF) {
+                a->submode_request = a->retry_submode;
+                a->retry_submode = 0xFF;
             } else {
-                a->unk_3 = a->unk_5;
+                a->submode_request = a->prev_submode;
             }
 #else
-            a->unk_3 = 3;
+            a->submode_request = 3;
 #endif
-            a->unk_8 = -1;
-            a->unk_A = -1;
+            a->message_row = -1;
+            a->sub_message_row = -1;
             a->flags &= ~4;
-            if (a->work->unk_0 == 1) {
-                s16 mode = lbl_1_bss_960;
+            if (a->work->file_type == 1) {
+                s16 mode = mode_current;
                 if (mode != 10 && mode != 3 && mode != 1) {
                     a->work->flags |= 0x2000;
                     a->work->flags |= 4;
-                    lbl_1_bss_718B1 = 0;
+                    memcard_last_slot = 0;
                 } else {
                     if (mode != 1) {
                         a->work->flags &= ~0x4000;
@@ -3729,42 +3716,42 @@ void fn_1_AD264(CardTask *a)
                         a->work->flags |= 4;
                     }
                     a->work->flags &= ~0x2000;
-                    lbl_1_bss_718B1 = 0;
+                    memcard_last_slot = 0;
                 }
             } else {
-                CardTask *base = &lbl_1_bss_716C8[0];
+                CardTask *base = &memcard_slots[0];
 
                 if (a == base) {
-                    lbl_1_bss_718B1 = 0;
+                    memcard_last_slot = 0;
                 } else if (a == base + 1) {
-                    lbl_1_bss_718B1 = 1;
+                    memcard_last_slot = 1;
                 }
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (a->work->flags & 0x400)) {
-            a->unk_3 = 5;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (a->work->flags & 0x400)) {
+            a->submode_request = 5;
             a->work->flags &= ~0x400;
             a->work->flags |= 0x200;
             a->flags &= ~4;
             a->flags |= 0x10;
         }
-        lbl_1_bss_77309 = 0;
+        memcard_pad_pressed = 0;
         break;
     }
 
     case 2:
         if (a->work->flags & 0x8000) {
-            a->unk_2 = 0xFE;
+            a->mode = 0xFE;
             break;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            a->unk_2 = 0xFE;
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            a->mode = 0xFE;
         }
         break;
 
     case 3:
-        if (a->unk_1 == -127) {
-            a->work->result = a->unk_1;
-            a->unk_3 = 1;
+        if (a->probe_result == -127) {
+            a->work->result = a->probe_result;
+            a->submode_request = 1;
             break;
         }
         switch (a->work->result) {
@@ -3772,38 +3759,38 @@ void fn_1_AD264(CardTask *a)
         case -5:
         case -3:
         case -2:
-            a->unk_3 = 1;
+            a->submode_request = 1;
 #if VERSION != VERSION_JPN
-            a->unk_6 = 3;
+            a->retry_submode = 3;
 #endif
             break;
         case -13:
             if (a->work->flags & 0x8000) {
                 a->flags |= 4;
-                a->unk_2 = 0xFE;
+                a->mode = 0xFE;
                 break;
             }
-            if (lbl_801A66B4 == 5) {
-                a->unk_3 = 5;
+            if (main_language == 5) {
+                a->submode_request = 5;
                 break;
             }
             a->work->flags |= 0x400;
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -6:
         case 0:
-            a->unk_3 = 4;
+            a->submode_request = 4;
             break;
         case -1:
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
 
     case 38:
-        a->unk_3 = 3;
+        a->submode_request = 3;
         break;
 
     case 4:
@@ -3811,36 +3798,36 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -5:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -6:
             if (a->work->flags & 0x8000) {
                 a->flags |= 4;
-                a->unk_2 = 0xFE;
+                a->mode = 0xFE;
                 break;
             }
-            a->unk_3 = 5;
+            a->submode_request = 5;
             break;
         case -13:
             if (a->work->flags & 0x8000) {
                 a->flags |= 4;
-                a->unk_2 = 0xFE;
+                a->mode = 0xFE;
                 break;
             }
-            if (lbl_801A66B4 == 5) {
-                a->unk_3 = 5;
+            if (main_language == 5) {
+                a->submode_request = 5;
                 break;
             }
             a->work->flags |= 0x400;
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case 0:
-            a->unk_3 = 7;
+            a->submode_request = 7;
             break;
         case -1:
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -3850,27 +3837,27 @@ void fn_1_AD264(CardTask *a)
             break;
         }
         if (!(a->flags & 1)) {
-            a->unk_28 = 12;
+            a->delay_timer = 12;
             a->flags |= 1;
-            wait = 0;
+            done = 0;
         } else {
-            timer = a->unk_28;
+            timer = a->delay_timer;
             if (timer > 0) {
-                a->unk_28 = timer - 1;
-                wait = 0;
+                a->delay_timer = timer - 1;
+                done = 0;
             } else {
-                wait = 1;
+                done = 1;
             }
         }
-        if (wait == 0) {
+        if (done == 0) {
             break;
         }
         if (a->work->result == 2 || a->work->selection == 1) {
             a->work->result = -126;
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         }
-        a->unk_3 = 6;
+        a->submode_request = 6;
         a->work->flags |= 0x200;
         break;
 
@@ -3879,16 +3866,16 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -5:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 7;
+            a->submode_request = 7;
             a->work->flags &= ~0x200;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -3898,12 +3885,12 @@ void fn_1_AD264(CardTask *a)
         switch (m->result) {
         case -128:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            if (m->unk_0 == 1) {
+            if (m->file_type == 1) {
                 MemcardSerialBuf *buf;
                 if (a->work->flags & 0x10000) {
                     buf = (MemcardSerialBuf *)m->buffer;
@@ -3914,32 +3901,32 @@ void fn_1_AD264(CardTask *a)
                     buf->serial_32 = m->serial >> 32;
                     m = a->work;
                     buf->serial_48 = m->serial >> 48;
-                    lbl_1_bss_718E0.card_serial_0 = buf->serial_0;
-                    lbl_1_bss_718E0.card_serial_16 = buf->serial_16;
-                    lbl_1_bss_718E0.card_serial_32 = buf->serial_32;
-                    lbl_1_bss_718E0.card_serial_48 = buf->serial_48;
-                    a->unk_50 = 1;
-                    a->time = a->work->serial;
-                    lbl_1_bss_7730A = a->chan;
+                    memcard_game_data.card_serial_0 = buf->serial_0;
+                    memcard_game_data.card_serial_16 = buf->serial_16;
+                    memcard_game_data.card_serial_32 = buf->serial_32;
+                    memcard_game_data.card_serial_48 = buf->serial_48;
+                    a->has_game_card_serial = 1;
+                    a->game_card_serial = a->work->serial;
+                    memcard_game_slot = a->chan;
                 }
-                if (a->unk_50 != 0) {
+                if (a->has_game_card_serial != 0) {
                     CardWork *m = a->work;
-                    if (a->time == m->serial) {
-                        a->unk_3 = 8;
+                    if (a->game_card_serial == m->serial) {
+                        a->submode_request = 8;
                     } else {
                         m->result = -119;
-                        a->unk_3 = 1;
+                        a->submode_request = 1;
                     }
                 } else {
                     a->work->result = -119;
-                    a->unk_3 = 1;
+                    a->submode_request = 1;
                 }
             } else {
-                a->unk_3 = 8;
+                a->submode_request = 8;
             }
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -3954,16 +3941,16 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -10:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -4:
         case 0:
-            a->unk_3 = 9;
+            a->submode_request = 9;
             break;
         case -1:
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -3973,27 +3960,27 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -6:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
             if (a->work->flags & 0x1000) {
-                char *tmp;
+                char *swap_name;
                 char *oldName;
                 char *newName;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
-                strncpy(tmp, oldName, 0x20);
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
-                strncpy(newName, tmp, 0x20);
-                fn_1_46B4(__OSCurrHeap, tmp, ("memcard.c"), MC_LINE(503));
+                strncpy(newName, swap_name, 0x20);
+                alloc_free_to_heap(__OSCurrHeap, swap_name, ("memcard.c"), MC_LINE(503));
             }
-            a->unk_3 = 10;
+            a->submode_request = 10;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4004,46 +3991,46 @@ void fn_1_AD264(CardTask *a)
         case -10:
         case -6:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case -4:
             if (a->work->freeFiles == 0) {
                 a->work->result = -8;
-                a->unk_3 = 1;
+                a->submode_request = 1;
                 break;
             }
             if (a->work->freeBytes < a->work->size) {
                 a->work->result = -9;
-                a->unk_3 = 1;
+                a->submode_request = 1;
                 break;
             }
-            a->unk_3 = 13;
+            a->submode_request = 13;
             {
 #if VERSION == VERSION_PAL
-                fn_1_AB4F4_pal(a);
+                memcard_build_file_header(a);
 #else
-                const MemcardKind *node = a->work->kind;
-                a->work->buffer->type = a->work->unk_0;
-                a->work->buffer->version = node->unk_3E;
-                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-                strcpy((void *)path1, (void *)lbl_1_data_3C7D8);
-                if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-                    strcat((void *)path1, (void *)((lbl_1_data_3C7EC)));
+                const MemcardFileType *kind = a->work->kind;
+                a->work->buffer->type = a->work->file_type;
+                a->work->buffer->version = kind->version;
+                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strcpy((void *)path1, (void *)memcard_str_path_memcard_dir);
+                if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                    strcat((void *)path1, (void *)((memcard_str_sys_e_bin)));
                 } else {
-                    strcat((void *)path1, (void *)node->file);
+                    strcat((void *)path1, (void *)kind->file);
                 }
                 if (!DVDOpen(path1, &info1)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info1, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info1, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
                     }
                 } else {
-                    if (fn_80006354(&info1, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info1, a->work->buffer->banner, 0x2000, 0) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
                     }
                 }
                 DVDClose(&info1);
@@ -4054,34 +4041,34 @@ void fn_1_AD264(CardTask *a)
         case 0:
             if ((a->work->flags & 4) || (a->work->flags & 0x4000)) {
                 if (a->work->freeBytes < a->work->size || a->work->freeFiles == 0) {
-                    a->unk_3 = 12;
+                    a->submode_request = 12;
                     break;
                 }
-                a->unk_3 = 13;
+                a->submode_request = 13;
                 {
 #if VERSION == VERSION_PAL
-                    fn_1_AB4F4_pal(a);
+                    memcard_build_file_header(a);
 #else
-                    const MemcardKind *node = a->work->kind;
-                    a->work->buffer->type = a->work->unk_0;
-                    a->work->buffer->version = node->unk_3E;
-                    strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-                    strcpy((void *)path2, (void *)lbl_1_data_3C7D8);
-                    if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-                        strcat((void *)path2, (void *)((lbl_1_data_3C7EC)));
+                    const MemcardFileType *kind = a->work->kind;
+                    a->work->buffer->type = a->work->file_type;
+                    a->work->buffer->version = kind->version;
+                    strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                    strcpy((void *)path2, (void *)memcard_str_path_memcard_dir);
+                    if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                        strcat((void *)path2, (void *)((memcard_str_sys_e_bin)));
                     } else {
-                        strcat((void *)path2, (void *)node->file);
+                        strcat((void *)path2, (void *)kind->file);
                     }
                     if (!DVDOpen(path2, &info2)) {
-                        OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+                        OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
                     }
                     if (a->work->flags & 0x20) {
-                        if (fn_80006354(&info2, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                            OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+                        if (disc_read_sync(&info2, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+                            OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
                         }
                     } else {
-                        if (fn_80006354(&info2, a->work->buffer->banner, 0x2000, 0) == 0) {
-                            OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+                        if (disc_read_sync(&info2, a->work->buffer->banner, 0x2000, 0) == 0) {
+                            OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
                         }
                     }
                     DVDClose(&info2);
@@ -4090,11 +4077,11 @@ void fn_1_AD264(CardTask *a)
                 }
                 break;
             }
-            a->unk_3 = 11;
+            a->submode_request = 11;
             break;
         case -5:
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4104,56 +4091,56 @@ void fn_1_AD264(CardTask *a)
             break;
         }
         if (!(a->flags & 1)) {
-            a->unk_28 = 12;
+            a->delay_timer = 12;
             a->flags |= 1;
-            wait = 0;
+            done = 0;
         } else {
-            timer = a->unk_28;
+            timer = a->delay_timer;
             if (timer > 0) {
-                a->unk_28 = timer - 1;
-                wait = 0;
+                a->delay_timer = timer - 1;
+                done = 0;
             } else {
-                wait = 1;
+                done = 1;
             }
         }
-        if (wait == 0) {
+        if (done == 0) {
             break;
         }
         if (a->work->result == 2 || a->work->selection == 1) {
             a->work->result = -125;
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         }
         if (a->work->freeBytes < a->work->size || a->work->freeFiles == 0) {
-            a->unk_3 = 12;
+            a->submode_request = 12;
             break;
         }
         if (a->work->flags & 0x1000) {
-            a->unk_3 = 13;
+            a->submode_request = 13;
             {
 #if VERSION == VERSION_PAL
-                fn_1_AB4F4_pal(a);
+                memcard_build_file_header(a);
 #else
-                const MemcardKind *node = a->work->kind;
-                a->work->buffer->type = a->work->unk_0;
-                a->work->buffer->version = node->unk_3E;
-                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-                strcpy((void *)path3, (void *)lbl_1_data_3C7D8);
-                if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-                    strcat((void *)path3, (void *)((lbl_1_data_3C7EC)));
+                const MemcardFileType *kind = a->work->kind;
+                a->work->buffer->type = a->work->file_type;
+                a->work->buffer->version = kind->version;
+                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strcpy((void *)path3, (void *)memcard_str_path_memcard_dir);
+                if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                    strcat((void *)path3, (void *)((memcard_str_sys_e_bin)));
                 } else {
-                    strcat((void *)path3, (void *)node->file);
+                    strcat((void *)path3, (void *)kind->file);
                 }
                 if (!DVDOpen(path3, &info3)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info3, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info3, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
                     }
                 } else {
-                    if (fn_80006354(&info3, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info3, a->work->buffer->banner, 0x2000, 0) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
                     }
                 }
                 DVDClose(&info3);
@@ -4161,31 +4148,31 @@ void fn_1_AD264(CardTask *a)
                 a->work->flags |= 0x200;
             }
         } else {
-            a->unk_3 = 13;
+            a->submode_request = 13;
             {
 #if VERSION == VERSION_PAL
-                fn_1_AB4F4_pal(a);
+                memcard_build_file_header(a);
 #else
-                const MemcardKind *node = a->work->kind;
-                a->work->buffer->type = a->work->unk_0;
-                a->work->buffer->version = node->unk_3E;
-                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-                strcpy((void *)path4, (void *)lbl_1_data_3C7D8);
-                if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-                    strcat((void *)path4, (void *)((lbl_1_data_3C7EC)));
+                const MemcardFileType *kind = a->work->kind;
+                a->work->buffer->type = a->work->file_type;
+                a->work->buffer->version = kind->version;
+                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strcpy((void *)path4, (void *)memcard_str_path_memcard_dir);
+                if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                    strcat((void *)path4, (void *)((memcard_str_sys_e_bin)));
                 } else {
-                    strcat((void *)path4, (void *)node->file);
+                    strcat((void *)path4, (void *)kind->file);
                 }
                 if (!DVDOpen(path4, &info4)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info4, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info4, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
                     }
                 } else {
-                    if (fn_80006354(&info4, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info4, a->work->buffer->banner, 0x2000, 0) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
                     }
                 }
                 DVDClose(&info4);
@@ -4205,36 +4192,36 @@ void fn_1_AD264(CardTask *a)
         case -10:
         case -4:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 13;
+            a->submode_request = 13;
             {
 #if VERSION == VERSION_PAL
-                fn_1_AB4F4_pal(a);
+                memcard_build_file_header(a);
 #else
-                const MemcardKind *node = a->work->kind;
-                a->work->buffer->type = a->work->unk_0;
-                a->work->buffer->version = node->unk_3E;
-                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
-                strcpy((void *)path5, (void *)lbl_1_data_3C7D8);
-                if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
-                    strcat((void *)path5, (void *)((lbl_1_data_3C7EC)));
+                const MemcardFileType *kind = a->work->kind;
+                a->work->buffer->type = a->work->file_type;
+                a->work->buffer->version = kind->version;
+                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strcpy((void *)path5, (void *)memcard_str_path_memcard_dir);
+                if (main_language != 5 && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
+                    strcat((void *)path5, (void *)((memcard_str_sys_e_bin)));
                 } else {
-                    strcat((void *)path5, (void *)node->file);
+                    strcat((void *)path5, (void *)kind->file);
                 }
                 if (!DVDOpen(path5, &info5)) {
-                    OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
+                    OSPanic(("memcard.c"), MC_LINE(1290), (memcard_str_dvd_cannot_open));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info5, a->work->buffer->icon, 0x800, 0x1800) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info5, a->work->buffer->icon, 0x800, 0x1800) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1295), (memcard_str_dvd_cannot_read));
                     }
                 } else {
-                    if (fn_80006354(&info5, a->work->buffer->banner, 0x2000, 0) == 0) {
-                        OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
+                    if (disc_read_sync(&info5, a->work->buffer->banner, 0x2000, 0) == 0) {
+                        OSPanic(("memcard.c"), MC_LINE(1299), (memcard_str_dvd_cannot_read));
                     }
                 }
                 DVDClose(&info5);
@@ -4243,7 +4230,7 @@ void fn_1_AD264(CardTask *a)
             }
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4257,15 +4244,15 @@ void fn_1_AD264(CardTask *a)
         case -7:
         case -5:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 39;
+            a->submode_request = 39;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4282,15 +4269,15 @@ void fn_1_AD264(CardTask *a)
         case -8:
         case -7:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 14;
+            a->submode_request = 14;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4301,7 +4288,7 @@ void fn_1_AD264(CardTask *a)
         case -10:
         case -4:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
@@ -4313,11 +4300,11 @@ void fn_1_AD264(CardTask *a)
             a->work->stat.iconSpeed = (a->work->stat.iconSpeed & ~3) | 3;
             a->work->stat.iconSpeed &= ~0xC;
             a->work->stat.bannerFormat &= ~4;
-            a->work->buffer->checksum = (u16)fn_1_1563E8(&a->work->buffer->type, a->work->size - 2);
-            a->unk_3 = 15;
+            a->work->buffer->checksum = (u16)memcard_calc_crc16(&a->work->buffer->type, a->work->size - 2);
+            a->submode_request = 15;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4334,15 +4321,15 @@ void fn_1_AD264(CardTask *a)
         case -10:
         case -4:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 16;
+            a->submode_request = 16;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4357,29 +4344,29 @@ void fn_1_AD264(CardTask *a)
         case -10:
         case -4:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
             if (a->work->flags & 0x1000) {
-                char *tmp;
+                char *swap_name;
                 char *oldName;
                 char *newName;
-                a->unk_3 = 17;
+                a->submode_request = 17;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
-                strncpy(tmp, oldName, 0x20);
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
-                strncpy(newName, tmp, 0x20);
-                fn_1_46B4(__OSCurrHeap, tmp, ("memcard.c"), MC_LINE(503));
+                strncpy(newName, swap_name, 0x20);
+                alloc_free_to_heap(__OSCurrHeap, swap_name, ("memcard.c"), MC_LINE(503));
             } else {
-                a->unk_3 = 17;
+                a->submode_request = 17;
             }
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4393,31 +4380,31 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -10:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case -4:
         case 0:
             if (a->work->flags & 0x1000) {
-                char *tmp;
+                char *swap_name;
                 char *oldName;
                 char *newName;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                tmp = fn_1_45D0(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
-                strncpy(tmp, oldName, 0x20);
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
-                strncpy(newName, tmp, 0x20);
-                fn_1_46B4(__OSCurrHeap, tmp, ("memcard.c"), MC_LINE(503));
-                a->unk_3 = 18;
+                strncpy(newName, swap_name, 0x20);
+                alloc_free_to_heap(__OSCurrHeap, swap_name, ("memcard.c"), MC_LINE(503));
+                a->submode_request = 18;
                 a->work->flags &= ~0x200;
             } else {
-                a->unk_3 = 18;
+                a->submode_request = 18;
             }
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4434,16 +4421,16 @@ void fn_1_AD264(CardTask *a)
         case -7:
         case -4:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 19;
+            a->submode_request = 19;
             a->work->flags &= ~0x200;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4453,15 +4440,15 @@ void fn_1_AD264(CardTask *a)
         case -128:
         case -6:
         case -3:
-            a->unk_3 = 1;
+            a->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            a->unk_3 = 20;
+            a->submode_request = 20;
             break;
         default:
-            a->unk_3 = 0;
+            a->submode_request = 0;
             break;
         }
         break;
@@ -4469,203 +4456,203 @@ void fn_1_AD264(CardTask *a)
     case 20:
         if (a->work->flags & 4) {
             if (!(a->work->flags & 8)) {
-                a->unk_28 = 45;
+                a->delay_timer = 45;
                 a->work->flags |= 8;
-                wait = 0;
+                done = 0;
             } else {
-                timer = a->unk_28;
+                timer = a->delay_timer;
                 if (timer > 0) {
-                    a->unk_28 = timer - 1;
-                    wait = 0;
+                    a->delay_timer = timer - 1;
+                    done = 0;
                 } else {
-                    wait = 1;
+                    done = 1;
                 }
             }
-            if (wait == 0) {
+            if (done == 0) {
                 break;
             }
-            lbl_1_bss_718B4 = a->work->result;
-            fn_1_46B4(__OSCurrHeap, (*(CardWork * *)&a->work), ("memcard.c"), MC_LINE(1004));
+            memcard_last_result = a->work->result;
+            alloc_free_to_heap(__OSCurrHeap, (*(CardWork * *)&a->work), ("memcard.c"), MC_LINE(1004));
             a->work = 0;
-            a->unk_2 = 0xFF;
-            a->unk_3 = 0xFF;
-            a->unk_4 = 0xFF;
-            a->unk_5 = 0xFF;
-            a->unk_6 = 0xFF;
-            a->mounted = 0;
-            a->unk_8 = -1;
-            a->unk_A = -1;
+            a->mode = 0xFF;
+            a->submode_request = 0xFF;
+            a->submode = 0xFF;
+            a->prev_submode = 0xFF;
+            a->retry_submode = 0xFF;
+            a->detached = 0;
+            a->message_row = -1;
+            a->sub_message_row = -1;
             a->startBytes = 0;
-            a->unk_34 = (0.0f);
+            a->prev_progress = (0.0f);
             a->progress = (0.0f);
             a->flags &= ~4;
-            lbl_1_bss_772C8[0] = 0;
-            lbl_1_bss_718B8 = 1;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            lbl_1_bss_718B4 = a->work->result;
-            fn_1_46B4(__OSCurrHeap, (*(CardWork * *)&a->work), ("memcard.c"), MC_LINE(1004));
+            memcard_saving_file_name[0] = 0;
+            memcard_succeeded = 1;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            memcard_last_result = a->work->result;
+            alloc_free_to_heap(__OSCurrHeap, (*(CardWork * *)&a->work), ("memcard.c"), MC_LINE(1004));
             a->work = 0;
-            a->unk_2 = 0xFF;
-            a->unk_3 = 0xFF;
-            a->unk_4 = 0xFF;
-            a->unk_5 = 0xFF;
-            a->unk_6 = 0xFF;
-            a->mounted = 0;
-            a->unk_8 = -1;
-            a->unk_A = -1;
+            a->mode = 0xFF;
+            a->submode_request = 0xFF;
+            a->submode = 0xFF;
+            a->prev_submode = 0xFF;
+            a->retry_submode = 0xFF;
+            a->detached = 0;
+            a->message_row = -1;
+            a->sub_message_row = -1;
             a->startBytes = 0;
-            a->unk_34 = (0.0f);
+            a->prev_progress = (0.0f);
             a->progress = (0.0f);
             a->flags &= ~4;
-            lbl_1_bss_772C8[0] = 0;
-            lbl_1_bss_718B8 = 1;
+            memcard_saving_file_name[0] = 0;
+            memcard_succeeded = 1;
         }
         break;
 
     }
 
     if (a->work != 0) {
-        lbl_1_bss_718B4 = a->work->result;
+        memcard_last_result = a->work->result;
     }
 }
 
 /* VIEWS */
-/* lbl_1_bss_7730C is defined with an initialiser here, between the two functions that use it. MWCC puts an
+/* memcard_sector_copy is defined with an initialiser here, between the two functions that use it. MWCC puts an
    initialised definition in .bss at the place it stands in the file, which is what lays 7730C out before 77310
-   in retail although fn_1_AEC34 stores 77310 first. (An earlier version of this file had an out-of-line helper
+   in retail although memcard_start_save_sector_mode stores 77310 first. (An earlier version of this file had an out-of-line helper
    that did the restore copy only to be the first user of the word; the retail code of that copy is open code in
-   fn_1_AECCC, as in F-Zero AX.) */
-uintptr_t lbl_1_bss_7730C = 0;
+   memcard_update_save_sector_mode, as in F-Zero AX.) */
+uintptr_t memcard_sector_copy = 0;
 
-// Finalize the card operation and publish its completion state.
+// Copy the data into the file image and begin with the read phase, first submode = 3.
 
-void fn_1_AEC34(MemcardRequest *request, CardTask *operation) {
+void memcard_start_save_sector_mode(MemcardRequest *request, CardTask *operation) {
     if ((operation->work->flags & 0x20) == 0) {
         if (request->comment != 0) {
             strncpy(operation->work->buffer->comment,
                         request->comment, 0x20);
         }
-        fn_80008BA8(operation->work->buffer->data,
-                    request->buffer, operation->work->unk_E4);
+        mem_util_copy(operation->work->buffer->data,
+                    request->buffer, operation->work->transfer_size);
     }
-    operation->unk_3 = 3;
-    lbl_1_bss_77310 = 1;
-    lbl_1_bss_7730C = 0;
+    operation->submode_request = 3;
+    memcard_sector_reading = 1;
+    memcard_sector_copy = 0;
 }
 
 /* VIEWS */
-void fn_1_AECCC(CardTask *arg0) {
-    s32 delayed;
+void memcard_update_save_sector_mode(CardTask *card_slot) {
+    s32 done;
     s32 res;
 
-    if (arg0->unk_4 != 0xFF) {
-        if (lbl_1_bss_77310 != 0) {
-            switch (arg0->unk_4) {
+    if (card_slot->submode != 0xFF) {
+        if (memcard_sector_reading != 0) {
+            switch (card_slot->submode) {
             default:
-                OSReport("submode    : %d\n", arg0->unk_4);
-                OSReport("submode req: %d\n", arg0->unk_3);
+                OSReport("submode    : %d\n", card_slot->submode);
+                OSReport("submode req: %d\n", card_slot->submode_request);
                 OSPanic("memcard.c", MC_LINE(3575), "submode error!!\n");
                 break;
 
             case 1:
-                arg0->work->flags &= ~0x200;
-                if (arg0->work->flags & 0x8000) {
-                    arg0->unk_3 = 0x15;
+                card_slot->work->flags &= ~0x200;
+                if (card_slot->work->flags & 0x8000) {
+                    card_slot->submode_request = 0x15;
                 } else {
-                    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (arg0->work->flags & 0x800)) {
-                        arg0->unk_3 = 0xC;
-                        arg0->work->flags &= ~0x800;
-                        arg0->work->flags &= ~0x2;
-                        arg0->work->flags |= 0x200;
-                        arg0->flags &= ~0x4;
-                        arg0->unk_8 = -1;
-                        arg0->unk_A = -1;
-                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
-                            arg0->unk_3 = 0x15;
+                    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (card_slot->work->flags & 0x800)) {
+                        card_slot->submode_request = 0xC;
+                        card_slot->work->flags &= ~0x800;
+                        card_slot->work->flags &= ~0x2;
+                        card_slot->work->flags |= 0x200;
+                        card_slot->flags &= ~0x4;
+                        card_slot->message_row = -1;
+                        card_slot->sub_message_row = -1;
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                            card_slot->submode_request = 0x15;
                         else
-                            arg0->unk_3 = 0x20;
-                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && (arg0->work->flags & 2) == 0) {
-                        if (arg0->unk_5 == 3 && arg0->workArea != 0) {
+                            card_slot->submode_request = 0x20;
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && (card_slot->work->flags & 2) == 0) {
+                        if (card_slot->prev_submode == 3 && card_slot->workArea != 0) {
                             do {
-                                res = CARDUnmount(arg0->chan);
+                                res = CARDUnmount(card_slot->chan);
                             } while (res == -1);
-                            fn_1_46B4(__OSCurrHeap, (arg0->workArea), "memcard.c", MC_LINE(3613));
-                            arg0->mounted = 0;
-                            arg0->workArea = 0;
+                            alloc_free_to_heap(__OSCurrHeap, (card_slot->workArea), "memcard.c", MC_LINE(3613));
+                            card_slot->detached = 0;
+                            card_slot->workArea = 0;
                             {
-                                CardWork *card = arg0->work;
-                                card->serialLo = 0;
-                                card->serialHi = 0;
+                                CardWork *work = card_slot->work;
+                                work->serialLo = 0;
+                                work->serialHi = 0;
                             }
                         }
-                        if (arg0->unk_6 != 0xFF) {
-                            arg0->unk_3 = arg0->unk_6;
-                            arg0->unk_6 = 0xFF;
+                        if (card_slot->retry_submode != 0xFF) {
+                            card_slot->submode_request = card_slot->retry_submode;
+                            card_slot->retry_submode = 0xFF;
                         } else {
-                            arg0->unk_3 = arg0->unk_5;
+                            card_slot->submode_request = card_slot->prev_submode;
                         }
-                        arg0->unk_8 = -1;
-                        arg0->unk_A = -1;
-                        arg0->flags &= ~0x4;
-                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->work->flags & 0x400)) {
-                        arg0->unk_3 = 5;
-                        arg0->work->flags &= ~0x400;
-                        arg0->work->flags |= 0x200;
-                        arg0->flags &= ~0x4;
-                        arg0->flags |= 0x10;
+                        card_slot->message_row = -1;
+                        card_slot->sub_message_row = -1;
+                        card_slot->flags &= ~0x4;
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+                        card_slot->submode_request = 5;
+                        card_slot->work->flags &= ~0x400;
+                        card_slot->work->flags |= 0x200;
+                        card_slot->flags &= ~0x4;
+                        card_slot->flags |= 0x10;
                     }
                 }
-                lbl_1_bss_77309 = 0;
+                memcard_pad_pressed = 0;
                 break;
 
             case 21:
-                if (arg0->work->flags & 0x8000)
-                    arg0->unk_2 = 0xFE;
-                else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
-                    arg0->unk_2 = 0xFE;
+                if (card_slot->work->flags & 0x8000)
+                    card_slot->mode = 0xFE;
+                else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                    card_slot->mode = 0xFE;
                 break;
 
             case 32:
-                arg0->unk_2 = 0xFE;
+                card_slot->mode = 0xFE;
                 break;
 
             case 3: {
-                s8 cmd = arg0->unk_1;
-                if (cmd == -127) {
-                    arg0->work->result = cmd;
-                    arg0->unk_3 = 1;
+                s8 probe_result = card_slot->probe_result;
+                if (probe_result == -127) {
+                    card_slot->work->result = probe_result;
+                    card_slot->submode_request = 1;
                 } else {
-                    CardWork *card = arg0->work;
-                    switch (card->result) {
+                    CardWork *work = card_slot->work;
+                    switch (work->result) {
                     case -5:
 #if VERSION != VERSION_JPN
-                        card->flags |= 2;
+                        work->flags |= 2;
 #endif
                     case -128:
                     case -3:
                     case -2:
-                        arg0->unk_3 = 1;
+                        card_slot->submode_request = 1;
                         break;
                     case -13:
-                        if (card->flags & 0x8000) {
-                            arg0->flags |= 4;
-                            arg0->unk_2 = 0xFE;
-                        } else if (lbl_801A66B4 == 5) {
-                            arg0->unk_3 = 5;
+                        if (work->flags & 0x8000) {
+                            card_slot->flags |= 4;
+                            card_slot->mode = 0xFE;
+                        } else if (main_language == 5) {
+                            card_slot->submode_request = 5;
                         } else {
-                            card->flags |= 0x400;
-                            arg0->unk_3 = 1;
+                            work->flags |= 0x400;
+                            card_slot->submode_request = 1;
                         }
                         break;
                     case -6:
                     case 0:
-                        arg0->unk_3 = 4;
+                        card_slot->submode_request = 4;
                         break;
                     case -1:
                         break;
                     default:
-                        arg0->unk_3 = 0;
+                        card_slot->submode_request = 0;
                         break;
                     }
                 }
@@ -4673,147 +4660,147 @@ void fn_1_AECCC(CardTask *arg0) {
             }
 
             case 38:
-                arg0->unk_3 = 3;
+                card_slot->submode_request = 3;
                 break;
 
             case 4: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -6:
-                    if (card->flags & 0x8000) {
-                        arg0->flags |= 4;
-                        arg0->unk_2 = 0xFE;
+                    if (work->flags & 0x8000) {
+                        card_slot->flags |= 4;
+                        card_slot->mode = 0xFE;
                     } else {
-                        arg0->unk_3 = 5;
+                        card_slot->submode_request = 5;
                     }
                     break;
                 case -13:
-                    if (card->flags & 0x8000) {
-                        arg0->flags |= 4;
-                        arg0->unk_2 = 0xFE;
-                    } else if (lbl_801A66B4 == 5) {
-                        arg0->unk_3 = 5;
+                    if (work->flags & 0x8000) {
+                        card_slot->flags |= 4;
+                        card_slot->mode = 0xFE;
+                    } else if (main_language == 5) {
+                        card_slot->submode_request = 5;
                     } else {
-                        card->flags |= 0x400;
-                        arg0->unk_3 = 1;
+                        work->flags |= 0x400;
+                        card_slot->submode_request = 1;
                     }
                     break;
                 case -1:
                     break;
                 case 0:
-                    arg0->unk_3 = 7;
+                    card_slot->submode_request = 7;
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 5:
-                if (arg0->work->result == 0)
+                if (card_slot->work->result == 0)
                     break;
-                if ((arg0->flags & 1) == 0) {
-                    arg0->unk_28 = 12;
-                    arg0->flags |= 1;
-                    delayed = 0;
-                } else if (arg0->unk_28 > 0) {
-                    arg0->unk_28 -= 1;
-                    delayed = 0;
+                if ((card_slot->flags & 1) == 0) {
+                    card_slot->delay_timer = 12;
+                    card_slot->flags |= 1;
+                    done = 0;
+                } else if (card_slot->delay_timer > 0) {
+                    card_slot->delay_timer -= 1;
+                    done = 0;
                 } else {
-                    delayed = 1;
+                    done = 1;
                 }
-                if (delayed == 0)
+                if (done == 0)
                     break;
                 {
-                    CardWork *card = arg0->work;
-                    if (card->result == 2 || card->selection == 1) {
-                        card->result = -126;
-                        arg0->unk_3 = 1;
+                    CardWork *work = card_slot->work;
+                    if (work->result == 2 || work->selection == 1) {
+                        work->result = -126;
+                        card_slot->submode_request = 1;
                     } else {
-                        arg0->unk_3 = 6;
-                        arg0->work->flags |= 0x200;
+                        card_slot->submode_request = 6;
+                        card_slot->work->flags |= 0x200;
                     }
                 }
                 break;
 
             case 6: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    arg0->unk_3 = 0x16;
-                    arg0->work->flags &= ~0x200;
+                    card_slot->submode_request = 0x16;
+                    card_slot->work->flags &= ~0x200;
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 22:
-                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                    arg0->unk_3 = 0x15;
-                    arg0->work->result = -0x79;
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                    card_slot->submode_request = 0x15;
+                    card_slot->work->result = -0x79;
                 }
                 break;
 
             case 7: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    arg0->unk_3 = 0xA;
+                    card_slot->submode_request = 0xA;
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 10: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -10:
                 case -6:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -4:
-                    arg0->unk_3 = 0x12;
+                    card_slot->submode_request = 0x12;
                     break;
                 case 0:
-                    arg0->unk_3 = 0xE;
+                    card_slot->submode_request = 0xE;
                     break;
                 case -5:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 case -1:
                     break;
@@ -4822,27 +4809,27 @@ void fn_1_AECCC(CardTask *arg0) {
             }
 
             case 18: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -12:
                 case -10:
                 case -7:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -4:
-                    if (card->flags & 0x100)
-                        arg0->unk_3 = 0x1F;
+                    if (work->flags & 0x100)
+                        card_slot->submode_request = 0x1F;
                     else
-                        arg0->unk_3 = 1;
+                        card_slot->submode_request = 1;
                     break;
                 case 0:
-                    arg0->unk_3 = 0xA;
+                    card_slot->submode_request = 0xA;
                     break;
                 case -6:
                 case -11:
@@ -4850,7 +4837,7 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -8:
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 case -1:
                     break;
@@ -4859,413 +4846,413 @@ void fn_1_AECCC(CardTask *arg0) {
             }
 
             case 31: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -6:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case 0:
-                    if (card->freeFiles == 0) {
-                        card->result = -8;
-                        arg0->unk_3 = 1;
-                    } else if (card->freeBytes < card->size) {
-                        card->result = -9;
-                        arg0->unk_3 = 1;
+                    if (work->freeFiles == 0) {
+                        work->result = -8;
+                        card_slot->submode_request = 1;
+                    } else if (work->freeBytes < work->size) {
+                        work->result = -9;
+                        card_slot->submode_request = 1;
                     } else {
-                        card->result = -4;
-                        arg0->unk_3 = 1;
+                        work->result = -4;
+                        card_slot->submode_request = 1;
                     }
                     break;
                 case -1:
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 14: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    if (lbl_1_bss_7730C == 0) {
-                        uintptr_t p = (uintptr_t)fn_1_45D0(__OSCurrHeap, card->unk_E4, "memcard.c", MC_LINE(4000));
-                        lbl_1_bss_7730C = p;
-                        fn_80008BA8((void *)p, arg0->work->buffer->data, arg0->work->unk_E4);
+                    if (memcard_sector_copy == 0) {
+                        uintptr_t p = (uintptr_t)alloc_from_heap(__OSCurrHeap, work->transfer_size, "memcard.c", MC_LINE(4000));
+                        memcard_sector_copy = p;
+                        mem_util_copy((void *)p, card_slot->work->buffer->data, card_slot->work->transfer_size);
                     }
-                    if (arg0->work->stat.length < arg0->work->size) {
-                        lbl_1_bss_718B4 = arg0->work->result;
-                        arg0->mounted = 0;
-                        arg0->unk_8 = -1;
-                        arg0->unk_A = -1;
-                        arg0->startBytes = 0;
-                        arg0->unk_34 = 0.0f;
-                        arg0->progress = 0.0f;
-                        lbl_1_bss_718B8 = 1;
-                        arg0->unk_3 = 8;
-                        lbl_1_bss_77310 = 0;
+                    if (card_slot->work->stat.length < card_slot->work->size) {
+                        memcard_last_result = card_slot->work->result;
+                        card_slot->detached = 0;
+                        card_slot->message_row = -1;
+                        card_slot->sub_message_row = -1;
+                        card_slot->startBytes = 0;
+                        card_slot->prev_progress = 0.0f;
+                        card_slot->progress = 0.0f;
+                        memcard_succeeded = 1;
+                        card_slot->submode_request = 8;
+                        memcard_sector_reading = 0;
                     } else {
-                        arg0->unk_3 = 0x17;
+                        card_slot->submode_request = 0x17;
                     }
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 23: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -14:
                 case -11:
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0: {
-                    u16 sum = (u32)fn_1_1563E8(&card->buffer->type, card->size - 2);
-                    CardWork *card2 = arg0->work;
-                    if (card2->buffer->checksum != sum) {
-                        card2->result = -0x7C;
-                        arg0->work->flags |= 2;
-                        arg0->work->flags |= 0x800;
-                        arg0->unk_3 = 1;
-                    } else if (card2->buffer->version != card2->kind->unk_3E) {
-                        lbl_1_bss_718B4 = card2->result;
-                        arg0->mounted = 0;
-                        arg0->unk_8 = -1;
-                        arg0->unk_A = -1;
-                        arg0->startBytes = 0;
-                        arg0->unk_34 = 0.0f;
-                        arg0->progress = 0.0f;
-                        lbl_1_bss_718B8 = 1;
-                        arg0->unk_3 = 8;
-                        lbl_1_bss_77310 = 0;
+                    u16 sum = (u32)memcard_calc_crc16(&work->buffer->type, work->size - 2);
+                    CardWork *slot_work = card_slot->work;
+                    if (slot_work->buffer->checksum != sum) {
+                        slot_work->result = -0x7C;
+                        card_slot->work->flags |= 2;
+                        card_slot->work->flags |= 0x800;
+                        card_slot->submode_request = 1;
+                    } else if (slot_work->buffer->version != slot_work->kind->version) {
+                        memcard_last_result = slot_work->result;
+                        card_slot->detached = 0;
+                        card_slot->message_row = -1;
+                        card_slot->sub_message_row = -1;
+                        card_slot->startBytes = 0;
+                        card_slot->prev_progress = 0.0f;
+                        card_slot->progress = 0.0f;
+                        memcard_succeeded = 1;
+                        card_slot->submode_request = 8;
+                        memcard_sector_reading = 0;
                     } else {
-                        if ((card2->flags & 0x20) == 0) {
-                            if (lbl_1_bss_7730C != 0) {
-                                fn_80008BA8((u8 *)card2->buffer + card2->unk_E0, (void *)lbl_1_bss_7730C, card2->unk_E4);
+                        if ((slot_work->flags & 0x20) == 0) {
+                            if (memcard_sector_copy != 0) {
+                                mem_util_copy((u8 *)slot_work->buffer + slot_work->transfer_offset, (void *)memcard_sector_copy, slot_work->transfer_size);
                             }
                         }
-                        arg0->unk_3 = 8;
+                        card_slot->submode_request = 8;
                     }
                     break;
                 }
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
-                if (arg0->work->result != -1 && lbl_1_bss_7730C != 0) {
-                    fn_1_46B4(__OSCurrHeap, ((void *)lbl_1_bss_7730C), "memcard.c", MC_LINE(4095));
-                    lbl_1_bss_7730C = 0;
+                if (card_slot->work->result != -1 && memcard_sector_copy != 0) {
+                    alloc_free_to_heap(__OSCurrHeap, ((void *)memcard_sector_copy), "memcard.c", MC_LINE(4095));
+                    memcard_sector_copy = 0;
                 }
                 break;
             }
 
             case 8: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -10:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -4:
                 case 0:
-                    arg0->unk_3 = 9;
+                    card_slot->submode_request = 9;
                     break;
                 case -1:
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 12: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    card->result = -4;
-                    arg0->unk_3 = 1;
+                    work->result = -4;
+                    card_slot->submode_request = 1;
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 9: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -6:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    lbl_1_bss_718B4 = card->result;
-                    arg0->mounted = 0;
-                    arg0->unk_8 = -1;
-                    arg0->unk_A = -1;
-                    arg0->startBytes = 0;
-                    arg0->unk_34 = 0.0f;
-                    arg0->progress = 0.0f;
-                    lbl_1_bss_718B8 = 1;
-                    arg0->unk_3 = 8;
-                    lbl_1_bss_77310 = 0;
+                    memcard_last_result = work->result;
+                    card_slot->detached = 0;
+                    card_slot->message_row = -1;
+                    card_slot->sub_message_row = -1;
+                    card_slot->startBytes = 0;
+                    card_slot->prev_progress = 0.0f;
+                    card_slot->progress = 0.0f;
+                    memcard_succeeded = 1;
+                    card_slot->submode_request = 8;
+                    memcard_sector_reading = 0;
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
             }
         } else {
-            switch (arg0->unk_4) {
+            switch (card_slot->submode) {
             default:
-                OSReport("submode    : %d\n", arg0->unk_4);
-                OSReport("submode req: %d\n", arg0->unk_3);
+                OSReport("submode    : %d\n", card_slot->submode);
+                OSReport("submode req: %d\n", card_slot->submode_request);
                 OSPanic("memcard.c", MC_LINE(4203), "submode error!!\n");
                 break;
 
             case 1:
-                arg0->work->flags &= ~0x200;
-                if (arg0->work->flags & 0x8000) {
-                    arg0->unk_3 = 2;
+                card_slot->work->flags &= ~0x200;
+                if (card_slot->work->flags & 0x8000) {
+                    card_slot->submode_request = 2;
                 } else {
-                    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                        arg0->unk_3 = 2;
-                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && (arg0->work->flags & 2) == 0) {
-                        if (arg0->unk_5 == 3 && arg0->workArea != 0) {
+                    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                        card_slot->submode_request = 2;
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && (card_slot->work->flags & 2) == 0) {
+                        if (card_slot->prev_submode == 3 && card_slot->workArea != 0) {
                             do {
-                                res = CARDUnmount(arg0->chan);
+                                res = CARDUnmount(card_slot->chan);
                             } while (res == -1);
-                            fn_1_46B4(__OSCurrHeap, (arg0->workArea), "memcard.c", MC_LINE(4221));
-                            arg0->mounted = 0;
-                            arg0->workArea = 0;
+                            alloc_free_to_heap(__OSCurrHeap, (card_slot->workArea), "memcard.c", MC_LINE(4221));
+                            card_slot->detached = 0;
+                            card_slot->workArea = 0;
                             {
-                                CardWork *card = arg0->work;
-                                card->serialLo = 0;
-                                card->serialHi = 0;
+                                CardWork *work = card_slot->work;
+                                work->serialLo = 0;
+                                work->serialHi = 0;
                             }
                         }
-                        if (arg0->unk_6 != 0xFF) {
-                            arg0->unk_3 = arg0->unk_6;
-                            arg0->unk_6 = 0xFF;
+                        if (card_slot->retry_submode != 0xFF) {
+                            card_slot->submode_request = card_slot->retry_submode;
+                            card_slot->retry_submode = 0xFF;
                         } else {
-                            arg0->unk_3 = arg0->unk_5;
+                            card_slot->submode_request = card_slot->prev_submode;
                         }
-                        arg0->unk_8 = -1;
-                        arg0->unk_A = -1;
-                        arg0->flags &= ~0x4;
-                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->work->flags & 0x400)) {
-                        arg0->unk_3 = 5;
-                        arg0->work->flags &= ~0x400;
-                        arg0->work->flags |= 0x200;
-                        arg0->flags &= ~0x4;
-                        arg0->flags |= 0x10;
+                        card_slot->message_row = -1;
+                        card_slot->sub_message_row = -1;
+                        card_slot->flags &= ~0x4;
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+                        card_slot->submode_request = 5;
+                        card_slot->work->flags &= ~0x400;
+                        card_slot->work->flags |= 0x200;
+                        card_slot->flags &= ~0x4;
+                        card_slot->flags |= 0x10;
                     }
                 }
-                lbl_1_bss_77309 = 0;
+                memcard_pad_pressed = 0;
                 break;
 
             case 2:
-                if (arg0->work->flags & 0x8000)
-                    arg0->unk_2 = 0xFE;
-                else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
-                    arg0->unk_2 = 0xFE;
+                if (card_slot->work->flags & 0x8000)
+                    card_slot->mode = 0xFE;
+                else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                    card_slot->mode = 0xFE;
                 break;
 
             case 8: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -10:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -4:
                 case 0:
-                    arg0->unk_3 = 9;
+                    card_slot->submode_request = 9;
                     break;
                 case -1:
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 9: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -6:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0: {
 #if VERSION != VERSION_PAL
-                    const MemcardKind *hdr;
+                    const MemcardFileType *kind;
                     DVDFileInfo fileInfo;
                     MemcardPathBuf path;
 #endif
 
-                    if ((card->flags & 4) || (card->flags & 0x4000)) {
-                        arg0->unk_3 = 0xE;
+                    if ((work->flags & 4) || (work->flags & 0x4000)) {
+                        card_slot->submode_request = 0xE;
 #if VERSION == VERSION_PAL
-                        fn_1_AB4F4_pal(arg0);
+                        memcard_build_file_header(card_slot);
 #else
-                        hdr = arg0->work->kind;
-                        arg0->work->buffer->type = arg0->work->unk_0;
-                        arg0->work->buffer->version = hdr->unk_3E;
-                        strncpy(arg0->work->buffer->title, (void *)(lbl_1_data_3C7CC), 0x20);
-                        strcpy((void *)((char *)path.w), (void *)(lbl_1_data_3C7D8));
-                        if (lbl_801A66B4 != 5 && strcmp((void *)((const char *)hdr->file), (void *)(lbl_1_data_3C7E4)) == 0) {
-                            strcat((void *)((char *)path.w), (void *)(lbl_1_data_3C7EC));
+                        kind = card_slot->work->kind;
+                        card_slot->work->buffer->type = card_slot->work->file_type;
+                        card_slot->work->buffer->version = kind->version;
+                        strncpy(card_slot->work->buffer->title, (void *)(memcard_str_fzero_gx), 0x20);
+                        strcpy((void *)((char *)path.w), (void *)(memcard_str_path_memcard_dir));
+                        if (main_language != 5 && strcmp((void *)((const char *)kind->file), (void *)(memcard_str_sys_bin)) == 0) {
+                            strcat((void *)((char *)path.w), (void *)(memcard_str_sys_e_bin));
                         } else {
-                            strcat((void *)((char *)path.w), (void *)((const char *)hdr->file));
+                            strcat((void *)((char *)path.w), (void *)((const char *)kind->file));
                         }
                         if (!((s32)DVDOpen((char *)path.w, &fileInfo))) {
-                            OSPanic("memcard.c", MC_LINE(1290), lbl_1_data_3C7F8);
+                            OSPanic("memcard.c", MC_LINE(1290), memcard_str_dvd_cannot_open);
                         }
-                        if (arg0->work->flags & 0x20) {
-                            if (!fn_80006354(&fileInfo, arg0->work->buffer->icon, 0x800, 0x1800)) {
-                                OSPanic("memcard.c", MC_LINE(1295), lbl_1_data_3C810);
+                        if (card_slot->work->flags & 0x20) {
+                            if (!disc_read_sync(&fileInfo, card_slot->work->buffer->icon, 0x800, 0x1800)) {
+                                OSPanic("memcard.c", MC_LINE(1295), memcard_str_dvd_cannot_read);
                             }
                         } else {
-                            if (!fn_80006354(&fileInfo, arg0->work->buffer->banner, 0x2000, 0)) {
-                                OSPanic("memcard.c", MC_LINE(1299), lbl_1_data_3C810);
+                            if (!disc_read_sync(&fileInfo, card_slot->work->buffer->banner, 0x2000, 0)) {
+                                OSPanic("memcard.c", MC_LINE(1299), memcard_str_dvd_cannot_read);
                             }
                         }
                         DVDClose(&fileInfo);
 #endif
-                        arg0->work->flags |= 0x200;
+                        card_slot->work->flags |= 0x200;
                     } else {
-                        arg0->unk_3 = 0xB;
+                        card_slot->submode_request = 0xB;
                     }
                     break;
                 }
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 11:
-                if (arg0->work->result == 0)
+                if (card_slot->work->result == 0)
                     break;
-                if ((arg0->flags & 1) == 0) {
-                    arg0->unk_28 = 12;
-                    arg0->flags |= 1;
-                    delayed = 0;
-                } else if (arg0->unk_28 > 0) {
-                    arg0->unk_28 -= 1;
-                    delayed = 0;
+                if ((card_slot->flags & 1) == 0) {
+                    card_slot->delay_timer = 12;
+                    card_slot->flags |= 1;
+                    done = 0;
+                } else if (card_slot->delay_timer > 0) {
+                    card_slot->delay_timer -= 1;
+                    done = 0;
                 } else {
-                    delayed = 1;
+                    done = 1;
                 }
-                if (delayed == 0)
+                if (done == 0)
                     break;
                 {
-                    CardWork *card = arg0->work;
-                    if (card->result == 2 || card->selection == 1) {
-                        card->result = -125;
-                        arg0->unk_3 = 1;
+                    CardWork *work = card_slot->work;
+                    if (work->result == 2 || work->selection == 1) {
+                        work->result = -125;
+                        card_slot->submode_request = 1;
                     } else {
-                        arg0->unk_3 = 0xE;
+                        card_slot->submode_request = 0xE;
                     }
                 }
                 break;
 
             case 14: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0: {
-                    u8 *p = (u8 *)arg0->work->buffer;
-                    arg0->work->stat.commentAddr = (u32)((uintptr_t)(p + 4) - (uintptr_t)p);
+                    u8 *p = (u8 *)card_slot->work->buffer;
+                    card_slot->work->stat.commentAddr = (u32)((uintptr_t)(p + 4) - (uintptr_t)p);
                 }
-                    arg0->work->stat.bannerFormat = (arg0->work->stat.bannerFormat & ~3) | 2;
-                    arg0->work->stat.iconAddr = (u32)((uintptr_t)arg0->work->buffer->banner - (uintptr_t)arg0->work->buffer);
-                    arg0->work->stat.iconFormat = (arg0->work->stat.iconFormat & ~3) | 2;
-                    arg0->work->stat.iconSpeed = (arg0->work->stat.iconSpeed & ~3) | 3;
-                    arg0->work->stat.iconSpeed &= ~0xC;
-                    arg0->work->stat.bannerFormat &= ~0x4;
-                    arg0->work->buffer->checksum = fn_1_1563E8(&arg0->work->buffer->type, arg0->work->size - 2);
-                    arg0->unk_3 = 0x24;
+                    card_slot->work->stat.bannerFormat = (card_slot->work->stat.bannerFormat & ~3) | 2;
+                    card_slot->work->stat.iconAddr = (u32)((uintptr_t)card_slot->work->buffer->banner - (uintptr_t)card_slot->work->buffer);
+                    card_slot->work->stat.iconFormat = (card_slot->work->stat.iconFormat & ~3) | 2;
+                    card_slot->work->stat.iconSpeed = (card_slot->work->stat.iconSpeed & ~3) | 3;
+                    card_slot->work->stat.iconSpeed &= ~0xC;
+                    card_slot->work->stat.bannerFormat &= ~0x4;
+                    card_slot->work->buffer->checksum = memcard_calc_crc16(&card_slot->work->buffer->type, card_slot->work->size - 2);
+                    card_slot->submode_request = 0x24;
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 36: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -14:
@@ -5273,10 +5260,10 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case 0:
-                    arg0->unk_3 = 0x25;
+                    card_slot->submode_request = 0x25;
                     break;
                 case -9:
                 case -8:
@@ -5284,7 +5271,7 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -6:
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 case -1:
                     break;
@@ -5293,11 +5280,11 @@ void fn_1_AECCC(CardTask *arg0) {
             }
 
             case 37: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -14:
@@ -5305,10 +5292,10 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case 0:
-                    arg0->unk_3 = 0x10;
+                    card_slot->submode_request = 0x10;
                     break;
                 case -9:
                 case -8:
@@ -5316,7 +5303,7 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -6:
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 case -1:
                     break;
@@ -5325,300 +5312,300 @@ void fn_1_AECCC(CardTask *arg0) {
             }
 
             case 16: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -5:
 #if VERSION != VERSION_JPN
-                    card->flags |= 2;
+                    work->flags |= 2;
 #endif
                 case -128:
                 case -10:
                 case -4:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    arg0->unk_3 = 0x13;
-                    arg0->work->flags &= ~0x200;
+                    card_slot->submode_request = 0x13;
+                    card_slot->work->flags &= ~0x200;
                     break;
                 case -2:
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 19: {
-                CardWork *card = arg0->work;
-                switch (card->result) {
+                CardWork *work = card_slot->work;
+                switch (work->result) {
                 case -128:
                 case -6:
                 case -3:
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                     break;
                 case -1:
                     break;
                 case 0:
-                    arg0->unk_3 = 0x14;
+                    card_slot->submode_request = 0x14;
                     break;
                 default:
-                    arg0->unk_3 = 0;
+                    card_slot->submode_request = 0;
                     break;
                 }
                 break;
             }
 
             case 20:
-                if (arg0->work->flags & 4) {
-                    if ((arg0->work->flags & 8) == 0) {
-                        arg0->unk_28 = 0x2D;
-                        arg0->work->flags |= 8;
-                        delayed = 0;
-                    } else if (arg0->unk_28 > 0) {
-                        arg0->unk_28 -= 1;
-                        delayed = 0;
+                if (card_slot->work->flags & 4) {
+                    if ((card_slot->work->flags & 8) == 0) {
+                        card_slot->delay_timer = 0x2D;
+                        card_slot->work->flags |= 8;
+                        done = 0;
+                    } else if (card_slot->delay_timer > 0) {
+                        card_slot->delay_timer -= 1;
+                        done = 0;
                     } else {
-                        delayed = 1;
+                        done = 1;
                     }
-                    if (delayed == 0)
+                    if (done == 0)
                         break;
-                    lbl_1_bss_718B4 = arg0->work->result;
-                    fn_1_46B4(__OSCurrHeap, arg0->work, "memcard.c", MC_LINE(1004));
-                    arg0->work = 0;
-                    arg0->unk_2 = 0xFF;
-                    arg0->unk_3 = 0xFF;
-                    arg0->unk_4 = 0xFF;
-                    arg0->unk_5 = 0xFF;
-                    arg0->unk_6 = 0xFF;
-                    arg0->mounted = 0;
-                    arg0->unk_8 = -1;
-                    arg0->unk_A = -1;
-                    arg0->startBytes = 0;
-                    arg0->unk_34 = 0.0f;
-                    arg0->progress = 0.0f;
-                    arg0->flags &= ~0x4;
-                    lbl_1_bss_772C8[0] = 0;
-                    lbl_1_bss_718B8 = 1;
-                } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                    lbl_1_bss_718B4 = arg0->work->result;
-                    fn_1_46B4(__OSCurrHeap, arg0->work, "memcard.c", MC_LINE(1004));
-                    arg0->work = 0;
-                    arg0->unk_2 = 0xFF;
-                    arg0->unk_3 = 0xFF;
-                    arg0->unk_4 = 0xFF;
-                    arg0->unk_5 = 0xFF;
-                    arg0->unk_6 = 0xFF;
-                    arg0->mounted = 0;
-                    arg0->unk_8 = -1;
-                    arg0->unk_A = -1;
-                    arg0->startBytes = 0;
-                    arg0->unk_34 = 0.0f;
-                    arg0->progress = 0.0f;
-                    arg0->flags &= ~0x4;
-                    lbl_1_bss_772C8[0] = 0;
-                    lbl_1_bss_718B8 = 1;
+                    memcard_last_result = card_slot->work->result;
+                    alloc_free_to_heap(__OSCurrHeap, card_slot->work, "memcard.c", MC_LINE(1004));
+                    card_slot->work = 0;
+                    card_slot->mode = 0xFF;
+                    card_slot->submode_request = 0xFF;
+                    card_slot->submode = 0xFF;
+                    card_slot->prev_submode = 0xFF;
+                    card_slot->retry_submode = 0xFF;
+                    card_slot->detached = 0;
+                    card_slot->message_row = -1;
+                    card_slot->sub_message_row = -1;
+                    card_slot->startBytes = 0;
+                    card_slot->prev_progress = 0.0f;
+                    card_slot->progress = 0.0f;
+                    card_slot->flags &= ~0x4;
+                    memcard_saving_file_name[0] = 0;
+                    memcard_succeeded = 1;
+                } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                    memcard_last_result = card_slot->work->result;
+                    alloc_free_to_heap(__OSCurrHeap, card_slot->work, "memcard.c", MC_LINE(1004));
+                    card_slot->work = 0;
+                    card_slot->mode = 0xFF;
+                    card_slot->submode_request = 0xFF;
+                    card_slot->submode = 0xFF;
+                    card_slot->prev_submode = 0xFF;
+                    card_slot->retry_submode = 0xFF;
+                    card_slot->detached = 0;
+                    card_slot->message_row = -1;
+                    card_slot->sub_message_row = -1;
+                    card_slot->startBytes = 0;
+                    card_slot->prev_progress = 0.0f;
+                    card_slot->progress = 0.0f;
+                    card_slot->flags &= ~0x4;
+                    memcard_saving_file_name[0] = 0;
+                    memcard_succeeded = 1;
                 }
                 break;
             }
         }
 
-        if (arg0->work != 0)
-            lbl_1_bss_718B4 = arg0->work->result;
+        if (card_slot->work != 0)
+            memcard_last_result = card_slot->work->result;
     }
 }
 
 
-void fn_1_B03A8(void *arg0, void *arg1) {
-    CardTask *obj = (CardTask *)arg1;
+void memcard_start_load_mode(void *request, void *card_slot) {
+    CardTask *obj = (CardTask *)card_slot;
     CardWork *child = obj->work;
     if ((child->flags & 0x20) == 0) {
-        child->dest = ((MemcardRequest *)arg0)->buffer;
+        child->dest = ((MemcardRequest *)request)->buffer;
     }
-    obj->unk_3 = 0x3;
+    obj->submode_request = 0x3;
 }
 
-void fn_1_B03CC(CardTask *arg0) {
+void memcard_update_load_mode(CardTask *card_slot) {
 #if VERSION != VERSION_JPN
     u8 *slot0;
 #endif
 
-    if (arg0->unk_4 == 0xff) {
+    if (card_slot->submode == 0xff) {
         return;
     }
-    switch (arg0->unk_4) {
+    switch (card_slot->submode) {
     default:
-        OSReport("submode    : %d\n", arg0->unk_4);
-        OSReport("submode req: %d\n", arg0->unk_3);
+        OSReport("submode    : %d\n", card_slot->submode);
+        OSReport("submode req: %d\n", card_slot->submode_request);
         OSPanic("memcard.c", MC_LINE(0x11f2), "submode error!!\n");
         break;
 
     case 1: {
-        arg0->work->flags &= ~0x200;
-        if (lbl_1_bss_962 == 100 && arg0->work->unk_0 == 3) {
-            arg0->work->flags |= 2;
+        card_slot->work->flags &= ~0x200;
+        if (mode_current_submode == 100 && card_slot->work->file_type == 3) {
+            card_slot->work->flags |= 2;
         }
-        if (arg0->work->flags & 0x8000) {
-            arg0->unk_3 = 0x15;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (arg0->work->flags & 0x800)) {
-            arg0->unk_3 = 0xc;
-            arg0->work->flags &= ~0x800;
-            arg0->work->flags &= ~2;
-            arg0->work->flags |= 0x200;
-            arg0->flags &= ~4;
-            arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-        } else if (lbl_1_bss_962 == 100 && arg0->work->unk_0 == 3) {
-            if (arg0->work->result == -4) {
-                arg0->unk_8 = -1;
-                arg0->unk_A = -1;
-                arg0->unk_3 = 0x20;
+        if (card_slot->work->flags & 0x8000) {
+            card_slot->submode_request = 0x15;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (card_slot->work->flags & 0x800)) {
+            card_slot->submode_request = 0xc;
+            card_slot->work->flags &= ~0x800;
+            card_slot->work->flags &= ~2;
+            card_slot->work->flags |= 0x200;
+            card_slot->flags &= ~4;
+            card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+        } else if (mode_current_submode == 100 && card_slot->work->file_type == 3) {
+            if (card_slot->work->result == -4) {
+                card_slot->message_row = -1;
+                card_slot->sub_message_row = -1;
+                card_slot->submode_request = 0x20;
 #if VERSION != VERSION_JPN
-            } else if (arg0->work->result == -13) {
-                arg0->unk_A = 0x16;
-                arg0->work->flags &= ~2;
-                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11)) {
-                    if (arg0->unk_5 == 3 && arg0->workArea != 0) {
-                        CardWork *wA;
-                        while (CARDUnmount(arg0->chan) == -1) {
+            } else if (card_slot->work->result == -13) {
+                card_slot->sub_message_row = 0x16;
+                card_slot->work->flags &= ~2;
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, 11)) {
+                    if (card_slot->prev_submode == 3 && card_slot->workArea != 0) {
+                        CardWork *unmounted_work_a;
+                        while (CARDUnmount(card_slot->chan) == -1) {
                         }
-                        fn_1_46B4(__OSCurrHeap, (arg0->workArea), "memcard.c", MC_LINE(0x121e));
-                        arg0->mounted = 0;
-                        arg0->workArea = 0;
-                        wA = arg0->work;
-                        wA->serialLo = 0;
-                        wA->serialHi = 0;
+                        alloc_free_to_heap(__OSCurrHeap, (card_slot->workArea), "memcard.c", MC_LINE(0x121e));
+                        card_slot->detached = 0;
+                        card_slot->workArea = 0;
+                        unmounted_work_a = card_slot->work;
+                        unmounted_work_a->serialLo = 0;
+                        unmounted_work_a->serialHi = 0;
                     }
-                    if (arg0->unk_6 != 0xff) {
-                        arg0->unk_3 = arg0->unk_6;
-                        arg0->unk_6 = 0xff;
+                    if (card_slot->retry_submode != 0xff) {
+                        card_slot->submode_request = card_slot->retry_submode;
+                        card_slot->retry_submode = 0xff;
                     } else {
-                        arg0->unk_3 = arg0->unk_5;
+                        card_slot->submode_request = card_slot->prev_submode;
                     }
-                    slot0 = (u8 *)&lbl_1_bss_716C8[0];
-                    arg0->unk_8 = -1;
-                    arg0->unk_A = -1;
-                    arg0->flags &= ~4;
-                    if ((u8 *)arg0 == slot0) {
-                        lbl_1_bss_718B1 = 0;
-                    } else if ((u8 *)arg0 == slot0 + 0xa0) {
-                        lbl_1_bss_718B1 = 1;
+                    slot0 = (u8 *)&memcard_slots[0];
+                    card_slot->message_row = -1;
+                    card_slot->sub_message_row = -1;
+                    card_slot->flags &= ~4;
+                    if ((u8 *)card_slot == slot0) {
+                        memcard_last_slot = 0;
+                    } else if ((u8 *)card_slot == slot0 + 0xa0) {
+                        memcard_last_slot = 1;
                     }
                 }
-                if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10)) && (arg0->work->flags & 0x400)) {
-                    arg0->unk_3 = 5;
-                    arg0->work->flags &= ~0x400;
-                    arg0->work->flags |= 0x200;
-                    arg0->flags &= ~4;
-                    arg0->flags |= 0x10;
+                if ((PAD_BIT(pad_buttons[0].pressed.buttons, 10)) && (card_slot->work->flags & 0x400)) {
+                    card_slot->submode_request = 5;
+                    card_slot->work->flags &= ~0x400;
+                    card_slot->work->flags |= 0x200;
+                    card_slot->flags &= ~4;
+                    card_slot->flags |= 0x10;
                 }
-                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                    arg0->unk_3 = 0x15;
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                    card_slot->submode_request = 0x15;
                 }
 #endif
             } else {
-                arg0->unk_A = 0xe;
-                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                    arg0->unk_3 = 0x15;
+                card_slot->sub_message_row = 0xe;
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                    card_slot->submode_request = 0x15;
                 }
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                arg0->unk_3 = 0x15;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                card_slot->submode_request = 0x15;
             } else {
-                arg0->unk_3 = 0x20;
+                card_slot->submode_request = 0x20;
             }
-        } else if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11)) && (arg0->work->flags & 2) == 0) {
-            if (arg0->unk_5 == 3 && arg0->workArea != 0) {
-                CardWork *wB;
-                while (CARDUnmount(arg0->chan) == -1) {
+        } else if ((PAD_BIT(pad_buttons[0].pressed.buttons, 11)) && (card_slot->work->flags & 2) == 0) {
+            if (card_slot->prev_submode == 3 && card_slot->workArea != 0) {
+                CardWork *unmounted_work_b;
+                while (CARDUnmount(card_slot->chan) == -1) {
                 }
-                fn_1_46B4(__OSCurrHeap, (arg0->workArea), "memcard.c", MC_LINE(0x1251));
-                arg0->mounted = 0;
-                arg0->workArea = 0;
-                wB = arg0->work;
-                wB->serialLo = 0;
-                wB->serialHi = 0;
+                alloc_free_to_heap(__OSCurrHeap, (card_slot->workArea), "memcard.c", MC_LINE(0x1251));
+                card_slot->detached = 0;
+                card_slot->workArea = 0;
+                unmounted_work_b = card_slot->work;
+                unmounted_work_b->serialLo = 0;
+                unmounted_work_b->serialHi = 0;
             }
-            if (arg0->unk_6 != 0xff) {
-                arg0->unk_3 = arg0->unk_6;
-                arg0->unk_6 = 0xff;
+            if (card_slot->retry_submode != 0xff) {
+                card_slot->submode_request = card_slot->retry_submode;
+                card_slot->retry_submode = 0xff;
             } else {
-                arg0->unk_3 = arg0->unk_5;
+                card_slot->submode_request = card_slot->prev_submode;
             }
 #if VERSION == VERSION_JPN
-            arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-            arg0->flags &= ~4;
-            if ((u8 *)arg0 == (u8 *)&lbl_1_bss_716C8[0]) {
-                lbl_1_bss_718B1 = 0;
-            } else if ((u8 *)arg0 == (u8 *)&lbl_1_bss_716C8[1]) {
-                lbl_1_bss_718B1 = 1;
+            card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+            card_slot->flags &= ~4;
+            if ((u8 *)card_slot == (u8 *)&memcard_slots[0]) {
+                memcard_last_slot = 0;
+            } else if ((u8 *)card_slot == (u8 *)&memcard_slots[1]) {
+                memcard_last_slot = 1;
             }
 #else
-            slot0 = (u8 *)&lbl_1_bss_716C8[0];
-            arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-            arg0->flags &= ~4;
-            if ((u8 *)arg0 == slot0) {
-                lbl_1_bss_718B1 = 0;
-            } else if ((u8 *)arg0 == slot0 + 0xa0) {
-                lbl_1_bss_718B1 = 1;
+            slot0 = (u8 *)&memcard_slots[0];
+            card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+            card_slot->flags &= ~4;
+            if ((u8 *)card_slot == slot0) {
+                memcard_last_slot = 0;
+            } else if ((u8 *)card_slot == slot0 + 0xa0) {
+                memcard_last_slot = 1;
             }
 #endif
-        } else if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10)) && (arg0->work->flags & 0x400)) {
-            arg0->unk_3 = 5;
-            arg0->work->flags &= ~0x400;
-            arg0->work->flags |= 0x200;
-            arg0->flags &= ~4;
-            arg0->flags |= 0x10;
+        } else if ((PAD_BIT(pad_buttons[0].pressed.buttons, 10)) && (card_slot->work->flags & 0x400)) {
+            card_slot->submode_request = 5;
+            card_slot->work->flags &= ~0x400;
+            card_slot->work->flags |= 0x200;
+            card_slot->flags &= ~4;
+            card_slot->flags |= 0x10;
         }
-        lbl_1_bss_77309 = 0;
+        memcard_pad_pressed = 0;
         break;
     }
 
     case 21: {
-        if (lbl_1_bss_962 == 100 && arg0->work->unk_0 == 3) {
+        if (mode_current_submode == 100 && card_slot->work->file_type == 3) {
 #if VERSION == VERSION_JPN
             {
-                arg0->unk_8 = MC_ID(0x68);
-                arg0->unk_A = 0xe;
-                arg0->work->flags &= ~0x2000;
-                arg0->work->flags |= 2;
+                card_slot->message_row = MC_ID(0x68);
+                card_slot->sub_message_row = 0xe;
+                card_slot->work->flags &= ~0x2000;
+                card_slot->work->flags |= 2;
             }
 #else
-            if (arg0->work->result == -121) {
-                arg0->unk_2 = 0xfe;
+            if (card_slot->work->result == -121) {
+                card_slot->mode = 0xfe;
             } else {
-                arg0->unk_8 = MC_ID(0x68);
-                arg0->unk_A = 0xe;
-                arg0->work->flags &= ~0x2000;
-                arg0->work->flags |= 2;
+                card_slot->message_row = MC_ID(0x68);
+                card_slot->sub_message_row = 0xe;
+                card_slot->work->flags &= ~0x2000;
+                card_slot->work->flags |= 2;
             }
 #endif
         }
-        if (arg0->work->flags & 0x8000) {
-            arg0->unk_2 = 0xfe;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            arg0->unk_2 = 0xfe;
+        if (card_slot->work->flags & 0x8000) {
+            card_slot->mode = 0xfe;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            card_slot->mode = 0xfe;
         }
         break;
     }
 
     case 32: {
-        arg0->unk_2 = 0xfe;
+        card_slot->mode = 0xfe;
         break;
     }
 
     case 3: {
-        s8 v = arg0->unk_1;
+        s8 v = card_slot->probe_result;
         if (v == -127) {
-            arg0->work->result = v;
-            arg0->unk_3 = 1;
+            card_slot->work->result = v;
+            card_slot->submode_request = 1;
         } else {
-            CardWork *work = arg0->work;
+            CardWork *work = card_slot->work;
             switch (work->result) {
             case -5:
 #if VERSION != VERSION_JPN
@@ -5627,27 +5614,27 @@ void fn_1_B03CC(CardTask *arg0) {
             case -128:
             case -3:
             case -2:
-                arg0->unk_3 = 1;
+                card_slot->submode_request = 1;
                 break;
             case -13:
                 if (work->flags & 0x8000) {
-                    arg0->flags |= 4;
-                    arg0->unk_2 = 0xfe;
-                } else if (lbl_801A66B4 == 5) {
-                    arg0->unk_3 = 5;
+                    card_slot->flags |= 4;
+                    card_slot->mode = 0xfe;
+                } else if (main_language == 5) {
+                    card_slot->submode_request = 5;
                 } else {
                     work->flags |= 0x400;
-                    arg0->unk_3 = 1;
+                    card_slot->submode_request = 1;
                 }
                 break;
             case -6:
             case 0:
-                arg0->unk_3 = 4;
+                card_slot->submode_request = 4;
                 break;
             case -1:
                 break;
             default:
-                arg0->unk_3 = 0;
+                card_slot->submode_request = 0;
                 break;
             }
         }
@@ -5655,12 +5642,12 @@ void fn_1_B03CC(CardTask *arg0) {
     }
 
     case 38: {
-        arg0->unk_3 = 3;
+        card_slot->submode_request = 3;
         break;
     }
 
     case 4: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -5668,48 +5655,48 @@ void fn_1_B03CC(CardTask *arg0) {
 #endif
         case -128:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -6:
             if (work->flags & 0x8000) {
-                arg0->flags |= 4;
-                arg0->unk_2 = 0xfe;
+                card_slot->flags |= 4;
+                card_slot->mode = 0xfe;
             } else {
-                arg0->unk_3 = 5;
+                card_slot->submode_request = 5;
             }
             break;
         case -13:
             if (work->flags & 0x8000) {
-                arg0->flags |= 4;
-                arg0->unk_2 = 0xfe;
-            } else if (lbl_801A66B4 == 5) {
-                arg0->unk_3 = 5;
+                card_slot->flags |= 4;
+                card_slot->mode = 0xfe;
+            } else if (main_language == 5) {
+                card_slot->submode_request = 5;
             } else {
                 work->flags |= 0x400;
-                arg0->unk_3 = 1;
+                card_slot->submode_request = 1;
             }
             break;
         case 0:
-            arg0->unk_3 = 7;
+            card_slot->submode_request = 7;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 5: {
-        if (arg0->work->result != 0) {
+        if (card_slot->work->result != 0) {
             s32 flag;
-            if ((arg0->flags & 1) == 0) {
-                arg0->unk_28 = 0xc;
-                arg0->flags |= 1;
+            if ((card_slot->flags & 1) == 0) {
+                card_slot->delay_timer = 0xc;
+                card_slot->flags |= 1;
                 flag = 0;
-            } else if (arg0->unk_28 > 0) {
-                arg0->unk_28--;
+            } else if (card_slot->delay_timer > 0) {
+                card_slot->delay_timer--;
                 flag = 0;
             } else {
                 flag = 1;
@@ -5717,14 +5704,14 @@ void fn_1_B03CC(CardTask *arg0) {
             if (flag == 0) {
                 break;
             }
-            if (arg0->work->result == 2 || arg0->work->selection == 1) {
-                arg0->work->result = -126;
-                arg0->unk_3 = 1;
+            if (card_slot->work->result == 2 || card_slot->work->selection == 1) {
+                card_slot->work->result = -126;
+                card_slot->submode_request = 1;
             } else {
-                arg0->unk_3 = 6;
-                arg0->work->flags |= 0x200;
-                if (lbl_1_bss_962 == 100 && arg0->work->unk_0 == 3) {
-                    arg0->work->flags &= ~0x2000;
+                card_slot->submode_request = 6;
+                card_slot->work->flags |= 0x200;
+                if (mode_current_submode == 100 && card_slot->work->file_type == 3) {
+                    card_slot->work->flags &= ~0x2000;
                 }
             }
         }
@@ -5732,7 +5719,7 @@ void fn_1_B03CC(CardTask *arg0) {
     }
 
     case 6: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -5740,89 +5727,89 @@ void fn_1_B03CC(CardTask *arg0) {
 #endif
         case -128:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            arg0->unk_3 = 0x16;
-            arg0->work->flags &= ~0x200;
+            card_slot->submode_request = 0x16;
+            card_slot->work->flags &= ~0x200;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 22: {
-        if (arg0->work->flags & 4) {
+        if (card_slot->work->flags & 4) {
             s32 flag;
-            if ((arg0->work->flags & 8) == 0) {
-                arg0->unk_28 = 0x2d;
-                arg0->work->flags |= 8;
+            if ((card_slot->work->flags & 8) == 0) {
+                card_slot->delay_timer = 0x2d;
+                card_slot->work->flags |= 8;
                 flag = 0;
-            } else if (arg0->unk_28 > 0) {
-                arg0->unk_28--;
+            } else if (card_slot->delay_timer > 0) {
+                card_slot->delay_timer--;
                 flag = 0;
             } else {
                 flag = 1;
             }
             if (flag != 0) {
-                arg0->unk_3 = 0x20;
+                card_slot->submode_request = 0x20;
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            arg0->unk_3 = 0x15;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            card_slot->submode_request = 0x15;
         }
-        arg0->work->result = -121;
+        card_slot->work->result = -121;
         break;
     }
 
     case 7: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -128:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            arg0->unk_3 = 0xa;
+            card_slot->submode_request = 0xa;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 10: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -128:
         case -10:
         case -6:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -4:
-            arg0->unk_3 = 0x12;
+            card_slot->submode_request = 0x12;
             break;
         case 0:
-            arg0->unk_3 = 0xe;
+            card_slot->submode_request = 0xe;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 18: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -5833,138 +5820,138 @@ void fn_1_B03CC(CardTask *arg0) {
         case -10:
         case -7:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -4:
             if (work->flags & 0x100) {
-                arg0->unk_3 = 0x1f;
+                card_slot->submode_request = 0x1f;
             } else {
-                arg0->unk_3 = 1;
+                card_slot->submode_request = 1;
             }
             break;
         case 0:
-            arg0->unk_3 = 0xa;
+            card_slot->submode_request = 0xa;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 31: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -128:
         case -6:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
             work->result = -4;
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 14: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -128:
         case -10:
         case -4:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
             if (work->stat.length < work->size) {
                 work->result = -122;
-                lbl_1_bss_718B4 = -122;
-                arg0->unk_3 = 1;
+                memcard_last_result = -122;
+                card_slot->submode_request = 1;
             } else {
-                arg0->unk_3 = 0x17;
+                card_slot->submode_request = 0x17;
             }
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 23: {
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -128:
         case -14:
         case -11:
         case -10:
         case -4:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0: {
-            u32 res = (u16)fn_1_1563E8(&arg0->work->buffer->type, arg0->work->size - 2);
-            if (arg0->work->buffer->checksum != res) {
-                arg0->work->result = -124;
-                arg0->work->flags |= 2;
-                arg0->work->flags |= 0x800;
-                arg0->unk_3 = 1;
+            u32 res = (u16)memcard_calc_crc16(&card_slot->work->buffer->type, card_slot->work->size - 2);
+            if (card_slot->work->buffer->checksum != res) {
+                card_slot->work->result = -124;
+                card_slot->work->flags |= 2;
+                card_slot->work->flags |= 0x800;
+                card_slot->submode_request = 1;
                 break;
-            } else if (arg0->work->buffer->version != arg0->work->kind->unk_3E) {
-                arg0->work->result = -122;
-                arg0->unk_3 = 1;
+            } else if (card_slot->work->buffer->version != card_slot->work->kind->version) {
+                card_slot->work->result = -122;
+                card_slot->submode_request = 1;
                 break;
-            } else if ((arg0->work->flags & 0x20) == 0) {
-                if (arg0->work->unk_0 == 1) {
-                    MemcardSerialBuf *sbuf = (MemcardSerialBuf *)arg0->work->buffer;
+            } else if ((card_slot->work->flags & 0x20) == 0) {
+                if (card_slot->work->file_type == 1) {
+                    MemcardSerialBuf *sbuf = (MemcardSerialBuf *)card_slot->work->buffer;
                     if ((s64)(s32)sbuf->serial_0
                             + ((u64)sbuf->serial_16 << 16)
                             + ((u64)sbuf->serial_32 << 32)
                             + ((u64)sbuf->serial_48 << 48)
-                        != arg0->work->serial) {
-                        arg0->work->result = -124;
-                        arg0->work->flags |= 2;
-                        arg0->work->flags |= 0x800;
-                        arg0->unk_3 = 1;
+                        != card_slot->work->serial) {
+                        card_slot->work->result = -124;
+                        card_slot->work->flags |= 2;
+                        card_slot->work->flags |= 0x800;
+                        card_slot->submode_request = 1;
                         break;
                     }
                 }
-                if (arg0->work->kind->unk_44 == -1) {
-                    fn_80008BA8((void *)arg0->work->dest, arg0->work->buffer->data, arg0->work->dataSize);
-                    if (arg0->work->unk_0 == 1) {
-                        fn_80008BA8(arg0->unk_54, arg0->work->buffer->comment, 0x20);
+                if (card_slot->work->kind->transfer_offset == -1) {
+                    mem_util_copy((void *)card_slot->work->dest, card_slot->work->buffer->data, card_slot->work->dataSize);
+                    if (card_slot->work->file_type == 1) {
+                        mem_util_copy(card_slot->game_comment, card_slot->work->buffer->comment, 0x20);
                     }
                 } else {
-                    fn_80008BA8((void *)arg0->work->dest, (u8 *)arg0->work->buffer + arg0->work->unk_E0, arg0->work->unk_E4);
-                    if (arg0->work->unk_0 == 1) {
-                        fn_80008BA8(arg0->unk_54, arg0->work->buffer->comment, 0x20);
+                    mem_util_copy((void *)card_slot->work->dest, (u8 *)card_slot->work->buffer + card_slot->work->transfer_offset, card_slot->work->transfer_size);
+                    if (card_slot->work->file_type == 1) {
+                        mem_util_copy(card_slot->game_comment, card_slot->work->buffer->comment, 0x20);
                     }
                 }
             }
-            arg0->unk_3 = 8;
+            card_slot->submode_request = 8;
             break;
         }
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 8: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -5973,23 +5960,23 @@ void fn_1_B03CC(CardTask *arg0) {
         case -128:
         case -10:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -4:
         case 0:
-            arg0->unk_3 = 9;
+            card_slot->submode_request = 9;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 12: {
-        CardWork *work = arg0->work;
+        CardWork *work = card_slot->work;
         switch (work->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -5999,182 +5986,182 @@ void fn_1_B03CC(CardTask *arg0) {
         case -10:
         case -4:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
             work->result = -4;
-            arg0->unk_3 = 0x20;
+            card_slot->submode_request = 0x20;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 9: {
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -128:
         case -6:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            if (arg0->work->unk_0 == 1) {
-                arg0->unk_50 = 1;
-                arg0->time = arg0->work->serial;
-                lbl_1_bss_7730A = arg0->chan;
+            if (card_slot->work->file_type == 1) {
+                card_slot->has_game_card_serial = 1;
+                card_slot->game_card_serial = card_slot->work->serial;
+                memcard_game_slot = card_slot->chan;
             }
-            if (arg0->work->flags & 0x2000) {
-                lbl_1_bss_718B4 = arg0->work->result;
-                if (arg0->workArea != 0) {
-                    CardWork *wC;
-                    while (CARDUnmount(arg0->chan) == -1) {
+            if (card_slot->work->flags & 0x2000) {
+                memcard_last_result = card_slot->work->result;
+                if (card_slot->workArea != 0) {
+                    CardWork *unmounted_work_c;
+                    while (CARDUnmount(card_slot->chan) == -1) {
                     }
-                    fn_1_46B4(__OSCurrHeap, (arg0->workArea), "memcard.c", MC_LINE(0x3c8));
-                    arg0->mounted = 0;
-                    arg0->workArea = 0;
-                    wC = arg0->work;
-                    wC->serialLo = 0;
-                    wC->serialHi = 0;
+                    alloc_free_to_heap(__OSCurrHeap, (card_slot->workArea), "memcard.c", MC_LINE(0x3c8));
+                    card_slot->detached = 0;
+                    card_slot->workArea = 0;
+                    unmounted_work_c = card_slot->work;
+                    unmounted_work_c->serialLo = 0;
+                    unmounted_work_c->serialHi = 0;
                 }
-                if (arg0->work->flags & 0x80) {
-                    arg0->freeBlocks = arg0->work->freeBytes / 8192;
-                    arg0->freeFiles = arg0->work->freeFiles;
+                if (card_slot->work->flags & 0x80) {
+                    card_slot->freeBlocks = card_slot->work->freeBytes / 8192;
+                    card_slot->freeFiles = card_slot->work->freeFiles;
                 }
-                if ((arg0->work->flags & 0x20) == 0) {
-                    fn_1_46B4(__OSCurrHeap, arg0->work->buffer, "memcard.c", MC_LINE(0x3d4));
+                if ((card_slot->work->flags & 0x20) == 0) {
+                    alloc_free_to_heap(__OSCurrHeap, card_slot->work->buffer, "memcard.c", MC_LINE(0x3d4));
                 }
-                if (arg0->unk_2 == 4) {
-                    if (lbl_1_bss_716C0 != 0) {
+                if (card_slot->mode == 4) {
+                    if (memcard_buffers_swapped != 0) {
                         MemcardFile *t;
-                        CardWork *wD;
-                        wD = arg0->work;
-                        t = wD->buffer;
-                        wD->buffer = wD->verifyBuffer;
-                        wD->verifyBuffer = t;
-                        lbl_1_bss_716C0 = 0;
+                        CardWork *swap_work;
+                        swap_work = card_slot->work;
+                        t = swap_work->buffer;
+                        swap_work->buffer = swap_work->fileBuffer;
+                        swap_work->fileBuffer = t;
+                        memcard_buffers_swapped = 0;
                     }
-                    if (arg0->work->verifyBuffer != 0) {
-                        fn_1_46B4(__OSCurrHeap, (arg0->work->verifyBuffer), "memcard.c", MC_LINE(0x3de));
-                        arg0->work->verifyBuffer = 0;
+                    if (card_slot->work->fileBuffer != 0) {
+                        alloc_free_to_heap(__OSCurrHeap, (card_slot->work->fileBuffer), "memcard.c", MC_LINE(0x3de));
+                        card_slot->work->fileBuffer = 0;
                     }
                 }
-                fn_1_46B4(__OSCurrHeap, arg0->work, "memcard.c", MC_LINE(0x3ec));
-                arg0->work = 0;
-                arg0->unk_2 = 0xff;
-                arg0->unk_3 = 0xff;
-                arg0->unk_4 = 0xff;
-                arg0->unk_5 = 0xff;
-                arg0->unk_6 = 0xff;
-                arg0->mounted = 0;
-                arg0->unk_8 = -1;
-                arg0->unk_A = -1;
-                arg0->startBytes = 0;
-                arg0->unk_34 = 0.0f;
-                arg0->progress = 0.0f;
-                arg0->flags &= ~4;
-                lbl_1_bss_772C8[0] = 0;
-                lbl_1_bss_718B8 = 1;
+                alloc_free_to_heap(__OSCurrHeap, card_slot->work, "memcard.c", MC_LINE(0x3ec));
+                card_slot->work = 0;
+                card_slot->mode = 0xff;
+                card_slot->submode_request = 0xff;
+                card_slot->submode = 0xff;
+                card_slot->prev_submode = 0xff;
+                card_slot->retry_submode = 0xff;
+                card_slot->detached = 0;
+                card_slot->message_row = -1;
+                card_slot->sub_message_row = -1;
+                card_slot->startBytes = 0;
+                card_slot->prev_progress = 0.0f;
+                card_slot->progress = 0.0f;
+                card_slot->flags &= ~4;
+                memcard_saving_file_name[0] = 0;
+                memcard_succeeded = 1;
             } else {
-                arg0->unk_3 = 0x18;
+                card_slot->submode_request = 0x18;
             }
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 24: {
-        if (arg0->work->flags & 4) {
+        if (card_slot->work->flags & 4) {
             s32 flag;
-            if ((arg0->work->flags & 8) == 0) {
-                arg0->unk_28 = 0x2d;
-                arg0->work->flags |= 8;
+            if ((card_slot->work->flags & 8) == 0) {
+                card_slot->delay_timer = 0x2d;
+                card_slot->work->flags |= 8;
                 flag = 0;
-            } else if (arg0->unk_28 > 0) {
-                arg0->unk_28--;
+            } else if (card_slot->delay_timer > 0) {
+                card_slot->delay_timer--;
                 flag = 0;
             } else {
                 flag = 1;
             }
             if (flag != 0) {
-                lbl_1_bss_718B4 = arg0->work->result;
-                fn_1_46B4(__OSCurrHeap, (arg0->work), "memcard.c", MC_LINE(0x3ec));
-                arg0->work = 0;
-                arg0->unk_2 = 0xff;
-                arg0->unk_3 = 0xff;
-                arg0->unk_4 = 0xff;
-                arg0->unk_5 = 0xff;
-                arg0->unk_6 = 0xff;
-                arg0->mounted = 0;
-                arg0->unk_8 = -1;
-                arg0->unk_A = -1;
-                arg0->startBytes = 0;
-                arg0->unk_34 = 0.0f;
-                arg0->progress = 0.0f;
-                arg0->flags &= ~4;
-                lbl_1_bss_772C8[0] = 0;
-                lbl_1_bss_718B8 = 1;
+                memcard_last_result = card_slot->work->result;
+                alloc_free_to_heap(__OSCurrHeap, (card_slot->work), "memcard.c", MC_LINE(0x3ec));
+                card_slot->work = 0;
+                card_slot->mode = 0xff;
+                card_slot->submode_request = 0xff;
+                card_slot->submode = 0xff;
+                card_slot->prev_submode = 0xff;
+                card_slot->retry_submode = 0xff;
+                card_slot->detached = 0;
+                card_slot->message_row = -1;
+                card_slot->sub_message_row = -1;
+                card_slot->startBytes = 0;
+                card_slot->prev_progress = 0.0f;
+                card_slot->progress = 0.0f;
+                card_slot->flags &= ~4;
+                memcard_saving_file_name[0] = 0;
+                memcard_succeeded = 1;
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-            lbl_1_bss_718B4 = arg0->work->result;
-            fn_1_46B4(__OSCurrHeap, (arg0->work), "memcard.c", MC_LINE(0x3ec));
-            arg0->work = 0;
-            arg0->unk_2 = 0xff;
-            arg0->unk_3 = 0xff;
-            arg0->unk_4 = 0xff;
-            arg0->unk_5 = 0xff;
-            arg0->unk_6 = 0xff;
-            arg0->mounted = 0;
-            arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-            arg0->startBytes = 0;
-            arg0->unk_34 = 0.0f;
-            arg0->progress = 0.0f;
-            arg0->flags &= ~4;
-            lbl_1_bss_772C8[0] = 0;
-            lbl_1_bss_718B8 = 1;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            memcard_last_result = card_slot->work->result;
+            alloc_free_to_heap(__OSCurrHeap, (card_slot->work), "memcard.c", MC_LINE(0x3ec));
+            card_slot->work = 0;
+            card_slot->mode = 0xff;
+            card_slot->submode_request = 0xff;
+            card_slot->submode = 0xff;
+            card_slot->prev_submode = 0xff;
+            card_slot->retry_submode = 0xff;
+            card_slot->detached = 0;
+            card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+            card_slot->startBytes = 0;
+            card_slot->prev_progress = 0.0f;
+            card_slot->progress = 0.0f;
+            card_slot->flags &= ~4;
+            memcard_saving_file_name[0] = 0;
+            memcard_succeeded = 1;
         }
         break;
     }
     }
-    if (arg0->work != 0) {
-        lbl_1_bss_718B4 = arg0->work->result;
+    if (card_slot->work != 0) {
+        memcard_last_result = card_slot->work->result;
     }
 }
 
-void fn_1_B1710(MemcardRequest *request, CardTask *task) {
-    task->unk_3 = 3;
+void memcard_start_list_mode(MemcardRequest *request, CardTask *task) {
+    task->submode_request = 3;
 }
 
 /* VIEWS */
-static inline void reset_context(CardTask *p) {
+static inline void memcard_finish_request(CardTask *p) {
  p->work = 0;
- p->unk_2 = 255; p->unk_3 = 255; p->unk_4 = 255; p->unk_5 = 255; p->unk_6 = 255;
- p->mounted = 0; p->unk_8 = -1; p->unk_A = -1;
- p->startBytes = 0; p->unk_34 = 0.0f; p->progress = 0.0f;
+ p->mode = 255; p->submode_request = 255; p->submode = 255; p->prev_submode = 255; p->retry_submode = 255;
+ p->detached = 0; p->message_row = -1; p->sub_message_row = -1;
+ p->startBytes = 0; p->prev_progress = 0.0f; p->progress = 0.0f;
  p->flags &= ~4;
- lbl_1_bss_772C8[0] = 0; lbl_1_bss_718B8 = 1;
+ memcard_saving_file_name[0] = 0; memcard_succeeded = 1;
 }
 
-static char lbl_1_data_3CB50[4] = "8P";
-void fn_1_B171C(void *arg0) {
- CardTask *p = arg0;
- u32 v0;
- OSReport("sl->submode : %d\n", p->unk_4);
- v0 = p->unk_4;
- if (v0 == 255) return;
- switch (v0) {
+static char memcard_str_8p[4] = "8P";
+void memcard_update_list_mode(void *card_slot) {
+ CardTask *p = card_slot;
+ u32 current_submode;
+ OSReport("sl->submode : %d\n", p->submode);
+ current_submode = p->submode;
+ if (current_submode == 255) return;
+ switch (current_submode) {
  default:
- OSReport("submode    : %d\n", v0);
- OSReport("submode req: %d\n", p->unk_3);
+ OSReport("submode    : %d\n", current_submode);
+ OSReport("submode req: %d\n", p->submode_request);
  OSPanic("memcard.c", MC_LINE(0x151C), "submode error!!\n");
  break;
  case 1: {
@@ -6182,85 +6169,85 @@ void fn_1_B171C(void *arg0) {
  GamePad *input;
  p->work->flags &= ~0x200;
  flags = p->work->flags;
- if (flags & 0x8000) p->unk_3 = 27;
+ if (flags & 0x8000) p->submode_request = 27;
  else {
- input = &lbl_1_bss_9F8[0];
- if (PAD_BIT(input->pressed.buttons, 8)) p->unk_3 = 27;
+ input = &pad_buttons[0];
+ if (PAD_BIT(input->pressed.buttons, 8)) p->submode_request = 27;
  else if (PAD_BIT(input->pressed.buttons, 11) && !(flags & 2)) {
- if (p->unk_5 == 3 && p->workArea != 0) {
+ if (p->prev_submode == 3 && p->workArea != 0) {
  do {} while (CARDUnmount(p->chan) == -1);
- fn_1_46B4(__OSCurrHeap, p->workArea, "memcard.c", MC_LINE(0x152E));
- p->mounted = 0; p->workArea = 0;
+ alloc_free_to_heap(__OSCurrHeap, p->workArea, "memcard.c", MC_LINE(0x152E));
+ p->detached = 0; p->workArea = 0;
  { CardWork *s = p->work; s->serialLo = 0; s->serialHi = 0; }
  }
- if (p->unk_6 != 255) { p->unk_3 = p->unk_6; p->unk_6 = 255; }
- else p->unk_3 = p->unk_5;
- p->unk_8 = -1; p->unk_A = -1; p->flags &= ~4;
+ if (p->retry_submode != 255) { p->submode_request = p->retry_submode; p->retry_submode = 255; }
+ else p->submode_request = p->prev_submode;
+ p->message_row = -1; p->sub_message_row = -1; p->flags &= ~4;
  } else if (PAD_BIT(input->pressed.buttons, 10)) {
  if (p->work->flags & 0x400) {
- p->unk_3 = 5; p->work->flags &= ~0x400; p->work->flags |= 0x200;
+ p->submode_request = 5; p->work->flags &= ~0x400; p->work->flags |= 0x200;
  p->flags &= ~4; p->flags |= 0x10;
  }
  }
  }
- lbl_1_bss_77309 = 0;
+ memcard_pad_pressed = 0;
  break;
  }
  case 27:
- if (p->work->flags & 0x8000) p->unk_2 = 254;
- else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) p->unk_2 = 254;
+ if (p->work->flags & 0x8000) p->mode = 254;
+ else if ((pad_buttons[0].pressed.buttons >> 8) & 1) p->mode = 254;
  break;
  case 3:
- if (p->unk_1 == -127) {
- p->work->result = p->unk_1; p->unk_3 = 1; break;
+ if (p->probe_result == -127) {
+ p->work->result = p->probe_result; p->submode_request = 1; break;
  }
  switch (p->work->result) {
  case -5:
 #if VERSION != VERSION_JPN
  p->work->flags |= 2;
 #endif
- case -128: case -3: case -2: p->unk_3 = 1; break;
+ case -128: case -3: case -2: p->submode_request = 1; break;
  case -13:
- if (p->work->flags & 0x8000) { p->flags |= 4; p->unk_2 = 254; }
- else if (lbl_801A66B4 == 5) p->unk_3 = 5;
- else { p->work->flags |= 0x400; p->unk_3 = 1; }
+ if (p->work->flags & 0x8000) { p->flags |= 4; p->mode = 254; }
+ else if (main_language == 5) p->submode_request = 5;
+ else { p->work->flags |= 0x400; p->submode_request = 1; }
  break;
  case -1: break;
- case -6: case 0: p->unk_3 = 4; break;
- default: p->unk_3 = 0; break;
+ case -6: case 0: p->submode_request = 4; break;
+ default: p->submode_request = 0; break;
  }
  break;
- case 38: p->unk_3 = 3; break;
+ case 38: p->submode_request = 3; break;
  case 4:
  switch (p->work->result) {
  case -5:
 #if VERSION != VERSION_JPN
  p->work->flags |= 2;
 #endif
- case -128: case -3: p->unk_3 = 1; break;
+ case -128: case -3: p->submode_request = 1; break;
  case -6:
- if (p->work->flags & 0x8000) { p->flags |= 4; p->unk_2 = 254; }
- else p->unk_3 = 5;
+ if (p->work->flags & 0x8000) { p->flags |= 4; p->mode = 254; }
+ else p->submode_request = 5;
  break;
  case -13:
- if (p->work->flags & 0x8000) { p->flags |= 4; p->unk_2 = 254; }
- else if (lbl_801A66B4 == 5) p->unk_3 = 5;
- else { p->work->flags |= 0x400; p->unk_3 = 1; }
+ if (p->work->flags & 0x8000) { p->flags |= 4; p->mode = 254; }
+ else if (main_language == 5) p->submode_request = 5;
+ else { p->work->flags |= 0x400; p->submode_request = 1; }
  break;
  case -1: break;
- case 0: p->unk_3 = 7; break;
- default: p->unk_3 = 0; break;
+ case 0: p->submode_request = 7; break;
+ default: p->submode_request = 0; break;
  }
  break;
  case 5:
  if (p->work->result != 0) {
  int done;
- if (!(p->flags & 1)) { p->unk_28 = 12; p->flags |= 1; done = 0; }
- else if (p->unk_28 > 0) { p->unk_28--; done = 0; }
+ if (!(p->flags & 1)) { p->delay_timer = 12; p->flags |= 1; done = 0; }
+ else if (p->delay_timer > 0) { p->delay_timer--; done = 0; }
  else done = 1;
  if (done) {
- if (p->work->result == 2 || p->work->selection == 1) { p->work->result = -126; p->unk_3 = 1; }
- else { p->unk_3 = 6; p->work->flags |= 0x200; }
+ if (p->work->result == 2 || p->work->selection == 1) { p->work->result = -126; p->submode_request = 1; }
+ else { p->submode_request = 6; p->work->flags |= 0x200; }
  }
  }
  break;
@@ -6270,129 +6257,129 @@ void fn_1_B171C(void *arg0) {
 #if VERSION != VERSION_JPN
  p->work->flags |= 2;
 #endif
- case -128: case -3: p->unk_3 = 1; break;
+ case -128: case -3: p->submode_request = 1; break;
  case -1: break;
- case 0: p->unk_3 = 22; p->work->flags &= ~0x200; break;
- default: p->unk_3 = 0; break;
+ case 0: p->submode_request = 22; p->work->flags &= ~0x200; break;
+ default: p->submode_request = 0; break;
  }
  break;
  case 22:
- if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) { p->unk_3 = 27; p->work->result = -121; }
+ if ((pad_buttons[0].pressed.buttons >> 8) & 1) { p->submode_request = 27; p->work->result = -121; }
  break;
  case 7:
  switch (p->work->result) {
- case -128: case -3: p->unk_3 = 1; break;
+ case -128: case -3: p->submode_request = 1; break;
  case -1: break;
- case 0: p->unk_3 = 25; break;
- default: p->unk_3 = 0; break;
+ case 0: p->submode_request = 25; break;
+ default: p->submode_request = 0; break;
  }
  break;
  case 25:
  switch (p->work->result) {
- case -128: case -3: p->unk_3 = 1; break;
- case -4: case -10: p->unk_2C++; break;
+ case -128: case -3: p->submode_request = 1; break;
+ case -4: case -10: p->file_no++; break;
  case -1: break;
  case 0:
- if (p->work->unk_E8 & 4) {
+ if (p->work->file_types & 4) {
  const char *prefix;
  u32 size;
  u32 len;
  const char *game;
  char *end;
  game = DVDGetCurrentDiskID();
- prefix = lbl_1_rodata_4AE0[2].name;
+ prefix = memcard_file_types[2].name;
  len = strlen(prefix);
  end = strstr((const char *)p->work->stat.fileName, ".dat");
  if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
- !strncmp((char *)p->work->stat.company, lbl_1_data_3CB50, 2) &&
+ !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
  !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
  McFile *entry;
  char *start;
- entry = &((McFile *)p->work->buffer)[p->unk_2D];
+ entry = &((McFile *)p->work->buffer)[p->entry_count];
  start = p->work->stat.fileName + len;
  size = end - start;
  strncpy((void *)entry->name, (void *)start, size); entry->name[size] = 0;
  entry->type = 2; entry->size = p->work->stat.length; entry->time = p->work->stat.time;
- p->unk_2D++;
+ p->entry_count++;
  }
  }
- if (p->work->unk_E8 & 0x10) {
+ if (p->work->file_types & 0x10) {
  const char *prefix;
  u32 len;
  const char *game;
  char *end;
  game = DVDGetCurrentDiskID();
- prefix = lbl_1_rodata_4AE0[4].name;
+ prefix = memcard_file_types[4].name;
  len = strlen(prefix);
  end = strstr((const char *)p->work->stat.fileName, ".dat");
  if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
- !strncmp((char *)p->work->stat.company, lbl_1_data_3CB50, 2) &&
+ !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
  !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
  u32 size;
  McFile *entry;
  char *start;
- entry = &((McFile *)p->work->buffer)[p->unk_2D];
+ entry = &((McFile *)p->work->buffer)[p->entry_count];
  start = p->work->stat.fileName + len;
  size = end - start;
  strncpy((void *)entry->name, (void *)start, size); entry->name[size] = 0;
  entry->type = 4; entry->size = p->work->stat.length; entry->time = p->work->stat.time;
- p->unk_2D++;
+ p->entry_count++;
  }
  }
- if (p->work->unk_E8 & 0x20) {
+ if (p->work->file_types & 0x20) {
  const char *prefix;
  u32 len;
  const char *game;
  char *end;
  game = DVDGetCurrentDiskID();
- prefix = lbl_1_rodata_4AE0[5].name;
+ prefix = memcard_file_types[5].name;
  len = strlen(prefix);
  end = strstr((const char *)p->work->stat.fileName, ".dat");
  if (!strncmp((char *)p->work->stat.gameName, game, 4) &&
- !strncmp((char *)p->work->stat.company, lbl_1_data_3CB50, 2) &&
+ !strncmp((char *)p->work->stat.company, memcard_str_8p, 2) &&
  !strncmp(p->work->stat.fileName, prefix, len) && end != 0) {
  u32 size;
  McFile *entry;
  char *start;
- entry = &((McFile *)p->work->buffer)[p->unk_2D];
+ entry = &((McFile *)p->work->buffer)[p->entry_count];
  start = p->work->stat.fileName + len;
  size = end - start;
  strncpy((void *)entry->name, (void *)start, size); entry->name[size] = 0;
  entry->type = 5; entry->size = p->work->stat.length; entry->time = p->work->stat.time;
- p->unk_2D++;
+ p->entry_count++;
  }
  }
- p->unk_2C++;
+ p->file_no++;
  break;
- default: p->unk_3 = 0; break;
+ default: p->submode_request = 0; break;
  }
- if (p->unk_2C == 127 || p->unk_3 != 255) {
- ((McFile *)p->work->buffer)[p->unk_2D].size = 0;
- if (p->unk_3 == 255) p->unk_3 = 26;
+ if (p->file_no == 127 || p->submode_request != 255) {
+ ((McFile *)p->work->buffer)[p->entry_count].size = 0;
+ if (p->submode_request == 255) p->submode_request = 26;
  }
  break;
  case 26:
  if (p->work->flags & 4) {
  int done;
- if (!(p->work->flags & 8)) { p->unk_28 = 45; p->work->flags |= 8; done = 0; }
- else if (p->unk_28 > 0) { p->unk_28--; done = 0; }
+ if (!(p->work->flags & 8)) { p->delay_timer = 45; p->work->flags |= 8; done = 0; }
+ else if (p->delay_timer > 0) { p->delay_timer--; done = 0; }
  else done = 1;
  if (done) {
- lbl_1_bss_718B4 = p->work->result;
- fn_1_46B4(__OSCurrHeap, p->work, "memcard.c", MC_LINE(0x3EC));
- reset_context(p);
+ memcard_last_result = p->work->result;
+ alloc_free_to_heap(__OSCurrHeap, p->work, "memcard.c", MC_LINE(0x3EC));
+ memcard_finish_request(p);
  }
- } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
- lbl_1_bss_718B4 = p->work->result;
- fn_1_46B4(__OSCurrHeap, p->work, "memcard.c", MC_LINE(0x3EC));
- reset_context(p);
+ } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+ memcard_last_result = p->work->result;
+ alloc_free_to_heap(__OSCurrHeap, p->work, "memcard.c", MC_LINE(0x3EC));
+ memcard_finish_request(p);
  }
  break;
  }
- if (p->work != 0) lbl_1_bss_718B4 = p->work->result;
+ if (p->work != 0) memcard_last_result = p->work->result;
 }
 
-static inline u32 parseHex(u8 *s, int n) {
+static inline u32 memcard_parse_hex(u8 *s, int n) {
     int i;
     u32 c;
     u32 sum = 0;
@@ -6409,58 +6396,58 @@ static inline u32 parseHex(u8 *s, int n) {
     return sum;
 }
 
-void fn_1_B22AC(CardTask *ctx, s32 kind) {
+void memcard_add_list_entry(CardTask *ctx, s32 file_type) {
     McFile *entry;
     const char *code;
-    const MemcardKind *info;
+    const MemcardFileType *info;
     size_t len;
-    char *p1;
-    size_t n_2;
-    char *p2;
+    char *dat_ext;
+    size_t name_len;
+    char *zero_ext;
     u32 value;
     size_t n;
 
     code = DVDGetCurrentDiskID();
-    info = &lbl_1_rodata_4AE0[kind];
+    info = &memcard_file_types[file_type];
     len = strlen(info->name);
-    p1 = strstr((const char *)ctx->work->stat.fileName, ".dat");
-    p2 = strstr((const char *)ctx->work->stat.fileName, ".000");
+    dat_ext = strstr((const char *)ctx->work->stat.fileName, ".dat");
+    zero_ext = strstr((const char *)ctx->work->stat.fileName, ".000");
     if (strncmp((char *)ctx->work->stat.gameName, code, 4) != 0) {
         return;
     }
-    if (strncmp((char *)ctx->work->stat.company, lbl_1_data_3CB50, 2) != 0) {
+    if (strncmp((char *)ctx->work->stat.company, memcard_str_8p, 2) != 0) {
         return;
     }
     if (strncmp(ctx->work->stat.fileName, info->name, len) != 0) {
         return;
     }
-    if (p1 == NULL && p2 == NULL) {
+    if (dat_ext == NULL && zero_ext == NULL) {
         return;
     }
 
-    entry = &((McFile *)ctx->work->buffer)[ctx->unk_2D];
-    if (p1 != NULL) {
-        n = p1 - (ctx->work->stat.fileName + len);
+    entry = &((McFile *)ctx->work->buffer)[ctx->entry_count];
+    if (dat_ext != NULL) {
+        n = dat_ext - (ctx->work->stat.fileName + len);
         strncpy((void *)entry->name, (void *)(ctx->work->stat.fileName + len), n);
         entry->name[n] = 0;
     } else {
-        n_2 = p2 - (ctx->work->stat.fileName + len);
-        strncpy((void *)entry->name, (void *)(ctx->work->stat.fileName + len), n_2);
-        entry->name[n_2] = 0;
+        name_len = zero_ext - (ctx->work->stat.fileName + len);
+        strncpy((void *)entry->name, (void *)(ctx->work->stat.fileName + len), name_len);
+        entry->name[name_len] = 0;
     }
-    entry->type = kind;
-    value = info->unk_40;
+    entry->type = file_type;
+    value = info->data_size;
     entry->size = ctx->work->stat.length;
     entry->time = ctx->work->stat.time;
-    ctx->unk_2D++;
+    ctx->entry_count++;
     ctx->work->flags |= 0x20;
     ctx->work->flags |= 0x4;
 
-    if (value == 0 && kind == 4) {
-        ctx->work->dataSize = parseHex((u8 *)entry->name, 5);
-    } else if (value == 0 && kind == 5) {
-        ctx->work->dataSize = parseHex((u8 *)entry->name, 8);
-    } else if (value == 0 && kind == 2) {
+    if (value == 0 && file_type == 4) {
+        ctx->work->dataSize = memcard_parse_hex((u8 *)entry->name, 5);
+    } else if (value == 0 && file_type == 5) {
+        ctx->work->dataSize = memcard_parse_hex((u8 *)entry->name, 8);
+    } else if (value == 0 && file_type == 2) {
         ctx->work->dataSize = 16040;
     } else {
         ctx->work->dataSize = value;
@@ -6469,36 +6456,36 @@ void fn_1_B22AC(CardTask *ctx, s32 kind) {
     ctx->work->size = entry->size;
     sprintf(ctx->work->fileName, "%s%s", info->name, entry->name);
     if (entry->info != 0) {
-        fn_1_46B4(__OSCurrHeap, entry->info, "memcard.c", MC_LINE(0x16f4));
+        alloc_free_to_heap(__OSCurrHeap, entry->info, "memcard.c", MC_LINE(0x16f4));
         entry->info = 0;
     }
-    entry->info = fn_1_4630(__OSCurrHeap, ctx->work->dataSize, "memcard.c", MC_LINE(0x16f7));
-    if (ctx->work->verifyBuffer != 0) {
-        fn_1_46B4(__OSCurrHeap, ctx->work->verifyBuffer, "memcard.c", MC_LINE(0x16f9));
-        ctx->work->verifyBuffer = 0;
+    entry->info = alloc_zeroed_from_heap(__OSCurrHeap, ctx->work->dataSize, "memcard.c", MC_LINE(0x16f7));
+    if (ctx->work->fileBuffer != 0) {
+        alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x16f9));
+        ctx->work->fileBuffer = 0;
     }
-    ctx->work->verifyBuffer = fn_1_4630(__OSCurrHeap, ctx->work->size, "memcard.c", MC_LINE(0x16fc));
+    ctx->work->fileBuffer = alloc_zeroed_from_heap(__OSCurrHeap, ctx->work->size, "memcard.c", MC_LINE(0x16fc));
 }
 
 /* the sprintf format above (base + 0x713C) */
 
-// fn_1_B2770: main_rel .text:0x000B2770 size 0xC
+// memcard_start_list_and_load_mode: main_rel .text:0x000B2770 size 0xC
 
 // Store byte 0x3 at offset 3 of the pointer argument
 
-void fn_1_B2770(MemcardRequest *request, CardTask *task) {
-    task->unk_3 = 3;
+void memcard_start_list_and_load_mode(MemcardRequest *request, CardTask *task) {
+    task->submode_request = 3;
 }
 
-void fn_1_B277C(CardTask *ctx) {
+void memcard_update_list_and_load_mode(CardTask *ctx) {
     McFile *rec;
-    u32 state = ctx->unk_4;
+    u32 state = ctx->submode;
 
     if (state != 0xff) {
         switch (state) {
         default:
             OSReport("submode    : %d\n", state);
-            OSReport("submode req: %d\n", ctx->unk_3);
+            OSReport("submode req: %d\n", ctx->submode_request);
             OSPanic("memcard.c", MC_LINE(0x1724), "submode error!!\n");
             break;
         case 1: {
@@ -6506,20 +6493,20 @@ void fn_1_B277C(CardTask *ctx) {
             ctx->work->flags &= 0xfffffdff;
             w = ctx->work;
             if ((w->flags & 0x8000) != 0) {
-                ctx->unk_3 = 0x1b;
+                ctx->submode_request = 0x1b;
             } else {
-                GamePad *s9 = &lbl_1_bss_9F8[0];
-                u32 t9 = (u16)(s9->pressed.buttons);
-                if ((PAD_BIT(t9, 8)) != 0) {
-                ctx->unk_3 = 0x1b;
-            } else if ((PAD_BIT(t9, 11)) != 0 && (w->flags & 2) == 0) {
-                if (ctx->unk_5 == 3 && ctx->workArea != 0) {
+                GamePad *pad = &pad_buttons[0];
+                u32 pressed = (u16)(pad->pressed.buttons);
+                if ((PAD_BIT(pressed, 8)) != 0) {
+                ctx->submode_request = 0x1b;
+            } else if ((PAD_BIT(pressed, 11)) != 0 && (w->flags & 2) == 0) {
+                if (ctx->prev_submode == 3 && ctx->workArea != 0) {
                     s32 r;
                     do {
                         r = CARDUnmount(ctx->chan);
                     } while (r == -1);
-                    fn_1_46B4(__OSCurrHeap, ctx->workArea, "memcard.c", MC_LINE(0x1736));
-                    ctx->mounted = 0;
+                    alloc_free_to_heap(__OSCurrHeap, ctx->workArea, "memcard.c", MC_LINE(0x1736));
+                    ctx->detached = 0;
                     ctx->workArea = 0;
                     {
                         CardWork *wp = ctx->work;
@@ -6527,24 +6514,24 @@ void fn_1_B277C(CardTask *ctx) {
                         wp->serialHi = 0;
                     }
                 }
-                if (ctx->unk_6 != 0xff) {
-                    ctx->unk_3 = ctx->unk_6;
-                    ctx->unk_6 = 0xff;
+                if (ctx->retry_submode != 0xff) {
+                    ctx->submode_request = ctx->retry_submode;
+                    ctx->retry_submode = 0xff;
                 } else {
-                    ctx->unk_3 = ctx->unk_5;
+                    ctx->submode_request = ctx->prev_submode;
                 }
-                ctx->unk_8 = -1;
-                ctx->unk_A = -1;
+                ctx->message_row = -1;
+                ctx->sub_message_row = -1;
                 ctx->flags &= ~4;
-                if ((void *)ctx == &lbl_1_bss_716C8[0]) {
-                    lbl_1_bss_718B1 = 0;
-                } else if ((void *)ctx == &lbl_1_bss_716C8[1]) {
-                    lbl_1_bss_718B1 = 1;
+                if ((void *)ctx == &memcard_slots[0]) {
+                    memcard_last_slot = 0;
+                } else if ((void *)ctx == &memcard_slots[1]) {
+                    memcard_last_slot = 1;
                 }
-            } else if (((s9->pressed.buttons >> 10) & 1) != 0) {
-                CardWork *w3 = ctx->work;
-                if ((w3->flags & 0x400) != 0) {
-                    ctx->unk_3 = 5;
+            } else if (((pad->pressed.buttons >> 10) & 1) != 0) {
+                CardWork *card_work = ctx->work;
+                if ((card_work->flags & 0x400) != 0) {
+                    ctx->submode_request = 5;
                     ctx->work->flags &= 0xfffffbff;
                     ctx->work->flags |= 0x200;
                     ctx->flags &= ~4;
@@ -6552,17 +6539,17 @@ void fn_1_B277C(CardTask *ctx) {
                 }
             }
             }
-            lbl_1_bss_77309 = 0;
+            memcard_pad_pressed = 0;
             break;
         }
         case 27:
-            ctx->unk_2 = 0xfe;
+            ctx->mode = 0xfe;
             break;
         case 3: {
-            s8 v1 = ctx->unk_1;
-            if (v1 == -0x7f) {
-                ctx->work->result = v1;
-                ctx->unk_3 = 1;
+            s8 probe_result = ctx->probe_result;
+            if (probe_result == -0x7f) {
+                ctx->work->result = probe_result;
+                ctx->submode_request = 1;
             } else {
                 CardWork *w = ctx->work;
                 switch (w->result) {
@@ -6573,34 +6560,34 @@ void fn_1_B277C(CardTask *ctx) {
                 case -128:
                 case -3:
                 case -2:
-                    ctx->unk_3 = 1;
+                    ctx->submode_request = 1;
                     break;
                 case -13:
                     if ((w->flags & 0x8000) != 0) {
                         ctx->flags |= 4;
-                        ctx->unk_2 = 0xfe;
-                    } else if (lbl_801A66B4 == 5) {
-                        ctx->unk_3 = 5;
+                        ctx->mode = 0xfe;
+                    } else if (main_language == 5) {
+                        ctx->submode_request = 5;
                     } else {
                         w->flags |= 0x400;
-                        ctx->unk_3 = 1;
+                        ctx->submode_request = 1;
                     }
                     break;
                 case -6:
                 case 0:
-                    ctx->unk_3 = 4;
+                    ctx->submode_request = 4;
                     break;
                 case -1:
                     break;
                 default:
-                    ctx->unk_3 = 0;
+                    ctx->submode_request = 0;
                     break;
                 }
             }
             break;
         }
         case 38:
-            ctx->unk_3 = 3;
+            ctx->submode_request = 3;
             break;
         case 4: {
             CardWork *w = ctx->work;
@@ -6611,34 +6598,34 @@ void fn_1_B277C(CardTask *ctx) {
 #endif
             case -128:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case -6:
                 if ((w->flags & 0x8000) != 0) {
                     ctx->flags |= 4;
-                    ctx->unk_2 = 0xfe;
+                    ctx->mode = 0xfe;
                 } else {
-                    ctx->unk_3 = 5;
+                    ctx->submode_request = 5;
                 }
                 break;
             case -13:
                 if ((w->flags & 0x8000) != 0) {
                     ctx->flags |= 4;
-                    ctx->unk_2 = 0xfe;
-                } else if (lbl_801A66B4 == 5) {
-                    ctx->unk_3 = 5;
+                    ctx->mode = 0xfe;
+                } else if (main_language == 5) {
+                    ctx->submode_request = 5;
                 } else {
                     w->flags |= 0x400;
-                    ctx->unk_3 = 1;
+                    ctx->submode_request = 1;
                 }
                 break;
             case 0:
-                ctx->unk_3 = 7;
+                ctx->submode_request = 7;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6648,13 +6635,13 @@ void fn_1_B277C(CardTask *ctx) {
             if (w->result != 0) {
                 s32 flag;
                 if ((ctx->flags & 1) == 0) {
-                    ctx->unk_28 = 0x0c;
+                    ctx->delay_timer = 0x0c;
                     flag = 0;
                     ctx->flags |= 1;
                 } else {
-                    s8 c = ctx->unk_28;
+                    s8 c = ctx->delay_timer;
                     if (c > 0) {
-                        ctx->unk_28 = c - 1;
+                        ctx->delay_timer = c - 1;
                         flag = 0;
                     } else {
                         flag = 1;
@@ -6664,9 +6651,9 @@ void fn_1_B277C(CardTask *ctx) {
                     w = ctx->work;
                     if (w->result == 2 || *((u8 *)w + 1) == 1) {
                         w->result = -0x7e;
-                        ctx->unk_3 = 1;
+                        ctx->submode_request = 1;
                     } else {
-                        ctx->unk_3 = 6;
+                        ctx->submode_request = 6;
                         ctx->work->flags |= 0x200;
                     }
                 }
@@ -6682,16 +6669,16 @@ void fn_1_B277C(CardTask *ctx) {
 #endif
             case -128:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0:
-                ctx->unk_3 = 0x16;
+                ctx->submode_request = 0x16;
                 ctx->work->flags &= 0xfffffdff;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6702,23 +6689,23 @@ void fn_1_B277C(CardTask *ctx) {
             if ((v & 4) != 0) {
                 s32 flag;
                 if ((v & 8) == 0) {
-                    ctx->unk_28 = 0x2d;
+                    ctx->delay_timer = 0x2d;
                     flag = 0;
                     ctx->work->flags |= 8;
                 } else {
-                    s8 c = ctx->unk_28;
+                    s8 c = ctx->delay_timer;
                     if (c > 0) {
-                        ctx->unk_28 = c - 1;
+                        ctx->delay_timer = c - 1;
                         flag = 0;
                     } else {
                         flag = 1;
                     }
                 }
                 if (flag != 0) {
-                    ctx->unk_3 = 0x1b;
+                    ctx->submode_request = 0x1b;
                 }
-            } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) != 0) {
-                ctx->unk_3 = 0x1b;
+            } else if (((pad_buttons[0].pressed.buttons >> 8) & 1) != 0) {
+                ctx->submode_request = 0x1b;
             }
             ctx->work->result = -0x79;
             break;
@@ -6728,15 +6715,15 @@ void fn_1_B277C(CardTask *ctx) {
             switch (w->result) {
             case -128:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0:
-                ctx->unk_3 = 0x19;
+                ctx->submode_request = 0x19;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6749,42 +6736,42 @@ void fn_1_B277C(CardTask *ctx) {
             switch (w->result) {
             case -128:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case -10:
             case -4:
-                ctx->unk_2C++;
+                ctx->file_no++;
                 break;
             case 0:
-                if (ctx->unk_2C < 0x7f) {
-                    if ((ctx->work->unk_E8 & 4) != 0) {
-                        fn_1_B22AC(ctx, 2);
+                if (ctx->file_no < 0x7f) {
+                    if ((ctx->work->file_types & 4) != 0) {
+                        memcard_add_list_entry(ctx, 2);
                     }
-                    if ((ctx->work->unk_E8 & 0x10) != 0) {
-                        fn_1_B22AC(ctx, 4);
+                    if ((ctx->work->file_types & 0x10) != 0) {
+                        memcard_add_list_entry(ctx, 4);
                     }
-                    if ((ctx->work->unk_E8 & 0x20) != 0) {
-                        fn_1_B22AC(ctx, 5);
+                    if ((ctx->work->file_types & 0x20) != 0) {
+                        memcard_add_list_entry(ctx, 5);
                     }
-                    ctx->unk_2C++;
+                    ctx->file_no++;
                 }
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
-            if (ctx->unk_2C >= 0x7f || ctx->unk_3 != 0xff) {
+            if (ctx->file_no >= 0x7f || ctx->submode_request != 0xff) {
                 w = ctx->work;
-                ((McFile *)w->buffer)[ctx->unk_2D].size = 0;
-                if (ctx->unk_3 == 0xff) {
-                    ctx->unk_3 = 0x13;
+                ((McFile *)w->buffer)[ctx->entry_count].size = 0;
+                if (ctx->submode_request == 0xff) {
+                    ctx->submode_request = 0x13;
                 }
             }
             w = ctx->work;
             if (w->dataSize != 0xffffffff) {
-                ctx->unk_3 = 0xa;
+                ctx->submode_request = 0xa;
             }
             break;
         }
@@ -6795,21 +6782,21 @@ void fn_1_B277C(CardTask *ctx) {
             case -10:
             case -6:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 if (ctx->work->result == -6) {
-                    lbl_1_bss_718B9 = 1;
+                    memcard_corrupt_file = 1;
                 }
                 break;
             case -4:
-                ctx->unk_3 = 0x12;
+                ctx->submode_request = 0x12;
                 break;
             case 0:
-                ctx->unk_3 = 0x0e;
+                ctx->submode_request = 0x0e;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6826,22 +6813,22 @@ void fn_1_B277C(CardTask *ctx) {
             case -10:
             case -7:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case -4:
                 if ((w->flags & 0x100) != 0) {
-                    ctx->unk_3 = 0x1f;
+                    ctx->submode_request = 0x1f;
                 } else {
-                    ctx->unk_3 = 1;
+                    ctx->submode_request = 1;
                 }
                 break;
             case 0:
-                ctx->unk_3 = 0x0a;
+                ctx->submode_request = 0x0a;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6852,16 +6839,16 @@ void fn_1_B277C(CardTask *ctx) {
             case -128:
             case -6:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0:
                 w->result = -4;
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6873,23 +6860,23 @@ void fn_1_B277C(CardTask *ctx) {
             case -10:
             case -4:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0: {
                 MemcardFile *a;
-                CardWork *p2;
-                ctx->unk_3 = 0x17;
-                p2 = ctx->work;
-                a = p2->buffer;
-                p2->buffer = p2->verifyBuffer;
-                p2->verifyBuffer = a;
-                lbl_1_bss_716C0 = 1;
+                CardWork *swap_work;
+                ctx->submode_request = 0x17;
+                swap_work = ctx->work;
+                a = swap_work->buffer;
+                swap_work->buffer = swap_work->fileBuffer;
+                swap_work->fileBuffer = a;
+                memcard_buffers_swapped = 1;
                 break;
             }
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6904,71 +6891,71 @@ void fn_1_B277C(CardTask *ctx) {
             case -4:
             case -3: {
                 MemcardFile *a;
-                CardWork *p2;
-                ctx->unk_3 = 1;
-                p2 = ctx->work;
-                a = p2->buffer;
-                p2->buffer = p2->verifyBuffer;
-                p2->verifyBuffer = a;
-                lbl_1_bss_716C0 = 0;
+                CardWork *swap_work;
+                ctx->submode_request = 1;
+                swap_work = ctx->work;
+                a = swap_work->buffer;
+                swap_work->buffer = swap_work->fileBuffer;
+                swap_work->fileBuffer = a;
+                memcard_buffers_swapped = 0;
                 break;
             }
             case 0: {
                 u16 r;
                 w = ctx->work;
-                r = (u32)fn_1_1563E8(&w->buffer->type, w->size - 2);
+                r = (u32)memcard_calc_crc16(&w->buffer->type, w->size - 2);
                 if (ctx->work->buffer->checksum != r ||
                     (ctx->work->buffer->type == 5 &&
-                     ctx->work->buffer->version != lbl_1_rodata_4AE0[5].unk_3E)) {
-                    ctx->unk_3 = 0x21;
-rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
+                     ctx->work->buffer->version != memcard_file_types[5].version)) {
+                    ctx->submode_request = 0x21;
+rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
 #if VERSION == VERSION_JPN
                     {
-                        fn_1_46B4(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
+                        alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
                         rec->info = 0;
                         if (ctx->work->buffer != 0) {
-                            fn_1_46B4(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
+                            alloc_free_to_heap(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
                             ctx->work->buffer = 0;
                         }
-                        fn_80008BEC(rec, 0, sizeof(McFile));
-                        ctx->unk_2D--;
+                        mem_util_set(rec, 0, sizeof(McFile));
+                        ctx->entry_count--;
                     }
 #else
-                    if (lbl_1_bss_960 != 1) {
-                        rec->used = 1;
+                    if (mode_current != 1) {
+                        rec->corrupt = 1;
                     } else {
-                        fn_1_46B4(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
+                        alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
                         rec->info = 0;
                         if (ctx->work->buffer != 0) {
-                            fn_1_46B4(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
+                            alloc_free_to_heap(__OSCurrHeap, ctx->work->buffer, "memcard.c", MC_LINE(0x1936));
                             ctx->work->buffer = 0;
                         }
-                        fn_80008BEC(rec, 0, sizeof(McFile));
-                        ctx->unk_2D--;
+                        mem_util_set(rec, 0, sizeof(McFile));
+                        ctx->entry_count--;
                     }
 #endif
-                    lbl_1_bss_718B9 = 1;
+                    memcard_corrupt_file = 1;
                 } else {
 #if VERSION != VERSION_JPN
-((McFile *)ctx->work->verifyBuffer)[ctx->unk_2D - 1].used = 0;
+((McFile *)ctx->work->fileBuffer)[ctx->entry_count - 1].corrupt = 0;
 #endif
-                    ctx->unk_3 = 8;
+                    ctx->submode_request = 8;
                 }
                 {
                     MemcardFile *a;
-                    CardWork *p2;
-                    p2 = ctx->work;
-                    a = p2->buffer;
-                    p2->buffer = p2->verifyBuffer;
-                    p2->verifyBuffer = a;
-                    lbl_1_bss_716C0 = 0;
+                    CardWork *swap_work;
+                    swap_work = ctx->work;
+                    a = swap_work->buffer;
+                    swap_work->buffer = swap_work->fileBuffer;
+                    swap_work->fileBuffer = a;
+                    memcard_buffers_swapped = 0;
                 }
                 break;
             }
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -6983,85 +6970,85 @@ rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
             case -128:
             case -10:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case -4:
             case 0:
-                ctx->unk_3 = 9;
+                ctx->submode_request = 9;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
         }
         case 9: {
-            UnkBuf8_1_B277C buf8;
-            UnkOut16_1_B277C out;
-            UnkHdr10_1_B277C hdr10;
+            McReplayInfo replay_info;
+            McReplayHeaderFields out;
+            McGhostInfo hdr10;
 
             CardWork *w = ctx->work;
             switch (w->result) {
             case -128:
             case -6:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0: {
                 MemcardGhostFile *dc;
-                rec = (McFile *)w->buffer + ctx->unk_2D - 1;
-                ctx->unk_3 = 0x21;
-                dc = (MemcardGhostFile *)ctx->work->verifyBuffer;
-                if (lbl_1_bss_960 == 2) {
+                rec = (McFile *)w->buffer + ctx->entry_count - 1;
+                ctx->submode_request = 0x21;
+                dc = (MemcardGhostFile *)ctx->work->fileBuffer;
+                if (mode_current == 2) {
                     if (rec->type == 2) {
-                        hdr10.m0 = dc->car;
-                        hdr10.m1 = dc->course;
-                        hdr10.m2 = dc->minutes;
-                        hdr10.m3 = dc->seconds;
-                        hdr10.m4 = dc->milliseconds;
-                        hdr10.m5 = dc->unk_2064;
-                        hdr10.m6 = dc->unk_2065;
-                        hdr10.m7 = dc->unk_2066;
-                        hdr10.m8 = dc->unk_2067;
+                        hdr10.car = dc->car;
+                        hdr10.course = dc->course;
+                        hdr10.time_min = dc->minutes;
+                        hdr10.time_sec = dc->seconds;
+                        hdr10.time_ms = dc->milliseconds;
+                        hdr10.has_parts = dc->has_parts;
+                        hdr10.body_part = dc->body_part;
+                        hdr10.cockpit_part = dc->cockpit_part;
+                        hdr10.booster_part = dc->booster_part;
                         if (dc != 0) {
-                            fn_1_46B4(__OSCurrHeap, dc, "memcard.c", MC_LINE(0x19aa));
-                            ctx->work->verifyBuffer = 0;
+                            alloc_free_to_heap(__OSCurrHeap, dc, "memcard.c", MC_LINE(0x19aa));
+                            ctx->work->fileBuffer = 0;
                         }
                         if (rec->info != 0) {
-                            fn_1_46B4(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ae));
+                            alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ae));
                             rec->info = 0;
                         }
-                        rec->info = fn_1_4630(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
-                        fn_80008BA8(rec->info, (void *)&hdr10, 0x0a);
+                        rec->info = alloc_zeroed_from_heap(__OSCurrHeap, 0x0a, "memcard.c", MC_LINE(0x19b1));
+                        mem_util_copy(rec->info, (void *)&hdr10, 0x0a);
                     } else if (rec->type == 5) {
                         if (rec->info != 0) {
-                            fn_1_F4810(&dc->car, &out.m0, &out.m5, &out.m2, &out.m3,
-                                       &out.m4, &out.m1, &out.m9, &out.m13);
-                            buf8.m0 = out.m0;
-                            buf8.m1 = out.m3;
-                            buf8.m2 = out.m4;
-                            buf8.m3 = out.m5;
-                            buf8.m4 = out.m9;
-                            buf8.m5 = out.m13;
-                            buf8.m6 = out.m14;
-                            buf8.m7 = out.m15;
-                            if (ctx->work->verifyBuffer != 0) {
-                                fn_1_46B4(__OSCurrHeap, ctx->work->verifyBuffer, "memcard.c", MC_LINE(0x19cb));
-                                ctx->work->verifyBuffer = 0;
+                            replay_unpack_header(&dc->car, &out.course_id, &out.car, &out.human_count, &out.race_mode,
+                                       &out.class_id, &out.racer_count, &out.has_records, &out.body_part);
+                            replay_info.course_id = out.course_id;
+                            replay_info.race_mode = out.race_mode;
+                            replay_info.class_id = out.class_id;
+                            replay_info.car = out.car;
+                            replay_info.has_records = out.has_records;
+                            replay_info.body_part = out.body_part;
+                            replay_info.cockpit_part = out.cockpit_part;
+                            replay_info.booster_part = out.booster_part;
+                            if (ctx->work->fileBuffer != 0) {
+                                alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19cb));
+                                ctx->work->fileBuffer = 0;
                             }
-                            fn_1_46B4(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ce));
+                            alloc_free_to_heap(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x19ce));
                             rec->info = 0;
                         }
-                        rec->info = fn_1_4630(__OSCurrHeap, 8, "memcard.c", MC_LINE(0x19d1));
-                        fn_80008BA8(rec->info, (void *)&buf8, 8);
+                        rec->info = alloc_zeroed_from_heap(__OSCurrHeap, 8, "memcard.c", MC_LINE(0x19d1));
+                        mem_util_copy(rec->info, (void *)&replay_info, 8);
                     }
                 } else {
-                    fn_80008BA8(rec->info, (void *)((&dc->car)), ctx->work->dataSize);
-                    if (ctx->work->verifyBuffer != 0) {
-                        fn_1_46B4(__OSCurrHeap, ctx->work->verifyBuffer, "memcard.c", MC_LINE(0x19d9));
-                        ctx->work->verifyBuffer = 0;
+                    mem_util_copy(rec->info, (void *)((&dc->car)), ctx->work->dataSize);
+                    if (ctx->work->fileBuffer != 0) {
+                        alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19d9));
+                        ctx->work->fileBuffer = 0;
                     }
                 }
                 break;
@@ -7069,7 +7056,7 @@ rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -7080,15 +7067,15 @@ rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
             case -128:
             case -6:
             case -3:
-                ctx->unk_3 = 1;
+                ctx->submode_request = 1;
                 break;
             case 0:
-                ctx->unk_3 = 0x1a;
+                ctx->submode_request = 0x1a;
                 break;
             case -1:
                 break;
             default:
-                ctx->unk_3 = 0;
+                ctx->submode_request = 0;
                 break;
             }
             break;
@@ -7099,189 +7086,189 @@ rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
             if ((v & 4) != 0) {
                 s32 flag;
                 if ((v & 8) == 0) {
-                    ctx->unk_28 = 0x2d;
+                    ctx->delay_timer = 0x2d;
                     flag = 0;
                     ctx->work->flags |= 8;
                 } else {
-                    s8 c = ctx->unk_28;
+                    s8 c = ctx->delay_timer;
                     if (c > 0) {
-                        ctx->unk_28 = c - 1;
+                        ctx->delay_timer = c - 1;
                         flag = 0;
                     } else {
                         flag = 1;
                     }
                 }
                 if (flag != 0) {
-                    u32 t4 = ctx->work->result;
-                    lbl_1_bss_718B4 = t4;
-                    fn_1_46B4(__OSCurrHeap, (*(CardWork * *)&ctx->work), "memcard.c", MC_LINE(0x3ec));
+                    u32 card_result = ctx->work->result;
+                    memcard_last_result = card_result;
+                    alloc_free_to_heap(__OSCurrHeap, (*(CardWork * *)&ctx->work), "memcard.c", MC_LINE(0x3ec));
                     ctx->work = 0;
-                    ctx->unk_2 = 0xff;
-                    ctx->unk_3 = 0xff;
-                    ctx->unk_4 = 0xff;
-                    ctx->unk_5 = 0xff;
-                    ctx->unk_6 = 0xff;
-                    ctx->mounted = 0;
-                    ctx->unk_8 = -1;
-                    ctx->unk_A = -1;
+                    ctx->mode = 0xff;
+                    ctx->submode_request = 0xff;
+                    ctx->submode = 0xff;
+                    ctx->prev_submode = 0xff;
+                    ctx->retry_submode = 0xff;
+                    ctx->detached = 0;
+                    ctx->message_row = -1;
+                    ctx->sub_message_row = -1;
                     ctx->startBytes = 0;
-                    ctx->unk_34 = 0.0f;
+                    ctx->prev_progress = 0.0f;
                     ctx->progress = 0.0f;
                     ctx->flags &= ~4;
-                    lbl_1_bss_772C8[0] = 0;
-                    lbl_1_bss_718B8 = 1;
+                    memcard_saving_file_name[0] = 0;
+                    memcard_succeeded = 1;
                 }
-            } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) != 0) {
-                lbl_1_bss_718B4 = ctx->work->result;
-                fn_1_46B4(__OSCurrHeap, (*(CardWork * *)&ctx->work), "memcard.c", MC_LINE(0x3ec));
+            } else if (((pad_buttons[0].pressed.buttons >> 8) & 1) != 0) {
+                memcard_last_result = ctx->work->result;
+                alloc_free_to_heap(__OSCurrHeap, (*(CardWork * *)&ctx->work), "memcard.c", MC_LINE(0x3ec));
                 ctx->work = 0;
-                ctx->unk_2 = 0xff;
-                ctx->unk_3 = 0xff;
-                ctx->unk_4 = 0xff;
-                ctx->unk_5 = 0xff;
-                ctx->unk_6 = 0xff;
-                ctx->mounted = 0;
-                ctx->unk_8 = -1;
-                ctx->unk_A = -1;
+                ctx->mode = 0xff;
+                ctx->submode_request = 0xff;
+                ctx->submode = 0xff;
+                ctx->prev_submode = 0xff;
+                ctx->retry_submode = 0xff;
+                ctx->detached = 0;
+                ctx->message_row = -1;
+                ctx->sub_message_row = -1;
                 ctx->startBytes = 0;
-                ctx->unk_34 = 0.0f;
+                ctx->prev_progress = 0.0f;
                 ctx->progress = 0.0f;
                 ctx->flags &= ~4;
-                lbl_1_bss_772C8[0] = 0;
-                lbl_1_bss_718B8 = 1;
+                memcard_saving_file_name[0] = 0;
+                memcard_succeeded = 1;
             }
             break;
         }
         }
         if (ctx->work != 0) {
-            lbl_1_bss_718B4 = ctx->work->result;
+            memcard_last_result = ctx->work->result;
         }
     }
 }
 
 
-void fn_1_B38F4(MemcardRequest *request, CardTask *task) {
-    task->unk_3 = 3;
+void memcard_start_delete_mode(MemcardRequest *request, CardTask *task) {
+    task->submode_request = 3;
 }
 
 /* VIEWS */
-void fn_1_B3900(CardTask *arg0) {
+void memcard_update_delete_mode(CardTask *card_slot) {
     CardWork *state;
     u32 f;
 
-    if (arg0->unk_4 == 0xFF) {
+    if (card_slot->submode == 0xFF) {
         return;
     }
 
-    switch (arg0->unk_4) {
+    switch (card_slot->submode) {
     default:
-        OSReport("submode    : %d\n", arg0->unk_4);
-        OSReport("submode req: %d\n", arg0->unk_3);
+        OSReport("submode    : %d\n", card_slot->submode);
+        OSReport("submode req: %d\n", card_slot->submode_request);
         OSPanic("memcard.c", MC_LINE(0x1A40), "submode error!!\n");
         break;
 
     case 1: {
-        state = arg0->work;
+        state = card_slot->work;
         state->flags &= ~0x200;
-        f = arg0->work->flags;
+        f = card_slot->work->flags;
         if (f & 0x8000) {
-            arg0->unk_3 = 0x1E;
+            card_slot->submode_request = 0x1E;
         } else {
-            if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                arg0->unk_3 = 0x1E;
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(f & 2)) {
-            if (arg0->unk_5 == 3 && arg0->workArea != 0) {
-                while (CARDUnmount(arg0->chan) == -1) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                card_slot->submode_request = 0x1E;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(f & 2)) {
+            if (card_slot->prev_submode == 3 && card_slot->workArea != 0) {
+                while (CARDUnmount(card_slot->chan) == -1) {
                 }
-                fn_1_46B4(__OSCurrHeap, (void *)(arg0->workArea), "memcard.c", MC_LINE(0x1A52));
-                arg0->mounted = 0;
-                arg0->workArea = 0;
-                state = arg0->work;
+                alloc_free_to_heap(__OSCurrHeap, (void *)(card_slot->workArea), "memcard.c", MC_LINE(0x1A52));
+                card_slot->detached = 0;
+                card_slot->workArea = 0;
+                state = card_slot->work;
                 state->serialLo = 0;
                 state->serialHi = 0;
             }
-            if (arg0->unk_6 != 0xFF) {
-                arg0->unk_3 = arg0->unk_6;
-                arg0->unk_6 = 0xFF;
+            if (card_slot->retry_submode != 0xFF) {
+                card_slot->submode_request = card_slot->retry_submode;
+                card_slot->retry_submode = 0xFF;
             } else {
-                arg0->unk_3 = arg0->unk_5;
+                card_slot->submode_request = card_slot->prev_submode;
             }
             {
-                arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-            arg0->flags &= ~4;
-            if ((void *)arg0 == &lbl_1_bss_716C8[0]) {
-                lbl_1_bss_718B1 = 0;
-            } else if ((void *)arg0 == &lbl_1_bss_716C8[1]) {
-                lbl_1_bss_718B1 = 1;
+                card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+            card_slot->flags &= ~4;
+            if ((void *)card_slot == &memcard_slots[0]) {
+                memcard_last_slot = 0;
+            } else if ((void *)card_slot == &memcard_slots[1]) {
+                memcard_last_slot = 1;
             }
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->work->flags & 0x400)) {
-            arg0->unk_3 = 5;
-            arg0->work->flags &= ~0x400;
-            arg0->work->flags |= 0x200;
-            arg0->flags &= ~4;
-            arg0->flags |= 0x10;
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+            card_slot->submode_request = 5;
+            card_slot->work->flags &= ~0x400;
+            card_slot->work->flags |= 0x200;
+            card_slot->flags &= ~4;
+            card_slot->flags |= 0x10;
         }
         }
-        lbl_1_bss_77309 = 0;
+        memcard_pad_pressed = 0;
         break;
     }
 
     case 0x1E:
-        if (arg0->work->flags & 0x8000) {
-            arg0->unk_2 = 0xFE;
-        } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-            arg0->unk_2 = 0xFE;
+        if (card_slot->work->flags & 0x8000) {
+            card_slot->mode = 0xFE;
+        } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+            card_slot->mode = 0xFE;
         }
         break;
 
     case 3:
-        if (arg0->unk_1 == -0x7F) {
-            arg0->work->result = arg0->unk_1;
-            arg0->unk_3 = 1;
+        if (card_slot->probe_result == -0x7F) {
+            card_slot->work->result = card_slot->probe_result;
+            card_slot->submode_request = 1;
         } else {
-            switch (arg0->work->result) {
+            switch (card_slot->work->result) {
             case -5:
 #if VERSION != VERSION_JPN
-                arg0->work->flags |= 2;
+                card_slot->work->flags |= 2;
 #endif
                 /* fallthrough */
             case -0x80:
             case -3:
             case -2:
-                arg0->unk_3 = 1;
+                card_slot->submode_request = 1;
                 break;
             case -0xD:
-                if (arg0->work->flags & 0x8000) {
-                    arg0->flags |= 4;
-                    arg0->unk_2 = 0xFE;
-                } else if (lbl_801A66B4 == 5) {
-                    arg0->unk_3 = 5;
+                if (card_slot->work->flags & 0x8000) {
+                    card_slot->flags |= 4;
+                    card_slot->mode = 0xFE;
+                } else if (main_language == 5) {
+                    card_slot->submode_request = 5;
                 } else {
-                    arg0->work->flags |= 0x400;
-                    arg0->unk_3 = 1;
+                    card_slot->work->flags |= 0x400;
+                    card_slot->submode_request = 1;
                 }
                 break;
             case -6:
             case 0:
-                arg0->unk_3 = 4;
+                card_slot->submode_request = 4;
                 break;
             case -1:
                 break;
             default:
-                arg0->unk_3 = 0;
+                card_slot->submode_request = 0;
                 break;
             }
         }
         break;
 
     case 0x26:
-        arg0->unk_3 = 3;
+        card_slot->submode_request = 3;
         break;
 
     case 4: {
-        CardWork *state = arg0->work;
+        CardWork *state = card_slot->work;
         switch (state->result) {
         case -5:
 #if VERSION != VERSION_JPN
@@ -7290,247 +7277,245 @@ void fn_1_B3900(CardTask *arg0) {
             /* fallthrough */
         case -3:
         case -0x80:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -6:
             if (state->flags & 0x8000) {
-                arg0->flags |= 4;
-                arg0->unk_2 = 0xFE;
+                card_slot->flags |= 4;
+                card_slot->mode = 0xFE;
             } else {
-                arg0->unk_3 = 5;
+                card_slot->submode_request = 5;
             }
             break;
         case -0xD:
             f = state->flags;
             if (f & 0x8000) {
-                arg0->flags |= 4;
-                arg0->unk_2 = 0xFE;
-            } else if (lbl_801A66B4 == 5) {
-                arg0->unk_3 = 5;
+                card_slot->flags |= 4;
+                card_slot->mode = 0xFE;
+            } else if (main_language == 5) {
+                card_slot->submode_request = 5;
             } else {
                 state->flags = f | 0x400;
-                arg0->unk_3 = 1;
+                card_slot->submode_request = 1;
             }
             break;
         case 0:
-            arg0->unk_3 = 7;
+            card_slot->submode_request = 7;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
     }
 
     case 5:
-        if (arg0->work->result != 0) {
+        if (card_slot->work->result != 0) {
             s32 done;
-            if (!(arg0->flags & 1)) {
+            if (!(card_slot->flags & 1)) {
                 done = 0;
-                arg0->unk_28 = 0xC;
-                arg0->flags |= 1;
+                card_slot->delay_timer = 0xC;
+                card_slot->flags |= 1;
             } else {
-                s8 c = arg0->unk_28;
+                s8 c = card_slot->delay_timer;
                 if (c > 0) {
                     done = 0;
-                    arg0->unk_28 = c - 1;
+                    card_slot->delay_timer = c - 1;
                 } else {
                     done = 1;
                 }
             }
             if (done != 0) {
-                if (arg0->work->result == 2 || arg0->work->selection == 1) {
-                    arg0->work->result = -0x7E;
-                    arg0->unk_3 = 1;
+                if (card_slot->work->result == 2 || card_slot->work->selection == 1) {
+                    card_slot->work->result = -0x7E;
+                    card_slot->submode_request = 1;
                 } else {
-                    arg0->unk_3 = 6;
-                    arg0->work->flags |= 0x200;
+                    card_slot->submode_request = 6;
+                    card_slot->work->flags |= 0x200;
                 }
             }
         }
         break;
 
     case 6:
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -5:
 #if VERSION != VERSION_JPN
-            arg0->work->flags |= 2;
+            card_slot->work->flags |= 2;
 #endif
             /* fallthrough */
         case -3:
         case -0x80:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            arg0->unk_3 = 7;
-            arg0->work->flags &= ~0x200;
+            card_slot->submode_request = 7;
+            card_slot->work->flags &= ~0x200;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
 
     case 7:
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -0x80:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            arg0->unk_3 = 0x1C;
+            card_slot->submode_request = 0x1C;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
 
     case 0x1C:
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -5:
 #if VERSION != VERSION_JPN
-            arg0->work->flags |= 2;
+            card_slot->work->flags |= 2;
 #endif
             /* fallthrough */
         case -0x80:
         case -0xA:
         case -4:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case -1:
             break;
         case 0:
-            arg0->unk_3 = 0x13;
+            card_slot->submode_request = 0x13;
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
 
     case 0x13:
-        switch (arg0->work->result) {
+        switch (card_slot->work->result) {
         case -0x80:
         case -6:
         case -3:
-            arg0->unk_3 = 1;
+            card_slot->submode_request = 1;
             break;
         case 0:
-            arg0->unk_3 = 0x1D;
+            card_slot->submode_request = 0x1D;
             break;
         case -1:
             break;
         default:
-            arg0->unk_3 = 0;
+            card_slot->submode_request = 0;
             break;
         }
         break;
 
     case 0x1D:
-        if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-            lbl_1_bss_718B4 = arg0->work->result;
-            fn_1_46B4(__OSCurrHeap, arg0->work, "memcard.c", MC_LINE(0x3EC));
-            arg0->work = NULL;
-            arg0->unk_2 = 0xFF;
-            arg0->unk_3 = 0xFF;
-            arg0->unk_4 = 0xFF;
-            arg0->unk_5 = 0xFF;
-            arg0->unk_6 = 0xFF;
-            arg0->mounted = 0;
-            arg0->unk_8 = -1;
-            arg0->unk_A = -1;
-            arg0->startBytes = 0;
-            arg0->unk_34 = 0.0f;
-            arg0->progress = 0.0f;
-            arg0->flags &= ~4;
-            lbl_1_bss_772C8[0] = 0;
-            lbl_1_bss_718B8 = 1;
+        if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+            memcard_last_result = card_slot->work->result;
+            alloc_free_to_heap(__OSCurrHeap, card_slot->work, "memcard.c", MC_LINE(0x3EC));
+            card_slot->work = NULL;
+            card_slot->mode = 0xFF;
+            card_slot->submode_request = 0xFF;
+            card_slot->submode = 0xFF;
+            card_slot->prev_submode = 0xFF;
+            card_slot->retry_submode = 0xFF;
+            card_slot->detached = 0;
+            card_slot->message_row = -1;
+            card_slot->sub_message_row = -1;
+            card_slot->startBytes = 0;
+            card_slot->prev_progress = 0.0f;
+            card_slot->progress = 0.0f;
+            card_slot->flags &= ~4;
+            memcard_saving_file_name[0] = 0;
+            memcard_succeeded = 1;
         }
         break;
     }
 
-    state = arg0->work;
+    state = card_slot->work;
     if (state != NULL) {
-        lbl_1_bss_718B4 = state->result;
+        memcard_last_result = state->result;
     }
 }
 
-void fn_1_B40B4(MemcardRequest *request, CardTask *task) {
-    task->unk_3 = 3;
+void memcard_start_check_mode(MemcardRequest *request, CardTask *task) {
+    task->submode_request = 3;
 }
 
-void fn_1_B40C0(void *arg0)
+void memcard_update_check_mode(void *card_slot)
 {
-    u8 *p_jumptable_1_data_3CD44;
-    CardTask *s = arg0;
+    CardTask *s = card_slot;
     u8 *end;
     u32 suffix_len;
-    CardDeleteEntry *entry;
+    MemcardCheckEntry *entry;
     const char *game;
     u32 len;
-    s32 done;
+    s32 scratch_flag;
     u32 i;
-    p_jumptable_1_data_3CD44 = jumptable_1_data_3CD44;
     for (;;) {
-        if (s->unk_4 == 255)
+        if (s->submode == 255)
             return;
-        switch (s->unk_4) {
+        switch (s->submode) {
         default:
-            OSReport("submode    : %d\n", s->unk_4);
-            OSReport("submode req: %d\n", s->unk_3);
+            OSReport("submode    : %d\n", s->submode);
+            OSReport("submode req: %d\n", s->submode_request);
             OSPanic("memcard.c", MC_LINE(0x1bbe), "submode error!!\n");
             break;
         case 1:
             s->work->flags &= ~0x200;
-            if ((done = s->work->flags) & 0x8000) {
-                s->unk_3 = 27;
-            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
-                s->unk_3 = 27;
-            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(done & 2)) {
-                if (s->unk_5 == 3 && s->workArea != 0) {
+            if ((scratch_flag = s->work->flags) & 0x8000) {
+                s->submode_request = 27;
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                s->submode_request = 27;
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(scratch_flag & 2)) {
+                if (s->prev_submode == 3 && s->workArea != 0) {
                     while (CARDUnmount(s->chan) == -1) {}
-                    fn_1_46B4(__OSCurrHeap, s->workArea, "memcard.c", MC_LINE(0x1bd0));
-                    s->mounted = 0;
+                    alloc_free_to_heap(__OSCurrHeap, s->workArea, "memcard.c", MC_LINE(0x1bd0));
+                    s->detached = 0;
                     s->workArea = 0;
                     { CardWork *w = s->work; w->serialLo = 0; w->serialHi = 0; }
                 }
-                if (s->unk_6 != 255) {
-                    s->unk_3 = s->unk_6;
-                    s->unk_6 = 255;
+                if (s->retry_submode != 255) {
+                    s->submode_request = s->retry_submode;
+                    s->retry_submode = 255;
                 } else {
-                    s->unk_3 = s->unk_5;
+                    s->submode_request = s->prev_submode;
                 }
-                s->unk_8 = -1;
-                s->unk_A = -1;
+                s->message_row = -1;
+                s->sub_message_row = -1;
                 s->flags &= ~4;
-            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (s->work->flags & 0x400)) {
-                s->unk_3 = 5;
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (s->work->flags & 0x400)) {
+                s->submode_request = 5;
                 s->work->flags &= ~0x400;
                 s->work->flags |= 0x200;
                 s->flags &= ~4;
                 s->flags |= 0x10;
             }
-            lbl_1_bss_77309 = 0;
+            memcard_pad_pressed = 0;
             break;
         case 27:
             if (s->work->flags & 0x8000) {
-                s->unk_2 = 254;
-            } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-                s->unk_2 = 254;
+                s->mode = 254;
+            } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+                s->mode = 254;
             }
             break;
         case 3:
-            if (s->unk_1 == -127) {
-                s->work->result = s->unk_1;
-                s->unk_3 = 1;
+            if (s->probe_result == -127) {
+                s->work->result = s->probe_result;
+                s->submode_request = 1;
                 break;
             }
             switch (s->work->result) {
@@ -7540,29 +7525,29 @@ void fn_1_B40C0(void *arg0)
                 s->work->flags |= 2;
 #endif
             case -128: case -3: case -2:
-                s->unk_3 = 1;
+                s->submode_request = 1;
                 break;
             case -13:
                 if (s->work->flags & 0x8000) {
                     s->flags |= 4;
-                    s->unk_2 = 254;
-                } else if (lbl_801A66B4 == 5) {
-                    s->unk_3 = 5;
+                    s->mode = 254;
+                } else if (main_language == 5) {
+                    s->submode_request = 5;
                 } else {
                     s->work->flags |= 0x400;
-                    s->unk_3 = 1;
+                    s->submode_request = 1;
                 }
                 break;
             case 0: case -6:
-                s->unk_3 = 4;
+                s->submode_request = 4;
                 break;
             default:
-                s->unk_3 = 0;
+                s->submode_request = 0;
                 break;
             }
             break;
         case 38:
-            s->unk_3 = 3;
+            s->submode_request = 3;
             break;
         case 4:
             switch (s->work->result) {
@@ -7572,49 +7557,49 @@ void fn_1_B40C0(void *arg0)
             s->work->flags |= 2;
 #endif
             case -128: case -3:
-                s->unk_3 = 1;
+                s->submode_request = 1;
                 break;
             case -6:
                 if (s->work->flags & 0x8000) {
                     s->flags |= 4;
-                    s->unk_2 = 254;
+                    s->mode = 254;
                 } else {
-                    s->unk_3 = 5;
+                    s->submode_request = 5;
                 }
                 break;
             case -13:
                 if (s->work->flags & 0x8000) {
                     s->flags |= 4;
-                    s->unk_2 = 254;
-                } else if (lbl_801A66B4 == 5) {
-                    s->unk_3 = 5;
+                    s->mode = 254;
+                } else if (main_language == 5) {
+                    s->submode_request = 5;
                 } else {
                     s->work->flags |= 0x400;
-                    s->unk_3 = 1;
+                    s->submode_request = 1;
                 }
                 break;
-            case 0: s->unk_3 = 7; break;
-            default: s->unk_3 = 0; break;
+            case 0: s->submode_request = 7; break;
+            default: s->submode_request = 0; break;
             }
             break;
         case 5:
             if (s->work->result != 0) {
                 if (!(s->flags & 1)) {
-                    s->unk_28 = 12;
+                    s->delay_timer = 12;
                     s->flags |= 1;
-                    done = 0;
-                } else if (s->unk_28 > 0) {
-                    s->unk_28--;
-                    done = 0;
+                    scratch_flag = 0;
+                } else if (s->delay_timer > 0) {
+                    s->delay_timer--;
+                    scratch_flag = 0;
                 } else {
-                    done = 1;
+                    scratch_flag = 1;
                 }
-                if (done) {
+                if (scratch_flag) {
                     if (s->work->result == 2 || s->work->selection == 1) {
                         s->work->result = -126;
-                        s->unk_3 = 1;
+                        s->submode_request = 1;
                     } else {
-                        s->unk_3 = 6;
+                        s->submode_request = 6;
                         s->work->flags |= 0x200;
                     }
                 }
@@ -7627,75 +7612,75 @@ void fn_1_B40C0(void *arg0)
 #if VERSION != VERSION_JPN
             s->work->flags |= 2;
 #endif
-            case -128: case -3: s->unk_3 = 1; break;
+            case -128: case -3: s->submode_request = 1; break;
             case 0:
-                s->unk_3 = 22;
+                s->submode_request = 22;
                 s->work->flags &= ~0x200;
                 break;
-            default: s->unk_3 = 0; break;
+            default: s->submode_request = 0; break;
             }
             break;
         case 22:
-            if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-                s->unk_3 = 27;
+            if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+                s->submode_request = 27;
                 s->work->result = -121;
             }
             break;
         case 7:
             switch (s->work->result) {
             case -1: break;
-            case -128: case -3: s->unk_3 = 1; break;
-            case 0: s->unk_3 = 35; break;
-            default: s->unk_3 = 0; break;
+            case -128: case -3: s->submode_request = 1; break;
+            case 0: s->submode_request = 35; break;
+            default: s->submode_request = 0; break;
             }
             break;
         case 35:
             switch (s->work->result) {
             case -1: break;
-            case -128: case -3: s->unk_3 = 1; break;
-            case -4: case -10: s->unk_2C++; break;
+            case -128: case -3: s->submode_request = 1; break;
+            case -4: case -10: s->file_no++; break;
             case 0:
                 game = DVDGetCurrentDiskID();
                 end = ((u8 *)strstr((const char *)((u8 *)&s->work->stat), ".dat"));
                 if (strncmp((char *)s->work->stat.gameName, game, 4) == 0 &&
-                    strncmp((char *)s->work->stat.company, lbl_1_data_3CB50, 2) == 0) {
+                    strncmp((char *)s->work->stat.company, memcard_str_8p, 2) == 0) {
                     for (i = 0; i < 127; i++) {
-                        entry = &((CardDeleteEntry *)s->work->buffer)[i];
-                        if (entry != 0 && entry->unk_0 != 0) {
+                        entry = &((MemcardCheckEntry *)s->work->buffer)[i];
+                        if (entry != 0 && entry->used != 0) {
                             len = ((u32)strlen(entry->kind->name));
                             suffix_len = end - ((u8 *)s->work + 0x20 + len);
                             if (strncmp((char *)&s->work->stat, entry->kind->name, len) == 0) {
                                 if (entry->name[0] == 0) {
-                                    entry->unk_2C = 1;
+                                    entry->found = 1;
                                 } else if (strncmp((char *)entry->name, (char *)s->work + 0x20 + len, suffix_len) == 0) {
-                                    entry->unk_2C = 1;
+                                    entry->found = 1;
                                 }
                             }
                         }
                     }
                 }
-                done = 1;
+                scratch_flag = 1;
                 for (i = 0; i < 127; i++) {
-                    entry = &((CardDeleteEntry *)s->work->buffer)[i];
-                    if (entry->unk_0 != 0 && entry->unk_2C == 0) {
-                        done = 0;
+                    entry = &((MemcardCheckEntry *)s->work->buffer)[i];
+                    if (entry->used != 0 && entry->found == 0) {
+                        scratch_flag = 0;
                     }
                 }
-                s->unk_2C++;
-                if (done) {
-                    s->unk_2C = 127;
-                    s->unk_3 = 255;
+                s->file_no++;
+                if (scratch_flag) {
+                    s->file_no = 127;
+                    s->submode_request = 255;
                 }
                 break;
-            default: s->unk_3 = 0; break;
+            default: s->submode_request = 0; break;
             }
-            if (s->unk_3 != 1) {
-                if (s->unk_2C == 127 || s->unk_3 != 255) {
-                    if (s->unk_3 == 255)
-                        s->unk_3 = 34;
-                } else if (s->unk_4 == 35 && s->work->result == 0) {
-                    s->work->result = CARDGetStatus(s->chan, s->unk_2C, (CARDStat *)&s->work->stat);
-                    if (s->unk_2C == 126)
+            if (s->submode_request != 1) {
+                if (s->file_no == 127 || s->submode_request != 255) {
+                    if (s->submode_request == 255)
+                        s->submode_request = 34;
+                } else if (s->submode == 35 && s->work->result == 0) {
+                    s->work->result = CARDGetStatus(s->chan, s->file_no, (CARDStat *)&s->work->stat);
+                    if (s->file_no == 126)
                         s->work->timeout = 0;
                     continue;
                 }
@@ -7704,74 +7689,74 @@ void fn_1_B40C0(void *arg0)
         case 34:
             if (s->work->flags & 4) {
                 if (!(s->work->flags & 8)) {
-                    s->unk_28 = 45;
+                    s->delay_timer = 45;
                     s->work->flags |= 8;
-                    done = 0;
-                } else if (s->unk_28 > 0) {
-                    s->unk_28--;
-                    done = 0;
+                    scratch_flag = 0;
+                } else if (s->delay_timer > 0) {
+                    s->delay_timer--;
+                    scratch_flag = 0;
                 } else {
-                    done = 1;
+                    scratch_flag = 1;
                 }
-                if (done) {
-                    lbl_1_bss_718B4 = s->work->result;
-                    fn_1_46B4(__OSCurrHeap, s->work, "memcard.c", MC_LINE(0x3ec));
+                if (scratch_flag) {
+                    memcard_last_result = s->work->result;
+                    alloc_free_to_heap(__OSCurrHeap, s->work, "memcard.c", MC_LINE(0x3ec));
                     s->work = 0;
-                    s->unk_2 = 255;
-                    s->unk_3 = 255;
-                    s->unk_4 = 255;
-                    s->unk_5 = 255;
-                    s->unk_6 = 255;
-                    s->mounted = 0;
-                    s->unk_8 = -1;
-                    s->unk_A = -1;
+                    s->mode = 255;
+                    s->submode_request = 255;
+                    s->submode = 255;
+                    s->prev_submode = 255;
+                    s->retry_submode = 255;
+                    s->detached = 0;
+                    s->message_row = -1;
+                    s->sub_message_row = -1;
                     s->startBytes = 0;
-                    s->unk_34 = 0.0f;
+                    s->prev_progress = 0.0f;
                     s->progress = 0.0f;
                     s->flags &= ~4;
-                    lbl_1_bss_772C8[0] = 0;
-                    lbl_1_bss_718B8 = 1;
+                    memcard_saving_file_name[0] = 0;
+                    memcard_succeeded = 1;
                 }
-            } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-                lbl_1_bss_718B4 = s->work->result;
-                fn_1_46B4(__OSCurrHeap, s->work, "memcard.c", MC_LINE(0x3ec));
+            } else if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+                memcard_last_result = s->work->result;
+                alloc_free_to_heap(__OSCurrHeap, s->work, "memcard.c", MC_LINE(0x3ec));
                 s->work = 0;
-                s->unk_2 = 255;
-                s->unk_3 = 255;
-                s->unk_4 = 255;
-                s->unk_5 = 255;
-                s->unk_6 = 255;
-                s->mounted = 0;
-                s->unk_8 = -1;
-                s->unk_A = -1;
+                s->mode = 255;
+                s->submode_request = 255;
+                s->submode = 255;
+                s->prev_submode = 255;
+                s->retry_submode = 255;
+                s->detached = 0;
+                s->message_row = -1;
+                s->sub_message_row = -1;
                 s->startBytes = 0;
-                s->unk_34 = 0.0f;
+                s->prev_progress = 0.0f;
                 s->progress = 0.0f;
                 s->flags &= ~4;
-                lbl_1_bss_772C8[0] = 0;
-                lbl_1_bss_718B8 = 1;
+                memcard_saving_file_name[0] = 0;
+                memcard_succeeded = 1;
             }
             break;
         }
         break;
     }
     if (s->work != 0)
-        lbl_1_bss_718B4 = s->work->result;
+        memcard_last_result = s->work->result;
 }
 
 typedef void (*MemcardChannelFunc)(CardTask *);
 
-#define MC_ALL_PADS lbl_1_bss_D58 /* every port's buttons ORed */
+#define MC_ALL_PADS pad_any_buttons /* every port's buttons ORed */
 
-static inline void fn_1_B4AC0_closeChannel(CardTask *c) {
+static inline void memcard_close_request(CardTask *c) {
     s32 r;
     if (c->workArea != 0) {
         CardWork *d;
         do {
             r = CARDUnmount(c->chan);
         } while (r == -1);
-        fn_1_46B4(__OSCurrHeap, c->workArea, "memcard.c", MC_LINE(968));
-        c->mounted = 0;
+        alloc_free_to_heap(__OSCurrHeap, c->workArea, "memcard.c", MC_LINE(968));
+        c->detached = 0;
         c->workArea = 0;
         d = c->work;
         d->serialLo = 0;
@@ -7782,40 +7767,40 @@ static inline void fn_1_B4AC0_closeChannel(CardTask *c) {
         c->freeFiles = c->work->freeFiles;
     }
     if ((c->work->flags & 0x20) == 0) {
-        fn_1_46B4(__OSCurrHeap, c->work->buffer, "memcard.c", MC_LINE(980));
+        alloc_free_to_heap(__OSCurrHeap, c->work->buffer, "memcard.c", MC_LINE(980));
     }
-    if (c->unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
+    if (c->mode == 4) {
+        if (memcard_buffers_swapped != 0) {
             CardWork *d = c->work;
             MemcardFile *t;
             t = d->buffer;
-            d->buffer = d->verifyBuffer;
-            d->verifyBuffer = t;
-            lbl_1_bss_716C0 = 0;
+            d->buffer = d->fileBuffer;
+            d->fileBuffer = t;
+            memcard_buffers_swapped = 0;
         }
-        if (c->work->verifyBuffer != 0) {
-            fn_1_46B4(__OSCurrHeap, c->work->verifyBuffer, "memcard.c", MC_LINE(990));
-            c->work->verifyBuffer = 0;
+        if (c->work->fileBuffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, c->work->fileBuffer, "memcard.c", MC_LINE(990));
+            c->work->fileBuffer = 0;
         }
     }
-    fn_1_46B4(__OSCurrHeap, c->work, "memcard.c", MC_LINE(1004));
+    alloc_free_to_heap(__OSCurrHeap, c->work, "memcard.c", MC_LINE(1004));
     c->work = 0;
-    c->unk_2 = 255;
-    c->unk_3 = 255;
-    c->unk_4 = 255;
-    c->unk_5 = 255;
-    c->unk_6 = 255;
-    c->mounted = 0;
-    c->unk_8 = -1;
-    c->unk_A = -1;
+    c->mode = 255;
+    c->submode_request = 255;
+    c->submode = 255;
+    c->prev_submode = 255;
+    c->retry_submode = 255;
+    c->detached = 0;
+    c->message_row = -1;
+    c->sub_message_row = -1;
     c->startBytes = 0;
-    c->unk_34 = 0.0f;
+    c->prev_progress = 0.0f;
     c->progress = 0.0f;
     c->flags &= ~4;
-    lbl_1_bss_772C8[0] = 0;
+    memcard_saving_file_name[0] = 0;
 }
 
-void fn_1_B4AC0(void) {
+void memcard_update(void) {
     s32 state;
     s32 i;
     CardTask *card;
@@ -7826,266 +7811,266 @@ void fn_1_B4AC0(void) {
     s32 ready1;
     u32 stick;
 
-    card = lbl_1_bss_716C8;
+    card = memcard_slots;
     for (i = 0; i < 2; i++, card++) {
-        card->unk_1 = CARDProbeEx(i, 0, &sectorSize);
-        if (card->unk_1 == 0 && sectorSize != 0x2000) {
-            card->unk_1 = -127;
+        card->probe_result = CARDProbeEx(i, 0, &sectorSize);
+        if (card->probe_result == 0 && sectorSize != 0x2000) {
+            card->probe_result = -127;
         }
-        if (card->unk_2B != card->unk_1) {
-            if (card->unk_2B == 0) {
+        if (card->prev_probe_result != card->probe_result) {
+            if (card->prev_probe_result == 0) {
                 card->freeBlocks = -1;
                 card->freeFiles = -1;
             }
-            card->unk_2B = card->unk_1;
+            card->prev_probe_result = card->probe_result;
         }
     }
 
     /* is a card in slot A / slot B usable (ready or busy)? */
-    state = lbl_1_bss_716C8[0].unk_1;
+    state = memcard_slots[0].probe_result;
     if (state == 0 || state == -1) {
         ready0 = 1;
     } else {
         ready0 = 0;
     }
-    state = lbl_1_bss_716C8[1].unk_1;
+    state = memcard_slots[1].probe_result;
     if (state == 0 || state == -1) {
         ready1 = 1;
     } else {
         ready1 = 0;
     }
-    if (ready0 == 0 && lbl_1_bss_718B1 == 0) {
-        lbl_1_bss_718B1 = 5;
+    if (ready0 == 0 && memcard_last_slot == 0) {
+        memcard_last_slot = 5;
     }
-    if (ready1 == 0 && lbl_1_bss_718B1 == 1) {
-        lbl_1_bss_718B1 = 5;
+    if (ready1 == 0 && memcard_last_slot == 1) {
+        memcard_last_slot = 5;
     }
 
     /* low nibble: d-pad or stick direction, high nibble: A B X Y */
-    lbl_1_bss_77309 = 0;
-    if (lbl_1_bss_718B0 == 255) {
-        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, MC_ALL_PADS.pressed.buttons, 0, 28, 31);
-        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, MC_ALL_PADS.pressed.buttons, 28, 24, 27);
+    memcard_pad_pressed = 0;
+    if (memcard_pad_port == 255) {
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, MC_ALL_PADS.pressed.buttons, 0, 28, 31);
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, MC_ALL_PADS.pressed.buttons, 28, 24, 27);
         stick = MC_ALL_PADS.pressed.analog & 0xF;
     } else {
-        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons, 0, 28, 31);
-        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons, 28, 24, 27);
-        stick = lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.analog & 0xF;
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_buttons[memcard_pad_port].pressed.buttons, 0, 28, 31);
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_buttons[memcard_pad_port].pressed.buttons, 28, 24, 27);
+        stick = pad_buttons[memcard_pad_port].pressed.analog & 0xF;
     }
     if (stick != 0) {
-        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, stick, 0, 28, 31);
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, stick, 0, 28, 31);
     }
 
-    if (lbl_1_bss_718B2 != 255) {
-        if (lbl_1_bss_718B2 == 2) {
-            if (lbl_1_bss_718B1 == 0 || lbl_1_bss_718B1 == 1) {
-                lbl_1_bss_718B2 = lbl_1_bss_718B1;
+    if (memcard_slot_cursor != 255) {
+        if (memcard_slot_cursor == 2) {
+            if (memcard_last_slot == 0 || memcard_last_slot == 1) {
+                memcard_slot_cursor = memcard_last_slot;
             } else {
-                lbl_1_bss_718B2 = 0;
+                memcard_slot_cursor = 0;
             }
-            lbl_1_bss_77308 = 0;
-            lbl_1_bss_71810.flags &= ~1;
+            memcard_slot_answer = 0;
+            memcard_pending_request.flags &= ~1;
         }
-        fn_1_AAB98();
-        if (lbl_1_bss_718B2 != 255) {
+        memcard_update_slot_select();
+        if (memcard_slot_cursor != 255) {
             return;
         }
     }
 
-    c = lbl_1_bss_716C8;
+    c = memcard_slots;
     for (slot = 0; slot < 2; slot++, c++) {
-        if (c->unk_2 == 255) {
+        if (c->mode == 255) {
             continue;
         }
-        ((MemcardChannelFunc)lbl_1_data_3C650[c->unk_2])(c);
-        if (c->unk_2 == 254) {
-            fn_1_B4AC0_closeChannel(c);
+        ((MemcardChannelFunc)memcard_mode_update_funcs[c->mode])(c);
+        if (c->mode == 254) {
+            memcard_close_request(c);
             continue;
         }
-        if (c->mounted != 0) {
-            c->mounted = 0;
+        if (c->detached != 0) {
+            c->detached = 0;
             if (c->workArea != 0) {
                 s32 result;
                 do {
                     result = CARDUnmount(c->chan);
                 } while (result == -1);
-                fn_1_46B4(__OSCurrHeap, c->workArea, "memcard.c", MC_LINE(7643));
+                alloc_free_to_heap(__OSCurrHeap, c->workArea, "memcard.c", MC_LINE(7643));
                 c->workArea = 0;
             }
             c->flags &= ~2;
-            if (c->unk_4 == 1 && !(c->work->flags & 2) && !(c->work->flags & 0x800)) {
-                c->unk_6 = 3;
+            if (c->submode == 1 && !(c->work->flags & 2) && !(c->work->flags & 0x800)) {
+                c->retry_submode = 3;
             } else {
                 c->work->result = -123;
-                c->unk_3 = 1;
-                c->unk_6 = 3;
+                c->submode_request = 1;
+                c->retry_submode = 3;
             }
             c->work->flags &= ~0x400;
             c->work->flags &= ~0x800;
-            if (c->unk_2 == 4) {
-                if (lbl_1_bss_716C0 != 0) {
+            if (c->mode == 4) {
+                if (memcard_buffers_swapped != 0) {
                     MemcardFile *t;
                     CardWork *d = c->work;
                     t = d->buffer;
-                    d->buffer = d->verifyBuffer;
-                    d->verifyBuffer = t;
-                    lbl_1_bss_716C0 = 0;
+                    d->buffer = d->fileBuffer;
+                    d->fileBuffer = t;
+                    memcard_buffers_swapped = 0;
                 }
-                if (c->work->verifyBuffer != 0) {
-                    fn_1_46B4(__OSCurrHeap, c->work->verifyBuffer, "memcard.c", MC_LINE(7670));
-                    c->work->verifyBuffer = 0;
+                if (c->work->fileBuffer != 0) {
+                    alloc_free_to_heap(__OSCurrHeap, c->work->fileBuffer, "memcard.c", MC_LINE(7670));
+                    c->work->fileBuffer = 0;
                 }
-                fn_1_B9C38(slot);
+                memcard_clear_file_list(slot);
             }
         }
         if (c->work != 0 && c->work->timeout != 0) {
-            if (c->unk_34 == c->progress) {
+            if (c->prev_progress == c->progress) {
                 c->work->timeout--;
             }
-            c->unk_34 = c->progress;
+            c->prev_progress = c->progress;
             if (c->work->timeout == 0) {
                 c->work->result = -5;
-                c->unk_3 = 1;
+                c->submode_request = 1;
                 c->flags &= ~2;
             }
         }
-        if (c->unk_3 != 255) {
-            c->unk_5 = c->unk_4;
-            c->unk_4 = c->unk_3;
-            c->unk_3 = 255;
-            ((MemcardChannelFunc)lbl_1_data_3C670[c->unk_4])(c);
+        if (c->submode_request != 255) {
+            c->prev_submode = c->submode;
+            c->submode = c->submode_request;
+            c->submode_request = 255;
+            ((MemcardChannelFunc)memcard_submode_enter_funcs[c->submode])(c);
         }
-        if (c->unk_4 != 255) {
-            ((MemcardChannelFunc)lbl_1_data_3C714[c->unk_4])(c);
+        if (c->submode != 255) {
+            ((MemcardChannelFunc)memcard_submode_update_funcs[c->submode])(c);
         }
-        if (c->unk_2 == 254) {
-            fn_1_B4AC0_closeChannel(c);
+        if (c->mode == 254) {
+            memcard_close_request(c);
         }
     }
 }
 
 
-void fn_1_B5258(char *destination, void *unused, const char *source, const char *suffix) {
+void memcard_replace_text(char *destination, void *text, const char *placeholder, const char *replacement) {
     char buffer[0x400];
-    char *prefix;
-    unsigned int source_length;
+    char *match;
+    unsigned int placeholder_length;
     unsigned int prefix_length;
 
-    strcpy((void *)buffer, (void *)unused);
-    prefix = strstr((const char *)buffer, (const char *)source);
-    if (prefix == 0) {
+    strcpy((void *)buffer, (void *)text);
+    match = strstr((const char *)buffer, (const char *)placeholder);
+    if (match == 0) {
         strcpy((void *)destination, (void *)buffer);
     } else {
-        source_length = ((unsigned int)strlen((void *)source));
-        if (prefix != buffer) {
-            prefix_length = (unsigned int)(prefix - buffer);
+        placeholder_length = ((unsigned int)strlen((void *)placeholder));
+        if (match != buffer) {
+            prefix_length = (unsigned int)(match - buffer);
             strncpy((void *)destination, (void *)buffer, prefix_length);
             destination[prefix_length] = 0;
         } else {
             destination[0] = 0;
         }
-        strcat((void *)destination, (void *)suffix);
-        strcat((void *)destination, (void *)(prefix + source_length));
+        strcat((void *)destination, (void *)replacement);
+        strcat((void *)destination, (void *)(match + placeholder_length));
     }
 }
 
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
-/* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
- * where fn_1_B5310 and fn_1_B5654 read the same pairs */
+/* a black-to-white pulse (color_pulse_at_frame), fast or slow; defined here so its colours land at .rodata 0x4CD4,
+ * where memcard_draw_slot_select and memcard_draw_format_query read the same pairs */
 
-static GXColor pulse_color(s32 fast) {
+static GXColor memcard_pulse_black_white(s32 fast) {
     if (fast) {
         GXColor from = {0x00, 0x00, 0x00, 0x00};
         GXColor to = {0xFF, 0xFF, 0xFF, 0x00};
-        return fn_80007F70(from, to, 10.0f, lbl_1_bss_71808);
+        return color_pulse_at_frame(from, to, 10.0f, memcard_draw_count);
     } else {
         GXColor from = {0x00, 0x00, 0x00, 0x00};
         GXColor to = {0xFF, 0xFF, 0xFF, 0x00};
-        return fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
+        return color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
     }
 }
 
-void fn_1_B5310(void) {
+void memcard_draw_slot_select(void) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
     GXColor color;
     GXColor pulse;
 
-    color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
-    fn_1_49410();
-    fn_1_494DC(0x2A);
-    fn_1_495C8(9);
-    fn_1_4954C(0.0010000000474974513f);
+    color = color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    font_set_z(0.0010000000474974513f);
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
-    fn_1_49614();
-    fn_1_4955C(0.800000011920929f, 0.800000011920929f);
-    fn_1_4966C(-1.0f, 8.0f);
-    if (lbl_801A66B4 != 5) {
-        fn_1_495B0(0x80000000);
+    font_disable_shadow();
+    font_set_scale(0.800000011920929f, 0.800000011920929f);
+    font_set_spacing(-1.0f, 8.0f);
+    if (main_language != 5) {
+        font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-        fn_1_49590(0.5f);
-        fn_1_4966C(-1.0f, 4.0f);
+        font_set_space_scale(0.5f);
+        font_set_spacing(-1.0f, 4.0f);
 #endif
     }
-    fn_1_496FC(320.0f, 152.0f);
-    fn_1_4A0D8((void *)lbl_1_data_3B74C[MC_RAW(28)][lbl_801A66B4]);
+    font_set_pos(320.0f, 152.0f);
+    font_print((void *)memcard_captions[MC_RAW(28)][main_language]);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    pulse = pulse_color(PPC_RLWNM(lbl_1_bss_71810.flags, 0, 31, 31));
-    fn_1_496FC(288.0f, 280.0f);
-    fn_1_495C8(10);
-    if (lbl_1_bss_718B2 == 0) {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
-        fn_1_4D4C8(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
+    pulse = memcard_pulse_black_white(PPC_RLWNM(memcard_pending_request.flags, 0, 31, 31));
+    font_set_pos(288.0f, 280.0f);
+    font_set_align(10);
+    if (memcard_slot_cursor == 0) {
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(37)][main_language]);
+        font_draw_highlight(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
     } else {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(37)][main_language]);
     }
-    fn_1_496FC(352.0f, 280.0f);
-    fn_1_495C8(8);
-    if (lbl_1_bss_718B2 == 0) {
+    font_set_pos(352.0f, 280.0f);
+    font_set_align(8);
+    if (memcard_slot_cursor == 0) {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(38)][main_language]);
     } else {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
-        fn_1_4D4C8(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(38)][main_language]);
+        font_draw_highlight(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
     }
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
     {
         GXColor black = {0x00, 0x00, 0x00, 0x00};
-        fn_1_49528(black);
+        font_set_add_color(black);
     }
-    fn_1_495C8(9);
-    fn_1_495FC();
-    fn_1_496FC(320.0f, 350.0f);
-    fn_1_495A0(0.009999999776482582f);
-    fn_1_4A0D8((void *)("A"));
-    fn_1_49410();
+    font_set_align(9);
+    font_enable_shadow();
+    font_set_pos(320.0f, 350.0f);
+    font_set_alpha(0.009999999776482582f);
+    font_print((void *)("A"));
+    font_reset();
 }
 
 
@@ -8093,10 +8078,10 @@ void fn_1_B5310(void) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
-/* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
- * where fn_1_B5310 and fn_1_B5654 read the same pairs */
+/* a black-to-white pulse (color_pulse_at_frame), fast or slow; defined here so its colours land at .rodata 0x4CD4,
+ * where memcard_draw_slot_select and memcard_draw_format_query read the same pairs */
 
-void fn_1_B5654(void) {
+void memcard_draw_format_query(void) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
     GXColor color;
@@ -8104,88 +8089,88 @@ void fn_1_B5654(void) {
     CardTask *card;
     char buf[0x400];
 
-    color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
-    /* lbl_1_bss_716C8 holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
-    card = lbl_1_bss_716C8[0].unk_4 == 5 ? &lbl_1_bss_716C8[0] : &lbl_1_bss_716C8[1];
-    fn_1_49410();
-    fn_1_494DC(0x2A);
-    fn_1_495C8(9);
-    fn_1_4954C(0.001f);
+    color = color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
+    /* memcard_slots holds two 0xA0-byte records; the first is used if its submode is 5 (format query), else the second */
+    card = memcard_slots[0].submode == 5 ? &memcard_slots[0] : &memcard_slots[1];
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    font_set_z(0.001f);
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
-    fn_1_49614();
-    fn_1_4955C(0.8f, 0.8f);
-    fn_1_4966C(-1.0f, 8.0f);
-    if (lbl_801A66B4 != 5) {
-        fn_1_495B0(0x80000000);
+    font_disable_shadow();
+    font_set_scale(0.8f, 0.8f);
+    font_set_spacing(-1.0f, 8.0f);
+    if (main_language != 5) {
+        font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-        fn_1_49590(0.5f);
-        fn_1_4966C(-1.0f, 4.0f);
+        font_set_space_scale(0.5f);
+        font_set_spacing(-1.0f, 4.0f);
 #endif
     }
-    fn_1_496FC(320.0f, 198.0f);
-    fn_1_B5258((void *)buf, (void *)lbl_1_data_3B74C[MC_RAW(35)][lbl_801A66B4], (void *)("SLOT"),
-               (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+    font_set_pos(320.0f, 198.0f);
+    memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(35)][main_language], (void *)("SLOT"),
+               (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-    fn_1_B5258((void *)buf, (void *)buf, (void *)("SLOT"),
-               (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+    memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+               (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                : memcard_captions[MC_RAW(38)][main_language]));
 #endif
-    fn_1_4A0D8((void *)buf);
-    pulse = pulse_color(card->flags);
-    fn_1_496FC(288.0f, 298.0f);
-    fn_1_495C8(10);
+    font_print((void *)buf);
+    pulse = memcard_pulse_black_white(card->flags);
+    font_set_pos(288.0f, 298.0f);
+    font_set_align(10);
     if (card->work->selection == 0) {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
-        fn_1_4D4C8(color, 0.095f, 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(39)][main_language]);
+        font_draw_highlight(color, 0.095f, 10.0f);
     } else {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(39)][main_language]);
     }
-    fn_1_496FC(352.0f, 298.0f);
-    fn_1_495C8(8);
+    font_set_pos(352.0f, 298.0f);
+    font_set_align(8);
     if (card->work->selection == 0) {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(40)][main_language]);
     } else {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
-        fn_1_4D4C8(color, 0.095f, 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(40)][main_language]);
+        font_draw_highlight(color, 0.095f, 10.0f);
     }
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
     {
         GXColor black = {0x00, 0x00, 0x00, 0x00};
-        fn_1_49528(black);
+        font_set_add_color(black);
     }
-    fn_1_495C8(9);
-    fn_1_495FC();
-    fn_1_496FC(320.0f, 350.0f);
-    fn_1_495A0(0.01f);
-    fn_1_4A0D8((void *)("A"));
-    fn_1_49410();
+    font_set_align(9);
+    font_enable_shadow();
+    font_set_pos(320.0f, 350.0f);
+    font_set_alpha(0.01f);
+    font_print((void *)("A"));
+    font_reset();
 }
 
 
@@ -8193,10 +8178,10 @@ void fn_1_B5654(void) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
-/* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
- * where fn_1_B5310 and fn_1_B5654 read the same pairs */
+/* a black-to-white pulse (color_pulse_at_frame), fast or slow; defined here so its colours land at .rodata 0x4CD4,
+ * where memcard_draw_slot_select and memcard_draw_format_query read the same pairs */
 
-void fn_1_B5A3C(void) {
+void memcard_draw_overwrite_query(void) {
     GXColor from = {0xA0, 0x50, 0x50, 0x00};
     GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
     GXColor color;
@@ -8204,107 +8189,107 @@ void fn_1_B5A3C(void) {
     CardTask *card;
     char buf[0x400];
 
-    color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
-    /* lbl_1_bss_716C8 holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
-    card = lbl_1_bss_716C8[0].unk_4 == 11 ? &lbl_1_bss_716C8[0] : &lbl_1_bss_716C8[1];
-    fn_1_49410();
-    fn_1_494DC(0x2A);
-    fn_1_495C8(9);
-    fn_1_4954C(0.001f);
+    color = color_pulse_at_frame(from, to, 1.0f, memcard_draw_count);
+    /* memcard_slots holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
+    card = memcard_slots[0].submode == 11 ? &memcard_slots[0] : &memcard_slots[1];
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    font_set_z(0.001f);
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
-    fn_1_49614();
-    fn_1_4955C(0.8f, 0.8f);
-    fn_1_4966C(-1.0f, 8.0f);
-    if (lbl_801A66B4 != 5) {
-        fn_1_495B0(0x80000000);
+    font_disable_shadow();
+    font_set_scale(0.8f, 0.8f);
+    font_set_spacing(-1.0f, 8.0f);
+    if (main_language != 5) {
+        font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-        fn_1_49590(0.5f);
-        fn_1_4966C(-1.0f, 4.0f);
+        font_set_space_scale(0.5f);
+        font_set_spacing(-1.0f, 4.0f);
 #endif
     }
-    fn_1_496FC(320.0f, 192.0f);
-    if (card->work->unk_0 == 4) {
-        fn_1_B5258((void *)buf, (void *)lbl_1_data_3B74C[MC_ID(105)][lbl_801A66B4], (void *)("SLOT"),
-                   (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                    : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+    font_set_pos(320.0f, 192.0f);
+    if (card->work->file_type == 4) {
+        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_ID(105)][main_language], (void *)("SLOT"),
+                   (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                    : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-        fn_1_B5258((void *)buf, (void *)buf, (void *)("SLOT"),
-                   (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                    : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+        memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+                   (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                    : memcard_captions[MC_RAW(38)][main_language]));
 #endif
     } else {
-        fn_1_B5258((void *)buf, (void *)lbl_1_data_3B74C[MC_RAW(46)][lbl_801A66B4], (void *)("SLOT"),
-                   (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                    : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(46)][main_language], (void *)("SLOT"),
+                   (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                    : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-        fn_1_B5258((void *)buf, (void *)buf, (void *)("SLOT"),
-                   (void *)(card->chan == 0 ? lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]
-                                    : lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]));
+        memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+                   (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
+                                    : memcard_captions[MC_RAW(38)][main_language]));
 #endif
     }
-    fn_1_B5258((void *)buf, (void *)buf, (void *)("FILE"),
-               (void *)(lbl_1_data_3B74C[card->work->kind->caption][lbl_801A66B4]));
-    fn_1_4A0D8((void *)buf);
-    pulse = pulse_color(card->flags);
-    fn_1_496FC(288.0f, 280.0f);
-    fn_1_495C8(10);
+    memcard_replace_text((void *)buf, (void *)buf, (void *)("FILE"),
+               (void *)(memcard_captions[card->work->kind->caption][main_language]));
+    font_print((void *)buf);
+    pulse = memcard_pulse_black_white(card->flags);
+    font_set_pos(288.0f, 280.0f);
+    font_set_align(10);
     if (card->work->selection == 0) {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
-        fn_1_4D4C8(color, 0.095f, 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(39)][main_language]);
+        font_draw_highlight(color, 0.095f, 10.0f);
     } else {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(39)][main_language]);
     }
-    fn_1_496FC(352.0f, 280.0f);
-    fn_1_495C8(8);
+    font_set_pos(352.0f, 280.0f);
+    font_set_align(8);
     if (card->work->selection == 0) {
         {
             GXColor grey = {0x70, 0x70, 0x70, 0x00};
-            fn_1_49514(grey);
+            font_set_color(grey);
         }
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            fn_1_49528(black);
+            font_set_add_color(black);
         }
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
+        font_printf("%s", memcard_captions[MC_RAW(40)][main_language]);
     } else {
-        fn_1_4D494();
-        fn_1_49514(pulse);
-        fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
-        fn_1_4D4C8(color, 0.095f, 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color(pulse);
+        font_printf("%s", memcard_captions[MC_RAW(40)][main_language]);
+        font_draw_highlight(color, 0.095f, 10.0f);
     }
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(white);
+        font_set_color(white);
     }
     {
         GXColor black = {0x00, 0x00, 0x00, 0x00};
-        fn_1_49528(black);
+        font_set_add_color(black);
     }
-    fn_1_495C8(9);
-    fn_1_495FC();
-    fn_1_496FC(320.0f, 350.0f);
-    fn_1_495A0(0.01f);
-    fn_1_4A0D8((void *)("A"));
-    fn_1_49410();
+    font_set_align(9);
+    font_enable_shadow();
+    font_set_pos(320.0f, 350.0f);
+    font_set_alpha(0.01f);
+    font_print((void *)("A"));
+    font_reset();
 }
 
 
-void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
+void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
     f32 value = vertex[0].x;
-    f32 increment = packet->unk_54;
+    f32 increment = packet->vertex_callback_param;
     value += increment;
     vertex[0].x = value;
     value = vertex[1].x;
@@ -8319,7 +8304,7 @@ void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
 /* FILE-SCOPE */
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-void fn_1_B5F20(void) {
+void memcard_draw_access_progress(void) {
     CardTask *slot;
     f32 center_x = 320.0f;
     s32 msg;
@@ -8329,13 +8314,13 @@ void fn_1_B5F20(void) {
     f32 phase3;
     FontDrawPacket packet;
 
-    slot = (lbl_1_bss_716C8[0].flags & 2) ? &lbl_1_bss_716C8[0] : &lbl_1_bss_716C8[1];
-    if (slot->unk_2 == 4) {
+    slot = (memcard_slots[0].flags & 2) ? &memcard_slots[0] : &memcard_slots[1];
+    if (slot->mode == 4) {
         msg = MC_RAW(0x44);
-    } else if (slot->unk_2 == 6) {
+    } else if (slot->mode == 6) {
         msg = MC_RAW(0x45);
     } else {
-        switch (slot->unk_4) {
+        switch (slot->submode) {
         case 6:
             msg = MC_RAW(0x42);
             break;
@@ -8352,26 +8337,26 @@ void fn_1_B5F20(void) {
             break;
         }
     }
-    fn_1_49410();
-    fn_1_494DC(0x2A);
-    fn_1_495C8(9);
-    fn_1_4954C(1e-7f);
-    fn_1_49614();
-    fn_1_4955C(0.8f, 0.8f);
-    fn_1_4966C(-1.0f, 8.0f);
-    if (lbl_801A66B4 != 5) {
-        fn_1_495B0(0x80000000);
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    font_set_z(1e-7f);
+    font_disable_shadow();
+    font_set_scale(0.8f, 0.8f);
+    font_set_spacing(-1.0f, 8.0f);
+    if (main_language != 5) {
+        font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-        fn_1_49590(0.5f);
-        fn_1_4966C(-1.0f, 4.0f);
+        font_set_space_scale(0.5f);
+        font_set_spacing(-1.0f, 4.0f);
 #endif
     }
     progress = slot->progress;
-    if (slot->unk_2 == 0 || slot->unk_2 == 1) {
+    if (slot->mode == 0 || slot->mode == 1) {
         progress = 1.8 * progress;
         progress = CLAMP(progress, 0.0, 1.0);
     }
-    if (slot->unk_2 == 4) {
+    if (slot->mode == 4) {
         progress = 1.3 * progress;
         progress = CLAMP(progress, 0.0, 1.0);
     }
@@ -8379,95 +8364,95 @@ void fn_1_B5F20(void) {
     phase2 = CLAMP((progress - 0.5) / 0.2, 0.0, 1.0);
     phase3 = CLAMP((progress - 0.7) / 0.3, 0.0, 1.0);
     if (phase1 < 0.5f) {
-        lbl_1_bss_77314 = 0;
+        memcard_progress_sounds = 0;
     }
-    if (phase1 >= 1.0f && !(lbl_1_bss_77314 & 1)) {
+    if (phase1 >= 1.0f && !(memcard_progress_sounds & 1)) {
         sound_se_play_always(0xA9010300);
-        lbl_1_bss_77314 |= 1;
+        memcard_progress_sounds |= 1;
     }
-    if (phase2 >= 1.0f && !(lbl_1_bss_77314 & 2)) {
+    if (phase2 >= 1.0f && !(memcard_progress_sounds & 2)) {
         sound_se_play_always(0xA9010300);
-        lbl_1_bss_77314 |= 2;
+        memcard_progress_sounds |= 2;
     }
-    if (phase3 >= 1.0f && !(lbl_1_bss_77314 & 4)) {
+    if (phase3 >= 1.0f && !(memcard_progress_sounds & 4)) {
         sound_se_play_always(0xA9010300);
-        lbl_1_bss_77314 |= 4;
+        memcard_progress_sounds |= 4;
     }
     if (phase3 < 1.0f) {
-        if ((lbl_801A66C8 & 63) < 48) {
-            fn_1_49410();
-            fn_1_49614();
-            fn_1_494DC(5);
-            fn_1_495B0(0x80000000);
-            fn_1_49738(fn_1_B5F00);
-            fn_1_49748(4.0f);
-            fn_1_49590(0.5f);
-            fn_1_495C8(9);
-            fn_1_496FC(center_x, 225.0f);
-            fn_1_4954C(0.09f);
+        if ((game_total_frame_count & 63) < 48) {
+            font_reset();
+            font_disable_shadow();
+            font_set_type(5);
+            font_enable_flags(0x80000000);
+            font_set_vertex_callback(memcard_skew_callback);
+            font_set_vertex_callback_param(4.0f);
+            font_set_space_scale(0.5f);
+            font_set_align(9);
+            font_set_pos(center_x, 225.0f);
+            font_set_z(0.09f);
             {
                 GXColor color = {0xF0, 0xF0, 0xF0, 0x00};
-                fn_1_49514(color);
+                font_set_color(color);
             }
-            fn_1_4AE0C(lbl_1_data_3B74C[msg][lbl_801A66B4]);
+            font_printf(memcard_captions[msg][main_language]);
         }
-        lbl_1_bss_77318 = 0;
+        memcard_access_fade_timer = 0;
     } else {
         f32 alpha;
-        if (++lbl_1_bss_77318 == 10) {
+        if (++memcard_access_fade_timer == 10) {
             sound_se_play_always(0xA9010B00);
         }
-        alpha = CLAMP(lbl_1_bss_77318 / 10.0f, 0.0f, 1.0f);
-        fn_1_49410();
-        fn_1_49614();
-        fn_1_494DC(5);
-        fn_1_495B0(0x80000000);
-        fn_1_49738(fn_1_B5F00);
-        fn_1_49748(4.0f);
-        fn_1_49590(0.5f);
-        fn_1_495C8(9);
-        fn_1_496FC(center_x, 225.0f);
+        alpha = CLAMP(memcard_access_fade_timer / 10.0f, 0.0f, 1.0f);
+        font_reset();
+        font_disable_shadow();
+        font_set_type(5);
+        font_enable_flags(0x80000000);
+        font_set_vertex_callback(memcard_skew_callback);
+        font_set_vertex_callback_param(4.0f);
+        font_set_space_scale(0.5f);
+        font_set_align(9);
+        font_set_pos(center_x, 225.0f);
         alpha *= alpha;
-        fn_1_495A0(alpha);
-        fn_1_4954C(0.09f);
+        font_set_alpha(alpha);
+        font_set_z(0.09f);
         {
             GXColor color = {0x90, 0x90, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4955C(1.0f, alpha);
+        font_set_scale(1.0f, alpha);
 #if VERSION == VERSION_PAL
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(118)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(118)][main_language]);
 #else
-        fn_1_4AE0C("ACCESS COMPLETE");
+        font_printf("ACCESS COMPLETE");
 #endif
-        fn_1_4955C(1.0f, 1.0f);
+        font_set_scale(1.0f, 1.0f);
     }
 
     /* phase 1 */
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(0.09f);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(0.09f);
     {
         GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(center_x - 125.0 - 45.0, 310.0f);
-    fn_1_4AE0C("PHASE1");
-    packet = lbl_1_rodata_26F8;
+    font_set_pos(center_x - 125.0 - 45.0, 310.0f);
+    font_printf("PHASE1");
+    packet = sprite_default_packet;
     packet.image = 11;
     packet.x = center_x;
     packet.y = 310.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
-    packet = lbl_1_rodata_26F8;
+    sprite_draw_nine_slice((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
+    packet = sprite_default_packet;
     packet.image = 16;
     packet.x = center_x - 125.0;
     packet.y = 310.0f;
@@ -8475,67 +8460,67 @@ void fn_1_B5F20(void) {
     packet.scale_x = 15.625f * phase1;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
-    fn_1_4F734(&packet);
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_4954C(0.09f);
+    SprToBuf(&packet);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.75f, 0.75f);
+    font_set_z(0.09f);
     {
         GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(center_x + 125.0 + 40.0, 310.0f);
+    font_set_pos(center_x + 125.0 + 40.0, 310.0f);
     if (phase1 == 0.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("WAIT");
+        font_printf("WAIT");
     } else if (phase1 < 1.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("NOW");
+        font_printf("NOW");
     } else {
         {
             GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("OK");
+        font_printf("OK");
     }
 
     /* phase 2 */
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(0.09f);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(0.09f);
     {
         GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(center_x - 125.0 - 45.0, 340.0f);
-    fn_1_4AE0C("PHASE2");
-    packet = lbl_1_rodata_26F8;
+    font_set_pos(center_x - 125.0 - 45.0, 340.0f);
+    font_printf("PHASE2");
+    packet = sprite_default_packet;
     packet.image = 11;
     packet.x = center_x;
     packet.y = 340.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
-    packet = lbl_1_rodata_26F8;
+    sprite_draw_nine_slice((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
+    packet = sprite_default_packet;
     packet.image = 16;
     packet.x = center_x - 125.0;
     packet.y = 340.0f;
@@ -8543,67 +8528,67 @@ void fn_1_B5F20(void) {
     packet.scale_x = 15.625f * phase2;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
-    fn_1_4F734(&packet);
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_4954C(0.09f);
+    SprToBuf(&packet);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.75f, 0.75f);
+    font_set_z(0.09f);
     {
         GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(center_x + 125.0 + 40.0, 340.0f);
+    font_set_pos(center_x + 125.0 + 40.0, 340.0f);
     if (phase2 == 0.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("WAIT");
+        font_printf("WAIT");
     } else if (phase2 < 1.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("NOW");
+        font_printf("NOW");
     } else {
         {
             GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("OK");
+        font_printf("OK");
     }
 
     /* phase 3 */
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.7f, 0.7f);
-    fn_1_4954C(0.09f);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.7f, 0.7f);
+    font_set_z(0.09f);
     {
         GXColor color = {0xFF, 0xFF, 0x60, 0x00};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(center_x - 125.0 - 45.0, 370.0f);
-    fn_1_4AE0C("PHASE3");
-    packet = lbl_1_rodata_26F8;
+    font_set_pos(center_x - 125.0 - 45.0, 370.0f);
+    font_printf("PHASE3");
+    packet = sprite_default_packet;
     packet.image = 11;
     packet.x = center_x;
     packet.y = 370.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
-    packet = lbl_1_rodata_26F8;
+    sprite_draw_nine_slice((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
+    packet = sprite_default_packet;
     packet.image = 16;
     packet.x = center_x - 125.0;
     packet.y = 370.0f;
@@ -8611,170 +8596,170 @@ void fn_1_B5F20(void) {
     packet.scale_x = 15.625f * phase3;
     packet.scale_y = 0.5625f;
     packet.z = 0.09f;
-    fn_1_4F734(&packet);
-    fn_1_49410();
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(4.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_4954C(0.09f);
-    fn_1_496FC(center_x + 125.0 + 40.0, 370.0f);
+    SprToBuf(&packet);
+    font_reset();
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(4.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_scale(0.75f, 0.75f);
+    font_set_z(0.09f);
+    font_set_pos(center_x + 125.0 + 40.0, 370.0f);
     if (phase3 == 0.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("WAIT");
+        font_printf("WAIT");
     } else if (phase3 < 1.0f) {
         {
             GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("NOW");
+        font_printf("NOW");
     } else {
         {
             GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_4AE0C("OK");
+        font_printf("OK");
     }
-    fn_1_4955C(10.416667f, 1.0f);
-    fn_1_496FC(center_x, 380.0f);
-    fn_1_495A0(0.01f);
-    fn_1_4AE0C("A");
+    font_set_scale(10.416667f, 1.0f);
+    font_set_pos(center_x, 380.0f);
+    font_set_alpha(0.01f);
+    font_printf("A");
 }
 
 
 #undef CLAMP
 
 /* VIEWS */
-#define lbl_1_bss_71810 (*(u8 (*)[0xA1])&lbl_1_bss_71810)
-/* FILE-SCOPE */ typedef char *StrRow_1_B6B28[6];
+#define memcard_pending_request (*(u8 (*)[0xA1])&memcard_pending_request)
+/* FILE-SCOPE */ typedef char *MemcardCaptionRow[6];
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
 
-static inline GXColor tint_color(u32 rgb) {
+static inline GXColor memcard_make_opaque_color(u32 rgb) {
 GXColor c;
 *(u32 *)&c = rgb;
 c.a = 0xff;
 return c;
 }
 
-#define draw_tint(rgb, scale) do { GXColor tint; *(u32 *)&tint = (rgb); tint.a = 0xff; fn_1_4D274(tint, (scale)); } while (0)
+#define draw_tint(rgb, scale) do { GXColor tint; *(u32 *)&tint = (rgb); tint.a = 0xff; font_draw_window(tint, (scale)); } while (0)
 
-#define SLOT_TEXT_A (((CardSlotStrings_1_B6B28 *)((char **)lbl_1_data_3B74C + lbl_801A66B4))->slot_a)
+#define SLOT_TEXT_A (((MemcardSlotCaptions *)((char **)memcard_captions + main_language))->slot_a)
 
-#define SLOT_TEXT_B (((CardSlotStrings_1_B6B28 *)((char **)lbl_1_data_3B74C + lbl_801A66B4))->slot_b)
+#define SLOT_TEXT_B (((MemcardSlotCaptions *)((char **)memcard_captions + main_language))->slot_b)
 
-static inline const char *card_slot_a(void) {
-    return (const char *)lbl_1_data_3B74C[MC_RAW(0x25)][lbl_801A66B4];
+static inline const char *memcard_get_slot_a_caption(void) {
+    return (const char *)memcard_captions[MC_RAW(0x25)][main_language];
 }
 
-static inline const char *card_slot_b(void) {
-    return (const char *)lbl_1_data_3B74C[MC_RAW(0x26)][lbl_801A66B4];
+static inline const char *memcard_get_slot_b_caption(void) {
+    return (const char *)memcard_captions[MC_RAW(0x26)][main_language];
 }
 
 #undef SLOT_TEXT_A
 
 #undef SLOT_TEXT_B
 
-#define SLOT_TEXT_A card_slot_a()
+#define SLOT_TEXT_A memcard_get_slot_a_caption()
 
-#define SLOT_TEXT_B card_slot_b()
+#define SLOT_TEXT_B memcard_get_slot_b_caption()
 
 #undef draw_tint
 
-#define draw_tint(rgb, scale) fn_1_4D274(tint_color(rgb), scale)
+#define draw_tint(rgb, scale) font_draw_window(memcard_make_opaque_color(rgb), scale)
 
-/* Nonzero when an inserted card can show its message (fn_1_B6B28 checks it before each text block). */
-static inline s32 memcard_ready(CardTask *cards) {
-    s32 ready = 0;
-    u8 avail = fn_1_B7C00();
-    if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(cards[0].flags & 8) && !(cards[0].flags & 4)) { ready |= 1; } } else if (!(cards[0].flags & 4)) { ready |= 1; } }
-    if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(cards[1].flags & 8) && !(cards[1].flags & 4)) { ready |= 1; } } else if (!(cards[1].flags & 4)) { ready |= 1; } }
-    return ready;
+/* Nonzero when an inserted card can show its message (memcard_draw checks it before each text block). */
+static inline s32 memcard_is_request_running(CardTask *cards) {
+    s32 running = 0;
+    u8 busy = memcard_get_busy_slots();
+    if (busy & 1) { if (memcard_slots[0].mode == 2) { if (!(cards[0].flags & 8) && !(cards[0].flags & 4)) { running |= 1; } } else if (!(cards[0].flags & 4)) { running |= 1; } }
+    if (busy & 2) { if (memcard_slots[1].mode == 2) { if (!(cards[1].flags & 8) && !(cards[1].flags & 4)) { running |= 1; } } else if (!(cards[1].flags & 4)) { running |= 1; } }
+    return running;
 }
-void fn_1_B6B28(void) {
-static const GXColor white_0 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
-static const GXColor white_1 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
-static const GXColor white_2 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E78 */
-static const GXColor white_3 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E7C */
-static const GXColor white_4 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E80 */
-static const GXColor white_5 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E84 */
-static const GXColor white_6 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E88 */
+void memcard_draw(void) {
+static const GXColor slot_select_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
+static const GXColor busy_text_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
+static const GXColor format_query_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E78 */
+static const GXColor overwrite_query_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E7C */
+static const GXColor access_progress_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E80 */
+static const GXColor card_mask_text_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E84 */
+static const GXColor final_window_white = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E88 */
 
 char buf[0x400];
 char line[0x400];
-char num1[0x10];
-char num2[0x10];
+char free_num_text[0x10];
+char required_num_text[0x10];
 s32 ids[2];
 s32 subs[2];
 s32 names[2];
 GXColor color;
 u32 cardmask;
 s32 nameidx;
-u32 avail;
+u32 busy;
 u32 bits;
 s32 title;
 s32 flag;
 f32 t;
 u8 idx;
-s32 ready;
+s32 running;
 u32 status0, status1;
-if (lbl_1_bss_960 == 9) {
-if (fn_1_B7C00() != 0) {
-fn_1_4FD64();
+if (mode_current == 9) {
+if (memcard_get_busy_slots() != 0) {
+sprite_draw_buffer();
 }
 }
-lbl_1_bss_71808 ++;
-fn_1_4D0A0();
-fn_1_4AEC0(1);
-fn_1_4AEB4(1.5f );
-idx = lbl_1_bss_718B1 ;
-if (idx != 5 && lbl_1_bss_716C8 [idx].work != 0) {
-u32 flags = lbl_1_bss_716C8 [idx].work->flags;
+memcard_draw_count ++;
+font_begin_text_bounds();
+font_set_furigana_markup(1);
+font_set_furigana_offset_y(1.5f );
+idx = memcard_last_slot ;
+if (idx != 5 && memcard_slots [idx].work != 0) {
+u32 flags = memcard_slots [idx].work->flags;
 if (flags & 0x2000) {
-u8 st = lbl_1_bss_716C8 [idx].unk_4;
+u8 st = memcard_slots [idx].submode;
 if (st != 1 && st != 5 && st != 2) {
-fn_1_54278(0, 0);
-fn_1_5428C(1.0f );
+sprite_set_offset(0, 0);
+sprite_set_alpha_scale(1.0f );
 return;
 }
 }
-if ((flags & 0x8000) && lbl_1_bss_716C8 [idx].unk_4 == 1) {
-fn_1_54278(0, 0);
-fn_1_5428C(1.0f );
+if ((flags & 0x8000) && memcard_slots [idx].submode == 1) {
+sprite_set_offset(0, 0);
+sprite_set_alpha_scale(1.0f );
 return;
 }
 }
-if (lbl_1_bss_718B2 != 0xff && lbl_1_bss_718B2 != 2) {
-if ((lbl_1_bss_7731C) <= 10) { if ((lbl_1_bss_7731C) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(lbl_1_bss_7731C) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_7731C)++ ;
-fn_1_B5310();
-color = white_0 ;
+if (memcard_slot_cursor != 0xff && memcard_slot_cursor != 2) {
+if ((memcard_slot_select_slide_timer) <= 10) { if ((memcard_slot_select_slide_timer) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_slot_select_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } (memcard_slot_select_slide_timer)++ ;
+memcard_draw_slot_select();
+color = slot_select_white ;
 color.a = 0xff;
-fn_1_4D274(color, 40.0f );
-fn_1_54278(0, 0);
-fn_1_5428C(1.0f );
+font_draw_window(color, 40.0f );
+sprite_set_offset(0, 0);
+sprite_set_alpha_scale(1.0f );
 return;
 }
-lbl_1_bss_7731C = 0;
-ready = memcard_ready(lbl_1_bss_716C8);
-if (ready != 0) {
-fn_1_49410(); fn_1_494DC(0x2a); fn_1_495C8(9); fn_1_49514((white_1)); fn_1_4954C(0.0000001f); fn_1_49614(); fn_1_4955C(0.8f, 0.8f); fn_1_4966C(-1.0f, 8.0f); if (lbl_801A66B4 != 5) { fn_1_495B0(0x80000000);
+memcard_slot_select_slide_timer = 0;
+running = memcard_is_request_running(memcard_slots);
+if (running != 0) {
+font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color((busy_text_white)); font_set_z(0.0000001f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != 5) { font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-fn_1_49590(0.5f); fn_1_4966C(-1.0f, 4.0f);
+font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
 } ;
 flag = 0;
 nameidx = MC_RAW(0x4f);
-avail = fn_1_B7C00();
-if (avail & 1) {
-if (lbl_1_bss_716C8 [0].unk_2 == 2) {
-switch (lbl_1_bss_716C8 [0].unk_4) {
+busy = memcard_get_busy_slots();
+if (busy & 1) {
+if (memcard_slots [0].mode == 2) {
+switch (memcard_slots [0].submode) {
 case 5:
 case 6:
 case 0x16:
@@ -8784,12 +8769,12 @@ flag = 1;
 break;
 }
 }
-if (lbl_1_bss_716C8 [0].work != 0) {
-nameidx = lbl_1_bss_716C8 [0].work->kind->caption;
+if (memcard_slots [0].work != 0) {
+nameidx = memcard_slots [0].work->kind->caption;
 }
-} else if (avail & 2) {
-if (lbl_1_bss_716C8 [1].unk_2 == 2) {
-switch (lbl_1_bss_716C8 [0].unk_4) {
+} else if (busy & 2) {
+if (memcard_slots [1].mode == 2) {
+switch (memcard_slots [0].submode) {
 case 5:
 case 6:
 case 0x16:
@@ -8799,282 +8784,282 @@ flag = 1;
 break;
 }
 }
-if (lbl_1_bss_716C8 [1].work != 0) {
-nameidx = lbl_1_bss_716C8 [1].work->kind->caption;
+if (memcard_slots [1].work != 0) {
+nameidx = memcard_slots [1].work->kind->caption;
 }
 }
 title = MC_RAW(0x47);
 if (flag) {
 title = MC_RAW(0x46);
 }
-avail = fn_1_B7C00();
-if (avail & 1) {
-if (lbl_1_bss_716C8 [0].work->unk_0 == 4 && lbl_1_bss_716C8 [0].unk_2 == 0 && lbl_1_bss_716C8 [0].unk_4 == 0xb) {
+busy = memcard_get_busy_slots();
+if (busy & 1) {
+if (memcard_slots [0].work->file_type == 4 && memcard_slots [0].mode == 0 && memcard_slots [0].submode == 0xb) {
 title = -1;
 }
-} else if (avail & 2) {
-if (lbl_1_bss_716C8 [1].work->unk_0 == 4 && lbl_1_bss_716C8 [1].unk_2 == 0 && lbl_1_bss_716C8 [1].unk_4 == 0xb) {
+} else if (busy & 2) {
+if (memcard_slots [1].work->file_type == 4 && memcard_slots [1].mode == 0 && memcard_slots [1].submode == 0xb) {
 title = -1;
 }
 }
 if (title != -1) {
-fn_1_B5258((void *)buf, (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [title][lbl_801A66B4]), (void *)((char *)(((u8 *)"FILE"))), (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [nameidx][lbl_801A66B4]));
+memcard_replace_text((void *)buf, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [title][main_language]), (void *)((char *)(((u8 *)"FILE"))), (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [nameidx][main_language]));
 #if VERSION != VERSION_JPN
-if (avail & 1) {
-fn_1_B5258((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_A);
-} else if (avail & 2) {
-fn_1_B5258((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_B);
+if (busy & 1) {
+memcard_replace_text((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_A);
+} else if (busy & 2) {
+memcard_replace_text((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_B);
 }
 #endif
 } else {
 buf[0] = 0;
 }
 }
-if ((status0 = lbl_1_bss_716C8[0].unk_4) == 5 || (status1 = lbl_1_bss_716C8[1].unk_4) == 5) {
-if ((lbl_1_bss_77320) <= 10) { if ((lbl_1_bss_77320) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(lbl_1_bss_77320) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77320)++ ;
-ready = memcard_ready(lbl_1_bss_716C8);
-if (ready != 0) {
-fn_1_496FC(320.0f , 120.0f );
-fn_1_4A0D8((void *)buf);
+if ((status0 = memcard_slots[0].submode) == 5 || (status1 = memcard_slots[1].submode) == 5) {
+if ((memcard_format_query_slide_timer) <= 10) { if ((memcard_format_query_slide_timer) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_format_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } (memcard_format_query_slide_timer)++ ;
+running = memcard_is_request_running(memcard_slots);
+if (running != 0) {
+font_set_pos(320.0f , 120.0f );
+font_print((void *)buf);
 }
-fn_1_B5654(); color = white_2; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+memcard_draw_format_query(); color = format_query_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
 return;
 }
-lbl_1_bss_77320 = 0;
+memcard_format_query_slide_timer = 0;
 if (status0 == 0xb || status1 == 0xb) {
-if ((lbl_1_bss_77324) <= 10) { if ((lbl_1_bss_77324) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(lbl_1_bss_77324) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77324)++ ;
-ready = memcard_ready(lbl_1_bss_716C8);
-if (ready != 0) {
-CardTask *cur = (lbl_1_bss_716C8[0].unk_4 == 0xb) ? &lbl_1_bss_716C8 [0] : &lbl_1_bss_716C8 [1];
-if (cur->work->unk_0 == 4) {
-fn_1_496FC(320.0f , 120.0f );
-fn_1_495A0(0.0001f );
-fn_1_4A0D8((void *)((char *)(((u8 *)"A"))));
-fn_1_495A0(1.0f );
-fn_1_496FC(320.0f , 180.0f );
-fn_1_4A0D8((void *)buf);
+if ((memcard_overwrite_query_slide_timer) <= 10) { if ((memcard_overwrite_query_slide_timer) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_overwrite_query_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } (memcard_overwrite_query_slide_timer)++ ;
+running = memcard_is_request_running(memcard_slots);
+if (running != 0) {
+CardTask *cur = (memcard_slots[0].submode == 0xb) ? &memcard_slots [0] : &memcard_slots [1];
+if (cur->work->file_type == 4) {
+font_set_pos(320.0f , 120.0f );
+font_set_alpha(0.0001f );
+font_print((void *)((char *)(((u8 *)"A"))));
+font_set_alpha(1.0f );
+font_set_pos(320.0f , 180.0f );
+font_print((void *)buf);
 } else {
-fn_1_496FC(320.0f , 120.0f );
-fn_1_4A0D8((void *)buf);
+font_set_pos(320.0f , 120.0f );
+font_print((void *)buf);
 }
 }
-fn_1_B5A3C(); color = white_3; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+memcard_draw_overwrite_query(); color = overwrite_query_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
 return;
 }
-lbl_1_bss_77324 = 0;
-if ((lbl_1_bss_716C8[0].flags | lbl_1_bss_716C8[1].flags) & 2) {
-if ((lbl_1_bss_77328[0]) <= 10) { if ((lbl_1_bss_77328[0]) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(lbl_1_bss_77328[0]) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77328[0])++ ;
-ready = memcard_ready(lbl_1_bss_716C8);
-if (ready != 0) {
-fn_1_496FC(320.0f , 120.0f );
-fn_1_4A0D8((void *)buf);
+memcard_overwrite_query_slide_timer = 0;
+if ((memcard_slots[0].flags | memcard_slots[1].flags) & 2) {
+if ((memcard_access_slide_timer[0]) <= 10) { if ((memcard_access_slide_timer[0]) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_access_slide_timer[0]) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } (memcard_access_slide_timer[0])++ ;
+running = memcard_is_request_running(memcard_slots);
+if (running != 0) {
+font_set_pos(320.0f , 120.0f );
+font_print((void *)buf);
 }
-fn_1_B5F20(); color = white_4; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+memcard_draw_access_progress(); color = access_progress_white; color.a = 0xff; font_draw_window(color, 40.0f); sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f) ;
 return;
 }
-lbl_1_bss_77328[0] = 0;
+memcard_access_slide_timer[0] = 0;
 cardmask = 0;
 bits = 0;
 ids[0] = -1;
 ids[1] = -1;
-if (lbl_1_bss_716C8[0].unk_8 != -1) {
-CardWork *w = lbl_1_bss_716C8[0].work;
+if (memcard_slots[0].message_row != -1) {
+CardWork *w = memcard_slots[0].work;
 cardmask |= 1;
-ids[0] = lbl_1_bss_716C8[0].unk_8;
-subs[0] = lbl_1_bss_716C8[0].unk_A;
+ids[0] = memcard_slots[0].message_row;
+subs[0] = memcard_slots[0].sub_message_row;
 names[0] = w->kind->caption;
 bits |= w->flags;
 }
-if (lbl_1_bss_716C8 [1].unk_8 != -1) {
-CardWork *w = lbl_1_bss_716C8 [1].work;
+if (memcard_slots [1].message_row != -1) {
+CardWork *w = memcard_slots [1].work;
 cardmask |= 2;
-ids[1] = lbl_1_bss_716C8 [1].unk_8;
-subs[1] = lbl_1_bss_716C8 [1].unk_A;
+ids[1] = memcard_slots [1].message_row;
+subs[1] = memcard_slots [1].sub_message_row;
 names[1] = w->kind->caption;
 bits |= w->flags;
 }
-if (lbl_1_bss_772C0 [0] != ids[0]) {
-lbl_1_data_3C1E4 = 0;
+if (memcard_shown_message_rows [0] != ids[0]) {
+memcard_message_slide_timer = 0;
 }
-if (lbl_1_bss_772C0 [1] != ids[1]) {
-lbl_1_data_3C1E4 = 0;
+if (memcard_shown_message_rows [1] != ids[1]) {
+memcard_message_slide_timer = 0;
 }
-lbl_1_bss_772C0 [0] = ids[0];
-lbl_1_bss_772C0 [1] = ids[1];
-if ((lbl_1_data_3C1E4) <= 10) { if ((lbl_1_data_3C1E4) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(lbl_1_data_3C1E4) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_data_3C1E4)++ ;
-ready = memcard_ready(lbl_1_bss_716C8);
-if (ready != 0) {
-fn_1_496FC(320.0f , 120.0f );
-fn_1_4A0D8((void *)buf);
+memcard_shown_message_rows [0] = ids[0];
+memcard_shown_message_rows [1] = ids[1];
+if ((memcard_message_slide_timer) <= 10) { if ((memcard_message_slide_timer) == 0) { sound_se_play_always(0xA9010600); } t = (f32)(memcard_message_slide_timer) / 10.0f; sprite_set_offset((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); sprite_set_alpha_scale(t * t); } else { sprite_set_offset(0, 0); sprite_set_alpha_scale(1.0f); } (memcard_message_slide_timer)++ ;
+running = memcard_is_request_running(memcard_slots);
+if (running != 0) {
+font_set_pos(320.0f , 120.0f );
+font_print((void *)buf);
 }
 if (cardmask != 0) {
-fn_1_49410(); fn_1_494DC(0x2a); fn_1_495C8(9); fn_1_49514((white_5)); fn_1_4954C(0.0000001f); fn_1_49614(); fn_1_4955C(0.8f, 0.8f); fn_1_4966C(-1.0f, 8.0f); if (lbl_801A66B4 != 5) { fn_1_495B0(0x80000000);
+font_reset(); font_set_type(0x2a); font_set_align(9); font_set_color((card_mask_text_white)); font_set_z(0.0000001f); font_disable_shadow(); font_set_scale(0.8f, 0.8f); font_set_spacing(-1.0f, 8.0f); if (main_language != 5) { font_enable_flags(0x80000000);
 #if VERSION != VERSION_JPN
-fn_1_49590(0.5f); fn_1_4966C(-1.0f, 4.0f);
+font_set_space_scale(0.5f); font_set_spacing(-1.0f, 4.0f);
 #endif
 } ;
 if (cardmask < 3) {
 if (ids[cardmask - 1] == MC_RAW(0x2a) || ids[cardmask - 1] == MC_RAW(0x2c)) {
-fn_1_4955C(0.7f , 0.7f );
+font_set_scale(0.7f , 0.7f );
 }
-fn_1_B5258((void *)line, (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [ids[cardmask - 1]][lbl_801A66B4]), (void *)((char *)(((u8 *)"SLOT"))),
+memcard_replace_text((void *)line, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [ids[cardmask - 1]][main_language]), (void *)((char *)(((u8 *)"SLOT"))),
 (void *)((cardmask - 1 == 0) ? SLOT_TEXT_A : SLOT_TEXT_B));
 #if VERSION != VERSION_JPN
-fn_1_B5258((void *)line, (void *)line, (void *)((char *)(((u8 *)"SLOT"))),
+memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"SLOT"))),
 (void *)((cardmask - 1 == 0) ? SLOT_TEXT_A : SLOT_TEXT_B));
 #endif
-fn_1_B5258((void *)line, (void *)line, (void *)((char *)(((u8 *)"FILE"))), (void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [names[cardmask - 1]][lbl_801A66B4]));
-if (lbl_1_bss_716C8 [cardmask - 1].work != 0) {
-sprintf((void *)num1, (void *)((char *)(((u8 *)"%d"))), lbl_1_bss_716C8 [cardmask - 1].work->freeBytes / 0x2000);
-fn_1_B5258((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)num1);
+memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FILE"))), (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [names[cardmask - 1]][main_language]));
+if (memcard_slots [cardmask - 1].work != 0) {
+sprintf((void *)free_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].work->freeBytes / 0x2000);
+memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)free_num_text);
 } else {
-sprintf((void *)num1, (void *)((char *)(((u8 *)"%d"))), lbl_1_bss_716C8 [cardmask - 1].freeBlocks);
-fn_1_B5258((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)num1);
+sprintf((void *)free_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].freeBlocks);
+memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)free_num_text);
 }
-if (lbl_1_bss_716C8 [cardmask - 1].work != 0) {
-sprintf((void *)num2, (void *)((char *)(((u8 *)"%d"))), lbl_1_bss_716C8 [cardmask - 1].work->size >> 13);
-fn_1_B5258((void *)line, (void *)line, (void *)((char *)(((u8 *)"REQUIRED"))), (void *)num2);
+if (memcard_slots [cardmask - 1].work != 0) {
+sprintf((void *)required_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].work->size >> 13);
+memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"REQUIRED"))), (void *)required_num_text);
 }
 if (bits & 4) {
-fn_1_496FC(320.0f , 240.0f );
-fn_1_4A0D8((void *)line);
+font_set_pos(320.0f , 240.0f );
+font_print((void *)line);
 } else if (ids[cardmask - 1] == MC_RAW(0x2a) || ids[cardmask - 1] == MC_RAW(0x2c)) {
-fn_1_496FC(320.0f , 220.0f );
-fn_1_4A0D8((void *)line);
-fn_1_496FC(320.0f , 370.0f );
+font_set_pos(320.0f , 220.0f );
+font_print((void *)line);
+font_set_pos(320.0f , 370.0f );
 if (subs[cardmask - 1] != -1) {
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [subs[cardmask - 1]][lbl_801A66B4]));
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [subs[cardmask - 1]][main_language]));
 }
 } else {
-fn_1_4B16C(line);
-fn_1_496FC(320.0f , 190.0f );
-fn_1_4A0D8((void *)line);
-fn_1_496FC(320.0f , 340.0f );
+font_get_line_count(line);
+font_set_pos(320.0f , 190.0f );
+font_print((void *)line);
+font_set_pos(320.0f , 340.0f );
 if (subs[cardmask - 1] != -1) {
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [subs[cardmask - 1]][lbl_801A66B4]));
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [subs[cardmask - 1]][main_language]));
 }
 }
 } else {
 CardWork *w;
-fn_1_496FC(320.0f , 120.0f );
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [ids[0]][lbl_801A66B4]));
-w = lbl_1_bss_716C8 [cardmask - 1].work;
+font_set_pos(320.0f , 120.0f );
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [ids[0]][main_language]));
+w = memcard_slots [cardmask - 1].work;
 if (!(w->flags & 4)) {
-fn_1_496FC(320.0f , 200.0f );
+font_set_pos(320.0f , 200.0f );
 if (subs[0] != -1) {
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [subs[0]][lbl_801A66B4]));
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [subs[0]][main_language]));
 }
 }
-fn_1_496FC(320.0f , 280.0f );
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [ids[1]][lbl_801A66B4]));
-w = lbl_1_bss_716C8 [cardmask - 1].work;
+font_set_pos(320.0f , 280.0f );
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [ids[1]][main_language]));
+w = memcard_slots [cardmask - 1].work;
 if (!(w->flags & 4)) {
-fn_1_496FC(320.0f , 360.0f );
+font_set_pos(320.0f , 360.0f );
 if (subs[1] != -1) {
-fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [subs[1]][lbl_801A66B4]));
+font_print((void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [subs[1]][main_language]));
 }
 }
 }
-fn_1_49410();
+font_reset();
 }
-color = white_6; color.a = 0xff; fn_1_4D274(color, 40.0f);
-fn_1_4AEC0(0);
-fn_1_4AEB4(0.0f );
-fn_1_54278(0, 0);
-fn_1_5428C(1.0f );
+color = final_window_white; color.a = 0xff; font_draw_window(color, 40.0f);
+font_set_furigana_markup(0);
+font_set_furigana_offset_y(0.0f );
+sprite_set_offset(0, 0);
+sprite_set_alpha_scale(1.0f );
 }
 
-u8 fn_1_B7C00(void) {
+u8 memcard_get_busy_slots(void) {
     u8 result = 0;
 
-    if (lbl_1_bss_716C8[0].unk_2 != 0xff) {
+    if (memcard_slots[0].mode != 0xff) {
         result |= 1;
     }
-    if (lbl_1_bss_716C8[1].unk_2 != 0xff) {
+    if (memcard_slots[1].mode != 0xff) {
         result |= 2;
     }
-    if (lbl_1_bss_71810[2] != 0xff) {
+    if (memcard_pending_request[2] != 0xff) {
         result |= 4;
     }
 
     return result;
 }
 
-u32 fn_1_B7C5C(void) {
-    return lbl_1_bss_718B4;
+u32 memcard_get_result(void) {
+    return memcard_last_result;
 }
-#undef lbl_1_bss_71810
+#undef memcard_pending_request
 
 /* VIEWS */
-s32 fn_1_B7C6C(u32 arg0) {
-    u32 index = arg0 & 0xff;
+s32 memcard_get_probe_result(u32 chan) {
+    u32 index = chan & 0xff;
     switch (index) {
     case 0:
     case 1:
-        return lbl_1_bss_716C8[index].unk_1;
+        return memcard_slots[index].probe_result;
     default:
         break;
     }
 
-    if (lbl_1_bss_718B1 == 5) {
+    if (memcard_last_slot == 5) {
         return 0;
     }
-    return lbl_1_bss_716C8[lbl_1_bss_718B1].unk_1;
+    return memcard_slots[memcard_last_slot].probe_result;
 }
 
 /* VIEWS */
-s32 fn_1_B7CD4(void) {
-    return lbl_1_bss_718B8;
+s32 memcard_has_succeeded(void) {
+    return memcard_succeeded;
 }
 
-void fn_1_B7CE4(s32 arg0, char *arg1) {
-    const MemcardKind *kind;
+void memcard_make_file_comment(s32 file_type, char *comment) {
+    const MemcardFileType *kind;
     char *sep;
-    s32 sec;
+    s32 year;
 
-    if (arg0 != 1) {
-        kind = &lbl_1_rodata_4AE0[arg0];
-        if (lbl_801A66B4 == 5) {
+    if (file_type != 1) {
+        kind = &memcard_file_types[file_type];
+        if (main_language == 5) {
             sep = "";
         } else {
             sep = " ";
         }
-        sprintf(arg1, "%s%s%s", lbl_1_data_3B74C[kind->caption][lbl_801A66B4], sep,
-                lbl_1_data_3B74C[MC_RAW(78)][lbl_801A66B4]);
+        sprintf(comment, "%s%s%s", memcard_captions[kind->caption][main_language], sep,
+                memcard_captions[MC_RAW(78)][main_language]);
     } else {
         OSCalendarTime ct;
         u8 buf[0x20];
 
-        strncpy(arg1, lbl_1_bss_716C8[(s8)lbl_1_bss_7730A].unk_54, 0x20);
+        strncpy(comment, memcard_slots[(s8)memcard_game_slot].game_comment, 0x20);
         OSTicksToCalendarTime(OSGetTime(), &ct);
-        sec = ((CalTime_1_B7CE4 *)&ct)->msec % 100;
+        year = ((CalDateView *)&ct)->year % 100;
         sprintf((char *)buf, "%02d/%02d/%02d ",
-                sec, ((CalTime_1_B7CE4 *)&ct)->min + 1,
-                ((CalTime_1_B7CE4 *)&ct)->hour);
-        strncpy(arg1, (const char *)buf, 8);
+                year, ((CalDateView *)&ct)->mon + 1,
+                ((CalDateView *)&ct)->mday);
+        strncpy(comment, (const char *)buf, 8);
     }
 }
 
-// Save the current memory-card state in the global work buffer.
+// Set the comment line that the game file gets.
 
-/* Unknown retail object: 4 unread zero bytes of .data after fn_1_B7CE4's strings */
-static u8 lbl_1_data_3CE68[4] = {0};
+/* Unknown retail object: 4 unread zero bytes of .data after memcard_make_file_comment's strings */
+static u8 memcard_unread_zeros[4] = {0};
 
-void fn_1_B7E14(void *memory_card_state) {
-    strncpy(lbl_1_bss_716C8[0].unk_54, memory_card_state, 0x20);
+void memcard_set_game_comment(void *comment) {
+    strncpy(memcard_slots[0].game_comment, comment, 0x20);
 }
 
-// Return whether either tracked object has its active flag set.
+// Return whether a slot is writing to its card (flag 0x200).
 
-int fn_1_B7E48(void) {
+int memcard_is_writing(void) {
     int result = 0;
-    CardWork *object = lbl_1_bss_716C8[0].work;
+    CardWork *object = memcard_slots[0].work;
 
     if (object != 0 && (object->flags & 0x200) != 0) {
         result = 1;
     }
 
-    object = lbl_1_bss_716C8[1].work;
+    object = memcard_slots[1].work;
     if (object != 0 && (object->flags & 0x200) != 0) {
         result = 1;
     }
@@ -9084,65 +9069,65 @@ int fn_1_B7E48(void) {
 
 // Return whether the indexed memory-card entry is not in the unavailable state.
 
-int fn_1_B7E98(int index) {
-    return lbl_1_bss_716C8[index].unk_1 != -3;
+int memcard_is_card_inserted(int index) {
+    return memcard_slots[index].probe_result != -3;
 }
 
-s32 fn_1_B7EC4(s32 index) {
+s32 memcard_is_card_available(s32 index) {
     s32 result = 0;
 
-    if (lbl_1_bss_716C8[index].unk_1 != -1 && lbl_1_bss_716C8[index].unk_1 != -3) {
+    if (memcard_slots[index].probe_result != -1 && memcard_slots[index].probe_result != -3) {
         result = 1;
     }
     return result;
 }
 
 /* VIEWS */
-// fn_1_B7EF8: Load and return first byte from lbl_1_bss_718B9
+// memcard_has_corrupt_file: Load and return first byte from memcard_corrupt_file
 
-s32 fn_1_B7EF8(void) {
-    return lbl_1_bss_718B9;
+s32 memcard_has_corrupt_file(void) {
+    return memcard_corrupt_file;
 }
 
 /* VIEWS */
-u32 fn_1_B7F08(void) {
-    return lbl_1_bss_718B4 != 0;
+u32 memcard_has_error(void) {
+    return memcard_last_result != 0;
 }
 
-// Clear the operation state and mark the memory card as unavailable.
+// Forget on which card the game file is.
 
-void fn_1_B7F24(void) {
-    lbl_1_bss_716C8[0].unk_50 = 0;
-    lbl_1_bss_716C8[1].unk_50 = 0;
-    lbl_1_bss_716C8[0].time = 0;
-    lbl_1_bss_716C8[1].time = 0;
-    lbl_1_bss_7730A = -1;
+void memcard_forget_game_card(void) {
+    memcard_slots[0].has_game_card_serial = 0;
+    memcard_slots[1].has_game_card_serial = 0;
+    memcard_slots[0].game_card_serial = 0;
+    memcard_slots[1].game_card_serial = 0;
+    memcard_game_slot = -1;
 }
 
-int fn_1_B7F58(s64 *time) {
-    s8 index = lbl_1_bss_7730A;
+int memcard_get_game_card_serial(s64 *serial) {
+    s8 index = memcard_game_slot;
     CardTask *entry;
 
     if (index == -1) {
-        *time = 0;
+        *serial = 0;
         return 0;
     }
-    entry = &lbl_1_bss_716C8[index];
-    if (entry->unk_50 == 0) {
-        *time = 0;
+    entry = &memcard_slots[index];
+    if (entry->has_game_card_serial == 0) {
+        *serial = 0;
         return 0;
     }
-    *time = entry->time;
+    *serial = entry->game_card_serial;
     return 1;
 }
 
-u32 fn_1_B7FC8(void) {
-    return lbl_1_bss_718C0->timestamp;
+u32 memcard_get_save_timestamp(void) {
+    return memcard_race_settings->timestamp;
 }
 
-// Toggles the low 16-bit status value and stores the result.
+// Switch the font encoding of the card library between ANSI and Shift-JIS.
 
-void fn_1_B7FDC(u8 unused) {
+void memcard_toggle_font_encode(u8 unused) {
     u16 value = __CARDGetFontEncode();
     value = (value ^ 1);
     __CARDSetFontEncode(value);
@@ -9150,18 +9135,18 @@ void fn_1_B7FDC(u8 unused) {
 
 // Loads a memory-card slot, retrying transient operations and cleaning up failures.
 
-int fn_1_B800C(s32 index) {
+int memcard_mount_and_check(s32 index) {
     int status;
     CardTask *card;
 
-    card = &lbl_1_bss_716C8[index];
-    card->workArea = (fn_1_45D0(__OSCurrHeap, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
+    card = &memcard_slots[index];
+    card->workArea = (alloc_from_heap(__OSCurrHeap, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
     do {
         status = CARDMount(index, card->workArea, 0);
     } while (status == -1);
     if (status != 0 && status != -6) {
         if (card->workArea != 0) {
-            fn_1_46B4(__OSCurrHeap, card->workArea, "memcard.c", MC_LINE(0x2573));
+            alloc_free_to_heap(__OSCurrHeap, card->workArea, "memcard.c", MC_LINE(0x2573));
             card->workArea = 0;
         }
         return status;
@@ -9174,8 +9159,8 @@ int fn_1_B800C(s32 index) {
 
 // Wait for the card operation to finish, then release its temporary result.
 
-void fn_1_B80F0(s32 index) {
-    CardTask *entry = &lbl_1_bss_716C8[index];
+void memcard_unmount(s32 index) {
+    CardTask *entry = &memcard_slots[index];
 
     for (;;) {
         if (CARDUnmount(index) != -1) {
@@ -9184,69 +9169,69 @@ void fn_1_B80F0(s32 index) {
     }
 
     if (entry->workArea != 0) {
-        fn_1_46B4(__OSCurrHeap, entry->workArea,
+        alloc_free_to_heap(__OSCurrHeap, entry->workArea,
                   "memcard.c", MC_LINE(0x258c));
         entry->workArea = 0;
     }
 }
 
 /* VIEWS */
-static inline s32 wait_card(s32 card, void *work, void *entry) {
+static inline s32 memcard_open_file(s32 card, void *file_name, void *file_info) {
     s32 result;
 
     do {
-        result = CARDOpen(card, (const char *)work, (CARDFileInfo *)entry);
+        result = CARDOpen(card, (const char *)file_name, (CARDFileInfo *)file_info);
     } while (result == -1);
     return result;
 }
 
-static inline s32 wait_write(void *entry) {
+static inline s32 memcard_close_file(void *file_info) {
     s32 result;
 
     do {
-        result = CARDClose((CARDFileInfo *)entry);
+        result = CARDClose((CARDFileInfo *)file_info);
     } while (result == -1);
     return result;
 }
 
-u32 fn_1_B8170(s32 card) {
-    u8 work1[0x40];
-    u8 work2[0x40];
-    const char *table;
+u32 memcard_find_existing_files(s32 card) {
+    u8 dat_name[0x40];
+    u8 probe_name[0x40];
+    const char *type_name;
     u32 flags;
     u8 *entry;
 
-    entry = (u8 *)&lbl_1_bss_716C8[card];
-    table = lbl_1_rodata_4AE0[1].name;
+    entry = (u8 *)&memcard_slots[card];
+    type_name = memcard_file_types[1].name;
     flags = 0;
 
-    strcpy((char *)work1, table);
-    strcat((char *)work1, ".dat");
-    if (wait_card(card, work1, entry + 0x10) == 0) {
-        wait_write(entry + 0x10);
+    strcpy((char *)dat_name, type_name);
+    strcat((char *)dat_name, ".dat");
+    if (memcard_open_file(card, dat_name, entry + 0x10) == 0) {
+        memcard_close_file(entry + 0x10);
         flags |= 2;
     } else {
-        strcpy((char *)work2, table);
-        strcat((char *)work2, ".000");
-        if (wait_card(card, work2, entry + 0x10) == 0) {
-            wait_write(entry + 0x10);
+        strcpy((char *)probe_name, type_name);
+        strcat((char *)probe_name, ".000");
+        if (memcard_open_file(card, probe_name, entry + 0x10) == 0) {
+            memcard_close_file(entry + 0x10);
             flags |= 2;
         } else {
             flags &= ~2;
         }
     }
 
-    table = lbl_1_rodata_4AE0[3].name;
-    strcpy((char *)work1, table);
-    strcat((char *)work1, ".dat");
-    if (wait_card(card, work1, entry + 0x10) == 0) {
-        wait_write(entry + 0x10);
+    type_name = memcard_file_types[3].name;
+    strcpy((char *)dat_name, type_name);
+    strcat((char *)dat_name, ".dat");
+    if (memcard_open_file(card, dat_name, entry + 0x10) == 0) {
+        memcard_close_file(entry + 0x10);
         flags |= 8;
     } else {
-        strcpy((char *)work2, table);
-        strcat((char *)work2, ".000");
-        if (wait_card(card, work2, entry + 0x10) == 0) {
-            wait_write(entry + 0x10);
+        strcpy((char *)probe_name, type_name);
+        strcat((char *)probe_name, ".000");
+        if (memcard_open_file(card, probe_name, entry + 0x10) == 0) {
+            memcard_close_file(entry + 0x10);
             flags |= 8;
         } else {
             flags &= ~8;
@@ -9256,43 +9241,43 @@ u32 fn_1_B8170(s32 card) {
 }
 
 /* VIEWS */
-static inline s32 fileBlocks(CardTask *c, s32 i)
+static inline s32 memcard_calc_file_blocks(CardTask *c, s32 i)
 {
-    s32 freeBytes = c->freeBlocks;
-    s32 n = (lbl_1_rodata_4AE0[i].unk_40 + 0x405F) & ~0x1FFF;
+    s32 free_blocks = c->freeBlocks;
+    s32 n = (memcard_file_types[i].data_size + 0x405F) & ~0x1FFF;
     n /= 0x2000;
-    if (lbl_1_rodata_4AE0[i].unk_40 == 0) {
-        if (lbl_1_rodata_4AE0[i].index == 4) {
+    if (memcard_file_types[i].data_size == 0) {
+        if (memcard_file_types[i].index == 4) {
             n = 3;
-        } else if (lbl_1_rodata_4AE0[i].index == 5) {
+        } else if (memcard_file_types[i].index == 5) {
             n = 13;
-        } else if (lbl_1_rodata_4AE0[i].index == 2) {
+        } else if (memcard_file_types[i].index == 2) {
             n = 3;
         }
     }
     if (c->freeFiles <= 0) {
         return -n;
     }
-    if (freeBytes - n >= 0) {
+    if (free_blocks - n >= 0) {
         return n;
     }
     return -n;
 }
 
-u8 fn_1_B8338(s32 chan)
+u8 memcard_read_space_info(s32 chan)
 {
     CardTask *c;
     s32 result;
 
-    lbl_1_bss_77334 = 0;
-    lbl_1_bss_77338 = 1;
-    lbl_1_bss_77339 = chan;
-    if (!fn_1_B7EC4(chan)) {
+    memcard_space_warning_frame = 0;
+    memcard_space_warning_opening = 1;
+    memcard_space_slot = chan;
+    if (!memcard_is_card_available(chan)) {
         return 0;
     }
-    c = &lbl_1_bss_716C8[chan];
-    if (fn_1_B800C(chan) != 0) {
-        fn_1_B80F0(chan);
+    c = &memcard_slots[chan];
+    if (memcard_mount_and_check(chan) != 0) {
+        memcard_unmount(chan);
         return 0;
     }
     while ((result = CARDFreeBlocks(chan, (s32 *)&c->freeBlocks, (s32 *)&c->freeFiles)) == -1) {
@@ -9303,24 +9288,24 @@ u8 fn_1_B8338(s32 chan)
     } else {
         c->freeBlocks /= 0x2000;
     }
-    lbl_1_bss_7733C[chan] = fn_1_B8170(chan);
-    lbl_1_bss_77344[chan][1] = fileBlocks(c, 1);
-    lbl_1_bss_77344[chan][3] = fileBlocks(c, 3);
-    lbl_1_bss_77344[chan][2] = fileBlocks(c, 2);
-    lbl_1_bss_77344[chan][4] = fileBlocks(c, 4);
-    lbl_1_bss_77344[chan][5] = fileBlocks(c, 5);
-    fn_1_B80F0(chan);
-    if (lbl_1_bss_962 == 100) {
-        if ((lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) || c->freeFiles <= 0) {
+    memcard_existing_files[chan] = memcard_find_existing_files(chan);
+    memcard_needed_blocks[chan][1] = memcard_calc_file_blocks(c, 1);
+    memcard_needed_blocks[chan][3] = memcard_calc_file_blocks(c, 3);
+    memcard_needed_blocks[chan][2] = memcard_calc_file_blocks(c, 2);
+    memcard_needed_blocks[chan][4] = memcard_calc_file_blocks(c, 4);
+    memcard_needed_blocks[chan][5] = memcard_calc_file_blocks(c, 5);
+    memcard_unmount(chan);
+    if (mode_current_submode == 100) {
+        if ((memcard_needed_blocks[chan][4] < 0 && !(memcard_existing_files[chan] & 0x10)) || c->freeFiles <= 0) {
             return 1;
         }
         return 0;
     }
-    if ((lbl_1_bss_77344[chan][1] < 0 && !(lbl_1_bss_7733C[chan] & 0x2)) ||
-        (lbl_1_bss_77344[chan][3] < 0 && !(lbl_1_bss_7733C[chan] & 0x8)) ||
-        (lbl_1_bss_77344[chan][2] < 0 && !(lbl_1_bss_7733C[chan] & 0x4)) ||
-        (lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) ||
-        (lbl_1_bss_77344[chan][5] < 0 && !(lbl_1_bss_7733C[chan] & 0x20)) ||
+    if ((memcard_needed_blocks[chan][1] < 0 && !(memcard_existing_files[chan] & 0x2)) ||
+        (memcard_needed_blocks[chan][3] < 0 && !(memcard_existing_files[chan] & 0x8)) ||
+        (memcard_needed_blocks[chan][2] < 0 && !(memcard_existing_files[chan] & 0x4)) ||
+        (memcard_needed_blocks[chan][4] < 0 && !(memcard_existing_files[chan] & 0x10)) ||
+        (memcard_needed_blocks[chan][5] < 0 && !(memcard_existing_files[chan] & 0x20)) ||
         c->freeFiles <= 0) {
         return 1;
     }
@@ -9328,29 +9313,29 @@ u8 fn_1_B8338(s32 chan)
 }
 
 /* the slot of the card in use (0 or 1; 5 is none).
- * REVIEW NOTE: inferred accessor, like the real getters of the bytes next to it (fn_1_B7C5C, fn_1_B7CD4,
- * fn_1_B7EF8). Reading lbl_1_bss_718B1 into chan directly gives the same instructions in other registers. */
-static inline s32 card_active_chan(void) {
-    return lbl_1_bss_718B1;
+ * REVIEW NOTE: inferred accessor, like the real getters of the bytes next to it (memcard_get_result, memcard_has_succeeded,
+ * memcard_has_corrupt_file). Reading memcard_last_slot into chan directly gives the same instructions in other registers. */
+static inline s32 memcard_get_last_slot(void) {
+    return memcard_last_slot;
 }
 
-int fn_1_B88C4(void) {
+int memcard_read_last_slot_space_info(void) {
     CardTask *c;
     s32 result;
     s32 chan;
 
-    lbl_1_bss_77334 = 0;
-    lbl_1_bss_77338 = 1;
-    if (!fn_1_B7EC4(0) && !fn_1_B7EC4(1)) {
+    memcard_space_warning_frame = 0;
+    memcard_space_warning_opening = 1;
+    if (!memcard_is_card_available(0) && !memcard_is_card_available(1)) {
         return 0;
     }
-    chan = card_active_chan();
+    chan = memcard_get_last_slot();
     if ((u32)chan > 1) {
         return 0;
     }
-    c = &lbl_1_bss_716C8[chan];
-    if (fn_1_B800C(chan) != 0) {
-        fn_1_B80F0(chan);
+    c = &memcard_slots[chan];
+    if (memcard_mount_and_check(chan) != 0) {
+        memcard_unmount(chan);
         return 0;
     }
     while ((result = CARDFreeBlocks(chan, (s32 *)&c->freeBlocks, (s32 *)&c->freeFiles)) == -1) {
@@ -9361,24 +9346,24 @@ int fn_1_B88C4(void) {
     } else {
         c->freeBlocks /= 0x2000;
     }
-    lbl_1_bss_7733C[chan] = fn_1_B8170(chan);
-    lbl_1_bss_77344[chan][1] = fileBlocks(c, 1);
-    lbl_1_bss_77344[chan][3] = fileBlocks(c, 3);
-    lbl_1_bss_77344[chan][2] = fileBlocks(c, 2);
-    lbl_1_bss_77344[chan][4] = fileBlocks(c, 4);
-    lbl_1_bss_77344[chan][5] = fileBlocks(c, 5);
-    fn_1_B80F0(chan);
-    if (lbl_1_bss_962 == 100) {
-        if ((lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) || c->freeFiles <= 0) {
+    memcard_existing_files[chan] = memcard_find_existing_files(chan);
+    memcard_needed_blocks[chan][1] = memcard_calc_file_blocks(c, 1);
+    memcard_needed_blocks[chan][3] = memcard_calc_file_blocks(c, 3);
+    memcard_needed_blocks[chan][2] = memcard_calc_file_blocks(c, 2);
+    memcard_needed_blocks[chan][4] = memcard_calc_file_blocks(c, 4);
+    memcard_needed_blocks[chan][5] = memcard_calc_file_blocks(c, 5);
+    memcard_unmount(chan);
+    if (mode_current_submode == 100) {
+        if ((memcard_needed_blocks[chan][4] < 0 && !(memcard_existing_files[chan] & 0x10)) || c->freeFiles <= 0) {
             return 1;
         }
         return 0;
     }
-    if ((lbl_1_bss_77344[chan][1] < 0 && !(lbl_1_bss_7733C[chan] & 0x2)) ||
-        (lbl_1_bss_77344[chan][3] < 0 && !(lbl_1_bss_7733C[chan] & 0x8)) ||
-        (lbl_1_bss_77344[chan][2] < 0 && !(lbl_1_bss_7733C[chan] & 0x4)) ||
-        (lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) ||
-        (lbl_1_bss_77344[chan][5] < 0 && !(lbl_1_bss_7733C[chan] & 0x20)) ||
+    if ((memcard_needed_blocks[chan][1] < 0 && !(memcard_existing_files[chan] & 0x2)) ||
+        (memcard_needed_blocks[chan][3] < 0 && !(memcard_existing_files[chan] & 0x8)) ||
+        (memcard_needed_blocks[chan][2] < 0 && !(memcard_existing_files[chan] & 0x4)) ||
+        (memcard_needed_blocks[chan][4] < 0 && !(memcard_existing_files[chan] & 0x10)) ||
+        (memcard_needed_blocks[chan][5] < 0 && !(memcard_existing_files[chan] & 0x20)) ||
         c->freeFiles <= 0) {
         return 1;
     }
@@ -9387,16 +9372,16 @@ int fn_1_B88C4(void) {
 
 
 /* VIEWS */
-void fn_1_B8E84(s32 card, u8 *out_flags, s32 *out_a, s32 *out_b) {
-    *out_flags = (1 << card) & lbl_1_bss_7733C[lbl_1_bss_77339];
-    *out_a = lbl_1_bss_716C8[lbl_1_bss_77339].freeBlocks;
-    *out_b = lbl_1_bss_716C8[lbl_1_bss_77339].freeFiles;
+void memcard_get_space_info(s32 file_type, u8 *out_exists, s32 *out_free_blocks, s32 *out_free_files) {
+    *out_exists = (1 << file_type) & memcard_existing_files[memcard_space_slot];
+    *out_free_blocks = memcard_slots[memcard_space_slot].freeBlocks;
+    *out_free_files = memcard_slots[memcard_space_slot].freeFiles;
 }
 
 /* VIEWS */
-/* Overlay for the per-slot flag words inside lbl_1_bss_716C0. */
+/* Overlay for the per-slot flag words inside memcard_buffers_swapped. */
 
-s32 fn_1_B8EDC(s32 index)
+s32 memcard_draw_space_warning(s32 index)
 {
     static const GXColor header_color = {0xFF, 0x40, 0x20, 0x00};
     static const GXColor fade_color = {0xFF, 0xFF, 0xFF, 0x00};
@@ -9409,299 +9394,299 @@ s32 fn_1_B8EDC(s32 index)
     GXColor color;
     s32 count;
     s32 old;
-    t = lbl_1_bss_77334 / 15.0f;
+    t = memcard_space_warning_frame / 15.0f;
     alpha = t * t;
-    if (lbl_1_bss_77338) {
+    if (memcard_space_warning_opening) {
         slide = (320.0f * (1.0f - alpha));
     } else {
         slide = (320.0f * -(1.0f - alpha));
     }
-    fn_1_4D0A0();
-    fn_1_4AEC0(1);
-    fn_1_4AEB4(1.5f);
-    fn_1_49410();
+    font_begin_text_bounds();
+    font_set_furigana_markup(1);
+    font_set_furigana_offset_y(1.5f);
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_49614();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738(fn_1_B5F00);
-    fn_1_49748(5.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC((slide + 320), 100.0f);
-    fn_1_4954C(0.09f);
+    font_disable_shadow();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback(memcard_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos((slide + 320), 100.0f);
+    font_set_z(0.09f);
     color = header_color;
-    fn_1_49514(&color);
-    fn_1_4955C(1.1111111640930176f , 1.1111111640930176f);
-    if ((lbl_801A66C8 & 63) < 48) {
-        fn_1_495A0(alpha);
+    font_set_color(&color);
+    font_set_scale(1.1111111640930176f , 1.1111111640930176f);
+    if ((game_total_frame_count & 63) < 48) {
+        font_set_alpha(alpha);
     } else {
-        fn_1_495A0(0.01f * alpha);
+        font_set_alpha(0.01f * alpha);
     }
 #if VERSION == VERSION_PAL
-    fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(119)][lbl_801A66B4]);
+    font_printf(memcard_captions[MC_RAW(119)][main_language]);
 #else
-    fn_1_4AE0C("WARNING");
+    font_printf("WARNING");
 #endif
-    fn_1_49410();
+    font_reset();
 #if VERSION == VERSION_JPN
-    fn_1_495FC();
+    font_enable_shadow();
 #endif
-    fn_1_4966C(0.0f , 8.0f);
+    font_set_spacing(0.0f , 8.0f);
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        fn_1_4966C(0.0f , 3.0f);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        font_set_spacing(0.0f , 3.0f);
     }
 #endif
 #if VERSION == VERSION_USA
-    fn_1_495FC();
+    font_enable_shadow();
 #endif
-    fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
-    fn_1_495C8(9);
-    fn_1_495A0(alpha);
-    fn_1_496FC((slide + 320), 185.0f);
+    font_set_scale(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
+    font_set_align(9);
+    font_set_alpha(alpha);
+    font_set_pos((slide + 320), 185.0f);
     if (index == 0) {
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
-                   lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_ID(86)][main_language],
+                   memcard_captions[MC_RAW(37)][main_language]);
     } else {
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
-                   lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_ID(86)][main_language],
+                   memcard_captions[MC_RAW(38)][main_language]);
     }
     count = 0;
-    if (lbl_1_bss_77344[index][1] < 0 && !(lbl_1_bss_7733C[index] & 2)) count = 1;
-    if (lbl_1_bss_77344[index][3] < 0 && !(lbl_1_bss_7733C[index] & 8)) count++;
-    if (lbl_1_bss_77344[index][2] < 0 && !(lbl_1_bss_7733C[index] & 4)) count++;
-    if (lbl_1_bss_77344[index][4] < 0 && !(lbl_1_bss_7733C[index] & 16)) count++;
-    if (lbl_1_bss_77344[index][5] < 0 && !(lbl_1_bss_7733C[index] & 32)) count++;
+    if (memcard_needed_blocks[index][1] < 0 && !(memcard_existing_files[index] & 2)) count = 1;
+    if (memcard_needed_blocks[index][3] < 0 && !(memcard_existing_files[index] & 8)) count++;
+    if (memcard_needed_blocks[index][2] < 0 && !(memcard_existing_files[index] & 4)) count++;
+    if (memcard_needed_blocks[index][4] < 0 && !(memcard_existing_files[index] & 16)) count++;
+    if (memcard_needed_blocks[index][5] < 0 && !(memcard_existing_files[index] & 32)) count++;
     y = 330 - (count - 1) * 25 / 2;
-    fn_1_495C8(8);
-    fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
-    if (lbl_1_bss_77344[index][1] < 0 && !((lbl_1_bss_7733C[index]) & 2) && lbl_1_bss_962 != 100) {
-        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    font_set_align(8);
+    font_set_scale(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
+    if (memcard_needed_blocks[index][1] < 0 && !((memcard_existing_files[index]) & 2) && mode_current_submode != 100) {
+        font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(88)][lbl_801A66B4]);
+        font_printf_fit_width(160.0f, memcard_captions[MC_RAW(88)][main_language]);
 #else
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(85)][main_language]);
 #endif
 #if VERSION == VERSION_JPN
-        fn_1_496FC((slide + 255), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][1]));
+        font_set_pos((slide + 255), y);
+        font_printf(memcard_captions[83][main_language], PPC_ABS(memcard_needed_blocks[index][1]));
 #else
-        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-        fn_1_4AE0C("/bcffa0a0/      \202S/bcffffff/");
+        font_set_pos((slide + VERSION_SELECT(255, 285, 255)), y);
+        font_printf(memcard_captions[MC_ID(87)][main_language]);
+        font_set_pos((slide + VERSION_SELECT(360, 390, 360)), y);
+        font_printf("/bcffa0a0/      \202S/bcffffff/");
 #endif
         y += 25;
     }
-    if (lbl_1_bss_77344[index][3] < 0 && !((lbl_1_bss_7733C[index]) & 8) && lbl_1_bss_962 != 100) {
-        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    if (memcard_needed_blocks[index][3] < 0 && !((memcard_existing_files[index]) & 8) && mode_current_submode != 100) {
+        font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(87)][lbl_801A66B4]);
+        font_printf_fit_width(160.0f, memcard_captions[MC_RAW(87)][main_language]);
 #else
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(84)][main_language]);
 #endif
 #if VERSION == VERSION_JPN
-        fn_1_496FC((slide + 255), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][3]));
+        font_set_pos((slide + 255), y);
+        font_printf(memcard_captions[83][main_language], PPC_ABS(memcard_needed_blocks[index][3]));
 #else
-        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-        fn_1_4AE0C("/bcffa0a0/    \202P\202W/bcffffff/");
+        font_set_pos((slide + VERSION_SELECT(255, 285, 255)), y);
+        font_printf(memcard_captions[MC_ID(87)][main_language]);
+        font_set_pos((slide + VERSION_SELECT(360, 390, 360)), y);
+        font_printf("/bcffa0a0/    \202P\202W/bcffffff/");
 #endif
         y += 25;
     }
-    if (lbl_1_bss_77344[index][2] < 0 && !((lbl_1_bss_7733C[index]) & 4) && lbl_1_bss_962 != 100) {
-        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    if (memcard_needed_blocks[index][2] < 0 && !((memcard_existing_files[index]) & 4) && mode_current_submode != 100) {
+        font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(86)][lbl_801A66B4]);
+        font_printf_fit_width(160.0f, memcard_captions[MC_RAW(86)][main_language]);
 #else
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(83)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(83)][main_language]);
 #endif
 #if VERSION == VERSION_JPN
-        fn_1_496FC((slide + 255), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][2]));
+        font_set_pos((slide + 255), y);
+        font_printf(memcard_captions[83][main_language], PPC_ABS(memcard_needed_blocks[index][2]));
 #else
-        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-        fn_1_4AE0C("/bcffa0a0/      \202R/bcffffff/");
+        font_set_pos((slide + VERSION_SELECT(255, 285, 255)), y);
+        font_printf(memcard_captions[MC_ID(87)][main_language]);
+        font_set_pos((slide + VERSION_SELECT(360, 390, 360)), y);
+        font_printf("/bcffa0a0/      \202R/bcffffff/");
 #endif
         y += 25;
     }
-    if (lbl_1_bss_77344[index][4] < 0 && !((lbl_1_bss_7733C[index]) & 16)) {
-        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    if (memcard_needed_blocks[index][4] < 0 && !((memcard_existing_files[index]) & 16)) {
+        font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
+        font_printf_fit_width(160.0f, memcard_captions[MC_RAW(85)][main_language]);
 #else
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(82)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(82)][main_language]);
 #endif
 #if VERSION == VERSION_JPN
-        fn_1_496FC((slide + 255), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][4]));
+        font_set_pos((slide + 255), y);
+        font_printf(memcard_captions[83][main_language], PPC_ABS(memcard_needed_blocks[index][4]));
 #else
-        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-        fn_1_4AE0C("/bcffa0a0/      \202R/bcffffff/");
+        font_set_pos((slide + VERSION_SELECT(255, 285, 255)), y);
+        font_printf(memcard_captions[MC_ID(87)][main_language]);
+        font_set_pos((slide + VERSION_SELECT(360, 390, 360)), y);
+        font_printf("/bcffa0a0/      \202R/bcffffff/");
 #endif
         y += 25;
     }
-    if (lbl_1_bss_77344[index][5] < 0 && !((lbl_1_bss_7733C[index]) & 32) && lbl_1_bss_962 != 100) {
-        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    if (memcard_needed_blocks[index][5] < 0 && !((memcard_existing_files[index]) & 32) && mode_current_submode != 100) {
+        font_set_pos((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
+        font_printf_fit_width(160.0f, memcard_captions[MC_RAW(84)][main_language]);
 #else
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(81)][lbl_801A66B4]);
+        font_printf(memcard_captions[MC_RAW(81)][main_language]);
 #endif
 #if VERSION == VERSION_JPN
-        fn_1_496FC((slide + 255), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[84][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][5]));
+        font_set_pos((slide + 255), y);
+        font_printf(memcard_captions[84][main_language], PPC_ABS(memcard_needed_blocks[index][5]));
 #else
-        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        font_set_pos((slide + VERSION_SELECT(255, 285, 255)), y);
+        font_printf(memcard_captions[MC_ID(87)][main_language]);
+        font_set_pos((slide + VERSION_SELECT(360, 390, 360)), y);
 #if VERSION == VERSION_PAL
-        if (lbl_801A66B4 == 4) {
-            fn_1_4CF3C(80.0f, "/bcffa0a0/da \202R a \202P\202R/bcffffff/");
+        if (main_language == 4) {
+            font_printf_fit_width(80.0f, "/bcffa0a0/da \202R a \202P\202R/bcffffff/");
         } else {
-            fn_1_4AE0C("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
+            font_printf("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
         }
 #else
-        fn_1_4AE0C("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
+        font_printf("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
 #endif
 #endif
     }
     fade = fade_color;
     fade.a = 255.0f * alpha;
-    fn_1_4D274(fade, 40.0f);
-    fn_1_4AEC0(0);
-    fn_1_4AEB4(0.0f);
-    if (lbl_1_bss_77338) {
-        old = lbl_1_bss_77334;
-        lbl_1_bss_77334 = old + 1;
-        if (old >= 15) lbl_1_bss_77334 = 15;
-        if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) && lbl_1_bss_77334 >= 15)
-            lbl_1_bss_77338 = 0;
+    font_draw_window(fade, 40.0f);
+    font_set_furigana_markup(0);
+    font_set_furigana_offset_y(0.0f);
+    if (memcard_space_warning_opening) {
+        old = memcard_space_warning_frame;
+        memcard_space_warning_frame = old + 1;
+        if (old >= 15) memcard_space_warning_frame = 15;
+        if (((pad_buttons[0].pressed.buttons >> 8) & 1) && memcard_space_warning_frame >= 15)
+            memcard_space_warning_opening = 0;
     } else {
-        old = lbl_1_bss_77334;
-        lbl_1_bss_77334 = old - 1;
+        old = memcard_space_warning_frame;
+        memcard_space_warning_frame = old - 1;
         if (old < 0) return 1;
     }
     return 0;
 }
-#undef lbl_1_bss_77344
+#undef memcard_needed_blocks
 
-void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3) {
+void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result) {
     CardWork *work;
 
-    lbl_1_bss_716C8[idx].work = (void *)fn_1_4630(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2744));
-    lbl_1_bss_716C8[idx].unk_2 = state;
-    lbl_1_bss_716C8[idx].work->result = arg3;
-    lbl_1_bss_716C8[idx].work->unk_0 = type;
-    lbl_1_bss_716C8[idx].work->kind = (MemcardKind *)&lbl_1_rodata_4AE0[type];
-    lbl_1_bss_716C8[idx].work->buffer = (void *)fn_1_4630(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2749));
-    lbl_1_bss_716C8[idx].work->flags = 4;
-    fn_1_AAF1C(&lbl_1_bss_716C8[idx]);
-    lbl_1_bss_716C8[idx].unk_A = -1;
-    fn_1_B6B28();
+    memcard_slots[idx].work = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2744));
+    memcard_slots[idx].mode = mode;
+    memcard_slots[idx].work->result = result;
+    memcard_slots[idx].work->file_type = type;
+    memcard_slots[idx].work->kind = (MemcardFileType *)&memcard_file_types[type];
+    memcard_slots[idx].work->buffer = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2749));
+    memcard_slots[idx].work->flags = 4;
+    memcard_enter_error(&memcard_slots[idx]);
+    memcard_slots[idx].sub_message_row = -1;
+    memcard_draw();
 
-    if (lbl_1_bss_716C8[idx].workArea != 0) {
-        while (CARDUnmount(lbl_1_bss_716C8[idx].chan) == -1) {
+    if (memcard_slots[idx].workArea != 0) {
+        while (CARDUnmount(memcard_slots[idx].chan) == -1) {
         }
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].workArea, "memcard.c", MC_LINE(0x3C8));
-        lbl_1_bss_716C8[idx].mounted = 0;
-        lbl_1_bss_716C8[idx].workArea = 0;
-        work = lbl_1_bss_716C8[idx].work;
+        alloc_free_to_heap(__OSCurrHeap, memcard_slots[idx].workArea, "memcard.c", MC_LINE(0x3C8));
+        memcard_slots[idx].detached = 0;
+        memcard_slots[idx].workArea = 0;
+        work = memcard_slots[idx].work;
         work->serialLo = 0;
         work->serialHi = 0;
     }
-    if (lbl_1_bss_716C8[idx].work->flags & 0x80) {
-        lbl_1_bss_716C8[idx].freeBlocks = lbl_1_bss_716C8[idx].work->freeBytes / 8192;
-        lbl_1_bss_716C8[idx].freeFiles = lbl_1_bss_716C8[idx].work->freeFiles;
+    if (memcard_slots[idx].work->flags & 0x80) {
+        memcard_slots[idx].freeBlocks = memcard_slots[idx].work->freeBytes / 8192;
+        memcard_slots[idx].freeFiles = memcard_slots[idx].work->freeFiles;
     }
-    if (!(lbl_1_bss_716C8[idx].work->flags & 0x20)) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].work->buffer, "memcard.c", MC_LINE(0x3D4));
+    if (!(memcard_slots[idx].work->flags & 0x20)) {
+        alloc_free_to_heap(__OSCurrHeap, memcard_slots[idx].work->buffer, "memcard.c", MC_LINE(0x3D4));
     }
-    if (lbl_1_bss_716C8[idx].unk_2 == 4) {
-        if (lbl_1_bss_716C0 != 0) {
-            void *tmp;
-            CardWork *w = lbl_1_bss_716C8[idx].work;
-            tmp = w->buffer;
-            w->buffer = w->verifyBuffer;
-            w->verifyBuffer = tmp;
-            lbl_1_bss_716C0 = 0;
+    if (memcard_slots[idx].mode == 4) {
+        if (memcard_buffers_swapped != 0) {
+            void *swap_buffer;
+            CardWork *w = memcard_slots[idx].work;
+            swap_buffer = w->buffer;
+            w->buffer = w->fileBuffer;
+            w->fileBuffer = swap_buffer;
+            memcard_buffers_swapped = 0;
         }
-        if (lbl_1_bss_716C8[idx].work->verifyBuffer != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].work->verifyBuffer, "memcard.c", MC_LINE(0x3DE));
-            lbl_1_bss_716C8[idx].work->verifyBuffer = 0;
+        if (memcard_slots[idx].work->fileBuffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, memcard_slots[idx].work->fileBuffer, "memcard.c", MC_LINE(0x3DE));
+            memcard_slots[idx].work->fileBuffer = 0;
         }
     }
-    fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].work, "memcard.c", MC_LINE(0x3EC));
-    lbl_1_bss_716C8[idx].work = 0;
-    lbl_1_bss_716C8[idx].unk_2 = 0xFF;
-    lbl_1_bss_716C8[idx].unk_3 = 0xFF;
-    lbl_1_bss_716C8[idx].unk_4 = 0xFF;
-    lbl_1_bss_716C8[idx].unk_5 = 0xFF;
-    lbl_1_bss_716C8[idx].unk_6 = 0xFF;
-    lbl_1_bss_716C8[idx].mounted = 0;
-    lbl_1_bss_716C8[idx].unk_8 = -1;
-    lbl_1_bss_716C8[idx].unk_A = -1;
-    lbl_1_bss_716C8[idx].startBytes = 0;
-    lbl_1_bss_716C8[idx].unk_34 = 0.0f;
-    lbl_1_bss_716C8[idx].progress = 0.0f;
-    lbl_1_bss_772C8[0] = 0;
-    lbl_1_bss_716C8[idx].flags &= ~4;
+    alloc_free_to_heap(__OSCurrHeap, memcard_slots[idx].work, "memcard.c", MC_LINE(0x3EC));
+    memcard_slots[idx].work = 0;
+    memcard_slots[idx].mode = 0xFF;
+    memcard_slots[idx].submode_request = 0xFF;
+    memcard_slots[idx].submode = 0xFF;
+    memcard_slots[idx].prev_submode = 0xFF;
+    memcard_slots[idx].retry_submode = 0xFF;
+    memcard_slots[idx].detached = 0;
+    memcard_slots[idx].message_row = -1;
+    memcard_slots[idx].sub_message_row = -1;
+    memcard_slots[idx].startBytes = 0;
+    memcard_slots[idx].prev_progress = 0.0f;
+    memcard_slots[idx].progress = 0.0f;
+    memcard_saving_file_name[0] = 0;
+    memcard_slots[idx].flags &= ~4;
 
-    if (lbl_1_bss_716C8[idx].work != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[idx].work, "memcard.c", MC_LINE(0x2750));
-        lbl_1_bss_716C8[idx].work = 0;
+    if (memcard_slots[idx].work != 0) {
+        alloc_free_to_heap(__OSCurrHeap, memcard_slots[idx].work, "memcard.c", MC_LINE(0x2750));
+        memcard_slots[idx].work = 0;
     }
 }
 
 /* VIEWS */
-void fn_1_B9BE0(void) {
-    fn_1_B9C38(0);
-    fn_1_B9C38(1);
+void memcard_init_file_lists(void) {
+    memcard_clear_file_list(0);
+    memcard_clear_file_list(1);
 }
 
-void fn_1_B9C0C(void) {
-    fn_1_B9C38(0);
-    fn_1_B9C38(1);
+void memcard_free_file_lists(void) {
+    memcard_clear_file_list(0);
+    memcard_clear_file_list(1);
 }
 
-// Saves populated slots before resetting each slot for reuse.
+// Free the info of every entry of one slot and empty the list.
 
-void fn_1_B9C38(s32 index) {
+void memcard_clear_file_list(s32 index) {
     s32 i;
 
     for (i = 0; i < 127; i++) {
-        if (lbl_1_bss_77380[index][i].info != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_77380[index][i].info, "memcard.c", MC_LINE(0x2776));
+        if (memcard_files[index][i].info != 0) {
+            alloc_free_to_heap(__OSCurrHeap, memcard_files[index][i].info, "memcard.c", MC_LINE(0x2776));
         }
-        lbl_1_bss_77380[index][i].type = 0;
-        lbl_1_bss_77380[index][i].name[0] = 0;
-        lbl_1_bss_77380[index][i].size = 0;
-        lbl_1_bss_77380[index][i].time = 0;
-        lbl_1_bss_77380[index][i].info = 0;
+        memcard_files[index][i].type = 0;
+        memcard_files[index][i].name[0] = 0;
+        memcard_files[index][i].size = 0;
+        memcard_files[index][i].time = 0;
+        memcard_files[index][i].info = 0;
     }
 }
 
-void fn_1_B9CCC(s32 index, s32 flags) {
+void memcard_request_file_list(s32 index, s32 flags) {
     MemcardRequest request;
 #if VERSION != VERSION_JPN
     s32 count;
 #endif
 
-    if (fn_1_B7EC4(index)) {
+    if (memcard_is_card_available(index)) {
 #if VERSION != VERSION_JPN
         count = 0;
         if (flags & 0x10) {
@@ -9714,22 +9699,22 @@ void fn_1_B9CCC(s32 index, s32 flags) {
             count++;
         }
 #endif
-        fn_80008BEC(&request, 0, sizeof(MemcardRequest));
-        fn_80008BEC(&lbl_1_bss_77380[index][0], 0, sizeof(McFile));
-        request.buffer = &lbl_1_bss_77380[index][0];
-        request.unk_20 = flags;
+        mem_util_set(&request, 0, sizeof(MemcardRequest));
+        mem_util_set(&memcard_files[index][0], 0, sizeof(McFile));
+        request.buffer = &memcard_files[index][0];
+        request.file_types = flags;
 #if VERSION != VERSION_JPN
         if (count == 1) {
             if (flags & 0x10) {
-                request.file = 4;
+                request.file_type = 4;
             } else if (flags & 4) {
-                request.file = 2;
+                request.file_type = 2;
             } else if (flags & 0x20) {
-                request.file = 5;
+                request.file_type = 5;
             }
         }
 #endif
-        fn_1_AA6D8(4, index, &request);
+        memcard_start_request(4, index, &request);
     }
 }
 
@@ -9738,7 +9723,7 @@ void fn_1_B9CCC(s32 index, s32 flags) {
 
 #if VERSION == VERSION_PAL
 /* retries CARDGetSerialNo while the card is busy; the PAL mount paths read the serial through it */
-static inline void card_read_serial(s32 chan, u64 *serial) {
+static inline void memcard_read_serial(s32 chan, u64 *serial) {
     s32 result;
     do {
         result = CARDGetSerialNo(chan, serial);
@@ -9749,438 +9734,438 @@ static inline void card_read_serial(s32 chan, u64 *serial) {
 
 /* expanded in place: both slots share the caller's serial pointer */
 
-#define fn_1_B9DE8_slot(chan) do { \
-    if (fn_1_B800C(chan) == 0) { \
-        serial = &lbl_1_bss_716C8[chan].serial; \
+#define MEMCARD_STORE_SLOT_SERIAL(chan) do { \
+    if (memcard_mount_and_check(chan) == 0) { \
+        serial = &memcard_slots[chan].serial; \
         if (CARDGetSerialNo(chan, (u64 *)serial) != 0) { \
             *serial = 0; \
         } \
-        ((u64 *)lbl_1_bss_7A388)[chan] = *serial; \
+        ((u64 *)memcard_menu_slot_serials)[chan] = *serial; \
     } else { \
-        ((u64 *)lbl_1_bss_7A388)[chan] = 0; \
+        ((u64 *)memcard_menu_slot_serials)[chan] = 0; \
     } \
-    fn_1_B80F0(chan); \
+    memcard_unmount(chan); \
 } while (0)
 
-void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
+void memcard_init_file_menu(MemcardMenuInit *menu) {
     u64 *serial;
-    fn_80008BEC((void *)arg0, 0, 0x48);
-    arg0->unk_22 = 3;
-    arg0->unk_1A = -1;
-    arg0->unk_1C = -1;
-    lbl_1_bss_7A380 = 0;
-    fn_1_465D0(((const char **)lbl_1_data_35B5C)[lbl_801A66B4], 1);
-    fn_1_465D0(((const char **)lbl_1_data_35B9C)[lbl_801A66B4], 1);
-    fn_1_465D0(((const char **)lbl_1_data_35BDC)[lbl_801A66B4], 1);
-    arg0->unk_3C = 0xFF;
-    arg0->unk_3D = 0;
+    mem_util_set((void *)menu, 0, 0x48);
+    menu->state = 3;
+    menu->mark_card = -1;
+    menu->mark_index = -1;
+    memcard_menu_buffer = 0;
+    load_queue_file(((const char **)memcard_emblem_file_paths)[main_language], 1);
+    load_queue_file(((const char **)memcard_ghost_file_paths)[main_language], 1);
+    load_queue_file(((const char **)memcard_replay_file_paths)[main_language], 1);
+    menu->sort = 0xFF;
+    menu->sort_request = 0;
 #if VERSION == VERSION_PAL
     {
         s32 result;
-        lbl_1_bss_716C8[0].workArea = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 10251);
+        memcard_slots[0].workArea = alloc_from_heap(__OSCurrHeap, 0xA000, FILE_STR, 10251);
         do {
-            result = CARDMount(0, lbl_1_bss_716C8[0].workArea, 0);
+            result = CARDMount(0, memcard_slots[0].workArea, 0);
         } while (result == -1);
-        serial = &lbl_1_bss_716C8[0].serial;
-        card_read_serial(0, serial);
+        serial = &memcard_slots[0].serial;
+        memcard_read_serial(0, serial);
         do {
             result = CARDUnmount(0);
         } while (result == -1);
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[0].workArea, FILE_STR, 10255);
-        lbl_1_bss_716C8[0].workArea = 0;
-        ((u64 *)lbl_1_bss_7A388)[0] = *serial;
-        lbl_1_bss_716C8[1].workArea = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 10268);
+        alloc_free_to_heap(__OSCurrHeap, memcard_slots[0].workArea, FILE_STR, 10255);
+        memcard_slots[0].workArea = 0;
+        ((u64 *)memcard_menu_slot_serials)[0] = *serial;
+        memcard_slots[1].workArea = alloc_from_heap(__OSCurrHeap, 0xA000, FILE_STR, 10268);
         do {
-            result = CARDMount(1, lbl_1_bss_716C8[1].workArea, 0);
+            result = CARDMount(1, memcard_slots[1].workArea, 0);
         } while (result == -1);
-        serial = &lbl_1_bss_716C8[1].serial;
-        card_read_serial(1, serial);
+        serial = &memcard_slots[1].serial;
+        memcard_read_serial(1, serial);
         do {
             result = CARDUnmount(1);
         } while (result == -1);
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[1].workArea, FILE_STR, 10272);
-        lbl_1_bss_716C8[1].workArea = 0;
-        ((u64 *)lbl_1_bss_7A388)[1] = *serial;
+        alloc_free_to_heap(__OSCurrHeap, memcard_slots[1].workArea, FILE_STR, 10272);
+        memcard_slots[1].workArea = 0;
+        ((u64 *)memcard_menu_slot_serials)[1] = *serial;
     }
 #elif VERSION == VERSION_USA
-    fn_1_B9DE8_slot(0);
-    fn_1_B9DE8_slot(1);
+    MEMCARD_STORE_SLOT_SERIAL(0);
+    MEMCARD_STORE_SLOT_SERIAL(1);
 #endif
 }
 #undef FILE_STR
-#undef fn_1_B9DE8_slot
+#undef MEMCARD_STORE_SLOT_SERIAL
 
 /* VIEWS */
 
 
-static inline s8 BA_status(s32 chan) {
-return lbl_1_bss_716C8[chan].unk_1;
+static inline s8 memcard_get_slot_probe_result(s32 chan) {
+return memcard_slots[chan].probe_result;
 }
 
 #if VERSION == VERSION_PAL
-static inline void BA_mount_into(u64_L **serialp, s32 chan, s32 line_a, s32 line_b) {
+static inline void memcard_mount_and_read_serial(u64_L **serialp, s32 chan, s32 line_a, s32 line_b) {
 s32 result;
 u64_L *s;
-lbl_1_bss_716C8[chan].workArea = fn_1_45D0(__OSCurrHeap, 0xA000, "memcard.c", line_a);
-do { result = CARDMount(chan, lbl_1_bss_716C8[chan].workArea, 0); } while (result == -1);
-s = (u64_L *)((u8 *)lbl_1_bss_716C8 + (0x98 + chan * sizeof(CardTask)));
-card_read_serial(chan, (u64 *)s);
+memcard_slots[chan].workArea = alloc_from_heap(__OSCurrHeap, 0xA000, "memcard.c", line_a);
+do { result = CARDMount(chan, memcard_slots[chan].workArea, 0); } while (result == -1);
+s = (u64_L *)((u8 *)memcard_slots + (0x98 + chan * sizeof(CardTask)));
+memcard_read_serial(chan, (u64 *)s);
 do { result = CARDUnmount(chan); } while (result == -1);
-fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[chan].workArea, "memcard.c", line_b);
-lbl_1_bss_716C8[chan].workArea = 0;
-lbl_1_bss_7A388[chan] = *s;
-fn_1_B80F0(chan);
+alloc_free_to_heap(__OSCurrHeap, memcard_slots[chan].workArea, "memcard.c", line_b);
+memcard_slots[chan].workArea = 0;
+memcard_menu_slot_serials[chan] = *s;
+memcard_unmount(chan);
 }
 #elif VERSION == VERSION_USA
-static inline void BA_mount_into(u64_L **serialp, s32 chan) {
-s32 result = fn_1_B800C(chan);
+static inline void memcard_mount_and_read_serial(u64_L **serialp, s32 chan) {
+s32 result = memcard_mount_and_check(chan);
 if (result == 0) {
-*serialp = (u64_L *)((u8 *)lbl_1_bss_716C8 + (0x98 + chan * sizeof(CardTask)));
+*serialp = (u64_L *)((u8 *)memcard_slots + (0x98 + chan * sizeof(CardTask)));
 if (((s32)CARDGetSerialNo(chan, (u64 *)((void *)(*serialp)))) != 0) **serialp = 0;
-lbl_1_bss_7A388[chan] = **serialp;
-} else lbl_1_bss_7A388[chan] = 0;
-fn_1_B80F0(chan);
+memcard_menu_slot_serials[chan] = **serialp;
+} else memcard_menu_slot_serials[chan] = 0;
+memcard_unmount(chan);
 }
 #endif
 
-s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0) {
-BAState *st = (BAState *)arg0;
+s32 memcard_update_file_menu(MemcardMenuUpdate *menu) {
+BAState *st = (BAState *)menu;
 u32 i;
-u32 count;
+u32 pressed;
 s32 rank;
 struct { u8 a, b, c; u8 pad[9]; } out20;
-u8 out1c[4], out18[4], out14[4];
-u8 out13, out12, out11, out10;
+u8 header_cars[4], header_has_records[4], header_course_id[4];
+u8 header_racer_count, header_human_count, header_race_mode, header_class_id;
 s16 n;
 u64_L *serial;
 #if VERSION == VERSION_PAL
-if (fn_1_B7C00()) {
-if ((s8)lbl_1_bss_716C8[0].unk_1 == -3) {
-fn_1_B9C38(0);
-st->unk_5 &= ~1;
-st->unk_40[0] = 0;
-st->unk_1E[0] = 0;
-st->unk_20[0] = 0;
-lbl_1_bss_7A388[0] = 0;
+if (memcard_get_busy_slots()) {
+if ((s8)memcard_slots[0].probe_result == -3) {
+memcard_clear_file_list(0);
+st->listed_cards &= ~1;
+st->result[0] = 0;
+st->card_present[0] = 0;
+st->prev_card_present[0] = 0;
+memcard_menu_slot_serials[0] = 0;
 }
 }
-if (fn_1_B7C00()) {
-if ((s8)lbl_1_bss_716C8[1].unk_1 == -3) {
-fn_1_B9C38(1);
-st->unk_5 &= ~2;
-st->unk_40[1] = 0;
-st->unk_1E[1] = 0;
-st->unk_20[1] = 0;
-lbl_1_bss_7A388[1] = 0;
+if (memcard_get_busy_slots()) {
+if ((s8)memcard_slots[1].probe_result == -3) {
+memcard_clear_file_list(1);
+st->listed_cards &= ~2;
+st->result[1] = 0;
+st->card_present[1] = 0;
+st->prev_card_present[1] = 0;
+memcard_menu_slot_serials[1] = 0;
 }
 }
 #else
-if (fn_1_B7C00()) {
-if ((s8)lbl_1_bss_716C8[st->unk_16].unk_1 == -3) {
-if (st->unk_16 == 0) st->unk_1E[0] = 0;
-else st->unk_1E[1] = 0;
+if (memcard_get_busy_slots()) {
+if ((s8)memcard_slots[st->card].probe_result == -3) {
+if (st->card == 0) st->card_present[0] = 0;
+else st->card_present[1] = 0;
 }
 }
 #endif
-if (fn_1_B7C00()) return 2;
+if (memcard_get_busy_slots()) return 2;
 #if VERSION != VERSION_JPN
-if (fn_1_B7EC4(0) && lbl_1_bss_716C8[0].serial != lbl_1_bss_7A388[0]) {
-lbl_1_bss_7A388[0] = lbl_1_bss_716C8[0].serial;
-fn_1_B9C38(0);
-st->unk_5 &= ~1;
-st->unk_40[0] = 0;
-st->unk_1E[0] = 0;
-st->unk_20[0] = 0;
-st->unk_22 = 3;
-st->unk_3E &= ~1;
+if (memcard_is_card_available(0) && memcard_slots[0].serial != memcard_menu_slot_serials[0]) {
+memcard_menu_slot_serials[0] = memcard_slots[0].serial;
+memcard_clear_file_list(0);
+st->listed_cards &= ~1;
+st->result[0] = 0;
+st->card_present[0] = 0;
+st->prev_card_present[0] = 0;
+st->state = 3;
+st->hidden &= ~1;
 return 2;
 }
 #endif
 #if VERSION != VERSION_JPN
-if (fn_1_B7EC4(1) && lbl_1_bss_716C8[1].serial != lbl_1_bss_7A388[1]) {
-lbl_1_bss_7A388[1] = lbl_1_bss_716C8[1].serial;
-fn_1_B9C38(1);
-st->unk_5 &= ~2;
-st->unk_40[1] = 0;
-st->unk_1E[1] = 0;
-st->unk_20[1] = 0;
-st->unk_22 = 3;
-st->unk_3E &= ~1;
+if (memcard_is_card_available(1) && memcard_slots[1].serial != memcard_menu_slot_serials[1]) {
+memcard_menu_slot_serials[1] = memcard_slots[1].serial;
+memcard_clear_file_list(1);
+st->listed_cards &= ~2;
+st->result[1] = 0;
+st->card_present[1] = 0;
+st->prev_card_present[1] = 0;
+st->state = 3;
+st->hidden &= ~1;
 return 2;
 }
 #endif
-if (fn_1_B7EC4(st->unk_16) &&
-lbl_1_bss_716C8[st->unk_16].freeBlocks == -1 &&
-lbl_1_bss_716C8[st->unk_16].freeFiles == -1) fn_1_B8338(st->unk_16);
-if (st->unk_3E & 1) {
-if (fn_1_B7CD4() && (st->unk_3E & 1)) {
-if (st->unk_16 == 0) st->unk_1E[0] = 1;
-else st->unk_1E[1] = 1;
+if (memcard_is_card_available(st->card) &&
+memcard_slots[st->card].freeBlocks == -1 &&
+memcard_slots[st->card].freeFiles == -1) memcard_read_space_info(st->card);
+if (st->hidden & 1) {
+if (memcard_has_succeeded() && (st->hidden & 1)) {
+if (st->card == 0) st->card_present[0] = 1;
+else st->card_present[1] = 1;
 }
-st->unk_40[st->unk_16] = lbl_1_bss_718B4;
-if (lbl_1_bss_718B4 == -123) {
-fn_1_B9C38(st->unk_16);
-st->unk_5 &= ~(1 << st->unk_16);
-if (st->unk_16 == 0) st->unk_1E[0] = 0;
-if (st->unk_16 == 1) st->unk_1E[1] = 0;
-st->unk_3E &= ~1;
+st->result[st->card] = memcard_last_result;
+if (memcard_last_result == -123) {
+memcard_clear_file_list(st->card);
+st->listed_cards &= ~(1 << st->card);
+if (st->card == 0) st->card_present[0] = 0;
+if (st->card == 1) st->card_present[1] = 0;
+st->hidden &= ~1;
 return 2;
 }
 }
 #if VERSION == VERSION_PAL
-if (!fn_1_B7CD4() && (st->unk_3E & 1)) {
-if (st->unk_5 & (1 << st->unk_16)) {
-fn_1_B9C38(st->unk_16);
-st->unk_5 &= ~(1 << st->unk_16);
-st->unk_3E &= ~1;
-if (lbl_1_bss_718B4 == -121) {
-if (st->unk_16 == 0) { st->unk_20[0] = 0; st->unk_1E[0] = 0; }
-else { st->unk_20[1] = 0; st->unk_1E[1] = 0; }
+if (!memcard_has_succeeded() && (st->hidden & 1)) {
+if (st->listed_cards & (1 << st->card)) {
+memcard_clear_file_list(st->card);
+st->listed_cards &= ~(1 << st->card);
+st->hidden &= ~1;
+if (memcard_last_result == -121) {
+if (st->card == 0) { st->prev_card_present[0] = 0; st->card_present[0] = 0; }
+else { st->prev_card_present[1] = 0; st->card_present[1] = 0; }
 }
 return 2;
 }
-st->unk_3E &= ~1;
+st->hidden &= ~1;
 }
 #else
-if (!fn_1_B7CD4() && (st->unk_3E & 1) &&
-(st->unk_5 & (1 << st->unk_16))) {
-fn_1_B9C38(st->unk_16);
-st->unk_5 &= ~(1 << st->unk_16);
-st->unk_3E &= ~1;
-if (lbl_1_bss_718B4 == -121) {
-if (st->unk_16 == 0) { st->unk_20[0] = 0; st->unk_1E[0] = 0; }
-else { st->unk_20[1] = 0; st->unk_1E[1] = 0; }
+if (!memcard_has_succeeded() && (st->hidden & 1) &&
+(st->listed_cards & (1 << st->card))) {
+memcard_clear_file_list(st->card);
+st->listed_cards &= ~(1 << st->card);
+st->hidden &= ~1;
+if (memcard_last_result == -121) {
+if (st->card == 0) { st->prev_card_present[0] = 0; st->card_present[0] = 0; }
+else { st->prev_card_present[1] = 0; st->card_present[1] = 0; }
 }
 return 2;
 }
 #endif
-if ((s8)st->unk_22 != 1 && (s8)st->unk_22 != 2) {
-st->unk_20[0] = st->unk_1E[0];
-if (fn_1_B7EC4(0)) st->unk_1E[0] = 1;
-else st->unk_1E[0] = 0;
-if (st->unk_20[0] != 0 || st->unk_1E[0] != 0) {
-if (st->unk_20[0] == 0 && st->unk_1E[0] == 1) {
-fn_1_B9C38(0);
+if ((s8)st->state != 1 && (s8)st->state != 2) {
+st->prev_card_present[0] = st->card_present[0];
+if (memcard_is_card_available(0)) st->card_present[0] = 1;
+else st->card_present[0] = 0;
+if (st->prev_card_present[0] != 0 || st->card_present[0] != 0) {
+if (st->prev_card_present[0] == 0 && st->card_present[0] == 1) {
+memcard_clear_file_list(0);
 #if VERSION == VERSION_PAL
-BA_mount_into(&serial, 0, 10470, 10474);
+memcard_mount_and_read_serial(&serial, 0, 10470, 10474);
 #elif VERSION == VERSION_USA
-BA_mount_into(&serial, 0) ;
+memcard_mount_and_read_serial(&serial, 0) ;
 #endif
-fn_1_B9CCC(0, st->unk_0);
-st->unk_5 |= 1;
-st->unk_16 = 0;
-st->unk_3C = 255;
-st->unk_3D = 0;
-st->unk_22 = 1;
-st->unk_3E |= 1;
+memcard_request_file_list(0, st->flags);
+st->listed_cards |= 1;
+st->card = 0;
+st->sort = 255;
+st->sort_request = 0;
+st->state = 1;
+st->hidden |= 1;
 return 2;
-} else if (st->unk_20[0] == 1 && st->unk_1E[0] == 0) {
-fn_1_B9C38(0);
-st->unk_5 &= ~1;
-st->unk_40[0] = 0;
-st->unk_20[0] = 0;
-if (st->unk_16 == 0) st->unk_22 = 4;
+} else if (st->prev_card_present[0] == 1 && st->card_present[0] == 0) {
+memcard_clear_file_list(0);
+st->listed_cards &= ~1;
+st->result[0] = 0;
+st->prev_card_present[0] = 0;
+if (st->card == 0) st->state = 4;
 return 2;
-} else if (st->unk_20[0] == 1 && st->unk_1E[0] == 1) st->unk_3E &= ~1;
+} else if (st->prev_card_present[0] == 1 && st->card_present[0] == 1) st->hidden &= ~1;
 }
-} else if (st->unk_1E[0] == 1 && BA_status(0) == -3) {
-fn_1_B9C38(0);
-st->unk_5 &= ~1;
-st->unk_40[0] = 0;
-st->unk_1E[0] = 0;
-st->unk_20[0] = 0;
-st->unk_22 = 3;
-st->unk_3E &= ~1;
+} else if (st->card_present[0] == 1 && memcard_get_slot_probe_result(0) == -3) {
+memcard_clear_file_list(0);
+st->listed_cards &= ~1;
+st->result[0] = 0;
+st->card_present[0] = 0;
+st->prev_card_present[0] = 0;
+st->state = 3;
+st->hidden &= ~1;
 return 2;
 }
-if ((s8)st->unk_22 != 1 && (s8)st->unk_22 != 2) {
-st->unk_20[1] = st->unk_1E[1];
-if (fn_1_B7EC4(1)) st->unk_1E[1] = 1;
-else st->unk_1E[1] = 0;
-if (st->unk_20[1] != 0 || st->unk_1E[1] != 0) {
-if (st->unk_20[1] == 0 && st->unk_1E[1] == 1) {
-fn_1_B9C38(1);
+if ((s8)st->state != 1 && (s8)st->state != 2) {
+st->prev_card_present[1] = st->card_present[1];
+if (memcard_is_card_available(1)) st->card_present[1] = 1;
+else st->card_present[1] = 0;
+if (st->prev_card_present[1] != 0 || st->card_present[1] != 0) {
+if (st->prev_card_present[1] == 0 && st->card_present[1] == 1) {
+memcard_clear_file_list(1);
 #if VERSION == VERSION_PAL
-BA_mount_into(&serial, 1, 10536, 10540);
+memcard_mount_and_read_serial(&serial, 1, 10536, 10540);
 #elif VERSION == VERSION_USA
-BA_mount_into(&serial, 1) ;
+memcard_mount_and_read_serial(&serial, 1) ;
 #endif
-fn_1_B9CCC(1, st->unk_0);
-st->unk_5 |= 2;
-st->unk_16 = 1;
-st->unk_3C = 255;
-st->unk_3D = 0;
-st->unk_22 = 1;
-st->unk_3E |= 1;
+memcard_request_file_list(1, st->flags);
+st->listed_cards |= 2;
+st->card = 1;
+st->sort = 255;
+st->sort_request = 0;
+st->state = 1;
+st->hidden |= 1;
 return 2;
-} else if (st->unk_20[1] == 1 && st->unk_1E[1] == 0) {
-fn_1_B9C38(1);
-st->unk_5 &= ~2;
-st->unk_40[1] = 0;
-st->unk_20[1] = 0;
-if (st->unk_16 == 1) st->unk_22 = 4;
+} else if (st->prev_card_present[1] == 1 && st->card_present[1] == 0) {
+memcard_clear_file_list(1);
+st->listed_cards &= ~2;
+st->result[1] = 0;
+st->prev_card_present[1] = 0;
+if (st->card == 1) st->state = 4;
 return 2;
-} else if (st->unk_20[1] == 1 && st->unk_1E[1] == 1) st->unk_3E &= ~1;
+} else if (st->prev_card_present[1] == 1 && st->card_present[1] == 1) st->hidden &= ~1;
 }
-} else if (st->unk_1E[1] == 1 && BA_status(1) == -3) {
-fn_1_B9C38(1);
-st->unk_5 &= ~2;
-st->unk_40[1] = 0;
-st->unk_1E[1] = 0;
-st->unk_20[1] = 0;
-st->unk_22 = 3;
-st->unk_3E &= ~1;
+} else if (st->card_present[1] == 1 && memcard_get_slot_probe_result(1) == -3) {
+memcard_clear_file_list(1);
+st->listed_cards &= ~2;
+st->result[1] = 0;
+st->card_present[1] = 0;
+st->prev_card_present[1] = 0;
+st->state = 3;
+st->hidden &= ~1;
 return 2;
 }
-switch ((s8)st->unk_22) {
+switch ((s8)st->state) {
 case 1:
-if (((s32)fn_1_B88C4()) && lbl_1_bss_960 != 12 && (lbl_1_bss_960 != 5 || !(st->unk_4 & 2))) {
-lbl_1_bss_7A398 = 0;
-st->unk_22 = 2;
-} else st->unk_22 = 3;
+if (((s32)memcard_read_last_slot_space_info()) && mode_current != 12 && (mode_current != 5 || !(st->options & 2))) {
+memcard_file_menu_space_warning = 0;
+st->state = 2;
+} else st->state = 3;
 break;
 case 2:
-if (lbl_1_bss_7A398 != 0) st->unk_22 = 3;
+if (memcard_file_menu_space_warning != 0) st->state = 3;
 break;
 case 3:
 {
 s32 j;
 for (j = 0; j < 127; j++) {
-if (lbl_1_bss_77380[0][j].type == 5) {
-if (lbl_1_bss_960 == 2)
-fn_80008BA8(&lbl_1_bss_7A39C[0][j], lbl_1_bss_77380[0][j].info, 8);
+if (memcard_files[0][j].type == 5) {
+if (mode_current == 2)
+mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
 else {
-fn_1_F4810((void *)lbl_1_bss_77380[0][j].info, (void *)out14, (void *)out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)out18, (void *)&out20);
-lbl_1_bss_7A39C[0][j].unk_0 = out14[0];
-lbl_1_bss_7A39C[0][j].unk_1 = out11;
-lbl_1_bss_7A39C[0][j].unk_2 = out10;
-lbl_1_bss_7A39C[0][j].unk_3 = out1c[0];
-lbl_1_bss_7A39C[0][j].unk_4 = out18[0];
-lbl_1_bss_7A39C[0][j].unk_5 = out20.a;
-lbl_1_bss_7A39C[0][j].unk_6 = out20.b;
-lbl_1_bss_7A39C[0][j].unk_7 = out20.c;
+replay_unpack_header((void *)memcard_files[0][j].info, (void *)header_course_id, (void *)header_cars, (void *)&header_human_count, (void *)&header_race_mode, (void *)&header_class_id, (void *)&header_racer_count, (void *)header_has_records, (void *)&out20);
+memcard_file_keys[0][j].course = header_course_id[0];
+memcard_file_keys[0][j].race_mode = header_race_mode;
+memcard_file_keys[0][j].difficulty = header_class_id;
+memcard_file_keys[0][j].car_type = header_cars[0];
+memcard_file_keys[0][j].is_custom = header_has_records[0];
+memcard_file_keys[0][j].body_id = out20.a;
+memcard_file_keys[0][j].cockpit_id = out20.b;
+memcard_file_keys[0][j].booster_id = out20.c;
 }
 }
 }
 for (j = 0; j < 127; j++) {
-if (lbl_1_bss_77380[1][j].type == 5) {
-if (lbl_1_bss_960 == 2)
-fn_80008BA8(&lbl_1_bss_7A39C[1][j], lbl_1_bss_77380[1][j].info, 8);
+if (memcard_files[1][j].type == 5) {
+if (mode_current == 2)
+mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
 else {
-fn_1_F4810((void *)lbl_1_bss_77380[1][j].info, (void *)out14, (void *)out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)out18, (void *)&out20);
-lbl_1_bss_7A39C[1][j].unk_0 = out14[0];
-lbl_1_bss_7A39C[1][j].unk_1 = out11;
-lbl_1_bss_7A39C[1][j].unk_2 = out10;
-lbl_1_bss_7A39C[1][j].unk_3 = out1c[0];
-lbl_1_bss_7A39C[1][j].unk_4 = out18[0];
-lbl_1_bss_7A39C[1][j].unk_5 = out20.a;
-lbl_1_bss_7A39C[1][j].unk_6 = out20.b;
-lbl_1_bss_7A39C[1][j].unk_7 = out20.c;
+replay_unpack_header((void *)memcard_files[1][j].info, (void *)header_course_id, (void *)header_cars, (void *)&header_human_count, (void *)&header_race_mode, (void *)&header_class_id, (void *)&header_racer_count, (void *)header_has_records, (void *)&out20);
+memcard_file_keys[1][j].course = header_course_id[0];
+memcard_file_keys[1][j].race_mode = header_race_mode;
+memcard_file_keys[1][j].difficulty = header_class_id;
+memcard_file_keys[1][j].car_type = header_cars[0];
+memcard_file_keys[1][j].is_custom = header_has_records[0];
+memcard_file_keys[1][j].body_id = out20.a;
+memcard_file_keys[1][j].cockpit_id = out20.b;
+memcard_file_keys[1][j].booster_id = out20.c;
 }
 }
 }
 }
-st->unk_22 = 4;
+st->state = 4;
 break;
 case 4:
-st->unk_30[0] = 0;
-st->unk_30[1] = 0;
+st->count[0] = 0;
+st->count[1] = 0;
 for (i = 0; i < 127; i++) {
-if (lbl_1_bss_77380[0][i].size) st->unk_30[0]++;
-if (lbl_1_bss_77380[1][i].size) st->unk_30[1]++;
+if (memcard_files[0][i].size) st->count[0]++;
+if (memcard_files[1][i].size) st->count[1]++;
 }
-st->unk_30[0]++;
-st->unk_30[1]++;
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) { st->unk_18--; sound_se_play_always(0xA9011300); }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) { st->unk_18++; sound_se_play_always(0xA9011300); }
-if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { st->unk_16 = 0; sound_se_play_always(0xA9011300); }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { st->unk_16 = 1; sound_se_play_always(0xA9011300); }
-n = st->unk_30[st->unk_16];
-st->unk_18 = (st->unk_18 + n) % n;
-count = lbl_1_bss_9F8[0].pressed.buttons;
-if (PAD_BIT(count, 9)) { sound_se_play_always(0xA9011000); return 1; }
-if ((st->unk_5 & (1 << st->unk_16)) && PAD_BIT(count, 8)) {
-if (st->unk_30[st->unk_16] - 1 != st->unk_18 || (st->unk_4 & 1)) {
+st->count[0]++;
+st->count[1]++;
+if (((pad_buttons[0].repeat.buttons >> 3) & 1) || ((pad_buttons[0].repeat.analog >> 3) & 1)) { st->cursor--; sound_se_play_always(0xA9011300); }
+if (((pad_buttons[0].repeat.buttons >> 2) & 1) || ((pad_buttons[0].repeat.analog >> 2) & 1)) { st->cursor++; sound_se_play_always(0xA9011300); }
+if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
+if (((pad_buttons[0].repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) { st->card = 1; sound_se_play_always(0xA9011300); }
+n = st->count[st->card];
+st->cursor = (st->cursor + n) % n;
+pressed = pad_buttons[0].pressed.buttons;
+if (PAD_BIT(pressed, 9)) { sound_se_play_always(0xA9011000); return 1; }
+if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, 8)) {
+if (st->count[st->card] - 1 != st->cursor || (st->options & 1)) {
 sound_se_play_always(0xA9011100);
-st->unk_22 = 6;
+st->state = 6;
 }
 }
 break;
 case 6: {
-u32 count;
-count = 0;
-for (i = 0; i < 4; i++) if ((s8)st->unk_4 & (1 << i)) count++;
-if (count == 1) {
-st->unk_1A = st->unk_16;
-st->unk_1C = st->unk_18;
-st->unk_14 = st->unk_4;
-if (st->unk_4 & 0x10) st->unk_22 = 5;
+u32 pressed;
+pressed = 0;
+for (i = 0; i < 4; i++) if ((s8)st->options & (1 << i)) pressed++;
+if (pressed == 1) {
+st->mark_card = st->card;
+st->mark_index = st->cursor;
+st->action = st->options;
+if (st->options & 0x10) st->state = 5;
 else return 0;
 break;
 }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) { st->unk_34--; sound_se_play_always(0xA9011300); }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) { st->unk_34++; sound_se_play_always(0xA9011300); }
-if (st->unk_34 < 0) st->unk_34 = 0;
-if (st->unk_34 > count - 1) st->unk_34 = count - 1;
+if (((pad_buttons[0].repeat.buttons >> 3) & 1) || ((pad_buttons[0].repeat.analog >> 3) & 1)) { st->option_cursor--; sound_se_play_always(0xA9011300); }
+if (((pad_buttons[0].repeat.buttons >> 2) & 1) || ((pad_buttons[0].repeat.analog >> 2) & 1)) { st->option_cursor++; sound_se_play_always(0xA9011300); }
+if (st->option_cursor < 0) st->option_cursor = 0;
+if (st->option_cursor > pressed - 1) st->option_cursor = pressed - 1;
 rank = 0;
 for (i = 0; i < 4; i++) {
-if ((s8)st->unk_4 & (1 << i)) {
-if (rank == st->unk_34) st->unk_14 = 1 << i;
+if ((s8)st->options & (1 << i)) {
+if (rank == st->option_cursor) st->action = 1 << i;
 rank++;
 }
 }
-if (lbl_1_bss_960 == 2 && (st->unk_0 & 0x20) && st->unk_14 == 1 &&
-st->unk_30[st->unk_16] - 1 != st->unk_18) st->unk_14 = 8;
-if (st->unk_30[st->unk_16] - 1 == st->unk_18) st->unk_14 = 1;
+if (mode_current == 2 && (st->flags & 0x20) && st->action == 1 &&
+st->count[st->card] - 1 != st->cursor) st->action = 8;
+if (st->count[st->card] - 1 == st->cursor) st->action = 1;
 #if VERSION != VERSION_JPN
-if (MC_USED(lbl_1_bss_77380[st->unk_16][st->unk_18]) != 0 &&
-st->unk_18 < st->unk_30[st->unk_16] - 1) st->unk_14 = 8;
+if (MC_CORRUPT(memcard_files[st->card][st->cursor]) != 0 &&
+st->cursor < st->count[st->card] - 1) st->action = 8;
 #endif
-if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
+if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
 sound_se_play_always(0xA9011100);
-st->unk_1A = st->unk_16;
-st->unk_1C = st->unk_18;
-if (st->unk_14 == 4) st->unk_22 = 5;
-else if (st->unk_14 == 8) {
-st->unk_22 = 7;
-lbl_1_bss_7AB8C = 1;
+st->mark_card = st->card;
+st->mark_index = st->cursor;
+if (st->action == 4) st->state = 5;
+else if (st->action == 8) {
+st->state = 7;
+memcard_delete_cursor = 1;
 } else return 0;
-} else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+} else if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
 sound_se_play_always(0xA9011000);
-st->unk_22 = 4;
+st->state = 4;
 }
 break;
 }
 case 7:
-if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { lbl_1_bss_7AB8C = 0; sound_se_play_always(0xA9011300); }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { lbl_1_bss_7AB8C = 1; sound_se_play_always(0xA9011300); }
-if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) *(u8 *)(&lbl_1_bss_7AB8C) = 1;
-if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
-if (lbl_1_bss_7AB8C == 0) { sound_se_play_always(0xA9011100); return 0; }
+if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { memcard_delete_cursor = 0; sound_se_play_always(0xA9011300); }
+if (((pad_buttons[0].repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) { memcard_delete_cursor = 1; sound_se_play_always(0xA9011300); }
+if ((pad_buttons[0].pressed.buttons >> 9) & 1) *(u8 *)(&memcard_delete_cursor) = 1;
+if (((pad_buttons[0].pressed.buttons >> 8) & 1) || ((pad_buttons[0].pressed.buttons >> 9) & 1)) {
+if (memcard_delete_cursor == 0) { sound_se_play_always(0xA9011100); return 0; }
 sound_se_play_always(0xA9011000);
-st->unk_22 = 6;
+st->state = 6;
 }
 break;
 case 5:
-if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { st->unk_16 = 0; sound_se_play_always(0xA9011300); }
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { st->unk_16 = 1; sound_se_play_always(0xA9011300); }
-st->unk_18 = st->unk_30[st->unk_16] - 1;
-if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
-if (st->unk_16 != st->unk_1A || st->unk_18 != st->unk_1C) { sound_se_play_always(0xA9011100); return 0; }
-} else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
+if (((pad_buttons[0].repeat.buttons >> 1) & 1) || ((pad_buttons[0].repeat.analog >> 1) & 1)) { st->card = 1; sound_se_play_always(0xA9011300); }
+st->cursor = st->count[st->card] - 1;
+if ((pad_buttons[0].pressed.buttons >> 8) & 1) {
+if (st->card != st->mark_card || st->cursor != st->mark_index) { sound_se_play_always(0xA9011100); return 0; }
+} else if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
 sound_se_play_always(0xA9011000);
-st->unk_16 = st->unk_1A;
-st->unk_18 = st->unk_1C;
-st->unk_1A = -1;
-st->unk_1C = -1;
-st->unk_22 = 4;
+st->card = st->mark_card;
+st->cursor = st->mark_index;
+st->mark_card = -1;
+st->mark_index = -1;
+st->state = 4;
 }
 break;
 case 8:
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) st->unk_34--;
-if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) st->unk_34++;
-if (st->unk_34 < 0) st->unk_34 = 0;
-if (st->unk_34 > 1) st->unk_34 = 1;
+if (((pad_buttons[0].repeat.buttons >> 3) & 1) || ((pad_buttons[0].repeat.analog >> 3) & 1)) st->option_cursor--;
+if (((pad_buttons[0].repeat.buttons >> 2) & 1) || ((pad_buttons[0].repeat.analog >> 2) & 1)) st->option_cursor++;
+if (st->option_cursor < 0) st->option_cursor = 0;
+if (st->option_cursor > 1) st->option_cursor = 1;
 break;
 }
 return 2;
@@ -10194,7 +10179,7 @@ return 2;
 
 // the type 2, 4 and 5 groups are each ordered by time.
 
-void fn_1_BB974(void *unused) {
+void memcard_sort_files_by_type(void *unused) {
     s32 i;
     s32 j;
     s32 count;
@@ -10215,8 +10200,8 @@ void fn_1_BB974(void *unused) {
     McFileKey key2;
 
     for (card = 0; card < 2; card++) {
-        files = lbl_1_bss_77380[card];
-        keys = lbl_1_bss_7A39C[card];
+        files = memcard_files[card];
+        keys = memcard_file_keys[card];
 
         count = 0;
         for (i = 0; i < 127; i++) {
@@ -10322,28 +10307,28 @@ void fn_1_BB974(void *unused) {
 
 /* VIEWS */
 
-// Completes the pending memory-card operation and resets the card state when needed.
+// Free the save buffer of the file menu and close its bitmap cache.
 
-void fn_1_BC29C(void *unused) {
+void memcard_free_file_menu(void *unused) {
     (void)unused;
-    if (lbl_1_bss_7A380 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x2ad4));
-        lbl_1_bss_7A380 = 0;
+    if (memcard_menu_buffer != 0) {
+        alloc_free_to_heap(__OSCurrHeap, memcard_menu_buffer, "memcard.c", MC_LINE(0x2ad4));
+        memcard_menu_buffer = 0;
     }
-    if (lbl_1_bss_960 != 2) {
-        fn_1_1596DC(2);
-        fn_1_484CC(2);
+    if (mode_current != 2) {
+        bitmap_cache_close(2);
+        bitmap_destroy_heap(2);
     }
 }
 
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
-#define MSG(row) (lbl_1_data_3B74C[MC_ROW(row)][lbl_801A66B4])
+#define MSG(row) (memcard_captions[MC_ROW(row)][main_language])
 
 /* |sin| of the frame timer, scaled to a 16-bit angle */
 
-#define WAVE(shift) PPC_FABS(lbl_8006D188(lbl_1_bss_718BC << (shift)))
+#define WAVE(shift) PPC_FABS(mathutil_sin(memcard_file_menu_wave_frames << (shift)))
 
 /* top of list row i: rows are 19 units apart */
 
@@ -10351,65 +10336,65 @@ void fn_1_BC29C(void *unused) {
 
 /* the question above the Yes / No prompt */
 
-static void draw_question(const char *question) {
-    fn_1_4AEC0(1);
-    fn_1_4AEB4(1.5f);
-    fn_1_49410();
+static void memcard_draw_question(const char *question) {
+    font_set_furigana_markup(1);
+    font_set_furigana_offset_y(1.5f);
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_4954C(0.02f);
-    fn_1_495C8(9);
-    fn_1_496FC(320.0f, 220.0f);
-    fn_1_4966C(-1.0f, 8.0f);
-    fn_1_4A0D8(question);
-    fn_1_4AEC0(0);
-    fn_1_4AEB4(0.0f);
+    font_set_scale(0.75f, 0.75f);
+    font_set_z(0.02f);
+    font_set_align(9);
+    font_set_pos(320.0f, 220.0f);
+    font_set_spacing(-1.0f, 8.0f);
+    font_print(question);
+    font_set_furigana_markup(0);
+    font_set_furigana_offset_y(0.0f);
 }
 
 /* the Yes / No prompt drawn over the file list; the highlighted answer pulses */
 
-static void draw_confirm(f32 z) {
-    GXColor pulse = fn_800081C8((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
+static void memcard_draw_delete_confirm(f32 z) {
+    GXColor pulse = color_pulse((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
 
-    fn_1_49410();
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_4954C(z);
-    fn_1_495C8(9);
-    fn_1_496FC(288.0f, 270.0f);
-    fn_1_495C8(10);
-    if (lbl_1_bss_7AB8C == 0) {
-        fn_1_4D494();
-        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
-        fn_1_4AE0C("%s", MSG(39));
-        fn_1_4D4C8(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
+    font_reset();
+    font_set_scale(0.75f, 0.75f);
+    font_set_z(z);
+    font_set_align(9);
+    font_set_pos(288.0f, 270.0f);
+    font_set_align(10);
+    if (memcard_delete_cursor == 0) {
+        font_begin_highlight_bounds();
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
+        font_printf("%s", MSG(39));
+        font_draw_highlight(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
     } else {
-        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
-        fn_1_4AE0C("%s", MSG(39));
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
+        font_printf("%s", MSG(39));
     }
-    fn_1_496FC(352.0f, 270.0f);
-    fn_1_495C8(8);
-    if (lbl_1_bss_7AB8C == 0) {
-        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
-        fn_1_4AE0C("%s", MSG(40));
+    font_set_pos(352.0f, 270.0f);
+    font_set_align(8);
+    if (memcard_delete_cursor == 0) {
+        font_set_color((GXColor){0x70, 0x70, 0x70, 0x00});
+        font_set_add_color((GXColor){0x00, 0x00, 0x00, 0x00});
+        font_printf("%s", MSG(40));
     } else {
-        fn_1_4D494();
-        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
-        fn_1_4AE0C("%s", MSG(40));
-        fn_1_4D4C8(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
+        font_begin_highlight_bounds();
+        font_set_color((GXColor){0xFF, 0xFF, 0xFF, 0x00});
+        font_printf("%s", MSG(40));
+        font_draw_highlight(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
     }
-    draw_question(MSG(102));
+    memcard_draw_question(MSG(102));
 }
 
 /* bubble-sort both cards' listings (and their keys) by save time, oldest first */
 
-static inline void sort_listings(void) {
+static inline void memcard_sort_files_by_time(void) {
     McFile *files;
     McFileKey *keys;
     s32 card;
@@ -10420,8 +10405,8 @@ static inline void sort_listings(void) {
     s32 count;
 
     for (card = 0; card < 2; card++) {
-        files = lbl_1_bss_77380[card];
-        keys = lbl_1_bss_7A39C[card];
+        files = memcard_files[card];
+        keys = memcard_file_keys[card];
 
         count = 0;
         for (i = 0; i < 127; i++) {
@@ -10446,13 +10431,13 @@ static inline void sort_listings(void) {
 
 /* pulse a colour's red and green with the frame timer */
 
-static inline GXColor pulse_red_green(GXColor c) {
+static inline GXColor memcard_pulse_red_green(GXColor c) {
     c.r = 255.0 * WAVE(9);
     c.g = 255.0 * WAVE(9);
     return c;
 }
 
-void fn_1_BC310(McMenu *menu) {
+void memcard_draw_file_menu(McMenu *menu) {
     char text[VERSION_SELECT(0x104, 0xFC, 0x104)];
     FontDrawPacket packet;
     OSCalendarTime date;
@@ -10482,13 +10467,13 @@ void fn_1_BC310(McMenu *menu) {
 #endif
 
     busy = 0;
-    if (lbl_1_bss_716C8[0].unk_2 != 0xFF) {
+    if (memcard_slots[0].mode != 0xFF) {
         busy |= 1;
     }
-    if (lbl_1_bss_716C8[1].unk_2 != 0xFF) {
+    if (memcard_slots[1].mode != 0xFF) {
         busy |= 2;
     }
-    if (lbl_1_bss_71810.unk_2 != 0xFF) {
+    if (memcard_pending_request.mode != 0xFF) {
         busy |= 4;
     }
     if (busy) {
@@ -10497,7 +10482,7 @@ void fn_1_BC310(McMenu *menu) {
 
     state = menu->state;
     if (state == 2) {
-        lbl_1_bss_7A398 = fn_1_B8EDC(menu->card);
+        memcard_file_menu_space_warning = memcard_draw_space_warning(menu->card);
         return;
     }
     if (menu->hidden & 1) {
@@ -10509,9 +10494,9 @@ void fn_1_BC310(McMenu *menu) {
     if (state == 7) {
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_53BD8(&white, 320.0f, 240.0f, 300.0f, 200.0f, 0.021f);
+            sprite_draw_window(&white, 320.0f, 240.0f, 300.0f, 200.0f, 0.021f);
         }
-        draw_confirm(0.0204999987f);
+        memcard_draw_delete_confirm(0.0204999987f);
     }
 
     /* re-sort both cards' listings by time when the sort mode changes */
@@ -10519,15 +10504,15 @@ void fn_1_BC310(McMenu *menu) {
         menu->sort = menu->sort_request;
         switch (menu->sort) {
         default:
-            fn_1_BB974(menu);
+            memcard_sort_files_by_type(menu);
             break;
         case 1:
-            sort_listings();
+            memcard_sort_files_by_time();
             break;
         }
     }
 
-    list = lbl_1_bss_77380[menu->card];
+    list = memcard_files[menu->card];
     if (menu->card == 0) {
         top = &menu->top[0];
     } else {
@@ -10535,61 +10520,61 @@ void fn_1_BC310(McMenu *menu) {
     }
 
     /* header: the two slot tabs */
-    fn_1_49410();
-    fn_1_495FC();
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_495C8(0);
-    fn_1_4966C(-2.0f, 0.0f);
+    font_reset();
+    font_enable_shadow();
+    font_set_scale(0.75f, 0.75f);
+    font_set_align(0);
+    font_set_spacing(-2.0f, 0.0f);
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
-        fn_1_495C8(1);
-        fn_1_4966C(-1.0f, 0.0f);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
+        font_set_align(1);
+        font_set_spacing(-1.0f, 0.0f);
     }
-    if (lbl_801A66B4 != 5) {
-        fn_1_496FC(95.0f, 80.0f);
+    if (main_language != 5) {
+        font_set_pos(95.0f, 80.0f);
     } else {
-        fn_1_496FC(54.0f, 80.0f);
+        font_set_pos(54.0f, 80.0f);
     }
 #else
-    fn_1_496FC(54.0f, 80.0f);
+    font_set_pos(54.0f, 80.0f);
 #endif
     if (menu->card == 0) {
         GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-        fn_1_49514(yellow);
+        font_set_color(yellow);
     } else {
         GXColor grey = {0x80, 0x80, 0x80, 0x00};
-        fn_1_49514(grey);
+        font_set_color(grey);
     }
-    fn_1_4CF3C(73.0f, MSG(37));
+    font_printf_fit_width(73.0f, MSG(37));
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_496FC(203.0f, 80.0f);
+    if (main_language != 5) {
+        font_set_pos(203.0f, 80.0f);
     } else {
-        fn_1_496FC(164.0f, 80.0f);
+        font_set_pos(164.0f, 80.0f);
     }
 #else
-    fn_1_496FC(164.0f, 80.0f);
+    font_set_pos(164.0f, 80.0f);
 #endif
     if (menu->card == 1) {
         GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-        fn_1_49514(yellow);
+        font_set_color(yellow);
     } else {
         GXColor grey = {0x80, 0x80, 0x80, 0x00};
-        fn_1_49514(grey);
+        font_set_color(grey);
     }
-    fn_1_4CF3C(73.0f, MSG(38));
+    font_printf_fit_width(73.0f, MSG(38));
 #if VERSION != VERSION_JPN
-    fn_1_495C8(0);
+    font_set_align(0);
 #endif
-    fn_1_4955C(0.7f, 0.7f);
+    font_set_scale(0.7f, 0.7f);
 
     /* free space on the selected card */
 #if VERSION == VERSION_PAL
     if (menu->result[menu->card] == 0)
 #else
-    if (lbl_1_bss_716C8[menu->card].unk_1 == 0)
+    if (memcard_slots[menu->card].probe_result == 0)
 #endif
     {
         s32 blocks;
@@ -10600,174 +10585,174 @@ void fn_1_BC310(McMenu *menu) {
             } else if (menu->flags & 0x10) {
                 blocks = 3;
             } else if (menu->flags & 0x20) {
-                fn_1_154E34(&blocks);
+                rep_memcard_get_data(&blocks);
                 blocks = (blocks + 0x405F) & ~0x1FFF;
                 blocks = blocks / 0x2000;
                 if (blocks < 3) {
                     blocks = 3;
                 }
             }
-            fn_1_496FC(280.0f, 80.0f);
+            font_set_pos(280.0f, 80.0f);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(white);
+                font_set_color(white);
             }
-            if (lbl_1_bss_716C8[menu->card].freeBlocks >= 0) {
+            if (memcard_slots[menu->card].freeBlocks >= 0) {
 #if VERSION == VERSION_JPN
-                fn_1_4AE0C("%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)", blocks, lbl_1_bss_716C8[menu->card].freeBlocks);
+                font_printf("%d\203u\203\215\203b\203N\225K\227v(\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N)", blocks, memcard_slots[menu->card].freeBlocks);
 #else
-                fn_1_4CF3C(300.0f, MSG(110), blocks, lbl_1_bss_716C8[menu->card].freeBlocks);
+                font_printf_fit_width(300.0f, MSG(110), blocks, memcard_slots[menu->card].freeBlocks);
 #endif
             }
         } else {
-            fn_1_496FC(300.0f, 80.0f);
+            font_set_pos(300.0f, 80.0f);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(white);
+                font_set_color(white);
             }
-            if (lbl_1_bss_716C8[menu->card].freeBlocks >= 0) {
+            if (memcard_slots[menu->card].freeBlocks >= 0) {
 #if VERSION == VERSION_JPN
-                fn_1_4AE0C("\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N", lbl_1_bss_716C8[menu->card].freeBlocks);
+                font_printf("\213\363\202\253\227e\227\312 %d\203u\203\215\203b\203N", memcard_slots[menu->card].freeBlocks);
 #else
-                fn_1_4CF3C(300.0f, MSG(109), lbl_1_bss_716C8[menu->card].freeBlocks);
+                font_printf_fit_width(300.0f, MSG(109), memcard_slots[menu->card].freeBlocks);
 #endif
             }
         }
     }
 
-    fn_1_BE978(0x25, 0x46, 0x70, 0x23, (void *)&tab_on);
-    fn_1_BE978(0x93, 0x46, 0x70, 0x23, (void *)&tab_off);
+    memcard_draw_tab(0x25, 0x46, 0x70, 0x23, (void *)&tab_on);
+    memcard_draw_tab(0x93, 0x46, 0x70, 0x23, (void *)&tab_off);
     tab = menu->card == 0 ? &tab_on : &tab_off;
-    fn_1_BED04(0x25, 0x69, 0xDC, 0xD9, (void *)tab, menu->card);
-    fn_1_BF198(0x101, 0x69, 0x174, 0xD9, (void *)tab);
+    memcard_draw_frame_left(0x25, 0x69, 0xDC, 0xD9, (void *)tab, menu->card);
+    memcard_draw_frame_right(0x101, 0x69, 0x174, 0xD9, (void *)tab);
 
     /* a card error: show its message and nothing else */
     if (menu->result[menu->card] != 0) {
         ok = 0;
-        if (lbl_1_bss_716C8[menu->card].unk_1 != -1 && lbl_1_bss_716C8[menu->card].unk_1 != -3) {
+        if (memcard_slots[menu->card].probe_result != -1 && memcard_slots[menu->card].probe_result != -3) {
             ok = 1;
         }
         if (ok) {
-            fn_1_49410();
+            font_reset();
 #if VERSION != VERSION_JPN
-            if (lbl_801A66B4 != 5) {
-                fn_1_49590(0.5f);
-                fn_1_495B0(0x80000000);
+            if (main_language != 5) {
+                font_set_space_scale(0.5f);
+                font_enable_flags(0x80000000);
             }
 #endif
-            fn_1_495FC();
+            font_enable_shadow();
             {
                 GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                fn_1_49514(yellow);
+                font_set_color(yellow);
             }
-            fn_1_4955C(0.75f, 0.75f);
-            fn_1_496FC(333.0f, 215.0f);
-            fn_1_495C8(9);
-            fn_1_4966C(0.0f, 8.0f);
-            fn_1_4AEC0(1);
-            fn_1_4AEB4(1.5f);
+            font_set_scale(0.75f, 0.75f);
+            font_set_pos(333.0f, 215.0f);
+            font_set_align(9);
+            font_set_spacing(0.0f, 8.0f);
+            font_set_furigana_markup(1);
+            font_set_furigana_offset_y(1.5f);
 #if VERSION == VERSION_JPN
             if (menu->result[menu->card] == -2) {
-                fn_1_4AE0C(lbl_1_data_3B74C[71][lbl_801A66B4]);
+                font_printf(memcard_captions[71][main_language]);
             } else {
-                fn_1_4AE0C(lbl_1_data_3B74C[90][lbl_801A66B4]);
+                font_printf(memcard_captions[90][main_language]);
             }
 #else
             if (menu->result[menu->card] == -2) {
                 if (menu->card == 0) {
-                    fn_1_B5258((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    fn_1_B5258((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(38)));
                 }
-                fn_1_4AE0C(text);
+                font_printf(text);
             } else if (menu->result[menu->card] == -13 || menu->result[menu->card] == -126) {
                 if (menu->card == 0) {
-                    fn_1_B5258((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    fn_1_B5258((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(38)));
                 }
-                fn_1_4AE0C(text);
+                font_printf(text);
             } else if (menu->result[menu->card] == -6) {
                 if (menu->card == 0) {
-                    fn_1_B5258((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    fn_1_B5258((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(38)));
                 }
-                fn_1_4AE0C(text);
+                font_printf(text);
             } else {
                 if (menu->card == 0) {
-                    fn_1_B5258((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    fn_1_B5258((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(38)));
                 }
-                fn_1_4AE0C(text);
+                font_printf(text);
             }
 #endif
-            fn_1_4AEC0(0);
-            fn_1_4AEB4(0.0f);
+            font_set_furigana_markup(0);
+            font_set_furigana_offset_y(0.0f);
             return;
         }
     }
 
     /* no card in the slot */
     if (menu->card == 0) {
-        if (menu->unk_20[0] == 0 && menu->unk_1E[0] == 0) {
-            fn_1_49410();
+        if (menu->prev_card_present[0] == 0 && menu->card_present[0] == 0) {
+            font_reset();
 #if VERSION != VERSION_JPN
-            if (lbl_801A66B4 != 5) {
-                fn_1_49590(0.5f);
-                fn_1_495B0(0x80000000);
+            if (main_language != 5) {
+                font_set_space_scale(0.5f);
+                font_enable_flags(0x80000000);
             }
 #endif
-            fn_1_495FC();
+            font_enable_shadow();
             {
                 GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                fn_1_49514(yellow);
+                font_set_color(yellow);
             }
-            fn_1_4955C(0.75f, 0.75f);
-            fn_1_496FC(333.0f, 215.0f);
-            fn_1_495C8(9);
-            fn_1_4966C(0.0f, 8.0f);
-            fn_1_4AEC0(1);
-            fn_1_4AEB4(1.5f);
+            font_set_scale(0.75f, 0.75f);
+            font_set_pos(333.0f, 215.0f);
+            font_set_align(9);
+            font_set_spacing(0.0f, 8.0f);
+            font_set_furigana_markup(1);
+            font_set_furigana_offset_y(1.5f);
 #if VERSION == VERSION_JPN
-            fn_1_4AE0C(MSG(89));
+            font_printf(MSG(89));
 #else
-            fn_1_B5258((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(37)));
-            fn_1_4AE0C(text);
+            memcard_replace_text((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(37)));
+            font_printf(text);
 #endif
-            fn_1_4AEC0(0);
-            fn_1_4AEB4(0.0f);
+            font_set_furigana_markup(0);
+            font_set_furigana_offset_y(0.0f);
             return;
         }
     } else if (menu->card == 1) {
-        if (menu->unk_20[1] == 0 && menu->unk_1E[1] == 0) {
-            fn_1_49410();
+        if (menu->prev_card_present[1] == 0 && menu->card_present[1] == 0) {
+            font_reset();
 #if VERSION != VERSION_JPN
-            if (lbl_801A66B4 != 5) {
-                fn_1_49590(0.5f);
-                fn_1_495B0(0x80000000);
+            if (main_language != 5) {
+                font_set_space_scale(0.5f);
+                font_enable_flags(0x80000000);
             }
 #endif
-            fn_1_495FC();
+            font_enable_shadow();
             {
                 GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-                fn_1_49514(yellow);
+                font_set_color(yellow);
             }
-            fn_1_4955C(0.75f, 0.75f);
-            fn_1_496FC(333.0f, 215.0f);
-            fn_1_495C8(9);
-            fn_1_4966C(0.0f, 8.0f);
-            fn_1_4AEC0(1);
-            fn_1_4AEB4(1.5f);
+            font_set_scale(0.75f, 0.75f);
+            font_set_pos(333.0f, 215.0f);
+            font_set_align(9);
+            font_set_spacing(0.0f, 8.0f);
+            font_set_furigana_markup(1);
+            font_set_furigana_offset_y(1.5f);
 #if VERSION == VERSION_JPN
-            fn_1_4AE0C(MSG(89));
+            font_printf(MSG(89));
 #else
-            fn_1_B5258((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(38)));
-            fn_1_4AE0C(text);
+            memcard_replace_text((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(38)));
+            font_printf(text);
 #endif
-            fn_1_4AEC0(0);
-            fn_1_4AEB4(0.0f);
+            font_set_furigana_markup(0);
+            font_set_furigana_offset_y(0.0f);
             return;
         }
     }
@@ -10782,10 +10767,10 @@ void fn_1_BC310(McMenu *menu) {
     menu->count[0] = 0;
     menu->count[1] = 0;
     for (index = 0; index < 127; index++) {
-        if (lbl_1_bss_77380[0][index].size != 0) {
+        if (memcard_files[0][index].size != 0) {
             menu->count[0]++;
         }
-        if (lbl_1_bss_77380[1][index].size != 0) {
+        if (memcard_files[1][index].size != 0) {
             menu->count[1]++;
         }
     }
@@ -10793,9 +10778,9 @@ void fn_1_BC310(McMenu *menu) {
     menu->count[1]++;
 #endif
     first = *top;
-    fn_1_49614();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(1.0f);
+    font_disable_shadow();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(1.0f);
 
     for (i = 0; i < 10; i++) {
 #if VERSION != VERSION_JPN
@@ -10807,7 +10792,7 @@ void fn_1_BC310(McMenu *menu) {
             continue;
         }
 #if VERSION != VERSION_JPN
-        if (MC_USED(*file) != 0 && index < menu->count[menu->card] - 1) {
+        if (MC_CORRUPT(*file) != 0 && index < menu->count[menu->card] - 1) {
             if (menu->cursor == index) {
                 if (menu->state != 6) {
                     lit.r = 112.0 + (f64)(64.0 * WAVE(9));
@@ -10818,32 +10803,32 @@ void fn_1_BC310(McMenu *menu) {
                     GXColor grey = {0x70, 0x70, 0x70, 0x00};
                     lit = grey;
                 }
-                fn_1_BF600(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
+                memcard_draw_rect(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
             }
             {
                 GXColor pink = {0xA0, 0x80, 0x80, 0x00};
-                fn_1_49514(pink);
+                font_set_color(pink);
             }
-            fn_1_496FC(86.0f, ROW_Y(i));
-            fn_1_4CF3C(100.0f, MSG(111));
+            font_set_pos(86.0f, ROW_Y(i));
+            font_printf_fit_width(100.0f, MSG(111));
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_49514(white);
+                font_set_color(white);
             }
             if (file->type != 0) {
-                fn_1_495C8(9);
-                fn_1_496FC(73.0f, ROW_Y(i) + 8.399999999999999);
-                fn_1_4955C(0.99f, 0.9f);
-                fn_1_4AE0C("\x81\xA0");
-                fn_1_496FC(VERSION_SELECT(73.0f, 72.0f, 73.0f), ROW_Y(i) + 8.399999999999999);
-                fn_1_4955C(0.54f, 0.54f);
-                fn_1_4966C(-4.0f, 0.0f);
-                fn_1_4CF3C(16.0f, "%d", (file->size + 0x1FFF) >> 13);
-                fn_1_4966C(-2.0f, 0.0f);
-                fn_1_495C8(0);
-                fn_1_4955C(0.7f, 0.7f);
-                if (lbl_801A66B4 != 5) {
-                    fn_1_4966C(-1.0f, 0.0f);
+                font_set_align(9);
+                font_set_pos(73.0f, ROW_Y(i) + 8.399999999999999);
+                font_set_scale(0.99f, 0.9f);
+                font_printf("\x81\xA0");
+                font_set_pos(VERSION_SELECT(73.0f, 72.0f, 73.0f), ROW_Y(i) + 8.399999999999999);
+                font_set_scale(0.54f, 0.54f);
+                font_set_spacing(-4.0f, 0.0f);
+                font_printf_fit_width(16.0f, "%d", (file->size + 0x1FFF) >> 13);
+                font_set_spacing(-2.0f, 0.0f);
+                font_set_align(0);
+                font_set_scale(0.7f, 0.7f);
+                if (main_language != 5) {
+                    font_set_spacing(-1.0f, 0.0f);
                 }
             }
             continue;
@@ -10861,42 +10846,42 @@ void fn_1_BC310(McMenu *menu) {
         }
         if (menu->state == 5) {
             if (i + first == menu->count[menu->card] - 1) {
-                fn_1_BF600(0x40, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
+                memcard_draw_rect(0x40, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
                 {
                     GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
-                    fn_1_49514(yellow);
+                    font_set_color(yellow);
                 }
             } else if (menu->mark_index == index && menu->card == menu->mark_card) {
                 GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                fn_1_49514(cyan);
+                font_set_color(cyan);
             } else {
                 GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                fn_1_49514(grey);
+                font_set_color(grey);
             }
         } else if (menu->cursor == index) {
-            fn_1_BF600(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
+            memcard_draw_rect(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
             {
                 GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
-                fn_1_49514(yellow);
+                font_set_color(yellow);
             }
         } else {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(white);
+            font_set_color(white);
         }
 
 #if VERSION == VERSION_JPN
         file = &list[first] + i;
 #endif
         OSTicksToCalendarTime(OS_TIMER_CLOCK * (OSTime)file->time, &date);
-        fn_1_496FC(86.0f, ROW_Y(i));
+        font_set_pos(86.0f, ROW_Y(i));
         if (file->type == 2) {
-            fn_1_4955C(0.7f, 0.7f);
+            font_set_scale(0.7f, 0.7f);
             {
                 GXColor tint = {0xFF, 0xFF, 0xA0, 0xFF};
-                fn_1_49514(tint);
+                font_set_color(tint);
             }
-            fn_1_4CF3C(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(83));
-            if (lbl_1_bss_960 == 2) {
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(83));
+            if (mode_current == 2) {
                 ghost_a = file->info;
                 ghost_b = NULL;
             } else {
@@ -10904,146 +10889,146 @@ void fn_1_BC310(McMenu *menu) {
                 ghost_b = file->info;
             }
             if (ghost_a != NULL) {
-                fn_1_BF700(ghost_a->unk_0, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
-                fn_1_BFBF4(ghost_a->unk_1, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                fn_1_C023C(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->unk_0, ghost_a->unk_6, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
+                memcard_draw_car_icon(ghost_a->car_type, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
+                memcard_draw_course_name(ghost_a->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->car_type, ghost_a->is_custom, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
             }
             if (ghost_b != NULL) {
-                fn_1_BF700(ghost_b->unk_0, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
-                fn_1_BFBF4(ghost_b->unk_1, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                fn_1_C023C(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->unk_0, ghost_b->unk_4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
+                memcard_draw_car_icon(ghost_b->car_type, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
+                memcard_draw_course_name(ghost_b->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->car_type, ghost_b->is_custom, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
             }
         } else if (file->type == 4) {
             {
                 GXColor tint = {0xA0, 0xA0, 0xFF, 0xFF};
-                fn_1_49514(tint);
+                font_set_color(tint);
             }
-            fn_1_4955C(0.7f, 0.7f);
-            fn_1_4CF3C(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(82));
+            font_set_scale(0.7f, 0.7f);
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(82));
             if (file->info != NULL) {
-                packet = lbl_1_rodata_26F8;
+                packet = sprite_default_packet;
                 packet.x = VERSION_SELECT(190.0f, 220.0f, 190.0f);
                 packet.y = ROW_Y(i) - 1;
                 packet.z = 0.08f;
                 packet.scale_x = 0.3f;
                 packet.scale_y = 0.3f;
-                fn_1_4FC50(&packet, 5, 0x40, 0x40, file->info);
+                sprite_add_pixels(&packet, 5, 0x40, 0x40, file->info);
             }
         } else if (file->type == 5) {
-            fn_1_4955C(0.7f, 0.7f);
+            font_set_scale(0.7f, 0.7f);
             {
                 GXColor tint = {0xFF, 0xA0, 0xA0, 0xFF};
-                fn_1_49514(tint);
+                font_set_color(tint);
             }
-            fn_1_4CF3C(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(81));
-            key = &lbl_1_bss_7A39C[menu->card][index];
-            fn_1_C00EC(key->unk_1, key->unk_2, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) + 2, 0.55f);
-            fn_1_BFBF4(key->unk_0, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
+            font_printf_fit_width(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(81));
+            key = &memcard_file_keys[menu->card][index];
+            memcard_draw_mode_difficulty(key->race_mode, key->difficulty, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) + 2, 0.55f);
+            memcard_draw_course_name(key->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
         } else {
-            fn_1_4955C(0.7f, 0.7f);
-            fn_1_496FC(64.0f, ROW_Y(i));
+            font_set_scale(0.7f, 0.7f);
+            font_set_pos(64.0f, ROW_Y(i));
             if (!(menu->options & 1)) {
                 if ((menu->options & 4) && menu->state == 5) {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    fn_1_49514(white);
+                    font_set_color(white);
                 } else {
                     GXColor grey = {0x80, 0x80, 0x80, 0xFF};
-                    fn_1_49514(grey);
+                    font_set_color(grey);
                 }
             } else {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_49514(white);
+                font_set_color(white);
             }
 #if VERSION == VERSION_JPN
-            fn_1_4AE0C("\220V\213K\215\354\220\254");
+            font_printf("\220V\213K\215\354\220\254");
 #else
-            fn_1_4AE0C(MSG(106));
+            font_printf(MSG(106));
 #endif
         }
 
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_49514(white);
+            font_set_color(white);
         }
         if (file->type != 0) {
-            fn_1_495C8(9);
-            fn_1_496FC(73.0f, ROW_Y(i) + 8.399999999999999);
-            fn_1_4955C(0.99f, 0.9f);
-            fn_1_4AE0C("\x81\xA0");
-            fn_1_496FC(VERSION_SELECT(73.0f, 72.0f, 73.0f), ROW_Y(i) + 8.399999999999999);
-            fn_1_4955C(0.54f, 0.54f);
-            fn_1_4966C(VERSION_SELECT(-4.0f, -6.0f, -4.0f), 0.0f);
-            fn_1_4CF3C(VERSION_SELECT(16.0f, 13.0f, 16.0f), "%d", (file->size + 0x1FFF) >> 13);
-            fn_1_4966C(-2.0f, 0.0f);
-            fn_1_495C8(0);
-            fn_1_4955C(0.7f, 0.7f);
+            font_set_align(9);
+            font_set_pos(73.0f, ROW_Y(i) + 8.399999999999999);
+            font_set_scale(0.99f, 0.9f);
+            font_printf("\x81\xA0");
+            font_set_pos(VERSION_SELECT(73.0f, 72.0f, 73.0f), ROW_Y(i) + 8.399999999999999);
+            font_set_scale(0.54f, 0.54f);
+            font_set_spacing(VERSION_SELECT(-4.0f, -6.0f, -4.0f), 0.0f);
+            font_printf_fit_width(VERSION_SELECT(16.0f, 13.0f, 16.0f), "%d", (file->size + 0x1FFF) >> 13);
+            font_set_spacing(-2.0f, 0.0f);
+            font_set_align(0);
+            font_set_scale(0.7f, 0.7f);
 #if VERSION != VERSION_JPN
-            if (lbl_801A66B4 != 5) {
-                fn_1_4966C(-1.0f, 0.0f);
+            if (main_language != 5) {
+                font_set_spacing(-1.0f, 0.0f);
             }
 #endif
         }
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_49514(white);
+            font_set_color(white);
         }
-        fn_1_496FC(460.0f, ROW_Y(i) + 2);
-        fn_1_4955C(1.0f, 0.65f);
+        font_set_pos(460.0f, ROW_Y(i) + 2);
+        font_set_scale(1.0f, 0.65f);
         if (file->type != 0) {
-            fn_1_4CF3C(130.0f, "%04d/%02d/%02d %02d:%02d", date.year, date.mon + 1, date.mday, date.hour,
+            font_printf_fit_width(130.0f, "%04d/%02d/%02d %02d:%02d", date.year, date.mon + 1, date.mday, date.hour,
                        date.min);
         }
     }
 
     /* scroll arrows */
-    fn_1_49410();
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_495C8(0);
-    fn_1_49614();
+    font_set_scale(0.75f, 0.75f);
+    font_set_align(0);
+    font_disable_shadow();
     if (menu->count[menu->card] > 10) {
         if (*top != 0) {
-            fn_1_496FC(60.0 - (f64)(6.0 * WAVE(9)), (110.0 - (f64)(10.0 * WAVE(10))));
+            font_set_pos(60.0 - (f64)(6.0 * WAVE(9)), (110.0 - (f64)(10.0 * WAVE(10))));
             {
                 GXColor black = {0x00, 0x00, 0x00, 0x00};
 
-                fn_1_49514((pulse_red_green(black)));
+                font_set_color((memcard_pulse_red_green(black)));
             }
-            fn_1_4955C(0.5 * WAVE(9), 0.5f);
-            fn_1_4A0D8("\x81\xA3");
+            font_set_scale(0.5 * WAVE(9), 0.5f);
+            font_print("\x81\xA3");
         }
         if (*top != menu->count[menu->card] - 10) {
-            fn_1_496FC(60.0 + (f64)(6.0 * WAVE(9)), (320.0 + (f64)(10.0 * WAVE(10))));
+            font_set_pos(60.0 + (f64)(6.0 * WAVE(9)), (320.0 + (f64)(10.0 * WAVE(10))));
             {
                 GXColor black = {0x00, 0x00, 0x00, 0x00};
 
-                fn_1_49514((pulse_red_green(black)));
+                font_set_color((memcard_pulse_red_green(black)));
             }
-            fn_1_4955C(0.5 * WAVE(9), 0.5f);
-            fn_1_4953C(-0x8000);
-            fn_1_4A0D8("\x81\xA3");
+            font_set_scale(0.5 * WAVE(9), 0.5f);
+            font_set_rotation(-0x8000);
+            font_print("\x81\xA3");
         }
     }
 
-    fn_1_49410();
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_495FC();
+    font_enable_shadow();
     {
         GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
-        fn_1_49514(yellow);
+        font_set_color(yellow);
     }
-    fn_1_4955C(0.75f, 0.75f);
-    fn_1_495C8(0);
+    font_set_scale(0.75f, 0.75f);
+    font_set_align(0);
 
     /* the options panel of the selected file */
     if (menu->state == 6) {
@@ -11057,8 +11042,8 @@ void fn_1_BC310(McMenu *menu) {
             s32 panel_y = (menu->cursor - *top) * 19 + 120;
             s32 lit_panel;
 
-            fn_1_496FC(380.0f, panel_y);
-            if (lbl_1_bss_960 == 2 && ((menu->flags & 0x20) || (VERSION != VERSION_JPN && (menu->flags & 4)))) {
+            font_set_pos(380.0f, panel_y);
+            if (mode_current == 2 && ((menu->flags & 0x20) || (VERSION != VERSION_JPN && (menu->flags & 4)))) {
                 lit_panel = 1;
             } else {
                 lit_panel = 0;
@@ -11071,278 +11056,278 @@ void fn_1_BC310(McMenu *menu) {
                 lit.a = 0;
 #if VERSION == VERSION_JPN
                 if (lit_panel) {
-                    if (menu->option_lit & (1 << i)) {
-                        fn_1_BF600(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
+                    if (menu->action & (1 << i)) {
+                        memcard_draw_rect(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
                         {
                             GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            fn_1_49514(cyan);
+                            font_set_color(cyan);
                         }
                     } else {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                        fn_1_49514(grey);
+                        font_set_color(grey);
                     }
-                } else if (menu->option_lit & (1 << i)) {
-                    fn_1_BF600(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
+                } else if (menu->action & (1 << i)) {
+                    memcard_draw_rect(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
                     {
                         GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        fn_1_49514(cyan);
+                        font_set_color(cyan);
                     }
                 } else {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(white);
+                    font_set_color(white);
                 }
 #else
                 if (lit_panel) {
                     if (menu->count[menu->card] - 1 != menu->cursor) {
-                        if (menu->option_lit & (1 << i)) {
-                            fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
+                        if (menu->action & (1 << i)) {
+                            memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                             {
                                 GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                                fn_1_49514(cyan);
+                                font_set_color(cyan);
                             }
-                        } else if (MC_USED(lbl_1_bss_77380[menu->card][menu->cursor]) != 0 &&
+                        } else if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0 &&
                                    menu->cursor < menu->count[menu->card] - 1) {
                             GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                            fn_1_49514(grey);
-                        } else if (lbl_1_bss_960 == 2 && (menu->flags & 0x20)) {
+                            font_set_color(grey);
+                        } else if (mode_current == 2 && (menu->flags & 0x20)) {
                             GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                            fn_1_49514(grey);
+                            font_set_color(grey);
                         } else {
                             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                            fn_1_49514(white);
+                            font_set_color(white);
                         }
-                    } else if (menu->option_lit & (1 << i)) {
-                        fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
+                    } else if (menu->action & (1 << i)) {
+                        memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                         {
                             GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            fn_1_49514(cyan);
+                            font_set_color(cyan);
                         }
                     } else {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                        fn_1_49514(grey);
+                        font_set_color(grey);
                     }
                 } else
 #if VERSION == VERSION_PAL
                 if (menu->count[menu->card] - 1 != menu->cursor) {
-                    if (menu->option_lit & (1 << i)) {
-                        fn_1_BF600(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
+                    if (menu->action & (1 << i)) {
+                        memcard_draw_rect(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
                         {
                             GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                            fn_1_49514(cyan);
+                            font_set_color(cyan);
                         }
-                    } else if (MC_USED(lbl_1_bss_77380[menu->card][menu->cursor]) != 0) {
+                    } else if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0) {
                         GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                        fn_1_49514(grey);
+                        font_set_color(grey);
                     } else {
                         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                        fn_1_49514(white);
+                        font_set_color(white);
                     }
-                } else if (menu->option_lit & (1 << i)) {
-                    fn_1_BF600(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
+                } else if (menu->action & (1 << i)) {
+                    memcard_draw_rect(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
                     {
                         GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        fn_1_49514(cyan);
+                        font_set_color(cyan);
                     }
                 } else {
                     GXColor grey = {0x80, 0x80, 0x80, 0x00};
-                    fn_1_49514(grey);
+                    font_set_color(grey);
                 }
 #else
-                if (menu->option_lit & (1 << i)) {
-                    fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
+                if (menu->action & (1 << i)) {
+                    memcard_draw_rect(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                     {
                         GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
-                        fn_1_49514(cyan);
+                        font_set_color(cyan);
                     }
                 } else {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(white);
+                    font_set_color(white);
                 }
 #endif
 #endif
                 if (menu->options & (1 << i)) {
                     if ((1 << i) & 1) {
                         #if VERSION == VERSION_PAL
-                        fn_1_4CF3C(75.0f, "%s\n", MSG(90));
+                        font_printf_fit_width(75.0f, "%s\n", MSG(90));
 #else
-                        fn_1_4AE0C("%s\n", MSG(90));
+                        font_printf("%s\n", MSG(90));
 #endif
                     } else if ((1 << i) & 2) {
                         #if VERSION == VERSION_PAL
-                        fn_1_4CF3C(75.0f, "%s\n", MSG(91));
+                        font_printf_fit_width(75.0f, "%s\n", MSG(91));
 #else
-                        fn_1_4AE0C("%s\n", MSG(91));
+                        font_printf("%s\n", MSG(91));
 #endif
                     } else if ((1 << i) & 4) {
                         #if VERSION == VERSION_PAL
-                        fn_1_4CF3C(75.0f, "%s\n", MSG(92));
+                        font_printf_fit_width(75.0f, "%s\n", MSG(92));
 #else
-                        fn_1_4AE0C("%s\n", MSG(92));
+                        font_printf("%s\n", MSG(92));
 #endif
                     } else if ((1 << i) & 8) {
 #if VERSION == VERSION_JPN
-                        fn_1_4AE0C("%s\n", MSG(93));
+                        font_printf("%s\n", MSG(93));
 #else
-                        fn_1_4CF3C(VERSION_SELECT(53.0f, 75.0f, 53.0f), "%s\n", MSG(93));
+                        font_printf_fit_width(VERSION_SELECT(53.0f, 75.0f, 53.0f), "%s\n", MSG(93));
 #endif
                     }
                     y += 18;
                 }
             }
-            fn_1_BF520(0x174, panel_y - 6, VERSION_SELECT(0x44, 90, 0x44), shown * 18 + 12, (void *)&frame);
+            memcard_draw_frame(0x174, panel_y - 6, VERSION_SELECT(0x44, 90, 0x44), shown * 18 + 12, (void *)&frame);
         }
     }
 
     /* scroll bar */
-    fn_1_BFE20(0x268, 0x70, 0.07f, 16.0f, 204.0f, (f32)*top / menu->count[menu->card],
+    memcard_draw_scroll_bar(0x268, 0x70, 0.07f, 16.0f, 204.0f, (f32)*top / menu->count[menu->card],
                10.0f / menu->count[menu->card]);
 
     /* details of the file under the cursor */
 #if VERSION != VERSION_JPN
-    if (MC_USED(lbl_1_bss_77380[menu->card][menu->cursor]) != 0 &&
+    if (MC_CORRUPT(memcard_files[menu->card][menu->cursor]) != 0 &&
         menu->cursor < menu->count[menu->card] - 1) {
-        fn_1_BF520(0x26, 0x14A, 0x24E, 0x50, (void *)&frame);
-        fn_1_49410();
+        memcard_draw_frame(0x26, 0x14A, 0x24E, 0x50, (void *)&frame);
+        font_reset();
 #if VERSION != VERSION_JPN
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
-            fn_1_495B0(0x80000000);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
+            font_enable_flags(0x80000000);
         }
 #endif
-        fn_1_495FC();
+        font_enable_shadow();
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(white);
+            font_set_color(white);
         }
-        fn_1_4955C(0.75f, 0.75f);
-        fn_1_495C8(0);
-        fn_1_496FC(64.0f, 340.0f);
-        fn_1_4AE0C("%s\n", MSG(112));
+        font_set_scale(0.75f, 0.75f);
+        font_set_align(0);
+        font_set_pos(64.0f, 340.0f);
+        font_printf("%s\n", MSG(112));
     } else
 #endif
     {
-        fn_1_BF520(0x26, 0x14A, 0x24E, 0x50, (void *)&frame);
-        fn_1_49410();
+        memcard_draw_frame(0x26, 0x14A, 0x24E, 0x50, (void *)&frame);
+        font_reset();
 #if VERSION != VERSION_JPN
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
-            fn_1_495B0(0x80000000);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
+            font_enable_flags(0x80000000);
         }
 #endif
-        fn_1_495FC();
+        font_enable_shadow();
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(white);
+            font_set_color(white);
         }
-        fn_1_4955C(0.75f, 0.75f);
-        fn_1_495C8(0);
-        fn_1_496FC(VERSION_SELECT(64.0f, 54.0f, 64.0f), 340.0f);
-        if (lbl_1_bss_77380[menu->card][menu->cursor].type == 2) {
-            if (lbl_1_bss_960 == 2) {
-                ghost_a = lbl_1_bss_77380[menu->card][menu->cursor].info;
+        font_set_scale(0.75f, 0.75f);
+        font_set_align(0);
+        font_set_pos(VERSION_SELECT(64.0f, 54.0f, 64.0f), 340.0f);
+        if (memcard_files[menu->card][menu->cursor].type == 2) {
+            if (mode_current == 2) {
+                ghost_a = memcard_files[menu->card][menu->cursor].info;
                 ghost_b = NULL;
             } else {
                 ghost_a = NULL;
-                ghost_b = lbl_1_bss_77380[menu->card][menu->cursor].info;
+                ghost_b = memcard_files[menu->card][menu->cursor].info;
             }
 #if VERSION == VERSION_PAL
-            fn_1_4CF3C(100.0f, MSG(83));
+            font_printf_fit_width(100.0f, MSG(83));
 #else
-            fn_1_4AE0C("%s\n", MSG(83));
+            font_printf("%s\n", MSG(83));
 #endif
             if (ghost_a != NULL) {
-                fn_1_BF700(ghost_a->unk_0, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-                fn_1_BF9C4(ghost_a->unk_1, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                fn_1_BFCF8(ghost_a->unk_2, ghost_a->unk_3, ghost_a->unk_4, 0x214, 0x176, 1.0f, 0.0600000024f);
-                if (lbl_1_bss_960 == 2) {
-                    fn_1_C0374(0x214, 0x160, 0.6f, ghost_a->unk_0, ghost_a->unk_6, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
-                } else if (ghost_a->unk_0 >= 0x29 && ghost_a->unk_6 != 0) {
-                    fn_1_1358BC(0x214, 0x160, 10, ghost_a->unk_0, 0.65f, 0.65f,
-                                lbl_801A66B4, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
+                memcard_draw_car_icon(ghost_a->car_type, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+                memcard_draw_course_title(ghost_a->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
+                memcard_draw_time(ghost_a->min, ghost_a->sec, ghost_a->ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                if (mode_current == 2) {
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car_type, ghost_a->is_custom, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
+                } else if (ghost_a->car_type >= 0x29 && ghost_a->is_custom != 0) {
+                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_a->car_type, 0.65f, 0.65f,
+                                main_language, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
                 } else {
-                    fn_1_135D7C(0x214, 0x160, 10, ghost_a->unk_0, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
                 }
             }
             if (ghost_b != NULL) {
-                fn_1_BF700(ghost_b->unk_0, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-                fn_1_BF9C4(ghost_b->unk_1, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                fn_1_BFCF8(ghost_b->unk_24, ghost_b->unk_25, ghost_b->unk_26, 0x214, 0x176, 1.0f, 0.0600000024f);
-                if (lbl_1_bss_960 == 2) {
-                    fn_1_C0374(0x214, 0x160, 0.6f, ghost_b->unk_0, ghost_b->unk_4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
-                } else if (ghost_b->unk_0 >= 0x29 && ghost_b->unk_4 != 0) {
-                    fn_1_1358BC(0x214, 0x160, 10, ghost_b->unk_0, 0.65f, 0.65f,
-                                lbl_801A66B4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
+                memcard_draw_car_icon(ghost_b->car_type, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+                memcard_draw_course_title(ghost_b->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
+                memcard_draw_time(ghost_b->min, ghost_b->sec, ghost_b->ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                if (mode_current == 2) {
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car_type, ghost_b->is_custom, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
+                } else if (ghost_b->car_type >= 0x29 && ghost_b->is_custom != 0) {
+                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_b->car_type, 0.65f, 0.65f,
+                                main_language, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
                 } else {
-                    fn_1_135D7C(0x214, 0x160, 10, ghost_b->unk_0, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
                 }
             }
-        } else if (lbl_1_bss_77380[menu->card][menu->cursor].type == 4) {
-            if (lbl_1_bss_77380[menu->card][menu->cursor].info != NULL) {
-                packet = lbl_1_rodata_26F8;
+        } else if (memcard_files[menu->card][menu->cursor].type == 4) {
+            if (memcard_files[menu->card][menu->cursor].info != NULL) {
+                packet = sprite_default_packet;
                 packet.x = 308.0f;
                 packet.y = 337.0f;
                 packet.z = 0.0600000024f;
                 packet.scale_x = 1.0714285f;
                 packet.scale_y = 1.0714285f;
-                fn_1_4FC50(&packet, 5, 0x40, 0x40, lbl_1_bss_77380[menu->card][menu->cursor].info);
+                sprite_add_pixels(&packet, 5, 0x40, 0x40, memcard_files[menu->card][menu->cursor].info);
 #if VERSION == VERSION_PAL
-                fn_1_4CF3C(150.0f, MSG(82));
+                font_printf_fit_width(150.0f, MSG(82));
 #else
-                fn_1_4AE0C(MSG(82));
+                font_printf(MSG(82));
 #endif
             }
-        } else if (lbl_1_bss_77380[menu->card][menu->cursor].type == 5) {
+        } else if (memcard_files[menu->card][menu->cursor].type == 5) {
 #if VERSION == VERSION_PAL
-            fn_1_4CF3C(100.0f, MSG(81));
+            font_printf_fit_width(100.0f, MSG(81));
 #else
-            fn_1_4AE0C(MSG(81));
+            font_printf(MSG(81));
 #endif
-            key = &lbl_1_bss_7A39C[menu->card][menu->cursor];
-            fn_1_BF9C4(key->unk_0, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-            fn_1_BF700(key->unk_3, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-            if (lbl_1_bss_960 == 2) {
-                fn_1_C0374(0x214, 0x172, 0.6f, key->unk_3, key->unk_4, key->unk_5, key->unk_6, key->unk_7, 0.0600000024f);
-            } else if (key->unk_3 >= 0x29 && key->unk_4 != 0) {
-                fn_1_1358BC(0x214, 0x172, 10, key->unk_3, 0.65f, 0.65f,
-                            lbl_801A66B4, key->unk_5, key->unk_6, key->unk_7, 0.0600000024f);
+            key = &memcard_file_keys[menu->card][menu->cursor];
+            memcard_draw_course_title(key->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
+            memcard_draw_car_icon(key->car_type, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+            if (mode_current == 2) {
+                memcard_draw_detail_car_name(0x214, 0x172, 0.6f, key->car_type, key->is_custom, key->body_id, key->cockpit_id, key->booster_id, 0.0600000024f);
+            } else if (key->car_type >= 0x29 && key->is_custom != 0) {
+                sels_disp_car_name_by_parts(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f,
+                            main_language, key->body_id, key->cockpit_id, key->booster_id, 0.0600000024f);
             } else {
-                fn_1_135D7C(0x214, 0x172, 10, key->unk_3, 0.65f, 0.65f, lbl_801A66B4, 0, 0, 0.0600000024f);
+                sels_disp_car_name_z(0x214, 0x172, 10, key->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
             }
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {
                 {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    fn_1_49514(white);
+                    font_set_color(white);
                 }
 #if VERSION == VERSION_JPN
-                fn_1_4AE0C("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
+                font_printf("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
 #else
-                fn_1_4AE0C(MSG(107));
+                font_printf(MSG(107));
 #endif
             } else {
                 {
                     GXColor grey = {0x80, 0x80, 0x80, 0xFF};
-                    fn_1_49514(grey);
+                    font_set_color(grey);
                 }
 #if VERSION == VERSION_JPN
-                fn_1_4AE0C("\220V\213K\202\311\203t\203@\203C\203\213\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B");
+                font_printf("\220V\213K\202\311\203t\203@\203C\203\213\215\354\220\254\202\305\202\253\202\334\202\271\202\361\201B");
 #else
-                fn_1_4AE0C(MSG(108));
+                font_printf(MSG(108));
 #endif
             }
         } else {
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_49514(white);
+                font_set_color(white);
             }
 #if VERSION == VERSION_JPN
-            fn_1_4AE0C("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
+            font_printf("\220V\213K\202\311\203t\203@\203C\203\213\202\360\215\354\220\254\202\265\202\334\202\267\201B");
 #else
-            fn_1_4AE0C(MSG(107));
+            font_printf(MSG(107));
 #endif
         }
     }
-    lbl_1_bss_718BC++;
+    memcard_file_menu_wave_frames++;
 }
 
 
@@ -11354,7 +11339,7 @@ void fn_1_BC310(McMenu *menu) {
 
 /* Draws a 3x2 sliced frame: corner tiles of 8 pixels, stretched middle. */
 
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
+void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     s32 w;
     s32 h;
     s32 right;
@@ -11370,7 +11355,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     if (h < 0) {
         h = 0;
     }
-    pkt = lbl_1_rodata_26F8;
+    pkt = sprite_default_packet;
     pkt.image = 12;
     pkt.color_add = *color;
     pkt.z = 0.11f;
@@ -11383,7 +11368,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.y = y;
     pkt.scale_x = 0.33333334f;
     pkt.scale_y = 0.33333334f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     pkt.u0 = 0.33333334f;
     pkt.u1 = 0.6666667f;
@@ -11395,7 +11380,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.scale_y = 0.33333334f;
     scaleW = w / 8.0f;
     pkt.scale_x *= scaleW;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     pkt.u0 = 0.6666667f;
     pkt.u1 = 1.0f;
@@ -11406,7 +11391,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.y = y;
     pkt.scale_x = 0.33333334f;
     pkt.scale_y = 0.33333334f;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     pkt.u0 = 0.0f;
     pkt.u1 = 0.33333334f;
@@ -11418,7 +11403,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.scale_y = 0.33333334f;
     scaleH = h / 8.0f;
     pkt.scale_y *= scaleH;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     pkt.u0 = 0.33333334f;
     pkt.u1 = 0.6666667f;
@@ -11430,7 +11415,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.scale_y = 0.33333334f;
     pkt.scale_x *= scaleW;
     pkt.scale_y *= scaleH;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 
     pkt.u0 = 0.6666667f;
     pkt.u1 = 1.0f;
@@ -11441,7 +11426,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.scale_x = 0.33333334f;
     pkt.scale_y = 0.33333334f;
     pkt.scale_y *= scaleH;
-    fn_1_4F734(&pkt);
+    SprToBuf(&pkt);
 }
 
 
@@ -11449,10 +11434,10 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
  * through a helper keeps retail's operand order. */
 
 
-/* Draws a nine-slice style frame: top edge, left edge, bottom edge, then the
- * two halves of the right edge, then the interior fill. */
+/* Draws a nine-slice style frame: left edge, bottom-left corner, bottom edge, then the
+ * two halves of the top edge, then the interior fill. */
 
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
+void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     f32 inner_w;
     f32 half_w;
     FontDrawPacket packet;
@@ -11468,7 +11453,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     if (inner_height < 0) {
         inner_height = 0;
     }
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 0xC;
     packet.color_add = *color;
     packet.z = 0.11f;
@@ -11481,7 +11466,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     packet.y = y;
     packet.scale_x = 0.33333334f;
     packet.scale_y *= inner_height / 8.0f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     bottom = y + inner_height;
     packet.u0 = 0.0f;
@@ -11492,7 +11477,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     packet.y = bottom;
     packet.scale_x = 0.33333334f;
     packet.scale_y = 0.33333334f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     packet.scale_x = 0.33333334f;
     packet.u0 = 0.33333334f;
@@ -11504,7 +11489,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     inner_w = inner_width / 8.0f;
     packet.scale_y = 0.33333334f;
     packet.scale_x *= inner_w;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     packet.u0 = 0.33333334f;
     packet.u1 = 0.6666667f;
@@ -11521,7 +11506,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     packet.scale_y = 0.33333334f;
     half_w = (inner_width + 8) / 8.0f / 2.0f;
     packet.scale_x *= half_w;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     packet.u0 = 0.33333334f;
     packet.u1 = 0.6666667f;
@@ -11536,7 +11521,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     packet.scale_x = 0.33333334f;
     packet.scale_y = 0.33333334f;
     packet.scale_x *= half_w;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
     packet.scale_x = 0.33333334f;
     packet.scale_y = 0.33333334f;
@@ -11549,7 +11534,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     packet.scale_x *= inner_w;
     packet.scale_y *= (inner_height - 8) / 8.0f;
     packet.z = 0.11f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 }
 
 #undef GAME_MAIN_REL_MEMCARD_TYPES_H
@@ -11557,12 +11542,12 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
 /* VIEWS */
 
 
-void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
+void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color)
 {
-	s32 w = a2 - 8;
-	s32 x0 = a0;
-	s32 y0 = a1;
-	s32 h = a3 - 16;
+	s32 w = frame_width - 8;
+	s32 x0 = frame_x;
+	s32 y0 = frame_y;
+	s32 h = frame_height - 16;
 	f32 ws, hs;
 	FontDrawPacket p;
 
@@ -11572,10 +11557,10 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	if (h < 0) {
 		h = 0;
 	}
-	p = lbl_1_rodata_26F8;
+	p = sprite_default_packet;
 
 	p.image = 12;
-	p.color_add = *a4;
+	p.color_add = *frame_color;
 	p.z = 0.11f;
 	p.scale_x = 0.33333334;
 	p.u0 = 0.33333334;
@@ -11587,7 +11572,7 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.scale_y = 0.33333334;
 	ws = w / 8.0f;
 	p.scale_x *= ws;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 
 	w = x0 + w;
 	p.u0 = 0.6666667;
@@ -11598,7 +11583,7 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.y = y0;
 	p.scale_x = 0.33333334;
 	p.scale_y = 0.33333334;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 
 	p.u0 = 0.6666667;
 	p.u1 = 1.0;
@@ -11610,7 +11595,7 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.scale_x = 0.33333334;
 	hs = h / 8.0f;
 	p.scale_y *= hs;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 
 	h = (((y0) + (8)) + h);
 	p.u0 = 0.6666667;
@@ -11621,7 +11606,7 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.y = h;
 	p.scale_x = 0.33333334;
 	p.scale_y = 0.33333334;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 
 	p.scale_x = 0.33333334;
 	p.u0 = 0.33333334;
@@ -11634,7 +11619,7 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.y = h;
 	p.scale_y = 0.33333334;
 	p.scale_x *= ws;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 
 	p.scale_x = 0.33333334;
 	p.scale_y = 0.33333334;
@@ -11646,60 +11631,60 @@ void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, GXColor *a4)
 	p.y = (y0 + 8);
 	p.scale_x *= ws;
 	p.scale_y *= hs;
-	fn_1_4F734(&p);
+	SprToBuf(&p);
 }
 
 
-void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4) {
-    FontDrawPacket loc_8;
+void memcard_draw_frame(s32 x, s32 y, s32 width, s32 height, u32 *tint) {
+    FontDrawPacket packet;
 
-    loc_8 = lbl_1_rodata_26F8;
-    loc_8.image = 0xC;
-    loc_8.color_add = *(GXColor *)arg4;
-    loc_8.z = 0.07f;
-    loc_8.x = arg0;
-    loc_8.y = arg1;
-    fn_1_50164(&loc_8, arg2, arg3, 8.0f, 8.0f);
+    packet = sprite_default_packet;
+    packet.image = 0xC;
+    packet.color_add = *(GXColor *)tint;
+    packet.z = 0.07f;
+    packet.x = x;
+    packet.y = y;
+    sprite_draw_nine_slice(&packet, width, height, 8.0f, 8.0f);
 }
 
-void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial) {
+void memcard_draw_rect(s32 x, s32 y, s32 width, s32 height, u32 *color, f32 z) {
     FontDrawPacket data;
     f32 oneEighth;
 
-    data = lbl_1_rodata_26F8;
+    data = sprite_default_packet;
     data.image = 0xC;
-    data.color_add = *(GXColor *)source;
-    data.z = initial;
-    data.x = a;
-    data.y = b;
+    data.color_add = *(GXColor *)color;
+    data.z = z;
+    data.x = x;
+    data.y = y;
     data.u0 = 0.3333333432674408f;
     data.u1 = 0.6666666865348816f;
     data.v0 = 0.3333333432674408f;
     data.v1 = 0.6666666865348816f;
     oneEighth = 0.125f;
-    data.scale_x = 0.3333333432674408f * c * oneEighth;
-    data.scale_y = 0.3333333432674408f * d * oneEighth;
-    fn_1_4F734(&data);
+    data.scale_x = 0.3333333432674408f * width * oneEighth;
+    data.scale_y = 0.3333333432674408f * height * oneEighth;
+    SprToBuf(&data);
 }
 
 /* VIEWS */
 
-void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z) {
+void memcard_draw_car_icon(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 scale_y, f32 z) {
     FontDrawPacket packet;
     s32 n;
     s32 col;
     s32 row;
-    s16 state = lbl_1_bss_960;
+    s16 state = mode_current;
 
     if (state != 12 && (u16)(state - 2) > 1) {
         return;
     }
-    if (state == 2 && fn_1_485A8(0x97) == 0) {
+    if (state == 2 && bitmap_is_loaded(0x97) == 0) {
         return;
     }
     n = index >= 41 ? 41 : index;
-    packet = lbl_1_rodata_26F8;
-    if (lbl_1_bss_960 == 3 || lbl_1_bss_960 == 12) {
+    packet = sprite_default_packet;
+    if (mode_current == 3 || mode_current == 12) {
         packet.image = 0x9012;
     } else {
         packet.image = VERSION_SELECT(0x973A, 0x973A, 0x9739);
@@ -11724,7 +11709,7 @@ void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 sc
         packet.x = packet.x + ((cell % 2) * 38);
         packet.y = packet.y + ((cell / 2) * 38);
     }
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 }
 
 
@@ -11744,127 +11729,127 @@ static const f32 C_5DC = 2.0f;
 
 static const f32 C_5E0 = 38.0f;
 
-void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
+void memcard_draw_course_title(s32 course, s32 x, s32 y, f32 text_scale, f32 z) {
     f32 size;
-    f32 temp;
+    f32 font_scale;
 
-    size = C_5D4 * arg3;
-    fn_1_49410();
+    size = C_5D4 * text_scale;
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(C_23C);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(C_23C);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_494DC(8);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(C_1C8);
-    fn_1_495B0(0x80000000);
-    fn_1_495C8(1);
-    temp = size / C_5D8;
-    fn_1_4955C(temp, temp);
-    fn_1_4966C(C_5DC, C_1C8);
-    fn_1_496FC(arg1, arg2);
-    fn_1_4954C(arg4);
-    fn_1_4A0D8(lbl_1_data_2AA24[lbl_1_data_2B0D4[arg0]]);
+    font_set_type(8);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(C_1C8);
+    font_enable_flags(0x80000000);
+    font_set_align(1);
+    font_scale = size / C_5D8;
+    font_set_scale(font_scale, font_scale);
+    font_set_spacing(C_5DC, C_1C8);
+    font_set_pos(x, y);
+    font_set_z(z);
+    font_print(background_venue_names[background_index_by_course[course]]);
 
-    size = C_540 * arg3;
-    fn_1_49410();
+    size = C_540 * text_scale;
+    font_reset();
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(C_23C);
-        fn_1_495B0(0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(C_23C);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(C_1E0);
-    fn_1_495B0(0x80000000);
-    fn_1_495C8(1);
-    fn_1_4966C(C_5DC, C_1C8);
-    temp = size / C_5D8;
-    fn_1_4955C(temp, temp);
-    size = C_5E0 * arg3;
-    fn_1_496FC(arg1, arg2 + size);
-    fn_1_4954C(arg4);
-    fn_1_4A0D8(lbl_1_data_2BD54[arg0][lbl_801A66B4]);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(C_1E0);
+    font_enable_flags(0x80000000);
+    font_set_align(1);
+    font_set_spacing(C_5DC, C_1C8);
+    font_scale = size / C_5D8;
+    font_set_scale(font_scale, font_scale);
+    size = C_5E0 * text_scale;
+    font_set_pos(x, y + size);
+    font_set_z(z);
+    font_print(background_course_names_by_language[course][main_language]);
 }
 
 /* VIEWS */
 
 /* parameter order from the callers (BC310 passes the two ints in r4/r5 and the floats in f1/f2) */
-void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2)
+void memcard_draw_course_name(s32 course, s32 x, s32 y, f32 text_scale, f32 z)
 {
     GXColor color = {0xB0, 0xFF, 0xB0, 0x00};
 
-    fn_1_49514(&color);
+    font_set_color(&color);
 
-    fn_1_4955C(16.0f * arg1 / 24.0f, 16.0f * arg1 / 24.0f);
+    font_set_scale(16.0f * text_scale / 24.0f, 16.0f * text_scale / 24.0f);
 
-    fn_1_496FC(arg3, arg4);
+    font_set_pos(x, y);
 
-    fn_1_4954C(arg2);
+    font_set_z(z);
 
-    fn_1_4CE48(VERSION_SELECT(100.0f, 70.0f, 100.0f),
-               (const char *)lbl_1_data_2BD54[arg0][lbl_801A66B4]);
+    font_print_fit_width(VERSION_SELECT(100.0f, 70.0f, 100.0f),
+               (const char *)background_course_names_by_language[course][main_language]);
 }
 
 /* VIEWS */
-void fn_1_BFCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6) {
-    fn_1_49410();
+void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f32 z) {
+    font_reset();
 
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0((s32)0x80000000);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags((s32)0x80000000);
     }
 #endif
 
-    fn_1_494DC(6);
-    fn_1_495B0((s32)0x80000000);
-    fn_1_495C8(1);
-    fn_1_4955C(0.9f * arg5, (1.2 * arg5));
-    fn_1_4966C(2.0f, 0.0f);
-    fn_1_496FC(arg3, arg4);
-    fn_1_4954C(arg6);
-    fn_1_4AE0C("%02d'%02d\"%03d", arg0, arg1, arg2);
+    font_set_type(6);
+    font_enable_flags((s32)0x80000000);
+    font_set_align(1);
+    font_set_scale(0.9f * text_scale, (1.2 * text_scale));
+    font_set_spacing(2.0f, 0.0f);
+    font_set_pos(x, y);
+    font_set_z(z);
+    font_printf("%02d'%02d\"%03d", min, sec, ms);
 }
 
 /* VIEWS */
 
 #define CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
 
-#define X (4.0f + v30 * CLAMP01(arg5))
+#define X (4.0f + track_height * CLAMP01(scroll_ratio))
 
-void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scroll_ratio, f32 visible_ratio) {
     FontDrawPacket dst;
-    s32 i0;
-    s32 i1;
-    f32 v31;
-    f32 v30;
-    f32 v2;
-    f32 v6;
+    s32 bar_left;
+    s32 bar_top;
+    f32 track_bottom;
+    f32 track_height;
+    f32 thumb_height;
+    f32 thumb_offset;
 
-    i0 = arg0;
-    i1 = arg1;
-    v31 = arg4 - 4.0f;
-    v30 = v31 - 4.0f;
-    dst = lbl_1_rodata_26F8;
+    bar_left = x;
+    bar_top = y;
+    track_bottom = height - 4.0f;
+    track_height = track_bottom - 4.0f;
+    dst = sprite_default_packet;
     dst.image = 12;
-    dst.x = (s16)i0;
-    dst.y = (s16)i1;
-    dst.z = arg2;
+    dst.x = (s16)bar_left;
+    dst.y = (s16)bar_top;
+    dst.z = z;
     dst.flags = 6;
-    fn_1_50190(&dst, arg3, arg4, 7.0f, 7.0f, 7.0f, 7.0f);
+    sprite_draw_nine_slice_margins(&dst, width, height, 7.0f, 7.0f, 7.0f, 7.0f);
 
-    v2 = v30 * CLAMP01(arg6);
-    dst = lbl_1_rodata_26F8;
+    thumb_height = track_height * CLAMP01(visible_ratio);
+    dst = sprite_default_packet;
     dst.image = 0;
-    dst.x = (s16)i0;
-    v6 = (X < 4.0f) ? 4.0f : ((X > (v31 - v2)) ? (v31 - v2) : X);
-    dst.y = (s16)i1 + v6;
-    dst.z = arg2 - 0.01f;
+    dst.x = (s16)bar_left;
+    thumb_offset = (X < 4.0f) ? 4.0f : ((X > (track_bottom - thumb_height)) ? (track_bottom - thumb_height) : X);
+    dst.y = (s16)bar_top + thumb_offset;
+    dst.z = z - 0.01f;
     dst.flags = 6;
-    fn_1_50164(&dst, 12.0f, v2, 5.0f, 5.0f);
+    sprite_draw_nine_slice(&dst, 12.0f, thumb_height, 5.0f, 5.0f);
 }
 
 /* memcard.c's .data objects this function uses, at their retail offsets, so MWCC addresses them off one section
@@ -11874,9 +11859,9 @@ void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
 
 /* per language: "Novice", "Standard", "Expert", "Master" */
 
-void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
+void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
     /* PAL shows the English names for its four other languages; Japan only has the Japanese ones */
-    static char *lbl_1_data_3CF9C[6][3] = {
+    static char *memcard_race_mode_names[6][3] = {
 #if VERSION == VERSION_JPN
         {"", "", ""},
         {"", "", ""},
@@ -11899,7 +11884,7 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 #endif
         {"VS\203o\203g\203\213", "\203O\203\211\203\223\203v\203\212", "\203^\203C\203\200\203A\203^\203b\203N"},
     };
-    static char *lbl_1_data_3D040[6][4] = {
+    static char *memcard_class_names[6][4] = {
 #if VERSION == VERSION_JPN
         {"", "", "", ""},
         {"", "", "", ""},
@@ -11923,16 +11908,16 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
         {"\203m\201[\203r\203X", "\203X\203^\203\223\203_\201[\203h", "\203G\203L\203X\203p\201[\203g", "\203}\203X\203^\201["},
     };
     if (a <= 2 && b <= 3) {
-        fn_1_496FC(x, y);
+        font_set_pos(x, y);
         {
             GXColor color = {0xFF, 0xB0, 0xB0, 0xFF};
-            fn_1_49514(&color);
+            font_set_color(&color);
         }
-        fn_1_4955C(scale, scale);
+        font_set_scale(scale, scale);
         if (a == 1) {
-            fn_1_4CF3C(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"), lbl_1_data_3CF9C[lbl_801A66B4][a], lbl_1_data_3D040[lbl_801A66B4][b]);
+            font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), VERSION_SELECT("%s(%s)", "%s (%s)", "%s(%s)"), memcard_race_mode_names[main_language][a], memcard_class_names[main_language][b]);
         } else {
-            fn_1_4CF3C(VERSION_SELECT(117.0f, 97.0f, 117.0f), lbl_1_data_3CF9C[lbl_801A66B4][a]);
+            font_printf_fit_width(VERSION_SELECT(117.0f, 97.0f, 117.0f), memcard_race_mode_names[main_language][a]);
         }
     }
 }
@@ -11941,106 +11926,106 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 #undef CLAMP01
 #undef X
 
-void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
+void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
     GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
-    Fn1C023CBuf local_b;
+    MemcardCarNameBuf name_buf;
 
-    fn_1_49514(&color);
-    fn_1_495C8(8);
-    fn_1_496FC(a, b);
-    fn_1_4955C(value, value);
-    fn_1_4954C((0.0600000024f));
+    font_set_color(&color);
+    font_set_align(8);
+    font_set_pos(a, b);
+    font_set_scale(value, value);
+    font_set_z((0.0600000024f));
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
-        fn_1_14FEAC(e, f, g, local_b.w, lbl_801A66B4);
-        fn_1_4CF3C(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)local_b.w);
+        parts_get_car_name(e, f, g, name_buf.w, main_language);
+        font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf.w);
     } else {
-        fn_1_7F49C(c, lbl_801A66B4, local_b.w);
-        fn_1_4CF3C(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)local_b.w);
+        car_get_name(c, main_language, name_buf.w);
+        font_printf_fit_width(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)name_buf.w);
     }
 }
 
 /* VIEWS */
 
-void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, f32 unused) {
+void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused) {
     u8 buffer[0x40];
 
-    fn_1_49410();
+    font_reset();
 
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590((0.5f));
-        fn_1_495B0(-2147483648);
+    if (main_language != 5) {
+        font_set_space_scale((0.5f));
+        font_enable_flags(-2147483648);
     }
 #endif
 
-    fn_1_49614();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748((1.0f));
+    font_disable_shadow();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param((1.0f));
     {
         GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
-        fn_1_49514(&color);
+        font_set_color(&color);
     }
-    fn_1_495C8(9);
-    fn_1_496FC(arg0, arg1);
-    fn_1_4955C(value, value);
-    fn_1_4966C((-2.0f), (0.0f));
+    font_set_align(9);
+    font_set_pos(x, y);
+    font_set_scale(value, value);
+    font_set_spacing((-2.0f), (0.0f));
 
 #if VERSION != VERSION_JPN
-    if (lbl_801A66B4 != 5) {
-        fn_1_4966C((-1.0f), (0.0f));
+    if (main_language != 5) {
+        font_set_spacing((-1.0f), (0.0f));
     }
 #endif
 
-    fn_1_4954C((0.0600000024f));
+    font_set_z((0.0600000024f));
 
-    if ((u8)arg2 >= 0x29 && (u8)arg3 != 0) {
-        fn_1_14FEAC((u8)arg4, (u8)arg5, (u8)arg6, (void *)buffer, lbl_801A66B4);
-        fn_1_4CF3C(120.0f, (void *)buffer);
+    if ((u8)car_type >= 0x29 && (u8)is_custom != 0) {
+        parts_get_car_name((u8)body_id, (u8)cockpit_id, (u8)booster_id, (void *)buffer, main_language);
+        font_printf_fit_width(120.0f, (void *)buffer);
     } else {
-        fn_1_7F49C((u8)arg2, lbl_801A66B4, (void *)buffer);
-        fn_1_4CF3C(120.0f, (void *)buffer);
+        car_get_name((u8)car_type, main_language, (void *)buffer);
+        font_printf_fit_width(120.0f, (void *)buffer);
     }
 }
 
-void fn_1_C0510(Fn1C0510Obj *obj) {
+void memcard_start_file_action(MemcardMenuAction *obj) {
     u64 time;
     void *first;
     void *second;
 
     time = OSGetTime();
-    lbl_1_bss_7AB90 = (s64)time / OS_TIMER_CLOCK;
+    memcard_saved_file_time = (s64)time / OS_TIMER_CLOCK;
 
-    if (obj->first != -1 && obj->second != -1) {
-        first = (u8 *)lbl_1_bss_77380 + obj->first * sizeof(lbl_1_bss_77380[0]) + obj->second * sizeof(McFile);
+    if (obj->card != -1 && obj->cursor != -1) {
+        first = (u8 *)memcard_files + obj->card * sizeof(memcard_files[0]) + obj->cursor * sizeof(McFile);
     } else {
         first = 0;
     }
 
-    if (obj->third != -1 && obj->fourth != -1) {
-        second = (u8 *)lbl_1_bss_77380 + obj->third * sizeof(lbl_1_bss_77380[0]) + obj->fourth * sizeof(McFile);
+    if (obj->mark_card != -1 && obj->mark_index != -1) {
+        second = (u8 *)memcard_files + obj->mark_card * sizeof(memcard_files[0]) + obj->mark_index * sizeof(McFile);
     } else {
         second = 0;
     }
 
-    switch (obj->type) {
+    switch (obj->action) {
     case 1:
-        fn_1_C062C((void *)obj, (void *)first, (void *)second);
+        memcard_start_file_save((void *)obj, (void *)first, (void *)second);
         break;
     case 2:
-        fn_1_C0B0C((void *)obj, first, second);
+        memcard_load_selected_file((void *)obj, first, second);
         break;
     case 4:
-        fn_1_C0E00((void *)obj, (void *)first, (void *)second);
+        memcard_start_file_copy((void *)obj, (void *)first, (void *)second);
         break;
     case 8:
-        fn_1_C132C((void *)obj, (void *)first, (void *)second);
+        memcard_start_file_delete((void *)obj, (void *)first, (void *)second);
         break;
     }
 }
 
 /* VIEWS */
-void fn_1_C062C(SaveReq *req, McFile *first, McFile *second) {
+void memcard_start_file_save(MemcardMenuSave *menu, McFile *first, McFile *second) {
     u8 *buf;
     u32 size2;
     u8 small;
@@ -12048,116 +12033,114 @@ void fn_1_C062C(SaveReq *req, McFile *first, McFile *second) {
     void *icon;
     char date[0x100];
     FileInfo file;
-    MemcardRequest info;
+    MemcardRequest request;
     CalTime ct;
     char name[0x20];
 
-    size = (req->unk_C + 0x405F) & ~0x1FFF;
+    size = (menu->size + 0x405F) & ~0x1FFF;
     if (size >= 0x6000) {
         small = 0;
-        lbl_1_bss_7A380 = ((void *)fn_1_4630(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
+        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
     } else {
         small = 1;
-        lbl_1_bss_7A380 = ((void *)fn_1_4630(__OSCurrHeap, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
+        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
     }
-    buf = lbl_1_bss_7A380;
+    buf = memcard_menu_buffer;
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
-    switch (req->unk_10) {
+    switch (menu->file_type) {
     case 2:
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
-        if (req->unk_30[req->unk_1A] - 1 != req->unk_1C) {
-            strcpy((void *)name, (void *)lbl_1_bss_77380[req->unk_1A][req->unk_1C].name);
+        if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
+            strcpy((void *)name, (void *)memcard_files[menu->mark_card][menu->mark_index].name);
         } else {
             sprintf(name, (const char *)"%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         }
         size2 = 0x3EA8;
-        { char **names = ((char **)lbl_1_data_35B9C);
-        if (fn_1_45730(names[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        { char **names = ((char **)memcard_ghost_file_paths);
+        if (load_open(names[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }}
         break;
     case 4:
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
-        size2 = req->unk_C;
-        if (req->unk_30[req->unk_1A] - 1 != req->unk_1C) {
-            strcpy((void *)name, (void *)lbl_1_bss_77380[req->unk_1A][req->unk_1C].name);
+        size2 = menu->size;
+        if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
+            strcpy((void *)name, (void *)memcard_files[menu->mark_card][menu->mark_index].name);
         } else {
             sprintf(name, (const char *)"%05X%05X%06X%08X", size2, size2, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
         }
-        { char **names = ((char **)lbl_1_data_35B5C);
-        if (fn_1_45730(names[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        { char **names = ((char **)memcard_emblem_file_paths);
+        if (load_open(names[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }}
-        icon = fn_1_C1CFC((void *)req->unk_8, 0x40, 0x40, 0.5f);
-        fn_1_C23CC((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
-        fn_80008BA8(buf + 0x1860, icon, 0x800);
-        fn_1_46B4(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x31A3));
+        icon = memcard_scale_texture((void *)menu->buffer, 0x40, 0x40, 0.5f);
+        memcard_blit_texture((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
+        mem_util_copy(buf + 0x1860, icon, 0x800);
+        alloc_free_to_heap(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x31A3));
         break;
     case 5:
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
-        sprintf(name, (const char *)"%08X", req->unk_C);
+        sprintf(name, (const char *)"%08X", menu->size);
         if (small) {
             size2 = 0x3F80;
         } else {
-            size2 = req->unk_C;
+            size2 = menu->size;
         }
         sprintf(name, (const char *)"%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
-        { char **names = ((char **)lbl_1_data_35BDC);
-        if (fn_1_45730(names[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        { char **names = ((char **)memcard_replay_file_paths);
+        if (load_open(names[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }}
         break;
     }
 
     strncpy((void *)((char *)(buf + 0x24)), (void *)date, 0x20);
-    sprintf(lbl_1_bss_7AB94, (const char *)"%s", name);
-    lbl_1_bss_7ABB4 = second->type;
-    lbl_1_bss_7ABB8 = (size2 + 0x405F) & ~0x1FFF;
-    fn_80008BA8(buf + 0x2060, req->unk_8, req->unk_C);
-    fn_80008BEC(&info, 0, sizeof(info));
-    info.file = req->unk_10;
-    info.size = size2;
-    info.buffer = lbl_1_bss_7A380;
-    info.name = lbl_1_bss_7AB94;
-    info.comment = date;
-    fn_1_AA6D8(0, req->unk_16, &info);
+    sprintf(memcard_saved_file_name, (const char *)"%s", name);
+    memcard_saved_file_type = second->type;
+    memcard_saved_file_size = (size2 + 0x405F) & ~0x1FFF;
+    mem_util_copy(buf + 0x2060, menu->buffer, menu->size);
+    mem_util_set(&request, 0, sizeof(request));
+    request.file_type = menu->file_type;
+    request.size = size2;
+    request.buffer = memcard_menu_buffer;
+    request.name = memcard_saved_file_name;
+    request.comment = date;
+    memcard_start_request(0, menu->card, &request);
 }
 
 /* VIEWS */
 // Parses the entry's hexadecimal size field and reallocates the request buffer.
 
-void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2) {
+void memcard_load_selected_file(MemcardMenuLoad *menu, void *unused1, void *unused2) {
     McFile *entry;
-    u32 value;
-    s32 i;
 
-    entry = &lbl_1_bss_77380[req->unk_1A][req->unk_1C];
+    entry = &memcard_files[menu->mark_card][menu->mark_index];
     if (entry->type == 2) {
-        req->unk_C = 0x3ea8;
+        menu->size = 0x3ea8;
     } else if (entry->type == 4) {
-        req->unk_C = parseHex((u8 *)entry->name, 5);
+        menu->size = memcard_parse_hex((u8 *)entry->name, 5);
     } else if (entry->type == 5) {
-        req->unk_C = parseHex((u8 *)entry->name, 8);
+        menu->size = memcard_parse_hex((u8 *)entry->name, 8);
     }
 
-    if (req->unk_8 != 0) {
-        fn_1_46B4(__OSCurrHeap, req->unk_8, "memcard.c", MC_LINE(0x31ea));
-        req->unk_8 = 0;
+    if (menu->buffer != 0) {
+        alloc_free_to_heap(__OSCurrHeap, menu->buffer, "memcard.c", MC_LINE(0x31ea));
+        menu->buffer = 0;
     }
     if (entry->info != 0) {
-        req->unk_8 = fn_1_4630(__OSCurrHeap, req->unk_C, "memcard.c", MC_LINE(0x31ef));
-        fn_80008BA8(req->unk_8, entry->info, req->unk_C);
+        menu->buffer = alloc_zeroed_from_heap(__OSCurrHeap, menu->size, "memcard.c", MC_LINE(0x31ef));
+        mem_util_copy(menu->buffer, entry->info, menu->size);
     } else {
-        req->unk_8 = 0;
+        menu->buffer = 0;
     }
 }
 
 /* VIEWS */
-void fn_1_C0E00(SaveReq *req, McFile *first, McFile *second) {
+void memcard_start_file_copy(MemcardMenuSave *menu, McFile *first, McFile *second) {
     void *icon;
     u32 c;
     s32 i;
@@ -12166,20 +12149,20 @@ void fn_1_C0E00(SaveReq *req, McFile *first, McFile *second) {
     char name[0x100];
     char date[0x100];
     FileInfo file;
-    MemcardRequest info;
+    MemcardRequest request;
     CalTime ct;
 
     size = second->size >= 0x6000 ? second->size : 0x6000;
-    lbl_1_bss_7A380 = buf = ((void *)fn_1_4630(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
+    memcard_menu_buffer = buf = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     if (second->type == 2) {
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         sprintf(name, (const char *)"%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         size = 0x3EA8;
-        if (fn_1_45730(((char **)lbl_1_data_35B9C)[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        if (load_open(((char **)memcard_ghost_file_paths)[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }
     } else if (second->type == 4) {
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
@@ -12194,60 +12177,60 @@ void fn_1_C0E00(SaveReq *req, McFile *first, McFile *second) {
             size += c << ((4 - i) * 4);
         }
         sprintf(name, (const char *)"%05X%05X%06X%08X", size, size, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
-        if (fn_1_45730(((char **)lbl_1_data_35B5C)[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        if (load_open(((char **)memcard_emblem_file_paths)[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }
-        icon = fn_1_C1CFC(second->info, 0x40, 0x40, 0.5f);
-        fn_1_C23CC((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
-        fn_80008BA8(buf + 0x1860, icon, 0x800);
-        fn_1_46B4(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x322E));
+        icon = memcard_scale_texture(second->info, 0x40, 0x40, 0.5f);
+        memcard_blit_texture((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
+        mem_util_copy(buf + 0x1860, icon, 0x800);
+        alloc_free_to_heap(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x322E));
     } else {
         sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         strncpy((void *)name, (void *)((char *)second->name), 8);
         name[8] = 0;
         size -= 0x2060;
         sprintf(name, (const char *)"%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
-        if (fn_1_45730(((char **)lbl_1_data_35BDC)[lbl_801A66B4], &file) != 0) {
-            fn_1_458A0(&file, buf + 0x60, 0x2000, 0);
-            fn_1_45850(&file);
+        if (load_open(((char **)memcard_replay_file_paths)[main_language], &file) != 0) {
+            load_read(&file, buf + 0x60, 0x2000, 0);
+            load_close(&file);
         }
     }
 
     strncpy((void *)((char *)(buf + 0x24)), (void *)date, 0x20);
-    sprintf(lbl_1_bss_7AB94, (const char *)"%s", name);
-    lbl_1_bss_7ABB4 = second->type;
-    lbl_1_bss_7ABB8 = (size + 0x405F) & ~0x1FFF;
+    sprintf(memcard_saved_file_name, (const char *)"%s", name);
+    memcard_saved_file_type = second->type;
+    memcard_saved_file_size = (size + 0x405F) & ~0x1FFF;
     if (second->info != 0) {
         OSReport((const char *)"mem_size: %d\n", size);
-        fn_80008BA8(buf + 0x2060, second->info, size);
+        mem_util_copy(buf + 0x2060, second->info, size);
     }
-    fn_80008BEC(&info, 0, sizeof(info));
-    info.file = second->type;
-    info.size = size;
-    info.buffer = lbl_1_bss_7A380;
-    info.name = name;
-    info.comment = date;
-    fn_1_AA6D8(0, req->unk_16, &info);
+    mem_util_set(&request, 0, sizeof(request));
+    request.file_type = second->type;
+    request.size = size;
+    request.buffer = memcard_menu_buffer;
+    request.name = name;
+    request.comment = date;
+    memcard_start_request(0, menu->card, &request);
 }
 
 
-void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2) {
+void memcard_start_file_delete(MemcardMenuDelete *object, McFile *data, void *unused2) {
     MemcardRequest local;
 
-    fn_80008BEC(&local, 0, sizeof(local));
-    local.file = data->type;
+    mem_util_set(&local, 0, sizeof(local));
+    local.file_type = data->type;
     local.name = data->name;
-    fn_1_AA6D8(5, (u8)object->unk16, &local);
+    memcard_start_request(5, (u8)object->card, &local);
 }
 
 /* VIEWS */
-#define lbl_1_bss_7A39C (*(McName (*)[2][127])&lbl_1_bss_7A39C)
+#define memcard_file_keys (*(McFileKeyWords (*)[2][127])&memcard_file_keys)
 /* sort the used entries of one card by their unk_28 key (bubble sort), names alongside */
 
-static inline void SortEntries(McFile *entries, McName *names) {
-    McFile tmp;
-    McName tmpName;
+static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKeyWords *keys) {
+    McFile swap_entry;
+    McFileKeyWords swap_key;
     s32 j;
     s32 i;
     s32 count;
@@ -12261,153 +12244,153 @@ static inline void SortEntries(McFile *entries, McName *names) {
     for (i = 0; i < count - 1; i++) {
         for (j = i + 1; j < count; j++) {
             if (entries[i].time > entries[j].time) {
-                tmp = entries[i];
+                swap_entry = entries[i];
                 entries[i] = entries[j];
-                entries[j] = tmp;
-                tmpName = names[i];
-                names[i] = names[j];
-                names[j] = tmpName;
+                entries[j] = swap_entry;
+                swap_key = keys[i];
+                keys[i] = keys[j];
+                keys[j] = swap_key;
             }
         }
     }
 }
 
-void fn_1_C1394(McState *state) {
-    McFile *src;
+void memcard_finish_file_action(McState *state) {
     McFile *dst;
+    McFile *src;
     u32 card;
 
-    if (state->unk_16 != -1 && state->unk_18 != -1) {
-        src = &lbl_1_bss_77380[state->unk_16][state->unk_18];
-    } else {
-        src = NULL;
-    }
-    if (state->unk_1A != -1 && state->unk_1C != -1) {
-        dst = &lbl_1_bss_77380[state->unk_1A][state->unk_1C];
+    if (state->card != -1 && state->cursor != -1) {
+        dst = &memcard_files[state->card][state->cursor];
     } else {
         dst = NULL;
     }
-    state->unk_16 = state->unk_1A;
-    state->unk_18 = 0;
-    state->unk_1A = -1;
-    state->unk_1C = -1;
-    state->unk_22 = 3;
+    if (state->mark_card != -1 && state->mark_index != -1) {
+        src = &memcard_files[state->mark_card][state->mark_index];
+    } else {
+        src = NULL;
+    }
+    state->card = state->mark_card;
+    state->cursor = 0;
+    state->mark_card = -1;
+    state->mark_index = -1;
+    state->state = 3;
 
-    if (lbl_1_bss_7A380 != NULL) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x3291));
-        lbl_1_bss_7A380 = NULL;
+    if (memcard_menu_buffer != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, memcard_menu_buffer, "memcard.c", MC_LINE(0x3291));
+        memcard_menu_buffer = NULL;
     }
 
-    if ((s32)lbl_1_bss_718B8 == 0) {
-        OSReport("result_code: %d\n", lbl_1_bss_718B4);
-        if (lbl_1_bss_718B4 == -123) {
-            fn_1_B9C38(state->unk_16);
-            state->unk_5 &= ~(1 << state->unk_16);
-            if (state->unk_16 == 0) {
-                state->unk_1E = 0;
+    if ((s32)memcard_succeeded == 0) {
+        OSReport("result_code: %d\n", memcard_last_result);
+        if (memcard_last_result == -123) {
+            memcard_clear_file_list(state->card);
+            state->listed_cards &= ~(1 << state->card);
+            if (state->card == 0) {
+                state->card_present_a = 0;
             }
-            if (state->unk_16 == 1) {
-                state->unk_1F = 0;
+            if (state->card == 1) {
+                state->card_present_b = 0;
             }
         }
         return;
     }
 
-    switch (state->unk_14) {
+    switch (state->action) {
     case 1:
-        fn_1_C17CC((void *)state, (void *)src, (void *)dst);
+        memcard_finish_file_save((void *)state, (void *)dst, (void *)src);
         break;
     case 2:
         break;
     case 4:
-        fn_1_C17D0((void *)state, (void *)src, (void *)dst);
+        memcard_add_copied_file((void *)state, (void *)dst, (void *)src);
         break;
     case 8:
-        fn_1_C1ACC((uintptr_t)state, (void *)src, (void *)dst);
+        memcard_remove_file_entry((uintptr_t)state, (void *)dst, (void *)src);
         break;
     }
 
-    state->unk_3D = state->unk_3C = card = 0;
-    if ((s32)state->unk_3C != 1) {
-        fn_1_BB974(state);
+    state->sort_request = state->sort = card = 0;
+    if ((s32)state->sort != 1) {
+        memcard_sort_files_by_type(state);
         return;
     }
 
     for (; (s32)card < 2; card++) {
-        SortEntries(lbl_1_bss_77380[card], lbl_1_bss_7A39C[card]);
+        memcard_sort_slot_files_by_time(memcard_files[card], memcard_file_keys[card]);
     }
 }
-#undef lbl_1_bss_7A39C
+#undef memcard_file_keys
 
 /* VIEWS */
-// fn_1_C17CC: empty in retail (single blr).
+// memcard_finish_file_save: empty in retail (single blr).
 
-void fn_1_C17CC(void *unused0, void *unused1, void *unused2) {
+void memcard_finish_file_save(void *unused0, void *unused1, void *unused2) {
 }
 
-void fn_1_C17D0(void *arg0, McFile *file, McFile *prev) {
+void memcard_add_copied_file(void *menu, McFile *file, McFile *src) {
 	u32 val;
 
-	file->type = lbl_1_bss_7ABB4;
-	file->size = lbl_1_bss_7ABB8;
-	file->time = lbl_1_bss_7AB90;
-	strncpy(file->name, (const char *)lbl_1_bss_7AB94, 0x20);
+	file->type = memcard_saved_file_type;
+	file->size = memcard_saved_file_size;
+	file->time = memcard_saved_file_time;
+	strncpy(file->name, (const char *)memcard_saved_file_name, 0x20);
 
 	if (file->type == 2) {
 		val = 0x3EA8;
 	} else if (4 == file->type) {
-		val = parseHex((u8 *)file->name, 5);
+		val = memcard_parse_hex((u8 *)file->name, 5);
 	} else if (file->type == 5) {
-		val = parseHex((u8 *)file->name, 8);
+		val = memcard_parse_hex((u8 *)file->name, 8);
 	}
 
 	if ((file->info) != 0) {
-		fn_1_46B4(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x32E5));
+		alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x32E5));
 		file->info = 0;
 	}
-	file->info = (void *)fn_1_4630(__OSCurrHeap, val, "memcard.c", MC_LINE(0x32E8));
-	if (prev->info != 0) {
-		fn_80008BA8((void *)file->info, (void *)prev->info, val);
+	file->info = (void *)alloc_zeroed_from_heap(__OSCurrHeap, val, "memcard.c", MC_LINE(0x32E8));
+	if (src->info != 0) {
+		mem_util_copy((void *)file->info, (void *)src->info, val);
 	}
 }
 
 
 /* VIEWS */
-void fn_1_C1ACC(uintptr_t arg0, McFile *arg1, void *unused2) {
+void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2) {
     int i;
     int idx;
     int which;
 
-    if (arg1->info != 0) {
-        fn_1_46B4(__OSCurrHeap, arg1->info, (void *)"memcard.c", MC_LINE(0x32F8));
-        arg1->info = 0;
+    if (file->info != 0) {
+        alloc_free_to_heap(__OSCurrHeap, file->info, (void *)"memcard.c", MC_LINE(0x32F8));
+        file->info = 0;
     }
     for (i = 0; i < 127; i++) {
-        if (&lbl_1_bss_77380[0][i] == arg1) {
+        if (&memcard_files[0][i] == file) {
             idx = i;
             which = 0;
             break;
         }
-        if (&lbl_1_bss_77380[1][i] == arg1) {
+        if (&memcard_files[1][i] == file) {
             idx = i;
             which = 1;
             break;
         }
     }
     for (i = idx; i < 126; i++) {
-        lbl_1_bss_77380[which][i] =
-            lbl_1_bss_77380[which][i + 1];
+        memcard_files[which][i] =
+            memcard_files[which][i + 1];
     }
-    fn_80008BEC(&lbl_1_bss_77380[which][126], 0, sizeof(McFile));
+    mem_util_set(&memcard_files[which][126], 0, sizeof(McFile));
 }
 
 /* VIEWS */
-static inline u32 GetA3(s16 texel) { return (texel >> 12) & 7; }
+static inline u32 memcard_get_rgb5a3_alpha(s16 texel) { return (texel >> 12) & 7; }
 
 /* Rescales an RGB5A3 tiled texture of w x h texels by scale (box filter). */
 
-void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
-    u8 *tmp;
+void *memcard_scale_texture(void *src, u32 h, u32 w, f32 scale) {
+    u8 *linear_image;
     u8 *q;
     u32 c;
     u32 y;
@@ -12440,34 +12423,34 @@ void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
     u32 sb;
     u32 sa;
 
-    n = w * h;
+    n = h * w;
     size = scale * (scale * n);
-    out = fn_1_45D0(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3328));
-    tmp = fn_1_45D0(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3329));
-    red = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332B));
-    green = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332C));
-    blue = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332D));
-    alpha = fn_1_45D0(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332E));
+    out = alloc_from_heap(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3328));
+    linear_image = alloc_from_heap(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3329));
+    red = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332B));
+    green = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332C));
+    blue = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332D));
+    alpha = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332E));
 
-    dst = tmp;
+    dst = linear_image;
     p = src;
-    for (by = 0; by < w / 4; by++) {
-        for (bx = 0; bx < h / 4; bx++) {
+    for (by = 0; by < h / 4; by++) {
+        for (bx = 0; bx < w / 4; bx++) {
             for (k = 0; k < 16; k++) {
                 memcpy(&px, p, 2);
                 p += 2;
                 c = px;
                 if (c & 0x8000) {
                     row = by * 4 + k / 4;
-                    idx = bx * 4 + k % 4 + row * h;
+                    idx = bx * 4 + k % 4 + row * w;
                     alpha[idx] = 255;
                     red[idx] = ((c & 0x7C00) >> 10) * 255 / 31;
                     green[idx] = ((c >> 5) & 0x1F) * 255 / 31;
                     blue[idx] = (c & 0x1F) * 255 / 31;
                 } else {
                     row = by * 4 + k / 4;
-                    idx = bx * 4 + k % 4 + row * h;
-                    alpha[idx] = GetA3(c) * 255 / 7;
+                    idx = bx * 4 + k % 4 + row * w;
+                    alpha[idx] = memcard_get_rgb5a3_alpha(c) * 255 / 7;
                     red[idx] = ((c & 0xF00) >> 8) * 255 / 15;
                     green[idx] = ((c & 0xF0) >> 4) * 255 / 15;
                     blue[idx] = (c & 0xF) * 255 / 15;
@@ -12476,15 +12459,15 @@ void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
         }
     }
 
-    for (y = 0; y < w * scale; y++) {
-        for (x = 0; x < h * scale; x++) {
+    for (y = 0; y < h * scale; y++) {
+        for (x = 0; x < w * scale; x++) {
             sa = 0;
             sb = 0;
             sg = 0;
             sr = 0;
             for (j = 0; j < 1.0f / scale; j++) {
                 for (i = 0; i < 1.0f / scale; i++) {
-                    idx = ((u32)(y / scale) + j) * h + (i + (u32)(x / scale));
+                    idx = ((u32)(y / scale) + j) * w + (i + (u32)(x / scale));
                     sr += red[idx];
                     sg += green[idx];
                     sb += blue[idx];
@@ -12505,45 +12488,45 @@ void *fn_1_C1CFC(void *src, u32 w, u32 h, f32 scale) {
         }
     }
 
-    nw = h * scale;
-    nh = w * scale;
+    nw = w * scale;
+    nh = h * scale;
     q = out;
     for (by = 0; by < nh; by += 4) {
         for (bx = 0; bx < nw; bx += 4) {
-            p = tmp + (by * nw + bx) * 2;
+            p = linear_image + (by * nw + bx) * 2;
             memcpy(q, p, 8);
-            p = tmp + ((by + 1) * nw + bx) * 2;
+            p = linear_image + ((by + 1) * nw + bx) * 2;
             memcpy(q + 8, p, 8);
-            p = tmp + ((by + 2) * nw + bx) * 2;
+            p = linear_image + ((by + 2) * nw + bx) * 2;
             memcpy(q + 16, p, 8);
-            p = tmp + ((by + 3) * nw + bx) * 2;
+            p = linear_image + ((by + 3) * nw + bx) * 2;
             memcpy(q + 24, p, 8);
             q += 32;
         }
     }
 
-    fn_1_46B4(__OSCurrHeap, alpha, (void *)"memcard.c", MC_LINE(0x3380));
-    fn_1_46B4(__OSCurrHeap, blue, (void *)"memcard.c", MC_LINE(0x3381));
-    fn_1_46B4(__OSCurrHeap, green, (void *)"memcard.c", MC_LINE(0x3382));
-    fn_1_46B4(__OSCurrHeap, red, (void *)"memcard.c", MC_LINE(0x3383));
-    fn_1_46B4(__OSCurrHeap, tmp, (void *)"memcard.c", MC_LINE(0x3385));
+    alloc_free_to_heap(__OSCurrHeap, alpha, (void *)"memcard.c", MC_LINE(0x3380));
+    alloc_free_to_heap(__OSCurrHeap, blue, (void *)"memcard.c", MC_LINE(0x3381));
+    alloc_free_to_heap(__OSCurrHeap, green, (void *)"memcard.c", MC_LINE(0x3382));
+    alloc_free_to_heap(__OSCurrHeap, red, (void *)"memcard.c", MC_LINE(0x3383));
+    alloc_free_to_heap(__OSCurrHeap, linear_image, (void *)"memcard.c", MC_LINE(0x3385));
     return out;
 }
 
 /* VIEWS */
-void fn_1_C23CC(void *base0, u32 stride0, u32 arg2, void *base1,
-                u32 stride1, u32 count_add, u32 offset, u32 count) {
+void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1,
+                u32 stride1, u32 height, u32 dst_x, u32 y) {
     s32 i;
     u32 size;
     u32 end;
     u32 p;
 
-    i = count >> 2;
+    i = y >> 2;
     size = (stride1 & 0x7FFFFFF) << 3;
-    end = count + count_add;
-    p = count;
+    end = y + height;
+    p = y;
     while (p < end) {
-        fn_80008BA8((void *)((u8 *)base0 + (((offset + i * stride0) & 0x7FFFFFF) << 3)),
+        mem_util_copy((void *)((u8 *)base0 + (((dst_x + i * stride0) & 0x7FFFFFF) << 3)),
                     (void *)((u8 *)base1 + (((i * stride1) & 0x7FFFFFF) << 3)),
                     size);
         i++;
@@ -12551,294 +12534,294 @@ void fn_1_C23CC(void *base0, u32 stride0, u32 arg2, void *base1,
     }
 }
 
-void fn_1_C2454(void) {
-    lbl_1_bss_7ABBC[0] = 0;
-    lbl_1_bss_7ABC4 = 0;
-    fn_1_C36EC();
-    lbl_1_bss_7ABC8 = 3;
-    lbl_1_bss_7ABCC[0] = 0;
+void memcard_init_game_save(void) {
+    memcard_game_save_started[0] = 0;
+    memcard_game_save_warning_shown = 0;
+    memcard_store_race_settings();
+    memcard_game_save_delay_frames = 3;
+    memcard_game_save_cancelled[0] = 0;
 }
 
 /* VIEWS */
 
-static inline const char *fn_1_C24A4_string(u32 off) {
-    u8 *address = (u8 *)&lbl_1_data_3B74C;
-    address += lbl_801A66B4 << 2;
+static inline const char *memcard_get_caption_at_offset(u32 off) {
+    u8 *address = (u8 *)&memcard_captions;
+    address += main_language << 2;
     return *(const char **)(address + off);
 }
 
-#define STR(off) fn_1_C24A4_string(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
+#define STR(off) memcard_get_caption_at_offset(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
 
-s32 fn_1_C24A4(void) {
-    f32 v2;
-    SaveRaceSelect *v3;
-    u8 *v4;
-    struct { char text[256]; } loc_F4;
+s32 memcard_update_game_save(void) {
+    f32 scale_or_phase;
+    SaveRaceSelect *settings;
+    u8 *serialized_data;
+    struct { char text[256]; } comment;
     FontDrawPacket packet;
     MemcardRequest request;
-    OSCalendarTime loc_50;
+    OSCalendarTime calendar;
     struct { char text[32]; } date;
 
-    s32 present;
+    s32 condition_result;
     s32 y;
     f32 width;
     f32 x;
 
-    if (lbl_1_bss_7ABCC[0] != 0) return 0;
-    if (lbl_1_bss_7ABC4 != 0) {
-        fn_1_4AEC0(1);
-        fn_1_4AEB4(1.5f);
-        fn_1_4D0A0();
-        fn_1_49410();
+    if (memcard_game_save_cancelled[0] != 0) return 0;
+    if (memcard_game_save_warning_shown != 0) {
+        font_set_furigana_markup(1);
+        font_set_furigana_offset_y(1.5f);
+        font_begin_text_bounds();
+        font_reset();
 #if VERSION != VERSION_JPN
-        if ((s32)lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
-            fn_1_495B0(0x80000000);
+        if ((s32)main_language != 5) {
+            font_set_space_scale(0.5f);
+            font_enable_flags(0x80000000);
         }
 #endif
-        fn_1_495FC();
-        fn_1_4966C(0.0f, 8.0f);
-        v2 = 0.7f;
-        fn_1_4955C(v2, v2);
-        fn_1_4954C(0.02f);
-        fn_1_495C8(9);
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4AE0C(STR(0x978));
+        font_enable_shadow();
+        font_set_spacing(0.0f, 8.0f);
+        scale_or_phase = 0.7f;
+        font_set_scale(scale_or_phase, scale_or_phase);
+        font_set_z(0.02f);
+        font_set_align(9);
+        font_set_pos(320.0f, 240.0f);
+        font_printf(STR(0x978));
         {
-        fn_1_4D2AC((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
+        font_draw_window_at_z((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
         }
-        fn_1_4AEC0(0);
-        fn_1_4AEB4(0.0f);
-        if (lbl_1_bss_716C8[0].unk_1 != -3 && ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
-            lbl_1_bss_7ABC4 = 0;
-        } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
-            lbl_1_bss_7ABC4 = 0;
-            lbl_1_bss_718B4 = -125;
-            lbl_1_bss_7ABCC[0] = 1;
+        font_set_furigana_markup(0);
+        font_set_furigana_offset_y(0.0f);
+        if (memcard_slots[0].probe_result != -3 && ((pad_buttons[0].pressed.buttons >> 8) & 1)) {
+            memcard_game_save_warning_shown = 0;
+        } else if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
+            memcard_game_save_warning_shown = 0;
+            memcard_last_result = -125;
+            memcard_game_save_cancelled[0] = 1;
             return 0;
         }
         return 1;
     }
-    if (lbl_1_bss_716C8[0].unk_1 == -3) {
+    if (memcard_slots[0].probe_result == -3) {
         if (!is_game_progress_dirty()) return 0;
-        if (lbl_1_bss_7730A == -1) {
-            present = 0;
-        } else if (lbl_1_bss_716C8[lbl_1_bss_7730A].unk_50 == 0) {
-            present = 0;
+        if (memcard_game_slot == -1) {
+            condition_result = 0;
+        } else if (memcard_slots[memcard_game_slot].has_game_card_serial == 0) {
+            condition_result = 0;
         } else {
-            present = 1;
+            condition_result = 1;
         }
-        if (!present) return 0;
-        if (lbl_1_bss_718B4 == -123) {
-            lbl_1_bss_7ABC4 = 0;
+        if (!condition_result) return 0;
+        if (memcard_last_result == -123) {
+            memcard_game_save_warning_shown = 0;
             return 0;
         }
-        lbl_1_bss_7ABC4 = 1;
+        memcard_game_save_warning_shown = 1;
         return 1;
     }
-    if (lbl_1_bss_7ABBC[0] == 0) {
+    if (memcard_game_save_started[0] == 0) {
         if (sync_game_progress_save()) {
-            v3 = lbl_1_bss_718C0;
-            v4 = v3->level;
-            fn_80008BA8(v4, lbl_1_bss_8B3A0.level, 4);
-            fn_80008BA8(v4 + 4, &lbl_1_bss_8B3A0.group, 6);
-            fn_80008BA8(v4 + 10, lbl_1_bss_8B3A0.players, 128);
-            strncpy((void *)loc_F4.text, (void *)lbl_1_bss_716C8[lbl_1_bss_7730A].unk_54, 32);
-            OSTicksToCalendarTime(OSGetTime(), &loc_50);
+            settings = memcard_race_settings;
+            serialized_data = settings->balance;
+            mem_util_copy(serialized_data, race_select.balance, 4);
+            mem_util_copy(serialized_data + 4, &race_select.cup, 6);
+            mem_util_copy(serialized_data + 10, race_select.players, 128);
+            strncpy((void *)comment.text, (void *)memcard_slots[memcard_game_slot].game_comment, 32);
+            OSTicksToCalendarTime(OSGetTime(), &calendar);
             sprintf(date.text, (const char *)"%02d/%02d/%02d ",
-                loc_50.year % 100, loc_50.mon + 1, loc_50.mday);
-            strncpy((void *)loc_F4.text, (void *)date.text, 8);
+                calendar.year % 100, calendar.mon + 1, calendar.mday);
+            strncpy((void *)comment.text, (void *)date.text, 8);
             memset(&request, 0, sizeof(request));
             request.flags = 4;
-            request.file = 1;
+            request.file_type = 1;
             request.flags |= 0x2000;
-            request.buffer = &lbl_1_bss_718E0;
-            request.comment = loc_F4.text;
-            fn_1_AA6D8(0, 0, &request);
+            request.buffer = &memcard_game_data;
+            request.comment = comment.text;
+            memcard_start_request(0, 0, &request);
         }
-        lbl_1_bss_7ABBC[0] = 1;
+        memcard_game_save_started[0] = 1;
         return 1;
     }
-    present = memcard_ready(lbl_1_bss_716C8);
-    if (!present) {
-        lbl_1_bss_7ABC8 = 3;
+    condition_result = memcard_is_request_running(memcard_slots);
+    if (!condition_result) {
+        memcard_game_save_delay_frames = 3;
         return 0;
     }
-    if (lbl_1_bss_716C8[0].unk_4 == 5 || lbl_1_bss_716C8[1].unk_4 == 5) {
-        lbl_1_bss_7ABC8 = 3;
+    if (memcard_slots[0].submode == 5 || memcard_slots[1].submode == 5) {
+        memcard_game_save_delay_frames = 3;
         return 0;
     }
-    if (lbl_1_bss_7ABC8 != 0) {
-        lbl_1_bss_7ABC8--;
+    if (memcard_game_save_delay_frames != 0) {
+        memcard_game_save_delay_frames--;
         return 0;
     }
-    if (lbl_1_bss_960 == 9) y = 360;
-    else if (lbl_1_bss_960 == 5) y = 380;
+    if (mode_current == 9) y = 360;
+    else if (mode_current == 5) y = 380;
     else y = 420;
-    fn_1_520A0();
-    fn_1_52070(560);
-    v2 = (lbl_801A66C8 % 40) / 40.0f;
-    packet = lbl_1_rodata_26F8;
+    sprite_save_wide_anchor();
+    sprite_set_wide_anchor(560);
+    scale_or_phase = (game_total_frame_count % 40) / 40.0f;
+    packet = sprite_default_packet;
     packet.image = 1;
     packet.x = 580.0f;
     packet.y = y;
     packet.scale_x = 1.0f;
     packet.scale_y = 1.0f;
     packet.z = 0.05f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     {
     packet.image = 10;
     packet.x = 565.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.7f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.z = 0.05f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
     }
-    v2 += 0.2;
-    if (v2 > 1.0f) v2 -= 1.0f;
+    scale_or_phase += 0.2;
+    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     {
     packet.image = 9;
     packet.x = 555.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.8f;
     packet.z = 0.05f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
     }
-    v2 += 0.2;
-    if (v2 > 1.0f) v2 -= 1.0f;
+    scale_or_phase += 0.2;
+    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     {
     packet.image = 9;
     packet.x = 545.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.5f;
     packet.z = 0.05f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
     }
-    v2 += 0.2;
-    if (v2 > 1.0f) v2 -= 1.0f;
+    scale_or_phase += 0.2;
+    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     {
     packet.image = 9;
     packet.x = 535.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)fn_1_52270;
+    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.2f;
     packet.z = 0.05f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
     }
 
-    if ((lbl_801A66C8 & 63) < 48) {
-        fn_1_49410();
+    if ((game_total_frame_count & 63) < 48) {
+        font_reset();
 #if VERSION != VERSION_JPN
-        if ((s32)lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
-            fn_1_495B0(0x80000000);
+        if ((s32)main_language != 5) {
+            font_set_space_scale(0.5f);
+            font_enable_flags(0x80000000);
         }
 #endif
-        fn_1_495C8(18);
-        fn_1_496FC(577.0f, (y + 18));
-        v2 = 0.7f;
-        fn_1_4955C(v2, v2);
-        fn_1_49738(fn_1_5233C);
-        fn_1_49748(5.0f);
-        fn_1_4966C(-2.0f, 0.0f);
+        font_set_align(18);
+        font_set_pos(577.0f, (y + 18));
+        scale_or_phase = 0.7f;
+        font_set_scale(scale_or_phase, scale_or_phase);
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        font_set_spacing(-2.0f, 0.0f);
 #if VERSION != VERSION_JPN
-        if ((s32)lbl_801A66B4 != 5) fn_1_4966C(-1.0f, 0.0f);
+        if ((s32)main_language != 5) font_set_spacing(-1.0f, 0.0f);
 #endif
-        fn_1_4954C(0.05f);
-        fn_1_4AE0C(STR(0x900));
+        font_set_z(0.05f);
+        font_printf(STR(0x900));
     }
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 18;
     packet.x = 570.0f;
     packet.y = (y + 18);
     packet.flags = 10;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.5f;
-    fn_1_50164(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 5;
     packet.x = 510.0f;
     packet.y = (y + 18);
     packet.flags = 11;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
-    packet.scale_x *= 24.0f / fn_1_48690(5);
-    packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
+    packet.scale_x *= 24.0f / bitmap_get_image_width(5);
+    packet.scale_y *= 50.0f / bitmap_get_image_height(packet.image);
     packet.alpha = 0.5f;
-    fn_1_4F734(&packet);
+    SprToBuf(&packet);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 5;
     packet.x = 654.0f;
     packet.y = (y + 18);
     packet.flags = 9;
     packet.rotation_z = (s16)-32768;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
-    packet.scale_x *= 24.0f / fn_1_48690(5);
-    packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
+    packet.scale_x *= 24.0f / bitmap_get_image_width(5);
+    packet.scale_y *= 50.0f / bitmap_get_image_height(packet.image);
     packet.alpha = 0.5f;
-    fn_1_4F734(&packet);
-    fn_1_520CC();
-    fn_1_520A0();
-    fn_1_52070(320);
+    SprToBuf(&packet);
+    sprite_restore_wide_anchor();
+    sprite_save_wide_anchor();
+    sprite_set_wide_anchor(320);
 
-    packet = lbl_1_rodata_26F8;
+    packet = sprite_default_packet;
     packet.image = 18;
     packet.x = 320.0f;
     packet.y = (y + 18);
     packet.flags = 10;
     packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.3f;
-    fn_1_50164(&packet, 1000.0f, 50.0f, 2.0f, 2.0f);
-    fn_1_49410();
+    sprite_draw_nine_slice(&packet, 1000.0f, 50.0f, 2.0f, 2.0f);
+    font_reset();
 #if VERSION != VERSION_JPN
-    if ((s32)lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_495B0(0x80000000);
+    if ((s32)main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_enable_flags(0x80000000);
     }
 #endif
-    fn_1_495C8(8);
-    v2 = 0.75f;
-    fn_1_4955C(v2, v2);
-    fn_1_4954C(0.11f);
+    font_set_align(8);
+    scale_or_phase = 0.75f;
+    font_set_scale(scale_or_phase, scale_or_phase);
+    font_set_z(0.11f);
     {
-    fn_1_49514((u32 *)&(GXColor){0xFF, 0xFF, 0x00, 0xFF});
+    font_set_color((u32 *)&(GXColor){0xFF, 0xFF, 0x00, 0xFF});
     }
-    width = fn_1_4B068(STR(0x8E8));
+    width = font_get_max_width(STR(0x8E8));
     width += 30.0f;
-    x = -width + (width - (lbl_801A66A0 % (u32)width));
+    x = -width + (width - (game_frame_count % (u32)width));
     while (x < 640.0f) {
-        fn_1_496FC(x, (y + 18));
-        fn_1_4AE0C(((const char **)&lbl_1_data_3B74C)[lbl_801A66B4 + MC_ROW(95) * 6]);
+        font_set_pos(x, (y + 18));
+        font_printf(((const char **)&memcard_captions)[main_language + MC_ROW(95) * 6]);
         x += width;
     }
-    fn_1_520CC();
+    sprite_restore_wide_anchor();
     return 0;
 }
 
@@ -12848,119 +12831,119 @@ s32 fn_1_C24A4(void) {
 
 // Sets the save block's defaults: clears it, then copies in the game's controller options, the button settings
 
-// after pad_init_state has put the stock ones back.
+// after pad_reset_configs has put the stock ones back.
 
-void fn_1_C3378(void) {
-    static s16 lbl_1_data_3D11C[4] = {6, 2, 5, 4};
+void memcard_reset_game_data(void) {
+    static s16 memcard_default_car_ids[4] = {6, 2, 5, 4};
     RaceSelectPlayer *entry;
     u8 *bytes;
     s16 *src;
     s32 i;
 
-    fn_80008BEC(&lbl_1_bss_718E0, 0, 0x59E0);
-    lbl_1_bss_718C0 = (SaveRaceSelect *)lbl_1_bss_718E0.unk_55C2;
-    /* retail stores halfwords at 0x0, 0x6, 0x1A0 and 0x5520 (sth), though symbols.txt types lbl_1_bss_718E0 as
+    mem_util_set(&memcard_game_data, 0, 0x59E0);
+    memcard_race_settings = (SaveRaceSelect *)memcard_game_data.race_settings;
+    /* retail stores halfwords at 0x0, 0x6, 0x1A0 and 0x5520 (sth), though symbols.txt types memcard_game_data as
      * byte data */
-    lbl_1_bss_718E0.card_serial_0 = 0;
-    lbl_1_bss_718E0.card_serial_16 = 0;
-    lbl_1_bss_718E0.card_serial_32 = 0;
-    lbl_1_bss_718E0.card_serial_48 = 0;
-    lbl_1_bss_718E0.rumble_mask = 0xF;
-    fn_80008BA8(lbl_1_bss_718E0.cal_gate, lbl_1_data_2AC0, 0x40);
-    fn_80008BA8(lbl_1_bss_718E0.cal_center, lbl_1_data_2B40, 0x8);
-    fn_80008BA8(lbl_1_bss_718E0.cal_max, lbl_1_data_2B50, 0x8);
-    fn_80008BA8(lbl_1_bss_718E0.cal_dead, lbl_1_data_2B58, 0x8);
-    lbl_1_bss_718E0.display_mode = VERSION_SELECT(fn_1_A6F1C(), fn_1_A6F1C(), 0);
-    pad_init_state();
-    fn_80008BA8(lbl_1_bss_718E0.pad_cfg, lbl_1_bss_AA0, 0x150);
-    fn_80008BA8(lbl_1_bss_718E0.unk_5556, lbl_1_data_2B60, 0x4);
+    memcard_game_data.card_serial_0 = 0;
+    memcard_game_data.card_serial_16 = 0;
+    memcard_game_data.card_serial_32 = 0;
+    memcard_game_data.card_serial_48 = 0;
+    memcard_game_data.rumble_mask = 0xF;
+    mem_util_copy(memcard_game_data.cal_gate, pad_main_stick_gates, 0x40);
+    mem_util_copy(memcard_game_data.cal_stick_dead, pad_main_stick_dead_zones, 0x8);
+    mem_util_copy(memcard_game_data.cal_wheel_max, pad_axis_max_ranges, 0x8);
+    mem_util_copy(memcard_game_data.cal_wheel_dead, pad_axis_dead_zones, 0x8);
+    memcard_game_data.screen_mode = VERSION_SELECT(screen_get_mode(), screen_get_mode(), 0);
+    pad_reset_configs();
+    mem_util_copy(memcard_game_data.pad_cfg, pad_configs, 0x150);
+    mem_util_copy(memcard_game_data.wheel_steering_settings, pad_wheel_steering_settings, 0x4);
 
-    bytes = lbl_1_bss_718C0->level;
+    bytes = memcard_race_settings->balance;
     for (i = 0; i < 4; i++) {
         bytes[i] = 50;
     }
-    entry = lbl_1_bss_718C0->players;
-    src = lbl_1_data_3D11C;
+    entry = memcard_race_settings->players;
+    src = memcard_default_car_ids;
     for (i = 0; i < 4; i++, src++) {
         entry[i].car = *src;
-        entry[i].unk_8 = 1;
+        entry[i].color_bit = 1;
     }
 }
 
-// Initializes the memory-card state and restores the persistent card data.
+// Apply the loaded game data: rumble, calibration, pads, screen mode, race settings, progress.
 
-void fn_1_C34F0(void) {
-    SaveRaceSelect *card_buffer;
-    u8 *serialized_data;
+void memcard_apply_game_data(void) {
+    SaveRaceSelect *settings;
+    u8 *src;
 
-    RumbleSetEnableMask(lbl_1_bss_718E0.rumble_mask);
-    fn_80008BA8(lbl_1_data_2AC0, lbl_1_bss_718E0.cal_gate, 0x40);
-    fn_80008BA8(lbl_1_data_2B40, lbl_1_bss_718E0.cal_center, 0x8);
-    fn_80008BA8(lbl_1_data_2B50, lbl_1_bss_718E0.cal_max, 0x8);
-    fn_80008BA8(lbl_1_data_2B58, lbl_1_bss_718E0.cal_dead, 0x8);
-    fn_80008BA8(lbl_1_bss_AA0, lbl_1_bss_718E0.pad_cfg, 0x150);
-    fn_80008BA8(lbl_1_data_2B60, lbl_1_bss_718E0.unk_5556, 0x4);
+    RumbleSetEnableMask(memcard_game_data.rumble_mask);
+    mem_util_copy(pad_main_stick_gates, memcard_game_data.cal_gate, 0x40);
+    mem_util_copy(pad_main_stick_dead_zones, memcard_game_data.cal_stick_dead, 0x8);
+    mem_util_copy(pad_axis_max_ranges, memcard_game_data.cal_wheel_max, 0x8);
+    mem_util_copy(pad_axis_dead_zones, memcard_game_data.cal_wheel_dead, 0x8);
+    mem_util_copy(pad_configs, memcard_game_data.pad_cfg, 0x150);
+    mem_util_copy(pad_wheel_steering_settings, memcard_game_data.wheel_steering_settings, 0x4);
 
-    fn_1_A6840(lbl_1_bss_718E0.display_mode <= 1 ? lbl_1_bss_718E0.display_mode : 1);
+    screen_set_mode(memcard_game_data.screen_mode <= 1 ? memcard_game_data.screen_mode : 1);
 
-    card_buffer = lbl_1_bss_718C0;
-    serialized_data = card_buffer->level;
-    fn_80008BA8((void *)lbl_1_bss_8B3A0.level, (void *)serialized_data, 0x4);
-    fn_80008BA8((void *)&lbl_1_bss_8B3A0.group, (void *)(serialized_data + 0x4), 0x6);
-    fn_80008BA8((void *)lbl_1_bss_8B3A0.players, (void *)(serialized_data + 0xA), 0x80);
+    settings = memcard_race_settings;
+    src = settings->balance;
+    mem_util_copy((void *)race_select.balance, (void *)src, 0x4);
+    mem_util_copy((void *)&race_select.cup, (void *)(src + 0x4), 0x6);
+    mem_util_copy((void *)race_select.players, (void *)(src + 0xA), 0x80);
 
-    if ((u32)(serialized_data + 0x8A -
-              lbl_1_bss_718C0->level) != 0x8A) {
+    if ((u32)(src + 0x8A -
+              memcard_race_settings->balance) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3532), (void *)"OKASII by tokieda\n");
     }
     load_game_progress_from_save();
 }
 
-u32 fn_1_C3688(void) {
+u32 memcard_make_timestamp(void) {
     TimeParts parts;
     u64 time;
     u32 result;
 
     time = OSGetTime();
     OSTicksToCalendarTime(time, (OSCalendarTime *)&parts);
-    result = (parts.field_4 & 0x3F) + ((parts.field_8 & 0x1F) << 6);
-    result += (parts.field_C & 0x1F) << 11;
-    result += (parts.field_10 & 0x0F) << 16;
-    result += ((parts.field_14 - 0x7D3) & 0x3F) << 20;
+    result = (parts.min & 0x3F) + ((parts.hour & 0x1F) << 6);
+    result += (parts.mday & 0x1F) << 11;
+    result += (parts.mon & 0x0F) << 16;
+    result += ((parts.year - 0x7D3) & 0x3F) << 20;
     return result;
 }
 
-// Writes the in-memory card fields to the active serialized card buffer.
+// Copy balance, cup and players of race_select into the race settings.
 
-void fn_1_C36EC(void) {
-    u8 *serialized_data = lbl_1_bss_718C0->level;
+void memcard_store_race_settings(void) {
+    u8 *serialized_data = memcard_race_settings->balance;
 
-    fn_80008BA8((void *)serialized_data, (void *)lbl_1_bss_8B3A0.level, 4);
-    fn_80008BA8((void *)(serialized_data + 4), (void *)&lbl_1_bss_8B3A0.group, 6);
-    fn_80008BA8((void *)(serialized_data + 0xA), (void *)lbl_1_bss_8B3A0.players, 0x80);
+    mem_util_copy((void *)serialized_data, (void *)race_select.balance, 4);
+    mem_util_copy((void *)(serialized_data + 4), (void *)&race_select.cup, 6);
+    mem_util_copy((void *)(serialized_data + 0xA), (void *)race_select.players, 0x80);
 
     if ((u32)(serialized_data + 0x8A -
-              lbl_1_bss_718C0->level) != 0x8A) {
+              memcard_race_settings->balance) != 0x8A) {
         OSPanic((void *)"memcard.c", MC_LINE(0x3578), (void *)"OKASII by tokieda\n");
     }
 }
 
 // Unmount the memory card, repair its save-file names, and release its work area.
 
-void fn_1_C37A0(void) {
+void memcard_recover_tmp_file(void) {
     CARDFileInfo_L_C3378 fileInfo;
-    char sp28[32];
-    char sp8[32];
+    char file_name[32];
+    char old_name[32];
     s32 chan;
     uintptr_t workArea;
     s32 res;
 
-    if (lbl_1_bss_772C8[0] == 0) {
+    if (memcard_saving_file_name[0] == 0) {
         return;
     }
 
-    chan = lbl_1_bss_718B1;
-    workArea = (uintptr_t)fn_1_4630(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x3594));
+    chan = memcard_last_slot;
+    workArea = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x3594));
 
     do {
         res = ((s32)CARDGetResultCode(chan));
@@ -12976,17 +12959,17 @@ void fn_1_C37A0(void) {
 
     if (res != 0) {
         if (workArea != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ab));
+            alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ab));
         }
-        lbl_1_bss_772C8[0] = 0;
+        memcard_saving_file_name[0] = 0;
         return;
     }
 
-    strcpy(sp28, (const char *)lbl_1_bss_772C8);
-    strcat(sp28, ".000");
+    strcpy(file_name, (const char *)memcard_saving_file_name);
+    strcat(file_name, ".000");
 
     do {
-        res = CARDOpen(chan, (const char *)sp28, (CARDFileInfo *)&fileInfo);
+        res = CARDOpen(chan, (const char *)file_name, (CARDFileInfo *)&fileInfo);
     } while (res == -1);
 
     if (res != 0) {
@@ -12995,30 +12978,30 @@ void fn_1_C37A0(void) {
         } while (res == -1);
 
         if (workArea != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35c2));
+            alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35c2));
         }
-        lbl_1_bss_772C8[0] = 0;
+        memcard_saving_file_name[0] = 0;
         return;
     }
 
-    strcpy(sp28, (const char *)lbl_1_bss_772C8);
-    strcat(sp28, ".dat");
+    strcpy(file_name, (const char *)memcard_saving_file_name);
+    strcat(file_name, ".dat");
 
     do {
-        res = CARDOpen(chan, (const char *)sp28, (CARDFileInfo *)&fileInfo);
+        res = CARDOpen(chan, (const char *)file_name, (CARDFileInfo *)&fileInfo);
     } while (res == -1);
 
     if (res == 0) {
-        strcpy(sp28, (const char *)lbl_1_bss_772C8);
-        strcat(sp28, ".000");
+        strcpy(file_name, (const char *)memcard_saving_file_name);
+        strcat(file_name, ".000");
 
-        while (CARDDelete(chan, sp28) == -1) {
+        while (CARDDelete(chan, file_name) == -1) {
         }
     } else if (res == -4) {
-        strcpy(sp8, (const char *)lbl_1_bss_772C8);
-        strcat(sp8, ".000");
+        strcpy(old_name, (const char *)memcard_saving_file_name);
+        strcat(old_name, ".000");
 
-        while (CARDRename(chan, sp8, sp28) == -1) {
+        while (CARDRename(chan, old_name, file_name) == -1) {
         }
     }
 
@@ -13027,7 +13010,7 @@ void fn_1_C37A0(void) {
     } while (res == -1);
 
     if (workArea != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ef));
+        alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ef));
     }
-    lbl_1_bss_772C8[0] = 0;
+    memcard_saving_file_name[0] = 0;
 }

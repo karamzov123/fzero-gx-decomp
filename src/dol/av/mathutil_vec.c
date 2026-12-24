@@ -18,90 +18,90 @@ typedef struct Vec4 {
 } Vec4;
 
 typedef struct {
-    Vec3 pos;
+    Vec3 up;
     Vec3 dir;
 } VecPair;
 
 typedef struct {
-    s16 angle_y;
     s16 angle_x;
+    s16 angle_y;
     s16 angle_z;
 } EulerAngles;
 
 typedef struct {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
+    f32 m00;
+    f32 m01;
+    f32 m02;
+    f32 m03;
+    f32 m10;
+    f32 m11;
+    f32 m12;
+    f32 m13;
+    f32 m20;
+    f32 m21;
+    f32 m22;
+    f32 m23;
 } Mat34;
 
 #include "mathutil_data.h"
-f32 lbl_801A6618 = 320.0f;
-f32 lbl_801A661C = 224.0f;
+f32 mathutil_screen_half_width = 320.0f;
+f32 mathutil_screen_half_height = 224.0f;
 
-extern void fn_8006E2B0(void *, void *);
-extern void fn_8006E5FC(f32 *arg0);
-extern void fn_8006EB4C(Vec4 *arg0, const Vec4 *arg1, const Vec4 *arg2, f32 arg3);
-extern f32 lbl_8006D0B4(f32 p0);
-extern s32 lbl_8006D24C(f32 p0, f32 p1);
-extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern f32 lbl_8006D668(void *p0);
-extern void lbl_8006D7DC(void *p0);
-extern void lbl_8006D890(s16 angle);
-extern void lbl_8006D8D8();
-extern void lbl_8006D91C(s16 angle);
-extern void lbl_8006DAEC();
-extern void lbl_8006DB30(void);
-extern void lbl_8006DBAC(void *p0);
-extern void lbl_8006DC34(void *p0);
-extern void lbl_8006DF44(void);
-extern void lbl_8006E0C8(Vec3 *value);
-extern void lbl_8006E1B0(void *p0, void *p1);
-extern void lbl_8006E1C0(void *, void *);
-extern void mathutil_mtxA_from_quat(void *p0);
-extern void mathutil_mtxA_rotate_x(s32 p0);
+extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
+extern void mathutil_mtxA_to_quat(f32 *quat);
+extern void mathutil_quat_slerp(Vec4 *dest, const Vec4 *from, const Vec4 *to, f32 t);
+extern f32 mathutil_sqrt(f32 x);
+extern s32 mathutil_atan2(f32 y, f32 x);
+extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
+extern f32 mathutil_vec_normalize_len(void *vec);
+extern void mathutil_mtxA_from_translate(void *translation);
+extern void mathutil_mtxA_from_rotate_x(s16 angle);
+extern void mathutil_mtxA_from_rotate_y();
+extern void mathutil_mtxA_from_rotate_z(s16 angle);
+extern void mathutil_mtxA_push();
+extern void mathutil_mtxA_pop(void);
+extern void mathutil_mtxA_from_mtx(void *mtx);
+extern void mathutil_mtxA_get_3x3(void *mtx);
+extern void mathutil_mtxA_rigid_invert(void);
+extern void mathutil_mtxA_translate_neg(Vec3 *value);
+extern void mathutil_mtxA_tf_point(void *src, void *dst);
+extern void mathutil_mtxA_tf_vec(void *, void *);
+extern void mathutil_mtxA_from_quat(void *quat);
+extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 
-void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2) {
+void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot) {
     f32 dx;
     f32 dy;
     f32 dz;
     f32 sum;
 
-    dx = arg0->x - arg1->x;
-    dz = arg0->z - arg1->z;
-    dy = arg1->y - arg0->y;
+    dx = from->x - target->x;
+    dz = from->z - target->z;
+    dy = target->y - from->y;
     sum = dx * dx;
     sum += dz * dz;
-    arg2[0] = lbl_8006D24C(dy, lbl_8006D0B4(sum));
-    arg2[1] = lbl_8006D24C(dx, dz);
-    arg2[2] = 0;
+    rot[0] = mathutil_atan2(dy, mathutil_sqrt(sum));
+    rot[1] = mathutil_atan2(dx, dz);
+    rot[2] = 0;
 }
 
-void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3) {
+void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw) {
     f32 dx;
     f32 dy;
     f32 dz;
     f32 dist;
 
-    dx = arg0->x - arg1->x;
-    dy = arg1->y - arg0->y;
-    dz = arg0->z - arg1->z;
+    dx = from->x - target->x;
+    dy = target->y - from->y;
+    dz = from->z - target->z;
     dist = dx * dx;
     dist += dz * dz;
-    *arg2 = lbl_8006D24C(dy, lbl_8006D0B4(dist));
-    *arg3 = lbl_8006D24C(dx, dz);
+    *pitch = mathutil_atan2(dy, mathutil_sqrt(dist));
+    *yaw = mathutil_atan2(dx, dz);
 }
 
-void fn_8006EE70(const Vec3 *input, s16 *output) {
+void mathutil_vec_to_euler(const Vec3 *input, s16 *output) {
     s16 *dst;
     f32 x;
     f32 y;
@@ -114,50 +114,50 @@ void fn_8006EE70(const Vec3 *input, s16 *output) {
     z = -input->z;
     sum = x * x;
     sum += z * z;
-    dst[0] = lbl_8006D24C(y, lbl_8006D0B4(sum));
-    dst[1] = lbl_8006D24C(x, z);
+    dst[0] = mathutil_atan2(y, mathutil_sqrt(sum));
+    dst[1] = mathutil_atan2(x, z);
     dst[2] = 0;
 }
 
-void fn_8006EF10(void *arg0, s16 *arg1, s16 *arg2) {
-    f32 temp_f31;
-    f32 temp_f30;
-    f32 temp_f29;
-    f32 temp_sum;
+void mathutil_vec_to_pitch_yaw(void *vec, s16 *pitch, s16 *yaw) {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 sum;
 
-    temp_f31 = -(*(f32 *)((u8 *)(arg0)));
-    temp_f30 = *(f32 *)((u8 *)(arg0) + 4);
-    temp_f29 = -(*(f32 *)((u8 *)(arg0) + 8));
-    temp_sum = temp_f31 * temp_f31;
-    temp_sum += temp_f29 * temp_f29;
-    (*arg1) = lbl_8006D24C(temp_f30, (lbl_8006D0B4(temp_sum)));
-    (*arg2) = lbl_8006D24C(temp_f31, temp_f29);
+    x = -(*(f32 *)((u8 *)(vec)));
+    y = *(f32 *)((u8 *)(vec) + 4);
+    z = -(*(f32 *)((u8 *)(vec) + 8));
+    sum = x * x;
+    sum += z * z;
+    (*pitch) = mathutil_atan2(y, (mathutil_sqrt(sum)));
+    (*yaw) = mathutil_atan2(x, z);
 }
 
-f32 fn_8006EFB4(s16 *arg0, f32 arg1, f32 *arg2) {
+f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec) {
     f32 *pool;
     f32 z;
     f32 y;
     f32 x;
     f32 v;
 
-    lbl_8006D8D8(arg0[1], arg2, arg1);
-    mathutil_mtxA_rotate_x(arg0[0]);
+    mathutil_mtxA_from_rotate_y(rot[1], vec, length);
+    mathutil_mtxA_rotate_x(rot[0]);
     pool = mathutilData->mtxA[0];
-    v = -arg1;
+    v = -length;
     x = pool[2];
     x *= v;
     y = pool[6];
     y *= v;
     z = pool[10];
     z *= v;
-    arg2[0] = x;
-    arg2[1] = y;
-    arg2[2] = z;
+    vec[0] = x;
+    vec[1] = y;
+    vec[2] = z;
     return y;
 }
 
-void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2) {
+void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll) {
     f32 dz;
     f32 dy;
     f32 dx;
@@ -165,21 +165,21 @@ void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2) {
     s32 angle_x;
     s32 angle_y;
 
-    dx = arg0->x - arg1->x;
-    dy = arg1->y - arg0->y;
-    dz = arg0->z - arg1->z;
+    dx = eye->x - target->x;
+    dy = target->y - eye->y;
+    dz = eye->z - target->z;
     distance = dx * dx;
     distance += dz * dz;
-    distance = lbl_8006D0B4(distance);
-    angle_x = lbl_8006D24C(dy, distance);
-    angle_y = lbl_8006D24C(dx, dz);
-    lbl_8006D91C(-arg2);
+    distance = mathutil_sqrt(distance);
+    angle_x = mathutil_atan2(dy, distance);
+    angle_y = mathutil_atan2(dx, dz);
+    mathutil_mtxA_from_rotate_z(-roll);
     mathutil_mtxA_rotate_x((s16)-angle_x);
     mathutil_mtxA_rotate_y((s16)-angle_y);
-    lbl_8006E0C8(arg0);
+    mathutil_mtxA_translate_neg(eye);
 }
 
-void fn_8006F120(Vec3 *arg0, Vec3 *arg1) {
+void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target) {
     f32 dz;
     f32 dy;
     f32 dx;
@@ -187,148 +187,148 @@ void fn_8006F120(Vec3 *arg0, Vec3 *arg1) {
     s32 angle_x;
     s32 angle_y;
 
-    dx = arg0->x - arg1->x;
-    dy = arg1->y - arg0->y;
-    dz = arg0->z - arg1->z;
+    dx = eye->x - target->x;
+    dy = target->y - eye->y;
+    dz = eye->z - target->z;
     distance = dx * dx;
     distance += dz * dz;
-    distance = lbl_8006D0B4(distance);
-    angle_x = lbl_8006D24C(dy, distance);
-    angle_y = lbl_8006D24C(dx, dz);
-    lbl_8006D890(-angle_x);
+    distance = mathutil_sqrt(distance);
+    angle_x = mathutil_atan2(dy, distance);
+    angle_y = mathutil_atan2(dx, dz);
+    mathutil_mtxA_from_rotate_x(-angle_x);
     mathutil_mtxA_rotate_y((s16)-angle_y);
-    lbl_8006E0C8(arg0);
+    mathutil_mtxA_translate_neg(eye);
 }
 
-void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
+void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target) {
     Vec3 w;
     Vec3 u;
     Vec3 v;
     Mat34 *p;
 
-    v.x = arg0->x - arg2->x;
-    v.y = arg0->y - arg2->y;
-    v.z = arg0->z - arg2->z;
-    if (0.0f == lbl_8006D668(&v)) {
-        lbl_8006D7DC(arg0);
+    v.x = eye->x - target->x;
+    v.y = eye->y - target->y;
+    v.z = eye->z - target->z;
+    if (0.0f == mathutil_vec_normalize_len(&v)) {
+        mathutil_mtxA_from_translate(eye);
         return;
     }
-    mathutil_vec_cross_prod(arg1, &v, &w);
-    if (0.0f == lbl_8006D668(&w)) {
-        lbl_8006D7DC(arg0);
+    mathutil_vec_cross_prod(up_vec, &v, &w);
+    if (0.0f == mathutil_vec_normalize_len(&w)) {
+        mathutil_mtxA_from_translate(eye);
         return;
     }
     mathutil_vec_cross_prod(&v, &w, &u);
-    if (0.0f == lbl_8006D668(&u)) {
-        lbl_8006D7DC(arg0);
+    if (0.0f == mathutil_vec_normalize_len(&u)) {
+        mathutil_mtxA_from_translate(eye);
         return;
     }
-    p = (Mat34 *)lbl_801A6D00->mtxA;
-    p->unk_0 = w.x;
-    p->unk_4 = u.x;
-    p->unk_8 = v.x;
-    p->unk_C = arg0->x;
-    p->unk_10 = w.y;
-    p->unk_14 = u.y;
-    p->unk_18 = v.y;
-    p->unk_1C = arg0->y;
-    p->unk_20 = w.z;
-    p->unk_24 = u.z;
-    p->unk_28 = v.z;
-    p->unk_2C = arg0->z;
-    lbl_8006DF44();
+    p = (Mat34 *)av_system_mathutil_data->mtxA;
+    p->m00 = w.x;
+    p->m01 = u.x;
+    p->m02 = v.x;
+    p->m03 = eye->x;
+    p->m10 = w.y;
+    p->m11 = u.y;
+    p->m12 = v.y;
+    p->m13 = eye->y;
+    p->m20 = w.z;
+    p->m21 = u.z;
+    p->m22 = v.z;
+    p->m23 = eye->z;
+    mathutil_mtxA_rigid_invert();
 }
 
-u16 fn_8006F394(void) {
+u16 mathutil_mtxA_get_z_axis_yaw(void) {
     Vec3 v;
 
     mathutil_mtxA_z_axis_scaled(&v, 1.0f);
-    return lbl_8006D24C(v.x, v.z);
+    return mathutil_atan2(v.x, v.z);
 }
 
-void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
+void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
     f32 sum;
     VecPair vec;
     f32 z;
     f32 x;
 
-    lbl_8006DAEC(arg0, arg1, arg2);
+    mathutil_mtxA_push(yaw, pitch, roll);
 
-    vec.pos.x = 0.0f;
-    vec.pos.y = 1.0f;
-    vec.pos.z = 0.0f;
+    vec.up.x = 0.0f;
+    vec.up.y = 1.0f;
+    vec.up.z = 0.0f;
 
     mathutil_mtxA_z_axis_scaled(&vec.dir, -1.0f);
 
-    lbl_8006E1C0(&vec, &vec);
+    mathutil_mtxA_tf_vec(&vec, &vec);
 
     x = vec.dir.x;
     z = vec.dir.z;
     sum = x * x;
     sum += z * z;
-    *arg1 = lbl_8006D24C(vec.dir.y, lbl_8006D0B4(sum));
-    *arg0 = lbl_8006D24C(vec.dir.x, (vec.dir.z)) + -32768;
+    *pitch = mathutil_atan2(vec.dir.y, mathutil_sqrt(sum));
+    *yaw = mathutil_atan2(vec.dir.x, (vec.dir.z)) + -32768;
 
-    lbl_8006D8D8(*arg0);
-    mathutil_mtxA_rotate_x(*arg1);
+    mathutil_mtxA_from_rotate_y(*yaw);
+    mathutil_mtxA_rotate_x(*pitch);
 
-    fn_8006E2B0(&vec, &vec);
-    *arg2 = -lbl_8006D24C(vec.pos.x, vec.pos.y);
+    mathutil_mtxA_rigid_inv_tf_vec(&vec, &vec);
+    *roll = -mathutil_atan2(vec.up.x, vec.up.y);
 
-    lbl_8006DB30();
+    mathutil_mtxA_pop();
 }
 
-void fn_8006F4E0(s16 *arg0) {
+void mathutil_mtxA_to_euler_yxz(s16 *rot) {
     Vec3 up;
     Vec3 dir;
-    lbl_8006DAEC();
+    mathutil_mtxA_push();
     up.x = 0.0f;
     up.y = 1.0f;
     up.z = 0.0f;
     mathutil_mtxA_z_axis_scaled(&dir, -1.0f);
-    lbl_8006E1C0(&up, &up);
-    arg0[0] = lbl_8006D24C(dir.y, lbl_8006D0B4(mathutil_sum_of_sq_2(dir.x, dir.z)));
-    arg0[1] = lbl_8006D24C(dir.x, dir.z) - 0x8000;
-    lbl_8006D8D8(arg0[1]);
-    mathutil_mtxA_rotate_x(arg0[0]);
-    fn_8006E2B0(&up, &up);
-    arg0[2] = -lbl_8006D24C(up.x, up.y);
-    lbl_8006DB30();
+    mathutil_mtxA_tf_vec(&up, &up);
+    rot[0] = mathutil_atan2(dir.y, mathutil_sqrt(mathutil_sum_of_sq_2(dir.x, dir.z)));
+    rot[1] = mathutil_atan2(dir.x, dir.z) - 0x8000;
+    mathutil_mtxA_from_rotate_y(rot[1]);
+    mathutil_mtxA_rotate_x(rot[0]);
+    mathutil_mtxA_rigid_inv_tf_vec(&up, &up);
+    rot[2] = -mathutil_atan2(up.x, up.y);
+    mathutil_mtxA_pop();
 }
 
-void fn_8006F5C4(s16 *arg0, s16 *arg1, s16 *arg2) {
-    Vec3 vec0;
-    Vec3 vec1;
+void mathutil_mtxA_to_roll_yaw_pitch(s16 *roll, s16 *yaw, s16 *pitch) {
+    Vec3 x_axis;
+    Vec3 y_axis;
 
-    lbl_8006DAEC(arg0, arg1, arg2);
+    mathutil_mtxA_push(roll, yaw, pitch);
 
-    vec0.x = 1.0f;
-    vec0.y = 0.0f;
-    vec0.z = 0.0f;
-    vec1.x = 0.0f;
-    vec1.y = 1.0f;
-    vec1.z = 0.0f;
+    x_axis.x = 1.0f;
+    x_axis.y = 0.0f;
+    x_axis.z = 0.0f;
+    y_axis.x = 0.0f;
+    y_axis.y = 1.0f;
+    y_axis.z = 0.0f;
 
-    lbl_8006E1C0(&vec0, &vec0);
-    lbl_8006E1C0(&vec1, &vec1);
+    mathutil_mtxA_tf_vec(&x_axis, &x_axis);
+    mathutil_mtxA_tf_vec(&y_axis, &y_axis);
 
-    *arg0 = lbl_8006D24C(vec0.y, vec0.x);
-    *arg1 = -lbl_8006D24C(vec0.z, lbl_8006D0B4(mathutil_sum_of_sq_2(vec0.y, vec0.x)));
+    *roll = mathutil_atan2(x_axis.y, x_axis.x);
+    *yaw = -mathutil_atan2(x_axis.z, mathutil_sqrt(mathutil_sum_of_sq_2(x_axis.y, x_axis.x)));
 
-    lbl_8006D91C(*arg0);
-    mathutil_mtxA_rotate_y(*arg1);
+    mathutil_mtxA_from_rotate_z(*roll);
+    mathutil_mtxA_rotate_y(*yaw);
 
-    fn_8006E2B0(&vec1, &vec1);
-    *arg2 = lbl_8006D24C(vec1.z, vec1.y);
+    mathutil_mtxA_rigid_inv_tf_vec(&y_axis, &y_axis);
+    *pitch = mathutil_atan2(y_axis.z, y_axis.y);
 
-    lbl_8006DB30();
+    mathutil_mtxA_pop();
 }
 
-void fn_8006F6A8(EulerAngles *self) {
+void mathutil_mtxA_to_euler_zyx(EulerAngles *self) {
     Vec3 vec_b;
     Vec3 vec_a;
 
-    lbl_8006DAEC();
+    mathutil_mtxA_push();
 
     vec_a.x = 1.0f;
     vec_a.y = 0.0f;
@@ -337,101 +337,101 @@ void fn_8006F6A8(EulerAngles *self) {
     vec_b.y = 1.0f;
     vec_b.z = 0.0f;
 
-    lbl_8006E1C0(&vec_a, &vec_a);
-    lbl_8006E1C0(&vec_b, &vec_b);
+    mathutil_mtxA_tf_vec(&vec_a, &vec_a);
+    mathutil_mtxA_tf_vec(&vec_b, &vec_b);
 
-    self->angle_z = lbl_8006D24C(vec_a.y, vec_a.x);
-    self->angle_x = -lbl_8006D24C(vec_a.z, lbl_8006D0B4(mathutil_sum_of_sq_2(vec_a.y, vec_a.x)));
+    self->angle_z = mathutil_atan2(vec_a.y, vec_a.x);
+    self->angle_y = -mathutil_atan2(vec_a.z, mathutil_sqrt(mathutil_sum_of_sq_2(vec_a.y, vec_a.x)));
 
-    lbl_8006D91C(self->angle_z);
-    mathutil_mtxA_rotate_y(self->angle_x);
-    fn_8006E2B0(&vec_b, &vec_b);
-    self->angle_y = lbl_8006D24C(vec_b.z, vec_b.y);
+    mathutil_mtxA_from_rotate_z(self->angle_z);
+    mathutil_mtxA_rotate_y(self->angle_y);
+    mathutil_mtxA_rigid_inv_tf_vec(&vec_b, &vec_b);
+    self->angle_x = mathutil_atan2(vec_b.z, vec_b.y);
 
-    lbl_8006DB30();
+    mathutil_mtxA_pop();
 }
-f32 fn_8006F774(f32 arg0, f32 arg1) {
-    lbl_801A6618 = arg0 / 2.0f;
-    lbl_801A661C = arg1 / 2.0f;
-    return lbl_801A6618;
+f32 mathutil_set_screen_size(f32 width, f32 height) {
+    mathutil_screen_half_width = width / 2.0f;
+    mathutil_screen_half_height = height / 2.0f;
+    return mathutil_screen_half_width;
 }
 
-void fn_8006F78C(void *arg0, Vec3 *arg1, f32 arg2) {
-    f32 value0;
-    f32 value1;
-    f32 value2;
+void mathutil_mtxA_project_to_screen(void *point, Vec3 *screen_pos, f32 perspective_tan) {
+    f32 offset_x;
+    f32 offset_y;
+    f32 view_z;
     f32 factor;
 
-    lbl_8006E1B0(arg0, arg1);
-    value2 = arg1->z;
-    if (PPC_FABSF(value2) > 1.1920928955078125e-07) {
-        factor = lbl_801A661C / (value2 * arg2);
-        value0 = -arg1->x * factor;
-        arg1->x = lbl_801A6618 + value0;
-        value1 = arg1->y * factor;
-        arg1->y = lbl_801A661C + value1;
+    mathutil_mtxA_tf_point(point, screen_pos);
+    view_z = screen_pos->z;
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+        factor = mathutil_screen_half_height / (view_z * perspective_tan);
+        offset_x = -screen_pos->x * factor;
+        screen_pos->x = mathutil_screen_half_width + offset_x;
+        offset_y = screen_pos->y * factor;
+        screen_pos->y = mathutil_screen_half_height + offset_y;
     } else {
-        arg1->x = 10000.0f;
-        arg1->y = 10000.0f;
+        screen_pos->x = 10000.0f;
+        screen_pos->y = 10000.0f;
     }
 }
 
-void fn_8006F828(void *arg0, Vec3 *arg1, f32 arg2) {
-    f32 value0;
-    f32 value1;
-    f32 value2;
+void mathutil_mtxA_project_to_screen_culled(void *point, Vec3 *screen_pos, f32 perspective_tan) {
+    f32 offset_x;
+    f32 offset_y;
+    f32 view_z;
     f32 factor;
-    f32 cur0;
-    f32 cur1;
+    f32 cur_screen_x;
+    f32 cur_screen_y;
 
-    lbl_8006E1B0(arg0, arg1);
-    value2 = arg1->z;
-    if (PPC_FABSF(value2) > 1.1920928955078125e-07) {
-        factor = lbl_801A661C / (value2 * arg2);
-        value0 = -arg1->x * factor;
-        arg1->x = lbl_801A6618 + value0;
-        value1 = arg1->y * factor;
-        arg1->y = lbl_801A661C + value1;
-        cur0 = arg1->x;
-        if (cur0 < 2.0f * lbl_801A6618 && cur0 > 0.0f) {
-            cur1 = arg1->y;
-            if (cur1 < 2.0f * lbl_801A661C && cur1 > 0.0f) {
+    mathutil_mtxA_tf_point(point, screen_pos);
+    view_z = screen_pos->z;
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+        factor = mathutil_screen_half_height / (view_z * perspective_tan);
+        offset_x = -screen_pos->x * factor;
+        screen_pos->x = mathutil_screen_half_width + offset_x;
+        offset_y = screen_pos->y * factor;
+        screen_pos->y = mathutil_screen_half_height + offset_y;
+        cur_screen_x = screen_pos->x;
+        if (cur_screen_x < 2.0f * mathutil_screen_half_width && cur_screen_x > 0.0f) {
+            cur_screen_y = screen_pos->y;
+            if (cur_screen_y < 2.0f * mathutil_screen_half_height && cur_screen_y > 0.0f) {
                 return;
             }
         }
     }
-    arg1->x = 10000.0f;
-    arg1->y = 10000.0f;
+    screen_pos->x = 10000.0f;
+    screen_pos->y = 10000.0f;
 }
 
-void fn_8006F900(void *arg0, Vec3 *arg1, f32 arg2) {
-    f32 value8;
+void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_tan) {
+    f32 view_z;
     f32 factor;
 
-    lbl_8006E1B0(arg0, arg1);
-    value8 = arg1->z;
-    if (PPC_FABSF(value8) > 1.1920928955078125e-07) {
-        factor = -1.0f / (value8 * arg2);
-        arg1->x = factor * (arg1->x * (2.0f * lbl_801A661C / (2.0f * lbl_801A6618)));
-        arg1->y = arg1->y * factor;
+    mathutil_mtxA_tf_point(point, ndc_pos);
+    view_z = ndc_pos->z;
+    if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
+        factor = -1.0f / (view_z * perspective_tan);
+        ndc_pos->x = factor * (ndc_pos->x * (2.0f * mathutil_screen_half_height / (2.0f * mathutil_screen_half_width)));
+        ndc_pos->y = ndc_pos->y * factor;
     } else {
-        arg1->x = 10000.0f;
-        arg1->y = 10000.0f;
+        ndc_pos->x = 10000.0f;
+        ndc_pos->y = 10000.0f;
     }
 }
 
-void fn_8006F9A4(f32 arg0, f32 (*arg1)[4], f32 (*arg2)[4], f32 (*arg3)[4]) {
-    Vec4 loc_28;
-    Vec4 loc_18;
-    Vec4 loc_8;
+void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f32 (*out)[4]) {
+    Vec4 quat0;
+    Vec4 quat1;
+    Vec4 quat;
 
-    lbl_8006DBAC(arg1);
-    fn_8006E5FC((f32 *)&loc_28);
-    lbl_8006DBAC(arg2);
-    fn_8006E5FC((f32 *)&loc_18);
-    fn_8006EB4C(&loc_8, &loc_28, &loc_18, arg0);
-    mathutil_mtxA_from_quat(&loc_8);
-    lbl_8006DC34(arg3);
+    mathutil_mtxA_from_mtx(from_mtx);
+    mathutil_mtxA_to_quat((f32 *)&quat0);
+    mathutil_mtxA_from_mtx(to_mtx);
+    mathutil_mtxA_to_quat((f32 *)&quat1);
+    mathutil_quat_slerp(&quat, &quat0, &quat1, t);
+    mathutil_mtxA_from_quat(&quat);
+    mathutil_mtxA_get_3x3(out);
 }
 
 static inline void mathutil_cross4(Vec4 *a, Vec4 *b, Vec4 *out) {
@@ -455,30 +455,30 @@ static inline void mathutil_cross4(Vec4 *a, Vec4 *b, Vec4 *out) {
     out->z = z;
 }
 
-void fn_8006FA24(f32 arg0, Vec4 *arg1, Vec4 *arg2, Vec4 *arg3) {
-    lbl_8006D5A4((Vec3 *)&arg1[0], (Vec3 *)&arg2[0], (Vec3 *)&arg3[0], arg0);
-    lbl_8006D5A4((Vec3 *)&arg1[1], (Vec3 *)&arg2[1], (Vec3 *)&arg3[1], arg0);
-    mathutil_cross4(&arg3[0], &arg3[1], &arg3[2]);
-    mathutil_cross4(&arg3[2], &arg3[0], &arg3[1]);
-    lbl_8006D668(&arg3[0]);
-    lbl_8006D668(&arg3[1]);
-    lbl_8006D668(&arg3[2]);
+void mathutil_mtx_nlerp_rotation(f32 t, Vec4 *from_rows, Vec4 *to_rows, Vec4 *out) {
+    mathutil_vec_lerp((Vec3 *)&from_rows[0], (Vec3 *)&to_rows[0], (Vec3 *)&out[0], t);
+    mathutil_vec_lerp((Vec3 *)&from_rows[1], (Vec3 *)&to_rows[1], (Vec3 *)&out[1], t);
+    mathutil_cross4(&out[0], &out[1], &out[2]);
+    mathutil_cross4(&out[2], &out[0], &out[1]);
+    mathutil_vec_normalize_len(&out[0]);
+    mathutil_vec_normalize_len(&out[1]);
+    mathutil_vec_normalize_len(&out[2]);
 }
 
-void fn_8006FB20(f32 arg0, Vec4 *arg1) {
-    Vec4 *const p = (Vec4 *)lbl_801A6D00->mtxA;
+void mathutil_mtxA_nlerp_rotation(f32 t, Vec4 *mtx) {
+    Vec4 *const p = (Vec4 *)av_system_mathutil_data->mtxA;
 
-    lbl_8006D5A4((Vec3 *)&p[0], (Vec3 *)&arg1[0], (Vec3 *)&p[0], arg0);
-    lbl_8006D5A4((Vec3 *)&p[1], (Vec3 *)&arg1[1], (Vec3 *)&p[1], arg0);
+    mathutil_vec_lerp((Vec3 *)&p[0], (Vec3 *)&mtx[0], (Vec3 *)&p[0], t);
+    mathutil_vec_lerp((Vec3 *)&p[1], (Vec3 *)&mtx[1], (Vec3 *)&p[1], t);
     mathutil_cross4(&p[0], &p[1], &p[2]);
     mathutil_cross4(&p[2], &p[0], &p[1]);
-    lbl_8006D668(&p[0]);
-    lbl_8006D668(&p[1]);
-    lbl_8006D668(&p[2]);
+    mathutil_vec_normalize_len(&p[0]);
+    mathutil_vec_normalize_len(&p[1]);
+    mathutil_vec_normalize_len(&p[2]);
 }
 
 #ifdef __MWERKS__
-asm void fn_8006FC1C(void) {
+asm void mathutil_str_equal(void) {
     nofralloc
     lbz r6, 0x0(r3)
     lbz r7, 0x0(r4)
@@ -486,21 +486,21 @@ asm void fn_8006FC1C(void) {
     cmpw r6, r7
     li r3, 0x0
     bnelr
-L_8006FC34:
+compare_loop:
     lbzu r6, 0x1(r5)
     lbzu r7, 0x1(r4)
     cmpw r6, r7
     cmpwi cr1, r6, 0x0
     cmpwi cr5, r7, 0x0
     bnelr
-    bne cr1, L_8006FC34
-    bne cr5, L_8006FC34
+    bne cr1, compare_loop
+    bne cr5, compare_loop
     li r3, 0x1
     blr
 }
 #else
 /* 1 when two strings are equal. Like retail, the first characters are not checked for the end. */
-s32 fn_8006FC1C(const char *a, const char *b) {
+s32 mathutil_str_equal(const char *a, const char *b) {
     if (*a != *b) return 0;
     do {
         if (*++a != *++b) return 0;
@@ -510,7 +510,7 @@ s32 fn_8006FC1C(const char *a, const char *b) {
 #endif
 
 #ifdef __MWERKS__
-asm void fn_8006FC5C(void) {
+asm void mathutil_strn_equal(void) {
     nofralloc
     cmpwi r5, 0x0
     mr r6, r3
@@ -521,8 +521,8 @@ asm void fn_8006FC5C(void) {
     cmpw cr1, r7, r8
     subic. r5, r5, 0x1
     bnelr cr1
-    beq L_8006FCAC
-L_8006FC84:
+    beq return_equal
+compare_loop:
     lbzu r7, 0x1(r6)
     lbzu r8, 0x1(r4)
     subic. r5, r5, 0x1
@@ -530,16 +530,16 @@ L_8006FC84:
     cmpwi cr5, r7, 0x0
     cmpwi cr6, r8, 0x0
     bnelr cr1
-    beq L_8006FCAC
-    bne cr5, L_8006FC84
-    bne cr6, L_8006FC84
-L_8006FCAC:
+    beq return_equal
+    bne cr5, compare_loop
+    bne cr6, compare_loop
+return_equal:
     li r3, 0x1
     blr
 }
 #else
 /* The same for at most n characters; 0 when n is 0. */
-s32 fn_8006FC5C(const char *a, const char *b, s32 n) {
+s32 mathutil_strn_equal(const char *a, const char *b, s32 n) {
     if (n == 0 || *a != *b) return 0;
     while (--n != 0) {
         if (*++a != *++b) return 0;

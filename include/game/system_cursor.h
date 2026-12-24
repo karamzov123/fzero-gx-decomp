@@ -6,10 +6,10 @@
 #include "types.h"
 
 typedef struct SystemCursor {
-    s32 unk_0;
-    u8 unk_4;
+    s32 countdown;
+    u8 selected;
 } SystemCursor;
 
-extern SystemCursor lbl_1_bss_970;
+extern SystemCursor system_cursor;
 
 #endif

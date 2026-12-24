@@ -15,9 +15,9 @@
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
-#define lbl_1_bss_4B9CC globals_h_lbl_1_bss_4B9CC
+#define font_state font_state_header_decl
 #include "rel/main_rel/globals.h"
-#undef lbl_1_bss_4B9CC
+#undef font_state
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
@@ -61,12 +61,12 @@
 #define FONT_LINE(usa, jpn, pal) (usa)
 #endif
 
-/* fn_1_487EC */
+/* font_init */
 typedef struct { u32 dummy[8]; } GXTexObj;
 
 
-/* fn_1_48D80 */
-typedef struct fn_1_48D80_Sprite {
+/* TEXSprPut_Sub */
+typedef struct FontDrawPacketView {
     u32 id;
     f32 x;
     f32 y;
@@ -81,19 +81,19 @@ typedef struct fn_1_48D80_Sprite {
     u8 pad_2A[2];
     f32 alpha;
     u32 flags;
-    f32 offsetX;
+    f32 wide_anchor_x;
     FontColor color;
     FontColor addColor;
     u8 pad_40[0x10];
-    void (*draw)(const struct fn_1_48D80_Sprite *, Vec3 *);
-} fn_1_48D80_Sprite;
+    void (*vertex_callback)(const struct FontDrawPacketView *, Vec3 *);
+} FontDrawPacketView;
 
-/* fn_1_492F0 */
+/* font_apply_style */
 typedef struct ShapeParams {
-    u32 flags;
+    u32 image;
     u8 pad[12];
-    f32 width;
-    f32 height;
+    f32 scale_x;
+    f32 scale_y;
 } ShapeParams;
 
 
@@ -110,16 +110,16 @@ typedef struct FontKern {
 /* GFZP01 composes accented Latin-1 letters from a base letter plus an accent sprite: one row per accent class. */
 typedef struct FontAccent {
     s16 box[4];
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
+    f32 offset_x;
+    f32 offset_y;
+    f32 capital_offset_y;
+    f32 scale_x;
+    f32 scale_y;
     u32 flags;
 } FontAccent;
 #endif
 
-/* fn_1_4A0D8 */
+/* font_print */
 typedef struct FontState {
     f32 home_x;
     f32 x;
@@ -138,39 +138,39 @@ typedef struct FontState {
     s16 shadow_x;
     s16 shadow_y;
     u8 align;
-    s8 page;
+    s8 style;
     f32 shadow_alpha;
     f32 spacing;
     f32 line_spacing;
-    u8 unk_44;
-    u8 unk_45;
-    u8 unk_46;
-    u8 unk_47;
-    s16 unk_48;
-    s16 unk_4A;
-    s16 unk_4C;
-    s16 unk_4E;
-    f32 unk_50;
+    u8 buffered;
+    u8 viewport_relative;
+    u8 skip_draw_setup;
+    u8 clip_enabled;
+    s16 clip_x;
+    s16 clip_y;
+    s16 clip_width;
+    s16 clip_height;
+    f32 vertex_callback_param;
     FontVertexCallback vertex_callback;
-    u32 unk_58;
+    u32 anchor;
 } FontState;
 
-/* fn_1_4A0D8 */
-typedef struct FontToggle {
+/* font_print */
+typedef struct FontBounds {
     s32 enabled;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-} FontToggle;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+} FontBounds;
 
 
-/* fn_1_4B83C */
+/* font_make_pad_format */
 
-/* fn_1_4B83C */
+/* font_make_pad_format */
 typedef void (*ARQCallback)(u32);
 
-/* fn_1_4B83C */
+/* font_make_pad_format */
 typedef struct {
     void *next;
     u32 owner;
@@ -182,11 +182,11 @@ typedef struct {
     ARQCallback callback;
 } ARQRequest;
 
-/* fn_1_4C16C */
+/* font_test_draw */
 typedef struct FontViewer {
     s8 font;
     s8 prev_font;
-    s8 bold;
+    s8 proportional;
     s8 style;
     s8 page;
     u8 pad_5[3];
@@ -199,14 +199,14 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void *OSAllocFromArenaHi(u32 size, u32 align);
 extern void *OSAllocFromArenaLo(u32, u32);
 
-void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
-void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
-extern u16 fn_1_A5D88(void);
-extern u16 fn_1_A5DB0(void);
-extern s32 fn_1_A6F1C(void);
-extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_A8E78(const char *);
-extern void fn_1_A8EB0(int, int);
+void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
+void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
+extern u16 screen_get_fb_width(void);
+extern u16 screen_get_xfb_height(void);
+extern s32 screen_get_mode(void);
+extern void debug_text_printf(const char *, ...);
+extern void debug_text_puts(const char *);
+extern void debug_text_set_pos_in_cells(int, int);
 extern void ARQSetChunkSize(u32 size);
 extern u32 ARQGetChunkSize(void);
 extern void GXSetTevColor(s32 id, GXColor color);
@@ -216,128 +216,128 @@ extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u8 __ctype_map[];
 extern void mathutil_mtxA_rotate_z(s32);
 #include "msl/stdlib.h"
-void fn_1_487EC(void);
-int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
-void fn_1_48C28(int index);
-void fn_1_48D80(const fn_1_48D80_Sprite *sprite);
-void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
-void fn_1_49410(void);
-void fn_1_494CC(u8 value);
-void fn_1_494DC(s16 index);
-void fn_1_49528(FontColor value);
-void fn_1_4953C(int value);
-void fn_1_4954C(f32 value);
-void fn_1_4955C(f32 value1, f32 value2);
-void fn_1_49590(f32 value);
-void fn_1_495A0(f32 value);
-void fn_1_495B0(u32 value);
-void fn_1_495C8(int value);
-void fn_1_495D8(u16 value1, u16 value2, f32 value3);
-void fn_1_495FC(void);
-void fn_1_49614(void);
-void fn_1_4962C(void);
-void fn_1_49644(void);
-void fn_1_4965C(u8 value);
-void fn_1_4966C(f32 value1, f32 value2);
-void fn_1_49680(f32 value1, f32 value2);
-void fn_1_496FC(f32 value1, f32 value2);
-void fn_1_49714(f32 value1, f32 value2, f32 value3);
-void fn_1_49728(u8 value);
-void fn_1_49738(FontVertexCallback callback);
-void fn_1_49748(f32 value);
-void fn_1_49758(u8 value);
-void fn_1_49768(u8 value);
-void fn_1_49778(s16 value1, s16 value2, s16 value3, s16 value4);
-u32 fn_1_49794(u32 c);
-s32 fn_1_499BC(const u8 *value);
-s32 fn_1_49B70(u8 *arg0, FontState *arg1);
-u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font);
-void fn_1_4AC20(FontDrawPacket *value);
-void fn_1_4AEB4(f32 value);
-u32 fn_1_4AEC0(u32 value);
-u32 fn_1_4AEE8(u32 value);
-void fn_1_4AF10(const char *text);
-void fn_1_4AF64(const char *format, ...);
-f32 fn_1_4B040(const char *text);
-f32 fn_1_4B068(const char *text);
-f32 fn_1_4B090(const char *text);
-s32 fn_1_4B16C(const char *text);
-s32 fn_1_4B1A0(const char *text);
-f32 fn_1_4B1D4(s32 mode, const char *str);
-void fn_1_4B83C(char *out, const char *format, const char *text, const char *prefix);
-void fn_1_4B8BC(void);
-void fn_1_4B8CC(void);
-void fn_1_4B8DC(void);
-void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2);
-void fn_1_4BB5C(void);
-void fn_1_4BD48(void);
-void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2);
-void fn_1_4C16C(void);
-void fn_1_4CDE4(f32 *x, f32 *y);
-void fn_1_4CE48(f32 limit, const char *text);
-void fn_1_4CF3C(f32 x, const char *format, ...);
-void fn_1_4D0A0(void);
-void fn_1_4D0D4(FontColor color, f32 value);
-void fn_1_4D10C(FontColor color, f32 p1, f32 p2);
-void fn_1_4D274(FontColor color, f32 value);
-void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2);
-void fn_1_4D494(void);
-void fn_1_4D4C8(FontColor color, f32 z, f32 ofs);
+void font_init(void);
+int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena);
+void font_free_glyphs(int index);
+void TEXSprPut_Sub(const FontDrawPacketView *sprite);
+void font_apply_style(ShapeParams *params, f32 out[4][3]);
+void font_reset(void);
+void font_set_buffered(u8 value);
+void font_set_type(s16 index);
+void font_set_add_color(FontColor value);
+void font_set_rotation(int value);
+void font_set_z(f32 value);
+void font_set_scale(f32 scale_x, f32 scale_y);
+void font_set_space_scale(f32 value);
+void font_set_alpha(f32 value);
+void font_enable_flags(u32 value);
+void font_set_align(int value);
+void font_set_shadow(u16 offset_x, u16 offset_y, f32 alpha);
+void font_enable_shadow(void);
+void font_disable_shadow(void);
+void font_enable_uppercase(void);
+void font_disable_uppercase(void);
+void font_set_style(u8 value);
+void font_set_spacing(f32 spacing, f32 line_spacing);
+void font_set_pos_in_cells(f32 column, f32 row);
+void font_set_pos(f32 x, f32 y);
+void font_set_pos_and_home_x(f32 x, f32 y, f32 home_x);
+void font_set_viewport_relative(u8 value);
+void font_set_vertex_callback(FontVertexCallback callback);
+void font_set_vertex_callback_param(f32 value);
+void font_set_skip_draw_setup(u8 value);
+void font_set_clip_enabled(u8 value);
+void font_set_clip_rect(s16 x, s16 y, s16 width, s16 height);
+u32 font_ascii_to_sjis(u32 c);
+s32 font_parse_char_code(const u8 *value);
+s32 font_parse_tag(u8 *text, FontState *state);
+u32 font_get_char_advance(u32 c, FontState *state, const FontInfo *font);
+void font_draw_packet(FontDrawPacket *value);
+void font_set_furigana_offset_y(f32 value);
+u32 font_set_furigana_markup(u32 value);
+u32 font_set_furigana_visible(u32 value);
+void font_print_furigana_markup(const char *text);
+void font_printf_furigana_markup(const char *format, ...);
+f32 font_get_width(const char *text);
+f32 font_get_max_width(const char *text);
+f32 font_get_height(const char *text);
+s32 font_get_line_count(const char *text);
+s32 font_get_char_count(const char *text);
+f32 font_measure(s32 mode, const char *str);
+void font_make_pad_format(char *out, const char *format, const char *text, const char *prefix);
+void font_file_dma_done_callback(void);
+void font_glyph_dma_done_callback(void);
+void font_load_file_to_aram(void);
+void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer);
+void font_test_init(void);
+void font_unused_noop(void);
+void font_test_main(u32 unused0, u32 unused1, u32 unused2);
+void font_test_draw(void);
+void font_get_glyph_size(f32 *x, f32 *y);
+void font_print_fit_width(f32 limit, const char *text);
+void font_printf_fit_width(f32 limit, const char *format, ...);
+void font_begin_text_bounds(void);
+void font_draw_frame(FontColor color, f32 value);
+void font_draw_frame_at_z(FontColor color, f32 z, f32 padding);
+void font_draw_window(FontColor color, f32 value);
+void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding);
+void font_begin_highlight_bounds(void);
+void font_draw_highlight(FontColor color, f32 z, f32 ofs);
 #if VERSION == VERSION_JPN
-u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
+u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
 #else
-u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
+u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
 #endif
 #if VERSION == VERSION_PAL
-u8 fn_1_4E3D0(u8 c);
-u32 fn_1_4E408(const u8 *s);
-u32 fn_1_4E440(const u8 *s, s32 font);
-FontAccent *fn_1_4E478(u32 c, s32 font, s32 accent);
-void fn_1_4B14C(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p);
+u8 font_to_upper(u8 c);
+u32 font_get_accent_index(const u8 *s);
+u32 font_get_base_code(const u8 *s, s32 font);
+FontAccent *font_get_accent(u32 c, s32 font, s32 accent);
+void font_find_glyph(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p);
 void decode_octal_escapes(const u8 *src, u8 *dst);
 #endif
-void fn_1_4DC20(void);
-void fn_1_4DC6C(void);
-u32 fn_1_4DCB8(u32 value);
-void fn_1_4E0F4(void);
-void fn_1_4E500(void);
-void fn_1_4E638(s32 arg);
-void fn_1_4E6F4(void);
-s32 fn_1_4E724(FontDrawPacket *arg);
-void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-f32 fn_1_519FC(f32 value);
-f32 fn_1_51AC0(f32 value);
-f32 fn_1_51B84(f32 value);
-f32 fn_1_51BFC(f32 value);
-void fn_1_53B14(FontColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void font_save_state(void);
+void font_restore_state(void);
+u32 font_set_anchor(u32 value);
+void sprite_setup_gx(void);
+void sprite_begin_draw(void);
+void sprite_set_projection(s32 perspective);
+void sprite_end_draw(void);
+s32 sprite_draw_now(FontDrawPacket *packet);
+void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
+f32 sprite_to_viewport_x(f32 value);
+f32 sprite_to_viewport_y(f32 value);
+f32 sprite_to_viewport_width(f32 value);
+f32 sprite_to_viewport_height(f32 value);
+void sprite_draw_frame(FontColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 
 /* TU A .bss (tentative definitions: MWCC places them in first-access order) */
-s32 lbl_1_bss_3E058 = 0;
-f32 lbl_1_bss_3E05C = 0.0f;
-uintptr_t lbl_1_bss_3E060[FONT_SLOT_COUNT];
-s32 lbl_1_bss_3F60C[FONT_SLOT_COUNT];
-s32 lbl_1_bss_40BB8;
-s32 lbl_1_bss_40BBC[0x2C];
-GXTexObj lbl_1_bss_40C6C[FONT_SLOT_COUNT];
-FontState lbl_1_bss_4B9CC;
-s32 lbl_1_bss_4BA28[2];
-FontToggle lbl_1_bss_4BA30;
-FontToggle lbl_1_bss_4BA44;
-volatile s32 lbl_1_bss_4BA58; /* AR DMA completion flag, set by the ARQ callback and polled */
-volatile s32 lbl_1_bss_4BA5C; /* AR DMA completion flag, set by the ARQ callback and polled */
-u8 lbl_1_bss_4BA60[0x20];
-u32 lbl_1_bss_4BA80[0x2C];
-FontViewer lbl_1_bss_4BB30;
-u8 lbl_1_bss_4BB3C;
-FontState lbl_1_bss_4BB40;
-/* never accessed by code: MWCC emits these last, in reverse definition order */
-s16 lbl_1_bss_4BBA0[FONT_TABLE_COUNT];
-s16 lbl_1_bss_4BB9C[2];
+s32 font_furigana_markup = 0;
+f32 font_furigana_offset_y = 0.0f;
+uintptr_t font_glyph_buffers[FONT_SLOT_COUNT];
+s32 font_glyph_heaps[FONT_SLOT_COUNT];
+s32 font_loaded_glyph_count;
+s32 font_char_counts[0x2C];
+GXTexObj font_glyph_tex_objs[FONT_SLOT_COUNT];
+FontState font_state;
+s32 font_null_text_seen[2];
+FontBounds font_text_bounds;
+FontBounds font_highlight_bounds;
+volatile s32 font_file_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
+volatile s32 font_glyph_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
+u8 font_aram_request[0x20];
+u32 font_aram_offsets[0x2C];
+FontViewer font_test_state;
+u8 font_state_saved;
+FontState font_saved_state;
+/* only reached through font_table; MWCC emits these last, in reverse definition order */
+s16 font_char_slots[FONT_TABLE_COUNT];
+s16 font_empty_char_slots[2];
 
 /* TU A .data, retail order (base 1A3B8) */
 #if VERSION == VERSION_PAL
 /* GFZP01 keeps only the Latin/Cyrillic-range characters of the table: 394 entries, no trailing zero. */
-u16 lbl_1_data_1A3B8[FONT_TABLE_COUNT] = {
+u16 font_chars[FONT_TABLE_COUNT] = {
     0x8140, 0x8141, 0x8142, 0x8143, 0x8144, 0x8145, 0x8146, 0x8147, 0x8148, 0x8149, 0x814A, 0x814B,
     0x814C, 0x814D, 0x814F, 0x8151, 0x8158, 0x815B, 0x815E, 0x815F, 0x8160, 0x8162, 0x8163, 0x8165,
     0x8166, 0x8167, 0x8168, 0x8169, 0x816A, 0x816D, 0x816E, 0x816F, 0x8170, 0x8171, 0x8172, 0x8175,
@@ -373,7 +373,7 @@ u16 lbl_1_data_1A3B8[FONT_TABLE_COUNT] = {
     0x86FB, 0x86FC, 0x86FD, 0x86FE, 0x86FF, 0xE0A3, 0xE0F8, 0xE3A9, 0xE690, 0xE8A6,
 };
 #else
-u16 lbl_1_data_1A3B8[FONT_TABLE_COUNT] = {
+u16 font_chars[FONT_TABLE_COUNT] = {
     0x8140, 0x8141, 0x8142, 0x8143, 0x8144, 0x8145, 0x8146, 0x8147, 0x8148, 0x8149, 0x814A, 0x814B,
     0x814C, 0x814D, 0x814F, 0x8151, 0x8158, 0x815B, 0x815E, 0x815F, 0x8160, 0x8162, 0x8163, 0x8165,
     0x8166, 0x8167, 0x8168, 0x8169, 0x816A, 0x816D, 0x816E, 0x816F, 0x8170, 0x8171, 0x8172, 0x8175,
@@ -492,54 +492,54 @@ u16 lbl_1_data_1A3B8[FONT_TABLE_COUNT] = {
     0x9C72, 0x9D7C, 0xE0A3, 0xE0F8, 0xE3A9, 0xE690, 0xE8A6, 0x0000,
 };
 #endif
-u16 lbl_1_data_1AE90[2] = {0, 0};
-FontInfo lbl_1_data_1AEA8[44] = {
-    {0x201, 28, 24, 0x30, 0x3A, 11, 1, 0.09090909f, 1.0f, 0.0032467532f, 0.041666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x205, 28, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.007142857f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0xF, 8, 16, 0x20, 0x7A, 16, 6, 0.0625f, 0.125f, 0.0078125f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0xE, 12, 12, 0x0, 0x7F, 16, 8, 0.0625f, 0.125f, 0.0052083335f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x7, 12, 14, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.010416667f, 0.017857144f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x3, 12, 16, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0069444445f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x4, 24, 24, 0x20, FONT_P(0x7A, 0x7C), 12, 8, 0.083333336f, 0.125f, 0.0034722222f, 0.0052083335f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x890E, 8, 10, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.015625f, 0.025f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x944E, 0x944D), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9452, 0x9451), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9427, 0x9426), 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9428, 0x9427), 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9433, 0x9432), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x942C, 0x942B), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x942E, 0x942D), 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x943D, 0x943C), 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9703, 16, 20, 0x30, 0x3B, 12, 1, 0.083333336f, 1.0f, 0.0052083335f, 0.05f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9731, 0x9730), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9733, 0x9732), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x971A, 0x9719), 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x971B, 0x971A), 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x972D, 0x972C), 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x972E, 0x972D), 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9811, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9902, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9905, 10, 16, 0x30, 0x39, 10, 1, 0.08928572f, 1.0f, 0.008928572f, 0.0625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9906, 0x990D), 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x990A, 0x9909), 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x990B, 0x990A), 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x990D, 0x990C), 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {FONT_J(0x9725, 0x9724), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9A1E, 16, 16, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.0078125f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9A26, 16, 16, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.03125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9A07, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9E29, 24, 16, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9E22, 40, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9E27, 56, 68, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0035714286f, 0.007352941f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9F0A, 32, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0xBB02, 48, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.004166667f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0xBB04, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0xFFFFFFFF, 24, 24, 0x0, 0x0, 1, 1, 1.0f, 1.0f, 0.041666668f, 0.041666668f, "asc_24x24", 0x120, lbl_1_data_1A3B8, lbl_1_bss_4BBA0, 1.0f},
-    {FONT_J(0x9603, 0x9607), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+u16 font_empty_char_list[2] = {0, 0};
+FontInfo font_table[44] = {
+    {0x201, 28, 24, 0x30, 0x3A, 11, 1, 0.09090909f, 1.0f, 0.0032467532f, 0.041666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x205, 28, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.007142857f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0xF, 8, 16, 0x20, 0x7A, 16, 6, 0.0625f, 0.125f, 0.0078125f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0xE, 12, 12, 0x0, 0x7F, 16, 8, 0.0625f, 0.125f, 0.0052083335f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x7, 12, 14, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.010416667f, 0.017857144f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x8, 18, 18, 0x20, FONT_P(0x73, 0x7A), 12, 7, 0.083333336f, 0.140625f, 0.0046296297f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x3, 12, 16, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0069444445f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x4, 24, 24, 0x20, FONT_P(0x7A, 0x7C), 12, 8, 0.083333336f, 0.125f, 0.0034722222f, 0.0052083335f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x890E, 8, 10, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.015625f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x944E, 0x944D), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9452, 0x9451), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9427, 0x9426), 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9428, 0x9427), 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9433, 0x9432), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x942C, 0x942B), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x942E, 0x942D), 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x943D, 0x943C), 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9703, 16, 20, 0x30, 0x3B, 12, 1, 0.083333336f, 1.0f, 0.0052083335f, 0.05f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9731, 0x9730), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9733, 0x9732), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x971A, 0x9719), 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x971B, 0x971A), 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x972D, 0x972C), 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x972E, 0x972D), 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9811, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9902, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9905, 10, 16, 0x30, 0x39, 10, 1, 0.08928572f, 1.0f, 0.008928572f, 0.0625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9906, 0x990D), 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x990A, 0x9909), 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x990B, 0x990A), 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x990D, 0x990C), 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {FONT_J(0x9725, 0x9724), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9A1E, 16, 16, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.0078125f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9A26, 16, 16, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.03125f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9A07, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9E29, 24, 16, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9E22, 40, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.009615385f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9E27, 56, 68, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0035714286f, 0.007352941f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0x9F0A, 32, 24, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.020833334f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0xBB02, 48, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.004166667f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0xBB04, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
+    {0xFFFFFFFF, 24, 24, 0x0, 0x0, 1, 1, 1.0f, 1.0f, 0.041666668f, 0.041666668f, "asc_24x24", 0x120, font_chars, font_char_slots, 1.0f},
+    {FONT_J(0x9603, 0x9607), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, font_empty_char_list, font_empty_char_slots, 1.0f},
 };
-char *lbl_1_data_1BBC4[44] = {
+char *font_type_names[44] = {
     "FONT_ADVAC_CREDIT_NUM",
     "FONT_ADVAC_START_NUM",
     "FONT_ASC_8x16",
@@ -585,7 +585,7 @@ char *lbl_1_data_1BBC4[44] = {
     "FONT_ASC_24x24",
     "FONT_REP_SPEED_NUM",
 };
-char *lbl_1_data_1BCAC[6] = {
+char *font_style_names[6] = {
     "ORIGINAL",
     "REGULAR",
     "BOLD",
@@ -593,10 +593,10 @@ char *lbl_1_data_1BCAC[6] = {
     "BOLD ITALIC",
     "TEGAKI",
 };
-s32 lbl_1_data_1BCC4 = 1;
+s32 font_furigana_visible = 1;
 
 /* sprite corner offsets per shape (row 0 and 1: none), .rodata FD0 */
-static const f32 lbl_1_rodata_FD0[6][8] = {
+static const f32 font_style_shapes[6][8] = {
     {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
     {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
     {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f},
@@ -605,7 +605,7 @@ static const f32 lbl_1_rodata_FD0[6][8] = {
     {-1.4f, 3.7f, 1.3f, 0.0f, 1.6f, 0.5f, -0.9f, -0.8f},
 };
 
-void fn_1_487EC(void) {
+void font_init(void) {
     FontInfo *group;
     s32 i;
     FontInfo *target;
@@ -616,35 +616,35 @@ void fn_1_487EC(void) {
     s32 k;
 
     for (i = 0; i < FONT_SLOT_COUNT; i++) {
-        lbl_1_bss_3E060[i] = 0;
-        lbl_1_bss_3F60C[i] = -1;
+        font_glyph_buffers[i] = 0;
+        font_glyph_heaps[i] = -1;
     }
 
     /* count the entries of every terminator-marked group and reset their slots */
-    lbl_1_bss_40BB8 = 0;
-    group = lbl_1_data_1AEA8;
+    font_loaded_glyph_count = 0;
+    group = font_table;
     for (i = 0; i < 0x2C; i++, group++) {
-        lbl_1_bss_40BBC[i] = 0;
+        font_char_counts[i] = 0;
         if (group->image == -1) {
-            p = group->kana;
+            p = group->chars;
             k = 0;
             while (*p != 0) {
-                group->kana_image[k] = -1;
+                group->char_slots[k] = -1;
                 p++;
                 k++;
-                lbl_1_bss_40BBC[i]++;
+                font_char_counts[i]++;
             }
         }
     }
 
-    target = &lbl_1_data_1AEA8[42];
+    target = &font_table[42];
     for (i = 0; i < FONT_SLOT_COUNT; i++) {
-        key = lbl_1_data_1A3B8[i];
+        key = font_chars[i];
         n = 0;
-        q = target->kana;
+        q = target->chars;
         while (*q != 0) {
-            if (*q == key && fn_1_48A0C(n, 0x2A, target, 1) != 0) {
-                lbl_1_bss_40BB8++;
+            if (*q == key && font_load_glyph(n, 0x2A, target, 1) != 0) {
+                font_loaded_glyph_count++;
                 break;
             }
             n++;
@@ -653,7 +653,7 @@ void fn_1_487EC(void) {
     }
 }
 
-int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
+int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena) {
     s16 *slots;
     FontInfo *table;
     int tex;
@@ -661,22 +661,22 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     u16 code;
     int fmt;
 
-    slots = font->kana_image;
-    if (slots[ch] != -1) {
+    slots = font->char_slots;
+    if (slots[glyph_index] != -1) {
         return 0;
     }
-    table = lbl_1_data_1AEA8;
+    table = font_table;
     for (i = 1; i < 44; i++) {
         FontInfo *other = &table[i];
-        if (i != idx && other->image == -1 && other->kana_image[ch] != -1) {
-            slots[ch] = other->kana_image[ch];
+        if (i != idx && other->image == -1 && other->char_slots[glyph_index] != -1) {
+            slots[glyph_index] = other->char_slots[glyph_index];
             return 0;
         }
     }
 
     tex = -1;
     for (i = 0; i < FONT_SLOT_COUNT; i++) {
-        if (lbl_1_bss_3E060[i] == 0) {
+        if (font_glyph_buffers[i] == 0) {
             tex = i;
             break;
         }
@@ -685,65 +685,65 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
         return 0;
     }
 
-    if (noLoad) {
-        lbl_1_bss_3E060[tex] = (uintptr_t)OSAllocFromArenaLo(font->tex_size, 0x20);
+    if (from_arena) {
+        font_glyph_buffers[tex] = (uintptr_t)OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = (uintptr_t)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
+        font_glyph_buffers[tex] = (uintptr_t)alloc_from_heap(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }
-    if (lbl_1_bss_3E060[tex] == 0) {
+    if (font_glyph_buffers[tex] == 0) {
         OSPanic("font.c", FONT_LINE(0x150, 0x14F, 411), "cannot OSAlloc at font_test_init\n");
     }
-    fn_1_4BA24(idx, ch, (void *)lbl_1_bss_3E060[tex]);
+    font_read_glyph_from_aram(idx, glyph_index, (void *)font_glyph_buffers[tex]);
 
     fmt = 0;
-    code = font->kana[ch];
+    code = font->chars[glyph_index];
     if ((code >= 0x839F && code <= 0x83BE) || code == 0x8452) {
         fmt = 0xE;
     }
-    GXInitTexObj(&lbl_1_bss_40C6C[tex], (void *)lbl_1_bss_3E060[tex], font->width, font->height, fmt, 0, 0, 0);
-    font->kana_image[ch] = tex;
-    if (noLoad) {
-        lbl_1_bss_3F60C[tex] = -1;
+    GXInitTexObj(&font_glyph_tex_objs[tex], (void *)font_glyph_buffers[tex], font->width, font->height, fmt, 0, 0, 0);
+    font->char_slots[glyph_index] = tex;
+    if (from_arena) {
+        font_glyph_heaps[tex] = -1;
     } else {
-        lbl_1_bss_3F60C[tex] = __OSCurrHeap;
+        font_glyph_heaps[tex] = __OSCurrHeap;
     }
     return 1;
 }
 
-void fn_1_48C28(int index) {
+void font_free_glyphs(int index) {
     s32 j;
     u16 *scan;
     FontInfo *entry;
     int i;
 
-    entry = &lbl_1_data_1AEA8[index];
+    entry = &font_table[index];
     if (entry->image != -1) {
         return;
     }
 
-    scan = entry->kana;
+    scan = entry->chars;
     j = 0;
     while (*scan) {
         int found = 0;
-        int id = entry->kana_image[j];
-        if (id != -1 && lbl_1_bss_3F60C[id] != -1) {
+        int id = entry->char_slots[j];
+        if (id != -1 && font_glyph_heaps[id] != -1) {
             for (i = 1; i != 0x2c; i++) {
-                FontInfo *other = &lbl_1_data_1AEA8[i];
+                FontInfo *other = &font_table[i];
                 if (i == index) {
                     continue;
                 }
-                if (other->image == -1 && other->kana_image[j] != -1) {
+                if (other->image == -1 && other->char_slots[j] != -1) {
                     found = 1;
                     break;
                 }
             }
             if (found != 0) {
-                entry->kana_image[j] = -1;
+                entry->char_slots[j] = -1;
             } else {
-                fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3E060[id], "font.c", FONT_LINE(0x217, 0x216, 610));
-                id = entry->kana_image[j];
-                lbl_1_bss_3E060[id] = 0;
-                entry->kana_image[j] = -1;
+                alloc_free_to_heap(__OSCurrHeap, (void *)font_glyph_buffers[id], "font.c", FONT_LINE(0x217, 0x216, 610));
+                id = entry->char_slots[j];
+                font_glyph_buffers[id] = 0;
+                entry->char_slots[j] = -1;
             }
         }
         j++;
@@ -752,7 +752,7 @@ void fn_1_48C28(int index) {
 }
 
 /* Unreferenced in retail (no relocation reaches it): the printable ASCII set, .data 1BCF4 */
-char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+char font_str_ascii_chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
 
 #include "dolphin/GXVert.h"
@@ -760,10 +760,10 @@ char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq
 
 /* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
  * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
-void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
+void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
     /* the font data block also holds the texture table and the assert strings */
     u32 texId;
-    u32 mode = sprite->flags;
+    u32 flags = sprite->flags;
     Vec3 v[4];
     static const Vec3 initialV0 = {0.0f, 0.0f, 0.0f};
     static const Vec3 initialV1 = {0.0f, 0.0f, 0.0f};
@@ -787,12 +787,12 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     v[1] = initialV1;
     v[2] = initialV2;
     v[3] = initialV3;
-    fn_1_4E638(mode & 0x40000);
+    sprite_set_projection(flags & 0x40000);
     id = sprite->id;
     z = -sprite->z;
 {
     FontInfo *font;
-    font = &lbl_1_data_1AEA8[(id >> 16) & 0xFF];
+    font = &font_table[(id >> 16) & 0xFF];
     texId = id & 0xFFFF;
     x = sprite->x;
     width = font->width;
@@ -834,22 +834,22 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
         break;
     }
 
-    if ((sprite->flags & 0x8000000) && (fn_1_A6F1C() == 1 || fn_1_A6F1C() == 2)) {
-        lbl_8006D7F4(sprite->offsetX, 0.0f, 0.0f);
-        lbl_8006E15C(0.75f, 1.0f, 1.0f);
-        mathutil_mtxA_translate_x(-sprite->offsetX);
-        lbl_8006E0B4(x, y, 0.0f);
+    if ((sprite->flags & 0x8000000) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
+        mathutil_mtxA_from_translate_xyz(sprite->wide_anchor_x, 0.0f, 0.0f);
+        mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
+        mathutil_mtxA_translate_x(-sprite->wide_anchor_x);
+        mathutil_mtxA_translate_xyz(x, y, 0.0f);
     } else {
-        lbl_8006D7F4(x, y, 0.0f);
+        mathutil_mtxA_from_translate_xyz(x, y, 0.0f);
     }
     mathutil_mtxA_rotate_z((s16)-sprite->rot);
-    lbl_8006E15C(sprite->scaleX, sprite->scaleY, 1.0f);
-    lbl_8006E1B0(&v[0], &v[0]);
-    lbl_8006E1B0(&v[1], &v[1]);
-    lbl_8006E1B0(&v[2], &v[2]);
-    lbl_8006E1B0(&v[3], &v[3]);
-    fn_1_492F0((void *)sprite, (void *)v);
-    fn_80073778(&lbl_1_bss_40C6C[texId], 0);
+    mathutil_mtxA_scale_xyz(sprite->scaleX, sprite->scaleY, 1.0f);
+    mathutil_mtxA_tf_point(&v[0], &v[0]);
+    mathutil_mtxA_tf_point(&v[1], &v[1]);
+    mathutil_mtxA_tf_point(&v[2], &v[2]);
+    mathutil_mtxA_tf_point(&v[3], &v[3]);
+    font_apply_style((void *)sprite, (void *)v);
+    gx_cache_load_tex_obj(&font_glyph_tex_objs[texId], 0);
 
     if (sprite->flags & 0x10000000) {
         color.r = sprite->color.r;
@@ -876,8 +876,8 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     t0 = sprite->v0;
     t1 = sprite->v1;
     if (sprite->flags & 0x4000000) {
-        if (sprite->draw != NULL) {
-            sprite->draw(sprite, v);
+        if (sprite->vertex_callback != NULL) {
+            sprite->vertex_callback(sprite, v);
         } else {
             OSPanic("font.c", FONT_LINE(740, 739, 815), "TEXSprPut_Sub : No registration of CALL_BACK.\n");
         }
@@ -894,208 +894,206 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     GXTexCoord2f32(u0, t1);
 
     if (sprite->flags & 0x4000000) {
-        fn_1_4E0F4();
-        fn_80074188(0, 0, fn_1_A5D88(), fn_1_A5DB0());
+        sprite_setup_gx();
+        gx_cache_set_scissor(0, 0, screen_get_fb_width(), screen_get_xfb_height());
     }
 }
 
-void fn_1_492F0(ShapeParams *arg, f32 out[4][3])
+void font_apply_style(ShapeParams *params, f32 out[4][3])
 {
-    f32 width = 1.0f + arg->width;
-    f32 height = 1.0f + arg->height;
-    s32 index = (s8)(arg->flags >> 24);
+    f32 gain_x = 1.0f + params->scale_x;
+    f32 gain_y = 1.0f + params->scale_y;
+    s32 index = (s8)(params->image >> 24);
     if (index) {
-        const f32 *row = lbl_1_rodata_FD0[index];
-        out[0][0] += 0.5 * row[0] * width;
-        out[0][1] += 0.5 * row[1] * height;
-        out[1][0] += 0.5 * row[2] * width;
-        out[1][1] += 0.5 * row[3] * height;
-        out[2][0] += 0.5 * row[4] * width;
-        out[2][1] += 0.5 * row[5] * height;
-        out[3][0] += 0.5 * row[6] * width;
-        out[3][1] += 0.5 * row[7] * height;
+        const f32 *row = font_style_shapes[index];
+        out[0][0] += 0.5 * row[0] * gain_x;
+        out[0][1] += 0.5 * row[1] * gain_y;
+        out[1][0] += 0.5 * row[2] * gain_x;
+        out[1][1] += 0.5 * row[3] * gain_y;
+        out[2][0] += 0.5 * row[4] * gain_x;
+        out[2][1] += 0.5 * row[5] * gain_y;
+        out[3][0] += 0.5 * row[6] * gain_x;
+        out[3][1] += 0.5 * row[7] * gain_y;
     }
 }
 
-static const FontColor lbl_1_rodata_10E8 = {0xFF, 0xFF, 0xFF, 0xFF};
-static const FontColor lbl_1_rodata_10EC = {0x00, 0x00, 0x00, 0x00};
+static const FontColor font_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
+static const FontColor font_color_clear = {0x00, 0x00, 0x00, 0x00};
 
-void fn_1_49410(void) {
-    lbl_1_bss_4B9CC.font = 42;
-    lbl_1_bss_4B9CC.color = lbl_1_rodata_10E8;
-    lbl_1_bss_4B9CC.color_add = lbl_1_rodata_10EC;
-    lbl_1_bss_4B9CC.rotation = 0;
-    lbl_1_bss_4B9CC.z = 0.05f;
-    lbl_1_bss_4B9CC.scale_x = 1.0f;
-    lbl_1_bss_4B9CC.scale_y = 1.0f;
-    lbl_1_bss_4B9CC.space_scale = 1.0f;
-    lbl_1_bss_4B9CC.alpha = 1.0f;
-    lbl_1_bss_4B9CC.flags = 0;
-    lbl_1_bss_4B9CC.align = 0;
-    lbl_1_bss_4B9CC.width = 0;
-    lbl_1_bss_4B9CC.shadow_x = 2;
-    lbl_1_bss_4B9CC.shadow_y = 2;
-    lbl_1_bss_4B9CC.shadow_alpha = 0.75f;
-    lbl_1_bss_4B9CC.page = 0;
-    lbl_1_bss_4B9CC.spacing = 0.0f;
-    lbl_1_bss_4B9CC.line_spacing = 0.0f;
-    lbl_1_bss_4B9CC.unk_44 = 1;
-    lbl_1_bss_4B9CC.unk_45 = 0;
-    lbl_1_bss_4B9CC.vertex_callback = 0;
-    lbl_1_bss_4B9CC.unk_50 = 0.0f;
-    lbl_1_bss_4B9CC.unk_46 = 0;
-    lbl_1_bss_4B9CC.unk_47 = 0;
-    lbl_1_bss_4B9CC.unk_48 = 0;
-    lbl_1_bss_4B9CC.unk_4A = 0;
-    lbl_1_bss_4B9CC.unk_4C = 640;
-    lbl_1_bss_4B9CC.unk_4E = 480;
-    lbl_1_bss_4B9CC.unk_58 = 5;
+void font_reset(void) {
+    font_state.font = 42;
+    font_state.color = font_color_white;
+    font_state.color_add = font_color_clear;
+    font_state.rotation = 0;
+    font_state.z = 0.05f;
+    font_state.scale_x = 1.0f;
+    font_state.scale_y = 1.0f;
+    font_state.space_scale = 1.0f;
+    font_state.alpha = 1.0f;
+    font_state.flags = 0;
+    font_state.align = 0;
+    font_state.width = 0;
+    font_state.shadow_x = 2;
+    font_state.shadow_y = 2;
+    font_state.shadow_alpha = 0.75f;
+    font_state.style = 0;
+    font_state.spacing = 0.0f;
+    font_state.line_spacing = 0.0f;
+    font_state.buffered = 1;
+    font_state.viewport_relative = 0;
+    font_state.vertex_callback = 0;
+    font_state.vertex_callback_param = 0.0f;
+    font_state.skip_draw_setup = 0;
+    font_state.clip_enabled = 0;
+    font_state.clip_x = 0;
+    font_state.clip_y = 0;
+    font_state.clip_width = 640;
+    font_state.clip_height = 480;
+    font_state.anchor = 5;
 }
 
-void fn_1_494CC(u8 value) {
-    lbl_1_bss_4B9CC.unk_44 = value;
+void font_set_buffered(u8 value) {
+    font_state.buffered = value;
 }
 
-void fn_1_494DC(s16 index) {
-    lbl_1_bss_4B9CC.font = index;
-    fn_1_4955C(1.0f, 1.0f);
+void font_set_type(s16 index) {
+    font_state.font = index;
+    font_set_scale(1.0f, 1.0f);
 }
 
-void fn_1_49514(FontColor value) {
-    lbl_1_bss_4B9CC.color = value;
+void font_set_color(FontColor value) {
+    font_state.color = value;
 }
 
-void fn_1_49528(FontColor value) {
-    lbl_1_bss_4B9CC.color_add = value;
+void font_set_add_color(FontColor value) {
+    font_state.color_add = value;
 }
 
-void fn_1_4953C(int value) {
-    lbl_1_bss_4B9CC.rotation = value;
+void font_set_rotation(int value) {
+    font_state.rotation = value;
 }
 
-void fn_1_4954C(f32 value) {
-    lbl_1_bss_4B9CC.z = value;
+void font_set_z(f32 value) {
+    font_state.z = value;
 }
 
-void fn_1_4955C(f32 value1, f32 value2) {
-    FontInfo *font = &lbl_1_data_1AEA8[lbl_1_bss_4B9CC.font];
+void font_set_scale(f32 scale_x, f32 scale_y) {
+    FontInfo *font = &font_table[font_state.font];
 
     // Scale both font dimensions using the active font's metrics.
-    lbl_1_bss_4B9CC.scale_x = value1 * font->scale;
-    lbl_1_bss_4B9CC.scale_y = value2 * font->scale;
+    font_state.scale_x = scale_x * font->scale;
+    font_state.scale_y = scale_y * font->scale;
 }
 
-void fn_1_49590(f32 value) {
-    lbl_1_bss_4B9CC.space_scale = value;
+void font_set_space_scale(f32 value) {
+    font_state.space_scale = value;
 }
 
-void fn_1_495A0(f32 value) {
-    lbl_1_bss_4B9CC.alpha = value;
+void font_set_alpha(f32 value) {
+    font_state.alpha = value;
 }
 
-void fn_1_495B0(u32 value) {
-    lbl_1_bss_4B9CC.flags |= value;
+void font_enable_flags(u32 value) {
+    font_state.flags |= value;
 }
 
-void fn_1_495C8(int value) {
-    // Update the current font state flag.
-    lbl_1_bss_4B9CC.align = value;
+void font_set_align(int value) {
+    font_state.align = value;
 }
 
-void fn_1_495D8(u16 value1, u16 value2, f32 value3) {
-    lbl_1_bss_4B9CC.shadow_x = value1;
-    lbl_1_bss_4B9CC.flags |= 0x40000000;
-    lbl_1_bss_4B9CC.shadow_y = value2;
-    lbl_1_bss_4B9CC.shadow_alpha = value3;
+void font_set_shadow(u16 offset_x, u16 offset_y, f32 alpha) {
+    font_state.shadow_x = offset_x;
+    font_state.flags |= 0x40000000;
+    font_state.shadow_y = offset_y;
+    font_state.shadow_alpha = alpha;
 }
 
-void fn_1_495FC(void) {
-    lbl_1_bss_4B9CC.flags |= 0x40000000;
+void font_enable_shadow(void) {
+    font_state.flags |= 0x40000000;
 }
 
-void fn_1_49614(void) {
-    lbl_1_bss_4B9CC.flags &= 0xBFFFFFFF;
+void font_disable_shadow(void) {
+    font_state.flags &= 0xBFFFFFFF;
 }
 
-void fn_1_4962C(void) {
-    lbl_1_bss_4B9CC.flags |= 0x20000000;
+void font_enable_uppercase(void) {
+    font_state.flags |= 0x20000000;
 }
 
-void fn_1_49644(void) {
-    lbl_1_bss_4B9CC.flags &= 0xDFFFFFFF;
+void font_disable_uppercase(void) {
+    font_state.flags &= 0xDFFFFFFF;
 }
 
-void fn_1_4965C(u8 value) {
-    lbl_1_bss_4B9CC.page = value;
+void font_set_style(u8 value) {
+    font_state.style = value;
 }
 
-void fn_1_4966C(f32 value1, f32 value2) {
-    // Store the two font scale values used by the renderer.
-    lbl_1_bss_4B9CC.spacing = value1;
-    lbl_1_bss_4B9CC.line_spacing = value2;
+void font_set_spacing(f32 spacing, f32 line_spacing) {
+    font_state.spacing = spacing;
+    font_state.line_spacing = line_spacing;
 }
 
-// Scale the active font entry's byte dimensions into the shared bounds.
+// Set the position in units of the glyph cell.
 
-void fn_1_49680(f32 value1, f32 value2) {
+void font_set_pos_in_cells(f32 column, f32 row) {
     FontInfo *entry;
     s16 index;
-    f32 result1;
-    f32 result2;
+    f32 pos_x;
+    f32 pos_y;
 
-    index = lbl_1_bss_4B9CC.font;
-    entry = &lbl_1_data_1AEA8[index];
-    result1 = entry->scale * (value1 * entry->width);
-    result2 = entry->scale * (value2 * entry->height);
-    lbl_1_bss_4B9CC.x = result1;
-    lbl_1_bss_4B9CC.home_x = result1;
-    lbl_1_bss_4B9CC.y = result2;
+    index = font_state.font;
+    entry = &font_table[index];
+    pos_x = entry->scale * (column * entry->width);
+    pos_y = entry->scale * (row * entry->height);
+    font_state.x = pos_x;
+    font_state.home_x = pos_x;
+    font_state.y = pos_y;
 }
 
 // Store the two font coordinates in the shared state.
 
-void fn_1_496FC(f32 value1, f32 value2) {
-    lbl_1_bss_4B9CC.x = value1;
-    lbl_1_bss_4B9CC.home_x = value1;
-    lbl_1_bss_4B9CC.y = value2;
+void font_set_pos(f32 x, f32 y) {
+    font_state.x = x;
+    font_state.home_x = x;
+    font_state.y = y;
 }
 
-void fn_1_49714(f32 value1, f32 value2, f32 value3) {
-    lbl_1_bss_4B9CC.home_x = value3;
-    lbl_1_bss_4B9CC.x = value1;
-    lbl_1_bss_4B9CC.y = value2;
+void font_set_pos_and_home_x(f32 x, f32 y, f32 home_x) {
+    font_state.home_x = home_x;
+    font_state.x = x;
+    font_state.y = y;
 }
 
-void fn_1_49728(u8 value) {
-    lbl_1_bss_4B9CC.unk_45 = value;
+void font_set_viewport_relative(u8 value) {
+    font_state.viewport_relative = value;
 }
 
 // Store the supplied value in the font state used by subsequent rendering.
 
-void fn_1_49738(FontVertexCallback callback) {
-    lbl_1_bss_4B9CC.vertex_callback = callback;
+void font_set_vertex_callback(FontVertexCallback callback) {
+    font_state.vertex_callback = callback;
 }
 
-void fn_1_49748(f32 value) {
-    lbl_1_bss_4B9CC.unk_50 = value;
+void font_set_vertex_callback_param(f32 value) {
+    font_state.vertex_callback_param = value;
 }
 
-void fn_1_49758(u8 value) {
-    lbl_1_bss_4B9CC.unk_46 = value;
+void font_set_skip_draw_setup(u8 value) {
+    font_state.skip_draw_setup = value;
 }
 
-void fn_1_49768(u8 value) {
-    lbl_1_bss_4B9CC.unk_47 = value;
+void font_set_clip_enabled(u8 value) {
+    font_state.clip_enabled = value;
 }
 
-void fn_1_49778(s16 value1, s16 value2, s16 value3, s16 value4) {
-    lbl_1_bss_4B9CC.unk_48 = value1;
-    lbl_1_bss_4B9CC.unk_4A = value2;
-    lbl_1_bss_4B9CC.unk_4C = value3;
-    lbl_1_bss_4B9CC.unk_4E = value4;
+void font_set_clip_rect(s16 x, s16 y, s16 width, s16 height) {
+    font_state.clip_x = x;
+    font_state.clip_y = y;
+    font_state.clip_width = width;
+    font_state.clip_height = height;
 }
 
-u32 fn_1_49794(u32 c) {
+u32 font_ascii_to_sjis(u32 c) {
     if ((u16)c >= 'A' && (u16)c <= 'Z') {
         return c + 0x821F;
     }
@@ -1152,14 +1150,14 @@ u32 fn_1_49794(u32 c) {
     case '@':
         return 0x8197;
     case '[':
-        if (lbl_1_bss_3E058 == 0) {
+        if (font_furigana_markup == 0) {
             return 0x816D;
         }
         break;
     case '\\':
         return 0x815F;
     case ']':
-        if (lbl_1_bss_3E058 == 0) {
+        if (font_furigana_markup == 0) {
             return 0x816E;
         }
         break;
@@ -1182,7 +1180,7 @@ u32 fn_1_49794(u32 c) {
     return c;
 }
 
-s32 fn_1_499BC(const u8 *value) {
+s32 font_parse_char_code(const u8 *value) {
     s32 result;
     s32 i;
     s32 shift;
@@ -1257,9 +1255,9 @@ s32 fn_1_499BC(const u8 *value) {
     return result;
 }
 
-s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
-    u32 flags;
-    u32 c1;
+s32 font_parse_tag(u8 *text, FontState *state) {
+    u32 hex_value;
+    u32 tag_char;
     s32 i;
     s32 shift;
     s32 mode;
@@ -1267,15 +1265,15 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     s32 n;
     s32 ret;
 
-    flags = 0;
-    if (arg0[0] != 0x2F) {
+    hex_value = 0;
+    if (text[0] != 0x2F) {
         return 0;
     }
-    c1 = arg0[1];
-    if (c1 == 0x62 || c1 == 0x6F) {
-        mode = (((0x62 - c1) | (c1 - 0x62)) >> 31);
-        p = arg0 + 2;
-        if (arg0[2] != 0x63) {
+    tag_char = text[1];
+    if (tag_char == 0x62 || tag_char == 0x6F) {
+        mode = (((0x62 - tag_char) | (tag_char - 0x62)) >> 31);
+        p = text + 2;
+        if (text[2] != 0x63) {
             return 0;
         }
         if (p[7] != 0x2F) {
@@ -1284,9 +1282,9 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
         n = 3;
         shift = 0x1C;
         ret = 9;
-    } else if (c1 == 0x74) {
-        p = arg0 + 2;
-        if (arg0[2] != 0x72) {
+    } else if (tag_char == 0x74) {
+        p = text + 2;
+        if (text[2] != 0x72) {
             return 0;
         }
         if (p[3] != 0x2F) {
@@ -1304,100 +1302,100 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
         case 0x30:
             break;
         case 0x31:
-            flags |= 1 << shift;
+            hex_value |= 1 << shift;
             break;
         case 0x32:
-            flags |= 2 << shift;
+            hex_value |= 2 << shift;
             break;
         case 0x33:
-            flags |= 3 << shift;
+            hex_value |= 3 << shift;
             break;
         case 0x34:
-            flags |= 4 << shift;
+            hex_value |= 4 << shift;
             break;
         case 0x35:
-            flags |= 5 << shift;
+            hex_value |= 5 << shift;
             break;
         case 0x36:
-            flags |= 6 << shift;
+            hex_value |= 6 << shift;
             break;
         case 0x37:
-            flags |= 7 << shift;
+            hex_value |= 7 << shift;
             break;
         case 0x38:
-            flags |= 8 << shift;
+            hex_value |= 8 << shift;
             break;
         case 0x39:
-            flags |= 9 << shift;
+            hex_value |= 9 << shift;
             break;
         case 0x61:
-            flags |= 0xA << shift;
+            hex_value |= 0xA << shift;
             break;
         case 0x41:
-            flags |= 0xA << shift;
+            hex_value |= 0xA << shift;
             break;
         case 0x62:
-            flags |= 0xB << shift;
+            hex_value |= 0xB << shift;
             break;
         case 0x42:
-            flags |= 0xB << shift;
+            hex_value |= 0xB << shift;
             break;
         case 0x63:
-            flags |= 0xC << shift;
+            hex_value |= 0xC << shift;
             break;
         case 0x43:
-            flags |= 0xC << shift;
+            hex_value |= 0xC << shift;
             break;
         case 0x64:
-            flags |= 0xD << shift;
+            hex_value |= 0xD << shift;
             break;
         case 0x44:
-            flags |= 0xD << shift;
+            hex_value |= 0xD << shift;
             break;
         case 0x65:
-            flags |= 0xE << shift;
+            hex_value |= 0xE << shift;
             break;
         case 0x45:
-            flags |= 0xE << shift;
+            hex_value |= 0xE << shift;
             break;
         case 0x66:
-            flags |= 0xF << shift;
+            hex_value |= 0xF << shift;
             break;
         case 0x46:
-            flags |= 0xF << shift;
+            hex_value |= 0xF << shift;
             break;
         }
     }
     switch (mode) {
     case 0:
-        if (arg1 != NULL) {
-            arg1->color = *(FontColor *)&flags;
+        if (state != NULL) {
+            state->color = *(FontColor *)&hex_value;
         }
         break;
     case 1:
-        if (arg1 != NULL) {
-            arg1->color_add = *(FontColor *)&flags;
+        if (state != NULL) {
+            state->color_add = *(FontColor *)&hex_value;
         }
         break;
     case 2:
-        if (arg1 != NULL) {
-            arg1->alpha = flags / 255.0f;
+        if (state != NULL) {
+            state->alpha = hex_value / 255.0f;
         }
         break;
     }
     return ret;
 }
 
-/* The x advance of one character: the letter spacing plus its scaled width. adv is the result of fn_1_49F08. */
+/* The x advance of one character: the letter spacing plus its scaled width. adv is the result of font_get_char_advance. */
 static f32 font_advance(const FontState *state, u32 adv) {
     return state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
 }
 
 /* The advance of character c: the font width, scaled for a space; with flag bit 31 the entry of c in the
  * spacing table of the current font, as (x << 16) | width. */
-u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
+u32 font_get_char_advance(u32 c, FontState *state, const FontInfo *font) {
 #if VERSION == VERSION_JPN
-    static const FontKern lbl_1_rodata_1100[] = {
+    static const FontKern font_kern_asc_24x24[] = {
         {" ", 0, 13}, {"'", 7, 13}, {"\201A", 1, 11}, {"\201B", 1, 12}, {"\201C", 2, 7}, {"\201D", 2, 7},
         {"\201E", 8, 9}, {"\201L", 8, 9}, {"\201e", 16, 8}, {"\201f", 1, 8}, {"\201g", 13, 11}, {"\201h", 1, 11},
         {"\202\201", 5, 16}, {"\202\202", 5, 15}, {"\202\203", 5, 15}, {"\202\204", 4, 16}, {"\202\205", 5, 15}, {"\202\206", 7, 11},
@@ -1412,7 +1410,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     };
 #elif VERSION == VERSION_PAL
     /* GFZP01 adds '!', the Shift-JIS marks 0x8149/0x8146 and the Latin-1 letters and signs. */
-    static const FontKern lbl_1_rodata_1100[] = {
+    static const FontKern font_kern_asc_24x24[] = {
         {" ", 0, 13}, {"'", 7, 13}, {"!", 8, 12}, {"\201A", 1, 11}, {"\201B", 1, 12}, {"\201C", 2, 7},
         {"\201D", 2, 7}, {"\201E", 8, 9}, {"\201L", 8, 9}, {"\201e", 16, 8}, {"\201f", 1, 8}, {"\201g", 13, 11},
         {"\201h", 1, 11}, {"\201j", 1, 10}, {"\201i", 12, 10}, {"\201|", 6, 14}, {"\201I", 8, 12}, {"\201F", 8, 12},
@@ -1442,7 +1440,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"\202y", 4, 16}, {"", 0, 0},
     };
 #else
-    static const FontKern lbl_1_rodata_1100[] = {
+    static const FontKern font_kern_asc_24x24[] = {
         {" ", 0, 13}, {"'", 7, 13}, {"\201A", 1, 11}, {"\201B", 1, 12}, {"\201C", 2, 7}, {"\201D", 2, 7},
         {"\201E", 8, 9}, {"\201L", 8, 9}, {"\201e", 16, 8}, {"\201f", 1, 8}, {"\201g", 13, 11}, {"\201h", 1, 11},
         {"\201j", 1, 10}, {"\201i", 12, 10}, {"\201|", 6, 14}, {"\202\201", 5, 15}, {"\202\202", 5, 15}, {"\202\203", 5, 15},
@@ -1457,43 +1455,43 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"\202y", 4, 16}, {"", 0, 0},
     };
 #endif
-    static const FontKern lbl_1_rodata_1320[] = {
+    static const FontKern font_kern_rac_asc_time_num[] = {
         {"0", 0, 22}, {"1", 0, 22}, {"2", 0, 22}, {"3", 0, 22}, {"4", 0, 22}, {"5", 0, 22},
         {"6", 0, 22}, {"7", 0, 22}, {"8", 0, 22}, {"9", 0, 22}, {":", 0, 22}, {";", 0, 22},
         {"<", 0, 9}, {"=", 0, 13}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1398[] = {
+    static const FontKern font_kern_res_asc_time_num[] = {
         {"0", 0, 22}, {"1", 0, 22}, {"2", 0, 22}, {"3", 0, 22}, {"4", 0, 22}, {"5", 0, 22},
         {"6", 0, 22}, {"7", 0, 22}, {"8", 0, 22}, {"9", 0, 22}, {":", 0, 22}, {";", 0, 22},
         {"<", 0, 9}, {"=", 0, 13}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1410[] = {
+    static const FontKern font_kern_sel_name_asc[] = {
         {"A", 1, 14}, {"B", 2, 12}, {"C", 2, 12}, {"D", 2, 12}, {"E", 2, 12}, {"F", 2, 12},
         {"G", 2, 12}, {"H", 1, 14}, {"I", 4, 8}, {"J", 2, 12}, {"K", 1, 14}, {"L", 2, 12},
         {"M", 1, 14}, {"N", 1, 14}, {"O", 2, 12}, {"P", 2, 12}, {"Q", 2, 12}, {"R", 2, 12},
         {"S", 2, 12}, {"T", 2, 12}, {"U", 1, 14}, {"V", 1, 14}, {"W", 1, 14}, {"X", 1, 14},
         {"Y", 1, 14}, {"Z", 2, 12}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_14E8[] = {
+    static const FontKern font_kern_resgc_plate_asc[] = {
         {"A", 0, 25}, {"B", 0, 23}, {"C", 0, 23}, {"D", 0, 23}, {"E", 0, 18}, {"F", 0, 17},
         {"G", 0, 23}, {"H", 0, 23}, {"I", 0, 11}, {"J", 0, 15}, {"K", 0, 24}, {"L", 0, 17},
         {"M", 0, 29}, {"N", 0, 21}, {"O", 0, 23}, {"P", 0, 21}, {"Q", 0, 23}, {"R", 0, 22},
         {"S", 0, 24}, {"T", 0, 23}, {"U", 0, 23}, {"V", 0, 25}, {"W", 0, 31}, {"X", 0, 24},
         {"Y", 0, 23}, {"Z", 0, 19}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_15C0[] = {
+    static const FontKern font_kern_resgc_plate_asc_s[] = {
         {"A", 0, 11}, {"B", 0, 11}, {"C", 0, 11}, {"D", 0, 11}, {"E", 0, 9}, {"F", 0, 9},
         {"G", 0, 11}, {"H", 0, 11}, {"I", 0, 6}, {"J", 0, 8}, {"K", 0, 11}, {"L", 0, 8},
         {"M", 0, 13}, {"N", 0, 11}, {"O", 0, 11}, {"P", 0, 11}, {"Q", 0, 11}, {"R", 0, 11},
         {"S", 0, 11}, {"T", 0, 11}, {"U", 0, 11}, {"V", 0, 11}, {"W", 0, 15}, {"X", 0, 11},
         {"Y", 0, 11}, {"Z", 0, 9}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1698[] = {
+    static const FontKern font_kern_res_asc[] = {
         {"0", 0, 16}, {"1", 0, 16}, {"2", 0, 16}, {"3", 0, 16}, {"4", 0, 16}, {"5", 0, 16},
         {"6", 0, 16}, {"7", 0, 16}, {"8", 0, 16}, {"9", 0, 16}, {":", 0, 8}, {";", 0, 14},
         {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1700[] = {
+    static const FontKern font_kern_res_name_asc[] = {
         {",", 0, 13}, {"-", 0, 13}, {".", 0, 13}, {"/", 0, 13}, {"0", 0, 13}, {"1", 0, 13},
         {"2", 0, 13}, {"3", 0, 13}, {"4", 0, 13}, {"5", 0, 13}, {"6", 0, 13}, {"7", 0, 13},
         {"8", 0, 13}, {"9", 0, 13}, {":", 0, 13}, {";", 0, 13}, {"[", 0, 13}, {"]", 0, 13},
@@ -1504,7 +1502,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"V", 0, 13}, {"W", 0, 15}, {"X", 0, 13}, {"Y", 0, 13}, {"Z", 0, 13}, {"[", 0, 5},
         {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1888[] = {
+    static const FontKern font_kern_res_name_asc_s[] = {
         {",", 0, 9}, {"-", 0, 9}, {".", 0, 9}, {"/", 0, 9}, {"0", 0, 9}, {"1", 0, 9},
         {"2", 0, 9}, {"3", 0, 9}, {"4", 0, 9}, {"5", 0, 9}, {"6", 0, 9}, {"7", 0, 9},
         {"8", 0, 9}, {"9", 0, 9}, {":", 0, 9}, {";", 0, 9}, {"[", 0, 9}, {"]", 0, 9},
@@ -1514,22 +1512,22 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"P", 0, 9}, {"Q", 0, 9}, {"R", 0, 9}, {"S", 0, 9}, {"T", 0, 9}, {"U", 0, 9},
         {"V", 0, 9}, {"W", 0, 11}, {"X", 0, 9}, {"Y", 0, 9}, {"Z", 0, 9}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1A08[] = {
+    static const FontKern font_kern_resac_num[] = {
         {"0", 0, 25}, {"1", 0, 25}, {"2", 0, 25}, {"3", 0, 25}, {"4", 0, 25}, {"5", 0, 25},
         {"6", 0, 25}, {"7", 0, 25}, {"8", 0, 25}, {"9", 0, 25}, {":", -3, 7}, {";", -3, 5},
         {"<", -3, 9}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1A78[] = {
+    static const FontKern font_kern_selac_data_num[] = {
         {"0", 0, 17}, {"1", 0, 17}, {"2", 0, 17}, {"3", 0, 17}, {"4", 0, 17}, {"5", 0, 17},
         {"6", 0, 17}, {"7", 0, 17}, {"8", 0, 17}, {"9", 0, 17}, {":", -2, 5}, {";", -2, 3},
         {"<", -2, 6}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1AE8[] = {
+    static const FontKern font_kern_view_num[] = {
         {"0", 0, 26}, {"1", 0, 26}, {"2", 0, 26}, {"3", 0, 26}, {"4", 0, 26}, {"5", 0, 26},
         {"6", 0, 26}, {"7", 0, 26}, {"8", 0, 26}, {"9", 0, 26}, {":", -3, 12}, {";", -3, 8},
         {"<", -3, 10}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1B58[] = {
+    static const FontKern font_kern_asc_sel_12x16[] = {
         {" ", 0, 12}, {"!", 0, 2}, {" ", 0, 12}, {" ", 0, 12}, {" ", 0, 12}, {" ", 0, 12},
         {"&", 0, 10}, {"'", 0, 2}, {"(", 0, 4}, {")", 0, 4}, {" ", 0, 12}, {" ", 0, 12},
         {",", 0, 2}, {"-", 0, 6}, {".", 0, 2}, {"/", 0, 6}, {"0", 0, 8}, {"1", 0, 6},
@@ -1547,7 +1545,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"t", 0, 6}, {"u", 0, 6}, {"v", 0, 8}, {"w", 0, 8}, {"x", 0, 8}, {"y", 0, 8},
         {"z", 0, 6}, {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_1E38[] = {
+    static const FontKern font_kern_asc_sel_24x24[] = {
         {" ", 0, 12}, {"!", 10, 4}, {" ", 0, 24}, {" ", 0, 24}, {" ", 0, 24}, {" ", 0, 24},
         {"&", 4, 16}, {"'", FONT_P(0, 9), 6}, {"(", 8, 8}, {")", 8, 8}, {" ", 0, 24}, {" ", 0, 24},
         {",", 9, 6}, {"-", 5, 14}, {".", 10, 4}, {"/", 5, 14}, {"0", 4, 16}, {"1", 7, 10},
@@ -1569,7 +1567,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
 #endif
         {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_2118[] = {
+    static const FontKern font_kern_asc_18x18[] = {
         {" ", 0, 18}, {"!", 6, 6}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18},
         {"&", 1, 15}, {"'", 6, 6}, {"(", 6, 6}, {")", 6, 6}, {" ", 0, 18}, {"+", 3, 12},
         {",", 0, 18}, {"-", 3, 12}, {".", 0, 14}, {"/", 5, 8}, {"0", 1, 16}, {"1", 6, 6},
@@ -1586,7 +1584,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"n", FONT_J(4, 1), 10}, {"o", 0, 18}, {"p", 0, 18}, {"q", 0, 18}, {"r", 0, 18}, {"s", 0, 18},
         {"", 0, 0},
     };
-    static const FontKern lbl_1_rodata_23C0[] = {
+    static const FontKern font_kern_asc_18x18_time[] = {
         {" ", 0, 18}, {"!", 7, 4}, {"\"", 4, 10}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18},
         {"&", 1, 15}, {"'", 6, 8}, {"(", 6, 6}, {")", 6, 6}, {" ", 0, 18}, {"+", 3, 12},
         {",", 0, 18}, {"-", 3, 12}, {".", 0, 14}, {"/", 5, 8}, {"0", 1, 16}, {"1", 1, 16},
@@ -1619,22 +1617,22 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     entry = NULL;
     found = 0;
     switch (state->font) {
-    case 5: entry = lbl_1_rodata_2118; break;
-    case 6: entry = lbl_1_rodata_23C0; break;
-    case 42: entry = lbl_1_rodata_1100; break;
-    case 7: entry = lbl_1_rodata_1B58; break;
-    case 8: entry = lbl_1_rodata_1E38; break;
-    case 33: entry = lbl_1_rodata_1410; break;
-    case 10: entry = lbl_1_rodata_1320; break;
-    case 29: entry = lbl_1_rodata_14E8; break;
-    case 30: entry = lbl_1_rodata_15C0; break;
-    case 18: entry = lbl_1_rodata_1698; break;
-    case 21: entry = lbl_1_rodata_1700; break;
-    case 22: entry = lbl_1_rodata_1888; break;
-    case 19: entry = lbl_1_rodata_1398; break;
-    case 25: entry = lbl_1_rodata_1A08; break;
-    case 41: entry = lbl_1_rodata_1AE8; break;
-    case 36: entry = lbl_1_rodata_1A78; break;
+    case 5: entry = font_kern_asc_18x18; break;
+    case 6: entry = font_kern_asc_18x18_time; break;
+    case 42: entry = font_kern_asc_24x24; break;
+    case 7: entry = font_kern_asc_sel_12x16; break;
+    case 8: entry = font_kern_asc_sel_24x24; break;
+    case 33: entry = font_kern_sel_name_asc; break;
+    case 10: entry = font_kern_rac_asc_time_num; break;
+    case 29: entry = font_kern_resgc_plate_asc; break;
+    case 30: entry = font_kern_resgc_plate_asc_s; break;
+    case 18: entry = font_kern_res_asc; break;
+    case 21: entry = font_kern_res_name_asc; break;
+    case 22: entry = font_kern_res_name_asc_s; break;
+    case 19: entry = font_kern_res_asc_time_num; break;
+    case 25: entry = font_kern_resac_num; break;
+    case 41: entry = font_kern_view_num; break;
+    case 36: entry = font_kern_selac_data_num; break;
     }
     if (entry != NULL) {
 #if VERSION == VERSION_PAL
@@ -1700,14 +1698,14 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
 
 /* REVIEW NOTE: this function is reconstructed. Nothing calls it and the linker strips it (strip_allow.txt).
  * Evidence: its error string (.data 1C39C) names it and prints the character that was not found.
- * Inferred: the body, which is the glyph lookup that fn_1_4A0D8 open-codes. */
+ * Inferred: the body, which is the glyph lookup that font_print open-codes. */
 static s32 get_tex_id(FontInfo *font, u16 ch) {
     s32 i;
     u16 *code;
 
-    for (i = 0, code = font->kana; *code != 0; i++, code++) {
+    for (i = 0, code = font->chars; *code != 0; i++, code++) {
         if (*code == ch) {
-            return font->kana_image[i];
+            return font->char_slots[i];
         }
     }
     OSReport("ARAM FONT SEARCH ERROR at get_tex_id [ch:%d]\n", ch);
@@ -1716,7 +1714,7 @@ static s32 get_tex_id(FontInfo *font, u16 ch) {
 
 /* Draws a string with the current font state. GFZP01 reads the Latin-1 letters 0xA0..0xFF as one byte and draws accented
  * ones as a base letter plus an accent sprite. */
-void fn_1_4A0D8(const char *s) {
+void font_print(const char *s) {
     static const FontColor shadow_color = {0, 0, 0, 0};
 #if VERSION == VERSION_PAL
     FontDrawPacket pkt;
@@ -1784,21 +1782,21 @@ void fn_1_4A0D8(const char *s) {
 #endif
 
     p = NULL;
-    if (s == NULL && lbl_1_bss_4BA28[0] == 0) {
-        lbl_1_bss_4BA28[0] = 1;
+    if (s == NULL && font_null_text_seen[0] == 0) {
+        font_null_text_seen[0] = 1;
         return;
     }
-    state = &lbl_1_bss_4B9CC;
-    font = &lbl_1_data_1AEA8[state->font];
-    fn_80008BEC(&pkt, 0, sizeof(pkt));
-    state2 = &lbl_1_bss_4B9CC;
+    state = &font_state;
+    font = &font_table[state->font];
+    mem_util_set(&pkt, 0, sizeof(pkt));
+    state2 = &font_state;
     pkt.image = font->image;
     pkt.z = state->z;
     pkt.alpha = state->alpha;
     pkt.rotation_z = state->rotation;
     pkt.color = state->color;
     pkt.color_add = state->color_add;
-    pkt.flags = state->unk_58 | (state->flags & ~0xF);
+    pkt.flags = state->anchor | (state->flags & ~0xF);
     if ((s32)pkt.image == -1) {
         pkt.flags |= 0x400000;
     }
@@ -1807,10 +1805,10 @@ void fn_1_4A0D8(const char *s) {
     case 0:
         break;
     case 8:
-        state->y -= fn_1_4B090(s) / 2.0f;
+        state->y -= font_get_height(s) / 2.0f;
         break;
     case 0x10:
-        state->y -= fn_1_4B090(s);
+        state->y -= font_get_height(s);
         break;
     }
 
@@ -1824,8 +1822,8 @@ void fn_1_4A0D8(const char *s) {
         }
         if (first) {
             first = 0;
-            width = fn_1_4B040(s);
-            count = fn_1_4B1A0(s);
+            width = font_get_width(s);
+            count = font_get_char_count(s);
             if ((state->align & 4) && state->width > width) {
                 spacing = (state->width - width) / (count - 1);
             } else {
@@ -1835,32 +1833,32 @@ void fn_1_4A0D8(const char *s) {
 #if VERSION == VERSION_PAL
         c = *(const u8 *)s;
         if (state->flags & 0x20000000) {
-            c = fn_1_4E3D0(c);
+            c = font_to_upper(c);
         }
         if (c < 0x80) {
             if ((pkt.flags & 0x400000) && c != '\n' && c != ' ' &&
-                (lbl_1_bss_3E058 == 0 || (c != '[' && c != ']'))) {
-                c = fn_1_499BC((const u8 *)s);
+                (font_furigana_markup == 0 || (c != '[' && c != ']'))) {
+                c = font_parse_char_code((const u8 *)s);
                 if (c >= 0x80) {
                     s += 6;
                 } else {
-                    if (c == '/' && (s8)(n = fn_1_49B70((u8 *)s, state)) != 0) {
+                    if (c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
                         s += (s8)n;
                         pkt.color = state->color;
                         pkt.color_add = state->color_add;
                         continue;
                     }
-                    c = fn_1_49794(c);
+                    c = font_ascii_to_sjis(c);
                 }
             }
             if (c < 0x80) {
-                if (c == '/' && (s8)(n = fn_1_49B70((u8 *)s, state)) != 0) {
+                if (c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
                     s += (s8)n;
                     pkt.color = state->color;
                     pkt.color_add = state->color_add;
                     continue;
                 }
-                adv = fn_1_49F08(c, state, font);
+                adv = font_get_char_advance(c, state, font);
                 if (c == '\n') {
                     first = 1;
                     state->x = state->home_x;
@@ -1871,13 +1869,13 @@ void fn_1_4A0D8(const char *s) {
                     state->x += font_advance(state, adv);
                     continue;
                 }
-                if (lbl_1_bss_3E058 != 0 && c == '[') {
+                if (font_furigana_markup != 0 && c == '[') {
                     len = 0;
                     do {
                         s++;
-                        n = fn_1_499BC((const u8 *)s);
+                        n = font_parse_char_code((const u8 *)s);
                         if ((u16)n >= 0x80) {
-                            fn_80008BA8((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy((void *)&buf[len], (void *)s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)n != ']') {
@@ -1885,63 +1883,63 @@ void fn_1_4A0D8(const char *s) {
                         }
                     } while ((u16)n != ']');
                     buf[len] = 0;
-                    if (lbl_1_data_1BCC4 != 0) {
-                        fn_80008BA8((void *)&saved, (void *)state, sizeof(saved));
-                        fs = &lbl_1_data_1AEA8[saved.font];
+                    if (font_furigana_visible != 0) {
+                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
-                        lbl_1_bss_4B9CC.spacing = 0.0f;
-                        lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = x;
-                        lbl_1_bss_4B9CC.home_x = x;
-                        lbl_1_bss_4B9CC.align = 0x11;
-                        lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
-                        fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
-                        lbl_1_bss_3E058 = 0;
-                        fn_1_4A0D8(buf);
-                        lbl_1_bss_3E058 = 1;
-                        fn_80008BA8((void *)state, (void *)&saved, sizeof(saved));
+                        font_state.spacing = 0.0f;
+                        font_state.line_spacing = 0.0f;
+                        font_state.x = x;
+                        font_state.home_x = x;
+                        font_state.align = 0x11;
+                        font_state.space_scale = 1.0f;
+                        font_state.y = y - 1.0f + font_furigana_offset_y;
+                        font_set_scale(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
+                        font_furigana_markup = 0;
+                        font_print(buf);
+                        font_furigana_markup = 1;
+                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
                     }
                     continue;
                 }
                 if (c < font->first || c > font->last) {
-                    adv = fn_1_49F08(' ', state, font);
+                    adv = font_get_char_advance(' ', state, font);
                     state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
-                fn_1_4B14C(font, state, &pkt, &c, &adv, &p);
+                font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         } else if (c >= 0xA0) {
-            base = fn_1_4E440((const u8 *)s, state->font);
+            base = font_get_base_code((const u8 *)s, state->font);
             if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
-                adv = fn_1_49F08(' ', state, font);
+                adv = font_get_char_advance(' ', state, font);
                 state->x += font_advance(state, adv);
                 continue;
             }
             c = base;
             if (state->flags & 0x20000000) {
-                c = fn_1_4E3D0(c);
+                c = font_to_upper(c);
             }
-            adv = fn_1_49F08(c, state, font);
-            accent_idx = fn_1_4E408((const u8 *)s);
-            accent = fn_1_4E478(c, state->font, accent_idx);
+            adv = font_get_char_advance(c, state, font);
+            accent_idx = font_get_accent_index((const u8 *)s);
+            accent = font_get_accent(c, state->font, accent_idx);
             if (accent == NULL) {
                 accent_idx = 0;
             }
             if (pkt.flags & 0x400000) {
-                c = fn_1_49794(c);
-                fn_1_4B14C(font, state, &pkt, &c, &adv, &p);
+                c = font_ascii_to_sjis(c);
+                font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         } else {
             c = (c << 8) | *(const u8 *)++s;
-            adv = fn_1_49F08(c, state, font);
+            adv = font_get_char_advance(c, state, font);
             if (c == 0x8140) {
                 state->x += font_advance(state, adv);
                 continue;
             }
             if (pkt.flags & 0x400000) {
-                fn_1_4B14C(font, state, &pkt, &c, &adv, &p);
+                font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         }
 #else
@@ -1952,28 +1950,28 @@ void fn_1_4A0D8(const char *s) {
         }
         if ((u16)c < 0x80) {
             if ((pkt.flags & 0x400000) && (u16)c != '\n' && (u16)c != ' ' &&
-                (lbl_1_bss_3E058 == 0 || ((u16)c != '[' && (u16)c != ']'))) {
-                c = fn_1_499BC((const u8 *)s);
+                (font_furigana_markup == 0 || ((u16)c != '[' && (u16)c != ']'))) {
+                c = font_parse_char_code((const u8 *)s);
                 if ((u16)c >= 0x80) {
                     s += 6;
                 } else {
-                    if ((u16)c == '/' && (s8)(n = fn_1_49B70((u8 *)s, state)) != 0) {
+                    if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
                         s += (s8)n;
                         pkt.color = state->color;
                         pkt.color_add = state->color_add;
                         continue;
                     }
-                    c = fn_1_49794(c);
+                    c = font_ascii_to_sjis(c);
                 }
             }
             if ((u16)c < 0x80) {
-                if ((u16)c == '/' && (s8)(n = fn_1_49B70((u8 *)s, state)) != 0) {
+                if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
                     s += (s8)n;
                     pkt.color = state->color;
                     pkt.color_add = state->color_add;
                     continue;
                 }
-                adv = fn_1_49F08(c, state, font);
+                adv = font_get_char_advance(c, state, font);
                 if ((u16)c == '\n') {
                     first = 1;
                     state->x = state->home_x;
@@ -1984,13 +1982,13 @@ void fn_1_4A0D8(const char *s) {
                     state->x += font_advance(state, adv);
                     continue;
                 }
-                if (lbl_1_bss_3E058 != 0 && (u16)c == '[') {
+                if (font_furigana_markup != 0 && (u16)c == '[') {
                     len = 0;
                     do {
                         s++;
-                        c = fn_1_499BC((const u8 *)s);
+                        c = font_parse_char_code((const u8 *)s);
                         if ((u16)c >= 0x80) {
-                            fn_80008BA8((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy((void *)&buf[len], (void *)s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)c != ']') {
@@ -1998,22 +1996,22 @@ void fn_1_4A0D8(const char *s) {
                         }
                     } while ((u16)c != ']');
                     buf[len] = 0;
-                    if (lbl_1_data_1BCC4 != 0) {
-                        fn_80008BA8((void *)&saved, (void *)state, sizeof(saved));
-                        fs = &lbl_1_data_1AEA8[saved.font];
+                    if (font_furigana_visible != 0) {
+                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
-                        lbl_1_bss_4B9CC.spacing = 0.0f;
-                        lbl_1_bss_4B9CC.line_spacing = 0.0f;
-                        lbl_1_bss_4B9CC.x = x;
-                        lbl_1_bss_4B9CC.home_x = x;
-                        lbl_1_bss_4B9CC.align = 0x11;
-                        lbl_1_bss_4B9CC.space_scale = 1.0f;
-                        lbl_1_bss_4B9CC.y = y - 1.0f + lbl_1_bss_3E05C;
-                        fn_1_4955C(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
-                        lbl_1_bss_3E058 = 0;
-                        fn_1_4A0D8(buf);
-                        lbl_1_bss_3E058 = 1;
-                        fn_80008BA8((void *)state, (void *)&saved, sizeof(saved));
+                        font_state.spacing = 0.0f;
+                        font_state.line_spacing = 0.0f;
+                        font_state.x = x;
+                        font_state.home_x = x;
+                        font_state.align = 0x11;
+                        font_state.space_scale = 1.0f;
+                        font_state.y = y - 1.0f + font_furigana_offset_y;
+                        font_set_scale(0.5f * saved.scale_x / fs->scale, 0.5f * saved.scale_y / fs->scale);
+                        font_furigana_markup = 0;
+                        font_print(buf);
+                        font_furigana_markup = 1;
+                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
                     }
                     continue;
                 }
@@ -2026,11 +2024,11 @@ void fn_1_4A0D8(const char *s) {
                 s32 i;
 
                 pkt.image = -2;
-                q = font->kana;
+                q = font->chars;
                 for (i = 0; *q != 0; i++, q++) {
                     if (*q == (u16)c) {
-                        adv = fn_1_49F08(c, state, font);
-                        pkt.image = font->kana_image[i];
+                        adv = font_get_char_advance(c, state, font);
+                        pkt.image = font->char_slots[i];
                         if ((s32)pkt.image != -1) {
                             c = 0;
                         }
@@ -2045,16 +2043,16 @@ void fn_1_4A0D8(const char *s) {
 
             c = (((u16)c << 8) | *(const u8 *)++s) & 0xFFFF;
             if (c == 0x8140) {
-                adv = fn_1_49F08(c, state, font);
+                adv = font_get_char_advance(c, state, font);
                 state->x += font_advance(state, adv);
                 continue;
             }
             pkt.image = -2;
-            q = font->kana;
+            q = font->chars;
             for (i = 0; *q != 0; i++, q++) {
                 if (*q == c) {
-                    adv = fn_1_49F08(c, state, font);
-                    pkt.image = font->kana_image[i];
+                    adv = font_get_char_advance(c, state, font);
+                    pkt.image = font->char_slots[i];
                     if ((s32)pkt.image != -1) {
                         c = 0;
                     }
@@ -2075,7 +2073,7 @@ void fn_1_4A0D8(const char *s) {
             if (pkt.flags & 0x400000) {
                 pkt.image &= 0xFFFF;
                 pkt.image |= (state->font & 0xFF) << 16;
-                pkt.image |= state->page << 24;
+                pkt.image |= state->style << 24;
             }
             idx = (u16)c - font->first;
             row = idx / font->columns;
@@ -2117,25 +2115,25 @@ void fn_1_4A0D8(const char *s) {
             pkt.scale_y = state->scale_y * font->cell_h;
             if (state->vertex_callback != 0) {
                 pkt.vertex_callback = state->vertex_callback;
-                pkt.unk_54 = state->unk_50;
+                pkt.vertex_callback_param = state->vertex_callback_param;
                 pkt.flags |= 0x4000000;
             }
 #if VERSION == VERSION_JPN
-            if (lbl_1_bss_4BA30.enabled != 0) {
-                fn_1_4B6D4(&pkt, state, font, (s32)(adv & 0xFFFF));
+            if (font_text_bounds.enabled != 0) {
+                font_grow_text_bounds(&pkt, state, font, (s32)(adv & 0xFFFF));
             }
-            if (lbl_1_bss_4BA44.enabled != 0) {
-                fn_1_4B788(&pkt, state, font, (s32)(adv & 0xFFFF));
+            if (font_highlight_bounds.enabled != 0) {
+                font_grow_highlight_bounds(&pkt, state, font, (s32)(adv & 0xFFFF));
             }
 #else
-            if (lbl_1_bss_4BA30.enabled != 0) {
+            if (font_text_bounds.enabled != 0) {
                 pkt.x += offset;
-                fn_1_4B6D4(&pkt, state, font, advance);
+                font_grow_text_bounds(&pkt, state, font, advance);
                 pkt.x -= offset;
             }
-            if (lbl_1_bss_4BA44.enabled != 0) {
+            if (font_highlight_bounds.enabled != 0) {
                 pkt.x += offset;
-                fn_1_4B788(&pkt, state, font, advance);
+                font_grow_highlight_bounds(&pkt, state, font, advance);
                 pkt.x -= offset;
             }
 #endif
@@ -2154,14 +2152,14 @@ void fn_1_4A0D8(const char *s) {
                     pkt.z += 0.02f;
                     pkt.alpha = state->alpha * state->shadow_alpha;
                     pkt.color = shadow_color;
-                    fn_1_4AC20(&pkt);
+                    font_draw_packet(&pkt);
                     pkt.x -= state->shadow_x;
                     pkt.y -= state->shadow_y;
                     pkt.z -= 0.02f;
                     pkt.alpha = state->alpha;
                     pkt.color = state->color;
                 }
-                fn_1_4AC20(&pkt);
+                font_draw_packet(&pkt);
             }
 #if VERSION == VERSION_PAL
             if (accent != NULL) {
@@ -2169,23 +2167,23 @@ void fn_1_4A0D8(const char *s) {
                 f32 sv;
 
                 accent_pkt = pkt;
-                su = font->unk_1C;
-                sv = font->unk_20;
-                accent_pkt.x += state->scale_x * (accent->unk_8 * font->width);
+                su = font->texel_w;
+                sv = font->texel_h;
+                accent_pkt.x += state->scale_x * (accent->offset_x * font->width);
                 if (c >= 'A' && c <= 'Z') {
-                    accent_pkt.y += state->scale_y * (accent->unk_10 * font->height);
+                    accent_pkt.y += state->scale_y * (accent->capital_offset_y * font->height);
                 } else {
-                    accent_pkt.y += state->scale_y * (accent->unk_C * font->height);
+                    accent_pkt.y += state->scale_y * (accent->offset_y * font->height);
                 }
                 accent_pkt.u0 = accent->box[0] * su;
                 accent_pkt.v0 = accent->box[1] * sv;
                 accent_pkt.u1 = accent->box[2] * su;
                 accent_pkt.v1 = accent->box[3] * sv;
                 accent_pkt.z -= 0.04f;
-                accent_pkt.scale_x *= accent->unk_14;
-                accent_pkt.scale_y *= accent->unk_18;
+                accent_pkt.scale_x *= accent->scale_x;
+                accent_pkt.scale_y *= accent->scale_y;
                 accent_pkt.flags |= accent->flags;
-                fn_1_4AC20(&accent_pkt);
+                font_draw_packet(&accent_pkt);
             }
 #endif
         }
@@ -2196,26 +2194,26 @@ void fn_1_4A0D8(const char *s) {
     case 0:
         break;
     case 8:
-        state->y += fn_1_4B090(s) / 2.0f;
+        state->y += font_get_height(s) / 2.0f;
         break;
     case 0x10:
-        state->y += fn_1_4B090(s);
+        state->y += font_get_height(s);
         break;
     }
 }
 
 #if VERSION == VERSION_PAL
-/* The kana search of fn_1_4A0D8: looks the character up in the font's kana table and fetches its image and advance. */
-void fn_1_4B14C(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p) {
+/* The kana search of font_print: looks the character up in the font's chars table and fetches its image and advance. */
+void font_find_glyph(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16 *c, u32 *adv, u16 **p) {
     u16 *q;
     s32 i;
 
-    q = font->kana;
+    q = font->chars;
     pkt->image = -2;
     for (i = 0; *q != 0; i++, q++) {
         if (*q == *c) {
-            *adv = fn_1_49F08(*c, state, font);
-            pkt->image = font->kana_image[i];
+            *adv = font_get_char_advance(*c, state, font);
+            pkt->image = font->char_slots[i];
             if ((s32)pkt->image != -1) {
                 *c = 0;
             }
@@ -2226,138 +2224,138 @@ void fn_1_4B14C(const FontInfo *font, FontState *state, FontDrawPacket *pkt, u16
 }
 #endif
 
-void fn_1_4AC20(FontDrawPacket *value) {
+void font_draw_packet(FontDrawPacket *value) {
     FontDrawPacket local = *value;
     int x_ok;
     int y_ok;
 
-    if (lbl_1_bss_4B9CC.unk_45 != 0) {
-        local.x = fn_1_519FC(local.x);
-        local.y = fn_1_51AC0(local.y);
-        local.scale_x = fn_1_51B84(local.scale_x);
-        local.scale_y = fn_1_51BFC(local.scale_y);
+    if (font_state.viewport_relative != 0) {
+        local.x = sprite_to_viewport_x(local.x);
+        local.y = sprite_to_viewport_y(local.y);
+        local.scale_x = sprite_to_viewport_width(local.scale_x);
+        local.scale_y = sprite_to_viewport_height(local.scale_y);
     }
 
-    if (lbl_1_bss_4B9CC.unk_47 != 0) {
-        x_ok = (local.x > (lbl_1_bss_4B9CC.unk_48 + lbl_1_bss_4B9CC.unk_4C))
+    if (font_state.clip_enabled != 0) {
+        x_ok = (local.x > (font_state.clip_x + font_state.clip_width))
                    ? 0
-                   : ((local.x < lbl_1_bss_4B9CC.unk_48) ? 0 : 1);
+                   : ((local.x < font_state.clip_x) ? 0 : 1);
         if (x_ok == 0 ||
-            (y_ok = (local.y > (lbl_1_bss_4B9CC.unk_4A + lbl_1_bss_4B9CC.unk_4E))
+            (y_ok = (local.y > (font_state.clip_y + font_state.clip_height))
                         ? 0
-                        : ((local.y < lbl_1_bss_4B9CC.unk_4A) ? 0 : 1)) == 0) {
+                        : ((local.y < font_state.clip_y) ? 0 : 1)) == 0) {
             return;
         }
     }
 
-    if (lbl_1_bss_4B9CC.unk_44 != 0) {
-        fn_1_4F734(&local);
+    if (font_state.buffered != 0) {
+        SprToBuf(&local);
     } else if ((local.flags & 0x400000) != 0) {
-        if (lbl_1_bss_4B9CC.unk_46 == 0) {
-            fn_1_4E500();
+        if (font_state.skip_draw_setup == 0) {
+            sprite_begin_draw();
         }
-        fn_1_48D80((void *)&local);
-        if (lbl_1_bss_4B9CC.unk_46 == 0) {
-            fn_1_4E6F4();
+        TEXSprPut_Sub((void *)&local);
+        if (font_state.skip_draw_setup == 0) {
+            sprite_end_draw();
         }
     } else {
-        fn_1_4E724(&local);
+        sprite_draw_now(&local);
     }
 }
 
-void fn_1_4AE0C(const char* format, ...) {
+void font_printf(const char* format, ...) {
     char buffer[512];
     __va_list args;
     PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
     PPC_VA_END(args);
-    fn_1_4A0D8(buffer);
+    font_print(buffer);
 }
 
-void fn_1_4AEB4(f32 value) {
-    lbl_1_bss_3E05C = value;
+void font_set_furigana_offset_y(f32 value) {
+    font_furigana_offset_y = value;
 }
 
-u32 fn_1_4AEC0(u32 value) {
-    u32 previous = lbl_1_bss_3E058;
+u32 font_set_furigana_markup(u32 value) {
+    u32 previous = font_furigana_markup;
 
-    lbl_1_bss_3E05C = 0.0f;
-    lbl_1_bss_3E058 = value;
+    font_furigana_offset_y = 0.0f;
+    font_furigana_markup = value;
 
     return previous;
 }
 
-u32 fn_1_4AEE8(u32 value) {
-    u32 previous = lbl_1_data_1BCC4;
+u32 font_set_furigana_visible(u32 value) {
+    u32 previous = font_furigana_visible;
 
-    lbl_1_bss_3E05C = 0.0f;
-    lbl_1_data_1BCC4 = value;
+    font_furigana_offset_y = 0.0f;
+    font_furigana_visible = value;
 
     return previous;
 }
 
-void fn_1_4AF10(const char *text) {
-    u32 v0;
-    v0 = lbl_1_bss_3E058;
-    lbl_1_bss_3E05C = 0.0f;
-    lbl_1_bss_3E058 = 1;
-    fn_1_4A0D8(text);
-    lbl_1_bss_3E058 = v0;
+void font_print_furigana_markup(const char *text) {
+    u32 saved_markup;
+    saved_markup = font_furigana_markup;
+    font_furigana_offset_y = 0.0f;
+    font_furigana_markup = 1;
+    font_print(text);
+    font_furigana_markup = saved_markup;
 }
 
-void fn_1_4AF64(const char *format, ...) {
+void font_printf_furigana_markup(const char *format, ...) {
     __va_list args;
     char buffer[512];
-    u32 previous = lbl_1_bss_3E058;
+    u32 previous = font_furigana_markup;
 
     PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
     PPC_VA_END(args);
 
-    lbl_1_bss_3E058 = 1;
-    lbl_1_bss_3E05C = 0.0f;
-    fn_1_4A0D8(buffer);
-    lbl_1_bss_3E058 = previous;
+    font_furigana_markup = 1;
+    font_furigana_offset_y = 0.0f;
+    font_print(buffer);
+    font_furigana_markup = previous;
 }
 
-f32 fn_1_4B040(const char *text) {
-    return fn_1_4B1D4(0, text);
+f32 font_get_width(const char *text) {
+    return font_measure(0, text);
 }
 
-f32 fn_1_4B068(const char *text) {
-    return fn_1_4B1D4(1, text);
+f32 font_get_max_width(const char *text) {
+    return font_measure(1, text);
 }
 
-f32 fn_1_4B090(const char *text) {
+f32 font_get_height(const char *text) {
     s32 count;
     s32 index;
     FontInfo *entry;
     f32 a;
     f32 b;
 
-    index = lbl_1_bss_4B9CC.font;
-    entry = &lbl_1_data_1AEA8[index];
-    count = fn_1_4B16C(text);
+    index = font_state.font;
+    entry = &font_table[index];
+    count = font_get_line_count(text);
     if (count - 1 > 0) {
-        count = fn_1_4B16C(text) - 1;
+        count = font_get_line_count(text) - 1;
     } else {
         count = 0;
     }
-    a = lbl_1_bss_4B9CC.scale_y *
-        (entry->scale * (entry->height * fn_1_4B16C(text)));
-    b = lbl_1_bss_4B9CC.line_spacing * count;
+    a = font_state.scale_y *
+        (entry->scale * (entry->height * font_get_line_count(text)));
+    b = font_state.line_spacing * count;
     return a + b;
 }
 
-s32 fn_1_4B16C(const char *text) {
-    return fn_1_4B1D4(2, text);
+s32 font_get_line_count(const char *text) {
+    return font_measure(2, text);
 }
 
-s32 fn_1_4B1A0(const char *text) {
-    return fn_1_4B1D4(3, text);
+s32 font_get_char_count(const char *text) {
+    return font_measure(3, text);
 }
 
-f32 fn_1_4B1D4(s32 mode, const char *str) {
+f32 font_measure(s32 mode, const char *str) {
     FontState * p;
     s32 i;
     FontState *state;
@@ -2380,7 +2378,7 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
     s32 n;
 
     s = (u8 *)str;
-    p = &lbl_1_bss_4B9CC;
+    p = &font_state;
     maxWidth = 0.0f;
     width = -p->spacing;
     adv = 0;
@@ -2393,8 +2391,8 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
     doMax = 0;
     newline = 0;
 
-    if (s == NULL && lbl_1_bss_4BA28[0] == 0) {
-        lbl_1_bss_4BA28[0] = 1;
+    if (s == NULL && font_null_text_seen[0] == 0) {
+        font_null_text_seen[0] = 1;
         return maxWidth;
     }
 
@@ -2419,14 +2417,14 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
     }
 
     i = 0;
-    font = &lbl_1_data_1AEA8[lbl_1_bss_4B9CC.font];
+    font = &font_table[font_state.font];
     /* `goto next` is the loop's continue: it skips the width accumulation */
     while ((ch = *(cp = s + i)) != 0) {
-        state = &lbl_1_bss_4B9CC;
+        state = &font_state;
         c = ch;
 #if VERSION == VERSION_PAL
         if (state->flags & 0x20000000) {
-            c = fn_1_4E3D0(c);
+            c = font_to_upper(c);
         }
 #else
         if ((state->flags & 0x20000000) && (u16)c >= 'a' && (u16)c <= 'z') {
@@ -2438,22 +2436,22 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
             lines++;
         }
         if (doWidth) {
-            adv = fn_1_49F08(c, state, font) & 0xFFFF;
+            adv = font_get_char_advance(c, state, font) & 0xFFFF;
         }
         if ((u16)c < 0x80) {
             if (font->image == -1) {
-                c = fn_1_499BC(cp);
+                c = font_parse_char_code(cp);
                 if ((u16)c >= 0x80) {
                     i += 6;
                 } else {
-                    if ((u16)c == '/' && (s8)(n = fn_1_49B70(cp, 0)) != 0) {
+                    if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                         i += (s8)n;
                         /* Skip glyph accumulation for this control sequence. */
                         goto next;
                     }
-                    c = fn_1_49794(c);
+                    c = font_ascii_to_sjis(c);
                 }
-                if ((s32)lbl_1_bss_3E058 != 0 && (u16)c == '[') {
+                if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
@@ -2479,15 +2477,15 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
                     }
                 }
                 if (doWidth) {
-                    adv = fn_1_49F08(c, state, font) & 0xFFFF;
+                    adv = font_get_char_advance(c, state, font) & 0xFFFF;
                 }
             } else {
-                if ((u16)c == '/' && (s8)(n = fn_1_49B70(cp, 0)) != 0) {
+                if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                     i += (s8)n;
                     /* Skip glyph accumulation for this control sequence. */
                     goto next;
                 }
-                if ((s32)lbl_1_bss_3E058 != 0 && (u16)c == '[') {
+                if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
@@ -2513,24 +2511,24 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
         } else if ((u16)c >= 0xA0) {
             u32 base;
 
-            base = fn_1_4E440(cp, state->font);
+            base = font_get_base_code(cp, state->font);
             if (font->image != -1 && (base == ' ' || base < font->first || base > font->last)) {
-                adv = fn_1_49F08(' ', state, font) & 0xFFFF;
+                adv = font_get_char_advance(' ', state, font) & 0xFFFF;
                 /* Skip glyph accumulation for this character. */
                 goto next;
             } else {
                 u32 code = (u16)base;
 
                 if (state->flags & 0x20000000) {
-                    code = fn_1_4E3D0(code);
+                    code = font_to_upper(code);
                 }
-                adv = fn_1_49F08(code, state, font) & 0xFFFF;
+                adv = font_get_char_advance(code, state, font) & 0xFFFF;
             }
         } else {
             i++;
             c = (u16)(((u16)c << 8) | s[i]);
             if (doWidth) {
-                adv = fn_1_49F08(c, state, font) & 0xFFFF;
+                adv = font_get_char_advance(c, state, font) & 0xFFFF;
             }
         }
 #else
@@ -2538,7 +2536,7 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
             i++;
             c = (u16)(((u16)c << 8) | s[i]);
             if (doWidth) {
-                adv = fn_1_49F08(c, state, font) & 0xFFFF;
+                adv = font_get_char_advance(c, state, font) & 0xFFFF;
             }
         }
 #endif
@@ -2575,77 +2573,77 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
     }
 }
 
-/* grow the clip box lbl_1_bss_4BA30 to the glyph cell (vertex pass of fn_1_4A0D8) */
-void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
-    if (pkt->x < lbl_1_bss_4BA30.unk_4) {
-        lbl_1_bss_4BA30.unk_4 = pkt->x;
+/* grow font_text_bounds to the glyph cell (vertex pass of font_print) */
+void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
+    if (pkt->x < font_text_bounds.left) {
+        font_text_bounds.left = pkt->x;
     }
-    if (pkt->x + advance * state->scale_x > lbl_1_bss_4BA30.unk_8) {
-        lbl_1_bss_4BA30.unk_8 = pkt->x + advance * state->scale_x;
+    if (pkt->x + advance * state->scale_x > font_text_bounds.right) {
+        font_text_bounds.right = pkt->x + advance * state->scale_x;
     }
-    if (pkt->y < lbl_1_bss_4BA30.unk_C) {
-        lbl_1_bss_4BA30.unk_C = pkt->y;
+    if (pkt->y < font_text_bounds.top) {
+        font_text_bounds.top = pkt->y;
     }
-    if (pkt->y + font->height * state->scale_y > lbl_1_bss_4BA30.unk_10) {
-        lbl_1_bss_4BA30.unk_10 = pkt->y + font->height * state->scale_y;
-    }
-}
-
-/* the same for the second box lbl_1_bss_4BA44 */
-void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
-    if (pkt->x < lbl_1_bss_4BA44.unk_4) {
-        lbl_1_bss_4BA44.unk_4 = pkt->x;
-    }
-    if (pkt->x + advance * state->scale_x > lbl_1_bss_4BA44.unk_8) {
-        lbl_1_bss_4BA44.unk_8 = pkt->x + advance * state->scale_x;
-    }
-    if (pkt->y < lbl_1_bss_4BA44.unk_C) {
-        lbl_1_bss_4BA44.unk_C = pkt->y;
-    }
-    if (pkt->y + font->height * state->scale_y > lbl_1_bss_4BA44.unk_10) {
-        lbl_1_bss_4BA44.unk_10 = pkt->y + font->height * state->scale_y;
+    if (pkt->y + font->height * state->scale_y > font_text_bounds.bottom) {
+        font_text_bounds.bottom = pkt->y + font->height * state->scale_y;
     }
 }
 
-void fn_1_4B83C(char *out, const char *format, const char *text, const char *prefix) {
+/* the same for the second box font_highlight_bounds */
+void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
+    if (pkt->x < font_highlight_bounds.left) {
+        font_highlight_bounds.left = pkt->x;
+    }
+    if (pkt->x + advance * state->scale_x > font_highlight_bounds.right) {
+        font_highlight_bounds.right = pkt->x + advance * state->scale_x;
+    }
+    if (pkt->y < font_highlight_bounds.top) {
+        font_highlight_bounds.top = pkt->y;
+    }
+    if (pkt->y + font->height * state->scale_y > font_highlight_bounds.bottom) {
+        font_highlight_bounds.bottom = pkt->y + font->height * state->scale_y;
+    }
+}
+
+void font_make_pad_format(char *out, const char *format, const char *text, const char *prefix) {
     u32 length;
-    s32 converted;
+    s32 extra_count;
 
     length = strlen(prefix);
-    converted = fn_1_4B1D4(3, text + length);
-    sprintf(out, format, length + converted);
+    extra_count = font_measure(3, text + length);
+    sprintf(out, format, length + extra_count);
 }
 
-void fn_1_4B8BC(void) {
-    lbl_1_bss_4BA58 = 0;
+void font_file_dma_done_callback(void) {
+    font_file_dma_busy = 0;
 }
 
-void fn_1_4B8CC(void) {
-    lbl_1_bss_4BA5C = 0;
+void font_glyph_dma_done_callback(void) {
+    font_glyph_dma_busy = 0;
 }
 
-void fn_1_4B8DC(void)
+void font_load_file_to_aram(void)
 {
     u32 size;
     char *src = "./font/fnt_asc_24x24.bin";
-    AvFile msg;
+    AvFile file;
     uintptr_t arenaHi;
     void *p;
     u32 q;
     s32 flag;
-    s32 tmp_call2;
+    s32 opened;
 
     arenaHi = (uintptr_t)OSGetArenaHi();
 
-    tmp_call2 = fn_80006B70(src, &msg);
-    if (tmp_call2 == 0) {
+    opened = av_file_open(src, &file);
+    if (opened == 0) {
         OSReport("dvdopen err %s\n", src);
         OSPanic("font.c", FONT_LINE(0xA77, 0xA87, 0xB50), "Stopped...\n");
     }
 
-    size = (fn_80006DE8(&msg) + 0x1F) & ~0x1F;
+    size = (av_file_get_size(&file) + 0x1F) & ~0x1F;
     p = (void *)OSAllocFromArenaHi(size, 0x20);
-    fn_80006D1C(&msg, p, size, 0);
+    av_file_read(&file, p, size, 0);
     flag = 1;
     q = ARQGetChunkSize();
 
@@ -2653,69 +2651,69 @@ void fn_1_4B8DC(void)
     }
 
     ARQSetChunkSize(size);
-    lbl_1_bss_4BA58 = 1;
+    font_file_dma_busy = 1;
     DCFlushRange(p, size);
-    ARQPostRequest((ARQRequest *)&lbl_1_bss_4BA60[0], 1, 0, 1, (uintptr_t)p, 0xF96000,
-        size, (ARQCallback)fn_1_4B8BC);
+    ARQPostRequest((ARQRequest *)&font_aram_request[0], 1, 0, 1, (uintptr_t)p, 0xF96000,
+        size, (ARQCallback)font_file_dma_done_callback);
 
-    while (flag == 1 && lbl_1_bss_4BA58 != 0) {
+    while (flag == 1 && font_file_dma_busy != 0) {
     }
 
     ARQSetChunkSize(q);
     OSSetArenaHi((void *)arenaHi);
 }
 
-void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
+void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
 {
     u32 saved;
     u32 dest;
     u16 len;
 
-    if (arg0 >= 0x2C) {
-        OSReport("Type = %d (Max %d)\n", arg0, 0x2C);
+    if (font_type >= 0x2C) {
+        OSReport("Type = %d (Max %d)\n", font_type, 0x2C);
         OSPanic("font.c", FONT_LINE(0xAB4, 0xAC4, 0xB8D), "Font Type Error");
     }
 
-    len = lbl_1_data_1AEA8[arg0 & 0xFF].tex_size;
-    dest = lbl_1_bss_4BA80[arg0 & 0xFF] + 0xF96000 + len * arg1;
+    len = font_table[font_type & 0xFF].tex_size;
+    dest = font_aram_offsets[font_type & 0xFF] + 0xF96000 + len * glyph_index;
 
     saved = ARQGetChunkSize();
     ARQSetChunkSize(0x20);
 
-    lbl_1_bss_4BA5C = 1;
+    font_glyph_dma_busy = 1;
 
     while (ARGetDMAStatus() != 0) {
     }
 
-    DCInvalidateRange(arg2, len);
-    ARQPostRequest((ARQRequest *)lbl_1_bss_4BA60, 1, 1, 1, (uintptr_t)dest, (uintptr_t)arg2,
-        len, (ARQCallback)fn_1_4B8CC);
+    DCInvalidateRange(buffer, len);
+    ARQPostRequest((ARQRequest *)font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
+        len, (ARQCallback)font_glyph_dma_done_callback);
 
-    while (lbl_1_bss_4BA5C != 0) {
+    while (font_glyph_dma_busy != 0) {
     }
 
     ARQSetChunkSize(saved);
 }
 
-/* one 0x38-byte record of the lbl_1_data_1AEA8 font table */
+/* one 0x38-byte record of the font_table font table */
 
-/* for every font with unk_0 == -1: clear each character slot whose lbl_1_bss_3F60C entry is not -1,
- * and count the font's characters into lbl_1_bss_40BBC */
+/* for every font with unk_0 == -1: clear each character slot whose font_glyph_heaps entry is not -1,
+ * and count the font's characters into font_char_counts */
 
 static inline void reset_font_slots(FontInfo *table) {
     s32 i;
-    s32 ch;
+    s32 glyph_index;
     FontInfo *font;
     u16 *code;
-    s32 *count = lbl_1_bss_40BBC;
+    s32 *count = font_char_counts;
 
     for (i = 0, font = table; i < 44; i++, font++) {
         count[i] = 0;
         if (font->image == -1) {
-            for (ch = 0, code = font->kana; *code != 0; ch++, code++) {
-                s16 slot = font->kana_image[ch];
-                if (slot != -1 && lbl_1_bss_3F60C[slot] != -1) {
-                    font->kana_image[ch] = -1;
+            for (glyph_index = 0, code = font->chars; *code != 0; glyph_index++, code++) {
+                s16 slot = font->char_slots[glyph_index];
+                if (slot != -1 && font_glyph_heaps[slot] != -1) {
+                    font->char_slots[glyph_index] = -1;
                 }
                 count[i]++;
             }
@@ -2727,58 +2725,58 @@ static inline void reset_font_slots(FontInfo *table) {
 
 static inline void load_font_chars(s8 *selected) {
     s32 index = *selected;
-    s32 ch;
+    s32 glyph_index;
     u16 *code;
     FontInfo *font;
 
-    font = &lbl_1_data_1AEA8[index];
+    font = &font_table[index];
     if (font->image == -1) {
-        for (ch = 0, code = font->kana; *code != 0; ch++, code++) {
-            if (font->kana_image[ch] == -1) {
-                fn_1_48A0C(ch, index, font, 0);
+        for (glyph_index = 0, code = font->chars; *code != 0; glyph_index++, code++) {
+            if (font->char_slots[glyph_index] == -1) {
+                font_load_glyph(glyph_index, index, font, 0);
             }
         }
     }
 }
 
-void fn_1_4BB5C(void) {
-    FontViewer *state = &lbl_1_bss_4BB30;
-    FontInfo *prev = &lbl_1_data_1AEA8[state->font];
+void font_test_init(void) {
+    FontViewer *state = &font_test_state;
+    FontInfo *prev = &font_table[state->font];
 
     state->prev_font = 3;
     state->font = 3;
-    state->bold = 0;
+    state->proportional = 0;
     state->style = 0;
     state->page = 0;
     state->cursor = 0;
-    reset_font_slots(lbl_1_data_1AEA8);
+    reset_font_slots(font_table);
     if (prev->image == -1) {
         load_font_chars(&state->font);
     } else {
-        fn_1_47F74((prev->image >> 8) & 0xFFFF);
+        bitmap_load((prev->image >> 8) & 0xFFFF);
     }
 }
 
-// fn_1_4BD48: empty in retail (single blr).
+// font_unused_noop: empty in retail (single blr).
 
-void fn_1_4BD48(void) {
+void font_unused_noop(void) {
 }
 
-void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
+void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     GamePad *p_d58;
     s32 page_size;
     FontInfo *elem;
     s32 cols;
     s32 rows;
-    s32 prev_unk_0;
-    s32 prev_unk_4;
-    s32 prev_unk_8;
+    s32 prev_font;
+    s32 prev_page;
+    s32 prev_cursor;
     s32 count;
     s32 max_page;
-    FontViewer *sp30;
+    FontViewer *viewer;
 
-    sp30 = &lbl_1_bss_4BB30;
-    elem = &lbl_1_data_1AEA8[sp30->font];
+    viewer = &font_test_state;
+    elem = &font_table[viewer->font];
     if (elem->image == -1) {
         cols = 16;
         rows = 8;
@@ -2787,123 +2785,123 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
         rows = elem->rows;
     }
 
-    prev_unk_0 = sp30->font;
-    p_d58 = &lbl_1_bss_D58;
+    prev_font = viewer->font;
+    p_d58 = &pad_any_buttons;
 
     if (((p_d58->repeat.buttons >> 1) & 1) != 0) {
-        if ((s8)++sp30->font > 43) {
-            sp30->font = 0;
+        if ((s8)++viewer->font > 43) {
+            viewer->font = 0;
         }
     }
     if ((p_d58->repeat.buttons & 1) != 0) {
-        if ((s8)--sp30->font < 0) {
-            sp30->font = 43;
+        if ((s8)--viewer->font < 0) {
+            viewer->font = 43;
         }
     }
 
-    elem = &lbl_1_data_1AEA8[sp30->font];
-    if (prev_unk_0 != sp30->font) {
-        sp30->page = 0;
+    elem = &font_table[viewer->font];
+    if (prev_font != viewer->font) {
+        viewer->page = 0;
         if (elem->image == -1) {
-            fn_1_48C28(sp30->prev_font);
-            load_font_chars(&sp30->font);
+            font_free_glyphs(viewer->prev_font);
+            load_font_chars(&viewer->font);
         } else {
-            fn_1_48140((lbl_1_data_1AEA8[sp30->prev_font].image >> 8) & 0xFFFF);
-            fn_1_47F74((elem->image >> 8) & 0xFFFF);
+            bitmap_free((font_table[viewer->prev_font].image >> 8) & 0xFFFF);
+            bitmap_load((elem->image >> 8) & 0xFFFF);
         }
-        sp30->prev_font = sp30->font;
+        viewer->prev_font = viewer->font;
     }
 
     if (elem->image == -1) {
         page_size = cols * rows;
-        prev_unk_4 = sp30->page;
-        max_page = ((s32 *)&lbl_1_bss_40BBC)[sp30->font] / page_size;
+        prev_page = viewer->page;
+        max_page = ((s32 *)&font_char_counts)[viewer->font] / page_size;
         if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
-            if ((s8)++sp30->page > max_page) {
-                sp30->page = 0;
+            if ((s8)++viewer->page > max_page) {
+                viewer->page = 0;
             }
         }
         if (((p_d58->repeat.buttons >> 3) & 1) != 0) {
-            if ((s8)--sp30->page < 0) {
-                sp30->page = max_page;
+            if ((s8)--viewer->page < 0) {
+                viewer->page = max_page;
             }
         }
-        if (prev_unk_4 != sp30->page) {
-            if (sp30->page != sp30->cursor / page_size) {
-                sp30->cursor = sp30->page * page_size;
+        if (prev_page != viewer->page) {
+            if (viewer->page != viewer->cursor / page_size) {
+                viewer->cursor = viewer->page * page_size;
             }
         }
     }
 
-    prev_unk_8 = sp30->cursor;
+    prev_cursor = viewer->cursor;
     if (elem->image == -1) {
-        count = ((s32 *)&lbl_1_bss_40BBC)[sp30->font];
+        count = ((s32 *)&font_char_counts)[viewer->font];
     } else {
         count = elem->last + 1;
     }
 
-    if (((lbl_1_bss_D58.repeat.analog >> 5) & 1) != 0) {
-        if (++sp30->cursor > count - 1) {
-            sp30->cursor = 0;
+    if (((pad_any_buttons.repeat.analog >> 5) & 1) != 0) {
+        if (++viewer->cursor > count - 1) {
+            viewer->cursor = 0;
         }
     }
-    if (((lbl_1_bss_D58.repeat.analog >> 4) & 1) != 0) {
-        if (--sp30->cursor < 0) {
-            sp30->cursor = count - 1;
+    if (((pad_any_buttons.repeat.analog >> 4) & 1) != 0) {
+        if (--viewer->cursor < 0) {
+            viewer->cursor = count - 1;
         }
     }
-    if (((lbl_1_bss_D58.repeat.analog >> 6) & 1) != 0) {
-        sp30->cursor += cols;
-        if (sp30->cursor > count - 1) {
-            sp30->cursor %= cols;
+    if (((pad_any_buttons.repeat.analog >> 6) & 1) != 0) {
+        viewer->cursor += cols;
+        if (viewer->cursor > count - 1) {
+            viewer->cursor %= cols;
         }
     }
-    if (((lbl_1_bss_D58.repeat.analog >> 7) & 1) != 0) {
-        sp30->cursor -= cols;
-        if (sp30->cursor < 0) {
-            sp30->cursor = (sp30->cursor % cols) + ((count - 1) / cols + 1) * cols;
+    if (((pad_any_buttons.repeat.analog >> 7) & 1) != 0) {
+        viewer->cursor -= cols;
+        if (viewer->cursor < 0) {
+            viewer->cursor = (viewer->cursor % cols) + ((count - 1) / cols + 1) * cols;
         }
-        if (sp30->cursor > count - 1) {
-            sp30->cursor -= cols;
+        if (viewer->cursor > count - 1) {
+            viewer->cursor -= cols;
         }
     }
 
-    if (prev_unk_8 != sp30->cursor) {
-        if (sp30->page != sp30->cursor / (cols * rows)) {
-            sp30->page = sp30->cursor / (cols * rows);
+    if (prev_cursor != viewer->cursor) {
+        if (viewer->page != viewer->cursor / (cols * rows)) {
+            viewer->page = viewer->cursor / (cols * rows);
         }
     }
 
     if (elem->image == -1) {
-        if (((lbl_1_bss_D58.pressed.buttons >> 10) & 1) != 0) {
-            sp30->bold ^= 1;
+        if (((pad_any_buttons.pressed.buttons >> 10) & 1) != 0) {
+            viewer->proportional ^= 1;
         }
-        if (((lbl_1_bss_D58.pressed.buttons >> 11) & 1) != 0) {
-            if ((s8)++sp30->style == 6) {
-                sp30->style = 0;
+        if (((pad_any_buttons.pressed.buttons >> 11) & 1) != 0) {
+            if ((s8)++viewer->style == 6) {
+                viewer->style = 0;
             }
         }
     }
 
-    if (((lbl_1_bss_D58.pressed.buttons >> 12) & 1) != 0) {
-        lbl_1_bss_96A = 52;
+    if (((pad_any_buttons.pressed.buttons >> 12) & 1) != 0) {
+        mode_next_submode = 52;
     }
 
-    fn_1_4C16C();
+    font_test_draw();
 }
 
-/* clip box reset, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494 */
-static void font_clip_reset(FontToggle *clip) {
-    clip->enabled = 1;
-    clip->unk_4 = 640.0f;
-    clip->unk_8 = 0.0f;
-    clip->unk_C = 480.0f;
-    clip->unk_10 = 0.0f;
+/* bounds reset, inlined in font_test_draw, font_begin_text_bounds and font_begin_highlight_bounds */
+static void font_reset_bounds(FontBounds *bounds) {
+    bounds->enabled = 1;
+    bounds->left = 640.0f;
+    bounds->right = 0.0f;
+    bounds->top = 480.0f;
+    bounds->bottom = 0.0f;
 }
 
 static inline void font_draw_glyph(s32 code) {
     FontDrawPacket pkt;
-    FontInfo *font = &lbl_1_data_1AEA8[lbl_1_bss_4B9CC.font];
+    FontInfo *font = &font_table[font_state.font];
     s32 idx = code - font->first;
     s32 row = idx / font->columns;
     s32 col = idx % font->columns;
@@ -2911,31 +2909,31 @@ static inline void font_draw_glyph(s32 code) {
     f32 v;
 
     pkt.image = font->image;
-    pkt.x = lbl_1_bss_4B9CC.x;
-    pkt.y = lbl_1_bss_4B9CC.y;
-    pkt.z = lbl_1_bss_4B9CC.z;
+    pkt.x = font_state.x;
+    pkt.y = font_state.y;
+    pkt.z = font_state.z;
     u = font->cell_w * col;
     v = font->cell_h * row;
     pkt.u0 = u;
     pkt.v0 = v;
     pkt.u1 = u + font->cell_w;
     pkt.v1 = v + font->cell_h;
-    pkt.scale_x = lbl_1_bss_4B9CC.scale_x * font->cell_w;
-    pkt.scale_y = lbl_1_bss_4B9CC.scale_y * font->cell_h;
-    pkt.rotation_z = lbl_1_bss_4B9CC.rotation;
-    pkt.alpha = lbl_1_bss_4B9CC.alpha;
-    pkt.flags = lbl_1_bss_4B9CC.unk_58 | (lbl_1_bss_4B9CC.flags & ~0xF);
-    pkt.color = lbl_1_bss_4B9CC.color;
-    pkt.color_add = lbl_1_bss_4B9CC.color_add;
-    if (lbl_1_bss_4B9CC.vertex_callback != 0) {
-        pkt.vertex_callback = lbl_1_bss_4B9CC.vertex_callback;
+    pkt.scale_x = font_state.scale_x * font->cell_w;
+    pkt.scale_y = font_state.scale_y * font->cell_h;
+    pkt.rotation_z = font_state.rotation;
+    pkt.alpha = font_state.alpha;
+    pkt.flags = font_state.anchor | (font_state.flags & ~0xF);
+    pkt.color = font_state.color;
+    pkt.color_add = font_state.color_add;
+    if (font_state.vertex_callback != 0) {
+        pkt.vertex_callback = font_state.vertex_callback;
         pkt.flags |= 0x4000000;
     }
-    fn_1_4AC20(&pkt);
+    font_draw_packet(&pkt);
 }
 
-void fn_1_4C16C(void) {
-    FontViewer *viewer = &lbl_1_bss_4BB30;
+void font_test_draw(void) {
+    FontViewer *viewer = &font_test_state;
     s32 i;
     s32 j;
     s32 page_size;
@@ -2943,7 +2941,7 @@ void fn_1_4C16C(void) {
     FontInfo *font;
     s32 cols;
 
-    font = &lbl_1_data_1AEA8[viewer->font];
+    font = &font_table[viewer->font];
     if (font->image == -1) {
         cols = 16;
         rows = 8;
@@ -2952,31 +2950,31 @@ void fn_1_4C16C(void) {
         rows = font->rows;
     }
 
-    fn_1_A8EB0(1, 3);
+    debug_text_set_pos_in_cells(1, 3);
     if (font->image == -1) {
-        fn_1_A8DD4("\"%s\" %12s %d/%d\n", lbl_1_data_1BBC4[viewer->font], lbl_1_data_1BCAC[viewer->style], viewer->style, 5);
+        debug_text_printf("\"%s\" %12s %d/%d\n", font_type_names[viewer->font], font_style_names[viewer->style], viewer->style, 5);
     } else {
-        fn_1_A8DD4("\"%s\"\n", lbl_1_data_1BBC4[viewer->font]);
+        debug_text_printf("\"%s\"\n", font_type_names[viewer->font]);
     }
-    fn_1_A8E78("\n");
-    fn_1_A8E78("LR:font select\n");
+    debug_text_puts("\n");
+    debug_text_puts("LR:font select\n");
     if (font->image == -1) {
-        fn_1_A8E78("DU:page next/prev\n");
+        debug_text_puts("DU:page next/prev\n");
     }
-    fn_1_A8E78("3D:charactor select\n");
+    debug_text_puts("3D:charactor select\n");
     if (font->image == -1) {
-        fn_1_A8E78("X :fixed/proportional\n");
-        fn_1_A8E78("Y :style change\n");
+        debug_text_puts("X :fixed/proportional\n");
+        debug_text_puts("Y :style change\n");
     }
 
-    fn_1_49410();
-    fn_1_494DC(viewer->font);
-    lbl_1_bss_4B9CC.home_x = lbl_1_bss_4B9CC.x = 320.0f - font->scale * (font->width * cols) / 2.0f;
-    lbl_1_bss_4B9CC.y = 150.0f;
-    if (viewer->bold) {
-        fn_1_495B0(0x80000000);
+    font_reset();
+    font_set_type(viewer->font);
+    font_state.home_x = font_state.x = 320.0f - font->scale * (font->width * cols) / 2.0f;
+    font_state.y = 150.0f;
+    if (viewer->proportional) {
+        font_enable_flags(0x80000000);
     }
-    fn_1_4965C(viewer->style);
+    font_set_style(viewer->style);
 
     if (font->image == -1) {
         char buf[3];
@@ -2984,8 +2982,8 @@ void fn_1_4C16C(void) {
 
         page_size = cols * rows;
         buf[2] = 0;
-        font_clip_reset(&lbl_1_bss_4BA30);
-        for (i = 0, p = font->kana; *p != 0; i++, p++) {
+        font_reset_bounds(&font_text_bounds);
+        for (i = 0, p = font->chars; *p != 0; i++, p++) {
             if (i < viewer->page * page_size) {
                 continue;
             }
@@ -2996,136 +2994,136 @@ void fn_1_4C16C(void) {
             buf[1] = *p;
             {
                 FontColor color = {0x80, 0x80, 0x80, 0x00};
-                fn_1_49514(color);
+                font_set_color(color);
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
                 for (j = 0; j < FONT_SLOT_COUNT; j++) {
-                    if (*p == lbl_1_data_1A3B8[j]) {
-                        fn_1_49514(color);
+                    if (*p == font_chars[j]) {
+                        font_set_color(color);
                     }
                 }
             }
             if (viewer->cursor == i) {
                 FontColor color = {0xFF, 0xFF, 0x00, 0x00};
-                fn_1_49514(color);
+                font_set_color(color);
             }
             {
-                if (font->kana_image[i] == -1) {
-                    fn_1_4A0D8("\201E");
-                    fn_1_494DC(viewer->font);
+                if (font->char_slots[i] == -1) {
+                    font_print("\201E");
+                    font_set_type(viewer->font);
                 } else {
-                    fn_1_4A0D8((void *)buf);
+                    font_print((void *)buf);
                 }
                 if (i % cols == cols - 1) {
-                    fn_1_4A0D8((void *)("\n"));
+                    font_print((void *)("\n"));
                 }
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(color);
+                font_set_color(color);
             }
         }
-        lbl_1_bss_4BA30.enabled = 0;
-        lbl_1_bss_4B9CC.flags &= ~0x80000000;
-        if (font->kana_image[viewer->cursor] != -1) {
-            buf[0] = (font->kana[viewer->cursor] >> 8) & 0xFF;
-            buf[1] = font->kana[viewer->cursor];
-            fn_1_496FC(12.0f, 150.0f);
-            fn_1_4955C(2.0f, 2.0f);
-            fn_1_4A0D8((void *)buf);
+        font_text_bounds.enabled = 0;
+        font_state.flags &= ~0x80000000;
+        if (font->char_slots[viewer->cursor] != -1) {
+            buf[0] = (font->chars[viewer->cursor] >> 8) & 0xFF;
+            buf[1] = font->chars[viewer->cursor];
+            font_set_pos(12.0f, 150.0f);
+            font_set_scale(2.0f, 2.0f);
+            font_print((void *)buf);
         }
-        fn_1_494DC(3);
-        fn_1_496FC(12.0f, (font->height * 2 + 162));
-        fn_1_4955C(1.0f, 1.0f);
-        fn_1_4AE0C("%X\n", font->kana[viewer->cursor]);
-        if (font->kana_image[viewer->cursor] == -1) {
-            fn_1_4A0D8((void *)("is no load.\n"));
+        font_set_type(3);
+        font_set_pos(12.0f, (font->height * 2 + 162));
+        font_set_scale(1.0f, 1.0f);
+        font_printf("%X\n", font->chars[viewer->cursor]);
+        if (font->char_slots[viewer->cursor] == -1) {
+            font_print((void *)("is no load.\n"));
         } else {
-            fn_1_4AE0C("aram:%d\n", font->kana_image[viewer->cursor]);
+            font_printf("aram:%d\n", font->char_slots[viewer->cursor]);
         }
-        fn_1_4AE0C("\npage:%d/%d\n", viewer->page, lbl_1_bss_40BBC[viewer->font] / page_size);
+        font_printf("\npage:%d/%d\n", viewer->page, font_char_counts[viewer->font] / page_size);
     } else {
         char buf[2];
 
         buf[1] = 0;
-        font_clip_reset(&lbl_1_bss_4BA30);
+        font_reset_bounds(&font_text_bounds);
         for (i = font->first, j = 0; i < font->last + 1; i++, j++) {
             if (viewer->cursor == i) {
                 FontColor color = {0xFF, 0xFF, 0x00, 0x00};
-                fn_1_49514(color);
+                font_set_color(color);
             }
             if (i == 0) {
                 FontColor color = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49528(color);
+                font_set_add_color(color);
                 font_draw_glyph(0);
-                fn_1_4A0D8(" ");
+                font_print(" ");
             } else if (i == 10) {
                 FontColor color = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49528(color);
+                font_set_add_color(color);
                 font_draw_glyph(10);
-                fn_1_4A0D8(" ");
+                font_print(" ");
             } else {
                 buf[0] = i;
-                fn_1_4A0D8((void *)buf);
+                font_print((void *)buf);
             }
             if (j % cols == cols - 1) {
-                fn_1_4A0D8((void *)("\n"));
+                font_print((void *)("\n"));
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
                 FontColor color_add = {0x00, 0x00, 0x00, 0x00};
-                fn_1_49514(color);
-                fn_1_49528(color_add);
+                font_set_color(color);
+                font_set_add_color(color_add);
             }
         }
-        lbl_1_bss_4BA30.enabled = 0;
-        lbl_1_bss_4B9CC.flags &= ~0x80000000;
+        font_text_bounds.enabled = 0;
+        font_state.flags &= ~0x80000000;
         buf[0] = viewer->cursor;
-        fn_1_496FC(12.0f, 150.0f);
-        fn_1_4955C(2.0f, 2.0f);
-        fn_1_4A0D8((void *)buf);
-        fn_1_494DC(3);
-        fn_1_496FC(12.0f, (font->height * 2 + 162));
-        fn_1_4955C(1.0f, 1.0f);
-        fn_1_4AE0C("%X", viewer->cursor);
+        font_set_pos(12.0f, 150.0f);
+        font_set_scale(2.0f, 2.0f);
+        font_print((void *)buf);
+        font_set_type(3);
+        font_set_pos(12.0f, (font->height * 2 + 162));
+        font_set_scale(1.0f, 1.0f);
+        font_printf("%X", viewer->cursor);
     }
 }
 
 /* Convert the selected font entry's byte metrics to floating-point coordinates. */
 
-void fn_1_4CDE4(f32 *x, f32 *y) {
+void font_get_glyph_size(f32 *x, f32 *y) {
     FontInfo *entry;
     s16 index;
 
-    index = lbl_1_bss_4B9CC.font;
-    entry = &lbl_1_data_1AEA8[index];
+    index = font_state.font;
+    entry = &font_table[index];
     *x = (f32)(u32)entry->width;
     *y = (f32)(u32)entry->height;
 }
 
-void fn_1_4CE48(f32 limit, const char *text) {
+void font_print_fit_width(f32 limit, const char *text) {
     f32 saved;
     f32 first;
     f32 adjusted;
     s32 count;
 
-    saved = lbl_1_bss_4B9CC.scale_x;
-    first = fn_1_4B1D4(1, text);
-    count = fn_1_4B1D4(3, text);
+    saved = font_state.scale_x;
+    first = font_measure(1, text);
+    count = font_measure(3, text);
     count = count - 1;
-    adjusted = lbl_1_bss_4B9CC.spacing * count;
+    adjusted = font_state.spacing * count;
     adjusted = first + adjusted;
     if (adjusted > limit) {
-        lbl_1_bss_4B9CC.scale_x =
-            lbl_1_bss_4B9CC.scale_x * (limit / adjusted);
+        font_state.scale_x =
+            font_state.scale_x * (limit / adjusted);
     }
-    fn_1_4A0D8(text);
-    lbl_1_bss_4B9CC.scale_x = saved;
+    font_print(text);
+    font_state.scale_x = saved;
 }
 
-void fn_1_4CF3C(f32 x, const char *format, ...) {
-    FontState *p_lbl_1_bss_4B9CC;
+void font_printf_fit_width(f32 limit, const char *format, ...) {
+    FontState *font;
     char buffer[512];
     __va_list list;
     f32 saved;
@@ -3138,127 +3136,127 @@ void fn_1_4CF3C(f32 x, const char *format, ...) {
     vsprintf(buffer, format, list);
     PPC_VA_END(list);
 
-    p_lbl_1_bss_4B9CC = &lbl_1_bss_4B9CC;
-    saved = p_lbl_1_bss_4B9CC->scale_x;
-    first = fn_1_4B1D4(1, buffer);
-    count = fn_1_4B1D4(3, buffer);
+    font = &font_state;
+    saved = font->scale_x;
+    first = font_measure(1, buffer);
+    count = font_measure(3, buffer);
     count = count - 1;
-    adjusted = p_lbl_1_bss_4B9CC->spacing * count;
+    adjusted = font->spacing * count;
     adjusted = first + adjusted;
-    if (adjusted > x) {
-        p_lbl_1_bss_4B9CC->scale_x = p_lbl_1_bss_4B9CC->scale_x * (x / adjusted);
+    if (adjusted > limit) {
+        font->scale_x = font->scale_x * (limit / adjusted);
     }
-    fn_1_4A0D8(buffer);
-    p_lbl_1_bss_4B9CC->scale_x = saved;
+    font_print(buffer);
+    font->scale_x = saved;
 }
 
-void fn_1_4D0A0(void) {
-    font_clip_reset(&lbl_1_bss_4BA30);
+void font_begin_text_bounds(void) {
+    font_reset_bounds(&font_text_bounds);
 }
 
-void fn_1_4D0D4(FontColor color, f32 value) {
-    fn_1_4D10C(color, 0.1f, value);
+void font_draw_frame(FontColor color, f32 value) {
+    font_draw_frame_at_z(color, 0.1f, value);
 }
 
-void fn_1_4D10C(FontColor color, f32 p1, f32 p2) {
+void font_draw_frame_at_z(FontColor color, f32 z, f32 padding) {
     s32 w, h, cx, cy;
-    if (lbl_1_bss_4BA30.enabled != 0) {
-        lbl_1_bss_4BA30.enabled = 0;
-        if (640.0f == lbl_1_bss_4BA30.unk_4 && 0.0 == lbl_1_bss_4BA30.unk_8 && 480.0f == lbl_1_bss_4BA30.unk_C && 0.0 == lbl_1_bss_4BA30.unk_10) {
+    if (font_text_bounds.enabled != 0) {
+        font_text_bounds.enabled = 0;
+        if (640.0f == font_text_bounds.left && 0.0 == font_text_bounds.right && 480.0f == font_text_bounds.top && 0.0 == font_text_bounds.bottom) {
             return;
         }
-        if (lbl_1_bss_4BA30.unk_C > lbl_1_bss_4BA30.unk_10) return;
-        if (lbl_1_bss_4BA30.unk_4 > lbl_1_bss_4BA30.unk_8) return;
+        if (font_text_bounds.top > font_text_bounds.bottom) return;
+        if (font_text_bounds.left > font_text_bounds.right) return;
         {
-            f32 left = lbl_1_bss_4BA30.unk_4;
-            f32 right = lbl_1_bss_4BA30.unk_8;
-            f32 bottom = lbl_1_bss_4BA30.unk_10;
-            f32 top = lbl_1_bss_4BA30.unk_C;
+            f32 left = font_text_bounds.left;
+            f32 right = font_text_bounds.right;
+            f32 bottom = font_text_bounds.bottom;
+            f32 top = font_text_bounds.top;
             w = PPC_ABS((right - left));
             h = PPC_ABS((top - bottom));
             cx = ((left + right) / 2.0f);
             cy = ((top + bottom) / 2.0f);
         }
-        fn_1_53B14(&color, cx, cy, w + p2, h + p2, p1);
+        sprite_draw_frame(&color, cx, cy, w + padding, h + padding, z);
     }
 }
 
-void fn_1_4D274(FontColor color, f32 value) {
-    fn_1_4D2AC(color, 0.1f, value);
+void font_draw_window(FontColor color, f32 value) {
+    font_draw_window_at_z(color, 0.1f, value);
 }
 
-void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
+void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
     f32 left, bottom, top, right;
     s32 x, y;
     f32 alpha;
     u32 a;
     s32 width, height;
     FontDrawPacket draw;
-    if (lbl_1_bss_4BA30.enabled != 0) {
-        lbl_1_bss_4BA30.enabled = 0;
-        if (640.0f == (left = lbl_1_bss_4BA30.unk_4) && 0.0 == lbl_1_bss_4BA30.unk_8 &&
-            480.0f == lbl_1_bss_4BA30.unk_C && 0.0 == lbl_1_bss_4BA30.unk_10) return;
-        top = lbl_1_bss_4BA30.unk_C;
-        bottom = lbl_1_bss_4BA30.unk_10;
+    if (font_text_bounds.enabled != 0) {
+        font_text_bounds.enabled = 0;
+        if (640.0f == (left = font_text_bounds.left) && 0.0 == font_text_bounds.right &&
+            480.0f == font_text_bounds.top && 0.0 == font_text_bounds.bottom) return;
+        top = font_text_bounds.top;
+        bottom = font_text_bounds.bottom;
         if (top > bottom) return;
-        right = lbl_1_bss_4BA30.unk_8;
+        right = font_text_bounds.right;
         if (left > right) return;
         width = PPC_ABS((right-left));
         height = PPC_ABS((top-bottom));
-        draw = lbl_1_rodata_26F8;
+        draw = sprite_default_packet;
         x = ((left+right)/2.0f);
         y = ((top+bottom)/2.0f);
-        a = arg0.a;
+        a = fill_color.a;
         draw.image = 2;
         draw.x = x;
         draw.y = y;
-        draw.z = arg1;
+        draw.z = z;
         alpha = a / 255.0f;
         draw.flags = 10;
-        draw.color = arg0;
+        draw.color = fill_color;
         draw.alpha = alpha;
-        fn_1_50164(&draw, width+arg2, height+arg2, 13.0f, 26.0f);
+        sprite_draw_nine_slice(&draw, width+padding, height+padding, 13.0f, 26.0f);
     }
 }
 
-void fn_1_4D494(void) {
-    font_clip_reset(&lbl_1_bss_4BA44);
+void font_begin_highlight_bounds(void) {
+    font_reset_bounds(&font_highlight_bounds);
 }
 
-void fn_1_4D4C8(FontColor color, f32 z, f32 ofs) {
+void font_draw_highlight(FontColor color, f32 z, f32 ofs) {
     FontDrawPacket s;
     FontColor c;
     s32 w;
     s32 h;
-    f32 y;
-    f32 x;
+    f32 height;
+    f32 width;
     f32 left;
     f32 right;
     f32 bottom;
     f32 top;
 
-    if (lbl_1_bss_4BA44.enabled == 0) {
+    if (font_highlight_bounds.enabled == 0) {
         return;
     }
-    lbl_1_bss_4BA44.enabled = 0;
-    if (640.0f == lbl_1_bss_4BA44.unk_4 && 0.0 == lbl_1_bss_4BA44.unk_8 &&
-        480.0f == lbl_1_bss_4BA44.unk_C && 0.0 == lbl_1_bss_4BA44.unk_10) {
+    font_highlight_bounds.enabled = 0;
+    if (640.0f == font_highlight_bounds.left && 0.0 == font_highlight_bounds.right &&
+        480.0f == font_highlight_bounds.top && 0.0 == font_highlight_bounds.bottom) {
         return;
     }
-    left = lbl_1_bss_4BA44.unk_4;
-    top = lbl_1_bss_4BA44.unk_C;
-    bottom = lbl_1_bss_4BA44.unk_10;
+    left = font_highlight_bounds.left;
+    top = font_highlight_bounds.top;
+    bottom = font_highlight_bounds.bottom;
     if (top > bottom) {
         return;
     }
-    right = lbl_1_bss_4BA44.unk_8;
+    right = font_highlight_bounds.right;
     if (left > right) {
         return;
     }
     c = color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
-    s = lbl_1_rodata_26F8;
+    s = sprite_default_packet;
     s.z = z;
     s.image = 18;
     s.alpha = 0.1882353f;
@@ -3266,21 +3264,21 @@ void fn_1_4D4C8(FontColor color, f32 z, f32 ofs) {
     s.color = c;
     s.x = (s32)((left + right) / 2.0f);
     s.y = (s32)((top + bottom) / 2.0f);
-    x = w + ofs;
-    y = h + ofs;
-    fn_1_50164(&s, x, y, 2.0f, 2.0f);
+    width = w + ofs;
+    height = h + ofs;
+    sprite_draw_nine_slice(&s, width, height, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(&s, 4.0f + x, 2.0f + y, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&s, 4.0f + width, 2.0f + height, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(&s, 8.0f + x, 4.0f + y, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&s, 8.0f + width, 4.0f + height, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(&s, 12.0f + x, 6.0f + y, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&s, 12.0f + width, 6.0f + height, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(&s, 16.0f + x, 8.0f + y, 2.0f, 2.0f);
+    sprite_draw_nine_slice(&s, 16.0f + width, 8.0f + height, 2.0f, 2.0f);
 }
 
 #if VERSION == VERSION_JPN
-static inline s32 fn_1_4D784_isAlnumPair(s32 a, s32 b) {
+static inline s32 font_is_alnum_pair(s32 a, s32 b) {
     if ((__ctype_map[a] & 0xd0) && (__ctype_map[b] & 0xd0)) {
         return 1;
     }
@@ -3288,7 +3286,7 @@ static inline s32 fn_1_4D784_isAlnumPair(s32 a, s32 b) {
 }
 
 /* GFZJ01: no word-wrap parameter and no kinsoku handling of ASCII . and , */
-u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
+u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
     __va_list args;
     u8 line[0x200];
     u8 text[0x400];
@@ -3315,7 +3313,7 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
             len = 1;
             *q++ = c;
             if (hyphenate == 1 && i > 0) {
-                if (fn_1_4D784_isAlnumPair(text[i - 1], *p)) {
+                if (font_is_alnum_pair(text[i - 1], *p)) {
                     hyphen = 1;
                 }
             }
@@ -3335,7 +3333,7 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
             q += 2;
         }
         *q = 0;
-        if (fn_1_4B1D4(1, (char *)line) > (s16)width) {
+        if (font_measure(1, (char *)line) > (s16)width) {
             q -= len;
             if (hyphen == 1) {
                 *q++ = '-';
@@ -3378,7 +3376,7 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
 /* GFZP01: Latin-1 letters and marks above 0x80 that the word wrap treats like letters. Every character is
  * listed: MWCC merges the consecutive compares into the three range tests, and the 73 compares make the
  * function too long for -inline auto (over 30 front-end statements), which is why retail calls it. */
-s32 fn_1_4D784_isExtended(u8 c) {
+s32 font_is_extended_word_char(u8 c) {
     if (c == 0x99 || c == 0x9F || c == 0xA1 || c == 0xA9 || c == 0xAE || c == 0xB0 ||
         c == 0xBD || c == 0xBE || c == 0xBF || c == 0xC0 || c == 0xC1 || c == 0xC2 ||
         c == 0xC3 || c == 0xC4 || c == 0xC5 || c == 0xC6 || c == 0xC7 || c == 0xC8 ||
@@ -3399,10 +3397,10 @@ s32 fn_1_4D784_isExtended(u8 c) {
 
 /* both characters are letters, digits or one of - " ' ( ) ; */
 
-static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
-    if ((fn_1_4D784_isExtended(a) || (__ctype_map[a] & 0xd0) || a == '-' || a == '"' || a == '\'' || a == '(' ||
+static inline s32 font_is_word_pair(u8 a, u8 b) {
+    if ((font_is_extended_word_char(a) || (__ctype_map[a] & 0xd0) || a == '-' || a == '"' || a == '\'' || a == '(' ||
          a == ')' || a == ';') &&
-        (fn_1_4D784_isExtended(b) || (__ctype_map[b] & 0xd0) || b == '-' || b == '"' || b == '\'' || b == '(' ||
+        (font_is_extended_word_char(b) || (__ctype_map[b] & 0xd0) || b == '-' || b == '"' || b == '\'' || b == '(' ||
          b == ')' || b == ';')) {
         return 1;
     }
@@ -3411,7 +3409,7 @@ static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
 #else
 /* both characters are alphanumeric or one of - " ' ( ) */
 
-static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
+static inline s32 font_is_word_pair(u8 a, u8 b) {
     if (((__ctype_map[a] & 0xd0) || a == '-' || a == '"' || a == '\'' || a == '(' || a == ')') &&
         ((__ctype_map[b] & 0xd0) || b == '-' || b == '"' || b == '\'' || b == '(' || b == ')')) {
         return 1;
@@ -3421,14 +3419,14 @@ static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
 
 #endif
 
-static inline s32 fn_1_4D784_isAlnumPair(s32 a, s32 b) {
+static inline s32 font_is_alnum_pair(s32 a, s32 b) {
     if ((__ctype_map[a] & 0xd0) && (__ctype_map[b] & 0xd0)) {
         return 1;
     }
     return 0;
 }
 
-u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
+u8 *font_wrap_text(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
     __va_list args;
     u8 line[0x200];
 #if VERSION == VERSION_PAL
@@ -3468,7 +3466,7 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
             len = 1;
             *q++ = text[i];
             if (hyphenate == 1 && i > 0) {
-                if (fn_1_4D784_isAlnumPair(text[i - 1], text[i])) {
+                if (font_is_alnum_pair(text[i - 1], text[i])) {
                     hyphen = 1;
                 }
             }
@@ -3488,11 +3486,11 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
             q += 2;
         }
         *q = 0;
-        if (fn_1_4B1D4(1, (char *)line) > (s16)width) {
+        if (font_measure(1, (char *)line) > (s16)width) {
             q -= len;
             count = 0;
             if (wordWrap != 0) {
-                while (fn_1_4D784_isJoined(q[-1], q[0])) {
+                while (font_is_word_pair(q[-1], q[0])) {
                     q--;
                     count++;
                 }
@@ -3508,14 +3506,14 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
             q = line;
 #if VERSION == VERSION_PAL
             single = text[start] < 0x80 ? 1 : 0;
-            if (single || fn_1_4D784_isExtended(text[start])) {
+            if (single || font_is_extended_word_char(text[start])) {
                 while (count-- != 0) {
                     *q++ = text[start - count - 1];
                 }
                 if (flag == 1) {
                     start++;
                 }
-                if (fn_1_4D784_isExtended(text[start])) {
+                if (font_is_extended_word_char(text[start])) {
                     *q++ = text[start++];
                     *q++ = text[start++];
                 } else if (!(__ctype_map[text[start]] & 6)) {
@@ -3566,28 +3564,28 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
 
 #endif
 
-/* the saved-state flag, inlined in fn_1_4DC20 and fn_1_4DC6C. Evidence is the .bss order only: 4BB3C precedes
- * 4BB40, and .bss is laid out in first-access order, so a function writing 4BB3C precedes fn_1_4DC20 in the file
+/* the saved-state flag, inlined in font_save_state and font_restore_state. Evidence is the .bss order only: 4BB3C precedes
+ * 4BB40, and .bss is laid out in first-access order, so a function writing 4BB3C precedes font_save_state in the file
  * (a static helper, stripped after inlining; strip_allow entry). */
 static void font_set_saved(u8 saved) {
-    lbl_1_bss_4BB3C = saved;
+    font_state_saved = saved;
 }
 
-void fn_1_4DC20(void) {
-    lbl_1_bss_4BB40 = lbl_1_bss_4B9CC;
+void font_save_state(void) {
+    font_saved_state = font_state;
     font_set_saved(1);
 }
 
-void fn_1_4DC6C(void) {
-    lbl_1_bss_4B9CC = lbl_1_bss_4BB40;
+void font_restore_state(void) {
+    font_state = font_saved_state;
     font_set_saved(0);
 }
 
 // Replaces the stored font state value and returns its previous value.
 
-u32 fn_1_4DCB8(u32 value) {
-    u32 old_value = lbl_1_bss_4B9CC.unk_58;
-    lbl_1_bss_4B9CC.unk_58 = value;
+u32 font_set_anchor(u32 value) {
+    u32 old_value = font_state.anchor;
+    font_state.anchor = value;
     return old_value;
 }
 
@@ -3600,35 +3598,35 @@ u32 fn_1_4DCB8(u32 value) {
 static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};
 
-    fn_1_49410();
-    fn_1_49514(color);
-    fn_1_496FC(450.0f, 30.0f);
-    fn_1_4955C(0.09f, 0.095f);
-    fn_1_4AE0C("\240\241\242\243\244\245\246\247\n");
-    fn_1_4AE0C("\206\240\206\241\206\242\206\243\206\244\206\245\206\246\206\247\n");
-    fn_1_4AE0C("\270\271\272\273\274\275\276\277\n");
-    fn_1_4AE0C("\206\270\206\271\206\272\206\273\206\274\206\275\206\276\206\277\n");
-    fn_1_4AE0C("\320\n");
-    fn_1_4AE0C("\206\320\n");
-    fn_1_4AE0C("\350\n");
-    fn_1_4AE0C("\206\350\n");
+    font_reset();
+    font_set_color(color);
+    font_set_pos(450.0f, 30.0f);
+    font_set_scale(0.09f, 0.095f);
+    font_printf("\240\241\242\243\244\245\246\247\n");
+    font_printf("\206\240\206\241\206\242\206\243\206\244\206\245\206\246\206\247\n");
+    font_printf("\270\271\272\273\274\275\276\277\n");
+    font_printf("\206\270\206\271\206\272\206\273\206\274\206\275\206\276\206\277\n");
+    font_printf("\320\n");
+    font_printf("\206\320\n");
+    font_printf("\350\n");
+    font_printf("\206\350\n");
 }
 #else
 static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};
 
-    fn_1_49410();
-    fn_1_49514(color);
-    fn_1_496FC(0.0f, 240.0f);
-    fn_1_4955C(0.09f, 0.095f);
-    fn_1_4AE0C("%s", "It's Font\nTest.");
+    font_reset();
+    font_set_color(color);
+    font_set_pos(0.0f, 240.0f);
+    font_set_scale(0.09f, 0.095f);
+    font_printf("%s", "It's Font\nTest.");
 }
 #endif
 #endif
 
 #if VERSION == VERSION_PAL
 /* GFZP01 Latin-1 letters (0xA0..0xFF). Unknown retail objects: the two class tables and the two accent sprite tables. */
-u8 lbl_1_data_1CAC0[0x60] = {
+u8 font_accent_index_table[0x60] = {
     0x00, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x01, 0x02, 0x03, 0x04,
@@ -3638,7 +3636,7 @@ u8 lbl_1_data_1CAC0[0x60] = {
     0x01, 0x02, 0x03, 0x05, 0x01, 0x02, 0x03, 0x05, 0x00, 0x04, 0x01, 0x02,
     0x03, 0x04, 0x05, 0x00, 0x00, 0x01, 0x02, 0x03, 0x05, 0x02, 0x00, 0x05,
 };
-u8 lbl_1_data_1CB20[0x60] = {
+u8 font_accent_base_codes[0x60] = {
     0x00, 0x21, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3F, 0x41, 0x41, 0x41, 0x41,
@@ -3648,7 +3646,7 @@ u8 lbl_1_data_1CB20[0x60] = {
     0x65, 0x65, 0x65, 0x65, 0x69, 0x69, 0x69, 0x69, 0x64, 0x6E, 0x6F, 0x6F,
     0x6F, 0x6F, 0x6F, 0x78, 0x6F, 0x75, 0x75, 0x75, 0x75, 0x79, 0x00, 0x79,
 };
-FontAccent lbl_1_data_1CB80[14] = {
+FontAccent font_accents_24x24[14] = {
     {{0, 0, 0, 0}, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x0},
     {{96, 120, 120, 144}, 0.0f, 0.0f, -0.25f, 1.0f, 1.0f, 0x0},
     {{96, 120, 120, 144}, 0.0f, 0.0f, -0.25f, 1.0f, 1.0f, 0x80000},
@@ -3664,7 +3662,7 @@ FontAccent lbl_1_data_1CB80[14] = {
     {{168, 48, 192, 72}, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0x180000},
     {{24, 0, 48, 24}, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0x100000},
 };
-FontAccent lbl_1_data_1CD40[14] = {
+FontAccent font_accents_18x18[14] = {
     {{0, 0, 0, 0}, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x0},
     {{72, 90, 90, 108}, 0.0f, 0.0f, -0.32f, 1.0f, 1.0f, 0x0},
     {{72, 90, 90, 108}, 0.0f, 0.0f, -0.32f, 1.0f, 1.0f, 0x80000},
@@ -3681,7 +3679,7 @@ FontAccent lbl_1_data_1CD40[14] = {
     {{18, 0, 36, 18}, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0x100000},
 };
 
-u8 fn_1_4E3D0(u8 c) {
+u8 font_to_upper(u8 c) {
     if (c >= 'a' && c <= 'z') {
         c -= 0x20;
     } else if (c >= 0xE0 && c <= 0xFE) {
@@ -3690,7 +3688,7 @@ u8 fn_1_4E3D0(u8 c) {
     return c;
 }
 
-u32 fn_1_4E408(const u8 *s) {
+u32 font_get_accent_index(const u8 *s) {
     u32 c = *s;
 
     if (c < 0x7A) {
@@ -3699,10 +3697,10 @@ u32 fn_1_4E408(const u8 *s) {
     if (c < 0xA0) {
         return 0;
     }
-    return lbl_1_data_1CAC0[c - 0xA0];
+    return font_accent_index_table[c - 0xA0];
 }
 
-u32 fn_1_4E440(const u8 *s, s32 font) {
+u32 font_get_base_code(const u8 *s, s32 font) {
     u32 c = *s;
 
     if (c < 0xA0) {
@@ -3712,16 +3710,16 @@ u32 fn_1_4E440(const u8 *s, s32 font) {
     case 42:
         return c + 0x8600;
     }
-    return lbl_1_data_1CB20[c - 0xA0];
+    return font_accent_base_codes[c - 0xA0];
 }
 
-FontAccent *fn_1_4E478(u32 c, s32 font, s32 accent) {
+FontAccent *font_get_accent(u32 c, s32 font, s32 accent) {
     switch (font) {
     case 8:
-        return &lbl_1_data_1CB80[accent];
+        return &font_accents_24x24[accent];
     case 5:
     case 6:
-        return &lbl_1_data_1CD40[accent];
+        return &font_accents_18x18[accent];
     default:
         return NULL;
     }

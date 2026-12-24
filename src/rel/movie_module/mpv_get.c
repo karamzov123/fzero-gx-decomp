@@ -12,7 +12,7 @@ int MPV_GetLinkFlags(MPVContext *movie, s32 *first, s32 *second) {
     return 0;
 }
 
-int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *byte_rate) {
+int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *buffer_fill) {
     s32 rate;
 
     if (MPV_CheckHandle(movie)) {
@@ -24,9 +24,9 @@ int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *byte_ra
     rate = movie->bit_rate;
 
     if (rate == 0x3FFFF) {
-        *byte_rate = -1;
+        *buffer_fill = -1;
     } else {
-        *byte_rate = (movie->vbv_delay * rate) / 1800;
+        *buffer_fill = (movie->vbv_delay * rate) / 1800;
     }
 
     return 0;

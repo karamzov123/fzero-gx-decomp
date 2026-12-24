@@ -12,13 +12,13 @@ typedef void (*MPVMCFunction)(MPVMCContext *context);
 
 struct MPVMCContext {
     MPVMCFunction functions08[4];
-    u8 field_10[8];
+    u8 gap_and_block_output[8];
     u8 *destination;
-    u32 field_1c;
+    u32 block_stride;
     s32 reference_stride;
     const u8 *reference0;
     const u8 *reference1;
-    u8 field_2c[8];
+    u8 unused_bytes[8];
     MPVMCFunction functions16[4];
 };
 
@@ -86,45 +86,45 @@ void MPVMC08_OneRefH2(MPVMCContext *context) {
     register u32 C;
     register u32 D;
     register u32 x;
-    register u32 m1;
-    register u32 m2;
+    register u32 high_bits_mask;
+    register u32 low_bit_mask;
     s32 i;
 
     s = context->reference0;
-    m1 = 0xFEFEFEFE;
-    m2 = 0x01010101;
+    high_bits_mask = 0xFEFEFEFE;
+    low_bit_mask = 0x01010101;
     d = (u32 *)context->destination;
     stride = context->reference_stride;
     switch ((uintptr_t)s & 3) {
     case 0:
         for (i = 0; i < 4; i++) {
-            MPVMC08_H2_ROWS_AL0(s, stride, d, m1, m2, A, B, C, D, x, y);
+            MPVMC08_H2_ROWS_AL0(s, stride, d, high_bits_mask, low_bit_mask, A, B, C, D, x, y);
         }
         break;
     case 1:
         s -= 1;
         for (i = 0; i < 4; i++) {
-            MPVMC08_H2_ROWS_AL1(s, stride, d, m1, m2, A, B, C, D, x, y);
+            MPVMC08_H2_ROWS_AL1(s, stride, d, high_bits_mask, low_bit_mask, A, B, C, D, x, y);
         }
         break;
     case 2:
         s -= 2;
         for (i = 0; i < 4; i++) {
-            MPVMC08_H2_ROWS_AL2(s, stride, d, m1, m2, A, B, C, D, x, y);
+            MPVMC08_H2_ROWS_AL2(s, stride, d, high_bits_mask, low_bit_mask, A, B, C, D, x, y);
         }
         break;
     case 3:
         s -= 3;
         for (i = 0; i < 4; i++) {
-            MPVMC08_H2_ROWS_AL3(s, stride, d, m1, m2, A, B, C, D, x, y);
+            MPVMC08_H2_ROWS_AL3(s, stride, d, high_bits_mask, low_bit_mask, A, B, C, D, x, y);
         }
         break;
     }
 }
 
-static inline u32 mpvmc_avg_masked(u32 w, u32 a, u32 m1, u32 m2) {
+static inline u32 mpvmc_avg_masked(u32 w, u32 a, u32 high_bits_mask, u32 low_bit_mask) {
     u32 x = w ^ a;
-    return (w & a) + ((x & m1) >> 1) + (x & m2);
+    return (w & a) + ((x & high_bits_mask) >> 1) + (x & low_bit_mask);
 }
 
 void MPVMC08_OneRefV2(MPVMCContext *context) {
@@ -133,9 +133,9 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
     const u8 *reference0;
     const u8 *reference1;
     s32 stride;
-    u32 w0, a0, w1, a1, w2, a2;
-    u32 m1 = 0xFEFEFEFE;
-    u32 m2 = 0x01010101;
+    u32 src_word_a, ref1_word_a, src_word_b, ref1_word_b, src_word_c, ref1_word_c;
+    u32 high_bits_mask = 0xFEFEFEFE;
+    u32 low_bit_mask = 0x01010101;
     reference0 = context->reference0;
     reference1 = context->reference1;
     destination = (u32 *)context->destination;
@@ -143,12 +143,12 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
     switch ((uintptr_t)reference0 & 3) {
     case 0:
         for (row = 0; row < 8; row++) {
-            w0 = BE32(((const u32 *)reference0)[0]);
-            a0 = BE32(((const u32 *)reference1)[0]);
-            w1 = BE32(((const u32 *)reference0)[1]);
-            a1 = BE32(((const u32 *)reference1)[1]);
-            destination[0] = BE32(mpvmc_avg_masked(w0, a0, m1, m2));
-            destination[1] = BE32(mpvmc_avg_masked(w1, a1, m1, m2));
+            src_word_a = BE32(((const u32 *)reference0)[0]);
+            ref1_word_a = BE32(((const u32 *)reference1)[0]);
+            src_word_b = BE32(((const u32 *)reference0)[1]);
+            ref1_word_b = BE32(((const u32 *)reference1)[1]);
+            destination[0] = BE32(mpvmc_avg_masked(src_word_a, ref1_word_a, high_bits_mask, low_bit_mask));
+            destination[1] = BE32(mpvmc_avg_masked(src_word_b, ref1_word_b, high_bits_mask, low_bit_mask));
             reference0 += stride;
             reference1 += stride;
             destination += 2;
@@ -158,20 +158,20 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
         reference0 -= 1;
         reference1 -= 1;
         for (row = 0; row < 8; row++) {
-            w1 = BE32(((const u32 *)reference0)[1]);
-            a1 = BE32(((const u32 *)reference1)[1]);
-            w0 = BE32(((const u32 *)reference0)[0]);
-            w2 = reference0[8];
+            src_word_b = BE32(((const u32 *)reference0)[1]);
+            ref1_word_b = BE32(((const u32 *)reference1)[1]);
+            src_word_a = BE32(((const u32 *)reference0)[0]);
+            src_word_c = reference0[8];
             reference0 += stride;
-            a0 = BE32(((const u32 *)reference1)[0]);
-            a2 = reference1[8];
+            ref1_word_a = BE32(((const u32 *)reference1)[0]);
+            ref1_word_c = reference1[8];
             reference1 += stride;
-            w0 = (w0 << 8) | (w1 >> 24);
-            a0 = (a0 << 8) | (a1 >> 24);
-            w2 = (w1 << 8) | w2;
-            a2 = (a1 << 8) | a2;
-            destination[0] = BE32(mpvmc_avg_masked(w0, a0, m1, m2));
-            destination[1] = BE32(mpvmc_avg_masked(w2, a2, m1, m2));
+            src_word_a = (src_word_a << 8) | (src_word_b >> 24);
+            ref1_word_a = (ref1_word_a << 8) | (ref1_word_b >> 24);
+            src_word_c = (src_word_b << 8) | src_word_c;
+            ref1_word_c = (ref1_word_b << 8) | ref1_word_c;
+            destination[0] = BE32(mpvmc_avg_masked(src_word_a, ref1_word_a, high_bits_mask, low_bit_mask));
+            destination[1] = BE32(mpvmc_avg_masked(src_word_c, ref1_word_c, high_bits_mask, low_bit_mask));
             destination += 2;
         }
         break;
@@ -179,20 +179,20 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
         reference0 -= 2;
         reference1 -= 2;
         for (row = 0; row < 8; row++) {
-            w1 = BE32(((const u32 *)reference0)[1]);
-            a1 = BE32(((const u32 *)reference1)[1]);
-            w0 = BE32(((const u32 *)reference0)[0]);
-            w2 = BE16(((const u16 *)reference0)[4]);
+            src_word_b = BE32(((const u32 *)reference0)[1]);
+            ref1_word_b = BE32(((const u32 *)reference1)[1]);
+            src_word_a = BE32(((const u32 *)reference0)[0]);
+            src_word_c = BE16(((const u16 *)reference0)[4]);
             reference0 += stride;
-            a0 = BE32(((const u32 *)reference1)[0]);
-            a2 = BE16(((const u16 *)reference1)[4]);
+            ref1_word_a = BE32(((const u32 *)reference1)[0]);
+            ref1_word_c = BE16(((const u16 *)reference1)[4]);
             reference1 += stride;
-            w0 = (w0 << 16) | (w1 >> 16);
-            a0 = (a0 << 16) | (a1 >> 16);
-            w2 = (w1 << 16) | w2;
-            a2 = (a1 << 16) | a2;
-            destination[0] = BE32(mpvmc_avg_masked(w0, a0, m1, m2));
-            destination[1] = BE32(mpvmc_avg_masked(w2, a2, m1, m2));
+            src_word_a = (src_word_a << 16) | (src_word_b >> 16);
+            ref1_word_a = (ref1_word_a << 16) | (ref1_word_b >> 16);
+            src_word_c = (src_word_b << 16) | src_word_c;
+            ref1_word_c = (ref1_word_b << 16) | ref1_word_c;
+            destination[0] = BE32(mpvmc_avg_masked(src_word_a, ref1_word_a, high_bits_mask, low_bit_mask));
+            destination[1] = BE32(mpvmc_avg_masked(src_word_c, ref1_word_c, high_bits_mask, low_bit_mask));
             destination += 2;
         }
         break;
@@ -200,20 +200,20 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
         reference0 -= 3;
         reference1 -= 3;
         for (row = 0; row < 8; row++) {
-            w1 = BE32(((const u32 *)reference0)[1]);
-            a1 = BE32(((const u32 *)reference1)[1]);
-            w0 = BE32(((const u32 *)reference0)[0]);
-            w2 = BE32(((const u32 *)reference0)[2]);
+            src_word_b = BE32(((const u32 *)reference0)[1]);
+            ref1_word_b = BE32(((const u32 *)reference1)[1]);
+            src_word_a = BE32(((const u32 *)reference0)[0]);
+            src_word_c = BE32(((const u32 *)reference0)[2]);
             reference0 += stride;
-            a0 = BE32(((const u32 *)reference1)[0]);
-            a2 = BE32(((const u32 *)reference1)[2]);
+            ref1_word_a = BE32(((const u32 *)reference1)[0]);
+            ref1_word_c = BE32(((const u32 *)reference1)[2]);
             reference1 += stride;
-            w0 = (w0 << 24) | (w1 >> 8);
-            a0 = (a0 << 24) | (a1 >> 8);
-            w2 = (w1 << 24) | (w2 >> 8);
-            a2 = (a1 << 24) | (a2 >> 8);
-            destination[0] = BE32(mpvmc_avg_masked(w0, a0, m1, m2));
-            destination[1] = BE32(mpvmc_avg_masked(w2, a2, m1, m2));
+            src_word_a = (src_word_a << 24) | (src_word_b >> 8);
+            ref1_word_a = (ref1_word_a << 24) | (ref1_word_b >> 8);
+            src_word_c = (src_word_b << 24) | (src_word_c >> 8);
+            ref1_word_c = (ref1_word_b << 24) | (ref1_word_c >> 8);
+            destination[0] = BE32(mpvmc_avg_masked(src_word_a, ref1_word_a, high_bits_mask, low_bit_mask));
+            destination[1] = BE32(mpvmc_avg_masked(src_word_c, ref1_word_c, high_bits_mask, low_bit_mask));
             destination += 2;
         }
         break;
@@ -253,16 +253,16 @@ void MPVMC08_OneRef1p(MPVMCContext *context) {
     }
 }
 
-/* --- rel/movie_module/MPVMC_Clear16.c --- */
+/* --- rel/movie_module/MPVMC08_ClearFuncTbl.c --- */
 typedef struct {
-    unsigned int field_0;
-    unsigned int field_4;
-    unsigned int field_8;
-    unsigned int field_C;
-} fn_12_E0C8_struct;
+    unsigned int function0;
+    unsigned int function1;
+    unsigned int function2;
+    unsigned int function3;
+} MpvMc08FuncTbl;
 
-const fn_12_E0C8_struct lbl_12_rodata_928 __attribute__((aligned(8))) = { 0 };
+const MpvMc08FuncTbl mpv_mc08_empty_funcs __attribute__((aligned(8))) = { 0 };
 
-void MPVMC_Clear16(fn_12_E0C8_struct *param) {
-    *param = lbl_12_rodata_928;
+void MPVMC08_ClearFuncTbl(MpvMc08FuncTbl *param) {
+    *param = mpv_mc08_empty_funcs;
 }

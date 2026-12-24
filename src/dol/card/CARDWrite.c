@@ -2,12 +2,12 @@
 #include "sdk_addresses.h"
 
 OSTime OSGetTime(void);
-CARDDir *fn_8002C4BC(CARDControl *card);
+CARDDir *__CARDGetDirBlock(CARDControl *card);
 u16 *__CARDGetFatBlock(CARDControl *card);
 void DCStoreRange(void *addr, u32 nBytes);
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 extern u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 void EraseCallback_CARDWrite(s32 chan, s32 result);
 
@@ -18,7 +18,7 @@ void WriteCallback_CARDWrite(s32 chan, s32 result) {
     CARDDir *dir;
     CARDDir *ent;
     CARDFileInfo *fileInfo;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -29,7 +29,7 @@ void WriteCallback_CARDWrite(s32 chan, s32 result) {
     }
     fileInfo->length -= card->sectorSize;
     if (fileInfo->length <= 0) {
-        dir = fn_8002C4BC(card);
+        dir = __CARDGetDirBlock(card);
         ent = &dir[fileInfo->fileNo];
         ent->time = (u32)((OSGetTime()) / ((u32)__OSBusClock / 4));
         callback = card->apiCallback;
@@ -62,7 +62,7 @@ void EraseCallback_CARDWrite(s32 chan, s32 result) {
     CARDCallback callback;
     CARDFileInfo *fileInfo;
 
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -94,7 +94,7 @@ s32 CARDWriteAsync(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offs
         (((u32)(length)) & ((card->sectorSize) - 1)) != 0) {
         return __CARDPutControlBlock(card, -128);
     }
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     ent = &dir[fileInfo->fileNo];
 #if VERSION == VERSION_PAL
     result = __CARDIsWritable(card, ent);

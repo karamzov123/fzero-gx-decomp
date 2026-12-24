@@ -35,7 +35,7 @@ struct SJ {
     const SJInterface *interface;
 };
 
-const u8 lbl_80092330[16] __attribute__((aligned(16))) = {
+const u8 sjrbf_uuid[16] __attribute__((aligned(16))) = {
     0x3BU, 0x9AU, 0x9EU, 0x81U, 0x0DU, 0xBBU, 0x11U, 0xD2U,
     0xA6U, 0xBFU, 0x44U, 0x45U, 0x53U, 0x54U, 0x00U, 0x00U
 };
@@ -58,8 +58,8 @@ typedef struct SJRingBuffer {
     void *error_object;
 } SJRingBuffer;
 
-extern SJRingBuffer lbl_8018B2A4[256];
-extern s32 lbl_8018B2A0;
+extern SJRingBuffer sjrbf_obj[256];
+extern s32 sjrbf_init_cnt;
 
 void SJRBF_Error(void *object, int error);
 
@@ -299,20 +299,20 @@ SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size) {
 
     SJCRS_Lock();
     for (index = 0; index < 256; index++) {
-        if (lbl_8018B2A4[index].used == 0) {
+        if (sjrbf_obj[index].used == 0) {
             break;
         }
     }
     if (index == 256) {
         ring = 0;
     } else {
-        ring = &lbl_8018B2A4[index];
+        ring = &sjrbf_obj[index];
         ring->used = 1;
         ring->interface = &sjrbf_vtbl;
         ring->buffer = buffer;
         ring->buffer_size = buffer_size;
         ring->extra_size = extra_size;
-        ring->uuid = lbl_80092330;
+        ring->uuid = sjrbf_uuid;
         ring->error_callback = SJRBF_Error;
         ring->error_object = ring;
         SJRBF_Reset((SJ *)ring);
@@ -323,8 +323,8 @@ SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size) {
 
 void SJRBF_Finish(void) {
     SJCRS_Lock();
-    if (--lbl_8018B2A0 == 0) {
-        memset(lbl_8018B2A4, 0, sizeof(lbl_8018B2A4));
+    if (--sjrbf_init_cnt == 0) {
+        memset(sjrbf_obj, 0, sizeof(sjrbf_obj));
     }
     SJCRS_Unlock();
 }
@@ -332,18 +332,18 @@ void SJRBF_Finish(void) {
 void SJRBF_Init(void) {
     (void)sj_build;
     SJCRS_Lock();
-    if (lbl_8018B2A0 == 0) {
-        memset(lbl_8018B2A4, 0, sizeof(lbl_8018B2A4));
+    if (sjrbf_init_cnt == 0) {
+        memset(sjrbf_obj, 0, sizeof(sjrbf_obj));
     }
-    lbl_8018B2A0++;
+    sjrbf_init_cnt++;
     SJCRS_Unlock();
 }
 
-static const char lbl_80092340[] = "SJRBF Error";
+static const char sjrbf_str_error[] = "SJRBF Error";
 
 void SJRBF_Error(void *object, int error) {
-    SJERR_CallErr(lbl_80092340);
+    SJERR_CallErr(sjrbf_str_error);
 }
 
-SJRingBuffer lbl_8018B2A4[256];
-s32 lbl_8018B2A0;
+SJRingBuffer sjrbf_obj[256];
+s32 sjrbf_init_cnt;

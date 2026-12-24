@@ -24,8 +24,8 @@ typedef struct MovieDisplay {
     /* +0x1C */ s32 skipped;   /* written by movie.c: the skip_mask bit that ended the movie, 0 if it played out */
 } MovieDisplay;
 
-extern MovieDisplay lbl_1_bss_58;
-extern char lbl_1_bss_198[31][64];     /* _prolog.c: movie playlist / script commands */
-extern const char *lbl_1_data_370[41]; /* _prolog.c: ending movie file name stems */
+extern MovieDisplay movie_display;
+extern char movie_script_commands[31][64];     /* _prolog.c: movie playlist / script commands */
+extern const char *movie_ending_codes[41]; /* _prolog.c: ending movie file name stems */
 
 #endif

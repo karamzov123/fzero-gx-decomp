@@ -18,12 +18,12 @@ extern u32 ARAlloc(u32 length);
 extern u32 ARFree(u32 *length);
 extern void RNAERR_CallErrFunc(const char *message);
 /* Zero-initialized, so -sdata 0 keeps them in .bss ahead of the handle table, in this order. */
-u32 lbl_80192BD0 = 0;   /* RNARES_Init reference count */
-u32 lbl_80192BD4 = 0;   /* nonzero: the caller supplied the ARAM area */
-u32 lbl_80192BD8 = 0;   /* number of buffers */
-u32 lbl_80192BDC = 0;   /* ARAM area size */
-u32 lbl_80192BE0 = 0;   /* ARAM area address */
-RNAResource lbl_80192BE4[32];
+u32 rnares_init_cnt = 0;   /* RNARES_Init reference count */
+u32 rnares_user_area = 0;   /* nonzero: the caller supplied the ARAM area */
+u32 rnares_num_buffers = 0;   /* number of buffers */
+u32 rnares_area_size = 0;   /* ARAM area size */
+u32 rnares_area_address = 0;   /* ARAM area address */
+RNAResource rnares_obj[32];
 
 int RNARES_GetBuf(RNAResource *resource) {
     if (resource == 0) {
@@ -43,7 +43,7 @@ RNAResource *RNARES_Create(void) {
     int i;
     RNAResource *resource;
     for (i = 0; i < 32; i++) {
-        if (lbl_80192BE4[i].used == 0) {
+        if (rnares_obj[i].used == 0) {
             break;
         }
     }
@@ -51,7 +51,7 @@ RNAResource *RNARES_Create(void) {
         RNAERR_CallErrFunc("E1070313:Not enough RNARES handle.\n");
         return 0;
     }
-    resource = &lbl_80192BE4[i];
+    resource = &rnares_obj[i];
     resource->used = 1;
     return resource;
 }
@@ -60,21 +60,21 @@ void RNARES_Finish(void) {
     u32 length;
     int i;
 
-    if (--lbl_80192BD0 == 0) {
+    if (--rnares_init_cnt == 0) {
         for (i = 0; i < 32; i++) {
-            if (lbl_80192BE4[i].used == 1) {
-                RNARES_Destroy(&lbl_80192BE4[i]);
+            if (rnares_obj[i].used == 1) {
+                RNARES_Destroy(&rnares_obj[i]);
             }
         }
-        memset(lbl_80192BE4, 0, sizeof(lbl_80192BE4));
-        if (lbl_80192BD4 == 0) {
+        memset(rnares_obj, 0, sizeof(rnares_obj));
+        if (rnares_user_area == 0) {
             ARFree(&length);
-            if (length != lbl_80192BDC) {
+            if (length != rnares_area_size) {
                 RNAERR_CallErrFunc("E1090601:Free area other than ADX buffer.\n");
             }
-            lbl_80192BD8 = 0;
-            lbl_80192BDC = 0;
-            lbl_80192BE0 = 0;
+            rnares_num_buffers = 0;
+            rnares_area_size = 0;
+            rnares_area_address = 0;
         }
     }
 }
@@ -83,18 +83,18 @@ void RNARES_Init(void) {
     int i;
     RNAResource *resource;
 
-    if (lbl_80192BD0 == 0) {
-        if (lbl_80192BD4 == 0) {
-            lbl_80192BD8 = 32;
-            lbl_80192BDC = 0x40000;
-            lbl_80192BE0 = ARAlloc(0x40000);
+    if (rnares_init_cnt == 0) {
+        if (rnares_user_area == 0) {
+            rnares_num_buffers = 32;
+            rnares_area_size = 0x40000;
+            rnares_area_address = ARAlloc(0x40000);
         }
-        memset(lbl_80192BE4, 0, sizeof(lbl_80192BE4));
-        for (i = 0; i < lbl_80192BD8; i++) {
-            resource = &lbl_80192BE4[i];
-            resource->buffer = (lbl_80192BE0 + i * 0x2000U) >> 1;
+        memset(rnares_obj, 0, sizeof(rnares_obj));
+        for (i = 0; i < rnares_num_buffers; i++) {
+            resource = &rnares_obj[i];
+            resource->buffer = (rnares_area_address + i * 0x2000U) >> 1;
             resource->size = 0x1000;
         }
     }
-    lbl_80192BD0++;
+    rnares_init_cnt++;
 }

@@ -591,7 +591,7 @@ dol/axfx/chorus.c:
 	.data       start:0x80128190 end:0x80128990 align:8
 	.sdata2     start:0x801A6FF8 end:0x801A7000 align:8
 
-dol/fn_8003D4C0.c:
+dol/password_get_console_hash.c:
 	.text       start:0x8003D4C0 end:0x8003D4E0 align:4
 
 dol/av/mathutil.c:

@@ -10,51 +10,51 @@
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
 
-typedef struct AvDispEntry8 {
+typedef struct GxutilVtxFmt {
     s8 v[6];
     u8 pad[2];
-} AvDispEntry8;
+} GxutilVtxFmt;
 
-typedef struct AvDispState {
+typedef struct GxutilState {
     u8 flags[4];
-    f32 unk_4;
-    f32 unk_8;
-    u32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    GXStateColor unk_20;
-    u32 unk_24;
+    f32 near_z;
+    f32 far_z;
+    u32 fog_type;
+    f32 fog_start;
+    f32 fog_end;
+    f32 fog_far_z;
+    f32 fog_near_z;
+    GXStateColor fog_color;
+    u32 fog_reg;
     u32 colorReg;
-    u32 unk_2C;
-    GXStateColor unk_30;
-    GXStateColor unk_34;
-} AvDispState;
+    u32 state_flags;
+    GXStateColor mat_color0;
+    GXStateColor amb_color0;
+} GxutilState;
 
-typedef struct AvDispProj {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_c;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-} AvDispProj;
+typedef struct GxutilProjection {
+    f32 type;
+    f32 m00;
+    f32 offset_x;
+    f32 m11;
+    f32 offset_y;
+    f32 m22;
+    f32 m23;
+} GxutilProjection;
 
-AvDispState lbl_8019E250;
-AvDispEntry8 lbl_8019E288[16];
-AvVertexAttrFormat lbl_8019E308[8][26];
+GxutilState gxutil_state;
+GxutilVtxFmt gxutil_vtx_fmt_table[16];
+AvVertexAttrFormat gxutil_vtx_attr_fmt_cache[8][26];
 
-AvDisplay *lbl_801A6D30;
-AvDispEntry8 *lbl_801A6D2C;
-f32 lbl_8019F008[7];
-f32 lbl_8019F024[7];
-u32 lbl_801A6D28;
-u32 lbl_8015AC68[21] __attribute__((aligned(8))) = {
+AvDisplay *av_system_display;
+GxutilVtxFmt *gxutil_vtx_fmt_ptr;
+f32 gxutil_projection[7];
+f32 gxutil_saved_projection[7];
+u32 gxutil_vtx_desc_cache;
+u32 gxutil_vtx_attr_sizes[21] __attribute__((aligned(8))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 12, 12, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8
 };
-u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
+u32 gxutil_vtx_attr_packed_sizes[21] __attribute__((aligned(4))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
 };
 
@@ -67,9 +67,9 @@ u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
 #define WAIT_GATHER_PIPE()
 #endif
 
-extern void *fn_800793D4(void *, u32, u32);
-void fn_800725DC(GXStateColor color);
-void fn_80072614(GXStateColor color);
+extern void *av_copy_memset_lc(void *, u32, u32);
+void gxutil_set_mat_color0(GXStateColor color);
+void gxutil_set_amb_color0(GXStateColor color);
 extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXStateColor color);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv(const f32 *projection);
@@ -84,23 +84,23 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
 
-void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
-void fn_800720B0(s32 arg0);
-void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+void gxutil_set_fog(f32 start, f32 end, s32 type);
+void gxutil_set_fog_enable(s32 enable);
+void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near_z, f32 far_z);
 
-void fn_80071D30(void) {
-    GXStateColor c1 = {0, 0, 0, 0};
-    GXStateColor c0 = {255, 255, 255, 255};
-    AvDispEntry8 *e;
+void gxutil_init(void) {
+    GXStateColor black = {0, 0, 0, 0};
+    GXStateColor white = {255, 255, 255, 255};
+    GxutilVtxFmt *e;
     s32 i;
 
-    lbl_8019E250.unk_2C = 0;
-    lbl_8019E250.flags[0] = 0;
-    lbl_8019E250.flags[1] = 0;
-    lbl_8019E250.flags[2] = 0;
-    lbl_8019E250.flags[3] = 0;
-    e = lbl_8019E288;
-    lbl_801A6D2C = e;
+    gxutil_state.state_flags = 0;
+    gxutil_state.flags[0] = 0;
+    gxutil_state.flags[1] = 0;
+    gxutil_state.flags[2] = 0;
+    gxutil_state.flags[3] = 0;
+    e = gxutil_vtx_fmt_table;
+    gxutil_vtx_fmt_ptr = e;
     for (i = 2; i != 0; i--, e += 8) {
         e[0].v[0] = -1;
         e[0].v[1] = -1;
@@ -151,55 +151,55 @@ void fn_80071D30(void) {
         e[7].v[4] = -1;
         e[7].v[5] = -1;
     }
-    fn_800793D4(lbl_8019E308, 0xFF, sizeof(lbl_8019E308));
-    lbl_8019E250.unk_20 = c1;
-    lbl_8019E250.unk_30 = c1;
-    lbl_8019E250.unk_34 = c1;
-    fn_800721FC(60.0f, (4.0f / 3.0f), 0.01f, 2000.0f);
-    fn_80071ED4(0.0f, 0.0f, 4);
-    fn_800720B0(0);
-    fn_800725DC(c0);
-    fn_80072614(c0);
+    av_copy_memset_lc(gxutil_vtx_attr_fmt_cache, 0xFF, sizeof(gxutil_vtx_attr_fmt_cache));
+    gxutil_state.fog_color = black;
+    gxutil_state.mat_color0 = black;
+    gxutil_state.amb_color0 = black;
+    gxutil_set_perspective(60.0f, (4.0f / 3.0f), 0.01f, 2000.0f);
+    gxutil_set_fog(0.0f, 0.0f, 4);
+    gxutil_set_fog_enable(0);
+    gxutil_set_mat_color0(white);
+    gxutil_set_amb_color0(white);
 }
 
-void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
-    f32 v0;
-    f32 v1;
+void gxutil_set_fog(f32 start, f32 end, s32 type) {
+    f32 near_z;
+    f32 far_z;
     f32 t;
     u32 x;
     u32 w;
 
-    v0 = lbl_8019E250.unk_4;
-    v1 = lbl_8019E250.unk_8;
-    if (arg1 == lbl_8019E250.unk_14 && arg0 == lbl_8019E250.unk_10 && v1 == lbl_8019E250.unk_18 && v0 == lbl_8019E250.unk_1C && arg2 == (s32)lbl_8019E250.unk_C) {
+    near_z = gxutil_state.near_z;
+    far_z = gxutil_state.far_z;
+    if (end == gxutil_state.fog_end && start == gxutil_state.fog_start && far_z == gxutil_state.fog_far_z && near_z == gxutil_state.fog_near_z && type == (s32)gxutil_state.fog_type) {
         return;
     }
-    if (arg2 == 0) {
-        fn_800720B0(0);
+    if (type == 0) {
+        gxutil_set_fog_enable(0);
         return;
     }
-    lbl_8019E250.unk_C = arg2;
-    lbl_8019E250.unk_10 = arg0;
-    lbl_8019E250.unk_14 = arg1;
-    lbl_8019E250.unk_18 = v1;
-    lbl_8019E250.unk_1C = v0;
-    lbl_8019E250.unk_2C = lbl_8019E250.unk_2C | 1;
-    GXSetFog(arg2, arg0, arg1, v0, v1, lbl_8019E250.unk_20);
-    if (arg0 == arg1) {
+    gxutil_state.fog_type = type;
+    gxutil_state.fog_start = start;
+    gxutil_state.fog_end = end;
+    gxutil_state.fog_far_z = far_z;
+    gxutil_state.fog_near_z = near_z;
+    gxutil_state.state_flags = gxutil_state.state_flags | 1;
+    GXSetFog(type, start, end, near_z, far_z, gxutil_state.fog_color);
+    if (start == end) {
         t = 0.0f;
     } else {
-        t = arg0 / (arg1 - arg0);
+        t = start / (end - start);
     }
     x = *(u32 *)&t;
-    w = (lbl_8019E250.unk_24 & 0xFFFFF800) | ((x >> 12) & 0x7FF);
-    lbl_8019E250.unk_24 = w;
+    w = (gxutil_state.fog_reg & 0xFFFFF800) | ((x >> 12) & 0x7FF);
+    gxutil_state.fog_reg = w;
     w = (w & 0xFFF807FF) | (((x >> 23) & 0xFF) << 11);
-    lbl_8019E250.unk_24 = w;
+    gxutil_state.fog_reg = w;
     w = (w & 0xFFF7FFFF) | ((x >> 31) << 19);
-    lbl_8019E250.unk_24 = w;
+    gxutil_state.fog_reg = w;
     w = w & 0xFFEFFFFF;
-    lbl_8019E250.unk_24 = w;
-    lbl_8019E250.unk_24 = (lbl_8019E250.unk_24 & 0xFFFFFF) | 0xF1000000;
+    gxutil_state.fog_reg = w;
+    gxutil_state.fog_reg = (gxutil_state.fog_reg & 0xFFFFFF) | 0xF1000000;
 }
 
 /* Writes one BP register and records the write in the GX context, as the GX library does. */
@@ -215,147 +215,147 @@ static inline void WriteBPReg(u32 value) {
 }
 
 /* Built with -opt nolifetimes (units.json). */
-void fn_80072014(GXStateColor color) {
+void gxutil_set_fog_color(GXStateColor color) {
     u32 reg;
 
-    if (lbl_8019E250.unk_20.r == color.r && lbl_8019E250.unk_20.g == color.g && lbl_8019E250.unk_20.b == color.b) {
+    if (gxutil_state.fog_color.r == color.r && gxutil_state.fog_color.g == color.g && gxutil_state.fog_color.b == color.b) {
         return;
     }
-    lbl_8019E250.unk_20.r = color.r;
-    lbl_8019E250.unk_20.g = color.g;
-    lbl_8019E250.unk_20.b = color.b;
+    gxutil_state.fog_color.r = color.r;
+    gxutil_state.fog_color.g = color.g;
+    gxutil_state.fog_color.b = color.b;
     reg = color.b;
     SET_REG_FIELD_MASK(reg, 8, 8, color.g);
     SET_REG_FIELD_MASK(reg, 8, 16, color.r);
     SET_REG_FIELD_MASK(reg, 8, 24, 0xF2);
-    lbl_8019E250.colorReg = reg;
+    gxutil_state.colorReg = reg;
     WriteBPReg(reg);
 }
 
-void fn_800720B0(s32 arg0) {
-    AvDispState *p;
-    if (arg0 != 0) {
+void gxutil_set_fog_enable(s32 enable) {
+    GxutilState *p;
+    if (enable != 0) {
         u32 flags;
         u32 mode;
         u32 v;
-        p = &lbl_8019E250;
-        flags = p->unk_2C;
+        p = &gxutil_state;
+        flags = p->state_flags;
         if (flags & 1) {
             return;
         }
-        v = p->unk_24;
-        mode = p->unk_C;
-        p->unk_2C = flags | 1;
+        v = p->fog_reg;
+        mode = p->fog_type;
+        p->state_flags = flags | 1;
         if (((v >> 21) & 7) == mode) {
             return;
         }
-        WriteBPReg(p->unk_24 = (v & 0xFF1FFFFF) | (mode << 21));
+        WriteBPReg(p->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
     } else {
         u32 v;
-        p = &lbl_8019E250;
-        if (!(p->unk_2C & 1)) {
+        p = &gxutil_state;
+        if (!(p->state_flags & 1)) {
             return;
         }
-        v = p->unk_24;
-        p->unk_2C = p->unk_2C & ~1;
+        v = p->fog_reg;
+        p->state_flags = p->state_flags & ~1;
         if (((v >> 21) & 7) == 0) {
             return;
         }
-        WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
+        WriteBPReg(p->fog_reg = v & 0xFF1FFFFF);
     }
 }
 
-void fn_80072168(s32 arg0) {
+void gxutil_set_material_fog_enable(s32 enable) {
     u32 mode;
     u32 v;
-    AvDispState *p;
-    p = &lbl_8019E250;
-    if (!(p->unk_2C & 1)) {
+    GxutilState *p;
+    p = &gxutil_state;
+    if (!(p->state_flags & 1)) {
         return;
     }
-    if (arg0 != 0) {
-        v = p->unk_24;
-        mode = p->unk_C;
+    if (enable != 0) {
+        v = p->fog_reg;
+        mode = p->fog_type;
         if (((v >> 21) & 7) == mode) {
             return;
         }
-        WriteBPReg(p->unk_24 = (v & 0xFF1FFFFF) | (mode << 21));
+        WriteBPReg(p->fog_reg = (v & 0xFF1FFFFF) | (mode << 21));
     } else {
-        v = p->unk_24;
+        v = p->fog_reg;
         if (((v >> 21) & 7) == 0) {
             return;
         }
-        WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
+        WriteBPReg(p->fog_reg = v & 0xFF1FFFFF);
     }
 }
 
-void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 v0;
+void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near_z, f32 far_z) {
+    f32 m00;
     f32 m[4][4];
 
-    lbl_8019E250.unk_4 = arg2;
-    lbl_8019E250.unk_8 = arg3;
-    C_MTXPerspective(m, arg0, arg1, arg2, arg3);
-    v0 = m[0][0];
-    lbl_8019F008[0] = 0.0f;
-    lbl_8019F008[1] = v0;
-    lbl_8019F008[2] = m[0][2];
-    lbl_8019F008[3] = m[1][1];
-    lbl_8019F008[4] = m[1][2];
-    lbl_8019F008[5] = m[2][2];
-    lbl_8019F008[6] = m[2][3];
-    GXSetProjectionv(lbl_8019F008);
+    gxutil_state.near_z = near_z;
+    gxutil_state.far_z = far_z;
+    C_MTXPerspective(m, fovy, aspect, near_z, far_z);
+    m00 = m[0][0];
+    gxutil_projection[0] = 0.0f;
+    gxutil_projection[1] = m00;
+    gxutil_projection[2] = m[0][2];
+    gxutil_projection[3] = m[1][1];
+    gxutil_projection[4] = m[1][2];
+    gxutil_projection[5] = m[2][2];
+    gxutil_projection[6] = m[2][3];
+    GXSetProjectionv(gxutil_projection);
 }
 
-void fn_80072270(AvDispProj *arg0) {
+void gxutil_set_projectionv(GxutilProjection *proj) {
     f32 zero = 0.0f;
-    if (zero == arg0->unk_0) {
-        lbl_8019E250.unk_4 = PPC_FABS(arg0->unk_18 / (arg0->unk_14 - 1.0f));
+    if (zero == proj->type) {
+        gxutil_state.near_z = PPC_FABS(proj->m23 / (proj->m22 - 1.0f));
     } else {
-        lbl_8019E250.unk_4 = PPC_FABS((1.0f + arg0->unk_18) / arg0->unk_14);
+        gxutil_state.near_z = PPC_FABS((1.0f + proj->m23) / proj->m22);
     }
 
-    lbl_8019E250.unk_8 = arg0->unk_18 / arg0->unk_14;
-    lbl_8019F008[0] = arg0->unk_0;
-    lbl_8019F008[1] = arg0->unk_4;
-    lbl_8019F008[2] = arg0->unk_8;
-    lbl_8019F008[3] = arg0->unk_c;
-    lbl_8019F008[4] = arg0->unk_10;
-    lbl_8019F008[5] = arg0->unk_14;
-    lbl_8019F008[6] = arg0->unk_18;
-    GXSetProjectionv(lbl_8019F008);
+    gxutil_state.far_z = proj->m23 / proj->m22;
+    gxutil_projection[0] = proj->type;
+    gxutil_projection[1] = proj->m00;
+    gxutil_projection[2] = proj->offset_x;
+    gxutil_projection[3] = proj->m11;
+    gxutil_projection[4] = proj->offset_y;
+    gxutil_projection[5] = proj->m22;
+    gxutil_projection[6] = proj->m23;
+    GXSetProjectionv(gxutil_projection);
 }
 
-void fn_80072344(void) {
-    memcpy(&lbl_8019F024, &lbl_8019F008, 28);
+void gxutil_save_projection(void) {
+    memcpy(&gxutil_saved_projection, &gxutil_projection, 28);
 }
 
-void fn_80072378(void) {
-    memcpy(&lbl_8019F008, &lbl_8019F024, 28);
-    GXSetProjectionv(lbl_8019F008);
+void gxutil_restore_projection(void) {
+    memcpy(&gxutil_projection, &gxutil_saved_projection, 28);
+    GXSetProjectionv(gxutil_projection);
 }
 
-void fn_800723B8(void *list, u32 size) {
+void gxutil_begin_display_list(void *list, u32 size) {
     GXBeginDisplayList(list, size);
 }
 
-u32 fn_800723D8(void) {
+u32 gxutil_end_display_list(void) {
     return GXEndDisplayList();
 }
 
-void fn_800723F8(void) {
-    lbl_801A6D28 = 0;
+void gxutil_reset_vtx_desc_cache(void) {
+    gxutil_vtx_desc_cache = 0;
 }
 
-u32 fn_80072404(u32 mask, s32 select) {
-    u32 *a = lbl_8015ACBC;
-    u32 *b = lbl_8015AC68;
+u32 gxutil_get_vertex_size(u32 mask, s32 packed) {
+    u32 *a = gxutil_vtx_attr_packed_sizes;
+    u32 *b = gxutil_vtx_attr_sizes;
     u32 total = 0;
     int i;
 
     for (i = 0; i < 17; i++) {
         if (mask & 1) {
-            if (select != 0) {
+            if (packed != 0) {
                 total += *a;
             } else {
                 total += *b;
@@ -368,12 +368,12 @@ u32 fn_80072404(u32 mask, s32 select) {
     return total;
 }
 
-void fn_8007245C(u32 value) {
+void gxutil_set_vtx_desc_direct(u32 value) {
     u32 index;
 
-    if (value != lbl_801A6D28) {
+    if (value != gxutil_vtx_desc_cache) {
         GXClearVtxDesc();
-        lbl_801A6D28 = value;
+        gxutil_vtx_desc_cache = value;
         index = 0;
         while (index < 0x1a) {
             if (value & 1) {
@@ -385,11 +385,11 @@ void fn_8007245C(u32 value) {
     }
 }
 
-void fn_800724C8(void) {
+void gxutil_draw_noop(void) {
 }
 
 #ifdef __MWERKS__
-asm void u_gxutil_upload_some_mtx(void *matrix, s32 id) {
+asm void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) {
     nofralloc
     mr r5, r4
     add r4, r4, r4
@@ -449,11 +449,11 @@ wait3:
     blr
 }
 #else
-void u_gxutil_upload_some_mtx(void *matrix, s32 id) { (void)matrix; (void)id; }
+void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) { (void)matrix; (void)id; }
 #endif
 
 #ifdef __MWERKS__
-asm void fn_80072558(void) {
+asm void gxutil_load_pos_nrm_mtxA(void) {
     nofralloc
     lis r4, 0xe000
     xor r3, r3, r3
@@ -511,17 +511,17 @@ wait3:
     blr
 }
 #else
-void fn_80072558(void) {}
+void gxutil_load_pos_nrm_mtxA(void) {}
 #endif
 
-void fn_800725DC(GXStateColor color) {
+void gxutil_set_mat_color0(GXStateColor color) {
     u32 value = *(u32 *)&color;
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    if (*(u32 *)&lbl_8019E250.unk_30 == value) {
+    if (*(u32 *)&gxutil_state.mat_color0 == value) {
         return;
     }
-    *(u32 *)&lbl_8019E250.unk_30 = value;
+    *(u32 *)&gxutil_state.mat_color0 = value;
     WAIT_GATHER_PIPE();
     fifo->u8 = 0x10;
     fifo->u32 = 0x100C;
@@ -529,14 +529,14 @@ void fn_800725DC(GXStateColor color) {
     WAIT_GATHER_PIPE();
 }
 
-void fn_80072614(GXStateColor color) {
+void gxutil_set_amb_color0(GXStateColor color) {
     u32 value = *(u32 *)&color;
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    if (*(u32 *)&lbl_8019E250.unk_34 == value) {
+    if (*(u32 *)&gxutil_state.amb_color0 == value) {
         return;
     }
-    *(u32 *)&lbl_8019E250.unk_34 = value;
+    *(u32 *)&gxutil_state.amb_color0 = value;
     WAIT_GATHER_PIPE();
     fifo->u8 = 0x10;
     fifo->u32 = 0x100A;
@@ -544,8 +544,8 @@ void fn_80072614(GXStateColor color) {
     WAIT_GATHER_PIPE();
 }
 
-void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
-    AvVertexAttrFormat *entry = lbl_8019E308[format];
+void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
+    AvVertexAttrFormat *entry = gxutil_vtx_attr_fmt_cache[format];
 
     if (entry->attr != attr || entry->componentCount != count || entry->componentType != type ||
         entry->fractionalBits != fractionalBits) {
@@ -568,8 +568,8 @@ static inline void SetVertexFormat(u32 format, AvVertexAttrFormat *entry, s32 at
     }
 }
 
-void fn_800726C0(u32 format, AvVertexAttrFormat *attrs) {
-    AvVertexAttrFormat *entry = lbl_8019E308[format];
+void gxutil_set_vtx_attr_fmt_list(u32 format, AvVertexAttrFormat *attrs) {
+    AvVertexAttrFormat *entry = gxutil_vtx_attr_fmt_cache[format];
 
     while (attrs->attr < 26) {
         SetVertexFormat(format, entry, attrs->attr, attrs->componentCount, attrs->componentType, attrs->fractionalBits);

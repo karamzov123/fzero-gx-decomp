@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-/* Pointer to the 0x8C000-byte boot picture buffer (lbl_80095EC0 in boot_picture.c),
+/* Pointer to the 0x8C000-byte boot picture buffer (boot_picture_image in boot_picture.c),
  * reused as a shared scratch buffer after startup. */
-extern void *lbl_801A63D0;
+extern void *boot_picture_image_ptr;
 
 #endif

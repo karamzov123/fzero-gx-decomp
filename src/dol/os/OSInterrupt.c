@@ -310,7 +310,7 @@ s32 OSEnableScheduler();
 
 
 
-OSInterruptMask lbl_80123A60[12] __attribute__((aligned(32))) = {
+OSInterruptMask os_interrupt_prio_table[12] __attribute__((aligned(32))) = {
     0x00000100U, 0x00000040U, 0xF8000000U, 0x00000200U, 0x00000080U, 0x00003000U,
     0x00000020U, 0x03FF8C00U, 0x04000000U, 0x00004000U, 0xFFFFFFFFU, 0x00000000U
 };
@@ -404,7 +404,7 @@ void __OSDispatchInterrupt(__OSException exception, OSContext *context) {
     unmasked = cause & ~(*(OSInterruptMask *)FZGX_ADDR___OSGlobalInterruptMask |
                          *(OSInterruptMask *)FZGX_ADDR___OSLocalInterruptMask);
     if (unmasked) {
-        for (prio = lbl_80123A60;; ++prio) {
+        for (prio = os_interrupt_prio_table;; ++prio) {
             if (unmasked & *prio) {
                 interrupt = (__OSInterrupt)PPC_CNTLZW(unmasked & *prio);
                 break;

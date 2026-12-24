@@ -62,19 +62,19 @@ const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Jul 23 2003 11:
 #else
 const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
 #endif
-stateFunc lbl_801A6904;
+stateFunc dvd_last_state;
 BOOL DVDInitialized;
 BOOL FirstTimeInBootrom;
 BOOL ResetRequired;
-vs32 lbl_801A68F4;
-u32 lbl_801A68F0;
+vs32 dvd_num_internal_retry;
+u32 dvd_last_error;
 vu32 CancelLastError;
 vu32 ResumeFromHere;
-DVDCBCallback lbl_801A68E4;
-vu32 lbl_801A68E0;
+DVDCBCallback dvd_cancel_callback;
+vu32 dvd_canceling;
 vu32 CurrCommand;
 BOOL FatalErrorFlag;
-BOOL lbl_801A68D4;
+BOOL dvd_auto_finishing;
 volatile BOOL PausingFlag; /* fzgx-allow: S2 SDK asynchronous state */
 volatile BOOL PauseFlag; /* fzgx-allow: S2 SDK asynchronous state */
 OSBootInfo *bootInfo;
@@ -116,7 +116,7 @@ void stateReadingFST(void);
 void cbForStateReadingFST(u32 intType);
 void cbForStateError(u32 intType);
 void stateTimeout(void);
-void _epilog_rel_sample(void);
+void stateGettingError(void);
 int CategorizeError(u32 error);
 void cbForStateGettingError(u32 intType);
 void cbForUnrecoveredError(u32 intType);
@@ -171,17 +171,17 @@ static inline void stateMotorStoppedInline(void) {
 
 static inline BOOL CheckCancel(u32 resume) {
     DVDCommandBlock *finished;
-    if (lbl_801A68E0) {
+    if (dvd_canceling) {
         ResumeFromHere = resume;
-        lbl_801A68E0 = 0;
+        dvd_canceling = 0;
         finished = executing;
         executing = &DummyCommandBlock;
         finished->state = 10;
         if (finished->callback) {
             finished->callback(-3, finished);
         }
-        if (lbl_801A68E4) {
-            lbl_801A68E4(0, finished);
+        if (dvd_cancel_callback) {
+            dvd_cancel_callback(0, finished);
         }
         stateReady();
         return TRUE;
@@ -214,7 +214,7 @@ void DVDInit() {
 }
 
 void stateReadingFST(void) {
-    lbl_801A6904 = (stateFunc)stateReadingFST;
+    dvd_last_state = (stateFunc)stateReadingFST;
     if (bootInfo->FSTMaxLength < BB2.FSTLength) {
         OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
@@ -229,7 +229,7 @@ void cbForStateReadingFST(u32 intType) {
         executing->state = -1;
         stateTimeout();
     } else if ((intType & 1) != 0) {
-        lbl_801A68F4 = 0;
+        dvd_num_internal_retry = 0;
         __DVDFSInit();
         old = executing;
         executing = &DummyCommandBlock;
@@ -239,7 +239,7 @@ void cbForStateReadingFST(u32 intType) {
         }
         stateReady();
     } else {
-        _epilog_rel_sample();
+        stateGettingError();
     }
 }
 
@@ -258,10 +258,10 @@ void cbForStateError(u32 intType) {
         if (block->callback != 0) {
             block->callback(-1, block);
         }
-        if (lbl_801A68E0 != 0) {
-            lbl_801A68E0 = 0;
-            if (lbl_801A68E4 != 0) {
-                ((void (*)(s32, DVDCommandBlock *))lbl_801A68E4)(0, block);
+        if (dvd_canceling != 0) {
+            dvd_canceling = 0;
+            if (dvd_cancel_callback != 0) {
+                ((void (*)(s32, DVDCommandBlock *))dvd_cancel_callback)(0, block);
             }
         }
         stateReady();
@@ -274,14 +274,14 @@ void stateTimeout(void) {
     cbForStateError(0);
 }
 
-void _epilog_rel_sample(void) {
+void stateGettingError(void) {
     DVDLowRequestError(cbForStateGettingError);
 }
 
 int CategorizeError(u32 value) {
     u32 masked;
     if (value - 0x20000 == 0x400) {
-        lbl_801A68F0 = value;
+        dvd_last_error = value;
         return 1;
     }
 
@@ -292,17 +292,17 @@ int CategorizeError(u32 value) {
         return 0;
     }
 
-    lbl_801A68F4++;
-    if (lbl_801A68F4 == 2) {
-        if (masked == lbl_801A68F0) {
-            lbl_801A68F0 = masked;
+    dvd_num_internal_retry++;
+    if (dvd_num_internal_retry == 2) {
+        if (masked == dvd_last_error) {
+            dvd_last_error = masked;
             return 1;
         }
-        lbl_801A68F0 = masked;
+        dvd_last_error = masked;
         return 2;
     }
 
-    lbl_801A68F0 = masked;
+    dvd_last_error = masked;
     if (masked - 0x30000 == 0x1100 ||
         executing->command == 5) {
         return 2;
@@ -356,7 +356,7 @@ void cbForStateGettingError(u32 intType) {
         if ((error & 0x00ffffff) == 0x00031100) {
             DVDLowSeek(executing->offset, cbForUnrecoveredError);
         } else {
-            lbl_801A6904(executing);
+            dvd_last_state(executing);
         }
         return;
     }
@@ -379,28 +379,28 @@ void cbForStateGettingError(u32 intType) {
     }
 }
 
-void cbForUnrecoveredError(u32 state) {
-    if (state == 0x10) {
+void cbForUnrecoveredError(u32 intType) {
+    if (intType == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (state & 1) {
+    } else if (intType & 1) {
         stateGoToRetry();
     } else {
         DVDLowRequestError(cbForUnrecoveredErrorRetry);
     }
 }
 
-void cbForUnrecoveredErrorRetry(u32 state) {
-    if (state == 0x10) {
+void cbForUnrecoveredErrorRetry(u32 intType) {
+    if (intType == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
     } else {
         executing->state = -1;
-        if (state & 2) {
+        if (intType & 2) {
             __DVDStoreErrorCode(0x01234567);
             DVDLowStopMotor(cbForStateError);
         } else {
@@ -425,7 +425,7 @@ void cbForStateGoToRetry(u32 intType) {
         stateError(0x1234567);
         return;
     }
-    lbl_801A68F4 = 0;
+    dvd_num_internal_retry = 0;
     if ((CurrCommand == 4) || (CurrCommand == 5) ||
         (CurrCommand == 13) || (CurrCommand == 15)) {
         ResetRequired = 1;
@@ -443,7 +443,7 @@ void stateCheckID(void) {
             memcpy(IDShouldBe, &CurrDiskID, 0x20);
             executing->state = 1;
             DCInvalidateRange(&BB2.bootFilePosition, 0x20);
-            lbl_801A6904 = (stateFunc)stateCheckID2a;
+            dvd_last_state = (stateFunc)stateCheckID2a;
             stateCheckID2a(executing);
         } else {
             DVDLowStopMotor(cbForStateCheckID1);
@@ -453,7 +453,7 @@ void stateCheckID(void) {
         if (memcmp(&CurrDiskID, IDShouldBe, 0x20)) {
             DVDLowStopMotor(cbForStateCheckID1);
         } else {
-            lbl_801A6904 = (stateFunc)stateCheckID3;
+            dvd_last_state = (stateFunc)stateCheckID3;
             stateCheckID3(executing);
         }
         break;
@@ -468,14 +468,14 @@ void stateCheckID2a(DVDCommandBlock *block) {
     DVDLowAudioBufferConfig(IDShouldBe->streaming, 10, cbForStateCheckID2a);
 }
 
-void cbForStateCheckID2a(u32 state) {
-    if (state == 0x10) {
+void cbForStateCheckID2a(u32 intType) {
+    if (intType == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (state & 1) {
-        lbl_801A68F4 = 0;
+    } else if (intType & 1) {
+        dvd_num_internal_retry = 0;
         stateCheckID2(executing);
     } else {
         DVDLowRequestError(cbForStateGettingError);
@@ -497,22 +497,22 @@ void cbForStateCheckID1(u32 intType) {
         stateError(0x1234567);
         return;
     }
-    lbl_801A68F4 = 0;
+    dvd_num_internal_retry = 0;
     if (!CheckCancel(1)) {
         executing->state = 6;
         stateMotorStopped();
     }
 }
 
-void cbForStateCheckID2(u32 state) {
-    if (state == 0x10) {
+void cbForStateCheckID2(u32 intType) {
+    if (intType == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (state & 1) {
-        lbl_801A68F4 = 0;
-        lbl_801A6904 = (stateFunc)stateReadingFST;
+    } else if (intType & 1) {
+        dvd_num_internal_retry = 0;
+        dvd_last_state = (stateFunc)stateReadingFST;
         if (bootInfo->FSTMaxLength < BB2.FSTLength) {
             OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
@@ -532,7 +532,7 @@ void cbForStateCheckID3(u32 intType) {
         return;
     }
     if (intType & 1) {
-        lbl_801A68F4 = 0;
+        dvd_num_internal_retry = 0;
         if (!CheckCancel(0)) {
             executing->state = 1;
             stateBusy(executing);
@@ -545,7 +545,7 @@ void cbForStateCheckID3(u32 intType) {
 void AlarmHandler(OSAlarm *alarm, OSContext *context) {
     DVDReset();
     DCInvalidateRange(&CurrDiskID, 32);
-    lbl_801A6904 = (stateFunc)stateCoverClosed_CMD;
+    dvd_last_state = (stateFunc)stateCoverClosed_CMD;
     stateCoverClosed_CMD(executing);
 }
 
@@ -577,14 +577,14 @@ void stateCoverClosed_CMD(DVDCommandBlock *block) {
     DVDLowReadDiskID(&CurrDiskID, cbForStateCoverClosed);
 }
 
-void cbForStateCoverClosed(u32 state) {
-    if (state == 0x10) {
+void cbForStateCoverClosed(u32 intType) {
+    if (intType == 0x10) {
         executing->state = -1;
         __DVDStoreErrorCode(0x01234568);
         DVDReset();
         cbForStateError(0);
-    } else if (state & 1) {
-        lbl_801A68F4 = 0;
+    } else if (intType & 1) {
+        dvd_num_internal_retry = 0;
         stateCheckID();
     } else {
         DVDLowRequestError(cbForStateGettingError);
@@ -704,7 +704,7 @@ void stateReady() {
 
 void stateBusy(DVDCommandBlock *block) {
     DVDCommandBlock *finished;
-    lbl_801A6904 = stateBusy;
+    dvd_last_state = stateBusy;
     switch (block->command) {
     case 5:
         __DIRegs[1] = __DIRegs[1];
@@ -743,7 +743,7 @@ void stateBusy(DVDCommandBlock *block) {
         break;
     case 6:
         __DIRegs[1] = __DIRegs[1];
-        if (lbl_801A68D4) {
+        if (dvd_auto_finishing) {
             executing->currTransferSize = 0;
             DVDLowRequestAudioStatus(0, cbForStateBusy);
         } else {
@@ -757,7 +757,7 @@ void stateBusy(DVDCommandBlock *block) {
         break;
     case 8:
         __DIRegs[1] = __DIRegs[1];
-        lbl_801A68D4 = 1;
+        dvd_auto_finishing = 1;
         DVDLowAudioStream(0, 0, 0, cbForStateBusy);
         break;
     case 9:
@@ -794,7 +794,7 @@ static u32 ImmCommand[] = {0xFFFFFFFF};
 
 
 static inline BOOL IsImmCommandWithResult(u32 command) {
-    static u32 lbl_80124058_tbl[20] = {
+    static u32 dvd_imm_command_table[20] = {
         0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
         0x44564443U, 0x68616E67U, 0x65446973U, 0x6B417379U, 0x6E632829U,
         0x3A20596FU, 0x75206361U, 0x6E277420U, 0x73706563U, 0x69667920U,
@@ -806,7 +806,7 @@ static inline BOOL IsImmCommandWithResult(u32 command) {
         return 1;
     }
     for (i = 0; i < 3; i++) {
-        if (command == lbl_80124058_tbl[i])
+        if (command == dvd_imm_command_table[i])
             return 1;
     }
     return 0;
@@ -836,7 +836,7 @@ void cbForStateBusy(u32 intType) {
             stateError(0x1234567);
             return;
         }
-        lbl_801A68F4 = 0;
+        dvd_num_internal_retry = 0;
         if (CurrCommand == 15) {
             ResetRequired = 1;
         }
@@ -851,19 +851,19 @@ void cbForStateBusy(u32 intType) {
         executing->transferredSize += executing->currTransferSize - __DIRegs[6];
     }
     if (intType & 8) {
-        lbl_801A68E0 = 0;
+        dvd_canceling = 0;
         finished = executing;
         executing = &DummyCommandBlock;
         finished->state = 10;
         if (finished->callback)
             (*finished->callback)(-3, finished);
-        if (lbl_801A68E4)
-            (lbl_801A68E4)(0, finished);
+        if (dvd_cancel_callback)
+            (dvd_cancel_callback)(0, finished);
         stateReady();
         return;
     }
     if (intType & 1) {
-        lbl_801A68F4 = 0;
+        dvd_num_internal_retry = 0;
         if (CheckCancel(0))
             return;
         if (IsDmaCommand(CurrCommand)) {
@@ -903,7 +903,7 @@ void cbForStateBusy(u32 intType) {
                     }
                     stateReady();
                 } else {
-                    lbl_801A68D4 = 0;
+                    dvd_auto_finishing = 0;
                     executing->currTransferSize = 1;
                     DVDLowAudioStream(0, executing->length, executing->offset,
                                       cbForStateBusy);
@@ -951,7 +951,7 @@ void cbForStateBusy(u32 intType) {
     }
 }
 
-u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 zero10, void *callback, u32 prio) {
+u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 offset, void *callback, u32 prio) {
     u32 result;
     u32 interrupts;
     u64 alignment;
@@ -960,7 +960,7 @@ u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 zero
     block->command = 1;
     block->addr = addr;
     block->length = length;
-    block->offset = zero10;
+    block->offset = offset;
     block->transferredSize = 0;
     block->callback = (DVDCBCallback)callback;
 
@@ -984,7 +984,7 @@ u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 zero
     return result;
 }
 
-u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 unk10,
+u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 offset,
                 void *callback) {
     u32 result;
     u32 interrupts;
@@ -993,7 +993,7 @@ u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 unk
     block->command = 4;
     block->addr = addr;
     block->length = length;
-    block->offset = unk10;
+    block->offset = offset;
     block->transferredSize = 0;
     block->callback = (DVDCBCallback)callback;
 
@@ -1132,40 +1132,40 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) {
 }
 
 s32 DVDGetDriveStatus(void) {
-    u32 v0;
-    uintptr_t v1;
-    u32 v2;
-    u32 t0, t1, t2;
-    t0 = OSDisableInterrupts();
-    v0 = (t0 + 0);
-    v2 = t0;
+    u32 enabled;
+    uintptr_t retVal;
+    u32 innerEnabled;
+    u32 outer_interrupt_state, inner_interrupt_state, restore_result;
+    outer_interrupt_state = OSDisableInterrupts();
+    enabled = (outer_interrupt_state + 0);
+    innerEnabled = outer_interrupt_state;
     if ((s32)FatalErrorFlag != 0) {
-    v1 = -1;
+    retVal = -1;
     } else {
     if ((s32)PausingFlag != 0) {
-    v1 = 8;
+    retVal = 8;
     } else {
-    v1 = (uintptr_t)executing;
-    if (v1 == 0) {
-    v1 = 0;
+    retVal = (uintptr_t)executing;
+    if (retVal == 0) {
+    retVal = 0;
     } else {
-    if (v1 == (uintptr_t)&DummyCommandBlock) {
-    v1 = 0;
+    if (retVal == (uintptr_t)&DummyCommandBlock) {
+    retVal = 0;
     } else {
-    t1 = OSDisableInterrupts();
-    v2 = t1;
-    v1 = *(u32 *)((u8 *)v1 + 12);
-    if ((intptr_t)v1 == 3) {
-    v1 = 1;
+    inner_interrupt_state = OSDisableInterrupts();
+    innerEnabled = inner_interrupt_state;
+    retVal = *(u32 *)((u8 *)retVal + 12);
+    if ((intptr_t)retVal == 3) {
+    retVal = 1;
     }
-    t2 = OSRestoreInterrupts(v2);
-    v2 = t2;
-    }
-    }
+    restore_result = OSRestoreInterrupts(innerEnabled);
+    innerEnabled = restore_result;
     }
     }
-    OSRestoreInterrupts(v0);
-    return v1;
+    }
+    }
+    OSRestoreInterrupts(enabled);
+    return retVal;
 }
 
 BOOL DVDSetAutoInvalidation(BOOL autoInval) {
@@ -1200,12 +1200,12 @@ BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback) {
             (*callback)(0, block);
         break;
     case 1:
-        if (lbl_801A68E0) {
+        if (dvd_canceling) {
             OSRestoreInterrupts(enabled);
             return 0;
         }
-        lbl_801A68E0 = 1;
-        lbl_801A68E4 = callback;
+        dvd_canceling = 1;
+        dvd_cancel_callback = callback;
         if (block->command == 4 || block->command == 1) {
             DVDLowBreak();
         }
@@ -1228,12 +1228,12 @@ BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback) {
                 (*callback)(0, block);
             break;
         default:
-            if (lbl_801A68E0) {
+            if (dvd_canceling) {
                 OSRestoreInterrupts(enabled);
                 return 0;
             }
-            lbl_801A68E0 = 1;
-            lbl_801A68E4 = callback;
+            dvd_canceling = 1;
+            dvd_cancel_callback = callback;
             break;
         }
         break;
@@ -1274,8 +1274,8 @@ BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback) {
 
 s32 DVDCancel(DVDCommandBlock *block) {
     BOOL interrupt_state;
-    s32 status;
-    u32 state;
+    s32 state;
+    u32 command;
 
     if (DVDCancelAsync(block, cbForCancelSync) == 0) {
         return -1;
@@ -1283,13 +1283,13 @@ s32 DVDCancel(DVDCommandBlock *block) {
 
     interrupt_state = OSDisableInterrupts();
     for (;;) {
-        status = block->state;
-        if ((u32)(status + 1) <= 1 || status == 10) {
+        state = block->state;
+        if ((u32)(state + 1) <= 1 || state == 10) {
             break;
         }
-        if (status == 3) {
-            state = block->command;
-            if ((state - 4) <= 1 || state == 13 || state == 15) {
+        if (state == 3) {
+            command = block->command;
+            if ((command - 4) <= 1 || command == 13 || command == 15) {
                 break;
             }
         }
@@ -1403,8 +1403,8 @@ void __DVDPrepareResetAsync(DVDCBCallback callback) {
     BOOL enabled;
     enabled = OSDisableInterrupts();
     __DVDClearWaitingQueue();
-    if (lbl_801A68E0) {
-        lbl_801A68E4 = callback;
+    if (dvd_canceling) {
+        dvd_cancel_callback = callback;
     } else {
         if (executing) {
             executing->callback = 0;

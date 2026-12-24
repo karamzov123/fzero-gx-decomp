@@ -7,9 +7,9 @@
 /* Dolphin SDK fast float/integer casts through the paired-single quantizers (OSFastCast.h).
  * OSInitFastCast loads GQR2..GQR5 with the u8/u16/s8/s16 formats; a cast is one quantized
  * psq_st (or psq_l) of a single lane through a stack temporary, then an integer load.
- * Retail fn_1_60D54 (main_rel effect.c): `psq_st f31, 0x10(r1), 1, qr2; lbz r0, 0x10(r1)` per
+ * Retail effect_draw_car_hitmark (main_rel effect.c): `psq_st f31, 0x10(r1), 1, qr2; lbz r0, 0x10(r1)` per
  * colour byte, one 4-byte stack slot per site.
- * The temporary is the SDK's `f32 tmp` for every width (fn_1_65748: three __OSf32tou8 sites get
+ * The temporary is the SDK's `f32 tmp` for every width (effect_draw_car_break_ball_bomb_node: three __OSf32tou8 sites get
  * slots 0x10/0xc/0x8; a u8 temporary packs them into 1-byte slots and shifts every later offset).
  * The pointer form is the SDK's: MWCC folds `0(ptr)` with ptr = &tmp into an r1 displacement
  * (probe, GC/1.3.2 -O4,p: `psq_st f0, 0x8(r1), 1, qr2; lbz r0, 0x8(r1)`); `tmp` alone as the
@@ -30,12 +30,12 @@
 #ifdef __MWERKS__
 
 /* __OSf32tou8 does the byte load inside the asm into a register local, as the SDK does
- * (fn_1_59EE4: the C load gives the lbz a later register number than the following address,
+ * (effect_draw_car_thunder01: the C load gives the lbz a later register number than the following address,
  * which swaps r4/r5; the asm load into `ret` gives retail's order). Every other user is
  * unchanged (all 16 targets OK). */
 static inline u8 __OSf32tou8(register f32 inF) {
-    f32 tmp;
-    register f32 *tmpPtr = &tmp;
+    f32 store_slot;
+    register f32 *tmpPtr = &store_slot;
     register u8 ret;
     asm {
         psq_st inF, 0(tmpPtr), 1, OS_FASTCAST_U8
@@ -45,19 +45,19 @@ static inline u8 __OSf32tou8(register f32 inF) {
 }
 
 static inline u16 __OSf32tou16(register f32 inF) {
-    f32 tmp;
-    register f32 *ptr = &tmp;
+    f32 store_slot;
+    register f32 *ptr = &store_slot;
     asm {
         psq_st inF, 0(ptr), 1, OS_FASTCAST_U16
     }
     return *(u16 *)ptr;
 }
 
-/* SDK form: the byte load and sign extension are inside the asm (fn_1_A47F4 keeps the extsb
+/* SDK form: the byte load and sign extension are inside the asm (sound_calc_car_doppler_pitch keeps the extsb
  * before its stb, which a C load would drop). */
 static inline s8 __OSf32tos8(register f32 inF) {
-    f32 tmp;
-    register f32 *tmpPtr = &tmp;
+    f32 store_slot;
+    register f32 *tmpPtr = &store_slot;
     register s8 out;
     asm {
         psq_st inF, 0(tmpPtr), 1, OS_FASTCAST_S8
@@ -68,8 +68,8 @@ static inline s8 __OSf32tos8(register f32 inF) {
 }
 
 static inline s16 __OSf32tos16(register f32 inF) {
-    f32 tmp;
-    register f32 *ptr = &tmp;
+    f32 store_slot;
+    register f32 *ptr = &store_slot;
     asm {
         psq_st inF, 0(ptr), 1, OS_FASTCAST_S16
     }

@@ -1,14 +1,14 @@
-/* dol/av is one GC/2.5 library; this file and gxutil.c need it. fn_800747D0's early return keeps it over the
+/* dol/av is one GC/2.5 library; this file and gxutil.c need it. gx_cache_set_chan_ctrl's early return keeps it over the
  * 30-statement automatic-inlining limit. */
 /* GX state cache: setters that skip GX calls which would not change the state. */
 #include "types.h"
 #include "msl/string.h"
 #include "dol/gx_state_cache.h"
 
-GXStateCache *lbl_801A6D38;
+GXStateCache *gx_cache;
 
-extern void fn_800794F0(void *dst, const void *src, s32 size);
-extern void fn_80072270(void *projection);
+extern void av_copy_memcpy_words(void *dst, const void *src, s32 size);
+extern void gxutil_set_projectionv(void *projection);
 
 extern void GXSetCullMode(u32 mode);
 extern void GXSetDispCopyDst(u16 width, u16 height);
@@ -48,54 +48,54 @@ extern void GXSetZCompLoc(u8 before_tex);
 extern u16 GXGetTexObjHeight(void *object);
 extern u16 GXGetTexObjWidth(void *object);
 
-s32 fn_80072778(void) {
-    memset(lbl_801A6D38, 0xFF, sizeof(*lbl_801A6D38));
-    fn_80072A50(0, 0, 1, 2, 3);
-    fn_80072A50(1, 0, 1, 2, 0);
-    fn_80072A50(2, 0, 1, 2, 1);
-    fn_80072A50(3, 0, 1, 2, 2);
+s32 gx_cache_init(void) {
+    memset(gx_cache, 0xFF, sizeof(*gx_cache));
+    gx_cache_force_tev_swap_mode_table(0, 0, 1, 2, 3);
+    gx_cache_force_tev_swap_mode_table(1, 0, 1, 2, 0);
+    gx_cache_force_tev_swap_mode_table(2, 0, 1, 2, 1);
+    gx_cache_force_tev_swap_mode_table(3, 0, 1, 2, 2);
     return 1;
 }
 
-void fn_80072808(void) {
-    memset(lbl_801A6D38, 0xFF, sizeof(*lbl_801A6D38));
-    fn_80072A50(0, 0, 1, 2, 3);
-    fn_80072A50(1, 0, 1, 2, 0);
+void gx_cache_invalidate(void) {
+    memset(gx_cache, 0xFF, sizeof(*gx_cache));
+    gx_cache_force_tev_swap_mode_table(0, 0, 1, 2, 3);
+    gx_cache_force_tev_swap_mode_table(1, 0, 1, 2, 0);
 }
 
-void fn_80072864(s32 mode) {
-    if (mode != lbl_801A6D38->cullMode) {
+void gx_cache_set_cull_mode(s32 mode) {
+    if (mode != gx_cache->cullMode) {
         GXSetCullMode(mode);
-        lbl_801A6D38->cullMode = mode;
+        gx_cache->cullMode = mode;
     }
 }
 
-void fn_800728A8(s32 type, s32 source, s32 dest, s32 op) {
+void gx_cache_set_blend_mode(s32 type, s32 source, s32 dest, s32 op) {
     if (type == 2) {
-        if (lbl_801A6D38->blendType == 2 && lbl_801A6D38->blendOp == op) {
+        if (gx_cache->blendType == 2 && gx_cache->blendOp == op) {
             return;
         }
         GXSetBlendMode(2, source, dest, op);
-        lbl_801A6D38->blendType = 2;
-        lbl_801A6D38->blendSource = source;
-        lbl_801A6D38->blendDest = dest;
-        lbl_801A6D38->blendOp = op;
+        gx_cache->blendType = 2;
+        gx_cache->blendSource = source;
+        gx_cache->blendDest = dest;
+        gx_cache->blendOp = op;
         return;
     }
 
-    if (lbl_801A6D38->blendType == type && lbl_801A6D38->blendSource == source &&
-        lbl_801A6D38->blendDest == dest) {
+    if (gx_cache->blendType == type && gx_cache->blendSource == source &&
+        gx_cache->blendDest == dest) {
         return;
     }
     GXSetBlendMode(type, source, dest, op);
-    lbl_801A6D38->blendType = type;
-    lbl_801A6D38->blendSource = source;
-    lbl_801A6D38->blendDest = dest;
-    lbl_801A6D38->blendOp = op;
+    gx_cache->blendType = type;
+    gx_cache->blendSource = source;
+    gx_cache->blendDest = dest;
+    gx_cache->blendOp = op;
 }
 
-void fn_800729B0(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
-    GXStateSwapTable *table = &lbl_801A6D38->swapTable[index];
+void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
+    GXStateSwapTable *table = &gx_cache->swapTable[index];
 
     if (table->red == red && table->green == green && table->blue == blue && table->alpha == alpha) {
         return;
@@ -107,8 +107,8 @@ void fn_800729B0(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
     table->alpha = alpha;
 }
 
-void fn_80072A50(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
-    GXStateSwapTable *table = &lbl_801A6D38->swapTable[index];
+void gx_cache_force_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
+    GXStateSwapTable *table = &gx_cache->swapTable[index];
 
     GXSetTevSwapModeTable(index, red, green, blue, alpha);
     table->red = red;
@@ -117,8 +117,8 @@ void fn_80072A50(s32 index, s32 red, s32 green, s32 blue, s32 alpha) {
     table->alpha = alpha;
 }
 
-void fn_80072AB0(s32 stage, s32 ras, s32 tex) {
-    GXStateSwapMode *mode = &lbl_801A6D38->swapMode[stage];
+void gx_cache_set_tev_swap_mode(s32 stage, s32 ras, s32 tex) {
+    GXStateSwapMode *mode = &gx_cache->swapMode[stage];
 
     if (mode->ras != ras || mode->tex != tex) {
         GXSetTevSwapMode(stage, ras, tex);
@@ -127,29 +127,29 @@ void fn_80072AB0(s32 stage, s32 ras, s32 tex) {
     }
 }
 
-void fn_80072B28(u8 enable) {
-    if (lbl_801A6D38->colorUpdate == 0xFF || lbl_801A6D38->colorUpdate != enable) {
+void gx_cache_set_color_update(u8 enable) {
+    if (gx_cache->colorUpdate == 0xFF || gx_cache->colorUpdate != enable) {
         GXSetColorUpdate(enable);
-        lbl_801A6D38->colorUpdate = enable;
+        gx_cache->colorUpdate = enable;
     }
 }
 
-void fn_80072B7C(u8 enable) {
-    if (lbl_801A6D38->alphaUpdate == 0xFF || lbl_801A6D38->alphaUpdate != enable) {
+void gx_cache_set_alpha_update(u8 enable) {
+    if (gx_cache->alphaUpdate == 0xFF || gx_cache->alphaUpdate != enable) {
         GXSetAlphaUpdate(enable);
-        lbl_801A6D38->alphaUpdate = enable;
+        gx_cache->alphaUpdate = enable;
     }
 }
 
-void fn_80072BD0(u8 beforeTexture) {
-    if (lbl_801A6D38->zCompareLocation == 0xFF || lbl_801A6D38->zCompareLocation != beforeTexture) {
+void gx_cache_set_z_comp_loc(u8 beforeTexture) {
+    if (gx_cache->zCompareLocation == 0xFF || gx_cache->zCompareLocation != beforeTexture) {
         GXSetZCompLoc(beforeTexture);
-        lbl_801A6D38->zCompareLocation = beforeTexture;
+        gx_cache->zCompareLocation = beforeTexture;
     }
 }
 
 static inline void SetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
-    GXStateTevInput *in = &lbl_801A6D38->colorIn[stage];
+    GXStateTevInput *in = &gx_cache->colorIn[stage];
 
     if (in->a == a && in->b == b && in->c == c && in->d == d) {
         return;
@@ -161,12 +161,12 @@ static inline void SetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     in->d = d;
 }
 
-void fn_80072C24(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+void gx_cache_set_tev_color_in(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SetTevColorIn(stage, a, b, c, d);
 }
 
 static inline void SetTevAlphaIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
-    GXStateTevInput *in = &lbl_801A6D38->alphaIn[stage];
+    GXStateTevInput *in = &gx_cache->alphaIn[stage];
 
     if (in->a == a && in->b == b && in->c == c && in->d == d) {
         return;
@@ -178,12 +178,12 @@ static inline void SetTevAlphaIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     in->d = d;
 }
 
-void fn_80072CC4(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+void gx_cache_set_tev_alpha_in(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SetTevAlphaIn(stage, a, b, c, d);
 }
 
 static inline void SetTevColorOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
-    GXStateTevOp *state = &lbl_801A6D38->colorOp[stage];
+    GXStateTevOp *state = &gx_cache->colorOp[stage];
 
     if (state->out == out && state->scale == scale && state->clamp == clamp && state->op == op &&
         state->bias == bias) {
@@ -197,12 +197,12 @@ static inline void SetTevColorOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clam
     state->out = out;
 }
 
-void fn_80072D64(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
+void gx_cache_set_tev_color_op(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
     SetTevColorOp(stage, op, bias, scale, clamp, out);
 }
 
 static inline void SetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
-    GXStateTevOp *state = &lbl_801A6D38->alphaOp[stage];
+    GXStateTevOp *state = &gx_cache->alphaOp[stage];
 
     if (state->out == out && state->scale == scale && state->clamp == clamp && state->op == op &&
         state->bias == bias) {
@@ -216,11 +216,11 @@ static inline void SetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clam
     state->out = out;
 }
 
-void fn_80072E20(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
+void gx_cache_set_tev_alpha_op(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out) {
     SetTevAlphaOp(stage, op, bias, scale, clamp, out);
 }
 
-void fn_80072EDC(s32 stage, s32 mode) {
+void gx_cache_set_tev_op(s32 stage, s32 mode) {
     s32 color;
     s32 alpha;
 
@@ -257,8 +257,8 @@ void fn_80072EDC(s32 stage, s32 mode) {
     SetTevAlphaOp(stage, 0, 0, 0, 1, 0);
 }
 
-void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color) {
-    GXStateTevOrder *order = &lbl_801A6D38->tevOrder[stage];
+void gx_cache_set_tev_order(s32 stage, s32 coord, s32 map, s32 color) {
+    GXStateTevOrder *order = &gx_cache->tevOrder[stage];
     GXStateTexture *texture;
 
     if (map >= 8) {
@@ -271,7 +271,7 @@ void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color) {
             order->height = 0;
         }
     } else {
-        texture = &lbl_801A6D38->texture[map];
+        texture = &gx_cache->texture[map];
         if (order->coord != coord || order->map != map || order->color != color ||
             order->width != texture->width || order->height != texture->height) {
             GXSetTevOrder(stage, coord, map, color);
@@ -284,46 +284,46 @@ void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color) {
     }
 }
 
-void fn_800735C8(s32 stage, s32 select) {
-    if (lbl_801A6D38->kColorSelect[stage] != select) {
+void gx_cache_set_tev_kcolor_sel(s32 stage, s32 select) {
+    if (gx_cache->kColorSelect[stage] != select) {
         GXSetTevKColorSel(stage, select);
-        lbl_801A6D38->kColorSelect[stage] = select;
+        gx_cache->kColorSelect[stage] = select;
     }
 }
 
-void fn_80073620(s32 stage, s32 select) {
-    if (lbl_801A6D38->kAlphaSelect[stage] != select) {
+void gx_cache_set_tev_kalpha_sel(s32 stage, s32 select) {
+    if (gx_cache->kAlphaSelect[stage] != select) {
         GXSetTevKAlphaSel(stage, select);
-        lbl_801A6D38->kAlphaSelect[stage] = select;
+        gx_cache->kAlphaSelect[stage] = select;
     }
 }
 
-void fn_80073678(u8 count) {
-    if (lbl_801A6D38->tevStageCount != count) {
+void gx_cache_set_num_tev_stages(u8 count) {
+    if (gx_cache->tevStageCount != count) {
         GXSetNumTevStages(count);
-        lbl_801A6D38->tevStageCount = count;
+        gx_cache->tevStageCount = count;
     }
 }
 
-void fn_800736C0(s32 index, GXStateColor color) {
-    if (lbl_801A6D38->kColor[index].r != color.r || lbl_801A6D38->kColor[index].g != color.g ||
-        lbl_801A6D38->kColor[index].b != color.b || lbl_801A6D38->kColor[index].a != color.a ||
-        lbl_801A6D38->kColorForm[index] != 0) {
+void gx_cache_set_tev_kcolor(s32 index, GXStateColor color) {
+    if (gx_cache->kColor[index].r != color.r || gx_cache->kColor[index].g != color.g ||
+        gx_cache->kColor[index].b != color.b || gx_cache->kColor[index].a != color.a ||
+        gx_cache->kColorForm[index] != 0) {
         GXSetTevKColor(index, color);
-        lbl_801A6D38->kColorForm[index] = 0;
-        lbl_801A6D38->kColor[index] = color;
+        gx_cache->kColorForm[index] = 0;
+        gx_cache->kColor[index] = color;
     }
 }
 
-void fn_80073778(void *object, s32 index) {
-    GXStateTexture *texture = &lbl_801A6D38->texture[index];
+void gx_cache_load_tex_obj(void *object, s32 index) {
+    GXStateTexture *texture = &gx_cache->texture[index];
 
     texture->width = GXGetTexObjWidth(object);
     texture->height = GXGetTexObjHeight(object);
     GXLoadTexObj(object, index);
 }
 
-void fn_800737E4(f32 matrix[4][4], s32 type) {
+void gx_cache_set_projection(f32 matrix[4][4], s32 type) {
     f32 projection[7];
 
     projection[0] = type;
@@ -345,18 +345,18 @@ void fn_800737E4(f32 matrix[4][4], s32 type) {
         projection[6] = matrix[2][3];
         break;
     }
-    fn_80072270(projection);
+    gxutil_set_projectionv(projection);
 }
 
-void fn_80073898(u8 count) {
-    if (lbl_801A6D38->indStageCount != count) {
+void gx_cache_set_num_ind_stages(u8 count) {
+    if (gx_cache->indStageCount != count) {
         GXSetNumIndStages(count);
-        lbl_801A6D38->indStageCount = count;
+        gx_cache->indStageCount = count;
     }
 }
 
-void fn_800738E0(s32 stage, s32 coord, s32 map) {
-    GXStateIndOrder *order = &lbl_801A6D38->indOrder[stage];
+void gx_cache_set_ind_tex_order(s32 stage, s32 coord, s32 map) {
+    GXStateIndOrder *order = &gx_cache->indOrder[stage];
     GXStateTexture *texture;
 
     /* Retail compares the cached coordinate with the stage number. */
@@ -369,7 +369,7 @@ void fn_800738E0(s32 stage, s32 coord, s32 map) {
             order->height = 0;
         }
     } else {
-        texture = &lbl_801A6D38->texture[map];
+        texture = &gx_cache->texture[map];
         if (order->coord != stage || order->map != map || order->width != texture->width ||
             order->height != texture->height) {
             GXSetIndTexOrder(stage, coord, map);
@@ -381,8 +381,8 @@ void fn_800738E0(s32 stage, s32 coord, s32 map) {
     }
 }
 
-void fn_800739E0(s32 stage, s32 s, s32 t) {
-    GXStateIndScale *scale = &lbl_801A6D38->indScale[stage];
+void gx_cache_set_ind_tex_coord_scale(s32 stage, s32 s, s32 t) {
+    GXStateIndScale *scale = &gx_cache->indScale[stage];
 
     if (scale->s != s || scale->t != t) {
         GXSetIndTexCoordScale(stage, s, t);
@@ -398,32 +398,32 @@ static inline void SetIndTexMtx(s32 id, const void *offset, s8 exponent) {
         return;
     }
     if (id <= 3) {
-        matrix = &lbl_801A6D38->indMatrix[id - 1];
+        matrix = &gx_cache->indMatrix[id - 1];
     } else if (id <= 7) {
-        matrix = &lbl_801A6D38->indMatrix[id - 5];
+        matrix = &gx_cache->indMatrix[id - 5];
     } else if (id <= 11) {
-        matrix = &lbl_801A6D38->indMatrix[id - 9];
+        matrix = &gx_cache->indMatrix[id - 9];
     }
     if (matrix->exponent != exponent || memcmp(matrix, offset, sizeof(matrix->offset)) != 0) {
         GXSetIndTexMtx(id, offset, exponent);
-        fn_800794F0(matrix, offset, sizeof(matrix->offset));
+        av_copy_memcpy_words(matrix, offset, sizeof(matrix->offset));
         matrix->exponent = exponent;
     }
 }
 
-void fn_80073A58(s32 id, const void *offset, s8 exponent) {
+void gx_cache_set_ind_tex_mtx(s32 id, const void *offset, s8 exponent) {
     SetIndTexMtx(id, offset, exponent);
 }
 
 static inline void SetTevIndirect(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT,
                                   u8 addPrevious, u8 unmodifiedLod, s32 alpha) {
-    GXStateTevIndirect *state = &lbl_801A6D38->tevIndirect[stage];
+    GXStateTevIndirect *state = &gx_cache->tevIndirect[stage];
 
-    if (state->stage != indStage || state->format != format || state->bias != bias || state->matrix != matrix ||
+    if (state->indStage != indStage || state->format != format || state->bias != bias || state->matrix != matrix ||
         state->wrapS != wrapS || state->wrapT != wrapT || state->addPrevious != addPrevious ||
         state->unmodifiedLod != unmodifiedLod || state->alpha != alpha) {
         GXSetTevIndirect(stage, indStage, format, bias, matrix, wrapS, wrapT, addPrevious, unmodifiedLod, alpha);
-        state->stage = indStage;
+        state->indStage = indStage;
         state->format = format;
         state->bias = bias;
         state->matrix = matrix;
@@ -435,16 +435,16 @@ static inline void SetTevIndirect(s32 stage, s32 indStage, s32 format, s32 bias,
     }
 }
 
-void fn_80073B50(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT, u8 addPrevious,
+void gx_cache_set_tev_indirect(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT, u8 addPrevious,
                  u8 unmodifiedLod, s32 alpha) {
     SetTevIndirect(stage, indStage, format, bias, matrix, wrapS, wrapT, addPrevious, unmodifiedLod, alpha);
 }
 
-void fn_80073C6C(s32 stage) {
+void gx_cache_set_tev_direct(s32 stage) {
     SetTevIndirect(stage, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void fn_80073D60(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix) {
+void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix) {
     GXStateTevBias bias;
     GXStateTevWrap wrap;
 
@@ -453,7 +453,7 @@ void fn_80073D60(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matri
     SetTevIndirect(stage, indStage, 0, bias, matrix, wrap, wrap, 0, 0, 0);
 }
 
-void fn_80073E8C(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u16 spacingT, s32 format, s32 matrix,
+void gx_cache_set_tev_ind_tile(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u16 spacingT, s32 format, s32 matrix,
                  s32 bias, s32 alpha) {
     s32 wrapS;
     s32 wrapT;
@@ -485,70 +485,70 @@ void fn_80073E8C(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u1
     SetTevIndirect(stage, indStage, format, bias, matrix, wrapS, wrapT, 0, 1, alpha);
 }
 
-void fn_80074188(u32 left, u32 top, u32 width, u32 height) {
-    if (lbl_801A6D38->scissorLeft != left || lbl_801A6D38->scissorTop != top ||
-        lbl_801A6D38->scissorWidth != width || lbl_801A6D38->scissorHeight != height) {
+void gx_cache_set_scissor(u32 left, u32 top, u32 width, u32 height) {
+    if (gx_cache->scissorLeft != left || gx_cache->scissorTop != top ||
+        gx_cache->scissorWidth != width || gx_cache->scissorHeight != height) {
         GXSetScissor(left, top, width, height);
-        lbl_801A6D38->scissorLeft = left;
-        lbl_801A6D38->scissorTop = top;
-        lbl_801A6D38->scissorWidth = width;
-        lbl_801A6D38->scissorHeight = height;
+        gx_cache->scissorLeft = left;
+        gx_cache->scissorTop = top;
+        gx_cache->scissorWidth = width;
+        gx_cache->scissorHeight = height;
     }
 }
 
-void fn_8007423C(u16 left, u16 top, u16 width, u16 height) {
-    if (lbl_801A6D38->dispSrcLeft != left || lbl_801A6D38->dispSrcTop != top ||
-        lbl_801A6D38->dispSrcWidth != width || lbl_801A6D38->dispSrcHeight != height) {
+void gx_cache_set_disp_copy_src(u16 left, u16 top, u16 width, u16 height) {
+    if (gx_cache->dispSrcLeft != left || gx_cache->dispSrcTop != top ||
+        gx_cache->dispSrcWidth != width || gx_cache->dispSrcHeight != height) {
         GXSetDispCopySrc(left, top, width, height);
-        lbl_801A6D38->dispSrcLeft = left;
-        lbl_801A6D38->dispSrcTop = top;
-        lbl_801A6D38->dispSrcWidth = width;
-        lbl_801A6D38->dispSrcHeight = height;
+        gx_cache->dispSrcLeft = left;
+        gx_cache->dispSrcTop = top;
+        gx_cache->dispSrcWidth = width;
+        gx_cache->dispSrcHeight = height;
     }
 }
 
-void fn_80074300(u16 left, u16 top, u16 width, u16 height) {
-    if (lbl_801A6D38->texSrcLeft != left || lbl_801A6D38->texSrcTop != top ||
-        lbl_801A6D38->texSrcWidth != width || lbl_801A6D38->texSrcHeight != height) {
+void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height) {
+    if (gx_cache->texSrcLeft != left || gx_cache->texSrcTop != top ||
+        gx_cache->texSrcWidth != width || gx_cache->texSrcHeight != height) {
         GXSetTexCopySrc(left, top, width, height);
-        lbl_801A6D38->texSrcLeft = left;
-        lbl_801A6D38->texSrcTop = top;
-        lbl_801A6D38->texSrcWidth = width;
-        lbl_801A6D38->texSrcHeight = height;
+        gx_cache->texSrcLeft = left;
+        gx_cache->texSrcTop = top;
+        gx_cache->texSrcWidth = width;
+        gx_cache->texSrcHeight = height;
     }
 }
 
-void fn_800743C4(u16 width, u16 height) {
-    if (lbl_801A6D38->dispDstWidth != width || lbl_801A6D38->dispDstHeight != height) {
+void gx_cache_set_disp_copy_dst(u16 width, u16 height) {
+    if (gx_cache->dispDstWidth != width || gx_cache->dispDstHeight != height) {
         GXSetDispCopyDst(width, height);
-        lbl_801A6D38->dispDstWidth = width;
-        lbl_801A6D38->dispDstHeight = height;
+        gx_cache->dispDstWidth = width;
+        gx_cache->dispDstHeight = height;
     }
 }
 
-void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap) {
-    if (lbl_801A6D38->texDstWidth != width || lbl_801A6D38->texDstHeight != height ||
-        lbl_801A6D38->texDstFormat != format || lbl_801A6D38->texDstMipmap != mipmap) {
+void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap) {
+    if (gx_cache->texDstWidth != width || gx_cache->texDstHeight != height ||
+        gx_cache->texDstFormat != format || gx_cache->texDstMipmap != mipmap) {
         GXSetTexCopyDst(width, height, format, mipmap);
-        lbl_801A6D38->texDstWidth = width;
-        lbl_801A6D38->texDstHeight = height;
-        lbl_801A6D38->texDstFormat = format;
-        lbl_801A6D38->texDstMipmap = mipmap;
+        gx_cache->texDstWidth = width;
+        gx_cache->texDstHeight = height;
+        gx_cache->texDstFormat = format;
+        gx_cache->texDstMipmap = mipmap;
     }
 }
 
-void fn_800744F8(GXStateColor color, u32 z) {
-    if (lbl_801A6D38->clearColor.r != color.r || lbl_801A6D38->clearColor.g != color.g ||
-        lbl_801A6D38->clearColor.b != color.b || lbl_801A6D38->clearColor.a != color.a ||
-        lbl_801A6D38->clearZ != z) {
+void gx_cache_set_copy_clear(GXStateColor color, u32 z) {
+    if (gx_cache->clearColor.r != color.r || gx_cache->clearColor.g != color.g ||
+        gx_cache->clearColor.b != color.b || gx_cache->clearColor.a != color.a ||
+        gx_cache->clearZ != z) {
         GXSetCopyClear(color, z);
-        lbl_801A6D38->clearColor = color;
-        lbl_801A6D38->clearZ = z;
+        gx_cache->clearColor = color;
+        gx_cache->clearZ = z;
     }
 }
 
-void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix) {
-    GXStateTexGen *gen = &lbl_801A6D38->texGen[coord];
+void gx_cache_set_tex_coord_gen2(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix) {
+    GXStateTexGen *gen = &gx_cache->texGen[coord];
 
     if (gen->func != func || gen->source != source || gen->matrix != matrix || gen->normalize != normalize ||
         gen->postMatrix != postMatrix) {
@@ -561,60 +561,60 @@ void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 
     }
 }
 
-void fn_80074660(u8 count) {
-    if (lbl_801A6D38->texGenCount != count) {
+void gx_cache_set_num_tex_gens(u8 count) {
+    if (gx_cache->texGenCount != count) {
         GXSetNumTexGens(count);
-        lbl_801A6D38->texGenCount = count;
+        gx_cache->texGenCount = count;
     }
 }
 
-void fn_800746A8(u8 width, s32 offset) {
-    if (lbl_801A6D38->lineWidth != width || lbl_801A6D38->lineOffset != offset) {
+void gx_cache_set_line_width(u8 width, s32 offset) {
+    if (gx_cache->lineWidth != width || gx_cache->lineOffset != offset) {
         GXSetLineWidth(width, offset);
-        lbl_801A6D38->lineWidth = width;
-        lbl_801A6D38->lineOffset = offset;
+        gx_cache->lineWidth = width;
+        gx_cache->lineOffset = offset;
     }
 }
 
-void fn_80074718(u8 size, s32 offset) {
-    if (lbl_801A6D38->pointSize != size || lbl_801A6D38->pointOffset != offset) {
+void gx_cache_set_point_size(u8 size, s32 offset) {
+    if (gx_cache->pointSize != size || gx_cache->pointOffset != offset) {
         GXSetPointSize(size, offset);
-        lbl_801A6D38->pointSize = size;
-        lbl_801A6D38->pointOffset = offset;
+        gx_cache->pointSize = size;
+        gx_cache->pointOffset = offset;
     }
 }
 
-void fn_80074788(u8 count) {
-    if (lbl_801A6D38->channelCount != count) {
+void gx_cache_set_num_chans(u8 count) {
+    if (gx_cache->channelCount != count) {
         GXSetNumChans(count);
-        lbl_801A6D38->channelCount = count;
+        gx_cache->channelCount = count;
     }
 }
 
-void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation) {
+void gx_cache_set_chan_ctrl(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation) {
     GXStateChannel *channel;
 
     switch (id) {
     case 0:
-        channel = &lbl_801A6D38->channel[0];
+        channel = &gx_cache->channel[0];
         break;
     case 1:
-        channel = &lbl_801A6D38->channel[1];
+        channel = &gx_cache->channel[1];
         break;
     case 2:
-        channel = &lbl_801A6D38->channel[2];
+        channel = &gx_cache->channel[2];
         break;
     case 3:
         break;
     case 4:
-        fn_800747D0(0, enable, ambient, material, lights, diffuse, attenuation);
+        gx_cache_set_chan_ctrl(0, enable, ambient, material, lights, diffuse, attenuation);
         id = 2;
-        channel = &lbl_801A6D38->channel[2];
+        channel = &gx_cache->channel[2];
         break;
     case 5:
-        fn_800747D0(1, enable, ambient, material, lights, diffuse, attenuation);
+        gx_cache_set_chan_ctrl(1, enable, ambient, material, lights, diffuse, attenuation);
         id = 3;
-        channel = &lbl_801A6D38->channel[3];
+        channel = &gx_cache->channel[3];
         break;
     }
     if (channel->enable == enable && channel->ambient == ambient && channel->material == material &&
@@ -630,12 +630,12 @@ void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 d
     channel->attenuation = attenuation;
 }
 
-void fn_80074918(u8 enable, s32 func, u8 update) {
-    if (lbl_801A6D38->zCompare == enable && lbl_801A6D38->zFunc == func && lbl_801A6D38->zUpdate == update) {
+void gx_cache_set_z_mode(u8 enable, s32 func, u8 update) {
+    if (gx_cache->zCompare == enable && gx_cache->zFunc == func && gx_cache->zUpdate == update) {
         return;
     }
     GXSetZMode(enable, func, update);
-    lbl_801A6D38->zCompare = enable;
-    lbl_801A6D38->zFunc = func;
-    lbl_801A6D38->zUpdate = update;
+    gx_cache->zCompare = enable;
+    gx_cache->zFunc = func;
+    gx_cache->zUpdate = update;
 }

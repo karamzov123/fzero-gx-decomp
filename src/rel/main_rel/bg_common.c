@@ -36,23 +36,23 @@ typedef struct {
 typedef struct {
     s32 type;
     char *str;
-} ClothPartRule;
+} BackgroundNameRule;
 
 typedef struct {
     u8 vtx[4];
     f32 normal[3];
-} ClothBoxFace;
+} StarterBoxFace;
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} ClothBoxVertex;
+} StarterBoxVertex;
 
-extern BgCommonEventNames lbl_1_data_3F1CC;
-extern ClothPartRule lbl_1_data_3F244[8];
-extern ClothBoxFace lbl_1_data_3F28C[6];
-extern ClothBoxVertex lbl_1_data_3F2EC[8];
+extern BgCommonEventNames bg_common_replay_event_names;
+extern BackgroundNameRule bg_common_object_rules[8];
+extern StarterBoxFace starter_box_faces[6];
+extern StarterBoxVertex starter_box_vertices[8];
 
 #include "game/main_rel/rain.h"
 
@@ -71,138 +71,138 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_104730_Vec;
+} StarterVec;
 
 typedef struct {
-    fn_1_104730_Vec dir;
-    fn_1_104730_Vec up;
-} fn_1_104730_Basis;
+    StarterVec dir;
+    StarterVec up;
+} StarterBasis;
 
 typedef struct {
     f32 pos[3];
-    fn_1_104730_Vec near_;
-    fn_1_104730_Vec mid;
-    fn_1_104730_Vec far_;
-    fn_1_104730_Basis basis;
-    u8 unk_48[0x30];
-    f32 unk_78;
-    u16 unk_7C;
-    u8 unk_7E;
-    u8 unk_7F;
-    s16 unk_80;
-    s16 unk_82;
-    s16 unk_84;
-    s16 unk_86;
-} fn_1_104730_Entry;
+    StarterVec start;
+    StarterVec mid;
+    StarterVec end;
+    StarterBasis basis;
+    u8 mtx[0x30];
+    f32 angle;
+    u16 timer;
+    u8 seconds_left;
+    u8 hidden;
+    s16 rot_y;
+    s16 rot_vel;
+    s16 rot_accel;
+    s16 rot_jerk;
+} StarterRecord;
 
-extern void fn_1_103B00();
-extern void *ord_tbl_get_entry(s32 arg0);
-extern void fn_1_103FCC(void *);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
+extern void bg_noise_setup_tev();
+extern void *ord_tbl_get_entry(s32 index);
+extern void sun_flare_draw_node(void *);
+extern void starter_load_compo(void);
+extern void starter_free_compo(void);
 #ifdef __MWERKS__
-extern void avline_set_zmode(s32 arg0);
+extern void avline_set_line_width(s32 line_width);
 #else
-extern void avline_set_zmode(u8 arg0);
+extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void avline_queue_strip(u16 arg0, void *arg1);
-extern u8 lbl_1_bss_86EC4;
-extern void *lbl_1_data_3F284[2];
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSCancelThread(void *arg0);
-extern void fn_1_469BC(void);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
+extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
+extern void avline_queue_seg_list(u16 n, void *src);
+extern u8 get_line_active;
+extern void *starter_compo_images[2];
+extern s32 OSIsThreadTerminated(void *thread);
+extern void OSCancelThread(void *thread);
+extern void load_cancel_all(void);
+extern void load_free_slot_at(s32 addr, s32 free_locked);
 
 
-extern void fn_1_105744(void);
-extern s32 fn_1_106DB4(u32 arg0, CourseObject *arg1);
-extern void fn_1_9D0EC(CourseObject *, s32, void *, void *);
-extern void fn_1_103AA8(void);
-extern void fn_1_103AD4(void);
-extern void fn_1_105768(void);
+extern void start_gate_init(void);
+extern s32 bg_common_register_entry(u32 rule, CourseObject *object);
+extern void background_for_each_named_object(CourseObject *, s32, void *, void *);
+extern void bg_noise_init(void);
+extern void bg_noise_update(void);
+extern void start_gate_update(void);
 
 
 typedef struct {
-    CourseObject *unk_0;
-    CourseObject *unk_4;
-    CourseObject *unk_8;
-    s16 unk_C;
-} BgCommonModels;
+    CourseObject *frame_object;
+    CourseObject *panel1_object;
+    CourseObject *panel2_object;
+    s16 countdown_frame;
+} StartGateState;
 
 
-extern void fn_1_10576C(void);
+extern void start_gate_update_view(void);
 
 /* .bss, in retail order: the two `= 0` scalars come first, the rest in first-use order */
-uintptr_t lbl_1_bss_85280 = 0;
-uintptr_t lbl_1_bss_85284 = 0;
-u32 lbl_1_bss_85288[2];
-f32 lbl_1_bss_85290;
-s32 lbl_1_bss_85294;
-fn_1_104730_Entry lbl_1_bss_85298[4];
-BgCommonModels lbl_1_bss_854B8;
-volatile s32 lbl_1_bss_854C8; /* loader state, written by the loader thread fn_1_106CAC: 0 busy, 1 done, 2 cancel */
-u32 lbl_1_bss_854CC[210];
-ARQRequest lbl_1_bss_85814;
-u32 lbl_1_bss_85834[210];
+uintptr_t starter_compo_jpeg_work = 0;
+uintptr_t starter_compo_jpeg = 0;
+u32 bg_common_marker_object_ids[2];
+f32 bg_noise_level;
+s32 starter_path_random;
+StarterRecord starter_states[4];
+StartGateState start_gate_state;
+volatile s32 starter_compo_state; /* loader state, written by the loader thread starter_compo_decode_thread: 0 busy, 1 done, 2 cancel */
+u32 starter_compo_sizes[210];
+ARQRequest starter_compo_arq_request;
+u32 starter_compo_aram_addrs[210];
 
-/* texture streaming (fn_1_10688C) and the loader thread (fn_1_106D30) */
-u32 lbl_1_bss_85B7C;
-u32 lbl_1_bss_85B80;
-u32 lbl_1_bss_85B84;
-volatile u8 lbl_1_bss_85B88; /* double-buffer index, flipped by the loader thread fn_1_106CAC */
-u8 lbl_1_bss_85B89;
-uintptr_t lbl_1_bss_85B8C[3];
-OSThread lbl_1_bss_85B98;
-u8 lbl_1_bss_85EC0[0x1000] __attribute__((aligned(32)));
+/* texture streaming (starter_load_compo) and the loader thread (starter_compo_read_done_callback) */
+u32 starter_compo_arc_addr;
+u32 starter_compo_max_jpeg_size;
+u32 starter_compo_image_size;
+volatile u8 starter_compo_image_index; /* double-buffer index, flipped by the loader thread starter_compo_decode_thread */
+u8 starter_compo_tex_obj_count;
+uintptr_t starter_compo_tex_objs[3];
+OSThread starter_compo_thread;
+u8 starter_compo_thread_stack[0x1000] __attribute__((aligned(32)));
 
-// Initialize the cloth subsystem and reset its shared state.
-void fn_1_102FD0(void) {
-    fn_1_105744();
-    fn_1_9D0EC(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count,
-               lbl_1_data_3F244, fn_1_106DB4);
-    fn_1_103AA8();
-    lbl_1_bss_85288[0] = -1;
-    lbl_1_bss_85288[1] = -1;
+// Init handler shared by all backgrounds.
+void bg_common_init(void) {
+    start_gate_init();
+    background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count,
+               bg_common_object_rules, bg_common_register_entry);
+    bg_noise_init();
+    bg_common_marker_object_ids[0] = -1;
+    bg_common_marker_object_ids[1] = -1;
 }
 
-// fn_1_10302C: empty in retail (single blr).
-void fn_1_10302C(void) {
+// bg_common_start: empty in retail (single blr).
+void bg_common_start(void) {
 }
 
-void fn_1_103030(void) {
-    fn_1_103AD4();
-    fn_1_105768();
+void bg_common_update(void) {
+    bg_noise_update();
+    start_gate_update();
 }
 
-// fn_1_103054: empty in retail (single blr).
-void fn_1_103054(void) {
+// bg_common_exit: empty in retail (single blr).
+void bg_common_exit(void) {
 }
 
-// Runs the cloth update unless the global state is one of the inactive modes.
-void fn_1_103058(void) {
-    s16 state = lbl_1_bss_960;
+// Draw handler shared by all backgrounds; the start gate view is skipped in modes 10 and 14.
+void bg_common_draw(void) {
+    s16 state = mode_current;
 
     if (state != 10 && state != 14) {
-        fn_1_10576C();
+        start_gate_update_view();
     }
 }
 
 
-void fn_1_103090(SpotLight *light) {
+void spot_light_init_peek(SpotLight *light) {
     light->peek.count = light->point_count;
     light->peek.points = light->peek_points;
 }
 
 
-void fn_1_1030A4(SpotLight *light) {
+void spot_light_exit(SpotLight *light) {
     if (light->point_count != 0) {
         peek_z_remove_node(&light->peek);
     }
 }
 
 
-void fn_1_1030D4(SpotLight *light, u32 arg) {
+void spot_light_update_rot(SpotLight *light, u32 view_count_mask) {
     CourseObject *obj;
     CourseObjectAnim *anim;
     f32 t;
@@ -219,7 +219,7 @@ void fn_1_1030D4(SpotLight *light, u32 arg) {
     if (anim == 0) {
         return;
     }
-    t = lbl_1_data_2A7E0.unk_1C[0] - anim->start;
+    t = current_background.frames_f32[0] - anim->start;
     len = anim->end - anim->start;
     if (obj->anim_flags & 1) {
         if (t > len) {
@@ -243,50 +243,50 @@ void fn_1_1030D4(SpotLight *light, u32 arg) {
 
 
 /* bg_common.c .data 0x3F188..0x3F428 in retail order */
-u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8))) = {
+u8 bg_common_str_overtake[0xC] __attribute__((aligned(8))) = {
     0x4FU, 0x56U, 0x45U, 0x52U, 0x54U, 0x41U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x00U
 };
-char lbl_1_data_3F194[5] __attribute__((aligned(4))) = "JUMP";
-char lbl_1_data_3F19C[9] __attribute__((aligned(4))) = "ENEMYHIT";
-char lbl_1_data_3F1A8[8] __attribute__((aligned(8))) = "WALLHIT";
-char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
-char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
-BgCommonEventNames lbl_1_data_3F1CC __attribute__((aligned(4))) = {
+char bg_common_str_jump[5] __attribute__((aligned(4))) = "JUMP";
+char bg_common_str_enemyhit[9] __attribute__((aligned(4))) = "ENEMYHIT";
+char bg_common_str_wallhit[8] __attribute__((aligned(8))) = "WALLHIT";
+char bg_common_str_sidebyside[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
+char bg_common_str_start[6] __attribute__((aligned(4))) = "START";
+char bg_common_str_goal[5] __attribute__((aligned(4))) = "GOAL";
+BgCommonEventNames bg_common_replay_event_names __attribute__((aligned(4))) = {
     0x4C415000U,
     {
-    (u8 *)&lbl_1_data_3F188,
-    (u8 *)&lbl_1_data_3F194,
-    (u8 *)&lbl_1_data_3F19C,
-    (u8 *)&lbl_1_data_3F1A8,
-    (u8 *)&lbl_1_data_3F1B0,
-    (u8 *)&lbl_1_data_3F1BC,
-    (u8 *)&lbl_1_data_3F1C4,
-    (u8 *)&lbl_1_data_3F1CC,
+    (u8 *)&bg_common_str_overtake,
+    (u8 *)&bg_common_str_jump,
+    (u8 *)&bg_common_str_enemyhit,
+    (u8 *)&bg_common_str_wallhit,
+    (u8 *)&bg_common_str_sidebyside,
+    (u8 *)&bg_common_str_start,
+    (u8 *)&bg_common_str_goal,
+    (u8 *)&bg_common_replay_event_names,
     },
     { 0x00000003U, 0x00000000U },
 };
-char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";
-char lbl_1_data_3F200[11] __attribute__((aligned(8))) = "GATEWAKU01";
-char lbl_1_data_3F20C[11] __attribute__((aligned(4))) = "GATEWAKU02";
-char lbl_1_data_3F218[12] __attribute__((aligned(8))) = "GATEPANEL01";
-char lbl_1_data_3F224[12] __attribute__((aligned(4))) = "GATEPANEL02";
-char lbl_1_data_3F230[5] __attribute__((aligned(8))) = "FLAG";
-char lbl_1_data_3F238[12] __attribute__((aligned(8))) = "REPAIRPOINT";
-ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
-    { 2, lbl_1_data_3F1F8 },
-    { 0, lbl_1_data_3F200 },
-    { 0, lbl_1_data_3F20C },
-    { 0, lbl_1_data_3F218 },
-    { 0, lbl_1_data_3F224 },
-    { 0, lbl_1_data_3F230 },
-    { 0, lbl_1_data_3F238 },
+char bg_common_str_noise[7] __attribute__((aligned(8))) = "_NOISE";
+char bg_common_str_gatewaku01[11] __attribute__((aligned(8))) = "GATEWAKU01";
+char bg_common_str_gatewaku02[11] __attribute__((aligned(4))) = "GATEWAKU02";
+char bg_common_str_gatepanel01[12] __attribute__((aligned(8))) = "GATEPANEL01";
+char bg_common_str_gatepanel02[12] __attribute__((aligned(4))) = "GATEPANEL02";
+char bg_common_str_flag[5] __attribute__((aligned(8))) = "FLAG";
+char bg_common_str_repairpoint[12] __attribute__((aligned(8))) = "REPAIRPOINT";
+BackgroundNameRule bg_common_object_rules[8] __attribute__((aligned(4))) = {
+    { 2, bg_common_str_noise },
+    { 0, bg_common_str_gatewaku01 },
+    { 0, bg_common_str_gatewaku02 },
+    { 0, bg_common_str_gatepanel01 },
+    { 0, bg_common_str_gatepanel02 },
+    { 0, bg_common_str_flag },
+    { 0, bg_common_str_repairpoint },
     { 3, 0 }
 };
-void *lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
+void *starter_compo_images[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
 };
-ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
+StarterBoxFace starter_box_faces[6] __attribute__((aligned(4))) = {
     { {0x00U, 0x01U, 0x03U, 0x02U}, {1.0f, 0.0f, 0.0f} },
     { {0x00U, 0x04U, 0x05U, 0x01U}, {0.0f, 1.0f, 0.0f} },
     { {0x00U, 0x02U, 0x06U, 0x04U}, {0.0f, 0.0f, 1.0f} },
@@ -294,7 +294,7 @@ ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
     { {0x02U, 0x03U, 0x07U, 0x06U}, {0.0f, -1.0f, 0.0f} },
     { {0x01U, 0x05U, 0x07U, 0x03U}, {0.0f, 0.0f, -1.0f} }
 };
-ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
+StarterBoxVertex starter_box_vertices[8] __attribute__((aligned(4))) = {
     { 22.2999992f, 7.80000019f, 14.6000004f },
     { 22.2999992f, 7.80000019f, -6.69999981f },
     { 22.2999992f, -7.0f, 14.6000004f },
@@ -304,7 +304,7 @@ ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((aligned(4))) = {
     { -22.2999992f, -7.0f, 14.6000004f },
     { -22.2999992f, -7.0f, -6.69999981f }
 };
-char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
+char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #include "mathutil.h"
 #include "mathutil_lc.h"
@@ -339,15 +339,15 @@ typedef struct {
 
 extern s32 project_z_to_depth24(f32);
 extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
-extern void lbl_8006D7B0(void);
+extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_1_557C4(void *);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_56298(f32, f32, f32, f32);
-static inline f32 bg_common_vec_sq_len(const void *v)
+extern void objput_queue_model(void *);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_mul_color(f32, f32, f32, f32);
+extern void objput_set_add_color(f32, f32, f32, f32);
+static inline f32 bg_common_vec_len_sq(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
     f32 y = ((const Vec3 *)v)->y;
@@ -357,299 +357,299 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 }
 
 
-void fn_1_103264(SpotLight *light, u32 arg) {
-    struct AvModel *v2;
+void spot_light_draw(SpotLight *light, u32 view_count_mask) {
+    struct AvModel *model;
     CourseObject *object;
-    struct AvModel *v3;
-    f32 v27, v25, v22, v21, v73, v4, v23, v28, v6, v29, v30, v20, v7, v5;
-    f32 v11, v10, v12, v31, v14, v16;
-    s32 v17;
-    s16 v24, v33, v26;
-    f32 v32, v34, v35, v36, v37, v38, v39;
-    u32 v40, v41;
-    PeekZPoint *v43;
-    f32 v45, v44, v42;
-    Vec3 *v48;
-    s32 v47;
-    f32 v61, v62, v63, v64, v65, v67, v68, v69, v71, v72, v74, v75, v76;
-    u32 v66, v70;
-    f32 loc_48[12];
-    f32 loc_2C[7];
-    Vec3 loc_20;
-    Vec3 loc_14;
-    Vec3 loc_8;
+    struct AvModel *beam_model;
+    f32 radius_growth, radius_base, color_b, color_g, inv_flare_model_radius, beam_length, dist, scratch_size, beam_radius, t, radius, fade, inv_beam_model_radius, scratch_factor;
+    f32 zero, half_length, scratch_value, unused_float_a, old_visibility, view_z;
+    s32 roll_angle;
+    s16 base_angle, angle, segment_count;
+    f32 remain, intensity, scratch, unused_float_b, facing, halo_intensity, unused_float_c;
+    u32 depth24, unused_word_a;
+    PeekZPoint *peek_point;
+    f32 prev_visibility, unused_float_d, visible_count;
+    Vec3 *point;
+    s32 remaining;
+    f32 distance, glow_gain, glow_excess, unused_float_e, glow_scale, unused_float_f, glow_alpha, unused_float_g, flare_excess, unit, unused_float_h, unused_float_i, flare_alpha;
+    u32 unused_word_b, unused_word_c;
+    f32 mtx[12];
+    f32 proj_params[7];
+    Vec3 beam_dir;
+    Vec3 light_color;
+    Vec3 light_pos;
     s32 i;
     object = light->object;
-    v3 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
-    loc_14 = light->color;
+    beam_model = effect_models->entries[EFFECT_MODEL_20].model;
+    light_color = light->color;
     if (((light->flags >> 30) & 1) != 0) {
-        v4 = object->scale.x;
-        v5 = 1.0f / v4;
-        v6 = object->scale.z;
-        v7 = 1.0f / v3->radius;
-        lbl_8006D9D8((CamEntry *)&object->pos);
+        beam_length = object->scale.x;
+        scratch_factor = 1.0f / beam_length;
+        beam_radius = object->scale.z;
+        inv_beam_model_radius = 1.0f / beam_model->radius;
+        mathutil_mtxA_from_mtxB_translate((CamEntry *)&object->pos);
         mathutil_mtxA_rotate_z(object->rot_z);
         mathutil_mtxA_rotate_y(object->rot_y);
         mathutil_mtxA_rotate_x(object->rot_x);
     } else {
-        v4 = light->length;
-        v5 = 1.0f / v4;
-        v6 = light->radius;
-        v7 = 1.0f / v3->radius;
-        lbl_8006D9D8((CamEntry *)&light->pos);
+        beam_length = light->length;
+        scratch_factor = 1.0f / beam_length;
+        beam_radius = light->radius;
+        inv_beam_model_radius = 1.0f / beam_model->radius;
+        mathutil_mtxA_from_mtxB_translate((CamEntry *)&light->pos);
         mathutil_mtxA_rotate_z(light->rot_z);
         mathutil_mtxA_rotate_y(light->rot_y);
         mathutil_mtxA_rotate_x(light->rot_x);
     }
-    v10 = 0.5f * v4;
-    v11 = 0.0f;
-    loc_8.y = v11;
-    loc_8.x = v10;
-    loc_8.z = v11;
-    if (test_sphere_in_frustum(&loc_8, v10 + 5.0f * v6) == 0) {
-        v14 = light->visibility;
-        light->visibility = v14 + 0.2f * (-1.0f - v14);
+    half_length = 0.5f * beam_length;
+    zero = 0.0f;
+    light_pos.y = zero;
+    light_pos.x = half_length;
+    light_pos.z = zero;
+    if (test_sphere_in_frustum(&light_pos, half_length + 5.0f * beam_radius) == 0) {
+        old_visibility = light->visibility;
+        light->visibility = old_visibility + 0.2f * (-1.0f - old_visibility);
     } else {
-        v12 = 0.0f;
-        lbl_8006E1F0(&loc_20, 1.0f, v12, v12);
-        psvec_set(&loc_8, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-        v16 = loc_8.z;
-        if (v16 < 0.0f) {
-            v17 = ((32768.0f * loc_8.x + 16384.0f * loc_8.y) / v16);
+        scratch_value = 0.0f;
+        mathutil_mtxA_tf_vec_xyz(&beam_dir, 1.0f, scratch_value, scratch_value);
+        psvec_set(&light_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+        view_z = light_pos.z;
+        if (view_z < 0.0f) {
+            roll_angle = ((32768.0f * light_pos.x + 16384.0f * light_pos.y) / view_z);
         } else {
-            v17 = 0;
+            roll_angle = 0;
         }
-        fn_1_56000(1, 3, 0);
-        v12 = 0.0f;
-        fn_1_56298(v12, v12, v12, v12);
+        objput_set_z_mode(1, 3, 0);
+        scratch_value = 0.0f;
+        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
         if (((light->flags >> 27) & 1) == 0) {
-            v12 = loc_20.z;
-            if (v12 < 0.0f) {
-                v20 = 1.0f + v12;
+            scratch_value = beam_dir.z;
+            if (scratch_value < 0.0f) {
+                fade = 1.0f + scratch_value;
             } else {
-                v20 = 1.0f;
+                fade = 1.0f;
             }
-            fn_1_5621C(loc_14.x * v20, (v21 = loc_14.y) * (v34 = v20), (v22 = loc_14.z) * (v35 = v20), v20);
-            v23 = 0.0f;
-            v24 = v17;
-            v25 = 1.0f;
-            v26 = 0;
-            v27 = 2.0f;
-            v28 = 0.25f;
-            for (; v23 < v4; v23 = v23 + v28 * v30) {
-                v29 = v23 * v5;
-                v30 = v6 * (v25 + v27 * v29);
-                if (test_sphere_in_frustum(&v3->center, v30) != 0) {
-                    v33 = (v24 + (s32)(98304.0f * v29));
-                    v32 = 1.0f - v29;
-                    if (v32 < 1.0f) {
-                        v34 = v32 * v20;
-                        fn_1_5621C(loc_14.x * v34, v21 * v34, v22 * v34, v34);
+            objput_set_mul_color(light_color.x * fade, (color_g = light_color.y) * (intensity = fade), (color_b = light_color.z) * (scratch = fade), fade);
+            dist = 0.0f;
+            base_angle = roll_angle;
+            radius_base = 1.0f;
+            segment_count = 0;
+            radius_growth = 2.0f;
+            scratch_size = 0.25f;
+            for (; dist < beam_length; dist = dist + scratch_size * radius) {
+                t = dist * scratch_factor;
+                radius = beam_radius * (radius_base + radius_growth * t);
+                if (test_sphere_in_frustum(&beam_model->center, radius) != 0) {
+                    angle = (base_angle + (s32)(98304.0f * t));
+                    remain = 1.0f - t;
+                    if (remain < 1.0f) {
+                        intensity = remain * fade;
+                        objput_set_mul_color(light_color.x * intensity, color_g * intensity, color_b * intensity, intensity);
                     }
-                    lbl_8006DAEC();
-                    v35 = 0.0f;
-                    lbl_8006E0B4(v23, v35, v35);
-                    lbl_8006D7B0();
-                    mathutil_mtxA_rotate_z(v33);
-                    lbl_8006E14C(v30 * v7);
-                    fn_1_557C4(v3);
-                    lbl_8006DB30();
-                    v26++;
-                    if (v26 > 100) {
-                        OSPanic(lbl_1_data_3F34C, 505, "SPOT LIGHT DISP OVER(length/width)");
+                    mathutil_mtxA_push();
+                    scratch = 0.0f;
+                    mathutil_mtxA_translate_xyz(dist, scratch, scratch);
+                    mathutil_mtxA_set_3x3_identity();
+                    mathutil_mtxA_rotate_z(angle);
+                    mathutil_mtxA_scale_uniform(radius * inv_beam_model_radius);
+                    objput_queue_model(beam_model);
+                    mathutil_mtxA_pop();
+                    segment_count++;
+                    if (segment_count > 100) {
+                        OSPanic(bg_common_str_bg_common_c, 505, "SPOT LIGHT DISP OVER(length/width)");
                     }
                 }
             }
         }
-        v28 = 3.0f * v6;
-        if (test_sphere_in_frustum(&v3->center, v28) != 0) {
-            v37 = 1.0f + loc_20.z;
-            v38 = 0.2f + 0.4f * v37;
-            fn_1_5621C(loc_14.x * v38, loc_14.y * v38, loc_14.z * v38, v38);
-            lbl_8006DAEC();
-            lbl_8006D7B0();
-            mathutil_mtxA_rotate_z((s16)((s16)v17 << 1));
-            lbl_8006E14C(v28 * v7);
-            fn_1_557C4(v3);
-            lbl_8006DB30();
+        scratch_size = 3.0f * beam_radius;
+        if (test_sphere_in_frustum(&beam_model->center, scratch_size) != 0) {
+            facing = 1.0f + beam_dir.z;
+            halo_intensity = 0.2f + 0.4f * facing;
+            objput_set_mul_color(light_color.x * halo_intensity, light_color.y * halo_intensity, light_color.z * halo_intensity, halo_intensity);
+            mathutil_mtxA_push();
+            mathutil_mtxA_set_3x3_identity();
+            mathutil_mtxA_rotate_z((s16)((s16)roll_angle << 1));
+            mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+            objput_queue_model(beam_model);
+            mathutil_mtxA_pop();
         }
-        if (light->point_count == 0 || loc_8.z > -(v28 = v28 + v23)) {
+        if (light->point_count == 0 || light_pos.z > -(scratch_size = scratch_size + dist)) {
             light->visibility = 1.0f;
         } else {
-            GXGetProjectionv(loc_2C);
-            v40 = project_z_to_depth24(loc_8.z + v28);
-            v43 = light->peek.points;
-            v42 = 0.0f;
+            GXGetProjectionv(proj_params);
+            depth24 = project_z_to_depth24(light_pos.z + scratch_size);
+            peek_point = light->peek.points;
+            visible_count = 0.0f;
             for (i = 0; i < light->point_count; i++) {
-                if (v43->depth > v40) {
-                    v42 += 1.0f;
+                if (peek_point->depth > depth24) {
+                    visible_count += 1.0f;
                 }
-                v43++;
+                peek_point++;
             }
-            if (0.0f == v42) {
-                v42 = -0.1f;
+            if (0.0f == visible_count) {
+                visible_count = -0.1f;
             }
-            v45 = light->visibility;
-            light->visibility = v45 + 0.25f * (v42 - v45);
-            v47 = light->point_count;
-            v48 = light->points;
-            for (; v47 > 0; v47--) {
-                *v48++ = loc_8;
+            prev_visibility = light->visibility;
+            light->visibility = prev_visibility + 0.25f * (visible_count - prev_visibility);
+            remaining = light->point_count;
+            point = light->points;
+            for (; remaining > 0; remaining--) {
+                *point++ = light_pos;
             }
             project_points_to_screen(light->point_count, light->points, light->peek.points);
             peek_z_add_node(&light->peek);
         }
         if (light->visibility > 0.0f) {
-            if (loc_20.z > 0.6f) {
-                v62 = 2.5f;
-                v63 = loc_20.z - 0.6f;
-                v5 = v62 * v63;
-                v65 = 0.4f;
-                v2 = lbl_1_bss_38458->entries[EFFECT_MODEL_23].model;
-                v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
-                if (test_sphere_in_frustum(&v2->center, v28) != 0) {
-                    lbl_8006DAEC();
-                    v68 = v5 * light->visibility;
-                    fn_1_5621C(loc_14.x * v68, loc_14.y * v68, loc_14.z * v68, v68);
-                    lbl_8006D7B0();
-                    lbl_8006DB74(loc_48);
-                    lbl_8006D758();
-                    v61 = lbl_8006D0B4(bg_common_vec_sq_len(&loc_8));
-                    lbl_8006E14C(1.0f / v61);
-                    lbl_8006DFC4(loc_48);
-                    lbl_8006E14C(v28 * v7);
-                    fn_1_557C4(v2);
-                    lbl_8006DB30();
+            if (beam_dir.z > 0.6f) {
+                glow_gain = 2.5f;
+                glow_excess = beam_dir.z - 0.6f;
+                scratch_factor = glow_gain * glow_excess;
+                glow_scale = 0.4f;
+                model = effect_models->entries[EFFECT_MODEL_23].model;
+                scratch_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * scratch_factor));
+                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                    mathutil_mtxA_push();
+                    glow_alpha = scratch_factor * light->visibility;
+                    objput_set_mul_color(light_color.x * glow_alpha, light_color.y * glow_alpha, light_color.z * glow_alpha, glow_alpha);
+                    mathutil_mtxA_set_3x3_identity();
+                    mathutil_mtxA_to_mtx(mtx);
+                    mathutil_mtxA_from_identity();
+                    distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
+                    mathutil_mtxA_scale_uniform(1.0f / distance);
+                    mathutil_mtxA_mult_right(mtx);
+                    mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+                    objput_queue_model(model);
+                    mathutil_mtxA_pop();
                 }
             }
-            v2 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
-            if (loc_20.z > 0.85f) {
-                v71 = loc_20.z - 0.85f;
-                v72 = 1.0f;
-                v73 = v72 / v2->radius;
-                v5 = 6.6666665f * v71;
-                v28 = 1.5f * (v6 * (v72 + 3.0e1f * v5));
-                if (test_sphere_in_frustum(&v2->center, v28) != 0) {
-                    lbl_8006DAEC();
-                    v76 = 0.5f * v5 * light->visibility;
-                    fn_1_5621C(loc_14.x * v76, loc_14.y * v76, loc_14.z * v76, v76);
-                    lbl_8006D7B0();
-                    mathutil_mtxA_rotate_z((s16)(-v17));
-                    lbl_8006DB74(loc_48);
-                    lbl_8006D758();
-                    v61 = lbl_8006D0B4(bg_common_vec_sq_len(&loc_8));
-                    lbl_8006E14C(1.0f / v61);
-                    lbl_8006DFC4(loc_48);
-                    lbl_8006E14C(v28 * v73);
-                    fn_1_557C4(v2);
-                    lbl_8006DB30();
+            model = effect_models->entries[EFFECT_MODEL_20].model;
+            if (beam_dir.z > 0.85f) {
+                flare_excess = beam_dir.z - 0.85f;
+                unit = 1.0f;
+                inv_flare_model_radius = unit / model->radius;
+                scratch_factor = 6.6666665f * flare_excess;
+                scratch_size = 1.5f * (beam_radius * (unit + 3.0e1f * scratch_factor));
+                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                    mathutil_mtxA_push();
+                    flare_alpha = 0.5f * scratch_factor * light->visibility;
+                    objput_set_mul_color(light_color.x * flare_alpha, light_color.y * flare_alpha, light_color.z * flare_alpha, flare_alpha);
+                    mathutil_mtxA_set_3x3_identity();
+                    mathutil_mtxA_rotate_z((s16)(-roll_angle));
+                    mathutil_mtxA_to_mtx(mtx);
+                    mathutil_mtxA_from_identity();
+                    distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
+                    mathutil_mtxA_scale_uniform(1.0f / distance);
+                    mathutil_mtxA_mult_right(mtx);
+                    mathutil_mtxA_scale_uniform(scratch_size * inv_flare_model_radius);
+                    objput_queue_model(model);
+                    mathutil_mtxA_pop();
                 }
             }
         }
-        v12 = 1.0f;
-        fn_1_5621C(v12, v12, v12, v12);
-        v12 = 0.0f;
-        fn_1_56298(v12, v12, v12, v12);
-        fn_1_56000(1, 3, 1);
+        scratch_value = 1.0f;
+        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        scratch_value = 0.0f;
+        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_z_mode(1, 3, 1);
     }
 }
 
-// Initializes the background-common state and its update callback.
-void fn_1_103AA8(void) {
-    lbl_1_bss_85290 = 0.0f;
-    lbl_1_data_2A7E0.unk_2C[2] = fn_1_103B00;
+// Resets the noise scroll and sets the noise TEV callback.
+void bg_noise_init(void) {
+    bg_noise_level = 0.0f;
+    current_background.material_callbacks[2] = bg_noise_setup_tev;
 }
 
-void fn_1_103AD4(void) {
-    f32 current = lbl_1_bss_85290;
+void bg_noise_update(void) {
+    f32 current = bg_noise_level;
 
     if (current > 0.0f) {
-        lbl_1_bss_85290 = current - 0.01f;
+        bg_noise_level = current - 0.01f;
     }
 }
 
-extern void fn_1_103B00();
-extern void *ord_tbl_get_entry(s32 arg0);
-extern void fn_1_103FCC(void *);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
+extern void bg_noise_setup_tev();
+extern void *ord_tbl_get_entry(s32 index);
+extern void sun_flare_draw_node(void *);
+extern void starter_load_compo(void);
+extern void starter_free_compo(void);
 #ifdef __MWERKS__
-extern void avline_set_zmode(s32 arg0);
+extern void avline_set_line_width(s32 line_width);
 #else
-extern void avline_set_zmode(u8 arg0);
+extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void avline_queue_strip(u16 arg0, void *arg1);
-extern u8 lbl_1_bss_86EC4;
-extern void *lbl_1_data_3F284[2];
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSCancelThread(void *arg0);
-extern void fn_1_469BC(void);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
-extern u32 lbl_1_bss_85288[2];
+extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
+extern void avline_queue_seg_list(u16 n, void *src);
+extern u8 get_line_active;
+extern void *starter_compo_images[2];
+extern s32 OSIsThreadTerminated(void *thread);
+extern void OSCancelThread(void *thread);
+extern void load_cancel_all(void);
+extern void load_free_slot_at(s32 addr, s32 free_locked);
+extern u32 bg_common_marker_object_ids[2];
 
 
-extern u16 fn_1_584AC(void);
-extern void fn_80073A58(int, void *, s8);
-extern void fn_800738E0(s32, s32, s32);
-extern void fn_800739E0(s32, s32, s32);
-extern void fn_80073D60(s32, s32, u8, u8, s32);
+extern u16 effect_rand15(void);
+extern void gx_cache_set_ind_tex_mtx(int, void *, s8);
+extern void gx_cache_set_ind_tex_order(s32, s32, s32);
+extern void gx_cache_set_ind_tex_coord_scale(s32, s32, s32);
+extern void gx_cache_set_tev_ind_warp(s32, s32, u8, u8, s32);
 
 typedef struct {
-    s32 unk_0;
-    s32 unk_4;
-    s32 unk_8;
-    s32 unk_C;
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-    s32 unk_20;
-    s32 unk_24;
-    s32 unk_28;
+    s32 tev_stage;
+    s32 tex_coord;
+    s32 tex_mtx;
+    s32 tex_map;
+    s32 ind_stage;
+    s32 post_mtx;
+    s32 av_ind_mtx;
+    s32 ind_mtx;
+    s32 cleared_20;
+    s32 copied_24;
+    s32 copied_28;
 } BgTexState;
 
 typedef struct {
     u8 pad_0[0xC];
     BgTexState state;
-} BgTexObj;
+} BgMaterialCall;
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-void fn_1_103B00(BgTexObj *obj) {
+void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 mtx[2][3];
     BgTexState s;
     f32 scale;
     f32 v;
 
     s = obj->state;
-    fn_80073778(((AvModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->textureObjects, s.unk_C);
+    gx_cache_load_tex_obj(((AvModel *)effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
-    scale = 2.0f * lbl_1_bss_85290;
-    v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
+    scale = 2.0f * bg_noise_level;
+    v = (((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
     mtx[1][0] = 0.0f;
     mtx[1][1] = v;
     mtx[1][2] = 0.0f;
-    fn_80073A58(s.unk_1C, mtx, 1);
+    gx_cache_set_ind_tex_mtx(s.ind_mtx, mtx, 1);
 
-    fn_800745A4(s.unk_4, 1, 4, 0x3c, 0, 0x7d);
-    fn_800738E0(s.unk_10, s.unk_4, s.unk_C);
-    fn_800739E0(s.unk_10, 0, 0);
-    fn_80073D60(0, s.unk_10, 1, 0, s.unk_1C);
+    gx_cache_set_tex_coord_gen2(s.tex_coord, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_ind_tex_order(s.ind_stage, s.tex_coord, s.tex_map);
+    gx_cache_set_ind_tex_coord_scale(s.ind_stage, 0, 0);
+    gx_cache_set_tev_ind_warp(0, s.ind_stage, 1, 0, s.ind_mtx);
 
-    s.unk_10++;
-    s.unk_4++;
-    s.unk_1C++;
+    s.ind_stage++;
+    s.tex_coord++;
+    s.ind_mtx++;
     obj->state = s;
 }
 
-extern void lbl_8006D91C(s16 arg0);
+extern void mathutil_mtxA_from_rotate_z(s16 angle);
 
 
-void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
+void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
     s32 j;
     Vec3 *offset;
     u32 value;
@@ -670,8 +670,8 @@ void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
             model = flare->object->models->lods->model;
             j = flare->count[i];
             while (j > 0) {
-                lbl_8006D91C(((4.0f * j) / flare->count[i] * 65536.0f));
-                lbl_8006E1F0(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
+                mathutil_mtxA_from_rotate_z(((4.0f * j) / flare->count[i] * 65536.0f));
+                mathutil_mtxA_tf_vec_xyz(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
                 j--;
                 offset++;
             }
@@ -679,7 +679,7 @@ void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
     }
 }
 
-void fn_1_103F10(CourseFlare *flare) {
+void sun_flare_exit(CourseFlare *flare) {
     s32 i;
     CourseFlarePeek *peek;
 
@@ -690,26 +690,26 @@ void fn_1_103F10(CourseFlare *flare) {
     }
 }
 
-typedef void (*Fn103FCC)(void *);
+typedef void (*OrdTblCallback)(void *);
 
-typedef struct Fn1_103F58_Object {
+typedef struct OrdTblCallbackNode {
     u8 pad0[4];
-    Fn103FCC callback;
+    OrdTblCallback callback;
     void *context;
-} Fn1_103F58_Object;
+} OrdTblCallbackNode;
 
-extern Fn1_103F58_Object *ord_tbl_alloc_node(s32 arg0);
-extern void ord_tbl_insert_node(void *arg0, Fn1_103F58_Object *arg1);
+extern OrdTblCallbackNode *ord_tbl_alloc_node(s32 size);
+extern void ord_tbl_insert_node(void *tblEntry, OrdTblCallbackNode *newNode);
 
-void fn_1_103F58(CourseFlare *flare) {
+void sun_flare_draw(CourseFlare *flare) {
     void *value;
-    Fn1_103F58_Object *object;
+    OrdTblCallbackNode *object;
 
     if (flare->object != NULL) {
         value = ord_tbl_get_entry(0);
         object = ord_tbl_alloc_node(12);
         if (object != 0) {
-            object->callback = fn_1_103FCC;
+            object->callback = sun_flare_draw_node;
             object->context = flare;
             ord_tbl_insert_node(value, object);
         }
@@ -722,480 +722,478 @@ void fn_1_103F58(CourseFlare *flare) {
 
 extern s32 project_z_to_depth24(f32);
 extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
-extern void lbl_8006D7B0(void);
+extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_56298(f32, f32, f32, f32);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_mul_color(f32, f32, f32, f32);
+extern void objput_set_add_color(f32, f32, f32, f32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern void fn_80072B7C(u8);
+extern void gx_cache_set_alpha_update(u8);
 
 
-void fn_1_103FCC(void *arg0) {
-    f32 v4;
-    f32 v5;
-    f32 v7;
-    f32 v8;
-    f32 v10;
-    f32 v11;
-    f32 v12;
-    s32 v19;
-    f32 *v20;
-    PeekZPoint *v21;
-    f32 v22;
-    f32 v23;
-    f32 v24;
-    Vec3 *v25;
-    s32 v27;
-    Vec3 *v28;
-    Vec3 *v29;
-    f32 v35;
-    f32 v37;
-    f32 v38;
-    s32 v39;
-    f32 *v41;
-    f32 v42;
-    f32 v46;
-    f32 v45;
-    f32 v43;
-    f32 v48;
-    f32 v59;
-    f32 v60;
-    f32 v61;
-    f32 v62;
-    f32 v63;
-    f32 v66;
-    f32 v67;
-    struct { u32 a[12]; } loc_40;
-    struct { f32 a[7]; } loc_24;
-    Vec3 loc_18;
-    f32 loc_14;
-    f32 loc_10;
-    f32 loc_C;
-    f32 loc_8;
-    s32 t11;
-    AvModel *v64;
-    s32 v54;
-    s32 v51;
-    CourseObject *v1;
-    s32 v65;
-    AvModel *v49;
-    AvModel *v3;
-    s32 v50;
-    f32 v57;
-    f32 v14;
-    f32 v15;
-    f32 v40;
-    f32 v47;
-    f32 v36;
-    f32 v6;
-    f32 v44;
-    f32 *v18;
-    Vec3 *v26;
-    s32 t0;
+void sun_flare_draw_node(void *ord_node) {
+    f32 zero;
+    f32 unit;
+    f32 view_z;
+    f32 scratch_value;
+    f32 inv_z;
+    f32 proj_y;
+    f32 proj_x;
+    s32 remaining;
+    f32 *vis;
+    PeekZPoint *peek_point;
+    f32 prev_vis;
+    f32 prev_vis_opaque;
+    f32 prev_vis_hidden;
+    Vec3 *points;
+    s32 point_count;
+    Vec3 *offset;
+    Vec3 *point;
+    f32 near_margin;
+    f32 min_visibility;
+    f32 count_scale;
+    s32 sample;
+    f32 *vis_ptr;
+    f32 view_len;
+    f32 limit_low;
+    f32 intensity_clamped;
+    f32 limit_high;
+    f32 angle_base;
+    f32 angle_offset;
+    f32 size_base;
+    f32 size;
+    f32 halo_angle_range;
+    f32 halo_angle_base;
+    f32 max_intensity;
+    f32 halo_size;
+    struct { u32 a[12]; } mtx;
+    struct { f32 a[7]; } proj_params;
+    Vec3 view_pos;
+    f32 fovy;
+    f32 aspect;
+    f32 near_z;
+    f32 far_z;
+    s32 sun_depth;
+    AvModel *halo_model;
+    s32 angle_acc;
+    s32 ray_count;
+    CourseObject *object;
+    s32 halo_angle;
+    AvModel *ray_model;
+    AvModel *sun_model;
+    s32 angle;
+    f32 vis_value;
+    f32 screen_x;
+    f32 screen_y;
+    f32 visibility_sum;
+    f32 ray_dim;
+    f32 near_scale;
+    f32 inv_proj_y;
+    f32 intensity;
+    f32 *visibility;
+    Vec3 *offsets;
+    s32 view;
     CourseFlare *flare;
     PeekZNode *node;
 
-    t0 = fn_1_5910();
-    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
-    flare = ((Fn1_103F58_Object *)arg0)->context;
-    v1 = flare->object;
-    v3 = v1->models->lods->model;
-    lbl_8006DCA4();
-    lbl_8006E0A4(&v1->pos);
-    mathutil_mtxA_rotate_z(v1->rot_z);
-    mathutil_mtxA_rotate_y(v1->rot_y);
-    mathutil_mtxA_rotate_x(v1->rot_x);
-    lbl_8006E13C(&v1->scale);
-    lbl_8006E0A4(&v3->center);
-    v4 = 0.0f;
-    fn_1_56298(v4, v4, v4, v4);
-    GXGetProjectionv((f32 *)&loc_24);
-    v5 = 1.0f;
-    v6 = v5 / loc_24.a[3];
-    v7 = mathutilData->mtxA[2][3];
-    psvec_set(&loc_18, v7, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-    if (!(v7 >= -loc_C)) {
-        v10 = v5 / v7;
-        v11 = (loc_18.y * loc_24.a[3]);
-        v12 = (v10 * (loc_18.x * loc_24.a[1]));
-        node = &flare->peek[t0].node;
-        v14 = loc_24.a[2] + v12;
-        v15 = loc_24.a[4] + v10 * v11;
-        t11 = project_z_to_depth24(v7 + v3->radius);
-        v21 = node->points;
-        v18 = flare->visibility[t0];
-        v20 = v18;
-        for (v19 = flare->count[t0]; v19 > 0; v19--) {
-            if (v21->depth > t11) {
-                v22 = *v20;
-                v8 = 0.5f;
-                *v20 = v22 + v8 * (flare->target[t0] - v22);
-            } else if (v21->alpha == 255) {
-                v23 = *v20;
-                v8 = 0.5f;
-                *v20 = v23 + v8 * (-0.1f - v23);
+    view = camera_get_current_view();
+    get_perspective(&fovy, &aspect, &near_z, &far_z);
+    flare = ((OrdTblCallbackNode *)ord_node)->context;
+    object = flare->object;
+    sun_model = object->models->lods->model;
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate(&object->pos);
+    mathutil_mtxA_rotate_z(object->rot_z);
+    mathutil_mtxA_rotate_y(object->rot_y);
+    mathutil_mtxA_rotate_x(object->rot_x);
+    mathutil_mtxA_scale(&object->scale);
+    mathutil_mtxA_translate(&sun_model->center);
+    zero = 0.0f;
+    objput_set_add_color(zero, zero, zero, zero);
+    GXGetProjectionv((f32 *)&proj_params);
+    unit = 1.0f;
+    inv_proj_y = unit / proj_params.a[3];
+    view_z = mathutilData->mtxA[2][3];
+    psvec_set(&view_pos, view_z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    if (!(view_z >= -near_z)) {
+        inv_z = unit / view_z;
+        proj_y = (view_pos.y * proj_params.a[3]);
+        proj_x = (inv_z * (view_pos.x * proj_params.a[1]));
+        node = &flare->peek[view].node;
+        screen_x = proj_params.a[2] + proj_x;
+        screen_y = proj_params.a[4] + inv_z * proj_y;
+        sun_depth = project_z_to_depth24(view_z + sun_model->radius);
+        peek_point = node->points;
+        visibility = flare->visibility[view];
+        vis = visibility;
+        for (remaining = flare->count[view]; remaining > 0; remaining--) {
+            if (peek_point->depth > sun_depth) {
+                prev_vis = *vis;
+                scratch_value = 0.5f;
+                *vis = prev_vis + scratch_value * (flare->target[view] - prev_vis);
+            } else if (peek_point->alpha == 255) {
+                prev_vis_opaque = *vis;
+                scratch_value = 0.5f;
+                *vis = prev_vis_opaque + scratch_value * (-0.1f - prev_vis_opaque);
             } else {
-                v24 = *v20;
-                v8 = 0.5f;
-                *v20 = v24 + v8 * (-0.1f - v24);
+                prev_vis_hidden = *vis;
+                scratch_value = 0.5f;
+                *vis = prev_vis_hidden + scratch_value * (-0.1f - prev_vis_hidden);
             }
-            v20++;
-            v21++;
+            vis++;
+            peek_point++;
         }
-        v25 = flare->points[t0];
-        v26 = flare->offsets[t0];
-        v27 = flare->count[t0];
-        v28 = v26;
-        v29 = v25;
-        for (v19 = v27; v19 > 0; v19--) {
-            *v29 = loc_18;
-            v29->x += v28->x;
-            v29->y += v28->y;
-            v28++;
-            v29++;
+        points = flare->points[view];
+        offsets = flare->offsets[view];
+        point_count = flare->count[view];
+        offset = offsets;
+        point = points;
+        for (remaining = point_count; remaining > 0; remaining--) {
+            *point = view_pos;
+            point->x += offset->x;
+            point->y += offset->y;
+            offset++;
+            point++;
         }
-        project_points_to_screen(flare->count[t0], v25, node->points);
+        project_points_to_screen(flare->count[view], points, node->points);
         peek_z_add_node(node);
-        lbl_8006D7B0();
-        lbl_8006DB74(&loc_40);
-        v35 = 1.0f;
-        v36 = -(v35 + loc_C) / loc_18.z;
-        lbl_8006D758();
-        lbl_8006E14C(v36);
-        lbl_8006DFC4(&loc_40);
-        v40 = 0.0f;
-        v41 = v18;
-        psvec_set(&loc_18, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-        lbl_8006DAEC();
-        v38 = flare->count[t0];
-        v37 = v40;
-        for (v39 = v38; v39 > 0; v39--) {
-            v8 = *v41;
-            if (v8 < v37) {
+        mathutil_mtxA_set_3x3_identity();
+        mathutil_mtxA_to_mtx(&mtx);
+        near_margin = 1.0f;
+        near_scale = -(near_margin + near_z) / view_pos.z;
+        mathutil_mtxA_from_identity();
+        mathutil_mtxA_scale_uniform(near_scale);
+        mathutil_mtxA_mult_right(&mtx);
+        visibility_sum = 0.0f;
+        vis_ptr = visibility;
+        psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+        mathutil_mtxA_push();
+        count_scale = flare->count[view];
+        min_visibility = visibility_sum;
+        for (sample = count_scale; sample > 0; sample--) {
+            scratch_value = *vis_ptr;
+            if (scratch_value < min_visibility) {
             } else {
-                v40 += v8;
+                visibility_sum += scratch_value;
             }
-            v41++;
+            vis_ptr++;
         }
-        v38 = 2.0f / v38;
-        v40 *= v38;
-        v40 -= 0.8f;
-        v42 = loc_18.x;
-        v43 = loc_18.y;
-        v46 = loc_18.z;
-        v42 = lbl_8006D0B4(mathutil_sum_of_sq_3(v42, v43, v46));
-        v43 = 1.0f;
-        v44 = v40 * (-loc_18.z / v42);
-        v45 = v44;
-        if (v44 > v43) {
-            v45 = v43;
+        count_scale = 2.0f / count_scale;
+        visibility_sum *= count_scale;
+        visibility_sum -= 0.8f;
+        view_len = view_pos.x;
+        limit_high = view_pos.y;
+        limit_low = view_pos.z;
+        view_len = mathutil_sqrt(mathutil_sum_of_sq_3(view_len, limit_high, limit_low));
+        limit_high = 1.0f;
+        intensity = visibility_sum * (-view_pos.z / view_len);
+        intensity_clamped = intensity;
+        if (intensity > limit_high) {
+            intensity_clamped = limit_high;
         } else {
-            v46 = 0.0f;
-            if (v44 < v46) v45 = v46;
+            limit_low = 0.0f;
+            if (intensity < limit_low) intensity_clamped = limit_low;
         }
-        v47 = 1.0f - 0.7f * v45;
-        fn_1_56000(1, 3, 0);
-        v8 = 8192.0f;
-        v48 = 24576.0f;
-        v49 = flare->model;
-        v50 = (v48 + v8 * (0.7f * v14 + v15));
-        lbl_8006DAEC();
-        v51 = flare->count[t0];
-        v54 = v51 << 16;
-        while (v51 > 0) {
-            v57 = *v18;
-            if (!(v57 <= 0.0f)) {
-                lbl_8006DAEC();
-                lbl_8006E0A4(v26);
-                v59 = v54 / flare->count[t0];
-                mathutil_mtxA_rotate_z((s32)(v50 + v59));
-                v8 = v47 * (v57 * (8.0f / flare->count[t0]));
-                fn_1_5621C(v8, v8, v8, 1.0f);
-                v60 = 0.2f;
-                v61 = v60 * (1.0f + v57);
-                v8 = (v6 * (v61 * -loc_18.z)) / (v49->radius * v36);
-                lbl_8006E14C(v8);
-                fn_80072B7C(0);
-                fn_80072558();
-                fn_1_556B8((void *)v49);
-                fn_80072B7C(1);
-                lbl_8006DB30();
+        ray_dim = 1.0f - 0.7f * intensity_clamped;
+        objput_set_z_mode(1, 3, 0);
+        scratch_value = 8192.0f;
+        angle_base = 24576.0f;
+        ray_model = flare->model;
+        angle = (angle_base + scratch_value * (0.7f * screen_x + screen_y));
+        mathutil_mtxA_push();
+        ray_count = flare->count[view];
+        angle_acc = ray_count << 16;
+        while (ray_count > 0) {
+            vis_value = *visibility;
+            if (!(vis_value <= 0.0f)) {
+                mathutil_mtxA_push();
+                mathutil_mtxA_translate(offsets);
+                angle_offset = angle_acc / flare->count[view];
+                mathutil_mtxA_rotate_z((s32)(angle + angle_offset));
+                scratch_value = ray_dim * (vis_value * (8.0f / flare->count[view]));
+                objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+                size_base = 0.2f;
+                size = size_base * (1.0f + vis_value);
+                scratch_value = (inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale);
+                mathutil_mtxA_scale_uniform(scratch_value);
+                gx_cache_set_alpha_update(0);
+                gxutil_load_pos_nrm_mtxA();
+                objput_draw_model_immediate((void *)ray_model);
+                gx_cache_set_alpha_update(1);
+                mathutil_mtxA_pop();
             }
-            v54 -= 0x10000;
-            v51--;
-            v18++;
-            v26++;
+            angle_acc -= 0x10000;
+            ray_count--;
+            visibility++;
+            offsets++;
         }
-        lbl_8006DB30();
-        v8 = 1.0f;
-        fn_1_5621C(v8, v8, v8, v8);
-        fn_1_56000(1, 3, 1);
-        v8 = 0.5f * v15;
-        v62 = 4096.0f;
-        v63 = 24576.0f;
-        v64 = flare->model;
-        v65 = (v63 + v62 * (v14 + v8));
-        if (v44 > 0.0f) {
-            fn_1_56000(1, 3, 0);
-            mathutil_mtxA_rotate_z((s16)v65);
-            v66 = 1.0f;
-            v8 = v44;
-            if (v44 > v66) v8 = v66;
-            fn_1_5621C(v8, v8, v8, 1.0f);
-            v67 = 4.0f;
-            v8 = v67 * -loc_18.z;
-            v8 *= v6;
-            v8 /= (v64->radius * v36);
-            lbl_8006E14C(v8);
-            fn_80072B7C(0);
-            fn_80072558();
-            fn_1_556B8((void *)v64);
-            fn_80072B7C(1);
-            v8 = 1.0f;
-            fn_1_5621C(v8, v8, v8, v8);
-            fn_1_56000(1, 3, 1);
+        mathutil_mtxA_pop();
+        scratch_value = 1.0f;
+        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_z_mode(1, 3, 1);
+        scratch_value = 0.5f * screen_y;
+        halo_angle_range = 4096.0f;
+        halo_angle_base = 24576.0f;
+        halo_model = flare->model;
+        halo_angle = (halo_angle_base + halo_angle_range * (screen_x + scratch_value));
+        if (intensity > 0.0f) {
+            objput_set_z_mode(1, 3, 0);
+            mathutil_mtxA_rotate_z((s16)halo_angle);
+            max_intensity = 1.0f;
+            scratch_value = intensity;
+            if (intensity > max_intensity) scratch_value = max_intensity;
+            objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+            halo_size = 4.0f;
+            scratch_value = halo_size * -view_pos.z;
+            scratch_value *= inv_proj_y;
+            scratch_value /= (halo_model->radius * near_scale);
+            mathutil_mtxA_scale_uniform(scratch_value);
+            gx_cache_set_alpha_update(0);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate((void *)halo_model);
+            gx_cache_set_alpha_update(1);
+            scratch_value = 1.0f;
+            objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+            objput_set_z_mode(1, 3, 1);
         }
-        lbl_8006DB30();
+        mathutil_mtxA_pop();
     }
 }
 
-void fn_1_104710(void) {
-    fn_1_10688C();
+void starter_init(void) {
+    starter_load_compo();
 }
 
 #include "mathutil_lc.h"
-extern void fn_1_103B00();
-extern void *ord_tbl_get_entry(s32 arg0);
-extern void fn_1_103FCC(void *);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
+extern void bg_noise_setup_tev();
+extern void *ord_tbl_get_entry(s32 index);
+extern void sun_flare_draw_node(void *);
+extern void starter_load_compo(void);
+extern void starter_free_compo(void);
 #ifdef __MWERKS__
-extern void avline_set_zmode(s32 arg0);
+extern void avline_set_line_width(s32 line_width);
 #else
-extern void avline_set_zmode(u8 arg0);
+extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void avline_queue_strip(u16 arg0, void *arg1);
-extern u8 lbl_1_bss_86EC4;
-extern void *lbl_1_data_3F284[2];
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSCancelThread(void *arg0);
-extern void fn_1_469BC(void);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
-extern u32 lbl_1_bss_85288[2];
+extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
+extern void avline_queue_seg_list(u16 n, void *src);
+extern u8 get_line_active;
+extern void *starter_compo_images[2];
+extern s32 OSIsThreadTerminated(void *thread);
+extern void OSCancelThread(void *thread);
+extern void load_cancel_all(void);
+extern void load_free_slot_at(s32 addr, s32 free_locked);
+extern u32 bg_common_marker_object_ids[2];
 
 
-extern s32 lbl_1_bss_85294;
+extern s32 starter_path_random;
 #include "mathutil_data.h"
 
-extern void fn_1_627C(int);
-extern void fn_1_862D4(s32, fn_1_104730_Vec *);
-extern void fn_1_8636C(s32, void *);
-extern u32 lbl_801A63C0;
-extern s32 fn_1_6514(s32);
-extern void fn_1_627C(int);
-void fn_1_104730(int index, int use_matrix);
+extern void camera_reset_viewport(int);
+extern void car_get_pos(s32, StarterVec *);
+extern void car_get_body_mtx(s32, void *);
+extern u32 game_rand_seed;
+extern s32 camera_get_view_kind(s32);
+extern void camera_reset_viewport(int);
+void starter_calc_path(int index, int use_matrix);
 
 // Start of the course: pick the camera pattern and reset every player's record.
-static void bg_common_start_records(void) {
+static void starter_reset(void) {
     s32 count;
-    fn_1_104730_Entry *rec;
+    StarterRecord *rec;
     s32 i;
 
-    u32 seed = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-    lbl_801A63C0 = seed;
-    lbl_1_bss_85294 = (seed >> 16) & 0x7FFF;
-    count = fn_1_58C4();
+    u32 seed = game_rand_seed * 0x676A4B6B + 0x33CB;
+    game_rand_seed = seed;
+    starter_path_random = (seed >> 16) & 0x7FFF;
+    count = camera_get_view_count();
     for (i = 0; i < count; i++) {
-        rec = &lbl_1_bss_85298[i];
-        if ((s16)fn_1_6514(i) == 1) {
-            fn_1_104730(i, 1);
-            fn_1_5948(i);
-            switch (lbl_1_bss_85294 % 2) {
+        rec = &starter_states[i];
+        if ((s16)camera_get_view_kind(i) == 1) {
+            starter_calc_path(i, 1);
+            camera_setup_view(i);
+            switch (starter_path_random % 2) {
             case 0:
-                rec->unk_82 = 600;
-                rec->unk_84 = 0;
-                rec->unk_86 = 0;
+                rec->rot_vel = 600;
+                rec->rot_accel = 0;
+                rec->rot_jerk = 0;
                 break;
             case 1:
             default:
-                rec->unk_82 = 0;
-                rec->unk_84 = 0;
-                rec->unk_86 = 0;
+                rec->rot_vel = 0;
+                rec->rot_accel = 0;
+                rec->rot_jerk = 0;
                 break;
             }
-            rec->unk_78 = -20.0f;
+            rec->angle = -20.0f;
             { struct VecWords { u32 a, b, c; };
-              *(struct VecWords *)&rec->pos = *(struct VecWords *)&rec->near_; }
-            rec->unk_7F = 0;
-            fn_1_627C(i);
+              *(struct VecWords *)&rec->pos = *(struct VecWords *)&rec->start; }
+            rec->hidden = 0;
+            camera_reset_viewport(i);
         }
     }
 }
 
-void fn_1_104730(int index, int use_matrix) {
-    static const fn_1_104730_Vec default_pos = { 0.0f, 0.0f, 0.0f };
-    static const fn_1_104730_Basis default_basis = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f } };
-    static const f32 near_dir = 1040.0f;
+void starter_calc_path(int index, int use_matrix) {
+    static const StarterVec default_pos = { 0.0f, 0.0f, 0.0f };
+    static const StarterBasis default_basis = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f } };
+    static const f32 start_far_dir = 1040.0f;
     static const f32 mid_up = 9.5f;
     static const f32 mid_dir = 40.0f;
-    static const f32 near_up = 29.5f;
-    static const f32 far_dir = 140.0f;
-    static const f32 far_up = 109.5f;
+    static const f32 start_high_up = 29.5f;
+    static const f32 end_dir = 140.0f;
+    static const f32 end_up = 109.5f;
     u32 id;
-    fn_1_104730_Entry *entry;
-    s32 mode;
-    fn_1_104730_Vec pos;
+    StarterRecord *state;
+    s32 car;
+    StarterVec pos;
     f32 a;
     f32 b;
 
     id = index;
-    fn_1_5948(index);
-    mode = camera_get_mode();
-    entry = &lbl_1_bss_85298[index];
-    if (mode == -1) {
+    camera_setup_view(index);
+    car = camera_get_current_view_car();
+    state = &starter_states[index];
+    if (car == -1) {
         pos = default_pos;
-        entry->basis = default_basis;
-        lbl_8006D784(entry->unk_48);
+        state->basis = default_basis;
+        mathutil_mtx_from_identity(state->mtx);
     } else {
-        lbl_8006DAEC();
-        fn_1_862D4(mode, &pos);
+        mathutil_mtxA_push();
+        car_get_pos(car, &pos);
         if (use_matrix != 0) {
             f32 zero;
-            fn_1_8636C(mode, lbl_801A6D00->mtxA);
+            car_get_body_mtx(car, av_system_mathutil_data->mtxA);
             zero = 0.0f;
             mathutilData->mtxA[0][3] = zero;
             mathutilData->mtxA[1][3] = zero;
             mathutilData->mtxA[2][3] = zero;
-            entry->basis.dir.x = -lbl_801A6D00->mtxA[0][2];
-            entry->basis.dir.y = -lbl_801A6D00->mtxA[1][2];
-            entry->basis.dir.z = -lbl_801A6D00->mtxA[2][2];
-            entry->basis.up.x = lbl_801A6D00->mtxA[0][1];
-            entry->basis.up.y = lbl_801A6D00->mtxA[1][1];
-            entry->basis.up.z = lbl_801A6D00->mtxA[2][1];
-            lbl_8006DB74(entry->unk_48);
+            state->basis.dir.x = -av_system_mathutil_data->mtxA[0][2];
+            state->basis.dir.y = -av_system_mathutil_data->mtxA[1][2];
+            state->basis.dir.z = -av_system_mathutil_data->mtxA[2][2];
+            state->basis.up.x = av_system_mathutil_data->mtxA[0][1];
+            state->basis.up.y = av_system_mathutil_data->mtxA[1][1];
+            state->basis.up.z = av_system_mathutil_data->mtxA[2][1];
+            mathutil_mtxA_to_mtx(state->mtx);
         }
-        lbl_8006DB30();
+        mathutil_mtxA_pop();
     }
 
-    switch (lbl_1_bss_85294 % 2) {
+    switch (starter_path_random % 2) {
     case 0:
-        a = near_dir;
+        a = start_far_dir;
         b = mid_up;
         break;
     case 1:
     default:
         a = mid_dir;
-        b = near_up;
+        b = start_high_up;
         break;
     }
 
-    entry->near_.x = pos.x + entry->basis.dir.x * a + entry->basis.up.x * b;
-    entry->near_.y = pos.y + entry->basis.dir.y * a + entry->basis.up.y * b;
-    entry->near_.z = pos.z + entry->basis.dir.z * a + entry->basis.up.z * b;
-    entry->mid.x = pos.x + mid_dir * entry->basis.dir.x + mid_up * entry->basis.up.x;
-    entry->mid.y = pos.y + mid_dir * entry->basis.dir.y + mid_up * entry->basis.up.y;
-    entry->mid.z = pos.z + mid_dir * entry->basis.dir.z + mid_up * entry->basis.up.z;
-    a = far_dir;
-    b = far_up;
-    entry->far_.x = pos.x + entry->basis.dir.x * a + entry->basis.up.x * b;
-    entry->far_.y = pos.y + entry->basis.dir.y * a + entry->basis.up.y * b;
-    entry->far_.z = pos.z + entry->basis.dir.z * a + entry->basis.up.z * b;
-    fn_1_627C(id);
+    state->start.x = pos.x + state->basis.dir.x * a + state->basis.up.x * b;
+    state->start.y = pos.y + state->basis.dir.y * a + state->basis.up.y * b;
+    state->start.z = pos.z + state->basis.dir.z * a + state->basis.up.z * b;
+    state->mid.x = pos.x + mid_dir * state->basis.dir.x + mid_up * state->basis.up.x;
+    state->mid.y = pos.y + mid_dir * state->basis.dir.y + mid_up * state->basis.up.y;
+    state->mid.z = pos.z + mid_dir * state->basis.dir.z + mid_up * state->basis.up.z;
+    a = end_dir;
+    b = end_up;
+    state->end.x = pos.x + state->basis.dir.x * a + state->basis.up.x * b;
+    state->end.y = pos.y + state->basis.dir.y * a + state->basis.up.y * b;
+    state->end.z = pos.z + state->basis.dir.z * a + state->basis.up.z * b;
+    camera_reset_viewport(id);
 }
 
-extern void fn_1_103B00();
-extern void *ord_tbl_get_entry(s32 arg0);
-extern void fn_1_103FCC(void *);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
+extern void bg_noise_setup_tev();
+extern void *ord_tbl_get_entry(s32 index);
+extern void sun_flare_draw_node(void *);
+extern void starter_load_compo(void);
+extern void starter_free_compo(void);
 #ifdef __MWERKS__
-extern void avline_set_zmode(s32 arg0);
+extern void avline_set_line_width(s32 line_width);
 #else
-extern void avline_set_zmode(u8 arg0);
+extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void avline_queue_strip(u16 arg0, void *arg1);
-extern u8 lbl_1_bss_86EC4;
-extern void *lbl_1_data_3F284[2];
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSCancelThread(void *arg0);
-extern void fn_1_469BC(void);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
-extern u32 lbl_1_bss_85288[2];
+extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
+extern void avline_queue_seg_list(u16 n, void *src);
+extern u8 get_line_active;
+extern void *starter_compo_images[2];
+extern s32 OSIsThreadTerminated(void *thread);
+extern void OSCancelThread(void *thread);
+extern void load_cancel_all(void);
+extern void load_free_slot_at(s32 addr, s32 free_locked);
+extern u32 bg_common_marker_object_ids[2];
 
 #ifndef GAME_MAIN_REL_BG_COMMON_TYPES_H
 #define GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
-extern u32 lbl_801A63C0;
-extern s16 fn_1_3F0C8(void);
-extern s32 fn_1_6514(s32);
-extern u32 fn_1_864E8(s32);
-extern s32 fn_1_F2F34(void);
-extern u8 lbl_1_bss_6F239;
-extern void fn_1_104730(int, int);
-extern void fn_1_627C(int);
-extern void fn_1_106D30(void);
+extern u32 game_rand_seed;
+extern s16 game_get_submode(void);
+extern s32 camera_get_view_kind(s32);
+extern u32 car_get_flags(s32);
+extern s32 replay_is_playing(void);
+extern u8 sound_starter_se_played;
+extern void starter_calc_path(int, int);
+extern void camera_reset_viewport(int);
+extern void starter_compo_read_done_callback(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
-void Starter(void *arg0, f32 arg1) {
-    s32 count;
-    fn_1_104730_Entry *rec;
-    s32 i;
-    s32 count2;
+void Starter(void *countdown, f32 unused_value) {
+    StarterRecord *rec;
+    s32 view_count;
     s32 j;
     u8 phase;
     s32 elapsed, span, rest;
-    s16 t11;
+    s16 compo_frame;
     u16 frame;
     u16 now;
 
-    frame = *(u16 *)arg0;
-    lbl_1_bss_854B8.unk_C = frame;
+    frame = *(u16 *)countdown;
+    start_gate_state.countdown_frame = frame;
     if (frame == 420) {
-        bg_common_start_records();
+        starter_reset();
     }
-    count2 = fn_1_58C4();
-    for (j = 0; j < count2; j++) {
+    view_count = camera_get_view_count();
+    for (j = 0; j < view_count; j++) {
         s32 bounds[5] = { 420, 360, 300, 40, 0 };
-        rec = &lbl_1_bss_85298[j];
-        if (rec->unk_7F == 0 && (s16)fn_1_6514(j) == 1 && fn_1_F2F34() == 0) {
-            now = *(u16 *)arg0;
+        rec = &starter_states[j];
+        if (rec->hidden == 0 && (s16)camera_get_view_kind(j) == 1 && replay_is_playing() == 0) {
+            now = *(u16 *)countdown;
             for (phase = 0; phase < 5; phase++) {
                 if (now > bounds[phase]) break;
             }
-            fn_1_5948(j);
-            if ((fn_1_864E8(camera_get_mode()) & 0x8000) == 0) {
-                if ((lbl_1_bss_3C30.unk_0 & 0x100) != 0 && fn_1_3F0C8() == 40)
-                    fn_1_104730(j, 1);
+            camera_setup_view(j);
+            if ((car_get_flags(camera_get_current_view_car()) & 0x8000) == 0) {
+                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == 40)
+                    starter_calc_path(j, 1);
                 else
-                    fn_1_104730(j, 0);
+                    starter_calc_path(j, 0);
             }
-            fn_1_627C(j);
+            camera_reset_viewport(j);
             span = bounds[phase - 1] - bounds[phase];
-            elapsed = *(u16 *)arg0 - bounds[phase];
+            elapsed = *(u16 *)countdown - bounds[phase];
             rest = span - elapsed;
             switch (phase) {
             case 1:
-                rec->pos[0] = (rec->near_.x * elapsed + rec->mid.x * rest) / span;
-                rec->pos[1] = (rec->near_.y * elapsed + rec->mid.y * rest) / span;
-                rec->pos[2] = (rec->near_.z * elapsed + rec->mid.z * rest) / span;
-                rec->unk_80 = rec->unk_82 * elapsed + (elapsed * (rec->unk_84 * elapsed)) / 2 + (elapsed * (elapsed * (rec->unk_86 * elapsed))) / 6;
+                rec->pos[0] = (rec->start.x * elapsed + rec->mid.x * rest) / span;
+                rec->pos[1] = (rec->start.y * elapsed + rec->mid.y * rest) / span;
+                rec->pos[2] = (rec->start.z * elapsed + rec->mid.z * rest) / span;
+                rec->rot_y = rec->rot_vel * elapsed + (elapsed * (rec->rot_accel * elapsed)) / 2 + (elapsed * (elapsed * (rec->rot_jerk * elapsed))) / 6;
                 break;
             case 2:
                 rec->pos[0] = rec->mid.x;
                 rec->pos[1] = rec->mid.y;
                 rec->pos[2] = rec->mid.z;
-                rec->unk_78 = (-20.0f * elapsed + 15.0f * rest) / span;
-                if (lbl_1_bss_6F239 == 0) {
+                rec->angle = (-20.0f * elapsed + 15.0f * rest) / span;
+                if (sound_starter_se_played == 0) {
                     sound_se_play(0xA9091800);
-                    lbl_1_bss_6F239 = 1;
+                    sound_starter_se_played = 1;
                 }
                 break;
             case 3:
@@ -1204,32 +1202,32 @@ void Starter(void *arg0, f32 arg1) {
                 rec->pos[2] = rec->mid.z;
                 break;
             case 4:
-                rec->pos[0] = (rec->mid.x * elapsed + rec->far_.x * rest) / span;
-                rec->pos[1] = (rec->mid.y * elapsed + rec->far_.y * rest) / span;
-                rec->pos[2] = (rec->mid.z * elapsed + rec->far_.z * rest) / span;
-                rec->unk_80 = rec->unk_82 * rest + (rest * (rec->unk_84 * rest)) / 2 + (rest * (rest * (rec->unk_86 * rest))) / 6;
+                rec->pos[0] = (rec->mid.x * elapsed + rec->end.x * rest) / span;
+                rec->pos[1] = (rec->mid.y * elapsed + rec->end.y * rest) / span;
+                rec->pos[2] = (rec->mid.z * elapsed + rec->end.z * rest) / span;
+                rec->rot_y = rec->rot_vel * rest + (rest * (rec->rot_accel * rest)) / 2 + (rest * (rest * (rec->rot_jerk * rest))) / 6;
                 sound_se_play(0xA9091900);
                 break;
             }
-            now = *(u16 *)arg0;
-            rec->unk_7E = now / 60;
-            rec->unk_7C = now;
+            now = *(u16 *)countdown;
+            rec->seconds_left = now / 60;
+            rec->timer = now;
             if (phase == 4) {
-                fn_1_5948(j);
-                lbl_8006DCA4();
-                if (test_sphere_in_frustum(rec, 5.0f) == 0) rec->unk_7F = 1;
-                fn_1_627C(j);
+                camera_setup_view(j);
+                mathutil_mtxA_from_mtxB();
+                if (test_sphere_in_frustum(rec, 5.0f) == 0) rec->hidden = 1;
+                camera_reset_viewport(j);
             }
         }
     }
-    if (lbl_1_bss_854C8 == 1) {
+    if (starter_compo_state == 1) {
         s16 index;
-        void *dest = (void *)lbl_1_bss_85284;
-        t11 = 178 - (lbl_1_bss_854B8.unk_C - 60) / 2;
-        index = t11 < 0 ? 0 : t11 > 209 ? 209 : t11;
-        DCInvalidateRange(dest, lbl_1_bss_854CC[index]);
-        ARQPostRequest(&lbl_1_bss_85814, 0, 1, 1, lbl_1_bss_85834[index],
-            lbl_1_bss_85284, lbl_1_bss_854CC[index], (ARQCallback)fn_1_106D30);
+        void *dest = (void *)starter_compo_jpeg;
+        compo_frame = 178 - (start_gate_state.countdown_frame - 60) / 2;
+        index = compo_frame < 0 ? 0 : compo_frame > 209 ? 209 : compo_frame;
+        DCInvalidateRange(dest, starter_compo_sizes[index]);
+        ARQPostRequest(&starter_compo_arq_request, 0, 1, 1, starter_compo_aram_addrs[index],
+            starter_compo_jpeg, starter_compo_sizes[index], (ARQCallback)starter_compo_read_done_callback);
     }
 }
 
@@ -1240,14 +1238,14 @@ typedef struct { f32 x, y, z; } Vec;
 
 #include "game/game_main.h"
 
-extern u32 camera_get_status(void);
+extern u32 camera_get_current_view_kind(void);
 extern void light_apply_set(u16 index);
-extern s32 fn_1_F2F34(void);
+extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_560F0(s32, void *);
-extern void fn_80077BBC(s32);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_tex_mtx(s32, void *);
+extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
     Vec pos;            /* 0x00 (0) */
     u8 pad_0C[0x3C];
@@ -1268,285 +1266,284 @@ enum {
 };
 
 void StarterDisp(void) {
-    Vec *p_lbl_1_data_3F2EC;
-    ClothBoxFace *p_lbl_1_data_3F28C;
-    AvModelArchive **p_lbl_1_bss_38460;
+    Vec *vertices;
+    StarterBoxFace *face;
+    AvModelArchive **models;
     StarterState *state;
-    s32 v3;
-    s32 v19;
+    s32 is_four_view;
+    s32 pass;
     s32 i;
     Vec loc[4];
-    ClothBoxVertex *v4, *v5, *v6, *v9;
 
-    state = (StarterState *)((u8 *)lbl_1_bss_85298 + fn_1_5910() * 136);
-    v3 = 0;
-    if (state->hidden == 0 && (s16)camera_get_status() == 1) {
-    switch (fn_1_F2F34()) {
+    state = (StarterState *)((u8 *)starter_states + camera_get_current_view() * 136);
+    is_four_view = 0;
+    if (state->hidden == 0 && (s16)camera_get_current_view_kind() == 1) {
+    switch (replay_is_playing()) {
     case 0:
-    if ((u32)fn_1_58C4() == 4) v3 = 1;
+    if ((u32)camera_get_view_count() == 4) is_four_view = 1;
     light_apply_set(0);
-    lbl_8006DCA4();
-    lbl_8006E0A4(&state->pos);
+    mathutil_mtxA_from_mtxB();
+    mathutil_mtxA_translate(&state->pos);
     mathutil_mtxA_rotate_y(state->rot_y);
-    lbl_8006DFC4(state->mtx);
-    fn_80072558();
-    fn_800724C8();
-    fn_8007245C(512);
-    fn_80073678(1);
-    fn_800734A8(0, 255, 255, 255);
-    fn_80072EDC(0, 4);
-    fn_800728A8(1, 0, 1, 0);
-    fn_80074918(1, 7, 1);
-    fn_80072864(1);
+    mathutil_mtxA_mult_right(state->mtx);
+    gxutil_load_pos_nrm_mtxA();
+    gxutil_draw_noop();
+    gxutil_set_vtx_desc_direct(512);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_tev_order(0, 255, 255, 255);
+    gx_cache_set_tev_op(0, 4);
+    gx_cache_set_blend_mode(1, 0, 1, 0);
+    gx_cache_set_z_mode(1, 7, 1);
+    gx_cache_set_cull_mode(1);
     for (i = 0; i < 6; i++) {
-        p_lbl_1_data_3F28C = &lbl_1_data_3F28C[i];
-        p_lbl_1_data_3F2EC = (Vec *)lbl_1_data_3F2EC;
-        loc[0] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[0]];
-        loc[1] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[1]];
-        loc[2] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[2]];
-        loc[3] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[3]];
+        face = &starter_box_faces[i];
+        vertices = (Vec *)starter_box_vertices;
+        loc[0] = vertices[face->vtx[0]];
+        loc[1] = vertices[face->vtx[1]];
+        loc[2] = vertices[face->vtx[2]];
+        loc[3] = vertices[face->vtx[3]];
         GXBegin(128, 0, 4);
         GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
         GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
         GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
         GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
     }
-    fn_80072864(0);
-    fn_1_56000(1, 1, 1);
-    p_lbl_1_bss_38460 = lbl_1_bss_38460;
-    for (v19 = STARTER_PASS_NORMAL; v19 <= (v3 ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); v19++) {
-        lbl_8006DCA4();
-        lbl_8006E0A4(&state->pos);
+    gx_cache_set_cull_mode(0);
+    objput_set_z_mode(1, 1, 1);
+    models = scene_models;
+    for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
+        mathutil_mtxA_from_mtxB();
+        mathutil_mtxA_translate(&state->pos);
         mathutil_mtxA_rotate_y(state->rot_y);
-        lbl_8006DFC4(state->mtx);
-        if (v19 == STARTER_PASS_MIRRORED) {
-            lbl_8006E15C(-1.0f, 1.0f, 1.0f);
-            fn_80077BBC(1);
+        mathutil_mtxA_mult_right(state->mtx);
+        if (pass == STARTER_PASS_MIRRORED) {
+            mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
+            av_disp_set_cull_flip(1);
         }
-        lbl_8006DAEC();
-        if (v19 != STARTER_PASS_CENTER) {
-            if (v3 == 0 || v19 != STARTER_PASS_NORMAL) {
-                lbl_8006DBE4();
-                mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 300) << 16) / 300));
-                if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-                fn_80072558();
-                fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[1].model);
+        mathutil_mtxA_push();
+        if (pass != STARTER_PASS_CENTER) {
+            if (is_four_view == 0 || pass != STARTER_PASS_NORMAL) {
+                mathutil_mtxA_peek();
+                mathutil_mtxA_rotate_x((s16)(((game_frame_count % 300) << 16) / 300));
+                if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+                gxutil_load_pos_nrm_mtxA();
+                objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[1].model);
             }
-            lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 300) << 16) / 300));
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[2].model);
-            lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((s16)(-((lbl_801A66A0 % 100) << 16) / 100));
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[3].model);
-            lbl_8006DBE4();
-            mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 60) << 16) / 60));
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[4].model);
-            lbl_8006DBE4();
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[5].model);
+            mathutil_mtxA_peek();
+            mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 300) << 16) / 300));
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[2].model);
+            mathutil_mtxA_peek();
+            mathutil_mtxA_rotate_x((s16)(-((game_frame_count % 100) << 16) / 100));
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[3].model);
+            mathutil_mtxA_peek();
+            mathutil_mtxA_rotate_x((s16)(((game_frame_count % 60) << 16) / 60));
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[4].model);
+            mathutil_mtxA_peek();
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[5].model);
         }
-        if (v19 == STARTER_PASS_NORMAL) {
-            lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00->mtxA);
-            lbl_8006DBE4();
+        if (pass == STARTER_PASS_NORMAL) {
+            mathutil_mtxA_from_identity();
+            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+            mathutil_mtxA_peek();
             mathutil_mtxA_rotate_x((182.04445f * state->angle));
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
-        } else if (v19 == STARTER_PASS_CENTER) {
-            lbl_8006D758();
-            fn_1_560F0(0, lbl_801A6D00->mtxA);
-            lbl_8006DBE4();
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
+        } else if (pass == STARTER_PASS_CENTER) {
+            mathutil_mtxA_from_identity();
+            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+            mathutil_mtxA_peek();
             mathutil_mtxA_rotate_x((182.04445f * state->angle));
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[18].model);
-            lbl_8006DBE4();
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
+            mathutil_mtxA_peek();
             mathutil_mtxA_rotate_x((182.04445f * state->angle));
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[7].model);
-        } else if (v19 == STARTER_PASS_MIRRORED) {
-            lbl_8006D7F4(1.0f, 0.0f, 0.0f);
-            lbl_8006E15C(-1.0f, 1.0f, 1.0f);
-            fn_1_560F0(0, lbl_801A6D00->mtxA);
-            lbl_8006DBE4();
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
+        } else if (pass == STARTER_PASS_MIRRORED) {
+            mathutil_mtxA_from_translate_xyz(1.0f, 0.0f, 0.0f);
+            mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
+            objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
+            mathutil_mtxA_peek();
             mathutil_mtxA_rotate_x((182.04445f * state->angle));
-            if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
-            fn_80072558();
-            fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
+            if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
+            gxutil_load_pos_nrm_mtxA();
+            objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
         }
-        lbl_8006DB30();
-        if (v19 == STARTER_PASS_MIRRORED) fn_80077BBC(0);
+        mathutil_mtxA_pop();
+        if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
     }
-    fn_1_56000(1, 3, 1);
+    objput_set_z_mode(1, 3, 1);
     }
     }
 }
 
-// fn_1_105724: simple wrapper function calling fn_1_106B68
-void fn_1_105724(void) {
-    fn_1_106B68();
+// starter_exit: simple wrapper function calling starter_free_compo
+void starter_exit(void) {
+    starter_free_compo();
 }
 
-// Reset the shared background state to its initial sentinel and zero values.
-void fn_1_105744(void) {
-    lbl_1_bss_854B8.unk_C = -1;
-    lbl_1_bss_854B8.unk_0 = 0;
-    lbl_1_bss_854B8.unk_4 = 0;
-    lbl_1_bss_854B8.unk_8 = 0;
+// Resets the state of the start gate.
+void start_gate_init(void) {
+    start_gate_state.countdown_frame = -1;
+    start_gate_state.frame_object = 0;
+    start_gate_state.panel1_object = 0;
+    start_gate_state.panel2_object = 0;
 }
 
-// fn_1_105768: empty in retail (single blr).
-void fn_1_105768(void) {
+// start_gate_update: empty in retail (single blr).
+void start_gate_update(void) {
 }
 
-extern void fn_1_103B00();
-extern void *ord_tbl_get_entry(s32 arg0);
-extern void fn_1_103FCC(void *);
-extern void fn_1_10688C(void);
-extern void fn_1_106B68(void);
+extern void bg_noise_setup_tev();
+extern void *ord_tbl_get_entry(s32 index);
+extern void sun_flare_draw_node(void *);
+extern void starter_load_compo(void);
+extern void starter_free_compo(void);
 #ifdef __MWERKS__
-extern void avline_set_zmode(s32 arg0);
+extern void avline_set_line_width(s32 line_width);
 #else
-extern void avline_set_zmode(u8 arg0);
+extern void avline_set_line_width(u8 line_width);
 #endif
-extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void avline_queue_strip(u16 arg0, void *arg1);
-extern u8 lbl_1_bss_86EC4;
-extern void *lbl_1_data_3F284[2];
-extern s32 OSIsThreadTerminated(void *arg0);
-extern void OSCancelThread(void *arg0);
-extern void fn_1_469BC(void);
-extern void fn_1_466B0(s32 arg0, s32 arg1);
-extern u32 lbl_1_bss_85288[2];
+extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
+extern void avline_queue_seg_list(u16 n, void *src);
+extern u8 get_line_active;
+extern void *starter_compo_images[2];
+extern s32 OSIsThreadTerminated(void *thread);
+extern void OSCancelThread(void *thread);
+extern void load_cancel_all(void);
+extern void load_free_slot_at(s32 addr, s32 free_locked);
+extern u32 bg_common_marker_object_ids[2];
 
-struct Table10576C { u32 a[10]; };
-extern s16 fn_1_3F0C8(void);
-extern uintptr_t fn_1_86244(void);
-extern u8 fn_1_3F114(void);
-extern void *fn_1_8627C(s32);
+struct StartGateLapEntries { u32 a[10]; };
+extern s16 game_get_submode(void);
+extern uintptr_t car_get_bodies(void);
+extern u8 game_get_lap_count(void);
+extern void *car_get_progress(s32);
 
-typedef struct Fn10576CTarget {
+typedef struct StartGateProgress {
     u8 pad_000[0x11C];
-    s32 unk_11C;
-} Fn10576CTarget;
+    s32 line_cross_count;
+} StartGateProgress;
 
-void fn_1_10576C(void) {
-    CourseObject *v22;
-    BgCommonModels *p_lbl_1_bss_854B8;
-    CourseObject *v1;
-    s32 v0;
-    Fn10576CTarget *v7;
-    AvModel *v8;
-    AvTexture *v9;
-    CourseObject *v5;
-    AvModel *v10;
+void start_gate_update_view(void) {
+    CourseObject *panel2;
+    StartGateState *gate;
+    CourseObject *panel1;
+    s32 car;
+    StartGateProgress *progress;
+    AvModel *model;
+    AvTexture *texture;
+    CourseObject *frame_object;
+    AvModel *source;
     s32 i;
-    void *v4;
-    AvModel *v12;
-    AvTexture *v13;
-    s32 v11;
-    u32 v21;
-    struct Table10576C loc_8;
-    f32 v2;
-    f32 v3;
-    v0 = camera_get_mode();
-    p_lbl_1_bss_854B8 = (BgCommonModels *)&lbl_1_bss_854B8;
-    v1 = p_lbl_1_bss_854B8->unk_4;
-    if (v1 != 0) {
-        if (fn_1_3F0C8() == 39) {
-            v2 = 0.21f;
-            v1->motion->uv_scroll[1][0] = v2;
-            v1->motion->uv_scroll[1][1] = v2;
+    void *tex_objs;
+    AvModel *frame_model;
+    AvTexture *frame_texture;
+    s32 tex_index;
+    u32 index;
+    struct StartGateLapEntries lap_entries;
+    f32 slow_speed;
+    f32 normal_speed;
+    car = camera_get_current_view_car();
+    gate = (StartGateState *)&start_gate_state;
+    panel1 = gate->panel1_object;
+    if (panel1 != 0) {
+        if (game_get_submode() == 39) {
+            slow_speed = 0.21f;
+            panel1->motion->uv_scroll[1][0] = slow_speed;
+            panel1->motion->uv_scroll[1][1] = slow_speed;
         } else {
-            v3 = 0.25f;
-            v1->motion->uv_scroll[1][0] = v3;
-            v1->motion->uv_scroll[1][1] = v3;
+            normal_speed = 0.25f;
+            panel1->motion->uv_scroll[1][0] = normal_speed;
+            panel1->motion->uv_scroll[1][1] = normal_speed;
         }
     }
 #if VERSION == VERSION_JPN
-    /* GFZJ01 has no fn_1_86244 gate and no null check on the result. */
-    if (v0 == -1 || v0 < 0) return;
-    v7 = (Fn10576CTarget *)fn_1_8627C(v0);
+    /* GFZJ01 has no car_get_bodies gate and no null check on the result. */
+    if (car == -1 || car < 0) return;
+    progress = (StartGateProgress *)car_get_progress(car);
 #else
-    if (fn_1_86244() == 0) return;
-    if (v0 == -1 || v0 < 0) v0 = 0;
-    v7 = (Fn10576CTarget *)fn_1_8627C(v0);
-    if (v7 == 0) return;
+    if (car_get_bodies() == 0) return;
+    if (car == -1 || car < 0) car = 0;
+    progress = (StartGateProgress *)car_get_progress(car);
+    if (progress == 0) return;
 #endif
-    v1 = p_lbl_1_bss_854B8->unk_4;
-    if (v1 != 0) {
-        v8 = v1->models->lods->model;
-        v9 = (AvTexture *)(v8 + 1);
-        if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
-            v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
+    panel1 = gate->panel1_object;
+    if (panel1 != 0) {
+        model = panel1->models->lods->model;
+        texture = (AvTexture *)(model + 1);
+        if (game_get_lap_count() - 1 <= progress->line_cross_count && game_get_lap_count() != 0)
+            source = scene_models[SCENE_MODELS_RACE]->entries[12].model;
         else
-            v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = v10->textureObjects;
+            source = scene_models[SCENE_MODELS_RACE]->entries[11].model;
+        tex_objs = source->textureObjects;
         i = 0;
-        while (i < v8->textureCount) {
-            if (v9->unk_D == 1) v9->object = v4;
-            v9++;
+        while (i < model->textureCount) {
+            if (texture->replaceable == 1) texture->object = tex_objs;
+            texture++;
             i++;
         }
     }
-    v5 = lbl_1_bss_854B8.unk_0;
-    if (v5 != 0) {
-        v12 = v5->models->lods->model;
-        v13 = (AvTexture *)(v12 + 1);
+    frame_object = start_gate_state.frame_object;
+    if (frame_object != 0) {
+        frame_model = frame_object->models->lods->model;
+        frame_texture = (AvTexture *)(frame_model + 1);
         {
-            static const struct Table10576C table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
-            loc_8 = table;
+            static const struct StartGateLapEntries table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
+            lap_entries = table;
         }
-        if (fn_1_3F114() >= 1) {
-            if ((fn_1_3F114() - v7->unk_11C - 1) < 0) v21 = 0;
-            else if ((u32)(fn_1_3F114() - v7->unk_11C - 1) > 9) v21 = 9;
-            else v21 = fn_1_3F114() - v7->unk_11C - 1;
-            v21 = loc_8.a[v21];
-        } else v21 = loc_8.a[9];
-        v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v4 = v10->textureObjects;
-        v11 = 0;
-        while (v11 < v12->textureCount) {
-            if (v13->unk_D == 1) v13->object = v4;
-            v13++;
-            v11++;
+        if (game_get_lap_count() >= 1) {
+            if ((game_get_lap_count() - progress->line_cross_count - 1) < 0) index = 0;
+            else if ((u32)(game_get_lap_count() - progress->line_cross_count - 1) > 9) index = 9;
+            else index = game_get_lap_count() - progress->line_cross_count - 1;
+            index = lap_entries.a[index];
+        } else index = lap_entries.a[9];
+        source = scene_models[SCENE_MODELS_RACE]->entries[index].model;
+        tex_objs = source->textureObjects;
+        tex_index = 0;
+        while (tex_index < frame_model->textureCount) {
+            if (frame_texture->replaceable == 1) frame_texture->object = tex_objs;
+            frame_texture++;
+            tex_index++;
         }
     }
-    v22 = lbl_1_bss_854B8.unk_8;
-    if (v22 != 0 && (v22->flags & 0x80000000) == 0) {
-        if (v7->unk_11C == 0 || (u32)fn_1_58C4() != 1) v22->flags |= 0x80000000;
-        if (lbl_1_bss_854B8.unk_C <= 22) v22->rot_x = 16384;
-        else if (lbl_1_bss_854B8.unk_C <= 60) v22->rot_x = ((60 - lbl_1_bss_854B8.unk_C) << 14) / 38;
-        else v22->rot_x = 0;
+    panel2 = start_gate_state.panel2_object;
+    if (panel2 != 0 && (panel2->flags & 0x80000000) == 0) {
+        if (progress->line_cross_count == 0 || (u32)camera_get_view_count() != 1) panel2->flags |= 0x80000000;
+        if (start_gate_state.countdown_frame <= 22) panel2->rot_x = 16384;
+        else if (start_gate_state.countdown_frame <= 60) panel2->rot_x = ((60 - start_gate_state.countdown_frame) << 14) / 38;
+        else panel2->rot_x = 0;
     }
 }
 
-extern void fn_1_105BD8(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side);
-extern void fn_1_105CC8(RainMotion *, RainLine *, GXColor, GXColor, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
+extern void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side);
+extern void rain_spawn_drop(RainMotion *, RainLine *, GXColor, GXColor, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 
 
-/* fn_1_58C4 returns the number of viewports: the entry count per viewport */
-static inline u32 entries_per_view(void) {
+/* camera_get_view_count returns the number of views: the entry count per view */
+static inline u32 rain_get_view_drop_count(void) {
     u32 limit;
 
-    fn_1_58C4();
-    limit = 0x400U / fn_1_58C4();
-    if (0x200U / fn_1_58C4() > limit) {
-        limit = 0x400U / fn_1_58C4();
+    camera_get_view_count();
+    limit = 0x400U / camera_get_view_count();
+    if (0x200U / camera_get_view_count() > limit) {
+        limit = 0x400U / camera_get_view_count();
     } else {
-        limit = 0x200U / fn_1_58C4();
+        limit = 0x200U / camera_get_view_count();
     }
     return limit;
 }
 
-void fn_1_105AB8(RainWork *rain, s32 view) {
+void rain_init_view(RainWork *rain, s32 view) {
     u8 *line;
     s32 i;
     Vec3 pos;
@@ -1554,15 +1551,15 @@ void fn_1_105AB8(RainWork *rain, s32 view) {
     Vec3 dir;
     Vec3 side;
 
-    rain->lines_per_view = entries_per_view();
+    rain->lines_per_view = rain_get_view_drop_count();
     rain->start_color = (GXColor){0x60, 0x60, 0x60, 0xA0};
     rain->end_color = (GXColor){0x80, 0x80, 0x80, 0xC0};
 
     i = view * rain->lines_per_view;
     line = (u8 *)rain + i * sizeof(RainLine);
     while (i < (view + 1) * rain->lines_per_view) {
-        fn_1_105BD8(view, &pos, &up, &dir, &side);
-        fn_1_105CC8(&rain->motions[i], (RainLine *)(line + sizeof(rain->motions)), rain->start_color, rain->end_color, &pos, &up, &dir, &side);
+        rain_get_view_axes(view, &pos, &up, &dir, &side);
+        rain_spawn_drop(&rain->motions[i], (RainLine *)(line + sizeof(rain->motions)), rain->start_color, rain->end_color, &pos, &up, &dir, &side);
         line += sizeof(RainLine);
         i++;
     }
@@ -1572,43 +1569,43 @@ void fn_1_105AB8(RainWork *rain, s32 view) {
 
 #include "game/vec3.h"
 
-extern void fn_1_6914(u8, void *);
-extern void fn_1_6990(u8, void *);
-extern s32 camera_get_state(void);
-void fn_1_105BD8(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
-    fn_1_681C(view, pos);
-    fn_1_6914(view, dir);
-    fn_1_6990(view, up);
-    if ((s8)camera_get_state() == 9) {
+extern void camera_get_view_interest(u8, void *);
+extern void camera_get_view_up(u8, void *);
+extern s32 camera_get_mode(void);
+void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
+    camera_get_view_pos(view, pos);
+    camera_get_view_interest(view, dir);
+    camera_get_view_up(view, up);
+    if ((s8)camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;
     }
     psvec_sub(dir, pos, dir);
-    lbl_8006D668(dir);
+    mathutil_vec_normalize_len(dir);
     mathutil_vec_cross_prod(dir, up, side);
 }
 
 #include "psvec_madd.h"
 #include "game/rand.h"
 
-extern u32 lbl_801A63C0;
-extern void fn_1_6898(u8, void *);
-extern s32 camera_get_state(void);
-extern void lbl_8006D5F0(void *, void *, f32);
-extern s32 fn_1_6EC0(u8);
+extern u32 game_rand_seed;
+extern void camera_get_view_prev_pos(u8, void *);
+extern s32 camera_get_mode(void);
+extern void mathutil_vec_set_len(void *, void *, f32);
+extern s32 camera_is_view_driving(u8);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 
 
-static inline f32 spread(s32 k) {
+static inline f32 rain_rand15_to_spread(s32 k) {
     return 2.5f * (k / 32767.0f) - 1.25f;
 }
 
-void fn_1_105CC8(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3 *pos,
+void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3 *pos,
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
-    if ((s32)fn_1_58C4() <= 2) {
+    if ((s32)camera_get_view_count() <= 2) {
         get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
@@ -1616,12 +1613,12 @@ void fn_1_105CC8(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3
         dist = c + r * (30.0f - c);
         psvec_madd(&acc, dir, dist);
         k = rand15();
-        scale_up = (3.0f + dist) * get_perspective_tan() * spread(k);
+        scale_up = (3.0f + dist) * get_perspective_tan() * rain_rand15_to_spread(k);
         psvec_madd(&acc, up, scale_up);
         k = rand15();
         s = (3.0f + dist) * get_perspective_tan();
         m = b * s;
-        scale_side = m * spread(k);
+        scale_side = m * rain_rand15_to_spread(k);
         psvec_madd(&acc, side, scale_side);
         entry->velocity.x = 0.0f;
         entry->velocity.y = -0.5f;
@@ -1642,34 +1639,34 @@ void fn_1_105CC8(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3
 
 #include "psvec.h"
 
-extern u32 lbl_801A63C0;
-extern void fn_1_6914(u8, void *);
-extern void fn_1_6990(u8, void *);
-extern void fn_1_6898(u8, void *);
-extern s32 camera_get_state(void);
-extern void lbl_8006D5F0(void *, void *, f32);
-extern s32 fn_1_6EC0(u8);
+extern u32 game_rand_seed;
+extern void camera_get_view_interest(u8, void *);
+extern void camera_get_view_up(u8, void *);
+extern void camera_get_view_prev_pos(u8, void *);
+extern s32 camera_get_mode(void);
+extern void mathutil_vec_set_len(void *, void *, f32);
+extern s32 camera_is_view_driving(u8);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 
 
-/* the body of fn_1_105BD8, which retail inlines here */
-static inline void fn_1_105BD8_body(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
-    fn_1_681C(id, pos);
-    fn_1_6914(id, dir);
-    fn_1_6990(id, up);
-    if ((s8)camera_get_state() == 9) {
+/* the body of rain_get_view_axes, which retail inlines here */
+static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
+    camera_get_view_pos(id, pos);
+    camera_get_view_interest(id, dir);
+    camera_get_view_up(id, up);
+    if ((s8)camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;
     }
     psvec_sub(dir, pos, dir);
-    lbl_8006D668(dir);
+    mathutil_vec_normalize_len(dir);
     mathutil_vec_cross_prod(dir, up, side);
 }
 
-/* the body of fn_1_105CC8, which retail inlines here */
-static inline void fn_1_105CC8_body(RainMotion *entry, RainLine *p, u8 *col, u8 *col2, Vec3 *pos,
+/* the body of rain_spawn_drop, which retail inlines here */
+static inline void rain_spawn_drop_inline(RainMotion *entry, RainLine *p, u8 *col, u8 *col2, Vec3 *pos,
                                     Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b;
     f32 c;
@@ -1684,7 +1681,7 @@ static inline void fn_1_105CC8_body(RainMotion *entry, RainLine *p, u8 *col, u8 
     f32 r;
     f32 s;
 
-    if ((s32)fn_1_58C4() <= 2) {
+    if ((s32)camera_get_view_count() <= 2) {
         get_perspective(&a, &b, &c, &d);
         acc = *pos;
         c -= 3.0f;
@@ -1720,14 +1717,14 @@ static inline void fn_1_105CC8_body(RainMotion *entry, RainLine *p, u8 *col, u8 
 
 
 
-void fn_1_106084(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
+void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     s32 dist_test;
     Vec3 pos;
     Vec3 up;
     Vec3 dir;
     Vec3 side;
     Vec3 delta;
-    Vec3 target;
+    Vec3 prev_pos;
     Vec3 half;
     Vec3 move;
     f32 s;
@@ -1739,20 +1736,20 @@ void fn_1_106084(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     GXColor col;
     GXColor col2;
 
-    if ((s32)fn_1_58C4() <= 2) {
-        rain->lines_per_view = entries_per_view();
+    if ((s32)camera_get_view_count() <= 2) {
+        rain->lines_per_view = rain_get_view_drop_count();
         rain->start_color.r = rain->start_color.g = rain->start_color.b = 32.0f * t + 96.0f * (1.0f - t);
         rain->start_color.a = (48.0f * t) + 160.0f * (1.0f - t);
         rain->end_color.r = rain->end_color.g = rain->end_color.b = 64.0f * t + 128.0f * (1.0f - t);
         rain->end_color.a = (48.0f * t) + 192.0f * (1.0f - t);
-        fn_1_105BD8_body(view, &pos, &up, &dir, &side);
-        fn_1_6898(view, &target);
-        psvec_sub(&pos, &target, &delta);
+        rain_get_view_axes_inline(view, &pos, &up, &dir, &side);
+        camera_get_view_prev_pos(view, &prev_pos);
+        psvec_sub(&pos, &prev_pos, &delta);
         s = 0.5f + 0.25f * num / den;
-        lbl_8006DCA4();
+        mathutil_mtxA_from_mtxB();
         start = view * rain->lines_per_view;
         end = start + rain->lines_per_view;
-        dist_test = !fn_1_6EC0(view);
+        dist_test = !camera_is_view_driving(view);
         entry = &rain->motions[start];
         for (i = start; i < end; i++, entry++) {
             p = &rain->lines[i];
@@ -1761,118 +1758,118 @@ void fn_1_106084(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
                 (dist_test != 0 && mathutil_vec_distance_sq(&p->start, &pos) > 100.0f)) {
                 col2 = rain->end_color;
                 col = rain->start_color;
-                fn_1_105CC8_body(entry, p, &col.r, &col2.r, &pos, &up, &dir, &side);
+                rain_spawn_drop_inline(entry, p, &col.r, &col2.r, &pos, &up, &dir, &side);
             } else {
                 entry->life--;
             }
             psvec_scale_add(entry, &delta, -0.5f, &half);
-            lbl_8006D5F0(&half, &move, s);
+            mathutil_vec_set_len(&half, &move, s);
             psvec_add(p, &move, &p->end);
         }
     }
 }
 
 
-void fn_1_1067A8(RainWork *rain, f32 distance, f32 limit) {
-    s32 view = fn_1_5910();
+void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
+    s32 view = camera_get_current_view();
     s32 depth = 4.0f * distance / limit + 12.0f;
 
-    if ((s32)fn_1_58C4() <= 2) {
-        lbl_8006DCA4();
-        avline_set_zmode(depth);
+    if ((s32)camera_get_view_count() <= 2) {
+        mathutil_mtxA_from_mtxB();
+        avline_set_line_width(depth);
         avline_set_blend(1, 4, 5, 0);
-        avline_queue_strip((s32)((u16)(rain->lines_per_view * 2)), &rain->lines[view * rain->lines_per_view]);
-        avline_set_zmode(6);
+        avline_queue_seg_list((s32)((u16)(rain->lines_per_view * 2)), &rain->lines[view * rain->lines_per_view]);
+        avline_set_line_width(6);
     }
 }
 
-extern s32 fn_1_467F4(void);
-extern void fn_1_451E4(void);
+extern s32 load_is_busy(void);
+extern void load_update(void);
 extern void reset_exec(void);
-extern u32 fn_1_46C70(char *);
-extern void *fn_1_45B68(void *);
+extern u32 load_get_file_addr(char *);
+extern void *load_get_start_addr(void *);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
-/* local views of the two models this function reads from the common model list (lbl_1_bss_38460[2]): a texture
+/* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
 typedef struct {
     u8 pad_0[0x8];
-    void *unk_8;
+    void *object;
     u8 pad_C;
-    u8 unk_D;
+    u8 replaceable;
     u8 pad_E[0x12];
-} fn_1_10688C_Tex;
+} StarterCompoTexture;
 
 typedef struct {
     u8 pad_0[0x18];
-    u16 unk_18;
+    u16 textureCount;
     u8 pad_1A[0x26];
-    fn_1_10688C_Tex unk_40[1];
-} fn_1_10688C_Model;
+    StarterCompoTexture textures[1];
+} StarterCompoModel;
 
 
-void fn_1_10688C(void) {
+void starter_load_compo(void) {
     char name[0x80];
     u8 info[0x5C];
-    fn_1_10688C_Model *models[2];
+    StarterCompoModel *models[2];
     s32 j;
     AvModelEntry *set;
-    fn_1_10688C_Model *model;
+    StarterCompoModel *model;
     s16 k;
     s16 i;
-    fn_1_10688C_Tex *tex;
+    StarterCompoTexture *tex;
     u32 size;
 
-    fn_1_465D0("jpeg/compo.arc", 3);
-    while (fn_1_467F4() != 0) {
-        fn_1_451E4();
+    load_queue_file("jpeg/compo.arc", 3);
+    while (load_is_busy() != 0) {
+        load_update();
         reset_exec();
     }
-    lbl_1_bss_85B7C = fn_1_46C70("jpeg/compo.arc");
-    lbl_1_bss_85B80 = 0;
+    starter_compo_arc_addr = load_get_file_addr("jpeg/compo.arc");
+    starter_compo_max_jpeg_size = 0;
     for (i = 0; i < 210; i++) {
         sprintf(name, "jpeg/compo/compo%03d.jpg", i + 1);
-        if (fn_1_45730(name, info) == 0) {
+        if (load_open(name, info) == 0) {
             OSReport("file '%s' ", name);
-            OSPanic(lbl_1_data_3F34C, BG_COMMON_LINE(0x83A), "is not in ARAM");
+            OSPanic(bg_common_str_bg_common_c, BG_COMMON_LINE(0x83A), "is not in ARAM");
         }
-        lbl_1_bss_854CC[i] = fn_1_45B2C(info);
-        lbl_1_bss_85834[i] = (u32)(uintptr_t)fn_1_45B68(info);
-        fn_1_45850(info);
-        if (lbl_1_bss_85B80 < lbl_1_bss_854CC[i]) {
-            lbl_1_bss_85B80 = lbl_1_bss_854CC[i];
+        starter_compo_sizes[i] = load_get_size(info);
+        starter_compo_aram_addrs[i] = (u32)(uintptr_t)load_get_start_addr(info);
+        load_close(info);
+        if (starter_compo_max_jpeg_size < starter_compo_sizes[i]) {
+            starter_compo_max_jpeg_size = starter_compo_sizes[i];
         }
     }
-    if (lbl_1_bss_85284 != 0) {
+    if (starter_compo_jpeg != 0) {
         OSReport("already allocated jpeg_decode_ram!\n");
     } else {
-        lbl_1_bss_85284 =
-            (uintptr_t)fn_1_45D0(__OSCurrHeap, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
+        starter_compo_jpeg =
+            (uintptr_t)alloc_from_heap(__OSCurrHeap, starter_compo_max_jpeg_size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x847));
     }
     size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
-    lbl_1_bss_85B84 = size;
-    if (lbl_1_data_3F284[0] != 0 || lbl_1_data_3F284[1] != 0 || lbl_1_bss_85280 != 0) {
+    starter_compo_image_size = size;
+    if (starter_compo_images[0] != 0 || starter_compo_images[1] != 0 || starter_compo_jpeg_work != 0) {
         OSReport("already allocated jpeg_buff!\n");
     } else {
-        lbl_1_data_3F284[0] = fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
-        lbl_1_data_3F284[1] =
-            fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
-        lbl_1_bss_85280 = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
+        starter_compo_images[0] = alloc_zeroed_from_heap(__OSCurrHeap, size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x84F));
+        starter_compo_images[1] =
+            alloc_zeroed_from_heap(__OSCurrHeap, starter_compo_image_size, bg_common_str_bg_common_c, BG_COMMON_LINE(0x850));
+        starter_compo_jpeg_work = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0x4000, bg_common_str_bg_common_c, BG_COMMON_LINE(0x851));
     }
-    lbl_1_bss_85B88 = 0;
-    lbl_1_bss_85B89 = 0;
-    lbl_1_bss_854C8 = 1;
-    set = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries;
-    models[0] = (fn_1_10688C_Model *)set[6].model;
-    models[1] = (fn_1_10688C_Model *)set[7].model;
+    starter_compo_image_index = 0;
+    starter_compo_tex_obj_count = 0;
+    starter_compo_state = 1;
+    set = scene_models[SCENE_MODELS_RACE]->entries;
+    models[0] = (StarterCompoModel *)set[6].model;
+    models[1] = (StarterCompoModel *)set[7].model;
     for (j = 0; j < 2; j++) {
         model = models[j];
-        tex = model->unk_40;
-        for (k = 0; k < model->unk_18; k++) {
-            if (tex->unk_D == 1) {
-                lbl_1_bss_85B8C[lbl_1_bss_85B89++] = (uintptr_t)tex->unk_8;
-                GXInitTexObj(tex->unk_8, lbl_1_data_3F284[lbl_1_bss_85B88], 0x80,
+        tex = model->textures;
+        for (k = 0; k < model->textureCount; k++) {
+            if (tex->replaceable == 1) {
+                starter_compo_tex_objs[starter_compo_tex_obj_count++] = (uintptr_t)tex->object;
+                GXInitTexObj(tex->object, starter_compo_images[starter_compo_image_index], 0x80,
                              0x80, 6, 0, 0, 0);
             }
             tex++;
@@ -1880,100 +1877,100 @@ void fn_1_10688C(void) {
     }
 }
 
-void fn_1_106B68(void) {
+void starter_free_compo(void) {
     u32 *addr;
     void **data;
     s32 i;
 
-    lbl_1_bss_854C8 = 2;
-    if (OSIsThreadTerminated(&lbl_1_bss_85B98) == 0) {
-        OSCancelThread(&lbl_1_bss_85B98);
+    starter_compo_state = 2;
+    if (OSIsThreadTerminated(&starter_compo_thread) == 0) {
+        OSCancelThread(&starter_compo_thread);
     }
 
-    data = lbl_1_data_3F284;
-    fn_1_46B4(__OSCurrHeap, data[1], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a5));
-    fn_1_46B4(__OSCurrHeap, data[0], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a6));
+    data = starter_compo_images;
+    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a5));
+    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_85280, (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a9));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a9));
 
-    lbl_1_bss_85280 = 0;
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_85284, (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8ab));
-    lbl_1_bss_85284 = 0;
-    fn_1_469BC();
+    starter_compo_jpeg_work = 0;
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8ab));
+    starter_compo_jpeg = 0;
+    load_cancel_all();
 
     i = 0;
-    addr = lbl_1_bss_85834;
+    addr = starter_compo_aram_addrs;
     for (; i < 0xd2; i++) {
-        fn_1_466B0(*addr, 1);
+        load_free_slot_at(*addr, 1);
         addr++;
     }
-    fn_1_466B0(lbl_1_bss_85B7C, 1);
+    load_free_slot_at(starter_compo_arc_addr, 1);
 }
 
 
-extern s32 fn_1_151AF0(void *arg0, int arg1, void *arg2, void *arg3, void *arg4, void *arg5);
+extern s32 jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work);
 
-s32 fn_1_106CAC(void) {
-    if (lbl_1_bss_854C8 == 2) {
+s32 starter_compo_decode_thread(void) {
+    if (starter_compo_state == 2) {
         return 0;
     }
 
-    fn_1_151AF0((void *)lbl_1_bss_85284, 0, lbl_1_data_3F284[lbl_1_bss_85B88], 0, 0, (void *)lbl_1_bss_85280);
-    lbl_1_bss_85B88 = 1 - lbl_1_bss_85B88;
-    lbl_1_bss_854C8 = 1;
+    jpeg_decode((void *)starter_compo_jpeg, 0, starter_compo_images[starter_compo_image_index], 0, 0, (void *)starter_compo_jpeg_work);
+    starter_compo_image_index = 1 - starter_compo_image_index;
+    starter_compo_state = 1;
     return 0;
 }
 
-extern s32 fn_1_106CAC(void);
-extern s32 OSIsThreadTerminated(void *arg0);
+extern s32 starter_compo_decode_thread(void);
+extern s32 OSIsThreadTerminated(void *thread);
 extern BOOL OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 priority, u16 attr);
-extern s32 OSResumeThread(void *arg0);
+extern s32 OSResumeThread(void *thread);
 
-void fn_1_106D30(void) {
-    if (OSIsThreadTerminated(&lbl_1_bss_85B98) == 0 || lbl_1_bss_854C8 == 2) {
+void starter_compo_read_done_callback(void) {
+    if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {
         return;
     }
-    lbl_1_bss_854C8 = 0;
-    OSCreateThread(&lbl_1_bss_85B98, (void *(*)(void *))fn_1_106CAC, 0,
-                   lbl_1_bss_85EC0 + sizeof(lbl_1_bss_85EC0), 0x1000, 0x1E, 1);
-    OSResumeThread(&lbl_1_bss_85B98);
+    starter_compo_state = 0;
+    OSCreateThread(&starter_compo_thread, (void *(*)(void *))starter_compo_decode_thread, 0,
+                   starter_compo_thread_stack + sizeof(starter_compo_thread_stack), 0x1000, 0x1E, 1);
+    OSResumeThread(&starter_compo_thread);
 }
 
-s32 fn_1_106DB4(u32 arg0, CourseObject *arg1) {
+s32 bg_common_register_entry(u32 rule, CourseObject *object) {
     u32 *counter;
     CourseObject *entry;
 
-    switch (arg0) {
+    switch (rule) {
     case 0:
-        arg1->flags |= 0x08000000;
+        object->flags |= 0x08000000;
         break;
     case 1:
-        lbl_1_bss_854B8.unk_0 = arg1;
+        start_gate_state.frame_object = object;
         break;
     case 3:
-        lbl_1_bss_854B8.unk_4 = arg1;
+        start_gate_state.panel1_object = object;
         break;
     case 4:
-        lbl_1_bss_854B8.unk_8 = arg1;
-        arg1->matrix = 0;
-        arg1->flags &= 0x7FFFFFFF;
+        start_gate_state.panel2_object = object;
+        object->matrix = 0;
+        object->flags &= 0x7FFFFFFF;
         break;
     case 5:
-        counter = &lbl_1_bss_85288[0];
-        entry = lbl_1_bss_3BE0->objects;
+        counter = &bg_common_marker_object_ids[0];
+        entry = stcoli_data->objects;
         *counter = 0;
-        while (entry != arg1) {
+        while (entry != object) {
             entry++;
             *counter = *counter + 1;
         }
         break;
     case 6:
-        counter = &lbl_1_bss_85288[1];
-        entry = lbl_1_bss_3BE0->objects;
+        counter = &bg_common_marker_object_ids[1];
+        entry = stcoli_data->objects;
         *counter = 0;
-        while (entry != arg1) {
+        while (entry != object) {
             entry++;
             *counter = *counter + 1;
         }
@@ -1982,7 +1979,7 @@ s32 fn_1_106DB4(u32 arg0, CourseObject *arg1) {
     return 1;
 }
 
-void fn_1_106EA4(f32 arg0) {
-    lbl_1_bss_85290 = arg0;
+void bg_noise_set_level(f32 level) {
+    bg_noise_level = level;
 }
 

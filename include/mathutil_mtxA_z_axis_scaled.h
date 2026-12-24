@@ -8,11 +8,11 @@
  *
  * Original inline assembly, recovered from retail DOL mathutil_vec.c: lis of the locked-cache base, three
  * lfs at +0x08/+0x18/+0x28, three fmuls by scale, three stfs to out (MWCC schedules the block with its
- * caller, so the order below is the grouped one; fn_8006F394 interleaves it):
- *   0x8006F39C-0x8006F3C8  fn_8006F394, scale 1.0f, out a stack Vec3
- *   0x8006F418-0x8006F450  fn_8006F3E4, scale -1.0f
- *   0x8006F504-0x8006F53C  fn_8006F4E0, scale -1.0f
- * Evidence (measured 2026-12-05, GC/1.2.5n, 1.3.2, 1.3.2r, 2.6): in fn_8006F394 the three stores go to a
+ * caller, so the order below is the grouped one; mathutil_mtxA_get_z_axis_yaw interleaves it):
+ *   0x8006F39C-0x8006F3C8  mathutil_mtxA_get_z_axis_yaw, scale 1.0f, out a stack Vec3
+ *   0x8006F418-0x8006F450  mathutil_mtxA_to_yaw_pitch_roll, scale -1.0f
+ *   0x8006F504-0x8006F53C  mathutil_mtxA_to_euler_yxz, scale -1.0f
+ * Evidence (measured 2026-12-05, GC/1.2.5n, 1.3.2, 1.3.2r, 2.6): in mathutil_mtxA_get_z_axis_yaw the three stores go to a
  * stack Vec3 that is never read back; the call takes x and z from the product registers. MWCC deletes
  * those stores from every C spelling (inline helper, direct member stores, with opt_dead_assignments,
  * opt_propagation, opt_common_subs or opt_lifetimes off: 15 instructions against retail's 20). Only an

@@ -20,13 +20,13 @@
       ],
       "functions": [
         "main",
-        "fn_80005660",
-        "fn_80005738",
-        "fn_800057CC",
-        "fn_800057F8",
-        "fn_80005858",
-        "fn_800058D8",
-        "fn_8000591C"
+        "game_main_init",
+        "game_main_init_render_state",
+        "game_main_init_scene_work",
+        "game_main_restore_saved_region",
+        "game_main_load_string_table",
+        "game_main_init_pad",
+        "game_main_run_sample_rel"
       ],
       "how": {
         "data-evidence": 8
@@ -41,10 +41,10 @@
         "80005EDC"
       ],
       "functions": [
-        "fn_80005A08",
-        "fn_80005AD0",
-        "fn_80005B10",
-        "fn_80005E0C"
+        "boot_picture_show",
+        "boot_picture_init_tex_obj",
+        "boot_picture_draw",
+        "boot_picture_busy_wait"
       ],
       "how": {
         "data-evidence": 4
@@ -59,19 +59,19 @@
         "80006AFC"
       ],
       "functions": [
-        "fn_80005EDC",
-        "fn_800060D8",
-        "fn_80006334",
-        "fn_80006340",
-        "fn_80006354",
-        "fn_800063AC",
-        "fn_8000659C",
-        "fn_800068F4",
-        "fn_80006904",
-        "fn_80006914",
-        "fn_8000691C",
-        "fn_80006AEC",
-        "fn_80006AF4"
+        "disc_error_setup_draw",
+        "disc_error_draw_string",
+        "disc_error_is_wide_char",
+        "disc_read_done_callback",
+        "disc_read_sync",
+        "disc_error_init",
+        "disc_error_check",
+        "disc_error_set_begin_callback",
+        "disc_error_set_end_callback",
+        "disc_error_set_poll_callback",
+        "disc_error_check_reset",
+        "disc_error_set_skip_callback",
+        "disc_error_is_in_poll_callback"
       ],
       "how": {
         "data-evidence": 13
@@ -86,27 +86,27 @@
         "800071B8"
       ],
       "functions": [
-        "fn_80006AFC",
-        "fn_80006B30",
-        "fn_80006B4C",
-        "fn_80006B70",
-        "fn_80006BDC",
-        "fn_80006C2C",
-        "fn_80006C4C",
-        "fn_80006CE4",
-        "fn_80006D1C",
-        "fn_80006DAC",
-        "fn_80006DE8",
-        "fn_80006DFC",
-        "fn_80006E10",
-        "fn_80006FE0",
-        "fn_8000700C"
+        "av_file_init",
+        "av_file_set_read_func",
+        "av_file_default_read",
+        "av_file_open",
+        "av_file_debug_print",
+        "av_file_fast_open",
+        "av_file_open_entrynum",
+        "av_file_close",
+        "av_file_read",
+        "av_file_read_async",
+        "av_file_get_size",
+        "av_file_get_start_addr",
+        "av_file_change_dir",
+        "av_file_get_current_dir",
+        "av_file_path_to_entrynum"
       ],
       "how": {
         "string": 15
       },
       "lib": "av",
-      "notes": "fn_80006AFC and fn_80006B30 use this file's directory buffer (0x8015BD40), \"/\" literal (0x801A63F8) and read callback (0x801A6708). .data 0x801220C0..0x801221A0 holds \"avfile.c\" and a message of a removed function (FileReadAsync)."
+      "notes": "av_file_init and av_file_set_read_func use this file's directory buffer (0x8015BD40), \"/\" literal (0x801A63F8) and read callback (0x801A6708). .data 0x801220C0..0x801221A0 holds \"avfile.c\" and a message of a removed function (FileReadAsync)."
     },
     {
       "file": "mmu.c",
@@ -115,18 +115,18 @@
         "80007A44"
       ],
       "functions": [
-        "fn_800071B8",
-        "fn_8000740C",
-        "fn_800074C4",
-        "fn_800075AC",
-        "fn_80007654",
-        "fn_80007664",
-        "fn_80007700",
-        "fn_80007730",
-        "fn_800077E0",
-        "fn_800079A0",
-        "fn_800079C4",
-        "fn_80007A00"
+        "mmu_init",
+        "mmu_map_page",
+        "mmu_map_range",
+        "mmu_set_write_protect",
+        "mmu_get_vsid",
+        "mmu_set_pte",
+        "mmu_flush_pte",
+        "mmu_alloc_pte",
+        "mmu_find_pte",
+        "mmu_get_pteg_addr",
+        "mmu_primary_hash",
+        "mmu_secondary_hash"
       ],
       "how": {
         "string": 2,
@@ -143,11 +143,11 @@
         "80007CDC"
       ],
       "functions": [
-        "fn_80007A44",
-        "fn_80007AB4",
-        "fn_80007B68",
-        "fn_80007C2C",
-        "fn_80007C60"
+        "render_clear_screen_black",
+        "render_claim_clear_color",
+        "render_claim_black_clear_color",
+        "render_apply_clear_color",
+        "render_reset_clear_color"
       ],
       "how": {
         "data-evidence": 5
@@ -162,19 +162,19 @@
         "80008E34"
       ],
       "functions": [
-        "fn_80007CDC",
-        "fn_80007D58",
-        "fn_80007F70",
-        "fn_800081C8",
-        "fn_80008204",
-        "fn_800084E8",
-        "fn_800087F4",
-        "fn_80008A4C",
-        "fn_80008BA8",
-        "fn_80008BEC",
-        "fn_80008C20",
-        "fn_80008DB4",
-        "fn_80008E30"
+        "mathutil_vec_is_nan_or_inf",
+        "mathutil_mtx_is_nan_or_inf",
+        "color_pulse_at_frame",
+        "color_pulse",
+        "render_fill_view",
+        "render_draw_texture_preview",
+        "render_setup_texture_preview",
+        "render_setup_preview_outline",
+        "mem_util_copy",
+        "mem_util_set",
+        "mathutil_mtxA_from_look_dir",
+        "mathutil_mtx_quat_slerp",
+        "tv_scale_frame_count"
       ],
       "how": {
         "data-evidence": 13
@@ -194,20 +194,20 @@
         "OSSetCurrentHeap",
         "OSInitAlloc",
         "OSCreateHeap",
-        "fn_80008F88",
-        "fn_80008FB0",
+        "OSCreateSubHeap",
+        "__OSCreateHeap",
         "OSDestroyHeap",
         "OSCheckHeap",
-        "fn_80009468",
-        "fn_8000951C",
-        "fn_800095A4",
-        "fn_8000961C",
-        "fn_80009830",
-        "fn_80009AA8",
-        "fn_80009CAC",
-        "fn_80009CD4",
-        "fn_80009FA4",
-        "fn_80009FB4"
+        "OSInitHeapContexts",
+        "OSEnterHeapContext",
+        "OSLeaveHeapContext",
+        "OSGetHeapDesc",
+        "OSAllocFromHeapFileLine",
+        "OSFreeToHeapFileLine",
+        "OSResizeAlloc",
+        "OSResizeAllocFileLine",
+        "OSGetHeapSize",
+        "OSGetAllocCellSize"
       ],
       "how": {
         "donor-size": 19
@@ -640,7 +640,7 @@
         "DefaultSwitchThreadCallback",
         "__OSThreadInit",
         "OSInitThreadQueue",
-        "fn_800102AC",
+        "OSGetCurrentThread",
         "OSIsThreadTerminated",
         "OSDisableScheduler",
         "OSEnableScheduler",
@@ -789,7 +789,7 @@
       "functions": [
         "SIReadSteering",
         "SamplingHandler",
-        "PADSetSamplingCallback",
+        "SISetSteeringSamplingCallback",
         "SIControlSteering"
       ],
       "how": {
@@ -982,7 +982,7 @@
         "cbForStateReadingFST",
         "cbForStateError",
         "stateTimeout",
-        "_epilog_rel_sample",
+        "stateGettingError",
         "CategorizeError",
         "cbForStateGettingError",
         "cbForUnrecoveredError",
@@ -1282,7 +1282,7 @@
         "800207E8"
       ],
       "functions": [
-        "fn_80020724",
+        "AXClearUnreadBytes",
         "AXInit",
         "AXQuit"
       ],
@@ -1839,7 +1839,7 @@
         "__CARDAllocBlock",
         "__CARDFreeBlock",
         "__CARDUpdateFatBlock",
-        "fn_8002C4BC"
+        "__CARDGetDirBlock"
       ],
       "how": {
         "sdkimport": 4,
@@ -2507,30 +2507,30 @@
         "8003BE1C"
       ],
       "functions": [
-        "fn_80039C40",
-        "fn_80039E48",
-        "fn_8003A1CC",
-        "fn_8003A3D4",
-        "fn_8003A4E8",
-        "fn_8003A680",
-        "fn_8003A760",
-        "fn_8003A91C",
-        "fn_8003AB08",
-        "fn_8003B010",
-        "fn_8003B63C",
-        "fn_8003B798",
-        "fn_8003B8A8",
-        "fn_8003B930",
-        "fn_8003B9AC",
-        "fn_8003BB30",
-        "fn_8003BCE4",
-        "fn_8003BD78"
+        "JpegDecReadFrameHeader",
+        "JpegDecReadQuantTables",
+        "JpegDecReadHuffTables",
+        "JpegDecReadScanHeader",
+        "JpegDecBuildHuffSizes",
+        "JpegDecBuildHuffCodes",
+        "JpegDecBuildHuffLookup",
+        "JpegDecSetupMcu",
+        "JpegDecDecodeMcuRowLinear",
+        "JpegDecDecodeMcuRowTiled",
+        "JpegDecDecodeBlock",
+        "JpegDecReadBits",
+        "JpegDecDecodeHuffDc",
+        "JpegDecDecodeHuffAc",
+        "JpegDecConvRow422ToYUY2",
+        "JpegDecConvRow444ToYUY2",
+        "JpegDecConvTileRow422ToRGBA8",
+        "JpegDecConvTileRow444ToRGBA8"
       ],
       "how": {
         "data-evidence": 18
       },
       "lib": "thp",
-      "notes": "One .sdata2 pool 0x801A7178..0x801A71B8: the header parser's 2^52 constant, the IDCT constants (fn_8003AB08/fn_8003B010), the MCU literals from 0x801A7194 and the colour-conversion constants from 0x801A71A4. MWCC aligns every .sdata2 section to 8, so the two 4-aligned starts continue this TU's pool. The MCU code reads the zigzag table in the header parser's .rodata. Under GC/1.2.5n a CodeWarrior asm function turns peephole off for the rest of the file, but the retail MCU code is peephole-optimised, so fn_8003AB08/fn_8003B010 are C functions with inline asm blocks (their prologues are MWCC frames); the frameless fn_8003BCE4/fn_8003BD78 end the TU."
+      "notes": "One .sdata2 pool 0x801A7178..0x801A71B8: the header parser's 2^52 constant, the IDCT constants (JpegDecDecodeMcuRowLinear/JpegDecDecodeMcuRowTiled), the MCU literals from 0x801A7194 and the colour-conversion constants from 0x801A71A4. MWCC aligns every .sdata2 section to 8, so the two 4-aligned starts continue this TU's pool. The MCU code reads the zigzag table in the header parser's .rodata. Under GC/1.2.5n a CodeWarrior asm function turns peephole off for the rest of the file, but the retail MCU code is peephole-optimised, so JpegDecDecodeMcuRowLinear/JpegDecDecodeMcuRowTiled are C functions with inline asm blocks (their prologues are MWCC frames); the frameless JpegDecConvTileRow422ToRGBA8/JpegDecConvTileRow444ToRGBA8 end the TU."
     },
     {
       "file": "THPDecDraw.c",
@@ -2539,17 +2539,17 @@
         "8003D42C"
       ],
       "functions": [
-        "fn_8003BE1C",
-        "fn_8003C1A4",
-        "fn_8003C6D0",
-        "fn_8003CBB0",
-        "fn_8003CE74"
+        "JpegDecReadInfo",
+        "JpegDecReadHeader",
+        "JpegDecDecodeYUY2",
+        "JpegDecDecodeYUVPlanes",
+        "JpegDecDecodeRGBA8"
       ],
       "how": {
         "data-evidence": 5
       },
       "lib": "thp",
-      "notes": "Follows the asm leaves fn_8003BCE4/fn_8003BD78 yet is peephole-optimised, so it is not in their TU (GC/1.2.5n leaks peephole off after an asm function). No .sdata2; .bss 0x801789C0..0x80178BF0 after THPDec.c's IDCT workspace at 0x801788C0. The file name is a placeholder."
+      "notes": "Follows the asm leaves JpegDecConvTileRow422ToRGBA8/JpegDecConvTileRow444ToRGBA8 yet is peephole-optimised, so it is not in their TU (GC/1.2.5n leaks peephole off after an asm function). No .sdata2; .bss 0x801789C0..0x80178BF0 after THPDec.c's IDCT workspace at 0x801788C0. The file name is a placeholder."
     },
     {
       "file": "THPBits.c",
@@ -2558,23 +2558,23 @@
         "8003D4C0"
       ],
       "functions": [
-        "fn_8003D42C"
+        "JpegDecReadBit"
       ],
       "how": {
         "data-evidence": 1,
         "sdk-order": 1
       },
       "lib": "thp",
-      "notes": "fn_8003D42C, the bit reader of the MCU decoder, matches only at -O2 while THPDec.c and THPDecDraw.c match at -O4,p, so it is another TU. fn_8003D4C0 (ECID read, asm) follows; no data decides whether it shares that TU. The file name is a placeholder."
+      "notes": "JpegDecReadBit, the bit reader of the MCU decoder, matches only at -O2 while THPDec.c and THPDecDraw.c match at -O4,p, so it is another TU. password_get_console_hash (ECID read, asm) follows; no data decides whether it shares that TU. The file name is a placeholder."
     },
     {
-      "file": "fn_8003D4C0.c",
+      "file": "password_get_console_hash.c",
       "text": [
         "8003D4C0",
         "8003D4E0"
       ],
       "functions": [
-        "fn_8003D4C0"
+        "password_get_console_hash"
       ],
       "how": {
         "unit": 1
@@ -2679,8 +2679,8 @@
         "ADXSJD_SetTrapCnt",
         "ADXSJD_SetTrapNumSmpl",
         "ADXSJD_EntryTrapFunc",
-        "ADXSJD_SetLnkSw",
         "ADXSJD_SetDecPos",
+        "ADXSJD_GetDecNumSmpl",
         "ADXSJD_ExecServer",
         "ADXSJD_ExecHndl",
         "adxsjd_decexec_start",
@@ -2813,7 +2813,7 @@
         "ADXB_EntryGetWrFunc",
         "ADXB_DecodeHeader",
         "ADXB_DecodeHeaderAdx",
-        "fn_80045D3C",
+        "ADXB_Destroy",
         "ADXB_Create",
         "adxb_DefAddWr",
         "adxb_DefGetWr",
@@ -2891,7 +2891,7 @@
         "ADX_DecodeInfo",
         "ADX_ScanInfoCode",
         "ADX_GetCoefficient",
-        "fn_80046F7C"
+        "ADX_SetDecodeSteAsMonoSw"
       ],
       "how": {
         "donor-size": 11
@@ -2908,7 +2908,7 @@
         "ADXERR_ItoA2",
         "ADXERR_CallErrFunc2",
         "ADXERR_CallErrFunc1",
-        "fn_80047548",
+        "ADXERR_EntryErrFunc",
         "ADXERR_Finish",
         "ADXERR_Init"
       ],
@@ -2996,11 +2996,11 @@
         "8004B7F4"
       ],
       "functions": [
-        "fn_8004A530",
-        "fn_8004A53C",
-        "fn_8004A544",
+        "ADXSTM_GetReadFlg",
+        "ADXSTM_GetFileSize",
+        "ADXSTM_SetReqRdSize",
         "ADXSTM_SetBufSize",
-        "fn_8004A560",
+        "ADXSTM_GetBufSize",
         "ADXSTM_ExecServer",
         "ADXSTMF_ExecHndl",
         "adxstmf_stat_exec",
@@ -3019,7 +3019,7 @@
         "ADXSTM_Create",
         "ADXSTM_Finish",
         "ADXSTM_Init",
-        "fn_8004B7D4"
+        "ADXT_SetOutputMono"
       ],
       "how": {
         "sdkimport": 1,
@@ -3040,7 +3040,7 @@
         "ADXT_IsHeader",
         "ADXT_SetTimeOfst",
         "ADXT_DiscardSmpl",
-        "fn_8004BBA4",
+        "ADXT_EntryErrFunc",
         "ADXT_GetTranspose",
         "ADXT_SetTranspose",
         "ADXT_GetStatPause",
@@ -3158,8 +3158,8 @@
         "adxm_goto_mwidle_border",
         "adxm_unlock",
         "adxm_lock",
-        "fn_8004EBB4",
-        "fn_8004EBD4",
+        "ADXM_Unlock",
+        "ADXM_Lock",
         "ADXM_ExecMain",
         "ADXM_WaitVsync"
       ],
@@ -3283,7 +3283,7 @@
         "8004FF68"
       ],
       "functions": [
-        "fn_8004F818",
+        "ADXF_GetFnameRangeEx",
         "ADXF_ExecServer",
         "ADXF_CloseAll",
         "ADXF_Close"
@@ -3294,7 +3294,7 @@
         "donor-order": 1
       },
       "lib": "adxf",
-      "notes": "GX starts this range with partition/file-ID validation: fn_8004F818 references .rodata 0x80091258 and 0x8009127C. GFZE01 ADXF_ExecServer and the current symbol ADXT_DestroyAll both iterate the file table at .bss 0x80186B68 with stride 0x44; the latter calls fn_8004FC94, which references the ADXF_Stop diagnostic at .rodata 0x800912A0. GQNE5D libadxgca.a adx_fs.o (mk-deception map 33b1e00) holds ADXF_ExecServer (0x190), ADXF_CloseAll (0x5C), and ADXF_Close (0x2DC vs GX 0x2D4) in that order. The next GX function, fn_8004FF68, scans compressed-stream sync words via a bit reader and its own mask table. Text ownership is inferred; the shared table and literals are evidence, not section ownership transfers."
+      "notes": "GX starts this range with partition/file-ID validation: ADXF_GetFnameRangeEx references .rodata 0x80091258 and 0x8009127C. GFZE01 ADXF_ExecServer and the current symbol ADXT_DestroyAll both iterate the file table at .bss 0x80186B68 with stride 0x44; the latter calls fn_8004FC94, which references the ADXF_Stop diagnostic at .rodata 0x800912A0. GQNE5D libadxgca.a adx_fs.o (mk-deception map 33b1e00) holds ADXF_ExecServer (0x190), ADXF_CloseAll (0x5C), and ADXF_Close (0x2DC vs GX 0x2D4) in that order. The next GX function, AhxBitsSearchSync, scans compressed-stream sync words via a bit reader and its own mask table. Text ownership is inferred; the shared table and literals are evidence, not section ownership transfers."
     },
     {
       "file": "ahx_bits.c",
@@ -3303,14 +3303,14 @@
         "80050698"
       ],
       "functions": [
-        "fn_8004FF68",
-        "fn_80050180",
-        "fn_800501EC",
-        "fn_800501F4",
-        "fn_800502A0",
-        "fn_800504BC",
-        "fn_800504EC",
-        "fn_80050670"
+        "AhxBitsSearchSync",
+        "AhxBitsIsEnd",
+        "AhxBitsGetBitPos",
+        "AhxBitsRead",
+        "AhxBitsRefill",
+        "AhxBitsDestroy",
+        "AhxBitsCreate",
+        "AhxGetBitAllocTable"
       ],
       "how": {
         "literal-dedupe+section-order": 8
@@ -3325,22 +3325,22 @@
         "80051CC0"
       ],
       "functions": [
-        "fn_80050698",
-        "fn_80050BD4",
-        "fn_80050F64",
-        "fn_80050F6C",
-        "fn_80050F74",
-        "fn_80050F90",
-        "fn_800510C4",
-        "fn_800510D8",
-        "fn_80051448",
-        "fn_80051594",
-        "fn_80051678",
-        "fn_8005174C",
-        "fn_800517C0",
-        "fn_8005190C",
-        "fn_80051958",
-        "fn_800519B0"
+        "AhxDecoderReadSamples",
+        "AhxDecoderReadScaleFactors",
+        "AhxDecoderGetSamplesPerGranule",
+        "AhxDecoderGetBitsPerSample",
+        "AhxDecoderGetChannelCount",
+        "AhxDecoderDecodeGranule",
+        "AhxDecoderIsFrameEnd",
+        "AhxDecoderReadFrameHeader",
+        "AhxDecoderReadStreamHeader",
+        "AhxDecoderStart",
+        "AhxDecoderStop",
+        "AhxDecoderDestroy",
+        "AhxDecoderCreate",
+        "AhxDecoderFinish",
+        "AhxDecoderInit",
+        "AhxDecoderParseStreamHeader"
       ],
       "how": {
         "literal-dedupe+section-order": 16
@@ -3355,10 +3355,10 @@
         "80051F38"
       ],
       "functions": [
-        "fn_80051CC0",
-        "fn_80051DC4",
-        "fn_80051E30",
-        "fn_80051E64"
+        "AhxAdxtExecPlayer",
+        "AhxAdxtDestroyPlayer",
+        "ADXT_DetachAHX",
+        "ADXT_AttachAHX"
       ],
       "how": {
         "literal-dedupe+section-order": 4
@@ -3373,7 +3373,7 @@
         "80052430"
       ],
       "functions": [
-        "fn_80051F38"
+        "AhxSynthApplyMatrix"
       ],
       "how": {
         "literal-dedupe+section-order": 1
@@ -3388,23 +3388,23 @@
         "80053A38"
       ],
       "functions": [
-        "fn_80052430",
-        "fn_80052590",
-        "fn_800526F0",
-        "fn_80052850",
-        "fn_800529B0",
-        "fn_80052B10",
-        "fn_80052C70",
-        "fn_80052DD0",
-        "fn_80052F30",
-        "fn_80053090",
-        "fn_800531F0",
-        "fn_80053350",
-        "fn_800534B0",
-        "fn_80053610",
-        "fn_80053770",
-        "fn_800538D0",
-        "fn_80053A30"
+        "AhxSynthWindowPos15",
+        "AhxSynthWindowPos14",
+        "AhxSynthWindowPos13",
+        "AhxSynthWindowPos12",
+        "AhxSynthWindowPos11",
+        "AhxSynthWindowPos10",
+        "AhxSynthWindowPos9",
+        "AhxSynthWindowPos8",
+        "AhxSynthWindowPos7",
+        "AhxSynthWindowPos6",
+        "AhxSynthWindowPos5",
+        "AhxSynthWindowPos4",
+        "AhxSynthWindowPos3",
+        "AhxSynthWindowPos2",
+        "AhxSynthWindowPos1",
+        "AhxSynthWindowPos0",
+        "AhxGetTimeStub"
       ],
       "how": {
         "literal-dedupe+section-order": 17
@@ -3419,11 +3419,11 @@
         "80053EA0"
       ],
       "functions": [
-        "fn_80053A38",
-        "fn_80053A84",
-        "fn_80053BB4",
-        "fn_80053BFC",
-        "fn_80053DB4"
+        "AhxSynthDestroy",
+        "AhxSynthCreate",
+        "AhxSynthFinish",
+        "AhxSynthInit",
+        "AhxSynthFilter"
       ],
       "how": {
         "literal-dedupe+section-order": 5
@@ -3438,18 +3438,18 @@
         "8005466C"
       ],
       "functions": [
-        "fn_80053EA0",
-        "fn_80053EA8",
-        "fn_80053EB0",
-        "fn_80053F38",
-        "fn_800541EC",
-        "fn_80054224",
-        "fn_800542B4",
-        "fn_800542BC",
-        "fn_800542C8",
-        "fn_80054354",
-        "fn_800545B0",
-        "fn_80054608"
+        "AhxPlayerGetDecodedSamples",
+        "AhxPlayerGetConsumedBytes",
+        "AhxPlayerExec",
+        "AhxPlayerDecodeGranule",
+        "AhxPlayerStop",
+        "AhxPlayerStart",
+        "AhxPlayerSetInput",
+        "AhxPlayerGetState",
+        "AhxPlayerDestroy",
+        "AhxPlayerCreate",
+        "AhxPlayerFinish",
+        "AhxPlayerInit"
       ],
       "how": {
         "literal-dedupe+section-order": 12
@@ -3564,16 +3564,16 @@
       "functions": [
         "LSC_SetLpFlg",
         "LSC_CallStatFunc",
-        "fn_800567AC",
+        "LSC_GetFlowLimit",
         "LSC_SetFlowLimit",
-        "fn_80056850",
-        "fn_80056950",
-        "fn_80056A50",
-        "fn_80056B50",
+        "LSC_GetStmRdSct",
+        "LSC_GetStmStat",
+        "LSC_GetStmFname",
+        "LSC_GetStmId",
         "LSC_GetNumStm",
         "LSC_GetStat",
         "LSC_ExecServer",
-        "fn_80056CD0",
+        "LSC_Stop",
         "LSC_Start",
         "LSC_EntryFileRange",
         "LSC_EntryFname",
@@ -3754,14 +3754,14 @@
         "SVM_SetCbSvr",
         "SVM_CallErr1",
         "SVM_CallErr",
-        "fn_800596D4",
-        "fn_80059764",
-        "fn_800597F4",
-        "fn_80059884",
-        "fn_80059914",
-        "fn_8005997C",
-        "fn_800599E4",
-        "fn_80059A4C",
+        "SVM_UnlockType5",
+        "SVM_UnlockType4",
+        "SVM_UnlockType3",
+        "SVM_UnlockType2",
+        "SVM_LockType5",
+        "SVM_LockType4",
+        "SVM_LockType3",
+        "SVM_LockType2",
         "SVM_Unlock",
         "SVM_Lock"
       ],
@@ -3781,7 +3781,7 @@
         "mfCiSetSctLen",
         "mfCiGetSctLen",
         "mfCiGetStat",
-        "fn_80059D68",
+        "mfCiStopTr",
         "mfCiReqRd",
         "mfCiTell",
         "mfCiSeek",
@@ -3890,19 +3890,19 @@
         "8006060C"
       ],
       "functions": [
-        "fn_8005C298",
-        "fn_8005C478",
-        "fn_8005C5C8",
-        "fn_8005C7C0",
-        "fn_8005C9D8",
-        "fn_8005CBF4",
-        "fn_8005D258",
-        "fn_8005D5A4",
-        "fn_8005DB68",
-        "fn_8005DCEC",
-        "fn_8005FBDC",
-        "fn_8005FCD8",
-        "fn_8005FDE0"
+        "SndUpdateVoiceModDepth",
+        "SndUpdateVoicePitch",
+        "SndUpdateVoiceSends",
+        "SndUpdateVoicePan",
+        "SndUpdateVoiceVolume",
+        "SndKillVoices",
+        "SndCalcSlotVolume",
+        "SndCheckExclusiveGroup",
+        "SndCalcStereoVolumes",
+        "SndStartLayerVoice",
+        "SndReleaseVoice",
+        "SndKillVoice",
+        "SndExecCommand"
       ],
       "how": {
         "literal-dedupe+section-order": 13
@@ -3917,16 +3917,16 @@
         "8006331C"
       ],
       "functions": [
-        "fn_8006060C",
-        "fn_80060724",
-        "fn_80060950",
-        "fn_80060BDC",
-        "fn_80060C54",
-        "fn_800622B0",
-        "fn_80062360",
-        "fn_80062654",
-        "fn_80063094",
-        "fn_800631EC"
+        "SndStopBankTracks",
+        "SndCalcTrackSends",
+        "SndCalcTrackVolume",
+        "SndDetachTrackVoice",
+        "SndPlayTrackRegion",
+        "SndReleaseAllTracks",
+        "SndLoadTrackRecord",
+        "SndExecTrackCommand",
+        "SndSendTrackCommand",
+        "SndInitTracks"
       ],
       "how": {
         "literal-dedupe+section-order": 10
@@ -3941,7 +3941,7 @@
         "80063EF4"
       ],
       "functions": [
-        "fn_8006331C"
+        "SndSetFx"
       ],
       "how": {
         "literal-dedupe+section-order": 1
@@ -3956,25 +3956,25 @@
         "800658B4"
       ],
       "functions": [
-        "fn_80063EF4",
-        "fn_80063F38",
-        "fn_8006413C",
-        "fn_800641A8",
-        "fn_80064230",
-        "fn_800643F4",
-        "fn_800647B8",
-        "fn_800647F0",
-        "fn_8006496C",
-        "fn_80064A30",
-        "fn_80064D4C",
-        "fn_80064E84",
-        "fn_80064FDC",
-        "fn_80065390",
-        "fn_80065528",
-        "fn_800657F4",
-        "fn_80065890",
-        "fn_8006589C",
-        "fn_800658A8"
+        "SndCalcPitchBend",
+        "SndUpdateBankSlots",
+        "SndUpdateAllSlots",
+        "SndUpdateTargetSlots",
+        "SndSetBankParam",
+        "SndExecPartEvent",
+        "SndUpdateTargetVoices",
+        "SndVoiceDropCallback",
+        "SndAllocVoice",
+        "SndUpdateMatchingVoices",
+        "SndFreeBankSlots",
+        "SndSetSlotProgram",
+        "SndLoadListSlots",
+        "SndReloadDefaultList",
+        "SndSelectList",
+        "SndInitBankMix",
+        "SndSetFxHeap",
+        "SndSetErrorCallback",
+        "SndSetCommandCallback"
       ],
       "how": {
         "literal-dedupe+section-order": 19
@@ -3989,26 +3989,26 @@
         "80069B10"
       ],
       "functions": [
-        "fn_800658B4",
-        "fn_80065A7C",
-        "fn_80065AC4",
-        "fn_80065AD0",
-        "fn_80065B08",
-        "fn_80065D70",
-        "fn_80065F34",
-        "fn_80066C14",
-        "fn_800672E4",
-        "fn_80067344",
-        "fn_800674FC",
-        "fn_80067898",
-        "fn_80067974",
-        "fn_80067DE4",
-        "fn_80067F68",
-        "fn_80068BFC",
-        "fn_80068EB4",
-        "fn_800692A4",
-        "fn_8006953C",
-        "fn_80069AE0"
+        "SndSendFxCommand",
+        "SndPushOutCommand",
+        "SndArqCallback",
+        "SndArqFreeCallback",
+        "SndInitAreas",
+        "SndFreeBank",
+        "SndLoadBankFile",
+        "SndLoadBank",
+        "SndGetBankVolume",
+        "SndSendControlChange",
+        "SndSendSystemCommand",
+        "SndSendCommand",
+        "SndUpdate",
+        "SndExit",
+        "SndInitState",
+        "SndInit",
+        "SndRunSeqs",
+        "SndStopSeqs",
+        "SndExecSeqCommand",
+        "SndForwardSeqCommand"
       ],
       "how": {
         "literal-dedupe+section-order": 20
@@ -4023,10 +4023,10 @@
         "8006A3DC"
       ],
       "functions": [
-        "fn_80069B10",
-        "fn_80069CE4",
-        "fn_80069FCC",
-        "fn_8006A1F8"
+        "SndKillMixVoices",
+        "SndExecMixCommand",
+        "SndCalcNoteLevel",
+        "SndInitMix"
       ],
       "how": {
         "literal-dedupe+section-order": 4
@@ -4063,43 +4063,43 @@
         "8006CCC8"
       ],
       "functions": [
-        "fn_8006AA20",
-        "fn_8006AA44",
-        "fn_8006AC44",
-        "fn_8006AE90",
-        "fn_8006AF94",
-        "fn_8006B048",
-        "fn_8006B188",
-        "fn_8006B224",
-        "fn_8006B294",
-        "fn_8006B3F0",
-        "fn_8006B470",
-        "fn_8006B55C",
-        "fn_8006B628",
-        "fn_8006B6F8",
-        "fn_8006B7B4",
-        "fn_8006B870",
-        "fn_8006B92C",
-        "fn_8006B99C",
-        "fn_8006BA74",
-        "fn_8006BB30",
-        "fn_8006BB74",
-        "fn_8006BB9C",
-        "fn_8006BBDC",
-        "fn_8006BC1C",
-        "fn_8006BC50",
-        "fn_8006BC84",
-        "fn_8006BCF8",
-        "fn_8006BE0C",
-        "fn_8006C134",
-        "fn_8006C17C",
-        "fn_8006C190",
-        "fn_8006C570",
-        "fn_8006C634",
-        "fn_8006C6E8",
-        "fn_8006C788",
-        "fn_8006C7E8",
-        "fn_8006C92C"
+        "LGResetCallback",
+        "LGUpdatePedals",
+        "LGUpdatePaddles",
+        "LGUpdateStatus",
+        "LGSamplingCallback",
+        "LGInitDevice",
+        "LGInit",
+        "LGExit",
+        "LGOpen",
+        "LGClose",
+        "LGRead",
+        "LGDownloadForceEffect",
+        "LGUpdateForceEffect",
+        "LGStartForceEffect",
+        "LGStopForceEffect",
+        "LGDestroyForceEffect",
+        "LGFFInit",
+        "LGFFInitForceTable",
+        "LGFFDownloadEffect",
+        "LGFFUpdateEffect",
+        "LGFFDestroyEffect",
+        "LGFFStartEffect",
+        "LGFFStopEffect",
+        "LGFFOpen",
+        "LGFFDestroyAllEffects",
+        "LGFFAllocEffectID",
+        "LGEffectInit",
+        "LGEffectSetParams",
+        "LGEffectStart",
+        "LGEffectStop",
+        "LGEffectUpdate",
+        "LGEffectApplyEnvelope",
+        "LGEffectCalcDirectedForce",
+        "LGEffectCalcSpring",
+        "LGEffectCalcDamper",
+        "LGFFInitState",
+        "LGFFUpdate"
       ],
       "how": {
         "sdk-order": 37
@@ -4113,15 +4113,15 @@
         "8006CFF8"
       ],
       "functions": [
-        "fn_8006CCC8",
-        "fn_8006CD20",
-        "fn_8006CD2C",
-        "fn_8006CD40",
-        "fn_8006CD50",
-        "fn_8006CDA8",
-        "fn_8006CDFC",
-        "fn_8006CE1C",
-        "fn_8006CE44"
+        "screen_2d_init",
+        "screen_2d_set_size",
+        "screen_2d_get_size",
+        "screen_2d_set_height",
+        "screen_2d_setup_projection",
+        "screen_2d_draw",
+        "screen_fade_set_color",
+        "screen_fade_set_alpha",
+        "screen_fade_draw"
       ],
       "how": {
         "data-evidence": 9
@@ -4139,57 +4139,57 @@
         "mathutil_init",
         "float_return_values",
         "approx_rsqrt",
-        "lbl_8006D0B4",
-        "lbl_8006D0E8",
-        "lbl_8006D118",
-        "lbl_8006D188",
-        "lbl_8006D1B8",
-        "lbl_8006D21C",
-        "lbl_8006D24C",
-        "lbl_8006D3D0",
-        "lbl_8006D46C",
-        "lbl_8006D534",
-        "lbl_8006D5A4",
-        "lbl_8006D5F0",
-        "lbl_8006D668",
-        "lbl_8006D6FC",
-        "lbl_8006D758",
-        "lbl_8006D784",
-        "lbl_8006D7B0",
-        "lbl_8006D7DC",
-        "fn_8006D830",
-        "lbl_8006D890",
-        "lbl_8006D8D8",
-        "lbl_8006D91C",
-        "lbl_8006D95C",
-        "lbl_8006D998",
-        "lbl_8006D9D8",
-        "lbl_8006DA50",
-        "lbl_8006DAEC",
-        "lbl_8006DB30",
-        "lbl_8006DB74",
-        "lbl_8006DBAC",
-        "lbl_8006DBE4",
-        "lbl_8006DC20",
-        "lbl_8006DC34",
-        "lbl_8006DC6C",
-        "lbl_8006DCA4",
-        "lbl_8006DCDC",
-        "lbl_8006DD14",
-        "lbl_8006DD48",
-        "lbl_8006DD7C",
-        "lbl_8006DF44",
-        "lbl_8006DFC4",
-        "lbl_8006E0A4",
-        "lbl_8006E13C",
-        "lbl_8006E1B0",
-        "fn_8006E250",
+        "mathutil_sqrt",
+        "mathutil_rsqrt",
+        "mathutil_rsqrt_and_sqrt",
+        "mathutil_sin",
+        "mathutil_sin_cos",
+        "mathutil_tan",
+        "mathutil_atan2",
+        "mathutil_asin",
+        "mathutil_acos",
+        "mathutil_vec_cos_between",
+        "mathutil_vec_lerp",
+        "mathutil_vec_set_len",
+        "mathutil_vec_normalize_len",
+        "mathutil_vec_cos_between_unchecked",
+        "mathutil_mtxA_from_identity",
+        "mathutil_mtx_from_identity",
+        "mathutil_mtxA_set_3x3_identity",
+        "mathutil_mtxA_from_translate",
+        "mathutil_mtxA_from_scale",
+        "mathutil_mtxA_from_rotate_x",
+        "mathutil_mtxA_from_rotate_y",
+        "mathutil_mtxA_from_rotate_z",
+        "mathutil_mtxA_set_3x3_rotate_y",
+        "mathutil_mtxA_set_3x3_rotate_z",
+        "mathutil_mtxA_from_mtxB_translate",
+        "mathutil_mtxA_normalize_axes",
+        "mathutil_mtxA_push",
+        "mathutil_mtxA_pop",
+        "mathutil_mtxA_to_mtx",
+        "mathutil_mtxA_from_mtx",
+        "mathutil_mtxA_peek",
+        "mathutil_mtx_stack_drop",
+        "mathutil_mtxA_get_3x3",
+        "mathutil_mtxA_set_3x3",
+        "mathutil_mtxA_from_mtxB",
+        "mathutil_mtxA_to_mtxB",
+        "mathutil_mtx_copy",
+        "mathutil_mtx_copy_3x3",
+        "mathutil_mtxA_invert",
+        "mathutil_mtxA_rigid_invert",
+        "mathutil_mtxA_mult_right",
+        "mathutil_mtxA_translate",
+        "mathutil_mtxA_scale",
+        "mathutil_mtxA_tf_point",
+        "mathutil_mtxA_rigid_inv_tf_point",
         "mathutil_mtxA_rotate_x",
         "mathutil_mtxA_rotate_y",
         "mathutil_mtxA_rotate_z",
         "mathutil_mtxA_from_quat",
         "mathutil_quat_mult",
-        "func_80008378"
+        "mathutil_quat_scale_by_len_sq"
       ],
       "how": {
         "donor-name": 54
@@ -4204,11 +4204,11 @@
         "8006ED0C"
       ],
       "functions": [
-        "fn_8006E5FC",
-        "fn_8006E7E4",
-        "fn_8006E8DC",
-        "fn_8006E978",
-        "fn_8006EB4C"
+        "mathutil_mtxA_to_quat",
+        "mathutil_quat_from_axis_angle",
+        "mathutil_quat_normalize",
+        "mathutil_quat_from_two_vecs",
+        "mathutil_quat_slerp"
       ],
       "how": {
         "data-evidence": 5
@@ -4223,28 +4223,28 @@
         "8006FCB4"
       ],
       "functions": [
-        "fn_8006ED0C",
-        "fn_8006EDBC",
-        "fn_8006EE70",
-        "fn_8006EF10",
-        "fn_8006EFB4",
-        "fn_8006F038",
-        "fn_8006F120",
-        "fn_8006F1F0",
-        "fn_8006F394",
-        "fn_8006F3E4",
-        "fn_8006F4E0",
-        "fn_8006F5C4",
-        "fn_8006F6A8",
-        "fn_8006F774",
-        "fn_8006F78C",
-        "fn_8006F828",
-        "fn_8006F900",
-        "fn_8006F9A4",
-        "fn_8006FA24",
-        "fn_8006FB20",
-        "fn_8006FC1C",
-        "fn_8006FC5C"
+        "mathutil_calc_look_at_euler",
+        "mathutil_calc_look_at_pitch_yaw",
+        "mathutil_vec_to_euler",
+        "mathutil_vec_to_pitch_yaw",
+        "mathutil_euler_to_vec",
+        "mathutil_mtxA_from_view_look_at_roll",
+        "mathutil_mtxA_from_view_look_at",
+        "mathutil_mtxA_from_view_look_at_up",
+        "mathutil_mtxA_get_z_axis_yaw",
+        "mathutil_mtxA_to_yaw_pitch_roll",
+        "mathutil_mtxA_to_euler_yxz",
+        "mathutil_mtxA_to_roll_yaw_pitch",
+        "mathutil_mtxA_to_euler_zyx",
+        "mathutil_set_screen_size",
+        "mathutil_mtxA_project_to_screen",
+        "mathutil_mtxA_project_to_screen_culled",
+        "mathutil_mtxA_project_to_ndc",
+        "mathutil_mtx_slerp_rotation",
+        "mathutil_mtx_nlerp_rotation",
+        "mathutil_mtxA_nlerp_rotation",
+        "mathutil_str_equal",
+        "mathutil_strn_equal"
       ],
       "how": {
         "data-evidence": 22
@@ -4259,20 +4259,20 @@
         "80070158"
       ],
       "functions": [
-        "fn_8006FCB4",
-        "fn_8006FD1C",
-        "fn_8006FDEC",
-        "fn_8006FEFC",
-        "fn_8006FF8C",
-        "fn_8006FFBC",
-        "fn_8006FFC4",
-        "fn_8006FFCC",
-        "fn_8006FFDC",
-        "fn_8007001C",
-        "fn_80070068",
-        "fn_800700B4",
-        "fn_800700F4",
-        "fn_80070100"
+        "av_frame_init",
+        "av_frame_begin",
+        "av_frame_wait_draw_done",
+        "av_frame_show_buffer",
+        "av_frame_set_buffer_hold",
+        "av_frame_get_fifo_used",
+        "av_frame_set_retrace_interval",
+        "av_frame_set_timeout_callback",
+        "av_frame_set_draw_sync",
+        "av_frame_set_default_z_alpha",
+        "av_frame_switch_cpu_fifo",
+        "av_frame_wait_gp_read_idle",
+        "av_frame_draw_done_callback",
+        "av_frame_set_default_vtx_fmt"
       ],
       "how": {
         "data-evidence": 14
@@ -4287,23 +4287,23 @@
         "80070D60"
       ],
       "functions": [
-        "fn_80070158",
-        "fn_800702E4",
-        "fn_8007048C",
-        "fn_80070538",
-        "fn_80070620",
-        "fn_80070704",
-        "fn_8007075C",
-        "fn_80070774",
-        "fn_80070A58",
-        "fn_80070AC0",
-        "fn_80070CF8"
+        "av_system_init_lc",
+        "av_system_alloc_lc_blocks",
+        "av_system_count_free_lc_blocks",
+        "av_system_init_arena",
+        "av_system_set_render_mode",
+        "av_system_set_deflicker",
+        "av_system_set_single_frame_buffer",
+        "av_system_init_gx",
+        "av_system_init_math_constants",
+        "av_system_init_mtx_stack",
+        "av_system_alloc_from_arena"
       ],
       "how": {
         "string": 11
       },
       "lib": "",
-      "notes": "fn_800702E4, fn_80070620 and fn_80070AC0 use one \"avsystem.c\" literal (0x8015AA78). .data 0x8015AA78..0x8015AB70, .bss 0x8019E140..0x8019E20C, .sdata 0x801A6620, .sbss 0x801A6CE0..0x801A6D04, .sdata2 0x801A7410, .sbss2 0x801A7918."
+      "notes": "av_system_alloc_lc_blocks, av_system_set_render_mode and av_system_init_mtx_stack use one \"avsystem.c\" literal (0x8015AA78). .data 0x8015AA78..0x8015AB70, .bss 0x8019E140..0x8019E20C, .sdata 0x801A6620, .sbss 0x801A6CE0..0x801A6D04, .sdata2 0x801A7410, .sbss2 0x801A7918."
     },
     {
       "file": "avload.c",
@@ -4312,34 +4312,34 @@
         "80071C04"
       ],
       "functions": [
-        "fn_80070D60",
-        "fn_80070D94",
-        "fn_80070DE0",
-        "fn_80070DF0",
-        "fn_80070E00",
-        "fn_80070E1C",
-        "fn_80070F44",
-        "fn_80071044",
-        "fn_80071100",
-        "fn_800711A8",
-        "fn_80071268",
-        "fn_800712E4",
-        "fn_800713E0",
-        "fn_80071470",
-        "fn_80071484",
-        "fn_800715A0",
-        "fn_80071678",
-        "fn_80071718",
-        "fn_8007174C",
-        "fn_80071794",
-        "fn_800717BC",
-        "fn_800718BC"
+        "av_load_set_file_funcs",
+        "av_load_reset_file_funcs",
+        "av_load_set_alloc_func",
+        "av_load_set_free_func",
+        "av_load_reset_mem_funcs",
+        "av_load_single_model",
+        "av_load_model_archive",
+        "av_load_model_archive_from_aram",
+        "av_load_model_archive_from_memory",
+        "av_load_free_model_archive",
+        "av_load_find_model",
+        "av_load_init_external_textures",
+        "av_load_init_archive_textures",
+        "av_load_get_texture_data",
+        "av_load_texture_list",
+        "av_load_texture_list_from_aram",
+        "av_load_texture_list_from_memory",
+        "av_load_free_texture_list",
+        "av_load_panic",
+        "av_load_alloc",
+        "av_load_calc_max_lod",
+        "av_load_init_tex_obj"
       ],
       "how": {
         "string": 22
       },
       "lib": "",
-      "notes": "The callbacks at .sbss 0x801A6D08..0x801A6D28 are set by fn_80070D60..fn_80070E00 and called by the loaders; fn_80070E1C shares its string with three loaders; .data 0x8015AB70..0x8015AC68 holds \"avload.c\". The literal pool starts 0.0f, unsigned conversion constant, 10.0f; the surviving code gives 0.0f, 10.0f first."
+      "notes": "The callbacks at .sbss 0x801A6D08..0x801A6D28 are set by av_load_set_file_funcs..av_load_reset_mem_funcs and called by the loaders; av_load_single_model shares its string with three loaders; .data 0x8015AB70..0x8015AC68 holds \"avload.c\". The literal pool starts 0.0f, unsigned conversion constant, 10.0f; the surviving code gives 0.0f, 10.0f first."
     },
     {
       "file": "avsupport.c",
@@ -4348,15 +4348,15 @@
         "80071D30"
       ],
       "functions": [
-        "fn_80071C04",
-        "fn_80071C64",
-        "fn_80071C8C",
-        "fn_80071CB4",
-        "fn_80071CC0",
-        "fn_80071CE0",
-        "fn_80071CE8",
-        "fn_80071D0C",
-        "fn_80071D2C"
+        "av_support_init_layer_texture",
+        "av_support_default_alloc",
+        "av_support_default_free",
+        "av_support_default_get_handle",
+        "av_support_default_open",
+        "av_support_default_get_size",
+        "av_support_default_read",
+        "av_support_default_close",
+        "av_support_default_after_close"
       ],
       "how": {
         "data-evidence": 9
@@ -4371,33 +4371,33 @@
         "80072778"
       ],
       "functions": [
-        "fn_80071D30",
-        "fn_80071ED4",
-        "fn_80072014",
-        "fn_800720B0",
-        "fn_80072168",
-        "fn_800721FC",
-        "fn_80072270",
-        "fn_80072344",
-        "fn_80072378",
-        "fn_800723B8",
-        "fn_800723D8",
-        "fn_800723F8",
-        "fn_80072404",
-        "fn_8007245C",
-        "fn_800724C8",
-        "u_gxutil_upload_some_mtx",
-        "fn_80072558",
-        "fn_800725DC",
-        "fn_80072614",
-        "fn_8007264C",
-        "fn_800726C0"
+        "gxutil_init",
+        "gxutil_set_fog",
+        "gxutil_set_fog_color",
+        "gxutil_set_fog_enable",
+        "gxutil_set_material_fog_enable",
+        "gxutil_set_perspective",
+        "gxutil_set_projectionv",
+        "gxutil_save_projection",
+        "gxutil_restore_projection",
+        "gxutil_begin_display_list",
+        "gxutil_end_display_list",
+        "gxutil_reset_vtx_desc_cache",
+        "gxutil_get_vertex_size",
+        "gxutil_set_vtx_desc_direct",
+        "gxutil_draw_noop",
+        "gxutil_load_pos_nrm_mtx",
+        "gxutil_load_pos_nrm_mtxA",
+        "gxutil_set_mat_color0",
+        "gxutil_set_amb_color0",
+        "gxutil_set_vtx_attr_fmt",
+        "gxutil_set_vtx_attr_fmt_list"
       ],
       "how": {
         "data-evidence": 21
       },
       "lib": "av",
-      "notes": ".sdata2 0x801A7448..0x801A7464, .sbss2 0x801A7920, .data 0x8015AC68..0x8015AD10, .bss 0x8019E250..0x8019F040 (fn_800725DC, fn_80072614, fn_8007264C and fn_800726C0 use that state). The next pool repeats 0.0f. The word at .sbss 0x801A6D30, set by avsystem.c, lies between this file and the next and is not assigned. The file name is a placeholder."
+      "notes": ".sdata2 0x801A7448..0x801A7464, .sbss2 0x801A7920, .data 0x8015AC68..0x8015AD10, .bss 0x8019E250..0x8019F040 (gxutil_set_mat_color0, gxutil_set_amb_color0, gxutil_set_vtx_attr_fmt and gxutil_set_vtx_attr_fmt_list use that state). The next pool repeats 0.0f. The word at .sbss 0x801A6D30, set by avsystem.c, lies between this file and the next and is not assigned. The file name is a placeholder."
     },
     {
       "file": "gxcache.c",
@@ -4406,55 +4406,55 @@
         "800749B0"
       ],
       "functions": [
-        "fn_80072778",
-        "fn_80072808",
-        "fn_80072864",
-        "fn_800728A8",
-        "fn_800729B0",
-        "fn_80072A50",
-        "fn_80072AB0",
-        "fn_80072B28",
-        "fn_80072B7C",
-        "fn_80072BD0",
-        "fn_80072C24",
-        "fn_80072CC4",
-        "fn_80072D64",
-        "fn_80072E20",
-        "fn_80072EDC",
-        "fn_800734A8",
-        "fn_800735C8",
-        "fn_80073620",
-        "fn_80073678",
-        "fn_800736C0",
-        "fn_80073778",
-        "fn_800737E4",
-        "fn_80073898",
-        "fn_800738E0",
-        "fn_800739E0",
-        "fn_80073A58",
-        "fn_80073B50",
-        "fn_80073C6C",
-        "fn_80073D60",
-        "fn_80073E8C",
-        "fn_80074188",
-        "fn_8007423C",
-        "fn_80074300",
-        "fn_800743C4",
-        "fn_80074438",
-        "fn_800744F8",
-        "fn_800745A4",
-        "fn_80074660",
-        "fn_800746A8",
-        "fn_80074718",
-        "fn_80074788",
-        "fn_800747D0",
-        "fn_80074918"
+        "gx_cache_init",
+        "gx_cache_invalidate",
+        "gx_cache_set_cull_mode",
+        "gx_cache_set_blend_mode",
+        "gx_cache_set_tev_swap_mode_table",
+        "gx_cache_force_tev_swap_mode_table",
+        "gx_cache_set_tev_swap_mode",
+        "gx_cache_set_color_update",
+        "gx_cache_set_alpha_update",
+        "gx_cache_set_z_comp_loc",
+        "gx_cache_set_tev_color_in",
+        "gx_cache_set_tev_alpha_in",
+        "gx_cache_set_tev_color_op",
+        "gx_cache_set_tev_alpha_op",
+        "gx_cache_set_tev_op",
+        "gx_cache_set_tev_order",
+        "gx_cache_set_tev_kcolor_sel",
+        "gx_cache_set_tev_kalpha_sel",
+        "gx_cache_set_num_tev_stages",
+        "gx_cache_set_tev_kcolor",
+        "gx_cache_load_tex_obj",
+        "gx_cache_set_projection",
+        "gx_cache_set_num_ind_stages",
+        "gx_cache_set_ind_tex_order",
+        "gx_cache_set_ind_tex_coord_scale",
+        "gx_cache_set_ind_tex_mtx",
+        "gx_cache_set_tev_indirect",
+        "gx_cache_set_tev_direct",
+        "gx_cache_set_tev_ind_warp",
+        "gx_cache_set_tev_ind_tile",
+        "gx_cache_set_scissor",
+        "gx_cache_set_disp_copy_src",
+        "gx_cache_set_tex_copy_src",
+        "gx_cache_set_disp_copy_dst",
+        "gx_cache_set_tex_copy_dst",
+        "gx_cache_set_copy_clear",
+        "gx_cache_set_tex_coord_gen2",
+        "gx_cache_set_num_tex_gens",
+        "gx_cache_set_line_width",
+        "gx_cache_set_point_size",
+        "gx_cache_set_num_chans",
+        "gx_cache_set_chan_ctrl",
+        "gx_cache_set_z_mode"
       ],
       "how": {
         "data-evidence": 43
       },
       "lib": "av",
-      "notes": "Setters over the GX state cache at 0x801A6D38 (0xCA0 bytes allocated in fn_80070158). Literal pool 0x801A7468..0x801A7480 repeats 0.0f of the previous pool; the next one repeats 0.0f and the unsigned conversion constant. Needs GC/2.5 or later (fn_800736C0, fn_800744F8). fn_80074918 is the last function that uses only the cache. The file name is a placeholder."
+      "notes": "Setters over the GX state cache at 0x801A6D38 (0xCA0 bytes allocated in av_system_init_lc). Literal pool 0x801A7468..0x801A7480 repeats 0.0f of the previous pool; the next one repeats 0.0f and the unsigned conversion constant. Needs GC/2.5 or later (gx_cache_set_tev_kcolor, gx_cache_set_copy_clear). gx_cache_set_z_mode is the last function that uses only the cache. The file name is a placeholder."
     },
     {
       "file": "avmaterial.c",
@@ -4463,45 +4463,45 @@
         "800777D4"
       ],
       "functions": [
-        "fn_800749B0",
-        "fn_80074A60",
-        "fn_80074A6C",
-        "fn_80074A7C",
-        "fn_80074A8C",
-        "fn_80074B40",
-        "fn_80074BC4",
-        "fn_80074C74",
-        "fn_80074CF4",
-        "fn_80074D08",
-        "fn_80074D18",
-        "fn_80074D28",
-        "fn_80074D68",
-        "fn_80074D78",
-        "fn_80074D88",
-        "fn_80075080",
-        "fn_80075240",
-        "fn_800756B0",
-        "fn_80075908",
-        "fn_80075C78",
-        "fn_80075D48",
-        "fn_80076134",
-        "fn_80076238",
-        "fn_800764A0",
-        "fn_80076790",
-        "fn_8007698C",
-        "fn_80076CD4",
-        "fn_80077240",
-        "fn_80077384",
-        "fn_80077488",
-        "fn_800775EC",
-        "fn_80077654",
-        "fn_80077714"
+        "av_material_set_tex_mtx",
+        "av_material_set_blend_override",
+        "av_material_reset_blend_override",
+        "av_material_set_callback",
+        "av_material_set_mul_color",
+        "av_material_set_mul_color_u8",
+        "av_material_set_add_color",
+        "av_material_set_add_color_u8",
+        "av_material_set_ambient_color",
+        "av_material_set_light_mask",
+        "av_material_set_specular_attn",
+        "av_material_set_specular_light_dir",
+        "av_material_set_specular_scale",
+        "av_material_set_texture_enable",
+        "av_material_append_refraction_stage",
+        "av_material_set_chan_colors",
+        "av_material_init",
+        "av_material_begin_model",
+        "av_material_setup",
+        "av_material_set_blend_mode",
+        "av_material_append_texture_stage",
+        "av_material_load_sphere_map_mtxs",
+        "av_material_append_sphere_map_stage",
+        "av_material_append_lit_sphere_map_stages",
+        "av_material_load_specular_mtxs",
+        "av_material_append_specular_stages",
+        "av_material_append_texture_layers",
+        "av_material_append_untextured_stage",
+        "av_material_set_lit_channels",
+        "av_material_set_unlit_color",
+        "av_material_update_specular_color",
+        "av_material_setup_mul_color_stage",
+        "av_material_setup_add_color_stage"
       ],
       "how": {
         "data-evidence": 33
       },
       "lib": "av",
-      "notes": "Literal pool 0x801A7480..0x801A74A4, .sbss2 0x801A7928, .rodata 0x80094E20, .data 0x8015AD10..0x8015AD34, .bss 0x8019F040..0x801A327C addressed off its first object, .sbss 0x801A6D40..0x801A6D8C. .bss order and the pool's first values show functions the linker removed. fn_80077654 and fn_80077714 carry no data and are placed here because fn_80075908 calls them. The file name is a placeholder."
+      "notes": "Literal pool 0x801A7480..0x801A74A4, .sbss2 0x801A7928, .rodata 0x80094E20, .data 0x8015AD10..0x8015AD34, .bss 0x8019F040..0x801A327C addressed off its first object, .sbss 0x801A6D40..0x801A6D8C. .bss order and the pool's first values show functions the linker removed. av_material_setup_mul_color_stage and av_material_setup_add_color_stage carry no data and are placed here because av_material_setup calls them. The file name is a placeholder."
     },
     {
       "file": "avdisp.c",
@@ -4510,39 +4510,39 @@
         "800791A4"
       ],
       "functions": [
-        "fn_800777D4",
-        "fn_80077848",
-        "fn_8007785C",
-        "fn_80077A18",
-        "fn_80077A20",
-        "fn_80077AD0",
-        "fn_80077B04",
-        "fn_80077B14",
-        "fn_80077B64",
-        "fn_80077BAC",
-        "fn_80077BBC",
-        "fn_80077BD4",
-        "fn_80077D40",
-        "fn_80077E0C",
-        "fn_80077E7C",
-        "fn_80077F8C",
-        "fn_800780A4",
-        "fn_800781B8",
-        "fn_80078344",
-        "fn_80078360",
-        "fn_80078538",
-        "fn_800786B0",
-        "fn_80078768",
-        "fn_80078884",
-        "fn_80078944",
-        "fn_800789D8",
-        "fn_80078BC4",
-        "fn_80078C28",
-        "fn_80078CDC",
-        "func_8008D6BC",
-        "fn_80078D60",
-        "fn_80078DA8",
-        "fn_80078F0C"
+        "av_disp_init",
+        "av_disp_clear_mtx_buffers",
+        "av_disp_alloc_mtx_buffers",
+        "av_disp_get_mtx_table",
+        "av_disp_reset_model_mtxs",
+        "av_disp_set_model_mtx_array",
+        "av_disp_set_alpha",
+        "av_disp_get_effective_vertices",
+        "av_disp_get_effective_header",
+        "av_disp_set_draw_callback",
+        "av_disp_set_cull_flip",
+        "av_disp_calc_vtx_num",
+        "av_disp_calc_tex_size",
+        "av_disp_setup_first_material",
+        "av_disp_draw_model_geometry",
+        "av_disp_draw_model",
+        "av_disp_draw_model_opaque",
+        "av_disp_draw_model_translucent",
+        "av_disp_call_display_list",
+        "av_disp_draw_effective_material",
+        "av_disp_skin_vertices",
+        "av_disp_draw_effective_model",
+        "av_disp_draw_effective_model_pass",
+        "av_disp_draw_strips_offset32",
+        "av_disp_draw_strips_offset16",
+        "av_disp_draw_material",
+        "av_disp_load_material_mtxs",
+        "av_disp_calc_model_mtxs",
+        "av_disp_end_model",
+        "av_disp_write_bp_reg",
+        "av_disp_set_hw_cull_mode",
+        "av_disp_init_model_archive",
+        "av_disp_init_model"
       ],
       "how": {
         "string": 33
@@ -4557,10 +4557,10 @@
         "80079654"
       ],
       "functions": [
-        "fn_800791A4",
-        "fn_800791E8",
-        "fn_800793D4",
-        "fn_800794F0"
+        "av_copy_init",
+        "av_copy_memcpy_lc",
+        "av_copy_memset_lc",
+        "av_copy_memcpy_words"
       ],
       "how": {
         "data-evidence": 4
@@ -5250,7 +5250,7 @@
         "80087F54"
       ],
       "functions": [
-        "fn_80087E80"
+        "cos_double"
       ],
       "how": {
         "donor-size": 1
@@ -5756,7 +5756,7 @@
         "InitMetroTRK_BBA",
         "TRKInitializeTarget",
         "__TRK_copy_vectors",
-        "fn_8008D154",
+        "TRKTargetTranslate",
         "EnableMetroTRKInterrupts"
       ],
       "how": {

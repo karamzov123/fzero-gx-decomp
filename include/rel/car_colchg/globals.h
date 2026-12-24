@@ -7,88 +7,49 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_9_bss_10: .bss size 0x4, referenced by 11 functions, shape {'object': 13}
-extern void *lbl_9_bss_10;
+// colchg_disp_event_manager: .bss size 0x4, referenced by 11 functions, shape {'object': 13}
+extern void *colchg_disp_event_manager;
 
-// lbl_9_bss_DC: .bss size 0x2, referenced by 10 functions, shape {'object': 10}
-extern s16 lbl_9_bss_DC;
+// colchg_disp_event: .bss size 0x2, referenced by 10 functions, shape {'object': 10}
+extern s16 colchg_disp_event;
 
-// lbl_9_bss_8: .bss size 0x4, referenced by 10 functions, shape {'object': 26, 'pointer': 13}
+// colchg_select: .bss size 0x4, referenced by 10 functions, shape {'object': 26, 'pointer': 13}
 typedef struct {
-    s16 unk_0;  // 14 loads, 2 stores
-    s16 unk_2;  // 1 loads, 0 stores
-    s16 unk_4;  // 9 loads, 2 stores
-    s16 unk_6;  // 5 loads, 1 stores
+    s16 car;  // 14 loads, 2 stores
+    s16 material_id;  // 1 loads, 0 stores
+    s16 material_index;  // 9 loads, 2 stores
+    s16 channel;  // 5 loads, 1 stores
     u8 pad_8[0x4];
-    s16 unk_C;  // 2 loads, 0 stores
-} Obj_9_bss_8_Target;
-extern Obj_9_bss_8_Target *lbl_9_bss_8;
+    s16 lod;  // 2 loads, 0 stores
+} ColchgSelectView;
+extern ColchgSelectView *colchg_select;
 
-// lbl_9_bss_0: .bss size 0x4, referenced by 6 functions, shape {'object': 44}
-extern void *lbl_9_bss_0;
+// colchg_light_buf: .bss size 0x4, referenced by 6 functions, shape {'object': 44}
+extern void *colchg_light_buf;
 
-// lbl_9_data_0: .data size 0x2, referenced by 4 functions, shape {'object': 1}
-extern s16 lbl_9_data_0;
+// colchg_car_name_language: .data size 0x2, referenced by 4 functions, shape {'object': 1}
+extern s16 colchg_car_name_language;
 
-// lbl_9_bss_14: .bss size 0xC8, referenced by 3 functions, shape {}
-extern u8 lbl_9_bss_14[0xC8];
+// colchg_views: .bss size 0xC8, referenced by 3 functions, shape {}
+extern u8 colchg_views[0xC8];
 
-// lbl_9_bss_C: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
-extern void *lbl_9_bss_C;
+// colchg_exec_event_manager: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
+extern void *colchg_exec_event_manager;
 
-// lbl_9_data_4: .data size 0x28, referenced by 1 functions, shape {}
-extern char lbl_9_data_4[0x28];  // 'car_colchg.c'
+// colchg_saved_color: .bss size 0x8, referenced by 1 functions, shape {'object': 2}
+extern u32 colchg_saved_color;
 
-// lbl_9_data_2C: .data size 0x11, referenced by 1 functions, shape {}
-extern char lbl_9_data_2C[0x11];  // 'colchg_menu_disp'
+// colchg_cars: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
+extern u32 colchg_cars;
 
-// lbl_9_data_40: .data size 0x13, referenced by 1 functions, shape {}
-extern char lbl_9_data_40[0x13];  // 'colchg_selcar_disp'
-
-// lbl_9_data_54: .data size 0x14, referenced by 1 functions, shape {}
-extern char lbl_9_data_54[0x14];  // 'colchg_selmate_disp'
-
-// lbl_9_bss_E0: .bss size 0x8, referenced by 1 functions, shape {'object': 2}
-extern u32 lbl_9_bss_E0;
-
-// lbl_9_data_68: .data size 0x13, referenced by 1 functions, shape {}
-extern char lbl_9_data_68[0x13];  // 'colchg_chgcol_disp'
-
-// lbl_9_data_9C: .data size 0x12, referenced by 1 functions, shape {}
-extern char lbl_9_data_9C[0x12];  // 'colchg_ezsel_disp'
-
-// lbl_9_data_B0: .data size 0x11, referenced by 1 functions, shape {}
-extern char lbl_9_data_B0[0x11];  // 'colchg_save_disp'
-
-// lbl_9_data_C4: .data size 0x8C, referenced by 1 functions, shape {}
-extern char lbl_9_data_C4[0x8C];  // 'colchg_load_disp'
-
-// lbl_9_data_150: .data size 0x28, referenced by 1 functions, shape {}
-extern u8 lbl_9_data_150[0x28];
-
-// lbl_9_data_178: .data size 0x14, referenced by 1 functions, shape {}
-extern u8 lbl_9_data_178[0x14];
-
-// lbl_9_data_18C: .data size 0x10, referenced by 1 functions, shape {}
-extern char lbl_9_data_18C[0x10];  // '%2d/%2d [%-16s]'
-
-// lbl_9_data_19C: .data size 0x7, referenced by 1 functions, shape {}
-extern char lbl_9_data_19C[0x7];  // 'Save?\n'
-
-// lbl_9_data_1A4: .data size 0x12, referenced by 1 functions, shape {}
-extern char lbl_9_data_1A4[0x12];  // 'Select Load Data\n'
-
-// lbl_9_bss_4: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
-extern u32 lbl_9_bss_4;
-
-// lbl_9_data_1B8: .data size 0x18C, referenced by 1 functions, shape {'object': 3}
+// colchg_submodes: .data size 0x18C, referenced by 1 functions, shape {'object': 3}
 typedef struct {
     u8 pad_0[0x20];
-    u32 unk_20;  // 1 loads, 0 stores
-    u32 unk_24;  // 1 loads, 0 stores
-    u32 unk_28;  // 1 loads, 0 stores
+    u32 init;  // 1 loads, 0 stores
+    u32 main;  // 1 loads, 0 stores
+    u32 exit;  // 1 loads, 0 stores
     u8 pad_2C[0x160];
-} Obj_9_data_1B8;
-extern Obj_9_data_1B8 lbl_9_data_1B8;
+} ColchgSubmodeView;
+extern ColchgSubmodeView colchg_submodes;
 
 #endif  // REL_CAR_COLCHG_GLOBALS_H

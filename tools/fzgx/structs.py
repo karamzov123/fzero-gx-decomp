@@ -292,6 +292,35 @@ def typedef_names(p, module: str) -> Dict[str, Dict[str, str]]:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def field_names(p, module: str) -> Dict[str, Dict[str, str]]:
+    """Chosen member names of generated records: {typedef name: {"<hex offset>": name}}
+    (config/<version>/<module>/field_names.json)."""
+    path = p.module_config_dir(module) / "field_names.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def name_fields(text: str, names: Dict[str, Dict[str, str]]) -> str:
+    """The generated text with the `unk_<offset>` members of the records in `names` renamed."""
+    def record(m):
+        chosen = names.get(m.group(2)) or {}
+        return re.sub(r"\bunk_([0-9A-F]+)(?=[;\[])", lambda f: chosen.get(f.group(1), f.group(0)), m.group(1)) + m.group(2) + ";"
+    return re.sub(r"^(typedef struct \{\n(?:    .*\n)*\} )(\w+);", record, text, flags=re.M)
+
+
+def used_names() -> set:
+    """Every name the sources use. A comment, an `extern` declaration and the #define/#undef of the name
+    itself are no use: an object nobody uses gets no block in the generated headers."""
+    root = Path(__file__).resolve().parent.parent.parent
+    used = set()
+    for f in [*(root / "src").rglob("*.*"), *(root / "include").rglob("*.*")]:
+        if f.suffix in (".c", ".h", ".inc", ".s", ".S"):
+            text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", f.read_text(errors="replace"), flags=re.S)
+            text = re.sub(r"^[ \t]*extern\b([^;(){}]*?)\b\w+[ \t]*((?:\[[^\];]*\][ \t]*)*;)", r"\1 \2", text, flags=re.M)
+            text = re.sub(r"^[ \t]*#[ \t]*(?:define|undef)[ \t]+\w+", " ", text, flags=re.M)
+            used |= set(re.findall(r"[A-Za-z_]\w*", text))
+    return used
+
+
 def _tname(names: Dict[str, Dict[str, str]], symbol: str, role: str, default: str) -> str:
     return (names.get(symbol) or {}).get(role) or default
 
@@ -520,7 +549,8 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
     order = [(name, n) for name, n in cnt.most_common() if n >= min_refs]
     # a forced name that symbols.txt no longer defines (renamed or made local) has no block: update_blocks drops it
     order += [(name, cnt[name]) for name in force if name in syms and name not in {o[0] for o in order}]
-    order = [o for o in order if not (names.get(o[0]) or {}).get("omit")]  # typedefs.json "omit": a TU defines it
+    used = used_names()
+    order = [o for o in order if o[0] in used and not (names.get(o[0]) or {}).get("omit")]  # typedefs.json "omit": a TU defines it
     for name, n in order:
         sd = syms[name]
         info = analyze(p, module, name)
@@ -554,7 +584,8 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
             for poff, fl in sorted(info.get("pointees", {}).items()):
                 if poff in nfields and fl:
                     pt = _tname(names, name, f"at_{poff:X}", f"{tname}_At{poff:X}")
-                    out.append(f"// object reached through {name}.unk_{poff:X}")
+                    member = field_names(p, module).get(tname, {}).get(f"{poff:X}", f"unk_{poff:X}")
+                    out.append(f"// object reached through {name}.{member}")
                     out.append(typedef(info, pt, fl))
                     ptr_types[poff] = pt
             pre, fields, dims = array_shapes(names, name, tname, info, ptr_types)
@@ -567,7 +598,7 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
                 out.append(f"extern {tname} {name};")
         out.append("")
     out.append(f"#endif  // {guard}")
-    return "\n".join(_include_shared_types(out)) + "\n"
+    return name_fields("\n".join(_include_shared_types(out)) + "\n", field_names(p, module))
 
 
 def oversize(p: Project, module: str, min_refs: int = 5) -> List[Dict[str, object]]:
@@ -635,22 +666,25 @@ def _raw_object_offsets(p: Project, module: str, symbol: str) -> List[int]:
     return offs
 
 
-def selfcheck(header_text: str, include_path: str) -> str:
-    """C that fails to compile if any generated field is not at the offset its name claims."""
+def selfcheck(header_text: str, include_path: str, names: Optional[Dict[str, Dict[str, str]]] = None) -> str:
+    """C that fails to compile if any generated field is not at the offset its name (or its entry in
+    `names`, see field_names) claims."""
     lines = ['#include "types.h"', f'#include "{include_path}"', "#define OFF(T, f) ((u32)&(((T *)0)->f))", ""]
     cur = None
     for line in header_text.splitlines():
         m = re.match(r"^typedef struct \{", line)
         if m:
-            fields = []
+            members = []
         m = re.match(r"^\} (\w+);", line)
         if m:
+            chosen = {f: o for o, f in ((names or {}).get(m.group(1)) or {}).items()}
+            fields = [(f, int(chosen.get(f) or f[4:], 16)) for f in members if f in chosen or re.fullmatch(r"unk_[0-9A-F]+", f)]
             for f, off in fields:
                 lines.append(f"typedef char check_{m.group(1)}_{f}[OFF({m.group(1)}, {f}) == 0x{off:X} ? 1 : -1];")
             continue
-        m = re.match(r"^\s+[\w ]+\*?\s*(unk_([0-9A-F]+))(?:\[\d+\])*;", line)
+        m = re.match(r"^\s+[\w ]+\*?\s*(\w+)(?:\[\d+\])*;", line)
         if m:
-            fields.append((m.group(1), int(m.group(2), 16)))
+            members.append(m.group(1))
     return "\n".join(lines) + "\n"
 
 
@@ -677,6 +711,7 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
                 cnt[r] += 1
     picks = []
     omitted = {k for k, v in typedef_names(p, module).items() if isinstance(v, dict) and v.get("omit")}
+    omitted |= set(syms) - used_names()
     for name, n in cnt.most_common():
         sd = syms[name]
         own = sd.section == ".data" and d_lo <= sd.addr < d_hi
@@ -754,7 +789,7 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
                 out.append(f"extern {tname} {name};")
         out.append("")
     out.append(f"#endif  // {guard}")
-    return "\n".join(_include_shared_types(out)) + "\n"
+    return name_fields("\n".join(_include_shared_types(out)) + "\n", field_names(p, module))
 
 
 TYPEDEF_END_RE = re.compile(r"^\} (\w+);$")
@@ -903,7 +938,7 @@ def write_header(p, module: str, tu: Optional[str] = None, min_refs: int = 20, o
     previous = out.read_bytes() if out.exists() else None
     out.write_text(text)
     chk = Path(".fzgx") / "header_selfcheck.c"
-    chk.write_text(selfcheck(text, f"{p.module_src_prefix(module)}/{out.name}"))
+    chk.write_text(selfcheck(text, f"{p.module_src_prefix(module)}/{out.name}", field_names(p, module)))
     cp = subprocess.run(["build/tools/wibo", "build/compilers/GC/1.3.2/mwcceppc.exe", "-nodefaults", "-proc", "gekko",
                          "-i", "include", "-c", str(chk), "-o", str(chk.with_suffix(".o"))], text=True, capture_output=True)
     if cp.returncode != 0:

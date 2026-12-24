@@ -9,7 +9,7 @@
  *
  * Evidence (owner approved sibling kernels 2026-12-12): SMB1 src/mathutil.h has the same
  * accumulation as mathutil_vec_dot_prod, but with memory operands (it loads the six values
- * itself); retail effect_car fn_1_6AF70 (2 sites), fn_1_6E62C (4) and fn_1_6B8A4 (4) feed
+ * itself); retail effect_car effect_car_spawn_drift_ptcl (2 sites), effect_car_spawn_water_jump_ptcl (4) and effect_car_spawn_jump_ptcl (4) feed
  * values that already sit in registers, and the result web is the caller's own named local,
  * numbered below the operands, which `x = __fmadds(c, d, x)` does not reproduce (it makes a
  * new, high-numbered web) and an inline function cannot (its result register is a callee

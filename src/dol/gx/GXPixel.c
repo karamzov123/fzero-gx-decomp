@@ -184,7 +184,7 @@ void GXSetZCompLoc(GXBool before_tex) {
 }
 
 
-static u32 lbl_8012B3E0[8] = {
+static u32 gx_pixel_fmt_table[8] = {
     0x00000000U, 0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000004U, 0x00000004U, 0x00000005U
 };
 
@@ -193,7 +193,7 @@ void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt) {
     u8 aa;
 
     oldPeCtrl = gx->peCtrl;
-    SET_REG_FIELD(gx->peCtrl, 3, 0, lbl_8012B3E0[pix_fmt]);
+    SET_REG_FIELD(gx->peCtrl, 3, 0, gx_pixel_fmt_table[pix_fmt]);
     SET_REG_FIELD(gx->peCtrl, 3, 3, z_fmt);
 
     if (oldPeCtrl != gx->peCtrl) {
@@ -206,7 +206,7 @@ void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt) {
         gx->dirtyState |= 4;
     }
 
-    if (lbl_8012B3E0[pix_fmt] == 4) {
+    if (gx_pixel_fmt_table[pix_fmt] == 4) {
         SET_REG_FIELD(gx->cmode1, 2, 9, (pix_fmt - 4) & 0x3);
         SET_REG_FIELD(gx->cmode1, 8, 24, 0x42);
         GX_WRITE_RAS_REG(gx->cmode1);

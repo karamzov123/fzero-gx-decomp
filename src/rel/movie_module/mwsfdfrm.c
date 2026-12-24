@@ -9,17 +9,17 @@
 
 typedef struct SFHHandle SFHHandle;
 
-extern void SUD_FindHeader(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
+extern void SUD_SearchSudDat(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
 extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */
 extern void SFD_GetFrm(SfdHandle *sfd, SfdVideoFrameInfo **frame);                   /* SFD_GetFrm */
 extern int SFD_GetRawHeader(SfdHandle *sfd, void **data, u32 *size);
 extern int SFD_GetFps(SfdHandle *sfd, int *frame_rate);                              /* SFD_GetFps */
-extern SFHHandle *fn_12_3310C(const void *data, u32 size);                            /* SFH_Create */
-extern void fn_12_330E0(SFHHandle *header);                                           /* SFH_Destroy */
-extern int fn_12_31528(SFHHandle *header, u8 stream_id, int *type);                   /* SFH_AnlyFtrColType */
-extern int fn_12_321E8(SFHHandle *header, int *count);                                /* SFH_AnlyMaxFrmNum */
-extern int fn_12_32DBC(SFHHandle *header, u8 stream_id, int *result);                 /* SFH_IsExistStmId */
-extern int fn_12_32EAC(SFHHandle *header, int *result);                               /* SFH_IsSfdHeader */
+extern SFHHandle *SFH_Create(const void *data, u32 size);                            /* SFH_Create */
+extern void SFH_Destroy(SFHHandle *header);                                           /* SFH_Destroy */
+extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);                   /* SFH_AnlyFtrColType */
+extern int SFH_AnlyMaxFrmNum(SFHHandle *header, int *count);                                /* SFH_AnlyMaxFrmNum */
+extern int SFH_IsExistStmId(SFHHandle *header, u8 stream_id, int *result);                 /* SFH_IsExistStmId */
+extern int SFH_IsSfdHeader(SFHHandle *header, int *result);                               /* SFH_IsSfdHeader */
 extern int MWSFD_IsFrmDivField(MwsPlayer *player);                                            /* MWSFD_IsFrmDivField */
 extern int MWSFSFX_IsFrmCcs(MwsPlayer *player);                                            /* MWSFSFX_IsFrmCcs */
 extern void MWSFSFX_SetPicUsrDat(MwsPlayer *player, void *data, int size);                     /* MWSFSFX_SetPicUsrDat */
@@ -56,13 +56,13 @@ static void mwsffrm_AnalySofdecHeader(MwsPlayer *player, const void *data, u32 s
     int color_type;
     SFHHandle *header;
 
-    header = fn_12_3310C(data, size);
+    header = SFH_Create(data, size);
     if (header == 0) {
         return;
     }
-    if (fn_12_32EAC(header, &is_header) != 0 && is_header != 0 &&
-        fn_12_32DBC(header, 0xE0, &stream_exists) != 0 && stream_exists != 0 &&
-        fn_12_31528(header, 0xE0, &color_type) != 0) {
+    if (SFH_IsSfdHeader(header, &is_header) != 0 && is_header != 0 &&
+        SFH_IsExistStmId(header, 0xE0, &stream_exists) != 0 && stream_exists != 0 &&
+        SFH_AnlyFtrColType(header, 0xE0, &color_type) != 0) {
         if (color_type == 3) {
             player->sfh_color_adjustment = 1;
             MWSFSFX_SetColAdj(player, 1);
@@ -70,7 +70,7 @@ static void mwsffrm_AnalySofdecHeader(MwsPlayer *player, const void *data, u32 s
             MWSFSFX_SetColAdj(player, 0);
         }
     }
-    fn_12_330E0(header);
+    SFH_Destroy(header);
 }
 
 static int mwsffrm_IsPicUsrDat(MwsPlayer *player) {
@@ -91,7 +91,7 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
     SfdHandle *sfd;
     u8 *user_data;
     int user_size;
-    int display_mode;
+    int frame_type;
     int skip_limit;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
@@ -124,20 +124,20 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
         player->current_frame = frame;
         current = frame;
         player->frame_structure = current->structure;
-        player->chroma_format = current->field_40;
-        player->frame_field_44 = current->field_44;
-        player->frame_field_48 = current->field_48;
-        player->frame_field_4C = current->field_4C;
-        player->chroma_position_h = current->field_50;
-        player->chroma_position_v = current->field_54;
-        player->frame_field_0A4 = 0;
+        player->chroma_format = current->chroma_format;
+        player->progressive_frame = current->progressive_frame;
+        player->copied_word_48 = current->copied_word_48;
+        player->copied_word_4C = current->copied_word_4C;
+        player->chroma_position_h = current->chroma_position_h;
+        player->chroma_position_v = current->chroma_position_v;
+        player->cleared_frame_word = 0;
         mwl_convFrmInfFromSFD(player, frame, output);
         picture_user = frame->picture_user;
         user_data = picture_user->data;
         user_size = picture_user->size;
         if (MWSFD_GetUsePicUsr() == 1 && player->picture_user_buffer != 0) {
             if (user_data != 0 && user_size > 4) {
-                SUD_FindHeader(user_data + 4, user_size - 4, &found_data, &found_size);
+                SUD_SearchSudDat(user_data + 4, user_size - 4, &found_data, &found_size);
             } else {
                 found_data = 0;
                 found_size = 0;
@@ -156,10 +156,10 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
             }
             MWSFSFX_SetPicUsrDat(player, player->picture_user_data, player->picture_user_size);
         }
-        if (player->previous_picture_order < output->picture_order) {
+        if (player->previous_concat_count < output->concat_count) {
             MWSFTAG_UpdateTagInf(player);
         }
-        player->previous_picture_order = output->picture_order;
+        player->previous_concat_count = output->concat_count;
         if (mwsffrm_IsPicUsrDat(player) == 1) {
             if (MWSFSFX_IsFrmCcs(player) == 1) {
                 MWSFD_SetColAdj(player, 1);
@@ -167,16 +167,16 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
                 MWSFD_SetColAdj(player, 0);
             }
         }
-        display_mode = 0;
+        frame_type = 0;
         switch (frame->structure) {
         case 3:
-            if (frame->field_44 == 0) {
-                display_mode = 2;
+            if (frame->progressive_frame == 0) {
+                frame_type = 2;
             }
             break;
         case 1:
         case 2:
-            display_mode = 2;
+            frame_type = 2;
             break;
         case 0:
         default:
@@ -184,9 +184,9 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
             break;
         }
         if (MWSFD_GetUsePicUsr() == 1 && MWSFD_IsFrmDivField(player) == 1) {
-            display_mode = 2;
+            frame_type = 2;
         }
-        output->display_mode = display_mode;
+        output->frame_type = frame_type;
     } else {
         output->buffer = 0;
     }
@@ -195,59 +195,59 @@ void mwPlyGetCurFrm(void *object, void *frame_output) {
 void mwl_convFrmInfFromSFD(MwsPlayer *player, SfdVideoFrameInfo *source, MwsFrame *output) {
     SfdHandle *sfd = player->sfd;
     void *buffer = source->frame_buffer;
-    int structure;
+    int buffer_format;
     int width;
     int height;
     int macroblocks_per_row;
     int macroblock_rows;
     int picture_type;
-    int field_24;
-    int field_28;
-    int display_time_source;
+    int error_count;
+    int recovered_count;
+    int total_time_value;
     int display_time_scale;
-    int presentation_source;
-    int picture_order;
+    int movie_time_value;
+    int concat_count;
     int frame_rate;
-    int display_time;
-    int presentation_time;
+    int total_frame_number;
+    int movie_frame_number;
     MwsPictureUserConfig *configured;
     MwsPictureUserConfig *internal;
     int user_size;
     u8 *user_data;
 
-    structure = mwl_convFrmStruct(source->output_format);
+    buffer_format = mwl_convFrmStruct(source->output_format);
     width = source->width;
     height = source->height;
     macroblocks_per_row = source->macroblocks_per_row;
     macroblock_rows = source->macroblock_rows;
     picture_type = mwl_convPtypeFromSFD(source->picture_type);
-    field_24 = source->decoded_dct_count;
-    display_time_source = source->field_34;
+    error_count = source->error_count;
+    total_time_value = source->total_time_value;
     display_time_scale = source->display_time_scale;
-    presentation_source = source->field_30;
-    picture_order = source->picture_order;
-    field_28 = source->skipped_dct_count;
+    movie_time_value = source->movie_time_value;
+    concat_count = source->concat_count;
+    recovered_count = source->recovered_count;
     if (SFD_GetFps(sfd, &frame_rate) != 0) {
         MWSFSVM_Error("E201301: MWSFD: GetFps failed.");
     }
-    display_time = (s64)display_time_source * frame_rate / ((s64)display_time_scale * 1000);
-    presentation_time = (s64)frame_rate * presentation_source / ((s64)display_time_scale * 1000);
+    total_frame_number = (s64)total_time_value * frame_rate / ((s64)display_time_scale * 1000);
+    movie_frame_number = (s64)frame_rate * movie_time_value / ((s64)display_time_scale * 1000);
     output->buffer = buffer;
-    output->structure = structure;
+    output->buffer_format = buffer_format;
     output->width = width;
     output->height = height;
     output->macroblocks_per_row = macroblocks_per_row;
     output->macroblock_rows = macroblock_rows;
     output->picture_type = picture_type;
     output->frame_rate = frame_rate;
-    output->display_time = display_time;
-    output->display_time_source = display_time_source;
+    output->total_frame_number = total_frame_number;
+    output->total_time_value = total_time_value;
     output->display_time_scale = display_time_scale;
-    output->picture_order = picture_order;
-    output->presentation_time = presentation_time;
-    output->presentation_source = presentation_source;
-    output->field_38 = field_24;
-    output->field_3C = field_28;
+    output->concat_count = concat_count;
+    output->movie_frame_number = movie_frame_number;
+    output->movie_time_value = movie_time_value;
+    output->error_count = error_count;
+    output->recovered_count = recovered_count;
     internal = &player->internal_picture_user;
     configured = player->picture_user;
     user_data = source->picture_user->data;
@@ -302,7 +302,7 @@ static int mwsffrm_DecideFrmType(SfdVideoFrameInfo *frame) {
 
     switch (frame->structure) {
     case 3:
-        if (frame->field_44 == 0) {
+        if (frame->progressive_frame == 0) {
             type = 2;
         }
         break;
@@ -345,7 +345,7 @@ void MWSFFRM_InitSfhInfTable(MwsPlayer *player) {
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output) {
     MPVPlaneSet plane;
 
-    fn_12_2A674(buffer, width, height, &plane);
+    SFD_CalcYccPlane(buffer, width, height, &plane);
     output->y = plane.planes[2];
     output->cb = plane.planes[0];
     output->cr = plane.planes[1];
@@ -380,7 +380,7 @@ int mwPlyIsNextFrmReady(MwsPlayer *player) {
         MWSFSVM_Error("E1122618: mwPlyIsNextFrmReady: handle is invalid.");
         return 0;
     }
-    return fn_12_2A508(mwPlyGetSfdHn(player));
+    return SFD_IsNextFrmReady(mwPlyGetSfdHn(player));
 }
 
 int mwPlyGetNumSkipDisp(MwsPlayer *player) {
@@ -394,7 +394,7 @@ int mwPlyGetNumSkipDisp(MwsPlayer *player) {
 static int mwsffrm_AnalyMaxFrmNum(SFHHandle *header) {
     int count;
 
-    if (fn_12_321E8(header, &count) == 0) {
+    if (SFH_AnlyMaxFrmNum(header, &count) == 0) {
         return -1;
     }
     return count;
@@ -413,15 +413,15 @@ int mwPlyGetMaxFrameCount(MwsPlayer *player) {
     if (size < 0x800 || data == 0) {
         return -1;
     }
-    header = fn_12_3310C(data, size);
+    header = SFH_Create(data, size);
     if (header == 0) {
         return -1;
     }
-    if (fn_12_32EAC(header, &is_header) == 0 || is_header == 0) {
-        fn_12_330E0(header);
+    if (SFH_IsSfdHeader(header, &is_header) == 0 || is_header == 0) {
+        SFH_Destroy(header);
         return -1;
     }
     result = mwsffrm_AnalyMaxFrmNum(header);
-    fn_12_330E0(header);
+    SFH_Destroy(header);
     return result;
 }

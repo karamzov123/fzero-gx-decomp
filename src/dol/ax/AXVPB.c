@@ -74,7 +74,7 @@ void __AXServiceVPB(AXVPB* pvpb) {
         return;
     }
     if (sync & AX_SYNC_FLAG_COPYALL) {
-        // copy the whole PB struct. (size: 0xF4)
+        // copy the PB struct up to its padding (52 words)
         u32* src;
         u32* dst;
         src = (void*)ppbUser;
@@ -400,7 +400,7 @@ static void __AXDumpVPB(AXVPB* pvpb) {
     __AXPushCallbackStack(pvpb);
 }
 
-void __AXSyncPBs(u32 lessDlpfycles) {
+void __AXSyncPBs(u32 lessDspCycles) {
     u32 cycles;
     u32 i;
     AXVPB* pvpb;
@@ -408,7 +408,7 @@ void __AXSyncPBs(u32 lessDlpfycles) {
     __AXNumVoices = 0;
     DCInvalidateRange(__AXPB, sizeof(__AXPB));
     DCInvalidateRange(__AXITD, sizeof(__AXITD));
-    cycles = (__AXGetCommandListCycles() + 0x10000) - 0x55F0 + lessDlpfycles;
+    cycles = (__AXGetCommandListCycles() + 0x10000) - 0x55F0 + lessDspCycles;
 
     for (i = 31; i; i--) {
         for (pvpb = __AXGetStackHead(i); pvpb; pvpb = pvpb->next) {

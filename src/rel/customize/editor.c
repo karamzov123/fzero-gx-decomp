@@ -12,7 +12,7 @@
 #include "font.h"
 #include "game/pad.h"
 
-/* the editing window (lbl_3_bss_A23EC) */
+/* the editing window (customize_editor_window) */
 typedef struct EditWindow {
     u8 page; /* the preview canvas shown now; the other one is drawn into */
     u8 pad_1[3];
@@ -24,85 +24,85 @@ typedef struct EditWindow {
     u8 pad_13;
     s16 fade;
     u8 hold; /* frames the button has been held */
-    u8 unk_17;
-    u8 unk_18;
+    u8 preview_offset_x;
+    u8 preview_offset_y;
     u8 pad_19[3];
 } EditWindow;
 
 #include "game/game_main.h"
 
-extern void (*lbl_3_data_3738[18])(EmblemEditor *);
-extern u8 fn_3_19C94(void);
+extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
+extern u8 toolkit_get_tool(void);
 extern GXColor color_picker_get_color(void);
-extern void fn_3_1445C(void);
-extern u8 fn_3_14600(void);
-extern GXColor fn_3_19F7C(u8 *, s16, s16);
-extern void color_picker_reset_blend(void);
+extern void emblem_maker_push_undo(void);
+extern u8 emblem_maker_matches_undo(void);
+extern GXColor toolkit_get_pixel(u8 *, s16, s16);
+extern void color_picker_use_custom_color(void);
 void color_picker_set_color(GXColor color);
-void customize_editor_update_canvas(u8 *canvas);
-extern void fn_3_19CA4(void);
-extern void fn_3_19CCC(void);
+void customize_editor_clear_canvas_border(u8 *canvas);
+extern void toolkit_set_selecting(void);
+extern void toolkit_set_selecting2(void);
 extern void DCStoreRange(void *, u32);
-extern f32 lbl_8006D188(s32);
-extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
-extern void fn_1_52690(const FontDrawPacket *, FontVertex *);
-extern s8 fn_1_A5DC4(void);
-extern void debug_draw_begin(void);
-extern void debug_draw_rect_fill(s16, s16, s16, s16, GXColor);
-extern void debug_draw_end(void);
-extern void fn_1_4E0F4(void);
+extern f32 mathutil_sin(s32);
+extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
+extern void sprite_load_pixels_callback(const FontDrawPacket *, FontVertex *);
+extern s8 screen_is_wide(void);
+extern void draw2d_begin(void);
+extern void draw2d_rect_fill(s16, s16, s16, s16, GXColor);
+extern void draw2d_end(void);
+extern void sprite_setup_gx(void);
 extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
 void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
-void customize_editor_draw_grid(void);
-void customize_editor_draw_cursor(s16, s16);
+void customize_editor_move_cursor(void);
+void customize_editor_draw_grid(s16, s16);
 
 #if VERSION != VERSION_JPN
-u8 lbl_3_bss_A23E8 = 0;
+u8 customize_editor_cursor_moved = 0;
 #endif
-EditWindow lbl_3_bss_A23EC;
-u8 lbl_3_bss_A2408;
-s16 lbl_3_bss_A240A;
-s16 lbl_3_bss_A240C;
+EditWindow customize_editor_window;
+u8 customize_editor_repeat_frame;
+s16 customize_editor_center_x;
+s16 customize_editor_center_y;
 
 /* Unknown retail object: .rodata 0x538, 4 bytes (colour FF FF FF FF). No code or data in any REL refers to it. */
-const GXColor lbl_3_rodata_538 = {0xFF, 0xFF, 0xFF, 0xFF};
+const GXColor customize_editor_unused_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-#define WINDOW lbl_3_bss_A23EC
+#define WINDOW customize_editor_window
 /* the preview canvas being drawn */
 #define PREVIEW WINDOW.preview[(WINDOW.page + 1) % 2]
 
 void customize_editor_init(void) {
     EmblemEditor *editor;
 
-    editor = fn_3_14074();
+    editor = emblem_maker_get_editor();
     editor->x = 0x20;
     editor->y = 0x20;
     WINDOW.flags = 0x20000000;
     WINDOW.zoom = 1;
     WINDOW.hold = 0;
     WINDOW.page = 0;
-    WINDOW.preview[0] = fn_1_45D0(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
-    WINDOW.preview[1] = fn_1_45D0(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
+    WINDOW.preview[0] = alloc_from_heap(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4A, 0x4A, 0x49));
+    WINDOW.preview[1] = alloc_from_heap(__OSCurrHeap, 0x2000, "editor.c", VERSION_SELECT(0x4B, 0x4B, 0x4A));
 #if VERSION != VERSION_JPN
-    fn_80008BEC(WINDOW.preview[0], 0, 0x2000);
-    fn_80008BEC(WINDOW.preview[1], 0, 0x2000);
+    mem_util_set(WINDOW.preview[0], 0, 0x2000);
+    mem_util_set(WINDOW.preview[1], 0, 0x2000);
 #endif
-    lbl_3_bss_A2408 = 0;
+    customize_editor_repeat_frame = 0;
 }
 
 void customize_editor_open(void) {
     WINDOW.flags = 0x80000000;
 }
 
-void customize_editor_close(void) {
+void customize_editor_open_wait_press(void) {
     WINDOW.dragging = 0;
     WINDOW.flags = 0x40000000;
 }
 
 void customize_editor_free_previews(void) {
-    fn_1_46B4(__OSCurrHeap, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
-    fn_1_46B4(__OSCurrHeap, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
+    alloc_free_to_heap(__OSCurrHeap, WINDOW.preview[0], "editor.c", VERSION_SELECT(0x71, 0x71, 0x6D));
+    alloc_free_to_heap(__OSCurrHeap, WINDOW.preview[1], "editor.c", VERSION_SELECT(0x72, 0x72, 0x6E));
 }
 
 void customize_editor_cycle_zoom(void) {
@@ -112,24 +112,24 @@ void customize_editor_cycle_zoom(void) {
     }
 }
 
-#define PAD lbl_1_bss_9F8[WINDOW.port]
-#define RUN_TOOL(n) lbl_3_data_3738[n](editor)
+#define PAD pad_buttons[WINDOW.port]
+#define RUN_TOOL(n) toolkit_tool_funcs[n](editor)
 
-void customize_editor_refresh_preview(void) {
+void customize_editor_update(void) {
     EmblemEditor *editor;
     u8 *canvas;
     GXColor color;
 
-    editor = fn_3_14074();
-    fn_80008BEC(PREVIEW, 0, 0x2000);
+    editor = emblem_maker_get_editor();
+    mem_util_set(PREVIEW, 0, 0x2000);
     if (!(WINDOW.flags & 0x20000000)) {
-        if (fn_3_19C94() != 9 && fn_3_19C94() != 10) {
-            customize_editor_draw_grid();
+        if (toolkit_get_tool() != 9 && toolkit_get_tool() != 10) {
+            customize_editor_move_cursor();
         } else {
-            editor->tool = fn_3_19C94();
+            editor->tool = toolkit_get_tool();
         }
         if ((PAD_BIT(PAD.pressed.buttons, 8)) && (WINDOW.flags & 0x40000000)) {
-            editor = fn_3_14074();
+            editor = emblem_maker_get_editor();
             canvas = editor->canvas;
             editor->canvas = PREVIEW;
             editor->color = color_picker_get_color();
@@ -145,9 +145,9 @@ void customize_editor_refresh_preview(void) {
                 RUN_TOOL(editor->tool);
                 if (WINDOW.hold > 39) {
                     editor->flags |= 0x04000000;
-                    fn_3_1445C();
+                    emblem_maker_push_undo();
                     WINDOW.hold = 0;
-                } else if (!fn_3_14600()) {
+                } else if (!emblem_maker_matches_undo()) {
                     WINDOW.hold++;
                 }
                 break;
@@ -156,9 +156,9 @@ void customize_editor_refresh_preview(void) {
                 RUN_TOOL(editor->tool);
                 if (WINDOW.hold > 39) {
                     editor->flags |= 0x04000000;
-                    fn_3_1445C();
+                    emblem_maker_push_undo();
                     WINDOW.hold = 0;
-                } else if (!fn_3_14600()) {
+                } else if (!emblem_maker_matches_undo()) {
                     WINDOW.hold++;
                 }
 #if VERSION != VERSION_JPN
@@ -171,7 +171,7 @@ void customize_editor_refresh_preview(void) {
             switch (editor->tool) {
             case 2:
                 RUN_TOOL(editor->tool);
-                fn_3_1445C();
+                emblem_maker_push_undo();
                 break;
             case 3:
             case 4:
@@ -187,7 +187,7 @@ void customize_editor_refresh_preview(void) {
                     DCInvalidateRange(PREVIEW, 0x2000);
                     RUN_TOOL(editor->tool);
                     DCStoreRange(PREVIEW, 0x2000);
-                    fn_3_1445C();
+                    emblem_maker_push_undo();
                 }
                 break;
             }
@@ -199,7 +199,7 @@ void customize_editor_refresh_preview(void) {
             if ((PAD_BIT(PAD.pressed.buttons, 1)) || (PAD_BIT(PAD.pressed.analog, 1))) {
                 editor->turn |= 0x10000000;
             }
-            RUN_TOOL(fn_3_19C94());
+            RUN_TOOL(toolkit_get_tool());
         }
         if (editor->tool == 10) {
             if (PAD_BIT(PAD.pressed.buttons, 0) || PAD_BIT(PAD.pressed.analog, 0)) {
@@ -214,14 +214,14 @@ void customize_editor_refresh_preview(void) {
             if ((PAD_BIT(PAD.pressed.buttons, 2)) || (PAD_BIT(PAD.pressed.analog, 2))) {
                 editor->turn |= 0x40000000;
             }
-            RUN_TOOL(fn_3_19C94());
+            RUN_TOOL(toolkit_get_tool());
         }
     }
     if ((PAD_BIT(PAD.pressed.buttons, 10))) {
-        color = fn_3_19F7C(editor->canvas, editor->x, editor->y);
+        color = toolkit_get_pixel(editor->canvas, editor->x, editor->y);
         editor->color = color;
         if (color.a) {
-            color_picker_reset_blend();
+            color_picker_use_custom_color();
             color_picker_set_color(color);
         }
     }
@@ -243,7 +243,7 @@ void customize_editor_refresh_preview(void) {
             } else {
                 RUN_TOOL(editor->tool);
             }
-            customize_editor_update_canvas(PREVIEW);
+            customize_editor_clear_canvas_border(PREVIEW);
             DCStoreRange(PREVIEW, 0x2000);
             editor->canvas = canvas;
         } else {
@@ -273,7 +273,7 @@ void customize_editor_refresh_preview(void) {
             if (!WINDOW.dragging) {
                 WINDOW.dragging = 0;
                 WINDOW.flags = 0x20000000;
-                fn_3_19CA4();
+                toolkit_set_selecting();
             } else {
                 WINDOW.dragging = 0;
             }
@@ -282,12 +282,12 @@ void customize_editor_refresh_preview(void) {
         case 1:
         case 9:
         case 10:
-            fn_3_1445C();
+            emblem_maker_push_undo();
             /* fall through */
         default:
             WINDOW.dragging = 0;
             WINDOW.flags = 0x20000000;
-            fn_3_19CCC();
+            toolkit_set_selecting2();
             break;
         }
     }
@@ -308,7 +308,7 @@ void customize_editor_draw_window(s16 time) {
     EmblemEditor *editor;
     s32 size;
 
-    editor = fn_3_14074();
+    editor = emblem_maker_get_editor();
     if (WINDOW.flags & 0x20000000) {
         WINDOW.fade = CLAMP(WINDOW.fade - 1, 0, 5);
     } else {
@@ -330,7 +330,7 @@ void customize_editor_draw_window(s16 time) {
         y = 64 - half_h;
     }
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = VERSION_SELECT(0x863A, 0x863A, 0x8639);
     p.x = 192.0f;
     p.y = 105.0f;
@@ -340,88 +340,88 @@ void customize_editor_draw_window(s16 time) {
     p.flags = 0x400000A;
     p.alpha = 0.0f;
     p.vertex_callback = customize_editor_draw_checkerboard;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = VERSION_SELECT(0x8607, 0x8607, 0x8606);
     p.x = 184.0f;
     p.y = 86.0f;
     p.z = 100.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
-    p.x = fn_1_48690(p.image) + 184;
+    SprToBuf(&p);
+    p.x = bitmap_get_image_width(p.image) + 184;
     p.flags |= 0x80000;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     if (editor->flags & 0x80000000) {
-        customize_editor_draw_cursor(192, 105);
+        customize_editor_draw_grid(192, 105);
     }
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = VERSION_SELECT(0x8605, 0x8605, 0x8604);
     p.x = 175.0f;
     p.y = 88.0f;
     p.z = 90.0f;
     p.alpha = 0.5f + WINDOW.fade / 10.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = 420.0f;
     p.y = 88.0f;
     p.z = 90.0f;
     p.flags = 0x80005;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = 175.0f;
     p.y = 334.0f;
     p.z = 90.0f;
     p.flags = 0x100005;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = 420.0f;
     p.y = 334.0f;
     p.z = 90.0f;
     p.flags |= 0x80000;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = VERSION_SELECT(0x8603, 0x8603, 0x8602);
     p.x = 202 + (half_w + (editor->x - x)) * WINDOW.zoom * 4 + WINDOW.zoom * 2;
     p.y = 94 + (half_h + (editor->y - y)) * WINDOW.zoom * 4 + WINDOW.zoom * 2;
     p.z = 29.0f;
     p.flags = 10;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     GXInvalidateTexAll();
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.x = 320.0f;
     p.y = 232.0f;
     p.z = 50.0f;
     p.scale_x = p.scale_y = 4.0f * WINDOW.zoom;
     p.flags = 0x400000A;
-    p.vertex_callback = fn_1_52690;
+    p.vertex_callback = sprite_load_pixels_callback;
     if (WINDOW.zoom > 1) {
-        fn_1_517EC(&p, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
+        sprite_set_rect(&p, x - half_w, y - half_h, half_w * 2, half_h * 2, 64, 64);
     }
-    fn_1_4FC50(&p, 5, 64, 64, editor->canvas);
+    sprite_add_pixels(&p, 5, 64, 64, editor->canvas);
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.x = 480.0f;
     p.y = 92.0f;
     p.z = 50.0f;
     p.scale_x = 1.0f;
     p.scale_y = 480.0f / 448.0f;
     p.flags = 5;
-    fn_1_4FC50(&p, 5, 64, 64, editor->canvas);
+    sprite_add_pixels(&p, 5, 64, 64, editor->canvas);
 
     color = color_picker_get_color();
-    off_x = WINDOW.unk_17 * WINDOW.zoom;
-    off_y = WINDOW.unk_18 * WINDOW.zoom;
-    pulse = 64.0f * (1.0f + lbl_8006D188(65535.0f * (lbl_801A66A0 % 120) / 119.0f));
+    off_x = WINDOW.preview_offset_x * WINDOW.zoom;
+    off_y = WINDOW.preview_offset_y * WINDOW.zoom;
+    pulse = 64.0f * (1.0f + mathutil_sin(65535.0f * (game_frame_count % 120) / 119.0f));
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.x = 320.0f;
     p.y = 232.0f;
     p.z = 30.0f;
     p.scale_x = p.scale_y = 4.0f * WINDOW.zoom;
     p.flags = 10;
-    p.vertex_callback = fn_1_52690;
+    p.vertex_callback = sprite_load_pixels_callback;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (!PPC_RLWNM(WINDOW.flags, 3, 31, 31)) {
         if (color.r >= 8 || color.g >= 8 || color.b >= 8) {
@@ -435,11 +435,11 @@ void customize_editor_draw_window(s16 time) {
         p.color_add.r = p.color_add.g = p.color_add.b = 0;
     }
     if (WINDOW.zoom > 1) {
-        fn_1_517EC(&p, off_x + (x - half_w), off_y + (y - half_h), half_w * 2, half_h * 2, 64, 64);
+        sprite_set_rect(&p, off_x + (x - half_w), off_y + (y - half_h), half_w * 2, half_h * 2, 64, 64);
     }
-    fn_1_4FC50(&p, 5, 64, 64, PREVIEW);
+    sprite_add_pixels(&p, 5, 64, 64, PREVIEW);
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.x = 480.0f;
     p.y = 92.0f;
     p.z = 30.0f;
@@ -455,9 +455,9 @@ void customize_editor_draw_window(s16 time) {
         p.color_add.r = p.color_add.g = p.color.b = 0; /* retail clears color.b here, not color_add.b */
     }
 #if VERSION == VERSION_JPN
-    fn_1_4FC50(&p, 5, 64, 64, WINDOW.preview[WINDOW.page]);
+    sprite_add_pixels(&p, 5, 64, 64, WINDOW.preview[WINDOW.page]);
 #else
-    fn_1_4FC50(&p, 5, 64, 64, PREVIEW);
+    sprite_add_pixels(&p, 5, 64, 64, PREVIEW);
 #endif
     WINDOW.page = (WINDOW.page + 1) % 2;
 }
@@ -479,25 +479,25 @@ void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex
     size = WINDOW.zoom * 8;
     dark = (GXColor){0x00, 0x00, 0x00, 0x64};
     light = (GXColor){0x37, 0x37, 0x37, 0x64};
-    if (fn_1_A5DC4()) {
+    if (screen_is_wide()) {
         off = 4 / WINDOW.zoom;
     }
-    debug_draw_begin();
+    draw2d_begin();
     for (i = 0; i < 256 / size; i++) {
         for (j = off; j < 256 / size - off; j++) {
             if ((i % 2) ^ (j % 2)) {
-                debug_draw_rect_fill(x + size * j, y + size * i, size, size, dark);
+                draw2d_rect_fill(x + size * j, y + size * i, size, size, dark);
             } else {
-                debug_draw_rect_fill(x + size * j, y + size * i, size, size, light);
+                draw2d_rect_fill(x + size * j, y + size * i, size, size, light);
             }
         }
     }
-    debug_draw_end();
-    fn_1_4E0F4();
+    draw2d_end();
+    sprite_setup_gx();
 }
 
 /* moves the cursor with the stick and the direction buttons */
-void customize_editor_draw_grid(void) {
+void customize_editor_move_cursor(void) {
     EmblemEditor *editor;
     u8 moved;
     f32 x;
@@ -506,69 +506,69 @@ void customize_editor_draw_grid(void) {
     s16 half_h;
 
     moved = 0;
-    editor = fn_3_14074();
-    lbl_3_bss_A2408++;
-    x = lbl_1_bss_BF0[WINDOW.port].stickX;
-    y = lbl_1_bss_BF0[WINDOW.port].stickY;
+    editor = emblem_maker_get_editor();
+    customize_editor_repeat_frame++;
+    x = pad_axis_values[WINDOW.port].stickX;
+    y = pad_axis_values[WINDOW.port].stickY;
 
-    if ((x < -0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
-        (x < -0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
-        (x < -0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+    if ((x < -0.25f && customize_editor_repeat_frame % (WINDOW.zoom + 6) == 0) ||
+        (x < -0.6f && customize_editor_repeat_frame % (WINDOW.zoom + 4) == 0) ||
+        (x < -0.95f && customize_editor_repeat_frame % 4 == 0) ||
         PAD_BIT(PAD.repeat.buttons, 0)) {
         moved = 1;
         editor->x = CLAMP(editor->x - 1, 1, 62);
 #if VERSION != VERSION_JPN
-        lbl_3_bss_A23E8 = 1;
+        customize_editor_cursor_moved = 1;
 #endif
-    } else if ((x > 0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
-               (x > 0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
-               (x > 0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+    } else if ((x > 0.25f && customize_editor_repeat_frame % (WINDOW.zoom + 6) == 0) ||
+               (x > 0.6f && customize_editor_repeat_frame % (WINDOW.zoom + 4) == 0) ||
+               (x > 0.95f && customize_editor_repeat_frame % 4 == 0) ||
                PAD_BIT(PAD.repeat.buttons, 1)) {
         moved = 1;
         editor->x = CLAMP(editor->x + 1, 1, 62);
 #if VERSION != VERSION_JPN
-        lbl_3_bss_A23E8 = 1;
+        customize_editor_cursor_moved = 1;
 #endif
     }
 
-    if ((y > 0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
-        (y > 0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
-        (y > 0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+    if ((y > 0.25f && customize_editor_repeat_frame % (WINDOW.zoom + 6) == 0) ||
+        (y > 0.6f && customize_editor_repeat_frame % (WINDOW.zoom + 4) == 0) ||
+        (y > 0.95f && customize_editor_repeat_frame % 4 == 0) ||
         PAD_BIT(PAD.repeat.buttons, 3)) {
         moved = 1;
         editor->y = CLAMP(editor->y - 1, 1, 62);
 #if VERSION != VERSION_JPN
-        lbl_3_bss_A23E8 = 1;
+        customize_editor_cursor_moved = 1;
 #endif
-    } else if ((y < -0.25f && lbl_3_bss_A2408 % (WINDOW.zoom + 6) == 0) ||
-               (y < -0.6f && lbl_3_bss_A2408 % (WINDOW.zoom + 4) == 0) ||
-               (y < -0.95f && lbl_3_bss_A2408 % 4 == 0) ||
+    } else if ((y < -0.25f && customize_editor_repeat_frame % (WINDOW.zoom + 6) == 0) ||
+               (y < -0.6f && customize_editor_repeat_frame % (WINDOW.zoom + 4) == 0) ||
+               (y < -0.95f && customize_editor_repeat_frame % 4 == 0) ||
                PAD_BIT(PAD.repeat.buttons, 2)) {
         moved = 1;
         editor->y = CLAMP(editor->y + 1, 1, 62);
 #if VERSION != VERSION_JPN
-        lbl_3_bss_A23E8 = 1;
+        customize_editor_cursor_moved = 1;
 #endif
     }
 
     if (moved) {
-        lbl_3_bss_A2408 = 1;
+        customize_editor_repeat_frame = 1;
     }
 
     half_w = (64 / WINDOW.zoom) / 2;
     half_h = (64 / WINDOW.zoom) / 2;
-    if (lbl_3_bss_A240A + half_w / 2 < 63 || lbl_3_bss_A240A - half_w / 2 > 0) {
-        lbl_3_bss_A240A = editor->x;
+    if (customize_editor_center_x + half_w / 2 < 63 || customize_editor_center_x - half_w / 2 > 0) {
+        customize_editor_center_x = editor->x;
     }
-    if (lbl_3_bss_A240C + half_h / 2 < 63 || lbl_3_bss_A240C - half_h / 2 > 0) {
-        lbl_3_bss_A240C = editor->y;
+    if (customize_editor_center_y + half_h / 2 < 63 || customize_editor_center_y - half_h / 2 > 0) {
+        customize_editor_center_y = editor->y;
     }
 
-    editor->tool = fn_3_19C94();
+    editor->tool = toolkit_get_tool();
 }
 
 /* draws the pixel grid over the canvas */
-void customize_editor_draw_cursor(s16 x, s16 y) {
+void customize_editor_draw_grid(s16 x, s16 y) {
     u16 width;
     FontDrawPacket p;
     u8 count;
@@ -576,7 +576,7 @@ void customize_editor_draw_cursor(s16 x, s16 y) {
 
     width = 0x40 / WINDOW.zoom;
     count = 0x100 / width - 1;
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = 12;
     p.flags = 5;
     p.z = 28.0f;
@@ -586,7 +586,7 @@ void customize_editor_draw_cursor(s16 x, s16 y) {
         p.y = 105.0f;
         p.scale_x = 0.06f;
         p.scale_y = 10.68f;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
         p.x = 192.0f;
         p.y = (i + 1) * width + 104;
         p.scale_x = 10.68f;
@@ -595,12 +595,12 @@ void customize_editor_draw_cursor(s16 x, s16 y) {
         } else {
             p.scale_y = 0.06f;
         }
-        fn_1_4F734(&p);
+        SprToBuf(&p);
     }
 }
 
 /* clears the outermost pixels of a canvas */
-void customize_editor_update_canvas(u8 *canvas) {
+void customize_editor_clear_canvas_border(u8 *canvas) {
     GXColor clear = {0, 0, 0, 0};
     u32 i;
 

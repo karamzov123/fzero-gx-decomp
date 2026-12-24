@@ -13,7 +13,7 @@
     1676
    ],
    "functions": [
-    "SUD_FindHeader",
+    "SUD_SearchSudDat",
     "SUD_IsTypeC",
     "SUD_IsTypeD",
     "SUD_Finish",
@@ -31,22 +31,22 @@
     2276
    ],
    "functions": [
-    "fn_12_68C",
-    "fn_12_6B8",
-    "fn_12_738",
-    "fn_12_740",
-    "fn_12_748",
-    "fn_12_750",
-    "fn_12_758",
-    "fn_12_77C",
-    "fn_12_7A0",
-    "fn_12_7C4",
-    "fn_12_7E8",
-    "fn_12_818",
-    "fn_12_8B4",
-    "fn_12_8C8",
-    "fn_12_8D4",
-    "fn_12_8DC"
+    "SFX_SetPlaneHeights",
+    "SFX_SkipPlaneLines",
+    "SFX_GetDivFieldDisabled",
+    "SFX_GetFieldMode",
+    "SFX_GetColAdj",
+    "SFX_SetColAdj",
+    "SFX_GetLuminance",
+    "SFX_SetLuminance",
+    "SFX_GetZclip",
+    "SFX_SetZclip",
+    "SFX_GetTagInf",
+    "SFX_SetTagInf",
+    "SFX_GetOutBufSize",
+    "SFX_SetOutBufSize",
+    "SFX_GetCompoMode",
+    "SFX_SetCompoMode"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfx/sfx_set.c",
    "how": {
@@ -55,7 +55,7 @@
     "interior": 5
    },
    "notes": [
-    "fn_12_68C, fn_12_6B8, fn_12_738, fn_12_740: inferred: no data; called only from sfx_cnv; GX sud_lib already equals the donor object"
+    "SFX_SetPlaneHeights, SFX_SkipPlaneLines, SFX_GetDivFieldDisabled, SFX_GetFieldMode: inferred: no data; called only from sfx_cnv; GX sud_lib already equals the donor object"
    ]
   },
   {
@@ -65,22 +65,22 @@
     12404
    ],
    "functions": [
-    "sfxcnv_CnvZbitToCft16",
-    "sfxcnv_CnvZbitToCft32",
-    "sfxcnv_CnvFrmZcmnImpl",
-    "sfxcnv_CnvFrmZ32",
-    "sfxcnv_CnvFrmZ16",
-    "sfxcnv_CnvFrmY84C44",
+    "sfxcnv_CnvZbitToCftFmt2",
+    "sfxcnv_CnvZbitToCftFmt3",
+    "sfxcnv_CnvFrmZcmn",
+    "SFX_CnvFrmZ32",
+    "SFX_CnvFrmZ16",
+    "SFX_CnvFrmY84C44",
+    "sfxcnv_CnvNormalYcc420plnToYuv422",
     "sfxcnv_CnvToYuv422",
-    "sfxcnv_DispatchYuv422",
     "sfxcnv_CnvFrmYUV422",
     "sfxcnv_CnvFrmYUV422Field",
-    "sfxcnv_CnvFrmYUV422Dispatch",
-    "sfxcnv_CnvToArgb8888Legacy",
-    "sfxcnv_CnvNormalYcc420ToArgb8888",
+    "SFX_CnvFrmYUV422",
+    "sfxcnv_CnvToArgb8888Fmt1",
+    "sfxcnv_CnvAlphaYcc420plnToArgb8888",
     "sfxcnv_CnvToArgb8888",
-    "fn_12_2F04",
-    "sfxcnv_Cleanup"
+    "SFX_CnvFrmArgb8888",
+    "SFX_CnvFrmARGB8888"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfx/sfx_cnv.c",
    "how": {
@@ -89,8 +89,8 @@
     "interior": 1
    },
    "notes": [
-    "sfxcnv_CnvZbitToCft16, sfxcnv_CnvZbitToCft32: rodata: pool 0x194 inside sfx_cnv .rodata 0x60..0x448; called by sfx_cnv sfxcnv_CnvFrmZcmnImpl",
-    "sfxcnv_CnvFrmY84C44, sfxcnv_CnvToYuv422, sfxcnv_DispatchYuv422, sfxcnv_CnvFrmYUV422, sfxcnv_CnvFrmYUV422Field, sfxcnv_CnvFrmYUV422Dispatch, sfxcnv_CnvToArgb8888Legacy, sfxcnv_CnvNormalYcc420ToArgb8888, sfxcnv_CnvToArgb8888, fn_12_2F04, sfxcnv_Cleanup: rodata: sfx_cnv pool 0x60 (0xC0/0x28C/0x2BC inside its range); one static call chain"
+    "sfxcnv_CnvZbitToCftFmt2, sfxcnv_CnvZbitToCftFmt3: rodata: pool 0x194 inside sfx_cnv .rodata 0x60..0x448; called by sfx_cnv sfxcnv_CnvFrmZcmn",
+    "SFX_CnvFrmY84C44, sfxcnv_CnvNormalYcc420plnToYuv422, sfxcnv_CnvToYuv422, sfxcnv_CnvFrmYUV422, sfxcnv_CnvFrmYUV422Field, SFX_CnvFrmYUV422, sfxcnv_CnvToArgb8888Fmt1, sfxcnv_CnvAlphaYcc420plnToArgb8888, sfxcnv_CnvToArgb8888, SFX_CnvFrmArgb8888, SFX_CnvFrmARGB8888: rodata: sfx_cnv pool 0x60 (0xC0/0x28C/0x2BC inside its range); one static call chain"
    ]
   },
   {
@@ -117,9 +117,9 @@
     "SFX_GetStatus",
     "SFX_GetCcirFx",
     "SFX_ReportError",
-    "SFX_DestroyHandle",
-    "SFX_CreateHandle",
-    "SFX_SetErrorCallback",
+    "SFX_Destroy",
+    "SFX_Create",
+    "SFX_SetErrFn",
     "SFX_Finish",
     "SFX_Init"
    ],
@@ -143,7 +143,7 @@
     "SFXA_GetLuminance",
     "SFXA_SetLuminance",
     "SFXA_NeedLuminanceUpdate",
-    "SFXA_ApplyDefaultTable",
+    "SFXA_MakeSplitLumaTable",
     "SFXA_UpdateLuminanceTable",
     "SFXA_Destroy",
     "SFXA_Create",
@@ -168,9 +168,9 @@
     18816
    ],
    "functions": [
-    "SFXZ_IsClipRangeValid",
-    "SFXZ_GetClipRange",
-    "SFXZ_SetClipRange",
+    "SFXZ_IsZclipSet",
+    "SFXZ_GetZclip",
+    "SFXZ_SetZclip",
     "SFXZ_MakeZ32Table",
     "SFXZ_MakeZ16Table",
     "SFXZ_MakeOrgZ32Table",
@@ -178,8 +178,8 @@
     "SFXZ_ParseTagInfo",
     "SFXZ_Destroy",
     "SFXZ_Create",
-    "SFXZ_StubA",
-    "SFXZ_StubB"
+    "SFXZ_Finish",
+    "SFXZ_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfx/sfx_zmv.c",
    "how": {
@@ -190,7 +190,7 @@
     "name": 1
    },
    "notes": [
-    "SFXZ_IsClipRangeValid, SFXZ_GetClipRange, SFXZ_SetClipRange: rodata: 0x4E8..0x4F0 is the start of sfx_zmv .rodata; called by the sfx_set wrappers 7A0/7C4"
+    "SFXZ_IsZclipSet, SFXZ_GetZclip, SFXZ_SetZclip: rodata: 0x4E8..0x4F0 is the start of sfx_zmv .rodata; called by the sfx_set wrappers 7A0/7C4"
    ]
   },
   {
@@ -200,10 +200,10 @@
     19000
    ],
    "functions": [
-    "SFX_SUD_IsTypeC",
-    "SFX_SUD_IsTypeD",
+    "SFX_GetTypeCcs",
+    "SFX_GetTypeDivField",
     "SFX_SUD_IsSet",
-    "SFX_SUD_SetData",
+    "SFX_SetPicUsrDat",
     "SFX_SUD_Finish",
     "SFX_SUD_Init"
    ],
@@ -255,7 +255,7 @@
     "DCT_FsriIdctCbp",
     "DCT_FsriIdctMask",
     "DCT_FsriIdctAll",
-    "fn_12_52E8",
+    "DCT_FsriSetGqr",
     "DCT_FsriInitSparseTbl",
     "DCT_FsriClearParams",
     "DCT_FsriInitScaleTbl",
@@ -292,9 +292,9 @@
     "mps_parse_packet_header",
     "mps_parse_system_header",
     "mps_parse_pack_header",
-    "mps_decode_stream",
-    "mps_dec_noop_6704",
-    "mps_dec_noop_6708"
+    "MPS_DecHd",
+    "mps_dec_finish_noop",
+    "mps_dec_init_noop"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_dec.c",
    "how": {
@@ -311,7 +311,7 @@
    ],
    "functions": [
     "MPS_ClassifyStartCode",
-    "MPS_ClassifyStartCodeExact"
+    "MPS_CheckDelim"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_del.c",
    "how": {
@@ -329,12 +329,12 @@
     27280
    ],
    "functions": [
-    "MPS_GetValuesAtA0",
-    "MPS_GetValuesAt20",
-    "MPS_GetValuesAt40Indexed",
-    "MPS_GetValuesAt14",
-    "MPS_Noop6A88",
-    "MPS_Noop6A8C"
+    "MPS_GetPketHd",
+    "MPS_GetLastSysHd",
+    "MPS_GetSysHd",
+    "MPS_GetPackHd",
+    "mps_get_finish_noop",
+    "mps_get_init_noop"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_get.c",
    "how": {
@@ -349,13 +349,13 @@
     28652
    ],
    "functions": [
-    "mps_free_handle",
-    "mps_alloc_handle",
+    "MPS_Destroy",
+    "MPS_Create",
     "mps_check_handle_invalid",
-    "mps_set_error_callback",
+    "MPS_SetErrFn",
     "mps_set_error",
-    "mps_shutdown",
-    "mps_init"
+    "MPS_Finish",
+    "MPS_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mps/mps_lib.c",
    "how": {
@@ -384,23 +384,23 @@
     35564
    ],
    "functions": [
-    "fn_12_72F4",
+    "MPVCDEC_NintraBlocks",
     "MPVCDEC_IntraBlocks",
-    "fn_12_77F4",
-    "fn_12_7870",
-    "fn_12_78C0",
-    "fn_12_7940",
-    "fn_12_7E58",
-    "fn_12_80BC",
-    "fn_12_8344",
-    "fn_12_847C",
-    "fn_12_86B8",
-    "fn_12_873C",
-    "fn_12_879C",
-    "fn_12_87FC",
-    "fn_12_8878",
-    "fn_12_89D4",
-    "fn_12_8A10"
+    "MPVCDEC_CalcMacroblockOffset",
+    "MPVCDEC_GetMacroblockOffset",
+    "MPVCDEC_SkipBMacroblocks",
+    "MPVCDEC_SkipPMacroblocks",
+    "MPVCDEC_StoreMacroblock",
+    "MPVCDEC_AverageAddResidualBlocks",
+    "MPVCDEC_AddResidualBlocks",
+    "MPVCDEC_PredictMacroblock",
+    "MPVCDEC_ReconstructBidirect",
+    "MPVCDEC_ReconstructBackward",
+    "MPVCDEC_ReconstructForward",
+    "MPVCDEC_ReconstructForwardRef",
+    "MPVCDEC_StoreIntraBlocks",
+    "MPVCDEC_ReconstructIntra",
+    "MPVCDEC_ReconstructIntraRef"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_cdec.c",
    "how": {
@@ -409,7 +409,7 @@
     "unresolved": 15
    },
    "notes": [
-    "fn_12_77F4, fn_12_7870, fn_12_78C0, fn_12_7940, fn_12_7E58, fn_12_80BC, fn_12_8344, fn_12_847C, fn_12_86B8, fn_12_873C, fn_12_879C, fn_12_87FC, fn_12_8878, fn_12_89D4, fn_12_8A10: unresolved: no data, no named callers; mpv_cmc starts with the donor first function"
+    "MPVCDEC_CalcMacroblockOffset, MPVCDEC_GetMacroblockOffset, MPVCDEC_SkipBMacroblocks, MPVCDEC_SkipPMacroblocks, MPVCDEC_StoreMacroblock, MPVCDEC_AverageAddResidualBlocks, MPVCDEC_AddResidualBlocks, MPVCDEC_PredictMacroblock, MPVCDEC_ReconstructBidirect, MPVCDEC_ReconstructBackward, MPVCDEC_ReconstructForward, MPVCDEC_ReconstructForwardRef, MPVCDEC_StoreIntraBlocks, MPVCDEC_ReconstructIntra, MPVCDEC_ReconstructIntraRef: unresolved: no data, no named callers; mpv_cmc starts with the donor first function"
    ]
   },
   {
@@ -419,9 +419,9 @@
     35800
    ],
    "functions": [
-    "MPV_CMC_SetBlockCounts",
-    "MPV_CMC_SetOutputStrides",
-    "MPV_CMC_InitSecondaryBlocks"
+    "MPVCMC_SetBlockCounts",
+    "MPVCMC_SetOutputStrides",
+    "MPVCMC_InitSecondaryBlocks"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_cmc.c",
    "how": {
@@ -457,9 +457,9 @@
     41844
    ],
    "functions": [
-    "mpv_find_start_code_fwd",
-    "mpv_find_start_code_bwd",
-    "mpv_classify_start_code"
+    "MPV_SearchDelim",
+    "MPV_BsearchDelim",
+    "MPV_CheckDelim"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_deli.c",
    "how": {
@@ -598,7 +598,7 @@
     "MPVMC08_OneRefH2",
     "MPVMC08_OneRefV2",
     "MPVMC08_OneRef1p",
-    "MPVMC_Clear16"
+    "MPVMC08_ClearFuncTbl"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_mc.c",
    "how": {
@@ -616,21 +616,21 @@
     "mpvvlc_InitIntRunLevel",
     "mpvvlc2_InitDcSizC",
     "mpvvlc2_InitDcSizY",
-    "MPVVLC_InitCbpSub2",
-    "MPVVLC_InitCbpSub1",
+    "mpvvlc_InitDcSizC",
+    "mpvvlc_InitDcSizY",
     "mpvvlc_InitCbpSub2",
-    "fn_12_FA5C",
-    "MPVVLC_InitRunLevelTbl",
+    "mpvvlc_InitCbpSub1",
+    "mpvvlc_InitMotion",
     "mpvvlc_InitMbTypeBpic",
-    "MPVVLC_InitScaleTbl",
-    "MPVVLC_InitCoeffTblC",
-    "MPVVLC_InitCoeffTblB",
-    "MPVVLC_InitCoeffTblA",
+    "mpvvlc_InitMbTypePpic",
+    "mpvvlc_InitMbaiBpic",
+    "mpvvlc_InitMbaiPpic",
+    "mpvvlc_InitMbaiIpic",
     "MPVVLC_InitTables",
     "MPVVLC_IsVlcSizErr",
-    "MPVVLC_IndexToCoord",
+    "MPVVLC_CalcMacroblockOffset",
     "MPVVLC_GetMacroblockOffset",
-    "MPVVLC_SetEndFrame"
+    "MPVVLC_SkipBMacroblocks"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_vlc.c",
    "how": {
@@ -639,7 +639,7 @@
     "unresolved": 4
    },
    "notes": [
-    "MPVVLC_IsVlcSizErr, MPVVLC_IndexToCoord, MPVVLC_GetMacroblockOffset, MPVVLC_SetEndFrame: unresolved: no data, no callers; mpv_umc starts at its donor second function"
+    "MPVVLC_IsVlcSizErr, MPVVLC_CalcMacroblockOffset, MPVVLC_GetMacroblockOffset, MPVVLC_SkipBMacroblocks: unresolved: no data, no callers; mpv_umc starts at its donor second function"
    ]
   },
   {
@@ -649,17 +649,17 @@
     75440
    ],
    "functions": [
-    "MPVUMC_CalcBlockOffsets",
-    "MPVUMC_CopyIntraBlocks",
-    "MPVUMC_PredictBlocks",
+    "MPVUMC_CopyMacroblock",
+    "MPVUMC_SkipPMacroblocks",
+    "MPVUMC_AverageAddResidualBlocks",
     "MPVUMC_AddResidualBlocks",
-    "MPVUMC_DecodeMotionBlocks",
-    "MPVUMC_ReconstructI",
-    "MPVUMC_ReconstructP",
-    "MPVUMC_ReconstructB",
-    "MPVUMC_CopyOutputBlock",
-    "MPVUMC_ReconstructSkipped",
-    "fn_12_12564",
+    "MPVUMC_PredictMacroblock",
+    "MPVUMC_ReconstructBidirect",
+    "MPVUMC_ReconstructBackward",
+    "MPVUMC_ReconstructForward",
+    "MPVUMC_StoreIntraBlocks",
+    "MPVUMC_ReconstructIntra",
+    "MPVUMC_SetGqr",
     "MPVUMC_Noop",
     "MPVUMC_InitOutRfb",
     "MPVUMC_InitFuncTables"
@@ -694,11 +694,11 @@
     131432
    ],
    "functions": [
-    "MPVMC_Copy16x16HalfHV",
-    "MPVMC_Copy16x16HalfH",
-    "MPVMC_Copy16x16HalfV",
-    "MPVMC_Copy16x16Full",
-    "MPVMC_ClearField34"
+    "MPVMC16_OneRefHV2",
+    "MPVMC16_OneRefH2",
+    "MPVMC16_OneRefV2",
+    "MPVMC16_OneRef1p",
+    "MPVMC16_ClearFuncTbl"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/mpv/mpv_mcy.c",
    "how": {
@@ -880,18 +880,18 @@
     149840
    ],
    "functions": [
-    "sfhds_GetVideoInfoStatus",
-    "sfhds_GetMuxVersion",
+    "SFHDS_GetColType",
+    "SFHDS_GetMuxVerNum",
     "sfhds_ParseHeader",
-    "sfhds_ReparseHeader",
-    "sfhds_LoadSeekHeader",
+    "sfhds_ParseRawHeader",
+    "SFHDS_ReprocessHdr",
     "sfhds_ProcessHeaderData",
-    "sfhds_CheckSfdHeader",
-    "sfhds_HandleHeaderChunk",
-    "sfhds_ResetHeaderState",
-    "sfhds_ClearHeaderState",
-    "sfhds_InitDecoderPool",
-    "sfhds_SetupWorkArea"
+    "SFHDS_IsSfdHeader",
+    "SFHDS_SetHdr",
+    "SFHDS_FinishFhd",
+    "SFHDS_InitFhd",
+    "SFHDS_Finish",
+    "SFHDS_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_hds.c",
    "how": {
@@ -908,15 +908,15 @@
     150904
    ],
    "functions": [
-    "sflib_Lock",
-    "sflib_Unlock",
-    "sflib_CheckHandle",
-    "sflib_SetErrorCallback",
-    "sflib_RecordError",
-    "sflib_ClearErrorInfo",
+    "SFLIB_UnlockCs",
+    "SFLIB_LockCs",
+    "SFLIB_CheckHn",
+    "SFD_SetErrFn",
+    "SFLIB_SetErr",
+    "SFLIB_InitErrInf",
     "SFD_Finish",
     "SFD_Init",
-    "sflib_CheckHandleSize"
+    "SFD_IsVersionCompatible"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_lib.c",
    "how": {
@@ -1001,39 +1001,39 @@
    ],
    "functions": [
     "SFMPV_Seek",
-    "fn_12_2692C",
-    "fn_12_269E4",
-    "fn_12_26B18",
-    "fn_12_26BB4",
-    "fn_12_26BDC",
-    "fn_12_26C04",
-    "fn_12_26C0C",
-    "fn_12_26C1C",
-    "fn_12_26C24",
-    "fn_12_26C2C",
-    "fn_12_26D24",
-    "fn_12_26D68",
-    "fn_12_270AC",
-    "fn_12_27224",
-    "fn_12_27478",
-    "fn_12_27884",
-    "fn_12_27C58",
-    "fn_12_2814C",
-    "fn_12_28304",
-    "fn_12_284F8",
-    "fn_12_28CC4",
-    "fn_12_29524",
-    "fn_12_298AC",
-    "fn_12_29FF8",
-    "fn_12_2A308",
-    "fn_12_2A328",
-    "fn_12_2A34C",
-    "fn_12_2A434",
-    "fn_12_2A508",
-    "fn_12_2A55C",
-    "fn_12_2A5C8",
-    "fn_12_2A674",
-    "fn_12_2A6FC"
+    "SFMPV_AddRead",
+    "sfmpv_SetFrmInf",
+    "SFMPV_GetRead",
+    "SFMPV_AddWrite",
+    "SFMPV_GetWrite",
+    "SFMPV_Pause",
+    "SFMPV_Stop",
+    "SFMPV_Start",
+    "SFMPV_Standby",
+    "SFMPV_Destroy",
+    "sfmpv_ErrFn",
+    "sfmpv_InitWork",
+    "SFMPV_Create",
+    "sfmpv_SetupDecFrm",
+    "sfmpv_DecodeFrm",
+    "sfmpv_IsFrmSkip",
+    "sfmpv_InitFrmBuf",
+    "sfmpv_Pts2Tc",
+    "sfmpv_DoReformTc",
+    "sfmpv_DecodeHeader",
+    "sfmpv_DecodeOneUnit",
+    "sfmpv_NeedSafeDlmRefresh",
+    "sfmpv_GetActiveSize",
+    "sfmpv_ExecServerSub",
+    "SFMPV_ExecServer",
+    "SFMPV_Finish",
+    "SFMPV_Init",
+    "SFD_SetPicUsrBuf",
+    "SFD_IsNextFrmReady",
+    "SFD_GetNumDecPool",
+    "SFD_SetMpvCond",
+    "SFD_CalcYccPlane",
+    "SFD_SetMpvParaTbl"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_mpv.c",
    "how": {
@@ -1182,7 +1182,7 @@
     "SFD_GetRawHeader",
     "SFD_GetTrHn",
     "SFD_GetPlyInf",
-    "SFD_GetPlaybackSettings",
+    "SFD_GetStreamInf",
     "SFSET_GetCond",
     "SFD_GetCond",
     "SFSET_SetCond",
@@ -1343,7 +1343,7 @@
    ],
    "functions": [
     "SFTMR_AddTsum",
-    "SFD_ResetTimerSummary"
+    "SFTMR_InitTsum"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_tmr.c",
    "how": {
@@ -1384,41 +1384,41 @@
     209628
    ],
    "functions": [
-    "fn_12_30BF8",
-    "fn_12_30D8C",
-    "fn_12_30F20",
-    "fn_12_310A0",
-    "fn_12_31224",
-    "fn_12_313A8",
-    "fn_12_31528",
-    "fn_12_316A8",
-    "fn_12_31860",
-    "fn_12_319EC",
-    "fn_12_31B5C",
-    "fn_12_31CA4",
-    "fn_12_31DFC",
-    "fn_12_31F44",
-    "fn_12_320A0",
-    "fn_12_321E8",
-    "fn_12_32280",
-    "fn_12_32318",
-    "fn_12_323B0",
-    "fn_12_3245C",
-    "fn_12_324E4",
-    "fn_12_3256C",
-    "fn_12_325F4",
-    "fn_12_3267C",
-    "fn_12_32714",
-    "fn_12_327AC",
-    "fn_12_32834",
-    "fn_12_328CC",
-    "fn_12_32A70",
-    "fn_12_32DBC",
-    "fn_12_32EAC",
-    "fn_12_330E0",
-    "fn_12_3310C",
-    "fn_12_33178",
-    "fn_12_331A8"
+    "SFH_AnlyFtrGopM",
+    "SFH_AnlyFtrGopN",
+    "SFH_AnlyFtrExpand",
+    "SFH_AnlyFtrSeqHdrFix",
+    "SFH_AnlyFtrFixFlag",
+    "SFH_AnlyFtrPicType",
+    "SFH_AnlyFtrColType",
+    "SFH_AnlyVideoPicRate",
+    "SFH_AnlyVideoSize",
+    "SFH_AnlyVideoBitRate",
+    "SFH_AnlyVideoCodec",
+    "SFH_AnlyAudioSmplRate",
+    "SFH_AnlyAudioChNum",
+    "SFH_AnlyAudioLayer",
+    "SFH_AnlyAudioCodec",
+    "SFH_AnlyMaxFrmNum",
+    "SFH_AnlyMaxVideoLen",
+    "SFH_AnlyMaxAudioLen",
+    "SFH_AnlyByteRate",
+    "SFH_AnlyPrivateElemNum",
+    "SFH_AnlyVideoElemNum",
+    "SFH_AnlyAudioElemNum",
+    "SFH_AnlyElemNum",
+    "SFH_AnlyPackSize",
+    "SFH_AnlyPketSizeLen",
+    "SFH_AnlyPackType",
+    "SFH_AnlyHdrSize",
+    "SFH_AnlyMuxVerNum",
+    "SFH_IsEffFtrInf",
+    "SFH_IsExistStmId",
+    "SFH_IsSfdHeader",
+    "SFH_Destroy",
+    "SFH_Create",
+    "SFH_Finish",
+    "SFH_Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfh/sfh_main.c",
    "how": {
@@ -1462,7 +1462,7 @@
     210080
    ],
    "functions": [
-    "UTY_MemsetD"
+    "UTY_MemsetDword"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/memsetd.c",
    "how": {
@@ -1495,9 +1495,9 @@
     210532
    ],
    "functions": [
-    "UTY_TmrGetFreq",
-    "UTY_TmrGetTick",
-    "UTY_TmrSetMovieId"
+    "UTY_GetTmrUnit",
+    "UTY_GetTmr",
+    "UTY_InitTmr"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/uty_tmr.c",
    "how": {
@@ -1512,9 +1512,9 @@
     210844
    ],
    "functions": [
-    "fn_12_33664",
-    "fn_12_33698",
-    "UTY_GetHeaderInfo"
+    "UTY_RestoreGqr",
+    "UTY_SaveGqr",
+    "UTY_GetMaxFrmNum"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/uty/uty_ppc.c",
    "how": {
@@ -1522,7 +1522,7 @@
     "inferred": 1
    },
    "notes": [
-    "UTY_GetHeaderInfo: inferred: calls sfh_main; mwsfdfrm starts with its donor first function"
+    "UTY_GetMaxFrmNum: inferred: calls sfh_main; mwsfdfrm starts with its donor first function"
    ]
   },
   {
@@ -1630,10 +1630,10 @@
     "MWSFSVM_GotoIdleBorder",
     "MWSFSVM_Error",
     "MWSFSVM_TestAndSet",
-    "MWSFSVM_UnlockCb0",
-    "MWSFSVM_LockCb0",
-    "MWSFSVM_UnlockCb1",
-    "MWSFSVM_LockCb1",
+    "MWSFSVM_UnlockType5",
+    "MWSFSVM_LockType5",
+    "MWSFSVM_UnlockType3",
+    "MWSFSVM_LockType3",
     "MWSFSVM_DeleteMainFunc",
     "MWSFSVM_EntryMainFunc",
     "MWSFSVM_DeleteIdleFunc",
@@ -1700,10 +1700,10 @@
     "MWSFD_IsFrmDivField",
     "MWSFSFX_IsFrmCcs",
     "MWSFSFX_SetPicUsrDat",
-    "MWSFSFX_GetSfxParams",
-    "MWSFSFX_SetSfxParams",
-    "MWSFSFX_ClearSfxState",
-    "MWSFSFX_ResetSfxState",
+    "MWSFSFX_GetLuminance",
+    "MWSFSFX_SetLuminance",
+    "MWSFSFX_GetZclip",
+    "MWSFSFX_SetZclip",
     "mwsftag_GetAinfFromSj",
     "MWSFTAG_UpdateTagInf",
     "MWSFTAG_ResetAinfSj",
@@ -1721,7 +1721,7 @@
     "mwPlyFxSetCompoMode",
     "mwPlyFxCnvFrmZ32",
     "mwPlyFxCnvFrmZ16",
-    "mwPlyFxCnvFrmYUV422TwoPlane",
+    "mwPlyFxCnvFrmY84C44",
     "mwPlyFxCnvFrmYUV422",
     "mwPlyFxCnvFrmARGB8888",
     "MWSFSFX_CnvFrmInfToSfx",
@@ -1934,8 +1934,8 @@
     "CFT_Ycc420plnToY84C44",
     "CFT_Ycc420plnToYcc422Tbl",
     "CFT_Ycc420plnToYcc422",
-    "fn_12_3CB74",
-    "fn_12_3D144",
+    "CFT_Ycc420plnToArgb8888Tbl",
+    "CFT_Ycc420plnToArgb8888",
     "CFT_Ycc420plnToArgb8888Init"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/cft/srcgc/cftyp422_ppc.c",
@@ -1946,7 +1946,7 @@
     "interior": 2
    },
    "notes": [
-    "CFT_InitSplitLumaArgbTable: rodata: CFT_InitSplitLumaArgbTable builds the color tables using the CFT pool at 0x2E10; called from sfx_alp SFXA_ApplyDefaultTable"
+    "CFT_InitSplitLumaArgbTable: rodata: CFT_InitSplitLumaArgbTable builds the color tables using the CFT pool at 0x2E10; called from sfx_alp SFXA_MakeSplitLumaTable"
    ]
   },
   {
@@ -1960,14 +1960,14 @@
     "CFTFX_NoopE",
     "CFTFX_NoopD",
     "CFTFX_NoopC",
-    "CFT_MakeYcc422DefaultTbl",
-    "CFTFX_MakeYcc422ColAdjTbl",
+    "CFT_MakeArgb8888ColAdjTbl",
+    "CFT_MakeYcc422ColAdjTbl",
     "CFTFX_NoopB",
-    "CFTFX_Ycc420ToRgba8Tile",
+    "CFTFX_Ycc420plnToZ32",
     "CFTFX_NoopA",
-    "CFTFX_Ycc420ToArgb8888Tbl",
-    "CFTFX_Ycc420ToArgb8888",
-    "CFTFX_Ycc420ToYuyv"
+    "CFTFX_YToArgb8888AlphaTbl",
+    "CFTFX_YToArgb8888Alpha",
+    "CFTFX_Ycc420plnToAcbycr8888"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/cft/srcgc/cftfx.c",
    "how": {

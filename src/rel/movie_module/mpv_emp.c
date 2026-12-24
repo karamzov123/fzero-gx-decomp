@@ -1,7 +1,7 @@
 #include "types.h"
 #include "byte_order.h"
 
-s16 lbl_12_data_68[36] = {
+s16 mpv_empty_mb_codes[36] = {
     0, 257, 771, 515, 772, 516, 773, 517, 1799, 1543, 2824,
     2568, 2312, 2056, 1800, 1544, 5898, 5642, 5386, 5130, 4874, 4618,
     8971, 8715, 8459, 8203, 7947, 7691, 7435, 7179, 6923, 6667, 6411,
@@ -149,7 +149,7 @@ s32 MPV_CheckEmptyMacroblocks(const u8 *data, intptr_t length, s32 macroblock_co
     if (remaining <= 0 || remaining > 33) {
         return 0;
     }
-    code = lbl_12_data_68[remaining];
+    code = mpv_empty_mb_codes[remaining];
     READ_CODE(value, (u8)code);
     if (value != (u32)code >> 8) {
         return 0;

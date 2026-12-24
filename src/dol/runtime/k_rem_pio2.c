@@ -6,11 +6,11 @@ extern double ldexp(double, int);
 
 extern double floor(double);
 
-const int lbl_80095590[4] = {
+const int init_jk[4] = {
     2, 3, 4, 6
 };
 
-const double lbl_800955A0[8] = {
+const double PIo2[8] = {
     1.5707962512969971, 7.5497894158615964e-08, 5.3903025299577648e-15, 3.2820034158079129e-22, 1.2706557530806761e-29, 1.2293330898111133e-36, 2.7337005381646456e-44, 2.1674168387780482e-51
 };
 
@@ -22,7 +22,7 @@ static const double two24 = 1.67772160000000000000e+07;
 
 static const double twon24 = 5.96046447753906250000e-08;
 
-int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int *ipio2) {
+int __kernel_rem_pio2(double *x, double *y, int x_exponent, int nx, int prec, const int *ipio2) {
     int jz;
     int jx;
     int jv;
@@ -35,20 +35,20 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
     int j;
     int k;
     int m;
-    int q0;
+    int z_exponent;
     int ih;
     double z;
     double fw;
     double f[20];
     double fq[20];
     double q[20];
-    jk = lbl_80095590[prec];
+    jk = init_jk[prec];
     jp = jk;
     jx = nx - 1;
-    jv = (e0 - 3) / 24;
+    jv = (x_exponent - 3) / 24;
     if (jv < 0)
         jv = 0;
-    q0 = e0 - 24 * (jv + 1);
+    z_exponent = x_exponent - 24 * (jv + 1);
     j = jv - jx;
     m = jx + jk;
     for (i = 0; i <= m; ++i, ++j)
@@ -66,17 +66,17 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
             iq[i] = (int)(z - two24 * fw);
             z = q[j - 1] + fw;
         }
-        z = ldexp(z, q0);
+        z = ldexp(z, z_exponent);
         z -= 8.0 * floor(z * 0.125);
         n = (int)z;
         z -= (double)n;
         ih = 0;
-        if (q0 > 0) {
-            i = iq[jz - 1] >> (24 - q0);
+        if (z_exponent > 0) {
+            i = iq[jz - 1] >> (24 - z_exponent);
             n += i;
-            iq[jz - 1] -= i << (24 - q0);
-            ih = iq[jz - 1] >> (23 - q0);
-        } else if (q0 == 0) {
+            iq[jz - 1] -= i << (24 - z_exponent);
+            ih = iq[jz - 1] >> (23 - z_exponent);
+        } else if (z_exponent == 0) {
             ih = iq[jz - 1] >> 23;
         } else if (z >= 0.5) {
             ih = 2;
@@ -95,8 +95,8 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
                     iq[i] = 0xFFFFFF - j;
                 }
             }
-            if (q0 > 0) {
-                switch (q0) {
+            if (z_exponent > 0) {
+                switch (z_exponent) {
                 case 1:
                     iq[jz - 1] &= 0x7FFFFF;
                     break;
@@ -108,7 +108,7 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
             if (ih == 2) {
                 z = one - z;
                 if (carry != 0)
-                    z -= ldexp(one, q0);
+                    z -= ldexp(one, z_exponent);
             }
         }
         if (z == zero) {
@@ -133,24 +133,24 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
     }
     if (z == 0.0) {
         --jz;
-        q0 -= 24;
+        z_exponent -= 24;
         while (iq[jz] == 0) {
             --jz;
-            q0 -= 24;
+            z_exponent -= 24;
         }
     } else {
-        z = ldexp(z, -q0);
+        z = ldexp(z, -z_exponent);
         if (z >= two24) {
             fw = (double)(int)(twon24 * z);
             iq[jz] = (int)(z - two24 * fw);
             ++jz;
-            q0 += 24;
+            z_exponent += 24;
             iq[jz] = (int)fw;
         } else {
             iq[jz] = (int)z;
         }
     }
-    fw = ldexp(one, q0);
+    fw = ldexp(one, z_exponent);
     for (i = jz; i >= 0; --i) {
         q[i] = fw * (double)iq[i];
         fw *= twon24;
@@ -158,7 +158,7 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
     for (i = jz; i >= 0; --i) {
         fw = 0.0;
         for (k = 0; k <= jp && k <= jz - i; ++k)
-            fw += lbl_800955A0[k] * q[i + k];
+            fw += PIo2[k] * q[i + k];
         fq[jz - i] = fw;
     }
     switch (prec) {

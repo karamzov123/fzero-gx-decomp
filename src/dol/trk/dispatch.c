@@ -26,19 +26,19 @@ enum {
     kDSStop = 0x1A
 };
 
-extern TRKBuffer lbl_801A36E8[3];
-extern u32 lbl_801A5098[6];
-static const char lbl_80095850[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
-static const char lbl_8009586C[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
+extern TRKBuffer gTRKMsgBufs[3];
+extern u32 gTRKFramingState[6];
+static const char trk_str_dispatch_command[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
+static const char trk_str_dispatch_complete[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 
 extern void MWTRACE(u32, ...);
-extern void *TRKGetBuffer(s32 arg0);
+extern void *TRKGetBuffer(s32 index);
 extern s32 TRKPollUART(void);
 extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
-extern s32 TRKSetBufferPosition(void *value, u32 arg1);
+extern s32 TRKSetBufferPosition(void *value, u32 position);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
-extern uintptr_t TRKReleaseBuffer(u32 arg0);
+extern uintptr_t TRKReleaseBuffer(u32 index);
 extern u32 GetTRKConnected(void);
 extern void SetTRKConnected(u32);
 extern s32 TRKDoConnect(TRKBuffer *);
@@ -65,58 +65,58 @@ void TRKProcessInput(u32 value);
 void TRKGetInput(void);
 s32 TRKTestForPacket(void);
 void usr_put_initialize(void);
-s32 usr_puts_serial(const char *arg0);
+s32 usr_puts_serial(const char *str);
 
-s32 TRKDispatchMessage(TRKBuffer *arg0) {
+s32 TRKDispatchMessage(TRKBuffer *buffer) {
     s32 result = 0x500;
 
-    TRKSetBufferPosition(arg0, 0);
-    MWTRACE(1, lbl_80095850, arg0->data[4]);
-    switch (arg0->data[4]) {
+    TRKSetBufferPosition(buffer, 0);
+    MWTRACE(1, trk_str_dispatch_command, buffer->data[4]);
+    switch (buffer->data[4]) {
     case kDSConnect:
-        result = TRKDoConnect(arg0);
+        result = TRKDoConnect(buffer);
         break;
     case kDSDisconnect:
-        result = TRKDoDisconnect(arg0);
+        result = TRKDoDisconnect(buffer);
         break;
     case kDSReset:
-        result = TRKDoReset(arg0);
+        result = TRKDoReset(buffer);
         break;
     case kDSOverride:
-        result = TRKDoOverride(arg0);
+        result = TRKDoOverride(buffer);
         break;
     case kDSVersions:
-        result = TRKDoVersions(arg0);
+        result = TRKDoVersions(buffer);
         break;
     case kDSSupportMask:
-        result = TRKDoSupportMask(arg0);
+        result = TRKDoSupportMask(buffer);
         break;
     case kDSReadMemory:
-        result = TRKDoReadMemory(arg0);
+        result = TRKDoReadMemory(buffer);
         break;
     case kDSWriteMemory:
-        result = TRKDoWriteMemory(arg0);
+        result = TRKDoWriteMemory(buffer);
         break;
     case kDSReadRegisters:
-        result = TRKDoReadRegisters(arg0);
+        result = TRKDoReadRegisters(buffer);
         break;
     case kDSWriteRegisters:
-        result = TRKDoWriteRegisters(arg0);
+        result = TRKDoWriteRegisters(buffer);
         break;
     case kDSContinue:
-        result = TRKDoContinue(arg0);
+        result = TRKDoContinue(buffer);
         break;
     case kDSStep:
-        result = TRKDoStep(arg0);
+        result = TRKDoStep(buffer);
         break;
     case kDSStop:
-        result = TRKDoStop(arg0);
+        result = TRKDoStop(buffer);
         break;
     case kDSSetOption:
-        result = TRKDoSetOption(arg0);
+        result = TRKDoSetOption(buffer);
         break;
     }
-    MWTRACE(1, lbl_8009586C, result);
+    MWTRACE(1, trk_str_dispatch_complete, result);
     return result;
 }
 

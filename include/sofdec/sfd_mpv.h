@@ -26,9 +26,9 @@ typedef struct SfdMpvFrame {
     void *frame_buffer;
     int time_value;
     int time_scale;
-    int decoded_dct_count;
-    int skipped_dct_count;
-    int picture_order;
+    int error_count;
+    int recovered_count;
+    int concat_count;
     int stream_time_value;       /* the time before and after the concatenated movies are added */
     int total_time_value;
     MwsPictureUserData *picture_user;
@@ -54,7 +54,7 @@ typedef struct SfdMpvFrameWork {
     u8 *frame_buffers[16];
     SfdMpvFrame *drawn_frame;
     int link_state;          /* 2 to 5: which pictures can be decoded after a skipped one */
-    int decode_mode;         /* the start codes that decoding resumes at */
+    int delimiter_mask; /* the start codes that decoding resumes at */
     int decoder_terminated;
     int gop_state;
     int skip_count;          /* pictures skipped since the last decoded one */
@@ -67,8 +67,8 @@ typedef struct SfdMpvFrameWork {
     int pts_group_pictures;
     int pts_last_picture;
     SfdPtsEntry pts;
-    int current_plane;
-    int reference_plane;
+    int forward_plane;
+    int backward_plane;
     MPVPlaneSet planes[2];
     SfdMpvFrame *reference_frames[2];
     SfdMpvFrame *pending_frame; /* the first field of a frame is decoded */
@@ -77,11 +77,11 @@ typedef struct SfdMpvFrameWork {
     SfdPictureUserBuffer picture_user;
 } SfdMpvFrameWork;
 
-void fn_12_2A6FC(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
-void fn_12_2A674(void *buffer, int width, int height, MPVPlaneSet *planes);                     /* SFD_CalcYccPlane */
-int fn_12_2A5C8(struct SfdHandle *handle, int condition, intptr_t value);                       /* SFD_SetMpvCond */
-int fn_12_2A55C(struct SfdHandle *handle, int *count);                                          /* SFD_GetNumDecPool */
-int fn_12_2A508(struct SfdHandle *handle);                                                      /* SFD_IsNextFrmReady */
-int fn_12_2A434(struct SfdHandle *handle, void *buffer, int count, int element_size);           /* SFD_SetPicUsrBuf */
+void SFD_SetMpvParaTbl(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
+void SFD_CalcYccPlane(void *buffer, int width, int height, MPVPlaneSet *planes);                     /* SFD_CalcYccPlane */
+int SFD_SetMpvCond(struct SfdHandle *handle, int condition, intptr_t value);                       /* SFD_SetMpvCond */
+int SFD_GetNumDecPool(struct SfdHandle *handle, int *count);                                          /* SFD_GetNumDecPool */
+int SFD_IsNextFrmReady(struct SfdHandle *handle);                                                      /* SFD_IsNextFrmReady */
+int SFD_SetPicUsrBuf(struct SfdHandle *handle, void *buffer, int count, int element_size);           /* SFD_SetPicUsrBuf */
 
 #endif

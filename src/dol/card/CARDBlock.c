@@ -7,13 +7,13 @@
 
 void EraseCallback(s32 chan, s32 result);
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 void WriteCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
 
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result >= 0) {
         u16 *fat0 = (u16 *)((u8 *)card->workArea + 0x6000);
         u16 *fat1 = (u16 *)((u8 *)card->workArea + 0x8000);
@@ -41,10 +41,10 @@ static inline u16 *__card_get_fat_block_inline(CARDControl *card) { return card-
 void EraseCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    u32 temp[2];
+    u32 unused_words[2];
     u16 *fat;
     u32 addr;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -74,7 +74,7 @@ s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback) {
     u16 startBlock;
     u16 prevBlock;
     u16 count;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (!card->attached) {
         return -3;
     }
@@ -115,7 +115,7 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
     CARDControl *card;
     u16 *fat;
     u16 nextBlock;
-    card = card = &lbl_80177960[chan];
+    card = card = &__CARDBlock[chan];
     if (!card->attached) {
         return -3;
     }
@@ -140,7 +140,7 @@ void EraseCallback(s32 chan, s32 result);
 
 s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback) {
     CARDControl *card;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     ++fat[2];
     __CARDCheckSum(fat + 2, 0x1FFC, fat, fat + 1);
     DCStoreRange(fat, 0x2000);
@@ -149,7 +149,6 @@ s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback) {
                              EraseCallback);
 }
 
-/* --- dol/fn_8002C4BC.c --- */
-CARDDir *fn_8002C4BC(CARDControl *card) {
+CARDDir *__CARDGetDirBlock(CARDControl *card) {
     return card->currentDir;
 }

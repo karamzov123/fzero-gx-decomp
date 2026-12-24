@@ -8,19 +8,19 @@
 extern void ADXERR_CallErrFunc1(const char *message);
 void ADXT_Stop(ADXTHandle *handle);
 
-void ADXT_StartFname(ADXTHandle *arg0, char *arg1) {
-    if (arg0 == 0 || arg1 == 0) {
+void ADXT_StartFname(ADXTHandle *adxt, char *filename) {
+    if (adxt == 0 || filename == 0) {
         ADXERR_CallErrFunc1("E02080807 ADXT_StartFname: parameter error");
     } else {
-        ADXT_Stop(arg0);
-        strcpy((char *)arg0->work_end, (const char *)arg1);
-        arg0->pending_filename = (const char *)arg0->work_end;
-        arg0->pending_directory = 0;
-        arg0->pending_file_offset = 0;
-        arg0->pending_file_sectors = 0xFFFFF;
-        arg0->status = 1;
-        arg0->pending_stream_start = 1;
-        arg0->stream_type = 0;
-        arg0->link_enabled = 0;
+        ADXT_Stop(adxt);
+        strcpy((char *)adxt->filename_buffer, (const char *)filename);
+        adxt->pending_filename = (const char *)adxt->filename_buffer;
+        adxt->pending_directory = 0;
+        adxt->pending_offset_sectors = 0;
+        adxt->pending_file_sectors = 0xFFFFF;
+        adxt->status = 1;
+        adxt->pending_stream_start = 1;
+        adxt->stream_type = 0;
+        adxt->link_enabled = 0;
     }
 }

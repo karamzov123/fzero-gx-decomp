@@ -10,14 +10,14 @@
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
 
-struct fn_1_E174_lbl_1_rodata_4E0 {
-    f32 unk_0;
+struct LiveCameraUnusedRodataView {
+    f32 unused_float_00;
     u8 pad_4[0x10];
-    f32 unk_14;
+    f32 unused_float_14;
     u8 pad_18[0x4];
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
+    f32 unused_float_1C;
+    f32 unused_float_20;
+    f32 unused_float_24;
 };
 
 #include "game/main_rel/adxt_stop_types.h"
@@ -26,54 +26,54 @@ struct fn_1_E174_lbl_1_rodata_4E0 {
 
 typedef struct {
     u32 flags;
-    s32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-} Sig_fn_1_45730_LoadEntry;
+    s32 id;
+    u32 addr;
+    u32 size;
+} LiveCamLoadSlot;
 
 typedef struct {
-    u32 unk_0;
+    u32 kind;
     u8 pad_4[0x48];
-    Sig_fn_1_45730_LoadEntry entry;
-} Sig_fn_1_45730_LoadResult;
+    LiveCamLoadSlot entry;
+} LiveCamLoadHandle;
 
 typedef struct {
-    u8 unk_0;
+    u8 mode;
     u8 pad_1;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    u16 unk_8;
+    s16 shot;
+    s16 shot_preset;
+    s16 car_index;
+    u16 selected_car_index;
     u8 pad_A[0x2];
-    u32 unk_C;
-    u16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
+    u32 flags;
+    u16 table_index;
+    s16 next_shot;
+    s16 next_shot_preset;
     u8 pad_16[0x2];
-    u32 unk_18;
+    u32 shot_changed;
     u8 pad_1C[0x48];
-    u16 unk_64;
-} Sig_fn_1_101D0_Fn_1_101D0_State;
+    u16 timer;
+} LiveCamCourseState;
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_11544_LiveCamVec;
+} LiveCamColiVec;
 
 typedef struct {
     f32 m[3][4];
 } LiveCamMtx;
 
-extern void sound_bgm_play(Sig_ADXT_Stop_ADXTHandle *, u32);
-extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
-extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);
-extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
-extern void fn_1_862D4(int, Vec3 *);
-/* returns a status in r3 (fn_1_648DC tests it; stcoli.c callers store it) */
-extern int fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, void *, void *, void *);
-extern void fn_8006E2B0(void *, Vec3 *);
+extern void sound_bgm_play(AdxtStopHandle *, u32);
+extern int load_open(char *, LiveCamLoadHandle *);
+extern u32 load_get_size(LiveCamLoadHandle *);
+extern void load_read(LiveCamLoadHandle *, void *, u32, u32);
+extern void load_close(LiveCamLoadHandle *);
+extern void live_camera_init_course_shot(LiveCamCourseState *);
+extern void car_get_pos(int, Vec3 *);
+/* returns a status in r3 (effect_update_car_break_ptcl tests it; stcoli.c callers store it) */
+extern int coli_sweep_course(void *, LiveCamColiVec *, void *, void *, u32, void *, u32, void *, void *, void *);
+extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 
 #endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H

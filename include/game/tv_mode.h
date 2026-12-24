@@ -12,6 +12,6 @@ typedef struct {
     s16 euRgb60; /* the console's 60 Hz setting at the start */
 } TvMode;
 
-extern TvMode rgn_lbl_1_bss_7031C;
+extern TvMode tv_mode_question;
 
 #endif

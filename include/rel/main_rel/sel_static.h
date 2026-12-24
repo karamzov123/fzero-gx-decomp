@@ -6,11 +6,11 @@
 
 typedef struct {
     u8 pad_0[0x4];
-    s16 needed;
+    s16 player_num;
     u8 pad_6[0x8];
-    s16 id;
+    s16 car;
     u8 pad_10[4];
-    u8 selection;
+    u8 color_bit;
     u8 pad_15[0xB];
 } MachineMenuSlot;
 
@@ -18,9 +18,9 @@ typedef struct {
     MachineMenuSlot slots[4];
     u8 pad_80[0x14];
     u32 flags;
-    u32 mask;
+    u32 player_bits;
     u8 pad_9C[0x3];
-    u8 level[4];
+    u8 balance[4];
 } MachineMenu;
 
 typedef struct {
@@ -28,25 +28,25 @@ typedef struct {
     u8 pad_2[0x1A];
 } MachinePlayerState;
 
-// Registered by fn_1_12D354 and cleared by the archive handle lookup code.
+// Filled by sels_rob_arc_alloc, cleared by sels_rob_arc_free.
 typedef struct {
-    void *key;
-    s32 handle;
+    void *rob;
+    s32 id;
 } ArchiveHandleEntry;
 
 typedef struct {
     ArchiveHandleEntry entries[12];
-} Obj_1_bss_8B56C;
-extern Obj_1_bss_8B56C lbl_1_bss_8B56C;
+} RobArchiveTable;
+extern RobArchiveTable load_rob;
 
 typedef struct {
     u32 colors[4][4][3];
-} Obj_1_bss_8B2E0;
+} CarColorSets;
 
-extern Obj_1_bss_8B2E0 lbl_1_bss_8B2E0;
-extern struct MachineRecord *lbl_1_bss_8B5EC;
-extern const char *lbl_1_data_407BC[3];
-extern char lbl_1_data_40A7C[23];
-extern char lbl_1_data_40BC0[19];
+extern CarColorSets sels_car_color_sets;
+extern struct MachineRecord *sels_machine_records;
+extern const char *sels_wait_motion_names[3];
+extern char sels_str_task_machine_config_disp[23];
+extern char sels_str_task_mini_stage_disp[19];
 
 #endif  // REL_MAIN_REL_SEL_STATIC_H

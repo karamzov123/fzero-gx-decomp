@@ -14,7 +14,7 @@ enum {
     ADXT_STREAM_TYPE_FILE = 0,
     ADXT_STREAM_TYPE_RANGE = 1,
     ADXT_STREAM_TYPE_MEMORY = 2,
-    ADXT_STREAM_TYPE_LINKED = 3,
+    ADXT_STREAM_TYPE_SJ = 3,
     ADXSJD_STATUS_HEADER_READY = 2,
     ADXSJD_STATUS_INPUT_END = 3,
     ADXSTM_STATUS_READING = 2,
@@ -24,8 +24,8 @@ enum {
     ADXT_MIN_PLAY_DATA = 0x40
 };
 
-u32 lbl_8017E5A8[4];
-extern s32 lbl_80178CB8;
+u32 adxt_hndl_work[4];
+extern s32 adxt_vsync_cnt;
 
 
 extern void ADXERR_CallErrFunc1(const char *);
@@ -47,13 +47,13 @@ extern void *ADXSJD_GetSpsdInfo(void *);
 extern s32 ADXSJD_GetDefPan(void *, s32);
 extern s32 ADXSJD_GetDefOutVol(void *);
 extern void ADXSJD_RestoreSnapshot(void *);
-extern void ADXSJD_TakeSnapshot(AdxSjdHandle *arg0);
+extern void ADXSJD_TakeSnapshot(AdxSjdHandle *handle);
 extern void ADXSJD_SetTrapNumSmpl(void *, s32);
 extern void ADXSJD_SetTrapDtLen(void *, s32);
 extern void ADXSJD_SetTrapCnt(void *, s32);
 extern void ADXSJD_EntryTrapFunc(void *, void (*)(void *), void *);
-extern void ADXSJD_SetLnkSw(void *, s32);
-extern u32 ADXSJD_SetDecPos(void *);
+extern void ADXSJD_SetDecPos(void *, s32);
+extern u32 ADXSJD_GetDecNumSmpl(void *);
 extern void ADXSJD_Stop(void *);
 extern void ADXSJD_Start(void *);
 extern void ADXSJD_ExecHndl(void *);
@@ -118,29 +118,29 @@ static inline void adxt_stat_playing(ADXTHandle *adxt, u32 *g) {
 static inline void adxt_stat_prep(ADXTHandle *adxt) {
     SJCK chunk;
     s32 i;
-    s32 n2;
+    s32 room_num;
     AdxSjdHandle *decoder;
     AXRNAHandle *rna;
     s32 cnt;
     int sz;
-    s32 n1;
+    s32 data_num;
     SJ *sj;
 
     rna = adxt->rna;
     decoder = adxt->decoder;
-    n1 = ADXRNA_GetNumData(rna);
-    n2 = ADXRNA_GetNumRoom(rna);
-    if (n1 >= (adxt->maximum_decode_samples << 1) || n2 <= ADXSJD_GetBlkSmpl(decoder) ||
+    data_num = ADXRNA_GetNumData(rna);
+    room_num = ADXRNA_GetNumRoom(rna);
+    if (data_num >= (adxt->maximum_decode_samples << 1) || room_num <= ADXSJD_GetBlkSmpl(decoder) ||
         ADXSJD_GetStat(adxt->decoder) == ADXSJD_STATUS_INPUT_END) {
         if (adxt->suppress_playback == 0) {
             if (adxt->paused == 0) {
                 ADXRNA_SetPlaySw(rna, 1);
                 adxt->playback_time = 0;
-                adxt->playback_start_vsync = lbl_80178CB8;
+                adxt->playback_start_vsync = adxt_vsync_cnt;
             }
             adxt->status = ADXT_STATUS_PLAYING;
         }
-        adxt->decoder_ready = 1;
+        adxt->play_start_ready = 1;
     }
     if (ADXSJD_GetStat(adxt->decoder) == ADXSJD_STATUS_INPUT_END) {
         cnt = ADXT_GetNumChan(adxt);
@@ -163,7 +163,7 @@ static inline void adxt_stat_decend(ADXTHandle *adxt, u32 *g) {
 }
 
 void ADXT_ExecHndl(ADXTHandle *adxt) {
-    u32 *g = lbl_8017E5A8;
+    u32 *g = adxt_hndl_work;
 
     if (adxt == NULL) {
         ADXERR_CallErrFunc1("E02080842 ADXT_ExecHndl: parameter error");
@@ -190,7 +190,7 @@ void ADXT_ExecHndl(ADXTHandle *adxt) {
                 case ADXT_STREAM_TYPE_MEMORY:
                     ADXSJD_TermSupply(adxt->decoder);
                     break;
-                case ADXT_STREAM_TYPE_LINKED:
+                case ADXT_STREAM_TYPE_SJ:
                     break;
                 }
             }
@@ -214,20 +214,20 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     void *sjd;
     s32 nch;
     s32 sfreq;
-    s32 total;
+    s32 num_loops;
     s32 block;
     s32 offset;
     s32 nsmpl;
     s32 nsct;
-    s32 format;
-    void *loop;
-    s32 lvol;
-    s32 rvol;
+    s32 bits_per_sample;
+    void *spsd_info;
+    s32 transpose;
+    s32 detune;
     char buf[32];
 
     sjd = adxt->decoder;
-    lvol = 0;
-    rvol = 0;
+    transpose = 0;
+    detune = 0;
     if ((adxt->stream_type == 0 || adxt->stream_type == 1) && adxt->pending_stream_start == 1) {
         if (ADXSTM_GetStat(adxt->stream) == 2) {
             return;
@@ -236,7 +236,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
             adxt->stream_sj->interface->reset(adxt->stream_sj);
         }
         adxt_start_stm(adxt, adxt->pending_filename, adxt->pending_directory,
-                    adxt->pending_file_offset, adxt->pending_file_sectors);
+                    adxt->pending_offset_sectors, adxt->pending_file_sectors);
         adxt->pending_stream_start = 0;
     }
     if (ADXSJD_GetStat(sjd) != 2) {
@@ -251,8 +251,8 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     }
 
     sfreq = ADXSJD_GetSfreq(sjd);
-    total = ADXSJD_GetNumLoop(sjd);
-    if (total > 0) {
+    num_loops = ADXSJD_GetNumLoop(sjd);
+    if (num_loops > 0) {
         adxt->maximum_decode_samples = sfreq / adxt->server_frequency * 3;
     } else {
         adxt->maximum_decode_samples = sfreq / adxt->server_frequency * 3 / 2;
@@ -261,21 +261,21 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     adxt->maximum_decode_samples = (adxt->maximum_decode_samples + block) / block * block;
     ADXSJD_SetMaxDecSmpl(sjd, adxt->maximum_decode_samples);
 
-    if (total > 0) {
+    if (num_loops > 0) {
         if (adxt->stream_type == 2) {
-            adxt->link_data_length = 0;
+            adxt->loop_end_padding = 0;
         } else {
             offset = ADXSJD_GetLpEndOfst(sjd);
-            adxt->link_data_length = 0x800 - offset % 0x800;
-            adxt->link_data_length = adxt->link_data_length % 0x800;
+            adxt->loop_end_padding = 0x800 - offset % 0x800;
+            adxt->loop_end_padding = adxt->loop_end_padding % 0x800;
             nsct = (offset + 0x7FF) / 0x800;
             adxt->eos_sector = nsct;
             ADXSTM_SetEos(adxt->stream, nsct);
             ADXSTM_EntryEosFunc(adxt->stream, adxt_eos_entry, adxt);
         }
         ADXSJD_GetLpEndPos(sjd);
-        adxt->loop_sample_count = ADXSJD_GetLpStartPos(sjd);
-        ADXSJD_SetTrapNumSmpl(sjd, adxt->loop_sample_count);
+        adxt->trap_num_samples = ADXSJD_GetLpStartPos(sjd);
+        ADXSJD_SetTrapNumSmpl(sjd, adxt->trap_num_samples);
         ADXSJD_SetTrapDtLen(sjd, 0);
         ADXSJD_SetTrapCnt(sjd, 0);
         ADXSJD_EntryTrapFunc(sjd, adxt_trap_entry_lps, adxt);
@@ -292,23 +292,23 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     sfreq = ADXSJD_GetSfreq(sjd);
     nch = ADXSJD_GetNumChan(sjd);
     nsmpl = ADXSJD_GetTotalNumSmpl(sjd);
-    format = ADXSJD_GetOutBps(sjd);
-    ADXRNA_SetBitPerSmpl(adxt->rna, format);
+    bits_per_sample = ADXSJD_GetOutBps(sjd);
+    ADXRNA_SetBitPerSmpl(adxt->rna, bits_per_sample);
     ADXRNA_SetSfreq(adxt->rna, sfreq);
     ADXRNA_SetNumChan(adxt->rna, nch);
     ADXRNA_SetTotalNumSmpl(adxt->rna, nsmpl);
     ADXRNA_SetOutVol(adxt->rna, adxt->output_volume + (s16)ADXSJD_GetDefOutVol(adxt->decoder));
-    ADXT_GetTranspose(adxt, &lvol, &rvol);
-    if (lvol != 0 || rvol != 0) {
-        ADXT_SetTranspose(adxt, lvol, rvol);
+    ADXT_GetTranspose(adxt, &transpose, &detune);
+    if (transpose != 0 || detune != 0) {
+        ADXT_SetTranspose(adxt, transpose, detune);
     }
     adxt_set_outpan(adxt);
-    if (adxt->amplifier != NULL) {
-        ADXAMP_SetSfreq(adxt->amplifier, sfreq);
+    if (adxt->amp != NULL) {
+        ADXAMP_SetSfreq(adxt->amp, sfreq);
     }
     if (ADXSJD_GetFormat(sjd) == 2) {
-        loop = ADXSJD_GetSpsdInfo(sjd);
-        ADXRNA_SetStmHdInfo(adxt->rna, loop);
+        spsd_info = ADXSJD_GetSpsdInfo(sjd);
+        ADXRNA_SetStmHdInfo(adxt->rna, spsd_info);
     }
     ADXRNA_SetTransSw(adxt->rna, 1);
     adxt->status = 2;
@@ -367,7 +367,7 @@ void adxt_nlp_trap_entry(void *object) {
         input->interface->put_chunk(input, 0, &chunk2);
         input->interface->unget_chunk(input, 1, &remainder2);
     }
-    handle->linked_decoded_samples += ADXSJD_SetDecPos(decoder);
+    handle->linked_decoded_samples += ADXSJD_GetDecNumSmpl(decoder);
     ADXSJD_Stop(decoder);
     ADXSJD_Start(decoder);
     ADXSJD_ExecHndl(decoder);
@@ -459,17 +459,17 @@ void adxt_trap_entry(void *object) {
         ADXSJD_SetTrapNumSmpl(handle->decoder, -1);
         return;
     }
-    input->interface->get_chunk(input, 1, handle->link_data_length, &chunk);
-    if (chunk.len < handle->link_data_length) {
+    input->interface->get_chunk(input, 1, handle->loop_end_padding, &chunk);
+    if (chunk.len < handle->loop_end_padding) {
         ADXERR_CallErrFunc1("E8101201 adxt_trap_entry: not enough data");
     }
     input->interface->put_chunk(input, 0, &chunk);
     ADXSJD_SetTrapCnt(decoder, 0);
     loop_sample_count = loop_end_position - loop_start_position;
-    handle->loop_sample_count = loop_sample_count;
+    handle->trap_num_samples = loop_sample_count;
     ADXSJD_SetTrapNumSmpl(decoder, loop_sample_count);
     ADXSJD_SetTrapDtLen(decoder, loop_start_offset);
-    ADXSJD_SetLnkSw(decoder, loop_start_position);
+    ADXSJD_SetDecPos(decoder, loop_start_position);
     if (handle->stream_type == ADXT_STREAM_TYPE_MEMORY) {
         input->interface->reset(input);
         input->interface->get_chunk(input, 1, loop_start_offset, &chunk);
@@ -482,21 +482,21 @@ void adxt_trap_entry(void *object) {
 void adxt_trap_entry_lps(void *object) {
     ADXTHandle *p = (ADXTHandle *)object;
     void *obj;
-    u32 value_1;
-    u32 value_2;
-    u32 value_3;
+    u32 loop_start_pos;
+    u32 loop_start_offset;
+    u32 loop_end_pos;
     u32 diff;
 
     obj = p->decoder;
-    value_1 = ADXSJD_GetLpStartPos(obj);
-    value_2 = ADXSJD_GetLpStartOfst(obj);
-    value_3 = ADXSJD_GetLpEndPos(obj);
+    loop_start_pos = ADXSJD_GetLpStartPos(obj);
+    loop_start_offset = ADXSJD_GetLpStartOfst(obj);
+    loop_end_pos = ADXSJD_GetLpEndPos(obj);
     ADXSJD_TakeSnapshot(obj);
     ADXSJD_SetTrapCnt(obj, 0);
-    diff = value_3 - value_1;
-    p->loop_sample_count = diff;
+    diff = loop_end_pos - loop_start_pos;
+    p->trap_num_samples = diff;
     ADXSJD_SetTrapNumSmpl(obj, diff);
-    ADXSJD_SetTrapDtLen(obj, value_2);
-    ADXSJD_SetLnkSw(obj, value_1);
+    ADXSJD_SetTrapDtLen(obj, loop_start_offset);
+    ADXSJD_SetDecPos(obj, loop_start_pos);
     ADXSJD_EntryTrapFunc(obj, adxt_trap_entry, p);
 }

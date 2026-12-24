@@ -110,7 +110,7 @@ void __copy_longs_rev_aligned(void *dst, const void *src, size_t n) {
 }
 
 void __copy_longs_unaligned(void *dst, const void *src, size_t n) {
-    unsigned long i, v1, v2;
+    unsigned long i, first_word, second_word;
     unsigned int src_offset, left_shift, right_shift;
 
     i = (-(unsigned long)dst) & 3;
@@ -138,18 +138,18 @@ void __copy_longs_unaligned(void *dst, const void *src, size_t n) {
 
     i = n >> 3;
 
-    v1 = deref_auto_inc(lps);
+    first_word = deref_auto_inc(lps);
 
     do {
-        v2 = deref_auto_inc(lps);
-        deref_auto_inc(lpd) = (v1 << left_shift) | (v2 >> right_shift);
-        v1 = deref_auto_inc(lps);
-        deref_auto_inc(lpd) = (v2 << left_shift) | (v1 >> right_shift);
+        second_word = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (first_word << left_shift) | (second_word >> right_shift);
+        first_word = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (second_word << left_shift) | (first_word >> right_shift);
     } while (--i);
 
     if (n & 4) {
-        v2 = deref_auto_inc(lps);
-        deref_auto_inc(lpd) = (v1 << left_shift) | (v2 >> right_shift);
+        second_word = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (first_word << left_shift) | (second_word >> right_shift);
     }
 
     cps = ((unsigned char *)(lps + 1)) - 1;
@@ -166,7 +166,7 @@ void __copy_longs_unaligned(void *dst, const void *src, size_t n) {
 }
 
 void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n) {
-    unsigned long i, v1, v2;
+    unsigned long i, first_word, second_word;
     unsigned int src_offset, left_shift, right_shift;
 
     cps = ((unsigned char *)src) + n;
@@ -191,18 +191,18 @@ void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n) {
 
     i = n >> 3;
 
-    v1 = *--lps;
+    first_word = *--lps;
 
     do {
-        v2 = *--lps;
-        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
-        v1 = *--lps;
-        *--lpd = (v1 << left_shift) | (v2 >> right_shift);
+        second_word = *--lps;
+        *--lpd = (second_word << left_shift) | (first_word >> right_shift);
+        first_word = *--lps;
+        *--lpd = (first_word << left_shift) | (second_word >> right_shift);
     } while (--i);
 
     if (n & 4) {
-        v2 = *--lps;
-        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
+        second_word = *--lps;
+        *--lpd = (second_word << left_shift) | (first_word >> right_shift);
     }
 
     n &= 3;

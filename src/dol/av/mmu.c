@@ -9,78 +9,78 @@ typedef struct PTE {
     u32 h : 1;
     u32 api : 6;
     u32 rpn : 20;
-    u32 res1 : 3;
+    u32 reserved_after_rpn : 3;
     u32 r : 1;
     u32 c : 1;
     u32 w : 1;
     u32 i : 1;
     u32 m : 1;
     u32 g : 1;
-    u32 res2 : 1;
+    u32 reserved_before_pp : 1;
     u32 pp : 2;
 } PTE;
 
-void fn_80007664(PTE *pte, u32 ea, u32 pa);
+void mmu_set_pte(PTE *pte, u32 ea, u32 pa);
 
-extern uintptr_t fn_80007730(u32);
-extern uintptr_t fn_800077E0(uintptr_t);
-u16 lbl_801A6726;
-u16 lbl_801A6724;
-u32 lbl_801A6720;
-u32 lbl_801A671C;
-u32 lbl_801A6718;
-u32 lbl_801A6714;
-u32 lbl_801A6710;
-extern u32 lbl_801A6CE0;
-extern uintptr_t lbl_801A6CF8;
+extern uintptr_t mmu_alloc_pte(u32);
+extern uintptr_t mmu_find_pte(uintptr_t);
+u16 mmu_cleared_u16;
+u16 mmu_unread_u16_ffff;
+u32 mmu_cleared_u32;
+u32 mmu_pteg_count;
+u32 mmu_page_table_size;
+u32 mmu_initialized;
+u32 mmu_page_table;
+extern u32 av_system_flags;
+extern uintptr_t av_system_extra_mem_top;
 
 typedef struct Entry {
-    u32 a : 1;
-    u32 b : 24;
-    u32 c : 1;
-    u32 d : 6;
+    u32 valid : 1;
+    u32 vsid : 24;
+    u32 h_ : 1;
+    u32 api : 6;
     u8 pad[3];
-    u8 e : 1;
-    u8 f : 1;
-    u8 g : 1;
-    u8 h : 3;
-    u8 i : 2;
+    u8 c : 1;
+    u8 w : 1;
+    u8 i : 1;
+    u8 m_g_and_reserved : 3;
+    u8 pp : 2;
 } Entry;
 
-void fn_80007700(Entry *pte, uintptr_t ea);
-u32 fn_80007654(uintptr_t ea);
+void mmu_flush_pte(Entry *pte, uintptr_t ea);
+u32 mmu_get_vsid(uintptr_t ea);
 
-void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+void mmu_map_page(u32 ea, u32 pa, u32 w, u32 i, u32 pp);
 
 /* Original VM initialization routine: C arena/page-table setup wrapping SDR1/SR/DBAT asm. */
-void fn_800071B8(void) {
+void mmu_init(void) {
     uintptr_t arena;
     u32 i;
 
-    lbl_801A6714 = 1;
+    mmu_initialized = 1;
     arena = (uintptr_t)OSGetArenaHi();
     arena -= 0x40000;
     arena &= ~0x3FFFF;
     OSSetArenaHi((void *)arena);
-    lbl_801A671C = 0x1000;
-    if (lbl_801A6CE0 & 8) {
-        arena = lbl_801A6CF8;
-        lbl_801A671C *= 4;
-        lbl_801A6718 = lbl_801A671C * 0x40;
-        arena -= lbl_801A6718;
-        arena &= ~(lbl_801A6718 - 1);
-        lbl_801A6CF8 = arena;
+    mmu_pteg_count = 0x1000;
+    if (av_system_flags & 8) {
+        arena = av_system_extra_mem_top;
+        mmu_pteg_count *= 4;
+        mmu_page_table_size = mmu_pteg_count * 0x40;
+        arena -= mmu_page_table_size;
+        arena &= ~(mmu_page_table_size - 1);
+        av_system_extra_mem_top = arena;
     } else {
-        lbl_801A6718 = lbl_801A671C * 0x40;
+        mmu_page_table_size = mmu_pteg_count * 0x40;
     }
-    lbl_801A6710 = (arena & 0x0FFFFFFF) | 0xC0000000;  /* fzgx-allow: A1 OS_BASE_UNCACHED virtual address base */
-    memset((void *)lbl_801A6710, 0, lbl_801A6718);
+    mmu_page_table = (arena & 0x0FFFFFFF) | 0xC0000000;  /* fzgx-allow: A1 OS_BASE_UNCACHED virtual address base */
+    memset((void *)mmu_page_table, 0, mmu_page_table_size);
 
     {
         register u32 sdr1;
         register u32 msr;
         register u32 mask = ~0x18;
-        sdr1 = (arena & 0x0FFF0000) | ((lbl_801A6718 - 1) >> 16);
+        sdr1 = (arena & 0x0FFF0000) | ((mmu_page_table_size - 1) >> 16);
 #ifdef __MWERKS__
         asm {
             mfmsr msr
@@ -99,7 +99,7 @@ void fn_800071B8(void) {
     }
 
     for (i = 0; i < 16; i++) {
-        register u32 sr = (lbl_801A671C >> 4) * ((i + 8) & 0xF);
+        register u32 sr = (mmu_pteg_count >> 4) * ((i + 8) & 0xF);
         register u32 sr_ea = i << 28;
 #ifdef __MWERKS__
         asm {
@@ -117,9 +117,9 @@ void fn_800071B8(void) {
     }
 #endif
 
-    if (lbl_801A6CE0 & 8) {
+    if (av_system_flags & 8) {
         for (i = 0; i < 0x3000; i++) {
-            fn_8000740C(0x80000000 + i * 0x1000, i * 0x1000, 0, 0, 0);
+            mmu_map_page(0x80000000 + i * 0x1000, i * 0x1000, 0, 0, 0);
         }
         {
             register u32 zero = 0;
@@ -143,63 +143,63 @@ void fn_800071B8(void) {
         }
     }
 
-    lbl_801A6726 = 0;
-    lbl_801A6724 = 0xFFFF;
-    lbl_801A6720 = 0;
+    mmu_cleared_u16 = 0;
+    mmu_unread_u16_ffff = 0xFFFF;
+    mmu_cleared_u32 = 0;
 }
 
-void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    Entry *t0;
-    u32 t2;
+void mmu_map_page(u32 ea, u32 pa, u32 w, u32 i, u32 pp) {
+    Entry *pte;
+    u32 vsid;
 
-    t0 = (Entry *)fn_80007730(arg0);
-    if (t0 == 0) {
+    pte = (Entry *)mmu_alloc_pte(ea);
+    if (pte == 0) {
         OSPanic("mmu.c", 461, "MMU: can't allocate PTE.\n");
     }
-    t2 = fn_80007654(arg0);
-    t0->b = t2;
-    t0->d = arg0 >> 22;
-    t0->f = arg2;
-    t0->g = arg3;
-    t0->i = arg4;
-    fn_80007664((PTE *)t0, arg0, arg1);
+    vsid = mmu_get_vsid(ea);
+    pte->vsid = vsid;
+    pte->api = ea >> 22;
+    pte->w = w;
+    pte->i = i;
+    pte->pp = pp;
+    mmu_set_pte((PTE *)pte, ea, pa);
 }
 
-void fn_800074C4(u32 arg0, uintptr_t arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    u32 v5;
-    u32 v4;
-    u32 v3;
-    Entry *t0;
-    u32 p0;
-    u32 p1;
+void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp) {
+    u32 pp_bits;
+    u32 i_bit;
+    u32 w_bit;
+    Entry *pte;
+    u32 page_ea;
+    u32 page_pa;
     u32 i;
     u32 n;
 
-    v3 = arg3 & 0xFF;
-    v4 = arg4 & 0xFF;
-    v5 = arg5 & 0xFF;
-    p0 = arg0;
-    p1 = arg1;
+    w_bit = write_through & 0xFF;
+    i_bit = cache_inhibit & 0xFF;
+    pp_bits = pp & 0xFF;
+    page_ea = ea;
+    page_pa = pa;
     i = 0;
-    n = (((0xFFF) + ((arg2) + ((arg1 & 0xFFF))))) >> 12;
+    n = (((0xFFF) + ((size) + ((pa & 0xFFF))))) >> 12;
     while (i < n) {
-        t0 = (Entry *)fn_80007730(p0);
-        if (t0 == 0) {
+        pte = (Entry *)mmu_alloc_pte(page_ea);
+        if (pte == 0) {
             OSPanic("mmu.c", 461, "MMU: can't allocate PTE.\n");
         }
-        t0->b = fn_80007654(p0);
-        t0->d = (u32)(p0) >> 22;
-        t0->f = v3;
-        t0->g = v4;
-        t0->i = v5;
-        fn_80007664((PTE *)t0, p0, p1);
-        p0 += 0x1000;
-        p1 += 0x1000;
+        pte->vsid = mmu_get_vsid(page_ea);
+        pte->api = (u32)(page_ea) >> 22;
+        pte->w = w_bit;
+        pte->i = i_bit;
+        pte->pp = pp_bits;
+        mmu_set_pte((PTE *)pte, page_ea, page_pa);
+        page_ea += 0x1000;
+        page_pa += 0x1000;
         i++;
     }
 }
 
-void fn_800075AC(uintptr_t arg0, u32 arg1, u32 arg2) {
+void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect) {
     u8 flags;
     uintptr_t base;
     uintptr_t ea;
@@ -207,15 +207,15 @@ void fn_800075AC(uintptr_t arg0, u32 arg1, u32 arg2) {
     u32 n;
     Entry *entry;
 
-    base = arg0 & ~(uintptr_t)0xFFF;
+    base = start_ea & ~(uintptr_t)0xFFF;
     ea = base;
-    n = (arg1 + (base & 0xFFF) + 0xFFF) >> 12;
-    flags = arg2 ? 3 : 0;
+    n = (size + (base & 0xFFF) + 0xFFF) >> 12;
+    flags = protect ? 3 : 0;
     for (i = 0; i < n; i++) {
-        entry = (Entry *)fn_800077E0(ea);
+        entry = (Entry *)mmu_find_pte(ea);
         if (entry != 0) {
-            entry->i = flags;
-            fn_80007700(entry, ea);
+            entry->pp = flags;
+            mmu_flush_pte(entry, ea);
         }
         ea += 0x1000;
     }
@@ -224,7 +224,7 @@ void fn_800075AC(uintptr_t arg0, u32 arg1, u32 arg2) {
 /* The segment-register read, TLB/cache invalidation and SDR1 hash-table lookup are
  * CodeWarrior asm functions in the original (mfsrin, tlbie/tlbsync, mfsdr1; no compiler frame). */
 #ifdef __MWERKS__
-asm u32 fn_80007654(register u32 ea) {
+asm u32 mmu_get_vsid(register u32 ea) {
     nofralloc
     clrrwi r3, r3, 28
     mfsrin r3, r3
@@ -232,13 +232,13 @@ asm u32 fn_80007654(register u32 ea) {
     blr
 }
 #else
-u32 fn_80007654(uintptr_t ea) { (void)ea; return 0; }
+u32 mmu_get_vsid(uintptr_t ea) { (void)ea; return 0; }
 #endif
 
 /* Original VM PTE update routine: C bitfield updates wrapping TLB/cache invalidation asm. */
-void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
-    pte->res1 = 0;
-    pte->res2 = 0;
+void mmu_set_pte(register PTE *pte, register u32 ea, u32 pa) {
+    pte->reserved_after_rpn = 0;
+    pte->reserved_before_pp = 0;
     pte->rpn = (pa >> 12) & 0xFFFF;
     pte->r = 0;
     pte->c = 0;
@@ -267,7 +267,7 @@ void fn_80007664(register PTE *pte, register u32 ea, u32 pa) {
 }
 
 #ifdef __MWERKS__
-asm void fn_80007700(register Entry *pte, register u32 ea) {
+asm void mmu_flush_pte(register Entry *pte, register u32 ea) {
     nofralloc
     sync
     tlbie r4
@@ -283,29 +283,29 @@ asm void fn_80007700(register Entry *pte, register u32 ea) {
     blr
 }
 #else
-void fn_80007700(Entry *pte, uintptr_t ea) { (void)pte; (void)ea; }
+void mmu_flush_pte(Entry *pte, uintptr_t ea) { (void)pte; (void)ea; }
 #endif
 
-extern u32 fn_800079C4(uintptr_t);
-extern u32 fn_80007A00(uintptr_t);
-extern u8 *fn_800079A0(u32);
+extern u32 mmu_primary_hash(uintptr_t);
+extern u32 mmu_secondary_hash(uintptr_t);
+extern u8 *mmu_get_pteg_addr(u32);
 
-uintptr_t fn_80007730(u32 arg0) {
+uintptr_t mmu_alloc_pte(u32 ea) {
     u32 values[2];
     u32 i;
     u8 *p;
     u32 j;
-    u8 *entry;
+    u8 *pteg;
 
-    values[0] = fn_800079C4(arg0);
-    values[1] = fn_80007A00(arg0);
+    values[0] = mmu_primary_hash(ea);
+    values[1] = mmu_secondary_hash(ea);
     for (i = 0; i < 2; i++) {
-        entry = fn_800079A0(values[i]);
-        p = entry;
+        pteg = mmu_get_pteg_addr(values[i]);
+        p = pteg;
         for (j = 0; j < 8; j++) {
             if (((p[0] >> 7) & 1) == 0) {
-                entry[j * 8 + 3] = (entry[j * 8 + 3] & ~0x40) | ((i << 6) & 0x40);
-                return (uintptr_t)(entry + j * 8);
+                pteg[j * 8 + 3] = (pteg[j * 8 + 3] & ~0x40) | ((i << 6) & 0x40);
+                return (uintptr_t)(pteg + j * 8);
             }
             p += 8;
         }
@@ -314,24 +314,24 @@ uintptr_t fn_80007730(u32 arg0) {
 }
 
 
-uintptr_t fn_800077E0(uintptr_t key) {
+uintptr_t mmu_find_pte(uintptr_t key) {
     u32 tab[2];
-    u32 h;
-    u32 hi;
+    u32 vsid;
+    u32 api;
     u32 i;
     u8 *base;
     u8 *p;
     u32 j;
 
-    h = fn_80007654(key);
-    hi = (key >> 22) & 0x3F;
-    tab[0] = fn_800079C4(key);
-    tab[1] = fn_80007A00(key);
+    vsid = mmu_get_vsid(key);
+    api = (key >> 22) & 0x3F;
+    tab[0] = mmu_primary_hash(key);
+    tab[1] = mmu_secondary_hash(key);
     for (i = 0; i < 2; i++) {
-        base = fn_800079A0(tab[i]);
+        base = mmu_get_pteg_addr(tab[i]);
         p = base;
         for (j = 0; j < 8; j++) {
-            if (((p[0] >> 7) & 1) && i == ((p[3] >> 6) & 1) && hi == (p[3] & 0x3F) && h == ((*(u32 *)p >> 7) & 0xFFFFFF)) {
+            if (((p[0] >> 7) & 1) && i == ((p[3] >> 6) & 1) && api == (p[3] & 0x3F) && vsid == ((*(u32 *)p >> 7) & 0xFFFFFF)) {
                 return (uintptr_t)(base + j * 8);
             }
             p += 8;
@@ -341,7 +341,7 @@ uintptr_t fn_800077E0(uintptr_t key) {
 }
 
 #ifdef __MWERKS__
-asm u8 *fn_800079A0(register u32 hash) {
+asm u8 *mmu_get_pteg_addr(register u32 hash) {
     nofralloc
     mfsdr1 r4
     slwi r0, r4, 16
@@ -354,20 +354,20 @@ asm u8 *fn_800079A0(register u32 hash) {
     blr
 }
 #else
-u8 *fn_800079A0(u32 hash) { (void)hash; return 0; }
+u8 *mmu_get_pteg_addr(u32 hash) { (void)hash; return 0; }
 #endif
 
-u32 fn_800079C4(uintptr_t arg0) {
-    u32 t0;
-    t0 = fn_80007654(arg0);
-    return ((((arg0 >> 12) & 0xFFFF) ^ (t0 & 0x7FFFF)) << 6);
+u32 mmu_primary_hash(uintptr_t ea) {
+    u32 vsid;
+    vsid = mmu_get_vsid(ea);
+    return ((((ea >> 12) & 0xFFFF) ^ (vsid & 0x7FFFF)) << 6);
 }
 
 
-u32 fn_80007A00(uintptr_t value) {
+u32 mmu_secondary_hash(uintptr_t value) {
     s32 result;
 
-    result = fn_80007654(value);
+    result = mmu_get_vsid(value);
     result = ((((value >> 12) & 0xffff) ^ (result & 0x7ffff)) << 6);
     return (result ^ 0x01ff0000) ^ 0xffc0;
 }

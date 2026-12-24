@@ -12,55 +12,55 @@ extern BOOL DVDClose(DVDFileInfo *info);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern BOOL DVDChangeDir(char *);
 extern s32 DVDConvertPathToEntrynum(const char *);
-u8 lbl_8015BD40[256];
+u8 av_file_current_dir[256];
 
-AvReadCallback lbl_801A6708;
-u32 lbl_801A6704;
-char **lbl_801A6700;
-u32 lbl_801A66FC;
-u32 lbl_801A66F8;
+AvReadCallback av_file_read_func;
+u32 av_file_entrynum_buffer;
+char **av_file_entry_paths;
+u32 av_file_entry_count;
+u32 av_file_entrynum_buffer_enabled;
 
-s32 fn_80006B4C(DVDFileInfo *info, void *addr, s32 length, s32 offset);
-void fn_80006BDC(const char *fmt, ...);
-BOOL fn_80006C4C(s32 entry, AvFile *file);
+s32 av_file_default_read(DVDFileInfo *info, void *addr, s32 length, s32 offset);
+void av_file_debug_print(const char *fmt, ...);
+BOOL av_file_open_entrynum(s32 entry, AvFile *file);
 
-void fn_80006AFC(void) {
-    strcpy((char *)lbl_8015BD40, "/");
-    fn_80006B30(0);
+void av_file_init(void) {
+    strcpy((char *)av_file_current_dir, "/");
+    av_file_set_read_func(0);
 }
 
-void fn_80006B30(AvReadCallback callback) {
-    lbl_801A6708 = callback != 0 ? callback : fn_80006B4C;
+void av_file_set_read_func(AvReadCallback callback) {
+    av_file_read_func = callback != 0 ? callback : av_file_default_read;
 }
 
-s32 fn_80006B4C(DVDFileInfo *info, void *addr, s32 length, s32 offset) {
+s32 av_file_default_read(DVDFileInfo *info, void *addr, s32 length, s32 offset) {
     return DVDReadPrio(info, addr, length, offset, 2);
 }
 
-BOOL fn_80006B70(const char *path, AvFile *file) {
-    fn_80006BDC("file:%s\n", path);
-    fn_80006BDC("open from DVD...");
+BOOL av_file_open(const char *path, AvFile *file) {
+    av_file_debug_print("file:%s\n", path);
+    av_file_debug_print("open from DVD...");
     file->kind = 0;
     return DVDOpen(path, &file->info);
 }
 
-void fn_80006BDC(const char *fmt, ...) {
+void av_file_debug_print(const char *fmt, ...) {
 }
 
-BOOL fn_80006C2C(s32 entry, AvFile *file) {
-    return fn_80006C4C(entry, file);
+BOOL av_file_fast_open(s32 entry, AvFile *file) {
+    return av_file_open_entrynum(entry, file);
 }
 
-BOOL fn_80006C4C(s32 entry, AvFile *file) {
+BOOL av_file_open_entrynum(s32 entry, AvFile *file) {
     BOOL result = 0;
 
     if (entry < 0) {
         return 0;
     }
 
-    fn_80006BDC("entry num:%08x\n", entry);
+    av_file_debug_print("entry num:%08x\n", entry);
     if ((entry & 0x7fff0000) == 0) {
-        fn_80006BDC("open from DVD...");
+        av_file_debug_print("open from DVD...");
         result = DVDFastOpen(entry, &file->info);
         if (result != 0) {
             file->kind = 0;
@@ -70,7 +70,7 @@ BOOL fn_80006C4C(s32 entry, AvFile *file) {
     return result;
 }
 
-s32 fn_80006CE4(AvFile *file) {
+s32 av_file_close(AvFile *file) {
     s32 result;
 
     if ((s32)file->kind != FILE_RESIDENT) {
@@ -79,26 +79,26 @@ s32 fn_80006CE4(AvFile *file) {
     return result;
 }
 
-s32 fn_80006D1C(AvFile *file, void *addr, s32 length, s32 offset) {
+s32 av_file_read(AvFile *file, void *addr, s32 length, s32 offset) {
     s32 result;
 
     if ((s32)file->kind != FILE_RESIDENT) {
-        fn_80006BDC("reading from DVD...", addr);
-        result = lbl_801A6708(&file->info, addr, length, offset);
+        av_file_debug_print("reading from DVD...", addr);
+        result = av_file_read_func(&file->info, addr, length, offset);
     }
-    fn_80006BDC("done(%x bytes).\n", result);
+    av_file_debug_print("done(%x bytes).\n", result);
     return result;
 }
 
 /* The result is kept in the unused `done` parameter: retail holds it in r8. */
-s32 fn_80006DAC(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio) {
+s32 av_file_read_async(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio) {
     if ((s32)file->kind != FILE_RESIDENT) {
         done = (void *)DVDReadAsyncPrio(&file->info, addr, length, offset, callback, 2);
     }
     return (s32)done;
 }
 
-u32 fn_80006DE8(AvFile *file) {
+u32 av_file_get_size(AvFile *file) {
     u32 length;
 
     if ((s32)file->kind != FILE_RESIDENT) {
@@ -107,7 +107,7 @@ u32 fn_80006DE8(AvFile *file) {
     return length;
 }
 
-u32 fn_80006DFC(AvFile *file) {
+u32 av_file_get_start_addr(AvFile *file) {
     u32 start;
 
     if ((s32)file->kind != FILE_RESIDENT) {
@@ -116,69 +116,69 @@ u32 fn_80006DFC(AvFile *file) {
     return start;
 }
 
-void fn_80006E10(const char *path) {
-    u8 *p_lbl_8015BD40;
-    u8 *v0;
-    s32 v2;
+void av_file_change_dir(const char *path) {
+    u8 *currentDir;
+    u8 *path_cursor;
+    s32 i;
 
-    v0 = (u8 *)path;
+    path_cursor = (u8 *)path;
     DVDChangeDir((char *)path);
-    p_lbl_8015BD40 = lbl_8015BD40;
-    while (*v0 != 0) {
-        if (*v0 == '/') {
-            for (v2 = 1; v2 < strlen((const char *)v0) + 1; v2++) {
-                if (v0[v2] != '/') {
-                    strcpy((char *)lbl_8015BD40, (const char *)&v0[v2 - 1]);
-                    v0 += v2;
+    currentDir = av_file_current_dir;
+    while (*path_cursor != 0) {
+        if (*path_cursor == '/') {
+            for (i = 1; i < strlen((const char *)path_cursor) + 1; i++) {
+                if (path_cursor[i] != '/') {
+                    strcpy((char *)av_file_current_dir, (const char *)&path_cursor[i - 1]);
+                    path_cursor += i;
                     break;
                 }
             }
-        } else if (strncmp((const char *)v0, "..", 2) == 0) {
-            for (v2 = strlen((const char *)lbl_8015BD40) - 1; v2 >= 0; v2--) {
-                if (lbl_8015BD40[v2] == '/') {
-                    lbl_8015BD40[v2] = 0;
-                    v0 += 2;
+        } else if (strncmp((const char *)path_cursor, "..", 2) == 0) {
+            for (i = strlen((const char *)av_file_current_dir) - 1; i >= 0; i--) {
+                if (av_file_current_dir[i] == '/') {
+                    av_file_current_dir[i] = 0;
+                    path_cursor += 2;
                     break;
                 }
             }
-            if (lbl_8015BD40[0] == 0) {
-                strcpy((char *)lbl_8015BD40, "/");
+            if (av_file_current_dir[0] == 0) {
+                strcpy((char *)av_file_current_dir, "/");
             }
         } else {
-            if (lbl_8015BD40[0] != '/' || p_lbl_8015BD40[1] != 0) {
-                strcat((char *)lbl_8015BD40, "/");
+            if (av_file_current_dir[0] != '/' || currentDir[1] != 0) {
+                strcat((char *)av_file_current_dir, "/");
             }
-            strcat((char *)lbl_8015BD40, (const char *)v0);
-            v0 += strlen((const char *)v0);
+            strcat((char *)av_file_current_dir, (const char *)path_cursor);
+            path_cursor += strlen((const char *)path_cursor);
         }
-        if (p_lbl_8015BD40[0] != '/' || p_lbl_8015BD40[1] != 0) {
-            v2 = strlen((const char *)lbl_8015BD40) - 1;
-            if (lbl_8015BD40[v2] == '/') {
-                lbl_8015BD40[v2] = 0;
+        if (currentDir[0] != '/' || currentDir[1] != 0) {
+            i = strlen((const char *)av_file_current_dir) - 1;
+            if (av_file_current_dir[i] == '/') {
+                av_file_current_dir[i] = 0;
             }
         }
     }
 }
 
-void fn_80006FE0(char *buf, u32 size) {
-    strncpy(buf, (const char *)lbl_8015BD40, size);
+void av_file_get_current_dir(char *buf, u32 size) {
+    strncpy(buf, (const char *)av_file_current_dir, size);
 }
 
 /* The file name and a message of a function the linker removed (FileReadAsync). */
-char lbl_80122118[] = "avfile.c";
-char lbl_80122124[] = "FileReadAsync Buffer Over.\n";
+char av_file_str_avfile_c[] = "avfile.c";
+char av_file_str_read_buffer_over[] = "FileReadAsync Buffer Over.\n";
 
-s32 fn_8000700C(const char *path) {
+s32 av_file_path_to_entrynum(const char *path) {
     char buf[0x88];
     s32 result;
     s32 i;
     const u8 *p = (const u8 *)path;
 
-    if (lbl_801A66F8 == 0) {
+    if (av_file_entrynum_buffer_enabled == 0) {
         result = DVDConvertPathToEntrynum(path);
     } else {
-        if (lbl_801A6704 == 0) {
-            OSPanic(lbl_80122118, 749, "no initialize entrynum_buffer");
+        if (av_file_entrynum_buffer == 0) {
+            OSPanic(av_file_str_avfile_c, 749, "no initialize entrynum_buffer");
         }
         if (p[0] == '/') {
             for (i = 1; i < strlen(path) + 1; i++) {
@@ -188,24 +188,24 @@ s32 fn_8000700C(const char *path) {
                 }
             }
         } else {
-            strcpy(buf, (const char *)lbl_8015BD40);
-            if (lbl_8015BD40[0] != '/' || lbl_8015BD40[1] != 0) {
+            strcpy(buf, (const char *)av_file_current_dir);
+            if (av_file_current_dir[0] != '/' || av_file_current_dir[1] != 0) {
                 strcat(buf, "/");
             }
             strcat(buf, path);
         }
-        fn_80006BDC("filename:%s\n", path);
-        fn_80006BDC("nowdir  :%s\n", lbl_8015BD40);
-        fn_80006BDC("fullname:%s\n", buf);
+        av_file_debug_print("filename:%s\n", path);
+        av_file_debug_print("nowdir  :%s\n", av_file_current_dir);
+        av_file_debug_print("fullname:%s\n", buf);
         i = 0;
         result = -1;
-        for (; i < (s32)lbl_801A66FC; i++) {
-            if (strcmp(lbl_801A6700[i], buf) == 0) {
+        for (; i < (s32)av_file_entry_count; i++) {
+            if (strcmp(av_file_entry_paths[i], buf) == 0) {
                 result = i | 0x7FFF0000;
                 break;
             }
         }
-        fn_80006BDC("%s -> %08x\n", buf, result | 0x7FFF0000);
+        av_file_debug_print("%s -> %08x\n", buf, result | 0x7FFF0000);
     }
     return result;
 }

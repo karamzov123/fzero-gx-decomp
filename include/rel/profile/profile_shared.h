@@ -15,9 +15,9 @@ typedef struct {
     char biographies[41][6][2048];
 } ProfileBiographyBuffer;
 
-extern ProfileRect lbl_16_bss_860C0;
-extern ProfileBiographyBuffer lbl_16_bss_B0B8;
-extern TaskManager *lbl_16_bss_14C;
-extern TaskManager *lbl_16_bss_150;
+extern ProfileRect profile_scissor_rect;
+extern ProfileBiographyBuffer profile_bio_buffer;
+extern TaskManager *profile_calc_event_manager;
+extern TaskManager *profile_disp_event_manager;
 
 #endif

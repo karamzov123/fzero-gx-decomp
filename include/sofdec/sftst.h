@@ -11,7 +11,7 @@ typedef struct SFTST_Time {
 typedef struct SFTST_Work {
     int test_enabled;
     int paused;
-    int reset_history;
+    int adjust_mode;
     int adjust_enabled;
     int average_count;
     int average_index;
@@ -26,18 +26,18 @@ typedef struct SFTST_Work {
     long long previous_sample;
     long long adjusted_time;
     long long maximum_time;
-    int adjustment_count;
+    int limit_adjustments;
     int positive_adjustments;
     int negative_adjustments;
     int history_resets;
     int excess_resets;
     int average;
     int adjusted_average;
-    int front_max;
-    int front_min;
-    int rear_max;
-    int rear_min;
-    int field_0x1BC;
+    int diff_l_max;
+    int diff_l_min;
+    int diff_a_max;
+    int diff_a_min;
+    int unused_tail;
 } SFTST_Work;
 
 void SFTST_Create(SFTST_Work* work);

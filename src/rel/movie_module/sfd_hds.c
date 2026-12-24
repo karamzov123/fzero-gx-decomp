@@ -21,9 +21,9 @@ typedef struct SfdHandle {
 s32 SFMPS_GetConcatCnt(SfdHandle *handle);
 void *MEM_Copy(void *destination, const void *source, u32 size);
 
-u8 lbl_12_bss_7A50[0x208];
+u8 sfd_hds_handle_work[0x208];
 
-s32 sfhds_GetVideoInfoStatus(SfdHandle *handle) {
+s32 SFHDS_GetColType(SfdHandle *handle) {
     SfdHeaderState *header = &handle->header_state;
     SfdHeaderVideoInfo *video = &header->video;
 
@@ -36,7 +36,7 @@ s32 sfhds_GetVideoInfoStatus(SfdHandle *handle) {
     return -1;
 }
 
-s32 sfhds_GetMuxVersion(SfdHandle *handle) {
+s32 SFHDS_GetMuxVerNum(SfdHandle *handle) {
     SfdHeaderState *header = &handle->header_state;
 
     if (header->processed != 0) {
@@ -48,14 +48,14 @@ s32 sfhds_GetMuxVersion(SfdHandle *handle) {
 static inline s32 sfhds_SearchStmId(SFHHandle *decoder, s32 first, s32 last, s32 *value) {
     s32 index;
     for (index = first; index <= last; index++) {
-        if (fn_12_32DBC(decoder, index, value) != 0 && *value != 0) {
+        if (SFH_IsExistStmId(decoder, index, value) != 0 && *value != 0) {
             return index;
         }
     }
     return 0;
 }
 void sfhds_ParseHeader(SFHHandle *decoder, SfdHeaderState *header) {
-    s32 index;
+    s32 number;
     s32 value;
     s32 is_sfd_header;
     s32 byte_rate;
@@ -91,181 +91,181 @@ void sfhds_ParseHeader(SFHHandle *decoder, SfdHeaderState *header) {
     s32 expand;
     s32 gop_n;
     s32 gop_m;
-    if (fn_12_32EAC(decoder, &is_sfd_header) == 0) {
+    if (SFH_IsSfdHeader(decoder, &is_sfd_header) == 0) {
         is_sfd_header = 0;
     }
     if (is_sfd_header == 0) return;
-    if (fn_12_328CC(decoder, &version_major, &version_minor) == 0) {
+    if (SFH_AnlyMuxVerNum(decoder, &version_major, &version_minor) == 0) {
         version_major = 0; version_minor = 0;
     }
     header->mux_version_major = version_major;
     header->mux_version_minor = version_minor;
-    index = header->mux_version_minor + header->mux_version_major * 0x64;
-    if (fn_12_323B0(decoder, &byte_rate) == 0) byte_rate = 0;
-    if (index < 0x6e) byte_rate = -byte_rate;
+    number = header->mux_version_minor + header->mux_version_major * 0x64;
+    if (SFH_AnlyByteRate(decoder, &byte_rate) == 0) byte_rate = 0;
+    if (number < 0x6e) byte_rate = -byte_rate;
     header->byte_rate = byte_rate;
-    if (fn_12_32834(decoder, &header_size) == 0) {
+    if (SFH_AnlyHdrSize(decoder, &header_size) == 0) {
         value = -1;
     } else {
         value = header_size;
     }
     header->header_size = value;
-    if (fn_12_327AC(decoder, &pack_type) == 0) {
+    if (SFH_AnlyPackType(decoder, &pack_type) == 0) {
         value = -1;
     } else {
         value = pack_type;
     }
     header->pack_type = value;
-    if (fn_12_32714(decoder, &packet_size_length) == 0) {
+    if (SFH_AnlyPketSizeLen(decoder, &packet_size_length) == 0) {
         value = -1;
     } else {
         value = packet_size_length;
     }
     header->packet_size_length = value;
     if (header->packet_size_length == -1) header->packet_size_length = 2;
-    if (fn_12_3267C(decoder, &pack_size) == 0) {
+    if (SFH_AnlyPackSize(decoder, &pack_size) == 0) {
         value = -1;
     } else {
         value = pack_size;
     }
     header->pack_size = value;
-    if (fn_12_325F4(decoder, &element_count) == 0) {
+    if (SFH_AnlyElemNum(decoder, &element_count) == 0) {
         value = -1;
     } else {
         value = element_count;
     }
     header->element_count = value;
-    if (fn_12_3256C(decoder, &audio_element_count) == 0) {
+    if (SFH_AnlyAudioElemNum(decoder, &audio_element_count) == 0) {
         value = -1;
     } else {
         value = audio_element_count;
     }
     header->audio_element_count = value;
-    if (fn_12_324E4(decoder, &video_element_count) == 0) {
+    if (SFH_AnlyVideoElemNum(decoder, &video_element_count) == 0) {
         value = -1;
     } else {
         value = video_element_count;
     }
     header->video_element_count = value;
-    if (fn_12_3245C(decoder, &private_element_count) == 0) {
+    if (SFH_AnlyPrivateElemNum(decoder, &private_element_count) == 0) {
         value = -1;
     } else {
         value = private_element_count;
     }
     header->private_element_count = value;
-    if (fn_12_32318(decoder, &maximum_audio_length) == 0) {
+    if (SFH_AnlyMaxAudioLen(decoder, &maximum_audio_length) == 0) {
         value = -1;
     } else {
         value = maximum_audio_length;
     }
     header->maximum_audio_length = value;
-    if (fn_12_32280(decoder, &maximum_video_length) == 0) {
+    if (SFH_AnlyMaxVideoLen(decoder, &maximum_video_length) == 0) {
         value = -1;
     } else {
         value = maximum_video_length;
     }
     header->maximum_video_length = value;
-    if (fn_12_321E8(decoder, &maximum_frame_count) == 0) {
+    if (SFH_AnlyMaxFrmNum(decoder, &maximum_frame_count) == 0) {
         value = -1;
     } else {
         value = maximum_frame_count;
     }
     header->maximum_frame_count = value;
-    if (fn_12_32DBC(decoder, 0xbd, &private_stream_1_exists) != 0 && private_stream_1_exists != 0) value = 0xbd; else value = 0;
+    if (SFH_IsExistStmId(decoder, 0xbd, &private_stream_1_exists) != 0 && private_stream_1_exists != 0) value = 0xbd; else value = 0;
     header->private_stream_1 = value;
-    if (fn_12_32DBC(decoder, 0xbf, &private_stream_2_exists) != 0 && private_stream_2_exists != 0) value = 0xbf; else value = 0;
+    if (SFH_IsExistStmId(decoder, 0xbf, &private_stream_2_exists) != 0 && private_stream_2_exists != 0) value = 0xbf; else value = 0;
     header->private_stream_2 = value;
     header->audio_stream = sfhds_SearchStmId(decoder, 0xc0, 0xdf, &audio_stream_exists);
     header->video_stream = sfhds_SearchStmId(decoder, 0xe0, 0xef, &video_stream_exists);
-    index = header->audio_stream;
-    if (index != 0) {
-        if (fn_12_320A0(decoder, index, &audio_codec) == 0) {
+    number = header->audio_stream;
+    if (number != 0) {
+        if (SFH_AnlyAudioCodec(decoder, number, &audio_codec) == 0) {
         value = -1;
     } else {
         value = audio_codec;
     }
         header->audio.codec = value;
-        if (fn_12_31F44(decoder, index, &audio_layer) == 0) {
+        if (SFH_AnlyAudioLayer(decoder, number, &audio_layer) == 0) {
         value = -1;
     } else {
         value = audio_layer;
     }
         header->audio.layer = value;
-        if (fn_12_31DFC(decoder, index, &audio_channel_count) == 0) {
+        if (SFH_AnlyAudioChNum(decoder, number, &audio_channel_count) == 0) {
         value = -1;
     } else {
         value = audio_channel_count;
     }
         header->audio.channel_count = value;
-        if (fn_12_31CA4(decoder, index, &audio_sample_rate) == 0) {
+        if (SFH_AnlyAudioSmplRate(decoder, number, &audio_sample_rate) == 0) {
         value = -1;
     } else {
         value = audio_sample_rate;
     }
         header->audio.sample_rate = value;
     }
-    index = header->video_stream;
-    if (fn_12_31B5C(decoder, index, &video_codec) == 0) {
+    number = header->video_stream;
+    if (SFH_AnlyVideoCodec(decoder, number, &video_codec) == 0) {
         value = -1;
     } else {
         value = video_codec;
     }
     header->video.codec = value;
-    if (fn_12_319EC(decoder, index, &video_bit_rate) == 0) {
+    if (SFH_AnlyVideoBitRate(decoder, number, &video_bit_rate) == 0) {
         value = -1;
     } else {
         value = video_bit_rate;
     }
     header->video.bit_rate = value;
-    if (fn_12_31860(decoder, index, &header->video.width, &header->video.height) == 0) {
+    if (SFH_AnlyVideoSize(decoder, number, &header->video.width, &header->video.height) == 0) {
         header->video.width = -1; header->video.height = -1;
     }
-    if (fn_12_316A8(decoder, index, &video_picture_rate) == 0) {
+    if (SFH_AnlyVideoPicRate(decoder, number, &video_picture_rate) == 0) {
         value = -1;
     } else {
         value = video_picture_rate;
     }
     header->video.picture_rate = value;
-    if (fn_12_32A70(decoder, index, &effective_features) == 0) effective_features = 0;
+    if (SFH_IsEffFtrInf(decoder, number, &effective_features) == 0) effective_features = 0;
     header->video.has_effective_features = (effective_features != 0);
     if (effective_features != 0) {
-        if (fn_12_31528(decoder, index, &color_type) == 0) {
+        if (SFH_AnlyFtrColType(decoder, number, &color_type) == 0) {
         value = -1;
     } else {
         value = color_type;
     }
         header->video.color_type = value;
-        if (fn_12_313A8(decoder, index, &picture_type) == 0) {
+        if (SFH_AnlyFtrPicType(decoder, number, &picture_type) == 0) {
         value = -1;
     } else {
         value = picture_type;
     }
         header->video.picture_type = value;
-        if (fn_12_31224(decoder, index, &fixed_flag) == 0) {
+        if (SFH_AnlyFtrFixFlag(decoder, number, &fixed_flag) == 0) {
         value = -1;
     } else {
         value = fixed_flag;
     }
         header->video.fixed_flag = value;
-        if (fn_12_310A0(decoder, index, &sequence_header_fixed_flag) == 0) {
+        if (SFH_AnlyFtrSeqHdrFix(decoder, number, &sequence_header_fixed_flag) == 0) {
         value = -1;
     } else {
         value = sequence_header_fixed_flag;
     }
         header->video.sequence_header_fixed_flag = value;
-        if (fn_12_30F20(decoder, index, &expand) == 0) {
+        if (SFH_AnlyFtrExpand(decoder, number, &expand) == 0) {
         value = -1;
     } else {
         value = expand;
     }
         header->video.expand = value;
-        if (fn_12_30D8C(decoder, index, &gop_n) == 0) {
+        if (SFH_AnlyFtrGopN(decoder, number, &gop_n) == 0) {
         value = -1;
     } else {
         value = gop_n;
     }
         header->video.gop_n = value;
-        if (fn_12_30BF8(decoder, index, &gop_m) == 0) {
+        if (SFH_AnlyFtrGopM(decoder, number, &gop_m) == 0) {
         value = -1;
     } else {
         value = gop_m;
@@ -275,12 +275,12 @@ void sfhds_ParseHeader(SFHHandle *decoder, SfdHeaderState *header) {
     header->processed = 1;
 }
 
-void sfhds_ReparseHeader(SfdHeaderState *header) {
-    SFHHandle *decoder = fn_12_3310C(header->raw_header, header->raw_header_size);
+void sfhds_ParseRawHeader(SfdHeaderState *header) {
+    SFHHandle *decoder = SFH_Create(header->raw_header, header->raw_header_size);
 
     if (decoder != 0) {
         sfhds_ParseHeader(decoder, header);
-        fn_12_330E0(decoder);
+        SFH_Destroy(decoder);
     }
 }
 
@@ -300,12 +300,12 @@ static inline void sfhds_PublishElementCounts(SfdHandle *handle) {
     handle->private_element_count = handle->header_state.private_element_count;
 }
 
-void sfhds_LoadSeekHeader(SfdHandle *handle) {
+void SFHDS_ReprocessHdr(SfdHandle *handle) {
     SfdHeaderState *seek_header = sfhds_GetSeekHeader(handle);
 
     if (seek_header != 0) {
         handle->header_state = *seek_header;
-        sfhds_ReparseHeader(&handle->header_state);
+        sfhds_ParseRawHeader(&handle->header_state);
         sfhds_PublishElementCounts(handle);
     }
 }
@@ -323,7 +323,7 @@ s32 sfhds_ProcessHeaderData(SfdHandle *handle, const u8 *data, s32 size) {
     }
     MEM_Copy(handle->header_state.raw_header, data, copy_size);
     handle->header_state.raw_header_size = copy_size;
-    sfhds_ReparseHeader(&handle->header_state);
+    sfhds_ParseRawHeader(&handle->header_state);
     sfhds_PublishElementCounts(handle);
     seek_header = sfhds_GetSeekHeader(handle);
     if (seek_header != 0) {
@@ -336,18 +336,18 @@ static inline s32 sfhds_IsSfdHeader(const u8 *data, s32 size) {
     SFHHandle *decoder;
     s32 is_sfd_header;
 
-    decoder = fn_12_3310C(data, size);
+    decoder = SFH_Create(data, size);
     if (decoder == 0) {
         return 0;
     }
-    if (fn_12_32EAC(decoder, &is_sfd_header) == 0) {
+    if (SFH_IsSfdHeader(decoder, &is_sfd_header) == 0) {
         is_sfd_header = 0;
     }
-    fn_12_330E0(decoder);
+    SFH_Destroy(decoder);
     return is_sfd_header;
 }
 
-s32 sfhds_CheckSfdHeader(const u8 *data, s32 size) {
+s32 SFHDS_IsSfdHeader(const u8 *data, s32 size) {
     return sfhds_IsSfdHeader(data, size);
 }
 
@@ -362,11 +362,11 @@ static inline s32 sfhds_ReadBytes(const u8 *data, s32 count) {
     return value;
 }
 
-s32 sfhds_HandleHeaderChunk(SfdHandle *handle, s32 type, const u8 *data, s32 size, s32 *header_flag) {
+s32 SFHDS_SetHdr(SfdHandle *handle, s32 stream_index, const u8 *data, s32 size, s32 *header_flag) {
     s32 code;
 
     *header_flag = 0;
-    if (type != 2) {
+    if (stream_index != 2) {
         return 0;
     }
     data -= 6;
@@ -387,13 +387,13 @@ s32 sfhds_HandleHeaderChunk(SfdHandle *handle, s32 type, const u8 *data, s32 siz
     return 1;
 }
 
-void sfhds_ResetHeaderState(SfdHeaderState *header) {
+void SFHDS_FinishFhd(SfdHeaderState *header) {
     header->processed = 0;
     header->byte_rate = 0;
     header->raw_header_size = 0;
 }
 
-void sfhds_ClearHeaderState(SfdHeaderState *header) {
+void SFHDS_InitFhd(SfdHeaderState *header) {
     header->processed = 0;
     header->mux_version_major = 0;
     header->mux_version_minor = 0;
@@ -401,10 +401,10 @@ void sfhds_ClearHeaderState(SfdHeaderState *header) {
     header->raw_header_size = 0;
 }
 
-void sfhds_InitDecoderPool(void) {
-    fn_12_33178();
+void SFHDS_Finish(void) {
+    SFH_Finish();
 }
 
-void sfhds_SetupWorkArea(void) {
-    fn_12_331A8(0x20, (SFHHandle *)lbl_12_bss_7A50);
+void SFHDS_Init(void) {
+    SFH_Init(0x20, (SFHHandle *)sfd_hds_handle_work);
 }

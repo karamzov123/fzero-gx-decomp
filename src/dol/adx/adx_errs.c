@@ -36,11 +36,11 @@ static inline void adxerr_itoa(int value, signed char* string, int length)
     string[i] = '\0';
 }
 
-void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
+void ADXERR_ItoA2(int first_number, int second_number, signed char* string, int length)
 {
-    adxerr_itoa(value1, string, length);
+    adxerr_itoa(first_number, string, length);
     strncat((char*)string, " ", length - strlen((const char*)string) - 1);
-    adxerr_itoa(value2, string + strlen((const char*)string),
+    adxerr_itoa(second_number, string + strlen((const char*)string),
                 4 - strlen((const char*)string));
 }
 
@@ -64,7 +64,7 @@ void ADXERR_CallErrFunc1(const char *message) {
 }
 
 /* ADXERR_EntryErrFunc */
-void fn_80047548(AdxErrCallback callback, void *object) {
+void ADXERR_EntryErrFunc(AdxErrCallback callback, void *object) {
     adxerr_func = callback;
     adxerr_obj = object;
     SVM_SetCbErr(callback, object);

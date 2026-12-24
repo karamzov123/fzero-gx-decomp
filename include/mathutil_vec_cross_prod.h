@@ -9,7 +9,7 @@
  *
  * One kernel family per header, and a landed header never grows: each inline function
  * a header adds shifts MWCC's anonymous literal numbering (@N) in every includer, which
- * breaks their recorded pool maps (measured: +3 per kernel in fn_1_D9224). Add new
+ * breaks their recorded pool maps (measured: +3 per kernel in bg_san_init_flag). Add new
  * kernels in a new header. See include/mathutil.h.
  */
 
@@ -17,7 +17,7 @@
 
 /* out = a x b, written component by component (SMB1 counterpart:
  * mathutil_vec_cross_prod). Validated 2026-11-07 (GC/1.3.2 -O4,p) on main_rel
- * fn_1_10976C, four calls. The kernel's load order is part of the match: loading
+ * accessory_update_gordon_eri_o, four calls. The kernel's load order is part of the match: loading
  * a then b component-wise gives 60 differing rows, and the C spelling leaves the
  * block out of MWCC's post-allocation reschedule (the c.x store lands before the
  * following fmuls). */

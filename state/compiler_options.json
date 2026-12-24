@@ -4,7 +4,7 @@
    "-O0"
   ]
  },
- "fn_10_8DFC": {
+ "sel_card_all_init": {
   "flags": [
    "-O4"
   ]
@@ -19,17 +19,17 @@
    "-O2"
   ]
  },
- "fn_12_30BF8": {
+ "SFH_AnlyFtrGopM": {
   "flags": [
    "-O3"
   ]
  },
- "fn_12_316A8": {
+ "SFH_AnlyVideoPicRate": {
   "flags": [
    "-O4"
   ]
  },
- "fn_12_31B5C": {
+ "SFH_AnlyVideoCodec": {
   "flags": [
    "-O4"
   ]
@@ -49,27 +49,27 @@
    "-O2"
   ]
  },
- "fn_1_10688C": {
+ "starter_load_compo": {
   "flags": [
    "-O4"
   ]
  },
- "fn_1_13EA9C": {
+ "sels_disp_own_player_name": {
   "flags": [
    "-O4"
   ]
  },
- "fn_1_3E62C": {
+ "game_pilotpoint_main": {
   "flags": [
    "-O2"
   ]
  },
- "fn_1_3F5F8": {
+ "game_preload_customize_files": {
   "flags": [
    "-O4"
   ]
  },
- "fn_1_9AABC": {
+ "background_load": {
   "flags": [
    "-O2"
   ]
@@ -79,12 +79,12 @@
    "-O2"
   ]
  },
- "fn_1_A24CC": {
+ "sound_update_final_lap_bgm": {
   "flags": [
    "-O4"
   ]
  },
- "fn_1_A5594": {
+ "sound_play_se_at_pos": {
   "flags": [
    "-O4"
   ]
@@ -104,32 +104,32 @@
    "-O4"
   ]
  },
- "fn_1_D7758": {
+ "bg_san_spawn_dust": {
   "flags": [
    "-O0"
   ]
  },
- "fn_3_4F08": {
+ "customize_garage_init": {
   "flags": [
    "-O2"
   ]
  },
- "fn_5_7A0": {
+ "movie_test_main": {
   "flags": [
    "-O2"
   ]
  },
- "fn_800081C8": {
+ "color_pulse": {
   "flags": [
    "-O1"
   ]
  },
- "fn_80039E48": {
+ "JpegDecReadQuantTables": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8003D42C": {
+ "JpegDecReadBit": {
   "flags": [
    "-O2"
   ]
@@ -149,7 +149,7 @@
    "-O4"
   ]
  },
- "fn_80053DB4": {
+ "AhxSynthFilter": {
   "flags": [
    "-O1"
   ]
@@ -164,32 +164,32 @@
    "-O1"
   ]
  },
- "fn_80059764": {
+ "SVM_UnlockType4": {
   "flags": [
    "-O2"
   ]
  },
- "fn_800597F4": {
+ "SVM_UnlockType3": {
   "flags": [
    "-O2"
   ]
  },
- "fn_80059914": {
+ "SVM_LockType5": {
   "flags": [
    "-Os"
   ]
  },
- "fn_8005997C": {
+ "SVM_LockType4": {
   "flags": [
    "-O0"
   ]
  },
- "fn_800599E4": {
+ "SVM_LockType3": {
   "flags": [
    "-O0"
   ]
  },
- "fn_80059A4C": {
+ "SVM_LockType2": {
   "flags": [
    "-O0"
   ]
@@ -214,57 +214,57 @@
    "-O4"
   ]
  },
- "fn_80065528": {
+ "SndSelectList": {
   "flags": [
    "-O4"
   ]
  },
- "fn_8006AE90": {
+ "LGUpdateStatus": {
   "flags": [
    "-O4"
   ]
  },
- "fn_8006B224": {
+ "LGExit": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8006B92C": {
+ "LGFFInit": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8006BC1C": {
+ "LGFFOpen": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8006BC50": {
+ "LGFFDestroyAllEffects": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8006C92C": {
+ "LGFFUpdate": {
   "flags": [
    "-O3"
   ]
  },
- "fn_8006F394": {
+ "mathutil_mtxA_get_z_axis_yaw": {
   "flags": [
    "-Os"
   ]
  },
- "fn_800720B0": {
+ "gxutil_set_fog_enable": {
   "flags": [
    "-O2"
   ]
  },
- "fn_80072168": {
+ "gxutil_set_material_fog_enable": {
   "flags": [
    "-O2"
   ]
  },
- "fn_80078944": {
+ "av_disp_draw_strips_offset16": {
   "flags": [
    "-O1"
   ]

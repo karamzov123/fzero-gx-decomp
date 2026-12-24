@@ -15,22 +15,22 @@
 #include "mathutil_mtxA_y_axis_scaled.h"
 #include "psvec.h"
 
-/* one course line entry (0x80 bytes); fn_1_20258 measures it */
+/* one course line entry (0x80 bytes); coli_get_road_width measures it */
 typedef struct LineEntry {
     u8 pad_0[0x30];
-    f32 unk_30;
-    f32 unk_34;
+    f32 scale_x;
+    f32 scale_y;
     u8 pad_38[0x4];
-    f32 scl_x;
-    f32 scl_y;
+    f32 capsule_flat_width;
+    f32 capsule_diameter;
     u8 pad_44[0x18];
     Vec3 normal;
-    f32 unk_68;
+    f32 road_flat_width;
     f32 hcylin;
     Vec3 pos;
-    u32 flags;
+    u32 m_search;
     u8 pad_80[0x80];
-    f32 unk_100;
+    f32 lap_distance;
     u8 pad_104[0x4];
     f32 rel_xpos;
 } LineEntry;
@@ -46,53 +46,53 @@ typedef struct LineEntryGroup {
     s32 count;
 } LineEntryGroup;
 
-extern f32 lbl_1_bss_7AC88;
-extern f32 lbl_1_bss_7AC9C;
+extern f32 enemy_ctrl_line_step;
+extern f32 enemy_ctrl_line_scale;
 
-extern f32 fn_1_20258(LineEntry *, f32 *);
+extern f32 coli_get_road_width(LineEntry *, f32 *);
 extern u8 *enemy_ctrl_get_line_data(void);
-extern u8 *fn_1_14F04(void);
-extern void fn_1_17920(s32 index, f32 t, void *arg1);
-extern s32 fn_1_214C4(f32 *, s32, f32);
-extern void fn_1_A8EB0(s32, s32);
-extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_A8E78(const char *);
+extern u8 *coli_get_state(void);
+extern void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
+extern s32 coli_find_sect_at_distance(f32 *, s32, f32);
+extern void debug_text_set_pos_in_cells(s32, s32);
+extern void debug_text_printf(const char *, ...);
+extern void debug_text_puts(const char *);
 extern void mathutil_mtxA_rotate_z(s32);
-s16 lbl_1_data_3F428 = -1;
+s16 get_line_unread_minus_one = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;
  * the other objects follow in first-access order, as in retail .bss. */
-u8 *lbl_1_bss_86EC0 = NULL;
-u8 lbl_1_bss_86EC4;
-u8 lbl_1_bss_86EC5;
-u8 lbl_1_bss_86EC6;
-u8 lbl_1_bss_86EC7;
-f32 lbl_1_bss_86EC8;
-u16 lbl_1_bss_86ECC;
-s8 lbl_1_bss_86ECE;
+u8 *get_line_samples = NULL;
+u8 get_line_active;
+u8 get_line_cleared_on_init_a;
+u8 get_line_cleared_on_init_b;
+u8 get_line_current_line;
+f32 get_line_last_pos;
+u16 get_line_sample_index;
+s8 get_line_last_value;
 
 /* MWCC auto-inlines this helper at both uses and also emits its own copy first, which creates the
  * int-to-double constant ahead of get_line_update's literals (retail .rodata 0x7A48); the link strips
  * the unreferenced copy (strip_allow.txt). */
 static f32 get_line_pos(LineEntry *line) {
-    return fpscr_floor(line->unk_100 * lbl_1_bss_7AC9C);
+    return fpscr_floor(line->lap_distance * enemy_ctrl_line_scale);
 }
 
 static inline void get_line_init(GetLineObj *obj) {
     LineEntry *first;
 
     first = obj->line;
-    if (lbl_1_bss_86EC0 != NULL) {
+    if (get_line_samples != NULL) {
         OSPanic("get_line.c", 0x3b, "get_line.c: il is already used.");
     }
-    lbl_1_bss_86EC0 = enemy_ctrl_get_line_data();
-    lbl_1_bss_86EC5 = 0;
-    lbl_1_bss_86EC6 = 0;
-    lbl_1_bss_86EC7 = 0;
-    lbl_1_bss_86EC8 = get_line_pos(first);
-    lbl_1_bss_86ECC = 0;
-    lbl_1_data_3F428 = -1;
-    lbl_1_bss_86EC4 = 1;
+    get_line_samples = enemy_ctrl_get_line_data();
+    get_line_cleared_on_init_a = 0;
+    get_line_cleared_on_init_b = 0;
+    get_line_current_line = 0;
+    get_line_last_pos = get_line_pos(first);
+    get_line_sample_index = 0;
+    get_line_unread_minus_one = -1;
+    get_line_active = 1;
 }
 
 void get_line_update(GetLineObj *obj) {
@@ -102,122 +102,122 @@ void get_line_update(GetLineObj *obj) {
     LineEntry *line;
     f32 width;
 
-    if (!lbl_1_bss_86EC4) {
+    if (!get_line_active) {
         get_line_init(obj);
     }
     if (obj->flags & 0x04000000) {
         return;
     }
     line = obj->line;
-    width = fn_1_20258(line, &scale);
+    width = coli_get_road_width(line, &scale);
     val = (f32)fpscr_floor(256.0 * (line->rel_xpos / width));
-    fn_1_A8EB0(1, 0x1e);
-    fn_1_A8DD4("rel_xpos: %6.2f\n", line->rel_xpos);
-    fn_1_A8DD4("   scale: %6.2f\n", scale);
-    fn_1_A8DD4("   width: %6.2f\n", width);
-    fn_1_A8DD4("    OUT?: %s\n", (line->flags & 1) ? "TRUE " : "FALSE");
-    if ((line->flags & 0x02200000) || 0.0f == scale) {
-        fn_1_A8E78("\n\n");
-    } else if (line->flags & 0x01800000) {
-        fn_1_A8DD4("  hcylin: %6.2f\n\n", line->hcylin);
-    } else if (line->flags & 0x00400000) {
-        fn_1_A8DD4("   scl_x: %6.2f\n", line->scl_x);
-        fn_1_A8DD4("   scl_y: %6.2f\n", line->scl_y);
+    debug_text_set_pos_in_cells(1, 0x1e);
+    debug_text_printf("rel_xpos: %6.2f\n", line->rel_xpos);
+    debug_text_printf("   scale: %6.2f\n", scale);
+    debug_text_printf("   width: %6.2f\n", width);
+    debug_text_printf("    OUT?: %s\n", (line->m_search & 1) ? "TRUE " : "FALSE");
+    if ((line->m_search & 0x02200000) || 0.0f == scale) {
+        debug_text_puts("\n\n");
+    } else if (line->m_search & 0x01800000) {
+        debug_text_printf("  hcylin: %6.2f\n\n", line->hcylin);
+    } else if (line->m_search & 0x00400000) {
+        debug_text_printf("   scl_x: %6.2f\n", line->capsule_flat_width);
+        debug_text_printf("   scl_y: %6.2f\n", line->capsule_diameter);
     } else {
         OSPanic("get_line.c", 0x6f, "???\n");
     }
-    fn_1_A8DD4("     val: %4d\n", val);
+    debug_text_printf("     val: %4d\n", val);
     pos = get_line_pos(line);
-    if (pos != lbl_1_bss_86EC8) {
-        lbl_1_bss_86EC8 = pos;
-        lbl_1_bss_86ECC = pos;
-        lbl_1_bss_86EC0[lbl_1_bss_86ECC + (lbl_1_bss_86EC7 << 9)] = val;
-        lbl_1_bss_86ECE = val;
+    if (pos != get_line_last_pos) {
+        get_line_last_pos = pos;
+        get_line_sample_index = pos;
+        get_line_samples[get_line_sample_index + (get_line_current_line << 9)] = val;
+        get_line_last_value = val;
     }
 }
 
 void get_line_clear(void) {
-    if (lbl_1_bss_86EC4 != 0) {
-        lbl_1_bss_86EC4 = 0;
-        lbl_1_bss_86EC0 = 0;
+    if (get_line_active != 0) {
+        get_line_active = 0;
+        get_line_samples = 0;
     }
 }
 
-#define SAMPLE(i) (*(s8 *)(lbl_1_bss_86EC0 + (i) + (lbl_1_bss_86EC7 << 9)))
-#define SAMPLE_AT(i) (*(s8 *)(lbl_1_bss_86EC0 + ((i) + (lbl_1_bss_86EC7 << 9))))
-u32 get_line_sample_point(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
- LineEntryGroup *group = (LineEntryGroup *)arg0;
- f32 loc_C,loc_8;
- s32 v1,v2;
- LineEntry *v4;
- f32 t2;
+#define SAMPLE(i) (*(s8 *)(get_line_samples + (i) + (get_line_current_line << 9)))
+#define SAMPLE_AT(i) (*(s8 *)(get_line_samples + ((i) + (get_line_current_line << 9))))
+u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,void *out_half_height) {
+ LineEntryGroup *group = (LineEntryGroup *)state;
+ f32 ratio,sect_ratio;
+ s32 record_count,probe_index;
+ LineEntry *probe;
+ f32 road_width;
  f32 pos,sign,width,half;
  f32 (*m)[4]=(void*)LC_BASE;
- u32 t0;
- t0=fn_1_214C4(&loc_8,0,arg1*lbl_1_bss_7AC88);
- fn_1_17920(t0, loc_8, 0);
- v1=group->count;
- if(v1==1) v2=0;
- else v2=lbl_1_bss_86EC7%(v1-1)+1;
- v4=(void*)(arg0+(v2<<7)+1024);
- t2=fn_1_20258(v4,&loc_C);
- if(SAMPLE_AT(arg1)==-128) {
-  while(arg1!=0 && SAMPLE_AT(arg1)==-128) --arg1;
+ u32 sect;
+ sect=coli_find_sect_at_distance(&sect_ratio,0,sample_index*enemy_ctrl_line_step);
+ coli_calc_road_frames(sect, sect_ratio, 0);
+ record_count=group->count;
+ if(record_count==1) probe_index=0;
+ else probe_index=get_line_current_line%(record_count-1)+1;
+ probe=(void*)(state+(probe_index<<7)+1024);
+ road_width=coli_get_road_width(probe,&ratio);
+ if(SAMPLE_AT(sample_index)==-128) {
+  while(sample_index!=0 && SAMPLE_AT(sample_index)==-128) --sample_index;
  }
- if(0.0==loc_C) {
-  lbl_8006DC6C(v4);
-  mathutil_mtxA_set_translate(&v4->pos);
- } else lbl_8006DBAC(v4);
- if(v4->flags&1) loc_C=-loc_C;
- if(v4->flags&0x02200000) {
-  mathutil_mtxA_translate_x(t2*(SAMPLE(arg1)/256.0));
+ if(0.0==ratio) {
+  mathutil_mtxA_set_3x3(probe);
+  mathutil_mtxA_set_translate(&probe->pos);
+ } else mathutil_mtxA_from_mtx(probe);
+ if(probe->m_search&1) ratio=-ratio;
+ if(probe->m_search&0x02200000) {
+  mathutil_mtxA_translate_x(road_width*(SAMPLE(sample_index)/256.0));
   half=0.0f;
- } else if(v4->flags&0x01800000) {
-  if(1.0!=loc_C) lbl_8006E15C(1.0f,loc_C,1.0f);
-  mathutil_mtxA_rotate_z(32768.0*(v4->hcylin*(SAMPLE(arg1)/128.0)));
-  mathutil_mtxA_translate_y(0.5*-v4->unk_68);
-  half=0.5*v4->unk_68;
+ } else if(probe->m_search&0x01800000) {
+  if(1.0!=ratio) mathutil_mtxA_scale_xyz(1.0f,ratio,1.0f);
+  mathutil_mtxA_rotate_z(32768.0*(probe->hcylin*(SAMPLE(sample_index)/128.0)));
+  mathutil_mtxA_translate_y(0.5*-probe->road_flat_width);
+  half=0.5*probe->road_flat_width;
  } else {
-  width=0.5*(v4->scl_x/t2);
-  pos=SAMPLE(arg1)/256.0;
+  width=0.5*(probe->capsule_flat_width/road_width);
+  pos=SAMPLE(sample_index)/256.0;
   sign=pos>0.0f?1.0:-1.0;
-  if(1.0!=loc_C) lbl_8006E15C(1.0f,loc_C,1.0f);
+  if(1.0!=ratio) mathutil_mtxA_scale_xyz(1.0f,ratio,1.0f);
   if(PPC_FABS(pos)<width) {
-   lbl_8006E0B4(pos*t2,(0.5*-v4->scl_y),0.0f);
+   mathutil_mtxA_translate_xyz(pos*road_width,(0.5*-probe->capsule_diameter),0.0f);
   } else if(PPC_FABS(pos)>0.5-width) {
-   lbl_8006E0B4((t2*(0.5*sign-pos)),(0.5*v4->scl_y),0.0f);
+   mathutil_mtxA_translate_xyz((road_width*(0.5*sign-pos)),(0.5*probe->capsule_diameter),0.0f);
   } else {
    pos=(pos-sign*width)/(0.5-2.0*width);
-   mathutil_mtxA_translate_x(0.5*(sign*v4->scl_x));
+   mathutil_mtxA_translate_x(0.5*(sign*probe->capsule_flat_width));
    mathutil_mtxA_rotate_z(32768.0f*pos);
-   mathutil_mtxA_translate_y(0.5*-v4->scl_y);
+   mathutil_mtxA_translate_y(0.5*-probe->capsule_diameter);
   }
-  half=0.5*v4->scl_y;
+  half=0.5*probe->capsule_diameter;
  }
- if(arg4) *(f32*)arg4=half;
- if(arg3) {
-  if((v4->flags&0x01400000) || ((v4->flags&0x00800001)==0x00800001 && PPC_FABS(loc_C)>0.5)) {
-   if(v4->flags&1) mathutil_mtxA_y_axis_scaled(arg3,-1.0f);
-   else mathutil_mtxA_y_axis_scaled(arg3,1.0f);
-  } else *(Vec3*)arg3=v4->normal;
+ if(out_half_height) *(f32*)out_half_height=half;
+ if(out_up) {
+  if((probe->m_search&0x01400000) || ((probe->m_search&0x00800001)==0x00800001 && PPC_FABS(ratio)>0.5)) {
+   if(probe->m_search&1) mathutil_mtxA_y_axis_scaled(out_up,-1.0f);
+   else mathutil_mtxA_y_axis_scaled(out_up,1.0f);
+  } else *(Vec3*)out_up=probe->normal;
  }
- psvec_set(arg2,m[2][3],m[1][3],m[0][3]);
- return v4->flags;
+ psvec_set(out_pos,m[2][3],m[1][3],m[0][3]);
+ return probe->m_search;
 }
 
-u32 get_line_get_cur_frame(void *arg0, void *arg1, u32 *arg2, void *arg3) {
-    u8 *t0;
-    struct { u32 a[3]; } loc_14;
-    u32 loc_8[3];
-    s32 v1;
-    s32 v0;
-    t0 = fn_1_14F04();
-    v0 = lbl_1_bss_86ECC - 1;
-    v0 = v0 < 0 ? 511 : v0;
-    get_line_sample_point(t0, v0, &loc_14, 0, 0);
-    v1 = lbl_1_bss_86ECC + 1;
-    get_line_sample_point(t0, v1 < 512 ? v1 : 0, loc_8, 0, 0);
-    psvec_sub(loc_8, &loc_14, arg2);
-    lbl_8006D668(arg2);
-    return get_line_sample_point(t0, lbl_1_bss_86ECC, arg0, arg1, arg3);
+u32 get_line_get_cur_frame(void *out_pos, void *out_up, u32 *out_forward, void *out_half_height) {
+    u8 *coli_state;
+    struct { u32 a[3]; } prev_pos;
+    u32 next_pos[3];
+    s32 next_index;
+    s32 prev_index;
+    coli_state = coli_get_state();
+    prev_index = get_line_sample_index - 1;
+    prev_index = prev_index < 0 ? 511 : prev_index;
+    get_line_sample_point(coli_state, prev_index, &prev_pos, 0, 0);
+    next_index = get_line_sample_index + 1;
+    get_line_sample_point(coli_state, next_index < 512 ? next_index : 0, next_pos, 0, 0);
+    psvec_sub(next_pos, &prev_pos, out_forward);
+    mathutil_vec_normalize_len(out_forward);
+    return get_line_sample_point(coli_state, get_line_sample_index, out_pos, out_up, out_half_height);
 }

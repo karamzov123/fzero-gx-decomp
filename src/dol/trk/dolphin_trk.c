@@ -8,13 +8,13 @@
 #include "ppc_ops.h"
 #endif
 
-struct lbl_801A5638_t {
-    u32 unk_0;
+struct TRKLockedCacheRange {
+    u32 base;
 };
 
-struct lbl_801A5638_t lbl_801A5638[2];
+struct TRKLockedCacheRange trk_locked_cache_base[2];
 /* MetroTRK's TRK_ISR_OFFSETS: the exception vectors TRK installs, zero-terminated. */
-u32 lbl_8015B898[16] = {
+u32 TRK_ISR_OFFSETS[16] = {
     0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700, 0
 };
 extern u8 gTRKInterruptVectorTable[];
@@ -26,7 +26,7 @@ extern void EnableEXI2Interrupts(void);
 void TRKSaveExtended1Block(void);
 void InitMetroTRKCommTable(int hwId);
 void TRK_main(void);
-u32 fn_8008D154(u32 address);
+u32 TRKTargetTranslate(u32 address);
 extern u8 _db_stack_addr[];
 
 /* MetroTRK Os/dolphin/dolphin_trk.c: InitMetroTRK and InitMetroTRK_BBA are CodeWarrior asm
@@ -68,12 +68,12 @@ asm void InitMetroTRK(void) {
     mr r3, r5
     bl InitMetroTRKCommTable
     cmpwi r3, 0x1
-    bne L_8008CF40
+    bne run_trk_main
     lwz r4, 0x84(r3)
     mtlr r4
     lmw r0, 0x0(r3)
     blr
-L_8008CF40:
+run_trk_main:
     b TRK_main
     blr
 }
@@ -114,12 +114,12 @@ FZGX_WEAK asm void InitMetroTRK_BBA(void) {
     li r3, 0x2
     bl InitMetroTRKCommTable
     cmpwi r3, 0x1
-    bne L_8008CFD4
+    bne run_trk_main
     lwz r4, 0x84(r3)
     mtlr r4
     lmw r0, 0x0(r3)
     blr
-L_8008CFD4:
+run_trk_main:
     b TRK_main
     blr
 }
@@ -138,8 +138,8 @@ void EnableMetroTRKInterrupts(void) {
     EnableEXI2Interrupts();
 }
 
-u32 fn_8008D154(u32 address) {
-    if (address >= lbl_801A5638[0].unk_0 && address < lbl_801A5638[0].unk_0 + 0x4000 &&
+u32 TRKTargetTranslate(u32 address) {
+    if (address >= trk_locked_cache_base[0].base && address < trk_locked_cache_base[0].base + 0x4000 &&
         (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         return address;
     }
@@ -150,7 +150,7 @@ u32 fn_8008D154(u32 address) {
 }
 
 static inline void TRK_copy_vector(u32 offset) {
-    void *destination = (void *)fn_8008D154(offset);
+    void *destination = (void *)TRKTargetTranslate(offset);
 
     TRK_memcpy(destination, gTRKInterruptVectorTable + offset, 0x100);
     TRK_flush_cache(destination, 0x100);
@@ -162,7 +162,7 @@ void __TRK_copy_vectors(void) {
     s32 index;
     u32 mask;
 
-    if (lbl_801A5638[0].unk_0 <= 0x44 && lbl_801A5638[0].unk_0 + 0x4000 > 0x44 &&
+    if (trk_locked_cache_base[0].base <= 0x44 && trk_locked_cache_base[0].base + 0x4000 > 0x44 &&
         (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         mask_address = 0x44; /* low physical word */
     } else {
@@ -171,7 +171,7 @@ void __TRK_copy_vectors(void) {
 
     index = 0;
     mask = *(u32 *)mask_address;
-    offsets = lbl_8015B898;
+    offsets = TRK_ISR_OFFSETS;
 
     do {
         if ((mask & (1 << index)) && index != 4) {
@@ -182,11 +182,11 @@ void __TRK_copy_vectors(void) {
 }
 
 s32 TRKInitializeTarget(void) {
-    u32 t0;
+    u32 msr;
     gTRKState.isStopped = 1;
-    t0 = __TRK_get_MSR();
-    gTRKState.msr = t0;
-    lbl_801A5638[0].unk_0 = 0xE0000000;
+    msr = __TRK_get_MSR();
+    gTRKState.msr = msr;
+    trk_locked_cache_base[0].base = 0xE0000000;
     return 0;
 }
 

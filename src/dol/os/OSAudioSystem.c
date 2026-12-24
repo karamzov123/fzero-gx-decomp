@@ -23,8 +23,8 @@ u8 DSPInitCode[128] = {
 };
 
 void __OSInitAudioSystem(void) {
-    u32 r28;
-    u16 r3;
+    u32 start_tick;
+    u16 dsp_status;
     u32 padding;
     memcpy((void *)((u8 *)OSGetArenaHi() - 128), (void *)FZGX_ADDR___OSAudioInitBuffer, 128);
     memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, (void *)DSPInitCode, 128);
@@ -40,29 +40,29 @@ void __OSInitAudioSystem(void) {
     *(u32 *)&__DSPRegs[16] = 0x1000000;
     *(u32 *)&__DSPRegs[18] = 0;
     *(u32 *)&__DSPRegs[20] = 0x20;
-    r3 = __DSPRegs[5];
-    while (!(r3 & 0x20))
-        r3 = __DSPRegs[5];
-    __DSPRegs[5] = r3;
-    r28 = OSGetTick();
-    while ((s32)(OSGetTick() - r28) < 0x892)
+    dsp_status = __DSPRegs[5];
+    while (!(dsp_status & 0x20))
+        dsp_status = __DSPRegs[5];
+    __DSPRegs[5] = dsp_status;
+    start_tick = OSGetTick();
+    while ((s32)(OSGetTick() - start_tick) < 0x892)
         ;
     *(u32 *)&__DSPRegs[16] = 0x1000000;
     *(u32 *)&__DSPRegs[18] = 0;
     *(u32 *)&__DSPRegs[20] = 0x20;
-    r3 = __DSPRegs[5];
-    while (!(r3 & 0x20))
-        r3 = __DSPRegs[5];
-    __DSPRegs[5] = r3;
+    dsp_status = __DSPRegs[5];
+    while (!(dsp_status & 0x20))
+        dsp_status = __DSPRegs[5];
+    __DSPRegs[5] = dsp_status;
     __DSPRegs[5] &= ~0x800;
     while ((__DSPRegs[5]) & 0x400)
         ;
     __DSPRegs[5] &= ~4;
-    r3 = __DSPRegs[2];
-    while (!(r3 & 0x8000))
-        r3 = __DSPRegs[2];
+    dsp_status = __DSPRegs[2];
+    while (!(dsp_status & 0x8000))
+        dsp_status = __DSPRegs[2];
     (void)__DSPRegs[3];
-    (void)(r3 != 0x8000); // Retain the mailbox halfword conversion.
+    (void)(dsp_status != 0x8000); // Retain the mailbox halfword conversion.
 
     __DSPRegs[5] |= 4;
     __DSPRegs[5] = 0x8AC;
@@ -73,28 +73,28 @@ void __OSInitAudioSystem(void) {
 }
 
 void __OSStopAudioSystem(void) {
-    u32 r28;
+    u32 scratch_word;
     __DSPRegs[5] = 0x804;
-    r28 = __DSPRegs[27];
-    __DSPRegs[27] = r28 & ~0x8000;
-    r28 = (__DSPRegs[5]);
-    while (r28 & (0x400)) {
-        r28 = (__DSPRegs[5]);
+    scratch_word = __DSPRegs[27];
+    __DSPRegs[27] = scratch_word & ~0x8000;
+    scratch_word = (__DSPRegs[5]);
+    while (scratch_word & (0x400)) {
+        scratch_word = (__DSPRegs[5]);
     };
-    r28 = (__DSPRegs[5]);
-    while (r28 & (0x200)) {
-        r28 = (__DSPRegs[5]);
+    scratch_word = (__DSPRegs[5]);
+    while (scratch_word & (0x200)) {
+        scratch_word = (__DSPRegs[5]);
     };
     __DSPRegs[5] = 0x8ac;
     __DSPRegs[0] = 0;
     while (((__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000)
         ;
-    r28 = OSGetTick();
-    while ((s32)(OSGetTick() - r28) < 0x2c)
+    scratch_word = OSGetTick();
+    while ((s32)(OSGetTick() - scratch_word) < 0x2c)
         ;
     __DSPRegs[5] |= 1;
-    r28 = (__DSPRegs[5]);
-    while (r28 & (0x001)) {
-        r28 = (__DSPRegs[5]);
+    scratch_word = (__DSPRegs[5]);
+    while (scratch_word & (0x001)) {
+        scratch_word = (__DSPRegs[5]);
     };
 }

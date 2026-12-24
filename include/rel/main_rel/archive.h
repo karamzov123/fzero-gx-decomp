@@ -17,11 +17,11 @@ typedef struct {
     ArchiveEntry entries[64];
     u8 pad_1B00[0x14];
 } ArchiveTable;
-extern ArchiveTable lbl_1_bss_897AC;
+extern ArchiveTable archive_table;
 
 
-extern uintptr_t lbl_1_bss_897A0;
-extern u8 lbl_1_bss_8B2C0[0x20];
-extern u32 lbl_1_data_40600;
+extern uintptr_t archive_current_id;
+extern u8 archive_lz_header[0x20];
+extern u32 archive_saved_heap;
 
 #endif  // REL_MAIN_REL_ARCHIVE_H

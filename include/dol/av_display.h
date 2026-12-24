@@ -12,6 +12,6 @@ typedef struct AvDisplay {
     void *fifos[2];
 } AvDisplay;
 
-extern AvDisplay *lbl_801A6D30;
+extern AvDisplay *av_system_display;
 
 #endif

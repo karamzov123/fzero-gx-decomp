@@ -1,17 +1,17 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
 name_entry_glyph_size        # name_entry.c, inlined four times in name_entry_line_task
-name_entry_set_default_name  # name_entry.c, inlined in name_entry_update and name_entry_confirm_default
-name_entry_add_letter        # name_entry.c, inlined in name_entry_update (two times) and name_entry_confirm_default
-sel_draw_radar_rings         # sel.c, inlined in fn_10_19924
-sel_update_noise             # sel.c, inlined in fn_10_12E34
-sel_draw_wide_bar            # sel.c, inlined in fn_10_19F70
-sel_draw_narrow_bar          # sel.c, inlined in fn_10_19F70
-sel_draw_panel               # sel_b.c, inlined in fn_10_13ECC
+name_entry_set_name_if_empty  # name_entry.c, inlined in name_entry_update and name_entry_confirm
+name_entry_add_letter        # name_entry.c, inlined in name_entry_update (two times) and name_entry_confirm
+sel_disp_wave_rings         # sel.c, inlined in sel_pilot_view_callback
+sel_update_noise             # sel.c, inlined in sel_noise_vertex_callback
+sel_disp_window_cover            # sel.c, inlined in sel_disp_player_window_covers
+sel_disp_circle_cover          # sel.c, inlined in sel_disp_player_window_covers
+sel_disp_mode_panel               # sel_b.c, inlined in sel_disp_mode_menu
 record_draw_dialog_box      # record.c, the unreferenced erase-dialog function (its literals precede record_draw_yes_no's). Retail has no copy
-sel_stripped_rodata_4       # sel.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub for .rodata 0x4..0x30 ahead of fn_10_D2C. Retail has no copy
+sel_stripped_rodata_screen       # sel.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub for .rodata 0x4..0x30 ahead of sel_setup_race. Retail has no copy
 record_draw_yes_no                  # record.c, GFZJ01 only: inlined in record_draw (its out-of-line copy is stripped, as record_draw_dialog_box is)
-sel_debug_course_select      # sel_b.c, no GX caller: course select debug text, reconstructed from its strings, row table, colours and sizes. Retail has no copy
-sel_b_stripped_pulse         # sel_b.c, Lost-code stand-in for 0.07f at .rodata 0x1D4 (docs/LOST_CODE.md). Retail has no copy
-sel_b_stripped_card_report   # sel_b.c, Lost-code stand-in for the .data 0x5E6C..0x5EBA debug strings. Retail has no copy
-sel_b_stripped_report_sizes  # sel_b.c, Lost-code stand-in for 0.75f/250.0f at .rodata 0x26C. Retail has no copy
+sel_disp_debug_course_select      # sel_b.c, no GX caller: course select debug text, reconstructed from its strings, row table, colours and sizes. Retail has no copy
+sel_stripped_pulse         # sel_b.c, Lost-code stand-in for 0.07f at .rodata 0x1D4 (docs/LOST_CODE.md). Retail has no copy
+sel_stripped_card_report   # sel_b.c, Lost-code stand-in for the .data 0x5E6C..0x5EBA debug strings. Retail has no copy
+sel_stripped_report_sizes  # sel_b.c, Lost-code stand-in for 0.75f/250.0f at .rodata 0x26C. Retail has no copy

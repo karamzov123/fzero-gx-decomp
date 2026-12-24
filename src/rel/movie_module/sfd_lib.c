@@ -6,8 +6,8 @@ typedef struct SfdErrorInfo {
     SfdErrorCallback callback;
     void *callback_object;
     s32 first_error;
-    s32 field_0C;
-    s32 field_10;
+    s32 error_count;
+    s32 recovered_count;
 } SfdErrorInfo;
 
 typedef struct SfdTransportRegistry {
@@ -15,7 +15,7 @@ typedef struct SfdTransportRegistry {
 } SfdTransportRegistry;
 
 typedef struct SfdTimerLibraryWork {
-    s32 fields[3];
+    s32 timer_words[3];
 } SfdTimerLibraryWork;
 
 typedef struct SfdHandle {
@@ -28,14 +28,14 @@ typedef struct SfdHandle {
 
 typedef struct SfdLibraryConfig {
     const SfdTransportRegistry *transport_registry;
-    s32 timer_source;
+    s32 vsync_frequency;
 } SfdLibraryConfig;
 
 typedef struct SfdLibraryWork {
     s32 default_conditions[100];
     const SfdTransportRegistry *transport_registry_source;
-    s32 timer_source;
-    s32 field_0198;
+    s32 vsync_frequency;
+    s32 cleared_word;
     SfdErrorInfo error_info;
     SfdTimerLibraryWork timer_work;
     s32 buffer_work;
@@ -45,43 +45,43 @@ typedef struct SfdLibraryWork {
     SfdHandle *handles[8];
 } SfdLibraryWork;
 
-extern const u32 lbl_12_rodata_C78[102];
+extern const u32 SFPLY_cond_dfl[102];
 
-void fn_8004EBB4(void);
-void fn_8004EBD4(void);
+void ADXM_Unlock(void);
+void ADXM_Lock(void);
 void SJRBF_Finish(void);
 void SJRBF_Init(void);
 void SFBUF_Finish(s32 *work);
 void SFBUF_Init(s32 *work);
-void sfhds_InitDecoderPool(void);
-void sfhds_SetupWorkArea(void);
+void SFHDS_Finish(void);
+void SFHDS_Init(void);
 s32 SFD_Destroy(SfdHandle *handle);
 void SFPLY_Init(void);
 void SFTIM_Finish(SfdTimerLibraryWork *work);
-void SFTIM_Init(SfdTimerLibraryWork *work, s32 source);
+void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency);
 s32 SFTRN_Finish(SfdTransportRegistry *registry);
 s32 SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
-void UTY_MemsetD(void *destination, u32 value, u32 count);
+void UTY_MemsetDword(void *destination, u32 value, u32 count);
 void *MEM_Copy(void *destination, const void *source, u32 size);
 
-const char lbl_12_rodata_B00[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
+const char sfd_version_string[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
                                  "Append: MW2407 GC05Sep2002Patch3\n";
 
-s32 lbl_12_bss_7C58 = 0;
-SfdHandle *lbl_12_bss_7C5C = 0;
-const char *lbl_12_bss_7C60 = 0;
-SfdLibraryWork lbl_12_bss_7C64;
+s32 sflib_handle_size = 0;
+SfdHandle *sflib_last_handle = 0;
+const char *sfd_version_pointer = 0;
+SfdLibraryWork SFLIB_libwork;
 
-void sflib_Lock(int *token) {
-    fn_8004EBB4();
+void SFLIB_UnlockCs(int *token) {
+    ADXM_Unlock();
 }
 
-void sflib_Unlock(int *token) {
-    fn_8004EBD4();
+void SFLIB_LockCs(int *token) {
+    ADXM_Lock();
 }
 
-s32 sflib_CheckHandle(SfdHandle *handle) {
-    lbl_12_bss_7C5C = handle;
+s32 SFLIB_CheckHn(SfdHandle *handle) {
+    sflib_last_handle = handle;
     if (handle == 0) {
         return -1;
     }
@@ -97,16 +97,16 @@ static inline void sflib_CallErrFn(SfdErrorInfo *info, s32 error) {
     }
 }
 
-s32 sflib_SetErrorCallback(SfdHandle *handle, SfdErrorCallback callback, void *object) {
+s32 SFD_SetErrFn(SfdHandle *handle, SfdErrorCallback callback, void *object) {
     if (handle == 0) {
-        lbl_12_bss_7C64.error_info.callback = callback;
-        lbl_12_bss_7C64.error_info.callback_object = object;
+        SFLIB_libwork.error_info.callback = callback;
+        SFLIB_libwork.error_info.callback_object = object;
     } else {
-        if (sflib_CheckHandle(handle) != 0) {
-            if (lbl_12_bss_7C64.error_info.first_error == 0) {
-                lbl_12_bss_7C64.error_info.first_error = 0xFF000101;
+        if (SFLIB_CheckHn(handle) != 0) {
+            if (SFLIB_libwork.error_info.first_error == 0) {
+                SFLIB_libwork.error_info.first_error = 0xFF000101;
             }
-            sflib_CallErrFn(&lbl_12_bss_7C64.error_info, 0xFF000101);
+            sflib_CallErrFn(&SFLIB_libwork.error_info, 0xFF000101);
             return 0xFF000101;
         }
         handle->error_info.callback = callback;
@@ -115,15 +115,15 @@ s32 sflib_SetErrorCallback(SfdHandle *handle, SfdErrorCallback callback, void *o
     return 0;
 }
 
-s32 sflib_RecordError(SfdHandle *handle, s32 error) {
+s32 SFLIB_SetErr(SfdHandle *handle, s32 error) {
     if (error == 0) {
         return 0;
     }
     if (handle == 0) {
-        if (lbl_12_bss_7C64.error_info.first_error == 0) {
-            lbl_12_bss_7C64.error_info.first_error = error;
+        if (SFLIB_libwork.error_info.first_error == 0) {
+            SFLIB_libwork.error_info.first_error = error;
         }
-        sflib_CallErrFn(&lbl_12_bss_7C64.error_info, error);
+        sflib_CallErrFn(&SFLIB_libwork.error_info, error);
     } else {
         if (handle->error_info.first_error == 0) {
             handle->error_info.first_error = error;
@@ -136,12 +136,12 @@ s32 sflib_RecordError(SfdHandle *handle, s32 error) {
     return error;
 }
 
-void sflib_ClearErrorInfo(SfdErrorInfo *info) {
+void SFLIB_InitErrInf(SfdErrorInfo *info) {
     info->callback = 0;
     info->callback_object = 0;
     info->first_error = 0;
-    info->field_0C = 0;
-    info->field_10 = 0;
+    info->error_count = 0;
+    info->recovered_count = 0;
 }
 
 static inline s32 sflib_CheckResult(s32 result) {
@@ -160,7 +160,7 @@ s32 SFD_Finish(void) {
     s32 i;
     s32 error;
 
-    slot = lbl_12_bss_7C64.handles;
+    slot = SFLIB_libwork.handles;
     destroy_error = 0;
     i = 0;
     do {
@@ -170,10 +170,10 @@ s32 SFD_Finish(void) {
         i++;
         slot++;
     } while (i < 8);
-    SFTIM_Finish(&lbl_12_bss_7C64.timer_work);
-    SFBUF_Finish(&lbl_12_bss_7C64.buffer_work);
-    transport_error = SFTRN_Finish(&lbl_12_bss_7C64.transport_registry);
-    sfhds_InitDecoderPool();
+    SFTIM_Finish(&SFLIB_libwork.timer_work);
+    SFBUF_Finish(&SFLIB_libwork.buffer_work);
+    transport_error = SFTRN_Finish(&SFLIB_libwork.transport_registry);
+    SFHDS_Finish();
     SJRBF_Finish();
     if (transport_error != 0) {
         return transport_error;
@@ -186,38 +186,38 @@ s32 SFD_Finish(void) {
 }
 
 s32 SFD_Init(SfdLibraryConfig *config) {
-    s32 timer_source;
+    s32 vsync_frequency;
     const SfdTransportRegistry *registry_source;
     s32 error;
     s32 i;
 
-    lbl_12_bss_7C58 = sizeof(SfdHandle);
-    lbl_12_bss_7C60 = lbl_12_rodata_B00;
+    sflib_handle_size = sizeof(SfdHandle);
+    sfd_version_pointer = sfd_version_string;
     SJRBF_Init();
-    UTY_MemsetD(&lbl_12_bss_7C64, 0, sizeof(lbl_12_bss_7C64) / sizeof(u32));
-    MEM_Copy(lbl_12_bss_7C64.default_conditions, lbl_12_rodata_C78, sizeof(lbl_12_bss_7C64.default_conditions));
-    timer_source = config->timer_source;
+    UTY_MemsetDword(&SFLIB_libwork, 0, sizeof(SFLIB_libwork) / sizeof(u32));
+    MEM_Copy(SFLIB_libwork.default_conditions, SFPLY_cond_dfl, sizeof(SFLIB_libwork.default_conditions));
+    vsync_frequency = config->vsync_frequency;
     registry_source = config->transport_registry;
-    lbl_12_bss_7C64.transport_registry_source = registry_source;
-    lbl_12_bss_7C64.timer_source = timer_source;
-    lbl_12_bss_7C64.field_0198 = 0;
-    sflib_ClearErrorInfo(&lbl_12_bss_7C64.error_info);
-    SFTIM_Init(&lbl_12_bss_7C64.timer_work, timer_source);
-    SFBUF_Init(&lbl_12_bss_7C64.buffer_work);
-    lbl_12_bss_7C64.reset_in_progress = 0;
-    lbl_12_bss_7C64.retained_adxt = NULL;
+    SFLIB_libwork.transport_registry_source = registry_source;
+    SFLIB_libwork.vsync_frequency = vsync_frequency;
+    SFLIB_libwork.cleared_word = 0;
+    SFLIB_InitErrInf(&SFLIB_libwork.error_info);
+    SFTIM_Init(&SFLIB_libwork.timer_work, vsync_frequency);
+    SFBUF_Init(&SFLIB_libwork.buffer_work);
+    SFLIB_libwork.reset_in_progress = 0;
+    SFLIB_libwork.retained_adxt = NULL;
     for (i = 0; i < 8; i++) {
-        lbl_12_bss_7C64.handles[i] = 0;
+        SFLIB_libwork.handles[i] = 0;
     }
-    error = sflib_CheckResult(SFTRN_Init(&lbl_12_bss_7C64.transport_registry, config->transport_registry));
+    error = sflib_CheckResult(SFTRN_Init(&SFLIB_libwork.transport_registry, config->transport_registry));
     if (error != 0) {
         return error;
     }
     SFPLY_Init();
-    sfhds_SetupWorkArea();
+    SFHDS_Init();
     return 0;
 }
 
-s32 sflib_CheckHandleSize(const char *version, s32 handle_size) {
+s32 SFD_IsVersionCompatible(const char *version, s32 handle_size) {
     return handle_size == sizeof(SfdHandle);
 }

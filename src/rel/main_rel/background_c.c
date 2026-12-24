@@ -9,24 +9,24 @@ extern void GXPeekZ(u16 x, u16 y, u32 *z);
 extern void GXPokeAlphaRead(u32 mode);
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 
-PeekZNode *lbl_1_bss_6EA80;
-PeekZNode **lbl_1_bss_6EA84;
+PeekZNode *peek_z_list;
+PeekZNode **peek_z_list_tail;
 
 f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return eval_background_curve(count, keys, 0, t);
+    return bg_curve_eval_key(count, keys, 0, t);
 }
 
 f32 bg_curve_eval_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, f32 t) {
-    return eval_background_curve_cached(count, keys, cursor, 0, t);
+    return bg_curve_eval_key_cursor(count, keys, cursor, 0, t);
 }
 
-f32 bg_curve_eval_one(f32 t, s32 count, BackgroundCurveKey *keys) {
-    return eval_background_curve(count, keys, 1, t);
+f32 bg_curve_eval_slope(f32 t, s32 count, BackgroundCurveKey *keys) {
+    return bg_curve_eval_key(count, keys, 1, t);
 }
 
 void peek_z_init(void) {
-    lbl_1_bss_6EA80 = NULL;
-    lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
+    peek_z_list = NULL;
+    peek_z_list_tail = &peek_z_list;
 }
 
 void peek_z_exec(void) {
@@ -35,7 +35,7 @@ void peek_z_exec(void) {
     PeekZPoint *point;
     u32 result;
 
-    node = lbl_1_bss_6EA80;
+    node = peek_z_list;
     while (node != NULL) {
         point = node->points;
         count = node->count;
@@ -51,8 +51,8 @@ void peek_z_exec(void) {
         }
         node = node->next;
     }
-    lbl_1_bss_6EA80 = NULL;
-    lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
+    peek_z_list = NULL;
+    peek_z_list_tail = &peek_z_list;
 }
 
 
@@ -114,20 +114,20 @@ void project_points_to_screen(s32 count, const Vec3 *src, PeekZPoint *dst) {
 }
 
 typedef struct {
-    u8 unk_00[0x14];
-    f32 unk_14;
-    f32 unk_18;
-} Fn_1_9E514_Data;
+    u8 type_and_xy_terms[0x14];
+    f32 depth_scale;
+    f32 depth_offset;
+} ProjectionParams;
 
-s32 project_z_to_depth24(f32 arg0) {
-    Fn_1_9E514_Data data;
+s32 project_z_to_depth24(f32 z) {
+    ProjectionParams data;
     f32 prod;
     f32 value;
 
     GXGetProjectionv((f32 *)&data);
-    prod = data.unk_14 * arg0;
-    value = data.unk_18 + prod;
-    value /= arg0;
+    prod = data.depth_scale * z;
+    value = data.depth_offset + prod;
+    value /= z;
     value = (1.0f - value) * 16777216.0f;
     if (value < 0.0f) {
         return 0;
@@ -137,16 +137,16 @@ s32 project_z_to_depth24(f32 arg0) {
 
 // Append a node to the linked-list tail and terminate the new tail.
 void peek_z_add_node(PeekZNode *node) {
-    *lbl_1_bss_6EA84 = node;
+    *peek_z_list_tail = node;
     node->next = NULL;
-    lbl_1_bss_6EA84 = &node->next;
+    peek_z_list_tail = &node->next;
 }
 
-// Removes a node from the background-node chain and updates its tail link.
+// Removes a node from the list of depth tests.
 void peek_z_remove_node(PeekZNode *node) {
     PeekZNode **link;
 
-    link = &lbl_1_bss_6EA80;
+    link = &peek_z_list;
     while (*link != NULL && *link != node) {
         link = &(*link)->next;
     }
@@ -154,8 +154,8 @@ void peek_z_remove_node(PeekZNode *node) {
         return;
     }
     *link = node->next;
-    if (lbl_1_bss_6EA84 == &node->next) {
-        lbl_1_bss_6EA84 = link;
+    if (peek_z_list_tail == &node->next) {
+        peek_z_list_tail = link;
     }
 }
 

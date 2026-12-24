@@ -12,18 +12,18 @@ typedef struct {
     f32 invTan;
 } Perspective;
 
-extern s8 fn_1_A5DC4(void);
-extern void fn_800721FC(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void fn_80072344(void);
-extern void fn_80072378(void);
+extern s8 screen_is_wide(void);
+extern void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
+extern void gxutil_save_projection(void);
+extern void gxutil_restore_projection(void);
 
-Perspective lbl_1_bss_6F608;
-Perspective lbl_1_bss_6F620;
+Perspective current_perspective;
+Perspective saved_perspective;
 
-Driver **lbl_1_bss_6F638; /* one driver per character (driver.c) */
+Driver **driver_list; /* one driver per character (driver.c) */
 
 f32 get_aspect_ratio(void) {
-    if (fn_1_A5DC4()) {
+    if (screen_is_wide()) {
         return 1.7777778f;
     }
     return 1.3333334f;
@@ -37,49 +37,49 @@ void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far) {
     if (((*(u32 *)&bits & 0x7F800000) - 0x7F800000) == 0) {
         fovy = 55.0f;
     }
-    fn_800721FC(fovy, aspect, near, far);
-    lbl_1_bss_6F608.fovy = fovy;
-    lbl_1_bss_6F608.near = near;
-    lbl_1_bss_6F608.far = far;
-    lbl_1_bss_6F608.aspect = aspect;
-    lbl_1_bss_6F608.tan = lbl_8006D21C((182.04444885253906 * (0.5 * fovy)));
-    lbl_1_bss_6F608.invTan = 1.0 / lbl_1_bss_6F608.tan;
+    gxutil_set_perspective(fovy, aspect, near, far);
+    current_perspective.fovy = fovy;
+    current_perspective.near = near;
+    current_perspective.far = far;
+    current_perspective.aspect = aspect;
+    current_perspective.tan = mathutil_tan((182.04444885253906 * (0.5 * fovy)));
+    current_perspective.invTan = 1.0 / current_perspective.tan;
 }
 
 void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far) {
     if (fovy != NULL) {
-        *fovy = lbl_1_bss_6F608.fovy;
+        *fovy = current_perspective.fovy;
     }
     if (aspect != NULL) {
-        *aspect = lbl_1_bss_6F608.aspect;
+        *aspect = current_perspective.aspect;
     }
     if (near != NULL) {
-        *near = lbl_1_bss_6F608.near;
+        *near = current_perspective.near;
     }
     if (far != NULL) {
-        *far = lbl_1_bss_6F608.far;
+        *far = current_perspective.far;
     }
 }
 
 f32 get_perspective_tan(void) {
-    return lbl_1_bss_6F608.tan;
+    return current_perspective.tan;
 }
 
 f32 get_perspective_inv_tan(void) {
-    return lbl_1_bss_6F608.invTan;
+    return current_perspective.invTan;
 }
 
 void save_perspective(void) {
-    fn_80072344();
-    lbl_1_bss_6F620 = lbl_1_bss_6F608;
+    gxutil_save_projection();
+    saved_perspective = current_perspective;
 }
 
 void restore_perspective(void) {
-    fn_80072378();
-    lbl_1_bss_6F608 = lbl_1_bss_6F620;
+    gxutil_restore_projection();
+    current_perspective = saved_perspective;
 }
 
-// prog_is_disabled: returns a constant.
-int prog_is_disabled(void) {
+// car_is_forced_mid_lod: returns a constant.
+int car_is_forced_mid_lod(void) {
     return 0;
 }

@@ -78,7 +78,7 @@ asm void TRKSaveExtended1Block(void) {
     mfspr r30, DMA_U
     mfspr r31, DMA_L
     stmw r20, 0x2fc(r2)
-    b L_8008CC90
+    b save_perf_regs
     mfspr r16, 928
     mfspr r17, 935
     mfspr r18, 936
@@ -96,7 +96,7 @@ asm void TRKSaveExtended1Block(void) {
     mfspr r30, 1015
     mfspr r31, 1023
     stmw r16, 0x2b8(r2)
-L_8008CC90:
+save_perf_regs:
     mfspr r19, 1013
     mfspr r20, PMC1
     mfspr r21, PMC2
@@ -141,12 +141,12 @@ asm void TRKRestoreExtended1Block(void) {
     stb r0, 0x0(r5)
     stb r0, 0x1(r5)
     cmpwi r3, 0x0
-    beq L_8008CD34
+    beq skip_timebase
     lwz r24, 0x1e8(r2)
     lwz r25, 0x1ec(r2)
     mttbl r24
     mttbu r25
-L_8008CD34:
+skip_timebase:
     lmw r20, 0x2fc(r2)
     mtspr GQR0, r20
     mtspr GQR1, r21
@@ -159,14 +159,14 @@ L_8008CD34:
     mtspr HID2, r28
     mtspr DMA_U, r30
     mtspr DMA_L, r31
-    b L_8008CD80
+    b restore_perf_regs
     lmw r26, 0x2e0(r2)
     mtspr 944, r26
     mtspr 951, r27
     mtspr 1014, r29
     mtspr 1015, r30
     mtspr 1023, r31
-L_8008CD80:
+restore_perf_regs:
     lmw r19, 0x284(r2)
     mtspr 1013, r19
     mtspr PMC1, r20
@@ -181,12 +181,12 @@ L_8008CD80:
     mtspr 1022, r29
     mtspr 1019, r30
     mtspr L2CR, r31
-    b L_8008CDEC
+    b restore_mmu_regs
     cmpwi r6, 0x0
-    beq L_8008CDCC
+    beq skip_decrementer
     lwz r26, 0x278(r2)
     mtdec r26
-L_8008CDCC:
+skip_decrementer:
     lmw r25, 0x240(r2)
     mtspr 976, r25
     mtspr 977, r26
@@ -195,7 +195,7 @@ L_8008CDCC:
     mtspr 980, r29
     mtspr 981, r30
     mtspr 982, r31
-L_8008CDEC:
+restore_mmu_regs:
     lmw r16, 0x1a8(r2)
     mtsr 0, r16
     mtsr 1, r17

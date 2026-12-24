@@ -7,7 +7,7 @@ typedef struct AhxSynth {
     s8 index;
     u8 pad_2[2];
     u32 offset[2];
-    f32 *transform;
+    f32 *matrix;
     f32 *window;
     f32 ring[2][0x400];
 } AhxSynth;
@@ -17,10 +17,10 @@ typedef void (*AhxSynthFn)(f32 *ring, f32 *window, void *out);
 static s32 ahxSynthRefs = 0;
 static s32 ahxSynthInitialized = 0;
 static f32 *ahxSynthWindow = 0;
-static f32 *ahxSynthTransform = 0;
+static f32 *ahxSynthMatrixAligned = 0;
 AhxSynth *ahxSynthSlots[16];
-u32 lbl_801873C0[6];
-extern f32 lbl_801319E0[];
+u32 ahxSynthTimes[6];
+extern f32 ahxSynthWindowTable[];
 /* 64 rows of 32 coefficients followed by room for in-place alignment. */
 static f32 ahxSynthMatrix[64 * 32 + 32] = {
     0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f, 0.707106829f, -0.707106829f, -0.707106829f, 0.707106829f,
@@ -280,19 +280,19 @@ static f32 ahxSynthMatrix[64 * 32 + 32] = {
     -0.671558976f, -0.803207517f, 0.514102817f, 0.903989315f, -0.336889893f, -0.970031321f, 0.146730497f, 0.99879539f,
     0.0490676686f, -0.989176512f, -0.242980197f, 0.941544116f, 0.427555114f, -0.857728601f, -0.59569931f, 0.740951121f,
 };
-extern AhxSynthFn lbl_80130BC0[16];
+extern AhxSynthFn ahxSynthWindowFuncs[16];
 
-extern void fn_80051F38(f32 *, f32 *, f32 *);
-extern int fn_80053A30(void);
+extern void AhxSynthApplyMatrix(f32 *, f32 *, f32 *);
+extern int AhxGetTimeStub(void);
 
-void fn_80053A38(AhxSynth *synth) {
+void AhxSynthDestroy(AhxSynth *synth) {
     s32 index = synth->index;
 
     memset(synth, 0, sizeof(AhxSynth));
     ahxSynthSlots[index] = 0;
 }
 
-AhxSynth *fn_80053A84(AhxSynth *synth, u32 size) {
+AhxSynth *AhxSynthCreate(AhxSynth *synth, u32 size) {
     s32 index;
     AhxSynth *work;
 
@@ -315,53 +315,53 @@ AhxSynth *fn_80053A84(AhxSynth *synth, u32 size) {
     work->index = index;
     work->offset[0] = work->offset[1] = 0x40;
     work->window = ahxSynthWindow;
-    work->transform = ahxSynthTransform;
+    work->matrix = ahxSynthMatrixAligned;
     work->active = 1;
     return work;
 }
 
-void fn_80053BB4(void) {
+void AhxSynthFinish(void) {
     ahxSynthRefs -= 1;
     if (ahxSynthRefs == 0) {
         memset(ahxSynthSlots, 0, sizeof(ahxSynthSlots));
     }
 }
 
-void fn_80053BFC(void) {
+void AhxSynthInit(void) {
     if (ahxSynthRefs == 0) {
         memset(ahxSynthSlots, 0, sizeof(ahxSynthSlots));
         if (ahxSynthInitialized == 0) {
-            char *src1 = (char *)lbl_801319E0 + 0x800;
-            char *dst1;
+            char *window_src = (char *)ahxSynthWindowTable + 0x800;
+            char *window_dst;
             long n;
-            char *src2;
-            char *dst2;
+            char *matrix_src;
+            char *matrix_dst;
 
-            ahxSynthWindow = (f32 *)(((uintptr_t)lbl_801319E0 + 0x1F) & ~0x1F);
-            dst1 = (char *)ahxSynthWindow + 0x800;
+            ahxSynthWindow = (f32 *)(((uintptr_t)ahxSynthWindowTable + 0x1F) & ~0x1F);
+            window_dst = (char *)ahxSynthWindow + 0x800;
 
             for (n = 0x2AB; n > 0; n--) {
-                *dst1 = *src1;
-                *(dst1 - 1) = *(src1 - 1);
-                *(dst1 - 2) = *(src1 - 2);
-                src1 -= 3;
-                dst1 -= 3;
+                *window_dst = *window_src;
+                *(window_dst - 1) = *(window_src - 1);
+                *(window_dst - 2) = *(window_src - 2);
+                window_src -= 3;
+                window_dst -= 3;
             }
 
             for (n = 0; n < 0x200; n++) {
                 ahxSynthWindow[n] *= 2147483648.0f;
             }
 
-            src2 = (char *)ahxSynthMatrix + 0x2000;
-            ahxSynthTransform = (f32 *)(((uintptr_t)ahxSynthMatrix + 0x1F) & ~0x1F);
-            dst2 = (char *)ahxSynthTransform + 0x2000;
+            matrix_src = (char *)ahxSynthMatrix + 0x2000;
+            ahxSynthMatrixAligned = (f32 *)(((uintptr_t)ahxSynthMatrix + 0x1F) & ~0x1F);
+            matrix_dst = (char *)ahxSynthMatrixAligned + 0x2000;
 
             for (n = 0xAAB; n > 0; n--) {
-                *dst2 = *src2;
-                *(dst2 - 1) = *(src2 - 1);
-                *(dst2 - 2) = *(src2 - 2);
-                src2 -= 3;
-                dst2 -= 3;
+                *matrix_dst = *matrix_src;
+                *(matrix_dst - 1) = *(matrix_src - 1);
+                *(matrix_dst - 2) = *(matrix_src - 2);
+                matrix_src -= 3;
+                matrix_dst -= 3;
             }
 
             ahxSynthInitialized = 1;
@@ -370,7 +370,7 @@ void fn_80053BFC(void) {
     ahxSynthRefs++;
 }
 
-void fn_80053DB4(AhxSynth *synth, f32 *input, u32 channel, void *out) {
+void AhxSynthFilter(AhxSynth *synth, f32 *input, u32 channel, void *out) {
     u8 *buf;
     s32 index;
     f32 *transform;
@@ -379,17 +379,17 @@ void fn_80053DB4(AhxSynth *synth, f32 *input, u32 channel, void *out) {
     buf = (u8 *)synth + channel * sizeof(synth->ring[0]);
     synth->offset[channel] = (synth->offset[channel] - 0x40) & 0x3FF;
     index = synth->offset[channel];
-    transform = synth->transform;
+    transform = synth->matrix;
     ring = (f32 *)(buf + 0x14 + (index << 2));
-    lbl_801873C0[0] = fn_80053A30();
+    ahxSynthTimes[0] = AhxGetTimeStub();
     if (((uintptr_t)input & 0x1F) != 0 || ((uintptr_t)transform & 0x1F) != 0) {
         while (1) {
         }
     }
-    fn_80051F38(input, transform, ring);
-    lbl_801873C0[4] = fn_80053A30();
+    AhxSynthApplyMatrix(input, transform, ring);
+    ahxSynthTimes[4] = AhxGetTimeStub();
     index = synth->offset[channel];
-    lbl_801873C0[0] = fn_80053A30();
-    lbl_80130BC0[index >> 6]((f32 *)(buf + 0x14) + index, synth->window, out);
-    lbl_801873C0[4] = fn_80053A30();
+    ahxSynthTimes[0] = AhxGetTimeStub();
+    ahxSynthWindowFuncs[index >> 6]((f32 *)(buf + 0x14) + index, synth->window, out);
+    ahxSynthTimes[4] = AhxGetTimeStub();
 }

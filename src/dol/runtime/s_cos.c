@@ -21,12 +21,12 @@ double __kernel_tan(double x, double y, int iy);
 
 f64 copysign(f64 a, f64 b);
 
-/* --- dol/fn_80087E80.c --- */
+/* --- dol/cos_double.c --- */
 extern f64 __kernel_cos(f64, f64);
 extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
 extern f64 __kernel_sin(f64 x, f64 y, u32 mode);
 
-f64 fn_80087E80(f64 value) {
+f64 cos_double(f64 value) {
     f64 parts[2];
     s32 bits;
     u32 quadrant;

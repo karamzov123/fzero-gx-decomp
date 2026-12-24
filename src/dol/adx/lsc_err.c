@@ -2,9 +2,9 @@
 #include "runtime/va_list.h"
 
 typedef void (*LscErrFn)(void *, const char *);
-LscErrFn lbl_80188970 = 0;
-void *lbl_80188974 = NULL;
-char lbl_80188978[256];
+LscErrFn lsc_error_callback = 0;
+void *lsc_error_object = NULL;
+char lsc_error_message[256];
 #ifdef __MWERKS__
 extern void vsprintf(char *, const char *, void *);
 #else
@@ -15,19 +15,19 @@ void LSC_CallErrFunc(const char *fmt, ...) {
     __va_list ap;
 
     PPC_VA_START(ap, fmt);
-    vsprintf(lbl_80188978, fmt, ap);
+    vsprintf(lsc_error_message, fmt, ap);
     PPC_VA_END(ap);
-    if (lbl_80188970 != 0) {
-        lbl_80188970(lbl_80188974, lbl_80188978);
+    if (lsc_error_callback != 0) {
+        lsc_error_callback(lsc_error_object, lsc_error_message);
     }
 }
 
 void LSC_EntryErrFunc(LscErrFn callback, void *object) {
     if (callback == NULL) {
-        lbl_80188970 = 0;
-        lbl_80188974 = NULL;
+        lsc_error_callback = 0;
+        lsc_error_object = NULL;
     } else {
-        lbl_80188970 = callback;
-        lbl_80188974 = object;
+        lsc_error_callback = callback;
+        lsc_error_object = object;
     }
 }

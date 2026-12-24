@@ -10,6 +10,6 @@ typedef struct AvVertexAttrFormat {
     u8 fractionalBits;
 } AvVertexAttrFormat;
 
-void fn_800726C0(u32 format, AvVertexAttrFormat *attrs);
+void gxutil_set_vtx_attr_fmt_list(u32 format, AvVertexAttrFormat *attrs);
 
 #endif

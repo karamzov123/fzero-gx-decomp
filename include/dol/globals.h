@@ -7,109 +7,109 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_801A6C80: .sbss size 0x8, referenced by 61 functions, shape {}
-extern u32 lbl_801A6C80;
+// sndState: .sbss size 0x8, referenced by 61 functions, shape {}
+extern u32 sndState;
 
-// lbl_80177960: .bss size 0x220, referenced by 49 functions, shape {'object': 326}
-// object reached through lbl_80177960.unk_88
+// __CARDBlock: .bss size 0x220, referenced by 49 functions, shape {'object': 326}
+// object reached through __CARDBlock.unk_88
 typedef struct {
-    u16 unk_0;  // 1 loads, 1 stores
+    u16 checkSum;  // 1 loads, 1 stores
     u8 pad_2[0x4];
-    u16 unk_6;  // 2 loads, 2 stores
-    u16 unk_8;  // 1 loads, 1 stores
-} Obj_80177960_At88;
-// object reached through lbl_80177960.unk_C0
+    u16 freeBlocks;  // 2 loads, 2 stores
+    u16 lastSlot;  // 1 loads, 1 stores
+} CardFatView;
+// object reached through __CARDBlock.unk_C0
 typedef struct {
     u8 pad_0[0x4];
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 2 loads, 2 stores
-    u32 unk_C;  // 5 loads, 2 stores
-    u16 unk_10;  // 3 loads, 2 stores
-} Obj_80177960_AtC0;
+    u32 fileNo;  // 1 loads, 0 stores
+    u32 offset;  // 2 loads, 2 stores
+    u32 length;  // 5 loads, 2 stores
+    u16 iBlock;  // 3 loads, 2 stores
+} CardFileInfoView;
 typedef struct {
-    u32 unk_0;  // 14 loads, 4 stores
-    u32 unk_4;  // 6 loads, 7 stores
-    u16 unk_8;  // 1 loads, 1 stores
+    u32 attached;  // 14 loads, 4 stores
+    u32 result;  // 6 loads, 7 stores
+    u16 size;  // 1 loads, 1 stores
     u8 pad_A[0x2];
-    u32 unk_C;  // 15 loads, 1 stores
-    u16 unk_10;  // 4 loads, 1 stores
+    u32 sectorSize;  // 15 loads, 1 stores
+    u16 cBlock;  // 4 loads, 1 stores
     u8 pad_12[0x2];
-    u32 unk_14;  // 4 loads, 1 stores
-    u8 unk_18;  // 2 loads, 0 stores
-    u8 unk_19;  // 2 loads, 0 stores
-    u8 unk_1A;  // 2 loads, 0 stores
-    u8 unk_1B;  // 2 loads, 0 stores
-    u8 unk_1C;  // 2 loads, 0 stores
-    u8 unk_1D;  // 2 loads, 0 stores
-    u8 unk_1E;  // 2 loads, 0 stores
-    u8 unk_1F;  // 2 loads, 0 stores
+    u32 latency;  // 4 loads, 1 stores
+    u8 id_0;  // 2 loads, 0 stores
+    u8 id_1;  // 2 loads, 0 stores
+    u8 id_2;  // 2 loads, 0 stores
+    u8 id_3;  // 2 loads, 0 stores
+    u8 id_4;  // 2 loads, 0 stores
+    u8 id_5;  // 2 loads, 0 stores
+    u8 id_6;  // 2 loads, 0 stores
+    u8 id_7;  // 2 loads, 0 stores
     u8 pad_20[0x4];
-    u32 unk_24;  // 5 loads, 6 stores
-    u32 unk_28;  // 2 loads, 3 stores
-    u32 unk_2C;  // 10 loads, 10 stores
-    u16 unk_30;  // 0 loads, 1 stores
-    u16 unk_32;  // 1 loads, 2 stores
-    u8 unk_34;  // 0 loads, 2 stores
-    u8 unk_35;  // 0 loads, 1 stores
-    u16 unk_36;  // 1 loads, 1 stores
+    u32 mountStep;  // 5 loads, 6 stores
+    u32 formatStep;  // 2 loads, 3 stores
+    u32 scramble;  // 10 loads, 10 stores
+    u16 task_state_high;  // 0 loads, 1 stores
+    u16 task_state_low;  // 1 loads, 2 stores
+    u8 task_priority_high_byte;  // 0 loads, 2 stores
+    u8 task_priority_second_byte;  // 0 loads, 1 stores
+    u16 task_priority_low_half;  // 1 loads, 1 stores
     u8 pad_38[0x4];
-    u32 unk_3C;  // 0 loads, 2 stores
-    u32 unk_40;  // 0 loads, 1 stores
-    u32 unk_44;  // 0 loads, 1 stores
+    u32 iram_mmem_addr;  // 0 loads, 2 stores
+    u32 iram_length;  // 0 loads, 1 stores
+    u32 iram_addr;  // 0 loads, 1 stores
     u8 pad_48[0xC];
-    u16 unk_54;  // 0 loads, 1 stores
+    u16 dsp_init_vector;  // 0 loads, 1 stores
     u8 pad_56[0x2];
-    u32 unk_58;  // 0 loads, 1 stores
-    u32 unk_5C;  // 0 loads, 1 stores
-    u32 unk_60;  // 0 loads, 1 stores
-    u32 unk_64;  // 0 loads, 1 stores
+    u32 init_cb;  // 0 loads, 1 stores
+    u32 res_cb;  // 0 loads, 1 stores
+    u32 done_cb;  // 0 loads, 1 stores
+    u32 req_cb;  // 0 loads, 1 stores
     u8 pad_68[0x18];
-    u32 unk_80;  // 19 loads, 1 stores
-    u32 unk_84;  // 4 loads, 4 stores
-    Obj_80177960_At88 *unk_88;  // 5 loads, 4 stores
+    u32 workArea;  // 19 loads, 1 stores
+    u32 currentDir;  // 4 loads, 4 stores
+    CardFatView *currentFat;  // 5 loads, 4 stores
     u8 pad_8C[0x8];
-    u8 unk_94;  // 4 loads, 3 stores
-    u8 unk_95;  // 0 loads, 3 stores
-    u8 unk_96;  // 0 loads, 3 stores
-    u8 unk_97;  // 0 loads, 2 stores
-    u8 unk_98;  // 0 loads, 2 stores
+    u8 cmd_0;  // 4 loads, 3 stores
+    u8 cmd_1;  // 0 loads, 3 stores
+    u8 cmd_2;  // 0 loads, 3 stores
+    u8 cmd_3;  // 0 loads, 2 stores
+    u8 cmd_4;  // 0 loads, 2 stores
     u8 pad_99[0x7];
-    u32 unk_A0;  // 4 loads, 3 stores
-    u32 unk_A4;  // 4 loads, 3 stores
-    u32 unk_A8;  // 1 loads, 4 stores
-    u32 unk_AC;  // 2 loads, 4 stores
-    u32 unk_B0;  // 10 loads, 4 stores
-    u32 unk_B4;  // 7 loads, 4 stores
-    u32 unk_B8;  // 3 loads, 2 stores
-    u16 unk_BC;  // 1 loads, 0 stores
-    u16 unk_BE;  // 2 loads, 1 stores
-    Obj_80177960_AtC0 *unk_C0;  // 5 loads, 0 stores
-    u32 unk_C4;  // 1 loads, 2 stores
-    u32 unk_C8;  // 2 loads, 3 stores
-    u32 unk_CC;  // 4 loads, 7 stores
-    u32 unk_D0;  // 14 loads, 10 stores
-    u32 unk_D4;  // 2 loads, 4 stores
-    u32 unk_D8;  // 4 loads, 6 stores
-    u32 unk_DC;  // 1 loads, 7 stores
+    u32 cmdlen;  // 4 loads, 3 stores
+    u32 mode;  // 4 loads, 3 stores
+    u32 retry;  // 1 loads, 4 stores
+    u32 repeat;  // 2 loads, 4 stores
+    u32 addr;  // 10 loads, 4 stores
+    u32 buffer;  // 7 loads, 4 stores
+    u32 xferred;  // 3 loads, 2 stores
+    u16 freeNo;  // 1 loads, 0 stores
+    u16 startBlock;  // 2 loads, 1 stores
+    CardFileInfoView *fileInfo;  // 5 loads, 0 stores
+    u32 extCallback;  // 1 loads, 2 stores
+    u32 txCallback;  // 2 loads, 3 stores
+    u32 exiCallback;  // 4 loads, 7 stores
+    u32 apiCallback;  // 14 loads, 10 stores
+    u32 xferCallback;  // 2 loads, 4 stores
+    u32 eraseCallback;  // 4 loads, 6 stores
+    u32 unlockCallback;  // 1 loads, 7 stores
     u8 pad_E0[0x28];
-    u32 unk_108;  // 1 loads, 1 stores
-    u32 unk_10C;  // 6 loads, 3 stores
+    u32 cid;  // 1 loads, 1 stores
+    u32 diskID;  // 6 loads, 3 stores
     u8 pad_110[0x110];
-} Obj_80177960;
-extern Obj_80177960 lbl_80177960;
+} CardControlView;
+extern CardControlView __CARDBlock;
 
-// lbl_801A6D38: .sbss size 0x8, referenced by 49 functions, shape {}
+// gx_cache: .sbss size 0x8, referenced by 49 functions, shape {}
 struct GXStateCache;
-extern struct GXStateCache *lbl_801A6D38;
+extern struct GXStateCache *gx_cache;
 
-// lbl_8018FEB0: .bss size 0x30, referenced by 22 functions, shape {'object': 227}
+// svm_init_cnt: .bss size 0x30, referenced by 22 functions, shape {'object': 227}
 typedef struct {
-    u32 unk_0;  // 4 loads, 2 stores
-    u32 unk_4;  // 44 loads, 22 stores
-    u32 unk_8;  // 22 loads, 22 stores
+    u32 init_cnt;  // 4 loads, 2 stores
+    u32 lock_level;  // 44 loads, 22 stores
+    u32 lock_type;  // 22 loads, 22 stores
     u8 pad_C[0x20];
-    u32 unk_2C;  // 1 loads, 2 stores
-} Obj_8018FEB0;
-extern Obj_8018FEB0 lbl_8018FEB0;
+    u32 test_and_set;  // 1 loads, 2 stores
+} SvmStateView;
+extern SvmStateView svm_init_cnt;
 
 #endif  // REL_MAIN_GLOBALS_H

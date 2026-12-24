@@ -32,12 +32,12 @@ static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuCo
     nofralloc
     lhz r5, 0x1a2(r4)
     clrlwi. r5, r5, 31
-    beq L_8000BCCC
+    beq done
     lfd f0, 0x190(r4)
     mtfsf 255, f0
     mfspr r5, HID2
     extrwi. r5, r5, 1, 2
-    beq L_8000BC4C
+    beq load_fprs
     psq_l f0, 0x1c8(r4), 0, 0
     psq_l f1, 0x1d0(r4), 0, 0
     psq_l f2, 0x1d8(r4), 0, 0
@@ -70,7 +70,7 @@ static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuCo
     psq_l f29, 0x2b0(r4), 0, 0
     psq_l f30, 0x2b8(r4), 0, 0
     psq_l f31, 0x2c0(r4), 0, 0
-L_8000BC4C:
+load_fprs:
     lfd f0, 0x90(r4)
     lfd f1, 0x98(r4)
     lfd f2, 0xa0(r4)
@@ -103,7 +103,7 @@ L_8000BC4C:
     lfd f29, 0x178(r4)
     lfd f30, 0x180(r4)
     lfd f31, 0x188(r4)
-L_8000BCCC:
+done:
     blr
 }
 #else
@@ -153,7 +153,7 @@ static asm void __OSSaveFPUContext(register u32 dummy1, register u32 dummy2, reg
     lfd f0, 0x90(r5)
     mfspr r3, HID2
     extrwi. r3, r3, 1, 2
-    beq L_8000BDF4
+    beq done
     psq_st f0, 0x1c8(r5), 0, 0
     psq_st f1, 0x1d0(r5), 0, 0
     psq_st f2, 0x1d8(r5), 0, 0
@@ -186,7 +186,7 @@ static asm void __OSSaveFPUContext(register u32 dummy1, register u32 dummy2, reg
     psq_st f29, 0x2b0(r5), 0, 0
     psq_st f30, 0x2b8(r5), 0, 0
     psq_st f31, 0x2c0(r5), 0, 0
-L_8000BDF4:
+done:
     blr
 }
 #else
@@ -212,7 +212,7 @@ asm void OSSetCurrentContext(register OSContext *context) {
     stw r5, 0xc0(r4)
     lwz r5, 0xd8(r4)
     cmpw r5, r3
-    bne L_8000BE38
+    bne disable_fpu
     lwz r6, 0x19c(r3)
     ori r6, r6, 0x2000
     stw r6, 0x19c(r3)
@@ -220,7 +220,7 @@ asm void OSSetCurrentContext(register OSContext *context) {
     ori r6, r6, 0x2
     mtmsr r6
     blr
-L_8000BE38:
+disable_fpu:
     lwz r6, 0x19c(r3)
     rlwinm r6, r6, 0, 19, 17
     stw r6, 0x19c(r3)
@@ -286,26 +286,26 @@ asm void OSLoadContext(register OSContext *context) {
     lwz r6, 0x198(r3)
     addi r5, r4, __RAS_OSDisableInterrupts_begin@l
     cmplw r6, r5
-    ble L_8000BF10
+    ble restore_state
     lis r4, __RAS_OSDisableInterrupts_end@ha
     addi r0, r4, __RAS_OSDisableInterrupts_end@l
     cmplw r6, r0
-    bge L_8000BF10
+    bge restore_state
     stw r5, 0x198(r3)
-L_8000BF10:
+restore_state:
     lwz r0, 0x0(r3)
     lwz r1, 0x4(r3)
     lwz r2, 0x8(r3)
     lhz r4, 0x1a2(r3)
     rlwinm. r5, r4, 0, 30, 30
-    beq L_8000BF38
+    beq load_nonvolatile_gprs
     rlwinm r4, r4, 0, 31, 29
     sth r4, 0x1a2(r3)
     lmw r5, 0x14(r3)
-    b L_8000BF3C
-L_8000BF38:
+    b load_special_regs
+load_nonvolatile_gprs:
     lmw r13, 0x34(r3)
-L_8000BF3C:
+load_special_regs:
     lwz r4, 0x1a8(r3)
     mtspr GQR1, r4
     lwz r4, 0x1ac(r3)
@@ -473,13 +473,13 @@ static asm void OSSwitchFPUContext(register __OSException exception, register OS
     lwz r5, 0xd8(r3)
     stw r4, 0xd8(r3)
     cmpw r5, r4
-    beq L_8000C390
+    beq restore_regs
     cmpwi r5, 0x0
-    beq L_8000C38C
+    beq load_new_fpu
     bl __OSSaveFPUContext
-L_8000C38C:
+load_new_fpu:
     bl __OSLoadFPUContext
-L_8000C390:
+restore_regs:
     lwz r3, 0x80(r4)
     mtcrf 255, r3
     lwz r3, 0x84(r4)
