@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "dol/av.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
 #include "msl/string.h"
@@ -31,7 +32,6 @@ typedef struct {
 
 #include "game/main_rel/bg_win_types.h"
 
-extern s32 mathutil_str_equal(const char *a, const char *b);
 BgWinStrings bg_win_strings;
 
 s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {

@@ -1,7 +1,5 @@
 #include "sofdec/mps.h"
 
-extern intptr_t mps_check_handle_invalid(MpsHandle *handle);
-extern int mps_set_error(MpsHandle *handle, int error);
 
 /* --- rel/movie_module/mps_get_init_noop.c --- */
 // mps_get_init_noop: empty in retail (single blr).

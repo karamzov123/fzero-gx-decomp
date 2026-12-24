@@ -1,3 +1,16 @@
+#include "dol/render.h"
+#include "rel/car_colchg/car_colchg_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/car_test_b_api.h"
+#include "rel/main_rel/light_api.h"
+#include "dol/lg.h"
+#include "sofdec/adx_lib.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/rep_memcard_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "dol/ahx.h"
 #include "rel/main_rel/rob_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/background_api.h"
@@ -65,7 +78,6 @@
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state while the result panels are up */
 #define IV_STATE_RESULT VERSION_SELECT(12, 12, 11)
-extern s32 tv_scale_frame_count(u32);
 /* GFZP01 passes packed script fields through tv_scale_frame_count; the other releases read them directly. */
 /* GFZJ01 holds Japanese text only; the other releases pick by the language in interview_language (5 is Japanese) */
 #define IV_SCRIPT_OF(table) VERSION_SELECT(&table[interview_language], &table[interview_language], &table)
@@ -78,8 +90,6 @@ static inline s32 iv_time(const s32 *time) {
     return IV_UNPACK(*time);
 }
 extern u32 interview_board_rand_state;
-extern void _prolog(void);
-extern void _epilog(void);
 extern void interview_mode_main(void);
 extern void interview_mode_draw(void);
 extern void interview_submode_init(void);
@@ -182,17 +192,12 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 #include "game/main_rel/course_work.h"
-extern void event_exec(void);
-extern void timer_set_main_events_done(void);
 extern void free_camera_update_by_pad(void);
 extern void camera_setup_view_mtx(void *);
 extern void mathutil_mtxA_to_euler_yxz(void *rot);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void render_claim_clear_color(GXColor color);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void FogMain(void *context);
-extern void FogOff(void);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void av_load_free_texture_list(void *);
@@ -204,7 +209,6 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(u8 *value, int index);
-extern void light_set_mask(int value);
 extern void free_camera_set_marker_look(f32, f32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_set_wide_anchor(u32);
@@ -92902,8 +92906,6 @@ void _prolog(void) {
     }
 }
 
-extern void screen_fade_set_alpha(f32 value);
-extern void event_exit(void);
 
 void _epilog(void) {
     screen_fade_set_alpha(0.0f);
@@ -93039,7 +93041,6 @@ void interview_setup_ending_movie(void) {
 
 
 extern void *free_camera_get(void);
-extern void ADXT_SetOutVol(void *, s32);
 
 
 void interview_finish_fade_out(void) {
@@ -93111,8 +93112,6 @@ void interview_finish_fade_out(void) {
 }
 
 
-extern void ADXT_Stop(void *);
-extern void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manager);
 
 void interview_begin_fade_out(void) {
     u8 flag;
@@ -93198,7 +93197,6 @@ void interview_begin_fade_out(void) {
 
 
 
-extern void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manager);
 extern void game_get_race_state(RaceState *);
 extern s32 game_progress_is_diamond_cup_new(void);
 extern void game_progress_clear_diamond_cup_new(void);
@@ -93255,7 +93253,6 @@ extern u8 game_menu_ports[4];
 
 
 
-extern void debug_text_printf(const char *, ...);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_chara_car(s32);
 
@@ -93477,15 +93474,7 @@ void interview_menu_exit(void) {
 }
 
 
-extern void subtitle_clear(void);
-extern void subtitle_set_pos(s32, s32);
-extern void subtitle_set_line_spacing(f32);
-extern void subtitle_set_char_interval(s32);
-extern void subtitle_update(void);
 extern void subtitle_start(void *);
-extern void bg_win_gx_hide_podium_spot(void);
-extern void ADXT_SetOutVol(void *, s32);
-extern void ADXT_Stop(void *);
 
 void interview_update_state(void) {
     u16 state;
@@ -93865,9 +93854,6 @@ void interview_draw_question_menu(void) {
 }
 
 
-extern void subtitle_clear(void);
-extern void subtitle_clear_unread_flag(void);
-extern void subtitle_set_unread_flag(void);
 extern void free_camera_disable_control(void);
 
 
@@ -93953,17 +93939,9 @@ void interview_exit(void) {
 }
 
 
-extern void scene_models_load_effects(void);
-extern u32 light_calc_buf_size(u16,u16,u16);
-extern void light_init_buf(u8 *buf);
-extern void LightMain(void *context);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void av_material_set_ambient_color(f32,f32,f32);
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void ADXT_AttachAHX(void *adxt, void *work, u32 size);
-extern void ADXT_SetOutVol(void *, s32);
-extern void subtitle_init(void);
 void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     RaceResultEntry *winner;
 
@@ -94027,10 +94005,6 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
 }
 
 
-extern void subtitle_set_pos(s32, s32);
-extern void subtitle_set_line_spacing(f32);
-extern void subtitle_set_char_interval(s32);
-extern void subtitle_update(void);
 void InterviewCalc(void *context) {
     if (interview_flags & (~0x7fffffff)) {
         interview_update_debug();
@@ -94106,12 +94080,8 @@ void InterviewDisp(void *context) {
 }
 
 
-extern void ADXT_Stop(void *);
-extern void ADXT_DetachAHX(void *);
 
 
-extern void event_exit(void);
-extern void scene_models_free_effects(void);
 
 void interview_exit_scene(void *calc_event_manager, void *disp_event_manager) {
     ADXT_Stop(sound_streams->bgm);
@@ -94675,7 +94645,6 @@ void interview_exit_stage(void) {
 
 
 extern void car_load_data(CarLoadEntry *, Car *, s32);
-extern void car_set_color(Car *, s16, s16);
 
 static inline s32 interview_get_color_index(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
@@ -94872,8 +94841,6 @@ extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_chara_car(s32);
 extern void free_camera_enable_control(void);
 extern s16 sels_get_partner_num(s16);
-extern void ADXT_SetOutVol(void *, s32);
-extern void ADXT_Stop(void *);
 
 /* Steps slot->motion by dir, wrapping at count (the entries of the slot's table), and passes a change on to rob_set_motion.
  * REVIEW NOTE: the order of the parameters is not known; interview_update_debug compiles the same for every order. The count is an
@@ -95088,7 +95055,6 @@ GXColor c[3];
 } GXColors;
 
 extern int free_camera_is_editor_open(void);
-extern char *strtable_get(StringTable *table, u32 index);
 
 static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex index) { return array[index]; }
 void interview_draw_debug(void) {
@@ -95304,7 +95270,6 @@ void interview_update_script(void) {
 u32 interview_board_rand_state = 0xC7382A7EU;
 
 
-extern void subtitle_clear(void);
 
 void interview_draw_script(void) {
     InterviewWork *globals = &interview_script_work;
@@ -95635,7 +95600,6 @@ void interview_lower_mike(InterviewWork *interview) {
 
 
 extern s16 sels_get_car_chara_id(s16);
-extern void ADXT_SetOutVol(void *, s32);
 
 
 void interview_start_question_talk(InterviewWork *entry) {
@@ -95666,7 +95630,6 @@ void interview_start_question_talk(InterviewWork *entry) {
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_chara_car(s32);
 extern s16 sels_get_partner_num(s16);
-extern void ADXT_SetOutVol(void *, s32);
 void interview_start_answer_talk(InterviewWork *interview) {
     char name[0x80];
     Rob *rob = interview_robs[0];
@@ -95702,7 +95665,6 @@ void interview_start_answer_talk(InterviewWork *interview) {
 }
 
 
-extern void ADXT_SetOutVol(void *, s32);
 
 void interview_start_reply_talk(InterviewWork *object) {
     InterviewScript *script;

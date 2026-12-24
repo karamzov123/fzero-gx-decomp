@@ -1,3 +1,5 @@
+#include "dolphin/os/OSAlarm.h"
+#include "dolphin/dsp.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/card/CARDPriv.h"
 #include "dolphin/exi.h"
@@ -56,7 +58,6 @@ BOOL IsCard(u32 id) {
 }
 
 /* --- dol/CARDProbeEx.c --- */
-s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 BOOL IsCard(u32 id);
 
 AT_EXTERN u8 GameChoice AT_ADDRESS(FZGX_ADDR_GameChoice);
@@ -112,7 +113,6 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
 }
 
 /* --- dol/DoMount.c --- */
-s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
 OSSramEx *__OSLockSramEx();
 
@@ -270,8 +270,6 @@ void __CARDMountCallback(s32 chan, s32 result) {
 /* --- dol/CARDMountAsync.c --- */
 
 s32 DoMount(s32 chan);
-void OSCancelAlarm(OSAlarm *alarm);
-void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
                    CARDCallback attachCallback) {

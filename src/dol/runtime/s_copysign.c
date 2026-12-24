@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "msl/double_words.h"
@@ -15,7 +16,6 @@ static inline double fabs(double x) {
     return PPC_FABS(x);
 }
 
-double __kernel_tan(double x, double y, int iy);
 
 /* --- dol/copysign.c --- */
 /* --- dol/copysign.c --- */

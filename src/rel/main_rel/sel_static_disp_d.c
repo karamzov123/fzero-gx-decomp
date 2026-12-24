@@ -1,3 +1,7 @@
+#include "dol/runtime.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/mdlload_api.h"
 #include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "types.h"
@@ -22,7 +26,6 @@
 extern u32 game_rand_seed;
 #include "game/scene_models.h"
 extern u8 __lower_map[];
-extern char *strtok(char *string, const char *delimiters);
 #include "msl/stdlib.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/car_api.h"
@@ -30,15 +33,10 @@ extern void *bsearch(const void *key, const void *base, u32 count, u32 size, voi
 extern void av_load_free_texture_list(void *list);
 extern void av_load_free_model_archive(void *archive);
 #ifdef __MWERKS__
-extern MachineRecord *game_get_machine_records_ptr(void);
 #else
-extern MachineRecord *game_get_machine_records_ptr(void);
 #define game_get_machine_records_ptr() (game_get_machine_records_ptr)()
 #endif
 extern void objput_draw_model(void *value);
-extern void parts_set_color_callback(s16 kind, s16 part_id);
-extern void parts_clear_color_callback(void);
-extern void *mdlload_texture_list(const char *name);
 
 /* Which of the three parts of a machine a part is; part numbers 0-24, 25-49 and 50-74. */
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };

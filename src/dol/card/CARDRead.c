@@ -1,3 +1,4 @@
+#include "dolphin/dsp.h"
 #include "dolphin/card/CARDPriv.h"
 #include "dolphin/os/OSCache.h"
 #include <dolphin/card/CARDPriv.h>
@@ -6,7 +7,6 @@
 /* --- dol/CARDCreate.c --- */
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
-void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 
 
@@ -102,7 +102,6 @@ error:
 
 /* --- dol/CARDReadAsync.c --- */
 
-extern void __CARDDefaultApiCallback(s32 chan, s32 result);
 void ReadCallback(s32 chan, s32 result);
 
 s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,

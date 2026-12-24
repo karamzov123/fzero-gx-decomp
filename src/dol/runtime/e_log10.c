@@ -1,8 +1,8 @@
 
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/double_words.h"
 
-extern double __ieee754_log(double);
 
 #include "msl/errno.h"
 

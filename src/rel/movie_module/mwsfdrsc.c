@@ -1,8 +1,8 @@
+#include "sofdec/adx_lib.h"
 #include "sofdec/mwply.h"
 
 /* mwsfdrsc.c (CRI MWPLY): resource saving, empty in the GX version. */
 
-extern void ADXM_WaitVsync(void); /* ADXM_WaitVsync */
 
 void MWSFD_WaitVsync(void) {
     ADXM_WaitVsync();

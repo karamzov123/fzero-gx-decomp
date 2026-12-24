@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "msl/string.h"
@@ -9,22 +10,8 @@ LSCObject lsc_obj[16];
 const char *const volatile lsc_build = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
 extern s32 sjcrs_saved_interrupts[];
 
-extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
 extern void LSC_EntryErrFunc(void (*)(void *, const char *), void *);
-extern void LSC_UnlockCrs(void *);
-extern void LSC_CallErrFunc(const char *format, ...);
-extern void LSC_CallStatFunc(void);
-extern s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern s32 ADXSTM_GetStat(ADXStream *stream);
-extern s32 ADXSTM_Tell(ADXStream *stream);
-extern void ADXSTM_StopNw(ADXStream *stream);
-extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
-extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
-extern s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 buffer_size);
-extern void ADXSTM_Seek(ADXStream *stream, s32 position);
-extern void ADXSTM_Start(ADXStream *stream);
 void LSC_Finish(void) {
     u8 local[16];
     int i;

@@ -1,6 +1,7 @@
 /* MSL C alloc.c (Metrowerks runtime library): malloc and free over variable-size blocks, with six
  * pools of fixed-size blocks for requests of 68 bytes and less. The block functions follow zeldaret/tp
  * (CC0, state/sdkimports/licenses/tp.txt). */
+#include "dol/runtime.h"
 #include "types.h"
 
 typedef struct Block Block;
@@ -91,10 +92,6 @@ static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
                     : SubBlock_size(SubBlock_from_pointer(ptr)) - 8)
 
 #include "msl/string.h"
-void __begin_critical_region(s32 region);
-void __end_critical_region(s32 region);
-Block *__sys_alloc(u32 size);
-void __sys_free(Block *block);
 
 static void Block_link(Block *ths, SubBlock *sb);
 static void Block_unlink(Block *ths, SubBlock *sb);

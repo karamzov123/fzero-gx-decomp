@@ -1,3 +1,5 @@
+#include "sofdec/sj.h"
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 #include "sofdec/sfx.h"
 #include "sofdec/cft_ycc.h"
@@ -10,9 +12,7 @@
  * Build setting: the file is compiled with -opt nopropagation (units.json), as the CC0 MK Deception
  * decompilation builds its copy of this CRI file (owner decision, 2026-12-14). */
 
-extern u8 *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
-extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, void (*callback)(SfdHandle *, int));        /* SFD_SetUsrSj */
 
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);

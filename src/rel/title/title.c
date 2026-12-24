@@ -1,3 +1,15 @@
+#include "dol/render.h"
+#include "dol/av.h"
+#include "dol/lg.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/title/operation_api.h"
+#include "rel/title/operation_b_api.h"
+#include "rel/title/name_entry_api.h"
 #include "rel/main_rel/screen.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/camera_api.h"
@@ -65,19 +77,11 @@ extern u32 game_rand_seed;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
-extern s32 tv_scale_frame_count(s32); /* 60 Hz frame count to the display's frame rate */
 #define FRAMES(n) tv_scale_frame_count(n)
 #else
 #define FRAMES(n) (n)
 #endif
-extern void boot_picture_busy_wait(void);
-extern void render_claim_clear_color(GXColor color);
-extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
-extern void screen_fade_set_alpha(f32);
 extern void game_exit(void);
-extern void timer_set_main_events_done(void);
-extern void event_exec(void);
-extern void event_exit(void);
 extern s32 fade_is_fade_in(void);
 extern void debug_save_reset(void);
 extern s32 debug_save_update_buffer(void);
@@ -95,19 +99,8 @@ extern s32 game_is_initialized(void);
 extern u8 game_is_initialized(void);
 #endif
 extern void game_set_car_effects_enabled(s32);
-extern void scene_models_preload_effects(void);
-extern void scene_models_preload(u32);
-extern void load_queue_reset_aram_cursor(void);
-extern void load_free_all_slots(void);
-extern void load_mode_bitmaps(s16);
-extern void load_free_mode_bitmaps(s16);
 extern void bitmap_preload(s32 index);
 extern u16 bitmap_get_image_height(u32);
-extern void font_set_add_color(GXColor);
-extern void font_begin_text_bounds(void);
-extern void font_draw_window_at_z(GXColor fill_color, f32 z, f32 padding);
-extern void font_begin_highlight_bounds(void);
-extern void font_draw_highlight(GXColor, f32, f32);
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern void sprite_draw_buffer(void);
 extern void sprite_set_wide_anchor(u32);
@@ -116,9 +109,6 @@ extern void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32);
 extern void sprite_draw_text_in_frame(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void light_init_buf(void *);
-extern void LightMain(void *context);
 #if VERSION == VERSION_JPN
 extern s32 prog_update_question(void);
 #define GAME_DATA_READY() prog_update_question()
@@ -126,24 +116,7 @@ extern s32 prog_update_question(void);
 extern s32 prog_update_question(void *);
 #define GAME_DATA_READY() prog_update_question(title_event_manager)
 #endif
-extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
-extern s32 sync_game_progress_save(void);
 
-extern void operation_init(void);
-extern void operation_update(void);
-extern void operation_exit(void);
-extern void license_card_init(void);
-extern void license_card_update(void);
-extern void license_card_exit(void);
-extern void OperationCardDisp(void *context);
-extern void title_ranking_screen_init(void);
-extern void title_ranking_screen_update(void);
-extern void title_ranking_screen_exit(void);
-extern void title_name_entry_init(TaskManager *fill_color, TaskManager *z, u8 padding);
-extern s32 title_name_entry_update(void);
-extern void title_name_entry_exit(void);
-extern void title_name_entry_get_name(char *);
-extern void title_name_entry_resume(void);
 
 void title_demo_race_setup(RaceState *obj);
 

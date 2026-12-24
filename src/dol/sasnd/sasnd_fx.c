@@ -1,3 +1,4 @@
+#include "dolphin/axfx.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSAlloc.h"
 
@@ -8,7 +9,6 @@ extern u32 AXFXReverbHiShutdown(void *);
 extern s32 AXFXChorusShutdown(void *);
 extern s32 AXFXDelayShutdown(void *);
 extern u32 AXFXReverbStdInit(void *);
-extern void AXFXReverbStdCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBSTD* reverb);
 extern u32 AXFXReverbHiInit(void *);
 extern void AXFXReverbHiCallback(void *, void *);
 extern s32 AXFXChorusInit(void *);

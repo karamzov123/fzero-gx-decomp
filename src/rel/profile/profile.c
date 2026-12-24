@@ -1,5 +1,16 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "rel/main_rel/alloc_api.h"
+#include "dol/lg.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "rel/car_colchg/car_colchg_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/profile/profile_b_api.h"
 #include "rel/main_rel/mode_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/sprite_api.h"
@@ -49,8 +60,6 @@ extern void profile_mode_draw(void);
 extern void profile_submode_init(void);
 extern void *profile_rob_preload_done_callback(void);
 extern void profile_init_noop(void);
-extern void fade_stop(void);
-extern void screen_fade_set_alpha(f32);
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/archive.h"
@@ -58,11 +67,6 @@ extern void screen_fade_set_alpha(f32);
 #include "game/language.h"
 #include "game/car_id.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void light_init_buf(u8 *buf);
-extern void scene_models_load(u32);
-extern void DrawOrdSys(void);
-extern void LightMain(void *context);
 
 /* wording of a string literal in the USA and the Japanese release */
 #if VERSION == VERSION_JPN
@@ -3944,7 +3948,6 @@ extern s32 profile_next_submode;
 extern s16 profile_pilot_list[41];
 extern s16 profile_pilot_count;
 #include "rel/profile/profile_modes.h"
-void _epilog(void);
 void profile_submode_init(void);
 void profile_mode_draw(void);
 void profile_init_noop(void);
@@ -3959,14 +3962,7 @@ extern s32 game_progress_is_car_owned(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
-extern void scene_models_free(u32 index);
-extern s32 load_is_busy(void);
-extern void pad_update(void);
-extern void event_exit(void);
-extern void load_update(void);
-extern void load_cancel_all(void);
 #include "rel/main_rel/heap.h"
-extern void reset_exec(void);
 void _epilog(void) {
     s16 i;
 
@@ -4070,8 +4066,6 @@ void profile_mode_main(void) {
 /* --- rel/profile/profile_mode_draw.c --- */
 
 #include "rel/profile/profile_shared.h"
-extern void timer_set_main_events_done(void);
-extern void event_exec(void);
 
 
 void profile_mode_draw(void) {
@@ -4172,7 +4166,6 @@ static void profile_list_pilots(void) {
 
 
 #include "game/sound_streams.h"
-extern void ProfileMenuDisp(void *context);
 extern u32 profile_cleared_u32;
 
 void profile_menu_init(void) {
@@ -4302,18 +4295,15 @@ s16 profile_update_menu(void) {
 
 
 extern s16 profile_bio_line_count[4];
-extern void DriverProfileDisp(void *context);
 #if VERSION == VERSION_JPN
 extern u8 *font_wrap_text(s32, s32, s32, u8 *, const char *, ...);
 #else
 extern u8 *font_wrap_text(s32, s32, s32, s32, u8 *, const char *, ...);
 #endif
 extern s16 sels_get_partner_num(s16);
-extern s32 load_cancel(u32);
 extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
-extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
 extern void av_load_init_archive_textures(void *, void *);
 
 
@@ -4495,7 +4485,6 @@ void profile_driver_init(void) {
 
 extern s16 profile_update_driver(void);
 extern s16 sels_get_car_chara_id(s16);
-extern int strtable_find(StringTable *, const char *);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern s16 sels_get_partner_num(s16);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
@@ -4634,7 +4623,6 @@ void profile_driver_exit(void) {
 
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
-extern int strtable_find(StringTable *, const char *);
 extern s16 profile_bio_line_count[4];
 extern s32 game_progress_is_ending_movie_unlocked(u32);
 extern char *profile_motion_names[8];
@@ -4724,7 +4712,6 @@ s16 profile_update_driver(void) {
 /* --- rel/profile/profile_machine_init.c --- */
 extern u32 profile_cleared_u32;
 extern s32 profile_next_submode;
-extern void MachineProfileDisp(void *context);
 extern void av_load_init_archive_textures(void *, void *);
 
 void profile_machine_init(void) {
@@ -4851,7 +4838,6 @@ s16 profile_update_machine(void) {
 
 /* --- rel/profile/profile_movie_init.c --- */
 
-extern void MovieProfileDisp(void *context);
 
 
 void profile_movie_init(void) {

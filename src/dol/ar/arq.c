@@ -1,8 +1,8 @@
+#include "dolphin/os/OSInternal.h"
 #include <dolphin/os/OSInterrupt.h>
 #include "types.h"
 #include "dolphin/ar.h"
 
-extern void OSRegisterVersion(const char *id);
 extern void ARRegisterDMACallback(void (*)(void));
 #ifdef VERSION_GFZP01
 const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:33:56 (0x2301) >>";
@@ -10,7 +10,6 @@ const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:
 const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Sep  5 2002 05:34:29 (0x2301) >>";
 #endif
 
-void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
 s32 __ARQ_init_flag;
 u32 __ARQChunkSize;
@@ -55,7 +54,6 @@ void __ARQServiceQueueLo(void) {
 void __ARQCallbackHack(void) {
 }
 
-void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
 static inline void __ARQPopTaskQueueHi(void);
 

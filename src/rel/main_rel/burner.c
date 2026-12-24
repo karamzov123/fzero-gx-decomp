@@ -1,3 +1,8 @@
+#include "dol/render.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/background_d_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/coli_api.h"
 #include "minmax.h"
@@ -27,7 +32,6 @@
 #include "game/main_rel/car_types.h"
 extern void av_copy_memcpy_words(void *dst, void *src, s32 size);
 extern u32 burner_clear_color;
-extern void render_claim_clear_color(GXColor color);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern s32 mathutil_atan2(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
@@ -38,11 +42,8 @@ extern u8 result_mode;
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
-extern void *sels_get_machine_records(void);
-extern void parts_calc_car_parameters(u8 body, u8 cockpit, u8 booster, void *out);
 
 #include "game/scene_work.h"
-extern int strtable_find(StringTable *table, const char *value);
 extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
@@ -502,10 +503,7 @@ extern u8 result_mode;
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
-extern void * sels_get_machine_records(void);
-extern void parts_calc_car_parameters(u8 body, u8 cockpit, u8 booster, void *out);
 
-extern int strtable_find(StringTable *table, const char *value);
 extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
 
@@ -547,8 +545,6 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
 extern f32 burner_calc_near_camera_fade(CarBody *owner);
 extern f32 mathutil_vec_cos_between(void *, void *);
 extern int camera_is_view_driving(u8);
-extern void bg_draw_sprite_list(s32, BgSprite *);
-extern void bg_draw_sprite(BgSprite *);
 extern void camera_get_view_follow_mtx(u8, void *);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rigid_invert(void);

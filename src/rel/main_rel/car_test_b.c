@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/fog_state.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -11,8 +12,6 @@
 struct CourseFile;
 extern struct CourseFile *stcoli_data;
 
-extern void gxutil_set_fog(f32 start, f32 end, s32 type);
-extern void gxutil_set_fog_color(GXColor color);
 void FogApply(void);
 
 u8 fog_update_disabled;

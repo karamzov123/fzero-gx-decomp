@@ -1,3 +1,4 @@
+#include "rel/main_rel/rep_memcard_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
@@ -650,8 +651,6 @@ void ReplayInfoDecode(ReplayState *state) {
 }
 
 #include "dol/boot_picture.h"
-extern MachineRecord *game_get_machine_records_ptr(void);
-extern void rep_memcard_set_data(void *data, u32 size);
 extern void game_get_race_state(RaceState *);
 extern void replay_write_bits(u8 *, u32 *, u32, u32, u32);
 extern void replay_write_f32(u8 *, u32 *, u32, f32);

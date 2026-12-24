@@ -1,3 +1,9 @@
+#include "rel/customize/toolkit_api.h"
+#include "rel/customize/editor_b_api.h"
+#include "rel/customize/emblem_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/driver_b_api.h"
+#include "rel/customize/emblem_canvas_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/pad_state.h"
@@ -20,24 +26,9 @@
 #include "rel/main_rel/sprite_api.h"
 
 extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
-extern u8 toolkit_get_tool(void);
-extern GXColor color_picker_get_color(void);
-extern void emblem_maker_push_undo(void);
-extern u8 emblem_maker_matches_undo(void);
-extern GXColor toolkit_get_pixel(u8 *, s16, s16);
-extern void color_picker_use_custom_color(void);
-void color_picker_set_color(GXColor color);
 void customize_editor_clear_canvas_border(u8 *canvas);
-extern void toolkit_set_selecting(void);
-extern void toolkit_set_selecting2(void);
-extern void DCStoreRange(void *, u32);
-extern f32 mathutil_sin(s32);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 extern void sprite_load_pixels_callback(const FontDrawPacket *, FontVertex *);
-extern void draw2d_begin(void);
-extern void draw2d_rect_fill(s16, s16, s16, s16, GXColor);
-extern void draw2d_end(void);
-extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
 void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
 void customize_editor_move_cursor(void);
 void customize_editor_draw_grid(s16, s16);

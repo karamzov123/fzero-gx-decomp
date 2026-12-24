@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os.h"
 #include <dolphin/os.h>
@@ -46,12 +47,6 @@ OSPriority __OSGetEffectivePriority(OSThread *thread);
 OSThread *SetEffectivePriority(OSThread *thread, OSPriority priority);
 OSThread *SelectThread(BOOL yield);
 void __OSReschedule(void);
-u32 OSGetStackPointer(void);
-OSContext *OSGetCurrentContext(void);
-void __OSUnlockAllMutex(OSThread *thread);
-void OSLoadContext(OSContext *context);
-u32 OSSaveContext(OSContext *context);
-void OSInitContext(OSContext *context, uintptr_t pc, uintptr_t sp);
 void __OSPromoteThread(OSThread *thread, OSPriority priority);
 
 static inline void OSInitMutexQueue(OSMutexQueue *queue) {

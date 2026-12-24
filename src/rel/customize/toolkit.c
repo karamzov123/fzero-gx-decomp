@@ -1,3 +1,9 @@
+#include "dol/av.h"
+#include "rel/customize/emb_memcard_api.h"
+#include "rel/customize/emblem_api.h"
+#include "rel/customize/emblem_canvas_api.h"
+#include "rel/customize/editor_api.h"
+#include "rel/customize/editor_b_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
@@ -37,31 +43,6 @@ extern s32 emblem_maker_memcard_visible;
 extern s32 emb_memcard_done;
 
 extern s32 sprite_add_pixels(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
-extern f32 mathutil_sin(s32 angle);
-extern f32 mathutil_rsqrt_and_sqrt(f32 x, f32 *root);
-extern void emb_memcard_init_save(void);
-extern void emb_memcard_init_load(void);
-extern void emb_memcard_update(void);
-extern void emb_memcard_cleanup(void);
-extern void emblem_maker_request_quit(void);
-extern u8 *emblem_maker_get_canvas(void);
-extern u8 *emblem_maker_get_sample(u8 index);
-extern u8 emblem_maker_get_sample_count(void);
-extern void emblem_maker_undo_redo(u32 flags);
-extern u8 emblem_maker_is_undo_oldest(void);
-extern u8 emblem_maker_is_undo_newest(void);
-extern void emblem_maker_push_undo(void);
-extern void emblem_maker_draw_undo(s16 time);
-extern void emblem_canvas_draw_hline_clipped(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
-extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
-extern GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y);
-extern void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
-extern void emblem_canvas_swap_hline(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
-extern void emblem_canvas_fill_rect(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color);
-extern void customize_editor_open(void);
-extern void customize_editor_open_wait_press(void);
-extern void customize_editor_cycle_zoom(void);
-extern GXColor color_picker_get_color(void);
 
 u8 toolkit_get_tool(void);
 void toolkit_set_tool_in_use(void);

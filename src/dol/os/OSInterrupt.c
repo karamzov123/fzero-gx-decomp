@@ -1,3 +1,5 @@
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os/OSThread.h"
 #include "dolphin/os_address.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -5,8 +7,6 @@
 #include <dolphin/os/OSInterrupt.h>
 #include "ppc_intrinsics.h"
 extern void *__OSSetExceptionHandler(u8 exception, void *handler);
-extern void OSLoadContext(OSContext *context);
-extern void __OSReschedule(void);
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>

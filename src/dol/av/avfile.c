@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "types.h"
 #include "dol/avfile.h"
 #include "msl/string.h"
@@ -5,12 +6,9 @@
 
 #define FILE_RESIDENT 1
 
-extern s32 DVDReadPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, s32 prio);
 extern BOOL DVDOpen(const char *path, DVDFileInfo *info);
-extern BOOL DVDFastOpen(s32 entry, DVDFileInfo *info);
 extern BOOL DVDClose(DVDFileInfo *info);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-extern BOOL DVDChangeDir(char *);
 extern s32 DVDConvertPathToEntrynum(const char *);
 u8 av_file_current_dir[256];
 

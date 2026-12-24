@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dol/av.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -95,17 +96,6 @@ extern void GXSetCurrentMtx(u32 id);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);
 extern void av_support_init_layer_texture(AvTexture *texture, AvTextureList *list);
-extern void gxutil_begin_display_list(void *list, u32 size);
-extern u32 gxutil_end_display_list(void);
-extern u32 gxutil_get_vertex_size(u32 mask, s32 packed);
-extern void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
-extern void av_material_set_mul_color(f32, f32, f32, f32);
-extern void av_material_set_add_color(f32, f32, f32, f32);
-extern void av_material_init(void);
-extern void av_material_begin_model(AvModel *model, AvMaterial *material);
-extern void av_material_setup(AvMaterial *material, AvTexture *textures);
-extern void mathutil_mtx_mult(void *, void *, void *);
-extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 
 
 void av_disp_clear_mtx_buffers(void);

@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os_address.h"
@@ -18,11 +19,9 @@ typedef struct DVDBB2 {
 
 #include "dolphin/os/OSBootInfo.h"
 
-void DVDReset();
 
 BOOL DVDReadDiskID(DVDCommandBlock *block, DVDDiskID *diskID, DVDCBCallback callback);
 
-s32 DVDGetDriveStatus();
 
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
                  DVDCBCallback callback);

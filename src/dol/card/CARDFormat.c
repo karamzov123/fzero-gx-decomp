@@ -1,3 +1,6 @@
+#include "dolphin/os/OSCache.h"
+#include "dolphin/dsp.h"
+#include "dolphin/os/OSRtc.h"
 #include "dolphin/os/OSTime.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
@@ -42,10 +45,7 @@ error:
 }
 
 /* --- dol/__CARDFormatRegionAsync.c --- */
-void DCStoreRange(void *addr, u32 nBytes);
-void __CARDDefaultApiCallback(s32 chan, s32 result);
 
-OSSram *__OSLockSram();
 OSSramEx *__OSLockSramEx();
 void FormatCallback(s32 chan, s32 result);
 

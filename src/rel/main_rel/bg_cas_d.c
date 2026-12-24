@@ -1,3 +1,4 @@
+#include "rel/main_rel/_prolog_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/background.h"
@@ -48,8 +49,6 @@ extern u32 effect_rand15(void);
 #else
 extern u16 effect_rand15(void);
 #endif
-extern u32 main_get_frame_wait_usec(void);
-extern u32 main_get_frame_retrace_count(void);
 extern void background_set_add_color(u32 *value);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);

@@ -1,3 +1,6 @@
+#include "sofdec/mpv_lib.h"
+#include "sofdec/sfd_lib.h"
+#include "sofdec/mcp_not.h"
 #include "sofdec/mps.h"
 #include "sofdec/sfd_handle.h"
 
@@ -25,11 +28,6 @@ extern const SfdTransportInterface SFD_tr_sd_mps; /* SFD_tr_sd_mps */
 extern const SfdTransportInterface SFD_tr_vd_mpv; /* SFD_tr_vd_mpv */
 
 #include "msl/string.h"
-u8 *MPV_SearchDelim(u8 *data, int size, u32 mask);          /* MPV_SearchDelim */
-int SFADXT_IsHeader(u8 *data, int size, int *header_size);       /* ADX header test */
-void sfhds_ParseRawHeader(SfdHeaderState *header);
-int SFHDS_IsSfdHeader(u8 *data, int size);
-void *MEM_Copy(void *destination, const void *source, u32 size); /* MEM_Copy */
 
 const int sfd_frame_rate_table[9] = {0, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000};
 const int sfd_audio_channel_counts[4] = {2, 2, 2, 1};

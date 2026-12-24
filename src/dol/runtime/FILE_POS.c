@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "version.h"
 
@@ -5,9 +6,6 @@
 /* --- dol/fclose.c --- */
 #include "msl/file.h"
 
-extern int __flush_buffer(FILE *file, size_t *bytes_flushed);
-extern void __begin_critical_region(int region);
-extern void __end_critical_region(int region);
 #include "msl/errno.h"
 
 static int _ftell(FILE *file) {

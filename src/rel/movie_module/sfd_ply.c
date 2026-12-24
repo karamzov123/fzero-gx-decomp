@@ -1,3 +1,8 @@
+#include "sofdec/muldiv.h"
+#include "sofdec/cmptime.h"
+#include "sofdec/memsetd.h"
+#include "sofdec/uty_tmr.h"
+#include "sofdec/mcp_not.h"
 #include "dolphin/os_address.h"
 #include "sofdec/sfd_handle.h"
 
@@ -6,7 +11,6 @@
 
 typedef void (*SfdPictureCountFn)(SfdHandle *handle, int picture_type, SfdPlaybackRuntime *runtime);
 
-extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 extern void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
 extern int SFBUF_RingGetDataSiz(SfdHandle *handle, int buffer);                          /* SFBUF_RingGetDataSiz */
 extern int SFBUF_GetWTot(SfdHandle *handle, int buffer);                          /* SFBUF_GetWTot */
@@ -29,10 +33,6 @@ extern void SFTIM_VbIn(void);                                                  /
 extern void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state);               /* SFTIM_InitHn */
 extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *setup); /* SFTRN_InitHn */
 extern void SFTMR_InitTsum(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
-extern int UTY_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
-extern void UTY_MemsetDword(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
-extern s64 UTY_GetTmr(void);                                                   /* UTY_GetTmr */
-extern void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 const intptr_t SFPLY_cond_dfl[102] = { /* SFPLY_cond_dfl */
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, -3, 1, -4, 1, 0, 3,

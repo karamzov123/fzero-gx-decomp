@@ -1,3 +1,7 @@
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "rel/main_rel/sel_static_disp_b_api.h"
+#include "rel/main_rel/font_api.h"
+#include "dol/lg.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/race_state.h"
@@ -19,16 +23,6 @@ extern u8 result_mode;
 #include "game/language.h"
 
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
-extern void game_request_start(void (*setup)(RaceState *), u8 hosted);
-extern void game_set_exit_callback(void (*setup)(RaceState *gs));
-extern void result_list_set_page_rows(u8);
-extern void result_ranking_init(void);
-extern void result_ranking_update(void *, s16);
-extern void result_draw_list(s32 mode, u8 *course);
-extern void font_begin_text_bounds(void);
-extern void font_draw_frame(GXColor color, f32 value);
-extern void screen_fade_set_alpha(f32);
-extern void result_ranking_exit(void);
 
 u8 title_ranking_last_course = 36;
 

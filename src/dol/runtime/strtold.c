@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "msl/float_limits.h"
 #include "msl/ctype.h"
 #include "msl/decimal.h"
@@ -68,10 +69,8 @@ enum hex_scan_states {
 };
 
 #include "msl/errno.h"
-extern int __StringRead(void *, int, int);
 
 extern double exp(double);
-extern f64 __dec2num(const decimal *);
 extern struct lconv __lconv;
 
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,

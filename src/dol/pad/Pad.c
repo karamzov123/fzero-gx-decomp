@@ -1,3 +1,5 @@
+#include "dolphin/si.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSReset.h"
 #include "dolphin/os.h"
 #include "dolphin/os/OSContext.h"
@@ -10,12 +12,6 @@
 #include <dolphin/pad.h>
 #include "sdk_addresses.h"
 #include "ppc_intrinsics.h"
-extern void SISetCommand(s32 chan, u32 command);
-extern BOOL SIBusy(void);
-extern u32 SIGetType(s32 chan);
-extern void SIRefreshSamplingRate(void);
-extern BOOL SIIsChanBusy(s32 chan);
-extern u32 SIGetStatus(s32 chan);
 #include "version.h"
 
 /* SDK assertions: checked in the debug library, empty statements in this release one. */
@@ -49,7 +45,6 @@ static u32 CmdProbeDevice[4];
 u32 __PADSpec;
 
 #include "msl/string.h"
-void OSRegisterVersion(const char *id);
 
 void UpdateOrigin(s32 chan);
 void PADOriginCallback(s32 chan, u32 error, OSContext *context);

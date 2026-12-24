@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/scene_models.h"
@@ -26,8 +27,6 @@ u16 ptclput_pair_count;
 u16 ptclput_entry_count;
 
 #include "mathutil_data.h"
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_from_scale_uniform(f32);
 
 /* fzgx:begin ptclput_init */
 void ptclput_init(void) {

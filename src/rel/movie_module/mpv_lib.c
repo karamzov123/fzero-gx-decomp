@@ -1,3 +1,6 @@
+#include "sofdec/memcpyd.h"
+#include "sofdec/dct.h"
+#include "sofdec/memsetd.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "sofdec/mpv_tables.h"
@@ -23,12 +26,10 @@ typedef struct MovieManager {
 
 extern void MPV_DefaultCallback(void);
 extern void MPVM2V_Destroy(void *context);
-extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 count);
 extern void MPVCMC_InitSecondaryBlocks(MPVContext *handle);
 extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
 extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
-extern void DCT_FsriClearParams(DctFsriParams *params);
 extern void *MPVM2V_Create(void);
 extern void MPVM2V_Finish(void);
 
@@ -51,14 +52,11 @@ const MovieDefaultConfig mpv_default_conditions = {
 };
 
 extern s32 MPVVLC_IsVlcSizErr(void);
-extern void UTY_MemsetDword(u32 *dst, u32 value, u32 count);
 extern void MPV_ResetGlobalErrInfo(void);
 extern void MPV_FrmStub(void);
 extern void MPVVLC_InitTables(u8 *vlc);
 extern void MPV_InitBlockDecode(MPVIndexWork *work);
 extern void MPVUMC_InitFuncTables(void);
-extern void DCT_FsriInit(void);
-extern void DCT_FsriInitScaleTbl(float scale_table[64]);
 extern void MPVM2V_Init(void);
 MPVContext *MPV_InitHandle(MPVContext *handle);
 

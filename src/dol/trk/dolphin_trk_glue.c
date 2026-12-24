@@ -1,3 +1,6 @@
+#include "dol/trk.h"
+#include "dol/odenotstub.h"
+#include "dol/amcstubs.h"
 #include "dolphin/base/PPCArch.h"
 #include "dol/trk_memory.h"
 #include <dolphin/os/OSThread.h>
@@ -30,39 +33,7 @@ const u32 trk_board_display_strings[65] = {
     0x25730A00U, 0x4465766BU, 0x69742073U, 0x65742074U, 0x6F203A20U, 0x256C640AU, 0x00000000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F204242U, 0x410A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F204744U, 0x45562068U, 0x61726477U, 0x6172650AU, 0x00000000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F20414DU, 0x43204444U, 0x48206861U, 0x72647761U, 0x72650A00U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F20554EU, 0x4B4E4F57U, 0x4E206861U, 0x72647761U, 0x72652E20U, 0x28256C64U, 0x290A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2049U, 0x6E76616CU, 0x69642068U, 0x61726477U, 0x61726520U, 0x49442070U, 0x61737365U, 0x64206672U, 0x6F6D204FU, 0x530A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2044U, 0x65666175U, 0x6C74696EU, 0x6720746FU, 0x20474445U, 0x56204861U, 0x72647761U, 0x72650A00U, 0x00000000U
 };
 
-void TRKInterruptHandler(void);
 
-extern int Hu_IsStub(void);
-extern int AMC_IsStub(void);
-extern int udp_cc_initialize(void);
-extern int udp_cc_open(void);
-extern int udp_cc_close(void);
-extern int udp_cc_read(void);
-extern int udp_cc_write(void);
-extern int udp_cc_shutdown(void);
-extern int udp_cc_peek(void);
-extern int udp_cc_pre_continue(void);
-extern int udp_cc_post_stop(void);
-extern s32 gdev_cc_initialize(u32, u32);
-extern s32 gdev_cc_open(u32);
-extern int gdev_cc_close(void);
-extern s32 gdev_cc_read(uintptr_t data, int size);
-extern u32 gdev_cc_write(void *, s32);
-extern int gdev_cc_shutdown(void);
-extern s32 gdev_cc_peek(void);
-extern s32 gdev_cc_pre_continue(void);
-extern s32 gdev_cc_post_stop(void);
-extern s32 gdev_cc_initinterrupts(void);
-extern s32 ddh_cc_initialize(u32, u32);
-extern s32 ddh_cc_open(u32);
-extern int ddh_cc_close(void);
-extern s32 ddh_cc_read(uintptr_t, s32);
-extern s32 ddh_cc_write(u8 *, s32);
-extern int ddh_cc_shutdown(void);
-extern s32 ddh_cc_peek(void);
-extern s32 ddh_cc_pre_continue(void);
-extern s32 ddh_cc_post_stop(void);
-extern s32 ddh_cc_initinterrupts(void);
 
 void TRKEXICallBack(u32 chan, u32 context);
 

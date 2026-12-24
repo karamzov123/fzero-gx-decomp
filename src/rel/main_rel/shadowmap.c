@@ -1,3 +1,4 @@
+#include "dol/render.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
@@ -68,7 +69,6 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void render_apply_clear_color(void);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void mathutil_mtxA_from_scale_uniform(f32);

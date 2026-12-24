@@ -1,8 +1,8 @@
+#include "dolphin/dsp.h"
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
-void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 extern CARDControl __CARDBlock[2];
 

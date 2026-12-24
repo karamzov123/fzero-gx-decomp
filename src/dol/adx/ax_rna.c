@@ -1,4 +1,5 @@
 /* Built with the dol/adx library flags (LIBRARIES in tools/fzgx/project.py). */
+#include "sofdec/rna.h"
 #include "dolphin/os/OSCache.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -7,13 +8,9 @@
 #include "dolphin/ax.h"
 #include "sofdec/sj.h"
 
-extern void SJCRS_Unlock(void);
 
-void GCRNA_UnlockCs(void);
 
-extern void SJCRS_Lock(void);
 
-void GCRNA_LockCs(void);
 
 // Hardware or OS state can change asynchronously.
 const char *const volatile axrna_build = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
@@ -197,7 +194,6 @@ static inline int axrna_get_play_switch(const AXRNAHandle *handle) {
     return (handle->switches >> 1) & 1;
 }
 
-void RNAERR_CallErrFunc(const char *message);
 
 /* AXRNA_DbgDump, as in CRI's ax_rna.c (MK Deception decomp, CC0), where it follows AXRNA_SetAdjsfreqFlg. Nothing in
  * this build calls it, so the link strips it. It is the only reader of the "OFF"/"ON " table, and its loads are the
@@ -225,9 +221,6 @@ void AXRNA_ExecServer(void) {
 
 void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority,
-                    uintptr_t source, uintptr_t destination, u32 length,
-                    ARQCallback callback);
 
 
 void axrna_end_flash(uintptr_t request_address);
@@ -467,11 +460,8 @@ void AXSetVoiceState(AXVPB *voice, unsigned short state);
 
 void AXSetVoiceAddr(AXVPB *voice, AXPBADDR *address);
 
-void GCRNA_LockCs(void);
 
-void GCRNA_UnlockCs(void);
 
-void RNAERR_CallErrFunc(const char *message);
 
 static inline int axrna_get_play_switch_u2(const AXRNAHandle *handle) {
     if (handle == 0) {
@@ -601,8 +591,6 @@ void AXRNA_SetTransSw(AXRNAHandle *handle, int enabled) {
 void RNARES_Destroy(void *);
 void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
-extern void GCRNA_UnlockCs(void);
-extern void GCRNA_LockCs(void);
 
 void AXRNA_Destroy(AXRNAHandle *handle) {
     int channel;
@@ -635,9 +623,6 @@ int axrna_pan_tbl[31] = {
     68, 72, 76, 81, 85, 89, 93, 98, 102, 106, 110, 115, 119, 123, 127
 };
 
-void GCRNA_LockCs(void);
-void GCRNA_UnlockCs(void);
-void RNAERR_CallErrFunc(const char *message);
 RNAResource *RNARES_Create(void);
 void RNARES_Destroy(void *);
 u32 RNARES_GetBuf(RNAResource *resource);
@@ -871,13 +856,10 @@ void AXFreeVoice(void *);
 void MIXReleaseChannel(void *);
 
 
-void GCRNA_LockCs(void);
 
-void GCRNA_UnlockCs(void);
 
 void RNARES_Destroy(void *);
 
-void RNARES_Finish(void);
 
 
 extern u32 axrna_init_cnt;
@@ -901,7 +883,6 @@ void AXRNA_Finish(void) {
 // Hardware or OS state can change asynchronously.
 
 
-void RNARES_Init(void);
 
 
 void AXRNA_Init(void) {

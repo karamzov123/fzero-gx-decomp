@@ -1,3 +1,5 @@
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os/OSThread.h"
 #include "dolphin/base/PPCArch.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -8,9 +10,6 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 #include "runtime/va_list.h"
-extern void OSSaveFPUContext(OSContext *fpuContext);
-extern void __OSReschedule(void);
-extern void OSLoadContext(OSContext *context);
 
 #ifdef __MWERKS__
 typedef struct __os_error_va_list_struct {
@@ -30,7 +29,6 @@ typedef __va_list va_list;
 
 
 
-u32 OSGetStackPointer();
 
 int vprintf(const char *, va_list);
 

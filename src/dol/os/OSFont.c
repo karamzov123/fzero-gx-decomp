@@ -1,3 +1,4 @@
+#include "dolphin/os/OSCache.h"
 #include <dolphin/os.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
@@ -48,7 +49,6 @@ u16 os_font_full_width_codes[1224] = {
 };
 extern s32 __OSReadROM(void *dst, s32 length, u32 offset);
 extern void *OSAllocFromArenaLo(u32 size, u32 align);
-extern void DCStoreRange(void *addr, u32 nBytes);
 
 u16 OSGetFontEncode(void);
 

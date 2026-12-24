@@ -1,20 +1,17 @@
+#include "dol/runtime.h"
+#include "dol/trk.h"
+#include "dol/db.h"
+#include "dolphin/os/OSInternal.h"
+#include "dol/av.h"
+#include "dolphin/os/OSReset.h"
 #include "types.h"
 #include "msl/string.h"
 
 extern void __init_registers(void);
-extern void __init_hardware(void);
 extern void __init_data(void);
-extern void InitMetroTRK(void);
-extern void InitMetroTRK_BBA(void);
-extern void DBInit(void);
-extern void OSInit(void);
-extern void __init_user(void);
-extern void main(int argc, char **argv);
-extern void exit(int);
 extern char _stack_addr[], _SDA2_BASE_[], _SDA_BASE_[];
 u8 Debug_BBA;
 
-extern void OSResetSystem(int, u32, int);
 
 FZGX_SECTION(".init") void __check_pad3(void) {
     if ((*(volatile u16 *)0x800030E4 & 0xEEF) == 0xEEF) {  /* fzgx-allow: A1,A2 unnamed OS memory */
@@ -196,7 +193,6 @@ typedef struct {
 
 extern RomCopyInfo _rom_copy_info[];
 extern BssInitInfo _bss_init_info[];
-extern void __flush_cache(void *, u32);
 
 FZGX_SECTION(".init") void __init_data(void) {
     void *src;

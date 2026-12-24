@@ -1,3 +1,4 @@
+#include "rel/main_rel/_prolog_b_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/game_camera.h"
 #include "minmax.h"
@@ -94,7 +95,6 @@ extern u16 car_get_port(int index);
 #else
 extern u8 car_get_port(int index);
 #endif
-extern u8 pad_get_controller_kind(u32 cam);
 extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32 index);
 extern f32 car_get_speed(int index);

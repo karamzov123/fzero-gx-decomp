@@ -1,3 +1,5 @@
+#include "dolphin/os/OSInternal.h"
+#include "dol/av.h"
 #include "types.h"
 #include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
@@ -22,10 +24,7 @@ extern char bitmap_str_lz[4];
 extern const char **bitmap_image_names[188];
 extern u16 *bitmap_image_ids[188];
 
-extern int OSCreateSubHeap(void *start, void *end);
-extern void av_frame_wait_draw_done(void);
 extern void *OSAllocFromArenaLo(u32, u32);
-extern void *OSAllocFromArenaHi(u32, u32);
 typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;
 typedef struct { u32 dummy[8]; } GXTexObj;
 typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;

@@ -1,3 +1,5 @@
+#include "dol/runtime.h"
+#include "dol/__va_arg.h"
 #include "msl/ctype.h"
 #include "msl/decimal.h"
 #include "runtime/va_list.h"
@@ -49,16 +51,9 @@ typedef struct {
 
 
 /* __ctype_map */
-int fwide(FILE *file, int mode);
-void __begin_critical_region(int region);
-void __end_critical_region(int region);
-size_t fwrite(const void *buffer, size_t size, size_t count, FILE *file);
 #include "msl/string.h"
-void *memchr(const void *src, int val, size_t n);
-char *strchr(const char *string, int character);
 /* strcpy */
 size_t wcstombs(char *dst, const wchar_t *src, size_t n);
-void *__va_arg(__va_list args, int type);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
                  const char *format_str, va_list arg);

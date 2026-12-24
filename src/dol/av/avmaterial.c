@@ -1,4 +1,5 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
+#include "dol/av.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSCache.h"
@@ -56,12 +57,6 @@ extern f32 gxutil_projection[7];    /* projection parameters */
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetTevColor(s32 id, GXStateColor color);
-extern void gxutil_set_material_fog_enable(u32 enable);
-extern void gxutil_set_mat_color0(GXStateColor color);
-extern void gxutil_set_amb_color0(GXStateColor color);
-extern void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
-extern void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
-extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *target, Vec3 *up_vec);
 void av_material_set_blend_mode(AvMaterial *material);
 void av_material_load_specular_mtxs(void);
 void av_material_append_untextured_stage(AvMaterial *material, AvTevState *tev, AvTevInput *input);

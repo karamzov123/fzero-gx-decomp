@@ -1,3 +1,6 @@
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/frustum_api.h"
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
@@ -62,9 +65,6 @@ typedef struct {
 extern void av_disp_init(void);
 extern void av_material_set_tex_mtx(s32 index, void *mtx);
 extern void av_disp_draw_model_opaque(ObjPutObject *obj);
-extern u16 light_get_cur_set(void);
-extern void light_apply_set(u16 value);
-extern s32 test_scaled_sphere_in_frustum(Vec3 *center, f32 radius, f32 scale);
 extern void av_disp_draw_model_geometry(ObjPutObject *obj);
 extern void av_disp_draw_model(ObjPutObject *obj);
 extern void av_disp_draw_model_translucent(ObjPutObject *obj);
@@ -73,7 +73,6 @@ extern void av_material_set_mul_color_u8(GXColor *color);
 extern void av_material_set_add_color_u8(GXColor *color);
 extern void av_disp_set_alpha(f32 value);
 extern void av_disp_set_cull_flip(s32 value);
-extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern void (*av_material_set_callback(void (*)(void)))(void);
 #ifdef __MWERKS__
 extern uintptr_t av_disp_set_draw_callback(uintptr_t callback);

@@ -1,3 +1,6 @@
+#include "dolphin/os/OSCache.h"
+#include "dol/thp.h"
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -35,7 +38,6 @@ typedef struct ProfRec {
 } ProfRec;
 
 extern ProfRec jpeg_dec_profile_records[];
-extern void DCStoreRange(void *, u32);
 extern u8 JpegDecReadHuffTables(THPDecoder *);
 extern u8 JpegDecReadFrameHeader(THPDecoder *);
 extern u8 JpegDecReadQuantTables(THPDecoder *);
@@ -44,13 +46,6 @@ extern u8 JpegDecReadScanHeader(THPDecoder *);
 #else
 extern s32 JpegDecReadScanHeader(THPDecoder *);
 #endif
-extern void JpegDecDecodeMcuRowLinear(THPDecoder *dec);
-extern void JpegDecDecodeMcuRowTiled(THPDecoder *dec);
-extern void JpegDecConvRow444ToYUY2(u8 *out, u8 *y, u8 *u, u8 *v, u32 width);
-extern void JpegDecConvRow422ToYUY2(u8 *out, u8 *y, u8 *u, u8 *v, u32 width);
-extern void JpegDecConvTileRow444ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha);
-extern void JpegDecConvTileRow422ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 
 int JpegDecReadInfo(u8 *data, JpegInfo *info) {
     u8 hsamp[4];

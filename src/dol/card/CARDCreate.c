@@ -1,3 +1,4 @@
+#include "dolphin/dsp.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
@@ -8,7 +9,6 @@
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 
-void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 
 

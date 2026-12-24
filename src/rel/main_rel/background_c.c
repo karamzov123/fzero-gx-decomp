@@ -1,12 +1,10 @@
+#include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "dolphin/gx/GXFunc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-extern void GXPeekZ(u16 x, u16 y, u32 *z);
-extern void GXPokeAlphaRead(u32 mode);
-extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 
 PeekZNode *peek_z_list;
 PeekZNode **peek_z_list_tail;

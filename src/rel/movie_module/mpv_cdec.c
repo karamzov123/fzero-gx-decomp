@@ -1,10 +1,9 @@
+#include "sofdec/dct.h"
 #include "types.h"
 #include "msl/stdlib.h"
 #include "sofdec/mpv_context.h"
-extern void DCT_FsriIdctCbp(DctFsriParams *params);
 
 
-extern void DCT_FsriIdctAll(DctFsriParams *params);
 
 /* MWCC lays out .bss objects defined after the code in reverse definition order. */
 

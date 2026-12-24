@@ -1,3 +1,4 @@
+#include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/perspective.h"
 #include "dol/gx_state_cache.h"
 #include "minmax.h"
@@ -145,7 +146,6 @@ extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern int bitmap_cache_load(int id);
 extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
 extern u16 screen_get_fb_width(void);

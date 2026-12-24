@@ -1,3 +1,7 @@
+#include "rel/main_rel/effect_car_api.h"
+#include "rel/main_rel/rumble_api.h"
+#include "dol/render.h"
+#include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/coli_api.h"
 #include "minmax.h"
 #include "game/machine_parameters.h"
@@ -111,12 +115,8 @@ typedef struct ContactAxisResult {
 } ContactAxisResult;
 
 
-extern void effect_car_spawn_mine_hit(s32, Vec3 *, Vec3 *, f32);
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
-extern void car_update_progress_without_race(CarBody *car, s32 reset);
-extern void RumbleSetUnlessRetired(int port, void *kind, void *frames);
-extern void mathutil_mtx_quat_slerp(void *, f32, void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern void mathutil_mtxA_to_quat(DrawMtxQuat *);
 extern void mathutil_quat_from_axis_angle(void *, void *, s32);
@@ -155,31 +155,10 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-void stcoli_load(s32 course, s32 load_skeletons);
 void coli_test_flat_road(void);
-void stcoli_preload(s32 stage, int async);
-void *stcoli_get_cpu_zones(void);
-void stcoli_patch_sect_joins(s32 index);
 ColiState *coli_get_state(void);
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
-s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect);
-s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
-f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch);
-u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 corrections, TrackQuery *ctx, CurveCache *curve_cache);
-s32 coli_find_nearest_branch(Vec3 *pos);
-int coli_is_sect_range_joined_within(int a, int b, int count, f32 threshold);
-int coli_is_branch_count_monotonic(int first, int second, int count, int no_rise);
-void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *corrections, void *ctx, void *curve_scratch, s32 sect, f32 curve_cache);
-f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
-s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
-s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
-s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch);
-void coli_draw_no_road(void *self, void *frame, f32 t);
-void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right);
-void coli_draw_surface_strip(void *self, void *frame, f32 t);
-void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
-s32 coli_pass_time_extension_gate(Vec3 *start, Vec3 *end, u32 *mask);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed);
 void car_phys_apply_balance(MachineParameterRecord *p, f32 balance);

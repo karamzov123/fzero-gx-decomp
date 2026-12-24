@@ -1,19 +1,11 @@
 /* MSL direct_io.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "dol/misc_io.h"
+#include "dol/runtime.h"
 #include "types.h"
 
 #include "msl/file.h"
 
-void __stdio_atexit(void);
-void __prep_buffer(FILE *file);
-int __flush_buffer(FILE *file, size_t *bytes_flushed);
-int fseek(FILE *file, long offset, int origin);
-int fwide(FILE *file, int mode);
 #include "msl/string.h"
-extern void *__memrchr(const void *memory, int character, size_t count);
-extern void __begin_critical_region(int);
-extern void __end_critical_region(int);
-extern s32 __flush_line_buffered_output_files(void);
-extern int __load_buffer(FILE *file, size_t *bytes_loaded, int alignment);
 
 size_t __fwrite(const void *data, size_t member_size, size_t member_count, FILE *file);
 size_t fwrite(const void *ptr, size_t size, size_t count, FILE *file);

@@ -1,3 +1,6 @@
+#include "dolphin/os/OSCache.h"
+#include "dolphin/pad.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os.h"
 #include "dolphin/card/CARDPriv.h"
 #include "version.h"
@@ -103,7 +106,6 @@ static void Reset(s32 resetCode) { (void)resetCode; }
 
 /* Keep the reset path's linker relocation rather than the absolute declaration in hw_regs.h. */
 extern vu16 __VIRegs[59];
-extern void ICFlashInvalidate(void);
 
 void __OSDoHotReset(s32 reset_code) {
     OSDisableInterrupts();
@@ -114,11 +116,6 @@ void __OSDoHotReset(s32 reset_code) {
 
 #define RESET_CACHED(offset) ((void *)(FZGX_ADDR_OS_THREAD_QUEUE - 0xdc + (offset)))
 
-extern BOOL __PADDisableRecalibration(BOOL);
-extern OSSram *__OSLockSram(void);
-extern void LCDisable(void);
-extern BOOL __OSSyncSram(void);
-extern void __OSReboot(u32, u32);
 extern vu32 OS_CURRENT_CONTEXT[];
 extern vu32 OS_THREAD_QUEUE[];
 extern vu32 __OSBI2Pointer[];

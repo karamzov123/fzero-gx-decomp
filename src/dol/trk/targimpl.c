@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 #include "dol/trk_state.h"
 #include "msl/string.h"
@@ -93,24 +94,14 @@ const ASMTemplate trk_fp_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x
 
 extern void TRKConstructEvent(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
-extern u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *handle, s32 *io_result);
-extern s32 HandleCloseFileSupportRequest(void *request, u32 *io_result);
-extern u32 HandlePositionFileSupportRequest(u32 handle, s32 *offset, u8 origin, s32 *io_result);
 extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, void *io_result, BOOL need_reply, BOOL read);
-extern void TRK_flush_cache(void *address, u32 size);
-extern u32 MWTRACE(u32, ...);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
-extern s32 TRKDoNotifyStopped(s32);
 extern DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
 extern DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
 extern DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int count);
 extern DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
-extern u32 TRKTargetTranslate(u32);
 
 u8 gTRKSaveState[148];
-void TRKUARTInterruptHandler(void);
-void TRKSaveExtended1Block(void);
-void TRKRestoreExtended1Block(void);
 void TRKPostInterruptEvent(void);
 void TRKInterruptHandlerEnableInterrupts(void);
 void TRKExceptionHandler(void);
@@ -981,8 +972,6 @@ void TRKTargetSetInputPendingPtr(void *ptr) {
 }
 
 #if VERSION == VERSION_PAL
-extern void TRK__read_aram(register intptr_t c, register u32 start, u32 *length);
-extern void TRK__write_aram(register intptr_t c, register u32 start, u32 *length);
 
 DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read) {
     DSError error = 0;

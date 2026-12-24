@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 
@@ -69,17 +70,8 @@ enum {
     TRK_WRITE_FILE_TIMEOUT = 5,
 };
 
-extern void OutputData(const u8 *data, u32 length);
-extern void MWTRACE(u32, ...);
-extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, TRKBuffer **buffer);
-extern TRKBuffer *TRKGetBuffer(MessageBufferID buffer_id);
-extern void TRKReleaseBuffer(s32 handle);
-extern s32 TRKSetBufferPosition(void *handle, u32 position);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 extern DSError TRKReadBuffer_ui8(TRKBuffer *buffer, u8 *data, int count);
-extern s32 TRKMessageSend(void *handle);
-extern s32 TRKTestForPacket(void);
-extern void TRKProcessInput(u32);
 
 DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);

@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 #include "msl/string.h"
 
@@ -7,12 +8,6 @@
 extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
 extern void LSC_Stop(LSC *loader);
 extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
-extern int SFD_Standby(SfdHandle *sfd);                              /* SFD_Standby */
-extern int SFD_Pause(SfdHandle *sfd, int paused);                  /* SFD_Pause */
-extern int SFD_GetPaStat(SfdHandle *sfd);                              /* SFD_GetPaStat */
-extern int SFD_Stop(SfdHandle *sfd);                              /* SFD_Stop */
-extern int SFD_Start(SfdHandle *sfd);                              /* SFD_Start */
-extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */
 extern void MWSFFRM_InitSfhInfTable(MwsPlayer *player);                          /* MWSFFRM_InitSfhInfTable */
 extern void mwPlyLinkStm(MwsPlayer *player, int link);                /* mwPlyLinkStm */
 extern void MWSTM_ReqStop(ADXStream *stream);                          /* MWSTM_ReqStop */

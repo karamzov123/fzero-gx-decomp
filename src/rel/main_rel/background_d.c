@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "types.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/frustum.h"
@@ -13,9 +14,6 @@
 
 
 #include "mathutil_data.h"
-extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void mathutil_mtxA_set_3x3_identity(void);
 
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -251,7 +249,6 @@ void bg_draw_quad(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
 void bg_draw_quad_nostate(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;

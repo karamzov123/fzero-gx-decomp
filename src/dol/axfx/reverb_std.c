@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "dolphin/axfx.h"
 #include "msl/string.h"
@@ -11,7 +12,6 @@ typedef AXFX_REVSTD_WORK Fn800244C8_ReverbStd;
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern f32 powf(f32, f32);
 
 static void ReverbSTDFree(AXFX_REVSTD_WORK* rv);
 

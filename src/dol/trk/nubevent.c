@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "dol/trk_memory.h"
 
 enum {
@@ -49,10 +50,6 @@ typedef struct TRKEventQueue {
 
 TRKEventQueue gTRKEventQueue __attribute__((aligned(8)));
 
-extern void TRKReleaseBuffer(s32);
-int TRKInitializeMutex(void *mutex);
-int TRKAcquireMutex(void *mutex);
-int TRKReleaseMutex(void *mutex);
 
 static inline void TRKCopyEvent(TRKEvent *dstEvent, const TRKEvent *srcEvent) {
     TRK_memcpy(dstEvent, srcEvent, sizeof(TRKEvent));

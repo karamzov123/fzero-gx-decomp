@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 
 /* mwsfdsl.c (CRI MWPLY): seamless and loop playback. The library is compiled with deferred
@@ -14,7 +15,6 @@ extern int LSC_GetStat(LSC *loader);                                     /* LSC_
 extern void LSC_Stop(LSC *loader);
 extern int LSC_EntryFileRange(LSC *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
 extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
-extern int SFD_SetConcatPlay(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
 extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
 extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
 extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);                      /* mwSfdStartSj */

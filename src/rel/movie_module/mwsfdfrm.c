@@ -1,3 +1,4 @@
+#include "sofdec/mwsfd.h"
 #include "sofdec/mwply.h"
 #include "sofdec/cft_ycc.h"
 #include "sofdec/sfd_mpv.h"
@@ -20,13 +21,6 @@ extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);      
 extern int SFH_AnlyMaxFrmNum(SFHHandle *header, int *count);                                /* SFH_AnlyMaxFrmNum */
 extern int SFH_IsExistStmId(SFHHandle *header, u8 stream_id, int *result);                 /* SFH_IsExistStmId */
 extern int SFH_IsSfdHeader(SFHHandle *header, int *result);                               /* SFH_IsSfdHeader */
-extern int MWSFD_IsFrmDivField(MwsPlayer *player);                                            /* MWSFD_IsFrmDivField */
-extern int MWSFSFX_IsFrmCcs(MwsPlayer *player);                                            /* MWSFSFX_IsFrmCcs */
-extern void MWSFSFX_SetPicUsrDat(MwsPlayer *player, void *data, int size);                     /* MWSFSFX_SetPicUsrDat */
-extern void MWSFTAG_UpdateTagInf(MwsPlayer *player);                                           /* MWSFTAG_UpdateTagInf */
-extern void MWSFD_SetColAdj(MwsPlayer *player, int adjustment);                           /* MWSFD_SetColAdj */
-extern void MWSFSFX_SetColAdj(MwsPlayer *player, int adjustment);                           /* MWSFSFX_SetColAdj */
-extern int MWSFD_GetUsePicUsr(void);                                                         /* MWSFD_GetUsePicUsr */
 
 int mwPlyIsNextFrmReady(MwsPlayer *player);
 void mwl_convFrmInfFromSFD(MwsPlayer *player, SfdVideoFrameInfo *source, MwsFrame *output);

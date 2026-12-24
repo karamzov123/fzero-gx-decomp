@@ -1,3 +1,4 @@
+#include "sofdec/svm.h"
 #include "types.h"
 #include "dolphin/vi.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -20,19 +21,10 @@ typedef struct AdxmCallbackPair {
     u32 object;
 } AdxmCallbackPair;
 
-extern void SVM_Finish(void);
-extern void SVM_Init(void);
 extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);
 extern void SVM_SetCbErr(void (*)(void *, const char *), void *);
-extern s32 SVM_ExecSvrMwIdle(void);
-extern void SVM_ExecSvrFs(void);
-extern void SVM_ExecSvrVsync(void);
-extern void SVM_CallErr1(const char *message);
-extern void SVM_Unlock(void);
-extern void SVM_Lock(void);
-extern u32 SVM_ExecSvrMain(void);
 
 /* volatile: ADXM_SetupThrd reads the pointer without using it, so that the linker keeps the string */
 const char *const volatile adxm_build = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";

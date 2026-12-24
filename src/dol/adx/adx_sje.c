@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
@@ -94,8 +95,6 @@ typedef struct AdxSjeHandle {
     u8 reserved_tail_byte;
 } AdxSjeHandle;
 
-extern void ADXCRS_Unlock(void);
-extern void ADXCRS_Lock(void);
 s32 adxsje_output_header(AdxSjeHandle *, SJ *);
 s32 adxsje_write_end_code(AdxSjeHandle *);
 s32 adxsje_encode_data(AdxSjeHandle *);

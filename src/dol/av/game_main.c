@@ -1,4 +1,8 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dolphin/os/OSRtc.h"
+#include "dolphin/gx/GXInternal.h"
+#include "dol/render.h"
+#include "dolphin/pad.h"
 #include "dol/gx_state_cache.h"
 #include "dolphin/os_address.h"
 #include "dol/lg.h"
@@ -33,14 +37,10 @@ extern u16 OSGetFontEncode(void);
 #endif
 extern u32 OSGetResetCode(void);
 extern void DVDInit(void);
-extern u32 OSGetProgressiveMode(void);
 extern void OSInit(void);
-extern void VIInit(void);
 extern void mathutil_init(void);
 extern void disc_error_init(void);
 extern void mmu_init(void);
-extern void screen_2d_init(void);
-extern f32 screen_2d_set_height(f32);
 extern void av_system_init_lc(s32 useLC);
 extern void av_system_init_arena(void);
 extern void av_system_set_render_mode(s32 progressive);
@@ -51,20 +51,13 @@ extern void av_frame_init(void);
 extern void av_frame_set_buffer_hold(s32);
 extern void av_system_set_single_frame_buffer(u32);
 extern void gxutil_set_perspective(f32, f32, f32, f32);
-extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
-extern void GXSetDstAlpha(u8 enable, u8 alpha);
-extern void render_clear_screen_black(void);
-extern void screen_fade_set_color(GXColor);
-extern void screen_fade_set_alpha(f32);
 extern u8 *av_system_alloc_lc_blocks(u32 block_count);
 extern void av_copy_init(void);
 extern void OSGetSavedRegion(void *, void *);
 extern s32 DVDOpen(char *, DVDFileInfo *);
-extern void *OSAllocFromArenaHi(u32, u32);
 extern void OSSetStringTable(const void *table);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
-extern void PADSetAnalogMode(u32 mode);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
 extern void *av_copy_memset_lc(void *, u32, u32);
@@ -81,10 +74,6 @@ void boot_picture_show(void);
 
 #if VERSION == VERSION_PAL
 
-extern u32 OSGetEuRgb60Mode(void);
-extern void OSSetEuRgb60Mode(u32);
-extern u32 GXSetDispCopyYScale(f32);
-extern void GXCopyDisp(void* dest, u8 clear);
 
 void game_main_init_render_mode(void);
 void game_main_adjust_for_60hz(void);

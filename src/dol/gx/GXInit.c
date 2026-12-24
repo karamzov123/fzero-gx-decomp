@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSReset.h"
@@ -10,7 +11,6 @@
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
-void OSRegisterVersion(const char *id);
 void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size);
 void GXSetCPUFifo(GXFifoObj *fifo);
 void GXSetGPFifo(GXFifoObj *fifo);

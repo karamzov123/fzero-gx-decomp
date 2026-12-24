@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "dolphin/axfx.h"
 #include "msl/string.h"
@@ -8,7 +9,6 @@
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);
-extern f32 powf(f32, f32);
 
 static void ReverbHIFree(AXFX_REVHI_WORK* rv);
 

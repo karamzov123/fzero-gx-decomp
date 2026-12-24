@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSInterrupt.h"
 
@@ -5,7 +6,6 @@ extern void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
 extern void AXARTRemoveSound(void *);
-extern f64 log10(f64 x);
 
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
 

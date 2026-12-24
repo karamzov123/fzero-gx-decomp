@@ -1,5 +1,8 @@
 /* main_rel spline_c.c (original name unknown): CalcLights..load_game_progress_from_save.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
+#include "rel/main_rel/spline_d_api.h"
+#include "rel/main_rel/_prolog_api.h"
+#include "rel/main_rel/light_api.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -13,11 +16,9 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-extern void game_progress_scramble(GameProgress *, u8 *);
 #if VERSION == VERSION_PAL
 /* PAL keeps the menu language in the saved progress. */
 #include "game/game_main.h"
-extern void main_set_language(s32 language);
 #endif
 extern u16 story_seen_chapters;
 
@@ -64,7 +65,6 @@ s32 spline_c_unused_four_words[4];
 
 extern void light_load_obj(LightObjWords *, s32);
 extern void light_load_spec(SpecularDir *);
-extern void light_set_mask(s32);
 extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
 extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightPos(LightObjWords *, f32, f32, f32);

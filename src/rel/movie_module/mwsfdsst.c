@@ -1,9 +1,9 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 
 /* mwsfdsst.c (CRI MWPLY): the sound stream of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int SFD_SetElementOutSj(SfdHandle *sfd, int element_id, SJ *stream, void (*callback)(void *, int), void *argument); /* SFD_SetElementOutSj */
 
 MwsStManager mwsstmng = {0, 0}; /* mwsstmng */
 

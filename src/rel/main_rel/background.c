@@ -1,3 +1,15 @@
+#include "dol/render.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/bg_common_api.h"
+#include "rel/main_rel/mdlload_api.h"
+#include "rel/main_rel/screen_effect_b_api.h"
+#include "rel/main_rel/frustum_api.h"
+#include "rel/main_rel/live_camera_api.h"
+#include "rel/main_rel/bg_for_api.h"
+#include "rel/main_rel/spline_b_api.h"
+#include "rel/main_rel/bg_aur_api.h"
+#include "rel/main_rel/ranking_c_api.h"
+#include "rel/main_rel/bg_win_api.h"
 #include "dol/avfile.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
@@ -63,9 +75,7 @@ extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
 extern void bg_san_set_creature_prev_pos(const Vec3 *pos, s16 index);
 extern void bg_san_spawn_dust(void *pos, f32 scale);
-extern void render_claim_clear_color(GXColor color);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
-extern u32 strtable_find(void *table, char *name);
 extern void background_draw_start_grid(void);
 extern s32 game_is_rolling_start(void);
 extern s32 background_is_3p_or_4p();
@@ -140,33 +150,23 @@ extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/story_progress.h"
 extern void background_init_start_grid(void);
-extern void bg_common_init(void);
 extern void background_reset_object_anims(void);
-extern void bg_common_update(void);
 extern void background_update_common(void);
-extern void bg_common_draw(void);
 extern void background_draw_common(void);
-extern void bg_common_exit(void);
 extern void background_free_model_files(void);
-extern void *mdlload_texture_list_lz_unbuffered(void *name);
-extern void *mdlload_model_archive_lz_unbuffered(void *name, void *user);
 extern u32 av_disp_calc_tex_size(void *list);
 extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void background_for_each_named_model(void *name_rules, FilterCallback callback);
 extern void background_find_start_models(int);
 extern s8 car_get_count(void);
 extern void background_start_object_motion(CourseObjectSkeleton *, s32);
-extern intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 value);
 extern u32 coli_find_nearest_sect(void *, void *);
-extern void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *outId, f32 *outF, s32 advance, f32 scale);
-extern void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *outId, f32 *outF, CourseModelSet *threshold_table, f32 scale);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(void *center, f32 radius);
 extern void bg_san_get_creature_prev_pos(Vec3 *, s16);
-extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_set_add_color_u8(const u32 *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_draw_model(void *value);
@@ -179,7 +179,6 @@ extern u32 car_get_lap(u32 index);
 extern void *car_get_body(int index);
 extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
-extern u8 live_camera_get_course_record_kind(void);
 extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
 extern u8 * coli_get_state(void);
@@ -189,14 +188,6 @@ extern void objput_draw_model_culled_mtxA(AvModelCullView *);
 extern void av_disp_draw_model(JointModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
-extern void bg_lig_load(void);
-extern void bg_lig_init(void);
-extern void bg_lig_start(void);
-extern void bg_lig_update(void);
-extern void bg_lig_exit(void);
-extern void bg_lig_draw(void);
-extern void bg_lig_noop(void);
-extern s32 bg_lig_register_model(u32, void *);
 extern s32 bg_lig_register_entry(s32, CourseObject *);
 extern void bg_san_load(void);
 extern void bg_san_init(void);
@@ -233,16 +224,6 @@ extern void bg_for_exit(void);
 extern void bg_for_draw(void);
 extern void bg_for_noop(void);
 extern s32 bg_for_register_model(u32, void *);
-extern s32 bg_for_register_entry(s32, CourseObject *);
-extern void bg_fir_load(void);
-extern void bg_fir_init(void);
-extern void bg_fir_start(void);
-extern void bg_fir_update(void);
-extern void bg_fir_exit(void);
-extern void bg_fir_draw(void);
-extern void bg_fir_noop(void);
-extern s32 bg_fir_register_model(u32, void *);
-extern s32 bg_fir_register_entry(s32, CourseObject *);
 extern void bg_cas_load(void);
 extern void bg_cas_init(void);
 extern void bg_cas_start(void);
@@ -270,15 +251,6 @@ extern void bg_mut_draw(void);
 extern void bg_mut_noop(void);
 extern s32 bg_mut_register_model(u32, void *);
 extern s32 bg_mut_register_entry(s32, CourseObject *);
-extern void bg_aur_load(void);
-extern void bg_aur_init(void);
-extern void bg_aur_start(void);
-extern void bg_aur_exit(void);
-extern void bg_aur_update(void);
-extern void bg_aur_draw(void);
-extern void bg_aur_noop(void);
-extern s32 bg_aur_register_model(u32, void *);
-extern s32 bg_aur_register_entry(s32, CourseObject *);
 extern void bg_tow_load(void);
 extern void bg_tow_init(void);
 extern void bg_tow_start(void);
@@ -288,15 +260,6 @@ extern void bg_tow_draw(void);
 extern void bg_tow_noop(void);
 extern s32 bg_tow_register_model(u32, void *);
 extern s32 bg_tow_register_entry(s32, CourseObject *);
-extern void bg_rai_load(void);
-extern void bg_rai_init(void);
-extern void bg_rai_start(void);
-extern void bg_rai_update(void);
-extern void bg_rai_exit(void);
-extern void bg_rai_draw(void);
-extern void bg_rai_noop(void);
-extern s32 bg_rai_register_model(u32, void *);
-extern s32 bg_rai_register_entry(s32, CourseObject *);
 extern void bg_win_gx_load(void);
 extern void bg_win_gx_init(void);
 extern void bg_win_gx_start(void);
@@ -305,7 +268,6 @@ extern void bg_win_gx_exit(void);
 extern void bg_win_gx_draw(void);
 extern void bg_win_gx_noop(void);
 extern s32 bg_win_gx_register_model(u32, void *);
-extern s32 bg_win_gx_register_entry(s32, CourseObject *);
 extern LightPair light_scene_pair_00_null;
 extern LightPair light_scene_pair_01_mute_city;
 extern LightPair light_scene_pair_02_port_town;
@@ -1183,7 +1145,6 @@ void background_init_common(void) {
     background_for_each_named_object(stcoli_data->objects, stcoli_data->object_count, background_entry_rules[index], background_handlers[index].register_entry);
 }
 
-extern void bg_common_start(void);
 
 void background_start(void) {
     if (current_background.index > 0) {

@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os.h"
 #include "dol/trk/exi2_driver.h"
 #include "msl/string.h"
@@ -19,7 +20,6 @@ typedef struct EXI2Control {
 #define EXI_STATE_BUSY (EXI_STATE_DMA | EXI_STATE_IMM)
 #define EXI_STATE_SELECTED 0x04
 
-extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 static EXI2Control exi2Control;
 static EXI2Control *exi2Channel = &exi2Control;
 

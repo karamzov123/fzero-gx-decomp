@@ -1,3 +1,7 @@
+#include "rel/main_rel/background_c_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "rel/main_rel/ord_tbl_api.h"
@@ -135,7 +139,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 
 
@@ -354,8 +357,6 @@ typedef struct {
 /* game/vec3.h: inlined above */
 
 
-extern s32 project_z_to_depth24(f32);
-extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -589,7 +590,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
@@ -693,8 +693,6 @@ void sun_flare_draw(CourseFlare *flare) {
 #include "psvec.h"
 
 
-extern s32 project_z_to_depth24(f32);
-extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -943,7 +941,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
@@ -1079,7 +1076,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
@@ -1095,7 +1091,6 @@ extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
 extern void camera_reset_viewport(int);
 extern void starter_compo_read_done_callback(void);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
 void Starter(void *countdown) {
@@ -1192,7 +1187,6 @@ void Starter(void *countdown) {
 #include "game/game_main.h"
 
 extern u32 camera_get_current_view_kind(void);
-extern void light_apply_set(u16 index);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -1366,7 +1360,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
@@ -1712,9 +1705,6 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
     }
 }
 
-extern s32 load_is_busy(void);
-extern void load_update(void);
-extern void reset_exec(void);
 extern u32 load_get_file_addr(char *);
 extern void *load_get_start_addr(void *);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
@@ -1832,7 +1822,6 @@ void starter_free_compo(void) {
 }
 
 
-extern s32 jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work);
 
 s32 starter_compo_decode_thread(void) {
     if (starter_compo_state == 2) {

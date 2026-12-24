@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "sofdec/sfx.h"
 #include "sofdec/sj.h"
@@ -10,8 +11,6 @@ typedef struct SFXZWork {
 } SFXZWork;
 
 #include "msl/string.h"
-s32 sscanf(const char *text, const char *format, ...);
-unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
 SFXZWork sfxz_work;
 

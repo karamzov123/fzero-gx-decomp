@@ -1,10 +1,9 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/double_words.h"
 
 
 /* --- dol/tan.c --- */
-extern double __kernel_tan(double x, double y, int iy);
-extern u32 __ieee754_rem_pio2(f64, f64 *);
 
 f64 tan(f64 value) {
     f64 reduced_angle[2];

@@ -1,17 +1,13 @@
+#include "dol/runtime.h"
 #include "types.h"
 
 /* --- dol/exit.c --- */
 typedef void (*ExitFunction)(void);
 
-void __begin_critical_region(int region);
 
-void __end_critical_region(int region);
 
-void __kill_critical_regions(void);
 
-extern void __destroy_global_chain(void);
 
-extern void _ExitProcess(void);
 
 extern ExitFunction _dtors[];
 

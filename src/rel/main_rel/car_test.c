@@ -1,3 +1,5 @@
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/light_api.h"
 #include "rel/main_rel/avline_api.h"
 #include "minmax.h"
 #include "types.h"
@@ -35,15 +37,10 @@ typedef struct Line3 {
 #include "font_color.h"
 #include "rel/main_rel/driver_api.h"
 
-extern u32 timer_slot_elapsed_us(u32);
-extern void timer_slot_start(u32);
 extern void objput_draw_model(void *);
 extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
-extern void driver_update_for_car(Car *);
-extern void driver_draw_for_car(Car *, s32);
-extern void debug_text_printf(const char *, ...);
 extern void av_material_set_specular_scale(f32, f32, f32);
 extern void av_material_set_texture_enable(u32);
 extern void mathutil_mtxA_rotate_y(s32 angle);
@@ -79,7 +76,6 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *lt, s32 id);
-extern void light_set_mask(s32);
 extern void av_material_set_ambient_color(f32 r, f32 g, f32 b);
 
 /* fzgx:begin car_test_init */

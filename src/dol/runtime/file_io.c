@@ -1,6 +1,6 @@
+#include "dol/runtime.h"
+#include "dol/misc_io.h"
 #include "types.h"
-extern void __begin_critical_region(int region);
-extern void __end_critical_region(int region);
 
 
 #include "msl/file.h"
@@ -30,21 +30,12 @@ enum {
     IO_STATE_REREADING,
 };
 
-void __stdio_atexit(void);
-int __flush_buffer(FILE *file, size_t *bytes_flushed);
-int __flush_all(void);
-void __init_file(FILE *file, FileMode mode, char *buffer, size_t buffer_size);
-FILE *__find_unopened_file(void);
 #ifdef __MWERKS__
 int __open_file(const char *name, FileMode mode, FILE *file);
 #else
 int __open_file(const char *name, FileMode *mode, FILE *file);
 #define __open_file(name, mode, file) (__open_file)((name), &(mode), (file))
 #endif
-int fseek(FILE *file, long offset, int origin);
-long ftell(FILE *file);
-void clearerr(FILE *file);
-void free(void *allocation);
 
 int __get_file_modes(const char *mode, FileMode *modes);
 FILE *fopen(const char *name, const char *mode);

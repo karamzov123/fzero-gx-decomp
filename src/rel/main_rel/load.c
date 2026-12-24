@@ -1,3 +1,6 @@
+#include "dol/av.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
 #include "game/vec3.h"
 #include "game/load_handle.h"
 #include "dolphin/os_address.h"
@@ -18,11 +21,7 @@
 #include "dolphin/ar.h"
 #include "minmax.h"
 
-extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length,
-                           ARQCallback callback);
-extern BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
 
-extern void disc_error_check(void);
 
 /* An ARAM archive: header, entries (12 bytes each) and name table */
 typedef struct ArcHeader {
@@ -51,15 +50,10 @@ typedef struct ArcInfo {
 extern s32 ARCInitHandle(void *header, ArcInfo *info);
 extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
-extern void reset_exec(void);
-extern void timer_slot_start(u32 timer_index);
 extern uintptr_t main_load_stream_buffer[2];
 
 
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void bitmap_load_to_arena(s32 index);
-extern void bitmap_store_images_ptr(u32 index);
-extern void bitmap_load_to_heap(s32 index, s32 heap_id);
 
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];

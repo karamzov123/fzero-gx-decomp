@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
@@ -27,7 +28,6 @@ typedef Vec3 RankingVector;
 
 
 extern void background_set_add_color(void *);
-extern f32 mathutil_sin(u32);
 extern void *car_get_progress(s32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"

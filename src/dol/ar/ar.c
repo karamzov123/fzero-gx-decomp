@@ -1,3 +1,5 @@
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "version.h"
@@ -83,9 +85,7 @@ u32 ARFree(u32 *length) {
 }
 
 
-void OSRegisterVersion(const char *id);
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 #if VERSION == VERSION_PAL
 const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Apr 17 2003 12:33:55 (0x2301) >>";

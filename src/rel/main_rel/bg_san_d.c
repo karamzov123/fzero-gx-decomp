@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/coli_api.h"
@@ -124,7 +125,6 @@ void bg_for_exit_spot_lights(BgForWork *container) {
 #include "game/game_main.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
-extern f32 mathutil_sin(s32);
 
 
 
@@ -217,12 +217,8 @@ void bg_for_queue_green_light(void *context) {
 extern void car_get_road_forward(s32, Vec3 *);
 extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
-extern f32 mathutil_sin(s32);
 
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void av_material_set_blend_override(s32, s32);
-extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
-extern void av_material_reset_blend_override(void);
 extern void gxutil_set_projectionv(f32 *);
 
 static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {

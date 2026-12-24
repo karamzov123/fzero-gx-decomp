@@ -1,9 +1,9 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_uo.c (CRI SFD): the transport of user output. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern void SFBUF_SetUoch(SfdHandle *handle, int buffer, int channel, SfdBufferChannel *config); /* SFBUF_SetUoch */
 
 int SFUO_Init(SfdHandle *handle);
 int SFUO_Finish(SfdHandle *handle);

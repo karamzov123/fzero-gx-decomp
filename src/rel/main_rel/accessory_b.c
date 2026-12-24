@@ -1,3 +1,5 @@
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/bg_lig_api.h"
 #include "font_color.h"
 #include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/perspective.h"
@@ -50,7 +52,6 @@ typedef struct {
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
-extern s32 bitmap_is_loaded(s32 index);
 extern void objput_draw_model(void *obj);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_view_driving(u8);
@@ -62,7 +63,6 @@ extern s8 car_get_count(void);
 extern u8 car_get_port(s32 car_index);
 extern u8 car_get_rank(s32);
 extern f32 car_get_course_gap(u32, s32);
-extern u8 link_get_player_name(u8, void *);
 extern u32 ghost_get_count(void);
 extern u8 *ghost_get_label(u32);
 extern s32 ghost_is_shown(void);

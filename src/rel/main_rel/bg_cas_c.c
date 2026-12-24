@@ -1,3 +1,4 @@
+#include "dol/render.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -51,7 +52,6 @@ extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
-extern void render_apply_clear_color(void);
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);

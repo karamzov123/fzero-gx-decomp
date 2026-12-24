@@ -1,10 +1,10 @@
+#include "sofdec/dct.h"
+#include "sofdec/memcpyd.h"
 #include "types.h"
 #include "sofdec/mpv_tables.h"
 #include "sofdec/mpv_context.h"
 #include "msl/string.h"
 
-extern void DCT_FsriInitScanTbl(const signed char *, signed char *);
-extern void UTY_MemcpyD(u32 *, u32 *, u32);
 
 /* The tables of CRI's mpv_bdec.c. Names from the CC0 MK Deception decomp (sfdcore/mpv/mpv_bdec.c). */
 static const u16 mpvbdec_bitmsk[16] = {

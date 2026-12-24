@@ -1,3 +1,24 @@
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/car_test_b_api.h"
+#include "rel/main_rel/burner_api.h"
+#include "rel/main_rel/bg_for_api.h"
+#include "rel/main_rel/accessory_b_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/ranking_b_api.h"
+#include "rel/main_rel/coli_b_api.h"
+#include "dol/render.h"
+#include "sofdec/adx_lib.h"
+#include "dol/ahx.h"
+#include "dol/sasnd.h"
+#include "dol/lg.h"
+#include "dol/av.h"
+#include "rel/main_rel/camera_c_api.h"
+#include "rel/interview/interview_api.h"
 #include "rel/main_rel/effect_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/background_api.h"
@@ -94,42 +115,19 @@ extern u8 game_menu_ports[4];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void event_exec(void);
-extern void timer_set_main_events_done(void);
-extern void event_exit(void);
 extern s8 camera_set_type(s8, s32);
 extern void camera_reset_viewport(s32);
 extern void camera_manager_destroy(void);
-extern void game_start_prize_message(TaskManager *, TaskManager *);
 extern void game_get_race_state(RaceState *);
-extern void scene_models_load_effects(void);
-extern void scene_models_free_effects(void);
-extern void load_cancel_all(void);
-extern s32 load_is_busy(void);
-extern void load_free_all_slots(void);
-extern void load_mode_bitmaps(s16);
-extern void load_free_mode_bitmaps(s16);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
 extern char *ordinal_get_suffix_for_language(s32, s32);
-extern void light_init_buf(void *);
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void LightMain(void *context);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
-extern void light_set_mask(int);
-extern void FogMain(void *context);
-extern void FogOff(void);
-extern void car_init_models(TaskManager *, TaskManager *, CarLoadEntry *, u32, u32);
-extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern Car *car_get_data(s8);
-extern void burner_init(void);
-extern void burner_exit(void);
-extern void Burner(void *context);
-extern void BurnerDisp(void *context);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u8);
@@ -138,55 +136,28 @@ extern void sound_stream_fade(s32, s16);
 #else
 extern void sound_stream_fade(u32, s32);
 #endif
-extern void debug_text_printf(const char *, ...);
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void fix_camera_set_pose(Vec3 *, Vec3 *, Vec3 *);
 extern s32 game_progress_is_master_class_new(void);
 extern void game_progress_clear_master_class_new(void);
 extern s32 game_progress_is_diamond_cup_new(void);
 extern void game_progress_clear_diamond_cup_new(void);
 extern void get_line_update(void *);
-extern void check_draw_marker_tag(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 sels_get_chara_car(s32);
 extern s16 sels_get_stock_car(s16);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_num(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern s16 sels_get_cup_course(s16, s16);
-extern void bg_win_gx_hide_all(void);
-extern void bg_win_gx_show_ground(void);
-extern void bg_win_gx_show_podium(void);
-extern void bg_win_gx_hide_podium(void);
-extern void bg_win_gx_hide_podium_spot(void);
-extern void StaffRollMain(void *context);
-extern void StaffRollInit(u32, u32, f32);
-extern void StaffRollDisp(void *context);
-extern void car_phys_set_params(CarBody *, MachineParameterRecord *);
-extern void render_claim_clear_color(GXColor color);
-extern void ADXT_SetOutVol(void *, s32);
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void ADXT_AttachAHX(void *, void *, u32);
-extern void SndSendSystemCommand(u16, u32, s16);
-extern void SndSendCommand(u32);
-extern void screen_fade_set_alpha(f32);
-extern void av_material_set_ambient_color(f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);
 extern void GXInitLightDir(LightObj *, f32, f32, f32);
 extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void ADXT_Pause(void *, s32);
-extern void ADXT_Stop(void *);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
 extern s32 camera_is_free_active(void);
 extern void free_camera_update(void);
-extern void free_camera_enable_control(void);
-extern void free_camera_disable_control(void);
 extern void camera_set_wide_pers_level(u8);
 extern void camera_set_view_state(u8, s16);
-extern CameraState *free_camera_get(void);
 extern LiveCamera *live_camera_get(void);
 
 void winning_mode_main(void);
@@ -230,8 +201,6 @@ void winning_debug_control(void);
 void winning_debug_draw(void);
 void winning_reset_result_page(void);
 void winning_draw_results(void);
-void mot_light_calc(void *context);
-void mot_light_disp(void *context);
 void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 

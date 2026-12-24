@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_b_api.h"
 #include "game/race_state.h"
 #include "game/vec3.h"
 #include "game/main_rel/cpu_driver.h"
@@ -55,7 +56,6 @@ extern void game_set_time_limits(s32 context, s32 trigger, s32 gate1_seconds, s3
 extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void game_set_rival_cars(u8 count, u8 *name_src, u8 *code_src, u32 *value_src);
 extern void car_place_on_start_grid_at_speed(f32);
-extern int car_phys_take_damage(void *,f32);
 extern void *car_get_data(s8);
 extern void car_set_override_color(void *,u32);
 extern u32 car_get_flags(int);
@@ -63,7 +63,6 @@ extern void car_place_on_course(void *, f32, f32, f32, f32, int);
 extern void car_init_ranking_without_race(void);
 extern u8 *coli_get_state(void);
 extern void coli_get_road_point(void *,f32,void *);
-extern void car_phys_crash(void *);
 extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
 extern s32 game_is_pause_flag_set(void);

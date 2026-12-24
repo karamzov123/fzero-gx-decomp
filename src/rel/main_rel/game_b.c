@@ -1,3 +1,6 @@
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/mdlload_api.h"
+#include "dol/av.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/load_api.h"
@@ -12,9 +15,6 @@ typedef struct RelocData {
     uintptr_t values[1];
 } RelocData;
 
-extern void *alloc_from_extra_mem_top(uintptr_t size, u32 align);
-extern void *mdlload_texture_list(char *path);
-extern void av_load_free_model_archive(void *model);
 extern void av_load_free_texture_list(void *texture);
 extern s32 DVDConvertPathToEntrynum(char *path);
 extern u32 av_system_flags;

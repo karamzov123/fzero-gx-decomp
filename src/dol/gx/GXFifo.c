@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/gx/GXFunc.h"
 #include <types.h>
@@ -25,7 +26,6 @@ void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr);
 void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr);
 void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark);
 void __GXSaveCPUFifoAux(__GXFifoObj *realFifo);
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 static void GXOverflowHandler(s16 interrupt, OSContext* context) {
 

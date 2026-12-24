@@ -1,3 +1,4 @@
+#include "dolphin/dsp.h"
 #include <types.h>
 #include <dolphin/dsp.h>
 #include <dolphin/os.h>
@@ -6,13 +7,10 @@
 #include <dolphin/types.h>
 #include "dolphin/hw_regs.h"
 
-u32 DSPCheckMailToDSP(void);
 
-u32 DSPCheckMailFromDSP(void);
 
 u32 DSPReadMailFromDSP(void);
 
-void DSPSendMailToDSP(u32 mail);
 
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
 
@@ -259,13 +257,10 @@ typedef struct STRUCT_DSP_TASK_u1 {
     OSTime t_task;
 } DSPTaskInfo_u1;
 
-u32 DSPCheckMailToDSP(void);
 
-u32 DSPCheckMailFromDSP(void);
 
 u32 DSPReadMailFromDSP(void);
 
-void DSPSendMailToDSP(u32 mail);
 
 struct DSPTaskMessages {
     char booting[32];
@@ -287,7 +282,6 @@ struct DSPTaskMessages dsp_task_messages __attribute__((aligned(8))) = {
     "__DSP_add_task() : Added task    : 0x%08X\n",
 };
 
-void __DSP_debug_printf(const char *fmt, ...);
 
 void __DSP_boot_task(DSPTaskInfo_u1 *task) {
 // Hardware or OS state can change asynchronously.

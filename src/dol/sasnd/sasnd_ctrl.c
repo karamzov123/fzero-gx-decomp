@@ -1,24 +1,14 @@
 /* Built with -inline auto,deferred: functions are in reverse source order (as in sasnd_core.c), and SndExecPartEvent
  * inlines SndSetSlotProgram, which comes after it in .text. */
+#include "dol/sasnd.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/ax.h"
 
 extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
-extern void SndUpdateVoiceModDepth(s32, u8);
-extern void SndUpdateVoicePitch(u32);
-extern void SndUpdateVoiceSends(u32);
-extern void SndUpdateVoicePan(u32);
-extern void SndUpdateVoiceVolume(u32);
 #if VERSION == VERSION_PAL
-extern void SndUpdateVoiceSurroundPan(u32);
 #endif
-extern void SndStartLayerVoice(u16 *, u8);
-extern void SndReleaseVoice(u32);
-extern void SndKillVoice(u32);
-extern void SndDetachTrackVoice(u32);
-extern void SndSetFx(u8, u8);
 
 void SndUpdateBankSlots(u16 event, u8 bankIndex);
 s32 SndVoiceDropCallback(AXVPB *object);

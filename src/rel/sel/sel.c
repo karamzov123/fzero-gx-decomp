@@ -1,3 +1,22 @@
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "dol/lg.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "sofdec/adx_lib.h"
+#include "rel/main_rel/accessory_api.h"
+#include "rel/sel/sel_b_api.h"
+#include "rel/sel/record_api.h"
+#include "rel/main_rel/bg_win_b_api.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "rel/main_rel/mdlload_api.h"
+#include "rel/sel/name_entry_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/reset_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/ghost_api.h"
 #include "game/car_map.h"
@@ -71,38 +90,15 @@ extern u8 sel_half_size_views[0x18];
 #include "minmax.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void light_init_buf(void *);
-extern void scene_models_load(u32);
-extern void bitmap_create_heap(int);
-extern void load_mode_bitmaps(s16);
-extern void load_cancel_all(void);
-extern void load_free_all_slots(void);
-extern void load_queue_reset_aram_cursor(void);
-extern void bitmap_cache_open(int, int);
-extern u32 alloc_switch_to_main_heap(void);
 extern u32 load_queue_set_stream_buffer(uintptr_t buffer, u32 size);
-extern u32 load_get_aram_end(void);
 extern void load_queue_set_aram_cursor(u32);
-extern u32 load_queue_call(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
-extern void scene_models_preload(u32);
 extern void bitmap_preload(s32);
 extern void load_queue_reset_stream_buffer(void);
-extern void screen_fade_set_alpha(f32);
-extern void LightMain(void *context);
 extern s16 sels_get_cup_course(s16, s16);
 extern void sels_save_screen_change_time(void);
-extern void event_exec(void);
-extern void timer_set_main_events_done(void);
 extern void sels_update_player_wait(void *);
-extern void event_exit(void);
 extern s32 load_unlock_file(const char *path);
-extern void ADXT_SetOutVol(void *, u32);
-extern void ADXT_Stop(void *);
-extern void bitmap_cache_close(int);
-extern void load_free_mode_bitmaps(s16);
 extern void bitmap_destroy_heap(s32);
-extern void scene_models_free(u32);
 
 /* functions of this file used before their definition */
 void sel_main(void);
@@ -450,25 +446,20 @@ void sel_singlecheck_exit(void);
 void sel_set_screen_after_memcard(u32 flags);
 void sel_set_after_memcard_flag(u32 shift);
 void sel_start_slide(u32 step, u32 start, u32 end, u32 flags);
-extern u8 ax_get_course_index(u8);
 #ifdef __MWERKS__
 extern void game_init_race_state(void *, u32, u32, u32, u32, u32, u32);
 #else
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 #endif
-extern MachineRecord *game_get_machine_records_ptr(void);
 extern void game_set_player_entrants(u8, TitleSlotInfo *);
 
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sels_set_time_limit(s32);
-extern void SelModeDisp(void *context);
 s32 sel_disp_event;
 u32 sel_screen_frame_counter;
 extern void sels_set_player_decision(s16, u32, u32);
 extern u8 sel_secret_course_music;
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
-extern void SelCourseDisp(void *context);
 extern int game_progress_is_course_owned(u8);
 u16 sel_course_decide_frames;
 u8 sel_course_flash_timer;
@@ -488,35 +479,17 @@ RenderView sel_rob_views[4];
 extern void sels_clear_player_state(void *);
 extern void car_map_init_sel(s16 *, s16, CarMapCell *, s16, s16);
 extern void sels_set_machine_records(void *);
-extern void SelCarMapDisp(void *context);
 extern int memcard_get_game_card_serial(s64 *serial);
-extern void sel_show_custom_car_models(void);
 extern s32 memcard_enabled;
 extern int memcard_is_card_inserted(int);
-extern EmbProjection *sels_get_emb_projection(u8);
-extern Car *sels_get_emblem_car_model(u8);
-extern void sel_hide_custom_car_models(void);
-extern void fade_stop(void);
 extern void sels_init_car_color_sets(void);
-extern void SelStartYourEngineDisp(void *context);
 #include "game/game_main.h"
-extern s32 load_is_busy(void);
-extern void SelRecordDisp(void *context);
-extern void record_init(void);
-extern void cmd_code_init(void *value);
 extern u8 sel_record_course_id;
-extern u32 cmd_code_update(void);
-extern u8 record_update(void);
-extern void result_ranking_update_course(u8 *sel, s16 port);
-extern void record_exit(void);
 extern u32 pad_si_types[4];
 extern int car_map_is_car_available(s16, CarMapCell *, s16, s16);
-extern void SelComDisp(void *context);
 extern u32 game_rand_seed;
 extern void sels_set_default_part_colors(s16, s16);
 extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
-extern void load_set_lock_new_slots(u32);
-extern void scene_models_preload_effects(void);
 s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
 SelMachineConfig sel_machine_config;
@@ -533,23 +506,13 @@ extern void sels_set_player_rob_motion(s16, s16, void *, void *, s32, const char
 extern void av_load_init_archive_textures(void *, void *);
 extern void sels_exit_machine_config(void *, void *, void *, void *, void *, void *);
 extern void sels_free_custom_car_models(MachineParts *parts);
-extern void SelMagCardCheckDisp(void *context);
 #include "game/scene_models.h"
-extern void *mdlload_texture_list(void *);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern s16 sels_get_partner_num(s16);
-extern void SelMagCardDataDisp(void *context);
 Rob sel_pilots[4];    /* the mode of each player */
 extern u32 sels_get_time_left(void);
 extern void av_load_free_texture_list(void *);
-extern void SelMagCardBuyDisp(void *context);
-extern void SelMagNameInputDisp(void *context);
-extern void name_entry_init(void *main_manager, void *disp_manager, u8 port);
-extern void name_entry_confirm(void);
-extern s32 name_entry_update(void);
-extern void name_entry_exit(void);
-extern void SelChallengerStandbyDisp(void *context);
 extern u8 link_stub_one(void);
 Rob sel_partner_robs[4][2]; /* and the ones that come with it */
 s32 sel_magcard_load_state;
@@ -561,9 +524,6 @@ extern int link_stub_zero_c(void);
 extern int link_is_state(void);
 #define link_is_state(records) (link_is_state)()
 #endif
-extern void SelChallengerWaitDisp(void *context);
-extern void SelCautionDisp(void *context);
-extern void SelCardAllDisp(void *context);
 extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
 extern void car_load_array(Car *, CarLoadEntry *, s8);
@@ -594,21 +554,13 @@ SelPilotViewLoadState sel_pilot_view_load_states[4];
 extern int custom_memcard_get_last_slot(void);
 extern int memcard_get_result(void);
 extern void custom_memcard_exit(void);
-extern void load_update(void);
-extern void pad_update(void);
-extern void reset_exec(void);
 extern s32 som_is_thread_running(void);
-extern void av_frame_wait_draw_done(void);
-extern u32 load_get_aram_cursor(void);
 void *sel_cust_load_buffer;
 s32 sel_cust_load_is_requested;
 extern s32 memcard_get_probe_result(u32);
 extern u32 memcard_has_succeeded(void);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
-extern void load_game_progress_from_save(void);
 u32 sel_game_data_loaded;
-extern void SelMagCardSucceedDisp(void *context);
-extern void SelSinglecheckDisp(void *context);
 u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;
 

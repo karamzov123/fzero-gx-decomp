@@ -2,7 +2,6 @@
 #include <dolphin/card/CARDPriv.h>
 
 
-s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback callback);
 
 /* --- dol/CARDNet.c --- */
 u16 __CARDVendorID = 0xFFFF;
@@ -31,7 +30,6 @@ s32 CARDGetSerialNo(s32 chan, u64 *serialNo) {
     return __CARDPutControlBlock(card, 0);
 }
 
-extern s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *stat);
 
 #if VERSION == VERSION_PAL
 #define CARDCheckAttr(attr, flag) ((u32)((attr) & (flag)) != 0)

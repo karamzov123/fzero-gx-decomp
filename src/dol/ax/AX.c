@@ -1,4 +1,6 @@
 /* dol/ax is built with the default flags: no per-unit extra_cflags (the five -inline on,noauto units match without it). */
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/ax.h"
 #include "version.h"
 #include <types.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -45,17 +47,11 @@ void AXClearUnreadBytes(void) {
     ax_cleared_bytes_17[0] = 0;
 }
 
-extern void OSRegisterVersion(const char *id);
-extern void __AXAllocInit(void);
-extern void __AXAuxInit(void);
-extern void __AXClInit(void);
 #if VERSION == VERSION_PAL
 extern void __AXOutInit(u32 outputBufferMode);
 #else
 extern void __AXOutInit(void);
 #endif
-extern void __AXSPBInit(void);
-extern void __AXVPBInit(void);
 #if VERSION == VERSION_PAL
 const char *__AXVersion = "<< Dolphin SDK - AX\trelease build: Jul 29 2003 16:15:36 (0x2301) >>";
 #else
@@ -90,12 +86,6 @@ void AXInit(void) {
 }
 #endif
 
-extern void __AXAllocQuit(void);
-extern void __AXVPBQuit(void);
-extern void __AXSPBQuit(void);
-extern void __AXAuxQuit(void);
-extern void __AXClQuit(void);
-extern void __AXOutQuit(void);
 
 void AXQuit(void) {
     __AXAllocQuit();

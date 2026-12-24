@@ -1,3 +1,10 @@
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/bg_cas_c_api.h"
+#include "rel/customize/toolkit_b_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/custom_memcard_api.h"
+#include "rel/customize/customize_api.h"
 #include "rel/main_rel/screen.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
@@ -130,18 +137,14 @@ extern f32 mathutil_sin(s32);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
-extern char *parts_get_name(s16, char *, s16);
 extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void car_draw_main_model(void *, s8, f32);
-extern void parts_set_color_record(void *);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
 extern void camera_setup_view_mtx(CameraState *state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void objput_draw_model(void *);
-extern void emb_projection_draw_preview(void *, f32);
-extern void customize_draw_emblem_paste_view(void *, void *, Vec3, Vec3, S16Vec3, f32, f32);
 extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
@@ -150,18 +153,9 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *, int);
-extern void light_set_mask(int);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern s32 custom_memcard_is_busy(void);
 extern s32 memcard_has_error(void);
-extern void customize_draw_dialog_panel(void);
-extern void custom_memcard_init(void *, void *);
-extern void CustomMemcardMain(void);
-extern void custom_memcard_exit(void);
-extern void custom_memcard_request_save(MachineRecord *, u32);
-extern void customize_draw_dialog_text(s32, const char *);
-extern void customize_draw_dialog_yes_no(void *);
 #include "rel/main_rel/task_manager.h"
 extern void car_free_emblem_models(Car *);
 

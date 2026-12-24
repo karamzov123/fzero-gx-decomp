@@ -1,4 +1,6 @@
 /* Frame loop: GP sync and time-out, frame-buffer swap and the common vertex formats. */
+#include "dolphin/gx/GXInternal.h"
+#include "dol/av.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
@@ -13,21 +15,6 @@
 extern u32 av_system_flags;
 extern u32 av_system_fifo_size;
 
-extern void VISetNextFrameBuffer(void *);
-extern void GXSetDrawDone(void);
-extern void GXGetFifoPtrs(void *, void **, void **);
-extern void GXSetGPFifo(void *);
-extern void GXSetCPUFifo(void *fifo);
-extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
-extern void GXClearVtxDesc(void);
-extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
-extern void *GXSetDrawDoneCallback(void (*)(void));
-extern void *GXGetGPFifo(void);
-extern void *GXGetCPUFifo(void);
-extern void GXSaveCPUFifo(void *fifo);
-extern void GXCopyDisp(void* dest, u8 clear);
-extern void GXSetDrawSync(u16 token);
-extern void gxutil_reset_vtx_desc_cache(void);
 
 void av_frame_set_default_z_alpha(void);
 s32 av_frame_switch_cpu_fifo(void);

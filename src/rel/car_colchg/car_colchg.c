@@ -1,3 +1,9 @@
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "dol/lg.h"
+#include "dol/av.h"
+#include "rel/main_rel/font_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/mode_api.h"
@@ -57,23 +63,10 @@ typedef struct LightObj {
 extern ColorEntry *car_color_lists[];
 
 
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void light_init_buf(void *);
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void event_exec(void);
-extern void timer_set_main_events_done(void);
-extern void event_exit(void);
 extern void car_free_stock_array(void *);
-extern void LightMain(void *context);
-extern void screen_fade_set_alpha(f32);
-extern void av_material_set_ambient_color(f32, f32, f32);
-extern void debug_text_printf(const char *, ...);
-extern void font_make_pad_format(char *, const char *, const char *, const char *);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);
 extern void GXInitLightDir(LightObj *, f32, f32, f32);
@@ -81,7 +74,6 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(LightObj *, int);
-extern void light_set_mask(int);
 extern void car_load_array(void *, CarLoadEntry *, s8);
 
 void colchg_mode_main(void);

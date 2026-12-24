@@ -1,3 +1,5 @@
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/main_rel/accessory_b_api.h"
 #include "types.h"
 #include "game/mode.h"
 #include "game/light.h"
@@ -84,7 +86,6 @@ typedef struct {
     u16 run_count;
 } AxCourseRecord;
 
-extern void CalcSingleLight(void *);
 extern void mathutil_quat_from_two_vecs(void *, void *, void *);
 extern void *av_disp_get_effective_vertices(AvModel *);
 extern void *av_disp_get_effective_header(AvModel *);
@@ -194,13 +195,6 @@ void ax_get_random_parts_and_car(u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, 
 u8 ax_get_course_index(u8 value);
 u8 ax_get_car_number(u8 value);
 void ax_get_dummy_course_record(u8 unused, AxCourseRecord *data);
-void check_reset(void);
-void Check(void *context);
-void CheckDisp(void *context);
-void check_draw_overhead_tags(void);
-void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
-void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
-s8 check_get_car_with_port(s8 car_index);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
    functions (4050C "_vtx" .. 405B8 "WIN_3RD", "accessory.c" at 40530) follow these objects in first-use order. */

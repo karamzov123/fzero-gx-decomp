@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "dol/mathutil.h"
@@ -10,7 +11,6 @@
 
 
 
-extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 
 FixCamera fix_camera_pose;
 

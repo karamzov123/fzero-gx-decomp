@@ -1,13 +1,11 @@
+#include "dol/av.h"
+#include "dol/runtime.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/heap.h"
 #include "msl/math.h"
 
 extern void mathutil_quat_slerp(void *dest, void *from, void *to, f32 t);
-extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
-extern f64 acos(f64 x);
-extern f64 sin(f64 angle);
-extern f64 cos_double(f64 value);
 extern void mathutil_quat_normalize(void *);
 
 void spline_quat_squad_tangent(f32 *out, f32 *prev, f32 *in, f32 *next);

@@ -1,8 +1,8 @@
+#include "sofdec/sfd_lib.h"
+#include "sofdec/mcp_not.h"
 #include "sofdec/sfd_handle.h"
 #include "sofdec/sfh.h"
 
-s32 SFMPS_GetConcatCnt(SfdHandle *handle);
-void *MEM_Copy(void *destination, const void *source, u32 size);
 
 u8 sfd_hds_handle_work[0x20 * sizeof(SFHHandle) + 8] __attribute__((aligned(8)));
 

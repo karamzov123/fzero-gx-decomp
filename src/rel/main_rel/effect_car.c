@@ -1,3 +1,4 @@
+#include "rel/main_rel/bg_common_api.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
 #include "game/main_rel/course_work.h"
@@ -68,7 +69,6 @@ extern void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_norm
 extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
 extern void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_spin_atk(EffectObject *car);
-extern void bg_noise_set_level(f32 level);
 extern void car_get_prev_pos(int, void *);
 #ifdef __MWERKS__
 extern void mathutil_vec_set_len(f32, void *, void *);
@@ -87,7 +87,6 @@ extern void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f
 extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_normal, u32 frames);
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
-extern void car_get_effect_pos(u32 index, Vec3 *out);
 extern s16 effect_spawn_for_car_pool2(void *source);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);

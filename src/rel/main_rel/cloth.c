@@ -1,3 +1,6 @@
+#include "rel/main_rel/_prolog_d_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/camera_c_api.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/av_model.h"
 #include "dolphin/gx/GXStruct.h"
@@ -56,18 +59,8 @@ typedef Vec3 ClothSpinVec;
 #include "game/game_main.h"
 #include "game/game_camera.h"
 
-extern void event_exit(void);
-extern void av_load_free_model_archive(void *);
 extern void av_load_free_texture_list(void *);
-extern void *av_disp_get_effective_vertices(void *);
-extern void *av_disp_get_effective_header(void *);
-extern void debug_text_printf(const char *, ...);
 extern void avline_queue_seg(ClothLineVertex *, ClothLineVertex *);
-extern void *free_camera_get(void);
-extern f32 mathutil_sin(u32);
-extern f32 mathutil_rsqrt_and_sqrt(f32, f32 *);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
 ClothTestModel cloth_test_models[1] __attribute__((aligned(8))) = { { 0x23, "m_fut2" } };
 u32 cloth_unused_u32_one = 1;
 char *cloth_test_mode_names[3] = {

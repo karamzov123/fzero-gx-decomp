@@ -1,3 +1,4 @@
+#include "dol/db.h"
 #include "dolphin/os/OSError.h"
 #include <dolphin/os.h>
 #include "ppc_intrinsics.h"
@@ -6,8 +7,6 @@
 #include <dolphin/os/OSError.h>
 
 
-void DBPrintf(char *format, ...);
-OSErrorHandler OSSetErrorHandler(OSError code, OSErrorHandler handler);
 
 /* Assembly in the original: the SDK's OSCache.c writes the cache, locked-cache and DMA
  * primitives as CodeWarrior asm functions (dcbi/dcbf/dcbst/icbi loops, HID0/HID2/DBAT and DMA SPR access,

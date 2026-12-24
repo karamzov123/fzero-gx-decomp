@@ -1,3 +1,10 @@
+#include "dolphin/os/OSRtc.h"
+#include "rel/main_rel/alloc_api.h"
+#include "dolphin/ar.h"
+#include "dol/mix.h"
+#include "dol/ai.h"
+#include "dolphin/axfx.h"
+#include "rel/main_rel/reset_api.h"
 #include "dolphin/axart.h"
 #include "minmax.h"
 #include "dolphin/os_address.h"
@@ -85,17 +92,11 @@ typedef struct {
     f32 z;
 } TfVec3;
 
-extern u32 OSGetSoundMode(void);
-extern int alloc_get_system_heap(void);
-extern u32 ARAlloc(u32 value);
 extern u32 AXInit(void);
-extern void MIXInit(void);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void ADXM_SetupThrd(void *params);
 extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aram_base);
-extern void AIInit(u8 *stack);
-extern void alloc_switch_to_system_heap(void);
 extern void *sound_axfx_alloc(u32 size);
 extern void sound_axfx_free(void *ptr);
 extern void sound_adx_error_callback(void);
@@ -103,10 +104,7 @@ extern void sound_snd_error_callback(void);
 extern void sound_ax_frame_callback(void);
 extern void sound_command_callback(void);
 extern void sound_send_system_command(u32 bank, u32 command, s32 command_value);
-extern void AXClearUnreadBytes(void);
 extern void AXRegisterCallback(void (*callback)(void));
-extern void AXInitProfile(uintptr_t buffer, u32 count);
-extern void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
 extern void ADXT_Init(void);
 extern void ADXT_SetOutputMono(s32 value);
 extern void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void *object);
@@ -114,9 +112,6 @@ extern void SndSetFxHeap(s32 value);
 extern void SndSetErrorCallback(void (*callback)(s32, u32));
 extern void SndSetCommandCallback(void (*callback)(u32, u32));
 extern void SndUpdate(void);
-extern void MIXUpdateSettings(void);
-extern u32 ARInit(u32 *stack_index_addr, u32 num_entries);
-extern void ARQInit(void);
 extern void sound_send_track_command(s32, u32, s32);
 extern void sound_scene_begin(void);
 extern s32 SndSendCommand(u32 value);
@@ -140,9 +135,7 @@ extern s32 SndFreeBank(u32 bankIndex);
 extern void sound_stream_fade_update(void);
 extern u32 game_is_pause_flag_set(void);
 extern void ADXM_ExecMain(void);
-extern u32 AXGetProfile(void);
 extern void sound_system_restart(void);
-extern void alloc_restore_heap(void);
 extern u32 SndExit(void);
 #if VERSION == VERSION_PAL
 extern void SndSetAreaSizes(s32 *a, s32 *b);
@@ -151,15 +144,11 @@ extern void SndAttachBank(u32 n);
 extern s32 sound_bank_area_sizes[16];
 extern s32 sound_wave_area_sizes[16];
 #endif
-extern u32 ARFree(u32 *length);
 extern void ADXT_SetOutVol(ADXTHandle *adxt, s32 volume);
 extern void ADXT_Stop(ADXTHandle *handle);
-extern s32 reset_is_requested(void);
 extern void ADXT_Destroy(ADXTHandle *adxt);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
-extern void MIXQuit(void);
-extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
 extern s32 game_is_sound_enabled(void);
 extern void sound_update_car_landing_se(void);

@@ -1,3 +1,21 @@
+#include "rel/customize/emblem_api.h"
+#include "rel/customize/emb_paste_editor_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/customize/toolkit_b_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/lg.h"
+#include "rel/main_rel/custom_memcard_api.h"
+#include "rel/main_rel/bg_win_b_api.h"
+#include "rel/main_rel/spline_d_api.h"
+#include "rel/main_rel/mdlload_api.h"
+#include "rel/main_rel/font_api.h"
+#include "dol/render.h"
+#include "rel/car_colchg/car_colchg_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/load_api.h"
@@ -64,25 +82,9 @@
 #define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
 
 /* ---- other TUs (prototypes from their definitions) ---- */
-void emblem_maker_setup(u8 **, TaskManager *, TaskManager *); /* rel/customize/emblem.c */
-void emb_paste_set_event_managers(void *, void *); /* rel/customize/emb_paste_editor.c */
-void av_material_set_ambient_color(f32, f32, f32); /* dol/av/avmaterial.c */
-void scene_models_load(u32); /* rel/main_rel/game_b.c */
-u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
-void light_init_buf(void *); /* rel/main_rel/light.c */
-void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
-void LightMain(void *context); /* rel/main_rel/light.c */
-void emb_paste_clear_event_managers(void); /* rel/customize/emb_paste_editor.c */
-void emblem_maker_clear_event_managers(void); /* rel/customize/emblem.c */
-void timer_clear_unread_flag(void); /* rel/main_rel/_prolog_b.c */
-void event_exit(void); /* rel/main_rel/_prolog_b.c */
-void scene_models_free(u32); /* rel/main_rel/game_b.c */
 s32 load_unlock_file(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
 void sprite_draw_text_in_frame(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
-void CustomizeMemcardDisp(void *context); /* rel/customize/toolkit_b.c */
-s32 sync_game_progress_save(void); /* rel/main_rel/spline_c.c */
-void CD_PartsShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
 s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
@@ -93,18 +95,6 @@ s16 parts_get_part_of_kind(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_count_of_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 car_is_owned(s16); /* rel/main_rel/car.c */
 void game_progress_get_item(s16, void *); /* rel/main_rel/spline_d.c */
-void customize_main_noop(void); /* rel/customize/toolkit_b.c */
-void event_exec(void); /* rel/main_rel/_prolog_b.c */
-void timer_set_main_events_done(void); /* rel/main_rel/_prolog_b.c */
-void screen_fade_set_alpha(f32); /* dol/lg/lg_view.c */
-void custom_memcard_exit(void); /* rel/main_rel/custom_memcard.c */
-void custom_memcard_init(void *, void *); /* rel/main_rel/custom_memcard.c */
-void CD_PartsSelDisp(void *context); /* rel/customize/toolkit_b.c */
-void CD_ColChgDisp(void *context); /* rel/customize/toolkit_b.c */
-void CD_FZCarSelDisp(void *context); /* rel/customize/toolkit_b.c */
-void CD_SaveNoSel(void *context); /* rel/customize/toolkit_b.c */
-void CD_ShopTopDisp(void *context); /* rel/customize/toolkit_b.c */
-void CustomizeTopDisp(void *context); /* rel/customize/toolkit_b.c */
 #ifdef __MWERKS__
 s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 #else
@@ -115,29 +105,18 @@ s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
 s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 void * car_load_emblem_models(void *, s16); /* rel/main_rel/car.c */
 void car_free_emblem_models(void *); /* rel/main_rel/car.c */
-void emb_paste_set_garage_slot(u8, u8, void *); /* rel/customize/emb_paste_editor.c */
 void fix_camera_init(void *camera, f32 aspect);
 void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
 void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
 void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
 void car_free(void *); /* rel/main_rel/car.c */
-void cmd_code_init(void *); /* rel/main_rel/bg_win.c */
-s32 av_frame_wait_draw_done(void); /* dol/av/avframe.c */
-void game_progress_add_ax_cars_to_shop(void); /* rel/main_rel/spline_d.c */
-void game_progress_add_ax_parts_to_shop(void); /* rel/main_rel/spline_d.c */
-void game_progress_add_non_ax_cars_to_shop(void); /* rel/main_rel/spline_d.c */
-void game_progress_add_non_ax_parts_to_shop(void); /* rel/main_rel/spline_d.c */
 int game_progress_is_course_in_shop(u8); /* rel/main_rel/spline_d.c (defined returning u32) */
-void game_progress_set_course_new(u32); /* rel/main_rel/spline_d.c */
 void game_progress_add_course_to_shop(u32); /* rel/main_rel/spline_d.c */
 void game_progress_add_part_to_shop(s16); /* rel/main_rel/spline_d.c */
-void game_progress_set_music_new(s32); /* rel/main_rel/spline_d.c */
 void game_progress_add_music_to_shop(s32); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
-u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #else
-u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #endif
 #ifdef __MWERKS__
 s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
@@ -145,63 +124,29 @@ s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returnin
 int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif
 void FixCameraExec(void *context); /* rel/main_rel/bg_for.c */
-void game_progress_clear_new_parts(void); /* rel/main_rel/spline_d.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_flags(s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
-void * mdlload_texture_list(void *); /* rel/main_rel/mdlload.c */
 void parts_set_color_record(void *); /* rel/main_rel/bg_aur_b.c */
 #ifdef __MWERKS__
 void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 #else
 void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 #endif
-void font_begin_highlight_bounds(void); /* rel/main_rel/font.c */
-void font_set_add_color(GXColor); /* rel/main_rel/font.c */
-void font_draw_highlight(GXColor, f32, f32); /* rel/main_rel/font.c */
 void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 void sprite_set_offset(s32, s32); /* rel/main_rel/sprite.c */
 void sprite_set_alpha_scale(f32); /* rel/main_rel/sprite.c */
-void custom_memcard_request_load(void *, s32); /* rel/main_rel/custom_memcard.c */
-void custom_memcard_request_save(void *, s32); /* rel/main_rel/custom_memcard.c */
-void emb_paste_init(void); /* rel/customize/emb_paste_editor.c */
-void emb_paste_main(void); /* rel/customize/emb_paste_editor.c */
-void emb_paste_exit(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_topmenu_init(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_topmenu_main(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_topmenu_exit(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_menu_init(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_menu_main(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_menu_exit(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_pro_init(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_pro_main(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_pro_exit(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_mem_init(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_mem_main(void); /* rel/customize/emb_paste_editor.c */
-void customize_emb_mem_exit(void); /* rel/customize/emb_paste_editor.c */
-void emblem_maker_init(void); /* rel/customize/emblem.c */
-void emblem_maker_exit(void); /* rel/customize/emblem.c */
-void emblem_maker_main(void); /* rel/customize/emblem.c */
-s32 custom_memcard_is_busy(void); /* rel/main_rel/custom_memcard.c */
-void custom_memcard_request_game_save(void); /* rel/main_rel/custom_memcard.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 car_load_from_archive(s32, s32, s32, void *); /* rel/main_rel/car.c */
-void CD_ItemShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
 s32 game_progress_is_item_owned(s16); /* rel/main_rel/spline_d.c */
-void game_progress_set_item_owned(s16); /* rel/main_rel/spline_d.c */
-void game_progress_clear_item_new(s16); /* rel/main_rel/spline_d.c */
-void game_progress_clear_new_items(void); /* rel/main_rel/spline_d.c */
 void game_progress_set_part_owned(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_color_byte(u32, s16); /* rel/main_rel/bg_aur_b.c */
 void parts_set_color_byte(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
-void CD_CarShopDisp(void *context); /* rel/customize/toolkit_b.c */
 void car_map_init_car_shop(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
 s16 car_get_cost(s16); /* rel/main_rel/car.c */
 void game_progress_set_car_owned(s16); /* rel/main_rel/spline_d.c */
-void game_progress_clear_new_cars(void); /* rel/main_rel/spline_d.c */
-extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 
 /* ---- the TU's .bss ---- */
 extern s32 customize_garage_save_requested;
@@ -352,10 +297,8 @@ extern MenuEntry customize_garage_menu_entries[4];
 
 /* ---- this TU's functions ---- */
 void customize_set_parts_from_garage_slot(s16 garage_slot, s32 check_owned);
-void _prolog(void);
 void customize_mode_main(void);
 void customize_mode_draw(void);
-void _epilog(void);
 s32 customize_mark_garage_slot_stock(s16 *index);
 s32 customize_mark_garage_slot_custom(s16 *index);
 s32 customize_mark_garage_slot_empty(s16 *index);

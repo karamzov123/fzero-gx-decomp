@@ -1,13 +1,10 @@
 /* MSL mem.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "dol/runtime.h"
 #include "types.h"
 
-extern void __copy_longs_unaligned(void *destination, const void *source, size_t count);
 
-extern void __copy_longs_rev_unaligned(void *destination, const void *source, size_t count);
 
-extern void __copy_longs_aligned(void *destination, const void *source, size_t count);
 
-extern void __copy_longs_rev_aligned(void *destination, const void *source, size_t count);
 
 void *memmove(void *dst, const void *src, size_t n) {
     const char *csrc;

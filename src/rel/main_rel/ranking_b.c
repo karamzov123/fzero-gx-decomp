@@ -1,3 +1,8 @@
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/font_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
@@ -11,7 +16,6 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern void alloc_recreate_main_heap(void);
 #include "game/mode.h"
 #include "font_color.h"
 #include "rel/main_rel/background_api.h"
@@ -23,13 +27,8 @@ extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void event_finish_current(void);
-extern void bitmap_cache_setup(int index, int flag);
 
 
-extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-extern void bitmap_free_keep_heap(s16 value);
-extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
 
 extern CreditLine staff_credit_lines_gx[];
@@ -131,25 +130,18 @@ void StaffRollStop(void) {
 
 #include "font.h"
 
-extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void event_finish_current(void);
-extern void bitmap_cache_setup(int index, int flag);
 
 
-extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-extern void bitmap_free_keep_heap(s16 value);
-extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
 
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void font_printf_fit_width(f32,const char*,...);
 void StaffRollDispScroll(void) {
     f32 scroll_y;
     StaffRollLine *first_line;
@@ -291,20 +283,14 @@ font_set_color(line->color);
 
 #include "font.h"
 
-extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void event_finish_current(void);
-extern void bitmap_cache_setup(int index, int flag);
 
 
-extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-extern void bitmap_free_keep_heap(s16 value);
-extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
 
 

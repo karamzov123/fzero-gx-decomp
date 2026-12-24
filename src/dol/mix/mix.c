@@ -1,8 +1,7 @@
+#include "dol/ai.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "types.h"
 #include "dolphin/ax.h"
-extern void AISetStreamVolLeft(u8 vol);
-extern void AISetStreamVolRight(u8 vol);
 
 
 u32 __MIXSoundMode;

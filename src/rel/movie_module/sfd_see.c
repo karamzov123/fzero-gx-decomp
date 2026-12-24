@@ -1,11 +1,10 @@
+#include "sofdec/sfd_lib.h"
+#include "sofdec/muldiv.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_see.c (CRI SFD): the byte rate that a seek uses. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-extern int SFCON_IsEndcodeSkip(SfdHandle *handle); /* SFCON_IsEndcodeSkip */
-extern int SFHDS_GetMuxVerNum(SfdHandle *handle);
-extern int UTY_MulDiv(int value, int multiplier, int divisor);
 
 void SFSEE_InitHn(SfdSeekState *state) {
     state->work = 0;

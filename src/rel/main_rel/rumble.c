@@ -1,9 +1,8 @@
+#include "dolphin/pad.h"
 #include "types.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
 
-extern void PADControlAllMotors(u32 *);
-extern void PADControlMotor(int index, int value);
 #include "game/game_main.h"
 #include "rel/main_rel/car_api.h"
 

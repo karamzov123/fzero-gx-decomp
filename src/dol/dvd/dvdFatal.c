@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "dolphin/card/CARDPriv.h"
 #include "msl/string.h"
 #include "types.h"
@@ -9,7 +10,6 @@
 extern u32 ErrorCode2Num(u32);
 extern void *__OSLockSramEx(void);
 
-void __DVDStoreErrorCode(u32 error);
 
 /* --- dol/dvdidutils.c --- */
 BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);

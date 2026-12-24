@@ -1,3 +1,7 @@
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/dvd.h"
+#include "dolphin/os/OSAlarm.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSCache.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os_address.h"
@@ -12,8 +16,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 #include "msl/string.h"
-extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
-extern void __DVDPrintFatalMessage(void);
 extern void __fstLoad(void);
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
@@ -72,21 +74,9 @@ volatile BOOL PauseFlag; /* fzgx-allow: S2 SDK asynchronous state */
 OSBootInfo *bootInfo;
 DVDDiskID *IDShouldBe;
 DVDCommandBlock *executing;
-extern void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context);
 typedef DVDCommandBlock CommandBlock;
 
-void __DVDFSInit(void);
-void __DVDInitWA(void);
-void __DVDClearWaitingQueue(void);
-BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock *block);
-DVDCommandBlock *__DVDPopWaitingQueue(void);
-BOOL __DVDCheckWaitingQueue(void);
-BOOL __DVDDequeueWaitingQueue(DVDCommandBlock *block);
-void __DVDStoreErrorCode(u32 error);
 BOOL DVDCompareDiskID(const DVDDiskID *id1, const DVDDiskID *id2);
-void OSCreateAlarm(OSAlarm *alarm);
-void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
-void OSRegisterVersion(const char *id);
 BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
@@ -1316,7 +1306,6 @@ void __DVDPrepareResetAsync(DVDCBCallback callback) {
 }
 
 #if VERSION == VERSION_PAL
-BOOL __DVDLowTestAlarm(OSAlarm *alarm);
 
 BOOL __DVDTestAlarm(OSAlarm *alarm) {
     if (alarm == &ResetAlarm) {

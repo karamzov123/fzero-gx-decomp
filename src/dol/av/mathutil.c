@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "minmax.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -28,8 +29,6 @@ f32 mathutil_atan_table[8192] = {
 extern void mathutil_mtxA_translate_neg(Vec3 *value);
 extern void mathutil_mtxA_tf_vec(void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
-extern f64 sin(f64);
-extern f64 acos(f64);
 extern s16 mathutil_atan(f32);
 #ifdef __MWERKS__ /* entry points inside the asm functions below */
 void _return_zero(void);

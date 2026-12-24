@@ -1,6 +1,6 @@
+#include "dol/mix.h"
 #include "dolphin/axart.h"
 
-extern u32 MIXGetSoundMode(void);
 
 static u8 __AXART3DPan[360] = {
     64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,

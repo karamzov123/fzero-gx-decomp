@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "font.h"
@@ -10,8 +11,6 @@
 #include "game/font_info.h"
 #include "font_color.h"
 #include "rel/main_rel/sprite_api.h"
-extern char *strchr(const char *, int);
-extern char *strrchr(const char *, int);
 extern void debug_print_set_font_color(u32 color_code);
 
 /* .data 0x35990..0x359D8 (string literals from debug_print_puts follow at 0x359A0..0x359D8) */

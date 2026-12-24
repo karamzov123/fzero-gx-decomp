@@ -1,3 +1,6 @@
+#include "sofdec/adx_lib.h"
+#include "sofdec/sj.h"
+#include "sofdec/mcp_not.h"
 #include "sofdec/sfd_handle.h"
 
 typedef struct SfdLibraryConfig {
@@ -7,10 +10,6 @@ typedef struct SfdLibraryConfig {
 
 extern const intptr_t SFPLY_cond_dfl[102];
 
-void ADXM_Unlock(void);
-void ADXM_Lock(void);
-void SJRBF_Finish(void);
-void SJRBF_Init(void);
 void SFBUF_Finish(int *work);
 void SFBUF_Init(int *work);
 void SFHDS_Finish(void);
@@ -22,7 +21,6 @@ void SFTIM_Finish(SfdTimerLibraryWork *work);
 int SFTRN_Finish(SfdTransportRegistry *registry);
 int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
 void UTY_MemsetDword(void *destination, u32 value, u32 count);
-void *MEM_Copy(void *destination, const void *source, u32 size);
 
 const char sfd_version_string[] = "\nCRI SFD/GC Ver.1.852 Build:May  9 2003 15:19:20\n\0"
                                  "Append: MW2407 GC05Sep2002Patch3\n";

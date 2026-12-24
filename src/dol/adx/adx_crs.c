@@ -1,16 +1,15 @@
+#include "sofdec/svm.h"
 #include "types.h"
 
 
 /* --- dol/ADXCRS_Unlock.c --- */
 /* --- dol/ADXCRS_Unlock.c --- */
-extern void SVM_Unlock(void);
 
 void ADXCRS_Unlock(void) {
     SVM_Unlock();
 }
 
 /* --- dol/ADXCRS_Lock.c --- */
-extern void SVM_Lock(void);
 
 void ADXCRS_Lock(void) {
     SVM_Lock();

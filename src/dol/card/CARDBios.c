@@ -1,3 +1,6 @@
+#include "dolphin/os/OSAlarm.h"
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/dsp.h"
 #include "dolphin/card.h"
 #include "dolphin/card/CARDPriv.h"
 #include "dolphin/exi.h"
@@ -17,8 +20,6 @@ CARDControl __CARDBlock[2];
 DVDDiskID __CARDDiskNone;
 u16 __CARDEncode;
 
-void OSCancelAlarm(OSAlarm *alarm);
-void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void __CARDTxHandler(s32 chan, OSContext *context);
 void __CARDUnlockedHandler(s32 chan, OSContext *context);
 s32 __CARDReadStatus(s32 chan, u8 *status);
@@ -193,11 +194,9 @@ void TimeoutHandler(OSAlarm *alarm, OSContext *context) {
     }
 }
 
-void OSCancelAlarm(OSAlarm *alarm);
 
 s32 Retry(s32 chan);
 
-void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 
 void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 
@@ -292,9 +291,7 @@ void UnlockedCallback(s32 chan, s32 result) {
     }
 }
 
-void OSCancelAlarm(OSAlarm *alarm);
 
-void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 
 void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 
@@ -431,11 +428,6 @@ OSResetFunctionInfo card_reset_function_info = {
     NULL,
     NULL,
 };
-extern u16 OSGetFontEncode(void);
-extern void OSRegisterVersion(const char *);
-extern void DSPInit(void);
-extern void OSInitAlarm(void);
-extern void OSCreateAlarm(OSAlarm *);
 
 void CARDInit(void) {
     int chan;

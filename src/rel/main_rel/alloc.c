@@ -1,3 +1,7 @@
+#include "dolphin/os/OSInternal.h"
+#include "dol/av.h"
+#include "dol/lg.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "types.h"
 #include "dolphin/os/OSArena.h"
 #include "msl/string.h"
@@ -9,26 +13,18 @@
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/objput_api.h"
 
-extern void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line);
 u32 alloc_pause_wait_frames[2];
-extern void *av_copy_memset_lc(void *dst, u32 value, u32 size);
 s32 game_is_replay_enabled(void);
 void game_get_race_state(RaceState *);
-extern void screen_fade_set_alpha(f32);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
 extern void fade_set_transparent(void);
 extern void fade_ctrl(void *context);
 extern void fade_ctrl_free_func(FadeWork *, u32);
 extern void event_set_free_func(s32, void (*)(FadeWork *, u32));
-extern void screen_fade_set_color(GXColor color);
 extern void event_finish_current(void);
 
 
-extern long OSGetHeapSize(int heap);
-extern void *OSAllocFromHeapFileLine(int heap, s32 size, const char *file, int line);
-extern void bitmap_free_and_reset_sprites(int index);
-extern void av_disp_clear_mtx_buffers(void);
 extern void **av_disp_alloc_mtx_buffers(u32 count, s32 useArena);
 extern uintptr_t av_system_extra_mem_top;
 extern uintptr_t av_system_extra_mem_bottom;

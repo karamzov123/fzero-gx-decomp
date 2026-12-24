@@ -1,4 +1,6 @@
 /* dol/perf is built with the default flags: no per-unit extra_cflags. */
+#include "dolphin/os/OSInternal.h"
+#include "dol/perf.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -104,13 +106,11 @@ u8 perf_sampling_alarm[40];
 
 extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
 extern void GXClearGPMetric(void);
-extern void OSRegisterVersion(const char *);
 extern void GXSetDrawSyncCallback(void (*func)(u32));
 extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
 extern void OSSetPeriodicAlarm(void *, u64, u64, void (*)(void));
 extern void OSCancelAlarm(void *);
-extern void __PERFDrawInit(void (*callback)(void));
 
 void PERFGetAllMemMetrics(PerfEntry *s, u32 i);
 void PERFTokenCallback(u32 token);

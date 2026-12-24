@@ -1,7 +1,6 @@
+#include "dol/runtime.h"
 #include "types.h"
 
-extern void *malloc(unsigned long size);
-extern void free(void *allocation);
 extern u8 __lower_map[256];
 
 void __begin_critical_region(int region);

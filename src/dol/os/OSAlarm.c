@@ -1,9 +1,10 @@
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os/OSThread.h"
+#include "dolphin/dvd.h"
 #include "dolphin/base/PPCArch.h"
 #include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
-extern void OSLoadContext(OSContext *context);
-extern void __OSReschedule(void);
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -20,7 +21,6 @@ struct OSAlarmQueue {
 } AlarmQueue;
 
 #if VERSION == VERSION_PAL
-BOOL __DVDTestAlarm(OSAlarm *alarm);
 static BOOL OnReset_OSAlarm(BOOL final);
 
 static OSResetFunctionInfo ResetFunctionInfo_OSAlarm = {OnReset_OSAlarm, 0xFFFFFFFF, NULL, NULL};

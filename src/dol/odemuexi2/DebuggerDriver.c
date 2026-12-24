@@ -148,7 +148,6 @@ u32 DBQueryData(void) {
     return db_exi2_recv_size;
 }
 
-extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void DBGHandler(s32 interrupt, void *context);
 void MWCallback(void);
 

@@ -1,3 +1,5 @@
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/os/OSInterrupt.h"
 #include <types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -10,8 +12,6 @@ typedef void (*AISCallback)(u32 count);
 typedef void (*AIDCallback)();
 
 
-void OSRegisterVersion(const char *id);
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void __AI_SRC_INIT(void);
 void __AICallbackStackSwitch(register AIDCallback cb);
 

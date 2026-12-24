@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dol/av.h"
 #include "dol/gx_state_cache.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -15,11 +16,7 @@ typedef f32 Mtx44[4][4];
 #include "mathutil_data.h"
 
 s32 boot_picture_busy_wait(void);
-extern void av_frame_begin(void);
-extern s32 av_frame_wait_draw_done(void);
-extern void av_frame_show_buffer(void);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void gxutil_reset_vtx_desc_cache(void);
 extern void GXSetTevColor(s32, GXColor);
 extern void GXSetFog(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
 extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far);

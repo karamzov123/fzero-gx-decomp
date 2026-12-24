@@ -1,10 +1,6 @@
+#include "sofdec/memsetd.h"
 #include "sofdec/mps.h"
 
-extern void UTY_MemsetDword(u32 *dst, u32 value, u32 count);
-extern void mps_dec_init_noop(void);
-extern void mps_get_init_noop(void);
-extern void mps_dec_finish_noop(void);
-extern void mps_get_finish_noop(void);
 extern const char mps_version_string[];
 
 MpsHandle *mps_last_handle = 0;

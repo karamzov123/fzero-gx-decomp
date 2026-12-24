@@ -1,3 +1,4 @@
+#include "rel/main_rel/alloc_api.h"
 #include "version.h"
 #include "game/rel_module.h"
 #include "msl/stdio.h"
@@ -5,7 +6,6 @@
 #include "rel/main_rel/globals.h"
 
 
-extern u32 alloc_recreate_main_heap(void);
 
 char *rel_loader_module_names[18] = {
     "advertise", "sel", "", "option", "test", "customize", "car_colchg", "acsetup", "movie",

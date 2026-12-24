@@ -1,3 +1,4 @@
+#include "rel/main_rel/alloc_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/game_progress.h"
@@ -12,7 +13,6 @@
 #include "rel/main_rel/rank_entries.h"
 #include "rel/main_rel/credit_line.h"
 
-extern void alloc_recreate_main_heap(void);
 #include "game/mode.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"

@@ -1,3 +1,8 @@
+#include "rel/main_rel/_prolog_d_api.h"
+#include "dol/runtime.h"
+#include "dol/render.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/scene_models.h"
 #include "types.h"
@@ -30,7 +35,6 @@
 #include "game/language.h"
 
 
-extern TaskNode *event_finish_current(void);
 extern void *av_copy_memset_lc(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
@@ -342,8 +346,6 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 /* fzgx:begin title_name_entry_line_task */
 
 #include "dol/boot_picture.h"
-extern char *strncat(char *, const char *, size_t);
-extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
     case 0:
@@ -1064,7 +1066,6 @@ static void name_entry_set_name_if_empty(void) {
         title_name_entry_work->letter_index = i;
     }
 }
-extern void scene_models_load(u32);
 extern void title_name_entry_line_task(NameEntryLine *line);
 extern void title_name_entry_main_task(void *context);
 extern void title_name_entry_disp_main_task(void *context);
@@ -1149,7 +1150,6 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
 
 
 
-extern s32 name_entry_censor_name(u8 *);
 
 s32 title_name_entry_update(void) {
     s32 bit;
@@ -1193,7 +1193,6 @@ s32 title_name_entry_update(void) {
 /* fzgx:end title_name_entry_update */
 
 /* fzgx:begin title_name_entry_exit */
-extern void scene_models_free(int value);
 void title_name_entry_exit(void) {
     title_name_entry_closing = 1;
     event_set_manager(title_name_entry_work->main_manager);

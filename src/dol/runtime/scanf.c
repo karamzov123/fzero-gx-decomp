@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/ctype.h"
 #include "runtime/va_list.h"
@@ -61,12 +62,8 @@ int mbtowc(wchar_t *pwc, const char *s, size_t n);
 extern f128 __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
 
-extern unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
-                     int *chars_scanned, int *negative, int *overflow);
 
-extern unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, int, int), void *read_context, int *chars_scanned, int *negative, int *overflow);
 
-void exit(int);
 const char *parse_format_scanf(const char *format_string, scan_format *format);
 
 int vsscanf(const char *s, const char *format, va_list arg);

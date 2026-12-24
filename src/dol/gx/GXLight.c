@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
@@ -19,7 +20,6 @@ struct __GXLightObjInt_struct {
     f32 ldir[3];
 };
 
-extern f32 cosf(f32);
 
 void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     f32 a0, a1, a2;

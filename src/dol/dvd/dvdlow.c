@@ -1,11 +1,8 @@
+#include "dolphin/os/OSAlarm.h"
 #include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
-extern void OSCreateAlarm(OSAlarm *alarm);
-extern void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
-extern void OSInitAlarm(void);
-extern void OSCancelAlarm(OSAlarm *alarm);
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/dvd.h>

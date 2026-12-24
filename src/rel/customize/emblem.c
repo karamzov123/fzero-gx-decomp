@@ -1,3 +1,11 @@
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/custom_memcard_api.h"
+#include "dol/lg.h"
+#include "rel/customize/toolkit_api.h"
+#include "rel/customize/editor_api.h"
+#include "rel/customize/editor_b_api.h"
+#include "rel/customize/emb_memcard_api.h"
+#include "rel/customize/emblem_canvas_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "game/load_handle.h"
@@ -28,30 +36,6 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "minmax.h"
-extern void fade_clear_active(void);
-extern void custom_memcard_start_garage_load(void);
-extern s32 custom_memcard_is_garage_loading(void);
-extern s32 custom_memcard_update_garage_load(void);
-extern void screen_fade_set_alpha(f32);
-extern void toolkit_init(void);
-extern void toolkit_update(void);
-extern void toolkit_draw(s16);
-extern void toolkit_exit(void);
-extern u8 toolkit_get_tool(void);
-extern u8 toolkit_is_selecting(void);
-extern void toolkit_cycle_pen_size(void);
-extern void customize_editor_init(void);
-extern void customize_editor_free_previews(void);
-extern void customize_editor_update(void);
-extern void customize_editor_draw_window(s16);
-extern void color_picker_init(void);
-extern void color_picker_update(void);
-extern void color_picker_set_color(GXColor);
-extern GXColor color_picker_get_color(void);
-extern void color_picker_use_custom_color(void);
-extern void color_picker_draw(s16);
-extern void emb_memcard_draw(void);
-extern void emblem_canvas_init(u16, u16, u8, u32);
 
 void emblem_maker_calc(void *context);
 void emblem_maker_disp(void *context);

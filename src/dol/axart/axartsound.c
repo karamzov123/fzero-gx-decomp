@@ -1,3 +1,4 @@
+#include "dol/mix.h"
 #include "version.h"
 #include "dolphin/axart.h"
 
@@ -5,11 +6,6 @@
 extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
 extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);
 extern void AXSetVoiceSrcRatio(AXVPB *voice, f32 ratio);
-extern void MIXSetInput(AXVPB *voice, s32 input);
-extern void MIXSetAuxA(AXVPB *voice, s32 auxA);
-extern void MIXSetAuxB(AXVPB *voice, s32 auxB);
-extern void MIXSetPan(AXVPB *voice, u32 pan);
-extern void MIXSetSPan(AXVPB *voice, u32 span);
 
 /* The first library passes the aux attenuations on in 16.16 fixed point; the PAL one scales them. */
 #define AUX_VOLUME(atten) VERSION_SELECT(atten, (atten) >> 16, atten)

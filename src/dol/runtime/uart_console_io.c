@@ -1,3 +1,5 @@
+#include "dolphin/exi.h"
+#include "dol/trk.h"
 #include "types.h"
 #include "msl/file_callbacks.h"
 
@@ -8,9 +10,6 @@
 /* --- dol/__write_console.c --- */
 extern u32 OSGetConsoleType(void);
 s32 uart_console_initialized __attribute__((aligned(8)));
-extern s32 InitializeUART(u32 baud_rate);
-extern s32 WriteUARTN(const void *buf, unsigned long len);
-extern s32 __TRK_write_console(void *handle, void *buffer, size_t *count, void *idle);
 
 static int __init_uart_console(void);
 

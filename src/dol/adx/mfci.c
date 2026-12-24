@@ -1,3 +1,5 @@
+#include "dol/runtime.h"
+#include "sofdec/svm.h"
 #include "msl/stdio.h"
 #include "dol/mfci.h"
 
@@ -34,8 +36,6 @@ static char sMfCiErrorMessage[300];
 static MfCiObject sMfCiHandles[MFCI_MAX_HANDLES];
 
 #include "msl/string.h"
-unsigned long strtoul(const char *str, char **endptr, int base);
-void SVM_Lock(void);
 
 
 
@@ -120,7 +120,6 @@ static unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
 }
 
 
-void SVM_Unlock(void);
 
 int mfCiGetNumTr(void *object) {
     const MfCiObject *handle = object;

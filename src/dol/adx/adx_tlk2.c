@@ -1,12 +1,11 @@
 /* ADXT_StartFname. In retail it calls ADXT_Stop, which every adx_tlk.c caller inlines under the library's -inline
  * auto: so it was compiled in a translation unit of its own, after adx_tlk.c (its message is the last string of the
  * adx_tlk .rodata range, and it owns no data). */
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
 
-extern void ADXERR_CallErrFunc1(const char *message);
-void ADXT_Stop(ADXTHandle *handle);
 
 void ADXT_StartFname(ADXTHandle *adxt, char *filename) {
     if (adxt == 0 || filename == 0) {

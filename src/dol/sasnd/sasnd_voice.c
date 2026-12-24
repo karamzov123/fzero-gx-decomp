@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (SndKillVoices inlines SndKillVoice). */
+#include "dolphin/ax.h"
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
@@ -122,8 +123,6 @@ extern void AXARTRemoveSound(void *);
 extern void SndUpdateMatchingVoices(u16, u32);
 extern void SndExecPartEvent(u32);
 extern void SndReleaseAllTracks(void);
-extern u32 AXGetMode(void);
-extern void AXSetMode(u32);
 extern u32 MIXGetSoundMode(void);
 extern void MIXSetSoundMode(u32);
 extern void SndUpdateTargetVoices(u16);

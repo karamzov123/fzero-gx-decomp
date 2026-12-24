@@ -1,3 +1,6 @@
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/driver_b_api.h"
+#include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "ppc_intrinsics.h"
@@ -34,23 +37,10 @@ typedef signed char s8;
 
 /* efb_peek_read */
 
-extern void GXPeekZ(u16 x, u16 y, u32* z);
-extern void GXPokeAlphaRead(u32 mode);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
-extern void draw2d_begin(void);
-extern void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void draw2d_end(void);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
-extern void GXPeekARGB(u16 x, u16 y, u32 *color);
-void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
-void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
-void hud_draw_speed_split(s32 car_index, s32 x, s32 y);
-void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);
-void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
-void hud_draw_player_number(s32 car_index, s32 x, s32 y);
 u32 efb_peek_is_enabled(void);
 u16* efb_peek_get_x_ptr(void);
 u8* efb_peek_get_y_ptr(void);
@@ -69,7 +59,6 @@ u8* efb_peek_get_blue_ptr(void);
 void efb_peek_read(void);
 void efb_peek_draw(void);
 
-extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
 
 EfbPeekState efb_peek_state = {
     0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}

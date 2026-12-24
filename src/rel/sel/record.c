@@ -1,3 +1,8 @@
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/spline_d_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/render.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dolphin/gx/GXStruct.h"
@@ -21,29 +26,18 @@
 #include "rel/sel/name_entry.h"
 #include "font.h"
 extern u8 memcard_get_busy_slots(void);
-extern void result_ranking_reload(void *);
 #include "game/pad.h"
 extern GamePad pad_buttons[4];
-extern void result_ranking_update(void *, s16);
 extern u8 result_mode;
 extern s32 game_progress_is_course_owned(u8);
-extern void result_list_set_page_rows(u8);
-extern void result_ranking_init(void);
-extern void result_ranking_exit(void);
 #include "game/game_main.h"
 #include "font_color.h"
 #include "rel/main_rel/ranking_api.h"
-extern void font_begin_highlight_bounds(void);
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
-extern void game_progress_init_course_records(u32, u32, void *);
 extern int memcard_is_card_inserted(int);
-extern void sync_game_progress_save(void);
 extern void memcard_make_file_comment(int, void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern void GXSetTevColor(s32 id, GXColor color);
-extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
-extern void font_draw_highlight(GXColor color, f32 z, f32 ofs);
-extern void font_set_add_color(GXColor);
 
 #if VERSION == VERSION_JPN
 static

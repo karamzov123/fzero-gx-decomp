@@ -1,3 +1,5 @@
+#include "rel/main_rel/bg_cas_b_api.h"
+#include "dol/av.h"
 #include "dol/av_model.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
@@ -9,11 +11,8 @@
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_big_update_waters(void);
-extern void bg_big_init_waters(void **, u8);
 struct MaterialCallbackArg;
 extern void bg_big_setup_water_tev(struct MaterialCallbackArg *state);
-extern void bg_big_activate_water(u8);
 
 #include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/background_api.h"
@@ -74,7 +73,6 @@ void bg_big_update(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_big_deactivate_water(u8 value);
 extern void bg_big_exit_dummy(BgBigWork *work);
 
 // Big Blue's exit handler: turns the waters off and ends the sun flare.
@@ -142,10 +140,6 @@ s32 bg_big_register_model(s32 mode, AvModel **model) {
 
 
 
-extern void mathutil_mtxA_from_rotate_z(s16);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_z(s32);
 
 
 

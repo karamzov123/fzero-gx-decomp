@@ -1,3 +1,6 @@
+#include "dol/av.h"
+#include "rel/main_rel/rumble_api.h"
+#include "dolphin/os/OSReset.h"
 #include "types.h"
 #include "dol/lg.h"
 #include "dolphin/vi.h"
@@ -11,14 +14,9 @@
 #include "rel/main_rel/sound_api.h"
 
 extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
-extern void av_frame_wait_draw_done(void);
-extern void av_frame_show_buffer(void);
 extern void OSSetSaveRegion(void *start, void *end);
-extern void RumbleStopAll(void);
-extern void OSResetSystem(int reset, u32 reset_code, int force);
 extern u8 game_reset_saved_data[4];
 extern int OSGetResetSwitchState(void);
-extern int disc_error_is_in_poll_callback(void);
 
 ResetState reset_state;
 

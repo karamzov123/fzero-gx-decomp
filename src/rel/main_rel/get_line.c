@@ -1,6 +1,7 @@
 /* get_line.c: the course "line" debug probe. get_line_update prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */
+#include "dol/av.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
@@ -54,8 +55,6 @@ extern f32 enemy_ctrl_line_scale;
 
 extern f32 coli_get_road_width(LineEntry *, f32 *);
 extern u8 *coli_get_state(void);
-extern void debug_text_printf(const char *, ...);
-extern void mathutil_mtxA_rotate_z(s32);
 s16 get_line_unread_minus_one = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;

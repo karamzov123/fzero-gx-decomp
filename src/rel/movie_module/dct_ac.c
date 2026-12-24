@@ -1,10 +1,10 @@
+#include "dol/runtime.h"
+#include "sofdec/dct.h"
 #include "msl/math.h"
 #include "types.h"
 
 /* dct_ac.c (CRI DCT): the accurate DCT. */
 
-double cos_double(double x);  /* cos */
-const char *DCT_GetVersion(void);  /* DCT_GetVersion */
 const char *dctac_version_dummy;    /* dctac_version_dummy */
 double dctac_f_const[8][8];   /* dctac_f_const */
 

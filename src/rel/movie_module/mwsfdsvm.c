@@ -1,3 +1,4 @@
+#include "sofdec/svm.h"
 #include "sofdec/mwply.h"
 #include "msl/string.h"
 #include "runtime/va_list.h"
@@ -8,18 +9,8 @@
 typedef int (*SvmServerFn)(void *object);
 
 extern int vsprintf(char *output, const char *format, __va_list arguments); /* vsprintf */
-extern int SVM_TestAndSet(int *lock);                                  /* SVM_TestAndSet */
-extern void SVM_Finish(void);                                      /* SVM_Finish */
-extern void SVM_Init(void);                                      /* SVM_Init */
-extern void SVM_GotoSvrBorder(int server_type);                           /* SVM_GotoSvrBorder */
 extern void SVM_SetCbSvrId(int server_type, int id, SvmServerFn function, void *object); /* SVM_SetCbSvrId */
-extern void SVM_DelCbSvr(int server_type, int id);                   /* SVM_DelCbSvr */
 extern int SVM_SetCbSvr(int server_type, SvmServerFn function, void *object); /* SVM_SetCbSvr */
-extern void SVM_CallErr1(const char *message);                       /* SVM_CallErr1 */
-extern void SVM_UnlockType5(void);
-extern void SVM_UnlockType3(void);
-extern void SVM_LockType5(void);
-extern void SVM_LockType3(void);
 
 static int mwg_vbin_fid;
 static int mwg_vsync_fid;

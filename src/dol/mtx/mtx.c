@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "game/vec3.h"
 #include "types.h"
 
@@ -8,7 +9,6 @@
 typedef f32 Mtx[3][4];
 typedef struct Quaternion { f32 x, y, z, w; } Quaternion;
 
-extern f32 tanf(f32);
 
 /* C_MTXIdentity and __PSMTXRotAxisRadInternal follow zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/mtx/mtx.c).
  * Nothing in this game calls them and the linker strips both. REVIEW NOTE: that this build's mtx.c had them is

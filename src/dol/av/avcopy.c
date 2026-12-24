@@ -1,4 +1,5 @@
 /* Block copies and fills, through the locked cache when it is available. */
+#include "dol/av.h"
 #include "types.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/string.h"
@@ -8,9 +9,6 @@ u8 av_copy_lc_block_count;
 u8 *av_copy_lc_buffer;
 
 extern u32 LCQueueWait(u32);
-extern void LCStoreBlocks(void *destAddr, void *srcTag, u32 numBlocks);
-extern u8 *av_system_alloc_lc_blocks(u32 blocks);
-extern u32 av_system_count_free_lc_blocks(void);
 
 void av_copy_memcpy_words(u8 *dst, u8 *src, s32 len);
 

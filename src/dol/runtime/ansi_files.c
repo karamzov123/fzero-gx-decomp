@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/string.h"
 #include "msl/file_callbacks.h"
@@ -22,13 +23,6 @@ FILE __files[4] __attribute__((aligned(8))) = {
     {0}
 };
 
-extern void __begin_critical_region(s32);
-extern void __end_critical_region(s32);
-extern void fclose(FILE *);
-extern s32 fflush(FILE *);
-extern void *malloc(size_t);
-extern void free(void *);
-extern int setvbuf(FILE *, char *, int, size_t);
 
 s32 __flush_line_buffered_output_files(void);
 s32 __flush_all(void);

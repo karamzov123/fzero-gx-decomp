@@ -1,3 +1,6 @@
+#include "dol/render.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/ranking_d_api.h"
 #include "types.h"
 #include "font.h"
 #include "game/rep_memcard_tables.h"
@@ -39,18 +42,14 @@ typedef struct {
 
 extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL
-extern s32 tv_scale_frame_count(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
 #endif
 extern f64 atof(u8 *text);
-extern void bitmap_create_heap(s32 index);
 extern void bitmap_destroy_heap(s32 index);
 #ifdef __MWERKS__
 extern s32 game_progress_is_subtitles_on(void);
 #else
 extern u8 game_progress_is_subtitles_on(void);
 #endif
-extern void bitmap_cache_open(s32 index, s32 flag);
-extern void bitmap_cache_close(s32 index);
 
 void RepMemcardEvent(void *context);
 void rep_memcard_state_init(void);

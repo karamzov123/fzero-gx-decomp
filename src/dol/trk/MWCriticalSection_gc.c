@@ -1,7 +1,7 @@
+#include "dol/trk.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
-void MWTRACE(u32 level, ...);
 
 struct MWCriticalSection {
     u32 interrupt_state;

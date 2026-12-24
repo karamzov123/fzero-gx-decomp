@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_b_api.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "msl/string.h"
@@ -14,7 +15,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
-extern void offset_table_relocate(void *data);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
 extern void mathutil_mtxA_invert(void);

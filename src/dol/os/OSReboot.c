@@ -1,3 +1,6 @@
+#include "dolphin/os/OSCache.h"
+#include "dolphin/dvd.h"
+#include "dol/ai.h"
 #include "dolphin/os_address.h"
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
@@ -6,7 +9,6 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
-extern void ICFlashInvalidate(void);
 
 typedef struct _ApploaderHeader {
     char date[16];
@@ -18,32 +20,24 @@ typedef struct _ApploaderHeader {
 
 void DVDInit();
 
-BOOL DVDSetAutoInvalidation(BOOL autoInval);
 
-void DVDResume();
 
-s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
 
 BOOL DVDCancelStreamAsync(DVDCommandBlock *block, DVDCBCallback callback);
 
 DVDDiskID *DVDGetCurrentDiskID();
 
-int DVDCheckDisk();
 
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset, DVDCBCallback callback,
                  s32 prio);
 
-void __DVDPrepareResetAsync(DVDCBCallback callback);
 
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 extern BOOL __OSIsGcam;
 
-void AISetStreamPlayState(u32 state);
 
-void AISetStreamVolLeft(u8 vol);
 
-void AISetStreamVolRight(u8 vol);
 
 ApploaderHeader os_reboot_apploader_header __attribute__((aligned(32)));
 

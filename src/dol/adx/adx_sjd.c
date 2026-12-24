@@ -1,3 +1,5 @@
+#include "sofdec/sj.h"
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "byte_order.h"
 #include "msl/string.h"
@@ -12,12 +14,8 @@ enum {
 AdxSjdHandle adxsjd_obj[ADXSJD_MAX_HANDLES];
 
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
-extern u8 *SJRBF_GetBufPtr(SJ *sj);
 extern s32 SJRBF_GetBufSize(SJ *sj);
 extern s32 SJRBF_GetXtrSize(SJ *sj);
-extern void ADXERR_CallErrFunc2(const char *msg1, const char *msg2);
-extern void ADXCRS_Unlock(void);
-extern void ADXCRS_Lock(void);
 
 void adxsjd_decexec_start(AdxSjdHandle *handle);
 void adxsjd_decode_prep(AdxSjdHandle *adxt);

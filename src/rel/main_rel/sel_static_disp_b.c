@@ -1,3 +1,11 @@
+#include "dolphin/gx/GXInternal.h"
+#include "dol/mtx.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/car_name.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
@@ -31,7 +39,6 @@ extern u32 result_list_scroll_end;
 extern s32 result_name_entry_page;
 extern u8 result_name_entry_full;
 #if VERSION == VERSION_JPN
-extern void GXSetProjectionv(f32 *values);
 #endif
 extern u8 game_goal_view_mask;
 #include "psvec.h"
@@ -213,15 +220,10 @@ struct SelStaticUnusedWordView {
 
 
 
-extern void C_MTXOrtho(ResultMtx44 *, f32, f32, f32, f32, f32, f32);
-extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
-extern void parts_set_color_record(void *);
 extern s32 ranking_has_new_record(void);
 extern s32 ranking_get_new_record_index(void);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u16 bitmap_get_image_height(u32);
-extern void font_set_add_color(GXColor value);
-extern void font_print_fit_width(f32, const char *);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -241,18 +243,13 @@ extern u16 screen_get_xfb_height(void);
 extern s16 hud_draw_rank_faces(struct ResultFaceBounds *, u8, s32);
 extern s32 face_is_players_only(void);
 extern u8 face_get_entry_count(void);
-extern void CalcSingleLight(void *);
-extern s32 mathutil_str_equal(void *, const char *);
 extern void gxutil_set_projectionv(struct ResultProjection *);
 extern f32 game_goal_record_max_speeds[4];
 extern u8 game_goal_record_destroy_counts[4];
 extern u32 bitmap_chara_by_chara_id[44];
 
-extern f32 mathutil_sin(u32);
 #include "game/game_main.h"
 
-extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void mathutil_mtxA_rotate_x(s32 angle);
 void result_draw_time(void);
 void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view);
 void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view);
@@ -297,53 +294,6 @@ u32 result_get_rank(s32 index);
 void result_draw_to_menu(void);
 void result_draw_mission(void);
 void result_draw_none(void);
-void result_init(void);
-void GameResultCtrl(void *context);
-void result_list_reset_scroll(void);
-void result_list_set_page_rows(u8 mode);
-void result_none_init(void);
-void result_none_main(void);
-void result_none_exit(void);
-void result_time_init(void);
-void result_time_main(void);
-void result_time_exit(void);
-void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 end_frame, s32 final_return_flag, s32 is_total);
-void result_gp_rank_init(void);
-void result_gp_rank_main(void);
-void result_gp_rank_exit(void);
-void result_gp_total_init(void);
-void result_gp_total_main(void);
-void result_gp_total_exit(void);
-void result_vs_rank_init(void);
-void result_vs_rank_main(void);
-void result_vs_rank_exit(void);
-void result_vs_total_init(void);
-void result_vs_total_main(void);
-void result_vs_total_exit(void);
-void result_ranking_init(void);
-void result_ranking_update(u8 *sel, s16 port);
-void result_ranking_update_course(u8 *sel, s16 port);
-void result_ranking_exit(void);
-void result_ranking_reload(const u8 *course);
-void result_tm_rank_init(void);
-void result_tm_rank_main(void);
-void result_tm_rank_exit(void);
-void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort);
-void result_tm_input_init(void);
-void result_tm_input_main(void);
-void result_tm_input_exit(void);
-void result_practice_init(void);
-void result_practice_main(void);
-void result_practice_exit(void);
-void result_to_menu_init(void);
-void result_to_menu_main(void);
-void result_to_menu_exit(void);
-void result_mission_init(void);
-void result_mission_main(void);
-void result_mission_exit(void);
-void result_list_speed_up_scroll(void);
-void result_update_name_entry(void);
-s32 name_entry_censor_name(u8 *name);
 
 /* The result-row packet templates (retail .rodata 92C0, 9318, 9370): one per display callback. */
 static const FontDrawPacket result_rank_font_packet = {

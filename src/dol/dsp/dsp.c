@@ -1,3 +1,6 @@
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/dsp.h"
 #include "version.h"
 #include "types.h"
 #include <types.h>
@@ -72,9 +75,7 @@ const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Apr 17 2003 12:
 const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>";
 #endif
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
-void OSRegisterVersion(const char *version);
 
 extern DSPTaskInfo *__DSP_curr_task;
 extern DSPTaskInfo *__DSP_first_task;
@@ -83,11 +84,9 @@ extern DSPTaskInfo *dsp_cleared_task_pointer;
 extern DSPTaskInfo *dsp_asserted_task;
 extern u32 dsp_asserted_task_pending;
 
-void __DSP_debug_printf(const char *fmt, ...);
 
 BOOL __DSP_init_flag;
 
-extern void __DSPHandler(__OSInterrupt, OSContext *);
 
 void DSPInit(void) {
     BOOL old;
@@ -110,7 +109,6 @@ void DSPInit(void) {
     OSRestoreInterrupts(old);
 }
 
-extern void __DSP_insert_task(DSPTaskInfo *);
 extern void __DSP_boot_task(DSPTaskInfo *);
 
 u32 DSPCheckInit(void) {

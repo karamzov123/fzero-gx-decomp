@@ -1,3 +1,7 @@
+#include "dolphin/ar.h"
+#include "dol/runtime.h"
+#include "dol/mix.h"
+#include "dol/sasnd.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -65,14 +69,7 @@ typedef struct SndFileChunk {
 #endif
 
 extern BOOL DVDOpen(char *, DVDFileInfo *);
-extern s32 DVDReadPrio(DVDFileInfo *, void *, s32, s32, s32);
 extern BOOL DVDClose(DVDFileInfo *);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
-extern u32 ARAlloc(u32);
-extern u32 ARFree(u32 *);
-extern double floor(double);
-extern void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context);
-extern void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context);
 extern u32 AXFXReverbHiShutdown(void *);
 extern u32 AXFXReverbStdShutdown(void *);
 #if VERSION == VERSION_PAL
@@ -80,27 +77,9 @@ extern u32 AXFXReverbHiShutdownDpl2(void *);
 #endif
 extern s32 AXFXChorusShutdown(void *);
 extern int AXFXDelayShutdown(void *);
-extern void MIXSetInput(void *, s32);
-extern s32 MIXGetInput(void *);
-extern void SndKillVoices(u32);
-extern void SndKillVoice(u32);
 #if VERSION == VERSION_PAL
-extern void SndExecDriverCommand(void);
-extern void SndExecNoteOn(void);
-extern void SndExecNoteOff(void);
-extern void SndExecPitchBend(void);
-extern void SndExecProgramChange(void);
-extern void SndExecControlChange(void);
 #else
-extern void SndExecCommand(u32);
 #endif
-extern void SndStopBankTracks(u32 bank);
-extern void SndReleaseAllTracks(void);
-extern void SndInitTracks(void);
-extern void SndFreeBankSlots(u8 channel, u8 kind);
-extern void SndInitBankMix(u8);
-extern s32 SndExecMixCommand(u32, s32, s16);
-extern void SndInitMix(void);
 
 extern const s16 *const snd_wave_table_ptr;
 /* The TU is built with deferred inlining, which emits functions and .bss objects from the last to the first, so
@@ -134,10 +113,7 @@ void SndArqCallback(uintptr_t request);
 void SndArqFreeCallback(uintptr_t request);
 s32 SndInitAreas(u32 *size);
 void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aramBase, uintptr_t version);
-void SndRunSeqs(void);
-void SndExecSeqCommand(u32 cmd);
 #if VERSION == VERSION_PAL
-BOOL SndUpdateSeqTimers(void);
 void SndUpdateVoices(void);
 #endif
 

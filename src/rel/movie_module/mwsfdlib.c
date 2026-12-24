@@ -1,3 +1,7 @@
+#include "sofdec/adx_lib.h"
+#include "sofdec/lsc.h"
+#include "sofdec/sj.h"
+#include "sofdec/mwsfd.h"
 #include "sofdec/mwply.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -26,37 +30,14 @@ extern const SfdTransportInterface SFD_tr_uo; /* SFD_tr_uo */
 
 extern int mwg_vcnt; /* mwg_vcnt */
 
-extern void ADXT_Init(void);               /* ADXT_Init */
-extern void ADXT_Finish(void);
-extern void LSC_Init(void);               /* LSC_Init */
-extern void LSC_Finish(void);               /* LSC_Finish */
 extern void LSC_EntryErrFunc(void (*callback)(void *object, const char *message), void *object); /* LSC_EntryErrFunc */
-extern void SJMEM_Init(void);               /* SJMEM_Init */
-extern void SJMEM_Finish(void);               /* SJMEM_Finish */
-extern void SJRBF_Init(void);               /* SJRBF_Init */
-extern void SJRBF_Finish(void);               /* SJRBF_Finish */
-extern void SJUNI_Init(void);               /* SJUNI_Init */
-extern void SJUNI_Finish(void);               /* SJUNI_Finish */
 extern int SFD_IsVersionCompatible(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
 extern int SFD_Init(SfdLibraryConfig *config);                               /* SFD_Init */
 extern int SFD_Finish(void);                                                   /* SFD_Finish */
 extern int SFD_SetErrFn(SfdHandle *handle, void (*callback)(MwsPlayer *object, int error), MwsPlayer *object); /* SFD_SetErrFn */
-extern void MWSFSVM_Init(void);               /* MWSFSVM_Init */
-extern void MWSFSVM_Finish(void);               /* MWSFSVM_Finish */
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
-extern void MWSFSVM_DeleteVfunc(void);               /* MWSFSVM_DeleteVfunc */
 extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryMainFunc */
-extern void MWSFSVM_DeleteMainFunc(void);               /* MWSFSVM_DeleteMainFunc */
 extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryIdleFunc */
-extern void MWSFSVM_DeleteIdleFunc(void);               /* MWSFSVM_DeleteIdleFunc */
-extern int MWSTM_InitStatic(void);                /* MWSTM_InitStatic */
-extern int MWSTM_FinishStatic(void);                /* MWSTM_FinishStatic */
-extern void MWSFSFX_Init(void);               /* MWSFSFX_Init */
-extern void MWSFSFX_Finish(void);               /* MWSFSFX_Finish */
-extern void MWSFSVR_SetMwsfdSvrFlg(int enabled);        /* MWSFSVR_SetMwsfdSvrFlg */
-extern int MWSFSVR_VsyncThrdProc(void *object);        /* MWSFSVR_VsyncThrdProc */
-extern int MWSFSVR_MainThrdProc(void *object);        /* MWSFSVR_MainThrdProc */
-extern int MWSFSVR_IdleThrdProc(void *object);        /* MWSFSVR_IdleThrdProc */
 
 const char mwsfd_ver_str[0x54] = /* mwsfd_ver_str */
     "\nMWSFD/GC Ver.2.73 Build:May  9 2003 15:17:37\n\0"

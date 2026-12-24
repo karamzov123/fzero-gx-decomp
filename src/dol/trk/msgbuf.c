@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "dol/trk_memory.h"
 
 enum {
@@ -27,18 +28,11 @@ extern BOOL gTRKBigEndian;
 TRKBuffer gTRKMsgBufs[3] __attribute__((aligned(8)));
 const char trk_str_no_buffer_available[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
-extern void MWTRACE(u32 level, ...);
-extern s32 TRKWriteUARTN(const void *data, u32 size);
-extern int TRKReleaseMutex(void *);
-extern int TRKAcquireMutex(void *);
-extern void usr_puts_serial(const char *);
 
 DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
 DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length);
 
-s32 TRKMessageSend(TRKBuffer *buffer);
 
-extern int TRKInitializeMutex(void *mutex);
 
 static inline DSError TRKReadBuffer_inline(TRKBuffer *msg, void *data, size_t length) {
     DSError error = DS_NoError;

@@ -1,3 +1,5 @@
+#include "sofdec/mpv_lib.h"
+#include "sofdec/dct.h"
 #include "sofdec/mpv.h"
 #include "types.h"
 #include "sofdec/sj.h"
@@ -5,21 +7,13 @@
 #include "sofdec/mpv_context.h"
 
 
-extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 
-extern int MPVM2V_DecFrame(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
 
-extern void MPVUMC_SetGqr(void);
 
-extern void DCT_FsriSetGqr(void);
 
-extern void MPVUMC_InitOutRfb(MPVContext *context);
 
-extern void MPVCMC_SetOutputStrides(MPVContext *context);
 
-extern void MPVCMC_SetBlockCounts(MPVContext *context);
 
-extern void MPVUMC_Noop(MPVContext *context);
 
 // MPV_FrmStub: empty in retail (single blr).
 void MPV_FrmStub(void) {

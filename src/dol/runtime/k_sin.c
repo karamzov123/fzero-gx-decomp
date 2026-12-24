@@ -1,11 +1,10 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/double_words.h"
 
 
 /* --- dol/__kernel_rem_pio2.c --- */
-extern double ldexp(double, int);
 
-extern double floor(double);
 
 extern const int init_jk[];
 
@@ -19,7 +18,6 @@ static const double two24 = 1.67772160000000000000e+07;
 
 static const double twon24 = 5.96046447753906250000e-08;
 
-int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int *ipio2);
 
 /* --- dol/__kernel_sin.c --- */
 

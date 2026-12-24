@@ -1,9 +1,6 @@
 #include "sofdec/mps.h"
 #include "byte_order.h"
 
-extern s32 MPS_ClassifyStartCode(const u8 *data);
-extern intptr_t mps_check_handle_invalid(MpsHandle *handle);
-extern int mps_set_error(MpsHandle *handle, int error);
 extern void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
 extern void mps_parse_packet_header(MpsPacketHeader *packet_header, const void *stream, int *header_length, int length_format);

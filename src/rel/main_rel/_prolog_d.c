@@ -1,5 +1,6 @@
 /* Event (task) manager: the level lists behind .bss 0xDAC. A unit of its own: .data starts at 0x2B80 and .bss at 0xDA8,
    both 8-aligned. */
+#include "rel/main_rel/_prolog_c_api.h"
 #include "types.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -10,8 +11,6 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/heap.h"
 
-extern void timer_slot_start(u32 timer_index);
-extern u32 timer_slot_elapsed_us(s32);
 extern void event_free_current_node(void);
 extern void event_level_separator(void *context);
 extern void event_free_node(TaskManager *manager, TaskNode *node);

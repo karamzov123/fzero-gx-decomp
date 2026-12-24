@@ -1,3 +1,4 @@
+#include "dol/mix.h"
 #include "version.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/axart.h"
@@ -7,8 +8,6 @@ extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
 extern void AXSetVoiceItdOn(AXVPB *voice);
 extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);
 extern void AXSetVoiceSrcRatio(AXVPB *voice, f32 ratio);
-extern void MIXInitChannel(AXVPB *voice, u32 mode, s32 input, s32 auxA, s32 auxB, u32 pan, u32 span, u32 fader);
-extern void MIXReleaseChannel(AXVPB *voice);
 
 static AXART_SOUND *__AXARTSoundList;
 

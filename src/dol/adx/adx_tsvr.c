@@ -1,3 +1,4 @@
+#include "sofdec/lsc.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
@@ -77,7 +78,6 @@ extern s32 ADXSTM_GetStat(void *);
 extern void ADXSTM_SetEos(void *, s32);
 extern void ADXSTM_EntryEosFunc(void *, void (*)(void *), void *);
 extern s32 ADXSTM_Seek(void *, s32);
-extern s32 LSC_GetStat(LSCObject *);
 extern void ADXERR_ItoA2(s32, s32, char *, s32);
 extern void ADXT_GetTranspose(ADXTHandle *, s32 *, s32 *);
 extern void ADXT_SetTranspose(ADXTHandle *, s32, s32);

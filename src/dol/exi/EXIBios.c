@@ -1,3 +1,6 @@
+#include "dolphin/exi.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSContext.h"
 #include <dolphin/exi/EXIPriv.h>
@@ -7,7 +10,6 @@
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 #include "msl/string.h"
-extern void __OSEnableBarnacle(s32 chan, u32 dev);
 #include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSContext.h>
@@ -17,7 +19,6 @@ extern void __OSEnableBarnacle(s32 chan, u32 dev);
 #pragma scheduling off
 
 /* --- dol/SetExiInterruptMask.c --- */
-__OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
 
 EXIControl Ecb[3];
 
@@ -145,7 +146,6 @@ static inline void CompleteTransfer(s32 chan) {
     }
 }
 
-extern u32 __OSGetDIConfig(void);
 
 AT_EXTERN vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
@@ -470,13 +470,11 @@ void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 /* --- dol/EXIInit.c --- */
-void OSRegisterVersion(const char *id);
 
 extern BOOL __OSInIPL;
 
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 #ifdef VERSION_GFZP01
 const char *__EXIVersion = "<< Dolphin SDK - EXI\trelease build: Apr 17 2003 12:33:17 (0x2301) >>";

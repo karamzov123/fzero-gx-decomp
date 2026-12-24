@@ -1,3 +1,8 @@
+#include "rel/main_rel/camera_c_api.h"
+#include "dol/sasnd.h"
+#include "rel/main_rel/bg_for_api.h"
+#include "rel/main_rel/frustum_api.h"
+#include "rel/main_rel/live_camera_api.h"
 #include "msl/stdlib.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
@@ -28,8 +33,6 @@
 
 typedef Vec3 Vec;
 
-extern void free_camera_update_on_line(void);
-extern void free_camera_update_by_pad(void);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
 extern void sound_send_track_command(s32, u32, s32);
 extern s8 car_get_count(void);
@@ -58,23 +61,12 @@ extern u32 car_get_surface_flags(s32 index);
 extern f32 car_get_speed(s32 index);
 extern void sound_play_reverse_and_lap_se(u32, u8, CarProgress *);
 extern void game_get_race_state(RaceState *);
-extern s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 extern s8 sound_car_slot_count;
 extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
 extern u8 sound_cars_by_distance[];
-extern void fix_camera_init(void *camera, f32 aspect);
 #include "rel/main_rel/task_manager.h"
-extern void FixCameraExec(void *context);
-extern void frustum_save(void);
-extern void frustum_restore(void);
-extern void frustum_set(void *value);
 extern void av_copy_memset_lc(void *, u32, u32);
-extern void live_camera_init_bgm_select(void);
-extern void live_camera_change_car(LiveCamera *);
-extern void live_camera_change_mode(LiveCamera *);
-extern void live_camera_update_bgm_select(void);
-extern void live_camera_draw_hud(LiveCamera *);
 extern void camera_reset_view(void *, f32);
 extern void game_camera_stop_shake(s16 index);
 extern s16 camera_get_view_car(s32 value);
@@ -83,8 +75,6 @@ extern s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y);
 extern void camera_update_car_sounds(void);
 extern void CameraExec(void *context);
 extern void CameraDisp(void *context);
-extern u8 *free_camera_get_view_mtx(void);
-extern CameraState *free_camera_get(void);
 extern void camera_setup_view_mtx(CameraState *);
 extern u8 sound_calc_car_volume_and_pan(u32 index, s8 *, s8 *, u8 *);
 #ifdef __MWERKS__
@@ -194,8 +184,6 @@ extern void camera_setup_car_views(s8);
 extern void camera_setup_live_views(s8);
 extern void camera_setup_fix_view(s8);
 extern void GameCameraExec(void *cam);
-extern void LiveCameraExec(void *camera, f32 unused_value);
-extern void live_camera_init(void *, s32, u32, f32);
 
 
 
@@ -320,8 +308,6 @@ s8 camera_set_type(s8 type, s32 car_index) {
 
 
 
-extern void live_camera_init(void *, s32, u32, f32);
-extern void live_camera_init_shot(LiveCamera *);
 
 void camera_reset_all_views(void) {
     GameCamera *entry;
@@ -433,9 +419,7 @@ u32 camera_get_current_view(void) {
 }
 
 
-extern void frustum_set_camera(Vec3 *, S16Vec3 *, f32, f32, f32, f32);
 extern void mathutil_mtxA_to_euler_yxz(s16 *);
-extern void frustum_set(void *);
 extern s32 mathutil_vec_is_nan_or_inf(f32 *);
 extern s32 mathutil_mtx_is_nan_or_inf(f32 *);
 
@@ -707,11 +691,6 @@ void camera_setup_view(u32 view) {
 }
 
 extern void av_copy_memset_lc(void *, u32, u32);
-extern void live_camera_init_bgm_select(void);
-extern void live_camera_change_car(LiveCamera *);
-extern void live_camera_change_mode(LiveCamera *);
-extern void live_camera_update_bgm_select(void);
-extern void live_camera_draw_hud(LiveCamera *);
 s32 game_is_replay_enabled(void);
 
 void camera_reset_viewport(s32 index) {
@@ -1919,8 +1898,6 @@ extern f32 free_camera_ease[6];
 
 
 
-extern void fix_camera_init(void *camera, f32 aspect);
-extern void FixCameraExec(void *context);
 
 void camera_setup_fix_view(s8 type) {
     camera_manager->mode = 0xb;

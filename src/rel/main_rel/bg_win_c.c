@@ -1,3 +1,8 @@
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/sel_static_disp_b_api.h"
+#include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/game_progress.h"
@@ -45,20 +50,15 @@ typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
 typedef struct { u8 pad[4]; s16 index; } Player;
 
-extern void event_finish_current(void);
 #include "rel/main_rel/task_manager.h"
 extern void ex_time_cnt(void *context);
 extern void count_down_event(void *context);
 extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(s32 index, u32 flags);
-extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
-extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
 extern void ax_get_dummy_course_record(u8, Time *);
-extern u32 result_get_rank(s32);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern f32 mathutil_sin(s32);
 extern void game_result_draw_retire(int);
 extern void game_result_draw_goal(s32, s32);
 extern void game_result_draw_time_gap(struct GameResultGapView *player);

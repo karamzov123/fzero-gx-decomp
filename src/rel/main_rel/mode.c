@@ -1,3 +1,7 @@
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/window_loader_api.h"
+#include "rel/main_rel/rel_loader_api.h"
+#include "rel/main_rel/_prolog_api.h"
 #include "types.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
@@ -7,29 +11,15 @@ typedef void (*Fn)(void);
 typedef struct { u32 name[8]; Fn init; Fn main; Fn exit; } T28;
 typedef struct { u32 name[8]; Fn init; Fn update; Fn draw; Fn exit; } T30;
 
-extern void timer_set_main_done(void);
-extern void timer_set_main_events_done(void);
-extern void window_call_hook_3(void);
 #include "game/game_main.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/ranking_api.h"
 
-extern void rel_loader_load(void);
-extern void rel_loader_call_mode_main(void);
-extern void rel_loader_call_mode_draw(void);
-extern void rel_loader_unload(void);
-extern void error_disp_init(void);
-extern void error_disp_main(void);
-extern void error_disp_draw(void);
-extern void error_disp_exit(void);
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
-extern void rel_loader_call_submode_init(void);
-extern void rel_loader_call_submode_main(void);
-extern void rel_loader_call_submode_exit(void);
 
 void mode_reset_camera_window(void);
 

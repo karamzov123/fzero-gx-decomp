@@ -1,10 +1,9 @@
+#include "dol/runtime.h"
 #include "dolphin/gx/GXFunc.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "msl/math.h"
 
-extern f32 cosf(f32);
-extern f32 sinf(f32);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXGetVtxDesc(GXAttr attr, GXAttrType *type);
 extern void GXSetVtxDescv(GXVtxDescList *list);

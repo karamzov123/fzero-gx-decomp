@@ -1,6 +1,8 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "dol/av.h"
 #include "types.h"
 #include "game/mode.h"
 #include "game/game_progress.h"
@@ -25,7 +27,6 @@ extern void game_progress_scramble(GameProgress *, u8 *);
 extern void game_progress_set_car_owned(s16);
 extern s32 game_progress_is_car_owned(s16);
 extern void game_progress_add_car_to_shop(s16 value);
-extern int parts_get_flags(s16 value);
 extern void game_progress_add_part_to_shop(s16 value);
 extern void game_progress_set_part_owned(s16 value);
 extern void game_progress_clear_owned_courses(void);
@@ -240,7 +241,6 @@ extern void game_progress_init_new_chapters(void);
 extern void game_progress_init_course_records(u32, u32, CourseRecords *);
 extern void game_progress_clear_asked_questions(void);
 extern void game_progress_init_subtitles(void);
-extern void *av_copy_memset_lc(u8 *, u32, u32);
 
 void game_progress_init(void) {
     s32 i;
@@ -487,7 +487,6 @@ int game_progress_is_part_in_shop(s16 value) {
     mask = 1ULL << value;
     return (game_progress.parts_in_shop_0 & mask) != 0 ? 1 : 0;
 }
-extern int parts_get_flags(s16);
 
 static inline int game_progress_has_any_bit(u64 bits) {
     if (bits != 0) {

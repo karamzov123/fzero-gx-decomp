@@ -1,3 +1,5 @@
+#include "rel/main_rel/stcoli_api.h"
+#include "rel/main_rel/enemy_ctrl_d_api.h"
 #include "dol/mathutil.h"
 #include "minmax.h"
 #include "game/scene_work.h"
@@ -97,7 +99,6 @@ typedef struct {
 
 
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
-extern void *stcoli_get_cpu_zones(void);
 extern void *coli_get_state(void);
 extern void coli_get_road_point(ColiProbe *lane, f32 t, f32 *dst);
 #ifdef __MWERKS__
@@ -118,8 +119,6 @@ extern f32 car_get_worst_player_race_distance(void);
 extern f32 car_get_side_gap(u32 a, s32 b);
 extern f32 car_get_course_gap(s32 a, s32 b);
 extern s32 car_is_debug_enabled(void);
-extern void enemy_ctrl_update_scripted_mode(CarBody *m);
-extern void enemy_ctrl_update_formation(CarBody *car);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
 extern size_t fread(void *dst, size_t size, size_t count, void *file);

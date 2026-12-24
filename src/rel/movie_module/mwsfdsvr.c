@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 
 /* mwsfdsvr.c (CRI MWPLY): server functions of the player. The library is compiled with deferred
@@ -7,13 +8,6 @@
 extern int ADXM_IsSetupThrd(void);                                    /* ADXM_IsSetupThrd */
 extern void ADXM_WaitVsync(void);                                   /* ADXM_WaitVsync */
 extern int LSC_GetNumStm(LSC *loader);                             /* LSC_GetNumStm */
-extern int SFD_SetConcatPlay(SfdHandle *sfd);                          /* SFD_SetConcatPlay */
-extern int SFD_TermSupply(SfdHandle *sfd);                          /* SFD_TermSupply */
-extern int SFD_ExecOne(SfdHandle *sfd);                          /* SFD_ExecOne */
-extern int SFD_IsHnSvrWait(SfdHandle *sfd);                          /* SFD_IsHnSvrWait */
-extern void SFD_VbIn(void);                                   /* SFD_VbIn */
-extern int SFD_IsSvrWait(void);
-extern int SFD_GetHnStat(SfdHandle *sfd);                          /* SFD_GetHnStat */
 extern void mwPlyRestoreRsc(void);                                   /* mwPlyRestoreRsc */
 extern void mwPlySaveRsc(void);                                   /* mwPlySaveRsc */
 extern int MWSFLSC_IsFsStatErr(LSC *loader);                             /* MWSFLSC_IsFsStatErr */

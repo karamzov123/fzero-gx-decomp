@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
@@ -30,7 +31,6 @@ typedef struct {
 #if VERSION == VERSION_PAL
 
 #endif
-extern f32 mathutil_sin(s32);
 void color_picker_handle_input(void);
 void color_picker_set_color(GXColor color);
 

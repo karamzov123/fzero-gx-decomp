@@ -1,9 +1,9 @@
+#include "dolphin/exi.h"
 #include <dolphin/exi.h>
 #include <dolphin/exi/EXIPriv.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSInterrupt.h>
 
-s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 extern int OSGetConsoleType(void);
 
 u32 exi_uart_barnacle_enabled;

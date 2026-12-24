@@ -1,3 +1,20 @@
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/window_loader_api.h"
+#include "rel/main_rel/background_c_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/print_api.h"
+#include "rel/main_rel/bg_cas_b_api.h"
+#include "dol/lg.h"
+#include "dol/render.h"
+#include "rel/main_rel/bg_win_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/bg_win_b_api.h"
+#include "rel/main_rel/rumble_api.h"
+#include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/os_address.h"
@@ -72,24 +89,14 @@ extern u32 game_rand_seed;
 
 
 extern void CARDInit(void);
-extern void GXClearGPMetric(void);
 extern void mathutil_set_screen_size(f32, f32);
 extern void disc_error_set_poll_callback(void (*)(void));
 extern void disc_error_set_skip_callback(void (*)(void));
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
 extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
-extern void reset_exec(void);
 extern void memcard_is_writing(void);
 extern void memcard_init(void);
-extern void pad_init(void);
-extern void font_load_file_to_aram(void);
-extern void font_init(void);
-extern void load_init_bitmaps(void);
-extern void window_load(void);
 extern void av_material_set_ambient_color(f32, f32, f32);
-extern void load_init(void);
-extern void peek_z_init(void);
-extern void scene_models_load_common(void);
 extern void *CARDGetDiskID(s32);
 #ifdef __MWERKS__
 extern s32 CARDSetDiskID(s32, CardSlot);
@@ -99,55 +106,29 @@ extern s32 CARDSetDiskID(s32, const void *);
 #endif
 extern void av_frame_show_buffer(void);
 extern void av_frame_set_retrace_interval(s32);
-extern void alloc_init(void);
 extern void av_frame_begin(void);
-extern void window_call_hook_2(void);
-extern void debug_print_flush_buffer(void);
 extern void disc_error_check(void);
-extern void pad_update(void);
 extern void memcard_update(void);
-extern void pause_update_flags(void);
-extern void load_update(void);
-extern void DrawOrdSys(void);
 #ifdef __MWERKS__
 extern u32 av_frame_set_draw_sync(void);
 #else
 extern u16 av_frame_set_draw_sync(void);
 #endif
 extern void memcard_draw(void);
-extern s32 *bg_big_get_noops_enabled_ptr(void);
-extern void bg_big_first_gated_noop(void);
-extern void bg_big_second_gated_noop(void);
-extern void screen_2d_setup_projection(void);
-extern void screen_2d_draw(void);
-extern void debug_print_draw_kind(s32);
-extern void window_call_hook_0(void);
-extern void window_call_hook_1(void);
 extern s32 efb_peek_is_enabled(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void efb_peek_read(void);
 extern void efb_peek_draw(void);
-extern void render_reset_clear_color(s32);
-extern void reset_force(void);
-extern void alloc_update_delayed_frees(void);
-extern void peek_z_exec(void);
-extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 av_frame_get_fifo_used(void);
 extern void parts_init_name_codes(void *data, s16 value);
-extern void bg_win_set_string_table(void *obj);
-extern void bitmap_reload_all(void);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);
 extern void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect);
-extern s32 calc_mul_sub_add(s32 a, s32 b, s32 c, s32 d);
-extern void RumbleStopAll(void);
 
 void main_reserve_arena_buffers(void);
 void main_init_race_select(void *data);
 void main_init_car_names(void);
 void main_load_string_table(void *raw_arg0);
 #if VERSION == VERSION_PAL
-extern u32 OSGetEuRgb60Mode(void);
-extern u8 OSGetLanguage(void);
 void main_load_language_string_table(void);
 #endif
 void main_load_car_data(void);
@@ -879,7 +860,6 @@ void main_pause_for_disc_error(void) {
 }
 
 
-extern void pad_clear_pending_buttons(void);
 
 void main_resume_after_disc_error(void) {
     sound_streams_resume();

@@ -1,8 +1,8 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dol/adx_fs.h"
 
-extern void ADXF_CloseAll(void);
 
 s32 adxf_init_cnt;
 s32 adx_fini_unread_minus_one;

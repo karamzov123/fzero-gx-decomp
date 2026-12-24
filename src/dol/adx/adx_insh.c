@@ -1,19 +1,13 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
 
 
-void ADXERR_Init(void);
 
 extern s32 adxt_fs_server_step[2];
-extern void ADXCRS_Lock(void);
-extern void ADXCRS_Unlock(void);
-extern void ADXSTM_ExecServer(void);
-extern void cvFsExecServer(void);
-extern void ADXF_ExecServer(void);
 
 
-void ADXT_ExecFsSvr(void);
 
 /* --- dol/ADXT_InsertHdrSfa.c --- */
 
@@ -24,9 +18,7 @@ SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 
-extern void ADXSJE_Init(void);
 
-extern void ADXSJE_Finish(void);
 
 extern AdxSjeHandle *ADXSJE_Create(int count, SJ **inputs, SJ *output);
 
@@ -38,7 +30,6 @@ extern void ADXSJE_Start(AdxSjeHandle *encoder);
 
 extern void ADXSJE_Stop(AdxSjeHandle *encoder);
 
-extern void ADXSJE_ExecServer(void);
 
 extern unsigned char adxt_sfa_header_input_buffer[0x40];
 

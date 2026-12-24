@@ -1,3 +1,5 @@
+#include "dol/ai.h"
+#include "dolphin/ax.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os/OSCache.h"
@@ -15,25 +17,11 @@ typedef void (*AXCallback)(void);
 extern u16 axDspSlave[];
 extern u16 axDspSlaveLength;
 
-extern u32 DSPCheckMailToDSP(void);
-extern void DSPSendMailToDSP(u32);
 extern s32 DSPCheckInit(void);
-extern void DSPInit(void);
 extern void DSPAddTask(DSPTaskInfo *task);
 extern void DSPAssertTask(DSPTaskInfo *task);
 extern void DSPCancelTask(DSPTaskInfo *task);
-extern void AIInitDMA(uintptr_t, u32);
-extern void AIStartDMA(void);
-extern void AIStopDMA(void);
 extern void (*AIRegisterDMACallback(void (*callback)(void)))(void);
-extern void __AXSyncPBs(u32);
-extern void __AXPrintStudio(void);
-extern u8 *__AXGetCommandListAddress(void);
-extern void __AXServiceCallbackStack(void);
-extern void __AXProcessAux(void);
-extern void __AXNextFrame(void *sbuffer, void *buffer);
-extern u32 __AXGetNumVoices(void);
-extern uintptr_t __AXGetCurrentProfile(void);
 
 static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320] __attribute__((aligned(32)));
 static s32 __AXOutSBuffer[160] __attribute__((aligned(32)));

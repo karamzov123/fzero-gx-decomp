@@ -1,3 +1,4 @@
+#include "sofdec/lsc.h"
 #include "types.h"
 #include "byte_order.h"
 #include "msl/string.h"
@@ -86,10 +87,7 @@ extern void ADXSTM_StopNw(ADXStream *);
 extern void ADXSTM_BindFileNw(ADXStream *, const char *, void *, s32, s32);
 extern s32 ADXSTM_Start(ADXStream *);
 extern s32 ADXSTM_GetNumSctIbuf(ADXStream *stream);
-extern void LSC_Stop(LSCObject *controller);
-extern void LSC_SetStmHndl(LSCObject *, ADXStream *);
 extern void LSC_Destroy(LSCObject *);
-extern LSCObject *LSC_Create(SJ *);
 extern void ADXAMP_Stop(ADX_AMP *amplifier);
 extern void ADXAMP_Start(ADX_AMP *amplifier);
 extern u32 ADXAMP_Destroy(ADX_AMP *);

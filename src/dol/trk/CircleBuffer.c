@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 
@@ -13,7 +14,6 @@ typedef struct CircleBuffer {
 
 extern void MWEnterCriticalSection(void *);
 extern void MWExitCriticalSection(void *);
-extern void MWInitializeCriticalSection(void *section);
 
 u32 CBGetBytesAvailableForRead(CircleBuffer *cb) {
     return cb->bytes_to_read;

@@ -1,3 +1,4 @@
+#include "dol/db.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSInterrupt.h"
 #include <dolphin/os.h>
@@ -11,7 +12,6 @@
  * psq_l/psq_st, GQR and SRR access, rfi, no compiler frame); OSGetCurrentContext,
  * OSClearContext, OSDumpContext and __OSContextInit are C. */
 
-void DBPrintf(char *format, ...);
 void __RAS_OSDisableInterrupts_begin(void);
 void __RAS_OSDisableInterrupts_end(void);
 

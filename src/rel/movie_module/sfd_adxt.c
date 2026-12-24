@@ -1,3 +1,8 @@
+#include "sofdec/muldiv.h"
+#include "sofdec/sfd_lib.h"
+#include "sofdec/uty_tmr.h"
+#include "sofdec/memsetd.h"
+#include "sofdec/mcp_not.h"
 #include "msl/string.h"
 #include "dolphin/os_address.h"
 #include "msl/math.h"
@@ -60,35 +65,7 @@ void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);       /* S
 #ifdef __MWERKS__
 #else
 #endif
-unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 
-int SFBUF_RingGetSj(SfdHandle *handle, int index, SJ **output);              /* SFBUF_RingGetSj */
-int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);               /* SFBUF_RingAddRead */
-int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer); /* SFBUF_RingGetRead */
-int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate);        /* SFCON_WriteTotSmplQue */
-int SFHDS_GetMuxVerNum(SfdHandle *handle);
-int SFPLY_GetResetFlg(void);                                                   /* SFPLY_GetResetFlg */
-void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale);
-void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, s32 index); /* SFTIM_SetTimeFn */
-s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_ChkRegularTime */
-void SFTIM_SetStartTime(SfdTimerState *state, s32 value, s32 scale);            /* SFTIM_SetStartTime */
-s32 SFTIM_GetVideoStartSample(SfdTimerState *state, s32 sample_rate, s32 *active);     /* SFTIM_GetVideoStartSample */
-s32 SFTIM_GetAudioStartSample(SfdTimerState *state, s32 sample_rate);                  /* SFTIM_GetAudioStartSample */
-void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output); /* SFTST_Calc */
-void SFTST_GoNextFrame(SFTST_Work *work, SFTST_Time *elapsed);                 /* SFTST_GoNextFrame */
-void SFTST_SetAdjFlg(SFTST_Work *work, int value);                           /* SFTST_SetAdjFlg */
-void SFTST_Pause(SFTST_Work *work, int value);                           /* SFTST_Pause */
-void SFTST_SetMovaveRange(SFTST_Work *work, int value);                           /* SFTST_SetMovaveRange */
-void SFTST_SetAdjPoff(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjPoff */
-void SFTST_SetAdjStart(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetAdjStart */
-void SFTST_SetExcessErr(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetExcessErr */
-void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value);                   /* SFTST_SetTolerance */
-void SFTST_SetTstFlg(SFTST_Work *work, int value);                           /* SFTST_SetTstFlg */
-s64 UTY_GetTmrUnit(void);                                                   /* UTY_GetTmrUnit */
-s64 UTY_GetTmr(void);                                                   /* UTY_GetTmr */
-void UTY_InitTmr(int kind);                                              /* UTY_InitTmr */
-void UTY_MemsetDword(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
-void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 int SFADXT_Init(SfdHandle *handle);
 int SFADXT_Finish(SfdHandle *handle);

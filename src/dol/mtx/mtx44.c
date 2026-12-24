@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 
 
@@ -39,7 +40,6 @@ void C_MTXFrustum(struct FrustumMtx *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32
 }
 
 /* --- dol/C_MTXPerspective.c --- */
-extern f32 tanf(f32);
 
 void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
     f32 angle;

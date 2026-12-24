@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/driver.h"
@@ -7,9 +8,6 @@
 
 #include "game/main_rel/prog_b_types.h"
 
-extern void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void gxutil_save_projection(void);
-extern void gxutil_restore_projection(void);
 
 Perspective current_perspective;
 Perspective saved_perspective;

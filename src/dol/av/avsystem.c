@@ -1,4 +1,7 @@
 /* AV system: locked-cache blocks, arenas, render mode and GX start-up. */
+#include "dolphin/os/OSInternal.h"
+#include "dol/av.h"
+#include "dolphin/os/OSRtc.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -51,18 +54,13 @@ typedef enum AvSysZFmt16 {
 } AvSysZFmt16;
 
 
-extern void VISetNextFrameBuffer(void *);
 extern void *GXInit(void *, u32);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, void *, u32);
 extern void GXInitFifoPtrs(void *, void *, void *);
 extern void GXSetDispCopyGamma(u32 gamma);
 extern void GXCopyDisp(void* dest, u8 clear);
-extern void LCEnable(void);
-extern u32 OSGetConsoleSimulatedMemSize(void);
-extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetDstAlpha(u8 enable, u8 alpha);
-extern void gxutil_init(void);
 
 extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);
 extern void GXSetDither(u8);
@@ -207,7 +205,6 @@ void av_system_init_arena(void) {
 }
 
 #ifdef VERSION_GFZP01
-extern u32 OSGetEuRgb60Mode(void);
 #endif
 
 void av_system_set_render_mode(s32 progressive) {

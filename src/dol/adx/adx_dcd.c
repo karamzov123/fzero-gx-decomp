@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "byte_order.h"
 #include "msl/string.h"
@@ -278,7 +279,6 @@ s32 ADX_ScanInfoCode(const u8 *buffer, s32 length, s16 *data_length) {
 
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
-extern f64 cos_double(f64 value);
 
 void ADX_GetCoefficient(s32 cutoff, s32 sample_rate, s16 *coefficient0, s16 *coefficient1) {
     f32 v;

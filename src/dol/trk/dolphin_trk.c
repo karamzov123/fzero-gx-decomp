@@ -1,3 +1,6 @@
+#include "dol/trk.h"
+#include "dolphin/os/OSReset.h"
+#include "dolphin/ar.h"
 #include "dol/trk_memory.h"
 #include "dol/trk_state.h"
 #include "version.h"
@@ -13,13 +16,7 @@ u32 TRK_ISR_OFFSETS[16] = {
 };
 extern u8 gTRKInterruptVectorTable[];
 
-extern u32 __TRK_get_MSR(void);
-extern void TRK_flush_cache(void *address, u32 size);
-extern void EnableEXI2Interrupts(void);
 
-void TRKSaveExtended1Block(void);
-void InitMetroTRKCommTable(int hwId);
-void TRK_main(void);
 u32 TRKTargetTranslate(u32 address);
 extern u8 _db_stack_addr[];
 
@@ -121,7 +118,6 @@ run_trk_main:
 void InitMetroTRK_BBA(void) {  }
 #endif
 
-extern void OSResetSystem(int, u32, int);
 
 /* MetroTRK reset entry reached from the .init vector table. */
 FZGX_SECTION(".init") void __TRK_reset(void) {
@@ -185,10 +181,6 @@ s32 TRKInitializeTarget(void) {
 }
 
 #if VERSION == VERSION_PAL
-extern u32 ARGetDMAStatus(void);
-extern u16 __ARGetInterruptStatus(void);
-extern void __ARClearInterrupt(void);
-extern void ARStartDMA(u32 type, uintptr_t mainmem, u32 aram, u32 length);
 
 /* Debugger access to audio RAM (MetroTRK dolphin_trk.c; from zeldaret/tp, CC0, dcb97bed). */
 void TRK__read_aram(register intptr_t c, register u32 start, u32 *length) {

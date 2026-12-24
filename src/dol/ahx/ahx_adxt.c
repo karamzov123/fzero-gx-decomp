@@ -1,25 +1,12 @@
 /* Built with the dol/ahx library flags (LIBRARIES in tools/fzgx/project.py). */
+#include "sofdec/adx_lib.h"
+#include "dol/ahx.h"
 #include "types.h"
 #include "sofdec/adxt.h"
 #include "sofdec/adx_basic.h"
 
 extern void (*adxt_destroy_cbf)(ADXTHandle *adxt);
 
-extern void ADXT_Stop(ADXTHandle *adxt);
-extern void ADXERR_CallErrFunc2(const char *, const char *);
-extern void ADXM_Unlock(void);
-extern void ADXM_Lock(void);
-extern u32 AhxPlayerGetDecodedSamples(AhxPlayer *);
-extern u32 AhxPlayerGetConsumedBytes(AhxPlayer *);
-extern void AhxPlayerExec(AhxPlayer *);
-extern void AhxPlayerStop(AhxPlayer *);
-extern void AhxPlayerStart(AhxPlayer *);
-extern void AhxPlayerSetInput(AhxPlayer *, SJ *);
-extern int AhxPlayerGetState(AhxPlayer *);
-extern void AhxPlayerDestroy(AhxPlayer *);
-extern AhxPlayer *AhxPlayerCreate(SJ *, s32, SJ **, void *, u32);
-extern s32 AhxPlayerFinish(void);
-extern s32 AhxPlayerInit(void);
 
 void AhxAdxtExecPlayer(AdxBasicDecoder *decoder) {
     s32 i;

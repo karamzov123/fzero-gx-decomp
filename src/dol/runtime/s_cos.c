@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "msl/double_words.h"
@@ -15,17 +16,12 @@ static inline double fabs(double x) {
     return PPC_FABS(x);
 }
 
-double __kernel_tan(double x, double y, int iy);
 
 /* --- dol/copysign.c --- */
 /* --- dol/copysign.c --- */
 
-f64 copysign(f64 a, f64 b);
 
 /* --- dol/cos_double.c --- */
-extern f64 __kernel_cos(f64, f64);
-extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
-extern f64 __kernel_sin(f64 x, f64 y, u32 mode);
 
 f64 cos_double(f64 value) {
     f64 parts[2];

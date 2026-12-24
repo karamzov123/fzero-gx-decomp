@@ -1,10 +1,9 @@
+#include "dol/runtime.h"
 #include "types.h"
 
 
 /* --- dol/__kernel_rem_pio2.c --- */
-extern double ldexp(double, int);
 
-extern double floor(double);
 
 const int init_jk[4] = {
     2, 3, 4, 6

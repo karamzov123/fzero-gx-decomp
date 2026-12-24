@@ -1,3 +1,6 @@
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/accessory_api.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/save_data.h"
@@ -14,8 +17,6 @@ extern void bitmap_cache_setup(int index, int flag);
 
 
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
-extern void bitmap_free_keep_heap(s32 value);
-extern void bitmap_load_to_heap(s32 index, u32 heap_id);
 
 extern s32 bitmap_cache_of_ctgr[0xBC];
 
@@ -188,7 +189,6 @@ s16 bitmap_cache_touch(s16 value, BitmapCache *entry) {
     return start;
 }
 
-extern s16 parts_get_count_of_kind(s16);
 
 void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name, u64 player_id, u8 use_ax_car_number) {
     s32 i;
@@ -234,7 +234,6 @@ void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 
 }
 
 extern u32 game_rand_seed;
-extern u8 ax_get_car_number(u8);
 
 static inline void password_seed_rand(u32 seed) {
     game_rand_seed = seed ^ 0xCAE87FB5;

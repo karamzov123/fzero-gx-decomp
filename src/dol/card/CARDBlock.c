@@ -1,3 +1,4 @@
+#include "dolphin/os/OSCache.h"
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
@@ -137,7 +138,6 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
 }
 
 /* --- dol/__CARDUpdateFatBlock.c --- */
-void DCStoreRange(void *addr, u32 nBytes);
 
 void EraseCallback(s32 chan, s32 result);
 

@@ -1,9 +1,8 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
-extern int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
-extern int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 
 s32 adxpd_odd_block;
 AdxXpnd adxpd_obj[16];

@@ -1,3 +1,4 @@
+#include "sofdec/mpv_lib.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "sfxmc.h"
@@ -13,14 +14,6 @@ extern void MPVUMC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBl
 extern void MPVUMC_AverageAddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern uintptr_t MPVUMC_AddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern void MPVUMC_StoreIntraBlocks(u8 *src, MPVOutputBlocks *out, void *unused);
-extern void MPVMC08_OneRef1p(MPVMCContext *context);
-extern void MPVMC16_OneRef1p(MPVMCContext *context);
-extern void MPVMC08_OneRefH2(MPVMCContext *context);
-extern void MPVMC08_OneRefV2(MPVMCContext *context);
-extern void MPVMC08_OneRefHV2(MPVMCContext *context);
-extern void MPVMC16_OneRefH2(MPVMCContext *context);
-extern void MPVMC16_OneRefV2(MPVMCContext *context);
-extern void MPVMC16_OneRefHV2(MPVMCContext *context);
 
 /* One 8x8 block row pair: two 8-byte rows a stride apart, then advance two rows. */
 #define ROW2_DCBZ(_n) \

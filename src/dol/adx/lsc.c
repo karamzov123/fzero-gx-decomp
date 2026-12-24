@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/lsc.h"
@@ -17,11 +18,6 @@ struct LSCStatCallback lsc_stat_callback;
 
 extern LSCObject lsc_obj[LSC_MAX_OBJECTS];
 
-extern void LSC_LockCrs(void *);
-extern void LSC_UnlockCrs(void *);
-extern void LSC_CallErrFunc(const char *fmt, ...);
-extern void ADXSTM_Stop(ADXStream *);
-extern void lsc_ExecHndl(LSCObject *);
 
 void LSC_SetLpFlg(LSCObject *lsc, s32 loop) {
     if (lsc == NULL) {

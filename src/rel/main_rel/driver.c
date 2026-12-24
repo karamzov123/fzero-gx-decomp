@@ -1,3 +1,7 @@
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/mdlload_api.h"
+#include "dol/av.h"
+#include "rel/main_rel/print_api.h"
 #include "dol/av_model_archive.h"
 #include "dol/av_model.h"
 #include "game/driver.h"
@@ -51,45 +55,29 @@ typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
-extern void pad_poll_in_retrace(void);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
-extern void *mdlload_texture_list(void *name);
 extern u32 av_disp_calc_tex_size(void *list);
 extern uintptr_t av_load_get_texture_data(void *file, u32 index);
 extern void av_load_free_texture_list(void *value);
 extern void driver_draw(Driver *self, s32 enlarged);
 extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
-extern void mathutil_mtxA_invert(void);
-extern void av_load_free_model_archive(void *value);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_color(u8 color_code);
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void mathutil_mtxA_rotate_x(u32);
-extern DriverFoundModel *av_load_find_model(void *, void *);
 extern void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
-extern void mathutil_mtxA_from_rotate_z(s16 angle);
-extern void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
 extern void **av_disp_get_mtx_table(void);
 extern void av_disp_reset_model_mtxs(AvModel *, void *);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
-extern void debug_print_set_kind(u8 value);
 #ifdef __MWERKS__
 extern s32 vsprintf(u32 s, u32 format, u32 args);
 #else
 #include <stdarg.h>
 extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
-extern int debug_print_puts(const char *str);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
 extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
-extern void debug_print_set_pos_in_cells(u32 col, u32 row);
-extern void debug_print_set_pos(u16 x, u16 y);
-extern void debug_print_set_color_code(u8 value);
-extern void debug_print_init(void);
 extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
 
 DriverJointIds driver_joint_ids = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};

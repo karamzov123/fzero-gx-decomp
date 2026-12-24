@@ -1,3 +1,4 @@
+#include "rel/main_rel/mdlload_api.h"
 #include "dol/avfile.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -17,8 +18,6 @@
 extern s32 archive_enabled;
 extern s32 archive_disc_fallback;
 extern ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap);
-extern void *mdlload_texture_list_from_memory(void *data, void *base);
-extern void *mdlload_texture_list(void *name);
 extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
 extern void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size);
 

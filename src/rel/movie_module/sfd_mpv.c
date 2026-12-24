@@ -1,3 +1,10 @@
+#include "sofdec/mpv_lib.h"
+#include "sofdec/mcp_not.h"
+#include "sofdec/memsetd.h"
+#include "sofdec/uty_tmr.h"
+#include "sofdec/cmptime.h"
+#include "sofdec/muldiv.h"
+#include "sofdec/sfd_lib.h"
 #include "dolphin/os_address.h"
 #include "msl/string.h"
 #include "sofdec/sfd_handle.h"
@@ -16,70 +23,7 @@
 #define SFMPV_DELIM_END 0x80
 #define SFMPV_DELIM_HEADERS 0xCC
 
-extern u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
-extern char *MPV_BsearchDelim(char *end, s32 length, u32 mask);
-extern int MPV_CheckDelim(const u8 *data);
-extern s32 MPV_Init(s32 max_handles, void *work_buf);
-extern void MPV_Finish(void);
-extern MPVContext *MPV_Create(void);
-extern s32 MPV_Destroy(MPVContext *handle);
-extern int MPV_SetErrCallback(MPVContext *handle, MPVErrorCallback callback, void *object);
-extern s32 MPV_SetCondition(MPVContext *movie, s32 index, intptr_t value);
-extern s32 MPV_CheckEmptyMacroblocks(const u8 *data, intptr_t length, s32 macroblock_count);
-extern void MPV_SetPicUsrBuf(MPVContext *context, void *buffer, s32 capacity);
-extern void MPV_GetPicUsr(MPVContext *context, void **buffer, s32 *size);
-extern s32 MPVHDEC_DecHeaderMem(void *handle, SJCK *header, s32 *consumed);
-extern int MPVHDEC_DecHeader(void *handle, SJ *stream);
-extern int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers);
-extern int MPV_SkipToFrame(void *handle, SJ *stream);
-extern void MPV_GetDecodeCounts(const MPVContext *movie, s32 *decoded, s32 *skipped);
-extern int MPV_GetLinkFlags(MPVContext *movie, s32 *closed, s32 *broken);
-extern s32 MPV_GetPictureAttrs(MPVContext *movie, MPVPictureAttributes *picture);
-extern s32 MPV_GetBitRate(MPVContext *movie, s32 *bit_rate);
-extern int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *buffer_fill);
 extern u32 SJRBF_GetFlowCnt(SJ *stream, s32 channel, s32 direction);
-extern void *MEM_Copy(void *dst, const void *src, u32 size);
-extern void UTY_MemsetDword(u32 *dst, u32 value, u32 count);
-extern s64 UTY_GetTmr(void);
-extern int UTY_CmpTime(int a, int b, int c, int d);
-extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
-extern s32 UTY_MulDivRound(s32 a, s32 b, s32 c);
-extern int SFMPVF_GetNumFrm(SfdHandle *handle);
-extern int SFMPVF_IsNextFrmReady(SfdHandle *handle);
-extern int SFMPVF_IsTermDec(SfdHandle *handle);
-extern void SFMPVF_TermDec(SfdHandle *handle);
-extern void SFMPVF_SetGopStat(SfdHandle *handle, int state);
-extern SfdMpvFrame *SFMPVF_AllocFrm(SfdHandle *handle);
-extern SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *last_frame);
-extern void SFMPVF_FreeFrm(SfdMpvFrame *frame);
-extern void SFMPVF_StbyFrm(SfdMpvFrame *frame);
-extern void SFMPVF_RefStbyFrm(SfdMpvFrame *frame);
-extern void SFMPVF_EndDrawFrm(SfdMpvFrame *frame);
-extern void SFMPVF_EndRefFrm(SfdMpvFrame *frame);
-extern int SFBUF_GetRingBufSiz(SfdHandle *handle, int index);
-extern int SFBUF_GetRTot(SfdHandle *handle, int index);
-extern int SFBUF_GetWTot(SfdHandle *handle, int index);
-extern void SFBUF_AddRtotSj(SfdHandle *handle, int index, int amount);
-extern int SFBUF_RingGetSj(SfdHandle *handle, int index, SJ **output);
-extern int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer);
-extern int SFBUF_RingAddRead(SfdHandle *handle, int index, int amount);
-extern int SFBUF_RingGetDataSiz(SfdHandle *handle, int index);
-extern void SFBUF_RingGetDlm(SfdHandle *handle, int index, u8 **position, u8 **end);
-extern void SFBUF_RingSetDlm(SfdHandle *handle, int index, u8 *position, u8 *end);
-extern int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, uintptr_t position, SfdPtsEntry *output);
-extern int SFCON_IsEndcodeSkip(SfdHandle *handle);
-extern int SFCON_IsVideoEndcodeSkip(SfdHandle *handle);
-extern int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate);
-extern void SFCON_UpdateConcatTime(SfdHandle *handle, int concat_time);
-extern void SFPLY_AddDecPic(SfdHandle *handle, int count, int picture_type);
-extern void SFPLY_AddSkipPic(SfdHandle *handle, int count, int picture_type);
-extern void SFTIM_InitTtu(SfdTimeUnit *unit, s32 value);
-extern void SFTIM_UpdateItime(SfdTimerState *state, s32 time);
-extern s32 SFTIM_GetNextItime(SfdTimerState *state, s32 time);
-extern s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);
-extern s32 SFTIM_GetSpeed(SfdHandle *handle);
-extern void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
-extern s32 SFHDS_GetColType(SfdHandle *handle);
 extern const SfdTransportInterface SFD_tr_ad_adxt; /* SFD_tr_ad_adxt */
 
 int SFMPV_Init(SfdHandle *handle);                                         /* SFMPV_Init */

@@ -7,7 +7,6 @@
 const char sfx_str_sfxz_tag[] __attribute__((aligned(8))) = "SFXZ";
 const char sfx_str_sfxinfe_tag[] __attribute__((aligned(8))) = "SFXINFE";
 
-unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
 void SFX_SetCompoMode(SFXHandle *handle, s32 mode) {
     handle->composition_mode = mode;

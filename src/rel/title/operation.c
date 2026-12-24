@@ -1,5 +1,13 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "rel/main_rel/coli_b_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/burner_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/lg.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
@@ -90,8 +98,6 @@ extern u32 hud_flags[4];
 #include "game/system_cursor.h"
 extern void (*game_replay_event_reader)(void);
 
-extern void car_phys_clear_course_state(void *);
-extern void pad_update(void);
 extern MachineRecord *game_get_machine_records_ptr(void);
 #ifdef __MWERKS__
 extern void game_set_player_cars(s32, void *, void *, u32 *);
@@ -110,21 +116,10 @@ extern int game_run_frame(void);
 extern void game_request_immediate_exit(void);
 extern u32 game_get_race_heap(void);
 extern void game_set_pause_flag(u32);
-extern void scene_models_load(u32 index);
-extern void scene_models_free(u32 index);
-extern void load_cancel_all(void);
-extern void load_free_unlocked_slots(void);
-extern void fade_stop(void);
-extern void font_printf_fit_width(f32, const char *, ...);
-extern void font_begin_text_bounds(void);
-extern void font_draw_frame(GXColor color, f32 value);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
-extern void burner_reset_car(void *);
 extern u32 replay_read_bits(void *, u32 *, s32);
-extern void CalcSingleLight(void *);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void screen_fade_set_alpha(f32);
 extern void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *);
 #if VERSION == VERSION_JPN
 extern void GXSetProjectionv(f32 *);

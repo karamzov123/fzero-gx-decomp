@@ -1,3 +1,11 @@
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/rep_memcard_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
 #include "game/machine_record.h"
 #include "game/scene_models.h"
 #include "version.h"
@@ -54,30 +62,12 @@ extern u32 game_run_frame(void);
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/replay_api.h"
-extern void fade_set_color(GXColor color);
-extern void rep_memcard_init(TaskManager *);
-extern void rep_memcard_set_next_state(u32);
-extern void scene_models_load(u32);
-extern void load_mode_bitmaps(s16);
-extern void bitmap_create_heap(u32);
-extern void bitmap_cache_open(u32, u32);
 
-extern void event_exec(void);
-extern s32 rep_memcard_is_busy(void);
-extern u8 rep_memcard_is_canceled(void);
-extern void timer_set_main_events_done(void);
-extern void bitmap_cache_close(u32);
 extern void bitmap_destroy_heap(s32 index);
-extern void load_free_mode_bitmaps(s16);
-extern void scene_models_free(u32);
-extern u32 rep_memcard_take_data(void *);
 #ifdef __MWERKS__
-extern void rep_memcard_exit(void);
 #else
-extern void rep_memcard_exit(void);
 #define rep_memcard_exit() (rep_memcard_exit)()
 #endif
-extern void event_exit(void);
 
 void replay_mode_race_setup(RaceState *race);
 void replay_mode_main(void);

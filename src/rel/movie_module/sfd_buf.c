@@ -1,9 +1,9 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_buf.c (CRI SFD): the buffers of a handle. The library is compiled with deferred inlining, so this
  * file is in the opposite order of the retail code. */
 
-void SFPTS_InitPtsQue(SfdPtsQueue *queue); /* SFPTS_InitPtsQue */
 SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size); /* SJRBF_Create */
 
 void SFBUF_Init(int *work) {

@@ -1,3 +1,19 @@
+#include "sofdec/adx_lib.h"
+#include "rel/option/option_step_selection_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/rumble_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/lg.h"
+#include "rel/car_colchg/car_colchg_api.h"
+#include "rel/main_rel/_prolog_api.h"
+#include "rel/option/option_b_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "minmax.h"
 #include "types.h"
@@ -231,32 +247,8 @@ typedef struct OptionLabel {
 /* option_save_wait_init */
 
 
-extern void ADXT_Stop(void *);
-extern s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizontal);
-extern void bitmap_cache_open(int, int);
-extern void bitmap_cache_close(u32);
-extern void pad_clamp_stick_gate(s8 *, s8 *, StickPoint *, StickRange *);
-extern s8 pad_clamp_axis(s8, u8 *, u8 *);
-extern u8 pad_get_controller_kind(u32);
-extern void timer_clear_unread_flag(void);
-extern void timer_set_main_events_done(void);
 #include "rel/main_rel/task_manager.h"
-extern void event_exec(void);
-extern void scene_models_load(u32);
-extern void scene_models_free(u32);
-extern void event_exit(void);
-extern void load_mode_bitmaps(s16 index);
-extern void load_free_mode_bitmaps(s16);
-extern void bitmap_create_heap(int);
 extern void bitmap_destroy_heap(u32);
-extern void font_set_add_color(GXColor);
-extern void font_begin_text_bounds(void);
-extern void font_draw_window(GXColor color, f32 value);
-extern void font_draw_window_at_z(GXColor fill_color, f32 z, f32 padding);
-extern void font_begin_highlight_bounds(void);
-extern void font_draw_highlight(GXColor, f32, f32);
-extern void font_save_state(void);
-extern void font_restore_state(void);
 extern void sprite_draw_buffer(void);
 extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 #ifdef __MWERKS__
@@ -279,13 +271,6 @@ extern u32 memcard_find_existing_files(u32);
 extern void memcard_draw_error(s32, u8, u32, u32);
 extern void memcard_apply_game_data(void);
 extern u32 memcard_make_timestamp(void);
-extern void RumbleInit(void);
-extern void RumbleMain(void *context);
-extern void RumbleEnd(void);
-extern void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
-extern void RumbleSetEnableMask(u8);
-extern u8 RumbleGetEnableMask(void);
-extern s32 sync_game_progress_save(void);
 #ifdef __MWERKS__
 /* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
  * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI
@@ -296,12 +281,6 @@ extern GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 cou
 #endif
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 extern void GXSetTevColor(s32, GXColor);
-extern void ADXT_SetOutVol(void *, s32);
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void screen_2d_set_size(f32, f32);
-extern void screen_2d_get_size(f32 *, f32 *);
-extern void screen_2d_setup_projection(void);
-extern void screen_fade_set_alpha(f32);
 extern void gxutil_save_projection(void);
 extern void gxutil_restore_projection(void);
 #include "game/sound_streams.h"
@@ -322,10 +301,8 @@ extern s32 mathutil_atan2(f32, f32);
 #include "game/game_main.h"
 void option_common_disp(void *context);
 static void option_draw_confirm(u32 cursor, char *text);
-void _prolog(void);
 void option_mode_main(void);
 void option_mode_draw(void);
-void _epilog(void);
 void option_submode_init(void);
 void option_menu_disp(void *context);
 void option_menu_init(void);
@@ -382,14 +359,9 @@ u8 *option_find_half_width_char(u8 *s);
 void option_language_init(void);
 void option_language_main(void);
 void option_language_exit(void);
-void main_set_language(s32 language);
 #endif
 
 /* name_entry.c (the next translation unit of the module) */
-void option_card_files_init(void);
-void option_card_files_exit(void);
-u32 option_card_files_update(void);
-void OptionGhostDisp(void *context);
 void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port);
 s32 option_name_entry_update(void);
 void option_name_entry_exit(void);

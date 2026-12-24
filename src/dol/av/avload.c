@@ -1,3 +1,4 @@
+#include "dolphin/ar.h"
 #include "dolphin/os_address.h"
 #include "dol/av_model_archive.h"
 #include "dol/av_model.h"
@@ -28,8 +29,6 @@ void (*av_load_after_close_func)(struct DVDFileInfo *file);
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
 
-extern u32 ARGetDMAStatus(void);
-extern void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 extern void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);

@@ -1,3 +1,11 @@
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "sofdec/adx_lib.h"
+#include "dolphin/os/OSRtc.h"
+#include "dol/runtime.h"
+#include "dol/lg.h"
+#include "dol/av.h"
 #include "sofdec/mwply.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -111,20 +119,12 @@ extern struct ProfileState profile_state;
 
 
 #include "rel/main_rel/task_manager.h"
-extern void timer_set_main_events_done(void);
-extern void event_exec(void);
-extern void event_exit(void);
-extern void timer_clear_unread_flag(void);
 extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
 extern f32 StaffRollInit(u32, u32, f32);
 extern void StaffRollMain(void *context);
 extern void StaffRollDisp(void *context);
-extern void load_mode_bitmaps(s16);
-extern void load_free_mode_bitmaps(s16);
-extern void scene_models_load(u32);
-extern void scene_models_free(u32);
 #include "game/rel_module.h"
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
@@ -132,27 +132,15 @@ extern void decode_octal_escapes(const char *, char *);
 #endif
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern s32 sprite_draw_pixels_now(FontDrawPacket *, u32, s16, s16, void *);
-extern void ADXT_Stop(void *);
-extern void ADXT_Pause(void *, s32);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 #if VERSION == VERSION_PAL
-extern u32 OSGetEuRgb60Mode(void);
 #endif
-extern u32 VIGetNextField(void);
-extern char *strchr(const char *, int);
-extern s32 sscanf(const char *, const char *, ...);
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
 extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
-extern void screen_fade_set_alpha(f32);
-extern f32 screen_2d_set_height(f32);
-extern void screen_2d_setup_projection(void);
-extern void av_system_set_deflicker(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
 extern void GXSetTevColorS10(u32 id, GXColorS10 color);
-extern void gxutil_set_vtx_attr_fmt(u32, s32, s32, s32, u8);
 
 void movie_mode_main(void);
 void movie_mode_draw(void);

@@ -1,3 +1,5 @@
+#include "dolphin/os/OSError.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/os/OSReset.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSCache.h>
@@ -9,7 +11,6 @@
 #include <dolphin/os/OSError.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-extern void __OSUnhandledException(__OSException exception, OSContext *context, u32 dsisr, u32 dar);
 #include "types.h"
 
 u32 OSGetPhysicalMemSize(void) {
@@ -142,7 +143,6 @@ static void RealMode(uintptr_t addr) { (void)addr; }
 #endif
 
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 
 OSResetFunctionInfo ResetFunctionInfo = {

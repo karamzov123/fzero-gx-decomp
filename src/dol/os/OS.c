@@ -1,3 +1,11 @@
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/exi.h"
+#include "dolphin/si.h"
+#include "dol/trk.h"
+#include "dol/db.h"
+#include "dolphin/os/OSAlarm.h"
+#include "dolphin/os/OSCache.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/base/PPCArch.h"
@@ -5,11 +13,7 @@
 #include "version.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
-extern void __OSInterruptInit(void);
-extern void EXIInit(void);
-extern void SIInit(void);
 extern void __OSThreadInit(void);
-extern void EnableMetroTRKInterrupts(void);
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSCache.h>
@@ -47,22 +51,18 @@ typedef struct BI2Debug {
 
 
 
-void DBPrintf(char *format, ...);
 
 
 
 
 void OSRegisterVersion(const char *id);
 
-void OSInitAlarm(void);
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 void DVDInit();
 
 BOOL DVDInquiryAsync(DVDCommandBlock *block, DVDDriveInfo *info, DVDCBCallback callback);
 
-extern BOOL __DBIsExceptionMarked(__OSException);
 
 
 
@@ -90,9 +90,7 @@ void ClearArena(void);
 
 void InquiryCallback(s32 result, DVDCommandBlock *block);
 
-void ICFlashInvalidate(void);
 
-void __OSUnhandledException(__OSException exception, OSContext *context, u32 dsisr, u32 dar);
 
 /* Preserve __OSGetDIConfig's linker relocation to the DI bank. */
 extern vu32 __DIRegs[16];
@@ -115,7 +113,6 @@ extern u8 __ArenaLo[];
 
 extern char _stack_addr[];
 
-extern void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context);
 
 extern u32 __DVDLongFileNameFlag;
 

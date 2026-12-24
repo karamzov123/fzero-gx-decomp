@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "game/light.h"
 #include "dolphin/os/OSError.h"
@@ -22,7 +23,6 @@ typedef struct {
 } LightSet;
 
 extern void av_copy_memset_lc(void *dst, int value, u32 size);
-extern void GXLoadLightObjImm(void *obj, u32 mask);
 extern void av_material_set_specular_light_dir(void *spec);
 extern u32 av_material_set_light_mask(u32 mask);
 

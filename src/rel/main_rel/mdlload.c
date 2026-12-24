@@ -1,3 +1,5 @@
+#include "dol/av.h"
+#include "rel/main_rel/bg_lig_b_api.h"
 #include "rel/main_rel/coli_api.h"
 #include "dolphin/os_address.h"
 #include "game/fog_channel.h"
@@ -38,7 +40,6 @@ extern u32 game_rand_seed;
 #include "minmax.h"
 extern u8 som_lz_header[32];
 
-extern f32 mathutil_sin(s32 angle);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
@@ -52,7 +53,6 @@ extern s32 camera_is_view_driving(u8 index);
 extern s32 camera_is_live_stage_shot(void);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 extern void background_set_add_color(GXColor *color);
-extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);
 
 void *mdlload_count_archive_models(AvModelArchive *model);
 void mdlload_count_model(void *resource);

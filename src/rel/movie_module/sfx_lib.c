@@ -1,17 +1,9 @@
+#include "sofdec/cft.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "sofdec/sfx.h"
 
 #include "msl/string.h"
-SFXZObject *SFXZ_Create(void);
-void SFXZ_Destroy(SFXZObject *object);
-void SFXZ_Finish(void);
-void SFXZ_Init(void);
-SFXAObject *SFXA_Create(void);
-void SFXA_Destroy(SFXAObject *object);
-void SFXA_Finish(void);
-void SFXA_Init(void);
-void CFT_Ycc420plnToArgb8888Init(void);
 
 const char sfx_version_string[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
 

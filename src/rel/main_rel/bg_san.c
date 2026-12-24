@@ -1,3 +1,5 @@
+#include "rel/main_rel/alloc_api.h"
+#include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/coli_api.h"
@@ -56,8 +58,6 @@ extern void phys_append_shadow_tev_stage(void *obj);
 #include "game/game_main.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
-extern s32 alloc_switch_to_main_heap(void);
-extern void alloc_restore_heap(void);
 extern void screen_effect_free_all(void);
 
 void bg_san_load(void) {
@@ -75,8 +75,6 @@ extern void bg_san_init_dust(BgSanWork *);
 extern void screen_effect_set_distort_tex(void *obj);
 extern void screen_effect_free_all(void);
 
-extern s32 alloc_switch_to_main_heap(void);
-extern void alloc_restore_heap(void);
 void bg_san_init(void) {
     BgSanWork *obj;
     s32 i;
@@ -253,7 +251,6 @@ void bg_san_get_creature_prev_pos(Vec3 *dst, s16 index) {
 typedef Vec3 Vec;
 
 extern u32 game_rand_seed;
-extern void mathutil_mtxA_from_rotate_y(s16);
 /* one step of the executable's random generator, game_rand_seed */
 void bg_san_spawn_dust(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
@@ -366,7 +363,6 @@ void bg_san_draw_dust(BgSanWork *work) {
 #include "rel/main_rel/background.h"
 
 
-extern void mathutil_mtxA_rotate_z(s32 angle);
 /* Retail emits this conversion inline at each of its three call sites: bg_san_draw_dust_particle's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -658,7 +654,6 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
 
 #include "rel/main_rel/background.h"
 
-extern void mathutil_mtxA_rotate_z(s32 angle);
 
 
 /* Draws one sand cloud. */
@@ -765,7 +760,6 @@ void bg_san_exit_spot_lights(BgSanWork *work) {
 #include "rel/main_rel/bg_lig.h"
 
 
-extern f32 mathutil_sin(s32 value);
 
 void bg_san_update_spot_lights(BgSanWork *work, u32 view_count_mask) {
     s32 count = work->spots.count;
@@ -901,8 +895,6 @@ typedef struct {
     u8 pad_36[0xA];
 } FlagInitVertex;
 
-extern void *av_disp_get_effective_header(void *);
-extern void *av_disp_get_effective_vertices(void *);
 
 void bg_san_init_flag(CourseFlag *flag, void *model) {
     u32 *count;
@@ -1125,7 +1117,6 @@ typedef struct {
 } FlagUpdateVertex;
 
 
-extern f32 mathutil_rsqrt_and_sqrt(f32, f32 *);
 extern u32 game_rand_seed;
 
 /* one step of the executable's random generator, game_rand_seed, scaled to [0, 1]; returned as f64 so the

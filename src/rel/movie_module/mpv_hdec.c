@@ -1,3 +1,7 @@
+#include "sofdec/mpv_lib.h"
+#include "dol/runtime.h"
+#include "sofdec/memcpyd.h"
+#include "sofdec/memsetd.h"
 #include "sofdec/mpvabdec.h"
 #include "types.h"
 #include "byte_order.h"
@@ -7,42 +11,11 @@
 #include "sofdec/sj.h"
 #include "sofdec/mpv_context.h"
 
-extern void mpvdec_ResetDcPredictors(MPVContext *context);
-extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
-extern u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
-extern int MPV_CheckDelim(const u8 *data);
 extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
-extern int atoi(const char *str);
 #include "sofdec/mpv.h"
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
-extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
-extern s32 MPVCDEC_NintraBlocks(MPVContext *context);
-extern void MPVVLC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void MPVVLC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void MPVVLC_SkipBMacroblocks(MPVContext *context, s32 count);
-extern void MPVUMC_SkipPMacroblocks(MPVContext *context, s32 count);
-extern void MPVUMC_ReconstructBidirect(MPVContext *context);
-extern void MPVUMC_ReconstructBackward(MPVContext *context);
-extern void MPVUMC_ReconstructForward(MPVContext *context);
-extern void MPVUMC_ReconstructIntra(MPVContext *context);
-extern void MPVCDEC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void MPVCDEC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void MPVCDEC_SkipBMacroblocks(MPVContext *context, s32 count);
-extern void MPVCDEC_SkipPMacroblocks(MPVContext *context, s32 count);
-extern void MPVCDEC_ReconstructBidirect(MPVContext *context);
-extern void MPVCDEC_ReconstructBackward(MPVContext *context);
-extern void MPVCDEC_ReconstructForward(MPVContext *context);
-extern void MPVCDEC_ReconstructForwardRef(MPVContext *context);
-extern void MPVCDEC_ReconstructIntra(MPVContext *context);
-extern void MPVCDEC_ReconstructIntraRef(MPVContext *context);
-extern void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream);
-extern void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream);
-extern void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream);
-extern void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream);
-extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 count);
-extern void UTY_MemsetDword(u32 *dst, u32 value, u32 count);
 
 static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {
     0, mpvdec_DecodeIMacroblocks, mpvdec_DecodePMacroblocks, mpvdec_DecodeBMacroblocks, mpvdec_DecodeDMacroblocks
@@ -81,7 +54,6 @@ static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
 };
 extern SJ *SJMEM_Create(void *data, s32 size);
 int MPVHDEC_DecHeader(void *handle, SJ *stream);
-extern int MPVM2V_DecHeader(void *context, void *stream);
 extern int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length);
 extern s32 mpvhdec_DecPicHeader(MPVContext *context, SJ *stream);
 extern s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream);

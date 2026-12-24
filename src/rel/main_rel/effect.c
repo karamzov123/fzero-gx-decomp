@@ -1,3 +1,8 @@
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/effect_car_api.h"
+#include "rel/main_rel/background_d_api.h"
+#include "rel/main_rel/ptclput_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/effect_api.h"
 #include "minmax.h"
@@ -563,9 +568,6 @@ struct TrackQuery;
 struct CurveCache;
 struct CarBody;
 extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
-extern void timer_slot_start(u32);
-extern u32 timer_slot_elapsed_us(s32 slot);
-extern void alloc_free_delayed(int heap, void *allocation, u32 size, const char *file, int line);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_culled(void *object);
 extern void objput_draw_model_culled_mtxA(void *object);
@@ -574,11 +576,6 @@ extern void avline_draw_seg_vtx(void *, void *);
 extern void avline_draw_strip_vtx(u16, void *);
 extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 camera_is_sphere_visible(void *, f32);
-extern void effect_car_init(void *effect);
-extern void effect_car_exit(void *effect);
-extern void effect_car_update(void *effect);
-extern void effect_car_colip_init(void *effect);
-extern void effect_car_colip_update(void *effect);
 extern s32 camera_is_view_driving(u8);
 extern s32 camera_is_car_viewed(u8);
 extern void *car_get_body(int);
@@ -594,10 +591,6 @@ extern s8 car_get_camera_slot(int);
 extern void car_get_effect_pos(u32, Vec3 *);
 extern void *car_get_data(s8);
 extern u32 car_get_sect(u32 index);
-extern void bg_draw_sprite(BgSprite *sprite);
-extern void ptclput_init(void);
-extern void ptclput_free(void);
-extern void ptclput_reset(void);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);

@@ -1,3 +1,4 @@
+#include "dolphin/dsp.h"
 #include "dolphin/exi.h"
 #include "dolphin/os_address.h"
 #include <dolphin/card/CARDPriv.h>
@@ -262,8 +263,6 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     return 0;
 }
 
-u32 DSPCheckMailToDSP(void);
-void DSPSendMailToDSP(u32 mail);
 
 void InitCallback(void *_task) {
     s32 chan;

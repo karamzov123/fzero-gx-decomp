@@ -10,7 +10,6 @@ DVDFileInfo av_support_dvd_file;
 
 extern void av_load_init_tex_obj(AvTexture *, void *, struct AvTextureList *);
 extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
-extern s32 DVDReadPrio(DVDFileInfo *file, void *buffer, s32 length, s32 offset, s32 priority);
 extern BOOL DVDClose(DVDFileInfo *file);
 
 void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures) {

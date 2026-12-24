@@ -1,3 +1,6 @@
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/profile/profile_api.h"
 #include "minmax.h"
 #include "game/vec3.h"
 #include "game/machine_parameters.h"
@@ -54,7 +57,6 @@ extern u16 bitmap_get_image_height();
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 #if VERSION == VERSION_PAL
-extern void font_printf_fit_width(f32, const char *, ...); /* prints text squeezed into a width */
 #endif
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
@@ -67,11 +69,9 @@ extern void car_draw(void *, s8, void *, u32, u32, f32);
 #else
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 #endif
-extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
-extern void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* wording of a string literal in the USA and the Japanese release */
 #define TEXT(usa, jpn) VERSION_SELECT(usa, usa, jpn)

@@ -1,3 +1,16 @@
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "dol/lg.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/accessory_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/ghost_api.h"
@@ -64,8 +77,6 @@ extern f32 mathutil_sin(s32);
 
 
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
-extern void CalcSingleLight(LightDef *);
-extern void parts_set_color_record(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 #include "game/mode.h"
@@ -73,26 +84,11 @@ extern void mathutil_mtxA_rotate_y(s32);
 #include "game/sound_streams.h"
 
 
-extern u32 light_calc_buf_size(u16, u16, u16);
-extern void light_init_buf(void *);
-extern void event_exec(void);
-extern void timer_set_main_events_done(void);
-extern void event_exit(void);
-extern void LightMain(void *context);
-extern void scene_models_load(u32);
-extern void scene_models_free(u32);
-extern void bitmap_create_heap(int);
 extern void bitmap_destroy_heap(int);
-extern void load_mode_bitmaps(s16);
-extern void load_free_mode_bitmaps(s16);
-extern void bitmap_cache_open(int, int);
-extern void bitmap_cache_close(int);
-extern void screen_fade_set_alpha(f32);
 extern void game_get_race_state(RaceState *);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
-extern void font_printf_fit_width(f32, const char *, ...);
 extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_buffer(void);
@@ -138,23 +134,13 @@ typedef struct PPScoreRow {
 } PPScoreRow;
 extern u8 pilotpoint_has_password(void);
 extern u32 game_rand_seed;
-extern u32 strtable_find(StringTable *, const char *);
-extern MachineRecord *game_get_machine_records_ptr(void);
-extern void ax_get_random_parts_and_car(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
-extern s16 parts_get_flagged_index_in_kind(s16, s16, u32);
-extern s16 parts_get_random_flagged(s16, u32, u32);
-extern u32 parts_get_flags(s16);
 
 #include "game/part_info.h"
 
 
-extern char *parts_get_name(s16, char *, s16);
-extern s16 parts_get_kind(s16);
 
 
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-extern void *parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
-extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 
 extern s32 memcard_enabled;
 
@@ -3771,7 +3757,6 @@ void pilotpoint_machine_get_main(void) {
 /* fzgx:begin pilotpoint_machine_get_exit */
 extern u8 memcard_get_busy_slots(void);
 extern s32 memcard_get_probe_result(u32);
-extern void sync_game_progress_save(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
 extern s32 memcard_has_succeeded(void);
@@ -4096,17 +4081,10 @@ void pilotpoint_memcard_disp(void *context) {
 /* fzgx:end pilotpoint_memcard_disp */
 
 
-extern u8 ax_get_course_index(u8);
 extern void ax_get_dummy_course_record(u8, PPRecord *);
-extern void password_encode(void);
 void pilotpoint_draw_card_messages(f32);
 extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
-extern u8 *password_get_string(void);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
-extern u8 password_get_body(void);
-extern u8 password_get_cockpit(void);
-extern u8 password_get_booster(void);
-extern s16 parts_get_part_of_kind(s16, s16);
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
 
 s32 pilotpoint_card_expired;
@@ -4981,8 +4959,6 @@ static inline GXColor with_alpha(GXColor c, f32 alpha) {
     return c;
 }
 
-extern void font_begin_text_bounds(void);
-extern void font_draw_frame_at_z(GXColor color, f32 z, f32 padding);
 
 /* Unknown retail objects: .rodata 0x4F4..0x514, nine colours. No code or data in any REL refers to them. */
 const GXColor pilotpoint_unused_green_white_colors[9] = {

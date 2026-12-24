@@ -1,3 +1,4 @@
+#include "sofdec/mcp_not.h"
 #include "sofdec/mps.h"
 #include "sofdec/sfd_handle.h"
 
@@ -26,7 +27,6 @@ int SFCON_IsEndcodeSkip(SfdHandle *handle);                                   /*
 void SFHDS_ReprocessHdr(SfdHandle *handle);
 int SFHDS_SetHdr(SfdHandle *handle, int stream_index, const u8 *data, int size, int *header_flag);
 int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
-void *MEM_Copy(void *destination, const void *source, u32 size);    /* MEM_Copy */
 
 int SFMPS_Init(SfdHandle *handle);
 int SFMPS_Finish(SfdHandle *handle);

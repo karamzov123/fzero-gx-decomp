@@ -1,3 +1,14 @@
+#include "dol/mtx.h"
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/get_line_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/coli_b_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "rel/main_rel/frustum_api.h"
+#include "rel/main_rel/car_test_api.h"
+#include "rel/main_rel/mdlload_api.h"
 #include "rel/main_rel/archive.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/motion_list.h"
@@ -243,15 +254,9 @@ typedef struct {
     u32 values[41];
 } CarKindFlagTable;
 
-extern void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 near_z, f32 far_z);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void get_line_clear(void);
 extern void *coli_get_state(void);
-extern MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
-extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
-extern void parts_set_color_record(MachineRecord *);
 /* float first: car_update_progress loads t before index */
 #ifdef __MWERKS__
 extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
@@ -274,24 +279,10 @@ extern s32 coli_follow_sect_or_keep(void *point, f32 *ratio, s32 index);
 extern s32 coli_follow_sect(Vec3 *, f32 *, intptr_t);
 extern s32 coli_check_in_sect(Vec3 *, s32, s32);
 extern s32 coli_pass_time_extension_gate(Vec3 *, Vec3 *, u32 *);
-extern void car_phys_init(CarBody *, MachineParameterRecord *);
-extern void car_phys_reset_at_speed(CarBody *self, f32 value);
-extern void car_phys_update(CarBody *b);
-extern s32 car_phys_collide_cars(CarBody *, CarBody *);
-extern void car_phys_end_frame(CarBody *);
-extern void car_phys_crash(void *);
-extern void car_phys_finish_race(CarBody *);
-extern void car_phys_collide_course(CarBody *);
-extern MachineRecord *game_get_machine_records_ptr(void);
-extern void timer_slot_start(s32);
-extern u32 timer_slot_elapsed_us(s32);
 extern void game_get_race_state(RaceState *);
 extern s32 load_get_file_addr(const char *path);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
-extern void DrawOrdSys(void);
-extern void frustum_save(void);
-extern void frustum_restore(void);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_unsplit(AvModel *);
 extern void objput_set_add_color_u8(GXColor *);
@@ -301,7 +292,6 @@ extern void shadowmap_set_target(void *, void *, void *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
-void car_test_init_cars(Car *cars);
 extern void burner_create_car_burners(void *, void *);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
@@ -317,16 +307,11 @@ extern void driver_update_for_car(Car *);
 extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
-extern void enemy_ctrl_setup_cars(CarBody *);
 extern void EnemyControlMain(void *car);
-extern void enemy_ctrl_apply_ai_output(CarBody *);
-extern struct AvTextureList *mdlload_texture_list(char *);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
 extern void render_fill_view(void *);
 extern void render_draw_texture_preview(void *texture, void *rect);
-extern void GXCopyTex(void* dest, u8 clear);
-extern void GXGetTexObjAll(CarDebugTexObj *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);

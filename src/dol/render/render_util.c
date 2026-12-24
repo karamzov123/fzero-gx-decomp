@@ -1,3 +1,4 @@
+#include "dolphin/os/OSRtc.h"
 #include "version.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -485,7 +486,6 @@ s32 tv_scale_frame_count(s32 frames) {
     return frames;
 }
 #elif VERSION == VERSION_PAL
-extern u32 OSGetEuRgb60Mode(void);
 
 /* Converts a frame count to 50 Hz unless the 60 Hz mode is on; 1 and -1 stay as they are. */
 s32 tv_scale_frame_count(s32 frames) {

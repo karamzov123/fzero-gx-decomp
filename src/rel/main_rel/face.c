@@ -1,3 +1,7 @@
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/frustum_api.h"
+#include "dol/render.h"
 #include "rel/main_rel/game_api.h"
 #include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
@@ -32,7 +36,6 @@ u32 face_players_only = 0;
 u32 face_heap_size;
 uintptr_t face_heap_memory;
 
-extern u32 OSCreateSubHeap(void *start, void *end);
 extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
@@ -211,7 +214,6 @@ void face_destroy_heap(void) {
 /* fzgx:begin face_init */
 extern u8 car_get_count(void);
 typedef u8 TexBufferMipFlag;
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 
 void face_init(void) {
     u32 texsize;
@@ -482,7 +484,6 @@ void face_free_all(void) {
 /* fzgx:end face_free_all */
 
 /* fzgx:begin face_update_pos */
-extern u32 OSCreateSubHeap(void *start, void *end);
 extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
@@ -708,15 +709,11 @@ typedef struct FaceEntry_2 {
 
 extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
-extern void frustum_save(void);
-extern void frustum_restore(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
 extern void av_material_set_ambient_color(f32, f32, f32);
-extern void GXCopyTex(void* dest, u8 clear);
-extern void render_apply_clear_color(void);
 extern void av_disp_get_mtx_table(void);
 extern void *av_load_find_model(void *, void *);
 #ifdef __MWERKS__

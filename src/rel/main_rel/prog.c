@@ -1,3 +1,9 @@
+#include "dolphin/os/OSRtc.h"
+#include "dolphin/gx/GXInternal.h"
+#include "dol/lg.h"
+#include "dol/av.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/driver_b_api.h"
 #include "dolphin/os.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
@@ -33,29 +39,18 @@ extern GamePad pad_buttons[4];
 
 #include "game/pad.h"
 
-extern u32 OSGetProgressiveMode(void);
-extern void GXCopyDisp(void* dest, u8 clear);
-extern void screen_fade_set_alpha(f32 value);
-extern void av_system_set_render_mode(s32 value);
-extern void pad_update(void);
 #include "rel/main_rel/task_manager.h"
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
 #if VERSION == VERSION_PAL
-extern u32 OSGetEuRgb60Mode(void);
-extern void OSSetEuRgb60Mode(u32 mode);
-extern u32 GXSetDispCopyYScale(f32 vscale);
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
 extern void frustum_set_camera(void *rot, void *pos, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 extern void frustum_get(u8 *buf);
-extern void draw2d_begin(void);
-extern void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-extern void draw2d_end(void);
 
 
 void prog_draw_question(void);

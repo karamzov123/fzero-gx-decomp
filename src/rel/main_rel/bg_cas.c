@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
 #include "game/main_rel/phys_types.h"
@@ -186,11 +187,6 @@ void bg_cas_init_dice_views(BgCasWork *work) {
 
 
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_z(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_project_to_ndc(Vec3 *, Vec3 *, f32);
-extern void mathutil_mtxA_mult_left(void *);
 #include "mathutil_vec_distance_sq.h"
 
 #include "dolphin/GXVert.h"

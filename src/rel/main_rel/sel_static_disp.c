@@ -1,3 +1,11 @@
+#include "dol/runtime.h"
+#include "dol/av.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/coli_b_api.h"
+#include "rel/main_rel/bg_lig_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/emb_projection.h"
@@ -83,17 +91,10 @@ typedef struct {
     f32 cam_intr_z;
 } CarViews2pContext;
 #include "game/game_main.h"
-extern f64 pow(f64, f64);
 extern void sprite_draw_now(void *);
 extern u16 bitmap_get_image_height(u32 value);
-extern u32 av_material_set_light_mask(u32 lights);
 
-extern void mathutil_mtxA_from_view_look_at_roll(SelVec3 *, SelVec3 *, s16);
-extern void av_material_set_tex_mtx(u32 index, void *transform);
-extern MachineRecord *sels_get_machine_records(void);
-extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
-extern void font_printf_fit_width(f32, const char *, ...);
 #include "game/part_info.h"
 
 extern void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 player);
@@ -101,23 +102,15 @@ extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 extern void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 player);
 extern void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern int sels_is_player_decided(s16);
-extern f32 mathutil_sin(u32);
 extern u8 sels_get_player_order(u8);
 extern void sels_disp_car_ratings_row(u32, u32, s16, s16);
 extern void sels_disp_pilot_name(s16, s16, s32, s16, s32, f32, f32);
 extern void sels_disp_pilot_name_japanese(s16, s16, f32, f32, s32, s16, s16, s32);
-extern void parts_calc_record_parameters(s16, MachineParameterRecord *);
-extern void car_phys_apply_balance(MachineParameterRecord *, f32);
-extern void car_phys_sim_accel(MachineParameterRecord *, f32 *, f32 *);
 extern void draw2d_begin(void);
 extern void draw2d_points(s16 *x, s16 *y, GXColor *color, u32 n);
 extern void draw2d_end(void);
-extern u8 link_is_player_present(u8);
-extern int link_is_off(void);
-extern void link_get_player_car(u8 player, u8 *car, s8 *car_color);
 extern void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 index);
 extern s32 sels_player_decided[];
-extern u8 link_get_own_index(void);
 #if VERSION == VERSION_PAL
 #endif
 #if VERSION == VERSION_PAL
@@ -134,7 +127,6 @@ extern void sels_disp_window_deco_5_courses(s32, s32);
 extern void sels_disp_course_difficulty(s16);
 extern f32 sels_next_course_scroll;
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
-extern void font_print_fit_width(f32 limit, const char *text);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
 extern void sprite_additive_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
@@ -142,7 +134,6 @@ extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
 extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32 buttons);
-extern void CalcSingleLight(void *value);
 extern void sels_disp_message_bar_sized(const char *message, s32 ac_mode);
 extern void sels_disp_next_course(u8 course);
 extern void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scale, f32 brightness);
@@ -151,7 +142,6 @@ extern void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_off
 typedef struct SelImageTable {
     u32 image[41];
 } SelImageTable;
-extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 extern void sels_disp_weight_class(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern char *sels_get_weight_class_text(f32 farg0, s16 language, char *buffer);
 extern void sels_get_stock_car_ratings(int index, u8 *body, u8 *boost, u8 *grip, s16 player);
@@ -1286,10 +1276,6 @@ extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 
 #include "game/mode.h"
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern u8 link_get_record_index(u8);
-extern void parts_set_color_record(void *);
 
 /* Unsigned preview angles, indexed by player slot. */
 u16 sels_car_view_angle[4];
@@ -5462,7 +5448,6 @@ void sels_disp_car_param_graph(s16 x, s16 y, s16 car, s16 player, s32 unavailabl
 }
 
 
-extern MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
 
 void sels_get_car_params(s16 car, s16 player, void *params) {
     MachineRecord *base;
@@ -5818,7 +5803,6 @@ int sels_is_practice_setting_disabled(u32 row) {
 }
 
 
-extern u32 font_set_anchor(u32);
 typedef struct {
     char *text[VERSION_SELECT(9, 9, 7)][6];
 } SettingValueTextTable;
@@ -6684,7 +6668,6 @@ void sels_disp_course_difficulty(s16 course) {
 
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
-extern void font_set_add_color(GXColor value);
 
 void sels_disp_course_music_toggle(u8 course) {
     s32 owned;

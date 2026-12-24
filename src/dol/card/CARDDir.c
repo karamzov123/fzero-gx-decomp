@@ -1,10 +1,10 @@
+#include "dolphin/os/OSCache.h"
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
 extern CARDControl __CARDBlock[2];
 
 /* --- dol/__CARDUpdateFatBlock.c --- */
-void DCStoreRange(void *addr, u32 nBytes);
 
 /* --- dol/WriteCallback_CARDDir.c --- */
 /* --- dol/WriteCallback_CARDDir.c --- */
@@ -76,7 +76,6 @@ error:
 }
 
 /* --- dol/__CARDUpdateDir.c --- */
-void DCStoreRange(void *addr, u32 nBytes);
 
 void EraseCallback_CARDDir(s32 chan, s32 result);
 

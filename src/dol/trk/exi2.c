@@ -1,8 +1,8 @@
+#include "dol/printf.h"
 #include "dol/trk/exi2_driver.h"
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-extern int printf(const char *format, ...);
 
 static u8 exi2InputPending;
 static BOOL exi2ReadStarted;

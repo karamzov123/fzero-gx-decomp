@@ -1,3 +1,10 @@
+#include "sofdec/adx_lib.h"
+#include "rel/main_rel/camera_c_api.h"
+#include "rel/winning/winning_api.h"
+#include "dol/render.h"
+#include "dolphin/os/OSInternal.h"
+#include "dol/av.h"
+#include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/car_name.h"
 #include "rel/main_rel/ord_tbl_api.h"
@@ -62,10 +69,7 @@ typedef struct RobFlame {
 
 struct ADXTHandle;
 void rob_set_motion(Rob *rob, RobSlot *slot, s32 motion); /* see game/rob_motion.h */
-extern void ADXT_Stop(struct ADXTHandle *);
-extern void *free_camera_get(void);
 extern void camera_setup_view_mtx(void *);
-extern s32 winning_get_spade_count(void);
 extern void offset_table_relocate(void *archive);
 #ifdef __MWERKS__
 extern char *strtable_get(StringTable *table, u16 index);
@@ -82,94 +86,32 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u3
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void objput_queue_model(AvModel *);
 extern void objput_queue_model_at_entry(AvModel *, s32);
-extern void debug_text_printf(const char *format, ...);
-extern void free_camera_set_view(Vec3 *, Vec3 *, s16);
-extern void render_claim_clear_color(GXColor color);
-extern void OSResizeAlloc(void *, u32);
-extern long OSGetAllocCellSize(void *);
-extern void ADXT_StartFname(struct ADXTHandle *, const char *);
-extern void av_load_free_model_archive(AvModelArchive *archive);
-extern AvModel *av_load_find_model(AvModelArchive *archive, const char *name);
 extern void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList *textures);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
-extern void gxutil_set_mat_color0(GXColor color);
-extern void gxutil_set_amb_color0(GXColor color);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 extern void *av_disp_reset_model_mtxs(AvModel *model, void **table);
 #include "game/pad_state.h"
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_rigid_inv_tf_vec_xyz(Vec3 *, f32, f32, f32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/game_camera.h"
 #include "minmax.h"
-extern void mathutil_mtxA_rotate_x(int value);
-extern void mathutil_mtxA_rotate_y(int value);
-extern void mathutil_mtxA_rotate_z(int value);
 void car_draw_emblem_part_common(void * car, u32 part, u32 flags, f32 alpha);
 void car_free_stock_array(void *cars);
-void car_get_common_file_name(s16 car_type, void *name);
 void car_load_array(u8 *cars, u8 *entries, s8 count);
-void car_load_stock_emblem_models(void **p, s16 idx, s16 mask);
-void car_free_stock_emblem_models(uintptr_t models);
 void car_create_update_event(void *race, void *manager, void *car_callback);
-void car_set_race_active(s32 enabled);
 void car_apply_wheel_input(u8 *car);
-s16 car_get_crash_model_index(s16 value, s16 divisor);
-void car_free_bodies(void);
-void car_free_models(void);
 void car_set_grid_race_state(void *value);
-s32 car_compare_grid_order(s16 *a, s16 *b);
-void car_place_on_start_grid_common(f32 speed);
-void car_reset_at_speed(void *car, f32 speed);
 void *car_get_progress(s32 index);
 void *car_get_data(s8 index);
 void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 void car_draw_parts_immediate(void *self, void *joint_source, s8 lod, f32 value);
-void car_clear_time(u32 *p, u32 val);
 void car_init_ranking(void *race);
-f32 car_get_road_forward_x(u32 index);
-f32 car_get_road_forward_y(u32 index);
-f32 car_get_road_forward_z(u32 index);
-f32 car_get_road_up_x(u32 index);
-f32 car_get_road_up_y(u32 index);
-f32 car_get_road_up_z(u32 index);
-f32 car_get_road_flat_width(u32 index);
-u32 car_get_branch_record_count(u32 index);
-u32 car_get_branch(u32 index);
-f32 car_get_race_distance(u32 index);
-f32 car_get_course_length(u32 index);
-f32 car_get_lap_distance(u32 index);
-u8 car_get_progress_rank(u32 index);
-u8 car_get_unread_progress_byte(u32 index);
-u16 car_get_yaw_on_road(u32 index);
-f32 car_get_rel_xpos(u32 index);
-f32 car_get_pitch_input(u32 index);
-f32 car_get_slide_input(u32 index);
-f32 car_get_steer_input(u32 index);
-f32 car_get_accel_input(s32 index);
-f32 car_get_brake_input(s32 index);
-s32 car_get_cpu_flags(s32 index);
-s32 car_get_cpu_mode(s32 index);
 CarBodyView *car_get_first_body(void);
-void *car_get_kind_ptr(void);
-void *car_get_pos_ptr(void);
 u32 *car_get_pos_y_ptr(void);
 u32 *car_get_pos_z_ptr(void);
 u8 *car_get_count_ptr(void);
-u32 *car_get_unread_data_bytes_ptr(void);
-void *car_get_data_kind_ptr(void);
-void *car_get_tex_size_ptr(void);
-void *car_get_tex_percent_ptr(void);
-void *car_get_vtx_num_ptr(void);
-void *car_get_vtx_percent_ptr(void);
 void car_set_cpu_control(CarBodyView *car);
-void car_load_story_model(void);
-void car_free_story_model(void);
-void car_draw_story_model(void *mtx);
-void car_begin_color_override(uintptr_t value);
-void car_end_color_override(void);
 void rob_init(Rob *rob, s32 idx, u32 mask, u32 mask2);
 void rob_free_motions(Rob *rob);
 void rob_test_print_part(Rob *rob, RobSlot *slot, s32 is_selected);
@@ -4306,7 +4248,6 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
 
 /* fzgx:begin rob_load_lip_archive */
 #if VERSION == VERSION_PAL
-extern u32 OSGetEuRgb60Mode(void);
 #endif
 /* Loads the lip archive of a talk. */
 

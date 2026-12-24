@@ -1,3 +1,13 @@
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/font_api.h"
+#include "rel/main_rel/bg_lig_api.h"
+#include "rel/main_rel/accessory_api.h"
+#include "rel/main_rel/sel_static_disp_b_api.h"
+#include "rel/sel/record_api.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sprite_api.h"
@@ -442,7 +452,6 @@ extern void SelMagCardSucceedDisp(void *context);
 extern void SelModeDisp(void *context);
 extern s16 sel_get_screen_step(RaceSelect *self, s32 index);
 extern void *sels_get_emb_projection(u8 slot);
-extern MachineRecord *game_get_machine_records_ptr(void);
 extern void SelComDisp(void *context);
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void SelChallengerStandbyDisp(void *context);
@@ -450,7 +459,6 @@ extern u32 game_progress_is_diamond_cup_unlocked(void);
 extern u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix);
 extern s32 game_progress_is_course_owned(u8);
 extern void SelSinglecheckDisp(void *context);
-extern void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 extern void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
 extern void sel_disp_vs_debug_text(RaceSelect *select);
 extern void sel_disp_ac_mode_menu(void);
@@ -494,7 +502,6 @@ extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 farg
 #endif
 extern int fade_is_fade_in(void);
 extern f32 fade_get_progress(void);
-extern void font_get_glyph_size(f32 *x, f32 *y);
 extern void *car_get_name(s16 car, s16 language, void *name);
 extern void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy);
 extern void sels_disp_bottom_clasps(void);
@@ -536,10 +543,6 @@ extern s32 vsprintf(void *s, const void *format, void *args);
 #else
 extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
-extern void font_print_fit_width(f32, const char *);
-extern u8 link_get_own_index(void);
-extern u8 ax_get_course_index(u8 value);
-extern void font_printf_fit_width(f32 x, const char *format, ...);
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
 extern void sel_disp_card_all_frame(void);
@@ -549,18 +552,10 @@ extern void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_
 extern void sel_disp_card_all_memcard_status(void);
 extern void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 alpha);
 extern u8 sel_is_challenger_standby_done(void);
-extern MachineRecord *sels_get_machine_records(void);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
 extern void sels_disp_course_background(u8 course, int is_record, int is_story);
 extern void sel_disp_record_navigation(s32 show);
-extern void result_draw_title(s32 mode, u32 index);
 extern void sel_disp_record_password(void);
-extern void result_draw_list(int, u8 *);
-extern void record_draw(void);
-extern TimeRecord *ranking_get_top_record(u32 course_id);
-extern u64 password_make_player_id(void);
-extern void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name, u64 player_id, u8 use_ax_car_number);
-extern void password_encode(void);
 extern void sel_disp_record_password_panel(TimeRecord *record);
 extern void sel_disp_cup_title(void);
 extern void sel_disp_course_title(void);
@@ -586,8 +581,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
-extern void parts_set_color_record(MachineRecord *);
-extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_from_view_look_at_roll(SelLookAtVec *, SelLookAtVec *, s16);
 extern s32 game_progress_is_cup_won(u8, u8);
 extern int sel_is_course_owned(s16 value);
@@ -600,7 +593,6 @@ extern void sels_disp_course_name(s16);
 extern void sels_disp_window_deco_5_courses(s32, s32);
 extern void sels_disp_window_deco_6_courses(s32, s32);
 extern s32 sprite_draw_now(FontDrawPacket *packet);
-extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern void ax_get_dummy_course_record(u8, SelAxCourseRecordView *);
 extern void sel_disp_ac_entries(void);
 extern void sel_disp_ac_ghost_choice(s32 blink);
@@ -631,8 +623,6 @@ extern u8 result_show_pilots;
 extern u32 result_ranking_left_time;
 extern u32 result_ranking_right_time;
 extern s32 sel_has_record_course_in_dir(s32 direction);
-extern u8 * password_get_string(void);
-extern u8 * password_get_player_id_string(void);
 /* image ids by font index, read by SelCourseDisp */
 const u32 sel_course_image_ids[15] = {
     0, 0xB500, 0xB600, 0xAD00, 0xB300, 0xB800, 0xB200, 0xB100, 0xAE00, 0xB400, 0xB900, 0xB000, 0xAF00, 0xB700, 0,

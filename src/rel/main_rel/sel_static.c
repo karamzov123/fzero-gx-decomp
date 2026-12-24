@@ -1,3 +1,6 @@
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/archive.h"
 #include "game/car_load_entry.h"
@@ -56,7 +59,6 @@ extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
 extern const u32 sel_car_color_sets[4];
-extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_clear_player_state(PlayerWait *wait);
 extern void sels_load_car_models(Car *cars, s16 first_color, s16 lod);
 extern MachineRecord *sels_get_machine_records(void);
@@ -65,7 +67,6 @@ extern void sels_load_player_robs(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, 
 extern void sels_set_time_limit(s32);
 extern void sels_set_player_rob_motion(s16, s16, Rob *, Rob *, s32, const char **, u32);
 extern void sels_set_player_decision(s16, u32, u32);
-extern s32 load_is_busy(void);
 extern void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots);
 extern s32 sels_is_time_over(void);
 extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, void *);
@@ -84,7 +85,6 @@ extern void av_load_free_texture_list(void *list);
 extern const MachineMapping sels_car_chara_ids;
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
-extern int strtable_find(StringTable *, const char *);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
 extern int sels_start_rob_end_motion(PlayerWait *, void *);

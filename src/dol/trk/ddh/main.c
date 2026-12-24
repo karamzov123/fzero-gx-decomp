@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 
 typedef struct CircleBuffer {
@@ -10,20 +11,12 @@ typedef struct CircleBuffer {
     u32 cs;
 } CircleBuffer;
 
-extern void MWTRACE(u32 level, ...);
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
 extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
-extern BOOL EXI2_Init(u8 **flag, void (*callback)(s32));
-extern void EXI2_EnableInterrupts(void);
-extern s32 EXI2_Poll(void);
-extern s32 EXI2_ReadN(void *data, s32 size);
-extern s32 EXI2_WriteN(u8 *dst, s32 size);
-extern void EXI2_Reserve(void);
-extern void EXI2_Unreserve(void);
 
 s32 ddh_cc_initialized __attribute__((aligned(8)));
 extern u8 ddh_recv_buffer[0x800];

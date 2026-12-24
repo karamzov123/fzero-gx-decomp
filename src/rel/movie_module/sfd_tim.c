@@ -1,3 +1,5 @@
+#include "sofdec/muldiv.h"
+#include "sofdec/cmptime.h"
 #include "sofdec/sfd_tim.h"
 #include "sofdec/sfd_handle.h"
 
@@ -12,8 +14,6 @@ typedef struct SfdFrameTime {
     s32 scale;
 } SfdFrameTime;
 
-extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
-extern int UTY_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
 
 void sftim_Tc2Time59D(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time29D(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);

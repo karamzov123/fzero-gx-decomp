@@ -1,3 +1,8 @@
+#include "dolphin/vi.h"
+#include "dolphin/os/OSInternal.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSAlarm.h"
+#include "dolphin/si.h"
 #include "version.h"
 #include <dolphin/si/SIPriv.h>
 #include <dolphin/os.h>
@@ -11,12 +16,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-u32 VIGetCurrentLine(void);
-void OSRegisterVersion(const char *id);
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
-void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
-void OSCancelAlarm(OSAlarm *alarm);
-void SISetSamplingRate(u32 msec);
 
 u32 __PADFixBits;
 

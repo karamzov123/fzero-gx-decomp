@@ -1,3 +1,6 @@
+#include "dolphin/os/OSCache.h"
+#include "dol/render.h"
+#include "dolphin/os/OSReset.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/lg.h"
 #include "dolphin/pad.h"
@@ -80,19 +83,14 @@ extern void gx_cache_set_projection(struct Mtx44Struct *, s32);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern u16 OSGetFontEncode(void);
-extern void *OSAllocFromArenaHi(u32, u32);
 extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
 extern char *OSGetFontTexel(char *, void *, s32, s32, s32 *);
-extern void DCStoreRange(void *, u32);
-extern s32 DVDGetDriveStatus(void);
-extern void render_claim_black_clear_color(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);
 extern void av_frame_begin(void);
 extern s32 OSGetResetSwitchState(void);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
-extern void OSResetSystem(int, u32, int);
 s32 disc_error_is_wide_char(u8 *str);
 void disc_error_check(void);
 void disc_error_set_poll_callback(void (*callback)(void));

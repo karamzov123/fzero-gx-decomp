@@ -1,3 +1,4 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "msl/ctype.h"
 
@@ -24,7 +25,6 @@ enum ScanState {
 
 #include "msl/errno.h"
 
-int __StringRead(void *context, int character, int action);
 
 unsigned long __strtoul(int base, int max_width, int (*read_proc)(void *, int, int),
                         void *read_context, int *chars_scanned, int *negative, int *overflow);

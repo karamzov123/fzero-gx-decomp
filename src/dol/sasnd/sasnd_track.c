@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred like the other sasnd files: retail inlines the four Get
  * helpers at some sites and calls them at others. */
+#include "dol/sasnd.h"
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
@@ -8,7 +9,6 @@ SndTrack sndTracks[16];
 
 extern f64 log10(f64 x);
 extern f64 pow(f64, f64);
-extern void SndReleaseVoice(u32 value);
 void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index);
 void SndLoadTrackRecord(u32 track, u32 sel);
 
@@ -58,9 +58,6 @@ static const u8 snd_track_pan_table[128] = {
     0x7E, 0x7E, 0x7E, 0x7E, 0x7E, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F
 };
 
-extern void SndCalcStereoVolumes(s16, f32, s16, s16 *, s16 *);
-extern void SndKillVoice(u32);
-extern s32 SndAllocVoice(u8);
 #ifdef __MWERKS__
 extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 #else
@@ -183,7 +180,6 @@ static inline s16 GetPan(s16 v, s16 offset) {
     return v;
 }
 
-extern s32 SndSendCommand(u32);
 
 static f64 GetRatioFrac(ZoneFloat ratio, u16 whole);
 static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track);

@@ -1,3 +1,33 @@
+#include "sofdec/adx_lib.h"
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/live_camera_api.h"
+#include "rel/main_rel/bg_common_api.h"
+#include "rel/main_rel/accessory_b_api.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/rep_memcard_api.h"
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/bg_win_api.h"
+#include "rel/main_rel/bg_win_c_api.h"
+#include "rel/main_rel/coli_b_api.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/car_test_b_api.h"
+#include "rel/main_rel/burner_api.h"
+#include "rel/main_rel/print_api.h"
+#include "rel/main_rel/face_api.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/main_rel/bg_for_api.h"
+#include "rel/main_rel/rumble_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "dol/av.h"
+#include "dolphin/os/OSInternal.h"
+#include "dol/sasnd.h"
+#include "dol/lg.h"
+#include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/mode_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/screen_effect_api.h"
@@ -273,25 +303,13 @@ typedef struct {
     GXColor no_color;
 } GameMenuWidget;
 
-extern void ADXT_Pause(void *, s32);
-extern void ADXT_Stop(void *);
 #include "dolphin/ar.h"
-extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern s16 camera_get_game_view_car(u32 index);
 extern s32 camera_is_free_active(void);
 extern u32 camera_get_current_view_kind(void);
 extern void camera_set_wide_pers_level(u8);
 extern void free_camera_update(void);
-extern u32 live_camera_get_table_duration(void);
-extern void starter_init(void);
-extern void Starter(void *context);
-extern void StarterDisp(void *context);
-extern void starter_exit(void);
 extern void get_line_update(void *);
-extern void check_reset(void);
-extern void Check(void *context);
-extern void CheckDisp(void *context);
 extern void sels_init_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
@@ -299,69 +317,21 @@ extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskMan
 extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #endif
 extern void sels_update_player_wait(PlayerWait *);
-extern void sels_clear_player_state(PlayerWait *);
 extern void sels_set_machine_records(void *);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 extern s32 som_is_thread_running(void);
-extern void result_init(void);
-extern void GameResultCtrl(void *context);
-extern void result_list_reset_scroll(void);
-extern char *parts_get_name(s16 part, char *out, s16 language);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
-extern void rep_memcard_init(TaskManager *);
-extern void rep_memcard_exit(void);
-extern s32 rep_memcard_is_busy(void);
-extern void rep_memcard_set_next_state(s32);
-extern void bitmap_cache_open_in_heap(s32, s32, s32);
-extern void bitmap_cache_close(int);
-extern char *bg_win_translate_string(char *name);
-extern void GameResultDisp(void *context);
-extern void game_result_hide_messages(s32 index);
-extern void game_result_reset(void);
-extern void game_result_show_leader_gap(s32 index, u32 value, void *manager);
-extern void game_result_set_lap_leader(s32 index, u32 value);
-extern void game_result_request_second_gap(TaskManager *manager);
-extern void game_result_show_second_gap(void);
-extern void game_result_show_boost(s32 index, TaskManager *manager);
-extern void game_result_show_final_lap(s32 index, void *manager);
-extern void game_result_show_lap_time(s32 index, u32 lap_time, u8 laps_done, TaskManager *manager);
-extern void game_result_show_time_extension(s32, TaskManager *);
-extern void car_phys_apply_balance(void *, f32);
-extern void car_phys_set_params(CarBody*,MachineParameterRecord*);
-extern void pad_update(void);
-extern u8 pad_get_controller_kind(u32);
-extern void timer_set_main_done(void);
-extern void timer_set_main_events_done(void);
 extern void event_set_free_func(u32 task, void *func);
 extern void event_set_current_func(void (*func)(void));
 extern void *event_finish_current(void);
 extern void event_exec(void);
 extern void event_exit(void);
-extern u32 alloc_get_system_heap(void);
-extern u32 alloc_recreate_main_heap(void);
-extern void load_update(void);
-extern s32 load_is_busy(void);
-extern void load_cancel_all(void);
-extern void load_queue_reset_aram_cursor(void);
 extern u32 load_queue_set_aram_cursor(u32);
-extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 the handle slots, see game_save_aram_cursors */
-extern u32 load_get_aram_cursor(void);
-extern void load_set_lock_new_slots(u32);
-extern void load_free_unlocked_slots(void);
-extern void load_free_all_slots(void);
-extern void load_mode_bitmaps(s16 index);
 extern void bitmap_preload(s32);
-extern void bitmap_load_to_heap(s32 index, s32 heap_id);
-extern void bitmap_free_keep_heap(int index);
-extern void bitmap_free_all_in_heap(int);
 extern void bitmap_destroy_heap(s32);
-extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
-extern void fade_set_color(GXColor value);
-extern void fade_clear_active(void);
 extern void sprite_reset_objects(void);
 extern s8 camera_set_type(s8 type, u32 car_index);
-extern void DrawOrdSys(void);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 extern void camera_reset_all_views(void);
 extern void camera_reset_viewport(u32);
@@ -372,11 +342,6 @@ extern u32 ScrefcSetMode(s32, const void *, s32);
 #else
 extern u8 ScrefcSetMode(s32, const void *, s32);
 #endif
-extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
-extern void light_init_buf(void *);
-extern void LightMain(void *context);
-extern void FogMain(void *context);
-extern void FogOff(void);
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void car_preload_crash_models(void);
@@ -424,11 +389,6 @@ extern s32 car_is_debug_enabled(void);
 extern void car_set_debug_enabled(u8);
 extern void car_measure_lod_draw_times(void);
 extern void SetAllCarLOD(void *context);
-extern void burner_init(void);
-extern void Burner(void *context);
-extern void burner_exit(void);
-extern void BurnerDisp(void *context);
-extern void burner_reset_all(void);
 extern void sound_scene_begin(void);
 extern void sound_update_race(void);
 extern void sound_scene_end(void);
@@ -442,23 +402,8 @@ extern void sound_se_play_always(u32 sound_id);
 extern void sound_send_track_command(int track, u32 command, int command_value);
 extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
-extern void driver_set_color_for_car(Car *, s32);
-extern void debug_print_enable(void);
-extern void debug_print_disable(void);
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void face_create_heap(void);
-extern void face_destroy_heap(void);
-extern void face_init(void);
-extern void face_preload(void *);
-extern void face_load_all(void);
-extern void face_free_all(void);
-extern void Face(void *context);
-extern void FaceDisp(void *context);
-extern u32 face_get_heap(void);
-extern void reset_exec(void);
-extern void reset_force(void);
-extern void fix_camera_set_pose(Vec3 *, Vec3 *, Vec3 *);
 extern void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 extern void ghost_free(void);
 extern void ghost_setup_race(s32);
@@ -496,13 +441,6 @@ extern void replay_pack(void);
 extern u32 replay_get_frame(void);
 extern u32 replay_get_total_frames(void);
 extern u8 replay_can_be_saved(void);
-extern void RumbleInit(void);
-extern void RumbleMain(void *context);
-extern void RumbleEnd(void);
-extern void RumbleSetUnlessRetired(int port, void *kind, void *frames);
-extern void RumbleStopAll(void);
-extern void GameCalcLight(void *);
-extern void CarCalcLight(void *);
 extern s32 game_progress_is_car_owned_or_in_shop(s16);
 extern void game_progress_add_car_to_shop(s16 value);
 extern int game_progress_is_part_in_shop(s16);
@@ -524,16 +462,7 @@ extern u32 game_progress_is_diamond_cup_unlocked(void);
 extern void game_progress_set_cup_won(u8, u8);
 extern int game_progress_is_cup_won(u8, u8);
 extern void game_progress_unlock_ending_movie(s32);
-extern void mmu_set_write_protect(uintptr_t, u32, u32);
-extern u32 OSCreateSubHeap(void *start, void *end);
-extern s32 ADXT_IsReadyPlayStart(void *);
-extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void SndSendControlChange(int bank, int part, u32 command, int setting);
-extern void screen_fade_set_alpha(f32);
-extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
-extern void mathutil_vec_to_pitch_yaw(void *, s16 *, s16 *);
 extern void av_load_init_archive_textures(void *, void *);
-extern void av_material_set_specular_attn(u32);
 extern s32 ghost_is_staff_ghost_in_shop(s32 course);
 extern u8 live_camera_bgm_reset_request;
 #include "game/sound_streams.h"
@@ -567,8 +496,6 @@ extern const u16 game_class_machine_stocks[];
 extern const u16 ranking_gp_prize_parts[4][5][2];
 extern const u16 ranking_special_parts[4];
 extern const u16 ranking_prize_parts[6][3];
-extern f32 mathutil_sin(s32 angle);
-extern s32 mathutil_atan2(f32, f32);
 #include "dol/boot_picture.h"
 extern u32 game_rand_seed;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
@@ -582,9 +509,6 @@ static inline void game_heap_report(u32 heap) { }
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_rotate_z(s32 angle);
 void dummy_count_up(void *context);
 void game_color_approach(u8 *value, const u8 *target, int step);
 uintptr_t replay_exit_gap(void);
@@ -742,16 +666,6 @@ u8 game_get_capture_count(void);
 u32 game_get_capture_aram_addr(void);
 u32 game_get_submode_frames(void);
 int game_is_restart_pending(void);
-void *scene_models_alloc(u32 size);
-void scene_models_load_common(void);
-void scene_models_preload_effects(void);
-void scene_models_load_effects(void);
-void scene_models_free_effects(void);
-void scene_models_preload(u32 index);
-void scene_models_preload_named(u32 index, char *name);
-void scene_models_load(u32 index);
-void scene_models_load_named(u32 index, char *name);
-void scene_models_free(u32 index);
 
 
 /* Objects of other translation units that this file reads. */

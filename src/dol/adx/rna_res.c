@@ -1,3 +1,5 @@
+#include "dolphin/ar.h"
+#include "sofdec/rna.h"
 #include "types.h"
 #include "msl/string.h"
 
@@ -14,9 +16,6 @@ u32 RNARES_GetBufSize(RNAResource *resource) {
     return resource->size;
 }
 
-extern u32 ARAlloc(u32 length);
-extern u32 ARFree(u32 *length);
-extern void RNAERR_CallErrFunc(const char *message);
 /* Zero-initialized, so -sdata 0 keeps them in .bss ahead of the handle table, in this order. */
 u32 rnares_init_cnt = 0;   /* RNARES_Init reference count */
 u32 rnares_user_area = 0;   /* nonzero: the caller supplied the ARAM area */

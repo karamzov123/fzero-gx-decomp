@@ -1,3 +1,6 @@
+#include "dol/av.h"
+#include "rel/main_rel/_prolog_b_api.h"
+#include "rel/main_rel/reset_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "game/load_handle.h"
@@ -55,7 +58,6 @@ volatile u8 som_read_buffer_index; /* fzgx-allow: S2 retail reloads it after its
 /* The streaming reader's DMA-ready flag: cleared before each read, set by the completion callback som_read_callback and
  * polled in som_read_byte_async's wait loop (plain: 64 rows in som_read_byte_async). */
 volatile s32 som_read_done; /* fzgx-allow: S2 set by the DMA completion callback */
-extern void disc_error_check(void);
 
 /* Retail returns a stack-slot address and immediately dereferences it in the
  * wrapper. Host compilers cannot rely on that lifetime; return the size itself. */
@@ -289,8 +291,6 @@ u32 som_is_thread_running(void) {
 
 enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };
 
-extern void pad_update(void);
-extern void reset_exec(void);
 
 static inline void som_wait_for_read(void) {
     while (som_read_done == SOM_READ_PENDING) {

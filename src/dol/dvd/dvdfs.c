@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "version.h"
@@ -6,7 +7,6 @@
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-extern s32 DVDCancel(DVDCommandBlock *block);
 
 typedef unsigned int uint;
 

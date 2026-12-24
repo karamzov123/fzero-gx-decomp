@@ -1,3 +1,9 @@
+#include "rel/main_rel/frustum_api.h"
+#include "rel/main_rel/coli_b_api.h"
+#include "rel/main_rel/bg_cas_api.h"
+#include "rel/main_rel/screen_effect_b_api.h"
+#include "dolphin/gx/GXInternal.h"
+#include "rel/main_rel/camera_api.h"
 #include "game/game_camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
@@ -87,7 +93,6 @@ extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
 extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec3 *print);
-extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
@@ -113,7 +118,6 @@ extern void mathutil_mtxA_get_3x3(void *);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
-extern void car_phys_take_damage(CarBody *, f32);
 extern u8 * coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
@@ -136,7 +140,6 @@ extern void phys_copy_placements(void);
 extern void phys_init_obj(s16 type, s16 index, PhysObj * obj);
 extern void phys_place_objs_on_stage(void);
 extern void phys_set_obj_flags(PhysObj *base, u64 mask);
-extern BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
@@ -158,7 +161,6 @@ extern void phys_test_edit_params(PhysObj *objs, s16 count);
 extern void phys_test_calc_objs(PhysObj *objs, s16 count);
 extern u32 bg_common_marker_object_ids[2];
 extern s32 mathutil_strn_equal(void *, void *, u32);
-extern struct AvModelArchive *stage_get_model_archive(void);
 extern AvModelArchive *background_model_archive;
 extern struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string);
 extern void phys_find_obj_placed_objects(PhysObj *obj);
@@ -191,8 +193,6 @@ extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
 extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
 extern void phys_test_draw_menu(PhysObj *obj);
-extern void GXDrawCylinder(u8 numEdges);
-extern void *game_camera_get(void);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
 

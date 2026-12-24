@@ -1,3 +1,13 @@
+#include "dol/av.h"
+#include "rel/main_rel/font_api.h"
+#include "dol/lg.h"
+#include "rel/main_rel/_prolog_c_api.h"
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/light_api.h"
+#include "rel/main_rel/reset_api.h"
+#include "rel/story/story_mode_b_api.h"
 #include "rel/main_rel/ghost_api.h"
 #include "game/vec3.h"
 #include "types.h"
@@ -90,46 +100,18 @@ extern u32 hud_flags[4];
 
 
 
-extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
-extern void av_material_set_light_mask(u32);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
-extern void font_printf_fit_width(f32, const char *, ...);
 
-extern void screen_fade_set_alpha(f32);
-extern f32 mathutil_sin(s32);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *race);
 extern void sels_set_machine_records(MachineRecord *value);
-extern void timer_set_main_events_done(void);
-extern void timer_clear_unread_flag(void);
-extern void event_exit(void);
-extern void event_exec(void);
-extern u32 alloc_switch_to_main_heap(void);
-extern void fade_clear_active(void);
-extern void game_request_start(void (*)(RaceState *), u8);
 extern CarProgress *game_get_goal_record(u8 index, f32 *value, u8 *flag);
-extern void game_start_prize_message(TaskManager *, TaskManager *);
-extern void scene_models_preload(s32);
-extern void scene_models_load(s32);
-extern void scene_models_free(s32);
-extern void load_update(void);
-extern s32 load_is_busy(void);
-extern void load_queue_reset_aram_cursor(void);
-extern u32 load_queue_call(void *callback, volatile void *callback_arg); /* fzgx-allow: S2 queued callback writes its argument */
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
 extern void load_queue_reset_stream_buffer(void);
-extern void load_free_all_slots(void);
 extern void bitmap_preload(u32);
 extern s32 som_is_thread_running(void);
-extern void light_init_buf(void *);
-extern void LightMain(void *context);
-extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
-extern void reset_exec(void);
 
-void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *race);
-void Scenario_Main(StoryContext *context);
-void Scenario_Disp(void *context);
 void story_mode_main(void);
 void story_mode_draw(void);
 void story_mode_submode_init(void);

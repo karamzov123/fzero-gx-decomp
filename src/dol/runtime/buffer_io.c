@@ -1,15 +1,11 @@
+#include "dol/runtime.h"
 #include "types.h"
 #include "version.h"
 
 #include "msl/file.h"
 
-extern int fflush(FILE *file);
-extern void *malloc(unsigned long size);
-extern void free(void *allocation);
 extern u8 __lower_map[256];
 
-void __begin_critical_region(int region);
-void __end_critical_region(int region);
 
 int setvbuf(FILE *file, char *buffer, int mode, size_t size);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);

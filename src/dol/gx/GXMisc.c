@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInterrupt.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os/OSTime.h"
 #include <dolphin/gx.h>
@@ -16,7 +17,6 @@ GXBool gx_draw_done_flag;
 GXDrawDoneCallback gx_draw_done_callback;
 GXDrawSyncCallback gx_draw_sync_callback;
 
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void GXTokenInterruptHandler(s16 interrupt, OSContext *context);
 void GXFinishInterruptHandler(s16 interrupt, OSContext *context);
 void GXFlush(void);

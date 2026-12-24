@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_b_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
@@ -46,8 +47,6 @@ typedef struct MotaFileGroup {
     u32 name;
 } MotaFileGroup;
 
-extern int strtable_find(StringTable *, const char *);
-extern void offset_table_relocate(void *);
 
 MotaKey *motasglist_find_next_key(MotaList *list, s32 slot);
 MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot);

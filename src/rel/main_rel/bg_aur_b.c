@@ -1,3 +1,4 @@
+#include "dol/thp.h"
 #include "game/car_map.h"
 #include "game/machine_record.h"
 #include "types.h"
@@ -10,9 +11,6 @@
 
 extern int JpegDecReadInfo(void *data, void *info);
 extern int JpegDecReadHeader(void *ctx, void *status, void *work, void *data, void *info);
-extern void JpegDecDecodeRGBA8(void *handle, u8 *dst, u8 alpha);
-extern void JpegDecDecodeYUVPlanes(void *handle, void *tileY, void *tileU, void *tileV);
-extern void JpegDecDecodeYUY2(void *handle, void *dst, u32 width, u32 height);
 
 /* A cell of a selection grid. */
 

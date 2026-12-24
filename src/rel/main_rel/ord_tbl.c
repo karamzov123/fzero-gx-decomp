@@ -1,3 +1,4 @@
+#include "rel/main_rel/ptclput_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/vec3.h"
 #include "types.h"
@@ -34,7 +35,6 @@
 
 #include "game/scene_work.h"
 #include "rel/main_rel/avline_api.h"
-extern void ptclput_draw(void);
 
 void ord_tbl_reset(void);
 void clear_ord_table(OrdTblNode *ordTbl, s32 count, u32 order);

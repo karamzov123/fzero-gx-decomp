@@ -1,3 +1,5 @@
+#include "rel/main_rel/alloc_api.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os_address.h"
 #include "dolphin/dvd.h"
 extern int DVDOpen(void*, DVDFileInfo*);
@@ -19,8 +21,6 @@ void (*window_hook_2[7])(void);
 void (*window_hook_3[9])(void);
 extern u32 av_system_flags;
 extern uintptr_t av_system_extra_mem_bottom;
-extern void* alloc_from_extra_mem_bottom(u32, u32);
-extern void OSLink(void*, void*);
 typedef struct Allocated {
     u8 module_info[0x20];
     u32 bss_size;

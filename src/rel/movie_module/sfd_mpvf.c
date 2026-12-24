@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_mpvf.c (CRI SFD): the frames of the video transport. The library is compiled with deferred
@@ -147,7 +148,6 @@ SfdMpvFrame *SFMPVF_HoldFrm(SfdHandle *handle, int *last_frame) {
     return selected;
 }
 
-int SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, int value, int scale); /* SFTIM_IsGetFrmTimeTunit */
 
 int SFMPVF_IsNextFrmReady(SfdHandle *handle) {
     SfdMpvFrame *second;

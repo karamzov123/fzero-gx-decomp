@@ -11,7 +11,6 @@
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/memcard_api.h"
 
-extern void memcard_start_request(u8, u8, MemcardRequest *);
 
 #include "game/main_rel/custom_memcard_types.h"
 

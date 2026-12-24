@@ -1,3 +1,8 @@
+#include "rel/main_rel/live_camera_api.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/bg_win_c_api.h"
+#include "dol/av.h"
+#include "dol/runtime.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "game/vec3.h"
@@ -366,18 +371,12 @@ struct HudLapTimeRowInput {
 
 extern s32 camera_is_free_active(void);
 extern s8 camera_get_mode(void);
-extern u32 live_camera_get_table_duration(void);
 extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
-extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
-extern f32 game_result_get_lap_list_rows(u32 view);
-extern void *game_result_get_player_ptr(s32 index);
 extern void game_get_race_state(void *out);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32 value);
-extern Sprite *sprite_alloc_object(void);
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 extern void sprite_add_mask(const FontDrawPacket *);
@@ -398,12 +397,9 @@ extern EnemyCtrlFace *face_get_entry(s32);
 extern s32 face_is_players_only(void);
 extern u8 face_get_entry_count(void);
 extern FaceListEntry *face_find_by_rank(s32 player);
-extern void mathutil_mtxA_project_to_screen(HudWorldPos *, Vec3 *, f32);
-extern f64 pow(f64, f64);
 
 
 extern const f64 hud_int_to_double_bias;
-extern f32 mathutil_sin(s32);
 #include "game/game_main.h"
 
 

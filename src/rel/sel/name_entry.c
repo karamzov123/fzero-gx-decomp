@@ -1,3 +1,8 @@
+#include "rel/main_rel/_prolog_d_api.h"
+#include "rel/main_rel/game_b_api.h"
+#include "rel/main_rel/sel_static_disp_c_api.h"
+#include "dol/runtime.h"
+#include "dol/render.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/scene_models.h"
 #include "types.h"
@@ -31,10 +36,6 @@
 #include "game/name_tables.h"
 #include "game/language.h"
 
-extern TaskNode *event_finish_current(void);
-extern void scene_models_load(u32);
-extern void scene_models_free(u32 index);
-extern s32 name_entry_censor_name(u8 *);
 extern void SelS_DispSpriteBG(void);
 extern void SelS_DispPolygonBG(void *);
 extern void sels_disp_message_bar(const void *);
@@ -45,7 +46,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern void *av_copy_memset_lc(void *, s32, u32);
-extern char *strncat(char *, const char *, size_t);
 const char sel_name_entry_str_alnum_title_jpn[] = "\211p\220\224";
 const char sel_name_entry_chars_alnum[] =
     "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"
@@ -411,7 +411,6 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 /* fzgx:end name_entry_fixed_letter_task */
 
 /* fzgx:begin name_entry_line_task */
-extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 #include "dol/boot_picture.h"
 
 

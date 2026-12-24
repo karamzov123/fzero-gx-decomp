@@ -1,3 +1,8 @@
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/spline_c_api.h"
+#include "rel/main_rel/bg_aur_b_api.h"
+#include "rel/main_rel/driver_b_api.h"
+#include "rel/main_rel/font_api.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -88,9 +93,6 @@ extern s32 sels_stock_car_ratings[41][3];
 extern s16 customize_owned_car_count;
 extern s16 customize_owned_cars[41];
 extern s16 customize_owned_car_list_count;
-extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
-extern void parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
-extern void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
 extern void sprite_add_mask(const FontDrawPacket *src);
 extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -103,20 +105,17 @@ extern f32 mathutil_sin(s32);
 #endif
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
-extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
-extern void parts_set_color_record(void *);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void customize_draw_color_sliders(s16 x, s16 y, s16 z);
-extern char *parts_get_name(s16, char *, s16);
 s32 customize_item_shop_view_callback(void *context);
 void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
 extern void customize_get_visible_range(s16 *, s16 *, int);
@@ -128,15 +127,10 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected);
 s32 customize_parts_shop_view_callback(void *context);
 void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z);
-extern u32 parts_get_color_byte(u32, s16);
-extern void draw2d_begin(void);
-extern void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left);
-extern void draw2d_end(void);
 extern void sprite_setup_gx(void);
 s32 customize_parts_select_view_callback(void *context);
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
-extern void parts_set_color_byte(u32 *, s16, int);
 void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 s32 customize_car_shop_view_callback(void *context);
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 value, s16 id, s16 unavailable, s16 level, s16 special, u32 icon, s16 left, s16 right);
@@ -157,7 +151,6 @@ extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
 extern void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
 extern void av_disp_set_alpha(f32);
 void customize_emblem_paste_view_callback(EmbProjection *projection);
-extern s16 parts_get_total_weight(s16, s16, s16);
 /* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
 #define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
@@ -529,8 +522,6 @@ S16Vec3 customize_emblem_paste_view_angles;
    the English column) and prints them through font_printf_fit_width with a width; the weight line becomes
    "%s %4dkg" and calls the four-scale gauge sels_disp_weight_class_fit. */
 #if VERSION == VERSION_PAL
-extern void font_printf_fit_width(f32 limit, const char *format, ...);
-extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
 #define TOOLKIT_B_PRINT(text, width) font_printf_fit_width((width), (text))
 #define TOOLKIT_B_NAME_X 446.0f
 #define TOOLKIT_B_LABEL_X 390.0f

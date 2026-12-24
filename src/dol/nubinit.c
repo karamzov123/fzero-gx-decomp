@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 
 typedef union {
@@ -5,20 +6,10 @@ typedef union {
     u8 byte[4];
 } EndianTest;
 
-extern void TRK_board_display(const char *message);
-extern u32 TRKTerminateSerialHandler(void);
 BOOL gTRKBigEndian __attribute__((aligned(8)));
-extern void MWTRACE(u32, ...);
-extern void usr_put_initialize(void);
 extern u32 TRKInitializeEventQueue(void);
 extern u32 TRKInitializeMessageBuffers(void);
-extern int TRKInitializeDispatcher(void);
-extern void InitializeProgramEndTrap(void);
-extern s32 TRKInitializeSerialHandler(void);
-extern s32 TRKInitializeTarget(void);
 extern void *gTRKInputPendingPtr;
-extern s32 TRKInitializeIntDrivenUART(u32, u32, u32, void **);
-extern void TRKTargetSetInputPendingPtr(void *);
 
 static inline int TRKInitializeEndian(void) {
     EndianTest endian;

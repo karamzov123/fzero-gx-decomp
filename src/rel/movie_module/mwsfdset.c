@@ -1,3 +1,4 @@
+#include "sofdec/mwsfd.h"
 #include "sofdec/mwply.h"
 #include "sofdec/sfd_mpv.h"
 
@@ -30,13 +31,6 @@ typedef struct MwsPlyInf {
     int buffer_pause_count;
 } MwsPlyInf;
 
-extern int MWSFRNA_GetOutPan(MwsPlayer *player, int channel);              /* MWSFRNA_GetOutPan */
-extern void MWSFRNA_SetOutPan(MwsPlayer *player, int channel, int pan);    /* MWSFRNA_SetOutPan */
-extern int MWSFRNA_GetOutVol(MwsPlayer *player);                           /* MWSFRNA_GetOutVol */
-extern void MWSFRNA_SetOutVol(MwsPlayer *player, int volume);              /* MWSFRNA_SetOutVol */
-extern int mwPlyGetNumSkipDisp(MwsPlayer *player);                           /* mwPlyGetNumSkipDisp */
-extern void MWSTM_SetFlowLimit(void *stream, int minimum, int maximum);     /* MWSTM_SetFlowLimit */
-extern void MWSFLSC_SetFlowLimit(MwsPlayer *player, int limit);               /* MWSFLSC_SetFlowLimit */
 extern int SFD_GetPlyInf(SfdHandle *sfd, SfdPlyInf *inf);              /* SFD_GetPlyInf */
 extern int SFD_GetStreamInf(SfdHandle *sfd, SfdHdrInf *inf);              /* SFD_GetHdrInf */
 extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */

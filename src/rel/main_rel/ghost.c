@@ -1,3 +1,8 @@
+#include "rel/main_rel/ranking_d_api.h"
+#include "rel/main_rel/burner_api.h"
+#include "dol/runtime.h"
+#include "rel/main_rel/sel_static_disp_d_api.h"
+#include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/car_api.h"
 #include "minmax.h"
@@ -93,7 +98,6 @@ typedef struct {
 
 
 void ghost_draw_cars(void);
-extern void bitmap_cache_close(int);
 extern void bitmap_destroy_heap(s32);
 #include "rel/main_rel/task_manager.h"
 void GhostCalc(void *context);
@@ -106,11 +110,8 @@ extern void av_load_free_texture_list(void *);
 extern CarProgress *game_get_goal_record(u8, f32 *, u8 *);
 void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 ghost_unpack_float(const u32 *value);
-extern MachineRecord *game_get_machine_records_ptr(void);
 void ghost_setup_playback(void);
 extern void car_load_data(void *, void *, s32);
-extern void burner_free_car_burners(void *);
-extern void memcard_start_request(u8, u8, MemcardRequest *);
 void ghost_clear_selected(void);
 void ghost_store_selected(void);
 s32 ghost_is_staff_ghost_owned(s32 course);
@@ -149,7 +150,6 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len);
 extern void * car_get_progress(s32);
 extern s32 replay_is_playing(void);
 void ghost_calc_race(void);
-extern void burner_set_new_burner_brightness(f32);
 extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);
 void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
@@ -168,11 +168,6 @@ extern f32 sprite_to_viewport_x(f32);
 extern void av_material_set_blend_override(s32, s32);
 extern void av_material_reset_blend_override(void);
 void ghost_aram_done(void);
-extern u32 ARQGetChunkSize(void);
-extern void ARQSetChunkSize(u32);
-extern u32 ARGetDMAStatus(void);
-extern f64 pow(f64, f64);
-extern void parts_queue_car_files(PartSelection *selection, u8 *unused);
 extern void spline_init(u32, void *, f32 *, void *);
 void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
 #ifdef __MWERKS__
@@ -189,12 +184,9 @@ extern void mathutil_mtxA_rotate_x(s16 value);
 extern void mathutil_mtxA_rotate_x(s32 value);
 #endif
 extern void mathutil_mtxA_to_quat(void *);
-extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
 extern void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table);
 extern void mathutil_mtxA_from_quat(void *);
 void ghost_clear_list(s32 unused);
-extern void bitmap_create_heap(int index);
-extern void bitmap_cache_open(int index, int flag);
 void ghost_calc_idle(void);
 void ghost_calc_start(void);
 void ghost_calc_play(void);

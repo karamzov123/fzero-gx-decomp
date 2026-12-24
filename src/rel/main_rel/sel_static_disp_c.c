@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_b_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/mode.h"
@@ -29,7 +30,6 @@
 extern u32 game_result_input_frames;
 extern u16 game_view_end_timers[4];
 extern s32 game_progress_is_course_owned(u8);
-extern u32 result_get_rank(s32 index);
 extern s32 ranking_load_course(s32);
 extern void ranking_filter_and_sort(u8 car_filter, u8 sort_key);
 extern s32 ranking_has_new_record(void);

@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "types.h"
 #include "byte_order.h"
 #include "msl/string.h"
@@ -152,7 +153,6 @@ const s16 adxb_key_primes[1024] = {
 
 AdxBasicDecoder adxb_obj[16];
 
-extern void ADXERR_CallErrFunc2(const char *message1, const char *message2);
 
 void ADXB_ExecOneAdx(AdxBasicDecoder *base);
 s32 ADXB_DecodeHeaderAdx(AdxBasicDecoder *decoder, u8 *input, s32 length);

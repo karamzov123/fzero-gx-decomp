@@ -1,3 +1,5 @@
+#include "rel/main_rel/frustum_api.h"
+#include "dol/render.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/effect_api.h"
@@ -152,8 +154,6 @@ extern void live_camera_update_shake(LiveCamera *camera);
 extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll);
 extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
-extern void frustum_set_camera(void *, void *, f32, f32, f32, f32);
-extern void frustum_get(Frustum *frustum);
 extern void live_camera_draw_bgm_select(f32 alpha);
 extern f32 car_get_speed(int index);
 extern void live_camera_init_offset_shot(LiveCamera *c);
@@ -169,7 +169,6 @@ extern void live_camera_update_rival_shot(LiveCamera *cam);
 extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern u32 pause_flags;
-extern s32 tv_scale_frame_count(u32);
 extern u32 game_rand_seed;
 extern s8 camera_set_type(s8 type, s32 car_index);
 extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);

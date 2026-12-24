@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 
 typedef struct CircleBuffer {
@@ -10,7 +11,6 @@ typedef struct CircleBuffer {
     u32 cs;
 } CircleBuffer;
 
-extern void MWTRACE(u32 level, ...);
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
