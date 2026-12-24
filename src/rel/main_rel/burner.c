@@ -543,7 +543,7 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
 
 
 extern f32 burner_calc_near_camera_fade(CarBody *owner);
-extern f32 mathutil_vec_cos_between(void *, void *);
+extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
 extern int camera_is_view_driving(u8);
 extern void camera_get_view_follow_mtx(u8, void *);
 extern void mathutil_mtxA_set_3x3_identity(void);

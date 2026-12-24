@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/frustum_api.h"
 #include "rel/main_rel/coli_b_api.h"
 #include "rel/main_rel/bg_cas_api.h"
@@ -84,10 +85,6 @@ typedef struct {
 
 extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
-extern void mathutil_vec_to_euler(const Vec3 *input, s16 *output);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
 extern void phys_set_obj_alpha(PhysObj *base, f32 value);
 extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
@@ -98,25 +95,13 @@ extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
-extern f32 mathutil_vec_cos_between(Vec3 *a, Vec3 *b);
-#ifdef __MWERKS__
-extern void mathutil_vec_set_len(f32 scale, Vec3 *a, Vec3 *out);
-#else
-extern void mathutil_vec_set_len(const f32 *src, f32 *dst, f32 length);
-#define mathutil_vec_set_len(scale, src, dst) (mathutil_vec_set_len)((const f32 *)(src), (f32 *)(dst), (scale))
-#endif
 extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
-extern void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to);
-extern void mathutil_mtxA_from_quat(void *);
 extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
-extern CarBody *car_get_body(s32 index);
+extern CarBody *car_get_body(u32 index);
 extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);
-extern f32 mathutil_rsqrt(f32);
 extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
-extern void mathutil_mtxA_get_3x3(void *);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
-extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
 extern u8 * coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
@@ -144,7 +129,6 @@ extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
-extern void mathutil_mtx_mult(void *, void *, void *);
 extern s32 phys_shadow_volumes_view_callback(void *context);
 extern void phys_draw_obj(PhysObj *);
 
@@ -160,7 +144,6 @@ extern void debug_text_set_pos(s16, s16);
 extern void phys_test_edit_params(PhysObj *objs, s16 count);
 extern void phys_test_calc_objs(PhysObj *objs, s16 count);
 extern u32 bg_common_marker_object_ids[2];
-extern s32 mathutil_strn_equal(void *, void *, u32);
 extern AvModelArchive *background_model_archive;
 extern struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string);
 extern void phys_find_obj_placed_objects(PhysObj *obj);
@@ -190,8 +173,6 @@ extern f32 phys_get_obj_radius(PhysObj *base);
 extern f32 phys_get_obj_air_drag(PhysObj *base);
 extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
 extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
-extern void av_disp_setup_first_material(void *);
-extern void av_material_load_sphere_map_mtxs(void);
 extern void phys_test_draw_menu(PhysObj *obj);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};

@@ -1,5 +1,6 @@
 /* main_rel spline_c.c (original name unknown): CalcLights..load_game_progress_from_save.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
+#include "dol/av.h"
 #include "rel/main_rel/spline_d_api.h"
 #include "rel/main_rel/_prolog_api.h"
 #include "rel/main_rel/light_api.h"
@@ -65,13 +66,11 @@ s32 spline_c_unused_four_words[4];
 
 extern void light_load_obj(LightObjWords *, s32);
 extern void light_load_spec(SpecularDir *);
-extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
 extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightPos(LightObjWords *, f32, f32, f32);
 extern void GXInitLightDir(LightObjWords *, f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void av_material_set_ambient_color(f32, f32, f32);
 void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 unused) {
     s32 i;
     CalcLightDesc **p;
@@ -111,7 +110,7 @@ void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 
         dir = light->dir;
         mathutil_vec_normalize_len(&dir);
         if (light->distFn == 0 && light->spotFn == 0) {
-            mathutil_vec_set_len(&dir, &pos, -100000.0f);
+            mathutil_vec_set_len(-100000.0f, &dir, &pos);
             mathutil_mtxA_tf_point(&pos, &pos);
         } else {
             mathutil_mtxA_tf_point(light, &pos);

@@ -252,7 +252,7 @@ typedef struct OptionLabel {
 #include "rel/main_rel/task_manager.h"
 extern void bitmap_destroy_heap(u32);
 extern void sprite_draw_buffer(void);
-extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
+extern void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
 #ifdef __MWERKS__
 extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
 #else

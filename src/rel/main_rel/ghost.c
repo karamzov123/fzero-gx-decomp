@@ -2335,7 +2335,7 @@ void ghost_calc_finish(void)
     CarProgress *goal_record;
     GhostData *rec;
     GhostData **recs;
-    s16 *body;
+    CarBody *body;
     u32 ptime;
     u32 rtime;
     u32 i;
@@ -2441,7 +2441,7 @@ void ghost_calc_finish(void)
             ghost_run_car = 0;
             body = car_get_body(0);
             if (body != ((void *)0) ) {
-                ghost_run_car = body[3];
+                ghost_run_car = body->kind;
             }
             cursor.objs = ghost_cars;
             otherCursor.items = ghost_parts_cars;

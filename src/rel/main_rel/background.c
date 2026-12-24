@@ -177,7 +177,7 @@ extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
 extern void av_disp_draw_model_geometry(void *);
 extern u32 car_get_lap(u32 index);
-extern void *car_get_body(int index);
+extern CarBody *car_get_body(int index);
 extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
 extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);

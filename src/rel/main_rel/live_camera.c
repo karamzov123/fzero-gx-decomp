@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dol/render.h"
@@ -128,7 +129,7 @@ typedef struct {
 
 
 
-extern void *car_get_body(int index);
+extern CarBody *car_get_body(int index);
 extern s8 car_get_count(void);
 extern void game_camera_stop_shake(s16 index);
 extern void camera_reset_all_views(void);
@@ -151,9 +152,6 @@ extern void live_camera_pick_next_shot(LiveCamera *camera);
 extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
 extern void live_camera_update_shake(LiveCamera *camera);
-extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
-extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll);
-extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
 extern void live_camera_draw_bgm_select(f32 alpha);
 extern f32 car_get_speed(int index);
 extern void live_camera_init_offset_shot(LiveCamera *c);
@@ -171,21 +169,15 @@ extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern u32 pause_flags;
 extern u32 game_rand_seed;
 extern s8 camera_set_type(s8 type, u32 car_index);
-extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, void *out);
 extern s32 coli_find_nearest_sect(void *pos, void *out_ratio);
 extern void camera_set_view_cut(u8 index);
-extern s32 mathutil_atan2(f32, f32);
-extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern f32 live_camera_cleared_f32_a;
 extern f32 live_camera_cleared_f32_b;
 extern void car_get_model_mtx(int index, void *out_mtx);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *from_rows, void *to_rows, void *asp);
-extern void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
 /* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
 typedef struct {
     u32 point_index;
@@ -2211,7 +2203,7 @@ static void live_camera_shake_if_near(f32 d, Vec3 *noise, Vec3 *shake) {
         noise->y = RAND_FLOAT();
         noise->z = RAND_FLOAT();
         *shake = *noise;
-        mathutil_vec_set_len(shake, shake, CLAMP_LOW_FIRST(0.875 + -0.125f * d, 0.0, 0.5));
+        mathutil_vec_set_len(CLAMP_LOW_FIRST(0.875 + -0.125f * d, 0.0, 0.5), shake, shake);
         live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)shake);
     }
 }

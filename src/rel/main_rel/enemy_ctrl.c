@@ -107,7 +107,7 @@ extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
 extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
 #define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
 #endif
-extern CarBody *car_get_body(s32 index);
+extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32 index);
 extern f32 car_get_speed(s32 index);
 extern u8 car_get_count(void);

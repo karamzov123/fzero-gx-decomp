@@ -127,7 +127,7 @@ extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern s32 mathutil_atan2(f32, f32);
 extern s16 mathutil_atan(f32);
 extern void mathutil_vec_lerp(void *, const void *, void *, f32);
-extern void mathutil_vec_set_len(void *, void *, f32);
+extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 extern void mathutil_mtxA_invert(void);
 extern void mathutil_mtxA_rigid_invert(void);
 extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
@@ -3961,7 +3961,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode 
         mathutil_vec_normalize_len(&contact->normal);
         depth = sign * (0.5f - mathutil_sqrt((end_local.x * end_local.x) + (end_local.y * end_local.y)));
         if (depth > 0.0f) {
-            mathutil_vec_set_len(&push_dir, &push_dir, depth);
+            mathutil_vec_set_len(depth, &push_dir, &push_dir);
             push_dir.x *= node_scale->x;
             push_dir.y *= node_scale->y;
             mathutil_mtxA_tf_vec(&push_dir, &contact->correction);
@@ -4316,7 +4316,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
             depth = sign * (radius - mathutil_sqrt(coli_open_cylinder_dot_xy(&end_local, &end_local)));
         }
         if (depth > 0.0f) {
-            mathutil_vec_set_len(&push_dir, &push_dir, depth);
+            mathutil_vec_set_len(depth, &push_dir, &push_dir);
             if (flat) {
                 push_dir.x *= node_scale->x;
             } else {
@@ -4566,7 +4566,7 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *
             mathutil_vec_normalize_len(&c->normal);
             depth = sgn * (0.5f - mathutil_sqrt((a.x * a.x) + (a.y * a.y)));
             if (depth > zero) {
-                mathutil_vec_set_len(&e, &e, depth);
+                mathutil_vec_set_len(depth, &e, &e);
                 e.x *= diameter;
                 e.y *= diameter;
                 mathutil_mtxA_tf_vec(&e, &c->correction);

@@ -39,7 +39,7 @@
 
 
 extern u8 car_get_rank(int);
-extern CarBody *car_get_body(int);
+extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);

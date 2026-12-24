@@ -382,13 +382,13 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
 #include "dolphin/gx.h"
 
 extern f32 mathutil_sin(s32);
-extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);
+extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
 #ifdef __MWERKS__
 extern u32 mathutil_acos(f32);
 #else
 extern s16 mathutil_acos(f32);
 #endif
-extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
+extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 
 static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 x = a->y * b->z;
@@ -438,7 +438,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 if (0.0 != upper_cross.x ||
                     0.0 != upper_cross.y ||
                     0.0 != upper_cross.z) {
-                    mathutil_vec_set_len(&upper_cross, &upper_side, 0.5f);
+                    mathutil_vec_set_len(0.5f, &upper_cross, &upper_side);
                 }
                 psvec_scale(&upper_side, ((2.5 * source->scale.x) * (1.0 + upper_t)), &upper_offset);
                 upper_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&upper_to_view, &upper_segment))));
@@ -475,7 +475,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 if (0.0 != lower_cross.x ||
                     0.0 != lower_cross.y ||
                     0.0 != lower_cross.z) {
-                    mathutil_vec_set_len(&lower_cross, &lower_side, 0.5f);
+                    mathutil_vec_set_len(0.5f, &lower_cross, &lower_side);
                 }
                 psvec_scale(&lower_side, ((2.5 * source->scale.x) * (1.0 + lower_t)), &lower_offset);
                 lower_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&lower_to_view, &lower_segment))));

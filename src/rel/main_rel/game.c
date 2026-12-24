@@ -358,7 +358,7 @@ extern void car_place_on_start_grid(void);
 extern void car_place_on_start_grid_at_speed(f32);
 extern void car_reset_cpu_drivers(void);
 extern s32 car_get_own_player_index(void);
-extern CarBody *car_get_body(s32);
+extern CarBody *car_get_body(s32 index);
 extern void *car_get_progress(int index);
 extern s8 car_get_count(void);
 #if VERSION == VERSION_JPN

@@ -170,7 +170,7 @@ extern u32 game_get_player_count(void);
 extern u32 car_get_surface_flags(int index);
 extern f32 car_get_speed(s32 index);
 #include "game/part_info.h"
-extern void *car_get_body(s32 index);
+extern CarBody *car_get_body(s32 index);
 extern void sound_stop_car_loop_sounds(void);
 extern s32 SndGetBankVolume(u32 bankIndex, s32 command);
 extern s32 ADXT_GetOutVol(ADXTHandle *adxt);

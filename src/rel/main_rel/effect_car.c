@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/bg_common_api.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
@@ -70,12 +71,6 @@ extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
 extern void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_spin_atk(EffectObject *car);
 extern void car_get_prev_pos(int, void *);
-#ifdef __MWERKS__
-extern void mathutil_vec_set_len(f32, void *, void *);
-#else
-extern void mathutil_vec_set_len(const f32 *src, f32 *dst, f32 length);
-#define mathutil_vec_set_len(scale, src, dst) (mathutil_vec_set_len)((const f32 *)(src), (f32 *)(dst), (scale))
-#endif
 extern void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern s16 effect_spawn_for_car(const void *source);
 extern s16 camera_get_view_preset_id(u32 index);
@@ -88,10 +83,7 @@ extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_nor
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern s16 effect_spawn_for_car_pool2(void *source);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
-extern void mathutil_mtxA_from_view_look_at_up(void *eye, void *up_vec, void *target);
 extern u32 game_rand_seed;
 #include "game/sound_slot.h"
 extern s16 effect_car_spawn_ufo(EffectObject *car);

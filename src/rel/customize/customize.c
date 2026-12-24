@@ -127,7 +127,7 @@ void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /*
 #else
 void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 #endif
-void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
+void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z); /* rel/main_rel/sprite.c */
 void sprite_set_offset(s32, s32); /* rel/main_rel/sprite.c */
 void sprite_set_alpha_scale(f32); /* rel/main_rel/sprite.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */

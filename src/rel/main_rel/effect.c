@@ -599,7 +599,7 @@ extern s16 mathutil_atan2(f32, f32);
 extern s32 mathutil_atan2(f32, f32);
 #endif
 extern void mathutil_vec_lerp(void *, void *, void *, f32);
-extern void mathutil_vec_set_len(void *, void *, f32);
+extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_from_scale_uniform(f32);
 extern void mathutil_mtxA_from_rotate_y(s16);
@@ -1898,7 +1898,7 @@ void effect_draw_car_thunder01(EffectObject *effect) {
     scale = effect->intensity;
     psvec_sub(&effect->per_type_vec_a, &target, &game_scene_work->scratchVec);
     bend = -2.0f * scale;
-    mathutil_vec_set_len(&game_scene_work->scratchVec, &game_scene_work->scratchVec, 1.0f + scale);
+    mathutil_vec_set_len(1.0f + scale, &game_scene_work->scratchVec, &game_scene_work->scratchVec);
 
     effect_car_thunder01_curve_x[0].value = pts[1].x;
     effect_car_thunder01_curve_x[0].tanOut = effect_car_thunder01_curve_x[0].tanIn = game_scene_work->scratchVec.x;
@@ -5708,12 +5708,12 @@ void effect_update_car_break_ball(EffectObject *effect) {
     Vec3 offset;
     Vec3 displacement;
     EffectObject *p=effect;
-    u8 *entry;
+    CarBody *body;
     f32 gain;
     u32 random;
     p->rot_vel.x *= 0.980000019f;
     p->rot_vel.y *= 0.980000019f;
-    entry=car_get_body(p->car_index);
+    body=car_get_body(p->car_index);
     car_get_pos(p->car_index,&position);
     car_get_body_mtx(p->car_index,&matrix);
     mathutil_mtxA_set_3x3(&matrix);
@@ -5722,7 +5722,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
         x=position.x; y=position.y; z=position.z;
         mtx_set_translate(LC_MTXA, x, y, z);
     }
-    if((s8)entry[0x475] != -1 && camera_is_view_driving(entry[0x475]) && camera_get_view_preset_id(entry[0x475])==0) {
+    if(body->camera_slot != -1 && camera_is_view_driving((u8)body->camera_slot) && camera_get_view_preset_id((u8)body->camera_slot)==0) {
         Vec3 default_displacement = {0.0f, 0.0f, 0.0f};
         default_displacement.z=-3.0f;
         displacement=default_displacement;
@@ -6246,7 +6246,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     offset_len = vec_len;
     if (offset_len < 0.0f) offset_len = 0.0f;
     else if (offset_len > 0.7f) offset_len = 0.7f;
-    mathutil_vec_set_len(&ctrl->per_type_vec_a, &spawn_pos, offset_len);
+    mathutil_vec_set_len(offset_len, &ctrl->per_type_vec_a, &spawn_pos);
     mathutil_mtxA_set_3x3(mtx);
     tx = car_pos.x;
     ty = car_pos.y;

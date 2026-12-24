@@ -337,7 +337,7 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern s16 mathutil_acos(f32 x);
-extern f32 mathutil_vec_cos_between(Vec3 *a, Vec3 *b);
+extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
 extern void mathutil_mtxA_from_scale_uniform(f32);
 extern void mathutil_mtxA_invert(void);
 extern void mathutil_mtxA_rigid_invert(void);
@@ -425,7 +425,7 @@ void car_place_on_start_grid_at_speed(f32 speed);
 void car_reset_cpu_drivers(void);
 int car_get_own_player_index(void);
 uintptr_t car_get_bodies(void);
-void *car_get_body(int index);
+CarBody *car_get_body(int index);
 CarProgress *car_get_progress(s32 index);
 u32 car_get_ground_normal(u32 index, struct CarGroundNormalOut *out);
 void car_get_pos(int index, Vec3 *out);
@@ -3965,7 +3965,7 @@ uintptr_t car_get_bodies(void) {
 /* fzgx:end car_get_bodies */
 
 /* fzgx:begin car_get_body */
-void *car_get_body(int index) {
+CarBody *car_get_body(int index) {
     if (car_bodies != 0) {
         return &car_bodies[index];
     }

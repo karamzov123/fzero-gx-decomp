@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/_prolog_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/background_api.h"
@@ -50,17 +51,6 @@ extern u32 effect_rand15(void);
 extern u16 effect_rand15(void);
 #endif
 extern void background_set_add_color(u32 *value);
-extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
-extern void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);
-extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
-extern s32 mathutil_atan2(f32, f32);
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_from_scale_uniform(f32);
-extern void mathutil_mtxA_from_rotate_y(s16 angle);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern void bg_met_init_comets(BgMetWork *);
 extern void bg_met_update_comets(BgMetWork *);
 extern void bg_met_draw_comets(BgMetWork *);
@@ -146,7 +136,6 @@ void bg_met_noop(void) {
 /* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
-extern void mathutil_vec_set_len(void *, void *, f32);
 
 void bg_met_spawn_comet(BgMetComet *p, s32 on_path) {
     CourseSpawn *e;
@@ -163,7 +152,7 @@ void bg_met_spawn_comet(BgMetComet *p, s32 on_path) {
         d.y = e->scale.y - e->pos.y;
         d.z = e->scale.z - e->pos.z;
         {
-            mathutil_vec_set_len(&d, &p->vel, (e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
+            mathutil_vec_set_len((e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f, &d, &p->vel);
         }
         p->size = 2.0f + 2.0f * RANDF();
         p->size *= (e->rot_x >> 7) / 10.0f;
@@ -176,7 +165,7 @@ void bg_met_spawn_comet(BgMetComet *p, s32 on_path) {
         }
         mathutil_mtxA_from_rotate_y(effect_rand15());
         mathutil_mtxA_tf_vec(&d, &d);
-        mathutil_vec_set_len(&d, &p->pos, 2500.0f + 1000.0f * RANDF());
+        mathutil_vec_set_len(2500.0f + 1000.0f * RANDF(), &d, &p->pos);
         p->pos.y = 1400.0f + 300.0f * RANDF();
         p->vel.x = RANDF() - 0.5 - 5.0;
         p->vel.y = -(4.0f + 7.0f * RANDF());

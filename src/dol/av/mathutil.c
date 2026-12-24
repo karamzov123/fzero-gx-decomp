@@ -624,10 +624,10 @@ asm void mathutil_vec_cos_between(void) {
 }
 #else
 /* Cosine of the angle between two vectors. */
-f32 mathutil_vec_cos_between(const f32 *a, const f32 *b) {
-    f32 d = host_dot(a, a) * host_dot(b, b);
+f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b) {
+    f32 d = host_dot(&a->x, &a->x) * host_dot(&b->x, &b->x);
 
-    return host_is_positive_normal(d) ? host_rsqrt(d) * host_dot(a, b) : host_sqrt_special(d);
+    return host_is_positive_normal(d) ? host_rsqrt(d) * host_dot(&a->x, &b->x) : host_sqrt_special(d);
 }
 #endif
 
@@ -674,11 +674,11 @@ store_zero_vector:
 }
 #else
 /* dst = src scaled to the given length, or zero. */
-void mathutil_vec_set_len(const f32 *src, f32 *dst, f32 length) {
-    f32 d = host_dot(src, src);
+void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst) {
+    f32 d = host_dot(&src->x, &src->x);
 
-    if (host_is_positive_normal(d)) host_scale_to(src, dst, host_rsqrt(d) * length);
-    else dst[0] = dst[1] = dst[2] = 0.0f;
+    if (host_is_positive_normal(d)) host_scale_to(&src->x, &dst->x, host_rsqrt(d) * length);
+    else dst->x = dst->y = dst->z = 0.0f;
 }
 #endif
 

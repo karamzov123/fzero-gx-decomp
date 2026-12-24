@@ -202,7 +202,7 @@ void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32
 void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
 
 void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
-void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
 void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
 void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale);
 void sprite_draw_rank_icon(void *packet, u8 idx);
@@ -2195,20 +2195,20 @@ void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 /* fzgx:end sprite_draw_frame */
 
 /* fzgx:begin sprite_draw_window */
-void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
+void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z)
 {
 	FontDrawPacket params = sprite_default_packet;
 
 	params.image = 2;
-	params.x = a;
-	params.y = b;
-	params.z = e;
+	params.x = x;
+	params.y = y;
+	params.z = z;
 	if (color != NULL) {
-		params.alpha = ((f64)*(color + 3) / 255.0);
-		params.color = *(GXColor *)color;
+		params.alpha = (f64)color->a / 255.0;
+		params.color = *color;
 	}
 	params.flags = 10;
-	sprite_draw_nine_slice_margins(&params, c, d, 13.0f, 13.0f, 26.0f, 26.0f);
+	sprite_draw_nine_slice_margins(&params, width, height, 13.0f, 13.0f, 26.0f, 26.0f);
 }
 /* fzgx:end sprite_draw_window */
 

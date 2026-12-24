@@ -53,7 +53,7 @@ extern void game_get_race_state(RaceState *);
 extern void objput_draw_model(void *obj);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_view_driving(u8);
-extern void *car_get_body(s32);
+extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32);
 extern void car_get_ground_normal(s32, struct Vec3 *);
 extern u32 car_get_flags(s32);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
@@ -94,7 +95,6 @@ extern s16 customize_owned_car_count;
 extern s16 customize_owned_cars[41];
 extern s16 customize_owned_car_list_count;
 extern void sprite_add_mask(const FontDrawPacket *src);
-extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_use_mask(FontDrawPacket *);
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
@@ -120,14 +120,10 @@ s32 customize_item_shop_view_callback(void *context);
 void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
 extern void customize_get_visible_range(s16 *, s16 *, int);
 void customize_draw_item_shop_list(s16 x, s16 y, s16 z);
-extern void sprite_set_offset(s32, s32);
-extern void sprite_set_alpha_scale(f32);
-extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected);
 s32 customize_parts_shop_view_callback(void *context);
 void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z);
-extern void sprite_setup_gx(void);
 s32 customize_parts_select_view_callback(void *context);
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
@@ -148,7 +144,6 @@ extern void customize_set_parts_from_garage_slot(s16 slot);
 extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
 #define LOAD_SLOT(slot) customize_set_parts_from_garage_slot(slot, 1)
 #endif
-extern void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
 extern void av_disp_set_alpha(f32);
 void customize_emblem_paste_view_callback(EmbProjection *projection);
 /* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */

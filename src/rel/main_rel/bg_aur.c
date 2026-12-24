@@ -40,7 +40,7 @@ typedef Vec3 BgAurVec;
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern f32 mathutil_sin(s32 angle);
-extern void mathutil_vec_set_len(BgAurVec *src, BgAurVec *dst, f32 scale);
+extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 extern void *car_get_progress(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -203,7 +203,7 @@ void bg_aur_spawn_sparks(BgAurVec *pos, BgAurVec *vel) {
         p.timer = 0.5f * (60.0f * bg_aur_random_range(0.2f, 0.8f));
         p.prev_pos = p.pos;
         t = 10.0f * bg_aur_random_range(0.7f, 0.3f);
-        mathutil_vec_set_len(vel, vel, t);
+        mathutil_vec_set_len(t, vel, vel);
         p.vel.x = vel->x;
         p.vel.y = vel->y;
         p.vel.z = vel->z;

@@ -40,7 +40,7 @@ void car_place_on_start_grid_at_speed(f32 speed);
 void car_reset_cpu_drivers(void);
 int car_get_own_player_index(void);
 uintptr_t car_get_bodies(void);
-void *car_get_body(int index);
+CarBody *car_get_body(int index);
 void car_get_body_mtx(int index, void *mtx);
 void car_get_tilt_mtx(int index, void *mtx);
 void car_get_model_mtx(int index, void *out_mtx);

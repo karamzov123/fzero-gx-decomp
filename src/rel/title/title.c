@@ -102,7 +102,7 @@ extern s32 sprite_draw_now(FontDrawPacket *);
 extern void sprite_draw_buffer(void);
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_clear_wide_anchor(void);
-extern void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32);
+extern void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
 extern void sprite_draw_text_in_frame(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);

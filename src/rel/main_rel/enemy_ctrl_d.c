@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/main_rel/car_progress.h"
 #include "game/main_rel/cpu_driver.h"
 #include "game/main_rel/car_types.h"
@@ -22,7 +23,6 @@ extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
 extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
 extern void EnemyControlMain(CarBody *car);
-extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);
 /* fzgx:begin enemy_ctrl_update_scripted_mode */
 typedef struct {
     f32 lateral;

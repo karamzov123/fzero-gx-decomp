@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/rep_memcard_api.h"
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
@@ -359,16 +360,9 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 extern void bitmap_destroy_heap(u32);
 extern u16 bitmap_get_image_height(u32);
 extern s32 sprite_add_pixels(FontDrawPacket *, u32, u16, u16, void *);
-extern void sprite_draw_buffer(void);
 
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
 extern void sprite_two_color_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
-extern void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32);
-extern void sprite_set_offset(s32 x, s32 y);
-extern void sprite_set_alpha_scale(f32 value);
 #ifdef __MWERKS__
 extern void car_get_name(u8, s16, u32 *);
 #else

@@ -572,7 +572,7 @@ void replay_add_goal_events(void) {
     }
 }
 
-extern void *car_get_body(int);
+extern CarBody *car_get_body(int index);
 void replay_init_playback(void) {
     ReplayState *state;
     ReplayInput *start;

@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "game/main_rel/live_camera_types.h"
@@ -355,10 +356,6 @@ typedef struct {
 /* game/vec3.h: inlined above */
 
 
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_queue_model(void *);
 static inline f32 bg_common_vec_len_sq(const void *v)
 {
@@ -624,7 +621,6 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     obj->state = s;
 }
 
-extern void mathutil_mtxA_from_rotate_z(s16 angle);
 
 
 void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
@@ -691,10 +687,6 @@ void sun_flare_draw(CourseFlare *flare) {
 #include "psvec.h"
 
 
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
 
 
 void sun_flare_draw_node(OrdTblNode *ord_node) {
@@ -1183,9 +1175,6 @@ void Starter(void *countdown) {
 #include "game/game_main.h"
 
 extern u32 camera_get_current_view_kind(void);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
     Vec3 pos;            /* 0x00 (0) */
     u8 pad_0C[0x3C];
@@ -1513,7 +1502,6 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
 extern u32 game_rand_seed;
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s8 camera_get_mode(void);
-extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
 
@@ -1563,7 +1551,6 @@ extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern void camera_get_view_up(u8 index, Vec3 *out);
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s8 camera_get_mode(void);
-extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
 
@@ -1680,7 +1667,7 @@ void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
                 entry->life--;
             }
             psvec_scale_add(entry, &delta, -0.5f, &half);
-            mathutil_vec_set_len(&half, &move, s);
+            mathutil_vec_set_len(s, &half, &move);
             psvec_add(p, &move, &p->end);
         }
     }
