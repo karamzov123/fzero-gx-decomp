@@ -5,13 +5,9 @@
 #include "dolphin/os/OSAlloc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/alloc.h"
-#define LiveCamera _cam_LiveCamera
-#define live_camera _cam_live_camera
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/objput_api.h"
-#undef LiveCamera
-#undef live_camera
 
 extern void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line);
 u32 alloc_pause_wait_frames[2];
