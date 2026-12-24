@@ -140,8 +140,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   (`dsp_task.c`, `OSThread.c`, `OSMemory.c`, `OSAudioSystem.c`, `ai.c`, `exi2.c`, `OSReset.c`, `DVDCancelAsync`) are frame
   slots that MWCC 1.2.5 reserves only for a declared local, so the originals had one there.
   The older ones, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
-  139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` (`always_inline`): the original
-  has an inlined function above the size limits of every compiler with the right code (docs/CRI_COMPILER.md).
+  139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
+  library is built with the top-down inliner (2026-12-24, docs/CRI_COMPILER.md).
   `enemy_ctrl_d.c`: 29 words over 36,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
   in a local, clamped pedal helpers, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
