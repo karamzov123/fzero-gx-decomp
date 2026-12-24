@@ -140,8 +140,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   declared local, so the originals had one there. The debug SDK named the others (2026-12-24, doldecomp/dolsdk2001 and 2004):
   `OSAudioSystem.c` checks the DSP's message and sets `err_flag` (its marked dead compare is gone too), `OSReset.c` keeps
   `rc` and `enabled`, and `ai.c` has a profile time.
-  The older ones, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
-  139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
+  The older ones, each with a measured floor or a known cause (2026-12-23). The ADX decoders (6, one per
+  function): plain C everywhere, 3 to 12 words off over all compilers and 235 options, all for one reason, where the stack
+  parameters are loaded (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
   library is built with the top-down inliner (2026-12-24, docs/CRI_COMPILER.md).
   `enemy_ctrl_d.c`: 29 words over 36,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
   in a local, clamped pedal helpers, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or

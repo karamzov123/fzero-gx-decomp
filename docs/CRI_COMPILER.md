@@ -10,16 +10,21 @@ The different compiler is likely, not proven.
 is, when their address reaches the back end as a call argument, a compare operand or an input of arithmetic other than
 `add`. Retail has no such instruction, so we use a dead compare kept by `#pragma opt_dead_assignments off`. All shipped
 compilers from GC/1.0 to 3.0a5.2 were tried. On 2026-12-23 the plain source was also compiled with 11 `-proc` values, old-style and
-`const` parameter declarations, and about 235 other options and pragmas on five versions: ADX_DecodeMono4 never gets
-closer than 3 words, ADX_DecodeSte4 5, ADX_DecodeSte4AsSte 117 and ADX_DecodeSte4AsMono 139. MK Deception's ADX_DecodeMono4 has the same source and matches its own
-retail with a stock GC/2.7, so the compiler differed, not the source.
+`const` parameter declarations, and about 235 other options and pragmas on five versions. The plain source stays at 3 words in
+ADX_DecodeMono4, 5 in ADX_DecodeSte4, 6 in ADX_DecodeSte4AsSte, 7 in ADX_DecodeSte4AsMono and 4 in ADX_DecodeInfoSpsd, all of
+them the position of those loads. MK Deception's ADX_DecodeMono4 has the same source and matches its own retail with a stock
+GC/2.7, so the compiler differed, not the source.
+
+Until 2026-12-24 the two stereo decoders were thought to need more (117 and 139 words). They did not: the source was wrong. A
+stereo decoder clamps each sample in one shared variable, then shifts the history (`older = previous; previous = decoded;`),
+and reads through a local copy of the input pointer. The shape was found by compiling the Shadow the Hedgehog decomp's
+decoders (dev-camo/shadow-decomp, plain C, marked matching there) against our retail; the text here is our own. One stand-in now
+serves all six functions: copies of the stack parameters and `escaped = &a ^ &b ^ &c;`.
 
 A scheduler for another processor is not the explanation (2026-12-24, 341 pragma values on GC/1.3.2). `#pragma scheduling
 7450` makes the plain ADX_DecodeInfoSpsd match, and it is the only value that does, but it takes ADX_DecodeMono4 from 3
 words to 21 and ADX_DecodeInfoWav from 12 to 20, leaves ADX_DecodeSte4 at 5, and breaks two other functions of
 adx_bsps.c. One function agreeing is a coincidence, so the pragma is not used.
-
-The compares at the end of ADX_DecodeSte4AsSte and ADX_DecodeSte4AsMono do more than this and are not in the subset.
 
 **Inlining without size limits** (the MPV library: mpv*.c). MWCC has two inliners. Top-down (GC/1.0 to 1.2.5n, or
 `#pragma inline_bottom_up off`) has no size limit: a call written in the function is always expanded, a nested one when

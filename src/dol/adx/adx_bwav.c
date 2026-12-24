@@ -210,8 +210,9 @@ s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *decoder, u8 *input, s32 length) {
 #define WAV_SWAP32(x) \
     LE_SWAPPED(x, (((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-/* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
- * keeps the dead address compares below alive until register allocation. */
+/* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md): this
+ * pragma, the copies of the stack parameters and the unused value `escaped`. They mark the parameters' slots as escaped,
+ * which gives retail's load order, and emit nothing. */
 #pragma opt_dead_assignments off
 s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *blockAlign,
                 s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
@@ -224,16 +225,10 @@ s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits
     s32 *count;
     s32 escaped;
 
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * copies of the stack parameters, needed by the address compares below. */
     count = sampleCount;
     perBlock = samplesPerBlock;
     cd = codec;
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * dead compares of the stack-parameter addresses. They mark the slots as escaped, which gives retail's load
-     * order, and emit nothing. */
-    escaped = &sampleCount == &samplesPerBlock;
-    escaped = (void *)&samplesPerBlock == &codec;
+    escaped = (intptr_t)&sampleCount ^ (intptr_t)&samplesPerBlock ^ (intptr_t)&codec;
     for (i = 0; i < size; i++) {
         if (memcmp(&buf[i], adxb_wav_fmt_id, 4) == 0) {
             break;
