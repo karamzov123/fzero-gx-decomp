@@ -46,7 +46,7 @@ typedef struct MotaFileGroup {
 } MotaFileGroup;
 
 extern int strtable_find(StringTable *, const char *);
-extern void offset_table_relocate(MotionArchive *);
+extern void offset_table_relocate(void *);
 
 MotaKey *motasglist_find_next_key(MotaList *list, s32 slot);
 MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot);

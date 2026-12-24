@@ -318,8 +318,8 @@ MPVContext *MPV_InitHandle(MPVContext *handle) {
     handle->stc_code_1 = 0;
     handle->stc_code_2 = 0;
     handle->intra_dc_precision = 0;
-    handle->decode_intra_block = (MPVBlockDecoder)MPVABDEC_IntraBlock;
-    handle->decode_nonintra_block = (MPVBlockDecoder)MPVABDEC_NintraBlock;
+    handle->decode_intra_block = MPVABDEC_IntraBlock;
+    handle->decode_nonintra_block = MPVABDEC_NintraBlock;
     handle->callback_countdown = handle->condition_state.conditions[7];
     for (i = 0; i < 4; i++) {
         MPV_SetUsrSj(handle, i, 0, 0, 0);

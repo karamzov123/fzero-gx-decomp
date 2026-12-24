@@ -1,24 +1,9 @@
 #include "types.h"
 #include "byte_order.h"
 #include "ppc_intrinsics.h"
+#include "sofdec/mpv_context.h"
 
 /* --- rel/movie_module/MPVMC16_OneRefHV2.c --- */
-typedef struct MPVMCContext MPVMCContext;
-
-typedef void (*MPVMCFunction)(MPVMCContext *context);
-
-struct MPVMCContext {
-    MPVMCFunction functions08[4];
-    u8 gap_and_block_output[8];
-    u8 *destination;
-    u32 block_stride;
-    s32 reference_stride;
-    const u8 *reference0;
-    const u8 *reference1;
-    u8 unused_bytes[8];
-    MPVMCFunction functions16[4];
-};
-
 void MPVMC16_OneRefHV2(MPVMCContext *context) {
     s32 ref0_pixel_a, ref1_pixel_a, ref0_pixel_b, ref1_pixel_b, ref0_pixel_c, ref1_pixel_c;
     u32 pixel_sum_a, pixel_sum_b, pixel_sum_c, pixel_sum_d, pixel_sum_e, pixel_sum_f, pixel_sum_g, pixel_sum_h;

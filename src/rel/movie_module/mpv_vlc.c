@@ -1,6 +1,7 @@
 #include "types.h"
 #include "sofdec/mpv_tables.h"
 #include "sofdec/mpv.h"
+#include "sofdec/mpv_context.h"
 
 typedef struct DivResult {
     s32 quot;
@@ -86,19 +87,10 @@ static inline void mpvvlc_EmitCbp(signed short **output, long count, signed shor
         *(*output)++ = value;
     }
 }
-typedef struct MpvContextView {
-    u8 start_to_reconstruct_intra[0x2a8];
-    void (*reconstruct_skipped)(struct MpvContextView *);
-    u8 reconstruct_backward_to_motion[0x5c];
-    s32 macroblock_index;
-    u8 last_macroblock_index_and_type[0x08];
-    s32 cbp_mask;
-} MpvContextView;
-
-void MPVVLC_SkipBMacroblocks(MpvContextView *movie, s32 count) {
+void MPVVLC_SkipBMacroblocks(MPVContext *movie, s32 count) {
     s32 last_macroblock;
     s32 macroblock;
-    void (*callback)(MpvContextView *);
+    void (*callback)(MPVContext *);
 
     last_macroblock = movie->macroblock_index;
     movie->cbp_mask = 0;
@@ -111,37 +103,17 @@ void MPVVLC_SkipBMacroblocks(MpvContextView *movie, s32 count) {
     }
     movie->macroblock_index = last_macroblock;
 }
-struct MacroblockOffsetPair {
-    u32 chroma;
-    s32 luma;
-};
-struct MacroblockStrides {
-    u8 pad_0[0xC];
-    s16 chroma_stride;
-    s16 luma_stride;
-};
-
-/* The block position of a macroblock. */
-typedef struct MacroblockPos {
-    s8 row;
-    s8 column;
-} MacroblockPos;
-
-typedef struct MacroblockTable {
-    u8 context_before_positions[0x1344];
-    MacroblockPos positions[1];
-} MacroblockTable;
 
 /* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
-void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct MacroblockOffsetPair *offset, struct MacroblockStrides *stride) {
-    MacroblockPos *position;
+void MPVVLC_GetMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *offset, MPVPlaneSet *stride) {
+    MPVMacroblockPosition *position;
     s16 column;
     s32 chroma_line;
     s16 luma_stride;
     s16 chroma_stride;
     s32 luma_line;
 
-    position = &movie->positions[index];
+    position = &movie->macroblock_positions[index];
     column = position->column;
     chroma_stride = stride->chroma_stride;
     luma_stride = stride->luma_stride;
@@ -150,24 +122,14 @@ void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct Macrob
     offset->chroma = chroma_line * chroma_stride + column * 8;
     offset->luma = luma_line * luma_stride + column * 16;
 }
-typedef struct MpvRowView {
-    u8 start_to_picture_height[0x1d8];
-    u32 macroblocks_per_row;
-} MpvRowView;
 
-typedef struct MovieStrides {
-    u8 planes[0x0c];
-    s16 chroma_stride;
-    s16 luma_stride;
-} MovieStrides;
-
-void MPVVLC_CalcMacroblockOffset(MpvRowView *movie, u32 index, u32 *out, const MovieStrides *strides) {
-    DivResult d = div(index, movie->macroblocks_per_row);
+void MPVVLC_CalcMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *out, MPVPlaneSet *strides) {
+    DivResult d = div(index, movie->condition_state.picture.macroblocks_per_row);
     s32 chroma_stride = strides->chroma_stride;
     s32 luma_stride = strides->luma_stride;
 
-    out[0] = (d.quot << 3) * chroma_stride + (d.rem << 3);
-    out[1] = (d.quot << 4) * luma_stride + (d.rem << 4);
+    out->chroma = (d.quot << 3) * chroma_stride + (d.rem << 3);
+    out->luma = (d.quot << 4) * luma_stride + (d.rem << 4);
 }
 #define MPVVLC_VLC_AREA_SIZE 0x5B0
 

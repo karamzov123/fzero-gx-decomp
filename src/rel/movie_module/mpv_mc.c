@@ -3,25 +3,9 @@
 #include "ppc_intrinsics.h"
 #include "sofdec/mpvmc_ppc_h2.h"
 #include "sofdec/mpvmc_ppc.h"
+#include "sofdec/mpv_context.h"
 
 /* --- rel/movie_module/MPVMC08_OneRefHV2.c --- */
-/* --- rel/movie_module/MPVMC08_OneRefHV2.c --- */
-typedef struct MPVMCContext MPVMCContext;
-
-typedef void (*MPVMCFunction)(MPVMCContext *context);
-
-struct MPVMCContext {
-    MPVMCFunction functions08[4];
-    u8 gap_and_block_output[8];
-    u8 *destination;
-    u32 block_stride;
-    s32 reference_stride;
-    const u8 *reference0;
-    const u8 *reference1;
-    u8 unused_bytes[8];
-    MPVMCFunction functions16[4];
-};
-
 void MPVMC08_OneRefHV2(MPVMCContext *context) {
     s32 row;
     s32 stride;

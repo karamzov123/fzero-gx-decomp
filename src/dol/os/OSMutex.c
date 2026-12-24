@@ -18,7 +18,7 @@ void __OSUnlockAllMutex(OSThread *thread) {
         }
         thread->queueMutex.head = next;
         mutex->count = 0;
-        mutex->thread = (OSThread *)zero;
+        mutex->thread = NULL;
         OSWakeupThread(&mutex->queue);
     }
 }

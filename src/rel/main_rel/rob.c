@@ -83,7 +83,7 @@ extern u32 archive_get_file_size(const char *path);
 extern void archive_change_dir(const char *directory);
 extern void archive_free_file_data(void *);
 extern struct AvTextureList *archive_load_tpl(const char *path);
-extern void offset_table_relocate(MotionArchive *archive);
+extern void offset_table_relocate(void *archive);
 #ifdef __MWERKS__
 extern char *strtable_get(StringTable *table, u16 index);
 #else
