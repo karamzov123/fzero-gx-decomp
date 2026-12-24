@@ -15,6 +15,15 @@ typedef struct CameraState {
     /* 0x20 */ s16 roll;
 } CameraState; /* 0x24 */
 
+/* One move of the live camera's table (stage_demo_*.bin). */
+typedef struct LiveCameraKey {
+    /* 0x00 */ u32 duration; /* frames */
+    /* 0x04 */ f32 rate;     /* ease_mode 2 */
+    /* 0x08 */ CameraState from;
+    /* 0x2C */ CameraState to;
+    /* 0x50 */ s16 ease_mode;
+} LiveCameraKey; /* 0x54 */
+
 typedef struct ViewportScale {
     f32 x;
     f32 y;
@@ -106,7 +115,7 @@ typedef struct LiveCamera {
     /* 0x05C */ s16 roll;
     /* 0x060 */ f32 asp;
     /* 0x064 */ u16 timer;
-    /* 0x066 */ s16 hold_timer;
+    /* 0x066 */ u16 hold_timer;
     /* 0x068 */ s16 unread_half_a;
     /* 0x06A */ u16 shot_time;
     /* 0x06C */ s16 pad_6C;

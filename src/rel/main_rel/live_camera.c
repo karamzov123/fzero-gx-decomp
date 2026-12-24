@@ -39,34 +39,7 @@
 // live_camera_time_step: .data size 0x2, 4 refs from live_camera.c (own data block)
 
 // live_camera_table: .bss size 0x4, 4 refs from live_camera.c
-typedef struct {
-    u32 flags;
-    u32 pos_x;
-    u32 pos_y;
-    u32 pos_z;
-    u32 intr_x;
-    u32 intr_y;
-    u32 intr_z;
-    f32 pers;
-    s16 roll;
-} LiveCamFrameCopy;
 
-typedef struct {
-    u32 duration;  // 4 loads, 0 stores
-    f32 rate;  // 4 loads, 0 stores
-    LiveCamFrameCopy from;  // 0x8..0x2C
-    u32 to_flags;  // 1 loads, 0 stores
-    u32 to_pos_x;  // 1 loads, 0 stores
-    u32 to_pos_y;  // 1 loads, 0 stores
-    u32 to_pos_z;  // 1 loads, 0 stores
-    u32 to_intr_x;  // 1 loads, 0 stores
-    u32 to_intr_y;  // 1 loads, 0 stores
-    u32 to_intr_z;  // 1 loads, 0 stores
-    u32 to_pers;  // 1 loads, 0 stores
-    u32 to_roll;  // 1 loads, 0 stores
-    s16 ease_mode;  // 1 loads, 0 stores
-    u8 pad_52[0x2];
-} LiveCamTableEntry;
 
 // live_camera_table_num: .data size 0x4, 3 refs from live_camera.c (own data block)
 
@@ -130,308 +103,37 @@ typedef struct {
 } LiveCamLoadSlot;
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} LiveCamColiVec;
 
 
 
-typedef struct { f32 x, y, z; } V3;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[0x3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0x4];
-    u32 flags;
-    u8 pad_10[0x4];
-    s16 next_shot_preset;
-    u8 pad_16[0x2];
-    u32 shot_changed;
-    Vec3 pos;
-    u8 pad_28[0x24];
-    Vec3 intr;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x8];
-    s16 hold_timer;
-    u8 pad_68[0x8];
-    Vec3 up_vec;
-} LiveCamCourseInit;
 
-typedef struct {
-    f32 x, y, z;
-} LcVec;
 
-typedef struct {
-    f32 x, y, z;
-} LiveCamRivalVec;
 
-typedef struct {
-    f32 x, y, z;
-} LiveCamSweepVec;
 
-typedef struct {
-    u8 pad_0[0x6];
-    u16 car_index;
-    u8 pad_8[0x8];
-    u16 table_index;
-    u16 next_shot;
-    u16 next_shot_preset;
-    u8 pad_16[0x2];
-    u32 shot_changed;
-    u8 pad_1C[0x48];
-    u16 timer;
-} LiveCamTableState;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 shot;
-    s16 shot_preset;
-    s16 car_index;
-    u16 selected_car_index;
-    u8 pad_A[0x2];
-    u32 flags;
-    u16 table_index;
-    s16 next_shot;
-    s16 next_shot_preset;
-    u8 pad_16[0x2];
-    u32 shot_changed;
-    u8 pad_1C[0x48];
-    u16 timer;
-} LiveCamPickState;
 
 typedef struct LiveCameraVec {
     f32 values[3];
 } LiveCameraVec;
 
-typedef struct LiveCamShakeState {
-    u8 pad_00[0x1c];
-    LiveCameraVec position;
-    u8 pad_28[0x84];
-    s32 shake_active;
-    s32 timer;
-    LiveCameraVec saved;
-    LiveCameraVec offset;
-    LiveCameraVec velocity;
-} LiveCamShakeState;
 
 typedef struct {
     f32 m[3][4];
 } LcMtx;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    u8 pos[0x30];
-    V3 intr;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x12];
-    f32 up_vec_x;
-    f32 up_vec_y;
-    f32 up_vec_z;
-    u8 follow_mtx[0x40];
-} LiveCamOffsetInit;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    u8 pos[0x18];
-    V3 local_pos;
-    u8 pad_40[0x18];
-    f32 pers;
-    u8 pad_5C[0xC];
-    s16 unread_half_a;
-    u8 pad_6A[4];
-    s16 unread_half_b;
-    V3 up_vec;
-    u8 follow_mtx[0x40];
-} LiveCamMountedInit;
 
-typedef struct {
-    u8 mode;
-    u8 type_select;
-    u8 pad_2[2];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    f32 pos;
-    u8 pad_20[0x14];
-    Vec3 local_pos;
-    u8 pad_40[0xC];
-    Vec3 intr;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x12];
-    f32 up_vec;
-    u8 pad_74[8];
-    f32 follow_mtx;
-} LiveCamSweepInit;
 
-typedef struct {
-    f32 x, y, z;
-} LiveCamRivalInitVec;
 
-typedef struct {
-    u8 mode;          /* 0x00 */
-    u8 pad_1[3];
-    s16 shot_preset;         /* 0x04 */
-    s16 car_index;         /* 0x06 */
-    u8 pad_8[0xA];
-    s16 next_shot;        /* 0x12 */
-    s16 next_shot_preset;        /* 0x14 */
-    u8 pad_16[2];
-    u32 shot_changed;        /* 0x18 */
-    LiveCamRivalInitVec pos;   /* 0x1C */
-    u8 pad_28[0x24];
-    LiveCamRivalInitVec intr; /* 0x4C */
-    u8 pad_58[0x24];
-    u8 follow_mtx[4];      /* 0x7C */
-} LiveCamRivalInit;
 
-typedef struct {
-    u8 pad_0[4];
-    s16 shot_preset;
-    u8 pad_6[0x16];
-    u32 pos_x;
-    u32 pos_y;
-    u32 pos_z;
-    u8 pad_28[0x24];
-    u32 intr_x;
-    u32 intr_y;
-    u32 intr_z;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x6];
-    s16 timer;
-} LiveCamStageInit;
 
-typedef struct LiveCam {
-    u8 mode;
-    u8 pad_1[3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    u8 pos[0x30];
-    Vec3f intr;
-    u8 pad_58[0x18];
-    Vec3f up_vec;
-} LiveCam;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    LcVec pos;
-    u8 pad_28[0x24];
-    LcVec intr;
-    u8 pad_58[4];
-    s16 roll;
-    u8 pad_5E[0x12];
-    f32 up_vec_x;
-    f32 up_vec_y;
-    u8 pad_78[4];
-    LcMtx follow_mtx;
-} LcState;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0xC];
-    s16 next_shot_preset;
-    u8 pad_16[6];
-    LiveCamSweepVec pos;
-    u8 pad_28[0xC];
-    LiveCamSweepVec local_pos;
-    u8 pad_40[0xC];
-    LiveCamSweepVec intr;
-    u8 pad_58[0x18];
-    LiveCamSweepVec up_vec;
-} LiveCamSweepUpdate;
 
-typedef struct {
-    u8 mode;            /* 0x00 */
-    u8 pad_1[3];
-    s16 shot_preset;           /* 0x04 */
-    s16 car_index;           /* 0x06 */
-    u8 pad_8[0xA];
-    s16 next_shot;          /* 0x12 */
-    s16 next_shot_preset;          /* 0x14 */
-    u8 pad_16[2];
-    u32 shot_changed;          /* 0x18 */
-    LiveCamRivalVec pos;      /* 0x1C */
-    u8 pad_28[0x24];
-    LiveCamRivalVec intr;   /* 0x4C */
-    f32 pers;             /* 0x58 */
-    s16 roll;          /* 0x5C */
-    u8 pad_5E[0x12];
-    LiveCamRivalVec up_vec;   /* 0x70 */
-    u8 follow_mtx[0x30];        /* 0x7C */
-} LiveCamRivalUpdate;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[0x3];
-    s16 shot_preset;
-    s16 car_index;
-    u8 pad_8[0x4];
-    u32 flags;
-    u8 pad_10[0x4];
-    s16 next_shot_preset;
-    u8 pad_16[0x2];
-    u32 shot_changed;
-    Vec3 pos;
-    u8 pad_28[0x24];
-    Vec3 intr;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x8];
-    u16 hold_timer;
-} LiveCamCourseUpdate;
 
-typedef struct {
-    f32 x, y, z;
-} LiveCamStageVec;
 
-typedef struct {
-    u8 mode;
-    u8 pad_1[0x3];
-    s16 shot_preset;
-    u8 pad_6[0xE];
-    s16 next_shot_preset;
-    u8 pad_16[0x6];
-    LiveCamStageVec pos;
-    u8 pad_28[0x24];
-    LiveCamStageVec intr;
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[0x6];
-    u16 timer;
-} LiveCamStageUpdate;
 extern void *car_get_body(int index);
 extern s8 car_get_count(void);
 extern void game_camera_stop_shake(s16 index);
@@ -449,39 +151,39 @@ extern void sprite_draw_nine_slice_margins(void *packet, f32 farg0, f32 farg1, f
 
 extern void live_camera_calc_table_duration();
 extern void live_camera_stop_shake(void);
-extern void live_camera_init_course_shot(LiveCamCourseInit *cam);
+extern void live_camera_init_course_shot(LiveCamera *cam);
 extern void car_get_pos(int index, void *out);
 extern void coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern u8 live_camera_shot_change_delay;
-extern void live_camera_advance_table(LiveCamTableState *self);
-extern void live_camera_pick_next_shot();
+extern void live_camera_advance_table(LiveCamera *self);
+extern void live_camera_pick_next_shot(LiveCamera *camera);
 extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
 extern u16 effect_rand15(void);
-extern void live_camera_update_shake(LiveCamShakeState *camera);
+extern void live_camera_update_shake(LiveCamera *camera);
 extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll);
 extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
 extern void frustum_set_camera(void *, void *, f32, f32, f32, f32);
-extern void frustum_get(u8 *data);
+extern void frustum_get(Frustum *frustum);
 extern void live_camera_draw_bgm_select(f32 alpha);
 extern f32 car_get_speed(int index);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_set_wide_anchor(u32 value);
 extern void sprite_restore_wide_anchor(void);
-extern void live_camera_init_offset_shot(LiveCamOffsetInit *c);
-extern void live_camera_init_mounted_shot(LiveCamMountedInit *c);
-extern void live_camera_init_sweep_shot(LiveCamSweepInit *camera);
-extern void live_camera_init_rival_shot(LiveCamRivalInit *cam);
-extern void live_camera_init_stage_shot(LiveCamStageInit *shot);
+extern void live_camera_init_offset_shot(LiveCamera *c);
+extern void live_camera_init_mounted_shot(LiveCamera *c);
+extern void live_camera_init_sweep_shot(LiveCamera *camera);
+extern void live_camera_init_rival_shot(LiveCamera *cam);
+extern void live_camera_init_stage_shot(LiveCamera *shot);
 extern void live_camera_error(void);
-extern void live_camera_update_offset_shot(LiveCam *cam);
-extern void live_camera_update_mounted_shot(LcState *state);
-extern void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam);
-extern void live_camera_update_rival_shot(LiveCamRivalUpdate *cam);
-extern void live_camera_update_course_shot(LiveCamCourseUpdate *cam);
-extern void live_camera_update_stage_shot(LiveCamStageUpdate *cam);
+extern void live_camera_update_offset_shot(LiveCamera *cam);
+extern void live_camera_update_mounted_shot(LiveCamera *state);
+extern void live_camera_update_sweep_shot(LiveCamera *cam);
+extern void live_camera_update_rival_shot(LiveCamera *cam);
+extern void live_camera_update_course_shot(LiveCamera *cam);
+extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern u8 game_get_course_id(void);
 extern u32 pause_flags;
 extern s32 tv_scale_frame_count(u32);
@@ -572,7 +274,7 @@ u8 live_camera_course_record_kind;
 s32 live_camera_nearest_ball_point;
 s32 live_camera_course_record;
 u8 live_camera_shot_change_delay;
-LiveCamTableEntry *live_camera_table;
+LiveCameraKey *live_camera_table;
 LiveCamRecord *live_camera_course_records;
 Vec3 *live_camera_ball_points;
 CamEase live_camera_shot_ease;
@@ -1200,13 +902,8 @@ void live_camera_error(void) {
     OSPanic((const char *)live_camera_str_live_camera_c, 0x34, (const char *)live_camera_str_livecam_error);
 }
 
-typedef struct {
-    u8 pad_0[6];
-    s16 car_index;
-    s16 selected_car_index;
-} LiveCamCarState;
 
-void live_camera_change_car(LiveCamCarState *camera) {
+void live_camera_change_car(LiveCamera *camera) {
     s16 start_index;
     s32 step;
     s32 wrapped_index;
@@ -1330,18 +1027,8 @@ void live_camera_change_car(LiveCamCarState *camera) {
     camera_set_first_view_car(camera->car_index);
 }
 
-typedef struct {
-    u8 mode;
-    u8 type_select;
-    u8 pad_2[4];
-    s16 car_index;
-    u8 pad_8[4];
-    u32 flags;
-    u8 pad_10[0x54];
-    u16 timer;
-} LiveCamModeState;
 
-void live_camera_change_mode(LiveCamModeState *state) {
+void live_camera_change_mode(LiveCamera *state) {
     u8 enabled;
 
     if (live_camera_hud_active == 0) {
@@ -1703,33 +1390,8 @@ typedef struct {
     u32 y_word;
 } LiveCamWordPair;
 
-struct LiveCamInitState {
-    u8 mode;
-    u8 type_select;
-    u8 pad_2[4];
-    u16 car_index;
-    u16 selected_car_index;
-    u8 pad_A[2];
-    u32 flags;
-    u16 table_index;
-    u16 next_shot;
-    u16 next_shot_preset;
-    u8 pad_16[2];
-    u32 shot_changed;
-    LiveCamWordPair pos_xy;
-    u32 pos_z;
-    LiveCamWordPair prev_pos_xy;
-    u32 prev_pos_z;
-    u8 pad_34[0x28];
-    u16 roll;
-    u8 pad_5E[2];
-    f32 asp;
-    u16 timer;
-    u8 pad_66[4];
-    u16 shot_time;
-};
 
-void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_table, f32 asp) {
+void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp) {
     void * entry;
     void * course_ids;
     uintptr_t course;
@@ -1776,8 +1438,7 @@ void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_ta
     camera->flags = (camera->flags & 0xFFDFFFFF);
     camera->asp = asp;
     camera->roll = 0;
-    camera->prev_pos_xy = camera->pos_xy;
-    camera->prev_pos_z = camera->pos_z;
+    camera->prev_pos = camera->pos;
     camera->selected_car_index = car_index;
     camera->car_index = car_index;
     live_camera_nearest_ball_point = 0;
@@ -1804,60 +1465,23 @@ void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_ta
     }
 }
 
-typedef struct {
-    u8 pad[2];
-    s16 shot;
-} LiveCamShotContext;
 
-typedef void (*LiveCamShotInitFunc)(LiveCamShotContext *, void *);
+typedef void (*LiveCamShotInitFunc)(LiveCamera *, void *);
 
 // Start the current shot and mark the cut.
-void live_camera_init_shot(LiveCamShotContext *context) {
+void live_camera_init_shot(LiveCamera *context) {
     ((LiveCamShotInitFunc *)&live_camera_shot_init_funcs)[context->shot](
         context, &live_camera_shot_init_funcs);
     camera_set_view_cut(0);
 }
 
-struct LiveCamExecState {
-    u8 mode;
-    u8 pad_1;
-    s16 shot, shot_preset, car_index, selected_car_index;
-    u8 pad_A[2];
-    u32 flags;
-    u8 pad_10[2];
-    s16 next_shot, next_shot_preset;
-    u8 pad_16[6];
-    Vec3 pos;
-    Vec3 prev_pos;
-    u8 pad_34[0x18];
-    f32 intr[3];
-    f32 pers;
-    s16 roll;
-    u8 pad_5E[2];
-    f32 asp;
-    u16 timer;
-    u8 pad_66[4];
-    u16 shot_time;
-    u8 pad_6C[4];
-    f32 up_vec[3];
-    u8 pad_7C[0x80];
-    u8 prev_mtx[0x30];
-    u8 mtx[0x30];
-    u8 frustum[4];
-};
-struct LiveCamCarProgress {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[0x80];
-    f32 lap_distance;
-};
-typedef void (*LiveCamExecShotFunc)(struct LiveCamExecState *, void *);
+typedef void (*LiveCamExecShotFunc)(LiveCamera *, void *);
 
-static void live_camera_override_next_shot(struct LiveCamExecState *camera) {
-    struct LiveCamCarProgress *obj;
+static void live_camera_override_next_shot(LiveCamera *camera) {
+    CarProgress *obj;
     if (camera->car_index != 255 && camera->car_index >= 0 &&
         camera->shot != 5 && camera->shot != -1) {
-        obj = ((void *)car_get_progress(camera->car_index));
+        obj = car_get_progress(camera->car_index);
         if (obj != 0) {
             if (obj->m_search & 0x01000000) {
                 if ((obj->m_search & 1) && stage_get_course_id() != 35)
@@ -1885,7 +1509,7 @@ static void live_camera_override_next_shot(struct LiveCamExecState *camera) {
     }
 }
 
-void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
+void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     u16 timer;
     u8 mode;
     u16 shot_time;
@@ -1914,7 +1538,7 @@ void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
         }
         break;
     case 6:
-        live_camera_advance_table( (LiveCamTableState *)camera);
+        live_camera_advance_table( camera);
         break;
     case 0:
     case 1:
@@ -1968,34 +1592,26 @@ mode_done:
     else
         camera->car_index = camera->selected_car_index;
     ((LiveCamExecShotFunc *)live_camera_shot_update_funcs)[camera->shot](camera, live_camera_shot_update_funcs);
-    live_camera_update_shake( (LiveCamShakeState *)camera);
-    mathutil_mtx_copy(camera->mtx, camera->prev_mtx);
+    live_camera_update_shake( camera);
+    mathutil_mtx_copy(camera->cam_mtx, camera->cam_old_mtx);
     if (camera->shot == 1 || camera->shot == 2)
-        mathutil_mtxA_from_view_look_at_up( (Vec3 *)(void *)(&camera->pos), (Vec3 *)(void *)(camera->up_vec), (Vec3 *)(void *)(camera->intr));
+        mathutil_mtxA_from_view_look_at_up( &camera->pos, &camera->up_vec, &camera->intr);
     else
-        mathutil_mtxA_from_view_look_at_roll( (Vec3 *)(void *)(&camera->pos), (Vec3 *)(void *)(camera->intr), camera->roll);
-    mathutil_mtxA_to_mtx(camera->mtx);
+        mathutil_mtxA_from_view_look_at_roll( &camera->pos, &camera->intr, camera->roll);
+    mathutil_mtxA_to_mtx(camera->cam_mtx);
     mathutil_mtxA_to_euler_yxz(&rotation);
     frustum_set_camera(&camera->pos, &rotation, camera->pers, camera->asp,
         0.0f, 0.0f);
-    frustum_get(camera->frustum);
+    frustum_get(&camera->frustum);
 }
 
-typedef struct {
-    u8 mode;
-    u8 type_select;
-    u8 pad_2[0x4];
-    s16 car_index;
-    u8 pad_8[0xA];
-    s16 next_shot;
-} LiveCamHudState;
 
 #if VERSION == VERSION_PAL
 #include "game/game_main.h"
 #endif
 
 /* Also sets live_camera_hud_active, which lets the player change car, mode and song from then on. */
-void live_camera_draw_hud(LiveCamHudState *hud) {
+void live_camera_draw_hud(LiveCamera *hud) {
     f32 alpha;
     s32 value;
     FontDrawPacket packet1;
@@ -2202,44 +1818,42 @@ void live_camera_free_data(void) {
     }
 }
 
-void live_camera_update_shake(LiveCamShakeState *camera) {
+void live_camera_update_shake(LiveCamera *camera) {
     f64 product;
     f64 damping;
     u32 i;
 
     if (camera->shake_active == 0) {
-        camera->saved = camera->position;
+        camera->shake_saved_pos = camera->pos;
     } else {
         if ((pause_flags & 0x50000000) == 0) {
             damping = 0.75;
             for (i = 0; i < 3; i++) {
-                product = damping * camera->offset.values[i];
-                camera->velocity.values[i] =
-                    (camera->velocity.values[i] - product);
+                product = damping * camera->shake_offset[i];
+                camera->shake_vel[i] =
+                    (camera->shake_vel[i] - product);
             }
             damping = 0.8;
             for (i = 0; i < 3; i++) {
-                camera->velocity.values[i] =
-                    (camera->velocity.values[i] * damping);
+                camera->shake_vel[i] =
+                    (camera->shake_vel[i] * damping);
             }
             for (i = 0; i < 3; i++) {
-                camera->offset.values[i] =
-                    camera->offset.values[i] + camera->velocity.values[i];
+                camera->shake_offset[i] =
+                    camera->shake_offset[i] + camera->shake_vel[i];
             }
         }
-        psvec_add(&camera->saved.values[0], &camera->offset.values[0], &camera->position.values[0]);
-        if ((pause_flags & 0x50000000) == 0 && camera->timer > 0) {
-            camera->timer--;
-            if (camera->timer == 0) {
+        psvec_add(&camera->shake_saved_pos, camera->shake_offset, &camera->pos);
+        if ((pause_flags & 0x50000000) == 0 && camera->shake_timer > 0) {
+            camera->shake_timer--;
+            if (camera->shake_timer == 0) {
                 live_camera_stop_shake();
             }
         }
     }
 }
 
-void live_camera_pick_next_shot(camera)
-LiveCamPickState * camera;
-{
+void live_camera_pick_next_shot(LiveCamera *camera) {
     u8 mode_or_shot;
     f64 timer;
     u32 rnd;
@@ -2247,7 +1861,7 @@ LiveCamPickState * camera;
     s16 first_car;
     u32 skip_flags;
     s32 car_rnd;
-    mode_or_shot = (camera->pad_0)[0];
+    mode_or_shot = camera->mode;
     if (mode_or_shot == 1 && (camera->flags & 0x80000) != 0) {
         mode_or_shot = 4;
         camera->next_shot = mode_or_shot;
@@ -2278,7 +1892,7 @@ LiveCamPickState * camera;
                 if (camera->next_shot == camera->shot) {
                     if (camera->next_shot == 4) {
                         s32 preset = (s16)(camera->shot_preset);
-                        live_camera_init_course_shot( (LiveCamCourseInit *)(LiveCamPickState *)(camera));
+                        live_camera_init_course_shot( camera);
                         if (preset == camera->next_shot_preset) {
                             camera->next_shot = ((camera->shot + 1) % 5);
                         }
@@ -2301,7 +1915,7 @@ LiveCamPickState * camera;
                 if ((camera->flags & 0x80000) == 0) {
                     camera->next_shot = 3;
                 }
-                if ((camera->pad_0)[0] == 2) {
+                if (camera->mode == 2) {
                     camera->next_shot = ((camera->shot + 1) % 3);
                 }
             }
@@ -2359,7 +1973,7 @@ static inline u32 LIVECAM_SCALE_FRAMES(u32 x) {
 #endif
 
 void live_camera_calc_table_duration() {
-    LiveCamTableEntry *obj;
+    LiveCameraKey *obj;
     u32 i;
     u32 count;
 
@@ -2375,8 +1989,8 @@ u32 live_camera_get_table_duration(void) {
     return live_camera_table_duration;
 }
 
-void live_camera_advance_table(LiveCamTableState *self) {
-    LiveCamTableEntry *base;
+void live_camera_advance_table(LiveCamera *self) {
+    LiveCameraKey *base;
     u32 count;
     u32 off;
 
@@ -2399,9 +2013,9 @@ void live_camera_advance_table(LiveCamTableState *self) {
 }
 
 
-void live_camera_init_stage_shot(LiveCamStageInit *shot) {
-    LiveCamTableEntry *e;
-    LiveCamFrameCopy t;
+void live_camera_init_stage_shot(LiveCamera *shot) {
+    LiveCameraKey *e;
+    CameraState t;
     u32 n;
     f32 a;
 
@@ -2420,49 +2034,27 @@ void live_camera_init_stage_shot(LiveCamStageInit *shot) {
 
     shot->timer = LIVECAM_SCALE_FRAMES(e->duration);
 
-    shot->pos_x = t.pos_x;
-    shot->pos_y = t.pos_y;
-    shot->pos_z = t.pos_z;
-    shot->intr_x = t.intr_x;
-    shot->intr_y = t.intr_y;
-    shot->intr_z = t.intr_z;
+    shot->pos = t.pos;
+    shot->intr = t.at;
     shot->roll = t.roll;
     shot->pers = t.pers;
 }
 
 
 
-/* one keyframe endpoint: position/target pair plus fov and roll */
-typedef struct {
-    u32 flags;
-    LiveCamStageVec pos;
-    LiveCamStageVec intr;
-    f32 pers;
-    s16 roll;
-    s16 pad_22;
-} LiveCamFrame;
 
-/* live_camera_table element, 0x54 bytes */
-typedef struct {
-    u32 duration;
-    f32 rate;
-    LiveCamFrame from;
-    LiveCamFrame to;
-    s16 ease_mode;
-    s16 pad_52;
-} LiveCamKey;
 
-void live_camera_update_stage_shot(LiveCamStageUpdate *cam) {
-    LiveCamKey *key;
+void live_camera_update_stage_shot(LiveCamera *cam) {
+    LiveCameraKey *key;
     s32 count;
     s32 last;
     u32 raw;
-    LiveCamFrame from;
-    LiveCamFrame to;
+    CameraState from;
+    CameraState to;
     f32 t;
 
     raw = live_camera_table_num;
-    key = &((LiveCamKey *)live_camera_table)[cam->shot_preset];
+    key = &live_camera_table[cam->shot_preset];
     if (cam->mode == 3) {
         count = (s16)raw;
         if (game_is_menu_open() == 0) {
@@ -2488,7 +2080,7 @@ void live_camera_update_stage_shot(LiveCamStageUpdate *cam) {
         case 0:
             t = 1.0 - (f32)cam->timer / (s32)LIVECAM_SCALE_FRAMES(key->duration);
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
-            mathutil_vec_lerp(&from.intr, &to.intr, &cam->intr, t);
+            mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
             cam->pers = from.pers + (f32)(t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
@@ -2501,13 +2093,13 @@ void live_camera_update_stage_shot(LiveCamStageUpdate *cam) {
             }
             t = (live_camera_shot_ease.t += live_camera_shot_ease.speed);
             mathutil_vec_lerp(&from.pos, &to.pos, &cam->pos, t);
-            mathutil_vec_lerp(&from.intr, &to.intr, &cam->intr, t);
+            mathutil_vec_lerp(&from.at, &to.at, &cam->intr, t);
             cam->pers = from.pers + (f32)(t * (to.pers - from.pers));
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
         case 2:
             mathutil_vec_lerp(&cam->pos, &to.pos, &cam->pos, key->rate);
-            mathutil_vec_lerp(&cam->intr, &to.intr, &cam->intr, key->rate);
+            mathutil_vec_lerp(&cam->intr, &to.at, &cam->intr, key->rate);
             cam->pers = cam->pers + (f32)(key->rate * (to.pers - cam->pers));
             cam->roll = cam->roll + (s32)(key->rate * (to.roll - cam->roll));
             break;
@@ -2538,7 +2130,7 @@ static inline s32 live_camera_nearest_point(Vec3 *pos, Vec3 *points, u32 count) 
     return best;
 }
 
-void live_camera_init_course_shot(LiveCamCourseInit *cam) {
+void live_camera_init_course_shot(LiveCamera *cam) {
     LiveCamRecord *rec;
     u32 nrec;
     u32 i;
@@ -2598,7 +2190,7 @@ void live_camera_init_course_shot(LiveCamCourseInit *cam) {
         cam->flags |= 0x200000;
     }
     car_get_pos(cam->car_index, &target);
-    car_get_ground_normal(cam->car_index, (Vec3 *)(&cam->up_vec));
+    car_get_ground_normal(cam->car_index, &cam->up_vec);
     cam->pos = rec->pos;
     if (rec->kind == 3) {
         cam->intr = rec->target_pos;
@@ -2658,7 +2250,7 @@ static void live_camera_shake_if_near(f32 d, Vec3 *noise, Vec3 *shake) {
     }
 }
 
-void live_camera_update_course_shot(LiveCamCourseUpdate *cam) {
+void live_camera_update_course_shot(LiveCamera *cam) {
     s32 j;
     LiveCamRecord *rec;
     u32 raw;
@@ -2718,10 +2310,10 @@ void live_camera_update_course_shot(LiveCamCourseUpdate *cam) {
         }
         nrec = live_camera_course_record_num;
         r = live_camera_course_records;
-        car_get_pos(cam->car_index, (Vec3 *)(void *)(&here));
+        car_get_pos(cam->car_index, &here);
         i = live_camera_ball_point_num;
         ball = live_camera_ball_points;
-        car_get_pos(cam->car_index, (Vec3 *)(void *)(&pos));
+        car_get_pos(cam->car_index, &pos);
         best = live_camera_nearest_point(&pos, ball, i);
         n = 0;
         if (live_camera_nearest_ball_point != best) {
@@ -2754,7 +2346,7 @@ void live_camera_update_course_shot(LiveCamCourseUpdate *cam) {
         }
         break;
     }
-    car_get_pos(cam->car_index, (Vec3 *)(void *)(&target));
+    car_get_pos(cam->car_index, &target);
     switch (rec->kind) {
     case 0:
         live_camera_stop_shake();
@@ -2769,7 +2361,7 @@ void live_camera_update_course_shot(LiveCamCourseUpdate *cam) {
         break;
     case 3:
         for (j = 0; j < car_get_count(); j++) {
-            car_get_pos(j, (Vec3 *)(void *)(&car_pos));
+            car_get_pos(j, &car_pos);
             d = mathutil_vec_distance_sq(&cam->pos, &car_pos);
             d = mathutil_sqrt(d);
             live_camera_shake_if_near(d, &shake_noise, &shake);
@@ -2812,7 +2404,7 @@ void live_camera_update_course_shot(LiveCamCourseUpdate *cam) {
     }
 }
 
-static inline void live_camera_set_offset_roll_pers(LiveCamOffsetInit *c, LiveCameraSpot *base, s32 index)
+static inline void live_camera_set_offset_roll_pers(LiveCamera *c, LiveCameraSpot *base, s32 index)
 {
     u8 *row = (u8 *)base;
     LiveCameraSpot *entry;
@@ -2822,15 +2414,15 @@ static inline void live_camera_set_offset_roll_pers(LiveCamOffsetInit *c, LiveCa
     c->roll = entry->roll;
     c->pers = 55.0f;
 }
-static inline void live_camera_ease_vec(V3 *cur, V3 *target, f32 t) {
+static inline void live_camera_ease_vec(Vec3 *cur, Vec3 *target, f32 t) {
     cur->x = cur->x + (f32)(t * (0.05f * (target->x - cur->x)));
     cur->y = cur->y + (f32)(t * (0.05f * (target->y - cur->y)));
     cur->z = cur->z + (f32)(t * (0.05f * (target->z - cur->z)));
 }
-void live_camera_init_offset_shot(LiveCamOffsetInit *c)
+void live_camera_init_offset_shot(LiveCamera *c)
 {
-    V3 b;
-    V3 a;
+    Vec3 b;
+    Vec3 a;
     u32 r;
     u32 state;
 
@@ -2842,25 +2434,25 @@ void live_camera_init_offset_shot(LiveCamOffsetInit *c)
         c->shot_preset = r % 6;
     }
     car_get_body_mtx(c->car_index, c->follow_mtx);
-    car_get_pos(c->car_index, (Vec3 *)(void *)(&a));
+    car_get_pos(c->car_index, &a);
     mathutil_mtxA_set_3x3(c->follow_mtx);
     mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
-    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, c->pos);
+    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, &c->pos);
     c->intr = a;
-    car_get_ground_normal(c->car_index, (V3 *)(void *)(&b));
-    live_camera_ease_vec((V3 *)&c->up_vec_x, &b, live_camera_time_step);
+    car_get_ground_normal(c->car_index, &b);
+    live_camera_ease_vec(&c->up_vec, &b, live_camera_time_step);
     {
         LiveCameraSpot *base = live_camera_offset_shot_positions;
         live_camera_set_offset_roll_pers(c, base, c->shot_preset);
     }
 }
 
-void live_camera_update_offset_shot(LiveCam *cam) {
-    Vec3f car_pos;
+void live_camera_update_offset_shot(LiveCamera *cam) {
+    Vec3 car_pos;
     f32 car_body_mtx[3][4];
-    Vec3f ground_normal;
-    Vec3f sweep_end;
-    Vec3f hit_normal;
+    Vec3 ground_normal;
+    Vec3 sweep_end;
+    Vec3 hit_normal;
     s32 nearest_sect;
     f32 sect_param;
 
@@ -2879,22 +2471,22 @@ void live_camera_update_offset_shot(LiveCam *cam) {
         }
     }
 
-    car_get_pos(cam->car_index, (Vec3 *)(void *)(&car_pos));
+    car_get_pos(cam->car_index, &car_pos);
     car_get_body_mtx(cam->car_index, car_body_mtx);
-    car_get_ground_normal(cam->car_index, (V3 *)(void *)(&ground_normal));
+    car_get_ground_normal(cam->car_index, &ground_normal);
     mathutil_mtxA_set_3x3(car_body_mtx);
 
     mathutil_mtxA_set_translate((Vec3 *)(void *)&car_pos);
-    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[cam->shot_preset].offset, cam->pos);
+    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[cam->shot_preset].offset, &cam->pos);
 
     cam->intr = car_pos;
 
-    live_camera_ease_vec((V3 *)&cam->up_vec, (V3 *)&ground_normal, live_camera_time_step);
+    live_camera_ease_vec(&cam->up_vec, &ground_normal, live_camera_time_step);
 
     mathutil_mtxA_push();
-    nearest_sect = coli_find_nearest_sect(cam->pos, &sect_param);
+    nearest_sect = coli_find_nearest_sect(&cam->pos, &sect_param);
     sweep_end = cam->intr;
-    coli_sweep_course(cam->pos, (LiveCamColiVec *)(void *)(&sweep_end), &sect_param, &hit_normal, 0x40005, &nearest_sect, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &sweep_end, &sect_param, &hit_normal, 0x40005, &nearest_sect, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -2903,9 +2495,9 @@ void live_camera_update_offset_shot(LiveCam *cam) {
  * the TU: it belongs to code the link removed. This stub (stripped too) puts those literals at their retail offsets. */
 static void live_camera_layout_rodata_doubles(f64 *d, f32 *f) { d[0] = 17.0; d[1] = -1.0; *f = 0.4f; d[2] = 0.4; }
 
-void live_camera_init_mounted_shot(LiveCamMountedInit *c)
+void live_camera_init_mounted_shot(LiveCamera *c)
 {
-    V3 pos;
+    Vec3 pos;
     u32 state;
     u32 r;
 
@@ -2918,7 +2510,7 @@ void live_camera_init_mounted_shot(LiveCamMountedInit *c)
     }
     c->unread_half_a = 2;
     {
-        V3 v = {0.0f, 0.0f, 0.0f};
+        Vec3 v = {0.0f, 0.0f, 0.0f};
 
         c->local_pos = v;
     }
@@ -2932,16 +2524,16 @@ void live_camera_init_mounted_shot(LiveCamMountedInit *c)
     if (live_camera_mounted_shot_presets[c->shot_preset].use_model_mtx != 0) {
         car_get_model_mtx(c->car_index, c->follow_mtx);
         mathutil_mtxA_from_mtx(c->follow_mtx);
-        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset], c->pos);
+        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset], &c->pos);
     }
 }
 
 
 
-void live_camera_update_mounted_shot(LcState *state) {
+void live_camera_update_mounted_shot(LiveCamera *state) {
     LcMtx mtx;
-    LcVec pos;
-    LcVec target;
+    Vec3 pos;
+    Vec3 target;
     u32 hit_normal[3];
     u32 id;
     u32 sect_ratio;
@@ -2965,18 +2557,18 @@ void live_camera_update_mounted_shot(LcState *state) {
     if (live_camera_mounted_shot_presets[state->shot_preset].use_model_mtx != 0) {
         car_get_model_mtx(state->car_index, &mtx);
         mathutil_mtxA_from_mtx(&mtx);
-        mathutil_mtxA_to_mtx(&state->follow_mtx);
+        mathutil_mtxA_to_mtx(state->follow_mtx);
     } else {
         car_get_body_mtx(state->car_index, &mtx);
-        mathutil_mtx_nlerp_rotation(0.2f, &state->follow_mtx, &mtx, &state->follow_mtx);
-        mathutil_mtxA_set_3x3(&state->follow_mtx);
-        mathutil_mtxA_set_translate((Vec3 *)&pos);
+        mathutil_mtx_nlerp_rotation(0.2f, state->follow_mtx, &mtx, state->follow_mtx);
+        mathutil_mtxA_set_3x3(state->follow_mtx);
+        mathutil_mtxA_set_translate(&pos);
     }
     mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[state->shot_preset].pos, &state->pos);
     mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[state->shot_preset].intr, &state->intr);
     v = 0.0f;
-    mathutil_mtxA_tf_vec_xyz(&state->up_vec_x, v, 1.0f, v);
-    state->roll = live_camera_mounted_shot_presets[state->shot_preset].roll - mathutil_atan2(state->up_vec_x, state->up_vec_y);
+    mathutil_mtxA_tf_vec_xyz(&state->up_vec, v, 1.0f, v);
+    state->roll = live_camera_mounted_shot_presets[state->shot_preset].roll - mathutil_atan2(state->up_vec.x, state->up_vec.y);
     mathutil_mtxA_push();
     id = coli_find_nearest_sect(&state->pos, &sect_ratio);
     target = state->intr;
@@ -2986,7 +2578,7 @@ void live_camera_update_mounted_shot(LcState *state) {
 
             /* 32 bytes */
 
-void live_camera_init_sweep_shot(LiveCamSweepInit *camera) {
+void live_camera_init_sweep_shot(LiveCamera *camera) {
     Vec3 first;
     Vec3 second;
     u8 mode = camera->mode;
@@ -3003,15 +2595,15 @@ void live_camera_init_sweep_shot(LiveCamSweepInit *camera) {
         camera->shot_preset = result;
     }
 
-    car_get_pos(camera->car_index, (Vec3 *)(void *)(&first));
-    car_get_body_mtx(camera->car_index, &camera->follow_mtx);
-    car_get_ground_normal(camera->car_index, (V3 *)(void *)(&camera->up_vec));
+    car_get_pos(camera->car_index, &first);
+    car_get_body_mtx(camera->car_index, camera->follow_mtx);
+    car_get_ground_normal(camera->car_index, &camera->up_vec);
 
     camera->local_pos = live_camera_sweep_shot_presets[camera->shot_preset].start_pos;
 
     mathutil_mtxA_set_translate(&first);
 
-    mathutil_mtxA_set_3x3(&camera->follow_mtx);
+    mathutil_mtxA_set_3x3(camera->follow_mtx);
     mathutil_mtxA_tf_point(&camera->local_pos, &camera->pos);
     mathutil_mtxA_rigid_inv_tf_vec(&camera->up_vec, &second);
 
@@ -3023,18 +2615,18 @@ void live_camera_init_sweep_shot(LiveCamSweepInit *camera) {
 /* local view of the live camera record, fields as this function uses them */
 
 /* moves dst toward src by rate * f of the difference, per component */
-static inline void live_camera_ease_vec_by_rate(LiveCamSweepVec *dst, f32 *src, f32 rate, f32 f) {
+static inline void live_camera_ease_vec_by_rate(Vec3 *dst, f32 *src, f32 rate, f32 f) {
     dst->x = dst->x + f * (rate * (src[0] - dst->x));
     dst->y = dst->y + f * (rate * (src[1] - dst->y));
     dst->z = dst->z + f * (rate * (src[2] - dst->z));
 }
 
-void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam) {
+void live_camera_update_sweep_shot(LiveCamera *cam) {
     f32 mtx[3][4];
-    LiveCamSweepVec pos;
-    LiveCamSweepVec up;
-    LiveCamSweepVec target;
-    LiveCamSweepVec hit;
+    Vec3 pos;
+    Vec3 up;
+    Vec3 target;
+    Vec3 hit;
     u32 id;
     u32 buf;
 
@@ -3056,17 +2648,17 @@ void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam) {
     car_get_body_mtx(cam->car_index, mtx);
     live_camera_ease_vec_by_rate(&cam->local_pos, &live_camera_sweep_shot_presets[cam->shot_preset].end_pos_x, live_camera_sweep_shot_presets[cam->shot_preset].rate,
                       live_camera_time_step);
-    car_get_pos(cam->car_index, (Vec3 *)(void *)(&pos));
+    car_get_pos(cam->car_index, &pos);
     mathutil_mtxA_set_3x3(mtx);
-    mathutil_mtxA_set_translate((Vec3 *)&pos);
+    mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_tf_point(&cam->local_pos, &cam->pos);
     cam->intr = pos;
-    car_get_ground_normal(cam->car_index, (V3 *)(void *)(&up));
+    car_get_ground_normal(cam->car_index, &up);
     live_camera_ease_vec_by_rate(&cam->up_vec, &up.x, 0.05f, live_camera_time_step);
     mathutil_mtxA_push();
-    id = ((u32)coli_find_nearest_sect( (LiveCamSweepVec *)(&cam->pos), (f32 *)(u32 *)(&buf)));
+    id = ((u32)coli_find_nearest_sect( &cam->pos, (f32 *)(u32 *)(&buf)));
     target = cam->intr;
-    coli_sweep_course( (LiveCamSweepVec *)(&cam->pos), (LiveCamSweepVec *)(&target), (void *)(u32 *)(&buf), (LiveCamSweepVec *)(&hit), 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
+    coli_sweep_course( &cam->pos, &target, (void *)(u32 *)(&buf), &hit, 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -3086,7 +2678,7 @@ void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam) {
 /* end rel/main_rel/live_camera.h */
 
 /* Squared distance between two points. */
-static inline f32 live_camera_dist_sq(LiveCamRivalVec *a, LiveCamRivalVec *b) {
+static inline f32 live_camera_dist_sq(Vec3 *a, Vec3 *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
@@ -3096,15 +2688,15 @@ static inline f32 live_camera_dist_sq(LiveCamRivalVec *a, LiveCamRivalVec *b) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-typedef void (*LiveCamRivalShotFunc)(LiveCamRivalInit *, void *);
+typedef void (*LiveCamRivalShotFunc)(LiveCamera *, void *);
 
 // Write a translation into the current (locked-cache) matrix.
 
 // Pick the car nearest to the viewed one, sit on it and look back at the viewed car.
-void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
+void live_camera_init_rival_shot(LiveCamera *cam) {
     u8 mtx[0x30];
-    LiveCamRivalInitVec target;
-    LiveCamRivalInitVec point;
+    Vec3 target;
+    Vec3 point;
     f32 best;
     f32 dist_sq;
     u32 i;
@@ -3115,16 +2707,16 @@ void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
     if (cam->mode == 5 || cam->mode <= 1 || cam->mode == 2) {
         cam->shot_preset = cam->next_shot_preset = rand15() % 2;
     }
-    car_get_pos(cam->car_index, (Vec3 *)(void *)(&target));
+    car_get_pos(cam->car_index, &target);
     if (cam->car_index == (s32)live_camera_rival_car) {
         live_camera_rival_car = (s32)(live_camera_rival_car + 1) % (s8)car_get_count();
     }
-    car_get_pos(live_camera_rival_car, (Vec3 *)(void *)(&point));
-    best = live_camera_dist_sq((LiveCamRivalVec *)&point, (LiveCamRivalVec *)&target);
+    car_get_pos(live_camera_rival_car, &point);
+    best = live_camera_dist_sq(&point, &target);
     for (i = 0; i < (s8)car_get_count(); i++) {
         if (i != cam->car_index) {
-            car_get_pos(i, (Vec3 *)(void *)(&point));
-            dist_sq = live_camera_dist_sq((LiveCamRivalVec *)&point, (LiveCamRivalVec *)&target);
+            car_get_pos(i, &point);
+            dist_sq = live_camera_dist_sq(&point, &target);
             if (!(best < dist_sq)) {
                 best = dist_sq;
                 live_camera_rival_car = i;
@@ -3139,13 +2731,13 @@ void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
     }
     car_get_body_mtx(live_camera_rival_car, mtx);
     mathutil_mtx_copy(mtx, cam->follow_mtx);
-    car_get_pos(live_camera_rival_car, (Vec3 *)(void *)(&point));
+    car_get_pos(live_camera_rival_car, &point);
     mathutil_mtxA_set_3x3(mtx);
-    mathutil_mtxA_set_translate((Vec3 *)&point);
+    mathutil_mtxA_set_translate(&point);
     {
-        LiveCamRivalInitVec up = {0.0f, 1.5f, 0.0f};
+        Vec3 up = {0.0f, 1.5f, 0.0f};
 
-        mathutil_mtxA_tf_point( (LiveCamRivalInitVec *)(&up), (LiveCamRivalInitVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( &up, &cam->pos);
     }
     cam->intr = target;
 }
@@ -3153,8 +2745,8 @@ void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
 
 
 /* The point to track, falling back to the camera's own look-at point. */
-static inline LiveCamRivalVec live_camera_get_point_or_interest(LiveCamRivalUpdate *cam, LiveCamRivalVec *p) {
-    LiveCamRivalVec v;
+static inline Vec3 live_camera_get_point_or_interest(LiveCamera *cam, Vec3 *p) {
+    Vec3 v;
 
     if (p == NULL) {
         v = cam->intr;
@@ -3164,16 +2756,16 @@ static inline LiveCamRivalVec live_camera_get_point_or_interest(LiveCamRivalUpda
     return v;
 }
 
-void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
+void live_camera_update_rival_shot(LiveCamera *cam) {
     u8 mtx[0x30];
-    LiveCamRivalVec target;
-    LiveCamRivalVec pt;
-    LiveCamRivalVec up;
-    LiveCamRivalVec offset;
-    LiveCamRivalVec a;
-    LiveCamRivalVec b;
-    LiveCamRivalVec pos;
-    LiveCamRivalVec out;
+    Vec3 target;
+    Vec3 pt;
+    Vec3 up;
+    Vec3 offset;
+    Vec3 a;
+    Vec3 b;
+    Vec3 pos;
+    Vec3 out;
     s16 rot[4];
     u32 handle;
     u32 info;
@@ -3181,8 +2773,8 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
     f32 t;
     f64 h;
 
-    car_get_pos(cam->car_index, (Vec3 *)(void *)(&target));
-    car_get_pos(live_camera_rival_car, (Vec3 *)(void *)(&pt));
+    car_get_pos(cam->car_index, &target);
+    car_get_pos(live_camera_rival_car, &pt);
     car_get_body_mtx(live_camera_rival_car, mtx);
     dist_sq = live_camera_dist_sq(&target, &pt);
     mathutil_mtx_nlerp_rotation(0.2f, cam->follow_mtx, mtx, cam->follow_mtx);
@@ -3224,32 +2816,32 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
 
     switch (cam->shot_preset) {
     case 0:
-        mathutil_mtxA_set_translate((Vec3 *)&pt);
+        mathutil_mtxA_set_translate(&pt);
         mathutil_mtxA_set_3x3(mtx);
         {
-            LiveCamRivalVec v = {0.0f, 2.5f, 5.0f};
+            Vec3 v = {0.0f, 2.5f, 5.0f};
             offset = v;
         }
-        mathutil_mtxA_tf_point( (LiveCamRivalVec *)(&offset), (LiveCamRivalVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( &offset, &cam->pos);
         cam->pers = 45.0f;
         break;
     case 1:
     case 3:
     case 4:
-        mathutil_mtxA_set_translate((Vec3 *)&pt);
+        mathutil_mtxA_set_translate(&pt);
         mathutil_mtxA_set_3x3(mtx);
-        mathutil_calc_look_at_euler( (Vec3 *)(LiveCamRivalVec *)(&pt), (Vec3 *)(LiveCamRivalVec *)(&target), rot);
+        mathutil_calc_look_at_euler( &pt, &target, rot);
         mathutil_mtxA_rotate_y(rot[1]);
         mathutil_mtxA_rotate_x(rot[0]);
         t = (dist_sq / 1000.0 < 0.0) ? 0.0 : ((dist_sq / 1000.0 > 1.0) ? 1.0 : dist_sq / 1000.0);
         {
-            LiveCamRivalVec v = {0.0f, 0.0f, -3.0f};
+            Vec3 v = {0.0f, 0.0f, -3.0f};
             a = v;
         }
         a.y = 2.5 + t;
         offset = a;
         if (cam->shot_preset == 3) {
-            LiveCamRivalVec v = {0.0f, 0.0f, 0.0f};
+            Vec3 v = {0.0f, 0.0f, 0.0f};
             b = v;
             h = t / 2.0;
             b.y = h - 0.3;
@@ -3257,10 +2849,10 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
             offset = b;
         }
         if (cam->shot_preset == 4) {
-            LiveCamRivalVec v = {0.0f, -0.3f, 1.0f};
+            Vec3 v = {0.0f, -0.3f, 1.0f};
             offset = v;
         }
-        mathutil_mtxA_tf_point( (LiveCamRivalVec *)(&offset), (LiveCamRivalVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( &offset, &cam->pos);
         cam->pers = 55.0f;
         break;
     default:
@@ -3271,13 +2863,13 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
     }
 
     cam->intr = target;
-    car_get_ground_normal(live_camera_rival_car, (V3 *)(void *)(&up));
-    live_camera_ease_vec_slow((Vec3 *)&cam->up_vec, (Vec3 *)&up, live_camera_time_step);
+    car_get_ground_normal(live_camera_rival_car, &up);
+    live_camera_ease_vec_slow(&cam->up_vec, &up, live_camera_time_step);
     cam->roll = -mathutil_atan2(cam->up_vec.x, cam->up_vec.y);
     mathutil_mtxA_push();
-    handle = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&cam->pos), (f32 *)(void *)(&info)));
+    handle = ((u32)coli_find_nearest_sect( &cam->pos, (f32 *)&info));
     pos = live_camera_get_point_or_interest(cam, &pt);
-    coli_sweep_course(&cam->pos, (LiveCamRivalVec *)(&pos), &info, &out, 0x40005, &handle, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &pos, &info, &out, 0x40005, &handle, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
