@@ -19,7 +19,7 @@ extern void background_draw_common(void);
 extern void background_init_common(void);
 extern void bg_por_init_ship_trails();
 extern u32 background_get_view_count_mask(void);
-extern s16 stage_get_course_id();
+extern s16 stage_get_course_id(void);
 extern s16 game_get_submode(void);
 extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
@@ -41,7 +41,7 @@ void bg_por_init(void) {
 
 #include "types.h"
 
-extern void camera_reset_viewport();
+extern void camera_reset_viewport(s32 index);
 
 void bg_por_start(void) {
     BgSanRainWork *work = (BgSanRainWork *)current_background.work;
@@ -56,7 +56,7 @@ void bg_por_start(void) {
 }
 
 
-extern void camera_reset_viewport();
+extern void camera_reset_viewport(s32 index);
 extern void bg_por_update_ship_trails();
 
 void bg_por_update(void) {

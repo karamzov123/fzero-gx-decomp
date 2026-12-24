@@ -942,7 +942,7 @@ void starter_init(void) {
 }
 
 #include "mathutil_lc.h"
-extern void bg_noise_setup_tev();
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
 extern void *ord_tbl_get_entry(s32 index);
 extern void sun_flare_draw_node(void *);
 extern void starter_load_compo(void);
@@ -1081,7 +1081,7 @@ void starter_calc_path(int index, int use_matrix) {
     camera_reset_viewport(id);
 }
 
-extern void bg_noise_setup_tev();
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
 extern void *ord_tbl_get_entry(s32 index);
 extern void sun_flare_draw_node(void *);
 extern void starter_load_compo(void);
@@ -1372,7 +1372,7 @@ void start_gate_init(void) {
 void start_gate_update(void) {
 }
 
-extern void bg_noise_setup_tev();
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
 extern void *ord_tbl_get_entry(s32 index);
 extern void sun_flare_draw_node(void *);
 extern void starter_load_compo(void);

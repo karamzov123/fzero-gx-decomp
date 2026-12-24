@@ -128,7 +128,7 @@ extern u8 __ArenaLo[];
 
 extern char _stack_addr[];
 
-extern void __OSResetSWInterruptHandler();
+extern void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context);
 
 extern u32 __DVDLongFileNameFlag;
 

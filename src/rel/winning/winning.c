@@ -122,7 +122,7 @@ extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
 extern void FogMain(void *context);
-extern void FogOff();
+extern void FogOff(void);
 extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_clear_all_start_hold(void);
 extern void car_set_port_and_camera_slot(u8, s8, s8);

@@ -1074,7 +1074,7 @@ static void name_entry_set_name_if_empty(void) {
     }
 }
 extern void scene_models_load(u32);
-extern void title_name_entry_line_task();
+extern void title_name_entry_line_task(NameEntryLine *line);
 extern void title_name_entry_main_task(void *context);
 extern void title_name_entry_disp_main_task(void *context);
 

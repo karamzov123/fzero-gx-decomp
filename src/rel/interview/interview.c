@@ -102,7 +102,7 @@ extern void interview_exit_stage(void);
 extern void interview_load_car(void);
 extern void interview_update_car(void);
 extern void interview_draw_car(void);
-extern void interview_free_car();
+extern void interview_free_car(void);
 extern void interview_update_debug(void);
 extern void interview_draw_debug(void);
 extern void interview_update_script(void);
@@ -148,7 +148,7 @@ typedef struct InterviewCamera {
     f32 blend_speed;
 } InterviewCamera;
 extern void interview_start_camera_move(InterviewCamera *child);
-extern void interview_calc_camera();
+extern void interview_calc_camera(InterviewCamera *state);
 extern void interview_init_camera(void);
 extern void interview_draw_hud(void);
 extern void interview_draw_thanks(f32 value);

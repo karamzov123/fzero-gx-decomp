@@ -58,7 +58,7 @@ extern void mathutil_mtxA_from_view_look_at_up(Vec3 *, Vec3 *, Vec3 *);
 extern void gxutil_set_projectionv(void *);
 extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
 extern void gx_cache_set_projection(void *, s32);
-extern void gx_cache_set_tex_copy_src();
+extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
 extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
 extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void mathutil_mtxA_invert(void);

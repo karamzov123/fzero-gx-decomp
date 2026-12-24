@@ -29,7 +29,7 @@ typedef struct Module {
 extern u16 OSGetFontEncode(void);
 #endif
 extern u32 OSGetResetCode(void);
-extern void DVDInit();
+extern void DVDInit(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSInit(void);
 extern void VIInit(void);

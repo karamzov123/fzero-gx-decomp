@@ -91,7 +91,7 @@ extern u32 av_material_set_light_mask(u32 lights);
 extern void mathutil_mtxA_from_view_look_at_roll(SelVec3 *, SelVec3 *, s16);
 extern void av_material_set_tex_mtx(u32 index, void *transform);
 extern MachineRecord *sels_get_machine_records(void);
-extern MachineRecord *game_get_machine_records_ptr();
+extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void font_printf_fit_width(f32, const char *, ...);
 #include "game/part_info.h"

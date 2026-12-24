@@ -30,7 +30,7 @@ void bg_for_load(void) {
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-extern void bg_for_init_spot_lights();
+extern void bg_for_init_spot_lights(BgForWork *container);
 
 void bg_for_init(void) {
     BgForWork *obj = (BgForWork *)current_background.work;
@@ -74,7 +74,7 @@ void bg_for_update(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_for_exit_spot_lights();
+extern void bg_for_exit_spot_lights(BgForWork *container);
 
 void bg_for_exit(void) {
     BgForWork *obj;

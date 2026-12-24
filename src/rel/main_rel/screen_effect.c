@@ -172,7 +172,7 @@ extern void * screen_effect_draw(ScreenEffect *);
 #include "game/game_main.h"
 extern void draw_quad(const f32 *pos, const ScreenQuadRect *rect, ScreenCopyRect *copy_rect);
 extern void screen_effect_advance_frame(ScreenEffect *, u32);
-extern void screen_effect_free();
+extern void screen_effect_free(ScreenEffect *effect);
 extern void screen_effect_draw_glow(void);
 extern void screen_effect_setup_noise(void *effect);
 extern void screen_effect_draw_depth_grid(const f32 *pos, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect);
@@ -191,7 +191,7 @@ extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern u16 screen_get_xfb_height(void);
 extern void screen_effect_capture_image(ScreenEffect *, u32);
 extern void screen_effect_draw_sphere_cull_front(void);
-extern void screen_effect_draw_sphere_cull_back();
+extern void screen_effect_draw_sphere_cull_back(void);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void gx_cache_set_tex_copy_src();
 #ifdef __MWERKS__

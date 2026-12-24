@@ -46,7 +46,7 @@ extern int udp_cc_post_stop(void);
 extern s32 gdev_cc_initialize(u32, u32);
 extern s32 gdev_cc_open(u32);
 extern int gdev_cc_close(void);
-extern u32 gdev_cc_read();
+extern s32 gdev_cc_read(uintptr_t data, int size);
 extern u32 gdev_cc_write(void *, s32);
 extern int gdev_cc_shutdown(void);
 extern s32 gdev_cc_peek(void);

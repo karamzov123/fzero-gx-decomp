@@ -46,7 +46,7 @@ extern s32 game_is_paused(void);
 extern u8 pad_get_controller_kind(u32 port);
 extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
 extern s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous);
-extern void force_effect_init();
+extern void force_effect_init(void);
 extern void pad_poll_raw(PADStatusRawView *pads);
 extern void PADClamp(PADStatus *pads);
 extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);

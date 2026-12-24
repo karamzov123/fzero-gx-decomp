@@ -11,7 +11,7 @@
 // __close_console: returns a constant.
 
 /* --- dol/__write_console.c --- */
-extern u32 OSGetConsoleType();
+extern u32 OSGetConsoleType(void);
 
 
 /* --- dol/wchar_io.c --- */

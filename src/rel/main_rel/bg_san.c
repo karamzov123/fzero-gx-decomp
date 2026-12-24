@@ -165,7 +165,7 @@ extern void screen_effect_set_image(u8, u8, void *);
 #endif
 extern void bg_san_init_sand_clouds(void *obj, s32 unused);
 extern void camera_reset_viewport(s32 index);
-extern void bg_san_init_sand_clouds();
+extern void bg_san_init_sand_clouds(void *obj, s32 unused);
 extern void camera_reset_viewport(s32 index);
 
 // Places the sand clouds of every view.

@@ -28,7 +28,7 @@ extern void free_camera_update_on_line(void);
 extern void free_camera_update_by_pad(void);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
 extern void sound_send_track_command(s32, u32, s32);
-extern s8 car_get_count();
+extern s8 car_get_count(void);
 extern s8 car_get_camera_slot(s32 index);
 extern u8 free_camera_editor_open;
 extern s32 camera_get_view_kind(s32 value);

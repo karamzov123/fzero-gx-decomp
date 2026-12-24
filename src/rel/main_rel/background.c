@@ -156,7 +156,7 @@ extern void background_free_model_files(void);
 extern void *mdlload_texture_list_lz_unbuffered(void *name);
 extern void *mdlload_model_archive_lz_unbuffered(void *name, void *user);
 extern u32 av_disp_calc_tex_size(void *list);
-extern u32 av_disp_calc_vtx_num();
+extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void background_for_each_named_model(void *name_rules, FilterCallback callback);
 extern void background_find_start_models(int);
 extern s8 car_get_count(void);
