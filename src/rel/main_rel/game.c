@@ -3839,7 +3839,7 @@ void game_update_racer(CarBody *racer) {
             }
             if (racer->flags & 0x10) {
                 status.flags |= FORCE_CAR_LANDED;
-                status.local_momentum_y = racer->local_momentum_y;
+                status.local_momentum_y = racer->local_momentum.y;
             }
             if (racer->flags & 0x2800000) {
                 status.flags |= FORCE_CAR_HIT;

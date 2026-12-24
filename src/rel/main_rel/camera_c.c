@@ -39,11 +39,6 @@ typedef struct {
 #include "rel/main_rel/objput_api.h"
 extern u32 av_system_flags;
 
-extern f32 mathutil_rsqrt(f32);
-extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_calc_look_at_pitch_yaw(Vec3 *, Vec3 *, s16 *, s16 *);
-extern void mathutil_mtxA_to_yaw_pitch_roll(s16 *, s16 *, s16 *);
 extern void mathutil_mtxA_nlerp_rotation(f32 position, void *up);
 extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
 #ifdef __MWERKS__

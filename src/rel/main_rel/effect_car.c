@@ -83,7 +83,6 @@ extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_nor
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern s16 effect_spawn_for_car_pool2(void *source);
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 extern u32 game_rand_seed;
 #include "game/sound_slot.h"
 extern s16 effect_car_spawn_ufo(EffectObject *car);

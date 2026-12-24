@@ -34,7 +34,6 @@
 
 typedef Vec3 Vec;
 
-extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
 extern void sound_send_track_command(s32, u32, s32);
 extern s8 car_get_count(void);
 extern s8 car_get_camera_slot(s32 index);
@@ -417,7 +416,6 @@ u32 camera_get_current_view(void) {
 }
 
 
-extern void mathutil_mtxA_to_euler_yxz(s16 *);
 extern s32 mathutil_vec_is_nan_or_inf(f32 *);
 extern s32 mathutil_mtx_is_nan_or_inf(f32 *);
 

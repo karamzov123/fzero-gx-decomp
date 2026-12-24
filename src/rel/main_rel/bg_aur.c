@@ -40,7 +40,6 @@ typedef Vec3 BgAurVec;
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern f32 mathutil_sin(s32 angle);
-extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 extern void *car_get_progress(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -49,7 +48,6 @@ extern s16 mathutil_atan2(f32 y, f32 x);
 #else
 extern s32 mathutil_atan2(f32 y, f32 x);
 #endif
-extern void mathutil_mtxA_rigid_inv_tf_origin(BgAurVec *pos);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 angle);
 #else

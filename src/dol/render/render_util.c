@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "dolphin/os/OSRtc.h"
@@ -39,7 +40,6 @@ extern s32 render_clear_color_claimed;
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 
-extern f32 mathutil_sin(s32);
 extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);
 extern void av_copy_memcpy_lc(void *, void *, u32);

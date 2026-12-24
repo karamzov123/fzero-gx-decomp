@@ -40,13 +40,6 @@ typedef struct ShadowQuad {
 #include "mathutil_data.h"
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void mathutil_mtxA_from_scale_uniform(f32);
-extern void mathutil_mtxA_from_rotate_x_s_c(f32, f32);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_mult_left(void *);
-extern void mathutil_mtxA_translate_neg_xyz(f32, f32, f32);
-extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
-extern void mathutil_mtxA_from_view_look_at_up(void *, void *, void *);
 extern void gxutil_set_projectionv(void *);
 extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);

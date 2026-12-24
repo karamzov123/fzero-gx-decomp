@@ -32,12 +32,6 @@
 #include "game/main_rel/car_types.h"
 extern void av_copy_memcpy_words(void *dst, void *src, s32 size);
 extern u32 burner_clear_color;
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern s32 mathutil_atan2(f32, f32);
-extern void mathutil_mtxA_rotate_x(s16);
-extern void mathutil_mtxA_rotate_y(s32);
-extern s32 mathutil_strn_equal(const char *, const char *, s32);
-extern s32 mathutil_str_equal(const char *, const char *);
 extern u8 result_mode;
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
@@ -45,7 +39,6 @@ extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void 
 
 #include "game/scene_work.h"
 extern f32 burner_flame_floats[16];
-extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
@@ -477,19 +470,12 @@ typedef struct BurnerNode {
 
 void burner_flame_draw_node(OrdTblNode *node);
 extern u32 burner_clear_color;
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern s32 mathutil_atan2(f32, f32);
-extern void mathutil_mtxA_rotate_x(s16);
-extern void mathutil_mtxA_rotate_y(s32);
-extern s32 mathutil_strn_equal(const char *, const char *, s32);
-extern s32 mathutil_str_equal(const char *, const char *);
 extern u8 result_mode;
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 
 extern f32 burner_flame_floats[16];
-extern void mathutil_mtxA_from_scale_uniform(f32);
 
 extern void sprite_draw_now(void *);
 
@@ -527,11 +513,8 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
 
 
 extern f32 burner_calc_near_camera_fade(CarBody *owner);
-extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
 extern int camera_is_view_driving(u8);
 extern void camera_get_view_follow_mtx(u8, void *);
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_rigid_invert(void);
 
 
 #define LC_MTX ((f32 *)LC_BASE)

@@ -671,7 +671,6 @@ extern void face_restore_heap(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
-extern void mathutil_mtxA_from_view_look_at(Vec3 *, Vec3 *);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void av_disp_get_mtx_table(void);
 extern void *av_load_find_model(void *, void *);

@@ -63,6 +63,5 @@ extern void live_camera_init_course_shot(LiveCamCourseState *);
 extern void car_get_pos(int, Vec3 *);
 /* returns a status in r3 (effect_update_car_break_ptcl tests it; stcoli.c callers store it) */
 extern int coli_sweep_course(void *, LiveCamColiVec *, void *, void *, u32, void *, u32, void *, void *, void *);
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 
 #endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H

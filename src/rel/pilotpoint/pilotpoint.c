@@ -77,7 +77,6 @@ extern f32 mathutil_sin(s32);
 #include "game/pilotpoint/pilotpoint_types.h"
 
 
-extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 #include "game/mode.h"

@@ -589,14 +589,14 @@ void driver_update_torso(Driver *driver, CarBody *veh)
         driver->roll = 0.0f;
     } else {
         f32 rad = -veh->angular_momentum.y / veh->inertia_y;
-        f32 side_speed = 0.5f * (veh->local_momentum_x / veh->mass);
+        f32 side_speed = 0.5f * (veh->local_momentum.x / veh->mass);
         f32 yaw = 50.0f * side_speed + 10.0f * (57.2957763671875f * rad);
         f32 roll = -10.0f * (side_speed + 57.2957763671875f * rad);
         f32 speed_z;
         f32 limit;
         s32 locked;
 
-        speed_z = veh->local_momentum_z / veh->mass;
+        speed_z = veh->local_momentum.z / veh->mass;
 
         driver->pitch += 0.2f * (-30.0f * ((speed_z < -1.8518518209457397f ? -(1.8518518209457397f + speed_z) : 0.0f) / 4.166666507720947f) - driver->pitch);
 
@@ -639,7 +639,7 @@ void driver_update_head(Driver *driver, CarBody *veh) {
         f32 roll;
 
         yaw_rate = -veh->angular_momentum.y / veh->inertia_y;
-        speed = -veh->local_momentum_z / veh->mass;
+        speed = -veh->local_momentum.z / veh->mass;
         speed -= 0.46296295523643494f;
         if (speed < 0.0f) {
             speed = 0.0f;

@@ -82,7 +82,6 @@ extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void mathutil_mtxA_invert(void);
 #include "game/game_main.h"
 
 #include "game/scene_work.h"

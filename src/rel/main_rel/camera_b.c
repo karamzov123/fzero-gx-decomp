@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
@@ -84,10 +85,8 @@ typedef struct CameraOutput {
 
 extern void *car_get_data(s8 index);
 extern f32 camera_update_uphill_blend(GameCamera *camera);
-extern void mathutil_mtxA_rotate_x(s32);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void camera_get_view_preset(GameCamera *camera, CameraOutput *output);
-extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *cam, Vec3 *target, s16 roll);
 #ifdef __MWERKS__
 extern u16 car_get_port(int index);
 #else
@@ -114,20 +113,9 @@ extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
-extern void mathutil_vec_to_euler(void *,void *);
-extern f32 mathutil_euler_to_vec(void *, f32, void *);
-extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
-extern void mathutil_vec_lerp(void *,void *,void *,f32);
 extern s32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
 extern s32 mathutil_vec_is_nan_or_inf(f32 *vec);
-extern void mathutil_calc_look_at_pitch_yaw(void *,void *,s16 *,s16 *);
-extern void mathutil_sin_cos_split(s32,f32 *,f32 *);
-extern void mathutil_mtxA_from_rotate_y_s_c(f32,f32);
-extern void mathutil_mtxA_rotate_x_s_c(f32,f32);
-extern s32 mathutil_atan2(f32,f32);
-extern void mathutil_mtxA_from_view_look_at_up(void *,void *,void *);
-extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
 extern int coli_find_nearest_sect(void *, void *);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
@@ -493,13 +481,13 @@ void GameCameraExec(GameCamera *cam) {
             } else if ((car_flags & 2) && cam->view_preset != 0 && 0.0f == car_body->ground_proximity) {
                 mathutil_mtxA_set_3x3(car_mtx);
                 mathutil_mtxA_rigid_inv_tf_vec(&car_move, &car_move);
-                mathutil_vec_to_euler(&car_move, &move_angles);
+                mathutil_vec_to_euler(&car_move, move_angles);
                 if (move_angles[0] > -0x100) move_angles[0] = -0x100;
                 if (move_angles[0] < -0x500) move_angles[0] = -0x500;
                 if (move_angles[1] > 100) move_angles[1] = 100;
                 if (move_angles[1] < -100) move_angles[1] = -100;
                 mathutil_mtxA_push();
-                mathutil_euler_to_vec(&move_angles, 1.0f, &car_move);
+                mathutil_euler_to_vec(move_angles, 1.0f, &car_move);
                 mathutil_mtxA_pop();
                 mathutil_mtxA_tf_vec(&car_move, &car_move);
                 mathutil_mtxA_from_look_dir(&cam->pos, &cam->up_vec, &car_move);

@@ -49,8 +49,6 @@
 
 extern void *av_disp_get_effective_vertices(AvModel *);
 extern void *av_disp_get_effective_header(AvModel *);
-extern f32 mathutil_rsqrt(f32);
-extern f32 mathutil_rsqrt_and_sqrt(f32, f32 *);
 extern f32 mathutil_sin(s32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"

@@ -382,13 +382,11 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
 #include "dolphin/gx.h"
 
 extern f32 mathutil_sin(s32);
-extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
 #ifdef __MWERKS__
 extern u32 mathutil_acos(f32);
 #else
 extern s16 mathutil_acos(f32);
 #endif
-extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
 
 static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 x = a->y * b->z;

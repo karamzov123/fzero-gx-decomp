@@ -32,12 +32,6 @@
 #include "dolphin/GXVert.h"
 #include "lc_mtx.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgMetVec;
-
 
 
 #include "game/scene_work.h"
@@ -620,8 +614,8 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     f32 box_min;
     u32 life;
     f32 alpha;
-    BgMetVec eye;
-    BgMetVec prev_eye;
+    Vec3 eye;
+    Vec3 prev_eye;
     Vec3 view_pos;
     f32 camera_speed;
     u32 trigger_flags;

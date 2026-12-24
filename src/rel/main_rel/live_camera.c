@@ -117,7 +117,6 @@ extern void live_camera_stop_shake(void);
 extern void live_camera_init_course_shot(LiveCamera *cam);
 extern void car_get_pos(int index, void *out);
 extern void coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern u8 live_camera_shot_change_delay;
 extern void live_camera_advance_table(LiveCamera *self);
 extern void live_camera_pick_next_shot(LiveCamera *camera);

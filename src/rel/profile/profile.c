@@ -4330,31 +4330,31 @@ static void profile_layout_rodata_screen(f32 *o, u32 *w, u32 u) {
 
 /* camera of the pilot page */
 static void profileSetPilotView(void) {
-    profile_state.eye_x = 0.5f;
-    profile_state.eye_y = -4.5f;
-    profile_state.eye_z = -17.5f;
-    profile_state.target_x = 0.5f;
-    profile_state.target_y = 0.0f;
-    profile_state.target_z = 0.0f;
+    profile_state.eye.x = 0.5f;
+    profile_state.eye.y = -4.5f;
+    profile_state.eye.z = -17.5f;
+    profile_state.target.x = 0.5f;
+    profile_state.target.y = 0.0f;
+    profile_state.target.z = 0.0f;
     profile_state.rot_x = 330;
     profile_state.rot_y = 330;
-    profile_state.pilot_eye_x = 0.0f;
-    profile_state.pilot_eye_y = 0.5f;
-    profile_state.pilot_eye_z = -2.9f;
-    profile_state.pilot_target_x = 0.0f;
-    profile_state.pilot_target_y = 0.5f;
-    profile_state.pilot_target_z = 0.0f;
+    profile_state.pilot_eye.x = 0.0f;
+    profile_state.pilot_eye.y = 0.5f;
+    profile_state.pilot_eye.z = -2.9f;
+    profile_state.pilot_target.x = 0.0f;
+    profile_state.pilot_target.y = 0.5f;
+    profile_state.pilot_target.z = 0.0f;
     profile_render_views[1].fov_y = 30.0f;
 }
 
 /* camera of the machine page */
 static void profileSetMachineView(void) {
-    profile_state.eye_x = 0.0f;
-    profile_state.eye_y = 0.87843137f;
-    profile_state.eye_z = -11.0f;
-    profile_state.target_x = 0.0f;
-    profile_state.target_y = 0.87843137f;
-    profile_state.target_z = 0.0f;
+    profile_state.eye.x = 0.0f;
+    profile_state.eye.y = 0.87843137f;
+    profile_state.eye.z = -11.0f;
+    profile_state.target.x = 0.0f;
+    profile_state.target.y = 0.87843137f;
+    profile_state.target.z = 0.0f;
     profile_state.rot_x = 330;
     profile_state.rot_y = 330;
 }
@@ -4814,7 +4814,7 @@ s16 profile_update_machine(void) {
     s16 dir = 0;
     profile_state.rot_y = wrapIndex(profile_state.rot_y + pad_axes[idx].held.stickX / 20, 0x168);
     profile_state.rot_x = wrapIndex(profile_state.rot_x + pad_axes[idx].held.stickY / 20, 0x168);
-    profile_state.eye_z = clampRange(profile_state.eye_z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
+    profile_state.eye.z = clampRange(profile_state.eye.z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
     if (PAD_BIT(pad_buttons[idx].pressed.buttons, 4)) {
         sound_se_play(0xA9010000);
         profile_state.panels_hidden = profile_state.panels_hidden != 1;

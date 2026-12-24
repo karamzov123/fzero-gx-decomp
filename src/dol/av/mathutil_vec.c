@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "dol/mathutil.h"
@@ -44,16 +45,6 @@ typedef struct {
 f32 mathutil_screen_half_width = 320.0f;
 f32 mathutil_screen_half_height = 224.0f;
 
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
-extern s32 mathutil_atan2(f32 y, f32 x);
-extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void mathutil_mtxA_from_rotate_x(s16 angle);
-extern void mathutil_mtxA_from_rotate_y(s16 angle);
-extern void mathutil_mtxA_from_rotate_z(s16 angle);
-extern void mathutil_mtxA_get_3x3(void *mtx);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
 
 void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot) {
     f32 dx;
@@ -107,7 +98,7 @@ void mathutil_vec_to_pitch_yaw(Vec3 *vec, s16 *pitch, s16 *yaw) {
     (*yaw) = mathutil_atan2(x, z);
 }
 
-f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec) {
+f32 mathutil_euler_to_vec(s16 *rot, f32 length, Vec3 *vec) {
     f32 *pool;
     f32 z;
     f32 y;
@@ -124,9 +115,9 @@ f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec) {
     y *= v;
     z = pool[10];
     z *= v;
-    vec[0] = x;
-    vec[1] = y;
-    vec[2] = z;
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
     return y;
 }
 
@@ -222,7 +213,7 @@ void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
 
     mathutil_mtxA_z_axis_scaled(&vec.dir, -1.0f);
 
-    mathutil_mtxA_tf_vec(&vec, &vec);
+    mathutil_mtxA_tf_vec(&vec.up, &vec.up);
 
     *pitch = mathutil_atan2(vec.dir.y, mathutil_sqrt(mathutil_sum_of_sq_2(vec.dir.x, vec.dir.z)));
     *yaw = mathutil_atan2(vec.dir.x, (vec.dir.z)) + -32768;
@@ -230,7 +221,7 @@ void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
     mathutil_mtxA_from_rotate_y(*yaw);
     mathutil_mtxA_rotate_x(*pitch);
 
-    mathutil_mtxA_rigid_inv_tf_vec(&vec, &vec);
+    mathutil_mtxA_rigid_inv_tf_vec(&vec.up, &vec.up);
     *roll = -mathutil_atan2(vec.up.x, vec.up.y);
 
     mathutil_mtxA_pop();
@@ -314,7 +305,7 @@ f32 mathutil_set_screen_size(f32 width, f32 height) {
     return mathutil_screen_half_width;
 }
 
-void mathutil_mtxA_project_to_screen(void *point, Vec3 *screen_pos, f32 perspective_tan) {
+void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 perspective_tan) {
     f32 offset_x;
     f32 offset_y;
     f32 view_z;
@@ -334,7 +325,7 @@ void mathutil_mtxA_project_to_screen(void *point, Vec3 *screen_pos, f32 perspect
     }
 }
 
-void mathutil_mtxA_project_to_screen_culled(void *point, Vec3 *screen_pos, f32 perspective_tan) {
+void mathutil_mtxA_project_to_screen_culled(const Vec3 *point, Vec3 *screen_pos, f32 perspective_tan) {
     f32 offset_x;
     f32 offset_y;
     f32 view_z;
@@ -362,7 +353,7 @@ void mathutil_mtxA_project_to_screen_culled(void *point, Vec3 *screen_pos, f32 p
     screen_pos->y = 10000.0f;
 }
 
-void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_tan) {
+void mathutil_mtxA_project_to_ndc(const Vec3 *point, Vec3 *ndc_pos, f32 perspective_tan) {
     f32 view_z;
     f32 factor;
 
@@ -392,30 +383,30 @@ void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f3
     mathutil_mtxA_get_3x3(out);
 }
 
-void mathutil_mtx_nlerp_rotation(f32 t, Quat *from_rows, Quat *to_rows, Quat *out) {
-    mathutil_vec_lerp((Vec3 *)&from_rows[0], (Vec3 *)&to_rows[0], (Vec3 *)&out[0], t);
-    mathutil_vec_lerp((Vec3 *)&from_rows[1], (Vec3 *)&to_rows[1], (Vec3 *)&out[1], t);
-    mathutil_vec_cross_prod((Vec3 *)&out[0], (Vec3 *)&out[1], (Vec3 *)&out[2]);
-    mathutil_vec_cross_prod((Vec3 *)&out[2], (Vec3 *)&out[0], (Vec3 *)&out[1]);
-    mathutil_vec_normalize_len(&out[0]);
-    mathutil_vec_normalize_len(&out[1]);
-    mathutil_vec_normalize_len(&out[2]);
+void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]) {
+    mathutil_vec_lerp((Vec3 *)from_rows[0], (Vec3 *)to_rows[0], (Vec3 *)out[0], t);
+    mathutil_vec_lerp((Vec3 *)from_rows[1], (Vec3 *)to_rows[1], (Vec3 *)out[1], t);
+    mathutil_vec_cross_prod((Vec3 *)(Vec3 *)out[0], (Vec3 *)(Vec3 *)out[1], (Vec3 *)(Vec3 *)out[2]);
+    mathutil_vec_cross_prod((Vec3 *)(Vec3 *)out[2], (Vec3 *)(Vec3 *)out[0], (Vec3 *)(Vec3 *)out[1]);
+    mathutil_vec_normalize_len((Vec3 *)out[0]);
+    mathutil_vec_normalize_len((Vec3 *)out[1]);
+    mathutil_vec_normalize_len((Vec3 *)out[2]);
 }
 
-void mathutil_mtxA_nlerp_rotation(f32 t, Quat *mtx) {
-    Quat *const p = (Quat *)av_system_mathutil_data->mtxA;
+void mathutil_mtxA_nlerp_rotation(f32 t, f32 (*mtx)[4]) {
+    f32 (*const p)[4] = av_system_mathutil_data->mtxA;
 
-    mathutil_vec_lerp((Vec3 *)&p[0], (Vec3 *)&mtx[0], (Vec3 *)&p[0], t);
-    mathutil_vec_lerp((Vec3 *)&p[1], (Vec3 *)&mtx[1], (Vec3 *)&p[1], t);
-    mathutil_vec_cross_prod((Vec3 *)&p[0], (Vec3 *)&p[1], (Vec3 *)&p[2]);
-    mathutil_vec_cross_prod((Vec3 *)&p[2], (Vec3 *)&p[0], (Vec3 *)&p[1]);
-    mathutil_vec_normalize_len(&p[0]);
-    mathutil_vec_normalize_len(&p[1]);
-    mathutil_vec_normalize_len(&p[2]);
+    mathutil_vec_lerp((Vec3 *)p[0], (Vec3 *)mtx[0], (Vec3 *)p[0], t);
+    mathutil_vec_lerp((Vec3 *)p[1], (Vec3 *)mtx[1], (Vec3 *)p[1], t);
+    mathutil_vec_cross_prod((Vec3 *)(Vec3 *)p[0], (Vec3 *)(Vec3 *)p[1], (Vec3 *)(Vec3 *)p[2]);
+    mathutil_vec_cross_prod((Vec3 *)(Vec3 *)p[2], (Vec3 *)(Vec3 *)p[0], (Vec3 *)(Vec3 *)p[1]);
+    mathutil_vec_normalize_len((Vec3 *)p[0]);
+    mathutil_vec_normalize_len((Vec3 *)p[1]);
+    mathutil_vec_normalize_len((Vec3 *)p[2]);
 }
 
 #ifdef __MWERKS__
-asm void mathutil_str_equal(void) {
+asm s32 mathutil_str_equal(const char *a, const char *b) {
     nofralloc
     lbz r6, 0x0(r3)
     lbz r7, 0x0(r4)
@@ -447,7 +438,7 @@ s32 mathutil_str_equal(const char *a, const char *b) {
 #endif
 
 #ifdef __MWERKS__
-asm void mathutil_strn_equal(void) {
+asm s32 mathutil_strn_equal(const char *a, const char *b, s32 n) {
     nofralloc
     cmpwi r5, 0x0
     mr r6, r3

@@ -105,7 +105,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
-extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);

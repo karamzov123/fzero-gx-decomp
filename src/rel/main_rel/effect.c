@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXTexObj.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/avline.h"
@@ -546,41 +547,12 @@ extern void car_get_pos(int, void *);
 extern void car_get_prev_pos(int, void *);
 extern void *car_get_data(s8);
 extern void GXCopyTex(void* dest, u8 clear);
-extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
-extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);
-extern void mathutil_calc_look_at_pitch_yaw(void *, void *, s16 *, s16 *);
-extern void mathutil_vec_to_pitch_yaw(void *, s16 *, s16 *);
-extern void mathutil_mtxA_to_yaw_pitch_roll(s16 *, s16 *, s16 *);
-extern void mathutil_mtx_slerp_rotation(f32, Vec3 *, Vec3 *, void *);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
-extern f32 mathutil_sin(s32);
-extern void mathutil_sin_cos(s16,void *);
-#ifdef __MWERKS__
-extern s16 mathutil_atan2(f32, f32);
-#else
-extern s32 mathutil_atan2(f32, f32);
-#endif
-extern void mathutil_vec_lerp(void *, void *, void *, f32);
-extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_from_scale_uniform(f32);
-extern void mathutil_mtxA_from_rotate_y(s16);
-extern void mathutil_mtxA_set_3x3_rotate_y(s32);
-extern void mathutil_mtxA_normalize_axes(void);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_mult_left(void *);
 #include "dol/boot_picture.h"
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_x(s32 value);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16 value);
-#else
-extern void mathutil_mtxA_rotate_y(s32 value);
-#endif
-extern void mathutil_mtxA_rotate_z(s32 value);
 extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 
 void effect_init(void);
@@ -4571,7 +4543,7 @@ void effect_draw_hboard_plane_distort_ring(void *effect) {
  s32 alpha;
  s32 endalpha;
  s32 i;
- struct { f32 s,c; } sc;
+ f32 sc[2]; /* sine, cosine */
  f32 center,y1,y2;
  obj = self->user_data;
  mathutil_mtxA_from_mtxB_mult_right(self->mtx);
@@ -4591,28 +4563,28 @@ GXBegin(0x98,0,42);
 center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
- mathutil_sin_cos((i*65536/20),&sc);
-GX_WRITE_F32(center+(radius*sc.c));
-y1=center+(radius*sc.s);
-y2=center+(middle*sc.s);
+ mathutil_sin_cos((i*65536/20),sc);
+GX_WRITE_F32(center+(radius*sc[1]));
+y1=center+(radius*sc[0]);
+y2=center+(middle*sc[0]);
 GX_WRITE_F32(y1);
 GX_WRITE_F32(0.0f);
 GXColor4u8(0, 0, 0, inneralpha);
-GXPosition3f32(center+(middle*sc.c), y2, 0.0f);
+GXPosition3f32(center+(middle*sc[1]), y2, 0.0f);
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
 }
 GXBegin(0x98,0,42);
 center=0.0f;
 
 for(i=0;i<=20;i++){
-mathutil_sin_cos((i*65536/20),&sc);
-GX_WRITE_F32(center+(middle*sc.c));
-y1=center+(middle*sc.s);
-y2=center+(outer*sc.s);
+mathutil_sin_cos((i*65536/20),sc);
+GX_WRITE_F32(center+(middle*sc[1]));
+y1=center+(middle*sc[0]);
+y2=center+(outer*sc[0]);
 GX_WRITE_F32(y1);
 GX_WRITE_F32(0.0f);
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
-GXPosition3f32(center+(outer*sc.c), y2, 0.0f);
+GXPosition3f32(center+(outer*sc[1]), y2, 0.0f);
 GXColor4u8(0, 0, 0, (endalpha & 0xFF));
 }
 gx_cache_set_num_chans(0);
@@ -5097,8 +5069,8 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
     f32 red_f, green_f, blue_f;
     f32 radius, brightness;
     f32 dist;
-    f32 mtx[12];
-    u32 saved_mtx[12];
+    f32 mtx[3][4];
+    f32 saved_mtx[3][4];
     BgSprite sprite;
     Vec3 car_pos;
     Vec3 mid;
@@ -5151,10 +5123,10 @@ void effect_draw_car_spin_atk_node(OrdTblNode *node) {
         tx = half * (av_system_mathutil_data->mtxB[0][3] + prev_view_mtx[0][3]);
         ty = half * (av_system_mathutil_data->mtxB[1][3] + prev_view_mtx[1][3]);
         tz = half * (av_system_mathutil_data->mtxB[2][3] + prev_view_mtx[2][3]);
-        mathutil_mtx_slerp_rotation(0.5f, (Vec3 *)prev_view_mtx, (Vec3 *)av_system_mathutil_data->mtxB, mtx);
-        mtx[3] = tx;
-        mtx[7] = ty;
-        mtx[11] = tz;
+        mathutil_mtx_slerp_rotation(0.5f, prev_view_mtx, av_system_mathutil_data->mtxB, mtx);
+        mtx[0][3] = tx;
+        mtx[1][3] = ty;
+        mtx[2][3] = tz;
         mathutil_mtxA_from_mtx(mtx);
         mathutil_mtxA_tf_point(&mid, trail_points);
         segment_count = effect->per_type_int;

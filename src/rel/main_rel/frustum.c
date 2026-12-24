@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "dolphin/types.h"
@@ -34,11 +35,6 @@
 
 
 #include "game/scene_work.h"
-extern s16 mathutil_atan(f32 x);
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void mathutil_sin_cos(s16 angle, f32 *sincos);
 extern void av_copy_memcpy_words(void *dst, void *src, u32 size);
 
 /* The frustum saved by frustum_save. */

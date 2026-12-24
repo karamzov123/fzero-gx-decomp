@@ -1,3 +1,4 @@
+#include "dol/mathutil.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/reset_api.h"
@@ -90,7 +91,6 @@ extern u32 game_rand_seed;
 
 
 extern void CARDInit(void);
-extern void mathutil_set_screen_size(f32, f32);
 extern void disc_error_set_poll_callback(void (*)(void));
 extern void disc_error_set_skip_callback(void (*)(void));
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);

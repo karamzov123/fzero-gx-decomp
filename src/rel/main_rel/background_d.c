@@ -21,7 +21,7 @@
 void bg_draw_sprite_list(s32 count, BgSprite *list) {
     BgSprite *sprites;
     s32 remaining;
-    f32 v[4][3];
+    Vec3 v[4];
     GXColor col;
     s32 i;
     BgSprite *start;
@@ -102,19 +102,19 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
                 if (sprites->rotZ != 0) {
                     mathutil_mtxA_rotate_z(sprites->rotZ);
                 }
-                mathutil_mtxA_tf_point_xyz(v[0], neg, neg, 0.0f);
-                mathutil_mtxA_tf_point_xyz(v[1], size, neg, 0.0f);
-                mathutil_mtxA_tf_point_xyz(v[2], size, size, 0.0f);
-                mathutil_mtxA_tf_point_xyz(v[3], neg, size, 0.0f);
+                mathutil_mtxA_tf_point_xyz(&v[0], neg, neg, 0.0f);
+                mathutil_mtxA_tf_point_xyz(&v[1], size, neg, 0.0f);
+                mathutil_mtxA_tf_point_xyz(&v[2], size, size, 0.0f);
+                mathutil_mtxA_tf_point_xyz(&v[3], neg, size, 0.0f);
                 mathutil_mtxA_pop();
                 n--;
-                GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+                GXPosition3f32(v[0].x, v[0].y, v[0].z);
                 GXTexCoord2f32(0.0f, 0.0f);
-                GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+                GXPosition3f32(v[1].x, v[1].y, v[1].z);
                 GXTexCoord2f32(1.0f, 0.0f);
-                GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+                GXPosition3f32(v[2].x, v[2].y, v[2].z);
                 GXTexCoord2f32(1.0f, 1.0f);
-                GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+                GXPosition3f32(v[3].x, v[3].y, v[3].z);
                 GXTexCoord2f32(0.0f, 1.0f);
             }
             sprites++;
@@ -125,7 +125,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
 }
 
 void bg_draw_sprite(BgSprite *sprite) {
-    f32 v[4][3];
+    Vec3 v[4];
     GXColor col;
     f32 neg;
     f32 size;
@@ -168,25 +168,25 @@ void bg_draw_sprite(BgSprite *sprite) {
     if (sprite->rotZ != 0) {
         mathutil_mtxA_rotate_z(sprite->rotZ);
     }
-    mathutil_mtxA_tf_point_xyz(v[0], neg, neg, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[1], size, neg, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[2], size, size, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[3], neg, size, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[0], neg, neg, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[1], size, neg, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[2], size, size, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[3], neg, size, 0.0f);
     mathutil_mtxA_pop();
-    GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+    GXPosition3f32(v[0].x, v[0].y, v[0].z);
     GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+    GXPosition3f32(v[1].x, v[1].y, v[1].z);
     GXTexCoord2f32(1.0f, 0.0f);
-    GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+    GXPosition3f32(v[2].x, v[2].y, v[2].z);
     GXTexCoord2f32(1.0f, 1.0f);
-    GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+    GXPosition3f32(v[3].x, v[3].y, v[3].z);
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
 void bg_draw_quad(BackgroundQuad *quad) {
     f32 pos[3];
     GXColor color;
-    f32 v[4][3];
+    Vec3 v[4];
     f32 radius;
     f32 neg;
     f32 size;
@@ -234,25 +234,25 @@ void bg_draw_quad(BackgroundQuad *quad) {
     neg = -size;
     mathutil_mtxA_push();
     mathutil_mtxA_mult_right(quad->mtx);
-    mathutil_mtxA_tf_point_xyz(v[0], neg, neg, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[1], size, neg, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[2], size, size, 0.0f);
-    mathutil_mtxA_tf_point_xyz(v[3], neg, size, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[0], neg, neg, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[1], size, neg, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[2], size, size, 0.0f);
+    mathutil_mtxA_tf_point_xyz(&v[3], neg, size, 0.0f);
     mathutil_mtxA_pop();
-    GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+    GXPosition3f32(v[0].x, v[0].y, v[0].z);
     GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+    GXPosition3f32(v[1].x, v[1].y, v[1].z);
     GXTexCoord2f32(1.0f, 0.0f);
-    GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+    GXPosition3f32(v[2].x, v[2].y, v[2].z);
     GXTexCoord2f32(1.0f, 1.0f);
-    GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+    GXPosition3f32(v[3].x, v[3].y, v[3].z);
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
 void bg_draw_quad_nostate(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;
-    f32 v[4][3];
+    Vec3 v[4];
     GXColor color;
     f32 neg;
     f32 size;
@@ -293,24 +293,24 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
         neg = -size;
         mathutil_mtxA_push();
         mathutil_mtxA_mult_right(quad->mtx);
-        mathutil_mtxA_tf_point_xyz(v[0], neg, neg, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[1], size, neg, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[2], size, size, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[3], neg, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[0], neg, neg, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[1], size, neg, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[2], size, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[3], neg, size, 0.0f);
         mathutil_mtxA_pop();
-        GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+        GXPosition3f32(v[0].x, v[0].y, v[0].z);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+        GXPosition3f32(v[1].x, v[1].y, v[1].z);
         GXTexCoord2f32(1.0f, 0.0f);
-        GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+        GXPosition3f32(v[2].x, v[2].y, v[2].z);
         GXTexCoord2f32(1.0f, 1.0f);
-        GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+        GXPosition3f32(v[3].x, v[3].y, v[3].z);
         GXTexCoord2f32(0.0f, 1.0f);
     }
 }
 
 void bg_draw_sprite_nostate(BgSprite *sprite) {
-    f32 v[4][3];
+    Vec3 v[4];
     GXColor col;
     f32 neg;
     f32 size;
@@ -346,18 +346,18 @@ void bg_draw_sprite_nostate(BgSprite *sprite) {
         if (sprite->rotZ != 0) {
             mathutil_mtxA_rotate_z(sprite->rotZ);
         }
-        mathutil_mtxA_tf_point_xyz(v[0], neg, neg, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[1], size, neg, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[2], size, size, 0.0f);
-        mathutil_mtxA_tf_point_xyz(v[3], neg, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[0], neg, neg, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[1], size, neg, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[2], size, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&v[3], neg, size, 0.0f);
         mathutil_mtxA_pop();
-        GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+        GXPosition3f32(v[0].x, v[0].y, v[0].z);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+        GXPosition3f32(v[1].x, v[1].y, v[1].z);
         GXTexCoord2f32(1.0f, 0.0f);
-        GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+        GXPosition3f32(v[2].x, v[2].y, v[2].z);
         GXTexCoord2f32(1.0f, 1.0f);
-        GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+        GXPosition3f32(v[3].x, v[3].y, v[3].z);
         GXTexCoord2f32(0.0f, 1.0f);
     }
 }

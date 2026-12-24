@@ -96,8 +96,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 extern void sprite_add_mask(const FontDrawPacket *src);
 extern void sprite_use_mask(void *obj);
-extern void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
-extern f32 mathutil_set_screen_size(f32 width, f32 height);
 #include "mathutil_data.h"
 #ifdef __MWERKS__
 #else
@@ -198,8 +196,8 @@ StageState stage_state __attribute__((aligned(4))) = {
 
 typedef struct CourseMapCamera {
     f32 pers;
-    f32 pos[3];
-    f32 intr[3];
+    Vec3 pos;
+    Vec3 intr;
 } CourseMapCamera;
 CourseMapCamera stage_course_map_cameras[46] __attribute__((aligned(8))) = {
     {30.0f, {-1397.5f, 3065.8f, 2660.49f}, {-0.169f, 32.908f, 856.673f}},
@@ -607,7 +605,7 @@ void stage_draw_course_map_image(s32 large) {
     idx = stage_state.course_id;
     idx = ((u32)idx < 46) ? idx : 0;
     entry = &stage_course_map_cameras[idx];
-    mathutil_mtxA_from_view_look_at((Vec3 *)entry->pos, (Vec3 *)entry->intr);
+    mathutil_mtxA_from_view_look_at(&entry->pos, &entry->intr);
     mathutil_set_screen_size(width * packet.scale_x, height * packet.scale_y);
     hud_draw_course_map_marks(entry->pers, x, y);
     mathutil_set_screen_size(640.0f, 480.0f);

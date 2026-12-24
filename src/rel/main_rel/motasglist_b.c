@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
 #include "rel/main_rel/game_b_api.h"
@@ -17,13 +18,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
 
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
-extern void mathutil_mtxA_invert(void);
-extern f32 mathutil_sin(s32);
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_rotate_z(s32 angle);
 #include "mathutil_data.h"
 
 typedef Vec3 MotVec3;

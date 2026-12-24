@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/light_api.h"
@@ -44,7 +45,6 @@ extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
 extern void av_material_set_specular_scale(f32, f32, f32);
 extern void av_material_set_texture_enable(u32);
-extern void mathutil_mtxA_rotate_y(s32 angle);
 
 /* one pad's button words */
 extern GamePad pad_buttons[4];
@@ -64,7 +64,6 @@ void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 
 extern u32 av_system_flags;
 
-extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void avline_draw_strip_color(u16 n, Vec3 *pts, GXColor *c);
 extern void av_disp_draw_model(void *);
 extern void light_load_spec(Vec3 *v);

@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sel_static_api.h"
@@ -197,10 +198,8 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/main_rel/course_work.h"
 extern void free_camera_update_by_pad(void);
 extern void camera_setup_view_mtx(void *);
-extern void mathutil_mtxA_to_euler_yxz(void *rot);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void mathutil_mtxA_rotate_z(s32);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void av_load_free_texture_list(void *);
@@ -92915,7 +92914,7 @@ extern void *free_camera_get(void);
 
 void interview_mode_draw(void) {
     CamParams *state;
-    u8 local[8];
+    s16 angles[4];
     f32 fov;
 
     event_set_manager(interview_calc_event_manager);
@@ -92926,9 +92925,9 @@ void interview_mode_draw(void) {
     state = free_camera_get();
     camera_setup_view_mtx(state);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_to_euler_yxz(&local);
+    mathutil_mtxA_to_euler_yxz(angles);
     fov = state->fov;
-    frustum_set_camera((u8 *)state + 4, &local, fov, get_aspect_ratio(), 0.0f, 0.0f);
+    frustum_set_camera((u8 *)state + 4, angles, fov, get_aspect_ratio(), 0.0f, 0.0f);
     set_perspective(fov, get_aspect_ratio(), 0.1f, 90000.0f);
     event_set_manager(interview_disp_event_manager);
     event_exec();
@@ -93909,8 +93908,6 @@ void interview_exit(void) {
 }
 
 
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void av_material_set_ambient_color(f32,f32,f32);
 void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     RaceResultEntry *winner;
@@ -94109,7 +94106,6 @@ void interview_init_tv_logo(void) {
 }
 
 
-extern f32 mathutil_sin(s32);
 
 
 void interview_update_tv_logo(void) {
@@ -94167,7 +94163,6 @@ void interview_update_tv_logo(void) {
     }
 }
 
-extern void mathutil_mtxA_rotate_y(s32);
 void tv_logo_disp(void *context) {
     void *object;
     s16 i;
@@ -94735,7 +94730,6 @@ void interview_update_car(void) {
 }
 
 
-extern void mathutil_mtxA_rotate_y(s32);
 void interview_draw_car(void) {
     f32 scale = interview_car_scale;
     u8 matrix[0x30];
@@ -95922,7 +95916,6 @@ void interview_start_camera_move(InterviewCamera *child) {
 /* every .bss object above once, in order. Then retail .rodata 0x0-0x87, reusing the literals 1.0f (0x18),
  * 0.0f (0x20), 0.5f (0x3C), the int-to-float constants (0x60, 0x68) and 1.0 (0x80) in place */
 
-extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void *free_camera_get(void);
 
 
@@ -96132,9 +96125,6 @@ void interview_draw_thanks(f32 value) {
 }
 
 
-#ifdef __MWERKS__
-#else
-#endif
 extern void sprite_draw_nine_slice_margins(void*, f32, f32, f32, f32, f32, f32);
 
 

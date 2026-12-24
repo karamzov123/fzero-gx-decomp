@@ -245,11 +245,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern s16 mathutil_acos(f32 x);
-extern f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
-extern void mathutil_mtxA_from_scale_uniform(f32);
-extern void mathutil_mtxA_invert(void);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -4205,9 +4200,9 @@ f32 car_calc_fade_alpha(CarBody *car) {
     f32 dist_sq;
     u16 timer;
     s32 camera;
-    f32 cam[3];
-    f32 view_pos[3];
-    f32 ofs[3];
+    Vec3 cam;
+    Vec3 view_pos;
+    Vec3 ofs;
 
     result = 1.0f;
     camera = (u8)car->camera_slot;
@@ -4226,19 +4221,19 @@ f32 car_calc_fade_alpha(CarBody *car) {
                 }
                 obj = entry->drivers[0];
                 if (obj == NULL) {
-                    camera_get_view_pos(car->camera_slot, (void *)((u32 *)view_pos));
-                    dist_sq = mathutil_vec_distance_sq((Vec3 *)view_pos, &car->pos);
+                    camera_get_view_pos(car->camera_slot, &view_pos);
+                    dist_sq = mathutil_vec_distance_sq(&view_pos, &car->pos);
                     result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(dist_sq - 2.3f, 0.0f, 17.0f) / 14.7f, 0.0f, 1.0f);
                 } else {
                     f32 seat_dist_sq;
-                    ofs[0] = 0.0f;
-                    ofs[1] = 0.3f + obj->seat.y;
-                    ofs[2] = obj->seat.z;
+                    ofs.x = 0.0f;
+                    ofs.y = 0.3f + obj->seat.y;
+                    ofs.z = obj->seat.z;
                     mathutil_mtxA_set_3x3(car->body_mtx);
                     mathutil_mtxA_set_translate(&car->pos);
-                    mathutil_mtxA_tf_point(((Vec3 *)ofs), ((Vec3 *)ofs));
-                    camera_get_view_pos(car->camera_slot, (void *)((u32 *)cam));
-                    seat_dist_sq = mathutil_vec_distance_sq((Vec3 *)cam, (Vec3 *)ofs);
+                    mathutil_mtxA_tf_point(&ofs, &ofs);
+                    camera_get_view_pos(car->camera_slot, &cam);
+                    seat_dist_sq = mathutil_vec_distance_sq(&cam, &ofs);
                     result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(seat_dist_sq - 2.3f, 0.0f, 10.0f) / 7.7f, 0.0f, 1.0f);
                 }
             }

@@ -25,7 +25,6 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 
-extern void mathutil_mtxA_rigid_inv_tf_origin(Vec3 *);
 
 
 void bg_fir_init_motes(BgFirWork *motes);

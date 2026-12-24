@@ -87,10 +87,8 @@ struct RoadPointFrame {
     u32 m_search;
 };
 
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern CourseCellState *stcoli_cell_states;
 extern f32 main_float_max;
-extern f32 mathutil_rsqrt(f32);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -99,11 +97,6 @@ extern f32 mathutil_sin(s32);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern s32 mathutil_atan2(f32, f32);
 extern s16 mathutil_atan(f32);
-extern void mathutil_vec_lerp(void *, const void *, void *, f32);
-extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
-extern void mathutil_mtxA_invert(void);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 
 
@@ -129,7 +122,6 @@ extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
-extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 
 s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT, ColiSweepPoly *poly, s32 count, u32 flags, f32 radius);
 s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f32 radius);

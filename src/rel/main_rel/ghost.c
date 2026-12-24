@@ -146,7 +146,6 @@ u32 ghost_is_spin_attack_sample_due(void);
 s32 ghost_eval_pos(s32 i, V3 *out);
 s32 ghost_eval_mtx(s32 i, void *mtx);
 s32 ghost_eval_time_diff(s32 idx, s32 *out);
-extern void mathutil_mtxA_to_roll_yaw_pitch(s16 *, s16 *, s16 *);
 void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *, void *, s8, f32);

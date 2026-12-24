@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/profile/profile_api.h"
@@ -51,7 +52,6 @@ extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32,
 #endif
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
-extern f32 mathutil_sin(s32);
 extern s16 game_progress_count_owned_cars(void);
 extern s32 game_progress_is_car_owned(s16);
 extern s32 game_progress_is_ending_movie_unlocked(u32);
@@ -60,9 +60,6 @@ extern void car_draw(void *, s8, void *, u32, u32, f32);
 #else
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 #endif
-extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
 
 /* wording of a string literal in the USA and the Japanese release */
 #define TEXT(usa, jpn) VERSION_SELECT(usa, usa, jpn)
@@ -1196,7 +1193,7 @@ s32 profile_turntable_machine_view_callback(void *context) {
     struct ProfileState *obj = context;
     void *model;
 
-    mathutil_mtxA_from_view_look_at_roll(&obj->eye_x, &obj->target_x, 0);
+    mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
@@ -1215,7 +1212,7 @@ s32 profile_pilot_view_callback(void *context) {
     struct ProfileState *obj = context;
     s16 i;
 
-    mathutil_mtxA_from_view_look_at_roll(&obj->pilot_eye_x, &obj->pilot_target_x, 0);
+    mathutil_mtxA_from_view_look_at_roll(&obj->pilot_eye, &obj->pilot_target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     {
@@ -1445,7 +1442,7 @@ s32 profile_machine_preview_view_callback(void *context) {
     void *model;
 
     offset.y = -profile_get_machine_model_height(obj->car);
-    mathutil_mtxA_from_view_look_at_roll(&obj->eye_x, &obj->target_x, 0);
+    mathutil_mtxA_from_view_look_at_roll(&obj->eye, &obj->target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();

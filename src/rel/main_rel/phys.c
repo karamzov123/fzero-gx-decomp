@@ -98,7 +98,6 @@ extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
 extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
 extern CarBody *car_get_body(u32 index);
-extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);
 extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);

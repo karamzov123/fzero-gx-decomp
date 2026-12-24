@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "game/mtx34.h"
 #include "game/quat.h"
@@ -74,18 +75,8 @@ typedef struct ContactAxisResult {
 
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 #include "game/story_progress.h"
 extern const f32 car_enlarged_scales[4];
-extern f32 mathutil_sin(s32);
-extern void mathutil_sin_cos(s16, f32 *);
-extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
-extern void mathutil_mtxA_normalize_axes(void);
-extern void * mathutil_mtxA_get_3x3(void *);
-extern void * mathutil_mtx_copy_3x3(void *, void *);
-extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 #include "game/game_main.h"
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */
 
@@ -104,9 +95,6 @@ extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
 void coli_test_flat_road(void);
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
@@ -504,12 +492,12 @@ void car_phys_reset(CarBody *self, int keep) {
     s32 i;
 
     vec_set_xyz(&self->momentum, 0.0f, 0.0f, 0.0f);
-    self->steer_momentum_x = 0.0f;
-    self->steer_momentum_y = 0.0f;
-    self->steer_momentum_z = 0.0f;
-    self->local_momentum_x = 0.0f;
-    self->local_momentum_y = 0.0f;
-    self->local_momentum_z = 0.0f;
+    self->steer_momentum.x = 0.0f;
+    self->steer_momentum.y = 0.0f;
+    self->steer_momentum.z = 0.0f;
+    self->local_momentum.x = 0.0f;
+    self->local_momentum.y = 0.0f;
+    self->local_momentum.z = 0.0f;
     vec_set_xyz(&self->angular_momentum, 0.0f, 0.0f, 0.0f);
     vec_set_xyz(&self->course_push, 0.0f, 0.0f, 0.0f);
     vec_set_xyz(&self->push_min, 0.0f, 0.0f, 0.0f);
@@ -1415,11 +1403,11 @@ void car_phys_apply_drive(CarBody *p, void *momentum, f32 steer_torque)
     f32 turn_deg;
     f32 *mtx;
 
-    drive = -p->local_momentum_z;
-    side_momentum = PPC_FABS(p->local_momentum_x);
-    momentum_len = car_phys_vec_len((Vec3 *)&p->steer_momentum_x);
+    drive = -p->local_momentum.z;
+    side_momentum = PPC_FABS(p->local_momentum.x);
+    momentum_len = car_phys_vec_len(&p->steer_momentum);
     if (!(p->flags & 0x03800000) && momentum_len > (10.0f * p->mass) / 216.0) {
-        slip = p->steer_momentum_z / momentum_len;
+        slip = p->steer_momentum.z / momentum_len;
         slip *= slip;
         slip = (1.0f - slip) * p->slip_scale;
         if (slip > 1.0f) {
@@ -2821,14 +2809,14 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
         p->no_damage_timer--;
     }
 
-    mathutil_mtxA_rigid_inv_tf_vec(&p->momentum, (void *)&p->local_momentum_x);
+    mathutil_mtxA_rigid_inv_tf_vec(&p->momentum, &p->local_momentum);
     mathutil_mtxA_push();
     a = p->steer * p->steer_yaw_scale;
     b = p->slide * p->slide_yaw_scale;
     ang = -(a + b);
     mathutil_mtxA_rotate_y((s32)(182.04444885253906f * CLAMP_LOW_FIRST(ang, -45.0f, 45.0f)));
-    mathutil_mtxA_rigid_inv_tf_vec(&p->momentum, (void *)&p->steer_momentum_x);
-    p->steer_momentum_y = 0.0f;
+    mathutil_mtxA_rigid_inv_tf_vec(&p->momentum, &p->steer_momentum);
+    p->steer_momentum.y = 0.0f;
     mathutil_mtxA_pop();
 
     p->unread_pos_copy = p->pos;
@@ -3858,7 +3846,7 @@ void car_phys_apply_start_shake(CarBody *self) {
     u32 h;
     u32 a, b;
     f32 fb, fa;
-    f32 push[3];
+    Vec3 push;
     Vec3 v;
     Vec3 r;
     Vec3 w;
@@ -3871,12 +3859,12 @@ void car_phys_apply_start_shake(CarBody *self) {
     fa = (2.0f * (a / 65536.0f)) - 1.0f;
     fb = 0.5f + (1.5f * (b / 65536.0f));
     v.x = away_from_zero(fa, 0.5f);
-    push[0] = 0.0f;
-    push[1] = 0.016203703703703703 * self->mass;
-    push[2] = 0.0f;
+    push.x = 0.0f;
+    push.y = 0.016203703703703703 * self->mass;
+    push.z = 0.0f;
     v.y = 0.0f;
     v.z = fb;
-    mathutil_mtxA_rigid_inv_tf_vec(push, &w);
+    mathutil_mtxA_rigid_inv_tf_vec(&push, &w);
     mathutil_vec_cross_prod(&v, &w, &r);
     psvec_add(&self->angular_momentum.x, &r.x, &self->angular_momentum.x);
 }

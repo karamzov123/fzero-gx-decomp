@@ -78,20 +78,8 @@ extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} MtxOriginVec;
 
 
-
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} ViewSetupVec;
 
 
 typedef s32 (*FilterCallback)(u32, void *);
@@ -107,9 +95,7 @@ typedef s32 (*FilterCallback)(u32, void *);
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(void *objects, s32 object_count);
 #ifdef __MWERKS__
-extern void mathutil_mtxA_set_3x3_identity(void);
 #else
-extern void mathutil_mtxA_set_3x3_identity(void);
 #define mathutil_mtxA_set_3x3_identity() (mathutil_mtxA_set_3x3_identity)()
 #endif
 extern s32 mathutil_atan2(f32, f32);
@@ -119,8 +105,6 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
-extern s32 mathutil_strn_equal(const char *, const char *, s32);
-extern s32 mathutil_str_equal(const char *, const char *);
 extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
 extern s32 av_frame_wait_draw_done(void);
@@ -129,7 +113,6 @@ extern void av_load_free_model_archive(void *archive);
 extern void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
-extern void mathutil_mtxA_from_scale_uniform(f32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/story_progress.h"
@@ -146,7 +129,6 @@ extern s8 car_get_count(void);
 extern void background_start_object_motion(CourseObjectSkeleton *, s32);
 extern u32 coli_find_nearest_sect(void *, void *);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
-extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
@@ -163,7 +145,6 @@ extern u32 car_get_lap(u32 index);
 extern CarBody *car_get_body(int index);
 extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
-extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
 extern s32 background_register_start_model(s32 rule_index, void **entry);
@@ -1981,8 +1962,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
 
 void background_setup_view(void) {
     static s32 background_view_car = -1;
-    ViewSetupVec eye;
-    ViewSetupVec pos;
+    Vec3 eye;
+    Vec3 pos;
     CarProgress *progress;
     CarBody *car;
     BackgroundState *data;
@@ -2014,7 +1995,7 @@ void background_setup_view(void) {
     if (current_background.index == 4) {
         mathutil_mtxA_push();
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_rigid_inv_tf_origin( (MtxOriginVec *)(ViewSetupVec *)(&eye));
+        mathutil_mtxA_rigid_inv_tf_origin(&eye);
         mathutil_mtxA_pop();
         if ((stage_get_course_id() == 14 && eye.y < 100.0f) || (stage_get_course_id() == 27 && eye.y < -401.0f)) {
             underwater = 1;
@@ -2055,10 +2036,10 @@ void background_setup_view(void) {
         }
         if (camera_is_live_course_shot() != 0) {
             if (camera_get_current_view_flags() & 0x80000000) {
-                (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
+                background_last_car_pos[slot] = pos;
                 background_last_draw_areas[slot] = group;
             } else if (live_camera_get_course_record_kind() == 3) {
-                pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
+                pos = background_last_car_pos[slot];
                 group = background_last_draw_areas[slot];
             } else {
                 background_last_draw_areas[slot] |= coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
@@ -2069,10 +2050,10 @@ void background_setup_view(void) {
             vec_set_xyz(&pos, 0.0f, 1.0f, -0.1f);
             group = stcoli_data->segments->track != NULL ? stcoli_data->segments->track->draw_area_flags : 0;
         } else if (restart_timer == 0 && (flags & 0x800)) {
-            pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
+            pos = background_last_car_pos[slot];
             group = background_last_draw_areas[slot];
         } else {
-            (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
+            background_last_car_pos[slot] = pos;
             background_last_draw_areas[slot] = group;
         }
         draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
@@ -2130,7 +2111,7 @@ void background_draw_objects(void *objects, s32 object_count) {
 }
 
 void background_apply_billboard(s32 mode) {
-    MtxOriginVec value;
+    Vec3 value;
     s32 result;
 
     switch (mode) {

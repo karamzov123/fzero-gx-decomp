@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "msl/file_io.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/enemy_ctrl_d_api.h"
@@ -19,7 +20,6 @@
 #include "game/pad.h"
 #include "game/scene_work.h"
 extern GamePad pad_buttons[4];
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "mathutil_distance_2d.h"
@@ -113,7 +113,6 @@ extern f32 car_get_worst_player_race_distance(void);
 extern f32 car_get_side_gap(u32 a, s32 b);
 extern f32 car_get_course_gap(s32 a, s32 b);
 extern s32 car_is_debug_enabled(void);
-extern s32 mathutil_atan2(f32 y, f32 x);
 extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
 
 const u8 enemy_ctrl_level_rates[64] = {
@@ -825,7 +824,7 @@ void EnemyControlMain(CarBody *car) {
     Vec3 c;
     Vec3 d;
     s32 slot;
-    f32 v[3];
+    Vec3 v;
     f32 distance;
     CarProgress *prog;
     CarProgress *other;
@@ -1673,8 +1672,8 @@ void EnemyControlMain(CarBody *car) {
         } else {
             f32 tilt;
 
-            mathutil_mtxA_rigid_inv_tf_vec(&car->ground_normal, v);
-            tilt = (s16)mathutil_atan2(-v[2], v[1]) / 2048.0f;
+            mathutil_mtxA_rigid_inv_tf_vec(&car->ground_normal, &v);
+            tilt = (s16)mathutil_atan2(-v.z, v.y) / 2048.0f;
             ai->pitch = CLAMP_LOW_FIRST(tilt, -1.0, 1.0);
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         }

@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dol/mathutil.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/render.h"
@@ -38,7 +39,6 @@ extern u16 OSGetFontEncode(void);
 extern u32 OSGetResetCode(void);
 extern void DVDInit(void);
 extern void OSInit(void);
-extern void mathutil_init(void);
 extern void disc_error_init(void);
 extern void mmu_init(void);
 extern void av_system_init_lc(s32 useLC);

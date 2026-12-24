@@ -5,6 +5,8 @@
 #include "dol/av_material.h"
 #include "dol/gx_state_cache.h"
 #include "game/vec3.h"
+#include "dol/mathutil.h"
+#include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "dol/av_model.h"
 #include "dol/av_model_archive.h"
@@ -105,66 +107,6 @@ void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 void gxutil_set_mat_color0(GXColor color);
 void gxutil_set_amb_color0(GXColor color);
 void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
-/* dol/av/mathutil.c */
-void mathutil_init(void);
-f32 mathutil_rsqrt(f32 x);
-f32 mathutil_rsqrt_and_sqrt(f32 x, f32 *root);
-f32 mathutil_sin(s32 angle);
-void mathutil_sin_cos(s16 angle, f32 *sc);
-void mathutil_sin_cos_split(s32 angle, f32 *s, f32 *c);
-s32 mathutil_atan2(f32 y, f32 x);
-s16 mathutil_atan(f32 x);
-s16 mathutil_asin(f32 x);
-s16 mathutil_acos(f32 x);
-f32 mathutil_vec_cos_between(const Vec3 *a, const Vec3 *b);
-void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-void mathutil_vec_set_len(f32 length, const Vec3 *src, Vec3 *dst);
-void mathutil_mtxA_set_3x3_identity(void);
-void mathutil_mtxA_from_scale_xyz(f32 x, f32 y, f32 z);
-void mathutil_mtxA_from_scale_uniform(f32 s);
-void mathutil_mtxA_from_rotate_x(s16 angle);
-void mathutil_mtxA_from_rotate_x_s_c(f32 s, f32 c);
-void mathutil_mtxA_from_rotate_y_s_c(f32 s, f32 c);
-void mathutil_mtxA_from_rotate_y(s16 angle);
-void mathutil_mtxA_from_rotate_z(s16 angle);
-void mathutil_mtxA_set_3x3_rotate_y(s32 angle);
-void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
-void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
-void mathutil_mtxA_normalize_axes(void);
-void *mathutil_mtxA_get_3x3(void *mtx);
-void *mathutil_mtx_copy_3x3(void *src, void *dst);
-void mathutil_mtxA_invert(void);
-void mathutil_mtxA_rigid_invert(void);
-void mathutil_mtx_mult(void *a, void *b, void *out);
-void mathutil_mtxA_mult_left(void *mtx);
-void mathutil_mtxA_translate_neg_xyz(f32 x, f32 y, f32 z);
-void mathutil_mtxA_tf_point_xyz(void *out, f32 x, f32 y, f32 z);
-void mathutil_mtxA_rigid_inv_tf_vec_xyz(void *out, f32 x, f32 y, f32 z);
-void mathutil_mtxA_rigid_inv_tf_origin(void *out);
-void mathutil_mtxA_rotate_x(s32 angle);
-void mathutil_mtxA_rotate_x_s_c(f32 s, f32 c);
-void mathutil_mtxA_rotate_y(s32 angle);
-void mathutil_mtxA_rotate_z(s32 angle);
-void mathutil_mtxA_rotate_z_s_c(f32 s, f32 c);
-/* dol/av/mathutil_vec.c */
-void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot);
-void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);
-void mathutil_vec_to_euler(const Vec3 *input, s16 *output);
-void mathutil_vec_to_pitch_yaw(Vec3 *vec, s16 *pitch, s16 *yaw);
-f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec);
-void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll);
-void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
-void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
-u16 mathutil_mtxA_get_z_axis_yaw(void);
-void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll);
-void mathutil_mtxA_to_euler_yxz(s16 *rot);
-void mathutil_mtxA_to_roll_yaw_pitch(s16 *roll, s16 *yaw, s16 *pitch);
-f32 mathutil_set_screen_size(f32 width, f32 height);
-void mathutil_mtxA_project_to_screen(void *point, Vec3 *screen_pos, f32 perspective_tan);
-void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_tan);
-void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f32 (*out)[4]);
-s32 mathutil_str_equal(const char *a, const char *b);
-s32 mathutil_strn_equal(const char *a, const char *b, s32 n);
 /* dol/av/mmu.c */
 void mmu_init(void);
 void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);

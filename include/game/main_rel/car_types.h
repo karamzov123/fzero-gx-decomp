@@ -132,14 +132,10 @@ typedef struct CarBody {
     f32 inertia_x;
     f32 inertia_y;
     f32 inertia_z;
-    f32 local_momentum_x;
-    f32 local_momentum_y;
-    f32 local_momentum_z;
+    Vec3 local_momentum;
     f32 tilt_impulse_x;
     f32 tilt_impulse_z;
-    f32 steer_momentum_x;
-    f32 steer_momentum_y;
-    f32 steer_momentum_z;
+    Vec3 steer_momentum;
     f32 max_speed;
     f32 start_charge;
     f32 cleared_float_a;

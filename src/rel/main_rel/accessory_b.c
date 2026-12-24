@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "rel/main_rel/replay_api.h"
 #include "dol/mtx.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -64,14 +65,10 @@ extern f32 car_get_course_gap(u32, s32);
 extern u32 ghost_get_count(void);
 extern u8 *ghost_get_label(u32);
 extern s32 ghost_is_shown(void);
-extern void mathutil_mtxA_project_to_screen(void *, void *, f32);
 extern void gx_cache_set_projection(void *, s32);
 
 #include "game/story_progress.h"
 
-extern s32 mathutil_atan2(f32, f32);
-extern void mathutil_mtxA_set_3x3_identity(void);
-extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 #include "game/game_main.h"
 #include "mathutil_data.h"
 

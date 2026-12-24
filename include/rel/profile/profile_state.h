@@ -36,13 +36,13 @@ struct ProfileState {
     union { s16 language; u16 language_unsigned; };
     s16 car;
     union { s16 bio_scroll_line; u16 bio_scroll_line_unsigned; };
-    f32 eye_x, eye_y, eye_z, target_x, target_y, target_z;
+    Vec3 eye, target;
     s16 rot_x;
     s16 rot_y;
     s32 panels_hidden;
     union { s16 color; u16 color_unsigned; };
     u8 pad_32[2];
-    f32 pilot_eye_x, pilot_eye_y, pilot_eye_z, pilot_target_x, pilot_target_y, pilot_target_z;
+    Vec3 pilot_eye, pilot_target;
     u32 anim_flags;
     union { s16 anim_step; u16 anim_step_unsigned; };
     union { s16 anim_timer; u16 anim_timer_unsigned; };
