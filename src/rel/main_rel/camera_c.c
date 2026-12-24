@@ -151,7 +151,6 @@ void free_camera_update_by_pad(void) {
     f32 speed;
     f32 clamped;
     f32 scale;
-    u32 buttons;
     s16 rotX;
     s16 rotY;
 

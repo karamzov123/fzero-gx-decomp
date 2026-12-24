@@ -572,7 +572,6 @@ s32 TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, u32 stepOver) {
         p->type = 1;
         p->active = 1;
         trace_result = MWTRACE(scratch_word, (u32)"TargetDoStep()\n");
-        scratch_word = trace_result;
         stepType = p->type;
         gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
         if ((s32)stepType == 0 || (s32)stepType == 16) {
@@ -602,7 +601,6 @@ s32 TRKTargetSingleStep(u32 count, u32 stepOver) {
         p->type = 0;
         p->active = 1;
         trace_result = MWTRACE(scratch_word, (u32)"TargetDoStep()\n");
-        scratch_word = trace_result;
         stepType = p->type;
         gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
         if (p->type == 0 || (s32)stepType == 16) {

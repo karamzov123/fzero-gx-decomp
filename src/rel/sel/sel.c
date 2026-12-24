@@ -1172,7 +1172,6 @@ void sel_setup_race(void) {
     u32 count;
     s32 lap_count;
     s32 sel;
-    u32 playerDataSize;
     s16 bit;
     s16 v;
     MachineRecord *pd;
@@ -1263,7 +1262,6 @@ void sel_setup_race(void) {
                 break;
             }
         }
-        playerDataSize = PLAYER_DATA_SIZE;
         for (i = 0; (loopIndex = i, (s32)loopIndex < 1); i++) {
             u32 n = i;
             s8 car = PLAYER(i).car;
@@ -1966,7 +1964,6 @@ void sel_course_main(void) {
                     }
                     if (count < 0 &&
                         ((sel->flags & 0x40000000) == 0 || (sel->flags & 0x4000) != 0)) {
-                        v = sel->flags;
                         sel_next_screen = 14;
                         sel->flags &= 0xffffffefU;
                         sel->flags &= 0xffffffcfU;
@@ -2033,7 +2030,6 @@ void sel_course_main(void) {
                         && (flags & 0x20) == 0
 #endif
                     ) {
-                        v = sel->flags;
                         sel_next_screen = 14;
                         sel->flags &= 0xffffffefU;
                         sel->flags &= 0xffffffcfU;
@@ -4504,7 +4500,6 @@ void sel_caution_init(void) {
 void sel_caution_main(void) {
     u32 slide_flags;
     int is_blocked;
-    s16 end_index;
     s16 confirm_count = 0;
 
     if ((s32)(*(struct S14 *)(&sel_next_screen)).f == -1) {
@@ -4537,7 +4532,6 @@ void sel_caution_main(void) {
         }
         port_index++;
     }
-    end_index = port_index;
     }
     if ((confirm_count != 0 && sels_get_time_left() < 300) || sels_is_time_over() != 0) {
         sels_set_time_limit(0);
@@ -5171,7 +5165,6 @@ static inline s32 sel_count_pads(void) {
 
 void sel_update_car_num_menu(RaceSelect *menu) {
     s16 dir = 0;
-    s32 pad_count = 0;
     s32 max_in;
     s16 max;
     s16 port;
@@ -5185,7 +5178,7 @@ void sel_update_car_num_menu(RaceSelect *menu) {
         max_in = sel_max_car_num;
     }
     max = (s16)max_in;
-    pad_count = sel_count_pads();
+    sel_count_pads();
     for (port = 0; port < 4; port++) {
         if (pad_status[port].err != -1 && PPC_RLWNM(race_select.player_bits, (port + 1) & 31, 31, 31)) {
             if (PAD_BIT(pad_buttons[port].repeat.buttons, 3) || PAD_BIT(pad_buttons[port].repeat.analog, 3)) {

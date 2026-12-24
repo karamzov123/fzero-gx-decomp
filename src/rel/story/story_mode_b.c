@@ -709,12 +709,9 @@ static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
 void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
     s32 i;
     s32 j;
-    s32 end;
-    s32 first;
     s32 op;
     s32 index;
     s32 value;
-    s32 extra;
 #if VERSION != VERSION_JPN
     if ((fade_is_active()!=0 && fade_is_fade_in()==0) || game_is_restart_pending()!=0)
         scenario_sounds_muted=1;

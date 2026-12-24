@@ -96,7 +96,6 @@ void sfxcnv_CnvZbitToCftFmt3(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, v
     CFTYcc420Planar source;
     CFTZOutput destination;
     s32 half;
-    s32 quarter;
     s32 pitch;
     s32 height;
     s32 make_table;

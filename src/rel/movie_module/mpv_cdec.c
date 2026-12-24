@@ -13,7 +13,6 @@ s32 MPVCDEC_NintraBlocks(MPVContext *context) {
     params = &context->dct_state;
     block = &context->coding.block;
     base = context;
-    i = 0;
     block->quantizer_scale = context->quantizer_scale;
     block->quant_matrix = context->nonintra_quant_matrix;
     context->coding.non_intra_mode = 1;

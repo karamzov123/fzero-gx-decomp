@@ -123,7 +123,6 @@ int gdev_cc_close(void) {
 
 s32 gdev_cc_open(u32 overwritten_value) {
     u32 result;
-    result = overwritten_value;
     if ((s32)gdev_cc_initialized != 0) {
         result = -10005;
         return result;

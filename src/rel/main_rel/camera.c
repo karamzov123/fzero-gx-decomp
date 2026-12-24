@@ -527,8 +527,6 @@ static inline void camera_set_viewport_scale_y(CamViewport *camera, u32 slot, f3
 }
 
 void camera_setup_view(u32 view) {
-    f32 frustum_asp;
-    f32 free_asp;
     f32 fb_width, fb_height;
     f32 viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z;
     f32 view_asp, view_pers;
@@ -555,8 +553,8 @@ void camera_setup_view(u32 view) {
                 f32 pers;
             } FreeCameraViewKey;
             FreeCameraViewKey *state = (FreeCameraViewKey *)free_cam;
-            frustum_set_camera((void *)&state->pos_x, &angles, state->pers, (frustum_asp = get_aspect_ratio()), 0.0f, 0.0f);
-            set_perspective(state->pers, (free_asp = get_aspect_ratio()), 0.1f, 90000.0f);
+            frustum_set_camera((void *)&state->pos_x, &angles, state->pers, get_aspect_ratio(), 0.0f, 0.0f);
+            set_perspective(state->pers, get_aspect_ratio(), 0.1f, 90000.0f);
         }
         return;
     }

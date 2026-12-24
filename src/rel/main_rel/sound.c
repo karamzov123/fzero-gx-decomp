@@ -1728,7 +1728,6 @@ void sound_system_restart(void) {
     sound_streams->cleared_word_08 = 0;
     sound_streams->cleared_word_0C = 0;
     sound_mode = OSGetSoundMode();
-    mode_or_argument = sound_mode;
     if (sound_mode == 0) {
     mode_or_argument = 0;
     sound_send_system_command(mode_or_argument, (0xA0000000 + 2304), 0);

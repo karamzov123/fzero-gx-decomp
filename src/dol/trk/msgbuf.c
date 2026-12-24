@@ -278,15 +278,14 @@ uintptr_t TRKResetBuffer(TRKBuffer *buffer, u32 keepData) {
 uintptr_t TRKReleaseBuffer(u32 index) {
     uintptr_t scratch_word;
     s32 offset;
-    u32 acquire_result, release_result;
+    u32 release_result;
     scratch_word = index;
     if ((s32)index != -1) {
         if ((intptr_t)scratch_word >= 0) {
             if ((intptr_t)scratch_word < 3) {
                 offset = (scratch_word * 2192);
                 scratch_word = (uintptr_t)((u8 *)&gTRKMsgBufs + offset);
-                acquire_result = TRKAcquireMutex((void *)scratch_word);
-                scratch_word = acquire_result;
+                TRKAcquireMutex((void *)scratch_word);
                 scratch_word = (uintptr_t)((u8 *)&gTRKMsgBufs + offset);
                 *(u32 *)((u8 *)((u8 *)&gTRKMsgBufs + offset) + 4) = 0;
                 release_result = TRKReleaseMutex((void *)scratch_word);

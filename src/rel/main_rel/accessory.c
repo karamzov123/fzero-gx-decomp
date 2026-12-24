@@ -1307,7 +1307,6 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
     u32 i;
     u32 n;
     f32 dist_sq;
-    u32 passes;
     if (obj != 0) {
     accessory_init_nodes(obj);
     {
@@ -1988,7 +1987,6 @@ void accessory_update_eri_o(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
@@ -2008,7 +2006,6 @@ void accessory_update_eri_o(Accessory *acc) {
  }
  joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
  for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
  mathutil_mtxA_from_mtx(joint5->mtx);
  mathutil_mtxA_tf_point(&clamp_node->rest,&target);
  len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
@@ -2343,7 +2340,6 @@ void accessory_update_falcon_front_o(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
@@ -2635,7 +2631,6 @@ void accessory_update_james_hair(Accessory *acc) {
  AccessoryNode *p;
  u32 i;
  SkeletonJoint *base;
- u16 *link;
  u8 *vertices;
  Vec3 sphere_center, offset, rest_pos;
  f32 vel_scale;
@@ -2915,14 +2910,12 @@ void accessory_update_james_jacket(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
  }
  joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
  for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
  mathutil_mtxA_from_mtx(joint5->mtx);
  mathutil_mtxA_tf_point(&clamp_node->rest,&target);
  len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
@@ -3125,7 +3118,6 @@ void accessory_update_arrow_mant(Accessory *acc) {
   n = accessory_get_column_num(acc->owner, 7);
   if (acc->flags & 2) {
    acc->flags &= ~2;
-   rob = acc->owner;
    accessory_reset_nodes_to_joint(acc);
   }
   for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
@@ -3142,7 +3134,6 @@ void accessory_update_arrow_mant(Accessory *acc) {
     }
    }
   }
-  rob = acc->owner;
   accessory_place_fixed_nodes(acc);
   kmax = (acc->owner->lod == 2) ? 2 : 4;
   for (k = 0; k < kmax; k++) {
@@ -3376,7 +3367,6 @@ void accessory_update_shadow_mant(Accessory *acc) {
  av_disp_get_effective_vertices(acc->model);
  if(acc->flags & 2) {
  acc->flags &= ~2;
- owner=acc->owner;
  accessory_reset_nodes_to_joint(acc);
  }
  for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
@@ -3389,7 +3379,6 @@ void accessory_update_shadow_mant(Accessory *acc) {
  move_node->vel.y-=(0.0027222224f);
  }
  }
- owner=acc->owner;
  accessory_place_fixed_nodes(acc);
  for(k=0;k<4;k++) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
@@ -3595,7 +3584,6 @@ void accessory_update_boss_mant(Accessory *acc) {
  av_disp_get_effective_vertices(acc->model);
  if(acc->flags & 2) {
  acc->flags &= ~2;
- owner=acc->owner;
  accessory_reset_nodes_to_joint(acc);
  }
  for(move_idx=0,move_node=acc->nodes;move_idx<acc->node_count;move_idx++,move_node++) {
@@ -3608,7 +3596,6 @@ void accessory_update_boss_mant(Accessory *acc) {
  move_node->vel.y-=(0.0027222224f);
  }
  }
- owner=acc->owner;
  accessory_place_fixed_nodes(acc);
  for(k=0;k<4;k++) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
@@ -3819,14 +3806,12 @@ void accessory_update_boss_eri(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
  }
  joint5=&acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
  for(clamp_idx=0,clamp_node=acc->nodes;clamp_idx<acc->node_count;clamp_idx++,clamp_node++) {
- f32 d;
  mathutil_mtxA_from_mtx(joint5->mtx);
  mathutil_mtxA_tf_point(&clamp_node->rest,&target);
  len = accessory_calc_link_delta_len_sq(&clamp_node->pos, &target, &dif);
@@ -4094,7 +4079,6 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
     f64 noiseScale = 0.5;
     for (k = 0; k < obj->node_count; k++, finalPoint++) {
         AccessoryNode *p = finalPoint;
-        f64 scratch_float;
         accessory_get_random_vec(&noise);
         p->vel.x *= damping;
         p->vel.y *= damping;
@@ -4202,7 +4186,6 @@ void accessory_update_scarf_belt(Accessory *acc) {
  Vec3 target1;
  Vec3 target2;
  f32 len;
- f32 dy, dx, dz;
  AccessoryNode *move_node;
  u32 move_idx;
  AccessoryNode *fixed_node;
@@ -5913,7 +5896,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
@@ -6119,7 +6101,6 @@ void accessory_update_momo_sune(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
@@ -7589,7 +7570,6 @@ void accessory_update_spade_mant(Accessory *r) {
     u32 compress_count, pass, ndiv;
     f32 hip_x, hip_y, zero, thigh_x0, thigh_x1, shin_y0, shin_x1, shin_y1, outerx, lowx, lowy;
 
-    solve_iterations = 4;
     if (r && r->model) {
     av_disp_get_effective_vertices(r->model);
     if (r->flags & 2) {
@@ -7625,9 +7605,7 @@ void accessory_update_spade_mant(Accessory *r) {
                 if (length - 0.0001f > link->length) {
                     f32 inv = mathutil_rsqrt_and_sqrt(&length);
                     f32 rest = mathutil_sqrt(link->length);
-                    f64 one;
                     f32 ma, mb, sum, weight_a, weight_b;
-                    one = 1.0f;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
                     weight_a = a->weight;
@@ -7641,8 +7619,7 @@ void accessory_update_spade_mant(Accessory *r) {
                 if (0.001f + length < link->length && i < compress_count) {
                     f32 inv = mathutil_rsqrt_and_sqrt(&length);
                     f32 rest = mathutil_sqrt(link->length);
-                    f32 ma, mb, sum, one, weight_b, weight_a;
-                    sum = 1.0f;
+                    f32 ma, mb, sum, weight_b, weight_a;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
                     weight_a = a->weight;
@@ -7656,14 +7633,13 @@ void accessory_update_spade_mant(Accessory *r) {
                 if ((a->pos.y < 0.0f || b->pos.y < 0.0f) &&
                     !(a->flags & 1) && !(b->flags & 1)) {
                     f32 inv;
-                    f32 rest, ma, mb, sum, one, weight_b, weight_a;
+                    f32 rest, ma, mb, sum, weight_b, weight_a;
                     if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                     if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
                     psvec_sub(&a->pos, &b->pos, &delta);
                     length = accessory_vec_len_sq(&delta);
                     inv = mathutil_rsqrt_and_sqrt(&length);
                     rest = mathutil_sqrt(link->length);
-                    sum = 1.0f;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
                     weight_a = a->weight;
@@ -8401,7 +8377,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, d;
  len = accessory_calc_link_delta_len_sq(&a->pos, &b->pos, &delta);
  if(len-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
@@ -8598,7 +8573,7 @@ void accessory_update_jacket(Accessory *acc) {
  for(li=0,l=acc->links;li<acc->link_count;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, dist2;
+ f32 dist2;
  delta.x = a->pos.x-b->pos.x;
  delta.y = a->pos.y-b->pos.y;
  delta.z = a->pos.z-b->pos.z;

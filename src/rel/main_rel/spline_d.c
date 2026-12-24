@@ -964,10 +964,9 @@ void game_progress_clear_new_items(void) {
 
     for (i = 0; i < 44; i++) {
         ShopItem elem;
-        s16 group_idx;
 
         game_progress_get_item(i, &elem);
-        group_idx = game_progress_get_item_index_in_kind(i);
+        game_progress_get_item_index_in_kind(i);
         switch (elem.kind) {
         case 0:
             break;

@@ -844,16 +844,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     f32 scratch_value;
     f32 half_scale_y;
     u32 quad_flags;
-    u32 unused_word_a;
-    u32 unused_word_b;
-    u32 unused_word_c;
-    u32 unused_word_d;
-    u32 unused_word_e;
-    u32 unused_word_f;
     u32 time;
-    u32 unused_word_g;
     f32 zoom;
-    f32 d;
     f32 *uv;
     void *flags_ptr;
     f32 remain;
@@ -896,7 +888,6 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         uv = uvs;
         flags_ptr = colors;
         for (i = 0; i < 4; i++) {
-            f32 a;
             quad_flags = *(u32 *)flags_ptr;
             packet.u0 = uv[0];
             packet.v0 = uv[1];

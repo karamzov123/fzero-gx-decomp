@@ -671,7 +671,6 @@ void replay_pack(void) {
     u64 ghostOffset;
     RaceState race;
     u32 bit_pos[2];
-    /* frame */
     u8 * records;
     u8 * records_again;
     u8 *stream;

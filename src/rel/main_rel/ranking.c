@@ -717,7 +717,6 @@ void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
     u32 x;
     RankEntry *list;
     u32 y;
-    s32 j;
     TimeRecord *r;
 
     if (ranking_entries[0] == 0) {
@@ -1205,11 +1204,9 @@ extern void force_effect_update_crash();
 
 void force_effect_update(s32 index) {
     ForceEffectUpdateState *entry;
-    u32 value;
     f32 field_value;
 
     entry = (ForceEffectUpdateState *)&force_effect_wheels + index;
-    value = entry->device;
     if (entry->device + 0x10000 != 0xffff) {
         field_value = entry->mass;
         if (0.0f == field_value) {
@@ -1453,7 +1450,7 @@ typedef struct {
 
 void force_effect_update_cornering(void *arg0_p) {
     CorneringWheelState *wheel = (CorneringWheelState *)arg0_p;
-    f32 force; f32 unused_float; s32 v13_2; f32 magnitude; s32 negative;
+    f32 force;   f32 magnitude; s32 negative;
     ConstantForceParams params;
     force = -1.9f * wheel->angular_momentum_y;
     if (force > 25.0f) force = 25.0f;

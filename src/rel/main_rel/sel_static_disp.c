@@ -1912,7 +1912,6 @@ void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
     s32 i;
     u32 sel;
     s32 acc;
-    u32 magic;
 
     raw = side;
     acc = 0;
@@ -1924,7 +1923,6 @@ void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
 
     sel = raw & 0xff;
     entry = (s16 *)((u8 *)&rects + ((raw & 0xff) << 5));
-    magic = 0x10000 - 0x62f7;
 
     for (i = 0; i < 4; i++) {
         packet = sprite_default_packet;
@@ -2148,7 +2146,6 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     f32 old_far;
 #define camera_pos (&camera.pos)
 #define camera_target (&camera.target)
-    /* frame */
     f32 aspect;
     s32 is_wide;
     camera.pos = sels_polygon_bg_camera_pos;
@@ -2649,7 +2646,6 @@ void sels_disp_car_name_text(f32 scale, f32 scale_y, f32 z, s16 x, s16 y, u32 fo
                  u32 unused, s16 body, s16 cockpit, s16 booster) {
     char parts_name[0x20];
     char car_name[0x40];
-    char* str;
 
     font_reset();
     SET_TEXT_ALIGN(format);
@@ -2660,9 +2656,9 @@ void sels_disp_car_name_text(f32 scale, f32 scale_y, f32 z, s16 x, s16 y, u32 fo
     font_enable_uppercase();
 
     if (index >= 0x29 || index < 0) {
-        font_printf_fit_width((168.0f * scale), "%s\n", (str = parts_get_car_name(body, cockpit, booster, parts_name, 0)));
+        font_printf_fit_width((168.0f * scale), "%s\n", parts_get_car_name(body, cockpit, booster, parts_name, 0));
     } else {
-        font_printf_fit_width((168.0f * scale), "%s\n", (str = car_get_name(index, 0, car_name)));
+        font_printf_fit_width((168.0f * scale), "%s\n", car_get_name(index, 0, car_name));
     }
 }
 
@@ -3564,7 +3560,6 @@ void sels_disp_empty_window(u32 x, u32 y) {
     u32 image;
     f32 pos_y;
     FontDrawPacket packet;
-    /* frame */
     packet = sprite_default_packet;
     pos_x = (s32)x;
     image = VERSION_SELECT(0x9D0A, 0x9D0A, 0x9D11);
@@ -3755,7 +3750,6 @@ int sels_is_player_decided(s16 player) {
 
 void sels_disp_other_car_views(OtherCarViewsContext *ctx) {
     FontDrawPacket packet = sprite_default_packet;
-    s32 var_r31;
     s16 i;
     s16 var_r29;
 
@@ -6806,7 +6800,6 @@ void sels_disp_course_music_toggle(u8 course) {
     s32 level;
     FontDrawPacket packet;
     GXColor bytes;
-    GXColor color;
 
     owned = 0;
     on = 0;

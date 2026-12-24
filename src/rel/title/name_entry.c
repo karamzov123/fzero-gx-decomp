@@ -249,7 +249,6 @@ u8 name[4];
 GXColor ph;
 FontDrawPacket packet;
 f32 f;
-f32 scale;
 u32 t;
 u32 bit_index;
 s32 e;

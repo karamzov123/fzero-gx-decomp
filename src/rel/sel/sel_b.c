@@ -1130,73 +1130,31 @@ f32 sel_engine_text_offset[0x67];
 /* fzgx:begin sel_disp_vs_player_num_menu */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void sel_disp_vs_player_num_menu(void) {
-    u8 * unused_rodata_ptr;
-    RaceSelect *race_setup;
     u32 flags;
-    u32 bias_hi;
-    f64 bias;
     f32 slide_half;
-    f32 unused_local_a;
     f32 ratio;
-    f32 unused_local_b;
-    f32 unused_local_c;
-    f32 unused_local_d;
-    f32 unused_local_e;
-    f32 unused_local_f;
-    u32 unused_local_g;
     f32 dim_alpha;
     f32 shadow_alpha;
     f32 center_x;
     f32 glow_alpha;
     f32 alpha;
-    u32 unused_local_h;
     u32 label_image;
     f32 label_z;
     f32 shadow_x;
-    u32 unused_local_i;
     f32 shadow_z;
-    u32 unused_local_j;
     f32 glow_z;
-    u32 unused_local_k;
     u32 glow_image;
-    u32 unused_local_l;
-    u32 unused_local_m;
-    u32 loop_bias_hi;
     f32 dim_scale;
     f32 shadow_scale;
-    s16 unused_local_n;
     u32 last_player;
     u32 i;
-    s32 count_or_result;
-    f32 unused_local_o;
     f32 pulse;
-    u32 unused_local_p;
-    f32 unused_local_q;
-    f32 unused_local_r;
-    u32 unused_local_s;
-    u32 unused_local_t;
-    f32 unused_local_u;
-    f32 unused_local_v;
-    f64 unused_local_w;
-    f32 unused_local_x;
-    f32 unused_local_y;
-    f32 unused_local_z;
-    f32 unused_local_aa;
-    f32 unused_local_ab;
     FontDrawPacket packet;
-    /* frame */
-    u16 unused_halfword;
-    int unused_int;
-    u16 unused_halfword_a;
     int controller_count;
-    u16 unused_halfword_b;
-    f32 unused_local_ac;
     int draw_result;
     flags = race_select.slide_flags;
     alpha = (1.0f);
     if ((flags & ~0x7FFFFFFF) != 0 && (flags & 0x8) != 0) {
-    bias_hi = 0x43300000;
-    bias = (4503601774854144.0);
     slide_half = (f32)race_select.slide_end / 2.0f;
     if ((flags & 0x2) != 0) {
     ratio = 0.0f;
@@ -1230,7 +1188,6 @@ void sel_disp_vs_player_num_menu(void) {
     glow_z = (5.0f);
     glow_image = SEL_ICON(0x10000 - 24278);
     i = 0;
-    loop_bias_hi = 0x43300000;
     while ((s16)i < 3) {
     packet = sprite_default_packet;
     packet.image = label_image;
@@ -1272,7 +1229,6 @@ void sel_disp_vs_player_num_menu(void) {
     packet.alpha = glow_alpha;
     sprite_set_image_rect(&packet, packet.image, 0, (s16)(i * 40), (s16)bitmap_get_image_width(packet.image), 40);
     SprToBuf(&packet);
-    count_or_result = race_select.player_num;
     if ((s32)last_player == (s32)(race_select.player_num - 1)) {
     packet = sprite_default_packet;
     packet.image = SEL_ICON(0xA127);
@@ -1290,7 +1246,6 @@ void sel_disp_vs_player_num_menu(void) {
     packet.alpha = alpha * pulse;
     packet.scale_y *= 0.555555582f;
     draw_result = SprToBuf(&packet);
-    count_or_result = draw_result;
     }
     i++;
     }
@@ -3147,7 +3102,6 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
     s16 flag;
     s32 count;
     s16 n;
-    SelCarMapViewRow *rows;
     MachineRecord *obj;
     u8 selected_port;
     u8 *model;
@@ -3424,15 +3378,13 @@ void SelComDisp(void *task, f32 overwritten_float) {
     f32 text_scale;
     void *argument_or_result;
     f32 x;
-    u32 jp_draw_result, other_draw_result;
+    u32 other_draw_result;
     font_reset();
     font_enable_flags(0x80000000);
     font_set_align((u32)(9));
     text_scale = (1.25f);
     font_set_scale(text_scale, text_scale);
     font_set_pos((3.2e+02f), (2.4e+02f));
-    argument_or_result = task;
-    x = overwritten_float;
     if ((s32)(*(u32 *)&main_language) == 5) {
     x = (3.2e+02f);
     argument_or_result = 0;
@@ -3450,15 +3402,13 @@ void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float) {
     f32 text_scale;
     u32 argument_or_result;
     f32 x;
-    u32 jp_draw_result, other_draw_result;
+    u32 other_draw_result;
     font_reset();
     font_enable_flags(0x80000000);
     font_set_align((u32)(9));
     text_scale = (1.25f);
     font_set_scale(text_scale, text_scale);
     font_set_pos((3.2e+02f), (2.4e+02f));
-    argument_or_result = overwritten_value;
-    x = overwritten_float;
     if ((s32)(*(u32 *)&main_language) == 5) {
     x = (3.2e+02f);
     argument_or_result = 0;
@@ -3533,13 +3483,9 @@ static inline f32 sel_clamp01(f32 value) {
 }
 
 void sel_disp_mode_menu(void) {
-    u8 *unused_rodata_ptr;
-    struct SelModeIcon *entry;
     struct SelLanguageView *language_view;
-    void *unused_ptr;
     u32 flags;
     f32 slide_half, alpha, slide_end, half, fade_amount;
-    s32 unused_int_a;
     s32 shadow_y;
     s16 frame_index;
     s16 side_index;
@@ -3550,7 +3496,6 @@ void sel_disp_mode_menu(void) {
     s16 panel_x, panel_y;
     s32 label_offset;
     struct SelModeIcon *selected_icon;
-    s32 unused_int_b;
     s32 name_id;
     struct SelModeIconTable icon_table = {{
         0x00010000, SEL_ICON(0xA117), SEL_ICON(0xA118), 0x00000000,
@@ -4078,7 +4023,6 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     s16 course_id;
     u8 venue_id;
     u32 course_count;
-    void *unused_ptr;
     u32 cursor_x;
     f32 cursor_alpha;
     u32 frame;
@@ -5583,7 +5527,6 @@ void sel_disp_magcard_data_message(s16 x, s16 y) {
     f32 t;
     f32 k;
     FontDrawPacket sprite;
-    f32 r;
     static const GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
 
     c = b = a = 1.0f;
@@ -6054,7 +5997,6 @@ void sel_disp_card_all_frame(void) {
     static const GXColor top_mirror_color = {0x16, 0x18, 0x46, 0xFF};
     static const GXColor bottom_color = {0x16, 0x18, 0x46, 0xFF};
     static const GXColor bottom_mirror_color = {0x16, 0x18, 0x46, 0xFF};
-    /* frame */
     packet = sprite_default_packet;
     zero = (0.0f);
     packet.image = (0x10000 - 26107);
@@ -6151,12 +6093,10 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     vsprintf(text, format, &args);
 #else
     va_list args;
-    u32 label_color;
     static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
     s32 width_units = (s32)row->value_width;
     f32 f;
     const char *label = row->label;
-    const char *format = row->format;
     va_start(args, row);
     vsprintf(text, format, args);
     va_end(args);
@@ -6242,11 +6182,8 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
     s32 y;
     s32 text_y;
     u32 vb4;
-    u32 t;
-    f32 unused_float_a;
     f32 half_uv;
     f32 unused_float_b;
-    f32 unused_float_c;
     f32 ratio;
     char buf[0x100];
     FontDrawPacket packet;
@@ -6996,13 +6933,13 @@ void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32
  else { dialog->panels[0].slide_timer=slide_timer; dialog->panels[1].slide_timer=slide_timer; }
  if (dialog->panels[0].message && dialog->panels[1].message) {
  if (dialog->panels[0].choice_state==1) {
- f32 c, t, k, d, s;
+ f32 c;
  c=FZ_CLAMP01((f32)dialog->panels[0].slide_timer/10.0f);
  dialog->panels[0].y=(s32)(121.0f+32.0f*(1.0f-c));
  dialog->panels[0].icon_y=(s32)(176.0f+32.0f*(1.0f-c));
  }
  if (dialog->panels[1].choice_state==1) {
- f32 c, t, k, d, s;
+ f32 c;
  c=FZ_CLAMP01((f32)dialog->panels[1].slide_timer/10.0f);
  dialog->panels[1].y=(s32)(232.0f-67.0f*(1.0f-c));
  dialog->panels[1].icon_y=(s32)(286.0f-67.0f*(1.0f-c));
@@ -7975,44 +7912,15 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     s32 balance;
     u32 time_ms;
     u32 packed_time;
-    u32 unused_local_a;
-    u32 unused_local_b;
-    f32 unused_local_c;
-    f32 unused_local_d;
     f32 footer_scale;
     void * footer_text;
     u8 time_class;
-    u32 unused_local_e;
     f32 text_width;
     void * no_data_text;
     void * bad_data_text;
     void * over_time_text;
     f32 max_width;
-    f32 unused_local_f;
-    u8 * unused_local_g;
-    f32 unused_local_h;
-    f32 unused_local_i;
-    f32 unused_local_j;
-    u32 unused_local_k;
-    u32 unused_local_l;
-    f32 unused_local_m;
-    u32 unused_local_n;
-    f64 unused_local_o;
-    f32 unused_local_p;
     s32 car_cell;
-    s32 unused_local_q;
-    f32 unused_local_r;
-    u32 unused_local_s;
-    f32 unused_local_t;
-    s32 unused_local_u;
-    u32 unused_local_v;
-    s32 unused_local_w;
-    u32 unused_local_x;
-    f32 unused_local_y;
-    u32 unused_local_z;
-    u32 unused_local_aa;
-    u32 unused_local_ab;
-    f32 unused_local_ac;
     FontDrawPacket packet;
     s16 loc_A;
     s16 index_in_cup;
@@ -8020,18 +7928,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     static const GXColor footer_rgba = {0xFF, 0x80, 0x00, 0x00};
     static const GXColor name_rgba = {0xFF, 0xFF, 0xFF, 0x00};
     static const GXColor password_rgba = {0xFF, 0xFF, 0xFF, 0x00};
-    /* frame */
     f32 pulse_alpha;
-    u8 * unused_local_ad;
-    f32 unused_local_ae;
-    u8 * unused_local_af;
-    int unused_local_ag;
-    int unused_local_ah;
-    int unused_local_ai;
-    int unused_local_aj;
-    u32 unused_local_ak;
-    int unused_local_al;
-    u32 unused_local_am;
     /* Slide-in offset. pilotpoint's pilotpoint_draw_password draws this same panel and moves
      * it by dx (needle: (346.0f + ...) - dx, emblem: 166.0f - dx). Here the
      * panel stays in place. */

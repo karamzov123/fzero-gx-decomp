@@ -1910,7 +1910,6 @@ void effect_draw_drift_ptcl(EffectObject *effect)
     f32 size;
     f32 scale;
     f32 len;
-    f32 dy;
     void *target;
 
     target = effect->model;
@@ -2496,7 +2495,6 @@ void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
     mathutil_mtxA_set_3x3_identity();
     mathutil_mtxA_scale_uniform((effect->scale / model->radius));
     in_frustum = test_sphere_in_frustum(&model->center, effect->scale);
-    scratch_word = in_frustum;
     if ((s32)in_frustum != 0) {
     scratch_word = effect->rot.z;
     mathutil_mtxA_rotate_z(scratch_word);
@@ -2803,7 +2801,6 @@ f32 effect_car_front_thunder_out_shape[15][2] = {
 
 void effect_draw_car_front_thunder_out(EffectObject *effect) {
     f32 red, green, blue;
-    u32 color;
     f32 *shape;
     FrontThunderOutVertex *tail3;
     FrontThunderOutVertex *tail2;
@@ -3405,8 +3402,6 @@ void effect_draw_car_spark(EffectObject *effect) {
     f32 red;
     f32 green;
     f32 blue;
-    f32 dx;
-    f32 dz;
     f32 dy;
     f32 len2;
     f32 alpha;
@@ -3450,7 +3445,7 @@ void effect_draw_car_spark(EffectObject *effect) {
         effect_extrapolate(&b.pos, &prev, &a.pos);
         mathutil_mtxA_from_identity();
         dist = mathutil_sqrt(mathutil_vec_distance_sq(&a.pos, &b.pos));
-        mid.x = 0.5f * ((dx = a.pos.x) + (dy = b.pos.y));
+        mid.x = 0.5f * (a.pos.x + (dy = b.pos.y));
         mid.y = 0.5f * (a.pos.y + dy);
         mid.z = 0.5f * (a.pos.z + b.pos.z);
         if (test_sphere_in_frustum(&mid, 0.5f * dist) != 0) {
@@ -3521,15 +3516,12 @@ void effect_update_car_thunder02(EffectObject *effect) {
 EffectObject *obj;
 s32 active=0;
 s32 key;
-u8 *p;
 s32 count;
-s32 j;
 struct {u32 a[12];} matrix;
 Vec3 offset;
 Triple pos;
 Vec3 rel;
 f32 z,y,x,t,f;
-f32 dx,dz,dy;
 EffectCarRestartView *car=effect->user_data;
 if(effect->per_type_state==1 && car->restart_timer!=0) {active=1; effect->timer++;}
 car_get_body_mtx(effect->car_index,&matrix);
@@ -3615,13 +3607,12 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
 Thunder02Effect *effect;
 s32 i;
 Thunder02Vertex *vout;
-u32 unused_word;
 f32 colorR,colorG,colorB;
 f32 intensity,bend,size,half_size;
 f64 tan_z,tan_y,tan_x;
 f64 attached_jitter;
 f32 end_tan_x,end_tan_y,end_tan_z,t,rand_z,rand_y,rand_x,jitter,base,random,radius,tan_len,gain,brightness;
-f32 span_len,curve_pos_x,curve_pos_y,curve_pos_z,end_dist,start_dist,lz;
+f32 span_len,curve_pos_x,curve_pos_y,curve_pos_z,end_dist,start_dist;
 u32 seed;
 ThunderModel *model; void *quad_model;
 Thunder02Vertex verts[16];
@@ -3633,7 +3624,6 @@ Vec3 car_pos;
 Vec3 curve_start, curve_end;
 f32 vec[3];
 GXColor rgba;
-Vec3 origin;
 uintptr_t curve_z,curve_y,curve_x;
 effect = node->owner;
 
@@ -4425,7 +4415,6 @@ void effect_draw_car_hitmark(HitmarkEffect *effect) {
     f32 scale;
     f32 b;
     f32 intensity;
-    GXColor color;
     HitmarkQuad light;
 
     obj = effect->obj;
@@ -4721,7 +4710,7 @@ f32 size;
 f32 radius;
 f32 len;
 f32 s;
-f32 dx, dz, dy;
+f32 dx, dy;
 f32 ox, oy;
 BackgroundQuad param;
 Vec3 end;
@@ -6633,12 +6622,12 @@ static inline f32 effect_mul(f32 v, f32 k) {
 void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     s16 angle_y;
     s16 car_index;
-    f32 unused_float, offset_len, old_scale, random;
+    f32 offset_len, old_scale, random;
     u8 count;
     f32 speed_factor;
     f32 velocity_factor;
     f32 size_factor;
-    f32 random_z, random_y, random_x;
+    f32 random_x;
     EffectObject effect;
     struct { u32 a[12]; } mtx;
     Vec3 spawn_pos;
@@ -6687,7 +6676,6 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         f32 pz, py, px;
         f32 randvz;
         f32 spread = 0.4f;
-        f32 rvz, rvy, rvx;
         effect.car_index = ctrl->car_index;
         effect.type = 29;
         effect.view_count_mask = 0xFFFF;

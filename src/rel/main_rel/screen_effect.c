@@ -474,10 +474,6 @@ void *screen_effect_draw(ScreenEffect *effect)
     f32 w;
 
 
-    step = 0;
-    flag = 0;
-    i = 0;
-    id = 0;
 
 
     { const GXColor initial = {0xFF,0xFF,0xFF,0xFF}; white_or_kcolor = initial; }
@@ -1626,7 +1622,6 @@ void screen_effect_free_all(void) {
     u8 i;
     ScreenEffect *entry;
 
-    entry = screen_effects;
     for (i = 0; i < 8; i++) {
         entry = &screen_effects[i];
         if (entry->mode != 0) {

@@ -897,7 +897,6 @@ void SndUpdate(void) {
     u32 msg;
     s32 r;
     s32 active;
-    u16 count;
     u8 type;
 
     if (sndState->ready != 1) {

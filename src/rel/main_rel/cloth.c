@@ -362,7 +362,6 @@ void cloth_build_mesh(void *model) {
     u32 total_links;
     f32 row_y;
     uintptr_t next_node;
-    uintptr_t links;
     f32 link_unit;
     uintptr_t column_node;
     uintptr_t column_node_index;
@@ -398,7 +397,6 @@ void cloth_build_mesh(void *model) {
             }
             if ((found_index + 0x10000U) != 65535) {
                 found_node = nodes + found_index * 68;
-                scratch_word = ((CasNode *)found_node)->vertex_count << 1;
                 ((CasNode *)found_node)->vertex_indices[((CasNode *)found_node)->vertex_count] = vertex_index_or_node;
                 ((CasNode *)((u8 *)cloth_nodes + found_index * 68))->vertex_count++;
             } else {

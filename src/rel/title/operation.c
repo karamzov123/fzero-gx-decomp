@@ -524,11 +524,11 @@ void license_card_race_setup(void *race_state) {
 }
 
 void operation_race_exit(void) {
-    u32 race_heap, previous_heap, replaced_heap;
+    u32 race_heap, previous_heap;
     race_heap = game_get_race_heap();
     previous_heap = OSSetCurrentHeap(race_heap);
     bitmap_free(148);
-    replaced_heap = OSSetCurrentHeap(previous_heap);
+    OSSetCurrentHeap(previous_heap);
     operation_watch_exit();
 }
 

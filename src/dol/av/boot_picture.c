@@ -70,7 +70,6 @@ void boot_picture_show(void) {
 }
 
 void boot_picture_init_tex_obj(uintptr_t tex_obj) {
-    u32 unused_word;
     GXInitTexObj((void *)tex_obj, boot_picture_image_ptr, 640, 480, 14, 0, 0, 0);
     GXInvalidateTexAll();
 }

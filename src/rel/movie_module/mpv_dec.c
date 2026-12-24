@@ -212,7 +212,6 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         context->chunk_bit_offset, &words, &bits, &next_bits, &bit_offset);
     for (;;) {
         int old_index;
-        s16 descriptor;
         peek = bits;
         peek = peek >> 9;
         if (bit_offset > 9) {
