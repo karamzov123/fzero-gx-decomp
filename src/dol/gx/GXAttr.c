@@ -382,15 +382,15 @@ void __GXSetVAT(void) {
 
     for (i = 0; i < 8; i++) {
         if (gx->dirtyVAT & (1 << (u8)i)) {
-            GXWGFifo.u8 = 8;
-            GXWGFifo.u8 = i | 0x70;
-            GXWGFifo.u32 = gx->vatA[i];
-            GXWGFifo.u8 = 8;
-            GXWGFifo.u8 = i | 0x80;
-            GXWGFifo.u32 = gx->vatB[i];
-            GXWGFifo.u8 = 8;
-            GXWGFifo.u8 = i | 0x90;
-            GXWGFifo.u32 = gx->vatC[i];
+            GX_WRITE_U8(8);
+            GX_WRITE_U8(i | 0x70);
+            GX_WRITE_U32(gx->vatA[i]);
+            GX_WRITE_U8(8);
+            GX_WRITE_U8(i | 0x80);
+            GX_WRITE_U32(gx->vatB[i]);
+            GX_WRITE_U8(8);
+            GX_WRITE_U8(i | 0x90);
+            GX_WRITE_U32(gx->vatC[i]);
         }
     }
     gx->dirtyVAT = 0;
@@ -514,9 +514,9 @@ void GXSetArray(GXAttr attr, void *base_ptr, u8 stride) {
     phyAddr = (uintptr_t)base_ptr & 0x3FFFFFFF;
     do {
         long regAddr;
-        GXWGFifo.u8 = (u8)(8);
-        GXWGFifo.u8 = (u8)(cpAttr | GX_BP_REG_SETMODE0_TEX4);
-        GXWGFifo.u32 = (u32)(phyAddr);
+        GX_WRITE_U8(8);
+        GX_WRITE_U8(cpAttr | GX_BP_REG_SETMODE0_TEX4);
+        GX_WRITE_U32(phyAddr);
         regAddr = cpAttr - 12;
         if (regAddr >= 0 && regAddr < 4) {
             gx->indexBase[regAddr] = phyAddr;
@@ -524,9 +524,9 @@ void GXSetArray(GXAttr attr, void *base_ptr, u8 stride) {
     } while (0);
     do {
         long regAddr;
-        GXWGFifo.u8 = (u8)(8);
-        GXWGFifo.u8 = (u8)(cpAttr | GX_BP_REG_SETIMAGE2_TEX4);
-        GXWGFifo.u32 = (u32)(stride);
+        GX_WRITE_U8(8);
+        GX_WRITE_U8(cpAttr | GX_BP_REG_SETIMAGE2_TEX4);
+        GX_WRITE_U32(stride);
         regAddr = cpAttr - 12;
         if (regAddr >= 0 && regAddr < 4) {
             gx->indexStride[regAddr] = stride;
@@ -537,7 +537,7 @@ void GXSetArray(GXAttr attr, void *base_ptr, u8 stride) {
 // Hardware FIFO register is intentionally volatile.
 
 void GXInvalidateVtxCache(void) {
-    GXWGFifo.u8 = 0x48;
+    GX_WRITE_U8(0x48);
 }
 
 void __GXSetMatrixIndex(GXAttr index);

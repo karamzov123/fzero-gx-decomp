@@ -5888,12 +5888,12 @@ void coli_draw_no_road(void *self, void *frame, f32 t) {
 /* fzgx:end coli_draw_no_road */
 
 /* fzgx:begin coli_draw_road_line */
-#define GX_FIFO (*(volatile f32 *)GX_FIFO_BASE)  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+#include "dolphin/gx.h"
 
 static inline void gx_pos3(f32 x, f32 y, f32 z) {
-    GX_FIFO = x;
-    GX_FIFO = y;
-    GX_FIFO = z;
+    GX_WRITE_ALIASED_F32(x);
+    GX_WRITE_ALIASED_F32(y);
+    GX_WRITE_ALIASED_F32(z);
 }
 
 void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
@@ -5935,12 +5935,12 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     GXBegin(0xb0, 0, 2);
-    GX_FIFO = a.x;
-    GX_FIFO = a.y;
-    GX_FIFO = a.z;
-    GX_FIFO = b.x;
-    GX_FIFO = b.y;
-    GX_FIFO = b.z;
+    GX_WRITE_ALIASED_F32(a.x);
+    GX_WRITE_ALIASED_F32(a.y);
+    GX_WRITE_ALIASED_F32(a.z);
+    GX_WRITE_ALIASED_F32(b.x);
+    GX_WRITE_ALIASED_F32(b.y);
+    GX_WRITE_ALIASED_F32(b.z);
     if (hasLeft) {
         GXBegin(0xb0, 0, 2);
         gx_pos3(c.x, c.y, c.z);
@@ -5953,7 +5953,6 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
     }
     mathutil_mtxA_pop();
 }
-#undef GX_FIFO
 /* fzgx:end coli_draw_road_line */
 
 /* fzgx:begin coli_draw_flat_road */

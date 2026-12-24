@@ -1596,7 +1596,11 @@ extern void *__piReg;
 #define OSPhysicalToCached(paddr) ((void *)((u32)(paddr) + 0x80000000)) /* fzgx-allow: A1 the cached main-memory window */
 #define OSUncachedToPhysical(addr) ((u32)(addr) - 0xC0000000) /* fzgx-allow: A1 uncached window base */
 #define OSPhysicalToUncached(paddr) ((void *)(0xC0000000 + (u32)(paddr))) /* fzgx-allow: A1 uncached window base */
+#ifdef __MWERKS__
 #define GXCOLOR_AS_U32(color) (*(u32 *)&(color))
+#else
+#define GXCOLOR_AS_U32(color) ((u32)(color).r << 24 | (u32)(color).g << 16 | (u32)(color).b << 8 | (u32)(color).a)
+#endif
 
 #define _GX_TF_ZTF 0x10 /* texture format flag: Z texture */
 #define GX_TEX_DISABLE 0x100 /* texture map flag: lookup disabled */

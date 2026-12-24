@@ -1,5 +1,6 @@
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
+#include "dolphin/gx.h"
 #include "dolphin/gx/GXFunc.h"
 #include "sdk_addresses.h"
 
@@ -72,13 +73,6 @@ typedef struct PerfFrame {
     u32 cacheMissCycles;
 } PerfFrame;
 
-typedef union PerfWGPipe {
-    u8 U8;
-    u16 U16;
-    u32 U32;
-    f32 F32;
-} PerfWGPipe;
-
 PerfLines perf_draw_grid_lines = {
     {0.0f, 0.0f, 0.0f}, 10.0f,
     {0.0f, 0.0f}, 616.0f, 0.0f, 616.0f, 0.0f, 616.0f, 10.0f,
@@ -149,12 +143,9 @@ extern void GXSetLineWidth(u8 width, u32 texOffsets);
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */
 u32 __OSBusClock AT_ADDRESS(0x80000000 + 0xF8);
 u32 __OSCoreClock AT_ADDRESS(0x80000000 + 0xFC);
-/* fzgx-allow: A1 SDK absolute-addressed GX write-gather pipe */
-volatile PerfWGPipe __GXWGFifo AT_ADDRESS(FZGX_ADDR_GXFIFO);
 #else
 extern u32 __OSBusClock;
 extern u32 __OSCoreClock;
-extern volatile PerfWGPipe __GXWGFifo; /* fzgx-allow: S2 hardware GX write-gather pipe register */
 #endif
 
 void __PERFDrawInit(void (*callback)(void)) {
@@ -231,18 +222,18 @@ static inline f32 FabsInline(f32 x) {
     do {                                      \
         GXSetChanMatColor(4, color);                \
         GXBegin(128, 0, 4);               \
-        __GXWGFifo.F32 = (x1);                \
-        __GXWGFifo.F32 = (y1);                \
-        __GXWGFifo.F32 = -1.0f;        \
-        __GXWGFifo.F32 = (x1);                \
-        __GXWGFifo.F32 = (y2);                \
-        __GXWGFifo.F32 = -1.0f;        \
-        __GXWGFifo.F32 = (x2);                \
-        __GXWGFifo.F32 = (y2);                \
-        __GXWGFifo.F32 = -1.0f;        \
-        __GXWGFifo.F32 = (x2);                \
-        __GXWGFifo.F32 = (y1);                \
-        __GXWGFifo.F32 = -1.0f;        \
+        GX_WRITE_F32(x1);                \
+        GX_WRITE_F32(y1);                \
+        GX_WRITE_F32(-1.0f);        \
+        GX_WRITE_F32(x1);                \
+        GX_WRITE_F32(y2);                \
+        GX_WRITE_F32(-1.0f);        \
+        GX_WRITE_F32(x2);                \
+        GX_WRITE_F32(y2);                \
+        GX_WRITE_F32(-1.0f);        \
+        GX_WRITE_F32(x2);                \
+        GX_WRITE_F32(y1);                \
+        GX_WRITE_F32(-1.0f);        \
     } while (0)
 
 void DrawBWBar(PerfEntry *s) {
@@ -349,18 +340,18 @@ void DrawBWBar(PerfEntry *s) {
         GXSetChanMatColor(4, perf_draw_cpu_time_color);
         GXBegin(128, 0, 4);
         height = (50.0f * (f32)missCycles) / (f32)interval;
-        __GXWGFifo.F32 = x1;
-        __GXWGFifo.F32 = (50.0f + lastY) - height;
-        __GXWGFifo.F32 = -1.0f;
-        __GXWGFifo.F32 = x1;
-        __GXWGFifo.F32 = 50.0f + lastY;
-        __GXWGFifo.F32 = -1.0f;
-        __GXWGFifo.F32 = x2;
-        __GXWGFifo.F32 = 50.0f + lastY;
-        __GXWGFifo.F32 = -1.0f;
-        __GXWGFifo.F32 = x2;
-        __GXWGFifo.F32 = (50.0f + lastY) - height;
-        __GXWGFifo.F32 = -1.0f;
+        GX_WRITE_F32(x1);
+        GX_WRITE_F32((50.0f + lastY) - height);
+        GX_WRITE_F32(-1.0f);
+        GX_WRITE_F32(x1);
+        GX_WRITE_F32(50.0f + lastY);
+        GX_WRITE_F32(-1.0f);
+        GX_WRITE_F32(x2);
+        GX_WRITE_F32(50.0f + lastY);
+        GX_WRITE_F32(-1.0f);
+        GX_WRITE_F32(x2);
+        GX_WRITE_F32((50.0f + lastY) - height);
+        GX_WRITE_F32(-1.0f);
     }
 
     rasclocks = s->rasClocks[1] - s->rasClocks[0];
@@ -477,9 +468,9 @@ void DrawKey(void) {
 }
 
 static inline void position(f32 x, f32 y, f32 z) {
-    __GXWGFifo.F32 = x;
-    __GXWGFifo.F32 = y;
-    __GXWGFifo.F32 = z;
+    GX_WRITE_F32(x);
+    GX_WRITE_F32(y);
+    GX_WRITE_F32(z);
 }
 
 #define DATA(n) (*(f32 *)(grid_data + (n)))

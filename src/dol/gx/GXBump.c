@@ -205,7 +205,7 @@ void __GXSetIndirectMask(u32 mask) {
 #endif
 
 void __GXFlushTextureState(void) {
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = gx->bpMask;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(gx->bpMask);
     gx->bpSentNot = 0;
 }

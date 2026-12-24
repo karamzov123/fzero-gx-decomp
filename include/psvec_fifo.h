@@ -99,27 +99,29 @@ static inline void WriteLightObjPS(const register void *src, register volatile v
 
 #else
 
-/* Other compilers (ports): the same words, in order, to the write-gather port at dest. */
-static inline void psvec_fifo_floats_(const f32 *s, int n, volatile void *dest) {
+/* Other compilers (ports): the same words, in order, through GX_WRITE_*; dest is only the port's address. */
+#include "dolphin/gx.h"
+
+static inline void psvec_fifo_floats_(const f32 *s, int n) {
     int i;
-    for (i = 0; i < n; i++) *(volatile f32 *)dest = s[i];
+    for (i = 0; i < n; i++) GX_WRITE_F32(s[i]);
 }
-static inline void WriteMTXPS4x3(const void *mtx, volatile void *dest) { psvec_fifo_floats_((const f32 *)mtx, 12, dest); }
-static inline void WriteMTXPS4x2(const void *mtx, volatile void *dest) { psvec_fifo_floats_((const f32 *)mtx, 8, dest); }
-static inline void WriteMTXPS3x3from3x4(const void *mtx, volatile void *dest) {
-    const f32 *m = (const f32 *)mtx;
-    psvec_fifo_floats_(m + 0, 3, dest);
-    psvec_fifo_floats_(m + 4, 3, dest);
-    psvec_fifo_floats_(m + 8, 3, dest);
+static inline void psvec_fifo_3x3from3x4_(const f32 *m) {
+    psvec_fifo_floats_(m + 0, 3);
+    psvec_fifo_floats_(m + 4, 3);
+    psvec_fifo_floats_(m + 8, 3);
 }
-static inline void WriteLightObjPS(const void *src, volatile void *dest) {
-    u32 color = *(const u32 *)((const u8 *)src + 12);
-    *(volatile u32 *)dest = 0;
-    *(volatile u32 *)dest = 0;
-    *(volatile u32 *)dest = 0;
-    *(volatile u32 *)dest = color;
-    psvec_fifo_floats_((const f32 *)((const u8 *)src + 16), 12, dest);
+static inline void psvec_fifo_light_(const u8 *src) {
+    GX_WRITE_U32(0);
+    GX_WRITE_U32(0);
+    GX_WRITE_U32(0);
+    GX_WRITE_U32(*(const u32 *)(src + 12));
+    psvec_fifo_floats_((const f32 *)(src + 16), 12);
 }
+#define WriteMTXPS4x3(mtx, dest) psvec_fifo_floats_((const f32 *)(mtx), 12)
+#define WriteMTXPS4x2(mtx, dest) psvec_fifo_floats_((const f32 *)(mtx), 8)
+#define WriteMTXPS3x3from3x4(mtx, dest) psvec_fifo_3x3from3x4_((const f32 *)(mtx))
+#define WriteLightObjPS(src, dest) psvec_fifo_light_((const u8 *)(src))
 
 #endif  /* __MWERKS__ */
 

@@ -2493,10 +2493,8 @@ void OperationCardDisp(void) {
     restore_perspective();
 }
 
-/* Game code writes the pipe through a pointer, which can alias other memory: retail reloads
-   the z constant for every vertex, which the named GXWGFifo object would let the compiler skip. */
-#define GX_PIPE (*(volatile PPCWGPipe *)GX_FIFO_BASE)  /* volatile: hardware port */
-#define GXPosition3f32(x, y, z) (GX_PIPE.f32 = (x), GX_PIPE.f32 = (y), GX_PIPE.f32 = (z))
+/* Retail reloads the z constant for every vertex. */
+#define GXPosition3f32(x, y, z) (GX_WRITE_ALIASED_F32(x), GX_WRITE_ALIASED_F32(y), GX_WRITE_ALIASED_F32(z))
 
 void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXColor c;

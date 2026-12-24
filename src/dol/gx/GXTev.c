@@ -28,16 +28,16 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     tevReg = gx->tevc[stage];
     tevReg = (*color & ~0xFF000000) | (tevReg & 0xFF000000);
     do {
-        GXWGFifo.u8 = (u8)(0x61);
-        GXWGFifo.u32 = (u32)(tevReg);
+        GX_WRITE_U8(0x61);
+        GX_WRITE_U32(tevReg);
         ;
     } while (0);
     gx->tevc[stage] = tevReg;
     tevReg = gx->teva[stage];
     tevReg = (*alpha & ~0xFF00000F) | (tevReg & 0xFF00000F);
     do {
-        GXWGFifo.u8 = (u8)(0x61);
-        GXWGFifo.u32 = (u32)(tevReg);
+        GX_WRITE_U8(0x61);
+        GX_WRITE_U32(tevReg);
         ;
     } while (0);
     gx->teva[stage] = tevReg;
@@ -49,11 +49,11 @@ void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->tevc[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 4, 12, a);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GX_WRITE_ALIASED_U8(0x61);
     SET_REG_FIELD_RLWIMI(reg, 4, 8, b);
     SET_REG_FIELD_RLWIMI(reg, 4, 4, c);
     SET_REG_FIELD_RLWIMI(reg, 4, 0, d);
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GX_WRITE_ALIASED_U32(reg);
     gx->tevc[stage] = reg;
     gx->bpSentNot = 0;
 }

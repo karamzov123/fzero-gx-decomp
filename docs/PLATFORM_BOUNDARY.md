@@ -24,6 +24,20 @@ resolve, not that the game runs: it has never been run whole on a host (see "Wha
 | C library | `sqrtf` `fmaf` | host branches of `msl/math.h` and the fused-multiply helpers | Link libm. |
 | Never called | `ADXSTM_GetNumSctIbuf` | `ADXT_GetIbufRemainTime` in `adx_tlk.c`, which the original linker removed | A body that is never reached, or drop the caller. |
 
+## Graphics that does not pass through the write macros
+
+On a host every write to the FIFO calls `GXPortWrite`. `tools/consolidate/hostgx.py` puts a recorder there, runs the GX library and
+the drawing code of sprites, glyphs, models and performance bars on synthetic data, and decodes the commands; no picture has been drawn
+from them. A port has to handle these apart:
+
+| Where | What it does |
+|---|---|
+| `av_disp_call_display_list`, `GXCallDisplayList`, `GXSetArray`, `GXLoadTexObj`, `GXCopyDisp`, `GXCopyTex` | Send an address in the command, 32 bits or fewer: a 64-bit pointer does not survive. Models call lists stored in their files. |
+| `GXBeginDisplayList`, `GXEndDisplayList` | Redirect the FIFO with processor interface registers and read the list's size from them (`avdisp.c`, skinned models) |
+| `GXInit.c`, `GXFifo.c`, `GXMisc.c`, `GXPerf.c` | Read and write the command, pixel, memory and processor interface registers at 0xCC000000 to 0xCC003FFF |
+| `GXPeekARGB`, `GXPeekZ` (`enemy_ctrl_c.c`, `background_c.c`) | Read the frame buffer through the window at 0xC8000000 |
+| Display lists, vertex arrays and textures in files | The graphics processor reads them itself, big-endian: the recorder never sees them |
+
 ## Declarations that still differ
 
 `hostlink.py --types` lists the symbols that two files declare with different types; `proto_pairs.py` lists prototypes that are written
@@ -102,6 +116,13 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 |---|---|---|
 | `accessory_create_for_rob` (`accessory.c`) | Uses the accessory after the pool returned NULL | Skip when the pool is full |
 | `car_load_data` (`car.c`) | `texture` is unset when no texture file was found | Start it at NULL and test it |
+| `av_disp_draw_model_translucent` (`avdisp.c`) | On a skinned model it draws the opaque materials' strips with the translucent materials | Step over the opaque materials' strips first |
+| `av_disp_draw_effective_material` (`avdisp.c`) | When the draw callback skips a material, the next one draws the skipped one's strips | Advance `list` on that path too |
+| `av_material_setup` (`avmaterial.c`) | With both a multiply and an add colour, a material with one more stage than the last loses the multiply colour | Store the stage in `addStage` |
+| `av_material_append_texture_layers` (`avmaterial.c`) | A layer without a texture object also drops the layers after it | Advance `index` on that path |
+| `gxutil_set_fog` (`gxutil.c`) | Set while fog is off, it turns fog on, and `gxutil_set_fog_enable(0)` then does nothing | Note the fog kind in `fog_reg` |
+| `gxutil_get_vertex_size` (`gxutil.c`) | Counts 4 bytes for the fourth texture coordinate of vertex format 1, which has 8; the game asks only for format 0 | Correct the size table |
+| `TEXSprPut_Sub` (`font.c`) | Colour plus added colour wraps above 255; `sprite_draw_quad` limits it | Limit it to 255 |
 | `memcard_draw` (`memcard.c`) | With both slots selected it reads `memcard_slots[2]` and follows `work` untested | Test the slot and `work` |
 | `sample_lz_decode_impl` (`sample/_prolog.c`) | Returns the address of its own local | Return the value |
 | `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |

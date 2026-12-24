@@ -5034,11 +5034,11 @@ center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
  mathutil_sin_cos((i*65536/20),&sc);
-GXWGFifo.f32=center+(radius*sc.c);
+GX_WRITE_F32(center+(radius*sc.c));
 y1=center+(radius*sc.s);
 y2=center+(middle*sc.s);
-GXWGFifo.f32=y1;
-GXWGFifo.f32=0.0f;
+GX_WRITE_F32(y1);
+GX_WRITE_F32(0.0f);
 GXColor4u8(0, 0, 0, inneralpha);
 GXPosition3f32(center+(middle*sc.c), y2, 0.0f);
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
@@ -5048,11 +5048,11 @@ center=0.0f;
 
 for(i=0;i<=20;i++){
 mathutil_sin_cos((i*65536/20),&sc);
-GXWGFifo.f32=center+(middle*sc.c);
+GX_WRITE_F32(center+(middle*sc.c));
 y1=center+(middle*sc.s);
 y2=center+(outer*sc.s);
-GXWGFifo.f32=y1;
-GXWGFifo.f32=0.0f;
+GX_WRITE_F32(y1);
+GX_WRITE_F32(0.0f);
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
 GXPosition3f32(center+(outer*sc.c), y2, 0.0f);
 GXColor4u8(0, 0, 0, (endalpha & 0xFF));

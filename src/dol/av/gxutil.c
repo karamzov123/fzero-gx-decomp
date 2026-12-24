@@ -210,8 +210,8 @@ static inline void WriteBPReg(u32 value) {
     gx->bpSentNot = 0;
     WAIT_GATHER_PIPE();
     command = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.u8 = command;
-    GXWGFifo.u32 = value;
+    GX_WRITE_U8(command);
+    GX_WRITE_U32(value);
     WAIT_GATHER_PIPE();
 }
 
@@ -455,16 +455,16 @@ void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) {
     const f32 *m = matrix;
     s32 i;
 
-    GXWGFifo.u8 = 0x10;
-    GXWGFifo.u32 = 0xB0000 | (id * 12);
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0xB0000 | (id * 12));
     for (i = 0; i < 12; i++) {
-        GXWGFifo.f32 = m[i];
+        GX_WRITE_F32(m[i]);
     }
-    GXWGFifo.u8 = 0x10;
-    GXWGFifo.u32 = 0x80400 + id * 9;
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0x80400 + id * 9);
     for (i = 0; i < 12; i++) {
         if (i % 4 != 3) {
-            GXWGFifo.f32 = m[i];
+            GX_WRITE_F32(m[i]);
         }
     }
 }
@@ -534,31 +534,47 @@ void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, 0
 
 void gxutil_set_mat_color0(GXStateColor color) {
     u32 value = *(u32 *)&color;
+#ifdef __MWERKS__
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
+#endif
 
     if (*(u32 *)&gxutil_state.mat_color0 == value) {
         return;
     }
     *(u32 *)&gxutil_state.mat_color0 = value;
     WAIT_GATHER_PIPE();
+#ifdef __MWERKS__
     fifo->u8 = 0x10;
     fifo->u32 = 0x100C;
     fifo->u32 = value;
+#else
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0x100C);
+    GX_WRITE_U32(GXCOLOR_AS_U32(color));
+#endif
     WAIT_GATHER_PIPE();
 }
 
 void gxutil_set_amb_color0(GXStateColor color) {
     u32 value = *(u32 *)&color;
+#ifdef __MWERKS__
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
+#endif
 
     if (*(u32 *)&gxutil_state.amb_color0 == value) {
         return;
     }
     *(u32 *)&gxutil_state.amb_color0 = value;
     WAIT_GATHER_PIPE();
+#ifdef __MWERKS__
     fifo->u8 = 0x10;
     fifo->u32 = 0x100A;
     fifo->u32 = value;
+#else
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0x100A);
+    GX_WRITE_U32(GXCOLOR_AS_U32(color));
+#endif
     WAIT_GATHER_PIPE();
 }
 

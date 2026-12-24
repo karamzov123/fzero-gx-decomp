@@ -149,8 +149,8 @@ void GXSetColorUpdate(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 3, enable);
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = reg;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(reg);
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -159,8 +159,8 @@ void GXSetAlphaUpdate(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 4, enable);
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = reg;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(reg);
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -169,10 +169,10 @@ void GXSetZMode(u8 compare_enable, s32 func, u8 update_enable) {
     u32 reg = gx->zmode;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 0, compare_enable);
-    GXWGFifo.u8 = 0x61;
+    GX_WRITE_U8(0x61);
     SET_REG_FIELD_RLWIMI(reg, 3, 1, func);
     SET_REG_FIELD_RLWIMI(reg, 1, 4, update_enable);
-    GXWGFifo.u32 = reg;
+    GX_WRITE_U32(reg);
     gx->zmode = reg;
     gx->bpSentNot = 0;
 }
@@ -219,8 +219,8 @@ void GXSetDither(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 2, enable);
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = reg;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(reg);
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -230,8 +230,8 @@ void GXSetDstAlpha(u8 enable, u8 alpha) {
 
     SET_REG_FIELD_RLWIMI(reg, 8, 0, alpha);
     SET_REG_FIELD_RLWIMI(reg, 1, 8, enable);
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = reg;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(reg);
     gx->cmode1 = reg;
     gx->bpSentNot = 0;
 }

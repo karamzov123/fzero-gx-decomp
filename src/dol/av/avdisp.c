@@ -8,7 +8,7 @@
 #include "version.h"
 #include "dolphin/hw_regs.h"
 #ifndef __MWERKS__
-#include "dolphin/gx.h" /* GXWGFifo, for the C forms of the asm kernels */
+#include "dolphin/gx.h" /* GX_WRITE_*, for the C forms of the asm kernels */
 #endif
 #include "dolphin/gx/GXPriv.h"
 #include "game/vec3.h"
@@ -480,9 +480,9 @@ asm void av_disp_call_display_list(void *list, u32 size) {
 #else
 /* GX_CALL_DISPLAY_LIST. The command holds a 32-bit address: a port replaces this call. */
 void av_disp_call_display_list(void *list, u32 size) {
-    GXWGFifo.u8 = 0x40;
-    GXWGFifo.u32 = (u32)(uintptr_t)list;
-    GXWGFifo.u32 = size;
+    GX_WRITE_U8(0x40);
+    GX_WRITE_U32((u32)(uintptr_t)list);
+    GX_WRITE_U32(size);
 }
 #endif
 
@@ -791,6 +791,13 @@ skip_texcoord2:
     blr
 }
 #else
+/* A vertex colour is four bytes, not a word of the machine's byte order. */
+static inline void write_vertex_color(const u8 *rgba) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) GX_WRITE_U8(rgba[i]);
+}
+
 /* Draws triangle strips of skinned vertices: a vertex count, then byte offsets. */
 void av_disp_draw_strips_offset32(u32 attributes, void *vertices, void *list, u32 count) {
     const u32 *in = list;
@@ -800,18 +807,18 @@ void av_disp_draw_strips_offset32(u32 attributes, void *vertices, void *list, u3
         s32 n = *in++;
 
         left -= n + 1;
-        GXWGFifo.u8 = 0x98;
-        GXWGFifo.u16 = n;
+        GX_WRITE_U8(0x98);
+        GX_WRITE_U16(n);
         do {
             const f32 *v = (const f32 *)((u8 *)vertices + *in++);
             s32 i;
 
-            for (i = 0; i < 6; i++) GXWGFifo.f32 = v[i];
-            if (attributes & 0x800) GXWGFifo.u32 = *(const u32 *)&v[12];
+            for (i = 0; i < 6; i++) GX_WRITE_F32(v[i]);
+            if (attributes & 0x800) write_vertex_color((const u8 *)&v[12]);
             for (i = 0; i < 3; i++) {
                 if (attributes & (0x2000 << i)) {
-                    GXWGFifo.f32 = v[6 + 2 * i];
-                    GXWGFifo.f32 = v[7 + 2 * i];
+                    GX_WRITE_F32(v[6 + 2 * i]);
+                    GX_WRITE_F32(v[7 + 2 * i]);
                 }
             }
         } while (--n > 0);
@@ -867,7 +874,7 @@ skip_texcoord2:
     blr
 }
 #else
-/* The same with 16-bit counts and offsets, positions only and packed texture coordinates. */
+/* The same with 16-bit counts and offsets, and packed (s16) positions, normals and texture coordinates. */
 void av_disp_draw_strips_offset16(u32 attributes, void *vertices, void *list, u32 count) {
     const u16 *in = list;
     s32 left = count;
@@ -876,16 +883,19 @@ void av_disp_draw_strips_offset16(u32 attributes, void *vertices, void *list, u3
         s32 n = *in++;
 
         left -= n + 1;
-        GXWGFifo.u8 = 0x99;
-        GXWGFifo.u16 = n;
+        GX_WRITE_U8(0x99);
+        GX_WRITE_U16(n);
         do {
-            const u32 *v = (const u32 *)((u8 *)vertices + *in++);
+            const u16 *v = (const u16 *)((u8 *)vertices + *in++);
             s32 i;
 
-            for (i = 0; i < 3; i++) GXWGFifo.u32 = v[i];
-            if (attributes & 0x1000) GXWGFifo.u32 = v[12];
+            for (i = 0; i < 6; i++) GX_WRITE_U16(v[i]);
+            if (attributes & 0x1000) write_vertex_color((const u8 *)&v[24]);
             for (i = 0; i < 3; i++) {
-                if (attributes & (0x2000 << i)) GXWGFifo.u32 = v[3 + i];
+                if (attributes & (0x2000 << i)) {
+                    GX_WRITE_U16(v[6 + 2 * i]);
+                    GX_WRITE_U16(v[7 + 2 * i]);
+                }
             }
         } while (--n > 0);
     } while (left > 0);
@@ -994,8 +1004,8 @@ asm void av_disp_write_bp_reg(u32 value) {
 }
 #else
 void av_disp_write_bp_reg(u32 value) {
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = value;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(value);
 }
 #endif
 
