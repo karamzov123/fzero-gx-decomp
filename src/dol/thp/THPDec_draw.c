@@ -1,6 +1,7 @@
 #include "types.h"
 #include "msl/string.h"
 #include "gqr.h"
+#include "thp_decoder.h"
 
 typedef struct JpegInfo {
     u16 width;
@@ -13,56 +14,6 @@ typedef struct JpegInfoWH {
     u16 height;
     u32 format;
 } JpegInfoWH;
-
-typedef struct ThpComp {
-    u32 width;
-    u32 height;
-    u8 *base;
-    u8 *dest;
-    u32 hs;
-    u32 vs;
-    u8 pad_18[0x11];
-    u8 nextHSamp;
-    u8 nextVSamp;
-    u8 pad_2B[0x5];
-} ThpComp;
-
-typedef struct THPDecoder {
-    u8 pad_0[0x400];
-    u8 *ptr;
-    u8 *scan;
-    u16 width;
-    u16 height;
-    u16 cleared_half_a;
-    u16 cleared_half_b;
-    u8 pad_410[0x4];
-    u32 bitPos;
-    u8 validHuffmanTabs;
-    u8 validQuantTabs;
-    u8 maxH;
-    u8 maxV;
-    u8 numComp;
-    u8 cleared_byte;
-    u8 restartEnabled;
-    u8 format;
-    u8 pad_420[0x330];
-    u8 *blocks[16];
-    u8 pad_790[0x10];
-    u16 mcux;
-    u8 pad_7A2[0x4];
-    u16 mcuRow;
-    u16 mcuHeight;
-    u16 outputY;
-    u16 linesDone;
-    u16 restart;
-    u16 restartLeft;
-    u8 pad_7B2[0x2];
-    u8 *heap;
-    u32 gqr2;
-    u32 gqr5;
-    u32 gqr6;
-    u32 gqr7;
-} THPDecoder;
 
 typedef struct JpegCtx {
     u8 *data;
@@ -105,8 +56,6 @@ extern void JpegDecConvRow422ToYUY2(u8 *out, u8 *y, u8 *u, u8 *v, u32 width);
 extern void JpegDecConvTileRow444ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha);
 extern void JpegDecConvTileRow422ToRGBA8(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-
-#define DEC_COMP(dec) ((ThpComp *)((u8 *)(dec) + 0x6C8))
 
 int JpegDecReadInfo(u8 *data, JpegInfo *info) {
     u8 hsamp[4];
@@ -183,7 +132,7 @@ static inline void JpegDecInit(THPDecoder *dec) {
 
     memset(dec, 0, sizeof(THPDecoder));
     dec->heap = (u8 *)dec;
-    dec->heap += 0x7E0;
+    dec->heap += (sizeof(THPDecoder) + 0x1F) & ~0x1F;
     dec->ptr = dec->scan;
     dec->bitPos = 0x21;
     dec->outputY = 0;
@@ -353,14 +302,14 @@ void JpegDecDecodeYUY2(JpegCtx *handle, u8 *dst, u32 width, u32 height) {
     if (h > height) {
         h = height;
     }
-    hraw = dec->maxH - DEC_COMP(dec)[0].nextHSamp;
-    vraw = dec->maxV - DEC_COMP(dec)[0].nextVSamp;
-    ystride = DEC_COMP(dec)[0].width;
-    cstride = DEC_COMP(dec)[1].width;
+    hraw = dec->maxH - dec->comps[1].h;
+    vraw = dec->maxV - dec->comps[1].v;
+    ystride = dec->comps[0].width;
+    cstride = dec->comps[1].width;
     {
         u32 j;
         for (j = 0; j < dec->numComp; j++) {
-            DEC_COMP(dec)[j].dest = DEC_COMP(dec)[j].base;
+            dec->comps[j].dest = dec->comps[j].base;
         }
     }
     dec->linesDone = 0;
@@ -387,9 +336,9 @@ void JpegDecDecodeYUY2(JpegCtx *handle, u8 *dst, u32 width, u32 height) {
         dec->outputY = 0;
         JpegDecDecodeMcuRowLinear(dec);
         dec->linesDone += dec->mcuHeight;
-        y = DEC_COMP(dec)[0].dest - 2;
-        u = DEC_COMP(dec)[1].dest - 2;
-        v = DEC_COMP(dec)[2].dest - 2;
+        y = dec->comps[0].dest - 2;
+        u = dec->comps[1].dest - 2;
+        v = dec->comps[2].dest - 2;
         if (hsub == 0) {
             for (i = 0; i < dec->mcuHeight; i++) {
                 JpegDecConvRow444ToYUY2(out, y, u, v, w);
@@ -492,12 +441,12 @@ void JpegDecDecodeYUVPlanes(JpegCtx *handle, u8 *tileY, u8 *tileU, u8 *tileV) {
     dec->cleared_half_a = 0;
     dec->cleared_half_b = 0;
     dec->linesDone = 0;
-    DEC_COMP(dec)[0].dest = tileY;
+    dec->comps[0].dest = tileY;
     if (dec->numComp >= 2) {
-        DEC_COMP(dec)[1].dest = tileU;
+        dec->comps[1].dest = tileU;
     }
     if (dec->numComp >= 3) {
-        DEC_COMP(dec)[2].dest = tileV;
+        dec->comps[2].dest = tileV;
     }
     dec->gqr2 = gqr_get2();
     gqr_set2_decode();
@@ -512,7 +461,7 @@ void JpegDecDecodeYUVPlanes(JpegCtx *handle, u8 *tileY, u8 *tileU, u8 *tileV) {
         JpegDecDecodeMcuRowTiled(dec);
         dec->linesDone += dec->mcuHeight;
         for (i = 0; i < dec->numComp; i++) {
-            DEC_COMP(dec)[i].dest += (DEC_COMP(dec)[i].hs * (dec->mcux * DEC_COMP(dec)[i].vs)) << 6;
+            dec->comps[i].dest += (dec->comps[i].hs * (dec->mcux * dec->comps[i].vs)) << 6;
         }
     }
     PPCMtmmcr1(0);
@@ -523,8 +472,8 @@ void JpegDecDecodeYUVPlanes(JpegCtx *handle, u8 *tileY, u8 *tileU, u8 *tileV) {
     jpeg_dec_profile_records[2].t3_start = PPCMfpmc1();
     PPCMtmmcr0(0x8B);
     PPCMtmmcr1(0x78400000);
-    ysize = DEC_COMP(dec)[0].width * DEC_COMP(dec)[0].height;
-    csize = DEC_COMP(dec)[1].width * DEC_COMP(dec)[1].height;
+    ysize = dec->comps[0].width * dec->comps[0].height;
+    csize = dec->comps[1].width * dec->comps[1].height;
     DCStoreRange(tileY, ysize);
     DCStoreRange(tileU, csize);
     DCStoreRange(tileV, csize);
@@ -585,12 +534,12 @@ void JpegDecDecodeRGBA8(JpegCtx *handle, u8 *dst, u8 alpha) {
     dec->cleared_byte = 0;
     dec->cleared_half_a = 0;
     dec->cleared_half_b = 0;
-    hsub = dec->maxH - DEC_COMP(dec)[0].nextHSamp;
-    vsub = dec->maxV - DEC_COMP(dec)[0].nextVSamp;
-    ystride = DEC_COMP(dec)[0].width;
-    cstride = DEC_COMP(dec)[1].width;
+    hsub = dec->maxH - dec->comps[1].h;
+    vsub = dec->maxV - dec->comps[1].v;
+    ystride = dec->comps[0].width;
+    cstride = dec->comps[1].width;
     for (k = 0; k < dec->numComp; k++) {
-        DEC_COMP(dec)[k].dest = DEC_COMP(dec)[k].base;
+        dec->comps[k].dest = dec->comps[k].base;
     }
     dec->linesDone = 0;
     PPCMtmmcr1(0);
@@ -616,9 +565,9 @@ void JpegDecDecodeRGBA8(JpegCtx *handle, u8 *dst, u8 alpha) {
         dec->outputY = 0;
         JpegDecDecodeMcuRowLinear(dec);
         dec->linesDone += dec->mcuHeight;
-        y = DEC_COMP(dec)[0].dest;
-        u = DEC_COMP(dec)[1].dest;
-        v = DEC_COMP(dec)[2].dest;
+        y = dec->comps[0].dest;
+        u = dec->comps[1].dest;
+        v = dec->comps[2].dest;
         if (hsub == 0) {
             for (row = 0; row < (dec->mcuHeight >> 2); row++) {
                 for (tile = 0; tile < tiles; tile++) {

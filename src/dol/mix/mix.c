@@ -284,98 +284,26 @@ static inline u32 __MIXGetVolume(s32 attenuation) {
 
 
 
-typedef struct {
-    u8 pad0[0x14];
-    u32 pan;
-    u32 surround_pan;
-    u32 pad1c;
-    u32 pan_atten_left;
-    u32 pan_atten_right;
-    u32 pan_atten_front;
-    u32 pan_atten_surround;
-    u32 pan_atten_rear_left;
-    u32 pan_atten_rear_right;
-    u8 pad1[0x950];
-    s16 half[128];
-    s16 extra[128];
-} MIXPanView;
-
-
-typedef struct MIXVoiceView {
-    u8 pad_00[0x1C];
-    u32 sync;
-    u8 pad_20[0x124];
-    u16 mixerCtrl;
-    u8 pad_146[4];
-    u16 mix[18];
-    u8 pad_16E[0x2E];
-    u16 currentVolume;
-    s16 currentDelta;
-} MIXVoiceView;
-
-typedef struct SoundEntry {
-    MIXVoiceView *voice;
-    u32 mode;
-    s32 input;
-    s32 aux_a;
-    s32 aux_b;
-    u8 pad_14[8];
-    s32 fader;
-    s32 pan_atten_left;
-    s32 pan_atten_right;
-    s32 pan_atten_front;
-    s32 pan_atten_surround;
-    s32 pan_atten_rear_left;
-    s32 pan_atten_rear_right;
-    u16 v;
-    u16 v1;
-    u16 vL;
-    u16 vL1;
-    u16 vR;
-    u16 vR1;
-    u16 vS;
-    u16 vS1;
-    u16 vAL;
-    u16 vAL1;
-    u16 vAR;
-    u16 vAR1;
-    u16 vAS;
-    u16 vAS1;
-    u16 vBL;
-    u16 vBL1;
-    u16 vBR;
-    u16 vBR1;
-    u16 vBS;
-    u16 vBS1;
-} SoundEntry;
-
-
-
 void __MIXSetPan(struct MIXChannel *channel) {
-    MIXPanView *obj = (MIXPanView *)channel;
-    u32 pan = obj->pan;
-    u32 surround_pan = obj->surround_pan;
+    u32 pan = channel->pan;
+    u32 surround_pan = channel->surround_pan;
     u32 dx = 0x7f - pan;
     u32 dy = 0x7f - surround_pan;
 
     if (__MIXSoundMode == 3) {
-        obj->pan_atten_left = __MIX_DPL2_front[pan];
-        obj->pan_atten_right = __MIX_DPL2_front[dx];
-        obj->pan_atten_front = __MIX_DPL2_front[dy];
-        obj->pan_atten_surround = __MIX_DPL2_front[surround_pan];
-        obj->pan_atten_rear_left = __MIX_DPL2_rear[dx];
-        obj->pan_atten_rear_right = __MIX_DPL2_rear[pan];
+        channel->pan_attens[0] = __MIX_DPL2_front[pan];
+        channel->pan_attens[1] = __MIX_DPL2_front[dx];
+        channel->pan_attens[2] = __MIX_DPL2_front[dy];
+        channel->pan_attens[3] = __MIX_DPL2_front[surround_pan];
+        channel->pan_attens[4] = __MIX_DPL2_rear[dx];
+        channel->pan_attens[5] = __MIX_DPL2_rear[pan];
     } else {
-        obj->pan_atten_left = __MIXPanTable[pan];
-        obj->pan_atten_right = __MIXPanTable[dx];
-        obj->pan_atten_front = __MIXPanTable[dy];
-        obj->pan_atten_surround = __MIXPanTable[surround_pan];
+        channel->pan_attens[0] = __MIXPanTable[pan];
+        channel->pan_attens[1] = __MIXPanTable[dx];
+        channel->pan_attens[2] = __MIXPanTable[dy];
+        channel->pan_attens[3] = __MIXPanTable[surround_pan];
     }
 }
-
-
-
-
 
 void MIXInit(void) {
     s32 i;
@@ -668,9 +596,9 @@ static inline s32 get_curve(s32 idx) {
 }
 
 void MIXUpdateSettings(void) {
-    SoundEntry *channel;
+    struct MIXChannel *channel;
     s32 mix_changed;
-    MIXVoiceView *voice;
+    AXVPB *voice;
     s32 input_changed;
     u32 flags;
     u16 *p;
@@ -678,7 +606,7 @@ void MIXUpdateSettings(void) {
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        channel = &((SoundEntry *)__MIXChannel)[i];
+        channel = &__MIXChannel[i];
         voice = channel->voice;
         input_changed = 0;
         mix_changed = 0;
@@ -717,67 +645,67 @@ void MIXUpdateSettings(void) {
         if (channel->mode & 0x40000000) {
             switch (__MIXSoundMode) {
             case 0:
-                channel->vL1 = get_curve(channel->fader + channel->pan_atten_front);
-                channel->vR1 = get_curve(channel->fader + channel->pan_atten_front);
-                channel->vS1 = get_curve(((((channel->fader) + channel->pan_atten_surround) + ((-30)))));
+                channel->vL1 = get_curve(channel->fader + channel->pan_attens[2]);
+                channel->vR1 = get_curve(channel->fader + channel->pan_attens[2]);
+                channel->vS1 = get_curve(((((channel->fader) + channel->pan_attens[3]) + ((-30)))));
                 if (channel->mode & 0x1) {
-                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(((((channel->aux_a) + channel->pan_atten_surround) + ((-30)))));
+                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(((((channel->aux_a) + channel->pan_attens[3]) + ((-30)))));
                 } else {
-                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_surround - 30);
+                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[3] - 30);
                 }
                 if (channel->mode & 0x2) {
-                    channel->vBL1 = get_curve(channel->aux_b + channel->pan_atten_front);
-                    channel->vBR1 = get_curve(channel->aux_b + channel->pan_atten_front);
-                    channel->vBS1 = get_curve(channel->aux_b + channel->pan_atten_surround - 30);
+                    channel->vBL1 = get_curve(channel->aux_b + channel->pan_attens[2]);
+                    channel->vBR1 = get_curve(channel->aux_b + channel->pan_attens[2]);
+                    channel->vBS1 = get_curve(channel->aux_b + channel->pan_attens[3] - 30);
                 } else {
-                    channel->vBL1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_front);
-                    channel->vBR1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_front);
-                    channel->vBS1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_surround - 30);
+                    channel->vBL1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[2]);
+                    channel->vBR1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[2]);
+                    channel->vBS1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[3] - 30);
                 }
                 break;
             case 1:
             case 2:
-                channel->vL1 = get_curve(channel->fader + channel->pan_atten_left + channel->pan_atten_front);
-                channel->vR1 = get_curve(channel->fader + channel->pan_atten_right + channel->pan_atten_front);
-                channel->vS1 = get_curve(channel->fader + channel->pan_atten_surround - 30);
+                channel->vL1 = get_curve(channel->fader + channel->pan_attens[0] + channel->pan_attens[2]);
+                channel->vR1 = get_curve(channel->fader + channel->pan_attens[1] + channel->pan_attens[2]);
+                channel->vS1 = get_curve(channel->fader + channel->pan_attens[3] - 30);
                 if (channel->mode & 0x1) {
-                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(channel->aux_a + channel->pan_atten_surround - 30);
+                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(channel->aux_a + channel->pan_attens[3] - 30);
                 } else {
-                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_surround - 30);
+                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[3] - 30);
                 }
                 if (channel->mode & 0x2) {
-                    channel->vBL1 = get_curve(channel->aux_b + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vBR1 = get_curve(channel->aux_b + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vBS1 = get_curve(channel->aux_b + channel->pan_atten_surround - 30);
+                    channel->vBL1 = get_curve(channel->aux_b + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vBR1 = get_curve(channel->aux_b + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vBS1 = get_curve(channel->aux_b + channel->pan_attens[3] - 30);
                 } else {
-                    channel->vBL1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vBR1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vBS1 = get_curve(channel->fader + channel->aux_b + channel->pan_atten_surround - 30);
+                    channel->vBL1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vBR1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vBS1 = get_curve(channel->fader + channel->aux_b + channel->pan_attens[3] - 30);
                 }
                 break;
             case 3:
-                channel->vL1 = get_curve(channel->fader + channel->pan_atten_left + channel->pan_atten_front);
-                channel->vR1 = get_curve(channel->fader + channel->pan_atten_right + channel->pan_atten_front);
-                channel->vBL1 = get_curve(channel->fader + channel->pan_atten_rear_left + channel->pan_atten_surround);
-                channel->vBR1 = get_curve(channel->fader + channel->pan_atten_rear_right + channel->pan_atten_surround);
+                channel->vL1 = get_curve(channel->fader + channel->pan_attens[0] + channel->pan_attens[2]);
+                channel->vR1 = get_curve(channel->fader + channel->pan_attens[1] + channel->pan_attens[2]);
+                channel->vBL1 = get_curve(channel->fader + channel->pan_attens[4] + channel->pan_attens[3]);
+                channel->vBR1 = get_curve(channel->fader + channel->pan_attens[5] + channel->pan_attens[3]);
                 if (channel->mode & 0x1) {
-                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(channel->aux_a + channel->pan_atten_rear_left + channel->pan_atten_surround);
-                    channel->vBS1 = get_curve(channel->aux_a + channel->pan_atten_rear_right + channel->pan_atten_surround);
+                    channel->vAL1 = get_curve(channel->aux_a + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->aux_a + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(channel->aux_a + channel->pan_attens[4] + channel->pan_attens[3]);
+                    channel->vBS1 = get_curve(channel->aux_a + channel->pan_attens[5] + channel->pan_attens[3]);
                 } else {
-                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_left + channel->pan_atten_front);
-                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_right + channel->pan_atten_front);
-                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_rear_left + channel->pan_atten_surround);
-                    channel->vBS1 = get_curve(channel->fader + channel->aux_a + channel->pan_atten_rear_right + channel->pan_atten_surround);
+                    channel->vAL1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[0] + channel->pan_attens[2]);
+                    channel->vAR1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[1] + channel->pan_attens[2]);
+                    channel->vAS1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[4] + channel->pan_attens[3]);
+                    channel->vBS1 = get_curve(channel->fader + channel->aux_a + channel->pan_attens[5] + channel->pan_attens[3]);
                 }
                 flags |= 0x4000;
                 break;
@@ -787,14 +715,14 @@ void MIXUpdateSettings(void) {
             mix_changed = 1;
         }
         if (input_changed != 0) {
-            voice->currentVolume = channel->v;
-            voice->currentDelta = ((channel->v1 - channel->v) / 160);
+            voice->pb.ve.currentVolume = channel->v;
+            voice->pb.ve.currentDelta = ((channel->v1 - channel->v) / 160);
             voice->sync |= 0x200;
         }
         if (mix_changed != 0) {
             u16 v;
 
-            p = voice->mix;
+            p = (u16 *)&voice->pb.mix;
             v = channel->vL;
             *p++ = v;
             if (v != 0) {
@@ -885,7 +813,7 @@ void MIXUpdateSettings(void) {
             if ((u16)d != 0) {
                 flags |= 0x100;
             }
-            voice->mixerCtrl = flags;
+            voice->pb.mixerCtrl = flags;
             voice->sync |= 0x12;
         }
     }

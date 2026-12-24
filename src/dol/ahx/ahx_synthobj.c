@@ -1,18 +1,6 @@
 #include "types.h"
 #include "msl/string.h"
-
-/* One synthesis object: a 1024-float ring per channel, addressed from a shared window and transform table. */
-typedef struct AhxSynth {
-    u8 active;
-    s8 index;
-    u8 pad_2[2];
-    u32 offset[2];
-    f32 *matrix;
-    f32 *window;
-    f32 ring[2][0x400];
-} AhxSynth;
-
-typedef void (*AhxSynthFn)(f32 *ring, f32 *window, void *out);
+#include "dol/ahx.h"
 
 static s32 ahxSynthRefs = 0;
 static s32 ahxSynthInitialized = 0;
@@ -282,9 +270,6 @@ static f32 ahxSynthMatrix[64 * 32 + 32] = {
 };
 extern AhxSynthFn ahxSynthWindowFuncs[16];
 
-extern void AhxSynthApplyMatrix(f32 *, f32 *, f32 *);
-extern int AhxGetTimeStub(void);
-
 void AhxSynthDestroy(AhxSynth *synth) {
     s32 index = synth->index;
 
@@ -370,7 +355,9 @@ void AhxSynthInit(void) {
     ahxSynthRefs++;
 }
 
-void AhxSynthFilter(AhxSynth *synth, f32 *input, u32 channel, void *out) {
+#define AHX_RING_OFFSET ((uintptr_t)((AhxSynth *)0)->ring)
+
+void AhxSynthFilter(AhxSynth *synth, f32 *input, s32 channel, s16 *out) {
     u8 *buf;
     s32 index;
     f32 *transform;
@@ -380,7 +367,7 @@ void AhxSynthFilter(AhxSynth *synth, f32 *input, u32 channel, void *out) {
     synth->offset[channel] = (synth->offset[channel] - 0x40) & 0x3FF;
     index = synth->offset[channel];
     transform = synth->matrix;
-    ring = (f32 *)(buf + 0x14 + (index << 2));
+    ring = (f32 *)(buf + AHX_RING_OFFSET + (index << 2));
     ahxSynthTimes[0] = AhxGetTimeStub();
     if (((uintptr_t)input & 0x1F) != 0 || ((uintptr_t)transform & 0x1F) != 0) {
         while (1) {
@@ -390,6 +377,6 @@ void AhxSynthFilter(AhxSynth *synth, f32 *input, u32 channel, void *out) {
     ahxSynthTimes[4] = AhxGetTimeStub();
     index = synth->offset[channel];
     ahxSynthTimes[0] = AhxGetTimeStub();
-    ahxSynthWindowFuncs[index >> 6]((f32 *)(buf + 0x14) + index, synth->window, out);
+    ahxSynthWindowFuncs[index >> 6]((f32 *)(buf + AHX_RING_OFFSET) + index, synth->window, out);
     ahxSynthTimes[4] = AhxGetTimeStub();
 }

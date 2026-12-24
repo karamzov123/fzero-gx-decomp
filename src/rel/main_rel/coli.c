@@ -433,7 +433,7 @@ void coli_calc_node_frames(StcoliNode *root, StcoliVec *vec, void *curve_cache, 
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, struct RoadWallNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
 void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 void coli_test_roadside_slope(Vec3 *end, Vec3 *start, RoadsideSlopeNode *node, f32 *scale_x, f32 local_x);
-void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, f32 value);
+void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value);
 void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, ModulatedRoadNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWallNode *wall, f32 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
 void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
@@ -3302,7 +3302,7 @@ typedef struct SurfaceCurveKey {
     u8 value_and_tangents[0xC];
 } SurfaceCurveKey;
 
-void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, f32 value) {
+void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value) {
 u32 shapes[9] = {0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44};
 u32 counts[9] = {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20};
 Vec3 local;

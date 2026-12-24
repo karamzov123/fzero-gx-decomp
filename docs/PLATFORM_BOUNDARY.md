@@ -30,3 +30,19 @@ resolve, not that the game runs: nobody has run a host build.
 once for MWCC and once for other compilers. MWCC decides whether a value is narrowed at the call from the prototype in view, so in the
 remaining pairs the caller was compiled with a different prototype from the definition's. The host form of a pair follows the
 definition; the MWCC form is evidence about the original headers and must stay until one prototype gives both.
+
+## Faults of the original game that a port has to guard
+
+These are in the retail code, so the matching source keeps them. The GameCube survives them; another machine may crash or hang.
+
+| Function | Fault | What a port does |
+|---|---|---|
+| `accessory_create_for_rob` (`accessory.c`) | Uses the accessory after the pool returned NULL | Skip when the pool is full |
+| `car_load_data` (`car.c`) | `texture` is unset when no texture file was found | Start it at NULL and test it |
+| `memcard_draw` (`memcard.c`) | With both slots selected it reads `memcard_slots[2]` and follows `work` untested | Test the slot and `work` |
+| `sample_lz_decode_impl` (`sample/_prolog.c`) | Returns the address of its own local | Return the value |
+| `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |
+| `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
+| `SndExecSeqCommand` (`sasnd_core.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
+| `axrna_get_voice_address` (`ax_rna.c`) | Reads two halfwords as one word; little endian gets a wrong position and `axrna_update_play` loops forever | Build the word from both halves |
+| `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |

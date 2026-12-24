@@ -9,6 +9,7 @@
 #include "dolphin/gx/GXPriv.h"
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
+#include "dolphin/hw_regs.h"
 
 typedef struct GxutilVtxFmt {
     s8 v[6];
@@ -449,7 +450,24 @@ wait3:
     blr
 }
 #else
-void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) { (void)matrix; (void)id; }
+/* Loads a 3x4 matrix as position matrix `id` and its 3x3 part as the normal matrix. */
+void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) {
+    const f32 *m = matrix;
+    s32 i;
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0xB0000 | (id * 12);
+    for (i = 0; i < 12; i++) {
+        GXWGFifo.f32 = m[i];
+    }
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x80400 + id * 9;
+    for (i = 0; i < 12; i++) {
+        if (i % 4 != 3) {
+            GXWGFifo.f32 = m[i];
+        }
+    }
+}
 #endif
 
 #ifdef __MWERKS__
@@ -511,7 +529,7 @@ wait3:
     blr
 }
 #else
-void gxutil_load_pos_nrm_mtxA(void) {}
+void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, 0); }
 #endif
 
 void gxutil_set_mat_color0(GXStateColor color) {

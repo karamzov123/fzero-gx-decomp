@@ -158,15 +158,15 @@ AvMtx **av_disp_alloc_mtx_buffers(u32 count, s32 useArena) {
 
     if (useArena != 0) {
         top = OSGetArenaHi();
-        top -= (count * 48) & ~0x1F;
+        top -= (count * sizeof(AvMtx)) & ~0x1F;
         av_disp_mtx_buffer = (AvMtx *)top;
-        top -= (count * 4) & ~0x1F;
+        top -= (count * sizeof(AvMtx *)) & ~0x1F;
         av_disp_mtx_table = (AvMtx **)top;
         av_disp_mtx_buffer_on_heap = 0;
         OSSetArenaHi(av_disp_mtx_table);
     } else {
-        av_disp_mtx_buffer = av_load_alloc(count * 48);
-        av_disp_mtx_table = av_load_alloc(count * 4);
+        av_disp_mtx_buffer = av_load_alloc(count * sizeof(AvMtx));
+        av_disp_mtx_table = av_load_alloc(count * sizeof(AvMtx *));
         av_disp_mtx_buffer_on_heap = 1;
         for (i = 0; i < count; i++) {
             av_disp_mtx_table[i] = &av_disp_mtx_buffer[i];
@@ -996,7 +996,10 @@ asm void av_disp_write_bp_reg(u32 value) {
     blr
 }
 #else
-void av_disp_write_bp_reg(u32 value) { (void)value; }
+void av_disp_write_bp_reg(u32 value) {
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = value;
+}
 #endif
 
 void av_disp_set_hw_cull_mode(AvCullMode mode) {

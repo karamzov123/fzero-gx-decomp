@@ -71,31 +71,6 @@ struct ResultProjection { f32 type,m00,offset_x,m11,offset_y,m22,m23; };
 
 
 
-/* result_draw_rank */
-struct ResultDrawRodata {
-    u8 pad_0[0x108];
-    f32 unused_float_a;
-    u8 pad_10C[0x1C];
-    f64 unused_double;
-    u8 pad_130[0x68];
-    f32 unused_float_b;
-    f32 unused_float_c;
-    f32 unused_float_d;
-    f32 unused_float_e;
-    f32 unused_float_f;
-    f32 unused_float_g;
-    f32 unused_float_h;
-};
-
-
-
-
-
-
-
-
-
-
 /* result_draw_lap_times */
 
 /* result_draw_lap_times */
@@ -811,7 +786,6 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
 
 /* fzgx:begin result_draw_rank */
 void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
-    struct ResultDrawRodata *rodata;
     u32 upper_image;
     f32 upper_x;
     u32 image_or_suffix;
@@ -837,7 +811,6 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     s32 rank;
     f32 rank_width;
 
-    rodata = (struct ResultDrawRodata *)&result_rank_font_packet;
     rank = result_get_rank(view);
     if (rank != -1) {
         if (game_race_state.mode == 2) {

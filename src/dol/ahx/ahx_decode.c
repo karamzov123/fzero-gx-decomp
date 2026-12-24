@@ -1,65 +1,7 @@
 #include "types.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
-
-typedef struct AhxBits AhxBits;
-
-typedef struct AhxEntry {
-    u32 steps;
-    s32 allocation_bits;
-    u8 pad_8[0x180 - 0x8];
-} AhxEntry;
-
-typedef struct AhxPair {
-    u32 a;
-    u32 b;
-} AhxPair;
-
-/* Decoder state: the frame header fields at 0x354, the stream info at 0x384 and the per-channel tables at 0x3B8. */
-typedef struct AhxDecoder {
-    f32 *samples;
-    u8 pad_4[0x340];
-    u8 used;
-    u8 frame_ready;
-    s8 index;
-    u8 pad_347;
-    s32 granule;
-    AhxBits *bits;
-    void *synth;
-    s32 mpeg_id;
-    s32 layer;
-    s32 has_crc;
-    s32 bitrate_index;
-    s32 sample_rate_index;
-    s32 padding;
-    s32 private_bit;
-    s32 mode;
-    s32 mode_extension;
-    s32 copyright;
-    s32 original;
-    s32 emphasis;
-    s32 has_stream_header;
-    s32 channel_count;
-    s32 sample_rate;
-    s32 total_samples;
-    s32 subband_limit;
-    s32 stereo_bound;
-    AhxEntry *alloc_table;
-    AhxPair channel0_info_head;
-    s32 channel0_info_tail;
-    AhxPair channel1_info_head;
-    s32 channel1_info_tail;
-    s32 subband_tables[14][32];
-} AhxDecoder;
-
-typedef struct AhxStreamInfo {
-    u8 pad_0[4];
-    s32 channel_count;
-    u8 pad_8[8];
-    s32 subband_limit;
-    s32 stereo_bound;
-    uintptr_t alloc_table;
-} AhxStreamInfo;
+#include "dol/ahx.h"
 
 typedef struct AhxHeader {
     u8 encoding;
@@ -79,8 +21,6 @@ typedef struct AhxHeader {
     u8 revision;
 } AhxHeader;
 
-extern f32 ahxScaleFactors[];
-extern u32 ahxSampleMasks[];
 extern s32 ahxStereoBounds[3][4];
 extern s32 ahxSampleRates[2][4];
 extern s8 ahxUngroup3[];
@@ -93,30 +33,22 @@ extern u32 ahxDecoderTimes[6];
 extern u8 ahxStreamHeader[512];
 extern AhxDecoder *ahxDecoderSlots[16];
 
-extern s32 AhxBitsSearchSync(AhxBits *);
-extern s32 AhxBitsRead(AhxBits *, s32);
-extern s32 AhxGetBitAllocTable(s32, AhxEntry **);
-extern int AhxGetTimeStub(void);
-extern void AhxSynthDestroy(void *);
-extern void *AhxSynthCreate(void *, u32);
-extern void AhxSynthFinish(void);
-extern void AhxSynthInit(void);
-extern void AhxSynthFilter(void *, void *, s32, void *);
+extern s32 AhxGetBitAllocTable(s32, MpaAllocEntry (**)[16]);
 
 s32 AhxDecoderParseStreamHeader(u8 *, u32, u32 *, AhxHeader *);
 
 void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, void *allocation, void *scale_factors, s32 part, void *samples) {
     void *channel_alloc, *channel_scale, *channel_samples;
     void *alloc_column, *scale_column, *sample_column;
-    uintptr_t subband_table;
+    MpaAllocEntry (*subband_table)[16];
     s32 subband;
     s32 channel;
     s32 bit_count;
     s32 channel_count, subband_limit, stereo_bound;
-    uintptr_t alloc_table;
+    MpaAllocEntry (*alloc_table)[16];
     void *part_scale_factors;
     s32 alloc_index;
-    uintptr_t quantizer;
+    MpaAllocEntry *quantizer;
     f32 scale_factor, sample_scale, offset;
     u32 mask;
     s32 level_count;
@@ -127,10 +59,10 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, void *allocation,
     s8 *tp;
     s32 b;
     s32 k;
-    alloc_table = info->alloc_table;
-    channel_count = info->channel_count;
-    subband_limit = info->subband_limit;
-    stereo_bound = info->stereo_bound;
+    alloc_table = info->alloc;
+    channel_count = info->channels;
+    subband_limit = info->subbands;
+    stereo_bound = info->joint_bound;
     ahx_decode_cleared_u32 = 0;
     part_scale_factors = (u8 *)scale_factors + (part << 7);
     ahxBitsReadCount = 0;
@@ -147,12 +79,12 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, void *allocation,
         while (channel < (subband < stereo_bound ? channel_count : 1)) {
             alloc_index = *(s32 *)channel_alloc;
             if (alloc_index != 0) {
-                quantizer = subband_table + alloc_index * 24;
+                quantizer = &(*subband_table)[alloc_index];
                 scale_factor = ahxScaleFactors[*(u32 *)channel_scale];
-                sample_scale = *(f32 *)(quantizer + 16) * scale_factor;
-                offset = *(f32 *)(quantizer + 20) * scale_factor;
-                if (*(s32 *)(quantizer + 8) == 3) {
-                    bit_count = *(s32 *)(quantizer + 4);
+                sample_scale = quantizer->scale * scale_factor;
+                offset = quantizer->offset * scale_factor;
+                if ((s32)quantizer->group == 3) {
+                    bit_count = quantizer->bits;
                     if (bit_count <= 8) {
                         packed_codes = AhxBitsRead(bits, bit_count + (bit_count + bit_count));
                         mask = ahxSampleMasks[bit_count];
@@ -170,8 +102,8 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, void *allocation,
                         *(f32 *)((u8 *)channel_samples + 256) = (f32)third_code * sample_scale + offset;
                     }
                 } else {
-                    level_count = *(s32 *)quantizer;
-                    group_code = AhxBitsRead(bits, *(s32 *)(quantizer + 4));
+                    level_count = quantizer->steps;
+                    group_code = AhxBitsRead(bits, quantizer->bits);
                     if (level_count == 3) {
                         tp = &ahxUngroup3[group_code];
                         b = tp[0];
@@ -226,7 +158,7 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, void *allocation,
         alloc_column = (u8 *)alloc_column + 4;
         scale_column = (u8 *)scale_column + 4;
         sample_column = (u8 *)sample_column + 4;
-        subband_table += 384;
+        subband_table++;
         subband++;
     }
     silence = 0.0f;
@@ -250,8 +182,8 @@ void AhxDecoderReadScaleFactors(AhxBits *bits, AhxStreamInfo *info,
     s32 subband;
     s32 channel;
 
-    subband_limit = info->subband_limit;
-    channel_count = info->channel_count;
+    subband_limit = info->subbands;
+    channel_count = info->channels;
     for (subband = 0; subband < subband_limit; subband++) {
         for (channel = 0; channel < channel_count; channel++) {
             if (allocation[channel][subband] != 0) {
@@ -310,11 +242,11 @@ s32 AhxDecoderGetChannelCount(AhxDecoder *decoder) {
     if ((s8)decoder->frame_ready == 0) {
         return 0;
     }
-    return decoder->channel_count;
+    return decoder->info.channels;
 }
 
-int AhxDecoderDecodeGranule(AhxDecoder *decoder, char *left, char *right, int count) {
-    int channels = decoder->channel_count;
+s32 AhxDecoderDecodeGranule(AhxDecoder *decoder, s16 *left, s16 *right, s32 count) {
+    int channels = decoder->info.channels;
     int i;
 
     if (decoder->granule == 12) {
@@ -322,17 +254,17 @@ int AhxDecoderDecodeGranule(AhxDecoder *decoder, char *left, char *right, int co
     }
 
     ahxDecoderTimes[0] = AhxGetTimeStub();
-    AhxDecoderReadSamples(decoder->bits, (AhxStreamInfo *)&decoder->has_stream_header, decoder->subband_tables, decoder->subband_tables[4], decoder->granule >> 2, decoder->samples);
+    AhxDecoderReadSamples(decoder->bits, &decoder->info, decoder->subband_tables, decoder->subband_tables[4], decoder->granule >> 2, decoder->samples);
 
     ahxDecoderTimes[3] = AhxGetTimeStub();
     for (i = 0; i < 3; i++) {
-        AhxSynthFilter(decoder->synth, (char *)decoder->samples + i * 0x80, 0, left + i * 0x40);
+        AhxSynthFilter(decoder->synth, decoder->samples + i * 32, 0, left + i * 32);
     }
 
     ahxDecoderTimes[4] = AhxGetTimeStub();
     if (channels >= 2) {
         for (i = 0; i < 3; i++) {
-            AhxSynthFilter(decoder->synth, (char *)decoder->samples + 0x180 + i * 0x80, 1, right + i * 0x40);
+            AhxSynthFilter(decoder->synth, decoder->samples + 96 + i * 32, 1, right + i * 32);
         }
     }
 
@@ -353,16 +285,16 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
     s32 total;
     struct { AhxBits *value; } dec;
     struct {
-        AhxEntry *entries;
+        MpaAllocEntry (*entries)[16];
         s32 j;
         s32 i;
         AhxBits *src;
         AhxDecoder *row;
         AhxDecoder *col;
-        AhxEntry *ent;
+        MpaAllocEntry (*ent)[16];
         s32 n;
     } loops;
-    AhxEntry *ent2;
+    MpaAllocEntry (*ent2)[16];
     AhxDecoder *col2;
     s32 read_bits;
     AhxDecoder *col3;
@@ -400,41 +332,41 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
     read_bits = AhxBitsRead(dec.value, 2);
     obj->emphasis = read_bits;
 
-    if (obj->has_stream_header == 0) {
+    if (obj->info.header_read == 0) {
         if (obj->mode == 3) {
-            obj->channel_count = 1;
+            obj->info.channels = 1;
         } else {
-            obj->channel_count = 2;
+            obj->info.channels = 2;
         }
     }
     if (obj->layer == 2) {
-        obj->subband_limit = AhxGetBitAllocTable(0, &obj->alloc_table);
+        obj->info.subbands = AhxGetBitAllocTable(0, &obj->info.alloc);
     } else {
-        obj->subband_limit = 32;
+        obj->info.subbands = 32;
     }
     if (obj->mode == 1) {
-        obj->stereo_bound = ahxStereoBounds[obj->layer][obj->mode_extension];
+        obj->info.joint_bound = ahxStereoBounds[obj->layer][obj->mode_extension];
     } else {
-        obj->stereo_bound = obj->subband_limit;
+        obj->info.joint_bound = obj->info.subbands;
     }
-    if (obj->has_stream_header == 0) {
-        obj->sample_rate = ahxSampleRates[obj->mpeg_id][obj->sample_rate_index];
+    if (obj->info.header_read == 0) {
+        obj->info.sample_rate = ahxSampleRates[obj->mpeg_id][obj->sample_rate_index];
     }
 
-    loops.entries = obj->alloc_table;
+    loops.entries = obj->info.alloc;
     loops.j = 0;
     loops.i = 0;
     loops.src = obj->bits;
     loops.row = obj;
     loops.col = obj;
     loops.ent = loops.entries;
-    total = obj->subband_limit;
-    count = obj->channel_count;
-    loops.n = obj->stereo_bound;
+    total = obj->info.subbands;
+    count = obj->info.channels;
+    loops.n = obj->info.joint_bound;
     for (; loops.i < loops.n; loops.i++) {
         loops.row = loops.col;
         for (loops.j = 0; loops.j < count; loops.j++) {
-            read_bits = AhxBitsRead(loops.src, loops.ent->allocation_bits);
+            read_bits = AhxBitsRead(loops.src, (*loops.ent)[0].bits);
             loops.row->subband_tables[0][0] = read_bits;
             loops.row = COL_STEP(loops.row, 0x80);
         }
@@ -444,7 +376,7 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
     ent2 = loops.entries + loops.n;
     col2 = COL_STEP(obj, loops.n * 4);
     while (loops.n < total) {
-        read_bits = AhxBitsRead(loops.src, ent2->allocation_bits);
+        read_bits = AhxBitsRead(loops.src, (*ent2)[0].bits);
         v = read_bits;
         col2->subband_tables[1][0] = v;
         col2->subband_tables[0][0] = v;
@@ -460,7 +392,7 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
         col3 = COL_STEP(col3, 4);
         total++;
     }
-    AhxDecoderReadScaleFactors(obj->bits, (AhxStreamInfo *)&obj->has_stream_header, (u32 (*)[32])obj->subband_tables[0], (s32 (*)[32])obj->subband_tables[2], (s32 (*)[3][32])obj->subband_tables[4]);
+    AhxDecoderReadScaleFactors(obj->bits, &obj->info, (u32 (*)[32])obj->subband_tables[0], (s32 (*)[32])obj->subband_tables[2], (s32 (*)[3][32])obj->subband_tables[4]);
     obj->frame_ready = 1;
     obj->granule = 0;
     return 0;
@@ -490,24 +422,24 @@ void AhxDecoderReadStreamHeader(AhxDecoder *dec) {
             p++;
         }
         if (AhxDecoderParseStreamHeader(ahxStreamHeader, 0x200, &size, &hdr) >= 0) {
-            dec->channel_count = hdr.channel_count;
-            dec->sample_rate = hdr.sample_rate;
-            dec->total_samples = hdr.total_samples;
-            dec->channel0_info_head = hdr.channel0_info_head;
-            dec->channel0_info_tail = hdr.channel0_info_tail;
-            dec->channel1_info_head = hdr.channel1_info_head;
-            dec->channel1_info_tail = hdr.channel1_info_tail;
-            dec->has_stream_header = 1;
+            dec->info.channels = hdr.channel_count;
+            dec->info.sample_rate = hdr.sample_rate;
+            dec->info.total_samples = hdr.total_samples;
+            dec->info.channel0_info_head = hdr.channel0_info_head;
+            dec->info.channel0_info_tail = hdr.channel0_info_tail;
+            dec->info.channel1_info_head = hdr.channel1_info_head;
+            dec->info.channel1_info_tail = hdr.channel1_info_tail;
+            dec->info.header_read = 1;
         }
     }
 }
 
 void AhxDecoderStart(AhxDecoder *decoder, AhxBits *bits) {
-    void *synth = decoder->synth;
-    void *v;
+    AhxSynth *synth = decoder->synth;
+    AhxSynth *v;
 
     memset(&decoder->mpeg_id, 0, 48);
-    memset(&decoder->has_stream_header, 0, 52);
+    memset(&decoder->info, 0, sizeof(decoder->info));
     memset(decoder->subband_tables[0], 0, 256);
     memset(decoder->subband_tables[2], 0, 256);
     memset(decoder->subband_tables[4], 0, 768);
@@ -519,17 +451,17 @@ void AhxDecoderStart(AhxDecoder *decoder, AhxBits *bits) {
     if (v != 0) {
         decoder->synth = 0;
         AhxSynthDestroy(v);
-        decoder->synth = AhxSynthCreate(synth, 0x2014);
+        decoder->synth = AhxSynthCreate(synth, sizeof(AhxSynth));
     }
     decoder->bits = bits;
 }
 
 void AhxDecoderStop(AhxDecoder *decoder) {
-    void *synth = decoder->synth;
-    void *v;
+    AhxSynth *synth = decoder->synth;
+    AhxSynth *v;
 
     memset(&decoder->mpeg_id, 0, 48);
-    memset(&decoder->has_stream_header, 0, 52);
+    memset(&decoder->info, 0, sizeof(decoder->info));
     memset(decoder->subband_tables[0], 0, 256);
     memset(decoder->subband_tables[2], 0, 256);
     memset(decoder->subband_tables[4], 0, 768);
@@ -541,14 +473,14 @@ void AhxDecoderStop(AhxDecoder *decoder) {
     if (v != 0) {
         decoder->synth = 0;
         AhxSynthDestroy(v);
-        decoder->synth = AhxSynthCreate(synth, 0x2014);
+        decoder->synth = AhxSynthCreate(synth, sizeof(AhxSynth));
     }
 }
 
 void AhxDecoderDestroy(AhxDecoder *decoder) {
     AhxDecoder *obj;
     s32 index;
-    void *synth;
+    AhxSynth *synth;
 
     obj = decoder;
     synth = obj->synth;
@@ -557,14 +489,14 @@ void AhxDecoderDestroy(AhxDecoder *decoder) {
         obj->synth = 0;
         AhxSynthDestroy(synth);
     }
-    memset(obj, 0, 3000);
+    memset(obj, 0, sizeof(AhxDecoder));
     ahxDecoderSlots[index] = 0;
 }
 
 AhxDecoder *AhxDecoderCreate(AhxDecoder *obj, u32 size) {
     AhxDecoder *entry;
     int i;
-    void *resource;
+    AhxSynth *resource;
 
     for (i = 0; i < 16; i++) {
         if (ahxDecoderSlots[i] == 0) {
@@ -579,13 +511,13 @@ AhxDecoder *AhxDecoderCreate(AhxDecoder *obj, u32 size) {
     ahxDecoderSlots[i] = obj;
     entry = ahxDecoderSlots[i];
     entry->index = i;
-    resource = AhxSynthCreate((u8 *)entry + 0xbb8, 0x2014);
+    resource = AhxSynthCreate((AhxSynth *)(entry + 1), sizeof(AhxSynth));
     entry->synth = resource;
     if (resource == 0) {
         return 0;
     }
 
-    entry->samples = (f32 *)(((uintptr_t)entry + 0x23) & ~31);
+    entry->samples = (f32 *)(((uintptr_t)entry->sample_buffer + 0x1F) & ~31);
     if ((uintptr_t)entry->samples & 0x1f) {
         for (;;) {
         }

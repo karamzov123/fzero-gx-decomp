@@ -243,15 +243,13 @@ typedef struct {
     u8 pad_4[0x1F8];
 } Item;
 
-typedef struct {
-    Target *manager;
-    Item *entries;
-    Target *live;
-} State;
 
+
+static inline void add_exec_event(Target *manager, s16 id) {
+    manager->list0[manager->num0++] = id;
+}
 
 s8 camera_set_type(s8 type, s32 car_index) {
-    State *state = (State *)&camera_manager;
     u32 i;
     s8 old;
     u32 num = 0;
@@ -261,25 +259,25 @@ s8 camera_set_type(s8 type, s32 car_index) {
     u32 mode;
     f32 f;
 
-    if (state->manager == 0) {
+    if (((Target *)camera_manager) == 0) {
         return -1;
     }
     t = event_get_manager();
     car_get_count();
-    old = state->manager->type;
-    state->manager->type = type;
-    event_set_manager(state->manager->exec_event_manager);
+    old = ((Target *)camera_manager)->type;
+    ((Target *)camera_manager)->type = type;
+    event_set_manager(((Target *)camera_manager)->exec_event_manager);
 
-    for (i = 0; i < state->manager->num0; i++) {
-        event_remove(state->manager->list0[i]);
+    for (i = 0; i < ((Target *)camera_manager)->num0; i++) {
+        event_remove(((Target *)camera_manager)->list0[i]);
     }
-    state->manager->num0 = 0;
-    event_set_manager(state->manager->disp_event_manager);
+    ((Target *)camera_manager)->num0 = 0;
+    event_set_manager(((Target *)camera_manager)->disp_event_manager);
 
-    for (i = 0; i < state->manager->num1; i++) {
-        event_remove(state->manager->list1[i]);
+    for (i = 0; i < ((Target *)camera_manager)->num1; i++) {
+        event_remove(((Target *)camera_manager)->list1[i]);
     }
-    state->manager->num1 = 0;
+    ((Target *)camera_manager)->num1 = 0;
 
     switch (type) {
     case 0:
@@ -295,7 +293,7 @@ s8 camera_set_type(s8 type, s32 car_index) {
         break;
     }
 
-    switch (state->manager->mode) {
+    switch (((Target *)camera_manager)->mode) {
     case 0:
         num = 1;
         break;
@@ -328,12 +326,12 @@ s8 camera_set_type(s8 type, s32 car_index) {
         flag = 0;
         break;
     }
-    state->manager->view_count = num + flag;
+    ((Target *)camera_manager)->view_count = num + flag;
 
-    for (i = 0, item = state->entries; i < num;
+    for (i = 0, item = (Item *)game_camera_entries; i < num;
          i++, item++) {
         f = get_aspect_ratio();
-        mode = (u8)(state->manager->mode);
+        mode = (u8)(((Target *)camera_manager)->mode);
         if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
             (i == 1 && (s8)mode == 4) || (i == 2 && (s8)mode == 5)) {
             f *= 2.0;
@@ -345,21 +343,19 @@ s8 camera_set_type(s8 type, s32 car_index) {
             item->car_index = car_index;
         }
         camera_reset_view(item, f);
-        event_set_manager(state->manager->exec_event_manager);
-        state->manager->list0[state->manager->num0++] =
-            event_set("GameCameraExec", GameCameraExec, item, 0x14);
+        event_set_manager(((Target *)camera_manager)->exec_event_manager);
+        add_exec_event(((Target *)camera_manager), event_set("GameCameraExec", GameCameraExec, item, 0x14));
     }
 
     if (flag) {
         f = get_aspect_ratio();
         if (type == 4) {
-            live_camera_init(state->live, -1, 1, f);
+            live_camera_init(live_camera, -1, 1, f);
         } else {
-            live_camera_init(state->live, car_index, 0, f);
+            live_camera_init(live_camera, car_index, 0, f);
         }
-        event_set_manager(state->manager->exec_event_manager);
-        state->manager->list0[state->manager->num0++] =
-            event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, state->live, 0x14);
+        event_set_manager(((Target *)camera_manager)->exec_event_manager);
+        add_exec_event(((Target *)camera_manager), event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, live_camera, 0x14));
     }
 
     event_set_manager(t);
@@ -824,23 +820,14 @@ void CameraDisp(void) {
 }
 
 
-typedef struct {
-    void *manager;
-    void *entries;
-    void *live;
-} CameraAllocations;
-
 // Free the live camera, the game cameras and the manager.
 void camera_manager_destroy(void) {
-    CameraAllocations *state;
-
-    state = (CameraAllocations *)&camera_manager;
-    alloc_free_to_heap(__OSCurrHeap, state->live, "camera.c", 0x396);
-    alloc_free_to_heap(__OSCurrHeap, state->entries, "camera.c", 0x397);
-    alloc_free_to_heap(__OSCurrHeap, state->manager, "camera.c", 0x398);
-    state->live = 0;
-    state->entries = 0;
-    state->manager = 0;
+    alloc_free_to_heap(__OSCurrHeap, live_camera, "camera.c", 0x396);
+    alloc_free_to_heap(__OSCurrHeap, game_camera_entries, "camera.c", 0x397);
+    alloc_free_to_heap(__OSCurrHeap, camera_manager, "camera.c", 0x398);
+    live_camera = 0;
+    game_camera_entries = 0;
+    camera_manager = 0;
 }
 
 // Return the camera state byte, or -1 when no camera state is active.
@@ -947,14 +934,6 @@ void camera_setup_view_mtx(__typeof__(camera_manager) state) {
     mathutil_mtxA_to_mtxB();
 }
 
-typedef CameraManager CameraVisibilityManager;
-
-struct CameraBlockPtrs {
-	u8 *manager;
-	u8 *entries;
-	u8 *live;
-};
-
 struct SphereCenter {
 	f32 x;
 	f32 y;
@@ -964,13 +943,12 @@ struct SphereCenter {
 s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	struct SphereCenter v;
 	u8 *a;
-	struct CameraBlockPtrs *g = (struct CameraBlockPtrs *)&camera_manager;
 	u32 off;
 	u32 i;
 	u8 *sel;
 	s32 ret = 0;
 
-	if (g->manager == 0) {
+	if (camera_manager == 0) {
 		return 0;
 	}
 	if (sphere_pos == 0) {
@@ -980,18 +958,18 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	}
 	frustum_save();
 	mathutil_mtxA_push();
-	for (i = 0, off = 0; i < ((CameraVisibilityManager *)g->manager)->view_count; i++) {
-		if ((i == 0 && ((s8)((CameraVisibilityManager *)g->manager)->mode == 9
-					  || (s8)((CameraVisibilityManager *)g->manager)->mode == 10))
-			|| (i == 3 && (s32)((CameraVisibilityManager *)g->manager)->mode == 6)) {
-			sel = g->live + 0x12C;
-			a = g->live + 0x15C;
-		} else if (i == 1 && (s32)((CameraVisibilityManager *)g->manager)->mode == 10) {
-			sel = g->entries + 0xDC;
-			a = g->entries + 0x15C;
+	for (i = 0, off = 0; i < camera_manager->view_count; i++) {
+		if ((i == 0 && ((s8)camera_manager->mode == 9
+					  || (s8)camera_manager->mode == 10))
+			|| (i == 3 && (s32)camera_manager->mode == 6)) {
+			sel = (u8 *)live_camera + 0x12C;
+			a = (u8 *)live_camera + 0x15C;
+		} else if (i == 1 && (s32)camera_manager->mode == 10) {
+			sel = (u8 *)game_camera_entries + 0xDC;
+			a = (u8 *)game_camera_entries + 0x15C;
 		} else {
-			sel = g->entries + off + 0xDC;
-			a = g->entries + off + 0x15C;
+			sel = (u8 *)game_camera_entries + off + 0xDC;
+			a = (u8 *)game_camera_entries + off + 0x15C;
 		}
 		frustum_set(a);
 		mathutil_mtxA_from_mtx(sel);

@@ -3990,8 +3990,8 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
         }
         mathutil_mtx_stack_drop();
     }
-    sorted = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * 4, "accessory.c", 0x147C);
-    weights = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * 4, "accessory.c", 0x147D);
+    sorted = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(AccessoryLink *), "accessory.c", 0x147C);
+    weights = alloc_zeroed_from_heap(__OSCurrHeap, obj->link_count * sizeof(f32), "accessory.c", 0x147D);
     {
         f32 *weightcur;
         AccessoryLink **sortcur;

@@ -10,7 +10,7 @@ const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Sep  5 2002 05:
 #endif
 struct ARQRequest;
 
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
+typedef void (*ARQCallback)(uintptr_t pointerToARQRequest);
 
 typedef struct ARQRequest {
     struct ARQRequest *next;

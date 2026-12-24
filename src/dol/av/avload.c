@@ -1,4 +1,5 @@
 #include "dol/av_model_archive.h"
+#include "dol/av_model.h"
 #include "msl/string.h"
 #include "dolphin/os/OSCache.h"
 #include "msl/stdio.h"
@@ -9,16 +10,6 @@ typedef struct GXTexObj {
     u32 dummy[8];
 } GXTexObj;
 
-typedef struct AvTexture {
-    u32 flags;
-    u16 index;
-    s8 lodBias;
-    u8 maxAniso;
-    GXTexObj *object;
-    u8 strength_and_blend[8];
-    void *image;
-} AvTexture;
-
 typedef struct AvTextureFileEntry {
     u32 flags;
     u32 imageOffset;
@@ -27,30 +18,27 @@ typedef struct AvTextureFileEntry {
     u16 maxLod;
 } AvTextureFileEntry;
 
-typedef struct AvLoadedTextureList {
-    u32 count;
-    u32 entries;
-    u8 *file;
-} AvLoadedTextureList;
-
 struct DVDFileInfo *(*av_load_get_handle_func)(void);
 s32 (*av_load_open_func)(const char *path, struct DVDFileInfo *file);
 u32 (*av_load_get_size_func)(struct DVDFileInfo *file);
 s32 (*av_load_read_func)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
 s32 (*av_load_close_func)(struct DVDFileInfo *file);
 void (*av_load_after_close_func)(struct DVDFileInfo *file);
+/* an archive's header, kept 32-byte aligned in front of the file */
+#define AV_ARCHIVE_HEADER_SIZE ((sizeof(AvModelArchive) + 31) & ~31)
+
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
-extern void av_support_init_layer_texture(void *, void *);
+extern void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 
 void av_load_panic(const char *format, const char *name);
 u32 av_load_calc_max_lod(u32 width, u32 height);
-void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, AvLoadedTextureList *list);
+void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTextureList *textures);
 
 void av_load_set_file_funcs(AvFileCallbacks *callbacks) {
     av_load_get_handle_func = callbacks->getHandle;
@@ -135,11 +123,11 @@ AvModelArchive *av_load_model_archive(const char *path, struct AvTextureList *te
         return NULL;
     }
     size = av_load_get_size_func(handle);
-    archive = av_load_alloc_func(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
+    archive = av_load_alloc_func(((size + 0x1F) & 0xFFFFFFE0) + AV_ARCHIVE_HEADER_SIZE);
     if (archive == NULL) {
         av_load_panic("alloc: <%s> not enough memory.", path);
     }
-    file = ((u8 *)(archive) + 0x20);
+    file = (u8 *)archive + AV_ARCHIVE_HEADER_SIZE;
     av_load_read_func(handle, file, size, 0);
     av_load_close_func(handle);
     av_load_after_close_func(handle);
@@ -153,11 +141,11 @@ void *av_load_model_archive_from_aram(u32 address, u32 size, struct AvTextureLis
     void *data;
 
     rounded_size = (size + 0x1f) & ~0x1f;
-    buffer = av_load_alloc_func(rounded_size + 0x20);
+    buffer = av_load_alloc_func(rounded_size + AV_ARCHIVE_HEADER_SIZE);
     if (buffer == 0) {
         av_load_panic("alloc: <%s> not enough memory.", "from ARAM");
     }
-    data = (u8 *)buffer + 0x20;
+    data = (u8 *)buffer + AV_ARCHIVE_HEADER_SIZE;
     DCInvalidateRange(data, rounded_size);
     while (ARGetDMAStatus() != 0) {
     }
@@ -172,7 +160,7 @@ AvModelArchive *av_load_model_archive_from_memory(void *data, AvModelArchive *ar
     s32 allocated = 0;
 
     if (archive == NULL) {
-        archive = av_load_alloc_func(32);
+        archive = av_load_alloc_func(AV_ARCHIVE_HEADER_SIZE);
         if (archive == NULL) {
             av_load_panic("alloc: <%s> not enough memory.", "from MEMORY");
         }
@@ -185,186 +173,96 @@ AvModelArchive *av_load_model_archive_from_memory(void *data, AvModelArchive *ar
     return archive;
 }
 
-struct AvFreeModel {
-    u8 pad_00[0x24];
-    void *textureObjects;
-};
-
-struct AvFreeArchive {
-    s32 count;
-    u8 pad_04[4];
-    struct AvFreeModel **entries;
-    u8 pad_0C[4];
-    u32 flags;
-    void *textureObjects;
-};
-
-void av_load_free_model_archive(struct AvFreeArchive *archive) {
-    struct AvFreeModel *entry;
-    s32 offset;
+void av_load_free_model_archive(AvModelArchive *archive) {
+    AvModel *model;
     s32 i;
 
-    offset = 0;
-    i = 0;
-    while (i < archive->count) {
-        entry = *(struct AvFreeModel **)((u8 *)archive->entries + offset);
-        if (archive->textureObjects == 0 && entry != 0) {
-            void *p = entry->textureObjects;
-            if (p != 0) {
-                av_load_free_func(p);
+    for (i = 0; i < (s32)archive->count; i++) {
+        model = archive->entries[i].model;
+        if (archive->textureObjects == NULL && model != NULL) {
+            void *objects = model->textureObjects;
+            if (objects != NULL) {
+                av_load_free_func(objects);
             }
         }
-        offset += 8;
-        i += 1;
     }
-    if (archive->textureObjects != 0) {
+    if (archive->textureObjects != NULL) {
         av_load_free_func(archive->textureObjects);
     }
-    if (!(archive->flags & 1)) {
+    if (!(archive->flags & AV_MODEL_ARCHIVE_CALLER_STORAGE)) {
         av_load_free_func(archive);
     }
 }
 
-struct AvFindEntry {
-    void *model;
-    void *name;
-};
-
-struct AvFindArchive {
-    s32 count;
-    u8 pad_4[4];
-    struct AvFindEntry *entries;
-};
-
-void *av_load_find_model(struct AvFindArchive *archive, const char *name) {
-    u32 offset;
+AvModel *av_load_find_model(AvModelArchive *archive, const char *name) {
     s32 i;
-    struct AvFindEntry *entry;
 
-    i = 0;
-    offset = 0;
-    while (i < archive->count) {
-        entry = (struct AvFindEntry *)((u8 *)archive->entries + offset);
-        if (strstr((const char *)entry->name, name) != 0) {
+    for (i = 0; i < (s32)archive->count; i++) {
+        AvModelEntry *entry = &archive->entries[i];
+        if (strstr(entry->name, name) != 0) {
             return entry->model;
         }
-        offset += 8;
-        i += 1;
     }
-    return 0;
+    return NULL;
 }
 
-struct AvTextureRemap {
+/* one texture number and the one that replaces it; 0xFFFF ends a list */
+typedef struct AvTextureSwap {
     u16 key;
     u16 value;
-};
+} AvTextureSwap;
 
-struct AvExternalLayer {
-    u32 flags;
-    u16 index;
-    u16 pad_06;
-    u32 object;
-    u8 pad_0C[0x14];
-};
+static inline u16 swap_texture(u16 index, AvTextureSwap *swaps) {
+    s32 n = 0;
+    AvTextureSwap *swap = swaps;
+    u16 key;
 
-struct AvExternalModel {
-    u8 pad_00[0x18];
-    u16 textureCount;
-    u8 pad_1A[0xA];
-    u32 textureObjects;
-};
+    while ((key = swap->key) != 0xFFFF) {
+        if (index == key) {
+            return swaps[n].value;
+        }
+        swap++;
+        n++;
+    }
+    return index;
+}
 
-struct AvExternalArchive {
-    s32 count;
-    u8 pad_04[4];
-    struct AvExternalModel **entries;
-};
-
-struct AvExternalTextureList {
-    u8 pad_00[4];
-    uintptr_t entries;
-};
-
-void av_load_init_external_textures(struct AvExternalArchive *archive, struct AvExternalTextureList *textures,
-                 struct AvTextureRemap *remap) {
-    struct AvExternalLayer *child;
-    s32 inner;
-    s32 offset;
+void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureList *textures, AvTextureSwap *swaps) {
+    AvTexture *layers;
     s32 i;
     s32 j;
-    struct AvExternalModel *entry;
-    struct AvTextureRemap *p;
-    s32 idx;
-    u16 v;
+    AvModel *model;
+    u16 index;
 
-    i = 0;
-    offset = 0;
-    while (i < archive->count) {
-        entry = *(struct AvExternalModel **)((u8 *)archive->entries + offset);
-        if (entry != 0) {
-            child = (struct AvExternalLayer *)((u8 *)entry + 0x40);
-            j = 0;
-            inner = 0;
-            while (j < entry->textureCount) {
-                if (child->flags & 0x200000) {
-                    v = child->index;
-                    p = remap;
-                    idx = 0;
-                    while (p->key != 0xFFFF) {
-                        if (v == p->key) {
-                            v = remap[idx].value;
-                            break;
-                        }
-                        p++;
-                        idx++;
-                    }
-                    child->object = entry->textureObjects + inner;
-                    av_load_init_tex_obj((AvTexture *)child, (AvTextureFileEntry *)(textures->entries + (v << 4)),
-                                (AvLoadedTextureList *)textures);
+    for (i = 0; i < (s32)archive->count; i++) {
+        model = archive->entries[i].model;
+        if (model != NULL) {
+            layers = (AvTexture *)(model + 1);
+            for (j = 0; j < model->textureCount; j++) {
+                if (layers[j].flags & 0x200000) {
+                    index = swap_texture(layers[j].index, swaps);
+                    layers[j].object = (GXTexObj *)model->textureObjects + j;
+                    av_load_init_tex_obj(&layers[j], (AvTextureFileEntry *)textures->entries + index, textures);
                 }
-                child++;
-                inner += 0x20;
-                j++;
             }
         }
-        offset += 8;
-        i++;
     }
 }
 
-struct AvLayerModel {
-    u8 pad_0[0x18];
-    u16 textureCount;
-};
-
-struct AvLayerArchive {
-    s32 count;
-    u8 pad_4[0x4];
-    struct AvLayerModel **entries;
-};
-
-void av_load_init_archive_textures(struct AvLayerArchive *archive, void *textures) {
-    u8 *child;
-    s32 offset;
+void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList *textures) {
+    AvTexture *layers;
     s32 i;
     s32 j;
-    struct AvLayerModel *entry;
+    AvModel *model;
 
-    i = 0;
-    offset = 0;
-    while (i < archive->count) {
-        entry = *(struct AvLayerModel **)((u8 *)archive->entries + offset);
-        if (entry != 0) {
-            child = (u8 *)entry + 0x40;
-            j = 0;
-            while (j < entry->textureCount) {
-                av_support_init_layer_texture(child, textures);
-                child += 0x20;
-                j++;
+    for (i = 0; i < (s32)archive->count; i++) {
+        model = archive->entries[i].model;
+        if (model != NULL) {
+            layers = (AvTexture *)(model + 1);
+            for (j = 0; j < model->textureCount; j++) {
+                av_support_init_layer_texture(&layers[j], textures);
             }
         }
-        offset += 8;
-        i++;
     }
 }
 
@@ -545,7 +443,7 @@ static inline u32 mip_count(int w, int h) {
     return n;
 }
 
-void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, AvLoadedTextureList *list) {
+void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTextureList *textures) {
     u8 max_lod;
     u8 *image;
     s32 wrap_s;
@@ -555,7 +453,7 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, AvLoadedTex
     s32 min_filter;
     s32 mag_filter;
 
-    image = list->file + tex->imageOffset;
+    image = (u8 *)textures->file + tex->imageOffset;
     if (tex->flags & 0x100) {
         OSReport("invalid texture!\n");
         layer->object = NULL;
@@ -625,6 +523,6 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, AvLoadedTex
             min_filter = 3;
         }
     }
-    GXInitTexObjLOD(layer->object, min_filter, mag_filter, 0.0f, max_lod, layer->lodBias / 10.0f, 0,
-                    (layer->flags >> 6) & 1, layer->maxAniso);
+    GXInitTexObjLOD(layer->object, min_filter, mag_filter, 0.0f, max_lod, layer->lod_bias / 10.0f, 0,
+                    (layer->flags >> 6) & 1, layer->max_aniso);
 }

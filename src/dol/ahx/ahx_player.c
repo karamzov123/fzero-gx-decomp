@@ -1,56 +1,11 @@
 #include "types.h"
 #include "msl/string.h"
-#include "sofdec/sj.h"
-
-typedef struct AhxDecoder AhxDecoder;
-
-typedef struct AhxPlayer {
-    AhxDecoder *decoder;
-    u8 used;
-    s8 state;
-    u8 channels;
-    s8 end_on_empty_input;
-    void *bitstream;
-    SJ *input;
-    SJ *output[2];
-    u32 cleared_before_decoded;
-    u32 decoded;
-    u32 consumed;
-    u32 total;
-    s32 max;
-    s32 callback_interval;
-    s32 since_callback;
-    u32 cleared_before_index;
-    u32 index;
-    void (*callback)(u32);
-    u32 callback_arg;
-    u32 cleared_after_callback;
-    u32 cleared_before_work;
-    u32 work;
-} AhxPlayer;
+#include "dol/ahx.h"
 
 extern s32 ahxPlayerRefs;
 extern u32 ahxPlayerTimes[4];
 extern AhxPlayer *ahxPlayerSlots[16];
 
-extern s32 AhxBitsIsEnd(void *bits);
-extern s32 AhxBitsGetBitPos(void *bits);
-extern void AhxBitsDestroy(void *bits);
-extern void *AhxBitsCreate(SJ *);
-extern int AhxDecoderGetSamplesPerGranule(AhxDecoder *);
-extern int AhxDecoderGetBitsPerSample(AhxDecoder *);
-extern s32 AhxDecoderGetChannelCount(AhxDecoder *decoder);
-extern s32 AhxDecoderDecodeGranule(AhxDecoder *, char *, char *, int);
-extern s32 AhxDecoderIsFrameEnd(AhxDecoder *);
-extern s32 AhxDecoderReadFrameHeader(void *obj);
-extern void AhxDecoderReadStreamHeader(void *dec);
-extern void AhxDecoderStart(void *decoder, void *bits);
-extern void AhxDecoderStop(void *decoder);
-extern void AhxDecoderDestroy(void *decoder);
-extern void *AhxDecoderCreate(u32 *, u32);
-extern void AhxDecoderFinish(void);
-extern u32 AhxDecoderInit(const char *);
-extern int AhxGetTimeStub(void);
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void AhxPlayerDecodeGranule(AhxPlayer *player);
@@ -102,12 +57,12 @@ void AhxPlayerDecodeGranule(AhxPlayer *player) {
     SJ **list;
     s32 size;
     s32 n;
-    char *second;
+    s16 *second;
     SJ *obj;
     SJ *input;
     s32 i;
     s32 byte_count;
-    char *lo;
+    s16 *lo;
     s32 t;
     s32 lim;
 
@@ -147,9 +102,9 @@ void AhxPlayerDecodeGranule(AhxPlayer *player) {
     for (i = 0; i < n; i++) {
         list[i]->interface->get_chunk(list[i], 0, byte_count, &items[i]);
     }
-    lo = (char *)items[0].data;
+    lo = (s16 *)items[0].data;
     if (n == 2) {
-        second = (char *)items[1].data;
+        second = (s16 *)items[1].data;
     }
     if ((s32)((u32)items[0].len >> 1) != count) {
         while (1) {
@@ -188,7 +143,7 @@ void AhxPlayerStop(AhxPlayer *player) {
 }
 
 void AhxPlayerStart(AhxPlayer *player) {
-    void *bitstream;
+    AhxBits *bitstream;
 
     player->cleared_before_decoded = 0;
     player->decoded = 0;
@@ -219,21 +174,22 @@ int AhxPlayerGetState(AhxPlayer *player) {
 
 void AhxPlayerDestroy(AhxPlayer *player) {
     u32 index;
-    void *value;
+    AhxBits *bitstream;
+    AhxDecoder *decoder;
 
     if (player != 0) {
-        value = player->bitstream;
+        bitstream = player->bitstream;
         index = player->index;
-        if (value != 0) {
+        if (bitstream != 0) {
             player->bitstream = 0;
-            AhxBitsDestroy(value);
+            AhxBitsDestroy(bitstream);
         }
-        value = player->decoder;
-        if (value != 0) {
+        decoder = player->decoder;
+        if (decoder != 0) {
             player->decoder = 0;
-            AhxDecoderDestroy(value);
+            AhxDecoderDestroy(decoder);
         }
-        memset(player, 0, 0x4C);
+        memset(player, 0, sizeof(AhxPlayer));
         ahxPlayerSlots[index] = 0;
     }
 }
@@ -264,7 +220,7 @@ AhxPlayer *AhxPlayerCreate(SJ *input, s32 channels, SJ **output, AhxPlayer *work
     if (player->bitstream == 0) {
         return 0;
     }
-    player->decoder = AhxDecoderCreate(&player->work, 0x2BCC);
+    player->decoder = AhxDecoderCreate((AhxDecoder *)(player + 1), sizeof(AhxPlayerWork));
     if (player->decoder == 0) {
         return 0;
     }

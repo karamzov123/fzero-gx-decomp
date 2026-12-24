@@ -970,7 +970,7 @@ void movie_mpeg_play_init(void) {
     } else {
         sCapture = 0;
     }
-    mem_util_set(&init, 0, 0x20);
+    mem_util_set(&init, 0, sizeof(init));
 #if VERSION == VERSION_PAL
     init.rate = !sPal50 ? 59.94f : 50.0f;
 #else

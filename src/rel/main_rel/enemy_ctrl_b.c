@@ -361,11 +361,7 @@ typedef struct {
 struct HudCourseMapMarkFade { s32 frames; u32 unused_word; };
 
 /* _prologue */
-typedef struct {
-f32 x;
-f32 y;
-f32 z;
-} HudWorldPos;
+typedef Vec3 HudWorldPos;
 
 /* _prologue */
 typedef struct {
@@ -3678,7 +3674,7 @@ packet.color_add.g = 255.0f * scratch_value;
 packet.color_add.b = 255.0f * scratch_value;
 packet.color_add.a = 0;
 packet.z = (sprite_default_packet.z - 0.05f) + (0.01f * (s32)(order % mark_count));
-mathutil_mtxA_project_to_screen((HudWorldPos *)((u8 *)&game_race_state + i * 12 + 5128), &mark_screen_pos, tan_half_fov);
+mathutil_mtxA_project_to_screen(&game_race_state.course_map_marks[i], &mark_screen_pos, tan_half_fov);
 scratch_value = (x + mark_screen_pos.x);
 packet.flags = 10;
 packet.x = scratch_value;

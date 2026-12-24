@@ -49,7 +49,7 @@ s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
         return result;
     }
     entry->output[0] = 0xff;
-    __SISteeringTransfer(channel, 1, 3, ResetProc);
+    return __SISteeringTransfer(channel, 1, 3, ResetProc);
 }
 
 void __SISteeringHandler(s32 channel, u32 status, OSContext *interruptedContext) {

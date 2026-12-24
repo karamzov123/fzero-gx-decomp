@@ -149,8 +149,6 @@ void main(int argc, char **argv) {
 void game_main_init(void) {
     u32 reset_code;
     u32 reset_match;
-    u32 progressive;
-    u32 unset_progressive_on, unset_progressive_off;
 
     OSInit();
     DVDInit();
@@ -166,13 +164,9 @@ void game_main_init(void) {
     reset_code = OSGetResetCode();
     reset_match = (u32)PPC_CNTLZW(((u32)1 << 31) - reset_code) >> 5;
     if (reset_match && OSGetProgressiveMode() != 0) {
-        progressive = 1;
-        av_system_set_render_mode(progressive);
-        progressive = unset_progressive_on;
+        av_system_set_render_mode(1);
     } else {
-        progressive = 0;
-        av_system_set_render_mode(progressive);
-        progressive = unset_progressive_off;
+        av_system_set_render_mode(0);
     }
     av_system_init_gx(1, 0xC0000, 1);
     av_frame_init();

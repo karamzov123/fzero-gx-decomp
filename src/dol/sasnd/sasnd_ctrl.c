@@ -1,6 +1,7 @@
 /* Built with -inline auto,deferred: functions are in reverse source order (as in sasnd_core.c), and SndExecPartEvent
  * inlines SndSetSlotProgram, which comes after it in .text. */
 #include "sasnd/sasnd.h"
+#include "dolphin/ax.h"
 
 extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void AXFreeVoice(void *);
@@ -20,7 +21,7 @@ extern void SndDetachTrackVoice(u32);
 extern void SndSetFx(u8, u8);
 
 void SndUpdateBankSlots(u16 event, u8 bankIndex);
-s32 SndVoiceDropCallback(u32 *object);
+s32 SndVoiceDropCallback(AXVPB *object);
 void SndUpdateMatchingVoices(u16 event, u32 mask);
 void SndFreeBankSlots(u8 bankIndex, u8 kind);
 void SndSetSlotProgram(u8 bankIndex, u8 index);
@@ -429,12 +430,12 @@ s32 SndAllocVoice(u8 priority) {
     return result_index;
 }
 
-s32 SndVoiceDropCallback(u32 *object) {
+s32 SndVoiceDropCallback(AXVPB *object) {
     u8 i;
 
     i = 0;
     while (i < 0x40) {
-        if (sndState->voice[i].serial == object[5] && sndState->voice[i].type != 0xFF) {
+        if (sndState->voice[i].serial == object->userContext && sndState->voice[i].type != 0xFF) {
             if (sndState->voice[i].type == 3) {
                 SndDetachTrackVoice(i);
             } else {

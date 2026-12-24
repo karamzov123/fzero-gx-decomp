@@ -4859,7 +4859,7 @@ int effect_init_hboard_plane_impl(HboardPlaneEffect *obj) {
     f32 initial;
     f32 value;
 
-    obj->tex = alloc_from_heap(__OSCurrHeap, 0x24, "effect.c", 0x17a6);
+    obj->tex = alloc_from_heap(__OSCurrHeap, sizeof(EffectChild), "effect.c", 0x17a6);
     child = (EffectChild *)obj->tex;
     size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
     child->image = alloc_from_heap(__OSCurrHeap, size, "effect.c", 0x17ab);

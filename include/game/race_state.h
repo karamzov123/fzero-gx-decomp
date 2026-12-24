@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "layout_check.h"
+#include "game/vec3.h"
 #include "game/race_result.h"
 #include "game/game_progress.h"
 
@@ -56,7 +57,8 @@ struct RaceState {
     u8 time_extension_gate_count;
     u8 time_limit_laps;
     u8 course_map_mark_mask;
-    u8 pad_1406[0x3E];
+    u8 pad_1406[0x2];
+    Vec3 course_map_marks[5];
     TimeRecord new_record;
     u32 target_time;
     u8 port_laps[4];

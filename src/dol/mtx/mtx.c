@@ -101,7 +101,29 @@ static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis,
         psq_st row2_zw_work, 40(m), 0, 0;
     }
 #else
-    (void)m; (void)axis; (void)sT; (void)cT; (void)tT; (void)fc0; (void)axis_xy_work; (void)axis_z; (void)row0_xy_work; (void)row1_xy_work; (void)row2_xy_work; (void)row2_zw_work; (void)row1_zw_work; (void)row1_x_work; (void)row0_zw_work; (void)half_or_sin_axis;
+    extern f32 sqrtf(f32);
+
+    axis_xy_work = axis->x;
+    axis_z = axis->y;
+    row0_xy_work = axis->z;
+    row1_xy_work = 1.0f / sqrtf(axis_xy_work * axis_xy_work + axis_z * axis_z + row0_xy_work * row0_xy_work);
+    axis_xy_work *= row1_xy_work;
+    axis_z *= row1_xy_work;
+    row0_xy_work *= row1_xy_work;
+    tT = 1.0f - cT;
+    m[0][0] = tT * axis_xy_work * axis_xy_work + cT;
+    m[0][1] = tT * axis_xy_work * axis_z - sT * row0_xy_work;
+    m[0][2] = tT * axis_xy_work * row0_xy_work + sT * axis_z;
+    m[0][3] = 0.0f;
+    m[1][0] = tT * axis_xy_work * axis_z + sT * row0_xy_work;
+    m[1][1] = tT * axis_z * axis_z + cT;
+    m[1][2] = tT * axis_z * row0_xy_work - sT * axis_xy_work;
+    m[1][3] = 0.0f;
+    m[2][0] = tT * axis_xy_work * row0_xy_work - sT * axis_z;
+    m[2][1] = tT * axis_z * row0_xy_work + sT * axis_xy_work;
+    m[2][2] = tT * row0_xy_work * row0_xy_work + cT;
+    m[2][3] = 0.0f;
+    (void)fc0; (void)row2_xy_work; (void)row2_zw_work; (void)row1_zw_work; (void)row1_x_work; (void)row0_zw_work; (void)half_or_sin_axis;
 #endif
 }
 

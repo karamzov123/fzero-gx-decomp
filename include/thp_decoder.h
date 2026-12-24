@@ -30,11 +30,8 @@ typedef struct ThpHuffTab {
     u16 numVals;    /* 0x0C */
     u8 pad_E[0x2];  /* 0x0E */
     u8 *vals;       /* 0x10 */
-    u8 pad_14[0x4]; /* 0x14 */
-    s32 maxcode[16];/* 0x18..0x57 */
-    s32 sentinel;   /* 0x58 */
-    s32 pad_5C;     /* 0x5C */
-    s32 valptr[16]; /* 0x60..0x9F */
+    s32 maxcode[18];/* 0x14..0x5B by code length; [17] ends every search */
+    s32 valptr[17]; /* 0x5C..0x9F by code length */
     u8 pad_A0[4];   /* 0xA0..0xA3 */
     u32 size_len;   /* 0xA4..0xA7 */
 } ThpHuffTab;       /* size 0xA8 */

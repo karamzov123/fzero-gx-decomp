@@ -1701,7 +1701,7 @@ void sound_command_callback(void) {
 
 void sound_system_restart(void) {
     u32 mode_or_argument;
-    u32 sound_mode, unset_a, unset_b, unset_c;
+    u32 sound_mode;
     sound_ax_update_is_enabled = 0;
     AXFXSetHooks(sound_axfx_alloc, sound_axfx_free);
     AXRegisterCallback(sound_ax_frame_callback);
@@ -1736,14 +1736,11 @@ void sound_system_restart(void) {
     if (sound_mode == 0) {
     mode_or_argument = 0;
     sound_send_system_command(mode_or_argument, (0xA0000000 + 2304), 0);
-    mode_or_argument = unset_a;
     mode_or_argument = 1;
     ADXT_SetOutputMono(mode_or_argument);
-    mode_or_argument = unset_b;
     } else {
     mode_or_argument = 0;
     sound_send_system_command(mode_or_argument, (0xA0000000 + 2048), 0);
-    mode_or_argument = unset_c;
     }
     sound_is_initialized = 1;
 #if VERSION != VERSION_JPN
@@ -3963,40 +3960,24 @@ void sound_streams_pause(void) {
     }
 }
 
-typedef struct SoundStreamPair {
-    ADXTHandle *bgm;
-    ADXTHandle *voice;
-} SoundStreamPair;
-
-typedef struct SoundResumeState {
-    u8 pad_00[0x2E];
-    u8 scene_is_active;              /* 0x2E */
-    u8 pad_2F[0x9];
-    SoundStreamPair *pair;  /* 0x38 */
-    u8 pad_3C[0x70D];
-    u8 final_lap_bgm_is_pending;      /* 0x749 */
-} SoundResumeState;
-
 // Updates active sound handles and emits the sound-system notification when enabled.
 void sound_streams_resume(void) {
-    SoundResumeState *sound = (SoundResumeState *)&sound_cleared_first_word;
-
-    if (sound->pair != NULL) {
-        if (sound->pair->bgm != NULL &&
-            ADXT_GetStat(sound->pair->bgm) == 3 &&
-            ADXT_GetStatPause(sound->pair->bgm) != 0) {
-            ADXT_Pause(sound->pair->bgm, 0);
+    if (sound_streams != NULL) {
+        if (sound_streams->bgm != NULL &&
+            ADXT_GetStat(sound_streams->bgm) == 3 &&
+            ADXT_GetStatPause(sound_streams->bgm) != 0) {
+            ADXT_Pause(sound_streams->bgm, 0);
         }
 
-        if (game_is_initialized() == 0 || sound->final_lap_bgm_is_pending == 0) {
-            if (sound->pair->voice != NULL &&
-                ADXT_GetStat(sound->pair->voice) == 3 &&
-                ADXT_GetStatPause(sound->pair->voice) != 0) {
-                ADXT_Pause(sound->pair->voice, 0);
+        if (game_is_initialized() == 0 || sound_final_lap_bgm_is_pending == 0) {
+            if (sound_streams->voice != NULL &&
+                ADXT_GetStat(sound_streams->voice) == 3 &&
+                ADXT_GetStatPause(sound_streams->voice) != 0) {
+                ADXT_Pause(sound_streams->voice, 0);
             }
         }
 
-        if (game_is_initialized() != 0 && sound->scene_is_active != 0) {
+        if (game_is_initialized() != 0 && sound_scene_is_active != 0) {
             SndSendSystemCommand(0, 0xA0030000, 0);
         }
     }

@@ -120,16 +120,17 @@ static inline u8 psq_clamp_u8(f32 v) {
 #define psq27_merge2(d, a, b, c, k0, t1, t2, t3) \
     do { \
         const u8 *pa_ = (const u8 *)(a) + 2; \
-        const s8 *pb_ = (const s8 *)(b) + 2; \
-        const s8 *pc_ = (const s8 *)(c) + 2; \
+        const u8 *pb_ = (const u8 *)(b) + 2; \
+        const u8 *pc_ = (const u8 *)(c) + 2; \
         u8 *pd_ = (u8 *)(d) + 2; \
         f32 y0 = (f32)pa_[0], y1 = (f32)pa_[1]; \
-        f32 u0 = (f32)pb_[0], v0 = (f32)pc_[0]; \
+        f32 u0 = 0.5f * (f32)(pb_[0] + pb_[1]); \
+        f32 v0 = 0.5f * (f32)(pc_[0] + pc_[1]); \
         (void)(t1); (void)(t2); (void)(t3); \
         pd_[0] = psq_clamp_u8(y0 * psq27_k1_ + (k0)); \
-        pd_[1] = psq_clamp_u8((y0 + u0) * psq27_k2_ + (k0)); \
+        pd_[1] = psq_clamp_u8(u0 * psq27_k2_ + (k0)); \
         pd_[2] = psq_clamp_u8(y1 * psq27_k1_ + (k0)); \
-        pd_[3] = psq_clamp_u8((y1 + v0) * psq27_k3_ + (k0)); \
+        pd_[3] = psq_clamp_u8(v0 * psq27_k3_ + (k0)); \
         (a) = (void *)pa_; \
         (b) = (void *)pb_; \
         (c) = (void *)pc_; \

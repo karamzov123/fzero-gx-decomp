@@ -78,6 +78,6 @@ u32 JpegDecReadBit(THPDecoder *decoder) {
     }
     byte = decoder->bitBuffer;
     decoder->bitPos = bitPos + 1;
-    return ((byte << bitPos) >> 31) & 1U;
+    return (byte >> (32U - bitPos)) & 1U;
 }
 #endif

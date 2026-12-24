@@ -1,6 +1,9 @@
 /* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
 #include "types.h"
 #include "msl/string.h"
+#include "dolphin/ar.h"
+#include "dolphin/ax.h"
+#include "sofdec/sj.h"
 
 extern void SJCRS_Unlock(void);
 
@@ -19,135 +22,6 @@ static const char *const axrna_play_switch_names[] = {
 
 
 // The retail code performs this read even though its value is discarded.
-
-typedef struct SJCK {
-    unsigned char *data;
-    int len;
-} SJCK;
-
-typedef struct SJ SJ;
-
-typedef struct SJInterface SJInterface;
-
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
-
-typedef void (*ARQCallback)(unsigned long request_address);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    unsigned long owner;
-    unsigned long type;
-    unsigned long priority;
-    unsigned long source;
-    unsigned long destination;
-    unsigned long length;
-    ARQCallback callback;
-} ARQRequest;
-
-typedef struct AXPBMIX {
-    unsigned short vL, vDeltaL, vR, vDeltaR;
-    unsigned short vAuxAL, vDeltaAuxAL, vAuxAR, vDeltaAuxAR;
-    unsigned short vAuxBL, vDeltaAuxBL, vAuxBR, vDeltaAuxBR;
-    unsigned short vAuxBS, vDeltaAuxBS, vS, vDeltaS;
-    unsigned short vAuxAS, vDeltaAuxAS;
-} AXPBMIX;
-
-typedef struct AXPBITD {
-    unsigned short flag, bufferHi, bufferLo, shiftL, shiftR;
-    unsigned short targetShiftL, targetShiftR;
-} AXPBITD;
-
-typedef struct AXPBUPDATE {
-    unsigned short updNum[5];
-    unsigned short dataHi, dataLo;
-} AXPBUPDATE;
-
-typedef struct AXPBDPOP {
-    short aL, aAuxAL, aAuxBL, aR, aAuxAR, aAuxBR, aS, aAuxAS, aAuxBS;
-} AXPBDPOP;
-
-typedef struct AXPBVE {
-    unsigned short currentVolume;
-    short currentDelta;
-} AXPBVE;
-
-typedef struct AXPBFIR {
-    unsigned short numCoefs, coefsHi, coefsLo;
-} AXPBFIR;
-
-typedef struct AXPBADDR {
-    unsigned short loopFlag, format;
-    unsigned short loopAddressHi, loopAddressLo;
-    unsigned short endAddressHi, endAddressLo;
-    unsigned short currentAddressHi, currentAddressLo;
-} AXPBADDR;
-
-typedef struct AXPBADPCM {
-    unsigned short a[8][2];
-    unsigned short gain, pred_scale, yn1, yn2;
-} AXPBADPCM;
-
-typedef struct AXPBSRC {
-    unsigned short ratioHi, ratioLo, currentAddressFrac;
-    unsigned short last_samples[4];
-} AXPBSRC;
-
-typedef struct AXPBADPCMLOOP {
-    unsigned short loop_pred_scale, loop_yn1, loop_yn2;
-} AXPBADPCMLOOP;
-
-typedef struct AXPBLPF {
-    unsigned short on, yn1, a0, b0;
-} AXPBLPF;
-
-typedef struct AXPB {
-    unsigned short nextHi, nextLo, currHi, currLo;
-    unsigned short srcSelect, coefSelect, mixerCtrl, state, type;
-    AXPBMIX mix;
-    AXPBITD itd;
-    AXPBUPDATE update;
-    AXPBDPOP dpop;
-    AXPBVE ve;
-    AXPBFIR fir;
-    AXPBADDR addr;
-    AXPBADPCM adpcm;
-    AXPBSRC src;
-    AXPBADPCMLOOP adpcmLoop;
-    AXPBLPF lpf;
-    unsigned short pad[25];
-} AXPB;
-
-typedef struct _AXVPB {
-    struct _AXVPB *next;
-    struct _AXVPB *prev;
-    struct _AXVPB *next1;
-    unsigned long priority;
-    void (*callback)(void *);
-    unsigned long user_context;
-    unsigned long index, sync, depop;
-    unsigned long updateMS, updateCounter, updateTotal;
-    unsigned short *updateWrite;
-    unsigned short updateData[128];
-    void *itdBuffer;
-    AXPB pb;
-} AXVPB;
 
 typedef struct RNAResource RNAResource;
 
@@ -355,9 +229,9 @@ void ARQPostRequest(void *request, u32 owner, u32 type, u32 priority,
 
 void DCFlushRange(void *address, u32 length);
 
-void axrna_end_flash(unsigned long request_address);
+void axrna_end_flash(uintptr_t request_address);
 
-void axrna_end_trans(unsigned long request_address);
+void axrna_end_trans(uintptr_t request_address);
 
 void axrna_update_play(AXRNAHandle *handle);
 
@@ -385,7 +259,7 @@ static inline void axrna_transfer(AXRNAHandle *handle) {
                                                        &buffer_chunk);
         handle->inputs[channel]->interface->get_chunk(handle->inputs[channel], 1,
                                                       buffer_chunk.len, &input_chunk);
-        transfer_size = input_chunk.len < buffer_chunk.len ? input_chunk.len : buffer_chunk.len;
+        transfer_size = input_chunk.len < buffer_chunk.len ? (int)input_chunk.len : (int)buffer_chunk.len;
         transfer_size = (transfer_size / 32) * 32;
         SJ_SplitChunk(&buffer_chunk, transfer_size, &buffer_chunk, &buffer_remainder);
         handle->buffers[channel]->interface->unget_chunk(handle->buffers[channel], 0,
@@ -407,7 +281,7 @@ static inline void axrna_transfer(AXRNAHandle *handle) {
         DCFlushRange(handle->input_chunks[channel].data, handle->input_chunks[channel].len);
         handle->transfer_pending[channel] = 1;
         ARQPostRequest(&handle->requests[channel], handle->request_owners[channel], 0, 1,
-                       (unsigned long)input_chunk.data, (unsigned long)buffer_chunk.data,
+                       (uintptr_t)input_chunk.data, (uintptr_t)buffer_chunk.data,
                        transfer_size, axrna_end_trans);
     }
 }
@@ -436,7 +310,7 @@ static inline void axrna_flash(AXRNAHandle *handle) {
         DCFlushRange(axrna_zero_buffer, 0x1000);
         handle->flash_pending[channel] = 1;
         ARQPostRequest(&handle->requests[channel], handle->request_owners[channel], 0, 1,
-                       (unsigned long)axrna_zero_buffer, (unsigned long)flash_chunk.data,
+                       (uintptr_t)axrna_zero_buffer, (uintptr_t)flash_chunk.data,
                        transfer_size, axrna_end_flash);
     }
 }
@@ -457,7 +331,7 @@ void AXRNA_ExecHndl(AXRNAHandle *handle) {
     }
 }
 
-void axrna_end_flash(unsigned long request_address) {
+void axrna_end_flash(uintptr_t request_address) {
     u32 v;
     s32 a;
     AXRNAHandle *rec;
@@ -480,62 +354,22 @@ void axrna_end_flash(unsigned long request_address) {
 }
 
 
-typedef void (*AxrnaSjPutChunkFunc)(void *obj, u32 slot, void *ptr);
+/* --- dol/axrna_end_trans.c --- */
+/* --- dol/axrna_end_trans.c --- */
+void axrna_end_trans(uintptr_t request_address) {
+    s32 id;
+    AXRNAHandle *handle;
+    s32 channel;
 
-struct AxrnaSjVtable {
-    u8 pad_0[0x20];
-    AxrnaSjPutChunkFunc fn;
-};
-
-struct AxrnaSjView {
-    struct AxrnaSjVtable *vtable;
-};
-
-struct AxrnaTransView {
-    u8 pad_0[0x3];
-    s8 num_channels;
-    u8 pad_4[0x2C];
-    struct AxrnaSjView *inputs[2];
-    struct AxrnaSjView *buffers[2];
-    u8 input_chunks[2][8];
-    u8 buffer_chunks[2][8];
-    s32 transfer_pending[2];
-    u32 transfer_samples;
-    u32 transfer_position;
-    u8 pad_70[0x78];
-};
-
-struct AxrnaRequestView {
-    u8 pad_0[0x4];
-    u32 owner;
-};
-
-
-void axrna_end_trans(unsigned long request_address) {
-    struct AxrnaRequestView *request = (struct AxrnaRequestView *)request_address;
-    u32 value;
-    u32 index_bits;
-    u32 sign;
-    u32 slot4;
-    u8 *pair;
-    struct AxrnaTransView *entry;
-    s32 *state;
-    s32 slot;
-
-    value = request->owner;
-    index_bits = value & 0x7FFFFFFF;
-    sign = index_bits >> 31;
-    entry = &((struct AxrnaTransView *)(void *)axrna_obj)[(s32)(sign + index_bits) >> 1];
-    slot = (((value & 1) ^ sign) - sign);
-    slot4 = slot << 2;
-    state = (s32 *)(slot4 + (uintptr_t)((u8 *)entry + 0x60));
-    if (*state == 1) {
-        pair = (u8 *)entry + (slot << 3);
-        entry->inputs[slot]->vtable->fn(entry->inputs[slot], 0, pair + 0x40);
-        entry->buffers[slot]->vtable->fn(entry->buffers[slot], 1, pair + 0x50);
-        *state = 0;
-        if (slot == entry->num_channels - 1) {
-            entry->transfer_position = entry->transfer_position + entry->transfer_samples;
+    id = ((const ARQRequest *)request_address)->owner & 0x7FFFFFFF;
+    handle = &axrna_obj[id / 2];
+    channel = id % 2;
+    if (handle->transfer_pending[channel] == 1) {
+        handle->inputs[channel]->interface->put_chunk(handle->inputs[channel], 0, &handle->input_chunks[channel]);
+        handle->buffers[channel]->interface->put_chunk(handle->buffers[channel], 1, &handle->buffer_chunks[channel]);
+        handle->transfer_pending[channel] = 0;
+        if (channel == handle->num_channels - 1) {
+            handle->transfer_position += handle->transfer_samples;
         }
     }
 }
@@ -1070,7 +904,7 @@ void AXRNA_Init(void) {
     if (axrna_init_cnt == 0) {
         RNARES_Init();
         memset(axrna_obj, 0, sizeof(axrna_obj));
-        axrna_zero_buffer = (u8 *)(((unsigned long)axrna_zero_storage + 31) & ~31UL);
+        axrna_zero_buffer = (u8 *)(((uintptr_t)axrna_zero_storage + 31) & ~31);
     }
     axrna_init_cnt++;
 }

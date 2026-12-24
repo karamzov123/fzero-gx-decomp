@@ -1,35 +1,17 @@
 #include "types.h"
 #include "msl/string.h"
-#include "sofdec/sj.h"
-
-/* A bit reader over an SJ stream. The buffer holds up to 32 bits and refills from the current chunk. */
-typedef struct AhxBits {
-    s32 used;
-    SJ *sj;
-    s32 buffer;
-    s32 bits_left;
-    s32 bit_pos;
-    s32 sj_size;
-    s32 chunk_size;
-    SJCK chunk;
-    s32 remaining;
-    u8 *cursor;
-} AhxBits;
+#include "dol/ahx.h"
 
 extern u32 ahxBitMasks[];
 AhxBits ahxBitsSlots[8];
 u32 ahxBitsReadCount;
-extern u32 ahxSubbandLimits[];
-extern u8 ahxAllocTables[];
 
 extern void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
 
-s32 AhxBitsIsEnd(AhxBits *bits);
-s32 AhxBitsRead(AhxBits *bits, s32 count);
 void AhxBitsRefill(AhxBits *bits);
 
-u32 AhxGetBitAllocTable(u32 index, u8 **table) {
-    *table = ahxAllocTables + index * 12288;
+u32 AhxGetBitAllocTable(u32 index, MpaAllocEntry (**table)[16]) {
+    *table = ahxAllocTables[index];
     return ahxSubbandLimits[index];
 }
 

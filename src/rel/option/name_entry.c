@@ -1205,7 +1205,7 @@ u32 i;
 
 u16 *clear;
 option_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
-av_copy_memset_lc(option_name_entry_work, 0, 0x40);
+av_copy_memset_lc(option_name_entry_work, 0, sizeof(*option_name_entry_work));
 option_name_entry_work->main_manager = main_manager;
 option_name_entry_work->disp_manager = disp_manager;
 event_set_manager(main_manager);
