@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_EFFECT_API_H
 #define REL_MAIN_REL_EFFECT_API_H
 
+#include "game/effect.h"
 #include "types.h"
 
 u16 effect_rand15(void);
@@ -19,5 +20,6 @@ s16 effect_car_spawn_hboard_plane(void *car_arg, void *offset_arg, u8 mode, f32 
 void effect_car_spawn_story_explosion(void *car, void *ground_normal);
 void effect_car_spawn_break_ptcl(void *car, void *dir, s32 count, u8 use_pool2);
 void effect_car_spawn_ufo_effects(void *car, void *ground_normal, u16 restart_timer);
+s16 effect_spawn_for_car_pool2(EffectObject *source);
 
 #endif

@@ -1,5 +1,6 @@
 #ifndef DOLPHIN_EXI_H
 #define DOLPHIN_EXI_H
+#include "types.h"
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSInterrupt.h>
 
@@ -20,4 +21,12 @@ BOOL EXISelect(s32 chan, u32 dev, u32 freq);
 EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback);
 BOOL EXISync(s32 chan);
 BOOL EXIUnlock(s32 chan);
+/* dol/exi/EXIBios.c */
+void EXIInit(void);
+s32 EXIGetID(s32 chan, u32 dev, u32 *id);
+/* dol/exi/EXIUart.c */
+void __OSEnableBarnacle(s32 chan, u32 dev);
+int InitializeUART(u32 baud_rate);
+s32 WriteUARTN(const void *buf, unsigned long len);
+
 #endif

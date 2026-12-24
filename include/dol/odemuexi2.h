@@ -1,0 +1,21 @@
+#ifndef DOL_ODEMUEXI2_H
+#define DOL_ODEMUEXI2_H
+
+#include "types.h"
+
+/* dol/odemuexi2/DebuggerDriver.c */
+void DBClose(void);
+void DBOpen(void);
+int DBWrite(const void *src, int size);
+u32 DBRead(void *buffer, u32 count);
+u32 DBQueryData(void);
+u32 DBInitInterrupts(void);
+void DBInitComm(u32 *inputFlagPtr, u32 mtrCallback);
+void MWCallback(void);
+BOOL DBGReadStatus(u32 *value);
+BOOL DBGWrite(u32 offset, const void *buffer, s32 size);
+BOOL DBGRead(u32 offset, u32 *buffer, s32 size);
+BOOL DBGReadMailbox(u32 *value);
+BOOL DBGEXIImm(void *buf, s32 len, u32 type);
+
+#endif

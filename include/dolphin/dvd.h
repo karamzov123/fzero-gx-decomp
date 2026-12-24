@@ -1,6 +1,10 @@
 #ifndef DOLPHIN_DVD_H
 #define DOLPHIN_DVD_H
 
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSAlarm.h"
+#include "types.h"
 #include <dolphin/types.h>
 
 typedef struct DVDDiskID {
@@ -41,4 +45,35 @@ struct DVDFileInfo {
     u32 length;
     DVDCallback callback;
 };
+/* dol/dvd/dvd.c */
+void DVDReset(void);
+s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
+s32 DVDGetDriveStatus(void);
+BOOL DVDSetAutoInvalidation(BOOL autoInval);
+void DVDResume(void);
+BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
+s32 DVDCancel(DVDCommandBlock *block);
+BOOL DVDCheckDisk(void);
+void __DVDPrepareResetAsync(DVDCBCallback callback);
+BOOL __DVDTestAlarm(OSAlarm *alarm);
+/* dol/dvd/dvdFatal.c */
+void __DVDPrintFatalMessage(void);
+/* dol/dvd/dvderror.c */
+void __DVDStoreErrorCode(u32 error);
+/* dol/dvd/dvdfs.c */
+void __DVDFSInit(void);
+BOOL DVDFastOpen(s32 entrynum, DVDFileInfo *fileInfo);
+BOOL DVDChangeDir(char *dirName);
+s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
+/* dol/dvd/dvdlow.c */
+void __DVDInitWA(void);
+void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context);
+BOOL __DVDLowTestAlarm(OSAlarm *alarm);
+/* dol/dvd/dvdqueue.c */
+void __DVDClearWaitingQueue(void);
+BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock *block);
+DVDCommandBlock *__DVDPopWaitingQueue(void);
+BOOL __DVDCheckWaitingQueue(void);
+BOOL __DVDDequeueWaitingQueue(DVDCommandBlock *block);
+
 #endif

@@ -43,5 +43,30 @@ typedef struct LSCObject {
 #ifdef __MWERKS__
 CHECK_SIZE(LSCObject, 0x238);
 #endif
+/* dol/adx/lsc.c */
+void LSC_SetLpFlg(LSCObject *lsc, s32 loop);
+void LSC_CallStatFunc(void);
+void LSC_SetFlowLimit(LSCObject *lsc, s32 limit);
+const char *LSC_GetStmFname(LSCObject *lsc, s32 stream_id);
+s32 LSC_GetStmId(LSCObject *lsc, s32 index);
+s32 LSC_GetNumStm(LSCObject *lsc);
+s32 LSC_GetStat(LSCObject *lsc);
+void LSC_ExecServer(void);
+void LSC_Stop(LSCObject *lsc);
+void LSC_Start(LSCObject *lsc);
+s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
+s32 LSC_EntryFname(LSCObject *lsc, const char *filename);
+void LSC_SetStmHndl(LSCObject *lsc, ADXStream *stream);
+LSCObject *LSC_Create(SJ *sj);
+/* dol/adx/lsc_crs.c */
+void LSC_UnlockCrs(void *lock);
+void LSC_LockCrs(void *lock);
+/* dol/adx/lsc_err.c */
+void LSC_CallErrFunc(const char *fmt, ...);
+/* dol/adx/lsc_ini.c */
+void LSC_Finish(void);
+void LSC_Init(void);
+/* dol/adx/lsc_svr.c */
+void lsc_ExecHndl(LSCObject *lsc);
 
 #endif

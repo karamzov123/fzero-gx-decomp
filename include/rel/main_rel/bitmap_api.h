@@ -6,5 +6,14 @@
 void bitmap_load(s32 index);
 void bitmap_free(int index);
 u16 bitmap_get_image_width(u32 image);
+void bitmap_load_to_arena(s32 index);
+void bitmap_load_to_heap(s32 index, s32 heap_id);
+void bitmap_free_keep_heap(int index);
+void bitmap_free_all_in_heap(int value);
+void bitmap_free_and_reset_sprites(int index);
+void bitmap_create_heap(int index);
+s32 bitmap_is_loaded(s32 index);
+void bitmap_store_images_ptr(u32 index);
+void bitmap_reload_all(void);
 
 #endif

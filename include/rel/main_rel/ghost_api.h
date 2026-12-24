@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_GHOST_API_H
 #define REL_MAIN_REL_GHOST_API_H
 
+#include "rel/main_rel/task_types.h"
 #include "types.h"
 
 void ghost_init(void);
@@ -39,5 +40,6 @@ u32 ghost_is_staff_ghost_earned(s32 course, u32 time);
 void ghost_reset_story_start_timer(void);
 void StoryGhostStartDisp(void);
 u32 ghost_get_staff_time(u32 cup, u32 index);
+void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 
 #endif

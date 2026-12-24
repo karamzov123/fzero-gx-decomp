@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_BACKGROUND_API_H
 #define REL_MAIN_REL_BACKGROUND_API_H
 
+#include "game/course_data.h"
 #include "types.h"
 
 void background_init(void);
@@ -30,5 +31,7 @@ s32 background_register_start_model(s32 rule_index, void **entry);
 void background_find_start_models(int course_id);
 void background_init_start_grid(void);
 void background_draw_start_grid(void);
+void background_load_skeletons(CourseObject *obj, s32 count);
+void background_free_skeletons(CourseObject *items, s32 count);
 
 #endif

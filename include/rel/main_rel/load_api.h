@@ -10,5 +10,20 @@ intptr_t load_close(LoadHandle *handle);
 intptr_t load_read(LoadHandle *handle, void *addr, u32 length, u32 offset);
 u32 load_get_size(LoadHandle *handle);
 s32 load_queue_file(const void *path, s32 kind);
+void load_init(void);
+void load_update(void);
+s32 load_is_busy(void);
+s32 load_cancel(u32 index);
+void load_cancel_all(void);
+void load_queue_reset_aram_cursor(void);
+u32 load_queue_call(void *callback, volatile void *callback_arg);
+u32 load_get_aram_cursor(void);
+void load_set_lock_new_slots(u32 value);
+u32 load_get_aram_end(void);
+void load_free_unlocked_slots(void);
+void load_free_all_slots(void);
+void load_init_bitmaps(void);
+void load_mode_bitmaps(s16 index);
+void load_free_mode_bitmaps(s16 index);
 
 #endif

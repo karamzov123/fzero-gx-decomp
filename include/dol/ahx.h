@@ -1,6 +1,7 @@
 #ifndef DOL_AHX_H
 #define DOL_AHX_H
 
+#include "sofdec/adxt.h"
 #include "types.h"
 #include "dol/mpeg_audio.h"
 #include "sofdec/sj.h"
@@ -141,5 +142,37 @@ AhxSynth *AhxSynthCreate(AhxSynth *synth, u32 size);
 void AhxSynthFinish(void);
 void AhxSynthInit(void);
 void AhxSynthFilter(AhxSynth *synth, f32 *input, s32 channel, s16 *out);
+/* dol/ahx/ahx_adxt.c */
+void ADXT_DetachAHX(ADXTHandle *adxt);
+void ADXT_AttachAHX(ADXTHandle *adxt, void *work, u32 size);
+/* dol/ahx/ahx_player.c */
+u32 AhxPlayerGetDecodedSamples(AhxPlayer *player);
+u32 AhxPlayerGetConsumedBytes(AhxPlayer *player);
+void AhxPlayerExec(AhxPlayer *player);
+void AhxPlayerStop(AhxPlayer *player);
+void AhxPlayerStart(AhxPlayer *player);
+void AhxPlayerSetInput(AhxPlayer *player, SJ *input);
+int AhxPlayerGetState(AhxPlayer *player);
+void AhxPlayerDestroy(AhxPlayer *player);
+AhxPlayer *AhxPlayerCreate(SJ *input, s32 channels, SJ **output, AhxPlayer *work, u32 size);
+s32 AhxPlayerFinish(void);
+s32 AhxPlayerInit(void);
+/* dol/ahx/ahx_synth.c */
+void AhxSynthWindowPos15(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos14(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos13(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos12(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos11(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos10(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos9(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos8(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos7(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos6(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos5(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos4(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos3(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos2(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos1(f32 *ring, f32 *window, s16 *out);
+void AhxSynthWindowPos0(f32 *ring, f32 *window, s16 *out);
 
 #endif

@@ -88,5 +88,8 @@ u8 game_progress_is_subtitles_on(void);
 void game_progress_toggle_subtitles(void);
 void game_progress_unlock_ending_movie(s32 index);
 u32 game_progress_is_ending_movie_unlocked_raw(s32 index);
+f32 spline_eval(s32 count, f32 *times, f32 *points, f32 *coefs, f32 value);
+void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs);
+void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table);
 
 #endif

@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_OS_OSTHREAD_H
 #define DOLPHIN_OS_OSTHREAD_H
 
+#include "types.h"
 #include <dolphin/os/OSContext.h>
 
 typedef struct OSThread OSThread;
@@ -81,5 +82,7 @@ void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
 BOOL OSSetThreadPriority(OSThread *thread, OSPriority priority);
 OSPriority OSGetThreadPriority(OSThread *thread);
+/* dol/os/OSThread.c */
+void __OSReschedule(void);
 
 #endif

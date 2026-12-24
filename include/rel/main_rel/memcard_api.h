@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_MEMCARD_API_H
 #define REL_MAIN_REL_MEMCARD_API_H
 
+#include "game/memcard_request.h"
 #include "types.h"
 
 void memcard_init(void);
@@ -37,5 +38,6 @@ void memcard_reset_game_data(void);
 void memcard_apply_game_data(void);
 u32 memcard_make_timestamp(void);
 void memcard_recover_tmp_file(void);
+void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
 
 #endif

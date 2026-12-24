@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_SOUND_API_H
 #define REL_MAIN_REL_SOUND_API_H
 
+#include "game/main_rel/car_progress.h"
 #include "types.h"
 
 void *sound_axfx_alloc(u32 size);
@@ -66,5 +67,6 @@ u8 sound_is_command_received(void);
 void sound_set_command_received(u8 value);
 void sound_streams_pause(void);
 void sound_streams_resume(void);
+void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, CarProgress *state);
 
 #endif

@@ -1,6 +1,7 @@
 #ifndef DOL_LG_H
 #define DOL_LG_H
 
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 
 /* Logitech steering wheel library (src/dol/lg/lg.c). The functions return 0 or a negative error. */
@@ -88,5 +89,14 @@ s32 LGUpdateForceEffect(u32 effect_id, const LGForceEffect *params);
 s32 LGStartForceEffect(u32 effect_id);
 s32 LGStopForceEffect(u32 effect_id);
 s32 LGDestroyForceEffect(u32 effect_id);
+/* dol/lg/lg_view.c */
+void screen_2d_init(void);
+void screen_2d_set_size(f32 width, f32 height);
+void screen_2d_get_size(f32 *width, f32 *height);
+f32 screen_2d_set_height(f32 height);
+void screen_2d_setup_projection(void);
+void screen_2d_draw(void);
+void screen_fade_set_color(GXColor color);
+void screen_fade_set_alpha(f32 alpha);
 
 #endif

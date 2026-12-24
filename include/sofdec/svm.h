@@ -1,0 +1,25 @@
+#ifndef SOFDEC_SVM_H
+#define SOFDEC_SVM_H
+
+#include "types.h"
+
+/* dol/adx/svm.c */
+unsigned int SVM_TestAndSet(int *value);
+void SVM_Finish(void);
+void SVM_Init(void);
+int SVM_ExecSvrMwIdle(void);
+int SVM_ExecSvrMain(void);
+int SVM_ExecSvrFs(void);
+int SVM_ExecSvrVsync(void);
+void SVM_GotoSvrBorder(int server_type);
+void SVM_DelCbSvr(int server_type, int id);
+void SVM_CallErr1(const char *msg);
+void SVM_CallErr(const char *message, ...);
+void SVM_UnlockType5(void);
+void SVM_UnlockType3(void);
+void SVM_LockType5(void);
+void SVM_LockType3(void);
+void SVM_Unlock(void);
+void SVM_Lock(void);
+
+#endif

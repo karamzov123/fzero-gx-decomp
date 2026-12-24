@@ -30,5 +30,22 @@ struct SJInterface {
 struct SJ {
     const SJInterface *interface;
 };
+/* dol/adx/sj_crs.c */
+void SJCRS_Unlock(void);
+void SJCRS_Lock(void);
+/* dol/adx/sj_err.c */
+void SJERR_CallErr(const char *message);
+/* dol/adx/sj_mem.c */
+void SJMEM_Finish(void);
+void SJMEM_Init(void);
+/* dol/adx/sj_rbf.c */
+u8 *SJRBF_GetBufPtr(SJ *sj);
+void SJRBF_Finish(void);
+void SJRBF_Init(void);
+/* dol/adx/sj_uni.c */
+void SJUNI_Finish(void);
+void SJUNI_Init(void);
+/* dol/adx/sj_utl.c */
+unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
 #endif

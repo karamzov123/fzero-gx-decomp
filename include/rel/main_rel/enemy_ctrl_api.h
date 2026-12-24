@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_ENEMY_CTRL_API_H
 #define REL_MAIN_REL_ENEMY_CTRL_API_H
 
+#include "game/main_rel/car_types.h"
 #include "types.h"
 
 u32 enemy_ctrl_get_random_seed(void);
@@ -45,5 +46,7 @@ void hud_set_lap_time(u32 index, u32 value);
 void hud_set_best_lap_time(u32 view, u32 time);
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 void hud_draw_energy_meter_for_operation(s32 car_index);
+void enemy_ctrl_setup_cars(CarBody *racer);
+void enemy_ctrl_apply_ai_output(CarBody *self);
 
 #endif

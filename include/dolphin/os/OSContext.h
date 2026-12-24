@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_OS_OSCONTEXT_H
 #define DOLPHIN_OS_OSCONTEXT_H
 
+#include "types.h"
 #include <dolphin/types.h>
 
 typedef struct OSContext {
@@ -22,5 +23,12 @@ typedef struct OSContext {
 } OSContext;
 
 void OSSetCurrentContext(OSContext* context);
+/* dol/os/OSContext.c */
+void OSSaveFPUContext(OSContext *fpuContext);
+OSContext *OSGetCurrentContext(void);
+u32 OSSaveContext(OSContext *context);
+void OSLoadContext(OSContext *context);
+u32 OSGetStackPointer(void);
+void OSInitContext(OSContext *context, uintptr_t pc, uintptr_t newsp);
 
 #endif

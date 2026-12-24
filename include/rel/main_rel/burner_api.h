@@ -1,0 +1,16 @@
+#ifndef REL_MAIN_REL_BURNER_API_H
+#define REL_MAIN_REL_BURNER_API_H
+
+#include "types.h"
+
+/* rel/main_rel/burner.c */
+void burner_init(void);
+void Burner(void *context);
+void burner_exit(void);
+void BurnerDisp(void *context);
+void burner_free_car_burners(void *owner);
+void burner_reset_all(void);
+void burner_reset_car(void *owner);
+void burner_set_new_burner_brightness(f32 value);
+
+#endif

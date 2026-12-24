@@ -19,5 +19,18 @@ typedef struct ARQRequest {
     ARQCallback callback;
 } ARQRequest;
 #endif
+/* dol/ar/ar.c */
+u32 ARGetDMAStatus(void);
+void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
+u32 ARAlloc(u32 value);
+u32 ARFree(u32 *length);
+u32 ARInit(u32 *stack_index_addr, u32 num_entries);
+void __ARClearInterrupt(void);
+u16 __ARGetInterruptStatus(void);
+/* dol/ar/arq.c */
+void ARQInit(void);
+void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
+void ARQSetChunkSize(u32 size);
+u32 ARQGetChunkSize(void);
 
 #endif

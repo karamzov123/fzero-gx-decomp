@@ -1,6 +1,8 @@
 #ifndef REL_MAIN_REL_REPLAY_API_H
 #define REL_MAIN_REL_REPLAY_API_H
 
+#include "game/pad_state.h"
+#include "game/replay_state.h"
 #include "types.h"
 
 void replay_alloc(void);
@@ -23,5 +25,8 @@ u8 replay_can_be_saved(void);
 void replay_set_input_end(u16 value);
 void replay_set_random_seed(u32 value);
 u32 replay_pick_random_seed(void);
+void replay_update_input(PadControl *inputs, u8 *out, u8 *mask);
+void ReplayInfoEncode(ReplayState *state);
+void ReplayInfoDecode(ReplayState *state);
 
 #endif

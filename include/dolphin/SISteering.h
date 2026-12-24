@@ -16,5 +16,7 @@ typedef struct SISteeringControl {
 } SISteeringControl;
 
 extern SISteeringControl si_steering_control[4];
+/* dol/si/SISteering.c */
+s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32));
 
 #endif

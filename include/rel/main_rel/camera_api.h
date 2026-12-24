@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_CAMERA_API_H
 #define REL_MAIN_REL_CAMERA_API_H
 
+#include "game/game_camera.h"
 #include "types.h"
 #include "game/vec3.h"
 
@@ -55,5 +56,7 @@ void live_camera_stop_shake(void);
 void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta);
 void game_camera_stop_shake(s16 index);
 void camera_reset_first_view(void);
+LiveCamera *live_camera_get(void);
+GameCamera *game_camera_get(void);
 
 #endif

@@ -73,5 +73,16 @@ MpsHandle *MPS_Create(void);
 int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
 void MPS_Finish(void);
 int MPS_Init(int handle_count, void *work);
+/* rel/movie_module/mps_dec.c */
+void mps_dec_init_noop(void);
+void mps_dec_finish_noop(void);
+/* rel/movie_module/mps_del.c */
+s32 MPS_ClassifyStartCode(const u8 *data);
+/* rel/movie_module/mps_get.c */
+void mps_get_init_noop(void);
+void mps_get_finish_noop(void);
+/* rel/movie_module/mps_lib.c */
+int mps_set_error(MpsHandle *handle, int error);
+intptr_t mps_check_handle_invalid(MpsHandle *handle);
 
 #endif

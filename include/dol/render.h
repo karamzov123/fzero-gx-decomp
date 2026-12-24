@@ -1,0 +1,22 @@
+#ifndef DOL_RENDER_H
+#define DOL_RENDER_H
+
+#include "types.h"
+#include "dolphin/gx/GXStruct.h"
+
+/* dol/render/render_clear.c */
+void render_clear_screen_black(void);
+void render_claim_clear_color(GXColor color);
+void render_claim_black_clear_color(void);
+void render_apply_clear_color(void);
+void render_reset_clear_color(s32 force);
+/* dol/render/render_util.c */
+u32 mathutil_vec_is_nan_or_inf(f32 *vec);
+u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
+GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter);
+GXColor color_pulse(GXColor from, GXColor to, f32 speed);
+void render_fill_view(GXColor *color);
+void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
+s32 tv_scale_frame_count(s32 frames);
+
+#endif

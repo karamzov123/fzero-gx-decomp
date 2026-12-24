@@ -1,6 +1,11 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_API_H
 #define REL_MAIN_REL_SEL_STATIC_API_H
 
+#include "game/machine_record.h"
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/parts.h"
+#include "game/player_wait.h"
+#include "game/rob.h"
 #include "types.h"
 
 void sels_init_car_color_sets(void);
@@ -26,5 +31,11 @@ s32 sels_get_time_left(void);
 void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course);
 void sels_update_mini_stage(void);
 void sels_update_course_music(u16 course);
+void sels_clear_player_state(PlayerWait *wait);
+void sels_clear_car_models(Car *entries);
+void sels_free_custom_car_models(MachineParts *models);
+void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num);
+void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, void *wait);
+MachineRecord *sels_get_machine_records(void);
 
 #endif

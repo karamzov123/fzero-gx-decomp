@@ -1,6 +1,9 @@
 #ifndef DOLPHIN_CARD_CARDPRIV_H
 #define DOLPHIN_CARD_CARDPRIV_H
 
+#include "dolphin/card.h"
+#include "dolphin/dvd.h"
+#include "types.h"
 #include "version.h"
 #include <dolphin/card.h>
 #include <dolphin/dsp.h>
@@ -140,5 +143,20 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]);
 s32 __CARDEnableInterrupt(s32 chan, BOOL enable);
 s32 __CARDWrite(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback);
 s32 __CARDWritePage(s32 chan, CARDCallback callback);
+/* dol/card/CARDBios.c */
+void CARDInit(void);
+const DVDDiskID *CARDGetDiskID(s32 chan);
+s32 CARDSetDiskID(s32 chan, const DVDDiskID *diskID);
+/* dol/card/CARDFormat.c */
+s32 CARDFormatAsync(s32 chan, CARDCallback callback);
+/* dol/card/CARDMount.c */
+s32 CARDMount(s32 chan, void *workArea, CARDCallback detachCallback);
+/* dol/card/CARDNet.c */
+s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback);
+/* dol/card/CARDRdwr.c */
+s32 CARDGetXferredBytes(s32 chan);
+/* dol/card/CARDStatEx.c */
+s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out);
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback callback);
 
 #endif

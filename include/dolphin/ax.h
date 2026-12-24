@@ -234,5 +234,54 @@ typedef struct _AXPROFILE {
 #define AX_SYNC_FLAG_COPYSTATE     (1 << 2)
 #define AX_SYNC_FLAG_COPYMXRCTRL   (1 << 1)
 #define AX_SYNC_FLAG_COPYSELECT    (1 << 0)
+/* dol/ax/AX.c */
+void AXClearUnreadBytes(void);
+void AXQuit(void);
+/* dol/ax/AXAlloc.c */
+void __AXServiceCallbackStack(void);
+void __AXAllocInit(void);
+void __AXAllocQuit(void);
+/* dol/ax/AXAux.c */
+void __AXAuxInit(void);
+void __AXAuxQuit(void);
+void __AXGetAuxAInput(uintptr_t *address);
+void __AXGetAuxAInputDpl2(uintptr_t *address);
+void __AXGetAuxAOutput(uintptr_t *address);
+void __AXGetAuxAOutputDpl2R(uintptr_t *address);
+void __AXGetAuxAOutputDpl2Ls(uintptr_t *address);
+void __AXGetAuxAOutputDpl2Rs(uintptr_t *address);
+void __AXGetAuxBInput(uintptr_t *address);
+void __AXGetAuxBOutput(uintptr_t *address);
+void __AXGetAuxBForDPL2(uintptr_t *address);
+void __AXGetAuxBOutputDPL2(uintptr_t *address);
+void __AXProcessAux(void);
+void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context);
+void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context);
+/* dol/ax/AXCL.c */
+u32 __AXGetCommandListCycles(void);
+u8 *__AXGetCommandListAddress(void);
+void __AXNextFrame(void *sbuffer, void *buffer);
+void __AXClInit(void);
+void __AXClQuit(void);
+void AXSetMode(u32 mode);
+u32 AXGetMode(void);
+/* dol/ax/AXOut.c */
+void __AXOutQuit(void);
+/* dol/ax/AXProf.c */
+uintptr_t __AXGetCurrentProfile(void);
+void AXInitProfile(uintptr_t buffer, u32 count);
+u32 AXGetProfile(void);
+/* dol/ax/AXSPB.c */
+uintptr_t __AXGetStudio(void);
+void __AXPrintStudio(void);
+void __AXSPBInit(void);
+void __AXSPBQuit(void);
+void __AXDepopVoice(AXPB *p);
+/* dol/ax/AXVPB.c */
+u32 __AXGetNumVoices(void);
+void __AXSyncPBs(u32 lessDspCycles);
+AXPB* __AXGetPBs(void);
+void __AXVPBInit(void);
+void __AXVPBQuit(void);
 
 #endif

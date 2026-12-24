@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_PHYS_API_H
 #define REL_MAIN_REL_PHYS_API_H
 
+#include "game/vec3.h"
 #include "types.h"
 #include "game/main_rel/phys_types.h"
 
@@ -44,5 +45,11 @@ void phys_test_edit_params(PhysObj *objs, s16 count);
 void phys_init_shadow_view(f32 width, f32 height);
 s32 phys_shadow_volumes_view_callback(void *context);
 void PhysShadowPreRend(void *context);
+void phys_bounce_obj(PhysObj *obj, Vec3 *dir, f32 min_speed);
+Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
+Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
+Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
+s32 phys_has_obj_flags(PhysObj *obj, u64 mask);
+void phys_clear_obj_flags(PhysObj *obj, u64 mask);
 
 #endif

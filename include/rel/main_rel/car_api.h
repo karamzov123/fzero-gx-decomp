@@ -1,6 +1,10 @@
 #ifndef REL_MAIN_REL_CAR_API_H
 #define REL_MAIN_REL_CAR_API_H
 
+#include "dol/av_model.h"
+#include "game/main_rel/car_types.h"
+#include "game/vec3.h"
+#include "rel/main_rel/task_types.h"
 #include "types.h"
 #include "game/car_load_entry.h"
 
@@ -89,5 +93,65 @@ s32 car_is_debug_enabled(void);
 void car_set_debug_enabled(u8 value);
 void car_measure_lod_draw_times(void);
 void SetAllCarLOD(void *context);
+void car_free_array(Car *cars, s8 count);
+void car_get_common_file_name(s16 car_type, void *name);
+void car_load_stock_emblem_models(void **p, s16 idx, s16 mask);
+void car_free_stock_emblem_models(uintptr_t models);
+void car_set_color(Car *car, s16 from, s16 to);
+void car_set_color_by_mask(Car *car, u8 fromMask, u8 toMask);
+s8 car_get_lod_model_count(Car *car, s8 lod);
+void car_set_calc_callback(CarHook hook);
+void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode);
+CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry *items, u32 count);
+void car_set_race_active(s32 enabled);
+f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value);
+s16 car_get_crash_model_index(s16 value, s16 divisor);
+void car_free_bodies(void);
+void car_free_models(void);
+s32 car_compare_grid_order(s16 *a, s16 *b);
+void car_place_on_start_grid_common(f32 speed);
+void car_reset_at_speed(void *car, f32 speed);
+void car_get_effect_pos(u32 index, Vec3 *out);
+Car *car_find_data_by_kind(int id);
+void car_clear_time(u32 *p, u32 val);
+void car_update_progress_without_race(CarBody *car, s32 reset);
+f32 car_get_road_forward_x(u32 index);
+f32 car_get_road_forward_y(u32 index);
+f32 car_get_road_forward_z(u32 index);
+f32 car_get_road_up_x(u32 index);
+f32 car_get_road_up_y(u32 index);
+f32 car_get_road_up_z(u32 index);
+f32 car_get_road_flat_width(u32 index);
+u32 car_get_branch_record_count(u32 index);
+u32 car_get_branch(u32 index);
+f32 car_get_race_distance(u32 index);
+f32 car_get_course_length(u32 index);
+f32 car_get_lap_distance(u32 index);
+u8 car_get_progress_rank(u32 index);
+u8 car_get_unread_progress_byte(u32 index);
+u16 car_get_yaw_on_road(u32 index);
+f32 car_get_rel_xpos(u32 index);
+f32 car_get_pitch_input(u32 index);
+f32 car_get_slide_input(u32 index);
+f32 car_get_steer_input(u32 index);
+f32 car_get_accel_input(s32 index);
+f32 car_get_brake_input(s32 index);
+s32 car_get_cpu_flags(s32 index);
+s32 car_get_cpu_mode(s32 index);
+void *car_get_kind_ptr(void);
+void *car_get_pos_ptr(void);
+u32 *car_get_unread_data_bytes_ptr(void);
+void *car_get_data_kind_ptr(void);
+void *car_get_tex_size_ptr(void);
+void *car_get_tex_percent_ptr(void);
+void *car_get_vtx_num_ptr(void);
+void *car_get_vtx_percent_ptr(void);
+void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale);
+void car_load_story_model(void);
+void car_free_story_model(void);
+void car_draw_story_model(void *mtx);
+void car_set_override_color(Car *obj, u32 value);
+void car_begin_color_override(uintptr_t value);
+void car_end_color_override(void);
 
 #endif

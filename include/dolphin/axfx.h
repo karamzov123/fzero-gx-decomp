@@ -155,5 +155,9 @@ CHECK_SIZE(AXFX_REVERBHI, 0x1E0);
 CHECK_SIZE(AXFX_REVERBHI_DPL2, 0x26C);
 CHECK_SIZE(AXFX_CHORUS, 0x9C);
 CHECK_SIZE(AXFX_DELAY, 0x60);
+/* dol/axfx/axfx.c */
+void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
+/* dol/axfx/reverb_std.c */
+void AXFXReverbStdCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBSTD* reverb);
 
 #endif

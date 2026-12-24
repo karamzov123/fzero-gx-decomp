@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_OS_OSRTC_H
 #define DOLPHIN_OS_OSRTC_H
 
+#include "types.h"
 #include <dolphin/types.h>
 
 typedef struct OSSramEx {
@@ -35,4 +36,13 @@ typedef struct SramControlBlock {
     BOOL sync;
     void (*callback)(void);
 } SramControlBlock;
+/* dol/os/OSRtc.c */
+OSSram *__OSLockSram(void);
+BOOL __OSSyncSram(void);
+u32 OSGetSoundMode(void);
+u32 OSGetProgressiveMode(void);
+u8 OSGetLanguage(void);
+u32 OSGetEuRgb60Mode(void);
+void OSSetEuRgb60Mode(u32 on);
+
 #endif

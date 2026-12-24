@@ -153,5 +153,15 @@ void SFXA_SetLuminance(SFXAObject *object, s32 low, s32 high, s32 reverse);
 s32 SFXA_NeedLuminanceUpdate(SFXAObject *object);
 void SFXA_MakeSplitLumaTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table);
 void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table);
+/* rel/movie_module/sfx_alp.c */
+void SFXA_Init(void);
+void SFXA_Finish(void);
+SFXAObject *SFXA_Create(void);
+void SFXA_Destroy(SFXAObject *object);
+/* rel/movie_module/sfx_zmv.c */
+void SFXZ_Init(void);
+void SFXZ_Finish(void);
+SFXZObject *SFXZ_Create(void);
+void SFXZ_Destroy(SFXZObject *object);
 
 #endif

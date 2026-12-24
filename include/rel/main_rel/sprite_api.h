@@ -1,6 +1,8 @@
 #ifndef REL_MAIN_REL_SPRITE_API_H
 #define REL_MAIN_REL_SPRITE_API_H
 
+#include "dolphin/gx/GXStruct.h"
+#include "game/main_rel/sprite_object.h"
 #include "types.h"
 
 struct FontDrawPacket;
@@ -39,5 +41,7 @@ char *ordinal_get_suffix_for_language(u32 number, s32 column);
 char *ordinal_get_suffix(u32 number);
 void sprite_set_offset(s32 x, s32 y);
 void sprite_set_alpha_scale(f32 value);
+Sprite *sprite_alloc_object(void);
+void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 
 #endif

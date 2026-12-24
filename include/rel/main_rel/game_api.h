@@ -1,6 +1,9 @@
 #ifndef REL_MAIN_REL_GAME_API_H
 #define REL_MAIN_REL_GAME_API_H
 
+#include "game/machine_record.h"
+#include "game/race_state.h"
+#include "rel/main_rel/task_types.h"
 #include "types.h"
 
 void game_open_result_menu(void);
@@ -88,5 +91,9 @@ s32 game_is_menu_open(void);
 u8 game_get_capture_count(void);
 u32 game_get_submode_frames(void);
 int game_is_restart_pending(void);
+MachineRecord *game_get_machine_records_ptr(void);
+void game_request_start(void (*setup)(RaceState *), u8 hosted);
+void game_set_exit_callback(void (*callback)(RaceState *gs));
+void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manager);
 
 #endif

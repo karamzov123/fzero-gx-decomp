@@ -1,5 +1,6 @@
 #ifndef DOLPHIN_OS_OSRESET_H
 #define DOLPHIN_OS_OSRESET_H
+#include "types.h"
 #include <dolphin/types.h>
 
 typedef BOOL (*OSResetFunction)(BOOL final);
@@ -14,4 +15,7 @@ struct OSResetFunctionInfo {
 };
 
 void OSRegisterResetFunction(OSResetFunctionInfo *func);
+/* dol/os/OSReset.c */
+void OSResetSystem(int reset, u32 resetCode, int force_menu);
+
 #endif

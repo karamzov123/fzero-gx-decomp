@@ -1,6 +1,9 @@
 #ifndef DOLPHIN_DSP_H
 #define DOLPHIN_DSP_H
 
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "types.h"
 #include <dolphin/os/OSTime.h>
 
 typedef void (*DSPCallback)(void *task);
@@ -26,5 +29,16 @@ typedef struct STRUCT_DSP_TASK {
     OSTime t_context;
     OSTime t_task;
 } DSPTaskInfo;
+/* dol/dsp/dsp.c */
+u32 DSPCheckMailToDSP(void);
+u32 DSPCheckMailFromDSP(void);
+void DSPSendMailToDSP(u32 mail);
+void DSPInit(void);
+/* dol/dsp/dsp_debug.c */
+void __DSP_debug_printf(const char *fmt, ...);
+/* dol/dsp/dsp_task.c */
+void __DSPHandler(__OSInterrupt, OSContext *context);
+void __DSP_insert_task(DSPTaskInfo *task);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 #endif

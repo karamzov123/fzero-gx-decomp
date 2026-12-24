@@ -1,6 +1,11 @@
 #ifndef REL_MAIN_REL_SEL_STATIC_DISP_API_H
 #define REL_MAIN_REL_SEL_STATIC_DISP_API_H
 
+#include "font_callback.h"
+#include "game/emb_projection.h"
+#include "game/main_rel/car_types.h"
+#include "game/rob.h"
+#include "game/sel_machine_config.h"
 #include "types.h"
 
 void SelS_MachineConfigDisp(void *ctx);
@@ -66,5 +71,12 @@ void sels_disp_course_music_toggle(u8 course);
 u8 sels_get_player_order(u8 player);
 int sels_get_player_by_order(u8 order);
 void result_draw(void);
+void sels_disp_rob(s16 idx, void *eye, void *target, Rob *robs, Rob *partners, s32 mode);
+s32 sels_rob_view_callback(void *context);
+s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value);
+void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
+void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
+EmbProjection *sels_get_emb_projection(u8 slot);
+Car *sels_get_emblem_car_model(u8 slot);
 
 #endif

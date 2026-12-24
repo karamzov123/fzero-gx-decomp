@@ -2,6 +2,7 @@
 #define DOLPHIN_VI_H
 
 /* Dolphin SDK Video Interface (VI) public API. */
+#include "types.h"
 #include "dolphin/types.h"
 
 void VIFlush(void);
@@ -10,5 +11,10 @@ u32 VIGetRetraceCount(void);
 u32 VIGetTvFormat(void);
 u32 VIGetDTVStatus(void);
 void VISetBlack(BOOL black);
+/* dol/vi/vi.c */
+void VIInit(void);
+void VISetNextFrameBuffer(void *fb);
+u32 VIGetNextField(void);
+u32 VIGetCurrentLine(void);
 
 #endif
