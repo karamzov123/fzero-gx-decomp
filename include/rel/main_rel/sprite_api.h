@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+struct FontDrawPacket;
+struct FontVertex;
+
 void sprite_init_objects(void);
 void sprite_update_objects(void);
 void sprite_draw_objects(void);
@@ -26,7 +29,7 @@ void sprite_save_wide_anchor(void);
 void sprite_restore_wide_anchor(void);
 f32 sprite_get_wide_x(s32 value);
 f32 sprite_get_wide_width(s32 value);
-void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
+void sprite_gradient_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
