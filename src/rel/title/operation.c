@@ -454,19 +454,19 @@ void operation_read_replay_events(void) {
     replay_state.buffer->index = 0;
 }
 
-int operation_race_update(void) {
+s32 operation_race_update(RaceState *race) {
     return 0;
 }
 
-int operation_race_check_end(void) {
+s32 operation_race_check_end(RaceState *race) {
     return 0;
 }
 
-int operation_race_update_paused(void) {
+s32 operation_race_update_paused(void) {
     return 2;
 }
 
-s32 operation_race_start(void) {
+s32 operation_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
@@ -475,10 +475,10 @@ s32 operation_race_start(void) {
 void operation_race_setup(void *race_state) {
     RaceState *race = race_state;
     u32 previous_heap;
-    race->race_update = (GameStepFn)operation_race_update;
-    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
-    race->check_race_end = (GameModeFn)operation_race_check_end;
-    race->race_start_init = (GameStepFn)operation_race_start;
+    race->race_update = operation_race_update;
+    race->race_update_paused = operation_race_update_paused;
+    race->check_race_end = operation_race_check_end;
+    race->race_start_init = operation_race_start;
     camera_set_type(0, 0);
     race->flags |= 513;
     race->flags |= 0x800000;
@@ -494,10 +494,10 @@ void license_card_race_setup(void *race_state) {
     PartSelection parts0;
     u32 previous_heap;
 
-    race->race_update = (GameStepFn)operation_race_update;
-    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
-    race->check_race_end = (GameModeFn)operation_race_check_end;
-    race->race_start_init = (GameStepFn)operation_race_start;
+    race->race_update = operation_race_update;
+    race->race_update_paused = operation_race_update_paused;
+    race->check_race_end = operation_race_check_end;
+    race->race_start_init = operation_race_start;
     race->flags |= 513;
     race->flags = (race->flags | 0x200000) | 256;
     race->flags |= 32768;

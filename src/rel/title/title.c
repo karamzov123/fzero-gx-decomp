@@ -496,7 +496,7 @@ static s32 check_start(GamePad *pad, PADStatus *status, s32 count) {
     return 0;
 }
 
-int title_demo_race_update(u32 *flags) {
+s32 title_demo_race_update(RaceState *race) {
     if (title_demo_frames_left != 0) {
         title_demo_frames_left--;
     } else {
@@ -504,13 +504,13 @@ int title_demo_race_update(u32 *flags) {
         title_demo_frames_left = FRAMES(title_steps[title_demo_step].wait);
     }
     if (title_steps[title_demo_step].cmd == 6) {
-        *flags &= ~4;
+        race->flags &= ~4;
         return 2;
     }
     if (title_steps[title_demo_step].cmd == 0) {
-        *flags &= ~4;
+        race->flags &= ~4;
     } else {
-        *flags |= 4;
+        race->flags |= 4;
         font_reset();
         font_set_align(9);
         font_enable_shadow();
@@ -549,27 +549,27 @@ int title_demo_race_update(u32 *flags) {
     return 0;
 }
 
-int title_demo_race_check_end(void) {
+s32 title_demo_race_check_end(RaceState *race) {
     return 0;
 }
 
-int title_demo_race_update_paused(void) {
+s32 title_demo_race_update_paused(void) {
     title_demo_is_start_pressed = 1;
     check_start(pad_buttons, pad_status, 1);
     return 6;
 }
 
-s32 title_demo_race_start(void) {
+s32 title_demo_race_start(RaceState *race) {
     title_demo_race_start_cleared = 0;
     hud_hide_all();
     return 0;
 }
 
 void title_demo_race_setup(RaceState *obj) {
-    obj->race_update = (GameStepFn)title_demo_race_update;
-    obj->race_update_paused = (s32 (*)(void))title_demo_race_update_paused;
-    obj->check_race_end = (GameModeFn)title_demo_race_check_end;
-    obj->race_start_init = (GameStepFn)title_demo_race_start;
+    obj->race_update = title_demo_race_update;
+    obj->race_update_paused = title_demo_race_update_paused;
+    obj->check_race_end = title_demo_race_check_end;
+    obj->race_start_init = title_demo_race_start;
     title_demo_frames_left = 0;
     title_demo_step = -1;
     camera_set_type(1, 0);

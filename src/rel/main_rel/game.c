@@ -674,7 +674,7 @@ int game_check_racer_retired(CarBody* obj);
 void game_record_racer_lap(CarBody *racer, u32 port);
 void game_update_racer(CarBody *racer);
 void game_control_racer(CarBody *r);
-int game_check_race_end(RaceState *race);
+s32 game_check_race_end(RaceState *race);
 void game_update_pause_menu(void);
 void start_countdown(void *context);
 void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select);
@@ -4299,7 +4299,7 @@ void game_control_racer(CarBody *r) {
 /* fzgx:end game_control_racer */
 
 /* fzgx:begin game_check_race_end */
-int game_check_race_end(RaceState *race) {
+s32 game_check_race_end(RaceState *race) {
     u8 count;
     u8 limit;
     u32 flags;

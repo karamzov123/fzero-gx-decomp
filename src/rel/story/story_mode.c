@@ -216,12 +216,12 @@ void story_mode_gameover_exit(void);
 void story_mode_game_set_steps(RaceState *race);
 s32 story_mode_game_setup(RaceState *race);
 s32 story_mode_game_race_start_init(RaceState *race);
-s32 story_mode_game_race_start_main(void);
-s32 story_mode_game_update(u32 *race);
-s32 story_mode_game_check_result(void);
+s32 story_mode_game_race_start_main(RaceState *race);
+s32 story_mode_game_update(RaceState *race);
+s32 story_mode_game_check_result(RaceState *race);
 s32 story_mode_game_fail_result_main(RaceState *race);
 s32 story_mode_game_pause(void);
-s32 story_mode_game_race_result_main(void);
+s32 story_mode_game_race_result_main(RaceState *race);
 s32 story_mode_game_exit(void);
 void story_mode_disp_chapter_select(void);
 void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f32 x, f32 y);
@@ -5363,8 +5363,8 @@ void story_mode_gameover_exit(void) {
 void story_mode_game_set_steps(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
-    race->race_start_init = (GameStepFn)story_mode_game_race_start_init;
-    race->race_setup = (GameStepFn)story_mode_game_setup;
+    race->race_start_init = story_mode_game_race_start_init;
+    race->race_setup = story_mode_game_setup;
     race->flags |= 0x100000;
     if (story_mode_first_race_start != 0) {
         story_mode_first_race_start = 0;
@@ -5388,13 +5388,13 @@ s32 story_mode_game_setup(RaceState *race) {
 s32 story_mode_game_race_start_init(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
-    race->race_update = (GameStepFn)story_mode_game_update;
-    race->race_update_paused = (s32 (*)(void))story_mode_game_pause;
-    race->race_start_main = (GameStepFn)story_mode_game_race_start_main;
-    race->fail_result_main = (GameStepFn)story_mode_game_fail_result_main;
-    race->race_result_main = (GameStepFn)story_mode_game_race_result_main;
-    race->check_race_end = (GameModeFn)story_mode_game_check_result;
-    race->race_exit = (u32 (*)())story_mode_game_exit;
+    race->race_update = story_mode_game_update;
+    race->race_update_paused = story_mode_game_pause;
+    race->race_start_main = story_mode_game_race_start_main;
+    race->fail_result_main = story_mode_game_fail_result_main;
+    race->race_result_main = story_mode_game_race_result_main;
+    race->check_race_end = story_mode_game_check_result;
+    race->race_exit = story_mode_game_exit;
     camera_set_type(0, 0);
     race->flags |= 8;
     story_mode_remove_scenario_events();
@@ -5415,16 +5415,16 @@ s32 story_mode_game_race_start_init(RaceState *race) {
 
 /* fzgx:begin story_mode_game_race_start_main */
 // story_mode_game_race_start_main: returns a constant.
-s32 story_mode_game_race_start_main(void) {
+s32 story_mode_game_race_start_main(RaceState *race) {
     return 0;
 }
 /* fzgx:end story_mode_game_race_start_main */
 
 /* fzgx:begin story_mode_game_update */
-s32 story_mode_game_update(u32 *race) {
+s32 story_mode_game_update(RaceState *race) {
     s32 ret = 0;
 
-    story_mode_race_flags = *race;
+    story_mode_race_flags = race->flags;
     story_mode_is_paused = story_mode_race_flags & 2;
     if (story_mode_quit_request != 0) {
         ret = 2;
@@ -5434,7 +5434,7 @@ s32 story_mode_game_update(u32 *race) {
 /* fzgx:end story_mode_game_update */
 
 /* fzgx:begin story_mode_game_check_result */
-s32 story_mode_game_check_result(void) {
+s32 story_mode_game_check_result(RaceState *race) {
     if (story_mode_scenario_context.flags244 & 0x80000000) {
         return 1;
     }
@@ -5486,7 +5486,7 @@ s32 story_mode_game_pause(void) {
 /* fzgx:end story_mode_game_pause */
 
 /* fzgx:begin story_mode_game_race_result_main */
-s32 story_mode_game_race_result_main(void) {
+s32 story_mode_game_race_result_main(RaceState *race) {
     if (story_mode_scenario_ended == 0) {
         story_mode_scenario_ended = 1;
         story_mode_remove_scenario_events();

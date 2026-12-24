@@ -13,8 +13,8 @@
 
 struct CarBody;
 typedef struct RaceState RaceState;
-typedef u32 (*GameStepFn)(void *gs);
-typedef int (*GameModeFn)(RaceState *gs);
+typedef s32 (*GameStepFn)(RaceState *race);
+typedef s32 (*GameModeFn)(RaceState *race);
 
 struct RaceState {
     u32 flags;
@@ -39,7 +39,7 @@ struct RaceState {
     GameStepFn race_main;
     GameStepFn race_result_main;
     GameStepFn fail_result_main;
-    u32 (*race_exit)();
+    s32 (*race_exit)(); /* the pause menu calls it without an argument */
     s32 (*race_update_paused)(void);
     GameStepFn race_setup;
     GameModeFn check_race_end;
