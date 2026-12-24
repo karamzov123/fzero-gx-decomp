@@ -1044,7 +1044,7 @@ Failed or open:
 
 - (Superseded for MWPLY and the SFD core by the next two sections: the files were tested in `.text` order.) `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
   area (`sfx_lib`) and fails. Forward order with `-inline auto` matches. `sfd_hds.c` and `mwsfdsvr.c` still need `-inline on,noauto`: retail calls
-  `fn_12_24570` and `fn_12_24670`, which `auto` inlines. No single inline mode is proven for the library.
+  `fn_12_24570` and `fn_12_24670`, which `auto` inlines. Since 2026-12-23 one is: see docs/CRI_COMPILER.md, "Build settings".
 - `DCT_FsriInitSparseTbl` keeps `opt_loop_invariants off`, now marked as a device: nine spellings, four inline modes and eight compilers fail.
 - `dct_ac.c`: a static `dctac_Cos` and a removed `DCT_AcFdctDouble` give retail's literal and `.bss` order exactly, but MWCC then pools the doubles
   off one base (it does so from three distinct doubles; retail loads four separately). Same shape in `fn_12_2FE60`. Not changed.
@@ -1222,7 +1222,7 @@ objdiff's matched data falls from 5,065,905 to 5,065,337 bytes: it compares sect
 is retail's (16/16 hashes in three regions). This is a limit of that measure, not a difference in the data.
 
 Uncertain: the PAL and Japanese builds compile the five files under the same declarations, but their data is verified by the hash only. `fn_12_215F4` ("(c)CRI") is compiled last and its string is the last
-literal, which fits `sfd_adxt.c`, but a file of its own would fit too. `DCT_AcFdctDouble` is in the source because the order of `.bss` shows it, and its body is the donor's.
+literal, which fits `sfd_adxt.c`, but a file of its own would fit too.
 `sfd_tst`'s names for the `.bss` words are the donor's.
 
 Next: `sfd_mpv` (9 units); then every file outside Sofdec where retail does not pool `.rodata` (see `docs/MWCC_IDIOMS.md`).

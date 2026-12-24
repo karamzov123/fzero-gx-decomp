@@ -19,8 +19,6 @@ extern void AXFXDelayCallback(void *, void *);
 extern s32 AXFXReverbHiInitDpl2(void *);
 extern s32 AXFXReverbHiShutdownDpl2(void *);
 extern void AXFXReverbHiCallbackDpl2(void *, void *);
-
-void SndSetFx(u8 id, u8 index);
 #else
 
 /* The AXFX library's work areas come from the sound heap; 1.30 no longer checks that they fit. */
@@ -139,22 +137,6 @@ static inline void ShutdownAuxB(void) {
     }
     AXRegisterAuxBCallback(NULL, NULL);
 }
-
-#if VERSION == VERSION_PAL
-/* Handles event 0xA4: 0xA47 selects the effect bank, 0xA40 starts one of its effects. */
-void SndExecFxCommand(void) {
-    u8 value = (sndState->command >> 8) & 0x7F;
-
-    switch (sndState->command & 0xFF700000) {
-    case 0xA4000000:
-        SndSetFx(sndState->fxBankId, value);
-        break;
-    case 0xA4700000:
-        sndState->fxBankId = value;
-        break;
-    }
-}
-#endif
 
 /* Starts effect `index` of bank `id` on the two aux sends; 127 stops them. */
 void SndSetFx(u8 id, u8 index) {
@@ -394,3 +376,19 @@ void SndSetFx(u8 id, u8 index) {
         }
     }
 }
+
+#if VERSION == VERSION_PAL
+/* Handles event 0xA4: 0xA47 selects the effect bank, 0xA40 starts one of its effects. */
+void SndExecFxCommand(void) {
+    u8 value = (sndState->command >> 8) & 0x7F;
+
+    switch (sndState->command & 0xFF700000) {
+    case 0xA4000000:
+        SndSetFx(sndState->fxBankId, value);
+        break;
+    case 0xA4700000:
+        sndState->fxBankId = value;
+        break;
+    }
+}
+#endif

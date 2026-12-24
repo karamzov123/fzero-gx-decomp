@@ -1172,8 +1172,8 @@
   "src/rel/movie_module/dct_fsri.c": [
     {
       "symbol": "DCT_FsriSetGqr",
-      "form": "asm-function",
-      "sha256": "fed6783256445b3057539d98a5212c16d81430a8d178c1d57cbbe4212735d0c4",
+      "form": "inline-block",
+      "sha256": "ac1cdd07fd7d6fe5d5ee9483279254e38418940bdcd8757c9174aabefb0d73d5",
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
     }
   ],
@@ -1194,8 +1194,8 @@
   "src/rel/movie_module/mpv_umc.c": [
     {
       "symbol": "MPVUMC_SetGqr",
-      "form": "asm-function",
-      "sha256": "282f0b5590437e04db5a7d1c51cc35fb608a7ac0f9c8b0b243fd212194d99323",
+      "form": "inline-block",
+      "sha256": "ba08c2617351c1e3c69971428c556f09a9eb02c92e11a985172803d8f9ffac47",
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between MPVUMC_ReconstructIntra and MPVUMC_Noop; the 40 bytes are unchanged."
     }
   ],

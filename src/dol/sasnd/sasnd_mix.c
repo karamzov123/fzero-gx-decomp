@@ -22,22 +22,66 @@ s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
         sndState->voice[i].clearedWord = 0; \
     }
 
-void SndKillMixVoices(u32 kind, u32 target) {
-    u8 i;
+void SndKillMixVoices(u32 kind, u32 target);
 
-    for (i = 0; i < 64; i++) {
-        if (kind + 0x60000000 == 0x500) {
-            if (sndState->voice[i].type == 4) {
-                stop_voice(i)
-            }
-        } else if (kind + 0x60000000 == 0x1500) {
-            if (sndState->voice[i].type == 4) {
-                if (sndState->voice[i].bank == (s32)(target & 0xF)) {
-                    stop_voice(i)
-                }
-            }
-        }
+void SndInitMix(void) {
+    u32 i;
+
+    sndState->volume = 0x7F;
+    sndState->unreadOne = 1;
+    for (i = 0; i < 16; i++) {
+        sndState->mix[i].volume = 0x7F;
+        sndState->mix[i].pan = 0x40;
     }
+    for (i = 0; i < 64; i++) {
+        sndState->voice[i].clearedWord = 0;
+        sndState->voice[i].bank = 0xFF;
+    }
+}
+
+s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex) {
+    SndBank *bank;
+    u8 *p;
+    u8 count;
+    u8 i;
+    u8 v;
+    f32 level;
+    s32 result;
+
+    bank = sndState->bankState[sndState->curBank].bank;
+    count = note->volume;
+    p = (u8 *)(bank->levelOffset + (uintptr_t)bank + note->levelCurve * 0x80 + 4);
+    for (i = 0; i < count; i++) {
+        p++;
+    }
+    v = *p;
+    if (v != 0) {
+        level = 20.0 * log10(v / 255.0f);
+    } else {
+        level = -960.0f;
+    }
+    if (sndState->volume != 0) {
+        level += (f32)(20.0 * log10(sndState->volume / 127.0f));
+    } else {
+        level = -960.0f;
+    }
+    if (sndState->mix[bankIndex].volume != 0) {
+        level += (f32)(20.0 * log10(sndState->mix[bankIndex].volume / 127.0f));
+    } else {
+        level = -960.0f;
+    }
+    result = sndState->bankLevel[bankIndex];
+    if (sndState->masterVolume != 0) {
+        level += (f32)(20.0 * log10(sndState->masterVolume / 127.0f));
+    } else {
+        level = -960.0f;
+    }
+    result += sndState->masterLevel;
+    result += (s16)(10.0f * level);
+    if (result < -960) {
+        result = -960;
+    }
+    return result;
 }
 
 static inline void update_mix_levels(s32 all, s32 bankIndex) {
@@ -99,62 +143,20 @@ s32 SndExecMixCommand(u32 target, s32 kind, s16 value) {
     return 0;
 }
 
-s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex) {
-    SndBank *bank;
-    u8 *p;
-    u8 count;
+void SndKillMixVoices(u32 kind, u32 target) {
     u8 i;
-    u8 v;
-    f32 level;
-    s32 result;
 
-    bank = sndState->bankState[sndState->curBank].bank;
-    count = note->volume;
-    p = (u8 *)(bank->levelOffset + (uintptr_t)bank + note->levelCurve * 0x80 + 4);
-    for (i = 0; i < count; i++) {
-        p++;
-    }
-    v = *p;
-    if (v != 0) {
-        level = 20.0 * log10(v / 255.0f);
-    } else {
-        level = -960.0f;
-    }
-    if (sndState->volume != 0) {
-        level += (f32)(20.0 * log10(sndState->volume / 127.0f));
-    } else {
-        level = -960.0f;
-    }
-    if (sndState->mix[bankIndex].volume != 0) {
-        level += (f32)(20.0 * log10(sndState->mix[bankIndex].volume / 127.0f));
-    } else {
-        level = -960.0f;
-    }
-    result = sndState->bankLevel[bankIndex];
-    if (sndState->masterVolume != 0) {
-        level += (f32)(20.0 * log10(sndState->masterVolume / 127.0f));
-    } else {
-        level = -960.0f;
-    }
-    result += sndState->masterLevel;
-    result += (s16)(10.0f * level);
-    if (result < -960) {
-        result = -960;
-    }
-    return result;
-}
-
-void SndInitMix(void) {
-    u32 i;
-
-    sndState->volume = 0x7F;
-    sndState->unreadOne = 1;
-    for (i = 0; i < 16; i++) {
-        sndState->mix[i].volume = 0x7F;
-        sndState->mix[i].pan = 0x40;
-    }
     for (i = 0; i < 64; i++) {
-        sndState->voice[i].clearedWord = 0;
-        sndState->voice[i].bank = 0xFF;
+        if (kind + 0x60000000 == 0x500) {
+            if (sndState->voice[i].type == 4) {
+                stop_voice(i)
+            }
+        } else if (kind + 0x60000000 == 0x1500) {
+            if (sndState->voice[i].type == 4) {
+                if (sndState->voice[i].bank == (s32)(target & 0xF)) {
+                    stop_voice(i)
+                }
+            }
+        }
     }
 }

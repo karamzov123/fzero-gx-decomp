@@ -20,21 +20,129 @@ static inline int mps_report_error(int unused, int error) {
     return error;
 }
 
-int MPS_Destroy(MpsHandle *handle) {
-    s32 invalid;
+static inline void initialize_entry_range(MpsHandle *entries, s32 count, s32 first) {
+    for (; first < count; first++) {
+        entries[first].state = 1;
+    }
+}
+
+static inline s32 initialize_entries(s32 count, void *memory) {
+    MpsLibWork *work;
+    u32 word_count;
+
+    mps_version_pointer = mps_version_string;
+    mps_library_work[0] = memory;
+    word_count = (u32)((count - 1) * sizeof(MpsHandle) + sizeof(MpsLibWork)) >> 2;
+    UTY_MemsetDword((u32 *)memory, 0, word_count);
+    work = mps_library_work[0];
+    work->error_callback = 0;
+    work->error_object = 0;
+    work->error = 0;
+    mps_library_work[0]->handle_count = count;
+    initialize_entry_range(mps_library_work[0]->handles, count, 0);
+    return 0;
+}
+
+int MPS_Init(int count, void *memory) {
+    s32 result = initialize_entries(count, memory);
+    if (result != 0) {
+        return result;
+    }
+    mps_dec_init_noop();
+    mps_get_init_noop();
+    return 0;
+}
+
+static inline s32 mps_check_finish_handle(MpsHandle *handle) {
     mps_last_handle = handle;
+    if (handle == NULL) {
+        return -1;
+    }
+    if (handle->state == 1) {
+        return -1;
+    }
+    return 0;
+}
+
+void MPS_Finish(void) {
+    MpsHandle *handle;
+    s32 i;
+    s32 count;
+    count = mps_library_work[0]->handle_count;
+    handle = mps_library_work[0]->handles;
+    for (i = 0; i < count; handle++, i++) {
+        if (handle->state != 1) {
+            if (mps_check_finish_handle(handle) != 0) {
+                mps_report_error(0, 0xFF020103);
+            } else {
+                handle->state = 1;
+            }
+        }
+    }
+    mps_dec_finish_noop();
+    mps_get_finish_noop();
+}
+
+int mps_set_error(MpsHandle *handle, int error) {
     if (handle == 0) {
+        MpsLibWork *work = mps_library_work[0];
+        work->error = error;
+        if (error != 0) {
+            if (work->error_callback != 0) {
+                work->error_callback(work->error_object, error);
+            }
+        }
+    } else {
+        handle->error = error;
+        if (error != 0) {
+            if (handle->error_callback != 0) {
+                handle->error_callback(handle->error_object, error);
+            }
+        }
+    }
+    return error;
+}
+
+static inline s32 mps_check_err_fn_handle(MpsHandle *handle) {
+    s32 invalid;
+    invalid = -1;
+    if (handle == NULL) {
         invalid = -1;
     } else if (handle->state == 1) {
         invalid = -1;
     } else {
         invalid = 0;
     }
-    if (invalid != 0) {
-        return mps_report_error(0, 0xff020103);
+    return invalid;
+}
+
+int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, void *object) {
+    s32 invalid;
+
+    if (handle == 0) {
+        MpsLibWork *work = mps_library_work[0];
+        work->error_callback = callback;
+        work->error_object = object;
+    } else {
+        mps_last_handle = handle;
+
+        invalid = mps_check_err_fn_handle(handle);
+        if (invalid != 0) {
+            return mps_report_error(0, 0xFF020101);
+        }
+
+        handle->error_callback = callback;
+        handle->error_object = object;
     }
-    handle->state = 1;
     return 0;
+}
+
+intptr_t mps_check_handle_invalid(MpsHandle *handle) {
+    mps_last_handle = handle;
+    if (handle == 0) {
+        return -1;
+    }
+    return handle->state == 1 ? -1 : 0;
 }
 
 static inline MpsHandle *mps_find_free_handle(MpsLibWork *work) {
@@ -113,128 +221,20 @@ MpsHandle *MPS_Create(void) {
     return entry;
 }
 
-intptr_t mps_check_handle_invalid(MpsHandle *handle) {
+int MPS_Destroy(MpsHandle *handle) {
+    s32 invalid;
     mps_last_handle = handle;
     if (handle == 0) {
-        return -1;
-    }
-    return handle->state == 1 ? -1 : 0;
-}
-
-static inline s32 mps_check_err_fn_handle(MpsHandle *handle) {
-    s32 invalid;
-    invalid = -1;
-    if (handle == NULL) {
         invalid = -1;
     } else if (handle->state == 1) {
         invalid = -1;
     } else {
         invalid = 0;
     }
-    return invalid;
-}
-
-int MPS_SetErrFn(MpsHandle *handle, MpsErrorFn callback, void *object) {
-    s32 invalid;
-
-    if (handle == 0) {
-        MpsLibWork *work = mps_library_work[0];
-        work->error_callback = callback;
-        work->error_object = object;
-    } else {
-        mps_last_handle = handle;
-
-        invalid = mps_check_err_fn_handle(handle);
-        if (invalid != 0) {
-            return mps_report_error(0, 0xFF020101);
-        }
-
-        handle->error_callback = callback;
-        handle->error_object = object;
+    if (invalid != 0) {
+        return mps_report_error(0, 0xff020103);
     }
-    return 0;
-}
-
-int mps_set_error(MpsHandle *handle, int error) {
-    if (handle == 0) {
-        MpsLibWork *work = mps_library_work[0];
-        work->error = error;
-        if (error != 0) {
-            if (work->error_callback != 0) {
-                work->error_callback(work->error_object, error);
-            }
-        }
-    } else {
-        handle->error = error;
-        if (error != 0) {
-            if (handle->error_callback != 0) {
-                handle->error_callback(handle->error_object, error);
-            }
-        }
-    }
-    return error;
-}
-
-static inline s32 mps_check_finish_handle(MpsHandle *handle) {
-    mps_last_handle = handle;
-    if (handle == NULL) {
-        return -1;
-    }
-    if (handle->state == 1) {
-        return -1;
-    }
-    return 0;
-}
-
-void MPS_Finish(void) {
-    MpsHandle *handle;
-    s32 i;
-    s32 count;
-    count = mps_library_work[0]->handle_count;
-    handle = mps_library_work[0]->handles;
-    for (i = 0; i < count; handle++, i++) {
-        if (handle->state != 1) {
-            if (mps_check_finish_handle(handle) != 0) {
-                mps_report_error(0, 0xFF020103);
-            } else {
-                handle->state = 1;
-            }
-        }
-    }
-    mps_dec_finish_noop();
-    mps_get_finish_noop();
-}
-
-static inline void initialize_entry_range(MpsHandle *entries, s32 count, s32 first) {
-    for (; first < count; first++) {
-        entries[first].state = 1;
-    }
-}
-
-static inline s32 initialize_entries(s32 count, void *memory) {
-    MpsLibWork *work;
-    u32 word_count;
-
-    mps_version_pointer = mps_version_string;
-    mps_library_work[0] = memory;
-    word_count = (u32)((count - 1) * sizeof(MpsHandle) + sizeof(MpsLibWork)) >> 2;
-    UTY_MemsetDword((u32 *)memory, 0, word_count);
-    work = mps_library_work[0];
-    work->error_callback = 0;
-    work->error_object = 0;
-    work->error = 0;
-    mps_library_work[0]->handle_count = count;
-    initialize_entry_range(mps_library_work[0]->handles, count, 0);
-    return 0;
-}
-
-int MPS_Init(int count, void *memory) {
-    s32 result = initialize_entries(count, memory);
-    if (result != 0) {
-        return result;
-    }
-    mps_dec_init_noop();
-    mps_get_init_noop();
+    handle->state = 1;
     return 0;
 }
 

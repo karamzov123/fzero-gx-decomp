@@ -4,16 +4,30 @@
 void MPVMC16_ClearFuncTbl(MPVMCContext *context);
 void MPVMC08_ClearFuncTbl(MPVMCFunction functions[4]);
 
-void MPVCMC_SetBlockCounts(MPVContext *context) {
+void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
+    u8 *destination;
+    MPVOutputBlocks *output;
+    MPVOutputBlock *blocks;
     s32 count;
+    s32 i;
 
+    MPVMC08_ClearFuncTbl(context->mc.functions08);
+    MPVMC16_ClearFuncTbl(&context->mc);
+    output = &context->secondary_output_blocks;
+    blocks = output->blocks;
+    destination = context->prediction;
     if (context->condition_state.conditions[5] == 0) {
         count = -1;
     } else {
         count = 4;
     }
-    context->secondary_output_blocks.count = count;
-    context->output_blocks.count = count;
+    output->count = count;
+    for (i = 0; i < 6; i++) {
+        blocks[i].destination = destination;
+    }
+    for (i = 0; i < 6; i++) {
+        blocks[i].stride = 8;
+    }
 }
 
 void MPVCMC_SetOutputStrides(MPVContext *context) {
@@ -39,28 +53,14 @@ void MPVCMC_SetOutputStrides(MPVContext *context) {
     blocks[5].stride = luma_stride;
 }
 
-void MPVCMC_InitSecondaryBlocks(MPVContext *context) {
-    u8 *destination;
-    MPVOutputBlocks *output;
-    MPVOutputBlock *blocks;
+void MPVCMC_SetBlockCounts(MPVContext *context) {
     s32 count;
-    s32 i;
 
-    MPVMC08_ClearFuncTbl(context->mc.functions08);
-    MPVMC16_ClearFuncTbl(&context->mc);
-    output = &context->secondary_output_blocks;
-    blocks = output->blocks;
-    destination = context->prediction;
     if (context->condition_state.conditions[5] == 0) {
         count = -1;
     } else {
         count = 4;
     }
-    output->count = count;
-    for (i = 0; i < 6; i++) {
-        blocks[i].destination = destination;
-    }
-    for (i = 0; i < 6; i++) {
-        blocks[i].stride = 8;
-    }
+    context->secondary_output_blocks.count = count;
+    context->output_blocks.count = count;
 }

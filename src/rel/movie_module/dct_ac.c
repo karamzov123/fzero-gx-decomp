@@ -5,50 +5,13 @@
 
 double cos_double(double x);  /* cos */
 const char *DCT_GetVersion(void);  /* DCT_GetVersion */
+const char *dctac_version_dummy;    /* dctac_version_dummy */
+double dctac_f_const[8][8];   /* dctac_f_const */
 
 double dctac_i_const[8][8];   /* dctac_i_const */
-double dctac_f_const[8][8];   /* dctac_f_const */
-const char *dctac_version_dummy;    /* dctac_version_dummy */
 
-void DCT_AcTransform(const double *input, double *output, double transform[8][8]) {
-    double temporary[64];
-    double sum;
-    int row;
-    int column;
-    int k;
-
-    for (row = 0; row < 8; row++) {
-        for (column = 0; column < 8; column++) {
-            sum = 0.0;
-            for (k = 0; k < 8; k++) {
-                sum += transform[k][column] * input[row * 8 + k];
-            }
-            temporary[row * 8 + column] = sum;
-        }
-    }
-    for (column = 0; column < 8; column++) {
-        for (row = 0; row < 8; row++) {
-            sum = 0.0;
-            for (k = 0; k < 8; k++) {
-                sum += transform[k][row] * temporary[k * 8 + column];
-            }
-            output[row * 8 + column] = sum;
-        }
-    }
-}
-
-static double dctac_Cos(double angle, int column) {
-    return cos_double(angle * (0.5 + (double)column));
-}
-
-void DCT_AcIdctDouble(const double *input, double *output) {
-    DCT_AcTransform(input, output, dctac_i_const);
-}
-
-/* Not in the retail code: the order of the .bss objects shows it. */
-void DCT_AcFdctDouble(const double *input, double *output) {
-    DCT_AcTransform(input, output, dctac_f_const);
-}
+static double dctac_Cos(double angle, int column);
+void DCT_AcTransform(const double *input, double *output, double transform[8][8]);
 
 void DCT_AcInit(void) {
     double *inverse_element;
@@ -76,6 +39,41 @@ void DCT_AcInit(void) {
             double value = scale * dctac_Cos(angle, column);
             *inverse_element = value;
             *forward_element = value;
+        }
+    }
+}
+
+void DCT_AcIdctDouble(const double *input, double *output) {
+    DCT_AcTransform(input, output, dctac_i_const);
+}
+
+static double dctac_Cos(double angle, int column) {
+    return cos_double(angle * (0.5 + (double)column));
+}
+
+void DCT_AcTransform(const double *input, double *output, double transform[8][8]) {
+    double temporary[64];
+    double sum;
+    int row;
+    int column;
+    int k;
+
+    for (row = 0; row < 8; row++) {
+        for (column = 0; column < 8; column++) {
+            sum = 0.0;
+            for (k = 0; k < 8; k++) {
+                sum += transform[k][column] * input[row * 8 + k];
+            }
+            temporary[row * 8 + column] = sum;
+        }
+    }
+    for (column = 0; column < 8; column++) {
+        for (row = 0; row < 8; row++) {
+            sum = 0.0;
+            for (k = 0; k < 8; k++) {
+                sum += transform[k][row] * temporary[k * 8 + column];
+            }
+            output[row * 8 + column] = sum;
         }
     }
 }

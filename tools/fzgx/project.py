@@ -61,9 +61,9 @@ LIBRARIES = {
     "dol/render/": _library("GC/2.5", "-fp_contract off"),
     # Metrowerks runtime and fdlibm; one compiler with "msl" below, which needs GC/2.5 or later.
     "dol/runtime/": _library("GC/2.6", "-str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
-    "dol/sasnd/": _library("GC/1.3.2"),
+    "dol/sasnd/": _library("GC/1.3.2", "-use_lmw_stmw on -inline auto,deferred"),
     "dol/trk/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
-    "rel/movie_module/": _library(flags="-use_lmw_stmw on"),
+    "rel/movie_module/": _library(flags="-use_lmw_stmw on -str reuse,readonly -inline auto,deferred"),
     "rel/": _library(flags="-fp_contract off"),  # every other REL is game code
     # Metrowerks C library: its files lie in dol/ and dol/runtime/, so they name it. Japan links the debug build.
     "msl": _library("GC/2.6", "-str reuse,pool,readonly -use_lmw_stmw on -inline auto,deferred",

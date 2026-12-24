@@ -1,5 +1,13 @@
 #include "sofdec/sfd_handle.h"
 
+/* --- rel/movie_module/SFTMR_InitTsum.c --- */
+void SFTMR_InitTsum(SfdTimerSummary *summary) {
+    summary->total = 0;
+    summary->minimum = 0x7FFFFFFFFFFFFFFFLL;
+    summary->maximum = 0;
+    summary->count = 0;
+}
+
 /* --- rel/movie_module/SFTMR_AddTsum.c --- */
 void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
     long long minimum;
@@ -14,12 +22,4 @@ void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
     elapsed = maximum < elapsed ? elapsed : maximum;
     summary->maximum = elapsed;
     summary->count++;
-}
-
-/* --- rel/movie_module/SFTMR_InitTsum.c --- */
-void SFTMR_InitTsum(SfdTimerSummary *summary) {
-    summary->total = 0;
-    summary->minimum = 0x7FFFFFFFFFFFFFFFLL;
-    summary->maximum = 0;
-    summary->count = 0;
 }

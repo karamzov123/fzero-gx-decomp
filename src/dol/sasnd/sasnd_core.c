@@ -1,5 +1,5 @@
-/* Built with -inline on,noauto,deferred: retail calls the small queue push SndPushOutCommand, and functions and .bss
- * are in reverse source order. */
+/* The one sasnd file built with noauto (-inline on,noauto,deferred): retail calls the
+ * small queue push SndPushOutCommand, and functions and .bss are in reverse source order. */
 #include "byte_order.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSTime.h"

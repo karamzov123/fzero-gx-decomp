@@ -1,8 +1,28 @@
 # Missing CRI compiler behaviour
 
+## Build settings
+
+Retail's version strings date every CRI library to 9 May 2003 and name the compiler `MW2407 GC05Sep2002Patch3`. 0x2407 is
+`__MWERKS__` of GC/1.3.2 to 2.7; 2.6 and 2.7 are dated later, which leaves 1.3.2, 2.0 and 2.5.
+
+Sofdec (movie_module, 79 files; `_prolog.c` is the game's) is built with `-str reuse,readonly -use_lmw_stmw on -inline auto,deferred`.
+The sfd and mwsfd files show it: they contain inlined bodies of functions that come later in `.text`. The other
+files match either way, so their functions are written in the reverse of the `.text` order, which puts Init and Finish first.
+What still differs, measured 2026-12-23:
+
+- mpv_vlc.c, mwsfdcre.c, mwsfdply.c, mwsfdsvr.c, sfd_mps.c, sfd_mpv.c, sfx_cnv.c: `noauto`. Retail calls a function that automatic
+  inlining expands in our source. In sfd_hds.c the cause was the source: helpers written out by hand.
+- cftyp422_ppc.c: no `deferred`. Its two whole-function asm converters would be emitted ahead of the compiled functions.
+- mwsfdsfx.c: `-opt nopropagation`. dct_fsri.c: GC/2.5, see below.
+
+ADX and AHX (GC/1.3.2) match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
+their files also match with `deferred` when their functions are reversed.
+
 CRI built its libraries with its own CodeWarrior. In a few places retail shows a back-end decision that no compiler we
 have makes from plain C. Each place keeps a small construct marked `MISSING CRI COMPILER BEHAVIOUR`, counted as
 `cri_behaviour` in `tools/scope_metrics.py`, apart from devices.
+
+## Constructs
 
 **ADX decoders** (adx_dcd5.c, adx_bwav.c, adx_bsps.c). Retail loads the stack-passed parameters after the prologue's
 `stmw`, or after a store through a pointer. MWCC does that only when the parameters' stack slots count as escaped, that
