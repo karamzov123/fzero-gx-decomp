@@ -219,8 +219,6 @@ extern void AXARTQuit(void);
 extern void MIXQuit(void);
 extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
-extern u32 rel_loaded_count;
-extern void *rel_loaded_modules[11];
 extern s32 game_is_sound_enabled();
 extern void sound_update_car_landing_se(void);
 extern void sound_update_car_pit_and_brake_sounds(void);
@@ -258,9 +256,6 @@ extern f32 mathutil_sin(s32);
 extern void car_get_prev_pos(int index, Vec3 *out);
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s32 camera_get_mode(void);
-extern long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
-extern void OSLink(void *, void *);
-extern void OSLinkFixed(void *, void *);
 
 #include "game/sound_slot.h"
 
@@ -3937,79 +3932,5 @@ void sound_streams_resume(void) {
         if (game_is_initialized() != 0 && sound_scene_is_active != 0) {
             SndSendSystemCommand(0, 0xA0030000, 0);
         }
-    }
-}
-
-typedef struct RelModuleHeader {
-    u8 pad_0[0x20];
-    u32 bss_size;
-    u8 pad_24[0x10];
-    void (*prolog)(void);
-    u8 pad_38[0x10];
-    u32 fix_size;
-} RelModuleHeader;
-
-typedef struct RelModuleHandle {
-    void *module;
-    void *bss;
-} RelModuleHandle;
-
-void rel_load_module(const char *path, RelModuleHandle *handle) {
-    u8 *p = (u8 *)&rel_load_module_strings;
-    AvFile file;
-    u32 count;
-    intptr_t result;
-    uintptr_t avail;
-    uintptr_t bss;
-    RelModuleHeader *s;
-    u32 sz;
-    void *b;
-
-    if ((s32)rel_loaded_count >= 10) {
-        OSReport((const char *)(p + 0x148), path);
-        OSPanic((const char *)(p + 0x150), 0x3b, (const char *)(p + 0x160));
-    }
-
-    count = rel_loaded_count;
-    rel_loaded_count = count + 1;
-    rel_loaded_modules[count] = handle;
-    handle->module = 0;
-    handle->bss = 0;
-
-    if (av_file_open(path, &file) != 0) {
-        avail = OSRoundUp32B(av_file_get_size(&file));
-        result = avail;
-        handle->module = alloc_from_heap(__OSCurrHeap, (u32)avail, (const char *)(p + 0x150), 0x48);
-        result = av_file_read(&file, handle->module, (s32)result, 0);
-        av_file_close(&file);
-
-        if (result != 0) {
-            s = handle->module;
-            bss = (((0x1f) + ((uintptr_t)s)) + s->fix_size) & ~0x1f;
-            sz = (u32)((bss + s->bss_size) - (uintptr_t)s);
-
-            if (sz > avail) {
-                result = (s32)OSResizeAllocFileLine(s, sz, (const char *)(p + 0x150), 0x55);
-                if (result == 0) {
-                    b = alloc_from_heap(__OSCurrHeap, ((RelModuleHeader *)handle->module)->bss_size, (const char *)(p + 0x150), 0x58);
-                    handle->bss = b;
-                    bss = (uintptr_t)b;
-                }
-            }
-
-            if (result != 0) {
-                OSLinkFixed(handle->module, (void *)bss);
-            } else {
-                OSLink(handle->module, (void *)bss);
-            }
-
-            ((RelModuleHeader *)handle->module)->prolog();
-        } else {
-            OSReport((const char *)(p + 0x148), path);
-            OSPanic((const char *)(p + 0x150), 0x64, (const char *)(p + 0x17c));
-        }
-    } else {
-        OSReport((const char *)(p + 0x148), path);
-        OSPanic((const char *)(p + 0x150), 0x69, (const char *)(p + 0x190));
     }
 }

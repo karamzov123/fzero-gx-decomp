@@ -139,7 +139,7 @@ extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
-extern void rel_load_module(const char *, void *);
+#include "game/rel_module.h"
 extern void RelDest(void *);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */

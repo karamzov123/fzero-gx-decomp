@@ -2392,7 +2392,7 @@
       "file": "sound.c",
       "text": [
         654964,
-        679064
+        678560
       ],
       "data_sec": 5,
       "data": [
@@ -2472,8 +2472,7 @@
         "sound_is_command_received",
         "sound_set_command_received",
         "sound_streams_pause",
-        "sound_streams_resume",
-        "rel_load_module"
+        "sound_streams_resume"
       ],
       "confidence": {
         "text+data": 3,
@@ -2484,7 +2483,7 @@
     {
       "file": "relocation.c",
       "text": [
-        679064,
+        678560,
         679304
       ],
       "data_sec": 5,
@@ -2496,6 +2495,7 @@
         679064
       ],
       "functions": [
+        "rel_load_module",
         "RelDest"
       ],
       "confidence": {
