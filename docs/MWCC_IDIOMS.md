@@ -1698,3 +1698,17 @@ even if its game used another compiler. The two ADX stereo decoders sat at 117 a
 needed devices; a donor's plain source gave 6 and 7 at once, and the words left named the real cause. Look at what the
 shape does, write it in our own terms, and credit the project. The same day the debug SDK (doldecomp/dolsdk2001, dolsdk2004)
 explained filler locals: a frame slot nobody reads is often a flag that only an `ASSERT` used (`err_flag`, `rc`, `enabled`).
+
+### Question the inline helpers you added, not only the device (2026-12-24)
+
+Two devices that thousands of spellings had not removed fell when the inferred helpers around them changed.
+
+- `profile_draw_title_bar` (profile_b.c): with the right argument to `bitmap_get_image_height`, 68 words were a pure
+  permutation of five saved registers. The file had its own inline `profile_chara_name(table, car)`. Written out as
+  `table[sels_get_car_chara_id(car)]`, everything matches. An inlined parameter that holds a table's address makes a new
+  web, and that changes the order in which the section bases are coloured.
+- `subtitle_type_next` (rep_memcard.c): retail loads a value again directly after a load of the same field. The first read goes
+  through a pointer local, the second reads the object by name (MWCC does not merge the two). The second belongs in an inline
+  helper that reads the current item itself, not in the argument its caller passes.
+
+So put "written out" and "helper reads it itself" on the axes of a search, for every helper that retail has no evidence for.

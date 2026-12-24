@@ -116,16 +116,15 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     declaration compiles. Run the checker after every batch and keep it at 0. `--void` lists the mirror case, a result used
     from a function defined `void`; the ones that carried a value are fixed (the `ADXSJD_Get*` queries, `archive_load`,
     `camera_get_current_view_flags` and others), what is left are unused or stripped results and assembly bodies. `--extra` lists
-    arguments the callee ignores. Two calls keep retail's missing argument under `__MWERKS__` and pass the intended value
-    on a host: `LOAD_SLOT` in `toolkit_b.c` and `TITLE_BAR_HEIGHT` in `profile_b.c`. The second is inferred from the
-    register order only, so it may still be a matching gap.
+    arguments the callee ignores. One call keeps retail's missing argument under `__MWERKS__` and passes the intended
+    value on a host: `LOAD_SLOT` in `toolkit_b.c`.
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
     matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
     It was compared with an interpreter running the assembly text (`reverb_hi_4ch.c`, PAL only, was not; it has the same body as
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 24`, `lost_code: 45`, `cri_behaviour: 11` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 11` (2026-12-24, later the same day; 24 before), `lost_code: 45`, `cri_behaviour: 6` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
   `sound.c` `sound_stream_fade` (`volatile` local) is newly marked. The audit for unmarked devices
   (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
@@ -256,7 +255,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   of mpv_umc.c. One spelling still steers registers: fn_12_BBC0's loop over
   `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
   Next: `accessory_init_gordon_eri_o` and `skl_set_motion`.
-- **R6 (`devices`: 10, `lost_code`: 45 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `cri_behaviour`: 12, `pragma_setters`: 14 non-SDK):** non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
+  Removed last: `profile_draw_title_bar` (the helper `profile_chara_name` was ours; written out, the call has its
+  argument) and `subtitle_type_next` (a helper that reads the current character from the object by name). Left outside CRI
+  ADX: `spline_squad_eval`, `enemy_ctrl_update_scripted_mode`, `sound_stream_fade`, `gxutil_set_fog_color`,
+  `timer_slot_elapsed_us`.
 - **R7 (naming & interfaces — unpaused per owner 2026-12-23; lower priority than R1–R6):** 0 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work

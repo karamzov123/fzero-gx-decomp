@@ -44,16 +44,7 @@ extern s32 sels_stock_car_ratings[41][3];
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-/* WARNING: compiler-diff device, not original code: profile_draw_title_bar calls this without its argument, through an
- * old-style declaration. r3 still holds the image there. With the argument the code is the same but five saved registers
- * are numbered differently (68 words; declaration orders, argument types and helpers tried, 370 forms). A host build
- * passes the image. */
-extern u16 bitmap_get_image_height();
-#ifdef __MWERKS__
-#define TITLE_BAR_HEIGHT() bitmap_get_image_height()
-#else
-#define TITLE_BAR_HEIGHT() bitmap_get_image_height(IMAGE_TITLE_BAR)
-#endif
+extern u16 bitmap_get_image_height(u32 image);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 #if VERSION == VERSION_PAL
@@ -163,10 +154,6 @@ static inline char *profile_caption(char **row, s32 language) {
     return row[language];
 }
 
-static inline char *profile_chara_name(char **table, s16 car) {
-    return table[sels_get_car_chara_id(car)];
-}
-
 void profile_draw_title_bar(s16 car) {
     s16 shift = 0;
     s16 extra = 0;
@@ -183,7 +170,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    sprite_set_image_rect(&packet, packet.image, 0, 0, 8, TITLE_BAR_HEIGHT());
+    sprite_set_image_rect(&packet, packet.image, 0, 0, 8, bitmap_get_image_height(packet.image));
     packet.scale_x *= (456.0f + extra * 2) / 8.0f;
     SprToBuf(&packet);
     packet = sprite_default_packet;
@@ -192,7 +179,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    sprite_set_image_rect(&packet, packet.image, 8, 0, 24, TITLE_BAR_HEIGHT());
+    sprite_set_image_rect(&packet, packet.image, 8, 0, 24, bitmap_get_image_height(packet.image));
     SprToBuf(&packet);
     packet = sprite_default_packet;
     packet.image = IMAGE_TITLE_BAR;
@@ -200,7 +187,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    sprite_set_image_rect(&packet, packet.image, 32, 0, 8, TITLE_BAR_HEIGHT());
+    sprite_set_image_rect(&packet, packet.image, 32, 0, 8, bitmap_get_image_height(packet.image));
     packet.scale_x *= 20.0f;
     SprToBuf(&packet);
 
@@ -229,7 +216,7 @@ void profile_draw_title_bar(s16 car) {
         font_set_scale(0.5f, 0.5f);
         font_set_alpha(1.0f);
         font_set_pos(24 - shift, 71.0f);
-        font_printf(profile_chara_name(rob_chara_names_japanese, car));
+        font_printf(rob_chara_names_japanese[sels_get_car_chara_id(car)]);
     }
 
     font_reset();
@@ -268,18 +255,18 @@ void profile_draw_title_bar(s16 car) {
     font_set_align(2);
     switch (profile_state.language) {
     case LANGUAGE_JAPANESE:
-        font_printf(profile_chara_name(rob_chara_names_japanese, car));
-        font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
+        font_printf(rob_chara_names_japanese[sels_get_car_chara_id(car)]);
+        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.388237f);
         break;
 #if VERSION == VERSION_JPN
     default:
-        font_printf(profile_chara_name(rob_chara_names, car));
-        font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
+        font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
+        font_set_pos(x - font_get_max_width(rob_chara_names_japanese[sels_get_car_chara_id(car)]), 93.388237f);
 #else
     case LANGUAGE_ENGLISH:
     default:
-        font_printf(profile_chara_name(rob_chara_names, car));
-        font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names, car)), 93.388237f);
+        font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
+        font_set_pos(x - font_get_max_width(rob_chara_names[sels_get_car_chara_id(car)]), 93.388237f);
 #endif
         break;
     }

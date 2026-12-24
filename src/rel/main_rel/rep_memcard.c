@@ -372,11 +372,17 @@ void subtitle_update(void) {
     font_disable_shadow();
 }
 
-/* REVIEW NOTE: subtitle_put_char is inferred: the code in it is in subtitle_type_next twice, with the same statements in the same
- * order. F-Zero AX has the same two copies (main.dol 8017b360 and 8017b44c) and the same statement order in the
- * rest of the function; nothing is copied from it. */
-/* add a character to the text and move past it; a character with the top bit set is two bytes long */
-static inline void subtitle_put_char(SubtitleState *state, u8 ch) {
+/* REVIEW NOTE: the two helpers are inferred. Retail has the code of subtitle_type_char in subtitle_type_next twice, with the
+ * same statements in the same order (F-Zero AX too: main.dol 8017b360 and 8017b44c; nothing is copied from it). In the loop
+ * it loads the cursor again for the character although the loop test has just loaded it, so the character is read
+ * from the object by name, as this file's other accessors do, and the rest through the pointer. */
+static inline u8 subtitle_get_char(void) {
+    return *subtitle_state.cursor;
+}
+
+/* add the current character to the text and move past it; a character with the top bit set is two bytes long */
+static inline void subtitle_type_char(SubtitleState *state) {
+    u8 ch = subtitle_get_char();
     u8 next;
 
     if (!(ch & 0x80)) {
@@ -395,7 +401,7 @@ static inline void subtitle_put_char(SubtitleState *state, u8 ch) {
 /* Type the next character of the message: an escape sequence, a run in brackets (all at once), or one character. */
 void subtitle_type_next(void) {
     SubtitleState *state = &subtitle_state;
-    u8 ch = *state->cursor;
+    u8 ch = subtitle_get_char();
 
     if (ch == 0) {
         return;
@@ -409,12 +415,7 @@ void subtitle_type_next(void) {
     case '[':
         debug_text_set_pos_in_cells(20, 20);
         while ((ch = *state->cursor) != ']') {
-            /* WARNING: compiler-diff device, not original code (circumstantial evidence; owner may downgrade). The object
-             * is named here and read through `state` everywhere else, which keeps retail's second load of the cursor.
-             * The honest forms, `*state->cursor` and `ch`, are 27 words off. A getter that returns `*subtitle_state.cursor`
-             * also matches as this argument, but not when the loop condition uses it too, so it explains nothing.
-             * 720 forms of the helper, the loop and the state access: none closer than 27 words (2026-12-24). */
-            subtitle_put_char(state, *subtitle_state.cursor);
+            subtitle_type_char(state);
             state->write_pos = state->typed_len + state->row * 30;
         }
         state->cursor++;
@@ -428,7 +429,7 @@ void subtitle_type_next(void) {
         state->text[state->write_pos] = '\n';
         break;
     default:
-        subtitle_put_char(state, ch);
+        subtitle_type_char(state);
         break;
     }
     state->write_pos = state->typed_len + state->row * 30;
