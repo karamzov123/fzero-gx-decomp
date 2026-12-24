@@ -1617,7 +1617,7 @@ MWCC does not expand a function declared `inline` that exceeds `inline_max_size`
 lifts both limits for every `inline` function defined after it: mpvabdec.c's single pragma gives the same 4390-instruction
 MPVABDEC_NintraBlock and MPVABDEC_IntraBlockDc11 as the earlier pair of 100000 limits, 0 differing lines. It must stay on to
 the end of the file (a reset before Dc11 gives 7870 lines). It explains the mechanism only: no reference decompilation
-uses it. It is a marked stand-in.
+uses it. mpvabdec.c no longer does: the MPV library is built with the top-down inliner (docs/CRI_COMPILER.md).
 
 ### A volatile local is the only forced reload of a converted value (sound.c fn_1_A2A70)
 

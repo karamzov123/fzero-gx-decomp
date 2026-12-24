@@ -190,14 +190,9 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
     return lookahead << 1;
 }
 
-/* WARNING: compiler-diff device, not original code: `#pragma always_inline on` makes MWCC expand the helpers below, which
- * exceed the size limits of its bottom-up inliner (inline_max_size 512, inline_max_total_size 7000). The helpers
- * themselves are original: before scheduling, retail's block after mpvabdec_AdvanceFirst holds four register copies
- * that only the parameters of an inlined function leave (bit_buffer, next_buffer, bit_offset, stream). Written as one
- * body without the pragma, MPVABDEC_NintraBlock is two words off for want of them. Compilers up to GC/1.2.5n have no
- * such limits and expand the helpers with `-inline level=8`, but generate other code; from GC/1.3 on the code is right
- * and the limits are there. See docs/CRI_COMPILER.md. */
-#pragma always_inline on
+/* The MPV library is built with top-down inlining, eight levels deep (units.json, docs/CRI_COMPILER.md). The helpers below
+ * are larger than the limits of the bottom-up inliner, and retail expands them: before scheduling, its block after
+ * mpvabdec_AdvanceFirst holds four register copies that only the parameters of an inlined function leave. */
 static inline void mpvabdec_DecodeFirst(MPVContext* ctx,
                                       MPVCodingBlock* block, u32 initial_buffer,
                                       u32 next_buffer, s32 bit_offset)

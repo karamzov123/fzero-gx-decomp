@@ -16,14 +16,18 @@ retail with a stock GC/2.7, so the compiler differed, not the source.
 
 The compares at the end of ADX_DecodeSte4AsSte and ADX_DecodeSte4AsMono do more than this and are not in the subset.
 
-**Inlining without size limits** (mpvabdec.c, marked as a device). MWCC has two inliners. Top-down (GC/1.0 to 1.2.5n, or
+**Inlining without size limits** (the MPV library: mpv*.c). MWCC has two inliners. Top-down (GC/1.0 to 1.2.5n, or
 `#pragma inline_bottom_up off`) has no size limit: a call written in the function is always expanded, a nested one when
 it is short or `-inline level=N` allows it. Bottom-up (the default from GC/1.3 on) refuses a function above
 `inline_max_size` (512) and halves that limit while the caller is above `inline_max_total_size` (7000).
 MPVABDEC_NintraBlock contains an inlined function far above both limits, proven by its parameter copies (2026-12-23,
-`MWCC_PCODE` dump, docs/IROLOG.md). With `inline_bottom_up off` and `-inline level=8` the file matches without
-`always_inline`. No shipped compiler has the old inliner and the right code generation: 1.2.5n and older differ in all
-three functions, GC/1.3 and later refuse the helpers. A CRI build between the two would explain it.
+`MWCC_PCODE` dump, docs/IROLOG.md), so the limits were not in force. CodeWarrior's project settings have a "Bottom-up
+Inlining" switch and an "Inline Depth" of up to 8. The 17 files are built that way (`-pragma "inline_bottom_up off"
+-inline level=8`) and mpvabdec.c needs no pragma of its own. Evidence that it is the library's setting and not one file's
+(2026-12-24, all three regions): every MPV file gives the same object with it; levels 3 to 8 are equivalent for
+mpvabdec.c and lower ones are not; and MPV is a library of its own with its own build stamp (`CRI MPV/GC Ver.1.852`).
+The other 16 files match with either inliner, so they allow the setting and do not prove it. The SFD and MWPLY
+libraries differ: sfd_adxt, sfd_con, sfd_ply, sfd_tim and mwsfdsfx match only with the bottom-up inliner.
 
 **Sofdec** (dct_fsri.c). The other CRI units of movie_module are built with GC/2.0. This one needs GC/2.5, which
 hoists the load in DCT_FsriInitScanTbl's loop over the store before it.
