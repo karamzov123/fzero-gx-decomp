@@ -3282,7 +3282,9 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
 #if VERSION == VERSION_JPN
     u8 drift_point_count;
 #endif
-    s32 scratch_word;
+    s32 car_id;
+    s32 prev_flags;
+    s32 level;
     f32 air_level_f;
     u32 j;
 #if VERSION != VERSION_JPN
@@ -3316,17 +3318,17 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     drift_slot = 0;
     if ((u32)view_count > 1) {
         for (i = 0; i < view_count; i++) {
-            scratch_word = sound_car_slots[i].id;
-            if ((u32)scratch_word != 255 && (car_get_flags(scratch_word) & 0x2) != 0) {
+            car_id = sound_car_slots[i].id;
+            if ((u32)car_id != 255 && (car_get_flags(car_id) & 0x2) != 0) {
                 air_slot = i;
                 break;
             }
         }
         for (j = 0; j < view_count; j++) {
-            scratch_word = sound_car_slots[j].id;
-            if ((u32)scratch_word != 255) {
+            car_id = sound_car_slots[j].id;
+            if ((u32)car_id != 255) {
                 point_count = 0;
-                car_body = car_get_body(scratch_word);
+                car_body = car_get_body(car_id);
                 for (point = 0; point < 4; point++) {
                     if ((((CarBody *)car_body)->corners[point].flags & 0x4) != 0) {
                         point_count++;
@@ -3363,8 +3365,8 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
             }
             sound_car_slots[slot].flags |= 8;
         }
-        scratch_word = sound_prev_car_flags[slot];
-        if ((scratch_word & 0x2) == 0 || ((flags & 0x80) != 0 && (scratch_word & 0x80) == 0) || ((flags & 0x800) != 0 && (scratch_word & 0x800) == 0)) {
+        prev_flags = sound_prev_car_flags[slot];
+        if ((prev_flags & 0x2) == 0 || ((flags & 0x80) != 0 && (prev_flags & 0x80) == 0) || ((flags & 0x800) != 0 && (prev_flags & 0x800) == 0)) {
             if ((sound_car_slots[slot].flags & 0x8) != 0) {
                 if (sound_scene_is_active != 0) {
                     SndSendTrackCommand(6, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
@@ -3411,8 +3413,8 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         return;
     }
     if (drift_point_count != 0) {
-        scratch_word = (volume & 0xFF) + 50;
-        volume = ((scratch_word < 1) ? 1 : ((scratch_word > 127) ? 127 : scratch_word)) & 0xFF;
+        level = (volume & 0xFF) + 50;
+        volume = ((level < 1) ? 1 : ((level > 127) ? 127 : level)) & 0xFF;
                 if (
 #if VERSION == VERSION_JPN
             (flags & 0x80) != 0

@@ -1777,7 +1777,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
 #define selected_lod_model model
 #define frustum_visible first
     CourseObjectSkeleton *object_skeleton, *creature_skeleton;
-    void *scratch_ptr;
+    SkeletonJoint * center_joint;
     void **light_table;
     u8 *color;
     Vec3f creature_pos;
@@ -1909,8 +1909,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
-                    scratch_ptr = &creature_pos;
-                    mathutil_mtxA_rigid_inv_tf_point((Vec3f *)scratch_ptr, (Vec3f *)scratch_ptr);
+                    mathutil_mtxA_rigid_inv_tf_point((Vec3f *)&creature_pos, (Vec3f *)&creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
@@ -1936,9 +1935,9 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 }
             }
             object_skeleton = OBJ->skeleton;
-            scratch_ptr = object_skeleton->skeleton->joints;
-            scratch_ptr = (SkeletonJoint *)scratch_ptr + background_anim_models[object_skeleton->kind].center_joint;
-            mathutil_mtxA_mult_right(((SkeletonJoint *)scratch_ptr)->mtx);
+            center_joint = object_skeleton->skeleton->joints;
+            center_joint = (SkeletonJoint *)center_joint + background_anim_models[object_skeleton->kind].center_joint;
+            mathutil_mtxA_mult_right(((SkeletonJoint *)center_joint)->mtx);
             frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
             mathutil_mtxA_pop();
         } else {

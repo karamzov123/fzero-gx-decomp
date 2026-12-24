@@ -1737,7 +1737,7 @@ struct LiveCamInitState {
 void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_table, f32 asp) {
     void * entry;
     void * course_ids;
-    uintptr_t scratch_word;
+    uintptr_t course;
     u32 i;
     s16 course_id;
     live_camera_cleared_s16 = 0;
@@ -1753,9 +1753,9 @@ void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_ta
     entry = course_ids;
     do {
     course_id = stage_get_course_id();
-    scratch_word = course_id;
-    scratch_word = (s16)scratch_word;
-    if (*(s32 *)(entry) == (intptr_t)scratch_word) {
+    course = course_id;
+    course = (s16)course;
+    if (*(s32 *)(entry) == (intptr_t)course) {
     camera->flags = (camera->flags | 0x80000);
     }
     i++;

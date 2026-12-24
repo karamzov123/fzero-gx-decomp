@@ -7328,7 +7328,10 @@ void memcard_update_check_mode(void *card_slot)
     MemcardCheckEntry *entry;
     const char *game;
     u32 len;
-    s32 scratch_flag;
+    s32 work_flags;
+    s32 accepted;
+    s32 all_ready;
+    s32 accepted_b;
     u32 i;
     for (;;) {
         if (s->submode == 255)
@@ -7341,11 +7344,11 @@ void memcard_update_check_mode(void *card_slot)
             break;
         case 1:
             s->work->flags &= ~0x200;
-            if ((scratch_flag = s->work->flags) & 0x8000) {
+            if ((work_flags = s->work->flags) & 0x8000) {
                 s->submode_request = 27;
             } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
                 s->submode_request = 27;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(scratch_flag & 2)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(work_flags & 2)) {
                 if (s->prev_submode == 3 && s->workArea != 0) {
                     while (CARDUnmount(s->chan) == -1) {}
                     alloc_free_to_heap(__OSCurrHeap, s->workArea, "memcard.c", MC_LINE(0x1bd0));
@@ -7453,14 +7456,14 @@ void memcard_update_check_mode(void *card_slot)
                 if (!(s->flags & 1)) {
                     s->delay_timer = 12;
                     s->flags |= 1;
-                    scratch_flag = 0;
+                    accepted = 0;
                 } else if (s->delay_timer > 0) {
                     s->delay_timer--;
-                    scratch_flag = 0;
+                    accepted = 0;
                 } else {
-                    scratch_flag = 1;
+                    accepted = 1;
                 }
-                if (scratch_flag) {
+                if (accepted) {
                     if (s->work->result == 2 || s->work->selection == 1) {
                         s->work->result = -126;
                         s->submode_request = 1;
@@ -7525,15 +7528,15 @@ void memcard_update_check_mode(void *card_slot)
                         }
                     }
                 }
-                scratch_flag = 1;
+                all_ready = 1;
                 for (i = 0; i < 127; i++) {
                     entry = &((MemcardCheckEntry *)s->work->buffer)[i];
                     if (entry->used != 0 && entry->found == 0) {
-                        scratch_flag = 0;
+                        all_ready = 0;
                     }
                 }
                 s->file_no++;
-                if (scratch_flag) {
+                if (all_ready) {
                     s->file_no = 127;
                     s->submode_request = 255;
                 }
@@ -7557,14 +7560,14 @@ void memcard_update_check_mode(void *card_slot)
                 if (!(s->work->flags & 8)) {
                     s->delay_timer = 45;
                     s->work->flags |= 8;
-                    scratch_flag = 0;
+                    accepted_b = 0;
                 } else if (s->delay_timer > 0) {
                     s->delay_timer--;
-                    scratch_flag = 0;
+                    accepted_b = 0;
                 } else {
-                    scratch_flag = 1;
+                    accepted_b = 1;
                 }
-                if (scratch_flag) {
+                if (accepted_b) {
                     memcard_last_result = s->work->result;
                     alloc_free_to_heap(__OSCurrHeap, s->work, "memcard.c", MC_LINE(0x3ec));
                     s->work = 0;

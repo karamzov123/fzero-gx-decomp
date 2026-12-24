@@ -174,20 +174,20 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
 }
 
 void spline_quat_squad_tangent(f32 *out, f32 *prev, f32 *in, f32 *next) {
-    f32 scratch_quat[4];
+    f32 log_next[4];
 
-    scratch_quat[0] = -in[0];
-    scratch_quat[1] = -in[1];
-    scratch_quat[2] = -in[2];
-    scratch_quat[3] = in[3];
-    mathutil_quat_mult(out, scratch_quat, prev);
-    mathutil_quat_mult(scratch_quat, scratch_quat, next);
+    log_next[0] = -in[0];
+    log_next[1] = -in[1];
+    log_next[2] = -in[2];
+    log_next[3] = in[3];
+    mathutil_quat_mult(out, log_next, prev);
+    mathutil_quat_mult(log_next, log_next, next);
     spline_quat_log(out, out);
-    spline_quat_log(scratch_quat, scratch_quat);
-    out[0] += scratch_quat[0];
-    out[1] += scratch_quat[1];
-    out[2] += scratch_quat[2];
-    out[3] += scratch_quat[3];
+    spline_quat_log(log_next, log_next);
+    out[0] += log_next[0];
+    out[1] += log_next[1];
+    out[2] += log_next[2];
+    out[3] += log_next[3];
     out[0] /= -4.0f;
     out[1] /= -4.0f;
     out[2] /= -4.0f;

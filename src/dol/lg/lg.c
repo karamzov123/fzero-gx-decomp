@@ -950,7 +950,11 @@ static inline s32 LGEffectCalcRamp(s32 current, s32 duration, s32 start, s32 end
 }
 
 s32 LGEffectUpdate(LGEffect *effect, u32 step) {
-    s32 scratch_value;
+    s32 active;
+    s32 ramp;
+    s32 sine;
+    s32 triangle;
+    s32 rounding;
     u32 angle;
     s16 magnitude;
     s32 wave;
@@ -969,14 +973,14 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
         }
     }
     effect->flags |= 2;
-    scratch_value = 0;
-    if ((effect->flags & 1) && effect->delay_left == 0) scratch_value = 1;
-    if (scratch_value) {
+    active = 0;
+    if ((effect->flags & 1) && effect->delay_left == 0) active = 1;
+    if (active) {
         if (effect->flags & 0x10) {
             LGEffectCalcDirectedForce(LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level), effect->angle, &effect->force);
         } else if (effect->flags & 0x20) {
-            scratch_value = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
-            LGEffectCalcDirectedForce(scratch_value, effect->period_or_ramp_angle, &effect->force);
+            ramp = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
+            LGEffectCalcDirectedForce(ramp, effect->period_or_ramp_angle, &effect->force);
         } else if (effect->flags & 0x40) {
             step = (step << 24) / effect->period_or_ramp_angle;
             effect->phase_or_lo += step;
@@ -985,11 +989,11 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
             switch (effect->type) {
             case 2:
                 angle = (effect->phase_or_lo >> 16) & 0xFF;
-                if (angle < 64) scratch_value = lg_sine_table[angle];
-                else if (angle < 128) scratch_value = lg_sine_table[127 - angle];
-                else if (angle < 192) scratch_value = -lg_sine_table[angle - 128];
-                else scratch_value = -lg_sine_table[255 - angle];
-                wave = scratch_value;
+                if (angle < 64) sine = lg_sine_table[angle];
+                else if (angle < 128) sine = lg_sine_table[127 - angle];
+                else if (angle < 192) sine = -lg_sine_table[angle - 128];
+                else sine = -lg_sine_table[255 - angle];
+                wave = sine;
                 break;
             case 3:
                 wave = -1024;
@@ -997,20 +1001,20 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
                 break;
             case 4:
                 angle = (effect->phase_or_lo >> 16) & 0xFF;
-                if (angle < 64) scratch_value = lg_ramp_table[angle];
-                else if (angle < 128) scratch_value = lg_ramp_table[127 - angle];
-                else if (angle < 192) scratch_value = -lg_ramp_table[angle - 128];
-                else scratch_value = -lg_ramp_table[255 - angle];
-                wave = scratch_value;
+                if (angle < 64) triangle = lg_ramp_table[angle];
+                else if (angle < 128) triangle = lg_ramp_table[127 - angle];
+                else if (angle < 192) triangle = -lg_ramp_table[angle - 128];
+                else triangle = -lg_ramp_table[255 - angle];
+                wave = triangle;
                 break;
             case 5: wave = lg_ramp_table[(effect->phase_or_lo >> 18) & 63]; break;
             case 6: wave = lg_ramp_table[(255 - ((effect->phase_or_lo >> 16) & 255)) >> 2]; break;
             default: wave = 0; break;
             }
-            scratch_value = 512;
-            if (wave < 0) scratch_value = -512;
+            rounding = 512;
+            if (wave < 0) rounding = -512;
             scaled = wave * magnitude;
-            scaled += scratch_value;
+            scaled += rounding;
             LGEffectCalcDirectedForce((scaled / 1024 + effect->offset), effect->angle, &effect->force);
         } else if (effect->flags & 0x80) {
             lab_t1 = &effect->cond;

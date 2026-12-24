@@ -169,7 +169,7 @@ void free_camera_update_by_pad(void) {
     {
         CamVec offsetA = {0.0f, 0.0f, 0.0f};
         CamVec offsetB = {0.0f, 0.0f, 0.0f};
-        CamVec scratch_vec;
+        CamVec view_at;
         f32 dist;
 
         if (free_camera_control_enabled != 0 && !PAD_BIT(pad_buttons[0].held.buttons, 6)) {
@@ -191,20 +191,20 @@ void free_camera_update_by_pad(void) {
         mathutil_mtxA_rotate_x(rotX);
         mathutil_mtxA_rotate_z(free_camera.roll);
         mathutil_mtxA_tf_point(&offsetA, &free_camera.pos);
-        mathutil_mtxA_rigid_inv_tf_point(&free_camera.at, &scratch_vec);
-        scratch_vec.x += offsetB.x;
-        scratch_vec.y += offsetB.y;
-        scratch_vec.z += offsetB.z;
-        mathutil_mtxA_tf_point(&scratch_vec, &free_camera.at);
-        scratch_vec.x = free_camera.at.x - free_camera.pos.x;
-        scratch_vec.y = free_camera.at.y - free_camera.pos.y;
-        scratch_vec.z = free_camera.at.z - free_camera.pos.z;
-        dist = mathutil_sum_of_sq_3(scratch_vec.x, scratch_vec.y, scratch_vec.z);
+        mathutil_mtxA_rigid_inv_tf_point(&free_camera.at, &view_at);
+        view_at.x += offsetB.x;
+        view_at.y += offsetB.y;
+        view_at.z += offsetB.z;
+        mathutil_mtxA_tf_point(&view_at, &free_camera.at);
+        view_at.x = free_camera.at.x - free_camera.pos.x;
+        view_at.y = free_camera.at.y - free_camera.pos.y;
+        view_at.z = free_camera.at.z - free_camera.pos.z;
+        dist = mathutil_sum_of_sq_3(view_at.x, view_at.y, view_at.z);
         if (dist < 0.09) {
             scale = 0.3 * mathutil_rsqrt(dist);
-            free_camera.at.x = free_camera.pos.x + scratch_vec.x * scale;
-            free_camera.at.y = free_camera.pos.y + scratch_vec.y * scale;
-            free_camera.at.z = free_camera.pos.z + scratch_vec.z * scale;
+            free_camera.at.x = free_camera.pos.x + view_at.x * scale;
+            free_camera.at.y = free_camera.pos.y + view_at.y * scale;
+            free_camera.at.z = free_camera.pos.z + view_at.z * scale;
         }
     }
     free_camera_interest_dist = mathutil_sqrt(mathutil_vec_distance_sq(&free_camera.pos, &free_camera.at));

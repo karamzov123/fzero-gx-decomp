@@ -1130,7 +1130,7 @@ EffectObject *car;
 Vec3 *side;
 {
     CarBody *body;
-    intptr_t scratch_word;
+    intptr_t random_bits;
     CarCorner *corner;
     s32 n;
     register f32 ftmp;
@@ -1152,7 +1152,7 @@ Vec3 *side;
     f32 side_scale;
     register f32 side_vel_x;
     register f32 side_vel_y;
-    f32 scratch_x;
+    f32 side_speed;
     f32 rnd;
     register f32 side_vel_z;
     f32 push;
@@ -1223,14 +1223,14 @@ Vec3 *side;
     rnd = ((u32)(effect_rand15() & 0xFFFF)) / 32767.0f;
     ftmp = mag * (rnd - 0.5f);
     effect.vel.y += ftmp;
-    scratch_word = effect_rand15() & 0xFFFF;
+    random_bits = effect_rand15() & 0xFFFF;
     vel_x = effect.vel.x;
     vel_y = effect.vel.y;
     push = 0.8f;
     /* own variable: sharing ftmp (also the mathutil_sqrt argument) pins this chain to the argument register, retail keeps it elsewhere */
-    scratch_x = ((u32)scratch_word / 32767.0f) - 0.5f;
-    scratch_x = mag * scratch_x;
-    vel_z = effect.vel.z + scratch_x;
+    side_speed = ((u32)random_bits / 32767.0f) - 0.5f;
+    side_speed = mag * side_speed;
+    vel_z = effect.vel.z + side_speed;
     effect.vel.z = vel_z;
     nx = corner->hit_normal.x;
     ny = corner->hit_normal.y;
@@ -1316,7 +1316,7 @@ void effect_car_spawn_belt(EffectObject *car) {
     CarBody *body;
     u32 flags;
     u32 count;
-    f32 scratch_value;
+    f32 spread;
     f32 speed;
     f32 brightness;
     f32 red;
@@ -1338,11 +1338,11 @@ void effect_car_spawn_belt(EffectObject *car) {
     belt.type = 12;
     belt.view_count_mask = 0xffff;
     belt.model = effect_models->entries[EFFECT_MODEL_26].model;
-    scratch_value = 0.1f * effect_car_vec_len(&belt.vel);
+    spread = 0.1f * effect_car_vec_len(&belt.vel);
     vel_ptr = &belt.vel;
-    belt.vel.x = car->vel.x + (scratch_value * (RAND() - 0.5f));
-    belt.vel.y = car->vel.y + (scratch_value * (RAND() - 0.5f));
-    belt.vel.z = car->vel.z + (scratch_value * (RAND() - 0.5f));
+    belt.vel.x = car->vel.x + (spread * (RAND() - 0.5f));
+    belt.vel.y = car->vel.y + (spread * (RAND() - 0.5f));
+    belt.vel.z = car->vel.z + (spread * (RAND() - 0.5f));
     mathutil_mtxA_set_3x3(car->mtx);
     mathutil_mtxA_rigid_inv_tf_vec(vel_ptr, &local_vel);
     local_vel.x *= -0.3;
@@ -1538,7 +1538,8 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
     f32 rnd;
     EffectObject spark;
     f32 car_speed;
-    f32 scratch_value;
+    f32 speed_sq;
+    f32 life;
     f32 vel_y;
 
     car_speed = car_get_speed(source->car_index);
@@ -1554,9 +1555,9 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
     count = 2;
     while (count) {
         vel_y = source->vel.y;
-        scratch_value = source->vel.x * source->vel.x;
-        scratch_value = PPC_FMADDS(vel_y, vel_y, scratch_value);
-        if (mathutil_sqrt(PPC_FMADDS(source->vel.z, source->vel.z, scratch_value)) > max_speed) {
+        speed_sq = source->vel.x * source->vel.x;
+        speed_sq = PPC_FMADDS(vel_y, vel_y, speed_sq);
+        if (mathutil_sqrt(PPC_FMADDS(source->vel.z, source->vel.z, speed_sq)) > max_speed) {
             mathutil_vec_set_len(max_speed, &source->vel, &source->vel);
         }
         *(Vec3 *)(&spark.pos) = source->pos;
@@ -1564,9 +1565,9 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
         mathutil_mtx_copy(source->mtx, &spark.mtx);
         *(Vec3 *)(&spark.per_type_vec_a) = source->pos;
         life_scale = strength < 0.3f ? 0.3f : (strength > 0.6f ? 0.6f : strength);
-        scratch_value = 60.0f * (0.5f + (f32)(0.5f * (effect_rand15() / 32767.0f)));
-        scratch_value *= life_scale;
-        spark.timer = (s32)scratch_value;
+        life = 60.0f * (0.5f + (f32)(0.5f * (effect_rand15() / 32767.0f)));
+        life *= life_scale;
+        spark.timer = (s32)life;
         jitter_x = spread * ((effect_rand15() / 32767.0f) - 0.5);
         spark.vel.x = (f32)((f64)spark.vel.x + jitter_x);
         jitter_y = spread * ((effect_rand15() / 32767.0f) - 0.5);
@@ -1992,7 +1993,8 @@ EffectObject *car;
 Vec3 *side;
 {
     CarBody *body;
-    s32 scratch_word;
+    s32 random_bits;
+    s32 viewed_car;
     CarCorner *corner;
     s32 n;
     register f32 ftmp;
@@ -2048,9 +2050,9 @@ Vec3 *side;
     view_count = camera_get_view_count();
     if ((u32)view_count < 2) {
     view_car = camera_get_current_view_car();
-    scratch_word = view_car;
-    scratch_word = (s16)scratch_word;
-    if (car->car_index == scratch_word || (game_frame_count & 0x1) == 0) {
+    viewed_car = view_car;
+    viewed_car = (s16)viewed_car;
+    if (car->car_index == viewed_car || (game_frame_count & 0x1) == 0) {
     corner = &body->corners[0];
     n = 4;
     do {
@@ -2095,11 +2097,11 @@ Vec3 *side;
     rnd = ((u32)(effect_rand15() & 0xFFFF)) / 32767.0f;
     ftmp = mag * (rnd - 0.5f);
     effect.vel.y += ftmp;
-    scratch_word = effect_rand15() & 0xFFFF;
+    random_bits = effect_rand15() & 0xFFFF;
     vel_x = effect.vel.x;
     vel_y = effect.vel.y;
     push = 0.8f * power;
-    ftmp = mag * (((u32)scratch_word / 32767.0f) - 0.5f);
+    ftmp = mag * (((u32)random_bits / 32767.0f) - 0.5f);
     vel_z = effect.vel.z + ftmp;
     effect.vel.z = vel_z;
     nx = corner->hit_normal.x;

@@ -2260,7 +2260,8 @@ void rob_test_exec_list_play(Rob *rob) {
     u32 part3_motion_id;
     u32 part5_motion_id;
     u32 part4_motion_id;
-    s32 scratch_flag;
+    s32 same_character;
+    s32 list_ended;
     u16 max;
     s32 total;
 
@@ -2371,7 +2372,7 @@ void rob_test_exec_list_play(Rob *rob) {
 
     rob_test_needs_gray_clear = rob_test_is_bg_gray != 0;
     if (rob_test_chara_id != rob->character) {
-        scratch_flag = rob_test_chara_id == rob->character;
+        same_character = rob_test_chara_id == rob->character;
         for (i = 0; i < 20; i++) {
             ids[i] = 0;
         }
@@ -2381,7 +2382,7 @@ void rob_test_exec_list_play(Rob *rob) {
         id188 = 0;
         id168 = 0;
         id148 = 0;
-        if (scratch_flag) {
+        if (same_character) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
                 id148 = rob->slots[ROB_BODY].motion;
             }
@@ -2408,7 +2409,7 @@ void rob_test_exec_list_play(Rob *rob) {
         }
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
-        if (scratch_flag) {
+        if (same_character) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
                 rob_set_motion(rob, &rob->slots[ROB_BODY], id148);
             }
@@ -2535,16 +2536,16 @@ void rob_test_exec_list_play(Rob *rob) {
             debug_text_printf("[%s]\n",
                        strtable_get(&rob->slots[ROB_BODY].motions->names, rob_test_motion_list->motions[rob_test_motion_list->count]));
         }
-        scratch_flag = 0;
+        list_ended = 0;
     } else {
         debug_text_printf("[END]\n");
-        scratch_flag = 1;
+        list_ended = 1;
     }
     if (rob_test_motion_list->count == 0) {
-        scratch_flag = 0;
+        list_ended = 0;
     }
     debug_text_set_pos_in_cells(1, 0xA);
-    if (scratch_flag) {
+    if (list_ended) {
         if (0.0f == rob_test_motion_list->total) {
             rob_test_init_motion_list(rob, rob_test_motion_list);
         } else {
@@ -2650,7 +2651,8 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     SkeletonJoint *base;
     s32 slot_part;
     s32 found;
-    s32 scratch_flag;
+    s32 is_small_part;
+    s32 visible;
     u8 flag;
     f32 zero;
     f32 t;
@@ -2670,16 +2672,16 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     for (i = 0; i < rob->part_count[rob->lod]; i++) {
         part = &rob->parts[rob->lod][i];
         slot_part = 1;
-        scratch_flag = 0;
+        is_small_part = 0;
         if (strcmp(part->model_name, rob_str_part_stick) == 0 ||
             strcmp(part->model_name, rob_str_part_meka) == 0 ||
             strcmp(part->model_name, rob_str_part_owl) == 0 ||
             strcmp(part->model_name, rob_str_part_katana) == 0 ||
             strcmp(part->model_name, rob_str_part_op) == 0 || strstr(part->model_name, "_CARD_JOKER") != NULL ||
             strstr(part->model_name, "_CARD_ACE") != NULL || strstr(part->model_name, "_BALL") != NULL) {
-            scratch_flag = 1;
+            is_small_part = 1;
         }
-        if (scratch_flag == 0 && strstr(part->model_name, rob_str_part_board) == NULL) {
+        if (is_small_part == 0 && strstr(part->model_name, rob_str_part_board) == NULL) {
             slot_part = 0;
         }
         found = 0;
@@ -2715,16 +2717,16 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         }
         rob_calc_mtxA_world(rob);
         mathutil_mtxA_push();
-        scratch_flag = 0;
+        visible = 0;
         if (slot_part != 0) {
-            scratch_flag = 1;
+            visible = 1;
         } else {
             mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[part->joint].mtx);
         }
-        if (test_sphere_in_frustum(&node->center, node->radius) != 0 || scratch_flag != 0) {
-            scratch_flag = 1;
+        if (test_sphere_in_frustum(&node->center, node->radius) != 0 || visible != 0) {
+            visible = 1;
         } else {
-            scratch_flag = 0;
+            visible = 0;
         }
         if (part->joint != 0) {
             mathutil_mtx_stack_drop();
@@ -2794,7 +2796,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (strstr(part->model_name, rob_str_part_kataate) != NULL) {
             continue;
         }
-        if (is_clip != 0 && scratch_flag == 0) {
+        if (is_clip != 0 && visible == 0) {
             continue;
         }
         gxutil_load_pos_nrm_mtxA();

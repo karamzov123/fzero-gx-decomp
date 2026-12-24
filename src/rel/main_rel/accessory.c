@@ -4701,7 +4701,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             Vec3 sum;
             Vec3 restSum = {0.0f, 0.0f, 0.0f};
             JodyHairQuat q;
-            Vec3 scratch_word;
+            Vec3 rest_point;
             Vec3 delta;
             Vec3 target;
 
@@ -4714,10 +4714,10 @@ void accessory_update_jody_hair_b(Accessory *acc) {
                     sum.x += n->pos.x;
                     sum.y += n->pos.y;
                     sum.z += n->pos.z;
-                    mathutil_mtxA_tf_point(&n->rest, &scratch_word);
-                    restSum.x += scratch_word.x;
-                    restSum.y += scratch_word.y;
-                    restSum.z += scratch_word.z;
+                    mathutil_mtxA_tf_point(&n->rest, &rest_point);
+                    restSum.x += rest_point.x;
+                    restSum.y += rest_point.y;
+                    restSum.z += rest_point.z;
                 }
             }
             sum.x /= count;
@@ -5051,7 +5051,7 @@ void accessory_init_plisia_hair(Accessory *rope) {
 
 void accessory_update_plisia_hair(Accessory *rope) {
     Vec3 d;
-    Vec3 scratch_vec;
+    Vec3 rest_point;
     Vec3 world_point;
     f32 len;
     SkeletonJoint *joint4;
@@ -5157,12 +5157,12 @@ void accessory_update_plisia_hair(Accessory *rope) {
                 mathutil_mtxA_tf_point(&pull_node->rest, &world_point);
                 scale = (f32)pull_idx / rope->spine_count;
                 scale = 1.0f - scale;
-                scratch_vec.x = (world_point.x - pull_node->pos.x) * (0.2f * scale * (1.0f + pull_node->weight));
-                scratch_vec.y = (world_point.y - pull_node->pos.y) * (0.2f * scale * (1.0f + pull_node->weight));
-                scratch_vec.z = (world_point.z - pull_node->pos.z) * (0.2f * scale * (1.0f + pull_node->weight));
-                pull_node->pos.x += scratch_vec.x;
-                pull_node->pos.y += scratch_vec.y;
-                pull_node->pos.z += scratch_vec.z;
+                rest_point.x = (world_point.x - pull_node->pos.x) * (0.2f * scale * (1.0f + pull_node->weight));
+                rest_point.y = (world_point.y - pull_node->pos.y) * (0.2f * scale * (1.0f + pull_node->weight));
+                rest_point.z = (world_point.z - pull_node->pos.z) * (0.2f * scale * (1.0f + pull_node->weight));
+                pull_node->pos.x += rest_point.x;
+                pull_node->pos.y += rest_point.y;
+                pull_node->pos.z += rest_point.z;
             }
         }
 
@@ -5177,16 +5177,16 @@ void accessory_update_plisia_hair(Accessory *rope) {
         column_node++;
         for (column_idx = 0; column_idx < 14; column_idx++, first += 6, column_node++) {
             mathutil_mtxA_from_mtx(joint8->mtx);
-            mathutil_mtxA_tf_point(&column_node->rest, &scratch_vec);
-            d.x = column_node->pos.x - scratch_vec.x;
-            d.y = column_node->pos.y - scratch_vec.y;
-            d.z = column_node->pos.z - scratch_vec.z;
+            mathutil_mtxA_tf_point(&column_node->rest, &rest_point);
+            d.x = column_node->pos.x - rest_point.x;
+            d.y = column_node->pos.y - rest_point.y;
+            d.z = column_node->pos.z - rest_point.z;
             for (follow_idx = 0, p = first; follow_idx < 6; follow_idx++, p++) {
                 mathutil_mtxA_from_mtx(joint8->mtx);
-                mathutil_mtxA_tf_point(&p->rest, &scratch_vec);
-                p->pos.x = scratch_vec.x + d.x;
-                p->pos.y = scratch_vec.y + d.y;
-                p->pos.z = scratch_vec.z + d.z;
+                mathutil_mtxA_tf_point(&p->rest, &rest_point);
+                p->pos.x = rest_point.x + d.x;
+                p->pos.y = rest_point.y + d.y;
+                p->pos.z = rest_point.z + d.z;
             }
         }
 

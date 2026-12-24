@@ -494,7 +494,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 
 void phys_draw_obj(PhysObj *obj) {
     uintptr_t obj_addr;
-    f32 scratch_float;
+    f32 radius;
     f32 blue_alpha;
     f32 green_alpha;
     f32 unit_or_scale;
@@ -517,18 +517,15 @@ void phys_draw_obj(PhysObj *obj) {
     }
     if ((FLAGS & 16384ULL) != 0) {
         if ((FLAGS & 0x40000000ULL) != 0) {
-            scratch_float = 0.0f;
             blue_alpha = 1.0f;
-            objput_set_add_color(scratch_float, scratch_float, blue_alpha, blue_alpha);
+            objput_set_add_color(0.0f, 0.0f, blue_alpha, blue_alpha);
         }
         if ((FLAGS & 0x8000000ULL) != 0) {
-            scratch_float = 1.0f;
-            objput_set_add_color(scratch_float, scratch_float, 0.0f, scratch_float);
+            objput_set_add_color(1.0f, 1.0f, 0.0f, 1.0f);
         }
         if ((FLAGS & 0x8000ULL) != 0) {
-            scratch_float = 0.0f;
             green_alpha = 1.0f;
-            objput_set_add_color(scratch_float, green_alpha, scratch_float, green_alpha);
+            objput_set_add_color(0.0f, green_alpha, 0.0f, green_alpha);
         }
         if ((FLAGS & 0x100000000ULL) != 0) {
             unit_or_scale = 1.0f;
@@ -585,8 +582,8 @@ void phys_draw_obj(PhysObj *obj) {
         mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
         switch (obj->shape) {
         case 1:
-            scratch_float = obj->cylinder_radius;
-            mathutil_mtxA_scale_xyz(scratch_float, obj->cylinder_height, scratch_float);
+            radius = obj->cylinder_radius;
+            mathutil_mtxA_scale_xyz(radius, obj->cylinder_height, radius);
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(0.5f);
             objput_draw_model_immediate(common_models->entries[3].model);
@@ -613,13 +610,11 @@ void phys_draw_obj(PhysObj *obj) {
             mathutil_mtxA_rotate_z(angles[2]);
             mathutil_mtxA_rotate_y(angles[1]);
             mathutil_mtxA_rotate_x(angles[0]);
-            scratch_float = 1.0f;
-            mathutil_mtxA_scale_xyz(scratch_float, scratch_float, phys_dir_scale(length));
+            mathutil_mtxA_scale_xyz(1.0f, 1.0f, phys_dir_scale(length));
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(common_models->entries[7].model);
         }
-        scratch_float = 0.0f;
-        objput_set_add_color(scratch_float, scratch_float, scratch_float, scratch_float);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     }
     if ((FLAGS & 4ULL) != 0 || (FLAGS & 0x20000ULL) != 0) {
         phys_print_info_at_obj(obj, debug_text_printf);
@@ -630,8 +625,7 @@ void phys_draw_obj(PhysObj *obj) {
     if ((FLAGS & 0x200000ULL) != 0) {
         phys_print_speed_at_obj(obj, debug_text_printf);
     }
-    scratch_float = 0.0f;
-    objput_set_add_color(scratch_float, scratch_float, scratch_float, scratch_float);
+    objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     }
     }
 }

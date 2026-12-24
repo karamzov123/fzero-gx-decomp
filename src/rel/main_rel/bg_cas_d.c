@@ -699,7 +699,7 @@ void bg_met_update_motes(void *work) {
     f64 min_distance;
     f32 max_count;
     f32 distance;
-    f32 scratch_value;
+    f32 target_density;
     f32 max_scale;
     f32 excess;
     f32 inv_scale;
@@ -729,14 +729,14 @@ void bg_met_update_motes(void *work) {
     camera_get_view_pos(0, (u32 *)view_pos);
     trigger_flags = coli_get_trigger_area_flags(view_pos, 4096);
     if (trigger_flags != 0) {
-        scratch_value = 0.0;
+        target_density = 0.0;
     } else {
-        scratch_value = 1.0f;
+        target_density = 1.0f;
     }
     density = mote_field->density;
     min_distance = 0.5;
     max_count = 20.0f;
-    mote_field->density = density + 0.15f * (scratch_value - density);
+    mote_field->density = density + 0.15f * (target_density - density);
     distance = mote_field->camera_speed;
     mote_count = max_count * mote_field->density;
     if (distance > min_distance) {

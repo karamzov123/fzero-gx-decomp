@@ -363,8 +363,8 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
     struct AvModel *beam_model;
-    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, scratch_size, beam_radius, t, radius, fade, inv_beam_model_radius, scratch_factor;
-    f32 zero, half_length, scratch_value, old_visibility, view_z;
+    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, draw_size, step_ratio, beam_radius, t, radius, fade, inv_beam_model_radius, factor;
+    f32 zero, half_length, dir_z, old_visibility, view_z;
     s32 roll_angle;
     s16 base_angle, angle, segment_count;
     f32 remain, intensity, scratch, facing, halo_intensity;
@@ -385,7 +385,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     light_color = light->color;
     if (((light->flags >> 30) & 1) != 0) {
         beam_length = object->scale.x;
-        scratch_factor = 1.0f / beam_length;
+        factor = 1.0f / beam_length;
         beam_radius = object->scale.z;
         inv_beam_model_radius = 1.0f / beam_model->radius;
         mathutil_mtxA_from_mtxB_translate((CamEntry *)&object->pos);
@@ -394,7 +394,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         mathutil_mtxA_rotate_x(object->rot_x);
     } else {
         beam_length = light->length;
-        scratch_factor = 1.0f / beam_length;
+        factor = 1.0f / beam_length;
         beam_radius = light->radius;
         inv_beam_model_radius = 1.0f / beam_model->radius;
         mathutil_mtxA_from_mtxB_translate((CamEntry *)&light->pos);
@@ -411,8 +411,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         old_visibility = light->visibility;
         light->visibility = old_visibility + 0.2f * (-1.0f - old_visibility);
     } else {
-        scratch_value = 0.0f;
-        mathutil_mtxA_tf_vec_xyz(&beam_dir, 1.0f, scratch_value, scratch_value);
+        mathutil_mtxA_tf_vec_xyz(&beam_dir, 1.0f, 0.0f, 0.0f);
         psvec_set(&light_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         view_z = light_pos.z;
         if (view_z < 0.0f) {
@@ -421,12 +420,11 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             roll_angle = 0;
         }
         objput_set_z_mode(1, 3, 0);
-        scratch_value = 0.0f;
-        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         if (((light->flags >> 27) & 1) == 0) {
-            scratch_value = beam_dir.z;
-            if (scratch_value < 0.0f) {
-                fade = 1.0f + scratch_value;
+            dir_z = beam_dir.z;
+            if (dir_z < 0.0f) {
+                fade = 1.0f + dir_z;
             } else {
                 fade = 1.0f;
             }
@@ -436,9 +434,9 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             radius_base = 1.0f;
             segment_count = 0;
             radius_growth = 2.0f;
-            scratch_size = 0.25f;
-            for (; dist < beam_length; dist = dist + scratch_size * radius) {
-                t = dist * scratch_factor;
+            draw_size = 0.25f;
+            for (; dist < beam_length; dist = dist + draw_size * radius) {
+                t = dist * factor;
                 radius = beam_radius * (radius_base + radius_growth * t);
                 if (test_sphere_in_frustum(&beam_model->center, radius) != 0) {
                     angle = base_angle + (s32)(98304.0f * t);
@@ -462,23 +460,23 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 }
             }
         }
-        scratch_size = 3.0f * beam_radius;
-        if (test_sphere_in_frustum(&beam_model->center, scratch_size) != 0) {
+        draw_size = 3.0f * beam_radius;
+        if (test_sphere_in_frustum(&beam_model->center, draw_size) != 0) {
             facing = 1.0f + beam_dir.z;
             halo_intensity = 0.2f + 0.4f * facing;
             objput_set_mul_color(light_color.x * halo_intensity, light_color.y * halo_intensity, light_color.z * halo_intensity, halo_intensity);
             mathutil_mtxA_push();
             mathutil_mtxA_set_3x3_identity();
             mathutil_mtxA_rotate_z((s16)((s16)roll_angle << 1));
-            mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+            mathutil_mtxA_scale_uniform(draw_size * inv_beam_model_radius);
             objput_queue_model(beam_model);
             mathutil_mtxA_pop();
         }
-        if (light->point_count == 0 || light_pos.z > -(scratch_size += dist)) {
+        if (light->point_count == 0 || light_pos.z > -(draw_size += dist)) {
             light->visibility = 1.0f;
         } else {
             GXGetProjectionv(proj_params);
-            depth24 = project_z_to_depth24(light_pos.z + scratch_size);
+            depth24 = project_z_to_depth24(light_pos.z + draw_size);
             peek_point = light->peek.points;
             visible_count = 0.0f;
             for (i = 0; i < light->point_count; i++) {
@@ -504,13 +502,13 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             if (beam_dir.z > 0.6f) {
                 glow_gain = 2.5f;
                 glow_excess = beam_dir.z - 0.6f;
-                scratch_factor = glow_gain * glow_excess;
+                factor = glow_gain * glow_excess;
                 glow_scale = 0.4f;
                 model = effect_models->entries[EFFECT_MODEL_23].model;
-                scratch_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * scratch_factor));
-                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                draw_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * factor));
+                if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
-                    glow_alpha = scratch_factor * light->visibility;
+                    glow_alpha = factor * light->visibility;
                     objput_set_mul_color(light_color.x * glow_alpha, light_color.y * glow_alpha, light_color.z * glow_alpha, glow_alpha);
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_to_mtx(mtx);
@@ -518,7 +516,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
-                    mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+                    mathutil_mtxA_scale_uniform(draw_size * inv_beam_model_radius);
                     objput_queue_model(model);
                     mathutil_mtxA_pop();
                 }
@@ -528,11 +526,11 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 flare_excess = beam_dir.z - 0.85f;
                 unit = 1.0f;
                 inv_flare_model_radius = unit / model->radius;
-                scratch_factor = 6.6666665f * flare_excess;
-                scratch_size = 1.5f * (beam_radius * (unit + 3.0e1f * scratch_factor));
-                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                factor = 6.6666665f * flare_excess;
+                draw_size = 1.5f * (beam_radius * (unit + 3.0e1f * factor));
+                if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
-                    flare_alpha = 0.5f * scratch_factor * light->visibility;
+                    flare_alpha = 0.5f * factor * light->visibility;
                     objput_set_mul_color(light_color.x * flare_alpha, light_color.y * flare_alpha, light_color.z * flare_alpha, flare_alpha);
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_rotate_z((s16)(-roll_angle));
@@ -541,16 +539,14 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
-                    mathutil_mtxA_scale_uniform(scratch_size * inv_flare_model_radius);
+                    mathutil_mtxA_scale_uniform(draw_size * inv_flare_model_radius);
                     objput_queue_model(model);
                     mathutil_mtxA_pop();
                 }
             }
         }
-        scratch_value = 1.0f;
-        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
-        scratch_value = 0.0f;
-        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         objput_set_z_mode(1, 3, 1);
     }
 }
@@ -728,7 +724,10 @@ void sun_flare_draw_node(void *ord_node) {
     f32 zero;
     f32 unit;
     f32 view_z;
-    f32 scratch_value;
+    f32 point_visibility;
+    f32 ray_level;
+    f32 halo_level;
+    f32 halo_scale;
     f32 inv_z;
     f32 proj_y;
     f32 proj_x;
@@ -861,10 +860,10 @@ void sun_flare_draw_node(void *ord_node) {
         count_scale = flare->count[view];
         min_visibility = visibility_sum;
         for (sample = count_scale; sample > 0; sample--) {
-            scratch_value = *vis_ptr;
-            if (scratch_value < min_visibility) {
+            point_visibility = *vis_ptr;
+            if (point_visibility < min_visibility) {
             } else {
-                visibility_sum += scratch_value;
+                visibility_sum += point_visibility;
             }
             vis_ptr++;
         }
@@ -899,8 +898,8 @@ void sun_flare_draw_node(void *ord_node) {
                 mathutil_mtxA_translate(offsets);
                 angle_offset = angle_acc / flare->count[view];
                 mathutil_mtxA_rotate_z((s32)(angle + angle_offset));
-                scratch_value = ray_dim * (vis_value * (8.0f / flare->count[view]));
-                objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+                ray_level = ray_dim * (vis_value * (8.0f / flare->count[view]));
+                objput_set_mul_color(ray_level, ray_level, ray_level, 1.0f);
                 size_base = 0.2f;
                 size = size_base * (1.0f + vis_value);
                 mathutil_mtxA_scale_uniform((inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale));
@@ -916,8 +915,7 @@ void sun_flare_draw_node(void *ord_node) {
             offsets++;
         }
         mathutil_mtxA_pop();
-        scratch_value = 1.0f;
-        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         objput_set_z_mode(1, 3, 1);
         halo_angle_range = 4096.0f;
         halo_angle_base = 24576.0f;
@@ -927,20 +925,19 @@ void sun_flare_draw_node(void *ord_node) {
             objput_set_z_mode(1, 3, 0);
             mathutil_mtxA_rotate_z((s16)halo_angle);
             max_intensity = 1.0f;
-            scratch_value = intensity;
-            if (intensity > max_intensity) scratch_value = max_intensity;
-            objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+            halo_level = intensity;
+            if (intensity > max_intensity) halo_level = max_intensity;
+            objput_set_mul_color(halo_level, halo_level, halo_level, 1.0f);
             halo_size = 4.0f;
-            scratch_value = halo_size * -view_pos.z;
-            scratch_value *= inv_proj_y;
-            scratch_value /= halo_model->radius * near_scale;
-            mathutil_mtxA_scale_uniform(scratch_value);
+            halo_scale = halo_size * -view_pos.z;
+            halo_scale *= inv_proj_y;
+            halo_scale /= halo_model->radius * near_scale;
+            mathutil_mtxA_scale_uniform(halo_scale);
             gx_cache_set_alpha_update(0);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate((void *)halo_model);
             gx_cache_set_alpha_update(1);
-            scratch_value = 1.0f;
-            objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+            objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
             objput_set_z_mode(1, 3, 1);
         }
         mathutil_mtxA_pop();

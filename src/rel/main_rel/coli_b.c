@@ -946,7 +946,7 @@ void car_phys_update(CarBody *b) {
 #define CLEAR_PAIR() do { car_a->collision_ignore_mask &= ~(0x80000000U >> car_b->index); car_b->collision_ignore_mask &= ~(0x80000000U >> car_a->index); } while (0)
 
 s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
-    f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch, other_scratch, scratch_value;
+    f32 bounce_a, bounce_b, cos_a, cos_b, impulse_scale_a, impulse_scale_b, mass_a, mass_b, power_a, power_b, scratch, other_scratch, distance, moved, axis_depth, speed_b, damage;
     f32 radius_a, radius_b;
     f32 scale_a, scale_b, offset_a, impulse_ratio;
     int colliding, both_cpu, destroyed_a, destroyed_b, a_takes_damage, b_takes_damage;
@@ -972,22 +972,22 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         radius_b = 0.800000012f * radius_b;
         mass_b = car_b->mass;
     } else { radius_b = car_b->collision_radius; mass_b = car_b->mass; }
-    scratch_value = car_phys_vec_distance(&car_a->pos, &car_b->pos);
-    if (scratch_value > radius_b + (radius_a + (car_a->speed/((f64)(216.0)) + car_b->speed/((f64)(216.0))))) {
+    distance = car_phys_vec_distance(&car_a->pos, &car_b->pos);
+    if (distance > radius_b + (radius_a + (car_a->speed/((f64)(216.0)) + car_b->speed/((f64)(216.0))))) {
         CLEAR_PAIR();
         return 0;
     }
-    car_phys_update_car_ahead_dir(car_a,car_b,scratch_value);
-    car_phys_update_car_ahead_dir(car_b,car_a,scratch_value);
-    scratch_value = car_phys_vec_distance(&car_a->frame_start_pos,&car_a->pos);
-    if (scratch_value > ((f64)(13.888888888888889))) {
+    car_phys_update_car_ahead_dir(car_a,car_b,distance);
+    car_phys_update_car_ahead_dir(car_b,car_a,distance);
+    moved = car_phys_vec_distance(&car_a->frame_start_pos,&car_a->pos);
+    if (moved > ((f64)(13.888888888888889))) {
         psvec_sub(&car_a->pos, &car_a->frame_start_pos, &start_a);
         mathutil_vec_set_len(&start_a,&start_a,13.8888893f);
         psvec_add(&car_a->pos, &start_a, &start_a);
         mathutil_vec_set_len(&car_a->momentum, &momentum_a, (((f64)(13.888888888888889))*mass_a));
     } else { start_a = car_a->frame_start_pos; momentum_a = car_a->momentum; }
-    scratch_value = car_phys_vec_distance(&car_b->frame_start_pos,&car_b->pos);
-    if (scratch_value > ((f64)(13.888888888888889))) {
+    moved = car_phys_vec_distance(&car_b->frame_start_pos,&car_b->pos);
+    if (moved > ((f64)(13.888888888888889))) {
         psvec_sub(&car_b->pos, &car_b->frame_start_pos, &start_b);
         mathutil_vec_set_len(&start_b,&start_b,13.8888893f);
         psvec_add(&car_b->pos, &start_b, &start_b);
@@ -1020,22 +1020,20 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         psvec_add(&car_a->pos,&car_b->pos,&midpoint);
         psvec_scale(&midpoint,0.5f,&midpoint);
         other_scratch = car_phys_calc_contact_axis(car_a,(void *)&contact_a,(void *)&midpoint);
-        scratch_value = car_phys_calc_contact_axis(car_b,(void *)&contact_b,(void *)&midpoint);
-        if (other_scratch > scratch_value) hit_axis = contact_a.axis;
+        axis_depth = car_phys_calc_contact_axis(car_b,(void *)&contact_b,(void *)&midpoint);
+        if (other_scratch > axis_depth) hit_axis = contact_a.axis;
         else { hit_axis.x = -contact_b.axis.x; hit_axis.y = -contact_b.axis.y; hit_axis.z = -contact_b.axis.z; }
         other_scratch = car_phys_vec_len(&momentum_a);
         if (other_scratch > 1.1920929e-07f) scratch = other_scratch*(mathutil_vec_cos_between_unchecked(&hit_axis,&momentum_a)/mass_a);
         else scratch = 0.0f;
         other_scratch = car_phys_vec_len(&momentum_b);
-        if (other_scratch > 1.1920929e-07f) scratch_value = other_scratch*(mathutil_vec_cos_between_unchecked(&hit_axis,&momentum_b)/mass_b);
-        else scratch_value = 0.0f;
-        impulse_ratio = (2.0f*(scratch-scratch_value))/(mass_a+mass_b);
+        if (other_scratch > 1.1920929e-07f) speed_b = other_scratch*(mathutil_vec_cos_between_unchecked(&hit_axis,&momentum_b)/mass_b);
+        else speed_b = 0.0f;
+        impulse_ratio = (2.0f*(scratch-speed_b))/(mass_a+mass_b);
         car_a->engine_speed += 800.0f*(contact_a.axis_z*impulse_ratio);
         car_b->engine_speed += 800.0f*(contact_b.axis_z*impulse_ratio);
-        scratch_value = car_a->engine_speed;
-        if (scratch_value < 0.0f) car_a->engine_speed = 0.0f;
-        scratch_value = car_b->engine_speed;
-        if (scratch_value < 0.0f) car_b->engine_speed = 0.0f;
+        if (car_a->engine_speed < 0.0f) car_a->engine_speed = 0.0f;
+        if (car_b->engine_speed < 0.0f) car_b->engine_speed = 0.0f;
         {
         scratch = mass_a*impulse_ratio;
         other_scratch = -mass_b*impulse_ratio;
@@ -1066,8 +1064,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
             car_phys_vec_len(&impulse_a) > 0.100000001f) {
             cos_a = mathutil_vec_cos_between_unchecked(&car_a->momentum,&impulse_a);
             if (cos_a > 0.0f) cos_a = 0.0f;
-            scratch_value = 0.699999988f*cos_a;
-            cos_a = 1.0f + scratch_value;
+            cos_a = 1.0f + 0.699999988f*cos_a;
             psvec_scale(&scaled_impulse,cos_a,&scaled_impulse);
         }
         psvec_add(&scaled_impulse,&momentum_a,&car_a->momentum);
@@ -1076,8 +1073,7 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
             car_phys_vec_len(&impulse_b) > 0.100000001f) {
             cos_b = mathutil_vec_cos_between_unchecked(&car_b->momentum,&impulse_b);
             if (cos_b > 0.0f) cos_b = 0.0f;
-            scratch_value = 0.699999988f*cos_b;
-            cos_b = 1.0f + scratch_value;
+            cos_b = 1.0f + 0.699999988f*cos_b;
             psvec_scale(&scaled_impulse,cos_b,&scaled_impulse);
         }
         psvec_add(&scaled_impulse,&momentum_b,&car_b->momentum);
@@ -1110,10 +1106,10 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         mathutil_mtxA_rigid_inv_tf_vec(&impulse_b,&local_impulse);
         car_b->tilt_impulse_x += local_impulse.x;
         car_b->tilt_impulse_z += local_impulse.z;
-        scratch_value = (power_a*(0.00200000009f*car_phys_vec_len(&impulse_b)))/power_b;
-        if (both_cpu) scratch_value *= 0.00100000005f;
-        if (car_a->flags&0x80) scratch_value *= 0.300000012f;
-        if (b_takes_damage && !car_b->collide_damage_timer && car_phys_take_damage(car_b,scratch_value)) destroyed_b = 1;
+        damage = (power_a*(0.00200000009f*car_phys_vec_len(&impulse_b)))/power_b;
+        if (both_cpu) damage *= 0.00100000005f;
+        if (car_a->flags&0x80) damage *= 0.300000012f;
+        if (b_takes_damage && !car_b->collide_damage_timer && car_phys_take_damage(car_b,damage)) destroyed_b = 1;
         if (destroyed_a) {
             car_phys_reward_destroy(car_b);
             if (car_b->camera_slot != -1 && !(car_b->flags&0x4000200)) sound_se_play(0xa9092100);
@@ -1123,12 +1119,12 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
             if (car_a->camera_slot != -1 && !(car_a->flags&0x4000200)) sound_se_play(0xa9092100);
         }
         RumbleSetUnlessRetired(car_b->port,(void *)4,(void *)12);
-        scratch_value = damage0+scratch_value;
+        damage = damage0+damage;
         }
-        if (scratch_value > ((f64)(0.40000000000000002))) {
+        if (damage > ((f64)(0.40000000000000002))) {
             RumbleSetUnlessRetired(car_a->port,(void *)2,(void *)9);
             RumbleSetUnlessRetired(car_b->port,(void *)2,(void *)9);
-        } else if (scratch_value > ((f64)(0.10000000000000001))) {
+        } else if (damage > ((f64)(0.10000000000000001))) {
             RumbleSetUnlessRetired(car_a->port,(void *)3,(void *)9);
             RumbleSetUnlessRetired(car_b->port,(void *)3,(void *)9);
         }

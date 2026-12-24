@@ -2286,7 +2286,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
     s32 page;
     f32 prompt_x;
     f32 prompt_y;
-    f32 scratch_float;
+    f32 z;
+    f32 frame_height;
     char prompt_buf[0x100];
 #endif
     char name_buf[17];
@@ -2383,8 +2384,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
                 prompt_y = row->draw_y + 46;
                 if (row->anim_frame > 45.0f) {
                     font_set_pos(prompt_x, prompt_y);
-                    scratch_float = 0.01f;
-                    font_set_z(scratch_float - 0.0005);
+                    z = 0.01f;
+                    font_set_z(z - 0.0005);
                     font_set_scale(0.6666667f, 0.6666667f);
                     font_set_align(8);
                     font_print(prompt);
@@ -2396,8 +2397,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
                         sprite_draw_frame(0, prompt_x + width / 2.0f - 10.0f, prompt_y, width, 13.333334f + font_get_height(prompt), 0.01f);
                     }
 #else
-                    scratch_float = 13.333334f + font_get_height(prompt);
-                    sprite_draw_frame(0, 166.0f + prompt_x, prompt_y, 348.33334f, scratch_float, 0.01f);
+                    frame_height = 13.333334f + font_get_height(prompt);
+                    sprite_draw_frame(0, 166.0f + prompt_x, prompt_y, 348.33334f, frame_height, 0.01f);
 #endif
                 }
             } else {
