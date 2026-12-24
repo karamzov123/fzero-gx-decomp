@@ -58,7 +58,7 @@ extern RaceResult game_race_result;
 extern u32 live_camera_table_duration;
 
 // live_camera_shot_init_funcs: .data size 0x1C, 2 refs from live_camera.c (own data block)
-extern u32 live_camera_shot_init_funcs[0x7];
+extern void (*live_camera_shot_init_funcs[7])(LiveCamera *camera);
 
 // live_camera_offset_shot_positions: .data size 0x60, 2 refs from live_camera.c (own data block)
 typedef struct LiveCameraSpot {

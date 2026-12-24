@@ -490,7 +490,7 @@ void GameCameraExec(GameCamera *cam) {
             cam->offset.y = ((f32)((cam->offset.y) + ((offset_y) - (cam->offset.y)) * 0.15));
             cam->offset.z = ((f32)((cam->offset.z) + ((offset_z) - (cam->offset.z)) * 0.15));
             cam->pitch = cam->pitch + 0.15 * (angle - cam->pitch);
-            camera_get_car_move((u8)cam->car_index, (Vec3 *)&car_move);
+            camera_get_car_move((u8)cam->car_index, &car_move);
             if (!is_wheel && (s32)car_has_drifting_corner(cam->car_index) == 1 && cam->view_preset != 0 && !(car_flags & 0x100)) {
                 mathutil_mtxA_from_look_dir(&cam->pos, &cam->up_vec, &car_move);
                 mathutil_mtxA_to_mtx(goal_mtx);
@@ -526,16 +526,16 @@ void GameCameraExec(GameCamera *cam) {
             if (car_get_camera_road_up_flag(cam->car_index) == 0)
                 mathutil_mtx_quat_slerp(cam->mtx, k, goal_mtx, cam->mtx);
             mathutil_mtxA_set_3x3(cam->mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+            mathutil_mtxA_set_translate(&car_pos);
             mathutil_mtxA_tf_point(&cam->offset, &cam->pos);
-            mathutil_mtxA_set_translate((Vec3 *)&cam->pos);
+            mathutil_mtxA_set_translate(&cam->pos);
             mathutil_mtxA_rotate_x(cam->pitch);
-            mathutil_mtxA_point_z(-10.0f, (Vec3 *)&cam->intr);
+            mathutil_mtxA_point_z(-10.0f, &cam->intr);
             if (car_get_camera_road_up_flag(cam->car_index) != 0)
                 car_get_road_up(cam->car_index, (u32 *)&up_goal);
             else {
                 mathutil_mtxA_set_3x3(car_mtx);
-                mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+                mathutil_mtxA_set_translate(&car_pos);
                 { Vec3 up = {0.0f, 1.0f, 0.0f}; up_goal = up; }
                 mathutil_mtxA_tf_vec(&up_goal, &up_goal);
             }
@@ -606,7 +606,7 @@ void GameCameraExec(GameCamera *cam) {
                     cam->intr_drop += (f32)(0.05f * -cam->intr_drop);
                 }
                 mathutil_mtxA_set_3x3(cam->mtx);
-                mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+                mathutil_mtxA_set_translate(&car_pos);
                 local_offset = cam->offset;
                 local_offset.y -= cam->pos_drop;
                 mathutil_mtxA_tf_point(&local_offset, &cam->pos);
@@ -624,7 +624,7 @@ void GameCameraExec(GameCamera *cam) {
             camera_update_view_preset(cam);
             pose = &camera_view_input_offsets[cam->view_preset];
             mathutil_mtxA_set_3x3(car_mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+            mathutil_mtxA_set_translate(&car_pos);
             mathutil_mtxA_tf_point(&pose->position, &cam->pos);
             mathutil_mtxA_tf_point(&pose->target, &cam->intr);
             cam->pers = ((f32)((cam->pers) + ((55.0) - (cam->pers)) * 0.3));
@@ -654,11 +654,11 @@ void GameCameraExec(GameCamera *cam) {
                     { Vec3 up = {0.0f, 1.0f, 0.0f}; up_goal = up; }
                     mathutil_mtxA_tf_vec(&up_goal, &up_goal);
                     mathutil_mtxA_set_3x3(car_mtx);
-                    mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+                    mathutil_mtxA_set_translate(&car_pos);
                     mathutil_mtxA_tf_point(&local_pos, &car_view_pos);
-                    mathutil_mtxA_set_translate((Vec3 *)&car_view_pos);
+                    mathutil_mtxA_set_translate(&car_view_pos);
                     mathutil_mtxA_rotate_x(preset.pitch0);
-                    mathutil_mtxA_point_z(-10.0f, (Vec3 *)&intr_goal);
+                    mathutil_mtxA_point_z(-10.0f, &intr_goal);
                     if ((f32)(u32)(car_get_restart_timer(cam->car_index) - 20) < 65.0f ) cam->blend_speed -= 0.00023668639f;
                     else cam->blend_speed += 0.00023668639f;
                     cam->blend_t += cam->blend_speed;
@@ -687,7 +687,7 @@ void GameCameraExec(GameCamera *cam) {
             if (cam->blend_timer) cam->blend_timer--;
             car_body = car_get_body(cam->car_index);
             mathutil_mtxA_set_3x3(car_mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+            mathutil_mtxA_set_translate(&car_pos);
             { Vec3 up = {0.0f, 1.0f, 0.0f}; up_goal = up; }
             mathutil_mtxA_tf_vec(&up_goal, &up_goal);
             cam->view_preset = 5;
@@ -703,7 +703,7 @@ void GameCameraExec(GameCamera *cam) {
                 mathutil_mtxA_translate_xyz(-progress->rel_xpos, 0.0f , 0.0f );
             mathutil_mtxA_tf_point(&local_point, &pos_goal);
             mathutil_mtxA_set_3x3(car_mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&car_pos);
+            mathutil_mtxA_set_translate(&car_pos);
             { Vec3 up = {0.0f, 3.0f, 0.0f}; local_point = up; }
             mathutil_mtxA_tf_point(&local_point, &above_car);
             if ((f32)(u32)cam->blend_timer < 60.0f ) cam->blend_speed -= 0.00027777778f;
