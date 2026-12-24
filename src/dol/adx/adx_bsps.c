@@ -89,8 +89,8 @@ s32 ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, u8 *input, s32 input_length)
     return data_length;
 }
 
-/* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compares below alive
- * until register allocation. */
+/* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+ * keeps the dead address compares below alive until register allocation. */
 #pragma opt_dead_assignments off
 s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encoding, s8 *bits,
                 s8 *block_align, s8 *channels, s32 *sample_rate, s32 *sample_count,
@@ -101,9 +101,9 @@ s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encod
     s32 *per;
     s32 *count;
 
-    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): dead compares of the stack-parameter
-     * addresses give retail's load order. The copies keep the three loads in the entry block. The honest form uses
-     * the parameters directly. */
+    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+     * dead compares of the stack-parameter addresses give retail's load order. The copies keep the three loads
+     * in the entry block. The honest form uses the parameters directly. */
     count = sample_count;
     per = samples_per_block;
     cd = codec;

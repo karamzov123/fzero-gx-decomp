@@ -6097,6 +6097,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     s32 width_units = (s32)row->value_width;
     f32 f;
     const char *label = row->label;
+    const char *format = row->format;
     va_start(args, row);
     vsprintf(text, format, args);
     va_end(args);

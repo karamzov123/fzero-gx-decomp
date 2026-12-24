@@ -31,8 +31,8 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
 
-/* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compares below alive
- * until register allocation. */
+/* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+ * keeps the dead address compares below alive until register allocation. */
 #pragma opt_dead_assignments off
 int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,
@@ -43,8 +43,8 @@ int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short dela
     short multiplier;
     short *state;
 
-    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): copies of the stack parameters, needed by
-     * the address compares below. */
+    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+     * copies of the stack parameters, needed by the address compares below. */
     state = random_state;
     multiplier = random_multiplier;
     increment = random_increment;
@@ -55,8 +55,9 @@ int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short dela
         result = ADX_DecodeSte4AsMono(input, num_samples, output_l, delay_l, output_r, delay_r,
                              coefficient0, coefficient1, state, multiplier, increment);
     }
-    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): dead compares of the stack-parameter
-     * addresses. They mark the slots as escaped, which gives retail's load order, and emit nothing. */
+    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+     * dead compares of the stack-parameter addresses. They mark the slots as escaped, which gives retail's load
+     * order, and emit nothing. */
     escaped = (intptr_t)&random_state == result;
     escaped = (intptr_t)&random_multiplier == result;
     escaped = (intptr_t)&random_increment == result;
@@ -286,8 +287,8 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
 
-/* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compare below alive
- * until register allocation. */
+/* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+ * keeps the dead address compare below alive until register allocation. */
 #pragma opt_dead_assignments off
 int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2],
                 short coefficient0, short coefficient1, short *random_state,
@@ -305,8 +306,9 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
     int escaped;
     int increment;
 
-    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): a copy of random_increment, needed by the
-     * address compare below. The rest of the body is MK Deception's ADX_DecodeMono4 (CC0). */
+    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+     * a copy of random_increment, needed by the address compare below. The rest of the body is MK Deception's
+     * ADX_DecodeMono4 (CC0). */
     increment = random_increment;
     previous = delay[0];
     older = delay[1];
@@ -335,8 +337,9 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
             output += 2;
         }
     }
-    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): a dead compare of the stack parameter's
-     * address. It marks the slot as escaped, which gives retail's load order, and emits nothing. */
+    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
+     * a dead compare of the stack parameter's address. It marks the slot as escaped, which gives retail's load
+     * order, and emits nothing. */
     escaped = (intptr_t)&random_increment == num_blocks;
     delay[0] = previous;
     delay[1] = older;

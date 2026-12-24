@@ -125,8 +125,13 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 10`, `lost_code: 45`, `cri_behaviour: 12`, `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
-  The ten, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
+- **R6 (Natural C, no devices)**: `devices: 22`, `lost_code: 45`, `cri_behaviour: 11` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+  2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
+  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked. The audit for unmarked devices
+  (`tools/consolidate/inert_census.py`) is not finished, so 22 is a lower bound. Known and unmarked: `bg_common.c`
+  `spot_light_draw`, `accessory.c` `accessory_update_arrow_mant` and `effect_car.c` (two thunder02 functions), which
+  have plain forms that match in USA and still need PAL and Japan checks.
+  The other ten, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
   139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` (`always_inline`): the original
   has an inlined function above the size limits of every compiler with the right code (docs/CRI_COMPILER.md).
   `enemy_ctrl_d.c`: 29 words over 25,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
