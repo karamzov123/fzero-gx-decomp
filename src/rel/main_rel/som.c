@@ -72,7 +72,7 @@ typedef struct SomLzssArgs {
 } SomLzssArgs;
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args);
-SomResult som_decode_lzss_stream(SomSource *source, const void *handle);
+SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle);
 u8 som_read_byte_sync(void *file, u8 *buffer);
 
 // Decodes a stream from memory: fills in the decoder's arguments and returns the decoded size.
@@ -271,7 +271,7 @@ u32 som_decode_file_async(const char *path, void *dst) {
     return SOM_SIZE(som_decode_lzss_stream((SomSource *)&som_source, NULL));
 }
 
-u32 som_decode_handle_async(const void *handle, void *dst) {
+u32 som_decode_handle_async(const LoadHandle *handle, void *dst) {
     som_source.name[0] = 0;
     som_source.dst = dst;
     som_source.callback = 0;
@@ -308,7 +308,7 @@ static inline void som_close_stream(void *file, void **buffers) {
 }
 
 /* LZSS decoder: 4 KB ring buffer, 12-bit offsets, 4-bit lengths (threshold 2). */
-SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
+SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     u32 size;
     void *buffers[2];
     u32 header[2];
@@ -334,7 +334,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     som_file_offset = 0;
     som_read_buffer_index = 0;
     if (handle != 0) {
-        mem_util_copy(&file, handle, 0x5c);
+        mem_util_copy(&file, handle, sizeof(file));
     } else if (load_open((const char *)source, &file) == 0) {
         return 0;
     }
