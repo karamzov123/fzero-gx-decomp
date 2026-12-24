@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "msl/math_functions.h"
 #include "dol/av.h"
 #include "dol/mathutil.h"
@@ -8,12 +9,6 @@
 /* Quaternion routines of the engine math library. A separate retail file from mathutil.c: its literal
  * pool (the second of three in .sdata2) repeats mathutil.c's FLT_EPSILON and 1.0f. */
 
-typedef struct Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
 
 #include "mathutil_data.h"
 
@@ -67,7 +62,7 @@ void mathutil_mtxA_to_quat(f32 *quat) {
 static inline f32 mathutil_cos(s16 angle) { return mathutil_sin((s16)(angle + 0x4000)); }
 
 /* Rotation by angle about axis (SMB1: mathutil_quat_from_axis_angle). The squared length is the mathutil kernel. */
-void mathutil_quat_from_axis_angle(Vec4 *quat, Vec3 *axis, s32 angle) {
+void mathutil_quat_from_axis_angle(Quat *quat, Vec3 *axis, s32 angle) {
     f32 scale = mathutil_vec_dot_prod(axis, axis);
 
     if (vec_is_zero(scale)) {
@@ -87,7 +82,7 @@ void mathutil_quat_from_axis_angle(Vec4 *quat, Vec3 *axis, s32 angle) {
     }
 }
 
-void mathutil_quat_normalize(Vec4 *quat) {
+void mathutil_quat_normalize(Quat *quat) {
     f32 scale = 0.0f;
     f32 length_squared = (quat->x * quat->x) + (quat->y * quat->y) + (quat->z * quat->z) + (quat->w * quat->w);
 
@@ -159,7 +154,7 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
 /* Quaternion slerp. The inputs are not const: SMB1's mathutil_quat_slerp (the AV library's earlier copy) takes
  * plain pointers, and callers pass the output as an input (motasglist_b.c: `mathutil_quat_slerp(&q1, &q0, &q1, t)`), so
  * each input component is reloaded after the previous output store. */
-void mathutil_quat_slerp(Vec4 *dest, Vec4 *from, Vec4 *to, f32 t) {
+void mathutil_quat_slerp(Quat *dest, Quat *from, Quat *to, f32 t) {
     f32 bx;
     f32 by;
     f32 bz;

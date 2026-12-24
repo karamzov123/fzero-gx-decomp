@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "rel/main_rel/effect_car_api.h"
 #include "rel/main_rel/rumble_api.h"
 #include "dol/render.h"
@@ -59,7 +60,6 @@ typedef struct SweepStartDest {
 } SweepStartDest;
 
 /* coli_sweep_road */
-typedef struct { f32 x, y, z, w; } Quat;
 
 
 /* car_phys_update */
@@ -78,12 +78,6 @@ typedef struct {
 } Corner;
 
 /* car_phys_calc_draw_mtx */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} DrawMtxQuat;
 
 /* car_phys_calc_draw_mtx */
 typedef struct {
@@ -118,10 +112,10 @@ typedef struct ContactAxisResult {
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
-extern void mathutil_mtxA_to_quat(DrawMtxQuat *);
+extern void mathutil_mtxA_to_quat(Quat *);
 extern void mathutil_quat_from_axis_angle(void *, void *, s32);
 extern void mathutil_quat_from_two_vecs(void *, void *, void *);
-extern void mathutil_quat_slerp(DrawMtxQuat *, DrawMtxQuat *, DrawMtxQuat *, f32);
+extern void mathutil_quat_slerp(Quat *, Quat *, Quat *, f32);
 #include "game/story_progress.h"
 extern const f32 car_enlarged_scales[4];
 extern f32 mathutil_sin(s32);
@@ -3261,7 +3255,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
 {
     Mtx34 mtx;
     Vec3 pos;
-    DrawMtxQuat q;
+    Quat q;
     Vec3 jitter;
     f32 a;
     f32 t;
@@ -3342,7 +3336,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
         }
         mathutil_mtxA_rotate_z(angle + t);
         mathutil_mtxA_to_quat(&q);
-        mathutil_quat_slerp((DrawMtxQuat *)m->draw_quat, (DrawMtxQuat *)m->draw_quat, &q, 0.2f);
+        mathutil_quat_slerp((Quat *)m->draw_quat, (Quat *)m->draw_quat, &q, 0.2f);
         mathutil_mtxA_from_quat(m->draw_quat);
         mathutil_mtxA_to_mtx(&mtx);
         mathutil_mtxA_pop();

@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/burner_api.h"
@@ -66,16 +67,6 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef Vec3 V3;
 typedef V3 GVec;
-typedef struct GhostVec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} GhostVec4;
-typedef struct {
-    f32 x, y, z, w;
-} GhostQuat;
-typedef struct { f32 x, y, z, w; } Quat;
 #include "dolphin/ar.h"
 typedef struct GhostPartIds {
     u8 parts[5][3];
@@ -169,7 +160,7 @@ extern void av_material_set_blend_override(s32, s32);
 extern void av_material_reset_blend_override(void);
 void ghost_aram_done(void);
 extern void spline_init(u32, void *, f32 *, void *);
-void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
+void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
 #ifdef __MWERKS__
 extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
 #else
@@ -3205,14 +3196,14 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
 /* fzgx-tu: ghost_make_quats */
 
 
-void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
+void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
                 const s16 *yaw, const u8 *roll) {
     u32 k;
     const u8 * bytes_b_local = roll;
     const s16 * values_local = yaw;
     s16 sample;
-    GhostVec4 *current;
-    GhostVec4 *next;
+    Quat *current;
+    Quat *next;
     u32 i;
 
     current = quats;
@@ -3759,7 +3750,7 @@ void ghost_reset_story_start_timer(void) {
 
 void StoryGhostStartDisp(void) {
     GhostMtx mtx;
-    GhostQuat quat;
+    Quat quat;
     Vec3 pos;
     f32 height;
     f32 scale;

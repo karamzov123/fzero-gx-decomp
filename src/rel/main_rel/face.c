@@ -62,12 +62,6 @@ u32 face_heap = -1; /* the face heap */
 static u32 face_prev_heap = -1; /* the heap that was current before it */
 
 /* fzgx:begin face_load */
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LoadEntry;
 
 
 extern s8 car_get_kind(s8 index);

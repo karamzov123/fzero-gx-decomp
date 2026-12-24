@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/avline_api.h"
@@ -60,9 +61,6 @@ void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
 #define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
 
-typedef struct GXLightObj {
-    u32 dummy[16];
-} GXLightObj;
 
 extern u32 av_system_flags;
 

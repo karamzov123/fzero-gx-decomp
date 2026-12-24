@@ -223,16 +223,6 @@ MachineParts sel_player_custom_car_models[4];
 /* ---- private types of the TU1 blocks */
 
 /* sel_setup_race */
-typedef struct {
-    u8 cleared_lead_byte;
-    u8 car;
-    u8 color;
-    u8 emblem_count;
-    u8 part_count;
-    u8 cleared_byte;
-    u8 name[5];
-    u8 balance;
-} TitleSlotInfo;
 
 
 /* sel_course_init */
@@ -454,7 +444,7 @@ extern void game_init_race_state(void *, u32, u32, u32, u32, u32, u32);
 #else
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 #endif
-extern void game_set_player_entrants(u8, TitleSlotInfo *);
+extern void game_set_player_entrants(u8, MachineEntrant *);
 
 extern void sels_set_time_limit(s32);
 s32 sel_disp_event;
@@ -920,7 +910,7 @@ static void sel_stripped_rodata_screen(f32 *o, u32 *w, u32 i) {
 
 void sel_setup_race(void) {
     u8 i;
-    TitleSlotInfo slots[4];
+    MachineEntrant slots[4];
     u32 car_count_or_course;
     u32 course;
     u32 count;

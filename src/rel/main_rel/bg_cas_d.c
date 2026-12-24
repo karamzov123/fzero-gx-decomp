@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/av.h"
 #include "rel/main_rel/_prolog_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -745,9 +746,7 @@ typedef struct {
 } BgMetPoint;
 
 
-typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
-typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
 /* Eight dummy vertices that flush the previous draw state. */
 #define F65_DUMMY_QUADS()                                                   \
@@ -768,13 +767,13 @@ static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
 }
 
 void bg_met_draw_motes(BgMetMotes *obj) {
-    F65Vec quad[4];
-    F65Mtx mtxA;
-    F65Mtx mtxB;
-    F65Mtx mtxC;
-    F65Mtx mtxD;
-    F65Vec pos;
-    F65Vec dir;
+    Vec3 quad[4];
+    Mtx34 mtxA;
+    Mtx34 mtxB;
+    Mtx34 mtxC;
+    Mtx34 mtxD;
+    Vec3 pos;
+    Vec3 dir;
     f32 snap[3];
     f32 offset[3];
     GXColor cur;

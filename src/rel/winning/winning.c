@@ -78,12 +78,6 @@ typedef struct LightObj {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-typedef struct WinningSubmode {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} WinningSubmode;
 
 #include "game/winning/winning_types.h"
 

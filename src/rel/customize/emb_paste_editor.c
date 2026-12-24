@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
@@ -124,9 +125,6 @@ typedef struct {
 
 
 
-typedef struct GXLightObj {
-    u32 dummy[16];
-} GXLightObj;
 
 #include "game/mode.h"
 

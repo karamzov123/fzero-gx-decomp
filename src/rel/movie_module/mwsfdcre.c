@@ -1,3 +1,4 @@
+#include "sofdec/sfd_handle.h"
 #include "sofdec/lsc.h"
 #include "sofdec/mwply.h"
 #include "sofdec/sfx.h"
@@ -11,46 +12,10 @@
 
 typedef struct SfdTransportInterface SfdTransportInterface;
 
-typedef struct SfdTransportSetup {
-    const SfdTransportInterface *entries[9];
-} SfdTransportSetup;
 
-typedef struct SfdBufferCreateConfig {
-    const SfdTransportSetup *transport_setup;
-    void *memory;
-    int buffer_sizes[7];
-    int unused_word;
-    int pack_size;
-} SfdBufferCreateConfig;
 
-typedef struct SfdCreateConfig {
-    SfdBufferCreateConfig buffer;
-    int frame_count;
-    int maximum_width;
-    int maximum_height;
-    int video_output_format;
-    void *handle_memory;
-    int handle_memory_size;
-} SfdCreateConfig;
 
-typedef struct SfdAdxtParameters {
-    int stream_buffer_size;
-    int stream_buffer_extra_size;
-    void *stream_buffer;
-    int maximum_channels;
-    int decoder_work_size;
-    int decoder_buffer_size;
-    void *decoder_buffer;
-} SfdAdxtParameters;
 
-typedef struct SfdBufferSupply {
-    int kind;
-    SJ *stream_joint;
-    void *buffer;
-    int buffer_size;
-    int extra_size;
-    int nonpositive_word;
-} SfdBufferSupply;
 
 typedef struct MwsPictureUserWork {
     u8 header[0x40];

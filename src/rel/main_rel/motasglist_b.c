@@ -31,7 +31,7 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 
 typedef Vec3 MotVec3;
 
-typedef JointQuat MotQuat;
+typedef Quat MotQuat;
 
 typedef struct TmpMtx {
     u8 data[56];

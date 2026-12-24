@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/course_work.h"
@@ -235,10 +236,8 @@ typedef struct {
     f32 z;
 } TfVec3;
 
-typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
 
-typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
 #ifdef __MWERKS__
 extern s16 mathutil_atan2(f32, f32);
@@ -277,13 +276,13 @@ static inline f32 bg_fir_calc_speed_fade(f32 speed, f32 rate, f32 low) {
 }
 
 void bg_fir_draw_motes(BgFirWork *obj) {
-    F65Vec quad[4];
-    F65Mtx mtxA;
-    F65Mtx mtxB;
-    F65Mtx mtxC;
-    F65Mtx mtxD;
-    F65Vec pos;
-    F65Vec prev_pos;
+    Vec3 quad[4];
+    Mtx34 mtxA;
+    Mtx34 mtxB;
+    Mtx34 mtxC;
+    Mtx34 mtxD;
+    Vec3 pos;
+    Vec3 prev_pos;
     f32 snap[3];
     f32 offset[3];
     GXColor cur;

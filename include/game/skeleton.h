@@ -6,6 +6,7 @@
 #include "types.h"
 #include "layout_check.h"
 #include "game/vec3.h"
+#include "game/quat.h"
 #include "game/string_table.h"
 
 /* A loaded .mta file: the names of its motions, then the motions. */
@@ -40,13 +41,6 @@ enum {
     JOINT_TRACK_COUNT = 18
 };
 
-typedef struct JointQuat {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} JointQuat;
-
 typedef struct SkeletonJoint {
     /* 0x000 */ char *name;
     /* 0x004 */ u16 flags;       /* 1: end of a limb that is bent to reach it, 2: root of a limb, 8: bends the other way, 0x100: no limb */
@@ -64,7 +58,7 @@ typedef struct SkeletonJoint {
     /* 0x0D4 */ u16 key_count[JOINT_TRACK_COUNT];
     /* 0x0F8 */ u16 key_cursor[JOINT_TRACK_COUNT];
     /* 0x11C */ MotionKey *keys[JOINT_TRACK_COUNT];
-    /* 0x164 */ JointQuat prev_rot;  /* the pose a new motion blends from */
+    /* 0x164 */ Quat prev_rot;  /* the pose a new motion blends from */
     /* 0x174 */ Vec3 prev_scale;
     /* 0x180 */ Vec3 prev_pos;
 } SkeletonJoint;

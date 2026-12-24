@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "dol/mathutil.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -11,12 +12,6 @@
  * from mathutil.c and the quaternion routines: its literal pool (the third of three in .sdata2)
  * starts 0.0f and 1.0f again. */
 
-typedef struct Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
 
 typedef struct {
     Vec3 up;
@@ -50,7 +45,7 @@ f32 mathutil_screen_half_height = 224.0f;
 
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 extern void mathutil_mtxA_to_quat(f32 *quat);
-extern void mathutil_quat_slerp(Vec4 *dest, const Vec4 *from, const Vec4 *to, f32 t);
+extern void mathutil_quat_slerp(Quat *dest, const Quat *from, const Quat *to, f32 t);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void mathutil_mtxA_from_rotate_x(s16 angle);
@@ -386,9 +381,9 @@ void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_ta
 }
 
 void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f32 (*out)[4]) {
-    Vec4 quat0;
-    Vec4 quat1;
-    Vec4 quat;
+    Quat quat0;
+    Quat quat1;
+    Quat quat;
 
     mathutil_mtxA_from_mtx(from_mtx);
     mathutil_mtxA_to_quat((f32 *)&quat0);
@@ -399,7 +394,7 @@ void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f3
     mathutil_mtxA_get_3x3(out);
 }
 
-void mathutil_mtx_nlerp_rotation(f32 t, Vec4 *from_rows, Vec4 *to_rows, Vec4 *out) {
+void mathutil_mtx_nlerp_rotation(f32 t, Quat *from_rows, Quat *to_rows, Quat *out) {
     mathutil_vec_lerp((Vec3 *)&from_rows[0], (Vec3 *)&to_rows[0], (Vec3 *)&out[0], t);
     mathutil_vec_lerp((Vec3 *)&from_rows[1], (Vec3 *)&to_rows[1], (Vec3 *)&out[1], t);
     mathutil_vec_cross_prod((Vec3 *)&out[0], (Vec3 *)&out[1], (Vec3 *)&out[2]);
@@ -409,8 +404,8 @@ void mathutil_mtx_nlerp_rotation(f32 t, Vec4 *from_rows, Vec4 *to_rows, Vec4 *ou
     mathutil_vec_normalize_len(&out[2]);
 }
 
-void mathutil_mtxA_nlerp_rotation(f32 t, Vec4 *mtx) {
-    Vec4 *const p = (Vec4 *)av_system_mathutil_data->mtxA;
+void mathutil_mtxA_nlerp_rotation(f32 t, Quat *mtx) {
+    Quat *const p = (Quat *)av_system_mathutil_data->mtxA;
 
     mathutil_vec_lerp((Vec3 *)&p[0], (Vec3 *)&mtx[0], (Vec3 *)&p[0], t);
     mathutil_vec_lerp((Vec3 *)&p[1], (Vec3 *)&mtx[1], (Vec3 *)&p[1], t);

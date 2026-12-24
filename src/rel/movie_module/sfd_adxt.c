@@ -1,3 +1,4 @@
+#include "sofdec/adxt.h"
 #include "sofdec/muldiv.h"
 #include "sofdec/sfd_lib.h"
 #include "sofdec/uty_tmr.h"
@@ -14,15 +15,6 @@
 typedef struct ADXTHandle ADXTHandle;
 
 /* The start of an ADXT handle (adx_tlk.c of the game executable). */
-struct ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    void *decoder;
-    void *stream;
-    void *rna;
-};
 
 #define SFADXT_WORK(handle) ((SfadxtWork *)(handle)->transports[3].context)
 #define SFADXT_TEST(handle) (&(handle)->timer_state.test_work)

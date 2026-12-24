@@ -1,35 +1,11 @@
+#include "msl/string_input.h"
+#include "msl/locale.h"
 #include "msl/stdlib.h"
 #include "dol/runtime.h"
 #include "msl/float_limits.h"
 #include "msl/ctype.h"
 #include "msl/decimal.h"
 
-struct lconv {
-    char *decimal_point;
-    char *thousands_sep;
-    char *grouping;
-    char *mon_decimal_point;
-    char *mon_thousands_sep;
-    char *mon_grouping;
-    char *positive_sign;
-    char *negative_sign;
-    char *currency_symbol;
-    char frac_digits;
-    char p_cs_precedes;
-    char n_cs_precedes;
-    char p_sep_by_space;
-    char n_sep_by_space;
-    char p_sign_posn;
-    char n_sign_posn;
-    char *int_curr_symbol;
-    char int_frac_digits;
-    char int_p_cs_precedes;
-    char int_n_cs_precedes;
-    char int_p_sep_by_space;
-    char int_n_sep_by_space;
-    char int_p_sign_posn;
-    char int_n_sign_posn;
-};
 
 enum __ReadProcActions {
     __GetAChar,
@@ -77,10 +53,6 @@ extern struct lconv __lconv;
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
 
-typedef struct __InStrCtrl {
-    char *NextChar;
-    int NullCharDetected;
-} __InStrCtrl;
 
 #include "ppc_intrinsics.h"
 static double fabs(double x) { return PPC_FABS(x); }

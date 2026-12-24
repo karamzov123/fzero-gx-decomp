@@ -1,3 +1,5 @@
+#include "sofdec/sfd_config.h"
+#include "sofdec/sfd_handle.h"
 #include "sofdec/adx_lib.h"
 #include "sofdec/lsc.h"
 #include "sofdec/sj.h"
@@ -11,14 +13,7 @@
 
 typedef struct SfdTransportInterface SfdTransportInterface;
 
-typedef struct SfdTransportRegistry {
-    const SfdTransportInterface *entries[15];
-} SfdTransportRegistry;
 
-typedef struct SfdLibraryConfig {
-    const SfdTransportRegistry *transport_registry;
-    int vsync_frequency;
-} SfdLibraryConfig;
 
 extern const SfdTransportInterface SFD_tr_in_mem; /* SFD_tr_in_mem */
 extern const SfdTransportInterface SFD_tr_sd_mps; /* SFD_tr_sd_mps */

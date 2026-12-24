@@ -1,3 +1,4 @@
+#include "dolphin/os/OSFont.h"
 #include "dolphin/os/OSCache.h"
 #include <dolphin/os.h>
 #include <dolphin/types.h>
@@ -14,31 +15,6 @@ typedef enum {
     OS_FONT_ENCODE_MAX
 } OSFontEncode;
 
-typedef struct OSFontHeader {
-    u16 fontType;
-    u16 firstChar;
-    u16 lastChar;
-    u16 invalChar;
-    u16 ascent;
-    u16 descent;
-    u16 width;
-    u16 leading;
-    u16 cellWidth;
-    u16 cellHeight;
-    u32 sheetSize;
-    u16 sheetFormat;
-    u16 sheetColumn;
-    u16 sheetRow;
-    u16 sheetWidth;
-    u16 sheetHeight;
-    u16 widthTable;
-    u32 sheetImage;
-    u32 sheetFullSize;
-    u8 code0_intensity;
-    u8 code1_intensity;
-    u8 code2_intensity;
-    u8 code3_intensity;
-} OSFontHeader;
 
 static u16 FontEncode = 0xFFFF;
 u16 os_font_half_width_codes[192] = {

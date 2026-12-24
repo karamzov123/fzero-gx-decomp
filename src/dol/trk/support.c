@@ -1,9 +1,9 @@
+#include "dol/trk/nub_event.h"
 #include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 
 typedef int DSError;
-typedef int MessageBufferID;
 typedef int DSIOResult;
 
 typedef enum TRKFileCommand {

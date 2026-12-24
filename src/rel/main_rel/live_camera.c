@@ -1,3 +1,4 @@
+#include "rel/main_rel/live_camera.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/frustum_api.h"
@@ -50,20 +51,8 @@
 // live_camera_table: .bss size 0x4, 4 refs from live_camera.c
 
 
-typedef struct {
-    Vec3 pos;  // 0 loads, 0 stores
-    Vec3 intr;  // 0 loads, 0 stores
-    s16 roll;  // 1 loads, 0 stores
-    u8 pad_1A[0x2];
-    s32 use_model_mtx;  // 2 loads, 0 stores
-} LiveCameraEntry;
 extern LiveCameraEntry live_camera_mounted_shot_presets[20];
 
-typedef struct LiveCameraSpot {
-    Vec3 offset;
-    s16 roll;
-    u8 pad_E[2];
-} LiveCameraSpot;
 extern LiveCameraSpot live_camera_offset_shot_positions[6];
 
 #include "game/race_result.h"
@@ -72,14 +61,6 @@ extern u8 sound_bgm_sequence_started;
 
 #include "game/sound_streams.h"
 
-typedef struct {
-    Vec3 start_pos;  // 1 loads, 0 stores
-    f32 end_pos_x;  // 1 loads, 0 stores
-    f32 end_pos_y;  // 1 loads, 0 stores
-    f32 end_pos_z;  // 1 loads, 0 stores
-    f32 rate;  // 1 loads, 0 stores
-    u8 pad_1C[0x4];
-} LiveCameraPreset;
 extern LiveCameraPreset live_camera_sweep_shot_presets[55];
 
 extern u32 live_camera_rival_car;
@@ -92,12 +73,6 @@ extern u32 live_camera_rival_car;
 
 // live_camera_str_livecam_error: .data size 0xF, 1 refs from live_camera.c (own data block)
 
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LiveCamLoadSlot;
 
 
 

@@ -1,12 +1,9 @@
+#include "sofdec/sfd_config.h"
 #include "sofdec/adx_lib.h"
 #include "sofdec/sj.h"
 #include "sofdec/mcp_not.h"
 #include "sofdec/sfd_handle.h"
 
-typedef struct SfdLibraryConfig {
-    const SfdTransportRegistry *transport_registry;
-    int vsync_frequency;
-} SfdLibraryConfig;
 
 extern const intptr_t SFPLY_cond_dfl[102];
 

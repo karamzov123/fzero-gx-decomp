@@ -1,3 +1,4 @@
+#include "dol/trk/nub_event.h"
 #include "dol/trk.h"
 #include "dol/trk_memory.h"
 
@@ -22,23 +23,10 @@ enum {
 
 typedef int DSError;
 
-typedef enum {
-    NUBEVENT_Null = 0,
-    NUBEVENT_Shutdown = 1,
-    NUBEVENT_Request = 2,
-    NUBEVENT_Breakpoint = 3,
-    NUBEVENT_Exception = 4,
-    NUBEVENT_Support = 5,
-} NubEventType;
 
 typedef int MessageBufferID;
 typedef u32 NubEventID;
 
-typedef struct TRKEvent {
-    NubEventType eventType;
-    NubEventID eventID;
-    MessageBufferID msgBufID;
-} TRKEvent;
 
 typedef struct TRKEventQueue {
     int mutex;

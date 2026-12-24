@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/accessory_b_api.h"
 #include "types.h"
@@ -50,17 +51,9 @@ CHECK_SIZE(AccessoryVertex, 0x40);
 struct VertexPosBits { u32 a[3]; };
 
 typedef struct {
-    f32 w;
-    f32 x;
-    f32 y;
-    f32 z;
-} Quat;
-
-typedef struct {
     f32 pad_0[12];
 } Mtx;
 
-typedef struct { f32 x, y, z, w; } JodyHairQuat;
 
 typedef struct MomoSuneNodeRow {
     AccessoryNode n[8];
@@ -4511,7 +4504,7 @@ void accessory_update_jody_hair(Accessory *acc) {
   JodyHairMtx mtx;
   Vec3 sum;
   Vec3 lsum = {0.0f, 0.0f, 0.0f};
-  JodyHairQuat q;
+  Quat q;
   Vec3 world_point;
   Vec3 delta;
   Vec3 target;
@@ -4678,7 +4671,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
         {
             Vec3 sum;
             Vec3 restSum = {0.0f, 0.0f, 0.0f};
-            JodyHairQuat q;
+            Quat q;
             Vec3 rest_point;
             Vec3 delta;
             Vec3 target;

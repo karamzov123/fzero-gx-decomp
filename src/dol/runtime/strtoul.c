@@ -1,3 +1,4 @@
+#include "msl/string_input.h"
 #include "msl/stdlib.h"
 #include "dol/runtime.h"
 #include "types.h"
@@ -9,10 +10,6 @@ enum __ReadProcActions {
     __TestForError,
 };
 
-typedef struct __InStrCtrl {
-    char *NextChar;
-    int NullCharDetected;
-} __InStrCtrl;
 
 enum ScanState {
     SCAN_START = 0x01,

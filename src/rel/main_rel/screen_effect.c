@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXPriv.h"
 #include "rel/main_rel/screen.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
@@ -99,22 +100,10 @@ typedef enum ScreenEffectTexWrapMode {
     SCREEN_GX_MAX_TEXWRAPMODE,
 } ScreenEffectTexWrapMode;
 
-typedef struct ScreenEffectTexObjData {
-    u32 texture_filter;
-    u32 texture_lod;
-    u32 texture_size;
-    u32 texture_address;
-    u32 user_data;
-    u32 texture_format;
-    u32 tlut_name;
-    u16 texture_tile_count;
-    u8 texture_tile_type;
-    u8 texture_flags;
-} ScreenEffectTexObj;
 
 /* One of the eight screen effects, screen_effects. */
 typedef struct ScreenEffect {
-    ScreenEffectTexObj tex[5];
+    GXTexObj tex[5];
     void *images[5];      /* 0xA0 */
     u32 image_sizes[5];   /* 0xB4 */
     s32 image_borrowed[5]; /* 0xC8: the image belongs to the caller and is not freed */
@@ -206,9 +195,9 @@ extern s16 mathutil_atan(f32);
 extern f32 mathutil_sin(s32);
 extern s16 mathutil_asin(f32 x);
 extern u32 GXGetTexObjFmt(void *obj);
-extern u16 GXGetTexObjHeight(ScreenEffectTexObj *obj);
-extern u16 GXGetTexObjWidth(ScreenEffectTexObj *obj);
-extern u32 GXGetTexObjData(ScreenEffectTexObj *obj);
+extern u16 GXGetTexObjHeight(GXTexObj *obj);
+extern u16 GXGetTexObjWidth(GXTexObj *obj);
+extern u32 GXGetTexObjData(GXTexObj *obj);
 extern u8 screen_effect_depth_to_alpha(u32);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void screen_effect_check_image_index(u8 slot, u8 index);
@@ -231,7 +220,7 @@ u32 screen_effect_prev_heap = 0;
 ScreenEffect screen_effects[8];
 static u8 sSuspended;
 static FontDrawPacket sPacket;
-static ScreenEffectTexObj *screen_effect_distort_tex;
+static GXTexObj *screen_effect_distort_tex;
 static u16 screen_effect_type30_tev_rg;
 static u16 screen_effect_type30_tev_alpha;
 static u16 screen_effect_type30_kcolor_r;
@@ -414,7 +403,7 @@ void screen_effect_draw_all(void) {
 
 void screen_effect_load_tex_objs(ScreenEffect *effect) {
     int index;
-    ScreenEffectTexObj *tex;
+    GXTexObj *tex;
     int i;
 
     tex = effect->tex;
@@ -1916,7 +1905,7 @@ void noise_update(ScreenEffect *work) {
     DCFlushRange(work->images[1], 0x2000);
 }
 
-void screen_effect_set_distort_tex(ScreenEffectTexObj *obj) {
+void screen_effect_set_distort_tex(GXTexObj *obj) {
     screen_effect_distort_tex = obj;
     GXInitTexObj(screen_effect_distort_tex, (void *)(uintptr_t)GXGetTexObjData(screen_effect_distort_tex), GXGetTexObjWidth(screen_effect_distort_tex),
                  GXGetTexObjHeight(screen_effect_distort_tex), GXGetTexObjFmt(obj), SCREEN_GX_REPEAT,

@@ -1,16 +1,8 @@
+#include "dol/trk/circle_buffer.h"
 #include "dol/odemuexi2.h"
 #include "dol/trk.h"
 #include "types.h"
 
-typedef struct CircleBuffer {
-    uintptr_t read_ptr;
-    uintptr_t write_ptr;
-    uintptr_t start_ptr;
-    u32 size;
-    u32 bytes_to_read;
-    u32 bytes_to_write;
-    u32 cs;
-} CircleBuffer;
 
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t data, u32 size);

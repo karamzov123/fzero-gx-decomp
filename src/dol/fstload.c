@@ -1,3 +1,4 @@
+#include "dolphin/dvd/DVDPriv.h"
 #include "dolphin/dvd.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSError.h"
@@ -6,16 +7,6 @@
 #include <dolphin/dvd.h>
 #include <dolphin/os.h>
 
-typedef struct DVDBB2 {
-    u32 bootFilePosition;
-    u32 FSTPosition;
-    u32 FSTLength;
-    u32 FSTMaxLength;
-    void *FSTAddress;
-    u32 userPosition;
-    u32 userLength;
-    u32 padding0;
-} DVDBB2;
 
 #include "dolphin/os/OSBootInfo.h"
 

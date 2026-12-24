@@ -1,3 +1,4 @@
+#include "dolphin/dvd/DVDPriv.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/exi.h"
 #include "dolphin/si.h"
@@ -30,12 +31,6 @@ typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context
 
 #include "dolphin/os/OSBootInfo.h"
 
-typedef struct DVDDriveInfo {
-    u16 revisionLevel;
-    u16 deviceCode;
-    u32 releaseDate;
-    u8 padding[24];
-} DVDDriveInfo;
 
 typedef struct BI2Debug {
     s32 debugMonSize;

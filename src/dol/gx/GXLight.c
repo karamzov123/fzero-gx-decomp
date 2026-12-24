@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "msl/math_functions.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
@@ -7,9 +8,6 @@
 #include "dolphin/hw_regs.h"
 #include <types.h>
 
-typedef struct _GXLightObj {
-    u32 dummy[16];
-} GXLightObj;
 
 struct __GXLightObjInt_struct {
     u32 reserved[3];

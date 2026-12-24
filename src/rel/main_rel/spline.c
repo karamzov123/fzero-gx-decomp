@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "dol/av.h"
 #include "msl/math_functions.h"
 #include "dol/runtime.h"
@@ -119,12 +120,6 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
     alloc_free_to_heap(__OSCurrHeap, slope, "spline.c", 0x4d);
 }
 
-typedef struct Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
 
 void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table) {
     u32 index;
@@ -135,7 +130,7 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
     f32 next_tangent[4];
     f32 point_slerp[4];
     f32 tangent_slerp[4];
-    Vec4 *q = table;
+    Quat *q = table;
     /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
      * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
      * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation".
@@ -257,9 +252,9 @@ void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t) {
 }
 
 void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t) {
-    Vec4 *dst = dst_p;
-    Vec4 *a = a_p;
-    Vec4 *b = b_p;
+    Quat *dst = dst_p;
+    Quat *a = a_p;
+    Quat *b = b_p;
     f32 delta;
     f32 product;
     f32 start;

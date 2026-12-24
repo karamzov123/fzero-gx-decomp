@@ -20,15 +20,11 @@
 
 
 
-struct PadAxesView {
-    s8 stickX; s8 stickY; s8 substickX; s8 substickY;
-    u8 triggerLeft; u8 triggerRight; u8 analogA; u8 analogB;
-};
 
 extern void reset_check(void *);
 extern u8 pad_get_controller_kind(u32 port);
 extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
-extern s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous);
+extern s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous);
 extern void pad_poll_raw(PADStatus *pads);
 extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
 extern void pad_update_controls(PadAxes *axes);
@@ -500,7 +496,7 @@ u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags) {
 
 const u8 pad_signed_axis_button_bits[8] = { 0x1F, 0x1E, 0x1D, 0x1C, 0x16, 0x17, 0x14, 0x15 };
 
-s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous) {
+s8 pad_calc_signed_axis(u16 *state, PadAxes *axes, u32 binding, s8 previous) {
     u32 binding_bits = (u16)binding;
     s8 result = 0;
     u8 *bit_pair;
@@ -537,7 +533,7 @@ s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 pr
 }
 
 
-struct PadAxesView;
+PadAxes;
 
 /* Buttons per action: kind, then the bits of the rlwnm shift. */
 
@@ -827,9 +823,9 @@ void pad_update_controls(PadAxes *axes) {
         }
         control->accel = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[0]);
         control->brake = pad_calc_pressure(&buttons->held.buttons, (s8 *)out, cfg->button_bindings[1]);
-        control->steer = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[0], control->steer);
-        control->slide = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[1], control->slide);
-        control->pitch = pad_calc_signed_axis(&buttons->held.buttons, (struct PadAxesView *)out, cfg->axis_bindings[2], control->pitch);
+        control->steer = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[0], control->steer);
+        control->slide = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[1], control->slide);
+        control->pitch = pad_calc_signed_axis(&buttons->held.buttons, (PadAxes *)out, cfg->axis_bindings[2], control->pitch);
         control->requests = 0;
         if (button_held(&buttons->held.buttons, cfg->button_bindings[2])) {
             control->requests |= 0x80;

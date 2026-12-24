@@ -52,11 +52,6 @@ typedef float f32;
 typedef unsigned char u8;
 
 
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Triple;
 
 
 
@@ -1298,12 +1293,6 @@ void stage_calc_fog_anim(f32 time) {
 #ifndef REL_MAIN_REL_SCREEN_EFFECT_H
 #define REL_MAIN_REL_SCREEN_EFFECT_H
 
-typedef struct {
-    f32 time;  // 2 loads, 1 stores
-    u32 frame;  // 2 loads, 2 stores
-    s16 course_id;  // 6 loads, 2 stores
-    u8 pad_A[0x2];
-} StageState;
 
 /* Non-owning section view; the original member objects keep their definitions. */
 

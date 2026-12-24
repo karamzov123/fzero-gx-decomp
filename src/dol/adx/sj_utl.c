@@ -1,11 +1,8 @@
+#include "sofdec/sj.h"
 #include "types.h"
 #include "msl/string.h"
 
 
-typedef struct SJCK {
-    unsigned char *data;
-    int len;
-} SJCK;
 
 
 /* Hex digit values indexed by character, '0'..'9', 'A'..'F' and 'a'..'f'. */

@@ -1,3 +1,4 @@
+#include "game/quat.h"
 #include "dolphin/os/OSRtc.h"
 #include "version.h"
 #include "dolphin/gx/GXFunc.h"
@@ -12,9 +13,6 @@
 
 typedef Vec3 RenderVec;
 
-typedef struct RenderQuat {
-    u8 data[0x10];
-} RenderQuat;
 
 
 typedef union FloatBits {
@@ -41,14 +39,14 @@ extern s32 render_clear_color_claimed;
 #include "dol/gx_state_cache.h"
 
 extern f32 mathutil_sin(s32);
-extern void mathutil_mtxA_to_quat(RenderQuat *);
-extern void mathutil_quat_slerp(RenderQuat *, RenderQuat *, RenderQuat *, f32);
+extern void mathutil_mtxA_to_quat(Quat *);
+extern void mathutil_quat_slerp(Quat *, Quat *, Quat *, f32);
 extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);
 extern void av_copy_memcpy_lc(void *, void *, u32);
 extern void av_copy_memset_lc(void *, int, u32);
 extern void av_copy_memcpy_words(void *, void *, u32);
-extern void PSMTXQuat(void *, RenderQuat *);
+extern void PSMTXQuat(void *, Quat *);
 void render_fill_view(GXColor *color);
 void render_setup_texture_preview(void *texture, RenderRect *rect);
 void render_setup_preview_outline(RenderRect *rect);
@@ -469,9 +467,9 @@ void mathutil_mtxA_from_look_dir(RenderVec *position, RenderVec *up, RenderVec *
 }
 
 void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out) {
-    RenderQuat a;
-    RenderQuat b;
-    RenderQuat result;
+    Quat a;
+    Quat b;
+    Quat result;
 
     mathutil_mtxA_from_mtx(first);
     mathutil_mtxA_to_quat(&a);

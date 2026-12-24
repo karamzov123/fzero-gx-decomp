@@ -1,3 +1,4 @@
+#include "rel/main_rel/avline.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/alloc_api.h"
@@ -59,11 +60,6 @@ typedef struct HboardTexture {
     void *image;
 } HboardTexture;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} GravityDir;
 
 /* _prologue */
 
@@ -210,11 +206,6 @@ typedef struct {
 /* effect_update_car_front_thunder_out */
 
 /* effect_draw_car_front_thunder_out */
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Triple;
 
 /* effect_draw_car_front_thunder_out */
 
@@ -2499,7 +2490,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     FrontThunderOutVertex pts[15];
     f32 mtx[3][4];
     FrontThunderOutVertex seg[2];
-    Triple car_pos;
+    Vec3 car_pos;
     Vec3 point_offset;
     Vec3 position;
     Vec3 offset;
@@ -3187,7 +3178,7 @@ void effect_update_car_thunder02(EffectObject *effect) {
     s32 count;
     struct {u32 a[12];} matrix;
     Vec3 offset;
-    Triple pos;
+    Vec3 pos;
     Vec3 rel;
     f32 z,y,x,t,f;
     CarBody *car=effect->user_data;

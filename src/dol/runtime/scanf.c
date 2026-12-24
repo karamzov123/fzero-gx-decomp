@@ -1,3 +1,4 @@
+#include "msl/string_input.h"
 #include "msl/stdio.h"
 #include "msl/stdlib.h"
 #include "dol/runtime.h"
@@ -5,10 +6,6 @@
 #include "msl/ctype.h"
 #include "runtime/va_list.h"
 
-typedef struct __InStrCtrl {
-    char *NextChar;
-    int NullCharDetected;
-} __InStrCtrl;
 
 typedef unsigned int uint;
 

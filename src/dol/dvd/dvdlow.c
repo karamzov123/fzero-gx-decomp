@@ -1,3 +1,4 @@
+#include "dolphin/dvd/DVDPriv.h"
 #include "dolphin/os/OSAlarm.h"
 #include "version.h"
 #include <dolphin/types.h>
@@ -10,7 +11,6 @@
 #include "dolphin/hw_regs.h"
 
 typedef void (*DVDLowCallback)(u32 intType);
-typedef struct DVDDriveInfo { u16 revisionLevel; u16 deviceCode; u32 releaseDate; u8 padding[24]; } DVDDriveInfo;
 typedef struct DVDDiskID DVDDiskID;
 
 typedef struct DVDBuffer {

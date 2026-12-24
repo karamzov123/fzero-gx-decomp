@@ -106,12 +106,6 @@ typedef struct {
 
 
 /* car_calc_load_size */
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} CarLoadFileEntry;
 
 
 

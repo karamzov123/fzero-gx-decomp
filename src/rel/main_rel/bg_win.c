@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "rel/main_rel/bg_win.h"
 #include "dol/av.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
@@ -11,24 +12,8 @@
 /* String-resource layout shared by the endian conversion and name lookup.
  * bg_win_set_string_table swaps header words 08..18 and both words of each 8-byte row;
  * bg_win_translate_string identifies the name length/offset and result offset fields. */
-typedef struct {
-    u32 length;
-    u32 name_offset;
-} BgWinStringEntry;
 
-typedef struct {
-    u32 unread_swapped_word;
-    u32 value_offset;
-} BgWinStringResult;
 
-typedef struct {
-    u8 pad_00[0x08];
-    u32 count;
-    u32 entries_offset;
-    u32 results_offset;
-    u32 unread_swapped_14;
-    u32 unread_swapped_18;
-} BgWinStringTable;
 
 #include "game/main_rel/bg_win_types.h"
 
