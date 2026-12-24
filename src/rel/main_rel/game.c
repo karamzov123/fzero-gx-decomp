@@ -400,7 +400,7 @@ extern void bitmap_load_to_heap(s32 index, s32 heap_id);
 extern void bitmap_free_keep_heap(int index);
 extern void bitmap_free_all_in_heap(int);
 extern void bitmap_destroy_heap(s32);
-extern s32 bitmap_is_loaded(s32);
+extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern void fade_set_color(GXColor value);
 extern void fade_clear_active(void);

@@ -369,7 +369,7 @@ void bitmap_destroy_heap(s32 index) {
     bitmap_heap->heap = -1;
 }
 
-u32 bitmap_is_loaded(s32 index) {
+s32 bitmap_is_loaded(s32 index) {
     return bitmap_records[index].loaded != 0;
 }
 

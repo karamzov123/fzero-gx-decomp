@@ -48,7 +48,7 @@ typedef struct {
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s32 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
-extern s32 bitmap_is_loaded(s32);
+extern s32 bitmap_is_loaded(s32 index);
 extern void font_set_color(GXColor value);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);

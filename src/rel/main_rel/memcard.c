@@ -384,7 +384,7 @@ extern void pad_reset_configs(void);
 
 
 extern void bitmap_destroy_heap(u32);
-extern s32 bitmap_is_loaded(s32);
+extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern void font_set_add_color(GXColor);
 extern void font_print_fit_width(f32, const char *);

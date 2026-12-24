@@ -58,19 +58,9 @@ typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
 typedef struct { u8 pad[4]; s16 index; } Player;
 typedef struct { u32 words[14]; } CourseRecord;
-typedef s32 (*BgWinCurrentViewFunc)(void);
-typedef void (*BgWinGetViewportFunc)(f32 *values);
 typedef void (*BgWinDrawViewEndFunc)(s32 index, u32 mask);
-typedef s32 (*BgWinBitmapLoadedFunc)(s32 value);
-typedef void (*BgWinViewportRelativeFunc)(s32 value);
 typedef s32 (*BgWinCourseRecordsFunc)(s16, void *, void *, void *);
-typedef s32 (*BgWinGhostResultFunc)(void);
-typedef s8 (*BgWinResultRankFunc)(s32);
 typedef void (*BgWinCellGridFunc)(s16, s16, s16, s16, s16, s16);
-typedef void (*BgWinViewEndViewportRelativeFunc)(int);
-typedef void (*BgWinFontAlignFunc)(int);
-typedef void (*BgWinDrawRetireFunc)(u16);
-typedef void (*BgWinResultSeFunc)(int, u8);
 
 extern void event_finish_current(void);
 #include "rel/main_rel/task_manager.h"
@@ -78,7 +68,7 @@ extern void ex_time_cnt(void *context);
 extern void count_down_event(void *context);
 extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(int, int);
-extern u32 bitmap_is_loaded(s32);
+extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
@@ -105,13 +95,13 @@ void GameResultDisp(void *context) {
     f32 values[4];
     f32 *output;
 
-    index = ((BgWinCurrentViewFunc)camera_get_current_view)();
+    index = camera_get_current_view();
     mask = 1 << index;
     if ((game_race_state.flags & 0x00000800) != 0) {
         return;
     }
 
-    ((BgWinGetViewportFunc)GXGetViewportv)(values);
+    GXGetViewportv(values);
     *((f32 *)&game_result_viewports + ((4) * (index))) = (0[values]);
     output = (f32 *)&game_result_viewports;
     *(output + ((4) * (index)) + 1) = (1[values]);
@@ -147,7 +137,7 @@ void GameResultDisp(void *context) {
     if ((game_race_state.flags & 0x1000) == 0) {
         return;
     }
-    if (((BgWinBitmapLoadedFunc)bitmap_is_loaded)(0x97) == 0) {
+    if (bitmap_is_loaded(0x97) == 0) {
         return;
     }
     if (game_view_end_timers[index] != 0) {
@@ -155,9 +145,9 @@ void GameResultDisp(void *context) {
     }
 
     font_reset();
-    ((BgWinViewportRelativeFunc)font_set_viewport_relative)(1);
+    font_set_viewport_relative(1);
     result_draw();
-    ((BgWinViewportRelativeFunc)font_set_viewport_relative)(0);
+    font_set_viewport_relative(0);
 }
 
 /* the packet is only read: through a const pointer the GC/2.5 scheduler hoists the +0x54 load above the
@@ -275,7 +265,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     image_height = bitmap_get_image_height(0x941D);
     ((BgWinCourseRecordsFunc)ranking_get_course_records)(game_race_state.course_id, &rank1, &rank2, &rank3);
     if (rank1.words[0] > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
-        if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) {
+        if (game_race_state.mode == 2 && ghost_get_result()) {
             other = bitmap_get_image_height(BG_WIN_IMAGE(0x9420));
             y = 240.0f - (half_height / 2) - (image_height / 2);
             otherY = 240.0f + (half_height / 2) + (other / 2);
@@ -285,15 +275,15 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             otherY = 240.0f + (half_height / 2) + (other / 2);
         }
     } else {
-        if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) { y = 240; otherY = 0; }
+        if (game_race_state.mode == 2 && ghost_get_result()) { y = 240; otherY = 0; }
         else { y = 240; otherY = 0; }
     }
 
-    if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) {
+    if (game_race_state.mode == 2 && ghost_get_result()) {
         s32 elapsed = 480 - end_timer;
 
         fade = CLAMP(elapsed / 120.0f, 0.0f, 1.0f);
-        if (((BgWinGhostResultFunc)ghost_get_result)() == 1) {
+        if (ghost_get_result() == 1) {
             f32 amount = CLAMP(elapsed / 10.0f, 0.0f, 1.0f);
             f32 growth;
             p = sprite_default_packet;
@@ -427,7 +417,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             }
         }
     } else if (end_timer <= start) {
-        place = ((BgWinResultRankFunc)result_get_rank)(view);
+        place = result_get_rank(view);
         number = place + 1;
         suffix = game_result_get_ordinal(number);
         scale = 20.0f - (start - end_timer);

@@ -5153,7 +5153,7 @@ s32 ghost_get_staff_result(void) {
 
 /* fzgx-tu: ghost_get_result */
 
-u32 ghost_get_result(void) {
+s32 ghost_get_result(void) {
     f32 a;
     u8 b;
     GhostGoalRecord *rec;

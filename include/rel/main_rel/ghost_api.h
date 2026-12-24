@@ -22,7 +22,7 @@ void ghost_store_selected(void);
 void ghost_disp_race(void);
 void ghost_set_story_ghost(u32 value);
 s32 ghost_get_staff_result(void);
-u32 ghost_get_result(void);
+s32 ghost_get_result(void);
 char *ghost_get_label(s32 index);
 u32 ghost_is_shown(void);
 void ghost_add_staff_ghost_to_shop(s32 course);
