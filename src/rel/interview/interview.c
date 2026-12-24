@@ -94757,7 +94757,6 @@ static void interview_layout_rodata_floats(f32 *f) { f[0] = 9.0f; f[1] = 0.04f; 
 void interview_update_car(void) {
 }
 
-typedef struct InterviewValue { void *model; } InterviewValue;
 
 extern void mathutil_mtxA_rotate_y(s32);
 void interview_draw_car(void) {

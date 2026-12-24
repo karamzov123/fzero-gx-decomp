@@ -52,10 +52,6 @@ typedef struct {
 /* car_phys_end_frame */
 
 /* car_phys_apply_steer_torque */
-typedef struct {
-    u32 flags;                   // 0x0
-    u8 cleared_float_to_normal_force[0x5c - 0x4];
-} Corner;
 
 /* car_phys_calc_draw_mtx */
 

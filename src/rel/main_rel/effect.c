@@ -175,10 +175,6 @@ typedef struct {
 /* effect_draw_rstart_e3scn_ring */
 
 /* effect_draw_rstart_e3scn_ring */
-typedef struct {
-    u8 pad_8[8];
-    Vec3 vec;
-} RingCullModel;
 
 /* effect_draw_rstart_e3scn_ring */
 
@@ -251,9 +247,6 @@ struct EffectTmpMtx {
 /* effect_update_car_spark */
 
 /* effect_draw_car_spark */
-typedef struct {
-    u8 data[0x10];
-} CamEntry;
 
 /* effect_draw_car_spark */
 
@@ -510,10 +503,8 @@ typedef struct {
 /* effect_update_car_bomb_ctrl */
 
 /* effect_update_car_bomb_ctrl */
-typedef struct { f32 x, y, z, pad; } EffectPaddedVec;
 
 /* effect_update_car_bomb_ctrl */
-typedef struct { EffectPaddedVec a, b, c; } EffectPaddedVecTriple;
 
 /* effect_update_car_bomb_ctrl */
 

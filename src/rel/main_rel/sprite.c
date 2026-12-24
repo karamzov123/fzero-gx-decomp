@@ -32,13 +32,6 @@
 
 
 
-/* font_apply_style */
-typedef struct ShapeParams {
-    u32 image;
-    u8 pad[12];
-    f32 scale_x;
-    f32 scale_y;
-} ShapeParams;
 
 
 #include "game/main_rel/sprite_object.h"
@@ -73,40 +66,14 @@ typedef struct DrawFields {
 
 
 
-/* sprite_to_viewport_x */
-typedef struct {
-    u8 pad0[0xc];
-    f32 x;
-    f32 y;
-    u8 pad1[4];
-    f32 scale_x;
-    f32 scale_y;
-} SpritePlacement;
 
 
 
 /* sprite_outline_callback */
 struct OutlineStyle { GXColor color; f32 x, y; };
 
-/* sprite_additive_callback */
-typedef struct {
-    u32 image;
-    f32 x;
-    f32 y;
-    u8 pad_C[0x4];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_18[0x10];
-    s16 rotation_z;
-} SpriteMaskPacket;
 
 
-/* sprite_draw_rank_icon */
-typedef struct {
-    u32 image;
-    u8 pad[0xC];
-    f32 scale_x, scale_y, u0, v0, u1, v1;
-} RankIconPacket;
 
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
@@ -129,7 +96,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 #include "msl/stdlib.h"
 
 void TEXSprPut_Sub(FontDrawPacket *packet);
-void font_apply_style(ShapeParams *params, f32 out[4][3]);
+void font_apply_style(const FontDrawPacket *params, f32 out[4][3]);
 f32 *sprite_get_object0_x_ptr(void);
 f32 *sprite_get_object0_y_ptr(void);
 f32 *sprite_get_object0_z_ptr(void);
@@ -177,7 +144,7 @@ f32 sprite_to_viewport_x(f32 x);
 f32 sprite_to_viewport_y(f32 y);
 f32 sprite_to_viewport_width(f32 w);
 f32 sprite_to_viewport_height(f32 h);
-void sprite_object_to_viewport(SpritePlacement *obj);
+void sprite_object_to_viewport(Sprite *obj);
 void sprite_draw_in_viewport(FontDrawPacket *src);
 void sprite_set_wide_anchor(u32 value);
 void sprite_clear_wide_anchor(void);
@@ -798,7 +765,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     mathutil_mtxA_tf_point(&corners[1], &corners[1]);
     mathutil_mtxA_tf_point(&corners[2], &corners[2]);
     mathutil_mtxA_tf_point(&corners[3], &corners[3]);
-    font_apply_style((void *)sprite_packet, (void *)corners);
+    font_apply_style(sprite_packet, (void *)corners);
     if (perspective) {
         f32 scratch;
         f32 scale;
@@ -1192,16 +1159,9 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 
 #define DRAW() SprToBuf((FontDrawPacket *)&packet)
 
-typedef struct NineSlicePacket {
-    u32 image;        /* 0x00 */
-    f32 x;          /* 0x04 */
-    f32 y;          /* 0x08 */
-    u8 pad_0C[0x24];
-    u32 flags;      /* 0x30 (48) */
-} NineSlicePacket;
 
 void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height) {
-    NineSlicePacket *obj = sprite_packet;
+    FontDrawPacket *obj = sprite_packet;
     f32 texBottom;
     u32 dst_height;
     f32 ratioX;
@@ -1586,11 +1546,11 @@ f32 sprite_to_viewport_height(f32 h) {
 /* fzgx:end sprite_to_viewport_height */
 
 /* fzgx:begin sprite_object_to_viewport */
-void sprite_object_to_viewport(SpritePlacement *obj) {
-    obj->x = sprite_to_viewport_x(obj->x);
-    obj->y = sprite_to_viewport_y(obj->y);
-    obj->scale_x = sprite_to_viewport_width(obj->scale_x);
-    obj->scale_y = sprite_to_viewport_height(obj->scale_y);
+void sprite_object_to_viewport(Sprite *obj) {
+    obj->packet.x = sprite_to_viewport_x(obj->packet.x);
+    obj->packet.y = sprite_to_viewport_y(obj->packet.y);
+    obj->packet.scale_x = sprite_to_viewport_width(obj->packet.scale_x);
+    obj->packet.scale_y = sprite_to_viewport_height(obj->packet.scale_y);
 }
 /* fzgx:end sprite_object_to_viewport */
 
@@ -1823,13 +1783,13 @@ void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices
 /* fzgx:begin sprite_gradient_callback */
 void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     u8 scratch[0x30];
-    SpriteMaskPacket *state;
+    FontDrawPacket *state;
     BitmapResource *entry;
     BitmapImages *obj;
     u32 value;
     u32 index;
 
-    state = (SpriteMaskPacket *)sprite_last_mask;
+    state = sprite_last_mask;
     if (state != 0) {
         gx_cache_set_z_mode(1, 3, 1);
         mathutil_mtxA_from_translate_xyz(state->x, state->y, 0.0f);
@@ -2291,7 +2251,7 @@ void sprite_draw_rank_icon(void *packet, u8 idx) {
     f32 iw;
     s16 x;
     s16 y;
-    RankIconPacket *obj;
+    FontDrawPacket *obj;
     obj = packet;
     p = obj->image;
     x = (idx % 10) * 20;
@@ -2306,7 +2266,7 @@ void sprite_draw_rank_icon(void *packet, u8 idx) {
     obj->v0 = y * ih;
     obj->u1 = iw * (x + 20);
     obj->v1 = ih * (y + 20);
-    SprToBuf(((FontDrawPacket *)obj));
+    SprToBuf(obj);
 }
 
 /* fzgx:end sprite_draw_rank_icon */

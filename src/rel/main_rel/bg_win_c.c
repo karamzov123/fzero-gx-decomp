@@ -48,7 +48,6 @@ struct GameResultGapView {
 };
 typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
-typedef struct { u8 pad[4]; s16 index; } Player;
 
 #include "rel/main_rel/task_manager.h"
 extern void ex_time_cnt(void *context);
@@ -1103,7 +1102,7 @@ void game_result_draw_view_messages(s32 view) {
 }
 
 
-void *game_result_get_player_ptr(s32 index) {
+GameResultView *game_result_get_player_ptr(s32 index) {
     return &game_result_views[index];
 }
 

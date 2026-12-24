@@ -1,3 +1,4 @@
+#include "game/main_rel/face_types.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/frustum_api.h"
@@ -226,7 +227,7 @@ void face_init(void) {
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
     obj = face_entries;
     for (i = 0; i < 6; i++) {
-        FaceInit init = { 0.0f, 0.0f, 1.8f };
+        Vec3 init = { 0.0f, 0.0f, 1.8f };
         obj->pos = init;
         obj->change_delay = 0;
         obj->car_index = 0xFF;
@@ -485,23 +486,9 @@ extern void face_restore_heap(void);
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
 extern s32 face_compare_rank(u8*, u8*);
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} FaceVec;
 
-typedef struct {
-    u8 pad_0[0x20];
-    FaceVec eye_pos;  /* 0x20 */
-    FaceVec pos;   /* 0x2C */
-    u32 shake_timer;     /* 0x38 */
-    u32 hop_timer;     /* 0x3C */
-} FaceObj;
-
-
-void face_update_pos(FaceObj *o) {
-    FaceVec d = { 0.0f, 0.0f, 0.0f };
+void face_update_pos(FaceListEntry *o) {
+    Vec3 d = { 0.0f, 0.0f, 0.0f };
     f32 tz;
     f32 tx;
     f32 ty;
@@ -628,7 +615,7 @@ void Face(void *context) {
                 if (slot >= 6) {
                     continue;
                 }
-                g = (FaceListEntry *)face_entries;
+                g = face_entries;
                 found = 1;
                 f = g;
                 for (n = 0; n < face_entry_count; n++, f++) {
@@ -647,7 +634,7 @@ void Face(void *context) {
                         g->car_index = id;
                         g->stock_car = sels_get_stock_car(car_get_kind(index));
                         if ((s32)face_players_only != 0) {
-                            g->player = m;
+                            g->player = (u32)m;
                         } else {
                             g->player = game_get_player_at_rank(g->rank);
                         }
@@ -674,29 +661,8 @@ void Face(void *context) {
 /* fzgx:begin FaceDisp */
 #include "mathutil_mtxA_translate_col.h"
 
-typedef struct FaceVec_2 {
-    f32 x;
-    f32 y;
-    f32 z;
-} FaceVec_2;
 
 
-typedef struct FaceEntry_2 {
-    u32 flags;
-    u32 car_index;
-    s32 stock_car;
-    u8 padC[4];
-    u32 shown_rank;
-    u32 rank;
-    u32 player;
-    u32 change_delay;
-    FaceVec_2 eye_pos;
-    FaceVec_2 pos;
-    u32 shake_timer;
-    u32 hop_timer;
-    u8 pad40[0x20];
-    void *texture;
-} FaceEntry_2;
 
 #include "mathutil_data.h"
 #include "game/game_main.h"
@@ -706,7 +672,7 @@ extern void face_restore_heap(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
-extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
+extern void mathutil_mtxA_from_view_look_at(Vec3 *, Vec3 *);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void av_disp_get_mtx_table(void);
 extern void *av_load_find_model(void *, void *);
@@ -795,7 +761,7 @@ void FaceDisp(void *context) {
     u32 sh;
     void *model;
     s32 i;
-    FaceEntry_2 *e;
+    FaceListEntry *e;
     f32 energy;
     s32 period;
     f32 t;
@@ -810,14 +776,14 @@ void FaceDisp(void *context) {
         frustum_save();
         gx_cache_set_z_mode(1, 7, 0);
         face_set_projection(512, 352, 128, 128);
-        e = (FaceEntry_2 *)face_entries;
+        e = face_entries;
         for (i = 0; i < face_entry_count; i++, e++) {
             if (e->shown_rank < 6) {
                 if (game_get_submode() == SMD_GAME_RACE_RESULT) {
                     e->shake_timer = e->hop_timer = 0;
                 }
                 {
-                    FaceVec_2 zero = { 0.0f, 0.0f, 0.0f };
+                    Vec3 zero = { 0.0f, 0.0f, 0.0f };
                     mathutil_mtxA_from_view_look_at(&e->eye_pos, &zero);
                 }
                 mathutil_mtxA_to_mtx(av_system_mathutil_data->mtxB);

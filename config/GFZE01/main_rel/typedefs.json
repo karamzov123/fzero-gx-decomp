@@ -720,6 +720,9 @@
  "rel_loader_module": {
   "type": "RelModule"
  },
+ "face_entries": {
+  "type": "FaceListEntry *"
+ },
  "force_effect_wheels": {
   "type": "ForceEffectWheel[4]"
  }

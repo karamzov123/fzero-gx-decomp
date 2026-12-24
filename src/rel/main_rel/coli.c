@@ -76,29 +76,7 @@ struct LinesegStart { u32 x; u32 y; u32 z; };
 struct LinesegClosest { u32 x; u32 y; u32 z; };
 
 /* coli_calc_lineseg_lineseg_distance_sq */
-typedef struct RoadWidthFrame {
-    unsigned char pad00[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    unsigned char pad38[4];
-    f32 capsule_flat_width;
-    unsigned char pad40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    unsigned char pad70[0xc];
-    u32 m_search;
-} RoadWidthFrame;
 
-typedef struct {
-    u8 pad_0[0x3C];
-    f32 capsule_flat_width;
-    f32 capsule_diameter;
-    u8 pad_44[0x24];
-    f32 road_flat_width;
-    f32 hcylin;
-    Vec3 pos;
-    u32 m_search;
-} RoadMtxFrame;
 
 
 struct RoadPointFrame {

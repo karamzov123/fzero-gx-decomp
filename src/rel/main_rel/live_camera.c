@@ -1325,10 +1325,6 @@ void live_camera_draw_bgm_select(f32 alpha) {
     sprite_draw_nine_slice_margins(&packet, screen_is_wide() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
 
-typedef struct {
-    u32 x_word;
-    u32 y_word;
-} LiveCamWordPair;
 
 
 void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp) {

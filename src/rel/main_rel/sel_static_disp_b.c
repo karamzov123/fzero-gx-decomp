@@ -58,9 +58,6 @@ extern u8 game_goal_view_mask;
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
 /* result_draw_car_window */
-typedef struct ResultMtx44 {
-    f32 m[4][4];
-} ResultMtx44;
 
 /* result_draw_car_window */
 typedef struct ResultCarWindowArgs {

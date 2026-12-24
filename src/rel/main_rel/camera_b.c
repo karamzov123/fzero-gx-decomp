@@ -69,9 +69,6 @@ typedef struct CameraOutput {
 
 
 
-typedef struct LiveCameraVec {
-    f32 values[3];
-} LiveCameraVec;
 
 
 

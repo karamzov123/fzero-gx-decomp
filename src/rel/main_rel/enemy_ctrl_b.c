@@ -1,3 +1,5 @@
+#include "game/main_rel/face_types.h"
+#include "game/main_rel/bg_win_c_types.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/face_api.h"
 #include "rel/main_rel/camera_api.h"
@@ -217,18 +219,6 @@ struct HudHorizontalPartitionPositions {
 };
 
 
-/* _prologue */
-typedef struct EnemyCtrlFace {
-    u32 flags;
-    u32 car_index;
-    u8 pad_8[0x10];
-    s32 player;
-    u8 pad_1C[0x1C];
-    u32 shake_timer;
-    u32 hop_timer;
-    u8 pad_40[0x20];
-    void *texture;
-} EnemyCtrlFace;
 
 
 /* _prologue */
@@ -305,25 +295,7 @@ typedef struct {
     GXColor color;
 } HudLapTimeRow;
 
-/* hud_draw_lap_list */
-typedef struct {
-    u8 pad_0[3];
-    u8 lap_time_timer;
-    u8 pad_4[4];
-    u8 count;
-    u8 pad_9[7];
-    u32 times[8];
-} HudResultView;
 
-/* hud_draw_lap_list */
-typedef struct {
-    u32 lap_time;
-    u32 best_lap_time;
-    u8 list_scroll_timer;
-    u8 best_lap;
-    u8 prev_best_lap;
-    u8 fade_timer;
-} HudLapTimesView;
 
 /* hud_draw_lap_time */
 union HudLapTimeColor {
@@ -995,7 +967,7 @@ s16 hud_draw_rank_faces(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
     u32 img3;
     u32 img4;
     s32 digits;
-    EnemyCtrlFace *obj;
+    FaceListEntry *obj;
     s16 dx;
     s16 dy;
     s16 px;
@@ -1031,7 +1003,7 @@ s16 hud_draw_rank_faces(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
     n = count;
     for (i = 0; i < n; i++) {
         active = 0;
-        obj = (void *)face_find_by_rank(i);
+        obj = face_find_by_rank(i);
         if (obj == NULL) {
             continue;
         }
@@ -1747,8 +1719,8 @@ static const GXColor hud_lap_list_normal_color = {0xFF, 0xFF, 0xFF, 0};
 void hud_draw_lap_list(int x, int y) {
     GXColor color;
     HudLapTimeRow sprite;
-    HudResultView *list;
-    HudLapTimesView *entry;
+    GameResultView *list;
+    HudLapTimeState *entry;
     s32 i;
     s32 skip;
     u32 lap_time;
@@ -1764,10 +1736,10 @@ void hud_draw_lap_list(int x, int y) {
     scale = 1.0f;
     color = hud_lap_list_last_color;
     if ((hud_flags[camera_get_current_view()] >> 24) & 1) {
-        list = game_result_get_player_ptr(((s32)camera_get_current_view()));
-        entry = &((HudLapTimesView *)&hud_lap_times)[camera_get_current_view()];
+        list = game_result_get_player_ptr(camera_get_current_view());
+        entry = &hud_lap_times[camera_get_current_view()];
         alpha = 1.0f - list->lap_time_timer / 15.0f;
-        n = list->count;
+        n = list->laps_done;
         if (n < 1) {
             return;
         }
@@ -1794,7 +1766,7 @@ void hud_draw_lap_list(int x, int y) {
             entry->list_scroll_timer--;
         }
         last = n + skip;
-        lap_time = list->times[--last % 8];
+        lap_time = list->lap_times[--last % 8];
         if (lap_time == entry->best_lap_time) {
             if (entry->best_lap != last) {
                 entry->prev_best_lap = entry->best_lap;
@@ -1808,7 +1780,7 @@ void hud_draw_lap_list(int x, int y) {
         sprite.index = skip;
         for (i = 0; i < n - 1; i++) {
             k = i + skip;
-            sprite.time = list->times[k % 8];
+            sprite.time = list->lap_times[k % 8];
             if (i == 0) {
                 sprite.scaleY = scale;
             } else {
@@ -1849,7 +1821,7 @@ void hud_draw_lap_list(int x, int y) {
 // Starts the 15-frame scroll of a view's lap list.
 
 void hud_start_lap_list_scroll(u8 value) {
-    (&hud_lap_times[0].list_scroll_timer)[value * 0xc] = 0xf;
+    hud_lap_times[value].list_scroll_timer = 0xf;
 }
 /* fzgx:end hud_start_lap_list_scroll */
 

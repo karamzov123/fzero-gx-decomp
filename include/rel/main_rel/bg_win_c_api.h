@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BG_WIN_C_API_H
 
 #include "types.h"
+#include "game/main_rel/bg_win_c_types.h"
 #include "rel/main_rel/task_types.h"
 
 /* rel/main_rel/bg_win_c.c */
@@ -17,6 +18,6 @@ void game_result_show_boost(s32 index, void *manager);
 void game_result_show_final_lap(s32 index, void *manager);
 void game_result_show_lap_time(s32 index, u32 lap_time, u8 laps_done, void *manager);
 void game_result_show_time_extension(s32 index, void *manager);
-void *game_result_get_player_ptr(s32 index);
+GameResultView *game_result_get_player_ptr(s32 index);
 
 #endif

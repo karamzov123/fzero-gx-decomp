@@ -295,13 +295,6 @@ void bg_met_update_comets(BgMetWork *group) {
 }
 
 
-typedef struct BgMetTrailQuad {
-    f32 half_size;
-    f32 cull_radius;
-    u8 mtx[0x30];
-    u32 flags;       /* 0x38 */
-    u8 color[4];     /* 0x3C */
-} BgMetTrailQuad;
 
 void bg_met_draw_comets(BgMetWork *owner) {
     s32 i;
@@ -739,11 +732,6 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgMetPoint;
 
 
 

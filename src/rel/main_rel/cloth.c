@@ -1,3 +1,4 @@
+#include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_c_api.h"
@@ -26,32 +27,25 @@
 #include "fpscr.h"
 #include "rel/main_rel/task_manager.h"
 
-typedef Vec3 ClothVec;
-typedef struct { ClothVec v; u8 pad_C[0x34]; } ClothCalcVertex;
-typedef Vec3 ClothLineVec;
-typedef struct { ClothLineVec pos; GXColor color; } ClothLineVertex;
+typedef struct { Vec3 pos; GXColor color; } ClothLineVertex;
 typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
  * the number of model vertices on the node and their indices, position, previous and rest position, step, inverse
  * mass) and its links */
-typedef struct { AvModel *model; void *name; } ClothTableEntry;
-typedef struct { u8 pad_0[0x8]; ClothTableEntry *entries; } ClothTable;
 typedef struct {
     u8 flags;
     u8 region;
     u8 vertex_count;
     u16 vertex_indices[6];
-    ClothVec pos;
-    ClothVec prev_pos;
-    ClothVec rest_pos;
-    ClothVec step;
+    Vec3 pos;
+    Vec3 prev_pos;
+    Vec3 rest_pos;
+    Vec3 step;
     f32 weight;
 } CasNode;
 typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_above_one; f32 unread_below_one; } CasEdge;
 
-typedef Vec3 ClothDangleVec;
-typedef Vec3 ClothSpinVec;
 
 #include "game/pad_state.h"
 #include "rel/main_rel/avline_api.h"
@@ -133,7 +127,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
 void cloth_calc_task(void *context) {
     AvModel *obj;
-    ClothCalcVertex *vertices;
+    ModelVertex *vertices;
     obj = cloth_test_archive->entries[cloth_test_model_index].model;
     if (obj == ((void *)0) ) {
         return;
@@ -150,9 +144,9 @@ void cloth_calc_task(void *context) {
             for (i = 0; i < cloth_node_count; i++) {
                 cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
                 for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                    vertices[cloth_nodes[i].vertex_indices[j]].pos = cloth_nodes[i].pos;
                 }
-                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+                { Vec3 z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
             }
         }
     } else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
@@ -163,9 +157,9 @@ void cloth_calc_task(void *context) {
             for (i = 0; i < cloth_node_count; i++) {
                 cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
                 for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                    vertices[cloth_nodes[i].vertex_indices[j]].pos = cloth_nodes[i].pos;
                 }
-                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+                { Vec3 z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
             }
         }
     }
@@ -293,17 +287,11 @@ static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-typedef struct {
-    ClothVec pos;
-    u8 pad_C[0x29];
-    u8 cloth_flags;
-    u8 pad_36[0xA];
-} ClothModelVertex; /* 0x40 */
 
 void cloth_build_mesh(void *model) {
     u32 *count;
     u32 i;
-    ClothModelVertex *vertex;
+    ModelVertex *vertex;
     u32 found;
     CasNode *first;
     CasNode *other;
@@ -340,8 +328,8 @@ void cloth_build_mesh(void *model) {
             } else {
                 new_node = &cloth_nodes[cloth_node_count];
                 new_node->pos = new_node->prev_pos = new_node->rest_pos = vertex->pos;
-                { ClothVec z = { 0.0f, 0.0f, 0.0f }; new_node->step = z; }
-                new_node->flags = vertex->cloth_flags;
+                { Vec3 z = { 0.0f, 0.0f, 0.0f }; new_node->step = z; }
+                new_node->flags = vertex->flags;
                 new_node->vertex_count = 1;
                 mem_util_set(new_node->vertex_indices, 255, 10);
                 new_node->vertex_indices[0] = i;
@@ -457,7 +445,7 @@ f32 cloth_point_distance_sq(CasNode *a, CasNode *b) {
 
 void cloth_update_wave_mode(void) {
     AvModel *obj;
-    ClothCalcVertex *vertices;
+    ModelVertex *vertices;
     u32 i;
     u32 j;
 
@@ -470,7 +458,7 @@ void cloth_update_wave_mode(void) {
         for (i = 0; i < cloth_node_count; i++) {
             cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
             for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-                vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                vertices[cloth_nodes[i].vertex_indices[j]].pos = cloth_nodes[i].pos;
             }
         }
     }
@@ -480,7 +468,7 @@ void cloth_update_wave_mode(void) {
             cloth_nodes[i].pos.y += 0.01 * mathutil_sin((s16)(((game_frame_count + i * i + i) << 7) + 0x4000));
             cloth_nodes[i].pos.z += 0.01 * mathutil_sin((s16)((game_frame_count + i * i * i) << 9));
             for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-                vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                vertices[cloth_nodes[i].vertex_indices[j]].pos = cloth_nodes[i].pos;
             }
         }
     }
@@ -489,10 +477,6 @@ void cloth_update_wave_mode(void) {
 
 
 
-typedef struct {
-    ClothDangleVec pos;
-    u8 pad_C[0x34];
-} ClothDangleVertex;
 
 
 /* cloth_test_state seen from here: node records of 0x44 bytes at unk_18, links of 0x18 bytes at unk_20 */
@@ -509,7 +493,7 @@ struct ClothArchiveModel;
  * node's displacement this step in unk_34 and copies the positions into the model's vertices */
 void cloth_update_dangle_mode(void) {
     AvModel *model;
-    ClothDangleVertex *out;
+    ModelVertex *out;
     CameraState *cam;
     CasEdge *e;
     u32 i;
@@ -563,7 +547,7 @@ void cloth_update_dangle_mode(void) {
     for (i = 0, e = cloth_links; i < cloth_link_count; i++, e++) {
         CasNode *a;
         CasNode *b;
-        ClothDangleVec v;
+        Vec3 v;
         f32 da, db;
         s32 near;
         a = e->a;
@@ -618,10 +602,6 @@ void cloth_update_dangle_mode(void) {
 
 
 
-typedef struct {
-    ClothSpinVec pos;
-    u8 pad_C[0x34];
-} ClothSpinVertex;
 
 
 /* cloth_test_state seen from here: node records of 0x44 bytes at unk_18, links of 0x18 bytes at unk_20 */
@@ -639,7 +619,7 @@ struct ClothArchiveModel;
  * displacement this step in unk_34 and copies all positions into the model's vertices */
 void cloth_update_spin_mode(void) {
     AvModel *model;
-    ClothSpinVertex *out;
+    ModelVertex *out;
     CasEdge *e;
     u32 i;
     u32 j;

@@ -230,11 +230,6 @@ void bg_fir_update_motes(BgFirWork *motes) {
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} TfVec3;
 
 
 

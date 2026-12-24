@@ -1,3 +1,4 @@
+#include "game/main_rel/model_vertex.h"
 #include "game/main_rel/ax_course_record.h"
 #include "game/quat.h"
 #include "rel/main_rel/spline_c_api.h"
@@ -39,15 +40,6 @@
 #include "rel/main_rel/driver_api.h"
 #include "game/chara_id.h"
 
-/* a vertex of a model that is not skinned */
-typedef struct {
-    Vec3 pos;
-    Vec3 normal;
-    u8 pad_18[0x1D];
-    u8 flags;
-    u8 pad_36[0xA];
-} AccessoryVertex;
-CHECK_SIZE(AccessoryVertex, 0x40);
 
 struct VertexPosBits { u32 a[3]; };
 
@@ -662,7 +654,7 @@ void accessory_draw_for_rob_common(Rob *obj, int flag) {
 
 void accessory_calc_normals(Accessory *context, u32 stride) {
     u32 i;
-    AccessoryVertex *vertices;
+    ModelVertex *vertices;
     AccessoryNode *e;
     u32 odd;
     u32 j;
@@ -727,7 +719,7 @@ static inline f32 accessory_calc_vec_dist_sq(Vec3 *a, Vec3 *b) {
 void accessory_init_nodes(Accessory *obj) {
     void *model = obj->model;
     u32 *count;
-    AccessoryVertex *verts;
+    ModelVertex *verts;
     u32 i;
 
     if (model == NULL) {
@@ -735,14 +727,14 @@ void accessory_init_nodes(Accessory *obj) {
     }
 
     if (obj->model != NULL && obj->normal_model != NULL) {
-        AccessoryVertex *dst = av_disp_get_effective_vertices(obj->model);
+        ModelVertex *dst = av_disp_get_effective_vertices(obj->model);
         u32 *dstCount = av_disp_get_effective_header(obj->model);
-        AccessoryVertex *src = av_disp_get_effective_vertices(obj->normal_model);
+        ModelVertex *src = av_disp_get_effective_vertices(obj->normal_model);
         u32 *srcCount = av_disp_get_effective_header(obj->normal_model);
         u32 j;
 
-        AccessoryVertex *d;
-        AccessoryVertex *s = src;
+        ModelVertex *d;
+        ModelVertex *s = src;
         for (i = 0; i < *srcCount; i++, s++) {
             if (s->flags & 1) {
                 d = dst;
@@ -4900,7 +4892,7 @@ void accessory_init_plisia_hair(Accessory *rope) {
     AvModelArchive *list;
     AvModelEntry *e;
     u32 *info;
-    AccessoryVertex *v;
+    ModelVertex *v;
     AccessoryNode *n;
     AccessoryNode *p;
 

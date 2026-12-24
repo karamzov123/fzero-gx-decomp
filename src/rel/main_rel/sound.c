@@ -86,9 +86,6 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-typedef struct {
-    f32 x, y, z;
-} SndVec;
 
 
 extern u32 AXInit(void);

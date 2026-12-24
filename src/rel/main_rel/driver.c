@@ -36,10 +36,6 @@ typedef struct {
 } DriverVaListState;
 
 
-typedef struct DriverFoundModel {
-    u8 start_to_center[0x14];
-    f32 radius;
-} DriverFoundModel;
 
 #include "game/vec3.h"
 

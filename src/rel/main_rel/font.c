@@ -67,13 +67,6 @@
 /* font_init */
 
 
-/* font_apply_style */
-typedef struct ShapeParams {
-    u32 image;
-    u8 pad[12];
-    f32 scale_x;
-    f32 scale_y;
-} ShapeParams;
 
 
 #include "game/font_info.h"
@@ -117,7 +110,7 @@ void font_init(void);
 int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena);
 void font_free_glyphs(int index);
 void TEXSprPut_Sub(const FontDrawPacket *sprite);
-void font_apply_style(ShapeParams *params, f32 out[4][3]);
+void font_apply_style(const FontDrawPacket *params, f32 out[4][3]);
 void font_reset(void);
 void font_set_buffered(u8 value);
 void font_set_type(s16 index);
@@ -742,7 +735,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     mathutil_mtxA_tf_point(&v[1], &v[1]);
     mathutil_mtxA_tf_point(&v[2], &v[2]);
     mathutil_mtxA_tf_point(&v[3], &v[3]);
-    font_apply_style((void *)sprite, (void *)v);
+    font_apply_style(sprite, (void *)v);
     gx_cache_load_tex_obj(&font_glyph_tex_objs[texId], 0);
 
     if (sprite->flags & 0x10000000) {
@@ -793,7 +786,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     }
 }
 
-void font_apply_style(ShapeParams *params, f32 out[4][3])
+void font_apply_style(const FontDrawPacket *params, f32 out[4][3])
 {
     f32 gain_x = 1.0f + params->scale_x;
     f32 gain_y = 1.0f + params->scale_y;

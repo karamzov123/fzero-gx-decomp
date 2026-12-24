@@ -90,12 +90,6 @@ typedef struct {
     u32 flags;
 } CpuParams;
 
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 laneCount;
-    u8 pad_20[0x3E0];
-    struct EnemyRoadProbe lanes[1];
-} EnemyTrack;
 
 
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);

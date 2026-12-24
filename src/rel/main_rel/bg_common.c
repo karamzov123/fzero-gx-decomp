@@ -346,9 +346,6 @@ char bg_common_str_bg_common_c[12] __attribute__((aligned(4))) = "bg_common.c";
 
 #endif  // GAME_VEC3_H
 
-typedef struct {
-    u8 data[0x10];
-} CamEntry;
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
@@ -1693,12 +1690,6 @@ extern void *load_get_start_addr(void *);
 /* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
 
-typedef struct {
-    u8 pad_0[0x18];
-    u16 textureCount;
-    u8 pad_1A[0x26];
-    AvTexture textures[1];
-} StarterCompoModel;
 
 
 void starter_load_compo(void) {

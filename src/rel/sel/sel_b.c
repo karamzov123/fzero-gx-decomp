@@ -232,30 +232,10 @@ typedef struct SelSameCarGroup {
 } SelSameCarGroup;
 /* sel_disp_car_map_view */
 /* sel_car_map_view_callback */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SelMtxMultArg;
-/* sel_car_map_view_callback */
-typedef struct SelLookAtVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} SelLookAtVec;
 /* sel_car_map_view_callback */
 /* sel_car_map_view_callback */
-typedef struct {
-    u8 pad_0[0x10];
-    s16 state;
-    u8 pad_12[0xA];
-} SelTblEntry;
 /* sel_car_map_view_callback */
-typedef struct {
-    u8 pad_0[0x14];
-    SelTblEntry entries[4];
-    u8 pad_84[0x10];
-} SelTbl;
+/* sel_car_map_view_callback */
 /* sel_disp_mode_menu */
 struct SelModeIconTable { u32 a[36]; };
 /* sel_disp_mode_menu */

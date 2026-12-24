@@ -60,11 +60,6 @@ typedef struct { u8 head_and_flags[8]; u32 center_x,center_y,center_z; f32 radiu
 
 typedef ObjputModelView ScreenEffectModelView;
 
-typedef struct {
-    u32 flags;
-    s32 count;
-    void *entries;
-} ModelLodTable;
 
 
 

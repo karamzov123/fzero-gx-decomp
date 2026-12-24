@@ -208,36 +208,10 @@
 
 
 /* game_customize_init */
-typedef struct GameLinkSlot {
-    u8 data[0x1C];
-} GameLinkSlot;
 
 /* game_customize_init */
-typedef struct GameCarData {
-    u8 data[0xA20];
-} GameCarData;
 
 /* game_customize_init */
-typedef struct GameLink {
-    u32 port_word;
-    u8 *robs;
-    u8 *partner_robs;
-    Car *cars;
-    GameCarData *custom_cars;
-    s16 lod;
-    s16 first_color;
-    u32 rob_lod_mask;
-    GameLinkSlot *player_states;
-    u8 *car_views;
-    u8 *rob_views;
-    s32 rob_level;
-    s32 disp_level;
-    u32 rob_color_mask;
-    u32 tracked;
-    u8 pad_38[0x28];
-    u32 unread_one_word;
-    u8 pad_64[0x4];
-} GameLink;
 
 /* game_customize_init */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
@@ -262,22 +236,6 @@ typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
 
 /* game_calc_standings */
-typedef struct {
-    u8 pad_0[5];
-    u8 mode;
-    u8 pad_6[2];
-    u8 player_count;
-    u8 racer_count;
-    u8 pad_A[4];
-    u8 rank_order[0x99];
-    u8 race_index;
-    u8 pad_A8[0x2C];
-    GamePlayer players[30];
-    u8 standings[0x20];
-    u8 pad_13B4[0xC4];
-    u16 vs_win_counts[4];
-    u32 vs_points[0xC];
-} StandingsRaceState;
 
 /* game_draw_menu_widget_confirm */
 

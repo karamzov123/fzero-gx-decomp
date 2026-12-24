@@ -255,9 +255,6 @@ typedef unsigned short u16;
 
 
 /* sel_machine_init */
-typedef struct {
-u32 a, b;
-} Result;
 
 
 
@@ -267,11 +264,6 @@ u32 a, b;
 
 
 /* sel_init_custom_car_cells */
-typedef struct {
-    s16 id;
-    u16 pad;
-    u32 flags;
-} SelFnEntry;
 
 
 /* sel_setup_emblem_projection */
