@@ -14,6 +14,11 @@ compilers from GC/1.0 to 3.0a5.2 were tried. On 2026-12-23 the plain source was 
 closer than 3 words, ADX_DecodeSte4 5, ADX_DecodeSte4AsSte 117 and ADX_DecodeSte4AsMono 139. MK Deception's ADX_DecodeMono4 has the same source and matches its own
 retail with a stock GC/2.7, so the compiler differed, not the source.
 
+A scheduler for another processor is not the explanation (2026-12-24, 341 pragma values on GC/1.3.2). `#pragma scheduling
+7450` makes the plain ADX_DecodeInfoSpsd match, and it is the only value that does, but it takes ADX_DecodeMono4 from 3
+words to 21 and ADX_DecodeInfoWav from 12 to 20, leaves ADX_DecodeSte4 at 5, and breaks two other functions of
+adx_bsps.c. One function agreeing is a coincidence, so the pragma is not used.
+
 The compares at the end of ADX_DecodeSte4AsSte and ADX_DecodeSte4AsMono do more than this and are not in the subset.
 
 **Inlining without size limits** (the MPV library: mpv*.c). MWCC has two inliners. Top-down (GC/1.0 to 1.2.5n, or
