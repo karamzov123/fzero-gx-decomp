@@ -11803,10 +11803,10 @@ void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s3
     font_set_z((0.0600000024f));
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
-        parts_get_car_name(e, f, g, name_buf.w, main_language);
+        parts_get_car_name(e, f, g, (void *)name_buf.w, main_language);
         font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf.w);
     } else {
-        car_get_name(c, main_language, name_buf.w);
+        car_get_name(c, main_language, (void *)name_buf.w);
         font_printf_fit_width(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)name_buf.w);
     }
 }

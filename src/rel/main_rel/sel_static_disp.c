@@ -3412,7 +3412,7 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     s16 w;
     FontDrawPacket pkt;
 
-    data = sels_str_non;
+    data = (const char *)&sels_str_non;
     car = race_select.players[idx].car;
     order = sels_get_player_order(idx);
 
@@ -3470,7 +3470,7 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
 
 
 void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
-    const char *data = sels_str_non;
+    const char *data = (const char *)&sels_str_non;
     u8 t;
     s32 tx;
     s32 col;
@@ -6725,7 +6725,7 @@ void sels_disp_course_difficulty(s16 course) {
     CourseDifficultyTable loc;
     u8 i;
 #if VERSION == VERSION_JPN
-    const char *data = sels_str_non;
+    const char *data = (const char *)&sels_str_non;
 #endif
     loc = sels_course_difficulty_stars;
     font_reset();
