@@ -3,7 +3,7 @@
 #include "rel/main_rel/game_b_api.h"
 #include "sofdec/adx_lib.h"
 #include "dolphin/os/OSRtc.h"
-#include "dol/runtime.h"
+#include "msl/stdlib.h"
 #include "dol/lg.h"
 #include "dol/av.h"
 #include "sofdec/mwply.h"

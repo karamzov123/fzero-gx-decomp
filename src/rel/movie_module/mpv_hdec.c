@@ -1,5 +1,5 @@
 #include "sofdec/mpv_lib.h"
-#include "dol/runtime.h"
+#include "msl/stdlib.h"
 #include "sofdec/memcpyd.h"
 #include "sofdec/memsetd.h"
 #include "sofdec/mpvabdec.h"

@@ -1,6 +1,6 @@
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/burner_api.h"
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/game_api.h"

@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "game/vec3.h"
 #include "types.h"
 

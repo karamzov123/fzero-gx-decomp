@@ -1,3 +1,4 @@
+#include "msl/file_io.h"
 #include "dol/runtime.h"
 #include "dol/__va_arg.h"
 #include "msl/ctype.h"

@@ -4,5 +4,6 @@
 /* Standard MSL stdio formatting declarations used across DOL and REL units. */
 
 int sprintf(char *s, const char *format, ...);
+int sscanf(const char *s, const char *format, ...);
 
 #endif

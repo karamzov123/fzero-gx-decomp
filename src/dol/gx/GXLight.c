@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"

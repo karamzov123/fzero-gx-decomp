@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/stdio.h"
 #include "types.h"
 #include "sofdec/sfx.h"
 #include "sofdec/sj.h"

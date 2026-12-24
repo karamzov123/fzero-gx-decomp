@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/stdlib.h"
 #include "sofdec/svm.h"
 #include "msl/stdio.h"
 #include "dol/mfci.h"

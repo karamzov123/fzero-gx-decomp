@@ -1,3 +1,4 @@
+#include "msl/stdlib.h"
 #include "dol/runtime.h"
 #include "msl/float_limits.h"
 #include "msl/ctype.h"

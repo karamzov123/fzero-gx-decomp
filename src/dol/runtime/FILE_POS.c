@@ -1,3 +1,4 @@
+#include "msl/file_io.h"
 #include "dol/runtime.h"
 #include "types.h"
 #include "version.h"

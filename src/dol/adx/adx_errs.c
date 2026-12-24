@@ -1,4 +1,3 @@
-#include "dol/runtime.h"
 #include "sofdec/svm.h"
 #include "types.h"
 #include "msl/string.h"

@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSInterrupt.h"
 

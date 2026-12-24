@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "types.h"
 
 s32 UTY_MulDivRound(s32 a, s32 b, s32 c) {

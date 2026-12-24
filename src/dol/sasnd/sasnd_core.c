@@ -1,5 +1,5 @@
 #include "dolphin/ar.h"
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "dol/mix.h"
 #include "dol/sasnd.h"
 #include "sasnd/sasnd.h"

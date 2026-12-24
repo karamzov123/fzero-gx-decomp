@@ -1,4 +1,5 @@
 #include "dol/av.h"
+#include "msl/math_functions.h"
 #include "dol/runtime.h"
 #include "types.h"
 #include "dol/mathutil.h"

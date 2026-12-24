@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/file_io.h"
 #include "types.h"
 
 void __stdio_atexit(void);

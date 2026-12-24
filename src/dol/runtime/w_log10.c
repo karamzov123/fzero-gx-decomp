@@ -1,3 +1,4 @@
+#include "msl/math_functions.h"
 #include "dol/runtime.h"
 #include "types.h"
 

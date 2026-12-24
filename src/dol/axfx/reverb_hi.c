@@ -1,4 +1,4 @@
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "types.h"
 #include "dolphin/axfx.h"
 #include "msl/string.h"

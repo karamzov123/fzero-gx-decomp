@@ -1,6 +1,7 @@
 /* MSL C alloc.c (Metrowerks runtime library): malloc and free over variable-size blocks, with six
  * pools of fixed-size blocks for requests of 68 bytes and less. The block functions follow zeldaret/tp
  * (CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/stdlib.h"
 #include "dol/runtime.h"
 #include "types.h"
 

@@ -1,5 +1,4 @@
 #include "rel/main_rel/_prolog_d_api.h"
-#include "dol/runtime.h"
 #include "dol/render.h"
 #include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"

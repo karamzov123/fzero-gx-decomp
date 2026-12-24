@@ -1,4 +1,5 @@
 /* MSL mem.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/string.h"
 #include "dol/runtime.h"
 #include "types.h"
 

@@ -1,4 +1,3 @@
-#include "dol/runtime.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "font.h"

@@ -1,4 +1,3 @@
-#include "dol/runtime.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
 #include "rel/main_rel/mdlload_api.h"

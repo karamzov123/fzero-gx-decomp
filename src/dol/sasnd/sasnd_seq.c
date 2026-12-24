@@ -1,6 +1,6 @@
 /* sasnd's sequencer. Its functions follow SndInit, sasnd_core.c's first, in retail: a file of its own, so its calls of
  * SndPushOutCommand are not expanded. Functions are in reverse source order. */
-#include "dol/runtime.h"
+#include "msl/math_functions.h"
 #include "dol/sasnd.h"
 #include "byte_order.h"
 #include "sasnd/sasnd.h"

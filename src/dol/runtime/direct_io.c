@@ -1,5 +1,6 @@
 /* MSL direct_io.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
 #include "dol/misc_io.h"
+#include "msl/file_io.h"
 #include "dol/runtime.h"
 #include "types.h"
 

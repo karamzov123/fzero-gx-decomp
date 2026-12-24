@@ -1,4 +1,3 @@
-#include "dol/runtime.h"
 #include "minmax.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
