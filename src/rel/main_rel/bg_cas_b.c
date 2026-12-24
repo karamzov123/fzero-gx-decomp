@@ -1,3 +1,4 @@
+#include "dol/gx_state_cache.h"
 #include "minmax.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -10,13 +11,8 @@
 #include "game/vec3.h"
 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern void gx_cache_set_ind_tex_order(s32 stage, s32 coord, s32 map);
-extern void gx_cache_set_ind_tex_coord_scale(s32 index, s32 s, s32 t);
-extern void gx_cache_set_ind_tex_mtx(int index, void *offset, s8 value);
 #ifdef __MWERKS__
-extern void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, s32 signedOffset, s32 replace, s32 matrix);
 #else
-extern void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
 #endif
 extern void bg_big_init_water_layers(u8);
 extern void bg_big_init_water_tex_mtxs(u8);
@@ -30,13 +26,8 @@ extern void bg_big_init_water_motion(u8);
 
 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern void gx_cache_set_ind_tex_order(s32, s32, s32);
-extern void gx_cache_set_ind_tex_coord_scale(s32, s32, s32);
-extern void gx_cache_set_ind_tex_mtx(int index, void *offset, s8 value);
 #ifdef __MWERKS__
-extern void gx_cache_set_tev_ind_warp(s32, s32, s32, s32, s32);
 #else
-extern void gx_cache_set_tev_ind_warp(s32, s32, u8, u8, s32);
 #endif
 void bg_big_init_water_layers(u8 index);
 void bg_big_init_water_tex_mtxs(u8 index);

@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -20,7 +21,6 @@
 
 #if VERSION == VERSION_PAL
 /* The PAL build waits for the write-gather pipe to drain around FIFO work. */
-extern u32 PPCMfwpar(void);
 #define WAIT_GATHER_PIPE() \
     while (PPCMfwpar() & 1) { \
     }

@@ -1,9 +1,9 @@
 /* MSL string.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/stdio.h"
 #include "types.h"
 #include "msl/errno.h"
 
 char *strtok(char *string, const char *delimiters);
-int sprintf(char *s, const char *format, ...);
 
 char *strstr(const char *str, const char *pat);
 char *strtok(char *string, const char *delimiters);

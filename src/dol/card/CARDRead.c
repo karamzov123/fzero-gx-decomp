@@ -1,3 +1,5 @@
+#include "dolphin/card/CARDPriv.h"
+#include "dolphin/os/OSCache.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
@@ -6,15 +8,11 @@ AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 
-u16 *__CARDGetFatBlock(CARDControl *card);
 
 extern CARDControl __CARDBlock[2];
 
 /* --- dol/__CARDSeek.c --- */
-CARDDir *__CARDGetDirBlock(CARDControl *card);
-u16 *__CARDGetFatBlock(CARDControl *card);
 
 s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pcard) {
     CARDControl *card;
@@ -59,7 +57,6 @@ s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pca
 }
 
 /* --- dol/ReadCallback.c --- */
-u16 *__CARDGetFatBlock(CARDControl *card);
 
 void ReadCallback(s32 chan, s32 result) {
     CARDControl *card;
@@ -104,9 +101,7 @@ error:
 }
 
 /* --- dol/CARDReadAsync.c --- */
-extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 
-void DCInvalidateRange(void *start, u32 nBytes);
 extern void __CARDDefaultApiCallback(s32 chan, s32 result);
 void ReadCallback(s32 chan, s32 result);
 
@@ -147,8 +142,6 @@ s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,
     return result;
 }
 
-extern s32 __CARDSync(s32 chan);
-extern void __CARDSyncCallback(s32 chan, s32 result);
 
 s32 CARDRead(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset) {
     s32 result = CARDReadAsync(fileInfo, buf, length, offset, __CARDSyncCallback);

@@ -1,3 +1,5 @@
+#include "rel/main_rel/perspective.h"
+#include "dol/gx_state_cache.h"
 #include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -150,12 +152,7 @@ extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 extern s8 screen_is_wide(void);
 extern s32 screen_get_mode(void);
-extern f32 get_aspect_ratio(void);
-extern void save_perspective(void);
-extern void restore_perspective(void);
 extern void GXSetTevColor(u32, GXColor);
-extern void gx_cache_set_tev_swap_mode_table(s32, s32, s32, s32, s32);
-extern void gx_cache_set_projection(void *, s32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
@@ -173,12 +170,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 void TEXSprPut_Sub(FontDrawPacket *packet);
 void font_apply_style(ShapeParams *params, f32 out[4][3]);
-void font_set_z(f32 value);
-void font_set_scale(f32 value1, f32 value2);
-void font_set_pos(f32 value1, f32 value2);
-void font_set_vertex_callback(FontVertexCallback callback);
-f32 font_get_max_width(const char *text);
-f32 font_get_height(const char *text);
 f32 *sprite_get_object0_x_ptr(void);
 f32 *sprite_get_object0_y_ptr(void);
 f32 *sprite_get_object0_z_ptr(void);

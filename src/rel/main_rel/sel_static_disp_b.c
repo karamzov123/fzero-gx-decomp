@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_name.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -226,7 +227,6 @@ extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_add_mask(FontDrawPacket *);
 extern void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, void *a, void *b);
-extern char *car_get_name(s16 car, s16 language, char *name);
 extern s8 car_get_loaded_lod(void *car, s8 level);
 extern void *car_get_garage_record(CarBody *);
 extern void *car_get_data(s8);
@@ -253,7 +253,6 @@ extern f32 mathutil_sin(u32);
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void mathutil_mtxA_rotate_x(s32 angle);
-void result_draw(void);
 void result_draw_time(void);
 void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view);
 void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view);

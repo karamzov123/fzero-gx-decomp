@@ -1,3 +1,8 @@
+#include "rel/main_rel/screen.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/car_api.h"
 #include "dolphin/os_address.h"
 #include "game/emb_projection.h"
 #include "types.h"
@@ -120,18 +125,15 @@ typedef struct GXLightObj {
 #include "game/game_main.h"
 
 
-extern s8 screen_is_wide(void);
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern f32 mathutil_sin(s32);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
-extern void font_set_color(GXColor state);
 extern char *parts_get_name(s16, char *, s16);
 extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void car_draw_main_model(void *, s8, f32);
 extern void parts_set_color_record(void *);
-extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
 extern void camera_setup_view_mtx(CameraState *state);
@@ -161,11 +163,7 @@ extern void custom_memcard_request_save(MachineRecord *, u32);
 extern void customize_draw_dialog_text(s32, const char *);
 extern void customize_draw_dialog_yes_no(void *);
 #include "rel/main_rel/task_manager.h"
-extern void sound_bgm_play_new(void *, u32);
-extern s32 car_load_from_archive(u32, u32, u32, void *);
-extern void *car_load_emblem_models(void *, s16);
 extern void car_free_emblem_models(Car *);
-extern void car_free_with_archive(s32, void *);
 
 void emb_paste_draw_machine_emblems(void);
 void emb_paste_draw_parts_list(s16 language);

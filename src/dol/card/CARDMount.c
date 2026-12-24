@@ -1,3 +1,6 @@
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/card/CARDPriv.h"
+#include "dolphin/exi.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 #include <dolphin/exi.h>
@@ -6,15 +9,12 @@
 
 /* --- dol/IsCard.c --- */
 /* --- dol/CARDCheck.c --- */
-BOOL OSDisableInterrupts(void);
 
-BOOL OSRestoreInterrupts(BOOL level);
 
 extern CARDControl __CARDBlock[2];
 
 OSSramEx *__OSLockSramEx();
 
-s32 __CARDVerify(CARDControl *card);
 
 /* --- dol/IsCard.c --- */
 extern u16 __CARDVendorID;
@@ -56,9 +56,6 @@ BOOL IsCard(u32 id) {
 }
 
 /* --- dol/CARDProbeEx.c --- */
-BOOL OSDisableInterrupts(void);
-BOOL OSRestoreInterrupts(BOOL level);
-s32 EXIProbeEx(s32 chan);
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 BOOL IsCard(u32 id);
 
@@ -271,8 +268,6 @@ void __CARDMountCallback(s32 chan, s32 result) {
 }
 
 /* --- dol/CARDMountAsync.c --- */
-BOOL OSDisableInterrupts(void);
-BOOL OSRestoreInterrupts(BOOL level);
 
 s32 DoMount(s32 chan);
 void OSCancelAlarm(OSAlarm *alarm);
@@ -323,8 +318,6 @@ s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
     return DoMount(chan);
 }
 
-extern s32 __CARDSync(s32 chan);
-extern void __CARDSyncCallback(s32 chan, s32 result);
 
 s32 CARDMount(s32 chan, void *workArea, CARDCallback detachCallback) {
     s32 status = CARDMountAsync(chan, workArea, detachCallback, __CARDSyncCallback);

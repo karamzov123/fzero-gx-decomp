@@ -1,3 +1,7 @@
+#include "rel/main_rel/mode_api.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "game/emb_projection.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
@@ -285,7 +289,6 @@ extern void Starter(void *context);
 extern void StarterDisp(void *context);
 extern void starter_exit(void);
 extern void get_line_update(void *);
-extern void mode_set_draw_before_exit(s32);
 extern void check_reset(void);
 extern void Check(void *context);
 extern void CheckDisp(void *context);
@@ -295,21 +298,10 @@ extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskMan
 #else
 extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #endif
-extern void sels_exit_machine_config(void *, TaskManager *, TaskManager *, void *, void *, void *);
-extern void sels_set_part_color_set(s16, s16);
 extern void sels_update_player_wait(PlayerWait *);
 extern void sels_clear_player_state(PlayerWait *);
-extern s16 sels_get_stock_car(s16);
-extern s16 sels_get_car_chara_id(s16);
-extern char *sels_get_rob_arc_path(s32, s32);
-extern s16 sels_get_cup_course(s16 row, s16 index);
-extern void sels_find_cup_course(s16 value, s16 *row, s16 *column);
 extern void sels_set_machine_records(void *);
-extern void sels_clear_screen_times(void);
-extern void sels_init_mini_stage(TaskManager *manager, s32 *result, s32 priority, u8 *course);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
-extern void sels_update_mini_stage(void);
-extern void sels_update_course_music(u16 course);
 extern s32 som_is_thread_running(void);
 extern void result_init(void);
 extern void GameResultCtrl(void *context);
@@ -371,25 +363,15 @@ extern void sprite_reset_objects(void);
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void DrawOrdSys(void);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
-extern void objput_set_alpha(f32);
-extern void objput_set_tex_mtx(s32 index, void *mtx);
 extern void camera_reset_all_views(void);
 extern void camera_reset_viewport(u32);
 extern void camera_manager_destroy(void);
 extern void camera_change_view_car(void);
-extern void screen_effect_set_image(u8, u8, void *);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
 #else
 extern u8 ScrefcSetMode(s32, const void *, s32);
 #endif
-extern void screen_effect_free_all(void);
-extern void stage_reset(void);
-extern void StageCalc(void *context);
-extern void StageDisp(void *context);
-extern void stage_unload(void);
-extern void stage_load(u32 course);
-extern void stage_preload(u32, int);
 extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
 extern void light_init_buf(void *);
 extern void LightMain(void *context);
@@ -542,7 +524,6 @@ extern u32 game_progress_is_diamond_cup_unlocked(void);
 extern void game_progress_set_cup_won(u8, u8);
 extern int game_progress_is_cup_won(u8, u8);
 extern void game_progress_unlock_ending_movie(s32);
-extern void emb_projection_reset_view_counts(void);
 extern void mmu_set_write_protect(uintptr_t, u32, u32);
 extern u32 OSCreateSubHeap(void *start, void *end);
 extern s32 ADXT_IsReadyPlayStart(void *);

@@ -1,3 +1,4 @@
+#include "sofdec/mpv.h"
 #include "types.h"
 #include "byte_order.h"
 #include "sofdec/sj.h"
@@ -8,7 +9,6 @@ extern s16 *mpvvlc_mbai_b_0;
 extern s16 *mpvvlc_mbai_b_1;
 extern s16 *mpvvlc_b_mbtype;
 extern s16 *mpvvlc_cbp;
-extern int MPV_GoNextDelimSj(SJ *stream);
 extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *base);
 extern s16 *mpvvlc_mbai_i_0;
 extern s16 *mpvvlc_mbai_i_1;
@@ -40,7 +40,6 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
 extern s16 *mpvvlc_mbai_p_0;
 extern s16 *mpvvlc_mbai_p_1;
 extern s16 *mpvvlc_p_mbtype;
-extern int MPV_GoNextDelimSj(SJ *);
 
 void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
     SJCK rest_chunk_a;

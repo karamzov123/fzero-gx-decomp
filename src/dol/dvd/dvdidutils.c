@@ -1,8 +1,8 @@
+#include "msl/string.h"
 #include "types.h"
 #include <types.h>
 #include <dolphin/dvd.h>
 
-int strncmp(const char *, const char *, size_t);
 
 BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2) {
     if (id1->gameName[0] && id2->gameName[0] && strncmp(&id1->gameName[0], &id2->gameName[0], 4)) {

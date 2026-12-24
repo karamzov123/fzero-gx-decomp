@@ -1,9 +1,8 @@
+#include "dolphin/os/OSTime.h"
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
-OSTime OSGetTime(void);
-CARDDir *__CARDGetDirBlock(CARDControl *card);
-u16 *__CARDGetFatBlock(CARDControl *card);
 void DCStoreRange(void *addr, u32 nBytes);
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 extern u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
@@ -115,8 +114,6 @@ s32 CARDWriteAsync(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offs
     return result;
 }
 
-extern s32 __CARDSync(s32 chan);
-extern void __CARDSyncCallback(s32 chan, s32 result);
 
 s32 CARDWrite(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offset) {
     s32 result = CARDWriteAsync(fileInfo, buf, length, offset, __CARDSyncCallback);

@@ -1,3 +1,5 @@
+#include "rel/main_rel/camera_api.h"
+#include "game/main_rel/live_camera_types.h"
 #include "minmax.h"
 #include "dolphin/gx/GXPriv.h"
 #include "game/fog_channel.h"
@@ -86,13 +88,9 @@ extern void stcoli_preload(s32 stage, int async);
 extern void load_set_lock_new_slots(u32 value);
 extern void live_camera_preload_data(s32 course_id);
 extern s32 load_unlock_file(const char *path);
-extern s16 camera_get_view_car(s32 index);
-extern s32 camera_is_live_course_shot(void);
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);
 extern void stage_calc_object_centers(void);
-extern void car_get_pos(int index, Vec3 *out);
-extern u32 objput_load_or_clear_tex_mtxs(s32 enable);
 extern intptr_t stage_select_lod_model_unit_scale(void *lod_table);
 extern void mathutil_mtxA_rotate_x(s32);
 #ifdef __MWERKS__
@@ -102,8 +100,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 #endif
 extern void objput_draw_model_immediate_culled(ObjputModelView *);
 extern void objput_draw_model_immediate_culled_mtxA(ScreenEffectModelView *);
-extern void objput_set_cull_radius_scale(f32 scale);
-extern void objput_set_tex_mtx_from_translate_xy(s32 index, f32 x, f32 y);
 extern void mathutil_mtxA_rotate_z(s32);
 
 extern void sprite_add_mask(const FontDrawPacket *src);
@@ -113,11 +109,8 @@ extern void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
 extern f32 mathutil_set_screen_size(f32 width, f32 height);
 #include "mathutil_data.h"
 #ifdef __MWERKS__
-extern s8 camera_get_mode(void);
 #else
-extern s32 camera_get_mode(void);
 #endif
-extern u8 camera_get_3p_layout(void);
 extern void frustum_save(void);
 extern void stage_draw_course_map_image(s32 large);
 extern void frustum_restore(void);
@@ -142,8 +135,6 @@ extern f32 mathutil_sin(s16);
 extern f32 mathutil_sin(s32);
 #endif
 extern void CalcSingleLight(void *value);
-extern void objput_set_alpha(f32 alpha);
-extern void objput_set_mul_color(f32 r, f32 g, f32 b, f32 a);
 extern void *stage_get_last_lod_model(CourseModelSet *table);
 
 

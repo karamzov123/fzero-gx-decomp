@@ -1,3 +1,5 @@
+#include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/game_progress.h"
@@ -377,19 +379,11 @@ extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32 value);
 extern Sprite *sprite_alloc_object(void);
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 extern void sprite_add_mask(const FontDrawPacket *);
 extern void sprite_use_mask(void *obj);
-extern f32 sprite_to_viewport_x(f32 value);
-extern f32 sprite_to_viewport_y(f32 value);
 extern void sprite_object_to_viewport(Sprite *);
 extern void sprite_draw_in_viewport(FontDrawPacket *src);
-extern void sprite_set_wide_anchor(u32 value);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
-extern void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
 #ifdef __MWERKS__
 extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
 #else
@@ -413,10 +407,6 @@ extern f32 mathutil_sin(s32);
 #include "game/game_main.h"
 
 
-void enemy_ctrl_free(void);
-void enemy_ctrl_reset_ai_wrapper(void *body);
-u8 *enemy_ctrl_get_line_data(void);
-void enemy_ctrl_set_enabled(u8 value);
 void hud_draw_screen(void);
 void hud_draw_view(void);
 extern void hud_draw_view_1p(void);

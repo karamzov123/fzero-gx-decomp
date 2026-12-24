@@ -1,3 +1,4 @@
+#include "dolphin/os/OSTime.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
@@ -41,7 +42,6 @@ error:
 }
 
 /* --- dol/__CARDFormatRegionAsync.c --- */
-OSTime OSGetTime(void);
 void DCStoreRange(void *addr, u32 nBytes);
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 

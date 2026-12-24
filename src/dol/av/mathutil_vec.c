@@ -1,3 +1,4 @@
+#include "dol/mathutil.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
@@ -50,22 +51,13 @@ f32 mathutil_screen_half_height = 224.0f;
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 extern void mathutil_mtxA_to_quat(f32 *quat);
 extern void mathutil_quat_slerp(Vec4 *dest, const Vec4 *from, const Vec4 *to, f32 t);
-extern f32 mathutil_sqrt(f32 x);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern f32 mathutil_vec_normalize_len(void *vec);
-extern void mathutil_mtxA_from_translate(void *translation);
 extern void mathutil_mtxA_from_rotate_x(s16 angle);
 extern void mathutil_mtxA_from_rotate_y(s16 angle);
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
-extern void mathutil_mtxA_push(void);
-extern void mathutil_mtxA_pop(void);
-extern void mathutil_mtxA_from_mtx(void *mtx);
 extern void mathutil_mtxA_get_3x3(void *mtx);
 extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_translate_neg(Vec3 *value);
-extern void mathutil_mtxA_tf_point(void *src, void *dst);
-extern void mathutil_mtxA_tf_vec(void *, void *);
 extern void mathutil_mtxA_from_quat(void *quat);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);

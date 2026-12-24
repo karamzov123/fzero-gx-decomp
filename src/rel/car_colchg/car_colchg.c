@@ -1,3 +1,6 @@
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/mode_api.h"
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
@@ -61,7 +64,6 @@ extern void light_init_buf(void *);
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void event_exit(void);
-extern void camera_manager_destroy(void);
 extern void car_free_stock_array(void *);
 extern void LightMain(void *context);
 extern void screen_fade_set_alpha(f32);
@@ -80,11 +82,7 @@ extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(LightObj *, int);
 extern void light_set_mask(int);
-extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_load_array(void *, CarLoadEntry *, s8);
-extern void mode_submode_error_init(void);
-extern void mode_submode_noop_main(void);
-extern void mode_submode_noop_exit(void);
 
 void colchg_mode_main(void);
 void colchg_mode_draw(void);

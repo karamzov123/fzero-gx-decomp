@@ -1,3 +1,6 @@
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/coli_api.h"
 #include "minmax.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/spot_light.h"
@@ -47,7 +50,6 @@ extern void screen_effect_set_image(u32, s32, void *);
 extern void screen_effect_set_image(u8, u8, void *);
 #endif
 extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
-extern void camera_reset_viewport(s32 index);
 extern void bg_san_update_sand_clouds(BgSanWork *obj, u32 index);
 
 extern void phys_append_shadow_tev_stage(void *obj);
@@ -70,7 +72,6 @@ void bg_san_load(void) {
 #include "game/rand.h"
 
 extern void bg_san_init_dust(BgSanWork *);
-extern u8 camera_get_2p_split_type(void);
 extern void screen_effect_set_distort_tex(void *obj);
 extern void screen_effect_free_all(void);
 
@@ -144,9 +145,7 @@ extern void screen_effect_set_image(u32, s32, void *);
 extern void screen_effect_set_image(u8, u8, void *);
 #endif
 extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
-extern void camera_reset_viewport(s32 index);
 extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
-extern void camera_reset_viewport(s32 index);
 
 // Places the sand clouds of every view.
 void bg_san_start(void) {
@@ -426,11 +425,6 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
 
 extern u32 game_rand_seed;
 #include "mathutil_data.h"
-extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern void camera_get_view_interest(u8 index, Vec3 *out);
-extern void camera_get_view_up(u8 index, Vec3 *out);
-extern f32 car_get_speed(s32);
-extern void car_get_body_mtx(s32, void *);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 
 // A rand15() value as a float in [-0.5, 0.5].
@@ -534,11 +528,6 @@ void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused) {
 
 
 
-extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern void camera_get_view_interest(u8 index, Vec3 *out);
-extern f32 car_get_speed(s32);
-extern u32 coli_get_trigger_area_flags(Vec3 *, s32);
-extern s32 camera_is_sphere_visible(void *, f32);
 
 /* distance between two points */
 static inline f32 vec3_dist(Vec3 *a, Vec3 *b) {

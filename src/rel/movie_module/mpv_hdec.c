@@ -1,3 +1,4 @@
+#include "sofdec/mpvabdec.h"
 #include "types.h"
 #include "byte_order.h"
 #include "sofdec/mpv_tables.h"
@@ -15,9 +16,6 @@ extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
 extern int atoi(const char *str);
 #include "sofdec/mpv.h"
-extern s32 MPVABDEC_IntraBlock(MPVContext *context, MPVCodingBlock *block);
-extern s32 MPVABDEC_IntraBlockDc11(MPVContext *context, MPVCodingBlock *block);
-extern s32 MPVABDEC_NintraBlock(MPVContext *context, MPVCodingBlock *block);
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
 extern s32 MPVCDEC_NintraBlocks(MPVContext *context);

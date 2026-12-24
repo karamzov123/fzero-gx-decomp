@@ -1,3 +1,7 @@
+#include "rel/main_rel/ghost_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/car_api.h"
 #include "game/game_camera.h"
 #include "minmax.h"
 #include "game/car_map.h"
@@ -104,7 +108,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
-extern s16 ghost_get_staff_car_type(s32 course);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void parts_set_color_record(void *);
@@ -113,10 +116,6 @@ s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void customize_draw_color_sliders(s16 x, s16 y, s16 z);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_button_guide(u32 buttons);
-extern void sels_disp_message_bar_full(void *);
 extern char *parts_get_name(s16, char *, s16);
 s32 customize_item_shop_view_callback(void *context);
 void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
@@ -134,23 +133,11 @@ extern void draw2d_begin(void);
 extern void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left);
 extern void draw2d_end(void);
 extern void sprite_setup_gx(void);
-extern s32 game_progress_is_part_new(s32);
-extern s32 game_progress_is_part_owned(s32);
-extern s32 game_progress_is_item_new(s16);
-extern s32 game_progress_is_item_owned(s16);
-extern char *game_progress_get_item_kind_name(s16, s16, char *);
-extern char * game_progress_get_item_name(s16, s16, char *);
 s32 customize_parts_select_view_callback(void *context);
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
-extern s16 game_progress_count_owned_cars(void);
-extern s32 game_progress_is_car_owned(s16);
 void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
 extern void parts_set_color_byte(u32 *, s16, int);
 void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices);
-extern s32 game_progress_is_car_owned_or_in_shop(s16);
-extern u32 car_get_kind_flags(s16);
-extern s32 game_progress_is_car_new(s16);
-extern s16 car_get_cost(s16);
 s32 customize_car_shop_view_callback(void *context);
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 value, s16 id, s16 unavailable, s16 level, s16 special, u32 icon, s16 left, s16 right);
 void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);

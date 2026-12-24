@@ -1,3 +1,5 @@
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/effect_api.h"
 #include "minmax.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/motes.h"
@@ -563,10 +565,6 @@ struct CarBody;
 extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
 extern void timer_slot_start(u32);
 extern u32 timer_slot_elapsed_us(s32 slot);
-extern s16 game_get_submode(void);
-extern s32 game_is_paused2(void);
-extern s32 game_are_effects_disabled(void);
-extern u32 game_are_car_effects_disabled(void);
 extern void alloc_free_delayed(int heap, void *allocation, u32 size, const char *file, int line);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_culled(void *object);
@@ -579,7 +577,6 @@ extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_init(void *effect);
 extern void effect_car_exit(void *effect);
 extern void effect_car_update(void *effect);
-extern void effect_car_draw(void *effect);
 extern void effect_car_colip_init(void *effect);
 extern void effect_car_colip_update(void *effect);
 extern s32 camera_is_view_driving(u8);

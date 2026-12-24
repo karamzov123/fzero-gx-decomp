@@ -1,3 +1,5 @@
+#include "dolphin/os/OSError.h"
+#include "dolphin/os/OSInterrupt.h"
 #include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os/OSThread.h>
@@ -26,13 +28,9 @@ static char fileNotFound[] __attribute__((aligned(8))) = "Warning: DVDOpen(): fi
 static char readAsyncOutOfRange[] __attribute__((aligned(4))) = "DVDReadAsync(): specified area is out of the file  ";
 static char readOutOfRange[] __attribute__((aligned(4))) = "DVDRead(): specified area is out of the file  ";
 
-void OSReport(const char *msg, ...);
-void OSPanic(const char *file, int line, const char *message, ...);
 int tolower(int c);
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
                          void (*callback)(s32 result, DVDCommandBlock *block), s32 prio);
-BOOL OSDisableInterrupts(void);
-BOOL OSRestoreInterrupts(BOOL level);
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
 void cbForReadAsync(s32 result, DVDCommandBlock *block);

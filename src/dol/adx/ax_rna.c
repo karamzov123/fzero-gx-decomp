@@ -1,4 +1,5 @@
 /* Built with the dol/adx library flags (LIBRARIES in tools/fzgx/project.py). */
+#include "dolphin/os/OSCache.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
@@ -228,7 +229,6 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority,
                     uintptr_t source, uintptr_t destination, u32 length,
                     ARQCallback callback);
 
-void DCFlushRange(void *address, u32 length);
 
 void axrna_end_flash(uintptr_t request_address);
 

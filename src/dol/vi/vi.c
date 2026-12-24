@@ -1,4 +1,6 @@
 /* Dolphin SDK VI library: vi.c (build of Sep  5 2002). */
+#include "dolphin/os/OSError.h"
+#include "dolphin/card/CARDPriv.h"
 #include "dolphin/gx/GXRenderMode.h"
 #include "version.h"
 #include <dolphin/os.h>
@@ -154,10 +156,8 @@ typedef struct HorVer_s {
 
 #include "ppc_intrinsics.h"
 
-void OSReport(const char *msg, ...);
 void OSRegisterVersion(const char *id);
 OSSram *__OSLockSram(void);
-BOOL __OSUnlockSram(BOOL commit);
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void SIRefreshSamplingRate(void);
 

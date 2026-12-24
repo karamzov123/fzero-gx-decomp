@@ -1,3 +1,5 @@
+#include "dolphin/card/CARDPriv.h"
+#include "dolphin/os/OSTime.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
@@ -60,7 +62,6 @@ void UpdateIconOffsets(CARDDir *ent, CARDStat *stat) {
 }
 
 /* --- dol/CARDGetStatus.c --- */
-extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
 s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
@@ -102,8 +103,6 @@ s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
 }
 
 /* --- dol/CARDSetStatusAsync.c --- */
-OSTime OSGetTime(void);
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
@@ -149,8 +148,6 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
     return result;
 }
 
-extern s32 __CARDSync(s32 chan);
-extern void __CARDSyncCallback(s32 chan, s32 result);
 
 s32 CARDSetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
     s32 status = CARDSetStatusAsync(chan, fileNo, stat, __CARDSyncCallback);

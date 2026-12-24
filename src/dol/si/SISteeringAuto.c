@@ -1,3 +1,4 @@
+#include "dolphin/os.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
@@ -68,7 +69,6 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
 
 /* --- dol/SamplingHandler.c --- */
 /* --- dol/SamplingHandler.c --- */
-extern void OSClearContext(void *);
 
 void SamplingHandler(u32 unused, void *context) {
     OSContext local_context;

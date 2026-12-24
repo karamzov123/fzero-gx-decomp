@@ -1,3 +1,5 @@
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/ghost_api.h"
 #include "game/car_map.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
@@ -69,7 +71,6 @@ extern u8 sel_half_size_views[0x18];
 #include "minmax.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, CarMapCell *, s16, s16);
-extern void sound_scene_begin(void);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
 extern void scene_models_load(u32);
@@ -89,18 +90,15 @@ extern void bitmap_preload(s32);
 extern void load_queue_reset_stream_buffer(void);
 extern void screen_fade_set_alpha(f32);
 extern void LightMain(void *context);
-extern void sound_counter_set(u8, s16);
 extern s16 sels_get_cup_course(s16, s16);
 extern void sels_save_screen_change_time(void);
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void sels_update_player_wait(void *);
-extern void sound_stream_fade_update(void);
 extern void event_exit(void);
 extern s32 load_unlock_file(const char *path);
 extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
-extern void sound_scene_end(void);
 extern void bitmap_cache_close(int);
 extern void load_free_mode_bitmaps(s16);
 extern void bitmap_destroy_heap(s32);
@@ -462,7 +460,6 @@ extern MachineRecord *game_get_machine_records_ptr(void);
 extern void game_set_player_entrants(u8, TitleSlotInfo *);
 
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern void sound_bgm_play_new(void *, u32);
 extern void sels_set_time_limit(s32);
 extern void SelModeDisp(void *context);
 s32 sel_disp_event;
@@ -472,7 +469,6 @@ extern u8 sel_secret_course_music;
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
 extern void SelCourseDisp(void *context);
-extern void ghost_clear_race_ghosts(void);
 extern int game_progress_is_course_owned(u8);
 u16 sel_course_decide_frames;
 u8 sel_course_flash_timer;
@@ -480,12 +476,8 @@ u16 sel_course_enlarge_timer;
 extern int link_stub_zero_b(void);
 extern int link_is_off(void);
 extern s32 sels_is_time_over(void);
-extern u32 ghost_update_list_load(void);
 extern u8 memcard_get_busy_slots(void);
 extern void sels_find_cup_course(s16, void *, void *);
-extern void sound_play_course_select_se(s16);
-extern void ghost_start_list_load(void);
-extern void ghost_store_selected(void);
 u8 sel_course_secret_armed;
 s32 sel_machine_config_rob_events[4];
 s32 sel_machine_config_partner_events[4][2];
@@ -576,7 +568,6 @@ extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
 extern void car_load_array(Car *, CarLoadEntry *, s8);
 extern void sels_clear_car_models(void *);
-extern void sound_stream_fade(u32 flags, s32 frames);
 extern int link_stub_zero_a(void);
 extern void link_stub_noop(void);
 u8 sel_challenger_standby_is_over;
@@ -593,7 +584,6 @@ extern s32 car_map_move_cursor_nearest(s16, s32, s16, s16, CarMapCell *, s16, s1
 extern s32 car_map_move_cursor(s16, s16, s16, CarMapCell *, s16, s16);
 #endif
 extern void sels_start_rob_decide_motion(s16, s16, void *, void *, void *);
-extern void sound_play_car_select_se(s32);
 extern void * sels_get_rob_arc_path(s32, u32);
 u32 sel_card_load_calc_arg;
 s16 sel_time_attack_cursor;

@@ -1,5 +1,10 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/replay_api.h"
+#include "dol/gx_state_cache.h"
 #include "game/vec3.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
@@ -113,20 +118,10 @@ extern void fade_stop(void);
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void font_begin_text_bounds(void);
 extern void font_draw_frame(GXColor color, f32 value);
-extern s8 camera_set_type(s8, u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
-extern CarBody *car_get_body(u32);
 extern void burner_reset_car(void *);
-extern void hud_hide_all(void);
-extern void hud_draw_energy_meter_for_operation(s32 car_index);
-extern void replay_set_mode(u32);
-extern void replay_start(void);
-extern void replay_init_playback(void);
 extern u32 replay_read_bits(void *, u32 *, s32);
-extern void replay_set_input_end(u16);
-extern void replay_set_random_seed(u32);
 extern void CalcSingleLight(void *);
-extern void camera_reset_first_view(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void screen_fade_set_alpha(f32);
@@ -136,7 +131,6 @@ extern void GXSetProjectionv(f32 *);
 #else
 extern void gxutil_set_projectionv(f32 *);
 #endif
-extern void gx_cache_set_projection(f32 (*)[4], s32);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

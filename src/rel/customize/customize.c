@@ -1,3 +1,19 @@
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/screen.h"
+#include "rel/main_rel/load_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "dol/mem_util.h"
+#include "rel/main_rel/bitmap_api.h"
+#include "msl/stdio.h"
+#include "rel/main_rel/sound_se.h"
+#include "font.h"
+#include "rel/main_rel/mode_api.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/archive.h"
+#include "font_color.h"
+#include "rel/main_rel/screen_effect_api.h"
 #include "game/car_map.h"
 #include "game/car_load_entry.h"
 #include "game/render_view.h"
@@ -50,34 +66,24 @@
 /* ---- other TUs (prototypes from their definitions) ---- */
 void emblem_maker_setup(u8 **, TaskManager *, TaskManager *); /* rel/customize/emblem.c */
 void emb_paste_set_event_managers(void *, void *); /* rel/customize/emb_paste_editor.c */
-void sound_scene_begin(void); /* rel/main_rel/sound.c */
 void av_material_set_ambient_color(f32, f32, f32); /* dol/av/avmaterial.c */
-u16 screen_get_xfb_height(void); /* rel/main_rel/prog.c */
-u16 screen_get_fb_width(void); /* rel/main_rel/prog.c */
 void scene_models_load(u32); /* rel/main_rel/game_b.c */
 u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
 void light_init_buf(void *); /* rel/main_rel/light.c */
-s32 load_queue_file(char *, s32); /* rel/main_rel/load.c */
 void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
 void LightMain(void *context); /* rel/main_rel/light.c */
 void emb_paste_clear_event_managers(void); /* rel/customize/emb_paste_editor.c */
 void emblem_maker_clear_event_managers(void); /* rel/customize/emblem.c */
 void timer_clear_unread_flag(void); /* rel/main_rel/_prolog_b.c */
 void event_exit(void); /* rel/main_rel/_prolog_b.c */
-void camera_manager_destroy(void); /* rel/main_rel/camera.c */
 void scene_models_free(u32); /* rel/main_rel/game_b.c */
-void objput_set_add_color(f32, f32, f32, f32); /* rel/main_rel/objput.c */
-void sound_scene_end(void); /* rel/main_rel/sound.c */
 s32 load_unlock_file(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
 void sprite_draw_text_in_frame(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
 void CustomizeMemcardDisp(void *context); /* rel/customize/toolkit_b.c */
-u32 memcard_has_error(void); /* rel/main_rel/memcard.c */
 s32 sync_game_progress_save(void); /* rel/main_rel/spline_c.c */
 void CD_PartsShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
-void mem_util_copy(void *, void *, u32); /* dol/render/render_util.c */
-s16 parts_get_index_in_kind(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 #ifdef __MWERKS__
 s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
 #else
@@ -86,31 +92,11 @@ s32 game_progress_is_part_owned(s32); /* rel/main_rel/spline_d.c */
 s16 parts_get_part_of_kind(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_count_of_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 car_is_owned(s16); /* rel/main_rel/car.c */
-void mem_util_set(void *, int, u32); /* dol/render/render_util.c */
-void bitmap_load(s32); /* rel/main_rel/bitmap.c */
 void game_progress_get_item(s16, void *); /* rel/main_rel/spline_d.c */
-int sprintf(char *, const char *, ...); /* dol/printf.c */
 void customize_main_noop(void); /* rel/customize/toolkit_b.c */
-void sound_se_play(u32); /* rel/main_rel/sound.c */
 void event_exec(void); /* rel/main_rel/_prolog_b.c */
 void timer_set_main_events_done(void); /* rel/main_rel/_prolog_b.c */
-void free_camera_update(void); /* rel/main_rel/camera.c */
 void screen_fade_set_alpha(f32); /* dol/lg/lg_view.c */
-void bitmap_free(int); /* rel/main_rel/bitmap.c */
-char * strcpy(char *, const char *); /* dol/runtime/string.c */
-char *strstr(const char *, const char *); /* dol/runtime/string.c */
-char * strncpy(char *, const char *, size_t); /* dol/runtime/string.c */
-char * strcat(char *, const char *); /* dol/runtime/string.c */
-u32 font_set_furigana_markup(u32); /* rel/main_rel/font.c */
-void font_set_furigana_offset_y(f32); /* rel/main_rel/font.c */
-void font_reset(void); /* rel/main_rel/font.c */
-void font_set_spacing(f32, f32); /* rel/main_rel/font.c */
-void font_enable_flags(u32); /* rel/main_rel/font.c */
-void font_set_space_scale(f32); /* rel/main_rel/font.c */
-void font_set_scale(f32, f32); /* rel/main_rel/font.c */
-void font_set_z(f32); /* rel/main_rel/font.c */
-void font_set_pos(f32, f32); /* rel/main_rel/font.c */
-void font_print(const char *); /* rel/main_rel/font.c */
 void custom_memcard_exit(void); /* rel/main_rel/custom_memcard.c */
 void custom_memcard_init(void *, void *); /* rel/main_rel/custom_memcard.c */
 void CD_PartsSelDisp(void *context); /* rel/customize/toolkit_b.c */
@@ -118,7 +104,6 @@ void CD_ColChgDisp(void *context); /* rel/customize/toolkit_b.c */
 void CD_FZCarSelDisp(void *context); /* rel/customize/toolkit_b.c */
 void CD_SaveNoSel(void *context); /* rel/customize/toolkit_b.c */
 void CD_ShopTopDisp(void *context); /* rel/customize/toolkit_b.c */
-void sound_bgm_play_new(void *, s32); /* rel/main_rel/sound.c */
 void CustomizeTopDisp(void *context); /* rel/customize/toolkit_b.c */
 #ifdef __MWERKS__
 s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
@@ -128,21 +113,14 @@ s32 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_re
 u32 car_get_kind_flags(s16); /* rel/main_rel/car.c */
 s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
 s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-int fade_is_active(void); /* rel/main_rel/alloc.c */
-void mode_set_draw_before_exit(u32); /* rel/main_rel/mode.c */
 void * car_load_emblem_models(void *, s16); /* rel/main_rel/car.c */
 void car_free_emblem_models(void *); /* rel/main_rel/car.c */
 void emb_paste_set_garage_slot(u8, u8, void *); /* rel/customize/emb_paste_editor.c */
-f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void fix_camera_init(void *camera, f32 aspect);
 void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
 void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
-s32 archive_load(const char *path); /* defined returning void */ /* rel/main_rel/archive.c */
-void archive_set_enabled(u32); /* rel/main_rel/archive.c */
 void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
-void ArchiveFreeARC(s32); /* rel/main_rel/archive.c */
-void ArchiveSetCurrent(intptr_t); /* rel/main_rel/archive.c */
 void car_free(void *); /* rel/main_rel/car.c */
 void cmd_code_init(void *); /* rel/main_rel/bg_win.c */
 s32 av_frame_wait_draw_done(void); /* dol/av/avframe.c */
@@ -161,8 +139,6 @@ u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #else
 u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #endif
-u8 memcard_get_busy_slots(void); /* rel/main_rel/memcard.c */
-u32 memcard_get_result(void); /* rel/main_rel/memcard.c */
 #ifdef __MWERKS__
 s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #else
@@ -170,14 +146,10 @@ int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returnin
 #endif
 void FixCameraExec(void *context); /* rel/main_rel/bg_for.c */
 void game_progress_clear_new_parts(void); /* rel/main_rel/spline_d.c */
-void font_printf(const char*, ...); /* rel/main_rel/font.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_flags(s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
-void archive_change_dir(void *); /* rel/main_rel/archive.c */
 void * mdlload_texture_list(void *); /* rel/main_rel/mdlload.c */
-void archive_set_disc_fallback(u32); /* rel/main_rel/archive.c */
-int memcmp(const void *, const void *, size_t); /* dol/runtime/mem.c */
 void parts_set_color_record(void *); /* rel/main_rel/bg_aur_b.c */
 #ifdef __MWERKS__
 void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
@@ -185,24 +157,13 @@ void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /*
 void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 #endif
 void font_begin_highlight_bounds(void); /* rel/main_rel/font.c */
-void font_set_color(GXColor); /* rel/main_rel/font.c */
 void font_set_add_color(GXColor); /* rel/main_rel/font.c */
 void font_draw_highlight(GXColor, f32, f32); /* rel/main_rel/font.c */
 void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 void sprite_set_offset(s32, s32); /* rel/main_rel/sprite.c */
 void sprite_set_alpha_scale(f32); /* rel/main_rel/sprite.c */
-int memcard_is_card_available(int); /* rel/main_rel/memcard.c */
-int memcard_mount_and_check(s32); /* rel/main_rel/memcard.c */
-void memcard_unmount(s32); /* rel/main_rel/memcard.c */
-s32 memcard_get_probe_result(u32); /* rel/main_rel/memcard.c */
-u8 memcard_read_space_info(s32); /* rel/main_rel/memcard.c */
-void memcard_get_space_info(s32, u8 *, s32 *, s32 *); /* rel/main_rel/memcard.c */
 void custom_memcard_request_load(void *, s32); /* rel/main_rel/custom_memcard.c */
-int memcard_is_card_inserted(int); /* rel/main_rel/memcard.c */
 void custom_memcard_request_save(void *, s32); /* rel/main_rel/custom_memcard.c */
-void mode_submode_error_init(void); /* rel/main_rel/mode.c */
-void mode_submode_noop_main(void); /* rel/main_rel/mode.c */
-void mode_submode_noop_exit(void); /* rel/main_rel/mode.c */
 void emb_paste_init(void); /* rel/customize/emb_paste_editor.c */
 void emb_paste_main(void); /* rel/customize/emb_paste_editor.c */
 void emb_paste_exit(void); /* rel/customize/emb_paste_editor.c */
@@ -223,13 +184,10 @@ void emblem_maker_exit(void); /* rel/customize/emblem.c */
 void emblem_maker_main(void); /* rel/customize/emblem.c */
 s32 custom_memcard_is_busy(void); /* rel/main_rel/custom_memcard.c */
 void custom_memcard_request_game_save(void); /* rel/main_rel/custom_memcard.c */
-void font_set_shadow(u16, u16, f32); /* rel/main_rel/font.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 car_load_from_archive(s32, s32, s32, void *); /* rel/main_rel/car.c */
 void CD_ItemShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
-void stage_load_select(u32); /* rel/main_rel/screen_effect_b.c */
-void stage_unload_select(void); /* rel/main_rel/screen_effect_b.c */
 s32 game_progress_is_item_owned(s16); /* rel/main_rel/spline_d.c */
 void game_progress_set_item_owned(s16); /* rel/main_rel/spline_d.c */
 void game_progress_clear_item_new(s16); /* rel/main_rel/spline_d.c */

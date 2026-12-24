@@ -1,3 +1,5 @@
+#include "dolphin/os/OSError.h"
+#include "dolphin/os/OSCache.h"
 #include "types.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSModule.h>
@@ -6,10 +8,7 @@
 AT_EXTERN void *__OSStringTable AT_ADDRESS(FZGX_ADDR___OSStringTable);
 AT_EXTERN OSModuleQueue __OSModuleInfoList AT_ADDRESS(FZGX_ADDR___OSModuleInfoList);
 
-void OSReport(const char *msg, ...);
 #include "msl/string.h"
-void DCFlushRange(void *addr, u32 nBytes);
-void ICInvalidateRange(void *addr, u32 nBytes);
 
 /* SDK source has this dont_inline pair around the two weak hooks (mkdd, tww, ac, mp4 and tp copies of OSLink.c). */
 #pragma dont_inline on

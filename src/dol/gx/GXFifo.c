@@ -1,3 +1,5 @@
+#include "dolphin/base/PPCArch.h"
+#include "dolphin/gx/GXFunc.h"
 #include <types.h>
 #include <dolphin/types.h>
 #include <dolphin/os.h>
@@ -15,8 +17,6 @@ OSThread *gx_current_thread;
 __GXFifoObj *gx_gp_fifo;
 __GXFifoObj *gx_cpu_fifo;
 
-void PPCSync(void);
-void GXFlush(void);
 void __GXFifoReadEnable(void);
 void __GXFifoReadDisable(void);
 void __GXFifoLink(u8 en);

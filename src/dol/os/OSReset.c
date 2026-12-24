@@ -1,3 +1,5 @@
+#include "dolphin/os.h"
+#include "dolphin/card/CARDPriv.h"
 #include "version.h"
 #include "msl/string.h"
 #include "types.h"
@@ -117,8 +119,6 @@ extern OSSram *__OSLockSram(void);
 extern void LCDisable(void);
 extern BOOL __OSSyncSram(void);
 extern void __OSReboot(u32, u32);
-extern void __OSStopAudioSystem(void);
-extern void __OSUnlockSram(u32);
 extern vu32 OS_CURRENT_CONTEXT[];
 extern vu32 OS_THREAD_QUEUE[];
 extern vu32 __OSBI2Pointer[];

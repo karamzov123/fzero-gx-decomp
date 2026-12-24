@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXFunc.h"
 #include "dol/av_model.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
@@ -92,7 +93,6 @@ u32 cloth_row_count = 0;
 
 void cloth_calc_task(void *context);
 void cloth_disp_task(void *context);
-extern void GXInvalidateTexAll(void);
 void cloth_build_mesh(void *model);
 void cloth_swap_records(void *record_a, void *record_b, s32 size);
 f32 cloth_point_distance_sq(CasNode *a, CasNode *b);

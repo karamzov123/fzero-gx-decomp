@@ -1,3 +1,5 @@
+#include "dolphin/os/OSCache.h"
+#include "dolphin/os/OSError.h"
 #include "dolphin/os_address.h"
 #include "version.h"
 #include <dolphin/types.h>
@@ -82,8 +84,6 @@ BOOL __DVDCheckWaitingQueue(void);
 BOOL __DVDDequeueWaitingQueue(DVDCommandBlock *block);
 void __DVDStoreErrorCode(u32 error);
 BOOL DVDCompareDiskID(const DVDDiskID *id1, const DVDDiskID *id2);
-void DCInvalidateRange(void *addr, u32 nBytes);
-void OSReport(const char *msg, ...);
 void OSCreateAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void OSRegisterVersion(const char *id);

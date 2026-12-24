@@ -1,6 +1,7 @@
 /* MSL C locale.c (Metrowerks runtime library).
  * The game never calls setlocale, so the linker strips it. Its "C" stays in
  * the string pool of the file, after "." and "" of __lconv. */
+#include "msl/string.h"
 #include "types.h"
 
 #define CHAR_MAX 127
@@ -35,7 +36,6 @@ struct lconv {
     char int_n_sign_posn;
 };
 
-int strcmp(const char *a, const char *b);
 
 /* __lconv */
 struct lconv __lconv = {

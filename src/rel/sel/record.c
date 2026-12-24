@@ -1,3 +1,5 @@
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sprite_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_progress.h"
@@ -24,7 +26,6 @@ extern void result_ranking_reload(void *);
 extern GamePad pad_buttons[4];
 extern void result_ranking_update(void *, s16);
 extern u8 result_mode;
-extern s16 sels_get_cup_course(s16, s16);
 extern s32 game_progress_is_course_owned(u8);
 extern void result_list_set_page_rows(u8);
 extern void result_ranking_init(void);
@@ -33,9 +34,7 @@ extern void result_ranking_exit(void);
 #include "font_color.h"
 #include "rel/main_rel/ranking_api.h"
 extern void font_begin_highlight_bounds(void);
-extern void sprite_draw_buffer(void);
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
-extern void sels_find_cup_course(s16, s16 *, s16 *);
 extern void game_progress_init_course_records(u32, u32, void *);
 extern int memcard_is_card_inserted(int);
 extern void sync_game_progress_save(void);

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXFunc.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "msl/math.h"
@@ -12,7 +13,6 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(GXVtxFmt fmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
 extern void GXSetVtxAttrFmtv(GXVtxFmt fmt, GXVtxAttrFmtList *list);
 extern void GXGetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList *vat);
-extern void GXBegin(GXPrimitive type, GXVtxFmt fmt, u16 vert_num);
 
 static GXVtxDescList gx_draw_vtx_desc_save[27];
 static GXVtxAttrFmtList gx_draw_vtx_attr_fmt_save[27];

@@ -1,4 +1,5 @@
 
+#include "dolphin/os/OSCache.h"
 #include "types.h"
 
 typedef struct AXPBMIX {
@@ -102,7 +103,6 @@ uintptr_t __AXGetStudio(void);
 
 AXPB *__AXGetPBs(void);
 
-void DCFlushRange(void *address, u32 length);
 
 
 static u16 __AXCommandList[2][384];

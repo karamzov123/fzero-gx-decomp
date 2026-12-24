@@ -1,3 +1,4 @@
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
@@ -5,7 +6,6 @@
 /* --- dol/CARDOpen.c --- */
 extern DVDDiskID __CARDDiskNone;
 
-extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {
     char *entName = (char *)ent->fileName;

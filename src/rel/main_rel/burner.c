@@ -1,3 +1,5 @@
+#include "game/main_rel/live_camera_types.h"
+#include "rel/main_rel/coli_api.h"
 #include "minmax.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/sprites.h"
@@ -40,8 +42,6 @@ extern void *sels_get_machine_records(void);
 extern void parts_calc_car_parameters(u8 body, u8 cockpit, u8 booster, void *out);
 
 #include "game/scene_work.h"
-extern void car_get_pos(u32 index, void *out);
-extern u32 coli_get_trigger_area_flags(void *pos, s32 mask);
 extern int strtable_find(StringTable *table, const char *value);
 extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
@@ -505,8 +505,6 @@ extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void 
 extern void * sels_get_machine_records(void);
 extern void parts_calc_car_parameters(u8 body, u8 cockpit, u8 booster, void *out);
 
-extern void car_get_pos(u32 index, void *out);
-extern u32 coli_get_trigger_area_flags(void *pos, s32 mask);
 extern int strtable_find(StringTable *table, const char *value);
 extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);

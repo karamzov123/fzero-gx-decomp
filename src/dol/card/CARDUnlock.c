@@ -1,3 +1,4 @@
+#include "dolphin/exi.h"
 #include "dolphin/os_address.h"
 #include <dolphin/card/CARDPriv.h>
 #include <dolphin/dsp.h>
@@ -285,7 +286,6 @@ void InitCallback(void *_task) {
         ;
 }
 
-BOOL EXIProbe(s32 chan);
 
 void DoneCallback(void *_task) {
     u8 rbuf[64];

@@ -1,3 +1,4 @@
+#include "msl/stdlib.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/game_camera.h"
@@ -48,7 +49,6 @@ extern s16 game_get_submode(void);
 extern void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max);
 extern void car_get_pos(s32, Vec3 *);
 extern s32 camera_compare_car_dist(const u8 *lhs_index, const u8 *rhs_index);
-extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 extern u32 car_get_flags(s32 index);
 extern f32 car_get_engine_speed(s32 index);
 extern s32 game_is_rolling_start(void);
@@ -1378,7 +1378,6 @@ f32 camera_car_sound_gains[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f
 
 
 extern void car_get_pos(s32, Vec3 *);
-extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 extern f32 car_get_engine_speed(s32);
 extern void sound_play_car_engine_start_se(s32);
 

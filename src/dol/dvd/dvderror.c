@@ -1,3 +1,4 @@
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/dvd.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSRtc.h>
@@ -9,7 +10,6 @@ static u32 ErrorTable[] = {
 };
 
 OSSramEx *__OSLockSramEx(void);
-BOOL __OSUnlockSramEx(BOOL commit);
 
 u8 ErrorCode2Num(u32 errorCode) {
     u32 i;

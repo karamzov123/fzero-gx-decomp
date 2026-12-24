@@ -1,3 +1,7 @@
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/sprite_api.h"
 #include "game/game_camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
@@ -128,11 +132,8 @@ extern void camera_reset_all_views(void);
 extern u32 car_get_flags(int index);
 extern void camera_set_forced_view_count(u8 value);
 extern void camera_set_first_view_car(s16 value);
-extern s32 game_progress_is_car_owned(s16 car);
-extern u8 game_progress_is_music_owned(s32 shift);
 #include "game/name_tables.h"
 extern s32 replay_is_playing(void);
-extern s32 game_is_menu_open(void);
 extern u16 bitmap_get_image_height(u32 value);
 extern void sprite_draw_nine_slice_margins(void *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
@@ -147,7 +148,6 @@ extern void live_camera_advance_table(LiveCamera *self);
 extern void live_camera_pick_next_shot(LiveCamera *camera);
 extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
-extern u16 effect_rand15(void);
 extern void live_camera_update_shake(LiveCamera *camera);
 extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll);
@@ -156,9 +156,6 @@ extern void frustum_set_camera(void *, void *, f32, f32, f32, f32);
 extern void frustum_get(Frustum *frustum);
 extern void live_camera_draw_bgm_select(f32 alpha);
 extern f32 car_get_speed(int index);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_set_wide_anchor(u32 value);
-extern void sprite_restore_wide_anchor(void);
 extern void live_camera_init_offset_shot(LiveCamera *c);
 extern void live_camera_init_mounted_shot(LiveCamera *c);
 extern void live_camera_init_sweep_shot(LiveCamera *camera);
@@ -171,7 +168,6 @@ extern void live_camera_update_sweep_shot(LiveCamera *cam);
 extern void live_camera_update_rival_shot(LiveCamera *cam);
 extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
-extern u8 game_get_course_id(void);
 extern u32 pause_flags;
 extern s32 tv_scale_frame_count(u32);
 extern u32 game_rand_seed;

@@ -1,3 +1,6 @@
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/background.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/course_work.h"
@@ -40,8 +43,6 @@ typedef struct {
 #include "rel/main_rel/coli_api.h"
 extern void bg_met_setup_sprite_tev(int, int);
 extern void objput_draw_model(void *value);
-extern void objput_set_cull_radius_scale(f32 scale);
-extern void objput_set_alpha(f32 alpha);
 #ifdef __MWERKS__
 extern u32 effect_rand15(void);
 #else
@@ -50,9 +51,6 @@ extern u16 effect_rand15(void);
 extern u32 main_get_frame_wait_usec(void);
 extern u32 main_get_frame_retrace_count(void);
 extern void background_set_add_color(u32 *value);
-extern void background_update_common(void);
-extern void background_draw_common(void);
-extern void bg_draw_quad(void *);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
@@ -73,7 +71,6 @@ extern void bg_met_draw_comet_particles(BgMetComet *);
 extern void bg_met_init_motes(BgMetMotes *);
 extern void bg_met_update_motes(BgMetMotes *);
 extern void bg_met_draw_motes(BgMetMotes *);
-extern void background_init_common(void);
 
 
 // bg_met_load: No-op return

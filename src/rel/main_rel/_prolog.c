@@ -1,3 +1,4 @@
+#include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
@@ -85,7 +86,6 @@ extern void font_load_file_to_aram(void);
 extern void font_init(void);
 extern void load_init_bitmaps(void);
 extern void window_load(void);
-extern void objput_init(void);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void load_init(void);
 extern void peek_z_init(void);

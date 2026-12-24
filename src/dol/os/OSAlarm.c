@@ -1,3 +1,4 @@
+#include "dolphin/base/PPCArch.h"
 #include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
@@ -9,7 +10,6 @@ extern void __OSReschedule(void);
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
-void PPCMtdec(u32 val);
 extern void *__OSGetExceptionHandler(u8 exception);
 extern void *__OSSetExceptionHandler(u8 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);

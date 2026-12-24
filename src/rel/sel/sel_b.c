@@ -1,3 +1,7 @@
+#include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sprite_api.h"
+#include "dolphin/card.h"
 #include "game/car_map.h"
 #include "game/race_select.h"
 #include "game/emb_projection.h"
@@ -435,23 +439,16 @@ extern void SelMagCardCheckDisp(void *context);
 extern void SelMagCardBuyDisp(void *context);
 extern void SelChallengerWaitDisp(void *context);
 extern void SelMagCardSucceedDisp(void *context);
-extern void stage_draw_select(u32, u32, u32, u32, u32, u32, f32);
 extern void SelModeDisp(void *context);
 extern s16 sel_get_screen_step(RaceSelect *self, s32 index);
-extern u8 memcard_get_busy_slots(void);
-extern int memcard_is_card_inserted(int index);
 extern void *sels_get_emb_projection(u8 slot);
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern int memcard_get_game_card_serial(s64 *serial);
 extern void SelComDisp(void *context);
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void SelChallengerStandbyDisp(void *context);
 extern u32 game_progress_is_diamond_cup_unlocked(void);
 extern u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix);
 extern s32 game_progress_is_course_owned(u8);
-extern int memcard_get_result(void);
-extern s32 memcard_has_succeeded(void);
-extern void memcard_forget_game_card(void);
 extern void SelSinglecheckDisp(void *context);
 extern void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 extern void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
@@ -471,7 +468,6 @@ extern void sels_disp_button_guide(u32);
 extern void sels_disp_time_left(void);
 extern void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-extern void sprite_draw_nine_slice_tiled(void *,u32,u32,u32,u32);
 extern void sel_disp_ac_steering_wheel(s32 x_offset, s32 angle);
 extern u16 bitmap_get_image_height(u32);
 extern void sel_disp_car_map_ac(void);
@@ -524,9 +520,7 @@ extern void sprite_draw_tiled(FontDrawPacket *, f32, f32);
 extern u8 sel_half_size_views[0x18];
 extern s32 sel_car_map_view_callback(void *context);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
-extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_draw_text_in_frame(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 extern void sel_disp_ac_entry(struct SelAcEntry *entry);
 extern void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag);
 extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
@@ -534,8 +528,6 @@ extern s32 sel_pilot_view_callback(void *context);
 extern void sprite_add_mask(void *);
 extern void sprite_use_mask(void *obj);
 extern s32 sel_pilot_view_callback_ac(void *context);
-extern f32 sprite_get_wide_x(s32 value);
-extern f32 sprite_get_wide_width(s32 value);
 extern void sel_window_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern void sel_circle_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern void sel_disp_challenger_common(void);
@@ -547,8 +539,6 @@ extern int vsprintf(char *buf, const char *format, va_list args);
 extern void font_print_fit_width(f32, const char *);
 extern u8 link_get_own_index(void);
 extern u8 ax_get_course_index(u8 value);
-extern char *ordinal_get_suffix(u32 number); /* ordinal suffix of a number: font.c ordinal_lookup_suffix reads it as u32 */
-extern void sprite_draw_rank_icon(void *packet, u8 idx);
 extern void font_printf_fit_width(f32 x, const char *format, ...);
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
@@ -558,16 +548,11 @@ extern void sel_disp_card_all_magcard_choice(s32 a, s32 b, s32 c);
 extern void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value);
 extern void sel_disp_card_all_memcard_status(void);
 extern void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 alpha);
-extern void sprite_draw_frame(void *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 extern u8 sel_is_challenger_standby_done(void);
 extern MachineRecord *sels_get_machine_records(void);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
 extern void sels_disp_course_background(u8 course, int is_record, int is_story);
 extern void sel_disp_record_navigation(s32 show);
-extern void sprite_set_wide_anchor(u32 value);
 extern void result_draw_title(s32 mode, u32 index);
 extern void sel_disp_record_password(void);
 extern void result_draw_list(int, u8 *);
@@ -640,8 +625,6 @@ extern s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog);
 extern void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha);
 extern void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha);
 extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
-extern s32 CARDProbeEx(s32, s32 *, s32 *);
-extern int memcard_is_card_available(int);
 extern s32 sel_is_game_data_loaded(void);
 extern u8 sel_is_game_data_load_started(void);
 extern u8 result_show_pilots;

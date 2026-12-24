@@ -1,3 +1,5 @@
+#include "dolphin/os/OSTime.h"
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
@@ -5,13 +7,10 @@
 /* --- dol/CARDCreate.c --- */
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
-OSTime OSGetTime(void);
 
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 
-u16 *__CARDGetFatBlock(CARDControl *card);
 
 extern CARDControl __CARDBlock[2];
 

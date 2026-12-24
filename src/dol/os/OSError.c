@@ -1,3 +1,4 @@
+#include "dolphin/base/PPCArch.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
@@ -24,15 +25,10 @@ typedef __os_error_va_list va_list;
 typedef __va_list va_list;
 #endif
 
-u32 PPCMfmsr(void);
 
-void PPCMtmsr(u32 val);
 
-u32 PPCMffpscr(void);
 
-void PPCMtfpscr(u32 val);
 
-void PPCHalt(void);
 
 u32 OSGetStackPointer();
 

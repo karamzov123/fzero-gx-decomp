@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dol/gx_state_cache.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dol/boot_picture.h"
@@ -22,7 +23,6 @@ extern void gxutil_reset_vtx_desc_cache(void);
 extern void GXSetTevColor(s32, GXColor);
 extern void GXSetFog(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
 extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far);
-extern void gx_cache_set_projection(f32 matrix[4][4], s32 type);
 void boot_picture_init_tex_obj(uintptr_t tex_obj);
 void boot_picture_draw(void *tex_obj);
 

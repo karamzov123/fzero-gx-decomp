@@ -1,8 +1,6 @@
+#include "msl/stdio.h"
 #include "dol/cri_cvfs.h"
 #include "msl/string.h"
-int sprintf(char* s, const char* format, ...);
-char* strcpy(char* dst, const char* src);
-int strncmp(const char* s1, const char* s2, unsigned long n);
 
 
 typedef struct CvFsObject CvFsObject;

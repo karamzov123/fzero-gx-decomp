@@ -1,3 +1,4 @@
+#include "dolphin/axart.h"
 #include "minmax.h"
 #include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
@@ -106,7 +107,6 @@ extern void AXClearUnreadBytes(void);
 extern void AXRegisterCallback(void (*callback)(void));
 extern void AXInitProfile(uintptr_t buffer, u32 count);
 extern void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
-extern void AXARTInit(void);
 extern void ADXT_Init(void);
 extern void ADXT_SetOutputMono(s32 value);
 extern void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void *object);
@@ -114,7 +114,6 @@ extern void SndSetFxHeap(s32 value);
 extern void SndSetErrorCallback(void (*callback)(s32, u32));
 extern void SndSetCommandCallback(void (*callback)(u32, u32));
 extern void SndUpdate(void);
-extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);
 extern u32 ARInit(u32 *stack_index_addr, u32 num_entries);
 extern void ARQInit(void);
@@ -159,7 +158,6 @@ extern s32 reset_is_requested(void);
 extern void ADXT_Destroy(ADXTHandle *adxt);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
-extern void AXARTQuit(void);
 extern void MIXQuit(void);
 extern void AXQuit(void);
 extern void sound_load_mode_bank(void);

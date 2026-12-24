@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_api.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
@@ -19,7 +20,6 @@ extern void mathutil_mtxA_from_view_look_at_up(BgTowVec *eye, BgTowVec *up_vec, 
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_x(s32 angle);
-extern void camera_reset_viewport(int index);
 extern void objput_draw_model(void *model);
 extern void car_get_pos(s32 car, BgTowVec *out);
 extern void car_get_body_mtx(int index, void *mtx);

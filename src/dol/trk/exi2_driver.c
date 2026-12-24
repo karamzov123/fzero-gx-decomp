@@ -1,3 +1,4 @@
+#include "dolphin/os.h"
 #include "dol/trk/exi2_driver.h"
 #include "msl/string.h"
 #include "sdk_addresses.h"
@@ -18,8 +19,6 @@ typedef struct EXI2Control {
 #define EXI_STATE_BUSY (EXI_STATE_DMA | EXI_STATE_IMM)
 #define EXI_STATE_SELECTED 0x04
 
-extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask mask);
-extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask mask);
 extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 static EXI2Control exi2Control;
 static EXI2Control *exi2Channel = &exi2Control;

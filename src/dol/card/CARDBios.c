@@ -1,3 +1,8 @@
+#include "dolphin/card.h"
+#include "dolphin/card/CARDPriv.h"
+#include "dolphin/exi.h"
+#include "dolphin/os/OSInterrupt.h"
+#include "dolphin/os/OSReset.h"
 #include <dolphin/card/CARDPriv.h>
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
@@ -20,9 +25,6 @@ s32 __CARDReadStatus(s32 chan, u8 *status);
 s32 __CARDClearStatus(s32 chan);
 s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback);
 s32 Retry(s32 chan);
-s32 CARDUnmount(s32 chan);
-u16 *__CARDGetFatBlock(CARDControl *card);
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 void __CARDSetDiskID(const DVDDiskID *id);
 
 void __CARDSyncCallback(s32 chan, s32 result) {
@@ -88,7 +90,6 @@ fatal:
     }
 }
 
-BOOL EXIProbe(s32 chan);
 
 void __CARDTxHandler(s32 chan, OSContext *context) {
     CARDControl *card;
@@ -297,8 +298,6 @@ void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 
 void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 
-BOOL OSDisableInterrupts(void);
-BOOL OSRestoreInterrupts(BOOL level);
 void UnlockedCallback(s32 chan, s32 result);
 
 s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback) {
@@ -437,7 +436,6 @@ extern void OSRegisterVersion(const char *);
 extern void DSPInit(void);
 extern void OSInitAlarm(void);
 extern void OSCreateAlarm(OSAlarm *);
-extern void OSRegisterResetFunction(OSResetFunctionInfo *);
 
 void CARDInit(void) {
     int chan;

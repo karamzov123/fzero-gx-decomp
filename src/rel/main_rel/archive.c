@@ -1,3 +1,4 @@
+#include "dol/avfile.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "game/load_handle.h"
@@ -21,7 +22,6 @@ extern void *mdlload_texture_list(void *name);
 extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
 extern void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size);
 
-extern void av_file_change_dir(const char *path);
 extern void ArchiveSetCurrent(intptr_t value);
 extern void archive_set_enabled(u32);
 extern void archive_change_dir(void *path);

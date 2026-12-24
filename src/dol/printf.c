@@ -57,7 +57,6 @@ size_t fwrite(const void *buffer, size_t size, size_t count, FILE *file);
 void *memchr(const void *src, int val, size_t n);
 char *strchr(const char *string, int character);
 /* strcpy */
-char *strcpy(char *destination, const char *source);
 size_t wcstombs(char *dst, const wchar_t *src, size_t n);
 void *__va_arg(__va_list args, int type);
 

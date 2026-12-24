@@ -1,10 +1,9 @@
+#include "sofdec/mpv.h"
 #include "types.h"
 #include "sofdec/sj.h"
 #include "sofdec/uty_ppc.h"
 #include "sofdec/mpv_context.h"
 
-extern int MPV_GoNextDelimSj(SJ *sj);
-extern int MPV_MoveChunk(SJ *sj, int channel, int size);
 
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 

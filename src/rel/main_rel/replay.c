@@ -1,3 +1,4 @@
+#include "game/main_rel/live_camera_types.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
 #include "version.h"
@@ -381,7 +382,6 @@ extern s8 car_get_count(void);
 extern u8 car_get_rank(s32);
 extern u32 car_get_flags(int);
 extern u8 car_get_port(int);
-extern void car_get_pos(int, void *);
 extern f32 car_get_course_gap(u32, s32);
 static inline int replay_is_recording_inline(void) {
     if (!(*(ReplayFlagBits *)&replay_flags) .active) {
@@ -482,7 +482,6 @@ void ReplayInfoEncode(ReplayState *state) {
 extern void replay_add_event(ReplayState *state, u8 index, u8 other_car_index, u8 kind, u8 rank);
 
 
-extern void car_get_pos(int, void *);
 extern u8 car_get_index_at_rank(int index);
 
 
@@ -607,7 +606,6 @@ void replay_init_playback(void) {
 }
 
 extern s32 replay_get_events_at_frame(u32 key, ReplayEventInfo *out);
-extern void car_get_pos(int, void *);
 
 void ReplayInfoDecode(ReplayState *state) {
     Vec3 pos;

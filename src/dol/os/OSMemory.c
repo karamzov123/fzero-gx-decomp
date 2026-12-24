@@ -1,3 +1,4 @@
+#include "dolphin/os/OSReset.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSContext.h>
@@ -143,7 +144,6 @@ static void RealMode(uintptr_t addr) { (void)addr; }
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
-void OSRegisterResetFunction(OSResetFunctionInfo *func);
 
 OSResetFunctionInfo ResetFunctionInfo = {
     OnReset,

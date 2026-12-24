@@ -1,15 +1,15 @@
+#include "dolphin/base/PPCArch.h"
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSReset.h"
+#include "dol/gx_tables.h"
+#include "dolphin/gx/GXFunc.h"
+#include "dolphin/vi.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include <dolphin/hw_regs.h>
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
-u32 PPCMfhid2(void);
-void PPCMthid2(u32 value);
-void PPCMtwpar(u32 value);
-void PPCSync(void);
-OSTime OSGetTime(void);
-void OSRegisterResetFunction(OSResetFunctionInfo *info);
 void OSRegisterVersion(const char *id);
 void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size);
 void GXSetCPUFifo(GXFifoObj *fifo);
@@ -457,7 +457,6 @@ u32 GXSetDispCopyYScale(f32 vscale);
 
 void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
 
-void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7]);
 
 void GXSetDispCopyGamma(GXGamma gamma);
 
@@ -467,7 +466,6 @@ void GXClearVtxDesc(void);
 
 void GXSetArray(GXAttr attr, const void *base_ptr, u8 stride);
 
-void GXInvalidateVtxCache(void);
 
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx,
                        GXBool normalize, u32 pt_texmtx);
@@ -541,21 +539,17 @@ void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXCha
 
 void GXSetNumTevStages(u8 nStages);
 
-void GXInvalidateTexAll(void);
 
 GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f);
 
 GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
 
-void GXLoadPosMtxImm(f32 mtx[3][4], u32 id);
 
 void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 
 void GXSetCurrentMtx(u32 id);
 
-void GXLoadTexMtxImm(const f32 mtx[3][4], u32 id, s32 type);
 
-void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
 
 void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
 
@@ -563,7 +557,6 @@ void GXSetClipMode(GXClipMode mode);
 
 void (*DVDLowClearCallback())(u32);
 
-u32 VIGetTvFormat(void);
 
 GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 

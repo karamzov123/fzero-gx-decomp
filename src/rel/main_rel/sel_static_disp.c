@@ -5490,7 +5490,6 @@ void sels_get_car_params(s16 car, s16 player, void *params) {
 }
 
 
-extern f32 mathutil_sqrt(f32);  /* square root */
 
 static inline f32 sels_clamp(f32 x, f32 lo, f32 hi) {
     f32 r;

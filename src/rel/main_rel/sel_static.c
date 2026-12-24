@@ -1,3 +1,5 @@
+#include "rel/main_rel/screen.h"
+#include "rel/main_rel/archive.h"
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -56,7 +58,6 @@ extern char sels_rob_arc_path[128];
 extern const u32 sel_car_color_sets[4];
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_clear_player_state(PlayerWait *wait);
-extern u16 screen_get_fb_width(void);
 extern void sels_load_car_models(Car *cars, s16 first_color, s16 lod);
 extern MachineRecord *sels_get_machine_records(void);
 void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s32 lod);
@@ -76,10 +77,6 @@ extern int link_is_off(void);
 extern int link_stub_zero_b(void);
 #endif
 extern void sels_save_screen_change_time(void);
-extern void ArchiveSetCurrent(intptr_t value);
-extern void archive_set_enabled(u32);
-extern void archive_change_dir(void *path);
-extern void *archive_load_tpl(void *path);
 #include "game/scene_models.h"
 #include "game/sel_machine_config.h"
 #include "minmax.h"

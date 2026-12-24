@@ -1,3 +1,4 @@
+#include "msl/stdio.h"
 #include "dol/mfci.h"
 
 #define MFCI_MAX_HANDLES 40
@@ -32,10 +33,8 @@ void *mfci_error_object;
 static char sMfCiErrorMessage[300];
 static MfCiObject sMfCiHandles[MFCI_MAX_HANDLES];
 
-int sprintf(char *s, const char *format, ...);
 #include "msl/string.h"
 unsigned long strtoul(const char *str, char **endptr, int base);
-char *strcpy(char *dst, const char *src);
 void SVM_Lock(void);
 
 

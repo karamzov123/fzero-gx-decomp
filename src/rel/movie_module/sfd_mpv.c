@@ -67,7 +67,6 @@ extern int SFBUF_RingGetDataSiz(SfdHandle *handle, int index);
 extern void SFBUF_RingGetDlm(SfdHandle *handle, int index, u8 **position, u8 **end);
 extern void SFBUF_RingSetDlm(SfdHandle *handle, int index, u8 *position, u8 *end);
 extern int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, uintptr_t position, SfdPtsEntry *output);
-extern int SFTRN_IsSetup(SfdHandle *handle, int transport);
 extern int SFCON_IsEndcodeSkip(SfdHandle *handle);
 extern int SFCON_IsVideoEndcodeSkip(SfdHandle *handle);
 extern int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rate);

@@ -1,3 +1,5 @@
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSCache.h"
 #include "dolphin/os_address.h"
 #include <dolphin/dvd.h>
 #include <dolphin/hw_regs.h>
@@ -58,8 +60,6 @@ extern char gcci_root_dir[256];
 s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
 s32 DVDGetDriveStatus(void);
 s32 DVDCancel(DVDCommandBlock *block);
-u32 OSGetTick(void);
-void DCInvalidateRange(void *addr, u32 nBytes);
 void DCStoreRange(void *addr, u32 nBytes);
 s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
@@ -68,8 +68,6 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
 s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 #include "msl/string.h"
-char *strcpy(char *dst, const char *src);
-char *strcat(char *dst, const char *src);
 
 /* Diagnostic strings in retail order; each array includes its terminator and alignment tail. */
 static const char sGcCiBuild[44] = "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";

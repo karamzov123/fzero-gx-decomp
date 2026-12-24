@@ -1,3 +1,5 @@
+#include "dolphin/base/PPCArch.h"
+#include "dolphin/os/OSError.h"
 #include "types.h"
 #include <dolphin/os.h>
 
@@ -31,8 +33,6 @@ void DBInit(void) {
 }
 
 static char db_str_exception_destination[] __attribute__((aligned(16))) = "DBExceptionDestination\n";
-extern void PPCHalt(void);
-void OSReport(const char *msg, ...);
 
 void __DBExceptionDestinationAux(void) {
     u32 *contextAddr = (u32 *)0xC0; /* fzgx-allow: A2 zero-page context pointer */

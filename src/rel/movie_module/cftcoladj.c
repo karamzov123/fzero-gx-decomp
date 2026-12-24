@@ -1,23 +1,20 @@
+#include "sofdec/cft_ycc.h"
 #include "types.h"
 /* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
 
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
 // CFTFX_NoopB: empty in retail (single blr).
-void CFTFX_NoopB(void);
 
 /* --- rel/movie_module/CFTFX_Ycc420plnToZ32.c --- */
 
 /* --- rel/movie_module/CFTFX_NoopA.c --- */
 // CFTFX_NoopA: empty in retail (single blr).
-void CFTFX_NoopA(void);
 
 /* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
 /* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
 /* CFTFX_YToArgb8888AlphaTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
-void CFT_MakeArgb8888ColAdjTbl(void *table);
-void CFT_MakeYcc422ColAdjTbl(void *table);
 typedef float CFTMtx3D[3][3];
 typedef unsigned char CFTConvTable[256];
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
@@ -27,9 +24,7 @@ extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
 /* CFTFX_YToArgb8888Alpha, from the CC0 MK Deception decomp (cftfx.c) */
 
 /* --- rel/movie_module/CFTFX_Ycc420plnToAcbycr8888.c --- */
-void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
-void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
 /* --- rel/movie_module/CFT_Mat3Mul.c --- */
 typedef struct Matrix3 {

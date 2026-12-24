@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInterrupt.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 #include <dolphin/exi.h>
@@ -6,9 +7,7 @@
 
 
 /* --- dol/CARDCheck.c --- */
-BOOL OSDisableInterrupts(void);
 
-BOOL OSRestoreInterrupts(BOOL level);
 
 u16 __CARDGetFontEncode();
 

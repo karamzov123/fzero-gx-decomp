@@ -1,3 +1,8 @@
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/ghost_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "dolphin/card.h"
 #include "game/game_camera.h"
 #include "minmax.h"
 #include "game/rob_motion.h"
@@ -52,7 +57,6 @@ extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern s16 sels_get_chara_car(u32);
 
 /* sprite tint, copied as one word into a packet's color */
 
@@ -85,7 +89,6 @@ extern void bitmap_cache_open(int, int);
 extern void bitmap_cache_close(int);
 extern void screen_fade_set_alpha(f32);
 extern void game_get_race_state(RaceState *);
-extern void sels_set_time_limit(s32 value);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
@@ -95,9 +98,6 @@ extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_buffer(void);
 extern int memcard_get_game_card_serial(s64 *serial);
 
-extern s32 ranking_get_new_record_index(void);
-extern s32 ghost_get_result(void);
-extern s32 ghost_get_staff_result(void);
 extern u8 pilotpoint_get_player_index(void);
 extern void pilotpoint_result_noop(void);
 
@@ -138,16 +138,12 @@ typedef struct PPScoreRow {
 } PPScoreRow;
 extern u8 pilotpoint_has_password(void);
 extern u32 game_rand_seed;
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_partner_num(s16);
-extern s16 sels_get_partner_chara_id(s16, s16);
 extern u32 strtable_find(StringTable *, const char *);
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void ax_get_random_parts_and_car(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
 extern s16 parts_get_flagged_index_in_kind(s16, s16, u32);
 extern s16 parts_get_random_flagged(s16, u32, u32);
 extern u32 parts_get_flags(s16);
-extern void sels_set_default_part_colors(s16, s16);
 
 #include "game/part_info.h"
 
@@ -160,9 +156,7 @@ extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXC
 extern void *parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
 extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 
-extern s32 sels_is_time_over(void);
 extern s32 memcard_enabled;
-extern s16 sels_get_partner_num(s16);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {
@@ -172,9 +166,6 @@ typedef struct PPReward {
     u16 image;
 } PPReward;
 
-extern s32 game_progress_is_part_in_shop(s16);
-extern void game_progress_add_part_to_shop(s16);
-extern void game_progress_reset_shop_music_to_mute_city(void);
 void pilotpoint_mode_main(void);
 void pilotpoint_update_timers(void);
 void pilotpoint_submode_init(void);
@@ -3367,11 +3358,6 @@ void pilotpoint_machine_get_init(void) {
 #include "game/rand.h"
 extern s32 memcard_is_card_inserted(s32);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern s32 game_progress_get_tickets(void);
-extern void game_progress_set_tickets(s32);
-extern void objput_set_add_color(f32, f32, f32, f32);
-extern void objput_set_alpha(f32);
 
 static f32 pp_fade = 1.0f;
 static s16 pp_timer = 3720;
@@ -3853,7 +3839,6 @@ void pilotpoint_memcard_exit(void) {
 /* fzgx:end pilotpoint_memcard_exit */
 
 /* fzgx:begin pilotpoint_memcard_disp */
-extern s32 CARDProbeEx(s32, s32 *, s32 *);
 extern s32 memcard_is_card_available(s32);
 extern s32 memcard_get_result(void);
 

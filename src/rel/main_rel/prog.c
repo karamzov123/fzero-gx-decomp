@@ -1,3 +1,4 @@
+#include "dolphin/os.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -32,9 +33,7 @@ extern GamePad pad_buttons[4];
 
 #include "game/pad.h"
 
-extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
-extern void OSSetProgressiveMode(s32 mode);
 extern void GXCopyDisp(void* dest, u8 clear);
 extern void screen_fade_set_alpha(f32 value);
 extern void av_system_set_render_mode(s32 value);

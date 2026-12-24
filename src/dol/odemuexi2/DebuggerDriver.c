@@ -1,3 +1,4 @@
+#include "dolphin/os.h"
 #include "types.h"
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
@@ -15,9 +16,7 @@ void DBOpen(void) {
 
 int DBWrite(const void *src, int size);
 
-int OSDisableInterrupts(void);
 
-int OSRestoreInterrupts(int enabled);
 
 // Hardware or OS state can change asynchronously.
 
@@ -149,9 +148,7 @@ u32 DBQueryData(void) {
     return db_exi2_recv_size;
 }
 
-extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask global);
 extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
-extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global);
 void DBGHandler(s32 interrupt, void *context);
 void MWCallback(void);
 

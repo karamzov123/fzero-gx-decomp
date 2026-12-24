@@ -1,3 +1,4 @@
+#include "sofdec/sfh.h"
 #include "sofdec/uty_ppc.h"
 
 #ifdef __MWERKS__
@@ -46,10 +47,6 @@ void UTY_SaveGqr(u32 saved[8]) {
 }
 #endif
 
-extern void *SFH_Create(const void *, u32);
-extern int SFH_IsSfdHeader(void *, s32 *);
-extern void SFH_Destroy(void *);
-extern int SFH_AnlyMaxFrmNum(void *, s32 *);
 
 void UTY_GetMaxFrmNum(const void *data, u32 size, MwsHeaderInf *inf) {
     s32 value;

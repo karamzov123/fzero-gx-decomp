@@ -1,3 +1,12 @@
+#include "rel/main_rel/rob_api.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "dolphin/os.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "dol/av_model.h"
 #include "dolphin/os_address.h"
@@ -181,27 +190,13 @@ extern void mathutil_mtxA_to_euler_yxz(void *rot);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
 extern void render_claim_clear_color(GXColor color);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_cull_radius_scale(f32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void objput_set_alpha(f32);
-extern s32 rob_free_lip_archive(s16 value);
-extern void StageCalc(void *context);
-extern void BackGroundCalc(void *context);
 extern void FogMain(void *context);
 extern void FogOff(void);
-extern void StageDisp(void *context);
-extern void BackGroundDisp(void *context);
-extern void stage_load(int);
-extern void stage_unload(void);
-extern char *car_get_file_name(s16, char *, s32);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
-extern void car_free(void *);
 extern void av_load_free_texture_list(void *);
 extern u16 bitmap_get_image_height(s32);
-extern u32 objput_load_or_clear_tex_mtxs(s32);
-extern void objput_set_tex_mtx_from_translate_xy(s32, f32, f32);
 extern void light_load_spec(f32 *value);
 extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
@@ -214,7 +209,6 @@ extern void free_camera_set_marker_look(f32, f32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_restore_wide_anchor(void);
-extern void sels_disp_cup_glow_at_brightness(u8, s32, s32, s32, f32, f32);
 
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
@@ -93117,9 +93111,6 @@ void interview_finish_fade_out(void) {
 }
 
 
-extern s32 memcard_update_game_save(void);
-extern u8 memcard_get_busy_slots(void);
-extern void sound_stream_fade(s32, s32);
 extern void ADXT_Stop(void *);
 extern void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manager);
 
@@ -93267,7 +93258,6 @@ extern u8 game_menu_ports[4];
 extern void debug_text_printf(const char *, ...);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_chara_car(s32);
-extern u8 memcard_get_busy_slots(void);
 
 /* rows of the debug menu; the last one, the language, is not in GFZJ01 */
 #define IV_ROWS VERSION_SELECT(5, 5, 4)
@@ -93493,9 +93483,6 @@ extern void subtitle_set_line_spacing(f32);
 extern void subtitle_set_char_interval(s32);
 extern void subtitle_update(void);
 extern void subtitle_start(void *);
-extern void sound_stream_fade(s32, s32);
-extern void sound_bgm_play(void *, u8);
-extern void sound_send_system_command(u32, u32, s32);
 extern void bg_win_gx_hide_podium_spot(void);
 extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
@@ -93681,7 +93668,6 @@ extern u8 game_menu_ports[4];
 
 extern u32 game_progress_is_question_asked(s16, u8);
 extern void game_progress_set_question_asked(s16, u8);
-extern u8 memcard_get_busy_slots(void);
 /* retail computes the colour fades with separate fmul and fadd, never fmadd */
 void interview_update_question_menu(void) {
     s16 dir;
@@ -93923,7 +93909,6 @@ void interview_init(void) {
 
 
 extern u8 game_menu_ports[4];
-extern u8 memcard_get_busy_slots(void);
 extern void game_progress_toggle_subtitles(void);
 
 void interview_main(void) {
@@ -93968,7 +93953,6 @@ void interview_exit(void) {
 }
 
 
-extern void sound_scene_begin(void);
 extern void scene_models_load_effects(void);
 extern u32 light_calc_buf_size(u16,u16,u16);
 extern void light_init_buf(u8 *buf);
@@ -93976,13 +93960,10 @@ extern void LightMain(void *context);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void av_material_set_ambient_color(f32,f32,f32);
-extern void camera_set_wide_pers_level(u8);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void ADXT_AttachAHX(void *adxt, void *work, u32 size);
-extern void sound_bgm_play(void *, u8);
 extern void ADXT_SetOutVol(void *, s32);
 extern void subtitle_init(void);
-extern void memcard_init_game_save(void);
 void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     RaceResultEntry *winner;
 
@@ -94127,7 +94108,6 @@ void InterviewDisp(void *context) {
 
 extern void ADXT_Stop(void *);
 extern void ADXT_DetachAHX(void *);
-extern void sound_scene_end(void);
 
 
 extern void event_exit(void);
@@ -94694,10 +94674,8 @@ void interview_exit_stage(void) {
 
 
 
-extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_load_data(CarLoadEntry *, Car *, s32);
 extern void car_set_color(Car *, s16, s16);
-extern void *car_load_emblem_models(MachineRecord *, s16);
 
 static inline s32 interview_get_color_index(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
@@ -96278,7 +96256,6 @@ void interview_draw_subtitle_window(f32 x, f32 y, f32 width, f32 height) {
 }
 
 
-extern u8 memcard_get_busy_slots(void);
 
 
 void interview_draw_next_time(f32 value) {
@@ -96477,7 +96454,6 @@ void interview_draw_live_header(void) {
     interview_draw_date_time(28, 64);
 }
 
-extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 void interview_draw_date_time(s16 x, s16 y) {
     OSCalendarTime time;
 

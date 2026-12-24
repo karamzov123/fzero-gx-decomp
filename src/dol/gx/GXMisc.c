@@ -1,3 +1,5 @@
+#include "dolphin/base/PPCArch.h"
+#include "dolphin/os/OSTime.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
@@ -44,7 +46,6 @@ void GXSetMisc(GXMiscToken token, u32 val) {
     }
 }
 
-extern void PPCSync(void);
 extern void __GXSetDirtyState(void);
 
 void GXFlush(void) {
@@ -64,8 +65,6 @@ void GXFlush(void) {
     PPCSync();
 }
 
-extern u32 PPCMfwpar(void);
-extern void PPCMtwpar(u32);
 
 void GXResetWriteGatherPipe(void) {
     u32 status;
@@ -83,7 +82,6 @@ void __GXAbort(void);
 
 GXFifoObj *GXGetGPFifo(void);
 
-OSTime OSGetTime(void);
 
 
 static inline u32 __GXReadMEMCounterU32(u32 low, u32 high) {

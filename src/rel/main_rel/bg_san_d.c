@@ -1,3 +1,6 @@
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
@@ -15,10 +18,6 @@
 
 extern void bg_for_queue_green_light(void *context);
 extern void bg_for_draw_spot_lights(BgForWork *, u32);
-extern void background_update_common(void);
-extern void background_draw_common(void);
-extern void background_init_common(void);
-extern u32 background_get_view_count_mask(void);
 
 void bg_for_load(void) {
 }
@@ -41,12 +40,10 @@ void bg_for_init(void) {
 void bg_for_start(void) {
 }
 
-void background_update_common(void);
 
 void bg_for_spawn_smoke(void);
 void bg_for_update_spot_lights();
 void bg_for_update_green_light_fade();
-void camera_reset_viewport(s32);
 
 // Update handler: smoke, spot lights and the green light fade.
 void bg_for_update(void) {
@@ -172,7 +169,6 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     }
 }
 
-extern s32 coli_get_trigger_area_flags(Vec3 *, s32);
 
 void bg_for_update_green_light_fade(BgForWork *work) {
     u32 index;
@@ -221,11 +217,9 @@ void bg_for_queue_green_light(void *context) {
 extern void car_get_road_forward(s32, Vec3 *);
 extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
-extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern f32 mathutil_sin(s32);
 
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void av_material_set_blend_override(s32, s32);
 extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
 extern void av_material_reset_blend_override(void);

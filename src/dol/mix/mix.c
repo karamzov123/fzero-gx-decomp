@@ -1,3 +1,4 @@
+#include "dolphin/os/OSInterrupt.h"
 #include "types.h"
 #include "dolphin/ax.h"
 extern void AISetStreamVolLeft(u8 vol);
@@ -9,8 +10,6 @@ s32 __MIXDvdStreamAttenUser;
 s32 __MIXDvdStreamAttenCurrent;
 
 
-int OSDisableInterrupts(void);
-int OSRestoreInterrupts(int enabled);
 struct MIXChannel {
     AXVPB *voice;
     u32 mode;

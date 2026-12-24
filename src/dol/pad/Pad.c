@@ -1,3 +1,6 @@
+#include "dolphin/os/OSReset.h"
+#include "dolphin/os.h"
+#include "dolphin/os/OSContext.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -47,9 +50,6 @@ u32 __PADSpec;
 
 #include "msl/string.h"
 void OSRegisterVersion(const char *id);
-void OSRegisterResetFunction(OSResetFunctionInfo *info);
-void OSClearContext(OSContext *context);
-void OSSetCurrentContext(OSContext *context);
 
 void UpdateOrigin(s32 chan);
 void PADOriginCallback(s32 chan, u32 error, OSContext *context);

@@ -1,11 +1,10 @@
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
 void __CARDDefaultApiCallback(s32 chan, s32 result);
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 extern CARDControl __CARDBlock[2];
-extern s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback);
 
 void DeleteCallback(s32 chan, s32 result) {
     CARDControl *card = &__CARDBlock[chan];

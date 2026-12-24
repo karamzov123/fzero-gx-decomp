@@ -1,3 +1,10 @@
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/camera.h"
 #include "game/course_data.h"
 #include "game/main_rel/cpu_driver.h"
 #include "game/car_load_entry.h"
@@ -107,8 +114,6 @@ extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
 extern char *ordinal_get_suffix_for_language(s32, s32);
-extern void effect_init(void);
-extern void effect_exit(void);
 extern void light_init_buf(void *);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void LightMain(void *context);
@@ -117,26 +122,14 @@ extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
 extern void FogMain(void *context);
 extern void FogOff(void);
-extern void car_init_load_entry(s8, CarLoadEntry *);
-extern void car_clear_all_start_hold(void);
-extern void car_set_port_and_camera_slot(u8, s8, s8);
 extern void car_init_models(TaskManager *, TaskManager *, CarLoadEntry *, u32, u32);
 extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
-extern void car_exit(void);
-extern void car_place_on_start_grid_at_speed(f32);
-extern void car_reset_cpu_drivers(void);
-extern void *car_get_body(u32);
 extern Car *car_get_data(s8);
-extern s32 car_is_debug_enabled(void);
 extern void burner_init(void);
 extern void burner_exit(void);
 extern void Burner(void *context);
 extern void BurnerDisp(void *context);
-extern void background_start(void);
-extern void BackGroundCalc(void *context);
-extern void background_call_view_hook(void);
-extern void BackGroundDisp(void *context);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u8);
@@ -146,14 +139,8 @@ extern void sound_stream_fade(s32, s16);
 extern void sound_stream_fade(u32, s32);
 #endif
 extern void debug_text_printf(const char *, ...);
-extern u8 memcard_get_busy_slots(void);
-extern void memcard_init_game_save(void);
-extern s32 memcard_update_game_save(void);
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void enemy_ctrl_free(void);
-extern void enemy_ctrl_set_enabled(u8);
-extern void hud_draw_outlined_text(f32, f32, const char *, f32);
 extern void fix_camera_set_pose(Vec3 *, Vec3 *, Vec3 *);
 extern s32 game_progress_is_master_class_new(void);
 extern void game_progress_clear_master_class_new(void);
@@ -167,7 +154,6 @@ extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_num(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern s16 sels_get_cup_course(s16, s16);
-extern void sels_disp_cup_glow_at_brightness(u8, s32, s32, s32, f32, f32);
 extern void bg_win_gx_hide_all(void);
 extern void bg_win_gx_show_ground(void);
 extern void bg_win_gx_show_podium(void);
@@ -201,7 +187,6 @@ extern void free_camera_disable_control(void);
 extern void camera_set_wide_pers_level(u8);
 extern void camera_set_view_state(u8, s16);
 extern CameraState *free_camera_get(void);
-extern BOOL free_camera_is_control_enabled(void);
 extern LiveCamera *live_camera_get(void);
 
 void winning_mode_main(void);

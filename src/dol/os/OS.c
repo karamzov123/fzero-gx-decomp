@@ -1,3 +1,6 @@
+#include "dolphin/os/OSError.h"
+#include "dolphin/os/OSArena.h"
+#include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "version.h"
 #include "msl/string.h"
@@ -43,15 +46,11 @@ typedef struct BI2Debug {
 } BI2Debug;
 
 
-void OSReport(const char *msg, ...);
 
 void DBPrintf(char *format, ...);
 
-void *OSGetArenaLo(void);
 
-void OSSetArenaHi(void *newHi);
 
-void OSSetArenaLo(void *newLo);
 
 void OSRegisterVersion(const char *id);
 
@@ -65,9 +64,7 @@ BOOL DVDInquiryAsync(DVDCommandBlock *block, DVDDriveInfo *info, DVDCBCallback c
 
 extern BOOL __DBIsExceptionMarked(__OSException);
 
-u32 PPCMfhid2(void);
 
-void PPCMthid2(u32 val);
 
 void __OSEVStart(void);
 

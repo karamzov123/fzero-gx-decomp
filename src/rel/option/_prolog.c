@@ -1,3 +1,4 @@
+#include "rel/main_rel/sound_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -256,10 +257,7 @@ extern void font_begin_highlight_bounds(void);
 extern void font_draw_highlight(GXColor, f32, f32);
 extern void font_save_state(void);
 extern void font_restore_state(void);
-void sprite_draw_quad(FontDrawPacket* packet, f32 width, f32 height);
 extern void sprite_draw_buffer(void);
-void sprite_set_image_rect(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 height);
-void sprite_set_rect(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 #ifdef __MWERKS__
 extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
@@ -267,7 +265,6 @@ extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
 extern void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
 #define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)(color, (name), (x), (y), (z), (w), (h))
 #endif
-void sound_bgm_play_new(void *h, s32 track);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern u8 memcard_get_busy_slots(void);
 extern s32 memcard_get_result(void);

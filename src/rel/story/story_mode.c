@@ -1,3 +1,4 @@
+#include "rel/main_rel/ghost_api.h"
 #include "game/vec3.h"
 #include "types.h"
 #include "game/story/story_mode_types.h"
@@ -125,7 +126,6 @@ extern void LightMain(void *context);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
 extern void reset_exec(void);
-extern void ghost_set_story_ghost(s32);
 
 void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *race);
 void Scenario_Main(StoryContext *context);

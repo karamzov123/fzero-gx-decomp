@@ -1,3 +1,4 @@
+#include "dolphin/os.h"
 #include "types.h"
 #include "dolphin/os/OSContext.h"
 #include "dolphin/os/OSTime.h"
@@ -9,8 +10,6 @@ SISteeringControl si_steering_control[4];
 extern u32 si_steering_enabled_bits;
 
 extern OSContext *OSGetCurrentContext(void);
-extern void OSClearContext(OSContext *);
-extern void OSSetCurrentContext(OSContext *);
 extern void __OSReschedule(void);
 extern void SISetCommand(s32 chan, u32 command);
 

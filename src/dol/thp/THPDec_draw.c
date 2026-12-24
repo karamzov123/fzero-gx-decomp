@@ -1,3 +1,4 @@
+#include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
@@ -34,12 +35,6 @@ typedef struct ProfRec {
 } ProfRec;
 
 extern ProfRec jpeg_dec_profile_records[];
-extern void PPCMtmmcr0(u32 value);
-extern void PPCMtmmcr1(u32 value);
-extern u32 PPCMfpmc1(void);
-extern u32 PPCMfpmc2(void);
-extern u32 PPCMfpmc3(void);
-extern u32 PPCMfpmc4(void);
 extern void DCStoreRange(void *, u32);
 extern u8 JpegDecReadHuffTables(THPDecoder *);
 extern u8 JpegDecReadFrameHeader(THPDecoder *);

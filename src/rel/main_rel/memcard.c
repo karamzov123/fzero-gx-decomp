@@ -1,5 +1,8 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "dolphin/os.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "rel/main_rel/course_background.h"
@@ -337,7 +340,6 @@ extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height
 extern s32 CARDFormatAsync(s32 chan, CARDCallback callback);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
-extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 #ifdef __MWERKS__
 extern void parts_get_car_name(u8, u8, u8, u32 *, s16);
 #else
@@ -345,7 +347,6 @@ extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 #define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
 #endif
 extern void *rep_memcard_get_data(s32 *);
-extern u16 memcard_calc_crc16(const u8 *, u32);
 extern void bitmap_cache_close(u32);
 extern void pad_reset_configs(void);
 
@@ -378,8 +379,6 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern void screen_set_mode(u8 value);
-extern u32 screen_get_mode(void);
 extern void replay_unpack_header(void *stream, void *course_id, u8 *cars, void *human_count, void *race_mode, void *class_id, void *racer_count, u8 *has_records, u8 *part_ids);
 extern void RumbleSetEnableMask(u8 value);
 extern s32 is_game_progress_dirty(void);

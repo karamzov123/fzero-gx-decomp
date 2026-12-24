@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "dolphin/os_address.h"
 #include "game/fog_channel.h"
 #include "game/mode.h"
@@ -49,7 +50,6 @@ extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern void camera_get_view_up(u8 index, Vec3 *out);
 extern s32 camera_is_view_driving(u8 index);
 extern s32 camera_is_live_stage_shot(void);
-extern s32 coli_get_trigger_area_flags(Vec3 *, s32 mode);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 extern void background_set_add_color(GXColor *color);
 extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);

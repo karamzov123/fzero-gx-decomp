@@ -1,3 +1,4 @@
+#include "dol/mathutil.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "mathutil_vec_dot_prod.h"
@@ -16,7 +17,6 @@ typedef struct Vec4 {
 extern f64 sin(f64);
 extern f64 acos(f64);
 
-extern f32 mathutil_sqrt(f32);
 extern f32 mathutil_rsqrt(f32);
 extern f32 mathutil_sin(s32);
 

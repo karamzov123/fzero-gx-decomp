@@ -3,7 +3,6 @@
 #include "dolphin/card.h"
 #include "dolphin/card/CARDPriv.h"
 
-extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     CARDControl *card;
     s32 result;

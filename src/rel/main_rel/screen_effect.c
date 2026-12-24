@@ -1,3 +1,4 @@
+#include "rel/main_rel/screen.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
@@ -174,7 +175,6 @@ extern void gx_cache_set_ind_tex_coord_scale(s32 index, s32 s, s32 t);
 extern void gx_cache_set_ind_tex_mtx(int index, void *offset, s8 value);
 extern void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
-extern u16 screen_get_xfb_height(void);
 extern void screen_effect_capture_image(ScreenEffect *, u32);
 extern void screen_effect_draw_sphere_cull_front(void);
 extern void screen_effect_draw_sphere_cull_back(void);
@@ -191,7 +191,6 @@ extern void screen_effect_calc_image_sizes(ScreenEffect *obj);
 extern void screen_effect_alloc_image(ScreenEffect *effect, u8 index);
 extern void screen_effect_init_tex_obj(ScreenEffect *, u8);
 extern void screen_effect_image_noop(void);
-extern u16 screen_get_efb_height(void);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);

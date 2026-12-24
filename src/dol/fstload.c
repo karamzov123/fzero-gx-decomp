@@ -1,3 +1,5 @@
+#include "dolphin/os/OSArena.h"
+#include "dolphin/os/OSError.h"
 #include "dolphin/os_address.h"
 #include <types.h>
 #include <dolphin/dvd.h>
@@ -25,11 +27,8 @@ s32 DVDGetDriveStatus();
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
                  DVDCBCallback callback);
 
-void OSSetArenaHi(void *newHi);
 
-void OSReport(const char *msg, ...);
 
-void OSSetArenaHi(void *addr);
 
 #include "msl/string.h"
 

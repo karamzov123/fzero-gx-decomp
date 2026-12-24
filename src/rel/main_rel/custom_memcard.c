@@ -1,7 +1,7 @@
+#include "dolphin/os.h"
 #include "game/card_file.h"
 #include "types.h"
 #include "game/memcard_request.h"
-extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"

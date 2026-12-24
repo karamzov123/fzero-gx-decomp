@@ -1,3 +1,4 @@
+#include "game/main_rel/live_camera_types.h"
 #include "game/game_camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
@@ -85,7 +86,6 @@ extern void *car_get_data(s8 index);
 extern f32 camera_update_uphill_blend(GameCamera *camera);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void car_get_pos(s32, void *);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void camera_get_view_preset(GameCamera *camera, CameraOutput *output);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *cam, Vec3 *target, s16 roll);
@@ -116,7 +116,6 @@ extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
-extern void mathutil_mtxA_rigid_inv_tf_vec(void *,void *);
 extern void mathutil_vec_to_euler(void *,void *);
 extern f32 mathutil_euler_to_vec(void *, f32, void *);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -132,7 +131,6 @@ extern s32 mathutil_atan2(f32,f32);
 extern void mathutil_mtxA_from_view_look_at_up(void *,void *,void *);
 extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
 extern int coli_find_nearest_sect(void *, void *);
-extern u32 coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
 extern void camera_blend_goal_move(GameCamera *cam);

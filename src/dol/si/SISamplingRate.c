@@ -1,3 +1,5 @@
+#include "dolphin/vi.h"
+#include "dolphin/os/OSError.h"
 #include <dolphin/si/SIPriv.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/si.h>
@@ -10,9 +12,7 @@ typedef struct XY {
     u8 count;
 } XY;
 
-u32 VIGetTvFormat();
 
-void OSReport(const char *msg, ...);
 
 
 static XY XYNTSC[12] = {

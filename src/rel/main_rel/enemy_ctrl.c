@@ -1,3 +1,4 @@
+#include "dol/mathutil.h"
 #include "minmax.h"
 #include "game/scene_work.h"
 #include "game/main_rel/car_types.h"
@@ -15,7 +16,6 @@
 #include "game/pad.h"
 #include "game/scene_work.h"
 extern GamePad pad_buttons[4];
-extern void mathutil_mtxA_rigid_inv_tf_point(void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"

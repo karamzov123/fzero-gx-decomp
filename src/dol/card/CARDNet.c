@@ -1,7 +1,6 @@
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 
-extern s32 __CARDGetControlBlock(s32 chan, CARDControl **card);
 
 s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback callback);
 

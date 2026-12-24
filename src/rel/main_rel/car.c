@@ -1,3 +1,9 @@
+#include "rel/main_rel/archive.h"
+#include "game/main_rel/live_camera_types.h"
+#include "game/motion_list.h"
+#include "rel/main_rel/screen.h"
+#include "dol/avfile.h"
+#include "dolphin/os/OSArena.h"
 #include "dol/av_model.h"
 #include "game/car_load_entry.h"
 #include "game/emb_projection.h"
@@ -240,21 +246,12 @@ typedef struct {
 extern void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 near_z, f32 far_z);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void get_line_clear(void);
-extern void archive_set_enabled(u32 value);
-extern void archive_set_disc_fallback(u32);
-extern void ArchiveSetCurrent(intptr_t);
-extern s32 archive_load(char *);
-extern void ArchiveFreeARC(s32 value);
-extern void archive_change_dir(void *);
-extern void *archive_load_tpl(void *data);
-extern void *archive_load_tpl_copy(const char *path, void **out_copy, u32 *out_size);
 extern void *coli_get_state(void);
 extern MachineParameterRecord *parts_calc_car_parameters(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
 extern char *parts_get_car_name(s16, s16, s16, char *, s16);
 extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
 extern void parts_set_color_record(MachineRecord *);
-extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
 /* float first: car_update_progress loads t before index */
 #ifdef __MWERKS__
 extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
@@ -289,7 +286,6 @@ extern MachineRecord *game_get_machine_records_ptr(void);
 extern void timer_slot_start(s32);
 extern u32 timer_slot_elapsed_us(s32);
 extern void game_get_race_state(RaceState *);
-extern void motasglist_for_each_key_of_type(void *, s32, void (*callback)(void), void *context);
 extern s32 load_get_file_addr(const char *path);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
@@ -307,7 +303,6 @@ extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
 void car_test_init_cars(Car *cars);
 extern void burner_create_car_burners(void *, void *);
-extern s8 screen_is_wide(void);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 car_is_forced_mid_lod(u8);
@@ -326,7 +321,6 @@ extern void enemy_ctrl_setup_cars(CarBody *);
 extern void EnemyControlMain(void *car);
 extern void enemy_ctrl_apply_ai_output(CarBody *);
 extern struct AvTextureList *mdlload_texture_list(char *);
-extern void av_file_change_dir(const char *path);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
 extern void render_fill_view(void *);
@@ -1815,8 +1809,6 @@ void car_load(CarLoadEntry *entry, void *car) {
 
 /* fzgx:begin car_load_data */
 /* percentage of the arena that *size bytes take */
-extern void *OSGetArenaHi(void);
-extern void *OSGetArenaLo(void);
 
 static f32 car_calc_arena_percent(u32 *size) {
     return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - (u8 *)OSGetArenaLo());

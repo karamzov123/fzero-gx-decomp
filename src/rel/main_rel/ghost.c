@@ -1,3 +1,5 @@
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/car_api.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/os_address.h"
@@ -90,7 +92,6 @@ typedef struct {
 #include "game/game_main.h"
 
 
-extern u32 game_get_race_heap(void);
 void ghost_draw_cars(void);
 extern void bitmap_cache_close(int);
 extern void bitmap_destroy_heap(s32);
@@ -101,17 +102,12 @@ extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
 void ghost_decode_file(void);
 void ghost_set_selected(s32 index);
 void ghost_read_selected(void);
-extern void car_free(void *);
 extern void av_load_free_texture_list(void *);
 extern CarProgress *game_get_goal_record(u8, f32 *, u8 *);
 void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 ghost_unpack_float(const u32 *value);
 extern MachineRecord *game_get_machine_records_ptr(void);
 void ghost_setup_playback(void);
-extern void car_init_load_entry(s8, CarLoadEntry *);
-extern void car_init_load_entry_e(s16, CarLoadEntry *);
-extern void car_init_load_entry_p(s16, CarLoadEntry *);
-extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern void car_load_data(void *, void *, s32);
 extern void burner_free_car_burners(void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
@@ -157,11 +153,8 @@ extern void burner_set_new_burner_brightness(f32);
 extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);
 void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
-extern s32 game_is_paused2(void);
 s32 ghost_pack_float(const void *value);
 u32 ghost_is_spin_attack_sample_due(void);
-extern void * car_get_body(int);
-extern void car_get_model_mtx(int, void *);
 s32 ghost_eval_pos(s32 i, V3 *out);
 s32 ghost_eval_mtx(s32 i, void *mtx);
 s32 ghost_eval_time_diff(s32 idx, s32 *out);
@@ -174,7 +167,6 @@ extern f32 sprite_to_viewport_y(f32);
 extern f32 sprite_to_viewport_x(f32);
 extern void av_material_set_blend_override(s32, s32);
 extern void av_material_reset_blend_override(void);
-extern u8 game_get_lap_count(void);
 void ghost_aram_done(void);
 extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);

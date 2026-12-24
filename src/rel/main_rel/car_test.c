@@ -1,3 +1,4 @@
+#include "rel/main_rel/avline_api.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -37,7 +38,6 @@ typedef struct Line3 {
 extern u32 timer_slot_elapsed_us(u32);
 extern void timer_slot_start(u32);
 extern void objput_draw_model(void *);
-extern void avline_set_line_width(u8);
 extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void car_draw_main_model(Car *, s8, f32);
 extern void car_calc_part_mtxs_from_joints(Car *, Car *);
@@ -70,7 +70,6 @@ typedef struct GXLightObj {
 extern u32 av_system_flags;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void avline_set_blend(s32, s32, s32, s32);
 extern void avline_draw_strip_color(u16 n, Vec3 *pts, GXColor *c);
 extern void av_disp_draw_model(void *);
 extern void light_load_spec(Vec3 *v);

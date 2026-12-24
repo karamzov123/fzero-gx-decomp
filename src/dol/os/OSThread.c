@@ -1,3 +1,5 @@
+#include "dolphin/os/OSContext.h"
+#include "dolphin/os.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
@@ -49,8 +51,6 @@ OSContext *OSGetCurrentContext(void);
 void __OSUnlockAllMutex(OSThread *thread);
 void OSLoadContext(OSContext *context);
 u32 OSSaveContext(OSContext *context);
-void OSSetCurrentContext(OSContext *context);
-void OSClearContext(OSContext *context);
 void OSInitContext(OSContext *context, uintptr_t pc, uintptr_t sp);
 void __OSPromoteThread(OSThread *thread, OSPriority priority);
 

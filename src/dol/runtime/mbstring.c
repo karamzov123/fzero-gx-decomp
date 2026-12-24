@@ -1,9 +1,9 @@
 /* MSL mbstring.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/string.h"
 #include "types.h"
 
 typedef unsigned short wchar_t;
 
-char *strncpy(char *destination, const char *source, unsigned long count);
 int is_utf8_complete(const char *s, size_t n);
 
 int is_utf8_complete(const char *s, size_t n) {

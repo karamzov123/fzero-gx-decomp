@@ -1,3 +1,4 @@
+#include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
 #include "version.h"
 #include <types.h>
@@ -137,7 +138,6 @@ void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 #include "msl/string.h"
-extern void PPCSync(void);
 
 #if VERSION == VERSION_PAL
 void __ARClearInterrupt(void);

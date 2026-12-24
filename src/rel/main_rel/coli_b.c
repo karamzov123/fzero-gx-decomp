@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "minmax.h"
 #include "game/machine_parameters.h"
 #include "game/mode.h"
@@ -165,23 +166,13 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect);
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
 f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch);
 u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 corrections, TrackQuery *ctx, CurveCache *curve_cache);
-void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
 s32 coli_find_nearest_branch(Vec3 *pos);
 int coli_is_sect_range_joined_within(int a, int b, int count, f32 threshold);
-int coli_is_sect_range_joined(int current, int next, int limit);
-int coli_is_sect_range_without_cylinder_change(int a, int b, int c);
 int coli_is_branch_count_monotonic(int first, int second, int count, int no_rise);
-int coli_is_sect_range_without_split(int a, int b, int c);
-int coli_is_sect_range_without_merge(int a, int b, int c);
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *corrections, void *ctx, void *curve_scratch, s32 sect, f32 curve_cache);
-u32 coli_get_trigger_area_flags(void *pos, u32 mask);
-u32 coli_get_draw_area_flags(void *pos, u32 mask);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
-int coli_find_sect_near_start(void *pos, f32 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
-s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
-s32 coli_follow_sect_or_keep(void *point, f32 *ratio, s32 index);
 s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch);
 void coli_draw_no_road(void *self, void *frame, f32 t);

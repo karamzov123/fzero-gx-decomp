@@ -1,3 +1,4 @@
+#include "msl/stdio.h"
 #include "msl/math.h"
 #include "sofdec/sftst.h"
 
@@ -5,8 +6,6 @@
  * deferred inlining, so this file is in the opposite order of the retail code. */
 
 #include "msl/string.h"
-char *strcpy(char *destination, const char *source);
-int sprintf(char *destination, const char *format, ...);
 
 extern int sfadxt_stat; /* sfadxt_stat */
 

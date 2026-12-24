@@ -1,5 +1,9 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "rel/main_rel/mode_api.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/car_api.h"
 #include "game/car_load_entry.h"
 #include "game/rob_motion.h"
 #include "game/scene_models.h"
@@ -29,9 +33,6 @@
 #include "game/game_main.h"
 #include "game/mode.h"
 
-extern void mode_submode_error_init(void);
-extern void mode_submode_noop_main(void);
-extern void mode_submode_noop_exit(void);
 extern void profile_menu_init(void);
 extern void profile_menu_main(void);
 extern void profile_menu_exit(void);
@@ -59,7 +60,6 @@ extern void screen_fade_set_alpha(f32);
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
-extern void sound_scene_begin(void);
 extern void scene_models_load(u32);
 extern void DrawOrdSys(void);
 extern void LightMain(void *context);
@@ -3747,7 +3747,6 @@ ProfileRect profile_scissor_rect;
 
 #if VERSION == VERSION_PAL
 extern void SprBufChg(FontDrawPacket *list, u32 count); /* draws text through this packet list */
-extern void SprBufUnChg(void); /* back to the main module's own packet list */
 #endif
 
 void _prolog(void) {
@@ -3962,7 +3961,6 @@ extern s32 game_progress_is_car_owned(s16);
 
 extern void scene_models_free(u32 index);
 extern s32 load_is_busy(void);
-extern void sound_scene_end(void);
 extern void pad_update(void);
 extern void event_exit(void);
 extern void load_update(void);
@@ -4138,8 +4136,6 @@ void * profile_rob_preload_done_callback(void) {
 }
 
 /* advances a pending mode change or screen transition; nonzero while one is still running */
-extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(CarLoadEntry *, void *);
 
 /* loads machine index into its table entry and draws it once with its default parameters */
 static void profileLoadMachine(s16 index) {
@@ -4177,7 +4173,6 @@ static void profile_list_pilots(void) {
 
 #include "game/sound_streams.h"
 extern void ProfileMenuDisp(void *context);
-extern void sound_bgm_play(void *h, u8 track);
 extern u32 profile_cleared_u32;
 
 void profile_menu_init(void) {
@@ -4319,11 +4314,7 @@ extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
-extern s32 car_load_from_archive(s32, s32, s32, void *);
-extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
-extern void car_init_common_textures(void *);
-extern void sound_play_pilot_theme(u8 pilot);
 
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
@@ -4603,7 +4594,6 @@ void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 #include "rel/profile/profile_shared.h"
 
 extern s16 sels_get_partner_num(s16);
-extern void car_free_with_archive(s32, void *);
 
 /* frees the robs of the pilot and the partners and removes their display tasks */
 static inline void profile_free_robs(s16 idx) {
@@ -4735,10 +4725,7 @@ s16 profile_update_driver(void) {
 extern u32 profile_cleared_u32;
 extern s32 profile_next_submode;
 extern void MachineProfileDisp(void *context);
-extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
-extern void car_init_common_textures(void *);
 
 void profile_machine_init(void) {
     event_set_manager(profile_disp_event_manager);

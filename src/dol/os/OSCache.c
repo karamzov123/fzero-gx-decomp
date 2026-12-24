@@ -1,3 +1,4 @@
+#include "dolphin/os/OSError.h"
 #include <dolphin/os.h>
 #include "ppc_intrinsics.h"
 #include <dolphin/base/PPCArch.h>
@@ -5,7 +6,6 @@
 #include <dolphin/os/OSError.h>
 
 
-void OSReport(const char *msg, ...);
 void DBPrintf(char *format, ...);
 OSErrorHandler OSSetErrorHandler(OSError code, OSErrorHandler handler);
 

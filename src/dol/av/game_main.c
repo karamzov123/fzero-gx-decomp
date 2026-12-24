@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dol/gx_state_cache.h"
 #include "dolphin/os_address.h"
 #include "dol/lg.h"
 #include "dolphin/gx/GXStruct.h"
@@ -50,7 +51,6 @@ extern void av_frame_init(void);
 extern void av_frame_set_buffer_hold(s32);
 extern void av_system_set_single_frame_buffer(u32);
 extern void gxutil_set_perspective(f32, f32, f32, f32);
-extern void gx_cache_set_z_comp_loc(u8 beforeTexture);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void GXSetDstAlpha(u8 enable, u8 alpha);
 extern void render_clear_screen_black(void);
@@ -85,8 +85,6 @@ extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXCopyDisp(void* dest, u8 clear);
-extern void gx_cache_set_disp_copy_src(u32, u32, u32, u32);
-extern void gx_cache_set_disp_copy_dst(s32, u32);
 
 void game_main_init_render_mode(void);
 void game_main_adjust_for_60hz(void);

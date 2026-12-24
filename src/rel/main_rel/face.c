@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -36,7 +37,6 @@ extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void face_restore_heap(void);
-extern s16 game_get_submode(void);
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
@@ -322,7 +322,6 @@ void face_preload(u8 *racer_colors) {
 
 
 extern u8 face_get_rank(u32);
-extern u32 game_get_player_at_rank(u8);
 extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
@@ -714,7 +713,6 @@ extern void frustum_restore(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
-extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void GXCopyTex(void* dest, u8 clear);

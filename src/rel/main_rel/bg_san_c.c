@@ -1,3 +1,9 @@
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/game_api.h"
+#include "game/main_rel/live_camera_types.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/course_data.h"
 #include "game/main_rel/car_progress.h"
@@ -18,12 +24,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
-extern void background_update_common(void);
-extern void background_draw_common(void);
-extern void background_init_common(void);
-extern u32 background_get_view_count_mask(void);
-extern s16 stage_get_course_id(void);
-extern s16 game_get_submode(void);
 
 typedef struct BgPorTrailNode {
     OrdTblNode node;
@@ -262,12 +262,9 @@ Vec3 bg_por_last_car_pos[4];
 s32 bg_por_last_car = -1;
 #include "mathutil_data.h"
 
-extern void car_get_pos(s32, Vec3 *);
 extern s32 camera_is_live_course_shot(void);
 extern s32 camera_is_free_active(void);
 extern u32 camera_get_current_view_flags(void);
-extern u32 car_get_flags(s32);
-extern u32 coli_get_draw_area_flags(Vec3 *, s32);
 extern CarProgress *car_get_progress(s32);
 
 extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);

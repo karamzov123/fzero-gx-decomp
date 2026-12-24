@@ -1,3 +1,5 @@
+#include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSContext.h"
 #include <dolphin/exi/EXIPriv.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/exi.h>
@@ -211,7 +213,6 @@ EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
 /* --- dol/__EXIProbe.c --- */
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
-OSTime OSGetTime(void);
 
 AT_EXTERN s32 __EXIProbeStartTime[2] AT_ADDRESS(FZGX_ADDR___EXIProbeStartTime);
 
@@ -404,7 +405,6 @@ BOOL EXIDeselect(s32 chan) {
 }
 
 /* --- dol/EXIIntrruptHandler.c --- */
-void OSSetCurrentContext(OSContext *context);
 
 void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     s32 chan;
@@ -425,7 +425,6 @@ void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 /* --- dol/TCIntrruptHandler.c --- */
-void OSSetCurrentContext(OSContext *context);
 
 void TCIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext exceptionContext;
@@ -449,7 +448,6 @@ void TCIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 /* --- dol/EXTIntrruptHandler.c --- */
-void OSSetCurrentContext(OSContext *context);
 
 void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     s32 chan;

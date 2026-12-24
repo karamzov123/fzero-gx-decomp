@@ -1,3 +1,4 @@
+#include "dol/avfile.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/main_rel/car_types.h"
@@ -183,7 +184,6 @@ extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
 extern u8 * coli_get_state(void);
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
-extern void av_file_change_dir(const char *path);
 extern s32 background_register_start_model(s32 rule_index, void **entry);
 extern void objput_draw_model_culled_mtxA(AvModelCullView *);
 extern void av_disp_draw_model(JointModel *);

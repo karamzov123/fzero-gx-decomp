@@ -1,9 +1,9 @@
+#include "dolphin/os/OSTime.h"
+#include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 #include "types.h"
 
-OSTime OSGetTime(void);
-CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
