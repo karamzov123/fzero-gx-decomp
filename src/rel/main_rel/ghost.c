@@ -143,12 +143,6 @@ typedef struct {
 } GhostRecord;
 #include "game/marker_matrix.h"
 typedef struct {
-u8 pad0[0x24];
-u8 min;
-u8 sec;
-u16 ms;
-} GhostRecordTimeView;
-typedef struct {
 u8 frame_delta;
 u8 lap;
 u8 pitch;
@@ -2977,8 +2971,8 @@ void ghost_calc_finish(void)
     s16 roll;
     u8 destroy_count;
     CarProgress *goal_record;
-    GhostRecordTimeView *rec;
-    GhostRecordTimeView **recs;
+    StoryRecord *rec;
+    StoryRecord **recs;
     s16 *body;
     u32 ptime;
     u32 rtime;
@@ -3003,8 +2997,8 @@ void ghost_calc_finish(void)
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
-                    rec = (GhostRecordTimeView *)ghost_records[0];
-                    if (ptime >= (rec->min * 60000 + rec->sec * 1000 + rec->ms) ) {
+                    rec = (StoryRecord *)ghost_records[0];
+                    if (ptime >= (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ) {
                         ghost_result = 3;
                     } else {
                         ghost_result = 1;
@@ -3020,10 +3014,10 @@ void ghost_calc_finish(void)
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                     count = ghost_count;
                     ghost_result = 1;
-                    recs = (GhostRecordTimeView **)ghost_records;
+                    recs = (StoryRecord **)ghost_records;
                     for (j = 0; j < count; j++) {
                         rec = recs[j];
-                        if (ptime >= (rec->min * 60000 + rec->sec * 1000 + rec->ms) ) {
+                        if (ptime >= (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ) {
                             ghost_result = 3;
                         }
                     }
@@ -3037,15 +3031,15 @@ void ghost_calc_finish(void)
                 goal_record = game_get_goal_record(0, &speed, &destroy_count);
                 ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                 if ((s32)ghost_last_is_own_run != 0) {
-                    recs = (GhostRecordTimeView **)ghost_records;
+                    recs = (StoryRecord **)ghost_records;
                     recs += ghost_count;
                     rec = recs[-2];
-                    rtime = (rec->min * 60000 + rec->sec * 1000 + rec->ms) ;
+                    rtime = (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ;
                 } else {
-                    recs = (GhostRecordTimeView **)ghost_records;
+                    recs = (StoryRecord **)ghost_records;
                     recs += ghost_count;
                     rec = recs[-1];
-                    rtime = (rec->min * 60000 + rec->sec * 1000 + rec->ms) ;
+                    rtime = (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ;
                 }
                 if (rtime > ptime) {
                     ghost_staff_result = 1;

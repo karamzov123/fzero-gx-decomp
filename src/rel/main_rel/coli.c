@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/course_data.h"
 #include "dolphin/gx/GXStruct.h"
@@ -239,12 +240,7 @@ typedef struct {
 } OpenCylinderNode;
 
 
-/* coli_calc_point_lineseg_distance */
-struct LinesegPoint { u8 pad_0[8]; f32 z; };
-
 struct LinesegStart { u32 x; u32 y; u32 z; };
-
-struct LinesegEnd { u8 pad_0[8]; f32 z; };
 
 struct LinesegClosest { u32 x; u32 y; u32 z; };
 
@@ -378,7 +374,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
 void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(void *pos, u32 mask);
-f32 coli_calc_point_lineseg_distance(struct LinesegPoint *point, struct LinesegStart *start, struct LinesegEnd *end, struct LinesegClosest *closest);
+f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, Vec3f *end, struct LinesegClosest *closest);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 f32 coli_get_road_width(CarProgress *self, f32 *out_ratio);
 void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
@@ -4968,7 +4964,7 @@ static inline BOOL coli_point_lineseg_is_finite(f32 v) {
  return (*(u32 *)&v & 0x7f800000) != 0x7f800000;
 }
 
-f32 coli_calc_point_lineseg_distance(struct LinesegPoint *point, struct LinesegStart *start, struct LinesegEnd *end, struct LinesegClosest *closest) {
+f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, Vec3f *end, struct LinesegClosest *closest) {
  f32 t;
  Vec3 d, a, b;
  f32 l, m;

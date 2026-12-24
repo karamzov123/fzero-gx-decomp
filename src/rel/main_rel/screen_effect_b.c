@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "dolphin/gx/GXPriv.h"
 #include "game/fog_channel.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -53,28 +54,6 @@ typedef struct { u8 head_and_flags[8]; u32 center_x,center_y,center_z; f32 radiu
 
 typedef ObjputModelView ScreenEffectModelView;
 
-typedef struct CourseMapTexObj {
-    u32 flags;
-    u8 pad_04[4];
-    u32 dimensions;
-    u32 texture_address;
-    u8 pad_10[4];
-    u32 format;
-    u8 pad_18[7];
-    u8 texture_flags;
-} CourseMapTexObj;
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct {
     u32 flags;
     s32 count;
@@ -127,7 +106,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 extern void sprite_add_mask(const FontDrawPacket *src);
 extern void sprite_use_mask(void *obj);
-extern void GXGetTexObjAll(const CourseMapTexObj *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
+extern void GXGetTexObjAll(const GXTexObjAllView *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
 extern f32 mathutil_set_screen_size(f32 width, f32 height);
 #include "mathutil_data.h"
@@ -602,7 +581,7 @@ void stage_draw_course_map_image(s32 large) {
     }
 
     if (stage_course_map_model->textureCount > 1) {
-        GXGetTexObjAll((const CourseMapTexObj *)(stage_course_map_model->textureObjects + 0x20),
+        GXGetTexObjAll((const GXTexObjAllView *)(stage_course_map_model->textureObjects + 0x20),
                     &texture2, &width, &height, &format, &unused14, &unused10, &flag);
         texture2 += 0x80000000;
         packet2 = sprite_default_packet;
@@ -616,7 +595,7 @@ void stage_draw_course_map_image(s32 large) {
         packet2.pixels = (void *)(uintptr_t)texture2;
     }
 
-    GXGetTexObjAll((const CourseMapTexObj *)stage_course_map_model->textureObjects,
+    GXGetTexObjAll((const GXTexObjAllView *)stage_course_map_model->textureObjects,
                 &texture, &width, &height, &format, &unused14, &unused10, &flag);
     texture += 0x80000000;
     packet = sprite_default_packet;

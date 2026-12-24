@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "game/main_rel/car_progress.h"
 #include "version.h"
 #include "game/scene_models.h"
@@ -109,9 +110,8 @@ void bg_por_noop(void) {
 }
 
 typedef struct BgPorTrailPoint { Vec3 pos; f32 tex_t; } BgPorTrailPoint;
-typedef struct Src { u8 pad[0xc]; Vec3 pos; } Src;
 typedef struct BgPorShipTrail {
-    Src *src;
+    CourseObject *src;
     Vec3 pos;
     s32 age;
     f32 alpha;
@@ -131,7 +131,7 @@ void bg_por_init_ship_trails(Obj *obj) {
     if (camera_get_view_count() < 2) {
         f32 one;
         f32 zero;
-        Src *s;
+        CourseObject *s;
         s32 n;
         zero = 0.0f;
         one = 1.0f;
@@ -238,17 +238,7 @@ typedef struct {
 } BgPorRibbon;
 
 typedef struct {
-    u32 flags;
-    u8 pad_4[0x8];
-    Vec3 pos;
-    s16 rot_x;
-    s16 rot_y;
-    s16 rot_z;
-    f32 scale;
-} BgPorShipObject;
-
-typedef struct {
-    BgPorShipObject *source;
+    CourseObject *source;
     Vec3 pos;
     s32 age;
     u8 pad_14[4];
@@ -261,7 +251,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     BgPorRibbon *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
-    BgPorShipObject *source;
+    CourseObject *source;
     BgPorRibbon *trail;
     Vec3 vecs[2];
     f32 dist;
@@ -302,7 +292,7 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     mathutil_mtxA_rotate_y(source->rot_y);
     mathutil_mtxA_rotate_x(source->rot_x);
     rise = 25.0f;
-    rise *= source->scale;
+    rise *= source->scale.x;
     {
         Vec3 offset = {0.0f, 0.0f, 0.0f};
         offset.y = rise;

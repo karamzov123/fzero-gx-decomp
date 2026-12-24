@@ -1,3 +1,4 @@
+#include "game/card_file.h"
 #include "types.h"
 #include "game/memcard_request.h"
 extern void OSTicksToCalendarTime(s64 ticks, void *td);
@@ -11,14 +12,6 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "rel/main_rel/memcard_api.h"
 
 extern void memcard_start_request(u8, u8, MemcardRequest *);
-
-typedef struct {
-    u8 pad_00[0x24];
-    u32 size;
-    u32 time;
-    void *info;
-} MemcardEntry;
-
 
 typedef struct {
     void *buffer;
@@ -72,7 +65,7 @@ u32 custom_memcard_disp_event_id;
 u32 custom_memcard_last_slot;
 u8 s_cm_flag_30;
 char custom_memcard_comment[0x10C];
-MemcardEntry custom_memcard_entries[128];
+McFile custom_memcard_entries[128];
 u8 custom_memcard_garage_loading;
 CustomMemcardAsync custom_memcard_garage_buffer;
 
@@ -295,8 +288,8 @@ void custom_memcard_list_load_init(void) {
 
 void custom_memcard_list_load_process(void) {
     u32 i;
-    MemcardEntry *card;
-    MemcardEntry *entry;
+    McFile *card;
+    McFile *entry;
     s32 result;
 
     if (memcard_get_busy_slots() == 0) {
