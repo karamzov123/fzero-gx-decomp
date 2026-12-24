@@ -147,7 +147,7 @@ u16 rob_find_eye_motion_id(void *context, const char *name);
 u16 rob_find_acce_motion_id(void *context, const char *name);
 u16 rob_find_acce_motion_id_by_index(Rob *rob, const char *name, s32 index);
 u16 rob_find_lip_motion_id(void *context, const char *name);
-void rob_draw_floor_grid(void *context);
+void rob_draw_floor_grid(Rob *rob);
 void rob_test_focus_camera(Rob *rob);
 s32 rob_find_motasglist_item(MotaList *list, s32 track_index, const char *name);
 void rob_update_talk(Rob *rob);
@@ -3854,8 +3854,7 @@ u16 rob_find_lip_motion_id(void *context, const char *name) {
 const f32 rob_pad_1 = -1.0f;
 #include "dolphin/GXVert.h"
 
-void rob_draw_floor_grid(void *context) {
-    Rob *rob = context;
+void rob_draw_floor_grid(Rob *rob) {
     GXColor grid_mat_color = {0x40, 0x40, 0x60, 0x80};
     GXColor grid_amb_color = {0x00, 0x00, 0x00, 0x00};
     s32 pass;
