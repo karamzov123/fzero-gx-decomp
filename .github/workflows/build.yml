@@ -26,7 +26,7 @@ jobs:
         python3 configure.py --version GFZE01
         # The boot texture only needs an array initializer for syntax checking.
         mkdir -p "$RUNNER_TEMP/assets"
-        echo 0 > "$RUNNER_TEMP/assets/lbl_80095EC0.inc"
+        echo 0 > "$RUNNER_TEMP/assets/boot_picture_image.inc"
         find src -type f -name '*.c' -exec gcc -std=c11 -fsyntax-only \
           -DBUILD_VERSION=0 -DVERSION_GFZE01 -Iinclude -Ibuild/GFZE01/include -I"$RUNNER_TEMP" {} +
 
