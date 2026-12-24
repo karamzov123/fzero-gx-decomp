@@ -3031,25 +3031,22 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
 #include "rel/main_rel/phys.h"
 
 
-void phys_print_info_at_obj(void *base, Cb print) {
-    struct {
-        f32 values[2];
-        u32 pad[2];
-    } locals;
-
-    mathutil_mtxA_from_mtxB(base, print);
-    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)base)->pos, locals.values, get_perspective_tan());
-    phys_print_info(base, locals.values[0], locals.values[1], print);
-}
-
-/* fzgx-tu: phys_print_flags_at_obj */
-#include "game/main_rel/phys_types.h"
 typedef struct {
     f32 screen_x;
     f32 screen_y;
     f32 view_z;
 } Out;
 
+void phys_print_info_at_obj(void *base, Cb print) {
+    Out out;
+
+    mathutil_mtxA_from_mtxB(base, print);
+    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)base)->pos, &out.screen_x, get_perspective_tan());
+    phys_print_info(base, out.screen_x, out.screen_y, print);
+}
+
+/* fzgx-tu: phys_print_flags_at_obj */
+#include "game/main_rel/phys_types.h"
 
 /* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
  * strength-reduced table pointer, which an inlined function's counter gets and a local of phys_print_flags_at_obj does not. */

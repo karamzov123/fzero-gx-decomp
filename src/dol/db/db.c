@@ -35,11 +35,10 @@ extern void PPCHalt(void);
 void OSReport(const char *msg, ...);
 
 void __DBExceptionDestinationAux(void) {
-    u32 context = *(u32 *)0xc0; /* fzgx-allow: A2 zero-page context pointer */
-    void *exception_context = (void *)(context + 0x80000000);
-    u8 pad[1] __attribute__((aligned(8)));
+    u32 *contextAddr = (u32 *)0xC0; /* fzgx-allow: A2 zero-page context pointer */
+    void *exception_context = (void *)(*contextAddr + 0x80000000);
 
-    OSReport(db_str_exception_destination, context);
+    OSReport(db_str_exception_destination);
     OSDumpContext(exception_context);
     PPCHalt();
 }

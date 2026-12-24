@@ -45,16 +45,7 @@ extern void *mdlload_texture_list(const char *name);
 enum { PART_BODY, PART_COCKPIT, PART_BOOSTER };
 #define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
 
-/* One part on the customize list. The sort functions below and their names (default, points, performance, weight)
- * tell the fields. */
-typedef struct {
-    s16 id;
-    s16 kind;
-    f32 weight; /* 0 in the tables; parts_get_info takes it from the part's figures */
-    s16 grade;
-    s16 cost;
-    u32 flags;
-} PartInfo;
+#include "game/part_info.h"
 
 /* The last 20 machine names made, with the part code and language of each. */
 typedef struct {

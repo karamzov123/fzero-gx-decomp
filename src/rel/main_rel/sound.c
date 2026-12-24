@@ -253,7 +253,7 @@ extern void game_get_race_state(RaceState *);
 extern u32 game_get_player_count(void);
 extern u32 car_get_surface_flags(int index);
 extern f32 car_get_speed(s32 index);
-extern void parts_get_info(s16 part, void *out);
+#include "game/part_info.h"
 extern void *car_get_body(s32 index);
 extern void sound_stop_car_loop_sounds(void);
 extern s32 SndGetBankVolume(u32 bankIndex, s32 command);
@@ -2746,7 +2746,7 @@ const u32 sound_custom_car_boost_se[5] __attribute__((aligned(4))) = {
     0xA9082D00U, 0xA9082C00U, 0xA9082B00U, 0xA9082A00U, 0xA9082900U
 };
 void sound_play_car_boost_se(s32 car, s32 use_common_se) {
-    s16 local[8];
+    PartInfo info;
     u8 *entry;
     s8 i;
 
@@ -2765,8 +2765,8 @@ void sound_play_car_boost_se(s32 car, s32 use_common_se) {
                     u32 snd;
                     s16 half;
                     data = (SoundCarParts *)car_find_data_by_kind(car_get_kind(car))->parts;
-                    parts_get_info(data->booster_part, local);
-                    half = (local[4] >> 1);
+                    parts_get_info(data->booster_part, &info);
+                    half = info.grade >> 1;
                     snd = sound_custom_car_boost_se[half];
                     if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                         SndSendCommand(snd);
