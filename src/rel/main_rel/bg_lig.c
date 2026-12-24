@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
@@ -109,9 +110,8 @@ struct HeapBlock *prev;
 struct HeapBlock *next;
 u32 size;
 } HeapBlock;
-typedef struct HeapView { f32 x, y, z; } HeapView;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
-void bg_lig_draw_heap_map(s32 heap, HeapView *pos, f32 width, f32 height) {
+void bg_lig_draw_heap_map(s32 heap, Vec3 *pos, f32 width, f32 height) {
     HeapBlock *head;
     uintptr_t lo;
     uintptr_t hi;

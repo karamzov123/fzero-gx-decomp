@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/game_progress.h"
 #include "dolphin/gx/GXStruct.h"
@@ -182,18 +183,12 @@ typedef struct {
 typedef void (*HudSplitDrawFunc)(s32, s32, s32);
 typedef struct HudSplitDrawFuncs { HudSplitDrawFunc f[6]; } HudSplitDrawFuncs;
 
-/* _prologue */
-typedef struct HudSplitVec {
-f32 x;
-f32 y;
-f32 z;
-} HudSplitVec;
 
 /* _prologue */
-typedef struct HudSplitViewOffsets { HudSplitVec v[3][4]; } HudSplitViewOffsets;
+typedef struct HudSplitViewOffsets { Vec3 v[3][4]; } HudSplitViewOffsets;
 
 /* _prologue */
-typedef struct HudSplitItemPositions { HudSplitVec v[3][6]; } HudSplitItemPositions;
+typedef struct HudSplitItemPositions { Vec3 v[3][6]; } HudSplitItemPositions;
 
 /* _prologue */
 typedef struct HudSplitItemAnchors { s32 v[6]; } HudSplitItemAnchors;
@@ -316,12 +311,6 @@ struct HudCourseMapMarkFade { s32 frames; u32 unused_word; };
 /* _prologue */
 typedef Vec3 HudWorldPos;
 
-/* _prologue */
-typedef struct {
-f32 x;
-f32 y;
-f32 z;
-} HudScreenPos;
 
 
 /* _prologue */
@@ -471,7 +460,7 @@ extern EnemyCtrlFace *face_get_entry(s32);
 extern s32 face_is_players_only(void);
 extern u8 face_get_entry_count(void);
 extern FaceListEntry *face_find_by_rank(s32 player);
-extern void mathutil_mtxA_project_to_screen(HudWorldPos *, HudScreenPos *, f32);
+extern void mathutil_mtxA_project_to_screen(HudWorldPos *, Vec3 *, f32);
 extern f64 pow(f64, f64);
 
 
@@ -772,10 +761,10 @@ void hud_draw_view_split(void) {
     HudSplitItemPositions positions = hud_split_item_positions;
     HudSplitItemAnchors values = hud_split_item_anchors;
     s32 idx;
-    HudSplitVec *pos;
+    Vec3 *pos;
     s32 *val;
     HudSplitDrawFunc *fn;
-    HudSplitVec *off;
+    Vec3 *off;
     s32 row;
     s32 i;
     f32 x;
@@ -784,7 +773,7 @@ void hud_draw_view_split(void) {
     car_index = camera_get_current_view_car();
     idx = ((s32)camera_get_current_view());
     if (car_index == -1 || car_index < 0) {
-        HudSplitVec *v = &offsets.v[2][idx];
+        Vec3 *v = &offsets.v[2][idx];
         if (camera_get_3p_layout() == 3) {
             hud_draw_live_icon((s32)v->x, (s32)v->y);
         }
@@ -3527,8 +3516,8 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
     f32 marker_x;
     u32 ghost_index;
     FontDrawPacket packet;
-    HudScreenPos mark_screen_pos;
-    HudScreenPos ghost_screen_pos;
+    Vec3 mark_screen_pos;
+    Vec3 ghost_screen_pos;
     HudWorldPos *point;
     f32 phase;
     f32 tan_half_fov;

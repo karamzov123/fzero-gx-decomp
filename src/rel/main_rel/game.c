@@ -228,10 +228,6 @@ typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 /* game_fail_result_exit */
 
 
-/* game_over_main */
-typedef struct {
-    f32 x, y, z;
-} GameVec;
 
 /* game_pilotpoint_main */
 
@@ -491,7 +487,7 @@ extern void FaceDisp(void *context);
 extern u32 face_get_heap(void);
 extern void reset_exec(void);
 extern void reset_force(void);
-extern void fix_camera_set_pose(GameVec *, GameVec *, GameVec *);
+extern void fix_camera_set_pose(Vec3 *, Vec3 *, Vec3 *);
 extern void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 extern void ghost_free(void);
 extern void ghost_setup_race(s32);
@@ -7371,9 +7367,9 @@ void game_over_init(void) {
 void game_over_main(void)
 {
     FontDrawPacket packet;
-    GameVec eye;
-    GameVec at;
-    GameVec up;
+    Vec3 eye;
+    Vec3 at;
+    Vec3 up;
     f32 t;
 
     burner_reset_all();

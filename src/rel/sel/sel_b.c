@@ -282,10 +282,6 @@ typedef struct SelSameCarGroup {
     s16 count;
 } SelSameCarGroup;
 /* sel_disp_car_map_view */
-typedef struct SelVec {
-    f32 x, y, z;
-} SelVec;
-/* sel_disp_car_map_view */
 /* sel_car_map_view_callback */
 typedef struct {
     f32 x;
@@ -2859,7 +2855,7 @@ void sel_disp_car_cursors(void) {
         }
         {
             s64 res;
-            SelVec pos;
+            Vec3 pos;
             struct {
                 f32 x, y;
             } scale;
@@ -2966,7 +2962,7 @@ void sel_disp_car_cursors(void) {
 void sel_disp_car_map_view(void) {
     RaceSelect *state = &race_select;
     FontDrawPacket packet;
-    SelVec pos = {0.0f, -20.0f, 0.0f};
+    Vec3 pos = {0.0f, -20.0f, 0.0f};
     s64 result;
     f32 offset;
 

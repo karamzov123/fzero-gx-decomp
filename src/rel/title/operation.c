@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/vec3.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/machine_record.h"
@@ -73,9 +74,6 @@ typedef struct {
     f32 m[3][4];
 } OpMtx;
 
-typedef struct {
-    f32 x, y, z;
-} OpVec;
 
 typedef struct {
     u8 pad[0x484];
@@ -141,7 +139,7 @@ extern void camera_reset_first_view(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void screen_fade_set_alpha(f32);
-extern void mathutil_quat_from_two_vecs(f32 *, OpVec *, OpVec *);
+extern void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *);
 #if VERSION == VERSION_JPN
 extern void GXSetProjectionv(f32 *);
 #else
@@ -1243,7 +1241,7 @@ void operation_watch_main(void) {
     RaceState work;
     OpMtx place_mtx, aim_mtx;
     LightDef light;
-    OpVec view_axis, model_dir;
+    Vec3 view_axis, model_dir;
     f32 quat[4];
     void *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
@@ -1376,11 +1374,11 @@ void operation_watch_main(void) {
     save_perspective();
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     {
-        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        static const Vec3 view_axis_init = {0.0f, 0.0f, 1.0f};
         view_axis = view_axis_init;
     }
     {
-        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        Vec3 new_dir = {0.0f, 0.0f, 0.01f};
         new_dir.x = -200.0f * scale;
         new_dir.y = 120.0f * scale;
         model_dir = new_dir;
@@ -1411,11 +1409,11 @@ void operation_watch_main(void) {
     if (model4) objput_draw_model_immediate(model4);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     {
-        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        static const Vec3 view_axis_init = {0.0f, 0.0f, 1.0f};
         view_axis = view_axis_init;
     }
     {
-        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        Vec3 new_dir = {0.0f, 0.0f, 0.01f};
         new_dir.x = -200.0f * scale;
         new_dir.y = -20.0f * scale;
         model_dir = new_dir;

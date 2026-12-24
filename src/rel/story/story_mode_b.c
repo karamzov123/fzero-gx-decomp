@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "game/main_rel/cpu_driver.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
@@ -72,10 +73,9 @@ s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
 s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
-typedef struct { f32 x,y,z; } ActionVec;
 typedef struct {
     u32 flags; s16 index; s16 kind; f32 mass,grip_limit,grip_factor,steer_torque;
-    u8 pad18[0x7c]; ActionVec momentum,angular_momentum; u8 padac[0xd0];
+    u8 pad18[0x7c]; Vec3 momentum,angular_momentum; u8 padac[0xd0];
     f32 speed; f32 air_pitch; f32 energy; u8 pad188[0x98];
     f32 accel_power,engine_speed,boost_thrust,top_speed_factor; u8 pad230[0xc]; f32 engine_speed_loss;
     u8 pad240[0x244]; CpuDriver *cpu_driver; u8 pad488[0x14]; void *progress;
@@ -977,7 +977,7 @@ for(i=first;i<=end;i++) {
         ActionCar *car;
         u32 flags;
         f32 result;
-        ActionVec pos;
+        Vec3 pos;
         s32 entry;
         index=(s32)trigger->first_operand;
         car=(ActionCar *)car_get_body(index);
@@ -1020,8 +1020,8 @@ for(i=first;i<=end;i++) {
         break;
     case 16: {
         ActionCar *car=(ActionCar *)car_get_body((s32)trigger->first_operand);
-        ActionVec a=car->momentum;
-        ActionVec b=car->angular_momentum;
+        Vec3 a=car->momentum;
+        Vec3 b=car->angular_momentum;
         f32 x=car->engine_speed;
         f32 y=car->speed;
         car_phys_crash(car);

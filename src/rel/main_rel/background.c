@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
@@ -91,9 +92,6 @@ typedef struct {
 } JointModel;
 
 
-typedef struct {
-    f32 x, y, z;
-} Vec;
 
 typedef struct {
     f32 x;
@@ -1076,7 +1074,7 @@ BackgroundViewLod background_view_lods[37] = {
     {0, 1, 1000.0f, 2000.0f},
 };
 
-Vec background_last_car_pos[4];
+Vec3 background_last_car_pos[4];
 u32 background_last_draw_areas[4];
 u32 background_tex_size;
 u32 background_vtx_num;
@@ -1092,9 +1090,9 @@ static inline void srand(u32 seed)
     game_rand_seed = seed ^ 0xCAE87FB5;
 }
 
-static inline Vec vec_zero(void)
+static inline Vec3 vec_zero(void)
 {
-    Vec v = {0.0f, 0.0f, 0.0f};
+    Vec3 v = {0.0f, 0.0f, 0.0f};
     return v;
 }
 
@@ -2739,8 +2737,8 @@ void background_draw_start_grid(void) {
     };
     /* REVIEW NOTE: these three locals are inferred from the unread initialisers at .rodata 0x4264 (a green, two zero points). */
     GXColor color = {0, 255, 0, 255};
-    Vec start = {0.0f, 0.0f, 0.0f};
-    Vec end = {0.0f, 0.0f, 0.0f};
+    Vec3 start = {0.0f, 0.0f, 0.0f};
+    Vec3 end = {0.0f, 0.0f, 0.0f};
     f32 v[3];
     f32 arr[30];
     s16 angle;

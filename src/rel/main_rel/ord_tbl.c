@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "types.h"
 #include "dol/mathutil.h"
 #include "dolphin/types.h"
@@ -10,9 +11,6 @@
 
 
 
-typedef struct {
-    f32 x, y, z;
-} OrdTblVec;
 
 /* The game's shared work block; only the fields this TU uses are named. */
 
@@ -103,8 +101,8 @@ OrdTblNode *ord_tbl_get_entry(s32 index) {
 }
 
 /* Returns the entry for the view depth of pos (SMB1 ord_tbl_get_entry_for_pos). */
-OrdTblNode *ord_tbl_get_entry_for_pos(OrdTblVec *pos) {
-    OrdTblVec posView;
+OrdTblNode *ord_tbl_get_entry_for_pos(Vec3 *pos) {
+    Vec3 posView;
     f32 x, y, z;
     f32 minDepth;
     f32 depth;

@@ -33,9 +33,6 @@ typedef struct {
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-typedef struct {
-    f32 x, y, z;
-} TagPos;
 
 typedef struct {
     u8 next[4];
@@ -642,7 +639,7 @@ void check_draw_tag_text(DisplayData *tag)
     f32 scale;
     f32 depth;
     f32 size;
-    TagPos vec;
+    Vec3 vec;
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(0x140);
     scale = get_perspective_tan();

@@ -1211,7 +1211,6 @@ void Starter(void *countdown) {
 #include "dolphin/types.h"
 #include "dolphin/GXVert.h"
 
-typedef struct { f32 x, y, z; } Vec;
 
 #include "game/game_main.h"
 
@@ -1222,7 +1221,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
-    Vec pos;            /* 0x00 (0) */
+    Vec3 pos;            /* 0x00 (0) */
     u8 pad_0C[0x3C];
     u8 mtx[0x30];       /* 0x48 (72) */
     f32 angle;          /* 0x78 (120) */
@@ -1241,14 +1240,14 @@ enum {
 };
 
 void StarterDisp(void *context) {
-    Vec *vertices;
+    Vec3 *vertices;
     StarterBoxFace *face;
     AvModelArchive **models;
     StarterState *state;
     s32 is_four_view;
     s32 pass;
     s32 i;
-    Vec loc[4];
+    Vec3 loc[4];
 
     state = (StarterState *)((u8 *)starter_states + camera_get_current_view() * 136);
     is_four_view = 0;
@@ -1272,7 +1271,7 @@ void StarterDisp(void *context) {
     gx_cache_set_cull_mode(1);
     for (i = 0; i < 6; i++) {
         face = &starter_box_faces[i];
-        vertices = (Vec *)starter_box_vertices;
+        vertices = (Vec3 *)starter_box_vertices;
         loc[0] = vertices[face->vtx[0]];
         loc[1] = vertices[face->vtx[1]];
         loc[2] = vertices[face->vtx[2]];

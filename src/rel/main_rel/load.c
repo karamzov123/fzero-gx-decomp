@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "game/load_handle.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
@@ -1085,16 +1086,13 @@ u32 load_calc_locked_size(void) {
 
 #include "dolphin/GXVert.h"
 
-typedef struct Pos {
-    f32 x, y, z;
-} Pos;
 
 static inline void load_put_pos(f32 x, f32 y, f32 z) {
     GXPosition3f32(x, y, z);
 }
 
 /* Draws the ARAM map: the whole range, the free range and one bar per slot coloured by its flags. */
-void load_draw_aram_map(Pos *pos, f32 width, f32 height) {
+void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
     LoadSlot *slot;
     s32 i;
     s32 draw;

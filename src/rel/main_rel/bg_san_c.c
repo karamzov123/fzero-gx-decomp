@@ -108,12 +108,11 @@ void bg_por_draw(void) {
 void bg_por_noop(void) {
 }
 
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct BgPorTrailPoint { V3 pos; f32 tex_t; } BgPorTrailPoint;
-typedef struct Src { u8 pad[0xc]; V3 pos; } Src;
+typedef struct BgPorTrailPoint { Vec3 pos; f32 tex_t; } BgPorTrailPoint;
+typedef struct Src { u8 pad[0xc]; Vec3 pos; } Src;
 typedef struct BgPorShipTrail {
     Src *src;
-    V3 pos;
+    Vec3 pos;
     s32 age;
     f32 alpha;
     s16 head;
@@ -225,12 +224,9 @@ void bg_por_queue_ship_trails(BgPorShipTrailHead *object, u32 view_count_mask) {
     }
 }
 
-typedef struct {
-    f32 x, y, z;
-} BgPorVec;
 
 typedef struct {
-    BgPorVec pos;
+    Vec3 pos;
     f32 tex_t;
 } BgPorRibbonPoint;
 
@@ -244,7 +240,7 @@ typedef struct {
 typedef struct {
     u32 flags;
     u8 pad_4[0x8];
-    BgPorVec pos;
+    Vec3 pos;
     s16 rot_x;
     s16 rot_y;
     s16 rot_z;
@@ -253,7 +249,7 @@ typedef struct {
 
 typedef struct {
     BgPorShipObject *source;
-    BgPorVec pos;
+    Vec3 pos;
     s32 age;
     u8 pad_14[4];
     BgPorRibbon trail;
@@ -267,7 +263,7 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     BgPorRibbon *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
     BgPorShipObject *source;
     BgPorRibbon *trail;
-    BgPorVec vecs[2];
+    Vec3 vecs[2];
     f32 dist;
     f32 drop;
     f32 dz;
@@ -308,14 +304,14 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     rise = 25.0f;
     rise *= source->scale;
     {
-        BgPorVec offset = {0.0f, 0.0f, 0.0f};
+        Vec3 offset = {0.0f, 0.0f, 0.0f};
         offset.y = rise;
         vecs[0] = offset;
         mathutil_mtxA_tf_point(&vecs[0], &vecs[0]);
         slot->upper[0].pos = vecs[0];
     }
     {
-        BgPorVec offset = {0.0f, 0.0f, 0.0f};
+        Vec3 offset = {0.0f, 0.0f, 0.0f};
         offset.y = -rise;
         vecs[0] = offset;
         mathutil_mtxA_tf_point(&vecs[0], &vecs[0]);
@@ -527,14 +523,11 @@ extern s16 mathutil_acos(f32);
 #endif
 extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
 
-typedef struct BgPorDrawVec {
-    f32 x; f32 y; f32 z;
-} BgPorDrawVec;
 typedef struct BgPorDrawShipObject {
     u8 pad_0[0x4];
     u32 mask;
     u8 pad_8[0x4];
-    BgPorDrawVec pos;
+    Vec3 pos;
     u8 pad_18[0x8];
     f32 scale;
 } BgPorDrawShipObject;

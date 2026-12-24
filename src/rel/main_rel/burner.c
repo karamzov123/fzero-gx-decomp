@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/vec3.h"
 #include "version.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -512,14 +513,11 @@ void burner_flame_update(BurnerObj *obj) {
     }
 }
 
-typedef struct {
-    f32 x, y, z;
-} BurnerQueueVec;
 
 typedef struct {
     u8 pad0[0x4c];
-    BurnerQueueVec dir;
-    BurnerQueueVec pos;
+    Vec3 dir;
+    Vec3 pos;
     u8 pad64[0x10];
     f32 strength;
 } BurnerQueueView;
@@ -530,7 +528,7 @@ typedef struct {
     BurnerQueueView *entry;
 } BurnerQueueNode;
 
-extern void *ord_tbl_get_entry_for_pos(BurnerQueueVec *pos);
+extern void *ord_tbl_get_entry_for_pos(Vec3 *pos);
 
 
 
@@ -566,7 +564,7 @@ extern void sprite_draw_now(void *);
 
 
 void burner_flame_queue(BurnerQueueView *b) {
-    BurnerQueueVec p;
+    Vec3 p;
     void *data;
     BurnerQueueNode *event;
     f32 r;

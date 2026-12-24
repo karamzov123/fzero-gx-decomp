@@ -210,15 +210,12 @@ void bg_cas_init_dice_views(BgCasWork *work) {
 
 #include "game/vec3.h"
 
-typedef struct {
-    f32 x, y, z;
-} NdcPos;
 
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_project_to_ndc(Vec3 *, NdcPos *, f32);
+extern void mathutil_mtxA_project_to_ndc(Vec3 *, Vec3 *, f32);
 extern void mathutil_mtxA_mult_left(void *);
 #include "mathutil_vec_distance_sq.h"
 
@@ -231,7 +228,7 @@ void bg_cas_draw_dice(void) {
     Vec3 vertices[4];
     f32 matrix[12];
     Vec3 pos;
-    NdcPos transformed;
+    Vec3 transformed;
     Vec3 center;
     BackgroundWork *obj;
     u8 none_near;
@@ -357,13 +354,10 @@ BgCasCoinSpawner *bg_cas_get_coin_spawner(void) {
     return &bg_cas_coin_spawner;
 }
 
-typedef struct {
-    f32 x, y, z;
-} SplineVec;
 
 void bg_cas_init_coin_spawner(BgCasCoinSpawner *data) {
-    SplineVec first = {0.0f, 20.0f, 0.0f};
-    SplineVec second = {20.0f, 0.0f, 0.0f};
+    Vec3 first = {0.0f, 20.0f, 0.0f};
+    Vec3 second = {20.0f, 0.0f, 0.0f};
 
     data->active = 0;
     data->timer = -1;
@@ -391,7 +385,7 @@ extern s32 phys_has_obj_flags(PhysObj *, u64);
 extern void phys_set_obj_flags(PhysObj *, u64);
 extern void phys_clear_obj_flags(PhysObj *, u64);
 extern s16 phys_count_remaining_objs(s16);
-extern void phys_bounce_obj(PhysObj *, SplineVec *, f32);
+extern void phys_bounce_obj(PhysObj *, Vec3 *, f32);
 /* retail evaluates the float argument before the object at both call sites */
 #ifdef __MWERKS__
 extern void phys_set_obj_alpha(f32, PhysObj *);
@@ -399,9 +393,9 @@ extern void phys_set_obj_alpha(f32, PhysObj *);
 extern void phys_set_obj_alpha(void *base, f32 value);
 #define phys_set_obj_alpha(value, obj) (phys_set_obj_alpha)((obj), (value))
 #endif
-extern void phys_set_obj_pos(PhysObj *, SplineVec *);
-extern void phys_set_obj_ang_vel(PhysObj *, SplineVec *);
-extern void phys_set_obj_vel(PhysObj *, SplineVec *);
+extern void phys_set_obj_pos(PhysObj *, Vec3 *);
+extern void phys_set_obj_ang_vel(PhysObj *, Vec3 *);
+extern void phys_set_obj_vel(PhysObj *, Vec3 *);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {
@@ -438,7 +432,7 @@ static inline void bg_cas_fade_coins(void) {
 }
 
 /* Spawn scan over the n objects, starting at the running spawn count. */
-static void bg_cas_set_coin_pos(PhysObj *coin, SplineVec *out, SplineVec *local_pos) {
+static void bg_cas_set_coin_pos(PhysObj *coin, Vec3 *out, Vec3 *local_pos) {
     /* Unused preset table: retail keeps its initializer in the literal pool. */
     BgCasCoinSpawner presets[3] = {{1}, {1, 300, 5, 5, 200}, {1, 600, 3, 20, 500}};
     f32 dx;
@@ -457,7 +451,7 @@ static void bg_cas_set_coin_pos(PhysObj *coin, SplineVec *out, SplineVec *local_
     phys_set_obj_pos(coin, out);
 }
 
-static void bg_cas_set_coin_vel(PhysObj *coin, SplineVec *vel, SplineVec *ang_vel) {
+static void bg_cas_set_coin_vel(PhysObj *coin, Vec3 *vel, Vec3 *ang_vel) {
     ang_vel->x = 0.05235988f * (rand15() % 2 + 2);
     ang_vel->y = 0.05235988f * (rand15() % 2 + 2);
     ang_vel->z = 0.05235988f * (rand15() % 2 + 2);
@@ -477,10 +471,10 @@ static inline void bg_cas_spawn_coins(s16 n) {
     for (coin_index = count; coin_index < n; coin_index++) {
         coin = phys_get_obj(4, coin_index);
         if (phys_has_obj_flags(coin, 3) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(4) < bg_cas_coin_spawner.coin_max) {
-            SplineVec out;
-            SplineVec coin_pos_offset;
-            SplineVec vel;
-            SplineVec ang_vel;
+            Vec3 out;
+            Vec3 coin_pos_offset;
+            Vec3 vel;
+            Vec3 ang_vel;
 
             phys_clear_obj_flags(coin, 3);
             phys_clear_obj_flags(coin, 0x8000);
@@ -502,7 +496,7 @@ void bg_cas_update_coins(void) {
 
     n = phys_get_obj_count(4);
     {
-        SplineVec up = {0.0f, 1.0f, 0.0f};
+        Vec3 up = {0.0f, 1.0f, 0.0f};
 
         base = 0.0f;
         for (coin_index = 0; coin_index < n; coin_index++) {

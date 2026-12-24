@@ -161,9 +161,6 @@ s32 bg_big_register_model(s32 mode, AvModel **model) {
     return 1;
 }
 
-typedef struct {
-    f32 x, y, z;
-} BgBigVec;
 
 
 extern void mathutil_mtxA_from_rotate_z(s16);
@@ -194,7 +191,7 @@ u32 bg_big_register_entry(s32 mode, CourseObject *object) {
         object->flags |= 0x04000000;
         if (manager->count < 0x1e) {
             BgBigPool *entry = &manager->entries[manager->count];
-            BgBigVec values = {0.0f, 1.0f, 0.0f};
+            Vec3 values = {0.0f, 1.0f, 0.0f};
             entry->object = object;
             entry->pos_x = object->pos.x;
             entry->pos_y = object->pos.y;

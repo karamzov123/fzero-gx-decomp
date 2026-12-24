@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "types.h"
 #include "game/race_state.h"
 #include "game/game_progress.h"
@@ -99,9 +100,6 @@ typedef struct StoryModeEntry {
     void (*exit)(void);
 } StoryModeEntry;
 
-typedef struct Vec {
-    f32 x, y, z;
-} Vec;
 
 
 
@@ -130,7 +128,7 @@ extern u32 hud_flags[4];
 
 
 
-extern void mathutil_mtxA_from_view_look_at_roll(Vec *, Vec *, s16);
+extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void av_material_set_light_mask(u32);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
@@ -5508,8 +5506,8 @@ s32 story_mode_game_exit(void) {
  * frame here has the same 0x24 bytes; neither this function nor those two use unk_0 or unk_1C. */
 typedef struct ViewCamera {
     u32 unused_word;
-    Vec eye;
-    Vec at;
+    Vec3 eye;
+    Vec3 at;
     u32 unused_words[2];
 } ViewCamera;
 
@@ -5570,8 +5568,8 @@ void story_mode_disp_chapter_select(void) {
     SprToBuf(&pkt1);
     SelS_DispPolygonBG(NULL);
     {
-        Vec eye = {0.0f, 0.0f, -8.5f};
-        Vec at = {0.0f, 0.0f, 0.0f};
+        Vec3 eye = {0.0f, 0.0f, -8.5f};
+        Vec3 at = {0.0f, 0.0f, 0.0f};
 
         cam.eye = eye;
         cam.at = at;
@@ -5616,7 +5614,7 @@ void story_mode_disp_chapter_select(void) {
     {
         s32 courses[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
         u8 mtx[0x30];
-        Vec model_pos = {0.0f, 0.8f, 0.0f};
+        Vec3 model_pos = {0.0f, 0.8f, 0.0f};
 
         model_pos.x = 0.0f;
         model_pos.y = 0.8f;

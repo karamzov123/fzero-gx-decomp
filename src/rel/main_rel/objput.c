@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "types.h"
@@ -13,9 +14,6 @@
 /* Object put: queues model draws into the depth ordering table (ord_tbl.c) together with the render
  * state and light matrices that were current when they were queued. */
 
-typedef struct {
-    f32 x, y, z;
-} ObjPutVec;
 
 typedef f32 ObjPutMtx[3][4];
 
@@ -49,7 +47,7 @@ typedef struct {
 /* The object being drawn: a sphere tested against the frustum. */
 typedef struct {
     u8 head_and_flags[8];
-    ObjPutVec pos;
+    Vec3 pos;
     f32 radius;
     u8 textureCount[2];
     u16 opaqueCount;
@@ -86,13 +84,13 @@ typedef struct {
 extern void av_disp_init(void);
 extern void av_material_set_tex_mtx(s32 index, void *mtx);
 extern void av_disp_draw_model_opaque(ObjPutObject *obj);
-extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);
+extern void *ord_tbl_get_entry_for_pos(Vec3 *pos);
 extern void *ord_tbl_get_entry(s32 index);
 extern void *ord_tbl_alloc_node(s32 size);
 extern void ord_tbl_insert_node(void *entry, void *node);
 extern u16 light_get_cur_set(void);
 extern void light_apply_set(u16 value);
-extern s32 test_scaled_sphere_in_frustum(ObjPutVec *center, f32 radius, f32 scale);
+extern s32 test_scaled_sphere_in_frustum(Vec3 *center, f32 radius, f32 scale);
 extern void av_disp_draw_model_geometry(ObjPutObject *obj);
 extern void av_disp_draw_model(ObjPutObject *obj);
 extern void av_disp_draw_model_translucent(ObjPutObject *obj);

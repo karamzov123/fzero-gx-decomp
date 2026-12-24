@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/vec3.h"
 #include "game/machine_parameters.h"
 #include "types.h"
 #include "game/render_view.h"
@@ -18,9 +19,6 @@
 #include "rel/profile/profile_shared.h"
 
 
-typedef struct {
-    f32 x, y, z;
-} ProfileVec;
 
 extern RenderView profile_render_views[2];
 extern ProfileMachineText *profile_machine_texts[41];
@@ -1245,7 +1243,7 @@ s32 profile_pilot_view_callback(void *context) {
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     {
-        ProfileVec origin = { 0.0f, 0.0f, 0.0f };
+        Vec3 origin = { 0.0f, 0.0f, 0.0f };
         mathutil_mtxA_from_translate(&origin);
     }
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
@@ -1477,7 +1475,7 @@ typedef struct ProfileMachinePreviewView {
 
 s32 profile_machine_preview_view_callback(void *context) {
     ProfileMachinePreviewView *obj = context;
-    ProfileVec offset = { 0.0f, 0.0f, 0.0f };
+    Vec3 offset = { 0.0f, 0.0f, 0.0f };
     void *model;
 
     offset.y = -profile_get_machine_model_height(obj->machine_index);
