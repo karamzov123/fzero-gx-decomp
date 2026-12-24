@@ -6,7 +6,7 @@ A prototype goes when the file can include the header and every region's object 
 the file. What stays is evidence: the caller was compiled with another prototype (PLATFORM_BOUNDARY.md) or passes another type.
 Without --apply it only counts.
 """
-import collections, concurrent.futures as cf, os, pathlib, re, subprocess, sys
+import collections, concurrent.futures as cf, os, pathlib, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 R = ('GFZE01', 'GFZP01', 'GFZJ01')
@@ -48,40 +48,82 @@ def rewrite(t, names, own):
     return t[:k] + add + t[k:]
 
 
+def errors(path, t):
+    """the C11 host compiler's error messages, without places"""
+    with tempfile.NamedTemporaryFile('w', suffix='.c', dir=os.path.dirname(path)) as f:
+        f.write(t); f.flush()
+        r = subprocess.run(['gcc', '-std=c11', '-fsyntax-only', '-DBUILD_VERSION=0', '-DVERSION_GFZE01', '-Iinclude',
+                            '-Ibuild/r2/GFZE01/build/GFZE01/include', '-Ibuild/hostc', f.name], capture_output=True, text=True)
+    return [l.split(' error: ', 1)[1] for l in r.stderr.split('\n') if ' error: ' in l] + \
+        [l.split(' note: ', 1)[1] for l in r.stderr.split('\n') if ' note: expected ' in l]
+
+
+PAIR = re.compile(r"(?:expected|assignment to|initialization of) ‘(?:const )?(?:struct )?(\w+) \*+’[^‘]*‘(?:const )?(?:struct )?(\w+) \*+’")
+
+
+def retype(t, es):
+    """t with a private struct renamed to the header's struct that it is used as; a changed t or None"""
+    for e in es:
+        m = PAIR.search(e)
+        for new, old in ((m[1], m[2]), (m[2], m[1])) if m else ():
+            x = undeclare(t, old)
+            if new in ('void', 'u8', 'char') or not x or not re.search(r'(?m)^typedef (?:struct|union)(?: \w+)? \{|^typedef struct \w+ \w+;', t): continue
+            if re.search(r'\b' + old + r'\s*\(', x): continue
+            return re.sub(r'\b' + old + r'\b', new, x)
+
+
+def undeclare(t, name):
+    """t without its own prototype, typedef or struct of that name"""
+    end = r'[ \t]*(?:/\*[^\n]*?\*/|//[^\n]*)?[ \t]*\n'
+    kind = r'(?m)^typedef (?:struct|union|enum)(?: \w+)? \{'
+    for p in (PROTO.replace('NAME', name), kind + r'[^\n]*\} ' + name + ';' + end,
+              kind + r'[^\n]*\n(?:(?!\}|typedef )[^\n]*\n)*\} ' + name + ';' + end,
+              r'(?m)^struct ' + name + r' \{[^\n]*\n(?:(?!\})[^\n]*\n)*\};' + end, r'(?m)^typedef [^;{}\n]*\b' + name + ';' + end,
+              r'(?m)^typedef [^;{}\n]*\(\*' + name + r'\)\([^;\n]*\);' + end):
+        x = re.sub(p, '', t)
+        if x != t: return x
+
+
 def one(a):
     p, names, own = a
     from lab import Lab
-    import ptr_casts
     try: L = Lab(p, R, True)
-    except Exception as e: return p, len(names), [], 'baseline ' + repr(e)[:80]
-    t = L.text; keep = []
+    except Exception as e: return p, len(names), 0, 'baseline ' + repr(e)[:80]
+    cur = L.text; left = set(names); why = []
 
-    def ok(ns):
-        x = rewrite(t, ns, own)
-        return L.try_(x) == 'SAME' and not ptr_casts.host(p, x)
+    def take(g):
+        """remove the prototypes g and whatever else of the file's own declarations the headers then contradict"""
+        nonlocal cur
+        x = rewrite(cur, g, own)
+        for _ in range(12):
+            es = errors(p, x)
+            if not es: break
+            bad = {m[1] for e in es for m in [re.match(r"(?:conflicting types for|redefinition of|redeclaration of|static declaration of) ‘(?:struct |union |enum )?(\w+)’", e)] if m}
+            y = x
+            for n in bad: y = undeclare(y, n) or y
+            if y == x: y = retype(x, es)
+            if y is None: return es[0]
+            x = y
+        else: return 'too many conflicts'
+        r = L.try_(x)
+        if r != 'SAME': return 'object: ' + r[:60]
+        cur = x; left.difference_update(g)
 
     def grow(g):
+        g = [n for n in g if n in left and re.search(PROTO.replace('NAME', n), cur)]
         if not g: return
-        if ok(keep + g): keep.extend(g)
-        elif len(g) > 1:
-            h = len(g) // 2; grow(g[:h]); grow(g[h:])
+        e = take(g)
+        if e and len(g) > 1: h = len(g) // 2; grow(g[:h]); grow(g[h:])
+        elif e: why.append(f'{g[0]}: {e}')
     groups = collections.defaultdict(list)  # one header at a time: including it settles all of its functions
     for n in names: groups[own[n]].append(n)
-    bad = []
-    for h, g in groups.items():
-        if ok(keep + g): keep.extend(g)
-        else: bad.append((h, g))
-    for h, g in list(bad):  # a header may need another one of the file's
-        if ok(keep + g): keep.extend(g); bad.remove((h, g))
-    if bad and all(ok(keep + g) is False for h, g in bad) and len(bad) > 1:
-        for i in range(len(bad)):
-            for j in range(i):
-                g = [n for n in bad[i][1] + bad[j][1] if n not in keep]
-                if g and ok(keep + g): keep.extend(g)
-    for h, g in bad:
-        if len(g) > 1 and not set(g) & set(keep): grow(g)
-    if keep: open(p, 'w').write(rewrite(t, keep, own))
-    return p, len(names), keep, ' '.join(os.path.basename(h) for h, g in bad if not set(g) <= set(keep))
+    for _ in range(2):  # a header may need another one of the file's
+        why.clear(); n = len(left)
+        for g in groups.values(): grow(g)
+        if len(left) == n: break
+    left = {n for n in left if re.search(PROTO.replace('NAME', n), cur)}
+    if cur != L.text: open(p, 'w').write(cur)
+    return p, len(names), len(names) - len(left), '\n    '.join([''] + why)
 
 
 def main():
@@ -98,8 +140,8 @@ def main():
     tot = 0
     with cf.ProcessPoolExecutor(jobs) as e:
         for p, n, keep, why in e.map(one, sorted(work, key=lambda w: -len(w[1]))):
-            tot += len(keep)
-            if len(keep) < n or why: print(p[4:], f'{len(keep)}/{n}', why, flush=True)
+            tot += keep
+            if keep < n or why: print(p[4:], f'{keep}/{n}', why, flush=True)
     print('replaced', tot)
 
 

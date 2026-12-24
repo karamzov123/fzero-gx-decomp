@@ -16,14 +16,14 @@ extern u32 game_rand_seed;
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
 extern void mathutil_mtxA_invert(void);
-extern void mathutil_mtxA_from_view_look_at_up(BgTowVec *eye, BgTowVec *up_vec, BgTowVec *target);
+extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void objput_draw_model(void *model);
-extern void car_get_pos(s32 car, BgTowVec *out);
+extern void car_get_pos(s32 car, Vec3 *out);
 extern void car_get_body_mtx(int index, void *mtx);
-extern void car_get_road_forward(s32 car, BgTowVec *out);
+extern void car_get_road_forward(s32 car, Vec3 *out);
 extern void background_draw_object_range(void *objects, u32 first, u32 last, void *mtx);
 
 void bg_tow_init_windows(BgTowWork *work);
@@ -32,7 +32,7 @@ void bg_tow_draw_windows(BgTowWork *work);
 void bg_tow_init_search(BgTowWork *work);
 void bg_tow_update_search(BgTowWork *work);
 void bg_tow_draw_search(BgTowWork *work);
-void bg_tow_draw_search_parts(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all);
+void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotation, s32 all);
 
 static inline f32 bg_tow_randf(void) {
     return (f32)rand15() / 32767.0f;
@@ -169,8 +169,8 @@ void bg_tow_update_search(BgTowWork *work) {
     int count;
     int i;
     s32 car;
-    BgTowVec v;
-    BgTowVec d;
+    Vec3 v;
+    Vec3 d;
     f32 follow_rate;
     f32 up_dist;
     f32 ahead_dist;
@@ -193,11 +193,11 @@ void bg_tow_update_search(BgTowWork *work) {
         camera_setup_view(i);
         car = camera_get_current_view_car();
         if (car == -1) {
-            v = (BgTowVec){0.0f, 0.0f, 0.0f};
-            search->dir[i] = (BgTowVec){0.0f, 0.0f, 1.0f};
-            search->up[i] = (BgTowVec){0.0f, 1.0f, 0.0f};
-            search->road_forward[i] = (BgTowVec){0.0f, 0.0f, 1.0f};
-            search->target[i] = (BgTowVec){0.0f, 0.0f, 0.0f};
+            v = (Vec3){0.0f, 0.0f, 0.0f};
+            search->dir[i] = (Vec3){0.0f, 0.0f, 1.0f};
+            search->up[i] = (Vec3){0.0f, 1.0f, 0.0f};
+            search->road_forward[i] = (Vec3){0.0f, 0.0f, 1.0f};
+            search->target[i] = (Vec3){0.0f, 0.0f, 0.0f};
             mathutil_mtx_from_identity(search->car_mtx[i]);
             mathutil_mtx_from_identity(search->look_mtx[i]);
         } else {
@@ -255,13 +255,13 @@ void bg_tow_draw_search(BgTowWork *work) {
     }
 
     for (i = 0; i < search->camPointCount; i++) {
-        BgTowVec zero = {0.0f, 0.0f, 0.0f};
+        Vec3 zero = {0.0f, 0.0f, 0.0f};
 
         bg_tow_draw_search_parts(work, &zero, search->camPointMtx[i], 1);
     }
 }
 
-void bg_tow_draw_search_parts(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all) {
+void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotation, s32 all) {
     f32 *pos;
     CourseObject *part;
     s32 i;

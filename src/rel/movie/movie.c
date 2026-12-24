@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/game_b_api.h"
@@ -42,7 +43,6 @@
 #include "minmax.h"
 
 /* main_rel and DOL interfaces used by the movie module */
-typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
 
 typedef struct MoviePlayer MoviePlayer;
 typedef struct MoviePlayerVtbl {
@@ -132,15 +132,10 @@ extern void decode_octal_escapes(const char *, char *);
 #endif
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern s32 sprite_draw_pixels_now(FontDrawPacket *, u32, s16, s16, void *);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 #if VERSION == VERSION_PAL
 #endif
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
 extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
-extern void GXInitTexObjData(GXTexObj *, void *);
-extern void GXSetTevColorS10(u32 id, GXColorS10 color);
 
 void movie_mode_main(void);
 void movie_mode_draw(void);

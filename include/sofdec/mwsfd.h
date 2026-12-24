@@ -121,7 +121,7 @@ int mwPlyGetNumSlFiles(MwsPlayer *player);
 void mwPlyEntryAfs(MwsPlayer *player, int partition, int file);
 void mwPlyStartAfsLp(MwsPlayer *player, int partition, int file);
 const char *mwPlyGetSlFname(MwsPlayer *player, int index);
-int MWSFLSC_IsFsStatErr(LSC *loader);
+int MWSFLSC_IsFsStatErr(LSCObject *loader);
 void MWSFLSC_SetFlowLimit(MwsPlayer *player, int limit);
 void mwPlyLinkStm(MwsPlayer *player, int link);
 /* rel/movie_module/mwsfdsst.c */

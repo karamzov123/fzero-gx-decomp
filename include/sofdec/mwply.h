@@ -12,7 +12,7 @@
 typedef struct SfdHandle SfdHandle;
 struct SFXHandle;
 typedef struct ADXStream ADXStream;
-typedef struct LSC LSC;
+typedef struct LSCObject LSCObject;
 typedef struct MwsPlayer MwsPlayer;
 
 typedef void *(*MwsMallocFn)(void *object, int size);
@@ -92,7 +92,7 @@ struct MwsPlayer {
     SfdHandle *sfd;
     ADXStream *stream;
     void *adxt;
-    LSC *loader;
+    LSCObject *loader;
     int composition_mode;
     int frame_sync;
     int flow_limit;

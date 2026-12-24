@@ -5,16 +5,16 @@
  * inlining, so this file is in the opposite order of the retail code. */
 
 extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
-extern void LSC_Start(LSC *loader);
-extern void LSC_SetLpFlg(LSC *loader, int loop);                          /* LSC_SetLpFlg */
-extern void LSC_SetFlowLimit(LSC *loader, int limit);                         /* LSC_SetFlowLimit */
-extern const char *LSC_GetStmFname(LSC *loader, int id);                     /* LSC_GetStmFname */
-extern int LSC_GetStmId(LSC *loader, int index);                          /* LSC_GetStmId */
-extern int LSC_GetNumStm(LSC *loader);                                     /* LSC_GetNumStm */
-extern int LSC_GetStat(LSC *loader);                                     /* LSC_GetStat */
-extern void LSC_Stop(LSC *loader);
-extern int LSC_EntryFileRange(LSC *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
-extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
+extern void LSC_Start(LSCObject *loader);
+extern void LSC_SetLpFlg(LSCObject *loader, int loop);                          /* LSC_SetLpFlg */
+extern void LSC_SetFlowLimit(LSCObject *loader, int limit);                         /* LSC_SetFlowLimit */
+extern const char *LSC_GetStmFname(LSCObject *loader, int id);                     /* LSC_GetStmFname */
+extern int LSC_GetStmId(LSCObject *loader, int index);                          /* LSC_GetStmId */
+extern int LSC_GetNumStm(LSCObject *loader);                                     /* LSC_GetNumStm */
+extern int LSC_GetStat(LSCObject *loader);                                     /* LSC_GetStat */
+extern void LSC_Stop(LSCObject *loader);
+extern int LSC_EntryFileRange(LSCObject *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
+extern int LSC_EntryFname(LSCObject *loader, const char *filename);               /* LSC_EntryFname */
 extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
 extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
 extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);                      /* mwSfdStartSj */
@@ -109,7 +109,7 @@ int mwPlyGetNumSlFiles(MwsPlayer *player) {
 }
 
 void mwPlyEntryAfs(MwsPlayer *player, int partition, int file) {
-    LSC *loader;
+    LSCObject *loader;
     void *directory;
     int offset;
     int sector_count;
@@ -152,7 +152,7 @@ const char *mwPlyGetSlFname(MwsPlayer *player, int index) {
     return LSC_GetStmFname(player->loader, LSC_GetStmId(player->loader, index));
 }
 
-int MWSFLSC_IsFsStatErr(LSC *loader) {
+int MWSFLSC_IsFsStatErr(LSCObject *loader) {
     return LSC_GetStat(loader) == 3;
 }
 

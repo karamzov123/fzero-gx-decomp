@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "dolphin/ar.h"
 #include "minmax.h"
@@ -63,7 +64,6 @@
 #endif
 
 /* font_init */
-typedef struct { u32 dummy[8]; } GXTexObj;
 
 
 /* font_apply_style */
@@ -103,7 +103,6 @@ typedef struct FontAccent {
 
 
 
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void *OSAllocFromArenaLo(u32, u32);
 
 void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
@@ -111,7 +110,6 @@ void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *stat
 extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 extern s32 screen_get_mode(void);
-extern void GXSetTevColor(s32 id, GXColor color);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #include "game/mode.h"
 #include "game/pad_state.h"

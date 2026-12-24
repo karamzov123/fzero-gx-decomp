@@ -6,7 +6,7 @@
  * so this file is in the opposite order of the retail code. */
 
 extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
-extern void LSC_Stop(LSC *loader);
+extern void LSC_Stop(LSCObject *loader);
 extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
 extern void MWSFFRM_InitSfhInfTable(MwsPlayer *player);                          /* MWSFFRM_InitSfhInfTable */
 extern void mwPlyLinkStm(MwsPlayer *player, int link);                /* mwPlyLinkStm */

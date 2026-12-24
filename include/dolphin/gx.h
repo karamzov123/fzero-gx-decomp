@@ -2,6 +2,7 @@
 #define DOLPHIN_GX_H
 
 #include "dolphin/types.h"
+#include "dolphin/gx/PPCWGPipe.h"
 #include "dolphin/hw_regs.h"
 
 /* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (0xCC008000), written through
@@ -9,18 +10,6 @@
    emitted in order (volatile), addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
    relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
    Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    u64 u64;
-    s8 s8;
-    s16 s16;
-    s32 s32;
-    s64 s64;
-    f32 f32;
-    f64 f64;
-} PPCWGPipe;
 typedef PPCWGPipe WGPipe;
 
 #ifdef __MWERKS__

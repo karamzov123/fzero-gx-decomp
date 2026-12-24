@@ -7,10 +7,10 @@
 
 extern int ADXM_IsSetupThrd(void);                                    /* ADXM_IsSetupThrd */
 extern void ADXM_WaitVsync(void);                                   /* ADXM_WaitVsync */
-extern int LSC_GetNumStm(LSC *loader);                             /* LSC_GetNumStm */
+extern int LSC_GetNumStm(LSCObject *loader);                             /* LSC_GetNumStm */
 extern void mwPlyRestoreRsc(void);                                   /* mwPlyRestoreRsc */
 extern void mwPlySaveRsc(void);                                   /* mwPlySaveRsc */
-extern int MWSFLSC_IsFsStatErr(LSC *loader);                             /* MWSFLSC_IsFsStatErr */
+extern int MWSFLSC_IsFsStatErr(LSCObject *loader);                             /* MWSFLSC_IsFsStatErr */
 extern void MWSFSVM_GotoIdleBorder(void);                                   /* MWSFSVM_GotoIdleBorder */
 extern int MWSFSVM_TestAndSet(int *lock);                               /* MWSFSVM_TestAndSet */
 extern void MWSFSVM_UnlockType5(int state);

@@ -275,13 +275,6 @@ typedef struct BgMetWork {
 CHECK_SIZE(BgMetWork, 0x1B1E8);
 
 /* bg_tow (bg_tow.c) */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgTowVec;
-
-
 /* The search lights: the main object, the other parts and one camera setup per view. */
 typedef struct {
     s32 partCount;
@@ -289,12 +282,12 @@ typedef struct {
     CourseObject *main;
     CourseObject *parts[16];
     s32 isFlash[16];
-    BgTowVec pos[4];
-    BgTowVec dir[4];
-    BgTowVec up[4];
+    Vec3 pos[4];
+    Vec3 dir[4];
+    Vec3 up[4];
     f32 car_mtx[4][12];
-    BgTowVec target[4];
-    BgTowVec road_forward[4];
+    Vec3 target[4];
+    Vec3 road_forward[4];
     f32 look_mtx[4][12];
     f32 camPointMtx[16][12];
 } BgTowSearch;
