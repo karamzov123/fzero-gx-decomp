@@ -91,8 +91,9 @@ def run(path):
         print(path, n, 'loops changed,', len({b[2] for b in bad}), 'left', flush=True)
 
 
-for p in sys.argv[1:]:
-    try:
-        run(p)
-    except Exception as e:
-        print(p, 'SKIPPED:', type(e).__name__, str(e)[:80], flush=True)
+if __name__ == '__main__':
+    for p in sys.argv[1:]:
+        try:
+            run(p)
+        except Exception as e:
+            print(p, 'SKIPPED:', type(e).__name__, str(e)[:80], flush=True)

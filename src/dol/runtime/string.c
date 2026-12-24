@@ -82,11 +82,10 @@ char *strcpy(char *dst, const char *src) {
         t = w + carry_addend;
         t &= high_bits_mask;
         if (t) {
-            goto adjust; /* MSL: the word holds the end of the string */
+            break;
         }
     } while (1);
 
-adjust:
     ++((int *)(destb));
 
 bytecopy:

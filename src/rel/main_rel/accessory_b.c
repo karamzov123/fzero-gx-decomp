@@ -472,7 +472,7 @@ void check_draw_overhead_tags(void) {
  switch (game_get_submode()) {
  case 40: break;
  /* no tags outside submodes 40 and 41 */
- default: goto end;
+ default: return;
  }
  }
  {
@@ -531,7 +531,6 @@ void check_draw_overhead_tags(void) {
  }
  }
  }
-end:
  return;
 }
 

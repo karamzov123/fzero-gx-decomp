@@ -399,26 +399,25 @@ void bg_fir_draw_motes(BgFirMotes *obj) {
                 mathutil_mtxA_to_mtx(&mtxD);
 
                 node = effect->motes;
-                n = 36;
-                do {
+                for (n = 36; n > 0; n--, node++) {
                     alpha = node->alpha * scale;
                     /* goto: shared loop-step exit for every rejected node */
                     if (alpha <= 0.0f) {
-                        goto next; /* Keep the verified branch to next. */
+                        continue;
                     }
                     size = 2.0f * node->size;
                     grow = CLAMP(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
                     mathutil_mtxA_from_mtx((Vec3 *)&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     mathutil_mtxA_tf_point((TfVec3 *)node, (TfVec3 *)&pos);
                     if (pos.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     dist = mathutil_sqrt(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
                     if (dist > 10.0f) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     if (dist > 9.0f) {
                         alpha *= 10.0f - dist;
@@ -431,10 +430,10 @@ void bg_fir_draw_motes(BgFirMotes *obj) {
                     prev_pos.z = node->pos.z - node->vel.z;
                     mathutil_mtxA_tf_point((TfVec3 *)&prev_pos, (TfVec3 *)&prev_pos);
                     if (prev_pos.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     if (prev_pos.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     {
                         f32 left = pos.x - size;
@@ -498,9 +497,7 @@ void bg_fir_draw_motes(BgFirMotes *obj) {
                     GXTexCoord2f32(1.0f, 1.0f);
                     GXPosition3f32(quad[3].x, quad[3].y, quad[3].z);
                     GXTexCoord2f32(0.0f, 1.0f);
-                next:
-                    node++;
-                } while (--n > 0);
+                }
             }
         }
     }
