@@ -123,8 +123,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)(cloth_test_archive)->entries;
-    obj = *(u32 **)((u8 *)obj + idx * 8);
+    obj = (u32 *)cloth_test_archive->entries[idx].model;
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
     }

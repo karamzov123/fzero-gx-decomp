@@ -63,6 +63,9 @@ LIBRARIES = {
     "dol/runtime/": _library("GC/2.6", "-str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
     "dol/sasnd/": _library("GC/1.3.2", "-use_lmw_stmw on -inline auto,deferred"),
     "dol/trk/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
+    # CRI's MPV library: top-down inlining without size limits, see docs/CRI_COMPILER.md. Before the module's own line.
+    "rel/movie_module/mpv": _library(flags='-use_lmw_stmw on -str reuse,readonly -inline auto,deferred '
+                                           '-pragma "inline_bottom_up off" -inline level=8'),
     "rel/movie_module/": _library(flags="-use_lmw_stmw on -str reuse,readonly -inline auto,deferred"),
     "rel/": _library(flags="-fp_contract off"),  # the other RELs are game code; movie_module, CRI's, keeps the base flag
     # Metrowerks C library: its files lie in dol/ and dol/runtime/, so they name it. Japan links the debug build.

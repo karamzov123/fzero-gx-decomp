@@ -3503,7 +3503,7 @@ s32 ghost_get_result(void) {
     GhostData *cur;
     u32 goal_ms;
     u32 ghost_ms;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         if (ghost_story_index >= 0) {
             rec = game_get_goal_record(0, &a, &b);
             cur = ghost_records[0];

@@ -1689,11 +1689,11 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
     CourseObject *entry;
     s16 j;
     work = current_background.work;
-    if ((obj->flags & 0x2000000ULL) != 0) {
+    if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
         switch (background_index_by_course[stage_get_course_id()]) {
         case 1:
             switch (obj->type) {
-            case 1:
+            case PHYS_TYPE_FLAG0:
                 result = ((BgMutWork *)work)->pod_object;
                 break;
             default:
@@ -2342,8 +2342,8 @@ void PhysObjDisp(void) {
     for (group = 0; group < 6; group++) {
         count = phys_get_obj_count(group);
         entry = phys_get_obj(group, 0);
-        if (entry != 0 && entry->type == 4 &&
-            (entry->flags & 0x80000000000ULL) == 0) {
+        if (entry != 0 && entry->type == PHYS_TYPE_COIN &&
+            (entry->flags & PHYS_POST_BG) == 0) {
             av_disp_setup_first_material(stcoli_data->objects[entry->placed_object_index].models->lods->model);
             av_material_load_sphere_map_mtxs();
         }

@@ -1841,11 +1841,10 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into max_scale */
-#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SCALE_X (objects->scale.x)
 #define SCALE_Y (objects->scale.y)
 #define SCALE_Z (objects->scale.z)
-            max_scale = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            max_scale = MAX(MAX(SCALE_X, SCALE_Y), SCALE_Z);
             billboard_flags = objects->flags;
             if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }

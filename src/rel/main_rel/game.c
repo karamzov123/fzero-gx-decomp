@@ -7834,7 +7834,7 @@ u8 game_get_racer_balance(u8 index) {
 /* fzgx:begin game_calc_standings */
 void game_calc_standings(void)
 {
-    s32 lim = !((StandingsRaceState *)&game_race_state)->mode ? (s32)(&game_race_state)->player_count : (&game_race_state)->racer_count;
+    s32 lim = !game_race_state.mode ? (s32)game_race_state.player_count : game_race_state.racer_count;
     u8 mode;
     s32 kid;
     s32 j;
@@ -7847,34 +7847,34 @@ void game_calc_standings(void)
     GamePlayer *p;
 
     for (j = 0; j < lim; i++, j++) {
-        if (!((StandingsRaceState *)&game_race_state)->mode) {
-            while ((&game_race_state)->rank_order[i] >= lim) {
+        if (!game_race_state.mode) {
+            while (game_race_state.rank_order[i] >= lim) {
                 i++;
             }
         }
-        id = (&game_race_state)->rank_order[i];
+        id = game_race_state.rank_order[i];
         cnt = 0;
-        p = &(&game_race_state)->players[id];
-        if (!((StandingsRaceState *)&game_race_state)->mode) {
-            score = (&game_race_state)->vs_points[id];
+        p = &game_race_state.players[id];
+        if (!game_race_state.mode) {
+            score = game_race_state.vs_points[id];
             p->total_points = score;
-            p->win_count = (&game_race_state)->vs_win_counts[id];
+            p->win_count = game_race_state.vs_win_counts[id];
         } else {
             score = p->total_points;
         }
-        mode = ((StandingsRaceState *)&game_race_state)->mode;
-        for (k = 0; k < (&game_race_state)->racer_count; k++) {
+        mode = game_race_state.mode;
+        for (k = 0; k < game_race_state.racer_count; k++) {
             if (i == k) {
                 continue;
             }
-            kid = (&game_race_state)->rank_order[k];
+            kid = game_race_state.rank_order[k];
             if (!mode) {
                 if (kid >= lim) {
                     continue;
                 }
-                other = (&game_race_state)->vs_points[kid];
+                other = game_race_state.vs_points[kid];
             } else {
-                other = (&game_race_state)->players[kid].total_points;
+                other = game_race_state.players[kid].total_points;
             }
             if (score < other) {
                 cnt++;
@@ -7882,9 +7882,9 @@ void game_calc_standings(void)
                 cnt++;
             }
         }
-        (&game_race_state)->standings[cnt] = id;
+        game_race_state.standings[cnt] = id;
         p->rank = cnt;
-        if (!(&game_race_state)->race_index && ((StandingsRaceState *)&game_race_state)->mode) {
+        if (!game_race_state.race_index && game_race_state.mode) {
             p->prev_rank = cnt;
         }
     }

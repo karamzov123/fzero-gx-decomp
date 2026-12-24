@@ -731,56 +731,56 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
     if (elapsed > start_delay) {
         if (elapsed >= result_list_scroll_end) {
             *pos += 0.2f * (*target - *pos);
-            *pos = (((*pos) < 0.0f) ? (0.0f) : (((*pos) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (*pos)));
+            *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (f32)(result_list_count - result_page_rows));
             n = *target;
             x = *pos;
             near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
             if (near != 0) {
                 *pos = (f32)n;
             }
-            goto done; /* Retail's settled interpolation path skips the scrolling update below. */
-        } else if (ease_scroll != 0) {
-            if (result_list_scroll_fast != 0) {
-                k = 0.06f;
-            } else {
-                k = 0.015f;
-            }
-            step = k * ((f32)*target - *pos);
-            if (step < 0.0f) {
-                if (step > -0.1f) {
-                    step = -0.1f;
-                }
-            } else if (step < 0.1f) {
-                step = 0.1f;
-            }
-            *pos += step;
         } else {
+            if (ease_scroll != 0) {
+                if (result_list_scroll_fast != 0) {
+                    k = 0.06f;
+                } else {
+                    k = 0.015f;
+                }
+                step = k * ((f32)*target - *pos);
+                if (step < 0.0f) {
+                    if (step > -0.1f) {
+                        step = -0.1f;
+                    }
+                } else if (step < 0.1f) {
+                    step = 0.1f;
+                }
+                *pos += step;
+            } else {
+                n = *target;
+                x = *pos;
+                if (n > x) {
+                    x += 0.05f;
+                    *pos = MIN(x, (f32)n);
+                } else if (n < x) {
+                    x += -0.05f;
+                    *pos = MAX(x, (f32)n);
+                }
+            }
+            x = *pos;
+            *pos = CLAMP_LOW_FIRST(x, 0.0f, (f32)(result_list_count - result_page_rows));
+            if ((s32)result_list_previous_scroll != (s32)*pos) {
+                sound_se_play(0xA9010500U);
+            }
+            result_list_previous_scroll = *pos;
             n = *target;
             x = *pos;
-            if (n > x) {
-                x += 0.05f;
-                *pos = (((x) < ((f32)n)) ? (x) : ((f32)n));
-            } else if (n < x) {
-                x += -0.05f;
-                *pos = (((x) > ((f32)n)) ? (x) : ((f32)n));
+            near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
+            if (near != 0) {
+                *pos = (f32)n;
+                elapsed = (u32)result_list_scroll_end;
+                result_anim_start_frame = game_anim_frame_count - elapsed;
             }
         }
-        x = *pos;
-        *pos = (((x) < 0.0f) ? (0.0f) : (((x) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (x)));
-        if ((s32)result_list_previous_scroll != (s32)*pos) {
-            sound_se_play(0xA9010500U);
-        }
-        result_list_previous_scroll = *pos;
-        n = *target;
-        x = *pos;
-        near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
-        if (near != 0) {
-            *pos = (f32)n;
-            elapsed = (u32)result_list_scroll_end;
-            result_anim_start_frame = game_anim_frame_count - elapsed;
-        }
     }
-done:
     if (final_return_flag != 0) {
         return;
     }

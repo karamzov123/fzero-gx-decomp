@@ -2593,8 +2593,7 @@ void car_phys_hit_mine(CarBody *r) {
         mathutil_mtxA_from_mtx(r->body_mtx);
         mathutil_mtxA_rigid_inv_tf_vec(&delta, &delta);
         ratio = car_phys_vec_len(&delta) / 20.0f;
-        sound_play_car_hit_se(r->index, ratio < 0.00999999978f ? (0.00999999978f)
-                          : (ratio > 0.600000024f ? (0.600000024f) : ratio));
+        sound_play_car_hit_se(r->index, CLAMP_LOW_FIRST(ratio, 0.00999999978f, 0.600000024f));
         mathutil_vec_set_len(&delta, &delta, 5.5555555555555554 * r->mass);
         r->tilt_impulse_x = r->tilt_impulse_x + 6.0f * delta.x;
         r->tilt_impulse_z = r->tilt_impulse_z + 2.0f * delta.z;

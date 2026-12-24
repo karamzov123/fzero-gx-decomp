@@ -4733,7 +4733,7 @@ void sels_disp_next_course(u8 course) {
         if (i == sel) {
             if (((s32)game_get_submode_frames()) >= 40) {
                 sels_next_course_scroll = sels_next_course_scroll + 0.3f * (sels_next_course_scroll - 41.0f);
-                sels_next_course_scroll = (sels_next_course_scroll < 0.0f) ? (0.0f) : ((sels_next_course_scroll > 40.0f) ? (40.0f) : sels_next_course_scroll);
+                sels_next_course_scroll = CLAMP_LOW_FIRST(sels_next_course_scroll, 0.0f, 40.0f);
             } else {
                 sels_next_course_scroll = 40.0f;
             }
@@ -4748,7 +4748,7 @@ void sels_disp_next_course(u8 course) {
             }
             if (((s32)game_get_submode_frames()) >= 190) {
                 sels_next_course_scale = sels_next_course_scale + 0.5f * (0.05f - sels_next_course_scale);
-                sels_next_course_scale = (sels_next_course_scale < 0.05f) ? (0.05f) : ((sels_next_course_scale > 1.0f) ? (1.0f) : sels_next_course_scale);
+                sels_next_course_scale = CLAMP_LOW_FIRST(sels_next_course_scale, 0.05f, 1.0f);
             } else {
                 sels_next_course_scale = 1.0f;
             }
@@ -4798,7 +4798,7 @@ void sels_disp_next_course(u8 course) {
                 packet.scale_y *= (2.0f - alpha) * sels_next_course_scale;
                 packet.flags = 10;
                 packet.alpha = alpha;
-                packet.color_add.r = packet.color_add.g = packet.color_add.b = (((128.0f * (1.0f - sels_next_course_scale) + glow) < 0.0f) ? (0.0f) : (((128.0f * (1.0f - sels_next_course_scale) + glow) > 255.0f) ? (255.0f) : (128.0f * (1.0f - sels_next_course_scale) + glow)));
+                packet.color_add.r = packet.color_add.g = packet.color_add.b = CLAMP_LOW_FIRST(128.0f * (1.0f - sels_next_course_scale) + glow, 0.0f, 255.0f);
                 SprToBuf(&packet);
             }
         }
@@ -5720,17 +5720,15 @@ EmbProjection *sels_get_emb_projection(u8 slot) {
 }
 
 void sels_free_emb_projections(void) {
-    s32 offset;
     u8 i;
-    void *proj;
+    EmbProjection *proj;
 
     for (i = 0; i < 8U; i += 1) {
-        offset = (i * 4) & 0x3FC;
-        proj = *(void **)((u8 *)sels_emb_projections + offset);
+        proj = sels_emb_projections[i];
         if (proj != NULL) {
             alloc_free_to_heap(__OSCurrHeap, (proj), (const char *)(&sels_str_file_sel_static_disp), VERSION_SELECT(5387, 5430, 5361));
         }
-        *(void **)((u8 *)sels_emb_projections + offset) = NULL;
+        sels_emb_projections[i] = NULL;
             }
 }
 

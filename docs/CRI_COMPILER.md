@@ -55,7 +55,7 @@ it is short or `-inline level=N` allows it. Bottom-up (the default from GC/1.3 o
 `inline_max_size` (512) and halves that limit while the caller is above `inline_max_total_size` (7000).
 MPVABDEC_NintraBlock contains an inlined function far above both limits, proven by its parameter copies (2026-12-23,
 `MWCC_PCODE` dump, docs/IROLOG.md), so the limits were not in force. CodeWarrior's project settings have a "Bottom-up
-Inlining" switch and an "Inline Depth" of up to 8. The 17 files are built that way (`-pragma "inline_bottom_up off"
+Inlining" switch and an "Inline Depth" of up to 8. The 17 files are built that way (`LIBRARIES` in tools/fzgx/project.py: `-pragma "inline_bottom_up off"
 -inline level=8`) and mpvabdec.c needs no pragma of its own. Evidence that it is the library's setting and not one file's
 (2026-12-24, all three regions): every MPV file gives the same object with it; levels 3 to 8 are equivalent for
 mpvabdec.c and lower ones are not; and MPV is a library of its own with its own build stamp (`CRI MPV/GC Ver.1.852`).

@@ -705,7 +705,7 @@ void effect_car_colip_update(EffectObject *effect) {
             s16 type;
             for (type = 0; type < 6; type++) {
                 for (index = 0; index < phys_get_obj_count(type); index++) {
-                    if (phys_get_obj(type, index)->flags & 0x40000000000ULL) {
+                    if (phys_get_obj(type, index)->flags & PHYS_EFFECT) {
                         normal = phys_get_obj(type, index)->car_momentum_after_hit;
                         power = 4.0f * mathutil_vec_normalize_len(&normal);
                         if (effect->per_type_int == 0) {
@@ -714,7 +714,7 @@ void effect_car_colip_update(EffectObject *effect) {
                             effect->per_type_state |= 1;
                         }
                         effect->per_type_int = 30;
-                        phys_get_obj(type, index)->flags &= ~0x40000000000ULL;
+                        phys_get_obj(type, index)->flags &= ~PHYS_EFFECT;
                         break;
                     }
                 }

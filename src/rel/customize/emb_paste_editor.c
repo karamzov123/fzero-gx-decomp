@@ -1956,7 +1956,7 @@ void emb_paste_update_camera(void) {
         emb_paste_state.yaw_hold = 0;
     }
 
-    emb_paste_state.machine_rot.x = CLAMP(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
+    emb_paste_state.machine_rot.x = CLAMP_LOW_FIRST(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
     emb_paste_state.machine_rot.y += yaw;
 
     trigger = pad_axis_values[emb_paste_state.port].triggerLeft - pad_axis_values[emb_paste_state.port].triggerRight;

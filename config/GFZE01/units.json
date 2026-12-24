@@ -11212,13 +11212,7 @@
       "MPVABDEC_IntraBlockDc11"
     ],
     "status": "matching",
-    "collapsed": true,
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-pragma \"inline_bottom_up off\"",
-      "-inline level=8"
-    ]
+    "collapsed": true
   },
   {
     "module": "movie_module",

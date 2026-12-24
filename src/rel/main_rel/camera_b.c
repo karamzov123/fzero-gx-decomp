@@ -995,7 +995,7 @@ void camera_load_goal_move(GameCamera *camera) {
     TransitionKey config;
     Vec3 position;
     s32 index = camera->view_preset;
-    if (mode_current == 14) {
+    if (mode_current == MD_WINNING) {
         camera_goal_move_count = 14;
         preset = &camera_goal_move_presets_mode_14[index];
     } else {
@@ -1097,7 +1097,7 @@ void camera_blend_goal_move(GameCamera *cam) {
                 cam->blend_speed += step;
             }
             cam->blend_t += cam->blend_speed;
-            cam->blend_t = ((cam->blend_t < 0.0f) ? (0.0f) : ((cam->blend_t > 1.0f) ? (1.0f) : cam->blend_t));
+            cam->blend_t = CLAMP_LOW_FIRST(cam->blend_t, 0.0f, 1.0f);
             t = cam->blend_t;
             mathutil_vec_lerp(&from.position, &to.position, &cam->offset, t);
             mathutil_vec_lerp(&from.target, &to.target, &cam->intr_offset, t);

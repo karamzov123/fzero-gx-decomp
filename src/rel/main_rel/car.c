@@ -6478,7 +6478,7 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
         car->flags |= 0x800;
     }
 
-    frame = (coli_get_state());
+    frame = coli_get_state();
     if (p->nearest_sects[0] < 0 || p->nearest_sects[0] == p->followed_sects[0]) {
         coli_calc_road_frames(p->sect_ratios[best], p->sects[best], car->curve_cache);
     } else {

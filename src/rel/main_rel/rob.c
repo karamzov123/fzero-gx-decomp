@@ -2073,7 +2073,7 @@ void rob_test_exec(Rob *rob) {
             }
             break;
         case 13:
-            rob_talk_volume_max = ((rob_talk_volume_max + step) < 1.0f) ? (1.0f) : (((rob_talk_volume_max + step) > 100.0f) ? (100.0f) : (rob_talk_volume_max + step));
+            rob_talk_volume_max = CLAMP_LOW_FIRST(rob_talk_volume_max + step, 1.0f, 100.0f);
             break;
         default:
             slot = &rob->accessories[rob_test_cursor - 14];

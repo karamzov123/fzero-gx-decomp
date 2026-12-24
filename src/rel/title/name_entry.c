@@ -1080,10 +1080,10 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     event_set_manager(main_manager);
     title_name_entry_work->main_task = event_set("name_entry_main", title_name_entry_main_task, 0, 0xa);
     bitmap_load(0x8f);
-    if (mode_current != 1) {
+    if (mode_current != MD_SEL) {
         bitmap_load(0x9a);
         bitmap_load(0x9e);
-        scene_models_load(1);
+        scene_models_load(SCENE_MODELS_SEL);
     }
     event_set_manager(disp_manager);
     title_name_entry_work->disp_task = event_set("name_entry_disp_main", title_name_entry_disp_main_task, 0, 0xa);

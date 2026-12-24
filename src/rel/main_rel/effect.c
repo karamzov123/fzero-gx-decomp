@@ -3485,7 +3485,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
     }
     }
 
-    if ((s8)(u8)owner->camera_slot != -1 && (s32)camera_is_view_driving((u8)owner->camera_slot) != 0 &&
+    if (owner->camera_slot != -1 && (s32)camera_is_view_driving((u8)owner->camera_slot) != 0 &&
         camera_get_view_preset_id((u8)owner->camera_slot) == 0) {
         Vec3 offset = {0.0f, 0.0f, 0.0f};
 
