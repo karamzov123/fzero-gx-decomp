@@ -1,5 +1,3 @@
-/* Built with MetroTRK's library flags, GC/1.3.2 -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on
- * -inline auto,deferred (units.json); deferred code generation reverses the order of the C functions. */
 #include "dol/trk_memory.h"
 #include "dol/trk_state.h"
 #include "version.h"

@@ -1,4 +1,7 @@
-import concurrent.futures, json, pathlib, re, subprocess, struct, tempfile
+import sys
+import concurrent.futures, pathlib, re, subprocess, struct, tempfile
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 def parse_elf(path):
     data = pathlib.Path(path).read_bytes()
@@ -105,7 +108,7 @@ def verify_run(task):
 
 def main():
     units_path = pathlib.Path('config/GFZE01/units.json')
-    units_list = json.loads(units_path.read_text())
+    units_list = read_units(units_path)
     units = {u['source']: u for u in units_list}
 
     tasks = []
@@ -193,8 +196,7 @@ def main():
             u['symbols'] = head_syms[s]
             u['collapsed'] = True
         new_units.append(u)
-    raw = json.dumps(new_units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda m: '"matching_for": [' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', raw)
+    raw = dump_units(new_units)
     units_path.write_text(raw)
     dol_ret = sum(len(r[2])-1 for r in passed if r[1] == 'main')
     mm_ret = sum(len(r[2])-1 for r in passed if r[1] == 'movie_module')

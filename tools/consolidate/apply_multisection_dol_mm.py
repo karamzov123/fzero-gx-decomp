@@ -1,5 +1,7 @@
-import concurrent.futures, json, pathlib, re, subprocess, struct, sys, tempfile
+import concurrent.futures, pathlib, re, subprocess, struct, sys, tempfile
 import importlib.util
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import tuguard
 
@@ -135,7 +137,7 @@ def process_mod(task):
 def main():
     dry = '--dry-run' in sys.argv
     units_path = pathlib.Path('config/GFZE01/units.json')
-    units_list = json.loads(units_path.read_text())
+    units_list = read_units(units_path)
     units = {u['source']: u for u in units_list}
     tasks, splits_map = [], {}
     for mod, sp_str, prefix, def_mv, sdata in [
@@ -208,13 +210,11 @@ def main():
             u['symbols'] = syms
             u['collapsed'] = True
             u['mw_version'] = mv
-            if cf: u['extra_cflags'] = cf
-            else: u.pop('extra_cflags', None)
+            u['extra_cflags'] = cf
             if mf != VERSIONS: u['matching_for'] = mf
             else: u.pop('matching_for', None)
         new_units.append(u)
-    raw = json.dumps(new_units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+    raw = dump_units(new_units)
     units_path.write_text(raw)
     print(f"Applied multi-section DOL+MM: {old_count} -> {len(new_units)} (-{old_count - len(new_units)})!")
 

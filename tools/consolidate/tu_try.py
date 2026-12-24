@@ -21,6 +21,7 @@ piece of a unit that crosses a TU boundary (tu_recut.py applies the pieces).
 import json, re, sys, tempfile, pathlib, argparse, collections
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
+from fzgx.project import read_units, dump_units
 
 VERSIONS = ('GFZE01', 'GFZJ01', 'GFZP01')
 LOCAL = re.compile(r'^@\d+$')
@@ -106,7 +107,7 @@ def main():
     ap.add_argument('--functions', help='compare only these functions (a piece of a crossing unit); no section checks')
     a = ap.parse_args()
     srcs = a.units.split(',')
-    units = json.load(open('config/GFZE01/units.json')); byu = {u['source']: u for u in units}
+    units = read_units('config/GFZE01/units.json'); byu = {u['source']: u for u in units}
     us = [byu[s] for s in srcs]
     nu = d.ninja_units()
     coverage = [set(u.get('matching_for', VERSIONS)) for u in us]
@@ -233,8 +234,7 @@ def main():
                 out.append(merged)
             continue
         out.append(u)
-    raw = json.dumps(out, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+    raw = dump_units(out)
     pathlib.Path('config/GFZE01/units.json').write_text(raw)
     for s in srcs:
         pathlib.Path('src', s).unlink()

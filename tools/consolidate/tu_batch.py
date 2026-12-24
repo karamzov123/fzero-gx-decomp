@@ -12,6 +12,7 @@ Afterwards run `ninja build/GFZE01/config.json`, configure again, and gate.sh: t
 import collections, concurrent.futures, json, os, pathlib, re, shlex, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import apply_smart_dol_mm as smart, devprobe as d
+from fzgx.project import read_units
 
 WORK = pathlib.Path('.fzgx/tu_collapse/tmp').resolve()
 WORK.mkdir(parents=True, exist_ok=True)
@@ -34,7 +35,7 @@ def candidates():
         if len(p) > 2 and p[2].startswith('.text:0x'):
             sym[p[0]] = int(p[2][8:-1], 16)
     per = collections.defaultdict(list)
-    for u in json.load(open('config/GFZE01/units.json')):
+    for u in read_units('config/GFZE01/units.json'):
         if u.get('module') != 'main' or u.get('data'):
             continue
         tus = {tu_of[n] for n in u['symbols'] if n in tu_of}

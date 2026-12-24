@@ -14,6 +14,7 @@ split. Run gate.sh afterwards: the link hash in every region is the proof.
 import json, pathlib, re, struct, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
+from fzgx.project import read_units, dump_units
 
 UNITS, SPLITS, IMPORTS = 'config/GFZE01/units.json', 'config/GFZE01/splits.txt', 'state/dataimports/GFZE01.json'
 ORDER = ['.init', '.text', '.ctors', '.dtors', '.rodata', '.data', '.bss', '.sdata', '.sbss', '.sdata2', '.sbss2']
@@ -59,7 +60,7 @@ def main():
     for a, s in zip(struct.unpack('>18I', b[72:144]), struct.unpack('>18I', b[144:216])):
         if s and a <= lo < a + s and hi > a + s:
             hi = a + s          # a split never runs past its section (the regions check this)
-    units = json.load(open(UNITS)); imports = json.load(open(IMPORTS)); text = open(SPLITS).read()
+    units = read_units(UNITS); imports = json.load(open(IMPORTS)); text = open(SPLITS).read()
     target = next(u for u in units if u['source'] == unit)
     nu = d.ninja_units(); mv, cf = nu['src/' + unit]
     plain = {k: v for k, v in target.items() if k != 'pool'}
@@ -204,8 +205,7 @@ def main():
             del target['pool_for'][region]
     if not target.get('pool_for', True):
         del target['pool_for']
-    open(SPLITS, 'w').write(text); raw = json.dumps(units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda x: '"matching_for": [' + ', '.join(y.strip() for y in x[1].split(',')) + ']', raw)
+    open(SPLITS, 'w').write(text); raw = dump_units(units)
     open(UNITS, 'w').write(raw)
     open(IMPORTS, 'w').write(json.dumps(imports, indent=2, sort_keys=True) + '\n')
     print('applied')

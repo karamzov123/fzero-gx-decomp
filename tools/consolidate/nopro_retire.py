@@ -8,6 +8,7 @@ SD = str(pathlib.Path(__file__).parent)
 sys.path.insert(0, SD); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
 from fzgx import tufile
+from fzgx.project import read_units, dump_units
 spec = importlib.util.spec_from_file_location('np', str(pathlib.Path(__file__).with_name('apply_nopro_smart.py')))
 np = importlib.util.module_from_spec(spec); spec.loader.exec_module(np)
 FIXERS = []  # optional body rewriters: f(fn, body, prologue_text) -> body or None
@@ -169,7 +170,7 @@ def process(task):
 def main():
     apply = '--apply' in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
-    units = json.load(open('config/GFZE01/units.json'))
+    units = read_units('config/GFZE01/units.json')
     nu = d.ninja_units()
     tasks = []
     for u in units:
@@ -212,7 +213,6 @@ def main():
                 check_regions(unit, nu["build/GFZE01/gen/" + unit['source']], old, new)
         pending[p] = txt
     if json.dumps(units) != original:
-        from fzgx.project import dump_units
         pathlib.Path('config/GFZE01/units.json').write_text(dump_units(units))
     for p, txt in pending.items():
         p.write_text(txt)

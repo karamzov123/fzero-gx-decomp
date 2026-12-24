@@ -9,8 +9,9 @@ this is a shortlist: the link hash decides. --show prints a retail/candidate dis
 import argparse, difflib, pathlib, re, shlex, struct, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
+from fzgx.project import read_units
 
-REGIONS = (('GFZE01', 0), ('GFZJ01', 2), ('GFZP01', 1))
+REGIONS = ('GFZE01', 'GFZJ01', 'GFZP01')
 OBJDUMP = 'build/binutils/powerpc-eabi-objdump'
 WORK = pathlib.Path('.fzgx/tu_collapse/tmp').resolve()
 
@@ -42,9 +43,10 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     mw, flags = d.ninja_units()['src/' + a.unit]
     mw = a.mw or mw
+    unit = next(u for u in read_units('config/GFZE01/units.json') if u['source'] == a.unit)
     show = set(filter(None, a.show.split(',')))
-    for version, number in REGIONS:
-        cflags = re.sub(r'-DBUILD_VERSION=\d+', f'-DBUILD_VERSION={number}', flags).replace('-DVERSION_GFZE01', f'-DVERSION_{version}')
+    for version in REGIONS:
+        cflags = d.region_flags(flags, version, unit)
         with tempfile.TemporaryDirectory(dir=WORK) as td:
             obj = pathlib.Path(td, 'c.o')
             r = subprocess.run(['build/tools/wibo', f'build/compilers/{mw}/mwcceppc.exe'] + shlex.split(cflags) +

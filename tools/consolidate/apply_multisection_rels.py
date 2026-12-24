@@ -1,5 +1,7 @@
-import concurrent.futures, json, pathlib, re, subprocess, struct, sys, tempfile
+import concurrent.futures, pathlib, re, subprocess, struct, sys, tempfile
 import importlib.util
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 spec_pa = importlib.util.spec_from_file_location('pa', str(pathlib.Path(__file__).with_name('apply_pooled_all.py')))
 pa = importlib.util.module_from_spec(spec_pa); spec_pa.loader.exec_module(pa)
@@ -160,7 +162,7 @@ def process_tu(task):
 def main():
     dry = '--dry-run' in sys.argv
     units_path = pathlib.Path('config/GFZE01/units.json')
-    units_list = json.loads(units_path.read_text())
+    units_list = read_units(units_path)
     units = {u['source']: u for u in units_list}
 
     tasks = []
@@ -238,15 +240,12 @@ def main():
             syms, mv, cf, mf = head_updates[s]
             u['symbols'] = syms
             u['collapsed'] = True
-            if mv != 'GC/1.3.2': u['mw_version'] = mv
-            else: u.pop('mw_version', None)
-            if cf: u['extra_cflags'] = cf
-            else: u.pop('extra_cflags', None)
+            u['mw_version'] = mv
+            u['extra_cflags'] = cf
             if mf != VERSIONS: u['matching_for'] = mf
             else: u.pop('matching_for', None)
         new_units.append(u)
-    raw = json.dumps(new_units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+    raw = dump_units(new_units)
     units_path.write_text(raw)
     print(f"Applied multi-section RELs: {old_count} -> {len(new_units)} (-{old_count - len(new_units)})!")
 

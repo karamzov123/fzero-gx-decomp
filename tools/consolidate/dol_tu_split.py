@@ -19,6 +19,7 @@ Usage: dol_tu_split.py [--apply] [--pooled] [UNIT_SOURCE...]
 import json, re, sys, tempfile, pathlib, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
+from fzgx.project import read_units, dump_units
 
 TUMAP = 'state/tumap/GFZE01_main.json'
 OWNERS = {}   # unit source -> {data section: index of the piece that defines it}
@@ -204,7 +205,7 @@ def main():
     apply = '--apply' in sys.argv; pooled = '--pooled' in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
     m = json.load(open(TUMAP)); tu_of = {f: t['file'] for t in m['tus'] for f in t['functions']}
-    units = json.load(open('config/GFZE01/units.json')); nu = d.ninja_units()
+    units = read_units('config/GFZE01/units.json'); nu = d.ninja_units()
     sp_text = pathlib.Path('config/GFZE01/splits.txt').read_text()
     blocks = {mm.group(1): mm.group(2) for mm in re.finditer(r'(\S+\.c):\n((?:\t.*\n)*)', sp_text)}
     syms = {}
@@ -253,8 +254,7 @@ def main():
             else:
                 sp_text = sp_text.replace(anchor, anchor + '\n' + block, 1); anchor = block
     pathlib.Path('config/GFZE01/splits.txt').write_text(sp_text)
-    raw = json.dumps(new_units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+    raw = dump_units(new_units)
     pathlib.Path('config/GFZE01/units.json').write_text(raw)
     print('applied', len(done))
 

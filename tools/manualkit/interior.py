@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from fzgx.project import dump_units  # noqa: E402  (keeps matching_for lists on one line)
+from fzgx.project import dump_units, read_units  # noqa: E402  (keeps matching_for lists on one line)
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
 
     files = subprocess.run(['git', 'grep', '-l', '-w', slice_, '--', 'src'], cwd=ROOT,
                            capture_output=True, text=True).stdout.split()
-    units = json.loads((ROOT / 'config/GFZE01/units.json').read_text())
+    units = read_units(ROOT / 'config/GFZE01/units.json')
     by_source = {u['source']: u for u in units}
     by_tu_symbol = {(u.get('tu'), sym): u for u in units for sym in u.get('symbols', [])}
     touched, edits = [], {}

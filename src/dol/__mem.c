@@ -2,8 +2,27 @@
 
 void __fill_mem(void *dst, int value, size_t size);
 
-FZGX_SECTION(".init") void *memset(void *dest, int value, size_t size) {
-    __fill_mem(dest, value, size);
+FZGX_SECTION(".init") void *memcpy(void *dest, const void *src, size_t n) {
+    const u8 *s;
+    u8 *d;
+
+    d = (u8 *)dest;
+    s = (const u8 *)src;
+    if (s >= d) {
+        s--;
+        d--;
+        n++;
+        while (--n != 0) {
+            *++d = *++s;
+        }
+    } else {
+        s += n;
+        d += n;
+        n++;
+        while (--n != 0) {
+            *--d = *--s;
+        }
+    }
     return dest;
 }
 
@@ -83,26 +102,7 @@ void __fill_mem(void *dst, int val, size_t n) {
 }
 #endif
 
-FZGX_SECTION(".init") void *memcpy(void *dest, const void *src, size_t n) {
-    const u8 *s;
-    u8 *d;
-
-    d = (u8 *)dest;
-    s = (const u8 *)src;
-    if (s >= d) {
-        s--;
-        d--;
-        n++;
-        while (--n != 0) {
-            *++d = *++s;
-        }
-    } else {
-        s += n;
-        d += n;
-        n++;
-        while (--n != 0) {
-            *--d = *--s;
-        }
-    }
+FZGX_SECTION(".init") void *memset(void *dest, int value, size_t size) {
+    __fill_mem(dest, value, size);
     return dest;
 }

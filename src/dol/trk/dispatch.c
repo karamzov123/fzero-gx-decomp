@@ -67,6 +67,10 @@ s32 TRKTestForPacket(void);
 void usr_put_initialize(void);
 s32 usr_puts_serial(const char *str);
 
+int TRKInitializeDispatcher(void) {
+    return 0;
+}
+
 s32 TRKDispatchMessage(TRKBuffer *buffer) {
     s32 result = 0x500;
 
@@ -118,8 +122,4 @@ s32 TRKDispatchMessage(TRKBuffer *buffer) {
     }
     MWTRACE(1, trk_str_dispatch_complete, result);
     return result;
-}
-
-int TRKInitializeDispatcher(void) {
-    return 0;
 }

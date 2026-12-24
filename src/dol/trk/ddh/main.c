@@ -1,4 +1,3 @@
-/* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
 
 typedef struct CircleBuffer {
@@ -30,59 +29,31 @@ s32 ddh_cc_initialized __attribute__((aligned(8)));
 extern u8 ddh_recv_buffer[0x800];
 extern CircleBuffer ddh_recv_circle;
 
-s32 ddh_cc_initinterrupts(void) {
-    EXI2_EnableInterrupts();
+s32 ddh_cc_initialize(u32 inputPendingPtr, u32 callback) {
+    MWTRACE(1, "CALLING EXI2_Init\n");
+    EXI2_Init((void *)inputPendingPtr, (void *)callback);
+    MWTRACE(1, "DONE CALLING EXI2_Init\n");
+    CircleBufferInitialize(&ddh_recv_circle, (uintptr_t)ddh_recv_buffer, 2048);
     return 0;
 }
 
-s32 ddh_cc_peek(void) {
-    u8 data[0x800];
-    s32 value;
-
-    value = EXI2_Poll();
-    if (value <= 0) {
-        return 0;
-    }
-    if (EXI2_ReadN(data, value) == 0) {
-        CircleBufferWriteBytes(&ddh_recv_circle, data, value);
-    } else {
-        return -0x2719;
-    }
-    return value;
-}
-
-s32 ddh_cc_post_stop(void) {
-    EXI2_Reserve();
+int ddh_cc_shutdown(void) {
     return 0;
 }
 
-s32 ddh_cc_pre_continue(void) {
-    EXI2_Unreserve();
-    return 0;
+s32 ddh_cc_open(u32 overwritten_value) {
+    u32 result;
+    result = overwritten_value;
+    if ((s32)ddh_cc_initialized != 0) {
+        result = -10005;
+        return result;
+    }
+    result = 0;
+    ddh_cc_initialized = 1;
+    return result;
 }
 
-s32 ddh_cc_write(u8 *dst, s32 size) {
-    s32 left = size;
-    u8 *current = dst;
-
-    if (!ddh_cc_initialized) {
-        MWTRACE(8, "cc not initialized\n");
-        return -10001;
-    }
-
-    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", dst, size);
-    while (left > 0) {
-        s32 written;
-
-        MWTRACE(1, "cc_write sending %ld bytes\n", left);
-        written = EXI2_WriteN(current, left);
-        if (written == 0) {
-            break;
-        }
-        current += written;
-        left -= written;
-    }
-
+int ddh_cc_close(void) {
     return 0;
 }
 
@@ -118,33 +89,60 @@ s32 ddh_cc_read(uintptr_t dest, s32 length) {
     return result;
 }
 
-int ddh_cc_close(void) {
-    return 0;
-}
+s32 ddh_cc_write(u8 *dst, s32 size) {
+    s32 left = size;
+    u8 *current = dst;
 
-s32 ddh_cc_open(u32 overwritten_value) {
-    u32 result;
-    result = overwritten_value;
-    if ((s32)ddh_cc_initialized != 0) {
-        result = -10005;
-        return result;
+    if (!ddh_cc_initialized) {
+        MWTRACE(8, "cc not initialized\n");
+        return -10001;
     }
-    result = 0;
-    ddh_cc_initialized = 1;
-    return result;
-}
 
-int ddh_cc_shutdown(void) {
+    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", dst, size);
+    while (left > 0) {
+        s32 written;
+
+        MWTRACE(1, "cc_write sending %ld bytes\n", left);
+        written = EXI2_WriteN(current, left);
+        if (written == 0) {
+            break;
+        }
+        current += written;
+        left -= written;
+    }
+
     return 0;
 }
 
-s32 ddh_cc_initialize(u32 inputPendingPtr, u32 callback) {
-    MWTRACE(1, "CALLING EXI2_Init\n");
-    EXI2_Init((void *)inputPendingPtr, (void *)callback);
-    MWTRACE(1, "DONE CALLING EXI2_Init\n");
-    CircleBufferInitialize(&ddh_recv_circle, (uintptr_t)ddh_recv_buffer, 2048);
+s32 ddh_cc_pre_continue(void) {
+    EXI2_Unreserve();
     return 0;
 }
 
+s32 ddh_cc_post_stop(void) {
+    EXI2_Reserve();
+    return 0;
+}
+
+s32 ddh_cc_peek(void) {
+    u8 data[0x800];
+    s32 value;
+
+    value = EXI2_Poll();
+    if (value <= 0) {
+        return 0;
+    }
+    if (EXI2_ReadN(data, value) == 0) {
+        CircleBufferWriteBytes(&ddh_recv_circle, data, value);
+    } else {
+        return -0x2719;
+    }
+    return value;
+}
+
+s32 ddh_cc_initinterrupts(void) {
+    EXI2_EnableInterrupts();
+    return 0;
+}
 CircleBuffer ddh_recv_circle;
 u8 ddh_recv_buffer[0x800];

@@ -8,9 +8,10 @@ profile on all of them. Identical objects make this a pure configuration change,
 profiles unblock the TU-guarded merges.
 Usage: tu_profile.py [--apply]
 """
-import json, re, sys, tempfile, pathlib, collections, concurrent.futures
+import json, sys, tempfile, pathlib, collections, concurrent.futures
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d
+from fzgx.project import read_units, dump_units
 
 
 def prof(u):
@@ -50,7 +51,7 @@ def run(task):
 def main():
     m = json.load(open('state/tumap/GFZE01_main.json'))
     tu_of = {f: t['file'] for t in m['tus'] for f in t['functions']}
-    units = json.load(open('config/GFZE01/units.json')); nu = d.ninja_units()
+    units = read_units('config/GFZE01/units.json'); nu = d.ninja_units()
     by_tu = collections.defaultdict(list)
     for u in units:
         if u['module'] != 'main' or u.get('data') or u.get('asm') or u.get('tu'):
@@ -79,11 +80,9 @@ def main():
             continue
         mv, cf = p
         u['mw_version'] = mv
-        if cf: u['extra_cflags'] = list(cf)
-        else: u.pop('extra_cflags', None)
+        u['extra_cflags'] = list(cf)
         n += 1
-    raw = json.dumps(units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+    raw = dump_units(units)
     pathlib.Path('config/GFZE01/units.json').write_text(raw)
     print('re-profiled units', n)
 

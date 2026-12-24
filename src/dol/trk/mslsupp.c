@@ -10,60 +10,90 @@ extern u32 TRKCloseFile(u32, u32);
 extern u32 TRKOpenFile(u32, const void *, u32, void *);
 extern u32 TRKAccessFile(u32, u32, u32 *, void *);
 
-int __position_file(u32 handle, u32 *position, int origin, void (*idle)(void)) {
-    s32 mode;
-    u8 value;
+int __read_console(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
+    u32 length;
+    u32 error;
 
-    mode = 0;
-    if (GetTRKConnected(handle) == 0) {
+    if (GetUseSerialIO() == 0) {
         return 1;
     }
-
-    if (origin == 0) {
-        mode = 0;
-    } else if (origin == 1) {
-        mode = 1;
-    } else if (origin == 2) {
-        mode = 2;
+    if (GetTRKConnected() == 0) {
+        return 1;
     }
-
-    value = TRKPositionFile(0xD4, handle, position, mode);
-    switch (value) {
+    length = *count;
+    error = TRKAccessFile(0xd1, 0, &length, buffer);
+    *count = length;
+    switch ((error & 0xff)) {
     case 0:
         return 0;
     case 2:
         return 2;
-    case 1:
     default:
         return 1;
     }
 }
 
-int __close_file(u32 handle) {
-    u32 scratch_word;
+s32 __TRK_write_console(void *handle, void *buffer, size_t *count, void *idle) {
+    u32 length;
     u32 error;
-    u32 connect_status, close_result;
-    connect_status = GetTRKConnected(handle);
-    scratch_word = connect_status;
-    if ((s32)connect_status == 0) {
-        scratch_word = 1;
-    } else {
-        scratch_word = 211;
-        close_result = TRKCloseFile(scratch_word, handle);
-        scratch_word = close_result;
-        error = (scratch_word & 0xFF);
-        switch (error) {
-        case 0:
-            scratch_word = 0;
-            break;
-        case 2:
-            scratch_word = 2;
-            break;
-        default:
-            scratch_word = 1;
-        }
+
+    if (!GetUseSerialIO()) {
+        return 1;
     }
-    return scratch_word;
+    if (GetTRKConnected() == 0) {
+        return 1;
+    }
+    length = *count;
+    error = TRKAccessFile(0xd0, 1, &length, buffer);
+    *count = length;
+    switch ((error & 0xff)) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
+}
+
+int __read_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
+    u32 length;
+    u32 error;
+
+    if (GetTRKConnected(handle) == 0) {
+        return 1;
+    }
+    length = *count;
+    error = TRKAccessFile(0xd1, handle, &length, buffer);
+    *count = length;
+    switch ((error & 0xff)) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
+}
+
+int __write_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
+    u32 length;
+    u32 error;
+
+    if (GetTRKConnected(handle) == 0) {
+        return 1;
+    }
+    length = *count;
+    error = TRKAccessFile(0xd0, handle, &length, buffer);
+    *count = length;
+    switch ((error & 0xff)) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
 }
 
 int __open_file(const char *name, FileMode *mode, FILE *file) {
@@ -137,92 +167,57 @@ int __open_file(const char *name, FileMode *mode, FILE *file) {
     return scratch_word;
 }
 
-int __write_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
-    u32 length;
+int __close_file(u32 handle) {
+    u32 scratch_word;
     u32 error;
+    u32 connect_status, close_result;
+    connect_status = GetTRKConnected(handle);
+    scratch_word = connect_status;
+    if ((s32)connect_status == 0) {
+        scratch_word = 1;
+    } else {
+        scratch_word = 211;
+        close_result = TRKCloseFile(scratch_word, handle);
+        scratch_word = close_result;
+        error = (scratch_word & 0xFF);
+        switch (error) {
+        case 0:
+            scratch_word = 0;
+            break;
+        case 2:
+            scratch_word = 2;
+            break;
+        default:
+            scratch_word = 1;
+        }
+    }
+    return scratch_word;
+}
 
+int __position_file(u32 handle, u32 *position, int origin, void (*idle)(void)) {
+    s32 mode;
+    u8 value;
+
+    mode = 0;
     if (GetTRKConnected(handle) == 0) {
         return 1;
     }
-    length = *count;
-    error = TRKAccessFile(0xd0, handle, &length, buffer);
-    *count = length;
-    switch ((error & 0xff)) {
+
+    if (origin == 0) {
+        mode = 0;
+    } else if (origin == 1) {
+        mode = 1;
+    } else if (origin == 2) {
+        mode = 2;
+    }
+
+    value = TRKPositionFile(0xD4, handle, position, mode);
+    switch (value) {
     case 0:
         return 0;
     case 2:
         return 2;
-    default:
-        return 1;
-    }
-}
-
-int __read_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
-    u32 length;
-    u32 error;
-
-    if (GetTRKConnected(handle) == 0) {
-        return 1;
-    }
-    length = *count;
-    error = TRKAccessFile(0xd1, handle, &length, buffer);
-    *count = length;
-    switch ((error & 0xff)) {
-    case 0:
-        return 0;
-    case 2:
-        return 2;
-    default:
-        return 1;
-    }
-}
-
-s32 __TRK_write_console(void *handle, void *buffer, size_t *count, void *idle) {
-    u32 length;
-    u32 error;
-
-    if (!GetUseSerialIO()) {
-        return 1;
-    }
-    if (GetTRKConnected() == 0) {
-        return 1;
-    }
-    length = *count;
-    error = TRKAccessFile(0xd0, 1, &length, buffer);
-    *count = length;
-    switch ((error & 0xff)) {
-    case 0:
-        return 0;
-    case 2:
-        return 2;
-    default:
-        return 1;
-    }
-}
-
-
-
-/* --- dol/__read_console.c --- */
-/* --- dol/__read_console.c --- */
-
-int __read_console(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
-    u32 length;
-    u32 error;
-
-    if (GetUseSerialIO() == 0) {
-        return 1;
-    }
-    if (GetTRKConnected() == 0) {
-        return 1;
-    }
-    length = *count;
-    error = TRKAccessFile(0xd1, 0, &length, buffer);
-    *count = length;
-    switch ((error & 0xff)) {
-    case 0:
-        return 0;
-    case 2:
-        return 2;
+    case 1:
     default:
         return 1;
     }

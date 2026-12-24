@@ -12,6 +12,8 @@ declarations) is kept in every part. Updates units.json, splits.txt and state/da
 Run gate.sh afterwards: the link hash is the proof.
 """
 import json, pathlib, re, sys
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 UNITS, SPLITS, IMPORTS = 'config/GFZE01/units.json', 'config/GFZE01/splits.txt', 'state/dataimports/GFZE01.json'
 BLOCK = re.compile(r'#pragma explicit_zero_data on\n__declspec\(section "([^"]+)"\)[^\n]*?\b(\w+)(?:\[\w*\])? __attribute__\(\(aligned\((\d+)\)\)\).*?#pragma explicit_zero_data reset\n', re.S)
@@ -65,7 +67,7 @@ def main():
         print(f'{first}: 0x{a:08X}..0x{b:08X} align {align}, {len(syms)} objects')
     if '--apply' not in sys.argv:
         return
-    units = json.load(open(UNITS)); imports = json.load(open(IMPORTS))
+    units = read_units(UNITS); imports = json.load(open(IMPORTS))
     at = next(i for i, u in enumerate(units) if u['source'] == unit)
     old = units[at]
     entries, blocks_txt = [], ''
@@ -79,8 +81,7 @@ def main():
                 v.update(source=dest, unit_start=a, unit_size=b - a, section_size=b - a, unit_align=align)
     units[at:at + 1] = entries
     splits = splits[:m.start()] + blocks_txt + splits[m.end():].lstrip('\n')
-    raw = json.dumps(units, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda x: '"matching_for": [' + ', '.join(y.strip() for y in x[1].split(',')) + ']', raw)
+    raw = dump_units(units)
     open(UNITS, 'w').write(raw); open(splits_path, 'w').write(splits)
     open(IMPORTS, 'w').write(json.dumps(imports, indent=2, sort_keys=True) + '\n')
     print('applied')

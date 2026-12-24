@@ -1,4 +1,4 @@
-/* dol/ahx is built with the same library flags as dol/adx: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline on,noauto (units.json extra_cflags, identical on every ahx unit). */
+/* Built with the dol/ahx library flags (LIBRARIES in tools/fzgx/project.py). */
 #include "types.h"
 #include "sofdec/adxt.h"
 #include "sofdec/adx_basic.h"

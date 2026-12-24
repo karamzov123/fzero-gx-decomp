@@ -1,4 +1,4 @@
-/* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
+/* Built with the dol/adx library flags (LIBRARIES in tools/fzgx/project.py). */
 #include "types.h"
 #include "msl/string.h"
 #include "dolphin/ar.h"

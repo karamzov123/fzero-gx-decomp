@@ -211,15 +211,15 @@ The consolidation TU guard reads this map alongside the `.text` map. Its
 owners remain distinct when checking candidate merges.
 
 `dol/trk/mem_TRK.c` owns the two `.init` wrappers and the `.text` fill routine
-in one GC/1.3.2 object. Keeping the fill definition after the wrappers retains
+in one GC/1.3.2 object. The fill routine writes out its eight stores, which keeps
 the retail call instead of inlining it. USA, Japan and PAL have the same
 wrapper bytes apart from the branch displacement to their respective fill
 symbols, and identical fill bodies. All three builds now compile the wrappers
 from source rather than using retail fallback in Japan and PAL.
 
 `dol/__mem.c` now owns the 0x138-byte runtime `.init` range in all three regions:
-`memset`, `__fill_mem`, and `memcpy`. The first wrapper retains its call when
-the fill routine is defined later in the file. The regional `__fill_mem`
+`memset`, `__fill_mem`, and `memcpy`, defined last to first because the runtime
+is built with deferred code generation. The regional `__fill_mem`
 symbols are at `0x80003488`: the branch in each retail `memset` targets that
 address, and the entire range has identical bytes in the three DOLs.
 

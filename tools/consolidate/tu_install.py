@@ -8,7 +8,9 @@ Use this after comparing CANDIDATE with retail when tu_try.py cannot express a u
 selectors. Split ranges must be contiguous per section. Afterwards run
 `ninja build/GFZE01/config.json`, configure again, and gate.sh: the link hash is the proof.
 """
-import argparse, json, pathlib, re
+import argparse, pathlib, re, sys
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 ap = argparse.ArgumentParser()
 ap.add_argument('dest'); ap.add_argument('candidate'); ap.add_argument('--units', required=True)
@@ -35,7 +37,7 @@ first = min(srcs, key=lambda s: secs['.text'] and min(
     int(x, 16) for x in re.findall(r'\.text\s+start:0x(\w+)', re.search(rf'^{re.escape(s)}:\n((?:\t.*\n)*)', text, re.M)[1])))
 for s in sorted(srcs, key=lambda x: x == first):
     text = re.sub(rf'^{re.escape(s)}:\n(?:\t.*\n)*\n?', f'{a.dest}:\n{lines}\n' if s == first else '', text, count=1, flags=re.M)
-units = json.load(open('config/GFZE01/units.json')); by = {u['source']: u for u in units}
+units = read_units('config/GFZE01/units.json'); by = {u['source']: u for u in units}
 merged = {'module': 'main', 'source': a.dest, 'symbols': [x for s in srcs for x in by[s]['symbols']], 'status': 'matching'}
 regions = a.regions.split(',')
 if len(regions) < 3:
@@ -49,8 +51,7 @@ for u in units:
         out.append(merged)
     elif u['source'] not in srcs:
         out.append(u)
-raw = json.dumps(out, indent=2) + '\n'
-raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda m: '"matching_for": [' + ', '.join(x.strip() for x in m[1].split(',')) + ']', raw)
+raw = dump_units(out)
 candidate = pathlib.Path(a.candidate).read_text()
 open('config/GFZE01/splits.txt', 'w').write(text); open('config/GFZE01/units.json', 'w').write(raw)
 for s in srcs:

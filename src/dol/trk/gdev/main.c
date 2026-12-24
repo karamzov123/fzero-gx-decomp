@@ -1,4 +1,3 @@
-/* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
 
 typedef struct CircleBuffer {
@@ -30,58 +29,31 @@ s32 gdev_cc_initialized __attribute__((aligned(16)));
 extern u8 gdev_recv_buffer[0x500];
 extern CircleBuffer gdev_recv_circle;
 
-s32 gdev_cc_initinterrupts(void) {
-    DBInitInterrupts();
+s32 gdev_cc_initialize(u32 inputPendingPtr, u32 callback) {
+    MWTRACE(1, "CALLING EXI2_Init\n");
+    DBInitComm((void *)inputPendingPtr, callback);
+    MWTRACE(1, "DONE CALLING EXI2_Init\n");
+    CircleBufferInitialize(&gdev_recv_circle, (uintptr_t)gdev_recv_buffer, 1280);
     return 0;
 }
 
-s32 gdev_cc_peek(void) {
-    u8 buf[0x500];
-    s32 value;
-
-    value = DBQueryData();
-    if (value <= 0) {
-        return 0;
-    }
-    if (DBRead(buf, value) == 0) {
-        CircleBufferWriteBytes(&gdev_recv_circle, buf, value);
-    } else {
-        return -0x2719;
-    }
-    return value;
-}
-
-s32 gdev_cc_post_stop(void) {
-    DBOpen();
+int gdev_cc_shutdown(void) {
     return 0;
 }
 
-s32 gdev_cc_pre_continue(void) {
-    DBClose();
-    return 0;
+s32 gdev_cc_open(u32 overwritten_value) {
+    u32 result;
+    result = overwritten_value;
+    if ((s32)gdev_cc_initialized != 0) {
+        result = -10005;
+        return result;
+    }
+    result = 0;
+    gdev_cc_initialized = 1;
+    return result;
 }
 
-u32 gdev_cc_write(void *buffer, s32 size) {
-    s32 current_size = size;
-    void *current_buffer = buffer;
-
-    if (0 == gdev_cc_initialized) {
-        MWTRACE(8, "cc not initialized\n");
-        return -10001;
-    }
-
-    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", buffer, size);
-    while (current_size > 0) {
-        MWTRACE(1, "cc_write sending %ld bytes\n", current_size);
-        {
-            s32 written = DBWrite(current_buffer, current_size);
-            if (written == 0) {
-                break;
-            }
-            current_buffer = ((written) + ((u8 *)current_buffer));
-            current_size -= written;
-        }
-    }
+int gdev_cc_close(void) {
     return 0;
 }
 
@@ -117,33 +89,59 @@ s32 gdev_cc_read(uintptr_t data, int size) {
     return result;
 }
 
-int gdev_cc_close(void) {
-    return 0;
-}
+u32 gdev_cc_write(void *buffer, s32 size) {
+    s32 current_size = size;
+    void *current_buffer = buffer;
 
-s32 gdev_cc_open(u32 overwritten_value) {
-    u32 result;
-    result = overwritten_value;
-    if ((s32)gdev_cc_initialized != 0) {
-        result = -10005;
-        return result;
+    if (0 == gdev_cc_initialized) {
+        MWTRACE(8, "cc not initialized\n");
+        return -10001;
     }
-    result = 0;
-    gdev_cc_initialized = 1;
-    return result;
-}
 
-int gdev_cc_shutdown(void) {
+    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", buffer, size);
+    while (current_size > 0) {
+        MWTRACE(1, "cc_write sending %ld bytes\n", current_size);
+        {
+            s32 written = DBWrite(current_buffer, current_size);
+            if (written == 0) {
+                break;
+            }
+            current_buffer = ((written) + ((u8 *)current_buffer));
+            current_size -= written;
+        }
+    }
     return 0;
 }
 
-s32 gdev_cc_initialize(u32 inputPendingPtr, u32 callback) {
-    MWTRACE(1, "CALLING EXI2_Init\n");
-    DBInitComm((void *)inputPendingPtr, callback);
-    MWTRACE(1, "DONE CALLING EXI2_Init\n");
-    CircleBufferInitialize(&gdev_recv_circle, (uintptr_t)gdev_recv_buffer, 1280);
+s32 gdev_cc_pre_continue(void) {
+    DBClose();
     return 0;
 }
 
+s32 gdev_cc_post_stop(void) {
+    DBOpen();
+    return 0;
+}
+
+s32 gdev_cc_peek(void) {
+    u8 buf[0x500];
+    s32 value;
+
+    value = DBQueryData();
+    if (value <= 0) {
+        return 0;
+    }
+    if (DBRead(buf, value) == 0) {
+        CircleBufferWriteBytes(&gdev_recv_circle, buf, value);
+    } else {
+        return -0x2719;
+    }
+    return value;
+}
+
+s32 gdev_cc_initinterrupts(void) {
+    DBInitInterrupts();
+    return 0;
+}
 CircleBuffer gdev_recv_circle;
 u8 gdev_recv_buffer[0x500];

@@ -58,14 +58,29 @@ static inline void TRKCopyEvent(TRKEvent *dstEvent, const TRKEvent *srcEvent) {
     TRK_memcpy(dstEvent, srcEvent, sizeof(TRKEvent));
 }
 
-void TRKDestructEvent(TRKEvent *event) {
-    TRKReleaseBuffer((u32)event->msgBufID);
+DSError TRKInitializeEventQueue(void) {
+    TRKInitializeMutex(&gTRKEventQueue);
+    TRKAcquireMutex(&gTRKEventQueue);
+    gTRKEventQueue.count = 0;
+    gTRKEventQueue.next = 0;
+    gTRKEventQueue.eventID = 0x100;
+    TRKReleaseMutex(&gTRKEventQueue);
+    return DS_NoError;
 }
 
-void TRKConstructEvent(TRKEvent *event, NubEventType type) {
-    event->eventType = type;
-    event->eventID = 0;
-    event->msgBufID = -1;
+BOOL TRKGetNextEvent(TRKEvent *event) {
+    BOOL status = 0;
+    TRKAcquireMutex(&gTRKEventQueue);
+    if (0 < gTRKEventQueue.count) {
+        TRKCopyEvent(event, &gTRKEventQueue.events[gTRKEventQueue.next]);
+        gTRKEventQueue.count--;
+        gTRKEventQueue.next++;
+        if (gTRKEventQueue.next == 2)
+            gTRKEventQueue.next = 0;
+        status = 1;
+    }
+    TRKReleaseMutex(&gTRKEventQueue);
+    return status;
 }
 
 DSError TRKPostEvent(TRKEvent *event) {
@@ -87,27 +102,12 @@ DSError TRKPostEvent(TRKEvent *event) {
     return ret;
 }
 
-BOOL TRKGetNextEvent(TRKEvent *event) {
-    BOOL status = 0;
-    TRKAcquireMutex(&gTRKEventQueue);
-    if (0 < gTRKEventQueue.count) {
-        TRKCopyEvent(event, &gTRKEventQueue.events[gTRKEventQueue.next]);
-        gTRKEventQueue.count--;
-        gTRKEventQueue.next++;
-        if (gTRKEventQueue.next == 2)
-            gTRKEventQueue.next = 0;
-        status = 1;
-    }
-    TRKReleaseMutex(&gTRKEventQueue);
-    return status;
+void TRKConstructEvent(TRKEvent *event, NubEventType type) {
+    event->eventType = type;
+    event->eventID = 0;
+    event->msgBufID = -1;
 }
 
-DSError TRKInitializeEventQueue(void) {
-    TRKInitializeMutex(&gTRKEventQueue);
-    TRKAcquireMutex(&gTRKEventQueue);
-    gTRKEventQueue.count = 0;
-    gTRKEventQueue.next = 0;
-    gTRKEventQueue.eventID = 0x100;
-    TRKReleaseMutex(&gTRKEventQueue);
-    return DS_NoError;
+void TRKDestructEvent(TRKEvent *event) {
+    TRKReleaseBuffer((u32)event->msgBufID);
 }

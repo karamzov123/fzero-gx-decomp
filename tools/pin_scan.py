@@ -30,7 +30,7 @@ PY = ROOT / ".venv/bin/python"
 CLI = ROOT / "tools/fzgx.py"
 
 sys.path.insert(0, str(ROOT / "tools"))
-from fzgx.project import dump_units  # noqa: E402  (keeps matching_for lists on one line)
+from fzgx.project import dump_units, library_settings, read_units  # noqa: E402  (keeps matching_for lists on one line)
 
 
 def candidates_for(module):
@@ -50,14 +50,14 @@ def best_body(symbol):
 
 
 def unit_of(symbol):
-    for e in json.load(open(UNITS)):
+    for e in read_units(UNITS):
         if symbol in e["symbols"]:
             return e
     return None
 
 
 def set_pin(symbol, mw, cf):
-    data = json.load(open(UNITS))
+    data = read_units(UNITS)
     for e in data:
         if symbol in e["symbols"]:
             e["mw_version"] = mw
@@ -117,7 +117,7 @@ def main():
     try:
         for sym in syms[:args.limit]:
             u = unit_of(sym)
-            if not u or u.get("mw_version"):
+            if not u or u["mw_version"] != library_settings(u)[0]:
                 continue
             body = best_body(sym)
             if not body:
@@ -156,7 +156,7 @@ def main():
     print(f"\nscanned {len(scanned)} unit(s); units.json restored")
 
     if args.apply and winners:
-        data = json.load(open(UNITS))
+        data = read_units(UNITS)
         for sym, spec in winners:
             mw, _, cf = spec.partition(" ")
             for e in data:
