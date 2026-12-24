@@ -3428,7 +3428,10 @@
     ],
     "collapsed": true,
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": [
+      "GFZE01",
+      "GFZJ01"
+    ]
   },
   {
     "module": "main",
@@ -8105,6 +8108,11 @@
         ".text": "efb_peek_is_enabled",
         ".rodata": "lbl_1_rodata_6078",
         ".data": "efb_peek_state"
+      }
+    },
+    "split_start_for": {
+      "GFZJ01": {
+        ".rodata": "0x57B8"
       }
     }
   },
