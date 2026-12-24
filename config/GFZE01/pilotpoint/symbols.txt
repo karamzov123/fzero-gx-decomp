@@ -584,4 +584,5 @@ pilotpoint_cleared_on_card_busy = .bss:0x0000945A; // type:object size:0x1 scope
 pilotpoint_unread_card_busy = .bss:0x0000945B; // type:object size:0x1 scope:local data:byte
 pilotpoint_save_succeeded = .bss:0x0000945C; // type:object size:0x1 scope:local data:byte
 pilotpoint_card_expired = .bss:0x00009460; // type:object size:0x4 data:4byte
-pilotpoint_password_record = .bss:0x00009464; // type:object size:0x1E data:byte
+pilotpoint_password_record = .bss:0x00009464; // type:object size:0x1A data:byte
+pilotpoint_unread_bytes = .bss:0x00009480; // type:object size:0x2 data:byte

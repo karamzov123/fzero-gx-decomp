@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "msl/math_functions.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
@@ -78,18 +79,6 @@ typedef struct { u8 r, g, b, a; } Rgba;
 typedef struct { Rgba e[5]; } Tbl;
 
 
-typedef struct {
-    u16 player;
-    u8 port_low_to_player_states[0x1E];
-    RenderView *car_views;
-    u8 rob_views_and_settings[0x14];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-} CarViews2pContext;
 #include "game/game_main.h"
 extern void sprite_draw_now(void *);
 extern u16 bitmap_get_image_height(u32 value);
@@ -303,78 +292,12 @@ extern char sels_caption_master_ger[];
 extern char sels_caption_master_fra[];
 extern char sels_caption_master_spa[];
 extern char sels_caption_master_ita[];
-typedef struct {
-    u8 pad0[0x20];
-    RenderView *car_views;
-    u8 pad24[0x14];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-    u8 pad50[0x14];
-    s16 link_index;
-} OtherCarViewsContext;
-
-typedef struct {
-    u8 pad_0[0x18];
-    f32 rob_lod_mask;
-    f32 player_states;
-    RenderView *car_views;
-    u8 pad_24[0x14];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-    u8 pad_50[0x14];
-    u16 link_index;
-    u8 pad_66[0x1A];
-    void *unused_pointer;
-} CarView1pContext;
 
 
-typedef struct {
-    u8 pad_0[0x24];
-    RenderView *rob_views;
-    u8 pad_28[0x10];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-} RobView1pContext;
 
-typedef struct CarViews4pContext {
-    s16 player;
-    u8 pad_2[0x1E];
-    RenderView *car_views;
-    u8 pad_24[0x14];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-} CarViews4pContext;
 
-struct RobViews2pContext {
-    u16 player;
-    u8 pad_2[0x22];
-    RenderView *rob_views;
-    u8 pad_28[0x10];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-};
 
-struct RobViews4pContext { s16 index; u8 pad_2[0x22]; RenderView *rob_views; u8 pad_28[0x10]; f32 f[6]; };
+
 
 void sels_disp_tatebou(s32 left, s32 top, u8 page);
 
@@ -421,22 +344,22 @@ void sels_disp_player_window_4p(s32 x, s32 y, s32 idx);
 
 void sels_disp_empty_window(u32 x, u32 y);
 
-void sels_disp_other_car_views(OtherCarViewsContext *ctx);
+void sels_disp_other_car_views(SelMachineConfig *ctx);
 
-void sels_disp_car_view_1p(CarView1pContext *self);
-
-
-void sels_disp_rob_view_1p(RobView1pContext* self);
+void sels_disp_car_view_1p(SelMachineConfig *self);
 
 
-void sels_disp_car_views_2p(CarViews2pContext *ctx);
-
-void sels_disp_car_views_4p(CarViews4pContext *obj);
-
-void sels_disp_rob_views_2p(struct RobViews2pContext *ctx);
+void sels_disp_rob_view_1p(SelMachineConfig* self);
 
 
-void sels_disp_rob_views_4p(struct RobViews4pContext *ctx);
+void sels_disp_car_views_2p(SelMachineConfig *ctx);
+
+void sels_disp_car_views_4p(SelMachineConfig *obj);
+
+void sels_disp_rob_views_2p(SelMachineConfig *ctx);
+
+
+void sels_disp_rob_views_4p(SelMachineConfig *ctx);
 
 void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32 scale_x, f32 scale_y);
 
@@ -3669,17 +3592,17 @@ int sels_is_player_decided(s16 player) {
 }
 
 
-void sels_disp_other_car_views(OtherCarViewsContext *ctx) {
+void sels_disp_other_car_views(SelMachineConfig *ctx) {
     FontDrawPacket packet = sprite_default_packet;
     s16 i;
     s16 var_r29;
 
-    ctx->cam_pos_x = 0.5f;
-    ctx->cam_pos_y = -4.5f;
-    ctx->cam_pos_z = -17.5f;
-    ctx->cam_intr_x = 0.5f;
-    ctx->cam_intr_y = 0.0f;
-    ctx->cam_intr_z = 0.0f;
+    ctx->cam_pos.x = 0.5f;
+    ctx->cam_pos.y = -4.5f;
+    ctx->cam_pos.z = -17.5f;
+    ctx->cam_intr.x = 0.5f;
+    ctx->cam_intr.y = 0.0f;
+    ctx->cam_intr.z = 0.0f;
 
     packet = sprite_default_packet;
 
@@ -3723,7 +3646,7 @@ void sels_disp_other_car_views(OtherCarViewsContext *ctx) {
 }
 
 
-void sels_disp_car_view_1p(CarView1pContext *self) {
+void sels_disp_car_view_1p(SelMachineConfig *self) {
     RaceSelect *select = &race_select;
     s16 index;
     int offset;
@@ -3731,12 +3654,12 @@ void sels_disp_car_view_1p(CarView1pContext *self) {
 
     index = *(s16 *)self;
     offset = select->players[index].car;
-    self->cam_pos_x = 0.5f;
-    self->cam_pos_y = -4.5f;
-    self->cam_pos_z = -17.5f;
-    self->cam_intr_x = 0.5f;
-    self->cam_intr_y = 0.0f;
-    self->cam_intr_z = 0.0f;
+    self->cam_pos.x = 0.5f;
+    self->cam_pos.y = -4.5f;
+    self->cam_pos.z = -17.5f;
+    self->cam_intr.x = 0.5f;
+    self->cam_intr.y = 0.0f;
+    self->cam_intr.z = 0.0f;
 
     packet = sprite_default_packet;
 
@@ -3764,15 +3687,15 @@ void sels_disp_car_view_1p(CarView1pContext *self) {
 }
 
 
-void sels_disp_rob_view_1p(RobView1pContext* self) {
+void sels_disp_rob_view_1p(SelMachineConfig* self) {
     FontDrawPacket local;
 
-    self->cam_pos_x = 0.0f;
-    self->cam_pos_y = 0.5f;
-    self->cam_pos_z = -2.9f;
-    self->cam_intr_x = 0.0f;
-    self->cam_intr_y = 0.5f;
-    self->cam_intr_z = 0.0f;
+    self->cam_pos.x = 0.0f;
+    self->cam_pos.y = 0.5f;
+    self->cam_pos.z = -2.9f;
+    self->cam_intr.x = 0.0f;
+    self->cam_intr.y = 0.5f;
+    self->cam_intr.z = 0.0f;
 
     local = sprite_default_packet;
     local.x = 442.0f;
@@ -3794,17 +3717,17 @@ void sels_disp_rob_view_1p(RobView1pContext* self) {
 
 
 
-void sels_disp_car_views_2p(CarViews2pContext *ctx)
+void sels_disp_car_views_2p(SelMachineConfig *ctx)
 {
     FontDrawPacket v;
     s32 row; /* views used so far */
     s32 i;
 
-    ctx->cam_pos_x = 0.0f;
-    ctx->cam_pos_y = -4.2f;
-    ctx->cam_pos_z = -17.0f;
-    ctx->cam_intr_x = 0.0f;
-    ctx->cam_intr_z = 0.0f;
+    ctx->cam_pos.x = 0.0f;
+    ctx->cam_pos.y = -4.2f;
+    ctx->cam_pos.z = -17.0f;
+    ctx->cam_intr.x = 0.0f;
+    ctx->cam_intr.z = 0.0f;
 
     i = 0;
     row = 0;
@@ -3818,11 +3741,11 @@ void sels_disp_car_views_2p(CarViews2pContext *ctx)
         ctx->player = i;
 
         if (car_id == CAR_SCARP)
-            ctx->cam_intr_y = 3.48f;
+            ctx->cam_intr.y = 3.48f;
         else if (car_id == CAR_RROCK)
-            ctx->cam_intr_y = 3.12f;
+            ctx->cam_intr.y = 3.12f;
         else
-            ctx->cam_intr_y = 2.2f;
+            ctx->cam_intr.y = 2.2f;
 
         v = sprite_default_packet;
         v.x = 312.0f;
@@ -3847,18 +3770,18 @@ void sels_disp_car_views_2p(CarViews2pContext *ctx)
 }
 
 
-void sels_disp_car_views_4p(CarViews4pContext *obj) {
+void sels_disp_car_views_4p(SelMachineConfig *obj) {
     FontDrawPacket packet;
     s32 view;
     s32 i;
     s16 car;
     u8 slot;
 
-    obj->cam_pos_x = 0.6f;
-    obj->cam_pos_y = -1.3f;
-    obj->cam_pos_z = -16.0f;
-    obj->cam_intr_x = 0.2f;
-    obj->cam_intr_z = 0.0f;
+    obj->cam_pos.x = 0.6f;
+    obj->cam_pos.y = -1.3f;
+    obj->cam_pos.z = -16.0f;
+    obj->cam_intr.x = 0.2f;
+    obj->cam_intr.z = 0.0f;
     for (i = 0, view = 0; i < 4; i++) {
         car = race_select.players[i].car;
         slot = sels_get_player_order((u8)i);
@@ -3867,13 +3790,13 @@ void sels_disp_car_views_4p(CarViews4pContext *obj) {
         }
         obj->player = i;
         if (car == CAR_SCARP) {
-            obj->cam_intr_y = 1.12f;
+            obj->cam_intr.y = 1.12f;
         } else if (car == CAR_RROCK) {
-            obj->cam_intr_y = 0.6f;
+            obj->cam_intr.y = 0.6f;
         } else if (car == CAR_BBULL) {
-            obj->cam_intr_y = 0.12f;
+            obj->cam_intr.y = 0.12f;
         } else {
-            obj->cam_intr_y = 0.0f;
+            obj->cam_intr.y = 0.0f;
         }
         packet = sprite_default_packet;
         packet.x = (slot % 2) * 0x12D + 0xE3;
@@ -3894,17 +3817,17 @@ void sels_disp_car_views_4p(CarViews4pContext *obj) {
 }
 
 
-void sels_disp_rob_views_2p(struct RobViews2pContext *ctx) {
+void sels_disp_rob_views_2p(SelMachineConfig *ctx) {
     FontDrawPacket loc;
     s32 i;
     s32 row;
 
-    ctx->cam_pos_x = 0.2f;
-    ctx->cam_pos_y = 0.5f;
-    ctx->cam_pos_z = -2.5f;
-    ctx->cam_intr_x = 0.45f;
-    ctx->cam_intr_y = 0.6f;
-    ctx->cam_intr_z = 0.0f;
+    ctx->cam_pos.x = 0.2f;
+    ctx->cam_pos.y = 0.5f;
+    ctx->cam_pos.z = -2.5f;
+    ctx->cam_intr.x = 0.45f;
+    ctx->cam_intr.y = 0.6f;
+    ctx->cam_intr.z = 0.0f;
     row = 0;
     for (i = 0; i < 4; i++) {
         s32 v = race_select.players[i].car;
@@ -3947,23 +3870,23 @@ typedef float f32;
 
 
 
-void sels_disp_rob_views_4p(struct RobViews4pContext *ctx) {
+void sels_disp_rob_views_4p(SelMachineConfig *ctx) {
     s32 view;
     s32 i;
     FontDrawPacket loc;
     i = 0;
-    ctx->f[0] = 0.0f;
-    ctx->f[1] = 0.62f;
-    ctx->f[2] = -2.64f;
-    ctx->f[3] = 0.03f;
-    ctx->f[4] = 0.64f;
-    ctx->f[5] = 0.0f;
+    ctx->cam_pos.x = 0.0f;
+    ctx->cam_pos.y = 0.62f;
+    ctx->cam_pos.z = -2.64f;
+    ctx->cam_intr.x = 0.03f;
+    ctx->cam_intr.y = 0.64f;
+    ctx->cam_intr.z = 0.0f;
     view = 0;
     for (; i < 4; i++) {
         s16 v = race_select.players[i].car;
         u8 k = sels_get_player_order((u8)i);
         if (v != -1) {
-            ctx->index = i;
+            ctx->player = i;
             loc = sprite_default_packet;
             loc.x = ((k % 2) * 300 + 224);
             loc.y = (((k >> 1) & 0x7f) * 200 + 176);
@@ -5203,21 +5126,8 @@ char sels_caption_very_light_load_jpn[] = "\222\264\214y\227\312\213\211";
 #endif
 
 
-/* ax_get_dummy_course_record's output: the course record (time, machine and its parts) */
-typedef struct {
-    u8 minutes;
-    u8 seconds;
-    u16 ms;
-    u8 car[4];  /* [0] machine id (41+ = custom, then three part ids) */
-    u8 balance;       /* 0-100, the bar position */
-    u8 stock_car;       /* cell of the 6x7 sheet at 0xA000 */
-    u16 max_speed;
-    u8 pad_C[0xC];
-    u16 valid;
-} RecordTime;
 
 
-extern void ax_get_dummy_course_record(u8, RecordTime *);
 extern void sprite_skew_callback(const FontDrawPacket *, FontVertex *);
 /* retail evaluates the scales before the language argument, so they precede it (same registers);
  * sel_static_disp.c's definitions list them later. Both callees still match with this order. */
@@ -5234,7 +5144,7 @@ static const GXColor sels_ax_record_bar_color = {0x00, 0xFF, 0x00, 0xFF};
 
 void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     FontDrawPacket packet;
-    RecordTime rec;
+    AxCourseRecord rec;
     s16 a;
     s16 b;
     s32 row;
@@ -5245,7 +5155,7 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
 
     sels_find_cup_course(race_select.course, &a, &b);
     ax_get_dummy_course_record((a - 6) * 6 + b, &rec);
-    if (rec.valid == 0 || (rec.minutes == 8 && rec.seconds == 44 && rec.ms == 287)) {
+    if (rec.run_count == 0 || (rec.minutes == 8 && rec.seconds == 44 && rec.milliseconds == 287)) {
         packet = sprite_default_packet;
         packet.image = 12;
         packet.x = x;
@@ -5311,9 +5221,9 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
     font_set_z(0.09f);
     font_set_scale(0.86f, 0.86f);
     font_set_pos(x + 74, y + 70);
-    font_printf(sels_str_time_format, rec.minutes, rec.seconds, rec.ms);
+    font_printf(sels_str_time_format, rec.minutes, rec.seconds, rec.milliseconds);
 
-    machine = rec.car[0];
+    machine = rec.car;
     if (machine < 41) {
         packet = sprite_default_packet;
         row = machine / 6;
@@ -5330,7 +5240,7 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
         packet.scale_y = 0.11428572f;
         packet.z = 0.09f;
         SprToBuf(&packet);
-        sels_disp_car_name_z(x + 132, y + 45, 10, rec.car[0], 0.6f, 0.6f,
+        sels_disp_car_name_z(x + 132, y + 45, 10, rec.car, 0.6f, 0.6f,
                     main_language, 0, 0, 6.0f);
     } else {
         packet = sprite_default_packet;
@@ -5346,8 +5256,8 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
         packet.scale_y = 0.11428572f;
         packet.z = 0.09f;
         SprToBuf(&packet);
-        sels_disp_car_name_by_parts(x + 132, y + 46, 10, rec.car[0], 0.49f, 0.49f,
-                    main_language, rec.car[1], rec.car[2], rec.car[3], 6.0f);
+        sels_disp_car_name_by_parts(x + 132, y + 46, 10, rec.car, 0.49f, 0.49f,
+                    main_language, rec.parts[0], rec.parts[1], rec.parts[2], 6.0f);
     }
 
     packet = sprite_default_packet;
@@ -6749,53 +6659,39 @@ void sels_disp_course_music_toggle(u8 course) {
     font_print("\203\244");
 }
 
-typedef struct PlayerOrderEntry {
-    u8 pad[0x0E];
-    s16 value;
-    u8 tail[0x10];
-} PlayerOrderEntry;
 
 
 u8 sels_get_player_order(u8 player) {
-    PlayerOrderEntry *entry;
-    u32 index = player & 0xFF;
+    s32 index = player;
     u8 count = 0;
+    s32 i;
 
-    if (index >= 4) {
+    if (player >= 4) {
         return 0;
     }
-    entry = (PlayerOrderEntry *)&race_select;
-    if (race_select.players[(u8)player].car == -1) {
+    if (race_select.players[player].car == -1) {
         return 0;
     }
-    for (; (s32)index > 0; index--) {
-        if (entry->value != -1) {
+    for (i = 0; i < index; i++) {
+        if (race_select.players[i].car != -1) {
             count++;
         }
-        entry++;
     }
     return count;
 }
 
-typedef struct PlayerByOrderEntry {
-    u8 pad[0x0E];
-    s16 value;
-    u8 tail[0x10];
-} PlayerByOrderEntry;
 
 
 int sels_get_player_by_order(u8 order) {
-    PlayerByOrderEntry *entry = ((PlayerByOrderEntry *)&race_select);
     s32 index = -1;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (entry->value != -1) {
+        if (race_select.players[i].car != -1) {
             if (++index == order) {
                 return i;
             }
         }
-        entry++;
     }
     return 0;
 }

@@ -41,33 +41,13 @@ typedef struct {
     f64 d;
 } Mtx;
 
-/* coli_sweep_road */
-typedef struct CarCornerPosView {
-    unsigned char pad00[0x08];
-    f32 pos_x;
-    f32 pos_y;
-    f32 pos_z;
-    unsigned char pad14[0x30];
-    f32 compression;
-    f32 rest_length;
-} CarCornerPosView;
 
 /* coli_sweep_road */
-/* coli_sweep_road */
-typedef struct SweepStartDest {
-    unsigned char pad00[0xc];
-    Vec3 values;
-} SweepStartDest;
 
 /* coli_sweep_road */
 
 
 /* car_phys_update */
-/* car_phys_collide_cars */
-typedef struct ContactAxisOut {
-    u8 pad0[0xc]; Vec3 dir; Vec3 axis; u8 pad24[0x30-0x24];
-    f32 speed, axis_z;
-} ContactAxisOut;
 
 /* car_phys_end_frame */
 
@@ -196,8 +176,8 @@ void car_phys_reward_destroy(CarBody *self);
 void car_phys_reward_boost(CarBody *self);
 f32 car_phys_get_hit_power(CarBody *self, int other_is_boosting);
 s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f32 *outF);
-void car_phys_calc_corner_pos(void *car, CarCornerPosView *self);
-void car_phys_set_sweep_start(CarBody *self, SweepStartDest *dest);
+void car_phys_calc_corner_pos(void *car, CarCorner *self);
+void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest);
 int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
 int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
 void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel);
@@ -871,8 +851,8 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
     f32 radius_a, radius_b;
     f32 scale_a, scale_b, offset_a, impulse_ratio;
     int colliding, both_cpu, destroyed_a, destroyed_b, a_takes_damage, b_takes_damage;
-    ContactAxisOut contact_a;
-    ContactAxisOut contact_b;
+    ContactAxisResult contact_a;
+    ContactAxisResult contact_b;
     Vec3 hit_pos_a, hit_pos_b, start_a, start_b, momentum_a, momentum_b, normal;
     Vec3 impulse_a, impulse_b, midpoint, hit_axis, scaled_impulse, half_normal, local_impulse;
     f32 hit_time;
@@ -940,8 +920,8 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         }
         psvec_add(&car_a->pos,&car_b->pos,&midpoint);
         psvec_scale(&midpoint,0.5f,&midpoint);
-        other_scratch = car_phys_calc_contact_axis(car_a,(void *)&contact_a,&midpoint);
-        axis_depth = car_phys_calc_contact_axis(car_b,(void *)&contact_b,&midpoint);
+        other_scratch = car_phys_calc_contact_axis(car_a,&contact_a,&midpoint);
+        axis_depth = car_phys_calc_contact_axis(car_b,&contact_b,&midpoint);
         if (other_scratch > axis_depth) hit_axis = contact_a.axis;
         else { hit_axis.x = -contact_b.axis.x; hit_axis.y = -contact_b.axis.y; hit_axis.z = -contact_b.axis.z; }
         other_scratch = car_phys_vec_len(&momentum_a);
@@ -2777,7 +2757,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
     base = (u8 *)p;
     for (i = 0; i < 4; i++) {
         part = (CarCorner *)(base + 0x244);
-        car_phys_calc_corner_pos( p, (CarCornerPosView *)part);
+        car_phys_calc_corner_pos( p, part);
         if (part->flags & 4) {
             p->corners[0].flags |= 4;
             p->corners[1].flags |= 4;
@@ -2803,7 +2783,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
         if (!(((CarCorner *)(base2 + 0x244))->flags & 2)) {
             all_airborne = 0;
         }
-        car_phys_set_sweep_start( p, (SweepStartDest *)(q + 0x3B4));
+        car_phys_set_sweep_start( p, (BodyPoint *)(q + 0x3B4));
         base2 += 0x5c;
         q += 0x30;
     }
@@ -3556,15 +3536,15 @@ s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f3
 /* fzgx:end car_phys_sweep_course */
 
 /* fzgx:begin car_phys_calc_corner_pos */
-void car_phys_calc_corner_pos(void *car, CarCornerPosView *self) {
-    mathutil_mtxA_tf_point_xyz((void *)((char *)self + 0x14), self->pos_x,
-        self->pos_y + self->compression - self->rest_length, self->pos_z);
+void car_phys_calc_corner_pos(void *car, CarCorner *self) {
+    mathutil_mtxA_tf_point_xyz(&self->prev_pos, self->pos.x,
+        self->pos.y + self->compression - self->rest_length, self->pos.z);
 }
 /* fzgx:end car_phys_calc_corner_pos */
 
 /* fzgx:begin car_phys_set_sweep_start */
-void car_phys_set_sweep_start(CarBody *self, SweepStartDest *dest) {
-    dest->values = self->pos;
+void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest) {
+    dest->sweep_start = self->pos;
 }
 /* fzgx:end car_phys_set_sweep_start */
 

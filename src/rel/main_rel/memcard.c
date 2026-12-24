@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "game/main_rel/ghost_types.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/rep_memcard_api.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -181,32 +182,19 @@ typedef struct MemcardPathBuf {
     u32 w[0x13];
 } MemcardPathBuf;
 
-/* a ghost file on the card: the header, then the ghost's record */
+
+/* the game's own file on the card */
+typedef struct MemcardSaveFile {
+    u8 header[0x2060]; /* MemcardFile up to its data */
+    SaveData save;
+} MemcardSaveFile;
+
+/* a ghost file on the card */
 typedef struct MemcardGhostFile {
-    u8 pad_0[0x2060];
-    u8 car;
-    u8 course;
-    u8 pad_2062[2];
-    u8 has_parts;
-    u8 body_part;
-    u8 cockpit_part;
-    u8 booster_part;
-    u8 pad_2068[0x1C];
-    u8 minutes;
-    u8 seconds;
-    u16 milliseconds;
+    u8 header[0x2060]; /* MemcardFile up to its data */
+    GhostHeader ghost;
 } MemcardGhostFile;
 
-typedef struct MemcardSerialBuf {
-    u8 pad_0[0x2060];
-    u16 serial_32;
-    u8 pad_2062[0x4];
-    u16 serial_48;
-    u8 pad_2068[0x198];
-    u16 serial_0;
-    u8 pad_2202[0x537E];
-    u16 serial_16;
-} MemcardSerialBuf;
 
 /* memcard_update_list_mode */
 typedef struct McReplayInfo {
@@ -279,22 +267,7 @@ typedef struct {
 } McFileKey;
 
 
-/* memcard_free_file_menu */
-typedef struct {
-    u8 car_type, course, min, sec;
-    u16 ms;
-    u8 is_custom, body_id, cockpit_id, booster_id;
-} McGhostA;
 
-/* memcard_free_file_menu */
-typedef struct {
-    u8 car_type, course;
-    u8 pad_2[2];
-    u8 is_custom, body_id, cockpit_id, booster_id;
-    u8 pad_8[0x1C];
-    u8 min, sec;
-    u16 ms;
-} McGhostB;
 
 /* memcard_draw_frame_left */
 typedef struct TimeParts {
@@ -3717,20 +3690,20 @@ void memcard_update_save_mode(CardTask *a)
             break;
         case 0:
             if (m->file_type == 1) {
-                MemcardSerialBuf *buf;
+                MemcardSaveFile *buf;
                 if (a->work->flags & 0x10000) {
-                    buf = (MemcardSerialBuf *)m->buffer;
-                    buf->serial_0 = m->serial;
+                    buf = (MemcardSaveFile *)m->buffer;
+                    buf->save.card_serial_0 = m->serial;
                     m = *(CardWork * *)&a->work;
-                    buf->serial_16 = m->serial >> 16;
+                    buf->save.card_serial_16 = m->serial >> 16;
                     m = *(CardWork * *)&a->work;
-                    buf->serial_32 = m->serial >> 32;
+                    buf->save.card_serial_32 = m->serial >> 32;
                     m = a->work;
-                    buf->serial_48 = m->serial >> 48;
-                    memcard_game_data.card_serial_0 = buf->serial_0;
-                    memcard_game_data.card_serial_16 = buf->serial_16;
-                    memcard_game_data.card_serial_32 = buf->serial_32;
-                    memcard_game_data.card_serial_48 = buf->serial_48;
+                    buf->save.card_serial_48 = m->serial >> 48;
+                    memcard_game_data.card_serial_0 = buf->save.card_serial_0;
+                    memcard_game_data.card_serial_16 = buf->save.card_serial_16;
+                    memcard_game_data.card_serial_32 = buf->save.card_serial_32;
+                    memcard_game_data.card_serial_48 = buf->save.card_serial_48;
                     a->has_game_card_serial = 1;
                     a->game_card_serial = a->work->serial;
                     memcard_game_slot = a->chan;
@@ -5739,11 +5712,11 @@ void memcard_update_load_mode(CardTask *card_slot) {
                 break;
             } else if ((card_slot->work->flags & 0x20) == 0) {
                 if (card_slot->work->file_type == 1) {
-                    MemcardSerialBuf *sbuf = (MemcardSerialBuf *)card_slot->work->buffer;
-                    if ((s64)(s32)sbuf->serial_0
-                            + ((u64)sbuf->serial_16 << 16)
-                            + ((u64)sbuf->serial_32 << 32)
-                            + ((u64)sbuf->serial_48 << 48)
+                    MemcardSaveFile *sbuf = (MemcardSaveFile *)card_slot->work->buffer;
+                    if ((s64)(s32)sbuf->save.card_serial_0
+                            + ((u64)sbuf->save.card_serial_16 << 16)
+                            + ((u64)sbuf->save.card_serial_32 << 32)
+                            + ((u64)sbuf->save.card_serial_48 << 48)
                         != card_slot->work->serial) {
                         card_slot->work->result = -124;
                         card_slot->work->flags |= 2;
@@ -6829,15 +6802,15 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                 dc = (MemcardGhostFile *)ctx->work->fileBuffer;
                 if (mode_current == MD_GAME) {
                     if (rec->type == 2) {
-                        hdr10.car = dc->car;
-                        hdr10.course = dc->course;
-                        hdr10.time_min = dc->minutes;
-                        hdr10.time_sec = dc->seconds;
-                        hdr10.time_ms = dc->milliseconds;
-                        hdr10.has_parts = dc->has_parts;
-                        hdr10.body_part = dc->body_part;
-                        hdr10.cockpit_part = dc->cockpit_part;
-                        hdr10.booster_part = dc->booster_part;
+                        hdr10.car = dc->ghost.car;
+                        hdr10.course = dc->ghost.course;
+                        hdr10.time_min = dc->ghost.total_time.min;
+                        hdr10.time_sec = dc->ghost.total_time.sec;
+                        hdr10.time_ms = dc->ghost.total_time.ms;
+                        hdr10.has_parts = dc->ghost.has_parts;
+                        hdr10.body_part = dc->ghost.body;
+                        hdr10.cockpit_part = dc->ghost.cockpit;
+                        hdr10.booster_part = dc->ghost.booster;
                         if (dc != 0) {
                             alloc_free_to_heap(__OSCurrHeap, dc, "memcard.c", MC_LINE(0x19aa));
                             ctx->work->fileBuffer = 0;
@@ -6850,7 +6823,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         mem_util_copy(rec->info, &hdr10, 0x0a);
                     } else if (rec->type == 5) {
                         if (rec->info != 0) {
-                            replay_unpack_header(&dc->car, &out.course_id, &out.car, &out.human_count, &out.race_mode,
+                            replay_unpack_header(&dc->ghost.car, &out.course_id, &out.car, &out.human_count, &out.race_mode,
                                        &out.class_id, &out.racer_count, &out.has_records, &out.body_part);
                             replay_info.course_id = out.course_id;
                             replay_info.race_mode = out.race_mode;
@@ -6871,7 +6844,7 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         mem_util_copy(rec->info, &replay_info, 8);
                     }
                 } else {
-                    mem_util_copy(rec->info, &dc->car, ctx->work->dataSize);
+                    mem_util_copy(rec->info, &dc->ghost.car, ctx->work->dataSize);
                     if (ctx->work->fileBuffer != 0) {
                         alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19d9));
                         ctx->work->fileBuffer = 0;
@@ -10282,8 +10255,8 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
     s32 y;
     u32 shown;
     s32 ok;
-    McGhostA *ghost_a;
-    McGhostB *ghost_b;
+    McGhostInfo *ghost_a;
+    GhostHeader *ghost_b;
     McFileKey *key;
 #if VERSION != VERSION_JPN
     s16 *top;
@@ -10712,14 +10685,14 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
                 ghost_b = file->info;
             }
             if (ghost_a != NULL) {
-                memcard_draw_car_icon(ghost_a->car_type, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
+                memcard_draw_car_icon(ghost_a->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_a->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->car_type, ghost_a->is_custom, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
             }
             if (ghost_b != NULL) {
-                memcard_draw_car_icon(ghost_b->car_type, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
+                memcard_draw_car_icon(ghost_b->car, 0, 1, VERSION_SELECT(0xBE, 220, 0xBE), ROW_Y(i) - 1, 0.3f, 0.3f, 0.08f);
                 memcard_draw_course_name(ghost_b->course, VERSION_SELECT(0x152, 360, 0x152), ROW_Y(i) + 3, 0.8f, 0.08f);
-                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->car_type, ghost_b->is_custom, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
+                memcard_draw_list_car_name(VERSION_SELECT(0xD5, 243, 0xD5), ROW_Y(i) + 9, 0.55f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
             }
         } else if (file->type == 4) {
             {
@@ -11059,29 +11032,29 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
             font_printf("%s\n", MSG(83));
 #endif
             if (ghost_a != NULL) {
-                memcard_draw_car_icon(ghost_a->car_type, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+                memcard_draw_car_icon(ghost_a->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
                 memcard_draw_course_title(ghost_a->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                memcard_draw_time(ghost_a->min, ghost_a->sec, ghost_a->ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                memcard_draw_time(ghost_a->time_min, ghost_a->time_sec, ghost_a->time_ms, 0x214, 0x176, 1.0f, 0.0600000024f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car_type, ghost_a->is_custom, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
-                } else if (ghost_a->car_type >= 0x29 && ghost_a->is_custom != 0) {
-                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_a->car_type, 0.65f, 0.65f,
-                                main_language, ghost_a->body_id, ghost_a->cockpit_id, ghost_a->booster_id, 0.0600000024f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_a->car, ghost_a->has_parts, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
+                } else if (ghost_a->car >= 0x29 && ghost_a->has_parts != 0) {
+                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f,
+                                main_language, ghost_a->body_part, ghost_a->cockpit_part, ghost_a->booster_part, 0.0600000024f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_a->car, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
                 }
             }
             if (ghost_b != NULL) {
-                memcard_draw_car_icon(ghost_b->car_type, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
+                memcard_draw_car_icon(ghost_b->car, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
                 memcard_draw_course_title(ghost_b->course, 0xFD, 0x15E, 0.75f, 0.0600000024f);
-                memcard_draw_time(ghost_b->min, ghost_b->sec, ghost_b->ms, 0x214, 0x176, 1.0f, 0.0600000024f);
+                memcard_draw_time(ghost_b->total_time.min, ghost_b->total_time.sec, ghost_b->total_time.ms, 0x214, 0x176, 1.0f, 0.0600000024f);
                 if (mode_current == MD_GAME) {
-                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car_type, ghost_b->is_custom, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
-                } else if (ghost_b->car_type >= 0x29 && ghost_b->is_custom != 0) {
-                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_b->car_type, 0.65f, 0.65f,
-                                main_language, ghost_b->body_id, ghost_b->cockpit_id, ghost_b->booster_id, 0.0600000024f);
+                    memcard_draw_detail_car_name(0x214, 0x160, 0.6f, ghost_b->car, ghost_b->has_parts, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
+                } else if (ghost_b->car >= 0x29 && ghost_b->has_parts != 0) {
+                    sels_disp_car_name_by_parts(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f,
+                                main_language, ghost_b->body, ghost_b->cockpit, ghost_b->booster, 0.0600000024f);
                 } else {
-                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car_type, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
+                    sels_disp_car_name_z(0x214, 0x160, 10, ghost_b->car, 0.65f, 0.65f, main_language, 0, 0, 0.0600000024f);
                 }
             }
         } else if (memcard_files[menu->card][menu->cursor].type == 4) {

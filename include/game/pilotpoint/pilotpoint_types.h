@@ -38,17 +38,6 @@ typedef struct PPPilotModels {
     Rob robs[3];
 } PPPilotModels;
 
-/* fzgx:begin pilotpoint_password_init */
-typedef struct PPRecord {
-    u8 minutes;
-    u8 seconds;
-    u16 milliseconds;
-    u8 car;
-    u8 pad_5[0x3];
-    u8 balance;
-    u8 pad_9[0x15];
-} PPRecord;
-
 /* a scissor rectangle for a sprite's vertex callback */
 typedef struct PPRect {
     s16 x, y, w, h;

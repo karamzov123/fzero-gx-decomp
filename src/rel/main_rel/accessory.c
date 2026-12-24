@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "game/quat.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/accessory_b_api.h"
@@ -59,25 +60,6 @@ typedef struct MomoSuneNodeRow {
     AccessoryNode n[8];
 } MomoSuneNodeRow;
 
-typedef struct {
-    u8 minutes;
-    u8 seconds;
-    u16 ms;
-    u8 car_id;
-    u8 pad_5[3];
-    u8 balance;
-    u8 stock_car;
-    u16 max_speed;
-    u8 unused_bytes[3];
-    u8 max_speed_car;
-    u8 best_lap_car;
-    u8 best_lap_minutes;
-    u8 best_lap_seconds;
-    u8 pad_13;
-    u16 best_lap_ms;
-    u8 pad_16[2];
-    u16 run_count;
-} AxCourseRecord;
 
 extern void mathutil_quat_from_two_vecs(void *, void *, void *);
 extern void *av_disp_get_effective_vertices(AvModel *);
@@ -187,7 +169,6 @@ f32 accessory_pow_int(s32 exponent, f32 value);
 void ax_get_random_parts_and_car(u8 *body0, u8 *body1, u8 *body2, u8 *cockpit0, u8 *cockpit1, u8 *cockpit2, u8 *booster0, u8 *booster1, u8 *booster2, u8 *car);
 u8 ax_get_course_index(u8 value);
 u8 ax_get_car_number(u8 value);
-void ax_get_dummy_course_record(u8 unused, AxCourseRecord *data);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
    functions (4050C "_vtx" .. 405B8 "WIN_3RD", "accessory.c" at 40530) follow these objects in first-use order. */
@@ -8927,15 +8908,15 @@ u8 ax_get_car_number(u8 value) {
 void ax_get_dummy_course_record(u8 unused, AxCourseRecord *data) {
     data->minutes = 1;
     data->seconds = 2;
-    data->ms = 3;
-    data->car_id = 0;
+    data->milliseconds = 3;
+    data->car = 0;
     data->balance = game_frame_count % 255;
     data->stock_car = 1;
     data->max_speed_car = 2;
     data->max_speed = 1234;
     data->best_lap_minutes = 5;
     data->best_lap_seconds = 6;
-    data->best_lap_ms = 7;
+    data->best_lap_milliseconds = 7;
     data->best_lap_car = 4;
     data->run_count = 982;
 }

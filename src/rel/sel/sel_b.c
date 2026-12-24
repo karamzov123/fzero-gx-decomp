@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/alloc_api.h"
@@ -114,21 +115,12 @@ extern s16 sel_config_car_lod;
 
 extern u8 sel_is_slot_a_garage_loaded;
 
-typedef struct {
-    u8 is_slot_b_loaded;  // 2 loads, 2 stores
-    u8 pad_1[0xF];
-} SelGarageLoadedFlags;
-extern SelGarageLoadedFlags sel_garage_loaded_flags;
+extern u8 sel_garage_loaded_flags[0x10];
 
 extern RenderView sel_car_views[4];
 
 extern s8 sel_is_course_selectable[0x70];
 
-typedef struct {
-    u32 flags;  // 4 loads, 1 stores
-    u8 pad_4[0xC];
-} SelAfterMemcardFlags;
-extern SelAfterMemcardFlags sel_after_memcard_flags;
 
 extern void *sel_main_event_manager;
 
@@ -151,11 +143,6 @@ extern s16 sel_custom_car_lod;
 extern u32 sel_game_data_loaded;
 
 
-typedef struct {
-    u32 event_id;  // 2 loads, 1 stores
-    u8 pad_4[0x38];
-} SelMemcardLoadEvent;
-extern SelMemcardLoadEvent sel_memcard_load_event;
 
 
 #include "font.h"
@@ -289,8 +276,6 @@ struct SelModeIcon {
 /* sel_disp_course_cursor */
 /* sel_disp_cup_menu */
 /* sel_disp_ac_course_menu */
-typedef struct { u8 minutes; u8 seconds; u16 ms; u8 car_id; u8 pad_5[3]; u8 balance; u8 stock_car; u16 max_speed; u8 unused_bytes[3]; u8 max_speed_car; u8 best_lap_car; u8 best_lap_minutes; u8 best_lap_seconds; u8 pad_13; u16 best_lap_ms; u8 pad_16[2]; u16 run_count; u8 pad_1a[6]; } SelAxCourseMenuRecord;
-/* sel_disp_ac_course_menu */
 
 /* sel_disp_ac_entries */
 struct SelAcEntryArgs {
@@ -308,16 +293,6 @@ struct SelAcEntryArgs {
     char name[17];
 };
 /* sel_disp_ac_ghost_choice */
-/* sel_disp_left_right_arrows */
-typedef struct {
-    u16 held_buttons;
-    u16 held_analog;
-    u8 pad_4[0x4];
-    u16 pressed_buttons;
-    u8 pad_a[0x6];
-    u16 repeat_buttons;
-    u16 repeat_analog;
-} SelPadButtons;
 /* sel_disp_pilot_view_ac */
 /* sel_pilot_view_callback_ac */
 typedef struct {
@@ -369,26 +344,6 @@ struct SelLanguageOffsets { s32 a[6]; };
 /* sel_car_map_view_callback (renamed) */
 /* sel_car_map_view_callback (renamed) */
 /* sel_car_map_view_callback (renamed) */
-/* sel_disp_ac_course_record (renamed) */
-typedef struct {
-    u8 minutes;
-    u8 seconds;
-    u16 ms;
-    u8 car_id;
-    u8 pad_5[3];
-    u8 balance;
-    u8 stock_car;
-    u16 max_speed;
-    u8 unused_bytes[3];
-    u8 max_speed_car;
-    u8 best_lap_car;
-    u8 best_lap_minutes;
-    u8 best_lap_seconds;
-    u8 pad_13;
-    u16 best_lap_ms;
-    u8 pad_16[2];
-    u16 run_count;
-} SelAxCourseRecordView;
 /* sel_disp_ac_course_record (renamed) */
 /* sel_disp_challenger_common (renamed) */
 typedef struct {
@@ -581,7 +536,6 @@ extern void sels_disp_course_name(s16);
 extern void sels_disp_window_deco_5_courses(s32, s32);
 extern void sels_disp_window_deco_6_courses(s32, s32);
 extern s32 sprite_draw_now(FontDrawPacket *packet);
-extern void ax_get_dummy_course_record(u8, SelAxCourseRecordView *);
 extern void sel_disp_ac_entries(void);
 extern void sel_disp_ac_ghost_choice(s32 blink);
 extern void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y);
@@ -1407,7 +1361,7 @@ void sel_disp_mode_common(void) {
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
                 PPC_RLWNM(race_select.player_bits, (i + 1) & 31, 31, 31) &&
-                (((SelPadButtons *)&pad_buttons)[i].held_buttons >> 8) & 1) {
+                (pad_buttons[i].held.buttons >> 8) & 1) {
                 found = 1;
                 break;
             }
@@ -2110,7 +2064,7 @@ void sel_disp_car_map(void) {
         sel_disp_car_cursors();
         sel_disp_car_map_view();
     }
-    if (sel_is_slot_a_garage_loaded || sel_garage_loaded_flags.is_slot_b_loaded) sels_disp_polygon_bg_reduced( (void*)(s32)(1));
+    if (sel_is_slot_a_garage_loaded || sel_garage_loaded_flags[0]) sels_disp_polygon_bg_reduced( (void*)(s32)(1));
     else SelS_DispPolygonBG((void *)1);
 }
 #undef XS
@@ -2359,7 +2313,7 @@ void sel_disp_car_map_cells(void) {
     s32 show_slot_b;
 
     show_slot_a = sel_is_slot_a_garage_loaded;
-    show_slot_b = *(u8 *)&sel_garage_loaded_flags;
+    show_slot_b = sel_garage_loaded_flags[0];
     if (mode_current_submode == SMD_SEL_CUST_LOAD) {
         show_slot_b = 0;
         show_slot_a = 0;
@@ -3990,7 +3944,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     GXColor color;
     GXColor selectedColor;
 
-    SelAxCourseMenuRecord rec;
+    AxCourseRecord rec;
     RankedTime best;
     RankedTime max_speed;
     RankedTime best_lap;
@@ -4118,8 +4072,8 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             s32 time, limit;
 
             target_missed = 0;
-            ax_get_dummy_course_record((u8)index_in_cup, (SelAxCourseRecordView *)&rec);
-            time = rec.seconds * 1000 + rec.minutes * 60000 + rec.ms;
+            ax_get_dummy_course_record((u8)index_in_cup, &rec);
+            time = rec.seconds * 1000 + rec.minutes * 60000 + rec.milliseconds;
             packed = sel_ax_course_target_times[index_in_cup];
             limit = ((packed >> 12) & 255) * 1000 + ((packed >> 20) & 255) * 60000 + (packed & 4095);
             if (rec.run_count == 0 || time == 0x7FFFF) {
@@ -4506,7 +4460,7 @@ void sel_disp_ac_ghost_choice(s32 blink) {
 /* fzgx:begin sel_disp_ac_course_record */
 void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
     FontDrawPacket packet;
-    SelAxCourseRecordView rec;
+    AxCourseRecord rec;
     s16 cup;
     s16 index_in_cup;
     static const GXColor green = {0x00, 0xFF, 0x00, 0xFF};
@@ -4520,7 +4474,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
         packet.z = 50.0f;
         sels_find_cup_course(sel_ac_course_id, &cup, &index_in_cup);
         ax_get_dummy_course_record(((cup - 6) * 6 + index_in_cup) & 0xFF, &rec);
-        if (rec.run_count == 0 || (rec.minutes == 8 && rec.seconds == 44 && rec.ms == 287)) {
+        if (rec.run_count == 0 || (rec.minutes == 8 && rec.seconds == 44 && rec.milliseconds == 287)) {
             sprite_draw_nine_slice(&packet, 256.0f, 136.0f, 8.0f, 8.0f);
             font_reset();
             font_set_type(5);
@@ -4658,7 +4612,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
             SprToBuf(&packet);
             font_set_scale(0.720000029f, 0.720000029f);
             font_set_pos(x + 95, y + 122);
-            font_printf("%02d;%02d<%03d", rec.best_lap_minutes, rec.best_lap_seconds, rec.best_lap_ms);
+            font_printf("%02d;%02d<%03d", rec.best_lap_minutes, rec.best_lap_seconds, rec.best_lap_milliseconds);
             if (rec.best_lap_car < 41) {
                 packet = sprite_default_packet;
                 packet.image = 0x9E2D;
@@ -4695,7 +4649,6 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
 
 /* fzgx:begin sel_disp_left_right_arrows */
 
-#define sel_pad_view ((SelPadButtons *)&pad_buttons)
 
 void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
     s16 move_time;
@@ -4709,13 +4662,13 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
                 (PPC_RLWNM(race_select.player_bits, (i + 1) & 31, 31, 31))) {
-                if (PAD_BIT(sel_pad_view[i].repeat_buttons, 1) || PAD_BIT(sel_pad_view[i].repeat_analog, 1) ||
-                    PAD_BIT(sel_pad_view[i].repeat_buttons, 0) || PAD_BIT(sel_pad_view[i].repeat_analog, 0)) {
+                if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1) ||
+                    PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
                     move_time = select->cursor_move_time[i];
-                    if (PAD_BIT(sel_pad_view[i].repeat_buttons, 1) || PAD_BIT(sel_pad_view[i].repeat_analog, 1)) {
+                    if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) {
                         sel_left_right_arrow_side = 0;
                     }
-                    if (PAD_BIT(sel_pad_view[i].repeat_buttons, 0) || PAD_BIT(sel_pad_view[i].repeat_analog, 0)) {
+                    if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
                         sel_left_right_arrow_side = 1;
                     }
                 }
@@ -4730,7 +4683,6 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
     }
 }
 
-#undef sel_pad_view
 /* fzgx:end sel_disp_left_right_arrows */
 
 /* fzgx:begin sel_disp_side_arrow */

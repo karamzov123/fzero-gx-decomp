@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
 #include "rel/main_rel/light_api.h"
@@ -4081,14 +4082,14 @@ void pilotpoint_memcard_disp(void *context) {
 /* fzgx:end pilotpoint_memcard_disp */
 
 
-extern void ax_get_dummy_course_record(u8, PPRecord *);
 void pilotpoint_draw_card_messages(f32);
 extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
 
 s32 pilotpoint_card_expired;
-PPRecord pilotpoint_password_record;
+AxCourseRecord pilotpoint_password_record;
+u8 pilotpoint_unread_bytes[2]; /* nothing reads them; the module's .bss ends with them, at 0x9482 */
 
 void pilotpoint_draw_password(void);
 
@@ -5034,7 +5035,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
 
 /* fzgx:begin pilotpoint_has_password */
 u8 pilotpoint_has_password(void) {
-    PPRecord rec;
+    AxCourseRecord rec;
 
     if (race_select.mode == 9) {
         return 0;

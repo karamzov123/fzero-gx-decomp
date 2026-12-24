@@ -39,7 +39,7 @@
   "type": "PPPilotModels *"
  },
  "pilotpoint_password_record": {
-  "type": "PPRecord"
+  "type": "AxCourseRecord"
  },
  "pilotpoint_offer_pilot_scissor": {
   "type": "PPRect"

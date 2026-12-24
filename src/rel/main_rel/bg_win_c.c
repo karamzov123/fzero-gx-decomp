@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/ranking_api.h"
@@ -37,7 +38,6 @@ extern u8 game_course_out_view_mask;
 extern u8 game_goal_view_mask;
 extern u16 game_view_end_timers[4];
 
-typedef struct { u8 m, s; u16 ms; u8 pad[0x14]; u16 valid; } Time;
 struct GameResultGapView {
     u8 flags;
     u8 pad_1[7];
@@ -57,7 +57,6 @@ extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(s32 index, u32 flags);
 extern u16 bitmap_get_image_height(u32);
 extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
-extern void ax_get_dummy_course_record(u8, Time *);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void game_result_draw_retire(int);
 extern void game_result_draw_goal(s32, s32);
@@ -206,7 +205,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     Strips strips = {{{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}}};
     RankedTime rank1, rank2, rank3;
     RankedTime rank4, rank5, rank6;
-    Time time;
+    AxCourseRecord time;
     s16 cup, index;
     u8 digit;
     s32 number;
@@ -342,8 +341,8 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         sels_find_cup_course(game_race_state.course_id, &cup, &index);
         best = game_race_state.target_time;
         ax_get_dummy_course_record((u8)index, &time);
-        current = time.s * 1000 + time.m * 60000 + time.ms;
-        if (time.valid == 0 || current == 0x7FFFF) bad = 1;
+        current = time.seconds * 1000 + time.minutes * 60000 + time.milliseconds;
+        if (time.run_count == 0 || current == 0x7FFFF) bad = 1;
         if (current > best) bad = 1;
         ranking_get_course_records(game_race_state.course_id, &rank4.record, &rank5.record, &rank6.record);
         if (rank4.record.time > (record2 = view_player->race_times[game_race_state.race_index])) {

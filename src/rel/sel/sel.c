@@ -259,24 +259,7 @@ typedef struct {
 u32 a, b;
 } Result;
 
-/* sel_init_magcard_car_record */
-typedef struct {
-    u8 a;
-    u8 pad[3];
-    u32 arr[1];
-} SelDefaultPartRecord;
 
-/* sel_init_magcard_car_record */
-typedef struct {
-    u8 pad0[0x40e00];
-    u32 flags;
-    u8 entrant_lead_byte;
-    u8 entrant_car;
-    u8 pad1[0x48FA0 - 0x40e06];
-    u8 x;
-    u8 pad2[3];
-    SelDefaultPartRecord e[3];
-} SelBig;
 
 /* sel_unlock_magcard_car_cell */
 
@@ -2030,34 +2013,33 @@ void sel_machine_init(void) {
 /* fzgx:end sel_machine_init */
 
 /* fzgx:begin sel_init_magcard_car_record */
-#define SEL ((SelBig *)sel_custom_car_records)
 
 void sel_init_magcard_car_record(void) {
     s16 i;
     s16 j;
 
     if ((race_select.flags & ((u32)1 << 30)) == 0) {
-        SEL->flags &= ~((u32)3 << 30);
+        sel_custom_car_records[8].flags &= ~((u32)3 << 30);
         return;
     }
 
-    if ((SEL->flags & ((u32)1 << 31)) != 0 &&
-        (SEL->flags & ((u32)1 << 30)) != 0) {
+    if ((sel_custom_car_records[8].flags & ((u32)1 << 31)) != 0 &&
+        (sel_custom_car_records[8].flags & ((u32)1 << 30)) != 0) {
         return;
     }
 
-    SEL->flags |= ((u32)3 << 30);
-    SEL->entrant_car = 0x31;
+    sel_custom_car_records[8].flags |= ((u32)3 << 30);
+    sel_custom_car_records[8].entrant.car = 0x31;
 
     for (i = 0; i < 3; i++) {
-        SEL->e[i].a = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(i), i, (u32)1 << 31);
+        sel_custom_car_records[8].parts[i].id = parts_get_flagged_part_of_kind(ax_get_default_part_or_car(i), i, (u32)1 << 31);
     }
 
-    SEL->x = ax_get_default_part_or_car(i);
+    sel_custom_car_records[8].car = ax_get_default_part_or_car(i);
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            SEL->e[i].arr[j] = parts_get_default_color(SEL->e[i].a, PART_COLOR_FIRST + j);
+            sel_custom_car_records[8].parts[i].colors[j] = parts_get_default_color(sel_custom_car_records[8].parts[i].id, PART_COLOR_FIRST + j);
         }
     }
 }
@@ -5914,9 +5896,9 @@ void sel_memcard_check_init(void) {
 /* fzgx:begin sel_memcard_check_main */
 void sel_memcard_check_main(void) {
     if (memcard_enabled == 0) {
-        sel_set_screen_after_memcard((*(u32 (*)[4])&sel_after_memcard_flags)[0]);
+        sel_set_screen_after_memcard(sel_after_memcard_flags.flags);
     } else if (memcard_is_card_inserted(1) == 0) {
-        sel_set_screen_after_memcard((*(u32 (*)[4])&sel_after_memcard_flags)[0]);
+        sel_set_screen_after_memcard(sel_after_memcard_flags.flags);
     } else {
         mode_next_submode = SMD_SEL_GAMEDATA_LOAD;
     }
@@ -5971,7 +5953,7 @@ void sel_custdata_load_init(void) {
 /* fzgx:begin sel_custdata_load_main */
 void sel_custdata_load_main(void) {
     if (!memcard_get_busy_slots()) {
-        sel_set_screen_after_memcard((*(u32 (*)[4])&sel_after_memcard_flags)[0]);
+        sel_set_screen_after_memcard(sel_after_memcard_flags.flags);
     }
 }
 /* fzgx:end sel_custdata_load_main */
@@ -6115,7 +6097,7 @@ void sel_set_screen_after_memcard(u32 flags) {
 
 /* fzgx:begin sel_set_after_memcard_flag */
 void sel_set_after_memcard_flag(u32 shift) {
-    (*(u32 (*)[4])&sel_after_memcard_flags)[0] |= (1u << 31) >> shift;
+    sel_after_memcard_flags.flags |= (1u << 31) >> shift;
 }
 /* fzgx:end sel_set_after_memcard_flag */
 

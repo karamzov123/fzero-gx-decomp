@@ -2,6 +2,7 @@
 #define REL_PILOTPOINT_PILOTPOINT_H
 
 #include "types.h"
+#include "game/main_rel/ax_course_record.h"
 #include "game/pilotpoint/pilotpoint_types.h"
 #include "rel/main_rel/task_types.h"
 #include "game/rob.h"
@@ -46,8 +47,8 @@ extern s32 pilotpoint_garage_intro_shown;
 // pilotpoint_memcard_disp_event: .bss size 0x2, 2 refs from pilotpoint.c
 extern s16 pilotpoint_memcard_disp_event;
 
-// pilotpoint_password_record: .bss size 0x1E, 2 refs from pilotpoint.c
-extern PPRecord pilotpoint_password_record;
+// pilotpoint_password_record: .bss size 0x1A, 2 refs from pilotpoint.c
+extern AxCourseRecord pilotpoint_password_record;
 
 // pilotpoint_offer_pilot_scissor: .bss size 0x8, 2 refs from pilotpoint.c
 extern PPRect pilotpoint_offer_pilot_scissor;

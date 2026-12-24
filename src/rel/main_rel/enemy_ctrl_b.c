@@ -1,3 +1,4 @@
+#include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/face_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/live_camera_api.h"
@@ -268,14 +269,6 @@ struct HudLapCountDigitImages {
 
 
 
-/* _prologue */
-typedef struct {
-    u8 minutes;
-    u8 seconds;
-    u16 ms;
-    u8 pad_4[0x14];
-    u16 valid;
-} HudCourseRecord;
 
 /* _prologue */
 struct HudCourseMapMarkFade { s32 frames; u32 unused_word; };
@@ -371,7 +364,6 @@ struct HudLapTimeRowInput {
 /* hud_draw_course_map_marks */
 
 
-extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
 extern void game_get_race_state(void *out);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
@@ -3318,7 +3310,7 @@ void hud_draw_course_view(void) {
     f32 alpha;
     s16 a;
     s16 b;
-    HudCourseRecord rec;
+    AxCourseRecord rec;
     RaceState setup;
 
     now = game_get_submode_timer();
@@ -3332,9 +3324,9 @@ void hud_draw_course_view(void) {
     flag = 0;
     ax_get_dummy_course_record(b, &rec);
     time = setup.target_time;
-    best = rec.seconds * 1000 + rec.minutes * 60000 + rec.ms;
+    best = rec.seconds * 1000 + rec.minutes * 60000 + rec.milliseconds;
     target = ((time >> 12) & 0xFF) * 1000 + ((time >> 20) & 0xFF) * 60000 + (time & 0xFFF);
-    if (rec.valid == 0 || best == 0x7FFFF) {
+    if (rec.run_count == 0 || best == 0x7FFFF) {
         flag = 1;
     }
     if (best > target) {

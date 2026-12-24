@@ -156,21 +156,10 @@ typedef struct CarShadow {
 
 
 
-/* car_calc_screen_size */
-typedef struct {
-    u8 _pad[8];
-    f32 value;
-} CarScreenPoint;
 
 
-/* car_is_seen_from_behind */
-typedef struct {
-    u8 _pad[0x6];
-    s16 kind;
-} CarGarageRef;
 
 /* CarUpdate, car_update_ranking: the race state (defined with car_update_ranking) */
-typedef struct RaceRanking RaceRanking;
 
 /* car_get_own_player_index */
 struct CarGroundNormalOut {
@@ -184,27 +173,8 @@ struct CarGroundNormalOut {
 /* car_copy_time */
 
 
-/* car_update_progress */
-typedef struct {
-    u8 pad_0[0x1474];
-    u32 race_frames;
-} CarRaceClock;
 
 /* car_update_ranking, CarUpdate */
-struct RaceRanking {
-    u32 flags;
-    u8 lap;
-    u8 pad_5[0x5];
-    u8 surviving_racer_count;
-    u8 goal_racer_count;
-    u8 pad_C[0x2];
-    u8 rank_order[0x1E];
-    CarProgress *records[30];
-    u8 pad_A4[0x1361];
-    u8 slotMask;
-    u8 pad_1406[0x2];
-    Vec3 slots[5];
-};
 
 /* car_print_tex_list */
 typedef struct {
@@ -400,11 +370,11 @@ s8 car_get_loaded_lod(Car *car, s8 level);
 f32 car_get_alpha(Car *obj);
 s8 car_select_lod(Car *car);
 s8 car_is_seen_from_behind(CarBody *obj);
-void *car_get_garage_record(CarGarageRef *obj);
+void *car_get_garage_record(CarBody *obj);
 u8 car_get_port_cpu_car_index(s16 index);
 s16 car_get_crash_model_index(s16 value, s16 divisor);
 void CarDisp(Car *car);
-void CarUpdate(struct RaceRanking *race);
+void CarUpdate(RaceState *race);
 void car_free_bodies(void);
 void car_free_models(void);
 void car_exit(void);
@@ -507,10 +477,10 @@ void car_clear_time(u32 *p, u32 val);
 void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z);
 void car_calc_mtxA_from_restart_pos(void *car);
 void car_update_progress_without_race(CarBody *car, s32 reset);
-void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race);
+void car_update_progress(CarBody *car, s32 reset, RaceState *race);
 void car_init_ranking_without_race(void);
-void car_init_ranking(struct RaceRanking *race);
-void car_update_ranking(struct RaceRanking *race);
+void car_init_ranking(RaceState *race);
+void car_update_ranking(RaceState *race);
 u8 car_get_best_player_rank(void);
 u8 car_get_worst_player_rank(void);
 f32 car_get_best_player_race_distance(void);
@@ -2777,7 +2747,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
 
 /* fzgx:begin car_create_update_event */
 /* TU A .bss 6D974..6D97C: defined here (retail .bss order; car_set_race_active stores 6D97C before 6D978) */
-static void (*car_init_ranking_callback)(struct RaceRanking *) = 0;
+static void (*car_init_ranking_callback)(RaceState *) = 0;
 static s32 car_race_inactive = 0;
 static u32 car_race_inactive_copy = 0;
 
@@ -3097,7 +3067,7 @@ for (i = 0; i < 6; i++) {
 f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     f32 saved_value = value;
     CarModel *model;
-    CarScreenPoint result;
+    Vec3 result;
 
     if (is_custom != 0) {
         model = obj->parts->lods[index]->models;
@@ -3112,11 +3082,11 @@ f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     mathutil_mtxA_from_mtxB_mult_right(obj->body->mtx);
     mathutil_mtxA_tf_point(&model->center, &result);
 
-    if (result.value > (-1.1920929e-07f)) {
+    if (result.z > (-1.1920929e-07f)) {
         return (1000.0f);
     }
 
-    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.value * get_perspective_tan());
+    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.z * get_perspective_tan());
 }
 /* fzgx:end car_calc_screen_size */
 
@@ -3242,7 +3212,7 @@ s8 car_is_seen_from_behind(CarBody *obj) {
 /* fzgx:end car_is_seen_from_behind */
 
 /* fzgx:begin car_get_garage_record */
-void *car_get_garage_record(CarGarageRef *obj) {
+void *car_get_garage_record(CarBody *obj) {
     s16 index;
 
     index = -1;
@@ -3254,7 +3224,7 @@ void *car_get_garage_record(CarGarageRef *obj) {
         return NULL;
     }
 
-    return ((u8 *)game_get_machine_records_ptr()) + index * 0x81c0;
+    return game_get_machine_records_ptr() + index;
 }
 /* fzgx:end car_get_garage_record */
 
@@ -3500,7 +3470,7 @@ void CarDisp(Car *car) {
 /* Unknown retail object: .data 2089C, a debug format string no retail function reads (after CarDisp's literal) */
 static char car_str_fmt_speed_per_frame[12] = "%2.2f m/f\n";
 
-void CarUpdate(struct RaceRanking *race) {
+void CarUpdate(RaceState *race) {
     u32 i;
     u32 j;
     u8 forced;
@@ -3551,13 +3521,13 @@ void CarUpdate(struct RaceRanking *race) {
         car_phys_end_frame(car);
     }
     for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-        car_update_progress(car, 0, (void *)race);
+        car_update_progress(car, 0, race);
     }
     if (!forced && car_race_inactive == 0) {
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             CarProgress *info = car->progress;
             if (!(car->flags & 0x08010000) && race != ((void *)0) ) {
-                s32 ok = info->lap >= race->lap;
+                s32 ok = info->lap >= race->lap_count;
                 ok &= car_race_inactive == 0 && !(race->flags & 0x40);
                 if (ok) {
                     car_phys_finish_race(car);
@@ -3572,7 +3542,7 @@ void CarUpdate(struct RaceRanking *race) {
     if (race != ((void *)0) ) {
         car_init_ranking_callback(race);
         car_init_ranking_callback = car_update_ranking;
-        race->slotMask = 0;
+        race->course_map_mark_mask = 0;
         best = car_body_count;
         for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
             slot = -1;
@@ -3587,8 +3557,8 @@ void CarUpdate(struct RaceRanking *race) {
                     }
                 }
                 if (slot != -1) {
-                    race->slotMask |= 1 << slot;
-                    race->slots[slot] = car->pos;
+                    race->course_map_mark_mask |= 1 << slot;
+                    race->course_map_marks[slot] = car->pos;
                 }
             }
         }
@@ -6261,7 +6231,7 @@ static inline f32 car_branch_point_dist_sq(Vec3 *pos, Vec3 *out_pos) {
     return mathutil_vec_distance_sq(pos, out_pos);
 }
 
-void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
+void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
     CarProgress *p;
     CarProgress *q;
     s32 count;
@@ -6713,7 +6683,7 @@ void car_init_ranking_without_race(void) {
 /* fzgx:end car_init_ranking_without_race */
 
 /* fzgx:begin car_init_ranking */
-void car_init_ranking(struct RaceRanking *race) {
+void car_init_ranking(RaceState *race) {
     s32 i;
 
     for (i = 0; i < 30; i++) {
@@ -6766,7 +6736,7 @@ static inline void car_find_player_rank_range(CarBody *racers) {
     }
 }
 
-void car_update_ranking(struct RaceRanking *race) {
+void car_update_ranking(RaceState *race) {
     s8 start[4];
     s8 end[4];
     s16 car_indexes[30];
