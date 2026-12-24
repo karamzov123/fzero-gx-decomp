@@ -324,7 +324,7 @@ static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
 struct ClothModelVertex { u8 pad_0[0x35]; u8 cloth_flags; };
 
 void cloth_build_mesh(void *model) {
-    uintptr_t scratch_word;
+    uintptr_t built_count;
     uintptr_t vertex_index_or_node;
     uintptr_t vertex_or_index;
     f64 epsilon;
@@ -385,10 +385,10 @@ void cloth_build_mesh(void *model) {
         cloth_node_count = 0;
         while (vertex_index_or_node < *count) {
             nodes = (uintptr_t)cloth_nodes;
-            scratch_word = cloth_node_count;
+            built_count = cloth_node_count;
             found_index = -1;
             search_node = nodes;
-            for (other_index = 0; other_index < scratch_word; other_index++, search_node += 68) {
+            for (other_index = 0; other_index < built_count; other_index++, search_node += 68) {
                 if (mathutil_vec_distance_sq((Vec3 *)(search_node + 16), (Vec3 *)vertex_or_index) < epsilon) {
                     found_index = other_index;
                     break;
@@ -399,7 +399,7 @@ void cloth_build_mesh(void *model) {
                 ((CasNode *)found_node)->vertex_indices[((CasNode *)found_node)->vertex_count] = vertex_index_or_node;
                 ((CasNode *)cloth_nodes)[found_index].vertex_count++;
             } else {
-                node_offset = (u32)(scratch_word * 68);
+                node_offset = (u32)(built_count * 68);
                 new_node_or_index = nodes + node_offset;
                 cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 40), (struct ClothVecWords *)vertex_or_index);
                 cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 28), (struct ClothVecWords *)(new_node_or_index + 40));

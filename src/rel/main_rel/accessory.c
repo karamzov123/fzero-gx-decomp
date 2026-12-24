@@ -3995,10 +3995,10 @@ void accessory_update_guster_jacket_o(Accessory *acc) {
     for (i = 0; i < obj->link_count; i++) {
         for (j = i; j < obj->link_count; j++) {
             if (weights[i] < weights[j]) {
-                f32 scratch_float = weights[i];
+                f32 swapped_weight = weights[i];
                 AccessoryLink *tmpLink;
                 weights[i] = weights[j];
-                weights[j] = scratch_float;
+                weights[j] = swapped_weight;
                 tmpLink = sorted[i];
                 sorted[i] = sorted[j];
                 sorted[j] = tmpLink;

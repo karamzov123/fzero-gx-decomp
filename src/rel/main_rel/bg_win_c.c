@@ -277,12 +277,12 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     if (rank1.words[0] > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
         if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) {
             other = bitmap_get_image_height(BG_WIN_IMAGE(0x9420));
-            y = (240.0f - (half_height / 2) - (image_height / 2));
-            otherY = (240.0f + (half_height / 2) + (other / 2));
+            y = 240.0f - (half_height / 2) - (image_height / 2);
+            otherY = 240.0f + (half_height / 2) + (other / 2);
         } else {
             other = bitmap_get_image_height(0x941B);
-            y = (240.0f - (half_height / 2) - (image_height / 2));
-            otherY = (240.0f + (half_height / 2) + (other / 2));
+            y = 240.0f - (half_height / 2) - (image_height / 2);
+            otherY = 240.0f + (half_height / 2) + (other / 2);
         }
     } else {
         if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) { y = 240; otherY = 0; }
@@ -334,7 +334,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 zoom = (f32)end_timer - (480 - (i + 1) * 5);
                 if (zoom < 1.0f) {
                     if (zoom < 0.0f && zoom > -10.0f) {
-                        zoom = 1.0f + (0.25f * mathutil_sin(((32768.0f * -zoom) / 10.0f)));
+                        zoom = 1.0f + (0.25f * mathutil_sin((32768.0f * -zoom) / 10.0f));
                     } else {
                         zoom = 1.0f;
                     }
@@ -343,7 +343,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 p.image = 0x941B;
                 sprite_set_image_rect(&p, p.image, strips.strips[i].x, strips.strips[i].y,
                            strips.strips[i].w, strips.strips[i].h);
-                p.x = (x + strips.strips[i].w / 2);
+                p.x = x + strips.strips[i].w / 2;
                 p.y = y;
                 p.z = 100.0f - zoom;
                 p.alpha = 1.0f - (0.5f * (zoom - 1.0f)) / 5.0f;
@@ -440,7 +440,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, bitmap_get_image_height(p.image), 3, 1);
             sprite_set_cell(&p, p.image, place, 0);
             p.x = 320.0f;
-            p.y = (((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) + 144);
+            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) + 144;
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
@@ -470,7 +470,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             sprite_set_cell(&p, p.image, number % 5, number / 5);
             p.x = 320.0f;
-            p.y = (((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144);
+            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
             p.scale_x *= scale;
             p.scale_y *= scale;
             p.alpha = fade5;
@@ -501,7 +501,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             digit = number % 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
             p.x = 320.0f;
-            p.y = (((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144);
+            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
             stretch5 = 0.9f * scale;
             p.scale_x *= stretch5;
             p.scale_y *= scale;
@@ -517,7 +517,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             digit = number / 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
             p.x = 320.0f - (50.0f * scale);
-            p.y = (((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144);
+            p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
             p.scale_x *= stretch5;
             p.scale_y *= scale;
             p.flags = 0x400000B;
@@ -841,7 +841,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     f32 v0;
     f32 v1;
     f32 scale_y;
-    f32 scratch_value;
+    f32 level;
+    f32 rise;
     f32 half_scale_y;
     u32 quad_flags;
     u32 time;
@@ -863,13 +864,11 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     }
     packet = sprite_default_packet;
     packet.image = 0x941A;
-    packet.x = sprite_to_viewport_x((320.0f));
-    packet.y = sprite_to_viewport_y((150.0f));
+    packet.x = sprite_to_viewport_x(320.0f);
+    packet.y = sprite_to_viewport_y(150.0f);
     packet.z = 0.00100000005f;
-    v0 = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
-    packet.scale_x *= v0;
-    v1 = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
-    scale_y = packet.scale_y * v1;
+    packet.scale_x *= camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
+    scale_y = packet.scale_y * (camera_get_view_count() == 1 ? (1.0f) : (0.800000012f));
     packet.flags = 0x400000A;
     packet.scale_y = scale_y;
     packet.vertex_callback_param = (f32)index;
@@ -878,10 +877,10 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         u32 colors[4] = {15, 7, 13, 5};
         f32 uvs[16] = {0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 0.5f, 0.0f, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f};
 
-        scratch_value = 0.5f;
-        half_scale_y = scale_y * scratch_value;
-        scratch_value = packet.scale_x * scratch_value;
-        packet.scale_x = scratch_value;
+        level = 0.5f;
+        half_scale_y = scale_y * level;
+        level = packet.scale_x * level;
+        packet.scale_x = level;
         packet.scale_y = half_scale_y;
 {
     s32 i;
@@ -908,11 +907,11 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
 }
     } else {
         if (player->final_lap_timer < 16) {
-            scratch_value = mathutil_sin((s16)((16 - player->final_lap_timer) << 11));
+            level = mathutil_sin((s16)((16 - player->final_lap_timer) << 11));
             sine_limit = 1.0f;
-            scratch_value = 1.39999998f * scratch_value;
-            if (scratch_value > sine_limit) scratch_value = sine_limit;
-            brightness = ((255.0f) * scratch_value);
+            level = 1.39999998f * level;
+            if (level > sine_limit) level = sine_limit;
+            brightness = (255.0f) * level;
             packet.color_add.b = brightness;
             packet.color_add.g = brightness;
             packet.color_add.r = brightness;
@@ -923,13 +922,11 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             ratio = time / 10.0f;
             packet.alpha = ratio;
             remain_sq = (unit - ratio) * (unit - ratio);
-            scratch_value = ((90.0f) * remain_sq);
-            packet.y -= scratch_value;
+            rise = (90.0f) * remain_sq;
+            packet.y -= rise;
             zoom = unit + (f32)((2.0f) * remain_sq);
-            scratch_value = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
-            packet.scale_x = (f32)((1.5f) * zoom) * scratch_value;
-            scratch_value = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
-            packet.scale_y = zoom * scratch_value;
+            packet.scale_x = (f32)((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.800000012f);
+            packet.scale_y = zoom * (camera_get_view_count() == 1 ? 1.0f : 0.800000012f);
         }
         SprToBuf(&packet);
     }
@@ -1089,7 +1086,7 @@ void game_result_draw_view_messages(s32 view) {
  extension_sin = mathutil_sin((s16)((120-extension_time)*1092));
  extension_cos = mathutil_sqrt(1.0f - (f32)(extension_sin*extension_sin));
  extension_packet.scale_y *= extension_cos;
- brightness = (255.0f * extension_sin);
+ brightness = 255.0f * extension_sin;
  extension_packet.color_add.b = brightness; extension_packet.color_add.g = brightness; extension_packet.color_add.r = brightness;
  } else if (extension_time < 8) {
  game_result_open_banner(&extension_packet, extension_time);
@@ -1106,9 +1103,9 @@ void game_result_draw_view_messages(s32 view) {
  }
  game_result_init_banner(&boost_packet, index, 0x940B, 0.001f);
  boost_width_scale = camera_get_view_count()==1 ? 1.0f : 0.8f;
- boost_packet.scale_x *= (0.9f*boost_width_scale);
+ boost_packet.scale_x *= 0.9f*boost_width_scale;
  boost_height_scale = camera_get_view_count()==1 ? 1.0f : 0.8f;
- boost_packet.scale_y *= (0.9f*boost_height_scale);
+ boost_packet.scale_y *= 0.9f*boost_height_scale;
  if (camera_get_view_count()>1) {
  small_scale = 0.8f;
  scale_x = boost_packet.scale_x*small_scale;
@@ -1118,7 +1115,7 @@ void game_result_draw_view_messages(s32 view) {
  boost_time = player->boost_timer;
  if (boost_time>90) {
  boost_sin = mathutil_sin((s16)((120-boost_time)*1092));
- boost_brightness = (255.0f*boost_sin);
+ boost_brightness = 255.0f*boost_sin;
  boost_packet.color_add.b=boost_brightness; boost_packet.color_add.g=boost_brightness; boost_packet.color_add.r=boost_brightness;
  } else if (boost_time<8) {
  game_result_open_banner(&boost_packet, boost_time);

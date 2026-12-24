@@ -4219,7 +4219,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, V
     Vec3 d;
     Vec3 p;
     u32 found;
-    Vec3 scratch_vec;
+    Vec3 push_dir;
     u32 crossed;
     s32 radial;
     s32 bit0;
@@ -4339,21 +4339,21 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, V
         }
         if (radial) {
             mathutil_mtxA_tf_point(&end_unscaled, &game_scene_work->scratchVec);
-            psvec_sub_scale_add(&game_scene_work->scratchVec, start, t, &scratch_vec, &contact->point);
+            psvec_sub_scale_add(&game_scene_work->scratchVec, start, t, &push_dir, &contact->point);
         } else {
-            psvec_sub_scale_add(end, start, t, &scratch_vec, &contact->point);
+            psvec_sub_scale_add(end, start, t, &push_dir, &contact->point);
         }
-        contact->normal.x = scratch_vec.x = sign * p.x;
-        contact->normal.y = scratch_vec.y = sign * p.y;
-        contact->normal.z = scratch_vec.z = 0.0f;
+        contact->normal.x = push_dir.x = sign * p.x;
+        contact->normal.y = push_dir.y = sign * p.y;
+        contact->normal.z = push_dir.z = 0.0f;
         mathutil_mtxA_tf_vec(&contact->normal, &contact->normal);
         mathutil_vec_normalize_len(&contact->normal);
         depth = sign * (0.5f - mathutil_sqrt((end_local.x * end_local.x) + (end_local.y * end_local.y)));
         if (depth > 0.0f) {
-            mathutil_vec_set_len(&scratch_vec, &scratch_vec, depth);
-            scratch_vec.x *= node_scale->x;
-            scratch_vec.y *= node_scale->y;
-            mathutil_mtxA_tf_vec(&scratch_vec, &contact->correction);
+            mathutil_vec_set_len(&push_dir, &push_dir, depth);
+            push_dir.x *= node_scale->x;
+            push_dir.y *= node_scale->y;
+            mathutil_mtxA_tf_vec(&push_dir, &contact->correction);
         } else {
             contact->correction.x = 0.0f;
             contact->correction.y = 0.0f;
@@ -4488,7 +4488,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
     Vec3 d;
     Vec3 p;
     Vec3 q;
-    Vec3 scratch_vec;
+    Vec3 push_dir;
     f32 sn;
     f32 cs;
     s32 test_back;
@@ -4679,9 +4679,9 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
         }
         if (radial) {
             mathutil_mtxA_tf_point(&end_unscaled, &game_scene_work->scratchVec);
-            psvec_sub_scale_add(&game_scene_work->scratchVec, start, t, &scratch_vec, &target->point);
+            psvec_sub_scale_add(&game_scene_work->scratchVec, start, t, &push_dir, &target->point);
         } else {
-            psvec_sub_scale_add(end, start, t, &scratch_vec, &target->point);
+            psvec_sub_scale_add(end, start, t, &push_dir, &target->point);
         }
         if (flat) {
             nx = 0.0f;
@@ -4694,9 +4694,9 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
                 ny = outside ? 1.0f : -1.0f;
             }
         }
-        target->normal.x = scratch_vec.x = sign * nx;
-        target->normal.y = scratch_vec.y = sign * ny;
-        target->normal.z = scratch_vec.z = 0.0f;
+        target->normal.x = push_dir.x = sign * nx;
+        target->normal.y = push_dir.y = sign * ny;
+        target->normal.z = push_dir.z = 0.0f;
         mathutil_mtxA_tf_vec(&target->normal, &target->normal);
         mathutil_vec_normalize_len(&target->normal);
         if (flat) {
@@ -4705,14 +4705,14 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
             depth = sign * (radius - mathutil_sqrt(coli_open_cylinder_dot_xy(&end_local, &end_local)));
         }
         if (depth > 0.0f) {
-            mathutil_vec_set_len(&scratch_vec, &scratch_vec, depth);
+            mathutil_vec_set_len(&push_dir, &push_dir, depth);
             if (flat) {
-                scratch_vec.x *= node_scale->x;
+                push_dir.x *= node_scale->x;
             } else {
-                scratch_vec.x *= node_scale->x;
-                scratch_vec.y *= node_scale->y;
+                push_dir.x *= node_scale->x;
+                push_dir.y *= node_scale->y;
             }
-            mathutil_mtxA_tf_vec(&scratch_vec, &target->correction);
+            mathutil_mtxA_tf_vec(&push_dir, &target->correction);
         } else {
             target->correction.x = 0.0f;
             target->correction.y = 0.0f;

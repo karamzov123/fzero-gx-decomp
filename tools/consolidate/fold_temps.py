@@ -32,12 +32,29 @@ def atom(e):
 
 
 def functions(lines):
-    out, start = [], None
+    """(first, last) line of every function body, by brace depth: some bodies are not indented."""
+    out, depth, start = [], 0, None
+    comment = False
     for i, l in enumerate(lines):
-        if l.startswith('{') or (l and not l[0].isspace() and l.rstrip().endswith('{') and '(' in l):
-            start = i
-        if l.startswith('}') and start is not None:
-            out.append((start, i)); start = None
+        c = re.sub(r'"(\\.|[^"\\])*"|\'(\\.|[^\'\\])*\'|//.*|/\*.*?\*/', '', l)
+        if comment:
+            if '*/' not in c:
+                continue
+            c = c.split('*/', 1)[1]; comment = False
+        if '/*' in c:
+            c = c.split('/*', 1)[0]; comment = True
+        if c.lstrip().startswith('#'):
+            continue
+        if depth == 0 and '{' in c:
+            head = ' '.join(lines[max(0, i - 6):i + 1])
+            head = re.split(r'[;}]', head[:head.rindex('{')])[-1]
+            start = i if head.rstrip().endswith(')') or re.search(r'\)\s*(/\*.*)?$', head) else None
+        depth += c.count('{') - c.count('}')
+        if depth <= 0:
+            if depth < 0:
+                depth = 0
+            if start is not None and '}' in c:
+                out.append((start, i)); start = None
     return out
 
 
