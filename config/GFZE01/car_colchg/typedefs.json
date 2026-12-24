@@ -2,5 +2,11 @@
  "__char_strings__": [
   "car_colchg",
   "_prolog"
- ]
+ ],
+ "colchg_views": {
+  "type": "RenderView [2]"
+ },
+ "colchg_cars": {
+  "type": "Car *"
+ }
 }

@@ -19,14 +19,8 @@ extern AccessorySavedNodePos accessory_saved_node_pos;
 // accessory_mant_light: .data size 0x68, 8 refs from accessory.c
 extern u8 accessory_mant_light[0x68];
 
-// check_behind_cars: .bss size 0x10, 3 refs from accessory.c
-typedef struct {
-    u32 car0;  // 0 loads, 5 stores
-    u32 car1;  // 0 loads, 1 stores
-    u32 car2;  // 0 loads, 1 stores
-    u32 car3;  // 0 loads, 1 stores
-} BehindCars;
-extern BehindCars check_behind_cars;
+// check_behind_cars: .bss size 0x10, 0 refs from accessory.c
+extern u32 check_behind_cars[4];
 
 // mode_current_submode: .bss size 0x2, 2 refs from accessory.c
 extern s16 mode_current_submode;
@@ -53,12 +47,8 @@ typedef struct {
 #endif
 extern AccessorySlotHead accessory_slots;
 
-// check_behind_dists: .bss size 0x10, 2 refs from accessory.c
-typedef struct {
-    f32 dist0;  // 1 loads, 4 stores
-    u8 pad_4[0xC];
-} BehindDists;
-extern BehindDists check_behind_dists;
+// check_behind_dists: .bss size 0x10, 0 refs from accessory.c
+extern f32 check_behind_dists[4];
 
 // accessory_str_stop: .data size 0x24, 1 refs from accessory.c (own data block)
 extern u8 accessory_str_stop[0x24];

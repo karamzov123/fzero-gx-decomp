@@ -32,16 +32,8 @@ extern u8 car_body_count;
 // car_common_textures: .bss size 0xC, 6 refs from car.c
 extern void *car_common_textures;
 
-// rob_test_cursor: .bss size 0x18, 3 refs from car.c
-typedef struct {
-    u32 cursor;  // 30 loads, 7 stores
-    u32 chara_id;  // 15 loads, 3 stores
-    u32 lod;  // 6 loads, 3 stores
-    u32 color;  // 6 loads, 3 stores
-    u32 is_bg_gray;  // 6 loads, 3 stores
-    u32 talk_index;  // 8 loads, 3 stores
-} RobTestState;
-extern RobTestState rob_test_cursor;
+// rob_test_cursor: .bss size 0x4, 0 refs from car.c
+extern s32 rob_test_cursor;
 
 // pad_any_buttons: .bss size 0x18, 3 refs from car.c
 extern GamePad pad_any_buttons;
@@ -86,12 +78,8 @@ extern u32 car_grid_race_state;
 // rob_test_motion_list: .data size 0x4, 1 refs from car.c (own data block)
 extern uintptr_t rob_test_motion_list;
 
-// rob_test_is_part_info_on: .data size 0x108, 1 refs from car.c (own data block)
-typedef struct {
-    u32 is_on;  // 0 loads, 1 stores
-    u8 pad_4[0x104];
-} RobTestPartInfo;
-extern RobTestPartInfo rob_test_is_part_info_on;
+// rob_test_is_part_info_on: .data size 0x4, 0 refs from car.c
+extern s32 rob_test_is_part_info_on;
 
 // rob_str_part_face: .data size 0x5, 1 refs from car.c (own data block)
 extern char rob_str_part_face[5];

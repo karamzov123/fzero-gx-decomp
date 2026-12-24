@@ -7,17 +7,8 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// sel_light_buf: .bss size 0x14, referenced by 35 functions, shape {'object': 139}
-typedef struct {
-    u32 light_buf;  // 2 loads, 1 stores
-    u32 screen_states;  // 2 loads, 1 stores
-    s16 seen_card_mask;  // 1 loads, 6 stores
-    s16 cards_to_load;  // 2 loads, 8 stores
-    u8 stream_buffer_free_queued;  // 4 loads, 9 stores
-    u8 pad_D[0x3];
-    u32 vehicle_archive_size;  // 1 loads, 1 stores
-} SelBssBase;
-extern SelBssBase sel_light_buf;
+// sel_light_buf: .bss size 0x4, referenced by 35 functions, shape {'object': 139}
+extern void *sel_light_buf;
 
 // sel_draw_event_manager: .bss size 0x4, referenced by 28 functions, shape {'object': 39}
 extern void *sel_draw_event_manager;

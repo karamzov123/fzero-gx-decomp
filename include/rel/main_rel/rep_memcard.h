@@ -32,25 +32,14 @@ typedef struct {
 } SubtitleStateView;
 extern SubtitleStateView subtitle_state;
 
-// rep_memcard_data: .bss size 0x4, 5 refs from rep_memcard.c
-extern u32 rep_memcard_data;
+// rep_memcard_data: .bss size 0x4, 8 refs from rep_memcard.c
+extern void *rep_memcard_data;
 
-// rep_memcard_data_size: .bss size 0xC, 3 refs from rep_memcard.c
-typedef struct {
-    u32 size;  // 2 loads, 3 stores
-    u8 pad_4[0x8];
-} RepMemcardDataSize;
-extern RepMemcardDataSize rep_memcard_data_size;
+// rep_memcard_data_size: .bss size 0x4, 3 refs from rep_memcard.c
+extern u32 rep_memcard_data_size;
 
-// rep_memcard_next_state: .data size 0x14, 2 refs from rep_memcard.c
-#ifndef FZGX_TYPEDEF_RepMemcardNextState
-#define FZGX_TYPEDEF_RepMemcardNextState
-typedef struct {
-    u32 state;  // 1 loads, 8 stores
-    u8 pad_4[0x10];
-} RepMemcardNextState;
-#endif
-extern RepMemcardNextState rep_memcard_next_state;
+// rep_memcard_next_state: .data size 0x4, 6 refs from rep_memcard.c (own data block)
+extern s32 rep_memcard_next_state;
 
 
 #endif  // REL_MAIN_REL_REP_MEMCARD_H

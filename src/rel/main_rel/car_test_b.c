@@ -1,3 +1,4 @@
+#include "game/fog_state.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/fog_channel.h"
@@ -7,19 +8,6 @@
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
 
-typedef struct FogState {
-    s8 type;
-    u8 pad_1[3];
-    f32 start;
-    f32 end;
-    u8 r;
-    u8 g;
-    u8 b;
-    s8 enabled;
-    u8 pad_10[0x1C];
-} FogState;
-
-
 struct CourseFile;
 extern struct CourseFile *stcoli_data;
 
@@ -28,7 +16,7 @@ extern void gxutil_set_fog_color(GXColor color);
 void FogApply(void);
 
 u8 fog_update_disabled;
-FogState fog_state;
+CourseFogState fog_state;
 
 void FogInit(void) {
     fog_update_disabled = 0;

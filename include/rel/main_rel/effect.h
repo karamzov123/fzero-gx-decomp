@@ -14,33 +14,23 @@ extern EffectObject *effect_pool;  // array of 190 records
 // effect_init_funcs: .data size 0x114, 7 refs from effect.c
 extern u8 effect_init_funcs[0x114];
 
-// effect_next_serial: .bss size 0xC, 6 refs from effect.c
-typedef struct {
-    s16 serial;  // 16 loads, 16 stores
-    u8 pad_2[0xA];
-} EffectSerial;
-extern EffectSerial effect_next_serial;
+// effect_next_serial: .bss size 0x2, 6 refs from effect.c
+extern s16 effect_next_serial;
 
 // effect_unused_index_table: .data size 0x5D0, 5 refs from effect.c
-extern u8 effect_unused_index_table[0x5D0];
+extern u32 effect_unused_index_table[372];
 
 // effect_pool2: .bss size 0x4, 4 refs from effect.c
 extern EffectObject *effect_pool2;  // array of 200 records
 
 // effect_smoke_count: .bss size 0x4, 3 refs from effect.c
-extern u32 effect_smoke_count;
+extern s32 effect_smoke_count;
 
 // effect_bg_thunder01_fade_frames: .bss size 0x4, 2 refs from effect.c
-extern u32 effect_bg_thunder01_fade_frames;
+extern s32 effect_bg_thunder01_fade_frames;
 
-// effect_car_front_thunder_out_shape: .data size 0x174, 1 refs from effect.c (own data block)
-typedef struct {
-    u8 pad_0[0x8];
-    f32 y1;  // 1 loads, 0 stores
-    f32 z1;  // 1 loads, 0 stores
-    u8 pad_10[0x164];
-} FrontThunderOutShape;
-extern FrontThunderOutShape effect_car_front_thunder_out_shape;
+// effect_car_front_thunder_out_shape: .data size 0x78, 1 refs from effect.c (own data block)
+extern f32 effect_car_front_thunder_out_shape[15][2];
 
 // effect_car_front_thunder_shape: .data size 0x70, 1 refs from effect.c (own data block)
 typedef struct {

@@ -1,5 +1,17 @@
 {
  "option_name_entry_work": {
   "target": "NameEntryWork"
+ },
+ "option_card_files_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "option_card_files_next_state": {
+  "type": "s32"
+ },
+ "option_next_submode": {
+  "type": "u16"
+ },
+ "option_pcust_configs": {
+  "type": "PadConfig [3]"
  }
 }

@@ -55,15 +55,11 @@ extern u32 rel_loader_module;
 // driver_cockpit_seat_offsets: .data size 0x12C, 2 refs from driver.c (own data block)
 extern Vec3 driver_cockpit_seat_offsets[25];
 
-// debug_print_enabled: .data size 0x3C, 2 refs from driver.c (own data block)
-typedef struct {
-    u32 enabled;  // 0 loads, 2 stores
-    u8 pad_4[0x38];
-} DebugPrintEnable;
-extern DebugPrintEnable debug_print_enabled;
+// debug_print_enabled: .data size 0x4, 0 refs from driver.c
+extern s32 debug_print_enabled;
 
-// debug_print_font_types: .data size 0xC, 2 refs from driver.c (own data block)
-extern u8 debug_print_font_types[0xC];
+// debug_print_font_types: .data size 0xC, 0 refs from driver.c
+extern u32 debug_print_font_types[3];
 
 // rob_chara_file_names: .data size 0xB4, 2 refs from driver.c
 extern char *rob_chara_file_names[45];
@@ -74,8 +70,8 @@ extern Vec3 driver_seat_positions[44];
 // driver_poses: .data size 0xFD0, 1 refs from driver.c (own data block)
 extern DriverPose driver_poses[44];
 
-// rel_loader_module_names: .data size 0x48, 1 refs from driver.c (own data block)
-extern u8 rel_loader_module_names[0x48];
+// rel_loader_module_names: .data size 0x48, 0 refs from driver.c
+extern char *rel_loader_module_names[18];
 
 // driver_str_fmt_100_gma: .data size 0xB, 1 refs from driver.c (own data block)
 extern u8 driver_str_fmt_100_gma[0xB];

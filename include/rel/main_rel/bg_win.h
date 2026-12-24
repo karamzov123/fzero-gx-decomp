@@ -90,12 +90,8 @@ extern u8 game_course_out_view_mask;
 // game_time_over_view_mask: .bss size 0x1, 2 refs from bg_win.c
 extern u8 game_time_over_view_mask;
 
-// game_view_end_timers: .bss size 0x14, 2 refs from bg_win.c
-typedef struct {
-    u16 first_timer;  // 1 loads, 0 stores
-    u8 pad_2[0x12];
-} GameViewEndTimerWords;
-extern GameViewEndTimerWords game_view_end_timers;
+// game_view_end_timers: .bss size 0x8, 0 refs from bg_win.c
+extern u16 game_view_end_timers[4];
 
 
 #endif  // REL_MAIN_REL_BG_WIN_H

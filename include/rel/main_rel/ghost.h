@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GHOST_H
 
 #include "types.h"
+#include "game/memcard_menu.h"
 #include "game/card_file.h"
 #include "rel/main_rel/globals.h"
 
@@ -21,31 +22,20 @@ typedef struct {
 } GhostSelectedBits;
 extern GhostSelectedBits ghost_selected;
 
-// ghost_file_menu: .bss size 0x48, 3 refs from ghost.c
-typedef struct {
-    u32 flags;  // 0 loads, 1 stores
-    u8 options;  // 0 loads, 1 stores
-    u8 pad_5[0xF];
-    u8 action;  // 1 loads, 0 stores
-    u8 pad_15[0x33];
-} GhostFileMenu;
-extern GhostFileMenu ghost_file_menu;
+// ghost_file_menu: .bss size 0x48, 4 refs from ghost.c
+extern MemcardFileMenu ghost_file_menu;
 
-// ghost_list_requested: .bss size 0x8, 2 refs from ghost.c
-extern u32 ghost_list_requested;
+// ghost_list_requested: .bss size 0x4, 2 refs from ghost.c
+extern s32 ghost_list_requested;
 
-// ghost_aram_transfer_done: .bss size 0x5C, 2 refs from ghost.c
-typedef struct {
-    u32 done;  // 1 loads, 2 stores
-    u8 pad_4[0x58];
-} GhostAramDoneFlag;
-extern GhostAramDoneFlag ghost_aram_transfer_done;
+// ghost_aram_transfer_done: .bss size 0x4, 2 refs from ghost.c
+extern volatile s32 ghost_aram_transfer_done;
 
 // ghost_list: .bss size 0x13D8, 2 refs from ghost.c
 extern u8 ghost_list[0x7F][0x28];
 
-// ghost_list_frames: .bss size 0x2C4, 2 refs from ghost.c
-extern u8 ghost_list_frames[0x1FC];
+// ghost_list_frames: .bss size 0x1FC, 2 refs from ghost.c
+extern void *ghost_list_frames[127];
 
 // memcard_files: .bss size 0x3000, 2 refs from ghost.c
 extern McFile memcard_files[2][128];

@@ -8,7 +8,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // title_str_non: .data size 0x4, 13 refs from operation.c
-extern u32 title_str_non;
+extern char title_str_non[4];
 
 // operation_page_frames_left: .bss size 0x4, 8 refs from operation.c
 extern u32 operation_page_frames_left;

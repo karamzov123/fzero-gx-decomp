@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_ENEMY_CTRL_H
 
 #include "types.h"
+#include "game/story_progress.h"
 #include "game/hud_source.h"
 #include "rel/main_rel/globals.h"
 
@@ -42,11 +43,11 @@ typedef struct {
 } HudLapTimeState;
 extern HudLapTimeState hud_lap_times;
 
-// sprite_wide_anchor_enabled: .bss size 0x4, 3 refs from enemy_ctrl.c
-extern u32 sprite_wide_anchor_enabled;
+// sprite_wide_anchor_enabled: .bss size 0x4, 0 refs from enemy_ctrl.c
+extern s32 sprite_wide_anchor_enabled;
 
-// sprite_wide_anchor_x: .bss size 0x4, 3 refs from enemy_ctrl.c
-extern u32 sprite_wide_anchor_x;
+// sprite_wide_anchor_x: .bss size 0x4, 0 refs from enemy_ctrl.c
+extern s32 sprite_wide_anchor_x;
 
 // face_prev_heap: .data size 0x104, 2 refs from enemy_ctrl.c (own data block)
 typedef struct {
@@ -58,8 +59,8 @@ extern FacePrevHeapBlock face_prev_heap;
 // rob_chara_file_names: .data size 0xB4, 2 refs from enemy_ctrl.c
 extern char *rob_chara_file_names[45];
 
-// story_progress: .bss size 0x1, 2 refs from enemy_ctrl.c
-extern u8 story_progress;
+// story_progress: .bss size 0xC, 0 refs from enemy_ctrl.c
+extern StoryProgress story_progress;
 
 // hud_story_source: .bss size 0x18, 2 refs from enemy_ctrl.c
 extern HudSource hud_story_source;
@@ -70,12 +71,8 @@ extern u32 face_heap;
 // hud_course_view_venue_x: .data size 0x4, 1 refs from enemy_ctrl.c (own data block)
 extern f32 hud_course_view_venue_x;
 
-// hud_course_view_course_name_x: .data size 0x18, 1 refs from enemy_ctrl.c (own data block)
-typedef struct {
-    f32 x;  // 2 loads, 1 stores
-    u8 pad_4[0x14];
-} HudCourseNamePos;
-extern HudCourseNamePos hud_course_view_course_name_x;
+// hud_course_view_course_name_x: .data size 0x4, 0 refs from enemy_ctrl.c
+extern f32 hud_course_view_course_name_x;
 
 
 #endif  // REL_MAIN_REL_ENEMY_CTRL_H

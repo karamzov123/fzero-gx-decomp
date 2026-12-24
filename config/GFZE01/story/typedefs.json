@@ -1,0 +1,14 @@
+{
+ "story_mode_progress": {
+  "type": "StoryProgress *"
+ },
+ "scenario_fade_slot": {
+  "type": "u8"
+ },
+ "story_mode_mini_stage_bitmaps": {
+  "type": "u32 [10]"
+ },
+ "story_mode_scenario_ended": {
+  "type": "s32"
+ }
+}

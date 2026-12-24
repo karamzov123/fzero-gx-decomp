@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CAR_TEST_H
 
 #include "types.h"
+#include "game/fog_state.h"
 #include "game/fog_channel.h"
 #include "rel/main_rel/globals.h"
 
@@ -14,18 +15,7 @@ extern u32 car_test_scene;
 // car_test_str_file: .data size 0x80, 3 refs from car_test.c (own data block)
 extern u8 car_test_str_file[0x80];
 
-// fog_state: .bss size 0x2C, 3 refs from car_test.c
-typedef struct {
-    u8 type;  // 2 loads, 3 stores
-    u8 pad_1[0x3];
-    f32 start;  // 2 loads, 3 stores
-    f32 end;  // 2 loads, 3 stores
-    u8 r;  // 2 loads, 3 stores
-    u8 g;  // 2 loads, 3 stores
-    u8 b;  // 2 loads, 3 stores
-    u8 enabled;  // 3 loads, 3 stores
-    u8 pad_10[0x1C];
-} CourseFogState;
+// fog_state: .bss size 0x2C, 0 refs from car_test.c
 extern CourseFogState fog_state;
 
 // car_skip_draw_screen_size: .data size 0x10, 2 refs from car_test.c (own data block)

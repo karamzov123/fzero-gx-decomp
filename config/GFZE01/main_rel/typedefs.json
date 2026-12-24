@@ -416,5 +416,230 @@
  },
  "live_camera_shot_init_funcs": {
   "type": "void (*[7])(LiveCamera *camera)"
+ },
+ "rep_memcard_next_state": {
+  "type": "s32"
+ },
+ "rep_memcard_data": {
+  "type": "void *"
+ },
+ "rep_memcard_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "rep_memcard_state": {
+  "type": "s32"
+ },
+ "check_behind_cars": {
+  "type": "u32 [4]"
+ },
+ "check_behind_dists": {
+  "type": "f32 [4]"
+ },
+ "sprite_wide_anchor_enabled": {
+  "type": "s32"
+ },
+ "sprite_wide_anchor_x": {
+  "type": "s32"
+ },
+ "font_table": {
+  "type": "FontInfo [44]"
+ },
+ "sprite_last_mask": {
+  "type": "FontDrawPacket *"
+ },
+ "sprite_buf_count": {
+  "type": "u16"
+ },
+ "font_furigana_markup": {
+  "type": "s32"
+ },
+ "sprite_buf": {
+  "type": "FontDrawPacket *"
+ },
+ "sprite_offset_y": {
+  "type": "s32"
+ },
+ "font_glyph_dma_busy": {
+  "type": "volatile s32"
+ },
+ "font_file_dma_busy": {
+  "type": "volatile s32"
+ },
+ "frustum_saved": {
+  "type": "Frustum"
+ },
+ "sprite_offset_x": {
+  "type": "s32"
+ },
+ "sprite_saved_wide_anchor_enabled": {
+  "type": "s32"
+ },
+ "sprite_saved_wide_anchor_x": {
+  "type": "s32"
+ },
+ "sprite_alpha_scale": {
+  "type": "f32"
+ },
+ "game_initialized": {
+  "type": "u8"
+ },
+ "game_submode_timer": {
+  "type": "s32"
+ },
+ "game_capture_buffer": {
+  "type": "void *"
+ },
+ "game_menu_cursor": {
+  "type": "s8"
+ },
+ "scene_model_names": {
+  "type": "char *[8]"
+ },
+ "game_racer_balances": {
+  "type": "s16 [30]"
+ },
+ "game_arrow_timers": {
+  "type": "u16 [4]"
+ },
+ "game_pause_menu_open": {
+  "type": "s32"
+ },
+ "game_next_mode": {
+  "type": "s16"
+ },
+ "story_progress": {
+  "type": "StoryProgress"
+ },
+ "motasglist_null_key": {
+  "type": "MotaKey"
+ },
+ "rob_test_cursor": {
+  "type": "s32"
+ },
+ "rob_test_is_part_info_on": {
+  "type": "s32"
+ },
+ "emb_projection_unused_u32": {
+  "type": "u32"
+ },
+ "emb_projection_draw_disabled": {
+  "type": "u8"
+ },
+ "emb_projection_current_view": {
+  "type": "EmbProjectionView *[2]"
+ },
+ "emb_projection_view_counts": {
+  "type": "u8 [4]"
+ },
+ "bg_big_noops_enabled": {
+  "type": "s32"
+ },
+ "load_queue_write_index": {
+  "type": "s32"
+ },
+ "load_aram_end": {
+  "type": "u32"
+ },
+ "load_aram_read_busy": {
+  "type": "volatile s32"
+ },
+ "load_stream_read_state": {
+  "type": "volatile s32"
+ },
+ "game_face_event": {
+  "type": "s32"
+ },
+ "game_face_disp_events": {
+  "type": "s32 [2]"
+ },
+ "game_start_flags_keep_mask": {
+  "type": "s32"
+ },
+ "game_fail_record_messages": {
+  "type": "char *[6]"
+ },
+ "light_scene_def_null": {
+  "type": "LightDef"
+ },
+ "ghost_file_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "ghost_list_requested": {
+  "type": "s32"
+ },
+ "ghost_aram_transfer_done": {
+  "type": "volatile s32"
+ },
+ "ghost_list_frames": {
+  "type": "void *[127]"
+ },
+ "debug_print_enabled": {
+  "type": "s32"
+ },
+ "debug_print_font_types": {
+  "type": "u32 [3]"
+ },
+ "rel_loader_module_names": {
+  "type": "char *[18]"
+ },
+ "game_view_end_timers": {
+  "type": "u16 [4]"
+ },
+ "font_furigana_visible": {
+  "type": "s32"
+ },
+ "effect_next_serial": {
+  "type": "s16"
+ },
+ "effect_unused_index_table": {
+  "type": "u32 [372]"
+ },
+ "effect_smoke_count": {
+  "type": "s32"
+ },
+ "effect_bg_thunder01_fade_frames": {
+  "type": "s32"
+ },
+ "effect_car_front_thunder_out_shape": {
+  "type": "f32 [15][2]"
+ },
+ "result_ranking_scroll_page": {
+  "type": "s32"
+ },
+ "result_list_order": {
+  "type": "u8 *"
+ },
+ "game_exit_requested": {
+  "type": "s32"
+ },
+ "result_list_race_shown": {
+  "type": "s32"
+ },
+ "result_list_count": {
+  "type": "u8"
+ },
+ "result_list_total_shown": {
+  "type": "s32"
+ },
+ "result_name_entry_pending": {
+  "type": "s32"
+ },
+ "rep_memcard_data_size": {
+  "type": "u32"
+ },
+ "hud_course_view_course_name_x": {
+  "type": "f32"
+ },
+ "starter_compo_jpeg_work": {
+  "type": "uintptr_t"
+ },
+ "get_line_samples": {
+  "type": "u8 *"
+ },
+ "get_line_unread_minus_one": {
+  "type": "s16"
+ },
+ "fog_state": {
+  "type": "CourseFogState"
  }
 }

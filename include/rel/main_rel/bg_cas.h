@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BG_CAS_H
 
 #include "types.h"
+#include "game/emb_projection.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 
@@ -88,32 +89,23 @@ typedef struct {
 } BgBigWaterBlock;
 extern BgBigWaterBlock bg_big_waters;
 
-// emb_projection_unused_u32: .bss size 0x6, 4 refs from bg_cas.c
-typedef struct {
-    u8 pad_0[0x4];
-    u8 customize_show_all;  // 1 loads, 0 stores
-    u8 customize_category;  // 1 loads, 1 stores
-} EmbProjectionCustomizeState;
-extern EmbProjectionCustomizeState emb_projection_unused_u32;
+// emb_projection_unused_u32: .bss size 0x4, 0 refs from bg_cas.c
+extern u32 emb_projection_unused_u32;
 
-// emb_projection_draw_disabled: .bss size 0xE, 3 refs from bg_cas.c
-typedef struct {
-    u8 draw_disabled;  // 1 loads, 2 stores
-    u8 pad_1[0xD];
-} EmbProjectionDrawFlag;
-extern EmbProjectionDrawFlag emb_projection_draw_disabled;
+// emb_projection_draw_disabled: .bss size 0x1, 0 refs from bg_cas.c
+extern u8 emb_projection_draw_disabled;
 
 // cloth_test_state: .bss size 0x4, 0 refs from bg_cas.c
 extern s32 cloth_test_state;
 
-// emb_projection_current_view: .data size 0x8, 3 refs from bg_cas.c (own data block)
-extern u32 emb_projection_current_view;
+// emb_projection_current_view: .data size 0x8, 0 refs from bg_cas.c
+extern EmbProjectionView *emb_projection_current_view[2];
 
-// emb_projection_view_counts: .data size 0x8, 2 refs from bg_cas.c (own data block)
-extern u32 emb_projection_view_counts;
+// emb_projection_view_counts: .data size 0x4, 0 refs from bg_cas.c
+extern u8 emb_projection_view_counts[4];
 
-// bg_big_noops_enabled: .bss size 0x1, 2 refs from bg_cas.c
-extern u8 bg_big_noops_enabled;
+// bg_big_noops_enabled: .bss size 0x4, 0 refs from bg_cas.c
+extern s32 bg_big_noops_enabled;
 
 // pad_any_buttons: .bss size 0x18, 2 refs from bg_cas.c
 extern GamePad pad_any_buttons;

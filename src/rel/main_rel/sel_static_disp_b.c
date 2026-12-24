@@ -2776,7 +2776,7 @@ void result_draw_course_records(s32 list_kind, void *row) {
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset) {
     FontDrawPacket packet;
     if (game_anim_frame_count - result_anim_start_frame >= result_list_scroll_end && list_kind != 5) {
-        if (scroll_target < (result_list_count.count - page_rows)) {
+        if (scroll_target < (result_list_count - page_rows)) {
             packet = sprite_default_packet;
             packet.image = SEL_IMAGE(0x971C);
             sprite_set_image_rect(&packet, packet.image, 20, 0, 20, 12);

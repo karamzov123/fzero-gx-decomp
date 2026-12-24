@@ -1,0 +1,8 @@
+{
+ "replay_mode_stream": {
+  "type": "u8 *"
+ },
+ "replay_mode_menu_messages": {
+  "type": "char *[6]"
+ }
+}

@@ -10,15 +10,8 @@
 // bg_noise_level: .bss size 0x4, 4 refs from bg_common.c
 extern f32 bg_noise_level;
 
-// starter_compo_jpeg_work: .bss size 0x8, 3 refs from bg_common.c
-#ifndef FZGX_TYPEDEF_StarterCompoBuffers
-#define FZGX_TYPEDEF_StarterCompoBuffers
-typedef struct {
-    u32 work;  // 3 loads, 2 stores
-    u32 jpeg;  // 5 loads, 2 stores
-} StarterCompoBuffers;
-#endif
-extern StarterCompoBuffers starter_compo_jpeg_work;
+// starter_compo_jpeg_work: .bss size 0x4, 5 refs from bg_common.c
+extern uintptr_t starter_compo_jpeg_work;
 
 // start_gate_state: .bss size 0x1A08, 3 refs from bg_common.c
 typedef struct {
@@ -41,8 +34,8 @@ typedef struct {
 } StartGateBlock;
 extern StartGateBlock start_gate_state;
 
-// get_line_samples: .bss size 0x4, 3 refs from bg_common.c
-extern u32 get_line_samples;
+// get_line_samples: .bss size 0x4, 0 refs from bg_common.c
+extern u8 *get_line_samples;
 
 // accessory_mant_light: .data size 0x68, 3 refs from bg_common.c (own data block)
 extern u8 accessory_mant_light[0x68];
@@ -66,12 +59,8 @@ extern u8 accessory_vtx_names[0x310];
 // bg_common_str_bg_common_c: .data size 0xC, 2 refs from bg_common.c (own data block)
 extern char bg_common_str_bg_common_c[12];
 
-// get_line_unread_minus_one: .data size 0xE8, 1 refs from bg_common.c (own data block)
-typedef struct {
-    u16 unread_halfword;  // 0 loads, 1 stores
-    u8 pad_2[0xE6];
-} BgCommonGetLineWordView;
-extern BgCommonGetLineWordView get_line_unread_minus_one;
+// get_line_unread_minus_one: .data size 0x2, 0 refs from bg_common.c (own data block)
+extern s16 get_line_unread_minus_one;
 
 
 #endif  // REL_MAIN_REL_BG_COMMON_H

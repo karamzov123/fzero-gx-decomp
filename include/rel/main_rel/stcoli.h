@@ -31,17 +31,17 @@ extern TicketMessage game_prize_message;
 // game_str_glyph_sjis_839f: .data size 0xEC, 1 refs from stcoli.c (own data block)
 extern u8 game_str_glyph_sjis_839f[0xEC];
 
-// game_face_event: .data size 0x4, 1 refs from stcoli.c (own data block)
-extern u32 game_face_event;
+// game_face_event: .data size 0x4, 0 refs from stcoli.c
+extern s32 game_face_event;
 
-// game_face_disp_events: .data size 0x8, 1 refs from stcoli.c (own data block)
-extern u32 game_face_disp_events;
+// game_face_disp_events: .data size 0x8, 0 refs from stcoli.c
+extern s32 game_face_disp_events[2];
 
 // stcoli_sect_patches: .data size 0x94, 1 refs from stcoli.c (own data block)
 extern u8 stcoli_sect_patches[0x94];
 
-// game_start_flags_keep_mask: .data size 0x4, 1 refs from stcoli.c (own data block)
-extern u32 game_start_flags_keep_mask;
+// game_start_flags_keep_mask: .data size 0x4, 0 refs from stcoli.c
+extern s32 game_start_flags_keep_mask;
 
 // game_race_mode: .data size 0x1, 1 refs from stcoli.c (own data block)
 extern u8 game_race_mode;
@@ -49,8 +49,8 @@ extern u8 game_race_mode;
 // stcoli_str_file: .data size 0x28, 1 refs from stcoli.c (own data block)
 extern u8 stcoli_str_file[0x28];
 
-// game_fail_record_messages: .data size 0x18, 1 refs from stcoli.c (own data block)
-extern u8 game_fail_record_messages[0x18];
+// game_fail_record_messages: .data size 0x18, 0 refs from stcoli.c
+extern char *game_fail_record_messages[6];
 
 // game_standings_reset_enabled: .data size 0x1, 1 refs from stcoli.c (own data block)
 extern u8 game_standings_reset_enabled;

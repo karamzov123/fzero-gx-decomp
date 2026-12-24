@@ -86,8 +86,8 @@ extern u32 screen_effect_heap;
 // screen_effect_prev_heap: .bss size 0x4, 2 refs from screen_effect.c
 extern u32 screen_effect_prev_heap;
 
-// light_scene_def_null: .data size 0x34, 2 refs from screen_effect.c (own data block)
-extern u8 light_scene_def_null[0x34];
+// light_scene_def_null: .data size 0x34, 0 refs from screen_effect.c
+extern LightDef light_scene_def_null;
 
 // screen_effect_str_draw_quad_st_wrong: .data size 0x24, 2 refs from screen_effect.c (own data block)
 extern u8 screen_effect_str_draw_quad_st_wrong[0x24];

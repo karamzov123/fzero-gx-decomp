@@ -46,7 +46,7 @@ extern u32 operation_replay_bit_position;
 #define TITLE_TEXT_NO 40
 
 // title_str_non: .data size 0x4, 1 refs from title.c (own data block)
-extern u32 title_str_non;
+extern char title_str_non[4];
 
 // operation_text_accelerator: .data size 0x18, 1 refs from title.c (own data block)
 extern u8 operation_text_accelerator[0x18];

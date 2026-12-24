@@ -60,6 +60,6 @@ extern u32 emblem_maker_cleared_u32;
 extern s16 emblem_maker_sample_count;
 
 // emblem_maker_samples: .bss size 0x4, 2 refs from emblem.c
-extern u32 emblem_maker_samples;
+extern u8 **emblem_maker_samples;
 
 #endif  // REL_CUSTOMIZE_EMBLEM_H

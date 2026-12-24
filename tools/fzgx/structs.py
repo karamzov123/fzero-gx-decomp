@@ -413,7 +413,20 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "BackgroundQuad": "game/main_rel/sprites.h",
                  "MachineParts": "game/main_rel/parts.h", "CustomizeStockParts": "game/main_rel/parts.h", "CarPart": "game/main_rel/parts.h",
                  "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h",
-                 "CameraManager": "game/game_camera.h", "CameraState": "game/game_camera.h", "GameCamera": "game/game_camera.h", "LiveCamera": "game/game_camera.h", "LiveCameraKey": "game/game_camera.h"}
+                 "CourseFogState": "game/fog_state.h", "CameraManager": "game/game_camera.h", "CameraState": "game/game_camera.h", "GameCamera": "game/game_camera.h", "LiveCamera": "game/game_camera.h", "LiveCameraKey": "game/game_camera.h",
+                 "Car": "game/main_rel/car_types.h",
+                 "EmbProjection": "game/emb_projection.h",
+                 "EmbProjectionView": "game/emb_projection.h",
+                 "FontDrawPacket": "font.h",
+                 "FontInfo": "game/font_info.h",
+                 "Frustum": "game/scene_work.h",
+                 "MemcardFileMenu": "game/memcard_menu.h",
+                 "MotaKey": "game/motion_list.h",
+                 "PartInfo": "game/part_info.h",
+                 "Rob": "game/rob.h",
+                 "StoryProgress": "game/story_progress.h",
+                 "f32": "types.h",
+                 "uintptr_t": "types.h"}
 
 
 def _include_shared_types(out: List[str]) -> List[str]:
@@ -882,6 +895,18 @@ def _named_typedefs(block: List[str], header: Path) -> List[str]:
         used |= more
 
 
+def _drop_uncommented(lines: List[str], sym: str) -> None:
+    """Remove a declaration of `sym` that lost its `// sym:` comment line, with the unguarded typedef in front of it
+    when nothing else in the header names that type. Without this update_blocks would declare `sym` twice."""
+    at = next((i for i, line in enumerate(lines) if re.match(rf"extern [^;()]*\b{sym}\b[^;()]*;", line)), None)
+    if at is None:
+        return
+    m = TYPEDEF_END_RE.match(lines[at - 1]); start = at
+    if m and not any(re.search(rf"\b{m.group(1)}\b", line) for i, line in enumerate(lines) if i not in (at - 1, at)):
+        start = max(i for i in range(at) if lines[i].startswith("typedef "))
+    del lines[start:at + (2 if lines[at + 1:at + 2] == [""] else 1)]
+
+
 def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20) -> str:
     """Regenerate only the blocks of `symbols` inside the committed header, in place: every other line
     stays as committed (hand-owned edits and older generator output alike). A typedef the old block
@@ -915,6 +940,7 @@ def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20
         if sym in old_blocks:
             lines[oa:ob] = block.split("\n")
         else:
+            _drop_uncommented(lines, sym)
             end = max(i for i, line in enumerate(lines) if line.startswith("#endif  // "))
             lines[end:end] = block.split("\n") + [""]
     return "\n".join(_include_shared_types(lines))

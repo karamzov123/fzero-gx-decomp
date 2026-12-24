@@ -2,6 +2,9 @@
 #define REL_CUSTOMIZE_TOOLKIT_H
 
 #include "types.h"
+#include "game/part_info.h"
+#include "game/emb_projection.h"
+#include "game/main_rel/car_types.h"
 #include "game/main_rel/parts.h"
 #include "game/render_view.h"
 #include "rel/customize/globals.h"
@@ -76,15 +79,8 @@ typedef struct {
 } CustomizeViewCamera;
 extern CustomizeViewCamera customize_view_camera;
 
-// customize_part_infos: .bss size 0x4B0, 4 refs from toolkit.c
-typedef struct {
-    u8 pad_0[0x2];
-    s16 kind;  // 2 loads, 0 stores
-    f32 weight;  // 2 loads, 0 stores
-    s16 grade;  // 2 loads, 0 stores
-    u8 pad_A[0x4A6];
-} PartInfoRecord;
-extern PartInfoRecord customize_part_infos;
+// customize_part_infos: .bss size 0x4B0, 0 refs from toolkit.c
+extern PartInfo customize_part_infos[75];
 
 // customize_car_map_cells: .bss size 0x188, 4 refs from toolkit.c
 #ifndef FZGX_TYPEDEF_CarMapCells
@@ -107,15 +103,8 @@ extern u32 customize_parts_lod_shift;
 // customize_shop_item_count: .bss size 0x2, 3 refs from toolkit.c
 extern s16 customize_shop_item_count;
 
-// customize_car_models: .bss size 0xC, 0 refs from toolkit.c
-#ifndef FZGX_TYPEDEF_CarModelsRef
-#define FZGX_TYPEDEF_CarModelsRef
-typedef struct {
-    struct Slot *entries;  // 15 loads, 0 stores
-    u8 pad_4[0x8];
-} CarModelsRef;
-#endif
-extern CarModelsRef customize_car_models;
+// customize_car_models: .bss size 0x4, 0 refs from toolkit.c
+extern Car *customize_car_models;
 
 // customize_garage_anim_counter: .bss size 0x8, 3 refs from toolkit.c
 extern s16 customize_garage_anim_counter;
@@ -123,30 +112,10 @@ extern s16 customize_garage_anim_counter;
 #include "rel/customize/customize_messages.h"
 
 // toolkit_work_canvas: .bss size 0x4, 3 refs from toolkit.c
-extern u32 toolkit_work_canvas;
+extern u8 *toolkit_work_canvas;
 
-// customize_garage_projections: .bss size 0x41100, 3 refs from toolkit.c
-#ifndef FZGX_TYPEDEF_GarageCarEntry
-#define FZGX_TYPEDEF_GarageCarEntry
-typedef struct {
-    u8 pad_0[0x390];
-    u32 flags;  // 2 loads, 2 stores
-    u8 pad_394[0xC];
-    u32 parts;  // 0 loads, 2 stores
-    u32 emblem_models;  // 2 loads, 0 stores
-} GarageCarEntry;
-#endif
-#ifndef FZGX_TYPEDEF_GarageProjection
-#define FZGX_TYPEDEF_GarageProjection
-typedef struct {
-    GarageCarEntry *entry;  // 2 loads, 1 stores
-    u8 count;  // 0 loads, 1 stores
-    u8 pad_5[0x7];
-    u32 flags;  // 0 loads, 2 stores
-    u8 pad_10[0x410F0];
-} GarageProjection;
-#endif
-extern GarageProjection customize_garage_projections;
+// customize_garage_projections: .bss size 0x41100, 0 refs from toolkit.c
+extern EmbProjection customize_garage_projections[4];
 
 // customize_shop_items: .bss size 0x1B8, 2 refs from toolkit.c
 typedef struct {
@@ -160,32 +129,17 @@ extern ShopItemRecord customize_shop_items;
 // customize_shop_part_count: .bss size 0x2, 2 refs from toolkit.c
 extern s16 customize_shop_part_count;
 
-// customize_slot_scissor_rect: .bss size 0x2A, 2 refs from toolkit.c
-typedef struct {
-    s16 x;  // 1 loads, 1 stores
-    s16 y;  // 1 loads, 1 stores
-    s16 width;  // 1 loads, 1 stores
-    s16 height;  // 1 loads, 1 stores
-    u8 pad_8[0x22];
-} SlotScissorRect;
-extern SlotScissorRect customize_slot_scissor_rect;
+// customize_slot_scissor_rect: .bss size 0x8, 0 refs from toolkit.c
+extern ScissorRect customize_slot_scissor_rect;
 
-// customize_shop_parts: .bss size 0x4B0, 2 refs from toolkit.c
-typedef struct {
-    s16 id;  // 4 loads, 0 stores
-    s16 kind;  // 3 loads, 0 stores
-    f32 weight;  // 1 loads, 0 stores
-    s16 grade;  // 1 loads, 0 stores
-    s16 cost;  // 1 loads, 0 stores
-    u8 pad_C[0x4A4];
-} ShopPartRecord;
-extern ShopPartRecord customize_shop_parts;
+// customize_shop_parts: .bss size 0x4B0, 0 refs from toolkit.c
+extern PartInfo customize_shop_parts[75];
 
 // customize_part_models: .bss size 0xFD40, 2 refs from toolkit.c
 extern CustomizeStockParts customize_part_models;
 
-// emb_memcard_done: .bss size 0x4, 2 refs from toolkit.c
-extern u32 emb_memcard_done;
+// emb_memcard_done: .bss size 0x4, 3 refs from toolkit.c
+extern s32 emb_memcard_done;
 
 // customize_garage_part_models: .bss size 0x2880, 2 refs from toolkit.c
 extern MachineParts customize_garage_part_models[4];
