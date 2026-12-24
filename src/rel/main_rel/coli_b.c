@@ -606,7 +606,6 @@ const f32 stcoli_unknown_918 = 0.57f;
 
 void car_phys_reset(CarBody *self, int keep) {
     s32 i;
-    f32 zero;
 
     self->momentum.x = 0.0f;
     self->momentum.y = 0.0f;
@@ -765,28 +764,21 @@ void car_phys_reset(CarBody *self, int keep) {
     }
     self->flags2 &= ~0x3B0;
 
-    /* WARNING: compiler-diff device, not original code: `zero = zero` keeps the variable from being replaced by a
-     * hoisted constant, which would take f31 instead of retail's f22. */
-    zero = 0.0f;
-    for (i = 0; i < 4; i++, zero = zero) {
+    for (i = 0; i < 4; i++) {
         CarCorner *corner = &self->corners[i];
         BodyPoint *sub = &self->body_points[i];
 
         corner->flags = 0;
-        corner->compression = zero;
-        corner->normal_force = zero;
+        corner->compression = 0.0f;
+        corner->normal_force = 0.0f;
         mathutil_mtxA_tf_point(&corner->pos, &corner->prev_pos);
         mathutil_mtxA_tf_point(&corner->pos, &corner->contact);
-        corner->force.x = zero;
-        corner->force.y = zero;
-        corner->force.z = zero;
-        mathutil_mtxA_tf_vec_xyz(&corner->hit_normal, zero, 1.0f, zero);
+        vec_set_xyz(&corner->force, 0.0f, 0.0f, 0.0f);
+        mathutil_mtxA_tf_vec_xyz(&corner->hit_normal, 0.0f, 1.0f, 0.0f);
         mathutil_mtxA_tf_vec_xyz(&corner->normal, 0.0f, 1.0f, 0.0f);
         mathutil_mtxA_tf_point_xyz(&sub->sweep_start, 0.0f, 0.1f, 0.0f);
         mathutil_mtxA_tf_point(&sub->pos, &sub->world_pos);
-        sub->push.x = zero;
-        sub->push.y = zero;
-        sub->push.z = zero;
+        vec_set_xyz(&sub->push, 0.0f, 0.0f, 0.0f);
     }
     for (i = 0; i < 4; i++) {
         car_phys_clear_track_query(self->track_queries[i]);
