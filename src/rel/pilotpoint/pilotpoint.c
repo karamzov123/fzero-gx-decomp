@@ -103,17 +103,13 @@ extern void screen_fade_set_alpha(f32);
 extern void game_get_race_state(RaceState *);
 extern void sels_set_time_limit(s32 value);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
-typedef struct PPCardSerial {
-    u32 serial_high;
-    u32 serial_low;
-} PPCardSerial;
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_buffer(void);
-extern s32 memcard_get_game_card_serial(PPCardSerial *);
+extern int memcard_get_game_card_serial(s64 *serial);
 
 extern s32 ranking_get_new_record_index(void);
 extern s32 ghost_get_result(void);
@@ -1362,9 +1358,8 @@ void pilotpoint_result_point_main(void) {
         if (pilotpoint_points_reached != 0) {
             mode_next_submode = SCENE_ID(0xAE);
         } else {
-            PPCardSerial result;
-            result.serial_low = 0;
-            result.serial_high = 0;
+            s64 result;
+            result = 0;
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&result) != 0) {
                 mode_next_submode = SCENE_ID(0xB0);
                 sound_fade_flags |= 0x28;
@@ -3163,7 +3158,7 @@ void pilotpoint_garage_main(void) {
     s32 result;
     s32 t;
     s16 i;
-    PPCardSerial local;
+    s64 local;
 
     pilotpoint_garage_intro_timer++;
     if (game_mode_frame_count < 30) {
@@ -3199,8 +3194,7 @@ void pilotpoint_garage_main(void) {
             mode_next_submode = pilotpoint_next_submode;
             pilotpoint_next_submode = -1;
         } else if ((s16)pilotpoint_garage_control() != 0 || sels_is_time_over() != 0) {
-            local.serial_low = 0;
-            local.serial_high = 0;
+            local = 0;
             for (i = 0; i < 8u; i++) {
                 if (pilotpoint_exchange.offers[i].flags & 4) {
                     pilotpoint_exchange.cursor = i;

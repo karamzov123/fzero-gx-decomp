@@ -198,9 +198,6 @@ extern SelMemcardLoadEvent sel_memcard_load_event;
 /* sel_disp_class_menu */
 /* sel_disp_class_menu */
 /* sel_disp_class_menu */
-typedef struct {
-    f64 serial;
-} SelCardSerial;
 /* sel_disp_class_menu */
 /* sel_disp_class_menu */
 struct SelAcEntry {
@@ -266,10 +263,6 @@ typedef struct {
 } SelCarMapDispCell;
 /* sel_disp_car_map_cells */
 /* sel_disp_car_map_cells_ac */
-typedef struct {
-    u32 serial_hi;
-    u32 serial_lo;
-} SelCardSerialAc;
 /* sel_disp_car_cursors */
 /* sel_disp_car_cursors */
 typedef struct SelEntry {
@@ -458,15 +451,7 @@ typedef struct SelectDialog {
 struct SelLanguageOffsets { s32 a[6]; };
 /* sel_disp_record_password_panel */
 /* sel_disp_car_cursors (renamed) */
-typedef struct {
-    u32 serial_hi;
-    u32 serial_lo;
-} SelCardSerialCursors;
 /* sel_car_map_view_callback (renamed) */
-typedef struct {
-    u32 serial_hi;
-    u32 serial_lo;
-} SelCardSerialMapView;
 /* sel_car_map_view_callback (renamed) */
 typedef SelLookAtVec SelCarMapViewVec;
 /* sel_car_map_view_callback (renamed) */
@@ -563,7 +548,7 @@ extern u8 memcard_get_busy_slots(void);
 extern int memcard_is_card_inserted(int index);
 extern void *sels_get_emb_projection(u8 slot);
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern int memcard_get_game_card_serial(SelCardSerial *);
+extern int memcard_get_game_card_serial(s64 *serial);
 extern void SelComDisp(void *context);
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void SelChallengerStandbyDisp(void *context);
@@ -2646,8 +2631,8 @@ void sel_disp_car_map_cells(void) {
 
 /* fzgx:begin sel_disp_car_map_cells_ac */
 void sel_disp_car_map_cells_ac(void) {
-    SelCardSerialAc serial;
-    SelCardSerialAc cell_serial;
+    s64 serial;
+    s64 cell_serial;
     FontDrawPacket packet;
     f32 width;
     s16 row;
@@ -2659,7 +2644,7 @@ void sel_disp_car_map_cells_ac(void) {
     SelCarMapOffset *trans;
     static const GXColor clear = {0x00, 0x00, 0x00, 0x00};
 
-    if (memcard_get_game_card_serial( (SelCardSerial *)(SelCardSerialAc *)(&serial)) == 1) {
+    if (memcard_get_game_card_serial(&serial) == 1) {
         width = 46.0f;
         startX = 50;
         spacing = 30;
@@ -2675,7 +2660,7 @@ void sel_disp_car_map_cells_ac(void) {
         packet.x = 470.0f;
         packet.y = 247.0f;
         packet.z = 81.0f;
-        if (memcard_get_game_card_serial( (SelCardSerial *)(SelCardSerialAc *)(&serial)) == 1) {
+        if (memcard_get_game_card_serial(&serial) == 1) {
             packet.color_add.r = packet.color_add.g = packet.color_add.b = (s32)((80.0f * (1.0f + mathutil_sin((u32)(s32)(65536.0f * (f32)(game_frame_count % 120) / 120.0f)))) / 2.0f);
         }
         SprToBuf(&packet);
@@ -2696,7 +2681,7 @@ void sel_disp_car_map_cells_ac(void) {
     for (row = 0; row < 2; row++) {
         for (col = 0; col < 19; col++) {
             entry = (SelCarMapCell *)((u8 *)&sel_car_map + row * 0x98 + col * 8);
-            if (memcard_get_game_card_serial( (SelCardSerial *)(SelCardSerialAc *)(&cell_serial)) == 1 && (entry->flags & 0x20000000) && (entry->flags & 0x40000000) && entry->id != 49) {
+            if (memcard_get_game_card_serial(&cell_serial) == 1 && (entry->flags & 0x20000000) && (entry->flags & 0x40000000) && entry->id != 49) {
                 font_reset();
                 font_enable_flags(0x80000000);
                 font_set_align(9);
@@ -2874,7 +2859,7 @@ void sel_disp_car_cursors(void) {
             continue;
         }
         {
-            SelCardSerialCursors res;
+            s64 res;
             SelVec pos;
             struct {
                 f32 x, y;
@@ -2888,7 +2873,7 @@ void sel_disp_car_cursors(void) {
                 s16 left;
                 s16 step;
 
-                if (memcard_get_game_card_serial((SelCardSerial *)&res) == 1) {
+                if (memcard_get_game_card_serial(&res) == 1) {
                     left = 50;
                     step = 30;
                 } else {
@@ -2983,12 +2968,12 @@ void sel_disp_car_map_view(void) {
     RaceSelect *state = &race_select;
     FontDrawPacket packet;
     SelVec pos = {0.0f, -20.0f, 0.0f};
-    u32 result[2];
+    s64 result;
     f32 offset;
 
     if ((state->flags & 0x40000000) && sels_use_normal_car_map == 0) {
         pos.y -= 2.0f;
-        pos.x = memcard_get_game_card_serial( (SelCardSerial *)(u32 *)(result)) == 1 ? 0.0f : 3.0f;
+        pos.x = memcard_get_game_card_serial(&result) == 1 ? 0.0f : 3.0f;
         pos.z -= 1.0f;
     } else {
         pos.y -= 2.0f;
@@ -2996,7 +2981,7 @@ void sel_disp_car_map_view(void) {
     render_view_draw_to_image(sel_car_map_view, sel_car_map_view_callback, &pos);
     packet = sprite_default_packet;
     if ((state->flags & 0x40000000) && sels_use_normal_car_map == 0) {
-        offset = memcard_get_game_card_serial( (SelCardSerial *)(u32 *)(result)) == 1 ? 0.0f : 6.0f;
+        offset = memcard_get_game_card_serial(&result) == 1 ? 0.0f : 6.0f;
         packet.x = offset + (320.0f * sel_car_map_scale.x + sel_car_map_offset.x);
         packet.y = 343.0f * sel_car_map_scale.y + sel_car_map_offset.y;
     } else {
@@ -3114,14 +3099,14 @@ s32 sel_car_map_view_callback(void *context) {
     s16 mask;
     SelCarMapViewVec pos;
     SelCarMapViewVec cur;
-    SelCardSerialMapView res;
+    s64 res;
 
     pos = *grid_pos;
     sel = &race_select;
     scale = 1.0f;
     if ((sel->flags & 0x40000000) && sels_use_normal_car_map == 0) {
         rowStep = 2.1764705181121826f;
-        if (memcard_get_game_card_serial( (SelCardSerial *)(SelCardSerialMapView *)(&res)) == 1) {
+        if (memcard_get_game_card_serial(&res) == 1) {
             colStep = 1.317647099494934f;
         } else {
             colStep = 1.541176438331604f;

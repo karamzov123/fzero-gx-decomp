@@ -648,7 +648,7 @@ extern void sels_clear_player_state(void *);
 extern void car_map_init_sel(s16 *, s16, void *, s16, s16);
 extern void sels_set_machine_records(void *);
 extern void SelCarMapDisp(void *context);
-extern int memcard_get_game_card_serial(s64 *);
+extern int memcard_get_game_card_serial(s64 *serial);
 extern void sel_show_custom_car_models(void);
 extern s32 memcard_enabled;
 extern int memcard_is_card_inserted(int);
@@ -2233,7 +2233,7 @@ void sel_machine_init(void) {
         sels_set_time_limit(720);
     }
     race_select.screen_states->opponent_waiting = 0;
-    if (memcard_get_game_card_serial( (s64 *)(Result *)(&result)) == 1) {
+    if (memcard_get_game_card_serial(&result) == 1) {
         sound_se_play(0xa9122600);
     }
     race_select.show_button_guide = 1;

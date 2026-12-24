@@ -109,7 +109,6 @@ typedef float f32;
 /* option_calib_init */
 
 /* option_calib_main */
-typedef struct { u32 serial_high; u32 serial_low; } OptionCardSerial;
 
 
 /* option_calib_main */
@@ -273,7 +272,7 @@ extern int memcard_has_succeeded(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_set_game_comment(void *);
 extern s32 memcard_is_card_inserted(u32);
-extern int memcard_get_game_card_serial(OptionCardSerial *);
+extern int memcard_get_game_card_serial(s64 *serial);
 extern s32 memcard_mount_and_check(u32);
 extern void memcard_unmount(s32 index);
 extern u32 memcard_find_existing_files(u32);
@@ -4801,7 +4800,7 @@ static void option_card_yes_no_input(u8 *no) {
 void option_card_gdata_main(void) {
     MemcardRequest request;
     char comment[0x20];
-    OptionCardSerial card;
+    s64 card;
 
     if (memcard_get_busy_slots() != 0) {
         return;
@@ -5036,7 +5035,7 @@ void option_save_wait_init(void) {
 void option_save_wait_main(void) {
     MemcardRequest request;
     char comment[0x20];
-    OptionCardSerial card;
+    s64 card;
 
     option_save_wait_shows_message = 1;
     if (option_save_wait_no_card_frames != 0) {
