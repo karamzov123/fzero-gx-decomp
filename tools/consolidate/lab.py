@@ -5,6 +5,8 @@ Run from the repository root, after build/gate.sh made the region trees (build/r
     L.try_(text)                 'SAME', or what differs per region
     L.run({key: text, ...})      the same for many texts, closest first (USA is enough for a search)
     show(L, text, 'function')    instruction diff against the loaded file
+Headers come from the region trees (the last gated commit). After a header edit use Lab(..., headers=True): the
+reference still has the old headers, the candidates see include/ of the working tree first.
 The reference is the loaded file, not retail: load only a file whose gate passed. Test every edit here in all three
 regions, also one that looks harmless (`&array` against `array` changed the code size).
 """
@@ -20,11 +22,12 @@ sys.path[:0] = ['tools/consolidate', 'tools']
 import inert_census as ic
 U_=json.load(open('config/GFZE01/units.json')); P_=ic.profiles()
 class Lab:
-    def __init__(s,path,regions=('GFZE01',)):
+    def __init__(s,path,regions=('GFZE01',),headers=False):
         s.path=path; s.text=open(path).read(); s.U=ic.Unit(path,U_,P_); s.all=dict(s.U.p)
         s.U.p={v:s.all[v] for v in regions if v in s.all}
         with tempfile.TemporaryDirectory() as td: s.base=s.U.compile(s.text,td)
         assert None not in s.base.values()
+        if headers: s.U.first=['-i',str(ic.ROOT.resolve()/'include')]
     def try_(s,t):
         with tempfile.TemporaryDirectory() as td: return ic.compare(s.base,s.U.compile(t,td)) or 'SAME'
     def sub(s,*prs):
