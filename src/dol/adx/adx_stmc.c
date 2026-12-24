@@ -417,7 +417,7 @@ s32 ADXSTM_Tell(ADXStream *stream) {
     return 0;
 }
 
-s32 ADXSTM_Seek(ADXStream *stream, s32 position) {
+u32 ADXSTM_Seek(ADXStream *stream, u32 position) {
     return adxstm_Seek(stream, position);
 }
 

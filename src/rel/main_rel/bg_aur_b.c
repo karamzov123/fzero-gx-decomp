@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "dol/thp.h"
 #include "game/car_map.h"
 #include "game/machine_record.h"
@@ -29,9 +30,6 @@ typedef struct {
 } MenuModel;
 
 extern void av_material_set_callback(void (*func)(MenuModel *));
-extern u32 car_get_kind_flags(s16 id);
-extern s32 car_is_owned(s16 id);
-extern s32 car_is_available_as_rival(s16 id);
 
 void parts_color_callback(MenuModel *model);
 

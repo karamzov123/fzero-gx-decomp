@@ -556,7 +556,7 @@ void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale) {
     }
 }
 
-s32 SFD_GetFps(SfdHandle *handle, s32 *frame_rate) {
+int SFD_GetFps(SfdHandle *handle, int *frame_rate) {
     s32 code;
 
     *frame_rate = -1;

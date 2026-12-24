@@ -1,3 +1,4 @@
+#include "rel/main_rel/bg_lig_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/game_b_api.h"
@@ -65,17 +66,13 @@ extern MachineRecord *sels_get_machine_records(void);
 void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s32 lod);
 extern void sels_load_player_robs(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, s32 (*)[2], s32, u32, s32, const char **, u32);
 extern void sels_set_time_limit(s32);
-extern void sels_set_player_rob_motion(s16, s16, Rob *, Rob *, s32, const char **, u32);
+extern void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num);
 extern void sels_set_player_decision(s16, u32, u32);
 extern void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots);
 extern s32 sels_is_time_over(void);
 extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, void *);
 #ifdef __MWERKS__
-extern u8 link_is_off(void);
-extern u8 link_stub_zero_b(void);
 #else
-extern int link_is_off(void);
-extern int link_stub_zero_b(void);
 #endif
 extern void sels_save_screen_change_time(void);
 #include "game/scene_models.h"

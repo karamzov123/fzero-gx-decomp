@@ -82,7 +82,7 @@ extern ADXStream *ADXSTM_Create(SJ *, s32);
 extern void ADXSTM_SetBufSize(ADXStream *, s32, s32);
 extern void ADXSTM_SetEos(ADXStream *stream, s32 stream_count);
 extern void ADXSTM_EntryEosFunc(ADXStream *, void (*)(void *), void *);
-extern u32 ADXSTM_Seek(ADXStream *, u32);
+extern u32 ADXSTM_Seek(ADXStream *stream, u32 position);
 extern void ADXSTM_StopNw(ADXStream *);
 extern void ADXSTM_BindFileNw(ADXStream *, const char *, void *, s32, s32);
 extern s32 ADXSTM_Start(ADXStream *);
@@ -96,7 +96,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale);
 void ADXT_Stop(ADXTHandle *handle);
 extern int ADXT_GetStat(ADXTHandle *adxt);
 extern int ADXT_GetNumChan(ADXTHandle *adxt);
-s32 ADXT_GetSfreq(ADXTHandle *handle);
+extern int ADXT_GetSfreq(ADXTHandle *adxt);
 void ADXT_Destroy(ADXTHandle *adxt);
 
 
@@ -229,7 +229,7 @@ void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void
 void ADXT_GetTranspose(ADXTHandle *handle, s32 *semitones, s32 *cents) {
 }
 
-void ADXT_SetTranspose(ADXTHandle *handle, s32 semitones, s32 cents) {
+void ADXT_SetTranspose(ADXTHandle *handle, int semitones, int cents) {
 }
 
 s32 ADXT_GetStatPause(ADXTHandle *object) {
@@ -421,7 +421,7 @@ int ADXT_GetNumChan(ADXTHandle *adxt) {
     return 0;
 }
 
-s32 ADXT_GetSfreq(ADXTHandle *adxt) {
+int ADXT_GetSfreq(ADXTHandle *adxt) {
     if (adxt == 0) {
         ADXERR_CallErrFunc1(adxt_get_frequency_error);
         return -1;

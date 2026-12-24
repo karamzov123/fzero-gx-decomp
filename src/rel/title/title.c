@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/render.h"
 #include "dol/av.h"
@@ -82,20 +83,11 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #else
 #define FRAMES(n) (n)
 #endif
-extern void game_exit(void);
-extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
-extern void game_set_demo_player_car_count(u8);
 extern void game_get_race_state(RaceState *);
-extern void game_set_race_mode(u8);
-extern void game_request_start(void (*)(RaceState *), u8);
-extern int game_run_frame(void);
 #ifdef __MWERKS__
-extern s32 game_is_initialized(void);
 #else
-extern u8 game_is_initialized(void);
 #endif
-extern void game_set_car_effects_enabled(s32);
 extern void bitmap_preload(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern s32 sprite_draw_now(FontDrawPacket *);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/camera_api.h"
@@ -214,7 +215,6 @@ void bg_for_queue_green_light(void *context) {
 
 
 
-extern void car_get_road_forward(s32, Vec3 *);
 extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
 

@@ -142,7 +142,7 @@ int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
 void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, s32 index);
 void SFTIM_Pause(SfdHandle *handle, s32 state);
 void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale);
-s32 SFD_GetFps(SfdHandle *handle, s32 *frame_rate);
+int SFD_GetFps(SfdHandle *handle, int *frame_rate);
 s32 SFTIM_IsGetFrmTimeTunit(SfdHandle *handle, s32 value, s32 scale);
 s32 SFTIM_IsVideoTerm(SfdHandle *handle);
 s32 SFTIM_GetSpeed(SfdHandle *handle);
@@ -152,7 +152,7 @@ void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
 /* rel/movie_module/sfd_trn.c */
 int SFTRN_Init(SfdTransportRegistry *registry, SfdTransportRegistry *source);
 int SFTRN_Finish(SfdTransportRegistry *registry);
-int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, void *buffer_setup);
+int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *buffer_setup);
 /* rel/movie_module/sfd_tst.c */
 void SFTST_SetTstFlg(SFTST_Work *work, int value);
 void SFTST_SetTolerance(SFTST_Work *work, SFTST_Time *value);

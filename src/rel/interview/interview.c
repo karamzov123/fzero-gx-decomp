@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "dol/render.h"
 #include "rel/car_colchg/car_colchg_api.h"
@@ -93199,10 +93200,6 @@ void interview_begin_fade_out(void) {
 
 
 extern void game_get_race_state(RaceState *);
-extern s32 game_progress_is_diamond_cup_new(void);
-extern void game_progress_clear_diamond_cup_new(void);
-extern s32 game_progress_is_master_class_new(void);
-extern void game_progress_clear_master_class_new(void);
 
 
 void interview_menu_init(void) {
@@ -93654,8 +93651,6 @@ void interview_update_state(void) {
 
 extern u8 game_menu_ports[4];
 
-extern u32 game_progress_is_question_asked(s16, u8);
-extern void game_progress_set_question_asked(s16, u8);
 /* retail computes the colour fades with separate fmul and fadd, never fmadd */
 void interview_update_question_menu(void) {
     s16 dir;
@@ -93894,7 +93889,6 @@ void interview_init(void) {
 
 
 extern u8 game_menu_ports[4];
-extern void game_progress_toggle_subtitles(void);
 
 void interview_main(void) {
     if (interview_flags & 1) {
@@ -96173,9 +96167,7 @@ void interview_draw_thanks(f32 value) {
 
 
 #ifdef __MWERKS__
-extern int game_progress_is_subtitles_on(void);
 #else
-extern u8 game_progress_is_subtitles_on(void);
 #endif
 extern void sprite_draw_nine_slice_margins(void*, f32, f32, f32, f32, f32, f32);
 

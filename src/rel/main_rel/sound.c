@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/ghost_api.h"
 #include "dol/av.h"
@@ -116,20 +117,16 @@ extern s32 SndSendCommand(u32 value);
 extern s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
 extern s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 extern void sound_play_course_out_se(s32 value);
-extern u32 game_get_race_mode(void);
 extern s8 car_get_kind(s8 index);
 extern int ADXT_GetStat(ADXTHandle *adxt);
 extern s32 ADXT_GetStatPause(ADXTHandle *object);
 extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
 #ifdef __MWERKS__
-extern int game_is_initialized(void);
 #else
-extern u8 game_is_initialized(void);
 #endif
 extern s32 SndSendTrackCommand(s32 track, s32 command, s32 setting);
 extern s32 SndFreeBank(u32 bankIndex);
 extern void sound_stream_fade_update(void);
-extern s32 game_is_pause_flag_set(void);
 extern void ADXM_ExecMain(void);
 extern void sound_system_restart(void);
 extern u32 SndExit(void);
@@ -146,7 +143,6 @@ extern void ADXT_Destroy(ADXTHandle *adxt);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
 extern void sound_load_mode_bank(void);
-extern s32 game_is_sound_enabled(void);
 extern void sound_update_car_landing_se(void);
 extern void sound_update_car_pit_and_brake_sounds(void);
 extern u32 car_get_flags(s32 index);
@@ -164,9 +160,7 @@ extern Car *car_find_data_by_kind(s8 id);
 #else
 extern Car *car_find_data_by_kind(s32 id);
 #endif
-extern s16 game_get_submode(void);
 extern void game_get_race_state(RaceState *);
-extern u32 game_get_player_count(void);
 extern u32 car_get_surface_flags(int index);
 extern f32 car_get_speed(s32 index);
 #include "game/part_info.h"

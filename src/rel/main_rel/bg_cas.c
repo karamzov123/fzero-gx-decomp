@@ -513,7 +513,7 @@ int bg_cas_register_model(int rule, void **value) {
     return 1;
 }
 
-int bg_cas_register_entry(int rule, CourseObject *value) {
+s32 bg_cas_register_entry(s32 rule, CourseObject *value) {
     BgCasWork *work = (BgCasWork *)current_background.work;
 
     switch (rule) {

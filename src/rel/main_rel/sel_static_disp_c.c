@@ -1,3 +1,4 @@
+#include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
 #include "minmax.h"
@@ -30,11 +31,6 @@
 
 extern u32 game_result_input_frames;
 extern u16 game_view_end_timers[4];
-extern s32 ranking_load_course(s32);
-extern void ranking_filter_and_sort(u8 car_filter, u8 sort_key);
-extern s32 ranking_has_new_record(void);
-extern s32 ranking_get_new_record_index(void);
-extern void ranking_set_new_record_name(char *name);
 
 /* One mode of the standings and name entry display: called when it starts, on every frame, and when it ends. */
 typedef struct {

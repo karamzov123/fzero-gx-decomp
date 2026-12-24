@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/muldiv.h"
 #include "sofdec/cmptime.h"
 #include "sofdec/memsetd.h"
@@ -11,28 +12,6 @@
 
 typedef void (*SfdPictureCountFn)(SfdHandle *handle, int picture_type, SfdPlaybackRuntime *runtime);
 
-extern void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
-extern int SFBUF_RingGetDataSiz(SfdHandle *handle, int buffer);                          /* SFBUF_RingGetDataSiz */
-extern int SFBUF_GetWTot(SfdHandle *handle, int buffer);                          /* SFBUF_GetWTot */
-extern int SFBUF_GetRTot(SfdHandle *handle, int buffer);                          /* SFBUF_GetRTot */
-extern int SFBUF_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply);             /* SFBUF_SetSupplySj */
-extern void SFBUF_DestroySj(SfdHandle *handle);                                     /* SFBUF_DestroySj */
-extern int SFBUF_InitHn(SfdHandle *handle, SfdBufferState *buffers, SfdBufferCreateConfig *create); /* SFBUF_InitHn */
-extern void SFHDS_FinishFhd(SfdHeaderState *state);
-extern void SFHDS_InitFhd(SfdHeaderState *state);
-extern int SFPL2_Standby(SfdHandle *handle);                                      /* SFPL2_Standby */
-extern int SFPL2_Pause(SfdHandle *handle, int paused);                          /* SFPL2_Pause */
-extern void SFSEE_ExecServer(SfdHandle *handle);                                     /* SFSEE_ExecServer */
-extern void SFSEE_FixAvPlay(SfdHandle *handle, int video, int audio);               /* SFSEE_FixAvPlay */
-extern void SFSEE_InitHn(SfdSeekState *state);                                   /* SFSEE_InitHn */
-extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
-extern s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTime */
-extern s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTimeSub */
-extern s32 SFTIM_IsStagnant(SfdHandle *handle);                                      /* SFTIM_IsStagnant */
-extern void SFTIM_VbIn(void);                                                  /* SFTIM_VbIn */
-extern void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state);               /* SFTIM_InitHn */
-extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *setup); /* SFTRN_InitHn */
-extern void SFTMR_InitTsum(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
 
 const intptr_t SFPLY_cond_dfl[102] = { /* SFPLY_cond_dfl */
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, -3, 1, -4, 1, 0, 3,

@@ -221,11 +221,11 @@ u8 link_stub_one(void) {
     return 1;
 }
 
-int link_stub_zero_b(void) {
+u8 link_stub_zero_b(void) {
     return 0;
 }
 
-int link_is_off(void) {
+u8 link_is_off(void) {
     return 0;
 }
 

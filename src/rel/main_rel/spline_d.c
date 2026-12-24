@@ -1,6 +1,7 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "dol/av.h"
 #include "types.h"
@@ -771,7 +772,6 @@ char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
     }
     return buffer;
 }
-extern s32 ghost_is_staff_ghost_owned(s32);
 
 static inline s16 game_progress_find_item_by_kind(s16 kind, s16 nth) {
     ShopItem elem;
@@ -833,9 +833,7 @@ ret = ghost_is_staff_ghost_owned(elem.ghost_course_id) ? 1 : 0;
 }
 extern s32 game_progress_is_chapter_in_shop(u8 index);
 #ifdef __MWERKS__
-extern s32 ghost_is_staff_ghost_in_shop(s16 course);
 #else
-extern u32 ghost_is_staff_ghost_in_shop(s32 course);
 #endif
 
 s32 game_progress_is_item_in_shop(s16 item) {
@@ -865,7 +863,6 @@ s32 game_progress_is_item_in_shop(s16 item) {
 
     return ret;
 }
-extern void ghost_set_staff_ghost_owned(s32 value);
 
 void game_progress_set_item_owned(s16 item) {
     ShopItem elem;
@@ -890,7 +887,6 @@ void game_progress_set_item_owned(s16 item) {
     }
 }
 extern s32 game_progress_is_chapter_new(u8 index);
-extern u32 ghost_is_staff_ghost_new_cleared(s32 value);
 
 s32 game_progress_is_item_new(s16 item) {
     s32 ret = 0;
@@ -920,7 +916,6 @@ s32 game_progress_is_item_new(s16 item) {
     return ret;
 }
 extern void game_progress_clear_chapter_new(u8 index);
-extern void ghost_clear_staff_ghost_new(s32 value);
 
 void game_progress_clear_item_new(s16 item) {
     ShopItem elem;
@@ -1124,7 +1119,7 @@ u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
 void game_progress_set_cup_won(u8 class_id, u8 cup) {
     game_progress_extra->cups_won[class_id] |= 1 << cup;
 }
-u32 game_progress_is_cup_won(u8 class_id, u8 cup) {
+s32 game_progress_is_cup_won(u8 class_id, u8 cup) {
     return game_progress_extra->cups_won[class_id] & (1 << cup);
 }
 u32 game_progress_is_ending_movie_unlocked(u32 car) {
@@ -1137,7 +1132,6 @@ u32 game_progress_is_ending_movie_unlocked(u32 car) {
 #endif
 }
 
-extern u32 ghost_get_staff_time(u32, u32);
 #include "game/game_main.h"
 
 /* Japan lists Super Arrow before Mrs. Arrow; the later releases swap them. */
@@ -1303,7 +1297,7 @@ void game_progress_init_subtitles(void) {
     game_progress_extra->subtitle_flags &= ~1;
 #endif
 }
-u8 game_progress_is_subtitles_on(void) {
+int game_progress_is_subtitles_on(void) {
     return game_progress_extra->subtitle_flags & 1;
 }
 void game_progress_toggle_subtitles(void) {

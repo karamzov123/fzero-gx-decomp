@@ -1590,7 +1590,7 @@ void ghost_update_select_menu(void)
 
 // True while the list for the ghost menu is asked for.
 
-u32 ghost_is_list_requested(void) {
+s32 ghost_is_list_requested(void) {
     return ghost_list_requested;
 }
 
@@ -3616,7 +3616,7 @@ void ghost_add_staff_ghost_to_shop(s32 course) {
 
 // Tests the record flag selected by the supplied ghost identifier.
 
-u32 ghost_is_staff_ghost_in_shop(s32 course) {
+s32 ghost_is_staff_ghost_in_shop(s32 course) {
     s16 a;
     s16 b;
     s32 index;
@@ -3697,7 +3697,7 @@ s32 ghost_is_staff_ghost_beaten(s32 course) {
     return game_progress.ghost_flags[index] & 8;
 }
 
-u32 ghost_is_too_big_to_save(void) {
+s32 ghost_is_too_big_to_save(void) {
     return ghost_too_big_to_save;
 }
 

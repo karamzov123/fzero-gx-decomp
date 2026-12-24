@@ -223,7 +223,7 @@ extern void bg_cas_exit(void);
 extern void bg_cas_draw(void);
 extern void bg_cas_noop(void);
 extern s32 bg_cas_register_model(u32, void *);
-extern s32 bg_cas_register_entry(s32, CourseObject *);
+extern s32 bg_cas_register_entry(s32 rule, CourseObject *value);
 extern void bg_met_load(void);
 extern void bg_met_init(void);
 extern void bg_met_start(void);

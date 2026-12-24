@@ -866,7 +866,7 @@ s32 ranking_has_new_record(void) {
     return ranking_new_record_found;
 }
 
-u32 ranking_get_new_record_index(void) {
+s32 ranking_get_new_record_index(void) {
     return ranking_new_record_index;
 }
 

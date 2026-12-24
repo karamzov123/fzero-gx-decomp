@@ -10,7 +10,7 @@ void ranking_free(void);
 s32 ranking_load_course(s32 value);
 void ranking_filter_and_sort(u8 car_filter, u8 sort_key);
 s32 ranking_has_new_record(void);
-u32 ranking_get_new_record_index(void);
+s32 ranking_get_new_record_index(void);
 void ranking_set_has_new_record(u32 value);
 void ranking_set_new_record_index(u32 value);
 void ranking_set_new_record_name(char *name);

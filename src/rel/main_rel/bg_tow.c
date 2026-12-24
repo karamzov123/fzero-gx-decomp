@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
@@ -18,8 +19,6 @@ extern u32 game_rand_seed;
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
 extern void objput_draw_model(void *model);
-extern void car_get_body_mtx(int index, void *mtx);
-extern void car_get_road_forward(s32 car, Vec3 *out);
 extern void background_draw_object_range(void *objects, u32 first, u32 last, void *mtx);
 
 void bg_tow_init_windows(BgTowWork *work);

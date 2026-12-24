@@ -49,7 +49,7 @@ int SFTRN_Finish(SfdTransportRegistry *registry) {
 
 int sftrn_BuildAll(SfdHandle *handle, SfdTransportSetup *setup);
 
-int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, void *buffer_setup) {
+int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *buffer_setup) {
     const SfdTransportInterface *const *entry;
     const SfdTransportSetup *setup;
     SfdTransportState *state;

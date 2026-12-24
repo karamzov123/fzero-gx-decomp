@@ -455,7 +455,7 @@ s16 car_get_camera_road_up_flag(int index);
 Car *car_find_data_by_kind(int id);
 Car *car_get_data(s8 index);
 void *car_get_port_data(s32 port);
-void car_get_road_forward(int index, u32 *out);
+extern void car_get_road_forward(s32 index, Vec3 *out);
 void car_get_road_up(int index, u32 *out);
 u8 car_get_destroy_count(u32 index);
 f32 car_calc_fade_alpha(CarBody *car);
@@ -568,8 +568,8 @@ void car_print_tex_list(EntryTable *table);
 void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale);
 u32 car_get_kind_flags(s16 index);
 s16 car_get_cost(s16 index);
-u32 car_is_owned(s16 car_type);
-u32 car_is_available_as_rival(s16 index);
+extern s32 car_is_owned(s16 car_type);
+extern s32 car_is_available_as_rival(s16 index);
 s16 car_count_available_as_rival(void);
 void car_set_cpu_control(CarBody *car);
 void car_set_all_cpu_control(void);
@@ -4272,7 +4272,7 @@ void *car_get_port_data(s32 port) {
 /* fzgx:end car_get_port_data */
 
 /* fzgx:begin car_get_road_forward */
-void car_get_road_forward(int index, u32 *out) {
+void car_get_road_forward(s32 index, Vec3 *out) {
     CarProgress *data = car_bodies[index].progress;
     *(Vec3 *)out = data->road_forward;
 }
@@ -7897,7 +7897,7 @@ s16 car_get_cost(s16 index) {
 /* fzgx:begin car_is_owned */
 // Returns whether the player owns this car or everybody has it from the start.
 
-u32 car_is_owned(s16 car_type) {
+s32 car_is_owned(s16 car_type) {
     FnTable table;
     u32 valid;
 
@@ -7913,7 +7913,7 @@ u32 car_is_owned(s16 car_type) {
 /* fzgx:end car_is_owned */
 
 /* fzgx:begin car_is_available_as_rival */
-u32 car_is_available_as_rival(s16 index) {
+s32 car_is_available_as_rival(s16 index) {
     Table164 table;
     s32 result;
 

@@ -8,8 +8,8 @@
 s32 bg_lig_register_entry(s32 rule, CourseObject *object);
 int link_stub_zero_a(void);
 u8 link_stub_one(void);
-int link_stub_zero_b(void);
-int link_is_off(void);
+u8 link_stub_zero_b(void);
+u8 link_is_off(void);
 int link_is_state(void);
 u8 link_stub_zero_c(void);
 u8 link_get_own_index(void);

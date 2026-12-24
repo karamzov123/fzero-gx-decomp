@@ -1,3 +1,5 @@
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/som_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "sofdec/adx_lib.h"
@@ -370,7 +372,7 @@ extern Car *car_get_port_data(s32);
 extern void car_reset_flash_timers(void);
 extern u32 car_get_time_extension_gate_count(s32);
 extern u32 car_get_kind_flags(s16);
-extern int car_is_available_as_rival(s16);
+extern s32 car_is_available_as_rival(s16 index);
 extern s16 car_count_available_as_rival(void);
 extern void car_set_cpu_control(CarBody *);
 extern void car_set_all_cpu_control(void);
@@ -394,21 +396,6 @@ extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
-extern void ghost_free(void);
-extern void ghost_setup_race(s32);
-extern void ghost_set_run_failed(s32);
-extern void ghost_request_state(int mode);
-extern s32 ghost_is_loading(void);
-extern s32 ghost_is_saving(void);
-extern s32 ghost_get_staff_result(void);
-extern void ghost_add_staff_ghost_to_shop(s32 course);
-extern void ghost_set_staff_ghost_beaten(s32);
-extern s32 ghost_is_staff_ghost_beaten(s32);
-extern s32 ghost_is_too_big_to_save(void);
-extern u32 ghost_is_staff_ghost_earned(s32, u32);
-extern void ghost_reset_story_start_timer(void);
-extern void StoryGhostStartDisp(void);
 #ifdef __MWERKS__
 extern void replay_alloc(u8 humans, u8 *ports);
 #else
@@ -431,29 +418,7 @@ extern void replay_pack(void);
 extern u32 replay_get_frame(void);
 extern u32 replay_get_total_frames(void);
 extern u8 replay_can_be_saved(void);
-extern s32 game_progress_is_car_owned_or_in_shop(s16);
-extern void game_progress_add_car_to_shop(s16 value);
-extern int game_progress_is_part_in_shop(s16);
-extern void game_progress_add_part_to_shop(s16 part);
-extern int game_progress_is_course_in_shop(u8);
-extern void game_progress_add_course_to_shop(u32 value);
-extern void game_progress_add_music_to_shop(s32 value);
-extern u8 game_progress_is_music_in_shop(s32 music);
-extern u32 game_progress_get_tickets(void);
-extern void game_progress_set_tickets(u32 value);
-extern s32 game_progress_is_chapter_in_shop(u8 chapter);
-extern void game_progress_add_chapter_to_shop(u8 chapter);
-extern void game_progress_set_chapter_new(u8 param);
-extern void game_progress_set_gp_race_finished(u8, u8, u8, u8);
-extern void game_progress_unlock_master_class(void);
-extern u32 game_progress_is_master_class_unlocked(void);
-extern void game_progress_unlock_diamond_cup(void);
-extern int game_progress_is_diamond_cup_unlocked(void);
-extern void game_progress_set_cup_won(u8, u8);
-extern int game_progress_is_cup_won(u8, u8);
-extern void game_progress_unlock_ending_movie(s32);
 extern void av_load_init_archive_textures(void *, void *);
-extern s32 ghost_is_staff_ghost_in_shop(s32 course);
 extern u8 live_camera_bgm_reset_request;
 #include "game/sound_streams.h"
 #include "game/sound_slot.h"
@@ -626,7 +591,7 @@ void yajirushi_disp(void *context);
 void game_set_pause_flag(u32 paused);
 s32 game_get_countdown_timer(void);
 extern s32 game_is_replay_enabled(void);
-u8 game_is_initialized(void);
+extern int game_is_initialized(void);
 extern s32 game_is_rolling_start(void);
 u32 game_are_effects_disabled(void);
 void game_set_car_effects_enabled(s32 enabled);
@@ -8093,7 +8058,7 @@ s32 game_is_replay_enabled(void) {
 /* fzgx:end game_is_replay_enabled */
 
 /* fzgx:begin game_is_initialized */
-u8 game_is_initialized(void) {
+int game_is_initialized(void) {
     return game_initialized;
 }
 /* fzgx:end game_is_initialized */

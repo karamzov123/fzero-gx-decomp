@@ -38,7 +38,7 @@ void ADXT_SetAutoRcvr(ADXTHandle *adxt, int enabled);                          /
 void ADXGC_SetAdjsfreqFlg(ADXTHandle *adxt, int enabled);                          /* ADXGC_SetAdjsfreqFlg */
 extern int ADXT_GetStat(ADXTHandle *adxt);
 int ADXT_GetErrCode(ADXTHandle *adxt);                                        /* ADXT_GetErrCode */
-int ADXT_GetSfreq(ADXTHandle *adxt);                                        /* ADXT_GetSfreq */
+extern int ADXT_GetSfreq(ADXTHandle *adxt);
 int ADXT_GetNumSmpl(ADXTHandle *adxt);                                        /* ADXT_GetNumSmpl */
 extern int ADXT_GetNumChan(ADXTHandle *adxt);
 void ADXT_GetTime(ADXTHandle *adxt, s32 *value, s32 *scale);               /* ADXT_GetTime */
@@ -49,7 +49,7 @@ int ADXT_IsEndcode(const u8 *data, int size, int *end_size);
 void ADXT_InsertHdrSfa(ADXTHandle *adxt, int channels, int sample_rate, int samples);
 void ADXT_SetTimeOfst(ADXTHandle *adxt, int offset);
 int ADXT_InsertSilence(ADXTHandle *adxt, int channels, int samples);
-void ADXT_SetTranspose(ADXTHandle *adxt, int semitones, int cents);             /* ADXT_SetTranspose */
+extern void ADXT_SetTranspose(ADXTHandle *handle, int semitones, int cents);
 int ADXT_GetOutVol(ADXTHandle *adxt);                                        /* ADXT_GetOutVol */
 void ADXT_SetOutVol(ADXTHandle *adxt, int volume);                           /* ADXT_SetOutVol */
 #ifdef __MWERKS__

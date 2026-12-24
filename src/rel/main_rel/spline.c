@@ -138,7 +138,8 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
     Vec4 *q = table;
     /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
      * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
-     * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
+     * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation".
+     * 338 forms of the key search, the ratio and the call: none closer than those 2 rows (2026-12-24). */
     f64 weight;
 
     for (index = 0; index < count; index++) {

@@ -76,7 +76,7 @@ u32 game_get_race_heap(void);
 void game_set_pause_flag(u32 paused);
 s32 game_get_countdown_timer(void);
 s32 game_is_replay_enabled(void);
-u8 game_is_initialized(void);
+int game_is_initialized(void);
 s32 game_is_rolling_start(void);
 u32 game_are_effects_disabled(void);
 void game_set_car_effects_enabled(s32 enabled);

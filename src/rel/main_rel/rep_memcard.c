@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -46,9 +47,7 @@ extern s32 atoi(u8 *text);
 extern f64 atof(u8 *text);
 extern void bitmap_destroy_heap(s32 index);
 #ifdef __MWERKS__
-extern s32 game_progress_is_subtitles_on(void);
 #else
-extern u8 game_progress_is_subtitles_on(void);
 #endif
 
 void RepMemcardEvent(void *context);
@@ -413,7 +412,8 @@ void subtitle_type_next(void) {
             /* WARNING: compiler-diff device, not original code (circumstantial evidence; owner may downgrade). The object
              * is named here and read through `state` everywhere else, which keeps retail's second load of the cursor.
              * The honest forms, `*state->cursor` and `ch`, are 27 words off. A getter that returns `*subtitle_state.cursor`
-             * also matches as this argument, but not when the loop condition uses it too, so it explains nothing. */
+             * also matches as this argument, but not when the loop condition uses it too, so it explains nothing.
+             * 720 forms of the helper, the loop and the state access: none closer than 27 words (2026-12-24). */
             subtitle_put_char(state, *subtitle_state.cursor);
             state->write_pos = state->typed_len + state->row * 30;
         }

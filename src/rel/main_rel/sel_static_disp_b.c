@@ -1,3 +1,4 @@
+#include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/face_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/mtx.h"
@@ -221,9 +222,6 @@ struct SelStaticUnusedWordView {
 
 
 
-extern s32 ranking_has_new_record(void);
-extern s32 ranking_get_new_record_index(void);
-extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);

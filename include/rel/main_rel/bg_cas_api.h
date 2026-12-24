@@ -15,6 +15,6 @@ void bg_cas_draw(void);
 void bg_cas_noop(void);
 BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 int bg_cas_register_model(int rule, void **value);
-int bg_cas_register_entry(int rule, CourseObject *value);
+s32 bg_cas_register_entry(s32 rule, CourseObject *value);
 
 #endif

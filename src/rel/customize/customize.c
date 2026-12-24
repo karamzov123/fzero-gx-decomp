@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bg_for_api.h"
 #include "rel/customize/emblem_api.h"
@@ -93,23 +94,17 @@ s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
 #else
 s32 game_progress_is_part_owned(s32); /* rel/main_rel/spline_d.c */
 #endif
-s32 car_is_owned(s16); /* rel/main_rel/car.c */
 void game_progress_get_item(s16, void *); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
 s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 #else
 s32 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 #endif
-u32 car_get_kind_flags(s16); /* rel/main_rel/car.c */
 s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
 s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-void * car_load_emblem_models(void *, s16); /* rel/main_rel/car.c */
 void car_free_emblem_models(void *); /* rel/main_rel/car.c */
-void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
-void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
 void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
-void car_free(void *); /* rel/main_rel/car.c */
 int game_progress_is_course_in_shop(u8); /* rel/main_rel/spline_d.c (defined returning u32) */
 void game_progress_add_course_to_shop(u32); /* rel/main_rel/spline_d.c */
 void game_progress_add_part_to_shop(s16); /* rel/main_rel/spline_d.c */
@@ -131,7 +126,6 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
 void sprite_set_offset(s32, s32); /* rel/main_rel/sprite.c */
 void sprite_set_alpha_scale(f32); /* rel/main_rel/sprite.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-s32 car_load_from_archive(s32, s32, s32, void *); /* rel/main_rel/car.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
 s32 game_progress_is_item_owned(s16); /* rel/main_rel/spline_d.c */
 void game_progress_set_part_owned(s16); /* rel/main_rel/spline_d.c */
@@ -139,7 +133,6 @@ u32 parts_get_color_byte(u32, s16); /* rel/main_rel/bg_aur_b.c */
 void parts_set_color_byte(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
 void car_map_init_car_shop(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
-s16 car_get_cost(s16); /* rel/main_rel/car.c */
 void game_progress_set_car_owned(s16); /* rel/main_rel/spline_d.c */
 
 /* ---- the TU's .bss ---- */

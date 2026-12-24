@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwsfd.h"
 #include "sofdec/mwply.h"
 #include "sofdec/cft_ycc.h"
@@ -11,10 +12,6 @@
 typedef struct SFHHandle SFHHandle;
 
 extern void SUD_SearchSudDat(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
-extern int SFD_RelFrm(SfdHandle *handle, SfdVideoFrameInfo *frame);
-extern int SFD_GetFrm(SfdHandle *handle, SfdVideoFrameInfo * *frame);
-extern int SFD_GetRawHeader(SfdHandle *sfd, void **data, u32 *size);
-extern int SFD_GetFps(SfdHandle *sfd, int *frame_rate);                              /* SFD_GetFps */
 extern SFHHandle *SFH_Create(const void *header, u32 header_size);
 extern void SFH_Destroy(SFHHandle *header);                                           /* SFH_Destroy */
 extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);                   /* SFH_AnlyFtrColType */

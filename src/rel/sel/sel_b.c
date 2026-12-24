@@ -1,3 +1,5 @@
+#include "rel/main_rel/ghost_api.h"
+#include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/game_api.h"
@@ -453,11 +455,7 @@ extern void SelModeDisp(void *context);
 extern s16 sel_get_screen_step(RaceSelect *self, s32 index);
 extern void *sels_get_emb_projection(u8 slot);
 extern void SelComDisp(void *context);
-extern u32 game_progress_is_master_class_unlocked(void);
 extern void SelChallengerStandbyDisp(void *context);
-extern int game_progress_is_diamond_cup_unlocked(void);
-extern u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix);
-extern s32 game_progress_is_course_owned(u8 value);
 extern void SelSinglecheckDisp(void *context);
 extern void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
 extern void sel_disp_vs_debug_text(RaceSelect *select);
@@ -560,10 +558,6 @@ extern void sel_disp_course_title(void);
 extern void sel_disp_ac_course_menu(RaceSelect *select,s32 draw_model);
 extern void sel_disp_cup_menu(RaceSelect *state);
 extern void sel_disp_course_menu(RaceSelect *input, u32 draw_model);
-extern u8 game_progress_is_music_owned(u32);
-extern s32 ghost_is_list_requested(void);
-extern s32 ghost_count_for_course(void);
-extern void ghost_update_select_menu(void);
 #ifdef __MWERKS__
 extern int sels_get_player_by_order(u32);
 #else
@@ -577,7 +571,6 @@ extern s16 sel_car_lod;
 extern MachineParts sel_player_custom_car_models[4];
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
-extern s32 game_progress_is_cup_won(u8, u8);
 extern int sel_is_course_owned(s16 value);
 extern void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha);
 extern void sel_disp_course_model(const RaceSelect *select, s32 x_offset);
