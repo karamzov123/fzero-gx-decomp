@@ -63,7 +63,6 @@ extern u32 game_rand_seed;
 extern Progress *car_get_progress(s32 index);
 extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, Progress *progress);
 extern void EnemyControlMain(Machine *car);
-extern void * phys_get_obj(s16 type, s16 index);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);

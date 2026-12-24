@@ -31,12 +31,6 @@
 
 
 
-typedef struct ColipPhysObj {
-    u8 pad0[0x138];
-    u64 flags;
-    u8 pad140[0x30];
-    Vec3 car_momentum_after_hit;
-} ColipPhysObj;
 
 
 
@@ -89,7 +83,6 @@ extern void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f
 extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_normal, u32 frames);
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
-extern void *phys_get_obj(s16 type, s16 index);
 extern void car_get_effect_pos(u32 index, Vec3 *out);
 extern s16 effect_spawn_for_car_pool2(void *source);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -711,8 +704,8 @@ void effect_car_colip_update(EffectObject *effect) {
             s16 type;
             for (type = 0; type < 6; type++) {
                 for (index = 0; index < phys_get_obj_count(type); index++) {
-                    if (((ColipPhysObj *)phys_get_obj(type, index))->flags & 0x40000000000ULL) {
-                        normal = ((ColipPhysObj *)phys_get_obj(type, index))->car_momentum_after_hit;
+                    if (phys_get_obj(type, index)->flags & 0x40000000000ULL) {
+                        normal = phys_get_obj(type, index)->car_momentum_after_hit;
                         power = 4.0f * mathutil_vec_normalize_len(&normal);
                         if (effect->per_type_int == 0) {
                             effect->per_type_state |= 3;
@@ -720,7 +713,7 @@ void effect_car_colip_update(EffectObject *effect) {
                             effect->per_type_state |= 1;
                         }
                         effect->per_type_int = 30;
-                        ((ColipPhysObj *)phys_get_obj(type, index))->flags &= ~0x40000000000ULL;
+                        phys_get_obj(type, index)->flags &= ~0x40000000000ULL;
                         break;
                     }
                 }

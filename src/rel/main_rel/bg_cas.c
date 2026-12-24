@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
@@ -380,41 +381,27 @@ void bg_cas_start_coin_spawner(int *value) {
     *value = 1;
 }
 
-typedef struct {
-    u8 pad_0[0x8];
-    s16 id;
-    u8 pad_A[0xE];
-    f32 restitution;
-    u8 pad_1C[0x3C];
-    f32 pos_y;
-    u8 pad_5C[0x28];
-    f32 radius;
-    u8 pad_88[0x6C];
-    f32 scale_x;
-    u8 pad_F8[0x5C];
-    u32 age;
-} BgCasCoin;
 
 extern u32 game_rand_seed;
 
 
 extern s16 phys_get_obj_count(s16);
-extern BgCasCoin *phys_get_obj(s16, s16);
-extern s32 phys_has_obj_flags(BgCasCoin *, u64);
-extern void phys_set_obj_flags(BgCasCoin *, u64);
-extern void phys_clear_obj_flags(BgCasCoin *, u64);
+extern PhysObj *phys_get_obj(s16, s16);
+extern s32 phys_has_obj_flags(PhysObj *, u64);
+extern void phys_set_obj_flags(PhysObj *, u64);
+extern void phys_clear_obj_flags(PhysObj *, u64);
 extern s16 phys_count_remaining_objs(s16);
-extern void phys_bounce_obj(BgCasCoin *, SplineVec *, f32);
+extern void phys_bounce_obj(PhysObj *, SplineVec *, f32);
 /* retail evaluates the float argument before the object at both call sites */
 #ifdef __MWERKS__
-extern void phys_set_obj_alpha(f32, BgCasCoin *);
+extern void phys_set_obj_alpha(f32, PhysObj *);
 #else
 extern void phys_set_obj_alpha(void *base, f32 value);
 #define phys_set_obj_alpha(value, obj) (phys_set_obj_alpha)((obj), (value))
 #endif
-extern void phys_set_obj_pos(BgCasCoin *, SplineVec *);
-extern void phys_set_obj_ang_vel(BgCasCoin *, SplineVec *);
-extern void phys_set_obj_vel(BgCasCoin *, SplineVec *);
+extern void phys_set_obj_pos(PhysObj *, SplineVec *);
+extern void phys_set_obj_ang_vel(PhysObj *, SplineVec *);
+extern void phys_set_obj_vel(PhysObj *, SplineVec *);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {
@@ -424,7 +411,7 @@ static inline f32 bg_cas_clamp01(f32 x) {
 /* Fade pass: age every object and fade it out over its last 30 frames. */
 static inline void bg_cas_fade_coins(void) {
     s16 coin_idx;
-    BgCasCoin *coin;
+    PhysObj *coin;
     s16 n;
     f32 limit;
     f32 rem;
@@ -451,7 +438,7 @@ static inline void bg_cas_fade_coins(void) {
 }
 
 /* Spawn scan over the n objects, starting at the running spawn count. */
-static void bg_cas_set_coin_pos(BgCasCoin *coin, SplineVec *out, SplineVec *local_pos) {
+static void bg_cas_set_coin_pos(PhysObj *coin, SplineVec *out, SplineVec *local_pos) {
     /* Unused preset table: retail keeps its initializer in the literal pool. */
     BgCasCoinSpawner presets[3] = {{1}, {1, 300, 5, 5, 200}, {1, 600, 3, 20, 500}};
     f32 dx;
@@ -470,7 +457,7 @@ static void bg_cas_set_coin_pos(BgCasCoin *coin, SplineVec *out, SplineVec *loca
     phys_set_obj_pos(coin, out);
 }
 
-static void bg_cas_set_coin_vel(BgCasCoin *coin, SplineVec *vel, SplineVec *ang_vel) {
+static void bg_cas_set_coin_vel(PhysObj *coin, SplineVec *vel, SplineVec *ang_vel) {
     ang_vel->x = 0.05235988f * (rand15() % 2 + 2);
     ang_vel->y = 0.05235988f * (rand15() % 2 + 2);
     ang_vel->z = 0.05235988f * (rand15() % 2 + 2);
@@ -484,7 +471,7 @@ static void bg_cas_set_coin_vel(BgCasCoin *coin, SplineVec *vel, SplineVec *ang_
 static inline void bg_cas_spawn_coins(s16 n) {
     s16 coin_index;
     s16 count;
-    BgCasCoin *coin;
+    PhysObj *coin;
 
     count = 0;
     for (coin_index = count; coin_index < n; coin_index++) {
@@ -507,7 +494,7 @@ static inline void bg_cas_spawn_coins(s16 n) {
 }
 
 void bg_cas_update_coins(void) {
-    BgCasCoin *coin;
+    PhysObj *coin;
     s16 coin_index;
     s16 n;
     f32 v;
@@ -521,9 +508,9 @@ void bg_cas_update_coins(void) {
         for (coin_index = 0; coin_index < n; coin_index++) {
             coin = phys_get_obj(4, coin_index);
             if (phys_has_obj_flags(coin, 0x20)) {
-                v = 0.99f * coin->radius * coin->scale_x;
-                if (coin->pos_y < base + v) {
-                    coin->pos_y = base + v;
+                v = 0.99f * coin->radius * coin->scale.x;
+                if (coin->pos.y < base + v) {
+                    coin->pos.y = base + v;
                     phys_bounce_obj(coin, &up, 0.05f * coin->restitution);
                     phys_set_obj_flags(coin, 0x40000000);
                 }

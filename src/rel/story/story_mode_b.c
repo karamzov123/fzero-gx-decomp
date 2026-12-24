@@ -20,11 +20,6 @@
 #include "rel/main_rel/ghost_api.h"
 
 
-typedef struct Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
 
 /* the course of the current scenario (scenario_race_state) */
 typedef struct StoryRaceState {
@@ -59,7 +54,7 @@ typedef struct StoryContext {
 typedef struct StoryVehicle {
     u32 flags;
     u8 pad_4[0x78];
-    Vec pos;
+    Vec3 pos;
     u8 pad_88[0xF4];
     f32 speed;
     u8 pad_180[4];
@@ -68,14 +63,6 @@ typedef struct StoryVehicle {
     u8 destroy_count;
 } StoryVehicle;
 
-typedef struct StoryEventObject {
-    u8 pad_0[0xE];
-    s16 placed_object_index;
-    u8 pad_10[0x44];
-    Vec pos;
-    u8 pad_60[0xD8];
-    u64 flags;
-} StoryEventObject;
 
 typedef struct StoryPlayer {
     u8 pad_0[0x115];
@@ -96,7 +83,6 @@ extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
 extern StoryVehicle *car_get_body(int);
 extern CarProgress *car_get_progress(s32);
-extern StoryEventObject *phys_get_obj(s16, s16);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);
 
@@ -356,7 +342,7 @@ void Scenario_Disp(void *context) {
 }
 #endif
 
-static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
+static inline f32 storyDistanceSquared(const Vec3 *a, const Vec3 *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
@@ -493,7 +479,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
             break;
         }
         case 5: {
-            StoryEventObject *object = phys_get_obj(a, b);
+            PhysObj *object = phys_get_obj(a, b);
             StoryVehicle *vehicle = car_get_body(c);
             result = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
             break;
@@ -513,7 +499,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     }
     case 10: {
         s32 id = (s32)trigger->first_operand;
-        Vec *pos = (Vec *)trigger->second_operand;
+        Vec3 *pos = (Vec3 *)trigger->second_operand;
         s32 op = trigger->third_operand;
         f32 radius = trigger->float_operand;
         StoryVehicle *vehicle;
@@ -703,7 +689,7 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 car,u32 color,u32 fl
     b[slot]=color;
     c[slot]=flags;
 }
-static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
+static inline void clear_object_flags(PhysObj *obj,u32 high,u32 low) {
     obj->flags &= ~(((u64)high << 32) | low);
 }
 void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
@@ -829,24 +815,24 @@ void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
         case 0:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=phys_get_obj(group,value);
+                PhysObj *obj=phys_get_obj(group,value);
                 obj->flags |= (u32)extra;
             } else {
     s16 k;
 for(k=0;k<phys_get_obj_count(index);k++) {
-                StoryEventObject *obj=phys_get_obj(index,k); obj->flags |= (u32)extra;
+                PhysObj *obj=phys_get_obj(index,k); obj->flags |= (u32)extra;
             }
 }
             break;
         case 1:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=phys_get_obj(group,value);
+                PhysObj *obj=phys_get_obj(group,value);
                 obj->flags |= (u64)extra << 32;
             } else {
     s16 k;
 for(k=0;k<phys_get_obj_count(index);k++) {
-                StoryEventObject *obj=phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
+                PhysObj *obj=phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
             }
 }
             break;
@@ -876,7 +862,7 @@ for(k=0;k<phys_get_obj_count(index);k++) {
             u32 id=(value<<4)|extra;
             s32 j;
 for(j=0;j<phys_get_obj_count(index);j++) {
-                StoryEventObject *obj=phys_get_obj(index,j);
+                PhysObj *obj=phys_get_obj(index,j);
                 if(obj->placed_object_index==id) clear_object_flags(obj,0,0x2000);
             }
             break;

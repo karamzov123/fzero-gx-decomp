@@ -120,7 +120,7 @@ extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
 extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
 extern void phys_set_obj_vel(PhysObj *object, void *source);
-extern void phys_set_obj_scale(void *base, void *value);
+extern void phys_set_obj_scale(PhysObj *base, void *value);
 extern void phys_set_obj_normal(PhysObj *base, const void *value);
 extern void phys_set_obj_restitution(PhysObj *base, f32 value);
 extern void phys_set_obj_mass(PhysObj *base, f32 value);
@@ -136,7 +136,7 @@ extern void phys_reset_obj(PhysObj *obj, u8 *str);
 extern void phys_copy_placements(void);
 extern void phys_init_obj(s16 type, s16 index, PhysObj * obj);
 extern void phys_place_objs_on_stage(void);
-extern void phys_set_obj_flags(void *base, u64 mask);
+extern void phys_set_obj_flags(PhysObj *base, u64 mask);
 extern BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
@@ -191,7 +191,7 @@ extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
 extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
 extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
-extern void phys_test_draw_menu(PhysDebugObj *obj);
+extern void phys_test_draw_menu(PhysObj *obj);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 
@@ -2201,46 +2201,18 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
 
 /* fzgx-tu: phys_place_objs_on_stage */
 
-typedef struct {
-    u8 pad_00[0x54];
-    Vec3 pos;
-    Vec3 prev_pos;
-    u8 pad_6c[0x18];
-    f32 radius;
-    u8 pad_88[0x18];
-    Vec3 home_normal;
-    u32 first_home_sect;
-    u32 second_home_sect;
-    u32 third_home_sect;
-    u32 fourth_home_sect;
-    u8 pad_bc[0x44];
-    s32 first_sect;
-    s32 second_sect;
-    s32 third_sect;
-    s32 fourth_sect;
-    u8 pad_110[0xC];
-    Vec3 stage_hit_normal;
-    Vec3 normal;
-    u8 pad_134[4];
-    u64 flags;
-    u32 coli_group_mask;
-    u8 pad_144[0x64];
-} PhysPlaceObj;
 
 
 void phys_place_objs_on_stage(void) {
     s16 n;
-    PhysPlaceObj *obj;
+    PhysObj *obj;
     s16 j;
     u8 *road_normal;
-    PhysPlaceObj *list;
+    PhysObj *list;
     s16 i;
     s16 *p;
     s16 k;
     f32 ftmp;
-    s32 a;
-    s32 b;
-    s32 c;
 
     for (i = 0; i < 6; i++) {
         n = phys_get_obj_count(i);
@@ -2248,22 +2220,14 @@ void phys_place_objs_on_stage(void) {
         road_normal = coli_get_state() + 0x45c;
         obj = list;
         for (j = 0; j < n; ) {
-            a = (u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp));
-            obj->first_sect = a;
-            obj->first_home_sect = a;
-            b = obj->first_home_sect;
-            obj->fourth_home_sect = b;
-            obj->third_home_sect = b;
-            obj->second_home_sect = b;
-            c = obj->first_sect;
-            obj->fourth_sect = c;
-            obj->third_sect = c;
-            obj->second_sect = c;
+            obj->home_sects[0] = obj->sects[0] = coli_find_nearest_sect(&obj->pos, &ftmp);
+            obj->home_sects[1] = obj->home_sects[2] = obj->home_sects[3] = obj->home_sects[0];
+            obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
             if ((obj->flags & 0x10000ULL) != 0) {
-                coli_calc_road_frames(ftmp, obj->first_sect, 0);
-                mem_util_copy(&obj->normal.x, road_normal, 12);
-                mathutil_vec_normalize_len(&obj->normal.x);
-                mem_util_copy(&obj->home_normal.x, &obj->normal.x, 12);
+                coli_calc_road_frames(ftmp, obj->sects[0], 0);
+                mem_util_copy(&obj->normal, road_normal, 12);
+                mathutil_vec_normalize_len(&obj->normal);
+                mem_util_copy(&obj->home_normal, &obj->normal, 12);
             }
             j++;
             obj += 1;
@@ -2283,17 +2247,14 @@ void phys_place_objs_on_stage(void) {
             obj = list;
             p = arr;
             for (k = 0; k < n; k++) {
-                obj->first_sect = *p;
-                c = obj->first_sect;
-                obj->fourth_sect = c;
-                obj->third_sect = c;
-                obj->second_sect = c;
-                if (obj->first_sect > 0x50 && obj->first_sect < 0xc8) {
+                obj->sects[0] = *p;
+                obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
+                if (obj->sects[0] > 0x50 && obj->sects[0] < 0xc8) {
                     f32 neg = -1.0f;
-                    psvec_scale(&lv.x, neg, &obj->normal.x);
+                    psvec_scale(&lv, neg, &obj->normal);
                     obj->coli_group_mask = 1;
                 } else {
-                    mem_util_copy(&obj->normal.x, &lv.x, 12);
+                    mem_util_copy(&obj->normal, &lv, 12);
                     obj->coli_group_mask = 2;
                 }
                 obj += 1;
@@ -2304,11 +2265,11 @@ void phys_place_objs_on_stage(void) {
         for (j = 0; j < n; j++) {
             if ((obj->flags & 8ULL) == 0) {
                 Vec3 vtmp;
-                psvec_scale(&obj->normal.x, 0.5f * obj->radius, &vtmp.x);
-                psvec_add(&obj->pos.x, &vtmp.x, &obj->pos.x);
-                psvec_add(&obj->prev_pos.x, &vtmp.x, &obj->prev_pos.x);
+                psvec_scale(&obj->normal, 0.5f * obj->radius, &vtmp);
+                psvec_add(&obj->pos, &vtmp, &obj->pos);
+                psvec_add(&obj->prev_pos, &vtmp, &obj->prev_pos);
             }
-            mem_util_copy(&obj->stage_hit_normal.x, &obj->normal.x, 12);
+            mem_util_copy(&obj->stage_hit_normal, &obj->normal, 12);
             obj += 1;
         }
     }
@@ -3029,7 +2990,7 @@ void phys_print_info_at_obj(PhysObj *base, Cb print) {
 
 /* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
  * strength-reduced table pointer, which an inlined function's counter gets and a local of phys_print_flags_at_obj does not. */
-static inline void phys_print_flags(Obj *obj, Cb print, const char **names) {
+static inline void phys_print_flags(PhysObj *obj, Cb print, const char **names) {
     s16 i;
 
     for (i = 0; i < 0x40; i++) {
@@ -3146,12 +3107,11 @@ void * phys_get_obj(s16 type, s16 index) {
 /* fzgx-tu: phys_count_remaining_objs */
 
 
-typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } PhysObjFlagsView;
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
  s16 n = phys_get_obj_count(type);
- PhysObjFlagsView *base = phys_get_obj(type, 0);
+ PhysObj *base = phys_get_obj(type, 0);
  for(i = 0; (s16)i < n; i++, base++) {
   if((base->flags & mask) != zero) count++;
  }
@@ -3212,12 +3172,7 @@ Vec3 *phys_get_obj_scale_ptr(PhysObj *self) {
 }
 
 /* fzgx-tu: phys_has_obj_flags */
-struct PhysFlagTestObj {
-    u8 pad_0[0x138];
-    u64 flags;
-};
-
-s32 phys_has_obj_flags(struct PhysFlagTestObj *obj, u64 mask) {
+s32 phys_has_obj_flags(PhysObj *obj, u64 mask) {
     return (obj->flags & mask) ? 1 : 0;
 }
 
@@ -3298,24 +3253,16 @@ void phys_set_obj_rot(PhysObj *base, const void *value) {
 
 /* fzgx-tu: phys_set_obj_scale */
 // Resets the object's three-component value or copies a replacement into it.
-typedef struct PhysScaleObj {
-    u8 pad_000[0xF4];
-    f32 x;
-    f32 y;
-    f32 z;
-} PhysScaleObj;
 
-void phys_set_obj_scale(void *base, void *value) {
-    PhysScaleObj *obj = base;
-
+void phys_set_obj_scale(PhysObj *obj, void *value) {
     if (value == 0) {
         f32 reset_value = 1.0f;
 
-        obj->z = reset_value;
-        obj->y = reset_value;
-        obj->x = reset_value;
+        obj->scale.z = reset_value;
+        obj->scale.y = reset_value;
+        obj->scale.x = reset_value;
     } else {
-        mem_util_copy(&obj->x, value, 0xc);
+        mem_util_copy(&obj->scale, value, 0xc);
     }
 }
 
@@ -3331,27 +3278,13 @@ void phys_set_obj_normal(PhysObj *base, const void *value) {
 }
 
 /* fzgx-tu: phys_set_obj_flags */
-typedef struct PhysFlagWordsObj {
-    u8 pad_000[0x138];
-    u32 flags_hi;
-    u32 flags_lo;
-} PhysFlagWordsObj;
 
-void phys_set_obj_flags(void *base, u64 mask) {
-    PhysFlagWordsObj *obj = base;
-    u32 old_flags_lo = obj->flags_lo;
-    u32 old_flags_hi = obj->flags_hi;
-    obj->flags_lo = old_flags_lo | (u32)mask;
-    obj->flags_hi = old_flags_hi | (u32)(mask >> 32);
+void phys_set_obj_flags(PhysObj *obj, u64 mask) {
+    obj->flags |= mask;
 }
 
 /* fzgx-tu: phys_clear_obj_flags */
-struct PhysFlagClearObj {
-    u8 pad_0[0x138];
-    u64 flags;
-};
-
-void phys_clear_obj_flags(struct PhysFlagClearObj *obj, u64 mask) {
+void phys_clear_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags &= ~mask;
 }
 
@@ -3755,7 +3688,7 @@ void phys_test_edit_params(u8 *obj, s16 count) {
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
 
 
-void phys_test_draw_menu(PhysDebugObj *obj) {
+void phys_test_draw_menu(PhysObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
     s16 i;
 
@@ -4005,7 +3938,7 @@ void phys_test_calc(void) {
         phys_test_launch_speed -= 0.1f;
     }
     for (group = 0; group < 6; group++) {
-        phys_test_calc_objs((PhysObj *)(u8 *)phys_get_obj(group, 0), phys_get_obj_count(group));
+        phys_test_calc_objs(phys_get_obj(group, 0), phys_get_obj_count(group));
     }
 }
 

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_progress.h"
 #include "game/game_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "msl/math.h"
@@ -108,18 +109,6 @@ typedef float f32;
 typedef double f64;
 
 /* _prologue */
-typedef struct CarProgress {
-    u8 pad_0[0x118];
-    s32 lap;
-    u8 pad_11C[0x58];
-    u8 min;
-    u8 sec;
-    u16 ms;
-    u8 pad_178[0x74];
-    u8 race_min;
-    u8 race_sec;
-    u16 race_ms;
-} CarProgress;
 
 /* _prologue */
 typedef struct Sprite {
@@ -135,45 +124,10 @@ typedef struct Sprite {
 /* _prologue */
 
 /* _prologue */
-typedef struct {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[4];
-    f32 road_width;
-    s32 branch_record_count;
-    s32 branch;
-    u8 pad_90[0x68];
-    f32 race_distance;
-    u8 pad_FC[4];
-    f32 lap_distance;
-    u16 yaw_on_road;
-    u8 pad_106[2];
-    f32 rel_xpos;
-    u8 pad_10C[9];
-    u8 rank;
-    u8 pad_116[2];
-    s32 lap;
-} Progress;
 
 /* _prologue */
-typedef struct HudAcProgress {
-    u8 pad_000[0x118];
-    int lap;
-    u8 pad_11c[0xd0];
-    u8 race_min;
-    u8 race_sec;
-    u16 race_ms;
-} HudAcProgress;
 
 /* _prologue */
-typedef struct HudSoloProgress {
-    unsigned char pad_000[0x118];
-    int lap;
-    unsigned char pad_11c[0xd0];
-    unsigned char race_min;
-    unsigned char race_sec;
-    unsigned short race_ms;
-} HudSoloProgress;
 
 /* _prologue */
 
@@ -529,7 +483,7 @@ extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, .
 #endif
 extern u8 camera_get_3p_layout(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
-extern Progress *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 extern EnemyCtrlFace *face_get_entry(s32);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern s32 face_is_players_only(void);
@@ -785,14 +739,14 @@ void hud_draw_view(void) {
 /* fzgx:begin hud_draw_view_1p */
 void hud_draw_view_1p(void) {
     int car_index;
-    HudSoloProgress *progress;
+    CarProgress *progress;
     int offset;
 
     car_index = camera_get_current_view_car();
     if (car_index == -1 || car_index < 0) {
         return;
     }
-    progress = ((HudSoloProgress *)car_get_progress(car_index));
+    progress = car_get_progress(car_index);
     if (progress != 0) {
         if (camera_get_view_count() == 1)
             sprite_set_wide_anchor(0x60);
@@ -814,8 +768,8 @@ void hud_draw_view_1p(void) {
             game_get_lap_count());
         if (((u8)hud_draw_above_race_time_dummy(0x268, 0x43)) != 0)
             offset = 0x25;
-        hud_draw_race_time(0x1bc, offset + 0x43, progress->race_min,
-            progress->race_sec, progress->race_ms);
+        hud_draw_race_time(0x1bc, offset + 0x43, progress->race_time.min,
+            progress->race_time.sec, progress->race_time.ms);
         hud_draw_lap_time(0x269, offset + 0x6e, ((int)camera_get_current_view()));
         hud_draw_lap_list(0x269, offset + 0x96);
         hud_draw_destroy_count(car_index, 0x268, offset);
@@ -904,14 +858,14 @@ void hud_draw_view_split(void) {
 /* fzgx:begin hud_draw_view_ac */
 void hud_draw_view_ac(void) {
     int car_index;
-    HudAcProgress *progress;
+    CarProgress *progress;
     int value;
 
     car_index = camera_get_current_view_car();
     if (car_index == -1 || car_index < 0) {
         return;
     }
-    progress = ((HudAcProgress *)car_get_progress(car_index));
+    progress = car_get_progress(car_index);
     if (progress == 0) {
         return;
     }
@@ -936,7 +890,7 @@ void hud_draw_view_ac(void) {
     if ((hud_draw_above_race_time_dummy(0x268, 0x43) & 0xff) != 0) {
         value = 0x25;
     }
-    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_min), (u8)(progress->race_sec), (u16)(progress->race_ms));
+    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_time.min), (u8)(progress->race_time.sec), (u16)(progress->race_time.ms));
     hud_draw_lap_time(0x269, value + 0x6e, ((int)camera_get_current_view()));
     hud_draw_lap_list(0x269, value + 0x96);
     hud_draw_destroy_count( (int)(car_index), (int)(0x268), value);
@@ -1337,9 +1291,9 @@ void hud_draw_energy_meter(s32 car_index) {
     s32 period;
     Sprite *sprite;
 
-    actor = (CarProgress *)car_get_progress(car_index);
-    race_time = actor->race_min * 60000 + actor->race_sec * 1000 + actor->race_ms;
-    lap_time = actor->min * 60000 + actor->sec * 1000 + actor->ms;
+    actor = car_get_progress(car_index);
+    race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
+    lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & 0x10)) ? race_time - lap_time : 9999);
     obj = car_index;
     full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;
@@ -1479,9 +1433,9 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     s32 period;
     Sprite *sprite;
 
-    actor = (CarProgress *)car_get_progress(car_index);
-    race_time = actor->race_min * 60000 + actor->race_sec * 1000 + actor->race_ms;
-    lap_time = actor->min * 60000 + actor->sec * 1000 + actor->ms;
+    actor = car_get_progress(car_index);
+    race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
+    lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * (lap_time != 0 ? race_time - lap_time : 9999);
     obj = car_index;
     full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;

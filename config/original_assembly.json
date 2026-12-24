@@ -269,7 +269,7 @@
     {
       "symbol": "car_copy_time",
       "form": "asm-function",
-      "sha256": "3e47682d35cceb5e46181043cfdb1051a10b23dde2d595d4d84b7d240e9683d8",
+      "sha256": "28a65d6c2f18a84bc35d29e328bee793b5050283455da7831dd3ccba3cb4c08a",
       "evidence": "Retail 0x892CC..0x892E8: frameless leaf copying 12 bytes through r5/r6, which are dummy parameters: all 8 callers in car_update_progress load li r5,0 / li r6,0 before the call. MWCC -O0..-O4 and GC/1.1-2.7 never pick r5/r6 for this copy (CLAUDE.md dead end; cardev/r3_892CC). Same-engine SMB1 mathutil copy routines are asm nofralloc."
     },
     {
