@@ -273,7 +273,7 @@ void bg_lig_load(void) {
 
 
 void bg_lig_init(void) {
-    BgLigWork *state = (BgLigWork *)current_background.work;
+    BgLigWork *state = current_background.work;
 
     state->spots.count = 0;
     background_init_common();
@@ -283,7 +283,7 @@ void bg_lig_init(void) {
 
 /* Per view: rain and saved fog; then flash, clouds and rain road. */
 void bg_lig_start(void) {
-    BgLigWork *work = (BgLigWork *)current_background.work;
+    BgLigWork *work = current_background.work;
     s32 count = camera_get_view_count();
     s32 view;
 
@@ -304,7 +304,7 @@ void bg_lig_update(void) {
     BgLigWork *work;
     u32 view_count_mask;
 
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     view_count_mask = background_get_view_count_mask();
     count = camera_get_view_count();
@@ -335,7 +335,7 @@ void bg_lig_draw(void) {
     u32 view_count_mask;
 
     view = camera_get_current_view();
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     background_draw_common();
     view_count_mask = background_get_view_count_mask();
 
@@ -698,7 +698,7 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     f32 scale;
 
     view = camera_get_current_view();
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     ripples = &work->ripples;
     if (ripples->levels[view] == -1) {
         return;

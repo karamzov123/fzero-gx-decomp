@@ -33,7 +33,7 @@ void bg_for_load(void) {
 extern void bg_for_init_spot_lights(BgForWork *container);
 
 void bg_for_init(void) {
-    BgForWork *obj = (BgForWork *)current_background.work;
+    BgForWork *obj = current_background.work;
 
     obj->spots.count = 0;
     background_init_common();
@@ -58,7 +58,7 @@ void bg_for_update(void) {
     s32 entry_index;
     intptr_t view_info;
 
-    work = (BgForWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     view_info = background_get_view_count_mask();
     bg_for_spawn_smoke();
@@ -79,7 +79,7 @@ extern void bg_for_exit_spot_lights(BgForWork *container);
 void bg_for_exit(void) {
     BgForWork *obj;
 
-    obj = (BgForWork *)current_background.work;
+    obj = current_background.work;
     screen_effect_free_heap();
     bg_for_exit_spot_lights(obj);
     sun_flare_exit(&obj->flare);
@@ -90,7 +90,7 @@ void bg_for_draw(void) {
     BgForWork *background;
     u32 view_count_mask;
 
-    background = (BgForWork *)current_background.work;
+    background = current_background.work;
     view_count_mask = background_get_view_count_mask();
     sun_flare_draw(&background->flare);
     bg_for_queue_green_light(background);
@@ -364,7 +364,7 @@ void bg_for_spawn_smoke(void) {
 s32 bg_for_register_model(s32 value, void **data) {
     BgForWork *obj;
 
-    obj = (BgForWork *)current_background.work;
+    obj = current_background.work;
     switch (value) {
     case 0:
         obj->leaf_model = *data;

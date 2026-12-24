@@ -11,7 +11,7 @@ extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
 extern u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
 extern int MPV_CheckDelim(const u8 *data);
-extern void mpvhdec_DecSlice();
+extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
 extern int atoi(const char *str);
 #include "sofdec/mpv.h"
@@ -90,10 +90,7 @@ extern s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream);
 extern int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream);
 
 /* mpvhdec_DecSlice (shape from the CC0 MK Deception decomp, mpv_hdec.c) */
-void mpvhdec_DecSlice(context, stream)
-MPVContext *context;
-SJ *stream;
-{
+void mpvhdec_DecSlice(MPVContext *context, SJ *stream) {
     SJCK remainder;
     u32 bits;
     u32 next_bits;

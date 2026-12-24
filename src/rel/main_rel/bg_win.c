@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -29,71 +30,54 @@ typedef struct {
 
 #include "game/main_rel/bg_win_types.h"
 
-typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
-typedef struct {
-    u8 pad_0[0x04];
-    BgWinGxPos positions[5];
-    u8 pad_40[0x0C];
-    CourseObject *win_object_kind_2;
-    CourseObject *win_object_kind_3;
-    CourseObject *win_object_kind_4;
-    CourseObject *win_object_kind_5;
-    u8 podium_spot_count;
-    u8 bg_count;
-    u8 ground_count;
-    u8 pad_5F;
-    CourseObject *podium_spot_objects[5];
-    CourseObject *podium_objects[20];
-    CourseObject *ground_objects[20];
-} BgWinGxWork;
 extern s32 mathutil_str_equal(const char *a, const char *b);
 BgWinStrings bg_win_strings;
 
 s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     BgWinGxWork *obj;
 
-    obj = (BgWinGxWork *)current_background.work;
+    obj = current_background.work;
     switch (kind) {
     case 0:
-        obj->positions[0] = *(BgWinGxPos *)&entry->pos;
+        obj->positions[0] = entry->pos;
         break;
     case 1:
-        obj->positions[1] = *(BgWinGxPos *)&entry->pos;
+        obj->positions[1] = entry->pos;
         break;
     case 2:
         entry->matrix = 0;
-        obj->positions[2] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_2 = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        obj->positions[2] = entry->pos;
+        obj->place_objects[0] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 3:
         entry->matrix = 0;
-        obj->positions[3] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_3 = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        obj->positions[3] = entry->pos;
+        obj->place_objects[1] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 4:
         entry->matrix = 0;
-        obj->positions[4] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_4 = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        obj->positions[4] = entry->pos;
+        obj->place_objects[2] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 5:
         entry->matrix = 0;
-        obj->win_object_kind_5 = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        obj->place_objects[3] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 6:
         if (obj->podium_spot_count < 5) {
@@ -101,10 +85,10 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_spot_count++;
     case 7:
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 8:
     case 9:
@@ -120,7 +104,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     if (obj->ground_count >= 20) {
         OSPanic("bg_win.c", 0x163, "win gr over");
     }
-    if (obj->bg_count >= 20) {
+    if (obj->podium_count >= 20) {
         OSPanic("bg_win.c", 0x164, "win bg over");
     }
     return 1;

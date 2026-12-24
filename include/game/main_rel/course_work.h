@@ -6,9 +6,14 @@
 #include "game/spot_light.h"
 #include "game/fog_channel.h"
 #include "game/main_rel/rain.h"
+#include "game/course_data.h"
+#include "game/motes.h"
+#include "game/vec3.h"
+#include "dol/av_model.h"
 
-/* The work memory behind current_background.unk_3C. Every course lays it out its own way; the course is the one whose
- * handlers run (the table in background.c, named by its "bg_*" strings). */
+/* The memory behind current_background.work. Every course lays it out its own way; the course is the one whose handlers
+ * run (the table in background.c, named by its "bg_*" strings), and background_work_sizes there has the sizes that the
+ * checks below repeat. A type that only one file uses is in that file. */
 
 /* bg_lig's lightning: up to five flashes one after another, then a pause. */
 typedef struct LightningWork {
@@ -98,20 +103,75 @@ typedef struct CourseFlag {
     Vec3 *positions; /* the model's own vertices, put back when the flag is released */
 } CourseFlag;
 
-/* bg_san (bg_san.c) */
+/* bg_san (bg_san.c): dust that the cars and creatures raise */
+typedef struct BgSanDust {
+    Vec3 pos;
+    Vec3 vel;
+    f32 color_r;
+    f32 color_g;
+    f32 color_b;
+    f32 size;
+    s16 angle;
+    s16 angular_speed;
+    s16 life;
+} BgSanDust;
+
+typedef struct BgSanSandCloud {
+    Vec3 pos;
+    Vec3 vel;
+    Vec3 color;
+    f32 size;
+    s16 angle;
+    s16 angular_speed;
+    s16 fade;
+} BgSanSandCloud;
+
 typedef struct BgSanWork {
-    u8 pad_0000[0x6D4];
+    Vec3 creature_prev_pos[4];
+    BgSanDust dust[20];
+    BgSanSandCloud clouds[15]; /* the last one stays in front of the camera */
+    f32 cloud_brightness;
+    u8 pad_006C4[0x8];
+    void *distort_texture;
+    void *unread_texture;
     SpotLightList spots;
-    void *flag_model_a;
-    void *flag_model_b;
+    AvModel *flag_model_a;
+    AvModel *flag_model_b;
 } BgSanWork;
 
-/* the part of its work that bg_san_c.c uses: the same distances and rain as bg_lig */
-typedef struct BgSanRainWork {
+CHECK_SIZE(BgSanWork, 0x1C60);
+
+/* bg_por (bg_san_c.c): the light trails behind the ships over Port Town */
+typedef struct BgPorTrailPoint {
+    Vec3 pos;
+    f32 tex_t;
+} BgPorTrailPoint;
+
+/* A ring of the last 128 positions of the two edges of a trail. */
+typedef struct BgPorRibbon {
+    s16 head; /* the newest point */
+    f32 tex_t;
+    BgPorTrailPoint upper[128];
+    BgPorTrailPoint lower[128];
+} BgPorRibbon;
+
+typedef struct BgPorShipTrail {
+    CourseObject *ship;
+    Vec3 pos; /* the ship's position one update ago */
+    s32 age;  /* updates since the start, up to 0xF8 */
+    f32 alpha;
+    BgPorRibbon ribbon;
+} BgPorShipTrail;
+
+typedef struct BgPorWork {
     f32 view_distance[4];
-    u8 pad_00010[0x14290];
+    s32 ship_count;
+    BgPorShipTrail ships[20];
+    u8 pad_14294[0xC];
     RainWork rain;
-} BgSanRainWork;
+} BgPorWork;
+
+CHECK_OFFSET(BgPorWork, rain, 0x142A0);
 
 /* bg_for (bg_san_d.c, bg_for.c) */
 typedef struct BgForWork {
@@ -121,5 +181,117 @@ typedef struct BgForWork {
     void *green_light_model;
     s16 green_light_fade[4];
 } BgForWork;
+
+/* bg_mut (bg_cas_d.c) */
+typedef struct BgMutWork {
+    s32 pod_object; /* the course object that phys.c draws at every pod, -1 for none */
+} BgMutWork;
+
+/* bg_big (bg_san_b.c): a pool of water */
+typedef struct BgBigPool {
+    CourseObject *object;
+    Vec3 pos;
+    Vec3 up;
+    f32 mtx[3][4];
+    f32 max_scale;
+} BgBigPool;
+
+typedef struct BgBigWork {
+    u8 pad_000[0x10];
+    s32 count;
+    BgBigPool entries[30];
+    u8 pad_974[0x2C];
+    u32 per_view_words[84];
+    f32 unread_radius;
+    u8 pad_AF4[0xE0];
+    void *water_tex;
+    CourseFlare flare;
+} BgBigWork;
+
+/* bg_cas (bg_cas.c): the dice, with one entry per view for the refraction texture */
+typedef struct BgCasDice {
+    u8 count;
+    CourseObject *records[16];
+    f32 view_mtx[4][12];
+    u32 scissor_left[4];
+    u32 scissor_top[4];
+    u32 scissor_width[4];
+    u32 scissor_height[4];
+    u32 divided_width[4];
+    u32 divided_height[4];
+    f32 view_size_divisor;
+    u32 effect_slot;
+} BgCasDice;
+
+typedef struct BgCasWork {
+    s32 coin_object; /* the course object that phys.c draws at every coin, -1 for none */
+    BgCasDice dice;
+    AvModel *dice_model;
+} BgCasWork;
+
+CHECK_SIZE(BgCasWork, 0x174);
+
+/* bg_fir (spline_b.c) */
+typedef MOTES(36) BgFirWork;
+
+CHECK_SIZE(BgFirWork, 0x764);
+
+/* bg_met (bg_cas_d.c): comets with a trail of particles */
+typedef struct BgMetCometParticle {
+    s32 life;
+    Vec3 pos;
+    Vec3 prev;
+    Vec3 vel;
+    s16 rot;
+    s16 rotVel;
+    f32 alpha;
+    f32 size;
+} BgMetCometParticle;
+
+typedef struct BgMetComet {
+    s32 is_on_path;
+    s32 life;
+    Vec3 pos;
+    Vec3 prev;
+    Vec3 vel;
+    s16 rot_x;
+    s16 rot_y;
+    s16 spin_x;
+    s16 spin_y;
+    f32 alpha;
+    f32 size;
+    BgMetCometParticle particles[20];
+} BgMetComet;
+
+typedef MOTES(20) BgMetMotes;
+
+typedef struct BgMetWork {
+    BgMetMotes motes;
+    AvModel *comet_model;
+    AvModel *path_trail_model;
+    AvModel *sky_trail_model;
+    f32 density; /* 0 to 1: how many comets are born */
+    BgMetComet comets[100];
+    s16 add_color_timer;
+} BgMetWork;
+
+CHECK_SIZE(BgMetWork, 0x1B1E8);
+
+/* bg_win_gx (bg_win.c, ranking_d.c, winning.rel, interview.rel): the podium */
+typedef struct BgWinGxWork {
+    s32 placed_object; /* always -1 */
+    Vec3 positions[5]; /* of the robs on the podium: the other two, then first to third place */
+    u8 pad_40[0xC];
+    CourseObject *place_objects[4];
+    u8 podium_spot_count;
+    u8 podium_count;
+    u8 ground_count;
+    CourseObject *podium_spot_objects[5];
+    CourseObject *podium_objects[20];
+    CourseObject *ground_objects[20];
+    AvModel *models[5]; /* the parts of the TV logo */
+} BgWinGxWork;
+
+CHECK_SIZE(BgWinGxWork, 0x128);
 
 #endif

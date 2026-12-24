@@ -1,3 +1,4 @@
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
@@ -480,12 +481,6 @@ u8 *password_get_player_id_string(void) {
 void bg_win_gx_load(void) {
 }
 
-typedef struct {
-    u32 zero_a;
-    u32 zero_b;
-    u32 zero_c;
-} BgWinGxClearBlock;
-
 #ifdef __MWERKS__
 __declspec(section ".rodata")
 #endif
@@ -524,20 +519,19 @@ const u16 ranking_prize_parts[6][3] __attribute__((aligned(4))) = {
 };
 
 void bg_win_gx_init(void) {
-    BgWinGxClearBlock *src = (BgWinGxClearBlock *)bg_win_gx_cleared_work;
-    BackgroundWork *obj = current_background.work;
-    BgWinGxClearBlock *dst = (BgWinGxClearBlock *)&obj->skeleton_lap_or_dice_count;
+    Vec3 *src = (Vec3 *)bg_win_gx_cleared_work;
+    BgWinGxWork *obj = current_background.work;
 
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
+    obj->positions[0] = src[0];
+    obj->positions[1] = src[1];
+    obj->positions[2] = src[2];
+    obj->positions[3] = src[3];
+    obj->positions[4] = src[4];
     obj->podium_count = 0;
     obj->ground_count = 0;
     obj->podium_spot_count = 0;
     background_init_common();
-    obj->placed_object_index_or_cube_count = -1;
+    obj->placed_object = -1;
 }
 
 // bg_win_gx_start: empty in retail (single blr).
@@ -561,18 +555,6 @@ void bg_win_gx_noop(void) {
 }
 
 
-/* the course work block as the credits course uses it: its lights, by group */
-typedef struct CreditLights {
-    u8 pad_0[0x5C];
-    u8 count_5C;
-    u8 count_5D;
-    u8 count_5E;
-    u8 pad_5F;
-    u32 *podium_spot_flags[5];
-    u32 *podium_flags[20];
-    u32 *ground_flags[1];
-} CreditLights;
-
 // Set the high flag on each ranking entry managed by the singleton.
 void bg_win_gx_hide_all(void) {
     s16 i;
@@ -587,59 +569,59 @@ void bg_win_gx_hide_all(void) {
 // Show the ground objects.
 void bg_win_gx_show_ground(void) {
     s16 i;
-    CreditLights *obj = (CreditLights *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->count_5E; i++) {
-        *obj->ground_flags[i] &= 0x7fffffff;
+    for (i = 0; i < obj->ground_count; i++) {
+        obj->ground_objects[i]->flags &= 0x7fffffff;
     }
 }
 
 void bg_win_gx_show_podium(void) {
     s16 i;
-    CreditLights *obj = (CreditLights *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->count_5D; i++) {
-        *obj->podium_flags[i] &= 0x7fffffff;
+    for (i = 0; i < obj->podium_count; i++) {
+        obj->podium_objects[i]->flags &= 0x7fffffff;
     }
 }
 
 void bg_win_gx_hide_podium(void) {
     s16 i;
-    CreditLights *obj = (CreditLights *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->count_5D; i++) {
-        *obj->podium_flags[i] |= 0x80000000u;
+    for (i = 0; i < obj->podium_count; i++) {
+        obj->podium_objects[i]->flags |= 0x80000000u;
     }
 }
 
 void bg_win_gx_hide_podium_spot(void) {
     s16 i;
-    CreditLights *obj = (CreditLights *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->count_5C; i++) {
-        *obj->podium_spot_flags[i] |= 0x80000000u;
+    for (i = 0; i < obj->podium_spot_count; i++) {
+        obj->podium_spot_objects[i]->flags |= 0x80000000u;
     }
 }
 
-u32 bg_win_gx_register_model(s32 kind, u32 *value) {
-    BackgroundWork *obj;
+u32 bg_win_gx_register_model(s32 kind, AvModel **value) {
+    BgWinGxWork *obj;
 
     obj = current_background.work;
     switch (kind) {
     case 3:
-        obj->win_model_3 = *value;
+        obj->models[0] = *value;
         break;
     case 1:
-        obj->win_model_1 = *value;
+        obj->models[3] = *value;
         break;
     case 2:
-        obj->win_model_2 = *value;
+        obj->models[4] = *value;
         break;
     case 4:
-        obj->win_model_4 = *value;
+        obj->models[1] = *value;
         break;
     case 0:
-        obj->win_model_0 = *value;
+        obj->models[2] = *value;
         break;
     default:
         break;

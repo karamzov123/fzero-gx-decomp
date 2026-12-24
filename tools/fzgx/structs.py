@@ -402,7 +402,8 @@ CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32":
 
 
 # hand-owned types a typedefs.json `"type"` may name -> the header that defines them
-OWNED_HEADERS = {"ForceEffectWheel": "game/main_rel/force_effect.h",
+OWNED_HEADERS = {"BackgroundState": "game/main_rel/background_state.h",
+                 "ForceEffectWheel": "game/main_rel/force_effect.h",
                  "FontState": "game/main_rel/font_types.h",
                  "EffectHandler": "game/effect.h",
                  "ColiTestFn": "game/main_rel/coli_test.h",

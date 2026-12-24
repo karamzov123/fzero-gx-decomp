@@ -124,7 +124,7 @@ extern void FogInit(void);
 extern AvModelArchive *background_model_archive;
 extern void *mdlload_texture_list_lz_unbuffered(void *name);
 extern void *mdlload_model_archive_lz_unbuffered(void *name, void *user);
-extern u32 av_disp_calc_tex_size();
+extern u32 av_disp_calc_tex_size(void *list);
 extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void stcoli_load(s32 course, s32 load_skeletons);
 extern void live_camera_load_data(void);

@@ -6,7 +6,7 @@ extern intptr_t mps_check_handle_invalid(MpsHandle *handle);
 extern int mps_set_error(MpsHandle *handle, int error);
 extern void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
-extern void mps_parse_packet_header();
+extern void mps_parse_packet_header(MpsPacketHeader *packet_header, const void *stream, int *header_length, int length_format);
 
 
 /* --- rel/movie_module/mps_parse_packet_header.c --- */
@@ -47,12 +47,7 @@ extern void mps_parse_packet_header();
         (dst) |= next >> (64 - (n) - pos); \
     }
 
-void mps_parse_packet_header(packet_header, stream, header_length, length_format)
-MpsPacketHeader *packet_header;
-const void *stream;
-int *header_length;
-int length_format;
-{
+void mps_parse_packet_header(MpsPacketHeader *packet_header, const void *stream, int *header_length, int length_format) {
     void *start;
     u32 *base;
     u32 bit_offset;

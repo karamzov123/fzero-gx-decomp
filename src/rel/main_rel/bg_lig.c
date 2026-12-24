@@ -22,7 +22,7 @@ s32 bg_lig_register_entry(u32 rule, CourseObject *object) {
     RainRippleWork *ripples;
     CourseObject *scan;
 
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     ripples = &work->ripples;
 
     switch (rule) {

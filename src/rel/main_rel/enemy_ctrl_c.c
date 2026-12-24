@@ -82,7 +82,7 @@ u8* efb_peek_get_blue_ptr(void);
 void efb_peek_read(void);
 void efb_peek_draw(void);
 
-extern void hud_draw_lap_time();
+extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
 
 EfbPeekState efb_peek_state = {
     0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}

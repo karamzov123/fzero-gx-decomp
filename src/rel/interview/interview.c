@@ -1,6 +1,7 @@
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/movie_display.h"
 #include "game/name_tables.h"
@@ -94247,12 +94248,12 @@ extern void mathutil_mtxA_rotate_y(s32);
 void tv_logo_disp(void *context) {
     void *object;
     s16 i;
-    u8 *base;
+    BgWinGxWork *base;
 
     if (!interview_tv_logo.active)
         return;
 
-    base = (u8 *)current_background.work;
+    base = current_background.work;
 
     objput_set_z_mode(1, 7, 1);
     save_perspective();
@@ -94260,7 +94261,7 @@ void tv_logo_disp(void *context) {
 
     i = 0;
     while (i < 5) {
-        object = *(void **)(base + 0x114 + i * 4);
+        object = base->models[i];
         if (object != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&interview_tv_logo.pos);

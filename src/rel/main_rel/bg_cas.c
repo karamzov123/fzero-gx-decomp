@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/main_rel/phys_types.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
@@ -24,37 +25,6 @@ extern void bg_cas_update_coins(void);
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/screen_effect_api.h"
-
-typedef struct {
-    u32 flags;
-    u32 draw_area_mask;
-    u32 unused_word;
-    Vec3 pos;
-    s16 rot_x, rot_y, rot_z;
-    s16 pad1e;
-    Vec3 scale;
-} DrawRecord;
-
-/* the dice of Casino Palace, with one entry per view for the refraction texture */
-typedef struct BgCasDice {
-    u8 count;
-    u8 pad1[3];
-    DrawRecord *records[16];
-    f32 view_mtx[4][12];
-    u32 scissor_left[4];
-    u32 scissor_top[4];
-    u32 scissor_width[4];
-    u32 scissor_height[4];
-    u32 divided_width[4];
-    u32 divided_height[4];
-    f32 view_size_divisor;
-    u32 effect_slot;
-} BgCasDice;
-
-typedef struct BgCasWork {
-    u8 pad0[4];
-    BgCasDice dice;
-} BgCasWork;
 
 void bg_cas_init_dice_views(BgCasWork *work);
 
@@ -87,11 +57,11 @@ extern void bg_cas_draw_dice(void);
 
 void bg_cas_load(void) {
     u32 local[4] = {0, 0x028001E0, 0, 1};
-    BackgroundWork *obj = current_background.work;
+    BgCasWork *obj = current_background.work;
 
-    obj->effect_slot = (u8)ScrefcSetMode(35, local, 0);
-    screen_effect_set_image((u8)obj->effect_slot, 0, boot_picture_image_ptr);
-    screen_effect_set_callback((u8)obj->effect_slot, bg_cas_draw_dice);
+    obj->dice.effect_slot = (u8)ScrefcSetMode(35, local, 0);
+    screen_effect_set_image((u8)obj->dice.effect_slot, 0, boot_picture_image_ptr);
+    screen_effect_set_callback((u8)obj->dice.effect_slot, bg_cas_draw_dice);
 }
 
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
@@ -100,26 +70,26 @@ extern void bg_cas_start_coin_spawner(int *value);
 // Set up the stage again; the dice model is kept.
 void bg_cas_init(void) {
     s32 view_count;
-    BackgroundWork *obj;
+    BgCasWork *obj;
     u8 *status;
     void *dice_model;
 
     view_count = camera_get_view_count();
     obj = current_background.work;
-    status = (u8 *)&obj->skeleton_lap_or_dice_count;
+    status = &obj->dice.count;
     dice_model = obj->dice_model;
     mem_util_set(obj, 0, 0x174);
     obj->dice_model = dice_model;
 
     if (obj->dice_model != 0 && view_count <= 1) {
-        bg_cas_init_dice_views((BgCasWork *)obj);
+        bg_cas_init_dice_views(obj);
     } else {
         screen_effect_free_all();
         screen_effect_free_heap();
         *status = 0;
     }
 
-    obj->placed_object_index_or_cube_count = -1;
+    obj->coin_object = -1;
     background_init_common();
     bg_cas_init_coin_spawner(&bg_cas_coin_spawner);
     bg_cas_start_coin_spawner((int *)&bg_cas_coin_spawner);
@@ -230,13 +200,13 @@ void bg_cas_draw_dice(void) {
     Vec3 pos;
     Vec3 transformed;
     Vec3 center;
-    BackgroundWork *obj;
+    BgCasWork *obj;
     u8 none_near;
     s32 count;
     BgCasDice *list;
     s32 j;
-    DrawRecord *record;
-    DrawRecord *draw_record;
+    CourseObject *record;
+    CourseObject *draw_record;
     s32 dice_index;
     u8 *indices;
     Vec3 *points;
@@ -245,7 +215,7 @@ void bg_cas_draw_dice(void) {
     s32 k;
 
     obj = current_background.work;
-    list = &((BgCasWork *)obj)->dice;
+    list = &obj->dice;
     camera_get_current_view();
     if (list->count == 0)
         return;
@@ -269,7 +239,7 @@ void bg_cas_draw_dice(void) {
         }
     }
 done:
-    screen_effect_set_capture_disabled(obj->effect_slot, none_near);
+    screen_effect_set_capture_disabled(obj->dice.effect_slot, none_near);
     count = camera_get_view_count();
     for (i = 0; (s32)i < count; i++) {
         camera_setup_view(i);
@@ -530,11 +500,11 @@ void bg_cas_update_coins(void) {
 }
 
 int bg_cas_register_model(int rule, void **value) {
-    BackgroundWork *object = current_background.work;
+    BgCasWork *work = current_background.work;
 
     switch (rule) {
     case 0:
-        object->dice_model = *value;
+        work->dice_model = *value;
         break;
     default:
         break;
@@ -545,27 +515,26 @@ int bg_cas_register_model(int rule, void **value) {
 }
 
 int bg_cas_register_entry(int rule, CourseObject *value) {
-    BackgroundWork *entry = current_background.work;
+    BgCasWork *work = current_background.work;
 
     switch (rule) {
     case 0: {
         CourseObject *cursor = stcoli_data->objects;
-        entry->placed_object_index_or_cube_count = 0;
+        work->coin_object = 0;
         while (cursor != value) {
-            u32 count = entry->placed_object_index_or_cube_count;
             cursor++;
-            entry->placed_object_index_or_cube_count = count + 1;
+            work->coin_object++;
         }
         value->flags |= 0x80000000;
         break;
     }
 
     case 1: {
-        u8 *p = (u8 *)entry + 4;
-        ((CourseObject **)(p + 4))[*p] = value;
-        *p = *p + 1;
+        BgCasDice *dice = &work->dice;
+        dice->records[dice->count] = value;
+        dice->count++;
         value->flags |= 0x80000000;
-        if (*p >= 0x10) {
+        if (dice->count >= 0x10) {
             OSPanic("bg_cas.c", 0x2f2, "DICE OVER!");
         }
         break;

@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/sound_se.h"
@@ -1736,7 +1737,7 @@ static inline void vscale(Vec3 *src, Vec3 *dst, f32 s) {
 void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count) {
     EffectObject work;
     Vec3 pos;
-    BackgroundWork *obj;
+    BgForWork *obj;
     f32 speed;
     f32 rise;
     f32 ratio;

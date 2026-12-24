@@ -16,6 +16,7 @@
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
@@ -1705,225 +1706,20 @@ void phys_alloc_tables(void) {
     phys_etank_objs = objs;
 }
 
-/* fzgx-tu: phys_find_obj_placed_objects */
-typedef struct {
-u32 placed_object_index;
-u32 skeleton_lap_or_dice_count;
-u32 motion_range_count_or_next_cube;
-u32 motion_ranges;
-u32 ship_count_or_motes_enabled;
-u32 win_position_1_y;
-u32 win_position_1_z;
-u32 win_position_2_x;
-u32 rain;
-u32 win_position_2_z;
-u32 win_position_3_x;
-u32 win_position_3_y;
-u32 win_position_3_z;
-u32 win_position_4_x;
-u8 win_position_4_y;
-u8 win_position_4_y_byte1;
-u8 win_position_4_y_byte2;
-u8 win_position_4_y_byte3;
-u32 win_position_4_z;
-u32 per_course_word_40;
-u32 per_course_word_44;
-u32 per_course_word_48;
-u32 win_object_kind_2;
-u32 win_object_kind_3;
-u32 win_object_kind_4;
-u16 win_object_kind_5_high;
-u16 win_object_kind_5_low;
-u8 podium_spot_count;
-u8 podium_count;
-u8 ground_count;
-u8 pad_5F[0x1];
-u32 podium_spot_object_0;
-u8 pad_64[0x10];
-u32 podium_object_0;
-u8 pad_78[0xC];
-u32 podium_object_4;
-u32 podium_object_5;
-u8 pad_8C[0x4];
-u32 podium_object_7;
-u8 pad_94[0x18];
-u32 podium_object_14;
-u32 podium_object_15;
-u32 podium_object_16;
-u32 podium_object_17;
-u32 podium_object_18;
-u32 podium_object_19;
-u32 ground_object_0;
-u32 ground_object_1;
-u32 ground_object_2;
-u32 ground_object_3;
-u32 ground_object_4;
-u32 ground_object_5;
-u32 ground_object_6;
-u32 ground_object_7;
-u32 ground_object_8;
-u32 ground_object_9;
-u32 ground_object_10;
-u32 ground_object_11;
-u32 ground_object_12;
-u32 ground_object_13;
-u8 pad_FC[0x8];
-u32 ground_object_16;
-u8 pad_108[0xC];
-u32 win_model_3;
-u32 win_model_4;
-u32 win_model_0;
-u32 win_model_1;
-u32 win_model_2;
-u8 pad_128[0x24];
-u32 per_course_word_14C;
-u32 per_course_word_150;
-u32 per_course_word_154;
-u32 per_course_word_158;
-u32 per_course_word_15C;
-u32 per_course_word_160;
-u32 per_course_word_164;
-u32 per_course_word_168;
-u32 effect_slot;
-u32 dice_model;
-u32 per_course_word_174;
-u32 per_course_word_178;
-u32 per_course_word_17C;
-u32 per_course_word_180;
-u32 per_course_word_184;
-u32 per_course_word_188;
-u32 per_course_word_18C;
-u32 per_course_word_190;
-u32 per_course_word_194;
-u32 per_course_word_198;
-u8 pad_19C[0x50];
-u32 per_course_word_1EC;
-u32 per_course_word_1F0;
-u32 per_course_word_1F4;
-u32 per_course_word_1F8;
-u32 per_course_word_1FC;
-u32 per_course_word_200;
-u32 per_course_word_204;
-u32 per_course_word_208;
-u32 per_course_word_20C;
-u32 per_course_word_210;
-u32 per_course_word_214;
-u32 per_course_word_218;
-u32 per_course_word_21C;
-u32 per_course_word_220;
-u32 per_course_word_224;
-u32 per_course_word_228;
-u32 per_course_word_22C;
-u32 per_course_word_230;
-u32 per_course_word_234;
-u32 per_course_word_238;
-u8 pad_23C[0xC8];
-f32 window_tex_t_0;
-u8 pad_308[0xFC];
-f32 window_tex2_t_0;
-u8 pad_408[0x1C];
-u32 comet_model;
-u32 path_trail_model;
-u32 sky_trail_model;
-f32 comet_density;
-u8 pad_434[0x28C];
-f32 cloud_brightness;
-u8 pad_6C4[0x8];
-u32 distort_texture;
-u32 unread_model_1_textures;
-u32 spot_light_count;
-u32 spot_light_0_object;
-u8 pad_6DC[0x4];
-u32 spot_light_0_flags;
-u8 pad_6E4[0x2BC];
-u32 per_view_words;
-u32 per_view_word_1;
-u32 per_view_word_2;
-u32 per_view_word_3;
-u32 per_view_word_4;
-u32 per_view_word_5;
-u32 per_view_word_6;
-u32 per_view_word_7;
-u8 pad_9C0[0x130];
-f32 unread_radius;
-u8 pad_AF4[0xE0];
-u32 water_tex;
-u32 bg_big_flare_object;
-u8 pad_BDC[0x528];
-u32 tower_model;
-u32 search_part_count;
-u8 pad_110C[0x4];
-u32 search_main_object;
-u8 pad_1114[0x470];
-u32 leaf_model;
-u32 bg_for_flare_object;
-u8 pad_158C[0x320];
-u32 bg_big_flare_model;
-u8 pad_18B0[0x3A8];
-u32 flag_model_a;
-u32 flag_model_b;
-u8 pad_1C60[0x5FC];
-u32 bg_for_flare_model;
-u32 green_light_model;
-u8 pad_2264[0x4C0];
-u32 cube_array_base_address;
-u8 pad_2728[0xD63C];
-u32 marker_object_id;
-} PhysBackgroundWork;
-typedef struct {
-s16 index;
-u8 add_color;
-u8 pad_3[0x11];
-u32 frame_2;
-u8 pad_18[0x4];
-f32 frames_f32;
-u8 pad_20[0xC];
-u32 material_callbacks;
-u8 pad_30[0x4];
-u32 material_callback_2;
-u32 view_hook;
-PhysBackgroundWork *work;
-u8 pad_40[0x8];
-u32 lap_mask;
-u32 view_count_mask;
-u32 draw_area_mask;
-u32 multi_view;
-u32 underwater;
-u32 car;
-u32 view;
-u32 ord_entries_halved;
-u32 saved_ord_entries;
-u32 saved_ord_max;
-u8 grid_car_count;
-u8 pad_71[0x3];
-u32 start_board_active;
-u32 grid_mtxs;
-u32 grid_model;
-u32 board_model;
-u8 pad_84[0x4];
-u32 view_count;
-u32 view_lod;
-u8 pad_90[0xC];
-f32 anim_time_offset;
-u16 difficulty_mask;
-u8 pad_A2[0x56];
-} PhysBackground;
-
-
 void phys_find_obj_placed_objects(PhysObj *obj) {
     char buf[0x20];
     s16 result;
-    PhysBackgroundWork *state;
+    void *work;
     s32 i;
     CourseObject *entry;
     s16 j;
-    state = (PhysBackgroundWork *)current_background.work;
+    work = current_background.work;
     if ((obj->flags & 0x2000000ULL) != 0) {
         switch (background_index_by_course[stage_get_course_id()]) {
         case 1:
             switch (obj->type) {
             case 1:
-                result = state->placed_object_index;
+                result = ((BgMutWork *)work)->pod_object;
                 break;
             default:
                 result = -1;
@@ -1933,7 +1729,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
         case 13:
             switch (obj->type) {
             case 4:
-                result = state->placed_object_index;
+                result = ((BgCasWork *)work)->coin_object;
                 break;
             default:
                 result = -1;
@@ -1943,7 +1739,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
         case 6:
             switch (obj->type) {
             case 5:
-                result = (s16)state->marker_object_id;
+                result = ((BgLigWork *)work)->object_index;
                 break;
             default:
                 result = -1;

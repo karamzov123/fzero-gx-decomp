@@ -30,13 +30,13 @@ typedef struct {
 } BgRaiCube;
 
 /* the course object's work (BackgroundState.work): the floating objects and the grid cells they stand in */
-typedef struct RankingWork {
+typedef struct BgRaiWork {
     s32 count;
     s32 lap; /* of the car the progress follows */
     s32 next; /* the slot that starts to move next */
     u32 grid[20][20][40];
     BgRaiCube slots[400];
-} RankingWork;
+} BgRaiWork;
 
 typedef struct {
     u8 pad_0[0x118];
@@ -90,14 +90,14 @@ void bg_rai_load(void) {
 }
 
 void bg_rai_init(void) {
-    RankingWork *manager;
+    BgRaiWork *manager;
     s32 record_index;
     BgRaiCube *record;
     s32 x;
     s32 y;
     s32 z;
 
-    manager = (RankingWork *)current_background.work;
+    manager = current_background.work;
     manager->count = 0;
     /* The 400-record effect pool follows the 20-by-20-by-40 occupancy grid. */
     record = manager->slots;
@@ -127,7 +127,7 @@ void bg_rai_start(void) {
 }
 
 void bg_rai_update(void) {
-    RankingWork *data;
+    BgRaiWork *data;
     s32 count;
     s32 i;
     BgRaiCube *slot;
@@ -144,7 +144,7 @@ void bg_rai_update(void) {
     f64 damp;
     f32 spin_y, spin_z;
 
-    data = (RankingWork *)current_background.work;
+    data = current_background.work;
     background_update_common();
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
@@ -285,12 +285,12 @@ static inline void set_direction_z(BgRaiCube *record, f32 magnitude) {
 }
 
 s32 bg_rai_register_entry(s32 kind, CourseObject *object) {
-    RankingWork *work;
+    BgRaiWork *work;
     BgRaiCube *record;
     f32 magnitude;
     s32 axis;
 
-    work = (RankingWork *)current_background.work;
+    work = current_background.work;
     switch (kind) {
     case 0:
         if (object == 0) break;

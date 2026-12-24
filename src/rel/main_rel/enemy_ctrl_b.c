@@ -493,8 +493,8 @@ u8* efb_peek_get_blue_ptr(void);
 void efb_peek_read(void);
 void efb_peek_draw(void);
 
-extern void hud_draw_lap_time();
-extern void hud_draw_lap_count();
+extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
+extern void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count);
 
 /* names of the link states (retail code does not read this table) */
 char *hud_link_state_names[45] = {
@@ -1898,11 +1898,7 @@ void hud_start_lap_list_scroll(u8 value) {
 static const GXColor hud_lap_time_add_color = {0, 0, 0, 0};
 static const GXColor hud_lap_time_color = {0xFF, 0xFF, 0xFF, 0};
 
-void hud_draw_lap_time(pos_x, pos_y, view)
-u32 pos_x;
-u32 pos_y;
-u32 view;
-{
+void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view) {
 	HudLapTimeState *p = (HudLapTimeState *)((u8 *)&hud_lap_times + view * 12);
 	struct HudLapTimeRowParams out;
 	FontDrawPacket msg;
@@ -2102,12 +2098,7 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y) {
 /* fzgx:end hud_draw_split_dummy */
 
 /* fzgx:begin hud_draw_lap_count */
-void hud_draw_lap_count(x, y, lap, lap_count)
-s32 x;
-s32 y;
-s32 lap;
-s32 lap_count;
-{
+void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count) {
     s32 i;
     struct HudLapCountDigitImages digit_images = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
     FontDrawPacket packet;

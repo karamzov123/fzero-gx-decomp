@@ -15,7 +15,7 @@ extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *ta
 FixCamera fix_camera_pose;
 
 s32 bg_for_register_entry(s32 type, CourseObject *data) {
-    BgForWork *work = (BgForWork *)current_background.work;
+    BgForWork *work = current_background.work;
 
     switch (type) {
     case 0:

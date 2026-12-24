@@ -55,11 +55,7 @@ typedef struct {
 extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-#ifdef __MWERKS__
-extern void bg_san_set_creature_prev_pos(const f32 *pos, s32 index);
-#else
-extern void bg_san_set_creature_prev_pos(const f32 *pos, s16 index);
-#endif
+extern void bg_san_set_creature_prev_pos(const Vec3 *pos, s16 index);
 extern void bg_san_spawn_dust(void *pos, f32 scale);
 extern void render_claim_clear_color(GXColor color);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
@@ -96,13 +92,6 @@ typedef struct {
     f32 y;
     f32 z;
 } DrawMtxVec;
-
-
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} CreaturePosBits;
 
 
 typedef struct {
@@ -170,11 +159,7 @@ extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(void *center, f32 radius);
-#ifdef __MWERKS__
-extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s32);
-#else
-extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s16);
-#endif
+extern void bg_san_get_creature_prev_pos(Vec3 *, s16);
 extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_set_add_color_u8(const u32 *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
@@ -1088,7 +1073,7 @@ static inline Vec3 vec_zero(void)
 void background_init(void)
 {
     s16 index = current_background.index;
-    BackgroundWork *saved_work = current_background.work;
+    void *saved_work = current_background.work;
     u32 seed = current_background.rand_seed;
     u8 *matrices = current_background.grid_mtxs;
     void *saved_grid_model = current_background.grid_model;
@@ -1736,7 +1721,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     BackgroundState *state;
     u32 object_index;
     s32 texture_active;
-    s32 creature_count;
+    s16 creature_count;
     s32 light_active;
     struct AvModel *previous;
     s32 skinned_flags;
@@ -1758,8 +1743,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     SkeletonJoint * center_joint;
     void **light_table;
     u8 *color;
-    Vec3f creature_pos;
-    CreaturePosBits creature_prev_pos;
+    Vec3 creature_pos;
+    Vec3 creature_prev_pos;
     u32 sweep_normal[3];
     f32 draw_alpha;
     u32 lod_id;
@@ -1892,7 +1877,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 1.0f);
-                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
                     mathutil_mtxA_pop();
                 }
@@ -1907,7 +1892,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 0.4f);
-                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
                     mathutil_mtxA_pop();
                 }

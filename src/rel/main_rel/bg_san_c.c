@@ -17,13 +17,24 @@
 extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_init_common(void);
-extern void bg_por_init_ship_trails();
 extern u32 background_get_view_count_mask(void);
 extern s16 stage_get_course_id(void);
 extern s16 game_get_submode(void);
 extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
-extern void bg_por_draw_ship_trails(void *, f32);
+
+typedef struct BgPorTrailNode {
+    OrdTblNode node;
+    u32 view_count_mask;
+} BgPorTrailNode;
+
+void bg_por_init_ship_trails(BgPorWork *work);
+void bg_por_update_ship_trails(BgPorWork *work);
+void bg_por_queue_ship_trails(BgPorWork *work, u32 view_count_mask);
+void bg_por_update_ship_trail(BgPorShipTrail *trail);
+void bg_por_draw_ship_trails(OrdTblNode *node);
+void bg_por_draw_ship_trail(BgPorShipTrail *trail, u32 view_count_mask);
+f32 bg_por_nearest_view_dist(Vec3 *pos);
 
 // bg_por_load: empty in retail (single blr).
 void bg_por_load(void) {
@@ -32,11 +43,10 @@ void bg_por_load(void) {
 #include "rel/main_rel/bg_san.h"
 
 void bg_por_init(void) {
-    BackgroundWork *obj;
+    BgPorWork *work = current_background.work;
 
-    obj = current_background.work;
     background_init_common();
-    bg_por_init_ship_trails(obj);
+    bg_por_init_ship_trails(work);
 }
 
 #include "types.h"
@@ -44,7 +54,7 @@ void bg_por_init(void) {
 extern void camera_reset_viewport(s32 index);
 
 void bg_por_start(void) {
-    BgSanRainWork *work = (BgSanRainWork *)current_background.work;
+    BgPorWork *work = current_background.work;
     s32 index;
     s32 count = camera_get_view_count();
 
@@ -55,16 +65,14 @@ void bg_por_start(void) {
     }
 }
 
-
 extern void camera_reset_viewport(s32 index);
-extern void bg_por_update_ship_trails();
 
 void bg_por_update(void) {
     s32 count;
     s32 index;
-    BgSanRainWork *work;
+    BgPorWork *work;
 
-    work = (BgSanRainWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     count = camera_get_view_count();
     for (index = 0; index < count; index++) {
@@ -83,15 +91,13 @@ void bg_por_update(void) {
 void bg_por_exit(void) {
 }
 
-extern void bg_por_queue_ship_trails();
-
 // The draw handler.
 void bg_por_draw(void) {
     s32 view;
-    BgSanRainWork *work;
+    BgPorWork *work;
 
     view = camera_get_current_view();
-    work = (BgSanRainWork *)current_background.work;
+    work = current_background.work;
     bg_por_queue_ship_trails(work, background_get_view_count_mask());
     background_draw_common();
     if (stage_get_course_id() == 42) {
@@ -109,25 +115,8 @@ void bg_por_draw(void) {
 void bg_por_noop(void) {
 }
 
-typedef struct BgPorTrailPoint { Vec3 pos; f32 tex_t; } BgPorTrailPoint;
-typedef struct BgPorShipTrail {
-    CourseObject *src;
-    Vec3 pos;
-    s32 age;
-    f32 alpha;
-    s16 head;
-    f32 tex_t;
-    BgPorTrailPoint upper[128];
-    BgPorTrailPoint lower[128];
-} BgPorShipTrail;
-typedef struct Obj {
-    u8 pad[0x10];
-    s32 count;
-    BgPorShipTrail entries[1];
-} Obj;
-
-void bg_por_init_ship_trails(Obj *obj) {
-    BgPorShipTrail *e = obj->entries;
+void bg_por_init_ship_trails(BgPorWork *obj) {
+    BgPorShipTrail *e = obj->ships;
     if (camera_get_view_count() < 2) {
         f32 one;
         f32 zero;
@@ -135,18 +124,19 @@ void bg_por_init_ship_trails(Obj *obj) {
         s32 n;
         zero = 0.0f;
         one = 1.0f;
-        n = obj->count;
+        n = obj->ship_count;
         for (; n > 0; n--) {
             s32 i;
             BgPorTrailPoint *p;
-            s = e->src;
-            obj->entries[0].head = 0;
-            obj->entries[0].tex_t = zero;
-            for (i = 128, p = obj->entries[0].upper; i != 0; i--, p++) {
+            /* Retail resets the ribbon of the first ship every time, not that of `e`. */
+            s = e->ship;
+            obj->ships[0].ribbon.head = 0;
+            obj->ships[0].ribbon.tex_t = zero;
+            for (i = 128, p = obj->ships[0].ribbon.upper; i != 0; i--, p++) {
                 p->pos = s->pos;
                 p->tex_t = zero;
             }
-            for (i = 128, p = obj->entries[0].lower; i != 0; i--, p++) {
+            for (i = 128, p = obj->ships[0].ribbon.lower; i != 0; i--, p++) {
                 p->pos = s->pos;
                 p->tex_t = zero;
             }
@@ -158,98 +148,47 @@ void bg_por_init_ship_trails(Obj *obj) {
     }
 }
 
-typedef struct {
-    u8 view_move_sq[0x10];
-    s32 count;
-} BgPorShipTrailList;
-
-extern void bg_por_update_ship_trail();
-
 // Updates the ship trails.
-void bg_por_update_ship_trails(BgPorShipTrailList *context) {
-    u8 *entry;
+void bg_por_update_ship_trails(BgPorWork *work) {
+    BgPorShipTrail *trail;
     s32 count;
 
     if (camera_get_view_count() < 2) {
-        entry = (u8 *)context + 0x14;
-        for (count = context->count; count > 0; count -= 1, entry += 0x1020) {
-            bg_por_update_ship_trail(entry);
+        trail = work->ships;
+        for (count = work->ship_count; count > 0; count--, trail++) {
+            bg_por_update_ship_trail(trail);
         }
     }
 }
 
-typedef struct BgPorShipTrailHead {
-    u8 view_move_sq[0x10];
-    s32 count;
-    void *first_src;
-    u8 first_pos_to_upper[0x80c];
-    f32 lower_first_x;
-    f32 lower_first_y;
-    f32 lower_first_z;
-} BgPorShipTrailHead;
-
-typedef struct BgPorPosition {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgPorPosition;
-
-typedef struct BgPorTrailNode {
-    u8 next[0x4];
-    void (*drawFunc)(void);
-    u32 view_count_mask;
-} BgPorTrailNode;
-
-extern void *ord_tbl_get_entry_for_pos(BgPorPosition *position);
-extern void bg_por_draw_ship_trails(void *, f32);
+extern void *ord_tbl_get_entry_for_pos(Vec3 *position);
 
 // Builds a scaled position event when the object is active.
-void bg_por_queue_ship_trails(BgPorShipTrailHead *object, u32 view_count_mask) {
-    BgPorPosition position;
+void bg_por_queue_ship_trails(BgPorWork *object, u32 view_count_mask) {
+    Vec3 position;
     void *result;
     BgPorTrailNode *allocation;
 
-    if (camera_get_view_count() < 2 && object->count != 0) {
-        position.x = (((f32 *)object->first_src)[3] + object->lower_first_x) * 0.5f;
-        position.y = (((f32 *)object->first_src)[4] + object->lower_first_y) * 0.5f;
-        position.z = (((f32 *)object->first_src)[5] + object->lower_first_z) * 0.5f;
+    if (camera_get_view_count() < 2 && object->ship_count != 0) {
+        position.x = (object->ships[0].ship->pos.x + object->ships[0].ribbon.upper[127].pos.x) * 0.5f;
+        position.y = (object->ships[0].ship->pos.y + object->ships[0].ribbon.upper[127].pos.y) * 0.5f;
+        position.z = (object->ships[0].ship->pos.z + object->ships[0].ribbon.upper[127].pos.z) * 0.5f;
         mathutil_mtxA_from_mtxB();
         result = ord_tbl_get_entry_for_pos(&position);
         allocation = ord_tbl_alloc_node(sizeof(BgPorTrailNode));
         if (allocation != 0) {
-            allocation->drawFunc = (void (*)(void))bg_por_draw_ship_trails;
+            allocation->node.drawFunc = bg_por_draw_ship_trails;
             allocation->view_count_mask = view_count_mask;
             ord_tbl_insert_node(result, allocation);
         }
     }
 }
 
-
-typedef struct {
-    Vec3 pos;
-    f32 tex_t;
-} BgPorRibbonPoint;
-
-typedef struct {
-    s16 head;
-    f32 tex_t;
-    BgPorRibbonPoint upper[128];
-    BgPorRibbonPoint lower[128];
-} BgPorRibbon;
-
-typedef struct {
-    CourseObject *source;
-    Vec3 pos;
-    s32 age;
-    u8 pad_14[4];
-    BgPorRibbon trail;
-} BgPorShipEffect;
-
 #include "game/game_main.h"
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-void bg_por_update_ship_trail(BgPorShipEffect *effect) {
+void bg_por_update_ship_trail(BgPorShipTrail *effect) {
     BgPorRibbon *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
     CourseObject *source;
     BgPorRibbon *trail;
@@ -261,14 +200,14 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     f32 dx;
     f32 rise;
     s32 i;
-    BgPorRibbonPoint *upper;
-    BgPorRibbonPoint *lower;
+    BgPorTrailPoint *upper;
+    BgPorTrailPoint *lower;
 
     if (camera_get_view_count() >= 2) {
         return;
     }
-    source = effect->source;
-    trail = &effect->trail;
+    source = effect->ship;
+    trail = &effect->ribbon;
     if (game_frame_count & 1) {
         return;
     }
@@ -286,7 +225,7 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     dist += dz * dz;
     dist = mathutil_sqrt(dist);
     trail->head = (trail->head + 1) % 128;
-    slot = (BgPorRibbon *)((u8 *)trail + trail->head * sizeof(BgPorRibbonPoint));
+    slot = (BgPorRibbon *)((u8 *)trail + trail->head * sizeof(BgPorTrailPoint));
     mathutil_mtxA_from_translate(&source->pos);
     mathutil_mtxA_rotate_z(source->rot_z);
     mathutil_mtxA_rotate_y(source->rot_y);
@@ -322,54 +261,18 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     effect->pos = source->pos;
 }
 
-typedef struct BgPorTrailVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgPorTrailVec;
-BgPorTrailVec bg_por_last_car_pos[4];
-
-typedef struct BgPorTrailShipView {
-    u8 pad_0[0x4];
-    u32 mask;
-    u8 pad_8[0x4];
-    BgPorTrailVec pos;
-} BgPorTrailShipView;
-
-typedef struct BgPorTrailItem {
-    BgPorTrailShipView *obj;
-    u8 pad_4[0x10];
-    f32 alpha;
-    u8 pad_18[0x808];
-    BgPorTrailVec lower_first_pos;
-    u8 pad_82C[0x7F4];
-} BgPorTrailItem;
-
-typedef struct BgPorTrailWork {
-    u8 pad_0[0x10];
-    s32 count;
-    BgPorTrailItem items[1];
-} BgPorTrailWork;
-
-
-typedef struct BgPorTrailModelView {
-    u8 pad_0[0x24];
-    void *tex;
-} BgPorTrailModelView;
-
+Vec3 bg_por_last_car_pos[4];
 
 s32 bg_por_last_car = -1;
 #include "mathutil_data.h"
 
+extern void car_get_pos(s32, Vec3 *);
 extern s32 camera_is_live_course_shot(void);
-extern f32 bg_por_nearest_view_dist();
 extern s32 camera_is_free_active(void);
 extern u32 camera_get_current_view_flags(void);
-extern void car_get_pos(s32, BgPorTrailVec *);
 extern u32 car_get_flags(s32);
-extern u32 coli_get_draw_area_flags(BgPorTrailVec *, s32);
-extern u8 *car_get_progress(s32);
-extern void bg_por_draw_ship_trail();
+extern u32 coli_get_draw_area_flags(Vec3 *, s32);
+extern CarProgress *car_get_progress(s32);
 
 extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 extern u32 GXGetTexObjFmt(void *);
@@ -377,19 +280,18 @@ extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern u32 GXGetTexObjData(void *);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-/* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
-void bg_por_draw_ship_trails(void *node, f32 unused_value) {
-    BgPorTrailVec mid;
-    BgPorTrailVec b;
-    BgPorTrailVec a;
-    BgPorTrailVec pos;
-    BgPorTrailItem *item;
+void bg_por_draw_ship_trails(OrdTblNode *node) {
+    Vec3 mid;
+    Vec3 b;
+    Vec3 a;
+    Vec3 pos;
+    BgPorShipTrail *item;
     s32 count;
     u32 ctx;
     s32 car;
     u32 flags;
     void *tex;
-    BgPorTrailWork *group;
+    BgPorWork *group;
     f32 dist;
 
     if (camera_get_view_count() >= 2) {
@@ -397,9 +299,9 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
     }
 
     ctx = ((BgPorTrailNode *)node)->view_count_mask;
-    group = (BgPorTrailWork *)current_background.work;
-    item = group->items;
-    tex = ((BgPorTrailModelView *)effect_models->entries[EFFECT_MODEL_56].model)->tex;
+    group = current_background.work;
+    item = group->ships;
+    tex = effect_models->entries[EFFECT_MODEL_56].model->textureObjects;
 
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, 0);
@@ -419,9 +321,9 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
     gx_cache_set_num_chans(1);
     gx_cache_set_num_ind_stages(0);
 
-    for (count = group->count; count > 0; count--, item++) {
-        b = item->obj->pos;
-        a = item->lower_first_pos;
+    for (count = group->ship_count; count > 0; count--, item++) {
+        b = item->ship->pos;
+        a = item->ribbon.lower[0].pos;
         mid.x = 0.5f * (a.x + b.x);
         mid.y = 0.5f * (a.y + b.y);
         mid.z = 0.5f * (a.z + b.z);
@@ -465,7 +367,7 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
                 bg_por_last_car_pos[camera_get_current_view()] = pos;
             }
             flags = coli_get_draw_area_flags(&pos, -1);
-            cam = (CarProgress *)car_get_progress(car);
+            cam = car_get_progress(car);
             if (cam != NULL) {
                 s32 idx = cam->followed_sects[0];
                 if (idx >= 0) {
@@ -477,7 +379,7 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
             }
         }
 
-        if (flags & item->obj->mask) {
+        if (flags & item->ship->draw_area_mask) {
             bg_por_draw_ship_trail(item, ctx);
         } else if (game_get_submode() == 39) {
             bg_por_draw_ship_trail(item, ctx);
@@ -490,19 +392,6 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
 #include "dolphin/types.h"
 #include "dolphin/gx.h"
 
-#ifndef GAME_MAIN_REL_BG_SAN_TYPES_H
-#define GAME_MAIN_REL_BG_SAN_TYPES_H
-
-#ifndef GAME_MAIN_REL_SHARED_TYPES_H
-#define GAME_MAIN_REL_SHARED_TYPES_H
-
-#endif  // GAME_MAIN_REL_SHARED_TYPES_H
-
-#endif  // GAME_MAIN_REL_BG_SAN_TYPES_H
-
-/* end game/main_rel/bg_san_types.h */
-
-
 extern f32 mathutil_sin(s32);
 extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);
 #ifdef __MWERKS__
@@ -511,18 +400,6 @@ extern u32 mathutil_acos(f32);
 extern s16 mathutil_acos(f32);
 #endif
 extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);
-
-typedef struct BgPorDrawShipObject {
-    u8 pad_0[0x4];
-    u32 mask;
-    u8 pad_8[0x4];
-    Vec3 pos;
-    u8 pad_18[0x8];
-    f32 scale;
-} BgPorDrawShipObject;
-
-typedef struct BgPorTrailRingPoint { Vec3 pos; f32 tex_t; } BgPorTrailRingPoint;
-typedef struct BgPorTrailRing { s16 head; u8 pad_2[6]; BgPorTrailRingPoint upper[128]; BgPorTrailRingPoint lower[128]; } BgPorTrailRing;
 
 static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 x = a->y * b->z;
@@ -538,51 +415,43 @@ static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
 
 #include "dolphin/GXVert.h"
 
-typedef struct BgPorTrailDrawView {
-    BgPorDrawShipObject *obj;   /* 0x00 */
-    u8 pad_04[0x0C];
-    s32 age;                      /* 0x10 */
-    f32 alpha;                      /* 0x14 */
-    u8 trail[0x808];                /* 0x18 */
-} BgPorTrailDrawView;
-
-void bg_por_draw_ship_trail(BgPorTrailDrawView *ship_trail) {
-    BgPorTrailDrawView *self = ship_trail;
+void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
+    BgPorShipTrail *self = ship_trail;
     s32 v3_r2;
-    BgPorDrawShipObject *source;
-    u8 *trail;
+    CourseObject *source;
+    BgPorRibbon *trail;
     s32 i;
-    BgPorTrailRingPoint *lower_point;
+    BgPorTrailPoint *lower_point;
     f32 upper_t, upper_sine, lower_t, lower_sine;
     u8 alpha;
     s32 lower_alpha, lower_next;
     if (camera_get_view_count() < 2) {
-        trail = self->trail;
-        source = self->obj;
+        trail = &self->ribbon;
+        source = self->ship;
         if (self->age >= 128) {
             GXBegin(152, 0, 30);
             {
             Vec3 upper_to_view, upper_segment;
-            s32 upper_index = (*(s16 *)trail + 1) % 128;
+            s32 upper_index = (trail->head + 1) % 128;
             Vec3 upper_side = { 0.5f, 0.0f, 0.0f };
             Vec3 upper_cross, upper_offset, upper_view_pos;
-            BgPorTrailRingPoint *upper_point;
+            BgPorTrailPoint *upper_point;
             s32 next;
             for (i = 0; i < 15; i++) {
                 upper_t = i / 14.0f;
                 camera_get_view_pos(camera_get_current_view(), &upper_view_pos);
                 next = upper_index;
                 upper_index = (upper_index + 8) % 128;
-                upper_point = (BgPorTrailRingPoint *)(trail + (next << 4) + 8);
+                upper_point = &trail->upper[next];
                 psvec_sub(&upper_point->pos, &upper_view_pos, &upper_to_view);
-                psvec_sub(&upper_point->pos, &((BgPorTrailRing *)trail)->upper[upper_index].pos, &upper_segment);
+                psvec_sub(&upper_point->pos, &trail->upper[upper_index].pos, &upper_segment);
                 bg_por_vec_cross(&upper_to_view, &upper_segment, &upper_cross);
                 if (0.0 != upper_cross.x ||
                     0.0 != upper_cross.y ||
                     0.0 != upper_cross.z) {
                     mathutil_vec_set_len(&upper_cross, &upper_side, 0.5f);
                 }
-                psvec_scale(&upper_side, ((2.5 * source->scale) * (1.0 + upper_t)), &upper_offset);
+                psvec_scale(&upper_side, ((2.5 * source->scale.x) * (1.0 + upper_t)), &upper_offset);
                 upper_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&upper_to_view, &upper_segment))));
                 alpha = (upper_sine * (255.0f * mathutil_sin((32768.0f * upper_t))));
                 if (self->age < 248) {
@@ -602,7 +471,7 @@ void bg_por_draw_ship_trail(BgPorTrailDrawView *ship_trail) {
             GXBegin(152, 0, 30);
             {
             Vec3 lower_to_view, lower_segment;
-            s32 lower_index = (*(s16 *)trail + 1) % 128;
+            s32 lower_index = (trail->head + 1) % 128;
             Vec3 lower_side = { 0.5f, 0.0f, 0.0f };
             Vec3 lower_cross, lower_offset, lower_view_pos;
             for (v3_r2 = 0; v3_r2 < 15; v3_r2++) {
@@ -610,16 +479,16 @@ void bg_por_draw_ship_trail(BgPorTrailDrawView *ship_trail) {
                 camera_get_view_pos(camera_get_current_view(), &lower_view_pos);
                 lower_next = lower_index;
                 lower_index = (lower_index + 8) % 128;
-                lower_point = (BgPorTrailRingPoint *)((uintptr_t)trail + (lower_next << 4) + 2056);
+                lower_point = &trail->lower[lower_next];
                 psvec_sub(&lower_point->pos, &lower_view_pos, &lower_to_view);
-                psvec_sub(&lower_point->pos, (trail + (lower_index << 4) + 2056), &lower_segment);
+                psvec_sub(&lower_point->pos, &trail->lower[lower_index].pos, &lower_segment);
                 bg_por_vec_cross(&lower_to_view, &lower_segment, &lower_cross);
                 if (0.0 != lower_cross.x ||
                     0.0 != lower_cross.y ||
                     0.0 != lower_cross.z) {
                     mathutil_vec_set_len(&lower_cross, &lower_side, 0.5f);
                 }
-                psvec_scale(&lower_side, ((2.5 * source->scale) * (1.0 + lower_t)), &lower_offset);
+                psvec_scale(&lower_side, ((2.5 * source->scale.x) * (1.0 + lower_t)), &lower_offset);
                 lower_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&lower_to_view, &lower_segment))));
                 lower_alpha = (lower_sine * (255.0f * mathutil_sin((32768.0f * lower_t))));
                 if (self->age < 248) {
@@ -677,21 +546,14 @@ s32 bg_por_register_model(u32 kind, void *model) {
     return 0;
 }
 
-typedef struct {
-    u8 pad_0[0x14];
-    CourseObject *object;
-    u8 pad_18[0x1008];
-} BgPorShipEntry;
-
 int bg_por_register_entry(int kind, CourseObject *source) {
-    BackgroundWork *obj = current_background.work;
+    BgPorWork *work = current_background.work;
+
     switch (kind) {
     case 0:
-        if ((s32)obj->ship_count_or_motes_enabled < 20) {
-            BgPorShipEntry *entry = (BgPorShipEntry *)obj;
-            entry += obj->ship_count_or_motes_enabled;
-            entry->object = source;
-            obj->ship_count_or_motes_enabled += 1;
+        if (work->ship_count < 20) {
+            work->ships[work->ship_count].ship = source;
+            work->ship_count++;
         }
         break;
     default:

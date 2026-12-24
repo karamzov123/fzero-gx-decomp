@@ -110,7 +110,7 @@ void bg_aur_load(void) {
 }
 
 void bg_aur_init(void) {
-    BgAurWork *work = (BgAurWork *)current_background.work;
+    BgAurWork *work = current_background.work;
 
     work->spots.count = 0;
     work->elev_count = 0;
@@ -124,7 +124,7 @@ void bg_aur_start(void) {
 }
 
 void bg_aur_exit(void) {
-    BgAurWork *work = (BgAurWork *)current_background.work;
+    BgAurWork *work = current_background.work;
 
     bg_aur_exit_spot_lights(work);
     bg_aur_restore_elevator_objects(work);
@@ -134,7 +134,7 @@ void bg_aur_update(void) {
     BgAurWork *work;
     u32 result;
 
-    work = (BgAurWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     result = background_get_view_count_mask();
     bg_aur_update_spot_lights(work, result);
@@ -146,7 +146,7 @@ void bg_aur_draw(void) {
     BgAurWork *work;
     u32 result;
 
-    work = (BgAurWork *)current_background.work;
+    work = current_background.work;
     background_draw_common();
     result = background_get_view_count_mask();
     bg_aur_draw_spot_lights(work, result);
@@ -161,7 +161,7 @@ void bg_aur_update_sparks(void) {
     BgAurWork *work;
     s32 x;
 
-    work = (BgAurWork *)current_background.work;
+    work = current_background.work;
     if (game_get_submode() == 40) {
         return;
     }
@@ -843,7 +843,7 @@ s32 bg_aur_register_entry(s32 type, CourseObject *obj) {
     if (obj == NULL) {
         return 1;
     }
-    work = (BgAurWork *)current_background.work;
+    work = current_background.work;
     switch (type) {
     case 0:
         work->spots.lights[work->spots.count].flags |= 0x40000000;

@@ -16,6 +16,7 @@
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "psvec_set_xyz.h"
@@ -42,17 +43,6 @@ typedef struct LightObj {
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
-
-typedef struct StageInfo {
-    u8 pad_0[0x10];
-    u8 other_robs_pos[0xC];
-    Vec3 first_place_pos;
-    Vec3 second_place_pos;
-    Vec3 third_place_pos;
-    u8 pad_40[0xC];
-    CourseObject *place_objects[2];
-    CourseObject *third_place_object;
-} StageInfo;
 
 typedef struct WinningSubmode {
     char *name;
@@ -1384,20 +1374,20 @@ void winning_update_winner_rob(Rob *rob) {
 
 /* fzgx:begin set_winner_rank */
 void set_winner_rank(Rob *rob) {
-    StageInfo *info = (StageInfo *)current_background.work;
+    BgWinGxWork *info = current_background.work;
 
     switch (rob->winner) {
     case 0:
-        rob->pos = info->first_place_pos;
+        rob->pos = info->positions[2];
         break;
     case 1:
-        rob->pos = info->second_place_pos;
+        rob->pos = info->positions[3];
         break;
     case 2:
-        rob->pos = info->third_place_pos;
+        rob->pos = info->positions[4];
         break;
     default:
-        rob->pos = info->third_place_pos;
+        rob->pos = info->positions[4];
         rob->pos.x -= 1.0f;
         rob->pos.y -= 0.5f;
         break;
@@ -1407,24 +1397,24 @@ void set_winner_rank(Rob *rob) {
         case 4:
             switch (rob->winner) {
             case 0:
-                rob->pos.x = 1.0f + info->first_place_pos.x;
-                rob->pos.y = 0.5f + info->first_place_pos.y;
-                rob->pos.z = 1.5f + info->first_place_pos.z;
+                rob->pos.x = 1.0f + info->positions[2].x;
+                rob->pos.y = 0.5f + info->positions[2].y;
+                rob->pos.z = 1.5f + info->positions[2].z;
                 break;
             case 1:
-                rob->pos.x = 1.0f + info->second_place_pos.x;
-                rob->pos.y = 0.5f + info->second_place_pos.y;
-                rob->pos.z = 1.5f + info->second_place_pos.z;
+                rob->pos.x = 1.0f + info->positions[3].x;
+                rob->pos.y = 0.5f + info->positions[3].y;
+                rob->pos.z = 1.5f + info->positions[3].z;
                 break;
             case 2:
-                rob->pos.x = 1.0f + info->third_place_pos.x;
-                rob->pos.y = 0.5f + info->third_place_pos.y;
-                rob->pos.z = 1.5f + info->third_place_pos.z;
+                rob->pos.x = 1.0f + info->positions[4].x;
+                rob->pos.y = 0.5f + info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             default:
-                rob->pos.x = -0.9f + info->third_place_pos.x;
-                rob->pos.y = info->third_place_pos.y;
-                rob->pos.z = 1.5f + info->third_place_pos.z;
+                rob->pos.x = -0.9f + info->positions[4].x;
+                rob->pos.y = info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             }
             break;
@@ -1435,17 +1425,17 @@ void set_winner_rank(Rob *rob) {
 
             switch (rob->winner) {
             case 0:
-                rob->pos.x = 1.0f + info->first_place_pos.x;
-                rob->pos.y = info->first_place_pos.y;
-                rob->pos.z = 1.5f + info->first_place_pos.z;
+                rob->pos.x = 1.0f + info->positions[2].x;
+                rob->pos.y = info->positions[2].y;
+                rob->pos.z = 1.5f + info->positions[2].z;
                 break;
             case 1:
-                rob->pos.x = 1.0f + info->third_place_pos.x;
-                rob->pos.y = info->third_place_pos.y;
-                rob->pos.z = 1.5f + info->third_place_pos.z;
+                rob->pos.x = 1.0f + info->positions[4].x;
+                rob->pos.y = info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             }
-            info->third_place_object->pos = (Vec3){0.0f, 0.0f, 0.0f};
+            info->place_objects[2]->pos = (Vec3){0.0f, 0.0f, 0.0f};
             break;
         }
         info->place_objects[rob->winner]->pos = rob->pos;
@@ -1640,7 +1630,7 @@ void winning_load_other_robs(void) {
 void set_other_rob_pos(void *context) {
     Rob *rob = context;
     s16 n = rob->winner;
-    StageInfo *info = (StageInfo *)current_background.work;
+    BgWinGxWork *info = current_background.work;
 
     if (n < 8) {
         vec_set_xyz(&rob->pos, -1.5f + 0.5f * n, 0.0f, 0.0f);
@@ -1657,7 +1647,7 @@ void set_other_rob_pos(void *context) {
     if (n == 26 && winning_other_robs_have_trio == 0) {
         vec_set_xyz(&rob->pos, -2.0f, 0.0f, 0.0f);
     }
-    mathutil_mtxA_from_translate(info->other_robs_pos);
+    mathutil_mtxA_from_translate(&info->positions[1]);
     mathutil_mtxA_tf_point(&rob->pos, &rob->pos);
     rob->scale = 1.0f;
 }
