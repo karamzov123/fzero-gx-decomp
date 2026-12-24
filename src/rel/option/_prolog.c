@@ -1115,7 +1115,7 @@ void _prolog(void) {
 
 OptionScene option_scenes[VERSION_SELECT(10, 11, 10)] = {
     {"SMD_OPTION_MENU", {option_menu_init, option_menu_main, option_menu_exit}},
-    {"SMD_OPTION_SAVE_WAIT", {(void (*)(void))option_save_wait_init, (void (*)(void))option_save_wait_main, option_save_wait_exit}},
+    {"SMD_OPTION_SAVE_WAIT", {option_save_wait_init, option_save_wait_main, option_save_wait_exit}},
     {"SMD_OPTION_CTRL_MENU", {option_ctrl_menu_init, option_ctrl_menu_main, option_ctrl_menu_exit}},
     {"SMD_OPTION_CARD_MENU", {option_card_menu_init, option_card_menu_main, option_card_menu_exit}},
     {"SMD_OPTION_WIDE", {option_wide_init, option_wide_main, option_wide_exit}},
