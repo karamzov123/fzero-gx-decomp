@@ -671,7 +671,7 @@ void effect_draw_hboard_plane(EffectObject *effect);
 void effect_exit_hboard_plane(EffectObject *effect);
 void effect_draw_hboard_plane_impl(void *effect);
 void effect_draw_hboard_plane_distort_tex(void *effect);
-void effect_draw_hboard_plane_distort_ring(void *effect);
+void effect_draw_hboard_plane_distort_ring(EffectObject *effect);
 void effect_setup_hboard_plane_tev(void *distort_tex);
 void effect_init_car_water(EffectObject *obj);
 void effect_update_car_water(EffectObject *p);
@@ -4529,8 +4529,8 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
 /* fzgx:begin effect_draw_hboard_plane_distort_ring */
 #include "dolphin/GXVert.h"
 
-void effect_draw_hboard_plane_distort_ring(void *effect) {
-    EffectObject *self = (EffectObject *)effect;
+void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
+    EffectObject *self = effect;
     s32 inneralpha;
     void * obj;
  f32 radius, middle, outer;

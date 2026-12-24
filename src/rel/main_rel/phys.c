@@ -96,7 +96,7 @@ extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
-extern void phys_print_flags_at_obj(void *obj, Cb print);
+extern void phys_print_flags_at_obj(PhysObj *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern u32 game_rand_seed;
 extern void phys_set_obj_rot(PhysObj *base, const void *value);
@@ -2719,13 +2719,13 @@ static inline void phys_print_flags(PhysObj *obj, Cb print, const char **names) 
     }
 }
 
-void phys_print_flags_at_obj(void *obj, Cb print) {
+void phys_print_flags_at_obj(PhysObj *obj, Cb print) {
     Out out;
     s16 y;
     s16 x;
 
     mathutil_mtxA_from_mtxB(obj, print);
-    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)obj)->pos, &out.screen_x, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&obj->pos, &out.screen_x, get_perspective_tan());
     y = out.screen_y;
     x = out.screen_x;
     {

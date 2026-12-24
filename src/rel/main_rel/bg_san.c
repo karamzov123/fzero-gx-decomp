@@ -376,7 +376,7 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 void bg_san_draw_dust_particle(OrdTblNode *node) {
 	BackgroundQuad obj;
 	Vec3 pos;
-	uintptr_t handle;
+	void *handle;
 	BgSanDust *src;
 	AvModel *model;
 
@@ -395,10 +395,10 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
 	obj.color.a = 0xFF;
 	obj.flags |= 2;
 	obj.cull_radius = 2.0 * obj.half_size;
-	handle = (uintptr_t)model->textureObjects;
+	handle = model->textureObjects;
 	gx_cache_set_num_chans(0);
 	gx_cache_set_cull_mode(1);
-	gx_cache_load_tex_obj((void *)handle, 0);
+	gx_cache_load_tex_obj(handle, 0);
 	gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
 	gx_cache_set_tev_order(0, 0, 0, 0xff);
 	gx_cache_set_tev_swap_mode(0, 0, 0);

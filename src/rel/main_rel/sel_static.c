@@ -68,7 +68,7 @@ extern void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, 
 extern void sels_set_player_decision(s16, u32, u32);
 extern void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots);
 extern s32 sels_is_time_over(void);
-extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, void *);
+extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, PlayerWait *);
 #ifdef __MWERKS__
 #else
 #endif
@@ -206,8 +206,8 @@ s32 sels_update_machine_config(SelMachineConfig *ctx, void *main_manager, void *
 /* fzgx:end sels_update_machine_config */
 
 /* fzgx:begin sels_exit_machine_config */
-void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
-    SelMachineConfig *obj = (SelMachineConfig *)ctx;
+void sels_exit_machine_config(SelMachineConfig *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
+    SelMachineConfig *obj = ctx;
     s16 view_num;
 
     if ((*disp_event) != -1) {
@@ -1192,7 +1192,7 @@ int sels_start_rob_end_motion(PlayerWait *wait, void *rob_pair) {
 
 /* fzgx:begin sels_start_rob_decide_motion */
 
-void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, void *wait) {
+void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, PlayerWait *wait) {
     s16 index;
     void *motion_name;
     s16 i;
@@ -1221,12 +1221,12 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
     p = sels_decide_robs + (player << 3);
     ((DecideRobs *)p)->first = rob;
     ((DecideRobs *)p)->partner_robs = partners;
-    ((PlayerWait *)wait)->wait_test = (void *)sels_is_rob_motion_over;
-    ((PlayerWait *)wait)->wait_test_arg = (uintptr_t)rob;
-    ((PlayerWait *)wait)->wait_done = (void *)sels_start_rob_end_motion;
-    ((PlayerWait *)wait)->wait_done_arg = (uintptr_t)p;
-    ((PlayerWait *)wait)->waiting = 1;
-    ((PlayerWait *)wait)->wait_frames = 0;
+    wait->wait_test = (void *)sels_is_rob_motion_over;
+    wait->wait_test_arg = (uintptr_t)rob;
+    wait->wait_done = (void *)sels_start_rob_end_motion;
+    wait->wait_done_arg = (uintptr_t)p;
+    wait->waiting = 1;
+    wait->wait_frames = 0;
 }
 /* fzgx:end sels_start_rob_decide_motion */
 
