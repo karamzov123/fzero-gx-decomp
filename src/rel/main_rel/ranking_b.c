@@ -42,7 +42,7 @@ extern CreditLine staff_credit_lines_extra[];
 #endif
 
 typedef struct {
-    u8 pad_0[0x2];
+    s16 start; /* -1: drawn with the line before, -2: end of the page */
     s16 duration;
     s16 x;
     s16 y;
@@ -52,10 +52,6 @@ typedef struct {
     u32 style;
     GXColor color;
     const char *text;
-    s16 next_start_or_gap;
-    u8 pad_1E[0x2];
-    s16 next_x;
-    s16 next_y;
 } StaffRollLine;
 
 u8 staff_roll_style;
@@ -289,7 +285,7 @@ font_set_color(line->color);
             if ((s32)line->style != 6) font_printf_fit_width(284.0f-line->x, line->text);
             else font_printf(line->text);
         }
-        line = (StaffRollLine*)((u8*)line+0x1c);
+        line++;
     }
 #if VERSION == VERSION_PAL
     if (line->duration < staff_roll_progress * staff_roll_speed / 0.75f)
@@ -333,7 +329,7 @@ void StaffRollDispPage(void) {
     f32 elapsed;
     f32 remaining;
     line = staff_roll_lines;
-    while ((start = *(s16 *)line->pad_0) != -2) {
+    while ((start = line->start) != -2) {
         frame = staff_roll_progress;
         if (start <= frame && (end = start + line->duration) > frame) {
             x = line->x;
@@ -432,12 +428,12 @@ void StaffRollDispPage(void) {
                 }
                 font_set_alpha(alpha);
                 font_print(line->text);
-                x += line->next_x;
-                y += line->next_y;
-                line = (StaffRollLine *)((u8 *)line + 0x1C);
-            } while (*(s16 *)line->pad_0 == -1);
+                x += line[1].x;
+                y += line[1].y;
+                line++;
+            } while (line->start == -1);
         } else {
-            line = (StaffRollLine *)((u8 *)line + 0x1C);
+            line++;
         }
     }
     if (line->duration < staff_roll_progress) {

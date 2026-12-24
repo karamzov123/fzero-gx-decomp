@@ -85,7 +85,7 @@ void ArchiveSetCurrent(intptr_t value) {
 
 /* fzgx:begin archive_load */
 s32 archive_load(void *path) {
-    return ArchiveAllocARC( (char *)(void *)(path), 0);
+    return ArchiveAllocARC( (char *)path, 0);
 }
 /* fzgx:end archive_load */
 

@@ -650,7 +650,7 @@ void check_draw_tag_text(DisplayData *tag)
     mathutil_mtxA_from_mtx(tag->mtx);
     font_reset();
     font_set_type(5);
-    if (strcmp((void *)tag->text, (void *)("STAFF")) == 0) {
+    if (strcmp((void *)tag->text, "STAFF") == 0) {
         GXColor color = {0xFF, 0xFF, 0x10, 0xFF};
         font_set_color(color);
     }

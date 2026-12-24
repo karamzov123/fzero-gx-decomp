@@ -353,15 +353,6 @@ typedef struct {
 } SelBig;
 
 /* sel_unlock_magcard_car_cell */
-typedef struct {
-    u32 light_buf;  
-    u32 screen_states;  
-    s16 seen_card_mask;  
-    s16 cards_to_load;  
-    u8 stream_buffer_free_queued;  
-    u8 pad_D[0x3];
-    u32 vehicle_archive_size;  
-} SelBssBase;
 
 /* sel_init_custom_car_cells */
 typedef struct {

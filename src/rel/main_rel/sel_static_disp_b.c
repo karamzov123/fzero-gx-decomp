@@ -1373,7 +1373,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
         packet = sprite_default_packet;
         if (active_face == 0) {
             packet.image = 0x980A;
-            sprite_calc_pulse_colors(60, 0.85f, 50, (u8 *)&packet + 0x3C, (u8 *)&packet + 0x38);
+            sprite_calc_pulse_colors(60, 0.85f, 50, &packet.color_add, &packet.color);
         } else {
             packet.image = 0x9808;
         }

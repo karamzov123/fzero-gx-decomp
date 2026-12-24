@@ -45,9 +45,6 @@
 /* _prolog */
 
 /* _epilog */
-struct OptHandle {
-    uintptr_t manager;
-};
 
 /* _epilog */
 
@@ -266,7 +263,7 @@ extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
 #else
 extern void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
-#define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)((u8 *)(color), (name), (x), (y), (z), (w), (h))
+#define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)(color, (name), (x), (y), (z), (w), (h))
 #endif
 void sound_bgm_play_new(void *h, s32 track);
 extern void memcard_start_request(u8, u8, MemcardRequest *);

@@ -490,52 +490,52 @@ EmbProjection *sels_get_emb_projection(u8 slot);
 
 char sels_str_non[4] = "NON";
 
-u8 *sels_link_state_names[45] = {
-    (u8 *)&sels_str_non,
-    (u8 *)"MASTER RECV",
-    (u8 *)"MASTER SEND",
-    (u8 *)"SLAVE SEND",
-    (u8 *)"SLAVE RECV",
-    (u8 *)"INIT",
-    (u8 *)"TEST",
-    (u8 *)"TESTEND",
-    (u8 *)"SETUP",
-    (u8 *)"SETUP_DONE",
-    (u8 *)"SETUP_COUNTER",
-    (u8 *)"SETUP_CNT_DONE",
-    (u8 *)"UNLINK",
-    (u8 *)"COIN",
-    (u8 *)"ENTRY_WAIT",
-    (u8 *)"CHALLENGER",
-    (u8 *)"CHALLENGER_OK",
-    (u8 *)"ENTRY",
-    (u8 *)"ENTRY_OK",
-    (u8 *)"SINGLECHECK",
-    (u8 *)"SINGLECHECK_OK",
-    (u8 *)"COURSE",
-    (u8 *)"COURSE_OK",
-    (u8 *)"COURSE_DATA",
-    (u8 *)"COURSE_DATA_OK",
-    (u8 *)"MACHINE",
-    (u8 *)"MACHINE_OK",
-    (u8 *)"CONFIG",
-    (u8 *)"CONFIG_OK",
-    (u8 *)"COUNTERADJUST",
-    (u8 *)"LINKWAIT",
-    (u8 *)"LINKWAITOK",
-    (u8 *)"LINKSEL",
-    (u8 *)"LINKDELIVERYSTART",
-    (u8 *)"LINKDELIVERY",
-    (u8 *)"LINKDELIVERYOK",
-    (u8 *)"LINKSELOK",
-    (u8 *)"COURSEVIEW",
-    (u8 *)"COURSEVIEW_OK",
-    (u8 *)"LINKREQ",
-    (u8 *)"LINKSTANDBY",
-    (u8 *)"LINKOK",
-    (u8 *)"LINK",
-    (u8 *)"PAUSE",
-    (u8 *)"ERROR"
+char *sels_link_state_names[45] = {
+    sels_str_non,
+    "MASTER RECV",
+    "MASTER SEND",
+    "SLAVE SEND",
+    "SLAVE RECV",
+    "INIT",
+    "TEST",
+    "TESTEND",
+    "SETUP",
+    "SETUP_DONE",
+    "SETUP_COUNTER",
+    "SETUP_CNT_DONE",
+    "UNLINK",
+    "COIN",
+    "ENTRY_WAIT",
+    "CHALLENGER",
+    "CHALLENGER_OK",
+    "ENTRY",
+    "ENTRY_OK",
+    "SINGLECHECK",
+    "SINGLECHECK_OK",
+    "COURSE",
+    "COURSE_OK",
+    "COURSE_DATA",
+    "COURSE_DATA_OK",
+    "MACHINE",
+    "MACHINE_OK",
+    "CONFIG",
+    "CONFIG_OK",
+    "COUNTERADJUST",
+    "LINKWAIT",
+    "LINKWAITOK",
+    "LINKSEL",
+    "LINKDELIVERYSTART",
+    "LINKDELIVERY",
+    "LINKDELIVERYOK",
+    "LINKSELOK",
+    "COURSEVIEW",
+    "COURSEVIEW_OK",
+    "LINKREQ",
+    "LINKSTANDBY",
+    "LINKOK",
+    "LINK",
+    "PAUSE",
+    "ERROR"
 };
 
 char help_controller_disconnected_english[31] = "Controller %d is disconnected\n";
@@ -3412,7 +3412,7 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     s16 w;
     FontDrawPacket pkt;
 
-    data = (const char *)&sels_str_non;
+    data = sels_str_non;
     car = race_select.players[idx].car;
     order = sels_get_player_order(idx);
 
@@ -3470,7 +3470,7 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
 
 
 void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
-    const char *data = (const char *)&sels_str_non;
+    const char *data = sels_str_non;
     u8 t;
     s32 tx;
     s32 col;
@@ -5834,7 +5834,7 @@ void sels_free_emblem_car_models(void) {
             if (sels_emblem_car_models[slot]->emblem_models != 0) {
                 car_free_emblem_models((void *)sels_emblem_car_models[slot]);
             }
-            alloc_free_to_heap(__OSCurrHeap, (void *)((sels_emblem_car_models[slot])), (const char *)(sels_str_file_sel_static_disp), VERSION_SELECT(5438, 5481, 5412));
+            alloc_free_to_heap(__OSCurrHeap, (void *)((sels_emblem_car_models[slot])), sels_str_file_sel_static_disp, VERSION_SELECT(5438, 5481, 5412));
         }
         sels_emblem_car_models[slot] = 0;
     }
@@ -6725,7 +6725,7 @@ void sels_disp_course_difficulty(s16 course) {
     CourseDifficultyTable loc;
     u8 i;
 #if VERSION == VERSION_JPN
-    const char *data = (const char *)&sels_str_non;
+    const char *data = sels_str_non;
 #endif
     loc = sels_course_difficulty_stars;
     font_reset();

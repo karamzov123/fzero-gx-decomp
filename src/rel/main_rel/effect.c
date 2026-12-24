@@ -482,13 +482,6 @@ typedef struct HitmarkMtx {
 /* effect_draw_car_jump_ptcl */
 
 /* effect_draw_car_jump_ptcl */
-typedef struct JumpPtclQuad {
-f32 half_size;
-f32 cull_radius;
-f32 mtx[3][4];
-f32 flags;
-u8 r, g, b, a;
-} JumpPtclQuad;
 
 /* effect_init_hboard_plane_impl */
 typedef struct {

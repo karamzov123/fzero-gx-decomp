@@ -27,9 +27,6 @@ typedef struct {
     f32 rel_xpos;
 } Progress;
 
-typedef struct {
-    u32 flags;
-} DriverPad;
 
 typedef struct {
     u32 flags;

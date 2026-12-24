@@ -2991,7 +2991,7 @@ void font_test_draw(void) {
                     font_print((void *)buf);
                 }
                 if (i % cols == cols - 1) {
-                    font_print((void *)("\n"));
+                    font_print("\n");
                 }
             }
             {
@@ -3013,7 +3013,7 @@ void font_test_draw(void) {
         font_set_scale(1.0f, 1.0f);
         font_printf("%X\n", font->chars[viewer->cursor]);
         if (font->char_slots[viewer->cursor] == -1) {
-            font_print((void *)("is no load.\n"));
+            font_print("is no load.\n");
         } else {
             font_printf("aram:%d\n", font->char_slots[viewer->cursor]);
         }
@@ -3043,7 +3043,7 @@ void font_test_draw(void) {
                 font_print((void *)buf);
             }
             if (j % cols == cols - 1) {
-                font_print((void *)("\n"));
+                font_print("\n");
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};

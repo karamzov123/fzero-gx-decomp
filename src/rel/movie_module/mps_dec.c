@@ -254,7 +254,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     }
     end = (const u8 *)(words - 2) + ((bits + 7) >> 3);
     *count = end - (const u8 *)data;
-    if (MPS_ClassifyStartCode( (const u8 *)(const void *)(end)) == 0 && MPS_ClassifyStartCode( (const u8 *)(const void *)(end + 1)) == 0x40000) {
+    if (MPS_ClassifyStartCode( (const u8 *)end) == 0 && MPS_ClassifyStartCode( (const u8 *)(const void *)(end + 1)) == 0x40000) {
         (*count)++;
     }
 }
@@ -346,7 +346,7 @@ int MPS_DecHd(MpsHandle *handle, const u8 *data, int size, int *offset, int *fla
 
     while (size >= 4) {
         count = processed = 0;
-        kind = MPS_ClassifyStartCode( (const u8 *)(const void *)(data));
+        kind = MPS_ClassifyStartCode( (const u8 *)data);
         switch (kind) {
         case 0x10000:
             mps_parse_pack_header(&handle->pack_header, data, (u32 *)&count);

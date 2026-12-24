@@ -3945,7 +3945,7 @@ void phys_test_draw(void) {
     if (phys_etank_count != 0) {
         obj = phys_etank_objs;
     }
-    phys_test_draw_menu( (PhysDebugObj *)(void *)(obj));
+    phys_test_draw_menu( (PhysDebugObj *)obj);
 }
 
 /* fzgx-tu: phys_test_calc */
@@ -4228,14 +4228,14 @@ f=phys_vec_sq_len(&delta);
 if((2.0f+size)*(2.0f+size)>=f) {
 if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
 mem_util_copy(&facing,&car->ground_normal,12);
-mathutil_quat_from_two_vecs( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
+mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
 mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
 factor1=-3.0f*size;
 psvec_scale(&facing,factor1,&facing);
 } else {
 facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
-mathutil_quat_from_two_vecs( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
+mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
 mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
 factor2=-2.0f*size;

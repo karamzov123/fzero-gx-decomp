@@ -24,7 +24,6 @@
 #include "mathutil_vec_distance_sq.h"
 #include "game/rand.h"
 
-typedef struct { u32 dummy[8]; } MdlTexObj;
 
 extern u32 game_rand_seed;
 #include "game/game_main.h"

@@ -20,6 +20,29 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
+/* one of the 20 dust records (bg_san_init_dust clears them) */
+typedef struct BgSanDust {
+    Vec3 pos;
+    Vec3 vel;
+    f32 color_r;
+    f32 color_g;
+    f32 color_b;
+    f32 size;
+    s16 angle;
+    s16 angular_speed;
+    s16 life;
+} BgSanDust;
+
+/* current_background.work of the Sand Ocean courses, as far as the dust goes */
+typedef struct BgSanDustWork {
+    u8 pad_0[0x30];
+    BgSanDust dust[20];
+} BgSanDustWork;
+
+void bg_san_init_dust(BgSanDustWork *work);
+void bg_san_update_dust(BgSanDustWork *work);
+void bg_san_draw_dust(BgSanDustWork *work);
+
 void bg_san_init_flag(CourseFlag *flag, void *model);
 void bg_san_update_flag(CourseFlag *flag, void *model, s32 index);
 void bg_san_calc_flag_normals(CourseFlag *flag);
@@ -44,12 +67,8 @@ extern void screen_effect_set_image(u8, u8, void *);
 #endif
 extern void bg_san_init_sand_clouds(void *obj, s32 unused);
 extern void camera_reset_viewport(s32 index);
-struct BgSanDustEntry;
-extern void bg_san_draw_dust(struct BgSanDustEntry *base);
 struct BgSanSandCloudWork;
 extern void bg_san_update_sand_clouds(struct BgSanSandCloudWork *obj, u32 index);
-struct BgSanDustView;
-extern void bg_san_update_dust(struct BgSanDustView *obj);
 
 extern void phys_append_shadow_tev_stage(void *obj);
 #include "game/game_main.h"
@@ -70,7 +89,6 @@ void bg_san_load(void) {
 #include "rel/main_rel/bg_lig.h"
 #include "game/rand.h"
 
-extern void bg_san_init_dust(void *);
 extern u8 camera_get_2p_split_type(void);
 extern void screen_effect_set_distort_tex(void *obj);
 extern void screen_effect_free_all(void);
@@ -87,7 +105,7 @@ void bg_san_init(void) {
     obj->spot_light_count = 0;
     background_init_common();
     obj->cloud_brightness = (0.0f);
-    bg_san_init_dust(obj);
+    bg_san_init_dust((BgSanDustWork *)obj);
 
     if (obj->distort_texture != 0
         && (view_count == 1 || (view_count == 2 && camera_get_2p_split_type() == 1))) {
@@ -146,8 +164,6 @@ extern void screen_effect_set_image(u8, u8, void *);
 #endif
 extern void bg_san_init_sand_clouds(void *obj, s32 unused);
 extern void camera_reset_viewport(s32 index);
-struct BgSanDustEntry;
-extern void bg_san_draw_dust(struct BgSanDustEntry *base);
 extern void bg_san_init_sand_clouds();
 extern void camera_reset_viewport(s32 index);
 
@@ -184,7 +200,7 @@ void bg_san_update(void) {
         camera_reset_viewport(i);
     }
 
-    bg_san_update_dust((struct BgSanDustView *)obj);
+    bg_san_update_dust((BgSanDustWork *)obj);
     bg_san_update_spot_lights((BgSanWork *)obj, view_count_mask);
     if (((BgSanWork *)obj)->flag_model_a != 0) {
         bg_san_update_flag(&bg_san_flags[0], ((BgSanWork *)obj)->flag_model_a, 0);
@@ -230,7 +246,7 @@ void bg_san_draw(void) {
     BackgroundWork *obj = current_background.work;
     u32 value = background_get_view_count_mask();
     bg_san_draw_sand_clouds((BgSanCloudWork *)obj);
-    bg_san_draw_dust((struct BgSanDustEntry *)obj);
+    bg_san_draw_dust((BgSanDustWork *)obj);
     bg_san_draw_spot_lights((BgSanWork *)obj, value);
     background_draw_common();
 }
@@ -265,29 +281,13 @@ void bg_san_get_creature_prev_pos(Vec3Bits *dst, s16 index) {
 
 typedef Vec3 Vec;
 
-/* one of the 20 records of 0x30 bytes from current_background.work + 0x30 (bg_san_init_dust clears them) */
-typedef struct {
-    u8 pad_0[0x30];
-    f32 pos_x;
-    f32 pos_y;
-    f32 pos_z;
-    Vec vel;
-    f32 color_r;
-    f32 color_g;
-    f32 color_b;
-    f32 size;
-    s16 angle;
-    s16 angular_speed;
-    s16 life;
-} BgSanDust;
-
 extern u32 game_rand_seed;
 extern void mathutil_mtxA_from_rotate_y(s16);
 /* one step of the executable's random generator, game_rand_seed */
 void bg_san_spawn_dust(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;
     f32 speed = 3.0f * scale;
-    u8 *base = (u8 *)current_background.work;
+    BgSanDustWork *work = (BgSanDustWork *)current_background.work;
     BgSanDust *rec;
     s32 n = 0;
     s32 i = 0;
@@ -296,15 +296,15 @@ void bg_san_spawn_dust(Vec *pos, f32 scale) {
     while (n < 5) {
         /* retail keeps the unreachable branch this if/else leaves (b; b) */
         if (i < 20) {
-            rec = (BgSanDust *)(base + i * 0x30);
+            rec = &work->dust[i];
         } else {
             return;
         }
         if (rec->life <= 0) {
             t = 0.7 + 0.3 * (rand15() / 32767.0f);
-            rec->pos_x = pos->x;
-            rec->pos_y = pos->y;
-            rec->pos_z = pos->z;
+            rec->pos.x = pos->x;
+            rec->pos.y = pos->y;
+            rec->pos.z = pos->z;
             rec->color_r = 235.0f * t;
             rec->color_g = 80.0f * t;
             rec->color_b = 30.0f * t;
@@ -323,92 +323,68 @@ void bg_san_spawn_dust(Vec *pos, f32 scale) {
     }
 }
 
-void bg_san_init_dust(void *obj) {
-    memset((u8 *)obj + 0x30, 0, 0x3c0);
+void bg_san_init_dust(BgSanDustWork *work) {
+    memset(work->dust, 0, sizeof(work->dust));
 }
 
-typedef struct BgSanDustView {
-	u8 pad0[0x30];
-	f32 pos_x;
-	f32 pos_y;
-	f32 pos_z;
-	f32 vel_x;
-	f32 vel_y;
-	f32 vel_z;
-	f32 color_r;
-	f32 color_g;
-	f32 color_b;
-	f32 size;
-	s16 angle;
-	s16 angular_speed;
-	s16 life;
-} BgSanDustView;
 
 
 
-void bg_san_update_dust(BgSanDustView *obj) {
+void bg_san_update_dust(BgSanDustWork *work) {
 	s32 i;
 
 	for (i = 0; i < 0x14; i++) {
-		if (obj->life > 0) {
+		if (work->dust[i].life > 0) {
 			f64 t;
 
-			obj->vel_x *= 0.98;
-			obj->vel_y *= 0.98;
-			obj->vel_z *= 0.98;
-			obj->vel_y = obj->vel_y - 0.08f;
-			obj->pos_x = obj->pos_x + obj->vel_x;
-			obj->pos_y = obj->pos_y + obj->vel_y;
-			obj->pos_z = obj->pos_z + obj->vel_z;
-			obj->angle = obj->angle + obj->angular_speed;
-			obj->angular_speed *= 0.99;
-			t = 0.02 * (400.0f - obj->size);
-			obj->size = obj->size + t;
-			if (obj->life < 0x50) {
-				f32 t = obj->life / 80.0f;
+			work->dust[i].vel.x *= 0.98;
+			work->dust[i].vel.y *= 0.98;
+			work->dust[i].vel.z *= 0.98;
+			work->dust[i].vel.y = work->dust[i].vel.y - 0.08f;
+			work->dust[i].pos.x = work->dust[i].pos.x + work->dust[i].vel.x;
+			work->dust[i].pos.y = work->dust[i].pos.y + work->dust[i].vel.y;
+			work->dust[i].pos.z = work->dust[i].pos.z + work->dust[i].vel.z;
+			work->dust[i].angle = work->dust[i].angle + work->dust[i].angular_speed;
+			work->dust[i].angular_speed *= 0.99;
+			t = 0.02 * (400.0f - work->dust[i].size);
+			work->dust[i].size = work->dust[i].size + t;
+			if (work->dust[i].life < 0x50) {
+				f32 t = work->dust[i].life / 80.0f;
 
-				obj->color_r = obj->color_r * t;
-				obj->color_g = obj->color_g * t;
-				obj->color_b = obj->color_b * t;
+				work->dust[i].color_r = work->dust[i].color_r * t;
+				work->dust[i].color_g = work->dust[i].color_g * t;
+				work->dust[i].color_b = work->dust[i].color_b * t;
 			}
-			if (obj->life > 0) {
-				obj->life--;
+			if (work->dust[i].life > 0) {
+				work->dust[i].life--;
 			}
 		}
-		obj = (BgSanDustView *)((u8 *)obj + 0x30);
 	}
 }
 
-typedef struct BgSanDustEntry {
-    u8 pad0[0x24];
-    f32 size;
-    u8 pad28[0x4];
-    s16 life;
-    u8 pad2e[0x2];
-} BgSanDustEntry;
 
 struct BgSanDustNode;
 typedef struct {
     u8 pad0[0x4];
     void (*callback)(struct BgSanDustNode *);
-    BgSanDustEntry *entry;
+    BgSanDust *entry;
 } BgSanDustDrawNode;
 
 
 
-extern void *ord_tbl_get_entry_for_pos(BgSanDustEntry *entry);
+extern void *ord_tbl_get_entry_for_pos(BgSanDust *entry);
 extern void bg_san_draw_dust_particle(struct BgSanDustNode *);
 
-void bg_san_draw_dust(BgSanDustEntry *base) {
+void bg_san_draw_dust(BgSanDustWork *work) {
     void *data;
-    BgSanDustEntry *entry;
+    BgSanDust *entry;
     s32 i;
     BgSanDustDrawNode *event;
 
     mathutil_mtxA_from_mtxB();
 
     for (i = 0; i < 0x14; i++) {
-        entry = base + i + 1;
+        entry = &work->dust[i];
         if (entry->life > 0 &&
             test_sphere_in_frustum(entry, 0.70710677f * entry->size)) {
             data = ord_tbl_get_entry_for_pos(entry);
@@ -424,18 +400,10 @@ void bg_san_draw_dust(BgSanDustEntry *base) {
 
 #include "rel/main_rel/background.h"
 
-typedef struct {
-	u8 pad_0[0x18];
-	f32 r;
-	f32 g;
-	f32 b;
-	f32 size;
-	s16 angle;
-} BgSanDustSource;
 
 typedef struct BgSanDustNode {
 	u8 pad_0[8];
-	BgSanDustSource *source;
+	BgSanDust *source;
 } BgSanDustNode;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
@@ -451,7 +419,7 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 	BackgroundQuad obj;
 	u32 stackbuf[3];
 	uintptr_t handle;
-	BgSanDustSource *src;
+	BgSanDust *src;
 	u32 *model_words;
 
 	src = node->source;
@@ -463,9 +431,9 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 	memset(&obj, 0, 0x40);
 	mathutil_mtxA_to_mtx(obj.mtx);
 	obj.half_size = 0.70710677f * src->size;
-	obj.color.bytes[0] = scale_to_byte((u8)src->r, 1.0f);
-	obj.color.bytes[1] = scale_to_byte((u8)src->g, 1.0f);
-	obj.color.bytes[2] = scale_to_byte((u8)src->b, 1.0f);
+	obj.color.bytes[0] = scale_to_byte((u8)src->color_r, 1.0f);
+	obj.color.bytes[1] = scale_to_byte((u8)src->color_g, 1.0f);
+	obj.color.bytes[2] = scale_to_byte((u8)src->color_b, 1.0f);
 	obj.color.bytes[3] = 0xFF;
 	obj.flags |= 2;
 	obj.cull_radius = 2.0 * obj.half_size;

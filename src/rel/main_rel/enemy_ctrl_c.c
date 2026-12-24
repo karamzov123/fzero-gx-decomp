@@ -33,17 +33,6 @@ typedef double f64;
 typedef signed char s8;
 
 /* efb_peek_read */
-struct EfbPeekView {
-    u8 pad_0[0x4];
-    u16 x;
-    u16 y;
-    u16 screen_y;
-    u8 pad_A[0x16];
-    u8 alpha;
-    u8 red;
-    u8 green;
-    u8 blue;
-};
 
 extern void GXPeekZ(u16 x, u16 y, u32* z);
 extern void GXPokeAlphaRead(u32 mode);

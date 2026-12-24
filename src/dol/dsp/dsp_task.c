@@ -48,13 +48,13 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
     case 0xDCD10000:
         __DSP_curr_task->state = 1;
         if (__DSP_curr_task->init_cb) {
-            (*(__DSP_curr_task->init_cb))((void *)(__DSP_curr_task));
+            (*(__DSP_curr_task->init_cb))(__DSP_curr_task);
         }
         break;
     case 0xDCD10001:
         __DSP_curr_task->state = 1;
         if (__DSP_curr_task->res_cb) {
-            (*(__DSP_curr_task->res_cb))((void *)(__DSP_curr_task));
+            (*(__DSP_curr_task->res_cb))(__DSP_curr_task);
         }
         break;
     case 0xDCD10002:
@@ -66,7 +66,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
                 dsp_asserted_task = 0;
                 dsp_asserted_task_pending = 0;
                 if (__DSP_curr_task->res_cb) {
-                    (*(__DSP_curr_task->res_cb))((void *)(__DSP_curr_task));
+                    (*(__DSP_curr_task->res_cb))(__DSP_curr_task);
                 }
                 break;
             } else {
@@ -87,7 +87,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
                 while (DSPCheckMailToDSP())
                     ;
                 if (__DSP_curr_task->res_cb) {
-                    (*(__DSP_curr_task->res_cb))((void *)(__DSP_curr_task));
+                    (*(__DSP_curr_task->res_cb))(__DSP_curr_task);
                 }
             } else {
                 DSPSendMailToDSP(0xCDD10001);
@@ -109,7 +109,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
     case 0xDCD10003:
         if (dsp_asserted_task_pending) {
             if (__DSP_curr_task->done_cb) {
-                (*(__DSP_curr_task->done_cb))((void *)(__DSP_curr_task));
+                (*(__DSP_curr_task->done_cb))(__DSP_curr_task);
             }
             DSPSendMailToDSP(0xCDD10001);
             while (DSPCheckMailToDSP())
@@ -124,7 +124,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
         if (__DSP_curr_task->next == 0) {
             if (__DSP_curr_task == __DSP_first_task) {
                 if (__DSP_curr_task->done_cb) {
-                    (*(__DSP_curr_task->done_cb))((void *)(__DSP_curr_task));
+                    (*(__DSP_curr_task->done_cb))(__DSP_curr_task);
                 }
                 DSPSendMailToDSP(0xCDD10002);
                 while (DSPCheckMailToDSP())
@@ -133,7 +133,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
                 __DSP_remove_task(__DSP_curr_task);
             } else {
                 if (__DSP_curr_task->done_cb) {
-                    (*(__DSP_curr_task->done_cb))((void *)(__DSP_curr_task));
+                    (*(__DSP_curr_task->done_cb))(__DSP_curr_task);
                 }
                 DSPSendMailToDSP(0xCDD10001);
                 while (DSPCheckMailToDSP())
@@ -145,7 +145,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
             }
         } else {
             if (__DSP_curr_task->done_cb) {
-                (*(__DSP_curr_task->done_cb))((void *)(__DSP_curr_task));
+                (*(__DSP_curr_task->done_cb))(__DSP_curr_task);
             }
             DSPSendMailToDSP(0xCDD10001);
             while (DSPCheckMailToDSP())
@@ -158,7 +158,7 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
         break;
     case 0xDCD10004:
         if (__DSP_curr_task->req_cb) {
-            (*(__DSP_curr_task->req_cb))((void *)(__DSP_curr_task));
+            (*(__DSP_curr_task->req_cb))(__DSP_curr_task);
         }
         break;
     default:

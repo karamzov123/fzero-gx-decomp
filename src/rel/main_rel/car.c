@@ -2232,7 +2232,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
         mem_util_copy(&info, &info_init, 0x20);
         info.id = id;
         car_get_file_name(id, name, use_common_name);
-        sprintf((void *)path, (void *)((char *)(((u8 *)car_str_fmt_e_arc))), name);
+        sprintf((void *)path, car_str_fmt_e_arc, name);
     } else {
         CarArcEntry info_init;
         mem_util_set((void *)&info_init, 0, 0x20);
@@ -2241,18 +2241,18 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
         mem_util_copy(&info, &info_init, 0x20);
         info.id = id;
         car_get_file_name(id, name, use_common_name);
-        sprintf((void *)path, (void *)((char *)(((u8 *)car_str_fmt_p_arc))), name);
+        sprintf((void *)path, car_str_fmt_p_arc, name);
     }
     result = archive_load(path);
     if (car_common_textures == 0) {
-        archive_change_dir((void *)(((u8 *)car_str_vehicle_dir)));
+        archive_change_dir(car_str_vehicle_dir);
         car_common_textures = archive_load_tpl(((u8 *)car_str_common_tex_file));
-        archive_change_dir((void *)(((u8 *)car_str_parent_dir)));
+        archive_change_dir(car_str_parent_dir);
     }
     archive_set_enabled(1);
-    archive_change_dir((void *)(((u8 *)car_str_vehicle_dir)));
+    archive_change_dir(car_str_vehicle_dir);
     car_load_data((void *)&info, (void *)car, 0);
-    archive_change_dir((void *)(((u8 *)car_str_parent_dir)));
+    archive_change_dir(car_str_parent_dir);
     archive_set_enabled(0);
     return result;
 }
@@ -2290,18 +2290,18 @@ void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
         if ((mask & (1 << j)) && q[0] == 0) {
             if (i != 0) {
                 strcpy(name, tbl[off]);
-                sprintf(buf, (char *)(((u8 *)car_str_fmt_lod_emb_tpl)), name, j + 1);
+                sprintf(buf, car_str_fmt_lod_emb_tpl, name, j + 1);
             } else {
                 strcpy(name, tbl[off]);
-                sprintf(buf, (char *)(((u8 *)car_str_fmt_emb_tpl)), name);
+                sprintf(buf, car_str_fmt_emb_tpl, name);
             }
             q[1] = archive_load_tpl(buf);
             if (i != 0) {
                 strcpy(name, tbl[off]);
-                sprintf(buf, (char *)(((u8 *)car_str_fmt_lod_emb_gma)), name, j + 1);
+                sprintf(buf, car_str_fmt_lod_emb_gma, name, j + 1);
             } else {
                 strcpy(name, tbl[off]);
-                sprintf(buf, (char *)(((u8 *)car_str_fmt_emb_gma)), name);
+                sprintf(buf, car_str_fmt_emb_gma, name);
             }
             q[0] = archive_load_gma(buf, q[1]);
         }
@@ -2368,13 +2368,13 @@ void car_set_color(Car *car, s16 from, s16 to) {
         return;
     }
     flag = 0;
-    av_file_change_dir((char *)(((u8 *)car_str_vehicle_dir)));
+    av_file_change_dir(car_str_vehicle_dir);
     if (car->flags & 0x100000) {
         flag = 1;
     }
     av_file_change_dir(car_get_file_name(car->kind, buf, flag));
     model = mdlload_texture_list(car_get_tex_file_name(car->kind, buf, to, flag));
-    av_file_change_dir((char *)(((u8 *)car_str_two_dirs_up)));
+    av_file_change_dir(car_str_two_dirs_up);
     car->tex_size = av_disp_calc_tex_size((void *)model);
     a = av_load_get_texture_data((void *)model->file, 0);
     mem_util_copy((void *)(av_load_get_texture_data((void *)car->tex[from]->file, 0)), (void *)a, car->tex_size);
@@ -2597,7 +2597,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
                 flag = 1;
             }
             car_get_file_name(work[i].id, name, flag);
-            sprintf(path, (char *)(car_str_fmt_e_arc), name);
+            sprintf(path, car_str_fmt_e_arc, name);
             car_records[i].archive_id = archive_load(path);
         }
     }
@@ -2636,7 +2636,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
                 flag = 1;
             }
             car_get_file_name(work[i].id, name2, flag);
-            sprintf(path2, (char *)(car_str_fmt_p_arc), name2);
+            sprintf(path2, car_str_fmt_p_arc, name2);
             car_records[i].archive_id = archive_load(path2);
         }
     }
@@ -3853,18 +3853,18 @@ void car_free_bodies(void) {
     CarBody *car;
     u32 j;
     u32 t;
-    ((s8 *)(((u8 *)car_pending_port_cars)))[0] = -1;
-    ((s8 *)(((u8 *)car_pending_camera_cars)))[0] = -1;
-    ((s8 *)(((u8 *)car_port_car_indexes)))[0] = -1;
-    ((s8 *)(((u8 *)car_pending_port_cars)))[1] = -1;
-    ((s8 *)(((u8 *)car_pending_camera_cars)))[1] = -1;
-    ((s8 *)(((u8 *)car_port_car_indexes)))[1] = -1;
-    ((s8 *)(((u8 *)car_pending_port_cars)))[2] = -1;
-    ((s8 *)(((u8 *)car_pending_camera_cars)))[2] = -1;
-    ((s8 *)(((u8 *)car_port_car_indexes)))[2] = -1;
-    ((s8 *)(((u8 *)car_pending_port_cars)))[3] = -1;
-    ((s8 *)(((u8 *)car_pending_camera_cars)))[3] = -1;
-    ((s8 *)(((u8 *)car_port_car_indexes)))[3] = -1;
+    (car_pending_port_cars)[0] = -1;
+    (car_pending_camera_cars)[0] = -1;
+    (car_port_car_indexes)[0] = -1;
+    (car_pending_port_cars)[1] = -1;
+    (car_pending_camera_cars)[1] = -1;
+    (car_port_car_indexes)[1] = -1;
+    (car_pending_port_cars)[2] = -1;
+    (car_pending_camera_cars)[2] = -1;
+    (car_port_car_indexes)[2] = -1;
+    (car_pending_port_cars)[3] = -1;
+    (car_pending_camera_cars)[3] = -1;
+    (car_port_car_indexes)[3] = -1;
     car = car_bodies;
     for (i = 0; i < car_body_count; i++, car++) {
         if (car->cpu_driver != 0) {
@@ -4811,7 +4811,7 @@ void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int 
         if (n > lim - 1) {
             break;
         }
-        if (((u8 *)strstr((void *)((*((k) + tab->entries)).name), (void *)((u8 *)"pos_"))) != (u8 *)tab->entries[k].name) {
+        if (((u8 *)strstr((void *)((*((k) + tab->entries)).name), "pos_")) != (u8 *)tab->entries[k].name) {
             row = self->lods[lod].models;
             p = row[k];
             if (p == 0) {
@@ -8043,7 +8043,7 @@ void render_view_free_image(RenderView *view) {
     av_frame_wait_draw_done();
     av_frame_show_buffer();
     if (view->image != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, view->image, (const char *)(car_str_file), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
+        alloc_free_to_heap(__OSCurrHeap, view->image, car_str_file, VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
         view->image = NULL;
     }
 }
@@ -8482,7 +8482,7 @@ void car_coarsen_lod(Car *car, s32 *value, s32 row) {
 /* fzgx:begin car_load_story_model */
 void car_load_story_model(void) {
     if (car_story_models.texture == NULL) {
-        car_story_models.texture = archive_load_tpl((u8 *)"init/storymdl.tpl");
+        car_story_models.texture = archive_load_tpl("init/storymdl.tpl");
         car_story_models.list = (CarList *)archive_load_gma("init/storymdl.gma", car_story_models.texture);
     }
 }

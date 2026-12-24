@@ -39,11 +39,6 @@ typedef struct TmpMtx {
     u8 data[56];
 } TmpMtx;
 
-typedef struct MotionTrack {
-    u16 count;
-    u16 pad_2;
-    MotionKey keys[1];
-} MotionTrack;
 
 /* One joint of a motion: a bit for each track that follows. */
 typedef struct MotionJoint {

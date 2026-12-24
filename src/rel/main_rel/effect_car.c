@@ -2997,7 +2997,7 @@ void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     missile.vel.z = (f64)((f64)(missile.vel.z) + (f64)(jitter_z));
     dir_len = 1.0f;
     dir_len *= CLAMP(missile.scale / 3.0f, 1.0f, 5.0f);
-    mathutil_vec_set_len(dir_len, (void *)(dir), (void *)(dir));
+    mathutil_vec_set_len(dir_len, dir, dir);
     missile.vel.x = (missile.vel.x + dir->x);
     missile.vel.y = (missile.vel.y + dir->y);
     missile.vel.z = (missile.vel.z + dir->z);

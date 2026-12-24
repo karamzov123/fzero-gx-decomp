@@ -24,28 +24,35 @@ extern void bg_cas_update_coins(void);
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-typedef struct BgCasDiceViews {
-    u8 pad0[0x104];
-    u32 scissor_left;
-    u8 pad1[0xC];
-    u32 scissor_top;
-    u8 pad2[0xC];
-    u32 scissor_width;
-    u8 pad3[0xC];
-    u32 scissor_height;
-    u8 pad4[0xC];
-    u32 divided_width;
-    u8 pad5[0xC];
-    u32 divided_height;
-    u8 pad6[0xC];
+typedef struct {
+    u32 flags;
+    u32 draw_area_mask;
+    u32 unused_word;
+    Vec3 pos;
+    s16 rot_x, rot_y, rot_z;
+    s16 pad1e;
+    Vec3 scale;
+} DrawRecord;
+
+/* the dice of Casino Palace, with one entry per view for the refraction texture */
+typedef struct BgCasDice {
+    u8 count;
+    u8 pad1[3];
+    DrawRecord *records[16];
+    f32 view_mtx[4][12];
+    u32 scissor_left[4];
+    u32 scissor_top[4];
+    u32 scissor_width[4];
+    u32 scissor_height[4];
+    u32 divided_width[4];
+    u32 divided_height[4];
     f32 view_size_divisor;
-} BgCasDiceViews;
+    u32 effect_slot;
+} BgCasDice;
 
 typedef struct BgCasWork {
     u8 pad0[4];
-    u8 dice_count;
-    u8 pad5[0x163];
-    f32 view_size_divisor;
+    BgCasDice dice;
 } BgCasWork;
 
 void bg_cas_init_dice_views(BgCasWork *work);
@@ -147,15 +154,13 @@ void bg_cas_noop(void) {
 
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
 void bg_cas_init_dice_views(BgCasWork *work) {
-    BgCasDiceViews *view;
-    u8 *mtx_ptr;
     f32 unit;
     u32 x;
     u32 width;
     u32 y;
     u32 height;
     s32 i;
-    BgCasDiceViews *views;
+    BgCasDice *dice;
     s16 center_x;
     s16 center_y;
     f32 x_ratio;
@@ -173,24 +178,22 @@ void bg_cas_init_dice_views(BgCasWork *work) {
     u32 scaled_height;
 
     view_count = camera_get_view_count();
-    views = (BgCasDiceViews *)((u8 *)work + 4);
+    dice = &work->dice;
     unit = 1.0f;
-    work->dice_count = 0;
-    work->view_size_divisor = unit;
+    work->dice.count = 0;
+    work->dice.view_size_divisor = unit;
     i = 0;
-    view = views;
-    mtx_ptr = (u8 *)views;
     while (i < view_count) {
         camera_setup_view(i);
-        GXGetScissor(&view->scissor_left, &view->scissor_top, &view->scissor_width, &view->scissor_height);
-        scaled_width = (view->scissor_width / views->view_size_divisor);
-        view->divided_width = scaled_width;
-        scaled_height = (view->scissor_height / views->view_size_divisor);
-        view->divided_height = scaled_height;
-        width = view->scissor_width;
-        height = view->scissor_height;
-        x = view->scissor_left;
-        y = view->scissor_top;
+        GXGetScissor(&dice->scissor_left[i], &dice->scissor_top[i], &dice->scissor_width[i], &dice->scissor_height[i]);
+        scaled_width = (dice->scissor_width[i] / dice->view_size_divisor);
+        dice->divided_width[i] = scaled_width;
+        scaled_height = (dice->scissor_height[i] / dice->view_size_divisor);
+        dice->divided_height[i] = scaled_height;
+        width = dice->scissor_width[i];
+        height = dice->scissor_height[i];
+        x = dice->scissor_left[i];
+        y = dice->scissor_top[i];
         center_x = (x + (width >> 1));
         center_y = (y + (height >> 1));
         x_ratio = ((f32)(s16)x / center_x);
@@ -200,10 +203,8 @@ void bg_cas_init_dice_views(BgCasWork *work) {
         get_perspective(&fovy, &aspect, &near_z, &far_z);
         ndc_height = ((((f32)(s16)(y + height) / center_y) - unit) - top);
         ndc_width = ((((f32)(s16)(x + width) / center_x) - unit) - left);
-        C_MTXLightPerspective((f32 *)(((0x44) + mtx_ptr)), fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
+        C_MTXLightPerspective(dice->view_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
         camera_reset_viewport(i);
-        view = (BgCasDiceViews *)((u8 *)view + 4);
-        mtx_ptr += 0x30;
         i++;
     }
 }
@@ -222,24 +223,6 @@ extern void mathutil_mtxA_project_to_ndc(Vec3 *, NdcPos *, f32);
 extern void mathutil_mtxA_mult_left(void *);
 #include "mathutil_vec_distance_sq.h"
 
-typedef struct {
-    u32 flags;
-    u32 draw_area_mask;
-    u32 unused_word;
-    Vec3 pos;
-    s16 rot_x, rot_y, rot_z;
-    s16 pad1e;
-    Vec3 scale;
-} DrawRecord;
-
-typedef struct {
-    u8 count;
-    u8 pad1[3];
-    DrawRecord *records[16];
-    f32 matrix[4][12];
-    u8 pad104[0x64];
-    u32 effect_slot;
-} BgCasDiceList;
 
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
@@ -254,7 +237,7 @@ void bg_cas_draw_dice(void) {
     BackgroundWork *obj;
     u8 none_near;
     s32 count;
-    BgCasDiceList *list;
+    BgCasDice *list;
     s32 j;
     DrawRecord *record;
     DrawRecord *draw_record;
@@ -266,7 +249,7 @@ void bg_cas_draw_dice(void) {
     s32 k;
 
     obj = current_background.work;
-    list = (BgCasDiceList *)((u8 *)obj + 4);
+    list = &((BgCasWork *)obj)->dice;
     camera_get_current_view();
     if (list->count == 0)
         return;
@@ -343,7 +326,7 @@ done:
                     mathutil_mtxA_to_mtx(matrix);
                     mathutil_mtxA_pop();
                     mathutil_mtxA_mult_left(matrix);
-                    mathutil_mtxA_mult_left((list->matrix[i]));
+                    mathutil_mtxA_mult_left((list->view_mtx[i]));
                     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
