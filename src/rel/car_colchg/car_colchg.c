@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/render_view.h"
@@ -40,12 +41,6 @@ typedef struct ColchgSelect {
 } ColchgSelect;
 
 
-typedef struct CarEntry {
-    s16 id;
-    u8 pad_2[0x2];
-    u32 lod_mask;
-    u8 pad_8[0x18];
-} CarEntry;
 
 
 
@@ -96,8 +91,8 @@ extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(LightObj *, int);
 extern void light_set_mask(int);
-extern void car_init_load_entry(s8, CarEntry *);
-extern void car_load_array(void *, CarEntry *, s8);
+extern void car_init_load_entry(s8, CarLoadEntry *);
+extern void car_load_array(void *, CarLoadEntry *, s8);
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
@@ -759,13 +754,13 @@ void light_calc(void) {
 
 /* fzgx:begin colchg_load_cars */
 void colchg_load_cars(void) {
-    CarEntry entries[0x29];
+    CarLoadEntry entries[0x29];
     s8 i;
 
     for (i = 0; i < 0x29; i++) {
         car_init_load_entry(i, &entries[i]);
         entries[i].lod_mask = 1;
-        entries[i].id = i;
+        entries[i].index = i;
     }
     car_load_array(colchg_cars, entries, 0x29);
 }

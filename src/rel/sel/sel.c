@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/emb_projection.h"
 #include "game/rob.h"
 #include "game/machine_record.h"
@@ -455,14 +456,6 @@ typedef struct {
 } SelCardScreenView;
 
 
-/* sel_load_vehicle_archive */
-typedef struct {
-    s16 index;
-    u16 id;
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad[0x17];
-} SelEnt;
 
 
 /* sel_update_mode_menu */
@@ -735,7 +728,7 @@ extern void SelCautionDisp(void);
 extern void SelCardAllDisp(void);
 extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
-extern void car_load_array(u8 *, u8 *, s8);
+extern void car_load_array(Car *, CarLoadEntry *, s8);
 extern void sels_clear_car_models(void *);
 extern void sound_stream_fade(u32 flags, s32 frames);
 extern int link_stub_zero_a(void);
@@ -4674,9 +4667,9 @@ void sel_load_vehicle_archive(Car *cars) {
 
             mem_util_set(buf, 0, 0x20);
             i = sel_car_color;
-            ((SelEnt *)buf)->id = 6;
-            ((SelEnt *)buf)->color_mask = (one << i);
-            ((SelEnt *)buf)->lod_mask = one << sel_car_lod;
+            ((CarLoadEntry *)buf)->car = 6;
+            ((CarLoadEntry *)buf)->color_mask = (one << i);
+            ((CarLoadEntry *)buf)->lod_mask = one << sel_car_lod;
             sprintf(out, "vehicle/%s_e.arc.lz", car_get_file_name(6, str, 0));
             sel_vehicle_archive[0] = archive_load(out);
             if (car_common_textures == 0) {
@@ -4686,21 +4679,21 @@ void sel_load_vehicle_archive(Car *cars) {
             }
             archive_set_enabled(1);
             archive_change_dir("vehicle/");
-            car_load(buf, (u8 *)&cars[6]);
+            car_load((CarLoadEntry *)buf, &cars[6]);
             archive_change_dir("..");
             archive_set_enabled(0);
             cars[6].archive_id = sel_vehicle_archive[0];
         }
     } else if (sel_vehicle_archive[0] == -1) {
-        SelEnt entries[41];
+        CarLoadEntry entries[41];
         i = 0;
         {
-            SelEnt *p = entries;
+            CarLoadEntry *p = entries;
             u32 zero = i;
             u32 one = 1;
 
             while (i < 41) {
-                car_init_load_entry(i, (u8 *)p);
+                car_init_load_entry(i, p);
                 p->index = i;
                 i++;
                 p->color_mask = zero;
@@ -4710,7 +4703,7 @@ void sel_load_vehicle_archive(Car *cars) {
             }
             sel_vehicle_archive[0] = archive_load("vehicle/vehicle_sel.arc.lz");
             archive_set_enabled(1);
-            car_load_array((u8 *)cars, (u8 *)entries, 41);
+            car_load_array(cars, entries, 41);
             archive_set_enabled(0);
             for (i = 0; i < 41; i++) {
                 cars[i].archive_id = sel_vehicle_archive[0];

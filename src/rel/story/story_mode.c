@@ -4861,14 +4861,6 @@ void story_mode_opening_exit(void) {
 /* fzgx:end story_mode_opening_exit */
 
 /* fzgx:begin story_mode_mission_init */
-typedef struct CarLoadEntry {
-    u8 pad_0[2];
-    s16 car;
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x17];
-} CarLoadEntry;
-
 void story_mode_mission_init(void) {
     CarLoadEntry load_entry;
     s32 n;

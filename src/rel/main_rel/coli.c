@@ -2016,102 +2016,14 @@ int coli_is_sect_range_joined(int current, int next, int limit) {
 /* fzgx:end coli_is_sect_range_joined */
 
 /* fzgx:begin coli_collect_node_flags */
-void coli_collect_node_flags(CourseTrackNode *node, u32 *acc) {
-    CourseTrackNode *root;
-    s32 child_idx;
+void coli_collect_node_flags(CourseTrackNode *node, u32 *flags) {
+    s32 i;
     CourseTrackNode *child;
-    CourseTrackNode *grandchild;
-    s32 grandchild_idx;
-    CourseTrackNode *great_grandchild;
-    s32 great_grandchild_idx;
-    CourseTrackNode *fourth_level;
-    s32 fourth_level_idx;
-    CourseTrackNode *fifth_level;
-    s32 fifth_level_idx;
-    CourseTrackNode *sixth_level;
-    s32 sixth_level_idx;
-    CourseTrackNode *seventh_level;
-    s32 seventh_level_idx;
-    CourseTrackNode *eighth_level;
-    s32 eighth_level_idx;
-    CourseTrackNode *ninth_level;
-    s32 ninth_level_idx;
 
-    root = node;
-    *acc |= root->flags;
-    if (root->child_count > 0) {
-        child = root->children;
-        for (child_idx = 0; child_idx < root->child_count; child_idx++, child++) {
-            *acc |= child->flags;
-            if (child->child_count > 0) {
-                grandchild = child->children;
-                for (grandchild_idx = 0; grandchild_idx < child->child_count; grandchild_idx++, grandchild++) {
-                    *acc |= grandchild->flags;
-                    if (grandchild->child_count > 0) {
-                        great_grandchild = grandchild->children;
-                        great_grandchild_idx = 0;
-                        while (great_grandchild_idx < grandchild->child_count) {
-                            *acc |= great_grandchild->flags;
-                            if (great_grandchild->child_count > 0) {
-                                fourth_level = great_grandchild->children;
-                                fourth_level_idx = 0;
-                                while (fourth_level_idx < great_grandchild->child_count) {
-                                    *acc |= fourth_level->flags;
-                                    if (fourth_level->child_count > 0) {
-                                        fifth_level = fourth_level->children;
-                                        fifth_level_idx = 0;
-                                        while (fifth_level_idx < fourth_level->child_count) {
-                                            *acc |= fifth_level->flags;
-                                            if (fifth_level->child_count > 0) {
-                                                sixth_level = fifth_level->children;
-                                                sixth_level_idx = 0;
-                                                while (sixth_level_idx < fifth_level->child_count) {
-                                                    *acc |= sixth_level->flags;
-                                                    if (sixth_level->child_count > 0) {
-                                                        seventh_level = sixth_level->children;
-                                                        seventh_level_idx = 0;
-                                                        while (seventh_level_idx < sixth_level->child_count) {
-                                                            *acc |= seventh_level->flags;
-                                                            if (seventh_level->child_count > 0) {
-                                                                eighth_level = seventh_level->children;
-                                                                eighth_level_idx = 0;
-                                                                while (eighth_level_idx < seventh_level->child_count) {
-                                                                    *acc |= eighth_level->flags;
-                                                                    if (eighth_level->child_count > 0) {
-                                                                        ninth_level = eighth_level->children;
-                                                                        ninth_level_idx = 0;
-                                                                        while (ninth_level_idx < eighth_level->child_count) {
-                                                                            coli_collect_node_flags(ninth_level, acc);
-                                                                            ninth_level_idx++;
-                                                                            ninth_level++;
-                                                                        }
-                                                                    }
-                                                                    eighth_level_idx++;
-                                                                    eighth_level++;
-                                                                }
-                                                            }
-                                                            seventh_level_idx++;
-                                                            seventh_level++;
-                                                        }
-                                                    }
-                                                    sixth_level_idx++;
-                                                    sixth_level++;
-                                                }
-                                            }
-                                            fifth_level_idx++;
-                                            fifth_level++;
-                                        }
-                                    }
-                                    fourth_level_idx++;
-                                    fourth_level++;
-                                }
-                            }
-                            great_grandchild_idx++;
-                            great_grandchild++;
-                        }
-                    }
-                }
-            }
+    *flags |= node->flags;
+    if (node->child_count > 0) {
+        for (child = node->children, i = 0; i < node->child_count; i++, child++) {
+            coli_collect_node_flags(child, flags);
         }
     }
 }

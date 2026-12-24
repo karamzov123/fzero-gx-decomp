@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "game/light.h"
 #include "game/machine_parameters.h"
@@ -45,7 +46,6 @@
 /* _prologue */
 
 /* _prologue */
-/* GameEntry: see GameEntry */
 
 #include "game/vec3.h"
 #include "dol/avfile.h"
@@ -103,7 +103,6 @@
 /* game_record_racer_result */
 
 /* game_update_menu */
-/* GameEntry: see GameEntry */
 
 
 
@@ -122,22 +121,11 @@
 
 /* game_init_cars */
 
-/* game_init_cars */
-typedef struct GameEntry {
-    u16 index;
-    s16 car;
-    u32 lod_mask;
-    u8 color;
-    u8 pad_9[0x3];
-    u32 flags;
-    u8 pad_10[0x10];
-} GameEntry;
 
 /* game_update_course_records */
 /* game_update_course_records */
 
 /* game_update_retired_racer */
-/* GameEntry: see GameEntry */
 
 
 /* game_update_retired_racer */
@@ -169,7 +157,6 @@ typedef struct {
 } RacerStatus;
 
 /* game_control_racer */
-/* GameEntry: see GameEntry */
 
 
 /* game_control_racer */
@@ -180,7 +167,6 @@ typedef struct {
 /* start_countdown */
 
 /* game_pick_rival_cars */
-/* GameEntry: see GameEntry */
 
 
 
@@ -189,7 +175,6 @@ typedef struct {
 /* game_init */
 
 /* game_course_intro_exit */
-/* GameEntry: see GameEntry */
 
 
 
@@ -241,7 +226,6 @@ typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
 
 /* game_course_view_exit */
-/* GameEntry: see GameEntry */
 
 
 
@@ -249,10 +233,8 @@ typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 /* game_race_start_exit */
 
 /* game_race_exit */
-/* GameEntry: see GameEntry */
 
 /* game_fail_result_exit */
-/* GameEntry: see GameEntry */
 
 
 /* game_over_main */
@@ -261,10 +243,8 @@ typedef struct {
 } GameVec;
 
 /* game_pilotpoint_main */
-/* GameEntry: see GameEntry */
 
 /* game_set_rival_cars */
-/* GameEntry: see GameEntry */
 
 
 /* game_calc_standings */
@@ -298,7 +278,6 @@ typedef struct {
 } StandingsRaceState;
 
 /* game_draw_menu_widget_confirm */
-/* GameEntry: see GameEntry */
 
 
 
@@ -372,7 +351,7 @@ extern void result_init(void);
 extern void GameResultCtrl(void);
 extern void result_list_reset_scroll(void);
 extern char *parts_get_name(s16 part, char *out, s16 language);
-extern void parts_copy_from_record(GameEntry *, MachineRecord *);
+extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
 extern void rep_memcard_init(TaskManager *);
 extern void rep_memcard_exit(void);
 extern s32 rep_memcard_is_busy(void);
@@ -455,7 +434,7 @@ extern void FogOff(void);
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void car_preload_crash_models(void);
-extern void car_init_load_entry(u8, GameEntry *);
+extern void car_init_load_entry(u8, CarLoadEntry *);
 extern void car_init_common_textures(void *);
 extern void car_set_color(Car *, s16, s16);
 extern void car_set_color_by_mask(Car *, u8, u8);
@@ -467,7 +446,7 @@ extern void car_get_port_cars(s8 *);
 extern void car_set_port_and_camera_slot(s8, s8, s8);
 extern void car_init_models(void *update_manager, void *draw_manager, void *input, u32 count, u32 load_mode);
 extern void *car_get_machine_parameters(s16, s16, void *);
-extern CarBody *car_init_bodies(TaskManager *, TaskManager *, GameEntry *, u32);
+extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(void *, TaskManager *, void *);
 extern f32 car_calc_screen_size(void *, s16, u8, f32);
 extern u8 car_get_port_cpu_car_index(s16);
@@ -1061,7 +1040,7 @@ extern u8 game_restart_pending;
 #endif
 extern s32 game_menu_blocked;
 u8 game_menu_ports[4];
-GameEntry game_car_entries[30];
+CarLoadEntry game_car_entries[30];
 s8 game_racer_cars[0x20];
 u32 game_racer_car_flags[30];
 u8 game_demo_player_car_count;
@@ -3478,7 +3457,7 @@ void game_init_cars(void)
 {
     s8 port_cars[4];
     u32 bits[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
-    GameEntry *e;
+    CarLoadEntry *e;
     CarBody *res;
     MachineEntrant *sub;
     MachineRecord *record;
@@ -3494,7 +3473,7 @@ void game_init_cars(void)
         e = &game_car_entries[i];
         car_init_load_entry(game_racer_cars[i], e);
         e->index = i;
-        e->color = game_racer_colors[i];
+        e->color_mask = game_racer_colors[i];
         e->flags = game_racer_car_flags[i];
         e->lod_mask = car_get_load_lod_mask(1);
         port = -1;
@@ -3507,18 +3486,18 @@ void game_init_cars(void)
         if (i < game_race_state.player_count) {
             if (game_race_state.player_count > 1) {
                 e->lod_mask = car_get_load_lod_mask(2);
-                switch (e->color) {
+                switch (e->color_mask) {
                 case 1:
-                    e->color = 0x10;
+                    e->color_mask = 0x10;
                     break;
                 case 2:
-                    e->color = 0x20;
+                    e->color_mask = 0x20;
                     break;
                 case 4:
-                    e->color = 0x40;
+                    e->color_mask = 0x40;
                     break;
                 case 8:
-                    e->color = 0x80;
+                    e->color_mask = 0x80;
                     break;
                 }
             } else {
@@ -3534,7 +3513,7 @@ void game_init_cars(void)
             if (i < game_demo_player_car_count || i == 0) {
                 e->lod_mask = car_get_load_lod_mask(0);
                 e->flags |= 0x80000000;
-                e->color = 1;
+                e->color_mask = 1;
             }
         }
     }

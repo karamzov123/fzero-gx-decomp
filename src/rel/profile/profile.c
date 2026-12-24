@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/car_load_entry.h"
 #include "game/rob_motion.h"
 #include "rel/profile/profile_modes.h"
 #include "game/pad_state.h"
@@ -4135,20 +4136,19 @@ void * profile_rob_preload_done_callback(void) {
 }
 
 /* advances a pending mode change or screen transition; nonzero while one is still running */
-struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(void *,void *);
+extern void car_load(CarLoadEntry *, void *);
 
 /* loads machine index into its table entry and draws it once with its default parameters */
 static void profileLoadMachine(s16 index) {
-    struct Params params;
+    CarLoadEntry params;
 
     profile_machines[index].archive_id = (s16)car_load_from_archive(index, 0, 0, &profile_machines[index]);
     mem_util_set(&params, 0, sizeof(params));
-    params.b = index;
-    params.c = 0;
-    params.d = 15;
-    params.a = index;
+    params.car = index;
+    params.lod_mask = 0;
+    params.color_mask = 15;
+    params.index = index;
     archive_change_dir(profile_str_vehicle_dir);
     car_load(&params, &profile_machines[index]);
     archive_change_dir(profile_str_parent_dir);
@@ -4318,7 +4318,7 @@ extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
 extern s32 car_load_from_archive(s32, s32, s32, void *);
-extern void car_load(void *, void *);
+extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);
 extern void sound_play_pilot_theme(u8 pilot);
@@ -4734,7 +4734,7 @@ extern u32 profile_cleared_u32;
 extern s32 profile_next_submode;
 extern void MachineProfileDisp(void *context);
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(void *,void *);
+extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);
 

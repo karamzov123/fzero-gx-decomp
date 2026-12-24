@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/globals.h"
 #include "game/machine_parameters.h"
@@ -78,18 +79,6 @@ typedef struct WinCar {
     u8 pad_488[0x198];
 } WinCar;
 
-/* one machine entry for car_init_load_entry / car_init_bodies (0x20 bytes) */
-typedef struct CarEntry {
-    s16 index;
-    s16 id;
-    s32 lod_mask;
-    u8 color;
-    u8 pad_9[3];
-    u32 flags;
-    u16 parts[4];
-    s32 parts_lod_mask;
-    u8 pad_1C[4];
-} CarEntry;
 
 
 typedef struct PodiumObject {
@@ -183,11 +172,11 @@ extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
 extern void FogMain(void);
 extern void FogOff();
-extern void car_init_load_entry(s8, CarEntry *);
+extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_clear_all_start_hold(void);
 extern void car_set_port_and_camera_slot(u8, s8, s8);
-extern void car_init_models(TaskManager *, TaskManager *, CarEntry *, u32, u32);
-extern WinCar *car_init_bodies(TaskManager *, TaskManager *, CarEntry *, u32);
+extern void car_init_models(TaskManager *, TaskManager *, CarLoadEntry *, u32, u32);
+extern WinCar *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern void car_exit(void);
 extern void car_place_on_start_grid_at_speed(f32);
@@ -1853,7 +1842,7 @@ static void winning_stripped_suffix(f32 *f) {
  * three plain stores 38 rows differ. The first two locals are set in one statement because, set one after the other,
  * two loads at the start change places (6 rows). */
 void winning_run_load_cars(void) {
-    CarEntry *entry;
+    CarLoadEntry *entry;
     RaceResultEntry *racer;
     RaceResult *win;
     RaceResultEntry *racers;
@@ -1866,7 +1855,7 @@ void winning_run_load_cars(void) {
     s16 slot;
     s32 bit;
     MachineRecord *machine;
-    CarEntry entries[3];
+    CarLoadEntry entries[3];
     MachineParameterRecord param;
 
     racers = (win = winning_result)->entries;
@@ -1894,31 +1883,31 @@ void winning_run_load_cars(void) {
             slot = i;
         }
         entry->index = i;
-        entry->id = racers[slot].car;
-        entry->color = racers[slot].color;
-        bit = 31 - PPC_CNTLZW(entry->color);
+        entry->car = racers[slot].car;
+        entry->color_mask = racers[slot].color;
+        bit = 31 - PPC_CNTLZW(entry->color_mask);
         switch (bit & 3) {
         case 0:
-            entry->color = 0x10;
+            entry->color_mask = 0x10;
             break;
         case 1:
-            entry->color = 0x20;
+            entry->color_mask = 0x20;
             break;
         case 2:
-            entry->color = 0x40;
+            entry->color_mask = 0x40;
             break;
         case 3:
-            entry->color = 0x80;
+            entry->color_mask = 0x80;
             break;
         default:
-            entry->color = 0x10;
+            entry->color_mask = 0x10;
             break;
         }
         entry->lod_mask = 2;
-        if (entry->id >= 41) {
+        if (entry->car >= 41) {
             machine = racers[slot].machine;
             if (machine != NULL && (machine->flags & 0x80000000)) {
-                mem_util_set(entry->parts, 0, 16);
+                mem_util_set(&entry->parts, 0, sizeof(entry->parts));
                 if (machine->flags & 0x40000000) {
                     winning_has_custom_machine = 1;
                     if (slot == 0) {
@@ -1934,13 +1923,13 @@ void winning_run_load_cars(void) {
                         }
                     }
                     entry->flags |= 0x4000000;
-                    entry->parts[0] = machine->parts[0].id;
-                    entry->parts[1] = machine->parts[1].id;
-                    entry->parts[2] = machine->parts[2].id;
+                    entry->parts.indices[0] = machine->parts[0].id;
+                    entry->parts.indices[1] = machine->parts[1].id;
+                    entry->parts.indices[2] = machine->parts[2].id;
                 } else {
-                    entry->id = machine->car;
+                    entry->car = machine->car;
                 }
-                entry->parts_lod_mask = entry->lod_mask;
+                entry->parts.lod_mask = entry->lod_mask;
             }
         }
         entry++;

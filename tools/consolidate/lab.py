@@ -54,7 +54,8 @@ def dis(L,text,fn,v='GFZE01'):
         o=subprocess.run(['build/r2/GFZE01/build/binutils/powerpc-eabi-objdump','-d','--disassemble='+fn,f'{td}/{v}.o'],capture_output=True,text=True).stdout
         return [_re.sub(r'^\s*\w+:\t[0-9a-f ]+\t','',l) for l in o.split('\n')[7:] if l.strip()]
 def show(L,text,fn,n=1):
-    a,b=dis(L,L.text,fn),dis(L,text,fn); print('\n'.join(difflib.unified_diff(a,b,'retail','cand',n=n,lineterm='')) or 'IDENTICAL CODE')
+    first=L.U.first; L.U.first=[]; a=dis(L,L.text,fn); L.U.first=first  # the reference has the old headers
+    b=dis(L,text,fn); print('\n'.join(difflib.unified_diff(a,b,'retail','cand',n=n,lineterm='')) or 'IDENTICAL CODE')
 def words(r,fn):
     """Differing words when only fn differs, 0 for 'SAME', 9999 for anything else."""
     if r=='SAME': return 0

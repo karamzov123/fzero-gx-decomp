@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "rel/main_rel/globals.h"
 #include "types.h"
 #include "game/movie_display.h"
@@ -94687,21 +94688,11 @@ void interview_exit_stage(void) {
     stage_unload();
 }
 
-/* local view of the 0x20-byte record car_init_load_entry fills and car_load_data reads */
-typedef struct {
-    s16 index;
-    s16 car;
-    u32 lod_mask;
-    u8 color;
-    u8 pad_9[0x3];
-    u32 flags;
-    PartSelection parts;
-} InterviewCarEntry;
 
 
 
-extern void car_init_load_entry(s8, InterviewCarEntry *);
-extern void car_load_data(InterviewCarEntry *, Car *, s32);
+extern void car_init_load_entry(s8, CarLoadEntry *);
+extern void car_load_data(CarLoadEntry *, Car *, s32);
 extern void car_set_color(Car *, s16, s16);
 extern void *car_load_emblem_models(MachineRecord *, s16);
 
@@ -94720,7 +94711,7 @@ static inline s32 interview_get_color_index(u8 flags) {
 }
 
 void interview_load_car(void) {
-    InterviewCarEntry entry;
+    CarLoadEntry entry;
     char path[32];
     char name[32];
     RaceResultEntry *winner;
@@ -94734,7 +94725,7 @@ void interview_load_car(void) {
     entry.index = 0;
     entry.car = winner->car;
     entry.lod_mask = 1;
-    entry.color = 1;
+    entry.color_mask = 1;
     if (entry.car >= 41) {
         machine = winner->machine;
         if (machine != NULL && (machine->flags & 0x80000000)) {

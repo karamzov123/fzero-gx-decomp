@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/render_view.h"
 #include "rel/customize/customize_state.h"
 #include "game/machine_record.h"
@@ -132,7 +133,7 @@ f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void fix_camera_init(void *camera, f32 aspect);
 void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
-void car_init_load_entry(s8, void *); /* rel/main_rel/car.c */
+void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
 s32 archive_load(const char *path); /* defined returning void */ /* rel/main_rel/archive.c */
 void archive_set_enabled(u32); /* rel/main_rel/archive.c */
 void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
@@ -327,15 +328,7 @@ typedef struct {
 } CustomizeCamera;
 extern CustomizeCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
-/* a vehicle part load request (0x20 bytes) */
-typedef struct {
-    s16 id;
-    u8 pad_2[2];
-    u32 lod_mask;
-    u8 flags;
-    u8 pad_9[0x17];
-} CustomizeCarLoad;
-extern CustomizeCarLoad customize_car_loads[41];
+extern CarLoadEntry customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
 /* one item shop entry of any kind (10 bytes), filled by game_progress_get_item */
 typedef struct {
@@ -800,7 +793,7 @@ u32 customize_cleared_garage_slots;
 u8 customize_dialog_choice;
 CustomizeCamera customize_camera;
 CustomizeStockParts customize_part_models __attribute__((aligned(32)));
-CustomizeCarLoad customize_car_loads[41];
+CarLoadEntry customize_car_loads[41];
 s32 customize_cmd_code_applied;
 CustomizeShopItem customize_shop_items[44];
 s16 customize_shop_item_count;
@@ -2922,9 +2915,9 @@ void customize_load_car_models(void) {
 
     for (i = 0; i < 41; i++) {
         car_init_load_entry(i, &customize_car_loads[i]);
-        customize_car_loads[i].id = i;
-        customize_car_loads[i].flags = 0;
-        customize_car_loads[i].flags |= 0x10;
+        customize_car_loads[i].index = i;
+        customize_car_loads[i].color_mask = 0;
+        customize_car_loads[i].color_mask |= 0x10;
         customize_car_loads[i].lod_mask = 1 << customize_car_load_lod_shift;
     }
     customize_vehicle_sel_archive = archive_load("vehicle/vehicle_sel.arc.lz");

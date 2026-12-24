@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "game/rob_motion.h"
 #include "game/machine_record.h"
@@ -50,13 +51,6 @@ typedef struct {
         { 16, -1, -1, -1, -1, -1 }, \
     }
 
-typedef struct {
-    s16 index;
-    u8 pad_2[0x2];
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x17];
-} CarLoadRequest;
 
 typedef struct { s32 values[41]; } MachineMapping;
 
@@ -712,7 +706,7 @@ void sels_clear_player_state(PlayerWaitClear *wait) {
 void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
     s16 found;
     s16 j;
-    CarLoadRequest slot;
+    CarLoadEntry slot;
     Car *car;
     RaceSelect *menu;
     s16 i;
@@ -731,7 +725,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             }
         }
         if (found != -1) {
-            car_init_load_entry(found, (u8 *)(CarLoadRequest *)(&slot));
+            car_init_load_entry(found, &slot);
             slot.color_mask = 0;
             slot.color_mask |= 1 << first_color;
             slot.lod_mask = 1 << lod;
@@ -786,7 +780,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             }
         }
         if (found != -1) {
-            car_init_load_entry(found, (u8 *)(CarLoadRequest *)(&slot));
+            car_init_load_entry(found, &slot);
             slot.color_mask = 0;
             for (k = 0; k < 4; k++) {
                 slot.color_mask |= 1 << (first_color + k);

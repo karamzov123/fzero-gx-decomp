@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/car_load_entry.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
@@ -120,12 +121,6 @@ typedef struct {
 } GhostQuat;
 typedef struct { f32 x, y, z, w; } Quat;
 #include "dolphin/ar.h"
-typedef struct GhostCarLoadEntry {
-    s16 index;
-    s16 car;
-    u32 lod_mask;
-    u8 load_settings[0x98]; /* Unknown record bytes: retail symbols 0x7C9B8 as one 0xA0 object, and no function of the TU names an address past its first word. */
-} GhostCarLoadEntry;
 typedef struct GhostPartIds {
     u8 parts[5][3];
     u8 unused_last_byte;
@@ -213,12 +208,6 @@ typedef union GhostSlot {
     GhostSlotInit init;
     GhostRow row;
 } GhostSlot;
-typedef struct {
-    u16 index;    /* 0x0 */
-    s16 car;       /* 0x2 */
-    u32 lod_mask;     /* 0x4 */
-    u8 pad[0x18];
-} GhostEntry;
 typedef struct {
     u8 frame_delta;
     s8 lap;
@@ -656,7 +645,7 @@ u32 ghost_run_frame_num;
 
 s32 ghost_frame_nums[5];
 
-GhostCarLoadEntry ghost_car_load_entry;
+CarLoadEntry ghost_car_load_entry[5];
 
 GMtx ghost_draw_mtxs[5];
 
@@ -1262,23 +1251,23 @@ void ghost_setup_race(s32 is_replay) {
                 ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "ghost.c", GHOST_LINE(1284));
                 DCInvalidateRange(ghost_cars[i], sizeof(Car));
                 sprintf(carobj, "carobj[%d]\n", i);
-                car_init_load_entry(ghost_car_numbers[i], &ghost_car_load_entry);
+                car_init_load_entry(ghost_car_numbers[i], ghost_car_load_entry);
                 if (ghost_count <= 1) {
                     ghost_cars[i]->lod = 0;
-                    car_init_load_entry_p(ghost_car_numbers[i], &ghost_car_load_entry);
-                    ghost_car_load_entry.lod_mask = 1;
+                    car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
+                    ghost_car_load_entry[0].lod_mask = 1;
                 } else if (ghost_count <= 3) {
                     ghost_cars[i]->lod = 1;
-                    car_init_load_entry_e(ghost_car_numbers[i], &ghost_car_load_entry);
-                    ghost_car_load_entry.lod_mask = 2;
+                    car_init_load_entry_e(ghost_car_numbers[i], ghost_car_load_entry);
+                    ghost_car_load_entry[0].lod_mask = 2;
                 } else {
                     ghost_cars[i]->lod = 2;
-                    car_init_load_entry_p(ghost_car_numbers[i], &ghost_car_load_entry);
-                    ghost_car_load_entry.lod_mask = 4;
+                    car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
+                    ghost_car_load_entry[0].lod_mask = 4;
                 }
-                ghost_car_load_entry.index = i;
+                ghost_car_load_entry[0].index = i;
                 DCFlushRange(ghost_cars[i], 0x460);
-                car_get_file_name(ghost_car_load_entry.car, name, 0);
+                car_get_file_name(ghost_car_load_entry[0].car, name, 0);
                 if (ghost_cars[i]->lod == 1) {
                     sprintf(path, "vehicle/%s_e.arc.lz", name);
                 } else {
@@ -1288,7 +1277,7 @@ void ghost_setup_race(s32 is_replay) {
                 archive_set_enabled(1);
                 ArchiveSetCurrent(ghost_cars[i]->archive_id);
                 archive_change_dir("vehicle/");
-                car_load_data(&ghost_car_load_entry, ghost_cars[i], 1);
+                car_load_data(ghost_car_load_entry, ghost_cars[i], 1);
                 archive_change_dir("..");
                 archive_set_enabled(0);
                 if (ghost_cars[i]->archive_id != -1) {
@@ -4260,68 +4249,39 @@ void ghost_calc_setup_playback(void) {
 
 #endif
 
-#ifndef FZGX_TYPEDEF_GhostEntry
-
-#define FZGX_TYPEDEF_GhostEntry
-
-#endif
 
 
-void ghost_setup_playback(void)
-{
-    s32 *has_own_parts = ghost_has_own_parts;
-    s16 *car_numbers = ghost_car_numbers;
-    f32 **xs = ghost_xs;
-    f32 **ys;
-    GhostEntry *entry = (GhostEntry *)&ghost_car_load_entry;
-    u8 (*part_ids)[3] = ghost_part_ids.parts;
-    void **outX = ghost_x_spline;
-    s32 *frames = ghost_frame_nums;
-    f32 **times = ghost_frame_times;
-    void **outY = ghost_y_spline;
-    void **outZ;
-    f32 **zs;
-    void **outRot;
-    u8 **rotZ;
-    s16 **rotY;
-    u8 **rotX;
-    u16 *playback_frames;
+void ghost_setup_playback(void) {
     u32 i;
+    u32 load_count;
     u8 count;
     PartSelection selection;
     char name[0x20];
     char text[0x30];
     u8 buf[0xa20] __attribute__((aligned(32)));
 
-    ys = ghost_ys;
-    outZ = ghost_z_spline;
-    zs = ghost_zs;
-    outRot = ghost_quats;
-    rotZ = ghost_rolls;
-    rotY = ghost_yaws;
-    rotX = ghost_pitches;
-    playback_frames = ghost_playback_frames;
 
+    load_count = 0;
     for (i = 0; i < ghost_count; i++) {
-        if (*has_own_parts == 0) {
-            car_init_load_entry((s8)*car_numbers, entry);
+        if (ghost_has_own_parts[i] == 0) {
+            car_init_load_entry(ghost_car_numbers[i], &ghost_car_load_entry[load_count]);
             count = ghost_count;
-            entry->index = i;
+            ghost_car_load_entry[load_count].index = i;
             if (count <= 1) {
-                entry->lod_mask = 1;
+                ghost_car_load_entry[load_count].lod_mask = 1;
             } else if (count <= 3) {
-                entry->lod_mask = 2;
+                ghost_car_load_entry[load_count].lod_mask = 2;
             } else {
-                entry->lod_mask = 4;
+                ghost_car_load_entry[load_count].lod_mask = 4;
             }
-            car_get_file_name(entry->car, name, 0);
-            if (entry->lod_mask == 2) {
+            car_get_file_name(ghost_car_load_entry[load_count].car, name, 0);
+            if (ghost_car_load_entry[load_count].lod_mask == 2) {
                 sprintf(text, "vehicle/%s_e.arc.lz", name);
             } else {
                 sprintf(text, "vehicle/%s_p.arc.lz", name);
             }
             load_queue_file(text, 1);
-            entry++;
+            load_count++;
         } else {
             if (ghost_count <= 1) {
                 selection.lod_mask = 1;
@@ -4330,62 +4290,45 @@ void ghost_setup_playback(void)
             } else {
                 selection.lod_mask = 4;
             }
-            selection.indices[0] = (*part_ids)[0];
-            selection.indices[1] = (*part_ids)[1];
-            selection.indices[2] = (*part_ids)[2];
+            selection.indices[0] = ghost_part_ids.parts[i][0];
+            selection.indices[1] = ghost_part_ids.parts[i][1];
+            selection.indices[2] = ghost_part_ids.parts[i][2];
             av_file_change_dir("vehicle_parts/");
             parts_queue_car_files(&selection, buf);
             av_file_change_dir("..");
         }
 
-        if (*outX != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, *outX, "ghost.c", GHOST_LINE(0x1039));
+        if (ghost_x_spline[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_x_spline[i], "ghost.c", GHOST_LINE(0x1039));
         }
-        *outX = alloc_zeroed_from_heap(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x103a));
-        spline_init(*frames, *times, *xs, *outX);
+        ghost_x_spline[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * sizeof(f32), "ghost.c", GHOST_LINE(0x103a));
+        spline_init(ghost_frame_nums[i], ghost_frame_times[i], ghost_xs[i], ghost_x_spline[i]);
 
-        if (*outY != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, *outY, "ghost.c", GHOST_LINE(0x103d));
+        if (ghost_y_spline[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_y_spline[i], "ghost.c", GHOST_LINE(0x103d));
         }
-        *outY = alloc_zeroed_from_heap(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x103e));
-        spline_init(*frames, *times, *ys, *outY);
+        ghost_y_spline[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * sizeof(f32), "ghost.c", GHOST_LINE(0x103e));
+        spline_init(ghost_frame_nums[i], ghost_frame_times[i], ghost_ys[i], ghost_y_spline[i]);
 
-        if (*outZ != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, *outZ, "ghost.c", GHOST_LINE(0x1041));
+        if (ghost_z_spline[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_z_spline[i], "ghost.c", GHOST_LINE(0x1041));
         }
-        *outZ = alloc_zeroed_from_heap(__OSCurrHeap, *frames << 2, "ghost.c", GHOST_LINE(0x1042));
-        spline_init(*frames, *times, *zs, *outZ);
+        ghost_z_spline[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * sizeof(f32), "ghost.c", GHOST_LINE(0x1042));
+        spline_init(ghost_frame_nums[i], ghost_frame_times[i], ghost_zs[i], ghost_z_spline[i]);
 
-        if (*outRot != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, *outRot, "ghost.c", GHOST_LINE(0x1047));
+        if (ghost_quats[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_quats[i], "ghost.c", GHOST_LINE(0x1047));
         }
-        *outRot = alloc_zeroed_from_heap(__OSCurrHeap, *frames << 4, "ghost.c", GHOST_LINE(0x1048));
-        ghost_make_quats(*frames, *outRot, *rotX, *rotY, *rotZ);
+        ghost_quats[i] = alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[i] * 16, "ghost.c", GHOST_LINE(0x1048));
+        ghost_make_quats(ghost_frame_nums[i], ghost_quats[i], ghost_pitches[i], ghost_yaws[i], ghost_rolls[i]);
 
-        *playback_frames = 0;
-        has_own_parts++;
-        car_numbers++;
-        xs++;
-        part_ids++;
-        outX++;
-        frames++;
-        times++;
-        outY++;
-        ys++;
-        outZ++;
-        zs++;
-        outRot++;
-        rotZ++;
-        rotY++;
-        rotX++;
-        playback_frames++;
+        ghost_playback_frames[i] = 0;
     }
     ghost_race_setup_mode = 0;
     ghost_state_id = -1;
 }
 
 #undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostEntry
 
 #ifndef FZGX_TYPEDEF_Vec3
 

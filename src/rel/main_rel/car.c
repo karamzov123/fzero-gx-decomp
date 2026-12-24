@@ -1,3 +1,4 @@
+#include "game/car_load_entry.h"
 #include "game/emb_projection.h"
 #include "game/light.h"
 #include "game/machine_parameters.h"
@@ -153,16 +154,6 @@ typedef struct CarTexRemapTable {
 } CarTexRemapTable;
 
 
-/* car_load_data */
-typedef struct CarDataEntry {
-    s16 index;
-    s16 id;
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x3];
-    u32 flags;
-    PartSelection parts;
-} CarDataEntry;
 
 /* car_load_data */
 typedef struct CarCrashModel {
@@ -171,33 +162,8 @@ typedef struct CarCrashModel {
 } CarCrashModel;
 
 
-/* car_load_from_archive */
-typedef struct {
-    u16 index;
-    s16 id;
-    s32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x17];
-} CarArcEntry;
 
-/* car_get_port_cars */
-typedef struct {
-    u8 pad0[2];
-    s16 id;
-    u8 pad4[8];
-    u32 flags;
-} CarPortEntry;
 
-/* car_load_race_cars */
-typedef struct {
-    u16 index;
-    s16 id;
-    s32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x3];
-    u32 flags;
-    u8 pad_10[0x10];
-} CarRaceEntry;
 
 /* car_init_models */
 typedef struct CarInitInput {
@@ -215,12 +181,6 @@ typedef struct CarShadow {
 #include "game/effect.h"
 
 /* car_init_emblem_projection */
-/* car_init_bodies */
-typedef struct CarBodySetup {
-    s16 index;
-    s16 type;
-    u8 pad004[0x1C];
-} CarBodySetup;
 
 /* CarCalc */
 
@@ -545,14 +505,14 @@ s32 car_calc_load_size(CarListEntry *list, s32 count);
 void car_preload(CarPreloadEntry *entry);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
-void car_init_load_entry(s8 car_id, u8 *entry);
-void car_init_load_entry_e(u16 car_id, u8 *entry);
-void car_init_load_entry_p(u16 car_id, u8 *entry);
+void car_init_load_entry(s8 car_id, CarLoadEntry *entry);
+void car_init_load_entry_e(u16 car_id, CarLoadEntry *entry);
+void car_init_load_entry_p(u16 car_id, CarLoadEntry *entry);
 void car_init_common_textures(void *model);
 void car_get_common_file_name(s16 car_type, void *name);
-void car_load(void *entry, void *car);
-void car_load_data(CarDataEntry *entry, Car *car, s32 keep_copies);
-void car_load_array(Car *cars, u8 *entries, s8 count);
+void car_load(CarLoadEntry *entry, void *car);
+void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies);
+void car_load_array(Car *cars, CarLoadEntry *entries, s8 count);
 s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car);
 void car_free_with_archive(s32 arc, void *car);
 void car_load_stock_emblem_models(void **p, s16 idx, s16 mask);
@@ -566,13 +526,13 @@ void car_set_all_start_hold(void);
 void car_clear_all_start_hold(void);
 void car_get_port_cars(void *out);
 void car_set_port_and_camera_slot(u8 car_index, s8 port, s8 camera_slot);
-s32 car_compare_load_entry(CarPortEntry *a, CarPortEntry *b);
+s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b);
 s32 car_compare_index(Car *a, Car *b);
-void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode);
+void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode);
 void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarInitInput *input, u32 count, u32 load_mode);
 void car_init_emblem_projection(void *manager, u8 index, Car *car, EmbProjection *work_base, u8 flag);
 void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
-CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup *items, u32 count);
+CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry *items, u32 count);
 void car_create_update_event(void *race, TaskManager *manager, CarHook car_callback);
 void car_set_race_active(s32 enabled);
 void car_apply_wheel_input(CarBody *car);
@@ -1909,49 +1869,41 @@ void car_preload_crash_models(void) {
 }
 /* fzgx:end car_preload_crash_models */
 
-typedef struct {
-    u8 pad_0[0x4];
-    u32 lod_mask;
-} CarEntryLodField;
 
-typedef struct {
-    u8 pad_0[0x2];
-    u16 id;
-} CarEntryIdField;
 
 /* fzgx:begin car_init_load_entry */
-void car_init_load_entry(s8 car_id, u8 *entry) {
-    u8 data[0x20];
+void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
+    CarLoadEntry data;
 
-    mem_util_set((void *)data, 0, 0x20);
-    ((CarEntryLodField *)data)->lod_mask = 0xF;
-    data[8] = 1;
-    mem_util_copy(entry, data, 0x20);
-    ((CarEntryIdField *)entry)->id = car_id;
+    mem_util_set(&data, 0, sizeof(data));
+    data.lod_mask = 0xF;
+    data.color_mask = 1;
+    mem_util_copy(entry, &data, sizeof(data));
+    entry->car = car_id;
 }
 /* fzgx:end car_init_load_entry */
 
 /* fzgx:begin car_init_load_entry_e */
-void car_init_load_entry_e(u16 car_id, u8 *entry) {
-    u8 data[0x20];
+void car_init_load_entry_e(u16 car_id, CarLoadEntry *entry) {
+    CarLoadEntry data;
 
-    mem_util_set((void *)data, 0, 0x20);
-    ((CarEntryLodField *)data)->lod_mask = car_get_load_lod_mask(1);
-    data[8] = 0x10;
-    mem_util_copy(entry, data, 0x20);
-    ((CarEntryIdField *)entry)->id = car_id;
+    mem_util_set(&data, 0, sizeof(data));
+    data.lod_mask = car_get_load_lod_mask(1);
+    data.color_mask = 0x10;
+    mem_util_copy(entry, &data, sizeof(data));
+    entry->car = car_id;
 }
 /* fzgx:end car_init_load_entry_e */
 
 /* fzgx:begin car_init_load_entry_p */
-void car_init_load_entry_p(u16 car_id, u8 *entry) {
-    u8 data[0x20];
+void car_init_load_entry_p(u16 car_id, CarLoadEntry *entry) {
+    CarLoadEntry data;
 
-    mem_util_set((void *)data, 0, 0x20);
-    ((CarEntryLodField *)data)->lod_mask = car_get_load_lod_mask(0);
-    data[8] = 1;
-    mem_util_copy(entry, data, 0x20);
-    ((CarEntryIdField *)entry)->id = car_id;
+    mem_util_set(&data, 0, sizeof(data));
+    data.lod_mask = car_get_load_lod_mask(0);
+    data.color_mask = 1;
+    mem_util_copy(entry, &data, sizeof(data));
+    entry->car = car_id;
 }
 /* fzgx:end car_init_load_entry_p */
 
@@ -1991,8 +1943,8 @@ void car_get_common_file_name(s16 car_type, void *name) {
 /* fzgx:end car_get_common_file_name */
 
 /* fzgx:begin car_load */
-void car_load(void *entry, void *car) {
-    car_load_data((void *)entry, (void *)car, 0);
+void car_load(CarLoadEntry *entry, void *car) {
+    car_load_data(entry, car, 0);
 }
 /* fzgx:end car_load */
 
@@ -2011,7 +1963,7 @@ static inline void car_init_model_common_textures(CarModelInfo *model) {
     av_load_init_external_textures((void *)model, car_common_textures, table.entries);
 }
 
-static inline void car_load_custom_parts(CarDataEntry *entry, Car *car) {
+static inline void car_load_custom_parts(CarLoadEntry *entry, Car *car) {
     s16 j;
     s16 k;
     u8 n;
@@ -2044,7 +1996,7 @@ static inline void car_load_custom_parts(CarDataEntry *entry, Car *car) {
     }
 }
 
-void car_load_data(CarDataEntry *entry, Car *car, s32 keep_copies) {
+void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     char name[0x20];
     char buf[0x20];
     char fmi[0x20];
@@ -2082,7 +2034,7 @@ void car_load_data(CarDataEntry *entry, Car *car, s32 keep_copies) {
         car_load_custom_parts(entry, car);
         return;
     }
-    id = entry->id;
+    id = entry->car;
     if (id == -1 || id >= 0x29 || id < 0) {
         return;
     }
@@ -2175,9 +2127,9 @@ void car_load_data(CarDataEntry *entry, Car *car, s32 keep_copies) {
 /* fzgx:end car_load_data */
 
 /* fzgx:begin car_load_array */
-void car_load_array(Car *cars, u8 *entries, s8 count) {
+void car_load_array(Car *cars, CarLoadEntry *entries, s8 count) {
     Car *car_ptr;
-    u8 *entry_ptr;
+    CarLoadEntry *entry_ptr;
     s8 i;
 
     archive_change_dir(car_str_vehicle_dir);
@@ -2191,9 +2143,9 @@ void car_load_array(Car *cars, u8 *entries, s8 count) {
         if (car_ptr == 0) {
             break;
         }
-        car_load_data((void *)entry_ptr, car_ptr, 0);
+        car_load_data(entry_ptr, car_ptr, 0);
         car_ptr++;
-        entry_ptr += 0x20;
+        entry_ptr++;
     }
 
     archive_change_dir(car_str_parent_dir);
@@ -2205,28 +2157,28 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
 {
     s16 result;
     char name[0x20];
-    CarArcEntry info;
+    CarLoadEntry info;
     char path[0x28];
 
     if (car == NULL) {
         return -1;
     }
     if (mode != 0) {
-        CarArcEntry info_init;
-        mem_util_set((void *)&info_init, 0, 0x20);
+        CarLoadEntry info_init;
+        mem_util_set(&info_init, 0, sizeof(info_init));
         info_init.lod_mask = car_get_load_lod_mask(1);
         info_init.color_mask = 0x10;
-        mem_util_copy(&info, &info_init, 0x20);
-        info.id = id;
+        mem_util_copy(&info, &info_init, sizeof(info_init));
+        info.car = id;
         car_get_file_name(id, name, use_common_name);
         sprintf((void *)path, car_str_fmt_e_arc, name);
     } else {
-        CarArcEntry info_init;
-        mem_util_set((void *)&info_init, 0, 0x20);
+        CarLoadEntry info_init;
+        mem_util_set(&info_init, 0, sizeof(info_init));
         info_init.lod_mask = car_get_load_lod_mask(0);
         info_init.color_mask = 1;
-        mem_util_copy(&info, &info_init, 0x20);
-        info.id = id;
+        mem_util_copy(&info, &info_init, sizeof(info_init));
+        info.car = id;
         car_get_file_name(id, name, use_common_name);
         sprintf((void *)path, car_str_fmt_p_arc, name);
     }
@@ -2238,7 +2190,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
     }
     archive_set_enabled(1);
     archive_change_dir(car_str_vehicle_dir);
-    car_load_data((void *)&info, (void *)car, 0);
+    car_load_data(&info, car, 0);
     archive_change_dir(car_str_parent_dir);
     archive_set_enabled(0);
     return result;
@@ -2467,7 +2419,7 @@ void car_set_port_and_camera_slot(u8 car_index, s8 port, s8 camera_slot) {
 /* fzgx:end car_set_port_and_camera_slot */
 
 /* fzgx:begin car_compare_load_entry */
-s32 car_compare_load_entry(CarPortEntry *a, CarPortEntry *b) {
+s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b) {
     u32 flags_a = a->flags & 0xF0000000;
     if (flags_a != 0 && (b->flags & 0xF0000000) == 0) {
         return 1;
@@ -2475,7 +2427,7 @@ s32 car_compare_load_entry(CarPortEntry *a, CarPortEntry *b) {
     if ((b->flags & 0xF0000000) != 0 && flags_a == 0) {
         return -1;
     }
-    return a->id - b->id;
+    return a->car - b->car;
 }
 /* fzgx:end car_compare_load_entry */
 
@@ -2489,7 +2441,7 @@ s32 car_compare_index(Car *a, Car *b) {
 /* car_get_common_file_name: the common file name of cars 0, 1 and 6 */
 
 
-static inline void car_load_entry_list(Car *car, CarRaceEntry **entry, s8 count) {
+static inline void car_load_entry_list(Car *car, CarLoadEntry **entry, s8 count) {
     s8 i;
 
     archive_change_dir(car_str_vehicle_dir);
@@ -2500,7 +2452,7 @@ static inline void car_load_entry_list(Car *car, CarRaceEntry **entry, s8 count)
         if (car == NULL) {
             break;
         }
-        car_load_data((void *)(*entry), car, 0);
+        car_load_data(*entry, car, 0);
         car++;
         (*entry)++;
     }
@@ -2514,10 +2466,10 @@ static inline void car_load_entry_list(Car *car, CarRaceEntry **entry, s8 count)
 
 /* moves a car's part from its first slot to the selected one */
 
-void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
-    CarRaceEntry sorted[41];
-    CarRaceEntry *list;
-    CarRaceEntry work[41];
+void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
+    CarLoadEntry sorted[41];
+    CarLoadEntry *list;
+    CarLoadEntry work[41];
     s16 player_count = 0;
     s16 cpu_count;
     s16 i;
@@ -2535,7 +2487,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
         for (i = 0, n = 0; i < count; i++) {
             if (list[i].flags & 0x04000000) {
                 car_records[i].parts = car_part_buffers[n++];
-                car_records[i].kind = list[i].id;
+                car_records[i].kind = list[i].car;
                 car_records[i].flags |= 0x04000000;
             }
         }
@@ -2560,7 +2512,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
     for (i = 0, n = 0; i < count; i++) {
         if (work[i].flags & 0x04000000) {
             car_records[i].parts = car_part_buffers[n++];
-            car_records[i].kind = sorted[i].id;
+            car_records[i].kind = sorted[i].car;
             car_records[i].flags |= 0x04000000;
         }
     }
@@ -2576,7 +2528,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
             if (work[i].flags & 0x100000) {
                 flag = 1;
             }
-            car_get_file_name(work[i].id, name, flag);
+            car_get_file_name(work[i].car, name, flag);
             sprintf(path, car_str_fmt_e_arc, name);
             car_records[i].archive_id = archive_load(path);
         }
@@ -2584,7 +2536,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
     for (i = 0; i < cpu_count; i++) {
         if (car_records[i].flags & 0x04000000) {
             archive_change_dir(car_str_vehicle_dir);
-            car_load_data((void *)&work[i], &car_records[i], 0);
+            car_load_data(&work[i], &car_records[i], 0);
             archive_change_dir(car_str_parent_dir);
         } else {
             Car *car;
@@ -2596,7 +2548,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
             if (car == NULL) {
                 break;
             }
-            car_load_data((void *)&work[i], (void *)car, 0);
+            car_load_data(&work[i], (void *)car, 0);
             archive_change_dir(car_str_parent_dir);
             archive_set_enabled(0);
             archive_set_disc_fallback(0);
@@ -2615,7 +2567,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
             if (work[i].flags & 0x100000) {
                 flag = 1;
             }
-            car_get_file_name(work[i].id, name2, flag);
+            car_get_file_name(work[i].car, name2, flag);
             sprintf(path2, car_str_fmt_p_arc, name2);
             car_records[i].archive_id = archive_load(path2);
         }
@@ -2623,7 +2575,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
     for (i = cpu_count; i < count; i++) {
         if (car_records[i].flags & 0x04000000) {
             archive_change_dir(car_str_vehicle_dir);
-            car_load_data((void *)&work[i], &car_records[i], 0);
+            car_load_data(&work[i], &car_records[i], 0);
             archive_change_dir(car_str_parent_dir);
         } else {
             Car *car;
@@ -2635,7 +2587,7 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
             if (car == NULL) {
                 break;
             }
-            car_load_data((void *)&work[i], (void *)car, 0);
+            car_load_data(&work[i], (void *)car, 0);
             archive_change_dir(car_str_parent_dir);
             archive_set_enabled(0);
             archive_set_disc_fallback(0);
@@ -2898,7 +2850,7 @@ static inline char *machine_name(MachineRecord *record, char *name)
     return parts_get_car_name(record->parts[0].id, record->parts[1].id, record->parts[2].id, name, 0);
 }
 
-CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup *items, u32 count)
+CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry *items, u32 count)
 {
     s8 selection[4];
     char name[32];
@@ -2942,9 +2894,9 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup
                 port = j;
             }
         }
-        car_get_machine_parameters(port, items[i].type, &desc);
+        car_get_machine_parameters(port, items[i].car, &desc);
         car_phys_init(car, &desc);
-        if (items[i].type >= 41) {
+        if (items[i].car >= 41) {
 #if VERSION == VERSION_JPN
             /* the car index, not the player's: fixed in the later versions */
             strncpy(car->name, machine_name(&machine_records[i], name), 31);
@@ -2965,7 +2917,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup
             }
         }
         car->index = i;
-        car->kind = items[i].type;
+        car->kind = items[i].car;
         event_set_manager(manager);
         event_set_create_mask(1);
         event_set(car_str_car_calc, (TaskCallback)CarCalc, car, 7);
