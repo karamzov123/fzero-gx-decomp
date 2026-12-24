@@ -14,6 +14,6 @@ void bg_big_exit(void);
 void bg_big_draw(void);
 void bg_big_noop(void);
 s32 bg_big_register_model(s32 mode, AvModel **model);
-u32 bg_big_register_entry(s32 mode, CourseObject *object);
+s32 bg_big_register_entry(s32 mode, CourseObject *object);
 
 #endif

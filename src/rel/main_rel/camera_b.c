@@ -978,7 +978,7 @@ void camera_update_goal_moves(GameCamera *camera) {
     }
 }
 
-extern s32 tv_scale_frame_count(u32);
+extern s32 tv_scale_frame_count(u32 frames);
 #if VERSION == VERSION_PAL
 #define CAMERA_SCALE_FRAMES(x) tv_scale_frame_count(x)
 #else

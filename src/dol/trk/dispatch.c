@@ -36,7 +36,7 @@ int TRKInitializeDispatcher(void) {
     return 0;
 }
 
-s32 TRKDispatchMessage(TRKBuffer *buffer) {
+BOOL TRKDispatchMessage(TRKBuffer *buffer) {
     s32 result = 0x500;
 
     TRKSetBufferPosition(buffer, 0);

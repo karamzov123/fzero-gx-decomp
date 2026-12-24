@@ -2,8 +2,8 @@
 
 /* sfx_sud.c (CRI SFX): the picture's user data. */
 
-s32 SUD_IsTypeC(const void *data, s32 size);
-s32 SUD_IsTypeD(const void *data, s32 size);
+extern s32 SUD_IsTypeC(const void *data, s32 size);
+extern s32 SUD_IsTypeD(const void *data, s32 size);
 void SUD_Finish(void);
 void SUD_Init(void);
 

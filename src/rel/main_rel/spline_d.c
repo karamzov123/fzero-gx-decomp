@@ -615,7 +615,7 @@ void game_progress_init_owned_courses(void) {
     game_progress_clear_new_courses();
 }
 // Returns the selected bit from the rolling flag mask.
-u32 game_progress_is_course_owned(u8 value) {
+s32 game_progress_is_course_owned(u8 value) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return PPC_RLWNM(game_progress.courses_owned, (value + 1) & 0x1f, 31, 31);
 }
@@ -1075,7 +1075,7 @@ u32 game_progress_is_master_class_unlocked(void) {
     return game_progress_extra->master_class_flags & 1;
 }
 // Reads the second status byte and returns its bit-mask value.
-u32 game_progress_is_master_class_new(void) {
+s32 game_progress_is_master_class_new(void) {
     return game_progress_extra->master_class_flags & 2;
 }
 void game_progress_clear_master_class_new(void) {
@@ -1087,10 +1087,10 @@ void game_progress_unlock_diamond_cup(void) {
     }
     game_progress_extra->diamond_cup_flags |= 1;
 }
-u32 game_progress_is_diamond_cup_unlocked(void) {
+int game_progress_is_diamond_cup_unlocked(void) {
     return game_progress_extra->diamond_cup_flags & 1;
 }
-u32 game_progress_is_diamond_cup_new(void) {
+s32 game_progress_is_diamond_cup_new(void) {
     return game_progress_extra->diamond_cup_flags & 2;
 }
 void game_progress_clear_diamond_cup_new(void) {

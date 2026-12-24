@@ -14,7 +14,7 @@ void face_free_all(void);
 void Face(void *context);
 void FaceDisp(void *context);
 FaceListEntry *face_get_entry(s32 index);
-u32 face_is_players_only(void);
+s32 face_is_players_only(void);
 u8 face_get_entry_count(void);
 FaceListEntry *face_find_by_rank(s32 player);
 u32 face_get_heap(void);

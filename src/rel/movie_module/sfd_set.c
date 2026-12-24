@@ -95,7 +95,7 @@ int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output) {
     return 0;
 }
 
-int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
+int SFD_GetTrHn(SfdHandle *handle, int transport, void * *output) {
     void *context;
 
     if (SFLIB_CheckHn(handle) != 0) {

@@ -70,7 +70,7 @@ extern s32 ADXSJD_GetNumChan(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetSfreq(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetTotalNumSmpl(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetOutBps(AdxSjdHandle *decoder);
-extern s32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *decoder);
+extern s32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *handle);
 extern void ADXSJD_Stop(AdxSjdHandle *decoder);
 extern void ADXSJD_Start(AdxSjdHandle *decoder);
 extern void ADXSJD_SetInSj(AdxSjdHandle *decoder, SJ *input);
@@ -94,8 +94,8 @@ extern u32 ADXAMP_Destroy(ADX_AMP *);
 extern SJ *SJRBF_Create(void *, s32, s32);
 void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale);
 void ADXT_Stop(ADXTHandle *handle);
-s32 ADXT_GetStat(ADXTHandle *handle);
-s32 ADXT_GetNumChan(ADXTHandle *handle);
+extern int ADXT_GetStat(ADXTHandle *adxt);
+extern int ADXT_GetNumChan(ADXTHandle *adxt);
 s32 ADXT_GetSfreq(ADXTHandle *handle);
 void ADXT_Destroy(ADXTHandle *adxt);
 
@@ -410,7 +410,7 @@ void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
     }
 }
 
-s32 ADXT_GetNumChan(ADXTHandle *adxt) {
+int ADXT_GetNumChan(ADXTHandle *adxt) {
     if (adxt == 0) {
         ADXERR_CallErrFunc1(adxt_get_channels_error);
         return -1;
@@ -537,7 +537,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
     *scale = adxt_time_unit;
 }
 
-s32 ADXT_GetStat(ADXTHandle *adxt) {
+int ADXT_GetStat(ADXTHandle *adxt) {
     if (!adxt) {
         ADXERR_CallErrFunc1(adxt_get_status_error);
         return -1;

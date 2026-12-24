@@ -167,7 +167,7 @@ int TRKGetFreeBuffer(int *id, TRKBuffer **buffer) {
     return error;
 }
 
-void *TRKGetBuffer(s32 index) {
+void *TRKGetBuffer(int index) {
     void *buffer;
 
     buffer = 0;

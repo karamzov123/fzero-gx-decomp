@@ -441,7 +441,7 @@ f32 car_get_camera_follow_rate(int index);
 f32 car_get_camera_up_rate(int index);
 void car_get_prev_pos(int index, Vec3 *out);
 u8 car_get_count(void);
-u8 car_get_camera_slot(int index);
+extern s8 car_get_camera_slot(s32 index);
 u16 car_get_restart_timer(int index);
 u8 car_get_port(int index);
 s8 car_get_kind(s8 index);
@@ -4117,7 +4117,7 @@ u8 car_get_count(void) {
 /* fzgx:end car_get_count */
 
 /* fzgx:begin car_get_camera_slot */
-u8 car_get_camera_slot(int index) {
+s8 car_get_camera_slot(s32 index) {
     return car_bodies[index].camera_slot;
 }
 /* fzgx:end car_get_camera_slot */

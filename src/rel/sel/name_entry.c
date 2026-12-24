@@ -37,7 +37,7 @@
 
 extern void SelS_DispSpriteBG(void);
 extern void SelS_DispPolygonBG(void *);
-extern void sels_disp_message_bar(const void *);
+extern void sels_disp_message_bar(const void *message);
 extern void sels_disp_button_guide(u32 buttons);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);

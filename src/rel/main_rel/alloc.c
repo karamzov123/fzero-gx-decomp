@@ -14,7 +14,7 @@
 #include "rel/main_rel/objput_api.h"
 
 u32 alloc_pause_wait_frames[2];
-s32 game_is_replay_enabled(void);
+extern s32 game_is_replay_enabled(void);
 void game_get_race_state(RaceState *);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
@@ -292,7 +292,7 @@ f32 fade_get_progress(void) {
     return ratio;
 }
 
-u32 fade_is_fade_in(void) {
+int fade_is_fade_in(void) {
     return (fade_work.flags >> 1) & 1;
 }
 

@@ -264,7 +264,7 @@ extern s32 memcard_get_result(void);
 extern int memcard_has_succeeded(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_set_game_comment(void *);
-extern s32 memcard_is_card_inserted(u32);
+extern int memcard_is_card_inserted(s32 index);
 extern int memcard_get_game_card_serial(s64 *serial);
 extern s32 memcard_mount_and_check(u32);
 extern void memcard_unmount(s32 index);

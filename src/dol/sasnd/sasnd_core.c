@@ -561,7 +561,7 @@ s32 SndSendCommand(u32 value) {
     return result;
 }
 
-s32 SndSendSystemCommand(u16 id, s32 command, s16 value) {
+s32 SndSendSystemCommand(u16 id, u32 command, s16 value) {
     s32 result;
     u32 message;
     s32 i;

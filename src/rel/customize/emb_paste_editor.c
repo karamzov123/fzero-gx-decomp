@@ -1240,7 +1240,7 @@ s16 emb_paste_count_emblems(MachineEmblem *entry) {
 
 extern void memcard_init_file_lists(void);
 extern u8 memcard_get_busy_slots(void);
-extern int memcard_is_card_inserted(s32);
+extern int memcard_is_card_inserted(s32 index);
 extern void memcard_request_file_list(s32, u32);
 extern int memcard_has_succeeded(void);
 extern void memcard_free_file_lists(void);

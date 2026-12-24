@@ -2,9 +2,10 @@
 #define REL_MAIN_REL_GET_LINE_API_H
 
 #include "types.h"
+#include "game/vec3.h"
 
 /* rel/main_rel/get_line.c */
 void get_line_clear(void);
-u32 get_line_get_cur_frame(void *out_pos, void *out_up, u32 *out_forward, void *out_half_height);
+u32 get_line_get_cur_frame(Vec3 *out_pos, Vec3 *out_up, Vec3 *out_forward, f32 *out_half_height);
 
 #endif

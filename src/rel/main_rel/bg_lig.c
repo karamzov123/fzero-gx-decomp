@@ -18,7 +18,7 @@
 
 
 
-s32 bg_lig_register_entry(u32 rule, CourseObject *object) {
+s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
     BgLigWork *work;
     RainRippleWork *ripples;
     CourseObject *scan;
@@ -233,7 +233,7 @@ int link_is_state(void) {
     return 0;
 }
 
-int link_stub_zero_c(void) {
+u8 link_stub_zero_c(void) {
     return 0;
 }
 

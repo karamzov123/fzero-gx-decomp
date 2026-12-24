@@ -5,7 +5,7 @@
 #include "rel/main_rel/enemy_ctrl.h"
 
 /* rel/main_rel/enemy_ctrl_c.c */
-u32 efb_peek_is_enabled(void);
+s32 efb_peek_is_enabled(void);
 u16* efb_peek_get_x_ptr(void);
 u8* efb_peek_get_y_ptr(void);
 u8* efb_peek_get_screen_y_ptr(void);

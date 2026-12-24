@@ -19,7 +19,7 @@ extern s32 TRKWriteUARTN(const void *data, u32 size);
 extern s32 TRKSetBufferPosition(TRKBuffer *, u32);
 extern uintptr_t TRKResetBuffer(TRKBuffer *, u32);
 extern s32 TRKMessageSend(TRKBuffer *);
-extern s32 TRKTargetStopped(void);
+extern BOOL TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);
 extern u32 TRKTargetGetPC(void);
 extern s32 TRKTargetSingleStep(u32, BOOL);
@@ -103,7 +103,7 @@ void OutputData(const u8 *data, u32 length) {
     MWTRACE(8, "\n");
 }
 
-u32 GetTRKConnected(void) {
+s32 GetTRKConnected(void) {
     return trkConnected;
 }
 

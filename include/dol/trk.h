@@ -32,7 +32,7 @@ s32 ddh_cc_peek(void);
 s32 ddh_cc_initinterrupts(void);
 /* dol/trk/dispatch.c */
 int TRKInitializeDispatcher(void);
-s32 TRKDispatchMessage(TRKBuffer *buffer);
+BOOL TRKDispatchMessage(TRKBuffer *buffer);
 /* dol/trk/dolphin_trk.c */
 void InitMetroTRK(void);
 void InitMetroTRK_BBA(void);
@@ -88,13 +88,13 @@ void TRKRestoreExtended1Block(void);
 s32 TRKMessageSend(TRKBuffer *buffer);
 /* dol/trk/msgbuf.c */
 int TRKGetFreeBuffer(int *id, TRKBuffer **buffer);
-void *TRKGetBuffer(s32 index);
+void *TRKGetBuffer(int index);
 void TRKReleaseBuffer(s32 index);
 uintptr_t TRKResetBuffer(TRKBuffer *buffer, u32 keepData);
 s32 TRKSetBufferPosition(TRKBuffer *buffer, u32 position);
 /* dol/trk/msghndlr.c */
 void OutputData(const u8 *data, u32 length);
-u32 GetTRKConnected(void);
+s32 GetTRKConnected(void);
 void SetTRKConnected(u32 connected);
 s32 TRKDoConnect(TRKBuffer *message);
 s32 TRKDoDisconnect(TRKBuffer *message);
@@ -146,7 +146,7 @@ s32 TRKTargetSingleStep(u32 count, BOOL stepOver);
 s32 TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, BOOL stepOver);
 u32 TRKTargetGetPC(void);
 s32 TRKTargetSupportRequest(void);
-u32 TRKTargetStopped(void);
+BOOL TRKTargetStopped(void);
 void TRKTargetSetStopped(u32 stopped);
 s32 TRKTargetStop(void);
 void TRKTargetSetInputPendingPtr(void *ptr);

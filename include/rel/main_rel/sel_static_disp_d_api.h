@@ -10,7 +10,7 @@ s16 parts_get_random_flagged(s16 kind, u32 required_mask, u32 forbidden_mask);
 u32 parts_get_flags(s16 index);
 char *parts_get_name(s16 part, char *out, s16 language);
 s16 parts_get_total_weight(s16 body, s16 cockpit, s16 booster);
-int parts_get_count(void);
+s16 parts_get_count(void);
 s16 parts_get_count_of_kind(s16 kind);
 s16 parts_get_part_of_kind(s16 kind, s16 index);
 s16 parts_get_flagged_index_in_kind(s16 wanted, s16 kind, u32 mask);

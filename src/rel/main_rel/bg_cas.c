@@ -349,7 +349,7 @@ extern u32 game_rand_seed;
 
 
 extern s16 phys_get_obj_count(s16);
-extern PhysObj *phys_get_obj(s16, s16);
+extern PhysObj *phys_get_obj(s16 type, s16 index);
 extern s32 phys_has_obj_flags(PhysObj *, u64);
 extern void phys_set_obj_flags(PhysObj *, u64);
 extern void phys_clear_obj_flags(PhysObj *, u64);
@@ -362,9 +362,9 @@ extern void phys_set_obj_alpha(f32, PhysObj *);
 extern void phys_set_obj_alpha(void *base, f32 value);
 #define phys_set_obj_alpha(value, obj) (phys_set_obj_alpha)((obj), (value))
 #endif
-extern void phys_set_obj_pos(PhysObj *, Vec3 *);
-extern void phys_set_obj_ang_vel(PhysObj *, Vec3 *);
-extern void phys_set_obj_vel(PhysObj *, Vec3 *);
+extern void phys_set_obj_pos(PhysObj *base, Vec3 *value);
+extern void phys_set_obj_ang_vel(PhysObj *base, Vec3 *value);
+extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {

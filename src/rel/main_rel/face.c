@@ -888,7 +888,7 @@ FaceListEntry *face_get_entry(s32 index) {
 /* fzgx:end face_get_entry */
 
 /* fzgx:begin face_is_players_only */
-u32 face_is_players_only(void) {
+s32 face_is_players_only(void) {
     return face_players_only;
 }
 /* fzgx:end face_is_players_only */

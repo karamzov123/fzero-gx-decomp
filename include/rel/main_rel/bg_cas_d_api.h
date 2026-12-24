@@ -22,6 +22,6 @@ void bg_mut_exit(void);
 void bg_mut_draw(void);
 void bg_mut_noop(void);
 s32 bg_mut_register_model(u32 kind, void *model);
-int bg_mut_register_entry(int rule, CourseObject *object);
+s32 bg_mut_register_entry(s32 rule, CourseObject *object);
 
 #endif

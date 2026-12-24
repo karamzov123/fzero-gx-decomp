@@ -115,7 +115,7 @@ extern u8 game_menu_ports[4];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern s8 camera_set_type(s8, s32);
+extern s8 camera_set_type(s8 type, u32 car_index);
 extern void camera_reset_viewport(s32);
 extern void camera_manager_destroy(void);
 extern void game_get_race_state(RaceState *);
@@ -123,7 +123,7 @@ extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
-extern char *ordinal_get_suffix_for_language(s32, s32);
+extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
@@ -143,7 +143,7 @@ extern void game_progress_clear_master_class_new(void);
 extern s32 game_progress_is_diamond_cup_new(void);
 extern void game_progress_clear_diamond_cup_new(void);
 extern void get_line_update(void *);
-extern s16 sels_get_chara_car(s32);
+extern s16 sels_get_chara_car(s32 chara_id);
 extern s16 sels_get_stock_car(s16);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_num(s16);

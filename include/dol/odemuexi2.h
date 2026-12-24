@@ -6,9 +6,9 @@
 /* dol/odemuexi2/DebuggerDriver.c */
 void DBClose(void);
 void DBOpen(void);
-int DBWrite(const void *src, int size);
-u32 DBRead(void *buffer, u32 count);
-u32 DBQueryData(void);
+s32 DBWrite(const void *src, int size);
+s32 DBRead(void *buffer, u32 count);
+s32 DBQueryData(void);
 u32 DBInitInterrupts(void);
 void DBInitComm(u32 *inputFlagPtr, u32 mtrCallback);
 void MWCallback(void);

@@ -13,6 +13,6 @@ void bg_por_exit(void);
 void bg_por_draw(void);
 void bg_por_noop(void);
 s32 bg_por_register_model(u32 kind, void *model);
-int bg_por_register_entry(int kind, CourseObject *source);
+s32 bg_por_register_entry(s32 kind, CourseObject *source);
 
 #endif

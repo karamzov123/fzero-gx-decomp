@@ -52,7 +52,7 @@ f32 car_get_engine_speed(s32 index);
 f32 car_get_camera_follow_rate(int index);
 f32 car_get_camera_up_rate(int index);
 u8 car_get_count(void);
-u8 car_get_camera_slot(int index);
+s8 car_get_camera_slot(s32 index);
 u16 car_get_restart_timer(int index);
 u8 car_get_port(int index);
 s8 car_get_kind(s8 index);

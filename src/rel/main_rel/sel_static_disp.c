@@ -412,7 +412,7 @@ void sels_disp_balance_bar_2p(s32 x, s32 y, s32 car, s32 slot);
 
 void sels_disp_balance_bar_4p(s32 x, s32 y, s32 car, s32 slot);
 
-void sels_disp_message_bar(void* message);
+extern void sels_disp_message_bar(const void *message);
 
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx);
 
@@ -1164,7 +1164,7 @@ static const u32 sels_rob_pos[3] = {
     0x00000000U, 0x00000000U, 0x00000000U
 };
 
-void sels_disp_rob(s16 idx, void *eye, void *target, Rob *robs, Rob *partners, s32 mode) {
+void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode) {
     u8 buf[60];
     u32 mask[3];
     s16 e;
@@ -3202,7 +3202,7 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
     }
 }
 
-void sels_disp_message_bar(void* message) {
+void sels_disp_message_bar(const void *message) {
     sels_disp_message_bar_sized(message, race_select.flags & 0x40000000);
 }
 

@@ -193,7 +193,7 @@ static inline void add_exec_event(CameraManager *manager, s16 id) {
     manager->exec_events[manager->exec_event_count++] = id;
 }
 
-s8 camera_set_type(s8 type, s32 car_index) {
+s8 camera_set_type(s8 type, u32 car_index) {
     u32 i;
     s8 old;
     u32 num = 0;
@@ -691,7 +691,7 @@ void camera_setup_view(u32 view) {
 }
 
 extern void av_copy_memset_lc(void *, u32, u32);
-s32 game_is_replay_enabled(void);
+extern s32 game_is_replay_enabled(void);
 
 void camera_reset_viewport(s32 index) {
     f32 width;
@@ -800,7 +800,7 @@ extern u8 free_camera_editor_open;
 
 extern f32 free_camera_ease[6];
 
-u32 camera_is_free_active(void) {
+s32 camera_is_free_active(void) {
     // Reports the active camera object's top-bit flag, or zero when no object is active.
     if (camera_manager != 0) {
         return camera_manager->flags & (1u << 31);

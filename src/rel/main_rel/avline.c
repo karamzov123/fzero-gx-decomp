@@ -46,7 +46,7 @@ void avline_set_line_width(u8 line_width) {
     avline_state.line_width = line_width;
 }
 
-void avline_set_blend(u32 type, u32 src, u32 dst, u32 op) {
+void avline_set_blend(s32 type, s32 src, s32 dst, s32 op) {
     avline_state.blendType = type;
     avline_state.blendSrc = src;
     avline_state.blendDst = dst;

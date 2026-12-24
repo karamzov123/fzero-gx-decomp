@@ -915,7 +915,7 @@ s16 parts_get_total_weight(s16 body, s16 cockpit, s16 booster) {
 /* fzgx:end parts_get_total_weight */
 
 /* fzgx:begin parts_get_count */
-int parts_get_count(void) {
+s16 parts_get_count(void) {
     return 75;
 }
 /* fzgx:end parts_get_count */

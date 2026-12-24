@@ -18,7 +18,7 @@ void alloc_update_delayed_frees(void);
 void fade_set_color(GXColor value);
 void fade_stop(void);
 f32 fade_get_progress(void);
-u32 fade_is_fade_in(void);
+int fade_is_fade_in(void);
 void fade_clear_active(void);
 void debug_save_reset(void);
 void pause_update_flags(void);

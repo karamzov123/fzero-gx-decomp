@@ -17,6 +17,6 @@ void scene_models_load_named(u32 index, char *name);
 void scene_models_free(u32 index);
 void offset_table_relocate(void *raw);
 char *strtable_get(StringTable *table, u32 index);
-int strtable_find(StringTable *table, const char *value);
+s32 strtable_find(StringTable *table, const char *value);
 
 #endif

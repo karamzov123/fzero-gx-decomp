@@ -26,7 +26,7 @@ extern GamePad pad_buttons[4];
 extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
-extern u32 StaffRollIsActive(void);
+extern s32 StaffRollIsActive(void);
 
 
 extern u32 bg_win_gx_cleared_work[16];
@@ -116,11 +116,11 @@ void StaffRollDisp(void *context) {
     }
 }
 
-u32 StaffRollIsActive(void) {
+s32 StaffRollIsActive(void) {
     return staff_roll_active;
 }
 
-u32 StaffRollIsFinished(void) {
+s32 StaffRollIsFinished(void) {
     return staff_roll_finished;
 }
 
@@ -135,7 +135,7 @@ void StaffRollStop(void) {
 extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
-extern u32 StaffRollIsActive(void);
+extern s32 StaffRollIsActive(void);
 
 
 extern u32 bg_win_gx_cleared_work[16];
@@ -288,7 +288,7 @@ font_set_color(line->color);
 extern u8 ac_setup_magcard_state[8];
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
-extern u32 StaffRollIsActive(void);
+extern s32 StaffRollIsActive(void);
 
 
 extern u32 bg_win_gx_cleared_work[16];

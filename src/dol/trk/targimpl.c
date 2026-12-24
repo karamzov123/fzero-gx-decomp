@@ -954,7 +954,7 @@ s32 TRKTargetSupportRequest(void) {
     return result;
 }
 
-u32 TRKTargetStopped(void) {
+BOOL TRKTargetStopped(void) {
     return gTRKState.isStopped;
 }
 

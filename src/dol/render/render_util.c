@@ -482,7 +482,7 @@ void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out) {
 }
 
 #if VERSION == VERSION_USA
-s32 tv_scale_frame_count(s32 frames) {
+s32 tv_scale_frame_count(u32 frames) {
     return frames;
 }
 #elif VERSION == VERSION_PAL

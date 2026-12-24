@@ -36,11 +36,11 @@ void ADXT_Stop(ADXTHandle *adxt);
 void ADXT_Pause(ADXTHandle *adxt, int paused);
 void ADXT_SetAutoRcvr(ADXTHandle *adxt, int enabled);                          /* ADXT_SetAutoRcvr */
 void ADXGC_SetAdjsfreqFlg(ADXTHandle *adxt, int enabled);                          /* ADXGC_SetAdjsfreqFlg */
-int ADXT_GetStat(ADXTHandle *adxt);                                        /* ADXT_GetStat */
+extern int ADXT_GetStat(ADXTHandle *adxt);
 int ADXT_GetErrCode(ADXTHandle *adxt);                                        /* ADXT_GetErrCode */
 int ADXT_GetSfreq(ADXTHandle *adxt);                                        /* ADXT_GetSfreq */
 int ADXT_GetNumSmpl(ADXTHandle *adxt);                                        /* ADXT_GetNumSmpl */
-int ADXT_GetNumChan(ADXTHandle *adxt);                                        /* ADXT_GetNumChan */
+extern int ADXT_GetNumChan(ADXTHandle *adxt);
 void ADXT_GetTime(ADXTHandle *adxt, s32 *value, s32 *scale);               /* ADXT_GetTime */
 int ADXT_DiscardSmpl(ADXTHandle *adxt, int samples);                           /* ADXT_DiscardSmpl */
 void ADXT_SetSvrFreq(ADXTHandle *adxt, int frequency);                        /* ADXT_SetSvrFreq */

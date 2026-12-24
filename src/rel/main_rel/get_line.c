@@ -202,7 +202,7 @@ u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,
  return probe->m_search;
 }
 
-u32 get_line_get_cur_frame(void *out_pos, void *out_up, u32 *out_forward, void *out_half_height) {
+u32 get_line_get_cur_frame(Vec3 *out_pos, Vec3 *out_up, Vec3 *out_forward, f32 *out_half_height) {
     u8 *coli_state;
     u32 prev_pos[3];
     u32 next_pos[3];

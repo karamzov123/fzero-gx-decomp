@@ -19,8 +19,8 @@ extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
 extern void DBClose(void);
 extern void DBOpen(void);
-extern s32 DBWrite(void *, s32);
-extern s32 DBRead(void *buf, u32 count);
+extern s32 DBWrite(const void *src, int size);
+extern s32 DBRead(void *buffer, u32 count);
 extern s32 DBQueryData(void);
 extern u32 DBInitInterrupts(void);
 extern void DBInitComm(u32 *input_pending, u32 callback);

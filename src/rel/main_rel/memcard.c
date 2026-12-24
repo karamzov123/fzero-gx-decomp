@@ -506,16 +506,16 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
 void memcard_draw_access_progress(void);
 void memcard_draw(void);
 u8 memcard_get_busy_slots(void);
-u32 memcard_get_result(void);
+extern s32 memcard_get_result(void);
 s32 memcard_get_probe_result(u32 chan);
-s32 memcard_has_succeeded(void);
+extern int memcard_has_succeeded(void);
 void memcard_make_file_comment(s32 file_type, char *comment);
 void memcard_set_game_comment(void *comment);
 int memcard_is_writing(void);
-int memcard_is_card_inserted(int index);
+extern int memcard_is_card_inserted(s32 index);
 s32 memcard_is_card_available(s32 index);
 s32 memcard_has_corrupt_file(void);
-u32 memcard_has_error(void);
+extern s32 memcard_has_error(void);
 void memcard_forget_game_card(void);
 int memcard_get_game_card_serial(s64 *serial);
 u32 memcard_get_save_timestamp(void);
@@ -8814,7 +8814,7 @@ u8 memcard_get_busy_slots(void) {
     return result;
 }
 
-u32 memcard_get_result(void) {
+s32 memcard_get_result(void) {
     return memcard_last_result;
 }
 #undef memcard_pending_request
@@ -8837,7 +8837,7 @@ s32 memcard_get_probe_result(u32 chan) {
 }
 
 /* VIEWS */
-s32 memcard_has_succeeded(void) {
+int memcard_has_succeeded(void) {
     return memcard_succeeded;
 }
 
@@ -8898,7 +8898,7 @@ int memcard_is_writing(void) {
 
 // Return whether the indexed memory-card entry is not in the unavailable state.
 
-int memcard_is_card_inserted(int index) {
+int memcard_is_card_inserted(s32 index) {
     return memcard_slots[index].probe_result != -3;
 }
 
@@ -8919,7 +8919,7 @@ s32 memcard_has_corrupt_file(void) {
 }
 
 /* VIEWS */
-u32 memcard_has_error(void) {
+s32 memcard_has_error(void) {
     return memcard_last_result != 0;
 }
 

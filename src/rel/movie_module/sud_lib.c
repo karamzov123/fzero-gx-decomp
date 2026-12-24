@@ -39,7 +39,7 @@ void SUD_Finish(void) {
 /* --- rel/movie_module/SUD_IsTypeD.c --- */
 /* --- rel/movie_module/SUD_IsTypeD.c --- */
 
-s32 SUD_IsTypeD(void *data, s32 size) {
+s32 SUD_IsTypeD(const void *data, s32 size) {
     if (data == 0 || size < 0) {
         return 0;
     }
@@ -48,7 +48,7 @@ s32 SUD_IsTypeD(void *data, s32 size) {
 
 /* --- rel/movie_module/SUD_IsTypeC.c --- */
 
-s32 SUD_IsTypeC(void *data, s32 size) {
+s32 SUD_IsTypeC(const void *data, s32 size) {
     if (data == 0 || size < 0) {
         return 0;
     }

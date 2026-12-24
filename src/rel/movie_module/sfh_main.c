@@ -233,7 +233,7 @@ void SFH_Finish(void) {
     }
 }
 
-SFHHandle *SFH_Create(const void *header, s32 header_size) {
+SFHHandle *SFH_Create(const void *header, u32 header_size) {
     s32 capacity = sfh_libwork.capacity;
     SFHHandle *objects = sfh_libwork.objects;
     SFHHandle *handle = 0;

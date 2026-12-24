@@ -25,7 +25,7 @@ extern int SFPL2_Pause(SfdHandle *handle, int paused);                          
 extern void SFSEE_ExecServer(SfdHandle *handle);                                     /* SFSEE_ExecServer */
 extern void SFSEE_FixAvPlay(SfdHandle *handle, int video, int audio);               /* SFSEE_FixAvPlay */
 extern void SFSEE_InitHn(SfdSeekState *state);                                   /* SFSEE_InitHn */
-extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* SFD_CmpTime */
+extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
 extern s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTime */
 extern s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTimeSub */
 extern s32 SFTIM_IsStagnant(SfdHandle *handle);                                      /* SFTIM_IsStagnant */
@@ -845,7 +845,7 @@ static int sfply_GetSupply(SfdHandle *handle, SfdBufferTransfer *transfer) {
     return result;
 }
 
-int SFD_GetFrm(SfdHandle *handle, void **frame) {
+int SFD_GetFrm(SfdHandle *handle, SfdVideoFrameInfo * *frame) {
     int result;
 
     *frame = 0;
@@ -859,7 +859,7 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
     return result;
 }
 
-int SFD_RelFrm(SfdHandle *handle, void *frame) {
+int SFD_RelFrm(SfdHandle *handle, SfdVideoFrameInfo *frame) {
     if (SFLIB_CheckHn(handle) != 0) {
         return SFLIB_SetErr(0, 0xFF000137);
     }

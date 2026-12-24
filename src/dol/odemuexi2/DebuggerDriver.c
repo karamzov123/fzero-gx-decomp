@@ -14,7 +14,7 @@ void DBClose(void) {
 void DBOpen(void) {
 }
 
-int DBWrite(const void *src, int size);
+extern s32 DBWrite(const void *src, int size);
 
 
 
@@ -71,7 +71,7 @@ static inline BOOL _DBGReadStatus(u32 *p1) {
     return !((failed) != 0);
 }
 
-int DBWrite(const void *src, int size) {
+s32 DBWrite(const void *src, int size) {
     u32 v;
     u32 busyFlag;
     BOOL interrupts = OSDisableInterrupts();
@@ -105,7 +105,7 @@ u32 db_exi2_mtr_callback __attribute__((aligned(8)));
 
 BOOL DBGRead(u32 offset, u32 *buffer, s32 size);
 
-u32 DBRead(void *buffer, u32 count) {
+s32 DBRead(void *buffer, u32 count) {
     u32 interrupt_state;
     u32 base;
     interrupt_state = OSDisableInterrupts();
@@ -126,7 +126,7 @@ u32 DBRead(void *buffer, u32 count) {
 BOOL DBGReadStatus(u32 *value);
 BOOL DBGReadMailbox(u32 *value);
 
-u32 DBQueryData(void) {
+s32 DBQueryData(void) {
     u32 interrupts;
     u32 mail;
 

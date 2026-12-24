@@ -103,8 +103,8 @@ int SFD_Start(SfdHandle *handle);
 int SFD_Stop(SfdHandle *handle);
 int SFPLY_GetResetFlg(void);
 int SFD_TermSupply(SfdHandle *handle);
-int SFD_GetFrm(SfdHandle *handle, void **frame);
-int SFD_RelFrm(SfdHandle *handle, void *frame);
+int SFD_GetFrm(SfdHandle *handle, SfdVideoFrameInfo * *frame);
+int SFD_RelFrm(SfdHandle *handle, SfdVideoFrameInfo *frame);
 int SFD_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply);
 /* rel/movie_module/sfd_pts.c */
 void SFPTS_InitPtsQue(SfdPtsQueue *queue);
@@ -120,7 +120,7 @@ int SFD_SetCond(SfdHandle *handle, int condition, intptr_t value);
 int SFD_GetCond(SfdHandle *handle, int condition, intptr_t *value);
 int SFD_GetStreamInf(SfdHandle *handle, SfdPlaybackSettings *output);
 int SFD_GetPlyInf(SfdHandle *handle, SfdPlaybackRuntime *output);
-int SFD_GetTrHn(SfdHandle *handle, int transport, void **output);
+int SFD_GetTrHn(SfdHandle *handle, int transport, void * *output);
 int SFD_GetRawHeader(SfdHandle *handle, void **data, u32 *size);
 /* rel/movie_module/sfd_tim.c */
 void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency);
@@ -138,7 +138,7 @@ s32 SFD_GetTime(SfdHandle *handle, s32 *value, s32 *scale);
 s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale);
 s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);
 s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale);
-s32 SFD_CmpTime(s32 lhs_value, s32 lhs_scale, s32 rhs_value, s32 rhs_scale);
+int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
 void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, s32 index);
 void SFTIM_Pause(SfdHandle *handle, s32 state);
 void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale);

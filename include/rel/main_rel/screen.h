@@ -13,7 +13,7 @@ void screen_cycle_mode(void);
 void screen_set_mode(u8 value);
 void screen_draw_border_lines(void);
 u32 *screen_get_mode_ptr(void);
-u32 screen_get_mode(void);
+s32 screen_get_mode(void);
 s32 prog_is_question_open(void);
 s32 prog_is_question_restarting(void);
 void prog_restart_question(void);

@@ -93254,7 +93254,7 @@ extern u8 game_menu_ports[4];
 
 
 extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_chara_car(s32);
+extern s16 sels_get_chara_car(s32 chara_id);
 
 /* rows of the debug menu; the last one, the language, is not in GFZJ01 */
 #define IV_ROWS VERSION_SELECT(5, 5, 4)

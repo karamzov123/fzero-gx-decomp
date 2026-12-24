@@ -862,7 +862,7 @@ void ranking_filter_and_sort(u8 car_filter, u8 sort_key) {
     }
 }
 
-u32 ranking_has_new_record(void) {
+s32 ranking_has_new_record(void) {
     return ranking_new_record_found;
 }
 

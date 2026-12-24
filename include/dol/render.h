@@ -17,6 +17,6 @@ GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter);
 GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 void render_fill_view(GXColor *color);
 void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
-s32 tv_scale_frame_count(s32 frames);
+s32 tv_scale_frame_count(u32 frames);
 
 #endif

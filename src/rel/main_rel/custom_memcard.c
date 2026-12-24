@@ -325,7 +325,7 @@ void custom_memcard_list_load_process(void) {
     }
 }
 
-u32 custom_memcard_get_last_slot(void) {
+int custom_memcard_get_last_slot(void) {
     return custom_memcard_last_slot;
 }
 

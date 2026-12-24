@@ -170,7 +170,7 @@ char *strtable_get(StringTable *table, u32 index) {
     return str;
 }
 
-int strtable_find(StringTable *table, const char *value) {
+s32 strtable_find(StringTable *table, const char *value) {
     u32 count = table->count & 0x7fffffff;
     char *str = table->strings;
     u32 index = 0;

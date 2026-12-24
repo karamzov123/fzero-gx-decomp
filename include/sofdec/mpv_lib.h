@@ -67,7 +67,7 @@ s32 MPV_SetCondition(MPVContext *movie, s32 index, intptr_t value);
 void MPVM2V_Init(void);
 void MPVM2V_Finish(void *context);
 void *MPVM2V_Create(void);
-void MPVM2V_Destroy(void);
+void MPVM2V_Destroy(void *);
 int MPVM2V_DecHeader(void *context, void *stream);
 int MPVM2V_DecFrame(void *context, void *stream, void *buffers);
 /* rel/movie_module/mpv_mc.c */

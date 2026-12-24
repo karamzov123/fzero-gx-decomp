@@ -11,11 +11,11 @@
 typedef struct SFHHandle SFHHandle;
 
 extern void SUD_SearchSudDat(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
-extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */
-extern void SFD_GetFrm(SfdHandle *sfd, SfdVideoFrameInfo **frame);                   /* SFD_GetFrm */
+extern int SFD_RelFrm(SfdHandle *handle, SfdVideoFrameInfo *frame);
+extern int SFD_GetFrm(SfdHandle *handle, SfdVideoFrameInfo * *frame);
 extern int SFD_GetRawHeader(SfdHandle *sfd, void **data, u32 *size);
 extern int SFD_GetFps(SfdHandle *sfd, int *frame_rate);                              /* SFD_GetFps */
-extern SFHHandle *SFH_Create(const void *data, u32 size);                            /* SFH_Create */
+extern SFHHandle *SFH_Create(const void *header, u32 header_size);
 extern void SFH_Destroy(SFHHandle *header);                                           /* SFH_Destroy */
 extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);                   /* SFH_AnlyFtrColType */
 extern int SFH_AnlyMaxFrmNum(SFHHandle *header, int *count);                                /* SFH_AnlyMaxFrmNum */

@@ -450,7 +450,7 @@ void hud_set_lap_time(u32 index, u32 value);
 void hud_set_best_lap_time(u32 view, u32 time);
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 void hud_draw_energy_meter_for_operation(s32 car_index);
-u32 efb_peek_is_enabled(void);
+extern s32 efb_peek_is_enabled(void);
 u16* efb_peek_get_x_ptr(void);
 u8* efb_peek_get_y_ptr(void);
 u8* efb_peek_get_screen_y_ptr(void);

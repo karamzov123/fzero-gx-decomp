@@ -8,7 +8,7 @@ s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u
 u32 SndExit(void);
 void SndUpdate(void);
 s32 SndSendCommand(u32 value);
-s32 SndSendSystemCommand(u16 id, s32 command, s16 value);
+s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
 s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 s32 SndGetBankVolume(u32 bankIndex, s32 command);
 s32 SndAttachBank(u32 bankIndex);

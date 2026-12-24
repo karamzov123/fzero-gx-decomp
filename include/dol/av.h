@@ -101,8 +101,8 @@ u32 gxutil_end_display_list(void);
 void gxutil_reset_vtx_desc_cache(void);
 u32 gxutil_get_vertex_size(u32 mask, s32 packed);
 void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
-void gxutil_set_mat_color0(GXStateColor color);
-void gxutil_set_amb_color0(GXStateColor color);
+void gxutil_set_mat_color0(GXColor color);
+void gxutil_set_amb_color0(GXColor color);
 void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 /* dol/av/mathutil.c */
 void mathutil_init(void);

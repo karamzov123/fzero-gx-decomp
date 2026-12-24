@@ -75,7 +75,7 @@ extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);            
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
 extern SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup);           /* SFD_Create */
-extern int SFD_GetTrHn(SfdHandle *sfd, int transport, void **handle);        /* SFD_GetTrHn */
+extern int SFD_GetTrHn(SfdHandle *handle, int transport, void * *output);
 extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);            /* SFD_SetCond */
 extern void MWSTM_Destroy(ADXStream *stream);                                  /* MWSTM_Destroy */
 extern ADXStream *MWSTM_Create(SJ *sj);                                       /* MWSTM_Create */

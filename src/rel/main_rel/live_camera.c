@@ -170,7 +170,7 @@ extern void live_camera_update_course_shot(LiveCamera *cam);
 extern void live_camera_update_stage_shot(LiveCamera *cam);
 extern u32 pause_flags;
 extern u32 game_rand_seed;
-extern s8 camera_set_type(s8 type, s32 car_index);
+extern s8 camera_set_type(s8 type, u32 car_index);
 extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, void *out);

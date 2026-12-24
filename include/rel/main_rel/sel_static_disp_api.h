@@ -26,7 +26,7 @@ void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 pl
 void sels_get_stock_car_ratings(int index, u8* body, u8* boost, u8* grip, s16 player);
 void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 player);
 void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player);
-void sels_disp_message_bar(void* message);
+void sels_disp_message_bar(const void *message);
 void sels_disp_message_bar_full(void* message);
 void sels_disp_message_bar_sized(const char *message, s32 ac_mode);
 void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 index);
@@ -71,7 +71,7 @@ void sels_disp_course_music_toggle(u8 course);
 u8 sels_get_player_order(u8 player);
 int sels_get_player_by_order(u8 order);
 void result_draw(void);
-void sels_disp_rob(s16 idx, void *eye, void *target, Rob *robs, Rob *partners, s32 mode);
+void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode);
 s32 sels_rob_view_callback(void *context);
 s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value);
 void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);

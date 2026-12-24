@@ -31,11 +31,11 @@ void TRKGetInput(void);
 
 extern void *gTRKInputPendingPtr;
 
-void *TRKGetBuffer(int);
+extern void *TRKGetBuffer(int index);
 
 void *TRKGetBuffer(int idx);
 
-BOOL TRKDispatchMessage(TRKBuffer *buffer);
+extern BOOL TRKDispatchMessage(TRKBuffer *buffer);
 
 s32 TRKTargetContinue(void);
 
@@ -47,7 +47,7 @@ s32 TRKTargetInterrupt(TRKEvent *event);
 
 DSError TRKTargetSupportRequest();
 
-BOOL TRKTargetStopped(void);
+extern BOOL TRKTargetStopped(void);
 
 static inline void TRKHandleRequestEvent(TRKEvent *event) {
     TRKBuffer *buffer = TRKGetBuffer(event->msgBufID);

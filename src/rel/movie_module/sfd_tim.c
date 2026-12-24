@@ -22,7 +22,7 @@ void sftim_Tc2Time59N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time29N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2Time23N(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
 void sftim_Tc2TimeN(s32 rate, SfdTimeCode *timecode, s32 *value, s32 *scale);
-s32 SFD_CmpTime(s32 lhs_value, s32 lhs_scale, s32 rhs_value, s32 rhs_scale);
+extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale);
 s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale);
 s32 sftim_GetTimeExtClock(SfdHandle *handle, s32 *value, s32 *scale);
 s32 sftim_GetTimeUfrm(SfdHandle *handle, s32 *value, s32 *scale);
@@ -441,7 +441,7 @@ s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale) {
     return 1;
 }
 
-s32 SFD_CmpTime(s32 lhs_value, s32 lhs_scale, s32 rhs_value, s32 rhs_scale) {
+int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale) {
     return UTY_CmpTime(lhs_value, lhs_scale, rhs_value, rhs_scale);
 }
 

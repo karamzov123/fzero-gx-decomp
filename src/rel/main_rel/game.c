@@ -458,7 +458,7 @@ extern void game_progress_set_gp_race_finished(u8, u8, u8, u8);
 extern void game_progress_unlock_master_class(void);
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void game_progress_unlock_diamond_cup(void);
-extern u32 game_progress_is_diamond_cup_unlocked(void);
+extern int game_progress_is_diamond_cup_unlocked(void);
 extern void game_progress_set_cup_won(u8, u8);
 extern int game_progress_is_cup_won(u8, u8);
 extern void game_progress_unlock_ending_movie(s32);
@@ -608,7 +608,7 @@ CarProgress *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
 u8 game_get_lap_count(void);
 u32 game_get_race_mode(void);
 s32 game_is_paused2(void);
-u32 game_is_pause_flag_set(void);
+extern s32 game_is_pause_flag_set(void);
 s32 game_get_machine_stock(void);
 u8 game_get_course_id(void);
 u8 game_get_racer_car(u8 index);
@@ -635,9 +635,9 @@ void game_reset_arrow_timers(void);
 void yajirushi_disp(void *context);
 void game_set_pause_flag(u32 paused);
 s32 game_get_countdown_timer(void);
-u32 game_is_replay_enabled(void);
+extern s32 game_is_replay_enabled(void);
 u8 game_is_initialized(void);
-u32 game_is_rolling_start(void);
+extern s32 game_is_rolling_start(void);
 u32 game_are_effects_disabled(void);
 void game_set_car_effects_enabled(s32 enabled);
 u32 game_are_car_effects_disabled(void);
@@ -7669,7 +7669,7 @@ s32 game_is_paused2(void) {
 /* fzgx:end game_is_paused2 */
 
 /* fzgx:begin game_is_pause_flag_set */
-u32 game_is_pause_flag_set(void) {
+s32 game_is_pause_flag_set(void) {
     if (game_initialized == 0) {
         return 0;
     }
@@ -8097,7 +8097,7 @@ s32 game_get_countdown_timer(void) {
 /* fzgx:end game_get_countdown_timer */
 
 /* fzgx:begin game_is_replay_enabled */
-u32 game_is_replay_enabled(void) {
+s32 game_is_replay_enabled(void) {
     return game_race_state.flags & 0x00800000;
 }
 /* fzgx:end game_is_replay_enabled */
@@ -8109,7 +8109,7 @@ u8 game_is_initialized(void) {
 /* fzgx:end game_is_initialized */
 
 /* fzgx:begin game_is_rolling_start */
-u32 game_is_rolling_start(void) {
+s32 game_is_rolling_start(void) {
     return game_race_state.flags & 0x100;
 }
 /* fzgx:end game_is_rolling_start */

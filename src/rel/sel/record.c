@@ -30,12 +30,12 @@ extern u8 memcard_get_busy_slots(void);
 #include "game/pad.h"
 extern GamePad pad_buttons[4];
 extern u8 result_mode;
-extern s32 game_progress_is_course_owned(u8);
+extern s32 game_progress_is_course_owned(u8 value);
 #include "game/game_main.h"
 #include "font_color.h"
 #include "rel/main_rel/ranking_api.h"
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
-extern int memcard_is_card_inserted(int);
+extern int memcard_is_card_inserted(s32 index);
 extern void memcard_make_file_comment(int, void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 

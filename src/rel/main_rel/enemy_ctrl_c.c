@@ -41,7 +41,7 @@ typedef signed char s8;
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
-u32 efb_peek_is_enabled(void);
+extern s32 efb_peek_is_enabled(void);
 u16* efb_peek_get_x_ptr(void);
 u8* efb_peek_get_y_ptr(void);
 u8* efb_peek_get_screen_y_ptr(void);
@@ -64,7 +64,7 @@ EfbPeekState efb_peek_state = {
     0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}
 };
 
-u32 efb_peek_is_enabled(void) {
+s32 efb_peek_is_enabled(void) {
     return efb_peek_state.enabled;
 }
 

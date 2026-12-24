@@ -12,7 +12,7 @@ void custom_memcard_request_save(void *data, s32 slot);
 void custom_memcard_request_load(void *data, s32 slot);
 void custom_memcard_request_game_save(void);
 s32 custom_memcard_is_busy(void);
-u32 custom_memcard_get_last_slot(void);
+int custom_memcard_get_last_slot(void);
 void custom_memcard_start_garage_load(void);
 s32 custom_memcard_is_garage_loading(void);
 s32 custom_memcard_update_garage_load(void);

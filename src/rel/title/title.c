@@ -82,7 +82,7 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #define FRAMES(n) (n)
 #endif
 extern void game_exit(void);
-extern s32 fade_is_fade_in(void);
+extern int fade_is_fade_in(void);
 extern void debug_save_reset(void);
 extern s32 debug_save_update_buffer(void);
 extern void debug_save_apply_loaded(void);

@@ -4,7 +4,8 @@
 
 Candidates are the prototypes that callers wrote by hand. One is taken when the definition's file, every file that declares the
 function by hand and every file that gets it from the header keep their objects in all regions with it, and pass the C11 host check;
-the hand-written copies then say the same as the header, and use_headers.py can replace them. Otherwise nothing changes and the pair stays as evidence.
+the hand-written copies then say the same as the header, and use_headers.py can replace them. Types that say less than the definition's are not candidates, and library headers do not change.
+Otherwise nothing changes and the pair stays as evidence.
 """
 import collections, concurrent.futures as cf, os, pathlib, re, subprocess, sys
 sys.path[:0] = [str(pathlib.Path(__file__).parent), 'tools']
@@ -30,8 +31,16 @@ def bare(p):
 def named(proto, names):
     """proto's types with the definition's parameter names"""
     ts = [bare(p) for p in params(proto)]
-    if len(ts) != len(names) or any('(' in t or '[' in t for t in ts): return None
+    if len(ts) != len(names) or any((n is None) != (t in ('void', '...')) for t, n in zip(ts, names)) or any('(' in t or '[' in t for t in ts): return None
     return ', '.join(t if n is None else t + ('' if t.endswith('*') else ' ') + n for t, n in zip(ts, names))
+
+
+def weaker(new, old):
+    """whether the type new says less than old: a pointer to nothing in particular, a lost const, a number for an enum"""
+    n, o = bare(new), bare(old); num = r'(?:const )?(?:[us](?:8|16|32)|int|long|short|char|unsigned int|signed char|void)$'
+    if '*' in o and '*' not in n or 'const' in o and 'const' not in n: return True
+    if '*' in o: return bool(re.match(r'(?:const )?void \*$', n)) and not re.match(r'(?:const )?void \*$', o)
+    return bool(re.match(num, n)) and not re.match(num, o)
 
 
 def settle(a):
@@ -43,10 +52,12 @@ def settle(a):
     hand = {f: re.search(pat, H.strip(text[f])) for f in users}; hand = {f: m for f, m in hand.items() if m}
     cands = collections.Counter((re.sub(r'\s+', ' ', m[1]).strip(), named(m[2], names)) for m in hand.values()); why = 'no candidate'
     ret = d[1].strip()
+    if re.match(r'include/(?:dolphin|msl)/', hfile): return name, 'a library header', {}
     mix = {(r, s) for r, s in cands if s} | {(ret, s) for r, s in cands if s} | {(r, ', '.join(ps)) for r, s in cands}
     labs = {}
     for r, s in sorted(mix, key=lambda c: -cands[c]):
         if '#' in s or (r == ret and params(s) == ps): continue
+        if weaker(r + ' x', ret + ' x') or any(weaker(x, y) for x, y in zip(params(s), ps)): why = 'only weaker types'; continue
         j = lambda x: x + ('' if x.endswith('*') else ' ')
         new = dict(text); line = 'extern ' + j(r) + name + '(' + s + ');\n'
         own = re.sub(pat, lambda m: line, text[dfile])

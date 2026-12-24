@@ -7,8 +7,8 @@
 f32 StaffRollInit(u32 style, u32 roll_index, f32 speed);
 void StaffRollMain(void *context);
 void StaffRollDisp(void *context);
-u32 StaffRollIsActive(void);
-u32 StaffRollIsFinished(void);
+s32 StaffRollIsActive(void);
+s32 StaffRollIsFinished(void);
 void StaffRollStop(void);
 
 #endif

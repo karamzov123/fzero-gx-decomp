@@ -119,7 +119,7 @@ void game_progress_add_music_to_shop(s32); /* rel/main_rel/spline_d.c */
 #else
 #endif
 #ifdef __MWERKS__
-s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
+extern s16 parts_get_count(void);
 #else
 int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif

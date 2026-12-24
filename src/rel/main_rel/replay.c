@@ -269,7 +269,7 @@ void replay_resume(void) {
     replay_state.was_paused = 1;
 }
 
-u32 replay_is_playing(void) {
+s32 replay_is_playing(void) {
     u8 *flags = &replay_flags;
 
     if ((*flags & 1) == 0) {
@@ -278,7 +278,7 @@ u32 replay_is_playing(void) {
     return (*flags >> 2) & 1;
 }
 
-u32 replay_is_recording(void) {
+s32 replay_is_recording(void) {
     u8 flags = replay_flags;
 
     if ((flags & 1) == 0) {

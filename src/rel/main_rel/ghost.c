@@ -1032,7 +1032,7 @@ void ghost_request_state(int mode) {
     ghost_next_state = mode;
 }
 
-int ghost_get_count(void) {
+u32 ghost_get_count(void) {
     return (ghost_active != 0) ? ghost_count : 0;
 }
 
@@ -1069,7 +1069,7 @@ void *ghost_get_pos(u32 i) {
 
 // True while the chosen ghosts are decoded and set up (states 14 to 16).
 
-int ghost_is_loading(void) {
+s32 ghost_is_loading(void) {
     if ((s32)ghost_active == 0) {
         return 0;
     }
@@ -1085,7 +1085,7 @@ int ghost_is_loading(void) {
 
 // True while the ghost save runs.
 
-int ghost_is_saving(void) {
+s32 ghost_is_saving(void) {
     if ((s32)ghost_active == 0) {
         return 0;
     }
@@ -3532,7 +3532,7 @@ char *ghost_get_label(s32 index) {
 }
 
 
-u32 ghost_is_shown(void) {
+s32 ghost_is_shown(void) {
     return ghost_shown;
 }
 

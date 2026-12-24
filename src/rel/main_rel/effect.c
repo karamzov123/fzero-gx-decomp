@@ -587,7 +587,7 @@ extern u32 car_get_flags(int);
 extern u32 car_get_surface_flags(int);
 extern f32 car_get_speed(int);
 extern void car_get_prev_pos(int, void *);
-extern s8 car_get_camera_slot(int);
+extern s8 car_get_camera_slot(s32 index);
 extern void car_get_effect_pos(u32, Vec3 *);
 extern void *car_get_data(s8);
 extern u32 car_get_sect(u32 index);

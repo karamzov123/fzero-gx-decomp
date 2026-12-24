@@ -245,7 +245,7 @@ void ADXM_SetupThrd(ADXMThreadParams *params) {
     adxm_init_level++;
 }
 
-u32 ADXM_IsSetupThrd(void) {
+int ADXM_IsSetupThrd(void) {
     return adxm_init_level != 0;
 }
 

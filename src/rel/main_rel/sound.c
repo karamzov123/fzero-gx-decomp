@@ -118,7 +118,7 @@ extern u32 game_get_race_mode(void);
 extern u32 ghost_get_count(void);
 extern s32 ghost_get_result(void);
 extern s8 car_get_kind(s8 index);
-extern s32 ADXT_GetStat(ADXTHandle *adxt);
+extern int ADXT_GetStat(ADXTHandle *adxt);
 extern s32 ADXT_GetStatPause(ADXTHandle *object);
 extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
 #ifdef __MWERKS__
@@ -129,7 +129,7 @@ extern u8 game_is_initialized(void);
 extern s32 SndSendTrackCommand(s32 track, s32 command, s32 setting);
 extern s32 SndFreeBank(u32 bankIndex);
 extern void sound_stream_fade_update(void);
-extern u32 game_is_pause_flag_set(void);
+extern s32 game_is_pause_flag_set(void);
 extern void ADXM_ExecMain(void);
 extern void sound_system_restart(void);
 extern u32 SndExit(void);

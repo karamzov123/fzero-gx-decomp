@@ -12,7 +12,7 @@ void sels_init_car_color_sets(void);
 void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event);
 void sels_set_default_part_colors(s16 player, s16 color_set);
 void sels_set_part_color_set(s16 player, s16 color_set);
-s16 sels_get_chara_car(int chara_id);
+s16 sels_get_chara_car(s32 chara_id);
 s16 sels_get_stock_car(s16 car);
 s16 sels_get_car_chara_id(s16 car);
 s16 sels_get_partner_num(s16 car);

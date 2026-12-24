@@ -209,7 +209,7 @@ void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
 void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale);
 void sprite_draw_rank_icon(void *packet, u8 idx);
-char *ordinal_get_suffix_for_language(u32 number, s32 column);
+extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
 char *ordinal_get_suffix(u32 number);
 char *ordinal_lookup_suffix(u32 number, s32 column);
 void sprite_set_offset(s32 x, s32 y);
@@ -2315,7 +2315,7 @@ void sprite_draw_rank_icon(void *packet, u8 idx) {
 /* fzgx:end sprite_draw_rank_icon */
 
 /* fzgx:begin ordinal_get_suffix_for_language */
-char *ordinal_get_suffix_for_language(u32 number, s32 column) {
+char *ordinal_get_suffix_for_language(s32 number, s32 column) {
     return ordinal_lookup_suffix(number, column);
 }
 /* fzgx:end ordinal_get_suffix_for_language */

@@ -735,7 +735,7 @@ u32 *screen_get_mode_ptr(void) {
     return &screen_mode;
 }
 
-u32 screen_get_mode(void) {
+s32 screen_get_mode(void) {
     return screen_mode;
 }
 

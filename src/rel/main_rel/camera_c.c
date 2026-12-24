@@ -52,7 +52,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern u32 get_line_get_cur_frame(Vec3 *, Vec3 *, Vec3 *, f32 *);
+extern u32 get_line_get_cur_frame(Vec3 *out_pos, Vec3 *out_up, Vec3 *out_forward, f32 *out_half_height);
 extern void objput_draw_model(void *value);
 void free_camera_update_on_line(void);
 void free_camera_start_ease(f32 start, f32 end, s32 frames);

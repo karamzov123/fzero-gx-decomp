@@ -130,7 +130,7 @@ void ADXSJD_SetDecPos(AdxSjdHandle *handle, u32 position) {
     handle->decode_position = position;
 }
 
-u32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *handle) {
+s32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *handle) {
     return handle->decoded_samples;
 }
 

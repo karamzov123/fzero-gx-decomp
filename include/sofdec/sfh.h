@@ -43,7 +43,7 @@ s32 SFH_IsEffFtrInf(SFHHandle *handle, u8 stream_id, s32 *effective_features);
 s32 SFH_IsExistStmId(SFHHandle *handle, u8 stream_id, s32 *exists);
 s32 SFH_IsSfdHeader(SFHHandle *handle, s32 *is_sfd_header);
 void SFH_Destroy(SFHHandle *handle);
-SFHHandle *SFH_Create(const void *header, s32 header_size);
+SFHHandle *SFH_Create(const void *header, u32 header_size);
 void SFH_Finish(void);
 void SFH_Init(s32 capacity, SFHHandle *objects);
 

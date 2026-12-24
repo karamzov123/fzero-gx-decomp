@@ -790,7 +790,7 @@ void sels_free_custom_car_models(MachineParts *models) {
 /* fzgx:end sels_free_custom_car_models */
 
 /* fzgx:begin sels_get_chara_car */
-s16 sels_get_chara_car(int chara_id) {
+s16 sels_get_chara_car(s32 chara_id) {
     s16 i;
 
     switch (chara_id) {

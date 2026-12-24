@@ -76,7 +76,7 @@ extern char *strtable_get(StringTable *table, u16 index);
 #else
 extern char *strtable_get(StringTable *table, u32 index);
 #endif
-extern s32 strtable_find(StringTable *table, const char *name);
+extern s32 strtable_find(StringTable *table, const char *value);
 extern MotaList *motasglist_create(void *file);
 #ifdef __MWERKS__
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u16 motion, s32 blend, u16 flags);

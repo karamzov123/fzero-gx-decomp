@@ -284,7 +284,7 @@ u32 som_decode_handle_async(const LoadHandle *handle, void *dst) {
     return SOM_SIZE(som_decode_lzss_stream((SomSource *)&som_source, handle));
 }
 
-u32 som_is_thread_running(void) {
+s32 som_is_thread_running(void) {
     disc_error_check();
     return OSIsThreadTerminated(&som_thread.thread) == 0;
 }

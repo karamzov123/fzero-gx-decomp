@@ -69,8 +69,8 @@ u32 gxutil_vtx_attr_packed_sizes[21] __attribute__((aligned(4))) = {
 #endif
 
 extern void *av_copy_memset_lc(void *, u32, u32);
-void gxutil_set_mat_color0(GXStateColor color);
-void gxutil_set_amb_color0(GXStateColor color);
+extern void gxutil_set_mat_color0(GXColor color);
+extern void gxutil_set_amb_color0(GXColor color);
 extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXStateColor color);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv(const f32 *projection);
@@ -535,7 +535,7 @@ wait3:
 void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, 0); }
 #endif
 
-void gxutil_set_mat_color0(GXStateColor color) {
+void gxutil_set_mat_color0(GXColor color) {
     u32 value = *(u32 *)&color;
 #ifdef __MWERKS__
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
@@ -558,7 +558,7 @@ void gxutil_set_mat_color0(GXStateColor color) {
     WAIT_GATHER_PIPE();
 }
 
-void gxutil_set_amb_color0(GXStateColor color) {
+void gxutil_set_amb_color0(GXColor color) {
     u32 value = *(u32 *)&color;
 #ifdef __MWERKS__
     volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */

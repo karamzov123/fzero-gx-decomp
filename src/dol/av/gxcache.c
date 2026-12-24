@@ -305,7 +305,7 @@ void gx_cache_set_num_tev_stages(u8 count) {
     }
 }
 
-void gx_cache_set_tev_kcolor(s32 index, GXStateColor color) {
+void gx_cache_set_tev_kcolor(s32 index, GXColor color) {
     if (gx_cache->kColor[index].r != color.r || gx_cache->kColor[index].g != color.g ||
         gx_cache->kColor[index].b != color.b || gx_cache->kColor[index].a != color.a ||
         gx_cache->kColorForm[index] != 0) {
@@ -537,7 +537,7 @@ void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap) {
     }
 }
 
-void gx_cache_set_copy_clear(GXStateColor color, u32 z) {
+void gx_cache_set_copy_clear(GXColor color, u32 z) {
     if (gx_cache->clearColor.r != color.r || gx_cache->clearColor.g != color.g ||
         gx_cache->clearColor.b != color.b || gx_cache->clearColor.a != color.a ||
         gx_cache->clearZ != z) {

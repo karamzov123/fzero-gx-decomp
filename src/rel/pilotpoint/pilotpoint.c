@@ -3342,7 +3342,7 @@ void pilotpoint_machine_get_init(void) {
 /* fzgx:begin pilotpoint_machine_get_main */
 #include "rel/main_rel/car_name.h"
 #include "game/rand.h"
-extern s32 memcard_is_card_inserted(s32);
+extern int memcard_is_card_inserted(s32 index);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 
 static f32 pp_fade = 1.0f;
@@ -3759,7 +3759,7 @@ extern u8 memcard_get_busy_slots(void);
 extern s32 memcard_get_probe_result(u32);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
-extern s32 memcard_has_succeeded(void);
+extern int memcard_has_succeeded(void);
 void pilotpoint_memcard_disp(void *context);
 
 
