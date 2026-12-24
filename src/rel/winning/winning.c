@@ -31,17 +31,9 @@ typedef struct LightObj {
     u8 data[0x40];
 } LightObj;
 
-typedef struct CameraState {
-    u8 pad_0[0x1C];
-    f32 pers;
-    s16 roll;
-} CameraState;
 
-typedef struct LiveCamera {
-    u8 pad_0[0x5C];
-    s16 roll;
-} LiveCamera;
 
+#include "game/game_camera.h"
 #include "game/race_result.h"
 #include "game/rob.h"
 #include "font_color.h"

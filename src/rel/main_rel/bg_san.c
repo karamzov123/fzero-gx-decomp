@@ -465,9 +465,9 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 
 extern u32 game_rand_seed;
 #include "mathutil_data.h"
-extern void camera_get_view_prev_pos(u8, Vec3 *);
-extern void camera_get_view_interest(u8, Vec3 *);
-extern void camera_get_view_up(u8, Vec3 *);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
 extern f32 car_get_speed(s32);
 extern void car_get_body_mtx(s32, void *);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
@@ -595,8 +595,8 @@ typedef struct BgSanSandCloudWork {
     f32 cloud_brightness;
 } BgSanSandCloudWork;
 
-extern void camera_get_view_prev_pos(u8, BgSanVec *);
-extern void camera_get_view_interest(u8, BgSanVec *);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern f32 car_get_speed(s32);
 extern u32 coli_get_trigger_area_flags(BgSanVec *, s32);
 extern s32 camera_is_sphere_visible(void *, f32);

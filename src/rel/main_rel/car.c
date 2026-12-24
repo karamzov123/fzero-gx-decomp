@@ -3389,8 +3389,8 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     f32 result;
 
     index = (u8)(camera_get_current_view());
-    camera_get_view_pos( (u8)(index), ((Vec3 *)(&view_pos)));
-    camera_get_view_interest( (u8)(index), (u32 *)(Vec3 *)(&interest));
+    camera_get_view_pos( (u8)(index), &view_pos);
+    camera_get_view_interest( (u8)(index), &interest);
 
     psvec_sub(&interest.x, &view_pos.x, &delta0.x);
     mathutil_mtxA_from_mtx(obj->mtx);
@@ -4476,9 +4476,9 @@ f32 car_calc_fade_alpha(CarBody *car) {
     f32 x;
     u16 timer;
     s32 camera;
-    f32 cam[3];
-    f32 view_pos[3];
-    f32 ofs[3];
+    Vec3 cam;
+    Vec3 view_pos;
+    Vec3 ofs;
 
     result = 1.0f;
     camera = (u8)car->camera_slot;
@@ -4497,11 +4497,11 @@ f32 car_calc_fade_alpha(CarBody *car) {
                 }
                 obj = entry->drivers[0];
                 if (obj == NULL) {
-                    camera_get_view_pos(car->camera_slot, (view_pos));
-                    dx = view_pos[0] - car->pos.x;
-                    dy = view_pos[1];
+                    camera_get_view_pos(car->camera_slot, &view_pos);
+                    dx = view_pos.x - car->pos.x;
+                    dy = view_pos.y;
                     dy -= car->pos.y;
-                    dz = view_pos[2];
+                    dz = view_pos.z;
                     dz -= car->pos.z;
                     dist_sq = dx * dx;
                     dist_sq += dy * dy;
@@ -4511,9 +4511,9 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     f32 dz2;
                     f32 dy2;
                     f32 seat_dist_sq;
-                    ofs[0] = 0.0f;
-                    ofs[1] = 0.3f + obj->seat.y;
-                    ofs[2] = obj->seat.z;
+                    ofs.x = 0.0f;
+                    ofs.y = 0.3f + obj->seat.y;
+                    ofs.z = obj->seat.z;
                     mathutil_mtxA_set_3x3(car->body_mtx);
                     x = car->pos.x;
                     y = car->pos.y;
@@ -4522,13 +4522,13 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     mathutilData->mtxA[0][3] = x;
                     mathutilData->mtxA[1][3] = y;
                     mathutilData->mtxA[2][3] = z;
-                    mathutil_mtxA_tf_point((ofs), (ofs));
-                    camera_get_view_pos(car->camera_slot, (cam));
-                    x = cam[0] - ofs[0];
-                    dy2 = cam[1];
-                    dy2 -= ofs[1];
-                    dz2 = cam[2];
-                    dz2 -= ofs[2];
+                    mathutil_mtxA_tf_point(&ofs, &ofs);
+                    camera_get_view_pos(car->camera_slot, &cam);
+                    x = cam.x - ofs.x;
+                    dy2 = cam.y;
+                    dy2 -= ofs.y;
+                    dz2 = cam.z;
+                    dz2 -= ofs.z;
                     seat_dist_sq = x * x;
                     seat_dist_sq += dy2 * dy2;
                     seat_dist_sq += dz2 * dz2;

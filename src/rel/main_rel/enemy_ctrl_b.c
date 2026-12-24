@@ -448,7 +448,7 @@ typedef struct HudWarningProgress {
 
 
 extern s32 camera_is_free_active(void);
-extern s32 camera_get_mode(void);
+extern s8 camera_get_mode(void);
 extern u32 live_camera_get_table_duration(void);
 extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
@@ -808,7 +808,7 @@ void hud_draw_view_split(void) {
         }
         return;
     }
-    switch ((s8)camera_get_mode()) {
+    switch (camera_get_mode()) {
     case 1:
         row = 0;
         break;
@@ -838,7 +838,7 @@ void hud_draw_view_split(void) {
         fn++;
     }
     hud_show_reverse_warning(car_index);
-    switch ((s8)camera_get_mode()) {
+    switch (camera_get_mode()) {
     case 1:
         hud_draw_horizontal_partition();
         break;

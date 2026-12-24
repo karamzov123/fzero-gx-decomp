@@ -456,7 +456,7 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern u8 live_camera_shot_change_delay;
 extern void live_camera_advance_table(LiveCamTableState *self);
 extern void live_camera_pick_next_shot();
-extern s32 camera_get_mode(void);
+extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
 extern u16 effect_rand15(void);
 extern void live_camera_update_shake(LiveCamShakeState *camera);
@@ -1949,7 +1949,7 @@ void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
         break;
     }
 mode_done:
-    if ((s8)camera_get_mode() == 6 && camera->next_shot == 2)
+    if (camera_get_mode() == 6 && camera->next_shot == 2)
         camera->next_shot = (camera->next_shot + 1) % 3;
     if (camera->shot != camera->next_shot) {
         live_camera_override_next_shot(camera);
@@ -2305,7 +2305,7 @@ LiveCamPickState * camera;
                     camera->next_shot = ((camera->shot + 1) % 3);
                 }
             }
-            if ((s8)camera_get_mode() == 6) {
+            if (camera_get_mode() == 6) {
                 if (camera->next_shot == 2) {
                     camera->next_shot = ((camera->next_shot + 1) % 3);
                 }
@@ -2318,7 +2318,7 @@ LiveCamPickState * camera;
     } else {
         camera->timer = 210;
     }
-    if ((s8)camera_get_mode() == 6) {
+    if (camera_get_mode() == 6) {
         rnd = rand15();
         car_rnd = rnd;
         camera->car_index = (car_rnd % (s8)car_get_count());

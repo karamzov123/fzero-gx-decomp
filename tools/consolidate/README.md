@@ -107,6 +107,7 @@ count) links on the GameCube and breaks on a 64-bit host.
 - `casts.py FILE...`: strips redundant pointer casts around names and string literals.
 - `ptr_casts.py FILE...`: removes every pointer cast that neither MWCC nor a C11 host compiler needs, by bisection.
 - `void_params.py FILE...`: a `void *` parameter always cast to one struct type gets that type, prototypes included.
+- `view_offsets.py FILE:TYPE...`: every field several private structs give one record, by offset, before writing its shared type.
 - `callbacks.py`: gives functions cast to a callback type that type's parameters, and drops the cast.
 - `gotos.py`, `for_loops.py`: gotos and counted while loops as structured statements.
 - `fold_temps.py`, `ptr_locals.py`: folds one-use temporaries; pointer types for integer locals that hold an address.

@@ -46,7 +46,7 @@ typedef struct {
 } DisplayData;
 
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern s32 camera_get_mode(void);
+extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
 extern s32 bitmap_is_loaded(s32 index);
 extern void font_set_color(GXColor value);

@@ -339,7 +339,7 @@ void StageCalc(void *context) {
     FogChannel *src;
     f32 t;
     f32 s;
-    Vec3f pos;
+    Vec3 pos;
 
     if (stage_state.course_id != -1) {
         stage_state.time = (s32)stage_state.frame;
@@ -360,7 +360,7 @@ void StageCalc(void *context) {
                     } else {
                         car_get_pos(idx, (Vec3 *)(&pos));
                     }
-                    if (coli_get_trigger_area_flags( (Vec3f *)(&pos), 0x4000) & 0x4000) {
+                    if (coli_get_trigger_area_flags( &pos, 0x4000) & 0x4000) {
                         src = &stage_area_fog;
                     } else {
                         src = &stage_course_fog;

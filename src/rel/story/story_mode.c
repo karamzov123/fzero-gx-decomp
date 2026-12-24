@@ -4482,7 +4482,7 @@ void story_mode_draw(void) {
     }
     timer_set_main_events_done();
     event_set_manager(story_mode_draw_event_manager);
-    if ((s8)camera_get_mode() == -1) {
+    if (camera_get_mode() == -1) {
         event_exec();
     } else {
         camera_setup_view(0);

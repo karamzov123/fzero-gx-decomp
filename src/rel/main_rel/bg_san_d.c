@@ -175,13 +175,13 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     }
 }
 
-extern s32 coli_get_trigger_area_flags(u8 *, s32);
+extern s32 coli_get_trigger_area_flags(Vec3 *, s32);
 
 void bg_for_update_green_light_fade(void *object) {
     u32 index;
     u32 area_flags;
     u32 offset;
-    u8 local;
+    Vec3 local;
     s32 value;
 
     index = camera_get_current_view();
@@ -221,11 +221,6 @@ void bg_for_queue_green_light(void *context) {
 
 
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SanVec;
 
 
 typedef struct {
@@ -234,10 +229,10 @@ typedef struct {
 } CarProgress;
 
 
-extern void car_get_road_forward(s32, SanVec *);
-extern void car_get_ground_normal(s32, SanVec *);
+extern void car_get_road_forward(s32, Vec3 *);
+extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
-extern void camera_get_view_interest(u8, SanVec *);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern f32 mathutil_sin(s32);
 
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
@@ -247,7 +242,7 @@ extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
 extern void av_material_reset_blend_override(void);
 extern void gxutil_set_projectionv(f32 *);
 
-static inline void bg_for_vec_cross(const SanVec *a, const SanVec *b, SanVec *out) {
+static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     f32 ax, ay, az, bx, bz, by;
     f32 x, y, z;
 
@@ -274,12 +269,12 @@ void bg_for_draw_green_light(BgForGreenLightNode *handler) {
     void *model = obj->green_light_model;
     s32 view;
     s16 car;
-    SanVec from;
-    SanVec to;
-    SanVec dir;
-    SanVec fwd;
-    SanVec up;
-    SanVec side;
+    Vec3 from;
+    Vec3 to;
+    Vec3 dir;
+    Vec3 fwd;
+    Vec3 up;
+    Vec3 side;
     f32 proj[7];
     f32 ortho[4][4];
     f32 mtx[3][4];

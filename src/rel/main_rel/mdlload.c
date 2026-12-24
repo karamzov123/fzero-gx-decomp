@@ -43,12 +43,12 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void camera_reset_viewport(s32 index);
 extern s32 camera_is_sphere_visible(void *pos, f32 radius);
-extern void camera_get_view_prev_pos(u8 index, void *out);
-extern void camera_get_view_interest(u8 index, void *out);
-extern void camera_get_view_up(u8 index, void *out);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
 extern s32 camera_is_view_driving(u8 index);
 extern s32 camera_is_live_stage_shot(void);
-extern s32 coli_get_trigger_area_flags(void *data, s32 mode);
+extern s32 coli_get_trigger_area_flags(Vec3 *, s32 mode);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 extern void background_set_add_color(GXColor *color);
 extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);
@@ -352,7 +352,7 @@ void bg_lig_noop(void) {
 
 s32 bg_lig_is_rain_hidden(void) {
     s16 car_index;
-    u8 data[8];
+    Vec3 view_pos;
 
     car_index = camera_get_current_view_car();
     if (car_index != -1 && camera_is_view_driving(camera_get_current_view()) != 0 &&
@@ -364,8 +364,8 @@ s32 bg_lig_is_rain_hidden(void) {
         return 1;
     }
 
-    camera_get_view_pos(camera_get_current_view(), data);
-    return coli_get_trigger_area_flags(data, 1);
+    camera_get_view_pos(camera_get_current_view(), &view_pos);
+    return coli_get_trigger_area_flags(&view_pos, 1);
 }
 
 
@@ -540,13 +540,13 @@ void bg_lig_reset_saved_fog(BgLigWork *work, s32 view) {
 }
 
 void bg_lig_update_flash_fog(BgLigWork *work, u32 view) {
-    u8 view_pos[0x18];
+    Vec3 view_pos;
     u32 result;
     FogChannel *entry = &stage_view_fogs[view];
     FogChannel *cached = &work->saved_fog[view];
 
-    camera_get_view_pos(view, view_pos);
-    result = coli_get_trigger_area_flags(view_pos, 1);
+    camera_get_view_pos(view, &view_pos);
+    result = coli_get_trigger_area_flags(&view_pos, 1);
     if (work->lightning.brightness > 0.0f && !(result & 1)) {
         if (cached->key.type == -1) {
             *cached = *entry;

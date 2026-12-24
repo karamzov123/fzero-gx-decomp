@@ -1534,14 +1534,14 @@ void rain_init_view(RainWork *rain, s32 view) {
 
 #include "game/vec3.h"
 
-extern void camera_get_view_interest(u8, void *);
-extern void camera_get_view_up(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
     camera_get_view_pos(view, pos);
     camera_get_view_interest(view, dir);
     camera_get_view_up(view, up);
-    if ((s8)camera_get_mode() == 9) {
+    if (camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;
@@ -1555,8 +1555,8 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
 #include "game/rand.h"
 
 extern u32 game_rand_seed;
-extern void camera_get_view_prev_pos(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
@@ -1603,10 +1603,10 @@ void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, 
 #include "psvec.h"
 
 extern u32 game_rand_seed;
-extern void camera_get_view_interest(u8, void *);
-extern void camera_get_view_up(u8, void *);
-extern void camera_get_view_prev_pos(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
@@ -1616,7 +1616,7 @@ static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *
     camera_get_view_pos(id, pos);
     camera_get_view_interest(id, dir);
     camera_get_view_up(id, up);
-    if ((s8)camera_get_mode() == 9) {
+    if (camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;

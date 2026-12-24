@@ -138,9 +138,6 @@ typedef struct SoundCar {
     s16 slide_roll_angle;
 } SoundCar;
 
-typedef struct {
-    f32 x, y, z;
-} SndVec;
 
 typedef struct {
     f32 x;
@@ -260,11 +257,11 @@ extern void sound_stop_car_loop_sounds(void);
 extern s32 SndGetBankVolume(u32 bankIndex, s32 command);
 extern s32 ADXT_GetOutVol(ADXTHandle *adxt);
 extern u32 car_get_flags2(u32 index);
-extern void car_get_pos(s32 index, SndVec *out);
+extern void car_get_pos(s32 index, Vec3 *out);
 extern void mathutil_vec_to_pitch_yaw(void *vec, s16 *pitch, s16 *yaw);
 extern f32 mathutil_sin(s32);
 extern void car_get_prev_pos(int index, Vec3 *out);
-extern void camera_get_view_prev_pos(u8 index, u32 *output);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s32 camera_get_mode(void);
 extern long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
 extern void OSLink(void *, void *);
@@ -3159,15 +3156,15 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     f32 speed_gain;
     f32 t;
     u8 ret;
-    SndVec local;
-    SndVec pos;
-    SndVec cam;
+    Vec3 local;
+    Vec3 pos;
+    Vec3 cam;
     s16 pitch;
     s16 yaw;
 
     other = camera_get_current_view_car();
     car_get_pos(index, &pos);
-    camera_get_view_pos((u8)camera_get_current_view(), (SndVec *)(&cam));
+    camera_get_view_pos((u8)camera_get_current_view(), &cam);
     {
         f32 dz, dy, dx;
         /* load-then-subtract keeps each load in its difference's register (retail: fsubs f3, f3, f0) */
@@ -3189,7 +3186,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     }
 
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_tf_point( (SndVec *)(&pos), (SndVec *)(&local));
+    mathutil_mtxA_tf_point( &pos, &local);
     mathutil_vec_to_pitch_yaw(&local, &pitch, &yaw);
 
     speed_gain = car_get_speed(index);
@@ -3466,11 +3463,11 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     Vec3 prev_cam;
 
     id = sound_car_slots[index].id;
-    car_get_pos((u8)id, (SndVec *)&pos);
+    car_get_pos((u8)id, &pos);
     car_get_prev_pos(id, &prev_pos);
     speed = car_get_speed((u8)id);
-    camera_get_view_pos(view, (Vec3 *)(&cam));
-    camera_get_view_prev_pos(view, (u32 *)(Vec3 *)(&prev_cam));
+    camera_get_view_pos(view, &cam);
+    camera_get_view_prev_pos(view, &prev_cam);
 
     cam_speed = 216.0 * mathutil_sqrt(mathutil_vec_distance_sq(&cam, &prev_cam));
     prev_dist_sq = mathutil_vec_distance_sq(&prev_pos, &prev_cam);
@@ -3852,7 +3849,7 @@ static inline f32 clamp_value(f32 x, f32 hi, f32 lo)
 void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
 {
     TfVec3 rel;
-    f32 listener[3];
+    Vec3 listener;
     s16 pitch_angle;
     s16 angle;
     f32 dx;
@@ -3865,11 +3862,11 @@ void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
     s8 raw;
     s8 pan;
 
-    camera_get_view_pos((u8)camera_get_current_view(), listener);
-    dx = listener[0];
+    camera_get_view_pos((u8)camera_get_current_view(), &listener);
+    dx = listener.x;
     dx -= pos->x;
-    dy = listener[1] - pos->y;
-    dz = listener[2] - pos->z;
+    dy = listener.y - pos->y;
+    dz = listener.z - pos->z;
     dist_sq = dx * dx;
     dist_sq += dy * dy;
     dist_sq += dz * dz;

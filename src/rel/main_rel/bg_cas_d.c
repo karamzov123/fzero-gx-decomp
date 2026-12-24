@@ -267,7 +267,7 @@ void bg_met_init_comets(void *object) {
 }
 
 void bg_met_update_comets(void *work) {
-    u8 view_pos[16];
+    Vec3 view_pos;
     s32 i;
     s32 active_count;
     BgMetCometField *group = work;
@@ -291,12 +291,12 @@ void bg_met_update_comets(void *work) {
     if (main_get_frame_retrace_count() > 1U) {
         target_density = 0.0f;
     }
-    camera_get_view_pos(0U, view_pos);
-    if (coli_get_trigger_area_flags(view_pos, 1U) != 0U) {
+    camera_get_view_pos(0U, &view_pos);
+    if (coli_get_trigger_area_flags(&view_pos, 1U) != 0U) {
         max_density = 0.0f;
-    } else if (coli_get_trigger_area_flags(view_pos, 2U) != 0U) {
+    } else if (coli_get_trigger_area_flags(&view_pos, 2U) != 0U) {
         max_density = 0.25f;
-    } else if (coli_get_trigger_area_flags(view_pos, 4U) != 0U) {
+    } else if (coli_get_trigger_area_flags(&view_pos, 4U) != 0U) {
         max_density = 0.5f;
     } else {
         max_density = 1.0f;
@@ -713,7 +713,7 @@ void bg_met_update_motes(void *work) {
     f32 alpha;
     BgMetVec eye;
     BgMetVec prev_eye;
-    u32 view_pos[3];
+    Vec3 view_pos;
     f32 camera_speed;
     u32 trigger_flags;
 
@@ -723,8 +723,8 @@ void bg_met_update_motes(void *work) {
     mathutil_mtxA_rigid_inv_tf_origin(&eye);
     camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&eye, (Vec3 *)&prev_eye));
     mote_field->camera_speed = camera_speed;
-    camera_get_view_pos(0, view_pos);
-    trigger_flags = coli_get_trigger_area_flags(view_pos, 4096);
+    camera_get_view_pos(0, &view_pos);
+    trigger_flags = coli_get_trigger_area_flags(&view_pos, 4096);
     if (trigger_flags != 0) {
         target_density = 0.0;
     } else {
