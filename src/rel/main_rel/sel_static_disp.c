@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/emb_projection.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/parts.h"
@@ -4797,7 +4798,7 @@ void sels_disp_next_course(u8 course) {
         if (i == sel) {
             if (((s32)game_get_submode_frames()) >= 40) {
                 sels_next_course_scroll = sels_next_course_scroll + 0.3f * (sels_next_course_scroll - 41.0f);
-                sels_next_course_scroll = ((sels_next_course_scroll < (0.0f)) ? (0.0f) : ((sels_next_course_scroll > (40.0f)) ? (40.0f) : sels_next_course_scroll));
+                sels_next_course_scroll = CLAMP_LOW_FIRST(sels_next_course_scroll, 0.0f, 40.0f);
             } else {
                 sels_next_course_scroll = 40.0f;
             }
@@ -4812,7 +4813,7 @@ void sels_disp_next_course(u8 course) {
             }
             if (((s32)game_get_submode_frames()) >= 190) {
                 sels_next_course_scale = sels_next_course_scale + 0.5f * (0.05f - sels_next_course_scale);
-                sels_next_course_scale = ((sels_next_course_scale < (0.05f)) ? (0.05f) : ((sels_next_course_scale > (1.0f)) ? (1.0f) : sels_next_course_scale));
+                sels_next_course_scale = CLAMP_LOW_FIRST(sels_next_course_scale, 0.05f, 1.0f);
             } else {
                 sels_next_course_scale = 1.0f;
             }
@@ -4862,7 +4863,7 @@ void sels_disp_next_course(u8 course) {
                 packet.scale_y *= (2.0f - alpha) * sels_next_course_scale;
                 packet.flags = 10;
                 packet.alpha = alpha;
-                packet.color_add.r = packet.color_add.g = packet.color_add.b = (((128.0f * (1.0f - sels_next_course_scale) + glow) < (0.0f)) ? (0.0f) : (((128.0f * (1.0f - sels_next_course_scale) + glow) > (255.0f)) ? (255.0f) : (128.0f * (1.0f - sels_next_course_scale) + glow)));
+                packet.color_add.r = packet.color_add.g = packet.color_add.b = CLAMP_LOW_FIRST(128.0f * (1.0f - sels_next_course_scale) + glow, 0.0f, 255.0f);
                 SprToBuf(&packet);
             }
         }
@@ -6150,8 +6151,6 @@ static inline s16 sels_is_vs_setting_disabled_inline(s16 row, RaceSelect *state)
 }
 /* REVIEW NOTE: PANEL_MAX is inferred. Retail evaluates the clamped quotient again at each use, which a
    macro argument does and an inline function does not; sels_disp_menu_window has the same pair. */
-#define PANEL_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define PANEL_CLAMP(v,lo,hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 #define PRINT_VALUE(n) font_printf(sels_str_format_s, values.text[n][main_language])
 /* PAL keeps the longer words of its languages to a width */
 #if VERSION == VERSION_PAL
@@ -6264,9 +6263,9 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
     if ((race_select.slide_flags & 0x80000000) && (race_select.slide_flags & 0x20)) {
         half = race_select.slide_end / 2.0f;
         if (race_select.slide_flags & 2) {
-            alpha = PANEL_CLAMP(PANEL_MAX(race_select.slide_value - half, 0.0f) / half, 0.0f, 1.0f);
+            alpha = CLAMP_LOW_FIRST(MAX(race_select.slide_value - half, 0.0f) / half, 0.0f, 1.0f);
         } else if (race_select.slide_flags & 1) {
-            alpha = 1.0f - PANEL_CLAMP(race_select.slide_value / half, 0.0f, 1.0f);
+            alpha = 1.0f - CLAMP_LOW_FIRST(race_select.slide_value / half, 0.0f, 1.0f);
         }
     } else if (race_select.mode == -1) {
         return;
@@ -6394,8 +6393,6 @@ char sels_caption_difficulty[] = "Difficulty:";
 #endif
 u32 sels_str_difficulty_star = 0x819A0000U;
 
-#define CLAMP(x) ((x) < 0.0f ? 0.0f : (x) > 1.0f ? 1.0f : (x))
-#define MAXF(a, b) ((a) > (b) ? (a) : (b))
 /* REVIEW NOTE: the clamps are inferred. The first rate is worked out once (sels_clamp); the others are
    worked out again at each use (the macros). */
 
@@ -6415,7 +6412,7 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
         if (race_select.slide_flags & 2) {
             rate = sels_clamp(race_select.slide_value / half, 0.0f, 1.0f);
         } else if (race_select.slide_flags & 1) {
-            rate = 1.0f - CLAMP(MAXF(race_select.slide_value - half, 0.0f) / half);
+            rate = 1.0f - CLAMP_LOW_FIRST(MAX(race_select.slide_value - half, 0.0f) / half, 0.0f, 1.0f);
         }
     } else if (race_select.mode == -1) {
         return;
@@ -6427,9 +6424,9 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
     packet.z = z;
     width = (s16)full_width * rate;
     fade = width / 96.0f;
-    packet.alpha = alpha * CLAMP(fade);
+    packet.alpha = alpha * CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
     packet.flags = flags;
-    sprite_draw_nine_slice(&packet, MAXF(width, 97.0f), MAXF(((s16)full_height * rate), 57.0f), 44.0f, 28.0f);
+    sprite_draw_nine_slice(&packet, MAX(width, 97.0f), MAX((s16)full_height * rate, 57.0f), 44.0f, 28.0f);
 
     packet = sprite_default_packet;
     packet.image = 18;
@@ -6438,17 +6435,17 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
     packet.z = 0.5f + z;
     packet.flags = flags;
     inner = 0.99f * width;
-    packet.alpha = 0.64705884f * CLAMP(inner / 96.0f);
+    packet.alpha = 0.64705884f * CLAMP_LOW_FIRST(inner / 96.0f, 0.0f, 1.0f);
     *(GXColor *)&packet.color = sels_menu_window_color;
-    sprite_draw_nine_slice(&packet, MAXF(inner, 96.0f), MAXF(0.9f * ((s16)full_height * rate), 56.0f), 2.0f, 2.0f);
+    sprite_draw_nine_slice(&packet, MAX(inner, 96.0f), MAX(0.9f * ((s16)full_height * rate), 56.0f), 2.0f, 2.0f);
 
     packet = sprite_default_packet;
     packet.image = 0xA109;
     packet.flags = 6;
     packet.x = (s16)x;
-    packet.y = (s16)y - MAXF(((s16)full_height * rate), 57.0f) / 2.0f;
+    packet.y = (s16)y - MAX((s16)full_height * rate, 57.0f) / 2.0f;
     packet.z = z - 1e-6f;
-    packet.alpha = alpha * CLAMP(fade);
+    packet.alpha = alpha * CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
     sprite_set_image_rect(&packet, packet.image, 68, 0, 8, 28);
     SprToBuf(&packet);
 
@@ -6456,9 +6453,9 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
     packet.image = 0xA109;
     packet.flags = 14;
     packet.x = (s16)x;
-    packet.y = (s16)y + MAXF(((s16)full_height * rate), 57.0f) / 2.0f;
+    packet.y = (s16)y + MAX((s16)full_height * rate, 57.0f) / 2.0f;
     packet.z = z - 1e-6f;
-    packet.alpha = alpha * CLAMP(fade);
+    packet.alpha = alpha * CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
     sprite_set_image_rect(&packet, packet.image, 68, 64, 8, 28);
     SprToBuf(&packet);
 }
@@ -6484,7 +6481,7 @@ void sels_disp_course_background(u8 course, int is_record, int is_story) {
         choices[8] = sels_story_course_background_image_ids[8];
         choices[9] = sels_story_course_background_image_ids[9];
         index = course - 0x24;
-        obj.image = choices[index < 0 ? 0 : index > 9 ? 9 : index];
+        obj.image = choices[CLAMP_LOW_FIRST(index, 0, 9)];
     } else {
         obj.image = sels_course_background_image_ids[background_venue_ids[background_index_by_course[course]]];
     }
@@ -6761,7 +6758,7 @@ void sels_disp_course_difficulty(s16 course) {
     font_set_align(0);
 #endif
 #endif
-    for (i = 1; i <= loc.a[(course < 0) ? 0 : ((course > 110) ? 110 : course)]; i++) {
+    for (i = 1; i <= loc.a[CLAMP_LOW_FIRST(course, 0, 110)]; i++) {
         font_set_pos((i * 18 + VERSION_SELECT(300, 300, 323)), 3.0e2f);
         font_print((const char *)&sels_str_difficulty_star);
     }

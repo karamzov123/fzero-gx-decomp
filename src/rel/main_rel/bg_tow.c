@@ -76,7 +76,6 @@ static inline f32 bg_tow_randf(void) {
     return (f32)rand15() / 32767.0f;
 }
 
-// bg_tow_load: empty in retail (single blr).
 void bg_tow_load(void) {
 }
 
@@ -117,7 +116,6 @@ void bg_tow_update(void) {
     bg_tow_update_windows(work);
 }
 
-// bg_tow_exit: empty in retail (single blr).
 void bg_tow_exit(void) {
 }
 
@@ -130,7 +128,6 @@ void bg_tow_draw(void) {
     background_draw_common();
 }
 
-// bg_tow_noop: empty in retail (single blr).
 void bg_tow_noop(void) {
 }
 

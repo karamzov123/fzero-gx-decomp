@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/load_handle.h"
@@ -1258,7 +1259,7 @@ void movie_mpeg_play_main(void) {
                 continue;
             }
             textY = ((s8)screen_is_wide() ? 360 : 334);
-            maxDuration = duration > maxDuration ? duration : maxDuration;
+            maxDuration = MAX(duration, maxDuration);
 #if VERSION != VERSION_JPN
             if (!sSubtitles) {
                 continue;
@@ -1396,7 +1397,6 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
 /* fzgx:end movie_parse_number */
 
 /* fzgx:begin movie_mpeg_play_disp */
-#define TEMPLATE sprite_default_packet
 #define FIFO_Z 0.00010000000474974513f
 
 void movie_mpeg_play_disp(void) {
@@ -1438,7 +1438,7 @@ void movie_mpeg_play_disp(void) {
 #else
         sels_disp_message_bar("Now Playing a Movie. ");
 #endif
-        title = TEMPLATE;
+        title = sprite_default_packet;
         title.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
         title.x = 167.0f;
         title.y = 38.0f;
@@ -1449,7 +1449,7 @@ void movie_mpeg_play_disp(void) {
     }
     if (sLogo != 0) {
         sprite_set_wide_anchor(16);
-        logo = TEMPLATE;
+        logo = sprite_default_packet;
         logo.image = 256;
         logo.x = 16.0f;
         logo.y = 464.0f;
@@ -1460,7 +1460,7 @@ void movie_mpeg_play_disp(void) {
         SprToBuf(&logo);
         sprite_clear_wide_anchor();
         sprite_set_wide_anchor(624);
-        logo = TEMPLATE;
+        logo = sprite_default_packet;
         logo.image = 257;
         logo.x = 616.0f;
         logo.y = 424.0f;
@@ -1491,7 +1491,7 @@ void movie_mpeg_play_disp(void) {
         x = sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
         h = sHeight;
         y = sPosY + (f32)((screenH - (s16)(h * sScaleX)) / 2.0f);
-        picture = TEMPLATE;
+        picture = sprite_default_packet;
         width = (sWidth * sScaleX) / 8.0f;
         picture.x = (s16)x;
         picture.y = (480.0f * (s16)y) / screenH;
@@ -1502,7 +1502,7 @@ void movie_mpeg_play_disp(void) {
         picture.color = (GXColor){0, 0, 0, 255};
         sprite_draw_now(&picture);
         if (entry->type == 3) {
-            picture = TEMPLATE;
+            picture = sprite_default_packet;
             picture.y = (480.0f * (s16)y) / screenH;
             picture.x = (s16)x;
             picture.scale_x *= (sWidth * sScaleX) / 320.0f;
@@ -1511,7 +1511,7 @@ void movie_mpeg_play_disp(void) {
             sprite_draw_now(&picture);
         } else if (entry->type == 4) {
             if (entry->param < game_get_capture_count()) {
-                picture = TEMPLATE;
+                picture = sprite_default_packet;
                 picture.y = (480.0f * (s16)y) / screenH;
                 picture.x = (s16)x;
                 picture.scale_x *= (sWidth * sScaleX) / 320.0f;
@@ -1616,7 +1616,7 @@ void movie_mpeg_play_disp(void) {
     }
     sprite_save_wide_anchor();
     sprite_clear_wide_anchor();
-    fade = TEMPLATE;
+    fade = sprite_default_packet;
     fade.x = (s16)(sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
     fade.y = (480.0f * (s16)(sPosY + (f32)((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
     fade.z = 0.10001f;

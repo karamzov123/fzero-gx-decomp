@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -212,8 +213,7 @@ void free_camera_update_by_pad(void) {
     if (PAD_BIT(pad_buttons[0].held.analog, 9) && free_camera_control_enabled != 0) {
         free_camera.roll += PAD_BIT(pad_buttons[0].held.buttons, 0) ? 0x800 : PAD_BIT(pad_buttons[0].held.buttons, 1) ? -0x800 : 0;
         free_camera.pers += PAD_BIT(pad_buttons[0].held.buttons, 2) ? 1 : PAD_BIT(pad_buttons[0].held.buttons, 3) ? -1 : 0;
-        free_camera.pers = (free_camera.pers < 0.1) ? 0.1
-                          : (free_camera.pers > 90000.0) ? 90000.0 : free_camera.pers;
+        free_camera.pers = CLAMP_LOW_FIRST(free_camera.pers, 0.1, 90000.0);
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
             free_camera.roll = 0;
             free_camera.pers = 55.0f;

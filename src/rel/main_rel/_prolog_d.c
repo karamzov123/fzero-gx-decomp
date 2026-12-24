@@ -276,7 +276,6 @@ TaskManager *event_set_manager(TaskManager *manager) {
     return old;
 }
 
-// event_level_separator: empty in retail (single blr).
 void event_level_separator(void *context) {
 }
 

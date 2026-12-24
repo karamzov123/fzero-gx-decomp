@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/fog_channel.h"
 #include "game/mode.h"
 #include "dol/av_model_archive.h"
@@ -269,7 +270,6 @@ void mdlload_count_model(void *resource) {
     mdlload_model_count++;
 }
 
-// bg_lig_load: empty in retail (single blr).
 void bg_lig_load(void) {
 }
 
@@ -348,7 +348,6 @@ void bg_lig_draw(void) {
     bg_lig_draw_spot_lights(work, view_count_mask);
 }
 
-// bg_lig_noop: empty in retail (single blr).
 void bg_lig_noop(void) {
 }
 
@@ -477,7 +476,7 @@ void bg_lig_calc_view_move_sq(BgLigWork *work, int view) {
     Vec3 b;
     camera_get_view_pos(view, &a);
     camera_get_view_prev_pos(view, &b);
-    work->view_distance[view] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
+    work->view_distance[view] = MIN(mathutil_vec_distance_sq(&a, &b), 30.0f);
 }
 
 void bg_lig_init_flash(BgLigWork *work) {
@@ -508,7 +507,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         }
     } else {
         lightning->timer--;
-        lightning->brightness = lightning->brightness - 0.025f > 0.0f ? lightning->brightness - 0.025f : 0.0f;
+        lightning->brightness = MAX(lightning->brightness - 0.025f, 0.0f);
         if (lightning->index == lightning->count - 1) {
             if (lightning->brightness <= 0.0f) {
                 lightning->pause = rand15() % 180 + 120;
@@ -518,9 +517,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         } else if (lightning->timer <= 0) {
             lightning->index++;
             lightning->timer = lightning->delays[lightning->index];
-            lightning->brightness = lightning->brightness + lightning->strengths[lightning->index] < 1.0f
-                                        ? lightning->brightness + lightning->strengths[lightning->index]
-                                        : 1.0f;
+            lightning->brightness = MIN(lightning->brightness + lightning->strengths[lightning->index], 1.0f);
         }
     }
     brightness = lightning->brightness;
@@ -742,7 +739,7 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     mtx[0][2] = 0.0f;
     mtx[0][3] = ripples->offset_s;
     mtx[1][0] = 0.0f;
-    scale = work->view_distance[view] < 23.0f ? work->view_distance[view] : 23.0f;
+    scale = MIN(work->view_distance[view], 23.0f);
     scale = 1.0f - scale / 24.0f;
     mtx[1][1] = ripples->scale_t * scale;
     mtx[1][2] = 0.0f;
@@ -851,7 +848,7 @@ static inline f32 bg_lig_nearest_view_dist(Vec3 *pos) {
     best = mathutil_sqrt(mathutil_vec_distance_sq(pos, &v));
     for (j = 1; j < count; j++) {
         camera_get_view_pos(j, &v);
-        best = best < mathutil_sqrt(mathutil_vec_distance_sq(pos, &v)) ? best : mathutil_sqrt(mathutil_vec_distance_sq(pos, &v));
+        best = MIN(best, mathutil_sqrt(mathutil_vec_distance_sq(pos, &v)));
     }
     return best;
 }
@@ -903,7 +900,6 @@ void bg_lig_update_undrawn_clouds(BgLigWork *work) {
 /* sqrt(0.5); nothing in retail references it */
 const f32 mdlload_unused_f32_sqrt_half = 0.70710677f;
 
-// bg_lig_register_model: returns a constant.
 s32 bg_lig_register_model(u32 kind, void *model) {
     return 0;
 }

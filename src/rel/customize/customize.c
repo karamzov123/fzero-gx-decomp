@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/render_view.h"
 #include "rel/customize/customize_types.h"
 #include "rel/customize/customize_state.h"
@@ -43,7 +44,6 @@
 #endif
 
 #define WRAP(v, lo, hi) ((v) > (hi) ? (lo) : ((v) < (lo) ? (hi) : (v)))
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 /* ---- other TUs (prototypes from their definitions) ---- */
 void emblem_maker_setup(u8 **, TaskManager *, TaskManager *); /* rel/customize/emblem.c */
@@ -943,7 +943,7 @@ void _prolog(void) {
     customize_state.garage_slot = 0;
     customize_state.language = main_language;
     count = game_progress.tickets;
-    customize_shown_tickets = (count > 99999) ? 99999 : count;
+    customize_shown_tickets = MIN(99999, count);
     preload_archives();
 }
 
@@ -2547,7 +2547,7 @@ s16 customize_update_garage(void) {
     s16 result = 0;
     s16 prev = -1;
     s16 old;
-    customize_garage_anim_counter = customize_garage_anim_counter + 1 < 10 ? customize_garage_anim_counter + 1 : 10;
+    customize_garage_anim_counter = MIN(customize_garage_anim_counter + 1, 10);
 
     switch (customize_state.menu_level) {
     case 0:
@@ -2600,7 +2600,7 @@ s16 customize_update_garage(void) {
                 lo = 2;
             }
         }
-        customize_state.choice[customize_state.menu_level] = CLAMP(customize_state.choice[customize_state.menu_level], lo, hi);
+        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level], lo, hi);
         old = customize_state.choice[customize_state.menu_level];
         dir = 0;
         if (PAD_BIT(pad_buttons[player].repeat.buttons, 0) || PAD_BIT(pad_buttons[player].repeat.analog, 0)) {
@@ -2609,7 +2609,7 @@ s16 customize_update_garage(void) {
         if (PAD_BIT(pad_buttons[player].repeat.buttons, 1) || PAD_BIT(pad_buttons[player].repeat.analog, 1)) {
             dir++;
         }
-        customize_state.choice[customize_state.menu_level] = CLAMP(customize_state.choice[customize_state.menu_level] + dir, lo, hi);
+        customize_state.choice[customize_state.menu_level] = CLAMP_LOW_FIRST(customize_state.choice[customize_state.menu_level] + dir, lo, hi);
         if (old != customize_state.choice[customize_state.menu_level]) {
             sound_se_play(0xA9010000);
         }
@@ -3219,7 +3219,7 @@ s16 customize_update_item_shop(void) {
     }
 
     old = customize_panel.index;
-    customize_panel.index = CLAMP(customize_panel.index + delta, 0, customize_shop_item_count - 1);
+    customize_panel.index = CLAMP_LOW_FIRST(customize_panel.index + delta, 0, customize_shop_item_count - 1);
     if (old != customize_panel.index && customize_shop_item_count > 0) {
         CustomizeShopItem *old_item = &customize_shop_items[old];
 
@@ -3409,8 +3409,8 @@ s16 customize_update_shop_menu(void) {
     }
 
     old = customize_panel.index;
-    customize_panel.index = CLAMP(customize_panel.index + delta, 0, customize_shop_part_count - 1);
-    customize_garage_anim_counter = (customize_garage_anim_counter + 1 < 10) ? customize_garage_anim_counter + 1 : 10;
+    customize_panel.index = CLAMP_LOW_FIRST(customize_panel.index + delta, 0, customize_shop_part_count - 1);
+    customize_garage_anim_counter = MIN(customize_garage_anim_counter + 1, 10);
     if (old != customize_panel.index) {
         customize_garage_anim_counter = 0;
         sound_se_play(0xA9010000);
@@ -3520,17 +3520,14 @@ void customize_machine_name_main(void) {
 }
 
 /* ==== customize_machine_name_exit ==== */
-/* empty in retail too */
 void customize_machine_name_exit(void) {
 }
 
 /* ==== customize_pilot_sel_init ==== */
-/* empty in retail too */
 void customize_pilot_sel_init(void) {
 }
 
 /* ==== customize_pilot_sel_main ==== */
-/* empty in retail too */
 void customize_pilot_sel_main(void) {
 }
 
@@ -3827,12 +3824,12 @@ s16 customize_update_parts_cust(void) {
             }
         }
         old = i;
-        i = CLAMP(i + step, 0, customize_panel.choices[customize_panel.category].count - 1);
+        i = CLAMP_LOW_FIRST(i + step, 0, customize_panel.choices[customize_panel.category].count - 1);
         customize_panel.parts[customize_panel.category].id = customize_panel.choices[customize_panel.category].items[i];
         customize_panel.variants[customize_panel.category] =
             parts_get_index_in_kind(customize_panel.parts[customize_panel.category].id, customize_panel.category);
 
-        customize_garage_anim_counter = customize_garage_anim_counter + 1 < 10 ? customize_garage_anim_counter + 1 : 10;
+        customize_garage_anim_counter = MIN(customize_garage_anim_counter + 1, 10);
         if (old != i || tabStep != 0) {
             customize_garage_anim_counter = 0;
             sound_se_play(0xA9010000);
@@ -4197,7 +4194,7 @@ s32 customize_update_colch_menu(void) {
     fine = 0;
     slot = customize_state.garage_slot;
     index = customize_state.controller;
-    customize_garage_anim_counter = customize_garage_anim_counter + 1 < 10 ? customize_garage_anim_counter + 1 : 10;
+    customize_garage_anim_counter = MIN(customize_garage_anim_counter + 1, 10);
 
     if (PAD_BIT(pad_buttons[index].repeat.analog, 8)) {
         lr = -1;
@@ -4237,7 +4234,7 @@ s32 customize_update_colch_menu(void) {
     customize_panel.channel = WRAP(customize_panel.channel + ud, 0, 2);
     color = &customize_panel.parts[customize_panel.category].colors[customize_panel.sel[customize_panel.category]];
     got = parts_get_color_byte(*color, customize_panel.channel);
-    new_color_value = CLAMP(got + value, 0, 0xFF);
+    new_color_value = CLAMP_LOW_FIRST(got + value, 0, 0xFF);
     parts_set_color_byte(color, customize_panel.channel, new_color_value);
 
     if (customize_prev_color_value > new_color_value) {

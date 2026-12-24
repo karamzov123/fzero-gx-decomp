@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "game/machine_parameters.h"
 #include "rel/customize/customize_types.h"
 #include "game/machine_record.h"
@@ -948,8 +949,6 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
     } while (0)
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
 void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
     s16 full;
@@ -969,9 +968,9 @@ void customize_draw_garage_menu(s16 kind) {
         (customize_state.status & 0x20000000)) {
         if (customize_state.anim_pos < 8.0f) {
             height = 8.0f;
-            width = CLAMP(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
+            width = CLAMP_LOW_FIRST(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
         } else if (customize_state.anim_pos < 16) {
-            height = CLAMP(62.0f * (customize_state.anim_pos - 8.0f) / 8.0f, 8.0f, 62.0f);
+            height = CLAMP_LOW_FIRST(62.0f * (customize_state.anim_pos - 8.0f) / 8.0f, 8.0f, 62.0f);
             width = full;
         } else {
             height = 62.0f;
@@ -980,11 +979,11 @@ void customize_draw_garage_menu(s16 kind) {
     } else if ((customize_state.status & 0x80000000) &&
                (customize_state.status & 0x10000000)) {
         if (customize_state.anim_pos < 8.0f) {
-            height = CLAMP(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
+            height = CLAMP_LOW_FIRST(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
             width = full;
         } else if (customize_state.anim_pos < 16) {
             height = 8.0f;
-            width = CLAMP(full * (1.0f - (customize_state.anim_pos - 8.0f) / 8.0f), 8.0f, full);
+            width = CLAMP_LOW_FIRST(full * (1.0f - (customize_state.anim_pos - 8.0f) / 8.0f), 8.0f, full);
         } else {
             width = 8.0f;
             height = 8.0f;
@@ -2006,7 +2005,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
 
-            cost = CLAMP(cost, 0, 99);
+            cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
             pkt.image = 0xA31F;
@@ -2208,7 +2207,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
 
-            cost = CLAMP(cost, 0, 99);
+            cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
             pkt.image = 0xA31F;
@@ -2258,7 +2257,7 @@ void CD_PartsShopDisp(void) {
     if (customize_shop_part_count > 6)
 #endif
     {
-        length = CLAMP(6.0f / customize_shop_part_count, 0.0f, 1.0f);
+        length = CLAMP_LOW_FIRST(6.0f / customize_shop_part_count, 0.0f, 1.0f);
         customize_get_visible_range(&first, &last, 6);
         customize_draw_scroll_bar(594, 230, 10, 16.0f, 172.0f, (first + last) / 2.0f / (customize_shop_part_count - 1.0f), length);
     }
@@ -2290,11 +2289,11 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     pkt.z = z;
     pkt.flags = 6;
     sprite_draw_nine_slice_margins(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
-    size = travel * CLAMP(length, 0.0f, 1.0f);
+    size = travel * CLAMP_LOW_FIRST(length, 0.0f, 1.0f);
     pkt = sprite_default_packet;
     pkt.image = 0x8902;
     pkt.x = x;
-    offset = CLAMP(24.0f + travel * CLAMP(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
+    offset = CLAMP_LOW_FIRST(24.0f + travel * CLAMP_LOW_FIRST(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
     pkt.y = y + offset;
     pkt.z = z - 1;
     pkt.flags = 10;
@@ -2777,7 +2776,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
             }
         }
         name[i] = '\0';
-        ratio = 70.0f / font_get_width(name) < 1.0f ? 70.0f / font_get_width(name) : 1.0f;
+        ratio = MIN(70.0f / font_get_width(name), 1.0f);
         font_set_scale(ratio, 1.0f);
         font_printf("%s\n", name);
     }
@@ -2809,7 +2808,7 @@ void CD_PartsSelDisp(void) {
 #if VERSION == VERSION_JPN
         if (customize_panel.choices[cat].count > 6.0f) {
 #endif
-        ratio = CLAMP(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
+        ratio = CLAMP_LOW_FIRST(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
         for (i = 0; i < customize_panel.choices[cat].count; i++) {
             if (customize_panel.choices[cat].items[i] == customize_panel.parts[cat].id) {
                 break;
@@ -3438,7 +3437,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
     } else {
-        cost = CLAMP(cost, 0, 99);
+        cost = CLAMP_LOW_FIRST(cost, 0, 99);
 
         pkt = sprite_default_packet;
         pkt.image = 0xA302;
@@ -4128,8 +4127,8 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
     FontDrawPacket pkt;
     s32 digit;
 
-    amount = CLAMP(amount, 0, 99999);
-    customize_shown_tickets = customize_shown_tickets - 1 > amount ? customize_shown_tickets - 1 : amount;
+    amount = CLAMP_LOW_FIRST(amount, 0, 99999);
+    customize_shown_tickets = MAX(customize_shown_tickets - 1, amount);
 
     pkt = sprite_default_packet;
     pkt.image = 0xA302;
@@ -4331,7 +4330,7 @@ void CD_ItemShopDisp(void) {
     if (customize_shop_item_count > 5)
 #endif
     {
-        length = CLAMP(5.0f / customize_shop_item_count, 0.0f, 1.0f);
+        length = CLAMP_LOW_FIRST(5.0f / customize_shop_item_count, 0.0f, 1.0f);
         customize_get_visible_range(&first, &last, 5);
         position = (first + last) / 2.0f / (customize_shop_item_count - 1.0f);
         customize_draw_scroll_bar(594, 250, 10, 16.0f, 152.0f, position, length);
@@ -4378,8 +4377,6 @@ void CD_ItemShopDisp(void) {
 char *customize_get_message(s16 message, s16 language) {
     return customize_messages[message].text[language];
 }
-
-// customize_main_noop: empty in retail (single blr).
 
 void customize_main_noop(void) {
 }
@@ -4614,7 +4611,7 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     pos.y -= 0.5f;
     mathutil_mtxA_translate(&pos);
     mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
-    av_disp_set_alpha(1.0f - CLAMP(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
+    av_disp_set_alpha(1.0f - CLAMP_LOW_FIRST(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
     if (customize_emblem_paste_view_frame >= -1) {
         customize_draw_base();
     }
@@ -4642,7 +4639,7 @@ void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, V
     f32 rest;
 
     entry = projection->car;
-    t = CLAMP(time, 0.0f, duration);
+    t = CLAMP_LOW_FIRST(time, 0.0f, duration);
     ratio = t / duration;
     rest = 1.0f - ratio;
     customize_emblem_paste_view_angles = angles;
@@ -4653,8 +4650,8 @@ void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, V
     customize_emblem_paste_view_frame = t;
     customize_render_views[0].clear = 0;
     customize_render_views[0].fill = 0;
-    customize_render_views[0].left = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    customize_render_views[0].top = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    customize_render_views[0].left = 14.0f * CLAMP_LOW_FIRST(t, 0.0f, 10.0f);
+    customize_render_views[0].top = -99.0f + 4.3f * CLAMP_LOW_FIRST(t, 0.0f, duration);
     if (entry->flags & 0x04000000) {
         parts_set_color_record(colors);
     }

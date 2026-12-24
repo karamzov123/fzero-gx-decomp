@@ -644,14 +644,9 @@ void accessory_draw_clip_for_rob(Rob *acc) {
 
 // mode_current: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
 
-// accessory_slots: .bss size 0x1C70, 3 refs from bg_common.c
-
 // one layout for every TU header that declares this symbol (librarian, typedefs.json)
 
 // typedefs.json decl override
-
-// accessory_mant_light: .data size 0x68, 3 refs from bg_common.c (own data block)
-
 
 void accessory_draw_for_rob_common(Rob *obj, int flag) {
     u32 i;

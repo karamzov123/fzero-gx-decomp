@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/globals.h"
 #include "game/machine_parameters.h"
@@ -720,7 +721,6 @@ void winning_menu_main(void) {
 /* fzgx:end winning_menu_main */
 
 /* fzgx:begin winning_menu_exit */
-// winning_menu_exit: empty in retail (single blr).
 void winning_menu_exit(void) {
 }
 /* fzgx:end winning_menu_exit */
@@ -1566,7 +1566,6 @@ void winning_load_winner_robs(void) {
 /* fzgx:end winning_load_winner_robs */
 
 /* fzgx:begin winning_update_winner_robs */
-// winning_update_winner_robs: empty in retail (single blr).
 void winning_update_winner_robs(void) {
 }
 /* fzgx:end winning_update_winner_robs */
@@ -1820,7 +1819,6 @@ void winning_init_stage(void) {
 /* fzgx:end winning_init_stage */
 
 /* fzgx:begin winning_update_stage */
-// winning_update_stage: empty in retail (single blr).
 void winning_update_stage(void) {
 }
 /* fzgx:end winning_update_stage */
@@ -2012,7 +2010,6 @@ void winning_run_update_enemy_ctrl(void) {
 /* fzgx:end winning_run_update_enemy_ctrl */
 
 /* fzgx:begin winning_run_draw_cars */
-// winning_run_draw_cars: empty in retail (single blr).
 void winning_run_draw_cars(void) {
 }
 /* fzgx:end winning_run_draw_cars */
@@ -2051,7 +2048,7 @@ void winning_debug_control(void) {
     }
 
     winning_debug_cursor = (winning_debug_cursor + dir + (winning_winner_count + 3)) % (winning_winner_count + 3);
-    winning_debug_entry_index = winning_debug_cursor < 0 ? 0 : (winning_debug_cursor > winning_winner_count - 1 ? winning_winner_count - 1 : winning_debug_cursor);
+    winning_debug_entry_index = CLAMP_LOW_FIRST(winning_debug_cursor, 0, winning_winner_count - 1);
 
     if (!PAD_BIT(pad_any_buttons.held.buttons, 11)) {
         if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
@@ -2767,7 +2764,6 @@ void mot_light_calc(void) {
 /* fzgx:end mot_light_calc */
 
 /* fzgx:begin mot_light_disp */
-// mot_light_disp: empty in retail (single blr).
 void mot_light_disp(void) {
 }
 /* fzgx:end mot_light_disp */

@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
@@ -902,7 +903,7 @@ void FaceDisp(void) {
                         period = 15;
                     }
                     t = (game_frame_count % period) / (f32)period;
-                    t = t < 0.1f ? 0.1f : (t > 1.0f ? 1.0f : t);
+                    t = CLAMP_LOW_FIRST(t, 0.1f, 1.0f);
                     av_material_set_ambient_color(1.0f, t, t);
                 } else {
                     av_material_set_ambient_color(1.0f, 1.0f, 1.0f);

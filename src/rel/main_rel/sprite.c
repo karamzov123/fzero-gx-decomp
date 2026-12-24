@@ -1,4 +1,5 @@
 /* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
+#include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -755,8 +756,6 @@ static inline u32 sprite_is_perspective(FontDrawPacket *packet) {
     u32 result = (packet->flags >> 18) & 1;
     return result;
 }
-
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_height) {
     MathutilData *mathutil;
@@ -2428,7 +2427,7 @@ char *ordinal_lookup_suffix(u32 number, s32 column) {
     }
 
     row = ordinal_suffixes[row_index];
-    return row[column < 0 ? 0 : (column > 5 ? 5 : column)];
+    return row[CLAMP_LOW_FIRST(column, 0, 5)];
 }
 /* fzgx:end ordinal_lookup_suffix */
 

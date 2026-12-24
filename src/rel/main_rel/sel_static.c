@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "game/rob_motion.h"
@@ -616,14 +617,14 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             delta = 0;
         }
         balance = data->balance[i] + delta;
-        race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+        race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         if (PAD_BIT(pad_buttons[i].repeat.buttons, 0)) {
             balance = race_select.balance[i] - 1;
-            race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+            race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
         if (PAD_BIT(pad_buttons[i].repeat.buttons, 1)) {
             balance = race_select.balance[i] + 1;
-            race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+            race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
         sound_counter_tick(race_select.balance[i], i);
         sels_select_car_color(i, data, st);
@@ -1522,7 +1523,6 @@ void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course) {
 /* fzgx:end sels_init_mini_stage */
 
 /* fzgx:begin sels_update_mini_stage */
-// sels_update_mini_stage: empty in retail (single blr).
 void sels_update_mini_stage(void) {
 }
 /* fzgx:end sels_update_mini_stage */

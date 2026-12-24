@@ -217,7 +217,6 @@ int link_stub_zero_a(void) {
     return 0;
 }
 
-// link_stub_one: returns a constant.
 u8 link_stub_one(void) {
     return 1;
 }
@@ -238,7 +237,6 @@ int link_stub_zero_c(void) {
     return 0;
 }
 
-// link_get_own_index: returns a constant.
 u8 link_get_own_index(void) {
     return 0;
 }
@@ -258,7 +256,6 @@ u8 link_get_player_name(u8 unused, void *name)
     return 1;
 }
 
-// link_stub_noop: empty in retail (single blr).
 void link_stub_noop(void) {
 }
 
@@ -269,7 +266,6 @@ void link_get_player_car(u8 player, u8 *car, s8 *car_color) {
     *car_color = (game_frame_count / ((player + 1) * 0x1E)) & 3;
 }
 
-// link_is_player_present: returns a constant.
 u8 link_is_player_present(u8 index) {
     return 1;
 }

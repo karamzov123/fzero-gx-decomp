@@ -130,7 +130,6 @@ extern void car_restore_all_player_control(void);
 extern s32 game_is_pause_flag_set(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
-// sound_streams: .bss size 0x708, 6 refs from game.c (its first word is used here)
 #include "game/sound_streams.h"
 
 #if VERSION != VERSION_JPN

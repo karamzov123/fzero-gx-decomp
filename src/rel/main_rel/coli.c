@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/machine_parameters.h"
 #include "version.h"
@@ -1039,13 +1040,13 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             }
             mathutil_mtxA_tf_point(&model->center, &a);
             if (scaled) {
-                m = obj->scale.x > obj->scale.y ? obj->scale.x : obj->scale.y;
-                m = obj->scale.z > m ? obj->scale.z : m;
+                m = MAX(obj->scale.x, obj->scale.y);
+                m = MAX(obj->scale.z, m);
                 if (mathutil_vec_distance_sq(&a, &end_copy) > (model->radius * m) * (model->radius * m)) {
                     continue;
                 }
-                m = obj->scale.x < obj->scale.y ? obj->scale.x : obj->scale.y;
-                m = obj->scale.z < m ? obj->scale.z : m;
+                m = MIN(obj->scale.x, obj->scale.y);
+                m = MIN(obj->scale.z, m);
                 radius = game_scene_work->coli.radius / m;
                 mathutil_mtxA_push();
                 mathutil_mtxA_invert();
@@ -1288,8 +1289,8 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             }
             mathutil_mtxA_tf_point(&model->center, &a);
             if (scaled) {
-                m = obj->scale.x > obj->scale.y ? obj->scale.x : obj->scale.y;
-                m = obj->scale.z > m ? obj->scale.z : m;
+                m = MAX(obj->scale.x, obj->scale.y);
+                m = MAX(obj->scale.z, m);
                 if (mathutil_vec_distance_sq(&a, &pos) > (model->radius * m) * (model->radius * m)) {
                     continue;
                 }
@@ -2906,7 +2907,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
     vol = &game_scene_work->coli.volumes[game_scene_work->coli.num_volumes];
-    vol->height = seg->left_height > seg->right_height ? seg->left_height : seg->right_height;
+    vol->height = MAX(seg->left_height, seg->right_height);
     vol->scale = *scale;
     mathutil_mtxA_to_mtx(vol);
     mathutil_mtxA_tf_point((void *)end, (void *)&local_end);
@@ -3469,7 +3470,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
     vol = &game_scene_work->coli.volumes[game_scene_work->coli.num_volumes];
-    vol->height = seg->left_height > seg->right_height ? seg->left_height : seg->right_height;
+    vol->height = MAX(seg->left_height, seg->right_height);
     vol->scale = *scale;
     mathutil_mtxA_to_mtx(vol);
     mathutil_mtxA_tf_point((void *)end, (void *)&local_end);

@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/camera_view.h"
@@ -35,7 +36,7 @@ static inline f32 nearest_camera(Vec3 *p) {
     best = mathutil_sqrt(mathutil_vec_distance_sq(p, &cam));
     for (i = 1; i < n; i++) {
         camera_get_view_pos(i, &cam);
-        best = best < mathutil_sqrt(mathutil_vec_distance_sq(p, &cam)) ? best : mathutil_sqrt(mathutil_vec_distance_sq(p, &cam));
+        best = MIN(best, mathutil_sqrt(mathutil_vec_distance_sq(p, &cam)));
     }
     return best;
 }

@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/objput_api.h"
@@ -22,7 +23,6 @@ extern void *ord_tbl_alloc_node(s32);
 extern void bg_for_draw_green_light();
 extern void ord_tbl_insert_node(void *, void *);
 
-// bg_for_load: empty in retail (single blr).
 void bg_for_load(void) {
 }
 
@@ -41,7 +41,6 @@ void bg_for_init(void) {
     bg_for_init_spot_lights(obj);
 }
 
-// bg_for_start: empty in retail (single blr).
 void bg_for_start(void) {
 }
 
@@ -98,7 +97,6 @@ void bg_for_draw(void) {
     background_draw_common();
 }
 
-// bg_for_noop: empty in retail (single blr).
 void bg_for_noop(void) {
 }
 
@@ -203,11 +201,11 @@ void bg_for_update_green_light_fade(void *object) {
     if ((area_flags & 1) != 0) {
         value = *(s16 *)((u8 *)object + offset);
         value += 1;
-        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
+        *(s16 *)((u8 *)object + offset) = CLAMP_LOW_FIRST(value, 0, 30);
     } else {
         value = *(s16 *)((u8 *)object + offset);
         value -= 1;
-        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
+        *(s16 *)((u8 *)object + offset) = CLAMP_LOW_FIRST(value, 0, 30);
     }
 }
 

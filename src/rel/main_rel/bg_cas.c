@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "game/mode.h"
 #include "rel/main_rel/objput_api.h"
@@ -438,7 +439,7 @@ extern void phys_set_obj_vel(BgCasCoin *, SplineVec *);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {
-    return (x < 0.0f) ? 0.0f : ((x > 1.0f) ? 1.0f : x);
+    return CLAMP_LOW_FIRST(x, 0.0f, 1.0f);
 }
 
 /* Fade pass: age every object and fade it out over its last 30 frames. */

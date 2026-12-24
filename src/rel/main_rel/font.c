@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
+#include "minmax.h"
 #include "dol/avfile.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -2439,10 +2440,10 @@ f32 font_measure(s32 mode, const char *str) {
                             break;
                         }
                         if (doWidth) {
-                            maxWidth = (maxWidth > width) ? maxWidth : width;
+                            maxWidth = MAX(maxWidth, width);
                             width = -p->spacing;
                         } else if (doCount) {
-                            maxCount = (maxCount > count) ? maxCount : count;
+                            maxCount = MAX(maxCount, count);
                             count = 0;
                         }
                         continue;
@@ -2467,10 +2468,10 @@ f32 font_measure(s32 mode, const char *str) {
                         break;
                     }
                     if (doWidth) {
-                        maxWidth = (maxWidth > width) ? maxWidth : width;
+                        maxWidth = MAX(maxWidth, width);
                         width = -p->spacing;
                     } else if (doCount) {
-                        maxCount = (maxCount > count) ? maxCount : count;
+                        maxCount = MAX(maxCount, count);
                         count = 0;
                     }
                     continue;
@@ -2517,9 +2518,9 @@ f32 font_measure(s32 mode, const char *str) {
 
     if (doMax) {
         if (doWidth) {
-            maxWidth = (maxWidth > width) ? maxWidth : width;
+            maxWidth = MAX(maxWidth, width);
         } else if (doCount) {
-            maxCount = (maxCount > count) ? maxCount : count;
+            maxCount = MAX(maxCount, count);
         }
     }
 
@@ -2722,8 +2723,6 @@ void font_test_init(void) {
         bitmap_load((prev->image >> 8) & 0xFFFF);
     }
 }
-
-// font_unused_noop: empty in retail (single blr).
 
 void font_unused_noop(void) {
 }

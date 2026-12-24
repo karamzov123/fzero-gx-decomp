@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "game/memcard_request.h"
@@ -1653,8 +1654,6 @@ static void option_print_stick(s32 left, s32 vx, s32 vy) {
     font_printf("Y:%4d", vy);
 }
 
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 static inline void set_color(GXColor c) {
     GXSetTevColor(1, c);
 }
@@ -1733,10 +1732,10 @@ void option_calib_draw_stick(void) {
         sy = y0;
         x1 = option_calib_gate_points[(i + 1) & 7].x;
         y1 = option_calib_gate_points[(i + 1) & 7].y;
-        x0 = CLAMP(x0, -125.0f, 125.0f);
-        y0 = CLAMP(y0, -125.0f, 125.0f);
-        x1 = CLAMP(x1, -125.0f, 125.0f);
-        y1 = CLAMP(y1, -125.0f, 125.0f);
+        x0 = CLAMP_LOW_FIRST(x0, -125.0f, 125.0f);
+        y0 = CLAMP_LOW_FIRST(y0, -125.0f, 125.0f);
+        x1 = CLAMP_LOW_FIRST(x1, -125.0f, 125.0f);
+        y1 = CLAMP_LOW_FIRST(y1, -125.0f, 125.0f);
         pad_clamp_stick_gate(&sx, &sy, option_calib_gate_points, &option_calib_stick_dead);
         x0 *= 0.8f;
         y0 *= 0.8f;
@@ -1757,8 +1756,8 @@ void option_calib_draw_stick(void) {
     option_calib_draw_panel(6, 0, panel_border_color, panel_fill_color, option_captions_after_correction[main_language]);
     option_calib_draw_panel(6, 1, panel_border_color, panel_fill_color, option_captions_before_correction[main_language]);
 
-    tx = CLAMP(option_calib_stick_x, -125, 125);
-    ty = CLAMP(option_calib_stick_y, -125, 125);
+    tx = CLAMP_LOW_FIRST(option_calib_stick_x, -125, 125);
+    ty = CLAMP_LOW_FIRST(option_calib_stick_y, -125, 125);
     draw_marker(160.0f, 0.8f * tx, 0.8f * ty);
     option_print_stick(1, tx, ty);
 
@@ -2146,8 +2145,6 @@ void option_calib_init(void) {
     option_calib_stick_y = pad_status[option_calib_port].stickY;
 }
 
-#define CAL_PADS pad_buttons
-
 void option_calib_main(void) {
     u32 i;
     s32 v;
@@ -2170,14 +2167,14 @@ void option_calib_main(void) {
     }
     switch (option_calib_step) {
     case 0:
-        if ((CAL_PADS[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
             sound_se_play(0xA9010200);
             option_calib_confirm_cursor = 0;
             option_calib_step = 1;
             return;
         }
         for (i = 0; i < 4; i++) {
-            if ((CAL_PADS[i].pressed.buttons >> 8) & 1) {
+            if ((pad_buttons[i].pressed.buttons >> 8) & 1) {
                 sound_se_play(0xA9010100);
                 option_calib_port = i;
                 option_calib_step = 2;
@@ -2193,12 +2190,12 @@ void option_calib_main(void) {
             return;
         }
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, -1, 1);
-        if ((CAL_PADS[0].pressed.buttons >> 9) & 1) {
+        if ((pad_buttons[0].pressed.buttons >> 9) & 1) {
             sound_se_play(0xA9010200);
             option_calib_step = 0;
             return;
         }
-        if (!((CAL_PADS[0].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[0].pressed.buttons >> 8) & 1)) {
             return;
         }
         sound_se_play(0xA9010100);
@@ -2233,7 +2230,7 @@ void option_calib_main(void) {
             break;
         case 1:
             v = pad_status[port].stickX;
-            if ((CAL_PADS[port].pressed.buttons >> 8) & 1) {
+            if ((pad_buttons[port].pressed.buttons >> 8) & 1) {
                 if (PPC_ABS(v) <= 20) {
                     sound_se_play(0xA9010200);
                 } else {
@@ -2246,10 +2243,10 @@ void option_calib_main(void) {
                 }
             }
             k = option_calib_dead_range.x;
-            if (PAD_BIT(CAL_PADS[port].repeat.analog, 9) && k < 20) {
+            if (PAD_BIT(pad_buttons[port].repeat.analog, 9) && k < 20) {
                 k++;
                 sound_se_play(0xA9010300);
-            } else if (PAD_BIT(CAL_PADS[port].repeat.analog, 8) && k > 0) {
+            } else if (PAD_BIT(pad_buttons[port].repeat.analog, 8) && k > 0) {
                 k--;
                 sound_se_play(0xA9010300);
             }
@@ -2257,17 +2254,17 @@ void option_calib_main(void) {
             option_calib_dead_range.y = k;
             break;
         }
-        if (PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 10)) {
             sound_se_play(0xA9010100);
             option_calib_confirm_cursor = 1;
             option_calib_step = 5;
             return;
         }
-        if (option_calib_is_wheel == 0 && PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 8)) {
+        if (option_calib_is_wheel == 0 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 8)) {
             sound_se_play(0xA9010100);
             option_calib_confirm_cursor = 0;
             option_calib_step = 3;
-        } else if (option_calib_is_wheel == 1 && PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 9)) {
+        } else if (option_calib_is_wheel == 1 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 9)) {
             sound_se_play(0xA9010100);
             if (option_calib_max_range.x == pad_axis_max_ranges[option_calib_port].x
              && option_calib_max_range.y == pad_axis_max_ranges[option_calib_port].y
@@ -2278,7 +2275,7 @@ void option_calib_main(void) {
                 option_calib_confirm_cursor = 0;
                 option_calib_step = 3;
             }
-        } else if (option_calib_is_wheel == 0 && PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 9)) {
+        } else if (option_calib_is_wheel == 0 && PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 9)) {
             sound_se_play(0xA9010200);
             option_calib_step = 0;
         }
@@ -2287,12 +2284,12 @@ void option_calib_main(void) {
         break;
     case 3:
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, option_calib_port, 1);
-        if (PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 9)) {
             sound_se_play(0xA9010200);
             option_calib_step = 2;
             return;
         }
-        if (!((CAL_PADS[option_calib_port].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[option_calib_port].pressed.buttons >> 8) & 1)) {
             return;
         }
         sound_se_play(0xA9010100);
@@ -2329,12 +2326,12 @@ void option_calib_main(void) {
         break;
     case 5:
         option_calib_confirm_cursor = option_step_selection(option_calib_confirm_cursor, 0, 1, option_calib_port, 1);
-        if (PAD_BIT(CAL_PADS[option_calib_port].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[option_calib_port].pressed.buttons, 9)) {
             sound_se_play(0xA9010200);
             option_calib_step = 2;
             return;
         }
-        if (!((CAL_PADS[option_calib_port].pressed.buttons >> 8) & 1)) {
+        if (!((pad_buttons[option_calib_port].pressed.buttons >> 8) & 1)) {
             return;
         }
         sound_se_play(0xA9010100);

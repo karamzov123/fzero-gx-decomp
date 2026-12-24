@@ -105,7 +105,6 @@ void option_card_files_start_update(void) {
     option_card_files_next_state = 2;
 }
 
-// option_card_files_start_draw: empty in retail (single blr).
 void option_card_files_start_draw(void) {
 }
 
@@ -116,6 +115,5 @@ void option_card_files_wait_update(void) {
     }
 }
 
-// option_card_files_wait_draw: empty in retail (single blr).
 void option_card_files_wait_draw(void) {
 }

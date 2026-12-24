@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "rel/main_rel/camera_view.h"
@@ -119,7 +120,6 @@ void bg_big_draw(void) {
     background_draw_common();
 }
 
-// bg_big_noop: empty in retail (single blr).
 void bg_big_noop(void) {
 }
 
@@ -178,8 +178,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 
 
-
-#define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 u32 bg_big_register_entry(s32 mode, CourseObject *object) {
     BgBigWork *manager;

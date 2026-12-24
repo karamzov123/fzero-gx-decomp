@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "game/driver.h"
@@ -576,17 +577,15 @@ static GameCameraPose camera_view_input_offsets[12] = {
 static inline int bad90(f32 x) {
 return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
-#define CLAMPV90(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMPV90(v * k, lo, hi); }
+static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMP_LOW_FIRST(v * k, lo, hi); }
 /* Courses 0x21 and 0x57 use the special side offsets. */
 static inline s32 special_course90(void) {
 s16 c = stage_get_course_id();
 return c == 0x21 || c == 0x57;
 }
-static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0.05); }
+static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMP_LOW_FIRST(v, lo, 0.05); }
 /* eased approach rate: shrinks as `cur` nears 3.0, clamped to [0.08, hi] */
 #define RATE90(cur) (0.2 - 0.04 * (f32)(3.0f - (cur)))
-#define CLAMP90(cur, hi) ((RATE90(cur) < 0.08) ? 0.08 : (RATE90(cur) > (hi)) ? (hi) : RATE90(cur))
 /* speed-dependent fov blend rate, clamped to [0.01, 0.05] */
 #define FOVRATE90(speed) (0.05 - 4e-5f * (speed))
 /* The four vec_set_xyz calls in the NaN reset block at the end: F-Zero AX (disc GFZJ8P Rev C, main.dol, 80069720) has all its values in
@@ -662,7 +661,7 @@ case 0: {
 cam->goal_move_frames = 0;
 camera_update_view_preset((ViewPresetSelectCamera *)cam);
 camera_get_view_preset((ViewPresetCamera *)cam, (CameraOutput *)&preset);
-fovt = CLAMPV90(speed, 0.0f, 1500.0f);
+fovt = CLAMP_LOW_FIRST(speed, 0.0f, 1500.0f);
 if (bad90(fovt)) fovt = 0.0f;
 fovt /= 1500.0f;
 fovAdd = 53.0f * (f32)(fovt * fovt);
@@ -742,7 +741,7 @@ mathutil_mtx_copy(&car_mtx, &goal_mtx);
 mathutil_mtxA_from_mtx((V90 *)&goal_mtx);
 mathutil_mtxA_rotate_y((s32)(182.04445f * (s16)(s32)(0.4f * car_body->draw_yaw)));
 mathutil_mtxA_to_mtx(&goal_mtx);
-k = (((f32)(speed / 5000.0f)) < 0.05) ? 0.05 : ((f32)(speed / 5000.0f)) > (0.12) ? (0.12) : ((f32)(speed / 5000.0f));
+k = CLAMP_LOW_FIRST((f32)(speed / 5000.0f), 0.05, 0.12);
 k *= car_get_camera_follow_rate(cam->car_index);
 if (cam->view_preset == 2) k *= 1.2;
 if (cam->view_preset == 3) k *= 1.4;
@@ -786,13 +785,13 @@ if (on_cylinder || special_course90()) {
 switch (cam->view_preset) {
 case 4:
 drop = 0.5f;
-cam->pos_drop += (-drop - cam->pos_drop) * CLAMP90(cam->pos_drop, 0.2);
-cam->intr_drop += (drop - cam->intr_drop) * CLAMP90(cam->intr_drop, 0.2);
+cam->pos_drop += (-drop - cam->pos_drop) * CLAMP_LOW_FIRST(RATE90(cam->pos_drop), 0.08, 0.2);
+cam->intr_drop += (drop - cam->intr_drop) * CLAMP_LOW_FIRST(RATE90(cam->intr_drop), 0.08, 0.2);
 break;
 case 1:
 drop = 1.5f;
-cam->pos_drop += (-drop - cam->pos_drop) * CLAMP90(cam->pos_drop, 0.1);
-cam->intr_drop += (drop - cam->intr_drop) * CLAMP90(cam->intr_drop, 0.1);
+cam->pos_drop += (-drop - cam->pos_drop) * CLAMP_LOW_FIRST(RATE90(cam->pos_drop), 0.08, 0.1);
+cam->intr_drop += (drop - cam->intr_drop) * CLAMP_LOW_FIRST(RATE90(cam->intr_drop), 0.08, 0.1);
 break;
 case 2:
 drop = 2.3f;
@@ -809,13 +808,13 @@ break;
 switch (cam->view_preset) {
 case 4:
 drop = 0.5f;
-cam->pos_drop += (drop - cam->pos_drop) * CLAMP90(cam->pos_drop, 0.2);
-cam->intr_drop += (drop - cam->intr_drop) * CLAMP90(cam->intr_drop, 0.2);
+cam->pos_drop += (drop - cam->pos_drop) * CLAMP_LOW_FIRST(RATE90(cam->pos_drop), 0.08, 0.2);
+cam->intr_drop += (drop - cam->intr_drop) * CLAMP_LOW_FIRST(RATE90(cam->intr_drop), 0.08, 0.2);
 break;
 case 1:
 drop = 1.5f;
-cam->pos_drop += (drop - cam->pos_drop) * CLAMP90(cam->pos_drop, 0.2);
-cam->intr_drop += (drop - cam->intr_drop) * CLAMP90(cam->intr_drop, 0.2);
+cam->pos_drop += (drop - cam->pos_drop) * CLAMP_LOW_FIRST(RATE90(cam->pos_drop), 0.08, 0.2);
+cam->intr_drop += (drop - cam->intr_drop) * CLAMP_LOW_FIRST(RATE90(cam->intr_drop), 0.08, 0.2);
 break;
 case 2:
 drop = 2.3f;
@@ -863,7 +862,6 @@ camera_update_goal_moves((GoalMoveUpdateCamera *)cam);
 cam->goal_move_frames++;
 break;
 case 3: {
-#define unused_car_body target_state90
 if (150.0 == car_get_restart_timer(cam->car_index)) {
 cam->blend_start_pos = cam->pos;
 cam->blend_t = 0.0f;
@@ -893,7 +891,7 @@ mathutil_mtxA_point_z(-10.0f, (Vec3 *)&intr_goal);
 if ((f32)(u32)(car_get_restart_timer(cam->car_index) - 20) < 65.0f ) cam->blend_speed -= 0.00023668639f;
 else cam->blend_speed += 0.00023668639f;
 cam->blend_t += cam->blend_speed;
-cam->blend_t = ((cam->blend_t) < (0.0f) ? (0.0f) : (cam->blend_t) > (1.0f) ? (1.0f) : (cam->blend_t));
+cam->blend_t = CLAMP_LOW_FIRST(cam->blend_t, 0.0f, 1.0f);
 mathutil_vec_lerp(&cam->blend_start_pos, &pos_goal, &cam->pos, cam->blend_t);
 mathutil_vec_lerp(&cam->intr, &intr_goal, &cam->intr, 0.2f );
 mathutil_vec_lerp(&cam->up_vec, &up_goal, &cam->up_vec, 0.2f );
@@ -940,7 +938,7 @@ mathutil_mtxA_tf_point(&local_point, &above_car);
 if ((f32)(u32)cam->blend_timer < 60.0f ) cam->blend_speed -= 0.00027777778f;
 else cam->blend_speed += 0.00027777778f;
 cam->blend_t += cam->blend_speed;
-cam->blend_t = ((cam->blend_t) < (0.0f) ? (0.0f) : (cam->blend_t) > (1.0f) ? (1.0f) : (cam->blend_t));
+cam->blend_t = CLAMP_LOW_FIRST(cam->blend_t, 0.0f, 1.0f);
 if (cam->blend_timer == 0) cam->blend_t = 1.0f;
 mathutil_vec_lerp(&cam->blend_start_pos, &pos_goal, &cam->pos, cam->blend_t);
 mathutil_vec_lerp(&cam->intr, &above_car, &cam->intr, 0.2f );
@@ -1073,7 +1071,7 @@ f32 camera_update_uphill_blend(void *camera) {
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_rigid_inv_tf_point(&hit_point, &hit_point);
 
-    res = CLAMPV90(1.2 + hit_point.y, 0.0, 3.0);
+    res = CLAMP_LOW_FIRST(1.2 + hit_point.y, 0.0, 3.0);
     res = res / 3.0;
     if (flag) {
         res = 0.3f;
@@ -1345,7 +1343,7 @@ void camera_blend_goal_move(GoalMoveBlendCamera *cam) {
                 cam->blend_speed += step;
             }
             cam->blend_t += cam->blend_speed;
-            cam->blend_t = ((cam->blend_t < (0.0f)) ? (0.0f) : ((cam->blend_t > (1.0f)) ? (1.0f) : cam->blend_t));
+            cam->blend_t = CLAMP_LOW_FIRST(cam->blend_t, 0.0f, 1.0f);
             t = cam->blend_t;
             mathutil_vec_lerp(&from.position, &to.position, &cam->offset, t);
             mathutil_vec_lerp(&from.target, &to.target, &cam->intr_offset, t);

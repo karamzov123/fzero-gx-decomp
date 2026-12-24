@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
@@ -886,7 +887,6 @@ void car_test_update(CarTest *test) {
 
 /* fzgx:begin car_test_update_lights */
 /* .bss 0x9F8 is four 0x14-byte button records (held, previous, pressed, released); this reads the second */
-#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 void car_test_update_lights(void) {
     Vec3 v;
@@ -917,7 +917,7 @@ void car_test_update_lights(void) {
     }
     car_test_scene->lights->rot_y %= DEG_TO_S16(360);
     car_test_scene->lights->rot_z %= DEG_TO_S16(360);
-    car_test_scene->lights->distance = CLAMP(car_test_scene->lights->distance, 0.01f, 17.320507f);
+    car_test_scene->lights->distance = CLAMP_LOW_FIRST(car_test_scene->lights->distance, 0.01f, 17.320507f);
     if (PAD_BIT(pad_buttons[1].pressed.buttons, 9)) {
         car_test_scene->lights->distance = 17.320507f;
         car_test_scene->lights->rot_y = DEG_TO_S16(315);

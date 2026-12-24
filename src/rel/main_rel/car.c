@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/emb_projection.h"
 #include "game/mode.h"
 #include "game/light.h"
@@ -758,7 +759,7 @@ void car_end_color_override(void);
 /* TU A .rodata objects defined at file scope (parse time, before every literal) */
 /* read by coli/game functions (car_phys_collide_cars, car_phys_calc_draw_mtx) */
 const f32 car_enlarged_scales[4] = {3.0f, 2.0f, 2.0f, 1.5f};
-/* TU A .bss (6D820..6E960), retail address order. Types from the uses in main's units (a2 fixes merged). */
+/* TU A .bss (6D820..6E960), retail address order. */
 static u8 car_debug_enabled = 0;
 static Car *car_override_color_car = 0;
 static EmbProjection *car_emb_projection_buffer;
@@ -2664,9 +2665,6 @@ void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode) {
 
 // functions or living in its .data block), layouts recovered from every access in the module.
 
-// car_code_str_rgaze: .data size 0x8, 15 refs from car.c
-
-
 void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarInitInput *input, u32 count, u32 load_mode)
 {
 
@@ -3359,7 +3357,7 @@ s8 car_find_loaded_lod(Car *obj, s8 direction, s8 index, s8 *count) {
     }
 
     if (index < 0 || index > 5) {
-        return index < 0 ? 0 : (index > 5 ? 5 : index);
+        return CLAMP_LOW_FIRST(index, 0, 5);
     }
 
     if (direction == 1) {
@@ -3593,7 +3591,6 @@ static inline f64 clamp_01(f32 x) {
     }
     return x > 1.0 ? 1.0 : x;
 }
-/* The TU's .bss objects starting at car_debug_enabled, addressed off one section base. */
 
 /* Nearest set bit of car->lod_mask above (2..4) and at/below (2..0) slot 2. */
 
@@ -4182,7 +4179,6 @@ void car_reset_cpu_drivers(void) {
 /* fzgx:end car_reset_cpu_drivers */
 
 /* fzgx:begin car_get_own_player_index */
-// car_get_own_player_index: returns a constant.
 
 int car_get_own_player_index(void) {
     return 0;
@@ -4531,7 +4527,6 @@ u8 car_get_destroy_count(u32 index) {
 
 /* fzgx:begin car_calc_fade_alpha */
 #include "mathutil_lc.h"
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 
 f32 car_calc_fade_alpha(CarBody *car) {
@@ -4578,7 +4573,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     dist_sq = dx * dx;
                     dist_sq += dy * dy;
                     dist_sq += dz * dz;
-                    result = CLAMP(CLAMP(dist_sq - 2.3f, 0.0f, 17.0f) / 14.7f, 0.0f, 1.0f);
+                    result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(dist_sq - 2.3f, 0.0f, 17.0f) / 14.7f, 0.0f, 1.0f);
                 } else {
                     f32 dz2;
                     f32 dy2;
@@ -4604,7 +4599,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     seat_dist_sq = x * x;
                     seat_dist_sq += dy2 * dy2;
                     seat_dist_sq += dz2 * dz2;
-                    result = CLAMP(CLAMP(seat_dist_sq - 2.3f, 0.0f, 10.0f) / 7.7f, 0.0f, 1.0f);
+                    result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(seat_dist_sq - 2.3f, 0.0f, 10.0f) / 7.7f, 0.0f, 1.0f);
                 }
             }
         }
@@ -4623,7 +4618,6 @@ f32 car_calc_fade_alpha(CarBody *car) {
 }
 
 
-#undef CLAMP
 /* fzgx:end car_calc_fade_alpha */
 
 /* fzgx:begin car_set_flash_add_color */
@@ -4652,7 +4646,7 @@ void car_set_flash_add_color(CarBody *car) {
                     period = 20;
                 }
                 t = (s32)(game_frame_count % period) / (f32)period;
-                objput_set_add_color(t < 0.1f ? 0.1f : (t > 0.3f ? 0.3f : t), 0.0f, 0.0f, 0.0f);
+                objput_set_add_color(CLAMP_LOW_FIRST(t, 0.1f, 0.3f), 0.0f, 0.0f, 0.0f);
             }
             if (car->flags & 0x2800000) {
                 timer = (s32 *)car_hit_flash_timers;
@@ -4660,14 +4654,14 @@ void car_set_flash_add_color(CarBody *car) {
             }
             timer = (s32 *)car_hit_flash_timers;
             if (timer[car->index] != 0) {
-                d = car->damage < 0.2 ? 0.2 : (car->damage > 0.4f ? 0.4f : car->damage);
+                d = CLAMP_LOW_FIRST(car->damage, 0.2, 0.4f);
                 v = d;
                 frame = game_frame_count;
                 if (frame % 3 == 0) {
                     objput_set_add_color(v, v, v, 0.0f);
                 } else if (car->energy < 25.0f) {
                     t = (frame % 15) / 15.0f;
-                    objput_set_add_color(t < 0.1f ? 0.1f : (t > 0.3f ? 0.3f : t), 0.0f, 0.0f, 0.0f);
+                    objput_set_add_color(CLAMP_LOW_FIRST(t, 0.1f, 0.3f), 0.0f, 0.0f, 0.0f);
                 } else {
                     objput_set_add_color(0.1f, 0.1f, 0.1f, 0.0f);
                 }
@@ -5011,7 +5005,6 @@ void car_calc_part_mtxs_itiger(Car *object) {
 /* fzgx:end car_calc_part_mtxs_itiger */
 
 /* fzgx:begin car_calc_part_mtxs_fsting */
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void car_calc_part_mtxs_fsting(Car *object) {
     u8 first_pos[12];
@@ -5021,7 +5014,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
     mathutil_mtxA_from_translate((void *)first_pos);
 
     if (object->body != 0) {
-        mathutil_mtxA_rotate_y(182.04445f * CLAMP(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
+        mathutil_mtxA_rotate_y(182.04445f * CLAMP_LOW_FIRST(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
     }
 
     mathutil_mtxA_to_mtx((void *)object->part_mtxs);
@@ -5038,7 +5031,6 @@ void car_calc_part_mtxs_fsting(Car *object) {
 /* fzgx:end car_calc_part_mtxs_fsting */
 
 /* fzgx:begin car_calc_part_mtxs_wgoose */
-#undef CLAMP
 
 void car_calc_part_mtxs_wgoose(Car *object) {
     u8 value[12];
@@ -5921,8 +5913,6 @@ void car_calc_part_mtxs_rrock(Car *object) {
 /* fzgx:begin car_calc_part_mtxs_rainp */
 /* degrees to binary angle units (65536 / 360) */
 
-#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
-
 #define DEG_TO_S16(deg) (182.04445f * (s16)(deg))
 
 void car_calc_part_mtxs_rainp(Car *car) {
@@ -5939,7 +5929,7 @@ void car_calc_part_mtxs_rainp(Car *car) {
         f32 scale;
 
         scale = (d->flags & 0x600000) ? 44.0f : 89.0f;
-        r = CLAMP((180.0f / scale) * d->boost_timer, 0.0f, 180.0f);
+        r = CLAMP_LOW_FIRST((180.0f / scale) * d->boost_timer, 0.0f, 180.0f);
         angle = mathutil_sin(DEG_TO_S16(r));
     }
     switch (car->lod) {
@@ -5971,7 +5961,6 @@ void car_calc_part_mtxs_rainp(Car *car) {
         mathutil_mtxA_to_mtx(car->part_mtxs + c * 0x30);
     }
 }
-#undef CLAMP
 #undef DEG_TO_S16
 /* fzgx:end car_calc_part_mtxs_rainp */
 
@@ -7928,7 +7917,7 @@ void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 val
     rect.flag = (pad_any_buttons.held.buttons >> 11) & 1;
     mem_util_set((void *)&rect, 0, sizeof(rect));
     mem_util_copy(&rect.value, &value, 4);
-    tex_index = (tex_index < obj->count - 1) ? tex_index : obj->count - 1;
+    tex_index = MIN(tex_index, obj->count - 1);
     debug_text_set_pos(x, y);
     if (obj != NULL && entries != NULL) {
         debug_text_printf("%2d/%2d\n", tex_index + 1, obj->count);
@@ -7950,9 +7939,9 @@ void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 val
             rect.x0 = cx;
             rect.y0 = cy;
             t = scale * ((f32)width / height);
-            rect.x1 = cx + ((t < scale) ? t : scale);
+            rect.x1 = cx + MIN(t, scale);
             t = scale * ((f32)height / width);
-            rect.y1 = cy + ((t < scale) ? t : scale);
+            rect.y1 = cy + MIN(t, scale);
             rect.z = -1.0f;
             debug_text_printf("%3dX%3d\n", width, height);
             render_draw_texture_preview(e->data, &rect);
@@ -8550,7 +8539,6 @@ void car_override_color_callback(CarColorCallbackObj *obj) {
 void car_set_override_color(Car *obj, u32 value) {
     obj->override_color = value;
 }
-#undef CLAMP
 /* fzgx:end car_set_override_color */
 
 /* fzgx:begin car_begin_color_override */

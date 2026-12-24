@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -226,7 +227,7 @@ void load_update(void) {
         load_stream_work.total = av_file_get_size(file_or_buffer);
         load_stream_work.index = 0;
         load_stream_work.remaining = (load_stream_work.total + 31) & ~31;
-        load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
+        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
         slot_or_dest = load_alloc_slot(load_stream_work.total);
         load_stream_work.slot = slot_or_dest;
         if (slot_or_dest == NULL) {
@@ -264,7 +265,7 @@ void load_update(void) {
             cmd->type = 10;
             break;
         }
-        load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
+        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
         file_or_buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
         load_stream_read_state = 1;
         if (!av_file_read_async(&load_stream_work.file, file_or_buffer, load_stream_work.chunk, load_stream_work.index * HALF,
@@ -472,7 +473,7 @@ void *load_get_start_addr(LoadHandle *handle) {
 
 void load_stream_read_done(s32 result, DVDFileInfo *info) {
     reset_exec();
-    load_stream_read_state = result < 0 ? result : 0;
+    load_stream_read_state = MIN(result, 0);
 }
 
 void load_stream_clear_read_state(s32 result, DVDFileInfo *info) {

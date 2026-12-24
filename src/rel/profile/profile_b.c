@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "minmax.h"
 #include "game/machine_parameters.h"
 #include "types.h"
 #include "game/render_view.h"
@@ -160,9 +161,6 @@ u32 profile_machine_emblem_images[41] = {
 #define IMAGE_PANEL VERSION_SELECT(0x9306, 0x9306, 0x9305)
 #define IMAGE_SCROLL_ARROWS VERSION_SELECT(0x9300, 0x9300, 0x9306)
 
-#define CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-
 static inline char *profile_caption(char **row, s32 language) {
     return row[language];
 }
@@ -301,9 +299,9 @@ void profile_draw_selection_footer(s16 car) {
 
     if (profile_state.anim_flags & 0x80000000) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
-        first_half_ratio = CLAMP01(ratio);
+        first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
-        second_half_ratio = CLAMP01(ratio);
+        second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
             height = (32.0f + 28.0f * first_half_ratio);
@@ -384,9 +382,9 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
 
     if (profile_state.anim_flags & 0x80000000) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
-        first_half_ratio = CLAMP01(ratio);
+        first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
-        second_half_ratio = CLAMP01(ratio);
+        second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
             height = (32.0f + 44.0f * first_half_ratio);
@@ -475,7 +473,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     profile_scissor_rect.x = 0;
     profile_scissor_rect.height = VERSION_SELECT(206, 206, 198);
     if ((profile_state.anim_flags & 0x80000000) && (profile_state.anim_flags & 0x02000000)) {
-        progress = CLAMP01((f32)profile_state.anim_timer / profile_state.anim_duration);
+        progress = CLAMP_LOW_FIRST((f32)profile_state.anim_timer / profile_state.anim_duration, 0.0f, 1.0f);
         if (profile_state.anim_duration > 0) {
             offset = ((profile_state.bio_scroll_line - 1) * -22) - 22.0f * progress;
         } else {
@@ -486,15 +484,15 @@ void profile_draw_pilot_bio_panel(s16 car) {
     }
     if (profile_state.anim_flags & 0x80000000) {
         if (profile_state.anim_flags & 0x10000000) {
-            t = CLAMP01(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
+            t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             height = 32.0f + 236.0f * t;
-            alpha = CLAMP01((profile_state.anim_timer - half) / half);
+            alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
         } else if (profile_state.anim_flags & 0x08000000) {
             half = profile_state.anim_duration / 2.0f;
-            t = CLAMP01((profile_state.anim_timer - half) / half);
+            t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             height = 32.0f + 236.0f * (1.0f - t);
-            alpha = 1.0f - CLAMP01(profile_state.anim_timer / half);
+            alpha = 1.0f - CLAMP_LOW_FIRST(profile_state.anim_timer / half, 0.0f, 1.0f);
         } else {
             alpha = 1.0f;
             height = 268;
@@ -568,7 +566,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.x = 144 - shift;
         packet.y = 134.0f;
         packet.z = 0.1f;
-        packet.alpha = CLAMP01(alpha - 0.5f * pulse);
+        packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
         packet.flags = 10;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
@@ -585,7 +583,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.x = 144 - shift;
         packet.y = 360.0f;
         packet.z = 0.1f;
-        packet.alpha = CLAMP01(alpha - 0.5f * pulse);
+        packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
         packet.flags = 10;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
@@ -663,8 +661,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
     labelWidth = MAX(labelWidth, font_get_max_width(LABEL(15)));
     labelWidth = MAX(labelWidth, font_get_max_width(LABEL(16)));
 #endif
-    valueWidth = MAX(font_get_max_width(profile_machine_texts[car]->maker[profile_state.language]),
-                     font_get_max_width(profile_machine_texts[car]->engine[profile_state.language]));
+    valueWidth = MAX(font_get_max_width(profile_machine_texts[car]->maker[profile_state.language]), font_get_max_width(profile_machine_texts[car]->engine[profile_state.language]));
 #if VERSION == VERSION_JPN
     shift = 0;
 #else
@@ -688,15 +685,15 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
 #endif
     if (profile_state.anim_flags & 0x80000000) {
         if (profile_state.anim_flags & 0x10000000) {
-            t = CLAMP01(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
+            t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             h = 17.0f + SPEC_TEXT_HEIGHT * t;
-            alpha = CLAMP01((profile_state.anim_timer - half) / half);
+            alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
         } else if (profile_state.anim_flags & 0x08000000) {
             half = profile_state.anim_duration / 2.0f;
-            t = CLAMP01((profile_state.anim_timer - half) / half);
+            t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             h = 17.0f + SPEC_TEXT_HEIGHT * (1.0f - t);
-            alpha = 1.0f - CLAMP01(profile_state.anim_timer / half);
+            alpha = 1.0f - CLAMP_LOW_FIRST(profile_state.anim_timer / half, 0.0f, 1.0f);
         } else {
             h = height;
             alpha = 1.0f;
@@ -1382,8 +1379,7 @@ void DriverProfileDisp(void *context) {
 #else
     font_set_scale(0.5f, 0.5f);
 
-    x = 629 - (s32)MAX(font_get_max_width(profile_caption(profile_texts[6], profile_state.language)),
-                       font_get_max_width(profile_caption(profile_texts[7], profile_state.language)));
+    x = 629 - (s32)MAX(font_get_max_width(profile_caption(profile_texts[6], profile_state.language)), font_get_max_width(profile_caption(profile_texts[7], profile_state.language)));
     if (screen_is_wide()) {
         x += 94;
     }

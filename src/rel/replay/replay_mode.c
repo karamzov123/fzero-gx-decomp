@@ -264,7 +264,6 @@ void replay_mode_read_replay_events(void) {
 /* fzgx:end replay_mode_read_replay_events */
 
 /* fzgx:begin replay_mode_race_check_end */
-// replay_mode_race_check_end: returns a constant.
 int replay_mode_race_check_end(void) {
     return 0;
 }
@@ -297,19 +296,16 @@ void _prolog(void) {
 /* fzgx:end _prolog */
 
 /* fzgx:begin replay_mode_main */
-// replay_mode_main: empty in retail (single blr).
 void replay_mode_main(void) {
 }
 /* fzgx:end replay_mode_main */
 
 /* fzgx:begin replay_mode_draw */
-// replay_mode_draw: empty in retail (single blr).
 void replay_mode_draw(void) {
 }
 /* fzgx:end replay_mode_draw */
 
 /* fzgx:begin _epilog */
-// _epilog: empty in retail (single blr).
 void _epilog(void) {
 }
 /* fzgx:end _epilog */
@@ -338,7 +334,6 @@ void replay_mode_watch_init(void) {
 /* fzgx:end replay_mode_watch_init */
 
 /* fzgx:begin replay_mode_watch_exit */
-// replay_mode_watch_exit: empty in retail (single blr).
 void replay_mode_watch_exit(void) {
 }
 /* fzgx:end replay_mode_watch_exit */
@@ -473,7 +468,6 @@ void replay_mode_wait_main(void) {
 /* fzgx:end replay_mode_wait_main */
 
 /* fzgx:begin replay_mode_wait_exit */
-// replay_mode_wait_exit: empty in retail (single blr).
 void replay_mode_wait_exit(void) {
 }
 /* fzgx:end replay_mode_wait_exit */

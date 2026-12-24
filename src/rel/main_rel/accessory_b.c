@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "game/main_rel/car_types.h"
@@ -155,7 +156,6 @@ void Check(void) {
 }
 
 #include "mathutil_lc.h"
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 /* The value at x on the line through (x0, y0) and (x1, y1). */
 static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -262,14 +262,14 @@ void CheckDisp(void) {
         case 0:
             {
                 f32 t = 320.0f + 90.0f * sx;
-                x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
+                x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 1:
             {
                 f32 t = 320.0f + 90.0f * sx;
-                x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
+                x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             break;
         }
@@ -300,21 +300,21 @@ void CheckDisp(void) {
         case 0:
             {
                 f32 t = 320.0f + 20.0f * sx;
-                x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
+                x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 1:
             {
                 f32 t = 160.0f + 10.0f * sx;
-                x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
+                x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 2:
             {
                 f32 t = 480.0f + 10.0f * sx;
-                x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
+                x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
             break;
@@ -325,21 +325,21 @@ void CheckDisp(void) {
         case 1:
             {
                 f32 t = 320.0f + 20.0f * sx;
-                x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
+                x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 0:
             {
                 f32 t = 160.0f + 10.0f * sx;
-                x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
+                x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 2:
             {
                 f32 t = 480.0f + 10.0f * sx;
-                x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
+                x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
             break;
@@ -350,21 +350,21 @@ void CheckDisp(void) {
         case 2:
             {
                 f32 t = 320.0f + 20.0f * sx;
-                x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
+                x = CLAMP_LOW_FIRST(t, 15.0f, 625.0f);
             }
             y = 225.0f;
             break;
         case 0:
             {
                 f32 t = 160.0f + 10.0f * sx;
-                x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
+                x = CLAMP_LOW_FIRST(t, 10.0f, 310.0f);
             }
             scale = 0.5f;
             break;
         case 1:
             {
                 f32 t = 480.0f + 10.0f * sx;
-                x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
+                x = CLAMP_LOW_FIRST(t, 330.0f, 630.0f);
             }
             scale = 0.5f;
             break;
@@ -412,7 +412,7 @@ void CheckDisp(void) {
         }
         break;
     }
-    m = (PPC_FABS(sx) > PPC_FABS(sy)) ? PPC_FABS(sx) : PPC_FABS(sy);
+    m = MAX(PPC_FABS(sx), PPC_FABS(sy));
     if (m > 0.8f) {
         f32 k = 0.8f / m;
         v.x *= k;
@@ -429,7 +429,7 @@ void CheckDisp(void) {
     }
     if ((s32)packet.image != 0) {
         static const GXColor color = {0xFF, 0x88, 0x33, 0x88};
-        size = CLAMP(remap(-dist, 4.8f, 1.0f, 100.0f, 0.0f), 0.5f, 1.0f);
+        size = CLAMP_LOW_FIRST(remap(-dist, 4.8f, 1.0f, 100.0f, 0.0f), 0.5f, 1.0f);
         size *= scale;
         packet.x = x;
         packet.y = y;
@@ -673,8 +673,6 @@ void check_draw_tag_text(DisplayData *tag)
     sprite_restore_wide_anchor();
 }
 
-
-#undef CLAMP
 
 s8 check_get_car_with_port(s8 car_index) {
     if ((s8)car_get_port(car_index) == -1) {

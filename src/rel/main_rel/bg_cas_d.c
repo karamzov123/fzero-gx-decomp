@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "layout_check.h"
@@ -95,11 +96,9 @@ void bg_met_init(void) {
     obj->comet_density = 0.0f;
 }
 
-// bg_met_start: empty in retail (single blr).
 void bg_met_start(void) {
 }
 
-#define BG_MET_CLAMP(lo, hi, v) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 typedef struct {
     u8 pad_0[0x1B1E4];
     s16 add_color_timer;
@@ -124,7 +123,7 @@ void bg_met_update(void) {
         ext->add_color_timer++;
     }
     if (ext->add_color_timer > 0x4B0) {
-        fade = BG_MET_CLAMP(0.0f, 1.0f, (s16)(ext->add_color_timer - 0x4B0) / 6600.0f);
+        fade = CLAMP_LOW_FIRST((s16)(ext->add_color_timer - 0x4B0) / 6600.0f, 0.0f, 1.0f);
     }
     {
         GXColor color = {0, 0, 0, 0};
@@ -152,7 +151,6 @@ void bg_met_draw(void) {
     bg_met_draw_comets(background_object);
 }
 
-// bg_met_noop: empty in retail (single blr).
 void bg_met_noop(void) {
 }
 
@@ -370,8 +368,6 @@ typedef struct BgMetTrailQuad {
     u32 flags;       /* 0x38 */
     u8 color[4];     /* 0x3C */
 } BgMetTrailQuad;
-/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
- * first-use order across the TU, so the earlier functions' literals come first. */
 
 void bg_met_draw_comets(void *owner_raw) {
     BgMetCometField *owner = (BgMetCometField *)owner_raw;
@@ -468,9 +464,6 @@ void bg_met_draw_comets(void *owner_raw) {
         }
     }
 }
-
-/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
- * first-use order across the TU, so the earlier functions' literals come first. */
 
 /* random fraction in [0, 1] */
 #define RAND_FRAC() ((f32)(u16)effect_rand15() / 32767.0f)
@@ -860,14 +853,12 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
     GXPosition3f32(0.0f, 0.0f, -10.0f);                                     \
     GXTexCoord2f32(0.0f, 0.0f)
 
-#define F65_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
-
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
 
 /* fades from 1 by `rate` a frame once `distance` passes 1, down to `low` */
 static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
-    return F65_CLAMP(1.0f - (distance - 1.0f) * rate, low, 1.0f);
+    return CLAMP_LOW_FIRST(1.0f - (distance - 1.0f) * rate, low, 1.0f);
 }
 
 void bg_met_draw_motes(void *obj_raw) {
@@ -974,7 +965,7 @@ void bg_met_draw_motes(void *obj_raw) {
                     }
                     size = 2.0f * node->size;
                     ratio = 3.8f * effect->camera_speed + 1.0f;
-                    grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
+                    grow = CLAMP_LOW_FIRST(ratio, 1.0f, 20.0f);
                     mathutil_mtxA_from_mtx((Vec3 *)&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
@@ -1132,7 +1123,6 @@ s32 bg_met_register_entry(s32 rule, CourseObject *object) {
 }
 
 
-// bg_mut_load: empty in retail (single blr).
 void bg_mut_load(void) {
 }
 
@@ -1144,7 +1134,6 @@ void bg_mut_init(void) {
 }
 
 
-// bg_mut_start: empty in retail (single blr).
 void bg_mut_start(void) {
 }
 
@@ -1154,7 +1143,6 @@ void bg_mut_update(void) {
 }
 
 
-// bg_mut_exit: empty in retail (single blr).
 void bg_mut_exit(void) {
 }
 
@@ -1169,7 +1157,6 @@ void bg_mut_noop(void) {
 }
 
 
-// bg_mut_register_model: returns a constant.
 s32 bg_mut_register_model(u32 kind, void *model) {
     return 0;
 }

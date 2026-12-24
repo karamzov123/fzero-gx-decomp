@@ -488,7 +488,6 @@ u8 *password_get_player_id_string(void) {
     return &password_data.player_id_char0;
 }
 
-// bg_win_gx_load: empty in retail (single blr).
 void bg_win_gx_load(void) {
 }
 
@@ -552,7 +551,6 @@ void bg_win_gx_init(void) {
     obj->placed_object_index_or_cube_count = -1;
 }
 
-// bg_win_gx_start: empty in retail (single blr).
 void bg_win_gx_start(void) {
 }
 
@@ -560,7 +558,6 @@ void bg_win_gx_update(void) {
     background_update_common();
 }
 
-// bg_win_gx_exit: empty in retail (single blr).
 void bg_win_gx_exit(void) {
 }
 
@@ -568,7 +565,6 @@ void bg_win_gx_draw(void) {
     background_draw_common();
 }
 
-// bg_win_gx_noop: empty in retail (single blr).
 void bg_win_gx_noop(void) {
 }
 

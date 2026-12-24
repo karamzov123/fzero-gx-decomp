@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -301,9 +302,6 @@ void bg_big_update_waters(void) {
     }
 }
 
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-
-
 typedef struct {
     s32 tev_stage;  // 0x0
     s32 tex_coord;      // 0x4
@@ -414,10 +412,8 @@ void bg_big_setup_water_tev(MaterialCallbackArg *state) {
     }
 }
 
-// bg_big_first_gated_noop: empty in retail (single blr).
 void bg_big_first_gated_noop(void) {
 }
 
-// bg_big_second_gated_noop: empty in retail (single blr).
 void bg_big_second_gated_noop(void) {
 }

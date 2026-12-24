@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/emb_projection.h"
 #include "sofdec/adxt.h"
 #include "game/rob.h"
@@ -46,7 +47,7 @@ typedef struct {
 
 /* main_rel game state and interfaces */
 /* fzgx-allow: S2 volatile: the handles are written by callbacks queued through load_queue_call and run by load_update. */
-extern volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 see above */
+extern volatile u32 game_save_aram_cursors[8];
 #include "game/mode.h"
 
 
@@ -195,7 +196,7 @@ s16 sel_default_car_ids[4] = { 6, 2, 5, 4 };
 s32 sel_vehicle_archive[2] = { -1, -1 };
 char *sel_str_car_sel = "CAR_SEL";
 /* Heap handle. volatile: sel_free_stream_buffer, queued through load_queue_call, frees the heap and writes -1 here. */
-void *volatile sel_stream_buffer = (void *)-1; /* fzgx-allow: S2 see above */
+void *volatile sel_stream_buffer = (void *)-1;
 char sel_str_file_sel[] = "sel.c";
 char sel_str_wrong_car_map_col_row[] = "Wrong CarMap col row\n";
 
@@ -544,13 +545,10 @@ u8 sel_is_game_data_load_started(void);
 void memcard_load_calc(void);
 void sel_memcard_check_init(void);
 void sel_memcard_check_main(void);
-// sel_memcard_check_exit: empty in retail (single blr). void sel_memcard_check_exit(void);
 void sel_gamedata_load_init(void);
 void sel_gamedata_load_main(void);
-// sel_gamedata_load_exit: empty in retail (single blr). void sel_gamedata_load_exit(void);
 void sel_custdata_load_init(void);
 void sel_custdata_load_main(void);
-// sel_custdata_load_exit: empty in retail (single blr). void sel_custdata_load_exit(void);
 void sel_magcard_succeed_init(void);
 void sel_magcard_succeed_main(void);
 void sel_magcard_succeed_exit(void);
@@ -904,7 +902,7 @@ void _prolog(void) {
     }
     race_select.player_bits = 0;
     race_select.player_bits |= 0x80000000 >> state->port;
-    sel_max_car_num = car_count_available_as_rival() < 30 ? car_count_available_as_rival() : 30;
+    sel_max_car_num = MIN(car_count_available_as_rival(), 30);
     rel_loader_mode_main = sel_main;
     rel_loader_mode_draw = sel_draw;
     rel_loader_submode_init = sel_submode_init;
@@ -1128,9 +1126,9 @@ void sel_setup_race(void) {
             game_set_race_mode(3);
         }
         v = race_select.car_num;
-        race_select.car_num = v < 1 ? 1 : (v > 4 ? 4 : v);
+        race_select.car_num = CLAMP_LOW_FIRST(v, 1, 4);
         v = race_select.player_num;
-        race_select.player_num = v < 1 ? 1 : (v > 4 ? 4 : v);
+        race_select.player_num = CLAMP_LOW_FIRST(v, 1, 4);
         break;
     case 1:
         game_set_race_mode(1);
@@ -1516,8 +1514,6 @@ s16 sel_course_pending_step = 0;
 /* fzgx:end sel_mode_exit */
 
 /* fzgx:begin sel_course_init */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_course_init(void) {
 
@@ -2281,7 +2277,6 @@ void sel_unlock_magcard_car_cell(void) {
 /* fzgx:end sel_unlock_magcard_car_cell */
 
 /* fzgx:begin sel_init_custom_car_cells */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_init_custom_car_cells(void) {
     s16 i;
@@ -2388,8 +2383,6 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
 
 /* fzgx:begin sel_machine_main */
 /* Fields of the selection work area addressed from its 0x50000 upper half. */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 static inline s16 sel_get_inserted_card_mask_inline(void) {
     s16 card_mask = 0;
@@ -2594,7 +2587,6 @@ void sel_machine_exit(void) {
 /* fzgx:end sel_machine_exit */
 
 /* fzgx:begin sel_start_your_engine_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_start_your_engine_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -2658,7 +2650,6 @@ void sel_start_your_engine_exit(void) {
 /* fzgx:end sel_start_your_engine_exit */
 
 /* fzgx:begin sel_record_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_record_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -2751,7 +2742,6 @@ void sel_record_exit(void) {
 /* fzgx:end sel_record_exit */
 
 /* fzgx:begin sel_assign_player_car */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 u32 sel_assign_player_car(u32 player, u32 assigned_count) {
     s16 player_index;
@@ -2943,9 +2933,6 @@ void sel_com_exit(void) {
 /* fzgx:end sel_com_exit */
 
 /* fzgx:begin sel_config_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-/* the retail TU's .data objects this function uses, at their retail offsets */
 
 void sel_config_init(void) {
     RaceSelect *gs;
@@ -3422,13 +3409,6 @@ s16 sel_update_vs_settings(RaceSelect *state) {
 /* fzgx:end sel_update_vs_settings */
 
 /* fzgx:begin sel_config_main */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-/* the retail TU's .rodata ahead of this function's objects (lbl_10_rodata_0..0x80) */
-
-/* +0x20 2.0 and +0x28 the unsigned int-to-float constant are compiler literals */
-
-/* +0x48 90.0 and +0x50 the signed int-to-float constant are compiler literals */
 
 static inline s32 sel_get_class_max(void) {
     s32 r = (game_progress_is_master_class_unlocked());
@@ -3439,8 +3419,6 @@ static inline s32 sel_get_class_max(void) {
     }
     return n;
 }
-
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void sel_config_main(void) {
     RaceSelect *gs;
@@ -3468,7 +3446,7 @@ void sel_config_main(void) {
             }
             link_get_player_car(j, &car, &color);
             if (color < 0 || color > 3) {
-                color = CLAMP(color, 0, 3);
+                color = CLAMP_LOW_FIRST(color, 0, 3);
             }
             if (car >= 41) {
                 car = game_get_machine_records_ptr()[link_get_record_index(j)].entrant.car;
@@ -3503,13 +3481,13 @@ void sel_config_main(void) {
                 race_select.setting_cursor = 8;
                 sel_advance_screen_step( &race_select, mode_current_submode);
                 sound_se_play(0xA9010100);
-                race_select.cpu_num = CLAMP(race_select.cpu_num, 0, 29);
-                race_select.layout_3p = CLAMP(race_select.layout_3p, 0, 1);
-                race_select.cpu_on = CLAMP(race_select.cpu_on, 0, 1);
-                race_select.handicap_on = CLAMP(race_select.handicap_on, 0, 1);
-                race_select.split_type = CLAMP(race_select.split_type, 0, 1);
-                race_select.vs_restore_on = CLAMP(race_select.vs_restore_on, 0, 1);
-                race_select.vs_lap_num = CLAMP(race_select.vs_lap_num, 1, 20);
+                race_select.cpu_num = CLAMP_LOW_FIRST(race_select.cpu_num, 0, 29);
+                race_select.layout_3p = CLAMP_LOW_FIRST(race_select.layout_3p, 0, 1);
+                race_select.cpu_on = CLAMP_LOW_FIRST(race_select.cpu_on, 0, 1);
+                race_select.handicap_on = CLAMP_LOW_FIRST(race_select.handicap_on, 0, 1);
+                race_select.split_type = CLAMP_LOW_FIRST(race_select.split_type, 0, 1);
+                race_select.vs_restore_on = CLAMP_LOW_FIRST(race_select.vs_restore_on, 0, 1);
+                race_select.vs_lap_num = CLAMP_LOW_FIRST(race_select.vs_lap_num, 1, 20);
                 race_select.class_id = 1;
                 sel_start_slide(1, 0, 30, 34);
             } else if (result == -1) {
@@ -3578,14 +3556,14 @@ void sel_config_main(void) {
                 race_select.setting_cursor = 8;
                 sel_advance_screen_step( &race_select, mode_current_submode);
                 sound_se_play(0xA9010100);
-                race_select.cpu_num = CLAMP(race_select.cpu_num, 0, 29);
-                race_select.layout_3p = CLAMP(race_select.layout_3p, 0, 1);
-                race_select.cpu_on = CLAMP(race_select.cpu_on, 0, 1);
-                race_select.handicap_on = CLAMP(race_select.handicap_on, 0, 1);
-                race_select.split_type = CLAMP(race_select.split_type, 0, 1);
-                race_select.practice_restore_on = CLAMP(race_select.practice_restore_on, 0, 1);
-                race_select.practice_lap_num = CLAMP(race_select.practice_lap_num, 0, 20);
-                race_select.chosen_class_id = race_select.class_id = CLAMP(race_select.class_id, 0, sel_get_class_max());
+                race_select.cpu_num = CLAMP_LOW_FIRST(race_select.cpu_num, 0, 29);
+                race_select.layout_3p = CLAMP_LOW_FIRST(race_select.layout_3p, 0, 1);
+                race_select.cpu_on = CLAMP_LOW_FIRST(race_select.cpu_on, 0, 1);
+                race_select.handicap_on = CLAMP_LOW_FIRST(race_select.handicap_on, 0, 1);
+                race_select.split_type = CLAMP_LOW_FIRST(race_select.split_type, 0, 1);
+                race_select.practice_restore_on = CLAMP_LOW_FIRST(race_select.practice_restore_on, 0, 1);
+                race_select.practice_lap_num = CLAMP_LOW_FIRST(race_select.practice_lap_num, 0, 20);
+                race_select.chosen_class_id = race_select.class_id = CLAMP_LOW_FIRST(race_select.class_id, 0, sel_get_class_max());
                 sel_start_slide(1, 0, 30, 34);
             } else if (result == -1) {
                 flags = gs->flags;
@@ -3683,7 +3661,6 @@ void sel_config_main(void) {
 /* fzgx:end sel_config_main */
 
 /* fzgx:begin sel_config_exit */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 void sel_config_exit(void) {
@@ -3736,7 +3713,6 @@ void sel_config_exit(void) {
 /* fzgx:end sel_config_exit */
 
 /* fzgx:begin sel_magcard_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_magcard_init(void) {
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
@@ -3811,10 +3787,6 @@ void sel_magcard_exit(void) {
 
 /* fzgx:begin sel_magcard_data_init */
 /* one 0x20-byte player record of race_select; globals.h types the object as one struct */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-/* the retail TU's .data objects this function uses, at their retail offsets */
 
 static inline void sel_init_magcard_car_parts(void) {
     s16 i;
@@ -3930,8 +3902,6 @@ void sel_magcard_data_init(void) {
 /* fzgx:begin sel_magcard_data_main */
 #include "game/pad.h"
 /* globals.h has no field at race_select+0x98 (padding there); retail reads it as a word */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 static inline u16 sel_get_pressed_buttons(s16 port) {
     return pad_buttons[port].pressed.buttons;
@@ -4112,7 +4082,6 @@ void sel_magcard_data_exit(void) {
 /* fzgx:end sel_magcard_data_exit */
 
 /* fzgx:begin sel_magcard_buy_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_magcard_buy_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -4259,7 +4228,6 @@ void sel_challenger_standby_init(void) {
 /* fzgx:end sel_challenger_standby_init */
 
 /* fzgx:begin sel_challenger_standby_main */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_challenger_standby_main(void) {
     u8 result;
@@ -4343,7 +4311,6 @@ void sel_challenger_standby_exit(void) {
 /* fzgx:end sel_challenger_standby_exit */
 
 /* fzgx:begin sel_challenger_wait_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_challenger_wait_init(void) {
     s32 lab_t0;
@@ -4416,7 +4383,6 @@ void sel_challenger_wait_exit(void) {
 /* fzgx:end sel_challenger_wait_exit */
 
 /* fzgx:begin sel_caution_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_caution_init(void) {
     event_set_manager(sel_draw_event_manager);
@@ -4945,8 +4911,7 @@ void sel_update_mode_menu(RaceSelect *menu) {
         switch (menu->mode) {
         case 0:
             sel_start_slide(1, 0, 30, 10);
-            menu->player_num = menu->player_num < 2 ? 2 :
-                (menu->player_num > sel_count_controllers_inline() ? sel_count_controllers_inline() : menu->player_num);
+            menu->player_num = CLAMP_LOW_FIRST(menu->player_num, 2, sel_count_controllers_inline());
             break;
         case 1:
         case 11:
@@ -5308,7 +5273,7 @@ static inline void sel_cursor_step(RaceSelect *cursor, s32 dir) {
         /* flat list 0..0x6E, skipping locked entries */
         fmove = dir;
         next = cursor->course;
-        next = next < 0 ? 0 : next > 0x6E ? 0x6E : next;
+        next = CLAMP_LOW_FIRST(next, 0, 0x6E);
         if ((cursor->flags & 2) && fmove == 0 && (*(s8 (*)[])&(*(u8 (*)[0x1A0])&sel_is_course_selectable))[next] == 0) {
             fmove = 1;
         }
@@ -5726,7 +5691,6 @@ s16 sel_update_car_map(RaceSelect *setup) {
 /* fzgx:end sel_update_car_map */
 
 /* fzgx:begin sel_apply_mode_settings */
-#define SEL_MAX(x, y) ((x) > (y) ? (x) : (y))
 
 void sel_apply_mode_settings(RaceSelect *self) {
     s32 value;
@@ -5743,7 +5707,7 @@ void sel_apply_mode_settings(RaceSelect *self) {
         break;
     case 0:
         if (race_select.flags & 0x200) {
-            self->car_num = SEL_MAX(1, SEL_MAX(self->car_num, SEL_MAX(self->player_num, 1)));
+            self->car_num = MAX(1, MAX(self->car_num, MAX(self->player_num, 1)));
         } else {
             self->car_num = self->player_num;
         }
@@ -5799,7 +5763,6 @@ void sel_machine_exit_hook(RaceSelect *state) {
 /* fzgx:end sel_machine_exit_hook */
 
 /* fzgx:begin sel_apply_mode_settings_com */
-#define SEL_MAX(x, y) ((x) > (y) ? (x) : (y))
 
 void sel_apply_mode_settings_com(RaceSelect *state) {
     s32 value;
@@ -5816,7 +5779,7 @@ void sel_apply_mode_settings_com(RaceSelect *state) {
         break;
     case 0:
         if (race_select.flags & 0x200) {
-            state->car_num = SEL_MAX(1, SEL_MAX(state->car_num, SEL_MAX(state->player_num, 1)));
+            state->car_num = MAX(1, MAX(state->car_num, MAX(state->player_num, 1)));
         } else {
             state->car_num = state->player_num;
         }
@@ -5862,7 +5825,6 @@ void sel_apply_mode_settings_com(RaceSelect *state) {
 /* fzgx:end sel_apply_mode_settings_com */
 
 /* fzgx:begin sel_apply_mode_settings_config */
-#define SEL_MAX(x, y) ((x) > (y) ? (x) : (y))
 
 void sel_apply_mode_settings_config(RaceSelect *state) {
     int value;
@@ -5879,7 +5841,7 @@ void sel_apply_mode_settings_config(RaceSelect *state) {
         break;
     case 0:
         if (race_select.flags & 0x200) {
-            state->car_num = SEL_MAX(1, SEL_MAX(state->car_num, SEL_MAX(state->player_num, 1)));
+            state->car_num = MAX(1, MAX(state->car_num, MAX(state->player_num, 1)));
         } else {
             state->car_num = state->player_num;
         }
@@ -5962,7 +5924,6 @@ void sel_cust_load_init(void) {
 /* fzgx:end sel_cust_load_init */
 
 /* fzgx:begin sel_cust_load_main */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_cust_load_main(void) {
     s32 v;
@@ -6168,7 +6129,6 @@ void sel_memcard_check_main(void) {
 /* fzgx:end sel_memcard_check_main */
 
 /* fzgx:begin sel_memcard_check_exit */
-// sel_memcard_check_exit: empty in retail (single blr).
 void sel_memcard_check_exit(void) {
 }
 /* fzgx:end sel_memcard_check_exit */
@@ -6197,7 +6157,6 @@ void sel_gamedata_load_main(void) {
 /* fzgx:end sel_gamedata_load_main */
 
 /* fzgx:begin sel_gamedata_load_exit */
-// sel_gamedata_load_exit: empty in retail (single blr).
 void sel_gamedata_load_exit(void) {
 }
 /* fzgx:end sel_gamedata_load_exit */
@@ -6223,13 +6182,11 @@ void sel_custdata_load_main(void) {
 /* fzgx:end sel_custdata_load_main */
 
 /* fzgx:begin sel_custdata_load_exit */
-// sel_custdata_load_exit: empty in retail (single blr).
 void sel_custdata_load_exit(void) {
 }
 /* fzgx:end sel_custdata_load_exit */
 
 /* fzgx:begin sel_magcard_succeed_init */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void sel_magcard_succeed_init(void) {
     event_set_manager(sel_draw_event_manager);

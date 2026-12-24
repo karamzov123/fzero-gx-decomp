@@ -492,7 +492,6 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     } else if (max_lod == 15 || lod < max_lod) {
         max_lod = lod;
     }
-    /* retail compares the zero-extended u16 with -1 (lhz; cmpwi), as written here */
     if (tex->maxLod != -1 && tex->maxLod < max_lod) {
         max_lod = tex->maxLod;
     }

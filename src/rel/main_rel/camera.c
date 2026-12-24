@@ -1162,9 +1162,6 @@ void camera_get_view_up(u8 index, u32 *output) {
 
 
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 void camera_get_view_follow_mtx(u8 value, void *output) {
     
     u8 *ptr;
@@ -1220,9 +1217,6 @@ typedef struct {
 } ViewCarLiveView;
 
 
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 s16 camera_get_view_car(s32 index) {
@@ -1316,9 +1310,6 @@ u32 camera_get_current_view_flags(void) {
     return camera_get_view_flags(value);
 }
 
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 u32 camera_get_view_flags(u32 index) {
@@ -1475,9 +1466,6 @@ s32 camera_is_live_stage_shot(void) {
     return 0;
 }
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 s32 camera_is_car_viewed(u8 car_index) {
     CameraManager *obj;
     u32 i;
@@ -1586,10 +1574,6 @@ extern void sound_play_car_engine_start_se(s32);
 extern s8 sound_car_slot_count;
 extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
 
 
 static inline f32 dist_sq(Vec *a, Vec *b) {

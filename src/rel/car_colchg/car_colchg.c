@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/render_view.h"
@@ -219,7 +220,7 @@ void colchg_menu_main(void) {
             delta++;
         }
         value = system_cursor.selected + delta;
-        value = (system_cursor.selected = (value > 0x73) ? 0x73 : ((value < 0x73) ? 0x73 : value));
+        value = (system_cursor.selected = CLAMP_HIGH_FIRST(value, 0x73, 0x73));
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
             mode_next_submode = value;
         }

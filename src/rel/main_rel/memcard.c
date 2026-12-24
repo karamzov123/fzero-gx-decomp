@@ -12,6 +12,7 @@
 #define memcard_captions memcard_captions_header_decl
 #define memcard_message_slide_timer memcard_message_slide_timer_header_decl
 #define memcard_default_car_ids memcard_default_car_ids_header_decl
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "rel/main_rel/course_background.h"
@@ -2351,8 +2352,6 @@ void memcard_enter_halt(CardTask *card_slot) {
     OSPanic("memcard.c", MC_LINE(1322), "halt.\n");
 }
 
-// memcard_update_halt: empty in retail (single blr).
-
 void memcard_update_halt(void) {
 }
 
@@ -2559,8 +2558,6 @@ obj->work->flags &= ~4;
 obj->work->timeout = 0;
 }
 
-// memcard_update_error: empty in retail (single blr).
-
 void memcard_update_error(void) {
 }
 
@@ -2569,8 +2566,6 @@ void memcard_enter_nosave_exit(CardTask *data) {
     data->sub_message_row = 14;
     data->flags |= 4;
 }
-
-// memcard_update_nosave_exit: empty in retail (single blr).
 
 void memcard_update_nosave_exit(void) {
 }
@@ -3079,8 +3074,6 @@ void memcard_enter_save_end(CardTask *card_slot) {
     card_slot->flags |= 4;
 }
 
-// memcard_update_save_end: empty in retail (single blr).
-
 void memcard_update_save_end(void) {
 }
 
@@ -3090,16 +3083,12 @@ void memcard_enter_noload_exit(CardTask *data) {
     data->flags |= 4;
 }
 
-// memcard_update_noload_exit: empty in retail (single blr).
-
 void memcard_update_noload_exit(void) {
 }
 
 void memcard_enter_noload_exit_nomsg(CardTask *self) {
     self->flags |= 4;
 }
-
-// memcard_update_noload_exit_nomsg: empty in retail (single blr).
 
 void memcard_update_noload_exit_nomsg(void) {
 }
@@ -3111,8 +3100,6 @@ void memcard_enter_format_end(CardTask *data) {
     data->sub_message_row = 0xe;
     data->flags |= 4;
 }
-
-// memcard_update_format_end: empty in retail (single blr).
 
 void memcard_update_format_end(void) {
 }
@@ -3181,8 +3168,6 @@ void memcard_enter_load_end(CardTask *card_slot) {
     card_slot->flags |= 4;
 }
 
-// memcard_update_load_end: empty in retail (single blr).
-
 void memcard_update_load_end(void) {
 }
 
@@ -3191,8 +3176,6 @@ void memcard_enter_nolist_exit(CardTask *state) {
     state->sub_message_row = 0xe;
     state->flags |= 4;
 }
-
-// memcard_update_nolist_exit: empty in retail (single blr).
 
 void memcard_update_nolist_exit(void) {
 }
@@ -3355,8 +3338,6 @@ void memcard_enter_list_end(void *card_slot) {
     obj->flags = (obj->flags | 4);
 }
 
-// memcard_update_list_end: empty in retail (single blr).
-
 void memcard_update_list_end(void) {
 }
 
@@ -3418,8 +3399,6 @@ void memcard_enter_check_end(CardTask *obj) {
     obj->work->flags |= 4;
 }
 
-// memcard_update_check_end: empty in retail (single blr).
-
 void memcard_update_check_end(void) {
 }
 
@@ -3444,8 +3423,6 @@ void memcard_enter_nodel_exit(CardTask* obj) {
     obj->sub_message_row = 0xE;
     obj->flags |= 0x4;
 }
-
-// memcard_update_nodel_exit: empty in retail (single blr).
 
 void memcard_update_nodel_exit(void) {
 }
@@ -3496,12 +3473,8 @@ void memcard_enter_delete_end(CardTask* obj) {
     obj->flags |= 0x4;
 }
 
-// memcard_update_delete_end: empty in retail (single blr).
-
 void memcard_update_delete_end(void) {
 }
-
-// memcard_enter_get_list_middle: empty in retail (single blr).
 
 void memcard_enter_get_list_middle(void) {
 }
@@ -3526,8 +3499,6 @@ void memcard_update_get_list_middle(void *card_slot) {
 void memcard_enter_encoding(u8 *chan) {
     memcard_toggle_font_encode(*chan);
 }
-
-// memcard_update_encoding: empty in retail (single blr).
 
 void memcard_update_encoding(void) {
 }
@@ -7671,8 +7642,6 @@ void memcard_update_check_mode(void *card_slot)
 
 typedef void (*MemcardChannelFunc)(CardTask *);
 
-#define MC_ALL_PADS pad_any_buttons /* every port's buttons ORed */
-
 static inline void memcard_close_request(CardTask *c) {
     s32 r;
     if (c->workArea != 0) {
@@ -7774,9 +7743,9 @@ void memcard_update(void) {
     /* low nibble: d-pad or stick direction, high nibble: A B X Y */
     memcard_pad_pressed = 0;
     if (memcard_pad_port == 255) {
-        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, MC_ALL_PADS.pressed.buttons, 0, 28, 31);
-        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, MC_ALL_PADS.pressed.buttons, 28, 24, 27);
-        stick = MC_ALL_PADS.pressed.analog & 0xF;
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_any_buttons.pressed.buttons, 0, 28, 31);
+        memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_any_buttons.pressed.buttons, 28, 24, 27);
+        stick = pad_any_buttons.pressed.analog & 0xF;
     } else {
         memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_buttons[memcard_pad_port].pressed.buttons, 0, 28, 31);
         memcard_pad_pressed = PPC_RLWIMI(memcard_pad_pressed, pad_buttons[memcard_pad_port].pressed.buttons, 28, 24, 27);
@@ -8227,7 +8196,6 @@ void memcard_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void memcard_draw_access_progress(void) {
     CardTask *slot;
@@ -8279,15 +8247,15 @@ void memcard_draw_access_progress(void) {
     progress = slot->progress;
     if (slot->mode == 0 || slot->mode == 1) {
         progress = 1.8 * progress;
-        progress = CLAMP(progress, 0.0, 1.0);
+        progress = CLAMP_LOW_FIRST(progress, 0.0, 1.0);
     }
     if (slot->mode == 4) {
         progress = 1.3 * progress;
-        progress = CLAMP(progress, 0.0, 1.0);
+        progress = CLAMP_LOW_FIRST(progress, 0.0, 1.0);
     }
-    phase1 = CLAMP(progress / 0.5, 0.0, 1.0);
-    phase2 = CLAMP((progress - 0.5) / 0.2, 0.0, 1.0);
-    phase3 = CLAMP((progress - 0.7) / 0.3, 0.0, 1.0);
+    phase1 = CLAMP_LOW_FIRST(progress / 0.5, 0.0, 1.0);
+    phase2 = CLAMP_LOW_FIRST((progress - 0.5) / 0.2, 0.0, 1.0);
+    phase3 = CLAMP_LOW_FIRST((progress - 0.7) / 0.3, 0.0, 1.0);
     if (phase1 < 0.5f) {
         memcard_progress_sounds = 0;
     }
@@ -8327,7 +8295,7 @@ void memcard_draw_access_progress(void) {
         if (++memcard_access_fade_timer == 10) {
             sound_se_play_always(0xA9010B00);
         }
-        alpha = CLAMP(memcard_access_fade_timer / 10.0f, 0.0f, 1.0f);
+        alpha = CLAMP_LOW_FIRST(memcard_access_fade_timer / 10.0f, 0.0f, 1.0f);
         font_reset();
         font_disable_shadow();
         font_set_type(5);
@@ -8558,8 +8526,6 @@ void memcard_draw_access_progress(void) {
     font_printf("A");
 }
 
-
-#undef CLAMP
 
 /* VIEWS */
 #define memcard_pending_request (*(u8 (*)[0xA1])&memcard_pending_request)
@@ -11741,9 +11707,7 @@ void memcard_draw_time(s32 min, s32 sec, s32 ms, s32 x, s32 y, f32 text_scale, f
 
 /* VIEWS */
 
-#define CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
-
-#define X (4.0f + track_height * CLAMP01(scroll_ratio))
+#define X (4.0f + track_height * CLAMP_LOW_FIRST(scroll_ratio, 0.0f, 1.0f))
 
 void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scroll_ratio, f32 visible_ratio) {
     FontDrawPacket dst;
@@ -11766,11 +11730,11 @@ void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scr
     dst.flags = 6;
     sprite_draw_nine_slice_margins(&dst, width, height, 7.0f, 7.0f, 7.0f, 7.0f);
 
-    thumb_height = track_height * CLAMP01(visible_ratio);
+    thumb_height = track_height * CLAMP_LOW_FIRST(visible_ratio, 0.0f, 1.0f);
     dst = sprite_default_packet;
     dst.image = 0;
     dst.x = (s16)bar_left;
-    thumb_offset = (X < 4.0f) ? 4.0f : ((X > (track_bottom - thumb_height)) ? (track_bottom - thumb_height) : X);
+    thumb_offset = CLAMP_LOW_FIRST(X, 4.0f, track_bottom - thumb_height);
     dst.y = (s16)bar_top + thumb_offset;
     dst.z = z - 0.01f;
     dst.flags = 6;
@@ -11848,7 +11812,6 @@ void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 }
 
 
-#undef CLAMP01
 #undef X
 
 void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
@@ -12248,7 +12211,6 @@ void memcard_finish_file_action(MemcardFileMenu *state) {
 #undef memcard_file_keys
 
 /* VIEWS */
-// memcard_finish_file_save: empty in retail (single blr).
 
 void memcard_finish_file_save(void *unused0, void *unused1, void *unused2) {
 }

@@ -441,7 +441,6 @@ void *bitmap_get_image_info(u32 value) {
     return 0;
 }
 
-// bitmap_post_load_noop: empty in retail (single blr).
 void bitmap_post_load_noop(void) {
 }
 

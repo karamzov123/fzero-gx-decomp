@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "rel/main_rel/course_background.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
@@ -1138,7 +1139,7 @@ void background_init(void)
         current_background.frames[i] = 0;
         current_background.frames_f32[i] = 0.0f;
     }
-    current_background.add_color = background_add_colors[current_background.index > 0 ? current_background.index : 0];
+    current_background.add_color = background_add_colors[MAX(current_background.index, 0)];
     for (i = 0; i < 4; i++) {
         background_last_car_pos[i] = vec_zero();
         background_last_draw_areas[i] = 0;
@@ -1738,7 +1739,6 @@ typedef struct BackgroundSweepPrevPos BackgroundSweepPrevPos;
 extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
-#define SCALE_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, DrawMtxVec *mtx) {
     static CourseModelLod keys_a[4] = {
@@ -1828,13 +1828,12 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     drawn_object = first_object;
     object_index = first;
     wobble_offset = first_wobble_offset;
-#define OBJ drawn_object
     for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, drawn_object++) {
-        if ((OBJ->flags & 0x40000) != 0 || OBJ->skeleton != 0)
-            background_update_object_anims(OBJ, 1, 0);
-        object_flags = OBJ->flags;
+        if ((drawn_object->flags & 0x40000) != 0 || drawn_object->skeleton != 0)
+            background_update_object_anims(drawn_object, 1, 0);
+        object_flags = drawn_object->flags;
         if ((object_flags & 0x800000) == 0) continue;
-        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) continue;
+        if ((drawn_object->draw_area_mask & STATE.draw_area_mask) == 0) continue;
         if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) continue;
         if ((object_flags & 0x80000000) != 0) continue;
         if (mtx != 0) {
@@ -1847,27 +1846,26 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             } else {
                 mathutil_mtxA_from_mtxB();
             }
-            object_mtx = OBJ->matrix;
+            object_mtx = drawn_object->matrix;
             if (object_mtx != 0) {
                 mathutil_mtxA_mult_right(object_mtx);
             } else {
-                mathutil_mtxA_translate(&OBJ->pos);
-                mathutil_mtxA_rotate_z(OBJ->rot_z);
-                mathutil_mtxA_rotate_y(OBJ->rot_y);
-                mathutil_mtxA_rotate_x(OBJ->rot_x);
-                mathutil_mtxA_scale(&OBJ->scale);
+                mathutil_mtxA_translate(&drawn_object->pos);
+                mathutil_mtxA_rotate_z(drawn_object->rot_z);
+                mathutil_mtxA_rotate_y(drawn_object->rot_y);
+                mathutil_mtxA_rotate_x(drawn_object->rot_x);
+                mathutil_mtxA_scale(&drawn_object->scale);
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into max_scale */
-#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define SCALE_X (OBJ->scale.x)
-#define SCALE_Y (OBJ->scale.y)
-#define SCALE_Z (OBJ->scale.z)
-            max_scale = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
-            billboard_flags = OBJ->flags;
+#define SCALE_X (drawn_object->scale.x)
+#define SCALE_Y (drawn_object->scale.y)
+#define SCALE_Z (drawn_object->scale.z)
+            max_scale = MAX(MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            billboard_flags = drawn_object->flags;
             if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
-        model_set = OBJ->models;
+        model_set = drawn_object->models;
         if ((model_set->flags & 0x100) != 0) {
             view_count = STATE.view_count;
             if (view_count == 1) lod_table = &background_lod_table_1view;
@@ -1877,7 +1875,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             }
             selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
         } else if (STATE.view_count >= 3) {
-            if (use_view_lod != 0 && (OBJ->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
+            if (use_view_lod != 0 && (drawn_object->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
                 selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
             } else if ((model_set->flags & 0x41) != 0) {
                 selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
@@ -1892,23 +1890,23 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             draw_alpha = 1.0f;
         }
         model = selected_lod_model;
-        if ((OBJ->flags & 0x40000000) != 0)
+        if ((drawn_object->flags & 0x40000000) != 0)
             model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
         if (model == 0) continue;
-        draw_alpha = (f32)(draw_alpha * (1.0 - OBJ->transparency));
-        if ((OBJ->flags & 0x400) != 0)
+        draw_alpha = (f32)(draw_alpha * (1.0 - drawn_object->transparency));
+        if ((drawn_object->flags & 0x400) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
-        motion = OBJ->motion;
+        motion = drawn_object->motion;
         skinned_flags = model->flags & 0xC;
         if (skinned_flags != 0) {
-            object_skeleton = OBJ->skeleton;
+            object_skeleton = drawn_object->skeleton;
             if (object_skeleton->skeleton == 0) continue;
             mathutil_mtxA_push();
-            creature_skeleton = OBJ->skeleton;
+            creature_skeleton = drawn_object->skeleton;
             if (creature_skeleton->kind == 1) {
                 if ((s16)creature_count < 4) {
                     mathutil_mtxA_push();
-                    mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[29].mtx);
+                    mathutil_mtxA_mult_right(drawn_object->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
                     scratch_ptr = &creature_pos;
@@ -1924,7 +1922,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             } else if (creature_skeleton->kind == 3) {
                 if ((s16)creature_count < 4) {
                     mathutil_mtxA_push();
-                    mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[5].mtx);
+                    mathutil_mtxA_mult_right(drawn_object->skeleton->skeleton->joints[5].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
@@ -1937,7 +1935,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     mathutil_mtxA_pop();
                 }
             }
-            object_skeleton = OBJ->skeleton;
+            object_skeleton = drawn_object->skeleton;
             scratch_ptr = object_skeleton->skeleton->joints;
             scratch_ptr = (SkeletonJoint *)scratch_ptr + background_anim_models[object_skeleton->kind].center_joint;
             mathutil_mtxA_mult_right(((SkeletonJoint *)scratch_ptr)->mtx);
@@ -1949,16 +1947,16 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         if ((s32)frustum_visible == 0) continue;
         gxutil_load_pos_nrm_mtxA();
         light_active = 0;
-        if ((OBJ->flags & 0xE000000) != 0) {
+        if ((drawn_object->flags & 0xE000000) != 0) {
             for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
-                if (*light != 0 && ((PPC_RLWNM(OBJ->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
+                if (*light != 0 && ((PPC_RLWNM(drawn_object->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
                     objput_set_material_callback((uintptr_t)*light);
                     light_active = 1;
                 }
             }
         }
         { const u32 *c;
-        if ((OBJ->flags & 0x1000000) != 0) {
+        if ((drawn_object->flags & 0x1000000) != 0) {
             c = (const u32 *)color;
         } else {
             {
@@ -1969,7 +1967,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         }
         objput_set_add_color_u8(c);
         }
-        if (motion != 0 && (OBJ->flags & 0x1E000) != 0) {
+        if (motion != 0 && (drawn_object->flags & 0x1E000) != 0) {
             f32 factor = 0.016666668f;
             for (slot_index = 0; slot_index < 4; slot_index++) {
                 f32 *p = motion->uv_scroll[slot_index];
@@ -1983,10 +1981,10 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             texture_active = 0;
             objput_load_or_clear_tex_mtxs(0);
         }
-        if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
+        if ((drawn_object->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
         objput_set_cull_radius_scale(max_scale);
         objput_set_alpha(draw_alpha);
-        object_flags = OBJ->flags;
+        object_flags = drawn_object->flags;
         if ((object_flags & 0x400000) != 0) {
             objput_set_z_mode(1, 3, 0);
             if (skinned_flags == 0) objput_draw_model_immediate(model);
@@ -2005,7 +2003,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             if (STATE.ord_entries_halved != 0)
                 game_scene_work->depthOffset = -90000.0f;
             if (skinned_flags != 0) {
-                object_skeleton = OBJ->skeleton;
+                object_skeleton = drawn_object->skeleton;
                 background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
             } else objput_draw_model(model);
             objput_set_dst_alpha(1, 255);
@@ -2019,13 +2017,13 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 objput_draw_model_geometry(model);
                 previous = model;
             } else if (skinned_flags != 0) {
-                object_skeleton = OBJ->skeleton;
+                object_skeleton = drawn_object->skeleton;
                 background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
                 previous = 0;
-            } else if ((OBJ->flags & 0x200000) != 0) {
+            } else if ((drawn_object->flags & 0x200000) != 0) {
                 objput_draw_model_immediate(model);
                 previous = 0;
-            } else if ((OBJ->models->flags & 0x20) != 0) {
+            } else if ((drawn_object->models->flags & 0x20) != 0) {
                 av_disp_draw_model_geometry(model);
                 previous = 0;
             } else {
@@ -2033,17 +2031,16 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 previous = 0;
             }
         }
-        if ((OBJ->flags & 0x1000000) != 0) {
+        if ((drawn_object->flags & 0x1000000) != 0) {
             {
                 GXColor black = {0, 0, 0, 0};
                 zero_add_color_after = black;
             }
             objput_set_add_color_u8((const u32 *)&zero_add_color_after);
         }
-        if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
+        if ((drawn_object->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
         if (light_active != 0) objput_set_material_callback(0);
     }
-#undef OBJ
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
     if (STATE.ord_entries_halved != 0)
         game_scene_work->depthOffset = 0.0f;
@@ -2054,7 +2051,6 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     }
 }
 #undef STATE
-#undef SCALE_MAX
 #undef drawn_object
 #undef selected_lod_model
 #undef frustum_visible
@@ -2673,9 +2669,6 @@ s32 background_register_start_model(s32 rule_index, void **entry) {
         return result;
     }
 }
-
-/* Retail TU .data objects in retail order: MWCC addresses them off one section base
-   burner_str_oce_lightmap_a, so the unit defines them; its copy is dropped at integration. */
 
 void background_find_start_models(int course_id) {
     static BackgroundNameRule board_rules[] = {

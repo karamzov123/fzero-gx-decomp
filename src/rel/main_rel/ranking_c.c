@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distance of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
@@ -67,15 +68,9 @@ static void snap_to_grid(BgRaiCube *record) {
     s32 ix, iy, iz;
     f32 *z_component;
 
-    *grid_x = (s32)(10.0f + obj->pos.x / 100.0f) < 0 ? 0
-            : (s32)(10.0f + obj->pos.x / 100.0f) > 19 ? 19
-            : (s32)(10.0f + obj->pos.x / 100.0f);
-    record->iy = (s32)(10.0f + obj->pos.y / 100.0f) < 0 ? 0
-               : (s32)(10.0f + obj->pos.y / 100.0f) > 19 ? 19
-               : (s32)(10.0f + obj->pos.y / 100.0f);
-    record->iz = (s32)(20.0f + obj->pos.z / 100.0f) < 0 ? 0
-               : (s32)(20.0f + obj->pos.z / 100.0f) > 39 ? 39
-               : (s32)(20.0f + obj->pos.z / 100.0f);
+    *grid_x = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.x / 100.0f), 0, 19);
+    record->iy = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.y / 100.0f), 0, 19);
+    record->iz = CLAMP_LOW_FIRST((s32)(20.0f + obj->pos.z / 100.0f), 0, 39);
     ix = record->ix;
     iy = record->iy;
     iz = record->iz;

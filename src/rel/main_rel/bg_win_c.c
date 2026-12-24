@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "game/game_progress.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
@@ -208,8 +209,6 @@ static void bg_win_c_standin_draw_constants(FontColor *color, f32 *out, f32 x) {
     out[19] = x + 8.0f;
 }
 
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 #define CONVERT(p) \
     (p).scale_x = sprite_to_viewport_width((p).scale_x); \
     (p).scale_y = sprite_to_viewport_height((p).scale_y); \
@@ -292,9 +291,9 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     if (game_race_state.mode == 2 && ((BgWinGhostResultFunc)ghost_get_result)()) {
         s32 elapsed = 480 - end_timer;
 
-        fade = CLAMP(elapsed / 120.0f, 0.0f, 1.0f);
+        fade = CLAMP_LOW_FIRST(elapsed / 120.0f, 0.0f, 1.0f);
         if (((BgWinGhostResultFunc)ghost_get_result)() == 1) {
-            f32 amount = CLAMP(elapsed / 10.0f, 0.0f, 1.0f);
+            f32 amount = CLAMP_LOW_FIRST(elapsed / 10.0f, 0.0f, 1.0f);
             f32 growth;
             p = sprite_default_packet;
             growth = 20.0f * (1.0f - amount);
@@ -398,7 +397,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.x = 320.0f;
             p.y = otherY;
             p.flags = 0x400000A;
-            clamped = end_timer < 420 ? 420 : end_timer > 480 ? 480 : end_timer;
+            clamped = CLAMP_LOW_FIRST(end_timer, 420, 480);
             fade4 = (480 - clamped) / 60.0f;
             p.alpha = fade4;
             if (work == 1 && fade4 < 1.0f) {
@@ -544,7 +543,6 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     }
 }
 
-#undef CLAMP
 #undef CONVERT
 #undef SET_COLOR
 #undef SET_VALUE
@@ -734,9 +732,6 @@ void game_result_request_second_gap(TaskManager *manager) {
     game_result_second_gap_requested = 1;
     game_result_second_gap_manager = manager;
 }
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
 
 void game_result_show_second_gap(void) {
     

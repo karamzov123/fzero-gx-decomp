@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
@@ -846,7 +847,7 @@ s16 tv_mode_update_question(void) {
             move--;
         }
         answer = tv_mode_question.use60 + move;
-        tv_mode_question.use60 = answer < 0 ? 0 : answer > 1 ? 1 : answer;
+        tv_mode_question.use60 = CLAMP_LOW_FIRST(answer, 0, 1);
         if (tv_mode_question.timer > 600 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, 8))) {
             tv_mode_question.state = 1;
             tv_mode_question.timer = 0;

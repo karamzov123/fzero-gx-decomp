@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "game/mode.h"
 #include "game/game_progress.h"
@@ -521,32 +522,29 @@ void result_list_set_page_rows(u8 mode) {
         result_page_rows = 4;
         return;
     case 3:
-        result_page_rows = game_race_state.racer_count < 6 ? game_race_state.racer_count : 6;
+        result_page_rows = MIN(game_race_state.racer_count, 6);
         return;
     case 4:
-        result_page_rows = game_race_state.player_count < 6 ? game_race_state.player_count : 6;
+        result_page_rows = MIN(game_race_state.player_count, 6);
         return;
     default:
-        result_page_rows = game_race_state.racer_count < 6 ? game_race_state.racer_count : 6;
+        result_page_rows = MIN(game_race_state.racer_count, 6);
         return;
     }
 }
 /* fzgx:end result_list_set_page_rows */
 
 /* fzgx:begin result_none_init */
-// result_none_init: empty in retail (single blr).
 void result_none_init(void) {
 }
 /* fzgx:end result_none_init */
 
 /* fzgx:begin result_none_main */
-// result_none_main: empty in retail (single blr).
 void result_none_main(void) {
 }
 /* fzgx:end result_none_main */
 
 /* fzgx:begin result_none_exit */
-// result_none_exit: empty in retail (single blr).
 void result_none_exit(void) {
 }
 /* fzgx:end result_none_exit */
@@ -690,7 +688,6 @@ void result_time_main(void) {
 /* fzgx:end result_time_main */
 
 /* fzgx:begin result_time_exit */
-// result_time_exit: empty in retail (single blr).
 void result_time_exit(void) {
 }
 /* fzgx:end result_time_exit */
@@ -735,7 +732,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
     if (elapsed > start_delay) {
         if (elapsed >= result_list_scroll_end) {
             *pos += 0.2f * (*target - *pos);
-            *pos = (((*pos) < (0.0f)) ? (0.0f) : (((*pos) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (*pos)));
+            *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (f32)(result_list_count - result_page_rows));
             n = *target;
             x = *pos;
             near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1));
@@ -763,14 +760,14 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
                 x = *pos;
                 if (n > x) {
                     x += 0.05f;
-                    *pos = (((x) < ((f32)n)) ? (x) : ((f32)n));
+                    *pos = MIN(x, (f32)n);
                 } else if (n < x) {
                     x += -0.05f;
-                    *pos = (((x) > ((f32)n)) ? (x) : ((f32)n));
+                    *pos = MAX(x, (f32)n);
                 }
             }
             x = *pos;
-            *pos = (((x) < (0.0f)) ? (0.0f) : (((x) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (x)));
+            *pos = CLAMP_LOW_FIRST(x, 0.0f, (f32)(result_list_count - result_page_rows));
             if ((s32)result_list_previous_scroll != (s32)*pos) {
                 sound_se_play(0xA9010500U);
             }
@@ -820,7 +817,6 @@ void result_gp_rank_main(void) {
 /* fzgx:end result_gp_rank_main */
 
 /* fzgx:begin result_gp_rank_exit */
-// result_gp_rank_exit: empty in retail (single blr).
 void result_gp_rank_exit(void) {
 }
 /* fzgx:end result_gp_rank_exit */
@@ -860,7 +856,6 @@ void result_gp_total_main(void) {
 /* fzgx:end result_gp_total_main */
 
 /* fzgx:begin result_gp_total_exit */
-// result_gp_total_exit: empty in retail (single blr).
 void result_gp_total_exit(void) {
 }
 /* fzgx:end result_gp_total_exit */
@@ -916,7 +911,6 @@ void result_vs_rank_main(void) {
 /* fzgx:end result_vs_rank_main */
 
 /* fzgx:begin result_vs_rank_exit */
-// result_vs_rank_exit: empty in retail (single blr).
 void result_vs_rank_exit(void) {
 }
 /* fzgx:end result_vs_rank_exit */
@@ -955,18 +949,16 @@ void result_vs_total_main(void) {
 /* fzgx:end result_vs_total_main */
 
 /* fzgx:begin result_vs_total_exit */
-// result_vs_total_exit: empty in retail (single blr).
 void result_vs_total_exit(void) {
 }
 /* fzgx:end result_vs_total_exit */
 
 /* fzgx:begin result_ranking_init */
-#define CLAMP(x, low, high) ((x) < (low) ? (low) : (x) > (high) ? (high) : (x))
 
 void result_ranking_init(void) {
     result_list_race_target = 0;
     result_list_race_target -= result_page_rows / 2 - 1;
-    result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+    result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
     result_list_race_scroll = 0.0f;
     result_anim_start_frame = game_anim_frame_count;
     result_tm_rank_init();
@@ -999,7 +991,7 @@ void result_ranking_exit(void) {
 void result_ranking_reload(const u8 *course) {
     result_list_race_target = 0;
     result_list_race_target -= result_page_rows / 2 - 1;
-    result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+    result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
     result_list_race_scroll = 0.0f;
     ranking_load_course(*course);
     ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
@@ -1107,7 +1099,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
                 *sel = result;
                 result_list_race_target = 0;
                 result_list_race_target -= result_page_rows / 2 - 1;
-                result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+                result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
                 result_list_race_scroll = 0.0f;
                 ranking_load_course(*sel);
                 ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
@@ -1143,7 +1135,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
             ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
             result_list_race_target = 0;
             result_list_race_target -= result_page_rows / 2 - 1;
-            result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+            result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
             result_list_race_scroll = 0.0f;
             result_anim_start_frame = game_anim_frame_count;
         }
@@ -1259,9 +1251,7 @@ void result_tm_input_init(void) {
             result_name_entry_rank = ranking_get_new_record_index();
             ranking_set_new_record_name("");
             game_result_input_frames = 0x744;
-            value = result_name_entry_rank - 2 < 0 ? 0
-                : result_name_entry_rank - 2 > 10 - result_page_rows ? 10 - result_page_rows
-                : result_name_entry_rank - 2;
+            value = CLAMP_LOW_FIRST(result_name_entry_rank - 2, 0, 10 - result_page_rows);
             result_list_race_target = value;
             result_list_race_scroll = value;
         } else {
@@ -1285,9 +1275,7 @@ void result_tm_input_main(void) {
         return;
     }
     result_mode = 5;
-    value = ranking_get_new_record_index() - 2 < 0 ? 0
-        : ranking_get_new_record_index() - 2 > 10 - result_page_rows ? 10 - result_page_rows
-        : ranking_get_new_record_index() - 2;
+    value = CLAMP_LOW_FIRST(ranking_get_new_record_index() - 2, 0, 10 - result_page_rows);
     result_list_race_target = value;
     if (result_list_race_shown != 0) {
         result_list_race_scroll = value;
@@ -1299,7 +1287,6 @@ void result_tm_input_main(void) {
 /* fzgx:end result_tm_input_main */
 
 /* fzgx:begin result_tm_input_exit */
-// result_tm_input_exit: empty in retail (single blr).
 void result_tm_input_exit(void) {
 }
 /* fzgx:end result_tm_input_exit */
@@ -1362,7 +1349,6 @@ void result_practice_main(void) {
 /* fzgx:end result_practice_main */
 
 /* fzgx:begin result_practice_exit */
-// result_practice_exit: empty in retail (single blr).
 void result_practice_exit(void) {
 }
 /* fzgx:end result_practice_exit */
@@ -1400,25 +1386,21 @@ void result_to_menu_main(void) {
 /* fzgx:end result_to_menu_main */
 
 /* fzgx:begin result_to_menu_exit */
-// result_to_menu_exit: empty in retail (single blr).
 void result_to_menu_exit(void) {
 }
 /* fzgx:end result_to_menu_exit */
 
 /* fzgx:begin result_mission_init */
-// result_mission_init: empty in retail (single blr).
 void result_mission_init(void) {
 }
 /* fzgx:end result_mission_init */
 
 /* fzgx:begin result_mission_main */
-// result_mission_main: empty in retail (single blr).
 void result_mission_main(void) {
 }
 /* fzgx:end result_mission_main */
 
 /* fzgx:begin result_mission_exit */
-// result_mission_exit: empty in retail (single blr).
 void result_mission_exit(void) {
 }
 /* fzgx:end result_mission_exit */

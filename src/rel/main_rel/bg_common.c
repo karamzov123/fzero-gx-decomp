@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "fpscr.h"
@@ -173,7 +174,6 @@ void bg_common_init(void) {
     bg_common_marker_object_ids[1] = -1;
 }
 
-// bg_common_start: empty in retail (single blr).
 void bg_common_start(void) {
 }
 
@@ -182,7 +182,6 @@ void bg_common_update(void) {
     start_gate_update();
 }
 
-// bg_common_exit: empty in retail (single blr).
 void bg_common_exit(void) {
 }
 
@@ -613,8 +612,6 @@ typedef struct {
     BgTexState state;
 } BgMaterialCall;
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
 void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 mtx[2][3];
     BgTexState s;
@@ -625,7 +622,7 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     gx_cache_load_tex_obj(((AvModel *)effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
     scale = 2.0f * bg_noise_level;
-    v = (((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
+    v = (((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0));
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -663,7 +660,7 @@ void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
             flare->peek[i].node.points = flare->peek[i].points;
             memset(flare->visibility[i], 0, (u32)(4.0f * flare->count[i]));
             flare->target[i] = target;
-            count = (value < 0x14) ? value : 0x14;
+            count = MIN(value, 0x14);
             flare->count[i] = (s32)count;
             offset = flare->offsets[i];
             model = flare->object->models->lods->model;
@@ -1215,7 +1212,7 @@ void Starter(void *countdown, f32 unused_value) {
         s16 index;
         void *dest = (void *)starter_compo_jpeg;
         compo_frame = 178 - (start_gate_state.countdown_frame - 60) / 2;
-        index = compo_frame < 0 ? 0 : compo_frame > 209 ? 209 : compo_frame;
+        index = CLAMP_LOW_FIRST(compo_frame, 0, 209);
         DCInvalidateRange(dest, starter_compo_sizes[index]);
         ARQPostRequest(&starter_compo_arq_request, 0, 1, 1, starter_compo_aram_addrs[index],
             starter_compo_jpeg, starter_compo_sizes[index], (ARQCallback)starter_compo_read_done_callback);
@@ -1388,7 +1385,6 @@ void start_gate_init(void) {
     start_gate_state.panel2_object = 0;
 }
 
-// start_gate_update: empty in retail (single blr).
 void start_gate_update(void) {
 }
 

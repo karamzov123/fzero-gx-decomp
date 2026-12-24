@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/emb_projection.h"
 #include "types.h"
 #include "rel/main_rel/load_handle.h"
@@ -398,9 +399,6 @@ static PasteStateHandler emb_paste_state_funcs[10] = {
     {9, "", emb_paste_update_save}
 };
 
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 /* Statement order, locals and expressions follow the unoptimised build of the same function in F-Zero AX (disc GFZJ8P
  * Rev C, fzD.customize.rel 0x90015AB0), read as evidence; all values and the language branches are GX's. */
 void emb_paste_draw_machine_emblems(void) {
@@ -412,11 +410,11 @@ void emb_paste_draw_machine_emblems(void) {
     FontDrawPacket pkt;
 
     if (screen_is_wide()) {
-        x = 50.0f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 10);
+        x = 50.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 10);
     } else {
-        x = 31.2f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 10);
+        x = 31.2f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 10);
     }
     if (x + 169 >= 0) {
         pkt = sprite_default_packet;
@@ -566,9 +564,9 @@ void emb_paste_draw_parts_list(s16 language) {
     char name[256];
 
     if (screen_is_wide()) {
-        x = 50.0f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
+        x = 50.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
     } else {
-        x = 31.2f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
+        x = 31.2f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
     }
     pkt = sprite_default_packet;
     pkt.image = 0x8918;
@@ -765,11 +763,11 @@ void emb_paste_draw_emblem_bank(void) {
     FontDrawPacket pkt;
 
     if (screen_is_wide()) {
-        x = -30.0f + (750.0f - 48.0f * CLAMP(emb_paste_state.slide_timer, 0, 15));
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 15);
+        x = -30.0f + (750.0f - 48.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer, 0, 15));
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 15);
     } else {
-        x = 660.0f - 44.0f * CLAMP(emb_paste_state.slide_timer, 0, 15);
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 15);
+        x = 660.0f - 44.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer, 0, 15);
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 15);
     }
     pkt = sprite_default_packet;
     pkt.image = 0x8925;
@@ -893,11 +891,11 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.z = 30.0f;
         pkt.flags = 10;
         if (screen_is_wide()) {
-            pkt.scale_x = 0.90625f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+            pkt.scale_x = 0.90625f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         } else {
-            pkt.scale_x = 0.921875f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+            pkt.scale_x = 0.921875f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         }
-        pkt.scale_y = 0.9375f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+        pkt.scale_y = 0.9375f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         pkt.rotation_z = (fade - column) * 65535 / (f32)(15 - column);
         if (!emb_paste_emblem_banks[emb_paste_state.bank].images || !emb_paste_emblem_banks[emb_paste_state.bank].images[i] || !emb_paste_emblem_banks[emb_paste_state.bank].present[i]) {
             pkt.image = 0x8917;
@@ -927,9 +925,6 @@ void emb_paste_draw_machine(PasteCam *cam) {
     }
 }
 
-#define STATE emb_paste_state
-#define CAR emb_paste_car
-#define RECORD emb_paste_record
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
@@ -938,20 +933,20 @@ void emb_paste_draw_machine(PasteCam *cam) {
 static inline void draw_part(void) {
     s8 lod;
 
-    lod = CAR->lod = CARLOD_HI;
-    if (CAR->flags & 0x04000000) {
+    lod = emb_paste_car->lod = CARLOD_HI;
+    if (emb_paste_car->flags & 0x04000000) {
         void *first = NULL;
         void *second = NULL;
         Vec3 origin = {0.0f, 0.0f, 0.0f};
-        switch (STATE.part_index) {
-        case 0: parts_draw_body(CAR->parts, &first, &second, 0, 1.0f); break;
-        case 1: parts_draw_cockpit(CAR->parts, &origin, 0, 1.0f); break;
-        case 2: parts_draw_booster(CAR->parts, &origin, 0, 1.0f); break;
+        switch (emb_paste_state.part_index) {
+        case 0: parts_draw_body(emb_paste_car->parts, &first, &second, 0, 1.0f); break;
+        case 1: parts_draw_cockpit(emb_paste_car->parts, &origin, 0, 1.0f); break;
+        case 2: parts_draw_booster(emb_paste_car->parts, &origin, 0, 1.0f); break;
         }
     } else {
-        if (STATE.part_index == 0) car_draw_main_model(CAR, 0, 1.0f);
-        else if (CAR->kind == CAR_FSTING) objput_draw_model(CAR->lods[lod].models[STATE.part_index]);
-        else if (CAR->kind == CAR_RAINP) objput_draw_model(CAR->lods[lod].models[STATE.part_index + 2]);
+        if (emb_paste_state.part_index == 0) car_draw_main_model(emb_paste_car, 0, 1.0f);
+        else if (emb_paste_car->kind == CAR_FSTING) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index]);
+        else if (emb_paste_car->kind == CAR_RAINP) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index + 2]);
     }
 }
 
@@ -969,40 +964,40 @@ void emblem_paste_disp(void) {
     C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
     gx_cache_set_projection(&projection, 0);
     emb_paste_setup_light();
-    if ((BIT(STATE.state, 7) && STATE.slide_timer <= -15) || (BIT(STATE.prev_state, 8) && BIT(STATE.state, 7))) {
+    if ((BIT(emb_paste_state.state, 7) && emb_paste_state.slide_timer <= -15) || (BIT(emb_paste_state.prev_state, 8) && BIT(emb_paste_state.state, 7))) {
         emb_projection_setup_machine(&emb_paste_work_record, &emb_paste_projection_work);
         emb_paste_projection_work.draw = emb_projection_draw_part_at_origin;
     } else {
-        if (emb_paste_work_record.emblems[STATE.emblem_index].size_x != 0.0f && emb_paste_work_record.emblems[STATE.emblem_index].size_y != 0.0f) {
-            RECORD.emblems[STATE.emblem_index].size_x = emb_paste_work_record.emblems[STATE.emblem_index].size_x;
-            RECORD.emblems[STATE.emblem_index].size_y = emb_paste_work_record.emblems[STATE.emblem_index].size_y;
+        if (emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x != 0.0f && emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y != 0.0f) {
+            emb_paste_record.emblems[emb_paste_state.emblem_index].size_x = emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_x;
+            emb_paste_record.emblems[emb_paste_state.emblem_index].size_y = emb_paste_work_record.emblems[emb_paste_state.emblem_index].size_y;
         }
-        emb_projection_setup_machine(&RECORD, &emb_paste_projection_work);
+        emb_projection_setup_machine(&emb_paste_record, &emb_paste_projection_work);
         emb_paste_projection_work.draw = emb_projection_draw_part_placed;
     }
     SelS_DispPolygonBG(0);
-    if (!(STATE.state & 0x01000000)) {
+    if (!(emb_paste_state.state & 0x01000000)) {
         SelS_DispSpriteBG();
-        if (STATE.state & 0x40000000) {
+        if (emb_paste_state.state & 0x40000000) {
             flags = VERSION_SELECT(0x28000000, 0x24000000, 0x28000000);
             if (emb_paste_has_changes()) flags |= VERSION_SELECT(0x100000, 0x80000, 0x100000);
-            if (BIT(RECORD.emblems[STATE.emblem_index].flags, 1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
+            if (BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) flags |= VERSION_SELECT(0x20000, 0x10000, 0x20000);
             sels_disp_button_guide(flags);
-        } else if (STATE.state & 0x02000000) {
+        } else if (emb_paste_state.state & 0x02000000) {
             sels_disp_button_guide(0x20000000);
-        } else if (STATE.state & 0x08000000) {
+        } else if (emb_paste_state.state & 0x08000000) {
             sels_disp_button_guide(VERSION_SELECT(0x28040000, 0x24020000, 0x28040000));
         } else {
             sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         }
 #if VERSION == VERSION_PAL
-        if (STATE.state & 0x20000000) {
+        if (emb_paste_state.state & 0x20000000) {
             sels_disp_message_bar_full(emb_paste_remove_text[main_language]);
         } else {
-            sels_disp_message_bar_full(emb_paste_get_state_text(main_language, STATE.state));
+            sels_disp_message_bar_full(emb_paste_get_state_text(main_language, emb_paste_state.state));
         }
 #else
-        sels_disp_message_bar_full(emb_paste_get_state_text(main_language, STATE.state));
+        sels_disp_message_bar_full(emb_paste_get_state_text(main_language, emb_paste_state.state));
 #endif
         packet1 = sprite_default_packet;
         packet1.image = 0x890c;
@@ -1012,37 +1007,37 @@ void emblem_paste_disp(void) {
         packet1.z = 10.0f;
         SprToBuf(&packet1);
     }
-    if (STATE.slide_timer <= -15 || (STATE.state & 0x01000000) || (STATE.state & 0x02000000)) {
+    if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.state & 0x01000000) || (emb_paste_state.state & 0x02000000)) {
         rot = (S16Vec3){0, 0, 0};
-        if (BIT(RECORD.emblems[STATE.emblem_index].flags, 1)) rot.y = RECORD.emblems[STATE.emblem_index].rot.y;
+        if (BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
         camera_setup_view_mtx((void *)&emb_paste_camera);
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_rotate_x(STATE.machine_rot.x);
-        mathutil_mtxA_rotate_y(STATE.machine_rot.y);
+        mathutil_mtxA_rotate_x(emb_paste_state.machine_rot.x);
+        mathutil_mtxA_rotate_y(emb_paste_state.machine_rot.y);
         gxutil_load_pos_nrm_mtxA();
         mathutil_mtxA_to_mtx(&matrix);
-        if (BIT(STATE.state, 7)) {
-            if (STATE.slide_timer <= -15 || (STATE.prev_state & 0x01000000)) {
+        if (BIT(emb_paste_state.state, 7)) {
+            if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.prev_state & 0x01000000)) {
                 draw_part();
                 mathutil_mtxA_from_mtx(&matrix);
                 gxutil_load_pos_nrm_mtxA();
                 EmbProjectionDummyObjPutMain(&emb_paste_projection_work);
-                if (!BIT(RECORD.emblems[STATE.emblem_index].flags, 1)) {
+                if (!BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) {
                     vec_set_xyz(&camera.view.eye, 0.0f, 0.0f, 5.0f);
                     vec_set_xyz(&camera.view.target, 0.0f, 0.0f, 0.0f);
                     camera.roll = 0;
                     camera_setup_view_mtx((void *)&camera);
                     gxutil_load_pos_nrm_mtxA();
-                    emb_projection_draw_preview(&emb_paste_work_record.emblems[STATE.emblem_index], 5.0f / emb_paste_camera.view.eye.z);
+                    emb_projection_draw_preview(&emb_paste_work_record.emblems[emb_paste_state.emblem_index], 5.0f / emb_paste_camera.view.eye.z);
                 }
             } else {
-                customize_draw_emblem_paste_view(&RECORD, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.slide_timer, 10.0f);
+                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
             }
         } else {
-            s32 tick = STATE.slide_timer - 15;
+            s32 tick = emb_paste_state.slide_timer - 15;
 
-            if (tick >= 0 && !(STATE.state & 0x02000000)) {
-                customize_draw_emblem_paste_view(&RECORD, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
+            if (tick >= 0 && !(emb_paste_state.state & 0x02000000)) {
+                customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
             } else {
                 emb_paste_draw_machine(&emb_paste_camera);
                 mathutil_mtxA_from_mtx(&matrix);
@@ -1054,21 +1049,18 @@ void emblem_paste_disp(void) {
         rot = (S16Vec3){0, 0, 0};
         mathutil_mtxA_from_mtx(&matrix);
         gxutil_load_pos_nrm_mtxA();
-        if (BIT(RECORD.emblems[STATE.emblem_index].flags, 1)) rot.y = RECORD.emblems[STATE.emblem_index].rot.y;
-        customize_draw_emblem_paste_view(&RECORD, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, STATE.slide_timer, 10.0f);
+        if (BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
+        customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);
     }
-    if (!(STATE.state & 0x80000000)) {
+    if (!(emb_paste_state.state & 0x80000000)) {
         emb_paste_draw_machine_emblems();
-        if (emb_paste_garage[STATE.garage_slot].flags & 0x40000000) emb_paste_draw_parts_list(main_language);
-        else if (emb_paste_garage[STATE.garage_slot].car == CAR_FSTING || emb_paste_garage[STATE.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
+        if (emb_paste_garage[emb_paste_state.garage_slot].flags & 0x40000000) emb_paste_draw_parts_list(main_language);
+        else if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING || emb_paste_garage[emb_paste_state.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
         emb_paste_draw_emblem_bank();
         emb_paste_draw_help();
-        emb_paste_draw_confirm(&STATE);
+        emb_paste_draw_confirm(&emb_paste_state);
     }
 }
-#undef STATE
-#undef CAR
-#undef RECORD
 #undef BIT
 
 #define COPY() (packet = sprite_default_packet)
@@ -1078,7 +1070,7 @@ void emb_paste_draw_help(void) {
 #if VERSION == VERSION_PAL
     s16 rotate_x, camera_x, zoom_x, preview_x, size_x, paste_x;
 #endif
-    x = -(CLAMP(emb_paste_state.slide_timer, -15, 0) * 62 + 930);
+    x = -(CLAMP_LOW_FIRST(emb_paste_state.slide_timer, -15, 0) * 62 + 930);
     COPY();
     packet.image = 0x8927;
     packet.x = x + 82;
@@ -1294,7 +1286,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
                     count++;
                 }
             }
-            emb_paste_emblem_banks[row].count = count < 9 ? 9 : count > 128 ? 128 : count;
+            emb_paste_emblem_banks[row].count = CLAMP_LOW_FIRST(count, 9, 128);
             *state = 2;
             next = 2;
         } else {
@@ -1346,10 +1338,6 @@ static inline s16 count_used(MachineRecord *record) {
     return count;
 }
 
-#undef CLAMP
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-
 void emb_paste_update_select_place(void) {
     u8 sel;
     u32 idx;
@@ -1364,7 +1352,7 @@ void emb_paste_update_select_place(void) {
 
     if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 0) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 0)) {
         sel = emb_paste_state.emblem_index;
-        emb_paste_state.emblem_index = CLAMP(emb_paste_state.emblem_index - 1, 0, 3);
+        emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index - 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
             emb_paste_select_progress = 0.01f;
             sound_se_play(0xA9010000);
@@ -1373,14 +1361,14 @@ void emb_paste_update_select_place(void) {
 
     if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 1) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 1)) {
         sel = emb_paste_state.emblem_index;
-        emb_paste_state.emblem_index = CLAMP(emb_paste_state.emblem_index + 1, 0, 3);
+        emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index + 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
             emb_paste_select_progress = 0.05f;
             sound_se_play(0xA9010000);
         }
     }
 
-    emb_paste_select_progress = CLAMP(emb_paste_select_progress, 0.0f, 1.0f);
+    emb_paste_select_progress = CLAMP_LOW_FIRST(emb_paste_select_progress, 0.0f, 1.0f);
 
     if (emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000) {
         emb_paste_state.part_index = emb_paste_record.emblems[emb_paste_state.emblem_index].part;
@@ -1466,7 +1454,6 @@ void emb_paste_update_select_part(void) {
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8)) {
         sound_se_play(0xA9010100);
         emb_paste_state.state = 0x08000000;
-        /* retail tests the flag with a register rotate, as emb_paste_update_select_emblem does */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(emb_paste_car->flags, 6, 31, 31)) {
             emb_paste_get_facing_mask_params(5, emb_paste_state.part_index,
@@ -1515,95 +1502,89 @@ void emb_paste_update_remove_confirm(void) {
  }
 }
 
-#define STATE emb_paste_state
-#define PAD pad_buttons[STATE.port]
-#define BANK emb_paste_emblem_banks[STATE.bank]
-#define ENTRY emb_paste_work_record.emblems[STATE.emblem_index]
-#define CAM emb_paste_camera
-#define VIEW emb_paste_emblem_view
-#undef CLAMP
-#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
+#define PAD pad_buttons[emb_paste_state.port]
+#define BANK emb_paste_emblem_banks[emb_paste_state.bank]
+#define ENTRY emb_paste_work_record.emblems[emb_paste_state.emblem_index]
 
 void emb_paste_update_select_emblem(void) {
-    if (STATE.bank_column + STATE.bank_scroll + 1 > BANK.count) {
-        STATE.bank_scroll = CLAMP(STATE.bank_scroll - 1, 0, BANK.count - 1);
+    if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > BANK.count) {
+        emb_paste_state.bank_scroll = CLAMP_LOW_FIRST(emb_paste_state.bank_scroll - 1, 0, BANK.count - 1);
     }
     if (PAD_BIT(PAD.pressed.buttons, 4)) {
-        STATE.prev_state = STATE.state;
-        STATE.state = 0x1000000;
+        emb_paste_state.prev_state = emb_paste_state.state;
+        emb_paste_state.state = 0x1000000;
     }
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
-        if (STATE.bank_column == 0) {
-            if (STATE.bank_scroll != 0) {
-                STATE.right_arrow_timer = 10;
-                STATE.left_arrow_timer = 0;
-                STATE.bank_scroll--;
+        if (emb_paste_state.bank_column == 0) {
+            if (emb_paste_state.bank_scroll != 0) {
+                emb_paste_state.right_arrow_timer = 10;
+                emb_paste_state.left_arrow_timer = 0;
+                emb_paste_state.bank_scroll--;
                 sound_se_play(0xA9010000);
             }
         } else {
-            STATE.bank_column--;
+            emb_paste_state.bank_column--;
             sound_se_play(0xA9010000);
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
-        if (STATE.bank_column > 7) {
-            if (STATE.bank_scroll + 9 < BANK.count) {
-                STATE.left_arrow_timer = 10;
-                STATE.right_arrow_timer = 0;
-                STATE.bank_scroll++;
+        if (emb_paste_state.bank_column > 7) {
+            if (emb_paste_state.bank_scroll + 9 < BANK.count) {
+                emb_paste_state.left_arrow_timer = 10;
+                emb_paste_state.right_arrow_timer = 0;
+                emb_paste_state.bank_scroll++;
                 sound_se_play(0xA9010000);
             }
         } else {
-            STATE.bank_column++;
+            emb_paste_state.bank_column++;
             sound_se_play(0xA9010000);
         }
     }
     if (PAD_BIT(PAD.repeat.analog, 8)) {
-        STATE.bank = (STATE.bank + 2) % 3;
+        emb_paste_state.bank = (emb_paste_state.bank + 2) % 3;
         sound_se_play(0xA9010000);
     }
     if (PAD_BIT(PAD.repeat.analog, 9)) {
-        STATE.bank = (STATE.bank + 1) % 3;
+        emb_paste_state.bank = (emb_paste_state.bank + 1) % 3;
         sound_se_play(0xA9010000);
     }
     if (PAD_BIT(PAD.pressed.buttons, 8)) {
         if (BANK.images != NULL) {
-            if (BANK.images[STATE.bank_scroll + STATE.bank_column] != NULL && BANK.present[STATE.bank_scroll + STATE.bank_column] != 0) {
+            if (BANK.images[emb_paste_state.bank_scroll + emb_paste_state.bank_column] != NULL && BANK.present[emb_paste_state.bank_scroll + emb_paste_state.bank_column] != 0) {
                 sound_se_play(0xA9010100);
-                STATE.prev_state = 0;
-                STATE.state = 0x2000000;
+                emb_paste_state.prev_state = 0;
+                emb_paste_state.state = 0x2000000;
                 ENTRY.flags |= 0x80000000;
-                CAM.view.eye.z = 5.0f;
-                CAM.view.eye.x = 0.0f;
-                CAM.view.eye.y = 0.0f;
-                CAM.view.target.x = 0.0f;
-                CAM.view.target.y = 0.0f;
-                CAM.view.target.z = 0.0f;
-                VIEW.view.eye.x = 0.0f;
-                VIEW.view.eye.y = 0.0f;
-                VIEW.view.eye.z = 5.0f;
-                VIEW.view.target.x = 0.0f;
-                VIEW.view.target.y = 0.0f;
-                VIEW.view.target.z = 0.0f;
-                STATE.machine_rot.x = 0x3FFF;
-                STATE.machine_rot.y = 0;
-                ENTRY.rot = STATE.machine_rot;
+                emb_paste_camera.view.eye.z = 5.0f;
+                emb_paste_camera.view.eye.x = 0.0f;
+                emb_paste_camera.view.eye.y = 0.0f;
+                emb_paste_camera.view.target.x = 0.0f;
+                emb_paste_camera.view.target.y = 0.0f;
+                emb_paste_camera.view.target.z = 0.0f;
+                emb_paste_emblem_view.view.eye.x = 0.0f;
+                emb_paste_emblem_view.view.eye.y = 0.0f;
+                emb_paste_emblem_view.view.eye.z = 5.0f;
+                emb_paste_emblem_view.view.target.x = 0.0f;
+                emb_paste_emblem_view.view.target.y = 0.0f;
+                emb_paste_emblem_view.view.target.z = 0.0f;
+                emb_paste_state.machine_rot.x = 0x3FFF;
+                emb_paste_state.machine_rot.y = 0;
+                ENTRY.rot = emb_paste_state.machine_rot;
                 ENTRY.size_x = ENTRY.size_y = 0.35f;
-                ENTRY.view = CAM.view;
-                ENTRY.part = STATE.part_index;
-                mem_util_copy(ENTRY.image, BANK.images[STATE.bank_scroll + STATE.bank_column], 0x2000);
-                emb_paste_copy_part_emblems(STATE.emblem_index, STATE.part_index, emb_paste_record.emblems, emb_paste_work_record.emblems);
+                ENTRY.view = emb_paste_camera.view;
+                ENTRY.part = emb_paste_state.part_index;
+                mem_util_copy(ENTRY.image, BANK.images[emb_paste_state.bank_scroll + emb_paste_state.bank_column], 0x2000);
+                emb_paste_copy_part_emblems(emb_paste_state.emblem_index, emb_paste_state.part_index, emb_paste_record.emblems, emb_paste_work_record.emblems);
             }
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 9)) {
         sound_se_play(0xA9010200);
-        /* Retail tests the flag with a register rotate. */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(emb_paste_record.flags, 2, 31, 31)) {
-            STATE.state = 0x40000000;
+            emb_paste_state.state = 0x40000000;
         } else {
-            STATE.state = 0x10000000;
+            emb_paste_state.state = 0x10000000;
         }
     }
 }
@@ -1632,15 +1613,9 @@ void emb_paste_update_overwrite_confirm(void) {
     }
 }
 
-#define STATE emb_paste_state
-#define CAM emb_paste_camera
-#define CAM_TARGET emb_paste_camera_target
-#define VIEW emb_paste_emblem_view
-#define BLEND emb_paste_blend
-#define ROT_TARGET emb_paste_rot_target
-
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+#define emb_paste_state emb_paste_state
+#define emb_paste_camera emb_paste_camera
+#define emb_paste_emblem_view emb_paste_emblem_view
 
 static inline void emb_paste_update_emblem_count(void) {
     s16 i;
@@ -1662,34 +1637,34 @@ void emb_paste_update_apply(void) {
     u8 active;
     s32 n;
 
-    cur = &emb_paste_record.emblems[STATE.emblem_index];
-    work = &emb_paste_work_record.emblems[STATE.emblem_index];
+    cur = &emb_paste_record.emblems[emb_paste_state.emblem_index];
+    work = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     active = PPC_RLWNM(cur->flags, 1, 31, 31);
 
-    if (PPC_RLWNM(STATE.prev_state, 8, 31, 31) && BLEND < 1.0f) {
-        STATE.machine_rot.x = STATE.machine_rot.x + BLEND * (ROT_TARGET.x - STATE.machine_rot.x);
-        STATE.machine_rot.y = STATE.machine_rot.y + BLEND * (ROT_TARGET.y - STATE.machine_rot.y);
-        CAM.view.eye.z = CAM.view.eye.z + BLEND * (CAM_TARGET.view.eye.z - CAM.view.eye.z);
-        mathutil_vec_lerp(&VIEW.view.eye, &CAM_TARGET.view.eye, &VIEW.view.eye, BLEND);
-        mathutil_vec_lerp(&VIEW.view.target, &CAM_TARGET.view.target, &VIEW.view.target, BLEND);
-        vec_set_xyz(&CAM.view.eye, VIEW.view.eye.x, VIEW.view.eye.y, CAM.view.eye.z);
-        vec_set_xyz(&CAM.view.target, VIEW.view.target.x, VIEW.view.target.y, VIEW.view.target.z);
-        BLEND = CLAMP(BLEND + 0.1f, 0.0f, 1.0f);
+    if (PPC_RLWNM(emb_paste_state.prev_state, 8, 31, 31) && emb_paste_blend < 1.0f) {
+        emb_paste_state.machine_rot.x = emb_paste_state.machine_rot.x + emb_paste_blend * (emb_paste_rot_target.x - emb_paste_state.machine_rot.x);
+        emb_paste_state.machine_rot.y = emb_paste_state.machine_rot.y + emb_paste_blend * (emb_paste_rot_target.y - emb_paste_state.machine_rot.y);
+        emb_paste_camera.view.eye.z = emb_paste_camera.view.eye.z + emb_paste_blend * (emb_paste_camera_target.view.eye.z - emb_paste_camera.view.eye.z);
+        mathutil_vec_lerp(&emb_paste_emblem_view.view.eye, &emb_paste_camera_target.view.eye, &emb_paste_emblem_view.view.eye, emb_paste_blend);
+        mathutil_vec_lerp(&emb_paste_emblem_view.view.target, &emb_paste_camera_target.view.target, &emb_paste_emblem_view.view.target, emb_paste_blend);
+        vec_set_xyz(&emb_paste_camera.view.eye, emb_paste_emblem_view.view.eye.x, emb_paste_emblem_view.view.eye.y, emb_paste_camera.view.eye.z);
+        vec_set_xyz(&emb_paste_camera.view.target, emb_paste_emblem_view.view.target.x, emb_paste_emblem_view.view.target.y, emb_paste_emblem_view.view.target.z);
+        emb_paste_blend = CLAMP_LOW_FIRST(emb_paste_blend + 0.1f, 0.0f, 1.0f);
         return;
     }
 
-    if ((pad_buttons[STATE.port].pressed.buttons >> 4) & 1) {
-        BLEND = 0.0f;
-        STATE.prev_state = STATE.state;
-        STATE.state = 0x1000000;
-        CAM_TARGET = CAM;
-        ROT_TARGET = STATE.machine_rot;
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 4) & 1) {
+        emb_paste_blend = 0.0f;
+        emb_paste_state.prev_state = emb_paste_state.state;
+        emb_paste_state.state = 0x1000000;
+        emb_paste_camera_target = emb_paste_camera;
+        emb_paste_rot_target = emb_paste_state.machine_rot;
         return;
     }
 
     emb_paste_update_camera();
-    if ((pad_buttons[STATE.port].pressed.buttons >> 8) & 1) {
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 8) & 1) {
         sound_se_play(0xA9010100);
         if (active) {
             mem_util_set(cur, 0, sizeof(MachineEmblem));
@@ -1701,63 +1676,63 @@ void emb_paste_update_apply(void) {
         }
     }
 
-    if ((pad_buttons[STATE.port].pressed.buttons >> 9) & 1) {
-        MachineEmblem *saved = &emb_paste_garage[STATE.garage_slot].emblems[STATE.emblem_index];
+    if ((pad_buttons[emb_paste_state.port].pressed.buttons >> 9) & 1) {
+        MachineEmblem *saved = &emb_paste_garage[emb_paste_state.garage_slot].emblems[emb_paste_state.emblem_index];
         sound_se_play(0xA9010200);
         if (active) {
             mem_util_set(cur, 0, sizeof(MachineEmblem));
-            STATE.changed[STATE.emblem_index] = 0;
+            emb_paste_state.changed[emb_paste_state.emblem_index] = 0;
             mem_util_copy(cur, work, sizeof(MachineEmblem));
             cur->flags |= 0x80000000;
-            STATE.state = 0x40000000;
-            STATE.changed[STATE.emblem_index] = 1;
+            emb_paste_state.state = 0x40000000;
+            emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
             emb_paste_update_emblem_count();
         } else {
             mem_util_set(work, 0, sizeof(MachineEmblem));
             mem_util_set(cur, 0, sizeof(MachineEmblem));
             if (saved->flags & 0x80000000) {
-                STATE.changed[STATE.emblem_index] = 1;
-                STATE.state = 0x40000000;
+                emb_paste_state.changed[emb_paste_state.emblem_index] = 1;
+                emb_paste_state.state = 0x40000000;
             } else {
-                STATE.changed[STATE.emblem_index] = 0;
-                STATE.state = 0x8000000;
+                emb_paste_state.changed[emb_paste_state.emblem_index] = 0;
+                emb_paste_state.state = 0x8000000;
             }
-            camera_setup_view_mtx((void *)&VIEW);
+            camera_setup_view_mtx((void *)&emb_paste_emblem_view);
         }
     } else {
         s16 dir;
-        MachineEmblem *e = &emb_paste_work_record.emblems[STATE.emblem_index];
+        MachineEmblem *e = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
         f32 step;
         s16 held;
         step = 0.0f;
-        held = STATE.size_hold;
+        held = emb_paste_state.size_hold;
         dir = 0;
-        if (PAD_BIT(pad_buttons[STATE.port].held.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[emb_paste_state.port].held.buttons, 10)) {
             dir = 1;
         }
-        if (PAD_BIT(pad_buttons[STATE.port].held.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[emb_paste_state.port].held.buttons, 11)) {
             dir = -1;
         }
         if (dir) {
             n = held + 1;
-            STATE.size_hold = CLAMP(n, 0, 255);
+            emb_paste_state.size_hold = CLAMP_LOW_FIRST(n, 0, 255);
         } else {
-            STATE.size_hold = 0;
+            emb_paste_state.size_hold = 0;
         }
         step += 0.0005f * dir;
-        if (STATE.size_hold >= 15) {
+        if (emb_paste_state.size_hold >= 15) {
             step += 0.002f * dir;
         }
-        if (STATE.size_hold >= 30) {
+        if (emb_paste_state.size_hold >= 30) {
             step += 0.005f * dir;
         }
-        e->size_x = CLAMP(e->size_x + step, 0.05f, 0.35f);
-        e->size_y = CLAMP(e->size_y + step, 0.05f, 0.35f);
+        e->size_x = CLAMP_LOW_FIRST(e->size_x + step, 0.05f, 0.35f);
+        e->size_y = CLAMP_LOW_FIRST(e->size_y + step, 0.05f, 0.35f);
         if (!active) {
-            MachineEmblem *out = &emb_paste_work_record.emblems[STATE.emblem_index];
-            out->rot = STATE.machine_rot;
-            out->view = VIEW.view;
-            camera_setup_view_mtx((void *)&CAM);
+            MachineEmblem *out = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
+            out->rot = emb_paste_state.machine_rot;
+            out->view = emb_paste_emblem_view.view;
+            camera_setup_view_mtx((void *)&emb_paste_camera);
         }
     }
 }
@@ -1931,13 +1906,9 @@ void emb_paste_copy_part_emblems(s16 skip_index, s16 part, MachineEmblem *src, M
     }
 }
 
-#define STATE emb_paste_state
-#define CAM emb_paste_camera
-#define VIEW emb_paste_emblem_view
-
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
+#define emb_paste_state emb_paste_state
+#define emb_paste_camera emb_paste_camera
+#define emb_paste_emblem_view emb_paste_emblem_view
 
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001BFEC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
@@ -1955,90 +1926,90 @@ void emb_paste_update_camera(void) {
     f32 rate;
     f32 speed;
 
-    stick_x = pad_axis_values[STATE.port].stickX;
-    stick_y = pad_axis_values[STATE.port].stickY;
+    stick_x = pad_axis_values[emb_paste_state.port].stickX;
+    stick_y = pad_axis_values[emb_paste_state.port].stickY;
     yaw = 0.0f;
     pitch = 0.0f;
 
     if (PPC_FABS(stick_y) >= 0.75) {
-        if (STATE.pitch_hold > 40) {
+        if (emb_paste_state.pitch_hold > 40) {
             pitch = 256.0f * stick_y;
         } else {
             pitch = 128.0f * stick_y;
         }
-        STATE.pitch_hold++;
+        emb_paste_state.pitch_hold++;
     } else {
-        STATE.pitch_hold = 0;
+        emb_paste_state.pitch_hold = 0;
     }
 
     if (PPC_FABS(stick_x) >= 0.75) {
-        if (STATE.yaw_hold > 40) {
+        if (emb_paste_state.yaw_hold > 40) {
             yaw = 512.0f * stick_x;
         } else {
             yaw = 256.0f * stick_x;
         }
-        STATE.yaw_hold++;
+        emb_paste_state.yaw_hold++;
     } else {
-        STATE.yaw_hold = 0;
+        emb_paste_state.yaw_hold = 0;
     }
 
-    STATE.machine_rot.x = CLAMP(STATE.machine_rot.x + pitch, 2048.0f, 16383.0f);
-    STATE.machine_rot.y = STATE.machine_rot.y + yaw;
+    emb_paste_state.machine_rot.x = CLAMP_LOW_FIRST(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
+    emb_paste_state.machine_rot.y = emb_paste_state.machine_rot.y + yaw;
 
-    trigger = pad_axis_values[STATE.port].triggerLeft - pad_axis_values[STATE.port].triggerRight;
+    trigger = pad_axis_values[emb_paste_state.port].triggerLeft - pad_axis_values[emb_paste_state.port].triggerRight;
     rate = 0.0f;
     if (trigger != 0.0f) {
-        s32 n = STATE.zoom_hold + 1;
-        STATE.zoom_hold = CLAMP(n, 0, 255);
+        s32 n = emb_paste_state.zoom_hold + 1;
+        emb_paste_state.zoom_hold = CLAMP_LOW_FIRST(n, 0, 255);
     } else {
-        STATE.zoom_hold = 0;
+        emb_paste_state.zoom_hold = 0;
     }
     rate += 0.1f;
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (PPC_RLWNM(STATE.state, 7, 31, 31)) {
-        CAM.view.eye.z = CLAMP(CAM.view.eye.z + trigger * rate, 4.5f, 7.0f);
-    } else if (PPC_RLWNM(STATE.state, 8, 31, 31)) {
-        CAM.view.eye.z = CLAMP(CAM.view.eye.z + trigger * rate, 4.5f, 10.0f);
+    if (PPC_RLWNM(emb_paste_state.state, 7, 31, 31)) {
+        emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 7.0f);
+    } else if (PPC_RLWNM(emb_paste_state.state, 8, 31, 31)) {
+        emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 10.0f);
     }
 
     move.z = move.y = move.x = speed = 0.0f;
-    if (PPC_FABS(pad_axis_values[STATE.port].substickX) <= 0.1f &&
-        PPC_FABS(pad_axis_values[STATE.port].substickY) <= 0.1f) {
-        STATE.pan_hold = 0;
+    if (PPC_FABS(pad_axis_values[emb_paste_state.port].substickX) <= 0.1f &&
+        PPC_FABS(pad_axis_values[emb_paste_state.port].substickY) <= 0.1f) {
+        emb_paste_state.pan_hold = 0;
     } else {
-        STATE.pan_hold++;
+        emb_paste_state.pan_hold++;
     }
-    if (STATE.pan_hold) {
-        if (STATE.pan_hold > 40) {
+    if (emb_paste_state.pan_hold) {
+        if (emb_paste_state.pan_hold > 40) {
             speed = 0.05f;
-        } else if (STATE.pan_hold > 20) {
+        } else if (emb_paste_state.pan_hold > 20) {
             speed = 0.025f;
         } else {
             speed = 0.01f;
         }
     }
-    if (PPC_FABS(pad_axis_values[STATE.port].substickX) >= 0.5) {
-        move.x = pad_axis_values[STATE.port].substickX;
+    if (PPC_FABS(pad_axis_values[emb_paste_state.port].substickX) >= 0.5) {
+        move.x = pad_axis_values[emb_paste_state.port].substickX;
     }
-    if (PPC_FABS(pad_axis_values[STATE.port].substickY) >= 0.5) {
-        move.y = pad_axis_values[STATE.port].substickY;
+    if (PPC_FABS(pad_axis_values[emb_paste_state.port].substickY) >= 0.5) {
+        move.y = pad_axis_values[emb_paste_state.port].substickY;
     }
-    psvec_scale_add(&VIEW.view.target, &move, speed, &pos);
+    psvec_scale_add(&emb_paste_emblem_view.view.target, &move, speed, &pos);
 
     mathutil_mtxA_from_identity();
-    mathutil_mtxA_rotate_y(STATE.machine_rot.y);
-    mathutil_mtxA_rotate_x(STATE.machine_rot.x);
+    mathutil_mtxA_rotate_y(emb_paste_state.machine_rot.y);
+    mathutil_mtxA_rotate_x(emb_paste_state.machine_rot.x);
     gxutil_load_pos_nrm_mtxA();
     mathutil_mtxA_tf_point(&pos, &pos);
-    emb_paste_get_part_bounds(emb_paste_car, STATE.part_index, &lo, &hi);
-    vec_set_xyz(&pos, CLAMP(pos.x, lo.x, hi.x), CLAMP(pos.y, lo.y, hi.y), CLAMP(pos.z, lo.z, hi.z));
+    emb_paste_get_part_bounds(emb_paste_car, emb_paste_state.part_index, &lo, &hi);
+    vec_set_xyz(&pos, CLAMP_LOW_FIRST(pos.x, lo.x, hi.x), CLAMP_LOW_FIRST(pos.y, lo.y, hi.y), CLAMP_LOW_FIRST(pos.z, lo.z, hi.z));
     mathutil_mtxA_rigid_inv_tf_point(&pos, &pos);
     pos.z = 0.0f;
-    mem_util_copy(&CAM.view.target, &pos, sizeof(Vec3));
-    mem_util_copy(&VIEW.view.target, &pos, sizeof(Vec3));
-    vec_set_xyz(&CAM.view.eye, pos.x, pos.y, CAM.view.eye.z);
-    vec_set_xyz(&VIEW.view.eye, pos.x, pos.y, 5.0f);
+    mem_util_copy(&emb_paste_camera.view.target, &pos, sizeof(Vec3));
+    mem_util_copy(&emb_paste_emblem_view.view.target, &pos, sizeof(Vec3));
+    vec_set_xyz(&emb_paste_camera.view.eye, pos.x, pos.y, emb_paste_camera.view.eye.z);
+    vec_set_xyz(&emb_paste_emblem_view.view.eye, pos.x, pos.y, 5.0f);
 }
 
 void emb_paste_set_event_managers(void *main_event_manager, void *draw_event_manager) {
@@ -2241,35 +2212,35 @@ void emb_paste_main(void) {
         if (emb_paste_state.state & 0x2000000) {
             s32 v = emb_paste_state.slide_timer - 1;
 
-            emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 30);
         } else if (emb_paste_state.state & 0x1000000) {
             if (emb_paste_state.prev_state & 0x2000000) {
                 s32 v = emb_paste_state.slide_timer + 1;
 
-                emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 0) ? 0 : v);
+                emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 0);
             } else {
                 s32 v = emb_paste_state.slide_timer - 1;
 
-                emb_paste_state.slide_timer = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+                emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, 0, 30);
             }
         } else if (emb_paste_state.state & 0x400000) {
             s32 v = emb_paste_state.slide_timer - 1;
 
-            emb_paste_state.slide_timer = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, 0, 30);
         } else if (!(emb_paste_state.state & 0x800000)) {
             s32 v = emb_paste_state.slide_timer + 1;
 
-            emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 30);
         }
 
         if (emb_paste_state.state & 0x40000000) {
             s32 v = emb_paste_state.confirm_timer - 1;
 
-            emb_paste_state.confirm_timer = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            emb_paste_state.confirm_timer = CLAMP_LOW_FIRST(v, 0, 10);
         } else if (emb_paste_state.state & 0x20000000) {
             s32 v = emb_paste_state.confirm_timer + 1;
 
-            emb_paste_state.confirm_timer = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            emb_paste_state.confirm_timer = CLAMP_LOW_FIRST(v, 0, 10);
         }
     }
 }

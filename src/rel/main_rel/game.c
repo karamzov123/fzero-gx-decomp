@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/light.h"
 #include "game/machine_parameters.h"
@@ -830,7 +831,6 @@ void scene_models_free(u32 index);
 
 
 /* Objects of other translation units that this file reads. */
-// pad_any_buttons: .bss size 0x18, 2 refs from game.c
 // hud_flags: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 #include "game/replay_state.h"
 extern u32 rumble_event_id;
@@ -3615,8 +3615,6 @@ static void game_keep_goal_record(CarBody *racer)
     }
 }
 
-/* the TU's .bss, addressed off one section base */
-
 void game_update_course_records(u32 race_index) {
     GamePlayer *res = &game_race_state.players[0];
     u32 time = res->race_times[race_index];
@@ -4766,7 +4764,6 @@ void game_free_sound(void* context, int reason) {
 /* fzgx:end game_free_sound */
 
 /* fzgx:begin game_free_sound_noop */
-// game_free_sound_noop: empty in retail (single blr).
 
 void game_free_sound_noop(void) {
 }
@@ -7398,8 +7395,6 @@ void game_over_init(void) {
 /* game_over_main: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
 
-#define GAME_CLAMP_UNIT(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
-
 void game_over_main(void)
 {
     FontDrawPacket packet;
@@ -7453,7 +7448,7 @@ void game_over_main(void)
         packet.color = color;
     }
     packet.flags = 10;
-    packet.alpha = GAME_CLAMP_UNIT(0.25f * ((s32)game_submode_timer - 240) / 60.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.25f * ((s32)game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 60.0f;
     SprToBuf(&packet);
 
@@ -7469,7 +7464,7 @@ void game_over_main(void)
         packet.color = color;
     }
     packet.flags = 10;
-    packet.alpha = GAME_CLAMP_UNIT(0.25f * ((s32)game_submode_timer - 240) / 60.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.25f * ((s32)game_submode_timer - 240) / 60.0f, 0.0f, 1.0f);
     packet.z = 50.0f;
     SprToBuf(&packet);
 
@@ -7478,7 +7473,7 @@ void game_over_main(void)
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.flags = 10;
-    packet.alpha = GAME_CLAMP_UNIT(0.5f * ((s32)game_submode_timer - 60) / 60.0f);
+    packet.alpha = CLAMP_LOW_FIRST(0.5f * ((s32)game_submode_timer - 60) / 60.0f, 0.0f, 1.0f);
     packet.z = 40.0f;
     SprToBuf(&packet);
 
@@ -7506,7 +7501,6 @@ void game_over_exit(void) {
 /* fzgx:end game_over_exit */
 
 /* fzgx:begin game_pilotpoint_init */
-// game_pilotpoint_init: empty in retail (single blr).
 
 void game_pilotpoint_init(void) {
 }
@@ -7523,7 +7517,6 @@ void game_pilotpoint_main(void) {
 /* fzgx:end game_pilotpoint_main */
 
 /* fzgx:begin game_pilotpoint_exit */
-// game_pilotpoint_exit: empty in retail (single blr).
 
 void game_pilotpoint_exit(void) {
 }

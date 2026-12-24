@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -316,7 +317,6 @@ void burner_flame_init(BurnerObj *obj) {
     mathutil_mtxA_tf_point(&obj->pos, &obj->worldPos);
 }
 
-// burner_flame_remove: empty in retail (single blr).
 void burner_flame_remove(void) {
 }
 
@@ -457,7 +457,7 @@ void burner_flame_update(BurnerObj *obj) {
     goal_strength = p->engine_speed;
     if (mode_current != MD_WINNING) {
         v = p->accel;
-        accel = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
+        accel = CLAMP_LOW_FIRST(v, 0.0, 1.0);
         goal_strength = (goal_strength * accel);
     }
     if (p->restart_timer != 0) {
@@ -673,7 +673,7 @@ static inline void burner_limit_max(f32 *v, f32 hi) {
 }
 
 static inline f32 burner_clamp(f32 v, f32 lo, f32 hi) {
-    return v < lo ? lo : (v > hi ? hi : v);
+    return CLAMP_LOW_FIRST(v, lo, hi);
 }
 
 void burner_flame_draw_node(BurnerDrawNode *event) {
@@ -1027,7 +1027,6 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
     }
 }
 
-// burner_flame_noop: empty in retail (single blr).
 void burner_flame_noop(void) {
 }
 

@@ -657,9 +657,6 @@ void driver_update_torso(Driver *driver, CarBody *veh)
     mathutil_mtxA_to_mtx(driver->joints[1]);
 }
 
-/* The TU's shared literal pool (lbl_1_rodata_4A28 .. +0x58) in retail order, so the
- * function's own literals dedupe onto retail's displacements. */
-
 void driver_update_head(Driver *driver, CarBody *veh) {
     mathutil_mtxA_push();
     if (veh == NULL) {

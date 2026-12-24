@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/game_progress.h"
 #include "dol/mem_util.h"
@@ -679,7 +680,7 @@ s32 ranking_load_course(s32 value) {
 extern void game_get_race_state(RaceState *);
 
 static inline s32 ranking_clamp_count(s32 n) {
-    return n < 0 ? 0 : (n > 10 ? 10 : n);
+    return CLAMP_LOW_FIRST(n, 0, 10);
 }
 
 static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntry *dst) {
@@ -994,7 +995,6 @@ void ac_setup_main(void) {
     sound_mode_main();
 }
 
-// ac_setup_draw: empty in retail (single blr).
 void ac_setup_draw(void) {
 }
 
@@ -1002,27 +1002,21 @@ void ac_setup_exit(void) {
     sound_mode_exit();
 }
 
-// ac_setup_motor_init: empty in retail (single blr).
 void ac_setup_motor_init(void) {
 }
 
-// ac_setup_motor_main: empty in retail (single blr).
 void ac_setup_motor_main(void) {
 }
 
-// ac_setup_motor_exit: empty in retail (single blr).
 void ac_setup_motor_exit(void) {
 }
 
-// ac_setup_com_init: empty in retail (single blr).
 void ac_setup_com_init(void) {
 }
 
-// ac_setup_com_main: empty in retail (single blr).
 void ac_setup_com_main(void) {
 }
 
-// ac_setup_com_exit: empty in retail (single blr).
 void ac_setup_com_exit(void) {
 }
 
@@ -1030,35 +1024,27 @@ void ac_setup_magcard_init(void) {
     ac_setup_magcard_state[0] = 0;
 }
 
-// ac_setup_magcard_main: empty in retail (single blr).
 void ac_setup_magcard_main(void) {
 }
 
-// ac_setup_magcard_exit: empty in retail (single blr).
 void ac_setup_magcard_exit(void) {
 }
 
-// ac_setup_dimmclear_init: empty in retail (single blr).
 void ac_setup_dimmclear_init(void) {
 }
 
-// ac_setup_dimmclear_main: empty in retail (single blr).
 void ac_setup_dimmclear_main(void) {
 }
 
-// ac_setup_dimmclear_exit: empty in retail (single blr).
 void ac_setup_dimmclear_exit(void) {
 }
 
-// ac_setup_calibration_init: empty in retail (single blr).
 void ac_setup_calibration_init(void) {
 }
 
-// ac_setup_calibration_main: empty in retail (single blr).
 void ac_setup_calibration_main(void) {
 }
 
-// ac_setup_calibration_exit: empty in retail (single blr).
 void ac_setup_calibration_exit(void) {
 }
 

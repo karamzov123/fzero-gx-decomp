@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "rel/main_rel/globals.h"
 #include "types.h"
 #include "game/movie_display.h"
@@ -93477,7 +93478,6 @@ InterviewScript interview_intro_scripts_novice_standard_fear = IV_SCRIPT("\\p0\\
 InterviewScript interview_intro_scripts_expert_master_fear = IV_SCRIPT("\\p0\\t1\\l\\s1.0F-ZERO TV\202\252\226\275[\202\242\202\314\202\277]\202\252\202\257\202\314\203C\203\223\203^\203r\203\205\201[\202\360\202\250\221\227[\202\250\202\255]\202\350\202\267\202\351\202\274\n\\p0\\t400\\l\\s1.0\203`\203\203\203\223\203s\203I\203\223\202\267\202\334\202\310\202\242\202\257\202\307\\t460\203C\201A\203C\203\223\203^\203r\203\205\201[\202\242\202\242\202\251\202\310\201c\n");
 #endif
 
-// interview_menu_exit: empty in retail (single blr).
 void interview_menu_exit(void) {
 }
 
@@ -93758,7 +93758,6 @@ void interview_update_question_menu(void) {
 
 extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
-#define INTERVIEW_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 void interview_draw_question_menu(void) {
     FontDrawPacket packet;
@@ -93776,7 +93775,7 @@ void interview_draw_question_menu(void) {
     if (interview_question_menu_alpha == 0.0f) {
         return;
     }
-    fade = INTERVIEW_CLAMP(10.0 * (interview_question_menu_alpha - 0.9), 0.0, 1.0);
+    fade = CLAMP_LOW_FIRST(10.0 * (interview_question_menu_alpha - 0.9), 0.0, 1.0);
     font_reset();
     font_enable_shadow();
     font_set_z(0.0006f);
@@ -94682,7 +94681,6 @@ void interview_init_stage(void) {
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the interview_init_stage and interview_load_car string literals; no reader found. */
 u32 interview_unused_u32_sixteen = 0x10;
 
-// interview_update_stage: empty in retail (single blr).
 void interview_update_stage(void) {
 }
 
@@ -94827,7 +94825,6 @@ void interview_load_car(void) {
  * STRIPPED-FUNCTION STAND-IN, not original code: layout stub (stripped by the link, strip_allow.txt): creates 9.0f, 0.04f and 1.04f at .rodata 0x200 */
 static void interview_layout_rodata_floats(f32 *f) { f[0] = 9.0f; f[1] = 0.04f; f[2] = 1.04f; }
 
-// interview_update_car: empty in retail (single blr).
 void interview_update_car(void) {
 }
 
@@ -95843,7 +95840,6 @@ void mot_light_calc(void) {
     light_set_mask(1);
 }
 
-// mot_light_disp: empty in retail (single blr).
 void mot_light_disp(void) {
 }
 
@@ -96096,7 +96092,7 @@ void interview_calc_camera(InterviewCamera *state) {
             state->blend_speed += step;
         }
         state->blend += state->blend_speed;
-        state->blend = ((state->blend < (0.0f)) ? (0.0f) : ((state->blend > (1.0f)) ? (1.0f) : state->blend));
+        state->blend = CLAMP_LOW_FIRST(state->blend, 0.0f, 1.0f);
         t = state->blend;
         mathutil_vec_lerp(&from.eye, &to.eye, &state->eye, t);
         mathutil_vec_lerp(&from.target, &to.target, &state->target, t);
@@ -96160,8 +96156,6 @@ static inline f32 interview_clampf(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
-#define IV_CLAMP(v, lo, hi) (((v) < (lo)) ? (lo) : (((v) > (hi)) ? (hi) : (v)))
-
 /* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
  * result is (start + frames - now) / frames. Six fades of interview_draw_hud use it (1.0f - ratio fades in, ratio fades out). */
 #define interview_get_fade_remaining(start, frames) ((f32)((start) + (frames) - interview_end_timer) / (frames))
@@ -96182,9 +96176,9 @@ void interview_draw_hud(void) {
         interview_draw_subtitle_window(320.0f, 373.0f, 640.0f, 67.0f);
     }
     if (interview_end_timer >= iv_time(&interview_timeline.next_time_frame)) {
-        next_time_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.next_time_frame), 120)), 0.0f, 1.0f);
+        next_time_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.next_time_frame), 120)), 0.0f, 1.0f);
         if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
-            next_time_alpha = IV_CLAMP(interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30), 0.0f, 1.0f);
+            next_time_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30), 0.0f, 1.0f);
         }
         interview_draw_next_time(next_time_alpha);
 #if VERSION == VERSION_JPN
@@ -96192,9 +96186,9 @@ void interview_draw_hud(void) {
 #endif
     }
     if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
-        thanks_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30)), 0.0f, 1.0f);
+        thanks_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30)), 0.0f, 1.0f);
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_frame) && (interview_diamond_cup_new != 0 || interview_master_class_new != 0)) {
-            thanks_alpha = IV_CLAMP(interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30), 0.0f, 1.0f);
+            thanks_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30), 0.0f, 1.0f);
         }
         interview_draw_thanks(thanks_alpha);
     } else {
@@ -96205,10 +96199,10 @@ void interview_draw_hud(void) {
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_end_frame)) {
             interview_unlock_notice_pending = 0;
         } else {
-            interview_diamond_cup_notice_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
+            interview_diamond_cup_notice_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
-            interview_diamond_cup_notice_alpha = IV_CLAMP(interview_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
+            interview_diamond_cup_notice_alpha = CLAMP_LOW_FIRST(interview_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
         }
         interview_draw_diamond_cup_notice(interview_diamond_cup_notice_alpha);
     }
@@ -96217,10 +96211,10 @@ void interview_draw_hud(void) {
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_end_frame)) {
             interview_unlock_notice_pending = 0;
         } else {
-            interview_master_class_notice_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
+            interview_master_class_notice_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
-            interview_master_class_notice_alpha = IV_CLAMP(interview_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
+            interview_master_class_notice_alpha = CLAMP_LOW_FIRST(interview_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
         }
         interview_draw_master_class_notice(interview_master_class_notice_alpha);
     }

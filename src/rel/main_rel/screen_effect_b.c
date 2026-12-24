@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "game/fog_channel.h"
 #include "game/mode.h"
 #include "types.h"
@@ -321,10 +322,6 @@ static u32 stage_pad_0;
 #include "game/main_rel/car_types.h"
 /* game/vec3.h: inlined above */
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
-
 static inline int stage_is_fog_view(u32 channel, s32 *out_channel) {
     u32 count = camera_get_view_count();
     *out_channel = channel;
@@ -496,8 +493,8 @@ void StageDisp(void) {
                     mathutil_mtxA_rotate_y(inst->rot_y);
                     mathutil_mtxA_rotate_x(inst->rot_x);
                     mathutil_mtxA_scale(&inst->scale);
-                    max_xy=inst->scale.x>inst->scale.y?inst->scale.x:inst->scale.y;
-                    scale_factor=inst->scale.z>max_xy?inst->scale.z:max_xy;
+                    max_xy=MAX(inst->scale.x, inst->scale.y);
+                    scale_factor=MAX(inst->scale.z, max_xy);
                     objput_set_cull_radius_scale(scale_factor);
                     {uintptr_t inst_model=stage_select_lod_model(inst->models, 0, 0, scale_factor);
                     if(inst_model) objput_draw_model_immediate_culled_mtxA((ScreenEffectModelView *)inst_model);}
@@ -755,10 +752,6 @@ void stage_init_objects(void) {
 
 
 
-
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 
@@ -1363,45 +1356,14 @@ typedef struct {
     u8 pad_A[0x2];
 } StageState;
 
-// screen_effect_image_formats: .data size 0x58, 9 refs from screen_effect.c
-
-// lbl_1_bss_6D600: .bss size 0x20, 6 refs from screen_effect.c
 /* Non-owning section view; the original member objects keep their definitions. */
 
-// screen_effect_str_screen_effect_c: .data size 0x44, 6 refs from screen_effect.c (own data block)
-
-// screen_effect_str_non: .data size 0x4, 5 refs from screen_effect.c (own data block)
-
-// light_max_objects: .bss size 0x18, 5 refs from screen_effect.c
-
-// screen_effect_mode_images: .data size 0x108, 5 refs from screen_effect.c
-
-
-// stage_model_archive: .bss size 0x4, 4 refs from screen_effect.c
-
-// main_float_max: .data size 0x4, 3 refs from screen_effect.c
-
-// lbl_1_bss_6D778: .bss size 0x30, 3 refs from screen_effect.c
 typedef struct {
     u8 pad_0[0x18];
     u16 textureCount;  // 2 loads, 0 stores
     u8 pad_1A[0xA];
     u8 *textureObjects;  // 2 loads, 0 stores
 } CourseMapModel;
-
-// screen_effect_noise_type: .bss size 0x4, 3 refs from screen_effect.c
-
-// screen_effect_heap: .bss size 0x4, 2 refs from screen_effect.c
-
-// screen_effect_prev_heap: .bss size 0x4, 2 refs from screen_effect.c
-
-// light_scene_def_null: .data size 0x34, 2 refs from screen_effect.c (own data block)
-
-// screen_effect_str_draw_quad_st_wrong: .data size 0x24, 2 refs from screen_effect.c (own data block)
-
-// stage_texture_list: .bss size 0x4, 2 refs from screen_effect.c
-
-// stage_course_map_cameras: .data size 0x508, 1 refs from screen_effect.c (own data block)
 
 #endif  // REL_MAIN_REL_SCREEN_EFFECT_H
 
@@ -1419,7 +1381,7 @@ static void stage_calc_select_bounds(void) {
     for (i = 0; i < (s32)stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
         if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
-            radius = model->radius > radius ? model->radius : radius;
+            radius = MAX(model->radius, radius);
             count++;
             psvec_add(sum, &model->center, sum);
         }
@@ -1580,9 +1542,6 @@ void stage_unload_select(void) {
     stage_state.course_id = -1;
 }
 
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 #include "game/scene_work.h"

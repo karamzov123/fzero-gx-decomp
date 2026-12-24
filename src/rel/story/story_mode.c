@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "rel/story/story_trigger.h"
 #include "game/race_state.h"
@@ -4558,7 +4559,6 @@ void story_mode_start_main(void) {
 /* fzgx:end story_mode_start_main */
 
 /* fzgx:begin story_mode_start_exit */
-// story_mode_start_exit: empty in retail (single blr).
 void story_mode_start_exit(void) {
 }
 /* fzgx:end story_mode_start_exit */
@@ -4790,7 +4790,7 @@ void story_mode_sel_scn_exit(void) {
     sprintf(buf, "stage/selst%02d.gma.lz", story_mode_chapter->course);
     load_queue_file(buf, 1);
     n = story_mode_chapter->course - 0x24;
-    index = n < 0 ? 0 : (n > 9 ? 9 : n);
+    index = CLAMP_LOW_FIRST(n, 0, 9);
     bitmap_preload(story_mode_mini_stage_bitmaps[index]);
     sound_scene_end();
 }
@@ -4839,7 +4839,6 @@ void story_mode_opening_main(void) {
 /* fzgx:end story_mode_opening_main */
 
 /* fzgx:begin story_mode_opening_exit */
-// story_mode_opening_exit: empty in retail (single blr).
 void story_mode_opening_exit(void) {
 }
 /* fzgx:end story_mode_opening_exit */
@@ -4869,7 +4868,7 @@ void story_mode_mission_init(void) {
     bitmap_load(0x9A);
     bitmap_load(0x9B);
     n = story_mode_chapter->course - 0x24;
-    index = n < 0 ? 0 : (n > 9 ? 9 : n);
+    index = CLAMP_LOW_FIRST(n, 0, 9);
     bitmap_load(story_mode_mini_stage_bitmaps[index]);
     load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
     scene_models_load(SCENE_MODELS_SEL);
@@ -4951,7 +4950,7 @@ void story_mode_mission_exit(void) {
     sels_exit_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage);
     scene_models_free(SCENE_MODELS_SEL);
     n = story_mode_chapter->course - 0x24;
-    index = n < 0 ? 0 : (n > 9 ? 9 : n);
+    index = CLAMP_LOW_FIRST(n, 0, 9);
     bitmap_free(story_mode_mini_stage_bitmaps[index]);
     bitmap_free(0x9B);
     bitmap_free(0x9A);
@@ -4976,7 +4975,6 @@ void story_mode_car_setting_main(void) {
 /* fzgx:end story_mode_car_setting_main */
 
 /* fzgx:begin story_mode_car_setting_exit */
-// story_mode_car_setting_exit: empty in retail (single blr).
 void story_mode_car_setting_exit(void) {
 }
 /* fzgx:end story_mode_car_setting_exit */
@@ -5013,19 +5011,16 @@ void story_mode_race_start_init(void) {
 /* fzgx:end story_mode_race_start_init */
 
 /* fzgx:begin story_mode_race_start_main */
-// story_mode_race_start_main: empty in retail (single blr).
 void story_mode_race_start_main(void) {
 }
 /* fzgx:end story_mode_race_start_main */
 
 /* fzgx:begin story_mode_race_start_exit */
-// story_mode_race_start_exit: empty in retail (single blr).
 void story_mode_race_start_exit(void) {
 }
 /* fzgx:end story_mode_race_start_exit */
 
 /* fzgx:begin story_mode_race_init */
-// story_mode_race_init: empty in retail (single blr).
 void story_mode_race_init(void) {
 }
 /* fzgx:end story_mode_race_init */
@@ -5049,7 +5044,6 @@ void story_mode_race_main(void) {
 /* fzgx:end story_mode_race_main */
 
 /* fzgx:begin story_mode_race_exit */
-// story_mode_race_exit: empty in retail (single blr).
 void story_mode_race_exit(void) {
 }
 /* fzgx:end story_mode_race_exit */
@@ -5084,7 +5078,6 @@ void story_mode_race_result_main(void) {
 /* fzgx:end story_mode_race_result_main */
 
 /* fzgx:begin story_mode_race_result_exit */
-// story_mode_race_result_exit: empty in retail (single blr).
 void story_mode_race_result_exit(void) {
 }
 /* fzgx:end story_mode_race_result_exit */
@@ -5233,13 +5226,11 @@ void story_mode_movie_init(void) {
 /* fzgx:end story_mode_movie_init */
 
 /* fzgx:begin story_mode_movie_main */
-// story_mode_movie_main: empty in retail (single blr).
 void story_mode_movie_main(void) {
 }
 /* fzgx:end story_mode_movie_main */
 
 /* fzgx:begin story_mode_movie_exit */
-// story_mode_movie_exit: empty in retail (single blr).
 void story_mode_movie_exit(void) {
 }
 /* fzgx:end story_mode_movie_exit */
@@ -5304,13 +5295,11 @@ void story_mode_ending_init(void) {
 /* fzgx:end story_mode_ending_init */
 
 /* fzgx:begin story_mode_ending_main */
-// story_mode_ending_main: empty in retail (single blr).
 void story_mode_ending_main(void) {
 }
 /* fzgx:end story_mode_ending_main */
 
 /* fzgx:begin story_mode_ending_exit */
-// story_mode_ending_exit: empty in retail (single blr).
 void story_mode_ending_exit(void) {
 }
 /* fzgx:end story_mode_ending_exit */
@@ -5322,19 +5311,16 @@ void story_mode_aft_ending_init(void) {
 /* fzgx:end story_mode_aft_ending_init */
 
 /* fzgx:begin story_mode_aft_ending_main */
-// story_mode_aft_ending_main: empty in retail (single blr).
 void story_mode_aft_ending_main(void) {
 }
 /* fzgx:end story_mode_aft_ending_main */
 
 /* fzgx:begin story_mode_aft_ending_exit */
-// story_mode_aft_ending_exit: empty in retail (single blr).
 void story_mode_aft_ending_exit(void) {
 }
 /* fzgx:end story_mode_aft_ending_exit */
 
 /* fzgx:begin story_mode_gameover_init */
-// story_mode_gameover_init: empty in retail (single blr).
 void story_mode_gameover_init(void) {
 }
 /* fzgx:end story_mode_gameover_init */
@@ -5346,7 +5332,6 @@ void story_mode_gameover_main(void) {
 /* fzgx:end story_mode_gameover_main */
 
 /* fzgx:begin story_mode_gameover_exit */
-// story_mode_gameover_exit: empty in retail (single blr).
 void story_mode_gameover_exit(void) {
 }
 /* fzgx:end story_mode_gameover_exit */
@@ -5406,7 +5391,6 @@ s32 story_mode_game_race_start_init(RaceState *race) {
 /* fzgx:end story_mode_game_race_start_init */
 
 /* fzgx:begin story_mode_game_race_start_main */
-// story_mode_game_race_start_main: returns a constant.
 s32 story_mode_game_race_start_main(void) {
     return 0;
 }

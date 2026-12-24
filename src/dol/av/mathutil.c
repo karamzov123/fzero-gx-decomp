@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
@@ -513,8 +514,8 @@ static s32 host_atan_ratio(f32 r) {
 
 /* atan2(y, x) as a 16-bit angle. The infinite cases follow retail, which mixes up two quadrants. */
 s32 mathutil_atan2(f32 y, f32 x) {
-    f32 ay = y < 0.0f ? -y : y;
-    f32 ax = x < 0.0f ? -x : x;
+    f32 ay = ABS(y);
+    f32 ax = ABS(x);
     s32 differ = (y < 0.0f) != (x < 0.0f);
     s32 a;
 
@@ -533,7 +534,7 @@ s32 mathutil_atan2(f32 y, f32 x) {
 
 /* atan(x) as a 16-bit angle. */
 s16 mathutil_atan(f32 x) {
-    f32 ax = x < 0.0f ? -x : x;
+    f32 ax = ABS(x);
     s32 a;
 
     if (x != x || x == 0.0f) return 0;

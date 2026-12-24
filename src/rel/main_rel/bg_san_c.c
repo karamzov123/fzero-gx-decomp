@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "version.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
@@ -24,7 +25,6 @@ extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
 extern void bg_por_draw_ship_trails(void *, f32);
 
-// bg_por_load: empty in retail (single blr).
 void bg_por_load(void) {
 }
 
@@ -78,7 +78,6 @@ void bg_por_update(void) {
     bg_por_update_ship_trails(work);
 }
 
-// bg_por_exit: empty in retail (single blr).
 void bg_por_exit(void) {
 }
 
@@ -104,7 +103,6 @@ void bg_por_draw(void) {
     }
 }
 
-// bg_por_noop: empty in retail (single blr).
 void bg_por_noop(void) {
 }
 
@@ -402,7 +400,6 @@ extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern u32 GXGetTexObjData(void *);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-/* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
 void bg_por_draw_ship_trails(void *node, f32 unused_value) {
     BgPorTrailVec mid;
     BgPorTrailVec b;
@@ -694,14 +691,11 @@ f32 bg_por_nearest_view_dist(Vec3 *pos) {
     best = mathutil_sqrt(distance_squared(pos, &point));
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, &point);
-        best = best < mathutil_sqrt(distance_squared(pos, &point))
-                   ? best
-                   : mathutil_sqrt(distance_squared(pos, &point));
+        best = MIN(best, mathutil_sqrt(distance_squared(pos, &point)));
     }
     return best;
 }
 
-// bg_por_register_model: returns a constant.
 s32 bg_por_register_model(u32 kind, void *model) {
     return 0;
 }

@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "game/rob_motion.h"
 #include "game/machine_parameters.h"
 #include "game/machine_record.h"
@@ -778,7 +779,6 @@ void pilotpoint_prepare_main(void) {
 /* fzgx:end pilotpoint_prepare_main */
 
 /* fzgx:begin pilotpoint_prepare_exit */
-// pilotpoint_prepare_exit: empty in retail (single blr).
 void pilotpoint_prepare_exit(void) {
 }
 /* fzgx:end pilotpoint_prepare_exit */
@@ -946,9 +946,7 @@ void pilotpoint_result_point_init(void) {
 /* fzgx:begin pilotpoint_result_point_main */
 /* fade-in of a rank banner from its countdown: (t - 18) / 18, clamped to [0, 1] */
 
-#define PP_FADE(t) PP_CLAMP((f32)((t) - 18.0) / 18.0)
-
-#define PP_CLAMP(v) ((v) < 0.0 ? 0.0 : ((v) > 1.0 ? 1.0 : (v)))
+#define PP_FADE(t) CLAMP_LOW_FIRST((f32)((t) - 18.0) / 18.0, 0.0, 1.0)
 
 /* Pilot-point result screen, one frame: the frame grid, the pilot name and rank banners, then the
  * score rows counting up into the total (11), which then drains into the banked points (12). */
@@ -1383,8 +1381,6 @@ void pilotpoint_result_point_main(void) {
 
 /* fzgx:begin pilotpoint_result_point_exit */
 s32 pilotpoint_garage_confirm_pressed = 0;
-
-// pilotpoint_result_point_exit: empty in retail (single blr).
 
 void pilotpoint_result_point_exit(void) {
 }
@@ -3046,8 +3042,6 @@ static void pilotpoint_draw_machine_view(void) {
     }
 }
 
-#define clamp01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
-
 /* Per-screen-mode layout (title bar edge width, text scale) and the
  * fade-in / fade-out alphas for the title bar and the headline text. */
 
@@ -3062,16 +3056,15 @@ static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 
     }
     if (pilotpoint_garage_intro_shown != 0) {
         
-        *box_scale = clamp01(pilotpoint_garage_intro_timer / 10.0f);
-        *textAlpha = clamp01((pilotpoint_garage_intro_timer - 10.0f) / 20.0f);
+        *box_scale = CLAMP_LOW_FIRST(pilotpoint_garage_intro_timer / 10.0f, 0.0f, 1.0f);
+        *textAlpha = CLAMP_LOW_FIRST((pilotpoint_garage_intro_timer - 10.0f) / 20.0f, 0.0f, 1.0f);
     } else {
         
-        *box_scale = 1.0f - clamp01((pilotpoint_garage_intro_timer - 10.0f) / 20.0f);
-        *textAlpha = 1.0f - clamp01(pilotpoint_garage_intro_timer / 10.0f);
+        *box_scale = 1.0f - CLAMP_LOW_FIRST((pilotpoint_garage_intro_timer - 10.0f) / 20.0f, 0.0f, 1.0f);
+        *textAlpha = 1.0f - CLAMP_LOW_FIRST(pilotpoint_garage_intro_timer / 10.0f, 0.0f, 1.0f);
     }
 }
 
-#define PP_MAX(a, b) ((a) > (b) ? (a) : (b))
 void pilotpoint_garage_disp(void) {
     f32 text_alpha;
     f32 box_scale;
@@ -3088,10 +3081,10 @@ void pilotpoint_garage_disp(void) {
         packet.y = 240.0f;
         packet.z = 0.01f;
         packet.flags = 10;
-        sprite_draw_nine_slice(&packet, PP_MAX(box_width * box_scale, 8.001f), PP_MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
+        sprite_draw_nine_slice(&packet, MAX(box_width * box_scale, 8.001f), MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
         packet.z = 0.02f;
         packet.alpha = 0.5f;
-        sprite_draw_nine_slice(&packet, PP_MAX(box_width * box_scale, 8.001f), PP_MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
+        sprite_draw_nine_slice(&packet, MAX(box_width * box_scale, 8.001f), MAX(100.0f * box_scale, 8.001f), 8.0f, 8.0f);
     }
     if (0.0f != text_alpha) {
         font_reset();
@@ -4225,7 +4218,6 @@ void pilotpoint_password_main(void) {
 /* fzgx:end pilotpoint_password_main */
 
 /* fzgx:begin pilotpoint_password_exit */
-// pilotpoint_password_exit: empty in retail (single blr).
 
 void pilotpoint_password_exit(void) {
 }
@@ -4332,7 +4324,7 @@ void pilotpoint_draw_password(void) {
     pkt = sprite_default_packet;
     pkt.image = 0x9106;
     sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
-    i = car < 0 ? 0 : (car > 41 ? 41 : car);
+    i = CLAMP_LOW_FIRST(car, 0, 41);
     sprite_set_cell(&pkt, pkt.image, i % 6, i / 6);
     pkt.x = 286.0f - dx;
     pkt.y = 217.0f;
@@ -4544,7 +4536,6 @@ void pilotpoint_gameover_main(void) {
 /* fzgx:begin pilotpoint_gameover_exit */
 
 
-// pilotpoint_gameover_exit: empty in retail (single blr).
 void pilotpoint_gameover_exit(void) {
 }
 /* fzgx:end pilotpoint_gameover_exit */
@@ -4594,7 +4585,6 @@ void pilotpoint_dest_main(void) {
 /* fzgx:end pilotpoint_dest_main */
 
 /* fzgx:begin pilotpoint_dest_exit */
-// pilotpoint_dest_exit: empty in retail (single blr).
 
 void pilotpoint_dest_exit(void) {
 }
@@ -4804,7 +4794,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
 
             fade = frames_left - 204.0;
             fade /= 18.0;
-            t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
+            t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
             pkt.flags = 10;
             square = 1.0f - t;
             square = square * square;
@@ -4867,7 +4857,7 @@ void pilotpoint_draw_points_reached(s32 frames_left) {
             f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
-            t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
+            t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
             {
                 f32 square = 1.0f - t;
                 f32 scale;
@@ -4935,7 +4925,7 @@ void pilotpoint_draw_pilot_title_promoted(s32 frames_left) {
             f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
-            t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
+            t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
             {
                 f32 square = 1.0f - t;
                 f32 scale;
@@ -5004,7 +4994,7 @@ void pilotpoint_draw_pilot_title_up(s32 frames_left) {
             f32 fade = frames_left - 204.0;
 
             fade /= 18.0;
-            t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
+            t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
             {
                 f32 square = 1.0f - t;
                 f32 scale;
@@ -5040,8 +5030,6 @@ char *pilotpoint_card_renew_texts_2[6] = {"your F-ZERO LICENSE CARD when you pla
 char *pilotpoint_take_cards_texts[6] = {"Please take your cards.\n", "", "", "", "", "\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
 char *pilotpoint_take_memcard_texts[6] = {"Please take your Memory Card.\n", "", "", "", "", "\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
 char *pilotpoint_take_license_card_texts[6] = {"Please take your F-ZERO LICENSE CARD.\n", "", "", "", "", "\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x96Y\x82\xEA\x82\xB8\x82\xC9\x82\xA8\x8E\x9D\x82\xBF\x8B" "A\x82\xE8\x82\xAD\x82\xBE\x82\xB3\x82\xA2\n"};
-
-// pilotpoint_result_noop: empty in retail (single blr).
 
 void pilotpoint_result_noop(void) {
 }

@@ -4085,7 +4085,6 @@ void profile_mode_draw(void) {
 
 /* --- rel/profile/profile_init_noop.c --- */
 
-// profile_init_noop: empty in retail (single blr).
 void profile_init_noop(void) {
 }
 

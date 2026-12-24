@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx/GXFunc.h"
@@ -1673,7 +1674,6 @@ void screen_effect_free(ScreenEffect *effect) {
     screen_effect_image_noop();
 }
 
-// screen_effect_image_noop: empty in retail (single blr).
 void screen_effect_image_noop(void) {
 }
 
@@ -1809,8 +1809,6 @@ void screen_effect_load_noise_mtx(void) {
 
 extern u32 screen_effect_noise_type;
 char screen_effect_str_noise_update[] = "Error!:noise_update";
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 void noise_update(ScreenEffect *work) {
     u16 shift;
     s32 i;
@@ -1866,8 +1864,8 @@ void noise_update(ScreenEffect *work) {
                 break;
             }
             case 4: {
-                s8 t = CLAMP((320.0f - x) / 4.0f, -128.0f, 127.0f);
-                dx = CLAMP(t * (30 - work->frame) * (0.3 + 0.2f * PPC_ABS(y % 16 - 8)), -128.0, 127.0);
+                s8 t = CLAMP_LOW_FIRST((320.0f - x) / 4.0f, -128.0f, 127.0f);
+                dx = CLAMP_LOW_FIRST(t * (30 - work->frame) * (0.3 + 0.2f * PPC_ABS(y % 16 - 8)), -128.0, 127.0);
                 dy = 0;
                 break;
             }
@@ -1877,9 +1875,9 @@ void noise_update(ScreenEffect *work) {
                 s16 cy = size / 2 + size * (y / size);
                 s32 tx;
                 s32 ty;
-                if (cx - x < -128) tx = -128; else tx = (cx - x > 127) ? 127 : cx - x;
+                if (cx - x < -128) tx = -128; else tx = MIN(127, cx - x);
                 dx = tx;
-                if (cy - y < -128) ty = -128; else ty = (cy - y > 127) ? 127 : cy - y;
+                if (cy - y < -128) ty = -128; else ty = MIN(127, cy - y);
                 dy = ty;
                 break;
             }

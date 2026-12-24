@@ -775,17 +775,14 @@ void error_disp_init(void) {
 }
 
 
-// error_disp_main: empty in retail (single blr).
 void error_disp_main(void) {
 }
 
 
-// error_disp_exit: empty in retail (single blr).
 void error_disp_exit(void) {
 }
 
 
-// error_disp_draw: empty in retail (single blr).
 void error_disp_draw(void) {
 }
 

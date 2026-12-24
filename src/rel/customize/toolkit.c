@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mem_util.h"
@@ -182,10 +183,7 @@ Toolkit toolkit_state;
 u8 *toolkit_work_canvas; /* a second canvas, for the rotations and the memory card */
 u8 toolkit_memcard_idle[8];
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-#define TOOLKIT toolkit_state
-#define TOOLS toolkit_tools
-#define PAD pad_buttons[TOOLKIT.port]
+#define PAD pad_buttons[toolkit_state.port]
 
 static inline void toolkit_reset(Toolkit *toolkit) {
     toolkit->mode = 0x80000000;
@@ -202,8 +200,8 @@ static inline void toolkit_reset(Toolkit *toolkit) {
 }
 
 void toolkit_init(void) {
-    toolkit_reset(&TOOLKIT);
-    TOOLKIT.port = 0;
+    toolkit_reset(&toolkit_state);
+    toolkit_state.port = 0;
     toolkit_work_canvas = alloc_from_heap(__OSCurrHeap, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
     toolkit_memcard_idle[0] = 1;
 }
@@ -217,7 +215,7 @@ void toolkit_update(void) {
     editor = emblem_maker_get_editor();
     tool = toolkit_get_tool();
     editor->tool = tool;
-    if (TOOLKIT.mode & 0x20000000) {
+    if (toolkit_state.mode & 0x20000000) {
         return;
     }
     switch (tool) {
@@ -234,10 +232,10 @@ void toolkit_update(void) {
 
     if (PAD_BIT(PAD.pressed.buttons, 8)) {
         sound_se_play(0xA9150400);
-        id = TOOLS[TOOLKIT.cursor].id;
-        TOOLKIT.tool = id;
+        id = toolkit_tools[toolkit_state.cursor].id;
+        toolkit_state.tool = id;
         if (id == 6) {
-            toolkit_tool_funcs[TOOLKIT.cursor](editor);
+            toolkit_tool_funcs[toolkit_state.cursor](editor);
             return;
         }
         if (id == 11 || id == 12 || id == 14 || id == 15 || id == 16 || id == 17 || id == 13) {
@@ -253,35 +251,35 @@ void toolkit_update(void) {
     } else if (PAD_BIT(PAD.pressed.buttons, 9)) {
         sound_se_play(0xA9150500);
         toolkit_set_selecting2();
-        TOOLKIT.flags |= 0x40000000;
+        toolkit_state.flags |= 0x40000000;
         editor->flags |= 0x10000000;
-        TOOLKIT.yes = 0;
-        TOOLKIT.tool = 17;
+        toolkit_state.yes = 0;
+        toolkit_state.tool = 17;
         return;
     }
 
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
-        if (TOOLKIT.cursor % 3 != 0) {
-            TOOLKIT.cursor--;
+        if (toolkit_state.cursor % 3 != 0) {
+            toolkit_state.cursor--;
             sound_se_play(0xA9150600);
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
-        if (TOOLKIT.cursor % 3 < 2) {
+        if (toolkit_state.cursor % 3 < 2) {
             sound_se_play(0xA9150600);
-            TOOLKIT.cursor++;
+            toolkit_state.cursor++;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 3) || PAD_BIT(PAD.repeat.analog, 3)) {
-        if (TOOLKIT.cursor - 3 >= 0) {
+        if (toolkit_state.cursor - 3 >= 0) {
             sound_se_play(0xA9150600);
-            TOOLKIT.cursor -= 3;
+            toolkit_state.cursor -= 3;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 2) || PAD_BIT(PAD.repeat.analog, 2)) {
-        if (TOOLKIT.cursor + 3 < 18) {
+        if (toolkit_state.cursor + 3 < 18) {
             sound_se_play(0xA9150600);
-            TOOLKIT.cursor += 3;
+            toolkit_state.cursor += 3;
         }
     }
 }
@@ -289,11 +287,11 @@ void toolkit_update(void) {
 /* the YES / NO line of a question */
 #if VERSION == VERSION_PAL
 void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language);
-#define DRAW_YES_NO() toolkit_draw_yes_no(&TOOLKIT, 0.8f, 0.8f, main_language)
+#define DRAW_YES_NO() toolkit_draw_yes_no(&toolkit_state, 0.8f, 0.8f, main_language)
 #else
 #define DRAW_YES_NO()                                                                                     \
-    font_printf("%s%s%s   %s%s%s\n", TOOLKIT.yes ? "/bcfff200/" : "/bcffffff/",                            \
-               toolkit_question_text[3][main_language], "/bcffffff/", TOOLKIT.yes ? "/bcffffff/" : "/bcfff200/", \
+    font_printf("%s%s%s   %s%s%s\n", toolkit_state.yes ? "/bcfff200/" : "/bcffffff/",                            \
+               toolkit_question_text[3][main_language], "/bcffffff/", toolkit_state.yes ? "/bcffffff/" : "/bcfff200/", \
                toolkit_question_text[4][main_language], "/bcffffff/")
 #endif
 
@@ -308,10 +306,10 @@ void toolkit_draw(s16 time) {
     f32 pulse;
     FontDrawPacket p;
 
-    if (TOOLKIT.mode & 0x20000000) {
-        TOOLKIT.fade = CLAMP(TOOLKIT.fade - 1, 0, 10);
+    if (toolkit_state.mode & 0x20000000) {
+        toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade - 1, 0, 10);
     } else {
-        TOOLKIT.fade = CLAMP(TOOLKIT.fade + 1, 0, 10);
+        toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade + 1, 0, 10);
     }
 
     p = sprite_default_packet;
@@ -353,13 +351,13 @@ void toolkit_draw(s16 time) {
     SprToBuf(&p);
 
     /* the frame around the tool under the cursor */
-    xoff = TOOLKIT.cursor % 3 * 48;
-    yoff = TOOLKIT.cursor / 3 * 46;
+    xoff = toolkit_state.cursor % 3 * 48;
+    yoff = toolkit_state.cursor / 3 * 46;
     p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x8604);
     p.x = xoff + 19;
     p.y = yoff + 104;
-    p.alpha = 0.5f + TOOLKIT.fade / 20.0f;
+    p.alpha = 0.5f + toolkit_state.fade / 20.0f;
     p.z = 90.0f;
     p.flags = 5;
     SprToBuf(&p);
@@ -383,16 +381,16 @@ void toolkit_draw(s16 time) {
         for (j = 0; j < 3; j++) {
             index = i * 3 + j;
             p = sprite_default_packet;
-            p.image = TOOLS[index].image;
+            p.image = toolkit_tools[index].image;
             p.x = j * 48 + 49;
             p.y = i * 46 + 134;
             p.z = 60.0f;
-            if (TOOLKIT.cursor == index) {
-                TOOLS[index].fade = CLAMP(TOOLS[index].fade + 4, 0, 40);
+            if (toolkit_state.cursor == index) {
+                toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
             } else {
-                TOOLS[index].fade = CLAMP(TOOLS[index].fade - 1, 0, 40);
+                toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
             }
-            p.alpha = 0.5f + (f32)TOOLS[index].fade / 80.0f;
+            p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
             p.color.r = 255;
             p.color.g = 255;
             p.color.b = 255;
@@ -401,19 +399,19 @@ void toolkit_draw(s16 time) {
             SprToBuf(&p);
 
             p = sprite_default_packet;
-            p.image = TOOLS[index].image_lit;
+            p.image = toolkit_tools[index].image_lit;
             p.x = j * 48 + 49;
             p.y = i * 46 + 134;
             p.z = 80.0f;
             if (time > 15) {
-                if (TOOLKIT.cursor == index) {
-                    TOOLS[index].fade = CLAMP(TOOLS[index].fade + 4, 0, 40);
+                if (toolkit_state.cursor == index) {
+                    toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
                 } else {
-                    TOOLS[index].fade = CLAMP(TOOLS[index].fade - 1, 0, 40);
+                    toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
                 }
-                p.alpha = 0.5f + (f32)TOOLS[index].fade / 80.0f;
+                p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
             } else {
-                if (TOOLKIT.cursor == i * 3 + j) {
+                if (toolkit_state.cursor == i * 3 + j) {
                     p.alpha = time / 15.0f;
                 } else {
                     p.alpha = time / 30.0f;
@@ -447,7 +445,7 @@ void toolkit_draw(s16 time) {
     } else {
         font_set_scale(0.75f, 0.75f);
     }
-    font_printf("%s\n", toolkit_tool_names[TOOLKIT.cursor][main_language]);
+    font_printf("%s\n", toolkit_tool_names[toolkit_state.cursor][main_language]);
 
     /* "Is it OK to quit?" */
     if (toolkit_get_tool() == 17) {
@@ -527,7 +525,7 @@ void toolkit_draw(s16 time) {
         sprite_draw_nine_slice_tiled(&p, 7, 7, 429, 340);
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 5; j++) {
-                image = emblem_maker_get_sample(TOOLKIT.sample_top + i * 5 + j);
+                image = emblem_maker_get_sample(toolkit_state.sample_top + i * 5 + j);
                 if (image) {
                     p = sprite_default_packet;
                     p.x = j * 75 + 139;
@@ -544,8 +542,8 @@ void toolkit_draw(s16 time) {
                 }
             }
         }
-        xoff = TOOLKIT.sample_col * 75;
-        yoff = TOOLKIT.sample_row * 72;
+        xoff = toolkit_state.sample_col * 75;
+        yoff = toolkit_state.sample_row * 72;
         p = sprite_default_packet;
         p.image = TOOLKIT_IMAGE(0x8604);
         p.x = xoff + 125;
@@ -570,8 +568,8 @@ void toolkit_draw(s16 time) {
         SprToBuf(&p);
 
         /* the arrows for more rows above and below */
-        if (TOOLKIT.sample_top - 5 >= 0) {
-            pulse = 0.4f * mathutil_sin(32768.0f * (TOOLKIT.arrow_up / 10.0f));
+        if (toolkit_state.sample_top - 5 >= 0) {
+            pulse = 0.4f * mathutil_sin(32768.0f * (toolkit_state.arrow_up / 10.0f));
             p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
@@ -582,12 +580,12 @@ void toolkit_draw(s16 time) {
             p.rotation_z = -0x4000;
             p.flags = 10;
             SprToBuf(&p);
-            if (TOOLKIT.arrow_up < 10) {
-                TOOLKIT.arrow_up++;
+            if (toolkit_state.arrow_up < 10) {
+                toolkit_state.arrow_up++;
             }
         }
-        if (TOOLKIT.sample_top + 20 < emblem_maker_get_sample_count()) {
-            pulse = 0.4f * mathutil_sin(32768.0f * (TOOLKIT.arrow_down / 10.0f));
+        if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
+            pulse = 0.4f * mathutil_sin(32768.0f * (toolkit_state.arrow_down / 10.0f));
             p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
@@ -598,14 +596,14 @@ void toolkit_draw(s16 time) {
             p.rotation_z = 0x4000;
             p.flags = 10;
             SprToBuf(&p);
-            if (TOOLKIT.arrow_down < 10) {
-                TOOLKIT.arrow_down++;
+            if (toolkit_state.arrow_down < 10) {
+                toolkit_state.arrow_down++;
             }
         }
 
         /* "Load a sample?" */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if (PPC_RLWNM(TOOLKIT.flags, 2, 31, 31)) {
+        if (PPC_RLWNM(toolkit_state.flags, 2, 31, 31)) {
             p = sprite_default_packet;
             p.image = 12;
             p.x = 320.0f;
@@ -644,23 +642,23 @@ void toolkit_exit(void) {
 }
 
 u8 toolkit_get_tool(void) {
-    return TOOLKIT.tool;
+    return toolkit_state.tool;
 }
 
 void toolkit_set_selecting(void) {
-    TOOLKIT.mode = 0x80000000;
+    toolkit_state.mode = 0x80000000;
 }
 
 void toolkit_set_tool_in_use(void) {
-    TOOLKIT.mode = 0x20000000;
+    toolkit_state.mode = 0x20000000;
 }
 
 void toolkit_set_selecting2(void) {
-    TOOLKIT.mode = 0x40000000;
+    toolkit_state.mode = 0x40000000;
 }
 
 u8 toolkit_is_selecting(void) {
-    return TOOLKIT.mode == 0x80000000 || TOOLKIT.mode == 0x40000000;
+    return toolkit_state.mode == 0x80000000 || toolkit_state.mode == 0x40000000;
 }
 
 /* the tools, rows of toolkit_tool_funcs */
@@ -671,7 +669,7 @@ void toolkit_use_draw(EmblemEditor *editor) {
 }
 
 void toolkit_cycle_pen_size(void) {
-    TOOLKIT.pen = (TOOLKIT.pen + 1) % 5;
+    toolkit_state.pen = (toolkit_state.pen + 1) % 5;
 }
 
 /* 1: erase */
@@ -743,8 +741,8 @@ void toolkit_use_save_emblem(EmblemEditor *editor) {
     } else if (emb_memcard_done != 0) {
         emb_memcard_cleanup();
         toolkit_memcard_idle[0] = 1;
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
         emb_memcard_done = 0;
     } else {
         emb_memcard_update();
@@ -760,8 +758,8 @@ void toolkit_use_load_emblem(EmblemEditor *editor) {
     } else if (emb_memcard_done != 0) {
         emb_memcard_cleanup();
         toolkit_memcard_idle[0] = 1;
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
         emb_memcard_done = 0;
         if (memcmp(toolkit_work_canvas, editor->canvas, 0x2000) != 0) {
             emblem_maker_push_undo();
@@ -784,8 +782,8 @@ void toolkit_use_undo(EmblemEditor *editor) {
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 9)) {
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
     }
 }
 
@@ -797,74 +795,74 @@ void toolkit_use_redo(EmblemEditor *editor) {
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 9)) {
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
     }
 }
 
 /* 17: quit, after a question */
 void toolkit_use_close_editor(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
-        if (!TOOLKIT.yes) {
+        if (!toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
-        TOOLKIT.yes = 1;
+        toolkit_state.yes = 1;
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
-        if (TOOLKIT.yes) {
+        if (toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
-        TOOLKIT.yes = 0;
+        toolkit_state.yes = 0;
     }
-    if (PAD_BIT(PAD.pressed.buttons, 8) && TOOLKIT.yes) {
+    if (PAD_BIT(PAD.pressed.buttons, 8) && toolkit_state.yes) {
         sound_se_play(0xA9150400);
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
         emblem_maker_request_quit();
-        TOOLKIT.yes = 0;
+        toolkit_state.yes = 0;
     }
-    if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
+    if (PAD_BIT(PAD.pressed.buttons, 9) || (!toolkit_state.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
         sound_se_play(0xA9150500);
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
-        TOOLKIT.flags &= ~0x40000000;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
+        toolkit_state.flags &= ~0x40000000;
     }
 }
 
 /* 12: erase the emblem, after a question */
 void toolkit_use_clear(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
-        if (!TOOLKIT.yes) {
+        if (!toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
-        TOOLKIT.yes = 1;
+        toolkit_state.yes = 1;
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
-        if (TOOLKIT.yes) {
+        if (toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
-        TOOLKIT.yes = 0;
+        toolkit_state.yes = 0;
     }
-    if (PAD_BIT(PAD.pressed.buttons, 8) && TOOLKIT.yes) {
+    if (PAD_BIT(PAD.pressed.buttons, 8) && toolkit_state.yes) {
         GXColor clear = {0, 0, 0, 0};
 
         sound_se_play(0xA9150400);
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
         emblem_canvas_fill_rect(emblem_maker_get_canvas(), 0, 0, 64, 64, clear);
-        TOOLKIT.yes = 0;
+        toolkit_state.yes = 0;
         emblem_maker_push_undo();
     }
-    if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
+    if (PAD_BIT(PAD.pressed.buttons, 9) || (!toolkit_state.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
         sound_se_play(0xA9150500);
-        TOOLKIT.mode = 0x40000000;
-        TOOLKIT.tool = 0;
+        toolkit_state.mode = 0x40000000;
+        toolkit_state.tool = 0;
     }
 }
 
 /* the question of the sample list is open */
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-#define SAMPLE_QUESTION() PPC_RLWNM(TOOLKIT.flags, 2, 31, 31)
+#define SAMPLE_QUESTION() PPC_RLWNM(toolkit_state.flags, 2, 31, 31)
 
 /* 11: load a sample, after a question */
 void toolkit_use_load_sample(EmblemEditor *editor) {
@@ -873,95 +871,95 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
 
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (SAMPLE_QUESTION()) {
-            if (!TOOLKIT.yes) {
+            if (!toolkit_state.yes) {
                 sound_se_play(0xA9010000);
             }
-            TOOLKIT.yes = 1;
-        } else if (TOOLKIT.sample_col != 0) {
+            toolkit_state.yes = 1;
+        } else if (toolkit_state.sample_col != 0) {
             sound_se_play(0xA9150600);
-            TOOLKIT.sample_col--;
+            toolkit_state.sample_col--;
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 1) || PAD_BIT(PAD.repeat.analog, 1)) {
         if (SAMPLE_QUESTION()) {
-            if (TOOLKIT.yes) {
+            if (toolkit_state.yes) {
                 sound_se_play(0xA9010000);
             }
-            TOOLKIT.yes = 0;
-        } else if (TOOLKIT.sample_col < 4) {
-            if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < emblem_maker_get_sample_count()) {
+            toolkit_state.yes = 0;
+        } else if (toolkit_state.sample_col < 4) {
+            if (toolkit_state.sample_top + toolkit_state.sample_row * 5 + toolkit_state.sample_col + 1 < emblem_maker_get_sample_count()) {
                 sound_se_play(0xA9150600);
-                TOOLKIT.sample_col++;
+                toolkit_state.sample_col++;
             }
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 3) || PAD_BIT(PAD.repeat.analog, 3)) {
         if (!SAMPLE_QUESTION()) {
-            if (TOOLKIT.sample_row != 0) {
+            if (toolkit_state.sample_row != 0) {
                 sound_se_play(0xA9150600);
-                TOOLKIT.sample_row--;
-            } else if (TOOLKIT.sample_top - 5 >= 0) {
+                toolkit_state.sample_row--;
+            } else if (toolkit_state.sample_top - 5 >= 0) {
                 sound_se_play(0xA9150600);
-                TOOLKIT.arrow_down = 10;
-                TOOLKIT.arrow_up = 0;
-                TOOLKIT.sample_top -= 5;
+                toolkit_state.arrow_down = 10;
+                toolkit_state.arrow_up = 0;
+                toolkit_state.sample_top -= 5;
             }
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 2) || PAD_BIT(PAD.repeat.analog, 2)) {
         if (!SAMPLE_QUESTION()) {
-            if (TOOLKIT.sample_top + 20 < emblem_maker_get_sample_count()) {
-                if (TOOLKIT.sample_row < 3) {
+            if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
+                if (toolkit_state.sample_row < 3) {
                     sound_se_play(0xA9150600);
-                    TOOLKIT.sample_row++;
+                    toolkit_state.sample_row++;
                 } else {
                     sound_se_play(0xA9150600);
-                    TOOLKIT.arrow_up = 10;
-                    TOOLKIT.arrow_down = 0;
-                    TOOLKIT.sample_top += 5;
-                    if (TOOLKIT.sample_col + TOOLKIT.sample_row * 5 + TOOLKIT.sample_top >= emblem_maker_get_sample_count()) {
-                        TOOLKIT.sample_row--;
+                    toolkit_state.arrow_up = 10;
+                    toolkit_state.arrow_down = 0;
+                    toolkit_state.sample_top += 5;
+                    if (toolkit_state.sample_col + toolkit_state.sample_row * 5 + toolkit_state.sample_top >= emblem_maker_get_sample_count()) {
+                        toolkit_state.sample_row--;
                     }
                 }
-            } else if (TOOLKIT.sample_row < 3) {
-                if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < emblem_maker_get_sample_count()) {
+            } else if (toolkit_state.sample_row < 3) {
+                if (toolkit_state.sample_col + (toolkit_state.sample_row + 1) * 5 + toolkit_state.sample_top < emblem_maker_get_sample_count()) {
                     sound_se_play(0xA9150600);
-                    TOOLKIT.sample_row++;
+                    toolkit_state.sample_row++;
                 }
             }
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 8)) {
         canvas = emblem_maker_get_canvas();
-        sample = emblem_maker_get_sample(TOOLKIT.sample_top + TOOLKIT.sample_col + TOOLKIT.sample_row * 5);
+        sample = emblem_maker_get_sample(toolkit_state.sample_top + toolkit_state.sample_col + toolkit_state.sample_row * 5);
         if (!SAMPLE_QUESTION()) {
-            TOOLKIT.flags |= 0x40000000;
-        } else if (TOOLKIT.yes) {
+            toolkit_state.flags |= 0x40000000;
+        } else if (toolkit_state.yes) {
             if (sample) {
                 mem_util_copy(canvas, sample, 0x2000);
             } else {
                 mem_util_set(canvas, 0, 1);
             }
-            TOOLKIT.flags &= ~0x40000000;
-            TOOLKIT.mode = 0x40000000;
-            TOOLKIT.tool = 0;
-            TOOLKIT.yes = 0;
+            toolkit_state.flags &= ~0x40000000;
+            toolkit_state.mode = 0x40000000;
+            toolkit_state.tool = 0;
+            toolkit_state.yes = 0;
             emblem_maker_push_undo();
             sound_se_play(0xA9150400);
         } else {
-            TOOLKIT.flags &= ~0x40000000;
-            TOOLKIT.yes = 0;
+            toolkit_state.flags &= ~0x40000000;
+            toolkit_state.yes = 0;
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 9)) {
         if (SAMPLE_QUESTION()) {
-            TOOLKIT.flags &= ~0x40000000;
-            TOOLKIT.yes = 0;
+            toolkit_state.flags &= ~0x40000000;
+            toolkit_state.yes = 0;
         } else {
-            TOOLKIT.yes = 0;
+            toolkit_state.yes = 0;
             sound_se_play(0xA9150500);
-            TOOLKIT.mode = 0x40000000;
-            TOOLKIT.tool = 0;
+            toolkit_state.mode = 0x40000000;
+            toolkit_state.tool = 0;
         }
     }
 }
@@ -972,7 +970,7 @@ void toolkit_draw_point(u8 *canvas, s16 x, s16 y, GXColor color) {
     s32 half;
     s16 i;
 
-    size = TOOLKIT.pen * 2 + 1;
+    size = toolkit_state.pen * 2 + 1;
     half = size;
     half /= 2;
     for (i = -half; i <= half; i++) {
@@ -1245,7 +1243,7 @@ void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     s16 y_step_error;
     s16 x_step_error;
 
-    radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
+    radius = MAX(PPC_ABS(dx), PPC_ABS(dy));
     k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
     y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);
@@ -1285,7 +1283,7 @@ void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     s16 y_step_error;
     s16 x_step_error;
 
-    radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
+    radius = MAX(PPC_ABS(dx), PPC_ABS(dy));
     k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
     y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);

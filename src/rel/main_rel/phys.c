@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "rel/main_rel/course_background.h"
@@ -204,7 +205,6 @@ extern void *game_camera_get(void);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
 
-/* fzgx-tu: phys_draw_hit_vecs */
 #include "dolphin/gx/GXStruct.h"
 
 /* The retail .bss of this TU, 0x7AE88..0x7B180, defined once in address order: the six {table pointer, entry
@@ -242,7 +242,7 @@ static void phys_vec_flip(Vec3 *v) {
 }
 
 static inline f32 clamp_f32(f32 x, f32 lo, f32 hi) {
-    return x < lo ? lo : x > hi ? hi : x;
+    return CLAMP_LOW_FIRST(x, lo, hi);
 }
 
 /* squared length of a vector */
@@ -490,12 +490,10 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     objput_draw_model_immediate(common_models->entries[5].model);
 }
 
-/* fzgx-tu: phys_draw_obj */
 #include "game/vec3.h"
 
 
 #define FLAGS (obj->flags)
-#define MAX(a,b) ((a) > (b) ? (a) : (b))
 
 
 
@@ -733,7 +731,6 @@ static void phys_advance(PhysObj *e) {
     }
 }
 
-/* fzgx-tu: phys_split_vec */
 void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale) {
     Vec3 vec;
     f32 c;
@@ -755,7 +752,6 @@ void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, 
     psvec_scale(side, side_scale * s, side);
 }
 
-/* fzgx-tu: phys_bounce_obj */
 /* splits a into its parts along and across b, scaled; c and s are the cosine and sine of the angle between them */
 static inline void phys_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale, f32 c, f32 s) {
     Vec3 pos;
@@ -811,7 +807,6 @@ void phys_bounce_obj(PhysObj *obj, Vec3 *dir, f32 min_speed) {
     psvec_scale(&obj->ang_vel, 1.0f - obj->static_friction, &obj->ang_vel);
 }
 
-/* fzgx-tu: phys_land_to_stand */
 static inline s16 phys_sign_with_epsilon(f32 v) {
     if (v < -1.1920929e-07f) {
         return -1;
@@ -908,7 +903,6 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
     }
 }
 
-/* fzgx-tu: phys_move_obj_by_curves */
 static inline f32 phys_vec_distance_sq(Vec3 *a, Vec3 *b) {
     f32 x = a->x, y = a->y, z = a->z;
 
@@ -967,7 +961,6 @@ void phys_move_obj_by_curves(PhysObj *obj) {
 }
 
 
-/* fzgx-tu: phys_calc_cylinder_end_hit */
 /* signed distance of p from the plane through point */
 static inline f32 plane_dist(Vec3 *p, Vec3 *point, Vec3 *normal) {
     Vec3 d;
@@ -1074,8 +1067,6 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
     return 3;
 }
 
-
-/* fzgx-tu: phys_calc_cylinder_hit */
 
 typedef struct PhysCylinderMtx { f32 m[3][4]; } PhysCylinderMtx;
 
@@ -1190,7 +1181,6 @@ s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Ve
     return result;
 }
 
-/* fzgx-tu: phys_calc_hit_vels */
 void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused) {
     Vec3 along_b;
     Vec3 along_c;
@@ -1232,11 +1222,8 @@ void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 
 }
 
 
-/* fzgx-tu: phys_collide_car */
 /* local view of one physics object */
 
-
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 static inline BOOL phys_sweep_sphere(Vec3 *start, Vec3 *move, f32 radius, f32 *t) {
     f32 mx, my, mz;
@@ -1353,7 +1340,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     if (!phys_sweep_sphere(&start, &move, radius, &t)) {
         return 0;
     }
-    t = CLAMP(t, -0.0f, 1.0f);
+    t = CLAMP_LOW_FIRST(t, -0.0f, 1.0f);
     mathutil_vec_lerp(&obj->prev_pos, &obj->pos, &obj_hit, t);
     mathutil_vec_lerp(&car->prev_pos, &car->pos, &car_hit, t);
     psvec_sub(&car_hit, &obj_hit, &d);
@@ -1434,15 +1421,12 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
         mathutil_mtxA_rigid_inv_tf_point( (void *)(Vec3 *)(&obj->pos), (void *)(Vec3 *)(&local));
         {
             f32 x = local.x;
-            spin *= CLAMP(x, -1.0f, 1.0f);
+            spin *= CLAMP_LOW_FIRST(x, -1.0f, 1.0f);
         }
         obj->ang_vel.z = spin;
     }
     return 1;
 }
-
-
-/* fzgx-tu: phys_collide_stage */
 
 
 s32 phys_collide_stage(PhysObj *obj) {
@@ -1542,7 +1526,6 @@ s32 phys_collide_stage(PhysObj *obj) {
 }
 
 
-/* fzgx-tu: phys_collide_obj_pair */
 s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b) {
     Vec3 n;
     Vec3 move;
@@ -1583,7 +1566,6 @@ s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b) {
     return 1;
 }
 
-/* fzgx-tu: phys_collide_objs */
 struct PhysObj;
 
 
@@ -1606,7 +1588,6 @@ void phys_collide_objs(PhysObj *obj, PhysObj *base, s16 limit) {
     }
 }
 
-/* fzgx-tu: phys_reset_obj */
 void phys_reset_obj(PhysObj *obj, u8 *str) {
     while (*str != 0) {
         switch (*str) {
@@ -1672,9 +1653,6 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
 
 u8 phys_reset_letters[0xC] = "FavpwrsnftT";
 
-/* fzgx-tu: phys_alloc_tables */
-
-
 /* Allocates one physics table and numbers its entries. */
 static inline PhysObj *phys_new_table(s16 count, s16 kind) {
     PhysObj *objs;
@@ -1724,7 +1702,6 @@ void phys_alloc_tables(void) {
     phys_etank_objs = objs;
 }
 
-/* fzgx-tu: phys_find_obj_placed_objects */
 typedef struct {
 u32 placed_object_index;
 u32 skeleton_lap_or_dice_count;
@@ -2038,7 +2015,6 @@ stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= 0x80000000;
 }
 }
 
-/* fzgx-tu: phys_init_obj */
 void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     s16 obj_type;
     f32 type_radius;
@@ -2221,8 +2197,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     phys_find_obj_placed_objects(obj);
 }
 
-/* fzgx-tu: phys_place_objs_on_stage */
-
 typedef struct {
     u8 pad_00[0x54];
     Vec3 pos;
@@ -2336,9 +2310,6 @@ void phys_place_objs_on_stage(void) {
     }
 }
 
-/* fzgx-tu: phys_copy_placements */
-
-
 void phys_copy_placements(void) {
     s16 *cp;
     u8 group;
@@ -2435,7 +2406,6 @@ void phys_copy_placements(void) {
  * -3.0f literal. No code in any region reads them, so what they are for is not known. */
 static const f32 phys_pad_1[9] = {-3.0f, 3.0f, -3.0f, 3.0f, 10.0f, 0.5f, 0.5f, 0.5f, 0.5f};
 
-/* fzgx-tu: phys_init */
 /* gives every object of one type its course attribute string */
 static inline void phys_attr_type(s16 type) {
     s16 j;
@@ -2551,7 +2521,6 @@ void phys_init(void) {
     }
 }
 
-/* fzgx-tu: phys_free */
 /* frees the view of the shadow and all six tables */
 static inline void phys_free_all(void) {
     PhysObj *pylon_objs;
@@ -2607,7 +2576,6 @@ void phys_free(void) {
     phys_free_all();
 }
 
-/* fzgx-tu: phys_restart */
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -2622,7 +2590,6 @@ void phys_restart(void) {
     phys_hide_casino_coins();
 }
 
-/* fzgx-tu: PhysObjDisp */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -2663,7 +2630,6 @@ void PhysObjDisp(void) {
     background_restore_ord_tbl();
 }
 
-/* fzgx-tu: PhysObjPostDisp */
 #include "game/main_rel/phys_types.h"
 
 
@@ -2714,7 +2680,6 @@ void PhysObjPostDisp(void) {
     background_restore_ord_tbl();
 }
 
-/* fzgx-tu: phys_calc_objs */
 #include "mathutil_vec_dot_prod.h"
 #include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
@@ -2914,7 +2879,6 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
     }
 }
 
-/* fzgx-tu: PhysObjCalc */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -2928,9 +2892,6 @@ void PhysObjCalc(void) {
         phys_calc_objs(phys_get_obj(i, 0), phys_get_obj_count(i));
     }
 }
-
-/* fzgx-tu: phys_print_info */
-
 
 void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
     u32 flags_lo;
@@ -3033,7 +2994,6 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
 }
 
 
-/* fzgx-tu: phys_print_info_at_obj */
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "game/pad.h"
@@ -3052,7 +3012,6 @@ void phys_print_info_at_obj(void *base, Cb print) {
     phys_print_info(base, locals.values[0], locals.values[1], print);
 }
 
-/* fzgx-tu: phys_print_flags_at_obj */
 #include "game/main_rel/phys_types.h"
 typedef struct {
     f32 screen_x;
@@ -3095,7 +3054,6 @@ void phys_print_flags_at_obj(void *obj, Cb print) {
     }
 }
 
-/* fzgx-tu: phys_print_speed_at_obj */
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/phys.h"
@@ -3134,7 +3092,6 @@ static void phys_print_vec(const char *name, Vec3 *v, void (*fmt)(const char *, 
     fmt("%2.2f\n", v->z);
 }
 
-/* fzgx-tu: phys_get_obj_count */
 #include "game/main_rel/phys_types.h"
 s16 phys_get_obj_count(s16 type) {
 
@@ -3156,7 +3113,6 @@ s16 phys_get_obj_count(s16 type) {
     }
 }
 
-/* fzgx-tu: phys_get_obj */
 void * phys_get_obj(s16 type, s16 index) {
 
     switch (type) {
@@ -3177,9 +3133,6 @@ void * phys_get_obj(s16 type, s16 index) {
     }
 }
 
-/* fzgx-tu: phys_count_remaining_objs */
-
-
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } PhysObjFlagsView;
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
  s32 i;
@@ -3197,55 +3150,45 @@ s16 phys_count_remaining_objs(s16 type) {
  return count == -1 ? count : (s16)(total - count);
 }
 
-/* fzgx-tu: phys_get_obj_id */
 s16 phys_get_obj_id(void *base) {
     return ((PhysObj *)base)->id;
 }
 
-/* fzgx-tu: phys_get_obj_type */
 s16 phys_get_obj_type(void *base) {
     return ((PhysObj *)base)->type;
 }
 
-/* fzgx-tu: phys_get_obj_alpha */
 // Returns the float at offset 4 of the object.
 f32 phys_get_obj_alpha(PhysObj *self) {
     return self->alpha;
 }
 
-/* fzgx-tu: phys_get_obj_sect */
 s16 phys_get_obj_sect(PhysObj *self) {
     return self->sects[0];
 }
 
-/* fzgx-tu: phys_get_obj_pos_ptr */
 // Returns a pointer to the member at offset 0x54.
 Vec3 *phys_get_obj_pos_ptr(PhysObj *self) {
     return &self->pos;
 }
 
-/* fzgx-tu: phys_get_obj_vel_ptr */
 // Returns a pointer to the member at offset 0x44.
 Vec3 *phys_get_obj_vel_ptr(PhysObj *self) {
     return &self->vel;
 }
 
-/* fzgx-tu: phys_get_obj_speed */
 f32 phys_get_obj_speed(PhysObj *self) {
     return self->speed;
 }
 
-/* fzgx-tu: phys_get_obj_rot_ptr */
 Vec3 *phys_get_obj_rot_ptr(PhysObj *self) {
     return &self->rot;
 }
 
-/* fzgx-tu: phys_get_obj_scale_ptr */
 Vec3 *phys_get_obj_scale_ptr(PhysObj *self) {
     return &self->scale;
 }
 
-/* fzgx-tu: phys_has_obj_flags */
 struct PhysFlagTestObj {
     u8 pad_0[0x138];
     u64 flags;
@@ -3255,62 +3198,50 @@ s32 phys_has_obj_flags(struct PhysFlagTestObj *obj, u64 mask) {
     return (obj->flags & mask) ? 1 : 0;
 }
 
-/* fzgx-tu: phys_get_obj_restitution */
 f32 phys_get_obj_restitution(void *base) {
     return ((PhysObj *)base)->restitution;
 }
 
-/* fzgx-tu: phys_get_obj_mass */
 f32 phys_get_obj_mass(void *base) {
     return ((PhysObj *)base)->mass;
 }
 
-/* fzgx-tu: phys_get_obj_static_friction */
 f32 phys_get_obj_static_friction(void *base) {
     return ((PhysObj *)base)->static_friction;
 }
 
-/* fzgx-tu: phys_get_obj_kinetic_friction */
 f32 phys_get_obj_kinetic_friction(void *base) {
     return ((PhysObj *)base)->kinetic_friction;
 }
 
-/* fzgx-tu: phys_get_obj_hit_car_mask */
 u32 phys_get_obj_hit_car_mask(void *base) {
     return ((PhysObj *)base)->hit_car_mask;
 }
 
-/* fzgx-tu: phys_get_obj_force_ptr */
 void * phys_get_obj_force_ptr(void *base) {
     return &((PhysObj *)base)->force;
 }
 
-/* fzgx-tu: phys_get_obj_accel_ptr */
 void * phys_get_obj_accel_ptr(void *base) {
     return &((PhysObj *)base)->accel;
 }
 
-/* fzgx-tu: phys_get_obj_ang_vel_ptr */
 void * phys_get_obj_ang_vel_ptr(void *base) {
     return &((PhysObj *)base)->ang_vel;
 }
 
-/* fzgx-tu: phys_get_obj_radius */
 f32 phys_get_obj_radius(void *base) {
     return ((PhysObj *)base)->radius;
 }
 
-/* fzgx-tu: phys_get_obj_air_drag */
 f32 phys_get_obj_air_drag(void *base) {
     return ((PhysObj *)base)->air_drag;
 }
 
-/* fzgx-tu: phys_set_obj_alpha */
 void phys_set_obj_alpha(void *base, f32 value) {
     ((PhysObj *)base)->alpha = value;
 }
 
-/* fzgx-tu: phys_set_obj_vel */
 // Initializes the object's 12-byte value, clearing it or copying from the source.
 void phys_set_obj_vel(void *object, void *source) {
     if (source == 0) {
@@ -3320,7 +3251,6 @@ void phys_set_obj_vel(void *object, void *source) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_rot */
 // Clears or copies the object's 12-byte value at offset 0x78.
 void phys_set_obj_rot(void *base, const void *value) {
     if (value == 0) {
@@ -3330,7 +3260,6 @@ void phys_set_obj_rot(void *base, const void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_scale */
 // Resets the object's three-component value or copies a replacement into it.
 typedef struct PhysScaleObj {
     u8 pad_000[0xF4];
@@ -3353,7 +3282,6 @@ void phys_set_obj_scale(void *base, void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_normal */
 // Copies the supplied three-word value, or the shared default when no value is provided.
 void phys_set_obj_normal(void *base, const void *value) {
     if (value == 0) {
@@ -3364,7 +3292,6 @@ void phys_set_obj_normal(void *base, const void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_flags */
 typedef struct PhysFlagWordsObj {
     u8 pad_000[0x138];
     u32 flags_hi;
@@ -3379,7 +3306,6 @@ void phys_set_obj_flags(void *base, u64 mask) {
     obj->flags_hi = old_flags_hi | (u32)(mask >> 32);
 }
 
-/* fzgx-tu: phys_clear_obj_flags */
 struct PhysFlagClearObj {
     u8 pad_0[0x138];
     u64 flags;
@@ -3389,23 +3315,19 @@ void phys_clear_obj_flags(struct PhysFlagClearObj *obj, u64 mask) {
     obj->flags &= ~mask;
 }
 
-/* fzgx-tu: phys_set_obj_restitution */
 void phys_set_obj_restitution(void *base, f32 value) {
     ((PhysObj *)base)->restitution = value;
 }
 
-/* fzgx-tu: phys_set_obj_mass */
 void phys_set_obj_mass(void *base, f32 value) {
     ((PhysObj *)base)->mass = value;
 }
 
-/* fzgx-tu: phys_set_obj_static_friction */
 // phys_set_obj_static_friction: Store float value at offset 0x20 in base pointer
 void phys_set_obj_static_friction(void *base, f32 value) {
     ((PhysObj *)base)->static_friction = value;
 }
 
-/* fzgx-tu: phys_set_obj_pos */
 void phys_set_obj_pos(void *base, void *value) {
     if (value == NULL) {
         mem_util_set((&((PhysObj *)base)->pos), 0, 0xC);
@@ -3420,7 +3342,6 @@ void phys_set_obj_pos(void *base, void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_force */
 void phys_set_obj_force(void *base, void *value) {
     if (value == NULL) {
         mem_util_set((&((PhysObj *)base)->force), 0, 0xC);
@@ -3429,7 +3350,6 @@ void phys_set_obj_force(void *base, void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_accel */
 void phys_set_obj_accel(void *base, void *value) {
     if (value == NULL) {
         mem_util_set((&((PhysObj *)base)->accel), 0, 0xC);
@@ -3438,7 +3358,6 @@ void phys_set_obj_accel(void *base, void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_ang_vel */
 void phys_set_obj_ang_vel(void *base, void *value) {
     if (value == NULL) {
         mem_util_set((&((PhysObj *)base)->ang_vel), 0, 0xC);
@@ -3447,12 +3366,9 @@ void phys_set_obj_ang_vel(void *base, void *value) {
     }
 }
 
-/* fzgx-tu: phys_set_obj_air_drag */
 void phys_set_obj_air_drag(void *base, f32 value) {
     ((PhysObj *)base)->air_drag = value;
 }
-
-/* fzgx-tu: phys_test_draw_floor_grid */
 
 void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
     GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -3499,7 +3415,6 @@ Vec3 phys_test_floor_pos = {0.0f, -20.0f, 0.0f};
  * that phys_test_calc_objs uses first. */
 s16 phys_test_param_cursor = 0;
 
-/* fzgx-tu: phys_test_calc_objs */
 #include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
 #include "ppc_intrinsics.h"
@@ -3700,7 +3615,6 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
     }
 }
 
-/* fzgx-tu: phys_test_edit_params */
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "game/pad.h"
@@ -3779,7 +3693,6 @@ void phys_test_edit_params(u8 *obj, s16 count) {
     }
 }
 
-/* fzgx-tu: phys_test_draw_menu */
 #include "game/main_rel/phys_types.h"
 #include "psvec.h"
 
@@ -3841,7 +3754,6 @@ void phys_test_draw_menu(PhysDebugObj *obj) {
     }
 }
 
-/* fzgx-tu: phys_test_init */
 #include "game/pad.h"
 
 /* prepares one group for the test mode and lays it out in a 5 by 5 by 5 grid */
@@ -3916,12 +3828,9 @@ void phys_test_init(void) {
     }
 }
 
-/* fzgx-tu: phys_test_free */
 void phys_test_free(void) {
     phys_free_all();
 }
-
-/* fzgx-tu: phys_test_draw */
 
 void phys_test_draw(void) {
     void *obj;
@@ -3967,7 +3876,6 @@ void phys_test_draw(void) {
     phys_test_draw_menu( (PhysDebugObj *)(void *)(obj));
 }
 
-/* fzgx-tu: phys_test_calc */
 #include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
 #include "types.h"
@@ -4043,7 +3951,6 @@ void phys_test_calc(void) {
     }
 }
 
-/* fzgx-tu: phys_find_archive_model */
 #include "game/main_rel/phys_types.h"
 
 
@@ -4083,7 +3990,6 @@ struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* strin
     return best_value;
 }
 
-/* fzgx-tu: phys_init_shadow_view */
 void phys_init_shadow_view(f32 width, f32 height) {
     RenderView *view = &phys_shadow.block.view;
 
@@ -4091,7 +3997,6 @@ void phys_init_shadow_view(f32 width, f32 height) {
     render_view_alloc_image(view);
 }
 
-/* fzgx-tu: phys_append_shadow_tev_stage */
 typedef struct {
     u8 pad_0[0xC];
     u32 tev_stage;
@@ -4124,7 +4029,6 @@ void phys_append_shadow_tev_stage(PhysShadowTevState *obj) {
     obj->tex_coord++;
 }
 
-/* fzgx-tu: phys_shadow_volumes_view_callback */
 #include "game/main_rel/phys_types.h"
 extern PhysShadowState phys_shadow;
 /* stcoli_data: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
@@ -4229,9 +4133,9 @@ for(k=0;k<phys_get_obj_count(i);k++) {
 visible=0; near=0; middle=0;
 p=phys_get_obj(i,k);
 mathutil_mtxA_from_mtxB_mult_right(&p->matrix);
-if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
+if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->sx, p->sy), p->sz) )) visible=1;
 difference=p->sect-*car->progress->sects;
-distance=difference < 0 ? -difference : difference;
+distance=ABS(difference);
 if(distance<2) near=1;
 else if(distance<4) middle=1;
 else continue;
@@ -4304,7 +4208,6 @@ static void phys_stripped_model_names(char *name) {
     strcpy(name, "C38_ROAD02");
 }
 
-/* fzgx-tu: PhysShadowPreRend */
 void PhysShadowPreRend(void) {
     Camera *camera;
     f32 fov_y;

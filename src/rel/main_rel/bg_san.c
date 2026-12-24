@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -235,7 +236,6 @@ void bg_san_draw(void) {
     background_draw_common();
 }
 
-// bg_san_noop: empty in retail (single blr).
 void bg_san_noop(void) {
 }
 
@@ -503,7 +503,6 @@ extern void camera_get_view_up(u8, Vec3 *);
 extern f32 car_get_speed(s32);
 extern void car_get_body_mtx(s32, void *);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
-#define BG_SAN_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 // A rand15() value as a float in [-0.5, 0.5].
 static inline f32 centered_randf(s32 r) {
@@ -579,7 +578,7 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
     vec3_add_scaled(&pos, &pos, &side, s);
     pos.x += 5.0f;
     e->pos = pos;
-    k = BG_SAN_CLAMP(lerp_to_zero(t, 1.0f), 0.0f, 0.6f);
+    k = CLAMP_LOW_FIRST(lerp_to_zero(t, 1.0f), 0.0f, 0.6f);
     e->color.x = 170.0f * k;
     e->color.y = 120.0f * k;
     e->color.z = 32.0f * k;
@@ -632,7 +631,6 @@ extern void camera_get_view_interest(u8, BgSanVec *);
 extern f32 car_get_speed(s32);
 extern u32 coli_get_trigger_area_flags(BgSanVec *, s32);
 extern s32 camera_is_sphere_visible(void *, f32);
-#define BG_SAN_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* distance between two points */
 static inline f32 vec3_dist(BgSanVec *a, BgSanVec *b) {
@@ -649,7 +647,7 @@ static inline f32 bg_san_nearest_view_dist(BgSanVec *pos, BgSanVec *cam) {
     dist = vec3_dist(pos, cam);
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, cam);
-        dist = BG_SAN_MIN(dist, vec3_dist(pos, cam));
+        dist = MIN(dist, vec3_dist(pos, cam));
     }
     return dist;
 }
@@ -800,7 +798,6 @@ typedef struct {
 } BgSanSandCloudNode;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
-#define BG_SAN_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 typedef struct BgSanModelHeader {
     u8 pad_0[0x24];
@@ -847,7 +844,7 @@ void bg_san_draw_sand_cloud(BgSanSandCloudSource *src) {
     mathutil_mtxA_to_mtx(packet.mtx);
 
     size = src->size;
-    scale = BG_SAN_CLAMP01(dist);
+    scale = CLAMP_LOW_FIRST(dist, 0.0f, 1.0f);
     bright = env->cloud_brightness;
     packet.half_size = 0.70710677f * size;
     packet.color.bytes[0] = (bright * ((u8)src->r * scale));
@@ -1070,7 +1067,6 @@ typedef struct {
 
 extern void *av_disp_get_effective_header(void *);
 extern void *av_disp_get_effective_vertices(void *);
-#define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void bg_san_init_flag(CourseFlag *flag, void *model) {
     u32 *count;
@@ -1253,7 +1249,7 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
 
         for (i = 0, a = &flag->nodes[31]; i < flag->node_count - 31; i++, a++) {
             f = ((s32)i / 11 + 1) / 12.0f;
-            a->weight = -CLAMP_D9224(f, 0.0f, 1.0f);
+            a->weight = -CLAMP_LOW_FIRST(f, 0.0f, 1.0f);
             if (i == 0 || i == 10) {
                 a->weight = 0.0f;
             }
