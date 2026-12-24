@@ -84,6 +84,7 @@ void av_disp_skin_vertices(void *skin);
 #endif
 void av_disp_draw_effective_model(AvModel *model, AvSkinList *skin, AvTexture *textures);
 void av_disp_draw_effective_model_pass(AvModel *model, AvSkinList *skin, AvTexture *textures, s32 opaque);
+/* Original assembly: paired-single copies to the FIFO, dcbt, and the FIFO address as in av_disp_call_display_list. */
 #ifdef __MWERKS__
 asm void av_disp_draw_strips_offset32(u32 attributes, void *vertices, void *list, u32 count);
 asm void av_disp_draw_strips_offset16(u32 attributes, void *vertices, void *list, u32 count);
@@ -435,6 +436,9 @@ static inline u8 BeginMaterial(AvMaterial *material, AvTexture *textures) {
     return 1;
 }
 
+/* Original assembly: the FIFO address is built with lis 0xcc00 and ori 0x8000. Compiled code in this game always folds it into the
+ * store (lis 0xcc01 and a displacement of -0x8000, 96 functions); among the FIFO writers only the assembly routines of this
+ * library use ori. */
 #ifdef __MWERKS__
 asm void av_disp_call_display_list(void *list, u32 size) {
     nofralloc
@@ -500,6 +504,7 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
     return list;
 }
 
+/* Original assembly: paired-single loads and stores with the graphics quantization registers set by hand (mtspr). */
 #ifdef __MWERKS__
 asm void av_disp_skin_vertices(void *skin) {
     nofralloc
@@ -795,6 +800,8 @@ void av_disp_draw_strips_offset32(u32 attributes, void *vertices, void *list, u3
 }
 #endif
 
+/* Original assembly: the FIFO address as in av_disp_call_display_list, a branch hint on one of four equal tests (beq+), and
+ * scratch registers up to r12 while r0 is never used. */
 #ifdef __MWERKS__
 asm void av_disp_draw_strips_offset16(u32 attributes, void *vertices, void *list, u32 count) {
     nofralloc
@@ -961,6 +968,7 @@ void av_disp_end_model(s32 usesMtxPalette) {
     gxutil_set_vtx_attr_fmt(0, 10, 0, 4, 0);
 }
 
+/* Original assembly: the FIFO address as in av_disp_call_display_list, with r0 never used. */
 #ifdef __MWERKS__
 asm void av_disp_write_bp_reg(u32 value) {
     nofralloc

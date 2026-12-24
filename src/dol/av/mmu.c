@@ -221,6 +221,7 @@ void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect) {
 
 /* The segment-register read, TLB/cache invalidation and SDR1 hash-table lookup are
  * CodeWarrior asm functions in the original (mfsrin, tlbie/tlbsync, mfsdr1; no compiler frame). */
+/* Original assembly (the routines below): segment, page table and TLB instructions that C cannot express. */
 #ifdef __MWERKS__
 asm u32 mmu_get_vsid(register u32 ea) {
     nofralloc

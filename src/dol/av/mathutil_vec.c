@@ -405,6 +405,8 @@ void mathutil_mtxA_nlerp_rotation(f32 t, f32 (*mtx)[4]) {
     mathutil_vec_normalize_len((Vec3 *)p[2]);
 }
 
+/* Original assembly: the end tests are held in cr1 and cr5 across a conditional return, and the end of both strings is tested
+ * although equal characters make the second test redundant. */
 #ifdef __MWERKS__
 asm void mathutil_str_equal(void) {
     nofralloc
@@ -437,6 +439,7 @@ s32 mathutil_str_equal(const char *a, const char *b) {
 }
 #endif
 
+/* Original assembly: written like mathutil_str_equal, with cr1, cr5 and cr6 chosen by hand. */
 #ifdef __MWERKS__
 asm void mathutil_strn_equal(void) {
     nofralloc

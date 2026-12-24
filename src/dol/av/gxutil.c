@@ -392,6 +392,7 @@ void gxutil_set_vtx_desc_direct(u32 value) {
 void gxutil_draw_noop(void) {
 }
 
+/* Original assembly (this function and gxutil_load_pos_nrm_mtxA): paired-single copies to the FIFO, sync and mfspr. */
 #ifdef __MWERKS__
 asm void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) {
     nofralloc
