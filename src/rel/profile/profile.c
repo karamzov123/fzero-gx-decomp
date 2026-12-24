@@ -4316,7 +4316,7 @@ extern s32 load_cancel(u32);
 extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
-extern u32 load_queue_call(uintptr_t, uintptr_t);
+extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
 extern s32 car_load_from_archive(s32, s32, s32, void *);
 extern void archive_change_dir(void *);
 extern void car_load(void *, void *);
@@ -4430,7 +4430,7 @@ static inline void profile_preload_robs(s16 index) {
         profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, 1);
     }
     profile_state.rob_load_state = 1;
-    profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback_address, profile_state.rob_preload_callback_arg);
+    profile_state.load_call_index = load_queue_call((void *)profile_state.rob_preload_callback_address, (void *)profile_state.rob_preload_callback_arg);
 }
 
 void profile_driver_init(void) {

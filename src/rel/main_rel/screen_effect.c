@@ -195,7 +195,11 @@ extern void screen_effect_draw_sphere_cull_front(void);
 extern void screen_effect_draw_sphere_cull_back();
 extern void GXCopyTex(void* dest, u8 clear);
 extern void gx_cache_set_tex_copy_src();
+#ifdef __MWERKS__
 extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, u32 format, u32 mipmap);
+#else
+extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
+#endif
 extern void screen_effect_init_glow(s32);
 extern f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect);
 extern void screen_effect_calc_image_sizes(ScreenEffect *obj);

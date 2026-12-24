@@ -900,7 +900,7 @@ u32 load_queue_set_aram_cursor(u32 value) {
 }
 
 /* Queues a call of arg0 with the argument arg1, once the loads before it are done. */
-u32 load_queue_call(uintptr_t callback, uintptr_t callback_arg) {
+u32 load_queue_call(void *callback, volatile void *callback_arg) { /* fzgx-allow: S2 callers pass volatile cursor/handle slots */
     u32 index;
     s32 next;
     LoadCommand *cmd;
@@ -918,8 +918,8 @@ u32 load_queue_call(uintptr_t callback, uintptr_t callback_arg) {
     cmd = load_commands + index;
     load_queue_write_index = next;
     cmd->type = 13;
-    cmd->first_arg = callback;
-    cmd->second_arg = callback_arg;
+    cmd->first_arg = (uintptr_t)callback;
+    cmd->second_arg = (uintptr_t)callback_arg;
     return current;
 }
 

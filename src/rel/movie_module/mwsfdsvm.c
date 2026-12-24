@@ -10,7 +10,7 @@ typedef int (*SvmServerFn)(void *object);
 extern int vsprintf(char *output, const char *format, __va_list arguments); /* vsprintf */
 extern int SVM_TestAndSet(int *lock);                                  /* SVM_TestAndSet */
 extern void SVM_Finish(void);                                      /* SVM_Finish */
-extern void SVM_Init();                                      /* SVM_Init */
+extern void SVM_Init(void);                                      /* SVM_Init */
 extern void SVM_GotoSvrBorder(int server_type);                           /* SVM_GotoSvrBorder */
 extern void SVM_SetCbSvrId(int server_type, int id, SvmServerFn function, void *object); /* SVM_SetCbSvrId */
 extern void SVM_DelCbSvr(int server_type, int id);                   /* SVM_DelCbSvr */

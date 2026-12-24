@@ -166,7 +166,7 @@ extern void scene_models_free(s32);
 extern void load_update(void);
 extern s32 load_is_busy(void);
 extern void load_queue_reset_aram_cursor(void);
-extern u32 load_queue_call(uintptr_t callback, uintptr_t callback_arg);
+extern u32 load_queue_call(void *callback, volatile void *callback_arg); /* fzgx-allow: S2 queued callback writes its argument */
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
 extern void load_queue_reset_stream_buffer(void);
 extern void load_free_all_slots(void);
@@ -4652,7 +4652,7 @@ void story_mode_sel_scn_init(void) {
         scene_models_preload(6);
         if (story_mode_stream_buffer != -1) {
             load_queue_reset_stream_buffer();
-            load_queue_call((uintptr_t)story_mode_free_stream_buffer, (uintptr_t)&story_mode_stream_buffer);
+            load_queue_call(story_mode_free_stream_buffer, &story_mode_stream_buffer);
         }
         OSSetCurrentHeap(heap);
     }
