@@ -26,8 +26,8 @@ void timer_slot_start(u32 timer_index) {
 /* Microseconds elapsed since the tick stored in slot arg0 (the expression is the SDK's OSTicksToMicroseconds). */
 /* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows differ (the slot index
  * stays in a register). The original source did cause the spill: GX and F-Zero AX have it, and so does Super Monkey
- * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, where the matching source also
- * needs `volatile int timerId`). But `*(u32 *)&timer_index` and a union local give the same bytes, and nothing shows
+ * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, whose matching source has to
+ * declare the parameter the same way). But `*(u32 *)&timer_index` and a union local give the same bytes, and nothing shows
  * which form the original had. */
 u32 timer_slot_elapsed_us(volatile s32 timer_index) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {

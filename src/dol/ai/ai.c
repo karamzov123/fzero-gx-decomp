@@ -263,7 +263,7 @@ void __AI_SRC_INIT(void) {
     OSTime rising_32khz = 0;
     OSTime rising_48khz = 0;
     OSTime diff = 0;
-    OSTime unused_time = 0;
+    OSTime unused_time; /* unread; retail has its 8 bytes in the frame */
     OSTime wait_ticks = 0;
     u32 start_count_32khz = 0;
     u32 start_count_48khz = 0;
