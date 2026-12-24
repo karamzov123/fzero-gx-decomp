@@ -14,6 +14,7 @@ extern GamePad pad_buttons[4];
 extern void alloc_recreate_main_heap(void);
 extern void sound_mode_init(void);
 #include "game/mode.h"
+#include "font_color.h"
 
 extern void sound_mode_main(void);
 extern void sound_mode_exit(void);
@@ -174,9 +175,6 @@ extern void background_init_common(void);
 
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void font_set_color(GXColor value);
-extern void sprite_set_image_rect(FontDrawPacket*,u32,s16,s16,s16,s16);
-extern int SprToBuf(FontDrawPacket*);
 extern void font_printf_fit_width(f32,const char*,...);
 void StaffRollDispScroll(void) {
     f32 scroll_y;
@@ -354,9 +352,6 @@ extern void background_init_common(void);
 
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
-extern void font_set_color(GXColor value);
-extern void sprite_set_image_rect(FontDrawPacket *, u32, s16, s16, s16, s16);
-extern int SprToBuf(FontDrawPacket *);
 void StaffRollDispPage(void) {
     StaffRollLine *line;
     s32 start;

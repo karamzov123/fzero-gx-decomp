@@ -81,7 +81,7 @@ extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);
 extern void gx_cache_set_projection(void *, s32);
 extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
-extern void gx_cache_set_tex_copy_dst(u16, u16, u32, u32);
+extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
 extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void av_disp_set_draw_callback(void *);
 extern void ord_tbl_insert_node(void *, void *);

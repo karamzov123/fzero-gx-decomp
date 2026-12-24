@@ -34,6 +34,7 @@ typedef struct {
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
+#include "dol/gx_state_cache.h"
 extern void bg_met_setup_sprite_tev(int, int);
 extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void objput_draw_model(void *value);
@@ -70,7 +71,6 @@ extern void bg_met_draw_comet_particles(void *);
 extern void bg_met_init_motes(void *);
 extern void bg_met_update_motes(void *);
 extern void bg_met_draw_motes(void *);
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
 extern void background_init_common();
 
 

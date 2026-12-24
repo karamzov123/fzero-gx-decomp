@@ -198,7 +198,7 @@ void SVM_Finish(void) {
 
 
 
-void SVM_Init(const char *build) {
+void SVM_Init(void) {
     if (svm_init_cnt == 0) {
         svm_clear();
     }

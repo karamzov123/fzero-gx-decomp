@@ -18,7 +18,7 @@ typedef struct {
 } PrintEntry;
 
 #include "game/font_info.h"
-extern void font_set_color(GXColor value);
+#include "font_color.h"
 extern void sprite_clear_wide_anchor(void);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);

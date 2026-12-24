@@ -28,6 +28,7 @@ void bg_for_load(void) {
 }
 
 #include "rel/main_rel/bg_san.h"
+#include "dol/gx_state_cache.h"
 
 extern void bg_for_init_spot_lights();
 
@@ -256,7 +257,6 @@ extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void objput_set_mul_color(f32, f32, f32, f32);
 extern void av_material_set_blend_override(s32, s32);
 extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
-extern void gx_cache_set_alpha_update(u8);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void objput_set_tex_mtx(s32, f32 (*)[4]);
 extern void av_material_reset_blend_override(void);

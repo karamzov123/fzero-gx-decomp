@@ -15,6 +15,7 @@
 #include "dol/globals.h"
 
 #include "mathutil_data.h"
+#include "dol/gx_state_cache.h"
 
 
 
@@ -61,10 +62,7 @@ extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetDstAlpha(u8 enable, u8 alpha);
 extern void gxutil_init(void);
-extern void gx_cache_set_disp_copy_src(u16, u16, u16, u16);
-extern void gx_cache_set_disp_copy_dst(u16, u16);
 
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);
 extern void GXSetDither(u8);
 void av_system_init_math_constants(void);

@@ -19,6 +19,9 @@
 #include "game/pad.h"
 #include "dolphin/GXVert.h"
 #include "mathutil_sum_of_sq_2.h"
+#include "dol/gx_state_cache.h"
+#include "font_color.h"
+#include "rel/main_rel/screen.h"
 
 
 /* option_common_disp */
@@ -248,7 +251,6 @@ extern void load_mode_bitmaps(s16 index);
 extern void load_free_mode_bitmaps(s16);
 extern void bitmap_create_heap(int);
 extern void bitmap_destroy_heap(u32);
-extern void font_set_color(GXColor);
 extern void font_set_add_color(GXColor);
 extern void font_begin_text_bounds(void);
 extern void font_draw_window(GXColor color, f32 value);
@@ -258,7 +260,6 @@ extern void font_draw_highlight(GXColor, f32, f32);
 extern void font_save_state(void);
 extern void font_restore_state(void);
 void sprite_draw_quad(FontDrawPacket* packet, f32 width, f32 height);
-extern int SprToBuf(FontDrawPacket *);
 extern void sprite_draw_buffer(void);
 void sprite_set_image_rect(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 height);
 void sprite_set_rect(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
@@ -270,8 +271,6 @@ extern void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y
 #define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)((u8 *)(color), (name), (x), (y), (z), (w), (h))
 #endif
 void sound_bgm_play_new(void *h, s32 track);
-extern s8 screen_is_wide(void);
-extern void screen_set_mode(u8);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern u8 memcard_get_busy_slots(void);
 extern s32 memcard_get_result(void);
@@ -312,7 +311,6 @@ extern void screen_2d_setup_projection(void);
 extern void screen_fade_set_alpha(f32);
 extern void gxutil_save_projection(void);
 extern void gxutil_restore_projection(void);
-extern void gx_cache_set_line_width(u8, s32);
 #include "game/sound_streams.h"
 #include "game/mode.h"
 

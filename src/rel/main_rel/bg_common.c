@@ -55,6 +55,8 @@ extern StarterBoxFace starter_box_faces[6];
 extern StarterBoxVertex starter_box_vertices[8];
 
 #include "game/main_rel/rain.h"
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/perspective.h"
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
    debug calls below (their __LINE__ arguments). */
@@ -590,10 +592,6 @@ extern u32 bg_common_marker_object_ids[2];
 
 
 extern u16 effect_rand15(void);
-extern void gx_cache_set_ind_tex_mtx(int, void *, s8);
-extern void gx_cache_set_ind_tex_order(s32, s32, s32);
-extern void gx_cache_set_ind_tex_coord_scale(s32, s32, s32);
-extern void gx_cache_set_tev_ind_warp(s32, s32, u8, u8, s32);
 
 typedef struct {
     s32 tev_stage;
@@ -729,8 +727,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void objput_set_mul_color(f32, f32, f32, f32);
 extern void objput_set_add_color(f32, f32, f32, f32);
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern void gx_cache_set_alpha_update(u8);
 
 
 void sun_flare_draw_node(void *ord_node) {
@@ -1594,8 +1590,6 @@ extern void camera_get_view_prev_pos(u8, void *);
 extern s32 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern f32 get_perspective_tan(void);
 
 
 static inline f32 rain_rand15_to_spread(s32 k) {
@@ -1646,8 +1640,6 @@ extern void camera_get_view_prev_pos(u8, void *);
 extern s32 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern f32 get_perspective_tan(void);
 
 
 /* the body of rain_get_view_axes, which retail inlines here */

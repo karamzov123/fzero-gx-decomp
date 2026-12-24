@@ -50,12 +50,13 @@ extern void fade_stop(void);
 extern void screen_fade_set_alpha(f32);
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/archive.h"
+#include "rel/main_rel/screen.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void scene_models_load(u32);
-extern u16 screen_get_fb_width(void);
 extern void DrawOrdSys(void);
 extern void LightMain(u8 *buf);
 
@@ -4136,7 +4137,6 @@ void * profile_rob_preload_done_callback(void) {
 /* advances a pending mode change or screen transition; nonzero while one is still running */
 struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void archive_change_dir(void *);
 extern void car_load(void *,void *);
 
 /* loads machine index into its table entry and draws it once with its default parameters */
@@ -4316,9 +4316,8 @@ extern s32 load_cancel(u32);
 extern s16 sels_get_car_chara_id(s16);
 extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
-extern u32 load_queue_call(uintptr_t, uintptr_t);
+extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
 extern s32 car_load_from_archive(s32, s32, s32, void *);
-extern void archive_change_dir(void *);
 extern void car_load(void *, void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);
@@ -4430,7 +4429,7 @@ static inline void profile_preload_robs(s16 index) {
         profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, 1);
     }
     profile_state.rob_load_state = 1;
-    profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback_address, profile_state.rob_preload_callback_arg);
+    profile_state.load_call_index = load_queue_call((void *)profile_state.rob_preload_callback_address, (void *)profile_state.rob_preload_callback_arg);
 }
 
 void profile_driver_init(void) {
@@ -4735,7 +4734,6 @@ extern u32 profile_cleared_u32;
 extern s32 profile_next_submode;
 extern void MachineProfileDisp(void *context);
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void archive_change_dir(void *);
 extern void car_load(void *,void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);

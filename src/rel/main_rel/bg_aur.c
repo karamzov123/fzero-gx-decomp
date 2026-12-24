@@ -21,6 +21,8 @@
 #include "game/vec3.h"
 
 #include "game/motes.h"
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/perspective.h"
 
 typedef Vec3 BgAurVec;
 
@@ -80,7 +82,6 @@ extern void background_update_common(void);
 extern void background_draw_common(void);
 extern u32 background_get_view_count_mask(void);
 extern s16 game_get_submode(void);
-extern f32 get_perspective_tan(void);
 extern void camera_reset_viewport();
 extern void *car_get_progress(s32 index);
 #include "game/scene_work.h"
@@ -96,7 +97,6 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 #else
 extern void mathutil_mtxA_rotate_z(s32 angle);
 #endif
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
 void bg_aur_init_spot_lights(BgAurWork *work);
 void bg_aur_exit_spot_lights(BgAurWork *work);
 void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask);

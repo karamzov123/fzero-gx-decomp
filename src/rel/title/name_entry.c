@@ -58,10 +58,10 @@ typedef struct NameEntryPage {
 #include "game/game_main.h"
 
 #include "game/name_tables.h"
+#include "font_color.h"
 
 
 extern TaskNode *event_finish_current(void);
-extern void font_set_color(GXColor value);
 extern void *av_copy_memset_lc(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case

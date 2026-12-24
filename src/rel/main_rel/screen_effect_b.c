@@ -22,6 +22,8 @@
 #include "psvec.h"
 #include "font.h"
 #include "fpscr.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 
 
@@ -155,19 +157,14 @@ extern void stage_unload_select(void);
 extern void *mdlload_texture_list_lz(void *name);
 extern void *mdlload_model_archive_lz(void *name, void *user);
 #include "game/game_main.h"
-extern s8 screen_is_wide(void);
-extern void save_perspective(void);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void CalcSingleLight(void *value);
 extern void objput_set_alpha(f32 alpha);
 extern void objput_set_mul_color(f32 r, f32 g, f32 b, f32 a);
-extern void restore_perspective(void);
-extern f32 get_perspective_tan(void);
 extern void *stage_get_last_lod_model(ModelLodTable *table);
 
 

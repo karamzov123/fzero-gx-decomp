@@ -51,6 +51,8 @@ typedef struct DriverFoundModel {
 
 typedef Vec3 DriverVec;
 #include "game/skeleton.h"
+#include "dol/avfile.h"
+#include "rel/main_rel/archive.h"
 
 typedef DriverVaListState VsprintfVaList;
 
@@ -63,7 +65,6 @@ extern s16 sels_get_car_chara_id(s16 car);
 extern s16 sels_get_partner_chara_id(s16 car, s16 partner);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
 extern void *mdlload_texture_list(void *name);
-extern void av_file_change_dir(const char *path);
 extern u32 av_disp_calc_tex_size();
 extern uintptr_t av_load_get_texture_data(void *file, u32 index);
 extern void av_load_free_texture_list(void *value);
@@ -78,12 +79,7 @@ extern void debug_text_set_color(u8 color_code);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_x(u32);
-extern void archive_change_dir(void *path);
 extern DriverFoundModel *av_load_find_model(void *, void *);
-extern void *archive_load_tpl(void *path);
-extern void archive_set_enabled(u32 value);
-extern void ArchiveSetCurrent(intptr_t value);
-extern void archive_set_disc_fallback(u32 value);
 extern void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
 extern void mathutil_mtxA_set_3x3_rotate_z(s32 angle);

@@ -21,6 +21,10 @@
 #include "font.h"
 #include "game/pad.h"
 #include "rel/main_rel/task_manager.h"
+#include "dol/avfile.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -124,20 +128,13 @@ extern void sprite_clear_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
-extern void save_perspective(void);
-extern s8 screen_is_wide(void);
-extern void set_perspective(f32, f32, f32, f32);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void objput_load_or_clear_tex_mtxs(s32);
 extern void objput_set_tex_mtx(s32, void *);
 extern void objput_set_alpha(f32);
-extern void restore_perspective(void);
-extern void font_set_color(GXColor value);
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, u32, u32, u32, u32);
-extern void sprite_set_image_rect(FontDrawPacket *, u32, s16, s16, s16, s16);
 
-extern void av_file_change_dir(const char *);
 extern void screen_fade_set_alpha(f32);
 extern f32 mathutil_sin(s32);
 extern void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 priority, u8 *course);
@@ -166,7 +163,7 @@ extern void scene_models_free(s32);
 extern void load_update(void);
 extern s32 load_is_busy(void);
 extern void load_queue_reset_aram_cursor(void);
-extern u32 load_queue_call(uintptr_t callback, uintptr_t callback_arg);
+extern u32 load_queue_call(void *callback, volatile void *callback_arg); /* fzgx-allow: S2 queued callback writes its argument */
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
 extern void load_queue_reset_stream_buffer(void);
 extern void load_free_all_slots(void);
@@ -4652,7 +4649,7 @@ void story_mode_sel_scn_init(void) {
         scene_models_preload(6);
         if (story_mode_stream_buffer != -1) {
             load_queue_reset_stream_buffer();
-            load_queue_call((uintptr_t)story_mode_free_stream_buffer, (uintptr_t)&story_mode_stream_buffer);
+            load_queue_call(story_mode_free_stream_buffer, &story_mode_stream_buffer);
         }
         OSSetCurrentHeap(heap);
     }

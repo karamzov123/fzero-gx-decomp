@@ -27,6 +27,8 @@
 #include "sofdec/sj.h"
 #include "game/rand.h"
 #include "game/rob.h"
+#include "rel/main_rel/archive.h"
+#include "rel/main_rel/perspective.h"
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -71,18 +73,6 @@ extern void ADXT_Stop(struct ADXTHandle *);
 extern void *free_camera_get(void);
 extern void camera_setup_view_mtx(void *);
 extern s32 winning_get_spade_count(void);
-extern void *archive_get_data(s32);
-extern void archive_set_enabled(u32 value);
-extern void ArchiveSetCurrent(intptr_t value);
-extern s32 archive_load(const char *path);
-extern u8 *archive_open_start_addr(const char *path);
-extern void ArchiveFreeARC(s32 value);
-extern s32 alloc_read(const char *path, void *file);
-extern s32 archive_try_alloc_read(const char *path, void *file);
-extern u32 archive_get_file_size(const char *path);
-extern void archive_change_dir(const char *directory);
-extern void archive_free_file_data(void *);
-extern struct AvTextureList *archive_load_tpl(const char *path);
 extern void offset_table_relocate(void *archive);
 #ifdef __MWERKS__
 extern char *strtable_get(StringTable *table, u16 index);
@@ -105,7 +95,6 @@ extern void objput_load_or_clear_tex_mtxs(s32);
 extern void objput_set_tex_mtx(s32, void *);
 extern void objput_set_tex_mtx_from_translate_xy(s32 value, f32 value1, f32 value2);
 extern void objput_set_add_color(f32, f32, f32, f32);
-extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos_in_cells(int, int);
 extern void debug_text_set_color(u8 color_code);

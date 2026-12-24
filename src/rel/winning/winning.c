@@ -43,6 +43,8 @@ typedef struct LiveCamera {
 
 #include "game/race_result.h"
 #include "game/rob.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
 
 typedef struct WinCpuDriver {
     u32 flags;
@@ -164,7 +166,6 @@ extern s32 load_is_busy(void);
 extern void load_free_all_slots(void);
 extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
-extern void font_set_color(GXColor value);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
@@ -212,7 +213,6 @@ extern void sound_stream_fade(s32, s16);
 #else
 extern void sound_stream_fade(u32, s32);
 #endif
-extern f32 get_perspective_tan(void);
 extern void debug_text_printf(const char *, ...);
 extern void debug_text_puts(const char *);
 extern void debug_text_set_pos_in_cells(int, int);

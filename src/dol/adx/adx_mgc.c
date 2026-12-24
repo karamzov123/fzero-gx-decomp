@@ -51,7 +51,12 @@ typedef struct AdxmCallbackPair {
 } AdxmCallbackPair;
 
 extern void SVM_Finish(void);
+#ifdef __MWERKS__
 extern void SVM_Init(const char *build);
+#else
+extern void SVM_Init(void);
+#define SVM_Init(build) ((void)(build), (SVM_Init)())
+#endif
 extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);

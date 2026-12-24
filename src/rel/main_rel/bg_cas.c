@@ -24,6 +24,7 @@ extern void background_update_common(void);
 extern void bg_cas_update_coins(void);
 
 #include "game/game_main.h"
+#include "rel/main_rel/perspective.h"
 
 typedef struct BgCasDiceViews {
     u8 pad0[0x104];
@@ -150,7 +151,6 @@ void bg_cas_draw(void) {
 void bg_cas_noop(void) {
 }
 
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
 void bg_cas_init_dice_views(BgCasWork *work) {
     BgCasDiceViews *view;
@@ -224,7 +224,6 @@ typedef struct {
 extern s16 game_get_submode(void);
 extern void screen_effect_set_capture_disabled(u8, u8);
 extern void *screen_effect_get_tex_obj(u8, u8);
-extern f32 get_perspective_tan(void);
 extern void objput_set_alpha(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);

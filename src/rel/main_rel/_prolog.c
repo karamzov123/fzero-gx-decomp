@@ -45,6 +45,9 @@ extern u8 parts_name_codes[308];
 extern u8 parts_name_cache[];
 extern u32 game_rand_seed;
 #include "game/game_main.h"
+#include "dol/avfile.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 
 
@@ -58,8 +61,6 @@ extern u32 game_rand_seed;
 
 extern void CARDInit(void);
 extern void GXClearGPMetric(void);
-extern f32 get_aspect_ratio(void);
-extern void set_perspective(f32, f32, f32, f32);
 extern void mathutil_set_screen_size(f32, f32);
 extern void retrace_init(void);
 extern void disc_error_set_poll_callback(void (*)(void));
@@ -78,7 +79,6 @@ extern void sprite_init_objects(void);
 extern void screen_effect_init(void);
 extern void window_load(void);
 extern void debug_text_set_color(u8);
-extern void prog_init_question(void);
 extern void mode_init(void);
 extern void ord_tbl_init_buffer(void *, u32);
 extern void ord_tbl_init(void *, u32, f32, f32, f32);
@@ -88,7 +88,12 @@ extern void load_init(void);
 extern void peek_z_init(void);
 extern void scene_models_load_common(void);
 extern void *CARDGetDiskID(s32);
+#ifdef __MWERKS__
 extern s32 CARDSetDiskID(s32, CardSlot);
+#else
+extern s32 CARDSetDiskID(s32, const void *);
+#define CARDSetDiskID(chan, slot) (CARDSetDiskID)((chan), &(slot))
+#endif
 extern void av_frame_show_buffer(void);
 extern u32 retrace_get_count(void);
 extern void av_frame_set_retrace_interval(s32);
@@ -129,7 +134,6 @@ extern void screen_2d_draw(void);
 extern void debug_print_draw_kind(s32);
 extern void window_call_hook_0(void);
 extern void window_call_hook_1(void);
-extern void screen_draw_border_lines(void);
 extern s32 efb_peek_is_enabled(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void efb_peek_read(void);
@@ -143,7 +147,6 @@ extern u32 av_frame_get_fifo_used(void);
 extern s32 game_is_paused2(void);
 extern void parts_init_name_codes(void *data, s16 value);
 extern void bg_win_set_string_table(void *obj);
-extern void av_file_change_dir(void *);
 extern void bitmap_reload_all(void);
 extern void game_exit(void);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);

@@ -48,7 +48,11 @@ extern void DCStoreRange(void *, u32);
 extern u8 JpegDecReadHuffTables(THPDecoder *);
 extern u8 JpegDecReadFrameHeader(THPDecoder *);
 extern u8 JpegDecReadQuantTables(THPDecoder *);
+#ifdef __MWERKS__
 extern u8 JpegDecReadScanHeader(THPDecoder *);
+#else
+extern s32 JpegDecReadScanHeader(THPDecoder *);
+#endif
 extern void JpegDecDecodeMcuRowLinear(THPDecoder *dec);
 extern void JpegDecDecodeMcuRowTiled(THPDecoder *dec);
 extern void JpegDecConvRow444ToYUY2(u8 *out, u8 *y, u8 *u, u8 *v, u32 width);

@@ -33,6 +33,9 @@
 #include "rel/main_rel/burner.h"
 #include "fpscr_trunc.h"
 #include "psvec.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 typedef struct SelVec3 {
     f32 x;
@@ -73,24 +76,19 @@ typedef struct {
     f32 cam_intr_z;
 } CarViews2pContext;
 #include "game/game_main.h"
-extern f32 get_aspect_ratio(void);
 extern f64 pow(f64, f64);
 extern void sprite_draw_now(void *);
-extern s8 screen_is_wide(void);
 extern u16 bitmap_get_image_height(u32 value);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern u32 av_material_set_light_mask(u32 lights);
 
 extern void sprite_set_wide_anchor(u32 value);
 extern void sprite_clear_wide_anchor(void);
 extern void objput_set_alpha(f32 alpha);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void mathutil_mtxA_from_view_look_at_roll(SelVec3 *, SelVec3 *, s16);
 extern void av_material_set_tex_mtx(u32 index, void *transform);
 extern MachineRecord *sels_get_machine_records(void);
 extern MachineRecord *game_get_machine_records_ptr();
-extern void font_set_color(GXColor value);
 extern s16 sels_get_car_chara_id(s16);
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void font_printf_fit_width(f32, const char *, ...);
@@ -151,8 +149,6 @@ extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
 extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32 buttons);
-extern u16 screen_get_xfb_height(void);
-extern u16 screen_get_fb_width(void);
 extern void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
 extern void CalcSingleLight(void *value);
 extern void sels_disp_message_bar_sized(const char *message, s32 ac_mode);
@@ -6521,7 +6517,6 @@ typedef struct {
     u32 words[11];
 } U32x11;
 
-extern int SprToBuf(FontDrawPacket *);
 
 static const u32 sels_cup_icon_image_ids[11] = {
     0x0000A102U, 0x0000A102U, 0x0000A103U, 0x0000A104U, 0x0000A105U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A102U, 0x0000A102U

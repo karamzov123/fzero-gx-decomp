@@ -57,6 +57,7 @@ extern void bg_san_update_dust(struct BgSanDustView *obj);
 
 extern void phys_append_shadow_tev_stage(void *obj);
 #include "game/game_main.h"
+#include "rel/main_rel/perspective.h"
 extern s32 alloc_switch_to_main_heap(void);
 extern void alloc_restore_heap(void);
 extern void screen_effect_free_all(void);
@@ -504,8 +505,6 @@ extern void camera_get_view_interest(u8, Vec3 *);
 extern void camera_get_view_up(u8, Vec3 *);
 extern f32 car_get_speed(s32);
 extern void car_get_body_mtx(s32, void *);
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern f32 get_perspective_tan(void);
 /* SMB1 mathutil_mtxA_tf_vec / mathutil_vec_normalize_len (DOL mathutil asm) */
 #define BG_SAN_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 

@@ -46,6 +46,7 @@ extern int strtable_find(StringTable *table, const char *value);
 extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
+#include "rel/main_rel/perspective.h"
 extern void sprite_draw_now(void *);
 
 typedef struct BurnerObj {
@@ -648,7 +649,6 @@ typedef struct {
 
 
 extern f32 burner_calc_near_camera_fade(BurnerCarBody *owner);
-extern f32 get_perspective_tan(void);
 extern f32 mathutil_vec_cos_between(void *, void *);
 extern u16 effect_rand15(void);
 extern int camera_is_view_driving(u8);
