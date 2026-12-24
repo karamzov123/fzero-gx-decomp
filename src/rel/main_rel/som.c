@@ -171,7 +171,7 @@ SomResult som_decode_lzss_mem(SomLzssArgs *args) {
 // followed by flag-byte coded literals and 12/4-bit back references.
 // Returns the decompressed size, or 0 on failure.
 u32 som_decode_file_sync(char *path, u8 *out, u8 *read_buffer) {
-    u8 file[0x5c];
+    LoadHandle file;
     u32 hdr[2];
     u8 window[0x1000 + 18 - 1];
     u32 offset;
@@ -312,7 +312,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     u32 size;
     void *buffers[2];
     u32 header[2];
-    u8 file[0x5c];
+    LoadHandle file;
     u8 window[0x1000 + 0x12 - 1];
     int offset;
     int r;
@@ -334,14 +334,14 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     som_file_offset = 0;
     som_read_buffer_index = 0;
     if (handle != 0) {
-        mem_util_copy(file, handle, 0x5c);
-    } else if (load_open(source, file) == 0) {
+        mem_util_copy(&file, handle, 0x5c);
+    } else if (load_open((const char *)source, &file) == 0) {
         return 0;
     }
 #ifndef __MWERKS__
     som_read_done = SOM_READ_READY;
-    if (load_get_size(file) < 8) {
-        load_close(file);
+    if (load_get_size(&file) < 8) {
+        load_close(&file);
         return 0;
     }
 #endif
@@ -356,23 +356,23 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
         if (buffers[1] != NULL) {
             alloc_free_to_heap(__OSCurrHeap, buffers[1], som_str_som_c, 0x277);
         }
-        load_close(file);
+        load_close(&file);
         return 0;
     }
 #endif
 
 #ifdef __MWERKS__
-    header[0] = som_read_byte_async(file, buffers) << 24;
-    header[0] |= som_read_byte_async(file, buffers) << 16;
-    header[0] |= som_read_byte_async(file, buffers) << 8;
-    header[0] |= som_read_byte_async(file, buffers);
-    header[1] = som_read_byte_async(file, buffers) << 24;
-    header[1] |= som_read_byte_async(file, buffers) << 16;
-    header[1] |= som_read_byte_async(file, buffers) << 8;
-    header[1] |= som_read_byte_async(file, buffers);
+    header[0] = som_read_byte_async(&file, buffers) << 24;
+    header[0] |= som_read_byte_async(&file, buffers) << 16;
+    header[0] |= som_read_byte_async(&file, buffers) << 8;
+    header[0] |= som_read_byte_async(&file, buffers);
+    header[1] = som_read_byte_async(&file, buffers) << 24;
+    header[1] |= som_read_byte_async(&file, buffers) << 16;
+    header[1] |= som_read_byte_async(&file, buffers) << 8;
+    header[1] |= som_read_byte_async(&file, buffers);
 #else
     for (i = 0; i < 8; i++) {
-        ((u8 *)header)[i] = som_read_byte_async(file, buffers);
+        ((u8 *)header)[i] = som_read_byte_async(&file, buffers);
     }
 #endif
 
@@ -380,7 +380,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     size = PPC_LWBRX(header, 4);
     if (end == 0 || size == 0) {
 #ifndef __MWERKS__
-        som_close_stream(file, buffers);
+        som_close_stream(&file, buffers);
 #endif
         return 0;
     }
@@ -403,14 +403,14 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
             if (pos >= end) {
                 break;
             }
-            flags = som_read_byte_async(file, buffers) | 0xff00;
+            flags = som_read_byte_async(&file, buffers) | 0xff00;
             pos++;
         }
         if (flags & 1) {
             if (pos >= end) {
                 break;
             }
-            c = som_read_byte_async(file, buffers);
+            c = som_read_byte_async(&file, buffers);
             *out++ = c;
             pos++;
             window[r] = c;
@@ -420,11 +420,11 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
             if (pos >= end) {
                 break;
             }
-            offset = som_read_byte_async(file, buffers);
+            offset = som_read_byte_async(&file, buffers);
             if (pos + 1 >= end) {
                 break;
             }
-            len = som_read_byte_async(file, buffers);
+            len = som_read_byte_async(&file, buffers);
             pos += 2;
             offset |= (len & 0xf0) << 4;
             len = (len & 0xf) + 2;
@@ -438,7 +438,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
         }
     }
 
-    som_close_stream(file, buffers);
+    som_close_stream(&file, buffers);
 #ifndef __MWERKS__
     if (som_read_done == SOM_READ_FAILED) {
         return 0;

@@ -4,6 +4,7 @@
 // Types (and the externs that name them) of live_camera.c, hoisted out of its prologue so that
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
+#include "rel/main_rel/load_api.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
@@ -31,11 +32,6 @@ typedef struct {
     u32 size;
 } LiveCamLoadSlot;
 
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    LiveCamLoadSlot entry;
-} LiveCamLoadHandle;
 
 typedef struct {
     u8 mode;
@@ -66,10 +62,6 @@ typedef struct {
 } LiveCamMtx;
 
 extern void sound_bgm_play(AdxtStopHandle *, u32);
-extern int load_open(char *, LiveCamLoadHandle *);
-extern u32 load_get_size(LiveCamLoadHandle *);
-extern void load_read(LiveCamLoadHandle *, void *, u32, u32);
-extern void load_close(LiveCamLoadHandle *);
 extern void live_camera_init_course_shot(LiveCamCourseState *);
 extern void car_get_pos(int, Vec3 *);
 /* returns a status in r3 (effect_update_car_break_ptcl tests it; stcoli.c callers store it) */

@@ -1772,7 +1772,7 @@ typedef struct {
 
 void starter_load_compo(void) {
     char name[0x80];
-    u8 info[0x5C];
+    LoadHandle info;
     StarterCompoModel *models[2];
     s32 j;
     AvModelEntry *set;
@@ -1791,13 +1791,13 @@ void starter_load_compo(void) {
     starter_compo_max_jpeg_size = 0;
     for (i = 0; i < 210; i++) {
         sprintf(name, "jpeg/compo/compo%03d.jpg", i + 1);
-        if (load_open(name, info) == 0) {
+        if (load_open(name, &info) == 0) {
             OSReport("file '%s' ", name);
             OSPanic(bg_common_str_bg_common_c, BG_COMMON_LINE(0x83A), "is not in ARAM");
         }
-        starter_compo_sizes[i] = load_get_size(info);
-        starter_compo_aram_addrs[i] = (u32)(uintptr_t)load_get_start_addr(info);
-        load_close(info);
+        starter_compo_sizes[i] = load_get_size(&info);
+        starter_compo_aram_addrs[i] = (u32)(uintptr_t)load_get_start_addr(&info);
+        load_close(&info);
         if (starter_compo_max_jpeg_size < starter_compo_sizes[i]) {
             starter_compo_max_jpeg_size = starter_compo_sizes[i];
         }

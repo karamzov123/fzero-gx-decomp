@@ -95838,9 +95838,6 @@ void mot_light_disp(void *context) {
 }
 
 
-typedef struct {
-    u8 pad[0x5C];
-} InterviewLoadFile;
 
 extern s16 sels_get_car_chara_id(s16);
 
@@ -95849,7 +95846,7 @@ InterviewScript *interview_load_scripts(u32 car) {
     int i;
     InterviewScript *p;
     InterviewScript *q;
-    InterviewLoadFile file;
+    LoadHandle file;
     char *name;
 
     av_file_change_dir("dlg");

@@ -2545,7 +2545,7 @@ static inline void background_start_named_motion(CourseObjectSkeleton *anim) {
 void background_load_skeletons(CourseObject *obj, s32 count) {
     s32 skl_size;
     s32 mta_size;
-    u8 info[0x60];
+    LoadHandle info;
     char path[0x80];
     s32 i;
     s32 j;
@@ -2574,12 +2574,12 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                     skl = (u16 **)background_skeletons;
                     if (skl[j] == NULL) {
                         sprintf(path, "%s.skl", name);
-                        if (load_open(path, info) != 0) {
-                            skl_size = load_get_size(info);
+                        if (load_open(path, &info) != 0) {
+                            skl_size = load_get_size(&info);
                             skl_size = OSRoundUp32B(skl_size);
                             skl[j] = alloc_from_heap(__OSCurrHeap, skl_size, "background.c", 0x8F5);
-                            load_read(info, skl[j], skl_size, 0);
-                            load_close(info);
+                            load_read(&info, skl[j], skl_size, 0);
+                            load_close(&info);
                         }
                     }
                     if (skl[j] != NULL) {
@@ -2591,12 +2591,12 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                     mta = background_motions;
                     if (mta[j] == NULL) {
                         sprintf(path, "%s_test.mta", name);
-                        if (load_open(path, info) != 0) {
-                            mta_size = load_get_size(info);
+                        if (load_open(path, &info) != 0) {
+                            mta_size = load_get_size(&info);
                             mta_size = OSRoundUp32B(mta_size);
                             mta[j] = alloc_from_heap(__OSCurrHeap, mta_size, "background.c", 0x907);
-                            load_read(info, mta[j], mta_size, 0);
-                            load_close(info);
+                            load_read(&info, mta[j], mta_size, 0);
+                            load_close(&info);
                         }
                     }
                     if (mta[j] != NULL) {

@@ -1,3 +1,4 @@
+#include "game/load_handle.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -74,15 +75,6 @@ extern void bitmap_load_to_heap(s32 index, s32 heap_id);
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];
 
-/* An ARAM slot. flags: 0x80000000 being loaded, 0x40000000 file, 0x10000000 locked, 0x08000000 unnamed,
- * 0x04000000 archive. */
-typedef struct LoadSlot {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LoadSlot;
-
 /* A queued load command */
 typedef struct LoadCommand {
     u32 type;
@@ -100,13 +92,6 @@ typedef struct LoadWork {
     u32 remaining;
     u32 total;
 } LoadWork;
-
-/* An opened file: kind 1 is a file already in ARAM (slot), else a DOL file */
-typedef struct LoadHandle {
-    s32 kind;
-    AvFile file;
-    LoadSlot slot;
-} LoadHandle;
 
 typedef void (*LoadCallback)(u32);
 

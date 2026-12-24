@@ -36,10 +36,6 @@
 
 /* one course entry of the table at SelState.screen_states */
 
-typedef struct {
-    u8 pad_0[0x58];
-    void *value;
-} SelArcInfo;
 
 typedef struct {
     s16 id;
@@ -796,7 +792,7 @@ static inline void sel_reset_players(void) {
 }
 
 void _prolog(void) {
-    SelArcInfo info;
+    LoadHandle info;
     RaceSelect *state;
     u32 heap;
     u32 size;

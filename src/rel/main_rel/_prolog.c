@@ -703,7 +703,7 @@ void main_load_string_table(void *raw_arg0) {
     u32 size;
     u32 padded_size;
     uintptr_t buffer;
-    u32 file[24];
+    LoadHandle file;
     uintptr_t arena_hi;
     struct LanguageCode *path;
     struct LanguageCode *w;
@@ -713,10 +713,10 @@ void main_load_string_table(void *raw_arg0) {
     w->code0 = language_code->code0;
     w->code1 = language_code->code1;
     av_file_change_dir(("game"));
-    if (!load_open((const char *)path, file)) {
+    if (!load_open((const char *)path, &file)) {
         buffer = 0;
     } else {
-        size = load_get_size(file);
+        size = load_get_size(&file);
         padded_size = size + 0x1f;
         size = padded_size & ~0x1F;
 #if VERSION == VERSION_PAL
@@ -727,13 +727,13 @@ void main_load_string_table(void *raw_arg0) {
         } else {
             buffer = s_gmo_buffer;
         }
-        load_read(file, (void *)buffer, size, 0);
-        load_close(file);
+        load_read(&file, (void *)buffer, size, 0);
+        load_close(&file);
 #else
         arena_hi = (uintptr_t)OSGetArenaHi();
         buffer = arena_hi - size;
-        load_read(file, (void *)buffer, size, 0);
-        load_close(file);
+        load_read(&file, (void *)buffer, size, 0);
+        load_close(&file);
         OSSetArenaHi((void *)buffer);
 #endif
     }

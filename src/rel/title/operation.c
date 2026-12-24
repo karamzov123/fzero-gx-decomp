@@ -1465,7 +1465,7 @@ void operation_watch_main(void) {
 void operation_menu_init(void) {
     s32 i;
     s32 j;
-    u8 file[0x5c];
+    LoadHandle file;
     char path[0xfc];
 
     debug_text_clear();
@@ -1474,15 +1474,15 @@ void operation_menu_init(void) {
     system_cursor.countdown = 1200;
     for (i = 0; i < 9; i++) {
         sprintf(path, "operation/op_rep_%s.bin", operation_replays[i].name);
-        if (load_open(path, file) != 0) {
-            operation_demo_replay_sizes[i] = load_get_size(file);
+        if (load_open(path, &file) != 0) {
+            operation_demo_replay_sizes[i] = load_get_size(&file);
             operation_replay_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, operation_demo_replay_sizes[i], "operation.c", 2454);
             DCFlushRange(operation_replay_data[i], operation_demo_replay_sizes[i] + 32);
-            load_read(file, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
-            load_close(file);
+            load_read(&file, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
+            load_close(&file);
         }
         sprintf(path, "operation/op_fzc_%s.bin", operation_replays[i].name);
-        if (load_open(path, file) != 0) {
+        if (load_open(path, &file) != 0) {
             u8 *data;
 
             operation_demo_car_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
@@ -1491,8 +1491,8 @@ void operation_menu_init(void) {
             for (j = 0; j < 4; j++) {
                 operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            load_read(file, operation_stream, OSRoundUp32B(load_get_size(file)), 0);
-            load_close(file);
+            load_read(&file, operation_stream, OSRoundUp32B(load_get_size(&file)), 0);
+            load_close(&file);
             data = operation_stream;
             mem_util_copy(operation_demo_car_data[i], data, 0x5a0);
             data += 0x5a0;

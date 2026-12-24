@@ -129,11 +129,6 @@ typedef struct {
     u32 size;
 } LiveCamLoadSlot;
 
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    LiveCamLoadSlot entry;
-} LiveCamLoadHandle;
 
 typedef struct {
     f32 x;
@@ -2107,7 +2102,7 @@ void live_camera_load_data(void) {
     s32 size;
     s32 mode;
     char path[128];
-    LiveCamLoadHandle file;
+    LoadHandle file;
 
     if (live_camera_table_num >= 0 && live_camera_course_record_num >= 0 && live_camera_ball_point_num >= 0) {
         return;

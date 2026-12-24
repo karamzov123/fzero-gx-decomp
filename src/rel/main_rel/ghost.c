@@ -758,8 +758,8 @@ void ghost_init(void) {
 /* fzgx-tu: ghost_load */
 
 void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
-    u8 file1[0x5C];
-    u8 file2[0x5C];
+    LoadHandle file1;
+    LoadHandle file2;
     char path1[0x100];
     char path2[0x100];
     s32 size;
@@ -802,13 +802,13 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_records[0] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x25E));
         sprintf(path1, "story_ghost/%s", ghost_story_file_names[ghost_story_index]);
         OSReport("StoryGhost : %s  %d\n", path1, DVDConvertPathToEntrynum(path1));
-        if (load_open(path1, file1) != 0) {
+        if (load_open(path1, &file1) != 0) {
             ghost_count++;
-            size = OSRoundUp32B(load_get_size(file1));
+            size = OSRoundUp32B(load_get_size(&file1));
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x264));
             DCFlushRange(ghost_file_buffer, size + 0x20);
-            load_read(file1, ghost_file_buffer, size, 0);
-            load_close(file1);
+            load_read(&file1, ghost_file_buffer, size, 0);
+            load_close(&file1);
             ghost_decode_file();
         }
     }
@@ -816,12 +816,12 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_records[ghost_count - 1] =
             alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x27A));
         sprintf(path2, "./staff_ghost/ghost%d.dat", ghost_staff_course[0]);
-        if (load_open(path2, file2) != 0) {
-            size = OSRoundUp32B(load_get_size(file2));
+        if (load_open(path2, &file2) != 0) {
+            size = OSRoundUp32B(load_get_size(&file2));
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x27E));
             DCFlushRange(ghost_file_buffer, size + 0x20);
-            load_read(file2, ghost_file_buffer, size, 0);
-            load_close(file2);
+            load_read(&file2, ghost_file_buffer, size, 0);
+            load_close(&file2);
             ghost_decode_file();
         } else {
             ghost_count--;

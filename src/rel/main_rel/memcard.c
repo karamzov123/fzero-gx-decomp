@@ -345,10 +345,6 @@ typedef struct {
     s32 usec;
 } CalTime;
 
-/* memcard_start_file_save */
-typedef struct {
-    u8 pad_0[0x5C];
-} FileInfo;
 
 /* memcard_finish_file_action */
 typedef struct McFileKeyWords {
@@ -11900,7 +11896,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     s32 size;
     void *icon;
     char date[0x100];
-    FileInfo file;
+    LoadHandle file;
     MemcardRequest request;
     CalTime ct;
     char name[0x20];
@@ -12016,7 +12012,7 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     u8 *buf;
     char name[0x100];
     char date[0x100];
-    FileInfo file;
+    LoadHandle file;
     MemcardRequest request;
     CalTime ct;
 

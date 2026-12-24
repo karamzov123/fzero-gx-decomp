@@ -115,12 +115,6 @@ typedef struct {
     u32 size;
 } CarLoadFileEntry;
 
-/* car_calc_load_size */
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    CarLoadFileEntry entry;
-} CarLoadHandle;
 
 /* car_calc_load_size */
 typedef struct {
@@ -1715,7 +1709,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
     s32 bit;
     s16 k;
     s32 flag;
-    CarLoadHandle res;
+    LoadHandle res;
     char buf[0x20];
 
     total = 0;

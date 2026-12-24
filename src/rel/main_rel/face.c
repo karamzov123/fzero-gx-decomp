@@ -63,11 +63,6 @@ typedef struct {
     u32 size;
 } LoadEntry;
 
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    LoadEntry entry;
-} LoadResult;
 
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
@@ -76,7 +71,7 @@ extern void *car_get_data(s8 index);
 /* Loads the face texture and model of one car. */
 s32 face_load(u8 car_index) {
     char buf[0x78];
-    LoadResult res;
+    LoadHandle res;
     s32 sid;
     Car *ptr;
     s16 f;

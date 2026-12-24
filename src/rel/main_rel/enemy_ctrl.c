@@ -177,9 +177,6 @@ typedef struct {
     struct EnemyRoadProbe lanes[1];
 } EnemyTrack;
 
-typedef struct {
-    u8 pad_0[0x60];
-} EnemyLineLoadHandle;
 
 typedef struct CpuOutput {
     u32 flags;
@@ -604,7 +601,7 @@ void enemy_ctrl_init(Machine *cars) {
     u32 prev;
     s32 lane;
     u32 count;
-    EnemyLineLoadHandle res;
+    LoadHandle res;
     char name[32];
     f32 sect_ratio;
 
