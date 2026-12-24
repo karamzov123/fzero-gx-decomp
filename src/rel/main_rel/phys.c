@@ -58,12 +58,6 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-struct PhysRandSeed {
-    u32 seed;
-};
-
-
-
 typedef struct {
     u8 pad_0[0x8];
     f32 pers;
@@ -2177,9 +2171,9 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     case 4: {
     obj->shape = 0;
 
-    seed = (*((struct PhysRandSeed *)&game_rand_seed)).seed * 0x676A4B6B + 13259;
+    seed = game_rand_seed * 0x676A4B6B + 13259;
     rand_value = (seed >> 16) & 0x7FFF;
-    (*((struct PhysRandSeed *)&game_rand_seed)).seed = seed;
+    game_rand_seed = seed;
     step = (s32)rand_value % 6;
     step_f = step;
     obj->restitution = 0.5f + step_f / 10.0f;

@@ -1241,7 +1241,7 @@ void sel_disp_vs_player_num_menu(void) {
     packet.color.g = 160;
     packet.color.b = 160;
     pulse = 0.25f + (f32)(0.25f * mathutil_sin((s32)(16384.0f +
-        (f32)((65536.0f * (f32)((*(struct SelMenuFrameView *)&game_menu_frame_count).frame_count % 60)) / 60.0f))));
+        (f32)((65536.0f * (f32)(game_menu_frame_count % 60)) / 60.0f))));
     packet.scale_x *= 1.875f;
     packet.alpha = alpha * pulse;
     packet.scale_y *= 0.555555582f;

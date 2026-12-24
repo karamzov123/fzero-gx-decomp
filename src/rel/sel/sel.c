@@ -454,11 +454,6 @@ typedef struct {
 } SelMachineConfigParams;
 
 /* sel_caution_main */
-struct S14 {
-    u32 f;
-};
-
-
 /* sel_card_all_main */
 typedef struct {
     u8 pad_0[0x16];
@@ -4502,7 +4497,7 @@ void sel_caution_main(void) {
     int is_blocked;
     s16 confirm_count = 0;
 
-    if ((s32)(*(struct S14 *)(&sel_next_screen)).f == -1) {
+    if ((s32)sel_next_screen == -1) {
         fade_is_active();
     }
     slide_flags = race_select.slide_flags;
@@ -4537,7 +4532,7 @@ void sel_caution_main(void) {
         sels_set_time_limit(0);
         fade_begin(0, sel_fade_frames, sel_draw_event_manager);
         sel_screen_frame_counter = 0;
-        (*(struct S14 *)(&sel_next_screen)).f = 31;
+        sel_next_screen = 31;
     }
 }
 

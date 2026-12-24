@@ -50,10 +50,6 @@ typedef struct {
         { 16, -1, -1, -1, -1, -1 }, \
     }
 
-typedef struct MiniStageTask {
-    s32 value;
-} MiniStageTask;
-
 typedef struct {
     s16 index;
     u8 pad_2[0x2];
@@ -1525,11 +1521,11 @@ void sels_update_mini_stage(void) {
 /* fzgx:end sels_update_mini_stage */
 
 /* fzgx:begin sels_exit_mini_stage */
-void sels_exit_mini_stage(void *manager, MiniStageTask *state) {
-    if (state->value != -1) {
+void sels_exit_mini_stage(void *manager, s32 *task) {
+    if (*task != -1) {
         event_set_manager(manager);
-        event_remove(state->value);
-        state->value = -1;
+        event_remove(*task);
+        *task = -1;
     }
     stage_unload_select();
 }

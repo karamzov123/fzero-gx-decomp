@@ -1176,7 +1176,7 @@ static inline void LGFFLoadFilter(LGFFData *ff, s32 *src) {
 }
 
 void LGFFInitState(LGFFData *ff, LGFFData *self) {
-    u32 local[1] = {0x1000};
+    s32 coefs[1] = {0x1000};
     s32 i;
 
     ff->last_time = 0;
@@ -1196,7 +1196,7 @@ void LGFFInitState(LGFFData *ff, LGFFData *self) {
 
     ff->last_time = OSGetTick() / ((OS_BUS_CLOCK / 4) / 1000);
 
-    LGFFLoadFilter(ff, (s32 *)local);
+    LGFFLoadFilter(ff, coefs);
 
     ff->filter_pos = 0;
 

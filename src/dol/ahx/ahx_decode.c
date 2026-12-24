@@ -281,60 +281,60 @@ s32 AhxDecoderIsFrameEnd(AhxDecoder *decoder) {
     return (u32)PPC_CNTLZW(12 - decoder->granule) >> 5;
 }
 
-/* the column pointers step through obj itself: unk_3B8[j][i] is read as col->unk_3B8[j][0] */
-#define COL_STEP(p, bytes) ((AhxDecoder *)((u8 *)(p) + (bytes)))
+static inline void AhxDecoderReadHeaderFields(AhxDecoder *obj) {
+    AhxBits *bits = obj->bits;
+
+    obj->mpeg_id = AhxBitsRead(bits, 1);
+    obj->layer = 4 - AhxBitsRead(bits, 2);
+    obj->has_crc = AhxBitsRead(bits, 1) == 0;
+    obj->bitrate_index = AhxBitsRead(bits, 4);
+    obj->sample_rate_index = AhxBitsRead(bits, 2);
+    obj->padding = AhxBitsRead(bits, 1);
+    obj->private_bit = AhxBitsRead(bits, 1);
+    obj->mode = AhxBitsRead(bits, 2);
+    obj->mode_extension = AhxBitsRead(bits, 2);
+    obj->copyright = AhxBitsRead(bits, 1);
+    obj->original = AhxBitsRead(bits, 1);
+    obj->emphasis = AhxBitsRead(bits, 2);
+}
+
+static inline void AhxDecoderReadAllocation(AhxDecoder *obj) {
+    s32 channels;
+    s32 subbands;
+    s32 bound;
+    AhxBits *bits;
+    s32 i;
+    s32 j;
+    MpaAllocEntry (*table)[16];
+
+    table = obj->info.alloc;
+    bits = obj->bits;
+    subbands = obj->info.subbands;
+    channels = obj->info.channels;
+    bound = obj->info.joint_bound;
+    for (i = 0; i < bound; i++) {
+        for (j = 0; j < channels; j++) {
+            obj->subband_tables[j][i] = AhxBitsRead(bits, table[i][0].bits);
+        }
+    }
+    for (i = bound; i < subbands; i++) {
+        obj->subband_tables[0][i] = obj->subband_tables[1][i] = AhxBitsRead(bits, table[i][0].bits);
+    }
+    for (i = subbands; i < 32; i++) {
+        for (j = 0; j < channels; j++) {
+            obj->subband_tables[j][i] = 0;
+        }
+    }
+}
 
 s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
-    s32 count;
-    s32 total;
-    struct { AhxBits *value; } dec;
-    struct {
-        MpaAllocEntry (*entries)[16];
-        s32 j;
-        s32 i;
-        AhxBits *src;
-        AhxDecoder *row;
-        AhxDecoder *col;
-        MpaAllocEntry (*ent)[16];
-        s32 n;
-    } loops;
-    MpaAllocEntry (*ent2)[16];
-    AhxDecoder *col2;
-    s32 read_bits;
-    AhxDecoder *col3;
-    s32 v;
-
     if (obj->bits == 0) {
         return 0;
     }
     if (AhxBitsSearchSync(obj->bits) != 1) {
         return 1;
     }
-    dec.value = obj->bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->mpeg_id = read_bits;
-    read_bits = AhxBitsRead(dec.value, 2);
-    obj->layer = 4 - read_bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->has_crc = read_bits == 0;
-    read_bits = AhxBitsRead(dec.value, 4);
-    obj->bitrate_index = read_bits;
-    read_bits = AhxBitsRead(dec.value, 2);
-    obj->sample_rate_index = read_bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->padding = read_bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->private_bit = read_bits;
-    read_bits = AhxBitsRead(dec.value, 2);
-    obj->mode = read_bits;
-    read_bits = AhxBitsRead(dec.value, 2);
-    obj->mode_extension = read_bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->copyright = read_bits;
-    read_bits = AhxBitsRead(dec.value, 1);
-    obj->original = read_bits;
-    read_bits = AhxBitsRead(dec.value, 2);
-    obj->emphasis = read_bits;
+    AhxDecoderReadHeaderFields(obj);
 
     if (obj->info.header_read == 0) {
         if (obj->mode == 3) {
@@ -357,45 +357,7 @@ s32 AhxDecoderReadFrameHeader(AhxDecoder *obj) {
         obj->info.sample_rate = ahxSampleRates[obj->mpeg_id][obj->sample_rate_index];
     }
 
-    loops.entries = obj->info.alloc;
-    loops.j = 0;
-    loops.i = 0;
-    loops.src = obj->bits;
-    loops.row = obj;
-    loops.col = obj;
-    loops.ent = loops.entries;
-    total = obj->info.subbands;
-    count = obj->info.channels;
-    loops.n = obj->info.joint_bound;
-    for (; loops.i < loops.n; loops.i++) {
-        loops.row = loops.col;
-        for (loops.j = 0; loops.j < count; loops.j++) {
-            read_bits = AhxBitsRead(loops.src, (*loops.ent)[0].bits);
-            loops.row->subband_tables[0][0] = read_bits;
-            loops.row = COL_STEP(loops.row, 0x80);
-        }
-        loops.col = COL_STEP(loops.col, 4);
-        loops.ent++;
-    }
-    ent2 = loops.entries + loops.n;
-    col2 = COL_STEP(obj, loops.n * 4);
-    while (loops.n < total) {
-        read_bits = AhxBitsRead(loops.src, (*ent2)[0].bits);
-        v = read_bits;
-        col2->subband_tables[1][0] = v;
-        col2->subband_tables[0][0] = v;
-        col2 = COL_STEP(col2, 4);
-        ent2++;
-        loops.n++;
-    }
-    col3 = COL_STEP(obj, total * 4);
-    while (total < 32) {
-        for (loops.n = 0; loops.n < count; loops.n++) {
-            col3->subband_tables[loops.n][0] = 0;
-        }
-        col3 = COL_STEP(col3, 4);
-        total++;
-    }
+    AhxDecoderReadAllocation(obj);
     AhxDecoderReadScaleFactors(obj->bits, &obj->info, (u32 (*)[32])obj->subband_tables[0], (s32 (*)[32])obj->subband_tables[2], (s32 (*)[3][32])obj->subband_tables[4]);
     obj->frame_ready = 1;
     obj->granule = 0;

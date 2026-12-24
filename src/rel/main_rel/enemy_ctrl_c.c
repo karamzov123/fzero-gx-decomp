@@ -29,42 +29,6 @@ typedef float f32;
 /* _prologue */
 typedef double f64;
 
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-
-/* _prologue */
-struct EfbPeekColorOut {
-    u32 argb;
-};
-
-/* _prologue */
-struct EfbPeekDepthOut {
-    u32 z;
-};
-
-/* _prologue */
-
 /* hud_draw_view_split */
 typedef signed char s8;
 
@@ -202,7 +166,7 @@ void efb_peek_read(void) {
     efb_peek_state.red = efb_peek_state.color >> 16;
     efb_peek_state.green = efb_peek_state.color >> 8;
     efb_peek_state.blue = efb_peek_state.color;
-    GXPeekZ(efb_peek_state.x, efb_peek_state.y, (void *)((struct EfbPeekDepthOut *)&efb_peek_state.pad_A[2]));
+    GXPeekZ(efb_peek_state.x, efb_peek_state.y, (u32 *)&efb_peek_state.pad_A[2]);
     efb_peek_state.screen_y = 480.0f * efb_peek_state.y / screen_get_xfb_height();
 }
 
