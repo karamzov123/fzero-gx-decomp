@@ -373,11 +373,6 @@ typedef struct {
 
 /* sel_setup_emblem_projection */
 
-/* sel_setup_emblem_projection */
-typedef struct CopyData {
-    u32 words[0x110];           /* 0x440 bytes */
-} CopyData;
-
 /* sel_machine_main */
 typedef signed char s8;
 
@@ -2473,8 +2468,7 @@ void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
         object->parts = sel_custom_car_models[i];
     } else {
         entry->entrant.car = value;
-        *(CopyData *)object =
-            *(CopyData *)&sel_car_models[value];
+        *object = sel_car_models[value];
     }
 
     object->lod = lod;

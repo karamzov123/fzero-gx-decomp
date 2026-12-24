@@ -2343,7 +2343,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
 
     if (self->flags & 0x04000000) {
         bounds = emb_paste_part_bounds;
-        bounds += (u8)((s16 *)self->parts)[index * 0x1b0];
+        bounds += (u8)self->parts[index].index;
         *lo = bounds->lo;
         *hi = bounds->hi;
         return;

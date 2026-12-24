@@ -5811,20 +5811,18 @@ EmbProjection *sels_get_emb_projection(u8 slot) {
 }
 
 void sels_free_emb_projections(void) {
-    s32 offset;
     u8 i;
-    void *proj;
+    EmbProjection *proj;
 
     i = 0;
     while (i < 8U) {
-        offset = (i * 4) & 0x3FC;
-        proj = *(void **)((u8 *)sels_emb_projections + offset);
+        proj = sels_emb_projections[i];
         if (proj != NULL) {
             alloc_free_to_heap(__OSCurrHeap, (proj), (const char *)(&sels_str_file_sel_static_disp), VERSION_SELECT(5387, 5430, 5361));
         }
-        *(void **)((u8 *)sels_emb_projections + offset) = NULL;
+        sels_emb_projections[i] = NULL;
         i += 1;
-            }
+    }
 }
 
 // Clear the pointers to the car models that emblems are placed on.
