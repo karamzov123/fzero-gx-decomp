@@ -508,7 +508,7 @@ extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32 value);
 extern Sprite *sprite_alloc_object(void);
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-extern void sprite_set_cell_grid(s16, s16, s16, s16, s16, s16);
+extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 extern void sprite_add_mask(const FontDrawPacket *);
 extern void sprite_use_mask(void *obj);

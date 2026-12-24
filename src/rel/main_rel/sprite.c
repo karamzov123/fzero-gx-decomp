@@ -232,7 +232,7 @@ void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a
 void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
 void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
-void sprite_set_cell_grid(u16 origin_x, u16 origin_y, u16 width, u16 height, u16 columns, u16 rows);
+void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 void sprite_add_mask(const FontDrawPacket *src);
 void sprite_use_mask(FontDrawPacket *packet);
@@ -1463,7 +1463,7 @@ void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 bor
 
 // Describe the grid of cells in an image, for sprite_set_cell.
 
-void sprite_set_cell_grid(u16 origin_x, u16 origin_y, u16 width, u16 height, u16 columns, u16 rows) {
+void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows) {
     sprite_cell_origin_x = origin_x;
     sprite_cell_origin_y = origin_y;
     sprite_cell_width = width;

@@ -110,7 +110,7 @@ typedef struct PPCardSerial {
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
 extern void font_printf_fit_width(f32, const char *, ...);
-extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
+extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_buffer(void);
 extern s32 memcard_get_game_card_serial(PPCardSerial *);

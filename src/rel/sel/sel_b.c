@@ -645,7 +645,7 @@ extern void sprite_draw_tiled(FontDrawPacket *, f32, f32);
 extern u8 sel_half_size_views[0x18];
 extern s32 sel_car_map_view_callback(void *context);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
-extern void sprite_set_cell_grid(s16, s16, s16, s16, s16, s16);
+extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_text_in_frame(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 extern void sel_disp_ac_entry(struct SelAcEntry *entry);

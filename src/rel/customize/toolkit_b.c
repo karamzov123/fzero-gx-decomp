@@ -123,7 +123,7 @@ extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s
 extern void parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
 extern void sels_disp_weight_class(f32 z, f32 size, f32 alpha, s32 weight, s32 x, s32 y, s32 align, FontVertexCallback callback);
 extern void sprite_add_mask(const FontDrawPacket *src);
-extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
+extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_use_mask(FontDrawPacket *);
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);

@@ -57,17 +57,13 @@ struct GameResultGapView {
 typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
 typedef struct { u8 pad[4]; s16 index; } Player;
-typedef struct { u32 words[14]; } CourseRecord;
-typedef void (*BgWinDrawViewEndFunc)(s32 index, u32 mask);
-typedef s32 (*BgWinCourseRecordsFunc)(s16, void *, void *, void *);
-typedef void (*BgWinCellGridFunc)(s16, s16, s16, s16, s16, s16);
 
 extern void event_finish_current(void);
 #include "rel/main_rel/task_manager.h"
 extern void ex_time_cnt(void *context);
 extern void count_down_event(void *context);
 extern void game_result_draw_view_messages(s32);
-extern void game_result_draw_view_end(int, int);
+extern void game_result_draw_view_end(s32 index, u32 flags);
 extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
@@ -93,7 +89,6 @@ void GameResultDisp(void *context) {
     u8 flags;
     s32 hit;
     f32 values[4];
-    f32 *output;
 
     index = camera_get_current_view();
     mask = 1 << index;
@@ -102,11 +97,10 @@ void GameResultDisp(void *context) {
     }
 
     GXGetViewportv(values);
-    *((f32 *)&game_result_viewports + ((4) * (index))) = (0[values]);
-    output = (f32 *)&game_result_viewports;
-    *(output + ((4) * (index)) + 1) = (1[values]);
-    *(output + ((4) * (index)) + 2) = (2[values]);
-    *(output + ((4) * (index)) + 3) = (3[values]);
+    game_result_viewports[index][0] = values[0];
+    game_result_viewports[index][1] = values[1];
+    game_result_viewports[index][2] = values[2];
+    game_result_viewports[index][3] = values[3];
 
     flags = game_goal_view_mask |
             game_energy_out_view_mask |
@@ -131,7 +125,7 @@ void GameResultDisp(void *context) {
     }
 
     if (hit != 0) {
-        ((BgWinDrawViewEndFunc)game_result_draw_view_end)(index, mask);
+        game_result_draw_view_end(index, mask);
     }
 
     if ((game_race_state.flags & 0x1000) == 0) {
@@ -225,8 +219,8 @@ static inline s32 game_result_get_ordinal(s32 n) {
 void game_result_draw_goal(s32 end_timer, s32 view) {
     FontDrawPacket p;
     Strips strips = {{{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}}};
-    CourseRecord rank1, rank2, rank3;
-    CourseRecord rank4, rank5, rank6;
+    RankedTime rank1, rank2, rank3;
+    RankedTime rank4, rank5, rank6;
     Time time;
     s16 cup, index;
     u8 digit;
@@ -263,8 +257,8 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     entry = &game_race_state.players[((Player *)car_get_body(view))->index];
     half_height = (bitmap_get_image_height(0x941D) >> 1) & 0x7FFF;
     image_height = bitmap_get_image_height(0x941D);
-    ((BgWinCourseRecordsFunc)ranking_get_course_records)(game_race_state.course_id, &rank1, &rank2, &rank3);
-    if (rank1.words[0] > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
+    ranking_get_course_records(game_race_state.course_id, &rank1.record, &rank2.record, &rank3.record);
+    if (rank1.record.time > (record = entry->race_times[game_race_state.race_index]) || record < game_race_state.target_time) {
         if (game_race_state.mode == 2 && ghost_get_result()) {
             other = bitmap_get_image_height(BG_WIN_IMAGE(0x9420));
             y = 240.0f - (half_height / 2) - (image_height / 2);
@@ -366,8 +360,8 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         current = time.s * 1000 + time.m * 60000 + time.ms;
         if (time.valid == 0 || current == 0x7FFFF) bad = 1;
         if (current > best) bad = 1;
-        ((BgWinCourseRecordsFunc)ranking_get_course_records)(game_race_state.course_id, &rank4, &rank5, &rank6);
-        if (rank4.words[0] > (record2 = view_player->race_times[game_race_state.race_index])) {
+        ranking_get_course_records(game_race_state.course_id, &rank4.record, &rank5.record, &rank6.record);
+        if (rank4.record.time > (record2 = view_player->race_times[game_race_state.race_index])) {
             work = 1;
             id = 0x941D;
             if (game_is_sound_enabled()) {
@@ -427,7 +421,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         if (place < 3) {
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x9459);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, bitmap_get_image_height(p.image), 3, 1);
+            sprite_set_cell_grid(0, 0, 112, bitmap_get_image_height(p.image), 3, 1);
             sprite_set_cell(&p, p.image, place, 0);
             p.x = 320.0f;
             p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) + 144;
@@ -442,7 +436,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x9424);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 120, bitmap_get_image_height(p.image), 3, 1);
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 3, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 320.0f;
             p.y = 208.0f;
@@ -457,7 +451,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         } else if (place < 9) {
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x945A);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             sprite_set_cell(&p, p.image, number % 5, number / 5);
             p.x = 320.0f;
             p.y = ((bitmap_get_image_height(p.image) >> 1) & 0x7FFF) / 2 + 144;
@@ -472,7 +466,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x9426);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 320.0f;
             p.y = 208.0f;
@@ -487,7 +481,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
         } else {
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x945A);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             digit = number % 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
             p.x = 320.0f;
@@ -503,7 +497,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x945A);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
+            sprite_set_cell_grid(0, 0, 112, (bitmap_get_image_height(p.image) >> 1) & 0x7FFF, 5, 2);
             digit = number / 10;
             sprite_set_cell(&p, p.image, digit % 5, digit / 5);
             p.x = 320.0f - (50.0f * scale);
@@ -518,7 +512,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
 
             p = sprite_default_packet;
             p.image = BG_WIN_IMAGE(0x9426);
-            ((BgWinCellGridFunc)sprite_set_cell_grid)(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
+            sprite_set_cell_grid(0, 0, 120, bitmap_get_image_height(p.image), 4, 1);
             sprite_set_cell(&p, p.image, suffix, 0);
             p.x = 370.0f;
             p.y = 208.0f;
@@ -587,7 +581,7 @@ void game_result_draw_retire(int end_timer) {
     SprToBuf(&s);
 }
 
-void game_result_draw_view_end(int index, int flags) {
+void game_result_draw_view_end(s32 index, u32 flags) {
     int state;
 
     flags &= 0xff;
