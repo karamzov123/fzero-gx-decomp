@@ -245,7 +245,6 @@ typedef struct CourseSelectPanel {
 /* sel_disp_car_map */
 /* sel_disp_car_map */
 /* sel_disp_car_map */
-struct SelMapRow { CarMapCell entry[19]; };
 /* sel_disp_car_pilot_windows */
 /* sel_disp_car_map_cells */
 /* sel_disp_car_map_cells */
@@ -253,9 +252,6 @@ struct SelMapRow { CarMapCell entry[19]; };
 /* sel_disp_car_cursors */
 /* sel_disp_car_cursors */
 /* sel_disp_car_cursors */
-typedef struct SelRow {
-    CarMapCell entry[19];
-} SelRow;
 /* sel_disp_car_cursors */
 typedef struct SelSameCarGroup {
     s16 member[4];
@@ -426,9 +422,6 @@ struct SelLanguageOffsets { s32 a[6]; };
 /* sel_car_map_view_callback (renamed) */
 typedef SelLookAtVec SelCarMapViewVec;
 /* sel_car_map_view_callback (renamed) */
-typedef struct {
-    CarMapCell cells[19];
-} SelCarMapViewRow;
 /* sel_disp_ac_course_record (renamed) */
 typedef struct {
     u8 minutes;
@@ -2186,11 +2179,11 @@ void sel_disp_car_map(void) {
     sels_disp_bottom_clasps();
     if (state->flags & 0x20000000) {
         RaceSelect *select = &race_select;
-        struct SelMapRow *table;
+        CarMapCell (*table)[19];
         machine = select->players[(s16)port].car;
         sel_find_car_cell(&col, &row, machine, 0);
-        table = (struct SelMapRow *)&sel_car_map;
-        flags = (table[row].entry[col].flags & 0x80000000) != 0;
+        table = sel_car_map;
+        flags = (table[row][col].flags & 0x80000000) != 0;
         sels_disp_bottom_frame_1p(1, 0, 1, 1.0f);
         sel_disp_car_pilot_windows();
         if (machine >= 41 && machine <= 48 && mode_current_submode == 20) goto end_panel; /* Skip drawing unavailable machine. */
@@ -3042,7 +3035,7 @@ s32 sel_car_map_view_callback(void *context) {
     f32 rowStep;
     f32 scale;
     f32 t;
-    SelCarMapViewRow *row;
+    CarMapCell *row;
     CarMapCell *cell;
     SelTbl *tbl;
     s16 i;
@@ -3097,11 +3090,10 @@ s32 sel_car_map_view_callback(void *context) {
     CalcSingleLight(&light_menu_def);
     mem_util_copy(saved, sel_car_map, sizeof(sel_car_map));
 
-#define rows ((SelCarMapViewRow *)&sel_car_map)
     count = 0;
     for (i = 0; i < sel_car_map_row_num; i++) {
         for (j = 0; j < sel_car_map_col_num; j++) {
-            cell = &rows[i].cells[j];
+            cell = &sel_car_map[i][j];
             if (cell->id >= 54) {
                 if ((u8)count < race_select.player_num) {
                     cell->id = (u8)sels_get_player_by_order(count) + 54;
@@ -3114,10 +3106,10 @@ s32 sel_car_map_view_callback(void *context) {
     }
 
     for (i = 0; i < sel_car_map_row_num; i++) {
-        row = &rows[i];
+        row = sel_car_map[i];
         rowZ = (f32)i * rowStep;
         for (j = 0; j < sel_car_map_col_num; j++) {
-            cell = &row->cells[j];
+            cell = &row[j];
             mask = 0;
             flag = 0;
             id = cell->id;
@@ -3263,7 +3255,6 @@ s32 sel_car_map_view_callback(void *context) {
     return 0;
 }
 
-#undef rows
 /* fzgx:end sel_car_map_view_callback */
 
 /* fzgx:begin sel_disp_player_window_numbers */
