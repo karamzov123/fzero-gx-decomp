@@ -543,7 +543,7 @@ void memcard_update_delete_mode(CardTask *card_slot);
 void memcard_start_check_mode(MemcardRequest *request, CardTask *task);
 void memcard_update_check_mode(CardTask *card_slot);
 void memcard_update(void);
-void memcard_replace_text(char *destination, void *text, const char *placeholder, const char *replacement);
+void memcard_replace_text(char *destination, const char *text, const char *placeholder, const char *replacement);
 void memcard_draw_slot_select(void);
 void memcard_draw_format_query(void);
 void memcard_draw_overwrite_query(void);
@@ -7814,7 +7814,7 @@ void memcard_update(void) {
 }
 
 
-void memcard_replace_text(char *destination, void *text, const char *placeholder, const char *replacement) {
+void memcard_replace_text(char *destination, const char *text, const char *placeholder, const char *replacement) {
     char buffer[0x400];
     char *match;
     unsigned int placeholder_length;

@@ -3587,7 +3587,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
 /* fzgx:begin coli_test_modulated_road_tilted_walls */
 /* the current matrix (mtxA) lives in the locked cache */
 
-#define MTXA LC_MTX
+#define MTXA LC_MTXA
 
 /* retail evaluates the float argument first; the definition passes it through unnamed */
 
@@ -5174,7 +5174,7 @@ f32 coli_get_road_width(RoadWidthFrame *self, f32 *out_ratio) {
 
 /* The current matrix (mtxA) lives in the locked cache. */
 
-#define MTXA LC_MTX
+#define MTXA LC_MTXA
 
 
 void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio) {

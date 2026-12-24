@@ -14,7 +14,7 @@ extern u64 host_locked_cache[];
 #endif
 
 /* The current matrix (matrix A) lives at the start of the locked cache. */
-#define LC_MTX ((f32 (*)[4])LC_BASE)
+#define LC_MTXA ((f32 (*)[4])LC_BASE)
 /* GX write-gather FIFO address. */
 #define GX_FIFO_BASE 0xCC008000u
 

@@ -2954,7 +2954,7 @@ void effect_draw_car_belt(EffectObject *effect) {
  model=effect->model;
  mathutil_mtxA_set_3x3(effect->mtx);
  x=car_pos.x; y=car_pos.y; z=car_pos.z;
- mtx_set_translate(LC_MTX, x, y, z);
+ mtx_set_translate(LC_MTXA, x, y, z);
  mathutil_mtxA_tf_point(&effect->pos,&head);
  mathutil_mtxA_tf_point(&effect->per_type_vec_a,&tail);
  mathutil_mtxA_from_mtxB();
@@ -3502,7 +3502,7 @@ void effect_update_car_thunder02(EffectObject *effect) {
         if(obj) {
             mathutil_mtxA_set_3x3(&matrix);
             x=obj->pos.x; y=obj->pos.y; z=obj->pos.z;
-            mtx_set_translate(LC_MTX, x, y, z);
+            mtx_set_translate(LC_MTXA, x, y, z);
             f=1.2f;
             switch(effect->per_type_int) {
             case 0: {Vec3 v={1.1f,0.0f,0.9f}; ((f32 *)&v)[1]=-f; rel=v; break;}
@@ -3518,7 +3518,7 @@ void effect_update_car_thunder02(EffectObject *effect) {
     mathutil_mtxA_set_3x3(&matrix);
     { f32 pz,py,px;
         px=((f32 *)&pos)[0]; py=((f32 *)&pos)[1];pz=((f32 *)&pos)[2];
-        mtx_set_translate(LC_MTX, px, py, pz);
+        mtx_set_translate(LC_MTXA, px, py, pz);
     }
     f=0.01f;
     effect->rot.x+=effect->rot_vel.x;effect->rot.y+=effect->rot_vel.y;
@@ -3769,7 +3769,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
         x = pos.x;
         y = pos.y;
         z = pos.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     }
 
@@ -3786,7 +3786,7 @@ void effect_update_car_thunder03(EffectObject *effect) {
         x = eye.x;
         y = eye.y;
         z = eye.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
         }
     }
@@ -4363,7 +4363,7 @@ void effect_update_car_hitmark(EffectObject *this)
     tx = v.x;
     ty = v.y;
     tz = v.z;
-    mtx_set_translate(LC_MTX, tx, ty, tz);
+    mtx_set_translate(LC_MTXA, tx, ty, tz);
 
     mathutil_mtxA_tf_point(&this->per_type_vec_a, &this->pos);
 
@@ -4406,7 +4406,7 @@ void effect_draw_car_hitmark(HitmarkEffect *effect) {
         x = effect->x;
         y = effect->y;
         z = effect->z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     mathutil_mtxA_scale_uniform(size);
     objput_set_cull_radius_scale(size);
@@ -4594,7 +4594,7 @@ void effect_draw_car_turbo_end(EffectObject *object) {
     py = car_pos[1];
     pz = car_pos[2];
 
-    mtx_set_translate(LC_MTX, px, py, pz);
+    mtx_set_translate(LC_MTXA, px, py, pz);
 
     mathutil_mtxA_tf_point(&object->pos.x, world_pos);
     mathutil_mtxA_from_mtxB_translate(world_pos);
@@ -4845,7 +4845,7 @@ int effect_update_hboard_plane_impl(HboardPlaneEffectView *self) {
         x = a[0];
         y = a[1];
         z = a[2];
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     self->vel_x *= 0.98f;
     self->vel_y *= 0.98f;
@@ -5347,7 +5347,7 @@ void effect_init_car_spin_atk(EffectObject *obj) {
         x = a.x;
         y = a.y;
         z = a.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     {
     Vec3 c = {0.0f, 0.0f, 0.0f};
@@ -5421,7 +5421,7 @@ void effect_update_car_spin_atk(EffectObject *e) {
         x = pos.x;
         y = pos.y;
         z = pos.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     e->rot.y += e->rot_vel.y;
     e->rot.x += e->rot_vel.x;
@@ -5844,7 +5844,7 @@ void effect_update_car_break_start_ptcl(EffectObject *effect) {
         x = pos.x;
         y = pos.y;
         z = pos.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     mathutil_mtxA_tf_point(&effect->per_type_vec_a, &effect->pos);
 }
@@ -6092,7 +6092,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
     {
         f32 z,y,x;
         x=position.x; y=position.y; z=position.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     if((s8)entry[0x475] != -1 && camera_is_view_driving(entry[0x475]) && camera_get_view_preset_id(entry[0x475])==0) {
         Vec3 default_displacement = {0.0f, 0.0f, 0.0f};
@@ -6102,7 +6102,7 @@ void effect_update_car_break_ball(EffectObject *effect) {
         {
             f32 z,y,x;
             x=displacement.x; y=displacement.y; z=displacement.z;
-            mtx_set_translate(LC_MTX, x, y, z);
+            mtx_set_translate(LC_MTXA, x, y, z);
         }
     }
     p->rot.x+=p->rot_vel.x;
@@ -6489,7 +6489,7 @@ void effect_update_car_ufo(EffectObject *eff) {
         x = pos.x;
         y = pos.y;
         z = pos.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
         {
             Vec3 init = {0.0f, 0.0f, 0.0f};
@@ -6631,7 +6631,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     tx = car_pos.x;
     ty = car_pos.y;
     tz = car_pos.z;
-    mtx_set_translate(LC_MTX, tx, ty, tz);
+    mtx_set_translate(LC_MTXA, tx, ty, tz);
     mathutil_mtxA_tf_point(&spawn_pos, &spawn_pos);
     ctrl->pos = spawn_pos;
     psvec_sub(&car_pos, &prev_pos, &ctrl->vel);
@@ -6725,7 +6725,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         x = car_pos.x;
         y = car_pos.y;
         z = car_pos.z;
-        mtx_set_translate(LC_MTX, x, y, z);
+        mtx_set_translate(LC_MTXA, x, y, z);
     }
     mathutil_mtxA_rotate_y(effect.rot.y);
     mathutil_mtxA_rotate_x(effect.rot.x);
@@ -6840,7 +6840,7 @@ void effect_update_car_dirt(EffectObject *p)
     a = car_pos.x;
     b = car_pos.y;
     c = car_pos.z;
-    mtx_set_translate(LC_MTX, a, b, c);
+    mtx_set_translate(LC_MTXA, a, b, c);
     mathutil_mtxA_tf_point(&p->per_type_vec_a, &p->pos);
     old = p->scale;
     t = 0.02 * (p->scale_target - old);
