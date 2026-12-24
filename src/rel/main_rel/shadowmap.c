@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -49,8 +50,7 @@ typedef struct {
 
 /* A shadow quad of the draw list (0x44 bytes). */
 typedef struct ShadowQuad {
-    void *next;
-    void (*draw)(struct ShadowQuad *);
+    OrdTblNode node;
     ShadowVec p0;
     ShadowVec p1;
     ShadowVec p2;
@@ -86,11 +86,8 @@ extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
 extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
 extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void av_disp_set_draw_callback(void *);
-extern void ord_tbl_insert_node(void *, void *);
-extern void *ord_tbl_alloc_node(u32 size);
-extern void *ord_tbl_get_entry_for_z(f32);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
-void shadowmap_draw_quad(ShadowQuad *quad);
+void shadowmap_draw_quad(OrdTblNode *node);
 
 static const GXColor shadowmap_amb_color = {0, 0, 0, 0};
 
@@ -366,7 +363,8 @@ void shadowmap_update(ShadowMap *entry) {
     }
 }
 
-void shadowmap_draw_quad(ShadowQuad *quad) {
+void shadowmap_draw_quad(OrdTblNode *node) {
+    ShadowQuad *quad = (ShadowQuad *)node;
     GXColor color;
 
     gx_cache_load_tex_obj(quad->texObj, 0);
@@ -438,7 +436,7 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     }
     mathutil_mtxA_mult_right(src->mtx);
     list = ord_tbl_get_entry_for_z(av_system_mathutil_data->mtxA[2][3]);
-    quad->draw = shadowmap_draw_quad;
+    quad->node.drawFunc = shadowmap_draw_quad;
     /* The shadow's position in view space is the translation of matrix A. */
     mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &game_scene_work->scratchVec);
     game_scene_work->scratchVec.z = -game_scene_work->scratchVec.z;
@@ -467,5 +465,5 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     quad->texObj = src->texObj;
     quad->color = *color;
     quad->color.a *= src->alpha;
-    ord_tbl_insert_node(list, quad);
+    ord_tbl_insert_node(list, &quad->node);
 }

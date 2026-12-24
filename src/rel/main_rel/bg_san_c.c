@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "game/course_data.h"
 #include "game/main_rel/car_progress.h"
 #include "version.h"
@@ -20,8 +21,6 @@ extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
 extern s16 stage_get_course_id(void);
 extern s16 game_get_submode(void);
-extern void *ord_tbl_alloc_node(s32);
-extern void ord_tbl_insert_node(void *, void *);
 
 typedef struct BgPorTrailNode {
     OrdTblNode node;
@@ -161,12 +160,11 @@ void bg_por_update_ship_trails(BgPorWork *work) {
     }
 }
 
-extern void *ord_tbl_get_entry_for_pos(Vec3 *position);
 
 // Builds a scaled position event when the object is active.
 void bg_por_queue_ship_trails(BgPorWork *object, u32 view_count_mask) {
     Vec3 position;
-    void *result;
+    OrdTblNode *result;
     BgPorTrailNode *allocation;
 
     if (camera_get_view_count() < 2 && object->ship_count != 0) {
@@ -179,7 +177,7 @@ void bg_por_queue_ship_trails(BgPorWork *object, u32 view_count_mask) {
         if (allocation != 0) {
             allocation->node.drawFunc = bg_por_draw_ship_trails;
             allocation->view_count_mask = view_count_mask;
-            ord_tbl_insert_node(result, allocation);
+            ord_tbl_insert_node(result, &allocation->node);
         }
     }
 }

@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
+#include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
@@ -35,8 +36,7 @@ typedef struct {
 
 
 typedef struct {
-    u8 next[4];
-    void *draw;
+    OrdTblNode node;
     u8 mtx[0x30];
     f32 scale;
     char text[1];
@@ -47,9 +47,6 @@ extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
 extern s32 bitmap_is_loaded(s32 index);
 extern void font_set_color(GXColor value);
-extern void *ord_tbl_get_entry_for_pos(void *);
-extern void ord_tbl_insert_node(void *, void *);
-extern void *ord_tbl_alloc_node(u32);
 extern void objput_draw_model(void *obj);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_view_driving(u8);
@@ -87,7 +84,7 @@ void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
 void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
 void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
-void check_draw_tag_text(DisplayData *tag);
+void check_draw_tag_text(OrdTblNode *node);
 s8 check_get_car_with_port(s8 car_index);
 
 u32 check_behind_cars[4];
@@ -603,13 +600,13 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model
         model = ord_tbl_alloc_node(0x50);
         if (model != 0) {
 {
-    u32 origin[3] = {0, 0, 0};
+    Vec3 origin = {0.0f, 0.0f, 0.0f};
     DisplayData *data = model;
             mathutil_mtxA_to_mtx(data->mtx);
             data->scale = 1.0f / distance_scale;
-            data->draw = check_draw_tag_text;
+            data->node.drawFunc = check_draw_tag_text;
             strcpy(data->text, (const char *)text);
-            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(origin), data);
+            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(&origin), &data->node);
 }
         }
     } else {
@@ -633,8 +630,9 @@ void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
 
 
 
-void check_draw_tag_text(DisplayData *tag)
+void check_draw_tag_text(OrdTblNode *node)
 {
+    DisplayData *tag = (DisplayData *)node;
     f32 z;
     f32 scale;
     f32 depth;

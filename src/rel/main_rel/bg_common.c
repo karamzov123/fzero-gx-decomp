@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "fpscr.h"
@@ -120,8 +121,7 @@ typedef struct {
     BgTexState state;
 } BgMaterialCall;
 extern void bg_noise_setup_tev(BgMaterialCall *obj);
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -577,8 +577,7 @@ void bg_noise_update(void) {
     }
 }
 
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -670,28 +669,24 @@ void sun_flare_exit(CourseFlare *flare) {
     }
 }
 
-typedef void (*OrdTblCallback)(void *);
 
-typedef struct OrdTblCallbackNode {
-    u8 pad0[4];
-    OrdTblCallback callback;
-    void *context;
-} OrdTblCallbackNode;
+typedef struct CourseFlareNode {
+    OrdTblNode node;
+    CourseFlare *flare;
+} CourseFlareNode;
 
-extern OrdTblCallbackNode *ord_tbl_alloc_node(s32 size);
-extern void ord_tbl_insert_node(void *tblEntry, OrdTblCallbackNode *newNode);
 
 void sun_flare_draw(CourseFlare *flare) {
     void *value;
-    OrdTblCallbackNode *object;
+    CourseFlareNode *object;
 
     if (flare->object != NULL) {
         value = ord_tbl_get_entry(0);
-        object = ord_tbl_alloc_node(sizeof(OrdTblCallbackNode));
+        object = ord_tbl_alloc_node(sizeof(CourseFlareNode));
         if (object != 0) {
-            object->callback = sun_flare_draw_node;
-            object->context = flare;
-            ord_tbl_insert_node(value, object);
+            object->node.drawFunc = sun_flare_draw_node;
+            object->flare = flare;
+            ord_tbl_insert_node(value, &object->node);
         }
     }
 }
@@ -708,7 +703,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 
 
-void sun_flare_draw_node(void *ord_node) {
+void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 zero;
     f32 unit;
     f32 view_z;
@@ -778,7 +773,7 @@ void sun_flare_draw_node(void *ord_node) {
 
     view = camera_get_current_view();
     get_perspective(&fovy, &aspect, &near_z, &far_z);
-    flare = ((OrdTblCallbackNode *)ord_node)->context;
+    flare = ((CourseFlareNode *)ord_node)->flare;
     object = flare->object;
     sun_model = object->models->lods->model;
     mathutil_mtxA_from_mtxB();
@@ -938,8 +933,7 @@ void starter_init(void) {
 
 #include "mathutil_lc.h"
 extern void bg_noise_setup_tev(BgMaterialCall *obj);
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -1075,8 +1069,7 @@ void starter_calc_path(int index, int use_matrix) {
 }
 
 extern void bg_noise_setup_tev(BgMaterialCall *obj);
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -1364,8 +1357,7 @@ void start_gate_update(void) {
 }
 
 extern void bg_noise_setup_tev(BgMaterialCall *obj);
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__

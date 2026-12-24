@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "game/vec3.h"
 #include "types.h"
 #include "dol/mathutil.h"

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "rel/main_rel/ord_tbl_api.h"
 #include "game/spot_light.h"
 #include "version.h"
 #include "game/scene_models.h"
@@ -31,9 +32,6 @@ void bg_san_update_flag(CourseFlag *flag, void *model, s32 index);
 void bg_san_calc_flag_normals(CourseFlag *flag);
 void bg_san_free_flag(CourseFlag *flag, void *model);
 extern void screen_effect_free_heap(void);
-extern void *ord_tbl_get_entry(s32);
-extern void *ord_tbl_alloc_node(s32);
-extern void ord_tbl_insert_node(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
 
@@ -337,23 +335,20 @@ void bg_san_update_dust(BgSanWork *work) {
 }
 
 
-struct BgSanDustNode;
 typedef struct {
-    u8 pad0[0x4];
-    void (*callback)(struct BgSanDustNode *);
-    BgSanDust *entry;
-} BgSanDustDrawNode;
+    OrdTblNode node;
+    BgSanDust *dust;
+} BgSanDustNode;
 
 
 
-extern void *ord_tbl_get_entry_for_pos(BgSanDust *entry);
-extern void bg_san_draw_dust_particle(struct BgSanDustNode *);
+void bg_san_draw_dust_particle(OrdTblNode *node);
 
 void bg_san_draw_dust(BgSanWork *work) {
     void *data;
     BgSanDust *entry;
     s32 i;
-    BgSanDustDrawNode *event;
+    BgSanDustNode *event;
 
     mathutil_mtxA_from_mtxB();
 
@@ -361,12 +356,12 @@ void bg_san_draw_dust(BgSanWork *work) {
         entry = &work->dust[i];
         if (entry->life > 0 &&
             test_sphere_in_frustum(entry, 0.70710677f * entry->size)) {
-            data = ord_tbl_get_entry_for_pos(entry);
-            event = ord_tbl_alloc_node(0xc);
+            data = ord_tbl_get_entry_for_pos(&entry->pos);
+            event = ord_tbl_alloc_node(sizeof(BgSanDustNode));
             if (event != 0) {
-                event->callback = bg_san_draw_dust_particle;
-                event->entry = entry;
-                ord_tbl_insert_node(data, event);
+                event->node.drawFunc = bg_san_draw_dust_particle;
+                event->dust = entry;
+                ord_tbl_insert_node(data, &event->node);
             }
         }
     }
@@ -374,11 +369,6 @@ void bg_san_draw_dust(BgSanWork *work) {
 
 #include "rel/main_rel/background.h"
 
-
-typedef struct BgSanDustNode {
-	u8 pad_0[8];
-	BgSanDust *source;
-} BgSanDustNode;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
 /* Retail emits this conversion inline at each of its three call sites: bg_san_draw_dust_particle's
@@ -389,14 +379,14 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 	return (value * scale);
 }
 
-void bg_san_draw_dust_particle(BgSanDustNode *node) {
+void bg_san_draw_dust_particle(OrdTblNode *node) {
 	BackgroundQuad obj;
 	u32 stackbuf[3];
 	uintptr_t handle;
 	BgSanDust *src;
 	u32 *model_words;
 
-	src = node->source;
+	src = ((BgSanDustNode *)node)->dust;
 	model_words = (u32 *)effect_models->entries[EFFECT_MODEL_46].model;
 	mathutil_mtxA_from_mtxB();
 	mathutil_mtxA_tf_point(src, stackbuf);
@@ -646,21 +636,19 @@ void bg_san_update_sand_clouds(BgSanWork *obj, u32 index) {
 }
 
 BgSanSandCloud;
-extern void bg_san_draw_sand_cloud(BgSanSandCloud *);
-typedef void (*BgSanSandCloudCallback)(BgSanSandCloud *);
+void bg_san_draw_sand_cloud(OrdTblNode *node);
 
 typedef struct {
-    u32 next;
-    BgSanSandCloudCallback callback;
-    void *data;
-} BgSanSandCloudDrawNode;
+    OrdTblNode node;
+    BgSanSandCloud *cloud;
+} BgSanSandCloudNode;
 
 // Queues the draw nodes of the sand clouds in view.
 void bg_san_draw_sand_clouds(BgSanWork *obj) {
     void *owner;
     u8 i;
     f32 factor;
-    BgSanSandCloudDrawNode *node;
+    BgSanSandCloudNode *node;
 
     if ((u32)camera_get_view_count() >= 2) {
         return;
@@ -674,11 +662,11 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
         mathutil_mtxA_from_mtxB();
         if (test_sphere_in_frustum(&obj->clouds[i], factor * obj->clouds[i].size) != 0) {
             owner = ord_tbl_get_entry(0);
-            node = ord_tbl_alloc_node(sizeof(BgSanSandCloudDrawNode));
+            node = ord_tbl_alloc_node(sizeof(BgSanSandCloudNode));
             if (node != 0) {
-                node->callback = bg_san_draw_sand_cloud;
-                node->data = &obj->clouds[i];
-                ord_tbl_insert_node(owner, node);
+                node->node.drawFunc = bg_san_draw_sand_cloud;
+                node->cloud = &obj->clouds[i];
+                ord_tbl_insert_node(owner, &node->node);
             }
         }
     }
@@ -686,24 +674,20 @@ void bg_san_draw_sand_clouds(BgSanWork *obj) {
 
 #include "rel/main_rel/background.h"
 
-typedef struct {
-    u8 pad_0[0x8];
-    BgSanSandCloud *source;
-} BgSanSandCloudNode;
-
 extern void mathutil_mtxA_rotate_z(s32 angle);
 #define BG_SAN_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 
 /* Draws one sand cloud. */
-void bg_san_draw_sand_cloud(BgSanSandCloud *src) {
-    BackgroundQuad packet;
+void bg_san_draw_sand_cloud(OrdTblNode *node) {
     Vec3 view_pos;
     Vec3 cam;
+    BackgroundQuad packet;
     AvModel *scene;
     void *view;
     BgSanWork *env;
     f32 dist;
+    BgSanSandCloud *src;
     f32 size;
     f32 bright;
     f32 scale;
@@ -711,7 +695,7 @@ void bg_san_draw_sand_cloud(BgSanSandCloud *src) {
 
     env = current_background.work;
     scene = (AvModel *)effect_models->entries[EFFECT_MODEL_46].model;
-    src = ((BgSanSandCloudNode *)src)->source;
+    src = ((BgSanSandCloudNode *)node)->cloud;
 
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_point(&src->pos, &view_pos);

@@ -21,7 +21,7 @@ typedef struct BurnerObj {
     Vec3 vel;
     s16 angle;
     f32 strength;          /* 0x74 */
-    u8 trail[0x3F0];
+    Vec3 trail[4][21];
     Vec3 curColor;      /* 0x468 */
     f32 mtx[3][4];      /* 0x474 */
     f32 brightness;

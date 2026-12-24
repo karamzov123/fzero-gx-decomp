@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "game/accessory.h"
@@ -37,7 +38,7 @@ struct ArenaData {
 
 
 
-extern u8 ord_tbl_nodes[];
+extern OrdTblNode ord_tbl_nodes[0x1000];
 extern s32 memcard_enabled;
 extern s32 screen_show_border_lines;
 #include "game/mode.h"
@@ -83,8 +84,6 @@ extern void font_load_file_to_aram(void);
 extern void font_init(void);
 extern void load_init_bitmaps(void);
 extern void window_load(void);
-extern void ord_tbl_init_buffer(void *, u32);
-extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void objput_init(void);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void load_init(void);
@@ -103,7 +102,6 @@ extern void alloc_init(void);
 extern void av_frame_begin(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);
-extern void ord_tbl_reset(void);
 extern void disc_error_check(void);
 extern void pad_update(void);
 extern void memcard_update(void);

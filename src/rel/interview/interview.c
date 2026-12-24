@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "dol/av_model.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
@@ -94605,8 +94606,6 @@ void interview_update_extra_models(void) {
 
 
 extern void *av_load_find_model(void *, char *);
-extern void *ord_tbl_get_entry_for_pos(void *);
-extern s32 ord_tbl_get_entry_index(void *);
 
 void interview_draw_extra_models(void) {
     Vec3 translation;
@@ -94620,7 +94619,7 @@ void interview_draw_extra_models(void) {
     }
     if (chara_id == 7) {
         s32 i;
-        u8 *model = av_load_find_model(interview_robs[0]->models[interview_robs[0]->lod], "OCT_CHILD");
+        AvModel *model = av_load_find_model(interview_robs[0]->models[interview_robs[0]->lod], "OCT_CHILD");
         if (model != NULL) {
             for (i = 0; i < 30; i++) {
                 s32 row = (s16)(i / 10);
@@ -94630,7 +94629,7 @@ void interview_draw_extra_models(void) {
                 translation = pos;
                 mathutil_mtxA_from_mtxB_translate(&translation);
                 gxutil_load_pos_nrm_mtxA();
-                ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(model + 8));
+                ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
                 objput_draw_model_immediate(model);
             }
         }

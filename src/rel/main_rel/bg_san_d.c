@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/objput_api.h"
@@ -17,9 +18,6 @@ extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
-extern void *ord_tbl_get_entry(s32);
-extern void *ord_tbl_alloc_node(s32);
-extern void ord_tbl_insert_node(void *, void *);
 
 // bg_for_load: empty in retail (single blr).
 void bg_for_load(void) {
@@ -199,24 +197,23 @@ void bg_for_update_green_light_fade(void *object) {
 }
 
 typedef struct BgForGreenLightNode {
-    u8 next[4];
-    void (*drawFunc)(struct BgForGreenLightNode *);
-    void *work;
+    OrdTblNode node;
+    BgForWork *work;
 } BgForGreenLightNode;
 
-void bg_for_draw_green_light(BgForGreenLightNode *handler);
+void bg_for_draw_green_light(OrdTblNode *node);
 
 // Queues the draw of the green light.
 void bg_for_queue_green_light(void *context) {
-    void *value;
+    OrdTblNode *value;
     BgForGreenLightNode *handler;
 
     value = ord_tbl_get_entry(0);
     handler = ord_tbl_alloc_node(sizeof(BgForGreenLightNode));
     if (handler != 0) {
-        handler->drawFunc = bg_for_draw_green_light;
+        handler->node.drawFunc = bg_for_draw_green_light;
         handler->work = context;
-        ord_tbl_insert_node(value, handler);
+        ord_tbl_insert_node(value, &handler->node);
     }
 }
 
@@ -265,8 +262,8 @@ static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
 }
 
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
-void bg_for_draw_green_light(BgForGreenLightNode *handler) {
-    BgForWork *obj = handler->work;
+void bg_for_draw_green_light(OrdTblNode *node) {
+    BgForWork *obj = ((BgForGreenLightNode *)node)->work;
     void *model = obj->green_light_model;
     s32 view;
     s16 car;

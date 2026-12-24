@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "types.h"
 #include "dol/av_model.h"
 #include "layout_check.h"
@@ -79,8 +80,6 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u1
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
-extern void *ord_tbl_get_entry_for_pos(Vec3 *);
-extern s32 ord_tbl_get_entry_index(void *entry);
 extern void objput_queue_model(AvModel *);
 extern void objput_queue_model_at_entry(AvModel *, s32);
 extern void debug_text_printf(const char *format, ...);
