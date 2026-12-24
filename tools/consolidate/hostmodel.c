@@ -1,6 +1,7 @@
 /* Loads converted model and texture files with the game's own code and prints what the game then sees; tools/consolidate/
    hostmodel.py builds this, feeds it and compares the text with its own reading of the original file.
    Input, one line for each file: MODE MODEL-FILE TEXTURE-FILE COMMON-TEXTURE-FILE ("-" for none). */
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -266,7 +267,7 @@ int main(int argc, char **argv) {
     gx_cache = &cache;
     math_data.mtxA[0][0] = math_data.mtxA[1][1] = math_data.mtxA[2][2] = 1.0f;
     for (i = 0; i < 256 * 12; i++) skin_matrices[i / 12][i / 4 % 3][i % 4] = (i / 4 % 3 == i % 4) + (i % 12 + 1) * (i / 12) / 64.0f;    /* as in hostmodel.py */
-    table = av_disp_alloc_mtx_buffers(256, 0);
+    table = (void *)av_disp_alloc_mtx_buffers(256, 0);
     av_disp_set_draw_callback(print_material);
     while (fgets(line, sizeof(line), stdin) && sscanf(line, "%d %511s %511s %511s", &mode, models, textures, common) == 4) {
         void *memory[3] = {0};

@@ -492,7 +492,7 @@ static void sdk_matrices(void) {
     for (n = 0; n < 1000; n++) {
         f32 m[3][4], p[16], sT, cT;
         Quaternion q = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
-        Vec axis = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
+        Vec3 axis = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
         int angle = rnd(), i;
         double a = (s16)angle * TURN, l, x, y, z;
         f32 t = uniform(1, 3), b = -t, lf = -uniform(1, 3), r = -lf, nr = uniform(0.5f, 2), fr = nr + uniform(1, 100);

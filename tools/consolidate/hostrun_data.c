@@ -567,6 +567,7 @@ int main(int argc, char **argv) {
 #endif
 
 #ifdef HOSTRUN_COLLISION
+#include "dol/mathutil.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 
