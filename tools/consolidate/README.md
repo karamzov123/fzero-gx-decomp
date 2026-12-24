@@ -22,6 +22,7 @@ Run from the repository root; dry-run first.
 | `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
 | `vec_types.py` | replaces private x/y/z structs with the shared `Vec3` where the object stays the same |
 | `find_owned.py` | lists private padded structs whose offsets agree with a type owned by a header; some pairs are coincidences, so check the meaning before merging |
+| `old_protos.py [--apply] [FILE...]` | gives `extern T f();` the parameters of the definition; what it leaves is a call that contradicts the definition |
 | `sizes64.py` | lists literal sizes in allocations, clears and copies of objects that contain pointers, so they are wrong where a pointer has 8 bytes |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |

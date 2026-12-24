@@ -42,10 +42,10 @@
 #include "rel/main_rel/car_api.h"
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy);
-extern void effect_car_spawn_thunder03();
+extern void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 energy);
 extern void car_get_ground_normal(int, void *);
 extern void *car_get_data(s8 index);
-extern void effect_car_spawn_repair();
+extern void effect_car_spawn_repair(EffectObject *car, f32 energy);
 extern void effect_car_update_wreck(EffectObject *car, void *ground_normal);
 extern void effect_car_spawn_story_explosion(void *car, void *ground_normal);
 extern void effect_car_spawn_explosion(EffectObject *self, void *ground_normal);
@@ -92,7 +92,7 @@ extern void mathutil_mtxA_from_view_look_at_up(void *eye, void *up_vec, void *ta
 extern u32 game_rand_seed;
 #include "game/sound_slot.h"
 extern s16 effect_car_spawn_ufo();
-extern void effect_car_spawn_ufo_thunder02();
+extern void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal);
 extern void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir);
 extern void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2);
@@ -1592,7 +1592,7 @@ static void effect_car_stripped_half_and_34_constants(f32 *f, f64 *d) {
     f[0] = v[0] + v[1] + v[2] + v[3];
     d[0] = 10.0;
 }
-void effect_car_spawn_thunder03(EffectObject *car) {
+void effect_car_spawn_thunder03(EffectObject *car, Vec3 *ground_normal, f32 energy) {
     u16 count;
     EffectObject thunder;
     Vec3 effect_pos;
@@ -1627,7 +1627,7 @@ void effect_car_spawn_thunder03(EffectObject *car) {
 }
 
 // Spawns the car effect with a randomised brightness.
-void effect_car_spawn_repair(EffectObject *car) {
+void effect_car_spawn_repair(EffectObject *car, f32 energy) {
     EffectObject work;
     f32 ratio;
     f32 scale;
@@ -2875,7 +2875,7 @@ static void effect_car_stripped_two_hundred_range_constants(f32 *f) {
 /* Matrix A lives in the locked cache: row-major 3x4, translation in column 3. */
 #define MTXA_ROW(r) ((f32 *)(LC_BASE + 0x10 * (r)))
 
-void effect_car_spawn_ufo_thunder02(EffectObject *car) {
+void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
     EffectObject work;
     Vec3 pos;
     Vec3 dir;

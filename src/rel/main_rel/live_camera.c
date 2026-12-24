@@ -149,7 +149,7 @@ extern s32 game_is_menu_open(void);
 extern u16 bitmap_get_image_height(u32 value);
 extern void sprite_draw_nine_slice_margins(void *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
-extern void live_camera_calc_table_duration();
+extern void live_camera_calc_table_duration(LiveCamera *camera);
 extern void live_camera_stop_shake(void);
 extern void live_camera_init_course_shot(LiveCamera *cam);
 extern void car_get_pos(int index, void *out);
@@ -1962,7 +1962,7 @@ static inline u32 LIVECAM_SCALE_FRAMES(u32 x) {
 #define LIVECAM_SCALE_FRAMES(x) tv_scale_frame_count(x)
 #endif
 
-void live_camera_calc_table_duration() {
+void live_camera_calc_table_duration(LiveCamera *camera) {
     LiveCameraKey *obj;
     u32 i;
     u32 count;

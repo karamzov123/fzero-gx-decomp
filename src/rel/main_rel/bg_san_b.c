@@ -15,7 +15,7 @@ extern void bg_big_activate_water(u8);
 #include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/background_api.h"
 
-extern void bg_big_load_dummy();
+extern void bg_big_load_dummy(void *work);
 
 // Big Blue's load handler.
 void bg_big_load(void) {
@@ -77,7 +77,7 @@ void bg_big_init(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_big_start_dummy();
+extern void bg_big_start_dummy(BackgroundWork *background);
 
 // Big Blue's start handler.
 void bg_big_start(void) {
@@ -96,7 +96,7 @@ void bg_big_update(void) {
 #include "rel/main_rel/bg_san.h"
 
 extern void bg_big_deactivate_water(u8 value);
-extern void bg_big_exit_dummy();
+extern void bg_big_exit_dummy(BgBigWork *work);
 
 // Big Blue's exit handler: turns the waters off and ends the sun flare.
 void bg_big_exit(void) {
@@ -125,17 +125,17 @@ void bg_big_noop(void) {
 }
 
 // Only asks for the view count.
-void bg_big_load_dummy(void) {
+void bg_big_load_dummy(void *work) {
     camera_get_view_count();
 }
 
 // Only asks for the view count.
-void bg_big_start_dummy(void) {
+void bg_big_start_dummy(BackgroundWork *background) {
     camera_get_view_count();
 }
 
 // Only asks for the view count.
-void bg_big_exit_dummy(void) {
+void bg_big_exit_dummy(BgBigWork *work) {
     camera_get_view_count();
 }
 

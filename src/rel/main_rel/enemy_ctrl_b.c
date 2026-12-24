@@ -443,7 +443,7 @@ extern void hud_update_energy_light(Sprite *self);
 extern void hud_draw_rank(int);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
 extern void hud_draw_rank_ac(int, int, int);
-extern void hud_draw_machine_stock();
+extern void hud_draw_machine_stock(s32 car_index);
 extern void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y);
 extern void hud_draw_speed(int);
 void hud_draw_speed_split(s32 car_index, s32 x, s32 y);
@@ -460,7 +460,7 @@ extern void hud_draw_course_out(int);
 extern void hud_draw_story_gauges(void);
 extern void hud_draw_story_messages(void);
 extern void hud_draw_time_left(s32);
-extern u32 hud_draw_above_race_time_dummy();
+extern u32 hud_draw_above_race_time_dummy(s32 x, s32 y);
 extern void hud_draw_live_icon(u32, u32);
 extern void hud_draw_course_view_venue(s16 unused, f32 value);
 extern void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha);
@@ -1638,7 +1638,7 @@ void hud_draw_rank_ac(int car_index, int x, int y) {
 /* fzgx:begin hud_draw_machine_stock */
 static const u32 hud_machine_stock_digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
 
-void hud_draw_machine_stock(void) {
+void hud_draw_machine_stock(s32 car_index) {
     FontDrawPacket pat;
     u32 tbl[10];
     s32 id;
@@ -3039,7 +3039,7 @@ void hud_draw_time_left(s32 unused_seconds) {
 /* fzgx:end hud_draw_time_left */
 
 /* fzgx:begin hud_draw_above_race_time_dummy */
-u32 hud_draw_above_race_time_dummy(void) {
+u32 hud_draw_above_race_time_dummy(s32 x, s32 y) {
     u32 bit = (hud_flags[camera_get_current_view()] >> 16) & 1;
     return bit ? 0 : 0;
 }
