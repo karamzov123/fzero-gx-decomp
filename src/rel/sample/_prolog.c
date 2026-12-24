@@ -1,4 +1,6 @@
 #include "dolphin/dvd.h"
+extern int DVDOpen(const char *, DVDFileInfo *);
+extern int DVDClose(DVDFileInfo *);
 #include "types.h"
 #include "byte_order.h"
 #include "dolphin/os/OSArena.h"

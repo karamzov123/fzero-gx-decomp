@@ -1,4 +1,6 @@
 #include "dolphin/dvd.h"
+extern int DVDOpen(void*, DVDFileInfo*);
+extern void DVDClose(DVDFileInfo*);
 #include "version.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"

@@ -17,6 +17,8 @@ void SFHDS_Finish(void);
 void SFHDS_Init(void);
 int SFD_Destroy(SfdHandle *handle);
 void SFPLY_Init(void);
+void SFTIM_Init(SfdTimerLibraryWork *work, s32 vsync_frequency);
+void SFTIM_Finish(SfdTimerLibraryWork *work);
 int SFTRN_Finish(SfdTransportRegistry *registry);
 int SFTRN_Init(SfdTransportRegistry *registry, const SfdTransportRegistry *source);
 void UTY_MemsetDword(void *destination, u32 value, u32 count);
