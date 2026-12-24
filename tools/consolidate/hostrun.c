@@ -135,7 +135,7 @@ s32 mathutil_str_equal(const char *, const char *), mathutil_strn_equal(const ch
 f32 spline_eval(s32, f32 *, f32 *, f32 *, f32);
 void spline_init(u32, f32 *, f32 *, f32 *), spline_squad_eval(Quat *, u32, f32, f32 *, Quat *);
 void spline_quat_log(f32 *, f32 *), spline_quat_exp(f32 *, f32 *), spline_quat_slerp(f32 *, f32 *, f32 *, f32);
-void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32), C_MTXPerspective(f32 *, f32, f32, f32, f32), C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
+
 
 /* Stand-ins for what other files define. */
 MathutilData *av_system_mathutil_data;
@@ -486,7 +486,7 @@ static void nlerp(void) {
 static void sdk_matrices(void) {
     int n;
     for (n = 0; n < 1000; n++) {
-        f32 m[3][4], p[16], sT, cT;
+        f32 m[3][4], proj[4][4], *p = proj[0], sT, cT;
         Quat q = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
         Vec3 axis = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
         int angle = rnd(), i;
@@ -502,7 +502,7 @@ static void sdk_matrices(void) {
         x = axis.x / l; y = axis.y / l; z = axis.z / l;
         same(m, quat_matrix(x * sin(a / 2), y * sin(a / 2), z * sin(a / 2), cos(a / 2)), 2e-5, "RotAxisRad");
         /* GX projections: x and y in -1..1, depth -1 at the near plane and 0 at the far plane. */
-        C_MTXFrustum(p, t, b, lf, r, nr, fr);
+        C_MTXFrustum(proj, t, b, lf, r, nr, fr);
         for (i = 0; i < 2; i++) {
             double depth = i ? fr : nr, s = depth / nr, vx = r * s, vy = t * s, vz = -depth;
             double w = p[12] * vx + p[13] * vy + p[14] * vz + p[15];
@@ -510,12 +510,12 @@ static void sdk_matrices(void) {
             near((p[5] * vy + p[6] * vz + p[7]) / w, 1, 1e-4, "frustum y");
             near((p[10] * vz + p[11]) / w, i ? 0 : -1, 1e-3, "frustum z");
         }
-        C_MTXPerspective(p, 60, 1.25f, nr, fr);
+        C_MTXPerspective(proj, 60, 1.25f, nr, fr);
         near(p[5], 1 / tan(30 * 3.14159265358979 / 180), 1e-6, "perspective y");
         near(p[0], p[5] / 1.25, 1e-6, "perspective x");
         near((p[10] * -nr + p[11]) / nr, -1, 1e-4, "perspective near");
         near((p[10] * -fr + p[11]) / fr, 0, 1e-4, "perspective far");
-        C_MTXOrtho(p, t, b, lf, r, nr, fr);
+        C_MTXOrtho(proj, t, b, lf, r, nr, fr);
         near(p[0] * r + p[3], 1, 1e-5, "ortho x");
         near(p[5] * t + p[7], 1, 1e-5, "ortho y");
         near(p[10] * -nr + p[11], -1, 1e-4, "ortho near");
@@ -524,7 +524,7 @@ static void sdk_matrices(void) {
         C_MTXLightFrustum(m, t, b, lf, r, nr, 0.5f, 0.5f, 0.5f, 0.5f);
         near((m[0][0] * r + m[0][2] * -nr) / nr, 1, 1e-4, "light frustum s");
         near((m[1][1] * t + m[1][2] * -nr) / nr, 1, 1e-4, "light frustum t");
-        C_MTXLightPerspective(&m[0][0], 60, 1.25f, 0.5f, 0.5f, 0.5f, 0.5f);
+        C_MTXLightPerspective(m, 60, 1.25f, 0.5f, 0.5f, 0.5f, 0.5f);
         near(m[1][1], 0.5 / tan(30 * 3.14159265358979 / 180), 1e-6, "light perspective t");
         near(m[0][0], m[1][1] / 1.25, 1e-6, "light perspective s");
     }

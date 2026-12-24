@@ -691,7 +691,7 @@ f32 (**av_disp_alloc_mtx_buffers(u32 count, s32 useArena))[3][4];
 f32 (*av_disp_reset_model_mtxs(AvModel *model, void *table))[3][4];
 void *av_disp_set_draw_callback(void *callback);
 void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a), av_material_set_add_color(f32 r, f32 g, f32 b, f32 a), av_disp_set_alpha(f32 alpha),
-    mathutil_mtxA_from_mtx(void *m);
+    mathutil_mtxA_from_mtx(f32 (*m)[4]);
 
 typedef struct SkinHeader { u32 vertexCount, sourceOffset, vertexOffset, listOffset, unused[3], flags; } SkinHeader;
 typedef struct SkinSource { f32 position[3], normal[3]; u16 matrix; f32 weight; } SkinSource;
