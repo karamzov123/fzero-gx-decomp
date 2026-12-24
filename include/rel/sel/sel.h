@@ -3,6 +3,11 @@
 
 #include "game/rob.h"
 #include "types.h"
+#include "game/sel/sel_types.h"
+#include "game/name_entry.h"
+#include "rel/main_rel/task_types.h"
+#include "game/car_map.h"
+#include "game/main_rel/car_types.h"
 #include "game/render_view.h"
 #include "game/machine_record.h"
 #include "game/main_rel/parts.h"
@@ -12,18 +17,13 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // sel_disp_event: .bss size 0x4, 14 refs from sel.c
-extern u32 sel_disp_event;
+extern s32 sel_disp_event;
 
-// sel_car_map: .bss size 0x390, 13 refs from sel.c
-typedef struct {
-    s16 id;  // 11 loads, 4 stores
-    u8 pad_2[0x2];
-    u32 flags;  // 19 loads, 0 stores
-} SelCarMapCell;
-extern SelCarMapCell sel_car_map[6][19];
+// sel_car_map: .bss size 0x390, 0 refs from sel.c
+extern CarMapCell sel_car_map[6][19];
 
-// sel_next_screen: .bss size 0x4, 12 refs from sel.c
-extern u32 sel_next_screen;
+// sel_next_screen: .bss size 0x4, 13 refs from sel.c
+extern s32 sel_next_screen;
 
 // sel_custom_car_records: .bss size 0x48FC0, 11 refs from sel.c
 extern MachineRecord sel_custom_car_records[9];
@@ -44,13 +44,8 @@ extern SelCarMapScale sel_car_map_scale;
 // sel_record_course_id: .bss size 0x1, 6 refs from sel.c
 extern u8 sel_record_course_id;
 
-// sel_pilot_view_load_states: .bss size 0x50, 6 refs from sel.c
-typedef struct {
-    u8 pad_0[0x12];
-    u8 load_state;  // 5 loads, 0 stores
-    u8 pad_13[0x3D];
-} SelPilotViewSlot;
-extern SelPilotViewSlot sel_pilot_view_load_states;
+// sel_pilot_view_load_states: .bss size 0x50, 0 refs from sel.c
+extern SelPilotViewLoadState sel_pilot_view_load_states[4];
 
 // sel_car_map_col_num: .bss size 0x2, 5 refs from sel.c
 extern s16 sel_car_map_col_num;
@@ -61,52 +56,17 @@ extern s16 sel_car_map_row_num;
 // sel_custom_car_models: .bss size 0x5B20, 5 refs from sel.c
 extern MachineParts sel_custom_car_models[9];
 
-// sel_name_entry_work: .bss size 0x4, 5 refs from sel.c
-#ifndef FZGX_TYPEDEF_NameEntryWork
-#define FZGX_TYPEDEF_NameEntryWork
-typedef struct {
-    u32 flags;  // 12 loads, 7 stores
-    u32 main_manager;  // 1 loads, 1 stores
-    u32 disp_manager;  // 5 loads, 1 stores
-    u8 port;  // 8 loads, 1 stores
-    u8 page;  // 5 loads, 4 stores
-    u8 letter_index;  // 10 loads, 4 stores
-    u8 row;  // 3 loads, 12 stores
-    u8 dial_speed;  // 1 loads, 0 stores
-    u8 dial_angle;  // 2 loads, 1 stores
-    u16 cursor_x;  // 3 loads, 3 stores
-    u8 up_arrow_timer;  // 2 loads, 2 stores
-    u8 down_arrow_timer;  // 2 loads, 2 stores
-    u8 left_arrow_timer;  // 2 loads, 2 stores
-    u8 right_arrow_timer;  // 2 loads, 2 stores
-    u32 main_task;  // 1 loads, 1 stores
-    u32 disp_task;  // 1 loads, 1 stores
-    u32 erase_bits;  // 3 loads, 2 stores
-    u8 pad_24[0x4];
-    u8 name;  // 2 loads, 0 stores
-    u8 pad_29[0xD];
-    u8 last_char;  // 2 loads, 1 stores
-    u8 last_char_trail;  // 0 loads, 1 stores
-    u8 pad_38[0x2];
-    u8 dial_pulse_timer;  // 2 loads, 2 stores
-    u8 page_count;  // 5 loads, 2 stores
-    u32 pages;  // 4 loads, 2 stores
-} NameEntryWork;
-#endif
+// sel_name_entry_work: .bss size 0x4, 0 refs from sel.c
 extern NameEntryWork *sel_name_entry_work;
 
-// name_entry_pages_japanese: .data size 0xA0, 5 refs from sel.c (own data block)
-extern u8 name_entry_pages_japanese[0xA0];
+// name_entry_pages_japanese: .data size 0x50, 0 refs from sel.c
+extern NameEntryPage name_entry_pages_japanese[4];
 
 // sel_custom_car_models_hidden: .bss size 0x1, 5 refs from sel.c
 extern u8 sel_custom_car_models_hidden;
 
-// sel_magcard_texts: .data size 0x1C8, 4 refs from sel.c (own data block)
-typedef struct {
-    u32 first_text;  // 20 loads, 0 stores
-    u8 pad_4[0x1C4];
-} SelMagcardTextTable;
-extern SelMagcardTextTable sel_magcard_texts;
+// sel_magcard_texts: .data size 0x1C8, 0 refs from sel.c
+extern char *sel_magcard_texts[19][6];
 
 // sel_ac_course_id: .bss size 0x1, 4 refs from sel.c
 extern u8 sel_ac_course_id;
@@ -122,14 +82,14 @@ typedef struct {
 } SelCarMapOffset;
 extern SelCarMapOffset sel_car_map_offset;
 
-// sel_car_models: .bss size 0x4, 4 refs from sel.c
-extern u32 sel_car_models;
+// sel_car_models: .bss size 0x4, 1 refs from sel.c
+extern Car *sel_car_models;
 
 // sel_max_car_num: .bss size 0x1, 4 refs from sel.c
-extern u8 sel_max_car_num;
+extern s8 sel_max_car_num;
 
 // sel_str_file_sel: .data size 0x20, 4 refs from sel.c (own data block)
-extern u8 sel_str_file_sel[0x20];
+extern char sel_str_file_sel[];
 
 // sel_pilots: .bss size 0x1380, 4 refs from sel.c
 extern Rob sel_pilots[4];
@@ -146,12 +106,8 @@ extern s16 sel_config_car_lod;
 // sel_is_slot_a_garage_loaded: .bss size 0x1, 3 refs from sel.c
 extern u8 sel_is_slot_a_garage_loaded;
 
-// sel_garage_loaded_flags: .bss size 0x10, 3 refs from sel.c
-typedef struct {
-    u8 is_slot_b_loaded;  // 2 loads, 2 stores
-    u8 pad_1[0xF];
-} SelGarageLoadedFlags;
-extern SelGarageLoadedFlags sel_garage_loaded_flags;
+// sel_garage_loaded_flags: .bss size 0x10, 1 refs from sel.c
+extern u8 sel_garage_loaded_flags[0x10];
 
 // sel_car_views: .bss size 0x190, 3 refs from sel.c
 extern RenderView sel_car_views[4];
@@ -166,20 +122,16 @@ typedef struct {
 } SelAfterMemcardFlags;
 extern SelAfterMemcardFlags sel_after_memcard_flags;
 
-// sel_main_event_manager: .bss size 0x4, 2 refs from sel.c
-extern void *sel_main_event_manager;
+// sel_main_event_manager: .bss size 0x4, 3 refs from sel.c
+extern TaskManager *sel_main_event_manager;
 
 extern u16 sel_course_enlarge_timer;
 
 // sel_course_flash_timer: .bss size 0x1, 2 refs from sel.c
 extern u8 sel_course_flash_timer;
 
-// sel_memcard_texts: .data size 0x2B8, 2 refs from sel.c (own data block)
-typedef struct {
-    u32 first_text;  // 12 loads, 0 stores
-    u8 pad_4[0x2B4];
-} SelMemcardTextTable;
-extern SelMemcardTextTable sel_memcard_texts;
+// sel_memcard_texts: .data size 0x2B8, 0 refs from sel.c
+extern char *sel_memcard_texts[29][6];
 
 // sel_default_cars: .data size 0x8, 2 refs from sel.c
 extern s16 sel_default_cars;
@@ -203,12 +155,8 @@ extern void *sel_cust_load_buffer;
 // sel_game_data_load_started: .bss size 0x1, 2 refs from sel.c
 extern u8 sel_game_data_load_started;
 
-// sel_messages: .data size 0x330, 2 refs from sel.c (own data block)
-typedef struct {
-    u32 first_text;  // 2 loads, 0 stores
-    u8 pad_4[0x32C];
-} SelMessageTable;
-extern SelMessageTable sel_messages;
+// sel_messages: .data size 0x330, 0 refs from sel.c
+extern char *sel_messages[][6];
 
 // sel_custom_car_lod: .data size 0x2, 2 refs from sel.c
 extern s16 sel_custom_car_lod;
@@ -219,39 +167,20 @@ extern SelRect sel_window_cover_rects[4];
 // sel_game_data_loaded: .bss size 0x4, 2 refs from sel.c
 extern u32 sel_game_data_loaded;
 
-// sel_menu_names: .data size 0x388, 2 refs from sel.c (own data block)
-typedef struct {
-    u32 first_text;  // 2 loads, 0 stores
-    u8 pad_4[0x384];
-} SelMenuNameTable;
-extern SelMenuNameTable sel_menu_names;
+// sel_menu_names: .data size 0x378, 0 refs from sel.c
+extern char *sel_menu_names[37][6];
 
 // sel_stream_buffer: .data size 0x4, 2 refs from sel.c
 extern u32 sel_stream_buffer;
 
 // sel_memcard_load_event: .data size 0x3C, 1 refs from sel.c (own data block)
-typedef struct {
-    u32 event_id;  // 2 loads, 1 stores
-    u8 pad_4[0x38];
-} SelMemcardLoadEvent;
-extern SelMemcardLoadEvent sel_memcard_load_event;
+extern s32 sel_memcard_load_event;
 
-// sel_scenes: .data size 0x3F8, 1 refs from sel.c (own data block)
-typedef struct {
-    u8 pad_0[0x20];
-    u32 init;  // 1 loads, 0 stores
-    u32 main;  // 1 loads, 0 stores
-    u32 exit;  // 1 loads, 0 stores
-    u8 pad_2C[0x3CC];
-} SelSceneTable;
-extern SelSceneTable sel_scenes;
+// sel_scenes: .data size 0x3F4, 1 refs from sel.c (own data block)
+extern SelScene sel_scenes[];
 
-// sel_opponent_wait_texts: .data size 0x8, 1 refs from sel.c (own data block)
-typedef struct {
-    u32 japanese;  // 1 loads, 0 stores
-    u32 english;  // 1 loads, 0 stores
-} SelOpponentWaitTexts;
-extern SelOpponentWaitTexts sel_opponent_wait_texts;
+// sel_opponent_wait_texts: .data size 0x8, 0 refs from sel.c
+extern char *sel_opponent_wait_texts[2];
 
 
 #endif  // REL_SEL_SEL_H

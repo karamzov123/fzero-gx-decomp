@@ -27,8 +27,9 @@ void timer_slot_start(u32 timer_index) {
 /* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows differ (the slot index
  * stays in a register). The original source did cause the spill: GX and F-Zero AX have it, and so does Super Monkey
  * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, whose matching source has to
- * declare the parameter the same way). But `*(u32 *)&timer_index` and a union local give the same bytes, and nothing shows
- * which form the original had. */
+ * declare the parameter the same way). Reading it through a cast of its address, `*(u32 *)&timer_index`, gives the same
+ * bytes; plain `*&timer_index`, a pointer local, an old-style definition and a struct, union or enum parameter do not
+ * (2026-12-24). Nothing shows which form the original had. */
 u32 timer_slot_elapsed_us(volatile s32 timer_index) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - timer_slot_ticks[timer_index]) * 8) / (OS_TIMER_CLOCK / 125000);

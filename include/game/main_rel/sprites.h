@@ -12,10 +12,7 @@ typedef struct BackgroundQuad {
     f32 cull_radius;
     f32 mtx[3][4];
     u32 flags; /* 1: outside the view, 2: the height is the radius, 4: always drawn */
-    union {
-        u8 bytes[4];
-        u32 word;
-    } color;
+    GXColor color;
 } BackgroundQuad;
 
 CHECK_SIZE(BackgroundQuad, 0x40);

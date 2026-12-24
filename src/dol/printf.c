@@ -102,7 +102,7 @@ const char *parse_format(const char *format_string, va_list *arg, print_format *
     if ((c = *++s) == '%') {
         f.conversion_char = c;
         *format = f;
-        return ((const char *)s + 1);
+        return (s + 1);
     }
     for (;;) {
         flag_found = 1;
@@ -151,7 +151,7 @@ const char *parse_format(const char *format_string, va_list *arg, print_format *
     if (f.field_width > 509) {
         f.conversion_char = 0xFF;
         *format = f;
-        return ((const char *)s + 1);
+        return (s + 1);
     }
     if (c == '.') {
         f.precision_specified = 1;
@@ -281,7 +281,7 @@ const char *parse_format(const char *format_string, va_list *arg, print_format *
         break;
     }
     *format = f;
-    return ((const char *)s + 1);
+    return (s + 1);
 }
 
 char *long2str(long num, char *buff, print_format format) {
@@ -979,7 +979,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
                 }
             } else if (format.precision_specified) {
                 num_chars = format.precision;
-                if ((string_end = (char *)memchr((unsigned char *)buff_ptr, 0, num_chars)) != 0) {
+                if ((string_end = memchr((unsigned char *)buff_ptr, 0, num_chars)) != 0) {
                     num_chars = string_end - buff_ptr;
                 }
             } else {
@@ -1060,18 +1060,18 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
 }
 
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num) {
-    return (fwrite(pBuffer, 1, char_num, (FILE *)pFile) == char_num) ? pFile : 0;
+    return (fwrite(pBuffer, 1, char_num, pFile) == char_num) ? pFile : 0;
 }
 
 /* __StringWrite */
 void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num) {
     size_t chars;
-    __OutStrCtrl *ctrl = (__OutStrCtrl *)pCtrl;
+    __OutStrCtrl *ctrl = pCtrl;
     void *res;
 
     chars = ((ctrl->CharsWritten + char_num) <= ctrl->MaxCharCount) ? char_num
                                                                     : ctrl->MaxCharCount - ctrl->CharsWritten;
-    res = (void *)memcpy(ctrl->CharStr + ctrl->CharsWritten, pBuffer, chars);
+    res = memcpy(ctrl->CharStr + ctrl->CharsWritten, pBuffer, chars);
     ctrl->CharsWritten += chars;
 
     return (void *)1;
@@ -1085,7 +1085,7 @@ int printf(const char *format, ...) {
     }
     __begin_critical_region(2);
     ((void)(format), PPC_VA_START(args, format));
-    ret = __pformatter(&__FileWrite, (void *)(&__files[1]), format, args);
+    ret = __pformatter(&__FileWrite, &__files[1], format, args);
     PPC_VA_END(args);
     __end_critical_region(2);
     return ret;
@@ -1099,7 +1099,7 @@ int fprintf(FILE *file, const char *format, ...) {
     }
     __begin_critical_region(2);
     ((void)(format), PPC_VA_START(args, format));
-    ret = __pformatter(&__FileWrite, (void *)file, format, args);
+    ret = __pformatter(&__FileWrite, file, format, args);
     PPC_VA_END(args);
     __end_critical_region(2);
     return ret;
@@ -1111,7 +1111,7 @@ int vprintf(const char *format, va_list arg) {
         return -1;
     }
     __begin_critical_region(2);
-    ret = __pformatter(&__FileWrite, (void *)&__files[1], format, arg);
+    ret = __pformatter(&__FileWrite, &__files[1], format, arg);
     __end_critical_region(2);
     return ret;
 }

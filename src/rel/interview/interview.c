@@ -1,5 +1,9 @@
-#include "minmax.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "dol/av_model.h"
+#include "dolphin/os_address.h"
+#include "game/car_load_entry.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/movie_display.h"
 #include "game/name_tables.h"
@@ -47,6 +51,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 #include "game/chara_id.h"
+#include "minmax.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state while the result panels are up */
@@ -82,17 +87,17 @@ extern void interview_init(void);
 extern void interview_main(void);
 extern void interview_exit(void);
 extern void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager);
-extern void InterviewCalc(void);
-extern void InterviewDisp(void);
+extern void InterviewCalc(void *context);
+extern void InterviewDisp(void *context);
 extern void interview_exit_scene(void *calc_event_manager, void *disp_event_manager);
 extern void interview_init_tv_logo(void);
 extern void interview_update_tv_logo(void);
-extern void tv_logo_disp(void);
+extern void tv_logo_disp(void *context);
 extern void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index);
 extern void interview_load_robs(void);
 extern void interview_exec_robs(void);
 extern void interview_free_robs(void);
-extern void sp_winners_set();
+extern void sp_winners_set(void *context);
 extern void interview_load_sp_winner(void);
 extern void interview_update_extra_models(void);
 extern void interview_draw_extra_models(void);
@@ -103,7 +108,7 @@ extern void interview_exit_stage(void);
 extern void interview_load_car(void);
 extern void interview_update_car(void);
 extern void interview_draw_car(void);
-extern void interview_free_car();
+extern void interview_free_car(void);
 extern void interview_update_debug(void);
 extern void interview_draw_debug(void);
 extern void interview_update_script(void);
@@ -113,21 +118,11 @@ extern void interview_update_pilot_place(void);
 extern void interview_draw_board(void);
 extern void interview_draw_board_closeup(void);
 extern void interview_update_clash_place(void);
-extern void interview_raise_mike();
 extern void interview_chain_interviewer_motion(void *motion_name);
 extern void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time);
 extern void interview_chain_pilot_motion(void *motion_name, f32 farg0);
-extern void interview_lower_mike();
-extern void interview_start_question_talk();
-extern void interview_start_answer_talk();
-extern void interview_start_reply_talk();
-extern void interview_start_closing_talk();
-extern void interview_start_script();
-extern void interview_stop_script();
-extern void mot_light_calc(void);
-extern void mot_light_disp(void);
-extern void interview_start_camera();
-extern void interview_update_camera();
+extern void mot_light_calc(void *context);
+extern void mot_light_disp(void *context);
 /* the 0x5E-byte record at interview_script_work+0x18 that interview_update_camera and interview_start_camera hand to interview_start_camera_move and interview_calc_camera */
 typedef struct InterviewCamera {
     f32 fov;
@@ -149,7 +144,7 @@ typedef struct InterviewCamera {
     f32 blend_speed;
 } InterviewCamera;
 extern void interview_start_camera_move(InterviewCamera *child);
-extern void interview_calc_camera();
+extern void interview_calc_camera(InterviewCamera *state);
 extern void interview_init_camera(void);
 extern void interview_draw_hud(void);
 extern void interview_draw_thanks(f32 value);
@@ -191,12 +186,12 @@ extern void objput_set_cull_radius_scale(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_set_alpha(f32);
 extern s32 rob_free_lip_archive(s16 value);
-extern void StageCalc(void);
-extern void BackGroundCalc(void);
-extern void FogMain(void);
+extern void StageCalc(void *context);
+extern void BackGroundCalc(void *context);
+extern void FogMain(void *context);
 extern void FogOff(void);
-extern void StageDisp(void);
-extern void BackGroundDisp(void);
+extern void StageDisp(void *context);
+extern void BackGroundDisp(void *context);
 extern void stage_load(int);
 extern void stage_unload(void);
 extern char *car_get_file_name(s16, char *, s32);
@@ -92748,6 +92743,16 @@ typedef struct {
     InterviewScript *script;
     InterviewCamera camera;
 } InterviewWork;
+extern void interview_update_camera(InterviewWork *interview);
+extern void interview_start_camera(InterviewWork *interview);
+extern void interview_stop_script(InterviewWork *self);
+extern void interview_start_script(InterviewWork *interview);
+extern void interview_start_closing_talk(InterviewWork *object);
+extern void interview_start_reply_talk(InterviewWork *object);
+extern void interview_start_answer_talk(InterviewWork *interview);
+extern void interview_start_question_talk(InterviewWork *entry);
+extern void interview_lower_mike(InterviewWork *interview);
+extern void interview_raise_mike(InterviewWork *interview);
 typedef struct {
     u8 active;
     u8 pad_1[0x3];
@@ -93967,7 +93972,7 @@ extern void sound_scene_begin(void);
 extern void scene_models_load_effects(void);
 extern u32 light_calc_buf_size(u16,u16,u16);
 extern void light_init_buf(u8 *buf);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void av_material_set_ambient_color(f32,f32,f32);
@@ -93997,14 +94002,14 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     interview_load_sp_winner();
     interview_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
     event_set_manager(calc_event_manager);
-    event_set("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
+    event_set("InterviewCalc", InterviewCalc, 0, 5);
     event_set_manager(disp_event_manager);
     light_init_buf(interview_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, interview_light_buffer, 3);
-    event_set("mot_light_calc", (TaskCallback)mot_light_calc, 0, 5);
-    event_set("InterviewDisp", (TaskCallback)InterviewDisp, 0, 0xB);
-    event_set("mot_light_disp", (TaskCallback)mot_light_disp, 0, 0xC);
-    event_set("tv_logo_disp", (TaskCallback)tv_logo_disp, 0, 0x1C);
+    event_set("LightMain", LightMain, interview_light_buffer, 3);
+    event_set("mot_light_calc", mot_light_calc, 0, 5);
+    event_set("InterviewDisp", InterviewDisp, 0, 0xB);
+    event_set("mot_light_disp", mot_light_disp, 0, 0xC);
+    event_set("tv_logo_disp", tv_logo_disp, 0, 0x1C);
     interview_init_tv_logo();
     interview_init_stage();
     interview_load_car();
@@ -94045,7 +94050,7 @@ extern void subtitle_set_pos(s32, s32);
 extern void subtitle_set_line_spacing(f32);
 extern void subtitle_set_char_interval(s32);
 extern void subtitle_update(void);
-void InterviewCalc(void) {
+void InterviewCalc(void *context) {
     if (interview_flags & (~0x7fffffff)) {
         interview_update_debug();
     }
@@ -94079,7 +94084,7 @@ void InterviewCalc(void) {
 
 extern void *free_camera_get(void);
 
-void InterviewDisp(void) {
+void InterviewDisp(void *context) {
     free_camera_get();
     if (!((pad_any_buttons.held.analog >> 9) & 1) && (interview_flags & 2147483648U) != 0) {
         interview_draw_debug();
@@ -94243,15 +94248,15 @@ void interview_update_tv_logo(void) {
 }
 
 extern void mathutil_mtxA_rotate_y(s32);
-void tv_logo_disp(void) {
+void tv_logo_disp(void *context) {
     void *object;
     s16 i;
-    BgWinGxWork *work;
+    BgWinGxWork *base;
 
     if (!interview_tv_logo.active)
         return;
 
-    work = (BgWinGxWork *)current_background.work;
+    base = current_background.work;
 
     objput_set_z_mode(1, 7, 1);
     save_perspective();
@@ -94259,7 +94264,7 @@ void tv_logo_disp(void) {
 
     i = 0;
     while (i < 5) {
-        object = work->logo_models[i];
+        object = base->models[i];
         if (object != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&interview_tv_logo.pos);
@@ -94367,7 +94372,7 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     }
 
     event_set_manager(interview_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, obj, 10);
+    event_set("RobDispClip", RobDispClip, obj, 10);
 }
 
 extern s16 sels_get_partner_chara_id(s16, s16);
@@ -94502,7 +94507,8 @@ static void interview_scatter_pos(Vec3 *pos, u32 *seed) {
     pos->y = 3.0f + interview_rand15(seed) / 32767.0f;
 }
 
-void sp_winners_set(Rob *robot) {
+void sp_winners_set(void *context) {
+    Rob *robot = context;
     if (robot->character == CHARA_GOROH) {
         Vec3 pos = {0.9f, 0.0f, 0.0f};
 
@@ -94557,15 +94563,15 @@ void interview_load_sp_winner(void) {
         obj->lod = 1;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", (TaskCallback)RobExec, obj, 10);
-        event_set("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
+        event_set("RobExec", RobExec, obj, 10);
+        event_set("sp_winners_set", sp_winners_set, obj, 11);
         break;
     case CHARA_EAD:
         rob_load_without_arc(obj, CHARA_EAD, 0x10000000, mask);
         obj->lod = 3;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", (TaskCallback)RobExec, obj, 10);
+        event_set("RobExec", RobExec, obj, 10);
         break;
     }
     if (obj->color != color) {
@@ -94601,8 +94607,6 @@ void interview_update_extra_models(void) {
 
 
 extern void *av_load_find_model(void *, char *);
-extern void *ord_tbl_get_entry_for_pos(void *);
-extern s32 ord_tbl_get_entry_index(void *);
 
 void interview_draw_extra_models(void) {
     Vec3 translation;
@@ -94616,7 +94620,7 @@ void interview_draw_extra_models(void) {
     }
     if (chara_id == CHARA_OCTMAN) {
         s32 i;
-        u8 *model = av_load_find_model(interview_robs[0]->models[interview_robs[0]->lod], "OCT_CHILD");
+        AvModel *model = av_load_find_model(interview_robs[0]->models[interview_robs[0]->lod], "OCT_CHILD");
         if (model != NULL) {
             for (i = 0; i < 30; i++) {
                 s32 row = (s16)(i / 10);
@@ -94626,7 +94630,7 @@ void interview_draw_extra_models(void) {
                 translation = pos;
                 mathutil_mtxA_from_mtxB_translate(&translation);
                 gxutil_load_pos_nrm_mtxA();
-                ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(model + 8));
+                ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
                 objput_draw_model_immediate(model);
             }
         }
@@ -94668,13 +94672,13 @@ void interview_free_sp_winner(void) {
 void interview_init_stage(void) {
 
     event_set_manager(interview_scene_calc_event_manager);
-    event_set("StageCalc", (TaskCallback)StageCalc, 0, 0x15);
-    event_set("BackGroundCalc", (TaskCallback)BackGroundCalc, 0, 0x17);
+    event_set("StageCalc", StageCalc, 0, 0x15);
+    event_set("BackGroundCalc", BackGroundCalc, 0, 0x17);
     event_set_manager(interview_scene_disp_event_manager);
-    event_set("FogMain", (TaskCallback)FogMain, 0, 4);
+    event_set("FogMain", FogMain, 0, 4);
     event_set("FogOff", (TaskCallback)FogOff, 0, 0x1d);
-    event_set("StageDisp", (TaskCallback)StageDisp, 0, 7);
-    event_set("BackGroundDisp", (TaskCallback)BackGroundDisp, 0, 10);
+    event_set("StageDisp", StageDisp, 0, 7);
+    event_set("BackGroundDisp", BackGroundDisp, 0, 10);
     stage_load(0x31);
 }
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the interview_init_stage and interview_load_car string literals; no reader found. */
@@ -94687,21 +94691,11 @@ void interview_exit_stage(void) {
     stage_unload();
 }
 
-/* local view of the 0x20-byte record car_init_load_entry fills and car_load_data reads */
-typedef struct {
-    s16 index;
-    s16 car;
-    u32 lod_mask;
-    u8 color;
-    u8 pad_9[0x3];
-    u32 flags;
-    PartSelection parts;
-} InterviewCarEntry;
 
 
 
-extern void car_init_load_entry(s8, InterviewCarEntry *);
-extern void car_load_data(InterviewCarEntry *, Car *, s32);
+extern void car_init_load_entry(s8, CarLoadEntry *);
+extern void car_load_data(CarLoadEntry *, Car *, s32);
 extern void car_set_color(Car *, s16, s16);
 extern void *car_load_emblem_models(MachineRecord *, s16);
 
@@ -94720,7 +94714,7 @@ static inline s32 interview_get_color_index(u8 flags) {
 }
 
 void interview_load_car(void) {
-    InterviewCarEntry entry;
+    CarLoadEntry entry;
     char path[32];
     char name[32];
     RaceResultEntry *winner;
@@ -94734,7 +94728,7 @@ void interview_load_car(void) {
     entry.index = 0;
     entry.car = winner->car;
     entry.lod_mask = 1;
-    entry.color = 1;
+    entry.color_mask = 1;
     if (entry.car >= 41) {
         machine = winner->machine;
         if (machine != NULL && (machine->flags & 0x80000000)) {
@@ -95121,87 +95115,87 @@ extern char *strtable_get(StringTable *table, u32 index);
 static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex index) { return array[index]; }
 void interview_draw_debug(void) {
 
-GXColor white;
-Rob *entry;
-InterviewIndex i;
-CamParams *cam;
-const char *name;
-GXColor grey;
-GXColors cols = { { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} } };
-char label[0x20];
-char buf[0x84];
-cam = free_camera_get();
-if (free_camera_is_editor_open() != 0) {
-return;
-}
-font_reset();
-font_set_z(2.0f );
-font_set_scale(0.5f , 0.5f );
-font_set_pos(10.0f , 100.0f );
-white = interview_get_debug_color(cols.c, 2);
-grey = interview_get_debug_color(cols.c, 1);
-entry = interview_robs[0];
-for (i = 0; i < 12; i++) {
-if (i < 8) {
-name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)entry->character)];
-} else {
-name = "interviewer";
-}
-if (i == interview_debug_cursor) {
-font_set_color(interview_get_debug_color(cols.c, 0));
-} else {
-font_set_color(white);
-}
-if (i == 0) {
-car_get_name(sels_get_chara_car(entry->character), LANGUAGE_JAPANESE, label);
-font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
-} else if (i == 1) {
-font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
-} else {
-switch (i - 2) {
-case 0:
-font_printf("\x94w\x8Ci \x81" "F %s \n", interview_debug_color_names[interview_debug_color_index]);
-break;
-case 1:
-font_printf("\x83p\x81[\x83X: %5.2f\n", cam->fov);
-break;
-case 2:
-sprintf(buf, "q_%s[%d]", name, interview_debug_question_index);
-font_printf("\x8E\xBF\x96\xE2[%2d] \x81" "F %s \n", interview_debug_question_index + 1, buf);
-break;
-case 3:
-sprintf(buf, "a_%s[%d]", name, interview_debug_answer_index);
-font_printf("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", interview_debug_answer_index + 1, buf);
-break;
-case 4:
-font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
-font_set_color(grey);
-font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
-break;
-case 5:
-font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", interview_debug_voice_wait_timer, interview_debug_voice_wait);
-break;
-case 6:
-font_printf("BGM   Volume:[%4d]\n", interview_bgm_volume);
-break;
-case 7:
-font_printf("Voice Volume:[%4d]\n", interview_voice_volume);
-break;
-case 8:
-entry = interview_robs[1];
-font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
-font_set_color(grey);
-font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
-break;
-case 9:
-font_printf("INT MAN [%2d]:%3d\n", interview_script_work.question + 1, interview_script_work.frame);
-break;
-default:
-font_printf("DUMMY\n");
-break;
-}
-}
-}
+    GXColor white;
+    Rob *entry;
+    InterviewIndex i;
+    CamParams *cam;
+    const char *name;
+    GXColor grey;
+    GXColors cols = { { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} } };
+    char label[0x20];
+    char buf[0x84];
+    cam = free_camera_get();
+    if (free_camera_is_editor_open() != 0) {
+        return;
+    }
+    font_reset();
+    font_set_z(2.0f );
+    font_set_scale(0.5f , 0.5f );
+    font_set_pos(10.0f , 100.0f );
+    white = interview_get_debug_color(cols.c, 2);
+    grey = interview_get_debug_color(cols.c, 1);
+    entry = interview_robs[0];
+    for (i = 0; i < 12; i++) {
+        if (i < 8) {
+            name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)entry->character)];
+        } else {
+            name = "interviewer";
+        }
+        if (i == interview_debug_cursor) {
+            font_set_color(interview_get_debug_color(cols.c, 0));
+        } else {
+            font_set_color(white);
+        }
+        if (i == 0) {
+            car_get_name(sels_get_chara_car(entry->character), LANGUAGE_JAPANESE, label);
+            font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
+        } else if (i == 1) {
+            font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
+        } else {
+            switch (i - 2) {
+            case 0:
+                font_printf("\x94w\x8Ci \x81" "F %s \n", interview_debug_color_names[interview_debug_color_index]);
+                break;
+            case 1:
+                font_printf("\x83p\x81[\x83X: %5.2f\n", cam->fov);
+                break;
+            case 2:
+                sprintf(buf, "q_%s[%d]", name, interview_debug_question_index);
+                font_printf("\x8E\xBF\x96\xE2[%2d] \x81" "F %s \n", interview_debug_question_index + 1, buf);
+                break;
+            case 3:
+                sprintf(buf, "a_%s[%d]", name, interview_debug_answer_index);
+                font_printf("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", interview_debug_answer_index + 1, buf);
+                break;
+            case 4:
+                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                font_set_color(grey);
+                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                break;
+            case 5:
+                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", interview_debug_voice_wait_timer, interview_debug_voice_wait);
+                break;
+            case 6:
+                font_printf("BGM   Volume:[%4d]\n", interview_bgm_volume);
+                break;
+            case 7:
+                font_printf("Voice Volume:[%4d]\n", interview_voice_volume);
+                break;
+            case 8:
+                entry = interview_robs[1];
+                font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                font_set_color(grey);
+                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                break;
+            case 9:
+                font_printf("INT MAN [%2d]:%3d\n", interview_script_work.question + 1, interview_script_work.frame);
+                break;
+            default:
+                font_printf("DUMMY\n");
+                break;
+            }
+        }
+    }
 }
 
 
@@ -95377,18 +95371,12 @@ void interview_draw_board(void) {
 }
 
 
-typedef struct InterviewPart {
-    u32 flags;
-    u8 pad_4[0xC];
-    u32 tex_mtx_bits;
-    u8 pad_14[0xC];
-} InterviewPart;
 
 typedef struct InterviewModel {
     u8 pad_0[0x18];
     u16 part_count;
     u8 pad_1A[0x26];
-    InterviewPart parts[1];
+    AvTexture parts[1];
 } InterviewModel;
 
 extern u32 interview_board_rand_state;
@@ -95402,7 +95390,7 @@ void interview_draw_board_closeup(void) {
     void *base;
     s16 i;
     InterviewModel *model;
-    InterviewPart *first;
+    AvTexture *first;
     CharacterPart *entry;
     u32 j;
     u32 k;
@@ -95470,13 +95458,13 @@ void interview_draw_board_closeup(void) {
         for (j = 0; j < model->part_count; j++) {
             if (j == 0) {
                 first->flags |= 0x20000;
-                first->tex_mtx_bits |= 0x100;
+                first->blend |= 0x100;
             }
             if (first[j].flags & 0x20000) {
                 if (j == 2) {
-                    first[j].tex_mtx_bits |= 0x100;
+                    first[j].blend |= 0x100;
                 }
-                k = first[j].tex_mtx_bits >> 8;
+                k = first[j].blend >> 8;
                 if (j == 1) {
                     rob->texture_scroll[k & 3] += rand15() % 2 + 18;
                 } else {
@@ -95490,7 +95478,7 @@ void interview_draw_board_closeup(void) {
         objput_draw_model_immediate(model);
         objput_load_or_clear_tex_mtxs(0);
         first->flags &= ~0x20000;
-        first->tex_mtx_bits &= ~0x100;
+        first->blend &= ~0x100;
         restore_perspective();
         objput_set_z_mode(1, 3, 1);
         }
@@ -95827,7 +95815,7 @@ void interview_stop_script(InterviewWork *self) {
 }
 
 
-void mot_light_calc(void) {
+void mot_light_calc(void *context) {
 
     light_load_spec(&interview_light_pos.x);
     GXInitLightPos(interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
@@ -95839,13 +95827,10 @@ void mot_light_calc(void) {
     light_set_mask(1);
 }
 
-void mot_light_disp(void) {
+void mot_light_disp(void *context) {
 }
 
 
-typedef struct {
-    u8 pad[0x5C];
-} InterviewLoadFile;
 
 extern s16 sels_get_car_chara_id(s16);
 
@@ -95854,7 +95839,7 @@ InterviewScript *interview_load_scripts(u32 car) {
     int i;
     InterviewScript *p;
     InterviewScript *q;
-    InterviewLoadFile file;
+    LoadHandle file;
     char *name;
 
     av_file_change_dir("dlg");
@@ -95887,7 +95872,7 @@ InterviewScript *interview_load_scripts(u32 car) {
         load_open(VERSION_SELECT("falcon_int.bin", "falcon_int_e.bin", "falcon_int.bin"), &file);
     }
     {
-        const u32 size = (load_get_size(&file) + 0x1f) & ~0x1f;
+        const u32 size = OSRoundUp32B(load_get_size(&file));
         p = alloc_zeroed_from_heap(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
         load_read(&file, p, size, 0);
     }

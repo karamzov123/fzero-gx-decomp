@@ -1,5 +1,6 @@
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -23,11 +24,15 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 
+extern void mathutil_mtxA_rigid_inv_tf_origin(Vec3 *);
+
+
 void bg_fir_init_motes(BgFirWork *motes);
-void bg_fir_update_motes(BgFirWork *work);
+void bg_fir_update_motes(BgFirWork *motes);
 void bg_fir_draw_motes(BgFirWork *obj);
 
 
+// bg_fir_load: empty in retail (single blr).
 void bg_fir_load(void) {
 }
 
@@ -110,18 +115,6 @@ void bg_fir_init_motes(BgFirWork *motes) {
     }
 }
 
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} MtxOriginVec;
-
-extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
 #include "game/vec3.h"
 
@@ -132,32 +125,33 @@ extern u32 game_rand_seed;
 #define RND() ((f32)rand15() / 32767.0f)
 
 /* squared length of a vector */
-static inline f32 bg_fir_vec_sq_len(const void *v) {
-    f32 x = ((const Vec3 *)v)->x;
-    f32 y = ((const Vec3 *)v)->y;
-    f32 z = ((const Vec3 *)v)->z;
+static inline f32 bg_fir_vec_sq_len(const Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
 
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
-void bg_fir_update_motes(BgFirWork *work) {
+void bg_fir_update_motes(BgFirWork *motes) {
     f32 size_flicker;
     f32 rnd, density;
     s32 i;
+    BgFirWork *work = motes;
     Mote *mote;
     s32 active_count;
     f32 zero;
     f32 speed;
-    MtxOriginVec cur_camera_pos;
-    MtxOriginVec prev_camera_pos;
+    Vec3 cur_camera_pos;
+    Vec3 prev_camera_pos;
 
-    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
+    mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
     mathutil_mtxA_rigid_inv_tf_origin(&prev_camera_pos);
-    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
+    mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
     mathutil_mtxA_rigid_inv_tf_origin(&cur_camera_pos);
-    work->camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&cur_camera_pos, (Vec3 *)&prev_camera_pos));
+    work->camera_speed = mathutil_sqrt(mathutil_vec_distance_sq(&cur_camera_pos, &prev_camera_pos));
     density = work->density;
     work->density = density + 0.1f * (1.0f - density);
     active_count = (36.0f * work->density);
@@ -225,18 +219,7 @@ void bg_fir_update_motes(BgFirWork *work) {
 }
 
 
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} MtxOriginVec;
-
-extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
@@ -354,8 +337,8 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
-    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
-    mathutil_mtxA_rigid_inv_tf_origin((MtxOriginVec *)snap);
+    mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
+    mathutil_mtxA_rigid_inv_tf_origin((Vec3 *)snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;
     }
@@ -370,7 +353,7 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
     mathutil_mtxA_translate(snap);
     mathutil_mtxA_to_mtx(&mtxA);
-    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
+    mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
     mathutil_mtxA_translate(snap);
     mathutil_mtxA_to_mtx(&mtxB);
 
@@ -380,10 +363,10 @@ void bg_fir_draw_motes(BgFirWork *obj) {
             offset[1] = 6.0f * j;
             for (k = -1; k <= 1; k++) {
                 offset[0] = 6.0f * k;
-                mathutil_mtxA_from_mtx((Vec3 *)&mtxA);
+                mathutil_mtxA_from_mtx(&mtxA);
                 mathutil_mtxA_translate(offset);
                 mathutil_mtxA_to_mtx(&mtxC);
-                mathutil_mtxA_from_mtx((Vec3 *)&mtxB);
+                mathutil_mtxA_from_mtx(&mtxB);
                 mathutil_mtxA_translate(offset);
                 mathutil_mtxA_to_mtx(&mtxD);
 
@@ -395,11 +378,11 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                     }
                     size = 2.0f * node->size;
                     grow = CLAMP_LOW_FIRST(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
-                    mathutil_mtxA_from_mtx((Vec3 *)&mtxC);
+                    mathutil_mtxA_from_mtx(&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
                     }
-                    mathutil_mtxA_tf_point((TfVec3 *)node, (TfVec3 *)&pos);
+                    mathutil_mtxA_tf_point(node, &pos);
                     if (pos.z >= -0.1) {
                         continue;
                     }
@@ -412,11 +395,11 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                     } else if (dist < 1.0f) {
                         alpha *= dist;
                     }
-                    mathutil_mtxA_from_mtx((Vec3 *)&mtxD);
+                    mathutil_mtxA_from_mtx(&mtxD);
                     prev_pos.x = node->pos.x - node->vel.x;
                     prev_pos.y = node->pos.y - node->vel.y;
                     prev_pos.z = node->pos.z - node->vel.z;
-                    mathutil_mtxA_tf_point((TfVec3 *)&prev_pos, (TfVec3 *)&prev_pos);
+                    mathutil_mtxA_tf_point(&prev_pos, &prev_pos);
                     if (prev_pos.z >= -0.1) {
                         continue;
                     }
@@ -461,10 +444,10 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                         mathutil_mtxA_scale_xyz(len / width, 1.0f, 1.0f);
                         mathutil_mtxA_rotate_z((s16)-angle);
                         mathutil_mtxA_translate_neg(&pos);
-                        mathutil_mtxA_tf_point((TfVec3 *)&quad[0], (TfVec3 *)&quad[0]);
-                        mathutil_mtxA_tf_point((TfVec3 *)&quad[1], (TfVec3 *)&quad[1]);
-                        mathutil_mtxA_tf_point((TfVec3 *)&quad[2], (TfVec3 *)&quad[2]);
-                        mathutil_mtxA_tf_point((TfVec3 *)&quad[3], (TfVec3 *)&quad[3]);
+                        mathutil_mtxA_tf_point(&quad[0], &quad[0]);
+                        mathutil_mtxA_tf_point(&quad[1], &quad[1]);
+                        mathutil_mtxA_tf_point(&quad[2], &quad[2]);
+                        mathutil_mtxA_tf_point(&quad[3], &quad[3]);
                     }
                     newColor.r = 255.0f * alpha;
                     newColor.g = 127.5f * alpha;

@@ -1,7 +1,7 @@
-#include "minmax.h"
+#include "dolphin/os_address.h"
 #include "game/emb_projection.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
@@ -28,6 +28,7 @@
 #include "rel/main_rel/spline_api.h"
 #include "game/language.h"
 #include "game/car_id.h"
+#include "minmax.h"
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
@@ -170,7 +171,7 @@ void emb_paste_draw_machine_emblems(void);
 void emb_paste_draw_parts_list(s16 language);
 void emb_paste_draw_emblem_bank(void);
 void emb_paste_draw_machine(PasteCam *cam);
-void emblem_paste_disp(void);
+void emblem_paste_disp(void *context);
 void emb_paste_draw_help(void);
 void emb_paste_setup_light(void);
 s16 emb_paste_count_emblems(MachineEmblem *entry);
@@ -952,7 +953,7 @@ static inline void draw_part(void) {
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x900188CC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code:
  * plain member stores leave 2 diff lines in the second camera. */
-void emblem_paste_disp(void) {
+void emblem_paste_disp(void *context) {
     FontDrawPacket packet1;
     Matrix44 projection;
     Matrix34 matrix;
@@ -1504,6 +1505,8 @@ void emb_paste_update_remove_confirm(void) {
 #define PAD pad_buttons[emb_paste_state.port]
 #define BANK emb_paste_emblem_banks[emb_paste_state.bank]
 #define ENTRY emb_paste_work_record.emblems[emb_paste_state.emblem_index]
+#undef CLAMP
+#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 void emb_paste_update_select_emblem(void) {
     if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > BANK.count) {
@@ -1612,9 +1615,9 @@ void emb_paste_update_overwrite_confirm(void) {
     }
 }
 
-#define emb_paste_state emb_paste_state
-#define emb_paste_camera emb_paste_camera
-#define emb_paste_emblem_view emb_paste_emblem_view
+
+#undef CLAMP
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 static inline void emb_paste_update_emblem_count(void) {
     s16 i;
@@ -1905,9 +1908,10 @@ void emb_paste_copy_part_emblems(s16 skip_index, s16 part, MachineEmblem *src, M
     }
 }
 
-#define emb_paste_state emb_paste_state
-#define emb_paste_camera emb_paste_camera
-#define emb_paste_emblem_view emb_paste_emblem_view
+
+#undef CLAMP
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+
 
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x9001BFEC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code: the
@@ -1952,8 +1956,8 @@ void emb_paste_update_camera(void) {
         emb_paste_state.yaw_hold = 0;
     }
 
-    emb_paste_state.machine_rot.x = CLAMP_LOW_FIRST(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
-    emb_paste_state.machine_rot.y = emb_paste_state.machine_rot.y + yaw;
+    emb_paste_state.machine_rot.x = CLAMP(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
+    emb_paste_state.machine_rot.y += yaw;
 
     trigger = pad_axis_values[emb_paste_state.port].triggerLeft - pad_axis_values[emb_paste_state.port].triggerRight;
     rate = 0.0f;
@@ -2014,7 +2018,7 @@ void emb_paste_update_camera(void) {
 void emb_paste_set_event_managers(void *main_event_manager, void *draw_event_manager) {
     emb_paste_state.draw_event_manager = draw_event_manager;
     emb_paste_state.main_event_manager = main_event_manager;
-    emb_projection_init(&emb_paste_projection_work, (1));
+    emb_projection_init(&emb_paste_projection_work, 1);
 }
 
 void emb_paste_clear_event_managers(void) {
@@ -2094,7 +2098,7 @@ void emb_paste_init(void) {
     emb_paste_state.changed[2] = 0;
     emb_paste_state.changed[3] = 0;
     event_set_manager(emb_paste_state.draw_event_manager);
-    emb_paste_state.disp_event = event_set("emblem_paste_disp", (TaskCallback)emblem_paste_disp, 0, 6);
+    emb_paste_state.disp_event = event_set("emblem_paste_disp", emblem_paste_disp, 0, 6);
     emb_paste_car = alloc_from_heap(__OSCurrHeap, sizeof(Car), "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     mem_util_set(emb_paste_car, 0, sizeof(Car));
     if (!(CUR.flags & 0x40000000)) {
@@ -2164,7 +2168,7 @@ void emb_paste_init(void) {
                     emb_paste_emblem_banks[2].present[i] = 1;
                     emb_paste_emblem_banks[2].images[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
                     mem_util_set(emb_paste_emblem_banks[2].images[i], 0, 0x2000);
-                    load_read(&file1, buffer1, 0x2000, ((i << 13) + 31) & ~31);
+                    load_read(&file1, buffer1, 0x2000, OSRoundUp32B(i << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[i], buffer1, 0x2000);
                 } else {
                     emb_paste_emblem_banks[2].present[i] = 0;
@@ -2187,7 +2191,7 @@ void emb_paste_init(void) {
                     emb_paste_emblem_banks[2].present[count] = 1;
                     emb_paste_emblem_banks[2].images[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
                     mem_util_set(emb_paste_emblem_banks[2].images[count], 0, 0x2000);
-                    load_read(&file2, buffer2, 0x2000, (((i - oldCount) << 13) + 31) & ~31);
+                    load_read(&file2, buffer2, 0x2000, OSRoundUp32B((i - oldCount) << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[count], buffer2, 0x2000);
                     count++;
                 }
@@ -2250,7 +2254,7 @@ void emb_paste_exit(void) {
     u8 i;
     u8 j;
 
-    emb_projection_init(&emb_paste_projection_work, (1));
+    emb_projection_init(&emb_paste_projection_work, 1);
     eye = emb_paste_initial_eye = (Vec3){0.0f, 0.0f, 5.0f};
     at = emb_paste_initial_target = (Vec3){0.0f, 0.0f, 0.0f};
     emb_paste_emblem_view.view.eye = eye;

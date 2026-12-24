@@ -7,7 +7,4 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// operation_guide_music_started: .bss size 0x2, referenced by 21 functions, shape {'object': 269}
-extern u32 operation_guide_music_started;
-
 #endif  // REL_TITLE_GLOBALS_H

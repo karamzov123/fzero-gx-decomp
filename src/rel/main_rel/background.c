@@ -1,12 +1,13 @@
-#include "minmax.h"
-#include "game/main_rel/car_types.h"
+#include "game/vec3.h"
 #include "game/main_rel/car_progress.h"
+#include "game/main_rel/car_types.h"
+#include "dolphin/os_address.h"
 #include "rel/main_rel/course_background.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -46,18 +47,8 @@ typedef struct {
 } BackgroundNameRule;
 
 
-/* one background's callbacks, indexed by background number (row 0 is empty) */
-typedef struct {
-    void (*load)(void);
-    void (*init)(void);
-    void (*start)(void);
-    void (*update)(void);
-    void (*exit)(void);
-    void (*draw)(void);
-    void (*noop)(void);
-    s32 (*register_model)(u32, void *); /* name filter, see background_for_each_named_model */
-    s32 (*register_entry)(s32, CourseObject *);
-} BackgroundHandlers;
+#include "game/main_rel/background_tables.h"
+#include "minmax.h"
 
 typedef struct {
     char *name;
@@ -69,11 +60,7 @@ typedef struct {
 extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-#ifdef __MWERKS__
-extern void bg_san_set_creature_prev_pos(const f32 *pos, s32 index);
-#else
-extern void bg_san_set_creature_prev_pos(const f32 *pos, s16 index);
-#endif
+extern void bg_san_set_creature_prev_pos(const Vec3 *pos, s16 index);
 extern void bg_san_spawn_dust(void *pos, f32 scale);
 extern void render_claim_clear_color(GXColor color);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
@@ -95,9 +82,6 @@ typedef struct {
 } JointModel;
 
 
-typedef struct {
-    f32 x, y, z;
-} Vec;
 
 typedef struct {
     f32 x;
@@ -114,12 +98,6 @@ typedef struct {
     f32 z;
 } DrawMtxVec;
 
-
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} CreaturePosBits;
 
 typedef struct {
     u8 start_to_flags[8];
@@ -147,7 +125,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask();
+extern u32 background_get_view_count_mask(void);
 extern s16 game_get_submode(void);
 extern u8 result_mode;
 extern s32 av_frame_wait_draw_done(void);
@@ -172,7 +150,7 @@ extern void background_free_model_files(void);
 extern void *mdlload_texture_list_lz_unbuffered(void *name);
 extern void *mdlload_model_archive_lz_unbuffered(void *name, void *user);
 extern u32 av_disp_calc_tex_size(void *list);
-extern u32 av_disp_calc_vtx_num();
+extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void background_for_each_named_model(void *name_rules, FilterCallback callback);
 extern void background_find_start_models(int);
 extern s8 car_get_count(void);
@@ -186,11 +164,7 @@ extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(void *center, f32 radius);
-#ifdef __MWERKS__
-extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s32);
-#else
-extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s16);
-#endif
+extern void bg_san_get_creature_prev_pos(Vec3 *, s16);
 extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_set_add_color_u8(const u32 *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
@@ -732,7 +706,7 @@ u32 background_work_sizes[22] = {
     sizeof(BgAurWork),
     sizeof(BgMutWork),
     sizeof(BgMutWork),
-    sizeof(RankingWork),
+    sizeof(BgRaiWork),
     sizeof(BgWinGxWork),
     0x0,
 };
@@ -1100,7 +1074,7 @@ BackgroundViewLod background_view_lods[37] = {
     {0, 1, 1000.0f, 2000.0f},
 };
 
-Vec background_last_car_pos[4];
+Vec3 background_last_car_pos[4];
 u32 background_last_draw_areas[4];
 u32 background_tex_size;
 u32 background_vtx_num;
@@ -1116,9 +1090,9 @@ static inline void srand(u32 seed)
     game_rand_seed = seed ^ 0xCAE87FB5;
 }
 
-static inline Vec vec_zero(void)
+static inline Vec3 vec_zero(void)
 {
-    Vec v = {0.0f, 0.0f, 0.0f};
+    Vec3 v = {0.0f, 0.0f, 0.0f};
     return v;
 }
 
@@ -1222,7 +1196,7 @@ void background_start(void) {
  * step byte; counter 1 holds while game_get_submode returns 0x27) that wrap at 6885000 and are mirrored as floats,
  * then runs the background's update handler while its index is positive and background_is_3p_or_4p is 0 (fewer than three
  * views), and background_update_common otherwise. */
-void BackGroundCalc(void) {
+void BackGroundCalc(void *context) {
     u32 viewports;
     s32 i;
 
@@ -1281,7 +1255,7 @@ void background_set_add_color(BackgroundColor *color) {
     current_background.add_color = *color;
 }
 
-void BackGroundDisp(void) {
+void BackGroundDisp(void *context) {
     u32 viewports;
     f32 near;
     f32 far;
@@ -1772,7 +1746,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     BackgroundState *state;
     u32 object_index;
     s32 texture_active;
-    s32 creature_count;
+    s16 creature_count;
     s32 light_active;
     struct AvModel *previous;
     s32 skinned_flags;
@@ -1781,21 +1755,18 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     s32 slot_index;
     CourseObject *first_object;
     u32 first_wobble_offset;
-#define drawn_object objects
     u32 object_flags;
     f32 max_scale;
     void *object_mtx;
     u32 billboard_flags, view_count;
     CourseModelSet *model_set;
     CourseModelSet *lod_table;
-#define selected_lod_model model
-#define frustum_visible first
     CourseObjectSkeleton *object_skeleton, *creature_skeleton;
-    void *scratch_ptr;
+    SkeletonJoint * center_joint;
     void **light_table;
     u8 *color;
-    Vec3f creature_pos;
-    CreaturePosBits creature_prev_pos;
+    Vec3 creature_pos;
+    Vec3 creature_prev_pos;
     u32 sweep_normal[3];
     f32 draw_alpha;
     u32 lod_id;
@@ -1837,15 +1808,15 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     light_table = state->material_callbacks;
     color = (u8 *)&state->add_color;
     first_wobble_offset = first << 12;
-    drawn_object = first_object;
+    objects = first_object;
     object_index = first;
     wobble_offset = first_wobble_offset;
-    for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, drawn_object++) {
-        if ((drawn_object->flags & 0x40000) != 0 || drawn_object->skeleton != 0)
-            background_update_object_anims(drawn_object, 1, 0);
-        object_flags = drawn_object->flags;
+    for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, objects++) {
+        if ((objects->flags & 0x40000) != 0 || objects->skeleton != 0)
+            background_update_object_anims(objects, 1, 0);
+        object_flags = objects->flags;
         if ((object_flags & 0x800000) == 0) continue;
-        if ((drawn_object->draw_area_mask & STATE.draw_area_mask) == 0) continue;
+        if ((objects->draw_area_mask & STATE.draw_area_mask) == 0) continue;
         if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) continue;
         if ((object_flags & 0x80000000) != 0) continue;
         if (mtx != 0) {
@@ -1858,26 +1829,27 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             } else {
                 mathutil_mtxA_from_mtxB();
             }
-            object_mtx = drawn_object->matrix;
+            object_mtx = objects->matrix;
             if (object_mtx != 0) {
                 mathutil_mtxA_mult_right(object_mtx);
             } else {
-                mathutil_mtxA_translate(&drawn_object->pos);
-                mathutil_mtxA_rotate_z(drawn_object->rot_z);
-                mathutil_mtxA_rotate_y(drawn_object->rot_y);
-                mathutil_mtxA_rotate_x(drawn_object->rot_x);
-                mathutil_mtxA_scale(&drawn_object->scale);
+                mathutil_mtxA_translate(&objects->pos);
+                mathutil_mtxA_rotate_z(objects->rot_z);
+                mathutil_mtxA_rotate_y(objects->rot_y);
+                mathutil_mtxA_rotate_x(objects->rot_x);
+                mathutil_mtxA_scale(&objects->scale);
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into max_scale */
-#define SCALE_X (drawn_object->scale.x)
-#define SCALE_Y (drawn_object->scale.y)
-#define SCALE_Z (drawn_object->scale.z)
-            max_scale = MAX(MAX(SCALE_X, SCALE_Y), SCALE_Z);
-            billboard_flags = drawn_object->flags;
+#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SCALE_X (objects->scale.x)
+#define SCALE_Y (objects->scale.y)
+#define SCALE_Z (objects->scale.z)
+            max_scale = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            billboard_flags = objects->flags;
             if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
-        model_set = drawn_object->models;
+        model_set = objects->models;
         if ((model_set->flags & 0x100) != 0) {
             view_count = STATE.view_count;
             if (view_count == 1) lod_table = &background_lod_table_1view;
@@ -1885,56 +1857,55 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 lod_table = &background_lod_table_multiview;
                 if (view_count == 2) lod_table = &background_lod_table_2view;
             }
-            selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
+            model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
         } else if (STATE.view_count >= 3) {
-            if (use_view_lod != 0 && (drawn_object->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
-                selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
+            if (use_view_lod != 0 && (objects->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
+                model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
             } else if ((model_set->flags & 0x41) != 0) {
-                selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+                model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
             } else {
-                selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+                model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
                 draw_alpha = 1.0f;
             }
         } else if ((model_set->flags & 0x41) != 0) {
-            selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+            model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
         } else {
-            selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
+            model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
             draw_alpha = 1.0f;
         }
-        model = selected_lod_model;
-        if ((drawn_object->flags & 0x40000000) != 0)
+        model = model;
+        if ((objects->flags & 0x40000000) != 0)
             model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
         if (model == 0) continue;
-        draw_alpha = (f32)(draw_alpha * (1.0 - drawn_object->transparency));
-        if ((drawn_object->flags & 0x400) != 0)
+        draw_alpha = (f32)(draw_alpha * (1.0 - objects->transparency));
+        if ((objects->flags & 0x400) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
-        motion = drawn_object->motion;
+        motion = objects->motion;
         skinned_flags = model->flags & 0xC;
         if (skinned_flags != 0) {
-            object_skeleton = drawn_object->skeleton;
+            object_skeleton = objects->skeleton;
             if (object_skeleton->skeleton == 0) continue;
             mathutil_mtxA_push();
-            creature_skeleton = drawn_object->skeleton;
+            creature_skeleton = objects->skeleton;
             if (creature_skeleton->kind == 1) {
                 if ((s16)creature_count < 4) {
                     mathutil_mtxA_push();
-                    mathutil_mtxA_mult_right(drawn_object->skeleton->skeleton->joints[29].mtx);
+                    mathutil_mtxA_mult_right(objects->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
-                    scratch_ptr = &creature_pos;
-                    mathutil_mtxA_rigid_inv_tf_point((Vec3f *)scratch_ptr, (Vec3f *)scratch_ptr);
+                    mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 1.0f);
-                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
                     mathutil_mtxA_pop();
                 }
             } else if (creature_skeleton->kind == 3) {
                 if ((s16)creature_count < 4) {
                     mathutil_mtxA_push();
-                    mathutil_mtxA_mult_right(drawn_object->skeleton->skeleton->joints[5].mtx);
+                    mathutil_mtxA_mult_right(objects->skeleton->skeleton->joints[5].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
                     mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
@@ -1942,33 +1913,33 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
                         bg_san_spawn_dust(&creature_pos, 0.4f);
-                    bg_san_set_creature_prev_pos((f32 *)&creature_pos, creature_count);
+                    bg_san_set_creature_prev_pos(&creature_pos, creature_count);
                     creature_count++;
                     mathutil_mtxA_pop();
                 }
             }
-            object_skeleton = drawn_object->skeleton;
-            scratch_ptr = object_skeleton->skeleton->joints;
-            scratch_ptr = (SkeletonJoint *)scratch_ptr + background_anim_models[object_skeleton->kind].center_joint;
-            mathutil_mtxA_mult_right(((SkeletonJoint *)scratch_ptr)->mtx);
-            frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
+            object_skeleton = objects->skeleton;
+            center_joint = object_skeleton->skeleton->joints;
+            center_joint = (SkeletonJoint *)center_joint + background_anim_models[object_skeleton->kind].center_joint;
+            mathutil_mtxA_mult_right(center_joint->mtx);
+            first = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
             mathutil_mtxA_pop();
         } else {
-            frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
+            first = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
         }
-        if ((s32)frustum_visible == 0) continue;
+        if ((s32)first == 0) continue;
         gxutil_load_pos_nrm_mtxA();
         light_active = 0;
-        if ((drawn_object->flags & 0xE000000) != 0) {
+        if ((objects->flags & 0xE000000) != 0) {
             for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
-                if (*light != 0 && ((PPC_RLWNM(drawn_object->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
+                if (*light != 0 && ((PPC_RLWNM(objects->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
                     objput_set_material_callback((uintptr_t)*light);
                     light_active = 1;
                 }
             }
         }
         { const u32 *c;
-        if ((drawn_object->flags & 0x1000000) != 0) {
+        if ((objects->flags & 0x1000000) != 0) {
             c = (const u32 *)color;
         } else {
             {
@@ -1979,7 +1950,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         }
         objput_set_add_color_u8(c);
         }
-        if (motion != 0 && (drawn_object->flags & 0x1E000) != 0) {
+        if (motion != 0 && (objects->flags & 0x1E000) != 0) {
             f32 factor = 0.016666668f;
             for (slot_index = 0; slot_index < 4; slot_index++) {
                 f32 *p = motion->uv_scroll[slot_index];
@@ -1993,10 +1964,10 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             texture_active = 0;
             objput_load_or_clear_tex_mtxs(0);
         }
-        if ((drawn_object->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
+        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
         objput_set_cull_radius_scale(max_scale);
         objput_set_alpha(draw_alpha);
-        object_flags = drawn_object->flags;
+        object_flags = objects->flags;
         if ((object_flags & 0x400000) != 0) {
             objput_set_z_mode(1, 3, 0);
             if (skinned_flags == 0) objput_draw_model_immediate(model);
@@ -2015,8 +1986,8 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             if (STATE.ord_entries_halved != 0)
                 game_scene_work->depthOffset = -90000.0f;
             if (skinned_flags != 0) {
-                object_skeleton = drawn_object->skeleton;
-                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
+                object_skeleton = objects->skeleton;
+                background_draw_joint_model(model, object_skeleton->skeleton, background_anim_models[object_skeleton->kind].joints);
             } else objput_draw_model(model);
             objput_set_dst_alpha(1, 255);
             previous = 0;
@@ -2029,13 +2000,13 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 objput_draw_model_geometry(model);
                 previous = model;
             } else if (skinned_flags != 0) {
-                object_skeleton = drawn_object->skeleton;
-                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
+                object_skeleton = objects->skeleton;
+                background_draw_joint_model(model, object_skeleton->skeleton, background_anim_models[object_skeleton->kind].joints);
                 previous = 0;
-            } else if ((drawn_object->flags & 0x200000) != 0) {
+            } else if ((objects->flags & 0x200000) != 0) {
                 objput_draw_model_immediate(model);
                 previous = 0;
-            } else if ((drawn_object->models->flags & 0x20) != 0) {
+            } else if ((objects->models->flags & 0x20) != 0) {
                 av_disp_draw_model_geometry(model);
                 previous = 0;
             } else {
@@ -2043,14 +2014,14 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 previous = 0;
             }
         }
-        if ((drawn_object->flags & 0x1000000) != 0) {
+        if ((objects->flags & 0x1000000) != 0) {
             {
                 GXColor black = {0, 0, 0, 0};
                 zero_add_color_after = black;
             }
             objput_set_add_color_u8((const u32 *)&zero_add_color_after);
         }
-        if ((drawn_object->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
+        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
         if (light_active != 0) objput_set_material_callback(0);
     }
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
@@ -2063,9 +2034,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     }
 }
 #undef STATE
-#undef drawn_object
-#undef selected_lod_model
-#undef frustum_visible
+#undef SCALE_MAX
 #undef RES_OBJ
 #undef SCALE_X
 #undef SCALE_Y
@@ -2133,9 +2102,9 @@ void background_setup_view(void) {
     if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = 0x80000000;
     } else if (stcoli_data != NULL && target >= 0) {
-        car = ((CarBody *)car_get_body(target));
-        progress = car_get_progress(target);
-        car_get_pos(target, (void *)(ViewSetupVec *)(&pos));
+        car = (car_get_body(target));
+        progress = (car_get_progress(target));
+        car_get_pos(target, &pos);
         flags = car_get_flags(target);
         restart_timer = car != NULL ? car->restart_timer : 0;
         if (progress != NULL && progress->followed_sects[0] >= 0) {
@@ -2159,7 +2128,7 @@ void background_setup_view(void) {
                 pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
                 group = background_last_draw_areas[slot];
             } else {
-                background_last_draw_areas[slot] |= coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+                background_last_draw_areas[slot] |= coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
                 background_last_draw_areas[slot] |= group;
                 stored = background_last_draw_areas[slot];
             }
@@ -2173,7 +2142,7 @@ void background_setup_view(void) {
             (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
             background_last_draw_areas[slot] = group;
         }
-        draw_mask = coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+        draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
         if (current_background.index == 4) {
             if (stage_get_course_id() == 27) {
                 draw_mask &= 0x7FFFFFF9;
@@ -2190,7 +2159,7 @@ void background_setup_view(void) {
         draw_mask = 0x80000000;
     }
     current_background.lap_mask = bits;
-    current_background.view_count_mask = (u32)background_get_view_count_mask(&current_background);
+    current_background.view_count_mask = (u32)background_get_view_count_mask();
     data = &current_background;
     data->draw_area_mask = draw_mask;
     data->multi_view = data->view_count > 1;
@@ -2372,7 +2341,7 @@ void background_for_each_named_model(void *name_rules, FilterCallback callback) 
         for (; n > 0; n--, e++) {
             s = e->name;
             slen = strlen(s);
-            q = (NameFilter *)name_rules;
+            q = name_rules;
             for (idx = 0; q->str != 0; idx++, q++) {
                 switch (q->type) {
                 case 0:
@@ -2582,7 +2551,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         sprintf(path, "%s.skl", name);
                         if (load_open(path, &info) != 0) {
                             skl_size = load_get_size(&info);
-                            skl_size = (skl_size + 0x1F) & ~0x1F;
+                            skl_size = OSRoundUp32B(skl_size);
                             skl[j] = alloc_from_heap(__OSCurrHeap, skl_size, "background.c", 0x8F5);
                             load_read(&info, skl[j], skl_size, 0);
                             load_close(&info);
@@ -2599,7 +2568,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         sprintf(path, "%s_test.mta", name);
                         if (load_open(path, &info) != 0) {
                             mta_size = load_get_size(&info);
-                            mta_size = (mta_size + 0x1F) & ~0x1F;
+                            mta_size = OSRoundUp32B(mta_size);
                             mta[j] = alloc_from_heap(__OSCurrHeap, mta_size, "background.c", 0x907);
                             load_read(&info, mta[j], mta_size, 0);
                             load_close(&info);
@@ -2644,7 +2613,7 @@ void background_free_skeletons(CourseObject *items, s32 count) {
         if ((items->flags & 0x1000) != 0 &&
             items->skeleton != 0 &&
             items->skeleton->skeleton != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)items->skeleton->skeleton, "background.c", 0x92b);
+            alloc_free_to_heap(__OSCurrHeap, items->skeleton->skeleton, "background.c", 0x92b);
             items->skeleton->skeleton = 0;
         }
         i++;
@@ -2747,8 +2716,8 @@ void background_draw_start_grid(void) {
     };
     /* REVIEW NOTE: these three locals are inferred from the unread initialisers at .rodata 0x4264 (a green, two zero points). */
     GXColor color = {0, 255, 0, 255};
-    Vec start = {0.0f, 0.0f, 0.0f};
-    Vec end = {0.0f, 0.0f, 0.0f};
+    Vec3 start = {0.0f, 0.0f, 0.0f};
+    Vec3 end = {0.0f, 0.0f, 0.0f};
     f32 v[3];
     f32 arr[30];
     s16 angle;

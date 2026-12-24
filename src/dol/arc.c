@@ -40,7 +40,7 @@ s32 ARCOpen(ARCHandle *handle, const char *path, ARCFileInfo *file_info) {
     ARCEntry *entries;
     s32 idx;
     char buf[0x80];
-    entries = (ARCEntry *)handle->FSTStart;
+    entries = handle->FSTStart;
     idx = ARCConvertPathToEntrynum(handle, (u8 *)path);
     if (idx < 0) {
         ARCGetCurrentDir(handle, buf, 0x80);
@@ -84,7 +84,7 @@ s32 ARCConvertPathToEntrynum(ARCHandle *handle, u8 *pathPtr) {
     const u8 *origPathPtr = pathPtr; /* for the assertion messages, as in dvdfs.c */
 
     dirLookAt = handle->currDir;
-    FSTEntries = (ARCEntry *)handle->FSTStart;
+    FSTEntries = handle->FSTStart;
 
     while (1) {
         if (*pathPtr == '\0') {
@@ -151,7 +151,7 @@ u32 ARCEntryToPath(ARCHandle *handle, u32 entry, char *path, u32 maxlen) {
     u32 loc;
     ARCEntry *FSTEntries;
 
-    FSTEntries = (ARCEntry *)handle->FSTStart;
+    FSTEntries = handle->FSTStart;
 
     if (entry == 0) {
         return 0;
@@ -173,7 +173,7 @@ static inline BOOL ARCConvertEntrynumToPath(ARCHandle *handle, s32 entrynum, cha
     u32 loc;
     ARCEntry *FSTEntries;
 
-    FSTEntries = (ARCEntry *)handle->FSTStart;
+    FSTEntries = handle->FSTStart;
     loc = ARCEntryToPath(handle, entrynum, path, maxlen);
 
     if (loc == maxlen) {
@@ -207,7 +207,7 @@ u32 ARCGetLength(ARCFileInfo *data) {
 
 s32 ARCChangeDir(ARCHandle *data, const char *dirName) {
     s32 idx = ARCConvertPathToEntrynum(data, (u8 *)dirName);
-    ARCEntry *tbl = (ARCEntry *)data->FSTStart;
+    ARCEntry *tbl = data->FSTStart;
 
     if (idx < 0 || ((tbl[idx].isDirAndStringOff & 0xFF000000) == 0 ? 0 : 1) == 0) {
         return 0;

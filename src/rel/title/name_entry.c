@@ -16,6 +16,7 @@
 #include "game/name_entry.h"
 
 
+#include "game/name_entry.h"
 
 
 
@@ -198,143 +199,143 @@ u8 title_name_entry_resume_requested;
 static inline s32 title_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
-struct NameEntryLetter *p;
-u8 name[4];
-GXColor ph;
-FontDrawPacket packet;
-f32 f;
-u32 t;
-u32 bit_index;
-s32 e;
-p = letter;
-if (title_name_entry_closing != 0) {
-alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
-event_finish_current();
-return;
-}
-bit_index = (p->index + 1) & 0x1F;
-t = title_name_entry_work->erase_bits;
-if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
-if (p->state != 1 || p->timer != 0x18) {
-p->state = 4;
-p->timer = 0x10;
-title_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
-if (strncmp(p->letter, "\x81@", 2) == 0) {
-strncpy(p->letter, "\x81\xe7", 2);
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-}
-}
-}
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-name[2] = 0;
-font_reset();
-font_set_type(0x2A);
-font_set_align(9);
-switch (p->state) {
-case 1:
-{
-u16 cur_x = p->x;
-s32 delta_x = p->target_x - cur_x;
-f64 dd = 0.21 * delta_x;
-if ((s32)dd != 0) {
-p->x = (cur_x + dd);
-} else {
-e = title_name_entry_sign(delta_x);
-p->x += e;
-}
-{
-u16 cur_y = p->y;
-s32 delta_y = p->target_y - cur_y;
-dd = 0.21 * delta_y;
-if ((s32)dd != 0) {
-p->y = (cur_y + dd);
-} else {
-e = title_name_entry_sign(delta_y);
-p->y += e;
-}
-}
-}
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->timer) / 48.0f);
-font_set_scale(scale_d, scale_d);
-}
-if (p->timer == 1) {
-p->state = 2;
-p->x = p->target_x;
-p->y = p->target_y;
-}
-break;
-case 2:
-if (p->timer == 0) {
-p->timer = 4;
-sound_se_play(0xA9010100);
-}
-ph = p->color;
-{
-f32 quarter = 0.25f;
-f = p->timer * quarter;
-{
-ph.r += (255 - ph.r) * f;
-ph.g += (255 - ph.g) * f;
-ph.b += (255 - ph.b) * f;
-}
-}
-font_set_color(ph);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
-font_set_scale(scale_d, scale_d);
-}
-packet = sprite_default_packet;
-packet.image = 0x8F09;
-packet.x = p->x;
-packet.y = p->y;
-packet.z = 0.13f;
-packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
-packet.flags = 0xA;
-SprToBuf((FontDrawPacket *)&packet);
-if (p->timer == 1) {
-p->state = 3;
-if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
-strncpy(p->letter, "\x81@", 2);
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-}
-}
-break;
-case 3:
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-font_set_scale(1.6666666f, 1.6666666f);
-break;
-case 4:
-if (p->timer == 0) {
-alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
-event_finish_current();
-return;
-}
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->timer));
-font_set_scale(scale_d, scale_d);
-}
-{
-f32 alpha = p->timer;
-alpha *= 0.0625f;
-font_set_alpha(alpha);
-}
-break;
-}
+    struct NameEntryLetter *p;
+    u8 name[4];
+    GXColor ph;
+    FontDrawPacket packet;
+    f32 f;
+    u32 t;
+    u32 bit_index;
+    s32 e;
+    p = letter;
+    if (title_name_entry_closing != 0) {
+        alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+        event_finish_current();
+        return;
+    }
+    bit_index = (p->index + 1) & 0x1F;
+    t = title_name_entry_work->erase_bits;
+    if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
+        if (p->state != 1 || p->timer != 0x18) {
+            p->state = 4;
+            p->timer = 0x10;
+            title_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
+            if (strncmp(p->letter, "\x81@", 2) == 0) {
+                strncpy(p->letter, "\x81\xe7", 2);
+                name[0] = p->letter[0];
+                name[1] = p->letter[1];
+            }
+        }
+    }
+    name[0] = p->letter[0];
+    name[1] = p->letter[1];
+    name[2] = 0;
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    switch (p->state) {
+    case 1:
+        {
+            u16 cur_x = p->x;
+            s32 delta_x = p->target_x - cur_x;
+            f64 dd = 0.21 * delta_x;
+            if ((s32)dd != 0) {
+                p->x = (cur_x + dd);
+            } else {
+                e = title_name_entry_sign(delta_x);
+                p->x += e;
+            }
+            {
+                u16 cur_y = p->y;
+                s32 delta_y = p->target_y - cur_y;
+                dd = 0.21 * delta_y;
+                if ((s32)dd != 0) {
+                    p->y = (cur_y + dd);
+                } else {
+                    e = title_name_entry_sign(delta_y);
+                    p->y += e;
+                }
+            }
+        }
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->timer) / 48.0f);
+            font_set_scale(scale_d, scale_d);
+        }
+        if (p->timer == 1) {
+            p->state = 2;
+            p->x = p->target_x;
+            p->y = p->target_y;
+        }
+        break;
+    case 2:
+        if (p->timer == 0) {
+            p->timer = 4;
+            sound_se_play(0xA9010100);
+        }
+        ph = p->color;
+        {
+            f32 quarter = 0.25f;
+            f = p->timer * quarter;
+            {
+                ph.r += (255 - ph.r) * f;
+                ph.g += (255 - ph.g) * f;
+                ph.b += (255 - ph.b) * f;
+            }
+        }
+        font_set_color(ph);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
+            font_set_scale(scale_d, scale_d);
+        }
+        packet = sprite_default_packet;
+        packet.image = 0x8F09;
+        packet.x = p->x;
+        packet.y = p->y;
+        packet.z = 0.13f;
+        packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
+        packet.flags = 0xA;
+        SprToBuf(&packet);
+        if (p->timer == 1) {
+            p->state = 3;
+            if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
+                strncpy(p->letter, "\x81@", 2);
+                name[0] = p->letter[0];
+                name[1] = p->letter[1];
+            }
+        }
+        break;
+    case 3:
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        font_set_scale(1.6666666f, 1.6666666f);
+        break;
+    case 4:
+        if (p->timer == 0) {
+            alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+            event_finish_current();
+            return;
+        }
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->timer));
+            font_set_scale(scale_d, scale_d);
+        }
+        {
+            f32 alpha = p->timer;
+            alpha *= 0.0625f;
+            font_set_alpha(alpha);
+        }
+        break;
+    }
 #if VERSION == VERSION_PAL
-font_enable_flags(0x80000000U);
+    font_enable_flags(0x80000000U);
 #endif
-font_print((const char *)name);
-p->timer--;
+    font_print((const char *)name);
+    p->timer--;
 }
 /* fzgx:end title_name_entry_fixed_letter_task */
 
@@ -372,7 +373,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
     FontDrawPacket packet;
 
     av_copy_memset_lc(boot_picture_image_ptr, 0, 1024);
-    text = (char *)boot_picture_image_ptr;
+    text = boot_picture_image_ptr;
     if (title_name_entry_closing != 0) {
         alloc_free_to_heap(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         event_finish_current();
@@ -382,7 +383,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
     font_set_type(42);
     font_set_align(9);
     font_set_spacing(12.0f, 0.0f);
-    alphabet = &((NameEntryPage *)title_name_entry_work->pages)[line->page];
+    alphabet = &title_name_entry_work->pages[line->page];
     if (alphabet->cursor - 10 >= 0 && alphabet->cursor + 11 <= alphabet->count) {
         strncpy(text, alphabet->rows[0] + (alphabet->cursor - 10) * 2, 42);
     } else if (alphabet->cursor < 10) {
@@ -519,7 +520,7 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor c
     event_set("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, e, 0xB);
 }
 
-void title_name_entry_main_task(void) {
+void title_name_entry_main_task(void *context) {
     char letter[2];
     NameEntryPage *page;
     const char *src;
@@ -535,7 +536,7 @@ void title_name_entry_main_task(void) {
     if (FLAG_BIT(title_name_entry_work->flags, 31) && title_name_entry_resume_requested == 0) {
         return;
     }
-    page = (NameEntryPage *)title_name_entry_work->pages + title_name_entry_work->page;
+    page = title_name_entry_work->pages + title_name_entry_work->page;
     if (PAD_BIT(pad_buttons[title_name_entry_work->port].pressed.buttons, 12)) {
         if (page->cursor == page->count - 1) {
             title_name_entry_work->flags |= 0x20000000;
@@ -546,7 +547,7 @@ void title_name_entry_main_task(void) {
 #if VERSION != VERSION_JPN
             title_name_entry_work->row = 0;
 #endif
-            page_iter = (NameEntryPage *)title_name_entry_work->pages;
+            page_iter = title_name_entry_work->pages;
             for (i = 0; i < title_name_entry_work->page_count; i++, page_iter++) {
                 page_iter->cursor = page_iter->count - 1;
             }
@@ -582,7 +583,7 @@ void title_name_entry_main_task(void) {
             if (title_name_entry_work->letter_index < 7) {
                 title_name_entry_work->letter_index++;
             } else {
-                NameEntryPage *page_iter = (NameEntryPage *)title_name_entry_work->pages;
+                NameEntryPage *page_iter = title_name_entry_work->pages;
                 s32 j;
 
                 for (j = 0; j < title_name_entry_work->page_count; j++, page_iter++) {
@@ -777,7 +778,7 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     }
     return (0.5 + (f32)(10 - c) / 20.0);
 }
-void title_name_entry_disp_main_task(void) {
+void title_name_entry_disp_main_task(void *context) {
     FontDrawPacket packet;
     u8 buf[3];
     f32 pulse_scale;
@@ -790,7 +791,7 @@ void title_name_entry_disp_main_task(void) {
     NameEntryPage *alphabet;
     font_reset();
     {
-        alphabet = (NameEntryPage *)title_name_entry_work->pages + title_name_entry_work->page;
+        alphabet = title_name_entry_work->pages + title_name_entry_work->page;
         if (title_name_entry_work->dial_pulse_timer != 0) {
             pulse_scale = name_entry_pulse_scale(title_name_entry_work->dial_pulse_timer);
             title_name_entry_work->dial_pulse_timer--;
@@ -801,9 +802,9 @@ void title_name_entry_disp_main_task(void) {
         if (mode_current != MD_OPTION) {
             packet = sprite_default_packet;
             packet.image = 0x8F0C;
-            packet.x = (167.0f);
-            packet.y = (38.0f);
-            packet.z = (0.5f);
+            packet.x = 167.0f;
+            packet.y = 38.0f;
+            packet.z = 0.5f;
             packet.flags = 0xA;
             SprToBuf(&packet);
         }
@@ -832,42 +833,42 @@ void title_name_entry_disp_main_task(void) {
         sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = sprite_default_packet;
         packet.image = 0x8F0A;
-        packet.x = (0.0f);
-        packet.y = (68.0f);
-        packet.z = (10.1999998f);
+        packet.x = 0.0f;
+        packet.y = 68.0f;
+        packet.z = 10.1999998f;
         SprToBuf(&packet);
-        packet.x = (320.0f);
+        packet.x = 320.0f;
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F08;
-        packet.x = (140.0f);
-        packet.y = (98.0f);
-        packet.z = (0.189999998f);
+        packet.x = 140.0f;
+        packet.y = 98.0f;
+        packet.z = 0.189999998f;
         SprToBuf(&packet);
-        packet.x = (320.0f);
+        packet.x = 320.0f;
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F05;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.180000007f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.180000007f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F06;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.170000002f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.170000002f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F0B;
         slot_index = 0;
         slot_x = 0x62;
-        packet.y = (352.0f);
-        packet.z = (0.159999996f);
+        packet.y = 352.0f;
+        packet.z = 0.159999996f;
         do {
             packet.x = slot_x;
             SprToBuf(&packet);
@@ -876,9 +877,9 @@ void title_name_entry_disp_main_task(void) {
         } while (slot_index < 8);
         packet = sprite_default_packet;
         packet.image = 0x8F07;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.150000006f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.150000006f;
         packet.flags = 0xA;
         packet.rotation_z = ((title_name_entry_work->dial_angle << 8) & 0xFF00);
         if ((1.0) != pulse_scale) {
@@ -887,11 +888,11 @@ void title_name_entry_disp_main_task(void) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.x = (320.0f);
-        packet.z = (0.140000001f);
+        packet.x = 320.0f;
+        packet.z = 0.140000001f;
         packet.flags = 0xA;
         packet.image = 0x8F0D;
-        packet.y = (110.0f);
+        packet.y = 110.0f;
         {
             u32 v = title_name_entry_work->up_arrow_timer;
             struct NameEntryColor up_color = {0, 0, 0, 0};
@@ -902,7 +903,7 @@ void title_name_entry_disp_main_task(void) {
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
-        packet.y = (250.0f);
+        packet.y = 250.0f;
         packet.image = 0x8F02;
         {
             u32 v = title_name_entry_work->down_arrow_timer;
@@ -915,9 +916,9 @@ void title_name_entry_disp_main_task(void) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.y = (180.0f);
-        packet.z = (0.140000001f);
-        packet.x = (250.0f);
+        packet.y = 180.0f;
+        packet.z = 0.140000001f;
+        packet.x = 250.0f;
         packet.flags = 0xA;
         packet.image = 0x8F04;
         {
@@ -930,7 +931,7 @@ void title_name_entry_disp_main_task(void) {
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
-        packet.x = (390.0f);
+        packet.x = 390.0f;
         packet.flags |= 0x80000;
         {
             u32 v = title_name_entry_work->right_arrow_timer;
@@ -944,9 +945,9 @@ void title_name_entry_disp_main_task(void) {
         SprToBuf(&packet);
         if (title_name_entry_work->letter_index != 7 || title_name_entry_work->last_char == 0) {
             packet = sprite_default_packet;
-            packet.y = (378.0f);
+            packet.y = 378.0f;
             packet.image = 0x8F09;
-            packet.z = (0.129999995f);
+            packet.z = 0.129999995f;
             cursor_scale = 1.1 + 0.25 * mathutil_sin((game_frame_count << 8) & 0xFF00);
             packet.flags = 0xA;
             packet.scale_y = cursor_scale;
@@ -964,11 +965,11 @@ void title_name_entry_disp_main_task(void) {
             packet = sprite_default_packet;
             packet.image = 0x8F00;
             packet.x = (title_name_entry_work->cursor_x);
-            packet.y = (346.0f);
-            packet.z = (0.119999997f);
+            packet.y = 346.0f;
+            packet.z = 0.119999997f;
             SprToBuf(&packet);
             packet.image = 0x8F01;
-            packet.y = (397.0f);
+            packet.y = 397.0f;
             SprToBuf(&packet);
         }
         memset(buf, 0, 3);
@@ -988,9 +989,9 @@ void title_name_entry_disp_main_task(void) {
         font_reset();
         font_set_type(0x2A);
         font_set_align(9);
-        font_set_pos((321.0f), (178.0f));
+        font_set_pos((321.0f), 178.0f);
         {
-            f64 t = (2.1666666666666665) * pulse_scale;
+            f64 t = 2.1666666666666665 * pulse_scale;
             font_set_scale(t, t);
         }
 #if VERSION == VERSION_PAL
@@ -999,21 +1000,21 @@ void title_name_entry_disp_main_task(void) {
         font_print((const char *)buf);
         packet = sprite_default_packet;
         packet.image = 0x8F03;
-        packet.x = (118.0f);
-        packet.y = (118.0f);
-        packet.z = (0.189999998f);
+        packet.x = 118.0f;
+        packet.y = 118.0f;
+        packet.z = 0.189999998f;
         SprToBuf(&packet);
         font_reset();
         font_set_type(0x2A);
-        font_set_pos((140.0f), (118.0f));
+        font_set_pos((140.0f), 118.0f);
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
         if (main_language == LANGUAGE_JAPANESE) {
-            font_set_scale((0.625f), (0.625f));
+            font_set_scale((0.625f), 0.625f);
         } else {
-            font_set_scale((0.5f), (0.5f));
+            font_set_scale((0.5f), 0.5f);
             font_set_space_scale((0.300000012f));
             font_enable_flags(0x80000000U);
         }
@@ -1056,87 +1057,81 @@ static void name_entry_set_name_if_empty(void) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             event_set_manager(title_name_entry_work->disp_manager);
-            i = 0;
-            while (title_name_entry_work->name[i * 2] != 0) {
+            for (i = 0; title_name_entry_work->name[i * 2] != 0; i++) {
                 name_entry_add_letter(i, &title_name_entry_work->name[i * 2], &color);
-                i++;
             }
         }
         title_name_entry_work->letter_index = i;
     }
 }
 extern void scene_models_load(u32);
-extern void title_name_entry_line_task();
-extern void title_name_entry_main_task(void);
-extern void title_name_entry_disp_main_task(void);
+extern void title_name_entry_line_task(NameEntryLine *line);
+extern void title_name_entry_main_task(void *context);
+extern void title_name_entry_disp_main_task(void *context);
 
 void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-NameEntryLine *n;
-u32 i;
-u16 *clear;
-title_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
-av_copy_memset_lc(title_name_entry_work, 0, sizeof(*title_name_entry_work));
-title_name_entry_work->main_manager = main_manager;
-title_name_entry_work->disp_manager = disp_manager;
-event_set_manager(main_manager);
-title_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)title_name_entry_main_task, 0, 0xa);
-bitmap_load(0x8f);
-if (mode_current != MD_SEL) {
-bitmap_load(0x9a);
-bitmap_load(0x9e);
-scene_models_load(SCENE_MODELS_SEL);
-}
-event_set_manager(disp_manager);
-title_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)title_name_entry_disp_main_task, 0, 0xa);
+    NameEntryLine *n;
+    u32 i;
+    NameEntryPage *first_page;
+    title_name_entry_work = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
+    av_copy_memset_lc(title_name_entry_work, 0, sizeof(*title_name_entry_work));
+    title_name_entry_work->main_manager = main_manager;
+    title_name_entry_work->disp_manager = disp_manager;
+    event_set_manager(main_manager);
+    title_name_entry_work->main_task = event_set("name_entry_main", title_name_entry_main_task, 0, 0xa);
+    bitmap_load(0x8f);
+    if (mode_current != 1) {
+        bitmap_load(0x9a);
+        bitmap_load(0x9e);
+        scene_models_load(1);
+    }
+    event_set_manager(disp_manager);
+    title_name_entry_work->disp_task = event_set("name_entry_disp_main", title_name_entry_disp_main_task, 0, 0xa);
 #if VERSION == VERSION_PAL
-title_name_entry_work->pages = name_entry_pages[main_language];
-title_name_entry_work->page_count = name_entry_page_counts[main_language];
+    title_name_entry_work->pages = name_entry_pages[main_language];
+    title_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-if (main_language == LANGUAGE_JAPANESE) {
-title_name_entry_work->pages = title_name_entry_japanese_pages;
-title_name_entry_work->page_count = 4;
-} else {
-title_name_entry_work->pages = title_name_entry_latin_pages;
-title_name_entry_work->page_count = 4;
-}
+    if (main_language == LANGUAGE_JAPANESE) {
+        title_name_entry_work->pages = title_name_entry_japanese_pages;
+        title_name_entry_work->page_count = 4;
+    } else {
+        title_name_entry_work->pages = title_name_entry_latin_pages;
+        title_name_entry_work->page_count = 4;
+    }
 #endif
-i = 0;
-while (i < title_name_entry_work->page_count) {
-n = (NameEntryLine *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
-av_copy_memset_lc(n, 0, 0xc);
-n->page = i;
-switch ((u8)i) {
-case 0:
-n->y = 0xb2;
-n->glyph_size = (32.0f);
-break;
-case 1:
-n->y = 0x114;
-n->glyph_size = (24.0f);
-break;
-case 2:
-n->y = 0x139;
-n->glyph_size = (18.0f);
-break;
-case 3:
-n->y = 0x54;
-n->glyph_size = (24.0f);
-break;
-}
-event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
-i++;
-}
-title_name_entry_work->port = port;
-i = 0;
-clear = (u16 *)title_name_entry_work->pages;
-while (i < title_name_entry_work->page_count) {
-*clear = 0;
-i++;
-}
-title_name_entry_work->cursor_x = 0x62;
-sound_se_play(0xa9100000U);
-title_name_entry_closing = 0;
-title_name_entry_resume_requested = 0;
+    for (i = 0; i < title_name_entry_work->page_count; i++) {
+        n = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
+        av_copy_memset_lc(n, 0, sizeof(*n));
+        n->page = i;
+        switch ((u8)i) {
+        case 0:
+            n->y = 0xb2;
+            n->glyph_size = 32.0f;
+            break;
+        case 1:
+            n->y = 0x114;
+            n->glyph_size = 24.0f;
+            break;
+        case 2:
+            n->y = 0x139;
+            n->glyph_size = 18.0f;
+            break;
+        case 3:
+            n->y = 0x54;
+            n->glyph_size = 24.0f;
+            break;
+        }
+        event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
+    }
+    title_name_entry_work->port = port;
+    first_page = title_name_entry_work->pages;
+    for (i = 0; i < title_name_entry_work->page_count; i++) {
+        first_page->cursor = 0; /* each pass clears the first page, not page i */
+    }
+    title_name_entry_work->cursor_x = 0x62;
+    sound_se_play(0xa9100000U);
+    title_name_entry_closing = 0;
+    title_name_entry_resume_requested = 0;
 }
 /* fzgx:end title_name_entry_init */
 
@@ -1167,10 +1162,8 @@ s32 title_name_entry_update(void) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             event_set_manager(title_name_entry_work->disp_manager);
-            i = 0;
-            while (title_name_entry_work->name[i * 2] != 0) {
+            for (i = 0; title_name_entry_work->name[i * 2] != 0; i++) {
                 name_entry_add_letter(i, &title_name_entry_work->name[i * 2], &color);
-                i++;
             }
         }
         FLAG_CLEAR(title_name_entry_work->flags, 30);

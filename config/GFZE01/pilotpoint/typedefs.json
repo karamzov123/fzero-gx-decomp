@@ -1,0 +1,50 @@
+{
+ "pilotpoint_submode_timer": {
+  "type": "s32"
+ },
+ "pilotpoint_offer_part_set_count": {
+  "type": "s16"
+ },
+ "pilotpoint_garage_intro_timer": {
+  "type": "s32"
+ },
+ "pilotpoint_card_expired": {
+  "type": "s32"
+ },
+ "pilotpoint_current_pilot_models": {
+  "type": "Rob [3]"
+ },
+ "pilotpoint_preview_part_models": {
+  "type": "void *"
+ },
+ "pilotpoint_garage_intro_shown": {
+  "type": "s32"
+ },
+ "pilotpoint_part_lod": {
+  "type": "s16"
+ },
+ "pilotpoint_next_submode": {
+  "type": "s32"
+ },
+ "pilotpoint_disp_event_manager": {
+  "type": "TaskManager *"
+ },
+ "pilotpoint_exchange": {
+  "type": "PPExchange"
+ },
+ "pilotpoint_camera": {
+  "type": "PPCamera"
+ },
+ "pilotpoint_offer_pilot_models": {
+  "type": "PPPilotModels *"
+ },
+ "pilotpoint_password_record": {
+  "type": "PPRecord"
+ },
+ "pilotpoint_offer_pilot_scissor": {
+  "type": "PPRect"
+ },
+ "pilotpoint_preview_pilot_scissor": {
+  "type": "PPRect"
+ }
+}

@@ -11,7 +11,7 @@
 
 #include "types.h"
 #include "dol/av_model_archive.h"
-#include "game/cpu_driver.h"
+#include "game/main_rel/cpu_driver.h"
 #include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/vec3.h"

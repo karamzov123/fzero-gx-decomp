@@ -174,7 +174,7 @@ CvFsStatus mfCiGetStat(void *object) {
 }
 
 void mfCiStopTr(void *object) {
-    MfCiObject *handle = (MfCiObject *)object;
+    MfCiObject *handle = object;
     if (handle == 0) {
         if (mfci_error_callback != 0) {
             mfci_error_callback(mfci_error_object, "E0092912:handl is null.", 0);
@@ -279,7 +279,7 @@ int mfCiSeek(void *object, int offset, int origin) {
 }
 
 void mfCiClose(void *object) {
-    MfCiObject *handle = (MfCiObject *)object;
+    MfCiObject *handle = object;
     if (handle != 0) {
         mfCiStopTr(handle);
         if (handle->used == 1) {

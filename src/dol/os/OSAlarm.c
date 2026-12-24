@@ -10,8 +10,6 @@ extern void __OSReschedule(void);
 #include <dolphin/os/OSTime.h>
 
 void PPCMtdec(u32 val);
-s32 OSDisableScheduler();
-s32 OSEnableScheduler();
 extern void *__OSGetExceptionHandler(u8 exception);
 extern void *__OSSetExceptionHandler(u8 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);
@@ -41,9 +39,9 @@ static inline void SetTimer(OSAlarm *alarm) {
 }
 
 void OSInitAlarm(void) {
-    if (__OSGetExceptionHandler(8) != (void *)DecrementerExceptionHandler) {
+    if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
         AlarmQueue.head = AlarmQueue.tail = 0;
-        __OSSetExceptionHandler(8, (void *)DecrementerExceptionHandler);
+        __OSSetExceptionHandler(8, DecrementerExceptionHandler);
 #if VERSION == VERSION_PAL
         OSRegisterResetFunction(&ResetFunctionInfo_OSAlarm);
 #endif

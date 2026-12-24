@@ -264,13 +264,14 @@ void replay_mode_read_replay_events(void) {
 /* fzgx:end replay_mode_read_replay_events */
 
 /* fzgx:begin replay_mode_race_check_end */
-int replay_mode_race_check_end(void) {
+// replay_mode_race_check_end: returns a constant.
+s32 replay_mode_race_check_end(RaceState *race) {
     return 0;
 }
 /* fzgx:end replay_mode_race_check_end */
 
 /* fzgx:begin replay_mode_race_start */
-s32 replay_mode_race_start(void) {
+s32 replay_mode_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
@@ -278,8 +279,8 @@ s32 replay_mode_race_start(void) {
 
 /* fzgx:begin replay_mode_race_setup */
 void replay_mode_race_setup(RaceState *race) {
-    race->check_race_end = (GameModeFn)replay_mode_race_check_end;
-    race->race_start_init = (GameStepFn)replay_mode_race_start;
+    race->check_race_end = replay_mode_race_check_end;
+    race->race_start_init = replay_mode_race_start;
     replay_mode_race_setup_cleared = 0;
 }
 /* fzgx:end replay_mode_race_setup */

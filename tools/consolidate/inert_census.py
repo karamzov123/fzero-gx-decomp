@@ -44,6 +44,7 @@ class Unit:
         us = [u for u in pp.units_of(path, units)]
         self.u = us[0] if us else None
         self.p = {}
+        self.first = []  # flags before the unit's own, e.g. another include directory
         if self.u:
             for v in REG:
                 k = f"build/{v}/gen/{self.u['source']}" if self.u.get('tu') else f"src/{self.u['source']}"
@@ -57,7 +58,7 @@ class Unit:
             cp = pathlib.Path(td) / f'{v}.c'; op = pathlib.Path(td) / f'{v}.o'
             cp.write_text(code, errors='surrogateescape')
             if op.exists(): op.unlink()
-            r = subprocess.run(['build/tools/wibo', f'build/compilers/{mv}/mwcceppc.exe'] + shlex.split(fl) +
+            r = subprocess.run(['build/tools/wibo', f'build/compilers/{mv}/mwcceppc.exe'] + self.first + shlex.split(fl) +
                                ['-c', str(cp), '-o', str(op)], capture_output=True, text=True, errors='replace',
                                cwd=ROOT / f'build/r2/{v}')
             out[v] = objsig.sig(op) if r.returncode == 0 and op.exists() else None

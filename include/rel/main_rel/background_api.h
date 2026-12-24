@@ -6,9 +6,9 @@
 void background_init(void);
 void background_init_common(void);
 void background_start(void);
-void BackGroundCalc(void);
+void BackGroundCalc(void *context);
 void background_call_view_hook(void);
-void BackGroundDisp(void);
+void BackGroundDisp(void *context);
 void background_unload(void);
 void background_preload(int course_id, int flag);
 void background_unlock_files(int course_id);

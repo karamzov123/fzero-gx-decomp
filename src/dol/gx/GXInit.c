@@ -222,7 +222,7 @@ static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)__GXShutdown, 127
 static void EnableWriteGatherPipe(void) {
     u32 hid2 = PPCMfhid2();
 
-    PPCMtwpar(OSUncachedToPhysical((void *)GX_FIFO_BASE));
+    PPCMtwpar(OSUncachedToPhysical(GX_FIFO_BASE));
     hid2 |= 0x40000000;
     PPCMthid2(hid2);
 }

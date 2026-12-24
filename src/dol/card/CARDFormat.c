@@ -65,7 +65,7 @@ s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
     if (result < 0) {
         return result;
     }
-    id = (CARDID *)card->workArea;
+    id = card->workArea;
     memset(id, 0xff, (8 * 1024));
     viDTVStatus = __VIRegs[55];
     id->encode = encode;
@@ -90,7 +90,7 @@ s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
         CARDDirCheck *check;
         dir = (CARDDir *)((u8 *)card->workArea + (1 + i) * (8 * 1024));
         memset(dir, 0xff, (8 * 1024));
-        check = ((CARDDirCheck *)&(dir)[127]);
+        check = ((CARDDirCheck *)&dir[127]);
         check->checkCode = i;
         __CARDCheckSum(dir, (8 * 1024) - sizeof(u32), &check->checkSum, &check->checkSumInv);
     }

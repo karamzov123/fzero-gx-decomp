@@ -1,3 +1,4 @@
+#include "game/vec3.h"
 #include "types.h"
 
 /* Dolphin SDK mtx/mtx.c. The paired-single matrix routines are CodeWarrior asm functions in
@@ -47,9 +48,8 @@ asm void PSMTXIdentity(register Mtx m) {
 void PSMTXIdentity(Mtx m) { s32 i, j; for (i = 0; i < 3; i++) for (j = 0; j < 4; j++) m[i][j] = (i == j) ? 1.0f : 0.0f; }
 #endif
 
-typedef struct Vec { f32 x, y, z; } Vec;
 
-static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis, register f32 sT, register f32 cT) {
+static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec3 * axis, register f32 sT, register f32 cT) {
     register f32 tT, fc0;
     register f32 axis_xy_work, axis_z, row0_xy_work, row1_xy_work, row2_xy_work;
     register f32 row2_zw_work, row1_zw_work, row1_x_work, row0_zw_work, half_or_sin_axis;

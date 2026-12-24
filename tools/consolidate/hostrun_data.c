@@ -468,7 +468,7 @@ int main(int argc, char **argv) {
 #endif
 
 #ifdef HOSTRUN_LOAD
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 
 void load_init(void), load_update(void), load_free_all_slots(void);
 int load_open(const char *, LoadHandle *);

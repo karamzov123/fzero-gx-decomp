@@ -236,7 +236,7 @@ void OSSetCurrentContext(OSContext *context) { (void)context; }
 #endif
 
 OSContext *OSGetCurrentContext(void) {
-    return (OSContext *)__OSCurrentContext;
+    return __OSCurrentContext;
 }
 
 #ifdef __MWERKS__

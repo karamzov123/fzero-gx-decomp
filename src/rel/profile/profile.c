@@ -1,3 +1,6 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail has no fused multiply-add anywhere in this file. */
+#include "game/car_load_entry.h"
 #include "game/rob_motion.h"
 #include "game/scene_models.h"
 #include "rel/profile/profile_modes.h"
@@ -59,7 +62,7 @@ extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void scene_models_load(u32);
 extern void DrawOrdSys(void);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 
 /* wording of a string literal in the USA and the Japanese release */
 #if VERSION == VERSION_JPN
@@ -3866,7 +3869,7 @@ void _prolog(void) {
     profile_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     light_init_buf(profile_light_buffer);
     event_set_manager(profile_disp_event_manager);
-    event_set("LightMain", (TaskCallback)LightMain, profile_light_buffer, 2);
+    event_set("LightMain", LightMain, profile_light_buffer, 2);
     sound_scene_begin();
     bitmap_load(0x65);
     bitmap_load(0x6D);
@@ -4135,20 +4138,19 @@ void * profile_rob_preload_done_callback(void) {
 }
 
 /* advances a pending mode change or screen transition; nonzero while one is still running */
-struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(void *,void *);
+extern void car_load(CarLoadEntry *, void *);
 
 /* loads machine index into its table entry and draws it once with its default parameters */
 static void profileLoadMachine(s16 index) {
-    struct Params params;
+    CarLoadEntry params;
 
     profile_machines[index].archive_id = (s16)car_load_from_archive(index, 0, 0, &profile_machines[index]);
     mem_util_set(&params, 0, sizeof(params));
-    params.b = index;
-    params.c = 0;
-    params.d = 15;
-    params.a = index;
+    params.car = index;
+    params.lod_mask = 0;
+    params.color_mask = 15;
+    params.index = index;
     archive_change_dir(profile_str_vehicle_dir);
     car_load(&params, &profile_machines[index]);
     archive_change_dir(profile_str_parent_dir);
@@ -4318,7 +4320,7 @@ extern u8 *sels_get_rob_arc_path(s32, s32);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern u32 load_queue_call(void *, volatile void *); /* fzgx-allow: S2 queued callback writes its argument */
 extern s32 car_load_from_archive(s32, s32, s32, void *);
-extern void car_load(void *, void *);
+extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);
 extern void sound_play_pilot_theme(u8 pilot);
@@ -4515,7 +4517,7 @@ static inline void profile_load_partner_robs(s16 index, struct ProfileState *sta
         rob_load(&profile_state.partners[i].rob, sels_get_partner_chara_id(index, i), state->rob_lod_mask, state->rob_color_mask);
         rob_set_motion(&profile_state.partners[i].rob, &profile_state.partners[i].rob.slots[ROB_BODY], name);
         event_set_manager(profile_calc_event_manager);
-        profile_partner_rob_events[i] = event_set(profile_str_rob_exec, (TaskCallback)RobExec, &profile_state.partners[i].rob, 8);
+        profile_partner_rob_events[i] = event_set(profile_str_rob_exec, RobExec, &profile_state.partners[i].rob, 8);
     }
 }
 
@@ -4533,7 +4535,7 @@ void profile_driver_main(void) {
         name = strtable_find(&profile_state.pilot.rob.slots[ROB_BODY].skeleton->motions->names, profile_motion_names[0]);
         rob_set_motion(rob, &profile_state.pilot.rob.slots[ROB_BODY], name);
         event_set_manager(profile_calc_event_manager);
-        profile_driver_rob_event = event_set(profile_str_rob_exec, (TaskCallback)RobExec, rob, 8);
+        profile_driver_rob_event = event_set(profile_str_rob_exec, RobExec, rob, 8);
         profile_load_partner_robs(index, &profile_state, name);
         profile_state.rob_load_state = 4;
         profile_state.anim_flags = 0;
@@ -4589,7 +4591,7 @@ void profile_movie_init(void);
 void profile_movie_main(void);
 void profile_movie_exit(void);
 s16 profile_update_movie(void);
-void profile_set_scissor(void);
+void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* --- rel/profile/profile_driver_exit.c --- */
 
@@ -4734,7 +4736,7 @@ extern u32 profile_cleared_u32;
 extern s32 profile_next_submode;
 extern void MachineProfileDisp(void *context);
 extern s32 car_load_from_archive(s32,s32,s32,void *);
-extern void car_load(void *,void *);
+extern void car_load(CarLoadEntry *, void *);
 extern void av_load_init_archive_textures(void *, void *);
 extern void car_init_common_textures(void *);
 
@@ -4923,6 +4925,6 @@ s16 profile_update_movie(void) {
 /* --- rel/profile/profile_set_scissor.c --- */
 
 #include "rel/profile/profile_shared.h"
-void profile_set_scissor(void) {
+void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     gx_cache_set_scissor(profile_scissor_rect.x, profile_scissor_rect.y, profile_scissor_rect.width, profile_scissor_rect.height);
 }

@@ -1,15 +1,9 @@
 {
  "sel_name_entry_work": {
-  "target": "NameEntryWork"
+  "type": "NameEntryWork *"
  },
  "sel_car_map": {
-  "array": {
-   "dims": [
-    6,
-    19
-   ],
-   "size": 8
-  }
+  "type": "CarMapCell[6][19]"
  },
  "sel_custom_car_records": {
   "type": "MachineRecord [9]"
@@ -19,5 +13,59 @@
  },
  "sel_player_custom_car_models": {
   "type": "MachineParts[4]"
+ },
+ "sel_light_buf": {
+  "type": "void *"
+ },
+ "sel_disp_event": {
+  "type": "s32"
+ },
+ "sel_next_screen": {
+  "type": "s32"
+ },
+ "sel_magcard_texts": {
+  "type": "char *[19][6]"
+ },
+ "sel_car_models": {
+  "type": "Car *"
+ },
+ "sel_max_car_num": {
+  "type": "s8"
+ },
+ "sel_memcard_texts": {
+  "type": "char *[29][6]"
+ },
+ "sel_menu_names": {
+  "type": "char *[37][6]"
+ },
+ "sel_memcard_load_event": {
+  "type": "s32"
+ },
+ "sel_opponent_wait_texts": {
+  "type": "char *[2]"
+ },
+ "sel_draw_event_manager": {
+  "type": "TaskManager *"
+ },
+ "sel_main_event_manager": {
+  "type": "TaskManager *"
+ },
+ "sel_garage_loaded_flags": {
+  "type": "u8 [0x10]"
+ },
+ "sel_pilot_view_load_states": {
+  "type": "SelPilotViewLoadState [4]"
+ },
+ "name_entry_pages_japanese": {
+  "type": "NameEntryPage [4]"
+ },
+ "sel_str_file_sel": {
+  "type": "char []"
+ },
+ "sel_messages": {
+  "type": "char * [][6]"
+ },
+ "sel_scenes": {
+  "type": "SelScene []"
  }
 }

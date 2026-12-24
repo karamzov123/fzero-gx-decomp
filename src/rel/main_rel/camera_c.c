@@ -1,4 +1,4 @@
-#include "game/camera.h"
+#include "game/game_camera.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -19,8 +19,6 @@
  * Built with -inline on,noauto: retail calls free_camera_save_key, free_camera_begin_playback, free_camera_load_key,
  * free_camera_dump_keys... from free_camera_editor_input instead of inlining them. */
 
-typedef Vec3 CamVec;
-
 
 
 /* key playback */
@@ -31,15 +29,7 @@ typedef struct {
     f32 rate;
 } CamPlay;
 
-/* ease-in-out playback */
-typedef struct {
-    f32 t;
-    f32 end;
-    f32 remaining;
-    f32 total;
-    f32 speed;
-    f32 accel;
-} CamEase;
+#include "game/camera_ease.h"
 
 
 
@@ -49,9 +39,9 @@ typedef struct {
 extern u32 av_system_flags;
 
 extern f32 mathutil_rsqrt(f32);
-extern void mathutil_vec_lerp(CamVec *a, CamVec *b, CamVec *out, f32 t);
+extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_calc_look_at_pitch_yaw(CamVec *, CamVec *, s16 *, s16 *);
+extern void mathutil_calc_look_at_pitch_yaw(Vec3 *, Vec3 *, s16 *, s16 *);
 extern void mathutil_mtxA_to_yaw_pitch_roll(s16 *, s16 *, s16 *);
 extern void mathutil_mtxA_nlerp_rotation(f32 position, void *up);
 extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
@@ -62,7 +52,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
+extern u32 get_line_get_cur_frame(Vec3 *, Vec3 *, Vec3 *, f32 *);
 extern void objput_draw_model(void *value);
 void free_camera_update_on_line(void);
 void free_camera_start_ease(f32 start, f32 end, s32 frames);
@@ -98,7 +88,7 @@ CameraState free_camera_keys[2];
 CameraState free_camera_before_play;
 u32 free_camera_no_value;             /* an editor item without a value points here */
 
-void free_camera_init(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
+void free_camera_init(Vec3 *pos, Vec3 *at, s16 roll, f32 pers) {
     f32 dist;
 
     free_camera.pos = *pos;
@@ -119,7 +109,7 @@ void free_camera_init(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
     free_camera_play.rate = 0.01f;
 }
 
-void free_camera_set_view(CamVec *pos, CamVec *at, s16 roll) {
+void free_camera_set_view(Vec3 *pos, Vec3 *at, s16 roll) {
     free_camera.pos = *pos;
     free_camera.at = *at;
     free_camera.roll = roll;
@@ -160,9 +150,9 @@ void free_camera_update_by_pad(void) {
     speed *= (1.0 + 4.0 * pad_axes[0].held.triggerLeft / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
-        CamVec offsetA = {0.0f, 0.0f, 0.0f};
-        CamVec offsetB = {0.0f, 0.0f, 0.0f};
-        CamVec scratch_vec;
+        Vec3 offsetA = {0.0f, 0.0f, 0.0f};
+        Vec3 offsetB = {0.0f, 0.0f, 0.0f};
+        Vec3 view_at;
         f32 dist;
 
         if (free_camera_control_enabled != 0 && !PAD_BIT(pad_buttons[0].held.buttons, 6)) {
@@ -184,20 +174,20 @@ void free_camera_update_by_pad(void) {
         mathutil_mtxA_rotate_x(rotX);
         mathutil_mtxA_rotate_z(free_camera.roll);
         mathutil_mtxA_tf_point(&offsetA, &free_camera.pos);
-        mathutil_mtxA_rigid_inv_tf_point(&free_camera.at, &scratch_vec);
-        scratch_vec.x += offsetB.x;
-        scratch_vec.y += offsetB.y;
-        scratch_vec.z += offsetB.z;
-        mathutil_mtxA_tf_point(&scratch_vec, &free_camera.at);
-        scratch_vec.x = free_camera.at.x - free_camera.pos.x;
-        scratch_vec.y = free_camera.at.y - free_camera.pos.y;
-        scratch_vec.z = free_camera.at.z - free_camera.pos.z;
-        dist = mathutil_sum_of_sq_3(scratch_vec.x, scratch_vec.y, scratch_vec.z);
+        mathutil_mtxA_rigid_inv_tf_point(&free_camera.at, &view_at);
+        view_at.x += offsetB.x;
+        view_at.y += offsetB.y;
+        view_at.z += offsetB.z;
+        mathutil_mtxA_tf_point(&view_at, &free_camera.at);
+        view_at.x = free_camera.at.x - free_camera.pos.x;
+        view_at.y = free_camera.at.y - free_camera.pos.y;
+        view_at.z = free_camera.at.z - free_camera.pos.z;
+        dist = mathutil_sum_of_sq_3(view_at.x, view_at.y, view_at.z);
         if (dist < 0.09) {
             scale = 0.3 * mathutil_rsqrt(dist);
-            free_camera.at.x = free_camera.pos.x + scratch_vec.x * scale;
-            free_camera.at.y = free_camera.pos.y + scratch_vec.y * scale;
-            free_camera.at.z = free_camera.pos.z + scratch_vec.z * scale;
+            free_camera.at.x = free_camera.pos.x + view_at.x * scale;
+            free_camera.at.y = free_camera.pos.y + view_at.y * scale;
+            free_camera.at.z = free_camera.pos.z + view_at.z * scale;
         }
     }
     free_camera_interest_dist = mathutil_sqrt(mathutil_vec_distance_sq(&free_camera.pos, &free_camera.at));
@@ -213,7 +203,7 @@ void free_camera_update_by_pad(void) {
 }
 #define MTXA ((f32(*)[4])LC_BASE)
 
-static inline void track_follow(CamVec *t, CamVec *a) {
+static inline void track_follow(Vec3 *t, Vec3 *a) {
     f32 (*src)[4];
     f32 (*dst)[4];
     f32 x;
@@ -236,10 +226,10 @@ static inline void track_follow(CamVec *t, CamVec *a) {
 void free_camera_update_on_line(void) {
     s16 pitch;
     s16 yaw;
-    CamVec t;
-    CamVec a;
-    CamVec b;
-    CamVec c;
+    Vec3 t;
+    Vec3 a;
+    Vec3 b;
+    Vec3 c;
     f32 value;
     u32 flags;
 
@@ -305,22 +295,11 @@ static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }
 
-typedef struct {
-    u32 w[9];
-} CamKeyWords;
 
 void free_camera_save_key(u8 index) {
-    CamKeyWords *dst = (CamKeyWords *)&free_camera_keys[index];
-    CamKeyWords *src = (CamKeyWords *)&free_camera;
-    dst->w[0] = src->w[0];
-    dst->w[1] = src->w[1];
-    dst->w[2] = src->w[2];
-    dst->w[3] = src->w[3];
-    dst->w[4] = src->w[4];
-    dst->w[5] = src->w[5];
-    dst->w[6] = src->w[6];
-    dst->w[7] = src->w[7];
-    dst->w[8] = src->w[8];
+    CameraState *key = &free_camera_keys[index];
+
+    *key = free_camera;
 }
 
 void free_camera_load_key(u8 index) {

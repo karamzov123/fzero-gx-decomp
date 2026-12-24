@@ -28,7 +28,7 @@ void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     }
     if (!(__PIRegs[0] & 0x00010000)) {
         os_reset_last_state = os_reset_down = 1;
-        __OSMaskInterrupts((0x80000000u >> (22)));
+        __OSMaskInterrupts((0x80000000u >> 22));
         if (os_reset_callback) {
             callback = os_reset_callback;
             os_reset_callback = ((void *)0);

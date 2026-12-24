@@ -103,7 +103,7 @@ s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf,
         return -2;
     }
     *ainf_length = BE32(*(u32 *)((((8) + (ainf_offset)) + (base))));
-    memcpy(ainf, ((base) + ((ainf_offset) + (0xc))), 16);
+    memcpy(ainf, ((base) + ((ainf_offset) + 0xc)), 16);
     *default_out_volume = BE_S16(*(s16 *)(base + (ainf_offset + 0x1c)));
     default_pan[0] = BE_S16(*(s16 *)(base + (ainf_offset + 0x20)));
     default_pan[1] = BE_S16(*(s16 *)(base + (ainf_offset + 0x22)));

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/gx_state_cache.h"
 #include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -12,8 +13,6 @@
 
 
 #include "mathutil_data.h"
-/* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
-extern void gx_cache_set_tev_kcolor();
 extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_set_3x3_identity(void);
@@ -188,7 +187,7 @@ void bg_draw_sprite(BgSprite *sprite) {
 
 void bg_draw_quad(BackgroundQuad *quad) {
     f32 pos[3];
-    u32 color;
+    GXColor color;
     f32 v[4][3];
     f32 radius;
     f32 neg;
@@ -213,8 +212,8 @@ void bg_draw_quad(BackgroundQuad *quad) {
     mathutil_mtxA_from_identity();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
     mathutil_mtxA_pop();
-    color = quad->color.word;
-    gx_cache_set_tev_kcolor(0, &color);
+    color = quad->color;
+    gx_cache_set_tev_kcolor(0, color);
     GXBegin(0x90, 0, 8);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -252,13 +251,12 @@ void bg_draw_quad(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern void gx_cache_set_tev_kcolor();
 extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
 void bg_draw_quad_nostate(BackgroundQuad *quad) {
     f32 pos[3];
     f32 radius;
     f32 v[4][3];
-    u32 color;
+    GXColor color;
     f32 neg;
     f32 size;
 
@@ -274,8 +272,8 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
         quad->flags |= 1;
     } else {
         quad->flags &= ~1;
-        color = quad->color.word;
-        gx_cache_set_tev_kcolor(0, &color);
+        color = quad->color;
+        gx_cache_set_tev_kcolor(0, color);
         GXBegin(0x90, 0, 8);
         GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);

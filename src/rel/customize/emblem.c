@@ -1,6 +1,6 @@
-#include "minmax.h"
+#include "dolphin/os_address.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -13,18 +13,7 @@
 #include "font.h"
 #include "game/language.h"
 
-/* one saved canvas of the undo ring (emblem_maker_undo_entries) */
-typedef struct EmblemEntry {
-    u32 flags;
-    u8 tool;
-    u8 pad_5;
-    u8 x;
-    u8 y;
-    GXColor color;
-    u32 restore_skip_gate;
-    u32 cleared_word;
-    u8 *canvas;
-} EmblemEntry;
+#include "game/customize/emblem_types.h"
 
 #include "game/game_main.h"
 #include "game/mode.h"
@@ -38,6 +27,7 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "minmax.h"
 extern void fade_clear_active(void);
 extern void custom_memcard_start_garage_load(void);
 extern s32 custom_memcard_is_garage_loading(void);
@@ -63,8 +53,8 @@ extern void color_picker_draw(s16);
 extern void emb_memcard_draw(void);
 extern void emblem_canvas_init(u16, u16, u8, u32);
 
-void emblem_maker_calc(void);
-void emblem_maker_disp(void);
+void emblem_maker_calc(void *context);
+void emblem_maker_disp(void *context);
 void emblem_maker_draw_help(void);
 u32 emblem_maker_load_samples(const char *path, u8 **out);
 u32 emblem_maker_load_chara_samples(const char *path, u8 **out);
@@ -175,9 +165,9 @@ void emblem_maker_init(void) {
 
     screen_fade_set_alpha(0.0f);
     event_set_manager(emblem_maker_calc_event_manager);
-    emblem_maker_calc_event = event_set("emblem_maker_calc", (TaskCallback)emblem_maker_calc, 0, 5);
+    emblem_maker_calc_event = event_set("emblem_maker_calc", emblem_maker_calc, 0, 5);
     event_set_manager(emblem_maker_disp_event_manager);
-    emblem_maker_disp_events[1] = event_set("emblem_maker_disp", (TaskCallback)emblem_maker_disp, 0, 5);
+    emblem_maker_disp_events[1] = event_set("emblem_maker_disp", emblem_maker_disp, 0, 5);
     emblem_maker_canvas_index = 0;
     emblem_maker_memcard_visible = 0;
     emb_memcard_done = 0;
@@ -253,7 +243,7 @@ void emblem_maker_main(void) {
     }
 }
 
-void emblem_maker_calc(void) {
+void emblem_maker_calc(void *context) {
     s32 v;
     u8 saved;
 
@@ -319,7 +309,7 @@ void emblem_maker_calc(void) {
     }
 }
 
-void emblem_maker_disp(void) {
+void emblem_maker_disp(void *context) {
     FontDrawPacket pkt;
     s32 c;
     s32 n;
@@ -475,7 +465,7 @@ u32 emblem_maker_load_samples(const char *path, u8 **out) {
     u32 count;
     u32 size;
 
-    if (load_open((void *)path, &file) != 0) {
+    if (load_open(path, &file) != 0) {
         size = load_get_size(&file);
         count = size >> 13;
         if (count >= 0xc2) {
@@ -485,7 +475,7 @@ u32 emblem_maker_load_samples(const char *path, u8 **out) {
             for (i = 0; i < count; i++) {
                 emblem_maker_samples[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
                 mem_util_set(emblem_maker_samples[i], 0, 0x2000);
-                load_read(&file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                load_read(&file, buffer, 0x2000, OSRoundUp32B(i << 13));
                 mem_util_copy(emblem_maker_samples[i], buffer, 0x2000);
             }
             load_close(&file);
@@ -503,7 +493,7 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
     u32 size;
 
     count = 0;
-    if (load_open((void *)path, &file) != 0) {
+    if (load_open(path, &file) != 0) {
         size = load_get_size(&file);
         limit = size >> 13;
         if (limit >= 0x2c) {
@@ -517,7 +507,7 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
                     (game_progress_is_car_owned(i) != 0)) {
                     out[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
                     mem_util_set(out[count], 0, 0x2000);
-                    load_read(&file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                    load_read(&file, buffer, 0x2000, OSRoundUp32B(i << 13));
                     mem_util_copy(out[count], buffer, 0x2000);
                     count++;
                 }

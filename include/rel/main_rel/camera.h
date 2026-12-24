@@ -2,7 +2,7 @@
 #define REL_MAIN_REL_CAMERA_H
 
 #include "types.h"
-#include "game/camera.h"
+#include "game/game_camera.h"
 #include "game/pad_state.h"
 #include "game/pad.h"
 #include "game/camera_tables.h"
@@ -17,35 +17,14 @@ extern GameCamera *game_camera_entries;
 // free_camera_line_offset_x: .bss size 0x4, 9 refs from camera.c
 extern f32 free_camera_line_offset_x;
 
-// free_camera: .bss size 0x24, 0 refs from camera.c
+// free_camera: .bss size 0x24, 9 refs from camera.c
 extern CameraState free_camera;
 
 // live_camera: .bss size 0x4, 8 refs from camera.c
 extern LiveCamera *live_camera;
 
-// free_camera_keys: .bss size 0x70, 5 refs from camera.c
-typedef struct {
-    u32 a_flags;  // 0 loads, 1 stores
-    f32 a_pos_x;  // 3 loads, 1 stores
-    f32 a_pos_y;  // 3 loads, 1 stores
-    f32 a_pos_z;  // 3 loads, 1 stores
-    f32 a_at_x;  // 3 loads, 1 stores
-    f32 a_at_y;  // 3 loads, 1 stores
-    f32 a_at_z;  // 3 loads, 1 stores
-    f32 a_pers;  // 3 loads, 1 stores
-    s16 a_roll;  // 3 loads, 1 stores
-    u8 pad_22[0x6];
-    f32 b_pos_x;  // 2 loads, 0 stores
-    f32 b_pos_y;  // 2 loads, 0 stores
-    f32 b_pos_z;  // 2 loads, 0 stores
-    f32 b_at_x;  // 1 loads, 0 stores
-    f32 b_at_y;  // 1 loads, 0 stores
-    f32 b_at_z;  // 1 loads, 0 stores
-    f32 b_pers;  // 1 loads, 0 stores
-    s16 b_roll;  // 1 loads, 0 stores
-    u8 pad_46[0x2A];
-} CameraParameters;
-extern CameraParameters free_camera_keys;
+// free_camera_keys: .bss size 0x48, 0 refs from camera.c
+extern CameraState free_camera_keys[2];
 
 // free_camera_control_enabled: .bss size 0x1, 3 refs from camera.c
 extern u8 free_camera_control_enabled;

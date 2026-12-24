@@ -1803,7 +1803,7 @@ translate:
     blr
 }
 #else
-/* A = A * translation, by the vector or by its negative */
+/* A *= translation, by the vector or by its negative */
 void mathutil_mtxA_translate_xyz(f32 x, f32 y, f32 z) { host_translate(MTXA, x, y, z); }
 void mathutil_mtxA_translate_neg_xyz(f32 x, f32 y, f32 z) { host_translate(MTXA, -x, -y, -z); }
 void mathutil_mtxA_translate(void *vec) { const f32 *v = vec; host_translate(MTXA, v[0], v[1], v[2]); }
@@ -1847,7 +1847,7 @@ apply_scale:
     blr
 }
 #else
-/* A = A * scale */
+/* A *= scale */
 void mathutil_mtxA_scale_xyz(f32 x, f32 y, f32 z) {
     s32 i;
 
@@ -2046,7 +2046,7 @@ entry mathutil_mtxA_rotate_x_s_c
     blr
 }
 #else
-/* Columns i and j of A turned by an angle: A = A * rotation */
+/* Columns i and j of A turned by an angle: A *= rotation */
 static void host_turn(s32 i, s32 j, f32 s, f32 c) {
     s32 r;
 

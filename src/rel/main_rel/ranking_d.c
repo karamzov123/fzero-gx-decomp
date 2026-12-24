@@ -1,3 +1,4 @@
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
@@ -92,13 +93,13 @@ int bitmap_cache_load(int id) {
     int value;
     BitmapCache *entry;
 
-    index = ((id >> 8) & 0xffff);
+    index = (id >> 8) & 0xffff;
     if (bitmap_cache_of_ctgr[index] != 0) {
         entry = &bitmap_caches[bitmap_cache_of_ctgr[index]];
         count = entry->head;
         count = entry->tail - count + 1;
         if (count < 0) {
-            count = count + 0x10;
+            count += 0x10;
         }
 
         if (bitmap_records[index].loaded != 0) {
@@ -187,17 +188,6 @@ s16 bitmap_cache_touch(s16 value, BitmapCache *entry) {
     return start;
 }
 
-struct PasswordFields {
-    u8 pad_0[0x34];
-    u32 time_ms;
-    u8 pad_38[0x1];
-    u8 car;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 course_id;
-    u8 balance;
-};
 extern s16 parts_get_count_of_kind(s16);
 
 void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 balance, u8 course_id, const void *name, u64 player_id, u8 use_ax_car_number) {
@@ -206,40 +196,40 @@ void password_set_data(s32 time_ms, u8 car, u8 body, u8 cockpit, u8 booster, u8 
     mem_util_copy(&password_data, name, 0x10);
 
     for (i = 0; i < 0x10; i += 2) {
-        if (*((u8 *)(&password_data) + i) == 0) {
+        if (password_data.name[i] == 0) {
             s32 j;
             s32 t = i + 1;
             for (j = t; j < 0x10; j++) {
-                *(u8 *)((u8 *)(&password_data) + j) = 0;
+                password_data.name[j] = 0;
             }
             break;
         }
     }
 
-    ((struct PasswordFields *)&password_data)->pad_38[0] = use_ax_car_number;
+    password_data.use_ax_car_number = use_ax_car_number;
     password_data.player_id_low = (u32)player_id;
     password_data.player_id_high = (u32)(player_id >> 32);
-    ((struct PasswordFields *)&password_data)->time_ms = time_ms & 0x3FFFF;
-    ((struct PasswordFields *)&password_data)->car = car;
-    ((struct PasswordFields *)&password_data)->course_id = course_id;
-    ((struct PasswordFields *)&password_data)->balance = (0.0999000967f * balance);
+    password_data.time_ms = time_ms & 0x3FFFF;
+    password_data.car = car;
+    password_data.course_id = course_id;
+    password_data.balance = (0.0999000967f * balance);
 
     if (car >= 0x29U) {
         if (body < parts_get_count_of_kind(0)) {
-            ((struct PasswordFields *)&password_data)->body = body;
+            password_data.body = body;
         } else {
-            ((struct PasswordFields *)&password_data)->body = 0;
+            password_data.body = 0;
         }
         if (cockpit < parts_get_count_of_kind(1)) {
-            ((struct PasswordFields *)&password_data)->cockpit = cockpit;
+            password_data.cockpit = cockpit;
         } else {
-            ((struct PasswordFields *)&password_data)->cockpit = 0;
+            password_data.cockpit = 0;
         }
         if (booster < parts_get_count_of_kind(2)) {
-            ((struct PasswordFields *)&password_data)->booster = booster;
+            password_data.booster = booster;
             return;
         }
-        ((struct PasswordFields *)&password_data)->booster = 0;
+        password_data.booster = 0;
     }
 }
 
@@ -274,7 +264,7 @@ void password_encode(void) {
               ((player_id >> 30) & 1023) + ((player_id >> 40) & 1023) +
               ((player_id >> 50) & 1023) + ((player_id >> 60) & 1023);
         for (i = 0; i < 16; i++) {
-            name_byte = (&password_data.name)[i];
+            name_byte = password_data.name[i];
             checksum += name_byte;
             checksum += name_byte & (((i + 1) * 6505) & 1023);
         }
@@ -288,25 +278,25 @@ void password_encode(void) {
         password_seed_rand(payload & 255);
         roll = rand15();
         scrambled_payload = payload + (((u64)roll * 0x31AFD498DULL) & ~255ULL);
-        DIGIT(password_char0, 100000000000000ULL);
-        DIGIT(password_char5, 10000000000000ULL);
-        DIGIT(password_char10, 1000000000000ULL);
-        password_data.password_char3 = '-';
-        DIGIT(password_char1, 100000000000ULL);
-        DIGIT(password_char6, 10000000000ULL);
-        DIGIT(password_char11, 1000000000ULL);
-        DIGIT(password_char15, 100000000ULL);
-        password_data.password_char8 = '-';
-        DIGIT(password_char2, 10000000ULL);
-        DIGIT(password_char7, 1000000ULL);
-        DIGIT(password_char12, 100000ULL);
-        DIGIT(password_char16, 10000ULL);
-        password_data.password_char13 = '-';
-        DIGIT(password_char4, 1000ULL);
-        DIGIT(password_char9, 100ULL);
-        DIGIT(password_char14, 10ULL);
-        password_data.password_char17 = scrambled_payload % 10 + '0';
-        password_data.password_char18 = 0;
+        DIGIT(password[0], 100000000000000ULL);
+        DIGIT(password[5], 10000000000000ULL);
+        DIGIT(password[10], 1000000000000ULL);
+        password_data.password[3] = '-';
+        DIGIT(password[1], 100000000000ULL);
+        DIGIT(password[6], 10000000000ULL);
+        DIGIT(password[11], 1000000000ULL);
+        DIGIT(password[15], 100000000ULL);
+        password_data.password[8] = '-';
+        DIGIT(password[2], 10000000ULL);
+        DIGIT(password[7], 1000000ULL);
+        DIGIT(password[12], 100000ULL);
+        DIGIT(password[16], 10000ULL);
+        password_data.password[13] = '-';
+        DIGIT(password[4], 1000ULL);
+        DIGIT(password[9], 100ULL);
+        DIGIT(password[14], 10ULL);
+        password_data.password[17] = scrambled_payload % 10 + '0';
+        password_data.password[18] = 0;
     } else if (ax_car_number != 0) {
         player_id = password_data.player_id_high;
         player_id <<= 32;
@@ -316,7 +306,7 @@ void password_encode(void) {
               ((player_id >> 30) & 1023) + ((player_id >> 40) & 1023) +
               ((player_id >> 50) & 1023) + ((player_id >> 60) & 1023);
         for (i = 0; i < 16; i++) {
-            name_byte = (&password_data.name)[i];
+            name_byte = password_data.name[i];
             checksum += name_byte;
             checksum += name_byte & (((i + 1) * 6505) & 1023);
         }
@@ -330,20 +320,20 @@ void password_encode(void) {
         password_seed_rand(payload & 255);
         roll = rand15();
         scrambled_payload = payload + (((u64)roll * 0xE90EDULL) & ~255ULL);
-        DIGIT(password_char0, 10000000000ULL);
-        DIGIT(password_char4, 1000000000ULL);
-        DIGIT(password_char7, 100000000ULL);
-        password_data.password_char3 = '-';
-        DIGIT(password_char1, 10000000ULL);
-        DIGIT(password_char5, 1000000ULL);
-        DIGIT(password_char9, 100000ULL);
-        DIGIT(password_char11, 10000ULL);
-        password_data.password_char8 = '-';
-        DIGIT(password_char2, 1000ULL);
-        DIGIT(password_char6, 100ULL);
-        DIGIT(password_char10, 10ULL);
-        password_data.password_char12 = scrambled_payload % 10 + '0';
-        password_data.password_char13 = 0;
+        DIGIT(password[0], 10000000000ULL);
+        DIGIT(password[4], 1000000000ULL);
+        DIGIT(password[7], 100000000ULL);
+        password_data.password[3] = '-';
+        DIGIT(password[1], 10000000ULL);
+        DIGIT(password[5], 1000000ULL);
+        DIGIT(password[9], 100000ULL);
+        DIGIT(password[11], 10000ULL);
+        password_data.password[8] = '-';
+        DIGIT(password[2], 1000ULL);
+        DIGIT(password[6], 100ULL);
+        DIGIT(password[10], 10ULL);
+        password_data.password[12] = scrambled_payload % 10 + '0';
+        password_data.password[13] = 0;
     } else {
         player_id = password_data.player_id_high;
         player_id <<= 32;
@@ -353,7 +343,7 @@ void password_encode(void) {
               ((player_id >> 30) & 1023) + ((player_id >> 40) & 1023) +
               ((player_id >> 50) & 1023) + ((player_id >> 60) & 1023);
         for (i = 0; i < 16; i++) {
-            name_byte = (&password_data.name)[i];
+            name_byte = password_data.name[i];
             checksum += name_byte;
             checksum += name_byte & (((i + 1) * 6505) & 1023);
         }
@@ -368,26 +358,26 @@ void password_encode(void) {
         password_seed_rand(payload & 255);
         roll = rand15();
         scrambled_payload = payload + (((u64)roll * 0xD1A94AULL) & ~255ULL);
-        DIGIT(password_char0, 100000000000ULL);
-        DIGIT(password_char3, 10000000000ULL);
-        DIGIT(password_char7, 1000000000ULL);
-        DIGIT(password_char11, 100000000ULL);
-        password_data.password_char4 = '-';
-        DIGIT(password_char1, 10000000ULL);
-        DIGIT(password_char5, 1000000ULL);
-        DIGIT(password_char8, 100000ULL);
-        DIGIT(password_char12, 10000ULL);
-        password_data.password_char9 = '-';
-        DIGIT(password_char2, 1000ULL);
-        DIGIT(password_char6, 100ULL);
-        DIGIT(password_char10, 10ULL);
-        password_data.password_char13 = scrambled_payload % 10 + '0';
-        password_data.password_char14 = 0;
+        DIGIT(password[0], 100000000000ULL);
+        DIGIT(password[3], 10000000000ULL);
+        DIGIT(password[7], 1000000000ULL);
+        DIGIT(password[11], 100000000ULL);
+        password_data.password[4] = '-';
+        DIGIT(password[1], 10000000ULL);
+        DIGIT(password[5], 1000000ULL);
+        DIGIT(password[8], 100000ULL);
+        DIGIT(password[12], 10000ULL);
+        password_data.password[9] = '-';
+        DIGIT(password[2], 1000ULL);
+        DIGIT(password[6], 100ULL);
+        DIGIT(password[10], 10ULL);
+        password_data.password[13] = scrambled_payload % 10 + '0';
+        password_data.password[14] = 0;
     }
 }
 
 u8 *password_get_string(void) {
-    return &password_data.password_char0;
+    return password_data.password;
 }
 
 extern u32 password_get_console_hash(void);
@@ -400,8 +390,7 @@ static inline u64 password_make_raw_player_id(void) {
     u8 name_byte = memcard_game_data.name[1];
     u64 id_high = timestamp_or_hash & 0x3FFFFFFULL;
     id_high += (u64)(name_byte & 0x3F) << 26;
-    timestamp_or_hash = password_get_console_hash();
-    return (id_high << 32) + timestamp_or_hash;
+    return (id_high << 32) + password_get_console_hash();
 }
 
 u64 password_make_player_id(void) {
@@ -430,37 +419,37 @@ u64 password_make_player_id(void) {
             }
         }
     }
-    password_data.player_id_char0 = 0x30 + (player_id / 1ULL) % 10;
-    password_data.player_id_char1 = 0x30 + (player_id / 10ULL) % 10;
-    password_data.player_id_char2 = 0x30 + (player_id / 100ULL) % 10;
-    password_data.player_id_char3 = 0x30 + (player_id / 1000ULL) % 10;
-    password_data.player_id_char4 = 45;
-    password_data.player_id_char5 = 0x30 + (player_id / 10000ULL) % 10;
-    password_data.player_id_char6 = 0x30 + (player_id / 100000ULL) % 10;
-    password_data.player_id_char7 = 0x30 + (player_id / 1000000ULL) % 10;
-    password_data.player_id_char8 = 0x30 + (player_id / 10000000ULL) % 10;
-    password_data.player_id_char9 = 45;
-    password_data.player_id_char10 = 0x30 + (player_id / 100000000ULL) % 10;
-    password_data.player_id_char11 = 0x30 + (player_id / 1000000000ULL) % 10;
-    password_data.player_id_char12 = 0x30 + (player_id / 10000000000ULL) % 10;
-    password_data.player_id_char13 = 0x30 + (player_id / 100000000000ULL) % 10;
-    password_data.player_id_char14 = 45;
-    password_data.player_id_char15 = 0x30 + (player_id / 1000000000000ULL) % 10;
-    password_data.player_id_char16 = 0x30 + (player_id / 10000000000000ULL) % 10;
-    password_data.player_id_char17 = 0x30 + (player_id / 100000000000000ULL) % 10;
-    password_data.player_id_char18 = 0x30 + (player_id / 1000000000000000ULL) % 10;
-    password_data.player_id_char19 = 45;
-    password_data.player_id_char20 = 0x30 + (player_id / 10000000000000000ULL) % 10;
-    password_data.player_id_char21 = 0x30 + (player_id / 100000000000000000ULL) % 10;
-    password_data.player_id_char22 = 0x30 + (player_id / 1000000000000000000ULL) % 10;
-    password_data.player_id_char23 = 0x30 + (player_id / 10000000000000000000ULL) % 10;
+    password_data.player_id_text[0] = 0x30 + (player_id / 1ULL) % 10;
+    password_data.player_id_text[1] = 0x30 + (player_id / 10ULL) % 10;
+    password_data.player_id_text[2] = 0x30 + (player_id / 100ULL) % 10;
+    password_data.player_id_text[3] = 0x30 + (player_id / 1000ULL) % 10;
+    password_data.player_id_text[4] = 45;
+    password_data.player_id_text[5] = 0x30 + (player_id / 10000ULL) % 10;
+    password_data.player_id_text[6] = 0x30 + (player_id / 100000ULL) % 10;
+    password_data.player_id_text[7] = 0x30 + (player_id / 1000000ULL) % 10;
+    password_data.player_id_text[8] = 0x30 + (player_id / 10000000ULL) % 10;
+    password_data.player_id_text[9] = 45;
+    password_data.player_id_text[10] = 0x30 + (player_id / 100000000ULL) % 10;
+    password_data.player_id_text[11] = 0x30 + (player_id / 1000000000ULL) % 10;
+    password_data.player_id_text[12] = 0x30 + (player_id / 10000000000ULL) % 10;
+    password_data.player_id_text[13] = 0x30 + (player_id / 100000000000ULL) % 10;
+    password_data.player_id_text[14] = 45;
+    password_data.player_id_text[15] = 0x30 + (player_id / 1000000000000ULL) % 10;
+    password_data.player_id_text[16] = 0x30 + (player_id / 10000000000000ULL) % 10;
+    password_data.player_id_text[17] = 0x30 + (player_id / 100000000000000ULL) % 10;
+    password_data.player_id_text[18] = 0x30 + (player_id / 1000000000000000ULL) % 10;
+    password_data.player_id_text[19] = 45;
+    password_data.player_id_text[20] = 0x30 + (player_id / 10000000000000000ULL) % 10;
+    password_data.player_id_text[21] = 0x30 + (player_id / 100000000000000000ULL) % 10;
+    password_data.player_id_text[22] = 0x30 + (player_id / 1000000000000000000ULL) % 10;
+    password_data.player_id_text[23] = 0x30 + (player_id / 10000000000000000000ULL) % 10;
     password_set_rand_seed((u32)(player_id % 1000) ^ 0xCAE87FB5);
     rand_a = rand15();
     rand_b = rand15();
     rand_c = rand15();
     digit_key = (u64)rand_c * ((u64)rand_b * (u64)rand_a);
     for (i = 5; i < 24; i += 1) {
-        digit = &password_data.player_id_char0 + i;
+        digit = &password_data.player_id_text[i];
         if (*digit != 45) {
             *digit += digit_key % 10;
             if (*digit > 57) {
@@ -469,7 +458,7 @@ u64 password_make_player_id(void) {
             digit_key /= 10;
         }
     }
-    password_data.player_id_char24 = 0;
+    password_data.player_id_text[24] = 0;
     return player_id;
 }
 
@@ -486,7 +475,7 @@ u8 password_get_booster(void) {
 }
 
 u8 *password_get_player_id_string(void) {
-    return &password_data.player_id_char0;
+    return password_data.player_id_text;
 }
 
 void bg_win_gx_load(void) {
@@ -531,19 +520,18 @@ const u16 ranking_prize_parts[6][3] __attribute__((aligned(4))) = {
 
 void bg_win_gx_init(void) {
     Vec3 *src = (Vec3 *)bg_win_gx_cleared_work;
-    BgWinGxWork *obj = (BgWinGxWork *)current_background.work;
-    Vec3 *dst = obj->positions;
+    BgWinGxWork *obj = current_background.work;
 
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    obj->bg_count = 0;
+    obj->positions[0] = src[0];
+    obj->positions[1] = src[1];
+    obj->positions[2] = src[2];
+    obj->positions[3] = src[3];
+    obj->positions[4] = src[4];
+    obj->podium_count = 0;
     obj->ground_count = 0;
     obj->podium_spot_count = 0;
     background_init_common();
-    obj->placed_object_index = -1;
+    obj->placed_object = -1;
 }
 
 void bg_win_gx_start(void) {
@@ -569,19 +557,16 @@ void bg_win_gx_hide_all(void) {
     s16 i;
     CourseObject *entry;
 
-    i = 0;
     entry = stcoli_data->objects;
-    while (i < stcoli_data->object_count) {
+    for (i = 0; i < stcoli_data->object_count; i++, entry++) {
         entry->flags |= 0x80000000u;
-        i++;
-        entry++;
     }
 }
 
 // Show the ground objects.
 void bg_win_gx_show_ground(void) {
     s16 i;
-    BgWinGxWork *obj = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
     for (i = 0; i < obj->ground_count; i++) {
         obj->ground_objects[i]->flags &= 0x7fffffff;
@@ -590,50 +575,50 @@ void bg_win_gx_show_ground(void) {
 
 void bg_win_gx_show_podium(void) {
     s16 i;
-    BgWinGxWork *obj = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->bg_count; i++) {
+    for (i = 0; i < obj->podium_count; i++) {
         obj->podium_objects[i]->flags &= 0x7fffffff;
     }
 }
 
 void bg_win_gx_hide_podium(void) {
     s16 i;
-    BgWinGxWork *obj = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
-    for (i = 0; i < obj->bg_count; i++) {
+    for (i = 0; i < obj->podium_count; i++) {
         obj->podium_objects[i]->flags |= 0x80000000u;
     }
 }
 
 void bg_win_gx_hide_podium_spot(void) {
     s16 i;
-    BgWinGxWork *obj = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *obj = current_background.work;
 
     for (i = 0; i < obj->podium_spot_count; i++) {
         obj->podium_spot_objects[i]->flags |= 0x80000000u;
     }
 }
 
-u32 bg_win_gx_register_model(s32 kind, void **value) {
+u32 bg_win_gx_register_model(s32 kind, AvModel **value) {
     BgWinGxWork *obj;
 
     obj = (BgWinGxWork *)current_background.work;
     switch (kind) {
     case 3:
-        obj->logo_models[0] = *value;
+        obj->models[0] = *value;
         break;
     case 1:
-        obj->logo_models[3] = *value;
+        obj->models[3] = *value;
         break;
     case 2:
-        obj->logo_models[4] = *value;
+        obj->models[4] = *value;
         break;
     case 4:
-        obj->logo_models[1] = *value;
+        obj->models[1] = *value;
         break;
     case 0:
-        obj->logo_models[2] = *value;
+        obj->models[2] = *value;
         break;
     default:
         break;

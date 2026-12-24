@@ -43,7 +43,7 @@ void bg_tow_load(void) {
 
 // Init handler: sets up the windows and the search lights.
 void bg_tow_init(void) {
-    BgTowWork *work = (BgTowWork *)current_background.work;
+    BgTowWork *work = current_background.work;
 
     bg_tow_init_windows(work);
     bg_tow_init_search(work);
@@ -66,7 +66,7 @@ void bg_tow_update(void) {
     int count;
     int i;
 
-    work = (BgTowWork *)current_background.work;
+    work = current_background.work;
     background_get_view_count_mask();
     background_update_common();
     count = camera_get_view_count();
@@ -83,7 +83,7 @@ void bg_tow_exit(void) {
 
 // Draw handler.
 void bg_tow_draw(void) {
-    BgTowWork *work = (BgTowWork *)current_background.work;
+    BgTowWork *work = current_background.work;
 
     bg_tow_draw_windows(work);
     bg_tow_draw_search(work);
@@ -235,9 +235,9 @@ void bg_tow_update_search(BgTowWork *work) {
         len = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
         if (len > max_step) {
             s = max_step / len;
-            d.x = d.x * s;
-            d.y = d.y * s;
-            d.z = d.z * s;
+            d.x *= s;
+            d.y *= s;
+            d.z *= s;
         }
         psvec_add(&search->pos[i].x, &d.x, &search->pos[i].x);
     }
@@ -306,7 +306,7 @@ void bg_tow_draw_search_parts(BgTowWork *work, const BgTowVec *offset, void *rot
 }
 
 u32 bg_tow_register_model(s32 kind, void **source) {
-    BgTowWork *work = (BgTowWork *)current_background.work;
+    BgTowWork *work = current_background.work;
 
     switch (kind) {
     case 0:
@@ -320,7 +320,7 @@ u32 bg_tow_register_model(s32 kind, void **source) {
 }
 
 s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
-    BgTowWork *work = (BgTowWork *)current_background.work;
+    BgTowWork *work = current_background.work;
     BgTowSearch *search;
 
     switch (kind) {

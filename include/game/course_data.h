@@ -29,32 +29,24 @@ typedef struct CourseCheckpoint {
     /* 0x4E */ u8 pad_4E[2];
 } CourseCheckpoint;
 
-/* Scale, rotation and position curves of a track node: the number of keys of each, then the keys. */
+/* Index of a curve in CourseTrackCurves. */
+enum {
+    TRACK_SCALE_X, TRACK_SCALE_Y, TRACK_SCALE_Z,
+    TRACK_ROT_X, TRACK_ROT_Y, TRACK_ROT_Z,
+    TRACK_POS_X, TRACK_POS_Y, TRACK_POS_Z,
+    TRACK_CURVE_COUNT
+};
+
+/* Scale, rotation and position curves of a track node, three of each. */
 typedef struct CourseTrackCurves {
-    /* 0x00 */ s32 scale_x_key_count;
-    /* 0x04 */ s32 scale_y_key_count;
-    /* 0x08 */ s32 scale_z_key_count;
-    /* 0x0C */ s32 rot_x_key_count;
-    /* 0x10 */ s32 rot_y_key_count;
-    /* 0x14 */ s32 rot_z_key_count;
-    /* 0x18 */ s32 pos_x_key_count;
-    /* 0x1C */ s32 pos_y_key_count;
-    /* 0x20 */ s32 pos_z_key_count;
-    /* 0x24 */ BackgroundCurveKey *scale_x_keys;
-    /* 0x28 */ BackgroundCurveKey *scale_y_keys;
-    /* 0x2C */ BackgroundCurveKey *scale_z_keys;
-    /* 0x30 */ BackgroundCurveKey *rot_x_keys;
-    /* 0x34 */ BackgroundCurveKey *rot_y_keys;
-    /* 0x38 */ BackgroundCurveKey *rot_z_keys;
-    /* 0x3C */ BackgroundCurveKey *pos_x_keys;
-    /* 0x40 */ BackgroundCurveKey *pos_y_keys;
-    /* 0x44 */ BackgroundCurveKey *pos_z_keys;
+    /* 0x00 */ s32 counts[9];
+    /* 0x24 */ BackgroundCurveKey *keys[9];
 } CourseTrackCurves;
 
-/* Where the side walls stand when they are apart from the road. */
+/* Where the walls of a flat road stand. */
 typedef struct CourseWallFrame {
-    /* 0x00 */ f32 mtx[3][4];
-    /* 0x30 */ f32 width;
+    f32 mtx[3][4];
+    f32 width;
 } CourseWallFrame;
 
 /* A node of the tree that describes the surface of a segment (0x50 bytes). */
@@ -68,7 +60,7 @@ typedef struct CourseTrackNode {
     /* 0x20 */ Vec3 rot;
     /* 0x2C */ Vec3 pos;
     /* 0x38 */ u32 draw_area_flags;
-    /* 0x3C */ f32 right_height; /* of the side walls */
+    /* 0x3C */ f32 right_height; /* of the walls beside the road */
     /* 0x40 */ f32 left_height;
     /* 0x44 */ u8 pad_44[8];
     /* 0x4C */ s32 branch;

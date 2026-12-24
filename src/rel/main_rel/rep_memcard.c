@@ -52,7 +52,7 @@ extern u8 game_progress_is_subtitles_on(void);
 extern void bitmap_cache_open(s32 index, s32 flag);
 extern void bitmap_cache_close(s32 index);
 
-void RepMemcardEvent(void);
+void RepMemcardEvent(void *context);
 void rep_memcard_state_init(void);
 void rep_memcard_state_wait(void);
 void rep_memcard_state_action_init(void);
@@ -92,7 +92,7 @@ void rep_memcard_init(TaskManager *event_manager) {
     rep_memcard_event_manager = event_manager;
     rep_memcard_event_id = -1;
     event_set_manager(event_manager);
-    rep_memcard_event_id = event_set("RepMemcardEvent", (TaskCallback)RepMemcardEvent, 0, 18);
+    rep_memcard_event_id = event_set("RepMemcardEvent", RepMemcardEvent, 0, 18);
     rep_memcard_prev_state = -1;
     rep_memcard_state = -1;
     rep_memcard_next_state = -1;
@@ -103,7 +103,7 @@ void rep_memcard_init(TaskManager *event_manager) {
     memcard_init_file_lists();
 }
 
-void RepMemcardEvent(void) {
+void RepMemcardEvent(void *context) {
     if (rep_memcard_next_state >= 0) {
         rep_memcard_prev_state = rep_memcard_state;
         rep_memcard_state = rep_memcard_next_state;
@@ -201,10 +201,10 @@ void rep_memcard_state_action(void) {
         }
         if ((s32)rep_memcard_menu.size != 0) {
             buf = alloc_zeroed_from_heap(__OSCurrHeap, rep_memcard_menu.size, "rep_memcard.c", 0xdf);
-            mem_util_copy(buf, (void *)rep_memcard_menu.buffer, rep_memcard_menu.size);
+            mem_util_copy(buf, rep_memcard_menu.buffer, rep_memcard_menu.size);
             memcard_free_file_lists();
             if (rep_memcard_menu.buffer != 0) {
-                alloc_free_to_heap(__OSCurrHeap, (void *)rep_memcard_menu.buffer, "rep_memcard.c", 0xe9);
+                alloc_free_to_heap(__OSCurrHeap, rep_memcard_menu.buffer, "rep_memcard.c", 0xe9);
                 rep_memcard_menu.buffer = 0;
             }
             rep_memcard_data = alloc_zeroed_from_heap(__OSCurrHeap, rep_memcard_menu.size, "rep_memcard.c", 0xee);
@@ -478,7 +478,7 @@ u8 *subtitle_read_command(u8 *text) {
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
-        value = value - obj->frame;
+        value -= obj->frame;
         if (value >= 0) {
             obj->wait = value;
         } else {

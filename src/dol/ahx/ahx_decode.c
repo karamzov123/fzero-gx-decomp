@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
@@ -79,8 +80,7 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, s32 *allocation, 
         channel_alloc = alloc_column;
         channel_scale = scale_column;
         channel_samples = sample_column;
-        channel = 0;
-        while (channel < (subband < stereo_bound ? channel_count : 1)) {
+        for (channel = 0; channel < (subband < stereo_bound ? channel_count : 1); channel++) {
             alloc_index = *channel_alloc;
             if (alloc_index != 0) {
                 quantizer = &(*subband_table)[alloc_index];
@@ -157,7 +157,6 @@ void AhxDecoderReadSamples(AhxBits *bits, AhxStreamInfo *info, s32 *allocation, 
             channel_alloc += 32;
             channel_scale += 96;
             channel_samples += 96;
-            channel++;
         }
         alloc_column++;
         scale_column++;
@@ -483,7 +482,7 @@ AhxDecoder *AhxDecoderCreate(AhxDecoder *obj, u32 size) {
         return 0;
     }
 
-    entry->samples = (f32 *)(((uintptr_t)entry->sample_buffer + 0x1F) & ~31);
+    entry->samples = (f32 *)OSRoundUp32B(entry->sample_buffer);
     if ((uintptr_t)entry->samples & 0x1f) {
         for (;;) {
         }
@@ -580,9 +579,8 @@ s32 AhxDecoderParseStreamHeader(u8 *data, u32 length, u32 *header_size, AhxHeade
         dst += 0x14;
     }
     size -= header->loop_count * 20;
-    i = 0;
     dst = (u8 *)header;
-    while (i < (s8)header->channel_count) {
+    for (i = 0; i < (s8)header->channel_count; i++) {
         if (size < 12) {
             return 0;
         }
@@ -609,7 +607,6 @@ s32 AhxDecoderParseStreamHeader(u8 *data, u32 length, u32 *header_size, AhxHeade
         src += 12;
         size -= 12;
         dst += 12;
-        i++;
     }
     return 0;
 }

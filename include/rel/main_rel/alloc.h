@@ -2,7 +2,7 @@
 #define REL_MAIN_REL_ALLOC_H
 
 #include "types.h"
-#include "game/camera.h"
+#include "game/game_camera.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
 

@@ -241,7 +241,7 @@ s32 CARDCheckExAsync(s32 chan, s32 *xferBytes, CARDCallback callback) {
         }
         for (iBlock = ent->startBlock, cBlock = 0; iBlock != 0xFFFF && cBlock < ent->length;
              iBlock = card->currentFat[iBlock], ++cBlock) {
-            if (!(5 <= (iBlock) && (iBlock) < (card)->cBlock) || 1 < ++map[iBlock]) {
+            if (!(5 <= iBlock && (iBlock) < (card)->cBlock) || 1 < ++map[iBlock]) {
                 return __CARDPutControlBlock(card, -6);
             }
         }
@@ -259,7 +259,7 @@ s32 CARDCheckExAsync(s32 chan, s32 *xferBytes, CARDCallback callback) {
                 updateOrphan = 1;
             }
             cFree++;
-        } else if (!(5 <= (nextBlock) && (nextBlock) < (card)->cBlock) && nextBlock != 0xFFFF) {
+        } else if (!(5 <= nextBlock && (nextBlock) < (card)->cBlock) && nextBlock != 0xFFFF) {
             return __CARDPutControlBlock(card, -6);
         }
     }

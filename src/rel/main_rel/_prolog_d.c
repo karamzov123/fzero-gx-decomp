@@ -181,7 +181,7 @@ void event_exec(void) {
                 if (((flags == 0) || ((u8)(flags & task->mask) != 0)) && (func != NULL)) {
                     timer_slot_start(5U);
                     func(task->arg);
-                    task->time = task->time + timer_slot_elapsed_us(5);
+                    task->time += timer_slot_elapsed_us(5);
                 }
                 event_manager = manager;
                 event_running_manager = manager;

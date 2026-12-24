@@ -1,4 +1,4 @@
-#include "game/camera.h"
+#include "game/game_camera.h"
 #include "minmax.h"
 #include "game/rob_motion.h"
 #include "game/machine_parameters.h"
@@ -56,11 +56,10 @@ extern s16 sels_get_chara_car(u32);
 
 /* sprite tint, copied as one word into a packet's color */
 
-typedef Vec3 PPVec;
+#include "game/pilotpoint/pilotpoint_types.h"
 
-/* camera eye and target */
 
-extern void mathutil_mtxA_from_view_look_at_roll(PPVec *, PPVec *, s16);
+extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void CalcSingleLight(LightDef *);
 extern void parts_set_color_record(void *);
 extern void mathutil_mtxA_rotate_x(s32);
@@ -75,7 +74,7 @@ extern void light_init_buf(void *);
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void event_exit(void);
-extern void LightMain(void *);
+extern void LightMain(void *context);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
 extern void bitmap_create_heap(int);
@@ -88,17 +87,13 @@ extern void screen_fade_set_alpha(f32);
 extern void game_get_race_state(RaceState *);
 extern void sels_set_time_limit(s32 value);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
-typedef struct PPCardSerial {
-    u32 serial_high;
-    u32 serial_low;
-} PPCardSerial;
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
 extern void font_printf_fit_width(f32, const char *, ...);
-extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
+extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_draw_buffer(void);
-extern s32 memcard_get_game_card_serial(PPCardSerial *);
+extern int memcard_get_game_card_serial(s64 *serial);
 
 extern s32 ranking_get_new_record_index(void);
 extern s32 ghost_get_result(void);
@@ -106,25 +101,8 @@ extern s32 ghost_get_staff_result(void);
 extern u8 pilotpoint_get_player_index(void);
 extern void pilotpoint_result_noop(void);
 
-/* one reward entry of .data 0x2AB4: a part id and its flags */
-typedef struct PPOffer {
-    s16 id;
-    u32 flags;
-} PPOffer;
 
-/* the rewards of this visit (.bss 0x110) */
-typedef struct PPExchange {
-    u32 flags;
-    s16 cursor;
-    s16 return_cursor;
-    PPOffer offers[8];
-    u32 flash_start_frame;
-    u32 flash_time;
-} PPExchange;
 
-typedef struct PPPilotModels {
-    Rob robs[3];
-} PPPilotModels;
 
 /* Lap-rank sprite of one score category: name table, position and scale. */
 typedef struct PPScoreSprite {
@@ -173,10 +151,6 @@ extern void sels_set_default_part_colors(s16, s16);
 
 #include "game/part_info.h"
 
-/* a scissor rectangle for a sprite's vertex callback */
-typedef struct PPRect {
-    s16 x, y, w, h;
-} PPRect;
 
 extern char *parts_get_name(s16, char *, s16);
 extern s16 parts_get_kind(s16);
@@ -646,14 +620,14 @@ void pilotpoint_prepare_main(void) {
     packet = sprite_default_packet;
     label_x = 167.0f;
     label_y = 38.0f;
-    packet.image = 0x10000 - 28155;
+    packet.image = 0x9205;
     packet.x = label_x;
     packet.y = label_y;
     packet.z = 90.0f;
     packet.flags = 10;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 25045;
+    packet.image = 0x9E2B;
     packet.flags = 10;
     pilotpoint_prepare_frame_height += pilotpoint_prepare_frame_height_step;
     if (pilotpoint_prepare_frame_height > 190) {
@@ -1343,9 +1317,8 @@ void pilotpoint_result_point_main(void) {
         if (pilotpoint_points_reached != 0) {
             mode_next_submode = SMD_PP_GARAGE;
         } else {
-            PPCardSerial result;
-            result.serial_low = 0;
-            result.serial_high = 0;
+            s64 result;
+            result = 0;
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&result) != 0) {
                 mode_next_submode = SMD_PP_MACHINE_GET;
                 sound_fade_flags |= 0x28;
@@ -1613,26 +1586,26 @@ void pilotpoint_load_offer_models(void) {
         n = 0;
         rob_load(elem, sels_get_car_chara_id(machine), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
         event_set_manager(pilotpoint_calc_event_manager);
-        pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+        pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
         rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         for (j = 0; j < sels_get_partner_num(machine); j++) {
             elem = &elem[j] + 1;
             rob_load(elem, sels_get_partner_chara_id(machine, j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
             event_set_manager(pilotpoint_calc_event_manager);
-            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
             rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         }
         for (i = 0; i < pilotpoint_offer_pilot_count; i++) {
             elem = pilotpoint_offer_pilot_models[i].robs;
             rob_load(elem, sels_get_car_chara_id(machines[i]), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
             event_set_manager(pilotpoint_calc_event_manager);
-            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
             rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             for (j = 0; j < sels_get_partner_num(machines[i]); j++) {
                 elem = &pilotpoint_offer_pilot_models[i].robs[j] + 1;
                 rob_load(elem, sels_get_partner_chara_id(machines[i], j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
                 event_set_manager(pilotpoint_calc_event_manager);
-                pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+                pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
                 rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             }
         }
@@ -1728,12 +1701,10 @@ s16 pilotpoint_get_bought_parts(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if ((pilotpoint_exchange.offers[i].flags & 0x8) && (pilotpoint_exchange.offers[i].flags & 0x40)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1745,12 +1716,10 @@ s16 pilotpoint_get_offer_parts(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if (pilotpoint_exchange.offers[i].flags & 0x8) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1763,13 +1732,11 @@ s16 pilotpoint_get_bought_pilots(s16 *out) {
     u32 flags;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1781,12 +1748,10 @@ s16 pilotpoint_get_offer_pilots(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if (pilotpoint_exchange.offers[i].flags & 0x10) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1825,14 +1790,12 @@ Rob *pilotpoint_get_pilot_not_kept(void) {
     s16 i;
 
     result = pilotpoint_offer_pilot_models->robs;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
             result = pilotpoint_current_pilot_models;
             break;
         }
-        i++;
     }
     return result;
 }
@@ -1944,13 +1907,14 @@ u32 pilotpoint_garage_control(void) {
 /* fzgx:end pilotpoint_garage_control */
 
 /* fzgx:begin pilotpoint_offer_part_view_callback */
-s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
-    PPVec *eye;
+s32 pilotpoint_offer_part_view_callback(void *context) {
+    s16 *view_index = context;
+    Vec3 *eye;
     s16 slot;
     s16 kind;
-    PPVec *at;
+    Vec3 *at;
     LightDef light;
-    PPVec rot;
+    Vec3 rot;
     s32 v;
     s32 q;
     f32 sc;
@@ -1964,20 +1928,20 @@ s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
     slot = v - q * pilotpoint_offer_part_set_count + 1;
 
     eye = &pilotpoint_camera.pos;
-    mem_util_set(eye, 0, sizeof(PPVec));
+    mem_util_set(eye, 0, sizeof(Vec3));
     at = &pilotpoint_camera.at;
-    mem_util_set(at, 0, sizeof(PPVec));
+    mem_util_set(at, 0, sizeof(Vec3));
 
     if (kind == 0) {
-        PPVec pos = {0.0f, 5.4117646f, -3.2470589f};
-        mem_util_copy(eye, &pos, sizeof(PPVec));
+        Vec3 pos = {0.0f, 5.4117646f, -3.2470589f};
+        mem_util_copy(eye, &pos, sizeof(Vec3));
     } else {
-        PPVec pos = {0.0f, 5.0f, -3.0f};
-        mem_util_copy(eye, &pos, sizeof(PPVec));
+        Vec3 pos = {0.0f, 5.0f, -3.0f};
+        mem_util_copy(eye, &pos, sizeof(Vec3));
     }
     {
-        PPVec target = {0.0f, 0.0f, 0.0f};
-        mem_util_copy(at, &target, sizeof(PPVec));
+        Vec3 target = {0.0f, 0.0f, 0.0f};
+        mem_util_copy(at, &target, sizeof(Vec3));
     }
     mathutil_mtxA_from_view_look_at_roll(eye, at, 0);
     mathutil_mtxA_to_mtxB();
@@ -1996,7 +1960,7 @@ s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
     ang = game_frame_count % 360;
     mathutil_mtxA_rotate_y(182.04445f * ang);
     {
-        static const PPVec zero = {0.0f, 0.0f, 0.0f};
+        static const Vec3 zero = {0.0f, 0.0f, 0.0f};
         void *cockpit_out = 0;
         void *booster_out = 0;
 
@@ -2019,7 +1983,8 @@ s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
 /* fzgx:end pilotpoint_offer_part_view_callback */
 
 /* fzgx:begin pilotpoint_offer_pilot_view_callback */
-s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
+s32 pilotpoint_offer_pilot_view_callback(void *context) {
+    s16 *pilot_index = context;
     Rob *obj;
     s16 id;
     s32 off;
@@ -2070,7 +2035,7 @@ s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
 /* fzgx:end pilotpoint_offer_pilot_view_callback */
 
 /* fzgx:begin pilotpoint_preview_machine_view_callback */
-s32 pilotpoint_preview_machine_view_callback(void) {
+s32 pilotpoint_preview_machine_view_callback(void *context) {
     LightDef *light_def;
     LightDef light;
     f32 y;
@@ -2082,15 +2047,15 @@ s32 pilotpoint_preview_machine_view_callback(void) {
     s16 b;
     s16 c;
 
-    mem_util_set(&pilotpoint_camera.pos, 0, sizeof(PPVec));
-    mem_util_set(&pilotpoint_camera.at, 0, sizeof(PPVec));
+    mem_util_set(&pilotpoint_camera.pos, 0, sizeof(Vec3));
+    mem_util_set(&pilotpoint_camera.at, 0, sizeof(Vec3));
     {
-        PPVec eye = {0.0f, 10.0f, -5.0f};
-        mem_util_copy(&pilotpoint_camera.pos, &eye, sizeof(PPVec));
+        Vec3 eye = {0.0f, 10.0f, -5.0f};
+        mem_util_copy(&pilotpoint_camera.pos, &eye, sizeof(Vec3));
     }
     {
-        PPVec at = {0.0f, 0.0f, 0.0f};
-        mem_util_copy(&pilotpoint_camera.at, &at, sizeof(PPVec));
+        Vec3 at = {0.0f, 0.0f, 0.0f};
+        mem_util_copy(&pilotpoint_camera.at, &at, sizeof(Vec3));
     }
     mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
@@ -2161,7 +2126,7 @@ static inline Rob *pilotpoint_find_preview_pilot(void) {
     return target;
 }
 
-s32 pilotpoint_preview_pilot_view_callback(void) {
+s32 pilotpoint_preview_pilot_view_callback(void *context) {
     Rob *obj;
     s16 id;
     s32 off;
@@ -2606,7 +2571,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 1) {
                 spr.y += 7.0f;
             }
-            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, (RenderViewCallback)pilotpoint_offer_part_view_callback, &cnt0);
+            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, pilotpoint_offer_part_view_callback, &cnt0);
             spr.y = savedY;
             cnt0++;
         }
@@ -2614,7 +2579,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             spr.x = x + 0x221;
             spr.flags |= 0x4000000;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
-            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, (RenderViewCallback)pilotpoint_offer_pilot_view_callback, &cnt1);
+            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, pilotpoint_offer_pilot_view_callback, &cnt1);
             cnt1++;
         }
         if (i == pilotpoint_exchange.cursor) {
@@ -2712,7 +2677,7 @@ void pilotpoint_draw_pilot_view(void) {
     s.scale_y = 0.75f;
     s.scale_x = 0.75f;
     s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_preview_pilot_scissor;
-    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, (RenderViewCallback)pilotpoint_preview_pilot_view_callback, NULL);
+    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, pilotpoint_preview_pilot_view_callback, NULL);
 
     {
     GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
@@ -2998,7 +2963,7 @@ static void pilotpoint_draw_machine_view(void) {
     s.y = 332.0f;
     s.z = 40.0f;
     s.flags = 10;
-    render_view_draw_as_sprite(pilotpoint_machine_view, &s, (RenderViewCallback)pilotpoint_preview_machine_view_callback, NULL);
+    render_view_draw_as_sprite(pilotpoint_machine_view, &s, pilotpoint_preview_machine_view_callback, NULL);
 
     {
     static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
@@ -3045,7 +3010,7 @@ static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 
     }
 }
 
-void pilotpoint_garage_disp(void) {
+void pilotpoint_garage_disp(void *context) {
     f32 text_alpha;
     f32 box_scale;
     f32 text_scale;
@@ -3133,7 +3098,7 @@ void pilotpoint_garage_init(void) {
     pilotpoint_load_offer_models();
     sels_set_time_limit(2400);
     event_set_manager(pilotpoint_disp_event_manager);
-    pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", (TaskCallback)pilotpoint_garage_disp, 0, 8);
+    pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", pilotpoint_garage_disp, 0, 8);
     pilotpoint_next_submode = -1;
     sound_bgm_play(sound_streams->bgm, 15);
     pilotpoint_garage_intro_shown = 1;
@@ -3147,7 +3112,7 @@ void pilotpoint_garage_main(void) {
     s32 result;
     s32 t;
     s16 i;
-    PPCardSerial local;
+    s64 local;
 
     pilotpoint_garage_intro_timer++;
     if (game_mode_frame_count < 30) {
@@ -3183,8 +3148,7 @@ void pilotpoint_garage_main(void) {
             mode_next_submode = pilotpoint_next_submode;
             pilotpoint_next_submode = -1;
         } else if ((s16)pilotpoint_garage_control() != 0 || sels_is_time_over() != 0) {
-            local.serial_low = 0;
-            local.serial_high = 0;
+            local = 0;
             for (i = 0; i < 8u; i++) {
                 if (pilotpoint_exchange.offers[i].flags & 4) {
                     pilotpoint_exchange.cursor = i;
@@ -3364,7 +3328,7 @@ void pilotpoint_machine_get_init(void) {
     pilotpoint_rewards[(s16)n].kind = 1;
     pilotpoint_rewards[(s16)n].id = OSGetTick() % 10 + 0x1F;
     pilotpoint_rewards[(s16)n].image = pilotpoint_reward_kind1_images[pilotpoint_rewards[(s16)n].id - 0x1F];
-    n = n + 1;
+    n += 1;
 
     n += pilotpoint_add_part_rewards(n, 2, 0);
     n += pilotpoint_add_part_rewards(n, 3, 1);
@@ -3564,7 +3528,7 @@ void pilotpoint_machine_get_main(void) {
     }
     if (KIND == -1 || pp_skip != 0) {
         if (pp_fade > 0.1f) {
-            PPVec eye = {0.02f, -8.8f, -60.0f};
+            Vec3 eye = {0.02f, -8.8f, -60.0f};
             u8 n;
 
             pp_fade -= 0.06f;
@@ -3578,7 +3542,7 @@ void pilotpoint_machine_get_main(void) {
     }
     if (pp_closed != 0) {
         LightDef light;
-        PPVec eye;
+        Vec3 eye;
 
         pkt = sprite_default_packet;
         light = light_menu_def;
@@ -3825,7 +3789,7 @@ extern void sync_game_progress_save(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
 extern s32 memcard_has_succeeded(void);
-void pilotpoint_memcard_disp(void);
+void pilotpoint_memcard_disp(void *context);
 
 
 void pilotpoint_machine_get_exit(void) {
@@ -3844,7 +3808,7 @@ void pilotpoint_memcard_init(void) {
     bitmap_load(151);
     sels_set_time_limit(4800);
     event_set_manager(pilotpoint_disp_event_manager);
-    pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", (TaskCallback)pilotpoint_memcard_disp, 0, 8);
+    pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", pilotpoint_memcard_disp, 0, 8);
 }
 /* fzgx:end pilotpoint_memcard_init */
 
@@ -3911,7 +3875,7 @@ const GXColor pilotpoint_unused_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 
 #define MSG2(i) pilotpoint_memcard_texts[i][main_language]
 
-void pilotpoint_memcard_disp(void) {
+void pilotpoint_memcard_disp(void *context) {
     char *msg;
     s32 result;
 
@@ -4146,16 +4110,6 @@ void pilotpoint_memcard_disp(void) {
 }
 /* fzgx:end pilotpoint_memcard_disp */
 
-/* fzgx:begin pilotpoint_password_init */
-typedef struct PPRecord {
-    u8 minutes;
-    u8 seconds;
-    u16 milliseconds;
-    u8 car;
-    u8 pad_5[0x3];
-    u8 balance;
-    u8 pad_9[0x15];
-} PPRecord;
 
 extern u8 ax_get_course_index(u8);
 extern void ax_get_dummy_course_record(u8, PPRecord *);
@@ -4389,7 +4343,8 @@ void pilotpoint_gameover_main(void) {
     s32 dx;
     s32 dy;
     f32 t;
-    f32 y_or_alpha;
+    f32 y;
+    f32 alpha;
     FontDrawPacket pkt;
 
     dx = -5.0f + 10.0f * (rand15() / 32767.0f);
@@ -4411,13 +4366,13 @@ void pilotpoint_gameover_main(void) {
         pkt.image = 0x9208;
         pkt.x = 320.0f;
         pkt.flags = 14;
-        y_or_alpha = t * (224.0f * t * t);
-        pkt.y = y_or_alpha;
+        y = t * (224.0f * t * t);
+        pkt.y = y;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y_or_alpha;
+        pkt.y = 448.0f - y;
         pkt.flags = 6;
         SprToBuf(&pkt);
     } else if (pilotpoint_submode_timer > 318.0) {
@@ -4427,14 +4382,14 @@ void pilotpoint_gameover_main(void) {
         pkt = sprite_default_packet;
         pkt.image = 0x9208;
         pkt.x = 320.0f;
-        y_or_alpha = 204.0f + 20.0f * t;
-        pkt.y = y_or_alpha;
+        y = 204.0f + 20.0f * t;
+        pkt.y = y;
         pkt.flags = 14;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y_or_alpha;
+        pkt.y = 448.0f - y;
         pkt.flags = 6;
         SprToBuf(&pkt);
     } else if (pilotpoint_submode_timer > 306.0) {
@@ -4475,18 +4430,18 @@ void pilotpoint_gameover_main(void) {
     font_enable_shadow();
     font_set_align(9);
     font_enable_flags(0x80000000);
-    y_or_alpha = 1.0f;
+    alpha = 1.0f;
     if (pilotpoint_submode_timer > 300) {
-        y_or_alpha = 0.0f;
+        alpha = 0.0f;
     } else if (pilotpoint_submode_timer > 270.0) {
-        y_or_alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
+        alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
     }
-    font_set_alpha(y_or_alpha);
+    font_set_alpha(alpha);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
         font_set_color(c);
     }
-    pilotpoint_draw_card_messages(y_or_alpha);
+    pilotpoint_draw_card_messages(alpha);
     pkt = sprite_default_packet;
     pkt.image = 0x9201;
     pkt.x = 320.0f;
@@ -4636,9 +4591,8 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
         total = len;
         total += 1;
         offset = 0;
-        i = 0;
         value = PPC_FABS((f32)score->cur);
-        while (i < len) {
+        for (i = 0; i < len; i++) {
             if (score->cur < 0 && i == len - 1) {
                 c = '-';
             } else {
@@ -4651,7 +4605,7 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
                 font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + font_get_max_width(buf);
+                offset += font_get_max_width(buf);
             } else if ((f32)i / total < t_squared) {
                 font_set_pos(score->x - offset, y);
                 font_set_scale(score->scale_x, score->scale_y);
@@ -4659,9 +4613,8 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
                 font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + font_get_max_width(buf);
+                offset += font_get_max_width(buf);
             }
-            i++;
         }
     }
 }
@@ -4684,7 +4637,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
-        pkt.alpha = alpha * alpha;
+        pkt.alpha *= alpha;
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frames_left > 18.0) {
         if (222.0 == frames_left) {
@@ -4777,7 +4730,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             t = CLAMP_LOW_FIRST(fade, 0.0f, 1.0f);
             pkt.flags = 10;
             square = 1.0f - t;
-            square = square * square;
+            square *= square;
             pkt.alpha = square;
             pkt.scale_x = 1.0f + 2.0f * t;
             pkt.scale_y = pkt.scale_x;
@@ -4787,7 +4740,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         pkt.alpha = (f32)frames_left / 18.0;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        pkt.alpha = pkt.alpha * pkt.alpha;
+        pkt.alpha *= pkt.alpha;
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }

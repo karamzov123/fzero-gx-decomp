@@ -261,12 +261,12 @@ u32 PERFInit(u32 max_samples, u32 num_frames, u32 num_events, PerfAllocFn alloc,
     perf_max_samples = max_samples;
     size = num_frames * 16 + num_frames * (max_samples * 0xb0);
     size += num_events * 16;
-    perf_frames = (PerfFrame *)alloc(num_frames * sizeof(PerfFrame));
+    perf_frames = alloc(num_frames * sizeof(PerfFrame));
     for (i = 0; i < perf_num_frames[0]; i++) {
-        perf_frames[i].entries = (PerfEntry *)perf_alloc_func(max_samples * 0xb0);
+        perf_frames[i].entries = perf_alloc_func(max_samples * 0xb0);
         perf_frames[i].count = 0;
     }
-    perf_events = (PerfEvent *)perf_alloc_func(num_events * 16);
+    perf_events = perf_alloc_func(num_events * 16);
     for (i = 0; i < num_events; i++) {
         perf_events[i].unread_event_word = 0;
         perf_events[i].sample = -1;
@@ -318,12 +318,9 @@ void PERFEndFrame(void) {
     perf_frames[perf_current_frame].count = perf_sample_count;
     perf_frames[perf_current_frame].cacheMissCycles = PPCMfpmc3();
     perf_sample_count = offset = 0;
-    count = 0;
     perf_current_frame = (perf_current_frame + 1) % perf_num_frames[0];
-    while (count < perf_num_events) {
+    for (count = 0; count < perf_num_events; offset += 16, count++) {
         ((PerfEvent *)((u8 *)perf_events + offset))->sample = -1;
-        offset += 16;
-        count++;
     }
     perf_frame_sync_id++;
     if (perf_frame_sync_id >= 16) {

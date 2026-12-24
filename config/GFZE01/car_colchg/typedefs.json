@@ -2,5 +2,23 @@
  "__char_strings__": [
   "car_colchg",
   "_prolog"
- ]
+ ],
+ "colchg_views": {
+  "type": "RenderView [2]"
+ },
+ "colchg_cars": {
+  "type": "Car *"
+ },
+ "colchg_disp_event_manager": {
+  "type": "TaskManager *"
+ },
+ "colchg_exec_event_manager": {
+  "type": "TaskManager *"
+ },
+ "colchg_select": {
+  "type": "ColchgSelect *"
+ },
+ "colchg_submodes": {
+  "type": "ColchgSubmode [9]"
+ }
 }

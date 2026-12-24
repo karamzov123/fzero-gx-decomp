@@ -1,3 +1,5 @@
+#include "rel/main_rel/ord_tbl_api.h"
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "types.h"
@@ -13,9 +15,6 @@
 /* Object put: queues model draws into the depth ordering table (ord_tbl.c) together with the render
  * state and light matrices that were current when they were queued. */
 
-typedef struct {
-    f32 x, y, z;
-} ObjPutVec;
 
 typedef f32 ObjPutMtx[3][4];
 
@@ -26,30 +25,12 @@ typedef f32 ObjPutMtx[3][4];
 
 
 
-/* Render state applied to every queued draw (0x28 bytes). */
-typedef struct {
-    GXColor mulColor;
-    GXColor addColor;
-    f32 alpha;
-    s8 zCompareEnable; /* z mode (gx_cache_set_z_mode, called with 1, 3, 1 = enable, LEQUAL, update) */
-    u8 zCompareFunc;
-    s8 zUpdateEnable;
-    u8 cullFlip;
-    u8 dstAlphaEnable;
-    u8 dstAlpha;
-    u8 fogEnable;
-    u8 fogType;
-    GXColor fogColor;
-    f32 fogStart;
-    f32 fogEnd;
-    uintptr_t materialCallback;
-    uintptr_t drawCallback;
-} ObjPutState;
+#include "game/main_rel/objput_types.h"
 
 /* The object being drawn: a sphere tested against the frustum. */
 typedef struct {
     u8 head_and_flags[8];
-    ObjPutVec pos;
+    Vec3 pos;
     f32 radius;
     u8 textureCount[2];
     u16 opaqueCount;
@@ -58,8 +39,7 @@ typedef struct {
 
 /* A queued draw: an ord_tbl node followed by the state captured when it was queued. */
 typedef struct ObjPutNode {
-    struct ObjPutNode *next;
-    void (*drawFunc)(struct ObjPutNode *);
+    OrdTblNode node;
     ObjPutObject *obj;
     ObjPutMtx mtx;
     u16 lightSet;
@@ -71,28 +51,20 @@ typedef void (*ObjPutCallback)(ObjPutObject *obj, void *arg0, void *arg1);
 
 /* A queued draw that calls back into the caller. */
 typedef struct {
-    ObjPutNode node;
+    ObjPutNode draw;
     void *first_arg;
     void *second_arg;
     ObjPutCallback callback;
 } ObjPutCallbackNode;
 
-typedef struct {
-    u32 texMtxMask;
-    u8 unused_tail[0xC];
-} ObjPutTexMtxState;
 
 #include "game/scene_work.h"
 extern void av_disp_init(void);
 extern void av_material_set_tex_mtx(s32 index, void *mtx);
 extern void av_disp_draw_model_opaque(ObjPutObject *obj);
-extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);
-extern void *ord_tbl_get_entry(s32 index);
-extern void *ord_tbl_alloc_node(s32 size);
-extern void ord_tbl_insert_node(void *entry, void *node);
 extern u16 light_get_cur_set(void);
 extern void light_apply_set(u16 value);
-extern s32 test_scaled_sphere_in_frustum(ObjPutVec *center, f32 radius, f32 scale);
+extern s32 test_scaled_sphere_in_frustum(Vec3 *center, f32 radius, f32 scale);
 extern void av_disp_draw_model_geometry(ObjPutObject *obj);
 extern void av_disp_draw_model(ObjPutObject *obj);
 extern void av_disp_draw_model_translucent(ObjPutObject *obj);
@@ -196,7 +168,7 @@ void objput_draw_model(ObjPutObject *obj) {
         entry = ord_tbl_get_entry_for_pos(&obj->pos);
         node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
-            node->drawFunc = objput_draw_translucent_node;
+            node->node.drawFunc = (OrdTblDrawFunc)objput_draw_translucent_node;
             node->obj = obj;
             ok = 1;
             mathutil_mtxA_to_mtx(node->mtx);
@@ -216,7 +188,7 @@ void objput_draw_model(ObjPutObject *obj) {
                 }
             }
             if (ok != 0) {
-                ord_tbl_insert_node(entry, node);
+                ord_tbl_insert_node(entry, &node->node);
             }
         }
         objput_reset_draw_params();
@@ -243,7 +215,7 @@ void objput_draw_model_at_entry(ObjPutObject *obj, s32 index) {
         entry = ord_tbl_get_entry(index);
         node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
-            node->drawFunc = objput_draw_translucent_node;
+            node->node.drawFunc = (OrdTblDrawFunc)objput_draw_translucent_node;
             node->obj = obj;
             ok = 1;
             mathutil_mtxA_to_mtx(node->mtx);
@@ -263,7 +235,7 @@ void objput_draw_model_at_entry(ObjPutObject *obj, s32 index) {
                 }
             }
             if (ok != 0) {
-                ord_tbl_insert_node(entry, node);
+                ord_tbl_insert_node(entry, &node->node);
             }
         }
         objput_reset_draw_params();
@@ -342,7 +314,7 @@ void objput_queue_model(ObjPutObject *obj) {
     node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         ok = 1;
-        node->drawFunc = objput_draw_model_node;
+        node->node.drawFunc = (OrdTblDrawFunc)objput_draw_model_node;
         node->obj = obj;
         mathutil_mtxA_to_mtx(node->mtx);
         node->lightSet = light_get_cur_set();
@@ -361,7 +333,7 @@ void objput_queue_model(ObjPutObject *obj) {
             }
         }
         if (ok != 0) {
-            ord_tbl_insert_node(entry, node);
+            ord_tbl_insert_node(entry, &node->node);
         }
     }
     objput_reset_draw_params();
@@ -377,7 +349,7 @@ void objput_queue_model_at_entry(ObjPutObject *obj, s32 index) {
     entry = ord_tbl_get_entry(index);
     node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
-        node->drawFunc = objput_draw_model_node;
+        node->node.drawFunc = (OrdTblDrawFunc)objput_draw_model_node;
         node->obj = obj;
         ok = 1;
         mathutil_mtxA_to_mtx(node->mtx);
@@ -397,7 +369,7 @@ void objput_queue_model_at_entry(ObjPutObject *obj, s32 index) {
             }
         }
         if (ok != 0) {
-            ord_tbl_insert_node(entry, node);
+            ord_tbl_insert_node(entry, &node->node);
         }
     }
     objput_reset_draw_params();
@@ -415,29 +387,29 @@ void objput_draw_model_with_func(ObjPutCallback callback, ObjPutObject *obj, voi
         node = ord_tbl_alloc_node(sizeof(ObjPutCallbackNode));
         if (node != NULL) {
             ok = 1;
-            node->node.drawFunc = (void (*)(ObjPutNode *))objput_draw_func_node;
-            node->node.obj = obj;
-            mathutil_mtxA_to_mtx(node->node.mtx);
-            node->node.lightSet = light_get_cur_set();
-            node->node.state = objput_state;
+            node->draw.node.drawFunc = (OrdTblDrawFunc)objput_draw_func_node;
+            node->draw.obj = obj;
+            mathutil_mtxA_to_mtx(node->draw.mtx);
+            node->draw.lightSet = light_get_cur_set();
+            node->draw.state = objput_state;
             for (i = 0; i < 4; i++) {
                 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
-                    node->node.texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
-                    if (node->node.texMtxs[i] != NULL) {
-                        mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->node.texMtxs[i]);
+                    node->draw.texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
+                    if (node->draw.texMtxs[i] != NULL) {
+                        mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->draw.texMtxs[i]);
                     } else {
                         ok = 0;
                     }
                 } else {
-                    node->node.texMtxs[i] = NULL;
+                    node->draw.texMtxs[i] = NULL;
                 }
             }
             node->first_arg = callback_arg0;
             node->second_arg = callback_arg1;
             node->callback = callback;
             if (ok != 0) {
-                ord_tbl_insert_node(entry, node);
+                ord_tbl_insert_node(entry, &node->draw.node);
             }
         }
         objput_reset_draw_params();
@@ -482,25 +454,25 @@ void objput_draw_func_node(ObjPutCallbackNode *node) {
     s32 i;
     s32 j;
 
-    mathutil_mtxA_from_mtx(node->node.mtx);
+    mathutil_mtxA_from_mtx(node->draw.mtx);
     gxutil_load_pos_nrm_mtxA();
-    objput_apply_state(&node->node.state);
-    light_apply_set(node->node.lightSet);
+    objput_apply_state(&node->draw.state);
+    light_apply_set(node->draw.lightSet);
     for (i = 0; i < 4; i++) {
-        if (node->node.texMtxs[i] != NULL) {
-            av_material_set_tex_mtx(i, node->node.texMtxs[i]);
+        if (node->draw.texMtxs[i] != NULL) {
+            av_material_set_tex_mtx(i, node->draw.texMtxs[i]);
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         } else if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
             av_material_set_tex_mtx(i, NULL);
         }
     }
-    node->callback(node->node.obj, node->first_arg, node->second_arg);
+    node->callback(node->draw.obj, node->first_arg, node->second_arg);
     objput_restore_state();
     for (j = 0; j < 4; j++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (j + 1) & 31, 31, 31) != 0) {
             av_material_set_tex_mtx(j, &game_scene_work->texMtxs[j]);
-        } else if (node->node.texMtxs[j] != NULL) {
+        } else if (node->draw.texMtxs[j] != NULL) {
             av_material_set_tex_mtx(j, NULL);
         }
     }

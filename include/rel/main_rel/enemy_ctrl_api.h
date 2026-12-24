@@ -20,7 +20,7 @@ void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 scale_x, 
 void hud_draw_energy_meter(s32 car_index);
 void hud_draw_rank(int car_index);
 void hud_draw_rank_ac(int car_index, int x, int y);
-void hud_draw_machine_stock(void);
+void hud_draw_machine_stock(s32 car_index);
 void hud_draw_destroy_count(u32 car_index, u32 right_x, s32 y);
 void hud_draw_speed(int car_index);
 void hud_draw_lap_list(int x, int y);
@@ -32,7 +32,7 @@ void hud_draw_course_out(int car_index);
 void hud_draw_story_gauges(void);
 void hud_draw_story_messages(void);
 void hud_draw_time_left(s32 unused_seconds);
-u32 hud_draw_above_race_time_dummy(void);
+u32 hud_draw_above_race_time_dummy(s32 x, s32 y);
 void hud_draw_live_icon(u32 x, u32 y);
 void hud_draw_course_view_venue(s16 unused, f32 value);
 void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha);

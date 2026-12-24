@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "dol/av_model_archive.h"
 #include "dol/av_model.h"
 #include "msl/string.h"
@@ -120,7 +121,7 @@ AvModelArchive *av_load_model_archive(const char *path, struct AvTextureList *te
         return NULL;
     }
     size = av_load_get_size_func(handle);
-    archive = av_load_alloc_func(((size + 0x1F) & 0xFFFFFFE0) + AV_ARCHIVE_HEADER_SIZE);
+    archive = av_load_alloc_func(OSRoundUp32B(size) + AV_ARCHIVE_HEADER_SIZE);
     if (archive == NULL) {
         av_load_panic("alloc: <%s> not enough memory.", path);
     }
@@ -137,7 +138,7 @@ void *av_load_model_archive_from_aram(u32 address, u32 size, struct AvTextureLis
     void *buffer;
     void *data;
 
-    rounded_size = (size + 0x1f) & ~0x1f;
+    rounded_size = OSRoundUp32B(size);
     buffer = av_load_alloc_func(rounded_size + AV_ARCHIVE_HEADER_SIZE);
     if (buffer == 0) {
         av_load_panic("alloc: <%s> not enough memory.", "from ARAM");
@@ -284,7 +285,7 @@ struct AvTextureList *av_load_texture_list(const char *path) {
         return NULL;
     }
     size = av_load_get_size_func(handle);
-    list = av_load_alloc_func(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
+    list = av_load_alloc_func(OSRoundUp32B(size) + 0x20);
     if (list == NULL) {
         av_load_panic("alloc: tex:<%s> not enough memory.", path);
     }
@@ -300,7 +301,7 @@ struct AvTextureList *av_load_texture_list(const char *path) {
 }
 
 struct AvTextureList *av_load_texture_list_from_aram(u32 address, u32 size) {
-    u32 rounded = (size + 31) & ~31;
+    u32 rounded = OSRoundUp32B(size);
     struct AvTextureList *list;
     s32 *file;
 

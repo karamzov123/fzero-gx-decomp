@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "sofdec/sfd_handle.h"
 
 /* sfd_ply.c (CRI SFD): the player state machine. The library is compiled with deferred inlining, so
@@ -612,10 +613,10 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
 
     work = create->handle_memory;
     UTY_MemsetDword((u32 *)work, 0, create->handle_memory_size >> 2);
-    handle = (SfdHandle *)(((uintptr_t)work + 0x1F) & ~0x1F);
+    handle = (SfdHandle *)OSRoundUp32B(work);
     handle->requested_state = 0;
     handle->playback_state = 0;
-    create->buffer.memory = (u8 *)(((uintptr_t)create->buffer.memory + 0x1F) & ~0x1F);
+    create->buffer.memory = (u8 *)OSRoundUp32B(create->buffer.memory);
     handle->create_config = *create;
     handle->server_request = 1;
     handle->paused = 0;

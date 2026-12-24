@@ -23,6 +23,9 @@ Run from the repository root; dry-run first.
 | `hostgx.py` | records what the GX library and the drawing code write to the graphics FIFO on the host, decodes it strictly, and compares registers and vertices with the inputs |
 | `hostmodel.py [REGEX]` | loads every model and texture file of your own discs with the game's loader on a 64-bit little-endian host, with sanitizers, and compares the result with a separate reading of the file; `hostmodel_convert.py` is the converter, a reference for a port |
 | `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
+| `vec_types.py` | replaces private x/y/z structs with the shared `Vec3` where the object stays the same |
+| `find_owned.py` | lists private padded structs whose offsets agree with a type owned by a header; some pairs are coincidences, so check the meaning before merging |
+| `old_protos.py [--apply] [FILE...]` | gives `extern T f();` the parameters of the definition; what it leaves is a call that contradicts the definition |
 | `sizes64.py` | lists literal sizes in allocations, clears and copies of objects that contain pointers, so they are wrong where a pointer has 8 bytes |
 | `shiftable.py [--list] [--self-test]` | after a build: links the DOL and all RELs again with padding in front of every object, into `build/<VERSION>/shift/`, and lists words, register offsets, buffer alignments and REL table entries that depend on the old layout (about 5 s; `--self-test` hides addresses in copies of objects and must find them). Growing a struct needs a compile and is not covered |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
@@ -109,5 +112,12 @@ count) links on the GameCube and breaks on a 64-bit host.
 - `lab.py`: compiles candidate texts of one file and compares objects in three regions; see its docstring. Used for
   every hand search of the device audit.
 - `casts.py FILE...`: strips redundant pointer casts around names and string literals.
+- `ptr_casts.py FILE...`: removes every pointer cast that neither MWCC nor a C11 host compiler needs, by bisection.
+- `void_params.py FILE...`: a `void *` parameter always cast to one struct type gets that type, prototypes included.
+- `view_offsets.py FILE:TYPE...`: every field several private structs give one record, by offset, before writing its shared type.
+- `callbacks.py`: gives functions cast to a callback type that type's parameters, and drops the cast.
+- `gotos.py`, `for_loops.py`: gotos and counted while loops as structured statements.
+- `fold_temps.py`, `ptr_locals.py`: folds one-use temporaries; pointer types for integer locals that hold an address.
+- `reindent.py`: whitespace-only indentation of functions written against the left margin.
 - When retail's frame is 8 bytes larger than the C gives, look for an inlined helper with its own local, or a local
   that is never read, before keeping a steering construct. This replaced the one-member struct wrappers in the DOL.

@@ -261,7 +261,7 @@ void SIInit(void) {
         ;
     __SIRegs[13] = 0x80000000;
     __OSSetInterruptHandler(20, SIInterruptHandler);
-    __OSUnmaskInterrupts((0x80000000u >> (20)));
+    __OSUnmaskInterrupts((0x80000000u >> 20));
     SIGetType(0);
     SIGetType(1);
     SIGetType(2);
@@ -301,13 +301,13 @@ BOOL __SITransfer(s32 chan, void *output, u32 outputBytes, void *input, u32 inpu
         return 0;
     }
     sr = __SIRegs[14];
-    sr &= (0xf000000) >> (8 * chan);
+    sr &= 0xf000000 >> (8 * chan);
     __SIRegs[14] = sr;
     Si.chan = chan;
     Si.callback = callback;
     Si.inputBytes = inputBytes;
     Si.input = input;
-    rLen = (((u32)(outputBytes) + (4) - 1) & ~((4) - 1)) / 4;
+    rLen = (((u32)(outputBytes) + 4 - 1) & ~((4) - 1)) / 4;
     for (i = 0; i < rLen; i++) {
         __SIRegs[32 + i] = ((u32 *)output)[i];
     }

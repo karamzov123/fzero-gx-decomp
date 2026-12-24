@@ -8,6 +8,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
+#include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/rank_entries.h"
 #include "rel/main_rel/credit_line.h"
 
@@ -18,14 +19,8 @@ extern void alloc_recreate_main_heap(void);
 #include "game/car_id.h"
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
-extern void force_effect_play_test_pulse();
-extern void LGStopForceEffect();
-extern s32 LGDestroyForceEffect(u32 handle);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern TimeRecord ranking_top_record;
 
@@ -34,8 +29,9 @@ extern TimeRecord ranking_top_record;
 char ranking_str_file_name[10] __attribute__((aligned(8))) = "ranking.c";
 char ranking_str_asterisks[9] __attribute__((aligned(4))) = "********";
 
+/* the engine effect's wave, by machine */
 u8 ranking_force_effect_table[8] __attribute__((aligned(4))) = {
-    0x02U, 0x03U, 0x04U, 0x05U, 0x06U, 0x00U, 0x00U, 0x00U
+    LG_FORCE_SINE, LG_FORCE_SQUARE, LG_FORCE_TRIANGLE, LG_FORCE_SAW_UP, LG_FORCE_SAW_DOWN
 };
 
 char staff_credit_str_staff_credits[] __attribute__((aligned(4))) = "STAFF CREDITS";
@@ -625,7 +621,7 @@ s32 ranking_new_record_index;
 char ranking_player_name[0x11];
 TimeRecord ranking_top_record;
 u8 ac_setup_magcard_state[8] __attribute__((aligned(32)));
-ForceEffectWheels force_effect_wheels;
+ForceEffectWheel force_effect_wheels[4];
 
 // Free the old work array, then allocate and clear a new one.
 void ranking_alloc(void) {
@@ -638,7 +634,7 @@ void ranking_alloc(void) {
 
     if (ranking_entries[0] == 0) {
         ranking_entries[0] =
-            (RankEntry *)alloc_zeroed_from_heap(__OSCurrHeap, 0x230, ranking_str_file_name, 0xD55);
+            alloc_zeroed_from_heap(__OSCurrHeap, 0x230, ranking_str_file_name, 0xD55);
     }
 }
 
@@ -688,7 +684,7 @@ static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntr
         for (i = ranking_clamp_count(count); i < 10; i++) {
             dst[i].total_time = 0x0633B3E7;
             dst[i].best_lap_time = 0x0633B3E7;
-            strncpy(dst[i].name, (char *)ranking_str_asterisks, strlen((char *)ranking_str_asterisks));
+            strncpy(dst[i].name, ranking_str_asterisks, strlen(ranking_str_asterisks));
             dst[i].max_speed = 0;
             if (car_filter == 0x29) {
                 dst[i].car = 0x29;
@@ -1047,402 +1043,220 @@ void ac_setup_calibration_main(void) {
 void ac_setup_calibration_exit(void) {
 }
 
-typedef struct {
-    u32 flags;
-    u32 device;
-    u32 spring_effect;
-    u32 cornering_effect;
-    u32 landing_effect;
-    u32 boost_effect;
-    u32 engine_effect;
-    u32 hit_effect;
-    u32 dirt_effect;
-    u32 test_effect;
-    u32 crash_effect;
-    u32 explosion_effect;
-    u8 dirt_level;
-    u8 pad_31[3];
-    f32 mass;
-    u8 pad_38[0x1c];
-    u32 device2;
-    u32 spring_effect2;
-    u32 cornering_effect2;
-    u32 landing_effect2;
-    u32 boost_effect2;
-    u32 engine_effect2;
-    u32 hit_effect2;
-    u32 dirt_effect2;
-    u32 test_effect2;
-    u32 crash_effect2;
-    u32 explosion_effect2;
-    u8 dirt_level2;
-    u8 pad_81[3];
-    f32 mass2;
-    u8 pad_88[0x18];
-} ForceEffectWheelPair;
 
-// Reset both wheels: no owner, no effect handles.
+// Forget all wheels and effects.
 void force_effect_init(void) {
-    ForceEffectWheelPair *obj;
-    f32 value;
-    int i;
+    s32 i;
 
-    mem_util_set(&force_effect_wheels, 0, 0x140);
-    obj = (ForceEffectWheelPair *)&force_effect_wheels;
-    value = 0.0f;
-    for (i = 0; i < 2; i++) {
-        obj->device = -1;
-        obj->cornering_effect = -1;
-        obj->landing_effect = -1;
-        obj->boost_effect = -1;
-        obj->hit_effect = -1;
-        obj->dirt_effect = -1;
-        obj->engine_effect = -1;
-        obj->spring_effect = -1;
-        obj->test_effect = -1;
-        obj->crash_effect = -1;
-        obj->explosion_effect = -1;
-        obj->mass = value;
-        obj->dirt_level = 0;
-        obj->device2 = -1;
-        obj->cornering_effect2 = -1;
-        obj->landing_effect2 = -1;
-        obj->boost_effect2 = -1;
-        obj->hit_effect2 = -1;
-        obj->dirt_effect2 = -1;
-        obj->engine_effect2 = -1;
-        obj->spring_effect2 = -1;
-        obj->test_effect2 = -1;
-        obj->crash_effect2 = -1;
-        obj->explosion_effect2 = -1;
-        obj->mass2 = value;
-        obj->dirt_level2 = 0;
-        obj++;
+    mem_util_set(force_effect_wheels, 0, sizeof(force_effect_wheels));
+    for (i = 0; i < 4; i++) {
+        force_effect_wheels[i].device = LG_INVALID_HANDLE;
+        force_effect_wheels[i].cornering_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].landing_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].boost_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].hit_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].dirt_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].engine_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].spring_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].test_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].crash_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].explosion_effect = LG_INVALID_EFFECT;
+        force_effect_wheels[i].car.mass = 0.0f;
+        force_effect_wheels[i].dirt_level = 0;
     }
 }
 
-typedef ForceEffectWheels ForceEffectWheel;
+// A wheel was plugged in: start with the spring that centers it.
+void force_effect_init_wheel(LGHandle device, s32 index) {
+    ForceEffectWheel *wheel = &force_effect_wheels[index];
 
-// Initializes one ranking entry and registers it with the ranking system.
-void force_effect_init_wheel(s32 id, s32 index) {
-    ForceEffectWheel *entry;
-
-    entry = (ForceEffectWheel *)((u8 *)&force_effect_wheels + index * 0x50);
-    mem_util_set(entry, 0, 0x50);
-    entry->flags = 0;
-    entry->device = id;
-    entry->spring_effect = -1;
-    entry->cornering_effect = -1;
-    entry->landing_effect = -1;
-    entry->boost_effect = -1;
-    entry->hit_effect = -1;
-    entry->dirt_effect = -1;
-    entry->engine_effect = -1;
-    entry->test_effect = -1;
-    entry->crash_effect = -1;
-    entry->explosion_effect = -1;
-    entry->mass = 0.0f;
-    force_effect_start_spring(entry);
+    mem_util_set(wheel, 0, sizeof(*wheel));
+    wheel->flags = 0;
+    wheel->device = device;
+    wheel->spring_effect = LG_INVALID_EFFECT;
+    wheel->cornering_effect = LG_INVALID_EFFECT;
+    wheel->landing_effect = LG_INVALID_EFFECT;
+    wheel->boost_effect = LG_INVALID_EFFECT;
+    wheel->hit_effect = LG_INVALID_EFFECT;
+    wheel->dirt_effect = LG_INVALID_EFFECT;
+    wheel->engine_effect = LG_INVALID_EFFECT;
+    wheel->test_effect = LG_INVALID_EFFECT;
+    wheel->crash_effect = LG_INVALID_EFFECT;
+    wheel->explosion_effect = LG_INVALID_EFFECT;
+    wheel->car.mass = 0.0f;
+    force_effect_start_spring(wheel);
 }
 
 // Copy the state of the car that drives the effects of this wheel.
-void force_effect_set_car_state(s32 index, void *status) {
-    mem_util_copy(&force_effect_wheels.mass + index * 0x14, status, 0x1c);
+void force_effect_set_car_state(s32 index, const ForceEffectCarState *car) {
+    mem_util_copy(&force_effect_wheels[index].car, car, sizeof(ForceEffectCarState));
 }
 
 // Forget the wheel: no effects, no handle.
 void force_effect_remove_wheel(s32 index) {
-    u32 *entry = &force_effect_wheels.flags + index * 0x14;
+    ForceEffectWheel *wheel = &force_effect_wheels[index];
 
-    entry[0] = 0;
-    entry[1] = -1;
+    wheel->flags = 0;
+    wheel->device = LG_INVALID_HANDLE;
 }
 
 // Stop all effects of this wheel and start the spring again, if there is a wheel.
 void force_effect_reset(s32 index) {
-    u32 *entry = &force_effect_wheels.flags + index * 0x14;
+    ForceEffectWheel *wheel = &force_effect_wheels[index];
 
-    if (entry[1] + 0x10000 != 0xffff) {
-        force_effect_stop_all_but_spring(entry);
-        force_effect_start_spring(entry);
+    if (wheel->device != LG_INVALID_HANDLE) {
+        force_effect_stop_all_but_spring(wheel);
+        force_effect_start_spring(wheel);
     }
 }
 
-extern void force_effect_stop_spring(void *);
-extern void force_effect_stop_driving(void *);
-
-typedef struct {
-    u8 pad_0[0x4];
-    u32 device;
-    u8 pad_8[0x2c];
-    f32 mass;
-    u8 pad_38[0x14];
-    u8 car_flags;
-} ForceEffectUpdateState;
-
-extern void force_effect_update_cornering(void *);
-extern void force_effect_update_engine(void *);
-extern void force_effect_update_landing();
-extern void force_effect_update_boost();
-extern void force_effect_update_hit();
-extern void force_effect_update_dirt();
-extern void force_effect_update_explosion();
-extern void force_effect_update_crash();
-
 void force_effect_update(s32 index) {
-    ForceEffectUpdateState *entry;
-    f32 field_value;
+    ForceEffectWheel *wheel = &force_effect_wheels[index];
 
-    entry = (ForceEffectUpdateState *)&force_effect_wheels + index;
-    if (entry->device + 0x10000 != 0xffff) {
-        field_value = entry->mass;
-        if (0.0f == field_value) {
-            if (entry->device + 0x10000 == 0xffff) {
-                return;
-            } else {
-                force_effect_stop_all_but_spring(entry);
-                force_effect_start_spring(entry);
-                return;
-            }
-        } else if (entry->car_flags & 0x80) {
-            force_effect_stop_driving(entry);
-            force_effect_start_spring(entry);
-        } else {
-            force_effect_stop_spring(entry);
-            force_effect_update_cornering(entry);
-            force_effect_update_engine(entry);
-            force_effect_update_landing(entry);
-            force_effect_update_boost(entry);
-            force_effect_update_hit(entry);
-            force_effect_update_dirt(entry);
+    if (wheel->device != LG_INVALID_HANDLE) {
+        if (0.0f == wheel->car.mass) {
+            force_effect_reset(index);
+            return;
         }
-        force_effect_update_explosion(entry);
-        force_effect_update_crash(entry);
+        if (wheel->car.flags & FORCE_CAR_WRECKED) {
+            force_effect_stop_driving(wheel);
+            force_effect_start_spring(wheel);
+        } else {
+            force_effect_stop_spring(wheel);
+            force_effect_update_cornering(wheel);
+            force_effect_update_engine(wheel);
+            force_effect_update_landing(wheel);
+            force_effect_update_boost(wheel);
+            force_effect_update_hit(wheel);
+            force_effect_update_dirt(wheel);
+        }
+        force_effect_update_explosion(wheel);
+        force_effect_update_crash(wheel);
     }
 }
 
 // Play the test pulse if there is a wheel.
 void force_effect_play_test(s32 index) {
-    ForceEffectWheels *entry;
-    u32 value;
+    ForceEffectWheel *wheel = &force_effect_wheels[index];
 
-    entry = (ForceEffectWheels *)((u8 *)&force_effect_wheels + index * 0x50);
-    value = entry->device;
-    if (value + 0x10000 != 0xffff) {
-        force_effect_play_test_pulse(entry, value);
+    if (wheel->device != LG_INVALID_HANDLE) {
+        force_effect_play_test_pulse(wheel);
     }
 }
 
-typedef struct {
-    u32 flags;
-    u32 value;
-    u32 spring_effect;
-} SpringWheelState;
+/* Creates the effect the first time and changes its parameters after that. */
+static inline BOOL force_effect_download_or_update(u32 *effect, LGHandle device, const LGForceEffect *params) {
+    BOOL success = FALSE;
+    u32 id = *effect;
 
-typedef struct {
-    u8 type;
-    u8 _pad9[3];
-    s32 duration;
-    s32 start_delay;
-    u8 center;
-    u8 width;
-    u8 negative_saturation;
-    u8 positive_saturation;
-    u16 negative_coefficient;
-    u16 positive_coefficient;
-    u8 _pad1C[0x14];
-} SpringForceParams;
-
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
-
-void force_effect_start_spring(void *wheel) {
-    SpringWheelState *state = (SpringWheelState *)wheel;
-    u32 value;
-    s32 success;
-    SpringForceParams config;
-    u32 key;
-
-    config.type = 7;
-    config.duration = -1;
-    config.width = config.center = config.start_delay = success = 0;
-    config.negative_saturation = config.positive_saturation = 0x55;
-    config.negative_coefficient = config.positive_coefficient = 0x55;
-
-    value = state->value;
-    key = state->spring_effect;
-    if (((0x10000) + key) == 0xffff) {
-        if (LGDownloadForceEffect(value, &state->spring_effect, &config) >= 0) {
-            success = 1;
+    if (id == LG_INVALID_EFFECT) {
+        if (LGDownloadForceEffect(device, effect, params) >= 0) {
+            success = TRUE;
         }
     } else {
-        if (LGUpdateForceEffect(key, &config) >= 0) {
-            success = 1;
-        }
-    }
-
-    if (success != 0 && (state->flags & 1) == 0 &&
-        LGStartForceEffect(state->spring_effect) >= 0) {
-        state->flags |= 1;
-    }
-}
-
-typedef struct {
-    u32 flags;
-    u8 _pad04[4];
-    void *data;
-} SpringStopState;
-
-void force_effect_stop_spring(void *wheel) {
-    SpringStopState *state = (SpringStopState *)wheel;
-    if (state->flags & 1) {
-        LGStopForceEffect(state->data);
-        state->flags &= ~1;
-    }
-}
-
-typedef struct {
-    u32 flags;
-    u8 _pad04[8];
-    void *cornering_effect;
-    void *landing_effect;
-    void *boost_effect;
-    s32 engine_effect;
-    void *hit_effect;
-    void *dirt_effect;
-    u8 _pad24[4];
-    void *crash_effect;
-    void *explosion_effect;
-} StopAllWheelState;
-
-/* Stop every running effect of the wheel except the spring. */
-void force_effect_stop_all_but_spring(void *entry) {
-    StopAllWheelState *state = (StopAllWheelState *)entry;
-
-    if (state->flags & 4) {
-        LGStopForceEffect(state->landing_effect);
-        state->flags &= ~4;
-    }
-    if (state->flags & 2) {
-        LGStopForceEffect(state->cornering_effect);
-        state->flags &= ~2;
-    }
-    if (state->flags & 8) {
-        LGStopForceEffect(state->boost_effect);
-        state->flags &= ~8;
-    }
-    if (state->flags & 0x20) {
-        LGStopForceEffect(state->hit_effect);
-        state->flags &= ~0x20;
-    }
-    if (state->flags & 0x40) {
-        LGStopForceEffect(state->dirt_effect);
-        state->flags &= ~0x40;
-    }
-    if ((u32)(state->engine_effect + 0x10000) != 0xffff) {
-        LGDestroyForceEffect(state->engine_effect);
-        state->engine_effect = -1;
-    }
-    state->flags &= ~0x10;
-    if (state->flags & 0x80) {
-        LGStopForceEffect(state->crash_effect);
-        state->flags &= ~0x80;
-    }
-    if (state->flags & 0x100) {
-        LGStopForceEffect(state->explosion_effect);
-        state->flags &= ~0x100;
-    }
-}
-
-typedef struct {
-    u32 flags;
-    u8 _pad04[8];
-    void *cornering_effect;
-    void *landing_effect;
-    void *boost_effect;
-    s32 engine_effect;
-    void *hit_effect;
-    void *dirt_effect;
-} StopDrivingWheelState;
-
-void force_effect_stop_driving(void *wheel) {
-    StopDrivingWheelState *state = (StopDrivingWheelState *)wheel;
-    if (state->flags & 4) {
-        LGStopForceEffect(state->landing_effect);
-        state->flags &= ~4;
-    }
-    if (state->flags & 2) {
-        LGStopForceEffect(state->cornering_effect);
-        state->flags &= ~2;
-    }
-    if (state->flags & 8) {
-        LGStopForceEffect(state->boost_effect);
-        state->flags &= ~8;
-    }
-    if (state->flags & 32) {
-        LGStopForceEffect(state->hit_effect);
-        state->flags &= ~32;
-    }
-    if (state->flags & 64) {
-        LGStopForceEffect(state->dirt_effect);
-        state->flags &= ~64;
-    }
-    if ((u32)(state->engine_effect + 0x10000) != 0xffff) {
-        LGDestroyForceEffect(state->engine_effect);
-        state->engine_effect = -1;
-    }
-    state->flags &= ~0x10;
-}
-
-typedef struct LGFlagsView { u8 open:1; u8 disconnected:1; u8 rest:6; } LGFlagsView;
-typedef struct LGDeviceView {
-    u8 flags_pad[4]; LGFlagsView flags; u8 _pad0[3];
-    u16 value; u8 _pad1[0x44]; u8 payload[1];
-} LGDeviceView;
-typedef struct {
-    u32 flags; LGDeviceView *data; u32 pad8; u32 handle;
-    u8 pad10[0x28]; f32 lateral_force; f32 angular_momentum_y;
-} CorneringWheelState;
-/* Starts the request on a handle (opening the handle first if it is unset); nonzero on success. */
-static inline int force_effect_download_or_update(u32 *handle, void *device, void *request) {
-    int success = 0;
-    u32 h = *handle;
-
-    if (h + 0x10000 == 0xffff) {
-        if (LGDownloadForceEffect(device, handle, request) >= 0) {
-            success = 1;
-        }
-    } else {
-        if (LGUpdateForceEffect(h, request) >= 0) {
-            success = 1;
+        if (LGUpdateForceEffect(id, params) >= 0) {
+            success = TRUE;
         }
     }
     return success;
 }
 
-typedef struct {
-    u8 type;
-    u8 _pad01[3];
-    s32 duration;
-    s32 start_delay;
-    u16 magnitude;
-    u16 direction;
-    s32 attack_time;
-    s32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-    u8 _pad1a[10];
-} ConstantForceParams;
+void force_effect_start_spring(ForceEffectWheel *wheel) {
+    LGForceEffect params;
 
-void force_effect_update_cornering(void *arg0_p) {
-    CorneringWheelState *wheel = (CorneringWheelState *)arg0_p;
+    params.type = LG_FORCE_SPRING;
+    params.duration = -1;
+    params.start_delay = 0;
+    params.u.condition.center = 0;
+    params.u.condition.width = 0;
+    params.u.condition.negative_saturation = params.u.condition.positive_saturation = 0x55;
+    params.u.condition.negative_coefficient = params.u.condition.positive_coefficient = 0x55;
+
+    if (force_effect_download_or_update(&wheel->spring_effect, wheel->device, &params) &&
+        (wheel->flags & FORCE_PLAYING_SPRING) == 0 && LGStartForceEffect(wheel->spring_effect) >= 0) {
+        wheel->flags |= FORCE_PLAYING_SPRING;
+    }
+}
+
+void force_effect_stop_spring(ForceEffectWheel *wheel) {
+    if (wheel->flags & FORCE_PLAYING_SPRING) {
+        LGStopForceEffect(wheel->spring_effect);
+        wheel->flags &= ~FORCE_PLAYING_SPRING;
+    }
+}
+
+/* Stop every running effect of the wheel except the spring. */
+void force_effect_stop_all_but_spring(ForceEffectWheel *wheel) {
+    if (wheel->flags & FORCE_PLAYING_LANDING) {
+        LGStopForceEffect(wheel->landing_effect);
+        wheel->flags &= ~FORCE_PLAYING_LANDING;
+    }
+    if (wheel->flags & FORCE_PLAYING_CORNERING) {
+        LGStopForceEffect(wheel->cornering_effect);
+        wheel->flags &= ~FORCE_PLAYING_CORNERING;
+    }
+    if (wheel->flags & FORCE_PLAYING_BOOST) {
+        LGStopForceEffect(wheel->boost_effect);
+        wheel->flags &= ~FORCE_PLAYING_BOOST;
+    }
+    if (wheel->flags & FORCE_PLAYING_HIT) {
+        LGStopForceEffect(wheel->hit_effect);
+        wheel->flags &= ~FORCE_PLAYING_HIT;
+    }
+    if (wheel->flags & FORCE_PLAYING_DIRT) {
+        LGStopForceEffect(wheel->dirt_effect);
+        wheel->flags &= ~FORCE_PLAYING_DIRT;
+    }
+    if (wheel->engine_effect != LG_INVALID_EFFECT) {
+        LGDestroyForceEffect(wheel->engine_effect);
+        wheel->engine_effect = LG_INVALID_EFFECT;
+    }
+    wheel->flags &= ~FORCE_PLAYING_ENGINE;
+    if (wheel->flags & FORCE_PLAYING_CRASH) {
+        LGStopForceEffect(wheel->crash_effect);
+        wheel->flags &= ~FORCE_PLAYING_CRASH;
+    }
+    if (wheel->flags & FORCE_PLAYING_EXPLOSION) {
+        LGStopForceEffect(wheel->explosion_effect);
+        wheel->flags &= ~FORCE_PLAYING_EXPLOSION;
+    }
+}
+
+void force_effect_stop_driving(ForceEffectWheel *wheel) {
+    if (wheel->flags & FORCE_PLAYING_LANDING) {
+        LGStopForceEffect(wheel->landing_effect);
+        wheel->flags &= ~FORCE_PLAYING_LANDING;
+    }
+    if (wheel->flags & FORCE_PLAYING_CORNERING) {
+        LGStopForceEffect(wheel->cornering_effect);
+        wheel->flags &= ~FORCE_PLAYING_CORNERING;
+    }
+    if (wheel->flags & FORCE_PLAYING_BOOST) {
+        LGStopForceEffect(wheel->boost_effect);
+        wheel->flags &= ~FORCE_PLAYING_BOOST;
+    }
+    if (wheel->flags & FORCE_PLAYING_HIT) {
+        LGStopForceEffect(wheel->hit_effect);
+        wheel->flags &= ~FORCE_PLAYING_HIT;
+    }
+    if (wheel->flags & FORCE_PLAYING_DIRT) {
+        LGStopForceEffect(wheel->dirt_effect);
+        wheel->flags &= ~FORCE_PLAYING_DIRT;
+    }
+    if (wheel->engine_effect != LG_INVALID_EFFECT) {
+        LGDestroyForceEffect(wheel->engine_effect);
+        wheel->engine_effect = LG_INVALID_EFFECT;
+    }
+    wheel->flags &= ~FORCE_PLAYING_ENGINE;
+}
+
+void force_effect_update_cornering(ForceEffectWheel *wheel) {
     f32 force;   f32 magnitude; s32 negative;
-    ConstantForceParams params;
-    force = -1.9f * wheel->angular_momentum_y;
+    LGForceEffect params;
+    force = -1.9f * wheel->car.angular_momentum_y;
     if (force > 25.0f) force = 25.0f;
     else if (force < -25.0f) force = -25.0f;
-    force += wheel->lateral_force;
+    force += wheel->car.lateral_force;
     negative = force < 0.0f;
     magnitude = PPC_FABS(force);
     if (magnitude > 30.0f) {
@@ -1453,198 +1267,101 @@ void force_effect_update_cornering(void *arg0_p) {
         }
     }
     if (negative) magnitude = -magnitude;
-    params.type = 0;
+    params.type = LG_FORCE_CONSTANT;
     params.duration = -1;
     params.start_delay = 0;
-    params.magnitude = (s32)magnitude;
-    params.direction = 90;
-    params.attack_time = 0;
-    params.fade_time = 0;
-    params.attack_level = 0;
-    params.fade_level = 190;
-    if (force_effect_download_or_update(&wheel->handle, wheel->data, &params) && (wheel->flags & 2) == 0) {
-        if (LGStartForceEffect(wheel->handle) >= 0) wheel->flags |= 2;
+    params.u.constant.level = (s32)magnitude;
+    params.u.constant.angle = 90;
+    params.u.constant.attack_time = 0;
+    params.u.constant.fade_time = 0;
+    params.u.constant.attack_level = 0;
+    params.u.constant.fade_level = 190;
+    if (force_effect_download_or_update(&wheel->cornering_effect, wheel->device, &params) && (wheel->flags & FORCE_PLAYING_CORNERING) == 0) {
+        if (LGStartForceEffect(wheel->cornering_effect) >= 0) wheel->flags |= FORCE_PLAYING_CORNERING;
     }
 }
 
-typedef struct {
-    s32 flags;
-    void *device;
-    u8 _pad_08[0x10];
-    u32 engine_effect;
-    u8 _pad_1c[0x24];
-    f32 speed;
-    f32 engine_speed;
-    u8 _pad_48[4];
-    u8 car_flags;
-    u8 engine_wave_index;
-} EngineWheelState;
-
-typedef struct {
-    s8 type;
-    u8 _pad_01[3];
-    u32 duration;
-    u32 start_delay;
-    u8 magnitude;
-    u8 _pad_0d;
-    u16 direction;
-    s16 period;
-    s16 phase;
-    u16 offset;
-    s32 attack_time;
-    s32 fade_time;
-    s8 attack_level;
-    s8 fade_level;
-} EngineForceParams;
-
-
-void force_effect_update_engine(void *slot_p)
+void force_effect_update_engine(ForceEffectWheel *wheel)
 {
-    EngineWheelState *slot = (EngineWheelState *)slot_p;
-    u32 digit;
+    u8 wave;
     s32 idx;
-    EngineForceParams entry;
+    LGForceEffect params;
 
-    if (slot->car_flags & 1) {
-        f32 v = 10.0f * slot->engine_speed;
+    if (wheel->car.flags & FORCE_CAR_FULL_ENGINE) {
+        f32 v = 10.0f * wheel->car.engine_speed;
         if (v > 60.0f) {
             v = 60.0f;
         }
         idx = ((s32)v + 10) & 0xff;
     } else {
-        f32 c = 1.0f - (slot->speed / 1000.0f);
+        f32 c = 1.0f - (wheel->car.speed / 1000.0f);
         f32 v;
         if (c < 0.1f) {
             c = 0.1f;
         }
-        if ((v = 10.0f * slot->engine_speed) > 60.0f) {
+        if ((v = 10.0f * wheel->car.engine_speed) > 60.0f) {
             v = 60.0f;
         }
         idx = ((10.0f + v) * c);
     }
 
-    digit = (u8)(*((u8 *)&ranking_force_effect_table + slot->engine_wave_index % 5));
+    wave = ranking_force_effect_table[wheel->car.engine_wave_index % 5];
 
-    entry.duration = -1;
-    entry.direction = 0x5a;
-    entry.start_delay = 0;
-    entry.magnitude = idx;
-    entry.period = 0x3c;
-    entry.type = digit;
-    entry.phase = 0;
-    entry.offset = 0;
-    entry.attack_time = 0;
-    entry.fade_time = 0;
-    entry.attack_level = 0;
-    entry.fade_level = 0;
+    params.duration = -1;
+    params.u.periodic.angle = 0x5a;
+    params.start_delay = 0;
+    params.u.periodic.level = idx;
+    params.u.periodic.period = 0x3c;
+    params.type = wave;
+    params.u.periodic.phase = 0;
+    params.u.periodic.offset = 0;
+    params.u.periodic.attack_time = 0;
+    params.u.periodic.fade_time = 0;
+    params.u.periodic.attack_level = 0;
+    params.u.periodic.fade_level = 0;
 
-    if (force_effect_download_or_update(&slot->engine_effect, slot->device, &entry) && !(slot->flags & 0x10)) {
-        if (LGStartForceEffect(slot->engine_effect) >= 0) {
-            slot->flags |= 0x10;
+    if (force_effect_download_or_update(&wheel->engine_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_ENGINE)) {
+        if (LGStartForceEffect(wheel->engine_effect) >= 0) {
+            wheel->flags |= FORCE_PLAYING_ENGINE;
         }
     }
 }
 
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 _pad08[0xc];
-    u32 boost_effect;
-    u8 _pad18[0x34];
-    u8 car_flags;
-} BoostWheelState;
+void force_effect_update_boost(ForceEffectWheel *wheel) {
+    LGForceEffect params;
 
-typedef struct {
-    u8 kind;
-    u8 _pad01[3];
-    u32 duration;
-    u32 start_delay;
-    u8 magnitude;
-    u8 _pad0d;
-    u16 direction;
-    u16 period;
-    u16 phase;
-    u16 offset;
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} Request;
+    if (wheel->car.flags & FORCE_CAR_BOOSTED) {
+        params.type = LG_FORCE_TRIANGLE;
+        params.duration = 0x17c;
+        params.start_delay = 0;
+        params.u.periodic.level = 0xa0;
+        params.u.periodic.angle = 0x5a;
+        params.u.periodic.period = 0x1e;
+        params.u.periodic.phase = 0;
+        params.u.periodic.offset = 0;
+        params.u.periodic.attack_time = 5;
+        params.u.periodic.fade_time = 100;
+        params.u.periodic.attack_level = 0;
+        params.u.periodic.fade_level = 0;
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
-
-
-void force_effect_update_boost(BoostWheelState *state) {
-    Request request;
-
-    if (state->car_flags & 8) {
-        request.kind = 4;
-        request.duration = 0x17c;
-        request.start_delay = 0;
-        request.magnitude = 0xa0;
-        request.direction = 0x5a;
-        request.period = 0x1e;
-        request.phase = 0;
-        request.offset = 0;
-        request.attack_time = 5;
-        request.fade_time = 100;
-        request.attack_level = 0;
-        request.fade_level = 0;
-
-        if (!(state->flags & 8)) {
-            if (force_effect_download_or_update(&state->boost_effect, state->device, &request) && !(state->flags & 8)) {
-                if (LGStartForceEffect(state->boost_effect) >= 0) {
-                    state->flags |= 8;
+        if (!(wheel->flags & FORCE_PLAYING_BOOST)) {
+            if (force_effect_download_or_update(&wheel->boost_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_BOOST)) {
+                if (LGStartForceEffect(wheel->boost_effect) >= 0) {
+                    wheel->flags |= FORCE_PLAYING_BOOST;
                 }
             }
         } else {
-            LGStartForceEffect(state->boost_effect);
+            LGStartForceEffect(wheel->boost_effect);
         }
     }
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
-
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 spring_and_cornering_effects[8];
-    u32 handle10;
-    u8 later_effects_and_dirt_level[0x20];
-    f32 mass;
-    u8 lateral_force_to_engine_speed[0x10];
-    f32 local_momentum_y;
-    u8 flags4c;
-} State;
-
-typedef struct {
-    u8 type;
-    u8 pad1[3];
-    u32 duration;
-    u32 start_delay;
-    u8 magnitude;
-    u8 padd;
-    u16 direction;
-    u16 period;
-    u16 phase;
-    u16 offset;
-    u8 pad16[2];
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} LandingForceParams;
-
-void force_effect_update_landing(State *state) {
-    LandingForceParams request;
+void force_effect_update_landing(ForceEffectWheel *wheel) {
+    LGForceEffect params;
     f32 amount;
 
-    if (state->flags4c & 4) {
-        amount = -state->local_momentum_y / state->mass;
+    if (wheel->car.flags & FORCE_CAR_LANDED) {
+        amount = -wheel->car.local_momentum_y / wheel->car.mass;
         amount = (amount - 2.0f) / 2.8000002f;
         if (amount > 1.0f) {
             amount = 1.0f;
@@ -1652,366 +1369,201 @@ void force_effect_update_landing(State *state) {
             amount = 0.0f;
         }
 
-        request.type = 2;
-        request.duration = (s32)(600.0f * amount) + 300;
-        request.start_delay = 0;
-        request.magnitude = (s32)(140.0f * amount) + 80;
-        request.direction = 90;
-        request.period = 100;
-        request.phase = 0;
-        request.offset = 0;
-        request.attack_time = 5;
-        request.fade_time = 200;
-        request.attack_level = 0;
-        request.fade_level = 0;
+        params.type = LG_FORCE_SINE;
+        params.duration = (s32)(600.0f * amount) + 300;
+        params.start_delay = 0;
+        params.u.periodic.level = (s32)(140.0f * amount) + 80;
+        params.u.periodic.angle = 90;
+        params.u.periodic.period = 100;
+        params.u.periodic.phase = 0;
+        params.u.periodic.offset = 0;
+        params.u.periodic.attack_time = 5;
+        params.u.periodic.fade_time = 200;
+        params.u.periodic.attack_level = 0;
+        params.u.periodic.fade_level = 0;
 
-        if (!(state->flags & 4)) {
-            if (force_effect_download_or_update(&state->handle10, state->device, &request) && !(state->flags & 4)) {
-                if (LGStartForceEffect(state->handle10) >= 0) {
-                    state->flags |= 4;
+        if (!(wheel->flags & FORCE_PLAYING_LANDING)) {
+            if (force_effect_download_or_update(&wheel->landing_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_LANDING)) {
+                if (LGStartForceEffect(wheel->landing_effect) >= 0) {
+                    wheel->flags |= FORCE_PLAYING_LANDING;
                 }
             }
         } else {
-            LGStartForceEffect(state->handle10);
+            LGStartForceEffect(wheel->landing_effect);
         }
     }
 }
 
+void force_effect_update_hit(ForceEffectWheel *wheel) {
+    if (wheel->car.flags & FORCE_CAR_HIT) {
+        LGForceEffect params;
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
-
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 _pad08[0x14];
-    u32 hit_effect;
-    u8 _pad20[0x18];
-    f32 lateral_force;
-    u8 _pad3c[0x10];
-    u8 car_flags;
-} HitWheelState;
-
-typedef struct {
-    u8 kind;
-    u8 _pad01[3];
-    s32 duration;
-    s32 start_delay;
-    u8 magnitude;
-    u16 direction;
-    u16 period;
-    u16 phase;
-    u16 offset;
-    s32 attack_time;
-    s32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} ForceEffectParams;
-
-void force_effect_update_hit(HitWheelState *state) {
-    if (state->car_flags & 0x10) {
-        ForceEffectParams request;
-
-        request.kind = 5;
-        request.duration = 330;
-        request.start_delay = 0;
-        request.magnitude = 240;
+        params.type = LG_FORCE_SAW_UP;
+        params.duration = 330;
+        params.start_delay = 0;
+        params.u.periodic.level = 240;
 #if VERSION == VERSION_JPN
-        request.direction = 90;
+        params.u.periodic.angle = 90;
 #else
-        if (state->lateral_force > 5.0f) {
-            request.direction = 90;
-        } else if (state->lateral_force < -5.0f) {
-            request.direction = 270;
+        if (wheel->car.lateral_force > 5.0f) {
+            params.u.periodic.angle = 90;
+        } else if (wheel->car.lateral_force < -5.0f) {
+            params.u.periodic.angle = 270;
         } else {
-            request.direction = 0;
+            params.u.periodic.angle = 0;
         }
 #endif
 
-        request.period = 40;
-        request.phase = 0;
-        request.offset = 0;
-        request.attack_time = 2;
-        request.fade_time = 10;
-        request.attack_level = 0;
-        request.fade_level = 0;
+        params.u.periodic.period = 40;
+        params.u.periodic.phase = 0;
+        params.u.periodic.offset = 0;
+        params.u.periodic.attack_time = 2;
+        params.u.periodic.fade_time = 10;
+        params.u.periodic.attack_level = 0;
+        params.u.periodic.fade_level = 0;
 
-        if (!(state->flags & 0x20)) {
-            if (force_effect_download_or_update(&state->hit_effect, state->device, &request) && !(state->flags & 0x20) &&
-                LGStartForceEffect(state->hit_effect) >= 0) {
-                state->flags |= 0x20;
+        if (!(wheel->flags & FORCE_PLAYING_HIT)) {
+            if (force_effect_download_or_update(&wheel->hit_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_HIT) &&
+                LGStartForceEffect(wheel->hit_effect) >= 0) {
+                wheel->flags |= FORCE_PLAYING_HIT;
             }
         } else {
-            LGStartForceEffect(state->hit_effect);
+            LGStartForceEffect(wheel->hit_effect);
         }
     }
 }
 
-extern void LGStopForceEffect();
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
-
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 _pad08[0x18];
-    u32 data;
-    u8 _pad24[0x0c];
-    u8 dirt_level;
-    u8 _pad31[0x0f];
-    f32 speed;
-    u8 _pad44[8];
-    u8 enabled4c;
-} DirtWheelState;
-
-typedef struct {
-    u8 type;
-    u8 _pad01[3];
-    s32 duration;
-    s32 start_delay;
-    u8 magnitude;
-    u8 _pad0d;
-    s16 direction;
-    s16 period;
-    s16 phase;
-    s16 offset;
-    s32 attack_time;
-    s32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} Packet;
-
-void force_effect_update_dirt(DirtWheelState *state) {
+void force_effect_update_dirt(ForceEffectWheel *wheel) {
     f32 value;
-    Packet packet;
+    LGForceEffect params;
 
-    if (state->enabled4c & 0x20) {
-        value = state->speed / 700.0f;
+    if (wheel->car.flags & FORCE_CAR_ON_DIRT) {
+        value = wheel->car.speed / 700.0f;
         if (value > 1.0f) {
             value = 1.0f;
         }
         value *= 150.0f;
 
-        if (state->flags & 0x40) {
+        if (wheel->flags & FORCE_PLAYING_DIRT) {
             u8 converted = value;
-            if (converted == state->dirt_level) {
+            if (converted == wheel->dirt_level) {
                 return;
             }
         }
-        state->dirt_level = value;
+        wheel->dirt_level = value;
     } else {
-        if (!(state->flags & 0x40)) {
+        if (!(wheel->flags & FORCE_PLAYING_DIRT)) {
             return;
         }
-        LGStopForceEffect(state->data);
-        state->flags &= ~0x40;
+        LGStopForceEffect(wheel->dirt_effect);
+        wheel->flags &= ~FORCE_PLAYING_DIRT;
         return;
     }
 
-    packet.type = 2;
-    packet.duration = -1;
-    packet.start_delay = 0;
-    packet.magnitude = state->dirt_level;
-    packet.direction = 0x5a;
-    packet.period = 0x28;
-    packet.phase = 0;
-    packet.offset = 0;
-    packet.attack_time = 0;
-    packet.fade_time = 0;
-    packet.attack_level = 0;
-    packet.fade_level = 0;
+    params.type = LG_FORCE_SINE;
+    params.duration = -1;
+    params.start_delay = 0;
+    params.u.periodic.level = wheel->dirt_level;
+    params.u.periodic.angle = 0x5a;
+    params.u.periodic.period = 0x28;
+    params.u.periodic.phase = 0;
+    params.u.periodic.offset = 0;
+    params.u.periodic.attack_time = 0;
+    params.u.periodic.fade_time = 0;
+    params.u.periodic.attack_level = 0;
+    params.u.periodic.fade_level = 0;
 
-    if (force_effect_download_or_update(&state->data, state->device, &packet) && !(state->flags & 0x40)) {
-        if (LGStartForceEffect(state->data) >= 0) {
-            state->flags |= 0x40;
+    if (force_effect_download_or_update(&wheel->dirt_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_DIRT)) {
+        if (LGStartForceEffect(wheel->dirt_effect) >= 0) {
+            wheel->flags |= FORCE_PLAYING_DIRT;
         }
     }
 }
 
-#include "types.h"
+void force_effect_play_test_pulse(ForceEffectWheel *wheel) {
+    u32 value = wheel->test_effect;
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern void LGStopForceEffect();
-extern s32 LGStartForceEffect();
+    if (value == LG_INVALID_EFFECT) {
+        LGForceEffect params;
 
-typedef struct {
-    u8 _pad00[4];
-    void *device;
-    u8 _pad08[0x1c];
-    u32 value;
-} TestPulseWheelState;
+        params.type = LG_FORCE_SINE;
+        params.duration = 300;
+        params.start_delay = 0;
+        params.u.periodic.level = 100;
+        params.u.periodic.angle = 90;
+        params.u.periodic.period = 15;
+        params.u.periodic.phase = 0;
+        params.u.periodic.offset = 0;
+        params.u.periodic.attack_time = 0;
+        params.u.periodic.fade_time = 0;
+        params.u.periodic.attack_level = 0;
+        params.u.periodic.fade_level = 0;
 
-typedef struct {
-    u8 type;
-    u8 _pad01[3];
-    u32 duration;
-    u32 start_delay;
-    u8 strength;
-    u8 _pad0d;
-    s16 angle;
-    s16 period;
-    s16 phase;
-    s16 offset;
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} TestPulseParams;
-
-void force_effect_play_test_pulse(TestPulseWheelState *state) {
-    u32 value = state->value;
-
-    if (value + 0x10000u == 0xffffu) {
-        TestPulseParams config;
-        void *device;
-
-        config.type = 2;
-        config.duration = 300;
-        config.start_delay = 0;
-        config.strength = 100;
-        config.angle = 90;
-        config.period = 15;
-        config.phase = 0;
-        config.offset = 0;
-        config.attack_time = 0;
-        config.fade_time = 0;
-        config.attack_level = 0;
-        config.fade_level = 0;
-
-        device = state->device;
-        if (value + 0x10000u == 0xffffu) {
-            LGDownloadForceEffect(device, &state->value, &config);
-        } else {
-            LGUpdateForceEffect(value, &config);
-        }
+        force_effect_download_or_update(&wheel->test_effect, wheel->device, &params);
     } else {
         LGStopForceEffect(value);
     }
 
-    LGStartForceEffect(state->value);
+    LGStartForceEffect(wheel->test_effect);
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
+void force_effect_update_crash(ForceEffectWheel *wheel) {
+    LGForceEffect params;
 
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 _pad08[0x20];
-    u32 value;
-    u8 _pad2c[0x20];
-    u8 car_flags;
-} CrashWheelState;
-
-typedef struct {
-    u8 type;
-    u8 _pad01[3];
-    u32 duration;
-    u32 start_delay;
-    u8 strength;
-    u8 _pad0d;
-    s16 angle;
-    s16 period;
-    s16 phase;
-    s16 offset;
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} CrashForceParams;
-
-void force_effect_update_crash(CrashWheelState *state) {
-    CrashForceParams config;
-
-    if (!(state->car_flags & 0x40)) {
+    if (!(wheel->car.flags & FORCE_CAR_CRASHED)) {
         return;
     }
 
-    config.type = 4;
-    config.duration = 700;
-    config.start_delay = 0;
-    config.strength = 250;
-    config.angle = 90;
-    config.period = 100;
-    config.phase = 0;
-    config.offset = 0;
-    config.attack_time = 20;
-    config.fade_time = 200;
-    config.attack_level = 0;
-    config.fade_level = 0;
+    params.type = LG_FORCE_TRIANGLE;
+    params.duration = 700;
+    params.start_delay = 0;
+    params.u.periodic.level = 250;
+    params.u.periodic.angle = 90;
+    params.u.periodic.period = 100;
+    params.u.periodic.phase = 0;
+    params.u.periodic.offset = 0;
+    params.u.periodic.attack_time = 20;
+    params.u.periodic.fade_time = 200;
+    params.u.periodic.attack_level = 0;
+    params.u.periodic.fade_level = 0;
 
-    if (!(((0x80) & state->flags))) {
-        if (force_effect_download_or_update(&state->value, state->device, &config)) {
-            if (!(((0x80) & state->flags))) {
-                if (LGStartForceEffect(state->value) >= 0) {
-                    state->flags |= 0x80;
+    if (!(wheel->flags & FORCE_PLAYING_CRASH)) {
+        if (force_effect_download_or_update(&wheel->crash_effect, wheel->device, &params)) {
+            if (!(wheel->flags & FORCE_PLAYING_CRASH)) {
+                if (LGStartForceEffect(wheel->crash_effect) >= 0) {
+                    wheel->flags |= FORCE_PLAYING_CRASH;
                 }
             }
         }
     } else {
-        LGStartForceEffect(state->value);
+        LGStartForceEffect(wheel->crash_effect);
     }
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
-extern s32 LGStartForceEffect();
+void force_effect_update_explosion(ForceEffectWheel *wheel) {
+    LGForceEffect params;
 
-typedef struct {
-    u8 type;
-    u8 _pad01[3];
-    u32 duration;
-    u32 start_delay;
-    u8 level;
-    u8 _pad0d[1];
-    u16 angle;
-    u16 period;
-    u16 phase;
-    u16 offset;
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-} ExplosionForceParams;
+    if (wheel->car.flags & FORCE_CAR_EXPLODED) {
+        params.type = LG_FORCE_TRIANGLE;
+        params.duration = 0x258;
+        params.start_delay = 0;
+        params.u.periodic.level = 0xfa;
+        params.u.periodic.angle = 0x32;
+        params.u.periodic.period = 0x96;
+        params.u.periodic.phase = 0;
+        params.u.periodic.offset = 0;
+        params.u.periodic.attack_time = 0x14;
+        params.u.periodic.fade_time = 0x64;
+        params.u.periodic.attack_level = 0;
+        params.u.periodic.fade_level = 0;
 
-typedef struct {
-    u32 flags;
-    void *device;
-    u8 _pad08[0x24];
-    u32 data;
-    u8 _pad30[0x1c];
-    u8 car_flags;
-} ExplosionWheelState;
-
-
-void force_effect_update_explosion(ExplosionWheelState *state) {
-    ExplosionForceParams config;
-
-    if (state->car_flags & 2) {
-        config.type = 4;
-        config.duration = 0x258;
-        config.start_delay = 0;
-        config.level = 0xfa;
-        config.angle = 0x32;
-        config.period = 0x96;
-        config.phase = 0;
-        config.offset = 0;
-        config.attack_time = 0x14;
-        config.fade_time = 0x64;
-        config.attack_level = 0;
-        config.fade_level = 0;
-
-        if (!(((0x100) & state->flags))) {
-            if (force_effect_download_or_update(&state->data, state->device, &config) && !(((0x100) & state->flags)) &&
-                LGStartForceEffect(state->data) >= 0) {
-                state->flags |= 0x100;
+        if (!(wheel->flags & FORCE_PLAYING_EXPLOSION)) {
+            if (force_effect_download_or_update(&wheel->explosion_effect, wheel->device, &params) && !(wheel->flags & FORCE_PLAYING_EXPLOSION) &&
+                LGStartForceEffect(wheel->explosion_effect) >= 0) {
+                wheel->flags |= FORCE_PLAYING_EXPLOSION;
             }
         } else {
-            LGStartForceEffect(state->data);
+            LGStartForceEffect(wheel->explosion_effect);
         }
     }
 }

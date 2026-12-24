@@ -135,6 +135,7 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |
 | `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
 | `SndExecSeqCommand` (`sasnd_seq.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
+| `ghost_store_selected`, `ghost_disp_decode_selected`, `ghost_decode_file`, `ghost_read_selected` (`ghost.c`) | Use `frame_num`, `car` and the part numbers of a ghost file untested, and print `name` as a string | When a ghost is loaded, reject `frame_num` of 0 or above `GHOST_MAX_FRAMES` and unknown cars or parts, and terminate `name` |
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
 | `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |
 | `mathutil_quat_from_two_vecs` (`mathutil_quat.c`) | Exactly opposite vectors give a wrong rotation, because the axis is not perpendicular to them | Take any perpendicular axis |

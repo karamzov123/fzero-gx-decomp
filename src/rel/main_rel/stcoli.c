@@ -1,5 +1,7 @@
+#include "dolphin/gx/GXPriv.h"
+#include "dolphin/os_address.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dol/mathutil.h"
@@ -91,9 +93,9 @@ static inline AvModel *stcoli_find_model(CourseModelLod *elem, ColiModelSet **li
 }
 
 void stcoli_bind_groups(ColiModelSet **model_sets) {
-    AvTexture *bits;
+    GXTexObjAllView *bits;
     u16 *idx;
-    AvMaterial *material;
+    u8 *hdr;
     s32 n;
     s32 i;
     AvModel *found;
@@ -106,10 +108,10 @@ void stcoli_bind_groups(ColiModelSet **model_sets) {
         for (j = 0; j < g->count; j++, e++) {
             e->model = found = stcoli_find_model(e, model_sets);
             if (found != 0 && found->opaqueCount == 1 && found->translucentCount == 0) {
-                bits = (AvTexture *)(found + 1);
-                material = (AvMaterial *)((u8 *)found + found->materialOffset);
-                n = material->textureCount;
-                idx = material->textures;
+                bits = (GXTexObjAllView *)((u8 *)found + 0x40);
+                hdr = (u8 *)found + found->materialOffset;
+                n = hdr[0x12];
+                idx = (u16 *)(hdr + 0x16);
                 for (; n > 0; n--) {
                     if (bits[*idx].flags & 1) {
                         e->flags |= 0x10;
@@ -129,7 +131,7 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
     if (node->curves != 0) {
         node->curves = (CourseTrackCurves *)((u8 *)node->curves + base);
     }
-    if (node->wall_frame != 0) {
+    if (node->wall_frame != NULL) {
         node->wall_frame = (CourseWallFrame *)((u8 *)node->wall_frame + base);
     }
     if (node->children != 0) {
@@ -137,32 +139,32 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
     }
 
     curves = node->curves;
-    if (curves->scale_x_keys != 0) {
-        curves->scale_x_keys = (BackgroundCurveKey *)((u8 *)curves->scale_x_keys + base);
+    if (curves->keys[0] != 0) {
+        curves->keys[0] = (BackgroundCurveKey *)((u8 *)curves->keys[0] + base);
     }
-    if (curves->scale_y_keys != 0) {
-        curves->scale_y_keys = (BackgroundCurveKey *)((u8 *)curves->scale_y_keys + base);
+    if (curves->keys[1] != 0) {
+        curves->keys[1] = (BackgroundCurveKey *)((u8 *)curves->keys[1] + base);
     }
-    if (curves->scale_z_keys != 0) {
-        curves->scale_z_keys = (BackgroundCurveKey *)((u8 *)curves->scale_z_keys + base);
+    if (curves->keys[2] != 0) {
+        curves->keys[2] = (BackgroundCurveKey *)((u8 *)curves->keys[2] + base);
     }
-    if (curves->rot_x_keys != 0) {
-        curves->rot_x_keys = (BackgroundCurveKey *)((u8 *)curves->rot_x_keys + base);
+    if (curves->keys[3] != 0) {
+        curves->keys[3] = (BackgroundCurveKey *)((u8 *)curves->keys[3] + base);
     }
-    if (curves->rot_y_keys != 0) {
-        curves->rot_y_keys = (BackgroundCurveKey *)((u8 *)curves->rot_y_keys + base);
+    if (curves->keys[4] != 0) {
+        curves->keys[4] = (BackgroundCurveKey *)((u8 *)curves->keys[4] + base);
     }
-    if (curves->rot_z_keys != 0) {
-        curves->rot_z_keys = (BackgroundCurveKey *)((u8 *)curves->rot_z_keys + base);
+    if (curves->keys[5] != 0) {
+        curves->keys[5] = (BackgroundCurveKey *)((u8 *)curves->keys[5] + base);
     }
-    if (curves->pos_x_keys != 0) {
-        curves->pos_x_keys = (BackgroundCurveKey *)((u8 *)curves->pos_x_keys + base);
+    if (curves->keys[6] != 0) {
+        curves->keys[6] = (BackgroundCurveKey *)((u8 *)curves->keys[6] + base);
     }
-    if (curves->pos_y_keys != 0) {
-        curves->pos_y_keys = (BackgroundCurveKey *)((u8 *)curves->pos_y_keys + base);
+    if (curves->keys[7] != 0) {
+        curves->keys[7] = (BackgroundCurveKey *)((u8 *)curves->keys[7] + base);
     }
-    if (curves->pos_z_keys != 0) {
-        curves->pos_z_keys = (BackgroundCurveKey *)((u8 *)curves->pos_z_keys + base);
+    if (curves->keys[8] != 0) {
+        curves->keys[8] = (BackgroundCurveKey *)((u8 *)curves->keys[8] + base);
     }
 
     if (node->child_count > 0) {
@@ -269,13 +271,13 @@ void stcoli_load(s32 course, s32 load_skeletons) {
         course = stcoli_debug_course;
         stcoli_debug_course = -1;
     }
-    sprintf((void *)path, "stage/COLI_COURSE%02d.lz", course);
+    sprintf(path, "stage/COLI_COURSE%02d.lz", course);
     if (load_open(path, &file) == 0) {
         load_open("stage/COLI_COURSE01.lz", &file);
     }
     load_read(&file, som_lz_header, 0x20, 0);
     compSize = (PPC_LWBRX(som_lz_header, 0) + 0x27) & ~0x1F;
-    uncompSize = (PPC_LWBRX(som_lz_header, 4) + 0x1F) & ~0x1F;
+    uncompSize = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
     uncompData = alloc_from_heap(__OSCurrHeap, uncompSize, "stcoli.c", 0x181);
     compData = alloc_from_heap(__OSCurrHeap, compSize, "stcoli.c", 0x182);
     if (load_read(&file, compData, compSize, 0) < 0) {
@@ -515,12 +517,7 @@ void *stcoli_get_cpu_zones(void) {
     return 0;
 }
 
-typedef struct StcoliEntry {
-    s32 sect;
-    s32 branch;
-    s8 joined_prev;
-    s8 joined_next;
-} StcoliEntry;
+#include "game/main_rel/stcoli_types.h"
 
 #if VERSION != VERSION_JPN /* GFZJ01 has no table for the courses 0x8B/0x8C */
 StcoliEntry stcoli_sect_patch_03[] = { {0x8B, 0, 0, 1}, {0x8C, 0, 1, 0}, {-1, 0, 0, 0} };

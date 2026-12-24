@@ -1,6 +1,7 @@
-#include "minmax.h"
+#include "game/car_map.h"
+#include "game/car_load_entry.h"
 #include "game/render_view.h"
-#include "rel/customize/customize_types.h"
+#include "game/customize/customize_types.h"
 #include "rel/customize/customize_state.h"
 #include "game/machine_record.h"
 #include "types.h"
@@ -21,6 +22,7 @@
 #include "version.h"
 #include "game/language.h"
 #include "game/car_id.h"
+#include "minmax.h"
 
 /* The message tables hold English, German, French, Spanish, Italian and Japanese; the other releases leave the four European columns empty. */
 #if VERSION == VERSION_PAL
@@ -57,7 +59,7 @@ u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
 void light_init_buf(void *); /* rel/main_rel/light.c */
 s32 load_queue_file(char *, s32); /* rel/main_rel/load.c */
 void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
-void LightMain(void *); /* rel/main_rel/light.c */
+void LightMain(void *context); /* rel/main_rel/light.c */
 void emb_paste_clear_event_managers(void); /* rel/customize/emb_paste_editor.c */
 void emblem_maker_clear_event_managers(void); /* rel/customize/emblem.c */
 void timer_clear_unread_flag(void); /* rel/main_rel/_prolog_b.c */
@@ -69,10 +71,10 @@ void sound_scene_end(void); /* rel/main_rel/sound.c */
 s32 load_unlock_file(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
 void sprite_draw_text_in_frame(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
-void CustomizeMemcardDisp(void); /* rel/customize/toolkit_b.c */
+void CustomizeMemcardDisp(void *context); /* rel/customize/toolkit_b.c */
 u32 memcard_has_error(void); /* rel/main_rel/memcard.c */
 s32 sync_game_progress_save(void); /* rel/main_rel/spline_c.c */
-void CD_PartsShopDisp(void); /* rel/customize/toolkit_b.c */
+void CD_PartsShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
 void mem_util_copy(void *, void *, u32); /* dol/render/render_util.c */
 s16 parts_get_index_in_kind(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
@@ -111,13 +113,13 @@ void font_set_pos(f32, f32); /* rel/main_rel/font.c */
 void font_print(const char *); /* rel/main_rel/font.c */
 void custom_memcard_exit(void); /* rel/main_rel/custom_memcard.c */
 void custom_memcard_init(void *, void *); /* rel/main_rel/custom_memcard.c */
-void CD_PartsSelDisp(void); /* rel/customize/toolkit_b.c */
-void CD_ColChgDisp(void); /* rel/customize/toolkit_b.c */
-void CD_FZCarSelDisp(void); /* rel/customize/toolkit_b.c */
-void CD_SaveNoSel(void); /* rel/customize/toolkit_b.c */
-void CD_ShopTopDisp(void); /* rel/customize/toolkit_b.c */
+void CD_PartsSelDisp(void *context); /* rel/customize/toolkit_b.c */
+void CD_ColChgDisp(void *context); /* rel/customize/toolkit_b.c */
+void CD_FZCarSelDisp(void *context); /* rel/customize/toolkit_b.c */
+void CD_SaveNoSel(void *context); /* rel/customize/toolkit_b.c */
+void CD_ShopTopDisp(void *context); /* rel/customize/toolkit_b.c */
 void sound_bgm_play_new(void *, s32); /* rel/main_rel/sound.c */
-void CustomizeTopDisp(void); /* rel/customize/toolkit_b.c */
+void CustomizeTopDisp(void *context); /* rel/customize/toolkit_b.c */
 #ifdef __MWERKS__
 s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 #else
@@ -135,7 +137,7 @@ f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void fix_camera_init(void *camera, f32 aspect);
 void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
-void car_init_load_entry(s8, void *); /* rel/main_rel/car.c */
+void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
 s32 archive_load(const char *path); /* defined returning void */ /* rel/main_rel/archive.c */
 void archive_set_enabled(u32); /* rel/main_rel/archive.c */
 void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
@@ -166,7 +168,7 @@ s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returnin
 #else
 int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif
-void FixCameraExec(void *); /* rel/main_rel/bg_for.c */
+void FixCameraExec(void *context); /* rel/main_rel/bg_for.c */
 void game_progress_clear_new_parts(void); /* rel/main_rel/spline_d.c */
 void font_printf(const char*, ...); /* rel/main_rel/font.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
@@ -224,7 +226,7 @@ void custom_memcard_request_game_save(void); /* rel/main_rel/custom_memcard.c */
 void font_set_shadow(u16, u16, f32); /* rel/main_rel/font.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 car_load_from_archive(s32, s32, s32, void *); /* rel/main_rel/car.c */
-void CD_ItemShopDisp(void); /* rel/customize/toolkit_b.c */
+void CD_ItemShopDisp(void *context); /* rel/customize/toolkit_b.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
 void stage_load_select(u32); /* rel/main_rel/screen_effect_b.c */
 void stage_unload_select(void); /* rel/main_rel/screen_effect_b.c */
@@ -235,7 +237,7 @@ void game_progress_clear_new_items(void); /* rel/main_rel/spline_d.c */
 void game_progress_set_part_owned(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_color_byte(u32, s16); /* rel/main_rel/bg_aur_b.c */
 void parts_set_color_byte(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
-void CD_CarShopDisp(void); /* rel/customize/toolkit_b.c */
+void CD_CarShopDisp(void *context); /* rel/customize/toolkit_b.c */
 void car_map_init_car_shop(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
 s16 car_get_cost(s16); /* rel/main_rel/car.c */
@@ -287,7 +289,8 @@ extern u8 card_request_is_game_save;
 extern u32 customize_cleared_u32;
 extern MachineRecord customize_record_before_edit; /* the record as it was on entry, to detect changes */
 extern s16 customize_menu_next_submode;
-extern CustomizeGridCell customize_car_map_cells[7][7];
+/* the 7x7 machine select grid (car_map_init_fzcar_sel) */
+extern CarMapCell customize_car_map_cells[7][7];
 extern s16 customize_car_shop_map[42];
 extern s16 customize_fzcar_sel_map[42];
 extern s32 customize_car_bitmaps_loaded[45];
@@ -308,15 +311,7 @@ typedef struct {
 } CustomizeCamera;
 extern CustomizeCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
-/* a vehicle part load request (0x20 bytes) */
-typedef struct {
-    s16 id;
-    u8 pad_2[2];
-    u32 lod_mask;
-    u8 flags;
-    u8 pad_9[0x17];
-} CustomizeCarLoad;
-extern CustomizeCarLoad customize_car_loads[41];
+extern CarLoadEntry customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
 extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
@@ -765,7 +760,7 @@ u8 card_request_is_game_save;
 u32 customize_cleared_u32;
 MachineRecord customize_record_before_edit __attribute__((aligned(32)));
 s16 customize_menu_next_submode;
-CustomizeGridCell customize_car_map_cells[7][7];
+CarMapCell customize_car_map_cells[7][7];
 s32 customize_car_bitmaps_loaded[45];
 EmbProjection customize_garage_projections[4];
 PartInfo customize_part_infos[75];
@@ -773,7 +768,7 @@ u32 customize_cleared_garage_slots;
 u8 customize_dialog_choice;
 CustomizeCamera customize_camera;
 CustomizeStockParts customize_part_models __attribute__((aligned(32)));
-CustomizeCarLoad customize_car_loads[41];
+CarLoadEntry customize_car_loads[41];
 s32 customize_cmd_code_applied;
 CustomizeShopItem customize_shop_items[44];
 s16 customize_shop_item_count;
@@ -1408,7 +1403,7 @@ void customize_memcard_load_init(void) {
     fade_begin(1, 0xf, customize_disp_event_manager);
     custom_memcard_init(customize_calc_event_manager, customize_disp_event_manager);
     event_set_manager(customize_disp_event_manager);
-    customize_memcard_disp_event[0] = event_set("CustomizeMemcardDisp", (TaskCallback)CustomizeMemcardDisp, 0, 8);
+    customize_memcard_disp_event[0] = event_set("CustomizeMemcardDisp", CustomizeMemcardDisp, 0, 8);
     bitmap_load(0x85);
     bitmap_load(0xa1);
     save_state = 0;
@@ -1890,20 +1885,20 @@ void customize_memcard_save_init(void) {
     customize_next_submode = -1;
     if ((flags & 0x40000000) && customize_disp_event_id == -1) {
         customize_load_parts_cust_data();
-        customize_disp_event_id = event_set("CD_PartsSelDisp", (TaskCallback)CD_PartsSelDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_PartsSelDisp", CD_PartsSelDisp, 0, 8);
     } else if ((flags & 0x20000000) && customize_disp_event_id == -1) {
         customize_load_selected_machine();
-        customize_disp_event_id = event_set("CD_ColChgDisp", (TaskCallback)CD_ColChgDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_ColChgDisp", CD_ColChgDisp, 0, 8);
     } else if ((flags & 0x10000000) && customize_disp_event_id == -1) {
         customize_load_fzcar_sel_data();
-        customize_disp_event_id = event_set("CD_FZCarSelDisp", (TaskCallback)CD_FZCarSelDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_FZCarSelDisp", CD_FZCarSelDisp, 0, 8);
     } else if ((flags & 0x08000000) && customize_disp_event_id == -1) {
     } else if ((flags & 0x04000000) && customize_disp_event_id == -1) {
         customize_load_garage_machines();
-        customize_disp_event_id = event_set("CD_SaveNoSel", (TaskCallback)CD_SaveNoSel, 0, 8);
+        customize_disp_event_id = event_set("CD_SaveNoSel", CD_SaveNoSel, 0, 8);
     } else if ((flags & 0x01000000) && customize_disp_event_id == -1) {
         bitmap_load(163);
-        customize_disp_event_id = event_set("CD_ShopTopDisp", (TaskCallback)CD_ShopTopDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_ShopTopDisp", CD_ShopTopDisp, 0, 8);
     }
 }
 
@@ -2069,7 +2064,7 @@ void customize_menu_init(void) {
     customize_cursor_car = -1;
     event_set_manager(customize_disp_event_manager);
     if (customize_disp_event_id == -1) {
-        customize_disp_event_id = event_set("CustomizeTopDisp", (TaskCallback)CustomizeTopDisp, 0, 8);
+        customize_disp_event_id = event_set("CustomizeTopDisp", CustomizeTopDisp, 0, 8);
     }
     sound_bgm_play_new(sound_streams->bgm, 46);
     customize_next_submode = -1;
@@ -2222,7 +2217,7 @@ void customize_fzcar_sel_init(void) {
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
-            customize_disp_event_id = event_set("CD_FZCarSelDisp", (TaskCallback)CD_FZCarSelDisp, 0, 8);
+            customize_disp_event_id = event_set("CD_FZCarSelDisp", CD_FZCarSelDisp, 0, 8);
         }
         customize_load_fzcar_sel_data();
         customize_panel.scroll = 0;
@@ -2524,7 +2519,7 @@ void customize_garage_init(void) {
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
-            customize_disp_event_id = event_set("CD_SaveNoSel", (TaskCallback)CD_SaveNoSel, 0, 8);
+            customize_disp_event_id = event_set("CD_SaveNoSel", CD_SaveNoSel, 0, 8);
         }
         sound_bgm_play_new(sound_streams->bgm, 8);
     }
@@ -2895,9 +2890,9 @@ void customize_load_car_models(void) {
 
     for (i = 0; i < 41; i++) {
         car_init_load_entry(i, &customize_car_loads[i]);
-        customize_car_loads[i].id = i;
-        customize_car_loads[i].flags = 0;
-        customize_car_loads[i].flags |= 0x10;
+        customize_car_loads[i].index = i;
+        customize_car_loads[i].color_mask = 0;
+        customize_car_loads[i].color_mask |= 0x10;
         customize_car_loads[i].lod_mask = 1 << customize_car_load_lod_shift;
     }
     customize_vehicle_sel_archive = archive_load("vehicle/vehicle_sel.arc.lz");
@@ -2938,7 +2933,7 @@ void customize_free_car_models(void) {
 void customize_shop_top_init(void) {
     if (customize_disp_event_id == -1) {
         av_frame_wait_draw_done();
-        customize_disp_event_id = event_set("CD_ShopTopDisp", (TaskCallback)CD_ShopTopDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_ShopTopDisp", CD_ShopTopDisp, 0, 8);
     }
     fade_begin(1, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
@@ -3165,7 +3160,7 @@ void customize_item_shop_init(void) {
 
     if (customize_disp_event_id == -1) {
         av_frame_wait_draw_done();
-        customize_disp_event_id = event_set("CD_ItemShopDisp", (TaskCallback)CD_ItemShopDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_ItemShopDisp", CD_ItemShopDisp, 0, 8);
     }
     fade_begin(1, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
@@ -3342,7 +3337,7 @@ void customize_shop_menu_init(void) {
     customize_cleared_u32 = 0;
     if (customize_disp_event_id == -1) {
         av_frame_wait_draw_done();
-        customize_disp_event_id = event_set("CD_PartsShopDisp", (TaskCallback)CD_PartsShopDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_PartsShopDisp", CD_PartsShopDisp, 0, 8);
     }
 
     customize_init_part_infos();
@@ -3723,7 +3718,7 @@ void customize_parts_cust_init(void) {
         customize_cleared_u32 = 0;
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
-            customize_disp_event_id = event_set("CD_PartsSelDisp", (TaskCallback)CD_PartsSelDisp, 0, 8);
+            customize_disp_event_id = event_set("CD_PartsSelDisp", CD_PartsSelDisp, 0, 8);
         }
         customize_load_parts_cust_data();
 
@@ -4132,7 +4127,7 @@ void customize_colch_menu_init(void) {
         customize_load_garage_machine(customize_state.garage_slot);
         if (customize_disp_event_id == -1) {
             av_frame_wait_draw_done();
-            customize_disp_event_id = event_set("CD_ColChgDisp", (TaskCallback)CD_ColChgDisp, 0, 8);
+            customize_disp_event_id = event_set("CD_ColChgDisp", CD_ColChgDisp, 0, 8);
         }
         fade_begin(1, 15, customize_disp_event_manager);
         customize_cleared_u32 = 0;
@@ -4460,7 +4455,7 @@ void customize_car_shop_menu_init(void) {
 
     if (customize_disp_event_id == -1) {
         av_frame_wait_draw_done();
-        customize_disp_event_id = event_set("CD_CarShopDisp", (TaskCallback)CD_CarShopDisp, 0, 8);
+        customize_disp_event_id = event_set("CD_CarShopDisp", CD_CarShopDisp, 0, 8);
     }
     fade_begin(1, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;

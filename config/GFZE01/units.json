@@ -11105,7 +11105,17 @@
       "MPV_Init"
     ],
     "status": "matching",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred",
+      "-pragma \"inline_bottom_up off\"",
+      "-inline level=8"
+    ]
   },
   {
     "module": "movie_module",
@@ -11202,7 +11212,13 @@
       "MPVABDEC_IntraBlockDc11"
     ],
     "status": "matching",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-pragma \"inline_bottom_up off\"",
+      "-inline level=8"
+    ]
   },
   {
     "module": "movie_module",

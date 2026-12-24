@@ -1,4 +1,4 @@
-#include "game/camera.h"
+#include "dol/av_model.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "game/scene_models.h"
@@ -23,7 +23,6 @@
 #include "rel/main_rel/task_manager.h"
 
 typedef Vec3 ClothVec;
-typedef struct { u8 pad_0[0x4]; u32 flags; u8 pad_8[0x18]; u32 material_offset; } ClothObj;
 typedef struct { ClothVec v; u8 pad_C[0x34]; } ClothCalcVertex;
 typedef Vec3 ClothLineVec;
 typedef struct { ClothLineVec pos; GXColor color; } ClothLineVertex;
@@ -32,6 +31,8 @@ typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
  * the number of model vertices on the node and their indices, position, previous and rest position, step, inverse
  * mass) and its links */
+typedef struct { AvModel *model; void *name; } ClothTableEntry;
+typedef struct { u8 pad_0[0x8]; ClothTableEntry *entries; } ClothTable;
 typedef struct {
     u8 flags;
     u8 region;
@@ -45,11 +46,6 @@ typedef struct {
 } CasNode;
 typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_above_one; f32 unread_below_one; } CasEdge;
 
-typedef struct ClothPoint { u8 pad[0x10]; Vec3 pos; } ClothPoint;
-struct ClothVecWords { u32 a[3]; };
-struct ClothModel { u8 pad_0[0x4]; u32 flags; u8 pad_8[0x18]; u32 material_offset; };
-struct ClothVerticesModel { u8 pad_0[4]; u32 flags; u8 pad_8[0x18]; u32 material_offset; };
-struct ClothHeaderModel { u8 pad_0[4]; u32 flags; };
 typedef Vec3 ClothDangleVec;
 typedef Vec3 ClothSpinVec;
 
@@ -57,6 +53,7 @@ typedef Vec3 ClothSpinVec;
 #include "rel/main_rel/avline_api.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/game_main.h"
+#include "game/game_camera.h"
 
 extern void event_exit(void);
 extern void av_load_free_model_archive(void *);
@@ -93,12 +90,12 @@ u32 cloth_link_count = 0;
 u32 cloth_column_count = 0;
 u32 cloth_row_count = 0;
 
-void cloth_calc_task(void);
-void cloth_disp_task(void);
+void cloth_calc_task(void *context);
+void cloth_disp_task(void *context);
 extern void GXInvalidateTexAll(void);
 void cloth_build_mesh(void *model);
-void cloth_swap_records(uintptr_t record_a, uintptr_t record_b, s32 size);
-f32 cloth_point_distance_sq(ClothPoint *a, ClothPoint *b);
+void cloth_swap_records(void *record_a, void *record_b, s32 size);
+f32 cloth_point_distance_sq(CasNode *a, CasNode *b);
 void cloth_update_wave_mode(void);
 void cloth_update_dangle_mode(void);
 void cloth_update_spin_mode(void);
@@ -116,17 +113,18 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)cloth_test_models) + 4, ((u8 *)cloth_test_models) + 4);
     cloth_test_textures = av_load_texture_list(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4, ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4);
-    cloth_test_archive = av_load_model_archive(buf, (void *)cloth_test_textures);
+    cloth_test_archive = av_load_model_archive(buf, cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
-    event_set("ClothCalc", (TaskCallback)cloth_calc_task, 0, 5);
+    event_set("ClothCalc", cloth_calc_task, 0, 5);
     event_set_manager(disp_manager);
-    event_set("ClothDisp", (TaskCallback)cloth_disp_task, 0, 5);
+    event_set("ClothDisp", cloth_disp_task, 0, 5);
     cloth_test_mode = 1;
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)cloth_test_archive->entries[idx].model;
+    obj = (u32 *)(cloth_test_archive)->entries;
+    obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
     }
@@ -141,64 +139,64 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 
 /* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
-void cloth_calc_task(void) {
-ClothObj *obj;
-ClothCalcVertex *vertices;
-obj = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
-if (obj == ((void *)0) ) {
-return;
-}
-vertices = (ClothCalcVertex *)av_disp_get_effective_vertices(obj);
-if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
-cloth_test_state ^= 1;
-}
-if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
-cloth_test_mode = ((u32)cloth_test_mode + 4) % 3;
-if (obj->flags & 0x10) {
-u32 i;
-u32 j;
-for (i = 0; i < cloth_node_count; i++) {
-cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
-for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
-}
-{ ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
-}
-}
-} else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
-cloth_test_mode = ((u32)cloth_test_mode + 2) % 3;
-if (obj->flags & 0x10) {
-u32 i;
-u32 j;
-for (i = 0; i < cloth_node_count; i++) {
-cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
-for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
-}
-{ ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
-}
-}
-}
-if (obj->flags & 0x10) {
-switch (cloth_test_mode) {
-case 0:
-default:
-cloth_update_wave_mode();
-break;
-case 1:
-cloth_update_dangle_mode();
-break;
-case 2:
-cloth_update_spin_mode();
-break;
-}
-}
+void cloth_calc_task(void *context) {
+    AvModel *obj;
+    ClothCalcVertex *vertices;
+    obj = cloth_test_archive->entries[cloth_test_model_index].model;
+    if (obj == ((void *)0) ) {
+        return;
+    }
+    vertices = av_disp_get_effective_vertices(obj);
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
+        cloth_test_state ^= 1;
+    }
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
+        cloth_test_mode = ((u32)cloth_test_mode + 4) % 3;
+        if (obj->flags & 0x10) {
+            u32 i;
+            u32 j;
+            for (i = 0; i < cloth_node_count; i++) {
+                cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
+                for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                }
+                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+            }
+        }
+    } else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
+        cloth_test_mode = ((u32)cloth_test_mode + 2) % 3;
+        if (obj->flags & 0x10) {
+            u32 i;
+            u32 j;
+            for (i = 0; i < cloth_node_count; i++) {
+                cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
+                for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                }
+                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+            }
+        }
+    }
+    if (obj->flags & 0x10) {
+        switch (cloth_test_mode) {
+        case 0:
+        default:
+            cloth_update_wave_mode();
+            break;
+        case 1:
+            cloth_update_dangle_mode();
+            break;
+        case 2:
+            cloth_update_spin_mode();
+            break;
+        }
+    }
 }
 
-void cloth_disp_task(void) {
+void cloth_disp_task(void *context) {
     CameraState *cam;
     AvModelArchive *table;
-    ClothObj *model;
+    AvModel *model;
     ClothLineVertex v[2];
     u32 i;
 
@@ -210,11 +208,11 @@ void cloth_disp_task(void) {
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 0) || PAD_BIT(pad_any_buttons.pressed.buttons, 1)) {
         return;
     }
-    model = (ClothObj *)table->entries[cloth_test_model_index].model;
+    model = table->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
-    av_disp_get_effective_vertices( (ClothObj *)(ClothObj *)(model));
+    av_disp_get_effective_vertices(model);
     font_reset();
     font_set_pos(20.0f, 50.0f);
     font_printf("%s", cloth_test_mode_names[cloth_test_mode]);
@@ -259,33 +257,25 @@ void cloth_disp_task(void) {
 
 
 void cloth_free(TaskManager *calc_manager, TaskManager *disp_manager, u32 unused_third_arg, u32 unused_fourth_arg) {
-    uintptr_t textures;
-    uintptr_t archive;
-    uintptr_t nodes;
-    uintptr_t links;
     event_set_manager(calc_manager);
     event_exit();
     event_set_manager(disp_manager);
     event_exit();
-    textures = (uintptr_t)cloth_test_textures;
-    if (textures != 0) {
-    av_load_free_texture_list((void *)textures);
-    cloth_test_textures = 0;
+    if (cloth_test_textures != NULL) {
+        av_load_free_texture_list(cloth_test_textures);
+        cloth_test_textures = NULL;
     }
-    archive = (uintptr_t)cloth_test_archive;
-    if (archive != 0) {
-    av_load_free_model_archive((void *)archive);
-    cloth_test_archive = 0;
+    if (cloth_test_archive != NULL) {
+        av_load_free_model_archive(cloth_test_archive);
+        cloth_test_archive = NULL;
     }
-    nodes = (uintptr_t)cloth_nodes;
-    if (nodes != 0) {
-    alloc_free_to_heap(__OSCurrHeap, (void *)nodes, "cloth.c", 257);
-    cloth_nodes = 0;
+    if (cloth_nodes != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, cloth_nodes, "cloth.c", 257);
+        cloth_nodes = NULL;
     }
-    links = (uintptr_t)cloth_links;
-    if (links != 0) {
-    alloc_free_to_heap(__OSCurrHeap, (void *)links, "cloth.c", 258);
-    cloth_links = 0;
+    if (cloth_links != NULL) {
+        alloc_free_to_heap(__OSCurrHeap, cloth_links, "cloth.c", 258);
+        cloth_links = NULL;
     }
 }
 
@@ -295,11 +285,6 @@ void cloth_free(TaskManager *calc_manager, TaskManager *disp_manager, u32 unused
 
 
 
-
-/* Preserve the ordered accesses of the chained vector copies. */
-static inline void cloth_copy_vec(struct ClothVecWords *dst, const struct ClothVecWords *src) {
-    *dst = *src;
-}
 
 /* squared distance between two points */
 static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
@@ -316,370 +301,194 @@ static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-struct ClothModelVertex { u8 pad_0[0x35]; u8 cloth_flags; };
+typedef struct {
+    ClothVec pos;
+    u8 pad_C[0x29];
+    u8 cloth_flags;
+    u8 pad_36[0xA];
+} ClothModelVertex; /* 0x40 */
 
 void cloth_build_mesh(void *model) {
-    uintptr_t scratch_word;
-    uintptr_t vertex_index_or_node;
-    uintptr_t vertex_or_index;
-    f64 epsilon;
-    f64 scratch;
-    uintptr_t new_node_or_index;
     u32 *count;
-    uintptr_t sort_node;
-    u32 link_index;
-    uintptr_t old_nodes;
-    uintptr_t old_links;
-    u32 k;
-    intptr_t found_index;
-    uintptr_t other_index;
-    uintptr_t search_node;
-    uintptr_t nodes;
-    f32 len_sq;
-    f32 link_over_unit;
-    uintptr_t found_node;
-    u32 node_offset;
-    uintptr_t node;
     u32 i;
-    f32 scratch_float;
-    f64 limit_z;
-    uintptr_t first_node;
-    uintptr_t y_node;
-    uintptr_t z_node;
-    uintptr_t x_node;
-    f64 tolerance;
-    u32 node_count;
-    uintptr_t row_node;
-    f32 next_y;
-    f32 y;
-    u32 column_count;
-    u32 row_count;
-    u32 total_links;
-    f32 row_y;
-    uintptr_t next_node;
-    f32 link_unit;
-    uintptr_t column_node;
-    uintptr_t column_node_index;
-    f32 column_link_unit;
-    if (model != 0) {
-        old_nodes = (uintptr_t)cloth_nodes;
-        if (old_nodes != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)old_nodes, "cloth.c", 281);
-            cloth_nodes = 0;
+    ClothModelVertex *vertex;
+    u32 found;
+    CasNode *first;
+    CasNode *other;
+    u32 link_index;
+    CasNode *new_node;
+    u32 j;
+    u32 k;
+    CasNode *node;
+
+    if (model != NULL) {
+        if (cloth_nodes != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, cloth_nodes, "cloth.c", 281);
+            cloth_nodes = NULL;
         }
-        old_links = (uintptr_t)cloth_links;
-        if (old_links != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)old_links, "cloth.c", 282);
-            cloth_links = 0;
+        if (cloth_links != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, cloth_links, "cloth.c", 282);
+            cloth_links = NULL;
         }
-        count = av_disp_get_effective_header((struct ClothHeaderModel *)model);
-        vertex_or_index = (uintptr_t)av_disp_get_effective_vertices( (struct Obj1024F8 *)((struct ClothVerticesModel *)model));
-        cloth_nodes = (CasNode *)
-            alloc_zeroed_from_heap(__OSCurrHeap, *count * 68, "cloth.c", 287);
-        epsilon = 1e-07;
-        vertex_index_or_node = 0;
+        count = av_disp_get_effective_header(model);
+        vertex = av_disp_get_effective_vertices(model);
+        cloth_nodes = alloc_zeroed_from_heap(__OSCurrHeap, *count * sizeof(CasNode), "cloth.c", 287);
         cloth_node_count = 0;
-        while (vertex_index_or_node < *count) {
-            nodes = (uintptr_t)cloth_nodes;
-            scratch_word = cloth_node_count;
-            found_index = -1;
-            search_node = nodes;
-            for (other_index = 0; other_index < scratch_word; other_index++, search_node += 68) {
-                if (mathutil_vec_distance_sq((Vec3 *)(search_node + 16), (Vec3 *)vertex_or_index) < epsilon) {
-                    found_index = other_index;
+        for (i = 0; i < *count; i++, vertex++) {
+            found = -1;
+            for (j = 0, node = cloth_nodes; j < cloth_node_count; j++, node++) {
+                if (mathutil_vec_distance_sq(&node->pos, &vertex->pos) < 1e-07) {
+                    found = j;
                     break;
                 }
             }
-            if ((found_index + 0x10000U) != 65535) {
-                found_node = nodes + found_index * 68;
-                ((CasNode *)found_node)->vertex_indices[((CasNode *)found_node)->vertex_count] = vertex_index_or_node;
-                ((CasNode *)cloth_nodes)[found_index].vertex_count++;
+            if (found != -1) {
+                cloth_nodes[found].vertex_indices[cloth_nodes[found].vertex_count] = i;
+                cloth_nodes[found].vertex_count++;
             } else {
-                node_offset = (u32)(scratch_word * 68);
-                new_node_or_index = nodes + node_offset;
-                cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 40), (struct ClothVecWords *)vertex_or_index);
-                cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 28), (struct ClothVecWords *)(new_node_or_index + 40));
-                cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 16), (struct ClothVecWords *)(new_node_or_index + 28));
-                { struct ClothVecWords z = { 0, 0, 0 }; cloth_copy_vec((struct ClothVecWords *)(new_node_or_index + 52), &z); }
-                ((CasNode *)new_node_or_index)->flags = ((struct ClothModelVertex *)vertex_or_index)->cloth_flags;
-                ((CasNode *)new_node_or_index)->vertex_count = 1;
-                mem_util_set((void *)(new_node_or_index + 4), 255, 10);
-                ((CasNode *)new_node_or_index)->vertex_indices[0] = vertex_index_or_node;
-                ((CasNode *)new_node_or_index)->weight = -1.0f;
+                new_node = &cloth_nodes[cloth_node_count];
+                new_node->pos = new_node->prev_pos = new_node->rest_pos = vertex->pos;
+                { ClothVec z = { 0.0f, 0.0f, 0.0f }; new_node->step = z; }
+                new_node->flags = vertex->cloth_flags;
+                new_node->vertex_count = 1;
+                mem_util_set(new_node->vertex_indices, 255, 10);
+                new_node->vertex_indices[0] = i;
+                new_node->weight = -1.0f;
                 cloth_node_count++;
             }
-            vertex_index_or_node++;
-            vertex_or_index += 64;
         }
-        node = (uintptr_t)cloth_nodes;
-        i = 0;
-        while (i < cloth_node_count) {
-            if ((((CasNode *)node)->flags & 1) != 0) {
-                ((CasNode *)node)->flags = 1;
-                scratch_float = 0.0f;
-                ((CasNode *)node)->region = 0;
-                ((CasNode *)node)->weight = scratch_float;
-            } else if (((CasNode *)node)->pos.x > 16.95f) {
-                limit_z = 1.95;
-                ((CasNode *)node)->region = 1;
-                scratch = ((CasNode *)node)->pos.z;
-                if (scratch > limit_z || scratch < -1.95) {
-                    scratch_float = 0.0f;
-                    ((CasNode *)node)->flags = 1;
-                    ((CasNode *)node)->weight = scratch_float;
+        for (k = 0, node = cloth_nodes; k < cloth_node_count; k++, node++) {
+            if (node->flags & 1) {
+                node->flags = 1;
+                node->region = 0;
+                node->weight = 0.0f;
+            } else if (node->pos.x > 16.95f) {
+                node->region = 1;
+                if (node->pos.z > 1.95 || node->pos.z < -1.95) {
+                    node->flags = 1;
+                    node->weight = 0.0f;
                 }
-                if (((CasNode *)node)->pos.y > 1.5f) {
-                    scratch = PPC_FABS(((CasNode *)node)->pos.z);
-                    if (scratch > 0.5 && scratch < 0.6) {
-                        scratch_float = 0.0f;
-                        ((CasNode *)node)->flags = 1;
-                        ((CasNode *)node)->weight = scratch_float;
+                if (node->pos.y > 1.5f) {
+                    if (PPC_FABS(node->pos.z) > 0.5 && PPC_FABS(node->pos.z) < 0.6) {
+                        node->flags = 1;
+                        node->weight = 0.0f;
                     }
                 }
-            } else if (((CasNode *)node)->pos.y > 1.5f) {
-                ((CasNode *)node)->region = 2;
-            } else if (((CasNode *)node)->pos.z > 0.0f) {
-                ((CasNode *)node)->region = 3;
+            } else if (node->pos.y > 1.5f) {
+                node->region = 2;
+            } else if (node->pos.z > 0.0f) {
+                node->region = 3;
             } else {
-                ((CasNode *)node)->region = 4;
+                node->region = 4;
             }
-            i++;
-            node += 68;
         }
-        vertex_or_index = 0;
-        first_node = (uintptr_t)cloth_nodes;
-        while (vertex_or_index < cloth_node_count) {
-            other_index = vertex_or_index + 1;
-            sort_node = (uintptr_t)cloth_nodes + vertex_or_index * 68 + 68;
-            while (other_index < cloth_node_count) {
-                if (((CasNode *)first_node)->region > ((CasNode *)sort_node)->region)
-                    cloth_swap_records(first_node, sort_node, 68);
-                other_index++;
-                sort_node += 68;
+        for (i = 0, first = cloth_nodes; i < cloth_node_count; i++, first++) {
+            for (j = i + 1, other = cloth_nodes + i + 1; j < cloth_node_count; j++, other++) {
+                if (first->region > other->region)
+                    cloth_swap_records(first, other, sizeof(CasNode));
             }
-            vertex_or_index++;
-            first_node += 68;
         }
-        vertex_or_index = 0;
-        sort_node = (uintptr_t)cloth_nodes;
-        while (vertex_or_index < cloth_node_count) {
-            y_node = (uintptr_t)cloth_nodes + vertex_or_index * 68 + 68;
-            new_node_or_index = vertex_or_index + 1;
-            while (new_node_or_index < cloth_node_count) {
-                if (((CasNode *)sort_node)->region == ((CasNode *)y_node)->region &&
-                    ((CasNode *)sort_node)->pos.y > ((CasNode *)y_node)->pos.y)
-                    cloth_swap_records(sort_node, y_node, 68);
-                new_node_or_index++;
-                y_node += 68;
+        for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+            for (j = i + 1, other = cloth_nodes + i + 1; j < cloth_node_count; j++, other++) {
+                if (node->region == other->region && node->pos.y > other->pos.y)
+                    cloth_swap_records(node, other, sizeof(CasNode));
             }
-            vertex_or_index++;
-            sort_node += 68;
         }
-        vertex_or_index = 0;
-        sort_node = (uintptr_t)cloth_nodes;
-        epsilon = 0.00009999999747378752;
-        while (vertex_or_index < cloth_node_count) {
-            z_node = (uintptr_t)cloth_nodes + vertex_or_index * 68 + 68;
-            new_node_or_index = vertex_or_index + 1;
-            while (new_node_or_index < cloth_node_count) {
-                if (((CasNode *)sort_node)->region == ((CasNode *)z_node)->region &&
-                    PPC_FABS((((CasNode *)sort_node)->pos.y - ((CasNode *)z_node)->pos.y)) < epsilon &&
-                    ((CasNode *)sort_node)->pos.z > ((CasNode *)z_node)->pos.z)
-                    cloth_swap_records(sort_node, z_node, 68);
-                new_node_or_index++;
-                z_node += 68;
+        for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+            for (j = i + 1, other = cloth_nodes + i + 1; j < cloth_node_count; j++, other++) {
+                if (node->region == other->region && PPC_FABS(node->pos.y - other->pos.y) < 0.0001f &&
+                    node->pos.z > other->pos.z)
+                    cloth_swap_records(node, other, sizeof(CasNode));
             }
-            vertex_or_index++;
-            sort_node += 68;
         }
-        vertex_or_index = 0;
-        sort_node = (uintptr_t)cloth_nodes;
-        while (vertex_or_index < cloth_node_count) {
-            x_node = (uintptr_t)cloth_nodes + vertex_or_index * 68 + 68;
-            new_node_or_index = vertex_or_index + 1;
-            while (new_node_or_index < cloth_node_count) {
-                if (((CasNode *)sort_node)->region == ((CasNode *)x_node)->region) {
-                    tolerance = 0.00009999999747378752;
-                    if (PPC_FABS((((CasNode *)sort_node)->pos.y - ((CasNode *)x_node)->pos.y)) < tolerance &&
-                        PPC_FABS((((CasNode *)sort_node)->pos.z - ((CasNode *)x_node)->pos.z)) < tolerance &&
-                        ((CasNode *)sort_node)->pos.x > ((CasNode *)x_node)->pos.x)
-                        cloth_swap_records(sort_node, x_node, 68);
-                }
-                new_node_or_index++;
-                x_node += 68;
+        for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+            for (j = i + 1, other = cloth_nodes + i + 1; j < cloth_node_count; j++, other++) {
+                if (node->region == other->region && PPC_FABS(node->pos.y - other->pos.y) < 0.0001f &&
+                    PPC_FABS(node->pos.z - other->pos.z) < 0.0001f && node->pos.x > other->pos.x)
+                    cloth_swap_records(node, other, sizeof(CasNode));
             }
-            vertex_or_index++;
-            sort_node += 68;
         }
-        node_count = cloth_node_count;
         cloth_column_count = 0;
-        row_node = (uintptr_t)cloth_nodes;
         cloth_row_count = 0;
-        for (k = 0; k < node_count - 1; k++) {
-            if (((CasNode *)row_node)->region == 1 && ((CasNode *)row_node)[1].region == 1) {
-                y = ((CasNode *)row_node)->pos.y;
-                next_y = ((CasNode *)row_node)[1].pos.y;
-                scratch = 0.00009999999747378752;
-                if (PPC_FABS((y - next_y)) < scratch) {
-                    if (PPC_FABS(y) < scratch && PPC_FABS(next_y) < scratch)
-                        cloth_column_count++;
-                    cloth_row_count++;
-                }
+        for (i = 0, node = cloth_nodes; i < cloth_node_count - 1; i++, node++) {
+            if (node[0].region == 1 && node[1].region == 1 && PPC_FABS(node[0].pos.y - node[1].pos.y) < 0.0001f) {
+                if (PPC_FABS(node[0].pos.y) < 0.0001f && PPC_FABS(node[1].pos.y) < 0.0001f)
+                    cloth_column_count++;
+                cloth_row_count++;
             }
-            row_node += 68;
         }
-        column_count = cloth_column_count;
-        row_count = cloth_row_count / column_count - 1;
-        cloth_row_count = row_count;
-        total_links = column_count * (row_count + 1) + row_count * (column_count + 1);
-        cloth_link_count = total_links;
-        cloth_links = (CasEdge *)
-            alloc_zeroed_from_heap(__OSCurrHeap, total_links * sizeof(CasEdge), "cloth.c", 433);
-        vertex_or_index = 0;
-        vertex_index_or_node = (uintptr_t)cloth_nodes;
+        cloth_row_count = cloth_row_count / cloth_column_count - 1;
+        cloth_link_count = cloth_column_count * (cloth_row_count + 1) + cloth_row_count * (cloth_column_count + 1);
+        cloth_links = alloc_zeroed_from_heap(__OSCurrHeap, cloth_link_count * sizeof(CasEdge), "cloth.c", 433);
         link_index = 0;
-        while (vertex_or_index < cloth_node_count - 1) {
-            if (((CasNode *)vertex_index_or_node)->region == 1 && ((CasNode *)vertex_index_or_node)[1].region == 1) {
-                row_y = ((CasNode *)vertex_index_or_node)->pos.y;
-                if (PPC_FABS((row_y - ((CasNode *)vertex_index_or_node)[1].pos.y)) < 0.00009999999747378752) {
-                    next_node = vertex_index_or_node + 68;
-                    cloth_links[link_index].a = (CasNode *)vertex_index_or_node;
-                    cloth_links[link_index].b = (CasNode *)next_node;
-                    len_sq = cloth_point_distance_sq( (ClothPoint *)vertex_index_or_node, (ClothPoint *)next_node);
-                    link_unit = 1.0f;
-                    cloth_links[link_index].len_sq = len_sq;
-                    link_over_unit = 1.1f;
-                    scratch_float = 0.95f;
-                    cloth_links[link_index].unread_one = link_unit;
-                    cloth_links[link_index].unread_above_one = link_over_unit;
-                    cloth_links[link_index].unread_below_one = scratch_float;
-                    link_index++;
-                }
+        for (i = 0, node = cloth_nodes; i < cloth_node_count - 1; i++, node++) {
+            if (node[0].region == 1 && node[1].region == 1 && PPC_FABS(node[0].pos.y - node[1].pos.y) < 0.0001f) {
+                cloth_links[link_index].a = node;
+                cloth_links[link_index].b = node + 1;
+                cloth_links[link_index].len_sq = cloth_point_distance_sq(node, node + 1);
+                cloth_links[link_index].unread_one = 1.0f;
+                cloth_links[link_index].unread_above_one = 1.1f;
+                cloth_links[link_index].unread_below_one = 0.95f;
+                link_index++;
             }
-            vertex_or_index++;
-            vertex_index_or_node += 68;
         }
-        vertex_or_index = 0;
-        vertex_index_or_node = (uintptr_t)cloth_nodes;
-        epsilon = 0.00009999999747378752;
-        while (vertex_or_index < cloth_node_count) {
-            column_node_index = vertex_or_index + 1;
-            column_node = (uintptr_t)cloth_nodes + vertex_or_index * 68 + 68;
-            for (; column_node_index < cloth_node_count; column_node_index++, column_node += 68) {
-                if (((CasNode *)vertex_index_or_node)->region == 1 && ((CasNode *)column_node)->region == 1 &&
-                    PPC_FABS((((CasNode *)vertex_index_or_node)->pos.z - ((CasNode *)column_node)->pos.z)) < epsilon) {
-                    cloth_links[link_index].a = (CasNode *)vertex_index_or_node;
-                    cloth_links[link_index].b = (CasNode *)column_node;
-                    len_sq = cloth_point_distance_sq( (ClothPoint *)vertex_index_or_node, (ClothPoint *)column_node);
-                    column_link_unit = 1.0f;
-                    cloth_links[link_index].len_sq = len_sq;
-                    link_over_unit = 1.1f;
-                    scratch_float = 0.95f;
-                    cloth_links[link_index].unread_one = column_link_unit;
-                    cloth_links[link_index].unread_above_one = link_over_unit;
-                    cloth_links[link_index].unread_below_one = scratch_float;
+        for (i = 0, node = cloth_nodes; i < cloth_node_count; i++, node++) {
+            for (j = i + 1, other = cloth_nodes + i + 1; j < cloth_node_count; j++, other++) {
+                if (node->region == 1 && other->region == 1 && PPC_FABS(node->pos.z - other->pos.z) < 0.0001f) {
+                    cloth_links[link_index].a = node;
+                    cloth_links[link_index].b = other;
+                    cloth_links[link_index].len_sq = cloth_point_distance_sq(node, other);
+                    cloth_links[link_index].unread_one = 1.0f;
+                    cloth_links[link_index].unread_above_one = 1.1f;
+                    cloth_links[link_index].unread_below_one = 0.95f;
                     link_index++;
                     break;
                 }
             }
-            vertex_or_index++;
-            vertex_index_or_node += 68;
         }
     }
 }
 
+void cloth_swap_records(void *record_a, void *record_b, s32 size) {
+    void *swap_buffer = alloc_from_heap(__OSCurrHeap, size, "cloth.c", 561);
 
-
-void cloth_swap_records(uintptr_t record_a, uintptr_t record_b, s32 size) {
-    uintptr_t swap_buffer;
-    swap_buffer = (uintptr_t)alloc_from_heap(__OSCurrHeap, size, "cloth.c", 561);
-    mem_util_copy((void *)swap_buffer, (const void *)record_a, size);
-    mem_util_copy((void *)record_a, (const void *)record_b, size);
-    mem_util_copy((void *)record_b, (const void *)swap_buffer, size);
-    alloc_free_to_heap(__OSCurrHeap, (void *)swap_buffer, "cloth.c", 565);
+    mem_util_copy(swap_buffer, record_a, size);
+    mem_util_copy(record_a, record_b, size);
+    mem_util_copy(record_b, swap_buffer, size);
+    alloc_free_to_heap(__OSCurrHeap, swap_buffer, "cloth.c", 565);
 }
 
-
-f32 cloth_point_distance_sq(ClothPoint *a, ClothPoint *b) {
+f32 cloth_point_distance_sq(CasNode *a, CasNode *b) {
     return cloth_distance_sq(&a->pos, &b->pos);
 }
 
 
-struct Slot8 {
-    struct ClothModel *ptr;
-    u32 pad_4;
-};
-
-typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-} ClothWords3;
-
-typedef struct {
-    ClothWords3 v;
-    u8 pad[0x34];
-} ClothWaveVertex;
-
-typedef struct {
-    u8 flags;
-    u8 region;
-    u8 vertex_count;
-    u16 vertex_indices[6];
-    ClothWords3 pos;
-    u32 prev_pos_x;
-    u32 prev_pos_y;
-    u32 prev_pos_z;
-    ClothWords3 rest_pos;
-    u8 pad_34[0x10];
-} ClothWaveNode;
-
-typedef struct {
-    u8 pad_0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-} ClothNodePos;
-
-
-#define ARR ((ClothWaveNode *)cloth_nodes)
-#define N (&ARR[i])
-#define B ((u8 *)N)
-#define NF ((ClothNodePos *)B)
-
 void cloth_update_wave_mode(void) {
-    struct Slot8 *tab;
-    struct ClothModel *obj;
-    ClothWaveVertex *out;
+    AvModel *obj;
+    ClothCalcVertex *vertices;
     u32 i;
     u32 j;
-    f64 t;
 
-    tab = (struct Slot8 *)cloth_test_archive->entries;
-    obj = tab[cloth_test_model_index].ptr;
-    if (obj == 0) {
+    obj = cloth_test_archive->entries[cloth_test_model_index].model;
+    if (obj == NULL) {
         return;
     }
-    out = (ClothWaveVertex *)av_disp_get_effective_vertices(obj);
+    vertices = av_disp_get_effective_vertices(obj);
     if (obj->flags & 0x10) {
         for (i = 0; i < cloth_node_count; i++) {
-            ClothWaveNode *n = (ClothWaveNode *)B;
-            n->pos = n->rest_pos;
-            for (j = 0; j < N->vertex_count; j++) {
-                out[N->vertex_indices[j]].v = N->pos;
+            cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
+            for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
             }
         }
     }
     for (i = 0; i < cloth_node_count; i++) {
-        if (N->region == 1 && (N->flags & 1) == 0) {
-            t = 0.01 * mathutil_sin((s16)((game_frame_count + i * i) << 8));
-            NF->x += t;
-            t = 0.01 * mathutil_sin((s16)(((game_frame_count + i * i + i) << 7) + 0x4000));
-            NF->y += t;
-            t = 0.01 * mathutil_sin((s16)((game_frame_count + i * i * i) << 9));
-            NF->z += t;
-            for (j = 0; j < N->vertex_count; j++) {
-                out[N->vertex_indices[j]].v = N->pos;
+        if (cloth_nodes[i].region == 1 && (cloth_nodes[i].flags & 1) == 0) {
+            cloth_nodes[i].pos.x += 0.01 * mathutil_sin((s16)((game_frame_count + i * i) << 8));
+            cloth_nodes[i].pos.y += 0.01 * mathutil_sin((s16)(((game_frame_count + i * i + i) << 7) + 0x4000));
+            cloth_nodes[i].pos.z += 0.01 * mathutil_sin((s16)((game_frame_count + i * i * i) << 9));
+            for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
             }
         }
     }
@@ -707,7 +516,7 @@ struct ClothArchiveModel;
  * two nodes of each link whose squared length passes unk_8, pushes nodes out to 0.55 from the camera, stores each
  * node's displacement this step in unk_34 and copies the positions into the model's vertices */
 void cloth_update_dangle_mode(void) {
-    ClothObj *model;
+    AvModel *model;
     ClothDangleVertex *out;
     CameraState *cam;
     CasEdge *e;
@@ -715,11 +524,11 @@ void cloth_update_dangle_mode(void) {
     u32 j;
     CasNode *n;
 
-    model = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
+    model = cloth_test_archive->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
-    out = ((ClothDangleVertex *)av_disp_get_effective_vertices( (struct ClothModel *)(struct ClothArchiveModel *)(model)));
+    out = av_disp_get_effective_vertices( model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;
@@ -734,16 +543,16 @@ void cloth_update_dangle_mode(void) {
         CasNode *a;
         CasNode *b;
         Vec3 delta;
-        f32 length_or_scale;
+        f32 length;
         a = e->a;
         b = e->b;
-        length_or_scale = cloth_link_delta(&a->pos, &b->pos, &delta);
-        if (length_or_scale - 0.0001f > e->len_sq) {
+        length = cloth_link_delta(&a->pos, &b->pos, &delta);
+        if (length - 0.0001f > e->len_sq) {
             f32 inv, r, s, k, wa, wb;
-            inv = mathutil_rsqrt_and_sqrt(length_or_scale, &length_or_scale);
+            inv = mathutil_rsqrt_and_sqrt(length, &length);
             r = mathutil_sqrt(e->len_sq);
-            s = inv * (length_or_scale - r);
-            length_or_scale = s;
+            s = inv * (length - r);
+            length = s;
             delta.x *= s;
             delta.y *= s;
             delta.z *= s;
@@ -837,7 +646,7 @@ struct ClothArchiveModel;
  * places every other node at its unk_28 point through that matrix, applies the links, stores each node's
  * displacement this step in unk_34 and copies all positions into the model's vertices */
 void cloth_update_spin_mode(void) {
-    ClothObj *model;
+    AvModel *model;
     ClothSpinVertex *out;
     CasEdge *e;
     u32 i;
@@ -851,11 +660,11 @@ void cloth_update_spin_mode(void) {
     mathutil_mtxA_rotate_z(32768.0f * pad_axis_values[1].substickY);
     mathutil_mtxA_translate_xyz(-16.4f, -0.75f, 0.0f);
     mathutil_mtxA_to_mtx(mtx);
-    model = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
+    model = cloth_test_archive->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
-    out = ((ClothSpinVertex *)av_disp_get_effective_vertices( (struct ClothModel *)(struct ClothArchiveModel *)(model)));
+    out = av_disp_get_effective_vertices( model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;
@@ -877,16 +686,16 @@ void cloth_update_spin_mode(void) {
         CasNode *a;
         CasNode *b;
         Vec3 delta;
-        f32 length_or_scale;
+        f32 length;
         a = e->a;
         b = e->b;
-        length_or_scale = cloth_link_delta(&a->pos, &b->pos, &delta);
-        if (length_or_scale - 0.0001f > e->len_sq) {
+        length = cloth_link_delta(&a->pos, &b->pos, &delta);
+        if (length - 0.0001f > e->len_sq) {
             f32 inv, r, s, k, wa, wb;
-            inv = mathutil_rsqrt_and_sqrt(length_or_scale, &length_or_scale);
+            inv = mathutil_rsqrt_and_sqrt(length, &length);
             r = mathutil_sqrt(e->len_sq);
-            s = inv * (length_or_scale - r);
-            length_or_scale = s;
+            s = inv * (length - r);
+            length = s;
             delta.x *= s;
             delta.y *= s;
             delta.z *= s;

@@ -13,7 +13,7 @@
 #include "dol/gx_state_cache.h"
 #include "dolphin/gx/GXPriv.h"
 #include "mathutil_lc.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 
 /* the converter's idea of the structs */
 _Static_assert(sizeof(AvModel) == 80 && __builtin_offsetof(AvModel, textureObjects) == 40 && __builtin_offsetof(AvModel, matrices) == 48 &&

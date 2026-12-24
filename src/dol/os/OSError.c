@@ -38,9 +38,7 @@ u32 OSGetStackPointer();
 
 int vprintf(const char *, va_list);
 
-s32 OSDisableScheduler();
 
-s32 OSEnableScheduler();
 
 
 
@@ -160,7 +158,7 @@ void __OSUnhandledException(__OSException exception, OSContext *context, u32 dsi
             msr = PPCMfmsr();
             PPCMtmsr(msr | (1 << (31 - 18)));
             if (__OSFPUContext) {
-                OSSaveFPUContext((OSContext *)__OSFPUContext);
+                OSSaveFPUContext(__OSFPUContext);
             }
             fpscr = PPCMffpscr();
             fpscr &= ~((((((1 << (31 - 11)))) | ((((1 << (31 - 10)))) | (((1 << (31 - 12))))))) | (1 << (31 - 9)) |

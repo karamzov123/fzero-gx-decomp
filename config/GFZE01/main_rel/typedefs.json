@@ -9,7 +9,7 @@
   "type": "GameCamera *"
  },
  "free_camera_keys": {
-  "self": "CameraParameters"
+  "type": "CameraState[2]"
  },
  "race_select": {
   "type": "RaceSelect"
@@ -27,10 +27,7 @@
   "type": "PeekZNode **"
  },
  "objput_state": {
-  "fields": {
-   "20": "uintptr_t",
-   "24": "uintptr_t"
-  }
+  "type": "ObjPutState"
  },
  "camera_manager": {
   "type": "CameraManager *"
@@ -45,7 +42,7 @@
   "type": "s32"
  },
  "live_camera_table": {
-  "target": "Obj_1_bss_17C4_At0"
+  "type": "LiveCameraKey *"
  },
  "accessory_joint_ids": {
   "array": {
@@ -157,58 +154,7 @@
   "type": "char[8]"
  },
  "current_background": {
-  "arrays": {
-   "2": {
-    "size": 4
-   },
-   "8C": {
-    "size": 16
-   }
-  },
-  "elem_2": "BackgroundColor",
-  "elem_8C": "BackgroundViewLod",
-  "fields": {
-   "0": "s16",
-   "1C": "f32[4]",
-   "2C": "void *[3]",
-   "38": "u32",
-   "40": "u32",
-   "44": "u32",
-   "48": "u32",
-   "4C": "u32",
-   "50": "u32",
-   "54": "u32",
-   "58": "u32",
-   "5C": "u32",
-   "6": "u8[4]",
-   "60": "u32",
-   "64": "s32",
-   "68": "struct OrdTblNode *",
-   "6C": "u32",
-   "70": "u8",
-   "74": "u32",
-   "78": "u8 *",
-   "7C": "u32",
-   "80": "u32",
-   "84": "s32",
-   "88": "u32",
-   "9C": "f32",
-   "A0": "u16",
-   "C": "u32[4]"
-  },
-  "fields_2": {
-   "0": "u8",
-   "1": "u8",
-   "2": "u8",
-   "3": "u8"
-  },
-  "fields_8C": {
-   "0": "s32",
-   "4": "s32",
-   "8": "f32",
-   "C": "f32"
-  },
-  "self": "Obj_1_data_2A7E0"
+  "type": "BackgroundState"
  },
  "phys_pylon_objs": {
   "type": "u32",
@@ -413,5 +359,368 @@
  },
  "screen_effect_mode_images": {
   "type": "ScreenEffectImages[38]"
+ },
+ "camera_manager": {
+  "type": "CameraManager *"
+ },
+ "live_camera_shot_init_funcs": {
+  "type": "void (*[7])(LiveCamera *camera)"
+ },
+ "rep_memcard_next_state": {
+  "type": "s32"
+ },
+ "rep_memcard_data": {
+  "type": "void *"
+ },
+ "rep_memcard_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "rep_memcard_state": {
+  "type": "s32"
+ },
+ "check_behind_cars": {
+  "type": "u32 [4]"
+ },
+ "check_behind_dists": {
+  "type": "f32 [4]"
+ },
+ "sprite_wide_anchor_enabled": {
+  "type": "s32"
+ },
+ "sprite_wide_anchor_x": {
+  "type": "s32"
+ },
+ "font_table": {
+  "type": "FontInfo [44]"
+ },
+ "sprite_last_mask": {
+  "type": "FontDrawPacket *"
+ },
+ "sprite_buf_count": {
+  "type": "u16"
+ },
+ "font_furigana_markup": {
+  "type": "s32"
+ },
+ "sprite_buf": {
+  "type": "FontDrawPacket *"
+ },
+ "sprite_offset_y": {
+  "type": "s32"
+ },
+ "font_glyph_dma_busy": {
+  "type": "volatile s32"
+ },
+ "font_file_dma_busy": {
+  "type": "volatile s32"
+ },
+ "frustum_saved": {
+  "type": "Frustum"
+ },
+ "sprite_offset_x": {
+  "type": "s32"
+ },
+ "sprite_saved_wide_anchor_enabled": {
+  "type": "s32"
+ },
+ "sprite_saved_wide_anchor_x": {
+  "type": "s32"
+ },
+ "sprite_alpha_scale": {
+  "type": "f32"
+ },
+ "game_initialized": {
+  "type": "u8"
+ },
+ "game_submode_timer": {
+  "type": "s32"
+ },
+ "game_capture_buffer": {
+  "type": "void *"
+ },
+ "game_menu_cursor": {
+  "type": "s8"
+ },
+ "scene_model_names": {
+  "type": "char *[8]"
+ },
+ "game_racer_balances": {
+  "type": "s16 [30]"
+ },
+ "game_arrow_timers": {
+  "type": "u16 [4]"
+ },
+ "game_pause_menu_open": {
+  "type": "s32"
+ },
+ "game_next_mode": {
+  "type": "s16"
+ },
+ "story_progress": {
+  "type": "StoryProgress"
+ },
+ "motasglist_null_key": {
+  "type": "MotaKey"
+ },
+ "rob_test_cursor": {
+  "type": "s32"
+ },
+ "rob_test_is_part_info_on": {
+  "type": "s32"
+ },
+ "emb_projection_unused_u32": {
+  "type": "u32"
+ },
+ "emb_projection_draw_disabled": {
+  "type": "u8"
+ },
+ "emb_projection_current_view": {
+  "type": "EmbProjectionView *[2]"
+ },
+ "emb_projection_view_counts": {
+  "type": "u8 [4]"
+ },
+ "bg_big_noops_enabled": {
+  "type": "s32"
+ },
+ "load_queue_write_index": {
+  "type": "s32"
+ },
+ "load_aram_end": {
+  "type": "u32"
+ },
+ "load_aram_read_busy": {
+  "type": "volatile s32"
+ },
+ "load_stream_read_state": {
+  "type": "volatile s32"
+ },
+ "game_face_event": {
+  "type": "s32"
+ },
+ "game_face_disp_events": {
+  "type": "s32 [2]"
+ },
+ "game_start_flags_keep_mask": {
+  "type": "s32"
+ },
+ "game_fail_record_messages": {
+  "type": "char *[6]"
+ },
+ "light_scene_def_null": {
+  "type": "LightDef"
+ },
+ "ghost_file_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "ghost_list_requested": {
+  "type": "s32"
+ },
+ "ghost_aram_transfer_done": {
+  "type": "volatile s32"
+ },
+ "ghost_list_frames": {
+  "type": "GhostFrame *[127]"
+ },
+ "debug_print_enabled": {
+  "type": "s32"
+ },
+ "debug_print_font_types": {
+  "type": "u32 [3]"
+ },
+ "rel_loader_module_names": {
+  "type": "char *[18]"
+ },
+ "game_view_end_timers": {
+  "type": "u16 [4]"
+ },
+ "font_furigana_visible": {
+  "type": "s32"
+ },
+ "effect_next_serial": {
+  "type": "s16"
+ },
+ "effect_unused_index_table": {
+  "type": "u32 [372]"
+ },
+ "effect_smoke_count": {
+  "type": "s32"
+ },
+ "effect_bg_thunder01_fade_frames": {
+  "type": "s32"
+ },
+ "effect_car_front_thunder_out_shape": {
+  "type": "f32 [15][2]"
+ },
+ "result_ranking_scroll_page": {
+  "type": "s32"
+ },
+ "result_list_order": {
+  "type": "u8 *"
+ },
+ "game_exit_requested": {
+  "type": "s32"
+ },
+ "result_list_race_shown": {
+  "type": "s32"
+ },
+ "result_list_count": {
+  "type": "u8"
+ },
+ "result_list_total_shown": {
+  "type": "s32"
+ },
+ "result_name_entry_pending": {
+  "type": "s32"
+ },
+ "rep_memcard_data_size": {
+  "type": "u32"
+ },
+ "hud_course_view_course_name_x": {
+  "type": "f32"
+ },
+ "starter_compo_jpeg_work": {
+  "type": "uintptr_t"
+ },
+ "get_line_samples": {
+  "type": "u8 *"
+ },
+ "get_line_unread_minus_one": {
+  "type": "s16"
+ },
+ "fog_state": {
+  "type": "CourseFogState"
+ },
+ "game_main_event_manager": {
+  "type": "TaskManager *"
+ },
+ "game_draw_event_manager": {
+  "type": "TaskManager *"
+ },
+ "game_ui_event_manager": {
+  "type": "TaskManager *"
+ },
+ "load_slots": {
+  "type": "LoadSlot [0x400]"
+ },
+ "car_test_scene": {
+  "type": "CarTest *"
+ },
+ "enemy_ctrl_cpu_slots": {
+  "type": "CpuSlot *"
+ },
+ "avline_buffered_lines": {
+  "type": "AvLine *"
+ },
+ "avline_state": {
+  "type": "AvLineState"
+ },
+ "prog_question": {
+  "type": "ProgScan *"
+ },
+ "objput_tex_mtx_state": {
+  "type": "ObjPutTexMtxState"
+ },
+ "font_text_bounds": {
+  "type": "FontBounds"
+ },
+ "font_test_state": {
+  "type": "FontViewer"
+ },
+ "font_highlight_bounds": {
+  "type": "FontBounds"
+ },
+ "rob_test_motion_list": {
+  "type": "RobMotionQueue *"
+ },
+ "bg_big_waters": {
+  "type": "BgBigWater [5]"
+ },
+ "stcoli_sect_patches": {
+  "type": "StcoliEntry *[36]"
+ },
+ "custom_memcard_garage_buffer": {
+  "type": "CustomMemcardAsync"
+ },
+ "ghost_list": {
+  "type": "GhostSlot [127]"
+ },
+ "debug_print_entry": {
+  "type": "PrintEntry"
+ },
+ "game_result_views": {
+  "type": "GameResultView [4]"
+ },
+ "cmd_code_pads": {
+  "type": "CmdCodePad [4]"
+ },
+ "bg_win_strings": {
+  "type": "BgWinStrings"
+ },
+ "effect_car_front_thunder_shape": {
+  "type": "FrontThunderOffset [14]"
+ },
+ "burner_pool": {
+  "type": "BurnerPool *"
+ },
+ "burner_types": {
+  "type": "BurnerType [2]"
+ },
+ "background_handlers": {
+  "type": "BackgroundHandlers [22]"
+ },
+ "current_perspective": {
+  "type": "Perspective"
+ },
+ "saved_perspective": {
+  "type": "Perspective"
+ },
+ "start_gate_state": {
+  "type": "StartGateState"
+ },
+ "sprite_objects": {
+  "type": "Sprite [64]"
+ },
+ "live_camera_shot_ease": {
+  "type": "CamEase"
+ },
+ "effect_exit_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "effect_update_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "effect_init_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "coli_test_funcs": {
+  "type": "ColiTestFn [33]"
+ },
+ "font_state": {
+  "type": "FontState"
+ },
+ "font_saved_state": {
+  "type": "FontState"
+ },
+ "font_char_counts": {
+  "type": "s32 [0x2C]"
+ },
+ "font_chars": {
+  "type": "u16 []"
+ },
+ "font_glyph_heaps": {
+  "type": "s32 []"
+ },
+ "game_racer_cars": {
+  "type": "s8 [0x20]"
+ },
+ "rob_test_name_str_gazelle": {
+  "type": "char []"
+ },
+ "rel_loader_module": {
+  "type": "RelModule"
+ },
+ "force_effect_wheels": {
+  "type": "ForceEffectWheel[4]"
  }
 }

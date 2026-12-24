@@ -111,7 +111,7 @@ extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void stage_preload(s32, s32);
 extern char *car_get_file_name(s16, char *, s32);
 extern void car_preload_common_textures(void);
@@ -156,7 +156,7 @@ extern void operation_exit(void);
 extern void license_card_init(void);
 extern void license_card_update(void);
 extern void license_card_exit(void);
-extern void OperationCardDisp(void);
+extern void OperationCardDisp(void *context);
 extern void title_ranking_screen_init(void);
 extern void title_ranking_screen_update(void);
 extern void title_ranking_screen_exit(void);
@@ -492,7 +492,7 @@ static s32 check_start(GamePad *pad, PADStatus *status, s32 count) {
     return 0;
 }
 
-int title_demo_race_update(u32 *flags) {
+s32 title_demo_race_update(RaceState *race) {
     if (title_demo_frames_left != 0) {
         title_demo_frames_left--;
     } else {
@@ -500,13 +500,13 @@ int title_demo_race_update(u32 *flags) {
         title_demo_frames_left = FRAMES(title_steps[title_demo_step].wait);
     }
     if (title_steps[title_demo_step].cmd == 6) {
-        *flags &= ~4;
+        race->flags &= ~4;
         return 2;
     }
     if (title_steps[title_demo_step].cmd == 0) {
-        *flags &= ~4;
+        race->flags &= ~4;
     } else {
-        *flags |= 4;
+        race->flags |= 4;
         font_reset();
         font_set_align(9);
         font_enable_shadow();
@@ -545,27 +545,27 @@ int title_demo_race_update(u32 *flags) {
     return 0;
 }
 
-int title_demo_race_check_end(void) {
+s32 title_demo_race_check_end(RaceState *race) {
     return 0;
 }
 
-int title_demo_race_update_paused(void) {
+s32 title_demo_race_update_paused(void) {
     title_demo_is_start_pressed = 1;
     check_start(pad_buttons, pad_status, 1);
     return 6;
 }
 
-s32 title_demo_race_start(void) {
+s32 title_demo_race_start(RaceState *race) {
     title_demo_race_start_cleared = 0;
     hud_hide_all();
     return 0;
 }
 
 void title_demo_race_setup(RaceState *obj) {
-    obj->race_update = (GameStepFn)title_demo_race_update;
-    obj->race_update_paused = (s32 (*)(void))title_demo_race_update_paused;
-    obj->check_race_end = (GameModeFn)title_demo_race_check_end;
-    obj->race_start_init = (GameStepFn)title_demo_race_start;
+    obj->race_update = title_demo_race_update;
+    obj->race_update_paused = title_demo_race_update_paused;
+    obj->check_race_end = title_demo_race_check_end;
+    obj->race_start_init = title_demo_race_start;
     title_demo_frames_left = 0;
     title_demo_step = -1;
     camera_set_type(1, 0);
@@ -5943,7 +5943,7 @@ void title_operation_init(void) {
         title_light_buf = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         light_init_buf(title_light_buf);
         event_set_manager(title_event_manager);
-        title_light_event = event_set("LightMain", (TaskCallback)LightMain, title_light_buf, 2);
+        title_light_event = event_set("LightMain", LightMain, title_light_buf, 2);
     }
 }
 
@@ -6004,8 +6004,8 @@ void title_card_init(void) {
         title_light_buf = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         light_init_buf(title_light_buf);
         event_set_manager(title_event_manager);
-        title_light_event = event_set("LightMain", (TaskCallback)LightMain, title_light_buf, 2);
-        title_license_card_disp_event = event_set("OperationCardDisp", (TaskCallback)OperationCardDisp, 0, 0x1C);
+        title_light_event = event_set("LightMain", LightMain, title_light_buf, 2);
+        title_license_card_disp_event = event_set("OperationCardDisp", OperationCardDisp, 0, 0x1C);
     }
 }
 

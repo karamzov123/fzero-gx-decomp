@@ -427,6 +427,12 @@ static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *
     return count;
 }
 
+/* Every field write leaves through the one failure exit of adxsje_output_header. */
+#define ADXSJE_WRITE(source, element_size, count)                                  \
+    if (adxsje_write68((source), (element_size), (count), output) != (count)) {    \
+        goto fail; /* one failure exit, as in the original control flow */                \
+    }
+
 s32 adxsje_output_header(AdxSjeHandle *encoder, SJ *output) {
     s32 signature_length;
     s32 written;
@@ -448,63 +454,63 @@ s32 adxsje_output_header(AdxSjeHandle *encoder, SJ *output) {
     }
 
     signature = 0x8000;
-    if (adxsje_write68(&signature, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&signature, 2, 1);
     header = encoder->header_length;
-    if (adxsje_write68(&header, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&header, 2, 1);
     byte_field = encoder->encoding_type;
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     byte_field = encoder->block_size;
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     byte_field = encoder->bits_per_sample;
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     byte_field = encoder->channel_count;
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     word_field = encoder->sample_rate;
-    if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&word_field, 4, 1);
     word_field = encoder->total_samples;
-    if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&word_field, 4, 1);
     half_field = encoder->cutoff_frequency;
-    if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&half_field, 2, 1);
     byte_field = 4;
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     if (encoder->random_state == 0) {
         byte_field = 0;
     } else {
         byte_field = 8;
     }
-    if (adxsje_write68(&byte_field, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&byte_field, 1, 1);
     word_field = 0;
-    if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&word_field, 4, 1);
     half_field = encoder->initial_previous0[0];
-    if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&half_field, 2, 1);
     half_field = encoder->initial_previous1[0];
-    if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&half_field, 2, 1);
     half_field = encoder->initial_previous0[1];
-    if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&half_field, 2, 1);
     half_field = encoder->initial_previous1[1];
-    if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    ADXSJE_WRITE(&half_field, 2, 1);
 
     written = 0x1C;
     if (encoder->loop_count > 0) {
         half_field = encoder->loop_insert_samples;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         half_field = encoder->loop_count;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         index = 0;
         written = 0x20;
         for (; index < encoder->loop_count; index++) {
             half_field = index;
-            if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&half_field, 2, 1);
             half_field = 1;
-            if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&half_field, 2, 1);
             word_field = encoder->loop_start_sample;
-            if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&word_field, 4, 1);
             word_field = encoder->loop_start_offset;
-            if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&word_field, 4, 1);
             word_field = encoder->loop_end_sample;
-            if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&word_field, 4, 1);
             word_field = encoder->loop_end_offset;
-            if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&word_field, 4, 1);
             written += 0x14;
         }
     }
@@ -512,65 +518,37 @@ s32 adxsje_output_header(AdxSjeHandle *encoder, SJ *output) {
     if (encoder->ainf_enabled == 1) {
         if (encoder->loop_count == 0) {
             word_field = 0;
-            if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            ADXSJE_WRITE(&word_field, 4, 1);
             written += 4;
         }
         word_field = 0x41494E46;
-        if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&word_field, 4, 1);
         word_field = 0x18;
-        if (adxsje_write68(&word_field, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
-        if (adxsje_write68(encoder->ainf, 1, sizeof(encoder->ainf), output) != sizeof(encoder->ainf)) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&word_field, 4, 1);
+        ADXSJE_WRITE(encoder->ainf, 1, sizeof(encoder->ainf));
         half_field = encoder->ainf_out_volume;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         half_field = 0;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         half_field = encoder->ainf_pan_left;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         half_field = encoder->ainf_pan_right;
-        if (adxsje_write68(&half_field, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        ADXSJE_WRITE(&half_field, 2, 1);
         written += 0x20;
     }
 
     byte_field = 0;
     limit = encoder->header_length - signature_length;
     while (written < limit) {
-        if (adxsje_write68(&byte_field, 1, 1, output) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
+        ADXSJE_WRITE(&byte_field, 1, 1);
         written++;
     }
-    if (adxsje_write68((void *)adxsje_signature, 1, signature_length, output) != signature_length) {
-        goto fail; /* error: single shared failure exit */
-    }
+    ADXSJE_WRITE((void *)adxsje_signature, 1, signature_length);
     written += signature_length;
     return written + 4;
 
 fail:
-    /* every field write funnels into this single shared failure exit */
     return 0;
-}
-
-static inline void adxsje_put(SJ *output, void *data, s32 size) {
-    SJCK chunk;
-    output->interface->get_chunk(output, 0, size, &chunk);
-    if (chunk.len < size) {
-        output->interface->unget_chunk(output, 0, &chunk);
-    } else {
-        memcpy(chunk.data, data, size);
-        output->interface->put_chunk(output, 1, &chunk);
-    }
-}
-
-static inline void adxsje_put16(SJ *output, void *data) {
-    SJCK chunk;
-    output->interface->get_chunk(output, 0, 2, &chunk);
-    if (chunk.len < 2) {
-        output->interface->unget_chunk(output, 0, &chunk);
-    } else {
-        s16 *cursor = (s16 *)chunk.data;
-        *cursor++ = *(s16 *)data;
-        output->interface->put_chunk(output, 1, &chunk);
-    }
 }
 
 s32 adxsje_write_end_code(AdxSjeHandle *encoder) {
@@ -594,12 +572,12 @@ s32 adxsje_write_end_code(AdxSjeHandle *encoder) {
         return 0;
     }
     value = 0x8001;
-    adxsje_put16(output, &value);
+    adxsje_write68(&value, 2, 1, output);
     value = end_size;
-    adxsje_put16(output, &value);
+    adxsje_write68(&value, 2, 1, output);
     zero = 0;
     for (index = 0; index < end_size; index++) {
-        adxsje_put(output, &zero, 1);
+        adxsje_write68(&zero, 1, 1, output);
     }
     return output_size;
 }
@@ -727,10 +705,10 @@ s32 adxsje_output_sdata(AdxSjeHandle *encoder) {
         }
         sample = value;
         byte = sample >> 8;
-        adxsje_put(output, &byte, 1);
+        adxsje_write68(&byte, 1, 1, output);
         byte = sample;
-        adxsje_put(output, &byte, 1);
-        adxsje_put(output, encoder->encoded[channel], sizeof(encoder->encoded[channel]));
+        adxsje_write68(&byte, 1, 1, output);
+        adxsje_write68(encoder->encoded[channel], 1, sizeof(encoder->encoded[channel]), output);
         total_size += ADXSJE_BLOCK_BYTES;
     }
     return total_size;

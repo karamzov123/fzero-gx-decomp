@@ -19,7 +19,7 @@ neither as a device nor as natural C, and it is replaced by a real body when evi
 
 ## Where they are
 
-43 comments cover 45 stand-ins.
+44 comments cover 46 stand-ins.
 
 | File | Stand-in | What is left in retail | What we checked |
 |---|---|---|---|
@@ -54,6 +54,7 @@ neither as a device nor as natural C, and it is replaced by a real body when evi
 | `rel/main_rel/live_camera.c` | `live_camera_layout_rodata_1c8` | 0.03 | No function of the file reads it |
 | `rel/main_rel/phys.c` | `phys_stripped_model_names` | "BIGROCK02" and "C38_ROAD02" | No reader |
 | `rel/main_rel/phys.c` | `phys_stripped_axis`, `phys_stripped_yellow` | An axis vector, six green colours, 200.0 and a yellow colour | No reader |
+| `rel/main_rel/relocation.c` | `relocation_stripped_print_header` | The 13 format strings of a module header dump, at the start of `.data` | The strings name the fields of `OSModuleHeader` in order; nothing in GX refers to them |
 | `rel/main_rel/screen_effect_b.c` | `screen_effect_b_data_tail` | "FC" and "ROAD_MDL_NOCOLI" | No reader in any region, and F-Zero AX lacks the strings |
 | `rel/main_rel/som.c` | `som_probe_1810` | The position of the decoder's thread object in `.bss`, right after its argument block | The only retail user, fn_1_13018, comes after the functions that first use the reader state; F-Zero AX has no thread start either |
 | `rel/main_rel/sel_static_disp.c` | `sel_static_disp_stripped_head` | 50.0, 0.75, 0.5, 100.0, 12.0 (not in the Japanese build), 24.0 at the head of `.rodata`, before the first function | No retail function reads them from this position; other functions only reuse the pooled words |

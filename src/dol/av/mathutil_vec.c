@@ -56,9 +56,9 @@ extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern f32 mathutil_vec_normalize_len(void *vec);
 extern void mathutil_mtxA_from_translate(void *translation);
 extern void mathutil_mtxA_from_rotate_x(s16 angle);
-extern void mathutil_mtxA_from_rotate_y();
+extern void mathutil_mtxA_from_rotate_y(s16 angle);
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
-extern void mathutil_mtxA_push();
+extern void mathutil_mtxA_push(void);
 extern void mathutil_mtxA_pop(void);
 extern void mathutil_mtxA_from_mtx(void *mtx);
 extern void mathutil_mtxA_get_3x3(void *mtx);
@@ -129,7 +129,7 @@ f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec) {
     f32 x;
     f32 v;
 
-    mathutil_mtxA_from_rotate_y(rot[1], vec, length);
+    mathutil_mtxA_from_rotate_y(rot[1]);
     mathutil_mtxA_rotate_x(rot[0]);
     pool = mathutilData->mtxA[0];
     v = -length;
@@ -229,7 +229,7 @@ u16 mathutil_mtxA_get_z_axis_yaw(void) {
 void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
     VecPair vec;
 
-    mathutil_mtxA_push(yaw, pitch, roll);
+    mathutil_mtxA_push();
 
     vec.up.x = 0.0f;
     vec.up.y = 1.0f;
@@ -273,7 +273,7 @@ void mathutil_mtxA_to_roll_yaw_pitch(s16 *roll, s16 *yaw, s16 *pitch) {
     Vec3 x_axis;
     Vec3 y_axis;
 
-    mathutil_mtxA_push(roll, yaw, pitch);
+    mathutil_mtxA_push();
 
     x_axis.x = 1.0f;
     x_axis.y = 0.0f;
@@ -386,7 +386,7 @@ void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_ta
     if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
         factor = -1.0f / (view_z * perspective_tan);
         ndc_pos->x = factor * (ndc_pos->x * (2.0f * mathutil_screen_half_height / (2.0f * mathutil_screen_half_width)));
-        ndc_pos->y = ndc_pos->y * factor;
+        ndc_pos->y *= factor;
     } else {
         ndc_pos->x = 10000.0f;
         ndc_pos->y = 10000.0f;

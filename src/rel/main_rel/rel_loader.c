@@ -4,14 +4,8 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 
-typedef struct RelModule {
-    void *module;
-    void *bss;
-} RelModule;
 
 extern u32 alloc_recreate_main_heap(void);
-extern void rel_load_module(const char *path, RelModule *rel);
-extern void RelDest(RelModule *rel);
 
 char *rel_loader_module_names[18] = {
     "advertise", "sel", "", "option", "test", "customize", "car_colchg", "acsetup", "movie",

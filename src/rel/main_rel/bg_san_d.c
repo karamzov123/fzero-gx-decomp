@@ -1,5 +1,4 @@
-#include "minmax.h"
-#include "game/main_rel/car_progress.h"
+#include "rel/main_rel/ord_tbl_api.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/objput_api.h"
@@ -20,10 +19,6 @@ extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
-extern void *ord_tbl_get_entry(s32);
-extern void *ord_tbl_alloc_node(s32);
-extern void bg_for_draw_green_light();
-extern void ord_tbl_insert_node(void *, void *);
 
 void bg_for_load(void) {
 }
@@ -32,10 +27,10 @@ void bg_for_load(void) {
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-extern void bg_for_init_spot_lights();
+extern void bg_for_init_spot_lights(BgForWork *container);
 
 void bg_for_init(void) {
-    BgForWork *obj = (BgForWork *)current_background.work;
+    BgForWork *obj = current_background.work;
 
     obj->spots.count = 0;
     background_init_common();
@@ -59,7 +54,7 @@ void bg_for_update(void) {
     s32 entry_index;
     intptr_t view_info;
 
-    work = (BgForWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     view_info = background_get_view_count_mask();
     bg_for_spawn_smoke();
@@ -75,12 +70,12 @@ void bg_for_update(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_for_exit_spot_lights();
+extern void bg_for_exit_spot_lights(BgForWork *container);
 
 void bg_for_exit(void) {
     BgForWork *obj;
 
-    obj = (BgForWork *)current_background.work;
+    obj = current_background.work;
     screen_effect_free_heap();
     bg_for_exit_spot_lights(obj);
     sun_flare_exit(&obj->flare);
@@ -91,7 +86,7 @@ void bg_for_draw(void) {
     BgForWork *background;
     u32 view_count_mask;
 
-    background = (BgForWork *)current_background.work;
+    background = current_background.work;
     view_count_mask = background_get_view_count_mask();
     sun_flare_draw(&background->flare);
     bg_for_queue_green_light(background);
@@ -109,13 +104,10 @@ void bg_for_init_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
-    count = container->spots.count;
     entry = container->spots.lights;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         entry->point_count = 1;
         spot_light_init_peek(entry);
-        count--;
-        entry++;
     }
 }
 
@@ -126,16 +118,15 @@ void bg_for_exit_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
-    count = container->spots.count;
     entry = container->spots.lights;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         spot_light_exit(entry);
-        count--;
-        entry++;
     }
 }
 
 #include "game/game_main.h"
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
 extern f32 mathutil_sin(s32);
 
 
@@ -147,8 +138,7 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
 
     saved_arg = view_count_mask;
     entry = container->spots.lights;
-    count = container->spots.count;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         if (((1) & ((entry->flags >> 28)))) {
             entry->color.x = 0.6499999761581421f;
             entry->color.y = 0.75f;
@@ -161,13 +151,11 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
             entry->color.x = PPC_FABS(mathutil_sin(
                 (182.04444885253906f * game_frame_count)));
             entry->color.y = PPC_FABS(mathutil_sin(
-                ((((game_frame_count) * (182.04444885253906f)) * (0.5)))));
+                ((((game_frame_count) * 182.04444885253906f) * 0.5))));
             entry->color.z = PPC_FABS(mathutil_sin(
                 (2.0 * (182.04444885253906f * game_frame_count))));
         }
         spot_light_update_rot(entry, saved_arg);
-        count--;
-        entry++;
     }
 }
 
@@ -179,61 +167,66 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     SpotLight *entry;
 
     entry = container->spots.lights;
-    count = container->spots.count;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         spot_light_draw(entry, view_count_mask);
-        count--;
-        entry++;
     }
 }
 
 extern s32 coli_get_trigger_area_flags(Vec3 *, s32);
 
-void bg_for_update_green_light_fade(BgForWork *work) {
+void bg_for_update_green_light_fade(void *object) {
     u32 index;
     u32 area_flags;
-    Vec3 view_pos;
-    s16 *fade;
+    u32 offset;
+    Vec3 local;
+    s32 value;
 
     index = camera_get_current_view();
-    camera_get_view_pos(index, &view_pos);
-    area_flags = coli_get_trigger_area_flags(&view_pos, 1);
-    fade = &work->green_light_fade[index];
+    camera_get_view_pos(index, &local);
+    area_flags = coli_get_trigger_area_flags(&local, 1);
+    offset = (index << 1) + 0x2264;
     if ((area_flags & 1) != 0) {
-        *fade = CLAMP_LOW_FIRST(*fade + 1, 0, 30);
+        value = *(s16 *)((u8 *)object + offset);
+        value += 1;
+        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
     } else {
-        *fade = CLAMP_LOW_FIRST(*fade - 1, 0, 30);
+        value = *(s16 *)((u8 *)object + offset);
+        value -= 1;
+        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
     }
 }
 
 typedef struct BgForGreenLightNode {
-    u8 next[4];
-    void (*drawFunc)(void);
-    void *work;
+    OrdTblNode node;
+    BgForWork *work;
 } BgForGreenLightNode;
+
+void bg_for_draw_green_light(OrdTblNode *node);
 
 // Queues the draw of the green light.
 void bg_for_queue_green_light(void *context) {
-    void *value;
+    OrdTblNode *value;
     BgForGreenLightNode *handler;
 
     value = ord_tbl_get_entry(0);
     handler = ord_tbl_alloc_node(sizeof(BgForGreenLightNode));
     if (handler != 0) {
-        handler->drawFunc = bg_for_draw_green_light;
+        handler->node.drawFunc = bg_for_draw_green_light;
         handler->work = context;
-        ord_tbl_insert_node(value, handler);
+        ord_tbl_insert_node(value, &handler->node);
     }
 }
 
 
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
-typedef Vec3 SanVec;
 
-extern void car_get_road_forward(s32, SanVec *);
-extern void car_get_ground_normal(s32, SanVec *);
+
+
+
+extern void car_get_road_forward(s32, Vec3 *);
+extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
-extern void camera_get_view_interest(u8, SanVec *);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
 extern f32 mathutil_sin(s32);
 
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
@@ -243,18 +236,39 @@ extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
 extern void av_material_reset_blend_override(void);
 extern void gxutil_set_projectionv(f32 *);
 
+static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
+    f32 ax, ay, az, bx, bz, by;
+    f32 x, y, z;
+
+    ay = a->y;
+    bz = b->z;
+    az = a->z;
+    bx = b->x;
+    by = b->y;
+    ax = a->x;
+    x = ay * bz;
+    y = az * bx;
+    z = ax * by;
+    x = x - az * by;
+    y = y - ax * bz;
+    z = z - ay * bx;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
-void bg_for_draw_green_light(BgForGreenLightNode *handler) {
-    BgForWork *obj = handler->work;
+void bg_for_draw_green_light(OrdTblNode *node) {
+    BgForWork *obj = ((BgForGreenLightNode *)node)->work;
     void *model = obj->green_light_model;
     s32 view;
     s16 car;
-    SanVec from;
-    SanVec to;
-    SanVec dir;
-    SanVec fwd;
-    SanVec up;
-    SanVec side;
+    Vec3 from;
+    Vec3 to;
+    Vec3 dir;
+    Vec3 fwd;
+    Vec3 up;
+    Vec3 side;
     f32 proj[7];
     f32 ortho[4][4];
     f32 mtx[3][4];
@@ -331,14 +345,11 @@ void bg_for_spawn_smoke(void) {
     CourseSpawn *entry;
 
     global = &stcoli_data;
-    i = 0;
     entry = (*global)->spawns;
-    while (i < (*global)->spawn_count) {
+    for (i = 0; i < (*global)->spawn_count; i++, entry++) {
         if (entry->flags & 2) {
             bg_lig_spawn_smoke(&entry->pos, 6.0f);
         }
-        i++;
-        entry++;
     }
 }
 
@@ -347,7 +358,7 @@ void bg_for_spawn_smoke(void) {
 s32 bg_for_register_model(s32 value, void **data) {
     BgForWork *obj;
 
-    obj = (BgForWork *)current_background.work;
+    obj = current_background.work;
     switch (value) {
     case 0:
         obj->leaf_model = *data;

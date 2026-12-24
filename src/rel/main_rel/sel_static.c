@@ -1,5 +1,4 @@
-#include "game/sel_machine_config.h"
-#include "minmax.h"
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "game/rob_motion.h"
@@ -44,13 +43,6 @@
         { 16, -1, -1, -1, -1, -1 }, \
     }
 
-typedef struct {
-    s16 index;
-    u8 pad_2[0x2];
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x17];
-} CarLoadRequest;
 
 typedef struct { s32 values[41]; } MachineMapping;
 
@@ -89,6 +81,8 @@ extern void archive_set_enabled(u32);
 extern void archive_change_dir(void *path);
 extern void *archive_load_tpl(void *path);
 #include "game/scene_models.h"
+#include "game/sel_machine_config.h"
+#include "minmax.h"
 extern void av_load_free_texture_list(void *list);
 extern const MachineMapping sels_car_chara_ids;
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
@@ -267,17 +261,17 @@ void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager,
 
 /* fzgx:begin sels_set_default_part_colors */
 void sels_set_default_part_colors(s16 player, s16 color_set) {
-MachineRecord *p;
-s16 i;
-s16 j;
-u8 k;
-p = game_get_machine_records_ptr() + player;
-k = color_set % 4;
-for (i = 0; i < 3; i++) {
-for (j = 0; j < 1; j++) {
-p->parts[i].colors[j] = parts_get_default_color(p->parts[i].id, k + j);
-}
-}
+    MachineRecord *p;
+    s16 i;
+    s16 j;
+    u8 k;
+    p = game_get_machine_records_ptr() + player;
+    k = color_set % 4;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 1; j++) {
+            p->parts[i].colors[j] = parts_get_default_color(p->parts[i].id, k + j);
+        }
+    }
 }
 /* fzgx:end sels_set_default_part_colors */
 
@@ -589,12 +583,9 @@ void sels_init_views(RenderView *views, s16 count, u32 width, u32 height) {
 
     if ((race_select.flags & 0x80000000) == 0) {
         view = views;
-        i = 0;
-        while (i < count) {
+        for (i = 0; i < count; view++, i++) {
             render_view_init(view, width, height);
             render_view_alloc_image(view);
-            view++;
-            i++;
         }
     }
 }
@@ -606,11 +597,8 @@ void sels_free_views(RenderView *views, s16 count) {
     s16 i;
 
     view = views;
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; view++, i++) {
         render_view_free_image(view);
-        view++;
-        i++;
     }
 }
 /* fzgx:end sels_free_views */
@@ -647,7 +635,7 @@ void sels_clear_player_state(PlayerWait *wait) {
 void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
     s16 found;
     s16 j;
-    CarLoadRequest slot;
+    CarLoadEntry slot;
     Car *car;
     RaceSelect *menu;
     s16 i;
@@ -666,7 +654,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             }
         }
         if (found != -1) {
-            car_init_load_entry(found, (u8 *)(CarLoadRequest *)(&slot));
+            car_init_load_entry(found, &slot);
             slot.color_mask = 0;
             slot.color_mask |= 1 << first_color;
             slot.lod_mask = 1 << lod;
@@ -721,7 +709,7 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             }
         }
         if (found != -1) {
-            car_init_load_entry(found, (u8 *)(CarLoadRequest *)(&slot));
+            car_init_load_entry(found, &slot);
             slot.color_mask = 0;
             for (k = 0; k < 4; k++) {
                 slot.color_mask |= 1 << (first_color + k);
@@ -747,16 +735,14 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
     }
     entry = records;
     obj = parts;
-    i = 0;
     mask = 1 << lod;
-    while (i < 4) {
+    for (i = 0; i < 4; i++) {
         if (((entry->flags & ((u32)1 << 31)) != 0) &&
             ((entry->flags & ((u32)1 << 30)) != 0)) {
             parts_load_custom_car(entry, *obj, mask);
         }
         entry++;
         obj++;
-        i++;
     }
 }
 /* fzgx:end sels_load_custom_car_models */
@@ -767,13 +753,11 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
 static inline void sels_free_unused_textures(Car *entry) {
     s16 j;
 
-    j = 0;
-    while (j < 4) {
+    for (j = 0; j < 4; j++) {
         if (entry->cv % 4 != j && entry->tex[j] != NULL) {
             av_load_free_texture_list(entry->tex[j]);
             entry->tex[j] = NULL;
         }
-        j++;
     }
 }
 
@@ -802,11 +786,8 @@ void sels_free_custom_car_models(MachineParts *models) {
     s16 i;
 
     p = models;
-    i = 0;
-    while (i < 9) {
+    for (i = 0; i < 9; p++, i++) {
         parts_free_car(*p);
-        p++;
-        i++;
     }
 }
 /* fzgx:end sels_free_custom_car_models */
@@ -825,12 +806,10 @@ s16 sels_get_chara_car(int chara_id) {
         return CAR_PINKS;
     }
 
-    i = 0;
-    while (i < 0x29) {
+    for (i = 0; i < 0x29; i++) {
         if (chara_id == sels_get_car_chara_id(i)) {
             return i;
         }
-        i++;
     }
     return -1;
 }
@@ -992,7 +971,7 @@ static inline void sels_set_partner_rob_events(s16 id, Rob *robs, s32 *handles, 
     for (j = 0; j < sels_get_partner_num(id); j++) {
         if (sels_get_partner_chara_id(id, j) != -1) {
             event_set_manager(manager);
-            handles[j] = event_set(robExec, (TaskCallback)RobExec, &robs[j], priority);
+            handles[j] = event_set(robExec, RobExec, &robs[j], priority);
         }
     }
 }
@@ -1037,7 +1016,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
                 rob_load_without_arc((rob), chara_id, player_lod_mask, mask2);
             }
             event_set_manager(manager);
-            *event = event_set(robExec, (TaskCallback)RobExec, rob, level);
+            *event = event_set(robExec, RobExec, rob, level);
             sels_load_partner_robs(id, *partner_rob, player_lod_mask, mask2, tracked);
             sels_set_partner_rob_events(id, *partner_rob, *partner_event, level, manager);
             sels_set_player_rob_motion(player, id, rob, *partner_rob, 0, names, 1);
@@ -1145,48 +1124,48 @@ void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void 
 typedef unsigned short u16;
 
 static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u32 index, RaceSelect *mgr) {
-u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
-u8 table3[3] = { 1, 0, 2 };
-u32 cnt;
-if ((u8)index == 1) {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
-} else {
-do {
-if (mgr->flags & 0x40000000) {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
-cnt = sels_wait_motion_step[slot] + 1;
-sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
-} else {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[sels_wait_motion_step[slot] % 8]]);
-cnt = sels_wait_motion_step[slot] + 1;
-sels_wait_motion_step[slot] = (cnt > 8) ? 0 : cnt;
-}
-} while (index == 0xFFFFFFFF);
-}
-return index;
+    u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
+    u8 table3[3] = { 1, 0, 2 };
+    u32 cnt;
+    if ((u8)index == 1) {
+        index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
+    } else {
+        do {
+            if (mgr->flags & 0x40000000) {
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
+                cnt = sels_wait_motion_step[slot] + 1;
+                sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
+            } else {
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[sels_wait_motion_step[slot] % 8]]);
+                cnt = sels_wait_motion_step[slot] + 1;
+                sels_wait_motion_step[slot] = (cnt > 8) ? 0 : cnt;
+            }
+        } while (index == 0xFFFFFFFF);
+    }
+    return index;
 }
 void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num) {
-RaceSelect *mgr;
-s16 i;
-if (id == -1 || rob == ((void *)0) ) {
-return;
-}
-mgr = &race_select;
-if (mgr->flags & 0x80000000) {
-return;
-}
-if (only_at_end == 1) {
-if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) == 0) {
-return;
-}
-}
-name_num = sels_pick_rob_motion(slot, rob, names, name_num, mgr);
-rob_set_motion(rob, &rob->slots[ROB_BODY], name_num);
-rob->flags &= 0x7FFFFFFF;
-for (i = 0; i < sels_get_partner_num(id); i++) {
-rob_set_motion(&others[i], &others[i].slots[ROB_BODY], name_num);
-others[i].flags &= 0x7FFFFFFF;
-}
+    RaceSelect *mgr;
+    s16 i;
+    if (id == -1 || rob == ((void *)0) ) {
+        return;
+    }
+    mgr = &race_select;
+    if (mgr->flags & 0x80000000) {
+        return;
+    }
+    if (only_at_end == 1) {
+        if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) == 0) {
+            return;
+        }
+    }
+    name_num = sels_pick_rob_motion(slot, rob, names, name_num, mgr);
+    rob_set_motion(rob, &rob->slots[ROB_BODY], name_num);
+    rob->flags &= 0x7FFFFFFF;
+    for (i = 0; i < sels_get_partner_num(id); i++) {
+        rob_set_motion(&others[i], &others[i].slots[ROB_BODY], name_num);
+        others[i].flags &= 0x7FFFFFFF;
+    }
 }
 /* fzgx:end sels_set_player_rob_motion */
 
@@ -1306,20 +1285,16 @@ s16 sels_get_cup_course_num(s16 value) {
 
     count = 0;
     if (value == 5) {
-        i = 0;
-        while (i < 6) {
+        for (i = 0; i < 6; i++) {
             if ((s32)game_progress_is_course_owned(i) != 0) {
                 count++;
             }
-            i++;
         }
     } else {
-        i = 0;
-        while (i < 6) {
+        for (i = 0; i < 6; i++) {
             if (table[value][i] != -1) {
                 count++;
             }
-            i++;
         }
     }
     return count;
@@ -1426,7 +1401,7 @@ s32 sels_get_time_left(void) {
 void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course) {
     stage_load_select(*course);
     event_set_manager(manager);
-    *result = event_set(sels_str_task_mini_stage_disp, (TaskCallback)SelS_MiniStageDisp, course, level);
+    *result = event_set(sels_str_task_mini_stage_disp, SelS_MiniStageDisp, course, level);
 }
 /* fzgx:end sels_init_mini_stage */
 

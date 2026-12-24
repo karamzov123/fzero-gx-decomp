@@ -95,7 +95,7 @@ s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback) {
             return -6;
         }
         iBlock++;
-        if (!(5 <= (iBlock) && (iBlock) < (card)->cBlock)) {
+        if (!(5 <= iBlock && (iBlock) < (card)->cBlock)) {
             iBlock = 5;
         }
         if (fat[iBlock] == 0x0000u) {
@@ -125,7 +125,7 @@ s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback) {
     }
     fat = __card_get_fat_block_inline(card);
     while (nBlock != 0xFFFF) {
-        if (!(5 <= (nBlock) && (nBlock) < (card)->cBlock)) {
+        if (!(5 <= nBlock && (nBlock) < (card)->cBlock)) {
             return -6;
         }
         nextBlock = fat[nBlock];

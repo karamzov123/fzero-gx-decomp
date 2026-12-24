@@ -112,7 +112,6 @@ typedef float f32;
 /* option_calib_init */
 
 /* option_calib_main */
-typedef struct { u32 serial_high; u32 serial_low; } OptionCardSerial;
 
 
 /* option_calib_main */
@@ -276,7 +275,7 @@ extern int memcard_has_succeeded(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_set_game_comment(void *);
 extern s32 memcard_is_card_inserted(u32);
-extern int memcard_get_game_card_serial(OptionCardSerial *);
+extern int memcard_get_game_card_serial(s64 *serial);
 extern s32 memcard_mount_and_check(u32);
 extern void memcard_unmount(s32 index);
 extern u32 memcard_find_existing_files(u32);
@@ -284,7 +283,7 @@ extern void memcard_draw_error(s32, u8, u32, u32);
 extern void memcard_apply_game_data(void);
 extern u32 memcard_make_timestamp(void);
 extern void RumbleInit(void);
-extern void RumbleMain(void);
+extern void RumbleMain(void *context);
 extern void RumbleEnd(void);
 extern void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 extern void RumbleSetEnableMask(u8);
@@ -324,14 +323,14 @@ extern f32 mathutil_sin(s32);
 #endif
 extern s32 mathutil_atan2(f32, f32);
 #include "game/game_main.h"
-void option_common_disp(void);
+void option_common_disp(void *context);
 static void option_draw_confirm(u32 cursor, char *text);
 void _prolog(void);
 void option_mode_main(void);
 void option_mode_draw(void);
 void _epilog(void);
 void option_submode_init(void);
-void option_menu_disp(void);
+void option_menu_disp(void *context);
 void option_menu_init(void);
 void option_menu_main(void);
 void option_menu_exit(void);
@@ -341,42 +340,42 @@ void option_calib_draw_stick(void);
 void option_calib_draw_value(char *label, s32 above, u16 depth, GXColor outline, GXColor fill, s32 value);
 void option_calib_draw_range(u16 depth, GXColor outline, GXColor fill, f32 left_len, f32 right_len);
 void option_calib_draw_wheel(void);
-void option_calib_disp(void);
+void option_calib_disp(void *context);
 void option_calib_init(void);
 void option_calib_main(void);
 void option_calib_exit(void);
 void option_rumble_draw_list(u32 cursor, char *caption);
-void option_rumble_disp(void);
+void option_rumble_disp(void *context);
 void option_rumble_init(void);
 void option_rumble_main(void);
 void option_rumble_exit(void);
 s32 option_pcust_get_binding(u32 kind, u32 item);
 void option_pcust_set_binding(s32 kind, u32 item, u32 bit);
 void option_pcust_draw_bindings(void);
-void option_pcust_disp(void);
+void option_pcust_disp(void *context);
 void option_pcust_init(void);
 void option_pcust_main(void);
 void option_pcust_exit(void);
-void option_ctrl_menu_disp(void);
+void option_ctrl_menu_disp(void *context);
 void option_ctrl_menu_init(void);
 void option_ctrl_menu_main(void);
 void option_ctrl_menu_exit(void);
-void option_card_menu_disp(void);
+void option_card_menu_disp(void *context);
 void option_card_menu_init(void);
 void option_card_menu_main(void);
 void option_card_menu_exit(void);
-void option_wide_disp(void);
+void option_wide_disp(void *context);
 void option_wide_init(void);
 void option_wide_main(void);
 void option_wide_exit(void);
 void option_card_manage_init(void);
 void option_card_manage_main(void);
 void option_card_manage_exit(void);
-void option_card_gdata_disp(void);
+void option_card_gdata_disp(void *context);
 void option_card_gdata_init(void);
 void option_card_gdata_main(void);
 void option_card_gdata_exit(void);
-void option_save_wait_disp(void);
+void option_save_wait_disp(void *context);
 void option_save_wait_init(void);
 void option_save_wait_main(void);
 void option_save_wait_exit(void);
@@ -393,7 +392,7 @@ void main_set_language(s32 language);
 void option_card_files_init(void);
 void option_card_files_exit(void);
 u32 option_card_files_update(void);
-void OptionGhostDisp(void);
+void OptionGhostDisp(void *context);
 void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port);
 s32 option_name_entry_update(void);
 void option_name_entry_exit(void);
@@ -949,7 +948,7 @@ s16 option_confirm_drawn_submode = -1;
     }
 #endif
 
-void option_common_disp(void) {
+void option_common_disp(void *context) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
     packet.image = 0x9004;
@@ -1141,7 +1140,7 @@ void _prolog(void) {
     event_set_manager(option_event_manager);
     event_set("SelS_DispPolygonBG", SelS_DispPolygonBG, 0, 0x11);
     event_set("SelS_DispSpriteBG", (TaskCallback)SelS_DispSpriteBG, 0, 0x11);
-    event_set("option_common_disp", (TaskCallback)option_common_disp, 0, 0x11);
+    event_set("option_common_disp", option_common_disp, 0, 0x11);
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
     option_ctrl_menu_cursor = 0;
@@ -1278,7 +1277,7 @@ static f32 option_draw_caption(char *text) {
     return width;
 }
 
-void option_menu_disp(void) {
+void option_menu_disp(void *context) {
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -1291,7 +1290,7 @@ void option_menu_disp(void) {
 
 void option_menu_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_menu_disp", (TaskCallback)option_menu_disp, 0, 5);
+    option_disp_event = event_set("option_menu_disp", option_menu_disp, 0, 5);
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
 }
@@ -1767,89 +1766,89 @@ void option_calib_draw_stick(void) {
 /* GX write-gather pipe: every store is a FIFO push, so it must stay volatile. */
 
 void option_calib_draw_value(char *label, s32 above, u16 depth, GXColor outline, GXColor fill, s32 value) {
-char buf[64];
-f32 top;
-f32 half_width;
-f32 left;
-f32 bottom;
-f32 y;
-f32 half_height;
-f32 z;
-f32 right;
+    char buf[64];
+    f32 top;
+    f32 half_width;
+    f32 left;
+    f32 bottom;
+    f32 y;
+    f32 half_height;
+    f32 z;
+    f32 right;
 
-font_reset();
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-font_set_scale(0.8f, 0.8f);
+    font_reset();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_JPN
-sprintf(buf, "%s%4d", label, value);
-half_width = 90.0f;
+    sprintf(buf, "%s%4d", label, value);
+    half_width = 90.0f;
 #else
-if (main_language == LANGUAGE_JAPANESE) {
-sprintf(buf, "%s%4d", label, value);
-half_width = 90.0f;
-} else {
-sprintf(buf, option_str_format_s, label, value);
-half_width = 135.0f;
-}
+    if (main_language == LANGUAGE_JAPANESE) {
+        sprintf(buf, "%s%4d", label, value);
+        half_width = 90.0f;
+    } else {
+        sprintf(buf, option_str_format_s, label, value);
+        half_width = 135.0f;
+    }
 #endif
-y = 300.0f;
-half_height = 0.5f * (10.0f + font_get_height(buf));
-z = -0.01f * depth;
-if (above) {
-y -= 50.0f + half_height;
-} else {
-y += 50.0f + half_height;
-}
-GXSetTevColor(1, fill);
-GXBegin(0x80, 7, 4);
-top = y - half_height;
-bottom = y + half_height;
-left = 320.0f - half_width;
-right = 320.0f + half_width;
-GXPosition3f32(left, top, z);
-GXPosition3f32(right, top, z);
-GXPosition3f32(right, bottom, z);
-GXPosition3f32(left, bottom, z);
-gx_cache_set_line_width(10, 0);
-GXSetTevColor(1, outline);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(left, top, z);
-GXPosition3f32(right, top, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(right, top, z);
-GXPosition3f32(right, bottom, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(right, bottom, z);
-GXPosition3f32(left, bottom, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(left, bottom, z);
-GXPosition3f32(left, top, z);
+    y = 300.0f;
+    half_height = 0.5f * (10.0f + font_get_height(buf));
+    z = -0.01f * depth;
+    if (above) {
+        y -= 50.0f + half_height;
+    } else {
+        y += 50.0f + half_height;
+    }
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
+    top = y - half_height;
+    bottom = y + half_height;
+    left = 320.0f - half_width;
+    right = 320.0f + half_width;
+    GXPosition3f32(left, top, z);
+    GXPosition3f32(right, top, z);
+    GXPosition3f32(right, bottom, z);
+    GXPosition3f32(left, bottom, z);
+    gx_cache_set_line_width(10, 0);
+    GXSetTevColor(1, outline);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(left, top, z);
+    GXPosition3f32(right, top, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(right, top, z);
+    GXPosition3f32(right, bottom, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(right, bottom, z);
+    GXPosition3f32(left, bottom, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(left, bottom, z);
+    GXPosition3f32(left, top, z);
 #if VERSION == VERSION_JPN
-font_set_align(9);
-font_set_pos(320.0f, y);
-font_print(buf);
+    font_set_align(9);
+    font_set_pos(320.0f, y);
+    font_print(buf);
 #else
-if (main_language == LANGUAGE_JAPANESE) {
-font_set_align(9);
-font_set_pos(320.0f, y);
-OPTION_FONT_SHADOW();
-font_print(buf);
-} else {
-font_set_align(8);
-OPTION_FONT_SHADOW();
+    if (main_language == LANGUAGE_JAPANESE) {
+        font_set_align(9);
+        font_set_pos(320.0f, y);
+        OPTION_FONT_SHADOW();
+        font_print(buf);
+    } else {
+        font_set_align(8);
+        OPTION_FONT_SHADOW();
 #if VERSION == VERSION_PAL
-if (main_language != LANGUAGE_ENGLISH) {
-font_set_scale(0.6f, 0.8f);
-} else {
-font_set_scale(0.8f, 0.8f);
-}
+        if (main_language != LANGUAGE_ENGLISH) {
+            font_set_scale(0.6f, 0.8f);
+        } else {
+            font_set_scale(0.8f, 0.8f);
+        }
 #endif
-font_set_pos(192.0f, y);
-font_print(buf);
-font_set_pos(380.0f, y);
-font_printf("%4d", value);
-}
+        font_set_pos(192.0f, y);
+        font_print(buf);
+        font_set_pos(380.0f, y);
+        font_printf("%4d", value);
+    }
 #endif
 }
 
@@ -1873,8 +1872,8 @@ void option_calib_draw_range(u16 depth, GXColor outline, GXColor fill, f32 left_
     f32 zFill;
     f32 scale = 2.0f;
 
-    left_len = left_len * scale;
-    right_len = right_len * scale;
+    left_len *= scale;
+    right_len *= scale;
     GXSetTevColor(1, fill);
     GXBegin(0x80, 7, 4);
     top = 280.0f;
@@ -2010,7 +2009,7 @@ void option_calib_draw_wheel(void) {
  * 4 "The Controller has been disconnected. Reconnect the Controller in Socket %d ...", 5 "Return to the default
  * settings?". The guide text and flags go to sels_disp_message_bar and sels_disp_button_guide at the end. */
 
-void option_calib_disp(void) {
+void option_calib_disp(void *context) {
     char *guide;
     u32 flags;
     u8 count;
@@ -2127,7 +2126,7 @@ void option_calib_disp(void) {
 
 void option_calib_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_calib_disp", (TaskCallback)option_calib_disp, 0, 20);
+    option_disp_event = event_set("option_calib_disp", option_calib_disp, 0, 20);
     mem_util_copy(option_calib_saved_gates, pad_main_stick_gates, sizeof(option_calib_saved_gates));
     mem_util_copy(option_calib_saved_stick_dead_zones, pad_main_stick_dead_zones, sizeof(option_calib_saved_stick_dead_zones));
     mem_util_copy(option_calib_saved_max_ranges, pad_axis_max_ranges, sizeof(option_calib_saved_max_ranges));
@@ -2528,7 +2527,7 @@ void option_rumble_draw_list(u32 cursor, char *caption) {
 #endif
 }
 
-void option_rumble_disp(void) {
+void option_rumble_disp(void *context) {
     char *help_text;
     char *title_text;
     u32 guide_buttons;
@@ -2567,10 +2566,10 @@ void option_rumble_init(void) {
     option_rumble_screen_state = 0;
     event_set_manager(option_main_event_manager);
     RumbleInit();
-    new_event = event_set("RumbleMain", (TaskCallback)RumbleMain, 0, 10);
+    new_event = event_set("RumbleMain", RumbleMain, 0, 10);
     option_rumble_event = new_event;
     event_set_manager(option_event_manager);
-    event = event_set("option_rumble_disp", (TaskCallback)option_rumble_disp, 0, 5);
+    event = event_set("option_rumble_disp", option_rumble_disp, 0, 5);
     option_disp_event = event;
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
@@ -3916,76 +3915,76 @@ void option_pcust_draw_bindings(void) {
     }
 }
 
-void option_pcust_disp(void) {
-char *str;
-u32 flags;
-u8 count;
-char buf[512];
-str = option_captions_please_wait[main_language];
-flags = 0x20000000;
-font_reset();
-font_set_align(1);
-OPTION_FONT_SHADOW();
-switch (option_pcust_state) {
-case 0:
-flags = OPTION_GUIDE_A;
-str = option_captions_press_a_to_adjust[main_language];
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-option_draw_title(240.0f, 0.8f, option_captions_customize_controller[main_language]);
-break;
-case 1:
-if (option_pcust_changed == 0) {
-flags = 0;
-str = option_captions_please_wait[main_language];
-} else {
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor & 1, option_captions_save_changes[main_language]);
-}
-break;
-case 2:
-flags = OPTION_GUIDE_A;
-str = option_captions_choose_up_down[main_language];
-option_pcust_draw_bindings();
-break;
-case 3:
-case 4:
-flags = OPTION_GUIDE_AB;
-str = option_captions_change_controls[main_language];
-option_pcust_draw_bindings();
-break;
-case 5:
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor, option_captions_return_to_defaults[main_language]);
-option_pcust_draw_bindings();
-break;
-case 6:
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor, option_captions_is_this_ok[main_language]);
-option_pcust_draw_bindings();
-break;
-case 7:
-count = option_pcust_port;
-str = "";
-flags = 0;
-font_reset();
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-OPTION_FONT_SHADOW();
-sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
-option_draw_title(240.0f, 0.8f, buf);
-break;
-}
-sels_disp_message_bar(str);
-sels_disp_button_guide(flags);
+void option_pcust_disp(void *context) {
+    char *str;
+    u32 flags;
+    u8 count;
+    char buf[512];
+    str = option_captions_please_wait[main_language];
+    flags = 0x20000000;
+    font_reset();
+    font_set_align(1);
+    OPTION_FONT_SHADOW();
+    switch (option_pcust_state) {
+    case 0:
+        flags = OPTION_GUIDE_A;
+        str = option_captions_press_a_to_adjust[main_language];
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        option_draw_title(240.0f, 0.8f, option_captions_customize_controller[main_language]);
+        break;
+    case 1:
+        if (option_pcust_changed == 0) {
+            flags = 0;
+            str = option_captions_please_wait[main_language];
+        } else {
+            flags = OPTION_GUIDE_AB;
+            str = option_captions_choose_up_down[main_language];
+            option_draw_confirm(option_pcust_confirm_cursor & 1, option_captions_save_changes[main_language]);
+        }
+        break;
+    case 2:
+        flags = OPTION_GUIDE_A;
+        str = option_captions_choose_up_down[main_language];
+        option_pcust_draw_bindings();
+        break;
+    case 3:
+    case 4:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_change_controls[main_language];
+        option_pcust_draw_bindings();
+        break;
+    case 5:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_choose_up_down[main_language];
+        option_draw_confirm(option_pcust_confirm_cursor, option_captions_return_to_defaults[main_language]);
+        option_pcust_draw_bindings();
+        break;
+    case 6:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_choose_up_down[main_language];
+        option_draw_confirm(option_pcust_confirm_cursor, option_captions_is_this_ok[main_language]);
+        option_pcust_draw_bindings();
+        break;
+    case 7:
+        count = option_pcust_port;
+        str = "";
+        flags = 0;
+        font_reset();
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        OPTION_FONT_SHADOW();
+        sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
+        option_draw_title(240.0f, 0.8f, buf);
+        break;
+    }
+    sels_disp_message_bar(str);
+    sels_disp_button_guide(flags);
 }
 
 void option_pcust_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_pcust_disp", (TaskCallback)option_pcust_disp, 0, 5);
+    option_disp_event = event_set("option_pcust_disp", option_pcust_disp, 0, 5);
     mem_util_copy(option_pcust_saved_config, pad_configs, sizeof(option_pcust_saved_config));
     memcpy(option_pcust_saved_wheel_settings, pad_wheel_steering_settings, sizeof(option_pcust_saved_wheel_settings));
     option_pcust_state = 0;
@@ -4351,7 +4350,7 @@ OptionMenuItem option_ctrl_menu_items[3] = {
 #endif
 };
 
-void option_ctrl_menu_disp(void) {
+void option_ctrl_menu_disp(void *context) {
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -4364,7 +4363,7 @@ void option_ctrl_menu_disp(void) {
 
 void option_ctrl_menu_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_ctrl_menu_disp", (TaskCallback)option_ctrl_menu_disp, 0, 5);
+    option_disp_event = event_set("option_ctrl_menu_disp", option_ctrl_menu_disp, 0, 5);
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
 }
@@ -4416,7 +4415,7 @@ OptionMenuItem option_card_menu_items[2] = {
 #endif
 };
 
-void option_card_menu_disp(void) {
+void option_card_menu_disp(void *context) {
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(5.0f);
@@ -4429,7 +4428,7 @@ void option_card_menu_disp(void) {
 
 void option_card_menu_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_card_menu_disp", (TaskCallback)option_card_menu_disp, 0, 5);
+    option_disp_event = event_set("option_card_menu_disp", option_card_menu_disp, 0, 5);
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
 }
@@ -4471,7 +4470,7 @@ u8 option_wide_drawn_cursor = 0xFFU;
 
 s16 option_wide_drawn_submode = -1;
 
-void option_wide_disp(void) {
+void option_wide_disp(void *context) {
     char *guide;
     u32 flags;
     f32 width;
@@ -4542,7 +4541,7 @@ void option_wide_init(void) {
     option_wide_applied_mode = memcard_game_data.screen_mode;
     option_wide_mode_cursor = memcard_game_data.screen_mode;
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_wide_disp", (TaskCallback)option_wide_disp, 0, 5);
+    option_disp_event = event_set("option_wide_disp", option_wide_disp, 0, 5);
     option_wide_confirms = 0;
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
@@ -4616,7 +4615,7 @@ void option_card_manage_init(void) {
     option_card_files_init();
     option_next_submode = 0;
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("OptionGhostDisp", (TaskCallback)OptionGhostDisp, 0, 5);
+    option_disp_event = event_set("OptionGhostDisp", OptionGhostDisp, 0, 5);
     fade_begin(1, 15, option_event_manager);
 }
 
@@ -4722,7 +4721,7 @@ static void option_card_restart_cursor_blink(u8 *index) {
 
 /* Draws the game data screen: title, instructions, the selection cursor. */
 
-void option_card_gdata_disp(void) {
+void option_card_gdata_disp(void *context) {
     GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     char *message = option_captions_please_wait[main_language];
     u32 flags = 0;
@@ -4775,7 +4774,7 @@ void option_card_gdata_init(void) {
     option_card_gdata_cursor = 0;
     option_card_gdata_step = 0;
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_card_gdata_disp", (TaskCallback)option_card_gdata_disp, 0, 5);
+    option_disp_event = event_set("option_card_gdata_disp", option_card_gdata_disp, 0, 5);
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);
 }
@@ -4800,7 +4799,7 @@ static void option_card_yes_no_input(u8 *no) {
 void option_card_gdata_main(void) {
     MemcardRequest request;
     char comment[0x20];
-    OptionCardSerial card;
+    s64 card;
 
     if (memcard_get_busy_slots() != 0) {
         return;
@@ -4995,7 +4994,7 @@ void option_card_gdata_exit(void) {
 }
 
 /* Shows the "saving" message while the option data is written to the memory card. */
-void option_save_wait_disp(void) {
+void option_save_wait_disp(void *context) {
     if (option_save_wait_shows_message != 0) {
         sels_disp_message_bar(option_captions_please_wait[main_language]);
         sels_disp_button_guide(0);
@@ -5005,7 +5004,7 @@ void option_save_wait_disp(void) {
 /* Opens the save screen and checks whether the memory card can take the option data. */
 void option_save_wait_init(void) {
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_save_wait_disp", (TaskCallback)option_save_wait_disp, 0, 5);
+    option_disp_event = event_set("option_save_wait_disp", option_save_wait_disp, 0, 5);
     option_save_wait_shows_message = 1;
     option_save_wait_start_name_entry = 0;
     option_save_wait_overwrite_prompt = 0;
@@ -5035,7 +5034,7 @@ void option_save_wait_init(void) {
 void option_save_wait_main(void) {
     MemcardRequest request;
     char comment[0x20];
-    OptionCardSerial card;
+    s64 card;
 
     option_save_wait_shows_message = 1;
     if (option_save_wait_no_card_frames != 0) {
@@ -5343,7 +5342,7 @@ u8 *option_find_half_width_char(u8 *s) {
 }
 
 #if VERSION == VERSION_PAL
-void option_language_disp(void) {
+void option_language_disp(void *context) {
     char *names[5] = {"English", "Deutsch", "Fran\347ais", "Espa\361ol", "Italiano"};
     char *guide;
     u32 flags;
@@ -5367,7 +5366,7 @@ void option_language_init(void) {
     option_language_before = main_language;
     option_language_index = main_language;
     event_set_manager(option_event_manager);
-    option_disp_event = event_set("option_language_disp", (TaskCallback)option_language_disp, 0, 5);
+    option_disp_event = event_set("option_language_disp", option_language_disp, 0, 5);
     option_language_confirm = 0;
     option_next_submode = 0;
     fade_begin(1, 15, option_event_manager);

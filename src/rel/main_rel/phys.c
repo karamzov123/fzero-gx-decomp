@@ -1,4 +1,4 @@
-#include "game/camera.h"
+#include "game/game_camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -17,6 +17,7 @@
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "game/main_rel/course_work.h"
@@ -81,7 +82,7 @@ extern void mathutil_vec_to_euler(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void phys_set_obj_alpha(void *base, f32 value);
+extern void phys_set_obj_alpha(PhysObj *base, f32 value);
 extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
@@ -89,7 +90,7 @@ extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec
 extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void debug_text_printf(const char *format, ...);
-extern void phys_print_info_at_obj(void *base, Cb print);
+extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern f32 mathutil_vec_cos_between(Vec3 *a, Vec3 *b);
@@ -100,7 +101,7 @@ extern void mathutil_vec_set_len(const f32 *src, f32 *dst, f32 length);
 #define mathutil_vec_set_len(scale, src, dst) (mathutil_vec_set_len)((const f32 *)(src), (f32 *)(dst), (scale))
 #endif
 extern u32 game_rand_seed;
-extern void phys_set_obj_rot(void *base, const void *value);
+extern void phys_set_obj_rot(PhysObj *base, const void *value);
 extern void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to);
 extern void mathutil_mtxA_from_quat(void *);
 extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
@@ -117,31 +118,31 @@ extern u8 * coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
 extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
-extern void phys_set_obj_vel(void *object, void *source);
-extern void phys_set_obj_scale(void *base, void *value);
-extern void phys_set_obj_normal(void *base, const void *value);
-extern void phys_set_obj_restitution(void *base, f32 value);
-extern void phys_set_obj_mass(void *base, f32 value);
-extern void phys_set_obj_static_friction(void *base, f32 value);
-extern void phys_set_obj_pos(void *base, void *value);
-extern void phys_set_obj_force(void *base, void *value);
-extern void phys_set_obj_accel(void *base, void *value);
-extern void phys_set_obj_ang_vel(void *base, void *value);
-extern void phys_set_obj_air_drag(void *, f32);
+extern void phys_set_obj_vel(PhysObj *object, void *source);
+extern void phys_set_obj_scale(PhysObj *base, void *value);
+extern void phys_set_obj_normal(PhysObj *base, const void *value);
+extern void phys_set_obj_restitution(PhysObj *base, f32 value);
+extern void phys_set_obj_mass(PhysObj *base, f32 value);
+extern void phys_set_obj_static_friction(PhysObj *base, f32 value);
+extern void phys_set_obj_pos(PhysObj *base, void *value);
+extern void phys_set_obj_force(PhysObj *base, void *value);
+extern void phys_set_obj_accel(PhysObj *base, void *value);
+extern void phys_set_obj_ang_vel(PhysObj *base, void *value);
+extern void phys_set_obj_air_drag(PhysObj *, f32);
 extern s16 phys_get_obj_count(s16);
 extern void * phys_get_obj(s16, s16);
 extern void phys_reset_obj(PhysObj *obj, u8 *str);
 extern void phys_copy_placements(void);
 extern void phys_init_obj(s16 type, s16 index, PhysObj * obj);
 extern void phys_place_objs_on_stage(void);
-extern void phys_set_obj_flags(void *base, u64 mask);
+extern void phys_set_obj_flags(PhysObj *base, u64 mask);
 extern BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void mathutil_mtx_mult(void *, void *, void *);
-extern s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg);
+extern s32 phys_shadow_volumes_view_callback(void *context);
 extern void phys_draw_obj(PhysObj *);
 
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
@@ -153,7 +154,7 @@ extern s32 phys_collide_car(CarBody *car, PhysObj *obj);
 extern s32 phys_collide_stage(PhysObj *obj);
 extern void phys_calc_objs(PhysObj *objs, s16 count);
 extern void debug_text_set_pos(s16, s16);
-extern void phys_test_edit_params(u8 *obj, s16 count);
+extern void phys_test_edit_params(PhysObj *objs, s16 count);
 extern void phys_test_calc_objs(PhysObj *objs, s16 count);
 extern u32 bg_common_marker_object_ids[2];
 extern s32 mathutil_strn_equal(void *, void *, u32);
@@ -167,29 +168,29 @@ extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
 extern void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache);
 #define coli_calc_road_frames(t, index, curve_cache) (coli_calc_road_frames)((index), (t), (curve_cache))
 #endif
-extern s16 phys_get_obj_id(void *base);
-extern s16 phys_get_obj_type(void *base);
+extern s16 phys_get_obj_id(PhysObj *base);
+extern s16 phys_get_obj_type(PhysObj *base);
 extern s16 phys_get_obj_sect(PhysObj *self);
-extern u32 phys_get_obj_hit_car_mask(void *base);
+extern u32 phys_get_obj_hit_car_mask(PhysObj *base);
 extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
 extern f32 phys_get_obj_speed(PhysObj *self);
 extern Vec3 *phys_get_obj_rot_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
-extern f32 phys_get_obj_restitution(void *base);
-extern f32 phys_get_obj_mass(void *base);
-extern f32 phys_get_obj_static_friction(void *base);
-extern f32 phys_get_obj_kinetic_friction(void *base);
-extern void * phys_get_obj_force_ptr(void *base);
-extern void * phys_get_obj_accel_ptr(void *base);
-extern void * phys_get_obj_ang_vel_ptr(void *base);
-extern f32 phys_get_obj_radius(void *base);
-extern f32 phys_get_obj_air_drag(void *base);
+extern f32 phys_get_obj_restitution(PhysObj *base);
+extern f32 phys_get_obj_mass(PhysObj *base);
+extern f32 phys_get_obj_static_friction(PhysObj *base);
+extern f32 phys_get_obj_kinetic_friction(PhysObj *base);
+extern void * phys_get_obj_force_ptr(PhysObj *base);
+extern void * phys_get_obj_accel_ptr(PhysObj *base);
+extern void * phys_get_obj_ang_vel_ptr(PhysObj *base);
+extern f32 phys_get_obj_radius(PhysObj *base);
+extern f32 phys_get_obj_air_drag(PhysObj *base);
 extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
 extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
 extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
-extern void phys_test_draw_menu(PhysDebugObj *obj);
+extern void phys_test_draw_menu(PhysObj *obj);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 
@@ -358,7 +359,7 @@ void phys_draw_hit_vecs(PhysObj *obj) {
         mathutil_mtxA_from_mtx(&obj->mtx);
         matrix_translation(&obj_mtx);
         mathutil_mtxA_from_mtxB_mult_right(&obj_mtx);
-        phys_split_vec(&obj->vel, ((Vec3 *)(&delta1)), ((Vec3 *)(&velocity_along)), ((Vec3 *)(&velocity_across)),
+        phys_split_vec(&obj->vel, (&delta1), (&velocity_along), (&velocity_across),
                    obj->speed, obj->speed);
         mathutil_mtxA_push();
         phys_draw_color(1);
@@ -374,7 +375,7 @@ void phys_draw_hit_vecs(PhysObj *obj) {
             mathutil_mtxA_from_mtx(car->mtx);
             matrix_translation(&partner_mtx);
             mathutil_mtxA_from_mtxB_mult_right(&partner_mtx);
-            phys_split_vec(&car->momentum, ((Vec3 *)(&delta2)), ((Vec3 *)(&momentum_along)), ((Vec3 *)(&momentum_across)), car->speed, car->speed);
+            phys_split_vec(&car->momentum, (&delta2), (&momentum_along), (&momentum_across), car->speed, car->speed);
             mathutil_mtxA_push();
             phys_draw_color(1);
             draw_vec(&momentum_along, angles3);
@@ -434,7 +435,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
         objput_draw_model_immediate(common_models->entries[7].model);
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-    phys_draw_hit_vecs((PhysObj *)obj);
+    phys_draw_hit_vecs(obj);
     mathutil_mtx_from_identity(&matrix);
     mathutil_mtxA_from_mtx(&obj->mtx);
     mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
@@ -488,11 +489,10 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 
 
 void phys_draw_obj(PhysObj *obj) {
-    uintptr_t obj_addr;
-    f32 scratch_float;
+    void *obj_addr;
+    f32 radius;
     f32 blue_alpha;
     f32 green_alpha;
-    f32 unit_or_scale;
     CourseObject *placed_objects;
     s16 i;
     CourseObject *placed;
@@ -503,32 +503,27 @@ void phys_draw_obj(PhysObj *obj) {
     DDMtx tempMtx;
     s16 angles[3];
     f32 length;
-    obj_addr = (uintptr_t)obj;
+    obj_addr = obj;
 
     if (obj != 0) {
     if ((FLAGS & PHYS_NODISP) == 0) {
     if ((FLAGS & PHYS_DISPVEC) != 0) {
-        phys_draw_obj_vecs((PhysObj *)obj_addr);
+        phys_draw_obj_vecs(obj_addr);
     }
     if ((FLAGS & PHYS_CHK_BYCOL) != 0) {
         if ((FLAGS & PHYS_HIT_STG) != 0) {
-            scratch_float = 0.0f;
             blue_alpha = 1.0f;
-            objput_set_add_color(scratch_float, scratch_float, blue_alpha, blue_alpha);
+            objput_set_add_color(0.0f, 0.0f, blue_alpha, blue_alpha);
         }
         if ((FLAGS & PHYS_STABLE) != 0) {
-            scratch_float = 1.0f;
-            objput_set_add_color(scratch_float, scratch_float, 0.0f, scratch_float);
+            objput_set_add_color(1.0f, 1.0f, 0.0f, 1.0f);
         }
         if ((FLAGS & PHYS_LAND) != 0) {
-            scratch_float = 0.0f;
             green_alpha = 1.0f;
-            objput_set_add_color(scratch_float, green_alpha, scratch_float, green_alpha);
+            objput_set_add_color(0.0f, green_alpha, 0.0f, green_alpha);
         }
         if ((FLAGS & PHYS_LAND2STAND) != 0) {
-            unit_or_scale = 1.0f;
-            scratch_float = 0.0f;
-            objput_set_add_color(scratch_float, unit_or_scale, unit_or_scale, unit_or_scale);
+            objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         }
     }
     mathutil_mtxA_from_mtxB_mult_right(&obj->mtx);
@@ -538,11 +533,11 @@ void phys_draw_obj(PhysObj *obj) {
         placed->flags &= 0x7FFFFFFF;
         alpha = phys_get_obj_alpha(obj);
         placed->transparency = 1.0f - alpha;
-        mathutil_mtxA_from_mtx((Vec3 *)&obj->mtx);
+        mathutil_mtxA_from_mtx(&obj->mtx);
         if (obj->type == PHYS_TYPE_ETANK || obj->type == PHYS_TYPE_FLAG0) {
             degrees = (game_frame_count * 6) % 360;
             deg_to_angle = 182.04444885253906f;
-            mathutil_mtxA_rotate_y((deg_to_angle * (u32)degrees));
+            mathutil_mtxA_rotate_y(deg_to_angle * (u32)degrees);
         }
         mathutil_mtxA_to_mtx(&mtx);
         background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, (Vec3 *)&mtx);
@@ -553,7 +548,7 @@ void phys_draw_obj(PhysObj *obj) {
                 placed->flags &= 0x7FFFFFFF;
                 alpha = phys_get_obj_alpha(obj);
                 placed->transparency = 1.0f - alpha;
-                mathutil_mtxA_from_mtx((Vec3 *)&obj->mtx);
+                mathutil_mtxA_from_mtx(&obj->mtx);
                 mathutil_mtxA_to_mtx(&mtx);
                 background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], (Vec3 *)&mtx);
                 placed->flags |= 0x80000000;
@@ -581,8 +576,8 @@ void phys_draw_obj(PhysObj *obj) {
         mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
         switch (obj->shape) {
         case 1:
-            scratch_float = obj->cylinder_radius;
-            mathutil_mtxA_scale_xyz(scratch_float, obj->cylinder_height, scratch_float);
+            radius = obj->cylinder_radius;
+            mathutil_mtxA_scale_xyz(radius, obj->cylinder_height, radius);
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(0.5f);
             objput_draw_model_immediate(common_models->entries[3].model);
@@ -598,25 +593,21 @@ void phys_draw_obj(PhysObj *obj) {
     }
     if ((FLAGS & PHYS_DISP_NORMAL) != 0) {
         mathutil_mtx_from_identity(&tempMtx);
-        mathutil_mtxA_from_mtx((Vec3 *)obj->mtx);
+        mathutil_mtxA_from_mtx(obj->mtx);
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
         mathutil_mtxA_from_mtxB_mult_right(&tempMtx);
-        unit_or_scale = 1.0f;
-        objput_set_add_color(0.0f, unit_or_scale, unit_or_scale, unit_or_scale);
+        objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         length = mathutil_sqrt(phys_vec_sq_len(&obj->normal));
         if (!phys_dir_tiny(length)) {
-            mathutil_vec_to_euler((const Vec3 *)&obj->normal, angles);
+            mathutil_vec_to_euler(&obj->normal, angles);
             mathutil_mtxA_rotate_z(angles[2]);
             mathutil_mtxA_rotate_y(angles[1]);
             mathutil_mtxA_rotate_x(angles[0]);
-            unit_or_scale = phys_dir_scale(length);
-            scratch_float = 1.0f;
-            mathutil_mtxA_scale_xyz(scratch_float, scratch_float, unit_or_scale);
+            mathutil_mtxA_scale_xyz(1.0f, 1.0f, phys_dir_scale(length));
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(common_models->entries[7].model);
         }
-        scratch_float = 0.0f;
-        objput_set_add_color(scratch_float, scratch_float, scratch_float, scratch_float);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     }
     if ((FLAGS & PHYS_INFO) != 0 || (FLAGS & PHYS_ID_SECT_DISP) != 0) {
         phys_print_info_at_obj(obj, debug_text_printf);
@@ -627,8 +618,7 @@ void phys_draw_obj(PhysObj *obj) {
     if ((FLAGS & PHYS_DISP_VELOCITY) != 0) {
         phys_print_speed_at_obj(obj, debug_text_printf);
     }
-    scratch_float = 0.0f;
-    objput_set_add_color(scratch_float, scratch_float, scratch_float, scratch_float);
+    objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     }
     }
 }
@@ -725,15 +715,15 @@ void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, 
     f32 c;
     f32 s;
 
-    c = mathutil_vec_cos_between( (Vec3 *)(a), (Vec3 *)(b));
+    c = mathutil_vec_cos_between( a, b);
     s = mathutil_sqrt(1.0f - c * c);
     mem_util_copy(along, b, sizeof(Vec3));
-    mathutil_vec_set_len(along_scale * c, (Vec3 *)(along), (Vec3 *)(along));
+    mathutil_vec_set_len(along_scale * c, along, along);
     mem_util_copy(&vec, a, sizeof(Vec3));
     mathutil_vec_cross_prod(&vec, b, side);
     mathutil_vec_cross_prod(side, b, side);
     if (phys_vec_sq_len(side) > 0.0f) {
-        mathutil_vec_normalize_len( (void *)(Vec3 *)(side));
+        mathutil_vec_normalize_len(side);
     }
     if (!(mathutil_vec_dot_prod(&vec, side) > 0.0f)) {
         phys_vec_flip(side);
@@ -827,15 +817,15 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             game_rand_seed = seed;
             if ((s32)((seed >> 16) & 0x7FFF) % 2 != 0) {
                 mathutil_mtxA_tf_vec(&axisA, &axisA);
-                mathutil_vec_normalize_len( (void *)((Vec3 *)(&axisA)));
+                mathutil_vec_normalize_len( (&axisA));
                 mem_util_copy(&out, &axisA, sizeof(Vec3));
             } else {
                 mathutil_mtxA_tf_vec(&axisB, &axisB);
-                mathutil_vec_normalize_len( (void *)((Vec3 *)(&axisB)));
+                mathutil_vec_normalize_len( (&axisB));
                 mem_util_copy(&out, &axisB, sizeof(Vec3));
             }
-            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), (Vec3 *)(&out), (Vec3 *)(dir));
-            mathutil_mtxA_from_quat( (void *)(PhysAlignQuat *)(&quat));
+            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), &out, dir);
+            mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
             rot.x = 9.58738e-05f * angles.angle_x;
             rot.y = 9.58738e-05f * angles.angle_y;
@@ -864,7 +854,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             mathutil_mtxA_tf_point(&obj->local_hit_point, base);
             mathutil_mtxA_tf_vec(&obj->local_hit_point, hit_dir);
             mathutil_mtxA_tf_vec(&up, &up);
-            mathutil_vec_normalize_len( (void *)((Vec3 *)(&up)));
+            mathutil_vec_normalize_len( (&up));
             mathutil_vec_cross_prod(hit_dir, dir, side);
             mathutil_vec_cross_prod(side, dir, normal);
             d = -mathutil_vec_dot_prod(normal, base);
@@ -875,13 +865,13 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
                 mem_util_copy(&out, &up, sizeof(Vec3));
             } else {
                 mathutil_vec_cross_prod(side, &up, &out);
-                mathutil_vec_normalize_len( (void *)((Vec3 *)(&out)));
+                mathutil_vec_normalize_len( (&out));
             }
             if (mathutil_vec_dot_prod(dir, &out) < 0.0f) {
                 phys_vec_flip(&out);
             }
-            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), (Vec3 *)(&out), (Vec3 *)(dir));
-            mathutil_mtxA_from_quat( (void *)(PhysAlignQuat *)(&quat));
+            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), &out, dir);
+            mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
             rot.x = 9.58738e-05f * angles.angle_x;
             rot.y = 9.58738e-05f * angles.angle_y;
@@ -909,18 +899,18 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     f32 dist_sq;
     f32 time = obj->curve_frame / 60.0f;
     f32 next;
-    void *player_car;
+    CarBody *player_car;
     BgForMatrixAngles angles;
     if (obj->curve_frame < 0) time = 0.0f;
     mathutil_mtxA_push();
     mathutil_mtxA_from_translate(obj->curve_base_pos);
-    mathutil_mtxA_rotate_z((182.04444885253906f * obj->curve_base_rot->z));
-    mathutil_mtxA_rotate_y((182.04444885253906f * obj->curve_base_rot->y));
-    mathutil_mtxA_rotate_x((182.04444885253906f * obj->curve_base_rot->x));
+    mathutil_mtxA_rotate_z(182.04444885253906f * obj->curve_base_rot->z);
+    mathutil_mtxA_rotate_y(182.04444885253906f * obj->curve_base_rot->y);
+    mathutil_mtxA_rotate_x(182.04444885253906f * obj->curve_base_rot->x);
     mathutil_mtxA_translate_xyz(bg_curve_eval(time, curves[3].count, curves[3].keys), bg_curve_eval(time, curves[4].count, curves[4].keys), bg_curve_eval(time, curves[5].count, curves[5].keys));
-    mathutil_mtxA_rotate_z((182.04444885253906f * bg_curve_eval(time, curves[2].count, curves[2].keys)));
-    mathutil_mtxA_rotate_y((182.04444885253906f * bg_curve_eval(time, curves[1].count, curves[1].keys)));
-    mathutil_mtxA_rotate_x((182.04444885253906f * bg_curve_eval(time, curves[0].count, curves[0].keys)));
+    mathutil_mtxA_rotate_z(182.04444885253906f * bg_curve_eval(time, curves[2].count, curves[2].keys));
+    mathutil_mtxA_rotate_y(182.04444885253906f * bg_curve_eval(time, curves[1].count, curves[1].keys));
+    mathutil_mtxA_rotate_x(182.04444885253906f * bg_curve_eval(time, curves[0].count, curves[0].keys));
     psvec_set(&obj->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     mathutil_mtxA_to_euler_zyx(&angles);
     obj->rot.x = 9.58738019107841e-05f * angles.angle_x;
@@ -934,7 +924,7 @@ void phys_move_obj_by_curves(PhysObj *obj) {
         next_slope = bg_curve_eval_slope(next, curves[4].count, curves[4].keys);
         if (slope < next_slope) {
             player_car = car_get_body(0);
-            dist_sq = phys_vec_distance_sq(&((CarBody *)player_car)->pos, &obj->pos);
+            dist_sq = phys_vec_distance_sq(&player_car->pos, &obj->pos);
             if (dist_sq < 1000000.0f) {
                 slope_delta = next_slope-slope;
                 if (slope_delta > 5.0f && dist_sq < 250000.0f) {
@@ -1010,15 +1000,15 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
     dist = plane_dist(b, point, normal);
     mathutil_mtxA_from_mtx(mtx);
     mathutil_mtxA_rigid_inv_tf_vec(normal, &nrm);
-    if (unit_sign(mathutil_vec_cos_between( ((Vec3 *)(&nrm)), ((Vec3 *)(&up))))) {
+    if (unit_sign(mathutil_vec_cos_between( (&nrm), (&up)))) {
         /* floor or ceiling */
         if (sign > 0) {
             return 0;
         }
-        mathutil_vec_set_len(-1.01f * dist, ((Vec3 *)(normal)), ((Vec3 *)(push)));
+        mathutil_vec_set_len(-1.01f * dist, (normal), (push));
         return 1;
     }
-    mathutil_mtxA_rigid_inv_tf_point( (void *)((Vec3 *)(point)), (void *)((Vec3 *)(&npt)));
+    mathutil_mtxA_rigid_inv_tf_point( (point), (&npt));
     if (sign >= 0) {
         if (dist > radius) {
             return 0;
@@ -1029,19 +1019,19 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
             return 0;
         }
         nrm.y = 0.0f;
-        mathutil_vec_normalize_len( (void *)((Vec3 *)(&nrm)));
+        mathutil_vec_normalize_len( (&nrm));
         psvec_scale(&nrm, radius, out);
         if (d * (nrm.x * out->x + nrm.z * out->z - d) > 0.0f) {
             phys_vec_flip(out);
         }
-        mathutil_mtxA_tf_vec( (void *)(Vec3 *)(out), (void *)(Vec3 *)(&pos));
+        mathutil_mtxA_tf_vec(out, &pos);
         psvec_scale(normal, 0.0001f * plane_dist(&pos, point, normal), push);
     } else {
         f32 cross_d;
         cross_d = -mathutil_vec_dot_prod(&nrm, &npt);
         reach = PPC_FABS(cross_d) * mathutil_rsqrt(xz_sq(&nrm));
         nrm.y = 0.0f;
-        mathutil_vec_normalize_len( (void *)((Vec3 *)(&nrm)));
+        mathutil_vec_normalize_len( (&nrm));
         psvec_scale(&nrm, radius, out);
         if (reach <= radius) {
             if (cross_d * (nrm.x * out->x + nrm.z * out->z - cross_d) <= 0.0f) {
@@ -1050,7 +1040,7 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
         } else {
             phys_vec_flip(out);
         }
-        mathutil_mtxA_tf_vec( (void *)(Vec3 *)(out), (void *)(Vec3 *)(&pos));
+        mathutil_mtxA_tf_vec(out, &pos);
         psvec_scale(normal, 0.0001f * plane_dist(&pos, point, normal), push);
     }
     return 3;
@@ -1203,7 +1193,7 @@ void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 
             return;
         }
     }
-    mathutil_vec_normalize_len( (void *)(Vec3 *)(&dir));
+    mathutil_vec_normalize_len(&dir);
     psvec_scale(&dir, u, &along_b);
     psvec_scale(&dir, t, &along_c);
     psvec_add(&along_b, &side_b, out_a);
@@ -1333,7 +1323,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     mathutil_vec_lerp(&obj->prev_pos, &obj->pos, &obj_hit, t);
     mathutil_vec_lerp(&car->prev_pos, &car->pos, &car_hit, t);
     psvec_sub(&car_hit, &obj_hit, &d);
-    phys_split_vec(&d, (Vec3 *)&car->ground_normal, &along, &side, radius, radius);
+    phys_split_vec(&d, &car->ground_normal, &along, &side, radius, radius);
     len = mathutil_sqrt(phys_vec_sq_len(&along));
     side_len = mathutil_sqrt(phys_vec_sq_len(&side));
     psvec_scale(&side, (len + side_len) / side_len, &push);
@@ -1389,10 +1379,10 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
         return 0;
     }
     if ((obj->flags & PHYS_IGN_UPVEC) != 0) {
-        phys_calc_hit_vels( (Vec3 *)(&push), (Vec3 *)(&obj->vel), (Vec3 *)(&car->momentum), (Vec3 *)(&obj->vel), (Vec3 *)(&out), obj->speed, car->speed / 216.0, obj->mass,
+        phys_calc_hit_vels( &push, &obj->vel, &car->momentum, &obj->vel, &out, obj->speed, car->speed / 216.0, obj->mass,
                    mass, 1.0f, 0.0f);
     } else {
-        phys_calc_hit_vels( (Vec3 *)(&d), (Vec3 *)(&obj->vel), (Vec3 *)(&car->momentum), (Vec3 *)(&obj->vel), (Vec3 *)(&out), obj->speed, car->speed / 216.0, obj->mass,
+        phys_calc_hit_vels( &d, &obj->vel, &car->momentum, &obj->vel, &out, obj->speed, car->speed / 216.0, obj->mass,
                    mass, 1.0f, 0.0f);
     }
     if ((obj->flags & PHYS_INFCAR) != 0) {
@@ -1407,7 +1397,7 @@ s32 phys_collide_car(CarBody *car, PhysObj *obj) {
     } else {
         spin = 3.1415927410125732 * (4.0 * (car->speed / 216.0)) / 60.0;
         mathutil_mtxA_from_mtx(car->mtx);
-        mathutil_mtxA_rigid_inv_tf_point( (void *)(Vec3 *)(&obj->pos), (void *)(Vec3 *)(&local));
+        mathutil_mtxA_rigid_inv_tf_point(&obj->pos, &local);
         {
             f32 x = local.x;
             spin *= CLAMP_LOW_FIRST(x, -1.0f, 1.0f);
@@ -1446,8 +1436,8 @@ s32 phys_collide_stage(PhysObj *obj) {
     psvec_scale(&ofs, -sc, &ofs);
     psvec_add(&cur, &ofs, &cur);
     psvec_add(&prev, &ofs, &prev);
-    p = ((void *)coli_get_state());
-    obj->sects[0] = coli_find_nearest_sect( (Vec3 *)(&cur), &info);
+    p = coli_get_state();
+    obj->sects[0] = coli_find_nearest_sect( &cur, &info);
     obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
     switch (obj->shape) {
     case 1:
@@ -1455,13 +1445,13 @@ s32 phys_collide_stage(PhysObj *obj) {
             coli_sweep_course(&cur, &prev, &t, &hit_normal, 1, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
             mem_util_copy(&obj->stage_hit_normal, &hit_normal, sizeof(Vec3));
-            mathutil_vec_normalize_len( (void *)(Vec3 *)(&obj->stage_hit_normal));
+            mathutil_vec_normalize_len(&obj->stage_hit_normal);
             if ((obj->flags & PHYS_UPD_LOAD_NRM) != 0) {
                 mem_util_copy(&obj->normal, &obj->stage_hit_normal, sizeof(Vec3));
             }
-            mathutil_vec_lerp( (Vec3 *)(&prev), (Vec3 *)(&cur), (Vec3 *)(&obj->stage_hit_pos), t);
+            mathutil_vec_lerp( &prev, &cur, &obj->stage_hit_pos, t);
         }
-        r = phys_calc_cylinder_hit( (Vec3 *)(&obj->prev_pos), (Vec3 *)(&obj->pos), (void *)(Vec3 *)(&obj->mtx), (Vec3 *)(&obj->stage_hit_pos), (Vec3 *)(&obj->stage_hit_normal), (Vec3 *)(&push), (Vec3 *)(&obj->local_hit_point),
+        r = phys_calc_cylinder_hit(&obj->prev_pos, &obj->pos, &obj->mtx, &obj->stage_hit_pos, &obj->stage_hit_normal, &push, &obj->local_hit_point,
                        obj->cylinder_radius * obj->scale.x, obj->cylinder_height * obj->scale.y);
         if (r != 0) {
             ret = 1;
@@ -1581,16 +1571,16 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
     while (*str != 0) {
         switch (*str) {
         case 0x65:
-            phys_set_obj_restitution(obj, (0.899999976f));
+            phys_set_obj_restitution(obj, 0.899999976f);
             break;
         case 0x6D:
-            phys_set_obj_mass(obj, (1.0f));
+            phys_set_obj_mass(obj, 1.0f);
             break;
         case 0x75:
-            phys_set_obj_static_friction(obj, (0.5f));
+            phys_set_obj_static_friction(obj, 0.5f);
             break;
         case 0x6B:
-            phys_set_obj_air_drag(obj, (1.0f));
+            phys_set_obj_air_drag(obj, 1.0f);
             break;
         case 0x46:
             phys_set_obj_force(obj, 0);
@@ -1604,11 +1594,11 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
         case 0x70:
             phys_set_obj_pos(obj, 0);
             if ((obj->flags & PHYS_BY_COLIDATA) == 0 && (obj->flags & (PHYS_NODISP | PHYS_NOCALC)) == 0) {
-                f32 ten = (10.0f);
+                f32 ten = 10.0f;
 
                 obj->pos.y = ten;
                 obj->pos.z = ten * obj->id;
-                obj->pos.x = (3.0f) * obj->type;
+                obj->pos.x = 3.0f * obj->type;
                 mem_util_copy(&obj->prev_pos, &obj->pos, 12);
             }
             break;
@@ -1628,7 +1618,7 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
             phys_set_obj_scale(obj, 0);
             break;
         case 0x74:
-            phys_set_obj_alpha(obj, (1.0f));
+            phys_set_obj_alpha(obj, 1.0f);
             break;
         case 0x54:
             obj->age = 0;
@@ -1692,112 +1682,112 @@ void phys_alloc_tables(void) {
 }
 
 void phys_find_obj_placed_objects(PhysObj *obj) {
-char buf[0x20];
-s16 result;
-void *work;
-s32 i;
-CourseObject *entry;
-s16 j;
-work = current_background.work;
-if ((obj->flags & PHYS_OBEY_BG_OP) != 0) {
-switch (background_index_by_course[stage_get_course_id()]) {
-case 1:
-switch (obj->type) {
-case PHYS_TYPE_FLAG0:
-result = ((BgMutWork *)work)->placed_object_index;
-break;
-default:
-result = -1;
-break;
-}
-break;
-case 13:
-switch (obj->type) {
-case PHYS_TYPE_COIN:
-result = ((BgCasWork *)work)->placed_object_index;
-break;
-default:
-result = -1;
-break;
-}
-break;
-case 6:
-switch (obj->type) {
-case PHYS_TYPE_ETANK:
-result = ((BgLigWork *)work)->object_index;
-break;
-default:
-result = -1;
-break;
-}
-break;
-default:
-result = -1;
-break;
-}
-if (result == -1) {
-switch (obj->type) {
-case PHYS_TYPE_FLAG0:
-result = bg_common_marker_object_ids[0];
-break;
-case PHYS_TYPE_ETANK:
-result = bg_common_marker_object_ids[1];
-break;
-default:
-result = -1;
-break;
-}
-}
-if (result == -1) {
-obj->extra_placed_object_indices[0] = -1;
-obj->extra_placed_object_indices[1] = -1;
-obj->extra_placed_object_indices[2] = -1;
-obj->extra_placed_object_indices[3] = -1;
-switch (obj->type) {
-case PHYS_TYPE_ETANK:
-strcpy(buf, "LIGS_ENEBALL01");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
-strcpy(buf, "LIGS_ENERING01_A_LOD");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
-strcpy(buf, "LIGS_ENERING02_A_LOD");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
-strcpy(buf, "LIGS_ENERING03_A_LOD");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
-break;
-case PHYS_TYPE_FLAG0:
-strcpy(buf, "POD");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
-strcpy(buf, "ENELING01");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
-strcpy(buf, "ENELING02");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
-strcpy(buf, "ENEFLASH01");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
-break;
-case PHYS_TYPE_COIN:
-strcpy(buf, "COIN");
-for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
-break;
-}
-}
-if (result == -1) {
-obj->flags &= ~PHYS_OBEY_BG_OP;
-} else {
-obj->placed_object_index = result;
-entry = &stcoli_data->objects[obj->placed_object_index];
-switch (obj->type) {
-case PHYS_TYPE_COIN:
-entry->models->flags |= 0x20;
-break;
-}
-entry->flags |= 0x80000000;
-for (j = 0; j < 4; j++) {
-if (obj->extra_placed_object_indices[j] != -1) {
-stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= 0x80000000;
-}
-}
-}
-}
+    char buf[0x20];
+    s16 result;
+    void *work;
+    s32 i;
+    CourseObject *entry;
+    s16 j;
+    work = current_background.work;
+    if ((obj->flags & 0x2000000ULL) != 0) {
+        switch (background_index_by_course[stage_get_course_id()]) {
+        case 1:
+            switch (obj->type) {
+            case 1:
+                result = ((BgMutWork *)work)->pod_object;
+                break;
+            default:
+                result = -1;
+                break;
+            }
+            break;
+        case 13:
+            switch (obj->type) {
+            case 4:
+                result = ((BgCasWork *)work)->coin_object;
+                break;
+            default:
+                result = -1;
+                break;
+            }
+            break;
+        case 6:
+            switch (obj->type) {
+            case 5:
+                result = ((BgLigWork *)work)->object_index;
+                break;
+            default:
+                result = -1;
+                break;
+            }
+            break;
+        default:
+            result = -1;
+            break;
+        }
+        if (result == -1) {
+            switch (obj->type) {
+            case 1:
+                result = bg_common_marker_object_ids[0];
+                break;
+            case 5:
+                result = bg_common_marker_object_ids[1];
+                break;
+            default:
+                result = -1;
+                break;
+            }
+        }
+        if (result == -1) {
+            obj->extra_placed_object_indices[0] = -1;
+            obj->extra_placed_object_indices[1] = -1;
+            obj->extra_placed_object_indices[2] = -1;
+            obj->extra_placed_object_indices[3] = -1;
+            switch (obj->type) {
+            case 5:
+                strcpy(buf, "LIGS_ENEBALL01");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                strcpy(buf, "LIGS_ENERING01_A_LOD");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
+                strcpy(buf, "LIGS_ENERING02_A_LOD");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
+                strcpy(buf, "LIGS_ENERING03_A_LOD");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
+                break;
+            case 1:
+                strcpy(buf, "POD");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                strcpy(buf, "ENELING01");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[0] = i; break; } } ;
+                strcpy(buf, "ENELING02");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[1] = i; break; } } ;
+                strcpy(buf, "ENEFLASH01");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { obj->extra_placed_object_indices[2] = i; break; } } ;
+                break;
+            case 4:
+                strcpy(buf, "COIN");
+                for (i = 0; i < stcoli_data->object_count; i++) { if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
+                break;
+            }
+        }
+        if (result == -1) {
+            obj->flags &= ~0x2000000ULL;
+        } else {
+            obj->placed_object_index = result;
+            entry = &stcoli_data->objects[obj->placed_object_index];
+            switch (obj->type) {
+            case 4:
+                entry->models->flags |= 0x20;
+                break;
+            }
+            entry->flags |= 0x80000000;
+            for (j = 0; j < 4; j++) {
+                if (obj->extra_placed_object_indices[j] != -1) {
+                    stcoli_data->objects[obj->extra_placed_object_indices[j]].flags |= 0x80000000;
+                }
+            }
+        }
+    }
 }
 
 void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
@@ -1814,7 +1804,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     f32 srock_kinetic_friction;
     f32 srock_air_drag;
     u32 seed;
-    u32 rand_value;
     s32 step;
     f32 step_f;
     f32 etank_restitution;
@@ -1832,7 +1821,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     obj_type = type;
     type_radius = ((f32 *)radii)[obj->type];
     obj->radius = type_radius;
-    obj->coli_group_mask = (1 << obj->type);
+    obj->coli_group_mask = 1 << obj->type;
     switch (obj_type) {
     case PHYS_TYPE_PYLON: {
     obj->shape = 0;
@@ -1941,9 +1930,8 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     obj->shape = 0;
 
     seed = game_rand_seed * 0x676A4B6B + 13259;
-    rand_value = (seed >> 16) & 0x7FFF;
     game_rand_seed = seed;
-    step = (s32)rand_value % 6;
+    step = (s32)((seed >> 16) & 0x7FFF) % 6;
     step_f = step;
     obj->restitution = 0.5f + step_f / 10.0f;
     obj->mass = 100.0f;
@@ -1981,6 +1969,9 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     phys_find_obj_placed_objects(obj);
 }
 
+/* fzgx-tu: phys_place_objs_on_stage */
+
+
 
 void phys_place_objs_on_stage(void) {
     s16 n;
@@ -1992,35 +1983,24 @@ void phys_place_objs_on_stage(void) {
     s16 *p;
     s16 k;
     f32 ftmp;
-    u32 a;
-    u32 b;
-    u32 c;
 
     for (i = 0; i < 6; i++) {
         n = phys_get_obj_count(i);
-        list = (PhysObj *)phys_get_obj(i, 0);
-        road_normal = (u8 *)&((ColiState *)coli_get_state())->probes[0].up;
+        list = phys_get_obj(i, 0);
+        road_normal = coli_get_state() + 0x45c;
         obj = list;
         for (j = 0; j < n; ) {
-            a = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp)));
-            obj->sects[0] = a;
-            obj->home_sects[0] = a;
-            b = obj->home_sects[0];
-            obj->home_sects[3] = b;
-            obj->home_sects[2] = b;
-            obj->home_sects[1] = b;
-            c = obj->sects[0];
-            obj->sects[3] = c;
-            obj->sects[2] = c;
-            obj->sects[1] = c;
-            if ((obj->flags & PHYS_UPD_LOAD_NRM) != 0) {
+            obj->home_sects[0] = obj->sects[0] = coli_find_nearest_sect(&obj->pos, &ftmp);
+            obj->home_sects[1] = obj->home_sects[2] = obj->home_sects[3] = obj->home_sects[0];
+            obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
+            if ((obj->flags & 0x10000ULL) != 0) {
                 coli_calc_road_frames(ftmp, obj->sects[0], 0);
-                mem_util_copy(&obj->normal.x, road_normal, 12);
-                mathutil_vec_normalize_len(&obj->normal.x);
-                mem_util_copy(&obj->home_normal.x, &obj->normal.x, 12);
+                mem_util_copy(&obj->normal, road_normal, 12);
+                mathutil_vec_normalize_len(&obj->normal);
+                mem_util_copy(&obj->home_normal, &obj->normal, 12);
             }
             j++;
-            obj = obj + 1;
+            obj += 1;
         }
         if (i == 0 && stage_get_course_id() == 6) {
             Vec3 lv = {0.0f, 1.0f, 0.0f};
@@ -2038,19 +2018,16 @@ void phys_place_objs_on_stage(void) {
             p = arr;
             for (k = 0; k < n; k++) {
                 obj->sects[0] = *p;
-                c = obj->sects[0];
-                obj->sects[3] = c;
-                obj->sects[2] = c;
-                obj->sects[1] = c;
+                obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
                 if (obj->sects[0] > 0x50 && obj->sects[0] < 0xc8) {
                     f32 neg = -1.0f;
-                    psvec_scale(&lv.x, neg, &obj->normal.x);
+                    psvec_scale(&lv, neg, &obj->normal);
                     obj->coli_group_mask = 1;
                 } else {
-                    mem_util_copy(&obj->normal.x, &lv.x, 12);
+                    mem_util_copy(&obj->normal, &lv, 12);
                     obj->coli_group_mask = 2;
                 }
-                obj = obj + 1;
+                obj += 1;
                 p++;
             }
         }
@@ -2058,12 +2035,12 @@ void phys_place_objs_on_stage(void) {
         for (j = 0; j < n; j++) {
             if ((obj->flags & PHYS_NOGRAVITY) == 0) {
                 Vec3 vtmp;
-                psvec_scale(&obj->normal.x, 0.5f * obj->radius, &vtmp.x);
-                psvec_add(&obj->pos.x, &vtmp.x, &obj->pos.x);
-                psvec_add(&obj->prev_pos.x, &vtmp.x, &obj->prev_pos.x);
+                psvec_scale(&obj->normal, 0.5f * obj->radius, &vtmp);
+                psvec_add(&obj->pos, &vtmp, &obj->pos);
+                psvec_add(&obj->prev_pos, &vtmp, &obj->prev_pos);
             }
-            mem_util_copy(&obj->stage_hit_normal.x, &obj->normal.x, 12);
-            obj = obj + 1;
+            mem_util_copy(&obj->stage_hit_normal, &obj->normal, 12);
+            obj += 1;
         }
     }
 }
@@ -2095,7 +2072,7 @@ void phys_copy_placements(void) {
             continue;
         }
         cp = counts;
-        obj = ((PhysObj *)phys_get_obj(type, cp[type]));
+        obj = phys_get_obj(type, cp[type]);
         mem_util_copy(&obj->pos, &rec->pos, 12);
         mem_util_copy(&obj->prev_pos, &rec->pos, 12);
         mem_util_copy(&obj->scale, &rec->scale, 12);
@@ -2113,7 +2090,7 @@ void phys_copy_placements(void) {
             group = (mode_current == MD_STORY) ? (u8)story_progress.difficulty : 0;
             for (j = 0; j < stcoli_data->story_object_count; j++, story++) {
                 if ((story->group & 0xFU) == group) {
-                    obj = ((PhysObj *)phys_get_obj(1, counts[1]));
+                    obj = phys_get_obj(1, counts[1]);
                     mem_util_copy(&obj->pos, &story->pos, 12);
                     mem_util_copy(&obj->prev_pos, &story->pos, 12);
                     mem_util_copy(&obj->scale, &story->scale, 12);
@@ -2127,7 +2104,7 @@ void phys_copy_placements(void) {
         } else {
             mathutil_mtxA_push();
             for (k = 0; k < stcoli_data->story_object_count; k++, story++) {
-                obj = ((PhysObj *)phys_get_obj(2, k));
+                obj = phys_get_obj(2, k);
                 curves = story->anim;
                 obj->placed_object_index = story->group;
                 obj->curve_frame = -story->delay * 20;
@@ -2135,7 +2112,7 @@ void phys_copy_placements(void) {
                 obj->curve_base_scale = &story->scale;
                 obj->curve_base_rot = &story->rot;
                 obj->curve_base_pos = &story->pos;
-                mathutil_mtxA_from_translate( (void *)(Vec3 *)(&story->pos));
+                mathutil_mtxA_from_translate(&story->pos);
                 mathutil_mtxA_rotate_z(182.04444885253906f * story->rot.z);
                 mathutil_mtxA_rotate_y(182.04444885253906f * story->rot.y);
                 mathutil_mtxA_rotate_x(182.04444885253906f * story->rot.x);
@@ -2290,7 +2267,7 @@ static inline void phys_free_all(void) {
     
     if ((phys_shadow.flags & ~0x7FFFFFFF) != 0) {
     render_view_free_image(&phys_shadow.block.view);
-    phys_shadow.flags = (phys_shadow.flags & 0x7FFFFFFF);
+    phys_shadow.flags &= 0x7FFFFFFF;
     }
     pylon_objs = phys_pylon_objs;
     if (pylon_objs != 0) {
@@ -2353,6 +2330,8 @@ void phys_restart(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
+
+
 void PhysObjDisp(void) {
     PhysObj *entry;
     s16 i;
@@ -2362,15 +2341,15 @@ void PhysObjDisp(void) {
     background_setup_view();
     for (group = 0; group < 6; group++) {
         count = phys_get_obj_count(group);
-        entry = (PhysObj *)phys_get_obj(group, 0);
-        if (entry != 0 && entry->type == PHYS_TYPE_COIN &&
-            (entry->flags & PHYS_POST_BG) == 0) {
+        entry = phys_get_obj(group, 0);
+        if (entry != 0 && entry->type == 4 &&
+            (entry->flags & 0x80000000000ULL) == 0) {
             av_disp_setup_first_material(stcoli_data->objects[entry->placed_object_index].models->lods->model);
             av_material_load_sphere_map_mtxs();
         }
         for (i = 0; i < count; i++, entry++) {
             if ((entry->flags & PHYS_POST_BG) == 0) {
-                phys_draw_obj((PhysObj *)entry);
+                phys_draw_obj(entry);
             }
         }
     }
@@ -2380,21 +2359,21 @@ void PhysObjDisp(void) {
 #include "game/main_rel/phys_types.h"
 
 
-void PhysObjPostDisp(void) {
+void PhysObjPostDisp(void *context) {
 
     if (phys_shadow.flags & (1U << 31)) {
         FontDrawPacket packet = sprite_default_packet;
-        packet.x = (320.0f);
-        packet.y = (240.0f);
-        packet.z = (255.0f);
-        packet.scale_x *= ((640.0f) / phys_shadow.block.view.texture_width);
-        packet.scale_y *= ((480.0f) / phys_shadow.block.view.texture_height);
+        packet.x = 320.0f;
+        packet.y = 240.0f;
+        packet.z = 255.0f;
+        packet.scale_x *= 640.0f / phys_shadow.block.view.texture_width;
+        packet.scale_y *= 480.0f / phys_shadow.block.view.texture_height;
         if (screen_is_wide()) {
-            packet.scale_x *= (1.27058828f);
-            packet.scale_y *= (1.27058828f);
+            packet.scale_x *= 1.27058828f;
+            packet.scale_y *= 1.27058828f;
         }
         packet.color = (GXColor){0, 0, 0, 0};
-        packet.alpha = (0.5f);
+        packet.alpha = 0.5f;
         packet.flags = 10;
         sprite_draw_pixels_now(&packet, phys_shadow.block.view.format,
                    phys_shadow.block.view.texture_width, phys_shadow.block.view.texture_height,
@@ -2618,9 +2597,9 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
             }
         }
         mathutil_mtxA_from_translate(&obj->pos);
-        mathutil_mtxA_rotate_z((10430.3779296875f * obj->rot.z));
-        mathutil_mtxA_rotate_y((10430.3779296875f * obj->rot.y));
-        mathutil_mtxA_rotate_x((10430.3779296875f * obj->rot.x));
+        mathutil_mtxA_rotate_z(10430.3779296875f * obj->rot.z);
+        mathutil_mtxA_rotate_y(10430.3779296875f * obj->rot.y);
+        mathutil_mtxA_rotate_x(10430.3779296875f * obj->rot.x);
         mathutil_mtxA_scale(&obj->scale);
         mathutil_mtxA_to_mtx(obj->mtx);
     }
@@ -2632,7 +2611,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/phys.h"
 
 
-void PhysObjCalc(void) {
+void PhysObjCalc(void *context) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
@@ -2695,8 +2674,8 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
         fv = (f32 *)phys_get_obj_rot_ptr(obj);
         print("rot : ");
         print("%5.3f ", fv[0]);
-        print("%5.3f ", ((1)[fv]));
-        print("%5.3f\n", ((2)[fv]));
+        print("%5.3f ", (1[fv]));
+        print("%5.3f\n", (2[fv]));
         print("r   : %5.3f\n", phys_get_obj_radius(obj));
         fv = (f32 *)phys_get_obj_scale_ptr(obj);
         print("scl : ");
@@ -2720,14 +2699,12 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
         }
         print("HIT : %s\n", hit_str);
         print("car :");
-        i = 0;
-        while ((s16)i < 32) {
+        for (i = 0; (s16)i < 32; i++) {
             hit_car_mask = phys_get_obj_hit_car_mask(obj);
             bit = i;
             if (((1 << bit) & hit_car_mask) != 0) {
                 print("%d ", bit);
             }
-            i++;
         }
         print("\n");
     }
@@ -2747,11 +2724,11 @@ typedef struct {
     f32 view_z;
 } Out;
 
-void phys_print_info_at_obj(void *base, Cb print) {
+void phys_print_info_at_obj(PhysObj *base, Cb print) {
     Out out;
 
     mathutil_mtxA_from_mtxB(base, print);
-    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)base)->pos, &out.screen_x, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&base->pos, &out.screen_x, get_perspective_tan());
     phys_print_info(base, out.screen_x, out.screen_y, print);
 }
 
@@ -2760,7 +2737,7 @@ void phys_print_info_at_obj(void *base, Cb print) {
 
 /* Prints the name of every set bit of obj->flags. Retail counts the bit in a saved register claimed before the
  * strength-reduced table pointer, which an inlined function's counter gets and a local of phys_print_flags_at_obj does not. */
-static inline void phys_print_flags(Obj *obj, Cb print, const char **names) {
+static inline void phys_print_flags(PhysObj *obj, Cb print, const char **names) {
     s16 i;
 
     for (i = 0; i < 0x40; i++) {
@@ -2788,7 +2765,7 @@ void phys_print_flags_at_obj(void *obj, Cb print) {
         } else if (print == debug_text_printf) {
             debug_text_set_pos(x, y);
         }
-        phys_print_flags((Obj *)obj, print, tab);
+        phys_print_flags(obj, print, tab);
     }
 }
 
@@ -2871,11 +2848,14 @@ void * phys_get_obj(s16 type, s16 index) {
     }
 }
 
+/* fzgx-tu: phys_count_remaining_objs */
+
+
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
  s16 n = phys_get_obj_count(type);
- PhysObj *base = (PhysObj *)phys_get_obj(type, 0);
+ PhysObj *base = phys_get_obj(type, 0);
  for(i = 0; (s16)i < n; i++, base++) {
   if((base->flags & mask) != zero) count++;
  }
@@ -2887,12 +2867,12 @@ s16 phys_count_remaining_objs(s16 type) {
  return count == -1 ? count : (s16)(total - count);
 }
 
-s16 phys_get_obj_id(void *base) {
-    return ((PhysObj *)base)->id;
+s16 phys_get_obj_id(PhysObj *base) {
+    return base->id;
 }
 
-s16 phys_get_obj_type(void *base) {
-    return ((PhysObj *)base)->type;
+s16 phys_get_obj_type(PhysObj *base) {
+    return base->type;
 }
 
 // Returns the float at offset 4 of the object.
@@ -2931,73 +2911,71 @@ s32 phys_has_obj_flags(PhysObj *obj, u64 mask) {
     return (obj->flags & mask) ? 1 : 0;
 }
 
-f32 phys_get_obj_restitution(void *base) {
-    return ((PhysObj *)base)->restitution;
+f32 phys_get_obj_restitution(PhysObj *base) {
+    return base->restitution;
 }
 
-f32 phys_get_obj_mass(void *base) {
-    return ((PhysObj *)base)->mass;
+f32 phys_get_obj_mass(PhysObj *base) {
+    return base->mass;
 }
 
-f32 phys_get_obj_static_friction(void *base) {
-    return ((PhysObj *)base)->static_friction;
+f32 phys_get_obj_static_friction(PhysObj *base) {
+    return base->static_friction;
 }
 
-f32 phys_get_obj_kinetic_friction(void *base) {
-    return ((PhysObj *)base)->kinetic_friction;
+f32 phys_get_obj_kinetic_friction(PhysObj *base) {
+    return base->kinetic_friction;
 }
 
-u32 phys_get_obj_hit_car_mask(void *base) {
-    return ((PhysObj *)base)->hit_car_mask;
+u32 phys_get_obj_hit_car_mask(PhysObj *base) {
+    return base->hit_car_mask;
 }
 
-void * phys_get_obj_force_ptr(void *base) {
-    return &((PhysObj *)base)->force;
+void * phys_get_obj_force_ptr(PhysObj *base) {
+    return &base->force;
 }
 
-void * phys_get_obj_accel_ptr(void *base) {
-    return &((PhysObj *)base)->accel;
+void * phys_get_obj_accel_ptr(PhysObj *base) {
+    return &base->accel;
 }
 
-void * phys_get_obj_ang_vel_ptr(void *base) {
-    return &((PhysObj *)base)->ang_vel;
+void * phys_get_obj_ang_vel_ptr(PhysObj *base) {
+    return &base->ang_vel;
 }
 
-f32 phys_get_obj_radius(void *base) {
-    return ((PhysObj *)base)->radius;
+f32 phys_get_obj_radius(PhysObj *base) {
+    return base->radius;
 }
 
-f32 phys_get_obj_air_drag(void *base) {
-    return ((PhysObj *)base)->air_drag;
+f32 phys_get_obj_air_drag(PhysObj *base) {
+    return base->air_drag;
 }
 
-void phys_set_obj_alpha(void *base, f32 value) {
-    ((PhysObj *)base)->alpha = value;
+void phys_set_obj_alpha(PhysObj *base, f32 value) {
+    base->alpha = value;
 }
 
 // Initializes the object's 12-byte value, clearing it or copying from the source.
-void phys_set_obj_vel(void *object, void *source) {
+void phys_set_obj_vel(PhysObj *object, void *source) {
     if (source == 0) {
-        mem_util_set(&((PhysObj *)object)->vel, 0, 0xc);
+        mem_util_set(&object->vel, 0, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)object)->vel, source, 0xc);
+        mem_util_copy(&object->vel, source, 0xc);
     }
 }
 
 // Clears or copies the object's 12-byte value at offset 0x78.
-void phys_set_obj_rot(void *base, const void *value) {
+void phys_set_obj_rot(PhysObj *base, const void *value) {
     if (value == 0) {
-        mem_util_set(&((PhysObj *)base)->rot, 0, 0xc);
+        mem_util_set(&base->rot, 0, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)base)->rot, (void *)value, 0xc);
+        mem_util_copy(&base->rot, value, 0xc);
     }
 }
 
 // Resets the object's three-component value or copies a replacement into it.
 
-void phys_set_obj_scale(void *base, void *value) {
-    PhysObj *obj = (PhysObj *)base;
-
+void phys_set_obj_scale(PhysObj *obj, void *value) {
     if (value == 0) {
         f32 reset_value = 1.0f;
 
@@ -3005,23 +2983,23 @@ void phys_set_obj_scale(void *base, void *value) {
         obj->scale.y = reset_value;
         obj->scale.x = reset_value;
     } else {
-        mem_util_copy(&obj->scale.x, value, 0xc);
+        mem_util_copy(&obj->scale, value, 0xc);
     }
 }
 
 // Copies the supplied three-word value, or the shared default when no value is provided.
-void phys_set_obj_normal(void *base, const void *value) {
+void phys_set_obj_normal(PhysObj *base, const void *value) {
     if (value == 0) {
         Vec3 up = {0.0f, 1.0f, 0.0f};
-        mem_util_copy(&((PhysObj *)base)->normal, &up, 0xc);
+        mem_util_copy(&base->normal, &up, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)base)->normal, (void *)value, 0xc);
+        mem_util_copy(&base->normal, value, 0xc);
     }
 }
 
-void phys_set_obj_flags(void *base, u64 mask) {
-    PhysObj *obj = (PhysObj *)base;
+/* fzgx-tu: phys_set_obj_flags */
 
+void phys_set_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags |= mask;
 }
 
@@ -3030,59 +3008,59 @@ void phys_clear_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags &= ~mask;
 }
 
-void phys_set_obj_restitution(void *base, f32 value) {
-    ((PhysObj *)base)->restitution = value;
+void phys_set_obj_restitution(PhysObj *base, f32 value) {
+    base->restitution = value;
 }
 
-void phys_set_obj_mass(void *base, f32 value) {
-    ((PhysObj *)base)->mass = value;
+void phys_set_obj_mass(PhysObj *base, f32 value) {
+    base->mass = value;
 }
 
 // phys_set_obj_static_friction: Store float value at offset 0x20 in base pointer
-void phys_set_obj_static_friction(void *base, f32 value) {
-    ((PhysObj *)base)->static_friction = value;
+void phys_set_obj_static_friction(PhysObj *base, f32 value) {
+    base->static_friction = value;
 }
 
-void phys_set_obj_pos(void *base, void *value) {
+void phys_set_obj_pos(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->pos), 0, 0xC);
+        mem_util_set((&base->pos), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->pos), value, 0xC);
+        mem_util_copy((&base->pos), value, 0xC);
     }
 
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->prev_pos), 0, 0xC);
+        mem_util_set((&base->prev_pos), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->prev_pos), value, 0xC);
+        mem_util_copy((&base->prev_pos), value, 0xC);
     }
 }
 
-void phys_set_obj_force(void *base, void *value) {
+void phys_set_obj_force(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->force), 0, 0xC);
+        mem_util_set((&base->force), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->force), value, 0xC);
+        mem_util_copy((&base->force), value, 0xC);
     }
 }
 
-void phys_set_obj_accel(void *base, void *value) {
+void phys_set_obj_accel(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->accel), 0, 0xC);
+        mem_util_set((&base->accel), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->accel), value, 0xC);
+        mem_util_copy((&base->accel), value, 0xC);
     }
 }
 
-void phys_set_obj_ang_vel(void *base, void *value) {
+void phys_set_obj_ang_vel(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->ang_vel), 0, 0xC);
+        mem_util_set((&base->ang_vel), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->ang_vel), value, 0xC);
+        mem_util_copy((&base->ang_vel), value, 0xC);
     }
 }
 
-void phys_set_obj_air_drag(void *base, f32 value) {
-    ((PhysObj *)base)->air_drag = value;
+void phys_set_obj_air_drag(PhysObj *base, f32 value) {
+    base->air_drag = value;
 }
 
 void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
@@ -3322,9 +3300,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
             psvec_add(&q->rot, &q->ang_vel, &q->rot);
         }
         mathutil_mtxA_from_translate(&q->pos);
-        mathutil_mtxA_rotate_z((10430.3779296875f * q->rot.z));
-        mathutil_mtxA_rotate_y((10430.3779296875f * q->rot.y));
-        mathutil_mtxA_rotate_x((10430.3779296875f * q->rot.x));
+        mathutil_mtxA_rotate_z(10430.3779296875f * q->rot.z);
+        mathutil_mtxA_rotate_y(10430.3779296875f * q->rot.y);
+        mathutil_mtxA_rotate_x(10430.3779296875f * q->rot.x);
         mathutil_mtxA_scale(&q->scale);
         mathutil_mtxA_to_mtx(q->mtx);
     }
@@ -3336,8 +3314,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-void phys_test_edit_params(u8 *obj, s16 count) {
-    PhysObj *p = (PhysObj *)obj;
+
+
+void phys_test_edit_params(PhysObj *p, s16 count) {
     f32 f;
     s32 v;
     s32 t;
@@ -3346,22 +3325,22 @@ void phys_test_edit_params(u8 *obj, s16 count) {
     if (count == 0) {
         return;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 3)) {
-        phys_test_param_cursor = phys_test_param_cursor - 1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[1].repeat.buttons, 3)) {
+        phys_test_param_cursor -= 1;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 2)) {
-        phys_test_param_cursor = phys_test_param_cursor + 1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[1].repeat.buttons, 2)) {
+        phys_test_param_cursor += 1;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 0)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[1].repeat.buttons, 0)) {
         f = -0.1f;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 1)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[1].repeat.buttons, 1)) {
         f = 0.1f;
     }
-    if (PAD_BIT(pad_buttons[0].held.buttons, 8) || PAD_BIT((&pad_buttons[0].held.buttons)[10], 8)) {
+    if (PAD_BIT(pad_buttons[0].held.buttons, 8) || PAD_BIT(pad_buttons[1].held.buttons, 8)) {
         f *= 10.0f;
     }
-    if (PAD_BIT(pad_buttons[0].held.buttons, 9) || PAD_BIT((&pad_buttons[0].held.buttons)[10], 9)) {
+    if (PAD_BIT(pad_buttons[0].held.buttons, 9) || PAD_BIT(pad_buttons[1].held.buttons, 9)) {
         f = f / 10.0f;
     }
     v = phys_test_param_cursor;
@@ -3406,7 +3385,7 @@ void phys_test_edit_params(u8 *obj, s16 count) {
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
 
 
-void phys_test_draw_menu(PhysDebugObj *obj) {
+void phys_test_draw_menu(PhysObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
     s16 i;
 
@@ -3555,7 +3534,7 @@ void phys_test_draw(void) {
         }
         {
             Vec3 origin = {0.0f, 0.0f, 0.0f};
-            avline_draw_seg_color( (Vec3 *)(&origin), (Vec3 *)(&phys_test_cannon_pos), (u8 *)(GXColor *)(color));
+            avline_draw_seg_color( &origin, &phys_test_cannon_pos, (u8 *)(GXColor *)(color));
         }
     }
     PhysObjDisp();
@@ -3577,7 +3556,7 @@ void phys_test_draw(void) {
     if (phys_etank_count != 0) {
         obj = phys_etank_objs;
     }
-    phys_test_draw_menu( (PhysDebugObj *)obj);
+    phys_test_draw_menu( obj);
 }
 
 #include "game/main_rel/phys_types.h"
@@ -3589,15 +3568,6 @@ void phys_test_draw(void) {
 
 
 /* local view of pad_buttons */
-typedef struct {
-    u8 pad_0[0x14];
-    u16 port1_held_buttons;
-    u16 port1_held_analog;
-    u8 pad_18[0x4];
-    u16 port1_pressed_buttons;
-    u8 pad_1E[0x32];
-} PhysTestPads;
-#define BUTTONS ((PhysTestPads *)&pad_buttons)
 
 void phys_test_calc(void) {
     Vec3 up = {0.0f, 1.0f, 0.0f};
@@ -3611,25 +3581,25 @@ void phys_test_calc(void) {
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_from_mtx(mtx);
     mathutil_mtxA_tf_vec(&up, &phys_test_floor_normal);
-    if ((BUTTONS->port1_held_buttons >> 4) & 1) {
+    if (PAD_BIT(pad_buttons[1].held.buttons, 4)) {
         phys_test_floor_angle = 0;
     }
     for (group = 0; group < 6; group++) {
-        phys_test_edit_params((u8 *)phys_get_obj(group, 0), phys_get_obj_count(group));
+        phys_test_edit_params(phys_get_obj(group, 0), phys_get_obj_count(group));
     }
     {
         Vec3 offset = {50.0f, 0.0f, 0.0f};
-        if ((BUTTONS->port1_held_analog >> 7) & 1) {
+        if (PAD_BIT(pad_buttons[1].held.analog, 7)) {
             phys_test_cannon_angle_z += 0xB6;
         }
-        if ((BUTTONS->port1_held_analog >> 6) & 1) {
+        if (PAD_BIT(pad_buttons[1].held.analog, 6)) {
             phys_test_cannon_angle_z -= 0xB6;
         }
         phys_test_cannon_angle_z %= 0x10000;
-        if ((BUTTONS->port1_held_analog >> 5) & 1) {
+        if (PAD_BIT(pad_buttons[1].held.analog, 5)) {
             phys_test_cannon_angle_y -= 0xB6;
         }
-        if ((BUTTONS->port1_held_analog >> 4) & 1) {
+        if (PAD_BIT(pad_buttons[1].held.analog, 4)) {
             phys_test_cannon_angle_y += 0xB6;
         }
         phys_test_cannon_angle_y %= 0x10000;
@@ -3638,20 +3608,20 @@ void phys_test_calc(void) {
         mathutil_mtxA_rotate_z(phys_test_cannon_angle_z);
         mathutil_mtxA_tf_point(&offset, &phys_test_cannon_pos);
     }
-    if ((BUTTONS->port1_pressed_buttons >> 8) & 1) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, 8)) {
         phys_test_cannon_state = 1;
     }
-    if ((BUTTONS->port1_pressed_buttons >> 9) & 1) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, 9)) {
         phys_test_cannon_state = 0;
     }
-    if ((BUTTONS->port1_held_analog >> 9) & 1) {
+    if (PAD_BIT(pad_buttons[1].held.analog, 9)) {
         phys_test_launch_speed += 0.1f;
     }
-    if ((BUTTONS->port1_held_analog >> 8) & 1) {
+    if (PAD_BIT(pad_buttons[1].held.analog, 8)) {
         phys_test_launch_speed -= 0.1f;
     }
     for (group = 0; group < 6; group++) {
-        phys_test_calc_objs((PhysObj *)(u8 *)phys_get_obj(group, 0), phys_get_obj_count(group));
+        phys_test_calc_objs(phys_get_obj(group, 0), phys_get_obj_count(group));
     }
 }
 
@@ -3676,7 +3646,7 @@ struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* strin
     while (count > 0) {
         u32 length;
 
-        if (strstr(entry->name, (const char *)string) != 0) {
+        if (strstr(entry->name, string) != 0) {
             length = strlen(string);
             if ((u8)entry->name[length] == 0) {
                 length++;
@@ -3717,14 +3687,12 @@ void phys_append_shadow_tev_stage(PhysShadowTevState *obj) {
     gx_cache_set_tev_op(obj->tev_stage, 1);
     gx_cache_set_tex_coord_gen2(obj->tex_coord, 0, 0, obj->tex_mtx, 0, 0x7d);
     gx_cache_load_tex_obj(phys_shadow.block.tex_obj, obj->tex_map);
-    i = 0;
-    while (i < phys_shadow.block.count) {
+    for (i = 0; i < phys_shadow.block.count; i++) {
         C_MTXLightFrustum((f32 (*)[4])work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
                     phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
                     phys_shadow.block.light_scale_s, phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
         mathutil_mtx_mult(work, phys_shadow.block.mtx[i], work);
         GXLoadTexMtxImm(work, obj->tex_mtx, 0);
-        i++;
     }
 
     obj->tev_stage++;
@@ -3737,160 +3705,155 @@ void phys_append_shadow_tev_stage(PhysShadowTevState *obj) {
 extern PhysShadowState phys_shadow;
 /* stcoli_data: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 
-typedef struct PhysShadowModelView {
-u8 pad0[8]; Vec3 center; f32 radius;
-u8 pad18[0xc]; void *tex_objs;
-} PhysShadowModelView;
-typedef struct PhysShadowAngles { s16 x,y,z; } PhysShadowAngles;
 typedef struct PhysShadowMtx { f32 m[12]; } PhysShadowMtx;
 static inline CourseObject *phys_find_placed_object(char *name) {
-s16 i;
-for (i=0; i < stcoli_data->object_count; i++) {
-if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name,
-name,((u32)strlen(name))))
-return &stcoli_data->objects[i];
-}
-return 0;
+    s16 i;
+    for (i=0; i < stcoli_data->object_count; i++) {
+        if (mathutil_strn_equal(stcoli_data->objects[i].models->lods->name,
+            name,((u32)strlen(name))))
+            return &stcoli_data->objects[i];
+    }
+    return 0;
 }
 static inline s32 phys_objs_overlap_xz(PhysObj *a, PhysObj *b) {
-Vec3 d;
-f32 r;
-psvec_sub(&a->pos, &b->pos, &d);
-d.y=0.0f;
-r=a->radius*a->scale.x;
-if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= phys_vec_sq_len(&d)) return 1;
-return 0;
+    Vec3 d;
+    f32 r;
+    psvec_sub(&a->pos, &b->pos, &d);
+    d.y=0.0f;
+    r=a->radius*a->scale.x;
+    if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= phys_vec_sq_len(&d)) return 1;
+    return 0;
 }
-s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg) {
-CarBody *car;
-CarBody *fetched_body;
-PhysShadowMtx matrix;
-char name[32];
-Vec3 delta;
-Vec3 base;
-Vec3 facing;
-f32 quat[4];
-Vec3 origin;
-PhysShadowAngles angles;
-CourseObject *entry;
-PhysShadowModelView *model;
-PhysObj *p;
-s16 j;
-s16 sect;
-s16 i;
-s16 k;
-s32 visible;
-s32 near;
-s32 middle;
-s16 distance;
-s32 difference;
-s32 edges;
-f32 factor1;
-f32 factor2;
-f32 size;
-f32 depth;
-f32 f;
+s32 phys_shadow_volumes_view_callback(void *context) {
+    CarBody *car;
+    CarBody *fetched_body;
+    PhysShadowMtx matrix;
+    char name[32];
+    Vec3 delta;
+    Vec3 base;
+    Vec3 facing;
+    f32 quat[4];
+    Vec3 origin;
+    BgForMatrixAngles angles;
+    CourseObject *entry;
+    AvModel *model;
+    PhysObj *p;
+    s16 j;
+    s16 sect;
+    s16 i;
+    s16 k;
+    s32 visible;
+    s32 near;
+    s32 middle;
+    s16 distance;
+    s32 difference;
+    s32 edges;
+    f32 factor1;
+    f32 factor2;
+    f32 size;
+    f32 depth;
+    f32 f;
 
-fetched_body=((CarBody *)car_get_body(race_select.port));
-car=fetched_body;
-entry=phys_find_placed_object("BIGROCK01");
-model=(PhysShadowModelView *)entry->models->lods->model;
-gx_cache_load_tex_obj(model->tex_objs,0);
-gx_cache_load_tex_obj(model->tex_objs,1);
-origin=(Vec3){0.0f, 0.0f, 0.0f};
-mathutil_mtxA_from_translate(&origin);
-mathutil_mtxA_to_mtx(&matrix);
-mathutil_mtxA_from_mtxB_mult_right(&matrix);
-gxutil_load_pos_nrm_mtxA();
-f=0.0f;
-objput_set_mul_color(f,f,f,f);
-for (sect=2;sect<=34;sect++) {
-if (*car->progress->sects+3 < sect || *car->progress->sects-2 > sect) continue;
-sprintf(name,"BIGROCK%02d",sect);
-if (sect==11) sprintf(name,"BIGROCK011");
-entry=phys_find_placed_object(name);
-model=(PhysShadowModelView *)entry->models->lods[entry->models->count-1].model;
-if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
-}
-for (j=1;j<=5;j++) {
-sprintf(name,"C38_ROAD%02d",j);
-entry=phys_find_placed_object(name);
-model=(PhysShadowModelView *)entry->models->lods[entry->models->count-1].model;
-if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
-}
-f=1.0f;
-objput_set_mul_color(f,f,f,f);
-gx_cache_set_z_mode(1,1,0);
-for(i=0;i<6;i++) {
-for(k=0;k<phys_get_obj_count(i);k++) {
-visible=0; near=0; middle=0;
-p=phys_get_obj(i,k);
-mathutil_mtxA_from_mtxB_mult_right(&p->mtx);
-if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->scale.x, p->scale.y), p->scale.z) )) visible=1;
-difference=p->sects[0]-*car->progress->sects;
-distance=ABS(difference);
-if(distance<2) near=1;
-else if(distance<4) middle=1;
-else continue;
-if (!(p->flags & PHYS_USE_SHADOW)) continue;
-if(visible!=1 && near!=1) continue;
-edges=5;
-if(near==1) edges=16;
-else if(middle==1) edges=6;
-base=(Vec3){0.0f, 0.0f, 1.0f};
-size=p->scale.x*p->radius;
-depth=2.0f*size;
-camera_get_view_pos((u8)car->camera_slot, (u32 *)(void *)(&delta));
-psvec_sub(&p->pos,&delta,&delta);
-delta.y=0.0f;
-mathutil_mtxA_rotate_x(0x4000);
-f=phys_vec_sq_len(&delta);
-if((2.0f+size)*(2.0f+size)>=f) {
-if(((GameCamera *)game_camera_get())->view_preset==0) continue;
-mem_util_copy(&facing,&car->ground_normal,12);
-mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
-mathutil_mtxA_from_quat(quat);
-mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
-factor1=-3.0f*size;
-psvec_scale(&facing,factor1,&facing);
-} else {
-facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
-mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
-mathutil_mtxA_from_quat(quat);
-mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
-factor2=-2.0f*size;
-psvec_scale(&facing,factor2,&facing);
-}
-mathutil_mtxA_from_translate(&p->pos);
-mathutil_mtxA_translate(&facing);
-mathutil_mtxA_rotate_z(angles.z);
-mathutil_mtxA_rotate_y(angles.y);
-mathutil_mtxA_rotate_x(angles.x);
-mathutil_mtxA_scale_xyz(size,size,depth);
-mathutil_mtxA_to_mtx(&matrix);
-mathutil_mtxA_from_mtxB_mult_right(&matrix);
-gxutil_load_pos_nrm_mtxA();
-if(p->id==4 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[3]) ) continue;
-if(p->id==15 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[16]) ) continue;
-if(p->id==22 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[23]) ) continue;
-if(p->id==63 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[72]) ) continue;
-if(p->id==69 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[72]) ) continue;
-if(p->id==103 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[117]) ) continue;
-if(p->id==104 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[118]) ) continue;
-if(p->id==115 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[116]) ) continue;
-gx_cache_set_z_mode(1,1,0);
-gx_cache_set_blend_mode(2,1,0,10);
-gx_cache_set_cull_mode(1);
-GXDrawCylinder(edges);
-gx_cache_set_blend_mode(2,1,0,10);
-gx_cache_set_cull_mode(2);
-GXDrawCylinder(edges);
-}
-}
-gx_cache_set_cull_mode(2);
-gx_cache_set_blend_mode(0,1,0,10);
-gx_cache_set_z_mode(1,1,1);
-return 0;
+    fetched_body=(car_get_body(race_select.port));
+    car=fetched_body;
+    entry=phys_find_placed_object("BIGROCK01");
+    model=entry->models->lods->model;
+    gx_cache_load_tex_obj(model->textureObjects,0);
+    gx_cache_load_tex_obj(model->textureObjects,1);
+    origin=(Vec3){0.0f, 0.0f, 0.0f};
+    mathutil_mtxA_from_translate(&origin);
+    mathutil_mtxA_to_mtx(&matrix);
+    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    gxutil_load_pos_nrm_mtxA();
+    f=0.0f;
+    objput_set_mul_color(f,f,f,f);
+    for (sect=2;sect<=34;sect++) {
+        if (car->progress->sects[0]+3 < sect || car->progress->sects[0]-2 > sect) continue;
+        sprintf(name,"BIGROCK%02d",sect);
+        if (sect==11) sprintf(name,"BIGROCK011");
+        entry=phys_find_placed_object(name);
+        model=entry->models->lods[entry->models->count-1].model;
+        if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
+    }
+    for (j=1;j<=5;j++) {
+        sprintf(name,"C38_ROAD%02d",j);
+        entry=phys_find_placed_object(name);
+        model=entry->models->lods[entry->models->count-1].model;
+        if (test_sphere_in_frustum(&model->center,model->radius)) objput_draw_model_immediate(model);
+    }
+    f=1.0f;
+    objput_set_mul_color(f,f,f,f);
+    gx_cache_set_z_mode(1,1,0);
+    for(i=0;i<6;i++) {
+        for(k=0;k<phys_get_obj_count(i);k++) {
+            visible=0; near=0; middle=0;
+            p=phys_get_obj(i,k);
+            mathutil_mtxA_from_mtxB_mult_right(&p->mtx);
+            if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->scale.x, p->scale.y), p->scale.z))) visible=1;
+            difference=p->sects[0]-car->progress->sects[0];
+            distance=difference < 0 ? -difference : difference;
+            if(distance<2) near=1;
+            else if(distance<4) middle=1;
+            else continue;
+            if (!(p->flags & 0x2000000000ULL)) continue;
+            if(visible!=1 && near!=1) continue;
+            edges=5;
+            if(near==1) edges=16;
+            else if(middle==1) edges=6;
+            base=(Vec3){0.0f, 0.0f, 1.0f};
+            size=p->scale.x*p->radius;
+            depth=2.0f*size;
+            camera_get_view_pos((u8)car->camera_slot, &delta);
+            psvec_sub(&p->pos,&delta,&delta);
+            delta.y=0.0f;
+            mathutil_mtxA_rotate_x(0x4000);
+            f=phys_vec_sq_len(&delta);
+            if((2.0f+size)*(2.0f+size)>=f) {
+                if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
+                mem_util_copy(&facing,&car->ground_normal,12);
+                mathutil_quat_from_two_vecs( quat, &base, &facing);
+                mathutil_mtxA_from_quat(quat);
+                mathutil_mtxA_to_euler_zyx( &angles);
+                factor1=-3.0f*size;
+                psvec_scale(&facing,factor1,&facing);
+            } else {
+                facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
+                mathutil_quat_from_two_vecs( quat, &base, &facing);
+                mathutil_mtxA_from_quat(quat);
+                mathutil_mtxA_to_euler_zyx( &angles);
+                factor2=-2.0f*size;
+                psvec_scale(&facing,factor2,&facing);
+            }
+            mathutil_mtxA_from_translate(&p->pos);
+            mathutil_mtxA_translate(&facing);
+            mathutil_mtxA_rotate_z(angles.angle_z);
+            mathutil_mtxA_rotate_y(angles.angle_y);
+            mathutil_mtxA_rotate_x(angles.angle_x);
+            mathutil_mtxA_scale_xyz(size,size,depth);
+            mathutil_mtxA_to_mtx(&matrix);
+            mathutil_mtxA_from_mtxB_mult_right(&matrix);
+            gxutil_load_pos_nrm_mtxA();
+            if(p->id==4 && phys_objs_overlap_xz(p,&phys_rock_objs[3]) ) continue;
+            if(p->id==15 && phys_objs_overlap_xz(p,&phys_rock_objs[16]) ) continue;
+            if(p->id==22 && phys_objs_overlap_xz(p,&phys_rock_objs[23]) ) continue;
+            if(p->id==63 && phys_objs_overlap_xz(p,&phys_rock_objs[72]) ) continue;
+            if(p->id==69 && phys_objs_overlap_xz(p,&phys_rock_objs[72]) ) continue;
+            if(p->id==103 && phys_objs_overlap_xz(p,&phys_rock_objs[117]) ) continue;
+            if(p->id==104 && phys_objs_overlap_xz(p,&phys_rock_objs[118]) ) continue;
+            if(p->id==115 && phys_objs_overlap_xz(p,&phys_rock_objs[116]) ) continue;
+            gx_cache_set_z_mode(1,1,0);
+            gx_cache_set_blend_mode(2,1,0,10);
+            gx_cache_set_cull_mode(1);
+            GXDrawCylinder(edges);
+            gx_cache_set_blend_mode(2,1,0,10);
+            gx_cache_set_cull_mode(2);
+            GXDrawCylinder(edges);
+        }
+    }
+    gx_cache_set_cull_mode(2);
+    gx_cache_set_blend_mode(0,1,0,10);
+    gx_cache_set_z_mode(1,1,1);
+    return 0;
 }
 
 /* LOST CODE (docs/LOST_CODE.md): a function that named two models is gone. Only the two names are left.
@@ -3901,7 +3864,7 @@ static void phys_stripped_model_names(char *name) {
     strcpy(name, "C38_ROAD02");
 }
 
-void PhysShadowPreRend(void) {
+void PhysShadowPreRend(void *context) {
     GameCamera *camera;
     f32 fov_y;
 
@@ -3909,9 +3872,9 @@ void PhysShadowPreRend(void) {
         return;
     }
 
-    camera = ((GameCamera *)game_camera_get());
+    camera = game_camera_get();
     phys_shadow.block.view.fov_y = camera->pers;
-    camera = ((GameCamera *)game_camera_get());
+    camera = game_camera_get();
     fov_y = phys_shadow.block.view.fov_y;
     phys_shadow.block.view.aspect = camera->asp;
 
@@ -3922,7 +3885,7 @@ void PhysShadowPreRend(void) {
 
     phys_shadow.block.view.near_plane = 0.1f;
     phys_shadow.block.view.far_plane = 90000.0f;
-    render_view_draw_to_image(&phys_shadow.block.view, (RenderViewCallback)phys_shadow_volumes_view_callback, NULL);
+    render_view_draw_to_image(&phys_shadow.block.view, phys_shadow_volumes_view_callback, NULL);
 }
 
 /* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a

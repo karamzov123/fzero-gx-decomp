@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CAR_API_H
 
 #include "types.h"
+#include "game/car_load_entry.h"
 
 void car_draw_emblem_part_animated(void *car, u32 part, f32 alpha);
 void car_draw_emblem_part_placed(void *car, u32 part, f32 alpha);
@@ -13,11 +14,11 @@ char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 use_common_
 void car_free(void *car);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
-void car_init_load_entry(s8 car_id, u8 *entry);
-void car_init_load_entry_e(u16 car_id, u8 *entry);
-void car_init_load_entry_p(u16 car_id, u8 *entry);
+void car_init_load_entry(s8 car_id, CarLoadEntry *entry);
+void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry);
+void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry);
 void car_init_common_textures(void *model);
-void car_load(void *entry, void *car);
+void car_load(CarLoadEntry *entry, void *car);
 s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car);
 void car_free_with_archive(s32 arc, void *car);
 s32 car_get_load_lod_mask(s32 value);
@@ -87,6 +88,6 @@ void car_restore_all_player_control(void);
 s32 car_is_debug_enabled(void);
 void car_set_debug_enabled(u8 value);
 void car_measure_lod_draw_times(void);
-void SetAllCarLOD(void);
+void SetAllCarLOD(void *context);
 
 #endif

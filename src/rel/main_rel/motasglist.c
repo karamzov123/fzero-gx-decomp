@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/motasglist.h"
@@ -63,7 +64,7 @@ MotaList *motasglist_create(MotaFile *file) {
 
     out->character = src_file->character;
     out->flags = src_file->flags | MOTA_FILE;
-    out->motions = alloc_from_heap(__OSCurrHeap, (src_file->motion_count * sizeof(MotaMotion) + 31) & ~31, "motasglist.c", 0x67);
+    out->motions = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->motion_count * 52), "motasglist.c", 0x67);
     out->motion_count = src_file->motion_count;
     out->group = 0;
     out->archive = 0;
@@ -71,7 +72,7 @@ MotaList *motasglist_create(MotaFile *file) {
     out->key_count = src_file->key_count;
     out->copied_18 = src_file->copied_18;
     out->group_count = src_file->group_count;
-    out->groups = alloc_from_heap(__OSCurrHeap, (src_file->group_count * sizeof(MotaGroup) + 31) & ~31, "motasglist.c", 0x70);
+    out->groups = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->group_count * 12), "motasglist.c", 0x70);
     out->names = (char *)src_file + src_file->names;
     out->skeleton_file = 0;
     out->skeleton = 0;
@@ -89,8 +90,8 @@ MotaList *motasglist_create(MotaFile *file) {
     } else {
         out->keys = 0;
     }
-    out->current_keys = alloc_from_heap(__OSCurrHeap, ((src_file->slot_count << 4) + 31) & ~31, "motasglist.c", 0x82);
-    out->next_keys = alloc_from_heap(__OSCurrHeap, ((src_file->slot_count << 4) + 31) & ~31, "motasglist.c", 0x83);
+    out->current_keys = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->slot_count << 4), "motasglist.c", 0x82);
+    out->next_keys = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->slot_count << 4), "motasglist.c", 0x83);
     for (i = 0; i < src_file->slot_count; i++) {
         motasglist_copy_key(&out->current_keys[i], &motasglist_null_key);
         motasglist_copy_key(&out->next_keys[i], &motasglist_null_key);
@@ -153,61 +154,58 @@ void motasglist_free(MotaList *list) {
     list_flags = list->flags;
     if (list_flags & MOTA_ARRAY) {
         if (!(list_flags & MOTA_FILE)) {
-            i = 0;
             offset = 0;
-            while (i < list->motion_count) {
+            for (i = 0; i < list->motion_count; offset += 0x34, i += 1) {
                 entry_key_ranges = list->motions[i].key_ranges;
                 if (entry_key_ranges != NULL) {
-                    alloc_free_to_heap(__OSCurrHeap, entry_key_ranges, "motasglist.c", (0x123));
+                    alloc_free_to_heap(__OSCurrHeap, entry_key_ranges, "motasglist.c", 0x123);
                 }
-                offset += 0x34;
-                i += 1;
             }
             strings = list->names;
             if (strings != NULL) {
-                alloc_free_to_heap(__OSCurrHeap, strings, "motasglist.c", (0x125));
+                alloc_free_to_heap(__OSCurrHeap, strings, "motasglist.c", 0x125);
             }
             shared_keys = list->keys;
             if (shared_keys != NULL) {
-                alloc_free_to_heap(__OSCurrHeap, shared_keys, "motasglist.c", (0x126));
+                alloc_free_to_heap(__OSCurrHeap, shared_keys, "motasglist.c", 0x126);
             }
         }
-        alloc_free_to_heap(__OSCurrHeap, list->motions, "motasglist.c", (0x128));
+        alloc_free_to_heap(__OSCurrHeap, list->motions, "motasglist.c", 0x128);
     } else {
         node = list->motions;
         while (node != NULL) {
             node_key_ranges = node->key_ranges;
             next_node = node->next;
             if (node_key_ranges != NULL) {
-                alloc_free_to_heap(__OSCurrHeap, node_key_ranges, "motasglist.c", (0x12E));
+                alloc_free_to_heap(__OSCurrHeap, node_key_ranges, "motasglist.c", 0x12E);
             }
-            alloc_free_to_heap(__OSCurrHeap, node, "motasglist.c", (0x12F));
+            alloc_free_to_heap(__OSCurrHeap, node, "motasglist.c", 0x12F);
             node = next_node;
         }
         linked_keys = list->keys;
         if (linked_keys != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, linked_keys, "motasglist.c", (0x131));
+            alloc_free_to_heap(__OSCurrHeap, linked_keys, "motasglist.c", 0x131);
         }
     }
     tracks = list->groups;
     if (tracks != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, tracks, "motasglist.c", (0x133));
+        alloc_free_to_heap(__OSCurrHeap, tracks, "motasglist.c", 0x133);
     }
     ext_tracks = list->extra_groups;
     if (ext_tracks != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, ext_tracks, "motasglist.c", (0x10B));
+        alloc_free_to_heap(__OSCurrHeap, ext_tracks, "motasglist.c", 0x10B);
     }
     ext_block = list->freed_extra_block;
     if (ext_block != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, ext_block, "motasglist.c", (0x10C));
+        alloc_free_to_heap(__OSCurrHeap, ext_block, "motasglist.c", 0x10C);
     }
     cur_keys = list->current_keys;
     if (cur_keys != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, cur_keys, "motasglist.c", (0x10D));
+        alloc_free_to_heap(__OSCurrHeap, cur_keys, "motasglist.c", 0x10D);
     }
     next_key_buffer = list->next_keys;
     if (next_key_buffer != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, next_key_buffer, "motasglist.c", (0x10E));
+        alloc_free_to_heap(__OSCurrHeap, next_key_buffer, "motasglist.c", 0x10E);
     }
     list->extra_groups = NULL;
     list->cleared_27 = 0;
@@ -218,9 +216,9 @@ void motasglist_free(MotaList *list) {
     list->extra_group_base = 0;
     owned_skeleton = list->skeleton;
     if ((owned_skeleton != NULL) && !(list->flags & MOTA_SHARED_SKELETON)) {
-        alloc_free_to_heap(__OSCurrHeap, owned_skeleton, "motasglist.c", (0x137));
+        alloc_free_to_heap(__OSCurrHeap, owned_skeleton, "motasglist.c", 0x137);
     }
-    alloc_free_to_heap(__OSCurrHeap, list, "motasglist.c", (0x138));
+    alloc_free_to_heap(__OSCurrHeap, list, "motasglist.c", 0x138);
 }
 
 MotaMotion *motasglist_get_track_item(MotaList *list, s32 group_index, s32 index) {
@@ -276,10 +274,8 @@ static inline void motasglist_step_nodes(MotaGroup *group, int n) {
     MotaMotion *motion;
     int j;
     motion = group->motions;
-    j = 0;
-    while (j < n) {
+    for (j = 0; j < n; j++) {
         motion = motion->next;
-        j++;
     }
 }
 

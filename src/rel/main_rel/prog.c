@@ -19,13 +19,7 @@
 #include "game/tv_mode.h"
 #endif
 
-/* The progressive scan prompt. */
-typedef struct {
-    u32 enabled;
-    s8 state;
-    u8 progressive;
-    s16 timer;
-} ProgScan;
+#include "game/main_rel/prog_types.h"
 
 /* A color. */
 

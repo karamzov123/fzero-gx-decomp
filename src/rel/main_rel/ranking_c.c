@@ -19,6 +19,13 @@ typedef Vec3 RankingVector;
 
 
 
+
+
+
+
+
+
+
 extern void background_set_add_color(void *);
 extern f32 mathutil_sin(u32);
 extern void *car_get_progress(s32);
@@ -54,14 +61,14 @@ void bg_rai_load(void) {
 }
 
 void bg_rai_init(void) {
-    RankingWork *manager;
+    BgRaiWork *manager;
     s32 record_index;
     BgRaiCube *record;
     s32 x;
     s32 y;
     s32 z;
 
-    manager = (RankingWork *)current_background.work;
+    manager = current_background.work;
     manager->count = 0;
     /* The 400-record effect pool follows the 20-by-20-by-40 occupancy grid. */
     record = manager->slots;
@@ -91,7 +98,7 @@ void bg_rai_start(void) {
 }
 
 void bg_rai_update(void) {
-    RankingWork *data;
+    BgRaiWork *data;
     s32 count;
     s32 i;
     BgRaiCube *slot;
@@ -108,7 +115,7 @@ void bg_rai_update(void) {
     f64 damp;
     f32 spin_y, spin_z;
 
-    data = (RankingWork *)current_background.work;
+    data = current_background.work;
     background_update_common();
     count = camera_get_view_count();
     for (i = 0; i < count; i++) {
@@ -146,7 +153,7 @@ void bg_rai_update(void) {
                 slot->cooldown--;
             }
             psvec_add(&slot->model->pos, &slot->velocity, &slot->model->pos);
-            camera_get_view_pos(0, (u32 *)&game_scene_work->scratchVec);
+            camera_get_view_pos(0, &game_scene_work->scratchVec);
             half_width_x = 800.0f;
             x = slot->model->pos.x;
             center_x = game_scene_work->scratchVec.x;
@@ -188,7 +195,7 @@ no_wrap:
             collided = 0;
             for (j = 0; j < data->count; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
-                    if (mathutil_vec_distance_sq((Vec3 *)&slot->model->pos, (Vec3 *)&other->model->pos) <= 40000.0f) {
+                    if (mathutil_vec_distance_sq(&slot->model->pos, &other->model->pos) <= 40000.0f) {
                         game_scene_work->scratchVec = slot->velocity;
                         slot->velocity = other->velocity;
                         other->velocity = game_scene_work->scratchVec;
@@ -249,12 +256,12 @@ static inline void set_direction_z(BgRaiCube *record, f32 magnitude) {
 }
 
 s32 bg_rai_register_entry(s32 kind, CourseObject *object) {
-    RankingWork *work;
+    BgRaiWork *work;
     BgRaiCube *record;
     f32 magnitude;
     s32 axis;
 
-    work = (RankingWork *)current_background.work;
+    work = current_background.work;
     switch (kind) {
     case 0:
         if (object == 0) break;

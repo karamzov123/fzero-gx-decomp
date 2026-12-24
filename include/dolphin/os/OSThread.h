@@ -11,6 +11,8 @@ typedef struct OSThreadLink OSThreadLink;
 
 typedef s32 OSPriority;
 
+typedef void *(*OSThreadStartFunction)(void *);
+
 typedef struct OSMutex OSMutex;
 
 typedef struct OSMutexQueue OSMutexQueue;
@@ -63,5 +65,21 @@ struct OSMutex {
     s32 count;
     OSMutexLink link;
 };
+
+void OSInitThreadQueue(OSThreadQueue *queue);
+OSThread *OSGetCurrentThread(void);
+BOOL OSIsThreadTerminated(OSThread *thread);
+s32 OSDisableScheduler(void);
+s32 OSEnableScheduler(void);
+BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, void *stack, u32 stackSize,
+                    OSPriority priority, u16 attr);
+void OSExitThread(void *val);
+void OSCancelThread(OSThread *thread);
+s32 OSResumeThread(OSThread *thread);
+s32 OSSuspendThread(OSThread *thread);
+void OSSleepThread(OSThreadQueue *queue);
+void OSWakeupThread(OSThreadQueue *queue);
+BOOL OSSetThreadPriority(OSThread *thread, OSPriority priority);
+OSPriority OSGetThreadPriority(OSThread *thread);
 
 #endif

@@ -170,7 +170,7 @@ s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u
         OSRestoreInterrupts(enabled);
     }
     aram_base = OSDisableInterrupts();
-    buffer = (u32 *)OSAllocFromHeap(__OSCurrHeap,0x100);
+    buffer = OSAllocFromHeap(__OSCurrHeap,0x100);
     OSRestoreInterrupts(aram_base);
     for (i = 0; i < 64; i++) buffer[i] = 0;
     sndArqBusy = 1;
@@ -1635,7 +1635,7 @@ void SndPushOutCommand(u32 command) {
     }
     sndState->outQueue[sndState->outWrite] = command;
     sndState->outWrite = (sndState->outWrite + 1) & 0x3f;
-    sndState->outCount = sndState->outCount + 1;
+    sndState->outCount += 1;
 }
 
 #if VERSION == VERSION_PAL
@@ -1696,7 +1696,7 @@ static inline s32 QueuePush(u32 value) {
             if (sndState->inCount < 64 && sndState->inQueue[sndState->inWrite] == 0) {
                 sndState->inQueue[sndState->inWrite] = value;
                 sndState->inWrite = (sndState->inWrite + 1) & 0x3F;
-                sndState->inCount = sndState->inCount + 1;
+                sndState->inCount += 1;
             } else {
                 status = -1;
             }

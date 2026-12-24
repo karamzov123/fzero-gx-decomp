@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "sofdec/mpv_tables.h"
 #include "ppc_ops.h"
@@ -21,7 +22,7 @@ typedef struct MovieManager {
 } MovieManager;
 
 extern void MPV_DefaultCallback(void);
-extern void MPVM2V_Destroy();
+extern void MPVM2V_Destroy(void *context);
 extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 count);
 extern void MPVCMC_InitSecondaryBlocks(MPVContext *handle);
 extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
@@ -147,7 +148,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     if ((s32)mpv_library_work.use_alias != 0) {
         buf |= 0x02000000;
     }
-    aligned = (buf + 0x1F) & ~0x1F;
+    aligned = OSRoundUp32B(buf);
     UTY_MemsetDword((u32 *)aligned, 0, (u32)(max_handles * MPV_SLOT_SIZE + MPV_SLOT_SIZE) >> 2);
 
     work_end = (u8 *)aligned + max_handles * MPV_SLOT_SIZE;
@@ -195,7 +196,7 @@ void MPV_Finish(void) {
     void *buffer;
 
     MPVM2V_Finish();
-    buffer = (void *)mpv_library_work.cache;
+    buffer = mpv_library_work.cache;
     if ((mpv_library_work.hid2 & 0x10000000) != 0) {
         offset = 0;
         for (i = 91; i != 0; i--) {
@@ -358,7 +359,7 @@ s32 MPV_Destroy(MPVContext *handle) {
     if ((mpv_library_work.hid2 & 0x10000000) != 0) {
         offset = 0;
         for (i = 256; i != 0; i--) {
-            ppc_dcbi((void *)movie, offset);
+            ppc_dcbi(movie, offset);
             offset += 32;
         }
     }

@@ -1,7 +1,6 @@
-#ifndef REL_CUSTOMIZE_CUSTOMIZE_TYPES_H
-#define REL_CUSTOMIZE_CUSTOMIZE_TYPES_H
+#ifndef GAME_CUSTOMIZE_CUSTOMIZE_TYPES_H
+#define GAME_CUSTOMIZE_CUSTOMIZE_TYPES_H
 
-/* Types shared by customize.c and toolkit_b.c. Hand-owned. */
 #include "types.h"
 #include "game/machine_record.h"
 
@@ -23,7 +22,7 @@ typedef struct {
     s16 car;
 } CustomizePanel;
 
-/* one item shop entry of any kind, filled by game_progress_get_item */
+/* one item shop entry of any kind (10 bytes), filled by game_progress_get_item */
 typedef struct {
     s16 id;
     s16 kind;
@@ -31,12 +30,5 @@ typedef struct {
     s16 content_id;
     s16 ghost_course_id;
 } CustomizeShopItem;
-
-/* one cell of the 7x7 machine select grid */
-typedef struct {
-    s16 id;
-    u16 pad_2;
-    u32 flags;
-} CustomizeGridCell;
 
 #endif

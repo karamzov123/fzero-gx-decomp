@@ -422,67 +422,67 @@ void GXGetVtxAttrFmt(GXVtxFmt fmt, int attr, GXCompCnt *cnt, GXCompType *type, u
     vc = &gx->vatC[fmt];
     switch (attr) {
     case GX_VA_POS:
-        *cnt = ((int)((*va) >> (0)) & ((1 << (1)) - 1));
-        *type = ((int)((*va) >> (1)) & ((1 << (3)) - 1));
-        *frac = ((int)((*va) >> (4)) & ((1 << (5)) - 1));
+        *cnt = ((int)((*va) >> 0) & ((1 << 1) - 1));
+        *type = ((int)((*va) >> 1) & ((1 << 3) - 1));
+        *frac = ((int)((*va) >> 4) & ((1 << 5) - 1));
         return;
     case GX_VA_NRM:
     case GX_VA_NBT:
-        *cnt = ((int)((*va) >> (9)) & ((1 << (1)) - 1));
+        *cnt = ((int)((*va) >> 9) & ((1 << 1) - 1));
         if (*cnt == GX_TEX_ST && (u8)(*va >> 0x1F) != 0) {
             *cnt = GX_NRM_NBT3;
         }
-        *type = ((int)((*va) >> (10)) & ((1 << (3)) - 1));
+        *type = ((int)((*va) >> 10) & ((1 << 3) - 1));
         *frac = GetFracForNrm(*type);
         return;
     case GX_VA_CLR0:
-        *cnt = ((int)((*va) >> (13)) & ((1 << (1)) - 1));
-        *type = ((int)((*va) >> (14)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*va) >> 13) & ((1 << 1) - 1));
+        *type = ((int)((*va) >> 14) & ((1 << 3) - 1));
         *frac = 0;
         return;
     case GX_VA_CLR1:
-        *cnt = ((int)((*va) >> (17)) & ((1 << (1)) - 1));
-        *type = ((int)((*va) >> (18)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*va) >> 17) & ((1 << 1) - 1));
+        *type = ((int)((*va) >> 18) & ((1 << 3) - 1));
         *frac = 0;
         return;
     case GX_VA_TEX0:
-        *cnt = ((int)((*va) >> (21)) & ((1 << (1)) - 1));
-        *type = ((int)((*va) >> (22)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*va) >> 21) & ((1 << 1) - 1));
+        *type = ((int)((*va) >> 22) & ((1 << 3) - 1));
         *frac = (u8)(*va >> 0x19U) & 0x1F;
         return;
     case GX_VA_TEX1:
-        *cnt = ((int)((*vb) >> (0)) & ((1 << (1)) - 1));
-        *type = ((int)((*vb) >> (1)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vb) >> 0) & ((1 << 1) - 1));
+        *type = ((int)((*vb) >> 1) & ((1 << 3) - 1));
         *frac = (u8)(*vb >> 4U) & 0x1F;
         return;
     case GX_VA_TEX2:
-        *cnt = ((int)((*vb) >> (9)) & ((1 << (1)) - 1));
-        *type = ((int)((*vb) >> (10)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vb) >> 9) & ((1 << 1) - 1));
+        *type = ((int)((*vb) >> 10) & ((1 << 3) - 1));
         *frac = (u8)(*vb >> 0xDU) & 0x1F;
         return;
     case GX_VA_TEX3:
-        *cnt = ((int)((*vb) >> (18)) & ((1 << (1)) - 1));
-        *type = ((int)((*vb) >> (19)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vb) >> 18) & ((1 << 1) - 1));
+        *type = ((int)((*vb) >> 19) & ((1 << 3) - 1));
         *frac = (u8)(*vb >> 0x16U) & 0x1F;
         return;
     case GX_VA_TEX4:
-        *cnt = ((int)((*vb) >> (27)) & ((1 << (1)) - 1));
-        *type = ((int)((*vb) >> (28)) & ((1 << (3)) - 1));
-        *frac = ((int)((*vc) >> (0)) & ((1 << (5)) - 1));
+        *cnt = ((int)((*vb) >> 27) & ((1 << 1) - 1));
+        *type = ((int)((*vb) >> 28) & ((1 << 3) - 1));
+        *frac = ((int)((*vc) >> 0) & ((1 << 5) - 1));
         return;
     case GX_VA_TEX5:
-        *cnt = ((int)((*vc) >> (5)) & ((1 << (1)) - 1));
-        *type = ((int)((*vc) >> (6)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vc) >> 5) & ((1 << 1) - 1));
+        *type = ((int)((*vc) >> 6) & ((1 << 3) - 1));
         *frac = (u8)(*vc >> 9U) & 0x1F;
         return;
     case GX_VA_TEX6:
-        *cnt = ((int)((*vc) >> (14)) & ((1 << (1)) - 1));
-        *type = ((int)((*vc) >> (15)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vc) >> 14) & ((1 << 1) - 1));
+        *type = ((int)((*vc) >> 15) & ((1 << 3) - 1));
         *frac = (u8)(*vc >> 0x12) & 0x1F;
         return;
     case GX_VA_TEX7:
-        *cnt = ((int)((*vc) >> (23)) & ((1 << (1)) - 1));
-        *type = ((int)((*vc) >> (24)) & ((1 << (3)) - 1));
+        *cnt = ((int)((*vc) >> 23) & ((1 << 1) - 1));
+        *type = ((int)((*vc) >> 24) & ((1 << 3) - 1));
         *frac = (int)(*vc >> 0x1BU);
         return;
     default:

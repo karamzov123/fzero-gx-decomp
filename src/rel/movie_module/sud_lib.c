@@ -67,14 +67,11 @@ void SUD_SearchSudDat(const u8 *data, s32 size, const u8 **sud_data, s32 *sud_si
     if (data == 0 || size <= 0) {
         return;
     }
-    i = 0;
-    while (i < size) {
+    for (i = 0; i < size; p++, i++) {
         if (memcmp(p, sud_str_tag_open, 1) == 0 &&
             memcmp(p, sud_str_sudps_tag, 8) == 0) {
             *sud_data = p;
             *sud_size = (*sud_data == 0) ? 0 : 20;
         }
-        p++;
-        i++;
     }
 }

@@ -550,7 +550,7 @@ void skl_apply_blend_and_scale(Skeleton *skeleton) {
         if (skeleton->flags & 0xC00) {
             t = mathutil_sin((182.044449f * (90.0f * t)));
             if (skeleton->flags & 0x800) {
-                t = t * t;
+                t *= t;
             }
         }
         skeleton->blend_frame += 1.0f;
@@ -615,9 +615,9 @@ void skl_apply_blend_and_scale(Skeleton *skeleton) {
             mathutil_mtxA_tf_point(&vec, &vec);
         }
 
-        joint->scale.x = joint->scale.x * skeleton->scale.x;
-        joint->scale.y = joint->scale.y * skeleton->scale.y;
-        joint->scale.z = joint->scale.z * skeleton->scale.z;
+        joint->scale.x *= skeleton->scale.x;
+        joint->scale.y *= skeleton->scale.y;
+        joint->scale.z *= skeleton->scale.z;
 
         if (t < 1.0f) {
             if ((skeleton->flags & 0x200) && parent != NULL && joint->parent != 0) {

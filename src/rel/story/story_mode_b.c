@@ -1,7 +1,8 @@
 #include "game/race_state.h"
-#include "game/main_rel/phys_types.h"
+#include "game/vec3.h"
+#include "game/main_rel/cpu_driver.h"
 #include "game/main_rel/car_types.h"
-#include "rel/story/story_trigger.h"
+#include "game/story/story_mode_types.h"
 #include "game/mode.h"
 #include "game/main_rel/car_progress.h"
 #include "game/machine_parameters.h"
@@ -26,23 +27,18 @@
 #include "rel/main_rel/ghost_api.h"
 
 
-typedef Vec3 Vec;
 
-/* scenario state passed in by story_mode.c: 0x200 bytes of trigger flags, then counters */
-typedef struct StoryContext {
-    u32 done[0x80];
-    s32 timers[8];
-    s32 counters[8];
-    u32 flags240;
-    u32 flags244;
-    s16 difficulty;
-} StoryContext;
+
+
+
+
+
+
 
 extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
 extern CarBody *car_get_body(int);
 extern CarProgress *car_get_progress(s32);
-extern PhysObj *phys_get_obj(s16, s16);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);
 
@@ -51,8 +47,6 @@ void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
 s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
 s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
-
-typedef struct { f32 x,y,z; } ActionVec;
 
 extern int fade_is_fade_in(void);
 extern int game_is_restart_pending(void);
@@ -76,6 +70,7 @@ extern s32 game_is_pause_flag_set(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
 #include "game/sound_streams.h"
+#include "game/main_rel/phys_types.h"
 
 #if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
@@ -250,7 +245,7 @@ void Scenario_Main(StoryContext *context) {
 }
 
 #if VERSION == VERSION_JPN
-void Scenario_Disp(void) {
+void Scenario_Disp(void *context) {
     FontDrawPacket packet;
 
     if (scenario_fade_modes != 0) {
@@ -270,7 +265,7 @@ void Scenario_Disp(void) {
     }
 }
 #else
-void Scenario_Disp(void) {
+void Scenario_Disp(void *context) {
     FontDrawPacket packet;
     u8 i;
 
@@ -292,7 +287,7 @@ void Scenario_Disp(void) {
 }
 #endif
 
-static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
+static inline f32 storyDistanceSquared(const Vec3 *a, const Vec3 *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
@@ -339,8 +334,8 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         if (scenario_race_state->goal_player_count != 0) result = 1;
         break;
     case 4: {
-        CarProgress *player = scenario_race_state->records[car_get_rank(scenario_player_car)];
-        if (player->rank == 0) result = 1;
+        CarProgress *racer = scenario_race_state->records[car_get_rank(scenario_player_car)];
+        if (racer->rank == 0) result = 1;
         break;
     }
     case 5: {
@@ -445,7 +440,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     }
     case 10: {
         s32 id = (s32)trigger->first_operand;
-        Vec *pos = (Vec *)trigger->second_operand;
+        Vec3 *pos = (Vec3 *)trigger->second_operand;
         s32 op = trigger->third_operand;
         f32 radius = trigger->float_operand;
         CarBody *vehicle;
@@ -530,8 +525,8 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     case 15: {
         s32 op = (s32)trigger->second_operand;
         s32 value = trigger->third_operand;
-        CarProgress *player = scenario_race_state->records[car_get_rank((s32)trigger->first_operand)];
-        result = Scenario_CompareS32(op, player->lap, value);
+        CarProgress *racer = scenario_race_state->records[car_get_rank((s32)trigger->first_operand)];
+        result = Scenario_CompareS32(op, racer->lap, value);
         break;
     }
     case 16:
@@ -829,7 +824,7 @@ for(j=0;j<phys_get_obj_count(index);j++) {
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CarBody *car=car_get_body(i);
+            CarBody *car = car_get_body(i);
             MachineParameterRecord *spec=&machine_parameters.entries[car->kind];
             switch(index) {
             case 9:
@@ -877,7 +872,7 @@ for(i=first;i<=end;i++) {
         else if(selector==98) {end=scenario_racer_count-1;first=1;}
         else {end=selector;first=selector;}
         for(j=first;j<=end;j++) {
-            CarBody *car=car_get_body(j);
+            CarBody *car = car_get_body(j);
             switch(op) {
             case 0: car->flags=value; break;
             case 1: car->flags|=0x80000000U>>value; break;
@@ -928,7 +923,7 @@ for(i=first;i<=end;i++) {
         CarBody *car;
         u32 flags;
         index=(s32)trigger->first_operand;
-        car=car_get_body(index);
+        car = car_get_body(index);
         car_get_progress(index);
         flags=car_get_flags(index);
         car_place_on_course(car,y,z,1.0f,x,-1);
@@ -943,10 +938,10 @@ for(i=first;i<=end;i++) {
         CarBody *car;
         u32 flags;
         f32 result;
-        ActionVec pos;
+        Vec3 pos;
         s32 entry;
         index=(s32)trigger->first_operand;
-        car=car_get_body(index);
+        car = car_get_body(index);
         car_get_progress(index);
         flags=car_get_flags(index);
         entry=coli_find_sect_at_distance(&result,0,x);
@@ -985,7 +980,7 @@ for(i=first;i<=end;i++) {
         }
         break;
     case 16: {
-        CarBody *car=car_get_body((s32)trigger->first_operand);
+        CarBody *car = car_get_body((s32)trigger->first_operand);
         Vec3 a=car->momentum;
         Vec3 b=car->angular_momentum;
         f32 x=car->engine_speed;
@@ -999,12 +994,12 @@ for(i=first;i<=end;i++) {
         op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
         case 0:
-            if(index<8) hud_story_source.timer=(s32 *)&context->timers[index];
+            if(index<8) hud_story_source.timer=&context->timers[index];
             else OSReport("Action Error\n");
             break;
-        case 1: hud_story_source.speed=&car_get_body(index)->speed;break;
+        case 1: hud_story_source.speed=&(car_get_body(index))->speed;break;
         case 2: hud_story_source.progress=car_get_body(index)->progress;break;
-        case 3: hud_story_source.race_state=(u8 *)scenario_race_state;break;
+        case 3: hud_story_source.race_state=scenario_race_state;break;
         case 4: hud_story_source.speed_target_or_slot=index;break;
         case 5: hud_story_source.anim_time_offset=(f32 *)trigger->second_operand;break;
         default: OSReport("Action Error\n");break;
@@ -1028,7 +1023,7 @@ for(i=first;i<=end;i++) {
         switch((intptr_t)flags) {
         case 0: flags=&context->flags244;break;
         case 1: flags=&context->flags240;break;
-        case 2: flags=(u32 *)scenario_race_state;break;
+        case 2: flags=&scenario_race_state->flags;break;
         }
         switch(op) {
         case 0: *flags=value;break;

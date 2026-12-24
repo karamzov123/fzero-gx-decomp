@@ -1,0 +1,29 @@
+{
+ "story_mode_progress": {
+  "type": "StoryProgress *"
+ },
+ "scenario_fade_slot": {
+  "type": "u8"
+ },
+ "story_mode_mini_stage_bitmaps": {
+  "type": "u32 [10]"
+ },
+ "story_mode_scenario_ended": {
+  "type": "s32"
+ },
+ "story_mode_draw_event_manager": {
+  "type": "TaskManager *"
+ },
+ "story_mode_submode_table": {
+  "type": "StoryModeEntry [19]"
+ },
+ "story_mode_chapter1_config_triggers": {
+  "type": "StoryTrigger [28]"
+ },
+ "story_mode_chapter": {
+  "type": "const StoryChapter *"
+ },
+ "story_mode_scenario_context": {
+  "type": "StoryContext"
+ }
+}

@@ -1,5 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/vec3.h"
+#include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
 #include "game/machine_record.h"
@@ -11,7 +13,7 @@
 #include "game/race_select.h"
 #include "game/replay_state.h"
 #include "rel/main_rel/load_api.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -68,9 +70,6 @@ typedef struct {
     f32 m[3][4];
 } OpMtx;
 
-typedef struct {
-    f32 x, y, z;
-} OpVec;
 
 
 
@@ -131,7 +130,7 @@ extern void camera_reset_first_view(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void screen_fade_set_alpha(f32);
-extern void mathutil_quat_from_two_vecs(f32 *, OpVec *, OpVec *);
+extern void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *);
 #if VERSION == VERSION_JPN
 extern void GXSetProjectionv(f32 *);
 #else
@@ -444,19 +443,19 @@ void operation_read_replay_events(void) {
     replay_state.buffer->index = 0;
 }
 
-int operation_race_update(void) {
+s32 operation_race_update(RaceState *race) {
     return 0;
 }
 
-int operation_race_check_end(void) {
+s32 operation_race_check_end(RaceState *race) {
     return 0;
 }
 
-int operation_race_update_paused(void) {
+s32 operation_race_update_paused(void) {
     return 2;
 }
 
-s32 operation_race_start(void) {
+s32 operation_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
@@ -465,10 +464,10 @@ s32 operation_race_start(void) {
 void operation_race_setup(void *race_state) {
     RaceState *race = race_state;
     u32 previous_heap;
-    race->race_update = (GameStepFn)operation_race_update;
-    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
-    race->check_race_end = (GameModeFn)operation_race_check_end;
-    race->race_start_init = (GameStepFn)operation_race_start;
+    race->race_update = operation_race_update;
+    race->race_update_paused = operation_race_update_paused;
+    race->check_race_end = operation_race_check_end;
+    race->race_start_init = operation_race_start;
     camera_set_type(0, 0);
     race->flags |= 513;
     race->flags |= 0x800000;
@@ -484,10 +483,10 @@ void license_card_race_setup(void *race_state) {
     PartSelection parts0;
     u32 previous_heap;
 
-    race->race_update = (GameStepFn)operation_race_update;
-    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
-    race->check_race_end = (GameModeFn)operation_race_check_end;
-    race->race_start_init = (GameStepFn)operation_race_start;
+    race->race_update = operation_race_update;
+    race->race_update_paused = operation_race_update_paused;
+    race->check_race_end = operation_race_check_end;
+    race->race_start_init = operation_race_start;
     race->flags |= 513;
     race->flags = (race->flags | 0x200000) | 256;
     race->flags |= 32768;
@@ -551,7 +550,7 @@ void operation_update(void) {
         if (operation_stream != 0) {
             alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1152);
         }
-        operation_stream = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
+        operation_stream = alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
         if (main_language == LANGUAGE_JAPANESE) {
             scene_models_load(SCENE_MODELS_OPERATION);
         } else {
@@ -671,11 +670,11 @@ void operation_show_page_accelerator(void) {
         sound_se_play(0xA9120E00);
     }
     if (operation_page_frames_left < 15.0) {
-        t = (1.0 - (f32)operation_page_frames_left / 15.0);
-        n = (320.0f + (640.0f * t));
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
+        n = 320.0f + (640.0f * t);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
-        n = (320.0f - (640.0f * t));
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
+        n = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         n = 320;
@@ -705,7 +704,7 @@ void operation_show_page_accelerator(void) {
 }
 
 void operation_show_page_air_brake(void) {
-    f32 offset_or_remaining;
+    f32 remaining;
     f32 slide;
     f32 alpha;
     s32 x;
@@ -715,18 +714,16 @@ void operation_show_page_air_brake(void) {
     }
     if (operation_page_frames_left < 15.0) {
         slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f + offset_or_remaining;
+        x = 320.0f + (640.0f * slide);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
         slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f - offset_or_remaining;
+        x = 320.0f - (640.0f * slide);
     } else {
         slide = 0.0f;
         x = 0x140;
     }
-    offset_or_remaining = 1.0f - slide;
-    alpha = offset_or_remaining * offset_or_remaining;
+    remaining = 1.0f - slide;
+    alpha = remaining * remaining;
     font_reset();
     font_enable_flags(0x80000000U);
     font_set_space_scale(0.5f);
@@ -813,7 +810,7 @@ void operation_show_page_dash_plate(void) {
         x = 320;
     }
     alpha = 1.0f - t;
-    alpha = alpha * alpha;
+    alpha *= alpha;
     if (operation_page_duration_frames - 60 > operation_page_frames_left && operation_page_frames_left > operation_page_duration_frames - 180) {
         operation_draw_pointer(0x12e, 0xad);
     }
@@ -881,7 +878,6 @@ void operation_show_page_normal_turn(void) {
 void operation_show_page_slide_turn(void) {
     f32 alpha;
     f32 slide;
-    f32 offset_or_remaining;
     s32 x;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
@@ -889,12 +885,10 @@ void operation_show_page_slide_turn(void) {
     }
     if (operation_page_frames_left < 15.0) {
         slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f + offset_or_remaining;
+        x = 320.0f + (640.0f * slide);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
         slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f - offset_or_remaining;
+        x = 320.0f - (640.0f * slide);
     } else {
         slide = 0.0f;
         x = 0x140;
@@ -1238,7 +1232,7 @@ void operation_watch_main(void) {
     RaceState work;
     OpMtx place_mtx, aim_mtx;
     LightDef light;
-    OpVec view_axis, model_dir;
+    Vec3 view_axis, model_dir;
     f32 quat[4];
     TrackQuery *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
@@ -1372,11 +1366,11 @@ void operation_watch_main(void) {
     save_perspective();
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     {
-        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        static const Vec3 view_axis_init = {0.0f, 0.0f, 1.0f};
         view_axis = view_axis_init;
     }
     {
-        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        Vec3 new_dir = {0.0f, 0.0f, 0.01f};
         new_dir.x = -200.0f * scale;
         new_dir.y = 120.0f * scale;
         model_dir = new_dir;
@@ -1407,11 +1401,11 @@ void operation_watch_main(void) {
     if (model4) objput_draw_model_immediate(model4);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     {
-        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        static const Vec3 view_axis_init = {0.0f, 0.0f, 1.0f};
         view_axis = view_axis_init;
     }
     {
-        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        Vec3 new_dir = {0.0f, 0.0f, 0.01f};
         new_dir.x = -200.0f * scale;
         new_dir.y = -20.0f * scale;
         model_dir = new_dir;
@@ -1459,67 +1453,47 @@ void operation_watch_main(void) {
 }
 
 void operation_menu_init(void) {
-    OpReplay *replay;
-    u32 *size;
-    u8 **data;
-    u8 **machine_data;
-    u8 **progress_data;
-    u8 **curve_cache;
-    u8 **track_query_data;
-    LoadHandle res;
-    u8 buf[0xfc];
     s32 i;
-    uintptr_t base;
     s32 j;
-    uintptr_t dest;
+    LoadHandle file;
+    char path[0xfc];
 
     debug_text_clear();
     fade_stop();
     screen_fade_set_alpha(0.0f);
     system_cursor.countdown = 1200;
-    replay = operation_replays;
-    size = operation_demo_replay_sizes;
-    data = operation_replay_data;
-    machine_data = operation_demo_car_data;
-    progress_data = operation_demo_progress_data;
-    curve_cache = operation_demo_curve_cache_data;
-    track_query_data = operation_demo_track_query_data[0];
     for (i = 0; i < 9; i++) {
-        sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
-        if (load_open((const char *)buf, &res) != 0) {
-            size[0] = load_get_size(&res);
-            data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, size[0], "operation.c", 2454);
-            DCFlushRange(data[0], size[0] + 32);
-            load_read(&res, data[0], (size[0] + 31) & ~31, 0);
-            load_close(&res);
+        sprintf(path, "operation/op_rep_%s.bin", operation_replays[i].name);
+        if (load_open(path, &file) != 0) {
+            operation_demo_replay_sizes[i] = load_get_size(&file);
+            operation_replay_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, operation_demo_replay_sizes[i], "operation.c", 2454);
+            DCFlushRange(operation_replay_data[i], operation_demo_replay_sizes[i] + 32);
+            load_read(&file, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
+            load_close(&file);
         }
-        sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
-        if (load_open((const char *)buf, &res) != 0) {
-            machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarBody), "operation.c", 2472);
-            progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarProgress), "operation.c", 2473);
-            curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CurveCache), "operation.c", 2474);
+        sprintf(path, "operation/op_fzc_%s.bin", operation_replays[i].name);
+        if (load_open(path, &file) != 0) {
+            u8 *data;
+
+            operation_demo_car_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
+            operation_demo_progress_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
+            operation_demo_curve_cache_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(TrackQuery), "operation.c", 2476);
+                operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(TrackQuery), "operation.c", 2476);
             }
-            load_read(&res, operation_stream, (load_get_size(&res) + 31) & ~31, 0);
-            load_close(&res);
-            base = (uintptr_t)operation_stream;
-            mem_util_copy(machine_data[0], (void *)base, 0x5a0);
-            mem_util_copy(progress_data[0], (void *)(base + 0x5a0), 0x1fc);
-            dest = base + 0x79c;
+            load_read(&file, operation_stream, OSRoundUp32B(load_get_size(&file)), 0);
+            load_close(&file);
+            data = operation_stream;
+            mem_util_copy(operation_demo_car_data[i], data, 0x5a0);
+            data += 0x5a0;
+            mem_util_copy(operation_demo_progress_data[i], data, 0x1fc);
+            data += 0x1fc;
             for (j = 0; j < 4; j++) {
-                mem_util_copy(track_query_data[j], (void *)dest, 0xc0);
-                dest += 0xc0;
+                mem_util_copy(operation_demo_track_query_data[i][j], data, 0xc0);
+                data += 0xc0;
             }
-            mem_util_copy(curve_cache[0], (void *)dest, 0x194);
+            mem_util_copy(operation_demo_curve_cache_data[i], data, 0x194);
         }
-        replay++;
-        size++;
-        data++;
-        machine_data++;
-        progress_data++;
-        curve_cache++;
-        track_query_data += 4;
     }
 }
 
@@ -2003,10 +1977,10 @@ void license_card_show_page_password(void) {
         sound_se_play(0xA9121600);
     }
     if (operation_page_frames_left < 15.0) {
-        t = (1.0 - (f32)operation_page_frames_left / 15.0);
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -2036,11 +2010,11 @@ void license_card_show_page_password(void) {
     if (operation_page_frames_left > operation_page_duration_frames - 30) {
         alpha = (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
         inv = 1.0f - alpha;
-        alpha = alpha * alpha;
-        alpha = alpha * alpha;
-        ca = (100.0f * inv);
+        alpha *= alpha;
+        alpha *= alpha;
+        ca = 100.0f * inv;
         license_card_draw_url(ca, ca, alpha);
-        cb = (-100.0f * inv);
+        cb = -100.0f * inv;
         license_card_draw_url(ca, cb, alpha);
         license_card_draw_url(cb, ca, alpha);
         license_card_draw_url(cb, cb, alpha);
@@ -2383,7 +2357,7 @@ static inline void license_card_draw_blinking_model(void *model, f32 x, f32 y, f
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void OperationCardDisp(void) {
+void OperationCardDisp(void *context) {
     f32 factor;
     LightDef light;
     f32 ortho[4][4];

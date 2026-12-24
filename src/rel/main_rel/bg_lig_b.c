@@ -140,8 +140,7 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
             rise *= scale;
             speed = rise;
             desc.model = effect_models->entries[EFFECT_MODEL_45].model;
-            n = 1;
-            while (n != 0) {
+            for (n = 1; n != 0; n--) {
                 desc.pos = *pos;
                 desc.pos.x += pos_range * (RAND() - 0.5);
                 desc.pos.y += pos_range * (RAND() - 0.5);
@@ -165,7 +164,6 @@ void bg_lig_spawn_smoke(Vec3 *pos, f32 scale) {
                 desc.end.y = 0.2f;
                 desc.per_type_short_a = 182.04444885253906 * (RAND() - 0.5);
                 effect_spawn(&desc);
-                n--;
             }
         }
     }

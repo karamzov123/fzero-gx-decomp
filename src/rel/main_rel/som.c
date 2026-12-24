@@ -1,8 +1,10 @@
+#include "dolphin/os_address.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/vi.h"
+#include <dolphin/os/OSThread.h>
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -21,7 +23,10 @@ typedef void (*SomCallback)(u32);
 /* The decoder's argument block and thread (OSThread and a 0x2000-byte stack). The stream state is separate objects,
  * defined here to give retail's .bss addressing. */
 u8 som_decode_args[0x10] __attribute__((aligned(32)));
-u8 som_thread[8984] __attribute__((aligned(16)));
+struct SomThread {
+    OSThread thread;
+    u8 stack[0x2000];
+} som_thread __attribute__((aligned(16)));
 
 /* A file request of the stream decoder: a file name, where to decode to, and a callback that gets the size. */
 typedef struct SomSource {
@@ -51,7 +56,6 @@ volatile u8 som_read_buffer_index; /* fzgx-allow: S2 retail reloads it after its
  * polled in som_read_byte_async's wait loop (plain: 64 rows in som_read_byte_async). */
 volatile s32 som_read_done; /* fzgx-allow: S2 set by the DMA completion callback */
 extern void disc_error_check(void);
-extern u32 OSIsThreadTerminated(u8 *);
 
 /* Retail returns a stack-slot address and immediately dereferences it in the
  * wrapper. Host compilers cannot rely on that lifetime; return the size itself. */
@@ -72,7 +76,7 @@ typedef struct SomLzssArgs {
 } SomLzssArgs;
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args);
-SomResult som_decode_lzss_stream(SomSource *source, const void *handle);
+SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle);
 u8 som_read_byte_sync(void *file, u8 *buffer);
 
 // Decodes a stream from memory: fills in the decoder's arguments and returns the decoded size.
@@ -91,7 +95,7 @@ u32 som_decode_mem(void *src, void *dst) {
 
 /* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps the thread object's place in
  * .bss; the lost function probably started the decoder thread. */
-static void som_standin_clear_thread(void) { som_thread[0] = 0; }
+static void som_standin_clear_thread(void) { som_thread.stack[0] = 0; }
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args) {
     u8 c;
@@ -204,7 +208,7 @@ u32 som_decode_file_sync(char *path, u8 *out, u8 *read_buffer) {
     hdr[1] |= som_read_byte_sync(&file, read_buffer);
 #else
     for (i = 0; i < 8; i++) {
-        ((u8 *)hdr)[i] = som_read_byte_sync(&file, read_buffer);
+        hdr[i] = som_read_byte_sync(&file, read_buffer);
     }
 #endif
     end = PPC_LWBRX(hdr, 0) + 8;
@@ -271,7 +275,7 @@ u32 som_decode_file_async(const char *path, void *dst) {
     return SOM_SIZE(som_decode_lzss_stream((SomSource *)&som_source, NULL));
 }
 
-u32 som_decode_handle_async(const void *handle, void *dst) {
+u32 som_decode_handle_async(const LoadHandle *handle, void *dst) {
     som_source.name[0] = 0;
     som_source.dst = dst;
     som_source.callback = 0;
@@ -280,7 +284,7 @@ u32 som_decode_handle_async(const void *handle, void *dst) {
 
 u32 som_is_thread_running(void) {
     disc_error_check();
-    return OSIsThreadTerminated(som_thread) == 0;
+    return OSIsThreadTerminated(&som_thread.thread) == 0;
 }
 
 enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };
@@ -308,7 +312,7 @@ static inline void som_close_stream(void *file, void **buffers) {
 }
 
 /* LZSS decoder: 4 KB ring buffer, 12-bit offsets, 4-bit lengths (threshold 2). */
-SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
+SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     u32 size;
     void *buffers[2];
     u32 header[2];
@@ -335,7 +339,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     som_read_buffer_index = 0;
     if (handle != 0) {
         mem_util_copy(&file, handle, sizeof(file));
-    } else if (load_open(source, &file) == 0) {
+    } else if (load_open((const char *)source, &file) == 0) {
         return 0;
     }
 #ifndef __MWERKS__
@@ -372,7 +376,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     header[1] |= som_read_byte_async(&file, buffers);
 #else
     for (i = 0; i < 8; i++) {
-        ((u8 *)header)[i] = som_read_byte_async(&file, buffers);
+        header[i] = som_read_byte_async(&file, buffers);
     }
 #endif
 
@@ -459,7 +463,7 @@ u8 som_read_byte_sync(void *file, u8 *buffer) {
     if (som_read_index == 0) {
         size = som_sync_buffer_size;
         if (som_file_offset + som_sync_buffer_size > load_get_size(file)) {
-            size = (load_get_size(file) - som_file_offset + 0x1F) & ~0x1F;
+            size = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         if (size > 0) {
             load_read(file, buffer, size, som_file_offset);
@@ -497,7 +501,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
         n = som_async_buffer_size;
         som_read_buffer_index = 0;
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
-            n = ((load_get_size(file) - som_file_offset) + 0x1f) & ~0x1f;
+            n = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         if (n > 0) {
             som_start_read(file, buffers, n);
@@ -509,7 +513,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     if (som_read_index == 0) {
         n = som_async_buffer_size;
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
-            n = ((load_get_size(file) - som_file_offset) + 0x1f) & ~0x1f;
+            n = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         som_wait_for_read();
 #ifndef __MWERKS__
@@ -525,9 +529,9 @@ u8 som_read_byte_async(void *file, void **buffers) {
     }
 
     {
-        u8 *buf = (u8 *)buffers[som_read_buffer_index];
+        u8 *buf = buffers[som_read_buffer_index];
         u8 ret = buf[som_read_index];
-        som_read_index = som_read_index + 1;
+        som_read_index += 1;
         if (som_read_index >= som_async_buffer_size) som_read_index = 0;
         return ret;
     }

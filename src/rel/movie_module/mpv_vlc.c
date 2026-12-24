@@ -78,12 +78,10 @@ void MPVVLC_SkipBMacroblocks(MPVContext *movie, s32 count) {
 
     last_macroblock = movie->macroblock_index;
     movie->cbp_mask = 0;
-    macroblock = last_macroblock - count + 1;
     callback = movie->reconstruct_skipped;
-    while (macroblock < last_macroblock) {
+    for (macroblock = last_macroblock - count + 1; macroblock < last_macroblock; macroblock += 1) {
         movie->macroblock_index = macroblock;
         callback(movie);
-        macroblock += 1;
     }
     movie->macroblock_index = last_macroblock;
 }
@@ -258,12 +256,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (33); k >= (22); k--) {
+        for (k = 33; k >= 22; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((11) + 2));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((11) + 1));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
         }
     };
@@ -271,12 +269,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (21); k >= (16); k--) {
+        for (k = 21; k >= 16; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((10) + 2));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((10) + 1));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
         }
     };
@@ -284,12 +282,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (15); k >= (10); k--) {
+        for (k = 15; k >= 10; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((8) + 2));
-            for (i = 0; i < (8); i++)
+            for (i = 0; i < 8; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((8) + 1));
-            for (i = 0; i < (8); i++)
+            for (i = 0; i < 8; i++)
                 *p++ = v;
         }
     };
@@ -297,12 +295,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (9); k >= (8); k--) {
+        for (k = 9; k >= 8; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((7) + 2));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((7) + 1));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
         }
     };
@@ -313,12 +311,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (7); k >= (6); k--) {
+        for (k = 7; k >= 6; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((5) + 2));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((5) + 1));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
         }
     };
@@ -326,12 +324,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (5); k >= (4); k--) {
+        for (k = 5; k >= 4; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((4) + 2));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((4) + 1));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
         }
     };
@@ -339,12 +337,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (3); k >= (2); k--) {
+        for (k = 3; k >= 2; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((3) + 2));
-            for (i = 0; i < (4); i++)
+            for (i = 0; i < 4; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((3) + 1));
-            for (i = 0; i < (4); i++)
+            for (i = 0; i < 4; i++)
                 *p++ = v;
         }
     };
@@ -352,12 +350,12 @@ void mpvvlc_InitMbaiIpic(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (1); k >= (1); k--) {
+        for (k = 1; k >= 1; k--) {
             v = (((0x01 | 0x10) << 10) | ((k) << 4) | ((1) + 2));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
             v = (((0x01) << 10) | ((k) << 4) | ((1) + 1));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
         }
     };
@@ -376,13 +374,13 @@ void mpvvlc_InitMbaiPpic(void) {
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
         s32 k;
-        for (k = (33); k >= (22); k--) {
+        for (k = 33; k >= 22; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((11)));
         }
     };
     {
         s32 k;
-        for (k = (21); k >= (16); k--) {
+        for (k = 21; k >= 16; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((10)));
             *p++ = ((((0x20 | 0x08 | 0x02)) << 10) | ((k) << 4) | ((10) + 1));
         }
@@ -390,7 +388,7 @@ void mpvvlc_InitMbaiPpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (15); k >= (10); k--) {
+        for (k = 15; k >= 10; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((8)));
             *p++ = ((((0x20 | 0x08)) << 10) | ((k) << 4) | ((8) + 3));
             for (i = 0; i < 2; i++)
@@ -402,7 +400,7 @@ void mpvvlc_InitMbaiPpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (9); k >= (8); k--) {
+        for (k = 9; k >= 8; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((7)));
             for (i = 0; i < 2; i++)
@@ -418,13 +416,13 @@ void mpvvlc_InitMbaiPpic(void) {
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
         s32 k;
-        for (k = (7); k >= (6); k--) {
+        for (k = 7; k >= 6; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((5)));
         }
     };
     {
         s32 k;
-        for (k = (5); k >= (4); k--) {
+        for (k = 5; k >= 4; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((4)));
             *p++ = ((((0x20 | 0x08 | 0x02)) << 10) | ((k) << 4) | ((4) + 1));
         }
@@ -432,7 +430,7 @@ void mpvvlc_InitMbaiPpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (3); k >= (2); k--) {
+        for (k = 3; k >= 2; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((3)));
             *p++ = ((((0x20 | 0x02)) << 10) | ((k) << 4) | ((3) + 2));
             for (i = 0; i < 2; i++)
@@ -442,7 +440,7 @@ void mpvvlc_InitMbaiPpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (1); k >= (1); k--) {
+        for (k = 1; k >= 1; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((1)));
             for (i = 0; i < 2; i++)
@@ -468,14 +466,14 @@ void mpvvlc_InitMbaiBpic(void) {
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
         s32 k;
-        for (k = (33); k >= (22); k--) {
+        for (k = 33; k >= 22; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((11)));
         }
     };
     {
         s32 k;
         s32 i;
-        for (k = (21); k >= (16); k--) {
+        for (k = 21; k >= 16; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((10)));
         }
@@ -483,7 +481,7 @@ void mpvvlc_InitMbaiBpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (15); k >= (10); k--) {
+        for (k = 15; k >= 10; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((8)));
             *p++ = ((((0x20 | 0x04)) << 10) | ((k) << 4) | ((8) + 3));
@@ -497,7 +495,7 @@ void mpvvlc_InitMbaiBpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (9); k >= (8); k--) {
+        for (k = 9; k >= 8; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((7)));
             *p++ = ((((0x20 | 0x08)) << 10) | ((k) << 4) | ((7) + 4));
@@ -517,14 +515,14 @@ void mpvvlc_InitMbaiBpic(void) {
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
         s32 k;
-        for (k = (7); k >= (6); k--) {
+        for (k = 7; k >= 6; k--) {
             *p++ = (((0) << 10) | ((k) << 4) | ((5)));
         }
     };
     {
         s32 k;
         s32 i;
-        for (k = (5); k >= (4); k--) {
+        for (k = 5; k >= 4; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((4)));
         }
@@ -532,7 +530,7 @@ void mpvvlc_InitMbaiBpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (3); k >= (2); k--) {
+        for (k = 3; k >= 2; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((3)));
             *p++ = ((((0x20 | 0x08 | 0x04)) << 10) | ((k) << 4) | ((3) + 2));
@@ -542,7 +540,7 @@ void mpvvlc_InitMbaiBpic(void) {
     {
         s32 k;
         s32 i;
-        for (k = (1); k >= (1); k--) {
+        for (k = 1; k >= 1; k--) {
             for (i = 0; i < 2; i++)
                 *p++ = (((0) << 10) | ((k) << 4) | ((1)));
             *p++ = ((((0x20 | 0x08)) << 10) | ((k) << 4) | ((1) + 4));
@@ -633,12 +631,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (16); k >= (11); k--) {
+        for (k = 16; k >= 11; k--) {
             v = (((11) << 8) | (u8)(k));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
             v = (((11) << 8) | (u8)(-k));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
         }
     };
@@ -646,12 +644,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (10); k >= (8); k--) {
+        for (k = 10; k >= 8; k--) {
             v = (((10) << 8) | (u8)(k));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
             v = (((10) << 8) | (u8)(-k));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
         }
     };
@@ -659,12 +657,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (7); k >= (5); k--) {
+        for (k = 7; k >= 5; k--) {
             v = (((8) << 8) | (u8)(k));
-            for (i = 0; i < (8); i++)
+            for (i = 0; i < 8; i++)
                 *p++ = v;
             v = (((8) << 8) | (u8)(-k));
-            for (i = 0; i < (8); i++)
+            for (i = 0; i < 8; i++)
                 *p++ = v;
         }
     };
@@ -672,12 +670,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (4); k >= (4); k--) {
+        for (k = 4; k >= 4; k--) {
             v = (((7) << 8) | (u8)(k));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
             v = (((7) << 8) | (u8)(-k));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
         }
     };
@@ -688,12 +686,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (3); k >= (3); k--) {
+        for (k = 3; k >= 3; k--) {
             v = (((5) << 8) | (u8)(k));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
             v = (((5) << 8) | (u8)(-k));
-            for (i = 0; i < (1); i++)
+            for (i = 0; i < 1; i++)
                 *p++ = v;
         }
     };
@@ -701,12 +699,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (2); k >= (2); k--) {
+        for (k = 2; k >= 2; k--) {
             v = (((4) << 8) | (u8)(k));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
             v = (((4) << 8) | (u8)(-k));
-            for (i = 0; i < (2); i++)
+            for (i = 0; i < 2; i++)
                 *p++ = v;
         }
     };
@@ -714,12 +712,12 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (1); k >= (1); k--) {
+        for (k = 1; k >= 1; k--) {
             v = (((3) << 8) | (u8)(k));
-            for (i = 0; i < (4); i++)
+            for (i = 0; i < 4; i++)
                 *p++ = v;
             v = (((3) << 8) | (u8)(-k));
-            for (i = 0; i < (4); i++)
+            for (i = 0; i < 4; i++)
                 *p++ = v;
         }
     };
@@ -727,9 +725,9 @@ void mpvvlc_InitMotion(void) {
         s32 k;
         s32 i;
         s16 v;
-        for (k = (0); k >= (0); k--) {
+        for (k = 0; k >= 0; k--) {
             v = (((1) << 8) | (u8)(k));
-            for (i = 0; i < (16); i++)
+            for (i = 0; i < 16; i++)
                 *p++ = v;
         }
     };

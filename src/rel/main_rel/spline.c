@@ -90,8 +90,8 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
 
     array_size = count * 4;
 
-    diff = (f32 *)alloc_zeroed_from_heap(__OSCurrHeap, array_size, "spline.c", 0x37);
-    slope = (f32 *)alloc_zeroed_from_heap(__OSCurrHeap, array_size, "spline.c", 0x38);
+    diff = alloc_zeroed_from_heap(__OSCurrHeap, array_size, "spline.c", 0x37);
+    slope = alloc_zeroed_from_heap(__OSCurrHeap, array_size, "spline.c", 0x38);
 
     coefs[count - 1] = 0.0f;
     coefs[0] = 0.0f;
@@ -142,13 +142,11 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
      * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
     f64 weight;
 
-    index = 0;
-    while (index < count) {
+    for (index = 0; index < count; index++) {
         if (times[index] > value) {
             index -= 1;
             break;
         }
-        index++;
     }
 
     /* Before the first key index is -1: the console reads times[-1], so a 64-bit machine must not zero-extend it. */
@@ -162,7 +160,7 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
     }
 
     if (index < 1 || count - 3 < index) {
-        mathutil_quat_slerp(out, (f32 *)(q + index), (f32 *)(q + index + 1), ratio);
+        mathutil_quat_slerp(out, (q + index), (q + index + 1), ratio);
     } else {
         spline_quat_squad_tangent(next_tangent, (f32 *)(q + index), (f32 *)(q + index + 1), (f32 *)(q + index + 2));
         spline_quat_squad_tangent(tangent, (f32 *)(q + index - 1), (f32 *)(q + index), (f32 *)(q + index + 1));
@@ -174,20 +172,20 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
 }
 
 void spline_quat_squad_tangent(f32 *out, f32 *prev, f32 *in, f32 *next) {
-    f32 scratch_quat[4];
+    f32 log_next[4];
 
-    scratch_quat[0] = -in[0];
-    scratch_quat[1] = -in[1];
-    scratch_quat[2] = -in[2];
-    scratch_quat[3] = in[3];
-    mathutil_quat_mult(out, scratch_quat, prev);
-    mathutil_quat_mult(scratch_quat, scratch_quat, next);
+    log_next[0] = -in[0];
+    log_next[1] = -in[1];
+    log_next[2] = -in[2];
+    log_next[3] = in[3];
+    mathutil_quat_mult(out, log_next, prev);
+    mathutil_quat_mult(log_next, log_next, next);
     spline_quat_log(out, out);
-    spline_quat_log(scratch_quat, scratch_quat);
-    out[0] += scratch_quat[0];
-    out[1] += scratch_quat[1];
-    out[2] += scratch_quat[2];
-    out[3] += scratch_quat[3];
+    spline_quat_log(log_next, log_next);
+    out[0] += log_next[0];
+    out[1] += log_next[1];
+    out[2] += log_next[2];
+    out[3] += log_next[3];
     out[0] /= -4.0f;
     out[1] /= -4.0f;
     out[2] /= -4.0f;
@@ -259,9 +257,9 @@ void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t) {
 }
 
 void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t) {
-    Vec4 *dst = (Vec4 *)dst_p;
-    Vec4 *a = (Vec4 *)a_p;
-    Vec4 *b = (Vec4 *)b_p;
+    Vec4 *dst = dst_p;
+    Vec4 *a = a_p;
+    Vec4 *b = b_p;
     f32 delta;
     f32 product;
     f32 start;

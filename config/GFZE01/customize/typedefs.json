@@ -17,9 +17,7 @@
   }
  },
  "customize_car_models": {
-  "fields": {
-   "0": "struct Slot *"
-  }
+  "type": "Car *"
  },
  "emb_paste_record": {
   "type": "MachineRecord"
@@ -38,5 +36,83 @@
  },
  "customize_emb_car_parts": {
   "type": "CarPart *"
+ },
+ "customize_garage_save_requested": {
+  "type": "s32"
+ },
+ "customize_car_shop_map": {
+  "type": "s16 [42]"
+ },
+ "customize_part_infos": {
+  "type": "PartInfo [75]"
+ },
+ "toolkit_work_canvas": {
+  "type": "u8 *"
+ },
+ "customize_garage_projections": {
+  "type": "EmbProjection [4]"
+ },
+ "customize_slot_scissor_rect": {
+  "type": "ScissorRect"
+ },
+ "customize_shop_parts": {
+  "type": "PartInfo [75]"
+ },
+ "emb_memcard_done": {
+  "type": "s32"
+ },
+ "emb_memcard_menu": {
+  "type": "MemcardFileMenu"
+ },
+ "emb_memcard_next_state": {
+  "type": "s32"
+ },
+ "emb_memcard_canvases": {
+  "type": "u8 **"
+ },
+ "emb_memcard_canvas_index": {
+  "type": "s32"
+ },
+ "customize_emb_car_entry": {
+  "type": "Car *"
+ },
+ "emblem_maker_canvases": {
+  "type": "u8 **"
+ },
+ "emb_memcard_state": {
+  "type": "s32"
+ },
+ "customize_disp_event_id": {
+  "type": "s32"
+ },
+ "emblem_maker_samples": {
+  "type": "u8 **"
+ },
+ "customize_car_map_cells": {
+  "type": "CarMapCell [7][7]"
+ },
+ "customize_disp_event_manager": {
+  "type": "TaskManager *"
+ },
+ "customize_editor_window": {
+  "type": "EditWindow"
+ },
+ "toolkit_state": {
+  "type": "Toolkit"
+ },
+ "toolkit_tools": {
+  "type": "Tool [18]"
+ },
+ "emblem_maker_undo_entries": {
+  "type": "EmblemEntry [128]"
+ },
+ "customize_panel": {
+  "type": "CustomizePanel"
+ },
+ "customize_shop_items": {
+  "type": "CustomizeShopItem [44]"
+ },
+ "emblem_maker_editor": {
+  "type": "EmblemEditor"
  }
 }

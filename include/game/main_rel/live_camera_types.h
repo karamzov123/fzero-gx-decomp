@@ -4,8 +4,9 @@
 // Types (and the externs that name them) of live_camera.c, hoisted out of its prologue so that
 // a block can compile standalone and under the prologue. Hand-owned (librarian).
 
+#include "rel/main_rel/load_api.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 #include "psvec.h"
@@ -24,6 +25,14 @@ struct LiveCameraUnusedRodataView {
 #include "game/main_rel/adxt_stop_types.h"
 
 #include "game/vec3.h"
+
+typedef struct {
+    u32 flags;
+    s32 id;
+    u32 addr;
+    u32 size;
+} LiveCamLoadSlot;
+
 
 typedef struct {
     u8 mode;
@@ -50,10 +59,6 @@ typedef struct {
 } LiveCamMtx;
 
 extern void sound_bgm_play(AdxtStopHandle *, u32);
-extern int load_open(char *, LoadHandle *);
-extern u32 load_get_size(LoadHandle *);
-extern void load_read(LoadHandle *, void *, u32, u32);
-extern void load_close(LoadHandle *);
 extern void live_camera_init_course_shot(LiveCamCourseState *);
 extern void car_get_pos(int, Vec3 *);
 /* returns a status in r3 (effect_update_car_break_ptcl tests it; stcoli.c callers store it) */

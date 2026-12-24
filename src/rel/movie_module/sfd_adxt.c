@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "msl/math.h"
 #include "sofdec/sfd_handle.h"
 
@@ -164,11 +165,11 @@ void SFADXT_SetSpeed(SfdHandle *handle, int speed) {
 void SFD_SetAdxtPara(SfdAdxtParameters *parameters) {
     sfadxt_para.stream_buffer_size = parameters->stream_buffer_size;
     sfadxt_para.stream_buffer_extra_size = parameters->stream_buffer_extra_size;
-    sfadxt_para.stream_buffer = (void *)(((uintptr_t)parameters->stream_buffer + 0x1F) & ~0x1F);
+    sfadxt_para.stream_buffer = (void *)OSRoundUp32B(parameters->stream_buffer);
     sfadxt_para.maximum_channels = parameters->maximum_channels;
     sfadxt_para.decoder_work_size = parameters->decoder_work_size;
     sfadxt_para.decoder_buffer_size = parameters->decoder_buffer_size;
-    sfadxt_para.decoder_buffer = (void *)(((uintptr_t)parameters->decoder_buffer + 0x1F) & ~0x1F);
+    sfadxt_para.decoder_buffer = (void *)OSRoundUp32B(parameters->decoder_buffer);
 }
 
 int SFADXT_Init(SfdHandle *handle) {
@@ -511,9 +512,8 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     latest_offset = 0;
     limit = data + 0x24;
     while (offset < limit) {
-        position = offset;
         found = 0;
-        while (position < end) {
+        for (position = offset; position < end; position += 0x12) {
             if ((s8)*position < 0) {
                 int end_size;
 
@@ -524,7 +524,6 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
                 }
                 break;
             }
-            position += 0x12;
         }
         if (found == 0) {
             break;
@@ -577,14 +576,11 @@ void sfadxt_ExcludeSilence(SfdHandle *handle, const u8 *data, int size, int *con
         return;
     }
     position = data;
-    excluded = 0;
-    while (excluded < size - 0x12) {
+    for (excluded = 0; excluded < size - 0x12; position += 0x12, excluded += 0x12) {
         if (memcmp(position, sfd_adxt_zero_block, 0x12) != 0) {
             work->copy = sfadxt_ExcludeHdr;
             break;
         }
-        position += 0x12;
-        excluded += 0x12;
     }
     *consumed = excluded;
     if (sfadxt_GetAudioInf(handle, &channels, &sample_rate) == 0) {

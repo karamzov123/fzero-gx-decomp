@@ -139,3 +139,4 @@ camera_b_stripped_vectors  # camera_b.c, the same stand-in: two zero vectors at 
 screen_effect_b_data_tail  # screen_effect_b.c, Lost-code stand-in (docs/LOST_CODE.md). Holds the unread "FC"/"ROAD_MDL_NOCOLI" .data strings
 sel_static_disp_stripped_head  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the literals at the head of .rodata, before sels_disp_rob); retail has no copy
 sel_static_disp_stripped_scales  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the 0.87f/9.0f/0.65f pool words after sels_disp_car_ratings_row); retail has no copy
+relocation_stripped_print_header  # relocation.c, Lost-code stand-in (docs/LOST_CODE.md). Holds the 13 header format strings of .data 0x33FF0..0x34138. Retail has no copy

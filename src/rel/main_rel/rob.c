@@ -1,5 +1,4 @@
-#include "game/camera.h"
-#include "minmax.h"
+#include "rel/main_rel/ord_tbl_api.h"
 #include "types.h"
 #include "game/mode.h"
 #include "dol/av_model.h"
@@ -43,16 +42,7 @@ typedef struct {
     char *motion_suffix;
 } PartEntry;
 
-/* The motions the debug viewer plays one after another. */
-typedef struct RobMotionQueue {
-    u8 count;
-    u8 current;
-    u16 motions[10];
-    f32 blend[10];  /* frames over which the next motion blends in */
-    f32 length[10];
-    f32 frame;
-    f32 total;
-} RobMotionQueue;
+#include "game/main_rel/rob_types.h"
 CHECK_SIZE(RobMotionQueue, 0x70);
 
 
@@ -88,8 +78,6 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u1
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 #endif
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
-extern void *ord_tbl_get_entry_for_pos(Vec3 *);
-extern s32 ord_tbl_get_entry_index(void *entry);
 extern void objput_queue_model(AvModel *);
 extern void objput_queue_model_at_entry(AvModel *, s32);
 extern void debug_text_printf(const char *format, ...);
@@ -112,6 +100,8 @@ extern void mathutil_mtxA_rigid_inv_tf_vec_xyz(Vec3 *, f32, f32, f32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
+#include "game/game_camera.h"
+#include "minmax.h"
 extern void mathutil_mtxA_rotate_x(int value);
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
@@ -129,8 +119,8 @@ void car_free_stock_array(void *cars);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
 void car_init_load_entry(s8 car_id, u8 *entry);
-void car_init_load_entry_e(u16 car_id, u8 *entry);
-void car_init_load_entry_p(u16 car_id, u8 *entry);
+void car_init_load_entry_e(s16 car_id, u8 *entry);
+void car_init_load_entry_p(s16 car_id, u8 *entry);
 void car_init_common_textures(void *model);
 void car_get_common_file_name(s16 car_type, void *name);
 void car_load(void *entry, void *car);
@@ -257,7 +247,7 @@ void car_restore_all_player_control(void);
 s32 car_is_debug_enabled(void);
 void car_set_debug_enabled(u8 value);
 void car_measure_lod_draw_times(void);
-void SetAllCarLOD(void);
+void SetAllCarLOD(void *context);
 void car_load_story_model(void);
 void car_free_story_model(void);
 void car_draw_story_model(void *mtx);
@@ -1709,7 +1699,7 @@ void RobExec(void *context) {
     }
     for (i = 0; i < 20; i++) {
         if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL
-            && ((char *)strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
+            && (strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
                            strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion))) != NULL) {
             match[i] = 1;
         } else {
@@ -2083,7 +2073,7 @@ void rob_test_exec(Rob *rob) {
             }
             break;
         case 13:
-            rob_talk_volume_max = CLAMP_LOW_FIRST(rob_talk_volume_max + step, 1.0f, 100.0f);
+            rob_talk_volume_max = ((rob_talk_volume_max + step) < 1.0f) ? (1.0f) : (((rob_talk_volume_max + step) > 100.0f) ? (100.0f) : (rob_talk_volume_max + step));
             break;
         default:
             slot = &rob->accessories[rob_test_cursor - 14];
@@ -2260,7 +2250,8 @@ void rob_test_exec_list_play(Rob *rob) {
     u32 part3_motion_id;
     u32 part5_motion_id;
     u32 part4_motion_id;
-    s32 scratch_flag;
+    s32 same_character;
+    s32 list_ended;
     u16 max;
     s32 total;
 
@@ -2371,7 +2362,7 @@ void rob_test_exec_list_play(Rob *rob) {
 
     rob_test_needs_gray_clear = rob_test_is_bg_gray != 0;
     if (rob_test_chara_id != rob->character) {
-        scratch_flag = rob_test_chara_id == rob->character;
+        same_character = rob_test_chara_id == rob->character;
         for (i = 0; i < 20; i++) {
             ids[i] = 0;
         }
@@ -2381,7 +2372,7 @@ void rob_test_exec_list_play(Rob *rob) {
         id188 = 0;
         id168 = 0;
         id148 = 0;
-        if (scratch_flag) {
+        if (same_character) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
                 id148 = rob->slots[ROB_BODY].motion;
             }
@@ -2408,7 +2399,7 @@ void rob_test_exec_list_play(Rob *rob) {
         }
         rob_free(rob);
         rob_load(rob, rob_test_chara_id, 0xF8000000, 0xF0000000);
-        if (scratch_flag) {
+        if (same_character) {
             if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
                 rob_set_motion(rob, &rob->slots[ROB_BODY], id148);
             }
@@ -2535,16 +2526,16 @@ void rob_test_exec_list_play(Rob *rob) {
             debug_text_printf("[%s]\n",
                        strtable_get(&rob->slots[ROB_BODY].motions->names, rob_test_motion_list->motions[rob_test_motion_list->count]));
         }
-        scratch_flag = 0;
+        list_ended = 0;
     } else {
         debug_text_printf("[END]\n");
-        scratch_flag = 1;
+        list_ended = 1;
     }
     if (rob_test_motion_list->count == 0) {
-        scratch_flag = 0;
+        list_ended = 0;
     }
     debug_text_set_pos_in_cells(1, 0xA);
-    if (scratch_flag) {
+    if (list_ended) {
         if (0.0f == rob_test_motion_list->total) {
             rob_test_init_motion_list(rob, rob_test_motion_list);
         } else {
@@ -2650,7 +2641,8 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     SkeletonJoint *base;
     s32 slot_part;
     s32 found;
-    s32 scratch_flag;
+    s32 is_small_part;
+    s32 visible;
     u8 flag;
     f32 zero;
     f32 t;
@@ -2670,16 +2662,16 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     for (i = 0; i < rob->part_count[rob->lod]; i++) {
         part = &rob->parts[rob->lod][i];
         slot_part = 1;
-        scratch_flag = 0;
+        is_small_part = 0;
         if (strcmp(part->model_name, rob_str_part_stick) == 0 ||
             strcmp(part->model_name, rob_str_part_meka) == 0 ||
             strcmp(part->model_name, rob_str_part_owl) == 0 ||
             strcmp(part->model_name, rob_str_part_katana) == 0 ||
             strcmp(part->model_name, rob_str_part_op) == 0 || strstr(part->model_name, "_CARD_JOKER") != NULL ||
             strstr(part->model_name, "_CARD_ACE") != NULL || strstr(part->model_name, "_BALL") != NULL) {
-            scratch_flag = 1;
+            is_small_part = 1;
         }
-        if (scratch_flag == 0 && strstr(part->model_name, rob_str_part_board) == NULL) {
+        if (is_small_part == 0 && strstr(part->model_name, rob_str_part_board) == NULL) {
             slot_part = 0;
         }
         found = 0;
@@ -2705,8 +2697,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (strstr(part->model_name, "_CARD_JOKER") != NULL || strstr(part->model_name, "_CARD_ACE") != NULL ||
             strstr(part->model_name, "_BALL") != NULL) {
             strncpy(base_model_name, part->model_name, strlen(part->model_name) - 2);
-            scratch_flag = 0;
-            base_model_name[strlen(part->model_name) - 2] = scratch_flag;
+            base_model_name[strlen(part->model_name) - 2] = 0;
             node = av_load_find_model(nodes, base_model_name);
         } else {
             node = av_load_find_model(nodes, part->model_name);
@@ -2716,16 +2707,16 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         }
         rob_calc_mtxA_world(rob);
         mathutil_mtxA_push();
-        scratch_flag = 0;
+        visible = 0;
         if (slot_part != 0) {
-            scratch_flag = 1;
+            visible = 1;
         } else {
             mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[part->joint].mtx);
         }
-        if (test_sphere_in_frustum(&node->center, node->radius) != 0 || scratch_flag != 0) {
-            scratch_flag = 1;
+        if (test_sphere_in_frustum(&node->center, node->radius) != 0 || visible != 0) {
+            visible = 1;
         } else {
-            scratch_flag = 0;
+            visible = 0;
         }
         if (part->joint != 0) {
             mathutil_mtx_stack_drop();
@@ -2737,7 +2728,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         mathutil_mtxA_rotate_y(182.04445f * part->rot_y);
         mathutil_mtxA_rotate_x(182.04445f * part->rot_x);
         if (strstr(part->model_name, rob_acce_suffix_str_katana) != NULL &&
-            ((char *)strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
+            (strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
             av_disp_reset_model_mtxs(node, 0);
             mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[1].mtx);
             mathutil_mtxA_translate_xyz(0.2025f, 0.065f, 0.085f);
@@ -2795,7 +2786,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (strstr(part->model_name, rob_str_part_kataate) != NULL) {
             continue;
         }
-        if (is_clip != 0 && scratch_flag == 0) {
+        if (is_clip != 0 && visible == 0) {
             continue;
         }
         gxutil_load_pos_nrm_mtxA();
@@ -3060,7 +3051,7 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             rob_apply_root_motion(rob); \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3072,11 +3063,11 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
                 } \
                 group->current = (u16)value; \
             } \
-            rob_set_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
+            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
         } \
-        skl_set_motion((S)->skeleton, 0, (ID) & 0xffff); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 void rob_set_part_motions(Rob *rob, const char *name) {
@@ -3189,7 +3180,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             rob_apply_root_motion(rob); \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3201,11 +3192,11 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 } \
                 group->current = (u16)value; \
             } \
-            rob_set_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
+            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
         } \
-        skl_set_motion((S)->skeleton, 0, (ID) & 0xffff); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 #define APPLYF(S, ID, F) \
@@ -3213,7 +3204,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         if (S == &rob->slots[ROB_BODY]) { \
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3225,12 +3216,12 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 } \
                 group->current = (u16)value; \
             } \
-            rob_blend_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff), blend); \
+            rob_blend_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff), blend); \
         } \
         if (blend > 50.0f) flags |= 0xc0; else flags |= 0x60; \
-        skl_blend_to_motion((S)->skeleton, 0, ID, blend, flags); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_blend_to_motion(S->skeleton, 0, ID, blend, flags); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
@@ -3440,7 +3431,7 @@ void rob_test_init_motion_list(Rob *rob, RobMotionQueue *queue) {
     queue->total = 0.0f;
     for (i = 0; i < queue->count; i++) {
         rob_set_body_motion(rob, queue->motions[i]);
-        queue->total = queue->total + rob->slots[ROB_BODY].skeleton->motion.length;
+        queue->total += rob->slots[ROB_BODY].skeleton->motion.length;
         queue->length[i] = rob->slots[ROB_BODY].skeleton->motion.length;
     }
     rob_set_body_motion(rob, queue->motions[0]);
@@ -3452,7 +3443,6 @@ void rob_test_init_motion_list(Rob *rob, RobMotionQueue *queue) {
 void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
     s32 track_count;
     f32 value;
-    s32 tmp_ra1;
     u16 flags;
     u16 id;
 
@@ -3464,14 +3454,13 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
             f32 blend;
 
             value -= queue->length[i];
-            if (value < (0.0f)) {
-                tmp_ra1 = queue->current;
+            if (value < 0.0f) {
 
-                if (tmp_ra1 == i) {
+                if (queue->current == i) {
                     break;
                 }
                 if (i != 0) {
-                    rob->slots[ROB_BODY].skeleton->blend_frame = (0.0f);
+                    rob->slots[ROB_BODY].skeleton->blend_frame = 0.0f;
                     rob->slots[ROB_BODY].skeleton->blend_length = queue->blend[i - 1];
                 }
                 list = rob->motion_list;
@@ -3496,7 +3485,7 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
                     group->current = (u16)result;
                 }
                 rob_blend_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
-                if (blend > (50.0f)) {
+                if (blend > 50.0f) {
                     flags |= 0xc0;
                 } else {
                     flags |= 0x60;
@@ -4102,7 +4091,7 @@ void rob_test_focus_camera(Rob *rob) {
     mathutil_mtxA_tf_vec_xyz(&up, 0.0f, 1.0f, 0.0f);
     get_perspective(&fovy, 0, 0, &far);
 
-    f31_val = mathutil_tan((0.5f * fovy * 182.04445f));
+    f31_val = mathutil_tan(0.5f * fovy * 182.04445f);
 
     mathutil_mtxA_push();
     joint = rob->slots[ROB_BODY].skeleton->joints;
@@ -4129,7 +4118,7 @@ void rob_test_focus_camera(Rob *rob) {
     }
 
     mathutil_mtxA_rigid_inv_tf_vec_xyz(&look_offset, 0.0f, 0.0f, mtx_z - eye_view.z);
-    mathutil_mtxA_rigid_inv_tf_point((void *)&eye_view, (void *)&eye);
+    mathutil_mtxA_rigid_inv_tf_point(&eye_view, &eye);
 
     at.x = eye.x + look_offset.x;
     at.y = eye.y + look_offset.y;

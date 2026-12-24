@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
@@ -117,7 +118,7 @@ extern u8 __ArenaLo[];
 
 extern char _stack_addr[];
 
-extern void __OSResetSWInterruptHandler();
+extern void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context);
 
 extern u32 __DVDLongFileNameFlag;
 
@@ -259,12 +260,12 @@ void ClearArena(void) {
     }
     if ((uintptr_t)OSGetArenaLo() < (uintptr_t)__OSSavedRegionStart) {
         if ((uintptr_t)OSGetArenaHi() <= (uintptr_t)__OSSavedRegionStart) {
-            memset((void *)OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+            memset(OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
             return;
         }
         memset(OSGetArenaLo(), 0U, (u32)__OSSavedRegionStart - (u32)OSGetArenaLo());
         if ((uintptr_t)OSGetArenaHi() > (uintptr_t)__OSSavedRegionEnd) {
-            memset((void *)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
+            memset(__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
         }
     }
 }
@@ -316,7 +317,7 @@ void OSInit(void) {
                                                                  : OSBootInfoPtr->arenaLo);
         if ((OSBootInfoPtr->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
             (*BI2DebugFlag < 2)) {
-            debugArenaLo = (char *)(((uintptr_t)_stack_addr + 0x1f) & ~0x1f);
+            debugArenaLo = (char *)OSRoundUp32B(_stack_addr);
             OSSetArenaLo(debugArenaLo);
         }
         OSSetArenaHi((OSBootInfoPtr->arenaHi == ((void *)0)) ? __ArenaHi
@@ -326,7 +327,7 @@ void OSInit(void) {
         OSInitAlarm();
         __OSModuleInit();
         __OSInterruptInit();
-        __OSSetInterruptHandler(22, (void *)__OSResetSWInterruptHandler);
+        __OSSetInterruptHandler(22, __OSResetSWInterruptHandler);
         __OSContextInit();
         __OSCacheInit();
         EXIInit();
@@ -413,10 +414,10 @@ void OSExceptionInit(void) {
     oldOpCode = *opCodeAddr;
     handlerStart = (u8 *)__OSEVStart;
     handlerSize = (u32)((u8 *)__OSEVEnd - (u8 *)__OSEVStart);
-    destAddr = (void *)((void *)((u32)(0x60) + (0x8000 << 16)));
+    destAddr = OSPhysicalToCached(0x60);
     if (*(u32 *)destAddr == 0) {
         DBPrintf("Installing OSDBIntegrator\n");
-        memcpy(destAddr, (void *)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
+        memcpy(destAddr, __OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         DCFlushRangeNoSync(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         PPC_SYNC();
         ICInvalidateRange(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
@@ -430,7 +431,7 @@ void OSExceptionInit(void) {
         *opCodeAddr = oldOpCode | exception;
         if (__DBIsExceptionMarked(exception)) {
             DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
-            memcpy((void *)__DBVECTOR, (void *)__OSDBINTEND,
+            memcpy(__DBVECTOR, __OSDBINTEND,
                    (u32)__OSDBJUMPEND - (u32)__OSDBINTEND);
         } else {
             u32 *ops = (u32 *)__DBVECTOR;
@@ -440,13 +441,13 @@ void OSExceptionInit(void) {
             }
         }
         destAddr =
-            (void *)((void *)((u32)(__OSExceptionLocations[(u32)exception]) + (0x8000 << 16)));
+            OSPhysicalToCached(__OSExceptionLocations[(u32)exception]);
         memcpy(destAddr, handlerStart, handlerSize);
         DCFlushRangeNoSync(destAddr, handlerSize);
         PPC_SYNC();
         ICInvalidateRange(destAddr, handlerSize);
     }
-    OSExceptionTable = ((void *)((u32)(0x3000) + (0x8000 << 16)));
+    OSExceptionTable = OSPhysicalToCached(0x3000);
     for (exception = 0; exception < (14 + 1); exception++) {
         __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
     }
@@ -484,9 +485,9 @@ static void __OSDBIntegrator(void) {  }
 #ifdef __MWERKS__
 asm void __OSDBJump(void) {
     nofralloc
-    bla     0x60
-entry __OSDBJUMPEND
-}
+        bla     0x60
+        entry __OSDBJUMPEND
+    }
 #else
 void __OSDBJump(void) {  }
 #endif

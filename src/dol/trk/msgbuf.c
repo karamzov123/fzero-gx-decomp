@@ -66,7 +66,7 @@ static inline DSError TRKReadBuffer1_ui32(TRKBuffer *buffer, u32 *data) {
     } else {
         bigEndianData = swapBuffer;
     }
-    err = TRKReadBuffer_inline(buffer, (void *)bigEndianData, sizeof(*data));
+    err = TRKReadBuffer_inline(buffer, bigEndianData, sizeof(*data));
     if (!gTRKBigEndian && err == DS_NoError) {
         byteData = (u8 *)data;
         byteData[0] = bigEndianData[3];
@@ -78,7 +78,7 @@ static inline DSError TRKReadBuffer1_ui32(TRKBuffer *buffer, u32 *data) {
 }
 
 static inline DSError TRKReadBuffer1_ui8(TRKBuffer *buffer, u8 *data) {
-    return TRKReadBuffer_inline(buffer, (void *)data, 1);
+    return TRKReadBuffer_inline(buffer, data, 1);
 }
 
 static inline DSError TRKAppendBuffer_inline(TRKBuffer *msg, const void *data, size_t length) {
@@ -116,7 +116,7 @@ static inline DSError TRKAppendBuffer1_ui32(TRKBuffer *buffer, const u32 data) {
         bigEndianData[2] = byteData[1];
         bigEndianData[3] = byteData[0];
     }
-    return TRKAppendBuffer_inline(buffer, (const void *)bigEndianData, sizeof(data));
+    return TRKAppendBuffer_inline(buffer, bigEndianData, sizeof(data));
 }
 
 static inline DSError TRKAppendBuffer1_ui8(TRKBuffer *buffer, const u8 data) {
@@ -154,7 +154,7 @@ int TRKGetFreeBuffer(int *id, TRKBuffer **buffer) {
         if (i >= 0 && i < 3) {
             candidate = (TRKBuffer *)((u8 *)&gTRKMsgBufs + i * 0x890);
         }
-        TRKAcquireMutex((void *)candidate);
+        TRKAcquireMutex(candidate);
         if (candidate->isInUse == 0) {
             candidate->length = 0;
             error = 0;
@@ -164,7 +164,7 @@ int TRKGetFreeBuffer(int *id, TRKBuffer **buffer) {
             *id = i;
             i = 3;
         }
-        TRKReleaseMutex((void *)candidate);
+        TRKReleaseMutex(candidate);
         i++;
     }
     if (error == 0x300) {

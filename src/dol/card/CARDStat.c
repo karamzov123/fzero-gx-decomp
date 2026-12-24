@@ -139,7 +139,7 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
     ent->commentAddr = stat->commentAddr;
     UpdateIconOffsets(ent, stat);
     if (ent->iconAddr == 0xffffffff) {
-        ((ent)->iconSpeed = (u16)(((ent)->iconSpeed & ~(3 << (2 * (0)))) | ((1) << (2 * (0)))));
+        ((ent)->iconSpeed = (u16)(((ent)->iconSpeed & ~(3 << (2 * 0))) | ((1) << (2 * 0))));
     }
     ent->time = (u32)((OSGetTime()) / ((u32)__OSBusClock / 4));
     result = __CARDUpdateDir(chan, callback);

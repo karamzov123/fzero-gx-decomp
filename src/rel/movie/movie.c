@@ -1,8 +1,8 @@
-#include "dolphin/ar.h"
-#include "minmax.h"
+#include "sofdec/mwply.h"
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "game/scene_models.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "game/movie_display.h"
 #include "game/movie_player_table.h"
 #include "game/rel_module.h"
@@ -30,6 +30,8 @@
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/mode_api.h"
+#include "dolphin/ar.h"
+#include "minmax.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -71,20 +73,6 @@ typedef struct MovieInit {
     u32 server_mode;
     u8 pad_10[0x10];
 } MovieInit;
-
-typedef struct MovieConfig {
-    u32 file_type;
-    u32 maximum_bps;
-    u32 width;
-    u32 height;
-    u32 frame_count;
-    u32 stream_count;
-    void *work;
-    u32 work_size;
-    u32 composition_mode;
-    u8 pad_24[0xC];
-} MovieConfig;
-
 
 typedef struct MovieSubtitle {
     s32 start;
@@ -131,14 +119,13 @@ extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
 extern f32 StaffRollInit(u32, u32, f32);
-extern void StaffRollMain(void);
-extern void StaffRollDisp(void);
+extern void StaffRollMain(void *context);
+extern void StaffRollDisp(void *context);
 extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
-extern void rel_load_module(const char *, void *);
-extern void RelDest(void *);
+#include "game/rel_module.h"
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
@@ -178,9 +165,9 @@ void movie_test_main(void);
 void movie_test_exit(void);
 void movie_test_draw_menu(MovieMenuEntry *menu);
 void movie_mpeg_play_init(void);
-void movie_mpeg_play_main(void);
+void movie_mpeg_play_main(void *context);
 s16 movie_parse_number(u8 *text, s8 start, s8 count);
-void movie_mpeg_play_disp(void);
+void movie_mpeg_play_disp(void *context);
 void movie_mpeg_stop(void);
 void movie_mpeg_play_exit(void);
 void movie_mpeg_select_subtitle_file(s8 index);
@@ -206,7 +193,7 @@ static TaskManager *sStaffRollMainEventManager = 0;                  /* 0x28 */
 static TaskManager *sStaffRollDispEventManager = 0;                  /* 0x2C */
 static TaskManager *sPlayMainEventManager = 0;                  /* 0x30 */
 static TaskManager *sPlayDispEventManager = 0;                  /* 0x34 */
-static u8 sRelInfo[8];                  /* 0x38 */
+static RelModule sRelInfo;                /* 0x38 */
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
 static void *sWork;         /* 0x44 */
@@ -277,7 +264,7 @@ void _prolog(void) {
     rel_loader_mode_main = movie_mode_main;
     rel_loader_mode_draw = movie_mode_draw;
     rel_loader_submode_init = movie_submode_init;
-    rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
+    rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), &sRelInfo);
     if (mode_prev != MD_PROFILE) {
         screen_fade_set_alpha(0.0f);
     } else {
@@ -332,7 +319,7 @@ void _epilog(void) {
     disc_error_set_end_callback(sPrevDiscErrorEndCallback);
     sPrevDiscErrorBeginCallback = 0;
     sPrevDiscErrorEndCallback = 0;
-    RelDest(sRelInfo);
+    RelDest(&sRelInfo);
 }
 /* fzgx:end _epilog */
 
@@ -911,7 +898,7 @@ void movie_mpeg_play_init(void) {
     s8 i;
     u32 size;
     LoadHandle result;
-    MovieConfig config;
+    MwsCreateParams config;
     MovieInit init;
     char path[32];
 
@@ -920,8 +907,8 @@ void movie_mpeg_play_init(void) {
     sFadeMode = 0;
     sFade = 1.0f;
     sFadeStep = 0.0f;
-    sTexSizeY = (GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0) + 31) & ~31;
-    sTexSizeUV = (GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0) + 31) & ~31;
+    sTexSizeY = OSRoundUp32B(GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0));
+    sTexSizeUV = OSRoundUp32B(GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0));
     for (i = 0; i < 2; i++) {
         sPlaneY[i] = alloc_from_heap(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
         sPlaneUV[i] = alloc_from_heap(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
@@ -935,7 +922,7 @@ void movie_mpeg_play_init(void) {
     GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     if (mode_prev != MD_PROFILE) {
-        sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
+        sCaptureSize = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
         sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
@@ -951,7 +938,7 @@ void movie_mpeg_play_init(void) {
     init.display_latency = 1;
     init.server_mode = 0;
     movie_mwPlyInitSfdFx_func(&init);
-    mem_util_set(&config, 0, sizeof(MovieConfig));
+    mem_util_set(&config, 0, sizeof(MwsCreateParams));
     config.composition_mode = 0;
     config.file_type = 1;
     config.maximum_bps = 0xC00000;
@@ -1041,7 +1028,7 @@ void movie_mpeg_play_init(void) {
                 if (load_open(path, &result) == 0) {
                     sSubtitleFiles[sLineCount] = NULL;
                 } else {
-                    size = (load_get_size(&result) + 31) & ~31;
+                    size = OSRoundUp32B(load_get_size(&result));
                     if (sSubtitleFiles[sLineCount] != NULL) {
                         OSPanic("movie.c", VERSION_SELECT(1223, 1257, 1201), "QA");
                     }
@@ -1060,9 +1047,9 @@ void movie_mpeg_play_init(void) {
         VIWaitForRetrace();
     }
     event_set_manager(sPlayMainEventManager);
-    event_set("movie_mpeg_play_main", (TaskCallback)movie_mpeg_play_main, 0, 1);
+    event_set("movie_mpeg_play_main", movie_mpeg_play_main, 0, 1);
     event_set_manager(sPlayDispEventManager);
-    event_set("movie_mpeg_play_disp", (TaskCallback)movie_mpeg_play_disp, 0, 1);
+    event_set("movie_mpeg_play_disp", movie_mpeg_play_disp, 0, 1);
     av_system_set_deflicker(sDeflicker);
     sFadeMode = 0;
     sFade = 1.0f;
@@ -1075,7 +1062,7 @@ void movie_mpeg_play_init(void) {
 /* fzgx:end movie_mpeg_play_init */
 
 /* fzgx:begin movie_mpeg_play_main */
-void movie_mpeg_play_main(void) {
+void movie_mpeg_play_main(void *context) {
     u16 maxDuration;
     MovieCommand *command;
     u32 aram;
@@ -1109,9 +1096,9 @@ void movie_mpeg_play_main(void) {
                 StaffRollInit(0, 0, 0.75f);
 #endif
                 event_set_manager(sStaffRollMainEventManager);
-                event_set("StaffRollMain", (TaskCallback)StaffRollMain, 0, 2);
+                event_set("StaffRollMain", StaffRollMain, 0, 2);
                 event_set_manager(sStaffRollDispEventManager);
-                event_set("StaffRollDisp", (TaskCallback)StaffRollDisp, 0, 2);
+                event_set("StaffRollDisp", StaffRollDisp, 0, 2);
                 sStaffRoll = 1;
             }
             break;
@@ -1389,7 +1376,7 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
 /* fzgx:begin movie_mpeg_play_disp */
 #define FIFO_Z 0.00010000000474974513f
 
-void movie_mpeg_play_disp(void) {
+void movie_mpeg_play_disp(void *context) {
     MovieCommand *entry;
     f32 screenW;
     f32 screenH;

@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+struct FontDrawPacket;
+struct FontVertex;
+
 void sprite_init_objects(void);
 void sprite_update_objects(void);
 void sprite_draw_objects(void);
@@ -15,7 +18,7 @@ void SprBufUnChg(void);
 void sprite_clear_buffer(void);
 void sprite_draw_buffer(void);
 void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
-void sprite_set_cell_grid(u16 origin_x, u16 origin_y, u16 width, u16 height, u16 columns, u16 rows);
+void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 f32 sprite_to_viewport_x(f32 x);
 f32 sprite_to_viewport_y(f32 y);
 f32 sprite_to_viewport_width(f32 w);
@@ -26,7 +29,7 @@ void sprite_save_wide_anchor(void);
 void sprite_restore_wide_anchor(void);
 f32 sprite_get_wide_x(s32 value);
 f32 sprite_get_wide_width(s32 value);
-void sprite_gradient_callback(void);
+void sprite_gradient_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_window(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);

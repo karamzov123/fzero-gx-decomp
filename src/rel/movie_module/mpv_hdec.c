@@ -11,7 +11,7 @@ extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
 extern u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
 extern int MPV_CheckDelim(const u8 *data);
-extern void mpvhdec_DecSlice();
+extern void mpvhdec_DecSlice(MPVContext *context, SJ *stream);
 
 extern int atoi(const char *str);
 #include "sofdec/mpv.h"
@@ -328,7 +328,7 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->chunk);
     p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
+    bits = (context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -357,7 +357,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->chunk);
     p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
+    bits = (context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -366,7 +366,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     if (bits) {
         initial <<= bits;
     }
-    mpvhdec_ReadUserData((MPVContext *)context, context->chunk.data,
+    mpvhdec_ReadUserData(context, context->chunk.data,
                context->chunk.len);
     context->chunk_bit_offset = bits & 7;
     cnt = (bits - context->chunk_bit_offset + 7) >> 3;

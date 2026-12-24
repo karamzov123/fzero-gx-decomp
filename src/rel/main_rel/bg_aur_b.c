@@ -1,3 +1,4 @@
+#include "game/car_map.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/race_select.h"
@@ -14,14 +15,7 @@ extern void JpegDecDecodeYUVPlanes(void *handle, void *tileY, void *tileU, void 
 extern void JpegDecDecodeYUY2(void *handle, void *dst, u32 width, u32 height);
 
 /* A cell of a selection grid. */
-typedef struct {
-    s16 id;
-    u8 pad[2];
-    u32 flags;
-} GridCell;
 
-#define CELL_UNAVAILABLE 0x80000000
-#define CELL_LOCKED 0x40000000
 
 typedef struct {
     u8 pad_0[4];
@@ -169,9 +163,9 @@ void parts_clear_color_callback(void) {
 }
 
 static inline void color_scale(GXColor *c, f32 k) {
-    c->r = c->r * k;
-    c->g = c->g * k;
-    c->b = c->b * k;
+    c->r *= k;
+    c->g *= k;
+    c->b *= k;
 }
 
 void parts_color_callback(MenuModel *model) {
@@ -240,7 +234,7 @@ void parts_set_color_byte(u32 *value, s16 index, int byte) {
     }
 }
 
-void car_map_init_sel(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
+void car_map_init_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 j;
     s16 row;
@@ -281,7 +275,7 @@ void car_map_init_sel(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 col
     }
 }
 
-void car_map_init_fzcar_sel(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
+void car_map_init_fzcar_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 k;
     s16 n;
@@ -323,7 +317,7 @@ void car_map_init_fzcar_sel(s16 *ids, s16 id_count, GridCell *table, s16 rows, s
     }
 }
 
-void car_map_init_car_shop(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
+void car_map_init_car_shop(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 k;
     s16 n;
@@ -369,7 +363,7 @@ void car_map_init_car_shop(s16 *ids, s16 id_count, GridCell *table, s16 rows, s1
     }
 }
 
-int car_map_is_car_available(s16 id, GridCell *table, s16 rows, s16 cols) {
+int car_map_is_car_available(s16 id, CarMapCell *table, s16 rows, s16 cols) {
     s16 count;
     s16 i;
     s16 j;
@@ -388,7 +382,7 @@ int car_map_is_car_available(s16 id, GridCell *table, s16 rows, s16 cols) {
     return 0;
 }
 
-s32 car_map_get_reachable_car(s16 row, s16 col, GridCell *table, s16 rows, s16 cols) {
+s32 car_map_get_reachable_car(s16 row, s16 col, CarMapCell *table, s16 rows, s16 cols) {
     if (race_select.flags & 0x20000) {
         if (table[row * cols + col].flags & (CELL_UNAVAILABLE | CELL_LOCKED)) {
             return -1;
@@ -404,7 +398,7 @@ s32 car_map_get_reachable_car(s16 row, s16 col, GridCell *table, s16 rows, s16 c
     return table[row * cols + col].id;
 }
 
-s32 car_map_find_car(s16 *grp, s16 *ent, s16 id, u32 mask, GridCell *table, s16 rows, s16 cols) {
+s32 car_map_find_car(s16 *grp, s16 *ent, s16 id, u32 mask, CarMapCell *table, s16 rows, s16 cols) {
     s16 count;
     s16 i;
     s16 j;
@@ -425,7 +419,7 @@ s32 car_map_find_car(s16 *grp, s16 *ent, s16 id, u32 mask, GridCell *table, s16 
     return 0;
 }
 
-s32 car_map_move_cursor(s16 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
+s32 car_map_move_cursor(s16 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 cols) {
     s16 ent;
     s16 grp;
     s32 res;
@@ -451,7 +445,7 @@ s32 car_map_move_cursor(s16 id, s16 y, s16 x, GridCell *table, s16 rows, s16 col
     return res;
 }
 
-s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
+s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 cols) {
     s16 ent;
     s16 grp;
     s16 prev;
@@ -502,7 +496,7 @@ s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, GridCell *table, s16 rows,
     return id;
 }
 
-static inline s16 car_map_scan_rows(s16 grp, s16 ent, s16 step, GridCell *table, s16 rows, s16 cols, s16 *found) {
+static inline s16 car_map_scan_rows(s16 grp, s16 ent, s16 step, CarMapCell *table, s16 rows, s16 cols, s16 *found) {
     s16 cnt = 0;
 
     do {
@@ -516,7 +510,7 @@ static inline s16 car_map_scan_rows(s16 grp, s16 ent, s16 step, GridCell *table,
     return cnt;
 }
 
-static inline s16 car_map_scan_cols(s16 grp, s16 ent, s16 step, GridCell *table, s16 rows, s16 cols, s16 *found) {
+static inline s16 car_map_scan_cols(s16 grp, s16 ent, s16 step, CarMapCell *table, s16 rows, s16 cols, s16 *found) {
     s16 cnt = 0;
 
     do {
@@ -530,7 +524,7 @@ static inline s16 car_map_scan_cols(s16 grp, s16 ent, s16 step, GridCell *table,
     return cnt;
 }
 
-s32 car_map_move_cursor_nearest(s16 player, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
+s32 car_map_move_cursor_nearest(s16 player, s32 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 cols) {
     s16 total = (rows * cols);
     s16 row;
     s16 col;

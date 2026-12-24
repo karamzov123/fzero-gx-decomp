@@ -1,3 +1,4 @@
+#include "game/card_file.h"
 #include "types.h"
 #include "game/memcard_request.h"
 extern void OSTicksToCalendarTime(s64 ticks, void *td);
@@ -12,21 +13,10 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 
-typedef struct {
-    u8 pad_00[0x24];
-    u32 size;
-    u32 time;
-    void *info;
-} MemcardEntry;
-
-
-typedef struct {
-    void *buffer;
-    u8 pad_4[0x40];
-} CustomMemcardAsync;
+#include "game/main_rel/custom_memcard_types.h"
 
 void CustomMemcardMain(void);
-void CustomMemcardDisp(void);
+void CustomMemcardDisp(void *context);
 void custom_memcard_game_init(void);
 void custom_memcard_game_process(void);
 void custom_memcard_save_init(void);
@@ -83,7 +73,7 @@ u32 custom_memcard_disp_event_id;
 u32 custom_memcard_last_slot;
 u8 s_cm_flag_30;
 char custom_memcard_comment[0x10C];
-MemcardEntry custom_memcard_entries[128];
+McFile custom_memcard_entries[128];
 u8 custom_memcard_garage_loading;
 CustomMemcardAsync custom_memcard_garage_buffer;
 
@@ -100,7 +90,7 @@ void custom_memcard_init(TaskManager *main_manager, TaskManager *disp_manager) {
     event_set_manager(main_manager);
     custom_memcard_main_event_id = event_set("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
     event_set_manager(disp_manager);
-    custom_memcard_disp_event_id = event_set("CustomMemcardDisp", (TaskCallback)CustomMemcardDisp, 0, 8);
+    custom_memcard_disp_event_id = event_set("CustomMemcardDisp", CustomMemcardDisp, 0, 8);
 }
 
 void CustomMemcardMain(void) {
@@ -117,7 +107,7 @@ void CustomMemcardMain(void) {
     }
 }
 
-void CustomMemcardDisp(void) {
+void CustomMemcardDisp(void *context) {
 }
 
 void custom_memcard_exit(void) {
@@ -202,7 +192,7 @@ void custom_memcard_save_init(void) {
     } else if (custom_memcard_slot == -1) {
         custom_memcard_state = -1;
     } else {
-        buf = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
+        buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
         custom_memcard_work_buffer = buf;
         mem_util_copy(buf, custom_memcard_save_data, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -249,7 +239,7 @@ void custom_memcard_load_init(void) {
     } else if (custom_memcard_slot == -1) {
         custom_memcard_state = -1;
     } else {
-        buf = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
+        buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
         custom_memcard_work_buffer = buf;
         mem_util_set(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -306,8 +296,8 @@ void custom_memcard_list_load_init(void) {
 
 void custom_memcard_list_load_process(void) {
     u32 i;
-    MemcardEntry *card;
-    MemcardEntry *entry;
+    McFile *card;
+    McFile *entry;
     s32 result;
 
     if (memcard_get_busy_slots() == 0) {
@@ -392,7 +382,7 @@ s32 custom_memcard_update_garage_load(void) {
     }
 
     if (custom_memcard_garage_buffer.buffer != 0) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)custom_memcard_garage_buffer.buffer, "custom_memcard.c", 0x22b);
+        alloc_free_to_heap(__OSCurrHeap, custom_memcard_garage_buffer.buffer, "custom_memcard.c", 0x22b);
         custom_memcard_garage_buffer.buffer = 0;
     }
 

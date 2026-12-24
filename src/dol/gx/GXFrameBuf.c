@@ -188,7 +188,7 @@ void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap) {
     peTexFmtH = (peTexFmt >> 3) & 1;
     !peTexFmt;
     SET_REG_FIELD(gx->cpTex, 1, 3, peTexFmtH);
-    peTexFmt = peTexFmt & 7;
+    peTexFmt &= 7;
     __GetImageTileCount(fmt, wd, ht, &rowTiles, &colTiles, &cmpTiles);
 
     gx->cpTexStride = 0;

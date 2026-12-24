@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include <dolphin/card/CARDPriv.h>
 #include <dolphin/dsp.h>
 #include <dolphin/os/OSCache.h>
@@ -122,7 +123,8 @@ s32 ReadArrayUnlock(s32 chan, u32 address, void *buffer, s32 length, s32 use_hig
 s32 DummyLen(void) {
     u32 tick;
     u32 wk;
-    s32 seed_or_length;
+    s32 rand_value;
+    s32 seed;
     u32 max;
 
     wk = 1;
@@ -130,27 +132,27 @@ s32 DummyLen(void) {
     tick = OSGetTick();
     CARDSrand(tick);
 
-    seed_or_length = CARDRand();
-    seed_or_length &= 0x0000001f;
-    seed_or_length += 1;
-    while ((seed_or_length < 4) && (max < 10)) {
+    rand_value = CARDRand();
+    rand_value &= 0x0000001f;
+    rand_value += 1;
+    while ((rand_value < 4) && (max < 10)) {
         tick = OSGetTick();
-        seed_or_length = (s32)(tick << wk);
+        seed = (s32)(tick << wk);
         wk++;
         if (wk > 16) {
             wk = 1;
         }
-        CARDSrand((u32)seed_or_length);
-        seed_or_length = CARDRand();
-        seed_or_length &= 0x0000001f;
-        seed_or_length += 1;
+        CARDSrand((u32)seed);
+        rand_value = CARDRand();
+        rand_value &= 0x0000001f;
+        rand_value += 1;
         max++;
     }
-    if (seed_or_length < 4) {
-        seed_or_length = 4;
+    if (rand_value < 4) {
+        rand_value = 4;
     }
 
-    return seed_or_length;
+    return rand_value;
 }
 
 s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
@@ -176,9 +178,9 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     u8 *output;
     card = &__CARDBlock[chan];
     task = &card->task;
-    param = (DecodeParameters *)card->workArea;
-    input = (u8 *)((u8 *)param + sizeof(DecodeParameters));
-    input = (u8 *)((((uintptr_t)input + 31) & ~31));
+    param = card->workArea;
+    input = ((u8 *)param + sizeof(DecodeParameters));
+    input = (u8 *)OSRoundUp32B(input);
     output = input + 32;
     fsts = 0;
     init_val = GetInitVal();
@@ -243,7 +245,7 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     DCInvalidateRange(output, 4);
     DCFlushRange(param, sizeof(DecodeParameters));
     task->priority = 255;
-    task->iram_mmem_addr = (u16 *)((void *)((uintptr_t)(card_dsp_data) + (0x8000 << 16)));
+    task->iram_mmem_addr = OSPhysicalToCached(card_dsp_data);
     task->iram_length = 0x160;
     task->iram_addr = 0;
     task->dsp_init_vector = 0x10;
@@ -270,11 +272,11 @@ void InitCallback(void *_task) {
     task = _task;
     for (chan = 0; chan < 2; ++chan) {
         card = &__CARDBlock[chan];
-        if ((DSPTaskInfo *)&card->task == task) {
+        if (&card->task == task) {
             break;
         }
     }
-    param = (DecodeParameters *)card->workArea;
+    param = card->workArea;
     DSPSendMailToDSP(0xff000000);
     while (DSPCheckMailToDSP())
         ;
@@ -304,13 +306,13 @@ void DoneCallback(void *_task) {
     task = _task;
     for (chan = 0; chan < 2; ++chan) {
         card = &__CARDBlock[chan];
-        if ((DSPTaskInfo *)&card->task == task) {
+        if (&card->task == task) {
             break;
         }
     }
-    param = (DecodeParameters *)card->workArea;
-    input = (u8 *)((u8 *)param + sizeof(DecodeParameters));
-    input = (u8 *)((((uintptr_t)input + 31) & ~31));
+    param = card->workArea;
+    input = ((u8 *)param + sizeof(DecodeParameters));
+    input = (u8 *)OSRoundUp32B(input);
     output = input + 32;
     Ans2 = *(u32 *)output;
     dummy = DummyLen();

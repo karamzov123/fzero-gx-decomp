@@ -1,5 +1,6 @@
 #include "dolphin/ar.h"
 #include "minmax.h"
+#include "dolphin/os_address.h"
 #include "dol/avfile.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -15,9 +16,7 @@
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
-#define font_state font_state_header_decl
 #include "rel/main_rel/globals.h"
-#undef font_state
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"
@@ -97,64 +96,11 @@ typedef struct FontAccent {
 } FontAccent;
 #endif
 
-/* font_print */
-typedef struct FontState {
-    f32 home_x;
-    f32 x;
-    f32 y;
-    s16 font;
-    s16 rotation;
-    FontColor color;
-    FontColor color_add;
-    f32 z;
-    f32 scale_x;
-    f32 scale_y;
-    f32 space_scale;
-    f32 alpha;
-    u32 flags;
-    s16 width;
-    s16 shadow_x;
-    s16 shadow_y;
-    u8 align;
-    s8 style;
-    f32 shadow_alpha;
-    f32 spacing;
-    f32 line_spacing;
-    u8 buffered;
-    u8 viewport_relative;
-    u8 skip_draw_setup;
-    u8 clip_enabled;
-    s16 clip_x;
-    s16 clip_y;
-    s16 clip_width;
-    s16 clip_height;
-    f32 vertex_callback_param;
-    FontVertexCallback vertex_callback;
-    u32 anchor;
-} FontState;
 
-/* font_print */
-typedef struct FontBounds {
-    s32 enabled;
-    f32 left;
-    f32 right;
-    f32 top;
-    f32 bottom;
-} FontBounds;
+#include "game/main_rel/font_types.h"
 
 
-/* font_make_pad_format */
 
-/* font_test_draw */
-typedef struct FontViewer {
-    s8 font;
-    s8 prev_font;
-    s8 proportional;
-    s8 style;
-    s8 page;
-    u8 pad_5[3];
-    s32 cursor;
-} FontViewer;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
@@ -602,14 +548,11 @@ void font_init(void) {
     for (i = 0; i < FONT_SLOT_COUNT; i++) {
         key = font_chars[i];
         n = 0;
-        q = target->chars;
-        while (*q != 0) {
+        for (q = target->chars; *q != 0; n++, q++) {
             if (*q == key && font_load_glyph(n, 0x2A, target, 1) != 0) {
                 font_loaded_glyph_count++;
                 break;
             }
-            n++;
-            q++;
         }
     }
 }
@@ -708,7 +651,7 @@ void font_free_glyphs(int index) {
             }
         }
         j++;
-        scan = scan + 1;
+        scan += 1;
     }
 }
 
@@ -1843,16 +1786,16 @@ void font_print(const char *s) {
                         s++;
                         n = font_parse_char_code((const u8 *)s);
                         if ((u16)n >= 0x80) {
-                            mem_util_copy((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy(&buf[len], s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)n != ']') {
-                            buf[len++] = *(const u8 *)s;
+                            buf[len++] = *s;
                         }
                     } while ((u16)n != ']');
                     buf[len] = 0;
                     if (font_furigana_visible != 0) {
-                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        mem_util_copy(&saved, state, sizeof(saved));
                         fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
                         font_state.spacing = 0.0f;
@@ -1866,7 +1809,7 @@ void font_print(const char *s) {
                         font_furigana_markup = 0;
                         font_print(buf);
                         font_furigana_markup = 1;
-                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
+                        mem_util_copy(state, &saved, sizeof(saved));
                     }
                     continue;
                 }
@@ -1956,16 +1899,16 @@ void font_print(const char *s) {
                         s++;
                         c = font_parse_char_code((const u8 *)s);
                         if ((u16)c >= 0x80) {
-                            mem_util_copy((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy(&buf[len], s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)c != ']') {
-                            buf[len++] = *(const u8 *)s;
+                            buf[len++] = *s;
                         }
                     } while ((u16)c != ']');
                     buf[len] = 0;
                     if (font_furigana_visible != 0) {
-                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        mem_util_copy(&saved, state, sizeof(saved));
                         fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
                         font_state.spacing = 0.0f;
@@ -1979,7 +1922,7 @@ void font_print(const char *s) {
                         font_furigana_markup = 0;
                         font_print(buf);
                         font_furigana_markup = 1;
-                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
+                        mem_util_copy(state, &saved, sizeof(saved));
                     }
                     continue;
                 }
@@ -2221,7 +2164,7 @@ void font_draw_packet(FontDrawPacket *value) {
         if (font_state.skip_draw_setup == 0) {
             sprite_begin_draw();
         }
-        TEXSprPut_Sub((void *)&local);
+        TEXSprPut_Sub(&local);
         if (font_state.skip_draw_setup == 0) {
             sprite_end_draw();
         }
@@ -2584,13 +2527,13 @@ void font_load_file_to_aram(void)
     u32 size;
     char *src = "./font/fnt_asc_24x24.bin";
     AvFile file;
-    uintptr_t arenaHi;
+    void *arenaHi;
     void *p;
     u32 q;
     s32 flag;
     s32 opened;
 
-    arenaHi = (uintptr_t)OSGetArenaHi();
+    arenaHi = OSGetArenaHi();
 
     opened = av_file_open(src, &file);
     if (opened == 0) {
@@ -2598,8 +2541,8 @@ void font_load_file_to_aram(void)
         OSPanic("font.c", FONT_LINE(0xA77, 0xA87, 0xB50), "Stopped...\n");
     }
 
-    size = (av_file_get_size(&file) + 0x1F) & ~0x1F;
-    p = (void *)OSAllocFromArenaHi(size, 0x20);
+    size = OSRoundUp32B(av_file_get_size(&file));
+    p = OSAllocFromArenaHi(size, 0x20);
     av_file_read(&file, p, size, 0);
     flag = 1;
     q = ARQGetChunkSize();
@@ -2617,7 +2560,7 @@ void font_load_file_to_aram(void)
     }
 
     ARQSetChunkSize(q);
-    OSSetArenaHi((void *)arenaHi);
+    OSSetArenaHi(arenaHi);
 }
 
 void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
@@ -2770,7 +2713,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     if (elem->image == -1) {
         page_size = cols * rows;
         prev_page = viewer->page;
-        max_page = ((s32 *)&font_char_counts)[viewer->font] / page_size;
+        max_page = font_char_counts[viewer->font] / page_size;
         if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
             if ((s8)++viewer->page > max_page) {
                 viewer->page = 0;
@@ -2790,7 +2733,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
 
     prev_cursor = viewer->cursor;
     if (elem->image == -1) {
-        count = ((s32 *)&font_char_counts)[viewer->font];
+        count = font_char_counts[viewer->font];
     } else {
         count = elem->last + 1;
     }
@@ -2968,7 +2911,7 @@ void font_test_draw(void) {
                     font_print("\201E");
                     font_set_type(viewer->font);
                 } else {
-                    font_print((void *)buf);
+                    font_print(buf);
                 }
                 if (i % cols == cols - 1) {
                     font_print("\n");
@@ -2986,7 +2929,7 @@ void font_test_draw(void) {
             buf[1] = font->chars[viewer->cursor];
             font_set_pos(12.0f, 150.0f);
             font_set_scale(2.0f, 2.0f);
-            font_print((void *)buf);
+            font_print(buf);
         }
         font_set_type(3);
         font_set_pos(12.0f, (font->height * 2 + 162));
@@ -3020,7 +2963,7 @@ void font_test_draw(void) {
                 font_print(" ");
             } else {
                 buf[0] = i;
-                font_print((void *)buf);
+                font_print(buf);
             }
             if (j % cols == cols - 1) {
                 font_print("\n");
@@ -3037,7 +2980,7 @@ void font_test_draw(void) {
         buf[0] = viewer->cursor;
         font_set_pos(12.0f, 150.0f);
         font_set_scale(2.0f, 2.0f);
-        font_print((void *)buf);
+        font_print(buf);
         font_set_type(3);
         font_set_pos(12.0f, (font->height * 2 + 162));
         font_set_scale(1.0f, 1.0f);
@@ -3066,7 +3009,7 @@ void font_print_fit_width(f32 limit, const char *text) {
     saved = font_state.scale_x;
     first = font_measure(1, text);
     count = font_measure(3, text);
-    count = count - 1;
+    count -= 1;
     adjusted = font_state.spacing * count;
     adjusted = first + adjusted;
     if (adjusted > limit) {
@@ -3095,7 +3038,7 @@ void font_printf_fit_width(f32 limit, const char *format, ...) {
     saved = font->scale_x;
     first = font_measure(1, buffer);
     count = font_measure(3, buffer);
-    count = count - 1;
+    count -= 1;
     adjusted = font->spacing * count;
     adjusted = first + adjusted;
     if (adjusted > limit) {
@@ -3259,8 +3202,7 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
     vsprintf((char *)text, fmt, args);
     PPC_VA_END(args);
     q = line;
-    i = 0;
-    while ((c = *(p = text + i)) != 0) {
+    for (i = 0; (c = *(p = text + i)) != 0; i++) {
         start = i;
         hyphen = 0;
         flag = 0;
@@ -3318,7 +3260,6 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
                 break;
             }
         }
-        i++;
     }
     strcpy((char *)out, (char *)line);
     out += strlen((char *)line);

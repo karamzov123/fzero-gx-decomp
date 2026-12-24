@@ -20,7 +20,7 @@ void AXARTVolumeEnv(AXART_VOLUME_ENV *articulator) {
     if (articulator->attenuation == articulator->target) {
         return;
     }
-    articulator->attenuation = articulator->attenuation + articulator->delta;
+    articulator->attenuation += articulator->delta;
     if (articulator->delta > 0) {
         if (articulator->attenuation > articulator->target) {
             articulator->attenuation = articulator->target;

@@ -81,7 +81,7 @@ int DBWrite(const void *src, int size) {
     } while (busyFlag & 2);
     db_exi2_send_count++;
     v = (db_exi2_send_count & 1) ? 0x1000 : 0;
-    while (!DBGWrite(v | 0x1C000, src, (((size) + (4) - 1) & (-(4))))) {
+    while (!DBGWrite(v | 0x1C000, src, (((size) + 4 - 1) & (-(4))))) {
     }
     do {
         _DBGReadStatus(&busyFlag);
@@ -301,7 +301,7 @@ BOOL DBGEXIImm(void *buf, s32 len, u32 type) {
             *((u8 *)buf)++ = (u8)(data >> ((3 - i) * 8));
 #else
             *((u8 *)buf) = (u8)(data >> ((3 - i) * 8));
-            buf = (u8 *)buf + 1;
+            buf = buf + 1;
 #endif
         }
     }

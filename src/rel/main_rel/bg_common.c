@@ -1,12 +1,14 @@
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
+#include "rel/main_rel/ord_tbl_api.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "fpscr.h"
 #include "game/scene_models.h"
 #include "dol/av_model.h"
 #include "rel/main_rel/load_api.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/frustum.h"
@@ -102,9 +104,26 @@ typedef struct {
     s16 rot_jerk;
 } StarterRecord;
 
-extern void bg_noise_setup_tev();
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+typedef struct {
+    s32 tev_stage;
+    s32 tex_coord;
+    s32 tex_mtx;
+    s32 tex_map;
+    s32 ind_stage;
+    s32 post_mtx;
+    s32 av_ind_mtx;
+    s32 ind_mtx;
+    s32 cleared_20;
+    s32 copied_24;
+    s32 copied_28;
+} BgTexState;
+
+typedef struct {
+    u8 pad_0[0xC];
+    BgTexState state;
+} BgMaterialCall;
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -116,8 +135,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 
@@ -130,12 +147,7 @@ extern void bg_noise_update(void);
 extern void start_gate_update(void);
 
 
-typedef struct {
-    CourseObject *frame_object;
-    CourseObject *panel1_object;
-    CourseObject *panel2_object;
-    s16 countdown_frame;
-} StartGateState;
+#include "game/main_rel/bg_common_types.h"
 
 
 extern void start_gate_update_view(void);
@@ -363,8 +375,8 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
     struct AvModel *beam_model;
-    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, scratch_size, beam_radius, t, radius, fade, inv_beam_model_radius, scratch_factor;
-    f32 zero, half_length, scratch_value, old_visibility, view_z;
+    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, draw_size, step_ratio, beam_radius, t, radius, fade, inv_beam_model_radius, factor;
+    f32 zero, half_length, dir_z, old_visibility, view_z;
     s32 roll_angle;
     s16 base_angle, angle, segment_count;
     f32 remain, intensity, scratch, facing, halo_intensity;
@@ -385,19 +397,19 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     light_color = light->color;
     if (((light->flags >> 30) & 1) != 0) {
         beam_length = object->scale.x;
-        scratch_factor = 1.0f / beam_length;
+        factor = 1.0f / beam_length;
         beam_radius = object->scale.z;
         inv_beam_model_radius = 1.0f / beam_model->radius;
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&object->pos);
+        mathutil_mtxA_from_mtxB_translate(&object->pos);
         mathutil_mtxA_rotate_z(object->rot_z);
         mathutil_mtxA_rotate_y(object->rot_y);
         mathutil_mtxA_rotate_x(object->rot_x);
     } else {
         beam_length = light->length;
-        scratch_factor = 1.0f / beam_length;
+        factor = 1.0f / beam_length;
         beam_radius = light->radius;
         inv_beam_model_radius = 1.0f / beam_model->radius;
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&light->pos);
+        mathutil_mtxA_from_mtxB_translate(&light->pos);
         mathutil_mtxA_rotate_z(light->rot_z);
         mathutil_mtxA_rotate_y(light->rot_y);
         mathutil_mtxA_rotate_x(light->rot_x);
@@ -411,22 +423,20 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         old_visibility = light->visibility;
         light->visibility = old_visibility + 0.2f * (-1.0f - old_visibility);
     } else {
-        scratch_value = 0.0f;
-        mathutil_mtxA_tf_vec_xyz(&beam_dir, 1.0f, scratch_value, scratch_value);
+        mathutil_mtxA_tf_vec_xyz(&beam_dir, 1.0f, 0.0f, 0.0f);
         psvec_set(&light_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         view_z = light_pos.z;
         if (view_z < 0.0f) {
-            roll_angle = ((32768.0f * light_pos.x + 16384.0f * light_pos.y) / view_z);
+            roll_angle = (32768.0f * light_pos.x + 16384.0f * light_pos.y) / view_z;
         } else {
             roll_angle = 0;
         }
         objput_set_z_mode(1, 3, 0);
-        scratch_value = 0.0f;
-        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         if (((light->flags >> 27) & 1) == 0) {
-            scratch_value = beam_dir.z;
-            if (scratch_value < 0.0f) {
-                fade = 1.0f + scratch_value;
+            dir_z = beam_dir.z;
+            if (dir_z < 0.0f) {
+                fade = 1.0f + dir_z;
             } else {
                 fade = 1.0f;
             }
@@ -436,12 +446,12 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             radius_base = 1.0f;
             segment_count = 0;
             radius_growth = 2.0f;
-            scratch_size = 0.25f;
-            for (; dist < beam_length; dist = dist + scratch_size * radius) {
-                t = dist * scratch_factor;
+            draw_size = 0.25f;
+            for (; dist < beam_length; dist = dist + draw_size * radius) {
+                t = dist * factor;
                 radius = beam_radius * (radius_base + radius_growth * t);
                 if (test_sphere_in_frustum(&beam_model->center, radius) != 0) {
-                    angle = (base_angle + (s32)(98304.0f * t));
+                    angle = base_angle + (s32)(98304.0f * t);
                     remain = 1.0f - t;
                     if (remain < 1.0f) {
                         intensity = remain * fade;
@@ -462,23 +472,23 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 }
             }
         }
-        scratch_size = 3.0f * beam_radius;
-        if (test_sphere_in_frustum(&beam_model->center, scratch_size) != 0) {
+        draw_size = 3.0f * beam_radius;
+        if (test_sphere_in_frustum(&beam_model->center, draw_size) != 0) {
             facing = 1.0f + beam_dir.z;
             halo_intensity = 0.2f + 0.4f * facing;
             objput_set_mul_color(light_color.x * halo_intensity, light_color.y * halo_intensity, light_color.z * halo_intensity, halo_intensity);
             mathutil_mtxA_push();
             mathutil_mtxA_set_3x3_identity();
             mathutil_mtxA_rotate_z((s16)((s16)roll_angle << 1));
-            mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+            mathutil_mtxA_scale_uniform(draw_size * inv_beam_model_radius);
             objput_queue_model(beam_model);
             mathutil_mtxA_pop();
         }
-        if (light->point_count == 0 || light_pos.z > -(scratch_size = scratch_size + dist)) {
+        if (light->point_count == 0 || light_pos.z > -(draw_size += dist)) {
             light->visibility = 1.0f;
         } else {
             GXGetProjectionv(proj_params);
-            depth24 = project_z_to_depth24(light_pos.z + scratch_size);
+            depth24 = project_z_to_depth24(light_pos.z + draw_size);
             peek_point = light->peek.points;
             visible_count = 0.0f;
             for (i = 0; i < light->point_count; i++) {
@@ -504,13 +514,13 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             if (beam_dir.z > 0.6f) {
                 glow_gain = 2.5f;
                 glow_excess = beam_dir.z - 0.6f;
-                scratch_factor = glow_gain * glow_excess;
+                factor = glow_gain * glow_excess;
                 glow_scale = 0.4f;
                 model = effect_models->entries[EFFECT_MODEL_23].model;
-                scratch_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * scratch_factor));
-                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                draw_size = glow_scale * (beam_radius * (1.0f + 2.0e1f * factor));
+                if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
-                    glow_alpha = scratch_factor * light->visibility;
+                    glow_alpha = factor * light->visibility;
                     objput_set_mul_color(light_color.x * glow_alpha, light_color.y * glow_alpha, light_color.z * glow_alpha, glow_alpha);
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_to_mtx(mtx);
@@ -518,7 +528,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
-                    mathutil_mtxA_scale_uniform(scratch_size * inv_beam_model_radius);
+                    mathutil_mtxA_scale_uniform(draw_size * inv_beam_model_radius);
                     objput_queue_model(model);
                     mathutil_mtxA_pop();
                 }
@@ -528,11 +538,11 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 flare_excess = beam_dir.z - 0.85f;
                 unit = 1.0f;
                 inv_flare_model_radius = unit / model->radius;
-                scratch_factor = 6.6666665f * flare_excess;
-                scratch_size = 1.5f * (beam_radius * (unit + 3.0e1f * scratch_factor));
-                if (test_sphere_in_frustum(&model->center, scratch_size) != 0) {
+                factor = 6.6666665f * flare_excess;
+                draw_size = 1.5f * (beam_radius * (unit + 3.0e1f * factor));
+                if (test_sphere_in_frustum(&model->center, draw_size) != 0) {
                     mathutil_mtxA_push();
-                    flare_alpha = 0.5f * scratch_factor * light->visibility;
+                    flare_alpha = 0.5f * factor * light->visibility;
                     objput_set_mul_color(light_color.x * flare_alpha, light_color.y * flare_alpha, light_color.z * flare_alpha, flare_alpha);
                     mathutil_mtxA_set_3x3_identity();
                     mathutil_mtxA_rotate_z((s16)(-roll_angle));
@@ -541,16 +551,14 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     distance = mathutil_sqrt(bg_common_vec_len_sq(&light_pos));
                     mathutil_mtxA_scale_uniform(1.0f / distance);
                     mathutil_mtxA_mult_right(mtx);
-                    mathutil_mtxA_scale_uniform(scratch_size * inv_flare_model_radius);
+                    mathutil_mtxA_scale_uniform(draw_size * inv_flare_model_radius);
                     objput_queue_model(model);
                     mathutil_mtxA_pop();
                 }
             }
         }
-        scratch_value = 1.0f;
-        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
-        scratch_value = 0.0f;
-        objput_set_add_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+        objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         objput_set_z_mode(1, 3, 1);
     }
 }
@@ -569,9 +577,7 @@ void bg_noise_update(void) {
     }
 }
 
-extern void bg_noise_setup_tev();
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -583,32 +589,12 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
 
 
-typedef struct {
-    s32 tev_stage;
-    s32 tex_coord;
-    s32 tex_mtx;
-    s32 tex_map;
-    s32 ind_stage;
-    s32 post_mtx;
-    s32 av_ind_mtx;
-    s32 ind_mtx;
-    s32 cleared_20;
-    s32 copied_24;
-    s32 copied_28;
-} BgTexState;
-
-typedef struct {
-    u8 pad_0[0xC];
-    BgTexState state;
-} BgMaterialCall;
 
 void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 mtx[2][3];
@@ -617,10 +603,10 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 v;
 
     s = obj->state;
-    gx_cache_load_tex_obj(((AvModel *)effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
+    gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
     scale = 2.0f * bg_noise_level;
-    v = (((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0));
+    v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -662,12 +648,9 @@ void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
             flare->count[i] = (s32)count;
             offset = flare->offsets[i];
             model = flare->object->models->lods->model;
-            j = flare->count[i];
-            while (j > 0) {
-                mathutil_mtxA_from_rotate_z(((4.0f * j) / flare->count[i] * 65536.0f));
+            for (j = flare->count[i]; j > 0; j--, offset++) {
+                mathutil_mtxA_from_rotate_z((4.0f * j) / flare->count[i] * 65536.0f);
                 mathutil_mtxA_tf_vec_xyz(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
-                j--;
-                offset++;
             }
         }
     }
@@ -684,28 +667,24 @@ void sun_flare_exit(CourseFlare *flare) {
     }
 }
 
-typedef void (*OrdTblCallback)(void *);
 
-typedef struct OrdTblCallbackNode {
-    u8 pad0[4];
-    OrdTblCallback callback;
-    void *context;
-} OrdTblCallbackNode;
+typedef struct CourseFlareNode {
+    OrdTblNode node;
+    CourseFlare *flare;
+} CourseFlareNode;
 
-extern OrdTblCallbackNode *ord_tbl_alloc_node(s32 size);
-extern void ord_tbl_insert_node(void *tblEntry, OrdTblCallbackNode *newNode);
 
 void sun_flare_draw(CourseFlare *flare) {
     void *value;
-    OrdTblCallbackNode *object;
+    CourseFlareNode *object;
 
     if (flare->object != NULL) {
         value = ord_tbl_get_entry(0);
-        object = ord_tbl_alloc_node(sizeof(OrdTblCallbackNode));
+        object = ord_tbl_alloc_node(sizeof(CourseFlareNode));
         if (object != 0) {
-            object->callback = sun_flare_draw_node;
-            object->context = flare;
-            ord_tbl_insert_node(value, object);
+            object->node.drawFunc = sun_flare_draw_node;
+            object->flare = flare;
+            ord_tbl_insert_node(value, &object->node);
         }
     }
 }
@@ -722,11 +701,14 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 
 
-void sun_flare_draw_node(void *ord_node) {
+void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 zero;
     f32 unit;
     f32 view_z;
-    f32 scratch_value;
+    f32 point_visibility;
+    f32 ray_level;
+    f32 halo_level;
+    f32 halo_scale;
     f32 inv_z;
     f32 proj_y;
     f32 proj_x;
@@ -789,7 +771,7 @@ void sun_flare_draw_node(void *ord_node) {
 
     view = camera_get_current_view();
     get_perspective(&fovy, &aspect, &near_z, &far_z);
-    flare = ((OrdTblCallbackNode *)ord_node)->context;
+    flare = ((CourseFlareNode *)ord_node)->flare;
     object = flare->object;
     sun_model = object->models->lods->model;
     mathutil_mtxA_from_mtxB();
@@ -801,15 +783,15 @@ void sun_flare_draw_node(void *ord_node) {
     mathutil_mtxA_translate(&sun_model->center);
     zero = 0.0f;
     objput_set_add_color(zero, zero, zero, zero);
-    GXGetProjectionv((f32 *)proj_params);
+    GXGetProjectionv(proj_params);
     unit = 1.0f;
     inv_proj_y = unit / proj_params[3];
     view_z = mathutilData->mtxA[2][3];
     psvec_set(&view_pos, view_z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (!(view_z >= -near_z)) {
         inv_z = unit / view_z;
-        proj_y = (view_pos.y * proj_params[3]);
-        proj_x = (inv_z * (view_pos.x * proj_params[1]));
+        proj_y = view_pos.y * proj_params[3];
+        proj_x = inv_z * (view_pos.x * proj_params[1]);
         node = &flare->peek[view].node;
         screen_x = proj_params[2] + proj_x;
         screen_y = proj_params[4] + inv_z * proj_y;
@@ -820,16 +802,13 @@ void sun_flare_draw_node(void *ord_node) {
         for (remaining = flare->count[view]; remaining > 0; remaining--) {
             if (peek_point->depth > sun_depth) {
                 prev_vis = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis + scratch_value * (flare->target[view] - prev_vis);
+                *vis = prev_vis + 0.5f * (flare->target[view] - prev_vis);
             } else if (peek_point->alpha == 255) {
                 prev_vis_opaque = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis_opaque + scratch_value * (-0.1f - prev_vis_opaque);
+                *vis = prev_vis_opaque + 0.5f * (-0.1f - prev_vis_opaque);
             } else {
                 prev_vis_hidden = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis_hidden + scratch_value * (-0.1f - prev_vis_hidden);
+                *vis = prev_vis_hidden + 0.5f * (-0.1f - prev_vis_hidden);
             }
             vis++;
             peek_point++;
@@ -862,10 +841,10 @@ void sun_flare_draw_node(void *ord_node) {
         count_scale = flare->count[view];
         min_visibility = visibility_sum;
         for (sample = count_scale; sample > 0; sample--) {
-            scratch_value = *vis_ptr;
-            if (scratch_value < min_visibility) {
+            point_visibility = *vis_ptr;
+            if (point_visibility < min_visibility) {
             } else {
-                visibility_sum += scratch_value;
+                visibility_sum += point_visibility;
             }
             vis_ptr++;
         }
@@ -887,10 +866,9 @@ void sun_flare_draw_node(void *ord_node) {
         }
         ray_dim = 1.0f - 0.7f * intensity_clamped;
         objput_set_z_mode(1, 3, 0);
-        scratch_value = 8192.0f;
         angle_base = 24576.0f;
         ray_model = flare->model;
-        angle = (angle_base + scratch_value * (0.7f * screen_x + screen_y));
+        angle = angle_base + 8192.0f * (0.7f * screen_x + screen_y);
         mathutil_mtxA_push();
         ray_count = flare->count[view];
         angle_acc = ray_count << 16;
@@ -901,15 +879,14 @@ void sun_flare_draw_node(void *ord_node) {
                 mathutil_mtxA_translate(offsets);
                 angle_offset = angle_acc / flare->count[view];
                 mathutil_mtxA_rotate_z((s32)(angle + angle_offset));
-                scratch_value = ray_dim * (vis_value * (8.0f / flare->count[view]));
-                objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+                ray_level = ray_dim * (vis_value * (8.0f / flare->count[view]));
+                objput_set_mul_color(ray_level, ray_level, ray_level, 1.0f);
                 size_base = 0.2f;
                 size = size_base * (1.0f + vis_value);
-                scratch_value = (inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale);
-                mathutil_mtxA_scale_uniform(scratch_value);
+                mathutil_mtxA_scale_uniform((inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale));
                 gx_cache_set_alpha_update(0);
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model_immediate((void *)ray_model);
+                objput_draw_model_immediate(ray_model);
                 gx_cache_set_alpha_update(1);
                 mathutil_mtxA_pop();
             }
@@ -919,32 +896,29 @@ void sun_flare_draw_node(void *ord_node) {
             offsets++;
         }
         mathutil_mtxA_pop();
-        scratch_value = 1.0f;
-        objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         objput_set_z_mode(1, 3, 1);
-        scratch_value = 0.5f * screen_y;
         halo_angle_range = 4096.0f;
         halo_angle_base = 24576.0f;
         halo_model = flare->model;
-        halo_angle = (halo_angle_base + halo_angle_range * (screen_x + scratch_value));
+        halo_angle = halo_angle_base + halo_angle_range * (screen_x + (0.5f * screen_y));
         if (intensity > 0.0f) {
             objput_set_z_mode(1, 3, 0);
             mathutil_mtxA_rotate_z((s16)halo_angle);
             max_intensity = 1.0f;
-            scratch_value = intensity;
-            if (intensity > max_intensity) scratch_value = max_intensity;
-            objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
+            halo_level = intensity;
+            if (intensity > max_intensity) halo_level = max_intensity;
+            objput_set_mul_color(halo_level, halo_level, halo_level, 1.0f);
             halo_size = 4.0f;
-            scratch_value = halo_size * -view_pos.z;
-            scratch_value *= inv_proj_y;
-            scratch_value /= (halo_model->radius * near_scale);
-            mathutil_mtxA_scale_uniform(scratch_value);
+            halo_scale = halo_size * -view_pos.z;
+            halo_scale *= inv_proj_y;
+            halo_scale /= halo_model->radius * near_scale;
+            mathutil_mtxA_scale_uniform(halo_scale);
             gx_cache_set_alpha_update(0);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate((void *)halo_model);
+            objput_draw_model_immediate(halo_model);
             gx_cache_set_alpha_update(1);
-            scratch_value = 1.0f;
-            objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
+            objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
             objput_set_z_mode(1, 3, 1);
         }
         mathutil_mtxA_pop();
@@ -956,9 +930,8 @@ void starter_init(void) {
 }
 
 #include "mathutil_lc.h"
-extern void bg_noise_setup_tev();
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -970,8 +943,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1095,9 +1066,8 @@ void starter_calc_path(int index, int use_matrix) {
     camera_reset_viewport(id);
 }
 
-extern void bg_noise_setup_tev();
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -1109,8 +1079,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1130,7 +1098,7 @@ extern void starter_compo_read_done_callback(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
-void Starter(void *countdown, f32 unused_value) {
+void Starter(void *countdown) {
     StarterRecord *rec;
     s32 view_count;
     s32 j;
@@ -1220,7 +1188,6 @@ void Starter(void *countdown, f32 unused_value) {
 #include "dolphin/types.h"
 #include "dolphin/GXVert.h"
 
-typedef struct { f32 x, y, z; } Vec;
 
 #include "game/game_main.h"
 
@@ -1231,7 +1198,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
-    Vec pos;            /* 0x00 (0) */
+    Vec3 pos;            /* 0x00 (0) */
     u8 pad_0C[0x3C];
     u8 mtx[0x30];       /* 0x48 (72) */
     f32 angle;          /* 0x78 (120) */
@@ -1249,15 +1216,15 @@ enum {
     STARTER_PASS_CENTER
 };
 
-void StarterDisp(void) {
-    Vec *vertices;
+void StarterDisp(void *context) {
+    Vec3 *vertices;
     StarterBoxFace *face;
     AvModelArchive **models;
     StarterState *state;
     s32 is_four_view;
     s32 pass;
     s32 i;
-    Vec loc[4];
+    Vec3 loc[4];
 
     state = (StarterState *)((u8 *)starter_states + camera_get_current_view() * 136);
     is_four_view = 0;
@@ -1281,7 +1248,7 @@ void StarterDisp(void) {
     gx_cache_set_cull_mode(1);
     for (i = 0; i < 6; i++) {
         face = &starter_box_faces[i];
-        vertices = (Vec *)starter_box_vertices;
+        vertices = (Vec3 *)starter_box_vertices;
         loc[0] = vertices[face->vtx[0]];
         loc[1] = vertices[face->vtx[1]];
         loc[2] = vertices[face->vtx[2]];
@@ -1337,7 +1304,7 @@ void StarterDisp(void) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
@@ -1345,11 +1312,11 @@ void StarterDisp(void) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
         } else if (pass == STARTER_PASS_MIRRORED) {
@@ -1357,7 +1324,7 @@ void StarterDisp(void) {
             mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
@@ -1386,9 +1353,8 @@ void start_gate_init(void) {
 void start_gate_update(void) {
 }
 
-extern void bg_noise_setup_tev();
-extern void *ord_tbl_get_entry(s32 index);
-extern void sun_flare_draw_node(void *);
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
 #ifdef __MWERKS__
@@ -1400,8 +1366,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1429,7 +1393,7 @@ void start_gate_update_view(void) {
     f32 slow_speed;
     f32 normal_speed;
     car = camera_get_current_view_car();
-    gate = (StartGateState *)&start_gate_state;
+    gate = &start_gate_state;
     panel1 = gate->panel1_object;
     if (panel1 != 0) {
         if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
@@ -1461,11 +1425,8 @@ void start_gate_update_view(void) {
         else
             source = scene_models[SCENE_MODELS_RACE]->entries[11].model;
         tex_objs = source->textureObjects;
-        i = 0;
-        while (i < model->textureCount) {
+        for (i = 0; i < model->textureCount; texture++, i++) {
             if (texture->replaceable == 1) texture->object = tex_objs;
-            texture++;
-            i++;
         }
     }
     frame_object = start_gate_state.frame_object;
@@ -1484,11 +1445,8 @@ void start_gate_update_view(void) {
         } else index = lap_entries.a[9];
         source = scene_models[SCENE_MODELS_RACE]->entries[index].model;
         tex_objs = source->textureObjects;
-        tex_index = 0;
-        while (tex_index < frame_model->textureCount) {
+        for (tex_index = 0; tex_index < frame_model->textureCount; frame_texture++, tex_index++) {
             if (frame_texture->replaceable == 1) frame_texture->object = tex_objs;
-            frame_texture++;
-            tex_index++;
         }
     }
     panel2 = start_gate_state.panel2_object;
@@ -1544,14 +1502,14 @@ void rain_init_view(RainWork *rain, s32 view) {
 
 #include "game/vec3.h"
 
-extern void camera_get_view_interest(u8, void *);
-extern void camera_get_view_up(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
     camera_get_view_pos(view, pos);
     camera_get_view_interest(view, dir);
     camera_get_view_up(view, up);
-    if ((s8)camera_get_mode() == 9) {
+    if (camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;
@@ -1565,8 +1523,8 @@ void rain_get_view_axes(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
 #include "game/rand.h"
 
 extern u32 game_rand_seed;
-extern void camera_get_view_prev_pos(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
@@ -1613,10 +1571,10 @@ void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, 
 #include "psvec.h"
 
 extern u32 game_rand_seed;
-extern void camera_get_view_interest(u8, void *);
-extern void camera_get_view_up(u8, void *);
-extern void camera_get_view_prev_pos(u8, void *);
-extern s32 camera_get_mode(void);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern s8 camera_get_mode(void);
 extern void mathutil_vec_set_len(void *, void *, f32);
 extern s32 camera_is_view_driving(u8);
 
@@ -1626,7 +1584,7 @@ static inline void rain_get_view_axes_inline(u32 id, Vec3 *pos, Vec3 *up, Vec3 *
     camera_get_view_pos(id, pos);
     camera_get_view_interest(id, dir);
     camera_get_view_up(id, up);
-    if ((s8)camera_get_mode() == 9) {
+    if (camera_get_mode() == 9) {
         up->x = 0.0f;
         up->y = 1.0f;
         up->z = 0.0f;
@@ -1762,6 +1720,16 @@ extern void *load_get_start_addr(void *);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
+/* local views of the two models this function reads from the common model list (scene_models[2]): a texture
+ * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
+
+typedef struct {
+    u8 pad_0[0x18];
+    u16 textureCount;
+    u8 pad_1A[0x26];
+    AvTexture textures[1];
+} StarterCompoModel;
+
 
 void starter_load_compo(void) {
     char name[0x80];
@@ -1842,15 +1810,15 @@ void starter_free_compo(void) {
     }
 
     data = starter_compo_images;
-    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a5));
-    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a6));
+    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a5));
+    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a9));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a9));
 
     starter_compo_jpeg_work = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8ab));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8ab));
     starter_compo_jpeg = 0;
     load_cancel_all();
 
@@ -1878,9 +1846,6 @@ s32 starter_compo_decode_thread(void) {
 }
 
 extern s32 starter_compo_decode_thread(void);
-extern s32 OSIsThreadTerminated(void *thread);
-extern BOOL OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 priority, u16 attr);
-extern s32 OSResumeThread(void *thread);
 
 void starter_compo_read_done_callback(void) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {

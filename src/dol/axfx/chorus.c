@@ -139,9 +139,9 @@ save_state:
    11 would give the seven); this keeps that. A carry out of the position moves the source ring on by one sample; do_src2 moves it
    by one more for every output (pitch 1.0 to 2.0). */
 static void host_resample(void *info, s32 whole) {
-    AXFX_CHORUS *c = (AXFX_CHORUS *)((u8 *)info - offsetof(AXFX_CHORUS, srcDest));
-    const s32 *ring = (const s32 *)c->srcSmpBase;
-    s32 *out = (s32 *)c->srcDest;
+    AXFX_CHORUS *c = (info - offsetof(AXFX_CHORUS, srcDest));
+    const s32 *ring = c->srcSmpBase;
+    s32 *out = c->srcDest;
     s32 *last = c->srcOld;
     f32 oldest_sample = last[0], older_sample = last[1], newer_sample = last[2], newest_sample = ring[c->srcPosHi];
     s32 i;

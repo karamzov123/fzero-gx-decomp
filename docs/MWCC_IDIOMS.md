@@ -1627,7 +1627,7 @@ MWCC does not expand a function declared `inline` that exceeds `inline_max_size`
 lifts both limits for every `inline` function defined after it: mpvabdec.c's single pragma gives the same 4390-instruction
 MPVABDEC_NintraBlock and MPVABDEC_IntraBlockDc11 as the earlier pair of 100000 limits, 0 differing lines. It must stay on to
 the end of the file (a reset before Dc11 gives 7870 lines). It explains the mechanism only: no reference decompilation
-uses it. It is a marked stand-in.
+uses it. mpvabdec.c no longer does: the MPV library is built with the top-down inliner (docs/CRI_COMPILER.md).
 
 ### A volatile local is the only forced reload of a converted value (sound.c fn_1_A2A70)
 
@@ -1690,3 +1690,11 @@ Five wrapper devices fell in one session to products of ordinary choices, after 
 propagated and the parameter's register is used. `sels_load_player_robs` needed the surviving copy: the earlier source got it by
 assigning an unrelated argument to the parameter afterwards, and the real cause was only `s32 priority` in the
 prototype. When retail copies a parameter that is never changed, try the other signedness before anything else.
+
+### Before a register search, compile the donor (2026-12-24)
+
+When another project has the same library file in plain C, compile its text with our compiler against our retail object first,
+even if its game used another compiler. The two ADX stereo decoders sat at 117 and 139 words through thousands of forms and
+needed devices; a donor's plain source gave 6 and 7 at once, and the words left named the real cause. Look at what the
+shape does, write it in our own terms, and credit the project. The same day the debug SDK (doldecomp/dolsdk2001, dolsdk2004)
+explained filler locals: a frame slot nobody reads is often a flag that only an `ASSERT` used (`err_flag`, `rc`, `enabled`).

@@ -5,17 +5,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 
-typedef struct {
-    u8 kind;
-    u8 color_code;
-    u8 flags;
-    u8 pad_3;
-    s16 x;
-    s16 y;
-    s16 cursor_x;
-    u8 pad_A[2];
-    char *name;
-} PrintEntry;
+#include "game/main_rel/print_types.h"
 
 #include "game/font_info.h"
 #include "font_color.h"
@@ -162,11 +152,11 @@ struct PrintEntryPos {
 
 void debug_print_set_pos_in_cells(u32 col, u32 row) {
     u8 flags;
-    flags = (*((struct PrintEntryPos *)&debug_print_entry)).flags;
-    (*((struct PrintEntryPos *)&debug_print_entry)).x = col;
-    (*((struct PrintEntryPos *)&debug_print_entry)).y = row;
-    (*((struct PrintEntryPos *)&debug_print_entry)).cursor_x = 0;
-    (*((struct PrintEntryPos *)&debug_print_entry)).flags = (flags & 0xFFFFFFFD);
+    flags = (*(&debug_print_entry)).flags;
+    (*(&debug_print_entry)).x = col;
+    (*(&debug_print_entry)).y = row;
+    (*(&debug_print_entry)).cursor_x = 0;
+    (*(&debug_print_entry)).flags = (flags & 0xFFFFFFFD);
 }
 
 // Set the two values and mark the shared state as ready.
@@ -177,7 +167,7 @@ void debug_print_set_pos(u16 x, u16 y) {
     debug_print_entry.x = x;
     debug_print_entry.y = y;
     debug_print_entry.cursor_x = 0;
-    debug_print_entry.flags = flags | 2;
+    debug_print_entry.flags |= 2;
 }
 
 

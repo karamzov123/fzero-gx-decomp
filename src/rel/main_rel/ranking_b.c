@@ -20,9 +20,6 @@ extern void alloc_recreate_main_heap(void);
 #include "rel/main_rel/ranking_api.h"
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
-extern void LGStopForceEffect();
-extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
@@ -81,7 +78,7 @@ f32 StaffRollInit(u32 style, u32 roll_index, f32 speed) {
     return speed;
 }
 
-void StaffRollMain(void) {
+void StaffRollMain(void *context) {
     u8 index;
 
     if (staff_roll_finished == 0) {
@@ -103,7 +100,7 @@ void StaffRollMain(void) {
     }
 }
 
-void StaffRollDisp(void) {
+void StaffRollDisp(void *context) {
     s8 style;
     u32 is_active;
     style = staff_roll_style;
@@ -138,9 +135,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
-extern void LGStopForceEffect();
-extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
@@ -301,9 +295,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
-extern void LGStopForceEffect();
-extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);

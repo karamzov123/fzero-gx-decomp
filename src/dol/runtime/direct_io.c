@@ -70,7 +70,7 @@ size_t __fread(void *buffer, size_t size, size_t count, FILE *file) {
         }
     }
 
-    read_ptr = (u8 *)buffer;
+    read_ptr = buffer;
     bytes_read = 0;
 
     if (bytes_to_go && file->state.io_state >= 3) {
@@ -227,7 +227,7 @@ size_t __fwrite(const void *buffer, size_t size, size_t count, FILE *file) {
             }
 
             if (file->mode.bits.buffer_mode == 1 && num_bytes) {
-                if ((newline = (u8 *)__memrchr(write_ptr, '\n', num_bytes)) != 0) {
+                if ((newline = __memrchr(write_ptr, '\n', num_bytes)) != 0) {
                     num_bytes = newline + 1 - write_ptr;
                 }
             }

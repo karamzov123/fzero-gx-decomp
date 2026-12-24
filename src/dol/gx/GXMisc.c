@@ -14,9 +14,6 @@ GXBool gx_draw_done_flag;
 GXDrawDoneCallback gx_draw_done_callback;
 GXDrawSyncCallback gx_draw_sync_callback;
 
-void OSSleepThread(OSThreadQueue *queue);
-void OSWakeupThread(OSThreadQueue *queue);
-void OSInitThreadQueue(OSThreadQueue *queue);
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void GXTokenInterruptHandler(s16 interrupt, OSContext *context);
 void GXFinishInterruptHandler(s16 interrupt, OSContext *context);

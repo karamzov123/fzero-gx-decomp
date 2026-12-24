@@ -15,7 +15,7 @@ extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *ta
 FixCamera fix_camera_pose;
 
 s32 bg_for_register_entry(s32 type, CourseObject *data) {
-    BgForWork *work = (BgForWork *)current_background.work;
+    BgForWork *work = current_background.work;
 
     switch (type) {
     case 0:
@@ -73,7 +73,8 @@ void fix_camera_init(FixCamera *camera, f32 aspect) {
     camera->far = 90000.0f;
 }
 
-void FixCameraExec(FixCamera *camera) {
+void FixCameraExec(void *context) {
+    FixCamera *camera = context;
     mathutil_mtxA_push();
     camera->prevPos = camera->pos;
     mathutil_mtx_copy(camera->viewMtx, camera->prevViewMtx);

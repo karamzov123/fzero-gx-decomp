@@ -1,6 +1,6 @@
-#include "minmax.h"
+#include "game/vec3.h"
 #include "types.h"
-#include "rel/story/story_trigger.h"
+#include "game/story/story_mode_types.h"
 #include "game/race_state.h"
 #include "game/game_progress.h"
 #include "game/pad_state.h"
@@ -43,23 +43,8 @@
 #include "game/car_id.h"
 
 
-/* one chapter of the story mode (0x84 bytes, .rodata 0) */
-/* the Japanese version has no translated texts */
-#define STORY_LANGUAGES VERSION_SELECT(5, 5, 1)
 #define STORY_LANGUAGE VERSION_SELECT(main_language, main_language, 0)
 
-typedef struct StoryChapter {
-    u8 id;
-    s8 course;
-    u8 unread_byte_02;
-    u8 unread_byte_03;
-    char *title[STORY_LANGUAGES];
-    char *movie[2];
-    StoryTrigger *triggers[4];
-    char *course_name;
-    char *mission[STORY_LANGUAGES][3];
-    char *story[STORY_LANGUAGES];
-} StoryChapter;
 
 /* the story progress in main_rel (story_progress) */
 
@@ -73,20 +58,8 @@ typedef struct StoryChapter {
 
 
 
-/* scenario state for the trigger functions (.bss 0x48) */
-typedef struct StoryContext {
-    u32 done[0x80];
-    s32 timers[8];
-    s32 counters[8];
-    u32 flags240;
-    u32 flags244;
-    s16 difficulty;
-    u32 unused_word;
-} StoryContext;
 
-typedef struct Vec {
-    f32 x, y, z;
-} Vec;
+
 
 
 
@@ -111,11 +84,12 @@ extern u32 hud_flags[4];
 #include "game/game_main.h"
 
 #include "game/mode.h"
+#include "minmax.h"
 
 
 
 
-extern void mathutil_mtxA_from_view_look_at_roll(Vec *, Vec *, s16);
+extern void mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
 extern void av_material_set_light_mask(u32);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
@@ -147,7 +121,7 @@ extern void load_free_all_slots(void);
 extern void bitmap_preload(u32);
 extern s32 som_is_thread_running(void);
 extern void light_init_buf(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
 extern void reset_exec(void);
@@ -155,7 +129,7 @@ extern void ghost_set_story_ghost(s32);
 
 void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *race);
 void Scenario_Main(StoryContext *context);
-void Scenario_Disp(void);
+void Scenario_Disp(void *context);
 void story_mode_main(void);
 void story_mode_draw(void);
 void story_mode_submode_init(void);
@@ -201,17 +175,17 @@ void story_mode_gameover_exit(void);
 void story_mode_game_set_steps(RaceState *race);
 s32 story_mode_game_setup(RaceState *race);
 s32 story_mode_game_race_start_init(RaceState *race);
-s32 story_mode_game_race_start_main(void);
-s32 story_mode_game_update(u32 *race);
-s32 story_mode_game_check_result(void);
+s32 story_mode_game_race_start_main(RaceState *race);
+s32 story_mode_game_update(RaceState *race);
+s32 story_mode_game_check_result(RaceState *race);
 s32 story_mode_game_fail_result_main(RaceState *race);
 s32 story_mode_game_pause(void);
-s32 story_mode_game_race_result_main(void);
+s32 story_mode_game_race_result_main(RaceState *race);
 s32 story_mode_game_exit(void);
 void story_mode_disp_chapter_select(void);
 void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f32 x, f32 y);
 void story_mode_disp_mission(void);
-void disp_pause_menu(s32 *timer);
+void disp_pause_menu(void *context);
 void story_mode_remove_scenario_events(void);
 void story_mode_wait_for_loads(void);
 void story_mode_free_stream_buffer(uintptr_t *handle);
@@ -4439,7 +4413,7 @@ void _prolog(void) {
     }
     story_mode_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     light_init_buf(story_mode_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, story_mode_light_buffer, 2);
+    event_set("LightMain", LightMain, story_mode_light_buffer, 2);
     rel_loader_mode_main = story_mode_main;
     rel_loader_mode_draw = story_mode_draw;
     rel_loader_submode_init = story_mode_submode_init;
@@ -4466,7 +4440,7 @@ void story_mode_draw(void) {
     }
     timer_set_main_events_done();
     event_set_manager(story_mode_draw_event_manager);
-    if ((s8)camera_get_mode() == -1) {
+    if (camera_get_mode() == -1) {
         event_exec();
     } else {
         camera_setup_view(0);
@@ -4843,14 +4817,6 @@ void story_mode_opening_exit(void) {
 /* fzgx:end story_mode_opening_exit */
 
 /* fzgx:begin story_mode_mission_init */
-typedef struct CarLoadEntry {
-    u8 pad_0[2];
-    s16 car;
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[0x17];
-} CarLoadEntry;
-
 void story_mode_mission_init(void) {
     CarLoadEntry load_entry;
     s32 n;
@@ -5339,8 +5305,8 @@ void story_mode_gameover_exit(void) {
 void story_mode_game_set_steps(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
-    race->race_start_init = (GameStepFn)story_mode_game_race_start_init;
-    race->race_setup = (GameStepFn)story_mode_game_setup;
+    race->race_start_init = story_mode_game_race_start_init;
+    race->race_setup = story_mode_game_setup;
     race->flags |= 0x100000;
     if (story_mode_first_race_start != 0) {
         story_mode_first_race_start = 0;
@@ -5364,13 +5330,13 @@ s32 story_mode_game_setup(RaceState *race) {
 s32 story_mode_game_race_start_init(RaceState *race) {
     story_mode_quit_request = 0;
     story_mode_scenario_ended = 0;
-    race->race_update = (GameStepFn)story_mode_game_update;
-    race->race_update_paused = (s32 (*)(void))story_mode_game_pause;
-    race->race_start_main = (GameStepFn)story_mode_game_race_start_main;
-    race->fail_result_main = (GameStepFn)story_mode_game_fail_result_main;
-    race->race_result_main = (GameStepFn)story_mode_game_race_result_main;
-    race->check_race_end = (GameModeFn)story_mode_game_check_result;
-    race->race_exit = (u32 (*)())story_mode_game_exit;
+    race->race_update = story_mode_game_update;
+    race->race_update_paused = story_mode_game_pause;
+    race->race_start_main = story_mode_game_race_start_main;
+    race->fail_result_main = story_mode_game_fail_result_main;
+    race->race_result_main = story_mode_game_race_result_main;
+    race->check_race_end = story_mode_game_check_result;
+    race->race_exit = story_mode_game_exit;
     camera_set_type(0, 0);
     race->flags |= 8;
     story_mode_remove_scenario_events();
@@ -5382,7 +5348,7 @@ s32 story_mode_game_race_start_init(RaceState *race) {
     event_set_manager(story_mode_main_event_manager);
     story_mode_scenario_main_event = event_set("Scenario_Main", (TaskCallback)Scenario_Main, &story_mode_scenario_context, 1);
     event_set_manager(story_mode_draw_event_manager);
-    story_mode_scenario_disp_event = event_set("Scenario_Disp", (TaskCallback)Scenario_Disp, &story_mode_scenario_context, 1);
+    story_mode_scenario_disp_event = event_set("Scenario_Disp", Scenario_Disp, &story_mode_scenario_context, 1);
     event_set_manager(story_mode_draw_event_manager);
     story_mode_wait_timer = 420;
     return 0;
@@ -5390,16 +5356,16 @@ s32 story_mode_game_race_start_init(RaceState *race) {
 /* fzgx:end story_mode_game_race_start_init */
 
 /* fzgx:begin story_mode_game_race_start_main */
-s32 story_mode_game_race_start_main(void) {
+s32 story_mode_game_race_start_main(RaceState *race) {
     return 0;
 }
 /* fzgx:end story_mode_game_race_start_main */
 
 /* fzgx:begin story_mode_game_update */
-s32 story_mode_game_update(u32 *race) {
+s32 story_mode_game_update(RaceState *race) {
     s32 ret = 0;
 
-    story_mode_race_flags = *race;
+    story_mode_race_flags = race->flags;
     story_mode_is_paused = story_mode_race_flags & 2;
     if (story_mode_quit_request != 0) {
         ret = 2;
@@ -5409,7 +5375,7 @@ s32 story_mode_game_update(u32 *race) {
 /* fzgx:end story_mode_game_update */
 
 /* fzgx:begin story_mode_game_check_result */
-s32 story_mode_game_check_result(void) {
+s32 story_mode_game_check_result(RaceState *race) {
     if (story_mode_scenario_context.flags244 & 0x80000000) {
         return 1;
     }
@@ -5436,7 +5402,7 @@ s32 story_mode_game_pause(void) {
     switch (state[0]) {
     case 1:
         event_set_manager(story_mode_draw_event_manager);
-        story_mode_pause_menu_event = event_set("disp_pause_menu", (TaskCallback)disp_pause_menu, &story_mode_pause_menu_timer, 5);
+        story_mode_pause_menu_event = event_set("disp_pause_menu", disp_pause_menu, &story_mode_pause_menu_timer, 5);
         story_mode_pause_menu_timer = 10;
         state[0] = 2;
         return 4;
@@ -5461,7 +5427,7 @@ s32 story_mode_game_pause(void) {
 /* fzgx:end story_mode_game_pause */
 
 /* fzgx:begin story_mode_game_race_result_main */
-s32 story_mode_game_race_result_main(void) {
+s32 story_mode_game_race_result_main(RaceState *race) {
     if (story_mode_scenario_ended == 0) {
         story_mode_scenario_ended = 1;
         story_mode_remove_scenario_events();
@@ -5483,8 +5449,8 @@ s32 story_mode_game_exit(void) {
  * frame here has the same 0x24 bytes; neither this function nor those two use unk_0 or unk_1C. */
 typedef struct ViewCamera {
     u32 unused_word;
-    Vec eye;
-    Vec at;
+    Vec3 eye;
+    Vec3 at;
     u32 unused_words[2];
 } ViewCamera;
 
@@ -5537,7 +5503,7 @@ void story_mode_disp_chapter_select(void) {
         break;
     }
     pkt1 = sprite_default_packet;
-    pkt1.image = 0x10000 - 17898;
+    pkt1.image = 0xBA16;
     pkt1.x = 167.0f;
     pkt1.y = 38.0f;
     pkt1.z = 90.0f;
@@ -5545,8 +5511,8 @@ void story_mode_disp_chapter_select(void) {
     SprToBuf(&pkt1);
     SelS_DispPolygonBG(NULL);
     {
-        Vec eye = {0.0f, 0.0f, -8.5f};
-        Vec at = {0.0f, 0.0f, 0.0f};
+        Vec3 eye = {0.0f, 0.0f, -8.5f};
+        Vec3 at = {0.0f, 0.0f, 0.0f};
 
         cam.eye = eye;
         cam.at = at;
@@ -5591,7 +5557,7 @@ void story_mode_disp_chapter_select(void) {
     {
         s32 courses[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
         u8 mtx[0x30];
-        Vec model_pos = {0.0f, 0.8f, 0.0f};
+        Vec3 model_pos = {0.0f, 0.8f, 0.0f};
 
         model_pos.x = 0.0f;
         model_pos.y = 0.8f;
@@ -5657,7 +5623,7 @@ void story_mode_disp_chapter_select(void) {
     }
     if (chapter > 0) {
         pkt3 = sprite_default_packet;
-        pkt3.image = 0x10000 - 17917;
+        pkt3.image = 0xBA03;
         pkt3.x = 40.0f;
         pkt3.y = 200.0f;
         pkt3.flags = 10;
@@ -5666,7 +5632,7 @@ void story_mode_disp_chapter_select(void) {
     }
     if (chapter < 9 && game_progress_is_chapter_owned(0, chapter + 1)) {
         pkt4 = sprite_default_packet;
-        pkt4.image = 0x10000 - 17917;
+        pkt4.image = 0xBA03;
         pkt4.x = 600.0f;
         pkt4.y = 200.0f;
         pkt4.flags = 10;
@@ -5679,7 +5645,7 @@ void story_mode_disp_chapter_select(void) {
 
         has_very_hard = game_progress_is_chapter_owned(2, chapter) ? 1 : 0;
         pkt5 = sprite_default_packet;
-        pkt5.image = 0x10000 - 17886;
+        pkt5.image = 0xBA22;
         pkt5.x = 320.0f;
         pkt5.y = 356.0f;
         pkt5.flags = 10;
@@ -5720,20 +5686,20 @@ void story_mode_disp_chapter_select(void) {
                 break;
             case 2:
                 if (!has_very_hard) {
-                    story_mode_disp_difficulty_button(0x10000 - 17897, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17896, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA17, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA18, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
                 } else {
-                    story_mode_disp_difficulty_button(0x10000 - 17897, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17896, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17895, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA17, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA18, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA19, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
                 }
                 pkt5 = sprite_default_packet;
                 pkt5.x = xs[has_very_hard][story_mode_progress->difficulty];
                 pkt5.y = 345.0f;
-                pkt5.z = pkt5.z - 0.003f;
+                pkt5.z -= 0.003f;
                 pkt5.flags = 10;
                 pkt5.alpha = 0.5f;
-                pkt5.image = 0x10000 - 17892;
+                pkt5.image = 0xBA1C;
                 pkt5.color.r = (40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
                 pkt5.color.g = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
                 pkt5.color.b = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
@@ -5782,10 +5748,10 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
         alpha = 0.5f;
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17887;
+    pkt.image = 0xBA21;
     pkt.x = x;
     pkt.y = y;
-    pkt.z = pkt.z - 0.002f;
+    pkt.z -= 0.002f;
     pkt.alpha = alpha;
     pkt.flags = 11;
     SprToBuf(&pkt);
@@ -5795,7 +5761,7 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
     pkt.image = image;
     pkt.x = x;
     pkt.y = y;
-    pkt.z = pkt.z - 0.004f;
+    pkt.z -= 0.004f;
     pkt.alpha = alpha;
     pkt.flags = 15;
     SprToBuf(&pkt);
@@ -5834,7 +5800,7 @@ void story_mode_disp_mission(void) {
 
     y = story_mode_mission_scroll_y <= 0 ? story_mode_mission_scroll_y + 233 : 233;
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17886;
+    pkt.image = 0xBA22;
     pkt.x = 320.0f;
     pkt.y = y;
     pkt.flags = 10;
@@ -5850,19 +5816,19 @@ void story_mode_disp_mission(void) {
     }
     pkt = sprite_default_packet;
     top = 16.0f + y;
-    pkt.image = 0x10000 - 17889;
+    pkt.image = 0xBA1F;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.01f;
+    pkt.z -= 0.01f;
     pkt.flags = 10;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17892;
+    pkt.image = 0xBA1C;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.03f;
+    pkt.z -= 0.03f;
     pkt.alpha = 0.5f;
-    pkt.image = 0x10000 - 17892;
+    pkt.image = 0xBA1C;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
     pkt.color.r = (40.0f + 40.0f * wave);
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
@@ -5872,10 +5838,10 @@ void story_mode_disp_mission(void) {
     pkt.color.b = (80.0f + 80.0f * wave);
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17894;
+    pkt.image = 0xBA1A;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.04f;
+    pkt.z -= 0.04f;
     pkt.scale_y = 1.1621622f;
     pkt.flags = 15;
     SprToBuf(&pkt);
@@ -5887,17 +5853,17 @@ void story_mode_disp_mission(void) {
     pkt.flags = 0x100007;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17903;
+    pkt.image = 0xBA11;
     pkt.x = 197.0f;
     pkt.y = y - 58.0f;
-    pkt.z = pkt.z - 0.01f;
+    pkt.z -= 0.01f;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17902;
+    pkt.image = 0xBA12;
     pkt.x = 372.0f;
     pkt.y = y - 58.0f;
-    pkt.z = pkt.z - 0.01f;
-    sprite_set_image_rect(&pkt, 0x10000 - 17902, story_mode_progress->chapter * 36, 0, 36, 24);
+    pkt.z -= 0.01f;
+    sprite_set_image_rect(&pkt, 0xBA12, story_mode_progress->chapter * 36, 0, 36, 24);
     SprToBuf(&pkt);
     font_reset();
     font_enable_shadow();
@@ -5925,7 +5891,8 @@ void story_mode_disp_mission(void) {
 /* fzgx:end story_mode_disp_mission */
 
 /* fzgx:begin disp_pause_menu */
-void disp_pause_menu(s32 *timer) {
+void disp_pause_menu(void *context) {
+    s32 *timer = context;
     f32 f;
     FontDrawPacket pkt;
     u8 *state;
@@ -5938,7 +5905,7 @@ void disp_pause_menu(s32 *timer) {
     if (*state == 3) {
         t = 1.0f - t;
     }
-    t = t * t;
+    t *= t;
     pkt = sprite_default_packet;
     pkt.x = 320.0f;
     pkt.y = 200.0f;
@@ -5996,7 +5963,7 @@ void disp_pause_menu(s32 *timer) {
     font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
     if (story_mode_progress->difficulty > 0) {
-        u32 images[3] = {0x10000 - 17897, 0x10000 - 17896, 0x10000 - 17895};
+        u32 images[3] = {0xBA17, 0xBA18, 0x10000 - 17895};
 #if VERSION == VERSION_PAL
         char *names[5][3] = {
             {"NORMAL", "HARD", "VERY HARD"},

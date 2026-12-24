@@ -44,15 +44,15 @@ f64 __kernel_sin(f64 x, f64 y, u32 mode) {
     z = value.d;
     x_squared = z * z;
     x_cubed = x_squared * z;
-    p = x_squared * ((x_squared * ((1.58969099521155e-10 * x_squared) + (-2.5050760253406863e-08))) + 2.7557313707070068e-06) + (-0.0001984126982985795);
+    p = x_squared * ((x_squared * ((1.58969099521155e-10 * x_squared) + (-2.5050760253406863e-08))) + 2.7557313707070068e-06) + -0.0001984126982985795;
     p = x_squared * p + 0.00833333333332249;
 
     if ((s32)mode == 0) {
-        p = x_cubed * (x_squared * p + (-0.16666666666666632)) + z;
+        p = x_cubed * (x_squared * p + -0.16666666666666632) + z;
         return p;
     } else {
         f64 t;
         t = x_cubed * p;
-        return z - ((x_squared * (0.5 * y - t) - y) - (-0.16666666666666632) * x_cubed);
+        return z - ((x_squared * (0.5 * y - t) - y) - -0.16666666666666632 * x_cubed);
     }
 }

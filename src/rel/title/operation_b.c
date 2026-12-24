@@ -37,32 +37,32 @@ s32 title_ranking_start_timer = 0;
 s32 title_ranking_frames_left = 0;
 s32 title_ranking_was_operated = 0;
 
-int title_ranking_race_update(void) {
+s32 title_ranking_race_update(RaceState *race) {
     return 0;
 }
 
-int title_ranking_race_check_end(void) {
+s32 title_ranking_race_check_end(RaceState *race) {
     return 0;
 }
 
-int title_ranking_race_update_paused(void) {
+s32 title_ranking_race_update_paused(void) {
     return 2;
 }
 
-s32 title_ranking_race_start(void) {
+s32 title_ranking_race_start(RaceState *race) {
     hud_hide_all();
     return 0;
 }
 
 void title_ranking_race_setup(RaceState *race) {
-    race->race_update = (GameStepFn)title_ranking_race_update;
-    race->race_update_paused = (s32 (*)(void))title_ranking_race_update_paused;
-    race->check_race_end = (GameModeFn)title_ranking_race_check_end;
-    race->race_start_init = (GameStepFn)title_ranking_race_start;
-    race->flags = race->flags | 513;
+    race->race_update = title_ranking_race_update;
+    race->race_update_paused = title_ranking_race_update_paused;
+    race->check_race_end = title_ranking_race_check_end;
+    race->race_start_init = title_ranking_race_start;
+    race->flags |= 513;
     race->flags = (race->flags | 0x200000) | 256;
-    race->flags = race->flags | 32768;
-    race->flags = race->flags | 0x1000000;
+    race->flags |= 32768;
+    race->flags |= 0x1000000;
     camera_set_type(1, 0);
 }
 

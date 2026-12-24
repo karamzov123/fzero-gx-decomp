@@ -16,4 +16,9 @@ typedef struct PADStatus {
     s8 err;
 } PADStatus;
 
+u32 PADRead(PADStatus *status);
+BOOL PADReset(u32 mask);
+BOOL PADRecalibrate(u32 mask);
+void PADClamp(PADStatus *status);
+
 #endif

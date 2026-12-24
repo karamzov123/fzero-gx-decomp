@@ -19,7 +19,7 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     u32 *alpha;
     u32 tevReg;
     if (stage == GX_TEVSTAGE0) {
-        color = ((u32 *)((u8 *)data + (uintptr_t) & ((struct GXTevData *)0)->TEVCOpTableST0) + mode);
+        color = ((u32 *)(data + (uintptr_t) & ((struct GXTevData *)0)->TEVCOpTableST0) + mode);
         alpha = ((u32 *)((u8 *)data + (uintptr_t) & ((struct GXTevData *)0)->TEVAOpTableST0) + mode);
     } else {
         color = ((u32 *)((u8 *)data + (uintptr_t) & ((struct GXTevData *)0)->TEVCOpTableST1) + mode);

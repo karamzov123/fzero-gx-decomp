@@ -25,9 +25,9 @@ u8 DSPInitCode[128] = {
 void __OSInitAudioSystem(void) {
     u32 start_tick;
     u16 dsp_status;
-    u32 padding;
-    memcpy((void *)((u8 *)OSGetArenaHi() - 128), (void *)FZGX_ADDR___OSAudioInitBuffer, 128);
-    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, (void *)DSPInitCode, 128);
+    u8 err_flag;
+    memcpy(((u8 *)OSGetArenaHi() - 128), (void *)FZGX_ADDR___OSAudioInitBuffer, 128);
+    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, DSPInitCode, 128);
     DCFlushRange((void *)FZGX_ADDR___OSAudioInitBuffer, 128);
     __DSPRegs[9] = 0x43;
     __DSPRegs[5] = 0x8AC;
@@ -58,21 +58,22 @@ void __OSInitAudioSystem(void) {
     while ((__DSPRegs[5]) & 0x400)
         ;
     __DSPRegs[5] &= ~4;
+    err_flag = 0;
     dsp_status = __DSPRegs[2];
     while (!(dsp_status & 0x8000))
         dsp_status = __DSPRegs[2];
-    (void)__DSPRegs[3];
-    /* WARNING: compiler-diff device, not original code: a dead compare. Retail has one more instruction here, the
-     * conversion of the mailbox halfword (`clrlwi r5, r0, 16`) whose result is not used. A discarded or unread 32-bit
-     * mail, an empty test and a test stored in a local (78 forms) do not give it. */
-    (void)(dsp_status != 0x8000);
+    /* The DSP program must answer with this message. The SDK's debug build asserts here (dolsdk2001 has the check, the flag
+     * and the text "DSP returns invalid message"); in the release only the conversion of the high half is left. */
+    if (((dsp_status << 16) | __DSPRegs[3]) != 0x80544348) { // fzgx-allow: A1 DSP mail value, not a pointer
+        err_flag = 1;
+    }
 
     __DSPRegs[5] |= 4;
     __DSPRegs[5] = 0x8AC;
     __DSPRegs[5] |= 1;
     while (__DSPRegs[5] & 1)
         ;
-    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, (void *)((u8 *)OSGetArenaHi() - 128), 128);
+    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, ((u8 *)OSGetArenaHi() - 128), 128);
 }
 
 void __OSStopAudioSystem(void) {

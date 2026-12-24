@@ -114,11 +114,8 @@ void __OSDoHotReset(s32 reset_code) {
 
 extern BOOL __PADDisableRecalibration(BOOL);
 extern OSSram *__OSLockSram(void);
-extern int OSEnableScheduler(void);
 extern void LCDisable(void);
-extern u32 OSDisableScheduler(void);
 extern BOOL __OSSyncSram(void);
-extern void OSCancelThread(OSThread *);
 extern void __OSReboot(u32, u32);
 extern void __OSStopAudioSystem(void);
 extern void __OSUnlockSram(u32);
@@ -137,10 +134,7 @@ static inline BOOL CallResetFunctions(BOOL final) {
         info = info->next;
     }
     err |= !__OSSyncSram();
-    if (err) {
-        return FALSE;
-    }
-    return TRUE;
+    return err ? FALSE : TRUE;
 }
 
 static inline void KillThreads(void) {
@@ -160,9 +154,8 @@ static inline void KillThreads(void) {
 }
 
 void OSResetSystem(int reset, u32 resetCode, int force_menu) {
-    /* STRIPPED-FUNCTION STAND-IN, not original code: 16 unread bytes for an SDK construct that is not
-     * recovered. The other SDK decomps pad this function the same way. */
-    u8 resetWork[16];
+    BOOL rc;
+    BOOL enabled;
     BOOL disableRecalibration;
     OSSram *sram;
     OSDisableScheduler();
@@ -177,14 +170,11 @@ void OSResetSystem(int reset, u32 resetCode, int force_menu) {
         __OSUnlockSram(1);
         while (!__OSSyncSram()) {}
     }
-    OSDisableInterrupts();
-    CallResetFunctions(1);
+    enabled = OSDisableInterrupts();
+    rc = CallResetFunctions(1);
     LCDisable();
     if (reset == 1) {
-        OSDisableInterrupts();
-        __VIRegs[1] = 0;
-        ICFlashInvalidate();
-        Reset(resetCode << 3);
+        __OSDoHotReset(resetCode);
     } else if (reset == 0) {
 #if VERSION == VERSION_PAL
         if ((*(u32 *)RESET_CACHED(0x30ec) = bootThisDol) != 0) {

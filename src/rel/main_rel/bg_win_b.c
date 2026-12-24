@@ -9,15 +9,7 @@ typedef struct {
     void **items;
 } ItemList;
 
-/* Button state of one controller (entries 0..3) or one recogniser input (16 entries). */
-typedef struct {
-    u8 press_gap_frames;
-    u8 held_frames;
-    u8 gap_frames;
-    u8 wait_frames;
-    u16 buttons;
-    u16 prev_buttons;
-} CmdCodePad;
+#include "game/main_rel/bg_win_b_types.h"
 
 
 extern void cmd_code_poll_pads(void);
@@ -91,10 +83,9 @@ s32 cmd_code_match(u32 *commands) {
     u32 *scan;
 
     pad_mask = 0;
-    scan = commands;
     held_buttons = 0;
     command_count = 0;
-    while (*scan != 0xFFFFFFFF) {
+    for (scan = commands; *scan != 0xFFFFFFFF; scan++, command_count++) {
         u32 event = *scan;
         if (pad_mask == 0) {
             pad_mask = (event & 0xf);
@@ -102,8 +93,6 @@ s32 cmd_code_match(u32 *commands) {
         if ((event >> 24) == 2) {
             held_buttons = ((u16)held_buttons | (u16)(event >> 4));
         }
-        scan++;
-        command_count++;
     }
     if (command_count == 0) {
         return 0;
@@ -138,13 +127,10 @@ u32 cmd_code_find_match(void) {
     u32 index;
 
     offset = 0;
-    index = 0;
-    while (index < cmd_code_list->count) {
+    for (index = 0; index < cmd_code_list->count; offset += 4, index++) {
         if (cmd_code_match(cmd_code_list->items[offset >> 2]) != 0) {
             return index & 0xffff;
         }
-        offset += 4;
-        index++;
     }
     return 0xffff;
 }

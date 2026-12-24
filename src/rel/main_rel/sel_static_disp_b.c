@@ -18,11 +18,7 @@
 #include "dolphin/types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
-#define result_list_order result_list_order_header_decl
-#define result_draw_funcs result_draw_funcs_header_decl
 #include "rel/main_rel/sel_static_disp.h"
-#undef result_list_order
-#undef result_draw_funcs
 #include "game/vec3.h"
 #include "font.h"
 /* TU2b (sel_static_disp mode state) globals read here */
@@ -110,206 +106,69 @@ typedef struct ResultWindowArgs {
 
 
 /* result_draw_list */
-typedef struct {
-    s32 top;          /* 0x00 */
-    s32 row_height;          /* 0x04 */
-    s32 rows_above;      /* 0x08 */
-    s32 rows_below;      /* 0x0C */
-    s32 up_arrow_offset;     /* 0x10 */
-    s32 down_arrow_offset;     /* 0x14 */
-    f32 scroll;     /* 0x18 */
-    f32 scroll_target;     /* 0x1C */
-    s32 index;     /* 0x20 */
-    s32 stock_car;     /* 0x24 */
-    void *record_name;   /* 0x28 */
-    void *racer_name;   /* 0x2C: name of the racer */
-    u32 time;     /* 0x30 */
-    u8 course;      /* 0x34 */
-    u8 car;      /* 0x35 */
-    u8 balance;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 pad_3A[2];
-    u32 best_lap_time;     /* 0x3C */
-    u16 max_speed;     /* 0x40 */
-    u16 race_scores[5];  /* 0x42 */
-    s32 racer;     /* 0x4C */
-    u8 pad_50[4];
-    u16 total_points;     /* 0x54 */
-    u8 race_points[5];   /* 0x56 */
-    u8 pad_5B;
-    s32 place;     /* 0x5C */
-    u8 rank;
-    u8 prev_rank;
-    u16 win_count;
-    s32 draw_y;
-    s32 x_offset;
-    s32 monitor_slide_x;
-    s32 rank_slide_x;
-    s32 detail_slide_x;
-    s32 anim_frame;
-    FontDrawPacket packet[3]; /* 0x7C */
-} Row;
 
 /* result_draw_list */
 
 /* result_draw_list */
 
 /* result_draw_list_header */
-typedef struct {
-    u8 pad_0[0x34];
+/* One row of a results or records table; result_draw_list fills one and passes it to the functions that draw its cells. */
+typedef struct ResultRow {
+    s32 top;
+    s32 row_height;
+    s32 rows_above;
+    s32 rows_below;
+    s32 up_arrow_offset;
+    s32 down_arrow_offset;
+    f32 scroll;
+    f32 scroll_target;
+    s32 index;
+    s32 stock_car;
+    const char *record_name;
+    const char *racer_name;
+    u32 time;
     u8 course;
-} ResultHeaderRow;
-
-/* result_draw_row_background */
-typedef struct {
-    u8 pad_0[0x64];
+    u8 car;
+    u8 balance;
+    u8 body;
+    u8 cockpit;
+    u8 booster;
+    u8 pad_3A[2];
+    u32 best_lap_time;
+    u16 max_speed;
+    u16 race_scores[5];
+    s32 racer;
+    u8 pad_50[4];
+    u16 total_points;
+    u8 race_points[5];
+    u8 pad_5B;
+    s32 place;
+    u8 rank;
+    u8 prev_rank;
+    u16 win_count;
     s32 draw_y;
     s32 x_offset;
     s32 monitor_slide_x;
     s32 rank_slide_x;
     s32 detail_slide_x;
     s32 anim_frame;
-    FontDrawPacket packet[3]; /* 0x7C */
-} ResultBackgroundRow;
+    FontDrawPacket packet[3];
+} ResultRow;
 
+/* result_draw_row_background */
 /* result_draw_row_monitor */
-typedef struct {
-    u8 pad_0[0x24];
-    s32 stock_car;
-    u8 pad_28[0xD];
-    u8 car;
-    u8 pad_36[0x16];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    s32 x_offset;
-    s32 monitor_slide_x;
-    u8 pad_70[0xBC];
-    FontDrawPacket icon_packet;
-} ResultMonitorRow;
-
 /* result_draw_row_monitor */
 typedef struct {
     u32 a[4];
 } ResultImageIds;
 
 /* result_draw_row_player_icon */
-typedef struct {
-    u8 pad_0[0x20];
-    s32 index;
-    u8 pad_24[0x28];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    u8 pad_68[0x4];
-    s32 monitor_slide_x;
-    u8 pad_70[0xBC];
-    FontDrawPacket icon_packet;
-} ResultPlayerIconRow;
-
 /* result_draw_row_car_name */
-typedef struct ResultCarNameRow {
-    u8 pad_0[0x20];
-    s32 index;
-    s32 stock_car;
-    u8 pad_28[0xD];
-    u8 car;
-    u8 pad_36;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 pad_3A[0x12];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    u8 pad_68[0xC];
-    s32 detail_slide_x;
-    u8 pad_78[0x5C];
-    FontDrawPacket packet;
-} ResultCarNameRow;
-
-
-
-
 /* result_draw_row_name */
-typedef struct {
-    u8 pad_0[0x20];
-    s32 index;
-    s32 stock_car;
-    char *record_name;
-    FontStateView *racer_name;
-    u8 pad_30[0x1C];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[8];
-    s32 detail_slide_x;
-    s32 anim_frame;
-} ResultNameRow;
-
 /* result_draw_row_race_points */
-typedef struct {
-    u8 pad_0[0x56];
-    u8 race_points[6];
-    s32 place;
-    u8 pad_60[0x4];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x8];
-    s32 detail_slide_x;
-} ResultRacePointsRow;
-
 /* result_draw_row_balance */
-typedef struct {
-    u8 pad_0[0x36];
-    u8 balance;
-    u8 pad_37[0x2D];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x8];
-    s32 detail_slide_x;
-} ResultBalanceRow;
-
-
-
-
-
-
-
-
 /* result_draw_row_value */
-typedef struct {
-    u8 pad_0[0x30];
-    u32 time;
-    u8 pad_34[0x8];
-    u32 best_lap_time;
-    u16 max_speed;
-    u8 pad_42[0x12];
-    u16 total_points;
-    u8 pad_56[0x6];
-    s32 place;
-    u8 rank;
-    u8 prev_rank;
-    u8 pad_62[0x2];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x4];
-    s32 rank_slide_x;
-    s32 detail_slide_x;
-} ResultValueRow;
-
 /* result_draw_row_win_count */
-typedef struct {
-    u8 pad_0[0x62];
-    u16 win_count;
-    s32 draw_y;
-    u8 pad_68[0xC];
-    s32 detail_slide_x;
-} ResultWinCountRow;
-
 /* result_draw_course_records */
 
 /* result_draw_course_records */
@@ -361,7 +220,7 @@ extern s32 ranking_get_new_record_index(void);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u16 bitmap_get_image_height(u32);
 extern void font_set_add_color(GXColor value);
-extern void font_print_fit_width(f32, FontStateView *);
+extern void font_print_fit_width(f32, const char *);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -410,19 +269,19 @@ void result_draw_gp_rank(void);
 void result_draw_gp_total(void);
 void result_draw_list(s32 list_kind, u8 *course);
 BOOL result_is_row_highlighted(s32 list_kind, s32 *row);
-void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row);
+void result_draw_list_header(s32 list_kind, const ResultRow *row);
 void result_draw_title(s32 list_kind, u32 index);
-void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row);
-void result_draw_row_rank(s32 unused, u8 *row_data);
-void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj);
-void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row);
-void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry);
-void result_draw_row_name(s32 list_kind, const ResultNameRow *row);
-void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj);
-void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row);
-void result_draw_row_value(s32 list_kind, const ResultValueRow *row);
-void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row);
-void result_draw_course_records(s32 list_kind, void *row);
+void result_draw_row_background(s32 list_kind, const ResultRow *row);
+void result_draw_row_rank(s32 unused, const ResultRow *row);
+void result_draw_row_monitor(s32 list_kind, const ResultRow *obj);
+void result_draw_row_player_icon(s32 list_kind, const ResultRow *row);
+void result_draw_row_car_name(s32 list_kind, ResultRow *entry);
+void result_draw_row_name(s32 list_kind, const ResultRow *row);
+void result_draw_row_race_points(s32 list_kind, ResultRow *obj);
+void result_draw_row_balance(s32 list_kind, const ResultRow *row);
+void result_draw_row_value(s32 list_kind, const ResultRow *row);
+void result_draw_row_win_count(s32 list_kind, const ResultRow *row);
+void result_draw_course_records(s32 list_kind, const ResultRow *row);
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset);
 void result_set_right_scissor_skew(const FontDrawPacket *packet, FontVertex *vertices);
 void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *vertices);
@@ -440,7 +299,7 @@ void result_draw_to_menu(void);
 void result_draw_mission(void);
 void result_draw_none(void);
 void result_init(void);
-void GameResultCtrl(void);
+void GameResultCtrl(void *context);
 void result_list_reset_scroll(void);
 void result_list_set_page_rows(u8 mode);
 void result_none_init(void);
@@ -533,7 +392,7 @@ void result_draw_time(void) {
 
     v = camera_get_current_view();
     player_count = game_race_state.player_count;
-    mask = (1 << v);
+    mask = 1 << v;
     if (player_count < 1 || !(game_goal_view_mask & mask)) {
         return;
     }
@@ -554,11 +413,11 @@ void result_draw_time(void) {
 
 /* fzgx:begin result_draw_course_header */
 void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
-    uintptr_t course_name;
+    char *course_name;
     RaceState *race;
     f32 bracket_scale;
     s32 cursor_x;
-    uintptr_t venue_name;
+    char *venue_name;
     f32 venue_scale;
     f32 spacing;
     f32 course_scale;
@@ -576,7 +435,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos((s32)pos_x, (s32)pos_y);
     font_printf("[");
     race = &game_race_state;
-    venue_name = (uintptr_t)background_venue_names[background_index_by_course[race->course_id]];
+    venue_name = background_venue_names[background_index_by_course[race->course_id]];
     cursor_x = pos_x;
     cursor_x += 23.0f;
     font_set_spacing(2.0f, 0.0f);
@@ -585,11 +444,11 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
-    font_print((const char *)venue_name);
-    venue_width = font_get_max_width((const void *)venue_name);
+    font_print(venue_name);
+    venue_width = font_get_max_width(venue_name);
     cursor_x += venue_width;
     cursor_x += 14;
-    course_name = (uintptr_t)background_course_names_by_language[race->course_id][main_language];
+    course_name = background_course_names_by_language[race->course_id][main_language];
     font_set_type(42);
     spacing = 0.0f;
     font_set_spacing(spacing, spacing);
@@ -598,8 +457,8 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
-    font_print((const char *)course_name);
-    course_width = font_get_max_width((const void *)course_name);
+    font_print(course_name);
+    course_width = font_get_max_width(course_name);
     cursor_x += course_width;
     font_set_type(8);
     close_scale = 0.9583333134651184f;
@@ -648,7 +507,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     sprite_set_cell_grid(0, 0, 0xA0, 0x10, 1, 8);
     sprite_set_cell(&packet, packet.image, 0, mode);
     packet.x = 596.0f;
-    packet.y = (pos_y - 8);
+    packet.y = pos_y - 8;
     packet.flags = 7;
     SprToBuf(&packet);
 }
@@ -684,9 +543,9 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  window_args.x=x; window_args.y=y; window_args.frame_width=192; window_args.frame_height=278; window_args.fill_width=180; window_args.fill_height=270;
  window_args.list0=x_spans; window_args.count0=4; window_args.list1=y_spans; window_args.count1=6;
  result_draw_window((void *)&window_args);
- car_view=(Car *)car_get_port_data((s8)view);
+ car_view=car_get_port_data((s8)view);
  if (!car_view) {
-  for(port=0;port<4;port++) { car_view=(Car *)car_get_port_data((s8)port); if(car_view) break; }
+  for(port=0;port<4;port++) { car_view=car_get_port_data((s8)port); if(car_view) break; }
   if(!car_view) return;
  }
  car_id=car_view->kind;
@@ -732,7 +591,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
   mathutil_mtxA_rotate_z(32768); mathutil_mtxA_rotate_x(-16384);
   gxutil_load_pos_nrm_mtxA(); gx_cache_set_z_mode(1,3,0);
   parts_set_color_record(car_get_garage_record(car_view->body));
-  car_draw((void *)car_view,lod,(void *)car_view,0,car_view->cv,1.0f);
+  car_draw(car_view,lod,car_view,0,car_view->cv,1.0f);
   gx_cache_set_scissor(scissor_x,scissor_y,scissor_width,scissor_height);
 #if VERSION == VERSION_JPN
   GXSetProjectionv((f32 *)&saved_projection);
@@ -759,7 +618,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
 void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     u32 upper_image;
     f32 upper_x;
-    u32 image_or_suffix;
+    u32 image;
     f32 lower_x;
     u32 single_image;
     f32 single_x;
@@ -790,36 +649,36 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 packet.flags = 6;
                 packet.image = upper_image;
                 sprite_set_image_rect(&packet, upper_image, 0, 0, 116, 32);
-                upper_x = (140.0f);
+                upper_x = 140.0f;
                 packet.x = upper_x;
-                packet.y = (224.0f);
-                SprToBuf((void *)&packet);
+                packet.y = 224.0f;
+                SprToBuf(&packet);
                 packet = sprite_default_packet;
-                image_or_suffix = SEL_IMAGE(0x9730);
+                image = SEL_IMAGE(0x9730);
                 packet.flags = 6;
-                packet.image = image_or_suffix;
-                sprite_set_image_rect(&packet, image_or_suffix, 0, 32, 160, 32);
-                lower_x = (140.0f);
+                packet.image = image;
+                sprite_set_image_rect(&packet, image, 0, 32, 160, 32);
+                lower_x = 140.0f;
                 packet.x = lower_x;
-                packet.y = (254.0f);
-                SprToBuf((void *)&packet);
+                packet.y = 254.0f;
+                SprToBuf(&packet);
             } else {
                 packet = sprite_default_packet;
                 single_image = SEL_IMAGE(0x9730);
                 packet.flags = 6;
                 packet.image = single_image;
                 sprite_set_image_rect(&packet, single_image, 0, 64, 160, 32);
-                single_x = (140.0f);
+                single_x = 140.0f;
                 packet.x = single_x;
-                packet.y = (256.0f);
-                SprToBuf((void *)&packet);
+                packet.y = 256.0f;
+                SprToBuf(&packet);
             }
             rank_x = arg0_local + 70;
             rank_y = pos_y - 3;
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), (0.0f));
-            font_set_z((5.0f));
+            font_set_spacing((-6.0f), 0.0f);
+            font_set_z(5.0f);
             font_set_align(2);
             font_set_pos((s32)rank_x, rank_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
@@ -840,36 +699,35 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 if (use_th != 0) {
                     suffix = 3;
                 } else {
-                    image_or_suffix = (place_mod100 % 10) - 1;
-                    suffix = image_or_suffix;
+                    suffix = (place_mod100 % 10) - 1;
                 }
             }
-            record_suffix_cell = (suffix & 0xFF);
+            record_suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
             packet.image = 0x9705;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
             suffix_x = (s32)(rank_x - 4);
-            suffix_y = (rank_y + 8);
+            suffix_y = rank_y + 8;
             packet.x = suffix_x;
             packet.y = suffix_y;
-            packet.z = (5.0f);
-            sprite_set_cell((FontDrawPacket *)&packet, packet.image,
+            packet.z = 5.0f;
+            sprite_set_cell(&packet, packet.image,
                        ((s32)record_suffix_cell % 2),
                        ((record_suffix_cell >> 1) & 0x7F));
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            SprToBuf((&packet));
             packet = sprite_default_packet;
             label_image = SEL_IMAGE(0x9730);
             packet.image = label_image;
-            sprite_set_image_rect((FontDrawPacket *)&packet, label_image, 116, 0, 44, 32);
+            sprite_set_image_rect(&packet, label_image, 116, 0, 44, 32);
             label_x = (s32)(rank_x + 26);
             packet.x = label_x;
-            packet.y = (rank_y + 6);
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            packet.y = rank_y + 6;
+            SprToBuf((&packet));
         } else {
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), (0.0f));
-            font_set_z((5.0f));
+            font_set_spacing((-6.0f), 0.0f);
+            font_set_z(5.0f);
             font_set_pos((s32)arg0_local, (s32)pos_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
             font_print((const char *)rank_text);
@@ -893,17 +751,17 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                     suffix = (place_mod100 % 10) - 1;
                 }
             }
-            suffix_cell = (suffix & 0xFF);
+            suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
             packet.image = 0x9705;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
             packet.x = (s32)rank_x + rank_width - 4.0f;
             packet.y = (s32)(pos_y + 7);
             packet.z = 5.0f;
-            sprite_set_cell((FontDrawPacket *)&packet, packet.image,
+            sprite_set_cell(&packet, packet.image,
                        ((s32)suffix_cell % 2),
                        ((suffix_cell >> 1) & 0x7F));
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            SprToBuf((&packet));
         }
     }
 }
@@ -1208,8 +1066,8 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     packet = sprite_default_packet;
     packet.image = 0x9903;
     sprite_set_image_rect(&packet, 0x9903, 0, 0x90, 0x60, 0x24);
-    packet.x = (x + 0x1a);
-    packet.y = (y + 0xe);
+    packet.x = x + 0x1a;
+    packet.y = y + 0xe;
     packet.z = 30.0f;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
@@ -1226,8 +1084,8 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
 
     packet = sprite_default_packet;
     packet.image = 0x9904;
-    packet.x = (x + 0x14c);
-    packet.y = (y + 0x17);
+    packet.x = x + 0x14c;
+    packet.y = y + 0x17;
     packet.z = 30.0f;
     packet.flags = 7;
     packet.scale_x *= 0.75f;
@@ -1302,15 +1160,15 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_style(2);
                 font_enable_flags(0x40000000);
                 font_set_space_scale(0.5f);
-                font_print_fit_width(80.0f, (FontStateView *)name);
+                font_print_fit_width(80.0f, name);
                 font_reset();
                 font_set_pos(center_x, 12.0f + (14.0f + center_y));
                 font_set_align(1);
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags((3U << 30));
-                font_print_fit_width(80.0f, (FontStateView *)license_name);
+                font_enable_flags(3U << 30);
+                font_print_fit_width(80.0f, license_name);
             } else {
                 font_reset();
                 font_set_pos(center_x, 21.0f + center_y);
@@ -1318,7 +1176,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags((3U << 30));
+                font_enable_flags(3U << 30);
                 font_print("NO DATA");
             }
         }
@@ -1418,29 +1276,29 @@ void result_draw_window(const ResultWindowArgs *args) {
         packet.image = SEL_IMAGE(0x970F);
         packet.z = 46.0f;
         packet.flags = 10;
-        packet.x = (args->x + 5);
-        packet.y = (args->y + 0x1C);
+        packet.x = args->x + 5;
+        packet.y = args->y + 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + 5);
-        packet.y = (args->y + args->frame_height - 0x1C);
+        packet.x = args->x + 5;
+        packet.y = args->y + args->frame_height - 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + 5);
-        packet.y = (args->y + args->frame_height / 2);
+        packet.x = args->x + 5;
+        packet.y = args->y + args->frame_height / 2;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + 0x1C);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + args->frame_height - 0x1C);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + args->frame_height - 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + args->frame_height / 2);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + args->frame_height / 2;
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
     packet.image = SEL_IMAGE(0x970D);
-    packet.x = (args->x + (args->frame_width - args->fill_width) / 2);
-    packet.y = (args->y + (args->frame_height - args->fill_height) / 2);
+    packet.x = args->x + (args->frame_width - args->fill_width) / 2;
+    packet.y = args->y + (args->frame_height - args->fill_height) / 2;
     packet.z = 55.0f;
     sprite_draw_tiled(&packet, args->fill_width, args->fill_height);
 }
@@ -1526,7 +1384,7 @@ static inline BOOL in_0_2_7_8(s32 list_kind) {
     return r;
 }
 
-static inline BOOL in_range(const Row *row, s32 hi) {
+static inline BOOL in_range(const ResultRow *row, s32 hi) {
     return row->index > hi ? FALSE : row->index >= 0;
 }
 
@@ -1541,8 +1399,8 @@ static inline BOOL is_not_total_ranking(s32 list_kind) {
 }
 
 void result_draw_list(s32 list_kind, u8 *course) {
-    Row rowbuf;
-    Row *row = &rowbuf;
+    ResultRow rowbuf;
+    ResultRow *row = &rowbuf;
     FontDrawPacket packet;
     s32 i;
     RankEntry *e;
@@ -1685,7 +1543,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         CLIP(result_right_scissor_x, result_right_scissor_width, result_right_scissor_x, 640, 639.0f);
         CLIP(result_scissor_y, result_scissor_height, result_scissor_y, result_scissor_height, 479.0f);
         result_draw_row_background(list_kind, (void *)row);
-        result_draw_row_rank(list_kind, (void *)row);
+        result_draw_row_rank(list_kind, row);
         result_draw_row_monitor(list_kind, (void *)row);
         result_draw_row_player_icon(list_kind, (void *)row);
         result_draw_row_car_name(list_kind, (void *)row);
@@ -1695,7 +1553,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         result_draw_row_value(list_kind, (void *)row);
         result_draw_row_win_count(list_kind, (void *)row);
     }
-    result_draw_course_records(list_kind, (void *)row);
+    result_draw_course_records(list_kind, row);
     if (mode_current != MD_TITLE) {
         result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top, row->up_arrow_offset, row->down_arrow_offset);
     }
@@ -1729,7 +1587,7 @@ BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
 /* Results header: "[venue name] course name" centred in two passes (pass 0 measures, pass 1 draws),
  * then the four header sprites. Other modes go to result_draw_title. */
 
-void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
+void result_draw_list_header(s32 list_kind, const ResultRow *row) {
     s32 pass;
     s32 width;
     s32 left;
@@ -1748,7 +1606,7 @@ void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
         font_set_vertex_callback_param(1.0f);
         center = 320.0f;
         for (pass = 0; pass <= 1; pass++) {
-            left = (center - (width / 2));
+            left = center - (width / 2);
             width = 0;
             font_set_type(8);
             font_set_scale(0.5f, 0.5f);
@@ -1781,7 +1639,7 @@ void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
             }
             width += font_get_max_width(text);
         }
-        sels_find_cup_course(row->course, (void *)&cup, (void *)&index);
+        sels_find_cup_course(row->course, &cup, &index);
         packet = sprite_default_packet;
         packet.image = 0x9800;
         sprite_set_cell_grid(0, 0, 36, 36, 6, 1);
@@ -1872,7 +1730,7 @@ void result_draw_title(s32 list_kind, u32 index) {
     idx = index;
     /* pass 0 measures the line, pass 1 draws it centred */
     for (pass = 0; pass <= 1; pass++) {
-        left = (320.0f - (total / 2));
+        left = 320.0f - (total / 2);
         width = 0;
         text = background_venue_names[background_index_by_course[idx]];
         font_reset();
@@ -1911,7 +1769,7 @@ void result_draw_title(s32 list_kind, u32 index) {
 /* fzgx:end result_draw_title */
 
 /* fzgx:begin result_draw_row_background */
-/* one results row (layout shared with result_draw_list's Row) */
+/* one results row (layout shared with result_draw_list's ResultRow) */
 
 static inline BOOL in_1_3(s32 list_kind) {
     BOOL r = FALSE;
@@ -1921,7 +1779,7 @@ static inline BOOL in_1_3(s32 list_kind) {
     return r;
 }
 
-void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
+void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;
@@ -1930,7 +1788,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 
     packet = row->packet[0];
     packet.image = SEL_IMAGE(0x9723);
-    packet.x = (32 + row->x_offset + row->rank_slide_x);
+    packet.x = 32 + row->x_offset + row->rank_slide_x;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     sprite_set_image_rect(&packet, SEL_IMAGE(0x9723), 0, 0, 18, 48);
@@ -1938,7 +1796,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 
     packet = row->packet[1];
     packet.image = SEL_IMAGE(0x9723);
-    packet.x = (row->detail_slide_x + 590);
+    packet.x = row->detail_slide_x + 590;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     sprite_set_image_rect(&packet, SEL_IMAGE(0x9723), 18, 0, 18, 48);
@@ -1949,7 +1807,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (i = 0; i < 3; i++) {
-        packet.x = (50 + row->x_offset + i * 20 + row->rank_slide_x);
+        packet.x = 50 + row->x_offset + i * 20 + row->rank_slide_x;
         SprToBuf(&packet);
     }
 
@@ -1958,7 +1816,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (j = 3; j < 10; j++) {
-        packet.x = (50 + row->x_offset + j * 20 + row->detail_slide_x);
+        packet.x = 50 + row->x_offset + j * 20 + row->detail_slide_x;
         if (j == 9 && in_1_3(list_kind)) {
             sub = packet;
             sprite_set_image_rect(&sub, packet.image, 0, 0, 10, 48);
@@ -1969,35 +1827,35 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     }
 
     for (n = 0; n < 5; n++) {
-        packet.x = (row->detail_slide_x + (270 + n * 20));
+        packet.x = row->detail_slide_x + (270 + n * 20);
         SprToBuf(&packet);
     }
     for (n = 0; n < 5; n++) {
-        packet.x = (row->detail_slide_x + (390 + n * 20));
+        packet.x = row->detail_slide_x + (390 + n * 20);
         SprToBuf(&packet);
     }
     for (n = 0; n < 4; n++) {
-        packet.x = (row->detail_slide_x + (510 + n * 20));
+        packet.x = row->detail_slide_x + (510 + n * 20);
         SprToBuf(&packet);
     }
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 250);
+    packet.x = row->detail_slide_x + 250;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 370);
+    packet.x = row->detail_slide_x + 370;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 490);
+    packet.x = row->detail_slide_x + 490;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
@@ -2005,18 +1863,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 /* fzgx:end result_draw_row_background */
 
 /* fzgx:begin result_draw_row_rank */
-typedef struct ResultRankRow {
-    u8 pad_00[0x20];
-    s32 rank;
-    u8 pad_24[0x40];
-    s32 draw_y;
-    s32 draw_x;
-    u8 pad_6C[0x04];
-    s32 x_offset;
-} ResultRankRow;
-
-void result_draw_row_rank(s32 unused, u8 *row_data) {
-    ResultRankRow *row = (ResultRankRow *)row_data;
+void result_draw_row_rank(s32 unused, const ResultRow *row) {
     s32 c;
     s32 b;
     s32 a;
@@ -2027,9 +1874,9 @@ void result_draw_row_rank(s32 unused, u8 *row_data) {
 
     pkt = result_rank_font_packet;
 
-    v = row->rank;
-    a = row->draw_x;
-    b = row->x_offset;
+    v = row->index;
+    a = row->x_offset;
+    b = row->rank_slide_x;
     c = row->draw_y;
 
     pkt.image = SEL_IMAGE(0x973E);
@@ -2045,7 +1892,7 @@ void result_draw_row_rank(s32 unused, u8 *row_data) {
 /* fzgx:begin result_draw_row_monitor */
 /* sel_static_disp.c's .rodata, laid out as retail (base result_rank_font_packet) */
 
-void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
+void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     s32 x;
     s32 y;
     u8 idx;
@@ -2057,30 +1904,30 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     y = obj->draw_y + 0x17;
 
     if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
-        packet = obj->icon_packet;
+        packet = obj->packet[2];
         packet.image = SEL_IMAGE(0x9718);
         packet.x = x;
         packet.y = y;
         packet.z = 46.0f;
         packet.flags |= 10;
-        SprToBuf((void *)&packet);
+        SprToBuf(&packet);
     }
 
-    packet = obj->icon_packet;
+    packet = obj->packet[2];
     packet.image = SEL_IMAGE(0x9719);
     packet.x = x;
     packet.y = y;
     packet.z = 45.0f;
     packet.flags |= 10;
-    SprToBuf((void *)&packet);
+    SprToBuf(&packet);
 
-    packet = obj->icon_packet;
+    packet = obj->packet[2];
     packet.image = SEL_IMAGE(0x9717);
     packet.x = x;
     packet.y = y;
     packet.z = 40.0f;
     packet.flags |= 10;
-    SprToBuf((void *)&packet);
+    SprToBuf(&packet);
 
     {
         ResultImageIds pilot_images = {{SEL_IMAGE(0x9736), SEL_IMAGE(0x9737), SEL_IMAGE(0x9738), SEL_IMAGE(0x9739)}};
@@ -2110,12 +1957,12 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
             sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
             n = MIN(41, obj->car);
             packet.x = x;
-            packet.y = (y - 2);
+            packet.y = y - 2;
             packet.z = 38.0f;
         }
         sprite_set_cell(&packet, packet.image, n % 6, n / 6);
         packet.flags |= 10;
-        SprToBuf((void *)&packet);
+        SprToBuf(&packet);
     }
 }
 /* fzgx:end result_draw_row_monitor */
@@ -2125,7 +1972,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
 
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (as in result_draw_row_balance) */
 
-void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) {
+void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     s32 show;
     show = FALSE;
@@ -2138,10 +1985,10 @@ void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) 
     if (in_8_9_10(list_kind)) {
         return;
     }
-    packet = row->icon_packet;
+    packet = row->packet[2];
     packet.image = SEL_IMAGE(0x9907);
-    packet.x = (row->monitor_slide_x + 0x8A);
-    packet.y = (row->draw_y + 3);
+    packet.x = row->monitor_slide_x + 0x8A;
+    packet.y = row->draw_y + 3;
     packet.z = 41.0f;
     SprToBuf(&packet);
 
@@ -2173,8 +2020,8 @@ void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) 
             packet.color_add = color_add;
         }
     }
-    packet.x = (row->monitor_slide_x + 0xA4);
-    packet.y = (row->draw_y + 0x15);
+    packet.x = row->monitor_slide_x + 0xA4;
+    packet.y = row->draw_y + 0x15;
     packet.z = 33.0f;
     SprToBuf(&packet);
 }
@@ -2208,7 +2055,7 @@ static inline void set_name_box_packet(FontDrawPacket *p, u32 image, f32 x, f32 
     p->z = 48.0f;
 }
 
-void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
+void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     u32 x;
     u32 y;
     s32 show;
@@ -2221,7 +2068,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
     if (IS_MODE_A(list_kind) || IS_MODE_B(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
-        packet = entry->packet;
+        packet = entry->packet[1];
         packetImage = IMAGE_NAME_BOX;
         packetIX = entry->detail_slide_x + 126;
         packetIY = entry->draw_y + 32;
@@ -2234,7 +2081,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
     font_reset();
     font_set_type(22);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+    font_set_vertex_callback(result_set_right_scissor);
     font_set_z(47.0f);
     font_enable_uppercase();
     font_set_space_scale(0.5f);
@@ -2257,13 +2104,13 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
         font_set_color(color);
     }
     if (result_show_pilots != 0) {
-        if (mathutil_str_equal((void *)(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]), "GOMAR & SHIOH")) {
+        if (mathutil_str_equal((rob_chara_names[sels_get_car_chara_id(entry->stock_car)]), "GOMAR & SHIOH")) {
             font_print("GOMAR , SHIOH");
         } else {
             font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
         }
     } else if (entry->car < 41) {
-        font_print(((char *)car_get_name(entry->car, LANGUAGE_ENGLISH, (void *)buf)));
+        font_print(car_get_name(entry->car, LANGUAGE_ENGLISH, buf));
     } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
@@ -2275,7 +2122,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
 
 /* fzgx:begin result_draw_row_name */
 
-void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
+void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char *ptr;
     u32 length;
 #if VERSION != VERSION_JPN
@@ -2283,7 +2130,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
     s32 page;
     f32 prompt_x;
     f32 prompt_y;
-    f32 scratch_float;
+    f32 z;
+    f32 frame_height;
     char prompt_buf[0x100];
 #endif
     char name_buf[17];
@@ -2291,14 +2139,14 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
 
     if (in_4_5_6_9_10(list_kind)) {
         font_reset();
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_outline);
+        font_set_vertex_callback(result_set_right_scissor_outline);
         font_set_vertex_callback_param(0.0f);
         font_set_align(8);
         font_set_pos((row->x_offset + 180 + row->detail_slide_x), (row->draw_y + 21));
         font_set_scale(0.75f, 0.75f);
         font_set_z(48.0f);
         name_buf[16] = 0;
-        strncpy(name_buf, ((const ResultNameRow *)row)->record_name, 16);
+        strncpy(name_buf, row->record_name, 16);
         if (result_mode == 6 && row->index == (s32)((u32)ranking_get_new_record_index())) {
             if (result_name_entry_full != 0) {
                 length = strlen(name_buf);
@@ -2312,7 +2160,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         for (list_kind = 0; list_kind < length; list_kind += 2) {
             if (strncmp(ptr, "\201\347", 2) == 0) {
                 strncpy(ptr, "  ", 2);
-                strcpy((void *)(ptr + 1), (void *)(ptr + 2));
+                strcpy((ptr + 1), (ptr + 2));
                 ptr += 1;
             } else {
                 ptr += 2;
@@ -2376,12 +2224,12 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
 #if VERSION != VERSION_JPN
             if ((s32)main_language != LANGUAGE_JAPANESE) {
                 prompt = prompt_buf;
-                prompt_x = (row->x_offset + 158);
-                prompt_y = (row->draw_y + 46);
+                prompt_x = row->x_offset + 158;
+                prompt_y = row->draw_y + 46;
                 if (row->anim_frame > 45.0f) {
                     font_set_pos(prompt_x, prompt_y);
-                    scratch_float = 0.01f;
-                    font_set_z(scratch_float - 0.0005);
+                    z = 0.01f;
+                    font_set_z(z - 0.0005);
                     font_set_scale(0.6666667f, 0.6666667f);
                     font_set_align(8);
                     font_print(prompt);
@@ -2393,8 +2241,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
                         sprite_draw_frame(0, prompt_x + width / 2.0f - 10.0f, prompt_y, width, 13.333334f + font_get_height(prompt), 0.01f);
                     }
 #else
-                    scratch_float = 13.333334f + font_get_height(prompt);
-                    sprite_draw_frame(0, 166.0f + prompt_x, prompt_y, 348.33334f, scratch_float, 0.01f);
+                    frame_height = 13.333334f + font_get_height(prompt);
+                    sprite_draw_frame(0, 166.0f + prompt_x, prompt_y, 348.33334f, frame_height, 0.01f);
 #endif
                 }
             } else {
@@ -2410,7 +2258,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         font_reset();
         font_set_type(21);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
             font_set_pos((row->x_offset + 166 + row->detail_slide_x), (row->draw_y + 11));
         } else if (in_0_1(list_kind)) {
@@ -2438,10 +2286,10 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
             font_set_color(highlight_color);
         }
         if (result_show_pilots != 0) {
-            if (mathutil_str_equal((void *)rob_chara_names[sels_get_car_chara_id(row->stock_car)], "GOMAR & SHIOH") != 0) {
-                font_print_fit_width(170.0f, (FontStateView *)"GOMAR , SHIOH");
+            if (mathutil_str_equal(rob_chara_names[sels_get_car_chara_id(row->stock_car)], "GOMAR & SHIOH") != 0) {
+                font_print_fit_width(170.0f, "GOMAR , SHIOH");
             } else {
-                font_print_fit_width(170.0f, (FontStateView *)rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
+                font_print_fit_width(170.0f, rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
             }
         } else {
             font_print_fit_width(170.0f, row->racer_name);
@@ -2459,7 +2307,7 @@ static inline BOOL in_2_3_8(s32 list_kind) {
     return r;
 }
 
-void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
+void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     s32 x;
     s32 y;
     s32 value;
@@ -2484,7 +2332,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
     }
     font_reset();
     font_set_type(0x1B);
-    font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+    font_set_vertex_callback(result_set_right_scissor);
     font_set_pos(x, y);
     font_set_z(47.0f);
     font_set_align(2);
@@ -2503,7 +2351,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
     packet = result_points_font_packet;
     packet.image = 0x9905;
     sprite_set_image_rect(&packet, 0x9905, 100, 0, 10, 16);
-    packet.x = (x - width);
+    packet.x = x - width;
     packet.y = y;
     packet.z = 47.0f;
     packet.flags |= 7;
@@ -2517,7 +2365,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
 /* GC/2.5 (2.0 also matches): 1.3.2 schedules the three row loads after the mode test's first steps; the row
  * must be const for 2.x to keep retail's order */
 
-void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
+void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
     s32 x = 0x17F + row->x_offset + row->detail_slide_x;
     s32 y = row->draw_y + 0x10;
     FontDrawPacket packet;
@@ -2532,7 +2380,7 @@ void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
         packet = result_points_font_packet;
         packet.image = VERSION_SELECT(0x970B, 0x970B, 0x973E);
         packet.x = (x - 4) + (f32)row->balance * (bitmap_get_image_width(SEL_IMAGE(0x971D)) - 2) / 100.0f;
-        packet.y = (y - 10);
+        packet.y = y - 10;
         packet.z = 45.0f;
         SprToBuf(&packet);
     }
@@ -2540,7 +2388,7 @@ void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
 /* fzgx:end result_draw_row_balance */
 
 /* fzgx:begin result_draw_row_value */
-void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
+void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     char buf[0x100];
     s32 x;
@@ -2549,8 +2397,8 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
 
     packet = result_points_font_packet;
     packet.image = 0x9700;
-    packet.x = (0x1AB + row->x_offset + row->detail_slide_x);
-    packet.y = (row->draw_y + 14);
+    packet.x = 0x1AB + row->x_offset + row->detail_slide_x;
+    packet.y = row->draw_y + 14;
     if (list_kind == 3) {
         packet.x += -10.0f;
     }
@@ -2562,7 +2410,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_reset();
         font_set_type(0x15);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
         font_set_scale(0.8f, 1.0f);
@@ -2572,7 +2420,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_reset();
         font_set_type(0x15);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
         font_set_scale(0.8f, 1.0f);
@@ -2590,8 +2438,8 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
                 sprintf(buf, "%04d", row->max_speed);
                 packet = result_points_font_packet;
                 packet.image = 0x9704;
-                packet.x = (row->detail_slide_x + (row->x_offset + 0x205));
-                packet.y = (row->draw_y + 21);
+                packet.x = row->detail_slide_x + (row->x_offset + 0x205);
+                packet.y = row->draw_y + 21;
                 packet.z = 47.0f;
                 SprToBuf(&packet);
                 break;
@@ -2608,26 +2456,26 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_set_type(0x12);
         font_enable_flags(0x80000000);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
         font_print(buf);
     } else {
         font_reset();
         font_set_type(0x12);
         font_set_pos((x + row->detail_slide_x), y);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
         font_printf("%04d", row->total_points);
         packet = result_points_font_packet;
         packet.image = SEL_IMAGE(0x9721);
-        packet.x = (0x42 + x + row->detail_slide_x);
-        packet.y = (row->draw_y + 15);
+        packet.x = 0x42 + x + row->detail_slide_x;
+        packet.y = row->draw_y + 15;
         packet.z = 47.0f;
         SprToBuf(&packet);
         if (row->rank != row->prev_rank) {
             packet = result_rank_font_packet;
-            packet.x = (row->rank_slide_x + 24);
-            packet.y = (row->draw_y + 12);
+            packet.x = row->rank_slide_x + 24;
+            packet.y = row->draw_y + 12;
             packet.z = 40.0f;
             packet.alpha = game_anim_frame_count % 60 > 30 ? 1.0f : 0.0f;
             if (row->rank < row->prev_rank) {
@@ -2642,7 +2490,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
             font_reset();
             font_set_type(0x1A);
             font_set_pos((row->rank_slide_x + 24), (row->draw_y + 28));
-            font_set_vertex_callback((FontVertexCallback)result_set_left_scissor);
+            font_set_vertex_callback(result_set_left_scissor);
             font_set_z(47.0f);
             font_printf("%2d", diff);
         }
@@ -2654,7 +2502,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
 /* GC/2.5: retail loads row->unk_74 between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
  * a const parameter */
 
-void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
+void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
     s32 n;
     s32 x = row->detail_slide_x + 0x21D;
     s32 y = row->draw_y - 4;
@@ -2669,8 +2517,8 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
         SprToBuf(&packet);
         packet = result_points_font_packet;
         packet.image = SEL_IMAGE(0x990C);
-        packet.x = (x + 11);
-        packet.y = (y + 12);
+        packet.x = x + 11;
+        packet.y = y + 12;
         packet.z = 45.0f;
         SprToBuf(&packet);
         font_reset();
@@ -2678,7 +2526,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
         font_set_align(1);
         font_set_pos((x + 0x22), (y + 0x18));
         font_set_z(44.0f);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_printf("%d", n >= 99 ? 99 : n);
     }
 }
@@ -2695,7 +2543,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
     font_set_space_scale(0.5f);            \
     font_set_scale(0.8f, 0.8f)
 
-void result_draw_course_records(s32 list_kind, void *row) {
+void result_draw_course_records(s32 list_kind, const ResultRow *row) {
 
     char buf[256];
     FontDrawPacket packet;
@@ -2752,7 +2600,7 @@ void result_draw_course_records(s32 list_kind, void *row) {
             font_print(buf);
             packet = sprite_default_packet;
             packet.image = 0x9704;
-            packet.x = (speed_x + 156);
+            packet.x = speed_x + 156;
             packet.y = 110.0f;
             SprToBuf(&packet);
         }
@@ -2771,7 +2619,7 @@ void result_draw_course_records(s32 list_kind, void *row) {
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset) {
     FontDrawPacket packet;
     if (game_anim_frame_count - result_anim_start_frame >= result_list_scroll_end && list_kind != 5) {
-        if (scroll_target < (result_list_count.count - page_rows)) {
+        if (scroll_target < (result_list_count - page_rows)) {
             packet = sprite_default_packet;
             packet.image = SEL_IMAGE(0x971C);
             sprite_set_image_rect(&packet, packet.image, 20, 0, 20, 12);
@@ -2818,7 +2666,7 @@ void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *
     u32 width;
 
     result_set_scissor(result_right_scissor_x, result_scissor_y, result_right_scissor_width, result_scissor_height);
-    sprite_outline_callback((void *)packet, vertices);
+    sprite_outline_callback(packet, vertices);
 
     height = screen_get_xfb_height() & 0xffff;
     width = screen_get_fb_width() & 0xffff;

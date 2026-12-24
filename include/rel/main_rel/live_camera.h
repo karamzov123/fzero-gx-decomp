@@ -2,6 +2,8 @@
 #define REL_MAIN_REL_LIVE_CAMERA_H
 
 #include "types.h"
+#include "game/camera_ease.h"
+#include "game/game_camera.h"
 #include "game/race_result.h"
 #include "game/sound_streams.h"
 #include "game/vec3.h"
@@ -17,31 +19,7 @@ extern u8 live_camera_str_overtake[0xC];
 extern u8 live_camera_cleared_u8;
 
 // live_camera_table: .bss size 0x4, 4 refs from live_camera.c
-typedef struct {
-    u32 duration;  // 4 loads, 0 stores
-    f32 rate;  // 4 loads, 0 stores
-    u32 from_flags;  // 2 loads, 0 stores
-    u32 from_pos_x;  // 2 loads, 0 stores
-    u32 from_pos_y;  // 2 loads, 0 stores
-    u32 from_pos_z;  // 2 loads, 0 stores
-    u32 from_intr_x;  // 2 loads, 0 stores
-    u32 from_intr_y;  // 2 loads, 0 stores
-    u32 from_intr_z;  // 2 loads, 0 stores
-    u32 from_pers;  // 2 loads, 0 stores
-    u32 from_roll;  // 2 loads, 0 stores
-    u32 to_flags;  // 1 loads, 0 stores
-    u32 to_pos_x;  // 1 loads, 0 stores
-    u32 to_pos_y;  // 1 loads, 0 stores
-    u32 to_pos_z;  // 1 loads, 0 stores
-    u32 to_intr_x;  // 1 loads, 0 stores
-    u32 to_intr_y;  // 1 loads, 0 stores
-    u32 to_intr_z;  // 1 loads, 0 stores
-    u32 to_pers;  // 1 loads, 0 stores
-    u32 to_roll;  // 1 loads, 0 stores
-    s16 ease_mode;  // 1 loads, 0 stores
-    u8 pad_52[0x2];
-} LiveCamTableEntry;
-extern LiveCamTableEntry *live_camera_table;  // array of 0x54-byte records
+extern LiveCameraKey *live_camera_table;
 
 // live_camera_time_step: .data size 0x2, 4 refs from live_camera.c (own data block)
 extern s16 live_camera_time_step;
@@ -50,15 +28,7 @@ extern s16 live_camera_time_step;
 extern s32 live_camera_table_num;
 
 // live_camera_shot_ease: .bss size 0x18, 2 refs from live_camera.c
-typedef struct {
-    f32 t;  // 1 loads, 1 stores
-    u8 pad_4[0x4];
-    f32 time_left;  // 1 loads, 1 stores
-    f32 duration;  // 1 loads, 0 stores
-    f32 speed;  // 1 loads, 0 stores
-    f32 accel;  // 1 loads, 0 stores
-} LiveCamShotEase;
-extern LiveCamShotEase live_camera_shot_ease;
+extern CamEase live_camera_shot_ease;
 
 // live_camera_sweep_shot_presets: .data size 0x6E0, 2 refs from live_camera.c (own data block)
 typedef struct {
@@ -81,7 +51,7 @@ extern RaceResult game_race_result;
 extern u32 live_camera_table_duration;
 
 // live_camera_shot_init_funcs: .data size 0x1C, 2 refs from live_camera.c (own data block)
-extern u32 live_camera_shot_init_funcs[0x7];
+extern void (*live_camera_shot_init_funcs[7])(LiveCamera *camera);
 
 // live_camera_offset_shot_positions: .data size 0x60, 2 refs from live_camera.c (own data block)
 typedef struct LiveCameraSpot {

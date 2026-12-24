@@ -1,4 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dolphin/os_address.h"
+#include "dol/lg.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/avfile.h"
 #include "game/game_main.h"
@@ -29,7 +31,7 @@ typedef struct Module {
 extern u16 OSGetFontEncode(void);
 #endif
 extern u32 OSGetResetCode(void);
-extern void DVDInit();
+extern void DVDInit(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSInit(void);
 extern void VIInit(void);
@@ -63,7 +65,6 @@ extern void OSSetStringTable(const void *table);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern void PADSetAnalogMode(u32 mode);
-extern void LGInit(void);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
 extern void *av_copy_memset_lc(void *, u32, u32);
@@ -223,7 +224,7 @@ void game_main_load_string_table(void) {
     u32 size;
 
     if (DVDOpen(VERSION_SELECT("fze.str", "fzp.str", "fz.str"), &info)) {
-        size = (info.length + 0x1f) & ~0x1f;
+        size = OSRoundUp32B(info.length);
         buffer = OSAllocFromArenaHi(size, 0x20);
         if (disc_read_sync(&info, buffer, size, 0)) {
             OSSetStringTable(buffer);
@@ -244,7 +245,7 @@ void game_main_init_pad(void) {
 void game_main_run_sample_rel(void) {
     u32 total;
     DVDFileInfo file_info;
-    void *module;
+    Module *module;
     u32 padding;
     void *arena_hi;
     u32 size;
@@ -253,13 +254,13 @@ void game_main_run_sample_rel(void) {
     arena_hi = OSGetArenaHi();
     padding = ((OSGetTick() & 0x1Fu) + 1) << 5;
     DVDOpen(VERSION_SELECT("fze.sample.rel", "fzp.sample.rel", "fz.sample.rel"), &file_info);
-    size = (file_info.length + 0x1F) & ~0x1Fu;
+    size = OSRoundUp32B(file_info.length);
     total = size + padding;
     module = OSAllocFromArenaHi(total, 0x20);
     disc_read_sync(&file_info, module, size, 0);
     DVDClose(&file_info);
     OSLink(module, 0);
-    entry = ((Module *)module)->entry();
+    entry = module->entry();
     OSUnlink(module);
     av_copy_memset_lc(module, total & 0xFF, 0);
     OSSetArenaHi(arena_hi);

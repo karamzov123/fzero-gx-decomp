@@ -1,4 +1,6 @@
-#include "minmax.h"
+#include "game/course_data.h"
+#include "game/main_rel/cpu_driver.h"
+#include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/globals.h"
 #include "game/machine_parameters.h"
@@ -14,6 +16,7 @@
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "psvec_set_xyz.h"
@@ -33,8 +36,9 @@ typedef struct LightObj {
     u8 data[0x40];
 } LightObj;
 
-#include "game/camera.h"
 
+
+#include "game/game_camera.h"
 #include "game/race_result.h"
 #include "game/main_rel/course_work.h"
 #include "game/rob.h"
@@ -43,50 +47,14 @@ typedef struct LightObj {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-/* a race machine object, 0x620 bytes */
-typedef struct WinCar {
-    u32 flags;
-    u8 pad_4[0x8];
-    f32 grip_limit;
-    u8 pad_10[0x6C];
-    f32 pos_x;
-    u8 pad_80[0x4];
-    f32 pos_z;
-    u8 pad_88[0xC];
-    f32 momentum_x;
-    f32 momentum_y;
-    f32 momentum_z;
-    u8 pad_A0[0x3C];
-    f32 start_charge;
-    u8 pad_E0[0x120];
-    f32 accel;
-    u8 pad_204[0x280];
-    CpuDriver *cpu_driver;
-    u8 pad_488[0x198];
-} WinCar;
+typedef struct WinningSubmode {
+    char *name;
+    void (*init)(void);
+    void (*main)(void);
+    void (*exit)(void);
+} WinningSubmode;
 
-/* one machine entry for car_init_load_entry / car_init_bodies (0x20 bytes) */
-typedef struct CarEntry {
-    s16 index;
-    s16 id;
-    s32 lod_mask;
-    u8 color;
-    u8 pad_9[3];
-    u32 flags;
-    u16 parts[4];
-    s32 parts_lod_mask;
-    u8 pad_1C[4];
-} CarEntry;
-
-
-
-typedef struct WinningTimeline {
-    u32 unread_word;
-    s32 thanks_frame;
-    s32 unlock_notice_frame;
-    s32 unlock_notice_shown_frame;
-    s32 exit_at;
-} WinningTimeline;
+#include "game/winning/winning_types.h"
 
 typedef struct ResultAnimation {
     f32 ease;
@@ -118,6 +86,7 @@ extern u8 game_menu_ports[4];
 
 
 #include "rel/main_rel/task_manager.h"
+#include "minmax.h"
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void event_exit(void);
@@ -142,17 +111,17 @@ extern void effect_init(void);
 extern void effect_exit(void);
 extern void light_init_buf(void *);
 extern u32 light_calc_buf_size(u16, u16, u16);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
-extern void FogMain(void);
-extern void FogOff();
-extern void car_init_load_entry(s8, CarEntry *);
+extern void FogMain(void *context);
+extern void FogOff(void);
+extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_clear_all_start_hold(void);
 extern void car_set_port_and_camera_slot(u8, s8, s8);
-extern void car_init_models(TaskManager *, TaskManager *, CarEntry *, u32, u32);
-extern WinCar *car_init_bodies(TaskManager *, TaskManager *, CarEntry *, u32);
+extern void car_init_models(TaskManager *, TaskManager *, CarLoadEntry *, u32, u32);
+extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern void car_exit(void);
 extern void car_place_on_start_grid_at_speed(f32);
@@ -162,12 +131,12 @@ extern Car *car_get_data(s8);
 extern s32 car_is_debug_enabled(void);
 extern void burner_init(void);
 extern void burner_exit(void);
-extern void Burner(void);
-extern void BurnerDisp(void);
+extern void Burner(void *context);
+extern void BurnerDisp(void *context);
 extern void background_start(void);
-extern void BackGroundCalc(void);
+extern void BackGroundCalc(void *context);
 extern void background_call_view_hook(void);
-extern void BackGroundDisp(void);
+extern void BackGroundDisp(void *context);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u8);
@@ -204,10 +173,10 @@ extern void bg_win_gx_show_ground(void);
 extern void bg_win_gx_show_podium(void);
 extern void bg_win_gx_hide_podium(void);
 extern void bg_win_gx_hide_podium_spot(void);
-extern void StaffRollMain(void);
+extern void StaffRollMain(void *context);
 extern void StaffRollInit(u32, u32, f32);
-extern void StaffRollDisp(void);
-extern void car_phys_set_params(WinCar *, MachineParameterRecord *);
+extern void StaffRollDisp(void *context);
+extern void car_phys_set_params(CarBody *, MachineParameterRecord *);
 extern void render_claim_clear_color(GXColor color);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -249,8 +218,8 @@ void winning_winning_init(void);
 void winning_winning_main(void);
 void winning_winning_exit(void);
 void winning_init(TaskManager *calc_manager, TaskManager *disp_manager);
-void WinningCalc(void);
-void WinningDisp(void);
+void WinningCalc(void *context);
+void WinningDisp(void *context);
 void winning_exit(TaskManager *calc_manager, TaskManager *disp_manager);
 void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask);
 void winning_update_winner_rob(Rob *rob);
@@ -261,7 +230,7 @@ void winning_free_winner_robs(void);
 void winning_draw_player_tags(void);
 void winning_preload_other_robs(void);
 void winning_load_other_robs(void);
-void set_other_rob_pos(Rob *rob);
+void set_other_rob_pos(void *context);
 void winning_load_other_rob(s32 racer);
 void winning_free_other_robs(void);
 void winning_activate_robs(void);
@@ -276,8 +245,8 @@ void winning_debug_control(void);
 void winning_debug_draw(void);
 void winning_reset_result_page(void);
 void winning_draw_results(void);
-void mot_light_calc(void);
-void mot_light_disp(void);
+void mot_light_calc(void *context);
+void mot_light_disp(void *context);
 void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 
@@ -316,7 +285,7 @@ u8 winning_has_custom_machine;
 u16 winning_thanks_phase;
 f32 winning_diamond_cup_notice_alpha;
 f32 winning_master_class_notice_alpha;
-WinCar *winning_run_cars;
+CarBody *winning_run_cars;
 s32 winning_highlight_place;
 s32 winning_highlight_active;
 s32 winning_winner_robs_visible;
@@ -789,7 +758,7 @@ void winning_begin_exit(void) {
 void winning_run_init(void) {
     MachineParameterRecord param;
     s16 i;
-    WinCar *car;
+    CarBody *car;
     CpuDriver *cpu_driver;
 
     winning_frame = 0;
@@ -813,9 +782,9 @@ void winning_run_init(void) {
     if (winning_flags & 2) {
         StaffRollInit(1, 1, 1.0f);
         event_set_manager(winning_calc_event_manager);
-        event_set("StaffRollMain", (TaskCallback)StaffRollMain, NULL, 2);
+        event_set("StaffRollMain", StaffRollMain, NULL, 2);
         event_set_manager(winning_disp_event_manager);
-        event_set("StaffRollDisp", (TaskCallback)StaffRollDisp, NULL, 2);
+        event_set("StaffRollDisp", StaffRollDisp, NULL, 2);
     }
     winning_highlight_place = 0;
     winning_highlight_active = 0;
@@ -852,10 +821,10 @@ static inline f32 winning_clamp(f32 value, f32 low, f32 high) {
 }
 
 void winning_run_update(void) {
-    WinCar *car;
+    CarBody *car;
     s16 index;
     s32 first_index;
-    WinCar *first_car;
+    CarBody *first_car;
     FontDrawPacket packet;
     GamePlayer result;
     f32 fade;
@@ -1170,13 +1139,13 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     }
     winning_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
     event_set_manager(calc_manager);
-    event_set("WinningCalc", (TaskCallback)WinningCalc, NULL, 5);
+    event_set("WinningCalc", WinningCalc, NULL, 5);
     event_set_manager(disp_manager);
     light_init_buf(winning_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, winning_light_buffer, 3);
-    event_set("mot_light_calc", (TaskCallback)mot_light_calc, NULL, 5);
-    event_set("WinningDisp", (TaskCallback)WinningDisp, NULL, 10);
-    event_set("mot_light_disp", (TaskCallback)mot_light_disp, NULL, 11);
+    event_set("LightMain", LightMain, winning_light_buffer, 3);
+    event_set("mot_light_calc", mot_light_calc, NULL, 5);
+    event_set("WinningDisp", WinningDisp, NULL, 10);
+    event_set("mot_light_disp", mot_light_disp, NULL, 11);
     winning_init_stage();
     {
         Vec3 dir = {0.0f, 0.0f, 200.0f};
@@ -1215,7 +1184,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 /* fzgx:end winning_init */
 
 /* fzgx:begin WinningCalc */
-void WinningCalc(void) {
+void WinningCalc(void *context) {
     if (winning_flags & 0x80000000) {
         winning_debug_control();
     }
@@ -1228,7 +1197,7 @@ void WinningCalc(void) {
 /* fzgx:end WinningCalc */
 
 /* fzgx:begin WinningDisp */
-void WinningDisp(void) {
+void WinningDisp(void *context) {
     if (winning_flags & 0x80000000) {
         winning_debug_draw();
     }
@@ -1334,10 +1303,10 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     rob->flags |= 0xC0000000U;
     rob->winner = index;
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("RobExec", (TaskCallback)RobExec, rob, 10);
+    event_set("RobExec", RobExec, rob, 10);
     event_set("set_winner_rank", (TaskCallback)set_winner_rank, rob, 11);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
+    event_set("RobDispClip", RobDispClip, rob, 10);
 }
 /* fzgx:end winning_load_winner_rob */
 
@@ -1407,20 +1376,20 @@ void winning_update_winner_rob(Rob *rob) {
 
 /* fzgx:begin set_winner_rank */
 void set_winner_rank(Rob *rob) {
-    BgWinGxWork *info = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *info = current_background.work;
 
     switch (rob->winner) {
     case 0:
-        rob->pos = info->positions[WIN_POS_FIRST_PLACE];
+        rob->pos = info->positions[2];
         break;
     case 1:
-        rob->pos = info->positions[WIN_POS_SECOND_PLACE];
+        rob->pos = info->positions[3];
         break;
     case 2:
-        rob->pos = info->positions[WIN_POS_THIRD_PLACE];
+        rob->pos = info->positions[4];
         break;
     default:
-        rob->pos = info->positions[WIN_POS_THIRD_PLACE];
+        rob->pos = info->positions[4];
         rob->pos.x -= 1.0f;
         rob->pos.y -= 0.5f;
         break;
@@ -1430,24 +1399,24 @@ void set_winner_rank(Rob *rob) {
         case 4:
             switch (rob->winner) {
             case 0:
-                rob->pos.x = 1.0f + info->positions[WIN_POS_FIRST_PLACE].x;
-                rob->pos.y = 0.5f + info->positions[WIN_POS_FIRST_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_FIRST_PLACE].z;
+                rob->pos.x = 1.0f + info->positions[2].x;
+                rob->pos.y = 0.5f + info->positions[2].y;
+                rob->pos.z = 1.5f + info->positions[2].z;
                 break;
             case 1:
-                rob->pos.x = 1.0f + info->positions[WIN_POS_SECOND_PLACE].x;
-                rob->pos.y = 0.5f + info->positions[WIN_POS_SECOND_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_SECOND_PLACE].z;
+                rob->pos.x = 1.0f + info->positions[3].x;
+                rob->pos.y = 0.5f + info->positions[3].y;
+                rob->pos.z = 1.5f + info->positions[3].z;
                 break;
             case 2:
-                rob->pos.x = 1.0f + info->positions[WIN_POS_THIRD_PLACE].x;
-                rob->pos.y = 0.5f + info->positions[WIN_POS_THIRD_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_THIRD_PLACE].z;
+                rob->pos.x = 1.0f + info->positions[4].x;
+                rob->pos.y = 0.5f + info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             default:
-                rob->pos.x = -0.9f + info->positions[WIN_POS_THIRD_PLACE].x;
-                rob->pos.y = info->positions[WIN_POS_THIRD_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_THIRD_PLACE].z;
+                rob->pos.x = -0.9f + info->positions[4].x;
+                rob->pos.y = info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             }
             break;
@@ -1458,14 +1427,14 @@ void set_winner_rank(Rob *rob) {
 
             switch (rob->winner) {
             case 0:
-                rob->pos.x = 1.0f + info->positions[WIN_POS_FIRST_PLACE].x;
-                rob->pos.y = info->positions[WIN_POS_FIRST_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_FIRST_PLACE].z;
+                rob->pos.x = 1.0f + info->positions[2].x;
+                rob->pos.y = info->positions[2].y;
+                rob->pos.z = 1.5f + info->positions[2].z;
                 break;
             case 1:
-                rob->pos.x = 1.0f + info->positions[WIN_POS_THIRD_PLACE].x;
-                rob->pos.y = info->positions[WIN_POS_THIRD_PLACE].y;
-                rob->pos.z = 1.5f + info->positions[WIN_POS_THIRD_PLACE].z;
+                rob->pos.x = 1.0f + info->positions[4].x;
+                rob->pos.y = info->positions[4].y;
+                rob->pos.z = 1.5f + info->positions[4].z;
                 break;
             }
             info->place_objects[2]->pos = (Vec3){0.0f, 0.0f, 0.0f};
@@ -1659,9 +1628,10 @@ void winning_load_other_robs(void) {
 /* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
  * GX has the same constants. */
-void set_other_rob_pos(Rob *rob) {
+void set_other_rob_pos(void *context) {
+    Rob *rob = context;
     s16 n = rob->winner;
-    BgWinGxWork *info = (BgWinGxWork *)current_background.work;
+    BgWinGxWork *info = current_background.work;
 
     if (n < 8) {
         vec_set_xyz(&rob->pos, -1.5f + 0.5f * n, 0.0f, 0.0f);
@@ -1678,7 +1648,7 @@ void set_other_rob_pos(Rob *rob) {
     if (n == 26 && winning_other_robs_have_trio == 0) {
         vec_set_xyz(&rob->pos, -2.0f, 0.0f, 0.0f);
     }
-    mathutil_mtxA_from_translate(&info->positions[WIN_POS_OTHER_ROBS]);
+    mathutil_mtxA_from_translate(&info->positions[1]);
     mathutil_mtxA_tf_point(&rob->pos, &rob->pos);
     rob->scale = 1.0f;
 }
@@ -1695,10 +1665,10 @@ static inline void winning_rob_create(s16 id) {
     rob->flags |= 0xC0000000U;
     rob->winner = winning_other_rob_place;
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("RobExec", (TaskCallback)RobExec, rob, 10);
-    event_set("set_other_rob_pos", (TaskCallback)set_other_rob_pos, rob, 11);
+    event_set("RobExec", RobExec, rob, 10);
+    event_set("set_other_rob_pos", set_other_rob_pos, rob, 11);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
+    event_set("RobDispClip", RobDispClip, rob, 10);
 }
 
 void winning_load_other_rob(s32 car) {
@@ -1773,13 +1743,13 @@ void winning_activate_robs(void) {
 /* fzgx:begin winning_init_stage */
 void winning_init_stage(void) {
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("StageCalc", (TaskCallback)StageCalc, NULL, 21);
-    event_set("BackGroundCalc", (TaskCallback)BackGroundCalc, NULL, 23);
+    event_set("StageCalc", StageCalc, NULL, 21);
+    event_set("BackGroundCalc", BackGroundCalc, NULL, 23);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("FogMain", (TaskCallback)FogMain, NULL, 4);
+    event_set("FogMain", FogMain, NULL, 4);
     event_set("FogOff", (TaskCallback)FogOff, NULL, 29);
-    event_set("StageDisp", (TaskCallback)StageDisp, NULL, 7);
-    event_set("BackGroundDisp", (TaskCallback)BackGroundDisp, NULL, 10);
+    event_set("StageDisp", StageDisp, NULL, 7);
+    event_set("BackGroundDisp", BackGroundDisp, NULL, 10);
     FogOff();
     stage_load(50);
 }
@@ -1814,20 +1784,20 @@ static void winning_stripped_suffix(f32 *f) {
  * three plain stores 38 rows differ. The first two locals are set in one statement because, set one after the other,
  * two loads at the start change places (6 rows). */
 void winning_run_load_cars(void) {
-    CarEntry *entry;
+    CarLoadEntry *entry;
     RaceResultEntry *racer;
     RaceResult *win;
     RaceResultEntry *racers;
     s16 i;
     CpuDriver *cpu_driver;
     Car *rcar;
-    WinCar *car;
+    CarBody *car;
     s16 j;
     MachineParameterRecord *preset;
     s16 slot;
     s32 bit;
     MachineRecord *machine;
-    CarEntry entries[3];
+    CarLoadEntry entries[3];
     MachineParameterRecord param;
 
     racers = (win = winning_result)->entries;
@@ -1838,9 +1808,9 @@ void winning_run_load_cars(void) {
     event_init(winning_car_disp_event_manager, 128);
     burner_init();
     event_set_manager(winning_car_calc_event_manager);
-    event_set("Burner", (TaskCallback)Burner, NULL, 10);
+    event_set("Burner", Burner, NULL, 10);
     event_set_manager(winning_car_disp_event_manager);
-    event_set("BurnerDisp", (TaskCallback)BurnerDisp, NULL, 21);
+    event_set("BurnerDisp", BurnerDisp, NULL, 21);
     effect_init();
     winning_car_event_params = alloc_zeroed_from_heap(__OSCurrHeap, 0x14B8, "winning.c", 0xA66);
     *winning_car_event_params |= 0x20C040;
@@ -1855,31 +1825,31 @@ void winning_run_load_cars(void) {
             slot = i;
         }
         entry->index = i;
-        entry->id = racers[slot].car;
-        entry->color = racers[slot].color;
-        bit = 31 - PPC_CNTLZW(entry->color);
+        entry->car = racers[slot].car;
+        entry->color_mask = racers[slot].color;
+        bit = 31 - PPC_CNTLZW(entry->color_mask);
         switch (bit & 3) {
         case 0:
-            entry->color = 0x10;
+            entry->color_mask = 0x10;
             break;
         case 1:
-            entry->color = 0x20;
+            entry->color_mask = 0x20;
             break;
         case 2:
-            entry->color = 0x40;
+            entry->color_mask = 0x40;
             break;
         case 3:
-            entry->color = 0x80;
+            entry->color_mask = 0x80;
             break;
         default:
-            entry->color = 0x10;
+            entry->color_mask = 0x10;
             break;
         }
         entry->lod_mask = 2;
-        if (entry->id >= 41) {
+        if (entry->car >= 41) {
             machine = racers[slot].machine;
             if (machine != NULL && (machine->flags & 0x80000000)) {
-                mem_util_set(entry->parts, 0, 16);
+                mem_util_set(&entry->parts, 0, sizeof(entry->parts));
                 if (machine->flags & 0x40000000) {
                     winning_has_custom_machine = 1;
                     if (slot == 0) {
@@ -1895,13 +1865,13 @@ void winning_run_load_cars(void) {
                         }
                     }
                     entry->flags |= 0x4000000;
-                    entry->parts[0] = machine->parts[0].id;
-                    entry->parts[1] = machine->parts[1].id;
-                    entry->parts[2] = machine->parts[2].id;
+                    entry->parts.indices[0] = machine->parts[0].id;
+                    entry->parts.indices[1] = machine->parts[1].id;
+                    entry->parts.indices[2] = machine->parts[2].id;
                 } else {
-                    entry->id = machine->car;
+                    entry->car = machine->car;
                 }
-                entry->parts_lod_mask = entry->lod_mask;
+                entry->parts.lod_mask = entry->lod_mask;
             }
         }
         entry++;
@@ -1942,21 +1912,21 @@ void winning_run_load_cars(void) {
         switch (j) {
         case 0:
             cpu_driver->mode = 0x22;
-            car->pos_x = 0.0f;
-            car->pos_z = 1.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = 0.0f;
+            car->pos.z = 1.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         case 1:
             cpu_driver->mode = 0x23;
-            car->pos_x = 4.0f;
-            car->pos_z = 5.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = 4.0f;
+            car->pos.z = 5.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         case 2:
             cpu_driver->mode = 0x24;
-            car->pos_x = -4.0f;
-            car->pos_z = 5.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = -4.0f;
+            car->pos.z = 5.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         }
         mem_util_copy(&param, preset, sizeof(MachineParameterRecord));
@@ -2716,7 +2686,7 @@ void winning_draw_results(void) {
 /* fzgx:end winning_draw_results */
 
 /* fzgx:begin mot_light_calc */
-void mot_light_calc(void) {
+void mot_light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
 
     light_load_spec(&winning_light_pos);
@@ -2731,7 +2701,7 @@ void mot_light_calc(void) {
 /* fzgx:end mot_light_calc */
 
 /* fzgx:begin mot_light_disp */
-void mot_light_disp(void) {
+void mot_light_disp(void *context) {
 }
 /* fzgx:end mot_light_disp */
 

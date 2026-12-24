@@ -291,15 +291,16 @@ static inline int to_lower(int c) {
 // Keep sampling candidates until one satisfies the required and forbidden flags.
 s16 parts_get_random_flagged(s16 kind, u32 required_mask, u32 forbidden_mask) {
     s16 candidate_index;
-    s32 random_or_flags;
+    s32 random;
+    s32 part_flags;
 
     do {
         game_rand_seed = game_rand_seed * 0x676a4b6b + 0x33cb;
-        random_or_flags = (game_rand_seed >> 16) & 0x7fff;
+        random = (game_rand_seed >> 16) & 0x7fff;
         candidate_index =
-            parts_get_part_of_kind(kind, (random_or_flags % parts_get_count_of_kind(kind)));
-        random_or_flags = parts_get_flags(candidate_index);
-    } while ((required_mask & random_or_flags) == 0 ||
+            parts_get_part_of_kind(kind, (random % parts_get_count_of_kind(kind)));
+        part_flags = parts_get_flags(candidate_index);
+    } while ((required_mask & part_flags) == 0 ||
              (forbidden_mask & parts_get_flags(candidate_index)) != 0);
 
     return candidate_index;

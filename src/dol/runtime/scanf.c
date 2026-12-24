@@ -307,7 +307,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                     *(int *)arg_ptr = long_num;
                     break;
                 case char_argument:
-                    *(s8 *)arg_ptr = long_num;
+                    *arg_ptr = long_num;
                     break;
                 case short_argument:
                     *(s16 *)arg_ptr = long_num;
@@ -364,7 +364,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                     *(uint *)arg_ptr = u_long_num;
                     break;
                 case char_argument:
-                    *(u8 *)arg_ptr = u_long_num;
+                    *arg_ptr = u_long_num;
                     break;
                 case short_argument:
                     *(u16 *)arg_ptr = u_long_num;
@@ -425,7 +425,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                     c = read_char;
                     if (format.argument_options == wchar_argument) {
                         mbtowc(((wchar_t *)arg_ptr), &c, 1);
-                        (wchar_t *)arg_ptr++;
+                        arg_ptr++;
                     } else {
                         *arg_ptr++ = c;
                     }
@@ -528,7 +528,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                     break;
                 }
                 case char_argument: {
-                    *(char *)arg_ptr = chars_read;
+                    *arg_ptr = chars_read;
                     break;
                 }
                 case long_long_argument: {
@@ -552,7 +552,7 @@ exit:
 }
 
 int __StringRead(void *context, int character, int action) {
-    __InStrCtrl *control = (__InStrCtrl *)context;
+    __InStrCtrl *control = context;
     char result;
 
     switch (action) {
@@ -585,7 +585,7 @@ int vsscanf(const char *s, const char *format, va_list arg) {
         return -1;
     }
     isc.NullCharDetected = 0;
-    return __sformatter(&__StringRead, (void *)&isc, format, arg);
+    return __sformatter(&__StringRead, &isc, format, arg);
 }
 
 int sscanf(const char *s, const char *format, ...) {

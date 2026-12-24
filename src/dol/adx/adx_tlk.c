@@ -531,7 +531,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
         now_scale = ADXSJD_GetSfreq(handle->decoder);
         now_count = now_count * (16 / ADXSJD_GetOutBps(handle->decoder));
         *count = (s32)((f32)adxt_time_unit * ((f32)now_count / (f32)now_scale));
-        *count = ((*count) + ((handle->playback_time) + (1)));
+        *count = ((*count) + ((handle->playback_time) + 1));
     } else {
         *count = 0;
     }
@@ -674,8 +674,7 @@ void ADXT_Destroy(ADXTHandle *adxt) {
             adxt->stream_sj = 0;
             sj->interface->destroy(sj);
         }
-        i = 0;
-        while (i < adxt->maximum_channels) {
+        for (i = 0; i < adxt->maximum_channels; i++) {
             if (adxt->output_sj[i] != 0) {
                 SJ *sj = adxt->output_sj[i];
                 adxt->output_sj[i] = 0;
@@ -691,7 +690,6 @@ void ADXT_Destroy(ADXTHandle *adxt) {
                 adxt->amp_output[i] = 0;
                 sj->interface->destroy(sj);
             }
-            i++;
         }
         if (adxt->amp != 0) {
             ADX_AMP *amp = adxt->amp;

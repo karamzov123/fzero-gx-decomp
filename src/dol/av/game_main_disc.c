@@ -1,4 +1,6 @@
 #include "dolphin/gx/GXStruct.h"
+#include "dol/lg.h"
+#include "dolphin/pad.h"
 #include "types.h"
 #include "byte_order.h"
 #include "dolphin/gx/GXFunc.h"
@@ -52,18 +54,6 @@ typedef struct StringGroup {
     s32 numStrings;
 } StringGroup;
 
-typedef struct {
-    u16 button;
-    u8 flags_to_right_paddle[7];
-    s8 err;
-} Rec8;
-
-typedef struct {
-    u16 button;
-    u8 stickX_to_analogB[8];
-    s8 err;
-} RecC;
-
 #define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
 
 #include "mathutil_data.h"
@@ -101,8 +91,6 @@ extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);
 extern void av_frame_begin(void);
 extern s32 OSGetResetSwitchState(void);
-extern void PADRead(void *);
-extern void LGRead(void *);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 extern void OSResetSystem(int, u32, int);
 s32 disc_error_is_wide_char(u8 *str);
@@ -483,16 +471,16 @@ static void InitFontCache(void) {
     StringGroup *group;
     void *font;
     void *font_load_buffer;
-    uintptr_t arena;
+    void *arena;
     s32 groupIndex;
     u32 language;
     char **strings;
     s32 stringIndex;
 
-    arena = (uintptr_t)OSGetArenaHi();
+    arena = OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
     font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
-    OSLoadFont((OSFontHeader *)font, font_load_buffer);
+    OSLoadFont(font, font_load_buffer);
     for (language = LANGUAGE_ENGLISH; language <= LANGUAGE_ITALIAN; language++) {
         switch (language) {
         case LANGUAGE_ENGLISH:
@@ -524,7 +512,7 @@ static void InitFontCache(void) {
             }
         }
     }
-    OSSetArenaHi((void *)arena);
+    OSSetArenaHi(arena);
 }
 #endif
 
@@ -778,7 +766,7 @@ static inline void InitFontCache(void) {
     s32 groupIndex;
     char **strings;
     s32 stringIndex;
-    uintptr_t arena;
+    void *arena;
 
     if (OSGetFontEncode() == 1) {
         disc_message_groups = VERSION_SELECT(discMessagesEnglish, discMessagesEnglish, discMessagesJapanese);
@@ -787,7 +775,7 @@ static inline void InitFontCache(void) {
         disc_message_groups = discMessagesEnglish;
         disc_message_group_count = 6;
     }
-    arena = (uintptr_t)OSGetArenaHi();
+    arena = OSGetArenaHi();
     if (OSGetFontEncode() == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
         font_load_buffer = OSAllocFromArenaHi(0x4D000, 32);
@@ -795,7 +783,7 @@ static inline void InitFontCache(void) {
         font = OSAllocFromArenaHi(0x10120, 32);
         font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
     }
-    OSLoadFont((OSFontHeader *)font, font_load_buffer);
+    OSLoadFont(font, font_load_buffer);
     group = disc_message_groups;
     for (groupIndex = 0; groupIndex < (s32)disc_message_group_count; groupIndex++, group++) {
         strings = group->lines;
@@ -826,7 +814,7 @@ static inline void InitFontCache(void) {
             disc_font_glyph_count = count;
         }
     }
-    OSSetArenaHi((void *)arena);
+    OSSetArenaHi(arena);
     disc_error_set_poll_callback(disc_error_check_reset);
     disc_error_set_skip_callback(0);
 }
@@ -953,9 +941,9 @@ void disc_error_set_poll_callback(void (*callback)(void)) {
 }
 
 void disc_error_check_reset(void) {
-    RecC pads[4];
-    Rec8 wheels[4];
-    RecC *p;
+    PADStatus pads[4];
+    LGStatus wheels[4];
+    PADStatus *p;
     u32 j;
     u32 i;
     u32 n;
@@ -966,8 +954,8 @@ void disc_error_check_reset(void) {
 
     p = pads;
     for (j = 0; j < 4; j++) {
-        if (wheels[j].err != -1) {
-            p[j].button = wheels[j].button;
+        if (wheels[j].err != LG_ERR_NO_CONTROLLER) {
+            p[j].button = wheels[j].buttons;
             p[j].err = 0;
         }
     }

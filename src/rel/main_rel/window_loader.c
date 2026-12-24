@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "dolphin/dvd.h"
 extern int DVDOpen(void*, DVDFileInfo*);
 extern void DVDClose(DVDFileInfo*);
@@ -54,7 +55,7 @@ void window_load_rel(void* path, FaceWindowModule* output) {
     if (DVDOpen(path, &local) == 0) {
         return;
     }
-    size = (local.length + 0x1f) & ~0x1f;
+    size = OSRoundUp32B(local.length);
     if (av_system_extra_mem_bottom < 0x82000000) {
         object = alloc_from_extra_mem_bottom(size, 0x20);
         output->data = object;

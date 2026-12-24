@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
@@ -11,7 +12,6 @@
 #include "msl/string.h"
 extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 extern void __DVDPrintFatalMessage(void);
-extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern void __fstLoad(void);
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
@@ -87,8 +87,6 @@ void OSReport(const char *msg, ...);
 void OSCreateAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void OSRegisterVersion(const char *id);
-void OSSleepThread(OSThreadQueue *queue);
-void OSWakeupThread(OSThreadQueue *queue);
 BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
@@ -188,7 +186,7 @@ void DVDInit() {
     __DVDFSInit();
     __DVDClearWaitingQueue();
     __DVDInitWA();
-    bootInfo = (OSBootInfo *)((void *)((u32)(0x0000) + (0x8000 << 16)));
+    bootInfo = OSPhysicalToCached(0x0000);
     IDShouldBe = &(bootInfo->DVDDiskID);
     __OSSetInterruptHandler(21, __DVDInterruptHandler);
     __OSUnmaskInterrupts(0x400);
@@ -208,7 +206,7 @@ void stateReadingFST(void) {
     if (bootInfo->FSTMaxLength < BB2.FSTLength) {
         OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
-    DVDLowRead(bootInfo->FSTLocation, (BB2.FSTLength + 0x1f) & ~0x1f,
+    DVDLowRead(bootInfo->FSTLocation, OSRoundUp32B(BB2.FSTLength),
                 BB2.FSTPosition, cbForStateReadingFST);
 }
 
@@ -244,7 +242,7 @@ void cbForStateError(u32 intType) {
         __DVDPrintFatalMessage();
         block = executing;
         FatalErrorFlag = 1;
-        executing = (DVDCommandBlock *)&DummyCommandBlock;
+        executing = &DummyCommandBlock;
         if (block->callback != 0) {
             block->callback(-1, block);
         }
@@ -507,7 +505,7 @@ void cbForStateCheckID2(u32 intType) {
             OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
         DVDLowRead(bootInfo->FSTLocation,
-                    (BB2.FSTLength + 0x1f) & ~0x1f,
+                    OSRoundUp32B(BB2.FSTLength),
                     BB2.FSTPosition,
                     cbForStateReadingFST);
     } else {
@@ -716,7 +714,7 @@ void stateBusy(DVDCommandBlock *block) {
             block->currTransferSize = block->length - block->transferredSize > 0x80000
                                           ? 0x80000
                                           : block->length - block->transferredSize;
-            DVDLowRead((void *)((u8 *)block->addr + block->transferredSize),
+            DVDLowRead(((u8 *)block->addr + block->transferredSize),
                         block->currTransferSize, block->offset + block->transferredSize,
                         cbForStateBusy);
         }

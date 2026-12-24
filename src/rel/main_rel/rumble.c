@@ -36,7 +36,7 @@ void RumbleInit(void) {
     rumble_flags |= 1;
 }
 
-void RumbleMain(void) {
+void RumbleMain(void *context) {
     int i;
     RumbleMotorState *dst;
     RumbleRequest *src;

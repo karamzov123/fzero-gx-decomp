@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
@@ -504,7 +505,7 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
                     av_disp_call_display_list(material->skinnedList[i], material->skinnedSize[i]);
                 } else {
                     if (model->flags & 0x20) {
-                        material->skinnedList[i] = (void *)(((uintptr_t)model->skinnedEnd + 31) & ~0x1F);
+                        material->skinnedList[i] = (void *)OSRoundUp32B(model->skinnedEnd);
                         gxutil_begin_display_list(material->skinnedList[i], 0x80000);
                         GXResetWriteGatherPipe();
                     }
@@ -659,8 +660,8 @@ typedef struct HostSkinVertex {
    DMA. Positions are weighted; retail adds the rotated normals without the weight. */
 void av_disp_skin_vertices(void *skin) {
     HostSkin *header = skin;
-    const HostSkinSource *src = (const HostSkinSource *)((u8 *)skin + header->sourceOffset);
-    HostSkinVertex *out = (HostSkinVertex *)((u8 *)skin + header->vertexOffset);
+    const HostSkinSource *src = (skin + header->sourceOffset);
+    HostSkinVertex *out = (skin + header->vertexOffset);
     s32 count = header->count;
 
     do {
@@ -810,7 +811,7 @@ void av_disp_draw_strips_offset32(u32 attributes, void *vertices, void *list, u3
         GX_WRITE_U8(0x98);
         GX_WRITE_U16(n);
         do {
-            const f32 *v = (const f32 *)((u8 *)vertices + *in++);
+            const f32 *v = (vertices + *in++);
             s32 i;
 
             for (i = 0; i < 6; i++) GX_WRITE_F32(v[i]);

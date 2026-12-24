@@ -32,6 +32,9 @@ typedef struct OrdTblNode {
     void (*drawFunc)(struct OrdTblNode *);
 } OrdTblNode;
 
+/* Casts a draw function that takes its own node type. */
+typedef void (*OrdTblDrawFunc)(OrdTblNode *);
+
 /* coli.c, coli_b.c */
 struct TrackQuery;
 

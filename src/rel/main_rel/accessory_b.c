@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "game/main_rel/car_types.h"
@@ -35,26 +36,19 @@ typedef struct {
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-typedef struct {
-    f32 x, y, z;
-} TagPos;
 
 typedef struct {
-    u8 next[4];
-    void *draw;
+    OrdTblNode node;
     u8 mtx[0x30];
     f32 scale;
     char text[1];
 } DisplayData;
 
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern s32 camera_get_mode(void);
+extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
-extern s32 bitmap_is_loaded(s32);
+extern s32 bitmap_is_loaded(s32 index);
 extern void font_set_color(GXColor value);
-extern void *ord_tbl_get_entry_for_pos(void *);
-extern void ord_tbl_insert_node(void *, void *);
-extern void *ord_tbl_alloc_node(u32);
 extern void objput_draw_model(void *obj);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_view_driving(u8);
@@ -87,12 +81,12 @@ extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 #include "mathutil_data.h"
 
 void check_reset(void);
-void Check(void);
-void CheckDisp(void);
+void Check(void *context);
+void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
 void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
-void check_setup_tag_ortho(void);
-void check_draw_tag_text(DisplayData *tag);
+void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
+void check_draw_tag_text(OrdTblNode *node);
 s8 check_get_car_with_port(s8 car_index);
 
 u32 check_behind_cars[4];
@@ -111,7 +105,7 @@ void check_reset(void) {
     check_show_tag_text[0] = 0;
 }
 
-void Check(void) {
+void Check(void *context) {
     s16 item;
     u32 i;
     u32 j;
@@ -122,8 +116,8 @@ void Check(void) {
     outer_count = camera_get_view_count();
     for (i = 0; i < outer_count; i++) {
         if ((item = camera_get_view_car(i)) == 0xFFFFFFFF) {
-            ((f32 *)&check_behind_dists)[i] = 0.0f;
-            ((u32 *)&check_behind_cars)[i] = 0;
+            check_behind_dists[i] = 0.0f;
+            check_behind_cars[i] = 0;
         } else {
             int found;
             f32 limit;
@@ -135,20 +129,20 @@ void Check(void) {
                     f32 value = car_get_course_gap(item, j);
                     if (!(value > limit)) {
                         if (!found) {
-                            ((f32 *)&check_behind_dists)[i] = value;
+                            check_behind_dists[i] = value;
                             found = 1;
-                            ((u32 *)&check_behind_cars)[i] = j;
+                            check_behind_cars[i] = j;
                         }
-                        if (value > ((f32 *)&check_behind_dists)[i]) {
-                            ((u32 *)&check_behind_cars)[i] = j;
-                            ((f32 *)&check_behind_dists)[i] = value;
+                        if (value > check_behind_dists[i]) {
+                            check_behind_cars[i] = j;
+                            check_behind_dists[i] = value;
                         }
                     }
                 }
             }
             if (!found) {
-                ((u32 *)&check_behind_cars)[i] = 0;
-                ((f32 *)&check_behind_dists)[i] = 0.0f;
+                check_behind_cars[i] = 0;
+                check_behind_dists[i] = 0.0f;
             }
         }
     }
@@ -161,7 +155,7 @@ static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
     return (y0 * x1 - y1 * x0) / (x1 - x0) + x * ((y1 - y0) / (x1 - x0));
 }
 
-void CheckDisp(void) {
+void CheckDisp(void *context) {
     s32 player;
     f32 dist;
     u32 target;
@@ -189,8 +183,8 @@ void CheckDisp(void) {
     s8 mode;
 
     player = camera_get_current_view();
-    dist = ((f32 *)&check_behind_dists)[player];
-    target = ((u32 *)&check_behind_cars)[player];
+    dist = check_behind_dists[player];
+    target = check_behind_cars[player];
     id = camera_get_view_car(player);
     if (camera_is_view_driving(player) == 0) {
         return;
@@ -482,7 +476,7 @@ void check_draw_overhead_tags(void) {
  rival_car=game_get_rival_car_index();
  if (mode_current == MD_STORY) mode=story_progress.show_rank_tags;
  for(i=0;i<race.racer_count;i++) {
- o=(CarBody *)car_get_body(i);
+ o=car_get_body(i);
  if(o->flags & 0x8000880) continue;
  progress=(u8 *)o->progress;
  if(o->camera_slot != -1 && camera_get_current_view() == o->camera_slot) continue;
@@ -494,29 +488,29 @@ void check_draw_overhead_tags(void) {
  if(o->flags & 0x10000) continue;
  car_get_ground_normal(i,&ground_normal);
  if(idx!=-1) {
- if(((0)[check_show_tag_text]) != 0) {
+ if((0[check_show_tag_text]) != 0) {
  if(link_get_player_name(idx,player_name)!=0) {
- check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)player_name,(void *)0,0,is_rival,0,val);
+ check_draw_marker_tag(o->mtx,&ground_normal,player_name,(void *)0,0,is_rival,0,val);
  continue;
  }
  }
- check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,effect_models->entries[port_tag_models[idx]].model,0,is_rival,0,val);
+ check_draw_marker_tag(o->mtx,&ground_normal,(void *)0,effect_models->entries[port_tag_models[idx]].model,0,is_rival,0,val);
  continue;
  }
  if(mode!=0) {
  u8 lvl=progress[0x115];
  if(lvl<3) {
- check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,effect_models->entries[rank_tag_models[lvl]].model,0,is_rival,0,val);
+ check_draw_marker_tag(o->mtx,&ground_normal,(void *)0,effect_models->entries[rank_tag_models[lvl]].model,0,is_rival,0,val);
  continue;
  }
  }
  if(!is_rival) continue;
- check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,(void *)0,0,is_rival,0,val);
+ check_draw_marker_tag(o->mtx,&ground_normal,(void *)0,(void *)0,0,is_rival,0,val);
  }
  if(ghost_is_shown()!=0) {
  if(mode_current==MD_STORY && story_progress.rival_car==-2) {
  ghost_up.x=0.0f; ghost_up.y=1.0f; ghost_up.z=0.0f;
- check_draw_marker_tag((void *)ghost_draw_mtxs,(void *)&ghost_up,(void *)0,(void *)0,1,1,0,val);
+ check_draw_marker_tag(ghost_draw_mtxs,&ghost_up,(void *)0,(void *)0,1,1,0,val);
  return;
  }
  }
@@ -526,11 +520,12 @@ void check_draw_overhead_tags(void) {
  for(j=0;j<ghost_get_count();j++) {
  label=ghost_get_label(j);
  if(main_language!=LANGUAGE_JAPANESE && strstr((char *)label,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) label=(u8 *)staff_ghost;
- check_draw_marker_tag((void *)&ghost_draw_mtxs[j],(void *)&up,(void *)label,(void *)0,1,0,0,val);
+ check_draw_marker_tag(&ghost_draw_mtxs[j],&up,label,(void *)0,1,0,0,val);
  }
  }
  }
  }
+ return;
 }
 
 
@@ -605,13 +600,13 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model
         model = ord_tbl_alloc_node(0x50);
         if (model != 0) {
 {
-    u32 origin[3] = {0, 0, 0};
-    DisplayData *data = (DisplayData *)model;
+    Vec3 origin = {0.0f, 0.0f, 0.0f};
+    DisplayData *data = model;
             mathutil_mtxA_to_mtx(data->mtx);
             data->scale = 1.0f / distance_scale;
-            data->draw = (void *)check_draw_tag_text;
+            data->node.drawFunc = check_draw_tag_text;
             strcpy(data->text, (const char *)text);
-            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(origin), data);
+            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(&origin), &data->node);
 }
         }
     } else {
@@ -623,7 +618,7 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model
 
 
 
-void check_setup_tag_ortho(void) {
+void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     Mtx44 out;
 
     C_MTXOrtho(&out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
@@ -635,20 +630,21 @@ void check_setup_tag_ortho(void) {
 
 
 
-void check_draw_tag_text(DisplayData *tag)
+void check_draw_tag_text(OrdTblNode *node)
 {
+    DisplayData *tag = (DisplayData *)node;
     f32 z;
     f32 scale;
     f32 depth;
     f32 size;
-    TagPos vec;
+    Vec3 vec;
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(0x140);
     scale = get_perspective_tan();
     mathutil_mtxA_from_mtx(tag->mtx);
     font_reset();
     font_set_type(5);
-    if (strcmp((void *)tag->text, "STAFF") == 0) {
+    if (strcmp(tag->text, "STAFF") == 0) {
         GXColor color = {0xFF, 0xFF, 0x10, 0xFF};
         font_set_color(color);
     }
@@ -656,9 +652,9 @@ void check_draw_tag_text(DisplayData *tag)
     depth = -90000.1 - 9000.0 / z;
     psvec_set(&vec, z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     font_set_z(-depth);
-    mathutil_mtxA_project_to_screen(&vec, (void *)&vec, scale);
+    mathutil_mtxA_project_to_screen(&vec, &vec, scale);
     font_set_pos(vec.x, vec.y);
-    font_set_vertex_callback((FontVertexCallback)check_setup_tag_ortho);
+    font_set_vertex_callback(check_setup_tag_ortho);
     font_enable_shadow();
     font_set_align(0x11);
     if (tag->scale < 0.5f) {

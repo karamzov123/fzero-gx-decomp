@@ -124,7 +124,7 @@ s32 WriteUARTN(const void *buf, unsigned long len) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    for (ptr = (char *)buf; ptr - (const char *)buf < len; ptr++) {
+    for (ptr = buf; ptr - (const char *)buf < len; ptr++) {
         if (*ptr == '\n')
             *ptr = '\r';
     }
@@ -148,7 +148,7 @@ s32 WriteUARTN(const void *buf, unsigned long len) {
             if (qLen < 4 && qLen < len)
                 break;
             xLen = (len < 4) ? (long)len : 4;
-            EXIImm(exi_uart_chan, (void *)buf, xLen, 1, NULL);
+            EXIImm(exi_uart_chan, buf, xLen, 1, NULL);
             buf = (const u8 *)buf + xLen;
             len -= xLen;
             qLen -= xLen;

@@ -1,3 +1,5 @@
+#include "rel/main_rel/ord_tbl_api.h"
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "game/accessory.h"
 #include "game/hud_source.h"
@@ -37,7 +39,7 @@ struct ArenaData {
 
 
 
-extern u8 ord_tbl_nodes[];
+extern OrdTblNode ord_tbl_nodes[0x1000];
 extern s32 memcard_enabled;
 extern s32 screen_show_border_lines;
 #include "game/mode.h"
@@ -83,8 +85,6 @@ extern void font_load_file_to_aram(void);
 extern void font_init(void);
 extern void load_init_bitmaps(void);
 extern void window_load(void);
-extern void ord_tbl_init_buffer(void *, u32);
-extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void objput_init(void);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void load_init(void);
@@ -103,7 +103,6 @@ extern void alloc_init(void);
 extern void av_frame_begin(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);
-extern void ord_tbl_reset(void);
 extern void disc_error_check(void);
 extern void pad_update(void);
 extern void memcard_update(void);
@@ -572,9 +571,9 @@ void main_reserve_arena_buffers(void) {
     arena_lo = (uintptr_t)OSGetArenaLo();
     OSGetArenaHi();
     *main_reserved_arena_buffers.stream_buffer = arena_lo;
-    aligned_lo = (arena_lo + main_reserved_arena_buffers.stream_buffer_size + 0x1f) & ~0x1f;
+    aligned_lo = OSRoundUp32B(arena_lo + main_reserved_arena_buffers.stream_buffer_size);
     *main_reserved_arena_buffers.ord_tbl_buffer = aligned_lo;
-    aligned_lo = (aligned_lo + main_reserved_arena_buffers.ord_tbl_buffer_size + 0x1f) & ~0x1f;
+    aligned_lo = OSRoundUp32B(aligned_lo + main_reserved_arena_buffers.ord_tbl_buffer_size);
     OSSetArenaLo((void *)aligned_lo);
 }
 
@@ -615,7 +614,7 @@ struct RaceSelectInitView {
 };
 
 void main_init_race_select(void *race_setup) {
-    struct RaceSelectInitView *data = (struct RaceSelectInitView *)race_setup;
+    struct RaceSelectInitView *data = race_setup;
     mem_util_set(data, 0, 0x14c);
     data->screen_states = 0;
     mem_util_set(data->players, 0, 0x80);
@@ -699,11 +698,11 @@ struct LanguageCode {
 };
 
 void main_load_string_table(void *raw_arg0) {
-    struct LanguageCode *language_code = (struct LanguageCode *)raw_arg0;
+    struct LanguageCode *language_code = raw_arg0;
     u32 size;
     u32 padded_size;
     uintptr_t buffer;
-    u32 file[24];
+    LoadHandle file;
     uintptr_t arena_hi;
     struct LanguageCode *path;
     struct LanguageCode *w;
@@ -714,10 +713,10 @@ void main_load_string_table(void *raw_arg0) {
     w->code0 = language_code->code0;
     w->code1 = language_code->code1;
     av_file_change_dir(("game"));
-    if (!load_open((const char *)path, file)) {
+    if (!load_open((const char *)path, &file)) {
         buffer = 0;
     } else {
-        size = load_get_size(file);
+        size = load_get_size(&file);
         padded_size = size + 0x1f;
         size = padded_size & ~0x1F;
 #if VERSION == VERSION_PAL
@@ -728,13 +727,13 @@ void main_load_string_table(void *raw_arg0) {
         } else {
             buffer = s_gmo_buffer;
         }
-        load_read(file, (void *)buffer, size, 0);
-        load_close(file);
+        load_read(&file, (void *)buffer, size, 0);
+        load_close(&file);
 #else
         arena_hi = (uintptr_t)OSGetArenaHi();
         buffer = arena_hi - size;
-        load_read(file, (void *)buffer, size, 0);
-        load_close(file);
+        load_read(&file, (void *)buffer, size, 0);
+        load_close(&file);
         OSSetArenaHi((void *)buffer);
 #endif
     }

@@ -1,9 +1,9 @@
-#include "minmax.h"
+#include "dolphin/os_address.h"
 #include "game/fog_channel.h"
 #include "game/mode.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/som_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -34,6 +34,7 @@ extern u32 game_rand_seed;
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
+#include "minmax.h"
 extern u8 som_lz_header[32];
 
 extern f32 mathutil_sin(s32 angle);
@@ -43,12 +44,12 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void camera_reset_viewport(s32 index);
 extern s32 camera_is_sphere_visible(void *pos, f32 radius);
-extern void camera_get_view_prev_pos(u8 index, void *out);
-extern void camera_get_view_interest(u8 index, void *out);
-extern void camera_get_view_up(u8 index, void *out);
+extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
+extern void camera_get_view_interest(u8 index, Vec3 *out);
+extern void camera_get_view_up(u8 index, Vec3 *out);
 extern s32 camera_is_view_driving(u8 index);
 extern s32 camera_is_live_stage_shot(void);
-extern s32 coli_get_trigger_area_flags(void *data, s32 mode);
+extern s32 coli_get_trigger_area_flags(Vec3 *, s32 mode);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 extern void background_set_add_color(GXColor *color);
 extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);
@@ -105,9 +106,9 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     }
 
     size0 = (PPC_LWBRX(som_lz_header, 0) + 39) & ~31;
-    size1 = (PPC_LWBRX(som_lz_header, 4) + 31) & ~31;
+    size1 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
-    buffer0 = alloc_from_heap(__OSCurrHeap, ((size1 + 31) & ~31) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    buffer0 = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size1) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
     data = (u8 *)buffer0 + AV_ARCHIVE_HEADER_SIZE;
     if (data == 0) {
         return 0;
@@ -147,8 +148,8 @@ void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
 
     (void)PPC_LWBRX(som_lz_header, 0);
     data_size = PPC_LWBRX(som_lz_header, 4);
-    aligned_size = (data_size + 0x1f) & ~0x1f;
-    data = alloc_from_heap(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    aligned_size = OSRoundUp32B(data_size);
+    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned_size) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
     result = (AvModelArchive *)((u8 *)data + AV_ARCHIVE_HEADER_SIZE);
     if (result == 0) {
         return 0;
@@ -189,9 +190,9 @@ void *mdlload_texture_list_lz(void *name) {
     }
 
     size = (PPC_LWBRX(som_lz_header, 0) + 0x27) & ~0x1f;
-    size2 = (PPC_LWBRX(som_lz_header, 4) + 0x1f) & ~0x1f;
+    size2 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
-    data = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
+    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "mdlload.c", 0x1d6);
     aligned = (s32 *)(((uintptr_t)data + 0x3f) & ~(uintptr_t)0x1f);
     if (aligned == 0) {
         return 0;
@@ -233,8 +234,8 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
 
     first_header_word = PPC_LWBRX(som_lz_header, 0);
     unpacked_size = PPC_LWBRX(som_lz_header, 4);
-    size = (unpacked_size + 31) & ~31;
-    list = alloc_from_heap(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
+    size = OSRoundUp32B(unpacked_size);
+    list = alloc_from_heap(__OSCurrHeap, (OSRoundUp32B(size) + 32), "mdlload.c", 470);
     aligned = (s32 *)(((uintptr_t)list + 63) & ~(uintptr_t)31);
     if (aligned == NULL) {
         return 0;
@@ -253,7 +254,7 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
 void *mdlload_count_archive_models(AvModelArchive *model) {
     s32 index;
 
-    if (model != 0 && model > (AvModelArchive *)OSGetArenaHi()) {
+    if (model != 0 && model > OSGetArenaHi()) {
         for (index = 0; index < (s32)model->count; index++) {
             mdlload_count_model(model->entries[index].name);
         }
@@ -272,7 +273,7 @@ void bg_lig_load(void) {
 
 
 void bg_lig_init(void) {
-    BgLigWork *state = (BgLigWork *)current_background.work;
+    BgLigWork *state = current_background.work;
 
     state->spots.count = 0;
     background_init_common();
@@ -282,7 +283,7 @@ void bg_lig_init(void) {
 
 /* Per view: rain and saved fog; then flash, clouds and rain road. */
 void bg_lig_start(void) {
-    BgLigWork *work = (BgLigWork *)current_background.work;
+    BgLigWork *work = current_background.work;
     s32 count = camera_get_view_count();
     s32 view;
 
@@ -303,7 +304,7 @@ void bg_lig_update(void) {
     BgLigWork *work;
     u32 view_count_mask;
 
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     background_update_common();
     view_count_mask = background_get_view_count_mask();
     count = camera_get_view_count();
@@ -334,7 +335,7 @@ void bg_lig_draw(void) {
     u32 view_count_mask;
 
     view = camera_get_current_view();
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     background_draw_common();
     view_count_mask = background_get_view_count_mask();
 
@@ -350,7 +351,7 @@ void bg_lig_noop(void) {
 
 s32 bg_lig_is_rain_hidden(void) {
     s16 car_index;
-    u8 data[8];
+    Vec3 view_pos;
 
     car_index = camera_get_current_view_car();
     if (car_index != -1 && camera_is_view_driving(camera_get_current_view()) != 0 &&
@@ -362,8 +363,8 @@ s32 bg_lig_is_rain_hidden(void) {
         return 1;
     }
 
-    camera_get_view_pos(camera_get_current_view(), data);
-    return coli_get_trigger_area_flags(data, 1);
+    camera_get_view_pos(camera_get_current_view(), &view_pos);
+    return coli_get_trigger_area_flags(&view_pos, 1);
 }
 
 
@@ -373,12 +374,9 @@ void bg_lig_init_spot_lights(BgLigWork *work) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         light->point_count = 1;
         spot_light_init_peek(light);
-        count--;
-        light++;
     }
 }
 
@@ -388,11 +386,8 @@ void bg_lig_exit_spot_lights(BgLigWork *work) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         spot_light_exit(light);
-        count--;
-        light++;
     }
 }
 
@@ -400,8 +395,7 @@ void bg_lig_exit_spot_lights(BgLigWork *work) {
 void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
     s32 count;
     SpotLight *light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         if ((light->flags >> 28) & 1) {
             light->color.x = 0.65f;
             light->color.y = 0.75f;
@@ -416,8 +410,6 @@ void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
             light->color.z = PPC_FABS(mathutil_sin((2.0 * (182.04444885253906f * game_frame_count))));
         }
         spot_light_update_rot(light, view_count_mask);
-        count--;
-        light++;
     }
 }
 
@@ -427,11 +419,8 @@ void bg_lig_draw_spot_lights(BgLigWork *work, u32 view_count_mask) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         spot_light_draw(light, view_count_mask);
-        count--;
-        light++;
     }
 }
 
@@ -446,9 +435,8 @@ void bg_lig_spawn_random_thunder(void) {
     }
 
     root = &stcoli_data;
-    i = 0;
     item = (*root)->spawns;
-    while (i < (*root)->spawn_count) {
+    for (i = 0; i < (*root)->spawn_count; i++, item++) {
         if (item->flags & 1) {
             s32 random_value;
             s32 divisor;
@@ -463,8 +451,6 @@ void bg_lig_spawn_random_thunder(void) {
                 bg_lig_spawn_thunder(&item->pos, &item->scale, item->rot_y);
             }
         }
-        i++;
-        item++;
     }
 }
 
@@ -526,7 +512,7 @@ void bg_lig_update_flash(BgLigWork *work) {
     pink.g = 0xB4;
     pink.b = 0xD2;
     pink.a = 0x80;
-    if (brightness > (0.99000001f)) {
+    if (brightness > 0.99000001f) {
         color = white;
         color.r = (color.r * brightness);
         color.g = (color.g * brightness);
@@ -536,7 +522,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         to = pink;
         from = white;
         color = color_blend(&from, &to, ((0.5f) * lightning->brightness));
-        color_scale = lightning->brightness / (1.64999998f);
+        color_scale = lightning->brightness / 1.64999998f;
         color.r = (color.r * color_scale);
         color.g = (color.g * color_scale);
         color.b = (color.b * color_scale);
@@ -551,13 +537,13 @@ void bg_lig_reset_saved_fog(BgLigWork *work, s32 view) {
 }
 
 void bg_lig_update_flash_fog(BgLigWork *work, u32 view) {
-    u8 view_pos[0x18];
+    Vec3 view_pos;
     u32 result;
     FogChannel *entry = &stage_view_fogs[view];
     FogChannel *cached = &work->saved_fog[view];
 
-    camera_get_view_pos(view, view_pos);
-    result = coli_get_trigger_area_flags(view_pos, 1);
+    camera_get_view_pos(view, &view_pos);
+    result = coli_get_trigger_area_flags(&view_pos, 1);
     if (work->lightning.brightness > 0.0f && !(result & 1)) {
         if (cached->key.type == -1) {
             *cached = *entry;
@@ -635,7 +621,7 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
     }
     }
     GXInvalidateTexAll();
-    current_background.material_callbacks[0] = (void *)bg_lig_append_rain_road_stages;
+    current_background.material_callbacks[0] = bg_lig_append_rain_road_stages;
 }
 
 void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
@@ -709,7 +695,7 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     f32 scale;
 
     view = camera_get_current_view();
-    work = (BgLigWork *)current_background.work;
+    work = current_background.work;
     ripples = &work->ripples;
     if (ripples->levels[view] == -1) {
         return;

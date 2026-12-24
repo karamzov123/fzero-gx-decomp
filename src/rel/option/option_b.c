@@ -64,7 +64,7 @@ u32 option_card_files_update(void) {
     return option_card_files_frame_result;
 }
 
-void OptionGhostDisp(void) {
+void OptionGhostDisp(void *context) {
     sels_disp_message_bar(option_card_files_state_captions[main_language]);
 #if VERSION == VERSION_JPN
     sels_disp_button_guide(0x28000000);

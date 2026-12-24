@@ -154,9 +154,6 @@ typedef struct HorVer_s {
 
 #include "ppc_intrinsics.h"
 
-void OSSleepThread(OSThreadQueue *queue);
-void OSWakeupThread(OSThreadQueue *queue);
-void OSInitThreadQueue(OSThreadQueue *queue);
 void OSReport(const char *msg, ...);
 void OSRegisterVersion(const char *id);
 OSSram *__OSLockSram(void);

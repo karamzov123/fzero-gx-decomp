@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/course_work.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -27,12 +29,7 @@ typedef struct {
     u32 unread_swapped_18;
 } BgWinStringTable;
 
-/* The loaded string table, kept as an address word. */
-typedef struct {
-    void *table;
-    u32 unused_word;
-    u8 pad_8[0x8];
-} BgWinStrings;
+#include "game/main_rel/bg_win_types.h"
 
 extern s32 mathutil_str_equal(const char *a, const char *b);
 BgWinStrings bg_win_strings;
@@ -40,7 +37,7 @@ BgWinStrings bg_win_strings;
 s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     BgWinGxWork *obj;
 
-    obj = (BgWinGxWork *)current_background.work;
+    obj = current_background.work;
     switch (kind) {
     case 0:
         obj->positions[WIN_POS_UNREAD] = entry->pos;
@@ -52,36 +49,36 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         entry->matrix = 0;
         obj->positions[WIN_POS_FIRST_PLACE] = entry->pos;
         obj->place_objects[0] = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 3:
         entry->matrix = 0;
         obj->positions[WIN_POS_SECOND_PLACE] = entry->pos;
         obj->place_objects[1] = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 4:
         entry->matrix = 0;
         obj->positions[WIN_POS_THIRD_PLACE] = entry->pos;
         obj->place_objects[2] = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 5:
         entry->matrix = 0;
-        obj->win_object_kind_5 = entry;
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        obj->place_objects[3] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 6:
         if (obj->podium_spot_count < 5) {
@@ -89,10 +86,10 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         }
         obj->podium_spot_count++;
     case 7:
-        if (obj->bg_count < 20) {
-            obj->podium_objects[obj->bg_count] = entry;
+        if (obj->podium_count < 20) {
+            obj->podium_objects[obj->podium_count] = entry;
         }
-        obj->bg_count++;
+        obj->podium_count++;
         break;
     case 8:
     case 9:
@@ -108,7 +105,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     if (obj->ground_count >= 20) {
         OSPanic("bg_win.c", 0x163, "win gr over");
     }
-    if (obj->bg_count >= 20) {
+    if (obj->podium_count >= 20) {
         OSPanic("bg_win.c", 0x164, "win bg over");
     }
     return 1;
@@ -132,8 +129,7 @@ void bg_win_set_string_table(BgWinStringTable *obj) {
         obj->unread_swapped_14 = swap32(obj->unread_swapped_14);
         obj->unread_swapped_18 = swap32(obj->unread_swapped_18);
 
-        count = 0;
-        while (count < obj->count) {
+        for (count = 0; count < obj->count; count++) {
             BgWinStringEntry *a = (BgWinStringEntry *)((u8 *)obj + obj->entries_offset) + count;
             BgWinStringResult *b = (BgWinStringResult *)((u8 *)obj + obj->results_offset) + count;
 
@@ -142,7 +138,6 @@ void bg_win_set_string_table(BgWinStringTable *obj) {
             b->value_offset = swap32(b->value_offset);
             b->unread_swapped_word = swap32(b->unread_swapped_word);
 
-            count++;
         }
     }
 }
@@ -152,21 +147,19 @@ char *bg_win_translate_string(char *name) {
     BgWinStringTable *table;
     u32 name_length;
 
-    table = (BgWinStringTable *)bg_win_strings.table;
+    table = bg_win_strings.table;
     if (table == 0) {
         return name;
     }
 
     name_length = ((u32)strlen(name));
-    index = 0;
-    while (index < table->count) {
+    for (index = 0; index < table->count; index++) {
         BgWinStringEntry *entry = (BgWinStringEntry *)((u8 *)table + table->entries_offset) + index;
         if (name_length == entry->length &&
             mathutil_str_equal((char *)table + entry->name_offset, name) != 0) {
             u32 result_offset = ((BgWinStringResult *)((u8 *)table + table->results_offset))[index].value_offset;
             return (char *)table + result_offset;
         }
-        index++;
     }
     return name;
 }

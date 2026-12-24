@@ -3,22 +3,6 @@
 #include "dolphin/card.h"
 #include "dolphin/card/CARDPriv.h"
 
-typedef struct CARDStatExEntry {
-    u8 gameName[4];
-    u8 company[2];
-    u8 unused_byte;
-    u8 bannerFormat;
-    u8 fileName[0x20];
-    u32 time;
-    u32 iconAddr;
-    u16 iconFormat;
-    u16 iconSpeed;
-    u8 permission;
-    u8 copyTimes;
-    u8 pad_36[6];
-    u32 commentAddr;
-} CARDStatExEntry;
-
 extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     CARDControl *card;
@@ -49,11 +33,11 @@ s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     return __CARDPutControlBlock(card, access);
 }
 
-s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callback) {
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback callback) {
     CARDControl *card;
-    CARDStatExEntry *base;
+    CARDDir *base;
     s32 ret;
-    CARDStatExEntry *ent;
+    CARDDir *ent;
     s32 i;
     s32 result;
 
@@ -64,12 +48,12 @@ s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallb
     if (result < 0) {
         return result;
     }
-    base = (CARDStatExEntry *)__CARDGetDirBlock(card);
+    base = __CARDGetDirBlock(card);
     ent = base + fileNo;
 #if VERSION == VERSION_PAL
-    result = __CARDIsWritable(card, (CARDDir *)ent);
+    result = __CARDIsWritable(card, ent);
 #else
-    result = __CARDAccess(card, (CARDDir *)ent);
+    result = __CARDAccess(card, ent);
 #endif
     if (result < 0) {
         return __CARDPutControlBlock(card, result);

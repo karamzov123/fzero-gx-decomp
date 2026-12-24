@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include <dolphin/dvd.h>
 #include <dolphin/hw_regs.h>
 
@@ -416,7 +417,7 @@ int gcCiReqRd(void *object, int sectors, void *buffer) {
             return sectors;
         }
     }
-    aligned_length = (length + 31) & ~31;
+    aligned_length = OSRoundUp32B(length);
     DCInvalidateRange(buffer, aligned_length);
     if (gcci_read_mode.synchronous == 0) {
         result = DVDReadAsyncPrio(&handle->file_info, buffer, aligned_length, offset, gcci_rd_cbfn, GCCI_DVD_PRIORITY);
@@ -459,7 +460,7 @@ int gcCiSeek(void *object, int offset, int origin) {
     } else if (origin == 2) {
         handle->sector_position = handle->sector_count + offset;
     } else if (origin == 1) {
-        handle->sector_position = handle->sector_position + offset;
+        handle->sector_position += offset;
     }
 
     max_value = handle->sector_count;

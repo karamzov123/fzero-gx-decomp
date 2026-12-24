@@ -496,7 +496,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
     }
     create.buffer.pack_size = mwsfd_packsize;
     if (sib != 0) {
-        sib = sib - sib % mwsfd_packsize;
+        sib -= sib % mwsfd_packsize;
     }
 
     output_format = mwsfcre_CnvBufFmt(params->buffer_format);

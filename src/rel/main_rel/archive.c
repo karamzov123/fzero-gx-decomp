@@ -1,5 +1,6 @@
+#include "dolphin/os_address.h"
 #include "types.h"
-#include "rel/main_rel/load_handle.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/os/OSCache.h"
@@ -86,7 +87,7 @@ void ArchiveSetCurrent(intptr_t value) {
 
 /* fzgx:begin archive_load */
 s32 archive_load(void *path) {
-    return ArchiveAllocARC( (char *)path, 0);
+    return ArchiveAllocARC( path, 0);
 }
 /* fzgx:end archive_load */
 
@@ -147,7 +148,7 @@ ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap) {
         hp = archive_lz_header;
         (void)PPC_LWBRX(hp, 0);
         size = PPC_LWBRX(hp, 4);
-        aligned = (size + 0x1F) & ~0x1F;
+        aligned = OSRoundUp32B(size);
         if (leave_gap != 0) {
             new_buffer = alloc_from_heap(__OSCurrHeap, aligned, archive_str_archive_c, 0xC1);
             kept_buffer = alloc_from_heap(__OSCurrHeap, aligned, archive_str_archive_c, 0xC2);
@@ -170,8 +171,8 @@ ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap) {
     } else {
         u32 aligned;
 
-        aligned = ((u32)load_get_size(file) + 0x1F) & ~0x1F;
-        new_buffer = alloc_from_heap(__OSCurrHeap, (aligned + 0x1F) & ~0x1F, archive_str_archive_c, 0xF2);
+        aligned = OSRoundUp32B(load_get_size(file));
+        new_buffer = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned), archive_str_archive_c, 0xF2);
         e = archive_table.entries;
         e += archive_current_id;
         e->data = new_buffer;
@@ -227,7 +228,7 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
     } else {
         if (load_open(path, &info) != 0) {
             s32 aligned;
-            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
+            aligned = OSRoundUp32B(load_get_size(&info));
             load_read(&info, dst, aligned, 0);
             load_close(&info);
         }
@@ -246,7 +247,7 @@ s32 alloc_read(const char *path, void *out_data) {
     if (archive_enabled != 0) {
         intptr_t id = archive_current_id;
         if (ARCOpen(&archive_table.entries[id].handle,
-                        (void *)path, &work) != 0) {
+                        path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
@@ -256,9 +257,9 @@ s32 alloc_read(const char *path, void *out_data) {
             return 0;
         }
     } else {
-        if (load_open((void *)path, &info) != 0) {
+        if (load_open(path, &info) != 0) {
             s32 aligned;
-            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
+            aligned = OSRoundUp32B(load_get_size(&info));
             *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x188);
             load_read(&info, *(void **)out_data, aligned, 0);
@@ -295,7 +296,7 @@ s32 archive_try_alloc_read(void *path, void *out_data) {
         if (load_open(path, &info) != 0) {
 {
     s32 aligned;
-            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
+            aligned = OSRoundUp32B(load_get_size(&info));
             *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x1AC);
             load_read(&info, *(void **)out_data, aligned, 0);

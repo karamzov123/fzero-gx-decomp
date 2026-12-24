@@ -463,7 +463,7 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     av_material_state.specularLoaded = 0;
     if (av_material_fixed_eye_enabled != 0) {
         mathutil_mtxA_tf_point(&model->center, &av_material_state.eye);
-        av_material_state.eye.z = av_material_state.eye.z - model->radius;
+        av_material_state.eye.z -= model->radius;
     } else {
         av_material_state.eye = av_material_eye;
     }
@@ -925,7 +925,7 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
         *layerFlags = kind;
         if (*layerTexture != *index || (texture->flags & 0x10000)) {
             if (texture->object == 0) {
-                continue; /* a layer without a texture object is not counted */
+                continue;
             }
             gx_cache_load_tex_obj(texture->object, tev->map);
             *layerTexture = *index;

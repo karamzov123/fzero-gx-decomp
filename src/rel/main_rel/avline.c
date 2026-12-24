@@ -1,3 +1,4 @@
+#include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -15,29 +16,12 @@ typedef struct {
     f32 z;
 } AvVec;
 
-/* A line vertex (0x10 bytes). */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    GXColor color;
-} AvVertex;
+#include "game/main_rel/avline_types.h"
 
-/* The line render state (0x1C bytes). */
-typedef struct {
-    u8 line_width;
-    u32 blendType; /* 0x04 */
-    u32 blendSrc; /* 0x08 */
-    u32 blendDst; /* 0x0C */
-    u32 blendOp; /* 0x10 */
-    u32 line_tex_offset; /* 0x14 */
-    u32 copied_word;
-} AvLineState;
 
 /* A line draw of the draw list (0x60 bytes). */
 typedef struct AvLineDraw {
-    void *next;
-    void (*draw)(struct AvLineDraw *);
+    OrdTblNode node;
     f32 mtx[3][4]; /* 0x08 */
     u32 prim; /* 0x38 */
     u16 count; /* 0x3C */
@@ -45,22 +29,13 @@ typedef struct AvLineDraw {
     AvLineState state; /* 0x44 */
 } AvLineDraw;
 
-/* A queued line strip (0x104 bytes). */
-typedef struct {
-    u16 line_width;
-    u16 count;
-    AvVertex verts[16];
-} AvLine;
 
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 
-extern void *ord_tbl_get_entry_for_pos(void *);
-extern void ord_tbl_insert_node(void *, void *);
-extern void *ord_tbl_alloc_node(u32 size);
 
 void avline_apply_state(void);
-void avline_draw_node(AvLineDraw *draw);
+void avline_draw_node(OrdTblNode *node);
 
 AvLineState avline_state = {6, 0, 1, 0, 0, 0, 0};
 AvLine *avline_buffered_lines;
@@ -142,7 +117,7 @@ void avline_draw_strip_vtx(u16 n, AvVertex *verts) {
 void avline_queue_seg(AvVertex *a, AvVertex *b) {
     AvLineDraw *draw;
     AvVertex *verts;
-    void *list;
+    OrdTblNode *list;
 
     draw = ord_tbl_alloc_node(sizeof(AvLineDraw));
     if (draw == NULL) {
@@ -152,8 +127,8 @@ void avline_queue_seg(AvVertex *a, AvVertex *b) {
     if (verts == NULL) {
         return;
     }
-    list = ord_tbl_get_entry_for_pos(a);
-    draw->draw = avline_draw_node;
+    list = ord_tbl_get_entry_for_pos((Vec3 *)a);
+    draw->node.drawFunc = avline_draw_node;
     draw->prim = 0xA8;
     draw->count = 2;
     draw->state = avline_state;
@@ -161,13 +136,13 @@ void avline_queue_seg(AvVertex *a, AvVertex *b) {
     verts[1] = *b;
     draw->verts = verts;
     mathutil_mtxA_to_mtx(draw->mtx);
-    ord_tbl_insert_node(list, draw);
+    ord_tbl_insert_node(list, &draw->node);
 }
 
 void avline_queue_seg_list(u16 n, AvVertex *src) {
     u32 size;
     AvLineDraw *draw;
-    void *list;
+    OrdTblNode *list;
     AvVertex *verts;
 
     if (n < 2) {
@@ -182,15 +157,15 @@ void avline_queue_seg_list(u16 n, AvVertex *src) {
     if (verts == NULL) {
         return;
     }
-    list = ord_tbl_get_entry_for_pos(src);
-    draw->draw = avline_draw_node;
+    list = ord_tbl_get_entry_for_pos((Vec3 *)src);
+    draw->node.drawFunc = avline_draw_node;
     draw->prim = 0xA8;
     draw->count = n;
     draw->state = avline_state;
     mem_util_copy(verts, src, size);
     draw->verts = verts;
     mathutil_mtxA_to_mtx(draw->mtx);
-    ord_tbl_insert_node(list, draw);
+    ord_tbl_insert_node(list, &draw->node);
 }
 
 void avline_apply_state(void) {
@@ -209,7 +184,8 @@ void avline_apply_state(void) {
     gx_cache_set_num_chans(1);
 }
 
-void avline_draw_node(AvLineDraw *draw) {
+void avline_draw_node(OrdTblNode *node) {
+    AvLineDraw *draw = (AvLineDraw *)node;
     AvLineState saved;
     AvVertex *v;
     s32 i;

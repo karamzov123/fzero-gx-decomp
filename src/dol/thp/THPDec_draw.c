@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "gqr.h"
@@ -132,7 +133,7 @@ static inline void JpegDecInit(THPDecoder *dec) {
 
     memset(dec, 0, sizeof(THPDecoder));
     dec->heap = (u8 *)dec;
-    dec->heap += (sizeof(THPDecoder) + 0x1F) & ~0x1F;
+    dec->heap += OSRoundUp32B(sizeof(THPDecoder));
     dec->ptr = dec->scan;
     dec->bitPos = 0x21;
     dec->outputY = 0;
@@ -143,7 +144,7 @@ static inline void JpegDecInit(THPDecoder *dec) {
     dec->cleared_half_b = 0;
     dec->validHuffmanTabs = 0;
     dec->validQuantTabs = 0;
-    buf = (u8 *)(((uintptr_t)dec->heap + 0x1F) & ~0x1F);
+    buf = (u8 *)OSRoundUp32B(dec->heap);
     dec->heap = buf + 0x800;
     for (i = 0; i < 16; i++) {
         dec->blocks[i] = buf + i * 0x80;
@@ -186,91 +187,87 @@ int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, Jpeg
         bad |= info->height % 16u;
         break;
     }
-    if (bad != 0 || info->width > 0x400 || info->height > 0x400) {
-        goto bad_size; /* shared error tail */
-    }
-    ctx->data = data;
-    ctx->dec = dec;
-    if (dec == NULL) {
-        goto no_buffer; /* shared error tail */
-    }
-    JpegDecInit(dec);
-    dec->ptr = ctx->data;
-    found = 0;
-    do {
-        if (*dec->ptr++ != 0xFF) {
-            goto bad_marker; /* shared error tail */
-        }
-        while (*dec->ptr == 0xFF) {
-            dec->ptr++;
-        }
-        marker = *dec->ptr++;
-        if (marker <= 0xD7) {
-            if (marker == 0xC4) {
-                r = JpegDecReadHuffTables(dec);
-                if (r != 0) {
-                    goto failed; /* shared error tail */
+    if (!(bad != 0 || info->width > 0x400 || info->height > 0x400)) {
+        ctx->data = data;
+        ctx->dec = dec;
+        if (dec != NULL) {
+            JpegDecInit(dec);
+            dec->ptr = ctx->data;
+            found = 0;
+            do {
+                if (*dec->ptr++ != 0xFF) {
+                    goto bad_marker; /* shared error tail */
                 }
-            } else if (marker == 0xC0) {
-                r = JpegDecReadFrameHeader(dec);
-                dec->format = info->format;
-                if (r != 0) {
-                    goto failed; /* shared error tail */
+                while (*dec->ptr == 0xFF) {
+                    dec->ptr++;
                 }
-            } else {
-                *status = 5;
-                return 0;
-            }
-        } else if (marker >= 0xD8 && marker <= 0xDF) {
-            if (marker == 0xDD) {
-                dec->restartEnabled = 1;
-                dec->ptr += 2;
-                dec->restart = (dec->ptr[0] << 8) | dec->ptr[1];
-                dec->ptr += 2;
-                dec->restartLeft = dec->restart;
-            } else if (marker == 0xDB) {
-                r = JpegDecReadQuantTables(dec);
-                if (r != 0) {
-                    goto failed; /* shared error tail */
+                marker = *dec->ptr++;
+                if (marker <= 0xD7) {
+                    if (marker == 0xC4) {
+                        r = JpegDecReadHuffTables(dec);
+                        if (r != 0) {
+                            goto failed; /* shared error tail */
+                        }
+                    } else if (marker == 0xC0) {
+                        r = JpegDecReadFrameHeader(dec);
+                        dec->format = info->format;
+                        if (r != 0) {
+                            goto failed; /* shared error tail */
+                        }
+                    } else {
+                        *status = 5;
+                        return 0;
+                    }
+                } else if (marker >= 0xD8 && marker <= 0xDF) {
+                    if (marker == 0xDD) {
+                        dec->restartEnabled = 1;
+                        dec->ptr += 2;
+                        dec->restart = (dec->ptr[0] << 8) | dec->ptr[1];
+                        dec->ptr += 2;
+                        dec->restartLeft = dec->restart;
+                    } else if (marker == 0xDB) {
+                        r = JpegDecReadQuantTables(dec);
+                        if (r != 0) {
+                            goto failed; /* shared error tail */
+                        }
+                    } else if (marker == 0xDA) {
+                        r = JpegDecReadScanHeader(dec);
+                        if (r != 0) {
+                            goto failed; /* shared error tail */
+                        }
+                        found = 1;
+                        dec->scan = dec->ptr;
+                    } else if (marker != 0xD8) {
+                        *status = 5;
+                        return 0;
+                    }
+                } else if (marker < 0xE0) {
+                } else if (marker >= 0xE0 && marker <= 0xEF) {
+                    JpegDecSkipApp(dec);
+                } else if (marker == 0xFE) {
+                    seglen = (dec->ptr[0] << 8) | dec->ptr[1];
+                    dec->ptr += 2;
+                    for (k = 0; k < seglen - 2; k++) {
+                        dec->ptr++;
+                    }
+                } else {
+                    *status = 5;
+                    return 0;
                 }
-            } else if (marker == 0xDA) {
-                r = JpegDecReadScanHeader(dec);
-                if (r != 0) {
-                    goto failed; /* shared error tail */
-                }
-                found = 1;
-                dec->scan = dec->ptr;
-            } else if (marker != 0xD8) {
-                *status = 5;
-                return 0;
-            }
-        } else if (marker < 0xE0) {
-        } else if (marker >= 0xE0 && marker <= 0xEF) {
-            JpegDecSkipApp(dec);
-        } else if (marker == 0xFE) {
-            seglen = (dec->ptr[0] << 8) | dec->ptr[1];
-            dec->ptr += 2;
-            for (k = 0; k < seglen - 2; k++) {
-                dec->ptr++;
-            }
-        } else {
-            *status = 5;
-            return 0;
-        }
-    } while (!found);
-    *status = 0;
-    return 1;
+            } while (!found);
+            *status = 0;
+            return 1;
 
-no_buffer:
-    *status = 2;
-    goto fail; /* Keep the verified branch to fail. */
-bad_marker:
-    *status = 1;
-    goto fail; /* Keep the verified branch to fail. */
-failed:
-    *status = r;
-    goto fail; /* Keep the verified branch to fail. */
-bad_size:
+        }
+        *status = 2;
+        goto fail; /* Keep the verified branch to fail. */
+    bad_marker:
+        *status = 1;
+        goto fail; /* Keep the verified branch to fail. */
+    failed:
+        *status = r;
+        goto fail; /* Keep the verified branch to fail. */
+    }
     *status = 13;
 fail:
     return 0;

@@ -190,1052 +190,9 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
     return lookahead << 1;
 }
 
-/* WARNING: compiler-diff device, not original code: `#pragma always_inline on` makes MWCC expand the helpers below, which
- * exceed the size limits of its bottom-up inliner (inline_max_size 512, inline_max_total_size 7000). The helpers
- * themselves are original: before scheduling, retail's block after mpvabdec_AdvanceFirst holds four register copies
- * that only the parameters of an inlined function leave (bit_buffer, next_buffer, bit_offset, stream). Written as one
- * body without the pragma, MPVABDEC_NintraBlock is two words off for want of them. Compilers up to GC/1.2.5n have no
- * such limits and expand the helpers with `-inline level=8`, but generate other code; from GC/1.3 on the code is right
- * and the limits are there. See docs/CRI_COMPILER.md. */
-#pragma always_inline on
-
-s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
-{
-    u32 initial_buffer = ctx->bit_reader.bits;
-    u32 bit_buffer;
-    u32 next_buffer = ctx->bit_reader.next_bits;
-    s32 bit_offset = ctx->bit_reader.bit_offset;
-    const u32* stream = ctx->bit_reader.words;
-    const s8* scan;
-    u32 peek;
-    u32 index;
-    s32 result;
-
-    u32 dc_code;
-    u32 dc_length;
-    s32 dc_value;
-
-    peek = initial_buffer;
-    if (bit_offset != 0) {
-        peek |= next_buffer >> (32 - bit_offset);
-    }
-    dc_code = (u8)block->dc_size_lut[peek >> 22];
-    dc_value = (s32)(dc_code >> 4);
-    dc_length = dc_code & 0xF;
-    if (dc_value != 0) {
-        peek <<= dc_length;
-        dc_length += dc_value;
-        peek = (u32)(((s32)peek >> 1) ^ (s32)0x80000000);
-        dc_value =
-            ((s32)peek >> (31 - dc_value)) +
-            (s32)(peek >> 31);
-    }
-    bit_offset += dc_length;
-    MPV_FINISH_FROM(initial_buffer, dc_length);
-    dc_value += *block->dc_predictor;
-    *block->dc_predictor = dc_value;
-    block->coefficients[0] = 0.125f * (f32)dc_value;
-    block->first_scan = 0;
-    block->current_scan = 0;
-    scan = ctx->scan;
-
-    do {
-        MPV_PEEK_BITS(peek);
-        switch (peek >> 24) {
-        case 0xFC:
-        case 0xFD:
-        case 0xFF:
-            MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 1, 6, 1);
-            continue;
-        case 0xF8:
-        case 0xF9:
-        case 0xFB:
-            MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 0, 6, 1);
-            continue;
-        case 0xEE:
-        case 0xEF:
-            MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 1, 7, 1);
-            continue;
-        case 0xEC:
-        case 0xED:
-            MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 0, 7, 1);
-            continue;
-        case 0xEB:
-            MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 1, 8, 1);
-            continue;
-        case 0xEA:
-            MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 0, 8, 1);
-            continue;
-        case 0xE9:
-            MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 1, 8, 1);
-            continue;
-        case 0xE8:
-            MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 0, 8, 1);
-            continue;
-        case 0xE0:
-        case 0xE1:
-        case 0xE2:
-        case 0xE3:
-        case 0xE4:
-        case 0xE5:
-        case 0xE6:
-        case 0xE7:
-            MPV_DIRECT1_CONT(1, 1, 1, 3, 1);
-            continue;
-        case 0xDC:
-        case 0xDD:
-        case 0xDF:
-            MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 1, 6, 1);
-            continue;
-        case 0xD8:
-        case 0xD9:
-        case 0xDB:
-            MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 0, 6, 1);
-            continue;
-        case 0xCE:
-        case 0xCF:
-            MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 1, 7, 1);
-            continue;
-        case 0xCC:
-        case 0xCD:
-            MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 0, 7, 1);
-            continue;
-        case 0xCB:
-            MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 1, 8, 1);
-            continue;
-        case 0xCA:
-            MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 0, 8, 1);
-            continue;
-        case 0xC9:
-            MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 1, 8, 1);
-            continue;
-        case 0xC8:
-            MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 0, 8, 1);
-            continue;
-        case 0xC0:
-        case 0xC1:
-        case 0xC2:
-        case 0xC3:
-        case 0xC4:
-        case 0xC5:
-        case 0xC6:
-        case 0xC7:
-            MPV_DIRECT1_CONT(1, 1, 0, 3, 1);
-            continue;
-        case 0x7E:
-        case 0x7F:
-            MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 1, 7, 1);
-            continue;
-        case 0x7C:
-        case 0x7D:
-            MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 0, 7, 1);
-            continue;
-        case 0x77:
-            MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 1, 8, 1);
-            continue;
-        case 0x76:
-            MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 0, 8, 1);
-            continue;
-        case 0x70:
-        case 0x71:
-        case 0x72:
-        case 0x73:
-        case 0x74:
-        case 0x75:
-            MPV_DIRECT1_CONT(2, 1, 1, 4, 1);
-            continue;
-        case 0x6E:
-        case 0x6F:
-            MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 1, 7, 1);
-            continue;
-        case 0x6C:
-        case 0x6D:
-            MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 0, 7, 1);
-            continue;
-        case 0x67:
-            MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 1, 8, 1);
-            continue;
-        case 0x66:
-            MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 0, 8, 1);
-            continue;
-        case 0x60:
-        case 0x61:
-        case 0x62:
-        case 0x63:
-        case 0x64:
-        case 0x65:
-            MPV_DIRECT1_CONT(2, 1, 0, 4, 1);
-            continue;
-        case 0x5F:
-            MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 1, 8, 1);
-            continue;
-        case 0x5E:
-            MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 0, 8, 1);
-            continue;
-        case 0x58:
-        case 0x59:
-        case 0x5A:
-        case 0x5B:
-            MPV_DIRECT1_CONT(3, 1, 1, 5, 1);
-            continue;
-        case 0x57:
-            MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 1, 8, 1);
-            continue;
-        case 0x56:
-            MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 0, 8, 1);
-            continue;
-        case 0x50:
-        case 0x51:
-        case 0x52:
-        case 0x53:
-            MPV_DIRECT1_CONT(3, 1, 0, 5, 1);
-            continue;
-        case 0x4F:
-            MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 1, 8, 1);
-            continue;
-        case 0x4E:
-            MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 0, 8, 1);
-            continue;
-        case 0x48:
-        case 0x49:
-        case 0x4A:
-        case 0x4B:
-            MPV_DIRECT1_CONT(1, 2, 1, 5, 1);
-            continue;
-        case 0x47:
-            MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 1, 8, 1);
-            continue;
-        case 0x46:
-            MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 0, 8, 1);
-            continue;
-        case 0x40:
-        case 0x41:
-        case 0x42:
-        case 0x43:
-            MPV_DIRECT1_CONT(1, 2, 0, 5, 1);
-            continue;
-        case 0x3C:
-        case 0x3D:
-        case 0x3F:
-            MPV_DIRECT1_CONT(4, 1, 1, 6, 1);
-            continue;
-        case 0x38:
-        case 0x39:
-        case 0x3B:
-            MPV_DIRECT1_CONT(4, 1, 0, 6, 1);
-            continue;
-        case 0x34:
-        case 0x35:
-        case 0x37:
-            MPV_DIRECT1_CONT(5, 1, 1, 6, 1);
-            continue;
-        case 0x30:
-        case 0x31:
-        case 0x33:
-            MPV_DIRECT1_CONT(5, 1, 0, 6, 1);
-            continue;
-        case 0x2C:
-        case 0x2D:
-        case 0x2F:
-            MPV_DIRECT1_CONT(1, 3, 1, 6, 1);
-            continue;
-        case 0x28:
-        case 0x29:
-        case 0x2B:
-            MPV_DIRECT1_CONT(1, 3, 0, 6, 1);
-            continue;
-        case 0x20:
-        case 0x21:
-        case 0x22:
-        case 0x23:
-        case 0x24:
-        case 0x25:
-        case 0x26:
-        case 0x27:
-            peek <<= 1;
-            index = peek >> 25;
-            MPV_DECODE_LONG(index, peek);
-            MPV_CONSUME_BITS(block->code_length);
-            scan += block->run + 1;
-            block->current_scan = (s32)*scan;
-            MPV_STORE_DECODED(1);
-            continue;
-        case 0x1E:
-        case 0x1F:
-            MPV_DIRECT1_CONT(6, 1, 1, 7, 1);
-            continue;
-        case 0x1C:
-        case 0x1D:
-            MPV_DIRECT1_CONT(6, 1, 0, 7, 1);
-            continue;
-        case 0x1A:
-        case 0x1B:
-            MPV_DIRECT1_CONT(2, 2, 1, 7, 1);
-            continue;
-        case 0x18:
-        case 0x19:
-            MPV_DIRECT1_CONT(2, 2, 0, 7, 1);
-            continue;
-        case 0x16:
-        case 0x17:
-            MPV_DIRECT1_CONT(7, 1, 1, 7, 1);
-            continue;
-        case 0x14:
-        case 0x15:
-            MPV_DIRECT1_CONT(7, 1, 0, 7, 1);
-            continue;
-        case 0x12:
-        case 0x13:
-            MPV_DIRECT1_CONT(8, 1, 1, 7, 1);
-            continue;
-        case 0x10:
-        case 0x11:
-            MPV_DIRECT1_CONT(8, 1, 0, 7, 1);
-            continue;
-        case 0x0F:
-            MPV_DIRECT1_CONT(9, 1, 1, 8, 1);
-            continue;
-        case 0x0E:
-            MPV_DIRECT1_CONT(9, 1, 0, 8, 1);
-            continue;
-        case 0x0D:
-            MPV_DIRECT1_CONT(1, 4, 1, 8, 1);
-            continue;
-        case 0x0C:
-            MPV_DIRECT1_CONT(1, 4, 0, 8, 1);
-            continue;
-        case 0x0B:
-            MPV_DIRECT1_CONT(10, 1, 1, 8, 1);
-            continue;
-        case 0x0A:
-            MPV_DIRECT1_CONT(10, 1, 0, 8, 1);
-            continue;
-        case 0x09:
-            MPV_DIRECT1_CONT(3, 2, 1, 8, 1);
-            continue;
-        case 0x08:
-            MPV_DIRECT1_CONT(3, 2, 0, 8, 1);
-            continue;
-        case 0x04:
-        case 0x05:
-        case 0x06:
-        case 0x07:
-            {
-                u32 escape_bits = mpvabdec_AlignEscapeLookahead(peek);
-                MPV_DECODE_ESCAPE(escape_bits);
-            }
-            scan += block->run + 1;
-            block->current_scan = (s32)*scan;
-            MPV_STORE_DECODED(1);
-            MPV_CONSUME_BITS(block->code_length);
-            continue;
-        case 0x02:
-        case 0x03:
-            index = (peek >> 21) & 0x3FF;
-            MPV_DECODE_SHORT(ctx->run_level_4, index, 11);
-            MPV_CONSUME_BITS(block->code_length);
-            scan += block->run + 1;
-            block->current_scan = (s32)*scan;
-            MPV_STORE_DECODED(1);
-            continue;
-        case 0x01:
-            index = (peek >> 19) & 0xFFF;
-            MPV_DECODE_SHORT(ctx->run_level_2, index, 13);
-            MPV_CONSUME_BITS(block->code_length);
-            scan += block->run + 1;
-            block->current_scan = (s32)*scan;
-            MPV_STORE_DECODED(1);
-            continue;
-        case 0x00:
-            peek <<= 1;
-            MPV_DECODE_RARE(peek, 1);
-            MPV_CONSUME_BITS(block->code_length);
-            scan += block->run + 1;
-            block->current_scan = (s32)*scan;
-            MPV_STORE_DECODED(1);
-            continue;
-        case 0xFE:
-            MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 1, 8, 1);
-            break;
-        case 0xFA:
-            MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 0, 8, 1);
-            break;
-        case 0xF0:
-        case 0xF1:
-        case 0xF2:
-        case 0xF3:
-        case 0xF4:
-        case 0xF5:
-        case 0xF6:
-        case 0xF7:
-            MPV_DIRECT1_TERM(1, 1, 1, 5, 1);
-            break;
-        case 0xDE:
-            MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 1, 8, 1);
-            break;
-        case 0xDA:
-            MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 0, 8, 1);
-            break;
-        case 0xD0:
-        case 0xD1:
-        case 0xD2:
-        case 0xD3:
-        case 0xD4:
-        case 0xD5:
-        case 0xD6:
-        case 0xD7:
-            MPV_DIRECT1_TERM(1, 1, 0, 5, 1);
-            break;
-        case 0x80:
-        case 0x81:
-        case 0x82:
-        case 0x83:
-        case 0x84:
-        case 0x85:
-        case 0x86:
-        case 0x87:
-        case 0x88:
-        case 0x89:
-        case 0x8A:
-        case 0x8B:
-        case 0x8C:
-        case 0x8D:
-        case 0x8E:
-        case 0x8F:
-        case 0x90:
-        case 0x91:
-        case 0x92:
-        case 0x93:
-        case 0x94:
-        case 0x95:
-        case 0x96:
-        case 0x97:
-        case 0x98:
-        case 0x99:
-        case 0x9A:
-        case 0x9B:
-        case 0x9C:
-        case 0x9D:
-        case 0x9E:
-        case 0x9F:
-        case 0xA0:
-        case 0xA1:
-        case 0xA2:
-        case 0xA3:
-        case 0xA4:
-        case 0xA5:
-        case 0xA6:
-        case 0xA7:
-        case 0xA8:
-        case 0xA9:
-        case 0xAA:
-        case 0xAB:
-        case 0xAC:
-        case 0xAD:
-        case 0xAE:
-        case 0xAF:
-        case 0xB0:
-        case 0xB1:
-        case 0xB2:
-        case 0xB3:
-        case 0xB4:
-        case 0xB5:
-        case 0xB6:
-        case 0xB7:
-        case 0xB8:
-        case 0xB9:
-        case 0xBA:
-        case 0xBB:
-        case 0xBC:
-        case 0xBD:
-        case 0xBE:
-        case 0xBF:
-            MPV_CONSUME_BITS(2);
-            break;
-        case 0x78:
-        case 0x79:
-        case 0x7A:
-        case 0x7B:
-            MPV_DIRECT1_TERM(2, 1, 1, 6, 1);
-            break;
-        case 0x68:
-        case 0x69:
-        case 0x6A:
-        case 0x6B:
-            MPV_DIRECT1_TERM(2, 1, 0, 6, 1);
-            break;
-        case 0x5C:
-        case 0x5D:
-            MPV_DIRECT1_TERM(3, 1, 1, 7, 1);
-            break;
-        case 0x54:
-        case 0x55:
-            MPV_DIRECT1_TERM(3, 1, 0, 7, 1);
-            break;
-        case 0x4C:
-        case 0x4D:
-            MPV_DIRECT1_TERM(1, 2, 1, 7, 1);
-            break;
-        case 0x44:
-        case 0x45:
-            MPV_DIRECT1_TERM(1, 2, 0, 7, 1);
-            break;
-        case 0x3E:
-            MPV_DIRECT1_TERM(4, 1, 1, 8, 1);
-            break;
-        case 0x3A:
-            MPV_DIRECT1_TERM(4, 1, 0, 8, 1);
-            break;
-        case 0x36:
-            MPV_DIRECT1_TERM(5, 1, 1, 8, 1);
-            break;
-        case 0x32:
-            MPV_DIRECT1_TERM(5, 1, 0, 8, 1);
-            break;
-        case 0x2E:
-            MPV_DIRECT1_TERM(1, 3, 1, 8, 1);
-            break;
-        case 0x2A:
-            MPV_DIRECT1_TERM(1, 3, 0, 8, 1);
-            break;
-        }
-        break;
-    } while (1);
-
-    ctx->bit_reader.bits = bit_buffer;
-    ctx->bit_reader.next_bits = next_buffer;
-    ctx->bit_reader.bit_offset = bit_offset;
-    ctx->bit_reader.words = stream;
-
-    result = block->current_scan;
-    if (result != block->first_scan) {
-        result = -result;
-    }
-    block->current_scan = result;
-    return block->current_scan;
-}
-
-s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
-{
-    u32 bit_buffer = ctx->bit_reader.bits;
-    u32 next_buffer = ctx->bit_reader.next_bits;
-    s32 bit_offset = ctx->bit_reader.bit_offset;
-    const u32* stream = ctx->bit_reader.words;
-    const s8* scan;
-    s32 result;
-
-    u32 peek16;
-    u32 dc_code;
-    u32 dc_length;
-    s32 dc_value;
-
-    peek16 = bit_buffer >> 16;
-    if (bit_offset > 16) {
-        peek16 |= next_buffer >> (48 - bit_offset);
-    }
-    dc_code = (u8)block->dc_size_lut[peek16 >> 9];
-    dc_value = (s32)(dc_code >> 4);
-    dc_length = dc_code & 0xF;
-    if (dc_value != 0) {
-        u32 sign_bit;
-
-        peek16 &= ((const s16 *)ctx->dc_sign_masks)[dc_length];
-        dc_length += dc_value;
-        peek16 >>= 16 - dc_length;
-        sign_bit = 1U << (dc_value - 1);
-        if ((peek16 & sign_bit) == 0) {
-            peek16 += 1 - (s32)(sign_bit * 2);
-        }
-        dc_value = (s32)peek16 * 8;
-    }
-    MPV_CONSUME_BITS(dc_length);
-    dc_value += *block->dc_predictor;
-    *block->dc_predictor = dc_value;
-    block->coefficients[0] = 0.125f * (f32)dc_value;
-    block->first_scan = 0;
-    block->current_scan = 0;
-    scan = ctx->scan;
-
-    if (ctx->condition_state.picture.picture_type != 4) {
-        do {
-            u32 peek;
-            u32 index;
-
-            MPV_PEEK_BITS(peek);
-            switch (peek >> 24) {
-            case 0xFC:
-            case 0xFD:
-            case 0xFF:
-                MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 1, 6, 1);
-                continue;
-            case 0xF8:
-            case 0xF9:
-            case 0xFB:
-                MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 0, 6, 1);
-                continue;
-            case 0xEE:
-            case 0xEF:
-                MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 1, 7, 1);
-                continue;
-            case 0xEC:
-            case 0xED:
-                MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 0, 7, 1);
-                continue;
-            case 0xEB:
-                MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 1, 8, 1);
-                continue;
-            case 0xEA:
-                MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 0, 8, 1);
-                continue;
-            case 0xE9:
-                MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 1, 8, 1);
-                continue;
-            case 0xE8:
-                MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 0, 8, 1);
-                continue;
-            case 0xE0:
-            case 0xE1:
-            case 0xE2:
-            case 0xE3:
-            case 0xE4:
-            case 0xE5:
-            case 0xE6:
-            case 0xE7:
-                MPV_DIRECT1_CONT(1, 1, 1, 3, 1);
-                continue;
-            case 0xDC:
-            case 0xDD:
-            case 0xDF:
-                MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 1, 6, 1);
-                continue;
-            case 0xD8:
-            case 0xD9:
-            case 0xDB:
-                MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 0, 6, 1);
-                continue;
-            case 0xCE:
-            case 0xCF:
-                MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 1, 7, 1);
-                continue;
-            case 0xCC:
-            case 0xCD:
-                MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 0, 7, 1);
-                continue;
-            case 0xCB:
-                MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 1, 8, 1);
-                continue;
-            case 0xCA:
-                MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 0, 8, 1);
-                continue;
-            case 0xC9:
-                MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 1, 8, 1);
-                continue;
-            case 0xC8:
-                MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 0, 8, 1);
-                continue;
-            case 0xC0:
-            case 0xC1:
-            case 0xC2:
-            case 0xC3:
-            case 0xC4:
-            case 0xC5:
-            case 0xC6:
-            case 0xC7:
-                MPV_DIRECT1_CONT(1, 1, 0, 3, 1);
-                continue;
-            case 0x7E:
-            case 0x7F:
-                MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 1, 7, 1);
-                continue;
-            case 0x7C:
-            case 0x7D:
-                MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 0, 7, 1);
-                continue;
-            case 0x77:
-                MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 1, 8, 1);
-                continue;
-            case 0x76:
-                MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 0, 8, 1);
-                continue;
-            case 0x70:
-            case 0x71:
-            case 0x72:
-            case 0x73:
-            case 0x74:
-            case 0x75:
-                MPV_DIRECT1_CONT(2, 1, 1, 4, 1);
-                continue;
-            case 0x6E:
-            case 0x6F:
-                MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 1, 7, 1);
-                continue;
-            case 0x6C:
-            case 0x6D:
-                MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 0, 7, 1);
-                continue;
-            case 0x67:
-                MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 1, 8, 1);
-                continue;
-            case 0x66:
-                MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 0, 8, 1);
-                continue;
-            case 0x60:
-            case 0x61:
-            case 0x62:
-            case 0x63:
-            case 0x64:
-            case 0x65:
-                MPV_DIRECT1_CONT(2, 1, 0, 4, 1);
-                continue;
-            case 0x5F:
-                MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 1, 8, 1);
-                continue;
-            case 0x5E:
-                MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 0, 8, 1);
-                continue;
-            case 0x58:
-            case 0x59:
-            case 0x5A:
-            case 0x5B:
-                MPV_DIRECT1_CONT(3, 1, 1, 5, 1);
-                continue;
-            case 0x57:
-                MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 1, 8, 1);
-                continue;
-            case 0x56:
-                MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 0, 8, 1);
-                continue;
-            case 0x50:
-            case 0x51:
-            case 0x52:
-            case 0x53:
-                MPV_DIRECT1_CONT(3, 1, 0, 5, 1);
-                continue;
-            case 0x4F:
-                MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 1, 8, 1);
-                continue;
-            case 0x4E:
-                MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 0, 8, 1);
-                continue;
-            case 0x48:
-            case 0x49:
-            case 0x4A:
-            case 0x4B:
-                MPV_DIRECT1_CONT(1, 2, 1, 5, 1);
-                continue;
-            case 0x47:
-                MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 1, 8, 1);
-                continue;
-            case 0x46:
-                MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 0, 8, 1);
-                continue;
-            case 0x40:
-            case 0x41:
-            case 0x42:
-            case 0x43:
-                MPV_DIRECT1_CONT(1, 2, 0, 5, 1);
-                continue;
-            case 0x3C:
-            case 0x3D:
-            case 0x3F:
-                MPV_DIRECT1_CONT(4, 1, 1, 6, 1);
-                continue;
-            case 0x38:
-            case 0x39:
-            case 0x3B:
-                MPV_DIRECT1_CONT(4, 1, 0, 6, 1);
-                continue;
-            case 0x34:
-            case 0x35:
-            case 0x37:
-                MPV_DIRECT1_CONT(5, 1, 1, 6, 1);
-                continue;
-            case 0x30:
-            case 0x31:
-            case 0x33:
-                MPV_DIRECT1_CONT(5, 1, 0, 6, 1);
-                continue;
-            case 0x2C:
-            case 0x2D:
-            case 0x2F:
-                MPV_DIRECT1_CONT(1, 3, 1, 6, 1);
-                continue;
-            case 0x28:
-            case 0x29:
-            case 0x2B:
-                MPV_DIRECT1_CONT(1, 3, 0, 6, 1);
-                continue;
-            case 0x20:
-            case 0x21:
-            case 0x22:
-            case 0x23:
-            case 0x24:
-            case 0x25:
-            case 0x26:
-            case 0x27:
-                peek <<= 1;
-                index = peek >> 25;
-                MPV_DECODE_LONG(index, peek);
-                MPV_CONSUME_BITS(block->code_length);
-                scan += block->run + 1;
-                block->current_scan = (s32)*scan;
-                MPV_STORE_DECODED(1);
-                continue;
-            case 0x1E:
-            case 0x1F:
-                MPV_DIRECT1_CONT(6, 1, 1, 7, 1);
-                continue;
-            case 0x1C:
-            case 0x1D:
-                MPV_DIRECT1_CONT(6, 1, 0, 7, 1);
-                continue;
-            case 0x1A:
-            case 0x1B:
-                MPV_DIRECT1_CONT(2, 2, 1, 7, 1);
-                continue;
-            case 0x18:
-            case 0x19:
-                MPV_DIRECT1_CONT(2, 2, 0, 7, 1);
-                continue;
-            case 0x16:
-            case 0x17:
-                MPV_DIRECT1_CONT(7, 1, 1, 7, 1);
-                continue;
-            case 0x14:
-            case 0x15:
-                MPV_DIRECT1_CONT(7, 1, 0, 7, 1);
-                continue;
-            case 0x12:
-            case 0x13:
-                MPV_DIRECT1_CONT(8, 1, 1, 7, 1);
-                continue;
-            case 0x10:
-            case 0x11:
-                MPV_DIRECT1_CONT(8, 1, 0, 7, 1);
-                continue;
-            case 0x0F:
-                MPV_DIRECT1_CONT(9, 1, 1, 8, 1);
-                continue;
-            case 0x0E:
-                MPV_DIRECT1_CONT(9, 1, 0, 8, 1);
-                continue;
-            case 0x0D:
-                MPV_DIRECT1_CONT(1, 4, 1, 8, 1);
-                continue;
-            case 0x0C:
-                MPV_DIRECT1_CONT(1, 4, 0, 8, 1);
-                continue;
-            case 0x0B:
-                MPV_DIRECT1_CONT(10, 1, 1, 8, 1);
-                continue;
-            case 0x0A:
-                MPV_DIRECT1_CONT(10, 1, 0, 8, 1);
-                continue;
-            case 0x09:
-                MPV_DIRECT1_CONT(3, 2, 1, 8, 1);
-                continue;
-            case 0x08:
-                MPV_DIRECT1_CONT(3, 2, 0, 8, 1);
-                continue;
-            case 0x04:
-            case 0x05:
-            case 0x06:
-            case 0x07:
-                peek <<= 1;
-                MPV_DECODE_ESCAPE(peek);
-                scan += block->run + 1;
-                block->current_scan = (s32)*scan;
-                MPV_STORE_DECODED(1);
-                MPV_CONSUME_BITS(block->code_length);
-                continue;
-            case 0x02:
-            case 0x03:
-                index = (peek >> 21) & 0x3FF;
-                MPV_DECODE_SHORT(ctx->run_level_4, index, 11);
-                MPV_CONSUME_BITS(block->code_length);
-                scan += block->run + 1;
-                block->current_scan = (s32)*scan;
-                MPV_STORE_DECODED(1);
-                continue;
-            case 0x01:
-                index = (peek >> 19) & 0xFFF;
-                MPV_DECODE_SHORT(ctx->run_level_2, index, 13);
-                MPV_CONSUME_BITS(block->code_length);
-                scan += block->run + 1;
-                block->current_scan = (s32)*scan;
-                MPV_STORE_DECODED(1);
-                continue;
-        case 0x00:
-            peek <<= 1;
-            MPV_DECODE_RARE(peek, 1);
-            MPV_CONSUME_BITS(block->code_length);
-                scan += block->run + 1;
-                block->current_scan = (s32)*scan;
-                MPV_STORE_DECODED(1);
-                continue;
-            case 0xFE:
-                MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 1, 8, 1);
-                break;
-            case 0xFA:
-                MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 0, 8, 1);
-                break;
-            case 0xF0:
-            case 0xF1:
-            case 0xF2:
-            case 0xF3:
-            case 0xF4:
-            case 0xF5:
-            case 0xF6:
-            case 0xF7:
-                MPV_DIRECT1_TERM(1, 1, 1, 5, 1);
-                break;
-            case 0xDE:
-                MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 1, 8, 1);
-                break;
-            case 0xDA:
-                MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 0, 8, 1);
-                break;
-            case 0xD0:
-            case 0xD1:
-            case 0xD2:
-            case 0xD3:
-            case 0xD4:
-            case 0xD5:
-            case 0xD6:
-            case 0xD7:
-                MPV_DIRECT1_TERM(1, 1, 0, 5, 1);
-                break;
-            case 0x80:
-            case 0x81:
-            case 0x82:
-            case 0x83:
-            case 0x84:
-            case 0x85:
-            case 0x86:
-            case 0x87:
-            case 0x88:
-            case 0x89:
-            case 0x8A:
-            case 0x8B:
-            case 0x8C:
-            case 0x8D:
-            case 0x8E:
-            case 0x8F:
-            case 0x90:
-            case 0x91:
-            case 0x92:
-            case 0x93:
-            case 0x94:
-            case 0x95:
-            case 0x96:
-            case 0x97:
-            case 0x98:
-            case 0x99:
-            case 0x9A:
-            case 0x9B:
-            case 0x9C:
-            case 0x9D:
-            case 0x9E:
-            case 0x9F:
-            case 0xA0:
-            case 0xA1:
-            case 0xA2:
-            case 0xA3:
-            case 0xA4:
-            case 0xA5:
-            case 0xA6:
-            case 0xA7:
-            case 0xA8:
-            case 0xA9:
-            case 0xAA:
-            case 0xAB:
-            case 0xAC:
-            case 0xAD:
-            case 0xAE:
-            case 0xAF:
-            case 0xB0:
-            case 0xB1:
-            case 0xB2:
-            case 0xB3:
-            case 0xB4:
-            case 0xB5:
-            case 0xB6:
-            case 0xB7:
-            case 0xB8:
-            case 0xB9:
-            case 0xBA:
-            case 0xBB:
-            case 0xBC:
-            case 0xBD:
-            case 0xBE:
-            case 0xBF:
-                MPV_CONSUME_BITS(2);
-                break;
-            case 0x78:
-            case 0x79:
-            case 0x7A:
-            case 0x7B:
-                MPV_DIRECT1_TERM(2, 1, 1, 6, 1);
-                break;
-            case 0x68:
-            case 0x69:
-            case 0x6A:
-            case 0x6B:
-                MPV_DIRECT1_TERM(2, 1, 0, 6, 1);
-                break;
-            case 0x5C:
-            case 0x5D:
-                MPV_DIRECT1_TERM(3, 1, 1, 7, 1);
-                break;
-            case 0x54:
-            case 0x55:
-                MPV_DIRECT1_TERM(3, 1, 0, 7, 1);
-                break;
-            case 0x4C:
-            case 0x4D:
-                MPV_DIRECT1_TERM(1, 2, 1, 7, 1);
-                break;
-            case 0x44:
-            case 0x45:
-                MPV_DIRECT1_TERM(1, 2, 0, 7, 1);
-                break;
-            case 0x3E:
-                MPV_DIRECT1_TERM(4, 1, 1, 8, 1);
-                break;
-            case 0x3A:
-                MPV_DIRECT1_TERM(4, 1, 0, 8, 1);
-                break;
-            case 0x36:
-                MPV_DIRECT1_TERM(5, 1, 1, 8, 1);
-                break;
-            case 0x32:
-                MPV_DIRECT1_TERM(5, 1, 0, 8, 1);
-                break;
-            case 0x2E:
-                MPV_DIRECT1_TERM(1, 3, 1, 8, 1);
-                break;
-            case 0x2A:
-                MPV_DIRECT1_TERM(1, 3, 0, 8, 1);
-                break;
-            }
-            break;
-        } while (1);
-
-    }
-
-    ctx->bit_reader.bits = bit_buffer;
-    ctx->bit_reader.next_bits = next_buffer;
-    ctx->bit_reader.bit_offset = bit_offset;
-    ctx->bit_reader.words = stream;
-
-    result = block->current_scan;
-    if (result != block->first_scan) {
-        result = -result;
-    }
-    block->current_scan = result;
-    return block->current_scan;
-}
-
+/* The MPV library is built with top-down inlining, eight levels deep (units.json, docs/CRI_COMPILER.md). The helpers below
+ * are larger than the limits of the bottom-up inliner, and retail expands them: before scheduling, its block after
+ * mpvabdec_AdvanceFirst holds four register copies that only the parameters of an inlined function leave. */
 static inline void mpvabdec_DecodeFirst(MPVContext* ctx,
                                       MPVCodingBlock* block, u32 initial_buffer,
                                       u32 next_buffer, s32 bit_offset)
@@ -1866,4 +823,1041 @@ s32 MPVABDEC_NintraBlock(MPVContext* ctx, MPVCodingBlock* block)
     pairs[31] = 0.0;
 
     return mpvabdec_DecodeNonIntra(ctx, block);
+}
+
+s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
+{
+    u32 bit_buffer = ctx->bit_reader.bits;
+    u32 next_buffer = ctx->bit_reader.next_bits;
+    s32 bit_offset = ctx->bit_reader.bit_offset;
+    const u32* stream = ctx->bit_reader.words;
+    const s8* scan;
+    s32 result;
+
+    u32 peek16;
+    u32 dc_code;
+    u32 dc_length;
+    s32 dc_value;
+
+    peek16 = bit_buffer >> 16;
+    if (bit_offset > 16) {
+        peek16 |= next_buffer >> (48 - bit_offset);
+    }
+    dc_code = (u8)block->dc_size_lut[peek16 >> 9];
+    dc_value = (s32)(dc_code >> 4);
+    dc_length = dc_code & 0xF;
+    if (dc_value != 0) {
+        u32 sign_bit;
+
+        peek16 &= ((const s16 *)ctx->dc_sign_masks)[dc_length];
+        dc_length += dc_value;
+        peek16 >>= 16 - dc_length;
+        sign_bit = 1U << (dc_value - 1);
+        if ((peek16 & sign_bit) == 0) {
+            peek16 += 1 - (s32)(sign_bit * 2);
+        }
+        dc_value = (s32)peek16 * 8;
+    }
+    MPV_CONSUME_BITS(dc_length);
+    dc_value += *block->dc_predictor;
+    *block->dc_predictor = dc_value;
+    block->coefficients[0] = 0.125f * (f32)dc_value;
+    block->first_scan = 0;
+    block->current_scan = 0;
+    scan = ctx->scan;
+
+    if (ctx->condition_state.picture.picture_type != 4) {
+        do {
+            u32 peek;
+            u32 index;
+
+            MPV_PEEK_BITS(peek);
+            switch (peek >> 24) {
+            case 0xFC:
+            case 0xFD:
+            case 0xFF:
+                MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 1, 6, 1);
+                continue;
+            case 0xF8:
+            case 0xF9:
+            case 0xFB:
+                MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 0, 6, 1);
+                continue;
+            case 0xEE:
+            case 0xEF:
+                MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 1, 7, 1);
+                continue;
+            case 0xEC:
+            case 0xED:
+                MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 0, 7, 1);
+                continue;
+            case 0xEB:
+                MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 1, 8, 1);
+                continue;
+            case 0xEA:
+                MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 0, 8, 1);
+                continue;
+            case 0xE9:
+                MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 1, 8, 1);
+                continue;
+            case 0xE8:
+                MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 0, 8, 1);
+                continue;
+            case 0xE0:
+            case 0xE1:
+            case 0xE2:
+            case 0xE3:
+            case 0xE4:
+            case 0xE5:
+            case 0xE6:
+            case 0xE7:
+                MPV_DIRECT1_CONT(1, 1, 1, 3, 1);
+                continue;
+            case 0xDC:
+            case 0xDD:
+            case 0xDF:
+                MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 1, 6, 1);
+                continue;
+            case 0xD8:
+            case 0xD9:
+            case 0xDB:
+                MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 0, 6, 1);
+                continue;
+            case 0xCE:
+            case 0xCF:
+                MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 1, 7, 1);
+                continue;
+            case 0xCC:
+            case 0xCD:
+                MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 0, 7, 1);
+                continue;
+            case 0xCB:
+                MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 1, 8, 1);
+                continue;
+            case 0xCA:
+                MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 0, 8, 1);
+                continue;
+            case 0xC9:
+                MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 1, 8, 1);
+                continue;
+            case 0xC8:
+                MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 0, 8, 1);
+                continue;
+            case 0xC0:
+            case 0xC1:
+            case 0xC2:
+            case 0xC3:
+            case 0xC4:
+            case 0xC5:
+            case 0xC6:
+            case 0xC7:
+                MPV_DIRECT1_CONT(1, 1, 0, 3, 1);
+                continue;
+            case 0x7E:
+            case 0x7F:
+                MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 1, 7, 1);
+                continue;
+            case 0x7C:
+            case 0x7D:
+                MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 0, 7, 1);
+                continue;
+            case 0x77:
+                MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 1, 8, 1);
+                continue;
+            case 0x76:
+                MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 0, 8, 1);
+                continue;
+            case 0x70:
+            case 0x71:
+            case 0x72:
+            case 0x73:
+            case 0x74:
+            case 0x75:
+                MPV_DIRECT1_CONT(2, 1, 1, 4, 1);
+                continue;
+            case 0x6E:
+            case 0x6F:
+                MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 1, 7, 1);
+                continue;
+            case 0x6C:
+            case 0x6D:
+                MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 0, 7, 1);
+                continue;
+            case 0x67:
+                MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 1, 8, 1);
+                continue;
+            case 0x66:
+                MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 0, 8, 1);
+                continue;
+            case 0x60:
+            case 0x61:
+            case 0x62:
+            case 0x63:
+            case 0x64:
+            case 0x65:
+                MPV_DIRECT1_CONT(2, 1, 0, 4, 1);
+                continue;
+            case 0x5F:
+                MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 1, 8, 1);
+                continue;
+            case 0x5E:
+                MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 0, 8, 1);
+                continue;
+            case 0x58:
+            case 0x59:
+            case 0x5A:
+            case 0x5B:
+                MPV_DIRECT1_CONT(3, 1, 1, 5, 1);
+                continue;
+            case 0x57:
+                MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 1, 8, 1);
+                continue;
+            case 0x56:
+                MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 0, 8, 1);
+                continue;
+            case 0x50:
+            case 0x51:
+            case 0x52:
+            case 0x53:
+                MPV_DIRECT1_CONT(3, 1, 0, 5, 1);
+                continue;
+            case 0x4F:
+                MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 1, 8, 1);
+                continue;
+            case 0x4E:
+                MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 0, 8, 1);
+                continue;
+            case 0x48:
+            case 0x49:
+            case 0x4A:
+            case 0x4B:
+                MPV_DIRECT1_CONT(1, 2, 1, 5, 1);
+                continue;
+            case 0x47:
+                MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 1, 8, 1);
+                continue;
+            case 0x46:
+                MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 0, 8, 1);
+                continue;
+            case 0x40:
+            case 0x41:
+            case 0x42:
+            case 0x43:
+                MPV_DIRECT1_CONT(1, 2, 0, 5, 1);
+                continue;
+            case 0x3C:
+            case 0x3D:
+            case 0x3F:
+                MPV_DIRECT1_CONT(4, 1, 1, 6, 1);
+                continue;
+            case 0x38:
+            case 0x39:
+            case 0x3B:
+                MPV_DIRECT1_CONT(4, 1, 0, 6, 1);
+                continue;
+            case 0x34:
+            case 0x35:
+            case 0x37:
+                MPV_DIRECT1_CONT(5, 1, 1, 6, 1);
+                continue;
+            case 0x30:
+            case 0x31:
+            case 0x33:
+                MPV_DIRECT1_CONT(5, 1, 0, 6, 1);
+                continue;
+            case 0x2C:
+            case 0x2D:
+            case 0x2F:
+                MPV_DIRECT1_CONT(1, 3, 1, 6, 1);
+                continue;
+            case 0x28:
+            case 0x29:
+            case 0x2B:
+                MPV_DIRECT1_CONT(1, 3, 0, 6, 1);
+                continue;
+            case 0x20:
+            case 0x21:
+            case 0x22:
+            case 0x23:
+            case 0x24:
+            case 0x25:
+            case 0x26:
+            case 0x27:
+                peek <<= 1;
+                index = peek >> 25;
+                MPV_DECODE_LONG(index, peek);
+                MPV_CONSUME_BITS(block->code_length);
+                scan += block->run + 1;
+                block->current_scan = (s32)*scan;
+                MPV_STORE_DECODED(1);
+                continue;
+            case 0x1E:
+            case 0x1F:
+                MPV_DIRECT1_CONT(6, 1, 1, 7, 1);
+                continue;
+            case 0x1C:
+            case 0x1D:
+                MPV_DIRECT1_CONT(6, 1, 0, 7, 1);
+                continue;
+            case 0x1A:
+            case 0x1B:
+                MPV_DIRECT1_CONT(2, 2, 1, 7, 1);
+                continue;
+            case 0x18:
+            case 0x19:
+                MPV_DIRECT1_CONT(2, 2, 0, 7, 1);
+                continue;
+            case 0x16:
+            case 0x17:
+                MPV_DIRECT1_CONT(7, 1, 1, 7, 1);
+                continue;
+            case 0x14:
+            case 0x15:
+                MPV_DIRECT1_CONT(7, 1, 0, 7, 1);
+                continue;
+            case 0x12:
+            case 0x13:
+                MPV_DIRECT1_CONT(8, 1, 1, 7, 1);
+                continue;
+            case 0x10:
+            case 0x11:
+                MPV_DIRECT1_CONT(8, 1, 0, 7, 1);
+                continue;
+            case 0x0F:
+                MPV_DIRECT1_CONT(9, 1, 1, 8, 1);
+                continue;
+            case 0x0E:
+                MPV_DIRECT1_CONT(9, 1, 0, 8, 1);
+                continue;
+            case 0x0D:
+                MPV_DIRECT1_CONT(1, 4, 1, 8, 1);
+                continue;
+            case 0x0C:
+                MPV_DIRECT1_CONT(1, 4, 0, 8, 1);
+                continue;
+            case 0x0B:
+                MPV_DIRECT1_CONT(10, 1, 1, 8, 1);
+                continue;
+            case 0x0A:
+                MPV_DIRECT1_CONT(10, 1, 0, 8, 1);
+                continue;
+            case 0x09:
+                MPV_DIRECT1_CONT(3, 2, 1, 8, 1);
+                continue;
+            case 0x08:
+                MPV_DIRECT1_CONT(3, 2, 0, 8, 1);
+                continue;
+            case 0x04:
+            case 0x05:
+            case 0x06:
+            case 0x07:
+                peek <<= 1;
+                MPV_DECODE_ESCAPE(peek);
+                scan += block->run + 1;
+                block->current_scan = (s32)*scan;
+                MPV_STORE_DECODED(1);
+                MPV_CONSUME_BITS(block->code_length);
+                continue;
+            case 0x02:
+            case 0x03:
+                index = (peek >> 21) & 0x3FF;
+                MPV_DECODE_SHORT(ctx->run_level_4, index, 11);
+                MPV_CONSUME_BITS(block->code_length);
+                scan += block->run + 1;
+                block->current_scan = (s32)*scan;
+                MPV_STORE_DECODED(1);
+                continue;
+            case 0x01:
+                index = (peek >> 19) & 0xFFF;
+                MPV_DECODE_SHORT(ctx->run_level_2, index, 13);
+                MPV_CONSUME_BITS(block->code_length);
+                scan += block->run + 1;
+                block->current_scan = (s32)*scan;
+                MPV_STORE_DECODED(1);
+                continue;
+        case 0x00:
+            peek <<= 1;
+            MPV_DECODE_RARE(peek, 1);
+            MPV_CONSUME_BITS(block->code_length);
+                scan += block->run + 1;
+                block->current_scan = (s32)*scan;
+                MPV_STORE_DECODED(1);
+                continue;
+            case 0xFE:
+                MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 1, 8, 1);
+                break;
+            case 0xFA:
+                MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 0, 8, 1);
+                break;
+            case 0xF0:
+            case 0xF1:
+            case 0xF2:
+            case 0xF3:
+            case 0xF4:
+            case 0xF5:
+            case 0xF6:
+            case 0xF7:
+                MPV_DIRECT1_TERM(1, 1, 1, 5, 1);
+                break;
+            case 0xDE:
+                MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 1, 8, 1);
+                break;
+            case 0xDA:
+                MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 0, 8, 1);
+                break;
+            case 0xD0:
+            case 0xD1:
+            case 0xD2:
+            case 0xD3:
+            case 0xD4:
+            case 0xD5:
+            case 0xD6:
+            case 0xD7:
+                MPV_DIRECT1_TERM(1, 1, 0, 5, 1);
+                break;
+            case 0x80:
+            case 0x81:
+            case 0x82:
+            case 0x83:
+            case 0x84:
+            case 0x85:
+            case 0x86:
+            case 0x87:
+            case 0x88:
+            case 0x89:
+            case 0x8A:
+            case 0x8B:
+            case 0x8C:
+            case 0x8D:
+            case 0x8E:
+            case 0x8F:
+            case 0x90:
+            case 0x91:
+            case 0x92:
+            case 0x93:
+            case 0x94:
+            case 0x95:
+            case 0x96:
+            case 0x97:
+            case 0x98:
+            case 0x99:
+            case 0x9A:
+            case 0x9B:
+            case 0x9C:
+            case 0x9D:
+            case 0x9E:
+            case 0x9F:
+            case 0xA0:
+            case 0xA1:
+            case 0xA2:
+            case 0xA3:
+            case 0xA4:
+            case 0xA5:
+            case 0xA6:
+            case 0xA7:
+            case 0xA8:
+            case 0xA9:
+            case 0xAA:
+            case 0xAB:
+            case 0xAC:
+            case 0xAD:
+            case 0xAE:
+            case 0xAF:
+            case 0xB0:
+            case 0xB1:
+            case 0xB2:
+            case 0xB3:
+            case 0xB4:
+            case 0xB5:
+            case 0xB6:
+            case 0xB7:
+            case 0xB8:
+            case 0xB9:
+            case 0xBA:
+            case 0xBB:
+            case 0xBC:
+            case 0xBD:
+            case 0xBE:
+            case 0xBF:
+                MPV_CONSUME_BITS(2);
+                break;
+            case 0x78:
+            case 0x79:
+            case 0x7A:
+            case 0x7B:
+                MPV_DIRECT1_TERM(2, 1, 1, 6, 1);
+                break;
+            case 0x68:
+            case 0x69:
+            case 0x6A:
+            case 0x6B:
+                MPV_DIRECT1_TERM(2, 1, 0, 6, 1);
+                break;
+            case 0x5C:
+            case 0x5D:
+                MPV_DIRECT1_TERM(3, 1, 1, 7, 1);
+                break;
+            case 0x54:
+            case 0x55:
+                MPV_DIRECT1_TERM(3, 1, 0, 7, 1);
+                break;
+            case 0x4C:
+            case 0x4D:
+                MPV_DIRECT1_TERM(1, 2, 1, 7, 1);
+                break;
+            case 0x44:
+            case 0x45:
+                MPV_DIRECT1_TERM(1, 2, 0, 7, 1);
+                break;
+            case 0x3E:
+                MPV_DIRECT1_TERM(4, 1, 1, 8, 1);
+                break;
+            case 0x3A:
+                MPV_DIRECT1_TERM(4, 1, 0, 8, 1);
+                break;
+            case 0x36:
+                MPV_DIRECT1_TERM(5, 1, 1, 8, 1);
+                break;
+            case 0x32:
+                MPV_DIRECT1_TERM(5, 1, 0, 8, 1);
+                break;
+            case 0x2E:
+                MPV_DIRECT1_TERM(1, 3, 1, 8, 1);
+                break;
+            case 0x2A:
+                MPV_DIRECT1_TERM(1, 3, 0, 8, 1);
+                break;
+            }
+            break;
+        } while (1);
+
+    }
+
+    ctx->bit_reader.bits = bit_buffer;
+    ctx->bit_reader.next_bits = next_buffer;
+    ctx->bit_reader.bit_offset = bit_offset;
+    ctx->bit_reader.words = stream;
+
+    result = block->current_scan;
+    if (result != block->first_scan) {
+        result = -result;
+    }
+    block->current_scan = result;
+    return block->current_scan;
+}
+
+s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
+{
+    u32 initial_buffer = ctx->bit_reader.bits;
+    u32 bit_buffer;
+    u32 next_buffer = ctx->bit_reader.next_bits;
+    s32 bit_offset = ctx->bit_reader.bit_offset;
+    const u32* stream = ctx->bit_reader.words;
+    const s8* scan;
+    u32 peek;
+    u32 index;
+    s32 result;
+
+    u32 dc_code;
+    u32 dc_length;
+    s32 dc_value;
+
+    peek = initial_buffer;
+    if (bit_offset != 0) {
+        peek |= next_buffer >> (32 - bit_offset);
+    }
+    dc_code = (u8)block->dc_size_lut[peek >> 22];
+    dc_value = (s32)(dc_code >> 4);
+    dc_length = dc_code & 0xF;
+    if (dc_value != 0) {
+        peek <<= dc_length;
+        dc_length += dc_value;
+        peek = (u32)(((s32)peek >> 1) ^ (s32)0x80000000);
+        dc_value =
+            ((s32)peek >> (31 - dc_value)) +
+            (s32)(peek >> 31);
+    }
+    bit_offset += dc_length;
+    MPV_FINISH_FROM(initial_buffer, dc_length);
+    dc_value += *block->dc_predictor;
+    *block->dc_predictor = dc_value;
+    block->coefficients[0] = 0.125f * (f32)dc_value;
+    block->first_scan = 0;
+    block->current_scan = 0;
+    scan = ctx->scan;
+
+    do {
+        MPV_PEEK_BITS(peek);
+        switch (peek >> 24) {
+        case 0xFC:
+        case 0xFD:
+        case 0xFF:
+            MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 1, 6, 1);
+            continue;
+        case 0xF8:
+        case 0xF9:
+        case 0xFB:
+            MPV_DIRECT2_CONT(1, 1, 1, 2, 1, 0, 6, 1);
+            continue;
+        case 0xEE:
+        case 0xEF:
+            MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 1, 7, 1);
+            continue;
+        case 0xEC:
+        case 0xED:
+            MPV_DIRECT2_CONT(1, 1, 1, 3, 1, 0, 7, 1);
+            continue;
+        case 0xEB:
+            MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 1, 8, 1);
+            continue;
+        case 0xEA:
+            MPV_DIRECT2_CONT(1, 1, 1, 4, 1, 0, 8, 1);
+            continue;
+        case 0xE9:
+            MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 1, 8, 1);
+            continue;
+        case 0xE8:
+            MPV_DIRECT2_CONT(1, 1, 1, 2, 2, 0, 8, 1);
+            continue;
+        case 0xE0:
+        case 0xE1:
+        case 0xE2:
+        case 0xE3:
+        case 0xE4:
+        case 0xE5:
+        case 0xE6:
+        case 0xE7:
+            MPV_DIRECT1_CONT(1, 1, 1, 3, 1);
+            continue;
+        case 0xDC:
+        case 0xDD:
+        case 0xDF:
+            MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 1, 6, 1);
+            continue;
+        case 0xD8:
+        case 0xD9:
+        case 0xDB:
+            MPV_DIRECT2_CONT(1, 1, 0, 2, 1, 0, 6, 1);
+            continue;
+        case 0xCE:
+        case 0xCF:
+            MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 1, 7, 1);
+            continue;
+        case 0xCC:
+        case 0xCD:
+            MPV_DIRECT2_CONT(1, 1, 0, 3, 1, 0, 7, 1);
+            continue;
+        case 0xCB:
+            MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 1, 8, 1);
+            continue;
+        case 0xCA:
+            MPV_DIRECT2_CONT(1, 1, 0, 4, 1, 0, 8, 1);
+            continue;
+        case 0xC9:
+            MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 1, 8, 1);
+            continue;
+        case 0xC8:
+            MPV_DIRECT2_CONT(1, 1, 0, 2, 2, 0, 8, 1);
+            continue;
+        case 0xC0:
+        case 0xC1:
+        case 0xC2:
+        case 0xC3:
+        case 0xC4:
+        case 0xC5:
+        case 0xC6:
+        case 0xC7:
+            MPV_DIRECT1_CONT(1, 1, 0, 3, 1);
+            continue;
+        case 0x7E:
+        case 0x7F:
+            MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 1, 7, 1);
+            continue;
+        case 0x7C:
+        case 0x7D:
+            MPV_DIRECT2_CONT(2, 1, 1, 3, 1, 0, 7, 1);
+            continue;
+        case 0x77:
+            MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 1, 8, 1);
+            continue;
+        case 0x76:
+            MPV_DIRECT2_CONT(2, 1, 1, 4, 1, 0, 8, 1);
+            continue;
+        case 0x70:
+        case 0x71:
+        case 0x72:
+        case 0x73:
+        case 0x74:
+        case 0x75:
+            MPV_DIRECT1_CONT(2, 1, 1, 4, 1);
+            continue;
+        case 0x6E:
+        case 0x6F:
+            MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 1, 7, 1);
+            continue;
+        case 0x6C:
+        case 0x6D:
+            MPV_DIRECT2_CONT(2, 1, 0, 3, 1, 0, 7, 1);
+            continue;
+        case 0x67:
+            MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 1, 8, 1);
+            continue;
+        case 0x66:
+            MPV_DIRECT2_CONT(2, 1, 0, 4, 1, 0, 8, 1);
+            continue;
+        case 0x60:
+        case 0x61:
+        case 0x62:
+        case 0x63:
+        case 0x64:
+        case 0x65:
+            MPV_DIRECT1_CONT(2, 1, 0, 4, 1);
+            continue;
+        case 0x5F:
+            MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 1, 8, 1);
+            continue;
+        case 0x5E:
+            MPV_DIRECT2_CONT(3, 1, 1, 4, 1, 0, 8, 1);
+            continue;
+        case 0x58:
+        case 0x59:
+        case 0x5A:
+        case 0x5B:
+            MPV_DIRECT1_CONT(3, 1, 1, 5, 1);
+            continue;
+        case 0x57:
+            MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 1, 8, 1);
+            continue;
+        case 0x56:
+            MPV_DIRECT2_CONT(3, 1, 0, 4, 1, 0, 8, 1);
+            continue;
+        case 0x50:
+        case 0x51:
+        case 0x52:
+        case 0x53:
+            MPV_DIRECT1_CONT(3, 1, 0, 5, 1);
+            continue;
+        case 0x4F:
+            MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 1, 8, 1);
+            continue;
+        case 0x4E:
+            MPV_DIRECT2_CONT(1, 2, 1, 2, 1, 0, 8, 1);
+            continue;
+        case 0x48:
+        case 0x49:
+        case 0x4A:
+        case 0x4B:
+            MPV_DIRECT1_CONT(1, 2, 1, 5, 1);
+            continue;
+        case 0x47:
+            MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 1, 8, 1);
+            continue;
+        case 0x46:
+            MPV_DIRECT2_CONT(1, 2, 0, 2, 1, 0, 8, 1);
+            continue;
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x43:
+            MPV_DIRECT1_CONT(1, 2, 0, 5, 1);
+            continue;
+        case 0x3C:
+        case 0x3D:
+        case 0x3F:
+            MPV_DIRECT1_CONT(4, 1, 1, 6, 1);
+            continue;
+        case 0x38:
+        case 0x39:
+        case 0x3B:
+            MPV_DIRECT1_CONT(4, 1, 0, 6, 1);
+            continue;
+        case 0x34:
+        case 0x35:
+        case 0x37:
+            MPV_DIRECT1_CONT(5, 1, 1, 6, 1);
+            continue;
+        case 0x30:
+        case 0x31:
+        case 0x33:
+            MPV_DIRECT1_CONT(5, 1, 0, 6, 1);
+            continue;
+        case 0x2C:
+        case 0x2D:
+        case 0x2F:
+            MPV_DIRECT1_CONT(1, 3, 1, 6, 1);
+            continue;
+        case 0x28:
+        case 0x29:
+        case 0x2B:
+            MPV_DIRECT1_CONT(1, 3, 0, 6, 1);
+            continue;
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x23:
+        case 0x24:
+        case 0x25:
+        case 0x26:
+        case 0x27:
+            peek <<= 1;
+            index = peek >> 25;
+            MPV_DECODE_LONG(index, peek);
+            MPV_CONSUME_BITS(block->code_length);
+            scan += block->run + 1;
+            block->current_scan = (s32)*scan;
+            MPV_STORE_DECODED(1);
+            continue;
+        case 0x1E:
+        case 0x1F:
+            MPV_DIRECT1_CONT(6, 1, 1, 7, 1);
+            continue;
+        case 0x1C:
+        case 0x1D:
+            MPV_DIRECT1_CONT(6, 1, 0, 7, 1);
+            continue;
+        case 0x1A:
+        case 0x1B:
+            MPV_DIRECT1_CONT(2, 2, 1, 7, 1);
+            continue;
+        case 0x18:
+        case 0x19:
+            MPV_DIRECT1_CONT(2, 2, 0, 7, 1);
+            continue;
+        case 0x16:
+        case 0x17:
+            MPV_DIRECT1_CONT(7, 1, 1, 7, 1);
+            continue;
+        case 0x14:
+        case 0x15:
+            MPV_DIRECT1_CONT(7, 1, 0, 7, 1);
+            continue;
+        case 0x12:
+        case 0x13:
+            MPV_DIRECT1_CONT(8, 1, 1, 7, 1);
+            continue;
+        case 0x10:
+        case 0x11:
+            MPV_DIRECT1_CONT(8, 1, 0, 7, 1);
+            continue;
+        case 0x0F:
+            MPV_DIRECT1_CONT(9, 1, 1, 8, 1);
+            continue;
+        case 0x0E:
+            MPV_DIRECT1_CONT(9, 1, 0, 8, 1);
+            continue;
+        case 0x0D:
+            MPV_DIRECT1_CONT(1, 4, 1, 8, 1);
+            continue;
+        case 0x0C:
+            MPV_DIRECT1_CONT(1, 4, 0, 8, 1);
+            continue;
+        case 0x0B:
+            MPV_DIRECT1_CONT(10, 1, 1, 8, 1);
+            continue;
+        case 0x0A:
+            MPV_DIRECT1_CONT(10, 1, 0, 8, 1);
+            continue;
+        case 0x09:
+            MPV_DIRECT1_CONT(3, 2, 1, 8, 1);
+            continue;
+        case 0x08:
+            MPV_DIRECT1_CONT(3, 2, 0, 8, 1);
+            continue;
+        case 0x04:
+        case 0x05:
+        case 0x06:
+        case 0x07:
+            {
+                u32 escape_bits = mpvabdec_AlignEscapeLookahead(peek);
+                MPV_DECODE_ESCAPE(escape_bits);
+            }
+            scan += block->run + 1;
+            block->current_scan = (s32)*scan;
+            MPV_STORE_DECODED(1);
+            MPV_CONSUME_BITS(block->code_length);
+            continue;
+        case 0x02:
+        case 0x03:
+            index = (peek >> 21) & 0x3FF;
+            MPV_DECODE_SHORT(ctx->run_level_4, index, 11);
+            MPV_CONSUME_BITS(block->code_length);
+            scan += block->run + 1;
+            block->current_scan = (s32)*scan;
+            MPV_STORE_DECODED(1);
+            continue;
+        case 0x01:
+            index = (peek >> 19) & 0xFFF;
+            MPV_DECODE_SHORT(ctx->run_level_2, index, 13);
+            MPV_CONSUME_BITS(block->code_length);
+            scan += block->run + 1;
+            block->current_scan = (s32)*scan;
+            MPV_STORE_DECODED(1);
+            continue;
+        case 0x00:
+            peek <<= 1;
+            MPV_DECODE_RARE(peek, 1);
+            MPV_CONSUME_BITS(block->code_length);
+            scan += block->run + 1;
+            block->current_scan = (s32)*scan;
+            MPV_STORE_DECODED(1);
+            continue;
+        case 0xFE:
+            MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 1, 8, 1);
+            break;
+        case 0xFA:
+            MPV_DIRECT2_TERM(1, 1, 1, 2, 1, 0, 8, 1);
+            break;
+        case 0xF0:
+        case 0xF1:
+        case 0xF2:
+        case 0xF3:
+        case 0xF4:
+        case 0xF5:
+        case 0xF6:
+        case 0xF7:
+            MPV_DIRECT1_TERM(1, 1, 1, 5, 1);
+            break;
+        case 0xDE:
+            MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 1, 8, 1);
+            break;
+        case 0xDA:
+            MPV_DIRECT2_TERM(1, 1, 0, 2, 1, 0, 8, 1);
+            break;
+        case 0xD0:
+        case 0xD1:
+        case 0xD2:
+        case 0xD3:
+        case 0xD4:
+        case 0xD5:
+        case 0xD6:
+        case 0xD7:
+            MPV_DIRECT1_TERM(1, 1, 0, 5, 1);
+            break;
+        case 0x80:
+        case 0x81:
+        case 0x82:
+        case 0x83:
+        case 0x84:
+        case 0x85:
+        case 0x86:
+        case 0x87:
+        case 0x88:
+        case 0x89:
+        case 0x8A:
+        case 0x8B:
+        case 0x8C:
+        case 0x8D:
+        case 0x8E:
+        case 0x8F:
+        case 0x90:
+        case 0x91:
+        case 0x92:
+        case 0x93:
+        case 0x94:
+        case 0x95:
+        case 0x96:
+        case 0x97:
+        case 0x98:
+        case 0x99:
+        case 0x9A:
+        case 0x9B:
+        case 0x9C:
+        case 0x9D:
+        case 0x9E:
+        case 0x9F:
+        case 0xA0:
+        case 0xA1:
+        case 0xA2:
+        case 0xA3:
+        case 0xA4:
+        case 0xA5:
+        case 0xA6:
+        case 0xA7:
+        case 0xA8:
+        case 0xA9:
+        case 0xAA:
+        case 0xAB:
+        case 0xAC:
+        case 0xAD:
+        case 0xAE:
+        case 0xAF:
+        case 0xB0:
+        case 0xB1:
+        case 0xB2:
+        case 0xB3:
+        case 0xB4:
+        case 0xB5:
+        case 0xB6:
+        case 0xB7:
+        case 0xB8:
+        case 0xB9:
+        case 0xBA:
+        case 0xBB:
+        case 0xBC:
+        case 0xBD:
+        case 0xBE:
+        case 0xBF:
+            MPV_CONSUME_BITS(2);
+            break;
+        case 0x78:
+        case 0x79:
+        case 0x7A:
+        case 0x7B:
+            MPV_DIRECT1_TERM(2, 1, 1, 6, 1);
+            break;
+        case 0x68:
+        case 0x69:
+        case 0x6A:
+        case 0x6B:
+            MPV_DIRECT1_TERM(2, 1, 0, 6, 1);
+            break;
+        case 0x5C:
+        case 0x5D:
+            MPV_DIRECT1_TERM(3, 1, 1, 7, 1);
+            break;
+        case 0x54:
+        case 0x55:
+            MPV_DIRECT1_TERM(3, 1, 0, 7, 1);
+            break;
+        case 0x4C:
+        case 0x4D:
+            MPV_DIRECT1_TERM(1, 2, 1, 7, 1);
+            break;
+        case 0x44:
+        case 0x45:
+            MPV_DIRECT1_TERM(1, 2, 0, 7, 1);
+            break;
+        case 0x3E:
+            MPV_DIRECT1_TERM(4, 1, 1, 8, 1);
+            break;
+        case 0x3A:
+            MPV_DIRECT1_TERM(4, 1, 0, 8, 1);
+            break;
+        case 0x36:
+            MPV_DIRECT1_TERM(5, 1, 1, 8, 1);
+            break;
+        case 0x32:
+            MPV_DIRECT1_TERM(5, 1, 0, 8, 1);
+            break;
+        case 0x2E:
+            MPV_DIRECT1_TERM(1, 3, 1, 8, 1);
+            break;
+        case 0x2A:
+            MPV_DIRECT1_TERM(1, 3, 0, 8, 1);
+            break;
+        }
+        break;
+    } while (1);
+
+    ctx->bit_reader.bits = bit_buffer;
+    ctx->bit_reader.next_bits = next_buffer;
+    ctx->bit_reader.bit_offset = bit_offset;
+    ctx->bit_reader.words = stream;
+
+    result = block->current_scan;
+    if (result != block->first_scan) {
+        result = -result;
+    }
+    block->current_scan = result;
+    return block->current_scan;
 }
