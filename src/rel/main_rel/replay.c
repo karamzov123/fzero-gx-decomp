@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/mode.h"
 #include "game/pad_state.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/mem_util.h"
@@ -436,7 +437,7 @@ void ReplayInfoEncode(ReplayState *state) {
         slot = car_get_port(i);
         has_port = slot != -1;
         active = is_leader | has_port;
-        if (is_leader && game_get_submode() == 0x29 && track->event_count == 0) {
+        if (is_leader && game_get_submode() == SMD_GAME_RACE && track->event_count == 0) {
             replay_add_event(state, i, i, 5, value);
             continue;
         }

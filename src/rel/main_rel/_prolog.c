@@ -19,6 +19,7 @@
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "game/story_progress.h"
+#include "game/language.h"
 typedef struct CardSlot {
     u8 gameName[4];
     u8 company0;
@@ -372,23 +373,23 @@ void _prolog(void) {
     tv_mode_question.euRgb60 = OSGetEuRgb60Mode();
     switch (OSGetLanguage()) {
     case 0:
-        main_language = 0;
+        main_language = LANGUAGE_ENGLISH;
         break;
     case 1:
-        main_language = 1;
+        main_language = LANGUAGE_GERMAN;
         break;
     case 2:
-        main_language = 2;
+        main_language = LANGUAGE_FRENCH;
         break;
     case 3:
-        main_language = 3;
+        main_language = LANGUAGE_SPANISH;
         break;
     case 4:
-        main_language = 4;
+        main_language = LANGUAGE_ITALIAN;
         break;
     case 5:
     default:
-        main_language = 0;
+        main_language = LANGUAGE_ENGLISH;
         break;
     }
 #endif
@@ -420,7 +421,7 @@ void _prolog(void) {
     game_frame_count = 0;
     game_total_frame_count = 0;
     mode_init();
-    mode_next = 10;
+    mode_next = MD_TITLE;
     main_init_race_select(&race_select);
     main_init_car_names();
     ord_tbl_init_buffer((void *)main_ord_tbl_buffer, 0x18000);
@@ -461,10 +462,10 @@ void _prolog(void) {
     main_load_language_string_table();
 #else
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         main_load_string_table("en");
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
     default:
         main_load_string_table("ja");
         break;
@@ -669,23 +670,23 @@ void main_init_car_names(void) {
 /* Loads the .gmo file of the selected language. */
 void main_load_language_string_table(void) {
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         main_load_string_table("en");
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
         main_load_string_table("ja");
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         main_load_string_table("gr");
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         main_load_string_table("fr");
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         main_load_string_table("sp");
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         main_load_string_table("it");
         break;
     }
@@ -769,7 +770,7 @@ u32 main_get_frame_retrace_count(void) {
 }
 
 void error_disp_init(void) {
-    mode_next_submode = 36;
+    mode_next_submode = SMD_GAME_TOP;
     game_exit();
 }
 

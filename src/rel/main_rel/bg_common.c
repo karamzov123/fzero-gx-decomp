@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "fpscr.h"
 #include "game/scene_models.h"
 #include "dol/av_model.h"
@@ -184,11 +185,11 @@ void bg_common_update(void) {
 void bg_common_exit(void) {
 }
 
-// Draw handler shared by all backgrounds; the start gate view is skipped in modes 10 and 14.
+// Draw handler shared by all backgrounds; the start gate view is skipped on the title and winning screens.
 void bg_common_draw(void) {
     s16 state = mode_current;
 
-    if (state != 10 && state != 14) {
+    if (state != MD_TITLE && state != MD_WINNING) {
         start_gate_update_view();
     }
 }
@@ -1159,7 +1160,7 @@ void Starter(void *countdown, f32 unused_value) {
             }
             camera_setup_view(j);
             if ((car_get_flags(camera_get_current_view_car()) & 0x8000) == 0) {
-                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == 40)
+                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == SMD_GAME_RACE_START)
                     starter_calc_path(j, 1);
                 else
                     starter_calc_path(j, 0);
@@ -1441,7 +1442,7 @@ void start_gate_update_view(void) {
     gate = (StartGateState *)&start_gate_state;
     panel1 = gate->panel1_object;
     if (panel1 != 0) {
-        if (game_get_submode() == 39) {
+        if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
             slow_speed = 0.21f;
             panel1->motion->uv_scroll[1][0] = slow_speed;
             panel1->motion->uv_scroll[1][1] = slow_speed;

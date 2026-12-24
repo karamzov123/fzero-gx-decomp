@@ -20,6 +20,7 @@
 #include "rel/main_rel/bitmap_resource.h"
 #include "psvec_fill.h"
 #include "rel/main_rel/game_api.h"
+#include "game/language.h"
 
 
 /* font_init */
@@ -1958,7 +1959,7 @@ void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...) {
     }
 
 #if VERSION != VERSION_JPN
-    if ((s32)(main_language) != 5) {
+    if ((s32)(main_language) != LANGUAGE_JAPANESE) {
         font_set_pos(x, (y + 3));
         font_set_vertex_callback(sprite_round_outline_bottom_callback);
         font_set_z(0.5f + depth);

@@ -13,6 +13,16 @@
 #include "layout_check.h"
 #include "game/vec3.h"
 
+/* Car::lod, named by the car test screen (lod_names). */
+enum {
+    CARLOD_HI,
+    CARLOD_MHI,
+    CARLOD_MLOW,
+    CARLOD_LOW,
+    CARLOD_CRASH,
+    CARLOD_NODISP,
+};
+
 typedef struct CarModelItem {
     u32 flags;
     u8 pad_4[0x1C];

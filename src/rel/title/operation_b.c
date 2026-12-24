@@ -17,6 +17,7 @@ extern u8 result_mode;
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
+#include "game/language.h"
 
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 extern void game_request_start(void (*setup)(RaceState *), u8 hosted);
@@ -129,7 +130,7 @@ void title_ranking_screen_update(void) {
         font_set_align(9);
         font_set_pos(x, 240.0f);
         font_set_z(0.0f);
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             font_set_scale(1.0f, 1.0f);
         } else {
             font_set_scale(0.8333333f, 0.8333333f);
@@ -152,7 +153,7 @@ void title_ranking_screen_update(void) {
     }
     result_draw_list(10, &title_ranking_course);
     if (game_run_frame()) {
-        mode_next_submode = 0x9e;
+        mode_next_submode = SMD_TITLE_LOGO;
     } else if (title_ranking_frames_left-- < 0) {
         screen_fade_set_alpha(1.0f);
         game_request_immediate_exit();

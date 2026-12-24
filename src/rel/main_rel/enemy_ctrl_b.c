@@ -1,4 +1,6 @@
 #include "game/game_progress.h"
+#include "game/main_rel/car_progress.h"
+#include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
 #include "msl/math.h"
 #include "game/name_tables.h"
@@ -19,6 +21,7 @@
 #include "rel/main_rel/effect_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/ghost_api.h"
+#include "game/language.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -108,20 +111,6 @@ typedef float f32;
 typedef double f64;
 
 /* _prologue */
-typedef struct CarProgress {
-    u8 pad_0[0x118];
-    s32 lap;
-    u8 pad_11C[0x58];
-    u8 min;
-    u8 sec;
-    u16 ms;
-    u8 pad_178[0x74];
-    u8 race_min;
-    u8 race_sec;
-    u16 race_ms;
-} CarProgress;
-
-/* _prologue */
 typedef struct Sprite {
     s32 used;
     u8 pad_4[2];
@@ -135,25 +124,6 @@ typedef struct Sprite {
 /* _prologue */
 
 /* _prologue */
-typedef struct {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[4];
-    f32 road_width;
-    s32 branch_record_count;
-    s32 branch;
-    u8 pad_90[0x68];
-    f32 race_distance;
-    u8 pad_FC[4];
-    f32 lap_distance;
-    u16 yaw_on_road;
-    u8 pad_106[2];
-    f32 rel_xpos;
-    u8 pad_10C[9];
-    u8 rank;
-    u8 pad_116[2];
-    s32 lap;
-} Progress;
 
 /* _prologue */
 typedef struct HudAcProgress {
@@ -529,7 +499,7 @@ extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, .
 #endif
 extern u8 camera_get_3p_layout(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
-extern Progress *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 extern EnemyCtrlFace *face_get_entry(s32);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern s32 face_is_players_only(void);
@@ -690,11 +660,11 @@ void hud_draw_screen(void) {
 	u32 x;
 	u32 *p;
 
-	if (((2) == mode_current) && (game_get_submode() == 0x25 || game_get_submode() == 0x26)) {
+	if (((2) == mode_current) && (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
 		return;
 	}
 
-	if ((((mode_current) == ((2)))) && game_get_submode() == 0x27) {
+	if ((((mode_current) == ((2)))) && game_get_submode() == SMD_GAME_COURSE_VIEW) {
 		hud_draw_course_view();
 	} else {
 		hud_course_view_venue_x = 632.0f;
@@ -761,8 +731,8 @@ void hud_draw_screen(void) {
 
 /* fzgx:begin hud_draw_view */
 void hud_draw_view(void) {
-    if (mode_current == 2 &&
-        (game_get_submode() == 0x25 || game_get_submode() == 0x26)) {
+    if (mode_current == MD_GAME &&
+        (game_get_submode() == SMD_GAME_COURSE_INTRO || game_get_submode() == SMD_GAME_CUSTOMIZE)) {
         return;
     }
 
@@ -1355,8 +1325,8 @@ void hud_draw_energy_meter(s32 car_index) {
     Sprite *sprite;
 
     actor = (CarProgress *)car_get_progress(car_index);
-    race_time = actor->race_min * 60000 + actor->race_sec * 1000 + actor->race_ms;
-    lap_time = actor->min * 60000 + actor->sec * 1000 + actor->ms;
+    race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
+    lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & 0x10)) ? race_time - lap_time : 9999);
     obj = car_index;
     full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;
@@ -1374,7 +1344,7 @@ void hud_draw_energy_meter(s32 car_index) {
         add.r = add.g = add.b = 0;
     }
     value = car_get_energy(obj);
-    if (value < 25.0f && game_get_submode() == 41) {
+    if (value < 25.0f && game_get_submode() == SMD_GAME_RACE) {
         period = 30;
         if (value < 15.0f) {
             period = 15;
@@ -1497,8 +1467,8 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     Sprite *sprite;
 
     actor = (CarProgress *)car_get_progress(car_index);
-    race_time = actor->race_min * 60000 + actor->race_sec * 1000 + actor->race_ms;
-    lap_time = actor->min * 60000 + actor->sec * 1000 + actor->ms;
+    race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
+    lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * (lap_time != 0 ? race_time - lap_time : 9999);
     obj = car_index;
     full = bitmap_get_image_width(0x9416) * car_get_energy(obj) / 100.0f;
@@ -1513,7 +1483,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
         add.r = add.g = add.b = 0;
     }
     value = car_get_energy(obj);
-    if (value < 25.0f && game_get_submode() == 41) {
+    if (value < 25.0f && game_get_submode() == SMD_GAME_RACE) {
         period = 30;
         if (value < 15.0f) {
             period = 15;
@@ -3343,7 +3313,7 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
 #if VERSION == VERSION_JPN
     font_set_spacing(-2.0f, 0.0f);
 #else
-    if ((s32)main_language == 5) {
+    if ((s32)main_language == LANGUAGE_JAPANESE) {
         font_set_spacing(-2.0f, 0.0f);
     } else {
         font_enable_flags(0x80000000);
@@ -3403,7 +3373,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 #if VERSION == VERSION_JPN
     image_offset_x = lap_count >= 10 ? 50 : 0;
 #else
-    if ((s32)main_language == 5) {
+    if ((s32)main_language == LANGUAGE_JAPANESE) {
         if (lap_count >= 10) {
             image_offset_x = 50;
         } else {
@@ -3428,7 +3398,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
 #if VERSION == VERSION_JPN
     text_offset_x = lap_count >= 10 ? 27 : 0;
 #else
-    if ((s32)main_language == 5) {
+    if ((s32)main_language == LANGUAGE_JAPANESE) {
         if (lap_count >= 10) {
             text_offset_x = 27;
         } else {

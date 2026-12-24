@@ -1,4 +1,6 @@
 #include "game/main_rel/car_types.h"
+#include "rel/story/story_trigger.h"
+#include "game/mode.h"
 #include "game/main_rel/car_progress.h"
 #include "game/machine_parameters.h"
 #include "types.h"
@@ -34,16 +36,6 @@ typedef struct StoryRaceState {
     u8 active_player_count;
 } StoryRaceState;
 
-/* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
-typedef struct StoryTrigger {
-    u16 type;
-    u16 opcode;
-    intptr_t first_operand;
-    intptr_t second_operand;
-    s32 third_operand;
-    intptr_t fourth_operand;
-    f32 float_operand;
-} StoryTrigger;
 
 /* scenario state passed in by story_mode.c: 0x200 bytes of trigger flags, then counters */
 typedef struct StoryContext {
@@ -401,7 +393,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         if (scenario_race_state->active_player_count == 0) result = 1;
         break;
     case 2:
-        if (game_get_submode() == 0x29) result = 1;
+        if (game_get_submode() == SMD_GAME_RACE) result = 1;
         break;
     case 3:
         if (scenario_race_state->goal_player_count != 0) result = 1;

@@ -1,4 +1,5 @@
 #include "game/bg_for_camera.h"
+#include "game/mode.h"
 #include "ppc_intrinsics.h"
 #include "game/pad_state.h"
 #include "game/game_main.h"
@@ -1554,7 +1555,7 @@ void camera_update_car_sounds(void) {
         return;
     } else {
         switch (game_get_submode()) {
-            case 0x25:
+            case SMD_GAME_COURSE_INTRO:
                 return;
             default:
                 break;
@@ -1655,7 +1656,7 @@ void camera_mix_car_sounds(Vec *pos, u8 count, u8 max) {
     RaceState info;
 
     mode = game_get_submode();
-    if (mode == 0x27) {
+    if (mode == SMD_GAME_COURSE_VIEW) {
         return;
     }
 
@@ -1728,7 +1729,7 @@ void camera_mix_car_sounds(Vec *pos, u8 count, u8 max) {
             flags = car_get_flags(id);
             level = sound_calc_car_volume_and_pan(id, &pan, &span, &se_volume);
             speed = car_get_engine_speed(id);
-            if (mode == 0x28 && game_is_rolling_start() == 0) {
+            if (mode == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
                 if (numCams == 1) {
                     speed *= 5.0f;
                 } else if (numCams == 2) {

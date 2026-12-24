@@ -1,4 +1,5 @@
 #include "rel/main_rel/course_background.h"
+#include "game/mode.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
@@ -1167,12 +1168,12 @@ void background_init(void)
     current_background.view_lod = *view_lod;
     current_background.anim_time_offset = 0.0f;
     mode = mode_current;
-    if (mode == 9 && hud_story_source.anim_time_offset != 0) {
+    if (mode == MD_STORY && hud_story_source.anim_time_offset != 0) {
         current_background.anim_time_offset = *hud_story_source.anim_time_offset;
         hud_story_source.anim_time_offset = 0;
     }
     current_background.difficulty_mask = 0xF00;
-    if (mode == 9) {
+    if (mode == MD_STORY) {
         switch (story_progress.difficulty) {
         case 0:
             current_background.difficulty_mask = 0x100;
@@ -1223,7 +1224,7 @@ void BackGroundCalc(void) {
         current_background.steps[i] = 0;
         switch (i) {
         case 1:
-            if ((s16)game_get_submode() != 0x27) {
+            if ((s16)game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 current_background.steps[i] = 1;
             }
             break;
@@ -1238,7 +1239,7 @@ void BackGroundCalc(void) {
         current_background.frames_f32[i] = current_background.frames[i];
     }
     current_background.wobble_phase++;
-    if (mode_current == 10) {
+    if (mode_current == MD_TITLE) {
         current_background.steps[1] = 0;
         current_background.frames[1] = 6885000;
         current_background.frames_f32[1] = 6885000.0f;
@@ -1672,7 +1673,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         t += anim->start;
         t /= 60.0f;
         if (obj->anim_flags & 0x80) {
-            if (mode_current == 9 && hud_story_source.anim_time_offset != 0) {
+            if (mode_current == MD_STORY && hud_story_source.anim_time_offset != 0) {
                 current_background.anim_time_offset -= *hud_story_source.anim_time_offset;
                 hud_story_source.anim_time_offset = 0;
             }
@@ -1827,14 +1828,14 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     object_index = first;
     wobble_offset = first_wobble_offset;
 #define OBJ drawn_object
-    while ((s32)object_index <= (s32)last) {
+    for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, drawn_object++) {
         if ((OBJ->flags & 0x40000) != 0 || OBJ->skeleton != 0)
             background_update_object_anims(OBJ, 1, 0);
         object_flags = OBJ->flags;
-        if ((object_flags & 0x800000) == 0) goto next; /* Keep the verified branch to next. */
-        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) goto next; /* Keep the verified branch to next. */
-        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) goto next; /* Keep the verified branch to next. */
-        if ((object_flags & 0x80000000) != 0) goto next; /* Keep the verified branch to next. */
+        if ((object_flags & 0x800000) == 0) continue;
+        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) continue;
+        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) continue;
+        if ((object_flags & 0x80000000) != 0) continue;
         if (mtx != 0) {
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             max_scale = 1.0f;
@@ -1892,7 +1893,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         model = selected_lod_model;
         if ((OBJ->flags & 0x40000000) != 0)
             model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
-        if (model == 0) goto next; /* Keep the verified branch to next. */
+        if (model == 0) continue;
         draw_alpha = (f32)(draw_alpha * (1.0 - OBJ->transparency));
         if ((OBJ->flags & 0x400) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
@@ -1900,7 +1901,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         skinned_flags = model->flags & 0xC;
         if (skinned_flags != 0) {
             object_skeleton = OBJ->skeleton;
-            if (object_skeleton->skeleton == 0) goto next; /* Keep the verified branch to next. */
+            if (object_skeleton->skeleton == 0) continue;
             mathutil_mtxA_push();
             creature_skeleton = OBJ->skeleton;
             if (creature_skeleton->kind == 1) {
@@ -1944,7 +1945,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         } else {
             frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
         }
-        if ((s32)frustum_visible == 0) goto next; /* Keep the verified branch to next. */
+        if ((s32)frustum_visible == 0) continue;
         gxutil_load_pos_nrm_mtxA();
         light_active = 0;
         if ((OBJ->flags & 0xE000000) != 0) {
@@ -2040,10 +2041,6 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         }
         if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
         if (light_active != 0) objput_set_material_callback(0);
-next:
-        wobble_offset += 0x1000;
-        object_index++;
-        drawn_object++;
     }
 #undef OBJ
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
@@ -2199,7 +2196,7 @@ void background_setup_view(void) {
         game_scene_work->maxEntries = game_scene_work->maxEntries >> 1;
         game_scene_work->entries += game_scene_work->maxEntries;
     }
-    if (view_count == 1 && game_get_submode() == 42) {
+    if (view_count == 1 && game_get_submode() == SMD_GAME_RACE_RESULT) {
         data->multi_view = 1;
     }
 }
@@ -2484,7 +2481,7 @@ u32 background_get_view_count_mask(void) {
         result = 1;
     }
 
-    if (mode == 1 && (s16)game_get_submode() == 0x2a &&
+    if (mode == 1 && (s16)game_get_submode() == SMD_GAME_RACE_RESULT &&
         result_mode != 0xa && result_mode != 0x8) {
         result = 2;
     }
@@ -2715,7 +2712,7 @@ void background_init_start_grid(void) {
 
     value = 0.0f;
     current_background.start_board_active = 1;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         current_background.grid_car_count = car_get_count();
     } else {
         current_background.grid_car_count = 0x1e;
@@ -2769,11 +2766,11 @@ void background_draw_start_grid(void) {
         angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
-        if (3.0 == x && (s16)game_get_submode() == 0x28) {
+        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START) {
             sound_se_play(0xa9091700);
         }
 #else
-        if (3.0 == x && (s16)game_get_submode() == 0x28 && game_is_rolling_start() == 0) {
+        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
             sound_se_play(0xa9091700);
         }
 #endif

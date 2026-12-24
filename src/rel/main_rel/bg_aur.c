@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "game/scene_models.h"
@@ -162,7 +163,7 @@ void bg_aur_update_sparks(void) {
     s32 x;
 
     work = (BgAurWork *)current_background.work;
-    if (game_get_submode() == 40) {
+    if (game_get_submode() == SMD_GAME_RACE_START) {
         return;
     }
 

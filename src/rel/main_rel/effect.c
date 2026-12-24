@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "game/effect.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -1270,7 +1271,7 @@ void Effect(void) {
     s32 count;
     EffectObject *entry;
 
-    if (game_get_submode() != 0x28) {
+    if (game_get_submode() != SMD_GAME_RACE_START) {
         entry = effect_pool;
         effect_spark_leaf_count = 0;
         effect_smoke_count = 0;
@@ -1418,7 +1419,7 @@ void EffectDisp(void) {
                             if ((entry->flags & 0x70000000) != 0) {
                                 entry->prev_pos = entry->pos;
                             }
-                            if (entry->type == 28) {
+                            if (entry->type == ET_CAR_SPIN_ATK) {
                                 effect_reset_car_spin_atk_trail(entry);
                             }
                             effect_draw_funcs[entry->type](entry);
@@ -1442,7 +1443,7 @@ void EffectDisp(void) {
                             if ((entry->flags & 0x70000000) != 0) {
                                 entry->prev_pos = entry->pos;
                             }
-                            if (entry->type == 28) {
+                            if (entry->type == ET_CAR_SPIN_ATK) {
                                 effect_reset_car_spin_atk_trail(entry);
                             }
                             effect_draw_funcs[entry->type](entry);
@@ -1474,7 +1475,7 @@ void EffectDispBefore(void) {
     count = 0xBE;
     effect = effect_pool;
     do {
-        if ((effect->type == 0x19) && ((s8) effect->state != 0) && ((s32) effect->view_count_mask != 0) && !(effect->flags & 0x80000000)) {
+        if ((effect->type == ET_HBOARD_PLANE) && ((s8) effect->state != 0) && ((s32) effect->view_count_mask != 0) && !(effect->flags & 0x80000000)) {
             effect_draw_hboard_plane_distort_tex(effect);
         }
         count -= 1;
@@ -1483,7 +1484,7 @@ void EffectDispBefore(void) {
     remaining = 0xC8;
     effect2 = effect_pool2;
     do {
-        if ((effect2->type == 0x19) && ((s8) effect2->state != 0) && ((s32) effect2->view_count_mask != 0) && !(effect2->flags & 0x80000000)) {
+        if ((effect2->type == ET_HBOARD_PLANE) && ((s8) effect2->state != 0) && ((s32) effect2->view_count_mask != 0) && !(effect2->flags & 0x80000000)) {
             effect_draw_hboard_plane_distort_tex(effect2);
         }
         remaining -= 1;
@@ -1505,7 +1506,7 @@ void EffectDispAfter(void) {
         entry = effect_pool;
         count = 190;
         do {
-            if (entry->type == 25 &&
+            if (entry->type == ET_HBOARD_PLANE &&
                 entry->state != 0 &&
                 entry->view_count_mask != (s16)0 &&
                 (entry->flags & ~0x7fffffff) == 0) {
@@ -1518,7 +1519,7 @@ void EffectDispAfter(void) {
         entry = effect_pool2;
         count = 200;
         do {
-            if (entry->type == 25 &&
+            if (entry->type == ET_HBOARD_PLANE &&
                 entry->state != 0 &&
                 entry->view_count_mask != (s16)0 &&
                 (entry->flags & ~0x7fffffff) == 0) {
@@ -1683,7 +1684,7 @@ void effect_reset(void) {
     count = 0xbe;
     for (; count > 0; count--, effect++) {
         if ((s8)effect->state != 0) {
-            if (effect->type == 1) {
+            if (effect->type == ET_CAR_EFFECT) {
                 mem_util_set(&buffer1, 0, sizeof(buffer1));
                 buffer1.serial = effect->serial;
                 buffer1.state = effect->state;
@@ -1694,7 +1695,7 @@ void effect_reset(void) {
                 buffer1.car_index = effect->car_index;
                 mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer1, sizeof(buffer1));
-            } else if (effect->type != 4) {
+            } else if (effect->type != ET_CAR_COLIP) {
                 effect->state = 3;
                 effect->flags |= (u32)1 << 31;
             }
@@ -1706,7 +1707,7 @@ void effect_reset(void) {
     count = 0xc8;
     for (; count > 0; count--, effect++) {
         if ((s8)effect->state != 0) {
-            if (effect->type == 1) {
+            if (effect->type == ET_CAR_EFFECT) {
                 mem_util_set(&buffer2, 0, sizeof(buffer2));
                 buffer2.serial = effect->serial;
                 buffer2.state = effect->state;
@@ -1717,7 +1718,7 @@ void effect_reset(void) {
                 buffer2.car_index = effect->car_index;
                 mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer2, sizeof(buffer2));
-            } else if (effect->type != 4) {
+            } else if (effect->type != ET_CAR_COLIP) {
                 effect->state = 3;
                 effect->flags |= (u32)1 << 31;
             }
@@ -2313,7 +2314,7 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
  effect->pos = new_pos;
  memset(&spawn,0,sizeof(spawn));
  spawn.car_index = effect->car_index;
- spawn.type = 9;
+ spawn.type = ET_RSTART_E3SCN_RING;
  spawn.view_count_mask = 65535;
  spawn.model = EFFECT_MODEL(EFFECT_MODEL_36);
  spawn.pos = new_pos;
@@ -2379,7 +2380,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
 
     memset(&spawn, 0, sizeof(EffectObject));
     spawn.car_index = effect->car_index;
-    spawn.type = 8;
+    spawn.type = ET_RSTART_E3SCN_PTCLFRAG;
     spawn.view_count_mask = 0xffff;
     spawn.model = EFFECT_MODEL(EFFECT_MODEL_14);
     spawn.pos = effect->pos;
@@ -6689,7 +6690,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         f32 spread = 0.4f;
         f32 rvz, rvy, rvx;
         effect.car_index = ctrl->car_index;
-        effect.type = 29;
+        effect.type = ET_CAR_BREAK_SMOKE;
         effect.view_count_mask = 0xFFFF;
         effect.model = EFFECT_MODEL(EFFECT_MODEL_41);
         effect.color.x = 255.0f;
@@ -6726,7 +6727,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         effect.per_type_short_a = 364;
         effect_spawn(&effect);
         memset(&effect, 0, sizeof(EffectObject));
-        effect.type = 22;
+        effect.type = ET_CAR_HITMARK2;
         effect.view_count_mask = 0xFFFF;
         effect.model = EFFECT_MODEL(EFFECT_MODEL_45);
         effect.pos.x = spawn_pos.x + (f64)(0.20000000298023224 * (EFFECT_RAND01() - 0.5));
@@ -6751,7 +6752,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     }
     memset(&effect, 0, sizeof(EffectObject));
     effect.car_index = ctrl->car_index;
-    effect.type = 16;
+    effect.type = ET_CAR_THUNDER02;
     effect.view_count_mask = 1;
     effect.rot.x = effect_rand15();
     {
@@ -6958,7 +6959,7 @@ void effect_update_car_bomb_missile(EffectObject *effect) {
     body=car_get_body(effect->car_index);
     memset(&spawn,0,sizeof(spawn));
     spawn.car_index=effect->car_index;
-    spawn.type=36;
+    spawn.type=ET_CAR_BOMB_MISSILE_SMOKE;
     spawn.view_count_mask=0xFFFF;
     spawn.model = EFFECT_MODEL(EFFECT_MODEL_41);
     for(i=1;i>0;i--) {

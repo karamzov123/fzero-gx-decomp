@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/mode.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -270,7 +271,7 @@ void bg_cas_draw_dice(void) {
     camera_get_current_view();
     if (list->count == 0)
         return;
-    if (game_get_submode() == 45)
+    if (game_get_submode() == SMD_GAME_OVER)
         return;
     none_near = 1;
     count = camera_get_view_count();

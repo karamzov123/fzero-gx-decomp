@@ -1,4 +1,5 @@
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/course_background.h"
 #include "game/light.h"
@@ -44,6 +45,7 @@ extern u8 game_goal_view_mask;
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "game/language.h"
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -713,7 +715,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
    garage_record=car_get_garage_record(car_view->body);
    if(garage_record) font_print(parts_get_car_name(garage_record[0x81A4],garage_record[0x81AC],garage_record[0x81B4],parts_name_buf,0));
   }
- } else font_print(car_get_name(car_id,0,car_name_buf));
+ } else font_print(car_get_name(car_id,LANGUAGE_ENGLISH,car_name_buf));
  if(car_view) {
   lod=car_get_loaded_lod(car_view,0);
   GXGetProjectionv((f32 *)&saved_projection);
@@ -1703,7 +1705,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         result_draw_row_win_count(list_kind, (void *)row);
     }
     result_draw_course_records(list_kind, (void *)row);
-    if (mode_current != 10) {
+    if (mode_current != MD_TITLE) {
         result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top, row->up_arrow_offset, row->down_arrow_offset);
     }
     sprite_clear_wide_anchor();
@@ -2272,7 +2274,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
             font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
         }
     } else if (entry->car < 41) {
-        font_print(((char *)car_get_name(entry->car, 0, (void *)buf)));
+        font_print(((char *)car_get_name(entry->car, LANGUAGE_ENGLISH, (void *)buf)));
     } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
@@ -2384,7 +2386,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
             font_enable_flags(0x80000000);
             font_set_space_scale(0.5f);
 #if VERSION != VERSION_JPN
-            if ((s32)main_language != 5) {
+            if ((s32)main_language != LANGUAGE_JAPANESE) {
                 prompt = prompt_buf;
                 prompt_x = (row->x_offset + 158);
                 prompt_y = (row->draw_y + 46);

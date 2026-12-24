@@ -14,6 +14,7 @@ extern void alloc_recreate_main_heap(void);
 #include "game/mode.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "game/car_id.h"
 
 extern u8 ac_setup_magcard_state[8];
 extern void force_effect_start_spring(void *);
@@ -691,7 +692,7 @@ static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntr
             if (car_filter == 0x29) {
                 dst[i].car = 0x29;
             } else if (car_filter == 0x2A) {
-                dst[i].car = 6;
+                dst[i].car = CAR_BFALCON;
             } else {
                 dst[i].car = car_filter;
             }
@@ -984,8 +985,8 @@ u16 memcard_calc_crc16(u8 *data, s32 len) {
 void ac_setup_init(void) {
     alloc_recreate_main_heap();
     sound_mode_init();
-    if (mode_current_submode != 0x7d) {
-        mode_next_submode = 0x7d;
+    if (mode_current_submode != SMD_ACSETUP_MAGCARD) {
+        mode_next_submode = SMD_ACSETUP_MAGCARD;
     }
 }
 

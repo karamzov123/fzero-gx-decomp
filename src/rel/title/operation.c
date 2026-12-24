@@ -34,6 +34,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/language.h"
 
 
 /* A 2D sprite of the card pages: angle, scale and position. */
@@ -47,13 +48,6 @@ typedef struct {
     u8 pad_18[0x24];
 } LicenseCardModel;
 
-/* A scene of the operation guide: name and its init/main/exit handlers. */
-typedef struct {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} OpMode;
 
 /* Help page cue of the guide's replay: the page starts at `frame` and runs `duration` frames. */
 typedef struct {
@@ -277,7 +271,7 @@ static char *title_link_state_names[45] = {
     "ERROR",
 };
 static char *title_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
-static OpMode title_str_menu_watch_modes[2] = {
+static SubmodeEntry title_str_menu_watch_modes[2] = {
     {"menu", operation_menu_init, operation_menu_main, operation_menu_exit},
     {"watch", operation_watch_init, operation_watch_main, operation_watch_exit},
 };
@@ -559,10 +553,10 @@ void operation_update(void) {
             alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1152);
         }
         operation_stream = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
-        if (main_language == 5) {
-            scene_models_load(4);
+        if (main_language == LANGUAGE_JAPANESE) {
+            scene_models_load(SCENE_MODELS_OPERATION);
         } else {
-            scene_models_load(5);
+            scene_models_load(SCENE_MODELS_OPERATION_US);
         }
         operation_menu_init();
         operation_menu_main();
@@ -574,10 +568,10 @@ void operation_update(void) {
 }
 
 void operation_exit(void) {
-    if (main_language == 5) {
-        scene_models_free(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_free(SCENE_MODELS_OPERATION);
     } else {
-        scene_models_free(5);
+        scene_models_free(SCENE_MODELS_OPERATION_US);
     }
     if (operation_stream != 0) {
         alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1199);
@@ -621,10 +615,10 @@ void license_card_update(void) {
         game_set_exit_callback(license_card_race_exit);
         game_set_demo_player_car_count(0);
         license_card_frame = 0;
-        if (main_language == 5) {
-            scene_models_load(4);
+        if (main_language == LANGUAGE_JAPANESE) {
+            scene_models_load(SCENE_MODELS_OPERATION);
         } else {
-            scene_models_load(5);
+            scene_models_load(SCENE_MODELS_OPERATION_US);
         }
         operation_start_timer--;
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
@@ -643,10 +637,10 @@ void license_card_update(void) {
 }
 
 void license_card_exit(void) {
-    if (main_language == 5) {
-        scene_models_free(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_free(SCENE_MODELS_OPERATION);
     } else {
-        scene_models_free(5);
+        scene_models_free(SCENE_MODELS_OPERATION_US);
     }
 }
 
@@ -694,7 +688,7 @@ void operation_show_page_accelerator(void) {
     font_set_align(9);
     font_set_pos(n, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         k = 1.0f;
         font_set_scale(k, k);
     } else {
@@ -740,7 +734,7 @@ void operation_show_page_air_brake(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.833333313f, 0.833333313f);
@@ -788,7 +782,7 @@ void operation_show_page_steering(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -830,7 +824,7 @@ void operation_show_page_dash_plate(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -870,7 +864,7 @@ void operation_show_page_normal_turn(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -913,7 +907,7 @@ void operation_show_page_slide_turn(void) {
     font_set_align(9U);
     font_set_pos(x, 150.0f);
     font_set_z(0.0900000036f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.833333313f, 0.833333313f);
@@ -952,7 +946,7 @@ void operation_show_page_drift_turn(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -991,7 +985,7 @@ void operation_show_page_booster(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1028,7 +1022,7 @@ void operation_show_page_booster_energy(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -1066,7 +1060,7 @@ void operation_show_page_energy_meter(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1103,7 +1097,7 @@ void operation_show_page_pit(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1138,7 +1132,7 @@ void operation_show_page_jump(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1303,7 +1297,7 @@ void operation_watch_main(void) {
         }
     }
     if (game_run_frame()) {
-        mode_next_submode = 0xa3;
+        mode_next_submode = SMD_TITLE_RANKING;
         return;
     }
     hud_flags[0] |= 0x40000000;
@@ -1355,9 +1349,9 @@ void operation_watch_main(void) {
     d = pad_analog[0].accel;
     e = pad_analog[0].brake;
     light = *src;
-    if (main_language == 5 && !scene_models[SCENE_MODELS_OPERATION]) return;
-    if (main_language != 5 && !scene_models[SCENE_MODELS_OPERATION_US]) return;
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION]) return;
+    if (main_language != LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION_US]) return;
+    if (main_language == LANGUAGE_JAPANESE) {
         model0 = scene_models[SCENE_MODELS_OPERATION]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION]->entries[2].model;
         model2 = scene_models[SCENE_MODELS_OPERATION]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION]->entries[4].model;
         model4 = scene_models[SCENE_MODELS_OPERATION]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION]->entries[6].model;
@@ -2175,7 +2169,7 @@ void license_card_show_page_ax_exchange(void) {
     license_card_update_banner(&license_card_logo_model);
 
     font_reset();
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(0.48f, 0.48f);
     } else {
         font_set_scale(0.44f, 0.44f);
@@ -2222,7 +2216,7 @@ void license_card_show_page_machine_data(void) {
         sprite_draw_frame(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
     font_reset();
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(0.48f, 0.48f);
     } else {
         font_set_scale(0.44f, 0.44f);
@@ -2303,7 +2297,7 @@ void license_card_update_pages(void) {
         font_printf_fit_width(620.0f, msg);
     }
     if (game_run_frame() != 0) {
-        mode_next_submode = 0xA3;
+        mode_next_submode = SMD_TITLE_RANKING;
         return;
     }
     if (license_card_frame > 3 && operation_guide_music_started == 0) {
@@ -2417,13 +2411,13 @@ void OperationCardDisp(void) {
     light.dir[1] = a + b;
     light.dir[2] = light_menu_def.dir[2];
     CalcSingleLight(&light);
-    if (main_language == 5 && scene_models[SCENE_MODELS_OPERATION] == 0) {
+    if (main_language == LANGUAGE_JAPANESE && scene_models[SCENE_MODELS_OPERATION] == 0) {
         return;
     }
-    if (main_language != 5 && scene_models[SCENE_MODELS_OPERATION_US] == 0) {
+    if (main_language != LANGUAGE_JAPANESE && scene_models[SCENE_MODELS_OPERATION_US] == 0) {
         return;
     }
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         card = scene_models[SCENE_MODELS_OPERATION]->entries[8].model;
         ring1 = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
         logo = scene_models[SCENE_MODELS_OPERATION]->entries[7].model;
@@ -2573,8 +2567,8 @@ void operation_draw_pointer(s32 x, s32 y) {
     f32 scale;
     f32 t;
 
-    if ((main_language != 5 || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == 5 || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
-        if (main_language == 5) {
+    if ((main_language != LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
+        if (main_language == LANGUAGE_JAPANESE) {
             model = scene_models[SCENE_MODELS_OPERATION]->entries[1].model;
         } else {
             model = scene_models[SCENE_MODELS_OPERATION_US]->entries[1].model;

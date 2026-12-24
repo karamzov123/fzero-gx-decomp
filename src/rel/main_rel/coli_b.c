@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "game/machine_parameters.h"
+#include "game/mode.h"
 #include "version.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
@@ -1143,11 +1144,11 @@ int car_phys_check_restart(CarBody *self, int force) {
         }
         if (!(self->flags & 0x10000) && self->out_se_played == 0) {
 #if VERSION != VERSION_JPN
-            if (mode_current == 9 && (char)story_progress.chapter == 5) {
+            if (mode_current == MD_STORY && (char)story_progress.chapter == 5) {
             } else if ((char)story_progress.chapter == 6) {
             } else
 #else
-            if (mode_current == 9 && (char)story_progress.chapter == 6) {
+            if (mode_current == MD_STORY && (char)story_progress.chapter == 6) {
             } else
 #endif
             if (self->camera_slot != -1 && !(self->flags & 0x04000200)) {
@@ -4131,7 +4132,7 @@ void car_phys_update_wreck(CarBody *p) {
 	Vec3 c;
 
 #if VERSION != VERSION_JPN
-	if (mode_current != 9) {
+	if (mode_current != MD_STORY) {
 		v = 0xf0;
 	}
 #endif

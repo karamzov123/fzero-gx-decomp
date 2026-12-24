@@ -1,4 +1,5 @@
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/name_tables.h"
@@ -41,6 +42,7 @@ extern u8 car_get_rank(u32);
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/effect_api.h"
+#include "game/car_id.h"
 extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
@@ -107,13 +109,13 @@ s32 face_load(u8 car_index) {
     } else {
         sprintf(buf, "%s_face.tpl", chara_name);
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         switch (story_progress.chapter) {
         case 3:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st3.tpl");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st3.tpl");
             break;
         case 5:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st5.tpl");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st5.tpl");
             break;
         case 4:
             if (stock_car == 0x17 && color_variant != 0) {
@@ -147,13 +149,13 @@ s32 face_load(u8 car_index) {
     entry[3] = 0;
     face_textures[car_index] = entry;
     sprintf(buf, "%s_face.gma", chara_name);
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         switch (story_progress.chapter) {
         case 3:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st3.gma");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st3.gma");
             break;
         case 5:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st5.gma");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st5.gma");
             break;
         case 4:
             if (stock_car == 0x17 && color_variant != 0) {
@@ -278,7 +280,7 @@ void face_preload(u8 *racer_colors) {
         racer_colors++;
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         chapter = (u8)story_progress.chapter;
         switch (chapter) {
         case 3:
@@ -635,7 +637,7 @@ void Face(void) {
             if (entry->shake_timer != 0) {
                 entry->shake_timer--;
             }
-            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == 41) {
+            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == SMD_GAME_RACE) {
                 entry->shake_timer = 10;
             }
             if (entry->shown_rank != entry->rank) {
@@ -659,7 +661,7 @@ void Face(void) {
                         face_models[idx] = NULL;
                     }
                 }
-                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == 41) {
+                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == SMD_GAME_RACE) {
                     f->hop_timer = 70;
                 } else {
                     f->hop_timer = 0;
@@ -825,7 +827,7 @@ static void face_draw_model(void *model, u32 id) {
         mathutil_mtxA_rotate_x(-0x4000);
         mathutil_mtxA_rotate_z(-0x4000);
         mathutil_mtxA_translate_z(-0.02f);
-        if (game_get_submode() == 41) {
+        if (game_get_submode() == SMD_GAME_RACE) {
             FaceRacer *racer = car_get_body(id);
             u32 seed;
             f32 a;
@@ -888,7 +890,7 @@ void FaceDisp(void) {
         e = (FaceEntry_2 *)face_entries;
         for (i = 0; i < face_entry_count; i++, e++) {
             if (e->shown_rank < 6) {
-                if (game_get_submode() == 42) {
+                if (game_get_submode() == SMD_GAME_RACE_RESULT) {
                     e->shake_timer = e->hop_timer = 0;
                 }
                 {
@@ -896,7 +898,7 @@ void FaceDisp(void) {
                     mathutil_mtxA_from_view_look_at(&e->eye_pos, &zero);
                 }
                 mathutil_mtxA_to_mtx(av_system_mathutil_data->mtxB);
-                if (e->shake_timer != 0 && game_get_submode() == 41) {
+                if (e->shake_timer != 0 && game_get_submode() == SMD_GAME_RACE) {
                     if (e->shake_timer % 3 == 0) {
                         objput_set_add_color(0.5f, 0.5f, 0.5f, 0.5f);
                     } else {
@@ -906,7 +908,7 @@ void FaceDisp(void) {
                     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
                 }
                 energy = car_get_energy(e->car_index);
-                if (energy < 25.0f && game_get_submode() == 41) {
+                if (energy < 25.0f && game_get_submode() == SMD_GAME_RACE) {
                     period = 30;
                     if (energy < 15.0f) {
                         period = 15;

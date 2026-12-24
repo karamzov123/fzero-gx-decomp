@@ -65,6 +65,14 @@ u8 *subtitle_read_command(u8 *text);
 
 /* state handlers and their names */
 void (*rep_memcard_state_funcs[5])(void) = {rep_memcard_state_init, rep_memcard_state_wait, rep_memcard_state_action_init, rep_memcard_state_action, rep_memcard_state_finish};
+/* States, named by rep_memcard_state_names. */
+enum {
+    REP_MEMCARD_INIT,
+    REP_MEMCARD_WAIT,
+    REP_MEMCARD_ACTION_INIT,
+    REP_MEMCARD_ACTION,
+    REP_MEMCARD_FINISH,
+};
 char *rep_memcard_state_names[5] = {"REP_MEMCARD_INIT", "REP_MEMCARD_WAIT", "REP_MEMCARD_ACTION_INIT", "REP_MEMCARD_ACTION",
                              "REP_MEMCARD_FINISH"};
 s32 rep_memcard_event_id = -1;  /* event id */
@@ -134,16 +142,16 @@ void rep_memcard_state_init(void) {
     replay = &rep_memcard_menu;
     mode = mode_current;
     replay->flags = 0x20;
-    if (mode == 0xc) {
+    if (mode == MD_REPLAY) {
         replay->options = 0xa;
     } else {
         replay->options = 9;
     }
-    if (mode != 2) {
+    if (mode != MD_GAME) {
         bitmap_create_heap(2);
         bitmap_cache_open(2, 0);
     }
-    rep_memcard_next_state = 1;
+    rep_memcard_next_state = REP_MEMCARD_WAIT;
 }
 
 void rep_memcard_state_wait(void) {
@@ -151,9 +159,9 @@ void rep_memcard_state_wait(void) {
 
     result = memcard_update_file_menu(&rep_memcard_menu);
     if (result == 0) {
-        rep_memcard_next_state = 2;
+        rep_memcard_next_state = REP_MEMCARD_ACTION_INIT;
     } else if (result == 1) {
-        rep_memcard_next_state = 4;
+        rep_memcard_next_state = REP_MEMCARD_FINISH;
         rep_memcard_canceled = 1;
         bitmap_cache_close(2);
         bitmap_destroy_heap(2);
@@ -168,7 +176,7 @@ void rep_memcard_state_action_init(void) {
     rep_memcard_menu.size = rep_memcard_data_size;
     rep_memcard_menu.file_type = 5;
     memcard_start_file_action(&rep_memcard_menu);
-    rep_memcard_next_state = 3;
+    rep_memcard_next_state = REP_MEMCARD_ACTION;
 }
 
 /* REP_MEMCARD_ACTION: wait for the memory-card task, then keep (or drop) the loaded replay. */
@@ -186,7 +194,7 @@ void rep_memcard_state_action(void) {
     if (action == 1) {
         memcard_free_file_lists();
         memcard_free_file_menu(&rep_memcard_menu);
-        rep_memcard_next_state = 4;
+        rep_memcard_next_state = REP_MEMCARD_FINISH;
     } else if (action == 2) {
         if (rep_memcard_data != 0) {
             alloc_free_to_heap(__OSCurrHeap, rep_memcard_data, "rep_memcard.c", 0xda);
@@ -205,11 +213,11 @@ void rep_memcard_state_action(void) {
             mem_util_copy(rep_memcard_data, buf, rep_memcard_data_size);
             alloc_free_to_heap(__OSCurrHeap, buf, "rep_memcard.c", 0xf9);
         }
-        rep_memcard_next_state = 4;
+        rep_memcard_next_state = REP_MEMCARD_FINISH;
         memcard_free_file_menu(&rep_memcard_menu);
     } else if (action == 8) {
         memcard_finish_file_action(&rep_memcard_menu);
-        rep_memcard_next_state = 1;
+        rep_memcard_next_state = REP_MEMCARD_WAIT;
     }
 }
 
@@ -228,7 +236,7 @@ void rep_memcard_state_finish(void) {
 }
 
 s32 rep_memcard_is_busy(void) {
-    if (rep_memcard_state == 4) {
+    if (rep_memcard_state == REP_MEMCARD_FINISH) {
         return 0;
     }
     if (rep_memcard_state != -1 || rep_memcard_next_state != -1) {

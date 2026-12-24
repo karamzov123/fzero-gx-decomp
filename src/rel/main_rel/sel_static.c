@@ -1,4 +1,5 @@
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "game/rob_motion.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
@@ -24,6 +25,8 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "game/car_id.h"
+#include "game/chara_id.h"
 
 typedef struct {
     u16 state;
@@ -563,7 +566,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             if (PPC_RLWNM(data->player_bits, (i + 1) & 31, 31, 31) &&
                 PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
-                if (mode_current == 1) {
+                if (mode_current == MD_SEL) {
                     sound_se_play(0xA9010200);
                 }
                 return -1;
@@ -892,13 +895,13 @@ s16 sels_get_chara_car(int chara_id) {
     s16 i;
 
     switch (chara_id) {
-    case 0x15:
-    case 0x29:
-        return 0x15;
-    case 0x21:
-    case 0x2a:
-    case 0x2b:
-        return 0x21;
+    case CHARA_SHIO:
+    case CHARA_GOMA:
+        return CAR_TNORI;
+    case CHARA_DAI:
+    case CHARA_SAN:
+    case CHARA_GEN:
+        return CAR_PINKS;
     }
 
     i = 0;
@@ -923,7 +926,7 @@ s16 sels_get_stock_car(s16 car) {
 
     table = sels_get_machine_records();
     if (table == 0) {
-        return 6;
+        return CAR_BFALCON;
     }
 
     if (table != game_get_machine_records_ptr()) {
@@ -944,7 +947,7 @@ s16 sels_get_stock_car(s16 car) {
         }
     }
 
-    return 6;
+    return CAR_BFALCON;
 }
 /* fzgx:end sels_get_stock_car */
 
@@ -961,9 +964,9 @@ s16 sels_get_car_chara_id(s16 car) {
 /* fzgx:begin sels_get_partner_num */
 s16 sels_get_partner_num(s16 car) {
     switch (sels_get_stock_car(car)) {
-    case 0x15:
+    case CAR_TNORI:
         return 1;
-    case 0x21:
+    case CAR_PINKS:
         return 2;
     }
 
@@ -974,19 +977,19 @@ s16 sels_get_partner_num(s16 car) {
 /* fzgx:begin sels_get_partner_chara_id */
 s16 sels_get_partner_chara_id(s16 car, s16 partner) {
     switch (sels_get_stock_car(car)) {
-    case 0x15:
+    case CAR_TNORI:
         switch (partner) {
         case 0:
-            return 0x29;
+            return CHARA_GOMA;
         default:
             return -1;
         }
-    case 0x21:
+    case CAR_PINKS:
         switch (partner) {
         case 0:
-            return 0x2a;
+            return CHARA_SAN;
         case 1:
-            return 0x2b;
+            return CHARA_GEN;
         }
         return -1;
     }
@@ -1100,10 +1103,10 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
         player_lod_mask = mask;
         if (id != -1) {
             if (id == 33 && mask > 0x10000000) {
-                if (mode_current == 2 || mask != 0x80000000) player_lod_mask >>= 1;
+                if (mode_current == MD_GAME || mask != 0x80000000) player_lod_mask >>= 1;
             }
             if (id == 21 && player_lod_mask > 0x10000000) {
-                if (mode_current == 2 || player_lod_mask != 0x80000000) player_lod_mask >>= 1;
+                if (mode_current == MD_GAME || player_lod_mask != 0x80000000) player_lod_mask >>= 1;
             }
             chara_id = sels_get_car_chara_id(id);
             if (tracked) {
@@ -1288,7 +1291,7 @@ int sels_start_rob_end_motion(struct SelRobEndWait *wait, void *rob_pair) {
     int motion;
     if ((race_select.flags & ~0x7FFFFFFF) == 0) {
         wait->state = 2;
-        if (mode_current == 2) {
+        if (mode_current == MD_GAME) {
             robs->first->flags |= 0x80000000;
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
                 robs->partner_robs[i].flags |= 0x80000000;

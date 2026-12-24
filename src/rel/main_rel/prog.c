@@ -13,6 +13,7 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/gx_tables.h"
+#include "game/language.h"
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
 #endif
@@ -407,7 +408,7 @@ void prog_draw_question(void) {
             font_print_furigana_markup(interlace2[main_language]);
 #endif
         }
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_pos(320.0f, 258.0f);
             font_print_furigana_markup(wasSet[main_language]);
         }
@@ -754,7 +755,7 @@ s32 prog_is_question_open(void) {
     s32 result = 0;
     s8 state;
 
-    if (mode_current_submode == 0x99) {
+    if (mode_current_submode == SMD_TITLE_PROG) {
         state = prog_question->state;
         if (state == 0 || state == 5) {
             result = 1;
@@ -767,7 +768,7 @@ s32 prog_is_question_open(void) {
 s32 prog_is_question_restarting(void) {
     s32 result = 0;
 
-    if (mode_current_submode == 0x99) {
+    if (mode_current_submode == SMD_TITLE_PROG) {
         if (prog_question->state == 5) {
             result = 1;
         }

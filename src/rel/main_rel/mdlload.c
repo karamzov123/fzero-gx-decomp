@@ -1,4 +1,5 @@
 #include "game/fog_channel.h"
+#include "game/mode.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
@@ -443,7 +444,7 @@ void bg_lig_spawn_random_thunder(void) {
     s32 i;
     CourseSpawn *item;
 
-    if (game_get_submode() == 0x28) {
+    if (game_get_submode() == SMD_GAME_RACE_START) {
         return;
     }
 

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "game/driver.h"
 #include "types.h"
 #include "game/pad_state.h"
@@ -1102,7 +1103,7 @@ void camera_update_view_state(void *camera) {
     port = car_get_port(obj->car_index);
     camera_slot = car_get_camera_slot(obj->car_index);
     cur_state = camera_get_view_state(camera_slot);
-    if ((mode_current != 9) && (car_get_flags(obj->car_index) & 0x10000)) {
+    if ((mode_current != MD_STORY) && (car_get_flags(obj->car_index) & 0x10000)) {
         camera_set_view_state(camera_slot, 2);
         return;
     }
@@ -1159,7 +1160,7 @@ void camera_update_view_preset(ViewPresetSelectCamera *cam) {
         camera_set_view_preset_id(camera, 5);
     } else {
         cam->saved_view_preset = value;
-        if ((s8)controller != -1 && mode_current != 10 && !game_is_menu_open()) {
+        if ((s8)controller != -1 && mode_current != MD_TITLE && !game_is_menu_open()) {
             if (replay_is_playing()) {
                 if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, 2) ||
                     PAD_BIT(pad_buttons[(s8)controller].repeat.analog, 2)) {
@@ -1242,7 +1243,7 @@ TransitionPreset *preset;
 TransitionKey config;
 Vec3 position;
 s32 index = camera->view_preset;
-if (mode_current == 14) {
+if (mode_current == MD_WINNING) {
 camera_goal_move_count = 14;
 preset = &camera_goal_move_presets_mode_14[index];
 } else {
@@ -1316,7 +1317,7 @@ void camera_blend_goal_move(GoalMoveBlendCamera *cam) {
     u32 elapsed;
 
     index = cam->view_preset;
-    if (mode_current == 14) {
+    if (mode_current == MD_WINNING) {
         camera_goal_move_count = 14;
         preset = &camera_goal_move_presets_mode_14[index];
     } else {

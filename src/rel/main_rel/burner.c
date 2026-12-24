@@ -48,6 +48,7 @@ extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/effect_api.h"
+#include "game/car_id.h"
 extern void sprite_draw_now(void *);
 
 typedef struct BurnerObj {
@@ -454,7 +455,7 @@ void burner_flame_update(BurnerObj *obj) {
 {
     f32 goal_strength;
     goal_strength = p->engine_speed;
-    if (mode_current != 0xe) {
+    if (mode_current != MD_WINNING) {
         v = p->accel;
         accel = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
         goal_strength = (goal_strength * accel);
@@ -747,7 +748,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         mathutil_mtxA_mult_right(b->mtx);
         mathutil_mtxA_translate(b->pos);
         sz = size * ((0.8f + 1.6000001f / b->strength) * fade);
-        if (owner->kind == 4) {
+        if (owner->kind == CAR_FSTING) {
             sz *= 0.6f;
         }
         if (test_sphere_in_frustum(&emit->pos, sz)) {
@@ -776,7 +777,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
         sz = (1.7f * fade) * size;
-        if (owner->kind == 4) {
+        if (owner->kind == CAR_FSTING) {
             sz *= 0.6f;
         }
         if (test_sphere_in_frustum(&emit->pos, sz)) {

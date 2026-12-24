@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/scene_models.h"
 #include "game/movie_display.h"
 #include "game/movie_player_table.h"
 #include "game/rel_module.h"
@@ -90,13 +91,6 @@ typedef struct MovieSubtitle {
     s32 line;
     u8 text[0x100];
 } MovieSubtitle;
-
-typedef struct MovieSubmode {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} MovieSubmode;
 
 typedef struct MovieMenuEntry {
     u8 x;
@@ -283,17 +277,17 @@ void _prolog(void) {
     event_init(sPlayMainEventManager, 2);
     event_init(sPlayDispEventManager, 2);
     StaffRollStop();
-    if (mode_prev != 9) {
+    if (mode_prev != MD_STORY) {
         load_mode_bitmaps(8);
     }
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
-    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = 0x83; } else { mode_next_submode = 0x82; }
+    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = SMD_MOVIE_MPEG; } else { mode_next_submode = SMD_MOVIE_TEST; }
     rel_loader_mode_main = movie_mode_main;
     rel_loader_mode_draw = movie_mode_draw;
     rel_loader_submode_init = movie_submode_init;
     rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
-    if (mode_prev != 0xF) {
+    if (mode_prev != MD_PROFILE) {
         screen_fade_set_alpha(0.0f);
     } else {
         fade_begin(1, 0xF, sStaffRollDispEventManager);
@@ -351,7 +345,7 @@ void _epilog(void) {
 }
 /* fzgx:end _epilog */
 
-MovieSubmode movie_submodes[4] = {
+NamedSubmodeEntry movie_submodes[4] = {
     { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_MOVIE_TEST", movie_test_init, movie_test_main, movie_test_exit },
     { "SMD_MOVIE_MPEG", movie_mpeg_init, movie_mpeg_main, movie_mpeg_exit },
@@ -426,10 +420,10 @@ MovieMenuEntry movie_test_menu[63] = {
 
 /* fzgx:begin movie_submode_init */
 void movie_submode_init(void) {
-    MovieSubmode *task;
+    NamedSubmodeEntry *task;
 
     task = movie_submodes;
-    task += mode_current_submode - 129;
+    task += mode_current_submode - SMD_MOVIE_TOP;
     rel_loader_submode_main = task->main;
     rel_loader_submode_exit = task->exit;
     task->init();
@@ -464,7 +458,7 @@ void movie_mpeg_init(void) {
         bitmap_load(0x9a);
         bitmap_load(0x9b);
         bitmap_load(0x93);
-        scene_models_load(1);
+        scene_models_load(SCENE_MODELS_SEL);
     }
     if (sLogo) {
         bitmap_load(1);
@@ -543,7 +537,7 @@ void movie_mpeg_main(void) {
             movie_display.skipped = flags;
         }
     } else if (sMode == -1) {
-        if (mode_prev == 15) {
+        if (mode_prev == MD_PROFILE) {
             sMode = 2;
             fade_begin(0, 15, sStaffRollDispEventManager);
         } else {
@@ -565,7 +559,7 @@ void movie_mpeg_exit(void) {
         bitmap_free(154);
         bitmap_free(155);
         bitmap_free(147);
-        scene_models_free(1);
+        scene_models_free(SCENE_MODELS_SEL);
     }
     if (sLogo != 0) {
         bitmap_free(1);
@@ -600,7 +594,7 @@ void movie_test_init(void) {
     bitmap_load(154);
     bitmap_load(155);
     bitmap_load(147);
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     screen_fade_set_alpha(0.0f);
 }
 /* fzgx:end movie_test_init */
@@ -845,7 +839,7 @@ void movie_test_main(void) {
     }
 
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 12) && !PAD_BIT(pad_any_buttons.held.analog, 9)) {
-        mode_next = 10;
+        mode_next = MD_TITLE;
     }
 }
 /* fzgx:end movie_test_main */
@@ -858,7 +852,7 @@ void movie_test_exit(void) {
     bitmap_free(154);
     bitmap_free(155);
     bitmap_free(147);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
 }
 /* fzgx:end movie_test_exit */
 
@@ -949,7 +943,7 @@ void movie_mpeg_play_init(void) {
     GXInitTexObj(&sTexUV, sPlaneUV[0], sWidth / 2, sHeight / 2, 3, 0, 0, 0);
     GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    if (mode_prev != 15) {
+    if (mode_prev != MD_PROFILE) {
         sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
         sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);

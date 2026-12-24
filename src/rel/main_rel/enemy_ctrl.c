@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/main_rel/car_progress.h"
+#include "game/mode.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -148,25 +150,6 @@ typedef struct {
     u8 pad_50F[0x620 - 0x50F];
 } Machine;
 
-typedef struct {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[4];
-    f32 road_width;
-    s32 branch_record_count;
-    s32 branch;
-    u8 pad_90[0x68];
-    f32 race_distance;
-    u8 pad_FC[4];
-    f32 lap_distance;
-    u16 yaw_on_road;
-    u8 pad_106[2];
-    f32 rel_xpos;
-    u8 pad_10C[9];
-    u8 rank;
-    u8 pad_116[2];
-    s32 lap;
-} Progress;
 
 
 
@@ -214,7 +197,7 @@ extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
 #define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
 #endif
 extern Machine *car_get_body(s32 index);
-extern Progress *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 extern f32 car_get_speed(s32 index);
 extern u8 car_get_count(void);
 extern u32 car_has_drifting_corner(u32 index);
@@ -656,7 +639,7 @@ void enemy_ctrl_init(Machine *cars) {
     enemy_ctrl_cpu_zones = (CpuZone *)stcoli_get_cpu_zones();
     {
         s32 mode = mode_current;
-        if (mode == 9) {
+        if (mode == MD_STORY) {
             if (race_select.class_id < 5 || race_select.class_id > 7) {
                 race_select.class_id = 5;
             }
@@ -666,7 +649,7 @@ void enemy_ctrl_init(Machine *cars) {
                 race_select.class_id = 1;
             }
             enemy_ctrl_cpu_level.class_id = race_select.class_id;
-            if (mode == 10) {
+            if (mode == MD_TITLE) {
                 enemy_ctrl_cpu_level.class_id = 2;
             }
         }
@@ -701,7 +684,7 @@ void enemy_ctrl_setup_cars(Machine *racer) {
 
     enemy_ctrl_random_seed = replay_pick_random_seed();
     av_copy_memset_lc(enemy_ctrl_cpu_pairs, 0, 0x21C);
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         return;
     }
     count = (s8)car_get_count();
@@ -737,7 +720,7 @@ void enemy_ctrl_setup_cars(Machine *racer) {
 }
 
 void EnemyTotalControlMain(Machine *cars) {
-    Progress *progress;
+    CarProgress *progress;
     u32 i;
     u32 j;
     CpuBlock *cpu;
@@ -946,7 +929,7 @@ static inline s16 cpu_find_slot(u32 zone) {
 
 /* the state the race position asks for */
 
-static inline u8 cpu_wanted_state(Progress *prog) {
+static inline u8 cpu_wanted_state(CarProgress *prog) {
     if (cpu_best_player_rank >= prog->rank) {
         return 0;
     } else if (cpu_worst_player_rank > prog->rank) {
@@ -965,8 +948,8 @@ void EnemyControlMain(Machine *car) {
     s32 slot;
     f32 v[3];
     f32 scratch_value;
-    Progress *prog;
-    Progress *other;
+    CarProgress *prog;
+    CarProgress *other;
     CpuZone *zone;
     f32 road_width;
     u32 zi;

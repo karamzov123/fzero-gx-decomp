@@ -24,6 +24,8 @@
 #include "version.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
+#include "game/language.h"
+#include "game/car_id.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
@@ -646,13 +648,13 @@ void emb_paste_draw_parts_list(s16 language) {
     } else if (emb_paste_record.entrant.part_count >= 2) {
         font_set_color((GXColor){255, 255, 0, 0});
         font_set_scale(0.5f, 0.5f);
-        if (emb_paste_record.car == 4) {
+        if (emb_paste_record.car == CAR_FSTING) {
             font_set_pos(x + 40, 219.0f);
             font_printf("%s\n", emb_paste_stingray_body_texts[main_language]);
             font_set_pos(x + 40, 244.0f);
             font_printf("%s\n", emb_paste_stingray_parts_texts[main_language]);
         }
-        if (emb_paste_record.car == 40) {
+        if (emb_paste_record.car == CAR_RAINP) {
             font_set_pos(x + 40, 219.0f);
             font_printf("%s\n", emb_paste_phoenix_body_texts[main_language]);
             font_set_pos(x + 40, 244.0f);
@@ -662,7 +664,7 @@ void emb_paste_draw_parts_list(s16 language) {
         }
     }
 #else
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
             font_enable_flags(0x80000000);
@@ -677,7 +679,7 @@ void emb_paste_draw_parts_list(s16 language) {
         font_printf("%s\n", emb_paste_cockpit_parts_texts[main_language]);
         font_set_pos(x + 40, dy + 269);
         font_printf("%s\n", emb_paste_booster_parts_texts[main_language]);
-        if (main_language != 5) font_set_scale(13.0f / 24.0f, 13.0f / 24.0f);
+        if (main_language != LANGUAGE_JAPANESE) font_set_scale(13.0f / 24.0f, 13.0f / 24.0f);
         else font_set_scale(11.0f / 24.0f, 11.0f / 24.0f);
         parts_get_name(emb_paste_record.parts[0].id, name, main_language);
         font_set_pos(x + 158, dy + 220);
@@ -689,7 +691,7 @@ void emb_paste_draw_parts_list(s16 language) {
         parts_get_name(emb_paste_record.parts[2].id, name, main_language);
         font_printf("%s\n", name);
     } else {
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
             font_enable_flags(0x80000000);
@@ -700,13 +702,13 @@ void emb_paste_draw_parts_list(s16 language) {
         }
         if (emb_paste_record.entrant.part_count >= 2) {
             font_set_color((GXColor){255, 255, 0, 0});
-            if (emb_paste_record.car == 4) {
+            if (emb_paste_record.car == CAR_FSTING) {
                 font_set_pos(x + 40, dy + 219);
                 font_printf("%s\n", emb_paste_stingray_body_texts[main_language]);
                 font_set_pos(x + 40, dy + 244);
                 font_printf("%s\n", emb_paste_stingray_parts_texts[main_language]);
             }
-            if (emb_paste_record.car == 40) {
+            if (emb_paste_record.car == CAR_RAINP) {
                 font_set_pos(x + 40, dy + 219);
                 font_printf("%s\n", emb_paste_phoenix_body_texts[main_language]);
                 font_set_pos(x + 40, dy + 244);
@@ -919,7 +921,7 @@ void emb_paste_draw_machine(PasteCam *cam) {
         work.flags |= 0x4000000;
         work.parts = emb_paste_part_models;
         work.emblem_models = emb_paste_emblem_models;
-        work.lod = 0;
+        work.lod = CARLOD_HI;
         parts_set_color_record(&emb_paste_record);
         parts_draw_car(emb_paste_part_models, 0, 1.0f);
     }
@@ -936,7 +938,7 @@ void emb_paste_draw_machine(PasteCam *cam) {
 static inline void draw_part(void) {
     s8 lod;
 
-    lod = CAR->lod = 0;
+    lod = CAR->lod = CARLOD_HI;
     if (CAR->flags & 0x04000000) {
         void *first = NULL;
         void *second = NULL;
@@ -948,8 +950,8 @@ static inline void draw_part(void) {
         }
     } else {
         if (STATE.part_index == 0) car_draw_main_model(CAR, 0, 1.0f);
-        else if (CAR->kind == 4) objput_draw_model(CAR->lods[lod].models[STATE.part_index]);
-        else if (CAR->kind == 0x28) objput_draw_model(CAR->lods[lod].models[STATE.part_index + 2]);
+        else if (CAR->kind == CAR_FSTING) objput_draw_model(CAR->lods[lod].models[STATE.part_index]);
+        else if (CAR->kind == CAR_RAINP) objput_draw_model(CAR->lods[lod].models[STATE.part_index + 2]);
     }
 }
 
@@ -1058,7 +1060,7 @@ void emblem_paste_disp(void) {
     if (!(STATE.state & 0x80000000)) {
         emb_paste_draw_machine_emblems();
         if (emb_paste_garage[STATE.garage_slot].flags & 0x40000000) emb_paste_draw_parts_list(main_language);
-        else if (emb_paste_garage[STATE.garage_slot].car == 4 || emb_paste_garage[STATE.garage_slot].car == 40) emb_paste_draw_parts_list(main_language);
+        else if (emb_paste_garage[STATE.garage_slot].car == CAR_FSTING || emb_paste_garage[STATE.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
         emb_paste_draw_emblem_bank();
         emb_paste_draw_help();
         emb_paste_draw_confirm(&STATE);
@@ -1121,7 +1123,7 @@ void emb_paste_draw_help(void) {
     packet.scale_x = 19.2999f;
     packet.flags = 5;
     SprToBuf(&packet);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_furigana_markup(1);
         font_set_z(0.01f);
         font_set_align(8);
@@ -1149,7 +1151,7 @@ void emb_paste_draw_help(void) {
     } else {
 #if VERSION == VERSION_PAL
         switch (main_language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
             rotate_x = 163;
             camera_x = 340;
             zoom_x = 521;
@@ -1157,7 +1159,7 @@ void emb_paste_draw_help(void) {
             size_x = 150;
             paste_x = 500;
             break;
-        case 2:
+        case LANGUAGE_FRENCH:
             rotate_x = 150;
             camera_x = 345;
             zoom_x = 537;
@@ -1165,7 +1167,7 @@ void emb_paste_draw_help(void) {
             size_x = 149;
             paste_x = 509;
             break;
-        case 1:
+        case LANGUAGE_GERMAN:
             rotate_x = 168;
             camera_x = 326;
             zoom_x = 521;
@@ -1173,7 +1175,7 @@ void emb_paste_draw_help(void) {
             size_x = 150;
             paste_x = 500;
             break;
-        case 3:
+        case LANGUAGE_SPANISH:
             rotate_x = 181;
             camera_x = 329;
             zoom_x = 538;
@@ -1181,7 +1183,7 @@ void emb_paste_draw_help(void) {
             size_x = 145;
             paste_x = 501;
             break;
-        case 4:
+        case LANGUAGE_ITALIAN:
             rotate_x = 182;
             camera_x = 342;
             zoom_x = 535;
@@ -1877,7 +1879,7 @@ void emb_paste_update_finish(void) {
             mode_next_submode = emb_paste_pending_submode;
             emb_paste_pending_submode = -1;
         } else {
-            emb_paste_pending_submode = 0x5f;
+            emb_paste_pending_submode = SMD_CUST_GARAGE;
         }
     }
 }
@@ -2128,10 +2130,10 @@ void emb_paste_init(void) {
     if (!(CUR.flags & 0x40000000)) {
         emb_paste_state.car_archive = car_load_from_archive(CUR.entrant.car, 0, 0, emb_paste_car);
         lod_mask = 1;
-        if (CUR.car == 4) {
+        if (CUR.car == CAR_FSTING) {
             CUR.entrant.part_count = 2;
             emb_paste_record.entrant.part_count = 2;
-        } else if (CUR.car == 40) {
+        } else if (CUR.car == CAR_RAINP) {
             CUR.entrant.part_count = 3;
             emb_paste_record.entrant.part_count = 3;
         } else {

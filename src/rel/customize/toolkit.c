@@ -9,6 +9,7 @@
 #include "rel/customize/emblem_editor.h"
 #include "font.h"
 #include "game/pad.h"
+#include "game/language.h"
 
 #if VERSION == VERSION_JPN
 #define TOOLKIT_IMAGE(id) ((id) - 1)
@@ -439,7 +440,7 @@ void toolkit_draw(s16 time) {
     } else {
         font_set_z(0.1f);
     }
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
         font_set_scale(0.6f, 0.6f);
         font_set_pos(320.0f, 375.0f);
@@ -461,7 +462,7 @@ void toolkit_draw(s16 time) {
         font_reset();
         font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_PAL
-        if (main_language == 4) {
+        if (main_language == LANGUAGE_ITALIAN) {
             font_set_pos(330.0f, 240.0f);
         } else {
             font_set_pos(320.0f, 240.0f);
@@ -471,7 +472,7 @@ void toolkit_draw(s16 time) {
 #endif
         font_set_align(9);
         font_enable_flags(0x80000000);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
         font_printf("%s\n", toolkit_question_text[0][main_language]);
@@ -495,7 +496,7 @@ void toolkit_draw(s16 time) {
         font_set_align(9);
 #endif
         font_enable_flags(0x80000000);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
 #if VERSION != VERSION_PAL
@@ -619,10 +620,10 @@ void toolkit_draw(s16 time) {
             font_set_z(12.0f);
             font_set_align(9);
             font_enable_flags(0x80000000);
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
-                if (main_language == 2) {
+                if (main_language == LANGUAGE_FRENCH) {
                     font_set_pos(320.0f, 232.0f);
                     font_set_scale(0.65f, 0.65f);
                 }
@@ -1313,7 +1314,7 @@ void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
 #if VERSION == VERSION_PAL
 /* GFZP01 only: the yes/no line of a question, which GFZE01 prints in place in toolkit_draw */
 void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language) {
-    if (language != 5) {
+    if (language != LANGUAGE_JAPANESE) {
         font_set_pos(320.0f, 260.0f);
     }
     font_set_align(9);

@@ -1,10 +1,10 @@
 #include "game/machine_record.h"
+#include "game/scene_models.h"
 #include "version.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
-#include "scene_id.h"
 #include "types.h"
 #include "game/race_state.h"
 #include "game/vec3.h"
@@ -17,12 +17,6 @@
 #include "game/race_result.h"
 #include "game/replay_state.h"
 
-typedef struct ReplayScene {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} ReplayScene;
 
 
 #include "dol/boot_picture.h"
@@ -296,7 +290,7 @@ void _prolog(void) {
     rel_loader_mode_main = replay_mode_main;
     rel_loader_mode_draw = replay_mode_draw;
     rel_loader_submode_init = replay_mode_submode_init;
-    mode_next_submode = SCENE_ID(0xA7);
+    mode_next_submode = SMD_REPLAY_MENU;
     debug_text_clear();
     replay_mode_was_watched = 0;
 }
@@ -321,16 +315,16 @@ void _epilog(void) {
 /* fzgx:end _epilog */
 
 /* fzgx:begin replay_mode_submode_init */
-ReplayScene replay_mode_scenes[3] = {
+SubmodeEntry replay_mode_scenes[3] = {
     {"menu", replay_mode_menu_init, replay_mode_menu_main, replay_mode_menu_exit},
     {"watch", replay_mode_watch_init, replay_mode_watch_main, replay_mode_watch_exit},
     {"wait", replay_mode_wait_init, replay_mode_wait_main, replay_mode_wait_exit},
 };
 
 void replay_mode_submode_init(void) {
-    ReplayScene *scene = replay_mode_scenes;
+    SubmodeEntry *scene = replay_mode_scenes;
 
-    scene += mode_current_submode - SCENE_ID(0xA7);
+    scene += mode_current_submode - SMD_REPLAY_MENU;
     rel_loader_submode_main = scene->main;
     rel_loader_submode_exit = scene->exit;
     scene->init();
@@ -353,8 +347,8 @@ void replay_mode_watch_exit(void) {
 void replay_mode_watch_main(void) {
     if ((s32)game_run_frame() != 0) {
         replay_mode_was_watched = 1;
-        mode_next_submode = SCENE_ID(0xA9);
-        replay_mode_after_wait = SCENE_ID(0xA7);
+        mode_next_submode = SMD_REPLAY_WAIT;
+        replay_mode_after_wait = SMD_REPLAY_MENU;
     }
 }
 /* fzgx:end replay_mode_watch_main */
@@ -387,7 +381,7 @@ void replay_mode_menu_init(void) {
     system_cursor.countdown = 0x4B0;
     rep_memcard_init(replay_mode_event_manager);
     rep_memcard_set_next_state(0);
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     load_mode_bitmaps(mode_current);
     sound_scene_begin();
     sound_bgm_play(sound_streams->bgm, 0x2E);
@@ -423,7 +417,7 @@ void replay_mode_menu_main(void) {
             fade_begin(0, 15, replay_mode_event_manager);
             sound_fade_flags |= 0x24;
             if (fade_is_active() == 0) {
-                mode_next = 1;
+                mode_next = MD_SEL;
             }
         } else if (replay_mode_leave_timer == 15) {
             fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
@@ -433,8 +427,8 @@ void replay_mode_menu_main(void) {
             replay_mode_leave_timer -= 1;
             return;
         } else {
-            mode_next_submode = SCENE_ID(0xA9);
-            replay_mode_after_wait = SCENE_ID(0xA8);
+            mode_next_submode = SMD_REPLAY_WAIT;
+            replay_mode_after_wait = SMD_REPLAY_WATCH;
         }
         timer_set_main_events_done();
         event_set_manager(replay_mode_event_manager);
@@ -449,7 +443,7 @@ void replay_mode_menu_exit(void) {
     bitmap_destroy_heap(2);
     sound_scene_end();
     load_free_mode_bitmaps(mode_current);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
     replay_mode_card_data = rep_memcard_take_data(boot_picture_image_ptr);
     rep_memcard_exit();
 }
@@ -464,7 +458,7 @@ void replay_mode_wait_init(void) {
 /* fzgx:begin replay_mode_wait_main */
 void replay_mode_wait_main(void) {
     if (replay_mode_wait_timer-- <= 0) {
-        if (mode_next != 1 && replay_mode_after_wait != SCENE_ID(0xA7)) {
+        if (mode_next != MD_SEL && replay_mode_after_wait != SMD_REPLAY_MENU) {
             replay_mode_read_replay();
         }
         if (replay_mode_event_manager != 0) {

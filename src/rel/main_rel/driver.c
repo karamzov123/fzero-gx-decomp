@@ -21,6 +21,7 @@
 #include "psvec.h"
 #include "psvec_set_xyz.h"
 #include "rel/main_rel/car.h"
+#include "game/chara_id.h"
 
 typedef struct {
     signed char gpr;
@@ -242,7 +243,7 @@ void driver_free_for_car(Car *car) {
 void driver_update_for_car(Car *car) {
     s32 index;
 
-    if (car->lod == 0 || car->lod == 1) {
+    if (car->lod == CARLOD_HI || car->lod == CARLOD_MHI) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
                 driver_update(car->drivers[index], car->body);
@@ -255,7 +256,7 @@ void driver_update_for_car(Car *car) {
 void driver_draw_for_car(Car *car, s32 enlarged) {
     s32 index;
 
-    if (car->lod == 0 || car->lod == 1) {
+    if (car->lod == CARLOD_HI || car->lod == CARLOD_MHI) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
                 driver_draw(car->drivers[index], enlarged);
@@ -331,15 +332,15 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     obj->chara_id = chara_id;
     obj->in_custom_car = (kind >= 0x29);
     if (obj->in_custom_car != 0) {
-        if (chara_id == 0x21) {
+        if (chara_id == CHARA_DAI) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
-        } else if (chara_id == 0x2a) {
+        } else if (chara_id == CHARA_SAN) {
             vec_set_xyz(&obj->seat_offset, 0.1f, 0.0f, 0.1f);
-        } else if (chara_id == 0x2b) {
+        } else if (chara_id == CHARA_GEN) {
             vec_set_xyz(&obj->seat_offset, -0.1f, 0.0f, 0.1f);
-        } else if (chara_id == 0x15) {
+        } else if (chara_id == CHARA_SHIO) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.1f);
-        } else if (chara_id == 0x29) {
+        } else if (chara_id == CHARA_GOMA) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
         }
     }
@@ -631,7 +632,7 @@ void driver_update_torso(Driver *driver, CarBody *veh)
         locked = 0;
         if (driver->in_custom_car != 0) {
             u8 chara_id = driver->chara_id;
-            if (chara_id == 0x21 || chara_id == 0x2a || chara_id == 0x2b) {
+            if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
                 locked = 1;
             }
         }

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -16,6 +17,7 @@
 #include "mathutil.h"
 #include "mathutil_mtxA_translate_y.h"
 #include "font.h"
+#include "game/language.h"
 
 /* accessory_b.c: rear-view danger indicator and overhead name/marker tags (main.rel, one TU) */
 
@@ -467,12 +469,11 @@ void check_draw_overhead_tags(void) {
  u8 is_rival;
  u32 j;
  u8 *label;
- if (mode_current != 2 && mode_current != 9) return;
- if (game_get_submode() != 41) {
+ if (mode_current != MD_GAME && mode_current != MD_STORY) return;
+ if (game_get_submode() != SMD_GAME_RACE) {
  switch (game_get_submode()) {
- case 40: break;
- /* no tags outside submodes 40 and 41 */
- default: goto end;
+ case SMD_GAME_RACE_START: break;
+ default: return;
  }
  }
  {
@@ -480,7 +481,7 @@ void check_draw_overhead_tags(void) {
  game_get_race_state(&race);
  val=get_perspective_tan();
  rival_car=game_get_rival_car_index();
- if (mode_current == 9) mode=story_progress.show_rank_tags;
+ if (mode_current == MD_STORY) mode=story_progress.show_rank_tags;
  for(i=0;i<race.racer_count;i++) {
  o=(CarBody *)car_get_body(i);
  if(o->flags & 0x8000880) continue;
@@ -514,7 +515,7 @@ void check_draw_overhead_tags(void) {
  check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,(void *)0,0,is_rival,0,val);
  }
  if(ghost_is_shown()!=0) {
- if(mode_current==9 && story_progress.rival_car==-2) {
+ if(mode_current==MD_STORY && story_progress.rival_car==-2) {
  ghost_up.x=0.0f; ghost_up.y=1.0f; ghost_up.z=0.0f;
  check_draw_marker_tag((void *)ghost_draw_mtxs,(void *)&ghost_up,(void *)0,(void *)0,1,1,0,val);
  return;
@@ -525,14 +526,12 @@ void check_draw_overhead_tags(void) {
  if(fade_is_active()==0) {
  for(j=0;j<ghost_get_count();j++) {
  label=ghost_get_label(j);
- if(main_language!=5 && strstr((char *)label,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) label=(u8 *)staff_ghost;
+ if(main_language!=LANGUAGE_JAPANESE && strstr((char *)label,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) label=(u8 *)staff_ghost;
  check_draw_marker_tag((void *)&ghost_draw_mtxs[j],(void *)&up,(void *)label,(void *)0,1,0,0,val);
  }
  }
  }
  }
-end:
- return;
 }
 
 

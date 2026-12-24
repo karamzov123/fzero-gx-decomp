@@ -11,6 +11,7 @@
 #include "msl/string.h"
 #include "version.h"
 #include "dolphin/gx.h"
+#include "game/language.h"
 
 struct Mtx44Struct {
     f32 m00;
@@ -493,25 +494,25 @@ static void InitFontCache(void) {
     font = OSAllocFromArenaHi(0x10120, 32);
     font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
     OSLoadFont((OSFontHeader *)font, font_load_buffer);
-    for (language = 0; language <= 4; language++) {
+    for (language = LANGUAGE_ENGLISH; language <= LANGUAGE_ITALIAN; language++) {
         switch (language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
             disc_message_groups = discMessagesEnglish;
             disc_message_group_count = 6;
             break;
-        case 1:
+        case LANGUAGE_GERMAN:
             disc_message_groups = discMessagesGerman;
             disc_message_group_count = 6;
             break;
-        case 2:
+        case LANGUAGE_FRENCH:
             disc_message_groups = discMessagesFrench;
             disc_message_group_count = 6;
             break;
-        case 3:
+        case LANGUAGE_SPANISH:
             disc_message_groups = discMessagesSpanish;
             disc_message_group_count = 6;
             break;
-        case 4:
+        case LANGUAGE_ITALIAN:
             disc_message_groups = discMessagesItalian;
             disc_message_group_count = 6;
             break;
@@ -631,23 +632,23 @@ static void show_message(s32 msg) {
 
     render_claim_black_clear_color();
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         disc_message_groups = discMessagesEnglish;
         disc_message_group_count = 6;
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         disc_message_groups = discMessagesGerman;
         disc_message_group_count = 6;
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         disc_message_groups = discMessagesFrench;
         disc_message_group_count = 6;
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         disc_message_groups = discMessagesSpanish;
         disc_message_group_count = 6;
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         disc_message_groups = discMessagesItalian;
         disc_message_group_count = 6;
         break;

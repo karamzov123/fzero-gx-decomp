@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "game/mode.h"
 #include "game/game_progress.h"
 #include "game/name_tables.h"
 #include "dolphin/os/OSTime.h"
@@ -14,6 +15,8 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 #include "rel/main_rel/car_api.h"
+#include "game/language.h"
+#include "game/car_id.h"
 
 extern void game_progress_set_chapter_owned(u8, u8);
 extern s32 game_progress_is_chapter_owned(u8, u8);
@@ -745,7 +748,7 @@ char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
     switch (result[1]) {
     case 3:
         switch (language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             sprintf(buffer, table_a.entries[idx][language],
                     background_venue_names_jp[result[3]]);
             break;
@@ -1207,9 +1210,9 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
     }
 
     table->max_speed = 0;
-    table->max_speed_car = 6;
+    table->max_speed_car = CAR_BFALCON;
     table->max_speed_balance = 50;
-    table->max_speed_stock_car = 6;
+    table->max_speed_stock_car = CAR_BFALCON;
     table->max_speed_body = 0xFF;
     table->max_speed_cockpit = 0xFF;
     table->max_speed_booster = 0xFF;
@@ -1217,9 +1220,9 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
     table->best_lap.time = 0x93B3E7;
     table->best_lap.speed = 0;
     table->best_lap.lap = 0;
-    table->best_lap.car = 6;
+    table->best_lap.car = CAR_BFALCON;
     table->best_lap.balance = 50;
-    table->best_lap.stock_car = 6;
+    table->best_lap.stock_car = CAR_BFALCON;
     table->best_lap.body = 0xFF;
     table->best_lap.cockpit = 0xFF;
     table->best_lap.booster = 0xFF;
@@ -1237,7 +1240,7 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
 #if VERSION == VERSION_JPN
         strncpy(table->ranking[i].name, game_default_record_driver_names_jpn[i], 16);
 #else
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             strncpy(table->ranking[i].name, game_default_record_driver_names_jpn[i], 16);
         } else {
             strncpy(table->ranking[i].name, game_default_record_driver_names_latin[i], 16);
@@ -1259,7 +1262,7 @@ void game_progress_init_course_records(u32 cup, u32 course_index, CourseRecords 
 void game_progress_set_view_preset(s32 value) {
     RaceState race;
 
-    if (mode_current == 2) {
+    if (mode_current == MD_GAME) {
         game_get_race_state(&race);
         if ((race.flags & 0x800) == 0) {
             game_progress_extra->view_preset = value;

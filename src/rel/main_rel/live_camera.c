@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -1789,7 +1790,7 @@ void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_ta
     live_camera_nearest_ball_point = 0;
     live_camera_course_record = 0;
     live_camera_stop_shake();
-    if (mode_current == 10 && (s32)use_table == 0) {
+    if (mode_current == MD_TITLE && (s32)use_table == 0) {
     live_camera_bgm_reset_request = 0;
     live_camera_shot_change_delay = 2;
     camera->mode = 0;
@@ -1947,14 +1948,13 @@ void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
         } else {
             if (camera->timer != 0) {
                 if (!((f64)(u32)camera->timer > 210.0))
-                    goto mode_done; /* Join the common per-frame update. */
+                    break;
             }
             if (!(camera->flags & 0x00200000))
                 live_camera_pick_next_shot(camera);
         }
         break;
     }
-mode_done:
     if ((s8)camera_get_mode() == 6 && camera->next_shot == 2)
         camera->next_shot = (camera->next_shot + 1) % 3;
     if (camera->shot != camera->next_shot) {
@@ -2068,7 +2068,7 @@ void live_camera_draw_hud(LiveCamHudState *hud) {
         alpha = live_camera_hud_alpha[1];
         value = car_get_speed(hud->car_index);
         font_reset();
-        if (mode_current == 12) {
+        if (mode_current == MD_REPLAY) {
             font_set_type(0x2B);
         } else {
             font_set_type(0xF);
@@ -2081,7 +2081,7 @@ void live_camera_draw_hud(LiveCamHudState *hud) {
         font_printf(live_camera_str_format_4d, value);
 
         packet1 = sprite_default_packet;
-        packet1.image = (mode_current == 12) ? LIVECAM_IMAGE_A12 : 0x9401;
+        packet1.image = (mode_current == MD_REPLAY) ? LIVECAM_IMAGE_A12 : 0x9401;
         packet1.x = 588.0f;
         packet1.y = 443.0f;
         packet1.alpha = alpha;
@@ -2090,7 +2090,7 @@ void live_camera_draw_hud(LiveCamHudState *hud) {
 
         alpha = live_camera_hud_alpha[2];
         packet2 = sprite_default_packet;
-        packet2.image = (mode_current == 12) ? LIVECAM_IMAGE_B12 : LIVECAM_IMAGE_B;
+        packet2.image = (mode_current == MD_REPLAY) ? LIVECAM_IMAGE_B12 : LIVECAM_IMAGE_B;
         sprite_save_wide_anchor();
         sprite_set_wide_anchor(0x220);
         packet2.x = 480.0f;
@@ -2123,13 +2123,13 @@ void live_camera_load_data(void) {
     live_camera_ball_points = 0;
 
     mode = mode_current;
-    if (mode == 10) {
+    if (mode == MD_TITLE) {
         sprintf(path, live_camera_str_stage_demo_bin_format, game_get_course_id());
         if (load_open(path, &file) == 0) {
             sprintf(path, live_camera_str_stage_demo_1_bin);
             load_open(path, &file);
         }
-    } else if (mode == 14) {
+    } else if (mode == MD_WINNING) {
         if (game_race_result.flags & 2) {
             switch (game_race_result.player_count) {
             case 4:
@@ -3295,13 +3295,13 @@ void live_camera_preload_data(s32 course_id) {
     char buf[0x74];
 
     av_file_change_dir(live_camera_str_cam_dir);
-    if (mode_current == 0xA) {
+    if (mode_current == MD_TITLE) {
         sprintf(buf, live_camera_str_stage_demo_bin_format, course_id);
         if (load_queue_file(buf, 1) == -1) {
             sprintf(buf, live_camera_str_stage_demo_1_bin);
             load_queue_file(buf, 1);
         }
-    } else if (mode_current == 0xE) {
+    } else if (mode_current == MD_WINNING) {
         if (game_race_result.flags & 2) {
             switch (game_race_result.player_count) {
             case 4:

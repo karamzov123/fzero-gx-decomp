@@ -3,6 +3,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
+#include "game/main_rel/car_progress.h"
 #include "game/main_rel/phys_types.h"
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
@@ -11,21 +12,6 @@
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/phys_api.h"
-
-typedef struct {
-    u8 pad_0[0x50];
-    Vec3 road_forward;
-    Vec3 road_up;
-    f32 road_flat_width;
-    u8 pad_6C[0x18];
-    f32 road_width;
-    u8 pad_88[0x70];
-    f32 race_distance;
-    u8 pad_FC[8];
-    u16 yaw_on_road;
-    u8 pad_106[2];
-    f32 rel_xpos;
-} Progress;
 
 typedef struct {
     u32 flags;
@@ -63,8 +49,8 @@ typedef struct {
 } Machine;
 #include "game/story_progress.h"
 extern u32 game_rand_seed;
-extern Progress *car_get_progress(s32 index);
-extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, Progress *progress);
+extern CarProgress *car_get_progress(s32 index);
+extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress);
 extern void EnemyControlMain(Machine *car);
 extern void * phys_get_obj(s16 type, s16 index);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
@@ -133,12 +119,12 @@ static inline void cpu_pedals(CpuBlock *ai, f32 brake, f32 accel) {
 
 /* WARNING: compiler-diff device, not original code: predict_base, progress_ratio and the local
  * lookScale together fix the scratch registers f0-f3. */
-static inline void predict_base(Machine *m, Progress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
+static inline void predict_base(Machine *m, CarProgress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
     psvec_scale(&self->road_forward, factor * m->speed, scaled);
     psvec_add(&m->pos, scaled, out);
 }
 
-static inline f32 progress_ratio(Progress *self) {
+static inline f32 progress_ratio(CarProgress *self) {
     f32 position = self->rel_xpos;
     return position / self->road_flat_width;
 }
@@ -147,11 +133,11 @@ static inline f32 progress_ratio(Progress *self) {
  * and is part of that stand-in: without the compare, the default flags give the same code. */
 void enemy_ctrl_update_scripted_mode(Machine *m) {
     CpuBlock *ai;
-    Progress *self;
+    CarProgress *self;
     s8 level;
     CarBody *player_body;
-    Progress *player;
-    Progress *car1;
+    CarProgress *player;
+    CarProgress *car1;
     u8 found;
     s32 i;
     void *obj;
@@ -647,7 +633,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
 /* fzgx:end enemy_ctrl_update_scripted_mode */
 
 /* fzgx:begin enemy_ctrl_steer_to_lateral */
-void enemy_ctrl_steer_to_lateral(CpuBlock *ai, Progress *progress) {
+void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress) {
     f32 v;
     u16 t;
 
@@ -671,8 +657,8 @@ void enemy_ctrl_steer_to_lateral(CpuBlock *ai, Progress *progress) {
 
 /* fzgx:begin enemy_ctrl_update_formation */
 void enemy_ctrl_update_formation(Machine *machine) {
-    Progress *racer;
-    Progress *player;
+    CarProgress *racer;
+    CarProgress *player;
     CpuBlock *ai;
     f32 offset;
     f32 spacing;

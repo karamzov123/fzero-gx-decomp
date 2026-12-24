@@ -16,6 +16,8 @@
 #include "rel/main_rel/selection_text.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_shared.h"
+#include "game/language.h"
+#include "game/car_id.h"
 
 
 typedef struct {
@@ -216,15 +218,15 @@ void profile_draw_title_bar(s16 car) {
     font_set_alpha(1.0f);
     font_set_pos(24 - shift, 46.0f);
 #if VERSION != VERSION_JPN
-    if (profile_state.language != 5) {
+    if (profile_state.language != LANGUAGE_JAPANESE) {
         font_set_pos(24 - shift, 52.0f);
     }
-    if (car == 9) {
+    if (car == CAR_LWY) {
         font_disable_uppercase();
     }
 #endif
     font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
         font_enable_flags(0x80000000);
         font_set_style(2);
@@ -253,9 +255,9 @@ void profile_draw_title_bar(s16 car) {
     }
     font_set_align(2);
 #if VERSION == VERSION_PAL
-    font_printf_fit_width(133.0f, "%s%02d", profile_texts[0][profile_state.language], car == 30 ? 0 : (car > 30 ? car : car + 1));
+    font_printf_fit_width(133.0f, "%s%02d", profile_texts[0][profile_state.language], car == CAR_DARKS ? 0 : (car > 30 ? car : car + 1));
 #else
-    font_printf("%s%02d", profile_texts[0][profile_state.language], car == 30 ? 0 : (car > 30 ? car : car + 1));
+    font_printf("%s%02d", profile_texts[0][profile_state.language], car == CAR_DARKS ? 0 : (car > 30 ? car : car + 1));
 #endif
 
     font_reset();
@@ -269,7 +271,7 @@ void profile_draw_title_bar(s16 car) {
     font_set_pos(x, 98.0f);
     font_set_align(2);
     switch (profile_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_printf(profile_chara_name(rob_chara_names_japanese, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
         break;
@@ -278,7 +280,7 @@ void profile_draw_title_bar(s16 car) {
         font_printf(profile_chara_name(rob_chara_names, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
 #else
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_printf(profile_chara_name(rob_chara_names, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names, car)), 93.388237f);
@@ -361,10 +363,10 @@ void profile_draw_selection_footer(s16 car) {
     font_enable_uppercase();
     font_set_alpha(alpha);
     font_set_pos(79.0f, 365.0f);
-    font_printf("%02d", (car == 30) ? 0 : ((car > 30) ? car : car + 1));
+    font_printf("%02d", (car == CAR_DARKS) ? 0 : ((car > 30) ? car : car + 1));
     font_set_pos(155.0f, 365.0f);
 #if VERSION != VERSION_JPN
-    if (car == 9) {
+    if (car == CAR_LWY) {
         font_disable_uppercase();
     }
 #endif
@@ -429,7 +431,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     packet.x = x + 124;
     packet.y = y + 41;
 #if VERSION != VERSION_JPN
-    if (profile_state.language != 5) {
+    if (profile_state.language != LANGUAGE_JAPANESE) {
         packet.y += 6.0f;
     }
 #endif
@@ -438,7 +440,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     packet.flags = 10;
     SprToBuf(&packet);
 
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
         font_enable_flags(0x80000000);
         font_set_style(2);
@@ -533,19 +535,19 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_PAL
     switch (profile_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_space_scale(0.5f);
         break;
     }
 #elif VERSION != VERSION_JPN
     switch (profile_state.language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_space_scale(0.5f);
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
     default:
         break;
     }
@@ -680,7 +682,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
 #endif
 #if VERSION == VERSION_PAL
     /* this maker's name takes two lines in German and Spanish */
-    if (car == 36 && (profile_state.language == 1 || profile_state.language == 3)) {
+    if (car == CAR_SMOON && (profile_state.language == LANGUAGE_GERMAN || profile_state.language == LANGUAGE_SPANISH)) {
         height += 12.0f;
     }
 #endif
@@ -736,7 +738,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
     innerLeft = 10.0f + left;
     font_set_pos(shift + innerLeft, innerTop);
 #if VERSION == VERSION_PAL
-    if (car == 36 && (profile_state.language == 1 || profile_state.language == 3)) {
+    if (car == CAR_SMOON && (profile_state.language == LANGUAGE_GERMAN || profile_state.language == LANGUAGE_SPANISH)) {
         font_printf("%s\n\n", LABEL(11));
     } else {
         font_printf("%s\n", LABEL(11));

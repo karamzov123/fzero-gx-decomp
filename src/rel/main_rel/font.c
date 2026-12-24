@@ -2394,8 +2394,7 @@ f32 font_measure(s32 mode, const char *str) {
 
     i = 0;
     font = &font_table[font_state.font];
-    /* `goto next` is the loop's continue: it skips the width accumulation */
-    while ((ch = *(cp = s + i)) != 0) {
+    for (; (ch = *(cp = s + i)) != 0; i++) {
         state = &font_state;
         c = ch;
 #if VERSION == VERSION_PAL
@@ -2422,8 +2421,7 @@ f32 font_measure(s32 mode, const char *str) {
                 } else {
                     if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                         i += (s8)n;
-                        /* Skip glyph accumulation for this control sequence. */
-                        goto next;
+                        continue;
                     }
                     c = font_ascii_to_sjis(c);
                 }
@@ -2431,8 +2429,7 @@ f32 font_measure(s32 mode, const char *str) {
                     while (s[i] != ']') {
                         i++;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((u16)c == '\n') {
                     if (doLines) {
@@ -2448,8 +2445,7 @@ f32 font_measure(s32 mode, const char *str) {
                             maxCount = (maxCount > count) ? maxCount : count;
                             count = 0;
                         }
-                        /* Skip glyph accumulation for this control sequence. */
-                        goto next;
+                        continue;
                     }
                 }
                 if (doWidth) {
@@ -2458,15 +2454,13 @@ f32 font_measure(s32 mode, const char *str) {
             } else {
                 if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                     i += (s8)n;
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((u16)c == '\n') {
                     if (doLines || !doMax) {
@@ -2479,8 +2473,7 @@ f32 font_measure(s32 mode, const char *str) {
                         maxCount = (maxCount > count) ? maxCount : count;
                         count = 0;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
             }
 #if VERSION == VERSION_PAL
@@ -2490,8 +2483,7 @@ f32 font_measure(s32 mode, const char *str) {
             base = font_get_base_code(cp, state->font);
             if (font->image != -1 && (base == ' ' || base < font->first || base > font->last)) {
                 adv = font_get_char_advance(' ', state, font) & 0xFFFF;
-                /* Skip glyph accumulation for this character. */
-                goto next;
+                continue;
             } else {
                 u32 code = (u16)base;
 
@@ -2521,8 +2513,6 @@ f32 font_measure(s32 mode, const char *str) {
         } else if (doCount) {
             count++;
         }
-    next:
-        i++;
     }
 
     if (doMax) {
@@ -2860,7 +2850,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     if (((pad_any_buttons.pressed.buttons >> 12) & 1) != 0) {
-        mode_next_submode = 52;
+        mode_next_submode = SMD_TEST_MENU;
     }
 
     font_test_draw();

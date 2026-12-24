@@ -455,12 +455,10 @@ s32 skl_has_ik_parent_rot_keys(SkeletonJoint *joints, SkeletonJoint *joint) {
     count = 0;
     while (!(entry->flags & 2)) {
         if (count == 2) {
-            // The retail loop shares one exit for both termination checks.
-            goto done;
+            break;
         }
         if (entry->parent == -1) {
-            // The retail loop shares one exit for both termination checks.
-            goto done;
+            break;
         }
         count++;
         if (entry->key_count[JOINT_TRACK_ROT] != 0 || entry->key_count[JOINT_TRACK_ROT + 1] != 0 ||
@@ -469,7 +467,6 @@ s32 skl_has_ik_parent_rot_keys(SkeletonJoint *joints, SkeletonJoint *joint) {
         }
         entry = &joints[entry->parent];
     }
-done:
     return 0;
 }
 

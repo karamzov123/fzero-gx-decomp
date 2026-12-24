@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/mode.h"
 #include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/accessory.h"
@@ -30,6 +31,7 @@
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/chara_id.h"
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -1211,7 +1213,7 @@ void rob_preload(s32 chara_id, u32 lod_mask, u32 color_mask) {
     rob_preload_models(chara_id, lod_mask, color_mask);
     rob_preload_skeletons(chara_id, lod_mask);
 
-    if (mode_current == 14 && lod_mask == 0x10000000) {
+    if (mode_current == MD_WINNING && lod_mask == 0x10000000) {
         sprintf(buf, "%s_win.mta", name);
         rob_preload_motion_file(buf);
     } else {
@@ -1419,13 +1421,13 @@ void rob_init(Rob *rob, s32 chara_id, u32 mask, u32 mask2) {
         rob->accessories[k] = slot;
     }
     rob_load_skeletons(rob);
-    if (mode_current == 14 && mask == 0x10000000) {
+    if (mode_current == MD_WINNING && mask == 0x10000000) {
         sprintf(buf, "%s_win.mta", name);
     } else {
         sprintf(buf, "%s_test.mta", name);
     }
     rob_load_motion_table(&rob->slots[ROB_BODY], buf);
-    special = chara_id == 0x15 || chara_id == 0x29 || chara_id == 0x21 || chara_id == 0x2A || chara_id == 0x2B;
+    special = chara_id == CHARA_SHIO || chara_id == CHARA_GOMA || chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN;
     if ((mask & (special ? (1U << 31) | (1U << 30) | (1U << 29) : (1U << 31) | (1U << 30))) && (rob_chara_part_masks[chara_id] & 0x40000000)) {
         sprintf(buf, "%s_hand.mta", name);
         rob_load_motion_table(&rob->slots[ROB_HAND_R], buf);
@@ -1524,7 +1526,7 @@ void rob_load(Rob *rob, s32 chara_id, u32 lod_mask, u32 color_mask) {
         if (!PPC_RLWNM(lod_mask, (i + 1) & 0x1F, 31, 31)) {
             continue;
         }
-        if (chara_id == 0x2C || i == 4) {
+        if (chara_id == CHARA_INTERVIEWER || i == 4) {
             continue;
         }
         strcpy(buf, "/chara/arc/");
@@ -1782,7 +1784,7 @@ void RobExec(void *context) {
         if (rob->blink_wait != 0) {
             rob->blink_wait--;
         } else {
-            if (rob->speech.active != 0 || mode_current == 1) {
+            if (rob->speech.active != 0 || mode_current == MD_SEL) {
                 skl_update(rob->slots[ROB_EYE].skeleton);
             } else {
                 skl_update_lerp_frames(rob->slots[ROB_EYE].skeleton, rob->slots[ROB_EYE].skeleton->motion.start, rob->slots[ROB_EYE].skeleton->motion.end, 0.0f);
@@ -1918,7 +1920,7 @@ void rob_test_exec(Rob *rob) {
     }
     if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> 10) & 1)) {
         strcpy(buf, rob_str_empty);
-        if (rob->character != 0x2C) {
+        if (rob->character != CHARA_INTERVIEWER) {
             sprintf(buf, "%s_%d", rob_chara_file_names[rob_test_chara_id % 45], rob_test_talk_index % 16 + 1);
         } else {
             strcpy(buf, rob_test_interviewer_talk_names[rob_test_talk_index]);
@@ -2076,7 +2078,7 @@ void rob_test_exec(Rob *rob) {
             }
             break;
         case 12:
-            if (rob->character == 0x2C) {
+            if (rob->character == CHARA_INTERVIEWER) {
                 rob_test_talk_index = (rob_test_talk_index + step + 45) % 45;
             } else {
                 rob_test_talk_index = (rob_test_talk_index + step + 16) % 16;
@@ -2219,7 +2221,7 @@ void rob_test_exec(Rob *rob) {
         rob_test_print_part(rob, &rob->slots[ROB_LIP], rob_test_cursor == 11);
         if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
             debug_text_printf(rob_test_cursor == 12 ? ">" : " ");
-            if (rob->character == 0x2C) {
+            if (rob->character == CHARA_INTERVIEWER) {
                 debug_text_printf("[%s] \n", rob_test_interviewer_talk_names[rob_test_talk_index]);
             } else {
                 debug_text_printf("[%s_%d] \n", rob_chara_file_names[rob_test_chara_id], rob_test_talk_index % 16 + 1);
@@ -2276,7 +2278,7 @@ void rob_test_exec_list_play(Rob *rob) {
 
     if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((pad_buttons[0].pressed.buttons >> 10) & 1)) {
         strcpy(buf, rob_str_empty);
-        if (rob->character != 0x2C) {
+        if (rob->character != CHARA_INTERVIEWER) {
             sprintf(buf, "%s_%d", rob_chara_file_names[rob_test_chara_id % 45],
                     rob_test_talk_index % 16 + 1);
         } else {
@@ -2768,7 +2770,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             } else {
                 skeleton = rob->slots[ROB_FACE].skeleton;
             }
-            if (mode_current == 1) {
+            if (mode_current == MD_SEL) {
                 eye = rob->slots[ROB_EYE].skeleton;
                 lip = NULL;
             } else if (rob->speech.active != 0) {
@@ -2812,7 +2814,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (rob->flags & 0x08000000) {
             av_disp_reset_model_mtxs(node, 0);
         }
-        if (rob->character == 25 && strcmp(part->model_name, rob_str_part_meka) == 0) {
+        if (rob->character == CHARA_TANAKA && strcmp(part->model_name, rob_str_part_meka) == 0) {
             rob_draw_meka_fire(rob, skeleton);
         }
     }
@@ -2821,7 +2823,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     } else {
         accessory_draw_for_rob(rob);
     }
-    if (rob->character == 16 && (rob->lod == 0 || rob->lod == 1)) {
+    if (rob->character == CHARA_GUSTER && (rob->lod == 0 || rob->lod == 1)) {
         flag = 1;
         if (strncmp(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_14", 6) == 0) {
             n = rob->slots[ROB_BODY].skeleton->motion.frame;
@@ -2861,7 +2863,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             }
         }
     }
-    if (rob->character == 35 && rob->lod == 0 &&
+    if (rob->character == CHARA_DAIGOROH && rob->lod == 0 &&
         strncmp(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_15", 6) == 0) {
         n = rob->slots[ROB_BODY].skeleton->motion.frame;
         extra_model = av_load_find_model(rob->models[rob->lod], "GOROH_FIGURE");
@@ -2877,7 +2879,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             objput_draw_model_immediate(extra_model);
         }
     }
-    if (rob != NULL && rob->character == 32) {
+    if (rob != NULL && rob->character == CHARA_DIGIBOY) {
         Vec3 v = {0.0f, 0.0f, 0.0f};
         Vec3 ra[2] = {{0.004585f, -0.05806f, -0.072865f}, {0.004585f, -0.05806f, 0.02932f}};
         Vec3 rb[2] = {{-0.004585f, -0.05806f, -0.072865f}, {-0.004585f, -0.05806f, 0.02932f}};
@@ -3126,7 +3128,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
     sc = &rob->slots[ROB_FACE];
     if (sc->skeleton != 0 && sc->motions != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (strstr(name, "INT") != 0 && rob->character != 0x2c) {
+        if (strstr(name, "INT") != 0 && rob->character != CHARA_INTERVIEWER) {
             if ((u32)strtable_find(&sc->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
@@ -3280,7 +3282,7 @@ void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
     sc = &rob->slots[ROB_FACE];
     if (sc->skeleton != 0 && sc->motions != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (strstr(name, "INT") != 0 && rob->character != 0x2c) {
+        if (strstr(name, "INT") != 0 && rob->character != CHARA_INTERVIEWER) {
             if ((u32)strtable_find(&sc->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", rob_str_empty);
             }
@@ -3590,7 +3592,7 @@ void rob_load_skeletons(Rob *rob) {
     rob->slots[ROB_BODY].skeleton = alloc_zeroed_from_heap(__OSCurrHeap, *rob->slots[ROB_BODY].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xae0);
     skl_file = rob->slots[ROB_BODY].skeleton;
     skl_init(skl_file, (SkeletonJoint *)(skl_file + 1), rob->slots[ROB_BODY].skeleton_file);
-    special = rob->character == 0x15 || rob->character == 0x29 || rob->character == 0x21 || rob->character == 0x2a || rob->character == 0x2b;
+    special = rob->character == CHARA_SHIO || rob->character == CHARA_GOMA || rob->character == CHARA_DAI || rob->character == CHARA_SAN || rob->character == CHARA_GEN;
     mask = special ? ~0x1fffffffU : ~0x3fffffffU;
     if ((lod_mask & mask) && (rob_chara_part_masks[rob->character] & 0x40000000)) {
         sprintf(path, "%s_handr.skl", chara_name);
@@ -3639,11 +3641,11 @@ void rob_load_skeletons(Rob *rob) {
         for (i = 0; i < 20; i++) {
             RobSlot *slot = &rob->accessories[i];
             chara_id = rob->character;
-            if (chara_id == 34 && rob->lod == 2 && mode_current == 1 && race_setup->player_num == 4) {
+            if (chara_id == CHARA_SPADE && rob->lod == 2 && mode_current == MD_SEL && race_setup->player_num == 4) {
                 if (i != 1 && i != 5 && i != 9 && i != 11 && i != 13 && i != 15) continue;
-            } else if (chara_id == 34 && rob->lod == 1 && mode_current == 14) {
+            } else if (chara_id == CHARA_SPADE && rob->lod == 1 && mode_current == MD_WINNING) {
                 if (i - 1 > 3 && (u8)winning_get_spade_count() == 4) continue;
-            } else if (chara_id == 19 && rob->lod == 2 && mode_current == 1 && race_setup->player_num == 4) continue;
+            } else if (chara_id == CHARA_ARROW && rob->lod == 2 && mode_current == MD_SEL && race_setup->player_num == 4) continue;
             name = rob_get_acce_file_name(rob->character, i);
             sprintf(path, "%s.skl", name);
             if (strcmp(path, "san_board.skl") == 0 || strcmp(path, "gen_board.skl") == 0 || strcmp(path, "goma_board.skl") == 0) {

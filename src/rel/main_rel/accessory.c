@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/mode.h"
 #include "game/light.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
@@ -38,6 +39,7 @@
 #include "game/accessory.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/chara_id.h"
 
 /* a vertex of a model that is not skinned */
 typedef struct {
@@ -497,9 +499,9 @@ void accessory_create_for_rob(Rob *rob) {
     for (i = 0; i < list->count; i++, e++) {
         if (!e) continue;
         if (!strstr((char *)e->name, "_vtx")) continue;
-        if (strcmp(e->name, "DAI_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
-        if (strcmp(e->name, "SAN_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
-        if (strcmp(e->name, "GEN_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
+        if (strcmp(e->name, "DAI_SCARF_vtx") == 0 && mode_current == MD_SEL && state->player_num == 4) continue;
+        if (strcmp(e->name, "SAN_SCARF_vtx") == 0 && mode_current == MD_SEL && state->player_num == 4) continue;
+        if (strcmp(e->name, "GEN_SCARF_vtx") == 0 && mode_current == MD_SEL && state->player_num == 4) continue;
         if (obj->lod == 2) {
             listed = 0;
             for (k = 0; k < accessory_lod2_vtx_name_num; k++) {
@@ -677,7 +679,7 @@ void accessory_draw_for_rob_common(Rob *obj, int flag) {
         r = test_sphere_in_frustum(&e->model->center, e->model->radius) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
         if (e->model == NULL) continue;
-        if (mode_current != 4) {
+        if (mode_current != MD_TEST) {
             names = accessory_vtx_names;
             if (strstr(names[e->part], "SPADE_MANT") != NULL) {
                 CalcSingleLight(&accessory_spade_mant_light);
@@ -690,7 +692,7 @@ void accessory_draw_for_rob_common(Rob *obj, int flag) {
         }
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(e->model);
-        if (mode_current != 4) {
+        if (mode_current != MD_TEST) {
             names = accessory_vtx_names;
             if (strstr(names[e->part], "_MANT") != NULL) {
                 CalcSingleLight(&light_menu_def);
@@ -945,15 +947,14 @@ void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 
     mathutil_mtxA_tf_point(&center, &center);
     i = 0;
     e = s->nodes;
-    while (i < s->node_count) {
+    for (; i < s->node_count; i++, e++) {
         f32 dz;
         f32 dy;
         f32 dx;
         f32 dist_sq_center;
 
-        /* retail keeps the skip flag test as a branch to the common increment tail */
         if ((*e).flags & 1) {
-            goto next; /* skip to the loop increment tail */
+            continue;
         }
         dx = (*e).pos.x - center.x;
         dy = (*e).pos.y;
@@ -964,9 +965,6 @@ void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 
         if (dist_sq_center < sq) {
             psvec_sub_scale_add(&e->pos, &center, r * mathutil_rsqrt(dist_sq_center), &d, &e->pos);
         }
-    next:
-        i = i + 1;
-        e++;
     }
 }
 
@@ -4140,7 +4138,7 @@ void accessory_init_scarf_belt(Accessory *obj) {
         }
 
         for (i = 0, e = obj->nodes; i < obj->node_count; i++, e++) {
-            if (obj->owner->character == 4 || obj->owner->character == 35) {
+            if (obj->owner->character == CHARA_GOROH || obj->owner->character == CHARA_DAIGOROH) {
                 for (j = i + 1, f = &obj->nodes[i] + 1; j < obj->node_count; j++, f++) {
                     if (e->pos.x > f->pos.x) {
                         accessory_swap(e, f, sizeof(AccessoryNode));
@@ -4280,7 +4278,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
     }
    }
    chara_id = acc->owner->character;
-   if (chara_id == 2) {
+   if (chara_id == CHARA_STEWART) {
     accessory_push_nodes_from_sphere(acc, 1, 0.09f, 0.115f, 0.0f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, -0.048f);
     accessory_push_nodes_from_sphere(acc, 1, 0.074f, 0.117f, 0.0f, 0.048f);
@@ -4290,22 +4288,22 @@ void accessory_update_scarf_belt(Accessory *acc) {
     accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.066f, -0.05f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.099f, -0.05f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 8, 0.032f, 0.133f, -0.05f, 0.0f);
-   } else if (chara_id == 36) {
+   } else if (chara_id == CHARA_PRISIA) {
     accessory_push_nodes_from_sphere(acc, 1, 0.071f, 0.095f, -0.009f, 0.006f);
     accessory_push_nodes_from_sphere(acc, 12, 0.045f, 0.0f, 0.0f, 0.0f);
-   } else if (chara_id == 33 || chara_id == 42 || chara_id == 43) {
+   } else if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
     accessory_push_nodes_from_sphere(acc, 1, 0.1f, 0.044f, 0.0f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 1, 0.072f, 0.097f, -0.015f, 0.114f);
-   } else if (chara_id == 41) {
+   } else if (chara_id == CHARA_GOMA) {
     accessory_push_nodes_from_sphere(acc, 1, 0.311f, 0.039f, -0.221f, 0.0f);
-   } else if (chara_id == 21) {
+   } else if (chara_id == CHARA_SHIO) {
     accessory_push_nodes_from_sphere(acc, 1, 0.538f, 0.081f, -0.47f, 0.0f);
-   } else if (chara_id == 24) {
+   } else if (chara_id == CHARA_BLOOD) {
     accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.105f, -0.02f, 0.031f);
     accessory_push_nodes_from_sphere(acc, 1, 0.084f, 0.106f, -0.02f, -0.031f);
     accessory_push_nodes_from_sphere(acc, 12, 0.1f, 0.0f, 0.0f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 7, 0.1f, 0.0f, 0.0f, 0.0f);
-   } else if (chara_id == 4) {
+   } else if (chara_id == CHARA_GOROH) {
     joint4 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
     for (first_pull_idx = 0, first_pull_node = acc->nodes; first_pull_idx < 10; first_pull_idx++, first_pull_node++) {
      if (!(first_pull_node->flags & 1)) {
@@ -4327,7 +4325,7 @@ void accessory_update_scarf_belt(Accessory *acc) {
     accessory_push_nodes_from_sphere(acc, 23, 0.108f, 0.0f, 0.0f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 23, 0.106f, 0.051f, 0.0f, 0.0f);
     accessory_push_nodes_from_sphere(acc, 23, 0.105f, 0.086f, 0.0f, 0.0f);
-   } else if (chara_id == 35) {
+   } else if (chara_id == CHARA_DAIGOROH) {
     joint5 = &acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]];
     for (second_pull_idx = 0, second_pull_node = acc->nodes; second_pull_idx < 10; second_pull_idx++, second_pull_node++) {
      if (!(second_pull_node->flags & 1)) {
@@ -4358,11 +4356,11 @@ void accessory_update_scarf_belt(Accessory *acc) {
    vel_node->vel.y += 0.2 * (vel_node->pos.y - vel_node->prev.y);
    vel_node->vel.z += 0.2 * (vel_node->pos.z - vel_node->prev.z);
    chara_id2 = acc->owner->character;
-   if (chara_id2 == 4 || chara_id2 == 35) {
+   if (chara_id2 == CHARA_GOROH || chara_id2 == CHARA_DAIGOROH) {
     vel_node->vel.x += PPC_FABS(random.x) * accessory_rand01();
     vel_node->vel.y += accessory_randf(0.0035f);
     vel_node->vel.z += PPC_FABS(random.z) * accessory_rand01();
-   } else if (chara_id2 == 21 || chara_id2 == 33 || chara_id2 == 41 || chara_id2 == 42 || chara_id2 == 43 || chara_id2 == 36) {
+   } else if (chara_id2 == CHARA_SHIO || chara_id2 == CHARA_DAI || chara_id2 == CHARA_GOMA || chara_id2 == CHARA_SAN || chara_id2 == CHARA_GEN || chara_id2 == CHARA_PRISIA) {
     vel_node->vel.x += accessory_randf(0.001f);
     vel_node->vel.y += accessory_randf(0.0041f);
     vel_node->vel.z += 0.0f * accessory_rand01();
@@ -4512,11 +4510,6 @@ void accessory_init_jody_hair(Accessory *obj) {
 
 /* FILE-SCOPE */ typedef f32 JodyHairMtx[3][4];
 
-#if VERSION == VERSION_PAL
-#define ACCESSORY_NO_HAIR_SUBMODE 185
-#else
-#define ACCESSORY_NO_HAIR_SUBMODE 184
-#endif
 
 void accessory_update_jody_hair(Accessory *acc) {
  u32 i;
@@ -4525,7 +4518,7 @@ void accessory_update_jody_hair(Accessory *acc) {
  AccessoryNode *root;
  u32 cnt;
  f32 len;
- if ((mode_current_submode) != ACCESSORY_NO_HAIR_SUBMODE && acc && acc->model) {
+ if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
   av_disp_get_effective_vertices(acc->model);
   for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
    if (!(n->flags & 1)) {
@@ -4686,7 +4679,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
     u32 nodeCount;
     f32 swing[3][4];
     f32 jointMtx[3][4];
-    if (mode_current_submode != ACCESSORY_NO_HAIR_SUBMODE && acc && acc->model) {
+    if (mode_current_submode != SMD_WIN_WINNING && acc && acc->model) {
         av_disp_get_effective_vertices(acc->model);
         for (i = 0, n = acc->nodes; i < (nodeCount = acc->node_count); i++, n++) {
             if (!(n->flags & 1)) {
@@ -5412,7 +5405,7 @@ void accessory_init_koshi(Accessory *rope) {
             }
         }
 
-        if (rope->owner->character == 41) {
+        if (rope->owner->character == CHARA_GOMA) {
             for (i = 0, a = rope->nodes; i < rope->node_count; i++, a++) {
                 for (j = i + 1, b = &rope->nodes[i] + 1; j < rope->node_count; j++, b++) {
                     if (a->flags == 0 && b->flags == 0 && a->pos.y < b->pos.y) {
@@ -5534,12 +5527,12 @@ void accessory_update_koshi(Accessory *acc) {
  pull_node->pos.z+=z;
  }
  }
- if(acc->owner->character==0x29) {
+ if(acc->owner->character==CHARA_GOMA) {
  accessory_push_nodes_from_sphere_sq(acc, 18,0.045f,0.0f,0.0f,0.004356f,0.066f);
  accessory_push_nodes_from_sphere_sq(acc, 18,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
  accessory_push_nodes_from_sphere_sq(acc, 23,0.045f,0.0f,0.0f,0.004356f,0.066f);
  accessory_push_nodes_from_sphere_sq(acc, 23,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
- } else if(acc->owner->character==0x15) {
+ } else if(acc->owner->character==CHARA_SHIO) {
  accessory_push_nodes_from_sphere_sq(acc, 18,0.037f,0.0f,0.0f,0.0050410004f,0.071f);
  accessory_push_nodes_from_sphere_sq(acc, 18,0.07f,0.0f,0.0f,0.010000001f,0.1f);
  accessory_push_nodes_from_sphere_sq(acc, 18,0.1f,0.0f,0.0f,0.010000001f,0.1f);
@@ -8466,11 +8459,11 @@ void accessory_init_jacket(Accessory *obj) {
     if (obj == NULL) {
         return;
     }
-    if (obj->owner->character == 27) {
+    if (obj->owner->character == CHARA_ROGER) {
         width = 13;
-    } else if (obj->owner->character == 4) {
+    } else if (obj->owner->character == CHARA_GOROH) {
         width = 15;
-    } else if (obj->owner->character == 22) {
+    } else if (obj->owner->character == CHARA_NEELSEN) {
         width = 11;
     }
     accessory_init_nodes(obj);
@@ -8607,13 +8600,13 @@ void accessory_update_jacket(Accessory *acc) {
  if(dist2-0.0001f>l->length) accessory_restore_link_length(a, b, l, &len, &delta);
  }
  }
- if(acc->owner->character==0x1b) {
+ if(acc->owner->character==CHARA_ROGER) {
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.021f,0.0f,0.010000001f,0.1f);
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.021f,0.0f,0.010000001f,0.1f);
- } else if(acc->owner->character==4) {
+ } else if(acc->owner->character==CHARA_GOROH) {
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.02f,0.0f,0.021904001f,0.148f);
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.02f,0.0f,0.021024998f,0.145f);
- } else if(acc->owner->character==0x16) {
+ } else if(acc->owner->character==CHARA_NEELSEN) {
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.057f,-0.008f,0.0f,0.0072250003f,0.085f);
  accessory_push_nodes_from_sphere_sq(acc, 1, 0.127f,-0.008f,0.0f,0.0057759997f,0.076f);
  accessory_push_nodes_from_sphere_sq(acc, 1, 2.225f,0.0f,0.0f,4.5967364f,2.144f);
@@ -8688,7 +8681,7 @@ void accessory_update_kataate(Accessory *self) {
 
         joint = &self->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[self->part]];
         chara_id = self->owner->character;
-        if (chara_id == 0x18) {
+        if (chara_id == CHARA_BLOOD) {
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_4TH") == 0) {
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_rotate_z(0x4000);
@@ -8697,9 +8690,9 @@ void accessory_update_kataate(Accessory *self) {
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_to_mtx(mtx);
             }
-        } else if (chara_id == 6) {
+        } else if (chara_id == CHARA_FALCON) {
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_1ST") == 0 &&
-                mode_current != 14) {
+                mode_current != MD_WINNING) {
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_rotate_z(0x4000);
                 mathutil_mtxA_to_mtx(mtx);
@@ -8711,7 +8704,7 @@ void accessory_update_kataate(Accessory *self) {
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_to_mtx(mtx);
             }
-        } else if (chara_id == 1) {
+        } else if (chara_id == CHARA_JODY) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_to_mtx(mtx);
         }
@@ -8732,7 +8725,7 @@ void accessory_update_kataate(Accessory *self) {
         }
 
         chara_id = self->owner->character;
-        if (chara_id == 0x18) {
+        if (chara_id == CHARA_BLOOD) {
             accessory_rotate_from_sphere(self, 1, 12, 0.082f, 0.097f, -0.023f, 0.034f);
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_4TH") != 0 &&
                 strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "SEL_DEC") != 0) {
@@ -8743,7 +8736,7 @@ void accessory_update_kataate(Accessory *self) {
                 accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.048f, 0.003f, -0.012f);
                 accessory_rotate_from_sphere(self, 13, 12, 0.034f, 0.096f, 0.003f, -0.012f);
             }
-        } else if (chara_id == 6) {
+        } else if (chara_id == CHARA_FALCON) {
             accessory_rotate_from_sphere(self, 1, 12, 0.082f, 0.097f, -0.023f, 0.034f);
             if (strcmp(rob_get_motion_name(&self->owner->slots[ROB_BODY]), "WIN_1ST") != 0) {
                 accessory_rotate_from_sphere(self, 12, 12, 0.06f, 0.025f, 0.002f, -0.004f);
@@ -8753,7 +8746,7 @@ void accessory_update_kataate(Accessory *self) {
                 accessory_rotate_from_sphere(self, 13, 12, 0.041f, 0.048f, 0.003f, -0.012f);
                 accessory_rotate_from_sphere(self, 13, 12, 0.034f, 0.096f, 0.003f, -0.012f);
             }
-        } else if (chara_id == 1) {
+        } else if (chara_id == CHARA_JODY) {
             if (accessory_joint_ids[self->part] == 11) {
                 accessory_rotate_from_sphere(self, 1, 12, 0.062f, 0.097f, -0.023f, 0.034f);
                 accessory_rotate_from_sphere(self, 12, 12, 0.04f, 0.025f, 0.002f, -0.004f);

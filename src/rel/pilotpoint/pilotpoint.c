@@ -17,7 +17,6 @@
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
-#include "scene_id.h"
 #include "types.h"
 #include "game/render_view.h"
 #include "game/memcard_request.h"
@@ -33,13 +32,6 @@
 
 /* pilotpoint.c: the pilot point screen after a race (fze.pilotpoint.rel, one translation unit) */
 
-/* one scene of the pilot point screen: name and its init, main and exit functions */
-typedef struct PPScene {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} PPScene;
 
 #include "game/game_main.h"
 
@@ -52,6 +44,7 @@ typedef struct PPScene {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "game/language.h"
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -317,7 +310,7 @@ char *pilotpoint_link_state_names[45] = {
     "ERROR",
 };
 /* the scenes of the pilot point screen: name, init, main, exit */
-PPScene pilotpoint_submodes[8] = {
+SubmodeEntry pilotpoint_submodes[8] = {
     {"prepare", pilotpoint_prepare_init, pilotpoint_prepare_main, pilotpoint_prepare_exit},
     {"result_point", pilotpoint_result_point_init, pilotpoint_result_point_main, pilotpoint_result_point_exit},
     {"garage", pilotpoint_garage_init, pilotpoint_garage_main, pilotpoint_garage_exit},
@@ -547,13 +540,13 @@ void _prolog(void) {
     event_set_manager(pilotpoint_disp_event_manager);
     event_set("LightMain", LightMain, pilotpoint_light_buffer, 2);
 
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     bitmap_create_heap(2);
     load_mode_bitmaps(13);
     load_mode_bitmaps(1);
     bitmap_cache_open(2, 0);
 
-    mode_next_submode = SCENE_ID(0xAC);
+    mode_next_submode = SMD_PP_PREPARE;
     screen_fade_set_alpha(0.0f);
 
     debug_text_clear();
@@ -575,7 +568,7 @@ void _epilog(void) {
     load_free_mode_bitmaps(1);
     load_free_mode_bitmaps(13);
     bitmap_destroy_heap(2);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
     sound_scene_end();
     alloc_free_to_heap(__OSCurrHeap, pilotpoint_light_buffer, "pilotpoint.c", 860);
     pilotpoint_light_buffer = 0;
@@ -603,12 +596,12 @@ void pilotpoint_update_timers(void) {
 
 /* fzgx:begin pilotpoint_submode_init */
 void pilotpoint_submode_init(void) {
-    PPScene *scene;
+    SubmodeEntry *scene;
     s32 index;
 
     scene = pilotpoint_submodes;
     index = mode_current_submode;
-    scene += index - SCENE_ID(172);
+    scene += index - SMD_PP_PREPARE;
     rel_loader_submode_main = scene->main;
     rel_loader_submode_exit = scene->exit;
     scene->init();
@@ -779,7 +772,7 @@ void pilotpoint_prepare_main(void) {
         pilotpoint_prepare_fade_timer--;
     }
     if (pilotpoint_submode_timer < 0) {
-        mode_next_submode = SCENE_ID(173);
+        mode_next_submode = SMD_PP_RESULT_POINT;
     }
 }
 /* fzgx:end pilotpoint_prepare_main */
@@ -1368,19 +1361,19 @@ void pilotpoint_result_point_main(void) {
     }
     if (pilotpoint_result_skipped != 0 || pilotpoint_submode_timer <= 0) {
         if (pilotpoint_points_reached != 0) {
-            mode_next_submode = SCENE_ID(0xAE);
+            mode_next_submode = SMD_PP_GARAGE;
         } else {
             PPCardSerial result;
             result.serial_low = 0;
             result.serial_high = 0;
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&result) != 0) {
-                mode_next_submode = SCENE_ID(0xB0);
+                mode_next_submode = SMD_PP_MACHINE_GET;
                 sound_fade_flags |= 0x28;
             } else if (pilotpoint_has_password() == 0) {
-                mode_next_submode = SCENE_ID(0xB2);
+                mode_next_submode = SMD_PP_GAMEOVER;
                 sound_fade_flags |= 0x28;
             } else {
-                mode_next_submode = SCENE_ID(0xAF);
+                mode_next_submode = SMD_PP_PASSWORD;
                 sound_fade_flags |= 0x20;
             }
         }
@@ -2572,10 +2565,10 @@ void pilotpoint_draw_offer_text(s16 x, s16 y) {
             font_set_color(c);
         }
         switch (main_language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_printf("%s", rob_chara_names_japanese[sels_get_car_chara_id(pilotpoint_exchange.offers[cur].id)]);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_printf("%s", rob_chara_names[sels_get_car_chara_id(pilotpoint_exchange.offers[cur].id)]);
             break;
@@ -2971,15 +2964,15 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     font_set_align(1);
     font_set_space_scale(0.5f);
     font_set_pos(x + 0xBD, y + 0x82);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_align(2);
         font_set_pos(x + 0xF8, y + 0x82);
     }
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_scale(0.5f, 0.5f);
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
     default:
         font_set_scale(0.5f, 0.5f);
         break;
@@ -3063,7 +3056,7 @@ static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 
     *scale = 1.0f;
     *box_width = 470;
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         *box_width *= 1.2901961f; *scale *= 0.83137256f;
         break;
     }
@@ -3226,12 +3219,12 @@ void pilotpoint_garage_main(void) {
                 }
             }
             if (memcard_enabled != 0 && memcard_get_game_card_serial(&local) != 0) {
-                pilotpoint_next_submode = SCENE_ID(0xB0);
+                pilotpoint_next_submode = SMD_PP_MACHINE_GET;
                 sound_fade_flags |= 0x2C;
             } else if ((pilotpoint_has_password() & 0xFF) == 0) {
-                mode_next_submode = SCENE_ID(0xB2);
+                mode_next_submode = SMD_PP_GAMEOVER;
             } else {
-                mode_next_submode = SCENE_ID(0xAF);
+                mode_next_submode = SMD_PP_PASSWORD;
             }
             sels_set_time_limit(0);
         }
@@ -3418,13 +3411,13 @@ void pilotpoint_machine_get_init(void) {
 
     sound_bgm_play(sound_streams->bgm, 29);
 
-    if (main_language == 5) {
-        scene_models_load(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_load(SCENE_MODELS_OPERATION);
         if (scene_models[SCENE_MODELS_OPERATION] != NULL) {
             pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
         }
     } else {
-        scene_models_load(5);
+        scene_models_load(SCENE_MODELS_OPERATION_US);
         if (scene_models[SCENE_MODELS_OPERATION_US] != NULL) {
             pilotpoint_machine_get_ring_model = scene_models[SCENE_MODELS_OPERATION_US]->entries[10].model;
         }
@@ -3484,7 +3477,7 @@ static void pilotpoint_draw_message_frame(f32 scale, f32 y) {
     pkt.y = y;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         sprite_draw_nine_slice_tiled(&pkt, 7, 7, (548.0f * scale), (134.0f * scale));
     } else {
         sprite_draw_nine_slice_tiled(&pkt, 7, 7, (586.0f * scale), (134.0f * scale));
@@ -3542,7 +3535,7 @@ void pilotpoint_machine_get_main(void) {
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(7.0f);
                 font_enable_flags(0x80000000);
-                if (main_language != 5) {
+                if (main_language != LANGUAGE_JAPANESE) {
                     if (pp_fade >= 0.2f) {
                         font_set_scale(0.8f * pp_fade, 0.8f * pp_fade);
                         font_set_pos(320.0f, 370.0f);
@@ -3563,7 +3556,7 @@ void pilotpoint_machine_get_main(void) {
                 pilotpoint_draw_countdown(-20, 180, pp_timer - 120);
                 font_reset();
                 font_set_space_scale(0.5f);
-                if (main_language == 0) {
+                if (main_language == LANGUAGE_ENGLISH) {
                     font_set_scale(0.8f * pp_message_fade, 0.8f * pp_message_fade);
                     font_set_pos(320.0f, 358.0f);
                 } else {
@@ -3578,9 +3571,9 @@ void pilotpoint_machine_get_main(void) {
                 font_printf(MSG(11));
             }
         } else if (pilotpoint_has_password() == 0) {
-            mode_next_submode = SCENE_ID(0xB2);
+            mode_next_submode = SMD_PP_GAMEOVER;
         } else {
-            mode_next_submode = SCENE_ID(0xAF);
+            mode_next_submode = SMD_PP_PASSWORD;
         }
         if (pp_timer > 0) {
             pp_timer--;
@@ -3607,7 +3600,7 @@ void pilotpoint_machine_get_main(void) {
             pilotpoint_draw_ticket_frame(n);
             PILOTPOINT_DRAW_RING_MODEL(&eye, 0.23f * pp_fade);
         } else {
-            mode_next_submode = SCENE_ID(0xB1);
+            mode_next_submode = SMD_PP_MEMCARD;
         }
     }
     if (pp_closed != 0) {
@@ -3827,14 +3820,14 @@ void pilotpoint_machine_get_main(void) {
                 font_printf("%s", parts_get_name(pilotpoint_rewards[pp_reward].id, buf, main_language));
                 break;
             case 6:
-                if (main_language != 5) {
+                if (main_language != LANGUAGE_JAPANESE) {
                     font_printf("%s", "F-ZERO Tickets");
                 } else {
                     font_printf("%s", "\x82\x65\x81\x7C\x82\x79\x82\x64\x82\x71\x82\x6E\x83\x60\x83\x50\x83\x62\x83\x67");
                 }
                 break;
             case 5:
-                if (main_language != 5) {
+                if (main_language != LANGUAGE_JAPANESE) {
                     font_printf("%s", "Special BGM");
                 } else {
                     font_printf("%s", "\x83\x7E\x83\x85\x81\x5B\x83\x67\x83\x56\x83\x65\x83\x42\x82\xCC\x82\x61\x82\x66\x82\x6C");
@@ -3865,10 +3858,10 @@ void pilotpoint_memcard_disp(void);
 void pilotpoint_machine_get_exit(void) {
     bitmap_free(151);
     bitmap_free(141);
-    if (main_language == 5) {
-        scene_models_free(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_free(SCENE_MODELS_OPERATION);
     } else {
-        scene_models_free(5);
+        scene_models_free(SCENE_MODELS_OPERATION_US);
     }
 }
 /* fzgx:end pilotpoint_machine_get_exit */
@@ -3892,7 +3885,7 @@ void pilotpoint_memcard_main(void) {
         return;
     }
     if (sels_is_time_over()) {
-        mode_next_submode = pilotpoint_has_password() ? SCENE_ID(0xaf) : SCENE_ID(0xb2);
+        mode_next_submode = pilotpoint_has_password() ? SMD_PP_PASSWORD : SMD_PP_GAMEOVER;
         return;
     }
     if (memcard_is_card_inserted(1)) {
@@ -4138,7 +4131,7 @@ void pilotpoint_memcard_disp(void) {
             msg = MSG2(2);
             break;
         case -5:
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_pos(328.0f, 234.0f);
             } else {
                 font_set_pos(320.0f, 227.0f);
@@ -4147,7 +4140,7 @@ void pilotpoint_memcard_disp(void) {
             break;
         case -6:
         case -124:
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_pos(332.0f, 227.0f);
             } else {
                 font_set_pos(320.0f, 227.0f);
@@ -4155,7 +4148,7 @@ void pilotpoint_memcard_disp(void) {
             msg = MSG2(3);
             break;
         case -13:
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_pos(317.0f, 227.0f);
             } else {
                 font_set_pos(320.0f, 227.0f);
@@ -4163,7 +4156,7 @@ void pilotpoint_memcard_disp(void) {
             msg = MSG2(4);
             break;
         case -119:
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_pos(310.0f, 234.0f);
             } else {
                 font_set_pos(315.0f, 227.0f);
@@ -4225,7 +4218,7 @@ void pilotpoint_password_main(void) {
     pilotpoint_draw_password();
     pilotpoint_draw_card_messages(1.0f);
     if (pilotpoint_submode_timer < 420 && ((pad_any_buttons.pressed.buttons >> 8 & 1) != 0 || pilotpoint_submode_timer < 0)) {
-        mode_next_submode = SCENE_ID(178);
+        mode_next_submode = SMD_PP_GAMEOVER;
         sound_fade_flags |= 44;
     }
 }
@@ -4373,7 +4366,7 @@ void pilotpoint_draw_password(void) {
     font_set_pos(320.0f + dx, 280.0f);
     font_enable_flags(0x80000000);
     font_set_scale(0.5f, 0.5f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         /* the same notice in Japanese, as Shift-JIS bytes */
         font_printf("\202e\201|\202y\202d\202q\202n\214\366\216\256\203y\201[\203W\201w"
                    "/bcffff00/http://f-zero.jp//bcff8000/"
@@ -4543,7 +4536,7 @@ void pilotpoint_gameover_main(void) {
     }
     SprToBuf(&pkt);
     if (pilotpoint_submode_timer < 0) {
-        mode_next_submode = SCENE_ID(179);
+        mode_next_submode = SMD_PP_DEST;
     }
 }
 /* fzgx:end pilotpoint_gameover_main */
@@ -4595,7 +4588,7 @@ void pilotpoint_dest_main(void) {
     if (pilotpoint_submode_timer > 0) {
         screen_fade_set_alpha(1.0f - pilotpoint_submode_timer / 60.0f);
     } else {
-        mode_next = 10;
+        mode_next = MD_TITLE;
     }
 }
 /* fzgx:end pilotpoint_dest_main */
@@ -5095,7 +5088,7 @@ const GXColor pilotpoint_unused_green_white_colors[9] = {
 void pilotpoint_draw_card_messages(f32 alpha) {
     FontDrawPacket pkt;
 
-    if (mode_current_submode != SCENE_ID(0xAF)) {
+    if (mode_current_submode != SMD_PP_PASSWORD) {
         font_begin_text_bounds();
     } else {
         pkt = sprite_default_packet;
@@ -5149,7 +5142,7 @@ void pilotpoint_draw_card_messages(f32 alpha) {
         font_printf(pilotpoint_card_renew_texts_1[main_language]);
         font_printf(pilotpoint_card_renew_texts_2[main_language]);
     }
-    if ((pilotpoint_card_expired != 0 || memcard_is_card_inserted(1) != 0) && mode_current_submode != SCENE_ID(0xAF)) {
+    if ((pilotpoint_card_expired != 0 || memcard_is_card_inserted(1) != 0) && mode_current_submode != SMD_PP_PASSWORD) {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
 
         font_draw_frame_at_z(with_alpha(white, alpha), 0.08f, 30.0f);

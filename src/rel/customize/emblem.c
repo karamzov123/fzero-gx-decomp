@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/customize/emblem_editor.h"
 #include "font.h"
+#include "game/language.h"
 
 /* one saved canvas of the undo ring (emblem_maker_undo_entries) */
 typedef struct EmblemEntry {
@@ -244,7 +245,7 @@ void emblem_maker_main(void) {
         if (emblem_maker_quit_timer > 0) {
             emblem_maker_quit_timer--;
             if (emblem_maker_quit_timer == 0) {
-                mode_next_submode = 0x5c;
+                mode_next_submode = SMD_CUST_MENU;
                 EDITOR.flags &= ~0x20000000;
             }
         }
@@ -420,7 +421,7 @@ void emblem_maker_draw_help(void) {
         font_set_scale(0.6666667f, 0.6666667f);
         font_set_z(7.0f);
         font_enable_flags(0x80000000);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
             if (i == 0 || i == 2) {
@@ -445,7 +446,7 @@ void emblem_maker_draw_help(void) {
         font_set_scale(0.6666667f, 0.6666667f);
         font_enable_flags(0x80000000);
         font_set_z(7.0f);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
             font_set_scale(0.6f, 0.6f);
             font_set_pos(458.0f, 0x91 + (i - 3) * 40 + (i - 3));

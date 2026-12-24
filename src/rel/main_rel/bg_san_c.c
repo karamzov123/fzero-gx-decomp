@@ -1,4 +1,5 @@
 #include "version.h"
+#include "game/mode.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -68,7 +69,7 @@ void bg_por_update(void) {
     for (index = 0; index < count; index++) {
         camera_setup_view(index);
         if (stage_get_course_id() == 42) {
-            if (game_get_submode() != 39) {
+            if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 rain_update_view(&work->rain, index, 0.0f, work->view_distance[index], 30.0f);
             }
         }
@@ -93,7 +94,7 @@ void bg_por_draw(void) {
     bg_por_queue_ship_trails(work, background_get_view_count_mask());
     background_draw_common();
     if (stage_get_course_id() == 42) {
-        if (game_get_submode() != 39) {
+        if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
             rain_draw_view(
                 &work->rain,
                 work->view_distance[view],
@@ -462,7 +463,7 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
         }
 
         mathutil_mtxA_from_mtxB();
-        if (test_sphere_in_frustum(&mid, 650.0f) == 0 && game_get_submode() != 39) {
+        if (test_sphere_in_frustum(&mid, 650.0f) == 0 && game_get_submode() != SMD_GAME_COURSE_VIEW) {
             continue;
         }
 
@@ -503,7 +504,7 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
 
         if (flags & item->obj->mask) {
             bg_por_draw_ship_trail(item, ctx);
-        } else if (game_get_submode() == 39) {
+        } else if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
             bg_por_draw_ship_trail(item, ctx);
         }
     }

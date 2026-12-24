@@ -1,4 +1,6 @@
 #include "game/main_rel/car_types.h"
+#include "sofdec/adxt.h"
+#include "game/mode.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "game/game_main.h"
@@ -70,67 +72,6 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-typedef struct ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    AdxSjdHandle *decoder;
-    ADXStream *stream;
-    AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 cleared_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 loop_end_padding;
-    s32 cleared_54;
-    s32 cleared_58;
-    s32 cleared_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 cleared_64;
-    s16 cleared_68;
-    s16 cleared_6A;
-    s8 stream_loop_enabled;
-    s8 auto_recover;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 play_start_ready;
-    s8 paused;
-    u8 reserved_73;
-    ADX_AMP *amp;
-    SJ *amp_input[2];
-    SJ *amp_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 trap_num_samples;
-    LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *filename_buffer;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_offset_sectors;
-    s32 pending_file_sectors;
-} ADXTHandle;
 
 typedef struct SoundCar {
     u8 pad_0[0x4B0];
@@ -1881,7 +1822,7 @@ void sound_scene_end(void) {
         return;
     }
 #endif
-    if (mode_current == 1 && mode_current_submode == 0x10) {
+    if (mode_current == MD_SEL && mode_current_submode == SMD_SEL_MACHINE) {
         return;
     }
 #if VERSION == VERSION_PAL
@@ -1975,25 +1916,25 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
 
 void sound_load_mode_bank(void) {
     switch (mode_current) {
-    case 7:
+    case MD_ACSETUP:
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack0, (const char *)sound_pack_tbl_paths.pack0, 0);
         SndSendFxCommand(0xA4000000, 0);
         break;
-    case 10:
+    case MD_TITLE:
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack0, (const char *)sound_pack_tbl_paths.pack0, 0);
         SndSendFxCommand(0xA4000000, 0);
         break;
-    case 2: case 8: case 9: case 12:
+    case MD_GAME: case MD_MOVIE: case MD_STORY: case MD_REPLAY:
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack1, (const char *)sound_pack_tbl_paths.pack1, 1);
         break;
-    case 1: case 5: case 13:
+    case MD_SEL: case MD_CUSTOMIZE: case MD_PILOTPOINT:
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack2, (const char *)sound_pack_tbl_paths.pack2, 1);
         break;
-    case 4:
-        if (mode_current_submode == 61) break;
+    case MD_TEST:
+        if (mode_current_submode == SMD_TEST_SOUND) break;
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack3, (const char *)sound_pack_tbl_paths.pack3, 1);
         break;
-    case 14: case 16:
+    case MD_WINNING: case MD_INTERVIEW:
         sound_load_bank_files((const char *)sound_pack_bin_paths.pack3, (const char *)sound_pack_tbl_paths.pack3, 1);
         break;
     }
@@ -2019,7 +1960,7 @@ void sound_load_mode_bank(void) {
     u32 pack3_length;
     void *pack3_buffer;
     switch (mode_current) {
-    case 7:
+    case MD_ACSETUP:
         DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode7_pack0_file);
         mode7_pack0_length = mode7_pack0_file.length;
         mode7_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode7_pack0_length = (mode7_pack0_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2031,7 +1972,7 @@ void sound_load_mode_bank(void) {
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
-    case 10:
+    case MD_TITLE:
         DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode10_pack0_file);
         mode10_pack0_length = mode10_pack0_file.length;
         mode10_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode10_pack0_length = (mode10_pack0_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2043,7 +1984,7 @@ void sound_load_mode_bank(void) {
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
-    case 2: case 8: case 9: case 12:
+    case MD_GAME: case MD_MOVIE: case MD_STORY: case MD_REPLAY:
         DVDOpen((const char *)sound_pack_bin_paths.pack1, &pack1_file);
         pack1_length = pack1_file.length;
         pack1_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack1_length = (pack1_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2054,7 +1995,7 @@ void sound_load_mode_bank(void) {
             alloc_free_to_heap(__OSCurrHeap, pack1_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
-    case 1: case 5: case 13:
+    case MD_SEL: case MD_CUSTOMIZE: case MD_PILOTPOINT:
         DVDOpen((const char *)sound_pack_bin_paths.pack2, &pack2_file);
         pack2_length = pack2_file.length;
         pack2_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack2_length = (pack2_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2065,8 +2006,8 @@ void sound_load_mode_bank(void) {
             alloc_free_to_heap(__OSCurrHeap, pack2_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
-    case 4:
-        if (mode_current_submode == 61) break;
+    case MD_TEST:
+        if (mode_current_submode == SMD_TEST_SOUND) break;
         DVDOpen((const char *)sound_pack_bin_paths.pack3, &mode4_pack3_file);
         mode4_pack3_length = mode4_pack3_file.length;
         mode4_pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode4_pack3_length = (mode4_pack3_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2077,7 +2018,7 @@ void sound_load_mode_bank(void) {
             alloc_free_to_heap(__OSCurrHeap, mode4_pack3_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
-    case 14: case 16:
+    case MD_WINNING: case MD_INTERVIEW:
         DVDOpen((const char *)sound_pack_bin_paths.pack3, &pack3_file);
         pack3_length = pack3_file.length;
         pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack3_length = (pack3_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
@@ -2094,24 +2035,24 @@ void sound_load_mode_bank(void) {
 
 void sound_unload_mode_bank(void) {
     switch (mode_current) {
-    case 2:
-    case 8:
-    case 9:
-    case 12:
+    case MD_GAME:
+    case MD_MOVIE:
+    case MD_STORY:
+    case MD_REPLAY:
         SndFreeBank(1);
         break;
-    case 1:
-    case 5:
-    case 13:
+    case MD_SEL:
+    case MD_CUSTOMIZE:
+    case MD_PILOTPOINT:
         SndFreeBank(SOUND_BANK(2));
         break;
-    case 4:
-        if (mode_current_submode != 0x3D) {
+    case MD_TEST:
+        if (mode_current_submode != SMD_TEST_SOUND) {
             SndFreeBank(SOUND_BANK(3));
         }
         break;
-    case 14:
-    case 16:
+    case MD_WINNING:
+    case MD_INTERVIEW:
         SndFreeBank(SOUND_BANK(3));
         break;
     }
@@ -2192,7 +2133,7 @@ void sound_mode_exit(void) {
         return;
     }
 #endif
-    if (mode_current == 1 && mode_current_submode == 0x10) {
+    if (mode_current == MD_SEL && mode_current_submode == SMD_SEL_MACHINE) {
         return;
     }
 #if VERSION == VERSION_PAL
@@ -2329,21 +2270,19 @@ const s8 sound_fallback_tracks[8] __attribute__((aligned(4))) = {
 };
 void sound_play_course_bgm(u8 course_id) {
     s8 track;
-    /* All guards share the retail epilogue. */
-    if (mode_current == 10 || !S_HANDLES || replay_is_playing() != 0) goto end;
-    S_TRACK = 255;
-    if (course_id > 45) track = -1;
-    else if (sel_secret_course_music || sels_music_0_on) track = 44;
-    else if (sels_music_1_on) track = 43;
-    else track = ((sound_course_tracks)[course_id]);
-    if (track == -1) {
-        if (++S_CYCLE > 5) S_CYCLE = 0;
-        sound_bgm_play(S_HANDLES->bgm, sound_fallback_tracks[S_CYCLE]);
-    } else {
-        sound_bgm_play(S_HANDLES->bgm, track);
+    if (mode_current != MD_TITLE && S_HANDLES && replay_is_playing() == 0) {
+        S_TRACK = 255;
+        if (course_id > 45) track = -1;
+        else if (sel_secret_course_music || sels_music_0_on) track = 44;
+        else if (sels_music_1_on) track = 43;
+        else track = ((sound_course_tracks)[course_id]);
+        if (track == -1) {
+            if (++S_CYCLE > 5) S_CYCLE = 0;
+            sound_bgm_play(S_HANDLES->bgm, sound_fallback_tracks[S_CYCLE]);
+        } else {
+            sound_bgm_play(S_HANDLES->bgm, track);
+        }
     }
-end:
-    return;
 }
 
 
@@ -2473,10 +2412,10 @@ void sound_update_final_lap_bgm(void) {
     s8 track;
     u32 flags;
 
-    if (mode_current != 2 && mode_current != 9) {
+    if (mode_current != MD_GAME && mode_current != MD_STORY) {
         return;
     }
-    if (game_get_submode() != 0x29) {
+    if (game_get_submode() != SMD_GAME_RACE) {
         return;
     }
     game_get_race_state(&info);
@@ -2811,48 +2750,40 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
 
         snd = tab[off + 2];
     }
-    if (snd == 0) {
-        /* fzgx-allow: S1 no sound assigned: join the shared counter-update tail */
-        goto tail;
-    }
-    if (sound_wall_hits[id].hit_count != 0) {
-        /* fzgx-allow: S1 already counting: join the shared counter-update tail */
-        goto tail;
-    }
-    if (car_get_flags(id) & (0x800
+    if (snd != 0 && sound_wall_hits[id].hit_count == 0) {
+        if (car_get_flags(id) & (0x800
 #if VERSION != VERSION_JPN
-                          | 0x80
+                              | 0x80
 #endif
-                          )) {
-        return;
-    }
-    SndSendControlChange(1, 0x10, 0xB0270000, snd);
+                              )) {
+            return;
+        }
+        SndSendControlChange(1, 0x10, 0xB0270000, snd);
 
-    {
-        f32 scale = 0.25f;
-        strength = sound_wall_hit_clamp(power * scale, 1.0f, 0.0f);
+        {
+            f32 scale = 0.25f;
+            strength = sound_wall_hit_clamp(power * scale, 1.0f, 0.0f);
+        }
+
+        if (strength < 0.125f) {
+            if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                SndSendCommand(0xA9090000);
+            }
+        } else if (strength < 0.400000006f) {
+            if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                SndSendCommand(0xA9090200);
+            }
+        } else if (strength < 0.75f) {
+            if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                SndSendCommand(0xA9090500);
+            }
+        } else {
+            if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                SndSendCommand(0xA9090600);
+            }
+        }
     }
 
-    if (strength < 0.125f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090000);
-        }
-    } else if (strength < 0.400000006f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090200);
-        }
-    } else if (strength < 0.75f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090500);
-        }
-    } else {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090600);
-        }
-    }
-
-tail:
-    /* shared tail reached from three exits */
     sound_wall_hits[id].hit_count++;
     sound_wall_hits[id].idle_frames = 0;
     if (sound_wall_hits[id].hit_count > 6) {
@@ -2895,7 +2826,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
                     brake_pad_count++;
                 }
                 f = car_get_speed(id);
-                if (((pad_new_requests[i] >> 3) & 1) && f > 100.0f && game_get_submode() != 0x28) {
+                if (((pad_new_requests[i] >> 3) & 1) && f > 100.0f && game_get_submode() != SMD_GAME_RACE_START) {
                     SndSendControlChange(1, 0x10, 0xB0270000, tbl[i].se_volume);
                     if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                         SndSendCommand(0xA9091500);

@@ -36,6 +36,17 @@ void custom_memcard_load_process(void);
 void custom_memcard_list_load_init(void);
 void custom_memcard_list_load_process(void);
 
+/* States, named by custom_memcard_state_names. */
+enum {
+    CUSTOM_MEMCARD_GAME_INIT,
+    CUSTOM_MEMCARD_GAME_PROCESS,
+    CUSTOM_MEMCARD_SAVE_INIT,
+    CUSTOM_MEMCARD_SAVE_PROCESS,
+    CUSTOM_MEMCARD_LOAD_INIT,
+    CUSTOM_MEMCARD_LOAD_PROCESS,
+    CUSTOM_MEMCARD_LIST_LOAD_INIT,
+    CUSTOM_MEMCARD_LIST_LOAD_PROCESS,
+};
 void (*custom_memcard_state_funcs[8])(void) __attribute__((aligned(8))) = {
     custom_memcard_game_init,
     custom_memcard_game_process,
@@ -129,7 +140,7 @@ void custom_memcard_request_save(void *data, s32 slot) {
     custom_memcard_last_slot = slot;
 
     if (previous == -1) {
-        custom_memcard_next_state = 2;
+        custom_memcard_next_state = CUSTOM_MEMCARD_SAVE_INIT;
     }
 }
 
@@ -145,7 +156,7 @@ void custom_memcard_request_load(void *data, s32 slot) {
     if (state != -1) {
         return;
     }
-    custom_memcard_next_state = 4;
+    custom_memcard_next_state = CUSTOM_MEMCARD_LOAD_INIT;
 }
 
 void custom_memcard_request_game_save(void) {
@@ -153,7 +164,7 @@ void custom_memcard_request_game_save(void) {
     if (status != -1) {
         return;
     }
-    custom_memcard_next_state = 0;
+    custom_memcard_next_state = CUSTOM_MEMCARD_GAME_INIT;
     custom_memcard_slot = 0;
     custom_memcard_last_slot = 0;
 }
@@ -167,7 +178,7 @@ void custom_memcard_game_init(void) {
         custom_memcard_state = -1;
     } else {
         memcard_init_game_save();
-        custom_memcard_next_state = 1;
+        custom_memcard_next_state = CUSTOM_MEMCARD_GAME_PROCESS;
         s_cm_flag_30 = 0;
     }
 }
@@ -202,7 +213,7 @@ void custom_memcard_save_init(void) {
         request.comment = custom_memcard_comment;
         sprintf(custom_memcard_comment, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
         memcard_start_request(0, custom_memcard_slot, &request);
-        custom_memcard_next_state = 3;
+        custom_memcard_next_state = CUSTOM_MEMCARD_SAVE_PROCESS;
     }
 }
 
@@ -248,7 +259,7 @@ void custom_memcard_load_init(void) {
         request.buffer = custom_memcard_work_buffer;
         request.comment = 0;
         memcard_start_request(2, custom_memcard_slot, &request);
-        custom_memcard_next_state = 5;
+        custom_memcard_next_state = CUSTOM_MEMCARD_LOAD_PROCESS;
     }
 }
 
@@ -289,7 +300,7 @@ void custom_memcard_list_load_init(void) {
         request.file_type = 3;
         request.buffer = custom_memcard_entries;
         memcard_start_request(4, custom_memcard_slot, &request);
-        custom_memcard_next_state = 7;
+        custom_memcard_next_state = CUSTOM_MEMCARD_LIST_LOAD_PROCESS;
     }
 }
 

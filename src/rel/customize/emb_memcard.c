@@ -30,6 +30,15 @@ u8 **emb_memcard_canvases;
 /* Unknown retail object: .bss 0x7EDA4..0x7EDC0, 0x1C bytes after the card work area that no code in this TU reads. */
 u8 emb_memcard_unused_28_bytes[0x1C];
 
+/* States, named by emb_memcard_state_names. */
+enum {
+    EMB_MEMCARD_WAIT,
+    EMB_MEMCARD_ACTION_INIT,
+    EMB_MEMCARD_SAVE_PROC,
+    EMB_MEMCARD_LOAD_PROC,
+    EMB_MEMCARD_DEL_PROC,
+    EMB_MEMCARD_FINISH,
+};
 void (*emb_memcard_state_funcs[6])(void) = {
     emb_memcard_state_wait, emb_memcard_state_action_init, emb_memcard_state_save_proc, emb_memcard_state_load_proc, emb_memcard_state_del_proc, emb_memcard_state_finish,
 };
@@ -50,7 +59,7 @@ void emb_memcard_init_save(void) {
     memcard_init_file_menu(&emb_memcard_menu);
     emb_memcard_menu.flags |= 0x10;
     emb_memcard_menu.options = 9;
-    emb_memcard_next_state = 0;
+    emb_memcard_next_state = EMB_MEMCARD_WAIT;
     emb_memcard_canvas_index = emblem_maker_get_canvas_index() & 0xff;
     emb_memcard_canvases = emblem_maker_canvases;
 }
@@ -64,7 +73,7 @@ void emb_memcard_init_load(void) {
 #else
     emb_memcard_menu.options = 10;
 #endif
-    emb_memcard_next_state = 0;
+    emb_memcard_next_state = EMB_MEMCARD_WAIT;
     emb_memcard_canvas_index = emblem_maker_get_canvas_index() & 0xff;
     emb_memcard_canvases = emblem_maker_canvases;
 }
@@ -117,7 +126,7 @@ void emb_memcard_draw(void) {
     if (memcard_get_busy_slots() != 0) {
         return;
     }
-    if (emb_memcard_state == 5 || emb_memcard_state == 2 || emb_memcard_state == 3 || emb_memcard_state == 4) {
+    if (emb_memcard_state == EMB_MEMCARD_FINISH || emb_memcard_state == EMB_MEMCARD_SAVE_PROC || emb_memcard_state == EMB_MEMCARD_LOAD_PROC || emb_memcard_state == EMB_MEMCARD_DEL_PROC) {
         return;
     }
     memcard_draw_file_menu(&emb_memcard_menu);
@@ -129,7 +138,7 @@ void emb_memcard_state_wait(void) {
     emb_memcard_done = 0;
     result = (s8)memcard_update_file_menu(&emb_memcard_menu);
     if (result == 0) {
-        emb_memcard_next_state = 1;
+        emb_memcard_next_state = EMB_MEMCARD_ACTION_INIT;
     } else if (result == 1) {
         emb_memcard_done = 1;
     }
@@ -143,11 +152,11 @@ void emb_memcard_state_action_init(void) {
         emb_memcard_menu.buffer = emb_memcard_canvases[emb_memcard_canvas_index];
         emb_memcard_menu.size = 0x2000;
         emb_memcard_menu.file_type = 4;
-        emb_memcard_next_state = 2;
+        emb_memcard_next_state = EMB_MEMCARD_SAVE_PROC;
     } else if (action == 2) {
-        emb_memcard_next_state = 3;
+        emb_memcard_next_state = EMB_MEMCARD_LOAD_PROC;
     } else if (action == 8) {
-        emb_memcard_next_state = 4;
+        emb_memcard_next_state = EMB_MEMCARD_DEL_PROC;
     }
     memcard_start_file_action(&emb_memcard_menu);
 }
@@ -157,7 +166,7 @@ void emb_memcard_state_save_proc(void) {
         if (memcard_has_succeeded() == 0) {
             OSReport("result_code: %d\n", memcard_get_result());
         }
-        emb_memcard_next_state = 5;
+        emb_memcard_next_state = EMB_MEMCARD_FINISH;
     }
 }
 
@@ -170,7 +179,7 @@ void emb_memcard_state_load_proc(void) {
         work->buffer = 0;
         work->size = 0;
     }
-    emb_memcard_next_state = 5;
+    emb_memcard_next_state = EMB_MEMCARD_FINISH;
 }
 
 void emb_memcard_state_del_proc(void) {
@@ -184,7 +193,7 @@ void emb_memcard_state_del_proc(void) {
             work->buffer = 0;
             work->size = 0;
         }
-        emb_memcard_next_state = 0;
+        emb_memcard_next_state = EMB_MEMCARD_WAIT;
     }
 }
 

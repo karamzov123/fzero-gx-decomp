@@ -918,14 +918,14 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
     layerTexture = av_material_state.layerTexture;
     count = 0;
     source = 4;
-    while (remaining > 0) {
+    for (; remaining > 0; remaining--) {
         texture = &textures[*index];
         flags = texture->flags;
         kind = flags & 0x50A003;
         *layerFlags = kind;
         if (*layerTexture != *index || (texture->flags & 0x10000)) {
             if (texture->object == 0) {
-                goto next; /* a layer without a texture object is not counted */
+                continue; /* a layer without a texture object is not counted */
             }
             gx_cache_load_tex_obj(texture->object, tev->map);
             *layerTexture = *index;
@@ -972,8 +972,6 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
         input->alpha = AV_ALPHA_PREVIOUS;
         source++;
         tev->map++;
-    next:
-        remaining--;
     }
     *layerFlags = -1;
     return count;

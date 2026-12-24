@@ -6,6 +6,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "font.h"
+#include "game/language.h"
 
 
 typedef struct {
@@ -208,14 +209,14 @@ void color_picker_use_custom_color(void) {
 #if VERSION == VERSION_PAL
 /* The letters of the green and blue sliders: PAL shows them in the menu's language. */
 static inline u8 green_label(void) {
-    if (main_language == 2 || main_language == 3 || main_language == 4) {
+    if (main_language == LANGUAGE_FRENCH || main_language == LANGUAGE_SPANISH || main_language == LANGUAGE_ITALIAN) {
         return 'V';
     }
     return 'G';
 }
 
 static inline u8 blue_label(void) {
-    if (main_language == 3) {
+    if (main_language == LANGUAGE_SPANISH) {
         return 'A';
     }
     return 'B';

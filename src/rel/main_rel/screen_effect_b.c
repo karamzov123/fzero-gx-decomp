@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/fog_channel.h"
+#include "game/mode.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "msl/string.h"
@@ -681,7 +682,7 @@ void stage_draw_course_map(void) {
     u32 i;
     s8 camera_mode;
 
-    if ((mode_current == 2 || mode_current == 9) && stage_course_map_model != 0) {
+    if ((mode_current == MD_GAME || mode_current == MD_STORY) && stage_course_map_model != 0) {
         view_count = 0;
         camera_mode = camera_get_mode();
         if (camera_mode == 0) {
@@ -1599,7 +1600,7 @@ static inline void stage_draw_select_models(void) {
 
     for (i = 0; i < stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
-        if (mode_current == 5) {
+        if (mode_current == MD_CUSTOMIZE) {
             if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
                 objput_set_mul_color(0.9960784316062927f, 0.800000011920929f, 0.9411764740943909f, 0.8999999761581421f);
                 objput_draw_model_immediate(model);

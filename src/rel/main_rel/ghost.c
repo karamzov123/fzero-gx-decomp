@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
@@ -39,6 +40,7 @@
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "game/language.h"
 
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
@@ -742,11 +744,11 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     mode = mode_current;
     ghost_ms_after_goal = 0;
     ghost_cleared_on_load = 0;
-    if ((mode != 9 || ghost_story_index == -1) && race_type != 2 && race_type != 10) {
+    if ((mode != MD_STORY || ghost_story_index == -1) && race_type != 2 && race_type != 10) {
         ghost_active = 0;
         return;
     }
-    if (mode == 9) {
+    if (mode == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     ghost_course[0] = course;
@@ -815,7 +817,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     ghost_race_setup_mode = 1;
     ghost_cleared_on_load_and_free = 0;
     ghost_shown = 1;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
     ghost_run_failed = 1;
@@ -830,7 +832,7 @@ void GhostCalc(void) {
     s32 next;
     if ((s32)ghost_active == 0) return;
     if (fade_is_active() != 0) return;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     next = ghost_next_state;
@@ -841,7 +843,7 @@ void GhostCalc(void) {
     if (ghost_state_id >= 0) {
         ghost_calc_state_funcs[ghost_state_id]();
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
 }
@@ -857,7 +859,7 @@ void GhostDisp(void) {
         return;
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         value = ((u32)OSSetCurrentHeap(game_get_race_heap()));
         ghost_old_heap = value;
     }
@@ -866,7 +868,7 @@ void GhostDisp(void) {
         ghost_disp_state_funcs[ghost_state_id]();
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
 }
@@ -895,7 +897,7 @@ void ghost_free(void) {
     if (ghost_active == 0) {
         return;
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     ghost_active = 0;
@@ -957,7 +959,7 @@ void ghost_free(void) {
     ghost_cleared_on_load_and_free = 0;
     ghost_too_big_to_save = 0;
     ghost_staff_course[0] = 0xFF;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
     event_set_manager(ghost_calc_event_manager);
@@ -1030,14 +1032,14 @@ void ghost_setup_race(s32 is_replay) {
     MachineRecord *p;
 
     if (ghost_active != 0) {
-        if (mode_current == 9) {
+        if (mode_current == MD_STORY) {
             ghost_old_heap = OSSetCurrentHeap(game_get_race_heap());
         }
         ghost_ms_after_goal = 0;
         ghost_too_big_to_save = 0;
         mem_util_set(ghost_playback_frames, 0, 10);
         mem_util_set(ghost_positions, 0, 0x3C);
-        if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != 9) {
+        if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != MD_STORY) {
             rec = game_get_goal_record(0, &max_speed, &destroy_count);
             slot = ghost_count;
             time = rec->sec * 1000 + rec->min * 60000 + rec->ms;
@@ -1209,11 +1211,11 @@ void ghost_setup_race(s32 is_replay) {
                 av_file_change_dir("..");
                 ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "ghost.c", GHOST_LINE(1268));
                 if (ghost_count <= 1) {
-                    ghost_cars[i]->lod = 0;
+                    ghost_cars[i]->lod = CARLOD_HI;
                 } else if (ghost_count <= 3) {
-                    ghost_cars[i]->lod = 1;
+                    ghost_cars[i]->lod = CARLOD_MHI;
                 } else {
-                    ghost_cars[i]->lod = 2;
+                    ghost_cars[i]->lod = CARLOD_MLOW;
                 }
                 ghost_cars[i]->parts = ghost_parts_cars[i];
                 ghost_cars[i]->flags = 0x4000000;
@@ -1227,22 +1229,22 @@ void ghost_setup_race(s32 is_replay) {
                 sprintf(carobj, "carobj[%d]\n", i);
                 car_init_load_entry(ghost_car_numbers[i], &ghost_car_load_entry);
                 if (ghost_count <= 1) {
-                    ghost_cars[i]->lod = 0;
+                    ghost_cars[i]->lod = CARLOD_HI;
                     car_init_load_entry_p(ghost_car_numbers[i], &ghost_car_load_entry);
                     ghost_car_load_entry.lod_mask = 1;
                 } else if (ghost_count <= 3) {
-                    ghost_cars[i]->lod = 1;
+                    ghost_cars[i]->lod = CARLOD_MHI;
                     car_init_load_entry_e(ghost_car_numbers[i], &ghost_car_load_entry);
                     ghost_car_load_entry.lod_mask = 2;
                 } else {
-                    ghost_cars[i]->lod = 2;
+                    ghost_cars[i]->lod = CARLOD_MLOW;
                     car_init_load_entry_p(ghost_car_numbers[i], &ghost_car_load_entry);
                     ghost_car_load_entry.lod_mask = 4;
                 }
                 ghost_car_load_entry.index = i;
                 DCFlushRange(ghost_cars[i], 0x460);
                 car_get_file_name(ghost_car_load_entry.car, name, 0);
-                if (ghost_cars[i]->lod == 1) {
+                if (ghost_cars[i]->lod == CARLOD_MHI) {
                     sprintf(path, "vehicle/%s_e.arc.lz", name);
                 } else {
                     sprintf(path, "vehicle/%s_p.arc.lz", name);
@@ -1272,7 +1274,7 @@ void ghost_setup_race(s32 is_replay) {
         }
         ghost_next_state = 0;
         ghost_state_id = 0;
-        if (mode_current == 9) {
+        if (mode_current == MD_STORY) {
             OSSetCurrentHeap(ghost_old_heap);
         }
     }
@@ -1917,7 +1919,7 @@ void ghost_update_select_menu(void)
     font_set_spacing(-2.0f, 0.0f);
     font_set_z(0.0201f);
 #if VERSION != VERSION_JPN
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_enable_flags(0x80000000);
         font_set_space_scale(0.5f);
         font_set_spacing(0.0f, 0.0f);
@@ -1933,7 +1935,7 @@ void ghost_update_select_menu(void)
                     sels_find_cup_course(race_select.course, &courseA, &courseB);
                     staff_index = courseB + (courseA - 1) * 6;
 #if VERSION != VERSION_JPN
-                    if (main_language != 5) font_set_spacing(0.0f, 0.0f);
+                    if (main_language != LANGUAGE_JAPANESE) font_set_spacing(0.0f, 0.0f);
 #endif
                     if (ghost_is_selected(0) != 0) {
                         font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -1969,7 +1971,7 @@ void ghost_update_select_menu(void)
                     row += 35;
                 } else {
 #if VERSION != VERSION_JPN
-                    if (main_language != 5) font_set_spacing(0.0f, 0.0f);
+                    if (main_language != LANGUAGE_JAPANESE) font_set_spacing(0.0f, 0.0f);
 #endif
                     matches = 0;
                     for (index = 0; index < 127; index++) {
@@ -2576,7 +2578,7 @@ void ghost_disp_race(void) {
         }
     }
 
-    if (ghost_shown != 0 && (mode_current == 2 || mode_current == 9)) {
+    if (ghost_shown != 0 && (mode_current == MD_GAME || mode_current == MD_STORY)) {
         if (ghost_ms_after_goal != 0) {
             ghost_time_diff = ghost_ms_after_goal + best;
             if (game_is_paused2() == 0) {
@@ -2982,7 +2984,7 @@ for (; i < 5; i++) {
 mem_util_set(cursor.slot, 0, 0x30);
 cursor.slot += 0x30;
 }
-if (mode_current == 9) {
+if (mode_current == MD_STORY) {
 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
 goal_record = game_get_goal_record(0, &speed, &destroy_count);
 ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
@@ -3295,7 +3297,7 @@ void ghost_disp_save_start(void) {
         ghost_clear_list(1);
         ghost_file_menu.card = 0;
         ghost_state_id = 0xC;
-        if (mode_current != 2) {
+        if (mode_current != MD_GAME) {
             bitmap_create_heap(2);
             bitmap_cache_open(2, 0);
         }
@@ -4425,7 +4427,7 @@ void ghost_decode_file(void) {
     char msg[0x100];
     char msg2[0x100];
 
-    idx = (mode_current == 9) ? 0 : ghost_count - 1;
+    idx = (mode_current == MD_STORY) ? 0 : ghost_count - 1;
     src = ((u8 *)ghost_file_buffer);
     mem_util_copy(((GhostHeader *)ghost_records[idx]), src, 0x28);
     buf = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, (const char *)((((char *)"ghost.c"))), GHOST_LINE(0x106E)));
@@ -5113,7 +5115,7 @@ u32 result;
 GhostHeader *cur;
 u32 goal_ms;
 u32 ghost_ms;
-if (mode_current == 9) {
+if (mode_current == MD_STORY) {
 if (ghost_story_index >= 0) {
 rec = game_get_goal_record(0, &a, &b);
 cur = (GhostHeader *)ghost_records[0];
@@ -5544,7 +5546,7 @@ void StoryGhostStartDisp(void) {
     f32 lab_t4;
     f32 lab_t4_;
 
-    if (mode_current == 9 && ghost_story_index != -1) {
+    if (mode_current == MD_STORY && ghost_story_index != -1) {
         lab_t4_ = 0.0f;
         spline_squad_eval((void *)(&quat), (u32)(ghostFrameNum), lab_t4_, (f32 *)(ghost_frame_times[0]), (void *)(ghost_quats[0]));
         lab_t4 = 0.0f;

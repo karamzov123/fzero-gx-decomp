@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/machine_parameters.h"
+#include "rel/customize/customize_types.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/render_view.h"
@@ -30,46 +31,18 @@
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "game/language.h"
+#include "game/car_id.h"
 
 extern RenderView customize_render_views[4];
-typedef struct {
-    s16 count;
-    s16 items[26];
-} CustomizeChoices;
-/* the part selection panel */
-typedef struct {
-    MachinePart parts[3];
-    s16 category;
-    s16 variants[3];
-    CustomizeChoices choices[3];
-    s16 index;
-    s16 scroll;
-    s16 sel[3];
-    s16 channel;
-    s16 car;
-} CustomizePanel;
 extern CustomizePanel customize_panel;
 extern MachineRecord customize_garage[4];
 extern s16 customize_shop_top_choice;
 extern u32 customize_parts_lod_shift;
 extern MachineParts customize_garage_part_models[4];
-/* the 7x7 machine select grid */
-typedef struct {
-    s16 id;
-    u16 pad_2;
-    u32 flags;
-} CustomizeGridCell;
 extern CustomizeGridCell customize_car_map_cells[7][7];
 extern s16 customize_shop_part_count;
 extern CustomizeStockParts customize_part_models;
-/* an entry of the other shop list, filled by game_progress_get_item */
-typedef struct {
-    s16 id;
-    s16 kind;
-    s16 cost;
-    s16 content_id;
-    s16 ghost_course_id;
-} CustomizeShopItem;
 extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern s16 customize_garage_anim_counter;
@@ -583,7 +556,7 @@ extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s3
 #define TOOLKIT_B_NAME_X 446.0f
 #define TOOLKIT_B_LABEL_X 390.0f
 #define TOOLKIT_B_LABEL_SCALE 0.40625f
-#define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == 5 ? 0 : language))
+#define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("%s %4dkg\n", customize_get_message(TOOLKIT_B_MSG(0x20), language), (level)); \
     sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, callback)
@@ -592,7 +565,7 @@ extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s3
 #define TOOLKIT_B_NAME_X 441.0f
 #define TOOLKIT_B_LABEL_X 395.0f
 #define TOOLKIT_B_LABEL_SCALE 0.48749998f
-#define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), 0))
+#define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), LANGUAGE_ENGLISH))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("Weight %4dkg\n", (level)); \
     sels_disp_weight_class(100.0f, 13.0f, alpha, (level), 300, 381, 2, callback)
@@ -615,7 +588,7 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
 
     language = customize_state.language;
 #if VERSION != VERSION_JPN
-    if (customize_state.language == 5)
+    if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
     {
         font_reset();
@@ -789,7 +762,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
     language = customize_state.language;
     if (id == -1) {
 #if VERSION != VERSION_JPN
-        if (customize_state.language == 5)
+        if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
             font_reset();
@@ -822,7 +795,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         };
 
 #if VERSION != VERSION_JPN
-        if (customize_state.language == 5)
+        if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
             font_reset();
@@ -1074,9 +1047,9 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_scale(0.6666667f, 0.6666667f);
 #if VERSION == VERSION_JPN
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             font_set_scale(0.46666667f, 0.6666667f);
@@ -1087,10 +1060,10 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_scale(0.60784316f, 0.60784316f);
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.60784316f, 0.60784316f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_spacing(-3.0f, 0.0f);
             font_set_space_scale(0.5f);
@@ -1181,16 +1154,16 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_align(9);
         font_set_scale(0.6666667f, 0.6666667f);
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
 #if VERSION == VERSION_PAL
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case LANGUAGE_ENGLISH:
+        case LANGUAGE_GERMAN:
+        case LANGUAGE_FRENCH:
+        case LANGUAGE_SPANISH:
+        case LANGUAGE_ITALIAN:
 #else
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
 #endif
             font_set_space_scale(0.5f);
@@ -1856,10 +1829,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     font_set_pos(x + 98, y - 82);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 98, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 92, y - 82);
         break;
     default:
@@ -1869,10 +1842,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 98, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 92, y - 82);
         break;
     }
@@ -1883,27 +1856,27 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #if VERSION == VERSION_PAL
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 1:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 2:
         font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
-                   customize_get_message(TOOLKIT_B_MSG_BOOSTER, language == 5 ? 0 : language));
+                   customize_get_message(TOOLKIT_B_MSG_BOOSTER, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     }
 #else
     font_printf("%s", customize_get_message(TOOLKIT_B_MSG(33), language));
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        font_printf("(%s)", customize_get_message(26, 0));
+        font_printf("(%s)", customize_get_message(26, LANGUAGE_ENGLISH));
         break;
     case 1:
-        font_printf("(%s)", customize_get_message(28, 0));
+        font_printf("(%s)", customize_get_message(28, LANGUAGE_ENGLISH));
         break;
     case 2:
-        font_printf("(%s)", customize_get_message(TOOLKIT_B_MSG_BOOSTER, 0));
+        font_printf("(%s)", customize_get_message(TOOLKIT_B_MSG_BOOSTER, LANGUAGE_ENGLISH));
         break;
     }
 #endif
@@ -1913,10 +1886,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 207, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 227, y - 82);
         break;
     }
@@ -2372,25 +2345,25 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         font_set_scale(0.5416667f, 0.5416667f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.5416667f, 0.5416667f);
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case LANGUAGE_ENGLISH:
+        case LANGUAGE_GERMAN:
+        case LANGUAGE_FRENCH:
+        case LANGUAGE_SPANISH:
+        case LANGUAGE_ITALIAN:
         default:
             font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_scale(0.5416667f, 0.5416667f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
@@ -2404,11 +2377,11 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             font_set_alpha(0.2f);
         }
         switch (customize_state.language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             break;
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
         }
         TOOLKIT_B_PRINT(customize_get_message(labels[i], language), 99.0f);
@@ -2427,18 +2400,18 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             font_set_alpha(0.2f);
         }
         switch (customize_state.language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             break;
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
         }
         if (i == 3) {
             s16 machine = customize_panel.car;
 
             switch (customize_state.language) {
-            case 5:
+            case LANGUAGE_JAPANESE:
                 font_printf("%s\n", rob_chara_names_japanese[sels_get_car_chara_id(machine)]);
                 break;
             default:
@@ -2517,21 +2490,21 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_pos(216.0f, 127.0f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_pos(216.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_pos(197.0f, 127.0f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_pos(216.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_pos(197.0f, 127.0f);
             break;
         }
@@ -2550,21 +2523,21 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_pos(269.0f, 127.0f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_pos(269.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_pos(250.0f, 127.0f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_pos(269.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_pos(250.0f, 127.0f);
             break;
         }
@@ -2746,7 +2719,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     SprToBuf(&pkt);
     }
 
-    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 37.0f * scale;
@@ -2763,7 +2736,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
     SprToBuf(&pkt);
 
-    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 26.0f * scale;
@@ -2780,7 +2753,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
     SprToBuf(&pkt);
 
-    if (mode_current_submode != 93) {
+    if (mode_current_submode != SMD_CUST_MEMCARD_SAVE) {
         font_reset();
         font_set_type(9);
         font_set_align(1);
@@ -3328,10 +3301,10 @@ void CD_ColChgDisp(void) {
     font_set_pos(214.0f, 128.0f);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(214.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_pos(194.0f, 128.0f);
         break;
@@ -3339,10 +3312,10 @@ void CD_ColChgDisp(void) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(214.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(194.0f, 128.0f);
         break;
     }
@@ -3361,10 +3334,10 @@ void CD_ColChgDisp(void) {
     font_set_pos(269.0f, 128.0f);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(269.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_pos(249.0f, 128.0f);
         break;
@@ -3372,10 +3345,10 @@ void CD_ColChgDisp(void) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(269.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(249.0f, 128.0f);
         break;
     }
@@ -4312,10 +4285,10 @@ void CD_ShopTopDisp(void) {
 #else
         switch (customize_state.language) {
         default:
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.5f, 0.5f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_space_scale(0.5f);
             font_set_spacing(-2.0f, 0.0f);
             font_set_scale(0.4862745f, 0.6117647f);
@@ -4495,7 +4468,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     SprToBuf(&pkt);
 
 #if VERSION != VERSION_JPN
-    if (customize_state.language == 5)
+    if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
     {
         font_reset();
@@ -4576,7 +4549,7 @@ void CustomizeMemcardDisp(void) {
     /* "Accessing the Memory Card." */
     sels_disp_message_bar_full("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
 #else
-    if (main_language == 0) {
+    if (main_language == LANGUAGE_ENGLISH) {
         busy_slots = memcard_get_busy_slots();
         if (busy_slots & 1) {
             sprintf(text, "%s %s", customize_get_message(52, main_language), customize_get_message(53, main_language));

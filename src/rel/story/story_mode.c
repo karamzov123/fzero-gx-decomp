@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/story/story_trigger.h"
 #include "game/race_state.h"
 #include "game/game_progress.h"
 #include "game/pad_state.h"
@@ -38,17 +39,8 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 #include "rel/main_rel/mode_api.h"
+#include "game/car_id.h"
 
-/* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
-typedef struct StoryTrigger {
-    u16 type;
-    u16 opcode;
-    intptr_t first_operand;
-    intptr_t second_operand;
-    s32 third_operand;
-    intptr_t fourth_operand;
-    f32 float_operand;
-} StoryTrigger;
 
 /* one chapter of the story mode (0x84 bytes, .rodata 0) */
 /* the Japanese version has no translated texts */
@@ -90,14 +82,6 @@ typedef struct StoryContext {
     s16 difficulty;
     u32 unused_word;
 } StoryContext;
-
-/* one entry of the submode table: name, then the init, main and exit functions */
-typedef struct StoryModeEntry {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} StoryModeEntry;
 
 typedef struct Vec {
     f32 x, y, z;
@@ -4425,7 +4409,7 @@ u32 story_mode_unused_5820_bytes[0x5AF];
 void _prolog(void) {
     story_mode_progress = &story_progress;
     story_mode_chapter = &story_mode_chapters[story_mode_progress->chapter];
-    story_mode_progress->car = 6;
+    story_mode_progress->car = CAR_BFALCON;
     debug_text_clear();
     story_mode_main_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(333, 333, 313));
     story_mode_draw_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(334, 334, 314));
@@ -4434,24 +4418,24 @@ void _prolog(void) {
     story_mode_first_race_start = 1;
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
-    if (mode_prev == 1 && story_mode_progress->return_submode == 0x86) {
+    if (mode_prev == MD_SEL && story_mode_progress->return_submode == SMD_STORY_START) {
         story_progress.save_state = 0;
     }
-    if (mode_prev == 8 && story_mode_progress->chapter == 0) {
+    if (mode_prev == MD_MOVIE && story_mode_progress->chapter == 0) {
         game_progress_set_chapter_cleared(0, 0);
     }
-    if (mode_prev == 8 && story_mode_progress->return_submode == 0x89) {
+    if (mode_prev == MD_MOVIE && story_mode_progress->return_submode == SMD_STORY_MISSION) {
         if (movie_display.skipped & 2) {
-            mode_next_submode = 0x87;
+            mode_next_submode = SMD_STORY_SEL_SCN;
         } else {
-            mode_next_submode = 0x89;
+            mode_next_submode = SMD_STORY_MISSION;
         }
     } else {
         mode_next_submode = story_mode_progress->return_submode;
     }
     if (story_seen_chapters == 0xFFFF) {
         story_seen_chapters = game_progress.story[0].chapters_owned;
-        mode_next_submode = 0x86;
+        mode_next_submode = SMD_STORY_START;
     }
     story_mode_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     light_init_buf(story_mode_light_buffer);
@@ -4509,7 +4493,7 @@ void _epilog(void) {
 /* fzgx:end _epilog */
 
 /* fzgx:begin story_mode_submode_init */
-StoryModeEntry story_mode_submode_table[19] = {
+NamedSubmodeEntry story_mode_submode_table[19] = {
     {"SMD_STORY_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_STORY_START", story_mode_start_init, story_mode_start_main, story_mode_start_exit},
     {"SMD_STORY_SEL_SCN", story_mode_sel_scn_init, story_mode_sel_scn_main, story_mode_sel_scn_exit},
@@ -4532,9 +4516,9 @@ StoryModeEntry story_mode_submode_table[19] = {
 };
 
 void story_mode_submode_init(void) {
-    StoryModeEntry *entry = story_mode_submode_table;
+    NamedSubmodeEntry *entry = story_mode_submode_table;
 
-    entry += mode_current_submode - 133;
+    entry += mode_current_submode - SMD_STORY_TOP;
 
     rel_loader_submode_main = entry->main;
     rel_loader_submode_exit = entry->exit;
@@ -4548,7 +4532,7 @@ void story_mode_start_init(void) {
     fade_clear_active();
     screen_fade_set_alpha(0.0f);
     story_mode_progress->chapter = 0;
-    story_mode_progress->car = 6;
+    story_mode_progress->car = CAR_BFALCON;
     story_mode_progress->difficulty = 0;
     story_mode_progress->rival_car = -1;
     story_mode_progress->show_rank_tags = 0;
@@ -4569,7 +4553,7 @@ void story_mode_start_init(void) {
 
 /* fzgx:begin story_mode_start_main */
 void story_mode_start_main(void) {
-    mode_next_submode = 135;
+    mode_next_submode = SMD_STORY_SEL_SCN;
 }
 /* fzgx:end story_mode_start_main */
 
@@ -4591,8 +4575,8 @@ void story_mode_sel_scn_init(void) {
     bitmap_load(0xBA);
     bitmap_load(0x9A);
     bitmap_load(0x9B);
-    scene_models_load(1);
-    scene_models_load(6);
+    scene_models_load(SCENE_MODELS_SEL);
+    scene_models_load(SCENE_MODELS_STORY);
     load_free_all_slots();
     load_queue_reset_aram_cursor();
     {
@@ -4614,8 +4598,8 @@ void story_mode_sel_scn_init(void) {
         bitmap_preload(0xBA);
         bitmap_preload(0x9A);
         bitmap_preload(0x9B);
-        scene_models_preload(1);
-        scene_models_preload(6);
+        scene_models_preload(SCENE_MODELS_SEL);
+        scene_models_preload(SCENE_MODELS_STORY);
         if (story_mode_stream_buffer != -1) {
             load_queue_reset_stream_buffer();
             load_queue_call(story_mode_free_stream_buffer, &story_mode_stream_buffer);
@@ -4688,10 +4672,10 @@ void story_mode_sel_scn_main(void) {
     if (story_mode_wait_timer == 1) {
         switch (story_mode_select_step) {
         case 4:
-            mode_next = 1;
+            mode_next = MD_SEL;
             break;
         case 3:
-            mode_next_submode = 0x88;
+            mode_next_submode = SMD_STORY_OPENING;
             break;
         }
     } else if (story_mode_wait_timer == 0) {
@@ -4793,8 +4777,8 @@ void story_mode_sel_scn_exit(void) {
     s32 n;
     u32 index;
 
-    scene_models_free(6);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_STORY);
+    scene_models_free(SCENE_MODELS_SEL);
     bitmap_free(100);
     bitmap_free(155);
     bitmap_free(154);
@@ -4846,10 +4830,10 @@ void story_mode_opening_main(void) {
         if (story_seen_chapters & (0x8000 >> story_mode_progress->chapter)) {
             movie_display.skip_mask |= 1;
         }
-        mode_next = 8;
-        story_mode_progress->return_submode = 137;
+        mode_next = MD_MOVIE;
+        story_mode_progress->return_submode = SMD_STORY_MISSION;
     } else {
-        mode_next_submode = 144;
+        mode_next_submode = SMD_STORY_NEXT;
     }
 }
 /* fzgx:end story_mode_opening_main */
@@ -4888,7 +4872,7 @@ void story_mode_mission_init(void) {
     index = n < 0 ? 0 : (n > 9 ? 9 : n);
     bitmap_load(story_mode_mini_stage_bitmaps[index]);
     load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     sels_init_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage, 7, (u8 *)&story_mode_chapter->course);
     fade_begin(1, 0x1E, story_mode_draw_event_manager);
     load_entry.car = story_mode_progress->car;
@@ -4935,7 +4919,7 @@ void story_mode_mission_main(void) {
         return;
     }
     if (story_mode_wait_timer == 1) {
-        mode_next_submode = story_mode_select_step == 4 ? 0x87 : 0x8A;
+        mode_next_submode = story_mode_select_step == 4 ? SMD_STORY_SEL_SCN : SMD_STORY_CAR_SETTING;
     } else if (story_mode_wait_timer == 0) {
         if (story_mode_mission_scroll_y == -101 && ((pad_buttons[story_mode_progress->port].pressed.buttons >> 8) & 1)) {
             story_mode_wait_timer = 0x20;
@@ -4965,7 +4949,7 @@ void story_mode_mission_exit(void) {
 
     story_mode_wait_for_loads();
     sels_exit_mini_stage(story_mode_draw_event_manager, &story_mode_mini_stage);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
     n = story_mode_chapter->course - 0x24;
     index = n < 0 ? 0 : (n > 9 ? 9 : n);
     bitmap_free(story_mode_mini_stage_bitmaps[index]);
@@ -4986,8 +4970,8 @@ void story_mode_car_setting_init(void) {
 /* fzgx:begin story_mode_car_setting_main */
 void story_mode_car_setting_main(void) {
     race_select.flags = 0x2000000;
-    story_mode_progress->return_submode = 139;
-    mode_next = 1;
+    story_mode_progress->return_submode = SMD_STORY_RACE_START;
+    mode_next = MD_SEL;
 }
 /* fzgx:end story_mode_car_setting_main */
 
@@ -5024,7 +5008,7 @@ void story_mode_race_start_init(void) {
     story_mode_scenario_context.difficulty = story_mode_progress->difficulty;
     Scenario_Init(&story_mode_scenario_context, story_mode_chapter->triggers[0], NULL);
     Scenario_Main(&story_mode_scenario_context);
-    mode_next_submode = 140;
+    mode_next_submode = SMD_STORY_RACE;
 }
 /* fzgx:end story_mode_race_start_init */
 
@@ -5050,14 +5034,14 @@ void story_mode_race_init(void) {
 void story_mode_race_main(void) {
     if (game_run_frame() != 0) {
         switch (game_get_submode()) {
-        case 42:
-            mode_next_submode = 141;
+        case SMD_GAME_RACE_RESULT:
+            mode_next_submode = SMD_STORY_RACE_RESULT;
             break;
-        case 43:
-            mode_next_submode = 149;
+        case SMD_GAME_FAIL_RESULT:
+            mode_next_submode = SMD_STORY_GAMEOVER;
             break;
         default:
-            mode_next_submode = 135;
+            mode_next_submode = SMD_STORY_SEL_SCN;
             break;
         }
     }
@@ -5095,7 +5079,7 @@ void story_mode_race_result_init(void) {
 
 /* fzgx:begin story_mode_race_result_main */
 void story_mode_race_result_main(void) {
-    mode_next_submode = 144;
+    mode_next_submode = SMD_STORY_NEXT;
 }
 /* fzgx:end story_mode_race_result_main */
 
@@ -5136,7 +5120,7 @@ void story_mode_next_init(void) {
             story_progress.save_state = 1;
         }
         game_progress_set_chapter_owned(0, 1);
-        mode_next_submode = 0x92;
+        mode_next_submode = SMD_STORY_MOVIE;
         return;
     }
     first_clear = game_progress_is_chapter_cleared(progress->difficulty, progress->chapter) == 0;
@@ -5210,7 +5194,7 @@ void story_mode_next_main(void) {
         game_prize_message.timer = 120;
     }
     if (game_prize_message.active == 0) {
-        mode_next_submode = 146;
+        mode_next_submode = SMD_STORY_MOVIE;
     }
 }
 /* fzgx:end story_mode_next_main */
@@ -5224,16 +5208,16 @@ void story_mode_next_exit(void) {
 /* fzgx:begin story_mode_movie_init */
 void story_mode_movie_init(void) {
     if (story_mode_progress->chapter == 9) {
-        mode_next_submode = 147;
+        mode_next_submode = SMD_STORY_ENDING;
     } else if (story_mode_chapter->movie[1] != NULL) {
         s8 save_state;
 
         strcpy(movie_script_commands[0], story_mode_chapter->movie[1]);
         strcpy(movie_script_commands[1], "end");
         if (story_mode_progress->chapter == 0 && story_progress.save_state == 1) {
-            story_mode_progress->return_submode = 134;
+            story_mode_progress->return_submode = SMD_STORY_START;
         } else {
-            story_mode_progress->return_submode = 135;
+            story_mode_progress->return_submode = SMD_STORY_SEL_SCN;
         }
         save_state = story_progress.save_state;
         movie_params_init();
@@ -5241,9 +5225,9 @@ void story_mode_movie_init(void) {
         if (save_state != 1 || story_mode_progress->difficulty > 0) {
             movie_display.skip_mask |= 1;
         }
-        mode_next = 8;
+        mode_next = MD_MOVIE;
     } else {
-        mode_next_submode = 135;
+        mode_next_submode = SMD_STORY_SEL_SCN;
     }
 }
 /* fzgx:end story_mode_movie_init */
@@ -5314,8 +5298,8 @@ void story_mode_ending_init(void) {
     if (story_progress.save_state != 1 || story_mode_progress->difficulty > 0) {
         movie_display.skip_mask |= 1;
     }
-    mode_next = 8;
-    story_mode_progress->return_submode = 135;
+    mode_next = MD_MOVIE;
+    story_mode_progress->return_submode = SMD_STORY_SEL_SCN;
 }
 /* fzgx:end story_mode_ending_init */
 
@@ -5333,7 +5317,7 @@ void story_mode_ending_exit(void) {
 
 /* fzgx:begin story_mode_aft_ending_init */
 void story_mode_aft_ending_init(void) {
-    mode_next_submode = 135;
+    mode_next_submode = SMD_STORY_SEL_SCN;
 }
 /* fzgx:end story_mode_aft_ending_init */
 
@@ -5357,7 +5341,7 @@ void story_mode_gameover_init(void) {
 
 /* fzgx:begin story_mode_gameover_main */
 void story_mode_gameover_main(void) {
-    mode_next_submode = 135;
+    mode_next_submode = SMD_STORY_SEL_SCN;
 }
 /* fzgx:end story_mode_gameover_main */
 

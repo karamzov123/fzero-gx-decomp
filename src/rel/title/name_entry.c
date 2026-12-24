@@ -1,4 +1,5 @@
 #include "dolphin/gx/GXStruct.h"
+#include "game/scene_models.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -12,46 +13,10 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "rel/main_rel/task_manager.h"
+#include "game/name_entry.h"
 
 
-/* The work object of the name entry screen (one per screen, allocated in title_name_entry_init). */
-typedef struct {
-    u32 flags; /* flags */
-    TaskManager *main_manager;
-    TaskManager *disp_manager;
-    u8 port;
-    u8 page; /* alphabet index */
-    u8 letter_index; /* index of the next letter */
-    u8 row; /* letter case */
-    s8 dial_speed;
-    u8 dial_angle; /* strip rotation */
-    u16 cursor_x; /* selection x */
-    u8 up_arrow_timer; /* up arrow timer */
-    u8 down_arrow_timer; /* down arrow timer */
-    u8 left_arrow_timer; /* left pulse */
-    u8 right_arrow_timer; /* right pulse */
-    u32 main_task;
-    u32 disp_task;
-    u32 erase_bits;
-    u8 pad_24[0x4];
-    u8 name[0xE];
-    u8 last_char; /* first byte of the eighth letter */
-    u8 last_char_trail;
-    u8 pad_38[0x2];
-    u8 dial_pulse_timer; /* letter pulse ticks */
-    u8 page_count;
-    void *pages; /* NameEntryPage table */
-} NameEntryWork;
 
-/* One character page: cursor, character count, the three letter cases and the page title. */
-typedef struct NameEntryPage {
-    u16 cursor;
-    u16 count;
-    const char *row0;
-    const char *row1;
-    const char *row2;
-    const char *label;
-} NameEntryPage;
 
 
 #include "game/mode.h"
@@ -61,6 +26,7 @@ typedef struct NameEntryPage {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "font_color.h"
+#include "game/language.h"
 
 
 extern TaskNode *event_finish_current(void);
@@ -230,17 +196,6 @@ u8 title_name_entry_resume_requested;
 
 /* fzgx:begin title_name_entry_fixed_letter_task */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-struct NameEntryLetter {
-u8 state;
-u8 timer;
-char letter[2];
-u16 x;
-u16 y;
-u16 target_x;
-u16 target_y;
-u8 index;
-GXColor color;
-};
 static inline s32 title_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
@@ -386,15 +341,6 @@ p->timer--;
 /* fzgx:end title_name_entry_fixed_letter_task */
 
 /* fzgx:begin title_name_entry_line_task */
-/* One line of letters on the screen (one per alphabet page), created in title_name_entry_init. */
-typedef struct NameEntryLine {
-    u8 page;
-    s8 offset_x;
-    u8 cursor;
-    u8 pad_3;
-    u16 y;
-    f32 glyph_size;
-} NameEntryLine;
 
 #include "dol/boot_picture.h"
 extern char *strncat(char *, const char *, size_t);
@@ -440,26 +386,26 @@ void title_name_entry_line_task(NameEntryLine *line) {
     font_set_spacing(12.0f, 0.0f);
     alphabet = &((NameEntryPage *)title_name_entry_work->pages)[line->page];
     if (alphabet->cursor - 10 >= 0 && alphabet->cursor + 11 <= alphabet->count) {
-        strncpy(text, alphabet->row0 + (alphabet->cursor - 10) * 2, 42);
+        strncpy(text, alphabet->rows[0] + (alphabet->cursor - 10) * 2, 42);
     } else if (alphabet->cursor < 10) {
         end = alphabet->count + alphabet->cursor - 10;
         if (end < 0) {
-            strcpy(text, alphabet->row0 + alphabet->cursor * 2);
-            strcat(text, alphabet->row0);
-            strncat(text, alphabet->row0, (end + 10) * 2);
+            strcpy(text, alphabet->rows[0] + alphabet->cursor * 2);
+            strcat(text, alphabet->rows[0]);
+            strncat(text, alphabet->rows[0], (end + 10) * 2);
         } else {
-            strcpy(text, alphabet->row0 + end * 2);
+            strcpy(text, alphabet->rows[0] + end * 2);
             end = alphabet->cursor + 11;
             if (end > alphabet->count) {
-                strcat(text, alphabet->row0);
-                strncat(text, alphabet->row0, (end - alphabet->count) * 2);
+                strcat(text, alphabet->rows[0]);
+                strncat(text, alphabet->rows[0], (end - alphabet->count) * 2);
             } else {
-                strncat(text, alphabet->row0, end * 2);
+                strncat(text, alphabet->rows[0], end * 2);
             }
         }
     } else {
-        strcpy(text, alphabet->row0 + (alphabet->cursor - 10) * 2);
-        strncat(text, alphabet->row0, (alphabet->cursor + 11 - alphabet->count) * 2);
+        strcpy(text, alphabet->rows[0] + (alphabet->cursor - 10) * 2);
+        strncat(text, alphabet->rows[0], (alphabet->cursor + 11 - alphabet->count) * 2);
     }
     if (line->page == title_name_entry_work->page) {
         left = (char *)boot_picture_image_ptr + 44;
@@ -620,13 +566,13 @@ void title_name_entry_main_task(void) {
             }
             switch (title_name_entry_work->row) {
             case 0:
-                src = page->row0 + page->cursor * 2;
+                src = page->rows[0] + page->cursor * 2;
                 break;
             case 1:
-                src = page->row1 + page->cursor * 2;
+                src = page->rows[1] + page->cursor * 2;
                 break;
             case 2:
-                src = page->row2 + page->cursor * 2;
+                src = page->rows[2] + page->cursor * 2;
                 break;
             }
             strncpy(letter, src, 2);
@@ -704,17 +650,17 @@ void title_name_entry_main_task(void) {
         if (title_name_entry_work->row > 2) {
             title_name_entry_work->row = 0;
         } else if (title_name_entry_work->row == 1) {
-            if (page->row1 == NULL) {
+            if (page->rows[1] == NULL) {
                 changed = 0;
                 title_name_entry_work->row = 0;
-            } else if (strncmp(page->row1 + page->cursor * 2, "\x81@", 2) == 0) {
+            } else if (strncmp(page->rows[1] + page->cursor * 2, "\x81@", 2) == 0) {
                 changed = 0;
                 title_name_entry_work->row = 0;
             }
         } else if (title_name_entry_work->row == 2) {
-            if (page->row2 == NULL) {
+            if (page->rows[2] == NULL) {
                 title_name_entry_work->row = 0;
-            } else if (strncmp(page->row2 + page->cursor * 2, "\x81@", 2) == 0) {
+            } else if (strncmp(page->rows[2] + page->cursor * 2, "\x81@", 2) == 0) {
                 title_name_entry_work->row = 0;
             }
         }
@@ -854,7 +800,7 @@ void title_name_entry_disp_main_task(void) {
             pulse_scale = 1.0f;
         }
         SelS_DispSpriteBG();
-        if (mode_current != 3) {
+        if (mode_current != MD_OPTION) {
             packet = sprite_default_packet;
             packet.image = 0x8F0C;
             packet.x = (167.0f);
@@ -876,7 +822,7 @@ void title_name_entry_disp_main_task(void) {
 
             sels_disp_message_bar(prompts[main_language]);
 #else
-            if (main_language == 5) {
+            if (main_language == LANGUAGE_JAPANESE) {
                 sels_disp_message_bar("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
                 sels_disp_message_bar("Please enter your name.  ");
@@ -1031,13 +977,13 @@ void title_name_entry_disp_main_task(void) {
         switch (title_name_entry_work->row) {
         case 0:
         default:
-            text = (u8 *)(alphabet->row0 + alphabet->cursor * 2);
+            text = (u8 *)(alphabet->rows[0] + alphabet->cursor * 2);
             break;
         case 1:
-            text = (u8 *)(alphabet->row1 + alphabet->cursor * 2);
+            text = (u8 *)(alphabet->rows[1] + alphabet->cursor * 2);
             break;
         case 2:
-            text = (u8 *)(alphabet->row2 + alphabet->cursor * 2);
+            text = (u8 *)(alphabet->rows[2] + alphabet->cursor * 2);
             break;
         }
         strncpy((char *)buf, (const char *)text, 2);
@@ -1066,7 +1012,7 @@ void title_name_entry_disp_main_task(void) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             font_set_scale((0.625f), (0.625f));
         } else {
             font_set_scale((0.5f), (0.5f));
@@ -1103,7 +1049,7 @@ static void name_entry_set_name_if_empty(void) {
     u32 i;
 
     if (title_name_entry_work->name[0] == 0) {
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             strcpy((char *)title_name_entry_work->name, "\x83G\x83t\x83[\x83\x8d");
         } else {
             strcpy((char *)title_name_entry_work->name, "\x82\x65\x81|\x82y\x82\x64\x82q\x82n");
@@ -1126,27 +1072,8 @@ extern void title_name_entry_line_task();
 extern void title_name_entry_main_task(void);
 extern void title_name_entry_disp_main_task(void);
 
-typedef union Word8 {
-u32 w;
-f32 f;
-} Word8;
-typedef struct NameEntryLineInit {
-u8 page;
-u8 pad_1[3];
-u16 y;
-Word8 glyph_size;
-s8 port;
-u8 pad_d[0x5];
-u16 cursor_x;
-u8 pad_14[0x4];
-u32 unused_word;
-u32 unused_second_word;
-u8 pad_20[0x1b];
-u8 page_count;
-u32 pages;
-} NameEntryLineInit;
 void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-NameEntryLineInit *n;
+NameEntryLine *n;
 u32 i;
 u16 *clear;
 title_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
@@ -1156,10 +1083,10 @@ title_name_entry_work->disp_manager = disp_manager;
 event_set_manager(main_manager);
 title_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)title_name_entry_main_task, 0, 0xa);
 bitmap_load(0x8f);
-if (mode_current != 1) {
+if (mode_current != MD_SEL) {
 bitmap_load(0x9a);
 bitmap_load(0x9e);
-scene_models_load(1);
+scene_models_load(SCENE_MODELS_SEL);
 }
 event_set_manager(disp_manager);
 title_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)title_name_entry_disp_main_task, 0, 0xa);
@@ -1167,7 +1094,7 @@ title_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallba
 title_name_entry_work->pages = name_entry_pages[main_language];
 title_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-if (main_language == 5) {
+if (main_language == LANGUAGE_JAPANESE) {
 title_name_entry_work->pages = title_name_entry_japanese_pages;
 title_name_entry_work->page_count = 4;
 } else {
@@ -1177,25 +1104,25 @@ title_name_entry_work->page_count = 4;
 #endif
 i = 0;
 while (i < title_name_entry_work->page_count) {
-n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
+n = (NameEntryLine *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
 av_copy_memset_lc(n, 0, 0xc);
 n->page = i;
 switch ((u8)i) {
 case 0:
 n->y = 0xb2;
-n->glyph_size.f = (32.0f);
+n->glyph_size = (32.0f);
 break;
 case 1:
 n->y = 0x114;
-n->glyph_size.f = (24.0f);
+n->glyph_size = (24.0f);
 break;
 case 2:
 n->y = 0x139;
-n->glyph_size.f = (18.0f);
+n->glyph_size = (18.0f);
 break;
 case 3:
 n->y = 0x54;
-n->glyph_size.f = (24.0f);
+n->glyph_size = (24.0f);
 break;
 }
 event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
@@ -1283,9 +1210,9 @@ void title_name_entry_exit(void) {
     debug_text_clear();
     bitmap_free(0x8f);
 
-    if (mode_current != 1) {
-        if (mode_current != 3) {
-            scene_models_free(1);
+    if (mode_current != MD_SEL) {
+        if (mode_current != MD_OPTION) {
+            scene_models_free(SCENE_MODELS_SEL);
             bitmap_free(0x9a);
         }
         bitmap_free(0x9e);

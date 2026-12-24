@@ -12,6 +12,7 @@
 #include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/language.h"
 
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
 
@@ -53,13 +54,6 @@ typedef struct CarEntry {
 typedef struct LightObj {
     u8 data[0x40];
 } LightObj;
-
-typedef struct ColchgSubmode {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} ColchgSubmode;
 
 #include "game/pad_state.h"
 
@@ -118,7 +112,7 @@ void colchg_load_cars(void);
 s32 colchg_car_from_above_view_callback(Car *car);
 s32 colchg_car_from_below_view_callback(Car *car);
 
-s16 colchg_car_name_language = 5;
+s16 colchg_car_name_language = LANGUAGE_JAPANESE;
 
 void *colchg_light_buf = 0;
 Car *colchg_cars = NULL;
@@ -147,7 +141,7 @@ void _prolog(void) {
     camera_manager_create(colchg_exec_event_manager, colchg_disp_event_manager);
     system_cursor.countdown = 0;
     system_cursor.selected = 0x72;
-    mode_next_submode = 0x72;
+    mode_next_submode = SMD_CARCOLCHG_MENU;
     screen_fade_set_alpha(0.0f);
     av_material_set_ambient_color(0.25f, 0.25f, 0.25f);
     event_set_manager(colchg_disp_event_manager);
@@ -167,7 +161,7 @@ void _prolog(void) {
 void colchg_mode_main(void) {
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
-            mode_next_submode = 0x75;
+            mode_next_submode = SMD_CARCOLCHG_SAVE;
         }
     }
 }
@@ -230,7 +224,7 @@ void colchg_menu_main(void) {
             mode_next_submode = value;
         }
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x75;
+            mode_next_submode = SMD_CARCOLCHG_SAVE;
         }
     }
 }
@@ -261,7 +255,7 @@ void colchg_selcar_main(void) {
 
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x72;
+            mode_next_submode = SMD_CARCOLCHG_MENU;
         }
         delta = 0;
         if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
@@ -276,7 +270,7 @@ void colchg_selcar_main(void) {
         }
         entries = car_color_lists[colchg_select->car];
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8) && entries->id != -1) {
-            mode_next_submode = 0x76;
+            mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
 }
@@ -312,10 +306,10 @@ void colchg_selmate_main(void) {
     entries = car_color_lists[colchg_select->car];
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
-            mode_next_submode = 0x77;
+            mode_next_submode = SMD_CARCOLCHG_CHGCOL;
         }
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x73;
+            mode_next_submode = SMD_CARCOLCHG_SELCAR;
         }
         change = 0;
         // Direct polling of the button-edge reads and the second button-edge source.
@@ -403,7 +397,7 @@ void colchg_chgcol_main(void) {
 
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x76;
+            mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
         delta = 0;
         step = 0;
@@ -469,7 +463,7 @@ void colchg_ezsel_main(void) {
 
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x72;
+            mode_next_submode = SMD_CARCOLCHG_MENU;
         }
         change = 0;
         if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
@@ -483,7 +477,7 @@ void colchg_ezsel_main(void) {
             colchg_select->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
-            mode_next_submode = 0x76;
+            mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
 }
@@ -502,7 +496,7 @@ void colchg_ezsel_exit(void) {
 void colchg_save_init(void) {
     event_set_manager(colchg_disp_event_manager);
     colchg_disp_event = event_set("colchg_save_disp", (TaskCallback)colchg_save_disp, 0, 8);
-    mode_next = 10;
+    mode_next = MD_TITLE;
 }
 /* fzgx:end colchg_save_init */
 
@@ -510,7 +504,7 @@ void colchg_save_init(void) {
 void colchg_save_main(void) {
     if (fade_is_active() == 0) {
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next = 10;
+            mode_next = MD_TITLE;
         }
     }
 }
@@ -537,12 +531,12 @@ void colchg_load_init(void) {
 /* fzgx:begin colchg_load_main */
 void colchg_load_main(void) {
     if (fade_is_active() == 0) {
-        mode_next_submode = 0x73;
+        mode_next_submode = SMD_CARCOLCHG_SELCAR;
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
-            mode_next_submode = 0x72;
+            mode_next_submode = SMD_CARCOLCHG_MENU;
         }
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
-            mode_next_submode = 0x76;
+            mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
 }
@@ -722,7 +716,7 @@ void colchg_ezsel_disp(void) {
     char name[0x20];
 
     debug_text_set_pos_in_cells(0x14, 0x14);
-    debug_text_printf("%2d/%2d [%-16s]", colchg_select->car, 0x29, car_get_name(colchg_select->car, 0, name));
+    debug_text_printf("%2d/%2d [%-16s]", colchg_select->car, 0x29, car_get_name(colchg_select->car, LANGUAGE_ENGLISH, name));
 }
 /* fzgx:end colchg_ezsel_disp */
 
@@ -775,7 +769,7 @@ void colchg_load_cars(void) {
 /* fzgx:end colchg_load_cars */
 
 /* fzgx:begin colchg_submode_init */
-ColchgSubmode colchg_submodes[9] = {
+NamedSubmodeEntry colchg_submodes[9] = {
     {"SMD_CARCOLCHG_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit},
     {"SMD_CARCOLCHG_MENU", colchg_menu_init, colchg_menu_main, colchg_menu_exit},
     {"SMD_CARCOLCHG_SELCAR", colchg_selcar_init, colchg_selcar_main, colchg_selcar_exit},
@@ -789,9 +783,9 @@ ColchgSubmode colchg_submodes[9] = {
 
 // Installs the handlers of the current submode and runs its init.
 void colchg_submode_init(void) {
-    ColchgSubmode *scene = colchg_submodes;
+    NamedSubmodeEntry *scene = colchg_submodes;
 
-    scene += mode_current_submode - 0x71;
+    scene += mode_current_submode - SMD_CARCOLCHG_TOP;
     rel_loader_submode_main = scene->main;
     rel_loader_submode_exit = scene->exit;
     scene->init();
