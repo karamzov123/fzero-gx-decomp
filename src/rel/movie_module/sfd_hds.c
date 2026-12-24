@@ -4,7 +4,7 @@
 s32 SFMPS_GetConcatCnt(SfdHandle *handle);
 void *MEM_Copy(void *destination, const void *source, u32 size);
 
-u8 sfd_hds_handle_work[0x208];
+u8 sfd_hds_handle_work[0x20 * sizeof(SFHHandle) + 8] __attribute__((aligned(8)));
 
 static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {
     if (handle->seek_state.work == 0) {

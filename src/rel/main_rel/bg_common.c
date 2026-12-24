@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "fpscr.h"
@@ -1409,17 +1410,12 @@ extern u32 bg_common_marker_object_ids[2];
 struct StartGateLapEntries { u32 a[10]; };
 extern void *car_get_progress(s32);
 
-typedef struct StartGateProgress {
-    u8 pad_000[0x11C];
-    s32 line_cross_count;
-} StartGateProgress;
-
 void start_gate_update_view(void) {
     CourseObject *panel2;
     StartGateState *gate;
     CourseObject *panel1;
     s32 car;
-    StartGateProgress *progress;
+    CarProgress *progress;
     AvModel *model;
     AvTexture *texture;
     CourseObject *frame_object;
@@ -1450,11 +1446,11 @@ void start_gate_update_view(void) {
 #if VERSION == VERSION_JPN
     /* GFZJ01 has no car_get_bodies gate and no null check on the result. */
     if (car == -1 || car < 0) return;
-    progress = (StartGateProgress *)car_get_progress(car);
+    progress = car_get_progress(car);
 #else
     if (car_get_bodies() == 0) return;
     if (car == -1 || car < 0) car = 0;
-    progress = (StartGateProgress *)car_get_progress(car);
+    progress = car_get_progress(car);
     if (progress == 0) return;
 #endif
     panel1 = gate->panel1_object;

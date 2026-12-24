@@ -21,7 +21,7 @@ static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     callback(argument);
 }
 
-static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset, const u32 **words, u32 *bits, u32 *next_bits, int *bit_offset) { *words = (const u32 *)((unsigned long)data & ~3UL);
+static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset, const u32 **words, u32 *bits, u32 *next_bits, int *bit_offset) { *words = (const u32 *)((uintptr_t)data & ~3);
     *bit_offset = (int)(data - (const u8 *)*words) * 8;
     *bits = BE32((*words)[0]);
     *next_bits = BE32((*words)[1]);

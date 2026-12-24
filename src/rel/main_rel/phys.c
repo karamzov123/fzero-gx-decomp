@@ -2196,66 +2196,40 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     phys_find_obj_placed_objects(obj);
 }
 
-typedef struct {
-    u8 pad_00[0x54];
-    Vec3 pos;
-    Vec3 prev_pos;
-    u8 pad_6c[0x18];
-    f32 radius;
-    u8 pad_88[0x18];
-    Vec3 home_normal;
-    u32 first_home_sect;
-    u32 second_home_sect;
-    u32 third_home_sect;
-    u32 fourth_home_sect;
-    u8 pad_bc[0x44];
-    s32 first_sect;
-    s32 second_sect;
-    s32 third_sect;
-    s32 fourth_sect;
-    u8 pad_110[0xC];
-    Vec3 stage_hit_normal;
-    Vec3 normal;
-    u8 pad_134[4];
-    u64 flags;
-    u32 coli_group_mask;
-    u8 pad_144[0x64];
-} PhysPlaceObj;
-
 
 void phys_place_objs_on_stage(void) {
     s16 n;
-    PhysPlaceObj *obj;
+    PhysObj *obj;
     s16 j;
     u8 *road_normal;
-    PhysPlaceObj *list;
+    PhysObj *list;
     s16 i;
     s16 *p;
     s16 k;
     f32 ftmp;
-    s32 a;
-    s32 b;
-    s32 c;
+    u32 a;
+    u32 b;
+    u32 c;
 
     for (i = 0; i < 6; i++) {
         n = phys_get_obj_count(i);
-        list = (PhysPlaceObj *)phys_get_obj(i, 0);
+        list = (PhysObj *)phys_get_obj(i, 0);
         road_normal = (u8 *)&((ColiState *)coli_get_state())->probes[0].up;
         obj = list;
         for (j = 0; j < n; ) {
             a = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp)));
-            obj->first_sect = a;
-            obj->first_home_sect = a;
-            b = obj->first_home_sect;
-            obj->fourth_home_sect = b;
-            obj->third_home_sect = b;
-            obj->second_home_sect = b;
-            c = obj->first_sect;
-            obj->fourth_sect = c;
-            obj->third_sect = c;
-            obj->second_sect = c;
+            obj->sects[0] = a;
+            obj->home_sects[0] = a;
+            b = obj->home_sects[0];
+            obj->home_sects[3] = b;
+            obj->home_sects[2] = b;
+            obj->home_sects[1] = b;
+            c = obj->sects[0];
+            obj->sects[3] = c;
+            obj->sects[2] = c;
+            obj->sects[1] = c;
             if ((obj->flags & PHYS_UPD_LOAD_NRM) != 0) {
-                coli_calc_road_frames(ftmp, obj->first_sect, 0);
+                coli_calc_road_frames(ftmp, obj->sects[0], 0);
                 mem_util_copy(&obj->normal.x, road_normal, 12);
                 mathutil_vec_normalize_len(&obj->normal.x);
                 mem_util_copy(&obj->home_normal.x, &obj->normal.x, 12);
@@ -2278,12 +2252,12 @@ void phys_place_objs_on_stage(void) {
             obj = list;
             p = arr;
             for (k = 0; k < n; k++) {
-                obj->first_sect = *p;
-                c = obj->first_sect;
-                obj->fourth_sect = c;
-                obj->third_sect = c;
-                obj->second_sect = c;
-                if (obj->first_sect > 0x50 && obj->first_sect < 0xc8) {
+                obj->sects[0] = *p;
+                c = obj->sects[0];
+                obj->sects[3] = c;
+                obj->sects[2] = c;
+                obj->sects[1] = c;
+                if (obj->sects[0] > 0x50 && obj->sects[0] < 0xc8) {
                     f32 neg = -1.0f;
                     psvec_scale(&lv.x, neg, &obj->normal.x);
                     obj->coli_group_mask = 1;
@@ -2594,19 +2568,8 @@ void phys_restart(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
-typedef struct {
-    u8 pad_0[0xA];
-    s16 type;
-    u8 pad_C[0x2];
-    s16 placed_object_index;
-    u8 pad_10[0x128];
-    u64 flags;
-    u8 pad_140[0x68];
-} PhysEntry;
-
 void PhysObjDisp(void) {
-    PhysEntry *entry;
+    PhysObj *entry;
     s16 i;
     s16 group;
     s16 count;
@@ -2614,7 +2577,7 @@ void PhysObjDisp(void) {
     background_setup_view();
     for (group = 0; group < 6; group++) {
         count = phys_get_obj_count(group);
-        entry = (PhysEntry *)phys_get_obj(group, 0);
+        entry = (PhysObj *)phys_get_obj(group, 0);
         if (entry != 0 && entry->type == PHYS_TYPE_COIN &&
             (entry->flags & PHYS_POST_BG) == 0) {
             av_disp_setup_first_material(stcoli_data->objects[entry->placed_object_index].models->lods->model);
@@ -3132,12 +3095,11 @@ void * phys_get_obj(s16 type, s16 index) {
     }
 }
 
-typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } PhysObjFlagsView;
 static inline s16 phys_count_objs_with_flags(s16 type, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
  s16 n = phys_get_obj_count(type);
- PhysObjFlagsView *base = (PhysObjFlagsView *)phys_get_obj(type, 0);
+ PhysObj *base = (PhysObj *)phys_get_obj(type, 0);
  for(i = 0; (s16)i < n; i++, base++) {
   if((base->flags & mask) != zero) count++;
  }
@@ -3188,12 +3150,8 @@ Vec3 *phys_get_obj_scale_ptr(PhysObj *self) {
     return &self->scale;
 }
 
-struct PhysFlagTestObj {
-    u8 pad_0[0x138];
-    u64 flags;
-};
 
-s32 phys_has_obj_flags(struct PhysFlagTestObj *obj, u64 mask) {
+s32 phys_has_obj_flags(PhysObj *obj, u64 mask) {
     return (obj->flags & mask) ? 1 : 0;
 }
 
@@ -3260,24 +3218,18 @@ void phys_set_obj_rot(void *base, const void *value) {
 }
 
 // Resets the object's three-component value or copies a replacement into it.
-typedef struct PhysScaleObj {
-    u8 pad_000[0xF4];
-    f32 x;
-    f32 y;
-    f32 z;
-} PhysScaleObj;
 
 void phys_set_obj_scale(void *base, void *value) {
-    PhysScaleObj *obj = (PhysScaleObj *)base;
+    PhysObj *obj = (PhysObj *)base;
 
     if (value == 0) {
         f32 reset_value = 1.0f;
 
-        obj->z = reset_value;
-        obj->y = reset_value;
-        obj->x = reset_value;
+        obj->scale.z = reset_value;
+        obj->scale.y = reset_value;
+        obj->scale.x = reset_value;
     } else {
-        mem_util_copy(&obj->x, value, 0xc);
+        mem_util_copy(&obj->scale.x, value, 0xc);
     }
 }
 
@@ -3291,26 +3243,14 @@ void phys_set_obj_normal(void *base, const void *value) {
     }
 }
 
-typedef struct PhysFlagWordsObj {
-    u8 pad_000[0x138];
-    u32 flags_hi;
-    u32 flags_lo;
-} PhysFlagWordsObj;
-
 void phys_set_obj_flags(void *base, u64 mask) {
-    PhysFlagWordsObj *obj = (PhysFlagWordsObj *)base;
-    u32 old_flags_lo = obj->flags_lo;
-    u32 old_flags_hi = obj->flags_hi;
-    obj->flags_lo = old_flags_lo | (u32)mask;
-    obj->flags_hi = old_flags_hi | (u32)(mask >> 32);
+    PhysObj *obj = (PhysObj *)base;
+
+    obj->flags |= mask;
 }
 
-struct PhysFlagClearObj {
-    u8 pad_0[0x138];
-    u64 flags;
-};
 
-void phys_clear_obj_flags(struct PhysFlagClearObj *obj, u64 mask) {
+void phys_clear_obj_flags(PhysObj *obj, u64 mask) {
     obj->flags &= ~mask;
 }
 
@@ -3620,19 +3560,8 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-
-typedef struct {
-    u8 pad_0[0x18];
-    f32 restitution;
-    f32 mass;
-    f32 static_friction;
-    f32 kinetic_friction;
-    f32 air_drag;
-    u8 pad_2C[0x1A8 - 0x2C];
-} PhysTestParamsView;
-
 void phys_test_edit_params(u8 *obj, s16 count) {
-    PhysTestParamsView *p = (PhysTestParamsView *)obj;
+    PhysObj *p = (PhysObj *)obj;
     f32 f;
     s32 v;
     s32 t;
@@ -4036,13 +3965,6 @@ typedef struct PhysShadowModelView {
 u8 pad0[8]; Vec3 center; f32 radius;
 u8 pad18[0xc]; void *tex_objs;
 } PhysShadowModelView;
-typedef struct PhysShadowObjView {
-PhysShadowModelView *model; u32 alpha; s16 id; u8 pada[0x4a];
-Vec3 pos; u8 pad60[0x24]; f32 radius;
-u8 pad88[0x3c]; f32 matrix[12];
-f32 sx, sy, sz; s32 sect;
-u8 pad104[0x34]; u64 flags; u8 pad140[0x68];
-} PhysShadowObjView;
 typedef struct PhysShadowAngles { s16 x,y,z; } PhysShadowAngles;
 typedef struct PhysShadowMtx { f32 m[12]; } PhysShadowMtx;
 static inline CourseObject *phys_find_placed_object(char *name) {
@@ -4054,13 +3976,13 @@ return &stcoli_data->objects[i];
 }
 return 0;
 }
-static inline s32 phys_objs_overlap_xz(PhysShadowObjView *a, PhysShadowObjView *b) {
+static inline s32 phys_objs_overlap_xz(PhysObj *a, PhysObj *b) {
 Vec3 d;
 f32 r;
 psvec_sub(&a->pos, &b->pos, &d);
 d.y=0.0f;
-r=a->radius*a->sx;
-if ((r+b->radius*b->sx)*(r+b->radius*b->sx) >= phys_vec_sq_len(&d)) return 1;
+r=a->radius*a->scale.x;
+if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= phys_vec_sq_len(&d)) return 1;
 return 0;
 }
 s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg) {
@@ -4078,7 +4000,7 @@ Vec3 origin;
 PhysShadowAngles angles;
 CourseObject *entry;
 PhysShadowModelView *model;
-PhysShadowObjView *p;
+PhysObj *p;
 s16 j;
 s16 sect;
 s16 i;
@@ -4131,9 +4053,9 @@ for(i=0;i<6;i++) {
 for(k=0;k<phys_get_obj_count(i);k++) {
 visible=0; near=0; middle=0;
 p=phys_get_obj(i,k);
-mathutil_mtxA_from_mtxB_mult_right(&p->matrix);
-if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->sx, p->sy), p->sz) )) visible=1;
-difference=p->sect-*car->progress->sects;
+mathutil_mtxA_from_mtxB_mult_right(&p->mtx);
+if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->scale.x, p->scale.y), p->scale.z) )) visible=1;
+difference=p->sects[0]-*car->progress->sects;
 distance=ABS(difference);
 if(distance<2) near=1;
 else if(distance<4) middle=1;
@@ -4144,7 +4066,7 @@ edges=5;
 if(near==1) edges=16;
 else if(middle==1) edges=6;
 base=(Vec3){0.0f, 0.0f, 1.0f};
-size=p->sx*p->radius;
+size=p->scale.x*p->radius;
 depth=2.0f*size;
 camera_get_view_pos((u8)car->camera_slot, (u32 *)(void *)(&delta));
 psvec_sub(&p->pos,&delta,&delta);
@@ -4176,14 +4098,14 @@ mathutil_mtxA_scale_xyz(size,size,depth);
 mathutil_mtxA_to_mtx(&matrix);
 mathutil_mtxA_from_mtxB_mult_right(&matrix);
 gxutil_load_pos_nrm_mtxA();
-if(p->id==4 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[3]) ) continue;
-if(p->id==15 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[16]) ) continue;
-if(p->id==22 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[23]) ) continue;
-if(p->id==63 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[72]) ) continue;
-if(p->id==69 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[72]) ) continue;
-if(p->id==103 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[117]) ) continue;
-if(p->id==104 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[118]) ) continue;
-if(p->id==115 && phys_objs_overlap_xz(p,&((PhysShadowObjView *)phys_rock_objs)[116]) ) continue;
+if(p->id==4 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[3]) ) continue;
+if(p->id==15 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[16]) ) continue;
+if(p->id==22 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[23]) ) continue;
+if(p->id==63 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[72]) ) continue;
+if(p->id==69 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[72]) ) continue;
+if(p->id==103 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[117]) ) continue;
+if(p->id==104 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[118]) ) continue;
+if(p->id==115 && phys_objs_overlap_xz(p,&((PhysObj *)phys_rock_objs)[116]) ) continue;
 gx_cache_set_z_mode(1,1,0);
 gx_cache_set_blend_mode(2,1,0,10);
 gx_cache_set_cull_mode(1);

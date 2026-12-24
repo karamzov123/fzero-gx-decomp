@@ -1811,19 +1811,13 @@ struct LiveCamExecState {
     u8 mtx[0x30];
     u8 frustum[4];
 };
-struct LiveCamCarProgress {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[0x80];
-    f32 lap_distance;
-};
 typedef void (*LiveCamExecShotFunc)(struct LiveCamExecState *, void *);
 
 static void live_camera_override_next_shot(struct LiveCamExecState *camera) {
-    struct LiveCamCarProgress *obj;
+    CarProgress *obj;
     if (camera->car_index != 255 && camera->car_index >= 0 &&
         camera->shot != 5 && camera->shot != -1) {
-        obj = ((void *)car_get_progress(camera->car_index));
+        obj = car_get_progress(camera->car_index);
         if (obj != 0) {
             if (obj->m_search & 0x01000000) {
                 if ((obj->m_search & 1) && stage_get_course_id() != 35)

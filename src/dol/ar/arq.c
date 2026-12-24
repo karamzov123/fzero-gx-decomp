@@ -91,11 +91,11 @@ static inline void __ARQPopTaskQueueHi(void) {
 
 void __ARQInterruptServiceRoutine(void) {
     if (__ARQCallbackHi) {
-        (*__ARQCallbackHi)((u32)__ARQRequestPendingHi);
+        (*__ARQCallbackHi)((uintptr_t)__ARQRequestPendingHi);
         __ARQRequestPendingHi = 0;
         __ARQCallbackHi = 0;
     } else if (__ARQCallbackLo) {
-        (*__ARQCallbackLo)((u32)__ARQRequestPendingLo);
+        (*__ARQCallbackLo)((uintptr_t)__ARQRequestPendingLo);
         __ARQRequestPendingLo = 0;
         __ARQCallbackLo = 0;
     }

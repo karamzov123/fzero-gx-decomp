@@ -88,7 +88,7 @@ void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 widt
     blocks_across = width / 4;
     luma_first_half = planes.y;
     chroma_base = planes.cb;
-    luma_second_half = (u8 *)planes.y + ((((unsigned long)chroma_base - (unsigned long)planes.y) >> 1) & ~3UL);
+    luma_second_half = (u8 *)planes.y + ((((uintptr_t)chroma_base - (uintptr_t)planes.y) >> 1) & ~3);
     cb = chroma_base;
     cr = planes.cr;
     output0 = destination;

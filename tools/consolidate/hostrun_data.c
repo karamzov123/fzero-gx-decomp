@@ -2,18 +2,6 @@
    decoder (ffmpeg) or from what the file says about itself. The group runner and expect() are hostrun.c's. */
 #include "hostrun.c"
 
-static u8 *read_file(const char *path, long *size) {
-    FILE *f = fopen(path, "rb");
-    u8 *data;
-    fseek(f, 0, SEEK_END);
-    *size = ftell(f);
-    rewind(f);
-    data = calloc(*size + 16, 1);    /* bit readers fetch whole words ahead */
-    if (fread(data, 1, *size, f) != (size_t)*size) abort();
-    fclose(f);
-    return data;
-}
-
 #ifdef HOSTRUN_AUDIO
 #include "dol/ahx.h"
 #include "sofdec/adx_basic.h"
@@ -208,18 +196,19 @@ static void mpeg(void) {
             shown++;
         }
     }
+    expect((shown + 1) * picture.width * picture.height * 3 / 2 == yuv_size, "%ld pictures and the held one, ffmpeg has %ld bytes", shown, yuv_size);
     expect(types[1] && types[2] && types[3], "no picture of some type");
     printf("    note: %dx%d, %d I, %d P and %d B pictures; the worst differs from ffmpeg's by %.1f dB\n", picture.width, picture.height,
            types[1], types[2], types[3], worst);
 }
 /* Movie frames become textures: GX_TF_I8 has 8x4 tiles, GX_TF_IA8 and GX_TF_RGBA8 4x4 tiles (the latter alpha and red first). */
 static void colours(void) {
-    enum { W = 64, H = 32, PITCH = 64, CHROMA = 32 };
+    enum { W = 64, H = 32, PITCH = 80, CHROMA = 32 };
     static u8 y[W * H], cb[CHROMA * H / 2], cr[CHROMA * H / 2], light[W * H];
-    static u32 colour[W * H / 4 * 2 / 4], pixels[W * H];
+    static u32 colour[W * H / 4 * 2 / 4], pixels[2][PITCH * H];
+    static CFTArgbTable table;
     CFTYcc420Planar source = {y, cb, cr, W, CHROMA, CHROMA};
-    CFTArgb8888Output target = {{pixels, W, H, PITCH}};
-    int i, j, k;
+    int i, j, k, n;
     for (i = 0; i < W * H; i++) y[i] = rnd();
     for (i = 0; i < CHROMA * H / 2; i++) { cb[i] = rnd(); cr[i] = rnd(); }
     CFT_Ycc420plnToY84C44(&source, light, colour, W, H);
@@ -230,20 +219,27 @@ static void colours(void) {
             const u8 *texel = (u8 *)colour + (j / 4 * W / 8 + i / 4) * 32 + j % 4 * 8 + i % 4 * 2;
             expect(texel[0] == cb[j * CHROMA + i] && texel[1] == cr[j * CHROMA + i], "chroma %d,%d", i, j);
         }
+    for (i = 0; i < 256; i++) {     /* each entry: what a sample adds to alpha, red, green and blue */
+        f32 *luma = (f32 *)&table.planes.y + i * 4, *blue = (f32 *)&table.planes.cb + i * 4, *red = (f32 *)&table.planes.cr + i * 4;
+        luma[CFT_ALPHA] = 255; luma[CFT_RED] = 1.164f * (i - 16);
+        red[CFT_RED] = 1.596f * (i - 128); red[CFT_GREEN] = -0.813f * (i - 128);
+        blue[CFT_GREEN] = -0.392f * (i - 128); blue[CFT_BLUE] = 2.017f * (i - 128);
+    }
     CFT_Ycc420plnToArgb8888Init();
-    CFT_Ycc420plnToArgb8888(&source, &target);
-    for (j = 0; j < H; j++)
-        for (i = 0; i < W; i++) {
-            int at = (j / 4 * W / 4 + i / 4) * 64 + (j % 4 * 4 + i % 4) * 2, c = j / 2 * CHROMA + i / 2;
-            const u8 *pixel = (u8 *)pixels + at;
-            double l = 1.164 * (y[j * W + i] - 16), u = cb[c] - 128, v = cr[c] - 128;
-            double want[4] = {255, l + 1.596 * v, l - 0.392 * u - 0.813 * v, l + 2.017 * u};     /* ITU-R BT.601 */
-            for (k = 0; k < 4; k++) {
-                double full = fmin(fmax(want[k], 0), 255);
-                expect(fabs(pixel[k / 2 * 32 + k % 2] - full) <= 1.01, "pixel %d,%d channel %d: %d, want %.1f", i, j, k,
-                       pixel[k / 2 * 32 + k % 2], full);
+    for (n = 0; n < 2; n++) {
+        CFTArgb8888Output target = {{pixels[n], W, H, PITCH}};
+        if (n) CFT_Ycc420plnToArgb8888Tbl(&source, &target, &table); else CFT_Ycc420plnToArgb8888(&source, &target);
+        for (j = 0; j < H; j++)
+            for (i = 0; i < W; i++) {
+                int c = j / 2 * CHROMA + i / 2;
+                const u8 *pixel = (u8 *)pixels[n] + (j / 4 * PITCH / 4 + i / 4) * 64 + (j % 4 * 4 + i % 4) * 2;
+                double l = 1.164 * (y[j * W + i] - 16), u = cb[c] - 128, v = cr[c] - 128;
+                double want[4] = {255, l + 1.596 * v, l - 0.392 * u - 0.813 * v, l + 2.017 * u};     /* ITU-R BT.601 */
+                for (k = 0; k < 4; k++)
+                    expect(fabs(pixel[k / 2 * 32 + k % 2] - fmin(fmax(want[k], 0), 255)) <= 1.01, "converter %d, pixel %d,%d channel %d: %d, want %.1f",
+                           n, i, j, k, pixel[k / 2 * 32 + k % 2], want[k]);
             }
-        }
+    }
 }
 int main(int argc, char **argv) {
     video_path = argv[1]; video_yuv = argv[2];
@@ -271,7 +267,8 @@ void ghost_decode_file(void);
 s32 ghost_pack_float(const void *);
 f32 ghost_unpack_float(const u32 *);
 void ghost_pack_pos(u32 *, u32 *, u32 *, u32 *);
-extern u8 replay_flags, ghost_count, *ghost_records[5], *ghost_laps[5];
+extern u8 replay_flags, ghost_count, *ghost_records[5], *ghost_laps[5], *ghost_pitches[5], *ghost_rolls[5];
+extern s16 *ghost_yaws[5];
 extern void *ghost_file_buffer;
 extern f32 *ghost_frame_times[5], *ghost_xs[5], *ghost_ys[5], *ghost_zs[5];
 extern s32 ghost_frame_nums[5];
@@ -429,6 +426,8 @@ static void ghosts(void) {
                ghost_frame_times[0][count - 1] / 60, ghost_goal_times[0]);
         expect(ghost_laps[0][count - 1] == 3, "%s: lap %d at the end", files[n], ghost_laps[0][count - 1]);
         for (i = 0; i < count; i++) {
+            const u8 *frame = (u8 *)packed + i * 16;     /* time, lap, pitch, roll, yaw, progress, position */
+            expect(ghost_pitches[0][i] == frame[2] && ghost_rolls[0][i] == frame[3] && ghost_yaws[0][i] == *(s16 *)(frame + 4), "%s: angles %d", files[n], i);
             x = ghost_pack_float(&ghost_xs[0][i]);
             y = ghost_pack_float(&ghost_ys[0][i]);
             z = ghost_pack_float(&ghost_zs[0][i]);
@@ -442,7 +441,7 @@ static void ghosts(void) {
         }
     }
 }
-/* The format keeps 15 bits of fraction and exponents from -15 to 16. */
+/* The format keeps 15 bits of fraction and exponents from -15 to 15. */
 static void ghost_floats(void) {
     int i;
     for (i = 0; i < 100000; i++) {
@@ -481,7 +480,7 @@ u32 som_decode_file_sync(char *, u8 *, u8 *), som_decode_file_async(const char *
 /* Stand-ins: a disc with two files, and auxiliary memory. Transfers finish at once. */
 static u8 *disc[2], *reference, aram[0x1000000];
 static long disc_size[2], reference_size;
-typedef void (*TransferDone)(u32);
+typedef void (*TransferDone)(uintptr_t);
 int __OSCurrHeap;
 uintptr_t main_load_stream_buffer[2];
 void *alloc_from_heap(int heap, s32 size, const char *file, int line) { return malloc(size); }
@@ -512,7 +511,7 @@ BOOL DVDReadAsyncPrio(DVDFileInfo *info, void *to, s32 size, s32 offset, DVDCall
 void ARQPostRequest(void *request, u32 owner, u32 type, u32 priority, uintptr_t from, uintptr_t to, u32 size, TransferDone done) {
     if (type == 0) memcpy(aram + to, (void *)from, size);
     else memcpy((void *)to, aram + from, size);
-    done((u32)(uintptr_t)request);
+    done((uintptr_t)request);
 }
 static void unpacked(u32 (*decode)(const char *, void *), const char *what) {
     u8 *out = calloc(1, reference_size);
@@ -614,6 +613,7 @@ static void segments(void) {
         }
         squared = coli_calc_lineseg_lineseg_distance_sq(&a, &b, &c, &d, &p, &q);
         least = nearest(&a, &b, &c, &d, lo);
+        near(sqrt(squared), gap(&p, &p, 0, &q, &q, 0), 1e-3, "distance of the two points it returns");
         expect(sqrt(squared) > least - 1e-3, "segment to segment: %f, but %f is reached", sqrt(squared), least);
         /* The original clamps both ends apart, so only a closest pair inside both segments is exact. */
         if (gap(&p, &p, 0, &a, &a, 0) > 0.01 && gap(&p, &p, 0, &b, &b, 0) > 0.01 && gap(&q, &q, 0, &c, &c, 0) > 0.01 && gap(&q, &q, 0, &d, &d, 0) > 0.01)
@@ -656,7 +656,7 @@ static void impacts(void) {
         near(along(&after_b, &axis) - along(&after_a, &axis), bounce * (along(&a, &axis) - along(&b, &axis)), 1e-2, "speed after the impact");
     }
 }
-/* Against the projection: a point is visible when its picture coordinates are inside the screen. */
+/* A sphere is visible unless it lies outside one of the planes through the eye and the edges of the screen, or behind the eye. */
 static void frustums(void) {
     int n;
     static f32 stack[64][12];
@@ -664,14 +664,15 @@ static void frustums(void) {
     for (n = 0; n < 20000; n++) {
         FrustumVec eye = {0, 0, 0}, p;
         FrustumAngles angles = {0, 0, 0};
-        f32 fov = uniform(20, 100), aspect = uniform(1, 2);
+        f32 fov = uniform(20, 100), aspect = uniform(1, 2), r;
         double t = tan(fov * M_PI / 360), x, y;
         frustum_set_camera(&eye, &angles, fov, aspect, 0, 0);
         mathutil_mtxA_from_identity();
         p.x = uniform(-20, 20); p.y = uniform(-20, 20); p.z = uniform(-20, 20);
-        x = fabs(p.x / (p.z * t * aspect)); y = fabs(p.y / (p.z * t));
-        if (fabs(x - 1) > 0.005 && fabs(y - 1) > 0.005)
-            expect(test_sphere_in_frustum(&p, 0) == (p.z < 0 && x < 1 && y < 1), "point %g %g %g, fov %g", p.x, p.y, p.z, fov);
+        r = n % 2 ? uniform(0, 9) : 0;
+        x = (fabs(p.x) + p.z * t * aspect) / hypot(1, t * aspect); y = (fabs(p.y) + p.z * t) / hypot(1, t);     /* distance beyond the planes */
+        if (fabs(x - r) > 0.02 && fabs(y - r) > 0.02)
+            expect(test_sphere_in_frustum(&p, r) == (p.z <= r && x < r && y < r), "sphere %g %g %g, radius %g, fov %g", p.x, p.y, p.z, r, fov);
     }
 }
 int main(void) {

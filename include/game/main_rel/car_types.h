@@ -58,7 +58,7 @@ typedef struct CarTex {
 typedef struct CarTexList {
     u32 count;
     CarTex *items;
-    void *file;
+    struct AvTextureDataFile *file;
 } CarTexList;
 
 #include "game/main_rel/parts.h"

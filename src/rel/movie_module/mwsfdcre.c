@@ -77,7 +77,7 @@ extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
 extern SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup);           /* SFD_Create */
 extern int SFD_GetTrHn(SfdHandle *sfd, int transport, void **handle);        /* SFD_GetTrHn */
-extern int SFD_SetCond(SfdHandle *sfd, int condition, int value);            /* SFD_SetCond */
+extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);            /* SFD_SetCond */
 extern void MWSTM_Destroy(ADXStream *stream);                                  /* MWSTM_Destroy */
 extern ADXStream *MWSTM_Create(SJ *sj);                                       /* MWSTM_Create */
 extern void MWSFTAG_InitTagInf(MwsPlayer *player);                                  /* MWSFTAG_InitTagInf */
@@ -593,7 +593,7 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
 
 static inline void mwsfcre_SetSfdCond(MwsPlayer *player, MwsLibraryWork *work) {
     double rounded_delay;
-    int delay;
+    intptr_t delay;
     int latency;
     int cycle;
     SfdHandle *sfd;

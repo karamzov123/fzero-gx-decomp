@@ -71,13 +71,13 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
 extern void OSClearContext(void *);
 
 void SamplingHandler(u32 unused, void *context) {
-    u8 local_context[0x2c8];
+    OSContext local_context;
 
     if (si_steering_sampling_callback != 0) {
-        OSClearContext(local_context);
-        OSSetCurrentContext((OSContext *)local_context);
+        OSClearContext(&local_context);
+        OSSetCurrentContext(&local_context);
         ((void (*)(void))si_steering_sampling_callback)();
-        OSClearContext(local_context);
+        OSClearContext(&local_context);
         OSSetCurrentContext(context);
     }
 }

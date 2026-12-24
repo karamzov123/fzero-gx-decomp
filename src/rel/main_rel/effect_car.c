@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
@@ -31,18 +32,6 @@
 #include "game/rand.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/phys_types.h"
-
-
-
-typedef struct ColipPhysObj {
-    u8 pad0[0x138];
-    u64 flags;
-    u8 pad140[0x30];
-    Vec3 car_momentum_after_hit;
-} ColipPhysObj;
-
-
-
 
 #include "game/game_main.h"
 #include "rel/main_rel/sound_api.h"
@@ -711,8 +700,8 @@ void effect_car_colip_update(EffectObject *effect) {
             s16 type;
             for (type = 0; type < 6; type++) {
                 for (index = 0; index < phys_get_obj_count(type); index++) {
-                    if (((ColipPhysObj *)phys_get_obj(type, index))->flags & PHYS_EFFECT) {
-                        normal = ((ColipPhysObj *)phys_get_obj(type, index))->car_momentum_after_hit;
+                    if (((PhysObj *)phys_get_obj(type, index))->flags & PHYS_EFFECT) {
+                        normal = ((PhysObj *)phys_get_obj(type, index))->car_momentum_after_hit;
                         power = 4.0f * mathutil_vec_normalize_len(&normal);
                         if (effect->per_type_int == 0) {
                             effect->per_type_state |= 3;
@@ -720,7 +709,7 @@ void effect_car_colip_update(EffectObject *effect) {
                             effect->per_type_state |= 1;
                         }
                         effect->per_type_int = 30;
-                        ((ColipPhysObj *)phys_get_obj(type, index))->flags &= ~PHYS_EFFECT;
+                        ((PhysObj *)phys_get_obj(type, index))->flags &= ~PHYS_EFFECT;
                         break;
                     }
                 }

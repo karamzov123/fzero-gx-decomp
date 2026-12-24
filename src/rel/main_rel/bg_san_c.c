@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "version.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
@@ -365,15 +366,6 @@ typedef struct BgPorTrailWork {
     BgPorTrailItem items[1];
 } BgPorTrailWork;
 
-
-typedef struct CarProgress {
-    u8 pad_0[0xB8];
-    s32 idx;
-} CarProgress;
-
-
-
-
 typedef struct BgPorTrailModelView {
     u8 pad_0[0x24];
     void *tex;
@@ -488,7 +480,7 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
             flags = coli_get_draw_area_flags(&pos, -1);
             cam = (CarProgress *)car_get_progress(car);
             if (cam != NULL) {
-                s32 idx = cam->idx;
+                s32 idx = cam->followed_sects[0];
                 if (idx >= 0) {
                     CourseTrackNode *data = stcoli_data->segments[idx].track;
                     if (data != NULL) {

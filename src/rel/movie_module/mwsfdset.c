@@ -39,8 +39,8 @@ extern void MWSTM_SetFlowLimit(void *stream, int minimum, int maximum);     /* M
 extern void MWSFLSC_SetFlowLimit(MwsPlayer *player, int limit);               /* MWSFLSC_SetFlowLimit */
 extern int SFD_GetPlyInf(SfdHandle *sfd, SfdPlyInf *inf);              /* SFD_GetPlyInf */
 extern int SFD_GetStreamInf(SfdHandle *sfd, SfdHdrInf *inf);              /* SFD_GetHdrInf */
-extern int SFD_GetCond(SfdHandle *sfd, int condition, int *value);   /* SFD_GetCond */
-extern int SFD_SetCond(SfdHandle *sfd, int condition, int value);    /* SFD_SetCond */
+extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */
+extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);    /* SFD_SetCond */
 extern int SFD_GetHnStat(SfdHandle *sfd);                              /* SFD_GetHnStat */
 extern int SFD_GetTime(SfdHandle *sfd, int *value, int *scale);      /* SFD_GetTime */
 extern int SFD_SetVideoCh(SfdHandle *sfd, int channel);                 /* SFD_SetVideoCh */
@@ -149,7 +149,7 @@ int mwPlyGetNumVideoCh(MwsPlayer *player) {
     return inf.video_element_count;
 }
 
-void MWSFD_SetCond(MwsPlayer *player, int condition, int value) {
+void MWSFD_SetCond(MwsPlayer *player, int condition, intptr_t value) {
     SFD_SetCond(player != 0 ? player->sfd : 0, condition, value);
 }
 
@@ -220,7 +220,7 @@ void mwPlySetSyncMode(MwsPlayer *player, int mode) {
 }
 
 int mwPlyGetSyncMode(MwsPlayer *player) {
-    int mode;
+    intptr_t mode;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2010802: mwPlyGetSyncMode: handle is invalid.");
@@ -385,5 +385,5 @@ void mwPlyAttachM2v(MwsPlayer *player, void *work, int size) {
         MWSFSVM_Error("E2093001 mwPlyAttachM2v: worksize is invalid.");
         return;
     }
-    SFD_SetCond(sfd, 0x31, (int)work);
+    SFD_SetCond(sfd, 0x31, (intptr_t)work);
 }

@@ -3,7 +3,7 @@
 /* sfd_set.c (CRI SFD): conditions and information. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-void SFSET_SetCond(SfdHandle *handle, int condition, int value);
+void SFSET_SetCond(SfdHandle *handle, int condition, intptr_t value);
 
 int SFD_GetHnStat(SfdHandle *handle) {
     if (SFLIB_CheckHn(handle) != 0) {
@@ -12,7 +12,7 @@ int SFD_GetHnStat(SfdHandle *handle) {
     return handle->playback_state;
 }
 
-static int sfset_CanSet(SfdHandle *handle, int condition, int value) {
+static int sfset_CanSet(SfdHandle *handle, int condition, intptr_t value) {
     if (condition == 6 && value == 1 && SFTRN_IsSetup(handle, 3) == 0) {
         return 0;
     }
@@ -22,13 +22,13 @@ static int sfset_CanSet(SfdHandle *handle, int condition, int value) {
     return 1;
 }
 
-static void sfset_SetCondDef(SfdHandle *handle, int condition, int value) {
+static void sfset_SetCondDef(SfdHandle *handle, int condition, intptr_t value) {
     if (sfset_CanSet(handle, condition, value) != 0) {
         handle->default_conditions[condition] = value;
     }
 }
 
-static void sfset_SetCondAll(int condition, int value) {
+static void sfset_SetCondAll(int condition, intptr_t value) {
     SfdHandle **slot;
     int i;
     SfdHandle *handle;
@@ -43,7 +43,7 @@ static void sfset_SetCondAll(int condition, int value) {
     SFLIB_libwork.default_conditions[condition] = value;
 }
 
-int SFD_SetCond(SfdHandle *handle, int condition, int value) {
+int SFD_SetCond(SfdHandle *handle, int condition, intptr_t value) {
     if (handle == 0) {
         sfset_SetCondAll(condition, value);
     } else {
@@ -56,13 +56,13 @@ int SFD_SetCond(SfdHandle *handle, int condition, int value) {
     return 0;
 }
 
-void SFSET_SetCond(SfdHandle *handle, int condition, int value) {
+void SFSET_SetCond(SfdHandle *handle, int condition, intptr_t value) {
     if (sfset_CanSet(handle, condition, value) != 0) {
         handle->conditions[condition] = value;
     }
 }
 
-int SFD_GetCond(SfdHandle *handle, int condition, int *value) {
+int SFD_GetCond(SfdHandle *handle, int condition, intptr_t *value) {
     if (handle == 0) {
         *value = SFLIB_libwork.default_conditions[condition];
     } else {
@@ -74,7 +74,7 @@ int SFD_GetCond(SfdHandle *handle, int condition, int *value) {
     return 0;
 }
 
-int SFSET_GetCond(SfdHandle *handle, int condition) {
+intptr_t SFSET_GetCond(SfdHandle *handle, int condition) {
     return handle->conditions[condition];
 }
 

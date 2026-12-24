@@ -79,6 +79,45 @@ void bg_met_load(void) {
 }
 
 typedef struct {
+    s32 life;        /* 0x00 */
+    Vec3 pos;      /* 0x04 */
+    Vec3 prev;     /* 0x10 */
+    Vec3 vel;      /* 0x1C */
+    s16 rot;         /* 0x28 */
+    s16 rotVel;      /* 0x2A */
+    f32 alpha;       /* 0x2C */
+    f32 size;        /* 0x30 */
+} BgMetCometParticle;
+
+typedef struct {
+    s32 is_on_path;      /* 0x00 */
+    s32 life;        /* 0x04 */
+    Vec3 pos;   /* 0x08 */
+    Vec3 prev;  /* 0x14 */
+    Vec3 vel;   /* 0x20 */
+    s16 rot_x;       /* 0x2C */
+    s16 rot_y;       /* 0x2E */
+    s16 spin_x;      /* 0x30 */
+    s16 spin_y;      /* 0x32 */
+    f32 alpha;
+    f32 size;        /* 0x38 */    BgMetCometParticle particles[20]; /* 0x3C */
+} BgMetComet;
+
+typedef struct BgMetTexModel {
+    u8 pad[0x24];
+    void *texobj;
+} BgMetTexModel;
+
+typedef struct BgMetCometField {
+    u8 pad_000[0x424];
+    void *comet_model;
+    BgMetTexModel *path_trail_model;
+    BgMetTexModel *sky_trail_model;
+    f32 density;
+    BgMetComet entries[100];
+} BgMetCometField;
+
+typedef struct {
     u8 pad_0[0x1B1E4];
     u16 add_color_timer;
 } BgMetTimerWork;
@@ -91,7 +130,7 @@ void bg_met_init(void) {
     bg_met_init_motes(obj);
     bg_met_init_comets(obj);
     ((BgMetTimerWork *)obj)->add_color_timer = 0;
-    obj->comet_density = 0.0f;
+    ((BgMetCometField *)obj)->density = 0.0f;
 }
 
 void bg_met_start(void) {
@@ -153,44 +192,6 @@ void bg_met_noop(void) {
 }
 
 
-typedef struct {
-    s32 life;        /* 0x00 */
-    Vec3 pos;      /* 0x04 */
-    Vec3 prev;     /* 0x10 */
-    Vec3 vel;      /* 0x1C */
-    s16 rot;         /* 0x28 */
-    s16 rotVel;      /* 0x2A */
-    f32 alpha;       /* 0x2C */
-    f32 size;        /* 0x30 */
-} BgMetCometParticle;
-
-typedef struct {
-    s32 is_on_path;      /* 0x00 */
-    s32 life;        /* 0x04 */
-    Vec3 pos;   /* 0x08 */
-    Vec3 prev;  /* 0x14 */
-    Vec3 vel;   /* 0x20 */
-    s16 rot_x;       /* 0x2C */
-    s16 rot_y;       /* 0x2E */
-    s16 spin_x;      /* 0x30 */
-    s16 spin_y;      /* 0x32 */
-    f32 alpha;
-    f32 size;        /* 0x38 */    BgMetCometParticle particles[20]; /* 0x3C */
-} BgMetComet;
-
-typedef struct BgMetTexModel {
-    u8 pad[0x24];
-    void *texobj;
-} BgMetTexModel;
-
-typedef struct BgMetCometField {
-    u8 pad_000[0x424];
-    void *comet_model;
-    BgMetTexModel *path_trail_model;
-    BgMetTexModel *sky_trail_model;
-    f32 density;
-    BgMetComet entries[100];
-} BgMetCometField;
 /* uniform random value in [0, 1] */
 #define RANDF() ((f32)(u16)effect_rand15() / 32767.0f)
 

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "layout_check.h"
+#include "game/course_data.h"
 #include "game/spot_light.h"
 #include "game/fog_channel.h"
 #include "game/course_data.h"
@@ -68,6 +69,28 @@ typedef struct BgLigWork {
 } BgLigWork;
 
 CHECK_SIZE(BgLigWork, 0xFD68);
+
+/* bg_win_gx (bg_win.c, ranking_d.c) */
+typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
+typedef struct {
+    u8 pad_0[0x04];
+    BgWinGxPos positions[5];
+    u8 pad_40[0x0C];
+    CourseObject *win_object_kind_2;
+    CourseObject *win_object_kind_3;
+    CourseObject *win_object_kind_4;
+    CourseObject *win_object_kind_5;
+    u8 podium_spot_count;
+    u8 bg_count;
+    u8 ground_count;
+    u8 pad_5F;
+    CourseObject *podium_spot_objects[5];
+    CourseObject *podium_objects[20];
+    CourseObject *ground_objects[20];
+    void *logo_models[5]; /* the TV logo, drawn by interview.c */
+} BgWinGxWork;
+
+CHECK_OFFSET(BgWinGxWork, logo_models, 0x114);
 
 /* bg_san's flags: an 11-wide grid of cloth nodes, joined by links, that moves the vertices of a flag model. */
 typedef struct CourseFlagNode {
@@ -226,25 +249,6 @@ typedef struct {
     f32 time;
     f32 duration;
 } BgAurWork;
-
-/* bg_win_gx (bg_win.c) */
-typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
-typedef struct {
-    u8 pad_0[0x04];
-    BgWinGxPos positions[5];
-    u8 pad_40[0x0C];
-    CourseObject *win_object_kind_2;
-    CourseObject *win_object_kind_3;
-    CourseObject *win_object_kind_4;
-    CourseObject *win_object_kind_5;
-    u8 podium_spot_count;
-    u8 bg_count;
-    u8 ground_count;
-    u8 pad_5F;
-    CourseObject *podium_spot_objects[5];
-    CourseObject *podium_objects[20];
-    CourseObject *ground_objects[25];
-} BgWinGxWork;
 
 /* bg_rai (ranking_c.c) */
 typedef struct {

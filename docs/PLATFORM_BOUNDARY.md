@@ -91,11 +91,12 @@ this library and the `force_effect_*` functions together.
 
 `python3 tools/consolidate/hostrun.py` compiles pieces of the game with gcc and sanitizers for 64-bit little-endian Linux and calls them
 from a test program. Nothing has run on another system. Some areas need the Japanese disc image and ffmpeg.
+It fails on a sanitizer report that `hostrun.py` does not list, and on a known fault that shows itself differently or not at all.
 
 | Piece | Compared with | Result |
 |---|---|---|
 | Math, matrix, quaternion and spline code | The host's math library | Right, except the faults listed below |
-| Strings, memory, number parsing, `printf` | The host's C library | Right, but `strcpy` reads the whole last word, which a sanitizer reports. `%a` cuts digits where glibc rounds. |
+| `sprintf`, `sscanf` for integers and words | The host's C library | Right; `%a` cuts digits where glibc rounds |
 | LZ, file loader, queue into auxiliary memory | `tools/avlz.py`, disc files through a stand-in disc | Same bytes |
 | Archive lookup (`arc.c`) | An archive built in host byte order | Right; a disc archive is refused, as the table above says |
 | THP bit reader, inverse DCT, colour rows | Reference formulas | Right |
@@ -131,8 +132,8 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
 | `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |
 | `mathutil_quat_from_two_vecs` (`mathutil_quat.c`) | Exactly opposite vectors give a wrong rotation, because the axis is not perpendicular to them | Take any perpendicular axis |
-| `ghost_pack_float` (`ghost.c`) | 0, values nearer to 0 than 2^-15 and values from 65536 up need more than the 21 bits that `ghost_pack_pos` gives them, which changes the neighbouring coordinate | Clamp the exponent |
-| `ReplayInfoEncode` (`replay.c`) | `done` has 4 entries but is read for every racer, and written when a computer racer finishes first; from racer 28 on that hits `buffer` | Use `done` for the first four racers only |
+| `ghost_pack_float` (`ghost.c`) | Handles sizes from 2^-15 to below 65536. Outside that the 5-bit exponent wraps: the value comes back wrong, and for 0 and many others the result is wider than the 21 bits that `ghost_pack_pos` gives it and changes the neighbouring coordinate | Clamp the exponent |
+| `ReplayInfoEncode` (`replay.c`) | `done` has 4 entries but is read for every racer, and set to 1 when a racer with its byte at 0 finishes as leader or with a controller. Racers 4 to 27 use the bytes of `active`, `controller_kinds` and `wheel_steering`, 28 and 29 those of `buffer`. On the GameCube byte 28 is the top of the address and never 0, so racer 28 is only skipped; byte 29 depends on the address. On a little-endian machine racers 28 and 29 can overwrite the low bytes of `buffer` | Use `done` for the first four racers only |
 | `av_load_init_tex_obj` (`avload.c`) | Limits the last mip level to the number of levels, not to one less, so a texture with a single level is given a second one; only CMPR and I4 textures subtract one. One layer of one character model is affected | After the format switch, limit it to `maxLod - 1` |
 | `av_disp_calc_vtx_num` (`avdisp.c`) | For models that the CPU moves it takes the skin header for the first material, so the count shown is wrong | Start behind the header |
 | `coli_find_nearest_sect` (`coli.c`) | On a stretch with branches it counts from branch 1 but starts at the record of the middle line, so the last branch is never looked at and a point on it can get a neighbouring segment | Start at the record of branch 1 |

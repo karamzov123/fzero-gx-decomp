@@ -73,12 +73,6 @@ typedef struct ADX_AMP ADX_AMP;
 
 typedef struct LSCObject LSCObject;
 
-
-typedef struct SoundCar {
-    u8 pad_0[0x4B0];
-    s16 slide_roll_angle;
-} SoundCar;
-
 typedef struct {
     f32 x, y, z;
 } SndVec;
@@ -2922,7 +2916,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
     f32 speed;
     u32 flags;
     u32 flags2;
-    SoundCar *obj;
+    CarBody *obj;
     s32 car = car_index;
 
     speed = car_get_speed(car);
@@ -2953,7 +2947,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = ((SoundCar *)car_get_body(car));
+        obj = ((CarBody *)car_get_body(car));
         if (PPC_ABS((s32)obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;

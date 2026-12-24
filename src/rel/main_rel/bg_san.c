@@ -433,7 +433,8 @@ typedef struct {
 } BgSanDustSource;
 
 typedef struct BgSanDustNode {
-	u8 pad_0[8];
+	void *next;
+	void (*draw)(void);
 	BgSanDustSource *source;
 } BgSanDustNode;
 
@@ -792,7 +793,8 @@ typedef struct BgSanSandCloudSource {
 } BgSanSandCloudSource;
 
 typedef struct {
-    u8 pad_0[0x8];
+    void *next;
+    void (*draw)(void);
     BgSanSandCloudSource *source;
 } BgSanSandCloudNode;
 
@@ -961,10 +963,10 @@ u32 bg_san_register_model(s32 index, AvModel **input) {
 
     switch (index) {
     case 0:
-        state->distort_texture = value;
+        ((BgSanWork *)state)->distort_texture = value;
         break;
     case 1:
-        state->unread_model_1_textures = value;
+        ((BgSanWork *)state)->unread_model_1_textures = value;
         break;
     case 2:
         if (state->flag_model_a == 0) {

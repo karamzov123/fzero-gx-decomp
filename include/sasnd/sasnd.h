@@ -463,14 +463,14 @@ CHECK_OFFSET(SndState, errorCallback, 0x5B1C);
 #endif
 
 /* ARAM request block; layout of the SDK's ARQRequest. */
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
+typedef void (*ARQCallback)(uintptr_t pointerToARQRequest);
 typedef struct ARQRequest {
     struct ARQRequest *next;
     u32 owner;
     u32 type;
     u32 priority;
-    u32 source;
-    u32 dest;
+    uintptr_t source;
+    uintptr_t dest;
     u32 length;
     ARQCallback callback;
 } ARQRequest;

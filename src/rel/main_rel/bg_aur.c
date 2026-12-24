@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/mode.h"
 #include "types.h"
@@ -33,10 +34,6 @@ typedef Vec3 BgAurVec;
 
 
 
-typedef struct {
-    u8 pad_0[0x118];
-    s32 lap;
-} CarProgress;
 
 #include "game/effect.h"
 
@@ -658,7 +655,7 @@ void bg_aur_update_elevators(BgAurWork *work) {
                 {
                     s32 car = camera_get_current_view_car();
                     if (car >= 0) {
-                        progress = (CarProgress *)car_get_progress(car);
+                        progress = car_get_progress(car);
                         if (progress != 0 && progress->lap + 1 == 3) {
                             work->wait = 0;
                             break;

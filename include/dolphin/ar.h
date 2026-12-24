@@ -13,8 +13,8 @@ typedef struct ARQRequest {
     u32 owner;
     u32 type;
     u32 priority;
-    u32 source;
-    u32 dest;
+    uintptr_t source;
+    uintptr_t dest;
     u32 length;
     ARQCallback callback;
 } ARQRequest;

@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/race_state.h"
 #include "game/emb_projection.h"
 #include "game/mode.h"
 #include "game/light.h"
@@ -35,6 +36,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "dol/av_model_archive.h"
 #include "game/driver.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/pad_analog.h"
@@ -59,20 +61,6 @@ typedef struct {
     void *model;
     void *tex;
 } ListEntry;
-
-/* car_draw_body_emblem */
-typedef struct {
-    u32 count;
-    u32 models;
-    void *entries;
-} MidEntry;
-
-/* car_draw_body_emblem */
-typedef struct {
-    void *first_model;
-    u32 first_name;
-    void *second_model;
-} SubEntry;
 
 /* car_free_emblem_models */
 typedef struct {
@@ -230,25 +218,8 @@ typedef struct {
     s16 kind;
 } CarGarageRef;
 
-/* CarDisp */
-typedef struct {
-    s32 count;
-    u8 pad_4[0x4];
-    void **items;
-} BurnerList;
-
 /* CarUpdate, car_update_ranking: the race state (defined with car_update_ranking) */
 typedef struct RaceRanking RaceRanking;
-
-/* car_free_models */
-typedef struct {
-    u8 pad_0[0xE];
-    u8 rank_order[0x1E];
-    u8 pad_2C[0x7B];
-    u8 race_index;
-    u8 pad_A8[0x3A];
-    u8 race_places[0xA0];
-} GridRaceState;
 
 /* car_get_own_player_index */
 struct CarGroundNormalOut {
@@ -334,19 +305,6 @@ typedef struct {
 typedef struct {
     u32 values[41];
 } CarKindFlagTable;
-
-/* car_coarsen_lod */
-typedef struct {
-    void *ptr;
-    s32 pad_4;
-} Elem;
-
-/* car_coarsen_lod */
-typedef struct {
-    s32 count;
-    s32 pad_4;
-    Elem *items;
-} CarList;
 
 extern void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 near_z, f32 far_z);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
@@ -546,7 +504,7 @@ void CarUpdate(struct RaceRanking *race);
 void car_free_bodies(void);
 void car_free_models(void);
 void car_exit(void);
-void car_set_grid_race_state(GridRaceState *value);
+void car_set_grid_race_state(RaceState *value);
 s32 car_compare_grid_order(s16 *a, s16 *b);
 void car_place_on_start_grid_common(f32 speed);
 void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
@@ -734,7 +692,7 @@ static CarHook car_calc_callback;
 static u8 car_has_emb_projection;
 static s32 car_uses_story_model;
 static CarCrashModel car_crash_model;
-static GridRaceState *car_grid_race_state;
+static RaceState *car_grid_race_state;
 static u8 car_port_cpu_car_indexes[4];
 static s32 car_port_ai_events[4];
 static s32 car_dark_fade_timers[30];
@@ -750,7 +708,7 @@ static s8 car_index_at_rank[0x1E];
 static f32 car_course_gaps[440];
 static f32 car_side_gaps[435];
 static u16 car_lod_draw_times[30][5];
-static struct { CarList *list; void *texture; } car_story_models;
+static struct { AvModelArchive *list; void *texture; } car_story_models;
 
 /* TU A .data (1F1D8..209C0), retail order */
 static char car_code_str_rgaze[8] = "RGAZE";
@@ -1207,11 +1165,11 @@ void car_draw_body_emblem(Car *car) {
     }
 
     if (car->flags & 0x04000000) {
-        value = ((SubEntry *)((MidEntry *)table[index].model)->entries)->first_model;
+        value = ((AvModelArchive *)table[index].model)->entries[0].model;
     } else if (car->kind == CAR_FSTING) {
-        value = ((SubEntry *)((MidEntry *)table[index].model)->entries)->second_model;
+        value = ((AvModelArchive *)table[index].model)->entries[1].model;
     } else {
-        value = ((SubEntry *)((MidEntry *)table[index].model)->entries)->first_model;
+        value = ((AvModelArchive *)table[index].model)->entries[0].model;
     }
 
 
@@ -2329,8 +2287,8 @@ void car_set_color(Car *car, s16 from, s16 to) {
     model = mdlload_texture_list(car_get_tex_file_name(car->kind, buf, to, flag));
     av_file_change_dir((char *)(((u8 *)car_str_two_dirs_up)));
     car->tex_size = av_disp_calc_tex_size((void *)model);
-    a = av_load_get_texture_data((void *)model->file, 0);
-    mem_util_copy((void *)(av_load_get_texture_data((void *)car->tex[from]->file, 0)), (void *)a, car->tex_size);
+    a = av_load_get_texture_data(model->file, 0);
+    mem_util_copy((void *)(av_load_get_texture_data(car->tex[from]->file, 0)), (void *)a, car->tex_size);
     av_load_free_texture_list(model);
     car->tex[toSlot] = car->tex[from];
     car->tex[from] = NULL;
@@ -3658,7 +3616,7 @@ void CarDisp(Car *car) {
             }
             if (car->flags & 0x200000) {
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model(((BurnerList *)car_crash_model.model)->items[car_get_crash_model_index(car->kind, ((BurnerList *)car_crash_model.model)->count) * 2]);
+                objput_draw_model(((AvModelArchive *)car_crash_model.model)->entries[car_get_crash_model_index(car->kind, ((AvModelArchive *)car_crash_model.model)->count)].model);
             } else {
                 if (car_is_forced_mid_lod(body->index)) {
                     idx = car_get_loaded_lod(car, 2);
@@ -3900,14 +3858,14 @@ void car_exit(void) {
 /* fzgx:end car_exit */
 
 /* fzgx:begin car_set_grid_race_state */
-void car_set_grid_race_state(GridRaceState *value) {
+void car_set_grid_race_state(RaceState *value) {
     car_grid_race_state = value;
 }
 /* fzgx:end car_set_grid_race_state */
 
 /* fzgx:begin car_compare_grid_order */
 s32 car_compare_grid_order(s16 *a, s16 *b) {
-    GridRaceState *obj;
+    RaceState *obj;
     CarBody *entry_a;
     CarBody *entry_b;
     s16 ia = *a;
@@ -3919,10 +3877,10 @@ s32 car_compare_grid_order(s16 *a, s16 *b) {
 
     if (((0) != obj) && obj->race_index != 0) {
         u16 index = obj->race_index - 1;
-        u8 *data = obj->race_places;
+        u8 *data = obj->players[0].race_places;
 
-        return (data + entry_b->index * 0xA0)[index] -
-               (data + entry_a->index * 0xA0)[index];
+        return (data + entry_b->index * sizeof(GamePlayer))[index] -
+               (data + entry_a->index * sizeof(GamePlayer))[index];
     }
     return (s8)entry_a->port - (s8)entry_b->port;
 }
@@ -8382,7 +8340,7 @@ void car_coarsen_lod(Car *car, s32 *value, s32 row) {
 void car_load_story_model(void) {
     if (car_story_models.texture == NULL) {
         car_story_models.texture = archive_load_tpl((u8 *)"init/storymdl.tpl");
-        car_story_models.list = (CarList *)archive_load_gma("init/storymdl.gma", car_story_models.texture);
+        car_story_models.list = (AvModelArchive *)archive_load_gma("init/storymdl.gma", car_story_models.texture);
     }
 }
 /* fzgx:end car_load_story_model */
@@ -8413,14 +8371,14 @@ void car_draw_story_model(void *mtx) {
         mathutil_mtxA_push();
         {
             s16 i;
-            for (i = 0; i < car_story_models.list->count; i++) {
+            for (i = 0; i < (s32)car_story_models.list->count; i++) {
                 mathutil_mtxA_peek();
                 if (i) {
                     u32 *q = &game_frame_count;
                     mathutil_mtxA_rotate_y((182.04444885253906f * (*q % 360)));
                 }
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model(car_story_models.list->items[i].ptr);
+                objput_draw_model(car_story_models.list->entries[i].model);
             }
         }
         mathutil_mtx_stack_drop();

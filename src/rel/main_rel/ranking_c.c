@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
@@ -13,16 +14,6 @@
 /* ranking_c.c: background floating-object grid update (main.rel, one translation unit) */
 
 typedef Vec3 RankingVector;
-
-
-
-
-typedef struct {
-    u8 pad_0[0x118];
-    u32 lap;
-} CarProgress;
-
-
 
 
 

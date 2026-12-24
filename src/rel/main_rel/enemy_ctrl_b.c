@@ -112,24 +112,8 @@ typedef struct Sprite {
 /* _prologue */
 
 /* _prologue */
-typedef struct HudAcProgress {
-    u8 pad_000[0x118];
-    int lap;
-    u8 pad_11c[0xd0];
-    u8 race_min;
-    u8 race_sec;
-    u16 race_ms;
-} HudAcProgress;
 
 /* _prologue */
-typedef struct HudSoloProgress {
-    unsigned char pad_000[0x118];
-    int lap;
-    unsigned char pad_11c[0xd0];
-    unsigned char race_min;
-    unsigned char race_sec;
-    unsigned short race_ms;
-} HudSoloProgress;
 
 /* _prologue */
 
@@ -434,13 +418,6 @@ typedef struct {
 } HudReverseWarningSprite;
 
 /* hud_update_reverse_warning */
-typedef struct HudWarningProgress {
-    u8 pad0[0x10c];
-    s32 is_reverse;
-} HudWarningProgress;
-
-
-
 
 /* hud_draw_course_view */
 
@@ -740,14 +717,14 @@ void hud_draw_view(void) {
 /* fzgx:begin hud_draw_view_1p */
 void hud_draw_view_1p(void) {
     int car_index;
-    HudSoloProgress *progress;
+    CarProgress *progress;
     int offset;
 
     car_index = camera_get_current_view_car();
     if (car_index == -1 || car_index < 0) {
         return;
     }
-    progress = ((HudSoloProgress *)car_get_progress(car_index));
+    progress = car_get_progress(car_index);
     if (progress != 0) {
         if (camera_get_view_count() == 1)
             sprite_set_wide_anchor(0x60);
@@ -769,8 +746,8 @@ void hud_draw_view_1p(void) {
             game_get_lap_count());
         if (((u8)hud_draw_above_race_time_dummy(0x268, 0x43)) != 0)
             offset = 0x25;
-        hud_draw_race_time(0x1bc, offset + 0x43, progress->race_min,
-            progress->race_sec, progress->race_ms);
+        hud_draw_race_time(0x1bc, offset + 0x43, progress->race_time.min,
+            progress->race_time.sec, progress->race_time.ms);
         hud_draw_lap_time(0x269, offset + 0x6e, ((int)camera_get_current_view()));
         hud_draw_lap_list(0x269, offset + 0x96);
         hud_draw_destroy_count(car_index, 0x268, offset);
@@ -859,14 +836,14 @@ break;
 /* fzgx:begin hud_draw_view_ac */
 void hud_draw_view_ac(void) {
     int car_index;
-    HudAcProgress *progress;
+    CarProgress *progress;
     int value;
 
     car_index = camera_get_current_view_car();
     if (car_index == -1 || car_index < 0) {
         return;
     }
-    progress = ((HudAcProgress *)car_get_progress(car_index));
+    progress = car_get_progress(car_index);
     if (progress == 0) {
         return;
     }
@@ -891,7 +868,7 @@ void hud_draw_view_ac(void) {
     if ((hud_draw_above_race_time_dummy(0x268, 0x43) & 0xff) != 0) {
         value = 0x25;
     }
-    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_min), (u8)(progress->race_sec), (u16)(progress->race_ms));
+    hud_draw_race_time(0x1bc, value + 0x43, (u8)(progress->race_time.min), (u8)(progress->race_time.sec), (u16)(progress->race_time.ms));
     hud_draw_lap_time(0x269, value + 0x6e, ((int)camera_get_current_view()));
     hud_draw_lap_list(0x269, value + 0x96);
     hud_draw_destroy_count( (int)(car_index), (int)(0x268), value);
@@ -1309,7 +1286,7 @@ void hud_draw_energy_meter(s32 car_index) {
     s32 period;
     Sprite *sprite;
 
-    actor = (CarProgress *)car_get_progress(car_index);
+    actor = car_get_progress(car_index);
     race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
     lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * ((lap_time != 0 && !(game_race_state.flags & 0x10)) ? race_time - lap_time : 9999);
@@ -1451,7 +1428,7 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     s32 period;
     Sprite *sprite;
 
-    actor = (CarProgress *)car_get_progress(car_index);
+    actor = car_get_progress(car_index);
     race_time = actor->race_time.min * 60000 + actor->race_time.sec * 1000 + actor->race_time.ms;
     lap_time = actor->lap_times[1].min * 60000 + actor->lap_times[1].sec * 1000 + actor->lap_times[1].ms;
     width = 0.5f * (lap_time != 0 ? race_time - lap_time : 9999);
@@ -2282,16 +2259,12 @@ s32 lap_count;
 
 /* fzgx:begin hud_draw_lap_count_split */
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
-    typedef struct {
-        u8 pad_0[0x118];
-        s32 lap;
-    } HudLapCountProgress;
     FontDrawPacket packet;
     u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
     s32 lap_number;
     s32 lap_total;
 
-    lap_number = ((HudLapCountProgress *)car_get_progress(car_index))->lap + 1;
+    lap_number = car_get_progress(car_index)->lap + 1;
     lap_total = game_get_lap_count();
     if (((hud_flags)[camera_get_current_view()] >> 26) & 1) {
         if (lap_total < 10) {
@@ -2411,13 +2384,8 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
 
 /* fzgx:begin hud_show_reverse_warning */
 void hud_show_reverse_warning(int car_index) {
-    typedef struct {
-        u8 pad_00[0x10C];
-        s32 is_reverse;
-        s32 reverse_changed;
-    } HudReverseProgress;
     u32 index;
-    HudReverseProgress *actor;
+    CarProgress *actor;
     HudReverseWarningSprite *state;
     f32 factor;
 
@@ -2426,7 +2394,7 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    actor = (HudReverseProgress *)car_get_progress(car_index);
+    actor = car_get_progress(car_index);
     if (actor == 0) {
         return;
     }
@@ -2485,7 +2453,7 @@ void hud_show_reverse_warning(int car_index) {
 void hud_update_reverse_warning(HudWarningSprite *object) {
     s32 state;
     s32 car_index;
-    HudWarningProgress *target;
+    CarProgress *target;
 
     state = object->state;
     object->state = (state + 1 > 59) ? 0 : ((++state < 0) ? 59 : state);
@@ -2500,7 +2468,7 @@ void hud_update_reverse_warning(HudWarningSprite *object) {
     }
     if (object->state == 0x1e) {
         car_index = object->car_index;
-        target = ((void *)car_get_progress(car_index));
+        target = car_get_progress(car_index);
         if (target != 0) {
             if (target->is_reverse == 0) {
                 object->used = 0;
@@ -2599,11 +2567,6 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     return n / 15.0f;
 }
 
-typedef struct HudStoryProgress {
-    u8 pad_00[0xF8];
-    f32 race_distance;         /* 0x0F8 */
-    f32 course_length;         /* 0x0FC */
-} HudStoryProgress;
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
@@ -2816,8 +2779,8 @@ void hud_draw_story_gauges(void) {
             sprite_set_wide_anchor(0xA0);
         }
         if (hud_story_source.race_state != NULL && hud_story_source.progress != NULL) {
-            HudStoryProgress *u8p = (HudStoryProgress *)hud_story_source.progress;
-            v = u8p->course_length * hud_story_source.race_state[4] - u8p->race_distance;
+            CarProgress *progress = hud_story_source.progress;
+            v = progress->course_length * hud_story_source.race_state[4] - progress->race_distance;
         }
         x0 = 105.0f;
         y0 = 24.0f;

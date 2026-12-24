@@ -57,7 +57,7 @@ static GXData gx_data;
 GXData *const gx = &gx_data;
 static MathutilData math_data;
 MathutilData *av_system_mathutil_data = &math_data;
-volatile union { u8 u8; u16 u16; u32 u32; f32 f32; u8 space[32]; } GXWGFifo;
+void GXPortWrite(u32 bits, u32 size) {}
 f32 av_material_ambient_color[4];
 static char open_path[2][512];
 static int open_count;

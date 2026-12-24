@@ -102,13 +102,18 @@ s32 bg_lig_register_entry(u32 rule, CourseObject *object) {
 }
 
 #include "dolphin/GXVert.h"
-extern s32 *OSGetHeapDesc(s32);
 extern void GXSetTevColor(s32 id, GXColor color);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
 u32 size;
 } HeapBlock;
+typedef struct HeapDesc {
+s32 size;
+HeapBlock *free;
+HeapBlock *allocated;
+} HeapDesc;
+extern HeapDesc *OSGetHeapDesc(s32);
 typedef struct HeapView { f32 x, y, z; } HeapView;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void bg_lig_draw_heap_map(s32 heap, HeapView *pos, f32 width, f32 height) {
@@ -171,7 +176,7 @@ VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
 VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
 if (head) {
-block = (HeapBlock *)head->size;
+block = ((HeapDesc *)head)->allocated;
 while (block) {
 GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
 GXSetTevColor(1, color);

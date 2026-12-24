@@ -11,6 +11,7 @@
 #include "game/race_select.h"
 #include "game/replay_state.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -1467,7 +1468,7 @@ void operation_menu_init(void) {
     u8 **progress_data;
     u8 **curve_cache;
     u8 **track_query_data;
-    u8 res[0x5c];
+    LoadHandle res;
     u8 buf[0xfc];
     s32 i;
     uintptr_t base;
@@ -1487,23 +1488,23 @@ void operation_menu_init(void) {
     track_query_data = operation_demo_track_query_data[0];
     for (i = 0; i < 9; i++) {
         sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
-        if (load_open((const char *)buf, res) != 0) {
-            size[0] = load_get_size(res);
+        if (load_open((const char *)buf, &res) != 0) {
+            size[0] = load_get_size(&res);
             data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, size[0], "operation.c", 2454);
             DCFlushRange(data[0], size[0] + 32);
-            load_read(res, data[0], (size[0] + 31) & ~31, 0);
-            load_close(res);
+            load_read(&res, data[0], (size[0] + 31) & ~31, 0);
+            load_close(&res);
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
-        if (load_open((const char *)buf, res) != 0) {
+        if (load_open((const char *)buf, &res) != 0) {
             machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarBody), "operation.c", 2472);
             progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarProgress), "operation.c", 2473);
             curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CurveCache), "operation.c", 2474);
             for (j = 0; j < 4; j++) {
                 track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(TrackQuery), "operation.c", 2476);
             }
-            load_read(res, operation_stream, (load_get_size(res) + 31) & ~31, 0);
-            load_close(res);
+            load_read(&res, operation_stream, (load_get_size(&res) + 31) & ~31, 0);
+            load_close(&res);
             base = (uintptr_t)operation_stream;
             mem_util_copy(machine_data[0], (void *)base, 0x5a0);
             mem_util_copy(progress_data[0], (void *)(base + 0x5a0), 0x1fc);

@@ -741,23 +741,6 @@ typedef struct FaceEntry_2 {
     void *texture;
 } FaceEntry_2;
 
-
-typedef struct FaceRacer {
-    u8 pad0[0x94];
-    u32 momentum_x;
-    u32 momentum_y;
-    u32 momentum_z;
-    u32 angular_momentum_x;
-    u32 angular_momentum_y;
-    u8 padA8[0x190 - 0xA8];
-    u32 spin_angle;
-    u8 pad194[2];
-    u8 spin_dir;
-    u8 pad197[0x478 - 0x197];
-    f32 drag;
-} FaceRacer;
-
-
 #include "mathutil_data.h"
 #include "game/game_main.h"
 
@@ -766,7 +749,7 @@ extern void face_restore_heap(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern f32 car_get_energy(u32);
-extern FaceRacer *car_get_body(u32);
+extern CarBody *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
@@ -816,7 +799,7 @@ static void face_draw_model(void *model, u32 id) {
         mathutil_mtxA_rotate_z(-0x4000);
         mathutil_mtxA_translate_z(-0.02f);
         if (game_get_submode() == SMD_GAME_RACE) {
-            FaceRacer *racer = car_get_body(id);
+            CarBody *racer = car_get_body(id);
             u32 seed;
             f32 a;
             f32 b;
@@ -831,10 +814,10 @@ static void face_draw_model(void *model, u32 id) {
                     mathutil_mtxA_rotate_z(racer->spin_angle);
                 }
             }
-            seed = racer->momentum_x ^ racer->momentum_y ^ racer->momentum_z;
+            seed = *(u32 *)&racer->momentum.x ^ *(u32 *)&racer->momentum.y ^ *(u32 *)&racer->momentum.z;
             k = 4e-5f * racer->drag;
-            a = ((seed ^ racer->angular_momentum_y) & 0xFFFF) / 65536.0f;
-            b = ((seed ^ racer->angular_momentum_x) & 0xFFFF) / 65536.0f;
+            a = ((seed ^ *(u32 *)&racer->angular_momentum.y) & 0xFFFF) / 65536.0f;
+            b = ((seed ^ *(u32 *)&racer->angular_momentum.x) & 0xFFFF) / 65536.0f;
             rx = k * a;
             ry = k * b;
             mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);

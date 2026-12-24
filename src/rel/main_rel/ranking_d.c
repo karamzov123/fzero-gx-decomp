@@ -4,6 +4,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/ranking.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/memcard_api.h"
@@ -632,25 +633,25 @@ void bg_win_gx_hide_podium_spot(void) {
     }
 }
 
-u32 bg_win_gx_register_model(s32 kind, u32 *value) {
-    BackgroundWork *obj;
+u32 bg_win_gx_register_model(s32 kind, void **value) {
+    BgWinGxWork *obj;
 
-    obj = current_background.work;
+    obj = (BgWinGxWork *)current_background.work;
     switch (kind) {
     case 3:
-        obj->win_model_3 = *value;
+        obj->logo_models[0] = *value;
         break;
     case 1:
-        obj->win_model_1 = *value;
+        obj->logo_models[3] = *value;
         break;
     case 2:
-        obj->win_model_2 = *value;
+        obj->logo_models[4] = *value;
         break;
     case 4:
-        obj->win_model_4 = *value;
+        obj->logo_models[1] = *value;
         break;
     case 0:
-        obj->win_model_0 = *value;
+        obj->logo_models[2] = *value;
         break;
     default:
         break;

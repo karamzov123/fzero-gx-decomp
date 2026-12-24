@@ -75,6 +75,11 @@ typedef struct THPDecoder {
     u32 gqr7;              /* 0x7C4 */
 } THPDecoder;
 
+typedef struct JpegCtx {
+    u8 *data;
+    THPDecoder *dec;
+} JpegCtx;
+
 u32 JpegDecReadBit(THPDecoder *decoder);
 
 #endif

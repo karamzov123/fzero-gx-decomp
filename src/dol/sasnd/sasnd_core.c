@@ -135,8 +135,8 @@ const char *const snd_version_string = snd_str_version;
 u8 sndSeqEndMarker[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 
 void SndPushOutCommand(u32 command);
-void SndArqCallback(u32 request);
-void SndArqFreeCallback(u32 request);
+void SndArqCallback(uintptr_t request);
+void SndArqFreeCallback(uintptr_t request);
 s32 SndInitAreas(u32 *size);
 void SndInitState(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u32 aramBase, uintptr_t version);
 void SndRunSeqs(void);
@@ -2061,8 +2061,8 @@ s32 SndInitAreas(u32 *size) {
 }
 #endif
 
-void SndArqFreeCallback(u32 request) {
-    u32 source = ((ARQRequest *)request)->source;
+void SndArqFreeCallback(uintptr_t request) {
+    uintptr_t source = ((ARQRequest *)request)->source;
 
     if (source != 0) {
         OSFreeToHeap(__OSCurrHeap, (void *)source);
@@ -2070,7 +2070,7 @@ void SndArqFreeCallback(u32 request) {
     sndArqBusy = 0;
 }
 
-void SndArqCallback(u32 request) {
+void SndArqCallback(uintptr_t request) {
     sndArqBusy = 0;
 }
 

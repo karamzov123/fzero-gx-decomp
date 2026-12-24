@@ -5,7 +5,7 @@ typedef struct SfdLibraryConfig {
     int vsync_frequency;
 } SfdLibraryConfig;
 
-extern const u32 SFPLY_cond_dfl[102];
+extern const intptr_t SFPLY_cond_dfl[102];
 
 void ADXM_Unlock(void);
 void ADXM_Lock(void);

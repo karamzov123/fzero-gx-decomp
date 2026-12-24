@@ -177,6 +177,7 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/scene_work.h"
+#include "game/main_rel/course_work.h"
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void free_camera_update_by_pad(void);
@@ -94246,12 +94247,12 @@ extern void mathutil_mtxA_rotate_y(s32);
 void tv_logo_disp(void) {
     void *object;
     s16 i;
-    u8 *base;
+    BgWinGxWork *work;
 
     if (!interview_tv_logo.active)
         return;
 
-    base = (u8 *)current_background.work;
+    work = (BgWinGxWork *)current_background.work;
 
     objput_set_z_mode(1, 7, 1);
     save_perspective();
@@ -94259,7 +94260,7 @@ void tv_logo_disp(void) {
 
     i = 0;
     while (i < 5) {
-        object = *(void **)(base + 0x114 + i * 4);
+        object = work->logo_models[i];
         if (object != 0) {
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&interview_tv_logo.pos);
@@ -95946,7 +95947,7 @@ static inline InterviewCameraStep *interview_get_camera_move(s32 set, s32 questi
     } else if (flag && interview_state >= 9) {
         entry = (InterviewCameraStep *)interview_camera_closing;
     } else {
-        entry = *(InterviewCameraStep **)((u8 *)&interview_camera_tracks + set * 64 + question * 4);
+        entry = (InterviewCameraStep *)(&interview_camera_tracks[set * 16])[question];
     }
     if (entry == NULL) {
         return NULL;

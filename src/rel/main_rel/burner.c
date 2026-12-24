@@ -638,7 +638,8 @@ typedef struct {
 } BurnerDrawView;
 
 typedef struct {
-    u8 pad_0[0x8];
+    void *next;
+    void (*draw)(void);
     BurnerDrawView *burner;
 } BurnerDrawNode;
 

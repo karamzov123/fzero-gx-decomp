@@ -300,7 +300,7 @@ FontBounds font_text_bounds;
 FontBounds font_highlight_bounds;
 volatile s32 font_file_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
 volatile s32 font_glyph_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
-u8 font_aram_request[0x20];
+ARQRequest font_aram_request;
 u32 font_aram_offsets[0x2C];
 FontViewer font_test_state;
 u8 font_state_saved;
@@ -2618,7 +2618,7 @@ void font_load_file_to_aram(void)
     ARQSetChunkSize(size);
     font_file_dma_busy = 1;
     DCFlushRange(p, size);
-    ARQPostRequest((ARQRequest *)&font_aram_request[0], 1, 0, 1, (uintptr_t)p, 0xF96000,
+    ARQPostRequest(&font_aram_request, 1, 0, 1, (uintptr_t)p, 0xF96000,
         size, (ARQCallback)font_file_dma_done_callback);
 
     while (flag == 1 && font_file_dma_busy != 0) {
@@ -2651,7 +2651,7 @@ void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
     }
 
     DCInvalidateRange(buffer, len);
-    ARQPostRequest((ARQRequest *)font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
+    ARQPostRequest(&font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
         len, (ARQCallback)font_glyph_dma_done_callback);
 
     while (font_glyph_dma_busy != 0) {

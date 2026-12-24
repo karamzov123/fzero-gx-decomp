@@ -32,7 +32,6 @@ typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
  * the number of model vertices on the node and their indices, position, previous and rest position, step, inverse
  * mass) and its links */
-typedef struct { u8 pad_0[0x8]; ClothObj **entries; } ClothTable;
 typedef struct {
     u8 flags;
     u8 region;
@@ -86,7 +85,7 @@ s32 cloth_test_state __attribute__((aligned(16))) = 0;
 u32 cloth_test_model_index = 0;
 u32 cloth_test_file_index = 0;
 void *cloth_test_textures = 0;
-ClothTable *cloth_test_archive = 0;
+AvModelArchive *cloth_test_archive = 0;
 u32 cloth_test_mode = 0;
 CasNode *cloth_nodes = 0;
 u32 cloth_node_count = 0;
@@ -118,7 +117,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)cloth_test_models) + 4, ((u8 *)cloth_test_models) + 4);
     cloth_test_textures = av_load_texture_list(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4, ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4);
-    cloth_test_archive = (ClothTable *)av_load_model_archive(buf, (void *)cloth_test_textures);
+    cloth_test_archive = av_load_model_archive(buf, (void *)cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
     event_set("ClothCalc", (TaskCallback)cloth_calc_task, 0, 5);
@@ -128,8 +127,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)((ClothTable *)cloth_test_archive)->entries;
-    obj = ((u32 **)obj)[idx * 2];
+    obj = (u32 *)cloth_test_archive->entries[idx].model;
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
     }
@@ -147,7 +145,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 void cloth_calc_task(void) {
 ClothObj *obj;
 ClothCalcVertex *vertices;
-obj = cloth_test_archive->entries[cloth_test_model_index * 2];
+obj = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
 if (obj == ((void *)0) ) {
 return;
 }
@@ -200,7 +198,7 @@ break;
 
 void cloth_disp_task(void) {
     ClothCamera *cam;
-    ClothTable *table;
+    AvModelArchive *table;
     ClothObj *model;
     ClothLineVertex v[2];
     u32 i;
@@ -213,7 +211,7 @@ void cloth_disp_task(void) {
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 0) || PAD_BIT(pad_any_buttons.pressed.buttons, 1)) {
         return;
     }
-    model = table->entries[cloth_test_model_index * 2];
+    model = (ClothObj *)table->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
@@ -720,7 +718,7 @@ void cloth_update_dangle_mode(void) {
     u32 j;
     CasNode *n;
 
-    model = cloth_test_archive->entries[cloth_test_model_index * 2];
+    model = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }
@@ -856,7 +854,7 @@ void cloth_update_spin_mode(void) {
     mathutil_mtxA_rotate_z(32768.0f * pad_axis_values[1].substickY);
     mathutil_mtxA_translate_xyz(-16.4f, -0.75f, 0.0f);
     mathutil_mtxA_to_mtx(mtx);
-    model = cloth_test_archive->entries[cloth_test_model_index * 2];
+    model = (ClothObj *)cloth_test_archive->entries[cloth_test_model_index].model;
     if (model == NULL) {
         return;
     }

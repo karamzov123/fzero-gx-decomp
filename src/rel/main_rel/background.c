@@ -1,4 +1,6 @@
 #include "minmax.h"
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/car_progress.h"
 #include "rel/main_rel/course_background.h"
 #include "game/mode.h"
 #include "game/scene_models.h"
@@ -118,19 +120,6 @@ typedef struct {
     u32 y;
     u32 z;
 } CreaturePosBits;
-
-
-typedef struct {
-    u8 pad_0[0x214];
-    u16 restart_timer;
-} CarBodyRestartView;
-
-typedef struct {
-    u8 pad_0[0xB8];
-    s32 followed_sect;
-    u8 pad_BC[0x84];
-    s32 restart_sect;
-} CarProgressSectView;
 
 typedef struct {
     u8 start_to_flags[8];
@@ -2092,8 +2081,8 @@ void background_setup_view(void) {
     static s32 background_view_car = -1;
     ViewSetupVec eye;
     ViewSetupVec pos;
-    CarProgressSectView *progress;
-    CarBodyRestartView *car;
+    CarProgress *progress;
+    CarBody *car;
     BackgroundState *data;
     u32 view_count;
     s32 slot;
@@ -2144,18 +2133,18 @@ void background_setup_view(void) {
     if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = 0x80000000;
     } else if (stcoli_data != NULL && target >= 0) {
-        car = ((CarBodyRestartView *)car_get_body(target));
-        progress = ((CarProgressSectView *)car_get_progress(target));
+        car = ((CarBody *)car_get_body(target));
+        progress = car_get_progress(target);
         car_get_pos(target, (void *)(ViewSetupVec *)(&pos));
         flags = car_get_flags(target);
         restart_timer = car != NULL ? car->restart_timer : 0;
-        if (progress != NULL && progress->followed_sect >= 0) {
+        if (progress != NULL && progress->followed_sects[0] >= 0) {
             table = stcoli_data->segments;
             use_restart_sect = 0;
             if (restart_timer != 0 && progress->restart_sect >= 0) {
                 use_restart_sect = 1;
             }
-            index = use_restart_sect ? progress->restart_sect : progress->followed_sect;
+            index = use_restart_sect ? progress->restart_sect : progress->followed_sects[0];
             /* an integer sum: with table[index] the compiler adds the member's offset last (3 words differ) */
             part = ((CourseSegment *)(index * sizeof(CourseSegment) + (uintptr_t)table))->track;
             if (part != NULL) {

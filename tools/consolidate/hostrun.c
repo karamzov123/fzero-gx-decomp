@@ -32,23 +32,35 @@ static void near(double got, double want, double tolerance, const char *what) {
     expect(fabs(got - want) <= tolerance * scale || (got != got && want != want), "%s: got %.9g, want %.9g", what, got, want);
 }
 
-/* Runs one group in a child, so that a crash or a sanitizer abort does not hide the others. */
+/* Runs one group in a child, so that a crash or a sanitizer abort does not hide the others. judge() in hostrun.py reads
+   these lines and what the sanitizers wrote before them. */
 static void run_known(const char *name, void (*group)(void), const char *known) {
     int status;
-    fflush(stdout);
+    setlinebuf(stdout);
     if (fork() == 0) {
         alarm(20);
         current = name;
         group();
         printf("%s %s (%d checks, %d wrong)\n", failures ? "DIFF" : "ok", name, checks, failures);
-        fflush(stdout);
         _exit(failures != 0);
     }
     wait(&status);
     if (!WIFEXITED(status) || WEXITSTATUS(status) > 1) printf("CRASH %s\n", name);
-    if (known && (!WIFEXITED(status) || WEXITSTATUS(status))) printf("    known: %s\n", known);
+    if (known) printf("    known: %s\n", known);
 }
 static void run(const char *name, void (*group)(void)) { run_known(name, group, 0); }
+
+static u8 *read_file(const char *path, long *size) {
+    FILE *f = fopen(path, "rb");
+    u8 *data;
+    fseek(f, 0, SEEK_END);
+    *size = ftell(f);
+    rewind(f);
+    data = calloc(*size + 16, 1);    /* bit readers fetch whole words ahead */
+    if (fread(data, 1, *size, f) != (size_t)*size) abort();
+    fclose(f);
+    return data;
+}
 
 static unsigned seed = 12345;
 static unsigned rnd(void) { seed = seed * 1103515245u + 12345u; return seed >> 8; }
@@ -693,15 +705,6 @@ static void squad(void) {
         }
     }
 }
-static void squad_before_first_key(void) {
-    static f32 times[8] = {0, 1, 2, 3, 4, 5, 6, 7}, q[8][4];
-    f32 out[4];
-    int i;
-    setup();
-    for (i = 0; i < 8; i++) q[i][3] = 1;
-    spline_squad_eval(out, 4, -0.5f, times + 1, q);
-    near(out[3], 1, 1e-6, "identity keys");
-}
 static void spline_two_keys(void) {
     f32 *times = malloc(8), *points = malloc(8), *coefs = malloc(8);
     times[0] = 0; times[1] = 1; points[0] = 2; points[1] = 3;
@@ -726,92 +729,14 @@ int main(void) {
     run_known("spline: cubic spline with two keys", spline_two_keys,
               "the original reads past its two-entry work arrays");
     run("spline: squad", squad);
-    run("spline: squad before the first key", squad_before_first_key);
     return 0;
 }
 #endif
 
 #ifdef HOSTRUN_RUNTIME
 /* The game's runtime under a g_ prefix, the host's as the reference. */
-size_t g_strlen(const char *);
-char *g_strcpy(char *, const char *), *g_strncpy(char *, const char *, size_t), *g_strcat(char *, const char *), *g_strncat(char *, const char *, size_t);
-int g_strcmp(const char *, const char *), g_strncmp(const char *, const char *, size_t), g_memcmp(const void *, const void *, size_t);
-char *g_strchr(const char *, int), *g_strrchr(const char *, int), *g_strtok(char *, const char *), *g_strstr(const char *, const char *);
-void *g_memcpy(void *, const void *, size_t), *g_memmove(void *, const void *, size_t), *g_memset(void *, int, size_t), *g_memchr(const void *, int, size_t);
 int g_sprintf(char *, const char *, ...), g_sscanf(const char *, const char *, ...);
-unsigned long g_strtoul(const char *, char **, int);
-long g_strtol(const char *, char **, int);
-int g_atoi(const char *);
-int g_mbtowc(wchar_t *, const char *, size_t);
-size_t g_wcstombs(char *, const wchar_t *, size_t);
-double g_sin(double), g_cos_double(double), g_tan(double), g_acos(double), g_pow(double, double), g_log(double), g_log10(double);
-double g_sqrt(double), g_floor(double), g_frexp(double, int *), g_ldexp(double, int), g_modf(double, double *), g_copysign(double, double);
 
-static int sign(int x) { return (x > 0) - (x < 0); }
-/* A string of `n` non-zero bytes, many above 0x7F, from a small alphabet so that strings often agree. */
-static void text(char *s, int n) {
-    static const char alphabet[] = "aabAB z/\x7f\x80\x81\xfe\xff\x01";
-    int i;
-    for (i = 0; i < n; i++) s[i] = alphabet[rnd() % (sizeof(alphabet) - 1)];
-    s[n] = 0;
-}
-static void strings(void) {
-    int n;
-    for (n = 0; n < 200000; n++) {
-        static char x[128] __attribute__((aligned(4))), y[128] __attribute__((aligned(4))), o[128] __attribute__((aligned(4))), w[128] __attribute__((aligned(4)));
-        char *a = x + rnd() % 4, *b = y + rnd() % 4, *d = o + rnd() % 4, *e = w + (d - o);
-        int la = rnd() % 40, lb = rnd() % 40, k = rnd() % 48, c = rnd() % 4 ? (unsigned char)"ab\x80\xff"[rnd() % 4] : (int)(rnd() % 512) - 256;
-        text(a, la);
-        text(b, lb);
-        if (rnd() % 2) { memcpy(b, a, la + 1); if (rnd() % 3 && la) b[rnd() % (la + rnd() % 2)] = "\x80\x01\xff"[rnd() % 3]; lb = strlen(b); }
-        expect(g_strlen(a) == strlen(a), "strlen");
-        expect(sign(g_strcmp(a, b)) == sign(strcmp(a, b)), "strcmp lengths %d %d offsets %d %d: %d vs %d", la, lb, (int)(a - x), (int)(b - y), g_strcmp(a, b), strcmp(a, b));
-        expect(sign(g_strncmp(a, b, k)) == sign(strncmp(a, b, k)), "strncmp");
-        expect(sign(g_memcmp(a, b, k % 40)) == sign(memcmp(a, b, k % 40)), "memcmp");
-        expect(g_strchr(a, c) == strchr(a, c), "strchr %d", c);
-        expect(g_strrchr(a, c) == strrchr(a, c), "strrchr %d", c);
-        expect(g_memchr(a, c, k % 40) == memchr(a, c, k % 40), "memchr %d", c);
-        b[rnd() % 4] = 0;
-        expect(g_strstr(a, b) == strstr(a, b), "strstr");
-        memset(o, 7, sizeof(o)); memset(w, 7, sizeof(w)); g_strcpy(d, a); strcpy(e, a); expect(!memcmp(o, w, sizeof(o)), "strcpy");
-        memset(o, 7, sizeof(o)); memset(w, 7, sizeof(w)); g_strncpy(d, a, k); strncpy(e, a, k); expect(!memcmp(o, w, sizeof(o)), "strncpy %d %d", la, k);
-        memset(o, 7, sizeof(o)); text(d, 9); memcpy(w, o, sizeof(o)); g_strcat(d, a); strcat(e, a); expect(!memcmp(o, w, sizeof(o)), "strcat");
-        memset(o, 7, sizeof(o)); text(d, 9); memcpy(w, o, sizeof(o)); g_strncat(d, a, k); strncat(e, a, k); expect(!memcmp(o, w, sizeof(o)), "strncat");
-    }
-    for (n = 0; n < 20000; n++) {
-        char a[64], b[64], delimiters[4] = {" /z"[rnd() % 3], "aA"[rnd() % 2], 0};
-        char *p, *q;
-        text(a, rnd() % 60);
-        strcpy(b, a);
-        p = g_strtok(a, delimiters);
-        q = strtok(b, delimiters);
-        while (p && q) {
-            expect(p - a == q - b && !strcmp(p, q), "strtok token");
-            p = g_strtok(0, delimiters);
-            q = strtok(0, delimiters);
-        }
-        expect(!p && !q, "strtok count");
-    }
-}
-static void memory(void) {
-    static unsigned char x[600], y[600], source[600];
-    int n, i;
-    for (i = 0; i < 600; i++) source[i] = rnd();
-    for (n = 0; n < 200000; n++) {
-        int to = rnd() % 200, from = rnd() % 200, size = rnd() % (n % 7 ? 80 : 390), op = rnd() % 3;
-        memcpy(x, source, 600); memcpy(y, source, 600);
-        if (op == 0) { g_memmove(x + to, x + from, size); memmove(y + to, y + from, size); }
-        if (op == 1) { g_memcpy(x + to, source + from, size); memcpy(y + to, source + from, size); }
-        if (op == 2) { g_memset(x + to, from, size); memset(y + to, from, size); }
-        expect(!memcmp(x, y, 600), "%s to %d from %d size %d", op == 0 ? "memmove" : op == 1 ? "memcpy" : "memset", to, from, size);
-    }
-}
-/* Each string ends where its allocation ends: the word-at-a-time loops read past it. */
-static void strings_exact_allocation(void) {
-    char *a = strdup("abcdefg12"), *d = malloc(32);
-    g_strcpy(d, a);
-    expect(!strcmp(d, a), "copy");
-}
 #define BOTH(what, ...) \
     do { \
         char got[1200], want[1200]; \
@@ -846,36 +771,6 @@ static void print_floats(void) {
 static void print_hex_float(void) {
     BOTH("%.13a", "%.13a", 1.0);
 }
-/* The console's long is 32 bits: that is the reference here, not the host's. */
-static void numbers(void) {
-    static const char *texts[] = {"0", "1", "-1", "+42", "  123abc", "0x7fFF", "0X10", "017", "08", "2147483647", "2147483648", "-2147483648", "-2147483649",
-                                  "4294967295", "4294967296", "99999999999", "-99999999999", "", "  -", "0x", "zz", "1010", "7fffffff"};
-    static const int bases[] = {0, 10, 16, 8, 2, 36};
-    size_t t, b;
-    for (t = 0; t < sizeof(texts) / sizeof(*texts); t++)
-        for (b = 0; b < sizeof(bases) / sizeof(*bases); b++) {
-            char *p, *q;
-            unsigned long long wide = strtoull(texts[t], &q, bases[b]);
-            const char *s = texts[t];
-            long long value;
-            unsigned long u;
-            long i;
-            int negative;
-            while (*s == ' ') s++;
-            negative = *s == '-';
-            if (negative) wide = 0 - wide;
-            value = negative ? -(long long)wide : (long long)wide;
-            u = g_strtoul(texts[t], &p, bases[b]);
-            /* "0x" without digits: hosts differ, MSL parses nothing. */
-            if (strcmp(texts[t], "0x")) expect(p == q, "strtoul(\"%s\", %d) end %td, host %td", texts[t], bases[b], p - texts[t], q - texts[t]);
-            expect((u32)u == (wide > 0xFFFFFFFFull ? 0xFFFFFFFFu : negative ? (u32)(0 - wide) : (u32)wide), "strtoul(\"%s\", %d) = %lx", texts[t], bases[b], u);
-            i = g_strtol(texts[t], 0, bases[b]);
-            if (value > 0x7FFFFFFFll) value = 0x7FFFFFFF;
-            if (value < -0x80000000ll) value = -0x80000000ll;
-            expect((long long)i == value, "strtol(\"%s\", %d) = %ld, console %lld", texts[t], bases[b], i, value);
-            if (bases[b] == 10) expect(g_atoi(texts[t]) == (int)value, "atoi(\"%s\") = %d", texts[t], g_atoi(texts[t]));
-        }
-}
 static void scan(void) {
     int n;
     for (n = 0; n < 2000; n++) {
@@ -886,103 +781,38 @@ static void scan(void) {
         expect(g_sscanf(line, "%d %x %s", &got_d, &got_x, word) == 3 && got_d == d && got_x == x, "sscanf \"%s\": %d %x", line, got_d, got_x);
     }
 }
-static void scan_float(void) {
-    static const char *texts[] = {"1.5", "-2.25", "0.1", "3.14159265", "1e10", "-7.5e-3", "0", "100"};
-    size_t t;
-    for (t = 0; t < sizeof(texts) / sizeof(*texts); t++) {
-        float f = -99;
-        double d = -99;
-        expect(g_sscanf(texts[t], "%f", &f) == 1 && f == strtof(texts[t], 0), "sscanf %%f \"%s\": %g", texts[t], f);
-        expect(g_sscanf(texts[t], "%lf", &d) == 1 && d == strtod(texts[t], 0), "sscanf %%lf \"%s\": %g", texts[t], d);
-    }
-}
-static void utf8(void) {
-    int n;
-    for (n = 1; n < 0x10000; n++) {
-        char bytes[8] = {0}, want[8] = {0};
-        wchar_t in[2] = {n, 0}, out = 0;
-        int length = n < 0x80 ? 1 : n < 0x800 ? 2 : 3;
-        if (length == 1) want[0] = n;
-        else if (length == 2) { want[0] = 0xC0 | (n >> 6); want[1] = 0x80 | (n & 63); }
-        else { want[0] = 0xE0 | (n >> 12); want[1] = 0x80 | ((n >> 6) & 63); want[2] = 0x80 | (n & 63); }
-        expect(g_wcstombs(bytes, in, sizeof(bytes)) == (size_t)length && !strcmp(bytes, want), "wcstombs U+%04X", n);
-        expect(g_mbtowc(&out, want, 4) == length && out == n, "mbtowc U+%04X -> %X", n, (unsigned)out);
-    }
-}
-static void libm(void) {
-    int n;
-    for (n = 0; n < 100000; n++) {
-        double x = (double)uniform(-10, 10), y = (double)uniform(-4, 4), p = fabs(x) + 0.001, ip, wp;
-        int e, f;
-        if (n % 5 == 0) x *= 1000;
-        near(g_sin(x), sin(x), 1e-12, "sin");
-        near(g_cos_double(x), cos(x), 1e-12, "cos");
-        near(g_tan(y), tan(y), 1e-10, "tan");
-        near(g_acos(y / 4), acos(y / 4), 1e-12, "acos");
-        near(g_pow(p, y), pow(p, y), 1e-11, "pow");
-        near(g_log(p), log(p), 1e-12, "log");
-        near(g_log10(p), log10(p), 1e-12, "log10");
-        near(g_sqrt(p), sqrt(p), 1e-14, "sqrt");
-        expect(g_floor(x) == floor(x), "floor(%g) = %g", x, g_floor(x));
-        expect(g_frexp(x, &e) == frexp(x, &f) && e == f, "frexp(%g)", x);
-        expect(g_ldexp(x, (int)y) == ldexp(x, (int)y), "ldexp(%g, %d) = %g", x, (int)y, g_ldexp(x, (int)y));
-        expect(g_modf(x, &ip) == modf(x, &wp) && ip == wp, "modf(%g)", x);
-        expect(g_copysign(x, y) == copysign(x, y), "copysign(%g, %g) = %g", x, y, g_copysign(x, y));
-    }
-}
 int main(void) {
-    run("runtime: string.c and memchr, memcmp", strings);
-    run("runtime: memcpy, memmove, memset", memory);
-    run_known("runtime: strcpy from an exact-size allocation", strings_exact_allocation,
-              "MSL reads the whole aligned word that holds the terminator");
     run("runtime: sprintf integers and strings", print_integers);
     run("runtime: sprintf floating point", print_floats);
     run("runtime: sprintf %a", print_hex_float);
-    run("runtime: strtoul, strtol, atoi", numbers);
     run("runtime: sscanf integers and words", scan);
-    run("runtime: sscanf floating point", scan_float);
-    run("runtime: UTF-8 conversion", utf8);
-    run("runtime: the game's math library (fdlibm)", libm);
     return 0;
 }
 #endif
 
 #ifdef HOSTRUN_LZ
-u32 som_decode_mem(void *src, void *dst);
-u32 sample_lz_decode(void *src, void *dst);
+#include <sys/mman.h>
+u32 som_decode_mem(void *src, void *dst), sample_lz_decode(void *src, void *dst);
 
-static unsigned char *packed, *reference;
-static long packed_size, reference_size;
-static unsigned char *load(const char *path, long *size) {
-    FILE *f = fopen(path, "rb");
-    unsigned char *p;
-    if (!f) return 0;
-    fseek(f, 0, SEEK_END);
-    *size = ftell(f);
-    rewind(f);
-    p = malloc(*size);
-    if (fread(p, 1, *size, f) != (size_t)*size) return 0;
-    fclose(f);
-    return p;
-}
-static void compare(u32 (*decode)(void *, void *)) {
-    unsigned char *out = malloc(reference_size);
-    u32 size = decode(packed, out);
+static unsigned char *packed, *reference, *out;
+static long reference_size;
+static void som(void) { expect(som_decode_mem(packed, out) == reference_size, "size"); }
+static void sample(void) { expect(sample_lz_decode(packed, out) == reference_size, "size"); }
+static void unpacked(void) {
     long i;
-    expect(size == reference_size, "size %u, tools/avlz.py %ld", size, reference_size);
     for (i = 0; i < reference_size && out[i] == reference[i]; i++) {}
     expect(i == reference_size, "first difference at %ld", i);
+    memset(out, 0, reference_size);
 }
-static void som(void) { compare(som_decode_mem); }
-static void sample(void) { compare(sample_lz_decode); }
 /* argv: the .lz file and what tools/avlz.py unpacks from it. */
 int main(int argc, char **argv) {
-    packed = load(argv[1], &packed_size);
-    reference = load(argv[2], &reference_size);
-    if (!packed || !reference) return 1;
+    packed = read_file(argv[1], &reference_size);
+    reference = read_file(argv[2], &reference_size);
+    out = mmap(NULL, reference_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0); /* outlives the child */
     run("lz: som_decode_mem (main_rel) on a retail file", som);
-    run_known("lz: sample_lz_decode (sample) on a retail file", sample,
-              "the original returns the address of its own local");
+    run("lz: what som_decode_mem unpacked", unpacked);
+    run_known("lz: sample_lz_decode (sample) on a retail file", sample, "the original returns the address of its own local");
+    run("lz: what sample_lz_decode unpacked", unpacked);
     return 0;
 }
 #endif

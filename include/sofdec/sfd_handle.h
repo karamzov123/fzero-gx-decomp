@@ -423,8 +423,8 @@ struct SfdHandle {
     SfdPlaybackSettings playback_settings;
     SfdPlaybackRuntime playback_runtime;
     SfdErrorInfo error_info;
-    int conditions[100];
-    int default_conditions[100];
+    intptr_t conditions[100];
+    intptr_t default_conditions[100];
     SfdTimerState timer_state;
     SfdBufferState buffers[8];
     SfdVideoFrame video_frames[16];
@@ -447,7 +447,7 @@ typedef struct SfdTimerLibraryWork {
 } SfdTimerLibraryWork;
 
 typedef struct SfdLibraryWork {
-    int default_conditions[100];
+    intptr_t default_conditions[100];
     const SfdTransportRegistry *transport_registry_source;
     int vsync_frequency;
     int cleared_word;
@@ -471,8 +471,8 @@ int SFBUF_GetTermFlg(SfdHandle *handle, int buffer);                /* SFBUF_Get
 void SFBUF_SetTermFlg(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
 int SFBUF_GetPrepFlg(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */
 void SFBUF_SetPrepFlg(SfdHandle *handle, int buffer, int prepared); /* SFBUF_SetPrepFlg */
-int SFSET_GetCond(SfdHandle *handle, int condition);             /* SFSET_GetCond */
-void SFSET_SetCond(SfdHandle *handle, int condition, int value); /* SFSET_SetCond */
+intptr_t SFSET_GetCond(SfdHandle *handle, int condition);             /* SFSET_GetCond */
+void SFSET_SetCond(SfdHandle *handle, int condition, intptr_t value); /* SFSET_SetCond */
 int SFTRN_IsSetup(SfdHandle *handle, int transport);             /* SFTRN_IsSetup */
 int SFTRN_GetTermFlg(SfdHandle *handle, int transport);             /* SFTRN_GetTermFlg */
 void SFTRN_SetTermFlg(SfdHandle *handle, int transport, int terminated); /* SFTRN_SetTermFlg */

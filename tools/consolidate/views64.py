@@ -14,7 +14,7 @@ import collections, concurrent.futures as cf, functools, re, subprocess, sys
 BASE = '-std=c11 -ffreestanding -fsyntax-only -w -ferror-limit=0 -Iinclude -Ibuild/GFZE01/include -Ibuild/hostc -DVERSION=0 -DBUILD_VERSION=0'.split()
 SIZES = {'u8': 1, 's8': 1, 'char': 1, 'signed char': 1, 'unsigned char': 1, 'BOOL8': 1, 'u16': 2, 's16': 2, 'short': 2, 'unsigned short': 2,
          'u64': 8, 's64': 8, 'f64': 8, 'double': 8, 'OSTime': 8, 'long long': 8, 'unsigned long long': 8}
-BEHIND = re.compile(r'\*\)\s*\([\w.>-]+ \+ 1\)')     # (Element *)(header + 1)
+BEHIND = re.compile(r'\([\w ]+\*\)\s*\([\w.>-]+ \+ 1\)')     # (Element *)(header + 1), at the cast
 PAD = re.compile(r'(?:^|_)(?:pad|unk|unused|unread|gap|filler)', re.I)
 QUAL = re.compile(r'\b(?:const|volatile|extern|static)\b ?')
 
@@ -78,7 +78,9 @@ def scan(path):
         if not m: continue
         d, kind, rest = len(m[1]), m[2], m[3]
         loc = re.search(r'<([^>]*)>', rest)
-        for q in re.finditer(r'(?:line|\.[ch]):(\d+):\d+', loc[1] if loc else ''): line = int(q[1])
+        begin = None
+        for q in re.finditer(r'(?:(?:line|\.[ch]):(\d+)|col):(\d+)', loc[1] if loc else ''):
+            line = int(q[1] or line); begin = begin or (line, int(q[2]))
         types = re.findall(r"'([^']*)'", rest)
         while stack and stack[-1][0] >= d: stack.pop()
         if d == 2 and kind in ('FunctionDecl', 'VarDecl') and types:
@@ -95,9 +97,9 @@ def scan(path):
             to = stack[-1][2]; fr = record(types[0])
             if kind == 'ImplicitCastExpr' and 'LValueToRValue' not in rest and 'Decay' not in rest: pass
             else:
-                stack.pop()
-                if fr and fr != to: casts.add((to, fr, line))
-        if kind == 'CStyleCastExpr' and types and '*' in types[0] and record(types[0]): stack.append((d, 'cast', record(types[0])))
+                at = stack.pop()[3]
+                if fr and fr != to: casts.add((to, fr, *at))
+        if kind == 'CStyleCastExpr' and types and '*' in types[0] and record(types[0]): stack.append((d, 'cast', record(types[0]), begin or (line, 1)))
     names = {r for _, rs, _ in decls for r in rs if r} | {x for c in casts for x in c[:2]}
     return path, decls, casts, {n: tuple(leaves(n, small, big)) for n in names}
 
@@ -134,11 +136,11 @@ def main():
                 if bad: found[(f, r, have[ref], ref)][0].add(name); found[(f, r, have[ref], ref)][1][:] = bad
     for f, _, casts, l in res:
         text = open(f, encoding='utf-8', errors='replace').read().split('\n')
-        for to, fr, line in casts:
+        for to, fr, line, col in casts:
             if not l.get(to) or not l.get(fr): continue
             a, b = (to, fr) if len(l[to]) <= len(l[fr]) else (fr, to)
             bad = breaks(l[a], l[b])
-            if bad and BEHIND.search(text[line - 1] if line <= len(text) else ''): behind[f'{to} behind {fr}'] += 1; continue
+            if bad and line <= len(text) and BEHIND.match(text[line - 1].encode()[col - 1:].decode('utf-8', 'replace')): behind[f'{to} behind {fr}'] += 1; continue
             if bad: found[(f, a, b, f)][0].add(f'cast:{line}'); found[(f, a, b, f)][1][:] = bad
     rows = [(f, r, t, ref, sorted(s), bad) for (f, r, t, ref), (s, bad) in found.items()]
     if args: rows = [x for x in rows if set(args) & {x[1], x[2], *x[4]}]

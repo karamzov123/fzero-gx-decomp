@@ -1,4 +1,6 @@
 #include "minmax.h"
+#include "game/scene_work.h"
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/mode.h"
@@ -110,37 +112,6 @@ typedef struct {
     f32 last_pos;
 } CpuBlock;
 
-typedef struct {
-    u32 flags;
-    s16 id;
-    s16 kind;
-    u8 pad_8[0x14];
-    f32 slide_yaw_scale;
-    u8 pad_20[0xC];
-    f32 slip_scale;
-    u8 pad_30[0x4C];
-    f32 pos[3];
-    u8 pad_88[0x64];
-    f32 body_mtx[3][4];
-    u8 pad_11C[0x60];
-    f32 speed;
-    u8 pad_180[4];
-    f32 energy;
-    u8 pad_188[2];
-    u8 boost_timer;
-    u8 pad_18B[0x31];
-    f32 ground_normal[3];
-    u8 pad_1C8[0x68];
-    f32 boost_strength;
-    u8 pad_234[0x250];
-    CpuBlock *cpu_driver;
-    u8 pad_488[0x86];
-    u8 cpu_takeover;
-    u8 pad_50F[0x620 - 0x50F];
-} Machine;
-
-
-
 
 typedef struct CpuOutput {
     u32 flags;
@@ -174,7 +145,7 @@ extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
 extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
 #define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
 #endif
-extern Machine *car_get_body(s32 index);
+extern CarBody *car_get_body(s32 index);
 extern CarProgress *car_get_progress(s32 index);
 extern f32 car_get_speed(s32 index);
 extern u8 car_get_count(void);
@@ -186,8 +157,8 @@ extern f32 car_get_worst_player_race_distance(void);
 extern f32 car_get_side_gap(u32 a, s32 b);
 extern f32 car_get_course_gap(s32 a, s32 b);
 extern s32 car_is_debug_enabled(void);
-extern void enemy_ctrl_update_scripted_mode(Machine *m);
-extern void enemy_ctrl_update_formation(Machine *car);
+extern void enemy_ctrl_update_scripted_mode(CarBody *m);
+extern void enemy_ctrl_update_formation(CarBody *car);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
 extern size_t fread(void *dst, size_t size, size_t count, void *file);
@@ -394,7 +365,7 @@ f32 enemy_ctrl_best_player_distance;
 f32 enemy_ctrl_worst_player_distance;
 f32 enemy_ctrl_line_scale;
 
-void enemy_ctrl_setup_cars(Machine *racer);
+void enemy_ctrl_setup_cars(CarBody *racer);
 void enemy_ctrl_reset_ai(void *body);
 
 #define LINE(lane, i) enemy_ctrl_line_data[((lane) << 9) + (i)]
@@ -441,16 +412,16 @@ static s32 cpu_outside_ranges(f32 pos) {
     return 1;
 }
 
-static void cpu_deal_slots(Machine *car, CpuBlock *ai) {
+static void cpu_deal_slots(CarBody *car, CpuBlock *ai) {
     CpuSlot *slot = enemy_ctrl_cpu_slots;
     u32 threshold = 32767.0f * enemy_ctrl_cpu_level.boost_rate * (0.01 * enemy_ctrl_params[ai->param].dash_plate_rate);
     u32 i;
 
     for (i = 0; i < enemy_ctrl_cpu_slot_count; i++, slot++) {
         if (threshold < cpu_rand()) {
-            slot->mask &= ~((u32)0x80000000 >> car->id);
+            slot->mask &= ~((u32)0x80000000 >> car->index);
         } else {
-            slot->mask |= (u32)0x80000000 >> car->id;
+            slot->mask |= (u32)0x80000000 >> car->index;
         }
     }
 }
@@ -538,7 +509,7 @@ static inline void cpu_init_slots(s32 index) {
     }
 }
 
-void enemy_ctrl_init(Machine *cars) {
+void enemy_ctrl_init(CarBody *cars) {
     ColiState *track;
     s32 loaded;
     EnemyFile *fp;
@@ -635,7 +606,7 @@ void enemy_ctrl_init(Machine *cars) {
     enemy_ctrl_setup_cars(cars);
 }
 
-void enemy_ctrl_setup_cars(Machine *racer) {
+void enemy_ctrl_setup_cars(CarBody *racer) {
     CpuBlock *sub;
     s32 offset;
     u32 i;
@@ -679,12 +650,12 @@ void enemy_ctrl_setup_cars(Machine *racer) {
     }
 }
 
-void EnemyTotalControlMain(Machine *cars) {
+void EnemyTotalControlMain(CarBody *cars) {
     CarProgress *progress;
     u32 i;
     u32 j;
     CpuBlock *cpu;
-    Machine *car;
+    CarBody *car;
     EnemyFile *file;
     s8 count;
     f32 gap;
@@ -815,7 +786,7 @@ static inline f64 clamp_value(f32 x) {
 }
 
 void enemy_ctrl_reset_ai(void *body) {
-    Machine *car = (Machine *)body;
+    CarBody *car = (CarBody *)body;
     CpuBlock *ai;
     u32 saved_heap;
     s16 id;
@@ -849,7 +820,7 @@ void enemy_ctrl_reset_ai(void *body) {
         ai->flags |= 0x800000;
     if (car->slide_yaw_scale < 21.0)
         ai->flags |= 0x400000;
-    if (car->boost_strength > 15.0)
+    if (car->boost_power > 15.0)
         ai->flags |= 0x200000;
     ai->flags = (ai->flags & ~0x8000) | ((enemy_ctrl_params[ai->param].flags >> 14) & 0x8000);
     ai->flags = (ai->flags & ~0x4000) | ((enemy_ctrl_params[ai->param].flags >> 14) & 0x4000);
@@ -897,7 +868,7 @@ static inline u8 cpu_wanted_state(CarProgress *prog) {
     }
 }
 
-void EnemyControlMain(Machine *car) {
+void EnemyControlMain(CarBody *car) {
     f32 boost;
     f32 a[3];
     f32 b[3];
@@ -990,12 +961,12 @@ void EnemyControlMain(Machine *car) {
     {
         f32 x;
 
-        x = car->pos[0];
-        base = car->pos[1];
-        dist = car->pos[2];
+        x = car->pos.x;
+        base = car->pos.y;
+        dist = car->pos.z;
         mtx_set_translate((void *)LC_BASE, x, base, dist);
     }
-    prog = car_get_progress(car->id);
+    prog = car_get_progress(car->index);
     road_width = prog->road_width;
     scale = 1.0f / road_width;
     ai->prev_lateral = ai->lateral;
@@ -1095,26 +1066,26 @@ void EnemyControlMain(Machine *car) {
                 best_kind = 0;
                 for (i = 0; i < count; i++) {
                     kind = 0;
-                    if (car->id == i) {
+                    if (car->index == i) {
                         continue;
                     }
                     if (ai->target_car == i && ai->timer != 0) {
                         continue;
                     }
-                    if (enemy_ctrl_cpu_pairs->branch[car->id] != enemy_ctrl_cpu_pairs->branch[i]) {
+                    if (enemy_ctrl_cpu_pairs->branch[car->index] != enemy_ctrl_cpu_pairs->branch[i]) {
                         continue;
                     }
-                    gap = car_get_course_gap(car->id, i);
+                    gap = car_get_course_gap(car->index, i);
                     if (fabs(best_dist) < fabs(gap)) {
                         continue;
                     }
-                    side_gap = car_get_side_gap(car->id, i);
-                    if (cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->id], i) && fabs(side_gap) < 4.0) {
+                    side_gap = car_get_side_gap(car->index, i);
+                    if (cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->index], i) && fabs(side_gap) < 4.0) {
                         if (car->speed > car_get_speed(i)) {
                             kind = 1;
                         }
                     }
-                    if ((cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->id], i) || cpu_bit(enemy_ctrl_cpu_pairs->close_behind[car->id], i)) && fabs(side_gap) < 10.0) {
+                    if ((cpu_bit(enemy_ctrl_cpu_pairs->close_ahead[car->index], i) || cpu_bit(enemy_ctrl_cpu_pairs->close_behind[car->index], i)) && fabs(side_gap) < 10.0) {
                         u32 r = enemy_ctrl_random_seed * 0x41C64E6D + 0x3039;
 
                         enemy_ctrl_random_seed = r;
@@ -1319,7 +1290,7 @@ void EnemyControlMain(Machine *car) {
                 } else {
                     mask = enemy_ctrl_cpu_slots[slot].mask;
                 }
-                if (!cpu_bit(mask, car->id)) {
+                if (!cpu_bit(mask, car->index)) {
                     continue;
                 }
                 scratch_value = road_width * (0.5 * (z->left + z->right));
@@ -1404,7 +1375,7 @@ void EnemyControlMain(Machine *car) {
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
             } else {
-                mathutil_mtxA_rigid_inv_tf_point(car->pos, a);
+                mathutil_mtxA_rigid_inv_tf_point(&car->pos, a);
                 mathutil_mtxA_rigid_inv_tf_point(enemy_ctrl_cpu_slots[slot].pos, b);
                 use_line = 0;
             }
@@ -1479,7 +1450,7 @@ void EnemyControlMain(Machine *car) {
 
     /* boost */
     if (ai->state == 4 || (ai->state == 3 && ai->recover_timer == 0) ||
-        (ai->state == 6 && car_get_course_gap(car->id, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
+        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1593,7 +1564,7 @@ void EnemyControlMain(Machine *car) {
         }
         break;
     case 6:
-        if (car_get_course_gap(car->id, ai->target_car) > 0.0f) {
+        if (car_get_course_gap(car->index, ai->target_car) > 0.0f) {
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         } else {
             ai->accel = 0.0f;
@@ -1612,7 +1583,7 @@ void EnemyControlMain(Machine *car) {
         break;
     }
     if (!((ai->flags >> 24) & 1) || (car->flags & 0x3800000)) {
-        if (((s32)car_has_drifting_corner(car->id)) != 0) {
+        if (((s32)car_has_drifting_corner(car->index)) != 0) {
             if (ai->blink > 254) {
                 ai->blink = 253;
             }
@@ -1752,7 +1723,7 @@ void EnemyControlMain(Machine *car) {
         } else {
             f32 tilt;
 
-            mathutil_mtxA_rigid_inv_tf_vec(car->ground_normal, v);
+            mathutil_mtxA_rigid_inv_tf_vec(&car->ground_normal, v);
             tilt = (s16)mathutil_atan2(-v[2], v[1]) / 2048.0f;
             ai->pitch = CLAMP_LOW_FIRST(tilt, -1.0, 1.0);
             ai->accel = enemy_ctrl_cpu_level.max_accel;

@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/objput_api.h"
@@ -233,13 +234,6 @@ void bg_for_queue_green_light(void *context) {
 
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
 typedef Vec3 SanVec;
-
-
-typedef struct {
-    u8 pad_0[0x108];
-    f32 rel_xpos;
-} CarProgress;
-
 
 extern void car_get_road_forward(s32, SanVec *);
 extern void car_get_ground_normal(s32, SanVec *);

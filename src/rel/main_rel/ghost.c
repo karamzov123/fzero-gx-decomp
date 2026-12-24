@@ -4803,7 +4803,7 @@ void ghost_aram_done(void) {
 
 void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     u32 result;
-    u8 request[0x20];
+    ARQRequest request;
 
     result = ARQGetChunkSize();
     ARQSetChunkSize(len);
@@ -4811,7 +4811,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCFlushRange(buf, len);
-    ARQPostRequest((ARQRequest *)request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)ghost_aram_done);
     while (ghost_aram_transfer_done == 0) {
     }
     ARQSetChunkSize(result);
@@ -4828,7 +4828,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
 #endif
 
 static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
-    s8 work[0x18];
+    ARQRequest work;
     u32 old;
 
     old = ARQGetChunkSize();
@@ -4837,7 +4837,7 @@ static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCInvalidateRange(buf, len);
-    ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)ghost_aram_done);
     // The completion flag is set asynchronously by ghost_aram_done.
     while (ghost_aram_transfer_done == 0) {
     }

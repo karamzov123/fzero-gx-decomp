@@ -12430,9 +12430,9 @@ void memcard_init_game_save(void) {
 /* VIEWS */
 
 static inline const char *memcard_get_caption_at_offset(u32 off) {
-    u8 *address = (u8 *)&memcard_captions;
-    address += main_language << 2;
-    return *(const char **)(address + off);
+    const char **column = (const char **)memcard_captions;
+    column += main_language;
+    return column[off / 4];
 }
 
 #define STR(off) memcard_get_caption_at_offset(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
