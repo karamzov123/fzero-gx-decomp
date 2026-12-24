@@ -14,7 +14,7 @@ extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
 extern s32 TRKSetBufferPosition(void *value, u32 position);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
-extern uintptr_t TRKReleaseBuffer(u32 index);
+extern void TRKReleaseBuffer(s32 index);
 extern u32 GetTRKConnected(void);
 #ifdef __MWERKS__
 /* MetroTRK declares OSReport non-variadically so MWCC omits crclr 6 at the call site. */

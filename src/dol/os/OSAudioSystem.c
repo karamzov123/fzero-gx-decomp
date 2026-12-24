@@ -76,28 +76,29 @@ void __OSInitAudioSystem(void) {
 }
 
 void __OSStopAudioSystem(void) {
-    u32 scratch_word;
+    u16 status;
+    u32 start;
+
     __DSPRegs[5] = 0x804;
-    scratch_word = __DSPRegs[27];
-    __DSPRegs[27] = scratch_word & ~0x8000;
-    scratch_word = (__DSPRegs[5]);
-    while (scratch_word & (0x400)) {
-        scratch_word = (__DSPRegs[5]);
-    };
-    scratch_word = (__DSPRegs[5]);
-    while (scratch_word & (0x200)) {
-        scratch_word = (__DSPRegs[5]);
-    };
+    __DSPRegs[27] = __DSPRegs[27] & ~0x8000;
+    status = __DSPRegs[5];
+    while (status & 0x400) {
+        status = __DSPRegs[5];
+    }
+    status = __DSPRegs[5];
+    while (status & 0x200) {
+        status = __DSPRegs[5];
+    }
     __DSPRegs[5] = 0x8ac;
     __DSPRegs[0] = 0;
     while (((__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000)
         ;
-    scratch_word = OSGetTick();
-    while ((s32)(OSGetTick() - scratch_word) < 0x2c)
+    start = OSGetTick();
+    while ((s32)(OSGetTick() - start) < 0x2c)
         ;
     __DSPRegs[5] |= 1;
-    scratch_word = (__DSPRegs[5]);
-    while (scratch_word & (0x001)) {
-        scratch_word = (__DSPRegs[5]);
-    };
+    status = __DSPRegs[5];
+    while (status & 1) {
+        status = __DSPRegs[5];
+    }
 }

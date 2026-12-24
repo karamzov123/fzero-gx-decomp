@@ -155,8 +155,17 @@ static inline void JpegDecInit(THPDecoder *dec) {
     }
 }
 
+static inline void JpegDecSkipApp(THPDecoder *dec) {
+    u32 i;
+    u16 length;
+
+    length = (dec->ptr[0] << 8) | dec->ptr[1];
+    for (i = 0; i < length; i++) {
+        dec->ptr++;
+    }
+}
+
 int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfoWH *info) {
-    struct { u16 value; } len;
     u8 found;
     u8 marker;
     u8 r;
@@ -165,7 +174,7 @@ int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, Jpeg
     u32 seglen;
     u32 k;
     THPDecoder *dec = work;
-    struct { u32 value; } j;
+    u16 length; /* never read: retail's frame has its slot */
 
     bad = 0;
     switch (info->format) {
@@ -242,10 +251,7 @@ int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, Jpeg
             }
         } else if (marker < 0xE0) {
         } else if (marker >= 0xE0 && marker <= 0xEF) {
-            len.value = (dec->ptr[0] << 8) | dec->ptr[1];
-            for (j.value = 0; j.value < len.value; j.value++) {
-                dec->ptr++;
-            }
+            JpegDecSkipApp(dec);
         } else if (marker == 0xFE) {
             seglen = (dec->ptr[0] << 8) | dec->ptr[1];
             dec->ptr += 2;

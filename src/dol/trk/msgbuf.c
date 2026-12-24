@@ -269,25 +269,15 @@ uintptr_t TRKResetBuffer(TRKBuffer *buffer, u32 keepData) {
     return (uintptr_t)buffer;
 }
 
-uintptr_t TRKReleaseBuffer(u32 index) {
-    uintptr_t scratch_word;
-    s32 offset;
-    u32 release_result;
-    scratch_word = index;
-    if ((s32)index != -1) {
-        if ((intptr_t)scratch_word >= 0) {
-            if ((intptr_t)scratch_word < 3) {
-                offset = (scratch_word * 2192);
-                scratch_word = (uintptr_t)((u8 *)&gTRKMsgBufs + offset);
-                TRKAcquireMutex((void *)scratch_word);
-                scratch_word = (uintptr_t)((u8 *)&gTRKMsgBufs + offset);
-                *(u32 *)((u8 *)((u8 *)&gTRKMsgBufs + offset) + 4) = 0;
-                release_result = TRKReleaseMutex((void *)scratch_word);
-                scratch_word = release_result;
-            }
-        }
+void TRKReleaseBuffer(s32 index) {
+    TRKBuffer *buffer;
+
+    if (index != -1 && index >= 0 && index < 3) {
+        buffer = &gTRKMsgBufs[index];
+        TRKAcquireMutex(buffer);
+        buffer->isInUse = 0;
+        TRKReleaseMutex(buffer);
     }
-    return scratch_word;
 }
 
 void *TRKGetBuffer(s32 index) {

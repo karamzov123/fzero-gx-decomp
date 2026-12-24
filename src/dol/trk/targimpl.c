@@ -549,66 +549,38 @@ u32 TRKTargetGetPC(void) {
     return gTRKCPUState.Default.PC;
 }
 
-s32 TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, u32 stepOver) {
-    struct { u32 active, type, count, rangeStart, rangeEnd; } *p;
-    u32 scratch_word;
-    u32 stepType;
-    u32 trace_result;
-
-    scratch_word = rangeStart;
-    if ((s32)stepOver != 0) {
-        scratch_word = 1795;
-    } else {
-        p = (void *)&gTRKStepStatus;
-        p->rangeStart = scratch_word;
-        scratch_word = 1;
-        p->rangeEnd = rangeEnd;
-        p->type = 1;
-        p->active = 1;
-        trace_result = MWTRACE(scratch_word, (u32)"TargetDoStep()\n");
-        stepType = p->type;
-        gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
-        if ((s32)stepType == 0 || (s32)stepType == 16) {
-            struct { u32 active, type, count, rangeStart, rangeEnd; } *step_status = (void *)&gTRKStepStatus;
-            scratch_word = step_status->count;
-            step_status->count = scratch_word - 1;
-        }
-        gTRKState.isStopped = 0;
-        scratch_word = 0;
+static inline s32 TargetDoStep(void) {
+    gTRKStepStatus.active = 1;
+    MWTRACE(1, (u32)"TargetDoStep()\n");
+    gTRKCPUState.Extended1.MSR |= 0x400;
+    if (gTRKStepStatus.type == 0 || gTRKStepStatus.type == 16) {
+        gTRKStepStatus.count--;
     }
-    return scratch_word;
+    gTRKState.isStopped = 0;
+    return 0;
 }
 
-s32 TRKTargetSingleStep(u32 count, u32 stepOver) {
-    TRKStepStatus *p;
-    u32 scratch_word;
-    u32 stepType;
-    u32 trace_result;
-
-    scratch_word = count;
-    if ((s32)stepOver != 0) {
-        scratch_word = 1795;
-    } else {
-        p = &gTRKStepStatus;
-        p->count = scratch_word;
-        scratch_word = 1;
-        p->type = 0;
-        p->active = 1;
-        trace_result = MWTRACE(scratch_word, (u32)"TargetDoStep()\n");
-        stepType = p->type;
-        gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
-        if (p->type == 0 || (s32)stepType == 16) {
-            scratch_word = p->count;
-            p->count = scratch_word - 1;
-        }
-        scratch_word = 0;
-        gTRKState.isStopped = 0;
+s32 TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, BOOL stepOver) {
+    if (stepOver != 0) {
+        return 0x703; /* unsupported */
     }
-    return scratch_word;
+    gTRKStepStatus.rangeStart = rangeStart;
+    gTRKStepStatus.rangeEnd = rangeEnd;
+    gTRKStepStatus.type = 1;
+    return TargetDoStep();
+}
+
+s32 TRKTargetSingleStep(u32 count, BOOL stepOver) {
+    if (stepOver != 0) {
+        return 0x703; /* unsupported */
+    }
+    gTRKStepStatus.count = count;
+    gTRKStepStatus.type = 0;
+    return TargetDoStep();
 }
 
 void TRKTargetAddExceptionInfo(TRKBuffer *buffer) {
-    struct { u32 instruction; } header;
+    u32 instruction;
     struct {
         u32 length;
         u8 type;
@@ -627,8 +599,8 @@ void TRKTargetAddExceptionInfo(TRKBuffer *buffer) {
     data.type = 0x91;
     status = gTRKExceptionStatus.exceptionInfo.PC;
     data.status = status;
-    TRKTargetReadInstruction(&header, status);
-    data.header = header.instruction;
+    TRKTargetReadInstruction(&instruction, status);
+    data.header = instruction;
     data.exception = gTRKExceptionStatus.exceptionInfo.exceptionID;
     TRKAppendBuffer_ui8(saved_arg, (void *)&data, 0x40);
 }

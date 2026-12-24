@@ -74,7 +74,7 @@ extern void OutputData(const u8 *data, u32 length);
 extern void MWTRACE(u32, ...);
 extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, TRKBuffer **buffer);
 extern TRKBuffer *TRKGetBuffer(MessageBufferID buffer_id);
-extern uintptr_t TRKReleaseBuffer(u32 handle);
+extern void TRKReleaseBuffer(s32 handle);
 extern s32 TRKSetBufferPosition(void *handle, u32 position);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 extern DSError TRKReadBuffer_ui8(TRKBuffer *buffer, u8 *data, int count);
