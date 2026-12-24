@@ -48,6 +48,8 @@ extern u32 game_rand_seed;
 #include "dol/avfile.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 
 
@@ -75,7 +77,6 @@ extern void pad_init(void);
 extern void font_load_file_to_aram(void);
 extern void font_init(void);
 extern void load_init_bitmaps(void);
-extern void sprite_init_objects(void);
 extern void screen_effect_init(void);
 extern void window_load(void);
 extern void debug_text_set_color(u8);
@@ -99,12 +100,10 @@ extern u32 retrace_get_count(void);
 extern void av_frame_set_retrace_interval(s32);
 extern void alloc_init(void);
 extern void sound_system_init(void);
-extern void game_reset_standings(void);
 extern void ghost_init(void);
 extern void av_frame_begin(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);
-extern void sprite_clear_buffer(void);
 extern void ord_tbl_reset(void);
 extern void disc_error_check(void);
 extern void pad_update(void);
@@ -126,9 +125,6 @@ extern s32 *bg_big_get_noops_enabled_ptr(void);
 extern void bg_big_first_gated_noop(void);
 extern void bg_big_second_gated_noop(void);
 extern void stage_draw_course_map(void);
-extern void sprite_update_objects(void);
-extern void sprite_draw_objects(void);
-extern void sprite_draw_buffer(void);
 extern void screen_2d_setup_projection(void);
 extern void screen_2d_draw(void);
 extern void debug_print_draw_kind(s32);
@@ -144,11 +140,9 @@ extern void alloc_update_delayed_frees(void);
 extern void peek_z_exec(void);
 extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 av_frame_get_fifo_used(void);
-extern s32 game_is_paused2(void);
 extern void parts_init_name_codes(void *data, s16 value);
 extern void bg_win_set_string_table(void *obj);
 extern void bitmap_reload_all(void);
-extern void game_exit(void);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);
 extern void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect);
 extern s32 calc_mul_sub_add(s32 a, s32 b, s32 c, s32 d);

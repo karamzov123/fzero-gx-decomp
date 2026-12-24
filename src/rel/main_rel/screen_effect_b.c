@@ -24,6 +24,7 @@
 #include "fpscr.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sprite_api.h"
 
 
 
@@ -87,7 +88,6 @@ typedef struct {
 } LoadArgs;
 
 typedef ObjputModelView ScreenEffectModelView;
-extern void sprite_set_projection(s32 perspective);
 extern s32 av_frame_wait_draw_done(void);
 extern void stage_init_objects(void);
 extern void stage_init_fog(void);

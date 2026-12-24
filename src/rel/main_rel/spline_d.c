@@ -13,12 +13,12 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
+#include "rel/main_rel/car_api.h"
 
 extern void game_progress_set_chapter_owned(u8, u8);
 extern s32 game_progress_is_chapter_owned(u8, u8);
 extern void game_progress_unscramble(u8 *, u8 *);
 extern void game_progress_scramble(GameProgress *, u8 *);
-extern int car_get_kind_flags(s16 value);
 extern void game_progress_set_car_owned(s16);
 extern s32 game_progress_is_car_owned(s16);
 extern void game_progress_add_car_to_shop(s16 value);

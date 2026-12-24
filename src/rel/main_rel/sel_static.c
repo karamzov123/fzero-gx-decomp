@@ -20,6 +20,9 @@
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
 
 typedef struct {
     u16 state;
@@ -66,13 +69,11 @@ struct SelRobEndWait { u16 state; };
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
 #include "game/game_main.h"
 extern void stage_load_select(u32 course);
-extern void SelS_MiniStageDisp(u8 *course_ptr);
 extern void stage_unload_select(void);
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
 extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
-extern u32 game_progress_is_course_owned(u8 value);
 extern const u32 sel_car_color_sets[4];
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_clear_player_state(PlayerWaitClear *wait);
@@ -82,8 +83,6 @@ extern MachineRecord *sels_get_machine_records(void);
 void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s32 lod);
 extern void sels_load_player_robs(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, s32 (*)[2], s32, u32, s32, const char **, u32);
 extern void sels_set_time_limit(s32);
-extern void SelS_MachineConfigDisp(void *);
-extern int car_get_own_player_index(void);
 extern void sels_set_player_rob_motion(s16, s16, Rob *, Rob *, s32, const char **, u32);
 extern void sels_set_player_decision(s16, u32, u32);
 extern s32 load_is_busy(void);
@@ -98,8 +97,6 @@ extern int link_is_off(void);
 extern int link_stub_zero_b(void);
 #endif
 extern void sels_save_screen_change_time(void);
-extern void car_init_load_entry(s8 car_id, u8 *entry);
-extern void car_load(void *entry, void *car);
 extern void ArchiveSetCurrent(intptr_t value);
 extern void archive_set_enabled(u32);
 extern void archive_change_dir(void *path);
@@ -113,7 +110,6 @@ extern int strtable_find(StringTable *, const char *);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
 extern int sels_start_rob_end_motion(struct SelRobEndWait *, void *);
-extern u8 game_progress_is_music_owned(s32 shift);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
 u8 sel_half_size_views[0x18];

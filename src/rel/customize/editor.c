@@ -31,6 +31,7 @@ typedef struct EditWindow {
 
 #include "game/game_main.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sprite_api.h"
 
 extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
 extern u8 toolkit_get_tool(void);
@@ -50,7 +51,6 @@ extern void sprite_load_pixels_callback(const FontDrawPacket *, FontVertex *);
 extern void draw2d_begin(void);
 extern void draw2d_rect_fill(s16, s16, s16, s16, GXColor);
 extern void draw2d_end(void);
-extern void sprite_setup_gx(void);
 extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
 void customize_editor_draw_checkerboard(const FontDrawPacket *packet, FontVertex *vertices);
 void customize_editor_move_cursor(void);

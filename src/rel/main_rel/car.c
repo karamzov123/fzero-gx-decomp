@@ -42,6 +42,9 @@
 #include "fpscr_floorf.h"
 #include "sofdec/sj.h"
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/spline_api.h"
 
 /* car_draw_body_emblem */
 typedef struct {
@@ -391,8 +394,6 @@ typedef struct {
 
 extern void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 near_z, f32 far_z);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern s16 camera_get_view_preset_id(u32);
-extern s32 camera_get_current_viewport_scale(f32 *, f32 *);
 extern void get_line_clear(void);
 extern void archive_set_enabled(u32 value);
 extern void archive_set_disc_fallback(u32);
@@ -443,10 +444,6 @@ extern MachineRecord *game_get_machine_records_ptr(void);
 extern void timer_slot_start(s32);
 extern u32 timer_slot_elapsed_us(s32);
 extern void game_get_race_state(RaceState *);
-extern s32 game_is_paused(void);
-extern s16 game_get_submode(void);
-extern u32 game_get_player_count(void);
-extern s32 game_get_countdown_timer(void);
 extern void motasglist_for_each_key_of_type(void *, s32, void (*callback)(void), void *context);
 extern s32 load_get_file_addr();
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
@@ -465,8 +462,6 @@ extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
 extern void effect_free_type(s32 id);
 extern void effect_car_spawn_car_hit(s8, s8);
-extern void camera_get_view_interest(u8 index, u32 *output);
-extern u32 camera_is_view_driving(u8);
 extern s16 stage_get_course_id(void);
 void car_test_init_cars(Car *cars);
 extern void burner_create_car_burners(void *, void *);
@@ -492,7 +487,6 @@ extern void EnemyControlMain(void *car);
 extern void enemy_ctrl_apply_ai_output(CarBody *);
 extern void enemy_ctrl_set_enabled(u8);
 extern CarTexList *mdlload_texture_list(char *);
-extern int game_progress_is_car_owned(s16 car);
 extern void av_file_change_dir(const char *path);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);

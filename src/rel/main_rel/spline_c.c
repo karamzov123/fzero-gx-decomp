@@ -12,7 +12,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-extern void game_progress_unscramble(u8 *, u8 *);
 extern void game_progress_scramble(GameProgress *, u8 *);
 #if VERSION == VERSION_PAL
 /* PAL keeps the menu language in the saved progress. */
@@ -25,6 +24,7 @@ extern u16 story_seen_chapters;
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/light.h"
 #include "psvec.h"
+#include "rel/main_rel/spline_api.h"
 
 typedef struct {
     u32 x;

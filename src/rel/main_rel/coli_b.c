@@ -26,6 +26,7 @@
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/car_api.h"
 
 /* stcoli_unload */
 typedef struct {
@@ -137,11 +138,7 @@ extern void effect_car_spawn_mine_hit(s32, Vec3 *, Vec3 *, f32);
 extern s16 stage_get_course_id(void);
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
-extern void car_calc_mtxA_from_restart_pos(void *);
 extern void car_update_progress_without_race(CarBody *car, s32 reset);
-extern u32 car_get_sect(u32 index);
-extern u32 car_get_followed_sect(u32);
-extern u32 car_get_nearest_sect(u32);
 extern void RumbleSetUnlessRetired(int port, void *kind, void *frames);
 extern void mathutil_mtx_quat_slerp(void *, f32, void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);

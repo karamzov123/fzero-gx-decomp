@@ -15,6 +15,9 @@
 
 #include "game/emb_projection.h"
 #include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/game_api.h"
 
 /* One entry of the selection table that emb_projection_set_customize_selection installs (8 bytes). */
 typedef struct {
@@ -62,10 +65,6 @@ extern void mathutil_mtx_mult(void *, void *, void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 #include "mathutil_data.h"
-extern s16 camera_get_3p_live_car(void);
-extern s32 camera_get_mode(void);
-extern u32 camera_get_current_view_kind(void);
-extern u32 game_get_player_count(void);
 extern void objput_draw_model(void *value);
 extern void avline_set_blend(u32 type, u32 src, u32 dst, u32 op);
 #ifdef __MWERKS__
@@ -74,9 +73,6 @@ extern void car_draw_body_emblem(void *, f32);
 extern void car_draw_body_emblem(void *);
 #define car_draw_body_emblem(obj, alpha) (car_draw_body_emblem)(obj)
 #endif
-extern void car_draw_emblem_part_animated(void *car, u32 part, f32 alpha);
-extern void car_draw_emblem_part_placed(void *car, u32 part, f32 alpha);
-extern void car_draw_emblem_part(void *car, u32 part, f32 alpha);
 extern f32 car_get_alpha(void *);
 extern void car_draw_main_model(void *car, s8, f32);
 

@@ -32,15 +32,13 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/sprite_api.h"
 extern void fade_clear_active(void);
 extern void custom_memcard_start_garage_load(void);
 extern s32 custom_memcard_is_garage_loading(void);
 extern s32 custom_memcard_update_garage_load(void);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_button_guide(u32 canvases);
-extern s32 game_progress_is_car_owned(s16);
-extern void sprite_draw_nine_slice_tiled(void *canvases, u32 calc_manager, u32 disp_manager, u32 width, u32 height);
 extern void screen_fade_set_alpha(f32);
 extern void toolkit_init(void);
 extern void toolkit_update(void);

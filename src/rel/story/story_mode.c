@@ -29,6 +29,12 @@
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -121,19 +127,11 @@ extern u32 hud_flags[4];
 
 
 
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_button_guide(u32);
-extern void sels_disp_message_bar(const char *);
-extern void SelS_DispPolygonBG(void *);
 extern void mathutil_mtxA_from_view_look_at_roll(Vec *, Vec *, s16);
 extern void av_material_set_light_mask(u32);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
 extern void font_printf_fit_width(f32, const char *, ...);
-extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, u32, u32, u32, u32);
 
 extern void screen_fade_set_alpha(f32);
 extern f32 mathutil_sin(s32);
@@ -145,16 +143,9 @@ extern void event_exit(void);
 extern void event_exec(void);
 extern u32 alloc_switch_to_main_heap(void);
 extern void fade_clear_active(void);
-extern void sprite_exit_objects(void);
-extern s8 camera_set_type(s8, s32);
-extern void camera_reset_viewport(u32);
-extern void game_set_race_mode(u8);
 extern void game_request_start(void (*)(RaceState *), u8);
-extern s32 game_run_frame(void);
-extern s16 game_get_submode(void);
 extern CarProgress *game_get_goal_record(u8 index, f32 *value, u8 *flag);
 extern void game_start_prize_message(TaskManager *, TaskManager *);
-extern u8 *game_get_mission_display_state_ptr(void);
 extern void scene_models_preload(s32);
 extern void scene_models_load(s32);
 extern void scene_models_free(s32);
@@ -171,21 +162,11 @@ extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
-extern s32 car_get_own_player_index(void);
 extern void debug_text_clear(void);
 extern void hud_draw_screen(void);
 extern void hud_draw_view(void);
-extern s32 camera_get_mode(void);
 extern void reset_exec(void);
 extern void ghost_set_story_ghost(s32);
-extern s32 game_progress_is_car_owned_or_in_shop(s16);
-extern s32 game_progress_is_car_owned(s16);
-extern s32 game_progress_is_part_in_shop(s16);
-extern s32 game_progress_is_part_owned(s16);
-extern s32 game_progress_is_chapter_owned(u8, u8);
-extern void game_progress_set_chapter_owned(u8, u8);
-extern s32 game_progress_is_chapter_cleared(u8, u8);
-extern void game_progress_set_chapter_cleared(u8, u8);
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);

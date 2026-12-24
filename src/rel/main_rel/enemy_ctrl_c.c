@@ -7,6 +7,7 @@
 #include "font.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/game_api.h"
 
 /* _prologue */
 typedef signed short s16;
@@ -83,7 +84,6 @@ extern void GXPeekZ(u16 x, u16 y, u32* z);
 extern void GXPokeAlphaRead(u32 mode);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern u32 game_get_surviving_racer_count(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern void draw2d_begin(void);
 extern void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
@@ -264,4 +264,3 @@ void efb_peek_draw(void) {
     draw2d_end();
 }
 
-extern u32 game_get_surviving_racer_count(void);

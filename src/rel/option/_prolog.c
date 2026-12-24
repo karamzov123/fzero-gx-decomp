@@ -22,6 +22,8 @@
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
 
 
 /* option_common_disp */
@@ -230,10 +232,6 @@ typedef struct OptionLabel {
 extern void ADXT_Stop(void *);
 extern s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizontal);
 extern void mode_set_draw_before_exit(u32);
-extern void SelS_DispPolygonBG(void *context);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_message_bar(const char *);
-extern void sels_disp_button_guide(u32);
 extern void force_effect_play_test(s32);
 extern void bitmap_cache_open(int, int);
 extern void bitmap_cache_close(u32);
@@ -292,7 +290,6 @@ extern void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 extern void RumbleSetEnableMask(u8);
 extern u8 RumbleGetEnableMask(void);
 extern s32 sync_game_progress_save(void);
-extern void game_progress_init(void);
 #ifdef __MWERKS__
 /* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
  * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI

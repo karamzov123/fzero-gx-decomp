@@ -13,7 +13,6 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern void camera_reset_viewport(s32);
 extern void screen_effect_free_all(void);
 extern void screen_effect_free_heap(void);
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
@@ -23,6 +22,8 @@ extern void bg_cas_update_coins(void);
 #include "game/game_main.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
 
 typedef struct BgCasDiceViews {
     u8 pad0[0x104];
@@ -218,7 +219,6 @@ typedef struct {
 } NdcPos;
 
 #include "mathutil_data.h"
-extern s16 game_get_submode(void);
 extern void screen_effect_set_capture_disabled(u8, u8);
 extern void *screen_effect_get_tex_obj(u8, u8);
 extern void mathutil_mtxA_rotate_z(s32);

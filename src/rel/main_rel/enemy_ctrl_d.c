@@ -9,6 +9,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
+#include "rel/main_rel/car_api.h"
 
 typedef struct {
     u8 pad_0[0x50];
@@ -62,7 +63,6 @@ typedef struct {
 #include "game/story_progress.h"
 extern u32 game_rand_seed;
 extern Progress *car_get_progress(s32 index);
-extern void *car_get_body(int index);
 extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, Progress *progress);
 extern void EnemyControlMain(Machine *car);
 extern void * phys_get_obj(s16 type, s16 index);
@@ -71,8 +71,6 @@ extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
 extern f32 phys_get_obj_radius(void *base);
 extern s16 phys_get_obj_count(s16 type);
-extern u32 car_get_flags(int index);
-extern f32 car_get_speed(int index);
 extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);
 /* fzgx:begin enemy_ctrl_update_scripted_mode */
 typedef struct {

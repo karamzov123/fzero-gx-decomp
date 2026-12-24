@@ -24,6 +24,8 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
 
 typedef Vec3 BgAurVec;
 
@@ -78,8 +80,6 @@ extern u32 game_rand_seed;
 #include "game/game_main.h"
 extern f32 mathutil_sin(s32 angle);
 extern void mathutil_vec_set_len(BgAurVec *src, BgAurVec *dst, f32 scale);
-extern s16 game_get_submode(void);
-extern void camera_reset_viewport();
 extern void *car_get_progress(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"

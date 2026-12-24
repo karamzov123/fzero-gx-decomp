@@ -19,6 +19,7 @@
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 
 
@@ -165,9 +166,6 @@ typedef struct ScreenEffectNoiseView {
 
 
 extern void screen_effect_reset(ScreenEffect *effect);
-extern void sprite_begin_draw(void);
-extern void sprite_set_projection(s32 perspective);
-extern void sprite_end_draw(void);
 extern void screen_effect_load_tex_objs(ScreenEffect *effect);
 extern void * screen_effect_draw(ScreenEffect *);
 #include "mathutil_data.h"

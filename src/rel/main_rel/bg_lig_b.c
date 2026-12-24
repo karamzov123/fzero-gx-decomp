@@ -15,9 +15,9 @@
 #include "game/effect.h"
 
 #include "game/game_main.h"
+#include "rel/main_rel/camera_api.h"
 extern u32 game_rand_seed;
 
-extern s32 camera_is_sphere_visible(void *sphere_pos, f32 radius);
 extern u16 effect_rand15(void);
 /* one step of the executable's random generator, game_rand_seed */
 /* a random number in 0..1 */

@@ -15,6 +15,9 @@
 #include "version.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/spline_api.h"
 
 
 
@@ -214,10 +217,8 @@ extern void *car_get_data(s8 index);
 extern f32 camera_update_uphill_blend(void *camera);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
-extern u8 game_progress_get_view_preset(void);
 extern void car_get_pos(s32, void *);
 extern void car_get_body_mtx(int index, void *mtx);
-extern void game_camera_stop_shake(s16 index);
 extern void camera_get_view_preset(ViewPresetCamera *camera, CameraOutput *output);
 extern void mathutil_mtxA_from_view_look_at_roll(CamExecVec *cam, CamExecVec *target, s16 roll);
 #ifdef __MWERKS__
@@ -232,7 +233,6 @@ extern f32 car_get_speed(int index);
 extern u32 car_get_flags(int index);
 extern void camera_update_view_state(void *);
 extern void camera_update_view_preset(ViewPresetSelectCamera *cam);
-extern s32 camera_get_mode(void);
 extern void camera_get_car_move(u32 index, camera_get_position_delta_Vec3 *out);
 extern u32 car_has_drifting_corner(u32 index);
 extern f32 car_get_camera_follow_rate(int index);
@@ -241,7 +241,6 @@ extern s16 car_get_camera_road_up_flag(int index);
 extern void car_get_road_up(int index, u32 *out);
 extern f32 car_get_camera_up_rate(int index);
 extern s16 stage_get_course_id(void);
-extern void game_progress_set_view_preset(s32 value);
 extern void game_camera_update_shake(GameCameraShakeView *camera);
 extern void camera_reset_goal_moves(GoalMoveResetCamera *);
 extern void camera_update_goal_moves(GoalMoveUpdateCamera *);
@@ -269,11 +268,6 @@ extern void mathutil_mtxA_from_view_look_at_up(void *,void *,void *);
 extern void mathutil_mtxA_to_euler_yxz(s16 *rot);
 extern int coli_find_nearest_sect(void *, void *);
 extern u32 coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
-extern s16 camera_get_view_state(u32 index);
-extern void camera_set_view_state(u8 index, s16 value);
-extern s16 camera_get_view_preset_id(u32 index);
-extern void camera_set_view_preset_id(u8 index, s16 value);
-extern s32 game_is_menu_open(void);
 extern void car_get_prev_pos(s32 index, camera_get_position_delta_Vec3 *out);
 extern void camera_load_goal_move(void *camera);
 extern void camera_blend_goal_move(GoalMoveBlendCamera *cam);
@@ -281,7 +275,6 @@ extern void car_get_tilt_mtx(int index, void *mtx);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 extern u32 pause_flags;
-extern void live_camera_stop_shake(void);
 extern s8 car_get_camera_slot(s32 index);
 
 
@@ -1092,9 +1085,7 @@ f32 camera_update_uphill_blend(void *camera) {
     return res;
 }
 
-extern s16 camera_get_view_state(u32);
 extern u32 car_get_flags(int);
-extern void camera_set_view_state(u8, s16);
 extern u16 car_get_restart_timer(int);
 
 

@@ -18,6 +18,7 @@
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_mtxA_get_translate_vec.h"
 #include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/camera_api.h"
 
 typedef Vec3 ShadowVec;
 
@@ -88,7 +89,6 @@ extern void av_disp_set_draw_callback(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
 extern void *ord_tbl_get_entry_for_z(f32);
-extern s32 camera_is_sphere_visible(void *sphere_pos, f32 radius);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 void shadowmap_draw_quad(ShadowQuad *quad);
 
