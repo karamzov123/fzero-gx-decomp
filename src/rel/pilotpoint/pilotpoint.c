@@ -61,19 +61,8 @@ extern s16 sels_get_chara_car(u32);
 
 /* sprite tint, copied as one word into a packet's color */
 
-typedef struct PPVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} PPVec;
+#include "game/pilotpoint/pilotpoint_types.h"
 
-/* camera eye and target */
-typedef struct PPCamera {
-    u32 flags;
-    PPVec eye;
-    PPVec target;
-    u8 pad_1C[8];
-} PPCamera;
 
 extern void mathutil_mtxA_from_view_look_at_roll(PPVec *, PPVec *, s16);
 extern void CalcSingleLight(LightDef *);
@@ -117,25 +106,8 @@ extern s32 ghost_get_staff_result(void);
 extern u8 pilotpoint_get_player_index(void);
 extern void pilotpoint_result_noop(void);
 
-/* one reward entry of .data 0x2AB4: a part id and its flags */
-typedef struct PPOffer {
-    s16 id;
-    u32 flags;
-} PPOffer;
 
-/* the rewards of this visit (.bss 0x110) */
-typedef struct PPExchange {
-    u32 flags;
-    s16 cursor;
-    s16 return_cursor;
-    PPOffer offers[8];
-    u32 flash_start_frame;
-    u32 flash_time;
-} PPExchange;
 
-typedef struct PPPilotModels {
-    Rob robs[3];
-} PPPilotModels;
 
 /* Lap-rank sprite of one score category: name table, position and scale. */
 typedef struct PPScoreSprite {
@@ -184,10 +156,6 @@ extern void sels_set_default_part_colors(s16, s16);
 
 #include "game/part_info.h"
 
-/* a scissor rectangle for a sprite's vertex callback */
-typedef struct PPRect {
-    s16 x, y, w, h;
-} PPRect;
 
 extern char *parts_get_name(s16, char *, s16);
 extern s16 parts_get_kind(s16);
@@ -4156,16 +4124,6 @@ void pilotpoint_memcard_disp(void *context) {
 }
 /* fzgx:end pilotpoint_memcard_disp */
 
-/* fzgx:begin pilotpoint_password_init */
-typedef struct PPRecord {
-    u8 minutes;
-    u8 seconds;
-    u16 milliseconds;
-    u8 car;
-    u8 pad_5[0x3];
-    u8 balance;
-    u8 pad_9[0x15];
-} PPRecord;
 
 extern u8 ax_get_course_index(u8);
 extern void ax_get_dummy_course_record(u8, PPRecord *);

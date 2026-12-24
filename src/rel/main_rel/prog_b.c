@@ -4,15 +4,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
 
-/* The perspective of the 3D view. */
-typedef struct {
-    f32 fovy;
-    f32 aspect;
-    f32 near;
-    f32 far;
-    f32 tan;
-    f32 invTan;
-} Perspective;
+#include "game/main_rel/prog_b_types.h"
 
 extern void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void gxutil_save_projection(void);

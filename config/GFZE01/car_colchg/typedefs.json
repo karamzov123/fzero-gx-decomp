@@ -14,5 +14,11 @@
  },
  "colchg_exec_event_manager": {
   "type": "TaskManager *"
+ },
+ "colchg_select": {
+  "type": "ColchgSelect *"
+ },
+ "colchg_submodes": {
+  "type": "ColchgSubmode [9]"
  }
 }

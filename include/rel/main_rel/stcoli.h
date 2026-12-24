@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_STCOLI_H
 
 #include "types.h"
+#include "game/main_rel/stcoli_types.h"
 #include "game/course_data.h"
 #include "game/race_result.h"
 #include "game/sound_streams.h"
@@ -37,8 +38,8 @@ extern s32 game_face_event;
 // game_face_disp_events: .data size 0x8, 0 refs from stcoli.c
 extern s32 game_face_disp_events[2];
 
-// stcoli_sect_patches: .data size 0x94, 1 refs from stcoli.c (own data block)
-extern u8 stcoli_sect_patches[0x94];
+// stcoli_sect_patches: .data size 0x90, 1 refs from stcoli.c (own data block)
+extern StcoliEntry *stcoli_sect_patches[36];
 
 // game_start_flags_keep_mask: .data size 0x4, 0 refs from stcoli.c
 extern s32 game_start_flags_keep_mask;

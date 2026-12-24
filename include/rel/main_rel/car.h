@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CAR_H
 
 #include "types.h"
+#include "game/main_rel/rob_types.h"
 #include "game/race_result.h"
 #include "game/pad_state.h"
 #include "game/pad.h"
@@ -75,8 +76,8 @@ extern u8 car_lod_prefers_coarser[0xBC];
 // car_grid_race_state: .bss size 0x4, 2 refs from car.c
 extern u32 car_grid_race_state;
 
-// rob_test_motion_list: .data size 0x4, 1 refs from car.c (own data block)
-extern uintptr_t rob_test_motion_list;
+// rob_test_motion_list: .data size 0x4, 0 refs from car.c
+extern RobMotionQueue *rob_test_motion_list;
 
 // rob_test_is_part_info_on: .data size 0x4, 0 refs from car.c
 extern s32 rob_test_is_part_info_on;

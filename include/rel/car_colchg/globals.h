@@ -2,6 +2,7 @@
 #define REL_CAR_COLCHG_GLOBALS_H
 
 #include "types.h"
+#include "game/car_colchg/car_colchg_types.h"
 #include "rel/main_rel/task_types.h"
 #include "game/main_rel/car_types.h"
 #include "game/render_view.h"
@@ -16,16 +17,8 @@ extern TaskManager *colchg_disp_event_manager;
 // colchg_disp_event: .bss size 0x2, referenced by 10 functions, shape {'object': 10}
 extern s16 colchg_disp_event;
 
-// colchg_select: .bss size 0x4, referenced by 10 functions, shape {'object': 26, 'pointer': 13}
-typedef struct {
-    s16 car;  // 14 loads, 2 stores
-    s16 material_id;  // 1 loads, 0 stores
-    s16 material_index;  // 9 loads, 2 stores
-    s16 channel;  // 5 loads, 1 stores
-    u8 pad_8[0x4];
-    s16 lod;  // 2 loads, 0 stores
-} ColchgSelectView;
-extern ColchgSelectView *colchg_select;
+// colchg_select: .bss size 0x4, referenced by 10 functions, shape {'object': 27, 'pointer': 15}
+extern ColchgSelect *colchg_select;
 
 // colchg_light_buf: .bss size 0x4, referenced by 6 functions, shape {'object': 44}
 extern void *colchg_light_buf;
@@ -46,13 +39,6 @@ extern u32 colchg_saved_color;
 extern Car *colchg_cars;
 
 // colchg_submodes: .data size 0x18C, referenced by 1 functions, shape {'object': 3}
-typedef struct {
-    u8 pad_0[0x20];
-    u32 init;  // 1 loads, 0 stores
-    u32 main;  // 1 loads, 0 stores
-    u32 exit;  // 1 loads, 0 stores
-    u8 pad_2C[0x160];
-} ColchgSubmodeView;
-extern ColchgSubmodeView colchg_submodes;
+extern ColchgSubmode colchg_submodes[9];
 
 #endif  // REL_CAR_COLCHG_GLOBALS_H

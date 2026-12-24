@@ -24,25 +24,7 @@ typedef f32 ObjPutMtx[3][4];
 
 
 
-/* Render state applied to every queued draw (0x28 bytes). */
-typedef struct {
-    GXColor mulColor;
-    GXColor addColor;
-    f32 alpha;
-    s8 zCompareEnable; /* z mode (gx_cache_set_z_mode, called with 1, 3, 1 = enable, LEQUAL, update) */
-    u8 zCompareFunc;
-    s8 zUpdateEnable;
-    u8 cullFlip;
-    u8 dstAlphaEnable;
-    u8 dstAlpha;
-    u8 fogEnable;
-    u8 fogType;
-    GXColor fogColor;
-    f32 fogStart;
-    f32 fogEnd;
-    uintptr_t materialCallback;
-    uintptr_t drawCallback;
-} ObjPutState;
+#include "game/main_rel/objput_types.h"
 
 /* The object being drawn: a sphere tested against the frustum. */
 typedef struct {
@@ -75,10 +57,6 @@ typedef struct {
     ObjPutCallback callback;
 } ObjPutCallbackNode;
 
-typedef struct {
-    u32 texMtxMask;
-    u8 unused_tail[0xC];
-} ObjPutTexMtxState;
 
 #include "game/scene_work.h"
 extern void av_disp_init(void);

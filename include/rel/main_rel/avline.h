@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_AVLINE_H
 
 #include "types.h"
+#include "game/main_rel/avline_types.h"
 #include "game/effect.h"
 #include "rel/main_rel/globals.h"
 
@@ -9,7 +10,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // avline_buffered_lines: .bss size 0x4, 4 refs from avline.c
-extern u32 avline_buffered_lines;
+extern AvLine *avline_buffered_lines;
 
 // avline_buffered_count: .bss size 0x2, 3 refs from avline.c
 extern u16 avline_buffered_count;

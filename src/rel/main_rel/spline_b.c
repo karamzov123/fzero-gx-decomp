@@ -25,6 +25,7 @@
 #include "rel/main_rel/background_api.h"
 
 typedef MOTES(36) BgFirMotes;
+extern void mathutil_mtxA_rigid_inv_tf_origin(Vec3 *);
 
 
 void bg_fir_init_motes(BackgroundWork *arg0_in);
@@ -119,18 +120,6 @@ void bg_fir_init_motes(BackgroundWork *arg0_in) {
     }
 }
 
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} MtxOriginVec;
-
-extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 
 #include "game/vec3.h"
 
@@ -161,14 +150,14 @@ void bg_fir_update_motes(void *motes) {
     s32 active_count;
     f32 zero;
     f32 speed;
-    MtxOriginVec cur_camera_pos;
-    MtxOriginVec prev_camera_pos;
+    Vec3 cur_camera_pos;
+    Vec3 prev_camera_pos;
 
     mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
     mathutil_mtxA_rigid_inv_tf_origin(&prev_camera_pos);
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
     mathutil_mtxA_rigid_inv_tf_origin(&cur_camera_pos);
-    work->camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&cur_camera_pos, (Vec3 *)&prev_camera_pos));
+    work->camera_speed = mathutil_sqrt(mathutil_vec_distance_sq(&cur_camera_pos, &prev_camera_pos));
     density = work->density;
     work->density = density + 0.1f * (1.0f - density);
     active_count = (36.0f * work->density);
@@ -236,18 +225,7 @@ void bg_fir_update_motes(void *motes) {
 }
 
 
-#ifndef GAME_MAIN_REL_BURNER_TYPES_H
-#define GAME_MAIN_REL_BURNER_TYPES_H
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} MtxOriginVec;
-
-extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
-
-#endif  // GAME_MAIN_REL_BURNER_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
 
@@ -366,7 +344,7 @@ void bg_fir_draw_motes(BgFirMotes *obj) {
     F65_DUMMY_QUADS();
 
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
-    mathutil_mtxA_rigid_inv_tf_origin((MtxOriginVec *)snap);
+    mathutil_mtxA_rigid_inv_tf_origin((Vec3 *)snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;
     }

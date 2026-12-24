@@ -61,13 +61,7 @@ typedef struct WinningSubmode {
     void (*exit)(void);
 } WinningSubmode;
 
-typedef struct WinningTimeline {
-    u32 unread_word;
-    s32 thanks_frame;
-    s32 unlock_notice_frame;
-    s32 unlock_notice_shown_frame;
-    s32 exit_at;
-} WinningTimeline;
+#include "game/winning/winning_types.h"
 
 typedef struct ResultAnimation {
     f32 ease;

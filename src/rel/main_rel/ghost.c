@@ -116,31 +116,7 @@ typedef struct GhostPartIds {
     u8 parts[5][3];
     u8 unused_last_byte;
 } GhostPartIds;
-typedef struct {
-	u32 before_time[9];
-	u8 min;
-	u8 sec;
-	u16 ms;
-} Entry_28;
-typedef struct {
-    u8 car;
-    u8 course;
-    u8 unread_byte;
-    u8 present;
-    u8 rest[36];
-} GhostRow;
-typedef struct {
-    u8 car;          /* 0x00 */
-    u8 pad_1[0x3];
-    u8 has_parts;            /* 0x04 */
-    u8 body_part;            /* 0x05 */
-    u8 cockpit_part;            /* 0x06 */
-    u8 booster_part;            /* 0x07 */
-    u32 copied_words_before_frame_num[4];        /* 0x08 */
-    u16 frame_num;        /* 0x18 */
-    u16 pad_1A;
-    u32 copied_words_with_time[3];       /* 0x1C */
-} GhostRecord;
+#include "game/main_rel/ghost_types.h"
 #include "game/marker_matrix.h"
 typedef struct {
 u8 frame_delta;
@@ -164,35 +140,6 @@ typedef struct {
 #else
 #define GHOST_LINE(n) (n)
 #endif
-typedef struct {
-    u32 time[3];
-} GhostTimeWords;
-typedef struct {
-    u8 car;
-    u8 course;
-    u8 shifted_balance;
-    u8 is_used;
-    u8 has_parts;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 name;
-    u8 name_second_char;
-    u8 name_terminator;
-    u8 pad_B[0xD];
-    s16 frame_num;
-    u8 pad_1A[0x2];
-    GhostTimeWords total_time;
-} GhostSlotInit;
-/* One 0x28-byte saved-ghost slot of ghost_list (127 of them). The functions of this TU read and write
-   different fields of the same record: the best-time sort (time), the ghost save (rec), the new-ghost
-   initialiser (init) and the course scans (row). */
-typedef union GhostSlot {
-    Entry_28 time;
-    GhostRecord rec;
-    GhostSlotInit init;
-    GhostRow row;
-} GhostSlot;
 typedef struct {
     u8 frame_delta;
     s8 lap;

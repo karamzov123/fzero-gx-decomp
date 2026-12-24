@@ -5,17 +5,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 
-typedef struct {
-    u8 kind;
-    u8 color_code;
-    u8 flags;
-    u8 pad_3;
-    s16 x;
-    s16 y;
-    s16 cursor_x;
-    u8 pad_A[2];
-    char *name;
-} PrintEntry;
+#include "game/main_rel/print_types.h"
 
 #include "game/font_info.h"
 #include "font_color.h"

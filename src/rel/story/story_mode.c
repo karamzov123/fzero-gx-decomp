@@ -92,13 +92,7 @@ typedef struct StoryContext {
     u32 unused_word;
 } StoryContext;
 
-/* one entry of the submode table: name, then the init, main and exit functions */
-typedef struct StoryModeEntry {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} StoryModeEntry;
+#include "game/story/story_mode_types.h"
 
 
 

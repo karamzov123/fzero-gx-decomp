@@ -10,15 +10,7 @@ typedef struct {
     void **items;
 } ItemList;
 
-/* Button state of one controller (entries 0..3) or one recogniser input (16 entries). */
-typedef struct {
-    u8 press_gap_frames;
-    u8 held_frames;
-    u8 gap_frames;
-    u8 wait_frames;
-    u16 buttons;
-    u16 prev_buttons;
-} CmdCodePad;
+#include "game/main_rel/bg_win_b_types.h"
 
 
 extern void cmd_code_poll_pads(void);

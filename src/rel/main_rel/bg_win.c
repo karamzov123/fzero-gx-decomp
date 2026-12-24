@@ -27,12 +27,7 @@ typedef struct {
     u32 unread_swapped_18;
 } BgWinStringTable;
 
-/* The loaded string table, kept as an address word. */
-typedef struct {
-    void *table;
-    u32 unused_word;
-    u8 pad_8[0x8];
-} BgWinStrings;
+#include "game/main_rel/bg_win_types.h"
 
 typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
 typedef struct {

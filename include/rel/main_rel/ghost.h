@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GHOST_H
 
 #include "types.h"
+#include "game/main_rel/ghost_types.h"
 #include "game/memcard_menu.h"
 #include "game/card_file.h"
 #include "rel/main_rel/globals.h"
@@ -32,7 +33,7 @@ extern s32 ghost_list_requested;
 extern volatile s32 ghost_aram_transfer_done;
 
 // ghost_list: .bss size 0x13D8, 2 refs from ghost.c
-extern u8 ghost_list[0x7F][0x28];
+extern GhostSlot ghost_list[127];
 
 // ghost_list_frames: .bss size 0x1FC, 2 refs from ghost.c
 extern void *ghost_list_frames[127];

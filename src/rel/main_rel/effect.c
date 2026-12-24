@@ -199,10 +199,7 @@ typedef struct {
     GXColor color;
 } FrontThunderPoint;
 
-/* effect_draw_car_front_thunder */
-typedef struct {
-    f32 y, z;
-} FrontThunderOffset;
+#include "game/main_rel/effect_types.h"
 
 /* effect_init_car_front_thunder_out */
 

@@ -2,6 +2,7 @@
 #define REL_PILOTPOINT_PILOTPOINT_H
 
 #include "types.h"
+#include "game/pilotpoint/pilotpoint_types.h"
 #include "rel/main_rel/task_types.h"
 #include "game/rob.h"
 #include "rel/pilotpoint/globals.h"
@@ -10,25 +11,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // pilotpoint_exchange: .bss size 0x50, 18 refs from pilotpoint.c
-typedef struct {
-    u32 flags;  // 6 loads, 4 stores
-    s16 cursor;  // 24 loads, 5 stores
-    u8 pad_6[0x2];
-    s16 offer_0_id;  // 11 loads, 0 stores
-    u8 pad_A[0x2];
-    u32 offer_0_flags;  // 28 loads, 1 stores
-    u8 pad_10[0x4];
-    u32 offer_1_flags;  // 1 loads, 0 stores
-    u8 pad_18[0xC];
-    u32 offer_3_flags;  // 1 loads, 0 stores
-    u8 pad_28[0xC];
-    u32 offer_5_flags;  // 1 loads, 0 stores
-    u8 pad_38[0xC];
-    u32 offer_7_flags;  // 1 loads, 0 stores
-    u32 flash_start_frame;  // 3 loads, 4 stores
-    u32 flash_time;  // 3 loads, 1 stores
-} PPExchangeView;
-extern PPExchangeView pilotpoint_exchange;
+extern PPExchange pilotpoint_exchange;
 
 // pilotpoint_offer_part_set_count: .bss size 0x2, 5 refs from pilotpoint.c
 extern s16 pilotpoint_offer_part_set_count;
@@ -37,28 +20,10 @@ extern s16 pilotpoint_offer_part_set_count;
 extern TaskManager *pilotpoint_disp_event_manager;
 
 // pilotpoint_camera: .bss size 0x24, 4 refs from pilotpoint.c
-typedef struct {
-    u8 pad_0[0x4];
-    f32 eye_x;  // 0 loads, 2 stores
-    f32 eye_y;  // 0 loads, 2 stores
-    f32 eye_z;  // 0 loads, 2 stores
-    f32 target_x;  // 0 loads, 4 stores
-    f32 target_y;  // 0 loads, 2 stores
-    f32 target_z;  // 0 loads, 2 stores
-    u8 pad_1C[0x8];
-} PPCameraFloats;
-extern PPCameraFloats pilotpoint_camera;
+extern PPCamera pilotpoint_camera;
 
 // pilotpoint_offer_pilot_models: .bss size 0x4, 4 refs from pilotpoint.c
-typedef struct {
-    u8 pad_0[0x88];
-    u32 chara_id;  // 2 loads, 0 stores
-    u8 pad_8C[0x1C];
-    f32 pos_x;  // 0 loads, 4 stores
-    f32 pos_y;  // 0 loads, 4 stores
-    f32 pos_z;  // 0 loads, 4 stores
-} PPOfferPilotModels;
-extern PPOfferPilotModels *pilotpoint_offer_pilot_models;
+extern PPPilotModels *pilotpoint_offer_pilot_models;
 
 // pilotpoint_garage_intro_timer: .bss size 0x4, 4 refs from pilotpoint.c
 extern s32 pilotpoint_garage_intro_timer;
@@ -82,36 +47,15 @@ extern s32 pilotpoint_garage_intro_shown;
 extern s16 pilotpoint_memcard_disp_event;
 
 // pilotpoint_password_record: .bss size 0x1E, 2 refs from pilotpoint.c
-typedef struct {
-    u8 minutes;  // 1 loads, 0 stores
-    u8 seconds;  // 1 loads, 0 stores
-    u16 milliseconds;  // 1 loads, 0 stores
-    u8 car;  // 1 loads, 0 stores
-    u8 pad_5[0x3];
-    u8 balance;  // 1 loads, 0 stores
-    u8 pad_9[0x15];
-} PPPasswordRecord;
-extern PPPasswordRecord pilotpoint_password_record;
+extern PPRecord pilotpoint_password_record;
 
 // pilotpoint_offer_pilot_scissor: .bss size 0x8, 2 refs from pilotpoint.c
-typedef struct {
-    s16 x;  // 1 loads, 1 stores
-    s16 y;  // 1 loads, 1 stores
-    s16 w;  // 1 loads, 1 stores
-    s16 h;  // 1 loads, 1 stores
-} PPOfferPilotScissor;
-extern PPOfferPilotScissor pilotpoint_offer_pilot_scissor;
+extern PPRect pilotpoint_offer_pilot_scissor;
 
 // pilotpoint_next_submode: .bss size 0x4, 2 refs from pilotpoint.c
 extern s32 pilotpoint_next_submode;
 
 // pilotpoint_preview_pilot_scissor: .bss size 0x8, 2 refs from pilotpoint.c
-typedef struct {
-    s16 x;  // 1 loads, 0 stores
-    s16 y;  // 1 loads, 0 stores
-    s16 w;  // 1 loads, 0 stores
-    s16 h;  // 1 loads, 0 stores
-} PPPreviewPilotScissor;
-extern PPPreviewPilotScissor pilotpoint_preview_pilot_scissor;
+extern PPRect pilotpoint_preview_pilot_scissor;
 
 #endif  // REL_PILOTPOINT_PILOTPOINT_H

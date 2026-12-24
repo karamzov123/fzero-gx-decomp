@@ -30,15 +30,7 @@ typedef struct ColorEntry {
     u32 color;  /* 0xRRGGBBAA */
 } ColorEntry;
 
-/* the current selection */
-typedef struct ColchgSelect {
-    s16 car;
-    s16 material_id;
-    s16 material_index;
-    s16 channel;
-    u8 pad_8[0x4];
-    s16 lod;
-} ColchgSelect;
+#include "game/car_colchg/car_colchg_types.h"
 
 
 
@@ -48,12 +40,6 @@ typedef struct LightObj {
     u8 data[0x40];
 } LightObj;
 
-typedef struct ColchgSubmode {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} ColchgSubmode;
 
 #include "game/pad_state.h"
 

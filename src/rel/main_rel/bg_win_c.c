@@ -22,21 +22,7 @@
 /* GFZJ01 lacks one entry of the image table below 0x941E, so its ids from 0x9420 on are one lower. */
 #define BG_WIN_IMAGE(usa) VERSION_SELECT(usa, usa, (usa) - 1)
 
-/* Per-player window state, 0x34 bytes. */
-typedef struct {
-    u8 flags;
-    u8 boost_timer;
-    u8 final_lap_timer;
-    u8 lap_time_timer;
-    u32 lap_time;
-    u8 laps_done;
-    u8 time_gap_timer;
-    u8 time_extension_timer;
-    u8 retire_shown;
-    u32 lap_end_total_time;
-    u32 lap_times[8];
-    f32 lap_list_rows;
-} GameResultView;
+#include "game/main_rel/bg_win_c_types.h"
 
 
 extern u8 game_time_over_view_mask;

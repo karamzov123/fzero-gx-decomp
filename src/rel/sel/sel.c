@@ -447,12 +447,7 @@ typedef struct {
 
 /* sel_gamedata_load_init */
 
-typedef struct SelScene {
-    char name[32];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} SelScene;
+#include "game/sel/sel_types.h"
 
 extern SelScene sel_scenes[];
 /* ---- one declaration per symbol */

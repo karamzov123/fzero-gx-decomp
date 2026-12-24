@@ -27,10 +27,7 @@
   "type": "PeekZNode **"
  },
  "objput_state": {
-  "fields": {
-   "20": "uintptr_t",
-   "24": "uintptr_t"
-  }
+  "type": "ObjPutState"
  },
  "game_race_state": {
   "type": "RaceState"
@@ -653,5 +650,80 @@
  },
  "load_slots": {
   "type": "LoadSlot [0x400]"
+ },
+ "car_test_scene": {
+  "type": "CarTest *"
+ },
+ "enemy_ctrl_cpu_slots": {
+  "type": "CpuSlot *"
+ },
+ "avline_buffered_lines": {
+  "type": "AvLine *"
+ },
+ "avline_state": {
+  "type": "AvLineState"
+ },
+ "prog_question": {
+  "type": "ProgScan *"
+ },
+ "objput_tex_mtx_state": {
+  "type": "ObjPutTexMtxState"
+ },
+ "font_text_bounds": {
+  "type": "FontBounds"
+ },
+ "font_test_state": {
+  "type": "FontViewer"
+ },
+ "font_highlight_bounds": {
+  "type": "FontBounds"
+ },
+ "rob_test_motion_list": {
+  "type": "RobMotionQueue *"
+ },
+ "bg_big_waters": {
+  "type": "BgBigWater [5]"
+ },
+ "stcoli_sect_patches": {
+  "type": "StcoliEntry *[36]"
+ },
+ "custom_memcard_garage_buffer": {
+  "type": "CustomMemcardAsync"
+ },
+ "ghost_list": {
+  "type": "GhostSlot [127]"
+ },
+ "debug_print_entry": {
+  "type": "PrintEntry"
+ },
+ "game_result_views": {
+  "type": "GameResultView [4]"
+ },
+ "cmd_code_pads": {
+  "type": "CmdCodePad [4]"
+ },
+ "bg_win_strings": {
+  "type": "BgWinStrings"
+ },
+ "effect_car_front_thunder_shape": {
+  "type": "FrontThunderOffset [14]"
+ },
+ "burner_pool": {
+  "type": "BurnerPool *"
+ },
+ "burner_types": {
+  "type": "BurnerType [2]"
+ },
+ "background_handlers": {
+  "type": "BackgroundHandlers [22]"
+ },
+ "current_perspective": {
+  "type": "Perspective"
+ },
+ "saved_perspective": {
+  "type": "Perspective"
+ },
+ "start_gate_state": {
+  "type": "StartGateState"
  }
 }

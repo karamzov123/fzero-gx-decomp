@@ -15,24 +15,8 @@ typedef struct {
     f32 z;
 } AvVec;
 
-/* A line vertex (0x10 bytes). */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    GXColor color;
-} AvVertex;
+#include "game/main_rel/avline_types.h"
 
-/* The line render state (0x1C bytes). */
-typedef struct {
-    u8 line_width;
-    u32 blendType; /* 0x04 */
-    u32 blendSrc; /* 0x08 */
-    u32 blendDst; /* 0x0C */
-    u32 blendOp; /* 0x10 */
-    u32 line_tex_offset; /* 0x14 */
-    u32 copied_word;
-} AvLineState;
 
 /* A line draw of the draw list (0x60 bytes). */
 typedef struct AvLineDraw {
@@ -45,12 +29,6 @@ typedef struct AvLineDraw {
     AvLineState state; /* 0x44 */
 } AvLineDraw;
 
-/* A queued line strip (0x104 bytes). */
-typedef struct {
-    u16 line_width;
-    u16 count;
-    AvVertex verts[16];
-} AvLine;
 
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"

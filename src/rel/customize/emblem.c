@@ -11,18 +11,7 @@
 #include "rel/customize/emblem_editor.h"
 #include "font.h"
 
-/* one saved canvas of the undo ring (emblem_maker_undo_entries) */
-typedef struct EmblemEntry {
-    u32 flags;
-    u8 tool;
-    u8 pad_5;
-    u8 x;
-    u8 y;
-    GXColor color;
-    u32 restore_skip_gate;
-    u32 cleared_word;
-    u8 *canvas;
-} EmblemEntry;
+#include "game/customize/emblem_types.h"
 
 #include "game/game_main.h"
 #include "game/mode.h"

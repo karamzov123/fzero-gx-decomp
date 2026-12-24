@@ -2,6 +2,7 @@
 #define REL_STORY_STORY_MODE_H
 
 #include "types.h"
+#include "game/story/story_mode_types.h"
 #include "rel/main_rel/task_types.h"
 #include "game/story_progress.h"
 #include "rel/story/globals.h"
@@ -51,14 +52,7 @@ typedef struct {
 extern StoryContextView story_mode_scenario_context;
 
 // story_mode_submode_table: .data size 0x388, 1 refs from story_mode.c (own data block)
-typedef struct {
-    u8 pad_0[0x20];
-    u32 init;  // 1 loads, 0 stores
-    u32 main;  // 1 loads, 0 stores
-    u32 exit;  // 1 loads, 0 stores
-    u8 pad_2C[0x35C];
-} StoryModeEntryView;
-extern StoryModeEntryView story_mode_submode_table;
+extern StoryModeEntry story_mode_submode_table[19];
 
 
 #endif  // REL_STORY_STORY_MODE_H

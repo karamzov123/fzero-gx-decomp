@@ -39,16 +39,7 @@ typedef struct {
     char *motion_suffix;
 } PartEntry;
 
-/* The motions the debug viewer plays one after another. */
-typedef struct RobMotionQueue {
-    u8 count;
-    u8 current;
-    u16 motions[10];
-    f32 blend[10];  /* frames over which the next motion blends in */
-    f32 length[10];
-    f32 frame;
-    f32 total;
-} RobMotionQueue;
+#include "game/main_rel/rob_types.h"
 CHECK_SIZE(RobMotionQueue, 0x70);
 
 typedef struct RobTestCamera {

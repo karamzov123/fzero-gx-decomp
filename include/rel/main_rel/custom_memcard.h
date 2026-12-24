@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_CUSTOM_MEMCARD_H
 
 #include "types.h"
+#include "game/main_rel/custom_memcard_types.h"
 #include "game/light.h"
 #include "rel/main_rel/globals.h"
 
@@ -18,11 +19,7 @@ extern u8 custom_memcard_garage_loading;
 extern LightDef light_menu_def;
 
 // custom_memcard_garage_buffer: .bss size 0x44, 2 refs from custom_memcard.c
-typedef struct {
-    u32 buffer;  // 2 loads, 2 stores
-    u8 pad_4[0x40];
-} GarageLoadBuffer;
-extern GarageLoadBuffer custom_memcard_garage_buffer;
+extern CustomMemcardAsync custom_memcard_garage_buffer;
 
 // mode_current_submode: .bss size 0x2, 2 refs from custom_memcard.c
 extern s16 mode_current_submode;

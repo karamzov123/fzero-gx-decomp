@@ -28,5 +28,23 @@
  },
  "pilotpoint_disp_event_manager": {
   "type": "TaskManager *"
+ },
+ "pilotpoint_exchange": {
+  "type": "PPExchange"
+ },
+ "pilotpoint_camera": {
+  "type": "PPCamera"
+ },
+ "pilotpoint_offer_pilot_models": {
+  "type": "PPPilotModels *"
+ },
+ "pilotpoint_password_record": {
+  "type": "PPRecord"
+ },
+ "pilotpoint_offer_pilot_scissor": {
+  "type": "PPRect"
+ },
+ "pilotpoint_preview_pilot_scissor": {
+  "type": "PPRect"
  }
 }

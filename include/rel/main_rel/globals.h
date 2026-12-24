@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/main_rel/objput_types.h"
 #include "game/game_camera.h"
 #include "game/race_state.h"
 #include "game/replay_state.h"
@@ -373,32 +374,8 @@ extern AccessoryStrFile accessory_str_file;
 // memcard_unused_u32_04040400: .data size 0x4, referenced by 25 functions, shape {'object': 108}
 extern u32 memcard_unused_u32_04040400;
 
-// objput_state: .bss size 0x28, referenced by 23 functions, shape {'object': 83}
-typedef struct {
-    u32 mulColor;  // 5 loads, 0 stores
-    u8 addColorR;  // 5 loads, 2 stores
-    u8 addColorG;  // 0 loads, 1 stores
-    u8 addColorB;  // 0 loads, 1 stores
-    u8 addColorA;  // 0 loads, 1 stores
-    f32 alpha;  // 9 loads, 2 stores
-    u8 zCompareEnable;  // 6 loads, 1 stores
-    u8 zCompareFunc;  // 1 loads, 1 stores
-    u8 zUpdateEnable;  // 1 loads, 1 stores
-    u8 cullFlip;  // 1 loads, 0 stores
-    u8 dstAlphaEnable;  // 6 loads, 1 stores
-    u8 dstAlpha;  // 1 loads, 1 stores
-    u8 fogEnable;  // 0 loads, 1 stores
-    u8 fogType;  // 0 loads, 1 stores
-    u8 fogColorR;  // 5 loads, 1 stores
-    u8 fogColorG;  // 0 loads, 1 stores
-    u8 fogColorB;  // 0 loads, 1 stores
-    u8 pad_17[0x1];
-    u32 fogStart;  // 5 loads, 1 stores
-    u32 fogEnd;  // 5 loads, 1 stores
-    uintptr_t materialCallback;  // 6 loads, 1 stores
-    uintptr_t drawCallback;  // 6 loads, 1 stores
-} ObjPutStateView;
-extern ObjPutStateView objput_state;
+// objput_state: .bss size 0x28, referenced by 23 functions, shape {'object': 84}
+extern ObjPutState objput_state;
 
 // car_debug_enabled: .bss size 0x4, referenced by 23 functions, shape {'object': 283}
 extern u8 car_debug_enabled;

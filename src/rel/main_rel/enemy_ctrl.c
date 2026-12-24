@@ -34,11 +34,7 @@ struct EnemyRoadProbe {
     u32 m_search;
 };
 
-typedef struct {
-    u32 zone;
-    f32 pos[3];
-    u32 mask;
-} CpuSlot;
+#include "game/main_rel/enemy_ctrl_types.h"
 
 typedef struct {
     f32 start;

@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_MEMCARD_H
 
 #include "types.h"
+#include "game/main_rel/enemy_ctrl_types.h"
 #include "game/card_file.h"
 #include "game/save_data.h"
 #include "rel/main_rel/globals.h"
@@ -55,18 +56,8 @@ extern s16 mode_current_submode;
 // enemy_ctrl_random_seed: .data size 0x4, 3 refs from memcard.c (own data block)
 extern u32 enemy_ctrl_random_seed;
 
-// enemy_ctrl_cpu_slots: .bss size 0x8, 3 refs from memcard.c
-typedef struct {
-    u32 zone;  // 2 loads, 0 stores
-    u8 pad_4[0xC];
-    u32 mask;  // 4 loads, 4 stores
-} CpuSlotView;
-typedef struct {
-    CpuSlotView *slots;  // 9 loads, 2 stores
-    u16 slot_count;  // 4 loads, 1 stores
-    u8 pad_6[0x2];
-} CpuSlotListView;
-extern CpuSlotListView enemy_ctrl_cpu_slots;
+// enemy_ctrl_cpu_slots: .bss size 0x4, 0 refs from memcard.c
+extern CpuSlot *enemy_ctrl_cpu_slots;
 
 // memcard_game_slot: .bss size 0x1, 3 refs from memcard.c
 extern u8 memcard_game_slot;

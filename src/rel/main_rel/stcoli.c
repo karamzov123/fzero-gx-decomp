@@ -515,12 +515,7 @@ void *stcoli_get_cpu_zones(void) {
     return 0;
 }
 
-typedef struct StcoliEntry {
-    s32 sect;
-    s32 branch;
-    s8 joined_prev;
-    s8 joined_next;
-} StcoliEntry;
+#include "game/main_rel/stcoli_types.h"
 
 #if VERSION != VERSION_JPN /* GFZJ01 has no table for the courses 0x8B/0x8C */
 StcoliEntry stcoli_sect_patch_03[] = { {0x8B, 0, 0, 1}, {0x8C, 0, 1, 0}, {-1, 0, 0, 0} };

@@ -13,10 +13,7 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 
-typedef struct {
-    void *buffer;
-    u8 pad_4[0x40];
-} CustomMemcardAsync;
+#include "game/main_rel/custom_memcard_types.h"
 
 void CustomMemcardMain(void);
 void CustomMemcardDisp(void *context);

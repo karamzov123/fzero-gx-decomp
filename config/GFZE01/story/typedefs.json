@@ -13,5 +13,8 @@
  },
  "story_mode_draw_event_manager": {
   "type": "TaskManager *"
+ },
+ "story_mode_submode_table": {
+  "type": "StoryModeEntry [19]"
  }
 }

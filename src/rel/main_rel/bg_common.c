@@ -129,12 +129,7 @@ extern void bg_noise_update(void);
 extern void start_gate_update(void);
 
 
-typedef struct {
-    CourseObject *frame_object;
-    CourseObject *panel1_object;
-    CourseObject *panel2_object;
-    s16 countdown_frame;
-} StartGateState;
+#include "game/main_rel/bg_common_types.h"
 
 
 extern void start_gate_update_view(void);

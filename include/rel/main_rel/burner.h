@@ -2,6 +2,8 @@
 #define REL_MAIN_REL_BURNER_H
 
 #include "types.h"
+#include "game/main_rel/burner_types.h"
+#include "game/main_rel/background_tables.h"
 #include "dol/av_model_archive.h"
 #include "game/light.h"
 #include "game/hud_source.h"
@@ -15,22 +17,10 @@
 extern u8 burner_str_oce_lightmap_a[0x10];
 
 // burner_pool: .bss size 0x4, 9 refs from burner.c
-typedef struct {
-    u32 prev;  // 0 loads, 1 stores
-    u32 next;  // 7 loads, 2 stores
-    u8 pad_8[0x4A4];
-} BurnerPoolHead;
-extern BurnerPoolHead *burner_pool;  // array of 0x4AC-byte records
+extern BurnerPool *burner_pool;
 
 // burner_types: .data size 0x28, 5 refs from burner.c
-typedef struct {
-    u8 pad_0[0x4];
-    u32 remove;  // 2 loads, 0 stores
-    u32 update;  // 1 loads, 0 stores
-    u32 queue;  // 1 loads, 0 stores
-    u8 pad_10[0x18];
-} BurnerTypeWords;
-extern BurnerTypeWords burner_types;
+extern BurnerType burner_types[2];
 
 // background_model_archive: .bss size 0x4, 4 refs from burner.c
 extern AvModelArchive *background_model_archive;
@@ -56,13 +46,8 @@ extern MachineParameterTable machine_parameters;
 // background_course_lights: .data size 0x54, 2 refs from burner.c (own data block)
 extern LightPair *background_course_lights[21];
 
-// background_handlers: .data size 0x318, 1 refs from burner.c (own data block)
-typedef struct {
-    u8 pad_0[0x8];
-    u32 start;  // 1 loads, 0 stores
-    u8 pad_C[0x30C];
-} BackgroundHandlerWords;
-extern BackgroundHandlerWords background_handlers;
+// background_handlers: .data size 0x318, 0 refs from burner.c
+extern BackgroundHandlers background_handlers[22];
 
 // background_car_lights: .data size 0x54, 1 refs from burner.c (own data block)
 extern LightPair *background_car_lights[21];

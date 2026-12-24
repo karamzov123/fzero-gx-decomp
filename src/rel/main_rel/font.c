@@ -134,14 +134,7 @@ typedef struct FontState {
     u32 anchor;
 } FontState;
 
-/* font_print */
-typedef struct FontBounds {
-    s32 enabled;
-    f32 left;
-    f32 right;
-    f32 top;
-    f32 bottom;
-} FontBounds;
+#include "game/main_rel/font_types.h"
 
 
 /* font_make_pad_format */
@@ -161,16 +154,6 @@ typedef struct {
     ARQCallback callback;
 } ARQRequest;
 
-/* font_test_draw */
-typedef struct FontViewer {
-    s8 font;
-    s8 prev_font;
-    s8 proportional;
-    s8 style;
-    s8 page;
-    u8 pad_5[3];
-    s32 cursor;
-} FontViewer;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);

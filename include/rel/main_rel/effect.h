@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_EFFECT_H
 
 #include "types.h"
+#include "game/main_rel/effect_types.h"
 #include "game/effect.h"
 #include "rel/main_rel/globals.h"
 
@@ -33,13 +34,7 @@ extern s32 effect_bg_thunder01_fade_frames;
 extern f32 effect_car_front_thunder_out_shape[15][2];
 
 // effect_car_front_thunder_shape: .data size 0x70, 1 refs from effect.c (own data block)
-typedef struct {
-    u8 pad_0[0x8];
-    f32 y1;  // 1 loads, 0 stores
-    f32 z1;  // 1 loads, 0 stores
-    u8 pad_10[0x60];
-} FrontThunderShape;
-extern FrontThunderShape effect_car_front_thunder_shape;
+extern FrontThunderOffset effect_car_front_thunder_shape[14];
 
 // effect_hboard_plane_duration: .data size 0x4, 1 refs from effect.c (own data block)
 extern f32 effect_hboard_plane_duration;
