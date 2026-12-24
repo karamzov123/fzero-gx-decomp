@@ -6,96 +6,96 @@
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 #include "game/game_main.h"
-extern int fn_1_866B4(u32);
-extern u32 fn_1_864FC(u32);
+extern int car_get_port_car_index(u32);
+extern u32 car_get_flags2(u32);
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);
 
-u8 lbl_1_data_3E8F0 = 0x0F;
+u8 rumble_enable_mask = 0x0F;
 
-u8 lbl_1_bss_7F028 = 0;
-Obj_1_bss_7F02C lbl_1_bss_7F02C;
-Obj_1_bss_7F03C lbl_1_bss_7F03C;
-u32 lbl_1_bss_7F04C;
+u8 rumble_flags = 0;
+RumbleRequest rumble_requests;
+RumbleMotorState rumble_motor_states;
+u32 rumble_event_id;
 
 void RumbleInit(void) {
-    fn_80008BEC(&lbl_1_bss_7F02C, 0, 0x10);
-    fn_80008BEC(&lbl_1_bss_7F03C, 0, 0x10);
-    lbl_1_bss_7F028 |= 1;
+    mem_util_set(&rumble_requests, 0, 0x10);
+    mem_util_set(&rumble_motor_states, 0, 0x10);
+    rumble_flags |= 1;
 }
 
 void RumbleMain(void) {
     int i;
-    Obj_1_bss_7F03C *dst;
-    Obj_1_bss_7F02C *src;
+    RumbleMotorState *dst;
+    RumbleRequest *src;
 
-    dst = &lbl_1_bss_7F03C;
-    src = &lbl_1_bss_7F02C;
+    dst = &rumble_motor_states;
+    src = &rumble_requests;
     for (i = 0; i < 4; i++) {
-        if (src->unk_0 != 0) {
-            dst->unk_0 = src->unk_0;
-            if (src->unk_0 == 6 || src->unk_0 == 5) {
-                dst->unk_2 = 0;
-            } else if ((u8)(src->unk_0 - 1) <= 2 || src->unk_0 == 4) {
+        if (src->kind != 0) {
+            dst->kind = src->kind;
+            if (src->kind == 6 || src->kind == 5) {
+                dst->frames = 0;
+            } else if ((u8)(src->kind - 1) <= 2 || src->kind == 4) {
                 PADControlMotor(i, 1);
-                dst->unk_2 = src->unk_2;
+                dst->frames = src->frames;
             }
-            src->unk_0 = 0;
+            src->kind = 0;
         }
-        dst = (Obj_1_bss_7F03C *)((u8 *)dst + 4);
-        src = (Obj_1_bss_7F02C *)((u8 *)src + 4);
+        dst = (RumbleMotorState *)((u8 *)dst + 4);
+        src = (RumbleRequest *)((u8 *)src + 4);
     }
 
-    dst = &lbl_1_bss_7F03C;
+    dst = &rumble_motor_states;
     for (i = 0; i < 4; i++) {
-        if (dst->unk_0 == 6) {
+        if (dst->kind == 6) {
             PADControlMotor(i, 0);
-            dst->unk_0 = 0;
-        } else if (dst->unk_0 == 5) {
+            dst->kind = 0;
+        } else if (dst->kind == 5) {
             PADControlMotor(i, 2);
-            dst->unk_0 = 0;
+            dst->kind = 0;
         } else {
-            if (dst->unk_0 == 3) {
-                if (lbl_801A66A0 & 1) {
+            if (dst->kind == 3) {
+                if (game_frame_count & 1) {
                     PADControlMotor(i, 0);
                 } else {
                     PADControlMotor(i, 1);
                 }
             }
-            if (dst->unk_0 == 4) {
-                if (lbl_801A66A0 & 1) {
+            if (dst->kind == 4) {
+                if (game_frame_count & 1) {
                     PADControlMotor(i, 2);
                 } else {
                     PADControlMotor(i, 1);
                 }
             }
-            if (dst->unk_2 != 0) {
-                dst->unk_2--;
+            if (dst->frames != 0) {
+                dst->frames--;
             }
-            if (dst->unk_2 == 1) {
-                PADControlMotor(i, dst->unk_0 == 1 ? 2 : 0);
-                dst->unk_0 = 0;
-                dst->unk_2 = 0;
+            if (dst->frames == 1) {
+                PADControlMotor(i, dst->kind == 1 ? 2 : 0);
+                dst->kind = 0;
+                dst->frames = 0;
             }
         }
-        dst = (Obj_1_bss_7F03C *)((u8 *)dst + 4);
+        dst = (RumbleMotorState *)((u8 *)dst + 4);
     }
 }
 
 void RumbleEnd(void) {
     RumbleStopAll();
-    lbl_1_bss_7F028 &= 0xFE;
+    rumble_flags &= 0xFE;
 }
 
-void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
+void RumbleSetUnlessRetired(int port, void *kind, void *frames) {
     s8 value;
 
-    value = fn_1_866B4((s8)arg0);
+    value = car_get_port_car_index((s8)port);
     if (value >= 0) {
-        switch (fn_1_864FC(value) & 0x10) {
+        switch (car_get_flags2(value) & 0x10) {
         case 0:
-            RumbleSet(arg0, (intptr_t)arg1, (intptr_t)arg2);
+            RumbleSet(port, (intptr_t)kind, (intptr_t)frames);
             break;
         default:
             break;
@@ -104,29 +104,29 @@ void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
 }
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
-    Obj_1_bss_7F02C *p;
-    if ((lbl_1_bss_7F028 & 1) == 0) return;
+    RumbleRequest *p;
+    if ((rumble_flags & 1) == 0) return;
     if (kind == 0) return;
     if (idx < 0 || idx >= 4) return;
     {
         if (val > 180) return;
-        if ((lbl_1_data_3E8F0 & (1 << idx)) == 0) return;
+        if ((rumble_enable_mask & (1 << idx)) == 0) return;
         if (kind == 6 || kind == 5) val = 0;
-        p = (Obj_1_bss_7F02C *)((u8 *)&lbl_1_bss_7F02C + (idx << 2));
-        switch (p->unk_0) {
+        p = (RumbleRequest *)((u8 *)&rumble_requests + (idx << 2));
+        switch (p->kind) {
         case 6:
-            if (kind == 5) p->unk_0 = kind;
+            if (kind == 5) p->kind = kind;
             break;
         case 1:
             switch (kind) {
             case 5:
             case 6:
-                p->unk_0 = kind;
+                p->kind = kind;
                 break;
             case 1:
-                if (p->unk_2 < val) {
-                    p->unk_0 = kind;
-                    p->unk_2 = val;
+                if (p->frames < val) {
+                    p->kind = kind;
+                    p->frames = val;
                 }
                 break;
             }
@@ -135,15 +135,15 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
             switch (kind) {
             case 5:
             case 6:
-                p->unk_0 = kind;
+                p->kind = kind;
                 break;
             case 2:
             case 3:
             case 4:
-                if (p->unk_2 < val) break;
+                if (p->frames < val) break;
             case 1:
-                p->unk_0 = kind;
-                p->unk_2 = val;
+                p->kind = kind;
+                p->frames = val;
                 break;
             }
             break;
@@ -151,15 +151,15 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
             switch (kind) {
             case 5:
             case 6:
-                p->unk_0 = kind;
+                p->kind = kind;
                 break;
             case 3:
             case 4:
-                if (p->unk_2 < val) break;
+                if (p->frames < val) break;
             case 1:
             case 2:
-                p->unk_0 = kind;
-                p->unk_2 = val;
+                p->kind = kind;
+                p->frames = val;
                 break;
             }
             break;
@@ -167,32 +167,32 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
             switch (kind) {
             case 5:
             case 6:
-                p->unk_0 = kind;
+                p->kind = kind;
                 break;
             case 4:
-                if (p->unk_2 < val) break;
+                if (p->frames < val) break;
             case 1:
             case 2:
             case 3:
-                p->unk_0 = kind;
-                p->unk_2 = val;
+                p->kind = kind;
+                p->frames = val;
                 break;
             }
             break;
         case 0:
-            p->unk_0 = kind;
-            p->unk_2 = val;
+            p->kind = kind;
+            p->frames = val;
             break;
         }
     }
 }
 
 void RumbleSetEnableMask(u8 value) {
-    lbl_1_data_3E8F0 = value;
+    rumble_enable_mask = value;
 }
 
 u8 RumbleGetEnableMask(void) {
-    return lbl_1_data_3E8F0;
+    return rumble_enable_mask;
 }
 
 void RumbleStopAll(void) {
@@ -203,6 +203,6 @@ void RumbleStopAll(void) {
     values[2] = 2;
     values[3] = 2;
     PADControlAllMotors(values);
-    fn_80008BEC(&lbl_1_bss_7F02C, 0, 0x10);
-    fn_80008BEC(&lbl_1_bss_7F03C, 0, 0x10);
+    mem_util_set(&rumble_requests, 0, 0x10);
+    mem_util_set(&rumble_motor_states, 0, 0x10);
 }

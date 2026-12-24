@@ -17,11 +17,11 @@
 
 /* (a - b) . (a - b): the loads and differences of SMB1's mathutil_vec_distance kernel
  * (x1, x2, y1, y2, z1, z2, then three fsubs), squared and summed by mathutil_sum_of_sq_3.
- * Validated 2026-11-11 (GC/1.3.2 -O4,p) on main_rel fn_1_A47F4 (sound.c), three calls:
+ * Validated 2026-11-11 (GC/1.3.2 -O4,p) on main_rel sound_calc_car_doppler_pitch (sound.c), three calls:
  * every load is a register variable of the kernel and the accumulator is the nested
  * kernel's parameter, numbered below all twelve loads of the two back-to-back calls. With C
  * differences the best body differs by 7 rows (four float registers); with the accumulate-in-x1
- * kernel of mathutil_vec_sq_distance.h by 23. fn_1_1177C4, the user of that header, also
+ * kernel of mathutil_vec_sq_distance.h by 23. accessory_init_plisia_hair, the user of that header, also
  * matches with this kernel. */
 static inline f32 mathutil_vec_distance_sq(register Vec3 *a, register Vec3 *b) {
     register f32 x1, y1, z1, x2, y2, z2;

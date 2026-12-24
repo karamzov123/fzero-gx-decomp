@@ -51,7 +51,7 @@ typedef struct ADXStream {
     s8 retry_count;
     SJ *sj;
     CvFsObject *file;
-    s32 file_offset;
+    s32 offset_sectors;
     s32 file_size;
     s32 maximum_buffer_size;
     s32 minimum_buffer_size;
@@ -63,14 +63,14 @@ typedef struct ADXStream {
     ADXStreamEosCallback eos_callback;
     void *eos_object;
     s32 sj_buffer_size;
-    s8 field_40;
+    s8 read_block_flag;
     s8 bind_requested;
     s8 release_requested;
     s8 start_requested;
     s8 stop_pending;
     s8 file_open;
     u8 reserved_46[2];
-    s32 field_48;
+    s32 unused_word;
     const char *filename;
     void *directory;
     s32 position;
@@ -84,7 +84,7 @@ extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXERR_CallErrFunc2(const char *message1, const char *message2);
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
-extern void fn_80046F7C(s32 value);
+extern void ADX_SetDecodeSteAsMonoSw(s32 value);
 
 extern CvFsObject *cvFsOpen(const char *filename, void *directory, s32 mode);
 extern void cvFsClose(CvFsObject *file);
@@ -106,15 +106,15 @@ ADXStream adxstmf_obj[ADXSTM_NUM_OBJECTS];
 void ADXSTMF_ExecHndl(ADXStream *stream);
 void adxstmf_stat_exec(ADXStream *stream);
 
-s32 fn_8004A530(ADXStream *stream) {
+s32 ADXSTM_GetReadFlg(ADXStream *stream) {
     return stream->read_active;
 }
 
-s32 fn_8004A53C(ADXStream *stream) {
+s32 ADXSTM_GetFileSize(ADXStream *stream) {
     return stream->file_size;
 }
 
-s32 fn_8004A544(ADXStream *stream, s32 sectors) {
+s32 ADXSTM_SetReqRdSize(ADXStream *stream, s32 sectors) {
     stream->maximum_request_sectors = sectors;
     return 1;
 }
@@ -125,7 +125,7 @@ s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 maximum_size) {
     return 1;
 }
 
-s32 fn_8004A560(ADXStream *stream, s32 *minimum_size, s32 *maximum_size) {
+s32 ADXSTM_GetBufSize(ADXStream *stream, s32 *minimum_size, s32 *maximum_size) {
     *minimum_size = stream->minimum_buffer_size;
     *maximum_size = stream->maximum_buffer_size;
     return 1;
@@ -224,11 +224,11 @@ void ADXSTMF_ExecHndl(ADXStream *stream) {
                 if (stream->file_size == ADXSTM_MAX_SECTORS * ADXSTM_SECTOR_SIZE) {
                     stream->file_size = file_size;
                 } else {
-                    if (stream->file_offset > file_sectors) {
-                        stream->file_offset = file_sectors;
+                    if (stream->offset_sectors > file_sectors) {
+                        stream->offset_sectors = file_sectors;
                     }
-                    if (stream->file_size / ADXSTM_SECTOR_SIZE + stream->file_offset > file_sectors) {
-                        stream->file_size = (file_sectors - stream->file_offset) * ADXSTM_SECTOR_SIZE;
+                    if (stream->file_size / ADXSTM_SECTOR_SIZE + stream->offset_sectors > file_sectors) {
+                        stream->file_size = (file_sectors - stream->offset_sectors) * ADXSTM_SECTOR_SIZE;
                     }
                 }
 
@@ -317,7 +317,7 @@ void adxstmf_stat_exec(ADXStream *stream) {
     stream->request_chunk.len = 0;
     SVM_Unlock();
 
-    if (stream->field_40 == 1 || stream->stop_pending == 1) {
+    if (stream->read_block_flag == 1 || stream->stop_pending == 1) {
         stream->read_active = 0;
         return;
     }
@@ -353,7 +353,7 @@ void adxstmf_stat_exec(ADXStream *stream) {
         sectors = read_sectors;
     }
 
-    cvFsSeek(stream->file, stream->file_offset + stream->position, 0);
+    cvFsSeek(stream->file, stream->offset_sectors + stream->position, 0);
     stream->request_sectors = cvFsReqRd(stream->file, sectors, read_chunk.data);
     stream->request_chunk.data = read_chunk.data;
     stream->request_chunk.len = read_chunk.len;
@@ -464,7 +464,7 @@ void ADXSTM_ReleaseFileNw(ADXStream *stream) {
 
 void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 file_offset, s32 file_sectors) {
     SVM_Lock();
-    stream->file_offset = file_offset;
+    stream->offset_sectors = file_offset;
     stream->file_size = file_sectors * ADXSTM_SECTOR_SIZE;
     stream->filename = filename;
     stream->directory = directory;
@@ -502,7 +502,7 @@ static inline ADXStream *adxstmf_create(SJ *sj, s32 offset, s32 count) {
     stream->read_active = 0;
     stream->sj = sj;
     stream->file = 0;
-    stream->file_offset = 0;
+    stream->offset_sectors = 0;
     stream->file_size = 0;
     stream->maximum_request_sectors = 0x200;
     stream->position = 0;
@@ -515,7 +515,7 @@ static inline ADXStream *adxstmf_create(SJ *sj, s32 offset, s32 count) {
         stream->sj_buffer_size = sj->interface->get_num_data(sj, 0) + sj->interface->get_num_data(sj, 1);
         stream->minimum_buffer_size = stream->maximum_buffer_size = stream->sj_buffer_size;
     }
-    stream->field_40 = 0;
+    stream->read_block_flag = 0;
     stream->used = 1;
     ADXCRS_Unlock();
     return stream;
@@ -536,6 +536,6 @@ s32 ADXSTM_Init(void) {
     return 1;
 }
 
-void fn_8004B7D4(s32 value) {
-    fn_80046F7C(value);
+void ADXT_SetOutputMono(s32 value) {
+    ADX_SetDecodeSteAsMonoSw(value);
 }

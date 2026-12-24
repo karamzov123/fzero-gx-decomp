@@ -9,7 +9,7 @@
  * sees that difference.
  *
  * Evidence (sibling kernels with retail call-site evidence, owner 2026-12-12): retail main_rel
- * coli.c fn_1_14F18 and fn_1_15248 keep the vertex walker passed as `b` in ONE callee-saved
+ * coli.c coli_sweep_sphere_poly and coli_path_touches_poly keep the vertex walker passed as `b` in ONE callee-saved
  * register across two loops. MWCC (mweppc IROUseDef.c IRO_SplitLifetimes) never splits the
  * lifetime of a variable that an asm statement reads directly, and copy propagation
  * (IroPropagate.c IsPropagatable / CodeGen_PropagateIntoAsm) substitutes the caller's variable

@@ -2,45 +2,45 @@
 #include "byte_order.h"
 
 typedef struct MovieValues {
-    s32 value_00;
-    s32 value_04;
-    s32 value_08;
-    s32 value_0c;
-    s32 value_10;
-    s32 value_14;
-    s32 value_18;
-    s32 value_1c;
+    s32 header_length;
+    s32 rate_bound;
+    s32 audio_bound;
+    s32 video_bound;
+    s32 fixed_flag;
+    s32 csps_flag;
+    s32 audio_lock_flag;
+    s32 video_lock_flag;
 } MovieValues;
 
-typedef struct MovieModule {
+typedef struct MpsHandleView {
     u8 pad00[0x10];
-    int field10;
-    u8 field14[0x0c];
+    int packet_length_bytes;
+    u8 pack_header[0x0c];
     MovieValues values;
     MovieValues slots[3];
-    u8 fielda0[0x20];
-} MovieModule;
+    u8 packet_header[0x20];
+} MpsHandleView;
 
 typedef struct {
-    u32 flag;
-    u32 packed;
-    u32 value;
-} movie_bitstream_out;
+    u32 is_mpeg1;
+    u32 scr;
+    u32 mux_rate;
+} MpsPackHeaderView;
 
-struct fn_12_5810_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
+struct MpsPacketHeaderView {
+    u32 stream_id;
+    u32 stream_type;
+    u32 stream_index;
+    u32 packet_length;
+    u32 std_buffer_size;
+    u32 pts;
+    u32 dts;
+    u32 payload_length;
 };
 extern s32 MPS_ClassifyStartCode(const u8 *data);
-extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
+extern intptr_t mps_check_handle_invalid(uintptr_t packet_header);
 extern s32 mps_set_error(void *movie, s32 value);
-extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
+extern void mps_parse_pack_header(MpsPackHeaderView *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
 extern void mps_parse_packet_header();
 
@@ -49,180 +49,167 @@ extern void mps_parse_packet_header();
 
 #undef READ_BITS
 #define READ_BITS(n, dst) \
-    if ((intptr_t)v5 >= 32 - (n)) { \
-        v5 -= 32 - (n); \
-        if (v5 != 0) { \
-            v10 |= v7 >> ((n) - v5); \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7 << v5; \
+    if ((intptr_t)pos >= 32 - (n)) { \
+        pos -= 32 - (n); \
+        if (pos != 0) { \
+            current |= next >> ((n) - pos); \
+            (dst) = current >> (32 - (n)); \
+            current = next << pos; \
         } else { \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7; \
+            (dst) = current >> (32 - (n)); \
+            current = next; \
         } \
-        v7 = BE32(*(u32 *)v8); \
-        v8 += 4; \
+        next = BE32(*(u32 *)words); \
+        words += 4; \
     } else { \
-        (dst) = v10 >> (32 - (n)); \
-        v10 <<= (n); \
-        v5 += (n); \
+        (dst) = current >> (32 - (n)); \
+        current <<= (n); \
+        pos += (n); \
     }
 #undef SKIP_BITS
 #define SKIP_BITS(n) \
-    v5 += (n); \
-    if ((intptr_t)v5 >= 32) { \
-        v5 -= 32; \
-        v10 = v7 << v5; \
-        v7 = BE32(*(u32 *)v8); \
-        v8 += 4; \
+    pos += (n); \
+    if ((intptr_t)pos >= 32) { \
+        pos -= 32; \
+        current = next << pos; \
+        next = BE32(*(u32 *)words); \
+        words += 4; \
     } else { \
-        v10 <<= (n); \
+        current <<= (n); \
     }
 #define PEEK_BITS(n, dst) \
-    (dst) = v10 >> (32 - (n)); \
-    if ((intptr_t)v5 > 32 - (n)) { \
-        (dst) |= v7 >> (64 - (n) - v5); \
+    (dst) = current >> (32 - (n)); \
+    if ((intptr_t)pos > 32 - (n)) { \
+        (dst) |= next >> (64 - (n) - pos); \
     }
 
-void mps_parse_packet_header(arg0, arg1, arg2, arg3)
-struct fn_12_5810_Arg0 *arg0;
-const void *arg1;
-int *arg2;
-int arg3;
+void mps_parse_packet_header(packet_header, stream, header_length, length_format)
+struct MpsPacketHeaderView *packet_header;
+const void *stream;
+int *header_length;
+int length_format;
 {
-    void *v0;
-    u32 *v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    intptr_t v5;
-    u32 v10;
-    u32 v7;
-    uintptr_t v8;
-    u32 v6;
-    u32 v12;
-    u32 v11;
-    u32 v9;
-    u32 v13;
-    u32 v14;
-    u32 v15;
-    u32 v16;
-    u32 v17;
-    u32 v18;
-    u32 v19;
-    u32 v20;
-    u32 v21;
-    u32 v22;
-    u32 v23;
-    u32 v24;
-    v0 = (u8 *)arg1 + 3;
-    v1 = (u32 *)((uintptr_t)v0 & ~3);
-    v2 = ((u8 *)v0 - (u8 *)v1) << 3;
-    v10 = BE32(*v1);
-    v5 = v2;
-    v7 = BE32(v1[1]);
-    v8 = (uintptr_t)(v1 + 2);
-    v10 <<= v5;
-    READ_BITS(8, v6);
-    arg0->unk_0 = v6;
-    if ((s32)v6 >= 224 && (s32)v6 <= 239) {
-        v11 = v6 - 224;
-        v12 = 1;
-    } else if ((s32)v6 >= 192 && (s32)v6 <= 223) {
-        v11 = v6 - 192;
-        v12 = 0;
-    } else if ((s32)v6 == 189) {
-        v12 = 2;
-        v11 = 1;
-    } else if ((s32)v6 == 191) {
-        v12 = 2;
-        v11 = 2;
-    } else if ((s32)v6 == 190) {
-        v12 = 3;
-        v11 = 0;
+    void *start;
+    u32 *base;
+    u32 bit_offset;
+    intptr_t pos;
+    u32 current;
+    u32 next;
+    uintptr_t words;
+    u32 stream_id;
+    u32 type_or_bits;
+    u32 index_or_bits;
+    u32 ts_low;
+    u32 prefix_len;
+    start = (u8 *)stream + 3;
+    base = (u32 *)((uintptr_t)start & ~3);
+    bit_offset = ((u8 *)start - (u8 *)base) << 3;
+    current = BE32(*base);
+    pos = bit_offset;
+    next = BE32(base[1]);
+    words = (uintptr_t)(base + 2);
+    current <<= pos;
+    READ_BITS(8, stream_id);
+    packet_header->stream_id = stream_id;
+    if ((s32)stream_id >= 224 && (s32)stream_id <= 239) {
+        index_or_bits = stream_id - 224;
+        type_or_bits = 1;
+    } else if ((s32)stream_id >= 192 && (s32)stream_id <= 223) {
+        index_or_bits = stream_id - 192;
+        type_or_bits = 0;
+    } else if ((s32)stream_id == 189) {
+        type_or_bits = 2;
+        index_or_bits = 1;
+    } else if ((s32)stream_id == 191) {
+        type_or_bits = 2;
+        index_or_bits = 2;
+    } else if ((s32)stream_id == 190) {
+        type_or_bits = 3;
+        index_or_bits = 0;
     } else {
-        v12 = 4;
-        v11 = 0;
+        type_or_bits = 4;
+        index_or_bits = 0;
     }
-    arg0->unk_4 = v12;
-    arg0->unk_8 = v11;
-    if (arg3 == 2) {
-        READ_BITS(16, arg0->unk_C);
-        v14 = 6;
+    packet_header->stream_type = type_or_bits;
+    packet_header->stream_index = index_or_bits;
+    if (length_format == 2) {
+        READ_BITS(16, packet_header->packet_length);
+        prefix_len = 6;
     } else {
-        if (v5 != 0) {
-            arg0->unk_C = v10 | (v7 >> (32 - v5));
-            v10 = v7 << v5;
+        if (pos != 0) {
+            packet_header->packet_length = current | (next >> (32 - pos));
+            current = next << pos;
         } else {
-            arg0->unk_C = v10;
-            v10 = v7;
+            packet_header->packet_length = current;
+            current = next;
         }
-        v7 = BE32(*(u32 *)v8);
-        v14 = 8;
-        v8 += 4;
+        next = BE32(*(u32 *)words);
+        prefix_len = 8;
+        words += 4;
     }
-    if ((s32)v6 == 191 || (s32)v6 == 190) {
-        *arg2 = v14;
-        arg0->unk_1C = arg0->unk_C;
+    if ((s32)stream_id == 191 || (s32)stream_id == 190) {
+        *header_length = prefix_len;
+        packet_header->payload_length = packet_header->packet_length;
     } else {
         for (;;) {
-            PEEK_BITS(8, v12);
-            if (v12 != 255) break;
+            PEEK_BITS(8, type_or_bits);
+            if (type_or_bits != 255) break;
             SKIP_BITS(8);
         }
-        PEEK_BITS(2, v12);
-        if (v12 == 1) {
+        PEEK_BITS(2, type_or_bits);
+        if (type_or_bits == 1) {
             SKIP_BITS(2);
-            v12 = v10 >> 31;
-            if (v5 == 31) {
-                v10 = v7;
-                v7 = BE32(*(u32 *)v8);
-                v5 = 0;
-                v8 += 4;
+            type_or_bits = current >> 31;
+            if (pos == 31) {
+                current = next;
+                next = BE32(*(u32 *)words);
+                pos = 0;
+                words += 4;
             } else {
-                v10 <<= 1;
-                v5 += 1;
+                current <<= 1;
+                pos += 1;
             }
-            READ_BITS(13, v11);
-            v11 <<= 7;
-            if ((s32)v12 != 0) v11 <<= 3;
-            arg0->unk_10 = v11;
+            READ_BITS(13, index_or_bits);
+            index_or_bits <<= 7;
+            if ((s32)type_or_bits != 0) index_or_bits <<= 3;
+            packet_header->std_buffer_size = index_or_bits;
         }
-        PEEK_BITS(4, v12);
-        if (v12 == 2) {
+        PEEK_BITS(4, type_or_bits);
+        if (type_or_bits == 2) {
             SKIP_BITS(4);
-            READ_BITS(3, v11);
+            READ_BITS(3, index_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v12);
+            READ_BITS(15, type_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v13);
+            READ_BITS(15, ts_low);
             SKIP_BITS(1);
-            arg0->unk_14 = (v11 << 28) | (v12 << 13) | (v13 >> 2);
-            arg0->unk_18 = -1;
-        } else if (v12 == 3) {
+            packet_header->pts = (index_or_bits << 28) | (type_or_bits << 13) | (ts_low >> 2);
+            packet_header->dts = -1;
+        } else if (type_or_bits == 3) {
             SKIP_BITS(4);
-            READ_BITS(3, v12);
+            READ_BITS(3, type_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v11);
+            READ_BITS(15, index_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v13);
+            READ_BITS(15, ts_low);
             SKIP_BITS(1);
-            arg0->unk_14 = (v12 << 28) | (v11 << 13) | (v13 >> 2);
+            packet_header->pts = (type_or_bits << 28) | (index_or_bits << 13) | (ts_low >> 2);
             SKIP_BITS(4);
-            READ_BITS(3, v11);
+            READ_BITS(3, index_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v12);
+            READ_BITS(15, type_or_bits);
             SKIP_BITS(1);
-            READ_BITS(15, v13);
+            READ_BITS(15, ts_low);
             SKIP_BITS(1);
-            arg0->unk_18 = (v11 << 28) | (v12 << 13) | (v13 >> 2);
+            packet_header->dts = (index_or_bits << 28) | (type_or_bits << 13) | (ts_low >> 2);
         } else {
             SKIP_BITS(8);
-            arg0->unk_14 = -1;
-            arg0->unk_18 = -1;
+            packet_header->pts = -1;
+            packet_header->dts = -1;
         }
-        v5 = v8 + ((v5 + 7) >> 3);
-        *arg2 = (int)((v5 - 8) - (uintptr_t)arg1);
-        arg0->unk_1C = arg0->unk_C + v14 - *arg2;
+        pos = words + ((pos + 7) >> 3);
+        *header_length = (int)((pos - 8) - (uintptr_t)stream);
+        packet_header->payload_length = packet_header->packet_length + prefix_len - *header_length;
     }
 }
 
@@ -338,7 +325,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
         word <<= (n); \
     }
 
-void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
+void mps_parse_pack_header(MpsPackHeaderView *out, const u8 *data, u32 *length)
 {
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((uintptr_t)start & ~3);
@@ -372,24 +359,24 @@ void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
     SKIP_BITS(1);
     SKIP_BITS(1);
     READ_BITS(22, j);
-    out->flag = (a == 0) ? 1 : 0;
-    out->packed = (c << 28) | (e << 13) | (g >> 2);
-    out->value = j;
-    *kind = 12;
+    out->is_mpeg1 = (a == 0) ? 1 : 0;
+    out->scr = (c << 28) | (e << 13) | (g >> 2);
+    out->mux_rate = j;
+    *length = 12;
 }
 
-/* --- rel/movie_module/mps_decode_stream.c --- */
+/* --- rel/movie_module/MPS_DecHd.c --- */
 
 
 
-int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset, int *flags) {
+int MPS_DecHd(MpsHandleView *handle, const u8 *data, int size, int *offset, int *flags) {
     int count;
     int processed;
     int kind;
 
     *offset = 0;
     *flags = 0;
-    if (mps_check_handle_invalid( (uintptr_t)(MovieModule *)(movie))) {
+    if (mps_check_handle_invalid( (uintptr_t)(MpsHandleView *)(handle))) {
         return mps_set_error(0, 0xff020301);
     }
 
@@ -398,15 +385,15 @@ int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset,
         kind = MPS_ClassifyStartCode( (const u8 *)(const void *)(data));
         switch (kind) {
         case 0x10000:
-            mps_parse_pack_header( (movie_bitstream_out *)(void *)(&movie->field14), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
+            mps_parse_pack_header( (MpsPackHeaderView *)(void *)(&handle->pack_header), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
             processed = 1;
             break;
         case 0x20000:
-            mps_parse_system_header(&movie->values, data, &count);
+            mps_parse_system_header(&handle->values, data, &count);
             processed = 1;
             break;
         case 0x40000:
-            mps_parse_packet_header(&movie->fielda0, data, &count, movie->field10);
+            mps_parse_packet_header(&handle->packet_header, data, &count, handle->packet_length_bytes);
             break;
         case 0x80000:
             break;
@@ -421,24 +408,24 @@ int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset,
 
     if (*flags & 0x20000) {
         int index;
-        if (movie->values.value_08 != 0)
+        if (handle->values.audio_bound != 0)
             index = 0;
-        else if (movie->values.value_0c != 0)
+        else if (handle->values.video_bound != 0)
             index = 1;
         else
             index = 2;
-        movie->slots[index] = movie->values;
+        handle->slots[index] = handle->values;
     }
     return 0;
 }
 
-/* --- rel/movie_module/mps_dec_noop_6704.c --- */
-/* --- rel/movie_module/mps_dec_noop_6704.c --- */
-// mps_dec_noop_6704: empty in retail (single blr).
-void mps_dec_noop_6704(void) {
+/* --- rel/movie_module/mps_dec_finish_noop.c --- */
+/* --- rel/movie_module/mps_dec_finish_noop.c --- */
+// mps_dec_finish_noop: empty in retail (single blr).
+void mps_dec_finish_noop(void) {
 }
 
-/* --- rel/movie_module/mps_dec_noop_6708.c --- */
-// mps_dec_noop_6708: empty in retail (single blr).
-void mps_dec_noop_6708(void) {
+/* --- rel/movie_module/mps_dec_init_noop.c --- */
+// mps_dec_init_noop: empty in retail (single blr).
+void mps_dec_init_noop(void) {
 }

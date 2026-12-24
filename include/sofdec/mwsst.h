@@ -24,7 +24,7 @@ struct MwsStHandle {
     int active;
     unsigned char reserved_04[8];
     SJ *stream;
-    int element_id;
+    int audio_stream;
     void *backend;
 };
 

@@ -7,11 +7,11 @@ void ADXB_ExecOneAiff16(AdxBasicDecoder *d);
 u8 *AIFF_GetInfo(u8 *header, s32 *rate, s32 *channels, s32 *bits,
                            s32 *samples);
 
-void ADXB_ExecOneAiff(AdxBasicDecoder *arg0) {
-    if (arg0->codec_type == 1) {
-        ADXB_ExecOneAiff8(arg0);
+void ADXB_ExecOneAiff(AdxBasicDecoder *decoder) {
+    if (decoder->codec_type == 1) {
+        ADXB_ExecOneAiff8(decoder);
     } else {
-        ADXB_ExecOneAiff16(arg0);
+        ADXB_ExecOneAiff16(decoder);
     }
 }
 
@@ -140,15 +140,15 @@ s32 ADXB_DecodeHeaderAiff(AdxBasicDecoder *d, u8 *input, s32 length) {
     return data_length;
 }
 
-s32 ADXB_CheckAiff(const u8 *arg0) {
-    u32 v0;
-    if (memcmp(arg0, "FORM", 4) == 0 &&
-        memcmp(arg0 + 8, "AIFF", 4) == 0) {
-        v0 = 1;
+s32 ADXB_CheckAiff(const u8 *input) {
+    u32 is_match;
+    if (memcmp(input, "FORM", 4) == 0 &&
+        memcmp(input + 8, "AIFF", 4) == 0) {
+        is_match = 1;
     } else {
-        v0 = 0;
+        is_match = 0;
     }
-    return v0;
+    return is_match;
 }
 
 u8 *AIFF_GetInfo(u8 *header, s32 *rate, s32 *channels, s32 *bits,

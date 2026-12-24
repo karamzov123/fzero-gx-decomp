@@ -2,7 +2,7 @@
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/axart.h"
 
-/* AX voice and MIX channel controls (ax.c, mix.c). */
+/* AX voice and MIX channel controls (AXVPB.c, mix.c). */
 extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
 extern void AXSetVoiceItdOn(AXVPB *voice);
 extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);

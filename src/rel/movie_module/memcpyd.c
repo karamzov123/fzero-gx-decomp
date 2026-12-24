@@ -2,7 +2,7 @@
 
 /* --- rel/movie_module/UTY_MemcpyD.c --- */
 /* --- rel/movie_module/UTY_MemcpyD.c --- */
-void UTY_MemcpyD(u32 *dst, u32 *src, u32 size) {
+void UTY_MemcpyD(u32 *dst, u32 *src, u32 count) {
     u32 n;
     u32 a;
     u32 b;
@@ -10,12 +10,12 @@ void UTY_MemcpyD(u32 *dst, u32 *src, u32 size) {
     u32 d;
     u32 m;
 
-    n = (size & 0xF) + 1;
+    n = (count & 0xF) + 1;
     while (--n) {
         *dst++ = *src++;
     }
 
-    m = (size >> 4) + 1;
+    m = (count >> 4) + 1;
     while (--m) {
         a = src[0];
         b = src[1];

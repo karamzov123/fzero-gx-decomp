@@ -10,7 +10,7 @@ typedef struct McFile {
     u8 type;            /* 0x00 */
     char name[0x23];    /* 0x01 */
 #else
-    u8 used;            /* 0x00 */
+    u8 corrupt;            /* 0x00 */
     u8 type;            /* 0x01 */
     char name[0x22];    /* 0x02 */
 #endif
@@ -19,6 +19,6 @@ typedef struct McFile {
     void *info;         /* 0x2C */
 } McFile;
 
-extern McFile lbl_1_bss_77380[2][128]; /* by card slot */
+extern McFile memcard_files[2][128]; /* by card slot */
 
 #endif

@@ -21,7 +21,7 @@ int SFMEM_GetRead(SfdHandle *handle, void *transfer);
 int SFMEM_AddRead(SfdHandle *handle, intptr_t parameter, int value);
 int SFMEM_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
-const SfdTransportInterface lbl_12_rodata_B58 = { /* SFD_tr_in_mem */
+const SfdTransportInterface SFD_tr_in_mem = { /* SFD_tr_in_mem */
     SFMEM_Init, SFMEM_Finish, SFMEM_ExecServer, SFMEM_Create, SFMEM_Destroy,
     SFMEM_Standby, SFMEM_Start, SFMEM_Stop, SFMEM_Pause, SFMEM_GetWrite,
     SFMEM_AddWrite, SFMEM_GetRead, SFMEM_AddRead, SFMEM_Seek
@@ -36,7 +36,7 @@ int SFMEM_Finish(SfdHandle *handle) {
 }
 
 int SFMEM_ExecServer(SfdHandle *handle) {
-    SFBUF_SetPrepFlg(handle, handle->transports[0].parameter_14, 1);
+    SFBUF_SetPrepFlg(handle, handle->transports[0].output_buffer, 1);
     return 0;
 }
 
@@ -65,19 +65,19 @@ int SFMEM_Pause(SfdHandle *handle, int state) {
 }
 
 int SFMEM_GetWrite(SfdHandle *handle, void *transfer) {
-    return SFBUF_RingGetWrite(handle, handle->transports[0].parameter_14, transfer);
+    return SFBUF_RingGetWrite(handle, handle->transports[0].output_buffer, transfer);
 }
 
 int SFMEM_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
-    return SFBUF_RingAddWrite(handle, handle->transports[0].parameter_14, (int)parameter, value);
+    return SFBUF_RingAddWrite(handle, handle->transports[0].output_buffer, (int)parameter, value);
 }
 
 int SFMEM_GetRead(SfdHandle *handle, void *transfer) {
-    return sflib_RecordError(handle, 0xFF000501);
+    return SFLIB_SetErr(handle, 0xFF000501);
 }
 
 int SFMEM_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
-    return sflib_RecordError(handle, 0xFF000501);
+    return SFLIB_SetErr(handle, 0xFF000501);
 }
 
 int SFMEM_Seek(SfdHandle *handle, intptr_t parameter, int value) {

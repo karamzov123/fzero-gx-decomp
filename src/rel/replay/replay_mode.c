@@ -21,14 +21,14 @@ typedef struct ReplayScene {
     char *name;
     void (*init)(void);
     void (*main)(void);
-    void (*disp)(void);
+    void (*exit)(void);
 } ReplayScene;
 
 
 #include "dol/boot_picture.h"
-extern u32 lbl_801A63C0;
+extern u32 game_rand_seed;
 #include "game/game_main.h"
-extern void (*lbl_1_bss_26C60)(void);
+extern void (*game_replay_event_reader)(void);
 #include "game/mode.h"
 
 
@@ -37,288 +37,288 @@ extern void (*lbl_1_bss_26C60)(void);
 #include "game/sound_streams.h"
 #include "font.h"
 
-extern u32 fn_1_F453C(u8 *stream, u32 *pos, u32 bits);
-extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_F47A0(u32);
-extern void fn_1_F4794(u16 count);
-extern void fn_1_12F10C(MachineRecord *);
-extern void fn_1_3EF8C(u8);
-extern void fn_1_3ED8C(RaceState *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
+extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
+extern MachineRecord *game_get_machine_records_ptr(void);
+extern void replay_set_random_seed(u32);
+extern void replay_set_input_end(u16 count);
+extern void sels_set_machine_records(MachineRecord *);
+extern void game_set_race_mode(u8);
+extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course, u8 next_game_mode, u8 racers, u32 flags);
 #ifdef __MWERKS__
-extern void fn_1_3EB78(int, u8 *, u8 *, u32 *);
-extern void fn_1_3EC88(int, void *);
+extern void game_set_player_cars(int, u8 *, u8 *, u32 *);
+extern void game_set_player_entrants(int, void *);
 #else
-extern void fn_1_3EB78(u8, u8 *, u8 *, u32 *);
-extern void fn_1_3EC88(u8, void *);
+extern void game_set_player_cars(u8, u8 *, u8 *, u32 *);
+extern void game_set_player_entrants(u8, void *);
 #endif
-extern void fn_1_3EFF0(void (*)(RaceState *), u8);
-extern void fn_1_3FCB0(s32);
-extern void fn_1_3FCD4(s32);
-extern void fn_1_3EF14(RaceState *);
-extern void fn_1_D0790(void);
-extern void fn_1_A8F78(void);
-extern u32 fn_1_3F038(void);
+extern void game_request_start(void (*)(RaceState *), u8);
+extern void game_set_start_flags(s32);
+extern void game_clear_start_flags(s32);
+extern void game_get_race_state(RaceState *);
+extern void hud_hide_all(void);
+extern void debug_text_clear(void);
+extern u32 game_run_frame(void);
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_49F0(GXColor color);
-extern void fn_1_154708(TaskManager *);
-extern void fn_1_154CC4(u32);
-extern void game_b_load_extra_by_index(u32);
-extern void fn_1_479F0(s16);
+extern void fade_set_color(GXColor color);
+extern void rep_memcard_init(TaskManager *);
+extern void rep_memcard_set_next_state(u32);
+extern void scene_models_load(u32);
+extern void load_mode_bitmaps(s16);
 extern void sound_scene_begin(void);
 extern void sound_bgm_play(void *, u8);
-extern void fn_1_48418(u32);
-extern void fn_1_159440(u32, u32);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
+extern void bitmap_create_heap(u32);
+extern void bitmap_cache_open(u32, u32);
+extern void SelS_DispPolygonBG(void *);
+extern void SelS_DispSpriteBG(void);
 
-extern void fn_1_1380F0(char *);
-extern void fn_1_13ABA8(u32);
-extern void fn_1_407C(void);
-extern s32 fn_1_154C84(void);
-extern u8 fn_1_154E24(void);
-extern void timer_set_flag_da6(void);
-extern void fn_1_1596DC(u32);
-extern void fn_1_484CC(s32 index);
+extern void sels_disp_message_bar(char *);
+extern void sels_disp_button_guide(u32);
+extern void event_exec(void);
+extern s32 rep_memcard_is_busy(void);
+extern u8 rep_memcard_is_canceled(void);
+extern void timer_set_main_events_done(void);
+extern void bitmap_cache_close(u32);
+extern void bitmap_destroy_heap(s32 index);
 extern void sound_scene_end(void);
-extern void fn_1_47A60(s16);
-extern void game_b_free_extra(u32);
-extern u32 fn_1_154D84(void *);
+extern void load_free_mode_bitmaps(s16);
+extern void scene_models_free(u32);
+extern u32 rep_memcard_take_data(void *);
 #ifdef __MWERKS__
-extern void fn_1_1547FC(void);
+extern void rep_memcard_exit(void);
 #else
-extern void fn_1_1547FC(void);
-#define fn_1_1547FC() (fn_1_1547FC)()
+extern void rep_memcard_exit(void);
+#define rep_memcard_exit() (rep_memcard_exit)()
 #endif
-extern void fn_1_41A8(void);
+extern void event_exit(void);
 
-void fn_13_A6C(RaceState *race);
-void fn_13_AFC(void);
-void fn_13_B00(void);
-void fn_13_B08(void);
-void fn_13_B64(void);
-void fn_13_B78(void);
-void fn_13_B7C(void);
-void fn_13_BCC(void);
-void fn_13_CDC(void);
-void fn_13_E8C(void);
-void fn_13_EF0(void);
-void fn_13_F00(void);
-void fn_13_FA8(void);
+void replay_mode_race_setup(RaceState *race);
+void replay_mode_main(void);
+void replay_mode_draw(void);
+void replay_mode_submode_init(void);
+void replay_mode_watch_init(void);
+void replay_mode_watch_exit(void);
+void replay_mode_watch_main(void);
+void replay_mode_menu_init(void);
+void replay_mode_menu_main(void);
+void replay_mode_menu_exit(void);
+void replay_mode_wait_init(void);
+void replay_mode_wait_main(void);
+void replay_mode_wait_exit(void);
 
-/* fzgx:begin fn_13_0 */
-u8 *lbl_13_bss_0;
-u32 lbl_13_bss_4;
-MachineEntrant lbl_13_bss_8[4];
-u32 lbl_13_bss_38;
-u8 lbl_13_bss_3C;
-s32 lbl_13_bss_40;
-TaskManager *lbl_13_bss_44;
-s8 lbl_13_bss_48;
-u32 lbl_13_bss_4C;
-s32 lbl_13_bss_50;
-u8 lbl_13_bss_54[10];
+/* fzgx:begin replay_mode_read_replay */
+u8 *replay_mode_stream;
+u32 replay_mode_bit_pos;
+MachineEntrant replay_mode_entrants[4];
+u32 replay_mode_race_setup_cleared;
+u8 replay_mode_was_watched;
+s32 replay_mode_after_wait;
+TaskManager *replay_mode_event_manager;
+s8 replay_mode_leave_timer;
+u32 replay_mode_card_data;
+s32 replay_mode_wait_timer;
+u8 replay_mode_unused_10_bytes[10];
 
-void fn_13_0(void) {
+void replay_mode_read_replay(void) {
     u8 idx;
     u32 count;
     u32 i;
     int n;
-    u32 t2;
-    u8 unk22;
+    u32 course;
+    u8 lap_num;
     u8 flag;
     u8 ver;
     int k;
     u32 j;
-    u8 locC[4];
-    u8 loc8[4];
+    u8 cars[4];
+    u8 colors[4];
     MachineEntrant *e;
     u8 *src;
-    lbl_13_bss_0 = lbl_801A63D0;
-    lbl_13_bss_4 = 0;
-    fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 8);
-    ver = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
-    t2 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 6);
-    fn_1_F47A0(fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 32));
-    lbl_801A63C0 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 32);
-    count = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 5);
-    lbl_1_bss_8B3A0.unk_8 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 3);
-    fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2);
-    flag = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1);
-    unk22 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
+    replay_mode_stream = boot_picture_image_ptr;
+    replay_mode_bit_pos = 0;
+    replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 8);
+    ver = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 7);
+    course = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 6);
+    replay_set_random_seed(replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 32));
+    game_rand_seed = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 32);
+    count = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 5);
+    race_select.class_id = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 3);
+    replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 2);
+    flag = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 1);
+    lap_num = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 7);
     n = 0;
     for (i = 0; i < count; i++) {
-        lbl_1_bss_26B80[i].is_player = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1);
-        lbl_1_bss_26B80[i].car = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 6);
+        game_grid_slots[i].is_player = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 1);
+        game_grid_slots[i].car = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 6);
         if (ver >= 3) {
-            lbl_1_bss_26B80[i].unk_4 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 5);
+            game_grid_slots[i].car_index = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 5);
         }
         if (ver >= 2) {
-            lbl_1_bss_26B80[i].level = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
+            game_grid_slots[i].balance = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 7);
         }
-        if (lbl_1_bss_26B80[i].is_player != 0) {
-            lbl_1_bss_26B80[i].color = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2);
+        if (game_grid_slots[i].is_player != 0) {
+            game_grid_slots[i].color = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 2);
             if (ver < 2) {
-                lbl_1_bss_26B80[i].level = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
+                game_grid_slots[i].balance = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 7);
             }
-            locC[idx = n] = lbl_1_bss_26B80[i].car;
-            loc8[idx] = lbl_1_bss_26B80[i].color;
-            if ((u8)fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1) != 0) {
+            cars[idx = n] = game_grid_slots[i].car;
+            colors[idx] = game_grid_slots[i].color;
+            if ((u8)replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 1) != 0) {
                 for (j = 0; j < 0x81C0; j++) {
-                    ((u8 *)&fn_1_36AD0()[i])[j] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 8);
+                    ((u8 *)&game_get_machine_records_ptr()[i])[j] = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 8);
                 }
-                src = (u8 *)&fn_1_36AD0()[i].entrant;
-                fn_80008BA8(&lbl_13_bss_8[idx], src, 0xC);
+                src = (u8 *)&game_get_machine_records_ptr()[i].entrant;
+                mem_util_copy(&replay_mode_entrants[idx], src, 0xC);
 #if VERSION != VERSION_JPN
-                fn_1_12F10C(fn_1_36AD0());
+                sels_set_machine_records(game_get_machine_records_ptr());
 #endif
             } else {
-                lbl_13_bss_8[idx].car = lbl_1_bss_26B80[i].car;
-                e = &lbl_13_bss_8[idx];
-                e->color = 1 << lbl_1_bss_26B80[i].color;
-                e->level = lbl_1_bss_26B80[i].level;
-                e->unk_4 = 0;
+                replay_mode_entrants[idx].car = game_grid_slots[i].car;
+                e = &replay_mode_entrants[idx];
+                e->color = 1 << game_grid_slots[i].color;
+                e->balance = game_grid_slots[i].balance;
+                e->part_count = 0;
                 e->emblem_count = 0;
-                e->unk_5 = 0;
-                e->unk_0 = 0;
-                fn_80008BEC(lbl_13_bss_8[i].name, 0x41, 5);
+                e->cleared_byte = 0;
+                e->cleared_lead_byte = 0;
+                mem_util_set(replay_mode_entrants[i].name, 0x41, 5);
             }
             n++;
         } else {
-            lbl_1_bss_26B80[i].color = 0;
-            lbl_1_bss_26B80[i].level = 0;
+            game_grid_slots[i].color = 0;
+            game_grid_slots[i].balance = 0;
         }
     }
     if (ver >= 4) {
         for (k = 0; k < (u8)n; k++) {
-            lbl_1_bss_7EFD8.unk_3C[k] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1);
+            replay_state.wheel_steering[k] = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 1);
         }
     }
     for (k = 0; k < (u8)n; k++) {
-        lbl_1_bss_7EFD8.unk_38[k] = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 2) + 1;
+        replay_state.controller_kinds[k] = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 2) + 1;
     }
     if (ver >= 5) {
-        lbl_1_bss_7EFD8.missed = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 20);
+        replay_state.total_frames = replay_read_bits(replay_mode_stream, &replay_mode_bit_pos, 20);
     }
-    fn_1_3EF8C(6);
-    fn_1_3ED8C(0, unk22, 1, t2, 10, count, 0);
-    fn_1_3EB78(n, locC, loc8, 0);
-    fn_1_3EC88(n, lbl_13_bss_8);
-    fn_1_3EFF0(fn_13_A6C, 1);
+    game_set_race_mode(6);
+    game_init_race_state(0, lap_num, 1, course, 10, count, 0);
+    game_set_player_cars(n, cars, colors, 0);
+    game_set_player_entrants(n, replay_mode_entrants);
+    game_request_start(replay_mode_race_setup, 1);
     if (flag != 0) {
-        fn_1_3FCB0(0x20000);
+        game_set_start_flags(0x20000);
     } else {
-        fn_1_3FCD4(0x20000);
+        game_clear_start_flags(0x20000);
     }
-    fn_1_3FCB0(0x800000);
+    game_set_start_flags(0x800000);
 }
-/* fzgx:end fn_13_0 */
+/* fzgx:end replay_mode_read_replay */
 
-/* fzgx:begin fn_13_3FC */
+/* fzgx:begin replay_mode_read_replay_events */
 static inline u32 replay_read(u32 bits) {
-    u32 *pos = &lbl_13_bss_4;
-    return fn_1_F453C(lbl_13_bss_0, pos, bits);
+    u32 *pos = &replay_mode_bit_pos;
+    return replay_read_bits(replay_mode_stream, pos, bits);
 }
 
 static inline f32 replay_read_f32(void) {
     u32 raw;
     f32 value;
     raw = replay_read(32);
-    fn_80008BA8(&value, &raw, 4);
+    mem_util_copy(&value, &raw, 4);
     return value;
 }
 
 
-void fn_13_3FC(void) {
+void replay_mode_read_replay_events(void) {
     RaceState race;
     s32 i;
     s32 j;
 
-    fn_1_3EF14(&race);
-    lbl_1_bss_7EFD8.buffer->event_count = replay_read(8);
-    lbl_1_bss_7EFD8.player_count = race.unk_8;
-    for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
-        lbl_1_bss_7EFD8.buffer->events[i].first_frame = replay_read(14);
-        lbl_1_bss_7EFD8.buffer->events[i].last_frame = replay_read(14);
-        lbl_1_bss_7EFD8.buffer->events[i].kind = replay_read(4);
-        lbl_1_bss_7EFD8.buffer->events[i].index = replay_read(5);
-        lbl_1_bss_7EFD8.buffer->events[i].value = replay_read(5);
-        lbl_1_bss_7EFD8.buffer->events[i].count = replay_read(5);
-        lbl_1_bss_7EFD8.buffer->events[i].result = replay_read(5);
-        lbl_1_bss_7EFD8.buffer->events[i].stage = replay_read(5);
-        for (j = 0; j < lbl_1_bss_7EFD8.player_count; j++) {
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].x = replay_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].y = replay_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].z = replay_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].x = replay_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].y = replay_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].z = replay_read_f32();
+    game_get_race_state(&race);
+    replay_state.buffer->event_count = replay_read(8);
+    replay_state.player_count = race.player_count;
+    for (i = 0; i < replay_state.buffer->event_count; i++) {
+        replay_state.buffer->events[i].first_frame = replay_read(14);
+        replay_state.buffer->events[i].last_frame = replay_read(14);
+        replay_state.buffer->events[i].kind = replay_read(4);
+        replay_state.buffer->events[i].car_index = replay_read(5);
+        replay_state.buffer->events[i].other_car_index = replay_read(5);
+        replay_state.buffer->events[i].start_rank = replay_read(5);
+        replay_state.buffer->events[i].rank = replay_read(5);
+        replay_state.buffer->events[i].leader = replay_read(5);
+        for (j = 0; j < replay_state.player_count; j++) {
+            replay_state.buffer->events[i].begin[j].x = replay_read_f32();
+            replay_state.buffer->events[i].begin[j].y = replay_read_f32();
+            replay_state.buffer->events[i].begin[j].z = replay_read_f32();
+            replay_state.buffer->events[i].end[j].x = replay_read_f32();
+            replay_state.buffer->events[i].end[j].y = replay_read_f32();
+            replay_state.buffer->events[i].end[j].z = replay_read_f32();
         }
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.x = replay_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.y = replay_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.z = replay_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.x = replay_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.y = replay_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.z = replay_read_f32();
+        replay_state.buffer->events[i].stage_begin.x = replay_read_f32();
+        replay_state.buffer->events[i].stage_begin.y = replay_read_f32();
+        replay_state.buffer->events[i].stage_begin.z = replay_read_f32();
+        replay_state.buffer->events[i].stage_end.x = replay_read_f32();
+        replay_state.buffer->events[i].stage_end.y = replay_read_f32();
+        replay_state.buffer->events[i].stage_end.z = replay_read_f32();
     }
-    lbl_1_bss_7EFD8.buffer->index = replay_read(VERSION_SELECT(14, 14, 13));
-    for (i = 0; i <= lbl_1_bss_7EFD8.buffer->index; i++) {
-        lbl_1_bss_7EFD8.buffer->inputs[i].requests = replay_read(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].brake = replay_read(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].pitch = replay_read(7);
-        lbl_1_bss_7EFD8.buffer->inputs[i].side = replay_read(7);
-        lbl_1_bss_7EFD8.buffer->inputs[i].count = replay_read(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].steer = replay_read(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].accel = replay_read(8);
+    replay_state.buffer->index = replay_read(VERSION_SELECT(14, 14, 13));
+    for (i = 0; i <= replay_state.buffer->index; i++) {
+        replay_state.buffer->inputs[i].requests = replay_read(8);
+        replay_state.buffer->inputs[i].slide = replay_read(8);
+        replay_state.buffer->inputs[i].accel = replay_read(7);
+        replay_state.buffer->inputs[i].brake = replay_read(7);
+        replay_state.buffer->inputs[i].count = replay_read(8);
+        replay_state.buffer->inputs[i].steer = replay_read(8);
+        replay_state.buffer->inputs[i].pitch = replay_read(8);
     }
-    fn_1_F4794(lbl_1_bss_7EFD8.buffer->index);
-    lbl_1_bss_7EFD8.buffer->index = 0;
+    replay_set_input_end(replay_state.buffer->index);
+    replay_state.buffer->index = 0;
 }
-/* fzgx:end fn_13_3FC */
+/* fzgx:end replay_mode_read_replay_events */
 
-/* fzgx:begin fn_13_A40 */
-// fn_13_A40: returns a constant.
-int fn_13_A40(void) {
+/* fzgx:begin replay_mode_race_check_end */
+// replay_mode_race_check_end: returns a constant.
+int replay_mode_race_check_end(void) {
     return 0;
 }
-/* fzgx:end fn_13_A40 */
+/* fzgx:end replay_mode_race_check_end */
 
-/* fzgx:begin fn_13_A48 */
-s32 fn_13_A48(void) {
-    fn_1_D0790();
+/* fzgx:begin replay_mode_race_start */
+s32 replay_mode_race_start(void) {
+    hud_hide_all();
     return 0;
 }
-/* fzgx:end fn_13_A48 */
+/* fzgx:end replay_mode_race_start */
 
-/* fzgx:begin fn_13_A6C */
-void fn_13_A6C(RaceState *race) {
-    race->unk_CC = (GameModeFn)fn_13_A40;
-    race->unk_AC = (GameStepFn)fn_13_A48;
-    lbl_13_bss_38 = 0;
+/* fzgx:begin replay_mode_race_setup */
+void replay_mode_race_setup(RaceState *race) {
+    race->check_race_end = (GameModeFn)replay_mode_race_check_end;
+    race->race_start_init = (GameStepFn)replay_mode_race_start;
+    replay_mode_race_setup_cleared = 0;
 }
-/* fzgx:end fn_13_A6C */
+/* fzgx:end replay_mode_race_setup */
 
 /* fzgx:begin _prolog */
 void _prolog(void) {
-    lbl_1_bss_7167C = fn_13_AFC;
-    lbl_1_bss_71680 = fn_13_B00;
-    lbl_1_bss_71684 = fn_13_B08;
-    lbl_1_bss_96A = SCENE_ID(0xA7);
-    fn_1_A8F78();
-    lbl_13_bss_3C = 0;
+    rel_loader_mode_main = replay_mode_main;
+    rel_loader_mode_draw = replay_mode_draw;
+    rel_loader_submode_init = replay_mode_submode_init;
+    mode_next_submode = SCENE_ID(0xA7);
+    debug_text_clear();
+    replay_mode_was_watched = 0;
 }
 /* fzgx:end _prolog */
 
-/* fzgx:begin fn_13_AFC */
-// fn_13_AFC: empty in retail (single blr).
-void fn_13_AFC(void) {
+/* fzgx:begin replay_mode_main */
+// replay_mode_main: empty in retail (single blr).
+void replay_mode_main(void) {
 }
-/* fzgx:end fn_13_AFC */
+/* fzgx:end replay_mode_main */
 
-/* fzgx:begin fn_13_B00 */
-// fn_13_B00: empty in retail (single blr).
-void fn_13_B00(void) {
+/* fzgx:begin replay_mode_draw */
+// replay_mode_draw: empty in retail (single blr).
+void replay_mode_draw(void) {
 }
-/* fzgx:end fn_13_B00 */
+/* fzgx:end replay_mode_draw */
 
 /* fzgx:begin _epilog */
 // _epilog: empty in retail (single blr).
@@ -326,86 +326,86 @@ void _epilog(void) {
 }
 /* fzgx:end _epilog */
 
-/* fzgx:begin fn_13_B08 */
-ReplayScene lbl_13_data_18[3] = {
-    {"menu", fn_13_BCC, fn_13_CDC, fn_13_E8C},
-    {"watch", fn_13_B64, fn_13_B7C, fn_13_B78},
-    {"wait", fn_13_EF0, fn_13_F00, fn_13_FA8},
+/* fzgx:begin replay_mode_submode_init */
+ReplayScene replay_mode_scenes[3] = {
+    {"menu", replay_mode_menu_init, replay_mode_menu_main, replay_mode_menu_exit},
+    {"watch", replay_mode_watch_init, replay_mode_watch_main, replay_mode_watch_exit},
+    {"wait", replay_mode_wait_init, replay_mode_wait_main, replay_mode_wait_exit},
 };
 
-void fn_13_B08(void) {
-    ReplayScene *scene = lbl_13_data_18;
+void replay_mode_submode_init(void) {
+    ReplayScene *scene = replay_mode_scenes;
 
-    scene += lbl_1_bss_962 - SCENE_ID(0xA7);
-    lbl_1_bss_71688 = scene->main;
-    lbl_1_bss_7168C = scene->disp;
+    scene += mode_current_submode - SCENE_ID(0xA7);
+    rel_loader_submode_main = scene->main;
+    rel_loader_submode_exit = scene->exit;
     scene->init();
 }
-/* fzgx:end fn_13_B08 */
+/* fzgx:end replay_mode_submode_init */
 
-/* fzgx:begin fn_13_B64 */
-void fn_13_B64(void) {
-    lbl_1_bss_26C60 = fn_13_3FC;
+/* fzgx:begin replay_mode_watch_init */
+void replay_mode_watch_init(void) {
+    game_replay_event_reader = replay_mode_read_replay_events;
 }
-/* fzgx:end fn_13_B64 */
+/* fzgx:end replay_mode_watch_init */
 
-/* fzgx:begin fn_13_B78 */
-// fn_13_B78: empty in retail (single blr).
-void fn_13_B78(void) {
+/* fzgx:begin replay_mode_watch_exit */
+// replay_mode_watch_exit: empty in retail (single blr).
+void replay_mode_watch_exit(void) {
 }
-/* fzgx:end fn_13_B78 */
+/* fzgx:end replay_mode_watch_exit */
 
-/* fzgx:begin fn_13_B7C */
-void fn_13_B7C(void) {
-    if ((s32)fn_1_3F038() != 0) {
-        lbl_13_bss_3C = 1;
-        lbl_1_bss_96A = SCENE_ID(0xA9);
-        lbl_13_bss_40 = SCENE_ID(0xA7);
+/* fzgx:begin replay_mode_watch_main */
+void replay_mode_watch_main(void) {
+    if ((s32)game_run_frame() != 0) {
+        replay_mode_was_watched = 1;
+        mode_next_submode = SCENE_ID(0xA9);
+        replay_mode_after_wait = SCENE_ID(0xA7);
     }
 }
-/* fzgx:end fn_13_B7C */
+/* fzgx:end replay_mode_watch_main */
 
-/* fzgx:begin fn_13_BCC */
-/* The panel of the replay menu. MWCC inlines it in fn_13_CDC and the link removes this copy.
-   Its float literals are made here: they are at .rodata 0x0, before the colours of fn_13_BCC. */
-static void menu_panel(void) {
-    FontDrawPacket panel;
+/* fzgx:begin replay_mode_menu_init */
+/* The title picture of the replay menu. MWCC inlines it in replay_mode_menu_main and the link removes this copy.
+   Its float literals are made here: they are at .rodata 0x0, before the colours of replay_mode_menu_init. */
+static void replay_mode_draw_title(void) {
+    FontDrawPacket packet;
 
-    panel = lbl_1_rodata_26F8;
-    panel.image = VERSION_SELECT(0x9604, 0x9604, 0x9602);
-    panel.x = 167.0f;
-    panel.y = 38.0f;
-    panel.z = 90.0f;
-    panel.flags = 10;
-    fn_1_4F734(&panel);
+    packet = sprite_default_packet;
+    packet.image = VERSION_SELECT(0x9604, 0x9604, 0x9602);
+    packet.x = 167.0f;
+    packet.y = 38.0f;
+    packet.z = 90.0f;
+    packet.flags = 10;
+    SprToBuf(&packet);
 }
 
-void fn_13_BCC(void) {
-    lbl_13_bss_44 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
-    fn_1_3CF0(lbl_13_bss_44, 0x80);
-    fn_1_A8F78();
-    if (lbl_13_bss_3C != 0) {
-        fn_1_49F0((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
+void replay_mode_menu_init(void) {
+    replay_mode_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    event_init(replay_mode_event_manager, 0x80);
+    debug_text_clear();
+    if (replay_mode_was_watched != 0) {
+        fade_set_color((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
     } else {
-        fn_1_49F0((GXColor){0x00, 0x00, 0x00, 0x00});
+        fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
     }
-    fn_1_4A00(1, 0x1E, lbl_13_bss_44);
-    lbl_1_bss_970.unk_0 = 0x4B0;
-    fn_1_154708(lbl_13_bss_44);
-    fn_1_154CC4(0);
-    game_b_load_extra_by_index(1);
-    fn_1_479F0(lbl_1_bss_960);
+    fade_begin(1, 0x1E, replay_mode_event_manager);
+    system_cursor.countdown = 0x4B0;
+    rep_memcard_init(replay_mode_event_manager);
+    rep_memcard_set_next_state(0);
+    scene_models_load(1);
+    load_mode_bitmaps(mode_current);
     sound_scene_begin();
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x2E);
-    lbl_13_bss_48 = 0xF;
-    fn_1_48418(2);
-    fn_1_159440(2, 0);
+    sound_bgm_play(sound_streams->bgm, 0x2E);
+    replay_mode_leave_timer = 0xF;
+    bitmap_create_heap(2);
+    bitmap_cache_open(2, 0);
 }
-/* fzgx:end fn_13_BCC */
+/* fzgx:end replay_mode_menu_init */
 
-/* fzgx:begin fn_13_CDC */
-/* the help line of each replay menu row */
-char *lbl_13_data_98[6] = {
+/* fzgx:begin replay_mode_menu_main */
+/* the message bar text of the replay menu, by language */
+char *replay_mode_menu_messages[6] = {
     VERSION_SELECT("Use \x83\xAD or \x83\xB5 to choose. ", "Use \x83\xAD or \x83\xB5 to choose. ", "Please choice. "),
     "",
     "",
@@ -415,77 +415,77 @@ char *lbl_13_data_98[6] = {
     "\x83\xAD\x82\xA9\x83\xB5\x82\xC5\x8D\x80\x96\xDA\x82\xF0\x91I\x82\xF1\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B",
 };
 
-void fn_13_CDC(void) {
-    fn_1_133DBC(NULL);
-    fn_1_134AD4();
-    menu_panel();
-    fn_1_1380F0(lbl_13_data_98[lbl_801A66B4]);
-    fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
-    fn_1_435C(lbl_13_bss_44);
-    fn_1_407C();
-    if (fn_1_154C84() == 0) {
-        if (fn_1_154E24() != 0) {
-            fn_1_49F0((GXColor){0x00, 0x00, 0x00, 0x00});
-            fn_1_4A00(0, 15, lbl_13_bss_44);
-            lbl_1_bss_6EAB4 |= 0x24;
-            if (fn_1_4C10() == 0) {
-                lbl_1_bss_968 = 1;
+void replay_mode_menu_main(void) {
+    SelS_DispPolygonBG(NULL);
+    SelS_DispSpriteBG();
+    replay_mode_draw_title();
+    sels_disp_message_bar(replay_mode_menu_messages[main_language]);
+    sels_disp_button_guide(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
+    event_set_manager(replay_mode_event_manager);
+    event_exec();
+    if (rep_memcard_is_busy() == 0) {
+        if (rep_memcard_is_canceled() != 0) {
+            fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
+            fade_begin(0, 15, replay_mode_event_manager);
+            sound_fade_flags |= 0x24;
+            if (fade_is_active() == 0) {
+                mode_next = 1;
             }
-        } else if (lbl_13_bss_48 == 15) {
-            fn_1_49F0((GXColor){0x00, 0x00, 0x00, 0x00});
-            fn_1_4A00(0, 15, lbl_13_bss_44);
-            lbl_13_bss_48 -= 1;
-        } else if (lbl_13_bss_48 > 0) {
-            lbl_13_bss_48 -= 1;
+        } else if (replay_mode_leave_timer == 15) {
+            fade_set_color((GXColor){0x00, 0x00, 0x00, 0x00});
+            fade_begin(0, 15, replay_mode_event_manager);
+            replay_mode_leave_timer -= 1;
+        } else if (replay_mode_leave_timer > 0) {
+            replay_mode_leave_timer -= 1;
             return;
         } else {
-            lbl_1_bss_96A = SCENE_ID(0xA9);
-            lbl_13_bss_40 = SCENE_ID(0xA8);
+            mode_next_submode = SCENE_ID(0xA9);
+            replay_mode_after_wait = SCENE_ID(0xA8);
         }
-        timer_set_flag_da6();
-        fn_1_435C(lbl_13_bss_44);
-        fn_1_407C();
+        timer_set_main_events_done();
+        event_set_manager(replay_mode_event_manager);
+        event_exec();
     }
 }
-/* fzgx:end fn_13_CDC */
+/* fzgx:end replay_mode_menu_main */
 
-/* fzgx:begin fn_13_E8C */
-void fn_13_E8C(void) {
-    fn_1_1596DC(2);
-    fn_1_484CC(2);
+/* fzgx:begin replay_mode_menu_exit */
+void replay_mode_menu_exit(void) {
+    bitmap_cache_close(2);
+    bitmap_destroy_heap(2);
     sound_scene_end();
-    fn_1_47A60(lbl_1_bss_960);
-    game_b_free_extra(1);
-    lbl_13_bss_4C = fn_1_154D84(lbl_801A63D0);
-    fn_1_1547FC();
+    load_free_mode_bitmaps(mode_current);
+    scene_models_free(1);
+    replay_mode_card_data = rep_memcard_take_data(boot_picture_image_ptr);
+    rep_memcard_exit();
 }
-/* fzgx:end fn_13_E8C */
+/* fzgx:end replay_mode_menu_exit */
 
-/* fzgx:begin fn_13_EF0 */
-void fn_13_EF0(void) {
-    lbl_13_bss_50 = 3;
+/* fzgx:begin replay_mode_wait_init */
+void replay_mode_wait_init(void) {
+    replay_mode_wait_timer = 3;
 }
-/* fzgx:end fn_13_EF0 */
+/* fzgx:end replay_mode_wait_init */
 
-/* fzgx:begin fn_13_F00 */
-void fn_13_F00(void) {
-    if (lbl_13_bss_50-- <= 0) {
-        if (lbl_1_bss_968 != 1 && lbl_13_bss_40 != SCENE_ID(0xA7)) {
-            fn_13_0();
+/* fzgx:begin replay_mode_wait_main */
+void replay_mode_wait_main(void) {
+    if (replay_mode_wait_timer-- <= 0) {
+        if (mode_next != 1 && replay_mode_after_wait != SCENE_ID(0xA7)) {
+            replay_mode_read_replay();
         }
-        if (lbl_13_bss_44 != 0) {
-            fn_1_435C(lbl_13_bss_44);
-            fn_1_41A8();
-            fn_1_46B4(__OSCurrHeap, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
-            lbl_13_bss_44 = 0;
+        if (replay_mode_event_manager != 0) {
+            event_set_manager(replay_mode_event_manager);
+            event_exit();
+            alloc_free_to_heap(__OSCurrHeap, replay_mode_event_manager, "replay_mode.c", VERSION_SELECT(713, 713, 708));
+            replay_mode_event_manager = 0;
         }
-        lbl_1_bss_96A = lbl_13_bss_40;
+        mode_next_submode = replay_mode_after_wait;
     }
 }
-/* fzgx:end fn_13_F00 */
+/* fzgx:end replay_mode_wait_main */
 
-/* fzgx:begin fn_13_FA8 */
-// fn_13_FA8: empty in retail (single blr).
-void fn_13_FA8(void) {
+/* fzgx:begin replay_mode_wait_exit */
+// replay_mode_wait_exit: empty in retail (single blr).
+void replay_mode_wait_exit(void) {
 }
-/* fzgx:end fn_13_FA8 */
+/* fzgx:end replay_mode_wait_exit */

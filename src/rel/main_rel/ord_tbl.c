@@ -42,24 +42,24 @@ void ord_tbl_draw_nodes(OrdTblNode *node);
 void ord_tbl_reset_alloc(void);
 
 /* The table's entries (0x1000 nodes); _prolog passes it to ord_tbl_init. */
-OrdTblNode lbl_1_bss_64710[0x1000];
+OrdTblNode ord_tbl_nodes[0x1000];
 
 /* Sets the table buffer and depth range, then resets the table (SMB1 ord_tbl_init). */
 void ord_tbl_init(OrdTblNode *buffer, s32 maxEntries, f32 depthOffset, f32 minDepth, f32 maxDepth) {
-    lbl_801A66CC->entries = buffer;
-    lbl_801A66CC->maxEntries = maxEntries;
-    lbl_801A66CC->depthOffset = depthOffset;
-    lbl_801A66CC->minDepth = minDepth;
-    lbl_801A66CC->maxDepth = maxDepth;
-    lbl_801A66CC->depthRange = maxDepth - minDepth;
+    game_scene_work->entries = buffer;
+    game_scene_work->maxEntries = maxEntries;
+    game_scene_work->depthOffset = depthOffset;
+    game_scene_work->minDepth = minDepth;
+    game_scene_work->maxDepth = maxDepth;
+    game_scene_work->depthRange = maxDepth - minDepth;
     ord_tbl_reset();
 }
 
 /* Relinks every entry and resets the used range (SMB1 ord_tbl_reset). */
 void ord_tbl_reset(void) {
-    clear_ord_table(lbl_801A66CC->entries, lbl_801A66CC->maxEntries, 1);
-    lbl_801A66CC->lastEntry = &lbl_801A66CC->entries[lbl_801A66CC->maxEntries - 1];
-    lbl_801A66CC->firstEntry = &lbl_801A66CC->entries[0];
+    clear_ord_table(game_scene_work->entries, game_scene_work->maxEntries, 1);
+    game_scene_work->lastEntry = &game_scene_work->entries[game_scene_work->maxEntries - 1];
+    game_scene_work->firstEntry = &game_scene_work->entries[0];
 }
 
 /* Returns the entry for a view-space depth z. */
@@ -68,22 +68,22 @@ OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
     s32 index;
     OrdTblNode *entry;
 
-    depth = -z + lbl_801A66CC->depthOffset - lbl_801A66CC->minDepth;
+    depth = -z + game_scene_work->depthOffset - game_scene_work->minDepth;
     if (depth < 0.0f) {
         index = 0;
     } else {
-        index = lbl_801A66CC->maxEntries * depth / (depth + lbl_801A66CC->depthRange);
-        if (index >= lbl_801A66CC->maxEntries) {
-            index = lbl_801A66CC->maxEntries - 1;
+        index = game_scene_work->maxEntries * depth / (depth + game_scene_work->depthRange);
+        if (index >= game_scene_work->maxEntries) {
+            index = game_scene_work->maxEntries - 1;
         }
     }
 
-    entry = &lbl_801A66CC->entries[index];
-    if (lbl_801A66CC->lastEntry > entry) {
-        lbl_801A66CC->lastEntry = entry;
+    entry = &game_scene_work->entries[index];
+    if (game_scene_work->lastEntry > entry) {
+        game_scene_work->lastEntry = entry;
     }
-    if (lbl_801A66CC->firstEntry < entry) {
-        lbl_801A66CC->firstEntry = entry;
+    if (game_scene_work->firstEntry < entry) {
+        game_scene_work->firstEntry = entry;
     }
     return entry;
 }
@@ -92,12 +92,12 @@ OrdTblNode *ord_tbl_get_entry_for_z(f32 z) {
 OrdTblNode *ord_tbl_get_entry(s32 index) {
     OrdTblNode *entry;
 
-    entry = &lbl_801A66CC->entries[index];
-    if (lbl_801A66CC->lastEntry > entry) {
-        lbl_801A66CC->lastEntry = entry;
+    entry = &game_scene_work->entries[index];
+    if (game_scene_work->lastEntry > entry) {
+        game_scene_work->lastEntry = entry;
     }
-    if (lbl_801A66CC->firstEntry < entry) {
-        lbl_801A66CC->firstEntry = entry;
+    if (game_scene_work->firstEntry < entry) {
+        game_scene_work->firstEntry = entry;
     }
     return entry;
 }
@@ -111,8 +111,8 @@ OrdTblNode *ord_tbl_get_entry_for_pos(OrdTblVec *pos) {
     s32 index;
     OrdTblNode *entry;
 
-    lbl_8006E1B0(pos, &posView);
-    minDepth = lbl_801A66CC->minDepth;
+    mathutil_mtxA_tf_point(pos, &posView);
+    minDepth = game_scene_work->minDepth;
     posView.z = -posView.z;
     if (posView.z < minDepth) {
         posView.z = minDepth;
@@ -123,34 +123,34 @@ OrdTblNode *ord_tbl_get_entry_for_pos(OrdTblVec *pos) {
     depth = x * x;
     depth += y * y;
     depth += z * z;
-    depth = lbl_8006D0B4(depth) + lbl_801A66CC->depthOffset - minDepth;
+    depth = mathutil_sqrt(depth) + game_scene_work->depthOffset - minDepth;
 
     if (depth < 0.0f) {
         index = 0;
     } else {
-        index = lbl_801A66CC->maxEntries * depth / (depth + lbl_801A66CC->depthRange);
-        if (index >= lbl_801A66CC->maxEntries) {
-            index = lbl_801A66CC->maxEntries - 1;
+        index = game_scene_work->maxEntries * depth / (depth + game_scene_work->depthRange);
+        if (index >= game_scene_work->maxEntries) {
+            index = game_scene_work->maxEntries - 1;
         }
     }
 
-    entry = &lbl_801A66CC->entries[index];
-    if (lbl_801A66CC->lastEntry > entry) {
-        lbl_801A66CC->lastEntry = entry;
+    entry = &game_scene_work->entries[index];
+    if (game_scene_work->lastEntry > entry) {
+        game_scene_work->lastEntry = entry;
     }
-    if (lbl_801A66CC->firstEntry < entry) {
-        lbl_801A66CC->firstEntry = entry;
+    if (game_scene_work->firstEntry < entry) {
+        game_scene_work->firstEntry = entry;
     }
     return entry;
 }
 
 /* Draws the used range of the table, then resets it (SMB1 ord_tbl_draw_nodes). */
 void DrawOrdSys(void) {
-    if (lbl_801A66CC->firstEntry >= lbl_801A66CC->lastEntry) {
-        if (lbl_801A66CC->lastEntry > &lbl_801A66CC->entries[0]) {
-            lbl_801A66CC->lastEntry[-1].next = NULL;
+    if (game_scene_work->firstEntry >= game_scene_work->lastEntry) {
+        if (game_scene_work->lastEntry > &game_scene_work->entries[0]) {
+            game_scene_work->lastEntry[-1].next = NULL;
         }
-        ord_tbl_draw_nodes(lbl_801A66CC->firstEntry);
+        ord_tbl_draw_nodes(game_scene_work->firstEntry);
     }
     ord_tbl_reset();
     ptclput_draw();
@@ -196,14 +196,14 @@ void ord_tbl_draw_nodes(OrdTblNode *node) {
 
 /* Rewinds the node allocator (SMB1 reset_alloc_info). */
 void ord_tbl_reset_alloc(void) {
-    lbl_801A66CC->currPtr = lbl_801A66CC->initPtr;
-    lbl_801A66CC->currSize = lbl_801A66CC->initSize;
+    game_scene_work->currPtr = game_scene_work->initPtr;
+    game_scene_work->currSize = game_scene_work->initSize;
 }
 
 /* Sets the node allocator's buffer (SMB1 ord_tbl_init_buffer). */
 void ord_tbl_init_buffer(void *addr, u32 size) {
-    lbl_801A66CC->initPtr = addr;
-    lbl_801A66CC->initSize = size;
+    game_scene_work->initPtr = addr;
+    game_scene_work->initSize = size;
     ord_tbl_reset_alloc();
 }
 
@@ -217,12 +217,12 @@ void ord_tbl_insert_node(OrdTblNode *tblEntry, OrdTblNode *newNode) {
 void *ord_tbl_alloc_node(u32 size) {
     void *ptr;
 
-    if (lbl_801A66CC->currSize < size) {
+    if (game_scene_work->currSize < size) {
         return NULL;
     }
-    ptr = lbl_801A66CC->currPtr;
-    lbl_801A66CC->currPtr += size;
-    lbl_801A66CC->currSize -= size;
+    ptr = game_scene_work->currPtr;
+    game_scene_work->currPtr += size;
+    game_scene_work->currSize -= size;
     return ptr;
 }
 
@@ -231,7 +231,7 @@ s32 ord_tbl_get_entry_index(OrdTblNode *entry) {
     s32 i;
 
     for (i = 0; i < 0x1000; i++) {
-        if (entry == &lbl_801A66CC->entries[i]) {
+        if (entry == &game_scene_work->entries[i]) {
             return i;
         }
     }

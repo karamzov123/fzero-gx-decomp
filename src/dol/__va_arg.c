@@ -1,8 +1,7 @@
 #include "types.h"
 
 
-/* --- dol/fn_800794F0.c --- */
-void fn_800794F0(u8 *dst, u8 *src, s32 len);
+void av_copy_memcpy_words(u8 *dst, u8 *src, s32 len);
 
 /* --- dol/__va_arg.c --- */
 typedef struct MkVaListState {

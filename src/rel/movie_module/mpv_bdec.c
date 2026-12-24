@@ -38,30 +38,30 @@ void MPV_InitBlockDecode(MPVIndexWork *work) {
     }
     DCT_FsriInitScanTbl(tbl, scan);
     for (i = 0; i < 64; i++) {
-        lbl_12_bss_4E00[i] = scan[zigzag2seq[i]];
-        lbl_12_bss_4DC0[scan[i]] = org_iqm[i];
+        mpv_scan_index_table[i] = scan[zigzag2seq[i]];
+        mpv_default_intra_matrix[scan[i]] = org_iqm[i];
     }
     q = work->scan;
     if (q != 0) {
-        UTY_MemcpyD((u32 *)q, (u32 *)lbl_12_bss_4E00, 16);
+        UTY_MemcpyD((u32 *)q, (u32 *)mpv_scan_index_table, 16);
     }
     if (work != 0) {
         UTY_MemcpyD((u32 *)work->dc_sign_masks, (u32 *)mpvbdec_bitmsk, 8);
     }
     memcpy(work->group_table, group_tbl, 32);
-    work->run_levels[0].table = lbl_12_bss_68F4 - 8;
-    work->run_levels[0].code_length = 21;
-    work->run_levels[1].table = lbl_12_bss_68F8 - 16;
-    work->run_levels[1].code_length = 19;
-    work->run_levels[2].table = lbl_12_bss_68FC - 16;
-    work->run_levels[2].code_length = 18;
-    work->run_levels[3].table = lbl_12_bss_6900 - 16;
-    work->run_levels[3].code_length = 17;
-    work->run_levels[4].table = lbl_12_bss_6904 - 16;
-    work->run_levels[4].code_length = 16;
-    work->run_levels[5].table = lbl_12_bss_6908 - 16;
-    work->run_levels[5].code_length = 15;
+    work->run_levels[0].table = mpvvlc_run_level_4 - 8;
+    work->run_levels[0].shift = 21;
+    work->run_levels[1].table = mpvvlc_run_level_2 - 16;
+    work->run_levels[1].shift = 19;
+    work->run_levels[2].table = mpvvlc_run_level_1 - 16;
+    work->run_levels[2].shift = 18;
+    work->run_levels[3].table = mpvvlc_run_level_0a - 16;
+    work->run_levels[3].shift = 17;
+    work->run_levels[4].table = mpvvlc_run_level_0b - 16;
+    work->run_levels[4].shift = 16;
+    work->run_levels[5].table = mpvvlc_run_level_0c - 16;
+    work->run_levels[5].shift = 15;
 }
 
-s8 lbl_12_bss_4E00[64];
-u8 lbl_12_bss_4DC0[64];
+s8 mpv_scan_index_table[64];
+u8 mpv_default_intra_matrix[64];

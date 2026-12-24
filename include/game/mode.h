@@ -4,12 +4,12 @@
 /* Game mode and submode state scalars (defined in src/rel/main_rel/mode.c). Hand-owned. */
 #include "types.h"
 
-extern s16 lbl_1_bss_960;
-extern s16 lbl_1_bss_962;
-extern s16 lbl_1_bss_964;
-extern s16 lbl_1_bss_966;
-extern s16 lbl_1_bss_968;
-extern s16 lbl_1_bss_96A;
-extern s32 lbl_1_bss_96C;
+extern s16 mode_current;
+extern s16 mode_current_submode;
+extern s16 mode_prev;
+extern s16 mode_prev_submode;
+extern s16 mode_next;
+extern s16 mode_next_submode;
+extern s32 mode_draw_before_exit;
 
 #endif

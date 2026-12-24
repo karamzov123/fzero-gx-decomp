@@ -44,15 +44,15 @@ void cbForReadAsync(s32 result, DVDCommandBlock *block);
 void cbForReadSync(s32 result, DVDCommandBlock *block);
 
 u32 __DVDLongFileNameFlag;
-u32 lbl_801A68B0;
+u32 dvd_current_directory;
 u32 MaxEntryNum;
 char *FstStringStart;
 FSTEntry *FstStart;
-OSBootInfo *BootInfo_801A68A0;
+OSBootInfo *DVDFSBootInfoPtr;
 
 void __DVDFSInit(void) {
-    BootInfo_801A68A0 = (OSBootInfo *)0x80000000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    FstStart = (FSTEntry *)BootInfo_801A68A0->FSTLocation;
+    DVDFSBootInfoPtr = (OSBootInfo *)0x80000000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    FstStart = (FSTEntry *)DVDFSBootInfoPtr->FSTLocation;
     if (FstStart) {
         MaxEntryNum = FstStart[0].nextEntryOrLength;
         FstStringStart = (char *)&FstStart[MaxEntryNum];
@@ -82,7 +82,7 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
     const char *extentionStart;
     BOOL illegal;
     BOOL extention;
-    dirLookAt = lbl_801A68B0;
+    dirLookAt = dvd_current_directory;
     while (1) {
         if (*pathPtr == '\0') {
             return (s32)dirLookAt;
@@ -239,7 +239,7 @@ static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char *path, u32 maxlen
 }
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen) {
-    return DVDConvertEntrynumToPath((s32)lbl_801A68B0, path, maxlen);
+    return DVDConvertEntrynumToPath((s32)dvd_current_directory, path, maxlen);
 }
 
 BOOL DVDChangeDir(char *dirName) {
@@ -249,7 +249,7 @@ BOOL DVDChangeDir(char *dirName) {
         ((((FstStart[entry].isDirAndStringOff & 0xff000000) == 0) ? 0 : 1) == 0)) {
         return 0;
     }
-    lbl_801A68B0 = (u32)entry;
+    dvd_current_directory = (u32)entry;
     return 1;
 }
 

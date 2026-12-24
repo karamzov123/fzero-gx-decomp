@@ -60,7 +60,7 @@ void UpdateIconOffsets(CARDDir *ent, CARDStat *stat) {
 }
 
 /* --- dol/CARDGetStatus.c --- */
-extern CARDDir *fn_8002C4BC(CARDControl *card);
+extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
 s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
@@ -75,7 +75,7 @@ s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
     result = __CARDGetControlBlock(chan, &card);
     if (result < 0)
         return result;
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     ent = &dir[fileNo];
 #if VERSION == VERSION_PAL
     result = __CARDIsReadable(card, ent);
@@ -103,7 +103,7 @@ s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *stat) {
 
 /* --- dol/CARDSetStatusAsync.c --- */
 OSTime OSGetTime(void);
-CARDDir *fn_8002C4BC(CARDControl *card);
+CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 void UpdateIconOffsets(CARDDir *ent, CARDStat *stat);
 
@@ -122,7 +122,7 @@ s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *stat, CARDCallback callba
     if (result < 0) {
         return result;
     }
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     ent = &dir[fileNo];
 #if VERSION == VERSION_PAL
     result = __CARDIsWritable(card, ent);

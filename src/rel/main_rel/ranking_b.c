@@ -7,480 +7,479 @@
 #include "version.h"
 #include "rel/main_rel/credit_line.h"
 #include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
+extern GamePad pad_buttons[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern void fn_1_451C(void);
-extern void fn_1_A1340(void);
+extern void alloc_recreate_main_heap(void);
+extern void sound_mode_init(void);
 #include "game/mode.h"
 
-extern void fn_1_A1360(void);
-extern void fn_1_A1364(void);
-extern u8 lbl_1_bss_8F420[8];
-extern void fn_1_1568C4(void *);
-extern void fn_1_1574E0();
-extern void fn_8006B7B4();
-extern s32 fn_8006B870(u32 value);
+extern void sound_mode_main(void);
+extern void sound_mode_exit(void);
+extern u8 ac_setup_magcard_state[8];
+extern void force_effect_start_spring(void *);
+extern void force_effect_play_test_pulse();
+extern void LGStopForceEffect();
+extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void fn_1_4060(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_9AD54(void);
+extern void event_finish_current(void);
+extern void background_draw_common(void);
+extern void bitmap_cache_setup(int index, int flag);
+extern void background_update_common(void);
 
-extern void fn_1_1568C4(void *entry);
+extern void force_effect_start_spring(void *entry);
 
-extern void fn_1_1569E8(void *entry);
-extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s16 fn_1_159804(s16 value, RankingArchive *entry);
-extern void fn_1_4811C(s16 value);
-extern void fn_1_48004(s16 value, u32 arg);
-extern u32 lbl_1_rodata_DAF8[16];
-extern void fn_1_9A508(void);
+extern void force_effect_stop_all_but_spring(void *entry);
+extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
+extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
+extern void bitmap_free_keep_heap(s16 value);
+extern void bitmap_load_to_heap(s16 index, u32 heap_id);
+extern u32 bg_win_gx_cleared_work[16];
+extern void background_init_common(void);
 
-extern CreditLine lbl_1_data_4A430[];
-extern CreditLine lbl_1_data_4B368[];
+extern CreditLine staff_credit_lines_gx[];
+extern CreditLine staff_credit_lines_ax[];
 #if VERSION != VERSION_PAL
-extern CreditLine lbl_1_data_4BDCC[];
+extern CreditLine staff_credit_lines_extra[];
 #endif
 
 typedef struct {
     u8 pad_0[0x2];
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    u32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    u32 unk_10;
-    GXColor unk_14;
-    const char *unk_18;
-    s16 unk_1C;
+    s16 duration;
+    s16 x;
+    s16 y;
+    u32 align;
+    s16 char_width;
+    s16 char_height;
+    u32 style;
+    GXColor color;
+    const char *text;
+    s16 next_start_or_gap;
     u8 pad_1E[0x2];
-    s16 unk_20;
-    s16 unk_22;
-} Obj_1_bss_8F574_At0;
+    s16 next_x;
+    s16 next_y;
+} StaffRollLine;
 
-u8 lbl_1_bss_8F568;
-f32 lbl_1_bss_8F56C;
-f32 lbl_1_bss_8F570;
-Obj_1_bss_8F574_At0 *lbl_1_bss_8F574;
-u32 lbl_1_bss_8F578;
-s32 lbl_1_bss_8F57C;
-s32 lbl_1_bss_8F580;
+u8 staff_roll_style;
+f32 staff_roll_progress;
+f32 staff_roll_speed;
+StaffRollLine *staff_roll_lines;
+u32 staff_roll_active;
+s32 staff_roll_finished;
+s32 staff_roll_end_wait;
 
 #if VERSION == VERSION_PAL
 /* The third roll holds only its end line in PAL. */
-CreditLine lbl_1_data_4BDCC[] = {
+CreditLine staff_credit_lines_extra[] = {
     {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
 };
 #endif
-CreditLine *lbl_1_data_4C788[3] = {lbl_1_data_4A430, lbl_1_data_4B368, lbl_1_data_4BDCC};
+CreditLine *staff_rolls[3] = {staff_credit_lines_gx, staff_credit_lines_ax, staff_credit_lines_extra};
 
-f32 StaffRollInit(u32 arg0, u32 arg1, f32 arg2) {
-    lbl_1_bss_8F568 = arg0;
-    lbl_1_bss_8F56C = 0.0f;
-    lbl_1_bss_8F570 = arg2;
-    lbl_1_bss_8F574 = (Obj_1_bss_8F574_At0 *)lbl_1_data_4C788[(s8)arg1];
-    lbl_1_bss_8F578 = 1;
-    lbl_1_bss_8F57C = 0;
-    lbl_1_bss_8F580 = 600;
-    return arg2;
+f32 StaffRollInit(u32 style, u32 roll_index, f32 speed) {
+    staff_roll_style = style;
+    staff_roll_progress = 0.0f;
+    staff_roll_speed = speed;
+    staff_roll_lines = (StaffRollLine *)staff_rolls[(s8)roll_index];
+    staff_roll_active = 1;
+    staff_roll_finished = 0;
+    staff_roll_end_wait = 600;
+    return speed;
 }
 
 void StaffRollMain(void) {
     u8 index;
 
-    if (lbl_1_bss_8F57C == 0) {
-        lbl_1_bss_8F56C += lbl_1_bss_8F570;
+    if (staff_roll_finished == 0) {
+        staff_roll_progress += staff_roll_speed;
     } else {
-        if (lbl_1_bss_8F580 > 0) {
-            lbl_1_bss_8F580 -= 1;
+        if (staff_roll_end_wait > 0) {
+            staff_roll_end_wait -= 1;
         }
 
-        index = lbl_1_bss_8B3A0.port;
-        if (((*(&lbl_1_bss_9F8[0].pressed.buttons + index * 10) >> 8) & 1) ||
-            lbl_1_bss_8F580 == 0) {
-            lbl_1_bss_8F578 = 0;
+        index = race_select.port;
+        if (((*(&pad_buttons[0].pressed.buttons + index * 10) >> 8) & 1) ||
+            staff_roll_end_wait == 0) {
+            staff_roll_active = 0;
         }
     }
 
     if ((s32)StaffRollIsActive() == 0) {
-        fn_1_4060();
+        event_finish_current();
     }
 }
 
 void StaffRollDisp(void) {
-    s8 v0;
-    u32 t2;
-    v0 = lbl_1_bss_8F568;
-    switch (v0) {
+    s8 style;
+    u32 is_active;
+    style = staff_roll_style;
+    switch (style) {
     case 0:
     StaffRollDispScroll();
     break;
     case 1:
     StaffRollDispPage();
     }
-    t2 = StaffRollIsActive();
-    if ((s32)t2 == 0) {
-    fn_1_4060();
+    is_active = StaffRollIsActive();
+    if ((s32)is_active == 0) {
+    event_finish_current();
     }
 }
 
-// Return the current ranking value.
 u32 StaffRollIsActive(void) {
-    return lbl_1_bss_8F578;
+    return staff_roll_active;
 }
 
 u32 StaffRollIsFinished(void) {
-    return lbl_1_bss_8F57C;
+    return staff_roll_finished;
 }
 
 void StaffRollStop(void) {
-    lbl_1_bss_8F578 = 0;
+    staff_roll_active = 0;
 }
 
 #include "font.h"
 
-extern void fn_1_451C(void);
-extern void fn_1_A1340(void);
+extern void alloc_recreate_main_heap(void);
+extern void sound_mode_init(void);
 
 
-extern void fn_1_A1360(void);
-extern void fn_1_A1364(void);
-extern u8 lbl_1_bss_8F420[8];
-extern void fn_1_1568C4(void *);
-extern void fn_1_1574E0();
-extern void fn_8006B7B4();
-extern s32 fn_8006B870(u32 value);
+extern void sound_mode_main(void);
+extern void sound_mode_exit(void);
+extern u8 ac_setup_magcard_state[8];
+extern void force_effect_start_spring(void *);
+extern void force_effect_play_test_pulse();
+extern void LGStopForceEffect();
+extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void fn_1_4060(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_9AD54(void);
+extern void event_finish_current(void);
+extern void background_draw_common(void);
+extern void bitmap_cache_setup(int index, int flag);
+extern void background_update_common(void);
 
-extern void fn_1_1568C4(void *entry);
+extern void force_effect_start_spring(void *entry);
 
-extern void fn_1_1569E8(void *entry);
-extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s16 fn_1_159804(s16 value, RankingArchive *entry);
-extern void fn_1_4811C(s16 value);
-extern void fn_1_48004(s16 value, u32 arg);
-extern u32 lbl_1_rodata_DAF8[16];
-extern void fn_1_9A508(void);
+extern void force_effect_stop_all_but_spring(void *entry);
+extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
+extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
+extern void bitmap_free_keep_heap(s16 value);
+extern void bitmap_load_to_heap(s16 index, u32 heap_id);
+extern u32 bg_win_gx_cleared_work[16];
+extern void background_init_common(void);
 
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void fn_1_49514(GXColor value);
-extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
-extern int fn_1_4F734(FontDrawPacket*);
-extern void fn_1_4CF3C(f32,const char*,...);
+extern void font_set_color(GXColor value);
+extern void sprite_set_image_rect(FontDrawPacket*,u32,s16,s16,s16,s16);
+extern int SprToBuf(FontDrawPacket*);
+extern void font_printf_fit_width(f32,const char*,...);
 void StaffRollDispScroll(void) {
-    f32 v0;
-    Obj_1_bss_8F574_At0 *v1;
-    f32 v3;
-    f32 v2;
-    Obj_1_bss_8F574_At0 *v4;
+    f32 scroll_y;
+    StaffRollLine *first_line;
+    f32 line_y;
+    f32 top_y;
+    StaffRollLine *line;
     f32 pos;
     f32 alpha;
-    v0 = lbl_1_bss_8F56C;
-    v1 = lbl_1_bss_8F574;
-    v4 = v1;
-    v3 = 0.0f;
-    v2 = (v0 - (448.0f / lbl_1_bss_8F570));
-    while (*(s16 *)v4 != -2) {
-        v3 += (f32)*(s16*)v4 / lbl_1_bss_8F570;
-        if (v3 >= v2 && v3 <= lbl_1_bss_8F56C) {
-            pos = lbl_1_bss_8F570 * (v3-v2);
+    scroll_y = staff_roll_progress;
+    first_line = staff_roll_lines;
+    line = first_line;
+    line_y = 0.0f;
+    top_y = (scroll_y - (448.0f / staff_roll_speed));
+    while (*(s16 *)line != -2) {
+        line_y += (f32)*(s16*)line / staff_roll_speed;
+        if (line_y >= top_y && line_y <= staff_roll_progress) {
+            pos = staff_roll_speed * (line_y-top_y);
             alpha = 1.0f;
-            fn_1_49410();
-            if (pos < v4->unk_E) alpha = pos / v4->unk_E;
-            else if (pos > 448.0f-v4->unk_E) alpha = (448.0f-pos) / v4->unk_E;
-            if (lbl_1_bss_8F580 < 30)
-                alpha = lbl_1_bss_8F580 / 30.0f;
-            switch (v4->unk_10) {
+            font_reset();
+            if (pos < line->char_height) alpha = pos / line->char_height;
+            else if (pos > 448.0f-line->char_height) alpha = (448.0f-pos) / line->char_height;
+            if (staff_roll_end_wait < 30)
+                alpha = staff_roll_end_wait / 30.0f;
+            switch (line->style) {
             case 0: {
                 GXColor color;
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(5.0f);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-fn_1_49514(v4->unk_14);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(5.0f);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
+font_set_color(line->color);
                 break;
             }
             case 1: {
                 GXColor color;
-                fn_1_494DC(5);
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/18.0f,v4->unk_E/18.0f);
-fn_1_49514(v4->unk_14);
+                font_set_type(5);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/18.0f,line->char_height/18.0f);
+font_set_color(line->color);
                 break;
             }
             case 2: {
                 GXColor color;
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(3.0f);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-fn_1_49514(v4->unk_14);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(3.0f);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
+font_set_color(line->color);
                 break;
             }
 #if VERSION == VERSION_PAL
             case 7: {
                 GXColor color;
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(9.0f);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-fn_1_49514(v4->unk_14);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(9.0f);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
+font_set_color(line->color);
                 break;
             }
             case 8: {
                 GXColor color;
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(7.0f);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-fn_1_49514(v4->unk_14);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(7.0f);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
+font_set_color(line->color);
                 break;
             }
 #endif
             case 6: {
                 GXColor color;
-                fn_1_495B0(FONT_DRAW_FLAGS);
-                fn_1_4965C(2);
-                fn_1_49738(fn_1_5233C);
-                fn_1_49748(1.0f);
-                fn_1_495C8((s8)v4->unk_8);
-                fn_1_49590(0.5f);
-                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-fn_1_49514(v4->unk_14);
+                font_enable_flags(FONT_DRAW_FLAGS);
+                font_set_style(2);
+                font_set_vertex_callback(sprite_outline_callback);
+                font_set_vertex_callback_param(1.0f);
+                font_set_align((s8)line->align);
+                font_set_space_scale(0.5f);
+                font_set_scale(line->char_width/24.0f,line->char_height/24.0f);
+font_set_color(line->color);
                 break;
             }
             case 3: {
-                FontDrawPacket packet = lbl_1_rodata_26F8;
-                packet.x = v4->unk_4;
+                FontDrawPacket packet = sprite_default_packet;
+                packet.x = line->x;
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
                 packet.image = 0x100;
                 packet.alpha = alpha;
-                fn_1_51678(&packet,0x100,0,0,120,16);
-                fn_1_4F734(&packet);
+                sprite_set_image_rect(&packet,0x100,0,0,120,16);
+                SprToBuf(&packet);
                 break;
             }
             case 4: {
-                FontDrawPacket packet = lbl_1_rodata_26F8;
-                packet.x = v4->unk_4;
+                FontDrawPacket packet = sprite_default_packet;
+                packet.x = line->x;
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
                 packet.image = 0x100;
                 packet.alpha = alpha;
-                fn_1_51678(&packet,0x100,0,18,248,16);
-                fn_1_4F734(&packet);
+                sprite_set_image_rect(&packet,0x100,0,18,248,16);
+                SprToBuf(&packet);
                 break;
             }
             case 5: {
-                FontDrawPacket packet = lbl_1_rodata_26F8;
-                packet.x = v4->unk_4;
+                FontDrawPacket packet = sprite_default_packet;
+                packet.x = line->x;
                 packet.y = pos;
                 packet.z = 0.1f;
                 packet.flags = 5;
                 packet.image = 0x8700;
                 packet.alpha = alpha;
-                fn_1_4F734(&packet);
+                SprToBuf(&packet);
                 break;
             }
             }
-            fn_1_496FC(v4->unk_4,pos);
-            fn_1_495A0(alpha);
-            if ((s32)v4->unk_10 != 6) fn_1_4CF3C(284.0f-v4->unk_4, v4->unk_18);
-            else fn_1_4AE0C(v4->unk_18);
+            font_set_pos(line->x,pos);
+            font_set_alpha(alpha);
+            if ((s32)line->style != 6) font_printf_fit_width(284.0f-line->x, line->text);
+            else font_printf(line->text);
         }
-        v4 = (Obj_1_bss_8F574_At0*)((u8*)v4+0x1c);
+        line = (StaffRollLine*)((u8*)line+0x1c);
     }
 #if VERSION == VERSION_PAL
-    if (v4->unk_2 < lbl_1_bss_8F56C * lbl_1_bss_8F570 / 0.75f)
+    if (line->duration < staff_roll_progress * staff_roll_speed / 0.75f)
 #else
-    if (v4->unk_2 < lbl_1_bss_8F56C)
+    if (line->duration < staff_roll_progress)
 #endif
-        lbl_1_bss_8F57C = 1;
+        staff_roll_finished = 1;
 }
 
 #include "font.h"
 
-extern void fn_1_451C(void);
-extern void fn_1_A1340(void);
+extern void alloc_recreate_main_heap(void);
+extern void sound_mode_init(void);
 
 
-extern void fn_1_A1360(void);
-extern void fn_1_A1364(void);
-extern u8 lbl_1_bss_8F420[8];
-extern void fn_1_1568C4(void *);
-extern void fn_1_1574E0();
-extern void fn_8006B7B4();
-extern s32 fn_8006B870(u32 value);
+extern void sound_mode_main(void);
+extern void sound_mode_exit(void);
+extern u8 ac_setup_magcard_state[8];
+extern void force_effect_start_spring(void *);
+extern void force_effect_play_test_pulse();
+extern void LGStopForceEffect();
+extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
-extern void fn_1_4060(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_1594AC(int index, int flag);
-extern void fn_1_9AD54(void);
+extern void event_finish_current(void);
+extern void background_draw_common(void);
+extern void bitmap_cache_setup(int index, int flag);
+extern void background_update_common(void);
 
-extern void fn_1_1568C4(void *entry);
+extern void force_effect_start_spring(void *entry);
 
-extern void fn_1_1569E8(void *entry);
-extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s16 fn_1_159804(s16 value, RankingArchive *entry);
-extern void fn_1_4811C(s16 value);
-extern void fn_1_48004(s16 value, u32 arg);
-extern u32 lbl_1_rodata_DAF8[16];
-extern void fn_1_9A508(void);
+extern void force_effect_stop_all_but_spring(void *entry);
+extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
+extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
+extern void bitmap_free_keep_heap(s16 value);
+extern void bitmap_load_to_heap(s16 index, u32 heap_id);
+extern u32 bg_win_gx_cleared_work[16];
+extern void background_init_common(void);
 
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
-extern void fn_1_49514(GXColor value);
-extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
-extern int fn_1_4F734(FontDrawPacket *);
+extern void font_set_color(GXColor value);
+extern void sprite_set_image_rect(FontDrawPacket *, u32, s16, s16, s16, s16);
+extern int SprToBuf(FontDrawPacket *);
 void StaffRollDispPage(void) {
-    Obj_1_bss_8F574_At0 *v2;
-    s32 v3;
-    f32 v4;
+    StaffRollLine *line;
+    s32 start;
+    f32 frame;
     s16 x;
     s16 y;
     f32 alpha;
     s32 end;
     f32 elapsed;
     f32 remaining;
-    v2 = lbl_1_bss_8F574;
-    while ((v3 = *(s16 *)v2->pad_0) != -2) {
-        v4 = lbl_1_bss_8F56C;
-        if (v3 <= v4 && (end = v3 + v2->unk_2) > v4) {
-            x = v2->unk_4;
-            y = v2->unk_6;
+    line = staff_roll_lines;
+    while ((start = *(s16 *)line->pad_0) != -2) {
+        frame = staff_roll_progress;
+        if (start <= frame && (end = start + line->duration) > frame) {
+            x = line->x;
+            y = line->y;
             alpha = 1.0f;
-            elapsed = v4 - v3;
+            elapsed = frame - start;
             if (elapsed <= 30.0f) {
                 alpha = elapsed / 30.0f;
             }
-            remaining = end - v4;
+            remaining = end - frame;
             if (remaining <= 30.0f && remaining >= 0.0f) {
                 alpha = remaining / 30.0f;
             }
             do {
-                fn_1_49410();
-                switch (v2->unk_10) {
+                font_reset();
+                switch (line->style) {
                 case 0: {
                     GXColor color;
-                    fn_1_496FC(x, y);
-                    fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
-                    fn_1_49738(fn_1_5233C);
-                    fn_1_49748(5.0f);
-                    fn_1_495C8((s8)v2->unk_8);
-                    fn_1_49590(0.5f);
-                    fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    fn_1_49514(v2->unk_14);
+                    font_set_pos(x, y);
+                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_set_vertex_callback(sprite_outline_callback);
+                    font_set_vertex_callback_param(5.0f);
+                    font_set_align((s8)line->align);
+                    font_set_space_scale(0.5f);
+                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                    font_set_color(line->color);
                     break;
                 }
                 case 1: {
                     GXColor color;
-                    fn_1_494DC(5);
-                    fn_1_496FC(x, y);
-                    fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
-                    fn_1_495C8((s8)v2->unk_8);
-                    fn_1_49590(0.5f);
-                    fn_1_4955C(v2->unk_C / 18.0f, v2->unk_E / 18.0f);
-                    fn_1_49514(v2->unk_14);
+                    font_set_type(5);
+                    font_set_pos(x, y);
+                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_set_align((s8)line->align);
+                    font_set_space_scale(0.5f);
+                    font_set_scale(line->char_width / 18.0f, line->char_height / 18.0f);
+                    font_set_color(line->color);
                     break;
                 }
                 case 2: {
                     GXColor color;
-                    fn_1_496FC(x, y);
-                    fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
-                    fn_1_49738(fn_1_5233C);
-                    fn_1_49748(3.0f);
-                    fn_1_495C8((s8)v2->unk_8);
-                    fn_1_49590(0.5f);
-                    fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    fn_1_49514(v2->unk_14);
+                    font_set_pos(x, y);
+                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_set_vertex_callback(sprite_outline_callback);
+                    font_set_vertex_callback_param(3.0f);
+                    font_set_align((s8)line->align);
+                    font_set_space_scale(0.5f);
+                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                    font_set_color(line->color);
                     break;
                 }
                 case 6: {
                     GXColor color;
-                    fn_1_496FC(x, y);
-                    fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
-                    fn_1_4965C(2);
-                    fn_1_49738(fn_1_5233C);
-                    fn_1_49748(1.0f);
-                    fn_1_495C8((s8)v2->unk_8);
-                    fn_1_49590(0.5f);
-                    fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    fn_1_49514(v2->unk_14);
+                    font_set_pos(x, y);
+                    font_enable_flags(FONT_DRAW_TEXT_FLAGS);
+                    font_set_style(2);
+                    font_set_vertex_callback(sprite_outline_callback);
+                    font_set_vertex_callback_param(1.0f);
+                    font_set_align((s8)line->align);
+                    font_set_space_scale(0.5f);
+                    font_set_scale(line->char_width / 24.0f, line->char_height / 24.0f);
+                    font_set_color(line->color);
                     break;
                 }
                 case 3: {
-                    FontDrawPacket packet = lbl_1_rodata_26F8;
+                    FontDrawPacket packet = sprite_default_packet;
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x100;
                     packet.alpha = alpha;
-                    fn_1_51678(&packet, 0x100, 0, 0, 0x78, 0x10);
-                    fn_1_4F734(&packet);
+                    sprite_set_image_rect(&packet, 0x100, 0, 0, 0x78, 0x10);
+                    SprToBuf(&packet);
                     break;
                 }
                 case 4: {
-                    FontDrawPacket packet = lbl_1_rodata_26F8;
+                    FontDrawPacket packet = sprite_default_packet;
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x100;
                     packet.alpha = alpha;
-                    fn_1_51678(&packet, 0x100, 0, 0x12, 0xF8, 0x10);
-                    fn_1_4F734(&packet);
+                    sprite_set_image_rect(&packet, 0x100, 0, 0x12, 0xF8, 0x10);
+                    SprToBuf(&packet);
                     break;
                 }
                 case 5: {
-                    FontDrawPacket packet = lbl_1_rodata_26F8;
+                    FontDrawPacket packet = sprite_default_packet;
                     packet.x = (f32)x;
                     packet.y = (f32)y;
                     packet.z = 0.1f;
                     packet.flags = 10;
                     packet.image = 0x8700;
                     packet.alpha = alpha;
-                    fn_1_4F734(&packet);
+                    SprToBuf(&packet);
                     break;
                 }
                 }
-                fn_1_495A0(alpha);
-                fn_1_4A0D8(v2->unk_18);
-                x += v2->unk_20;
-                y += v2->unk_22;
-                v2 = (Obj_1_bss_8F574_At0 *)((u8 *)v2 + 0x1C);
-            } while (*(s16 *)v2->pad_0 == -1);
+                font_set_alpha(alpha);
+                font_print(line->text);
+                x += line->next_x;
+                y += line->next_y;
+                line = (StaffRollLine *)((u8 *)line + 0x1C);
+            } while (*(s16 *)line->pad_0 == -1);
         } else {
-            v2 = (Obj_1_bss_8F574_At0 *)((u8 *)v2 + 0x1C);
+            line = (StaffRollLine *)((u8 *)line + 0x1C);
         }
     }
-    if (v2->unk_2 < lbl_1_bss_8F56C) {
-        lbl_1_bss_8F578 = 0;
+    if (line->duration < staff_roll_progress) {
+        staff_roll_active = 0;
     }
 }

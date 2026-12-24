@@ -14,7 +14,7 @@ extern f32 powf(f32, f32);
 
 static void ReverbHIFree(AXFX_REVHI_WORK* rv);
 
-static s32 lbl_80128160[8] = {
+static s32 lens[8] = {
     0x000006FD,
     0x000007CF,
     0x0000091D,
@@ -71,39 +71,39 @@ static int ReverbHICreate(AXFX_REVHI_WORK* rv, f32 coloration, f32 time, f32 mix
     for (k = 0; k < 3; k++) {
         for (i = 0; i < 3; i++) {
 #if VERSION == VERSION_PAL
-            if (DLcreate(&rv->C[i + (k * 3)], lbl_80128160[i] + 2) == 0) {
+            if (DLcreate(&rv->C[i + (k * 3)], lens[i] + 2) == 0) {
                 ReverbHIFree(rv);
                 return 0;
             }
 #else
-            DLcreate(&rv->C[i + (k * 3)], lbl_80128160[i] + 2);
+            DLcreate(&rv->C[i + (k * 3)], lens[i] + 2);
 #endif
 
-            DLsetdelay(&rv->C[i + (k * 3)], lbl_80128160[i]);
-            rv->combCoef[i + (k * 3)] = powf(10.0f, (lbl_80128160[i] * -3) / (32000.0f * time));
+            DLsetdelay(&rv->C[i + (k * 3)], lens[i]);
+            rv->combCoef[i + (k * 3)] = powf(10.0f, (lens[i] * -3) / (32000.0f * time));
         }
 
         for (i = 0; i < 2; i++) {
 #if VERSION == VERSION_PAL
-            if (DLcreate(&rv->AP[i + (k * 3)], lbl_80128160[i + 3] + 2) == 0) {
+            if (DLcreate(&rv->AP[i + (k * 3)], lens[i + 3] + 2) == 0) {
                 ReverbHIFree(rv);
                 return 0;
             }
 #else
-            DLcreate(&rv->AP[i + (k * 3)], lbl_80128160[i + 3] + 2);
+            DLcreate(&rv->AP[i + (k * 3)], lens[i + 3] + 2);
 #endif
-            DLsetdelay(&rv->AP[i + (k * 3)], lbl_80128160[i + 3]);
+            DLsetdelay(&rv->AP[i + (k * 3)], lens[i + 3]);
         }
 
 #if VERSION == VERSION_PAL
-        if (DLcreate(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5] + 2) == 0) {
+        if (DLcreate(&rv->AP[2 + (k * 3)], lens[k + 5] + 2) == 0) {
             ReverbHIFree(rv);
             return 0;
         }
 #else
-        DLcreate(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5] + 2);
+        DLcreate(&rv->AP[2 + (k * 3)], lens[k + 5] + 2);
 #endif
-        DLsetdelay(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5]);
+        DLsetdelay(&rv->AP[2 + (k * 3)], lens[k + 5]);
         rv->lpLastout[k] = 0.0f;
     }
 
@@ -142,10 +142,10 @@ static int ReverbHICreate(AXFX_REVHI_WORK* rv, f32 coloration, f32 time, f32 mix
 }
 
 /* The SDK's constants for the asm kernels below (the int-to-float magic, 1.0, 0.3 and 0.6). */
-static const f64 lbl_801A6FA8 = 4503601774854144.0;
-static const f32 lbl_801A6FB0 = 1.0f;
-static const f32 lbl_801A6FB4 = 0.3f;
-static const f32 lbl_801A6FB8 = 0.6f;
+static const f64 i2fMagic = 4503601774854144.0;
+static const f32 value1_0 = 1.0f;
+static const f32 value0_3 = 0.3f;
+static const f32 value0_6 = 0.6f;
 
 /* Dolphin SDK axfx/reverb_hi.c: the cross-talk and reverb kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52
@@ -155,8 +155,8 @@ asm void DoCrossTalk(register u32 left, register u32 right, register f32 a, regi
     nofralloc
     stwu r1, -0x30(r1)
     stfd f14, 0x28(r1)
-    lis r5, lbl_801A6FA8@ha
-    lfd f0, lbl_801A6FA8@l(r5)
+    lis r5, i2fMagic@ha
+    lfd f0, i2fMagic@l(r5)
     lis r5, 0x4330
     stw r5, 0x8(r1)
     stw r5, 0x10(r1)
@@ -164,8 +164,8 @@ asm void DoCrossTalk(register u32 left, register u32 right, register f32 a, regi
     stw r5, 0x20(r1)
     ps_merge00 f3, f2, f1
     ps_merge00 f4, f1, f2
-    lis r5, lbl_801A6FB0@ha
-    lfs f5, lbl_801A6FB0@l(r5)
+    lis r5, value1_0@ha
+    lfs f5, value1_0@l(r5)
     li r5, 0x4f
     mtctr r5
     li r10, -0x8
@@ -191,7 +191,7 @@ asm void DoCrossTalk(register u32 left, register u32 right, register f32 a, regi
     lfd f8, 0x20(r1)
     fsubs f7, f7, f0
     fsubs f8, f8, f0
-L_80023C08:
+sample_loop:
     ps_merge00 f9, f5, f6
     lwzu r6, 0x8(r3)
     ps_merge00 f10, f7, f8
@@ -230,7 +230,7 @@ L_80023C08:
     fsubs f7, f7, f0
     stfiwx f14, r11, r4
     fsubs f8, f8, f0
-    bdnz L_80023C08
+    bdnz sample_loop
     ps_merge00 f9, f5, f6
     addi r3, r3, 0x8
     ps_merge00 f10, f7, f8
@@ -295,12 +295,12 @@ asm void HandleReverb_reverb_hi(register u32 input, register u32 rv, register u3
     stfd f25, 0xb8(r1)
     stw r5, 0x50(r1)
     stw r4, 0x54(r1)
-    lis r31, lbl_801A6FB4@ha
-    lfs f6, lbl_801A6FB4@l(r31)
-    lis r31, lbl_801A6FB8@ha
-    lfs f9, lbl_801A6FB8@l(r31)
-    lis r31, lbl_801A6FA8@ha
-    lfd f5, lbl_801A6FA8@l(r31)
+    lis r31, value0_3@ha
+    lfs f6, value0_3@l(r31)
+    lis r31, value0_6@ha
+    lfs f9, value0_6@l(r31)
+    lis r31, i2fMagic@ha
+    lfd f5, i2fMagic@l(r31)
     lfs f2, 0x168(r4)
     lfs f15, 0x1a0(r4)
     lfs f8, 0x19c(r4)
@@ -362,9 +362,9 @@ asm void HandleReverb_reverb_hi(register u32 input, register u32 rv, register u3
     fsubs f12, f12, f5
     li r31, 0x9f
     mtctr r31
-L_80023E4C:
+sample_loop:
     fmr f13, f12
-    beq cr7, L_80023E7C
+    beq cr7, predelay_done
     lwz r30, 0x1ac(r28)
     lwz r29, 0x1b8(r28)
     add r31, r22, r30
@@ -372,11 +372,11 @@ L_80023E4C:
     lfs f13, -0x4(r29)
     cmpw r29, r31
     stfs f12, -0x4(r29)
-    bne+ L_80023E78
+    bne+ predelay_store_ptr
     mr r29, r30
-L_80023E78:
+predelay_store_ptr:
     stw r29, 0x1b8(r30)
-L_80023E7C:
+predelay_done:
     fmadds f8, f22, f16, f13
     lwzu r29, 0x4(r3)
     fmadds f9, f23, f17, f13
@@ -394,34 +394,34 @@ L_80023E7C:
     cmpw cr5, r19, r24
     fadds f14, f14, f17
     cmpw cr6, r18, r24
-    bne+ L_80023EC8
+    bne+ comb0_in_checked
     li r21, 0x0
-L_80023EC8:
+comb0_in_checked:
     fmadds f8, f24, f18, f13
-    bne+ cr1, L_80023ED4
+    bne+ cr1, comb0_out_checked
     li r20, 0x0
-L_80023ED4:
+comb0_out_checked:
     stfsx f8, r6, r17
     addi r17, r17, 0x4
-    bne+ cr5, L_80023EE4
+    bne+ cr5, comb1_in_checked
     li r19, 0x0
-L_80023EE4:
+comb1_in_checked:
     lfsx f18, r6, r16
     addi r16, r16, 0x4
     cmpw r17, r23
-    bne+ cr6, L_80023EF8
+    bne+ cr6, comb1_out_checked
     li r18, 0x0
-L_80023EF8:
+comb1_out_checked:
     fadds f14, f14, f18
     cmpw cr1, r16, r23
     lwz r26, 0xc(r27)
     fmadds f9, f2, f19, f14
-    bne+ L_80023F10
+    bne+ comb2_in_checked
     li r17, 0x0
-L_80023F10:
-    bne+ cr1, L_80023F18
+comb2_in_checked:
+    bne+ cr1, comb2_out_checked
     li r16, 0x0
-L_80023F18:
+comb2_out_checked:
     xoris r29, r29, 0x8000
     stfsx f9, r26, r12
     fnmsubs f14, f2, f9, f19
@@ -432,16 +432,16 @@ L_80023F18:
     lwz r26, 0x20(r27)
     cmpw cr6, r11, r15
     fmadds f8, f2, f20, f14
-    bne+ cr5, L_80023F48
+    bne+ cr5, allpass0_in_checked
     li r12, 0x0
-L_80023F48:
+allpass0_in_checked:
     stw r29, 0x5c(r1)
     stfsx f8, r26, r10
     fnmsubs f14, f2, f8, f20
     addi r10, r10, 0x4
-    bne+ cr6, L_80023F60
+    bne+ cr6, allpass0_out_checked
     li r11, 0x0
-L_80023F60:
+allpass0_out_checked:
     lfsx f20, r26, r9
     cmpw r10, r14
     fmuls f14, f14, f6
@@ -449,15 +449,15 @@ L_80023F60:
     cmpw cr1, r9, r14
     lfd f10, 0x58(r1)
     fmadds f14, f15, f25, f14
-    bne+ L_80023F84
+    bne+ allpass1_in_checked
     li r10, 0x0
-L_80023F84:
+allpass1_in_checked:
     lwz r26, 0x34(r27)
     fmadds f9, f2, f21, f14
     fmr f25, f14
-    bne+ cr1, L_80023F98
+    bne+ cr1, allpass1_out_checked
     li r9, 0x0
-L_80023F98:
+allpass1_out_checked:
     stfsx f9, r26, r8
     fnmsubs f14, f2, f9, f21
     lwz r31, 0x30(r27)
@@ -469,18 +469,18 @@ L_80023F98:
     cmpw cr5, r8, r31
     cmpw cr6, r7, r31
     fctiwz f14, f14
-    bne+ cr5, L_80023FCC
+    bne+ cr5, allpass2_in_checked
     li r8, 0x0
-L_80023FCC:
-    bne+ cr6, L_80023FD4
+allpass2_in_checked:
+    bne+ cr6, allpass2_out_checked
     li r7, 0x0
-L_80023FD4:
+allpass2_out_checked:
     li r31, -0x4
     fsubs f12, f10, f5
     stfiwx f14, r3, r31
-    bdnz L_80023E4C
+    bdnz sample_loop
     fmr f13, f12
-    beq cr7, L_80024014
+    beq cr7, tail_predelay_done
     lwz r30, 0x1ac(r28)
     lwz r29, 0x1b8(r28)
     add r31, r22, r30
@@ -488,11 +488,11 @@ L_80023FD4:
     lfs f13, -0x4(r29)
     cmpw r29, r31
     stfs f12, -0x4(r29)
-    bne+ L_80024010
+    bne+ tail_predelay_store_ptr
     mr r29, r30
-L_80024010:
+tail_predelay_store_ptr:
     stw r29, 0x1b8(r30)
-L_80024014:
+tail_predelay_done:
     fmadds f8, f22, f16, f13
     fmadds f9, f23, f17, f13
     stfsx f8, r4, r21
@@ -509,34 +509,34 @@ L_80024014:
     cmpw cr5, r19, r24
     fadds f14, f14, f17
     cmpw cr6, r18, r24
-    bne+ L_8002405C
+    bne+ tail_comb0_in_checked
     li r21, 0x0
-L_8002405C:
+tail_comb0_in_checked:
     fmadds f8, f24, f18, f13
-    bne+ cr1, L_80024068
+    bne+ cr1, tail_comb0_out_checked
     li r20, 0x0
-L_80024068:
+tail_comb0_out_checked:
     stfsx f8, r6, r17
     addi r17, r17, 0x4
-    bne+ cr5, L_80024078
+    bne+ cr5, tail_comb1_in_checked
     li r19, 0x0
-L_80024078:
+tail_comb1_in_checked:
     lfsx f18, r6, r16
     addi r16, r16, 0x4
     cmpw r17, r23
-    bne+ cr6, L_8002408C
+    bne+ cr6, tail_comb1_out_checked
     li r18, 0x0
-L_8002408C:
+tail_comb1_out_checked:
     fadds f14, f14, f18
     cmpw cr1, r16, r23
     lwz r26, 0xc(r27)
     fmadds f9, f2, f19, f14
-    bne+ L_800240A4
+    bne+ tail_comb2_in_checked
     li r17, 0x0
-L_800240A4:
-    bne+ cr1, L_800240AC
+tail_comb2_in_checked:
+    bne+ cr1, tail_comb2_out_checked
     li r16, 0x0
-L_800240AC:
+tail_comb2_out_checked:
     stfsx f9, r26, r12
     fnmsubs f14, f2, f9, f19
     addi r12, r12, 0x4
@@ -546,32 +546,32 @@ L_800240AC:
     lwz r26, 0x20(r27)
     cmpw cr6, r11, r15
     fmadds f8, f2, f20, f14
-    bne+ cr5, L_800240D8
+    bne+ cr5, tail_allpass0_in_checked
     li r12, 0x0
-L_800240D8:
+tail_allpass0_in_checked:
     stfsx f8, r26, r10
     fnmsubs f14, f2, f8, f20
     addi r10, r10, 0x4
-    bne+ cr6, L_800240EC
+    bne+ cr6, tail_allpass0_out_checked
     li r11, 0x0
-L_800240EC:
+tail_allpass0_out_checked:
     lfsx f20, r26, r9
     cmpw r10, r14
     fmuls f14, f14, f6
     addi r9, r9, 0x4
     cmpw cr1, r9, r14
     fmadds f14, f15, f25, f14
-    bne+ L_8002410C
+    bne+ tail_allpass1_in_checked
     li r10, 0x0
-L_8002410C:
+tail_allpass1_in_checked:
     lwz r26, 0x34(r27)
     lwz r5, 0x50(r1)
     lwz r4, 0x54(r1)
     fmadds f9, f2, f21, f14
     fmr f25, f14
-    bne+ cr1, L_80024128
+    bne+ cr1, tail_allpass1_out_checked
     li r9, 0x0
-L_80024128:
+tail_allpass1_out_checked:
     stfsx f9, r26, r8
     fnmsubs f14, f2, f9, f21
     lwz r29, 0x30(r27)
@@ -583,12 +583,12 @@ L_80024128:
     cmpw cr5, r8, r29
     cmpw cr6, r7, r29
     fctiwz f14, f14
-    bne+ cr5, L_8002415C
+    bne+ cr5, tail_allpass2_in_checked
     li r8, 0x0
-L_8002415C:
-    bne+ cr6, L_80024164
+tail_allpass2_in_checked:
+    bne+ cr6, tail_allpass2_out_checked
     li r7, 0x0
-L_80024164:
+tail_allpass2_out_checked:
     slwi r30, r5, 1
     add r30, r30, r5
     mulli r31, r30, 0x14
@@ -646,8 +646,8 @@ void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) {
     AXFX_REVHI_DELAYLINE *comb = &work->C[channel * 3];
     f32 *combCoef = &work->combCoef[channel * 3];
     f32 g = work->allPassCoeff;
-    f32 wet = work->level * lbl_801A6FB8;
-    f32 dry = lbl_801A6FB8 - wet;
+    f32 wet = work->level * value0_6;
+    f32 dry = value0_6 - wet;
     s32 i;
 
     for (i = 0; i < 160; i++) {
@@ -663,7 +663,7 @@ void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) {
         sum += axfx_comb(&comb[1], combCoef[1], x);
         sum += axfx_comb(&comb[2], combCoef[2], x);
         sum = axfx_all_pass(&ap[0], g, sum);
-        sum = axfx_all_pass(&ap[1], g, sum) * lbl_801A6FB4;
+        sum = axfx_all_pass(&ap[1], g, sum) * value0_3;
         sum += work->damping * work->lpLastout[channel];
         work->lpLastout[channel] = sum;
         buffer[i] = (s32)(wet * axfx_all_pass(&ap[2], g, sum) + dry * in);

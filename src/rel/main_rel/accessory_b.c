@@ -32,85 +32,85 @@ typedef struct {
 #include "game/marker_matrix.h"
 
 typedef struct {
-    f32 value0, value1, value2;
-} Sig_fn_8006F78C_Fn8006F78CData_12907C;
+    f32 x, y, z;
+} TagPos;
 
 typedef struct {
-    u8 unk_00[4];
-    void *unk_04;
-    u8 unk_08[0x30];
-    f32 unk_38;
-    char unk_3C[1];
+    u8 next[4];
+    void *draw;
+    u8 mtx[0x30];
+    f32 scale;
+    char text[1];
 } DisplayData;
 
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern s32 camera_get_state(void);
-extern void fn_1_3EF14(RaceState *);
-extern s16 fn_1_3F0C8(void);
-extern u32 fn_1_3F7E0(void);
-extern s32 fn_1_40B20(void);
-extern s32 fn_1_485A8(s32);
-extern void fn_1_49514(GXColor value);
-extern void fn_1_52070(u32);
-extern void fn_1_520A0(void);
-extern void fn_1_520CC(void);
+extern s32 camera_get_mode(void);
+extern void game_get_race_state(RaceState *);
+extern s16 game_get_submode(void);
+extern u32 game_get_surviving_racer_count(void);
+extern s32 game_get_rival_car_index(void);
+extern s32 bitmap_is_loaded(s32);
+extern void font_set_color(GXColor value);
+extern void sprite_set_wide_anchor(u32);
+extern void sprite_save_wide_anchor(void);
+extern void sprite_restore_wide_anchor(void);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32);
-extern void fn_1_55210(void *obj);
-extern s16 fn_1_6B48(s32 index);
-extern s32 fn_1_6EC0(u8);
-extern void *fn_1_86254(s32);
-extern CarProgress *fn_1_8627C(s32);
-extern void fn_1_862A8(s32, struct Vec3 *);
-extern void fn_1_862D4(s32, Vec3 *);
-extern u32 fn_1_864E8(s32);
-extern s8 fn_1_86624(void);
-extern u8 fn_1_86678(s32 arg);
-extern u8 fn_1_86810(s32);
-extern f32 fn_1_8CAF4(u32, s32);
+extern void objput_draw_model(void *obj);
+extern s16 camera_get_view_car(s32 index);
+extern s32 camera_is_view_driving(u8);
+extern void *car_get_body(s32);
+extern CarProgress *car_get_progress(s32);
+extern void car_get_ground_normal(s32, struct Vec3 *);
+extern void car_get_pos(s32, Vec3 *);
+extern u32 car_get_flags(s32);
+extern s8 car_get_count(void);
+extern u8 car_get_port(s32 car_index);
+extern u8 car_get_rank(s32);
+extern f32 car_get_course_gap(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern f32 get_perspective_inv_tan(void);
-extern u8 bg_lig_callback_a(u8, void *);
-extern u32 fn_1_EB0B0(void);
-extern u8 *fn_1_F1C54(u32);
-extern s32 fn_1_F1D60(void);
-extern s32 fn_1_F2F34(void);
-extern void fn_8006F78C(void *, void *, f32);
-extern void fn_800737E4(void *, s32);
+extern u8 link_get_player_name(u8, void *);
+extern u32 ghost_get_count(void);
+extern u8 *ghost_get_label(u32);
+extern s32 ghost_is_shown(void);
+extern s32 replay_is_playing(void);
+extern void mathutil_mtxA_project_to_screen(void *, void *, f32);
+extern void gx_cache_set_projection(void *, s32);
 
 #include "game/story_progress.h"
 
-extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D7B0(void);
+extern s32 mathutil_atan2(f32, f32);
+extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 #include "game/game_main.h"
 #include "mathutil_data.h"
 
-void accessory_b_reset(void);
+void check_reset(void);
 void Check(void);
 void CheckDisp(void);
-void accessory_b_draw_overhead_tags(void);
-void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
-void accessory_b_setup_tag_ortho(void);
-void accessory_b_draw_tag_text(DisplayData *arg0);
-s8 accessory_b_filter_car_index(s8 arg);
+void check_draw_overhead_tags(void);
+void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
+void check_setup_tag_ortho(void);
+void check_draw_tag_text(DisplayData *tag);
+s8 check_get_car_with_port(s8 car_index);
 
-u32 lbl_1_bss_89760[4];
-f32 lbl_1_bss_89770[4];
-u8 lbl_1_bss_89780[32];
+u32 check_behind_cars[4];
+f32 check_behind_dists[4];
+u8 check_show_tag_text[32];
 
-void accessory_b_reset(void) {
-    lbl_1_bss_89760[0] = 0;
-    lbl_1_bss_89770[0] = 0.0f;
-    lbl_1_bss_89760[1] = 0;
-    lbl_1_bss_89770[1] = 0.0f;
-    lbl_1_bss_89760[2] = 0;
-    lbl_1_bss_89770[2] = 0.0f;
-    lbl_1_bss_89760[3] = 0;
-    lbl_1_bss_89770[3] = 0.0f;
-    lbl_1_bss_89780[0] = 0;
+void check_reset(void) {
+    check_behind_cars[0] = 0;
+    check_behind_dists[0] = 0.0f;
+    check_behind_cars[1] = 0;
+    check_behind_dists[1] = 0.0f;
+    check_behind_cars[2] = 0;
+    check_behind_dists[2] = 0.0f;
+    check_behind_cars[3] = 0;
+    check_behind_dists[3] = 0.0f;
+    check_show_tag_text[0] = 0;
 }
 
 void Check(void) {
@@ -120,12 +120,12 @@ void Check(void) {
     u32 inner_count;
     u32 outer_count;
 
-    inner_count = fn_1_86624();
-    outer_count = fn_1_58C4();
+    inner_count = car_get_count();
+    outer_count = camera_get_view_count();
     for (i = 0; i < outer_count; i++) {
-        if ((item = fn_1_6B48(i)) == 0xFFFFFFFF) {
-            ((f32 *)&lbl_1_bss_89770)[i] = 0.0f;
-            ((u32 *)&lbl_1_bss_89760)[i] = 0;
+        if ((item = camera_get_view_car(i)) == 0xFFFFFFFF) {
+            ((f32 *)&check_behind_dists)[i] = 0.0f;
+            ((u32 *)&check_behind_cars)[i] = 0;
         } else {
             int found;
             f32 limit;
@@ -134,23 +134,23 @@ void Check(void) {
             limit = -4.8f;
             for (j = 0; j < inner_count; j++) {
                 if (item != j) {
-                    f32 value = fn_1_8CAF4(item, j);
+                    f32 value = car_get_course_gap(item, j);
                     if (!(value > limit)) {
                         if (!found) {
-                            ((f32 *)&lbl_1_bss_89770)[i] = value;
+                            ((f32 *)&check_behind_dists)[i] = value;
                             found = 1;
-                            ((u32 *)&lbl_1_bss_89760)[i] = j;
+                            ((u32 *)&check_behind_cars)[i] = j;
                         }
-                        if (value > ((f32 *)&lbl_1_bss_89770)[i]) {
-                            ((u32 *)&lbl_1_bss_89760)[i] = j;
-                            ((f32 *)&lbl_1_bss_89770)[i] = value;
+                        if (value > ((f32 *)&check_behind_dists)[i]) {
+                            ((u32 *)&check_behind_cars)[i] = j;
+                            ((f32 *)&check_behind_dists)[i] = value;
                         }
                     }
                 }
             }
             if (!found) {
-                ((u32 *)&lbl_1_bss_89760)[i] = 0;
-                ((f32 *)&lbl_1_bss_89770)[i] = 0.0f;
+                ((u32 *)&check_behind_cars)[i] = 0;
+                ((f32 *)&check_behind_dists)[i] = 0.0f;
             }
         }
     }
@@ -171,13 +171,13 @@ void CheckDisp(void) {
     s32 id;
     s16 angle;
     s32 count;
-    f32 dh;
-    f32 height;
+    f32 rel_xpos_diff;
+    f32 target_rel_xpos;
     s16 tilt;
     f32 scale;
-    f32 h;
+    f32 aspect_ratio;
     f32 dummy;
-    f32 aspect;
+    f32 inv_aspect;
     Vec3 pos;
     Vec3 v;
     f32 inv;
@@ -187,45 +187,45 @@ void CheckDisp(void) {
     f32 sy;
     f32 m;
     f32 size;
-    f32 fov;
+    f32 persp_inv_tan;
     FontDrawPacket packet;
     s8 mode;
 
-    player = fn_1_5910();
-    dist = ((f32 *)&lbl_1_bss_89770)[player];
-    target = ((u32 *)&lbl_1_bss_89760)[player];
-    id = fn_1_6B48(player);
-    if (fn_1_6EC0(player) == 0) {
+    player = camera_get_current_view();
+    dist = ((f32 *)&check_behind_dists)[player];
+    target = ((u32 *)&check_behind_cars)[player];
+    id = camera_get_view_car(player);
+    if (camera_is_view_driving(player) == 0) {
         return;
     }
-    accessory_b_draw_overhead_tags();
+    check_draw_overhead_tags();
     if (dist < -100.0f) {
         return;
     }
     if (0.0f == dist) {
         return;
     }
-    if (fn_1_864E8(id) & 0x10880) {
+    if (car_get_flags(id) & 0x10880) {
         return;
     }
-    if (fn_1_864E8(target) & 0x8000880) {
+    if (car_get_flags(target) & 0x8000880) {
         return;
     }
-    count = fn_1_3F7E0();
-    if ((u8)fn_1_86810(id) + 1 >= count) {
+    count = game_get_surviving_racer_count();
+    if ((u8)car_get_rank(id) + 1 >= count) {
         return;
     }
-    height = fn_1_8627C(target)->unk_108;
+    target_rel_xpos = car_get_progress(target)->rel_xpos;
     {
-        CarProgress *car = fn_1_8627C(id);
-        dh = height - car->unk_108;
-        tilt = car->unk_104;
+        CarProgress *car = car_get_progress(id);
+        rel_xpos_diff = target_rel_xpos - car->rel_xpos;
+        tilt = car->yaw_on_road;
     }
     scale = 1.0f;
-    if (dh > 40.0f) {
+    if (rel_xpos_diff > 40.0f) {
         return;
     }
-    if (dh < -40.0f) {
+    if (rel_xpos_diff < -40.0f) {
         return;
     }
     if (tilt > 0x3000) {
@@ -234,21 +234,21 @@ void CheckDisp(void) {
     if (tilt < -0x3000) {
         return;
     }
-    get_perspective(&dummy, &h, &dummy, &dummy);
-    fov = get_perspective_inv_tan();
-    aspect = 1.0f / h;
-    fn_1_862D4(target, &pos);
-    lbl_8006D9D8(&pos);
-    lbl_8006D7B0();
+    get_perspective(&dummy, &aspect_ratio, &dummy, &dummy);
+    persp_inv_tan = get_perspective_inv_tan();
+    inv_aspect = 1.0f / aspect_ratio;
+    car_get_pos(target, &pos);
+    mathutil_mtxA_from_mtxB_translate(&pos);
+    mathutil_mtxA_set_3x3_identity();
     mathutil_mtxA_translate_y_at(&mathutilData->mtxA[0][0], 0.2f);
     psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (v.z > -1.0f) {
         v.z = -1.0f;
     }
     inv = -1.0f / v.z;
-    sx = aspect * (inv * (v.x * fov));
-    sy = inv * (v.y * fov);
-    mode = camera_get_state();
+    sx = inv_aspect * (inv * (v.x * persp_inv_tan));
+    sy = inv * (v.y * persp_inv_tan);
+    mode = camera_get_mode();
     y = 445.0f;
     switch (mode) {
     case 0:
@@ -419,14 +419,14 @@ void CheckDisp(void) {
         f32 k = 0.8f / m;
         v.x *= k;
         v.y *= k;
-        angle = lbl_8006D24C(v.y - 0.2f * k, v.x) + 0x4000;
+        angle = mathutil_atan2(v.y - 0.2f * k, v.x) + 0x4000;
     } else {
-        angle = lbl_8006D24C(v.y - 0.2f * m, v.x) + 0x4000;
+        angle = mathutil_atan2(v.y - 0.2f * m, v.x) + 0x4000;
     }
-    packet = lbl_1_rodata_26F8;
-    if (fn_1_485A8(0x94)) {
+    packet = sprite_default_packet;
+    if (bitmap_is_loaded(0x94)) {
         packet.image = VERSION_SELECT(0x944F, 0x944F, 0x944E);
-    } else if (fn_1_485A8(0x97)) {
+    } else if (bitmap_is_loaded(0x97)) {
         packet.image = VERSION_SELECT(0x9732, 0x9732, 0x9731);
     }
     if ((s32)packet.image != 0) {
@@ -441,96 +441,96 @@ void CheckDisp(void) {
         packet.scale_y *= size;
         packet.color = color;
         packet.flags = 10;
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
     }
 }
 
 
 
-void accessory_b_draw_overhead_tags(void) {
+void check_draw_overhead_tags(void) {
  s32 i;
 #if VERSION == VERSION_JPN
- u32 t3C[3] = {0x2F, 0x30, 0x31};
- u32 t2C[4] = {0x33, 0x34, 0x35, 0x36};
+ u32 rank_tag_models[3] = {0x2F, 0x30, 0x31};
+ u32 port_tag_models[4] = {0x33, 0x34, 0x35, 0x36};
 #else
- u32 t3C[3] = {1, 2, 5};
- u32 t2C[4] = {0, 3, 4, 6};
+ u32 rank_tag_models[3] = {1, 2, 5};
+ u32 port_tag_models[4] = {0, 3, 4, 6};
 #endif
  static const char staff_ghost[] = "Staff\nGhost";
- struct Vec3 v20;
- struct Vec3 v14;
- struct Vec3 v8;
- u8 o48[0x18];
+ struct Vec3 ground_normal;
+ struct Vec3 ghost_up;
+ struct Vec3 up;
+ u8 player_name[0x18];
  RaceState race;
- u8 *sub;
- s32 n;
+ u8 *progress;
+ s32 rival_car;
  s32 mode = 1;
  CarBody *o;
  f32 val;
  s32 idx;
- u8 self;
+ u8 is_rival;
  u32 j;
- u8 *q;
- if (lbl_1_bss_960 != 2 && lbl_1_bss_960 != 9) return;
- if (fn_1_3F0C8() != 41) {
- switch (fn_1_3F0C8()) {
+ u8 *label;
+ if (mode_current != 2 && mode_current != 9) return;
+ if (game_get_submode() != 41) {
+ switch (game_get_submode()) {
  case 40: break;
- /* Unsupported machine: branch to the shared function exit. */
+ /* no tags outside submodes 40 and 41 */
  default: goto end;
  }
  }
  {
- if (fn_1_F2F34() != 0) return;
- fn_1_3EF14(&race);
+ if (replay_is_playing() != 0) return;
+ game_get_race_state(&race);
  val=get_perspective_tan();
- n=fn_1_40B20();
- if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C.unk_7;
- for(i=0;i<race.unk_9;i++) {
- o=(CarBody *)fn_1_86254(i);
- if(o->unk_0 & 0x8000880) continue;
- sub=(u8 *)o->unk_49C;
- if(o->unk_475 != -1 && fn_1_5910() == o->unk_475) continue;
- idx=accessory_b_filter_car_index(i);
- self=(i==n);
- if(mode==0 || sub[0x115]>=3) {
- if(idx==-1 && !self) continue;
+ rival_car=game_get_rival_car_index();
+ if (mode_current == 9) mode=story_progress.show_rank_tags;
+ for(i=0;i<race.racer_count;i++) {
+ o=(CarBody *)car_get_body(i);
+ if(o->flags & 0x8000880) continue;
+ progress=(u8 *)o->progress;
+ if(o->camera_slot != -1 && camera_get_current_view() == o->camera_slot) continue;
+ idx=check_get_car_with_port(i);
+ is_rival=(i==rival_car);
+ if(mode==0 || progress[0x115]>=3) {
+ if(idx==-1 && !is_rival) continue;
  }
- if(o->unk_0 & 0x10000) continue;
- fn_1_862A8(i,&v20);
+ if(o->flags & 0x10000) continue;
+ car_get_ground_normal(i,&ground_normal);
  if(idx!=-1) {
- if(((0)[lbl_1_bss_89780]) != 0) {
- if(bg_lig_callback_a(idx,o48)!=0) {
- accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
+ if(((0)[check_show_tag_text]) != 0) {
+ if(link_get_player_name(idx,player_name)!=0) {
+ check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)player_name,(void *)0,0,is_rival,0,val);
  continue;
  }
  }
- accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
+ check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,effect_models->entries[port_tag_models[idx]].model,0,is_rival,0,val);
  continue;
  }
  if(mode!=0) {
- u8 lvl=sub[0x115];
+ u8 lvl=progress[0x115];
  if(lvl<3) {
- accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
+ check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,effect_models->entries[rank_tag_models[lvl]].model,0,is_rival,0,val);
  continue;
  }
  }
- if(!self) continue;
- accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
+ if(!is_rival) continue;
+ check_draw_marker_tag(o->mtx,(void *)&ground_normal,(void *)0,(void *)0,0,is_rival,0,val);
  }
- if(fn_1_F1D60()!=0) {
- if(lbl_1_bss_960==9 && lbl_1_bss_9C.unk_6==-2) {
- v14.x=0.0f; v14.y=1.0f; v14.z=0.0f;
- accessory_b_draw_marker_tag((void *)lbl_1_bss_7CA58,(void *)&v14,(void *)0,(void *)0,1,1,0,val);
+ if(ghost_is_shown()!=0) {
+ if(mode_current==9 && story_progress.rival_car==-2) {
+ ghost_up.x=0.0f; ghost_up.y=1.0f; ghost_up.z=0.0f;
+ check_draw_marker_tag((void *)ghost_draw_mtxs,(void *)&ghost_up,(void *)0,(void *)0,1,1,0,val);
  return;
  }
  }
- if(fn_1_F1D60()!=0) {
- v8.x=0.0f; v8.y=1.0f; v8.z=0.0f;
- if(fn_1_4C10()==0) {
- for(j=0;j<fn_1_EB0B0();j++) {
- q=fn_1_F1C54(j);
- if(lbl_801A66B4!=5 && strstr((char *)q,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) q=(u8 *)staff_ghost;
- accessory_b_draw_marker_tag((void *)&lbl_1_bss_7CA58[j],(void *)&v8,(void *)q,(void *)0,1,0,0,val);
+ if(ghost_is_shown()!=0) {
+ up.x=0.0f; up.y=1.0f; up.z=0.0f;
+ if(fade_is_active()==0) {
+ for(j=0;j<ghost_get_count();j++) {
+ label=ghost_get_label(j);
+ if(main_language!=5 && strstr((char *)label,"\x8A\x4A\x94\xAD\x8E\xD2")!=0) label=(u8 *)staff_ghost;
+ check_draw_marker_tag((void *)&ghost_draw_mtxs[j],(void *)&up,(void *)label,(void *)0,1,0,0,val);
  }
  }
  }
@@ -540,150 +540,150 @@ end:
 }
 
 
-void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
-                 u8 arg5, u8 arg6, u8 arg7, f32 arg3) {
-    f32 v1;
-    f32 v2;
+void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model,
+                 u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan) {
+    f32 model_scale;
+    f32 distance_scale;
     f32 d;
 
-    if (arg2 != 0) {
-        v1 = 0.25f;
+    if (text != 0) {
+        model_scale = 0.25f;
     } else {
-        v1 = 2.0f;
+        model_scale = 2.0f;
     }
-    if (arg7) {
-        v1 = 0.25f;
+    if (is_low) {
+        model_scale = 0.25f;
     }
-    v2 = 2.0f * v1;
-    if (!arg5) {
-        lbl_8006DCA4();
-        lbl_8006E1C0(arg1, arg1);
-        lbl_8006DFC4(arg0);
+    distance_scale = 2.0f * model_scale;
+    if (!is_view_space) {
+        mathutil_mtxA_from_mtxB();
+        mathutil_mtxA_tf_vec(normal, normal);
+        mathutil_mtxA_mult_right(mtx);
     } else {
-        lbl_8006DBAC(arg0);
+        mathutil_mtxA_from_mtx(mtx);
     }
-    lbl_8006D7B0();
-    if (PPC_FABSF(arg1->x) > 0.00009999999747378752 ||
-        PPC_FABSF(arg1->y) > 0.00009999999747378752) {
-        arg1->z = 0.0f;
-        lbl_8006D668(arg1);
-        mathutil_mtxA_rotate_z_s_c(-arg1->x, arg1->y);
+    mathutil_mtxA_set_3x3_identity();
+    if (PPC_FABSF(normal->x) > 0.00009999999747378752 ||
+        PPC_FABSF(normal->y) > 0.00009999999747378752) {
+        normal->z = 0.0f;
+        mathutil_vec_normalize_len(normal);
+        mathutil_mtxA_rotate_z_s_c(-normal->x, normal->y);
     }
-    lbl_8006E0B4(0.0f, 1.5f, 0.0f);
-    lbl_8006E14C(v1);
-    d = -lbl_801A6D00->mtxA[2][3];
-    d *= arg3;
+    mathutil_mtxA_translate_xyz(0.0f, 1.5f, 0.0f);
+    mathutil_mtxA_scale_uniform(model_scale);
+    d = -av_system_mathutil_data->mtxA[2][3];
+    d *= persp_tan;
     {
         f32 q = 240.0f / d;
-        if ((q * v2) < 32.0f) {
-            v2 = d * (32.0f / v2 / 240.0f);
-        } else if ((q * v2) > 128.0f) {
-            v2 = d * (128.0f / v2 / 240.0f);
+        if ((q * distance_scale) < 32.0f) {
+            distance_scale = d * (32.0f / distance_scale / 240.0f);
+        } else if ((q * distance_scale) > 128.0f) {
+            distance_scale = d * (128.0f / distance_scale / 240.0f);
         } else {
-            v2 = 1.0f;
+            distance_scale = 1.0f;
         }
     }
-    lbl_8006E14C(v2);
-    if (arg7) {
-        lbl_8006E0B4(0.0f, -4.0f, 0.0f);
+    mathutil_mtxA_scale_uniform(distance_scale);
+    if (is_low) {
+        mathutil_mtxA_translate_xyz(0.0f, -4.0f, 0.0f);
     }
-    lbl_8006E0B4(0.0f, 1.0f, 0.0f);
-    fn_80072558();
-    fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_7].model);
-    if (arg6) {
-        lbl_8006E0B4(0.0f, 1.0f, 0.0f);
-        lbl_8006D7B0();
-        lbl_8006E14C(v1);
-        lbl_8006E14C(v2);
-        fn_80072558();
-        fn_1_55210(lbl_1_bss_38458->entries[EFFECT_MODEL_9].model);
-        lbl_8006E0B4(0.0f, 0.4f, 0.0f);
-        if (arg4 == 0) {
+    mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
+    gxutil_load_pos_nrm_mtxA();
+    objput_draw_model(effect_models->entries[EFFECT_MODEL_7].model);
+    if (is_rival) {
+        mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
+        mathutil_mtxA_set_3x3_identity();
+        mathutil_mtxA_scale_uniform(model_scale);
+        mathutil_mtxA_scale_uniform(distance_scale);
+        gxutil_load_pos_nrm_mtxA();
+        objput_draw_model(effect_models->entries[EFFECT_MODEL_9].model);
+        mathutil_mtxA_translate_xyz(0.0f, 0.4f, 0.0f);
+        if (model == 0) {
             return;
         }
     }
-    lbl_8006E0B4(0.0f, 1.0f, 0.0f);
-    lbl_8006D7B0();
-    lbl_8006E14C(v1);
-    lbl_8006E14C(v2);
-    if (arg2 != 0) {
-        arg2[0x10] = 0;
-        arg4 = ord_tbl_alloc_node(0x50);
-        if (arg4 != 0) {
+    mathutil_mtxA_translate_xyz(0.0f, 1.0f, 0.0f);
+    mathutil_mtxA_set_3x3_identity();
+    mathutil_mtxA_scale_uniform(model_scale);
+    mathutil_mtxA_scale_uniform(distance_scale);
+    if (text != 0) {
+        text[0x10] = 0;
+        model = ord_tbl_alloc_node(0x50);
+        if (model != 0) {
 {
-    u32 loc_8[3] = {0, 0, 0};
-    DisplayData *data = (DisplayData *)arg4;
-            lbl_8006DB74(data->unk_08);
-            data->unk_38 = 1.0f / v2;
-            data->unk_04 = (void *)accessory_b_draw_tag_text;
-            strcpy(data->unk_3C, (const char *)arg2);
-            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(loc_8), data);
+    u32 origin[3] = {0, 0, 0};
+    DisplayData *data = (DisplayData *)model;
+            mathutil_mtxA_to_mtx(data->mtx);
+            data->scale = 1.0f / distance_scale;
+            data->draw = (void *)check_draw_tag_text;
+            strcpy(data->text, (const char *)text);
+            ord_tbl_insert_node(ord_tbl_get_entry_for_pos(origin), data);
 }
         }
     } else {
-        fn_80072558();
-        fn_1_55210(arg4);
+        gxutil_load_pos_nrm_mtxA();
+        objput_draw_model(model);
     }
 }
 
 
 
 
-void accessory_b_setup_tag_ortho(void) {
+void check_setup_tag_ortho(void) {
     Mtx44 out;
 
     C_MTXOrtho(&out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
-    fn_800737E4(&out, 1);
-    fn_80074918(1, 3, 1);
+    gx_cache_set_projection(&out, 1);
+    gx_cache_set_z_mode(1, 3, 1);
 }
 
 
 
 
 
-void accessory_b_draw_tag_text(DisplayData *arg0)
+void check_draw_tag_text(DisplayData *tag)
 {
     f32 z;
     f32 scale;
     f32 depth;
     f32 size;
-    Sig_fn_8006F78C_Fn8006F78CData_12907C vec;
-    fn_1_520A0();
-    fn_1_52070(0x140);
+    TagPos vec;
+    sprite_save_wide_anchor();
+    sprite_set_wide_anchor(0x140);
     scale = get_perspective_tan();
-    lbl_8006DBAC(arg0->unk_08);
-    fn_1_49410();
-    fn_1_494DC(5);
-    if (strcmp((void *)arg0->unk_3C, (void *)("STAFF")) == 0) {
+    mathutil_mtxA_from_mtx(tag->mtx);
+    font_reset();
+    font_set_type(5);
+    if (strcmp((void *)tag->text, (void *)("STAFF")) == 0) {
         GXColor color = {0xFF, 0xFF, 0x10, 0xFF};
-        fn_1_49514(color);
+        font_set_color(color);
     }
     z = mathutilData->mtxA[2][3];
     depth = -90000.1 - 9000.0 / z;
     psvec_set(&vec, z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-    fn_1_4954C(-depth);
-    fn_8006F78C(&vec, (void *)&vec, scale);
-    fn_1_496FC(vec.value0, vec.value1);
-    fn_1_49738((FontVertexCallback)accessory_b_setup_tag_ortho);
-    fn_1_495FC();
-    fn_1_495C8(0x11);
-    if (arg0->unk_38 < 0.5f) {
-        arg0->unk_38 = 0.5f;
+    font_set_z(-depth);
+    mathutil_mtxA_project_to_screen(&vec, (void *)&vec, scale);
+    font_set_pos(vec.x, vec.y);
+    font_set_vertex_callback((FontVertexCallback)check_setup_tag_ortho);
+    font_enable_shadow();
+    font_set_align(0x11);
+    if (tag->scale < 0.5f) {
+        tag->scale = 0.5f;
     }
-    fn_1_495A0(0.8f);
-    size = 2.0f * arg0->unk_38;
-    fn_1_4955C(size, size);
-    fn_1_4966C(0.0f, 0.0f);
-    fn_1_4A0D8(arg0->unk_3C);
-    fn_1_520CC();
+    font_set_alpha(0.8f);
+    size = 2.0f * tag->scale;
+    font_set_scale(size, size);
+    font_set_spacing(0.0f, 0.0f);
+    font_print(tag->text);
+    sprite_restore_wide_anchor();
 }
 
 
 #undef CLAMP
 
-s8 accessory_b_filter_car_index(s8 arg) {
-    if ((s8)fn_1_86678(arg) == -1) {
+s8 check_get_car_with_port(s8 car_index) {
+    if ((s8)car_get_port(car_index) == -1) {
         return -1;
     }
-    return arg;
+    return car_index;
 }

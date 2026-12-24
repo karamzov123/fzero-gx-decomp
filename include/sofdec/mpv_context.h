@@ -14,7 +14,7 @@ typedef struct MPVContext MPVContext;
 
 typedef struct MPVRunLevelEntry {
     const s16 *table;
-    s32 code_length;
+    s32 shift;
 } MPVRunLevelEntry;
 
 /* The decoder tables mpv_bdec.c and DCT_FsriInitScaleTbl build at the start of the library's locked-cache
@@ -41,7 +41,7 @@ typedef struct MPVCodingBlock {
     u32 code_length;
     s32 first_scan;
     s32 current_scan;
-    u8 field_18[4];
+    u8 unused_bytes[4];
     f32 *coefficients; /* 0x1C */
     const u8 *quant_matrix;
     s32 quantizer_scale;
@@ -61,17 +61,17 @@ typedef union DctFsriBlock {
 } DctFsriBlock;
 
 typedef struct DctFsriParams {
-    s8 block_nonzero[6];
-    u8 field_06[0x12];
+    s8 scan_results[6];
+    u8 unused_bytes_06[0x12];
     s32 decoded; /* 0x18 */
     s32 skipped;
-    u8 field_20[8];
+    u8 unused_bytes_20[8];
     s32 coded_block_pattern; /* 0x28 */
     f32 *coefficients;
     DctFsriBlock **output_blocks;
-    u8 field_34[0x14];
+    u8 unused_bytes_34[0x14];
     f32 *workspace; /* 0x48 */
-    u8 field_4C[8];
+    u8 unused_bytes_4C[8];
 } DctFsriParams;
 
 typedef struct MPVMCContext MPVMCContext;
@@ -79,14 +79,14 @@ typedef void (*MPVMCFunction)(MPVMCContext *context);
 
 struct MPVMCContext {
     MPVMCFunction functions08[4];
-    u8 field_10[4];
-    f64 *block_output; /* 0x14: fn_12_7940 gathers 8x8 blocks here from reference0 */
+    u8 unused_gap_bytes[4];
+    f64 *block_output; /* 0x14: MPVCDEC_SkipPMacroblocks gathers 8x8 blocks here from reference0 */
     u8 *destination;   /* 0x18 */
     s32 block_stride;
     s32 reference_stride; /* 0x20 */
     const u8 *reference0;
     const u8 *reference1;
-    u8 field_2c[8];
+    u8 unused_bytes[8];
     MPVMCFunction functions16[4]; /* 0x34 */
 };
 
@@ -122,17 +122,17 @@ typedef struct MPVPictureAttributes {
     s32 time_code_seconds;
     s32 time_code_pictures;
     s32 group_count;
-    s32 field_34; /* initialised to 3 */
-    s32 field_38; /* 1 */
-    s32 field_3C; /* -1 */
-    s32 field_40; /* -1 */
-    s32 field_44; /* -1 */
-    s32 field_48; /* 1 */
-    s32 field_4C; /* 1 */
+    s32 picture_structure; /* initialised to 3 */
+    s32 chroma_format; /* 1 */
+    s32 progressive_frame; /* -1 */
+    s32 copied_word_40; /* -1 */
+    s32 copied_word_44; /* -1 */
+    s32 chroma_position_h; /* 1 */
+    s32 chroma_position_v; /* 1 */
 } MPVPictureAttributes;
 
 /* MPV_SetCond/MPV_GetCond values: [3] motion compensation table, [5] output block count switch, [7] copied to
- * field_12F4, [8]/[9] the macroblock callback and its argument (stored as integers, as the library does). */
+ * callback_countdown, [8]/[9] the macroblock callback and its argument (stored as integers, as the library does). */
 typedef struct MPVConditionState {
     s32 conditions[16];
     MPVPictureAttributes picture; /* 0x40 */
@@ -143,9 +143,9 @@ typedef void (*MPVErrorCallback)(void *object, s32 error);
 typedef struct MPVErrorInfo {
     MPVErrorCallback callback;
     void *callback_object;
-    s32 first_error;
-    s32 decoded_count; /* pictures decoded */
-    s32 skipped_count; /* pictures skipped */
+    s32 last_error;
+    s32 error_count; /* pending errors met */
+    s32 recovered_count; /* of these, the ones decoding went on after */
 } MPVErrorInfo;
 
 typedef struct MPVPlaneSet {
@@ -159,8 +159,8 @@ typedef struct MPVFrameBuffers {
     MPVPlaneSet backward;
     f64 *output_rfb; /* advanced by one decoded macroblock (48 rows of 8 bytes) at a time */
     MPVPictureAttributes *picture_info;
-    s32 decoded_dct_count;
-    s32 skipped_dct_count;
+    s32 error_count;
+    s32 recovered_count;
 } MPVFrameBuffers;
 
 typedef struct MPVYccPlane {
@@ -180,7 +180,7 @@ typedef struct MPVMotionInfo {
     s32 previous_vertical;
     s32 horizontal;
     s32 vertical;
-    u8 field_20[4];
+    u8 unused_bytes[4];
 } MPVMotionInfo;
 
 typedef struct MPVBlockOffsets {
@@ -238,7 +238,7 @@ struct MPVContext {
     MPVOutputBlocks output_blocks; /* 0x120 */
     MPVOutputBlocks secondary_output_blocks; /* 0x154 */
     s32 state; /* 0x188: 1 free, 2 in use */
-    s32 field_18C;
+    s32 cleared_word_after_state;
     MPVConditionState condition_state; /* 0x190 */
     MPVErrorInfo error_info;           /* 0x220 */
     MPVFrameBuffers frame_buffers;     /* 0x234 */
@@ -255,48 +255,48 @@ struct MPVContext {
     void (*skip_macroblocks)(MPVContext *, s32); /* 0x298 */
     s32 (*decode_intra_blocks)(MPVContext *);
     s32 (*decode_nonintra_blocks)(MPVContext *);
-    void (*motion_intra)(MPVContext *);
-    void (*motion_skipped)(MPVContext *);
-    void (*motion_backward)(MPVContext *);
-    void (*motion_forward)(MPVContext *);
-    void (*motion_bidirect)(MPVContext *);
-    s32 field_2B8;
+    void (*reconstruct_intra)(MPVContext *);
+    void (*reconstruct_skipped)(MPVContext *);
+    void (*reconstruct_backward)(MPVContext *);
+    void (*reconstruct_forward)(MPVContext *);
+    void (*reconstruct_bidirect)(MPVContext *);
+    s32 cleared_word_before_quantizer;
     u32 quantizer_scale; /* 0x2BC */
     MPVMotionInfo forward_motion;  /* 0x2C0 */
     MPVMotionInfo backward_motion; /* 0x2E4 */
     s32 macroblock_index; /* 0x308 */
     s32 last_macroblock_index;
-    u32 field_310;
+    u32 macroblock_type;
     s32 cbp_mask;
     s32 dc_predictor_y; /* 0x318 */
     s32 dc_predictor_cb;
     s32 dc_predictor_cr;
     DctFsriBlock *dct_output_blocks[6]; /* 0x324 */
-    s32 field_33C;
+    s32 unused_before_transform;
     MPVTransformWorkspace transform; /* 0x340 */
     u8 intra_quant_matrix[64];       /* 0xC40 */
     u8 nonintra_quant_matrix[64];    /* 0xC80 */
     u8 prediction[0x600];            /* 0xCC0: motion compensation and IDCT workspace */
-    s32 field_12C0;
-    s32 field_12C4;
-    SJCK header_chunk;  /* 0x12C8 */
-    s32 header_bit_offset; /* 0x12D0 */
-    s32 field_12D4; /* 2: MPEG-2 (M2V) stream */
+    s32 error_pending;
+    s32 error_total;
+    SJCK chunk;  /* 0x12C8 */
+    s32 chunk_bit_offset; /* 0x12D0 */
+    s32 stream_type; /* 2: MPEG-2 (M2V) stream */
     s32 stc_code_0;
     s32 stc_code_1;
     s32 stc_code_2;
-    s32 field_12E4;
+    s32 intra_dc_precision;
     MPVBlockDecoder decode_intra_block; /* 0x12E8 */
     MPVBlockDecoder decode_nonintra_block;
-    u8 field_12F0[4];
-    s32 field_12F4; /* conditions[7] */
+    u8 unused_before_callback_countdown[4];
+    s32 callback_countdown; /* conditions[7] */
     s8 *y_dc_size; /* 0x12F8 */
     s8 *chroma_dc_size;
     void *m2v_handle; /* 0x1300 */
     s32 user_data_index;
     MPVUserStream user_streams[4];      /* 0x1308 */
     MPVPictureUserBuffer picture_user;  /* 0x1338 */
-    /* Block position of each macroblock (fn_12_7870). The library steps its handle table and invalidates
+    /* Block position of each macroblock (MPVCDEC_GetMacroblockOffset). The library steps its handle table and invalidates
      * each handle in 0x2000-byte slots, so the table fills the slot. */
     MPVMacroblockPosition macroblock_positions[(0x2000 - 0x1344) / 2]; /* 0x1344 */
 };

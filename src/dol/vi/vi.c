@@ -641,9 +641,9 @@ static void calcFbbs(uintptr_t bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine
     *tfbb = bufAddr + xoffInWords * 32 + bytesPerLine * panPosY;
     *bfbb = (xfbMode == VI_XFBMODE_SF) ? *tfbb : (*tfbb + bytesPerLine);
     if (dispPosY % 2 == 1) {
-        u32 tmp = *tfbb;
+        u32 swap_address = *tfbb;
         *tfbb = *bfbb;
-        *bfbb = tmp;
+        *bfbb = swap_address;
     }
     *tfbb = *tfbb & 0x3FFFFFFF;
     *bfbb = *bfbb & 0x3FFFFFFF;

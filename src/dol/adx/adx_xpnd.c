@@ -5,8 +5,8 @@
 extern int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 extern int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 
-s32 lbl_8017E5B8;
-AdxXpnd lbl_8017E5BC[16];
+s32 adxpd_odd_block;
+AdxXpnd adxpd_obj[16];
 
 void ADXPD_ExecHndl(AdxXpnd *decoder) {
     if (decoder->status == 1) {
@@ -25,7 +25,7 @@ void ADXPD_ExecHndl(AdxXpnd *decoder) {
                 decoder->coefficients[0], decoder->coefficients[1], &decoder->random_state,
                 decoder->random_multiplier, decoder->random_increment);
             if ((decoder->num_decoded_blocks % 2) == 1) {
-                lbl_8017E5B8 = 1;
+                adxpd_odd_block = 1;
             }
         }
         decoder->status = 3;
@@ -123,7 +123,7 @@ AdxXpnd *ADXPD_Create(void) {
     s32 index;
     AdxXpnd *candidate;
     AdxXpnd *decoder;
-    candidate = lbl_8017E5BC;
+    candidate = adxpd_obj;
     for (index = 0; index < 16; candidate++, index++) {
         if (candidate->used == 0) {
             break;
@@ -132,7 +132,7 @@ AdxXpnd *ADXPD_Create(void) {
     if (index == 16) {
         return 0;
     }
-    decoder = &lbl_8017E5BC[index];
+    decoder = &adxpd_obj[index];
     memset(decoder, 0, sizeof(*decoder));
     decoder->used = 1;
     decoder->index = index;
@@ -144,5 +144,5 @@ AdxXpnd *ADXPD_Create(void) {
 }
 
 void ADXPD_Init(void) {
-    memset(lbl_8017E5BC, 0, sizeof(lbl_8017E5BC));
+    memset(adxpd_obj, 0, sizeof(adxpd_obj));
 }

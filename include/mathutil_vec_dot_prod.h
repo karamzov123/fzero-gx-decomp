@@ -9,7 +9,7 @@
  *
  * One kernel family per header, and a landed header never grows: each inline function
  * a header adds shifts MWCC's anonymous literal numbering (@N) in every includer, which
- * breaks their recorded pool maps (measured: +3 per kernel in fn_1_D9224). Add new
+ * breaks their recorded pool maps (measured: +3 per kernel in bg_san_init_flag). Add new
  * kernels in a new header. See include/mathutil.h.
  */
 
@@ -17,7 +17,7 @@
 
 /* a . b accumulated in one register (SMB1 counterpart: mathutil_vec_dot_prod): loads
  * x1, x2, y1, y2, z1, z2, then fmuls/fmadds/fmadds. Validated 2026-11-08 (GC/1.3.2
- * -O4,p) on main_rel fn_1_DEDC4, four calls: with a C dot product the best body
+ * -O4,p) on main_rel phys_calc_cylinder_end_hit, four calls: with a C dot product the best body
  * differs by 47 rows, because retail's dot products keep the kernel's register order. */
 static inline f32 mathutil_vec_dot_prod(register Vec3 *a, register Vec3 *b) {
     register f32 result;

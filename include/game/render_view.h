@@ -4,8 +4,8 @@
 #include "types.h"
 #include "font.h"
 
-/* An off-screen view (0x64 bytes): the menus set one up per model (fn_1_8CED0), allocate its texture (fn_1_8D0A4),
- * render into it with a callback and copy the frame buffer to the texture (fn_1_8D210, fn_1_8D3F8). */
+/* An off-screen view (0x64 bytes): the menus set one up per model (render_view_init), allocate its texture (render_view_alloc_image),
+ * render into it with a callback and copy the frame buffer to the texture (render_view_draw_common, render_view_draw_as_sprite). */
 typedef struct RenderView {
     f32 left;
     f32 top;
@@ -42,14 +42,14 @@ typedef struct RenderView {
 /* draws the view's contents; receives the argument given to the render call */
 typedef s32 (*RenderViewCallback)(void *);
 
-void fn_1_8CED0(RenderView *view, u16 width, u16 height);
-void fn_1_8D0A4(RenderView *view);
-void fn_1_8D168(RenderView *view);
-void fn_1_8D1C8(RenderView *view, RenderViewCallback callback, void *arg);
-void fn_1_8D1EC(RenderView *view, RenderViewCallback callback, void *arg);
-u32 fn_1_8D3F8(RenderView *view, const FontDrawPacket *packet, RenderViewCallback callback, void *arg);
+void render_view_init(RenderView *view, u16 width, u16 height);
+void render_view_alloc_image(RenderView *view);
+void render_view_free_image(RenderView *view);
+void render_view_draw_to_image(RenderView *view, RenderViewCallback callback, void *arg);
+void render_view_draw(RenderView *view, RenderViewCallback callback, void *arg);
+u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, RenderViewCallback callback, void *arg);
 /* the same setup and release for `count` views */
-void fn_1_12BF7C(RenderView *views, s16 count, u32 width, u32 height);
-void fn_1_12C000(RenderView *views, s16 count);
+void sels_init_views(RenderView *views, s16 count, u32 width, u32 height);
+void sels_free_views(RenderView *views, s16 count);
 
 #endif

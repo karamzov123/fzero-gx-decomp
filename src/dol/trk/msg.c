@@ -9,16 +9,16 @@ typedef struct TRKBuffer {
 } TRKBuffer;
 
 extern BOOL gTRKBigEndian;
-extern char lbl_800956A0[];
-extern void MWTRACE(u32 arg0, ...);
+extern char trk_str_no_buffer_available[];
+extern void MWTRACE(u32 buffer, ...);
 extern s32 TRKWriteUARTN(const void *data, u32 size);
 extern int TRKReleaseMutex(void *mutex);
 extern int TRKAcquireMutex(void *mutex);
 extern void usr_puts_serial(const char *);
 
-s32 TRKMessageSend(TRKBuffer *arg0) {
-    u32 t0;
-    t0 = TRKWriteUARTN(arg0->data, arg0->length);
-    MWTRACE(1, (u32)"MessageSend : cc_write returned %ld\n", t0);
+s32 TRKMessageSend(TRKBuffer *buffer) {
+    u32 write_result;
+    write_result = TRKWriteUARTN(buffer->data, buffer->length);
+    MWTRACE(1, (u32)"MessageSend : cc_write returned %ld\n", write_result);
     return 0;
 }

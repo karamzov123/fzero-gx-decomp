@@ -5,13 +5,13 @@
 
 /* rep_memcard.c's tables, which the machine selection also reads. */
 typedef struct RepMemcardWindow {
-    u16 unk_0;
-    u16 unk_2[5];
-    u16 unk_C;
-    u16 unk_E;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
+    u16 start_seconds;
+    u16 unread_seconds[5];
+    u16 lap_seconds;
+    u16 gate1_seconds;
+    u16 gate2_seconds;
+    u16 gate3_seconds;
+    u16 decrease_seconds;
 } RepMemcardWindow;
 
 typedef struct RepMemcardWindowSpec {
@@ -19,14 +19,14 @@ typedef struct RepMemcardWindowSpec {
 } RepMemcardWindowSpec;
 
 typedef struct RepMemcardPair {
-    u32 unk_0;
-    u32 unk_4;
+    u32 booster_point_min;
+    u32 booster_point_step;
 } RepMemcardPair;
 
-extern const u8 lbl_1_rodata_D5B8[6][6];
-extern const RepMemcardWindowSpec lbl_1_rodata_D5DC[6];
-extern const u32 lbl_1_rodata_D870[6];
-extern const RepMemcardPair lbl_1_rodata_D888[6];
-extern const u16 lbl_1_rodata_D8B8[8];
+extern const u8 sel_ax_course_lap_counts[6][6];
+extern const RepMemcardWindowSpec sel_ax_course_window_specs[6];
+extern const u32 sel_ax_course_target_times[6];
+extern const RepMemcardPair sel_ax_course_booster_params[6];
+extern const u16 sel_ax_course_speed_minimums[8];
 
 #endif

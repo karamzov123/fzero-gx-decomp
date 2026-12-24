@@ -6,15 +6,15 @@ extern void (*__stdio_exit)(void);
 
 void __close_all(void);
 
-struct fn_8008068C_Arg0 {
+struct FILE {
     u8 pad_0[0x9];
-    u8 unk_9;
-    u8 unk_A;
+    u8 eof;
+    u8 error;
 };
 
-void clearerr(struct fn_8008068C_Arg0 *arg0) {
-    arg0->unk_9 = 0;
-    arg0->unk_A = 0;
+void clearerr(struct FILE *file) {
+    file->eof = 0;
+    file->error = 0;
 }
 
 void __stdio_atexit(void) { __stdio_exit = __close_all; }

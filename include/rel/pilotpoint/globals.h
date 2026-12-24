@@ -7,12 +7,12 @@
 // module's disassembly (matched or not). Field names are offsets until the librarian names them;
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
-// lbl_14_bss_0: .bss size 0xC, referenced by 20 functions, shape {'object': 218}
+// pilotpoint_submode_timer: .bss size 0xC, referenced by 20 functions, shape {'object': 218}
 typedef struct {
-    u32 unk_0;  // 13 loads, 8 stores
-    u32 unk_4;  // 2 loads, 2 stores
-    u32 unk_8;  // 10 loads, 7 stores
-} Obj_14_bss_0;
-extern Obj_14_bss_0 lbl_14_bss_0;
+    u32 submode_timer;  // 13 loads, 8 stores
+    u32 result_skipped;  // 2 loads, 2 stores
+    u32 result_frame;  // 10 loads, 7 stores
+} PilotpointTimerView;
+extern PilotpointTimerView pilotpoint_submode_timer;
 
 #endif  // REL_PILOTPOINT_GLOBALS_H

@@ -15,8 +15,8 @@ typedef struct SfdDropFrameTiming {
     int dropped_frames;
 } SfdDropFrameTiming;
 
-extern const int lbl_12_rodata_C10[9];             /* frames per second, rounded, by frame rate code */
-extern const SfdDropFrameTiming lbl_12_rodata_C34; /* 29.97 frames per second */
-extern const SfdDropFrameTiming lbl_12_rodata_C54; /* 59.94 frames per second */
+extern const int sfmpv_round_frame_rates[9];             /* frames per second, rounded, by frame rate code */
+extern const SfdDropFrameTiming sfmpv_drop_frame_timing_29970; /* 29.97 frames per second */
+extern const SfdDropFrameTiming sfmpv_drop_frame_timing_59940; /* 59.94 frames per second */
 
 #endif

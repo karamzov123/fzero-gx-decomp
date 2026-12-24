@@ -4,8 +4,8 @@
 /* mwsfdply.c (CRI MWPLY): start, stop and pause. The library is compiled with deferred inlining,
  * so this file is in the opposite order of the retail code. */
 
-extern int fn_8004F818(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
-extern void fn_80056CD0(LSC *loader);                                /* LSC_Stop */
+extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
+extern void LSC_Stop(LSC *loader);
 extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
 extern int SFD_Standby(SfdHandle *sfd);                              /* SFD_Standby */
 extern int SFD_Pause(SfdHandle *sfd, int paused);                  /* SFD_Pause */
@@ -183,7 +183,7 @@ void mwSfdStop(MwsPlayer *player) {
     mwsfply_StopDecoder(player);
     mwPlyLinkStm(player, 0);
     player->entry_count = 0;
-    fn_80056CD0(player->loader);
+    LSC_Stop(player->loader);
 }
 
 static inline void mwsfply_Pause(MwsPlayer *player, int paused) {
@@ -250,7 +250,7 @@ static inline void mwsfply_RecordAfs(MwsPlayer *player, int partition, int file)
     int sector_count;
     void *directory;
 
-    if (fn_8004F818(partition, file, player->filename, &directory, &offset, &sector_count) == 0) {
+    if (ADXF_GetFnameRangeEx(partition, file, player->filename, &directory, &offset, &sector_count) == 0) {
         player->file_directory = directory;
         player->file_offset = offset;
         player->file_sectors = sector_count;

@@ -2,9 +2,9 @@
 #include "byte_order.h"
 
 /* --- rel/movie_module/mpv_find_start_code_fwd.c --- */
-int mpv_classify_start_code(const u8 *data);
+int MPV_CheckDelim(const u8 *data);
 
-u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask) {
+u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask) {
     u8 *end = data + size;
     int c;
     s32 state = 0;
@@ -32,7 +32,7 @@ u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask) {
             }
             break;
         case 3:
-            if (mpv_classify_start_code(data - 4) & mask) {
+            if (MPV_CheckDelim(data - 4) & mask) {
                 return data - 4;
             }
             state = 0;
@@ -44,14 +44,14 @@ u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask) {
     return 0;
 }
 
-/* --- rel/movie_module/mpv_find_start_code_bwd.c --- */
-char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask) {
-    char *limit = text - length;
+/* --- rel/movie_module/MPV_BsearchDelim.c --- */
+char *MPV_BsearchDelim(char *end, s32 length, u32 mask) {
+    char *limit = end - length;
     char c;
     s32 state = 0;
 
-    while (limit < text) {
-        c = *--text;
+    while (limit < end) {
+        c = *--end;
 
         switch (state) {
         case 0:
@@ -71,8 +71,8 @@ char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask) {
             break;
         case 3:
             if (c == 0) {
-                if (mask & mpv_classify_start_code((const unsigned char *)text)) {
-                    return text;
+                if (mask & MPV_CheckDelim((const unsigned char *)end)) {
+                    return end;
                 }
                 state = 0;
             } else if (c != 1) {
@@ -89,7 +89,7 @@ char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask) {
 
 /* --- rel/movie_module/mpv_classify_start_code.c --- */
 /* --- rel/movie_module/mpv_classify_start_code.c --- */
-int mpv_classify_start_code(const u8 *data) {
+int MPV_CheckDelim(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
     u32 result;
 

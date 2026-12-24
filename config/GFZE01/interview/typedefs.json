@@ -1,8 +1,8 @@
 {
- "lbl_17_bss_54": {
+ "interview_language": {
   "type": "s32"
  },
- "lbl_17_bss_60": {
+ "interview_script_work": {
   "fields": {
    "0": "s32",
    "4": "u32",
@@ -31,14 +31,15 @@
   "at_14": "Obj_17_bss_60_At14",
   "fields_Obj_17_bss_60_At14": {
    "6": "s16"
-  }
+  },
+  "self": "InterviewWork"
  },
- "lbl_17_bss_D6": {
+ "interview_voice_volume": {
   "type": "s16"
  },
- "lbl_17_bss_D8": {
+ "interview_robs": {
   "fields": {
-   "0": "Obj_17_bss_D8_Slot *[8]",
+   "0": "InterviewRob *[8]",
    "20": "u8",
    "21": "u8",
    "22": "u8",
@@ -62,26 +63,26 @@
    "6C": "u32",
    "70": "u32"
   },
-  "at_0": "Obj_17_bss_D8_Slot",
-  "at_8": "Obj_17_bss_D8_Slot",
-  "at_C": "Obj_17_bss_D8_Slot",
-  "fields_Obj_17_bss_D8_Slot": {
+  "at_0": "InterviewRob",
+  "at_8": "InterviewRob",
+  "at_C": "InterviewRob",
+  "fields_InterviewRob": {
    "6": "u8",
    "8C": "s32",
    "98": "s16",
    "A0": "s16"
   }
  },
- "lbl_17_data_63058": {
+ "interview_timeline": {
   "type": "Data_lbl_17_data_63058"
  },
- "lbl_17_data_63190": {
+ "interview_camera_tracks": {
   "type": "Data_lbl_17_data_63190"
  },
- "lbl_17_data_63BD0": {
+ "interview_camera_opening": {
   "type": "Data_lbl_17_data_63BD0"
  },
- "lbl_17_data_63D20": {
+ "interview_camera_closing": {
   "type": "Data_lbl_17_data_63D20"
  },
  "lbl_17_data_64150": {
@@ -89,5 +90,8 @@
  },
  "lbl_17_data_64458": {
   "type": "u8[4]"
+ },
+ "interview_tv_logo": {
+  "self": "InterviewTvLogo"
  }
 }

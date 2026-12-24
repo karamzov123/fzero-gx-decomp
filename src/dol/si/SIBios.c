@@ -18,7 +18,7 @@ void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void OSCancelAlarm(OSAlarm *alarm);
 void SISetSamplingRate(u32 msec);
 
-u32 lbl_801A6818;
+u32 __PADFixBits;
 
 #if VERSION == VERSION_PAL
 const char *__SIVersion = "<< Dolphin SDK - SI\trelease build: Apr 17 2003 12:33:19 (0x2301) >>";
@@ -89,9 +89,9 @@ u32 CompleteTransfer(void) {
         }
         rLen = Si.inputBytes & 3;
         if (rLen) {
-            u32 temp = __SIRegs[32 + i];
+            u32 last_word = __SIRegs[32 + i];
             for (i = 0; i < rLen; i++) {
-                *input++ = (u8)((temp >> ((3 - i) * 8)) & 0xff);
+                *input++ = (u8)((last_word >> ((3 - i) * 8)) & 0xff);
             }
         }
         if (__SIRegs[13] & 0x20000000) {
@@ -491,8 +491,8 @@ void GetTypeCallback(s32 chan, u32 error, OSContext *context) {
     TypeTime[chan] = __OSGetSystemTime();
     type = Type[chan];
     chanBit = 0x80000000 >> chan;
-    fix = (BOOL)(lbl_801A6818 & chanBit);
-    lbl_801A6818 &= ~chanBit;
+    fix = (BOOL)(__PADFixBits & chanBit);
+    __PADFixBits &= ~chanBit;
     if ((error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) || (type & 0x18000000u) != 0x08000000u ||
         !(type & 0x80000000) || (type & 0x04000000)) {
         OSSetWirelessID(chan, 0);

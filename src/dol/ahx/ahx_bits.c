@@ -16,31 +16,31 @@ typedef struct AhxBits {
     u8 *cursor;
 } AhxBits;
 
-extern u32 lbl_801309C0[];
-AhxBits lbl_80186FAC[8];
-u32 lbl_80186FA8;
-extern u32 lbl_8012D9B8[];
-extern u8 lbl_8012D9BC[];
+extern u32 ahxBitMasks[];
+AhxBits ahxBitsSlots[8];
+u32 ahxBitsReadCount;
+extern u32 ahxSubbandLimits[];
+extern u8 ahxAllocTables[];
 
 extern void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
 
-s32 fn_80050180(AhxBits *bits);
-s32 fn_800501F4(AhxBits *bits, s32 count);
-void fn_800502A0(AhxBits *bits);
+s32 AhxBitsIsEnd(AhxBits *bits);
+s32 AhxBitsRead(AhxBits *bits, s32 count);
+void AhxBitsRefill(AhxBits *bits);
 
-u32 fn_80050670(u32 index, u8 **table) {
-    *table = lbl_8012D9BC + index * 12288;
-    return lbl_8012D9B8[index];
+u32 AhxGetBitAllocTable(u32 index, u8 **table) {
+    *table = ahxAllocTables + index * 12288;
+    return ahxSubbandLimits[index];
 }
 
-AhxBits *fn_800504EC(SJ *sj) {
+AhxBits *AhxBitsCreate(SJ *sj) {
     AhxBits *bits;
     s32 i;
-    u32 a;
-    u32 b;
+    u32 free_bytes;
+    u32 data_bytes;
 
     for (i = 0; i < 8; i++) {
-        if (lbl_80186FAC[i].used == 0) {
+        if (ahxBitsSlots[i].used == 0) {
             break;
         }
     }
@@ -48,13 +48,13 @@ AhxBits *fn_800504EC(SJ *sj) {
         return 0;
     }
 
-    bits = &lbl_80186FAC[i];
+    bits = &ahxBitsSlots[i];
     memset(bits, 0, sizeof(AhxBits));
     bits->sj = sj;
     bits->bit_pos = 0;
-    a = sj->interface->get_num_data(sj, 0);
-    b = sj->interface->get_num_data(sj, 1);
-    bits->sj_size = b + a;
+    free_bytes = sj->interface->get_num_data(sj, 0);
+    data_bytes = sj->interface->get_num_data(sj, 1);
+    bits->sj_size = data_bytes + free_bytes;
     bits->chunk_size = bits->sj_size / 4;
     bits->remaining = 0;
     bits->chunk.data = 0;
@@ -64,13 +64,13 @@ AhxBits *fn_800504EC(SJ *sj) {
     return bits;
 }
 
-void fn_800504BC(AhxBits *bits) {
+void AhxBitsDestroy(AhxBits *bits) {
     if (bits != 0) {
         memset(bits, 0, sizeof(AhxBits));
     }
 }
 
-void fn_800502A0(AhxBits *bits) {
+void AhxBitsRefill(AhxBits *bits) {
     u32 v;
     SJ *sj;
     s32 count;
@@ -135,7 +135,7 @@ void fn_800502A0(AhxBits *bits) {
     }
 }
 
-s32 fn_800501F4(AhxBits *bits, s32 count) {
+s32 AhxBitsRead(AhxBits *bits, s32 count) {
     u32 counter;
     s32 result;
     s32 shift;
@@ -144,19 +144,19 @@ s32 fn_800501F4(AhxBits *bits, s32 count) {
     {
         u32 *counter_p;
 
-        counter_p = &lbl_80186FA8;
+        counter_p = &ahxBitsReadCount;
         counter = *counter_p;
         *counter_p = counter + 1;
     }
     if (bits->bits_left < count) {
-        fn_800502A0(bits);
+        AhxBitsRefill(bits);
     }
     if (count > bits->bits_left) {
         bits->bit_pos += bits->bits_left;
         bits->bits_left = 0;
         return 0;
     }
-    table = lbl_801309C0;
+    table = ahxBitMasks;
     shift = bits->bits_left - count;
     result = bits->buffer;
     result >>= shift;
@@ -166,26 +166,26 @@ s32 fn_800501F4(AhxBits *bits, s32 count) {
     return result;
 }
 
-s32 fn_800501EC(AhxBits *bits) {
+s32 AhxBitsGetBitPos(AhxBits *bits) {
     return bits->bit_pos;
 }
 
-s32 fn_80050180(AhxBits *bits) {
+s32 AhxBitsIsEnd(AhxBits *bits) {
     if (bits->sj->interface->get_num_data(bits->sj, 1) == 0 && bits->bits_left == 0 && bits->remaining == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 fn_8004FF68(AhxBits *bits) {
+s32 AhxBitsSearchSync(AhxBits *bits) {
     u32 window;
-    u32 mask = lbl_801309C0[12];
+    u32 mask = ahxBitMasks[12];
 
     if (bits->bit_pos & 7) {
-        fn_800501F4(bits, 8 - (bits->bit_pos & 7));
+        AhxBitsRead(bits, 8 - (bits->bit_pos & 7));
     }
-    window = fn_800501F4(bits, 12);
-    while (!fn_80050180(bits)) {
+    window = AhxBitsRead(bits, 12);
+    while (!AhxBitsIsEnd(bits)) {
         if ((window & mask) == 0xFFF) {
             return 1;
         }
@@ -193,7 +193,7 @@ s32 fn_8004FF68(AhxBits *bits) {
             return 2;
         }
         window <<= 4;
-        window |= fn_800501F4(bits, 4);
+        window |= AhxBitsRead(bits, 4);
     }
     return 0;
 }

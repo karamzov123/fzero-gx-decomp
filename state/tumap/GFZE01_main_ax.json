@@ -8,27 +8,27 @@
   "with_source_file": 10
  },
  "matches": {
-  "fn_80006340": {
+  "disc_read_done_callback": {
    "gx": "80006340",
    "ax": "800072F0",
    "files": []
   },
-  "fn_80006B30": {
+  "av_file_set_read_func": {
    "gx": "80006B30",
    "ax": "80143CAC",
    "files": []
   },
-  "fn_80006B4C": {
+  "av_file_default_read": {
    "gx": "80006B4C",
    "ax": "801FCD00",
    "files": []
   },
-  "fn_80007654": {
+  "mmu_get_vsid": {
    "gx": "80007654",
    "ax": "80085F8C",
    "files": []
   },
-  "fn_80007CDC": {
+  "mathutil_vec_is_nan_or_inf": {
    "gx": "80007CDC",
    "ax": "800CDCE4",
    "files": []
@@ -808,7 +808,7 @@
    "ax": "80198488",
    "files": []
   },
-  "PADSetSamplingCallback": {
+  "SISetSteeringSamplingCallback": {
    "gx": "80013994",
    "ax": "801984E8",
    "files": []
@@ -2956,7 +2956,7 @@
    "ax": "801D85D4",
    "files": []
   },
-  "fn_80045D3C": {
+  "ADXB_Destroy": {
    "gx": "80045D3C",
    "ax": "801D8C70",
    "files": []
@@ -3071,7 +3071,7 @@
    "ax": "801DA37C",
    "files": []
   },
-  "fn_80047548": {
+  "ADXERR_EntryErrFunc": {
    "gx": "80047548",
    "ax": "801DA3E0",
    "files": []
@@ -3436,187 +3436,187 @@
    "ax": "801DF158",
    "files": []
   },
-  "fn_8004FF68": {
+  "AhxBitsSearchSync": {
    "gx": "8004FF68",
    "ax": "801DF42C",
    "files": []
   },
-  "fn_80050180": {
+  "AhxBitsIsEnd": {
    "gx": "80050180",
    "ax": "801DF644",
    "files": []
   },
-  "fn_800501F4": {
+  "AhxBitsRead": {
    "gx": "800501F4",
    "ax": "801DF6B8",
    "files": []
   },
-  "fn_800502A0": {
+  "AhxBitsRefill": {
    "gx": "800502A0",
    "ax": "801DF764",
    "files": []
   },
-  "fn_800504BC": {
+  "AhxBitsDestroy": {
    "gx": "800504BC",
    "ax": "801DF980",
    "files": []
   },
-  "fn_800504EC": {
+  "AhxBitsCreate": {
    "gx": "800504EC",
    "ax": "801DF9B0",
    "files": []
   },
-  "fn_80050670": {
+  "AhxGetBitAllocTable": {
    "gx": "80050670",
    "ax": "801DFB34",
    "files": []
   },
-  "fn_80050698": {
+  "AhxDecoderReadSamples": {
    "gx": "80050698",
    "ax": "801DFB5C",
    "files": []
   },
-  "fn_80050BD4": {
+  "AhxDecoderReadScaleFactors": {
    "gx": "80050BD4",
    "ax": "801E0098",
    "files": []
   },
-  "fn_80050F74": {
+  "AhxDecoderGetChannelCount": {
    "gx": "80050F74",
    "ax": "801E0438",
    "files": []
   },
-  "fn_80050F90": {
+  "AhxDecoderDecodeGranule": {
    "gx": "80050F90",
    "ax": "801E0454",
    "files": []
   },
-  "fn_800510C4": {
+  "AhxDecoderIsFrameEnd": {
    "gx": "800510C4",
    "ax": "801E0588",
    "files": []
   },
-  "fn_800510D8": {
+  "AhxDecoderReadFrameHeader": {
    "gx": "800510D8",
    "ax": "801E059C",
    "files": []
   },
-  "fn_80051448": {
+  "AhxDecoderReadStreamHeader": {
    "gx": "80051448",
    "ax": "801E090C",
    "files": []
   },
-  "fn_80051594": {
+  "AhxDecoderStart": {
    "gx": "80051594",
    "ax": "801E0A58",
    "files": []
   },
-  "fn_80051678": {
+  "AhxDecoderStop": {
    "gx": "80051678",
    "ax": "801E0B3C",
    "files": []
   },
-  "fn_8005174C": {
+  "AhxDecoderDestroy": {
    "gx": "8005174C",
    "ax": "801E0C10",
    "files": []
   },
-  "fn_800517C0": {
+  "AhxDecoderCreate": {
    "gx": "800517C0",
    "ax": "801E0C84",
    "files": []
   },
-  "fn_8005190C": {
+  "AhxDecoderFinish": {
    "gx": "8005190C",
    "ax": "801E0DD0",
    "files": []
   },
-  "fn_80051958": {
+  "AhxDecoderInit": {
    "gx": "80051958",
    "ax": "801E0E1C",
    "files": []
   },
-  "fn_800519B0": {
+  "AhxDecoderParseStreamHeader": {
    "gx": "800519B0",
    "ax": "801E0E74",
    "files": []
   },
-  "fn_80051CC0": {
+  "AhxAdxtExecPlayer": {
    "gx": "80051CC0",
    "ax": "801E1184",
    "files": []
   },
-  "fn_80051DC4": {
+  "AhxAdxtDestroyPlayer": {
    "gx": "80051DC4",
    "ax": "801E1288",
    "files": []
   },
-  "fn_80051E30": {
+  "ADXT_DetachAHX": {
    "gx": "80051E30",
    "ax": "801E12F4",
    "files": []
   },
-  "fn_80051E64": {
+  "ADXT_AttachAHX": {
    "gx": "80051E64",
    "ax": "801E1328",
    "files": []
   },
-  "fn_80051F38": {
+  "AhxSynthApplyMatrix": {
    "gx": "80051F38",
    "ax": "801E13FC",
    "files": []
   },
-  "fn_80053A38": {
+  "AhxSynthDestroy": {
    "gx": "80053A38",
    "ax": "801E2EFC",
    "files": []
   },
-  "fn_80053A84": {
+  "AhxSynthCreate": {
    "gx": "80053A84",
    "ax": "801E2F48",
    "files": []
   },
-  "fn_80053BFC": {
+  "AhxSynthInit": {
    "gx": "80053BFC",
    "ax": "801E30C0",
    "files": []
   },
-  "fn_80053DB4": {
+  "AhxSynthFilter": {
    "gx": "80053DB4",
    "ax": "801E3278",
    "files": []
   },
-  "fn_80053EB0": {
+  "AhxPlayerExec": {
    "gx": "80053EB0",
    "ax": "801E3374",
    "files": []
   },
-  "fn_80053F38": {
+  "AhxPlayerDecodeGranule": {
    "gx": "80053F38",
    "ax": "801E33FC",
    "files": []
   },
-  "fn_80054224": {
+  "AhxPlayerStart": {
    "gx": "80054224",
    "ax": "801E36E8",
    "files": []
   },
-  "fn_800542C8": {
+  "AhxPlayerDestroy": {
    "gx": "800542C8",
    "ax": "801E378C",
    "files": []
   },
-  "fn_80054354": {
+  "AhxPlayerCreate": {
    "gx": "80054354",
    "ax": "801E3818",
    "files": []
   },
-  "fn_800545B0": {
+  "AhxPlayerFinish": {
    "gx": "800545B0",
    "ax": "801E3A74",
    "files": []
   },
-  "fn_80054608": {
+  "AhxPlayerInit": {
    "gx": "80054608",
    "ax": "801E3ACC",
    "files": []
@@ -3731,7 +3731,7 @@
    "ax": "801E5C78",
    "files": []
   },
-  "fn_80056CD0": {
+  "LSC_Stop": {
    "gx": "80056CD0",
    "ax": "801E5CE4",
    "files": []
@@ -3881,42 +3881,42 @@
    "ax": "801E7CE8",
    "files": []
   },
-  "fn_800596D4": {
+  "SVM_UnlockType5": {
    "gx": "800596D4",
    "ax": "801E7DC0",
    "files": []
   },
-  "fn_80059764": {
+  "SVM_UnlockType4": {
    "gx": "80059764",
    "ax": "801E7DC0",
    "files": []
   },
-  "fn_800597F4": {
+  "SVM_UnlockType3": {
    "gx": "800597F4",
    "ax": "801E7DC0",
    "files": []
   },
-  "fn_80059884": {
+  "SVM_UnlockType2": {
    "gx": "80059884",
    "ax": "801E7DC0",
    "files": []
   },
-  "fn_80059914": {
+  "SVM_LockType5": {
    "gx": "80059914",
    "ax": "801E7E50",
    "files": []
   },
-  "fn_8005997C": {
+  "SVM_LockType4": {
    "gx": "8005997C",
    "ax": "801E7E50",
    "files": []
   },
-  "fn_800599E4": {
+  "SVM_LockType3": {
    "gx": "800599E4",
    "ax": "801E7E50",
    "files": []
   },
-  "fn_80059A4C": {
+  "SVM_LockType2": {
    "gx": "80059A4C",
    "ax": "801E7E50",
    "files": []
@@ -3936,7 +3936,7 @@
    "ax": "801E7F18",
    "files": []
   },
-  "fn_80059D68": {
+  "mfCiStopTr": {
    "gx": "80059D68",
    "ax": "801E8074",
    "files": []
@@ -4091,262 +4091,262 @@
    "ax": "801EA414",
    "files": []
   },
-  "fn_8005C298": {
+  "SndUpdateVoiceModDepth": {
    "gx": "8005C298",
    "ax": "801EA58C",
    "files": []
   },
-  "fn_8005C478": {
+  "SndUpdateVoicePitch": {
    "gx": "8005C478",
    "ax": "801EA76C",
    "files": []
   },
-  "fn_8005C5C8": {
+  "SndUpdateVoiceSends": {
    "gx": "8005C5C8",
    "ax": "801EA8BC",
    "files": []
   },
-  "fn_8005C7C0": {
+  "SndUpdateVoicePan": {
    "gx": "8005C7C0",
    "ax": "801EAAB4",
    "files": []
   },
-  "fn_8005C9D8": {
+  "SndUpdateVoiceVolume": {
    "gx": "8005C9D8",
    "ax": "801EACCC",
    "files": []
   },
-  "fn_8005CBF4": {
+  "SndKillVoices": {
    "gx": "8005CBF4",
    "ax": "801EAEE8",
    "files": []
   },
-  "fn_8005D258": {
+  "SndCalcSlotVolume": {
    "gx": "8005D258",
    "ax": "801EB9F4",
    "files": []
   },
-  "fn_8005D5A4": {
+  "SndCheckExclusiveGroup": {
    "gx": "8005D5A4",
    "ax": "801EBD40",
    "files": []
   },
-  "fn_8005DB68": {
+  "SndCalcStereoVolumes": {
    "gx": "8005DB68",
    "ax": "801EC304",
    "files": []
   },
-  "fn_8005DCEC": {
+  "SndStartLayerVoice": {
    "gx": "8005DCEC",
    "ax": "801EC488",
    "files": []
   },
-  "fn_8005FBDC": {
+  "SndReleaseVoice": {
    "gx": "8005FBDC",
    "ax": "801EE378",
    "files": []
   },
-  "fn_8005FCD8": {
+  "SndKillVoice": {
    "gx": "8005FCD8",
    "ax": "801EE474",
    "files": []
   },
-  "fn_80060724": {
+  "SndCalcTrackSends": {
    "gx": "80060724",
    "ax": "801EEB28",
    "files": []
   },
-  "fn_80060950": {
+  "SndCalcTrackVolume": {
    "gx": "80060950",
    "ax": "801EED54",
    "files": []
   },
-  "fn_80060BDC": {
+  "SndDetachTrackVoice": {
    "gx": "80060BDC",
    "ax": "801EEFE0",
    "files": []
   },
-  "fn_80060C54": {
+  "SndPlayTrackRegion": {
    "gx": "80060C54",
    "ax": "801EF058",
    "files": []
   },
-  "fn_800622B0": {
+  "SndReleaseAllTracks": {
    "gx": "800622B0",
    "ax": "801F06B4",
    "files": []
   },
-  "fn_80063094": {
+  "SndSendTrackCommand": {
    "gx": "80063094",
    "ax": "801F1314",
    "files": []
   },
-  "fn_800631EC": {
+  "SndInitTracks": {
    "gx": "800631EC",
    "ax": "801F146C",
    "files": []
   },
-  "fn_80063EF4": {
+  "SndCalcPitchBend": {
    "gx": "80063EF4",
    "ax": "801F1F18",
    "files": []
   },
-  "fn_80063F38": {
+  "SndUpdateBankSlots": {
    "gx": "80063F38",
    "ax": "801F1F5C",
    "files": []
   },
-  "fn_8006413C": {
+  "SndUpdateAllSlots": {
    "gx": "8006413C",
    "ax": "801F2160",
    "files": []
   },
-  "fn_800641A8": {
+  "SndUpdateTargetSlots": {
    "gx": "800641A8",
    "ax": "801F21CC",
    "files": []
   },
-  "fn_80064230": {
+  "SndSetBankParam": {
    "gx": "80064230",
    "ax": "801F2254",
    "files": []
   },
-  "fn_800643F4": {
+  "SndExecPartEvent": {
    "gx": "800643F4",
    "ax": "801F2418",
    "files": []
   },
-  "fn_800647B8": {
+  "SndUpdateTargetVoices": {
    "gx": "800647B8",
    "ax": "801F27DC",
    "files": []
   },
-  "fn_800647F0": {
+  "SndVoiceDropCallback": {
    "gx": "800647F0",
    "ax": "801F2814",
    "files": []
   },
-  "fn_8006496C": {
+  "SndAllocVoice": {
    "gx": "8006496C",
    "ax": "801F2990",
    "files": []
   },
-  "fn_80064A30": {
+  "SndUpdateMatchingVoices": {
    "gx": "80064A30",
    "ax": "801F2A54",
    "files": []
   },
-  "fn_80064D4C": {
+  "SndFreeBankSlots": {
    "gx": "80064D4C",
    "ax": "801F2D70",
    "files": []
   },
-  "fn_80064E84": {
+  "SndSetSlotProgram": {
    "gx": "80064E84",
    "ax": "801F2EA8",
    "files": []
   },
-  "fn_80064FDC": {
+  "SndLoadListSlots": {
    "gx": "80064FDC",
    "ax": "801F3000",
    "files": []
   },
-  "fn_80065390": {
+  "SndReloadDefaultList": {
    "gx": "80065390",
    "ax": "801F33B4",
    "files": []
   },
-  "fn_80065528": {
+  "SndSelectList": {
    "gx": "80065528",
    "ax": "801F354C",
    "files": []
   },
-  "fn_800657F4": {
+  "SndInitBankMix": {
    "gx": "800657F4",
    "ax": "801F3818",
    "files": []
   },
-  "fn_800658B4": {
+  "SndSendFxCommand": {
    "gx": "800658B4",
    "ax": "801F38C0",
    "files": []
   },
-  "fn_80065A7C": {
+  "SndPushOutCommand": {
    "gx": "80065A7C",
    "ax": "801F3C00",
    "files": []
   },
-  "fn_80065AD0": {
+  "SndArqFreeCallback": {
    "gx": "80065AD0",
    "ax": "801F3C54",
    "files": []
   },
-  "fn_80065B08": {
+  "SndInitAreas": {
    "gx": "80065B08",
    "ax": "801F3C8C",
    "files": []
   },
-  "fn_80065D70": {
+  "SndFreeBank": {
    "gx": "80065D70",
    "ax": "801F3EF4",
    "files": []
   },
-  "fn_80067344": {
+  "SndSendControlChange": {
    "gx": "80067344",
    "ax": "801F4A9C",
    "files": []
   },
-  "fn_800674FC": {
+  "SndSendSystemCommand": {
    "gx": "800674FC",
    "ax": "801F4C54",
    "files": []
   },
-  "fn_80067898": {
+  "SndSendCommand": {
    "gx": "80067898",
    "ax": "801F4FF0",
    "files": []
   },
-  "fn_80067DE4": {
+  "SndExit": {
    "gx": "80067DE4",
    "ax": "801F53B8",
    "files": []
   },
-  "fn_80068BFC": {
+  "SndInit": {
    "gx": "80068BFC",
    "ax": "801F61BC",
    "files": []
   },
-  "fn_80068EB4": {
+  "SndRunSeqs": {
    "gx": "80068EB4",
    "ax": "801F6590",
    "files": []
   },
-  "fn_800692A4": {
+  "SndStopSeqs": {
    "gx": "800692A4",
    "ax": "801F6980",
    "files": []
   },
-  "fn_80069AE0": {
+  "SndForwardSeqCommand": {
    "gx": "80069AE0",
    "ax": "801F719C",
    "files": []
   },
-  "fn_80069B10": {
+  "SndKillMixVoices": {
    "gx": "80069B10",
    "ax": "801F71CC",
    "files": []
   },
-  "fn_80069CE4": {
+  "SndExecMixCommand": {
    "gx": "80069CE4",
    "ax": "801F73A0",
    "files": []
   },
-  "fn_80069FCC": {
+  "SndCalcNoteLevel": {
    "gx": "80069FCC",
    "ax": "801F7688",
    "files": []
   },
-  "fn_8006A1F8": {
+  "SndInitMix": {
    "gx": "8006A1F8",
    "ax": "801F78B4",
    "files": []
@@ -4388,17 +4388,17 @@
    "ax": "80204D30",
    "files": []
   },
-  "fn_8006CD40": {
+  "screen_2d_set_height": {
    "gx": "8006CD40",
    "ax": "801F7AF4",
    "files": []
   },
-  "fn_8006CDA8": {
+  "screen_2d_draw": {
    "gx": "8006CDA8",
    "ax": "801F7B5C",
    "files": []
   },
-  "fn_8006CE44": {
+  "screen_fade_draw": {
    "gx": "8006CE44",
    "ax": "801F7BF8",
    "files": []
@@ -4413,162 +4413,162 @@
    "ax": "801F83C4",
    "files": []
   },
-  "lbl_8006D118": {
+  "mathutil_rsqrt_and_sqrt": {
    "gx": "8006D118",
    "ax": "801F8454",
    "files": []
   },
-  "lbl_8006D188": {
+  "mathutil_sin": {
    "gx": "8006D188",
    "ax": "801F84C4",
    "files": []
   },
-  "lbl_8006D21C": {
+  "mathutil_tan": {
    "gx": "8006D21C",
    "ax": "801F8558",
    "files": []
   },
-  "lbl_8006D3D0": {
+  "mathutil_asin": {
    "gx": "8006D3D0",
    "ax": "801F870C",
    "files": []
   },
-  "lbl_8006D46C": {
+  "mathutil_acos": {
    "gx": "8006D46C",
    "ax": "801F87A8",
    "files": []
   },
-  "lbl_8006D5A4": {
+  "mathutil_vec_lerp": {
    "gx": "8006D5A4",
    "ax": "801F88E0",
    "files": []
   },
-  "lbl_8006D5F0": {
+  "mathutil_vec_set_len": {
    "gx": "8006D5F0",
    "ax": "801F892C",
    "files": []
   },
-  "lbl_8006D668": {
+  "mathutil_vec_normalize_len": {
    "gx": "8006D668",
    "ax": "801F89A4",
    "files": []
   },
-  "lbl_8006D6FC": {
+  "mathutil_vec_cos_between_unchecked": {
    "gx": "8006D6FC",
    "ax": "801F8A38",
    "files": []
   },
-  "lbl_8006D758": {
+  "mathutil_mtxA_from_identity": {
    "gx": "8006D758",
    "ax": "801F8A94",
    "files": []
   },
-  "lbl_8006D784": {
+  "mathutil_mtx_from_identity": {
    "gx": "8006D784",
    "ax": "801F8AC0",
    "files": []
   },
-  "lbl_8006D7B0": {
+  "mathutil_mtxA_set_3x3_identity": {
    "gx": "8006D7B0",
    "ax": "801F8AEC",
    "files": []
   },
-  "lbl_8006D890": {
+  "mathutil_mtxA_from_rotate_x": {
    "gx": "8006D890",
    "ax": "801F8BCC",
    "files": []
   },
-  "lbl_8006D8D8": {
+  "mathutil_mtxA_from_rotate_y": {
    "gx": "8006D8D8",
    "ax": "801F8C14",
    "files": []
   },
-  "lbl_8006D91C": {
+  "mathutil_mtxA_from_rotate_z": {
    "gx": "8006D91C",
    "ax": "801F8C58",
    "files": []
   },
-  "lbl_8006D95C": {
+  "mathutil_mtxA_set_3x3_rotate_y": {
    "gx": "8006D95C",
    "ax": "801F8C98",
    "files": []
   },
-  "lbl_8006D998": {
+  "mathutil_mtxA_set_3x3_rotate_z": {
    "gx": "8006D998",
    "ax": "801F8CD4",
    "files": []
   },
-  "lbl_8006DA50": {
+  "mathutil_mtxA_normalize_axes": {
    "gx": "8006DA50",
    "ax": "801F8D8C",
    "files": []
   },
-  "lbl_8006DAEC": {
+  "mathutil_mtxA_push": {
    "gx": "8006DAEC",
    "ax": "801F8E28",
    "files": []
   },
-  "lbl_8006DB30": {
+  "mathutil_mtxA_pop": {
    "gx": "8006DB30",
    "ax": "801F8E6C",
    "files": []
   },
-  "lbl_8006DB74": {
+  "mathutil_mtxA_to_mtx": {
    "gx": "8006DB74",
    "ax": "801F8EB0",
    "files": []
   },
-  "lbl_8006DBAC": {
+  "mathutil_mtxA_from_mtx": {
    "gx": "8006DBAC",
    "ax": "801F8EE8",
    "files": []
   },
-  "lbl_8006DBE4": {
+  "mathutil_mtxA_peek": {
    "gx": "8006DBE4",
    "ax": "801F8F20",
    "files": []
   },
-  "lbl_8006DC20": {
+  "mathutil_mtx_stack_drop": {
    "gx": "8006DC20",
    "ax": "801F8F5C",
    "files": []
   },
-  "lbl_8006DC34": {
+  "mathutil_mtxA_get_3x3": {
    "gx": "8006DC34",
    "ax": "801F8F70",
    "files": []
   },
-  "lbl_8006DC6C": {
+  "mathutil_mtxA_set_3x3": {
    "gx": "8006DC6C",
    "ax": "801F8FA8",
    "files": []
   },
-  "lbl_8006DCA4": {
+  "mathutil_mtxA_from_mtxB": {
    "gx": "8006DCA4",
    "ax": "801F8FE0",
    "files": []
   },
-  "lbl_8006DCDC": {
+  "mathutil_mtxA_to_mtxB": {
    "gx": "8006DCDC",
    "ax": "801F9018",
    "files": []
   },
-  "lbl_8006DD14": {
+  "mathutil_mtx_copy": {
    "gx": "8006DD14",
    "ax": "801F9050",
    "files": []
   },
-  "lbl_8006DD48": {
+  "mathutil_mtx_copy_3x3": {
    "gx": "8006DD48",
    "ax": "801F9084",
    "files": []
   },
-  "lbl_8006DD7C": {
+  "mathutil_mtxA_invert": {
    "gx": "8006DD7C",
    "ax": "801F90B8",
    "files": []
   },
-  "lbl_8006DF44": {
+  "mathutil_mtxA_rigid_invert": {
    "gx": "8006DF44",
    "ax": "801F9280",
    "files": []
@@ -4598,597 +4598,597 @@
    "ax": "801F987C",
    "files": []
   },
-  "func_80008378": {
+  "mathutil_quat_scale_by_len_sq": {
    "gx": "8006E5B4",
    "ax": "801F98F0",
    "files": []
   },
-  "fn_8006EB4C": {
+  "mathutil_quat_slerp": {
    "gx": "8006EB4C",
    "ax": "801F9E94",
    "files": []
   },
-  "fn_8006ED0C": {
+  "mathutil_calc_look_at_euler": {
    "gx": "8006ED0C",
    "ax": "801FA054",
    "files": []
   },
-  "fn_8006EDBC": {
+  "mathutil_calc_look_at_pitch_yaw": {
    "gx": "8006EDBC",
    "ax": "801FA104",
    "files": []
   },
-  "fn_8006EE70": {
+  "mathutil_vec_to_euler": {
    "gx": "8006EE70",
    "ax": "801FA1B8",
    "files": []
   },
-  "fn_8006EF10": {
+  "mathutil_vec_to_pitch_yaw": {
    "gx": "8006EF10",
    "ax": "801FA258",
    "files": []
   },
-  "fn_8006EFB4": {
+  "mathutil_euler_to_vec": {
    "gx": "8006EFB4",
    "ax": "801FA2FC",
    "files": []
   },
-  "fn_8006F038": {
+  "mathutil_mtxA_from_view_look_at_roll": {
    "gx": "8006F038",
    "ax": "801FA380",
    "files": []
   },
-  "fn_8006F120": {
+  "mathutil_mtxA_from_view_look_at": {
    "gx": "8006F120",
    "ax": "801FA468",
    "files": []
   },
-  "fn_8006F1F0": {
+  "mathutil_mtxA_from_view_look_at_up": {
    "gx": "8006F1F0",
    "ax": "801FA538",
    "files": []
   },
-  "fn_8006F9A4": {
+  "mathutil_mtx_slerp_rotation": {
    "gx": "8006F9A4",
    "ax": "801FACFC",
    "files": []
   },
-  "fn_8006FA24": {
+  "mathutil_mtx_nlerp_rotation": {
    "gx": "8006FA24",
    "ax": "801FAD7C",
    "files": []
   },
-  "fn_8006FB20": {
+  "mathutil_mtxA_nlerp_rotation": {
    "gx": "8006FB20",
    "ax": "801FAE78",
    "files": []
   },
-  "fn_8006FC1C": {
+  "mathutil_str_equal": {
    "gx": "8006FC1C",
    "ax": "801FAF74",
    "files": []
   },
-  "fn_8006FC5C": {
+  "mathutil_strn_equal": {
    "gx": "8006FC5C",
    "ax": "801FAFB4",
    "files": []
   },
-  "fn_8006FEFC": {
+  "av_frame_show_buffer": {
    "gx": "8006FEFC",
    "ax": "801FB1F0",
    "files": []
   },
-  "fn_8006FF8C": {
+  "av_frame_set_buffer_hold": {
    "gx": "8006FF8C",
    "ax": "801FB280",
    "files": []
   },
-  "fn_8007001C": {
+  "av_frame_set_default_z_alpha": {
    "gx": "8007001C",
    "ax": "801FB2C0",
    "files": []
   },
-  "fn_80070068": {
+  "av_frame_switch_cpu_fifo": {
    "gx": "80070068",
    "ax": "801FB30C",
    "files": []
   },
-  "fn_800700B4": {
+  "av_frame_wait_gp_read_idle": {
    "gx": "800700B4",
    "ax": "801FB358",
    "files": []
   },
-  "fn_80070100": {
+  "av_frame_set_default_vtx_fmt": {
    "gx": "80070100",
    "ax": "801FB3A4",
    "files": []
   },
-  "fn_800702E4": {
+  "av_system_alloc_lc_blocks": {
    "gx": "800702E4",
    "ax": "801FB5A8",
    "files": [
     "avsystem.c"
    ]
   },
-  "fn_8007048C": {
+  "av_system_count_free_lc_blocks": {
    "gx": "8007048C",
    "ax": "801FB750",
    "files": []
   },
-  "fn_80070704": {
+  "av_system_set_deflicker": {
    "gx": "80070704",
    "ax": "801FB9D0",
    "files": []
   },
-  "fn_8007075C": {
+  "av_system_set_single_frame_buffer": {
    "gx": "8007075C",
    "ax": "801FBA28",
    "files": []
   },
-  "fn_80070AC0": {
+  "av_system_init_mtx_stack": {
    "gx": "80070AC0",
    "ax": "801FBD8C",
    "files": [
     "avsystem.c"
    ]
   },
-  "fn_80070CF8": {
+  "av_system_alloc_from_arena": {
    "gx": "80070CF8",
    "ax": "801FBFE0",
    "files": []
   },
-  "fn_80070D60": {
+  "av_load_set_file_funcs": {
    "gx": "80070D60",
    "ax": "801FC048",
    "files": []
   },
-  "fn_80070F44": {
+  "av_load_model_archive": {
    "gx": "80070F44",
    "ax": "801FC104",
    "files": []
   },
-  "fn_80071100": {
+  "av_load_model_archive_from_memory": {
    "gx": "80071100",
    "ax": "801FC204",
    "files": []
   },
-  "fn_800711A8": {
+  "av_load_free_model_archive": {
    "gx": "800711A8",
    "ax": "801FC2AC",
    "files": []
   },
-  "fn_80071268": {
+  "av_load_find_model": {
    "gx": "80071268",
    "ax": "801FC36C",
    "files": []
   },
-  "fn_800712E4": {
+  "av_load_init_external_textures": {
    "gx": "800712E4",
    "ax": "801FC3E8",
    "files": []
   },
-  "fn_800713E0": {
+  "av_load_init_archive_textures": {
    "gx": "800713E0",
    "ax": "801FC4E4",
    "files": []
   },
-  "fn_80071484": {
+  "av_load_texture_list": {
    "gx": "80071484",
    "ax": "801FC574",
    "files": []
   },
-  "fn_80071678": {
+  "av_load_texture_list_from_memory": {
    "gx": "80071678",
    "ax": "801FC690",
    "files": []
   },
-  "fn_80071718": {
+  "av_load_free_texture_list": {
    "gx": "80071718",
    "ax": "801FC730",
    "files": []
   },
-  "fn_8007174C": {
+  "av_load_panic": {
    "gx": "8007174C",
    "ax": "801FC764",
    "files": [
     "avload.c"
    ]
   },
-  "fn_800717BC": {
+  "av_load_calc_max_lod": {
    "gx": "800717BC",
    "ax": "801FC7D4",
    "files": []
   },
-  "fn_800718BC": {
+  "av_load_init_tex_obj": {
    "gx": "800718BC",
    "ax": "801FC8D4",
    "files": []
   },
-  "fn_80071C04": {
+  "av_support_init_layer_texture": {
    "gx": "80071C04",
    "ax": "801FCC1C",
    "files": []
   },
-  "fn_80071CE8": {
+  "av_support_default_read": {
    "gx": "80071CE8",
    "ax": "801FCD00",
    "files": []
   },
-  "fn_80071ED4": {
+  "gxutil_set_fog": {
    "gx": "80071ED4",
    "ax": "801FCEEC",
    "files": []
   },
-  "fn_800721FC": {
+  "gxutil_set_perspective": {
    "gx": "800721FC",
    "ax": "801FD214",
    "files": []
   },
-  "fn_80072344": {
+  "gxutil_save_projection": {
    "gx": "80072344",
    "ax": "801FD384",
    "files": []
   },
-  "fn_80072378": {
+  "gxutil_restore_projection": {
    "gx": "80072378",
    "ax": "801FD3B8",
    "files": []
   },
-  "fn_80072404": {
+  "gxutil_get_vertex_size": {
    "gx": "80072404",
    "ax": "801FD444",
    "files": []
   },
-  "fn_8007245C": {
+  "gxutil_set_vtx_desc_direct": {
    "gx": "8007245C",
    "ax": "801FD49C",
    "files": []
   },
-  "u_gxutil_upload_some_mtx": {
+  "gxutil_load_pos_nrm_mtx": {
    "gx": "800724CC",
    "ax": "801FD50C",
    "files": []
   },
-  "fn_80072558": {
+  "gxutil_load_pos_nrm_mtxA": {
    "gx": "80072558",
    "ax": "801FD598",
    "files": []
   },
-  "fn_8007264C": {
+  "gxutil_set_vtx_attr_fmt": {
    "gx": "8007264C",
    "ax": "801FD68C",
    "files": []
   },
-  "fn_800726C0": {
+  "gxutil_set_vtx_attr_fmt_list": {
    "gx": "800726C0",
    "ax": "801FD700",
    "files": []
   },
-  "fn_80072778": {
+  "gx_cache_init": {
    "gx": "80072778",
    "ax": "801FD7B8",
    "files": []
   },
-  "fn_80072808": {
+  "gx_cache_invalidate": {
    "gx": "80072808",
    "ax": "801FD848",
    "files": []
   },
-  "fn_80072864": {
+  "gx_cache_set_cull_mode": {
    "gx": "80072864",
    "ax": "801FD8A4",
    "files": []
   },
-  "fn_800728A8": {
+  "gx_cache_set_blend_mode": {
    "gx": "800728A8",
    "ax": "801FD8E8",
    "files": []
   },
-  "fn_80072A50": {
+  "gx_cache_force_tev_swap_mode_table": {
    "gx": "80072A50",
    "ax": "801FDA90",
    "files": []
   },
-  "fn_80072EDC": {
+  "gx_cache_set_tev_op": {
    "gx": "80072EDC",
    "ax": "801FDF1C",
    "files": []
   },
-  "fn_800734A8": {
+  "gx_cache_set_tev_order": {
    "gx": "800734A8",
    "ax": "801FE4E8",
    "files": []
   },
-  "fn_800736C0": {
+  "gx_cache_set_tev_kcolor": {
    "gx": "800736C0",
    "ax": "801FE700",
    "files": []
   },
-  "fn_80073778": {
+  "gx_cache_load_tex_obj": {
    "gx": "80073778",
    "ax": "801FE7B8",
    "files": []
   },
-  "fn_800737E4": {
+  "gx_cache_set_projection": {
    "gx": "800737E4",
    "ax": "801FE824",
    "files": []
   },
-  "fn_800738E0": {
+  "gx_cache_set_ind_tex_order": {
    "gx": "800738E0",
    "ax": "801FE920",
    "files": []
   },
-  "fn_80073A58": {
+  "gx_cache_set_ind_tex_mtx": {
    "gx": "80073A58",
    "ax": "801FEA98",
    "files": []
   },
-  "fn_80073B50": {
+  "gx_cache_set_tev_indirect": {
    "gx": "80073B50",
    "ax": "801FEB90",
    "files": []
   },
-  "fn_80073C6C": {
+  "gx_cache_set_tev_direct": {
    "gx": "80073C6C",
    "ax": "801FECAC",
    "files": []
   },
-  "fn_80073D60": {
+  "gx_cache_set_tev_ind_warp": {
    "gx": "80073D60",
    "ax": "801FEDA0",
    "files": []
   },
-  "fn_80073E8C": {
+  "gx_cache_set_tev_ind_tile": {
    "gx": "80073E8C",
    "ax": "801FEECC",
    "files": []
   },
-  "fn_80074188": {
+  "gx_cache_set_scissor": {
    "gx": "80074188",
    "ax": "801FF1C8",
    "files": []
   },
-  "fn_800743C4": {
+  "gx_cache_set_disp_copy_dst": {
    "gx": "800743C4",
    "ax": "801FF404",
    "files": []
   },
-  "fn_80074438": {
+  "gx_cache_set_tex_copy_dst": {
    "gx": "80074438",
    "ax": "801FF478",
    "files": []
   },
-  "fn_800744F8": {
+  "gx_cache_set_copy_clear": {
    "gx": "800744F8",
    "ax": "801FF538",
    "files": []
   },
-  "fn_800745A4": {
+  "gx_cache_set_tex_coord_gen2": {
    "gx": "800745A4",
    "ax": "801FF5E4",
    "files": []
   },
-  "fn_800747D0": {
+  "gx_cache_set_chan_ctrl": {
    "gx": "800747D0",
    "ax": "801FF810",
    "files": []
   },
-  "fn_80074918": {
+  "gx_cache_set_z_mode": {
    "gx": "80074918",
    "ax": "801FF958",
    "files": []
   },
-  "fn_800749B0": {
+  "av_material_set_tex_mtx": {
    "gx": "800749B0",
    "ax": "801FF9F0",
    "files": []
   },
-  "fn_80074C74": {
+  "av_material_set_add_color_u8": {
    "gx": "80074C74",
    "ax": "801FFCBC",
    "files": []
   },
-  "fn_80074CF4": {
+  "av_material_set_ambient_color": {
    "gx": "80074CF4",
    "ax": "801FFD3C",
    "files": []
   },
-  "fn_80074D28": {
+  "av_material_set_specular_light_dir": {
    "gx": "80074D28",
    "ax": "801FFD70",
    "files": []
   },
-  "fn_80074D68": {
+  "av_material_set_specular_scale": {
    "gx": "80074D68",
    "ax": "801FFDB0",
    "files": []
   },
-  "fn_80075080": {
+  "av_material_set_chan_colors": {
    "gx": "80075080",
    "ax": "802000EC",
    "files": []
   },
-  "fn_80075908": {
+  "av_material_setup": {
    "gx": "80075908",
    "ax": "80200980",
    "files": []
   },
-  "fn_80075C78": {
+  "av_material_set_blend_mode": {
    "gx": "80075C78",
    "ax": "80200CF0",
    "files": []
   },
-  "fn_80075D48": {
+  "av_material_append_texture_stage": {
    "gx": "80075D48",
    "ax": "80200DC0",
    "files": []
   },
-  "fn_80076CD4": {
+  "av_material_append_texture_layers": {
    "gx": "80076CD4",
    "ax": "80201DD8",
    "files": []
   },
-  "fn_80077240": {
+  "av_material_append_untextured_stage": {
    "gx": "80077240",
    "ax": "80202344",
    "files": []
   },
-  "fn_800775EC": {
+  "av_material_update_specular_color": {
    "gx": "800775EC",
    "ax": "802026F0",
    "files": []
   },
-  "fn_800777D4": {
+  "av_disp_init": {
    "gx": "800777D4",
    "ax": "802028D8",
    "files": []
   },
-  "fn_80077A20": {
+  "av_disp_reset_model_mtxs": {
    "gx": "80077A20",
    "ax": "80202B24",
    "files": []
   },
-  "fn_80077AD0": {
+  "av_disp_set_model_mtx_array": {
    "gx": "80077AD0",
    "ax": "80202BD4",
    "files": []
   },
-  "fn_80077B14": {
+  "av_disp_get_effective_vertices": {
    "gx": "80077B14",
    "ax": "80202C18",
    "files": [
     "avdisp.c"
    ]
   },
-  "fn_80077B64": {
+  "av_disp_get_effective_header": {
    "gx": "80077B64",
    "ax": "80202C68",
    "files": [
     "avdisp.c"
    ]
   },
-  "fn_80077BBC": {
+  "av_disp_set_cull_flip": {
    "gx": "80077BBC",
    "ax": "80202CC0",
    "files": []
   },
-  "fn_80077BD4": {
+  "av_disp_calc_vtx_num": {
    "gx": "80077BD4",
    "ax": "80202CD8",
    "files": []
   },
-  "fn_80077D40": {
+  "av_disp_calc_tex_size": {
    "gx": "80077D40",
    "ax": "80202E44",
    "files": []
   },
-  "fn_80077E7C": {
+  "av_disp_draw_model_geometry": {
    "gx": "80077E7C",
    "ax": "80202F80",
    "files": []
   },
-  "fn_80077F8C": {
+  "av_disp_draw_model": {
    "gx": "80077F8C",
    "ax": "80203090",
    "files": []
   },
-  "fn_800780A4": {
+  "av_disp_draw_model_opaque": {
    "gx": "800780A4",
    "ax": "802031A8",
    "files": []
   },
-  "fn_800781B8": {
+  "av_disp_draw_model_translucent": {
    "gx": "800781B8",
    "ax": "802032BC",
    "files": []
   },
-  "fn_80078344": {
+  "av_disp_call_display_list": {
    "gx": "80078344",
    "ax": "80203448",
    "files": []
   },
-  "fn_80078360": {
+  "av_disp_draw_effective_material": {
    "gx": "80078360",
    "ax": "80203464",
    "files": []
   },
-  "fn_80078538": {
+  "av_disp_skin_vertices": {
    "gx": "80078538",
    "ax": "8020363C",
    "files": []
   },
-  "fn_800786B0": {
+  "av_disp_draw_effective_model": {
    "gx": "800786B0",
    "ax": "802037B4",
    "files": []
   },
-  "fn_80078768": {
+  "av_disp_draw_effective_model_pass": {
    "gx": "80078768",
    "ax": "8020386C",
    "files": []
   },
-  "fn_80078884": {
+  "av_disp_draw_strips_offset32": {
    "gx": "80078884",
    "ax": "80203988",
    "files": []
   },
-  "fn_80078944": {
+  "av_disp_draw_strips_offset16": {
    "gx": "80078944",
    "ax": "80203A48",
    "files": []
   },
-  "fn_800789D8": {
+  "av_disp_draw_material": {
    "gx": "800789D8",
    "ax": "80203ADC",
    "files": []
   },
-  "fn_80078BC4": {
+  "av_disp_load_material_mtxs": {
    "gx": "80078BC4",
    "ax": "80203CC8",
    "files": []
   },
-  "fn_80078C28": {
+  "av_disp_calc_model_mtxs": {
    "gx": "80078C28",
    "ax": "80203D2C",
    "files": []
   },
-  "func_8008D6BC": {
+  "av_disp_write_bp_reg": {
    "gx": "80078D48",
    "ax": "80203E4C",
    "files": []
   },
-  "fn_80078D60": {
+  "av_disp_set_hw_cull_mode": {
    "gx": "80078D60",
    "ax": "80203E64",
    "files": []
   },
-  "fn_80078DA8": {
+  "av_disp_init_model_archive": {
    "gx": "80078DA8",
    "ax": "80203EAC",
    "files": []
   },
-  "fn_80078F0C": {
+  "av_disp_init_model": {
    "gx": "80078F0C",
    "ax": "80204010",
    "files": []
   },
-  "fn_800791A4": {
+  "av_copy_init": {
    "gx": "800791A4",
    "ax": "802042A8",
    "files": []
   },
-  "fn_800791E8": {
+  "av_copy_memcpy_lc": {
    "gx": "800791E8",
    "ax": "802042EC",
    "files": []
   },
-  "fn_800793D4": {
+  "av_copy_memset_lc": {
    "gx": "800793D4",
    "ax": "802044D8",
    "files": []
   },
-  "fn_800794F0": {
+  "av_copy_memcpy_words": {
    "gx": "800794F0",
    "ax": "802045F4",
    "files": []
@@ -5773,7 +5773,7 @@
    "ax": "801D38A8",
    "files": []
   },
-  "fn_80087E80": {
+  "cos_double": {
    "gx": "80087E80",
    "ax": "801D38D0",
    "files": []
@@ -6163,7 +6163,7 @@
    "ax": "801C3818",
    "files": []
   },
-  "fn_8008D154": {
+  "TRKTargetTranslate": {
    "gx": "8008D154",
    "ax": "801C3944",
    "files": []

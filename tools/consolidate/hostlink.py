@@ -27,7 +27,7 @@ def main():
     a = ap.parse_args()
     out = pathlib.Path('build/hostlink') / a.version; assets = pathlib.Path('build/hostc/assets')
     assets.mkdir(parents=True, exist_ok=True)
-    inc = assets / 'lbl_80095EC0.inc'
+    inc = assets / 'boot_picture_image.inc'
     if not inc.exists(): inc.write_text('0\n')      # the font bitmap is extracted from the disc; any bytes compile
     flags = CFLAGS + [f'-DBUILD_VERSION={VERSIONS[a.version]}', f'-DVERSION_{a.version}', '-Iinclude',
                       f'-Ibuild/{a.version}/include', '-Ibuild/hostc']

@@ -13,218 +13,158 @@
 // game_camera_entries: .bss size 0x4, 14 refs from camera.c
 typedef struct {
     u8 pad_0[0x2];
-    s16 unk_2;  // 3 loads, 6 stores
+    s16 car_index;  // 3 loads, 6 stores
     u8 pad_4[0x4];
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
+    f32 pers;
+    f32 asp;
+    f32 pos_x;
     u8 pad_14[0x90];
-    s16 unk_A4;  // 1 loads, 1 stores
+    s16 view_preset;  // 1 loads, 1 stores
     u8 pad_A6[0x2];
-    s16 unk_A8;  // 4 loads, 1 stores
+    s16 state;  // 4 loads, 1 stores
     u8 pad_AA[0x2];
-    f32 unk_AC;
+    f32 cam_old_mtx;
     u8 pad_B0[0x2C];
-    f32 unk_DC;
+    f32 cam_mtx;
     u8 pad_E0[0x2C];
-    u32 unk_10C;  // 0 loads, 2 stores
-    u32 unk_110;  // 1 loads, 3 stores
+    u32 shake_active;  // 0 loads, 2 stores
+    u32 shake_timer;  // 1 loads, 3 stores
     u8 pad_114[0xC];
-    f32 unk_120;  // 0 loads, 1 stores
-    f32 unk_124;  // 0 loads, 1 stores
-    f32 unk_128;  // 0 loads, 1 stores
-    f32 unk_12C;  // 1 loads, 2 stores
-    f32 unk_130;  // 1 loads, 2 stores
-    f32 unk_134;  // 1 loads, 2 stores
+    f32 shake_offset_x;  // 0 loads, 1 stores
+    f32 shake_offset_y;  // 0 loads, 1 stores
+    f32 shake_offset_z;  // 0 loads, 1 stores
+    f32 shake_vel_x;  // 1 loads, 2 stores
+    f32 shake_vel_y;  // 1 loads, 2 stores
+    f32 shake_vel_z;  // 1 loads, 2 stores
     u8 pad_138[0xC];
-    f32 unk_144;  // 0 loads, 2 stores
-    f32 unk_148;  // 0 loads, 2 stores
-    f32 unk_14C;  // 0 loads, 2 stores
-    f32 unk_150;  // 1 loads, 1 stores
-    f32 unk_154;  // 1 loads, 1 stores
-    f32 unk_158;  // 1 loads, 1 stores
-    u8 unk_15C[0xA0];
+    f32 shake_intr_offset_x;  // 0 loads, 2 stores
+    f32 shake_intr_offset_y;  // 0 loads, 2 stores
+    f32 shake_intr_offset_z;  // 0 loads, 2 stores
+    f32 shake_intr_vel_x;  // 1 loads, 1 stores
+    f32 shake_intr_vel_y;  // 1 loads, 1 stores
+    f32 shake_intr_vel_z;  // 1 loads, 1 stores
+    u8 frustum[0xA0];
 } GameCameraEntry;
 extern GameCameraEntry *game_camera_entries;  // array of 0x1FC-byte records
 
-// lbl_1_bss_1010: .bss size 0x4, 9 refs from camera.c
-extern f32 lbl_1_bss_1010;
+// free_camera_line_offset_x: .bss size 0x4, 9 refs from camera.c
+extern f32 free_camera_line_offset_x;
 
-// camera_state: .bss size 0x24, 9 refs from camera.c
+// free_camera: .bss size 0x24, 9 refs from camera.c
 typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u32 unk_4;  // 1 loads, 1 stores
-    u32 unk_8;  // 1 loads, 1 stores
-    u32 unk_C;  // 1 loads, 1 stores
-    u32 unk_10;  // 1 loads, 1 stores
-    u32 unk_14;  // 1 loads, 1 stores
-    u32 unk_18;  // 1 loads, 1 stores
-    u32 unk_1C;  // 1 loads, 0 stores
-    u16 unk_20;  // 1 loads, 1 stores
+    u32 flags;  // 1 loads, 0 stores
+    u32 pos_x;  // 1 loads, 1 stores
+    u32 pos_y;  // 1 loads, 1 stores
+    u32 pos_z;  // 1 loads, 1 stores
+    u32 at_x;  // 1 loads, 1 stores
+    u32 at_y;  // 1 loads, 1 stores
+    u32 at_z;  // 1 loads, 1 stores
+    u32 pers;  // 1 loads, 0 stores
+    u16 roll;  // 1 loads, 1 stores
     u8 pad_22[0x2];
 } CameraState;
-extern CameraState camera_state;
-
-// lbl_1_data_3318: .data size 0xB4, 8 refs from camera.c (own data block)
-extern u8 lbl_1_data_3318[0xB4];
+extern CameraState free_camera;
 
 // live_camera: .bss size 0x4, 6 refs from camera.c
 typedef struct {
     u8 pad_0[0x2];
-    s16 unk_2;  // 2 loads, 0 stores
+    s16 shot;  // 2 loads, 0 stores
     u8 pad_4[0x2];
-    s16 unk_6;  // 1 loads, 0 stores
+    s16 car_index;  // 1 loads, 0 stores
     u8 pad_8[0x14];
-    f32 unk_1C;
+    f32 pos_x;
     u8 pad_20[0x38];
-    f32 unk_58;
+    f32 pers;
     u8 pad_5C[0x4];
-    f32 unk_60;
+    f32 asp;
     u8 pad_64[0x48];
-    u32 unk_AC;  // 0 loads, 2 stores
-    u32 unk_B0;  // 1 loads, 3 stores
+    u32 shake_active;  // 0 loads, 2 stores
+    u32 shake_timer;  // 1 loads, 3 stores
     u8 pad_B4[0xC];
-    f32 unk_C0;  // 0 loads, 1 stores
-    f32 unk_C4;  // 0 loads, 1 stores
-    f32 unk_C8;  // 0 loads, 1 stores
-    f32 unk_CC;  // 1 loads, 2 stores
-    f32 unk_D0;  // 1 loads, 2 stores
-    f32 unk_D4;  // 1 loads, 2 stores
+    f32 shake_offset_x;  // 0 loads, 1 stores
+    f32 shake_offset_y;  // 0 loads, 1 stores
+    f32 shake_offset_z;  // 0 loads, 1 stores
+    f32 shake_vel_x;  // 1 loads, 2 stores
+    f32 shake_vel_y;  // 1 loads, 2 stores
+    f32 shake_vel_z;  // 1 loads, 2 stores
     u8 pad_D8[0xC];
-    f32 unk_E4;  // 0 loads, 2 stores
-    f32 unk_E8;  // 0 loads, 2 stores
-    f32 unk_EC;  // 0 loads, 2 stores
+    f32 shake_intr_offset_x;  // 0 loads, 2 stores
+    f32 shake_intr_offset_y;  // 0 loads, 2 stores
+    f32 shake_intr_offset_z;  // 0 loads, 2 stores
     u8 pad_F0[0xC];
-    f32 unk_FC;
+    f32 cam_old_mtx;
     u8 pad_100[0x2C];
-    f32 unk_12C;
+    f32 cam_mtx;
     u8 pad_130[0x2C];
-    u8 unk_15C[0xA0];
+    u8 frustum[0xA0];
 } LiveCamera;
 extern LiveCamera *live_camera;
 
-// lbl_1_bss_10D8: .bss size 0x70, 5 refs from camera.c
+// free_camera_keys: .bss size 0x70, 5 refs from camera.c
 typedef struct {
-    u32 unk_0;  // 0 loads, 1 stores
-    f32 unk_4;  // 3 loads, 1 stores
-    f32 unk_8;  // 3 loads, 1 stores
-    f32 unk_C;  // 3 loads, 1 stores
-    f32 unk_10;  // 3 loads, 1 stores
-    f32 unk_14;  // 3 loads, 1 stores
-    f32 unk_18;  // 3 loads, 1 stores
-    f32 unk_1C;  // 3 loads, 1 stores
-    s16 unk_20;  // 3 loads, 1 stores
+    u32 a_flags;  // 0 loads, 1 stores
+    f32 a_pos_x;  // 3 loads, 1 stores
+    f32 a_pos_y;  // 3 loads, 1 stores
+    f32 a_pos_z;  // 3 loads, 1 stores
+    f32 a_at_x;  // 3 loads, 1 stores
+    f32 a_at_y;  // 3 loads, 1 stores
+    f32 a_at_z;  // 3 loads, 1 stores
+    f32 a_pers;  // 3 loads, 1 stores
+    s16 a_roll;  // 3 loads, 1 stores
     u8 pad_22[0x6];
-    f32 unk_28;  // 2 loads, 0 stores
-    f32 unk_2C;  // 2 loads, 0 stores
-    f32 unk_30;  // 2 loads, 0 stores
-    f32 unk_34;  // 1 loads, 0 stores
-    f32 unk_38;  // 1 loads, 0 stores
-    f32 unk_3C;  // 1 loads, 0 stores
-    f32 unk_40;  // 1 loads, 0 stores
-    s16 unk_44;  // 1 loads, 0 stores
+    f32 b_pos_x;  // 2 loads, 0 stores
+    f32 b_pos_y;  // 2 loads, 0 stores
+    f32 b_pos_z;  // 2 loads, 0 stores
+    f32 b_at_x;  // 1 loads, 0 stores
+    f32 b_at_y;  // 1 loads, 0 stores
+    f32 b_at_z;  // 1 loads, 0 stores
+    f32 b_pers;  // 1 loads, 0 stores
+    s16 b_roll;  // 1 loads, 0 stores
     u8 pad_46[0x2A];
 } CameraParameters;
-extern CameraParameters lbl_1_bss_10D8;
+extern CameraParameters free_camera_keys;
 
-// camera_flag_1: .bss size 0x1, 3 refs from camera.c
-extern u8 camera_flag_1;
+// free_camera_control_enabled: .bss size 0x1, 3 refs from camera.c
+extern u8 free_camera_control_enabled;
 
-// camera_transition_count: .bss size 0x8, 3 refs from camera.c
-extern s16 camera_transition_count;
+// camera_goal_move_count: .bss size 0x8, 3 refs from camera.c
+extern s16 camera_goal_move_count;
 
-// lbl_1_bss_D58: .bss size 0x18, 3 refs from camera.c
-extern GamePad lbl_1_bss_D58;
+// pad_any_buttons: .bss size 0x18, 3 refs from camera.c
+extern GamePad pad_any_buttons;
 
-// lbl_1_data_4068: .data size 0x1, 3 refs from camera.c (own data block)
-extern u16 lbl_1_data_4068;
+// free_camera_line_pitch: .data size 0x1, 3 refs from camera.c (own data block)
+extern u16 free_camera_line_pitch;
 
 #include "game/sound_slot.h"
 
-// camera_flag_0: .bss size 0x1, 2 refs from camera.c
-extern u8 camera_flag_0;
+// free_camera_marker_visible: .bss size 0x1, 2 refs from camera.c
+extern u8 free_camera_marker_visible;
 
-// lbl_1_data_4198: .data size 0x220, 2 refs from camera.c (own data block)
-extern u8 lbl_1_data_4198[0x220];
+// camera_goal_move_presets_mode_14: .data size 0x498, 2 refs from camera.c (own data block)
+extern TransitionPreset camera_goal_move_presets_mode_14[14];
 
-// lbl_1_data_3BD0: .data size 0x498, 2 refs from camera.c (own data block)
-extern TransitionPreset lbl_1_data_3BD0[14];
+// camera_goal_move_presets: .data size 0x1A4, 2 refs from camera.c (own data block)
+extern TransitionPreset camera_goal_move_presets[5];
 
-// lbl_1_data_3A2C: .data size 0x1A4, 2 refs from camera.c (own data block)
-extern TransitionPreset lbl_1_data_3A2C[5];
+// pad_axes: .bss size 0x40, 2 refs from camera.c
+extern PadPortAxes pad_axes[4];
 
-// lbl_1_data_3654: .data size 0x23, 2 refs from camera.c (own data block)
-extern u8 lbl_1_data_3654[0x23];
-
-// lbl_1_data_35B0: .data size 0x18, 2 refs from camera.c (own data block)
+// camera_car_sound_gains: .data size 0x20, 1 refs from camera.c (own data block)
 typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u8 pad_4[0x14];
-} Obj_1_data_35B0;
-extern Obj_1_data_35B0 lbl_1_data_35B0;
-
-// lbl_1_bss_A48: .bss size 0x40, 2 refs from camera.c
-extern PadPortAxes lbl_1_bss_A48[4];
-
-// lbl_1_data_35C8: .data size 0x20, 1 refs from camera.c (own data block)
-typedef struct {
-    f32 unk_0;  // 1 loads, 0 stores
+    f32 gain;  // 1 loads, 0 stores
     u8 pad_4[0x1C];
-} Obj_1_data_35C8;
-extern f32 lbl_1_data_35C8[8];
+} CameraCarSoundGains;
+extern f32 camera_car_sound_gains[8];
 
-// jumptable_1_data_33EC: .data size 0x30, 1 refs from camera.c (own data block)
-extern u8 jumptable_1_data_33EC[0x30];
+// camera_view_preset_offsets: .data size 0x2CC, 1 refs from camera.c (own data block)
+extern CameraViewSet camera_view_preset_offsets[6];
 
-// lbl_1_data_33CC: .data size 0xF, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_33CC[0xF];
+// camera_unused_ascending_bytes: .data size 0xC, 1 refs from camera.c (own data block)
+extern u8 camera_unused_ascending_bytes[0xC];
 
-// lbl_1_data_33DC: .data size 0xF, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_33DC[0xF];
-
-// lbl_1_data_406C: .data size 0x5B, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_406C[0x5B];
-
-// lbl_1_data_40C8: .data size 0x60, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_40C8[0x60];
-
-// lbl_1_data_36EC: .data size 0x2CC, 1 refs from camera.c (own data block)
-extern CameraViewSet lbl_1_data_36EC[6];
-
-// lbl_1_data_4128: .data size 0x1C, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_4128[0x1C];
-
-// jumptable_1_data_341C: .data size 0x30, 1 refs from camera.c (own data block)
-extern u8 jumptable_1_data_341C[0x30];
-
-// lbl_1_data_3630: .data size 0x24, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_3630[0x24];
-
-// lbl_1_data_4144: .data size 0x53, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_4144[0x53];
-
-// lbl_1_data_360C: .data size 0x23, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_360C[0x23];
-
-// lbl_1_data_3678: .data size 0xC, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_3678[0xC];
-
-// jumptable_1_data_39B8: .data size 0x1C, 1 refs from camera.c (own data block)
-extern u8 jumptable_1_data_39B8[0x1C];
-
-// lbl_1_data_35E8: .data size 0x13, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_35E8[0x13];
-
-// lbl_1_data_35FC: .data size 0xE, 1 refs from camera.c (own data block)
-extern u8 lbl_1_data_35FC[0xE];
-
-// jumptable_1_data_3584: .data size 0x2C, 1 refs from camera.c (own data block)
-extern u8 jumptable_1_data_3584[0x2C];
-
-// jumptable_1_data_3558: .data size 0x2C, 1 refs from camera.c (own data block)
-extern u8 jumptable_1_data_3558[0x2C];
 
 /* The getter returns the zero-extended flag in the word-sized ABI. */
-BOOL camera_are_flags_enabled(void);
+BOOL free_camera_is_control_enabled(void);
 
 #endif  // REL_MAIN_REL_CAMERA_H

@@ -3,6 +3,6 @@
 
 /* Object-placement draw submission helper defined in rel/main_rel/objput.c. */
 
-void fn_1_556B8(void *obj);
+void objput_draw_model_immediate(void *obj);
 
 #endif

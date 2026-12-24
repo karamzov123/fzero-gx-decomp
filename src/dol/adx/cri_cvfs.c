@@ -171,20 +171,14 @@ static const char add_device_bad_factory[36] =
 static const char add_device_failed[36] =
     "cvFsAddDev #3:failed added a device";
 
-static CvFsErrorCallback lbl_80187430 = NULL;
-static void* lbl_80187434 = NULL;
-int lbl_80187438 = 0;
-static char lbl_8018743C[297];
-static char lbl_80187568[9];
-static CvFsDevice lbl_80187574[32];
-static CvFsObject lbl_80187774[40];
-#define cvfs_errfn lbl_80187430
-#define cvfs_errobj lbl_80187434
-#define cvfs_init_cnt lbl_80187438
-#define add_dev_tmp lbl_8018743C
-#define cvfs_defdev lbl_80187568
-#define cvfs_tbl lbl_80187574
-#define cvfs_obj lbl_80187774
+static CvFsErrorCallback cvfs_errfn = NULL;
+static void* cvfs_errobj = NULL;
+int cvfs_init_cnt = 0;
+static char cvfs_add_dev_tmp[297];
+static char cvfs_defdev[9];
+static CvFsDevice cvfs_tbl[32];
+static CvFsObject cvfs_obj[40];
+#define add_dev_tmp cvfs_add_dev_tmp
 
 void cvFsCallUsrErrFn(void *object, const char *message, void *handle);
 

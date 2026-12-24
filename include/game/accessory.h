@@ -55,13 +55,13 @@ CHECK_OFFSET(Accessory, nodes, 0x24);
 CHECK_OFFSET(Accessory, rest_vertices, 0x64);
 
 /* accessory.c */
-void fn_1_107900(void);
-void fn_1_107930(Rob *rob);
-void fn_1_107C4C(Rob *rob);
-void fn_1_107C74(Rob *rob);
-void fn_1_107F2C(Rob *rob);
-void fn_1_107F50(Rob *rob);
-void fn_1_107F74(Rob *rob, int flag);
-void fn_1_1088B8(Rob *rob);
+void accessory_init(void);
+void accessory_create_for_rob(Rob *rob);
+void accessory_destroy_for_rob(Rob *rob);
+void accessory_update_for_rob(Rob *rob);
+void accessory_draw_for_rob(Rob *rob);
+void accessory_draw_clip_for_rob(Rob *rob);
+void accessory_draw_for_rob_common(Rob *rob, int flag);
+void accessory_free_for_rob(Rob *rob);
 
 #endif  // GAME_ACCESSORY_H

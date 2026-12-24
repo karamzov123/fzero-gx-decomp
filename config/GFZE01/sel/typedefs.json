@@ -1,5 +1,8 @@
 {
- "lbl_10_bss_1C": {
+ "sel_name_entry_work": {
+  "target": "NameEntryWork"
+ },
+ "sel_car_map": {
   "array": {
    "dims": [
     6,
@@ -8,13 +11,13 @@
    "size": 8
   }
  },
- "lbl_10_bss_3C0": {
+ "sel_custom_car_records": {
   "type": "MachineRecord [9]"
  },
- "lbl_10_bss_493A0": {
+ "sel_custom_car_models": {
   "type": "MachineParts[9]"
  },
- "lbl_10_bss_4EEC0": {
+ "sel_player_custom_car_models": {
   "type": "MachineParts[4]"
  }
 }

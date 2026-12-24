@@ -19,23 +19,23 @@ typedef struct Vec {
     f32 z;
 } Vec;
 
-/* the course of the current scenario (lbl_7_bss_1964) */
-typedef struct StoryCourse {
+/* the course of the current scenario (scenario_race_state) */
+typedef struct StoryRaceState {
     u32 flags;
     u8 pad_4[0x8];
-    u8 unk_C;
-    u8 unk_D;
-} StoryCourse;
+    u8 goal_player_count;
+    u8 active_player_count;
+} StoryRaceState;
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
     u16 type;
     u16 opcode;
-    intptr_t unk_4;
-    intptr_t unk_8;
-    s32 unk_C;
-    intptr_t unk_10;
-    f32 unk_14;
+    intptr_t first_operand;
+    intptr_t second_operand;
+    s32 third_operand;
+    intptr_t fourth_operand;
+    f32 float_operand;
 } StoryTrigger;
 
 /* scenario state passed in by story_mode.c: 0x200 bytes of trigger flags, then counters */
@@ -45,7 +45,7 @@ typedef struct StoryContext {
     s32 counters[8];
     u32 flags240;
     u32 flags244;
-    s16 unk_248;
+    s16 difficulty;
 } StoryContext;
 
 
@@ -54,16 +54,16 @@ typedef struct StoryVehicle {
     u8 pad_4[0x78];
     Vec pos;
     u8 pad_88[0xF4];
-    f32 unk_17C;
+    f32 speed;
     u8 pad_180[4];
-    f32 unk_184;
+    f32 energy;
     u8 pad_188[0x2FA];
-    u8 unk_482;
+    u8 destroy_count;
 } StoryVehicle;
 
 typedef struct StoryEventObject {
     u8 pad_0[0xE];
-    s16 unk_E;
+    s16 placed_object_index;
     u8 pad_10[0x44];
     Vec pos;
     u8 pad_60[0xD8];
@@ -72,37 +72,37 @@ typedef struct StoryEventObject {
 
 typedef struct StoryTime {
     u8 pad_0[0x1EC];
-    u8 minutes;
-    u8 seconds;
-    u16 milliseconds;
+    u8 race_min;
+    u8 race_sec;
+    u16 race_ms;
 } StoryTime;
 
 typedef struct StoryPlayer {
     u8 pad_0[0x115];
-    u8 unk_115;
+    u8 rank;
     u8 pad_116[2];
-    s32 unk_118;
+    s32 lap;
 } StoryPlayer;
 
 
 typedef struct StoryPlayerList {
     u8 pad_0[0x2C];
-    StoryPlayer *unk_2C[4];
+    StoryPlayer *records[4];
 } StoryPlayerList;
 
 
 
-extern s16 fn_1_3F0C8(void);
-extern u8 fn_1_86810(int);
-extern StoryVehicle *fn_1_86254(int);
-extern StoryTime *fn_1_8627C(s32);
-extern s16 fn_1_E5568(s16);
-extern StoryEventObject *fn_1_E54A8(s16, s16);
-extern u32 fn_1_E57C4(void *);
-extern s16 fn_1_E5430(s16);
-extern s32 fn_1_8C66C(u32);
-extern f32 fn_1_8C6A0(u32);
-extern u32 fn_1_F1B94(void);
+extern s16 game_get_submode(void);
+extern u8 car_get_rank(int);
+extern StoryVehicle *car_get_body(int);
+extern StoryTime *car_get_progress(s32);
+extern s16 phys_count_remaining_objs(s16);
+extern StoryEventObject *phys_get_obj(s16, s16);
+extern u32 phys_get_obj_hit_car_mask(void *);
+extern s16 phys_get_obj_count(s16);
+extern s32 car_get_sect(u32);
+extern f32 car_get_sect_ratio(u32);
+extern u32 ghost_get_result(void);
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
@@ -113,83 +113,83 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 typedef struct { f32 x,y,z; } ActionVec;
 typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
 typedef struct {
-    u32 flags; s16 field4; s16 field6; f32 field8,fieldc,field10,field14;
-    u8 pad18[0x7c]; ActionVec field94,fielda0; u8 padac[0xd0];
-    f32 field17c; f32 field180; f32 field184; u8 pad188[0x98];
-    f32 field220,field224,field228,field22c; u8 pad230[0xc]; f32 field23c;
-    u8 pad240[0x244]; CarControl *field484; u8 pad488[0x14]; void *field49c;
-    u8 pad4a0[0x13a]; u16 field5da;
+    u32 flags; s16 index; s16 kind; f32 mass,grip_limit,grip_factor,steer_torque;
+    u8 pad18[0x7c]; ActionVec momentum,angular_momentum; u8 padac[0xd0];
+    f32 speed; f32 air_pitch; f32 energy; u8 pad188[0x98];
+    f32 accel_power,engine_speed,boost_thrust,top_speed_factor; u8 pad230[0xc]; f32 engine_speed_loss;
+    u8 pad240[0x244]; CarControl *cpu_driver; u8 pad488[0x14]; void *progress;
+    u8 pad4a0[0x13a]; u16 max_energy;
 } ActionCar;
 typedef struct { u8 pad[0x390]; u32 flags390; } Racer;
 
-extern int fn_1_4CAC(void);
-extern int fn_1_40F44(void);
-extern void fn_1_3ED8C(void *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
-extern void fn_1_3F4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5);
-extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
-extern void fn_1_3EA90(u8 count, u8 *name_src, u8 *code_src, u32 *value_src);
-extern void fn_1_86194(f32);
-extern int fn_1_24F10(void *,f32);
-extern void *fn_1_868C0(s8);
-extern void fn_1_8E448(void *,u32);
-extern u32 fn_1_864E8(int);
-extern void fn_1_85F90(void *, f32, f32, f32, f32, int);
-extern void fn_1_8B880(void);
-extern s32 fn_1_214C4(f32 *, s32, f32);
-extern void fn_1_17920(s32, f32, void *);
-extern u8 *fn_1_14F04(void);
-extern void fn_1_207DC(void *,f32,void *);
-extern void fn_1_25004(void *);
-extern void fn_1_8D988(void);
-extern void fn_1_8DAB4(void);
-extern void camera_set_entry_field_0xa8(u8,s16);
-extern s32 fn_1_3F1AC(void);
+extern int fade_is_fade_in(void);
+extern int game_is_restart_pending(void);
+extern void game_init_race_state(void *setup, u8 first_operand, u8 time_limit_laps, u8 course, u8 show_rank_tags, u8 racers, u32 flags);
+extern void game_set_time_limits(s32 context, s32 trigger, s32 gate1_seconds, s32 gate2_seconds, s32 gate3_seconds, u8 decrease_seconds);
+extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
+extern void game_set_rival_cars(u8 count, u8 *name_src, u8 *code_src, u32 *value_src);
+extern void car_place_on_start_grid_at_speed(f32);
+extern int car_phys_take_damage(void *,f32);
+extern void *car_get_data(s8);
+extern void car_set_override_color(void *,u32);
+extern u32 car_get_flags(int);
+extern void car_place_on_course(void *, f32, f32, f32, f32, int);
+extern void car_init_ranking_without_race(void);
+extern s32 coli_find_sect_at_distance(f32 *, s32, f32);
+extern void coli_calc_road_frames(s32, f32, void *);
+extern u8 *coli_get_state(void);
+extern void coli_get_road_point(void *,f32,void *);
+extern void car_phys_crash(void *);
+extern void car_set_all_cpu_control(void);
+extern void car_restore_all_player_control(void);
+extern void camera_set_view_state(u8,s16);
+extern s32 game_is_pause_flag_set(void);
 extern void sound_bgm_play(void *, u8);
-extern u32 lbl_1_bss_6F23C;
+extern u32 sound_pending_flags;
 #include "game/story_progress.h"
-// lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
+// sound_streams: .bss size 0x708, 6 refs from game.c (its first word is used here)
 #include "game/sound_streams.h"
 
 #if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
 
-u8 lbl_7_bss_1960 = 0;
+u8 scenario_fade_slot = 0;
 #endif
-StoryCourse *lbl_7_bss_1964 = NULL;
-u8 lbl_7_bss_1968 = 0;
-u32 lbl_7_bss_196C = 0;
+StoryRaceState *scenario_race_state = NULL;
+u8 scenario_time_limit = 0;
+u32 scenario_stopped_timers = 0;
 /* screen fade: color, state (0 is off), alpha and alpha step; Japan has a single black one */
 #if VERSION == VERSION_JPN
-u8 lbl_7_bss_1978;
-f32 lbl_7_bss_197C;
-f32 lbl_7_bss_1984;
+u8 scenario_fade_modes;
+f32 scenario_fade_alphas;
+f32 scenario_fade_speeds;
 #else
-GXColor lbl_7_bss_1970[2];
-u8 lbl_7_bss_1978[2];
-f32 lbl_7_bss_197C[2];
-f32 lbl_7_bss_1984[2];
-u8 lbl_7_bss_198C;
+GXColor scenario_fade_colors[2];
+u8 scenario_fade_modes[2];
+f32 scenario_fade_alphas[2];
+f32 scenario_fade_speeds[2];
+u8 scenario_sounds_muted;
 #endif
-StoryTrigger *lbl_7_bss_1990;
-u8 lbl_7_bss_1994;
-u8 lbl_7_bss_1995;
-u8 lbl_7_bss_1996;
-u8 lbl_7_bss_1997;
-u8 lbl_7_bss_1998;
-u8 lbl_7_bss_1999;
-u8 lbl_7_bss_199A;
-u32 lbl_7_bss_199C;
+StoryTrigger *scenario_triggers;
+u8 scenario_player_car;
+u8 scenario_controller_port;
+u8 scenario_course;
+u8 scenario_lap_count;
+u8 scenario_racer_count;
+u8 scenario_next_game_mode;
+u8 scenario_time_extension;
+u32 scenario_race_flags;
 /* slot tables: 4 player slots, 30 object slots */
-u8 lbl_7_bss_19A0[4];
-u8 lbl_7_bss_19A4[4];
-u32 lbl_7_bss_19A8[4];
-u8 lbl_7_bss_19B8[30];
-u8 lbl_7_bss_19D8[30];
-u32 lbl_7_bss_19F8[30];
+u8 scenario_player_cars[4];
+u8 scenario_player_colors[4];
+u32 scenario_player_load_flags[4];
+u8 scenario_rival_cars[30];
+u8 scenario_rival_colors[30];
+u32 scenario_rival_load_flags[30];
 /* Unknown retail object: .bss 0x1A70, 1 bytes. No code or data in any REL refers to it. */
-u8 lbl_7_bss_1A70;
+u8 story_unused_u8;
 
-void Scenario_Init(StoryContext *context, StoryTrigger *triggers, StoryCourse *course) {
+void Scenario_Init(StoryContext *context, StoryTrigger *triggers, StoryRaceState *race) {
 #if VERSION != VERSION_JPN
     GXColor colors[2];
 #endif
@@ -212,23 +212,23 @@ void Scenario_Init(StoryContext *context, StoryTrigger *triggers, StoryCourse *c
             *q = -1;
         }
     }
-    lbl_7_bss_1964 = course;
-    lbl_7_bss_1968 = 0;
-    lbl_7_bss_196C = 0;
+    scenario_race_state = race;
+    scenario_time_limit = 0;
+    scenario_stopped_timers = 0;
 #if VERSION == VERSION_JPN
-    lbl_7_bss_1978 = 0;
-    lbl_7_bss_197C = lbl_7_bss_1984 = 0.0f;
+    scenario_fade_modes = 0;
+    scenario_fade_alphas = scenario_fade_speeds = 0.0f;
 #else
-    lbl_7_bss_1960 = 0;
+    scenario_fade_slot = 0;
     colors[1] = colors[0] = black;
     for (i = 0; i < 2; i++) {
-        lbl_7_bss_1970[i] = colors[i];
-        lbl_7_bss_1978[i] = 0;
-        lbl_7_bss_197C[i] = lbl_7_bss_1984[i] = 0.0f;
+        scenario_fade_colors[i] = colors[i];
+        scenario_fade_modes[i] = 0;
+        scenario_fade_alphas[i] = scenario_fade_speeds[i] = 0.0f;
     }
-    lbl_7_bss_198C = 0;
+    scenario_sounds_muted = 0;
 #endif
-    lbl_7_bss_1990 = triggers;
+    scenario_triggers = triggers;
 }
 
 static inline f32 clamp01(f32 x) {
@@ -251,10 +251,10 @@ void Scenario_Main(StoryContext *context) {
     u8 k;
 #endif
 
-    t = lbl_7_bss_1990;
+    t = scenario_triggers;
     timer = context->timers;
     for (i = 0; i < 8; i++, timer++) {
-        if (!PPC_RLWNM(lbl_7_bss_196C, (i + 1) & 31, 31, 31) && *timer >= 0) {
+        if (!PPC_RLWNM(scenario_stopped_timers, (i + 1) & 31, 31, 31) && *timer >= 0) {
             (*timer)--;
         }
     }
@@ -308,15 +308,15 @@ void Scenario_Main(StoryContext *context) {
         }
     }
 #if VERSION == VERSION_JPN
-    if (lbl_7_bss_1978) {
-        lbl_7_bss_197C += lbl_7_bss_1984;
-        lbl_7_bss_197C = clamp01(lbl_7_bss_197C);
+    if (scenario_fade_modes) {
+        scenario_fade_alphas += scenario_fade_speeds;
+        scenario_fade_alphas = clamp01(scenario_fade_alphas);
     }
 #else
     for (k = 0; k < 2; k++) {
-        if (lbl_7_bss_1978[k]) {
-            lbl_7_bss_197C[k] += lbl_7_bss_1984[k];
-            lbl_7_bss_197C[k] = clamp01(lbl_7_bss_197C[k]);
+        if (scenario_fade_modes[k]) {
+            scenario_fade_alphas[k] += scenario_fade_speeds[k];
+            scenario_fade_alphas[k] = clamp01(scenario_fade_alphas[k]);
         }
     }
 #endif
@@ -326,20 +326,20 @@ void Scenario_Main(StoryContext *context) {
 void Scenario_Disp(void) {
     FontDrawPacket packet;
 
-    if (lbl_7_bss_1978 != 0) {
+    if (scenario_fade_modes != 0) {
         static const GXColor black = {0, 0, 0, 0};
 
-        packet = lbl_1_rodata_26F8;
+        packet = sprite_default_packet;
         packet.image = 18;
         packet.x = 0.0f;
         packet.y = 0.0f;
         packet.z = 300.0f;
         packet.flags = 5;
-        packet.scale_x *= 640.0f / fn_1_48690(18);
-        packet.scale_y *= 480.0f / fn_1_48690(18);
+        packet.scale_x *= 640.0f / bitmap_get_image_width(18);
+        packet.scale_y *= 480.0f / bitmap_get_image_width(18);
         packet.color = black;
-        packet.alpha = lbl_7_bss_197C;
-        fn_1_4F734(&packet);
+        packet.alpha = scenario_fade_alphas;
+        SprToBuf(&packet);
     }
 }
 #else
@@ -348,18 +348,18 @@ void Scenario_Disp(void) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        if (lbl_7_bss_1978[i] != 0) {
-            packet = lbl_1_rodata_26F8;
+        if (scenario_fade_modes[i] != 0) {
+            packet = sprite_default_packet;
             packet.image = 18;
             packet.x = 0.0f;
             packet.y = 0.0f;
             packet.z = 300.0f - i;
             packet.flags = 5;
-            packet.scale_x *= 640.0f / fn_1_48690(18);
-            packet.scale_y *= 480.0f / fn_1_48690(18);
-            packet.color = lbl_7_bss_1970[i];
-            packet.alpha = lbl_7_bss_197C[i];
-            fn_1_4F734(&packet);
+            packet.scale_x *= 640.0f / bitmap_get_image_width(18);
+            packet.scale_y *= 480.0f / bitmap_get_image_width(18);
+            packet.color = scenario_fade_colors[i];
+            packet.alpha = scenario_fade_alphas[i];
+            SprToBuf(&packet);
         }
     }
 }
@@ -379,55 +379,55 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
-    u16 v0;
-    s32 v1;
+s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
+    u16 opcode;
+    s32 result;
     StoryTrigger *trigger;
-    trigger = arg1;
-    v0 = arg1->opcode;
-    v1 = 0;
-    switch (v0) {
+    trigger = trigger_arg;
+    opcode = trigger_arg->opcode;
+    result = 0;
+    switch (opcode) {
     case 0: {
-        u32 *flags = (u32 *)trigger->unk_4;
+        u32 *flags = (u32 *)trigger->first_operand;
         s32 truth;
         switch ((intptr_t)flags) {
         case 0: flags = &context->flags244; break;
         case 1: flags = &context->flags240; break;
         }
         if (flags == (void *)-1) {
-            v1 = 1;
+            result = 1;
             break;
         }
-        truth = (s32)trigger->unk_8;
-        if (*flags & trigger->unk_C) v1 = truth;
-        else v1 = !truth;
+        truth = (s32)trigger->second_operand;
+        if (*flags & trigger->third_operand) result = truth;
+        else result = !truth;
         break;
     }
     case 1:
-        v1 = Scenario_CompareS32((s32)trigger->unk_8, context->counters[trigger->unk_4], trigger->unk_C);
+        result = Scenario_CompareS32((s32)trigger->second_operand, context->counters[trigger->first_operand], trigger->third_operand);
         break;
     case 6:
-        if (lbl_7_bss_1964->unk_D == 0) v1 = 1;
+        if (scenario_race_state->active_player_count == 0) result = 1;
         break;
     case 2:
-        if (fn_1_3F0C8() == 0x29) v1 = 1;
+        if (game_get_submode() == 0x29) result = 1;
         break;
     case 3:
-        if (lbl_7_bss_1964->unk_C != 0) v1 = 1;
+        if (scenario_race_state->goal_player_count != 0) result = 1;
         break;
     case 4: {
-        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)lbl_7_bss_1964 + fn_1_86810(lbl_7_bss_1994) * 4);
-        if (slot->unk_2C[0]->unk_115 == 0) v1 = 1;
+        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)scenario_race_state + car_get_rank(scenario_player_car) * 4);
+        if (slot->records[0]->rank == 0) result = 1;
         break;
     }
     case 5: {
-        s32 value = (s32)trigger->unk_8;
-        switch (trigger->unk_4) {
+        s32 value = (s32)trigger->second_operand;
+        switch (trigger->first_operand) {
         case 0:
-            if (fn_1_86254(value)->flags & 0x80) v1 = 1;
+            if (car_get_body(value)->flags & 0x80) result = 1;
             break;
         case 1:
-            if (fn_1_86254(lbl_7_bss_1994)->unk_482 >= value) v1 = 1;
+            if (car_get_body(scenario_player_car)->destroy_count >= value) result = 1;
             break;
         default:
             OSReport("Trigger Error\n");
@@ -436,18 +436,18 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 7: {
-        s32 kind = (s32)trigger->unk_4;
-        s32 op = (s32)trigger->unk_8;
-        s32 value = trigger->unk_C;
+        s32 kind = (s32)trigger->first_operand;
+        s32 op = (s32)trigger->second_operand;
+        s32 value = trigger->third_operand;
         s32 current;
         if (kind == 8) {
-            StoryTime *time = fn_1_8627C(lbl_7_bss_1994);
-            current = time->seconds * 1000 + time->minutes * 60000 + time->milliseconds;
+            StoryTime *time = car_get_progress(scenario_player_car);
+            current = time->race_sec * 1000 + time->race_min * 60000 + time->race_ms;
             value = value * 1000 / 60;
         } else {
             current = context->timers[kind];
         }
-        v1 = Scenario_CompareS32(op, current, value);
+        result = Scenario_CompareS32(op, current, value);
         break;
     }
     case 8: {
@@ -456,55 +456,55 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         s32 c;
         s32 i;
         f32 radius;
-        a = (s32)trigger->unk_8;
-        b = trigger->unk_C;
-        c = (s32)trigger->unk_10;
-        radius = trigger->unk_14;
-        switch (trigger->unk_4) {
+        a = (s32)trigger->second_operand;
+        b = trigger->third_operand;
+        c = (s32)trigger->fourth_operand;
+        radius = trigger->float_operand;
+        switch (trigger->first_operand) {
         case 0:
-            v1 = Scenario_CompareS32(b, fn_1_E5568(a), c);
+            result = Scenario_CompareS32(b, phys_count_remaining_objs(a), c);
             break;
         case 1:
             if (b == -1) {
                 b = (32 - c) & 31;
-                for (i = 0; i < fn_1_E5430(a); i++) {
-                    if (PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, i)), b, 31, 31)) {
-                        v1 = 1;
+                for (i = 0; i < phys_get_obj_count(a); i++) {
+                    if (PPC_RLWNM(phys_get_obj_hit_car_mask(phys_get_obj(a, i)), b, 31, 31)) {
+                        result = 1;
                         break;
                     }
                 }
             } else {
-                v1 = PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, b)), (32 - c) & 31, 31, 31) ? 1 : 0;
+                result = PPC_RLWNM(phys_get_obj_hit_car_mask(phys_get_obj(a, b)), (32 - c) & 31, 31, 31) ? 1 : 0;
             }
             break;
         case 2:
             if (b == -1) {
-                for (i = 0; i < fn_1_E5430(a); i++) {
-                    u32 flags = fn_1_E57C4(fn_1_E54A8(a, i));
+                for (i = 0; i < phys_get_obj_count(a); i++) {
+                    u32 flags = phys_get_obj_hit_car_mask(phys_get_obj(a, i));
                     if (flags & c) {
-                        v1 = 1;
+                        result = 1;
                         break;
                     }
                 }
             } else {
-                u32 flags = fn_1_E57C4(fn_1_E54A8(a, b));
-                v1 = (flags & c) != 0;
+                u32 flags = phys_get_obj_hit_car_mask(phys_get_obj(a, b));
+                result = (flags & c) != 0;
             }
             break;
         case 3: {
-            u64 flags = fn_1_E54A8(a, b)->flags;
-            if (flags & (s64)c) v1 = 1;
+            u64 flags = phys_get_obj(a, b)->flags;
+            if (flags & (s64)c) result = 1;
             break;
         }
         case 4: {
-            u64 flags = fn_1_E54A8(a, b)->flags;
-            if (flags & ((s64)c << 32)) v1 = 1;
+            u64 flags = phys_get_obj(a, b)->flags;
+            if (flags & ((s64)c << 32)) result = 1;
             break;
         }
         case 5: {
-            StoryEventObject *object = fn_1_E54A8(a, b);
-            StoryVehicle *vehicle = fn_1_86254(c);
-            v1 = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
+            StoryEventObject *object = phys_get_obj(a, b);
+            StoryVehicle *vehicle = car_get_body(c);
+            result = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
             break;
         }
         default:
@@ -514,21 +514,21 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 9: {
-        s32 op = (s32)trigger->unk_8;
-        f32 value = trigger->unk_14;
-        StoryVehicle *vehicle = fn_1_86254((s32)trigger->unk_4);
-        v1 = Scenario_CompareF32(op, vehicle->unk_17C, value);
+        s32 op = (s32)trigger->second_operand;
+        f32 value = trigger->float_operand;
+        StoryVehicle *vehicle = car_get_body((s32)trigger->first_operand);
+        result = Scenario_CompareF32(op, vehicle->speed, value);
         break;
     }
     case 10: {
-        s32 id = (s32)trigger->unk_4;
-        Vec *pos = (Vec *)trigger->unk_8;
-        s32 op = trigger->unk_C;
-        f32 radius = trigger->unk_14;
+        s32 id = (s32)trigger->first_operand;
+        Vec *pos = (Vec *)trigger->second_operand;
+        s32 op = trigger->third_operand;
+        f32 radius = trigger->float_operand;
         StoryVehicle *vehicle;
-        if ((intptr_t)pos == 0) pos = &fn_1_86254(lbl_7_bss_1994)->pos;
-        vehicle = fn_1_86254(id);
-        v1 = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
+        if ((intptr_t)pos == 0) pos = &car_get_body(scenario_player_car)->pos;
+        vehicle = car_get_body(id);
+        result = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
         break;
     }
     case 11: {
@@ -536,20 +536,20 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         s32 op;
         s32 other;
         f32 value;
-        id = (u32)trigger->unk_4;
-        op = trigger->unk_C;
-        value = trigger->unk_14;
-        switch (trigger->unk_8) {
+        id = (u32)trigger->first_operand;
+        op = trigger->third_operand;
+        value = trigger->float_operand;
+        switch (trigger->second_operand) {
         case 0:
-            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), (s32)trigger->unk_10);
+            result = Scenario_CompareS32(op, car_get_sect(id), (s32)trigger->fourth_operand);
             break;
         case 1:
-            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), *(s32 *)trigger->unk_10);
+            result = Scenario_CompareS32(op, car_get_sect(id), *(s32 *)trigger->fourth_operand);
             break;
         case 2:
-            other = (s32)trigger->unk_10;
-            if (other == fn_1_8C66C(id)) {
-                v1 = Scenario_CompareF32(op, fn_1_8C6A0(id), value);
+            other = (s32)trigger->fourth_operand;
+            if (other == car_get_sect(id)) {
+                result = Scenario_CompareF32(op, car_get_sect_ratio(id), value);
             }
             break;
         default:
@@ -565,63 +565,63 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         f32 value;
         f32 current;
         StoryVehicle *vehicle;
-        id = (s32)trigger->unk_4;
-        kind = (s32)trigger->unk_8;
-        op = trigger->unk_C;
-        value = trigger->unk_14;
-        vehicle = fn_1_86254(id);
+        id = (s32)trigger->first_operand;
+        kind = (s32)trigger->second_operand;
+        op = trigger->third_operand;
+        value = trigger->float_operand;
+        vehicle = car_get_body(id);
         switch (kind) {
-        case 0: current = vehicle->unk_184; break;
-        case 1: current = fn_1_86810(id); break;
+        case 0: current = vehicle->energy; break;
+        case 1: current = car_get_rank(id); break;
         default: OSReport("Trigger Error\n"); break;
         }
-        v1 = Scenario_CompareF32(op, current, value);
+        result = Scenario_CompareF32(op, current, value);
         break;
     }
     case 13: {
-        s32 truth = (s32)trigger->unk_8;
-        s32 mask = trigger->unk_C;
-        u32 flags = fn_1_86254((s32)trigger->unk_4)->flags;
-        if (flags & mask) v1 = truth;
-        else v1 = !truth;
+        s32 truth = (s32)trigger->second_operand;
+        s32 mask = trigger->third_operand;
+        u32 flags = car_get_body((s32)trigger->first_operand)->flags;
+        if (flags & mask) result = truth;
+        else result = !truth;
         break;
     }
     case 14:
-        switch (trigger->unk_4) {
+        switch (trigger->first_operand) {
         case 0: {
-            v1 = (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 8) | PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 9)) ? 1 : 0;
+            result = (PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 8) | PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 9)) ? 1 : 0;
             break;
         }
         case 1: {
-            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 8);
-            v1 = pressed;
+            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 8);
+            result = pressed;
             break;
         }
         case 2: {
-            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 9);
-            v1 = pressed;
+            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 9);
+            result = pressed;
             break;
         }
         }
         break;
     case 15: {
-        s32 op = (s32)trigger->unk_8;
-        s32 value = trigger->unk_C;
-        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)lbl_7_bss_1964 + fn_1_86810((s32)trigger->unk_4) * 4);
-        StoryPlayer *player = slot->unk_2C[0];
-        v1 = Scenario_CompareS32(op, player->unk_118, value);
+        s32 op = (s32)trigger->second_operand;
+        s32 value = trigger->third_operand;
+        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)scenario_race_state + car_get_rank((s32)trigger->first_operand) * 4);
+        StoryPlayer *player = slot->records[0];
+        result = Scenario_CompareS32(op, player->lap, value);
         break;
     }
     case 16:
-        v1 = Scenario_CompareS32((s32)trigger->unk_4, context->unk_248, (s32)trigger->unk_8);
+        result = Scenario_CompareS32((s32)trigger->first_operand, context->difficulty, (s32)trigger->second_operand);
         break;
     case 17: {
-        s32 id = (s32)trigger->unk_4;
-        v1 = (fn_1_F1B94() == id) ? 1 : 0;
+        s32 id = (s32)trigger->first_operand;
+        result = (ghost_get_result() == id) ? 1 : 0;
         break;
     }
     }
-    return v1;
+    return result;
 }
 
 
@@ -707,15 +707,15 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b) {
     return result;
 }
 
-static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 x,u32 y,u32 flags) {
-    a[slot]=x;
-    b[slot]=y;
+static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 car,u32 color,u32 flags) {
+    a[slot]=car;
+    b[slot]=color;
     c[slot]=flags;
 }
 static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
     obj->flags &= ~(((u64)high << 32) | low);
 }
-void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
+void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
     s32 i;
     s32 j;
     s32 end;
@@ -725,29 +725,29 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
     s32 value;
     s32 extra;
 #if VERSION != VERSION_JPN
-    if ((fn_1_4C10()!=0 && fn_1_4CAC()==0) || fn_1_40F44()!=0)
-        lbl_7_bss_198C=1;
+    if ((fade_is_active()!=0 && fade_is_fade_in()==0) || game_is_restart_pending()!=0)
+        scenario_sounds_muted=1;
 #endif
-    switch (arg1->opcode) {
+    switch (trigger->opcode) {
     case 0:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
         switch(op) {
         case 0:
-            if(index<8) arg0->timers[index]=value;
-            else if(index==9) for(i=0;i<8;i++) arg0->timers[i]=value;
+            if(index<8) context->timers[index]=value;
+            else if(index==9) for(i=0;i<8;i++) context->timers[i]=value;
             break;
         case 1:
-            if(index<8) arg0->timers[index]+=value;
-            else if(index==9) for(i=0;i<8;i++) arg0->timers[i]+=value;
+            if(index<8) context->timers[index]+=value;
+            else if(index==9) for(i=0;i<8;i++) context->timers[i]+=value;
             break;
         case 2:
             if(index<8) {
-                if(value) lbl_7_bss_196C |= 0x80000000U >> index;
-                else lbl_7_bss_196C &= ~(0x80000000U >> index);
+                if(value) scenario_stopped_timers |= 0x80000000U >> index;
+                else scenario_stopped_timers &= ~(0x80000000U >> index);
             } else if(index==9) {
                 for(i=0;i<8;i++) {
-                    if(value) lbl_7_bss_196C |= 0x80000000U >> index;
-                    else lbl_7_bss_196C &= ~(0x80000000U >> index);
+                    if(value) scenario_stopped_timers |= 0x80000000U >> index;
+                    else scenario_stopped_timers &= ~(0x80000000U >> index);
                 }
             }
             break;
@@ -755,141 +755,141 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
         }
         break;
     case 20:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
         switch(op) {
         case 0:
-            if(index<8) arg0->counters[index]=value;
-            else if(index==8) for(i=0;i<8;i++) arg0->counters[i]=value;
+            if(index<8) context->counters[index]=value;
+            else if(index==8) for(i=0;i<8;i++) context->counters[i]=value;
             break;
         case 1:
-            if(index<8) arg0->counters[index]+=value;
-            else if(index==8) for(i=0;i<8;i++) arg0->counters[i]+=value;
+            if(index<8) context->counters[index]+=value;
+            else if(index==8) for(i=0;i<8;i++) context->counters[i]+=value;
             break;
         default: OSReport("Action Error\n"); break;
         }
         break;
     case 1:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
-        case 1: lbl_7_bss_1996=index; break;
-        case 2: lbl_7_bss_1997=index; break;
-        case 3: lbl_7_bss_1998=index; break;
-        case 0: lbl_7_bss_1999=index; break;
-        case 4: lbl_7_bss_1968=index; break;
-        case 5: lbl_7_bss_199A=index; break;
-        case 6: lbl_7_bss_199C=index; break;
+        case 1: scenario_course=index; break;
+        case 2: scenario_lap_count=index; break;
+        case 3: scenario_racer_count=index; break;
+        case 0: scenario_next_game_mode=index; break;
+        case 4: scenario_time_limit=index; break;
+        case 5: scenario_time_extension=index; break;
+        case 6: scenario_race_flags=index; break;
         default: OSReport("Action Error\n"); break;
         }
         break;
     case 2:
-        fn_1_3ED8C(0,lbl_7_bss_1997,1,lbl_7_bss_1996,
-            lbl_7_bss_1999,lbl_7_bss_1998,lbl_7_bss_199C);
-        if(lbl_7_bss_1968)
-            fn_1_3F4B8(lbl_7_bss_1968,lbl_7_bss_199A,0,0,0,0);
+        game_init_race_state(0,scenario_lap_count,1,scenario_course,
+            scenario_next_game_mode,scenario_racer_count,scenario_race_flags);
+        if(scenario_time_limit)
+            game_set_time_limits(scenario_time_limit,scenario_time_extension,0,0,0,0);
         break;
     case 3:
         for(i=0;i<4;i++) {
-            lbl_7_bss_19A0[i]=255;
-            lbl_7_bss_19A4[i]=255;
-            lbl_7_bss_19A8[i]=0;
+            scenario_player_cars[i]=255;
+            scenario_player_colors[i]=255;
+            scenario_player_load_flags[i]=0;
         }
         for(j=0;j<30;j++) {
-            lbl_7_bss_19B8[j]=255;
-            lbl_7_bss_19D8[j]=255;
-            lbl_7_bss_19F8[j]=0;
+            scenario_rival_cars[j]=255;
+            scenario_rival_colors[j]=255;
+            scenario_rival_load_flags[j]=0;
         }
         break;
     case 4:
-        lbl_7_bss_1995=*(u8 *)arg1->unk_4;
+        scenario_controller_port=*(u8 *)trigger->first_operand;
         break;
     case 5: {
         s32 op,index,value;
         u8 *scan;
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand;
         switch(op) {
         case 0:
-            lbl_7_bss_1994=0;
-            set_slot(lbl_7_bss_19A0,lbl_7_bss_19A4,lbl_7_bss_19A8,lbl_7_bss_1995,index,value,0);
+            scenario_player_car=0;
+            set_slot(scenario_player_cars,scenario_player_colors,scenario_player_load_flags,scenario_controller_port,index,value,0);
             break;
         case 1:
-            for(i=0,scan=lbl_7_bss_19B8;i<30 && *scan!=255;scan++,i++) {}
+            for(i=0,scan=scenario_rival_cars;i<30 && *scan!=255;scan++,i++) {}
             if(i==30) OSReport("enemy car set error\n");
-            set_slot(lbl_7_bss_19B8,lbl_7_bss_19D8,lbl_7_bss_19F8,i,index,value,0);
+            set_slot(scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags,i,index,value,0);
             break;
         case 2:
-            lbl_7_bss_1994=0;
-            set_slot(lbl_7_bss_19A0,lbl_7_bss_19A4,lbl_7_bss_19A8,lbl_7_bss_1995,index,value,0x100000);
+            scenario_player_car=0;
+            set_slot(scenario_player_cars,scenario_player_colors,scenario_player_load_flags,scenario_controller_port,index,value,0x100000);
             break;
         case 3:
-            for(i=0,scan=lbl_7_bss_19B8;i<30 && *scan!=255;scan++,i++) {}
+            for(i=0,scan=scenario_rival_cars;i<30 && *scan!=255;scan++,i++) {}
             if(i==30) OSReport("enemy car set error\n");
-            set_slot(lbl_7_bss_19B8,lbl_7_bss_19D8,lbl_7_bss_19F8,i,index,value,0x100000);
+            set_slot(scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags,i,index,value,0x100000);
             break;
         default: OSReport("Action Error\n"); break;
         }
         break;
     }
     case 6:
-        fn_1_3EB78(1,lbl_7_bss_19A0,lbl_7_bss_19A4,lbl_7_bss_19A8);
-        fn_1_3EA90((u8)(lbl_7_bss_1998-1),lbl_7_bss_19B8,lbl_7_bss_19D8,lbl_7_bss_19F8);
+        game_set_player_cars(1,scenario_player_cars,scenario_player_colors,scenario_player_load_flags);
+        game_set_rival_cars((u8)(scenario_racer_count-1),scenario_rival_cars,scenario_rival_colors,scenario_rival_load_flags);
         break;
     case 7: {
         s32 op,index;
         u32 value,extra;
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C; extra=(s32)arg1->unk_10;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand; value=trigger->third_operand; extra=(s32)trigger->fourth_operand;
         switch(op) {
         case 0:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(group,value);
+                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(group,value);
                 obj->flags |= (u32)extra;
             } else {
     s16 k;
-for(k=0;k<fn_1_E5430(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags |= (u32)extra;
+for(k=0;k<phys_get_obj_count(index);k++) {
+                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,k); obj->flags |= (u32)extra;
             }
 }
             break;
         case 1:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(group,value);
+                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(group,value);
                 obj->flags |= (u64)extra << 32;
             } else {
     s16 k;
-for(k=0;k<fn_1_E5430(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags |= (u64)extra << 32;
+for(k=0;k<phys_get_obj_count(index);k++) {
+                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
             }
 }
             break;
         case 2:
             if(value!=-1) {
                 s32 group=(s16)index;
-                clear_object_flags((StoryEventObject *)fn_1_E54A8(group,value),0,extra);
+                clear_object_flags((StoryEventObject *)phys_get_obj(group,value),0,extra);
             }
             else {
                 s16 k;
-                for(k=0;k<fn_1_E5430(index);k++)
-                    clear_object_flags((StoryEventObject *)fn_1_E54A8(index,k),0,extra);
+                for(k=0;k<phys_get_obj_count(index);k++)
+                    clear_object_flags((StoryEventObject *)phys_get_obj(index,k),0,extra);
             }
             break;
         case 3:
             if(value!=-1) {
                 s32 group=(s16)index;
-                clear_object_flags((StoryEventObject *)fn_1_E54A8(group,value),extra,0);
+                clear_object_flags((StoryEventObject *)phys_get_obj(group,value),extra,0);
             }
             else {
                 s16 k;
-                for(k=0;k<fn_1_E5430(index);k++)
-                    clear_object_flags((StoryEventObject *)fn_1_E54A8(index,k),extra,0);
+                for(k=0;k<phys_get_obj_count(index);k++)
+                    clear_object_flags((StoryEventObject *)phys_get_obj(index,k),extra,0);
             }
             break;
         case 4: {
             u32 id=(value<<4)|extra;
             s32 j;
-for(j=0;j<fn_1_E5430(index);j++) {
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,j);
-                if(obj->unk_E==id) clear_object_flags(obj,0,0x2000);
+for(j=0;j<phys_get_obj_count(index);j++) {
+                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,j);
+                if(obj->placed_object_index==id) clear_object_flags(obj,0,0x2000);
             }
             break;
         }
@@ -904,32 +904,32 @@ for(j=0;j<fn_1_E5430(index);j++) {
         s32 end;
         f32 amount;
         f32 base;
-        first=(s32)arg1->unk_4; index=(s32)arg1->unk_8; op=arg1->unk_C; amount=arg1->unk_14;
-        if(first==99) {end=lbl_7_bss_1998-1;first=0;}
-        else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
+        first=(s32)trigger->first_operand; index=(s32)trigger->second_operand; op=trigger->third_operand; amount=trigger->float_operand;
+        if(first==99) {end=scenario_racer_count-1;first=0;}
+        else if(first==98) {end=scenario_racer_count-1;first=1;}
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            ActionCar *car=(ActionCar *)fn_1_86254(i);
-            MachineParameterRecord *spec=&lbl_1_data_28060.entries[car->field6];
+            ActionCar *car=(ActionCar *)car_get_body(i);
+            MachineParameterRecord *spec=&machine_parameters.entries[car->kind];
             switch(index) {
             case 9:
-                if(op==1) {base=100.0f;sp=&car->field5da;fp=&car->field184;}
+                if(op==1) {base=100.0f;sp=&car->max_energy;fp=&car->energy;}
                 else {
-                    base=car->field5da; fp=&car->field184; sp=0;
-                    if(op==2 && car->field184+amount>car->field5da)
-                        amount=car->field5da-car->field184;
+                    base=car->max_energy; fp=&car->energy; sp=0;
+                    if(op==2 && car->energy+amount>car->max_energy)
+                        amount=car->max_energy-car->energy;
                 }
                 break;
-            case 0: base=spec->weight; fp=&car->field8; break;
-            case 1: base=spec->unk_8; fp=&car->field220; break;
-            case 2: base=spec->unk_C; fp=&car->field22c; break;
-            case 3: op=0; fn_1_86194(amount); break;
-            case 4: base=spec->unk_10; fp=&car->fieldc; break;
-            case 5: base=spec->unk_14; fp=&car->field10; break;
-            case 6: op=0; fn_1_24F10(car,amount); break;
-            case 7: base=spec->unk_20; fp=&car->field14; break;
-            case 8: base=spec->unk_40; fp=&car->field23c; break;
+            case 0: base=spec->weight; fp=&car->mass; break;
+            case 1: base=spec->accel_power; fp=&car->accel_power; break;
+            case 2: base=spec->top_speed_factor; fp=&car->top_speed_factor; break;
+            case 3: op=0; car_place_on_start_grid_at_speed(amount); break;
+            case 4: base=spec->grip_limit; fp=&car->grip_limit; break;
+            case 5: base=spec->drift_grip_limit; fp=&car->grip_factor; break;
+            case 6: op=0; car_phys_take_damage(car,amount); break;
+            case 7: base=spec->steer_torque; fp=&car->steer_torque; break;
+            case 8: base=spec->engine_speed_loss; fp=&car->engine_speed_loss; break;
             default: op=0; break;
             }
             if(amount==-10000000.0f) amount=base;
@@ -953,12 +953,12 @@ for(i=first;i<=end;i++) {
     }
     case 9: {
         s32 selector, first, op, value, end;
-        selector=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
-        if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
-        else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
+        selector=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
+        if(selector==99) {end=scenario_racer_count-1;first=0;}
+        else if(selector==98) {end=scenario_racer_count-1;first=1;}
         else {end=selector;first=selector;}
         for(j=first;j<=end;j++) {
-            ActionCar *car=(ActionCar *)fn_1_86254(j);
+            ActionCar *car=(ActionCar *)car_get_body(j);
             switch(op) {
             case 0: car->flags=value; break;
             case 1: car->flags|=0x80000000U>>value; break;
@@ -972,12 +972,12 @@ for(i=first;i<=end;i++) {
     }
     case 10: {
         s32 selector, first, op, value, end;
-        selector=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
-        if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
-        else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
+        selector=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
+        if(selector==99) {end=scenario_racer_count-1;first=0;}
+        else if(selector==98) {end=scenario_racer_count-1;first=1;}
         else {end=selector;first=selector;}
         for(j=first;j<=end;j++) {
-            Racer *racer=(Racer *)fn_1_868C0(j);
+            Racer *racer=(Racer *)car_get_data(j);
             switch(op) {
             case 0: racer->flags390=value; break;
             case 1: racer->flags390|=0x80000000U>>value; break;
@@ -992,61 +992,61 @@ for(i=first;i<=end;i++) {
     case 11: {
         u32 value;
         s32 first, end;
-        first=(s32)arg1->unk_4; value=(u32)arg1->unk_8;
-        if(first==99) {end=lbl_7_bss_1998-1;first=0;}
-        else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
+        first=(s32)trigger->first_operand; value=(u32)trigger->second_operand;
+        if(first==99) {end=scenario_racer_count-1;first=0;}
+        else if(first==98) {end=scenario_racer_count-1;first=1;}
         else end=first;
         for(i=first;i<=end;i++) {
-            void *racer=fn_1_868C0(i);
-            fn_1_8E448(racer,value);
+            void *racer=car_get_data(i);
+            car_set_override_color(racer,value);
         }
         break;
     }
     case 12: {
-        f32 x=arg1->unk_8;
-        f32 z=arg1->unk_14;
-        f32 y=arg1->unk_C;
+        f32 x=trigger->second_operand;
+        f32 z=trigger->float_operand;
+        f32 y=trigger->third_operand;
         ActionCar *car;
         u32 flags;
-        index=(s32)arg1->unk_4;
-        car=(ActionCar *)fn_1_86254(index);
-        fn_1_8627C(index);
-        flags=fn_1_864E8(index);
-        fn_1_85F90(car,y,z,1.0f,x,-1);
-        fn_1_8B880();
+        index=(s32)trigger->first_operand;
+        car=(ActionCar *)car_get_body(index);
+        car_get_progress(index);
+        flags=car_get_flags(index);
+        car_place_on_course(car,y,z,1.0f,x,-1);
+        car_init_ranking_without_race();
         car->flags=flags|(car->flags&0x400);
         break;
     }
     case 13: {
-        f32 x=arg1->unk_8;
-        f32 z=arg1->unk_14;
-        f32 y=arg1->unk_C;
+        f32 x=trigger->second_operand;
+        f32 z=trigger->float_operand;
+        f32 y=trigger->third_operand;
         ActionCar *car;
         u32 flags;
         f32 result;
         ActionVec pos;
         s32 entry;
-        index=(s32)arg1->unk_4;
-        car=(ActionCar *)fn_1_86254(index);
-        fn_1_8627C(index);
-        flags=fn_1_864E8(index);
-        entry=fn_1_214C4(&result,0,x);
-        fn_1_17920(entry,result,0);
-        fn_1_207DC((fn_1_14F04()+0x400),z,&pos);
-        fn_1_85F90(car,y,pos.x,pos.y,pos.z,entry);
-        fn_1_8B880();
+        index=(s32)trigger->first_operand;
+        car=(ActionCar *)car_get_body(index);
+        car_get_progress(index);
+        flags=car_get_flags(index);
+        entry=coli_find_sect_at_distance(&result,0,x);
+        coli_calc_road_frames(entry,result,0);
+        coli_get_road_point((coli_get_state()+0x400),z,&pos);
+        car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
+        car_init_ranking_without_race();
         car->flags=flags|(car->flags&0x400);
         break;
     }
     case 14: {
         s32 first, i, op, value, end;
-        first=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
-        if(first==99) {end=lbl_7_bss_1998-1;first=0;}
-        else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
+        first=(s32)trigger->first_operand; op=(s32)trigger->second_operand; value=trigger->third_operand;
+        if(first==99) {end=scenario_racer_count-1;first=0;}
+        else if(first==98) {end=scenario_racer_count-1;first=1;}
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CarControl *control=((ActionCar *)fn_1_86254(i))->field484;
+            CarControl *control=((ActionCar *)car_get_body(i))->cpu_driver;
             switch(op) {
             case -99: control->flags|=value; break;
             case -98: control->flags&=~value; break;
@@ -1058,58 +1058,58 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 15:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
-        case 0: lbl_1_bss_9C.unk_6=index;break;
-        case 1: lbl_1_bss_9C.unk_7=index;break;
+        case 0: story_progress.rival_car=index;break;
+        case 1: story_progress.show_rank_tags=index;break;
         default: OSReport("Action Error\n");break;
         }
         break;
     case 16: {
-        ActionCar *car=(ActionCar *)fn_1_86254((s32)arg1->unk_4);
-        ActionVec a=car->field94;
-        ActionVec b=car->fielda0;
-        f32 x=car->field224;
-        f32 y=car->field17c;
-        fn_1_25004(car);
-        car->field224=x;car->field17c=y;
-        car->field94=a;car->fielda0=b;
+        ActionCar *car=(ActionCar *)car_get_body((s32)trigger->first_operand);
+        ActionVec a=car->momentum;
+        ActionVec b=car->angular_momentum;
+        f32 x=car->engine_speed;
+        f32 y=car->speed;
+        car_phys_crash(car);
+        car->engine_speed=x;car->speed=y;
+        car->momentum=a;car->angular_momentum=b;
         break;
     }
     case 17:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
         case 0:
-            if(index<8) lbl_1_bss_84.unk_0=(s32 *)&arg0->timers[index];
+            if(index<8) hud_story_source.timer=(s32 *)&context->timers[index];
             else OSReport("Action Error\n");
             break;
-        case 1: lbl_1_bss_84.unk_4=&((ActionCar *)fn_1_86254(index))->field17c;break;
-        case 2: lbl_1_bss_84.unk_8=((ActionCar *)fn_1_86254(index))->field49c;break;
-        case 3: lbl_1_bss_84.unk_C=(u8 *)lbl_7_bss_1964;break;
-        case 4: lbl_1_bss_84.unk_10=index;break;
-        case 5: lbl_1_bss_84.unk_14=(f32 *)arg1->unk_8;break;
+        case 1: hud_story_source.speed=&((ActionCar *)car_get_body(index))->speed;break;
+        case 2: hud_story_source.progress=((ActionCar *)car_get_body(index))->progress;break;
+        case 3: hud_story_source.race_state=(u8 *)scenario_race_state;break;
+        case 4: hud_story_source.speed_target_or_slot=index;break;
+        case 5: hud_story_source.anim_time_offset=(f32 *)trigger->second_operand;break;
         default: OSReport("Action Error\n");break;
         }
         break;
     case 18:
-        if(arg1->unk_4) fn_1_8D988();
-        else fn_1_8DAB4();
+        if(trigger->first_operand) car_set_all_cpu_control();
+        else car_restore_all_player_control();
         break;
     case 19:
-        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
+        op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
-        case 0: camera_set_entry_field_0xa8(0,index);break;
+        case 0: camera_set_view_state(0,index);break;
         default: OSReport("Action Error\n");break;
         }
         break;
     case 21: {
         u32 *flags;
         s32 op,value;
-        flags=(u32 *)arg1->unk_8; op=(s32)arg1->unk_4; value=arg1->unk_C;
+        flags=(u32 *)trigger->second_operand; op=(s32)trigger->first_operand; value=trigger->third_operand;
         switch((intptr_t)flags) {
-        case 0: flags=&arg0->flags244;break;
-        case 1: flags=&arg0->flags240;break;
-        case 2: flags=(u32 *)lbl_7_bss_1964;break;
+        case 0: flags=&context->flags244;break;
+        case 1: flags=&context->flags240;break;
+        case 2: flags=(u32 *)scenario_race_state;break;
         }
         switch(op) {
         case 0: *flags=value;break;
@@ -1124,103 +1124,103 @@ for(i=first;i<=end;i++) {
     case 22: {
         void *handle;
         s32 op, extra, value;
-        extra=arg1->unk_C;op=(s32)arg1->unk_4;value=(s32)arg1->unk_8;
-        if(extra==0) handle=lbl_1_bss_6EAD0->bgm;
-        else handle=lbl_1_bss_6EAD0->voice;
+        extra=trigger->third_operand;op=(s32)trigger->first_operand;value=(s32)trigger->second_operand;
+        if(extra==0) handle=sound_streams->bgm;
+        else handle=sound_streams->voice;
         switch(op) {
         case 0:
 #if VERSION != VERSION_JPN
-            if(!lbl_7_bss_198C && !fn_1_3F1AC())
+            if(!scenario_sounds_muted && !game_is_pause_flag_set())
 #endif
                 sound_se_play(value);
             break;
         case 1:
 #if VERSION != VERSION_JPN
-            if(!lbl_7_bss_198C && !fn_1_3F1AC())
+            if(!scenario_sounds_muted && !game_is_pause_flag_set())
 #endif
                 sound_bgm_play(handle, (u32)((u8)value));
             break;
-        case 2: lbl_1_bss_6EAB4|=value;break;
+        case 2: sound_fade_flags|=value;break;
         }
         break;
     }
     case 23: {
         s32 op;
         f32 amount;
-        op=(s32)arg1->unk_4;amount=arg1->unk_14;
+        op=(s32)trigger->first_operand;amount=trigger->float_operand;
 #if VERSION == VERSION_JPN
         switch(op) {
         case 0:
-            lbl_7_bss_1978=0;
-            lbl_7_bss_197C=lbl_7_bss_1984=0.0f;
+            scenario_fade_modes=0;
+            scenario_fade_alphas=scenario_fade_speeds=0.0f;
             break;
         case 1:
-            lbl_7_bss_1978=2;
-            lbl_7_bss_197C=0.0f;
-            lbl_7_bss_1984=amount;
+            scenario_fade_modes=2;
+            scenario_fade_alphas=0.0f;
+            scenario_fade_speeds=amount;
             break;
         case 2:
-            lbl_7_bss_1978=1;
-            lbl_7_bss_197C=1.0f;
-            lbl_7_bss_1984=-amount;
+            scenario_fade_modes=1;
+            scenario_fade_alphas=1.0f;
+            scenario_fade_speeds=-amount;
             break;
         }
 #else
         switch(op) {
         case 0: {
             static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(lbl_7_bss_1960);
-            lbl_7_bss_1970[slot]=color;
-            lbl_7_bss_1978[slot]=0;
-            lbl_7_bss_1984[slot]=0.0f;
-            lbl_7_bss_197C[slot]=0.0f;
+            u32 slot=(u8)(scenario_fade_slot);
+            scenario_fade_colors[slot]=color;
+            scenario_fade_modes[slot]=0;
+            scenario_fade_speeds[slot]=0.0f;
+            scenario_fade_alphas[slot]=0.0f;
             break;
         }
         case 1: {
             static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(lbl_7_bss_1960);
-            lbl_7_bss_1970[slot]=color;
-            lbl_7_bss_1978[slot]=2;
-            lbl_7_bss_197C[slot]=0.0f;
-            lbl_7_bss_1984[slot]=amount;
+            u32 slot=(u8)(scenario_fade_slot);
+            scenario_fade_colors[slot]=color;
+            scenario_fade_modes[slot]=2;
+            scenario_fade_alphas[slot]=0.0f;
+            scenario_fade_speeds[slot]=amount;
             break;
         }
         case 2: {
             static const GXColor color={0, 0, 0, 0};
-            u32 slot=(u8)(lbl_7_bss_1960);
-            lbl_7_bss_1970[slot]=color;
-            lbl_7_bss_1978[slot]=1;
-            lbl_7_bss_197C[slot]=1.0f;
-            lbl_7_bss_1984[slot]=-amount;
+            u32 slot=(u8)(scenario_fade_slot);
+            scenario_fade_colors[slot]=color;
+            scenario_fade_modes[slot]=1;
+            scenario_fade_alphas[slot]=1.0f;
+            scenario_fade_speeds[slot]=-amount;
             break;
         }
         case 4: {
             static const GXColor color={0x40, 0, 0, 0};
-            u32 slot=(u8)(lbl_7_bss_1960);
-            lbl_7_bss_1970[slot]=color;
-            lbl_7_bss_1978[slot]=1;
-            lbl_7_bss_197C[slot]=1.0f;
-            lbl_7_bss_1984[slot]=-amount;
+            u32 slot=(u8)(scenario_fade_slot);
+            scenario_fade_colors[slot]=color;
+            scenario_fade_modes[slot]=1;
+            scenario_fade_alphas[slot]=1.0f;
+            scenario_fade_speeds[slot]=-amount;
             break;
         }
         case 3: {
             static const GXColor color={0x40, 0, 0, 0};
-            u32 slot=(u8)(lbl_7_bss_1960);
-            lbl_7_bss_1970[slot]=color;
-            lbl_7_bss_1978[slot]=2;
-            lbl_7_bss_197C[slot]=0.0f;
-            lbl_7_bss_1984[slot]=amount;
+            u32 slot=(u8)(scenario_fade_slot);
+            scenario_fade_colors[slot]=color;
+            scenario_fade_modes[slot]=2;
+            scenario_fade_alphas[slot]=0.0f;
+            scenario_fade_speeds[slot]=amount;
             break;
         }
         }
-        lbl_7_bss_1960++;
-        if(lbl_7_bss_1960>=2) lbl_7_bss_1960--;
+        scenario_fade_slot++;
+        if(scenario_fade_slot>=2) scenario_fade_slot--;
 #endif
         break;
     }
-    case 24: lbl_1_bss_8B3A0.unk_8=arg1->unk_4;break;
+    case 24: race_select.class_id=trigger->first_operand;break;
     }
 #if VERSION != VERSION_JPN
-    if(lbl_7_bss_198C) lbl_1_bss_6F23C&=~1;
+    if(scenario_sounds_muted) sound_pending_flags&=~1;
 #endif
 }

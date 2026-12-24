@@ -13,7 +13,7 @@ static const double log10_2hi = 3.01029995663611771306e-01;
 
 static const double log10_2lo = 3.69423907715893078616e-13;
 
-double lbl_801A6DF8 __attribute__((aligned(8)));
+double e_log10_zero __attribute__((aligned(8)));
 
 double __ieee754_log10(double x) {
     double y;
@@ -28,11 +28,11 @@ double __ieee754_log10(double x) {
     if (hx < 0x00100000) {
         if (((hx & 0x7fffffff) | lx) == 0) {
             errno = EDOM;
-            return -two54 / lbl_801A6DF8;
+            return -two54 / e_log10_zero;
         }
         if (hx < 0) {
             errno = EDOM;
-            return (x - x) / lbl_801A6DF8;
+            return (x - x) / e_log10_zero;
         }
         k -= 54;
         x *= two54;

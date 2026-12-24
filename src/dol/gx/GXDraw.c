@@ -11,11 +11,11 @@ extern void GXGetVtxDescv(GXVtxDescList *attrPtr);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(GXVtxFmt fmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
 extern void GXSetVtxAttrFmtv(GXVtxFmt fmt, GXVtxAttrFmtList *list);
-extern void GXGetVtxAttrFmtv(GXVtxFmt param_0, GXVtxAttrFmtList *param_1);
+extern void GXGetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList *vat);
 extern void GXBegin(GXPrimitive type, GXVtxFmt fmt, u16 vert_num);
 
-static GXVtxDescList lbl_80178118[27];
-static GXVtxAttrFmtList lbl_801781F0[27];
+static GXVtxDescList gx_draw_vtx_desc_save[27];
+static GXVtxAttrFmtList gx_draw_vtx_attr_fmt_save[27];
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
@@ -32,8 +32,8 @@ static inline void GXNormal3f32(f32 x, f32 y, f32 z) {
 static inline void GXEnd(void) {}
 
 static inline void GetVertState(void) {
-    GXGetVtxDescv(lbl_80178118);
-    GXGetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
+    GXGetVtxDescv(gx_draw_vtx_desc_save);
+    GXGetVtxAttrFmtv(GX_VTXFMT3, gx_draw_vtx_attr_fmt_save);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
@@ -42,8 +42,8 @@ static inline void GetVertState(void) {
 }
 
 static inline void RestoreVertState(void) {
-    GXSetVtxDescv(lbl_80178118);
-    GXSetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
+    GXSetVtxDescv(gx_draw_vtx_desc_save);
+    GXSetVtxAttrFmtv(GX_VTXFMT3, gx_draw_vtx_attr_fmt_save);
 }
 
 /* Follows zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/gx/GXDraw.c), where it precedes GXDrawCylinder. The
@@ -58,41 +58,41 @@ static void normalize(f32 v[3]) {
 }
 
 void GXDrawCylinder(u8 numEdges) {
-    f32 temp_f29;
-    f32 temp_f30;
-    f32 temp_f31;
+    f32 angle;
+    f32 bottom;
+    f32 top;
     s32 i;
-    f32 sp1A0[100];
-    f32 sp10[100];
-    temp_f31 = 1.0f;
-    temp_f30 = -temp_f31;
+    f32 vx[100];
+    f32 vy[100];
+    top = 1.0f;
+    bottom = -top;
     GetVertState();
     for (i = 0; i <= numEdges; i++) {
-        temp_f29 = (i * 2.0f * 3.1415927410125732f) / numEdges;
-        sp1A0[i] = cosf(temp_f29);
-        sp10[i] = sinf(temp_f29);
+        angle = (i * 2.0f * 3.1415927410125732f) / numEdges;
+        vx[i] = cosf(angle);
+        vy[i] = sinf(angle);
     }
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT3, (numEdges + 1) * 2);
     for (i = 0; i <= numEdges; i++) {
-        GXPosition3f32(sp1A0[i], sp10[i], temp_f30);
-        GXNormal3f32(sp1A0[i], sp10[i], 0.0f);
-        GXPosition3f32(sp1A0[i], sp10[i], temp_f31);
-        GXNormal3f32(sp1A0[i], sp10[i], 0.0f);
+        GXPosition3f32(vx[i], vy[i], bottom);
+        GXNormal3f32(vx[i], vy[i], 0.0f);
+        GXPosition3f32(vx[i], vy[i], top);
+        GXNormal3f32(vx[i], vy[i], 0.0f);
     }
     GXEnd();
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
-    GXPosition3f32(0.0f, 0.0f, temp_f31);
+    GXPosition3f32(0.0f, 0.0f, top);
     GXNormal3f32(0.0f, 0.0f, 1.0f);
     for (i = 0; i <= numEdges; i++) {
-        GXPosition3f32(sp1A0[i], -sp10[i], temp_f31);
+        GXPosition3f32(vx[i], -vy[i], top);
         GXNormal3f32(0.0f, 0.0f, 1.0f);
     }
     GXEnd();
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
-    GXPosition3f32(0.0f, 0.0f, temp_f30);
+    GXPosition3f32(0.0f, 0.0f, bottom);
     GXNormal3f32(0.0f, 0.0f, -1.0f);
     for (i = 0; i <= numEdges; i++) {
-        GXPosition3f32(sp1A0[i], sp10[i], temp_f30);
+        GXPosition3f32(vx[i], vy[i], bottom);
         GXNormal3f32(0.0f, 0.0f, -1.0f);
     }
     GXEnd();
@@ -110,8 +110,8 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
     s32 j;
     f32 a;
     f32 b;
-    f32 r0;
-    f32 r1;
+    f32 ring_radius0;
+    f32 ring_radius1;
     f32 z0;
     f32 z1;
     f32 c;
@@ -119,8 +119,8 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
     f32 y;
 
     GXGetVtxDesc(GX_VA_TEX0, &ttype);
-    GXGetVtxDescv(lbl_80178118);
-    GXGetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
+    GXGetVtxDescv(gx_draw_vtx_desc_save);
+    GXGetVtxAttrFmtv(GX_VTXFMT3, gx_draw_vtx_attr_fmt_save);
 
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -136,8 +136,8 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
         a = i * majorStep;
         b = a + majorStep;
 
-        r0 = radius * sinf(a);
-        r1 = radius * sinf(b);
+        ring_radius0 = radius * sinf(a);
+        ring_radius1 = radius * sinf(b);
         z0 = radius * cosf(a);
         z1 = radius * cosf(b);
 
@@ -147,22 +147,22 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
             x = cosf(c);
             y = sinf(c);
 
-            GXWGFifo.f32 = x * r1;
-            GXWGFifo.f32 = y * r1;
+            GXWGFifo.f32 = x * ring_radius1;
+            GXWGFifo.f32 = y * ring_radius1;
             GXWGFifo.f32 = z1;
-            GXWGFifo.f32 = (x * r1) / radius;
-            GXWGFifo.f32 = (y * r1) / radius;
+            GXWGFifo.f32 = (x * ring_radius1) / radius;
+            GXWGFifo.f32 = (y * ring_radius1) / radius;
             GXWGFifo.f32 = z1 / radius;
             if (ttype != GX_NONE) {
                 GXWGFifo.f32 = (f32)j / (f32)numMinor;
                 GXWGFifo.f32 = (f32)(i + 1) / (f32)numMajor;
             }
 
-            GXWGFifo.f32 = x * r0;
-            GXWGFifo.f32 = y * r0;
+            GXWGFifo.f32 = x * ring_radius0;
+            GXWGFifo.f32 = y * ring_radius0;
             GXWGFifo.f32 = z0;
-            GXWGFifo.f32 = (x * r0) / radius;
-            GXWGFifo.f32 = (y * r0) / radius;
+            GXWGFifo.f32 = (x * ring_radius0) / radius;
+            GXWGFifo.f32 = (y * ring_radius0) / radius;
             GXWGFifo.f32 = z0 / radius;
             if (ttype != GX_NONE) {
                 GXWGFifo.f32 = (f32)j / (f32)numMinor;
@@ -171,6 +171,6 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
         }
     }
 
-    GXSetVtxDescv(lbl_80178118);
-    GXSetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
+    GXSetVtxDescv(gx_draw_vtx_desc_save);
+    GXSetVtxAttrFmtv(GX_VTXFMT3, gx_draw_vtx_attr_fmt_save);
 }

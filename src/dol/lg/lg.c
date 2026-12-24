@@ -12,268 +12,268 @@
 #include "ppc_intrinsics.h"
 
 typedef struct LGFlags {
-    u8 flag7 : 1;
-    u8 flag6 : 1;
+    u8 open : 1;
+    u8 disconnected : 1;
     u8 rest : 6;
 } LGFlags;
 
-typedef struct PadStatus {
-    u16 unk_0;
-    u8 unk_2;
-    s8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    s8 unk_6;
-    u8 unk_7;
-    u8 unk_8;
-    s8 unk_9;
-} PadStatus;
+typedef struct LGStatus {
+    u16 buttons;
+    u8 flags;
+    s8 wheel;
+    u8 accel;
+    u8 brake;
+    s8 combined;
+    u8 left_paddle;
+    u8 right_paddle;
+    s8 err;
+} LGStatus;
 
 typedef struct LGCalib {
     u8 pad_0[3];
-    s8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    s8 unk_6;
-    u8 min_x;
-    u8 min_y;
+    s8 min_wheel;
+    u8 min_accel;
+    u8 min_brake;
+    s8 min_combined;
+    u8 min_left_paddle;
+    u8 min_right_paddle;
     u8 pad_9[4];
-    s8 unk_D;
-    u8 unk_E;
-    u8 unk_F;
-    s8 unk_10;
-    u8 max_x;
-    u8 max_y;
+    s8 max_wheel;
+    u8 max_accel;
+    u8 max_brake;
+    s8 max_combined;
+    u8 max_left_paddle;
+    u8 max_right_paddle;
     u8 pad_13[4];
-    s8 unk_17;
-    u8 unk_18;
-    u8 unk_19;
+    s8 dead_wheel;
+    u8 dead_accel;
+    u8 dead_brake;
     u8 pad_1A;
-    u8 dead_x;
-    u8 dead_y;
+    u8 dead_left_paddle;
+    u8 dead_right_paddle;
     u8 pad_1D;
-    PadStatus unk_1E;
-    s32 unk_28;
+    LGStatus last_raw;
+    s32 pedal_wait;
 } LGCalib;
 
-typedef struct Fn8006AF94Out {
+typedef struct LGRawStatus {
     u16 buttons;
     u8 data[6];
     s8 status;
-} Fn8006AF94Out;
+} LGRawStatus;
 
-typedef struct Fn8006B048Entry {
+typedef struct LGDevice {
     s32 index;
     LGFlags flags;
     u8 pad_5[3];
     s32 value;
-    u16 field_c;
-    u8 field_e;
-    u8 field_f;
-    u8 field_10;
-    u8 field_11;
-    u8 field_12;
-    u8 field_13;
+    u16 raw_buttons;
+    u8 raw_flags;
+    u8 raw_wheel;
+    u8 raw_accel;
+    u8 raw_brake;
+    u8 raw_left_paddle;
+    u8 raw_right_paddle;
     s8 state;
     u8 pad_15[6];
-    s8 field_1b;
-    u8 field_1c;
-    u8 field_1d;
-    u8 field_1e;
-    u8 field_1f;
-    u8 field_20;
+    s8 min_wheel;
+    u8 min_accel;
+    u8 min_brake;
+    u8 min_combined;
+    u8 min_left_paddle;
+    u8 min_right_paddle;
     u8 pad_21[4];
-    u8 field_25;
-    u8 field_26;
-    u8 field_27;
-    u8 field_28;
-    u8 field_29;
-    u8 field_2a;
+    u8 max_wheel;
+    u8 max_accel;
+    u8 max_brake;
+    u8 max_combined;
+    u8 max_left_paddle;
+    u8 max_right_paddle;
     u8 pad_2b[4];
-    u8 field_2f;
-    u8 field_30;
-    u8 field_31;
+    u8 dead_wheel;
+    u8 dead_accel;
+    u8 dead_brake;
     u8 pad_32;
-    u8 field_33;
-    u8 field_34;
+    u8 dead_left_paddle;
+    u8 dead_right_paddle;
     u8 pad_35[15];
-    PadStatus status;
+    LGStatus status;
     u8 pad_4E[2];
-    u8 data_50[0x1248 - 0x50];
-} Fn8006B048Entry;
+    u8 ff_data[0x1248 - 0x50];
+} LGDevice;
 
-typedef struct Fn8006BE0CLight {
+typedef struct LGForceEffect {
     u8 type;
     u8 pad_1[3];
-    u32 unk_4;
-    u32 unk_8;
+    u32 duration;
+    u32 start_delay;
     union {
         struct {
             s16 level;
             u16 angle;
-            u32 unk_10;
-            u32 unk_14;
-            u8 unk_18;
-            u8 unk_19;
-        } t0;
+            u32 attack_time;
+            u32 fade_time;
+            u8 attack_level;
+            u8 fade_level;
+        } constant;
         struct {
             s16 level;
-            s16 unk_E;
+            s16 end_level;
             u16 angle;
-        } t1;
+        } ramp;
         struct {
             u8 level;
             u8 pad_D;
             u16 angle;
-            u16 count;
-            u16 angle2;
-            s16 unk_14;
+            u16 period;
+            u16 phase;
+            s16 offset;
             u16 pad_16;
-            u32 unk_18;
-            u32 unk_1C;
-            u8 unk_20;
-            u8 unk_21;
-        } t2;
+            u32 attack_time;
+            u32 fade_time;
+            u8 attack_level;
+            u8 fade_level;
+        } periodic;
         struct {
             s8 center;
             u8 width;
-            u8 unk_E;
-            u8 unk_F;
-            s16 unk_10;
-            s16 unk_12;
-        } t7;
+            u8 negative_saturation;
+            u8 positive_saturation;
+            s16 negative_coefficient;
+            s16 positive_coefficient;
+        } condition;
         u8 raw[0x1C];
     } u;
     u32 flags;
     u8 pad_2C[0xC];
     s32 lo;
     s32 hi;
-} Fn8006BE0CLight;
+} LGForceEffect;
 
 struct LGCondParam {
     u8 pad_0[0x2];
-    u8 unk_2;
-    u8 unk_3;
-    s16 unk_4;
-    s16 unk_6;
+    u8 negative_saturation;
+    u8 positive_saturation;
+    s16 negative_coefficient;
+    s16 positive_coefficient;
 };
 
 typedef struct LGEffect {
-    u8 unk_0;
+    u8 type;
     u8 pad_1[3];
-    u32 unk_4;
-    u32 unk_8;
+    u32 duration;
+    u32 start_delay;
     union {
         struct {
             union {
-                s16 unk_C;
+                s16 force_level;
                 u8 level; /* the periodic effects (type 2 to 6) keep an 8-bit level here */
             };
-            u16 unk_E;
-            u16 unk_10;
-            u16 unk_12;
+            u16 angle;
+            u16 period_or_ramp_angle;
+            u16 phase;
         };
         struct LGCondParam cond;
     };
-    s16 unk_14;
+    s16 offset;
     u8 pad_16[0xE];
     void *owner;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-    s32 unk_34;
-    u32 unk_38;
-    u32 unk_3C;
+    u32 flags;
+    u32 elapsed;
+    u32 delay_left;
+    s32 force;
+    u32 phase_or_lo;
+    u32 hi;
 } LGEffect;
 
 struct LGEnvelope {
-    u32 unk_0;
-    u32 unk_4;
-    u8 unk_8;
-    u8 unk_9;
+    u32 attack_time;
+    u32 fade_time;
+    u8 attack_level;
+    u8 fade_level;
 };
 
 typedef struct LGSub {
-    u32 unk_0;
+    u32 index;
     u8 pad_4[0x43];
-    s8 unk_47;
+    s8 wheel;
 } LGSub;
 
 typedef struct LGFFData {
-    struct LGFFData *unk_0;
-    u32 unk_4;
-    s32 unk_8;
-    s32 unk_C;
-    s32 unk_10[10];
-    s32 unk_38[10];
-    s32 unk_60;
-    s32 unk_64;
-    s32 unk_68[16];
-    s32 unk_A8[16];
-    s32 unk_E8;
-    s32 unk_EC;
-    u32 *values;
+    struct LGFFData *self;
+    u32 last_time;
+    s32 wheel;
+    s32 position;
+    s32 filter_coefs[10];
+    s32 filter_history[10];
+    s32 filter_pos;
+    s32 velocity;
+    s32 delta_history[16];
+    s32 time_history[16];
+    s32 history_pos;
+    s32 output_force;
+    u32 *device;
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
-    s32 unk_11F4;
+    s32 gain;
 } LGFFData;
 
-Fn8006B048Entry lbl_80199670[4];
-s32 lbl_801A6C98;
-u32 lbl_801A6C94;
-u32 lbl_801A6C90;
-u32 lbl_801A6C8C;
-s32 lbl_801A6C88;
-u8 lbl_8019DF90[132];
-s16 lbl_8019E014[64];
-s16 lbl_8019E094[64];
-f32 lbl_801327F8[10] __attribute__((aligned(8))) = {
+LGDevice lg_devices[4];
+s32 lg_wave_tables_initialized;
+u32 lg_effect_id_serial;
+u32 lg_next_effect_slot;
+u32 lg_force_table_initialized;
+s32 lg_initialized;
+u8 lg_force_response_table[132];
+s16 lg_sine_table[64];
+s16 lg_ramp_table[64];
+f32 lg_velocity_filter_coefs[10] __attribute__((aligned(8))) = {
     0.0995469242f, 0.0998378024f, 0.100064509f, 0.100226693f, 0.100324109f,
     0.100324109f, 0.100226693f, 0.100064509f, 0.0998378024f, 0.0995469242f,
 };
-s32 lbl_8019E114[11];
+s32 lg_velocity_filter_fixed[11];
 
 extern void SIReadSteering(s32, void *);
 extern s32 SIResetSteeringAsync(s32, void *);
 extern void SIControlSteering(u32, u32, s32);
-extern uintptr_t PADSetSamplingCallback(uintptr_t);
+extern uintptr_t SISetSteeringSamplingCallback(uintptr_t);
 #ifdef __MWERKS__
 extern f64 pow(f32, f32);
 #else
 extern f64 pow(f64, f64);
 #endif
 extern f64 sin(f64);
-s32 fn_8006B3F0(void *handle);
-void fn_8006B92C(LGFFData *arg0);
-void fn_8006B99C(void);
-s32 fn_8006BA74(LGFFData *arg0, u32 *out, u8 *status);
-s32 fn_8006BB30(LGFFData *data, u32 index, u32 arg);
-s32 fn_8006BB74(LGFFData *data, u32 index);
-s32 fn_8006BB9C(LGFFData *data, u32 index);
-s32 fn_8006BBDC(LGFFData *data, u32 index);
-s32 fn_8006BC1C(LGFFData *data, void *value);
-s32 fn_8006BC50(LGFFData *data);
-u32 fn_8006BC84(LGFFData *data);
-void fn_8006BCF8(void *arg0);
-s32 fn_8006BE0C(Fn8006BE0CLight *dst, const Fn8006BE0CLight *src);
-s32 fn_8006C134(LGEffect *arg0);
-s32 fn_8006C17C(LGEffect *arg0);
-s32 fn_8006C190(LGEffect *arg0, u32 arg1);
-s32 fn_8006C570(LGEffect *arg0, struct LGEnvelope *arg1, s32 arg2);
-void fn_8006C634(u32 arg0, u32 arg1, s32 *arg2);
-s32 fn_8006C6E8(LGEffect *arg0, struct LGCondParam *arg1);
-s32 fn_8006C788(LGEffect *arg0, struct LGCondParam *arg1);
-void fn_8006C7E8(LGFFData *arg0, void *arg1);
-s32 fn_8006C92C(LGFFData *arg0);
+s32 LGClose(void *handle);
+void LGFFInit(LGFFData *ff);
+void LGFFInitForceTable(void);
+s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params);
+s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, u32 params);
+s32 LGFFDestroyEffect(LGFFData *data, u32 effectId);
+s32 LGFFStartEffect(LGFFData *data, u32 effectId);
+s32 LGFFStopEffect(LGFFData *data, u32 effectId);
+s32 LGFFOpen(LGFFData *data, void *value);
+s32 LGFFDestroyAllEffects(LGFFData *data);
+u32 LGFFAllocEffectID(LGFFData *data);
+void LGEffectInit(void *effect);
+s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src);
+s32 LGEffectStart(LGEffect *effect);
+s32 LGEffectStop(LGEffect *effect);
+s32 LGEffectUpdate(LGEffect *effect, u32 step);
+s32 LGEffectApplyEnvelope(LGEffect *effect, struct LGEnvelope *envelope, s32 level);
+void LGEffectCalcDirectedForce(u32 level, u32 angle, s32 *force);
+s32 LGEffectCalcSpring(LGEffect *effect, struct LGCondParam *cond);
+s32 LGEffectCalcDamper(LGEffect *effect, struct LGCondParam *cond);
+void LGFFInitState(LGFFData *ff, void *self);
+s32 LGFFUpdate(LGFFData *ff);
 
-void fn_8006AA20(u32 arg0, u32 arg1) {
-    if ((s32)arg1 == 0) {
+void LGResetCallback(u32 chan, u32 result) {
+    if ((s32)result == 0) {
         return;
     }
-    lbl_80199670[arg0].status.unk_9 = -1;
+    lg_devices[chan].status.err = -1;
 }
 
-static inline u8 fn_8006AA44_scale(s32 value, u8 *min, u8 *max, u8 dead) {
+static inline u8 LGScaleAxis(s32 value, u8 *min, u8 *max, u8 dead) {
     s32 lo;
     s32 hi;
     s32 range;
@@ -303,7 +303,7 @@ static inline u8 fn_8006AA44_scale(s32 value, u8 *min, u8 *max, u8 dead) {
     return result;
 }
 
-static inline s8 fn_8006AA44_half(s32 a, s32 b) {
+static inline s8 LGCalcHalfDifference(s32 a, s32 b) {
     s32 result;
 
     result = (a - b) / 2;
@@ -315,77 +315,77 @@ static inline s8 fn_8006AA44_half(s32 a, s32 b) {
     return result;
 }
 
-void fn_8006AA44(PadStatus *out, PadStatus *in, LGCalib *calib) {
-    if ((in->unk_2 ^ calib->unk_1E.unk_2) & 8) {
-        calib->unk_28 = 0x40;
-        calib->unk_4 = 0x50;
-        calib->unk_5 = 0x50;
-        calib->unk_6 = fn_8006AA44_half(calib->unk_4, calib->unk_5);
-        calib->unk_E = 0xB0;
-        calib->unk_F = 0xB0;
-        calib->unk_10 = fn_8006AA44_half(calib->unk_E, calib->unk_F);
-        calib->unk_18 = 10;
-        calib->unk_19 = 10;
+void LGUpdatePedals(LGStatus *out, LGStatus *in, LGCalib *calib) {
+    if ((in->flags ^ calib->last_raw.flags) & 8) {
+        calib->pedal_wait = 0x40;
+        calib->min_accel = 0x50;
+        calib->min_brake = 0x50;
+        calib->min_combined = LGCalcHalfDifference(calib->min_accel, calib->min_brake);
+        calib->max_accel = 0xB0;
+        calib->max_brake = 0xB0;
+        calib->max_combined = LGCalcHalfDifference(calib->max_accel, calib->max_brake);
+        calib->dead_accel = 10;
+        calib->dead_brake = 10;
     }
-    if (calib->unk_28 > 0) {
-        calib->unk_28--;
-        out->unk_5 = 0;
-        out->unk_4 = 0;
-        out->unk_6 = 0;
+    if (calib->pedal_wait > 0) {
+        calib->pedal_wait--;
+        out->brake = 0;
+        out->accel = 0;
+        out->combined = 0;
         return;
     }
-    if (in->unk_2 & 8) {
-        out->unk_4 = fn_8006AA44_scale(in->unk_4, &calib->unk_4, &calib->unk_E, calib->unk_18);
-        out->unk_5 = fn_8006AA44_scale(in->unk_5, &calib->unk_5, &calib->unk_F, calib->unk_19);
-        out->unk_6 = fn_8006AA44_half(out->unk_4, out->unk_5);
+    if (in->flags & 8) {
+        out->accel = LGScaleAxis(in->accel, &calib->min_accel, &calib->max_accel, calib->dead_accel);
+        out->brake = LGScaleAxis(in->brake, &calib->min_brake, &calib->max_brake, calib->dead_brake);
+        out->combined = LGCalcHalfDifference(out->accel, out->brake);
     } else {
-        out->unk_5 = 0;
-        out->unk_4 = 0;
-        out->unk_6 = 0;
+        out->brake = 0;
+        out->accel = 0;
+        out->combined = 0;
     }
 }
 
-typedef struct Fn8006AC44_Input {
+typedef struct LGRawPaddles {
     u16 buttons;
     u8 pad_2[4];
-    u8 x;
-    u8 y;
-} Fn8006AC44_Input;
+    u8 left_paddle;
+    u8 right_paddle;
+} LGRawPaddles;
 
-void fn_8006AC44(PadStatus *out, PadStatus *in_pad, LGCalib *calib) {
-    Fn8006AC44_Input *in = (Fn8006AC44_Input *)in_pad;
+void LGUpdatePaddles(LGStatus *out, LGStatus *in_pad, LGCalib *calib) {
+    LGRawPaddles *in = (LGRawPaddles *)in_pad;
     s32 value;
 
-    if (in->x > calib->max_x - calib->dead_x * 2) {
-        if ((in->buttons ^ calib->unk_1E.unk_0) & 0x40) {
-            value = in->x - calib->dead_x;
-            calib->max_x = value < 0 ? 0 : value;
-            out->unk_7 = 0xFF;
+    if (in->left_paddle > calib->max_left_paddle - calib->dead_left_paddle * 2) {
+        if ((in->buttons ^ calib->last_raw.buttons) & 0x40) {
+            value = in->left_paddle - calib->dead_left_paddle;
+            calib->max_left_paddle = value < 0 ? 0 : value;
+            out->left_paddle = 0xFF;
         } else if (in->buttons & 0x40) {
-            out->unk_7 = 0xFF;
+            out->left_paddle = 0xFF;
         } else {
-            out->unk_7 = fn_8006AA44_scale(in->x, &calib->min_x, &calib->max_x, calib->dead_x);
+            out->left_paddle = LGScaleAxis(in->left_paddle, &calib->min_left_paddle, &calib->max_left_paddle, calib->dead_left_paddle);
         }
     } else {
-        out->unk_7 = fn_8006AA44_scale(in->x, &calib->min_x, &calib->max_x, calib->dead_x);
+        out->left_paddle = LGScaleAxis(in->left_paddle, &calib->min_left_paddle, &calib->max_left_paddle, calib->dead_left_paddle);
     }
 
-    if (in->y > calib->max_y - calib->dead_y * 2) {
-        if ((in->buttons ^ calib->unk_1E.unk_0) & 0x20) {
-            value = in->y - calib->dead_y;
-            calib->max_y = value < 0 ? 0 : value;
-            out->unk_8 = 0xFF;
+    if (in->right_paddle > calib->max_right_paddle - calib->dead_right_paddle * 2) {
+        if ((in->buttons ^ calib->last_raw.buttons) & 0x20) {
+            value = in->right_paddle - calib->dead_right_paddle;
+            calib->max_right_paddle = value < 0 ? 0 : value;
+            out->right_paddle = 0xFF;
         } else if (in->buttons & 0x20) {
-            out->unk_8 = 0xFF;
+            out->right_paddle = 0xFF;
         } else {
-            out->unk_8 = fn_8006AA44_scale(in->y, &calib->min_y, &calib->max_y, calib->dead_y);
+            out->right_paddle = LGScaleAxis(in->right_paddle, &calib->min_right_paddle, &calib->max_right_paddle, calib->dead_right_paddle);
         }
     } else {
-        out->unk_8 = fn_8006AA44_scale(in->y, &calib->min_y, &calib->max_y, calib->dead_y);
+        out->right_paddle = LGScaleAxis(in->right_paddle, &calib->min_right_paddle, &calib->max_right_paddle, calib->dead_right_paddle);
     }
 }
 
-static inline s8 fn_8006AE90_scale(s8 value, s8 *min, s8 *max, s8 dead) {
+static inline s8 LGScaleSignedAxis(s8 value, s8 *min, s8 *max, s8 dead) {
     s32 lo;
     s32 hi;
     s32 range;
@@ -402,37 +402,37 @@ static inline s8 fn_8006AE90_scale(s8 value, s8 *min, s8 *max, s8 dead) {
     return result;
 }
 
-void fn_8006AE90(PadStatus *arg0, PadStatus *arg1, LGCalib *arg2) {
-    arg0->unk_3 = fn_8006AE90_scale(arg1->unk_3, &arg2->unk_3, &arg2->unk_D, arg2->unk_17);
-    fn_8006AA44(arg0, arg1, arg2);
-    fn_8006AC44(arg0, arg1, arg2);
-    arg0->unk_0 = arg1->unk_0;
-    arg0->unk_2 = arg1->unk_2;
-    arg2->unk_1E = *arg1;
-    arg0->unk_9 = 0;
+void LGUpdateStatus(LGStatus *status, LGStatus *raw, LGCalib *calib) {
+    status->wheel = LGScaleSignedAxis(raw->wheel, &calib->min_wheel, &calib->max_wheel, calib->dead_wheel);
+    LGUpdatePedals(status, raw, calib);
+    LGUpdatePaddles(status, raw, calib);
+    status->buttons = raw->buttons;
+    status->flags = raw->flags;
+    calib->last_raw = *raw;
+    status->err = 0;
 }
 
-void fn_8006AF94(void) {
+void LGSamplingCallback(void) {
     u8 *base;
     s32 i;
-    Fn8006B048Entry *entry;
-    Fn8006AF94Out *out;
+    LGDevice *entry;
+    LGRawStatus *out;
 
     i = 0;
-    base = (u8 *)lbl_80199670;
+    base = (u8 *)lg_devices;
     do {
-        entry = (Fn8006B048Entry *)(base + i * 0x1248);
-        if (entry->flags.flag7) {
-            out = (Fn8006AF94Out *)((u8 *)entry + 0xc);
+        entry = (LGDevice *)(base + i * 0x1248);
+        if (entry->flags.open) {
+            out = (LGRawStatus *)((u8 *)entry + 0xc);
             SIReadSteering(i, out);
             switch (out->status) {
             case -1:
-                entry->status.unk_9 = -1;
-                entry->flags.flag6 = 1;
+                entry->status.err = -1;
+                entry->flags.disconnected = 1;
                 break;
             case 0:
-                fn_8006AE90(&entry->status, (PadStatus *)out, (LGCalib *)((u8 *)entry + 0x18));
-                fn_8006C92C((LGFFData *)entry->data_50);
+                LGUpdateStatus(&entry->status, (LGStatus *)out, (LGCalib *)((u8 *)entry + 0x18));
+                LGFFUpdate((LGFFData *)entry->ff_data);
                 break;
             }
         }
@@ -440,91 +440,90 @@ void fn_8006AF94(void) {
     } while (i < 4);
 }
 
-void fn_8006B048(Fn8006B048Entry *arg, s32 index) {
+void LGInitDevice(LGDevice *device, s32 index) {
     s32 value;
-    Fn8006B048Entry *entry = arg;
+    LGDevice *entry = device;
     entry->index = index;
-    entry->flags.flag7 = 0;
-    entry->flags.flag6 = 0;
+    entry->flags.open = 0;
+    entry->flags.disconnected = 0;
     entry->value = -1;
-    entry->field_c = 0;
-    entry->field_e = 0;
-    entry->field_f = 0;
-    entry->field_10 = 128;
-    entry->field_11 = 128;
-    entry->field_12 = 128;
-    entry->field_13 = 128;
+    entry->raw_buttons = 0;
+    entry->raw_flags = 0;
+    entry->raw_wheel = 0;
+    entry->raw_accel = 128;
+    entry->raw_brake = 128;
+    entry->raw_left_paddle = 128;
+    entry->raw_right_paddle = 128;
     entry->state = -1;
-    entry->field_1b = -64;
-    entry->field_1f = 80;
-    entry->field_20 = 80;
-    entry->field_25 = 64;
-    entry->field_29 = 176;
-    entry->field_2a = 176;
-    entry->field_2f = 6;
-    entry->field_33 = 12;
-    entry->field_34 = 12;
-    entry->field_1c = 80;
-    entry->field_1d = 80;
-    value = entry->field_1c - entry->field_1d;
+    entry->min_wheel = -64;
+    entry->min_left_paddle = 80;
+    entry->min_right_paddle = 80;
+    entry->max_wheel = 64;
+    entry->max_left_paddle = 176;
+    entry->max_right_paddle = 176;
+    entry->dead_wheel = 6;
+    entry->dead_left_paddle = 12;
+    entry->dead_right_paddle = 12;
+    entry->min_accel = 80;
+    entry->min_brake = 80;
+    value = entry->min_accel - entry->min_brake;
     value /= 2;
     if (value < -128) value = -128;
     else if (value > 127) value = 127;
-    entry->field_1e = value;
-    entry->field_26 = 176;
-    entry->field_27 = 176;
-    value = entry->field_26 - entry->field_27;
+    entry->min_combined = value;
+    entry->max_accel = 176;
+    entry->max_brake = 176;
+    value = entry->max_accel - entry->max_brake;
     value /= 2;
     if (value < -128) value = -128;
     else if (value > 127) value = 127;
-    entry->field_28 = value;
-    entry->field_30 = 10;
-    entry->field_31 = 10;
-    fn_8006AE90(&entry->status, (PadStatus *)&entry->field_c, (LGCalib *)((u8 *)entry + 0x18));
+    entry->max_combined = value;
+    entry->dead_accel = 10;
+    entry->dead_brake = 10;
+    LGUpdateStatus(&entry->status, (LGStatus *)&entry->raw_buttons, (LGCalib *)((u8 *)entry + 0x18));
 }
 
-void fn_8006B188(void) {
+void LGInit(void) {
     s32 off;
     u8 *base;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
     s32 i;
 
-    if (lbl_801A6C88 == 0) {
-        base = (u8 *)lbl_80199670;
+    if (lg_initialized == 0) {
+        base = (u8 *)lg_devices;
         i = 0;
         off = 0;
         do {
-            entry = (Fn8006B048Entry *)(base + i * 0x1248);
-            fn_8006B92C((LGFFData *)entry->data_50);
-            fn_8006B048(entry, i);
-            SIResetSteeringAsync(i, fn_8006AA20);
+            entry = (LGDevice *)(base + i * 0x1248);
+            LGFFInit((LGFFData *)entry->ff_data);
+            LGInitDevice(entry, i);
+            SIResetSteeringAsync(i, LGResetCallback);
             SIReadSteering(i, (u8 *)entry + 0xc);
             i++;
             off += 0x1248;
         } while (i < 4);
-        PADSetSamplingCallback((uintptr_t)fn_8006AF94);
-        lbl_801A6C88 = 1;
+        SISetSteeringSamplingCallback((uintptr_t)LGSamplingCallback);
+        lg_initialized = 1;
     }
 }
 
-void fn_8006B224(void) {
+void LGExit(void) {
     s32 i;
     u8 *base;
-    s32 off;
 
-    if (lbl_801A6C88 != 0) {
-        base = (u8 *)lbl_80199670;
+    if (lg_initialized != 0) {
+        base = (u8 *)lg_devices;
         for (i = 0; i < 4; i++) {
-            fn_8006B3F0((Fn8006B048Entry *)(base + i * 0x1248));
+            LGClose((LGDevice *)(base + i * 0x1248));
             SIControlSteering(i, 0x400, 0);
         }
-        lbl_801A6C88 = 0;
+        lg_initialized = 0;
     }
 }
 
-s32 fn_8006B294(s32 index, u32 *out) {
+s32 LGOpen(s32 index, u32 *out) {
     s32 offset;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
     u8 *data;
     s8 state;
 
@@ -536,185 +535,185 @@ s32 fn_8006B294(s32 index, u32 *out) {
     }
 
     offset = index * 0x1248;
-    entry = (Fn8006B048Entry *)((u8 *)lbl_80199670 + offset);
-    if (entry->flags.flag6) {
-        fn_8006B3F0(entry);
+    entry = (LGDevice *)((u8 *)lg_devices + offset);
+    if (entry->flags.disconnected) {
+        LGClose(entry);
     }
-    if (entry->flags.flag7) {
+    if (entry->flags.open) {
         *out = entry->value;
         return -3;
     }
-    if (SIResetSteeringAsync(index, fn_8006AA20) != -1) {
-        fn_8006B048(entry, index);
+    if (SIResetSteeringAsync(index, LGResetCallback) != -1) {
+        LGInitDevice(entry, index);
         data = (u8 *)entry + 0xc;
         SIReadSteering(index, data);
-        state = ((u8 *)lbl_80199670)[offset + 0x14];
+        state = ((u8 *)lg_devices)[offset + 0x14];
         switch (state) {
         case -1:
-            ((s8 *)lbl_80199670)[offset + 0x4d] = -1;
+            ((s8 *)lg_devices)[offset + 0x4d] = -1;
             return -4;
         case 0:
-            fn_8006AE90(&entry->status, (PadStatus *)data, (LGCalib *)((u8 *)entry + 0x18));
+            LGUpdateStatus(&entry->status, (LGStatus *)data, (LGCalib *)((u8 *)entry + 0x18));
             break;
         }
-        ((u8 *)lbl_80199670)[offset + 0x4d] = 0;
+        ((u8 *)lg_devices)[offset + 0x4d] = 0;
         *out = (u32)entry;
         entry->index = index;
         entry->value = *out;
-        fn_8006BC1C((LGFFData *)entry->data_50, entry);
-        entry->flags.flag7 = 1;
+        LGFFOpen((LGFFData *)entry->ff_data, entry);
+        entry->flags.open = 1;
         return 0;
     }
     return -4;
 }
 
-inline s32 fn_8006B3F0(void *handle) {
-    Fn8006B048Entry *data = handle;
+inline s32 LGClose(void *handle) {
+    LGDevice *data = handle;
 
     if (data == 0 || data == (void *)-1) {
         return -2;
     }
-    if (data->flags.flag7 == 0) {
+    if (data->flags.open == 0) {
         return -2;
     }
-    data->flags.flag7 = 0;
-    data->flags.flag6 = 0;
-    fn_8006BC50((LGFFData *)data->data_50);
+    data->flags.open = 0;
+    data->flags.disconnected = 0;
+    LGFFDestroyAllEffects((LGFFData *)data->ff_data);
     data->value = -1;
     return 0;
 }
 
-s32 fn_8006B470(PadStatus *out) {
+s32 LGRead(LGStatus *out) {
     s32 i;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
 
     if (out == 0) {
         return -2;
     }
     for (i = 0; i < 4; i++) {
-        entry = &lbl_80199670[i];
-        if (entry->flags.flag6) {
-            fn_8006B3F0(entry);
+        entry = &lg_devices[i];
+        if (entry->flags.disconnected) {
+            LGClose(entry);
         }
-        if (entry->flags.flag7) {
+        if (entry->flags.open) {
             out[i] = entry->status;
         } else {
-            out[i].unk_9 = -1;
+            out[i].err = -1;
         }
     }
     return 0;
 }
 
-s32 fn_8006B55C(Fn8006B048Entry *data, u32 *arg1, u8 *arg2) {
+s32 LGDownloadForceEffect(LGDevice *data, u32 *effect_id, u8 *params) {
     if (data == 0 || data == (void *)-1) {
         return -2;
     }
-    if (data->flags.flag7 == 0) {
+    if (data->flags.open == 0) {
         return -2;
     }
-    if (arg1 == 0) {
+    if (effect_id == 0) {
         return -2;
     }
-    if (arg2 == 0) {
+    if (params == 0) {
         return -2;
     }
-    if (data->flags.flag6 != 0) {
-        fn_8006B3F0(data);
+    if (data->flags.disconnected != 0) {
+        LGClose(data);
         return -2;
     }
-    return fn_8006BA74((LGFFData *)data->data_50, arg1, arg2);
+    return LGFFDownloadEffect((LGFFData *)data->ff_data, effect_id, params);
 }
 
-s32 fn_8006B628(u32 value, u32 param) {
+s32 LGUpdateForceEffect(u32 effectId, u32 params) {
     u32 index;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
+
+    index = effectId >> 16;
+    if (index >= 4) {
+        return -2;
+    }
+    entry = &lg_devices[index];
+    if (entry->flags.open == 0) {
+        return -2;
+    }
+    if (params == 0) {
+        return -2;
+    }
+    if (entry->flags.disconnected) {
+        LGClose(entry);
+        return -2;
+    }
+    return LGFFUpdateEffect((LGFFData *)entry->ff_data, effectId, params);
+}
+
+s32 LGStartForceEffect(u32 value) {
+    u32 index;
+    LGDevice *entry;
 
     index = value >> 16;
     if (index >= 4) {
         return -2;
     }
-    entry = &lbl_80199670[index];
-    if (entry->flags.flag7 == 0) {
+    entry = &lg_devices[index];
+    if (entry->flags.open == 0) {
         return -2;
     }
-    if (param == 0) {
+    if (entry->flags.disconnected) {
+        LGClose(entry);
         return -2;
     }
-    if (entry->flags.flag6) {
-        fn_8006B3F0(entry);
-        return -2;
-    }
-    return fn_8006BB30((LGFFData *)entry->data_50, value, param);
+    return LGFFStartEffect((LGFFData *)entry->ff_data, value);
 }
 
-s32 fn_8006B6F8(u32 value) {
+s32 LGStopForceEffect(u32 value) {
     u32 index;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
 
     index = value >> 16;
     if (index >= 4) {
         return -2;
     }
-    entry = &lbl_80199670[index];
-    if (entry->flags.flag7 == 0) {
+    entry = &lg_devices[index];
+    if (entry->flags.open == 0) {
         return -2;
     }
-    if (entry->flags.flag6) {
-        fn_8006B3F0(entry);
+    if (entry->flags.disconnected) {
+        LGClose(entry);
         return -2;
     }
-    return fn_8006BB9C((LGFFData *)entry->data_50, value);
+    return LGFFStopEffect((LGFFData *)entry->ff_data, value);
 }
 
-s32 fn_8006B7B4(u32 value) {
+s32 LGDestroyForceEffect(u32 value) {
     u32 index;
-    Fn8006B048Entry *entry;
+    LGDevice *entry;
 
     index = value >> 16;
     if (index >= 4) {
         return -2;
     }
-    entry = &lbl_80199670[index];
-    if (entry->flags.flag7 == 0) {
+    entry = &lg_devices[index];
+    if (entry->flags.open == 0) {
         return -2;
     }
-    if (entry->flags.flag6) {
-        fn_8006B3F0(entry);
+    if (entry->flags.disconnected) {
+        LGClose(entry);
         return -2;
     }
-    return fn_8006BBDC((LGFFData *)entry->data_50, value);
+    return LGFFDestroyEffect((LGFFData *)entry->ff_data, value);
 }
 
-s32 fn_8006B870(u32 value) {
-    u32 index;
-    Fn8006B048Entry *entry;
-
-    index = value >> 16;
-    if (index >= 4) {
-        return -2;
-    }
-    entry = &lbl_80199670[index];
-    if (entry->flags.flag7 == 0) {
-        return -2;
-    }
-    if (entry->flags.flag6) {
-        fn_8006B3F0(entry);
-        return -2;
-    }
-    return fn_8006BB74((LGFFData *)entry->data_50, value);
-}
-
-void fn_8006B92C(LGFFData *arg0) {
+void LGFFInit(LGFFData *ff) {
     s32 i;
 
-    fn_8006C7E8(arg0, arg0);
-    arg0->unk_11F4 = 0xFF;
+    LGFFInitState(ff, ff);
+    ff->gain = 0xFF;
     for (i = 0; i < 64; i++) {
-        arg0->items[i] = 0;
+        ff->items[i] = 0;
     }
-    if ((s32)lbl_801A6C8C == 0) {
-        fn_8006B99C();
-        lbl_801A6C8C = 1;
+    if ((s32)lg_force_table_initialized == 0) {
+        LGFFInitForceTable();
+        lg_force_table_initialized = 1;
     }
 }
 
@@ -723,40 +722,40 @@ static inline f32 curve(s32 x) {
     return pow(x / 128.0f, 0.6666667f);
 }
 
-void fn_8006B99C(void) {
-    s32 v0;
-    f32 v1;
-    for (v0 = 0; v0 < 129; v0++) {
-        if (v0 < 0) {
-            v1 = -(0.5f + 128.0f * curve(-v0));
+void LGFFInitForceTable(void) {
+    s32 i;
+    f32 force;
+    for (i = 0; i < 129; i++) {
+        if (i < 0) {
+            force = -(0.5f + 128.0f * curve(-i));
         } else {
-            v1 = 0.5f + 128.0f * curve(v0);
+            force = 0.5f + 128.0f * curve(i);
         }
-        lbl_8019DF90[v0] = v1;
+        lg_force_response_table[i] = force;
     }
 }
 
-s32 fn_8006BA74(LGFFData *arg0, u32 *out, u8 *status) {
+s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params) {
     u32 value;
     s32 result;
-    s32 state;
+    s32 type;
     u32 index;
     LGEffect *record;
 
     result = 0;
-    *out = fn_8006BC84(arg0);
+    *out = LGFFAllocEffectID(ff);
     value = *out;
     if (value == 0xFFFFFFFF) {
         result = -5;
     } else {
         index = value & 0x3F;
-        state = *status;
-        record = (LGEffect *)((u8 *)arg0 + (index << 6) + 0x1F4);
-        switch (state) {
+        type = *params;
+        record = (LGEffect *)((u8 *)ff + (index << 6) + 0x1F4);
+        switch (type) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
-            fn_8006BCF8(record);
-            record->owner = arg0;
-            fn_8006BE0C((Fn8006BE0CLight *)record, (const Fn8006BE0CLight *)status);
+            LGEffectInit(record);
+            record->owner = ff;
+            LGEffectSetParams((LGForceEffect *)record, (const LGForceEffect *)params);
             break;
         default:
             *out = 0xFFFFFFFF;
@@ -764,64 +763,64 @@ s32 fn_8006BA74(LGFFData *arg0, u32 *out, u8 *status) {
             break;
         }
         if (record != 0) {
-            arg0->items[index] = record;
+            ff->items[index] = record;
         }
     }
     return result;
 }
 
-s32 fn_8006BB30(LGFFData *data, u32 index, u32 arg) {
+s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, u32 params) {
     s32 result;
 
     result = -2;
-    if (data->items[index & 0x3f] != 0) {
-        result = fn_8006BE0C((Fn8006BE0CLight *)data->items[index & 0x3f], (const Fn8006BE0CLight *)arg);
+    if (data->items[effectId & 0x3f] != 0) {
+        result = LGEffectSetParams((LGForceEffect *)data->items[effectId & 0x3f], (const LGForceEffect *)params);
     }
     return result;
 }
 
-s32 fn_8006BB74(LGFFData *data, u32 index) {
+s32 LGFFDestroyEffect(LGFFData *data, u32 effectId) {
     s32 result;
 
     result = -2;
-    if (data->items[index & 0x3f] != 0) {
-        data->items[index & 0x3f] = 0;
+    if (data->items[effectId & 0x3f] != 0) {
+        data->items[effectId & 0x3f] = 0;
         result = 0;
     }
     return result;
 }
 
-s32 fn_8006BB9C(LGFFData *data, u32 index) {
+s32 LGFFStartEffect(LGFFData *data, u32 effectId) {
     u32 result;
 
     result = -2;
-    if (data->items[index & 0x3f] != 0) {
-        result = fn_8006C134(data->items[index & 0x3f]);
+    if (data->items[effectId & 0x3f] != 0) {
+        result = LGEffectStart(data->items[effectId & 0x3f]);
     }
     return result;
 }
 
-s32 fn_8006BBDC(LGFFData *data, u32 index) {
+s32 LGFFStopEffect(LGFFData *data, u32 effectId) {
     u32 result;
 
     result = -2;
-    if (data->items[index & 0x3f] != 0) {
-        result = fn_8006C17C(data->items[index & 0x3f]);
+    if (data->items[effectId & 0x3f] != 0) {
+        result = LGEffectStop(data->items[effectId & 0x3f]);
     }
     return result;
 }
 
-s32 fn_8006BC1C(LGFFData *data, void *value) {
+s32 LGFFOpen(LGFFData *data, void *value) {
     u32 i;
-    data->unk_11F4 = 0xff;
+    data->gain = 0xff;
     for (i = 0; i < 64; i++) {
         data->items[i] = 0;
     }
-    data->values = value;
+    data->device = value;
     return 0;
 }
 
-s32 fn_8006BC50(LGFFData *data) {
+s32 LGFFDestroyAllEffects(LGFFData *data) {
     u32 i;
     for (i = 0; i < 64; i++) {
         if (data->items[i] != 0) {
@@ -831,20 +830,20 @@ s32 fn_8006BC50(LGFFData *data) {
     return 0;
 }
 
-u32 fn_8006BC84(LGFFData *data) {
-    u32 count;
+u32 LGFFAllocEffectID(LGFFData *data) {
+    u32 start;
     u32 result;
     u32 i;
 
-    count = lbl_801A6C90;
+    start = lg_next_effect_slot;
     result = -1;
     for (i = 0; i < 0x40; i++) {
-        u32 index = (i + count) & 0x3f;
+        u32 index = (i + start) & 0x3f;
 
         if (data->items[index] == 0) {
-            lbl_801A6C90 = index + 1;
-            lbl_801A6C90 &= 0x3f;
-            result = (index & 0x3f) | (((*data->values << 16) | ((lbl_801A6C94 & 0xff) << 8)) & ~0x3f);
+            lg_next_effect_slot = index + 1;
+            lg_next_effect_slot &= 0x3f;
+            result = (index & 0x3f) | (((*data->device << 16) | ((lg_effect_id_serial & 0xff) << 8)) & ~0x3f);
             break;
         }
     }
@@ -877,17 +876,17 @@ static inline void ClearAligned(u32 *p, u32 n) {
     }
 }
 
-void fn_8006BCF8(void *arg0) {
+void LGEffectInit(void *effect) {
     s32 j;
 
-    ClearAligned(arg0, 0x40);
-    if (lbl_801A6C98 == 0) {
+    ClearAligned(effect, 0x40);
+    if (lg_wave_tables_initialized == 0) {
         for (j = 0; j < 64; j++) {
             f32 s = (f32)sin(3.1415927f * (f32)j / 128.0f);
-            lbl_8019E014[j] = 1024.0f * s;
-            lbl_8019E094[j] = (j * 0x400) / 63;
+            lg_sine_table[j] = 1024.0f * s;
+            lg_ramp_table[j] = (j * 0x400) / 63;
         }
-        lbl_801A6C98 = 1;
+        lg_wave_tables_initialized = 1;
     }
 }
 
@@ -896,7 +895,7 @@ void fn_8006BCF8(void *arg0) {
 /* angle in degrees to a 0..255 fraction of a turn */
 #define WRAP_ANGLE(a) ((((a) % 360) << 8) / 360)
 
-s32 fn_8006BE0C(Fn8006BE0CLight *dst, const Fn8006BE0CLight *src) {
+s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src) {
     s32 result;
     s32 type;
     s32 t;
@@ -904,27 +903,27 @@ s32 fn_8006BE0C(Fn8006BE0CLight *dst, const Fn8006BE0CLight *src) {
     result = 0;
     type = src->type;
     dst->type = type;
-    dst->unk_4 = src->unk_4;
-    dst->unk_8 = src->unk_8;
+    dst->duration = src->duration;
+    dst->start_delay = src->start_delay;
 
     switch (type) {
     case 0:
         dst->flags |= 0x14;
-        t = CLAMP_S(src->u.t0.level);
-        dst->u.t0.level = CLAMP_H(t);
-        dst->u.t0.angle = WRAP_ANGLE(src->u.t0.angle);
-        dst->u.t0.unk_10 = src->u.t0.unk_10;
-        dst->u.t0.unk_14 = src->u.t0.unk_14;
-        dst->u.t0.unk_18 = CLAMP_H((s32)src->u.t0.unk_18);
-        dst->u.t0.unk_19 = CLAMP_H((s32)src->u.t0.unk_19);
+        t = CLAMP_S(src->u.constant.level);
+        dst->u.constant.level = CLAMP_H(t);
+        dst->u.constant.angle = WRAP_ANGLE(src->u.constant.angle);
+        dst->u.constant.attack_time = src->u.constant.attack_time;
+        dst->u.constant.fade_time = src->u.constant.fade_time;
+        dst->u.constant.attack_level = CLAMP_H((s32)src->u.constant.attack_level);
+        dst->u.constant.fade_level = CLAMP_H((s32)src->u.constant.fade_level);
         break;
     case 1:
         dst->flags |= 0x24;
-        t = CLAMP_S(src->u.t1.level);
-        dst->u.t1.level = CLAMP_H(t);
-        t = CLAMP_S(src->u.t1.unk_E);
-        dst->u.t1.unk_E = CLAMP_H(t);
-        dst->u.t1.angle = WRAP_ANGLE(src->u.t1.angle);
+        t = CLAMP_S(src->u.ramp.level);
+        dst->u.ramp.level = CLAMP_H(t);
+        t = CLAMP_S(src->u.ramp.end_level);
+        dst->u.ramp.end_level = CLAMP_H(t);
+        dst->u.ramp.angle = WRAP_ANGLE(src->u.ramp.angle);
         break;
     case 2:
     case 3:
@@ -932,33 +931,33 @@ s32 fn_8006BE0C(Fn8006BE0CLight *dst, const Fn8006BE0CLight *src) {
     case 5:
     case 6:
         dst->flags |= 0x44;
-        dst->u.t2.level = CLAMP_H((s32)src->u.t2.level);
-        dst->u.t2.angle = WRAP_ANGLE(src->u.t2.angle);
-        dst->u.t2.count = src->u.t2.count < 2 ? 2 : src->u.t2.count;
-        dst->u.t2.angle2 = WRAP_ANGLE(src->u.t2.angle2);
-        t = CLAMP_S(src->u.t2.unk_14);
-        dst->u.t2.unk_14 = CLAMP_H(t);
-        dst->u.t2.unk_18 = src->u.t2.unk_18;
-        dst->u.t2.unk_1C = src->u.t2.unk_1C;
-        dst->u.t2.unk_20 = CLAMP_H((s32)src->u.t2.unk_20);
-        dst->u.t2.unk_21 = CLAMP_H((s32)src->u.t2.unk_21);
-        if (dst->u.t2.count < 4) {
-            dst->u.t2.angle2 = 0x40;
+        dst->u.periodic.level = CLAMP_H((s32)src->u.periodic.level);
+        dst->u.periodic.angle = WRAP_ANGLE(src->u.periodic.angle);
+        dst->u.periodic.period = src->u.periodic.period < 2 ? 2 : src->u.periodic.period;
+        dst->u.periodic.phase = WRAP_ANGLE(src->u.periodic.phase);
+        t = CLAMP_S(src->u.periodic.offset);
+        dst->u.periodic.offset = CLAMP_H(t);
+        dst->u.periodic.attack_time = src->u.periodic.attack_time;
+        dst->u.periodic.fade_time = src->u.periodic.fade_time;
+        dst->u.periodic.attack_level = CLAMP_H((s32)src->u.periodic.attack_level);
+        dst->u.periodic.fade_level = CLAMP_H((s32)src->u.periodic.fade_level);
+        if (dst->u.periodic.period < 4) {
+            dst->u.periodic.phase = 0x40;
         }
         break;
     case 7:
     case 8:
         dst->flags |= 0x80;
-        dst->u.t7.center = src->u.t7.center;
-        dst->u.t7.width = src->u.t7.width;
-        t = CLAMP_S(src->u.t7.unk_12);
-        dst->u.t7.unk_12 = CLAMP_H(t);
-        t = CLAMP_S(src->u.t7.unk_10);
-        dst->u.t7.unk_10 = CLAMP_H(t);
-        dst->u.t7.unk_E = (u32)src->u.t7.unk_E >> 1;
-        dst->u.t7.unk_F = (u32)src->u.t7.unk_F >> 1;
-        dst->lo = (dst->u.t7.center - ((u32)dst->u.t7.width >> 1)) << 12;
-        dst->hi = (dst->u.t7.center + ((u32)dst->u.t7.width >> 1)) << 12;
+        dst->u.condition.center = src->u.condition.center;
+        dst->u.condition.width = src->u.condition.width;
+        t = CLAMP_S(src->u.condition.positive_coefficient);
+        dst->u.condition.positive_coefficient = CLAMP_H(t);
+        t = CLAMP_S(src->u.condition.negative_coefficient);
+        dst->u.condition.negative_coefficient = CLAMP_H(t);
+        dst->u.condition.negative_saturation = (u32)src->u.condition.negative_saturation >> 1;
+        dst->u.condition.positive_saturation = (u32)src->u.condition.positive_saturation >> 1;
+        dst->lo = (dst->u.condition.center - ((u32)dst->u.condition.width >> 1)) << 12;
+        dst->hi = (dst->u.condition.center + ((u32)dst->u.condition.width >> 1)) << 12;
         break;
     default:
         result = -2;
@@ -967,23 +966,23 @@ s32 fn_8006BE0C(Fn8006BE0CLight *dst, const Fn8006BE0CLight *src) {
     return result;
 }
 
-s32 fn_8006C134(LGEffect *arg0) {
-    arg0->unk_28 = (arg0->unk_28 | 1);
-    arg0->unk_28 = (arg0->unk_28 & 0xFFFFFFFD);
-    arg0->unk_2C = 0;
-    arg0->unk_30 = arg0->unk_8;
-    if ((arg0->unk_28 & 0x40) != 0) {
-        arg0->unk_38 = (arg0->unk_12 << 16);
+s32 LGEffectStart(LGEffect *effect) {
+    effect->flags = (effect->flags | 1);
+    effect->flags = (effect->flags & 0xFFFFFFFD);
+    effect->elapsed = 0;
+    effect->delay_left = effect->start_delay;
+    if ((effect->flags & 0x40) != 0) {
+        effect->phase_or_lo = (effect->phase << 16);
     }
     return 0;
 }
 
-s32 fn_8006C17C(LGEffect *arg0) {
-    arg0->unk_28 = (arg0->unk_28 & ~0x1);
+s32 LGEffectStop(LGEffect *effect) {
+    effect->flags = (effect->flags & ~0x1);
     return 0;
 }
 
-static inline s32 fn_8006C190_ramp(s32 current, s32 duration, s32 start, s32 end) {
+static inline s32 LGEffectCalcRamp(s32 current, s32 duration, s32 start, s32 end) {
     s32 round;
     s32 difference;
     difference = end - start;
@@ -994,85 +993,85 @@ static inline s32 fn_8006C190_ramp(s32 current, s32 duration, s32 start, s32 end
     return start + difference / duration;
 }
 
-s32 fn_8006C190(LGEffect *arg0, u32 arg1) {
-    s32 v4;
-    u32 v10;
-    s16 v9;
-    s32 v8;
-    s32 v17;
+s32 LGEffectUpdate(LGEffect *effect, u32 step) {
+    s32 scratch_value;
+    u32 angle;
+    s16 magnitude;
+    s32 wave;
+    s32 scaled;
     struct LGCondParam *lab_t1;
 
-    if (arg0->unk_28 & 1) {
-        if (arg0->unk_30 != 0) {
-            arg0->unk_30 -= arg1;
-            if ((s32)arg0->unk_30 < 0) arg0->unk_30 = 0;
+    if (effect->flags & 1) {
+        if (effect->delay_left != 0) {
+            effect->delay_left -= step;
+            if ((s32)effect->delay_left < 0) effect->delay_left = 0;
         } else {
-            arg0->unk_2C += arg1;
-            if (arg0->unk_4 != -1 && arg0->unk_4 < arg0->unk_2C) {
-                if (arg0->unk_28 & 2) arg0->unk_28 &= ~1;
+            effect->elapsed += step;
+            if (effect->duration != -1 && effect->duration < effect->elapsed) {
+                if (effect->flags & 2) effect->flags &= ~1;
             }
         }
     }
-    arg0->unk_28 |= 2;
-    v4 = 0;
-    if ((arg0->unk_28 & 1) && arg0->unk_30 == 0) v4 = 1;
-    if (v4) {
-        if (arg0->unk_28 & 0x10) {
-            v4 = fn_8006C570(arg0, (struct LGEnvelope *)&arg0->unk_10, arg0->unk_C);
-            fn_8006C634(v4, arg0->unk_E, &arg0->unk_34);
-        } else if (arg0->unk_28 & 0x20) {
-            v4 = fn_8006C190_ramp(arg0->unk_2C, arg0->unk_4, arg0->unk_C, *(s16 *)&arg0->unk_E);
-            fn_8006C634(v4, arg0->unk_10, &arg0->unk_34);
-        } else if (arg0->unk_28 & 0x40) {
-            arg1 = (arg1 << 24) / arg0->unk_10;
-            arg0->unk_38 += arg1;
-            if (arg0->unk_38 >= 0x1000000) arg0->unk_38 -= arg0->unk_38 & ~0xFFFFFF;
-            v9 = fn_8006C570(arg0, (struct LGEnvelope *)((u8 *)arg0 + 0x18), arg0->level);
-            switch (arg0->unk_0) {
+    effect->flags |= 2;
+    scratch_value = 0;
+    if ((effect->flags & 1) && effect->delay_left == 0) scratch_value = 1;
+    if (scratch_value) {
+        if (effect->flags & 0x10) {
+            scratch_value = LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level);
+            LGEffectCalcDirectedForce(scratch_value, effect->angle, &effect->force);
+        } else if (effect->flags & 0x20) {
+            scratch_value = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
+            LGEffectCalcDirectedForce(scratch_value, effect->period_or_ramp_angle, &effect->force);
+        } else if (effect->flags & 0x40) {
+            step = (step << 24) / effect->period_or_ramp_angle;
+            effect->phase_or_lo += step;
+            if (effect->phase_or_lo >= 0x1000000) effect->phase_or_lo -= effect->phase_or_lo & ~0xFFFFFF;
+            magnitude = LGEffectApplyEnvelope(effect, (struct LGEnvelope *)((u8 *)effect + 0x18), effect->level);
+            switch (effect->type) {
             case 2:
-                v10 = (arg0->unk_38 >> 16) & 0xFF;
-                if (v10 < 64) v4 = lbl_8019E014[v10];
-                else if (v10 < 128) v4 = lbl_8019E014[127 - v10];
-                else if (v10 < 192) v4 = -lbl_8019E014[v10 - 128];
-                else v4 = -lbl_8019E014[255 - v10];
-                v8 = v4;
+                angle = (effect->phase_or_lo >> 16) & 0xFF;
+                if (angle < 64) scratch_value = lg_sine_table[angle];
+                else if (angle < 128) scratch_value = lg_sine_table[127 - angle];
+                else if (angle < 192) scratch_value = -lg_sine_table[angle - 128];
+                else scratch_value = -lg_sine_table[255 - angle];
+                wave = scratch_value;
                 break;
             case 3:
-                v8 = -1024;
-                if ((arg0->unk_38 >> 16) < 128) v8 = 1024;
+                wave = -1024;
+                if ((effect->phase_or_lo >> 16) < 128) wave = 1024;
                 break;
             case 4:
-                v10 = (arg0->unk_38 >> 16) & 0xFF;
-                if (v10 < 64) v4 = lbl_8019E094[v10];
-                else if (v10 < 128) v4 = lbl_8019E094[127 - v10];
-                else if (v10 < 192) v4 = -lbl_8019E094[v10 - 128];
-                else v4 = -lbl_8019E094[255 - v10];
-                v8 = v4;
+                angle = (effect->phase_or_lo >> 16) & 0xFF;
+                if (angle < 64) scratch_value = lg_ramp_table[angle];
+                else if (angle < 128) scratch_value = lg_ramp_table[127 - angle];
+                else if (angle < 192) scratch_value = -lg_ramp_table[angle - 128];
+                else scratch_value = -lg_ramp_table[255 - angle];
+                wave = scratch_value;
                 break;
-            case 5: v8 = lbl_8019E094[(arg0->unk_38 >> 18) & 63]; break;
-            case 6: v8 = lbl_8019E094[(255 - ((arg0->unk_38 >> 16) & 255)) >> 2]; break;
-            default: v8 = 0; break;
+            case 5: wave = lg_ramp_table[(effect->phase_or_lo >> 18) & 63]; break;
+            case 6: wave = lg_ramp_table[(255 - ((effect->phase_or_lo >> 16) & 255)) >> 2]; break;
+            default: wave = 0; break;
             }
-            v4 = 512;
-            if (v8 < 0) v4 = -512;
-            v17 = v8 * v9;
-            v17 += v4;
-            v4 = v17 / 1024 + arg0->unk_14;
-            fn_8006C634(v4, arg0->unk_E, &arg0->unk_34);
-        } else if (arg0->unk_28 & 0x80) {
-            lab_t1 = &arg0->cond;
-            switch (arg0->unk_0) {
+            scratch_value = 512;
+            if (wave < 0) scratch_value = -512;
+            scaled = wave * magnitude;
+            scaled += scratch_value;
+            scratch_value = scaled / 1024 + effect->offset;
+            LGEffectCalcDirectedForce(scratch_value, effect->angle, &effect->force);
+        } else if (effect->flags & 0x80) {
+            lab_t1 = &effect->cond;
+            switch (effect->type) {
             case 7:
-                arg0->unk_34 = fn_8006C6E8(arg0, lab_t1);
+                effect->force = LGEffectCalcSpring(effect, lab_t1);
                 break;
             case 8:
-                arg0->unk_34 = fn_8006C788(arg0, lab_t1);
-                if ((s32)arg0->unk_34 == 0) arg0->unk_34 = arg0->unk_34 + 1;
+                effect->force = LGEffectCalcDamper(effect, lab_t1);
+                if ((s32)effect->force == 0) effect->force = effect->force + 1;
                 break;
-            default: arg0->unk_34 = 0; break;
+            default: effect->force = 0; break;
             }
         } else return 0;
-    } else arg0->unk_34 = 0;
+    } else effect->force = 0;
     return 1;
 }
 
@@ -1087,36 +1086,34 @@ static inline s32 interpolate(s32 start, s32 end, s32 current, s32 duration) {
     return start + difference / duration;
 }
 
-s32 fn_8006C570(LGEffect *arg0, struct LGEnvelope *arg1, s32 arg2) {
+s32 LGEffectApplyEnvelope(LGEffect *effect, struct LGEnvelope *envelope, s32 level) {
     u32 current;
     s32 negative;
     s32 magnitude;
     s32 result;
     s32 duration;
     s32 start;
-    s32 round;
-    s32 delta;
     u32 end;
 
-    current = arg0->unk_2C;
-    magnitude = PPC_ABS(arg2);
-    negative = (u32)arg2 >> 31;
+    current = effect->elapsed;
+    magnitude = PPC_ABS(level);
+    negative = (u32)level >> 31;
     result = magnitude;
-    duration = arg1->unk_0;
+    duration = envelope->attack_time;
     if (current < duration) {
-        start = arg1->unk_8;
+        start = envelope->attack_level;
         result = interpolate(start, magnitude, current, duration);
     } else {
-        end = arg0->unk_4;
+        end = effect->duration;
         if (end != 0xFFFFFFFF) {
-            duration = arg1->unk_4;
+            duration = envelope->fade_time;
             if (current > end - duration) {
                 if (current < end) {
                     result = current - (end - duration);
-                    start = arg1->unk_9;
+                    start = envelope->fade_level;
                     result = interpolate(magnitude, start, result, duration);
                 } else {
-                    result = arg1->unk_9;
+                    result = envelope->fade_level;
                 }
             }
         }
@@ -1125,82 +1122,82 @@ s32 fn_8006C570(LGEffect *arg0, struct LGEnvelope *arg1, s32 arg2) {
     return result;
 }
 
-void fn_8006C634(u32 arg0, u32 arg1, s32 *arg2) {
-    u32 v0;
-    s32 v1;
-    s32 unk_1;
-    s32 v4;
+void LGEffectCalcDirectedForce(u32 level, u32 angle, s32 *force) {
+    u32 dir;
+    s32 sine;
+    s32 scaled_force;
+    s32 round;
 
-    v0 = arg1 & 0xFF;
-    if (v0 < 64) {
-        v1 = lbl_8019E014[v0];
-    } else if (v0 < 128) {
-        v1 = lbl_8019E014[127 - v0];
-    } else if (v0 < 192) {
-        v1 = -lbl_8019E014[v0 - 128];
+    dir = angle & 0xFF;
+    if (dir < 64) {
+        sine = lg_sine_table[dir];
+    } else if (dir < 128) {
+        sine = lg_sine_table[127 - dir];
+    } else if (dir < 192) {
+        sine = -lg_sine_table[dir - 128];
     } else {
-        v1 = -lbl_8019E014[255 - v0];
+        sine = -lg_sine_table[255 - dir];
     }
-    unk_1 = arg0 * v1;
-    v4 = 0x1FE00;
-    if (unk_1 < 0) {
-        v4 = -0x1FE00;
+    scaled_force = level * sine;
+    round = 0x1FE00;
+    if (scaled_force < 0) {
+        round = -0x1FE00;
     }
     {
-        s32 scaled = unk_1 * 127;
-        scaled += v4;
-        *arg2 = -(scaled / 0x3FC00);
+        s32 scaled = scaled_force * 127;
+        scaled += round;
+        *force = -(scaled / 0x3FC00);
     }
 }
 
-s32 fn_8006C6E8(LGEffect *arg0, struct LGCondParam *arg1) {
-    s32 count;
+s32 LGEffectCalcSpring(LGEffect *effect, struct LGCondParam *cond) {
+    s32 bound;
     s32 current;
     s32 value;
     s32 delta;
 
-    count = arg0->unk_38;
-    current = *(s32 *)((u8 *)arg0->owner + 0xc);
-    if (current < count) {
-        delta = current - count;
-        value = delta * arg1->unk_4 / 0x20000;
-        if (-(s32)arg1->unk_2 > value) {
-            value = -(s32)arg1->unk_2;
+    bound = effect->phase_or_lo;
+    current = *(s32 *)((u8 *)effect->owner + 0xc);
+    if (current < bound) {
+        delta = current - bound;
+        value = delta * cond->negative_coefficient / 0x20000;
+        if (-(s32)cond->negative_saturation > value) {
+            value = -(s32)cond->negative_saturation;
         }
-        if (arg1->unk_2 < value) {
-            value = arg1->unk_2;
+        if (cond->negative_saturation < value) {
+            value = cond->negative_saturation;
         }
         return -value;
     }
 
-    count = arg0->unk_3C;
-    if (current > count) {
-        delta = current - count;
-        value = delta * arg1->unk_6 / 0x20000;
-        if (-((s32)arg1->unk_3) > value) {
-            value = -((s32)arg1->unk_3);
+    bound = effect->hi;
+    if (current > bound) {
+        delta = current - bound;
+        value = delta * cond->positive_coefficient / 0x20000;
+        if (-((s32)cond->positive_saturation) > value) {
+            value = -((s32)cond->positive_saturation);
         }
-        if (arg1->unk_3 < value) {
-            value = arg1->unk_3;
+        if (cond->positive_saturation < value) {
+            value = cond->positive_saturation;
         }
         return -value;
     }
     return 0;
 }
 
-s32 fn_8006C788(LGEffect *arg0, struct LGCondParam *arg1) {
+s32 LGEffectCalcDamper(LGEffect *effect, struct LGCondParam *cond) {
     s32 current;
     s32 scale;
     s32 limit;
     s32 value;
 
-    current = *(s32 *)((u8 *)arg0->owner + 0x64);
+    current = *(s32 *)((u8 *)effect->owner + 0x64);
     if (current < 0) {
-        scale = -arg1->unk_4;
-        limit = arg1->unk_2;
+        scale = -cond->negative_coefficient;
+        limit = cond->negative_saturation;
     } else {
-        scale = -arg1->unk_6;
-        limit = arg1->unk_3;
+        scale = -cond->positive_coefficient;
+        limit = cond->positive_saturation;
     }
     current *= scale;
     scale = -limit;
@@ -1214,67 +1211,67 @@ s32 fn_8006C788(LGEffect *arg0, struct LGCondParam *arg1) {
     return value;
 }
 
-static inline void fn_8006C7E8_copy(LGFFData *arg0, s32 *src) {
+static inline void LGFFLoadFilter(LGFFData *ff, s32 *src) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        arg0->unk_10[i] = src[i];
-        arg0->unk_38[i] = 0;
+        ff->filter_coefs[i] = src[i];
+        ff->filter_history[i] = 0;
     }
 }
 
-void fn_8006C7E8(LGFFData *arg0, void *arg1) {
+void LGFFInitState(LGFFData *ff, void *self) {
     u32 local[1] = {0x1000};
     s32 i;
 
-    arg0->unk_4 = 0;
-    arg0->unk_60 = 0;
-    arg0->unk_E8 = 0;
+    ff->last_time = 0;
+    ff->filter_pos = 0;
+    ff->history_pos = 0;
 
     for (i = 0; i < 16; i++) {
-        arg0->unk_68[i] = 0;
-        arg0->unk_A8[i] = 0;
+        ff->delta_history[i] = 0;
+        ff->time_history[i] = 0;
     }
 
-    arg0->unk_0 = arg1;
-    arg0->unk_EC = 0;
-    arg0->unk_C = 0;
-    arg0->unk_8 = 0;
-    arg0->unk_64 = 0;
+    ff->self = self;
+    ff->output_force = 0;
+    ff->position = 0;
+    ff->wheel = 0;
+    ff->velocity = 0;
 
-    arg0->unk_4 = OSGetTick() / ((OS_BUS_CLOCK / 4) / 1000);
+    ff->last_time = OSGetTick() / ((OS_BUS_CLOCK / 4) / 1000);
 
-    fn_8006C7E8_copy(arg0, (s32 *)local);
+    LGFFLoadFilter(ff, (s32 *)local);
 
-    arg0->unk_60 = 0;
+    ff->filter_pos = 0;
 
     {
         s32 j;
         for (j = 0; j < 10; j++) {
-            lbl_8019E114[j] = lbl_801327F8[j] * 4096.0f;
+            lg_velocity_filter_fixed[j] = lg_velocity_filter_coefs[j] * 4096.0f;
         }
     }
 
-    fn_8006C7E8_copy(arg0, lbl_8019E114);
+    LGFFLoadFilter(ff, lg_velocity_filter_fixed);
 
-    arg0->unk_60 = 0;
+    ff->filter_pos = 0;
 }
 
 /* Pushes (d, dt) into the ring buffers; returns dt. */
-static inline u32 fn_8006C92C_push(LGFFData *arg0, s32 d, u32 dt) {
-    arg0->unk_E8--;
-    if (arg0->unk_E8 < 0) {
-        arg0->unk_E8 = 15;
+static inline u32 LGFFPushSample(LGFFData *ff, s32 d, u32 dt) {
+    ff->history_pos--;
+    if (ff->history_pos < 0) {
+        ff->history_pos = 15;
     }
-    arg0->unk_68[arg0->unk_E8] = d;
-    arg0->unk_A8[arg0->unk_E8] = dt;
+    ff->delta_history[ff->history_pos] = d;
+    ff->time_history[ff->history_pos] = dt;
     return dt;
 }
 
 /* Sums the samples of the last 16 ms and runs the 10-tap filter over the sum history. */
-static inline void fn_8006C92C_filter(LGFFData *arg0) {
+static inline void LGFFFilterVelocity(LGFFData *ff) {
     s32 i;
     s32 idx;
-    s32 sumD;
+    s32 delta_sum;
     u32 sumT;
     s32 t;
     s32 excess;
@@ -1284,10 +1281,10 @@ static inline void fn_8006C92C_filter(LGFFData *arg0) {
     s32 acc;
     s32 k;
 
-    idx = arg0->unk_E8;
-    for (i = 0, sumT = 0, sumD = 0; i < 16 && sumT < 16; i++) {
-        sumD += arg0->unk_68[idx];
-        sumT += arg0->unk_A8[idx++];
+    idx = ff->history_pos;
+    for (i = 0, sumT = 0, delta_sum = 0; i < 16 && sumT < 16; i++) {
+        delta_sum += ff->delta_history[idx];
+        sumT += ff->time_history[idx++];
         if (idx == 16) {
             idx = 0;
         }
@@ -1299,40 +1296,40 @@ static inline void fn_8006C92C_filter(LGFFData *arg0) {
             idx = 15;
         }
         excess = sumT - 16;
-        t = arg0->unk_A8[idx];
-        dd = arg0->unk_68[idx];
+        t = ff->time_history[idx];
+        dd = ff->delta_history[idx];
         round = t / 2;
         if (excess < 0) {
             round = -round;
         }
         dd = excess * dd;
         dd += round;
-        sumD -= dd / t;
+        delta_sum -= dd / t;
     }
 
-    arg0->unk_38[arg0->unk_60++] = sumD;
-    if (arg0->unk_60 > 9) {
-        arg0->unk_60 = 0;
+    ff->filter_history[ff->filter_pos++] = delta_sum;
+    if (ff->filter_pos > 9) {
+        ff->filter_pos = 0;
     }
     acc = 0;
     for (j = 9; j >= 0; j--) {
-        k = arg0->unk_60++;
-        acc += arg0->unk_38[k] * arg0->unk_10[j];
-        if (arg0->unk_60 > 9) {
-            arg0->unk_60 = 0;
+        k = ff->filter_pos++;
+        acc += ff->filter_history[k] * ff->filter_coefs[j];
+        if (ff->filter_pos > 9) {
+            ff->filter_pos = 0;
         }
     }
-    arg0->unk_64 = acc;
+    ff->velocity = acc;
 }
 
-static inline s32 fn_8006C92C_clamp127(s32 x) {
+static inline s32 LGClampForce(s32 x) {
     x = x < -127 ? -127 : x;
     x = x > 127 ? 127 : x;
     return x;
 }
 
 /* x * scale / 255, rounded away from zero. */
-static inline s32 fn_8006C92C_scale(s32 x, s32 scale) {
+static inline s32 LGApplyGain(s32 x, s32 scale) {
     s32 round;
 
     round = x < 0 ? -127 : 127;
@@ -1342,12 +1339,12 @@ static inline s32 fn_8006C92C_scale(s32 x, s32 scale) {
     return x;
 }
 
-s32 fn_8006C92C(LGFFData *arg0) {
+s32 LGFFUpdate(LGFFData *ff) {
     u32 dt;
     s32 a;
     s32 b;
     u32 now;
-    s32 oldD;
+    s32 previous_wheel;
     s32 level;
     s32 round;
     s32 v;
@@ -1360,22 +1357,22 @@ s32 fn_8006C92C(LGFFData *arg0) {
     a = 0;
     b = 0;
     now = OSGetTick() / (OS_TIMER_CLOCK / 1000);
-    flags = now - arg0->unk_4;  /* elapsed ms; flags is reused as scratch below */
-    arg0->unk_4 = now;
-    oldD = arg0->unk_8;
-    arg0->unk_8 = ((LGSub *)arg0->unk_0->values)->unk_47;
-    arg0->unk_C = arg0->unk_8 << 12;
-    dt = fn_8006C92C_push(arg0, arg0->unk_8 - oldD, flags);
-    fn_8006C92C_filter(arg0);
+    flags = now - ff->last_time;  /* elapsed ms; flags is reused as scratch below */
+    ff->last_time = now;
+    previous_wheel = ff->wheel;
+    ff->wheel = ((LGSub *)ff->self->device)->wheel;
+    ff->position = ff->wheel << 12;
+    dt = LGFFPushSample(ff, ff->wheel - previous_wheel, flags);
+    LGFFFilterVelocity(ff);
 
     for (n = 0; n < 64; n++) {
-        obj = arg0->unk_0->items[n];
-        if (obj != NULL && (obj->unk_28 & 1)) {
+        obj = ff->self->items[n];
+        if (obj != NULL && (obj->flags & 1)) {
             s32 sel;
-            fn_8006C190(obj, dt);
-            flags = obj->unk_28;
-            if ((flags & 1) && obj->unk_30 == 0) {
-                level = fn_8006C92C_clamp127(obj->unk_34);
+            LGEffectUpdate(obj, dt);
+            flags = obj->flags;
+            if ((flags & 1) && obj->delay_left == 0) {
+                level = LGClampForce(obj->force);
                 sel = flags & 4;
             } else {
                 level = 0;
@@ -1389,16 +1386,16 @@ s32 fn_8006C92C(LGFFData *arg0) {
         }
     }
 
-    scale = arg0->unk_0->unk_11F4;
+    scale = ff->self->gain;
     a = a > 128 ? 128 : a;
     v = a < -128 ? -128 : a;
     if (v < 0) {
-        v = -lbl_8019DF90[-v];
+        v = -lg_force_response_table[-v];
     } else {
-        v = lbl_8019DF90[v];
+        v = lg_force_response_table[v];
     }
     if (scale < 255) {
-        v = fn_8006C92C_scale(v, scale);
+        v = LGApplyGain(v, scale);
         round = 127;
         if (b < 0) {
             round = -127;
@@ -1413,12 +1410,12 @@ s32 fn_8006C92C(LGFFData *arg0) {
     if (level >= -128) {
         r = level;
     }
-    if (arg0->unk_EC != r) {
-        arg0->unk_EC = r;
+    if (ff->output_force != r) {
+        ff->output_force = r;
         if (r == 0) {
-            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x400, 0);
+            SIControlSteering(((LGSub *)ff->self->device)->index, 0x400, 0);
         } else {
-            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x600, r);
+            SIControlSteering(((LGSub *)ff->self->device)->index, 0x600, r);
         }
     }
     return r;

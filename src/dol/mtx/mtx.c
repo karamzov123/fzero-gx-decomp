@@ -51,57 +51,57 @@ typedef struct Vec { f32 x, y, z; } Vec;
 
 static void __PSMTXRotAxisRadInternal(register Mtx m, const register Vec * axis, register f32 sT, register f32 cT) {
     register f32 tT, fc0;
-    register f32 tmp0, tmp1, tmp2, tmp3, tmp4;
-    register f32 tmp5, tmp6, tmp7, tmp8, tmp9;
-    tmp9 = 0.5f;
-    tmp8 = 3.0f;
+    register f32 axis_xy_work, axis_z, row0_xy_work, row1_xy_work, row2_xy_work;
+    register f32 row2_zw_work, row1_zw_work, row1_x_work, row0_zw_work, half_or_sin_axis;
+    half_or_sin_axis = 0.5f;
+    row0_zw_work = 3.0f;
 
 #ifdef __MWERKS__
     asm {
         frsp cT, cT;
-        psq_l tmp0, 0(axis), 0, 0;
+        psq_l axis_xy_work, 0(axis), 0, 0;
         frsp sT, sT;
-        lfs tmp1, 8(axis);
-        ps_mul tmp2, tmp0, tmp0;
-        fadds tmp7, tmp9, tmp9;
-        ps_madd tmp3, tmp1, tmp1, tmp2;
-        fsubs fc0, tmp9, tmp9;
-        ps_sum0 tmp4, tmp3, tmp1, tmp2;
-        fsubs tT, tmp7, cT;
-        frsqrte tmp5, tmp4;
-        fmuls tmp2, tmp5, tmp5;
-        fmuls tmp3, tmp5, tmp9;
-        fnmsubs tmp2, tmp2, tmp4, tmp8;
-        fmuls tmp5, tmp2, tmp3;
+        lfs axis_z, 8(axis);
+        ps_mul row0_xy_work, axis_xy_work, axis_xy_work;
+        fadds row1_x_work, half_or_sin_axis, half_or_sin_axis;
+        ps_madd row1_xy_work, axis_z, axis_z, row0_xy_work;
+        fsubs fc0, half_or_sin_axis, half_or_sin_axis;
+        ps_sum0 row2_xy_work, row1_xy_work, axis_z, row0_xy_work;
+        fsubs tT, row1_x_work, cT;
+        frsqrte row2_zw_work, row2_xy_work;
+        fmuls row0_xy_work, row2_zw_work, row2_zw_work;
+        fmuls row1_xy_work, row2_zw_work, half_or_sin_axis;
+        fnmsubs row0_xy_work, row0_xy_work, row2_xy_work, row0_zw_work;
+        fmuls row2_zw_work, row0_xy_work, row1_xy_work;
         ps_merge00  cT, cT, cT;
-        ps_muls0 tmp0, tmp0, tmp5;
-        ps_muls0 tmp1, tmp1, tmp5;
-        ps_muls0 tmp4, tmp0, tT;
-        ps_muls0 tmp9, tmp0, sT;
-        ps_muls0 tmp5, tmp1, tT;
-        ps_muls1 tmp3, tmp4, tmp0;
-        ps_muls0 tmp2, tmp4, tmp0;
-        ps_muls0 tmp4, tmp4, tmp1;
-        fnmsubs tmp6, tmp1, sT, tmp3;
-        fmadds tmp7, tmp1, sT, tmp3;
-        ps_neg tmp0, tmp9;
-        ps_sum0 tmp8, tmp4, fc0, tmp9;
-        ps_sum0 tmp2, tmp2, tmp6, cT;
-        ps_sum1 tmp3, cT, tmp7, tmp3;
-        ps_sum0 tmp6, tmp0, fc0, tmp4;
-        psq_st tmp8, 8(m), 0, 0;
-        ps_sum0 tmp0, tmp4, tmp4, tmp0;
-        psq_st tmp2, 0(m), 0, 0;
-        ps_muls0 tmp5, tmp5, tmp1;
-        psq_st tmp3, 16(m), 0, 0;
-        ps_sum1 tmp4, tmp9, tmp0, tmp4;
-        psq_st tmp6, 24(m), 0, 0;
-        ps_sum0 tmp5, tmp5, fc0, cT;
-        psq_st tmp4, 32(m), 0, 0;
-        psq_st tmp5, 40(m), 0, 0;
+        ps_muls0 axis_xy_work, axis_xy_work, row2_zw_work;
+        ps_muls0 axis_z, axis_z, row2_zw_work;
+        ps_muls0 row2_xy_work, axis_xy_work, tT;
+        ps_muls0 half_or_sin_axis, axis_xy_work, sT;
+        ps_muls0 row2_zw_work, axis_z, tT;
+        ps_muls1 row1_xy_work, row2_xy_work, axis_xy_work;
+        ps_muls0 row0_xy_work, row2_xy_work, axis_xy_work;
+        ps_muls0 row2_xy_work, row2_xy_work, axis_z;
+        fnmsubs row1_zw_work, axis_z, sT, row1_xy_work;
+        fmadds row1_x_work, axis_z, sT, row1_xy_work;
+        ps_neg axis_xy_work, half_or_sin_axis;
+        ps_sum0 row0_zw_work, row2_xy_work, fc0, half_or_sin_axis;
+        ps_sum0 row0_xy_work, row0_xy_work, row1_zw_work, cT;
+        ps_sum1 row1_xy_work, cT, row1_x_work, row1_xy_work;
+        ps_sum0 row1_zw_work, axis_xy_work, fc0, row2_xy_work;
+        psq_st row0_zw_work, 8(m), 0, 0;
+        ps_sum0 axis_xy_work, row2_xy_work, row2_xy_work, axis_xy_work;
+        psq_st row0_xy_work, 0(m), 0, 0;
+        ps_muls0 row2_zw_work, row2_zw_work, axis_z;
+        psq_st row1_xy_work, 16(m), 0, 0;
+        ps_sum1 row2_xy_work, half_or_sin_axis, axis_xy_work, row2_xy_work;
+        psq_st row1_zw_work, 24(m), 0, 0;
+        ps_sum0 row2_zw_work, row2_zw_work, fc0, cT;
+        psq_st row2_xy_work, 32(m), 0, 0;
+        psq_st row2_zw_work, 40(m), 0, 0;
     }
 #else
-    (void)m; (void)axis; (void)sT; (void)cT; (void)tT; (void)fc0; (void)tmp0; (void)tmp1; (void)tmp2; (void)tmp3; (void)tmp4; (void)tmp5; (void)tmp6; (void)tmp7; (void)tmp8; (void)tmp9;
+    (void)m; (void)axis; (void)sT; (void)cT; (void)tT; (void)fc0; (void)axis_xy_work; (void)axis_z; (void)row0_xy_work; (void)row1_xy_work; (void)row2_xy_work; (void)row2_zw_work; (void)row1_zw_work; (void)row1_x_work; (void)row0_zw_work; (void)half_or_sin_axis;
 #endif
 }
 
@@ -173,17 +173,17 @@ void PSMTXQuat(Mtx m, const Quaternion *q) { f32 s = 2.0f / (q->x*q->x + q->y*q-
 #endif
 
 void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
-    f32 tmp;
+    f32 inv_extent;
 
-    tmp = 1.0f / (r - l);
-    m[0][0] = scaleS * (2.0f * n * tmp);
+    inv_extent = 1.0f / (r - l);
+    m[0][0] = scaleS * (2.0f * n * inv_extent);
     m[0][1] = 0.0f;
-    m[0][2] = (scaleS * (tmp * (r + l))) - transS;
+    m[0][2] = (scaleS * (inv_extent * (r + l))) - transS;
     m[0][3] = 0.0f;
-    tmp = 1.0f / (t - b);
+    inv_extent = 1.0f / (t - b);
     m[1][0] = 0.0f;
-    m[1][1] = scaleT * (2.0f * n * tmp);
-    m[1][2] = (scaleT * (tmp * (t + b))) - transT;
+    m[1][1] = scaleT * (2.0f * n * inv_extent);
+    m[1][2] = (scaleT * (inv_extent * (t + b))) - transT;
     m[1][3] = 0.0f;
     m[2][0] = 0.0f;
     m[2][1] = 0.0f;
@@ -191,21 +191,21 @@ void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32
     m[2][3] = 0.0f;
 }
 
-void C_MTXLightPerspective(f32 *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
+void C_MTXLightPerspective(f32 *out, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
     f32 inv;
 
-    a = 0.5f * a;
-    a = 0.0174532924f * a;
-    a = tanf(a);
+    fovY = 0.5f * fovY;
+    fovY = 0.0174532924f * fovY;
+    fovY = tanf(fovY);
 
-    inv = 1.0f / a;
-    out[0] = c * (inv / b);
+    inv = 1.0f / fovY;
+    out[0] = scaleS * (inv / aspect);
     out[1] = 0.0f;
-    out[2] = -e;
+    out[2] = -transS;
     out[3] = 0.0f;
     out[4] = 0.0f;
-    out[5] = inv * d;
-    out[6] = -f;
+    out[5] = inv * scaleT;
+    out[6] = -transT;
     out[7] = 0.0f;
     out[8] = 0.0f;
     out[9] = 0.0f;

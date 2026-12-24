@@ -44,13 +44,13 @@ void AISetStreamVolLeft(u8 vol);
 
 void AISetStreamVolRight(u8 vol);
 
-ApploaderHeader lbl_8015BFA0 __attribute__((aligned(32)));
+ApploaderHeader os_reboot_apploader_header __attribute__((aligned(32)));
 
 
 
-extern u32 UNK_817FFFF8 AT_ADDRESS(FZGX_ADDR_UNK_817FFFF8);
+extern u32 OSRebootClearedWord AT_ADDRESS(FZGX_ADDR_OSRebootClearedWord);
 
-extern u32 UNK_817FFFFC AT_ADDRESS(FZGX_ADDR_UNK_817FFFFC);
+extern u32 OSRebootHotResetCode AT_ADDRESS(FZGX_ADDR_OSRebootHotResetCode);
 
 extern uintptr_t BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 
@@ -58,15 +58,15 @@ extern uintptr_t BOOT_REGION_END AT_ADDRESS(FZGX_ADDR_BOOT_REGION_END);
 
 extern u8 OS_REBOOT_BOOL AT_ADDRESS(FZGX_ADDR_OS_REBOOT_BOOL);
 
-BOOL lbl_801A67C8;
-void *lbl_801A67C4;
-void *lbl_801A67C0;
+BOOL os_reboot_prepared;
+void *os_save_region_end;
+void *os_save_region_start;
 
 void __OSDoHotReset(int);
 
 static inline void ReadApploader(OSTime time1) {
     if (DVDCheckDisk() == 0 || OSGetTime() - time1 > ((u32)__OSBusClock / 4)) {
-        __OSDoHotReset(UNK_817FFFFC);
+        __OSDoHotReset(OSRebootHotResetCode);
     }
 }
 
@@ -94,7 +94,7 @@ void Run(void *entryPoint) { (void)entryPoint; }
 #endif
 
 void Callback_OSReboot(s32 result, DVDCommandBlock *block) {
-    lbl_801A67C8 = 1;
+    os_reboot_prepared = 1;
 }
 
 void __OSReboot(u32 resetCode, u32 bootDol) {
@@ -107,23 +107,23 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
     u32 offset;
     u32 lab_t5;
     OSDisableInterrupts();
-    UNK_817FFFFC = 0;
-    UNK_817FFFF8 = 0;
+    OSRebootHotResetCode = 0;
+    OSRebootClearedWord = 0;
     OS_REBOOT_BOOL = 1;
-    BOOT_REGION_START = (uintptr_t)lbl_801A67C0;
-    BOOT_REGION_END = (uintptr_t)lbl_801A67C4;
+    BOOT_REGION_START = (uintptr_t)os_save_region_start;
+    BOOT_REGION_END = (uintptr_t)os_save_region_end;
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
     DVDInit();
     DVDSetAutoInvalidation(1);
     DVDResume();
-    lbl_801A67C8 = 0;
+    os_reboot_prepared = 0;
     __DVDPrepareResetAsync(Callback_OSReboot);
     __OSMaskInterrupts(~0x1F);
     __OSUnmaskInterrupts(0x400);
     OSEnableInterrupts();
     time = OSGetTime();
-    while (lbl_801A67C8 != 1) {
+    while (os_reboot_prepared != 1) {
         ReadApploader(time);
     }
     if (!__OSIsGcam && IsStreamEnabled()) {
@@ -137,13 +137,13 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
         AISetStreamPlayState(0);
     }
     lab_t5 = 0;
-    DVDReadAbsAsyncPrio(&dvdCmd2, &lbl_8015BFA0, 32, 0x2440, 0, lab_t5);
+    DVDReadAbsAsyncPrio(&dvdCmd2, &os_reboot_apploader_header, 32, 0x2440, 0, lab_t5);
     time = OSGetTime();
     while (DVDGetCommandBlockStatus(&dvdCmd2)) {
         ReadApploader(time);
     }
-    offset = lbl_8015BFA0.size + 0x20;
-    numBytes = ((((u32)lbl_8015BFA0.rebootSize + 31) & ~31));
+    offset = os_reboot_apploader_header.size + 0x20;
+    numBytes = ((((u32)os_reboot_apploader_header.rebootSize + 31) & ~31));
     lab_t5 = 0;
     DVDReadAbsAsyncPrio(&dvdCmd3, (void *)(FZGX_ADDR___OSRebootBuffer), numBytes, offset + 0x2440, 0, lab_t5);
     time = OSGetTime();
@@ -158,8 +158,8 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
 
 
 void OSSetSaveRegion(void *start, void *end) {
-    lbl_801A67C0 = start;
-    lbl_801A67C4 = end;
+    os_save_region_start = start;
+    os_save_region_end = end;
 }
 
 extern void *__OSSavedRegionEnd;

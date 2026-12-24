@@ -3,9 +3,9 @@
 
 #include "types.h"
 
-/* A table of strings that follow one another; game_b_strtable_get and game_b_strtable_find read it. */
+/* A table of strings that follow one another; strtable_get and strtable_find read it. */
 typedef struct StringTable {
-    /* 0x00 */ u32 count;   /* bit 31: game_b_reloc_table has turned the offsets into addresses */
+    /* 0x00 */ u32 count;   /* bit 31: offset_table_relocate has turned the offsets into addresses */
     /* 0x04 */ char *strings;
 } StringTable;
 

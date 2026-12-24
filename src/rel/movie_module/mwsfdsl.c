@@ -3,15 +3,15 @@
 /* mwsfdsl.c (CRI MWPLY): seamless and loop playback. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int fn_8004F818(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
+extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
 extern void LSC_Start(LSC *loader);
 extern void LSC_SetLpFlg(LSC *loader, int loop);                          /* LSC_SetLpFlg */
 extern void LSC_SetFlowLimit(LSC *loader, int limit);                         /* LSC_SetFlowLimit */
-extern const char *fn_80056A50(LSC *loader, int id);                     /* LSC_GetStmFname */
-extern int fn_80056B50(LSC *loader, int index);                          /* LSC_GetStmId */
+extern const char *LSC_GetStmFname(LSC *loader, int id);                     /* LSC_GetStmFname */
+extern int LSC_GetStmId(LSC *loader, int index);                          /* LSC_GetStmId */
 extern int LSC_GetNumStm(LSC *loader);                                     /* LSC_GetNumStm */
 extern int LSC_GetStat(LSC *loader);                                     /* LSC_GetStat */
-extern void fn_80056CD0(LSC *loader);                                    /* LSC_Stop */
+extern void LSC_Stop(LSC *loader);
 extern int LSC_EntryFileRange(LSC *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
 extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
 extern int SFD_SetConcatPlay(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
@@ -81,7 +81,7 @@ void mwPlyStartFnameLp(MwsPlayer *player, const char *filename) {
         MWSFSVM_Error("E10915A: mwPlyStartFnameLp: fname is NULL.");
         return;
     }
-    fn_80056CD0(player->loader);
+    LSC_Stop(player->loader);
     mwPlyEntryFname(player, filename);
     mwPlySetLpFlg(player, 1);
     mwPlyStartSeamless(player);
@@ -119,7 +119,7 @@ void mwPlyEntryAfs(MwsPlayer *player, int partition, int file) {
         return;
     }
     loader = player->loader;
-    if (fn_8004F818(partition, file, mwsfsl_afs_fname, &directory, &offset, &sector_count) == 0) {
+    if (ADXF_GetFnameRangeEx(partition, file, mwsfsl_afs_fname, &directory, &offset, &sector_count) == 0) {
         LSC_EntryFileRange(loader, mwsfsl_afs_fname, directory, offset, sector_count);
     } else {
         MWSFSVM_Error("E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d", partition, file);
@@ -131,7 +131,7 @@ void mwPlyStartAfsLp(MwsPlayer *player, int partition, int file) {
         MWSFSVM_Error("E1122632: mwPlyStartAfsLp: handle is invalid.");
         return;
     }
-    fn_80056CD0(player->loader);
+    LSC_Stop(player->loader);
     mwPlyEntryAfs(player, partition, file);
     mwPlySetLpFlg(player, 1);
     mwPlyStartSeamless(player);
@@ -149,7 +149,7 @@ const char *mwPlyGetSlFname(MwsPlayer *player, int index) {
         MWSFSVM_Error("E10821B : Invalid value of stm_no : %d", index);
         return 0;
     }
-    return fn_80056A50(player->loader, fn_80056B50(player->loader, index));
+    return LSC_GetStmFname(player->loader, LSC_GetStmId(player->loader, index));
 }
 
 int MWSFLSC_IsFsStatErr(LSC *loader) {

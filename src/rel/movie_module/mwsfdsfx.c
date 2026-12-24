@@ -26,7 +26,7 @@ static void mwsftag_SetSfxTag(MwsPlayer *player);
 void mwsfsfx_SfxErrCbFn(void *object, const char *message);
 void MWSFSFX_Init(void) {
     SFX_Init();
-    SFX_SetErrorCallback(mwsfsfx_SfxErrCbFn, 0);
+    SFX_SetErrFn(mwsfsfx_SfxErrCbFn, 0);
 }
 
 void mwsfsfx_SfxErrCbFn(void *object, const char *message) {
@@ -42,11 +42,11 @@ int MWSFSFX_CalcHnWorkSiz(int width, int height) {
 }
 
 SFXHandle *MWSFSFX_Create(void *buffer, int size, int width, int height) {
-    return SFX_CreateHandle(buffer, size);
+    return SFX_Create(buffer, size);
 }
 
 void MWSFSFX_Destroy(SFXHandle *sfx) {
-    SFX_DestroyHandle(sfx);
+    SFX_Destroy(sfx);
 }
 
 static inline void mwsfsfx_SetPln(SFXPlaneBuffer *plane, void *pixels, int width, int height) {
@@ -68,12 +68,12 @@ void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
     int width;
     int height;
 
-    output->format = mwsfsfx_ConvBufFmt(frame->structure);
+    output->format = mwsfsfx_ConvBufFmt(frame->buffer_format);
     width = frame->width;
     height = frame->height;
     output->frame_width = width;
     output->frame_height = height;
-    if (frame->structure != 3) {
+    if (frame->buffer_format != 3) {
         mwsfsfx_SetPln(&output->y, frame->buffer, width, height);
     } else {
         void *cb;
@@ -86,17 +86,17 @@ void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame) {
         mwsfsfx_SetPln(&output->cb, cb, cb_pitch, height);
         mwsfsfx_SetPln(&output->cr, plane.cr, plane.cr_pitch, height);
     }
-    output->table_source = frame->presentation_time;
-    fn_12_7E8(player->sfx, &tag_data, &tag_size);
+    output->frame_number = frame->movie_frame_number;
+    SFX_GetTagInf(player->sfx, &tag_data, &tag_size);
     output->tag_data = tag_data;
     output->tag_size = tag_size;
-    output->field_58 = 0;
-    output->field_5C = 0;
+    output->cleared_word_a = 0;
+    output->cleared_word_b = 0;
     output->picture_structure = mwsfsfx_ConvPicStruct(player->frame_structure);
     output->chroma_format = mwsfsfx_ConvChromaFmt(player->chroma_format);
-    output->field_68 = player->frame_field_44;
-    output->field_6C = player->frame_field_48;
-    output->field_70 = player->frame_field_4C;
+    output->progressive_frame = player->progressive_frame;
+    output->copied_word_a = player->copied_word_48;
+    output->copied_word_b = player->copied_word_4C;
     output->chroma_position_h = mwsfsfx_ConvChromaPos(player->chroma_position_h);
     output->chroma_position_v = mwsfsfx_ConvChromaPos(player->chroma_position_v);
 }
@@ -193,7 +193,7 @@ void mwPlyFxCnvFrmARGB8888(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    sfxcnv_Cleanup(sfx, &info, output);
+    SFX_CnvFrmARGB8888(sfx, &info, output);
 }
 
 void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
@@ -210,11 +210,11 @@ void mwPlyFxCnvFrmYUV422(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    sfxcnv_CnvFrmYUV422Dispatch(sfx, &info, output);
+    SFX_CnvFrmYUV422(sfx, &info, output);
 }
 
 /* mwPlyFxCnvFrmYUV422 to two planes */
-void mwPlyFxCnvFrmYUV422TwoPlane(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
+void mwPlyFxCnvFrmY84C44(MwsPlayer *player, MwsFrame *frame, void *luma, void *chroma) {
     SFXFrameInfo info;
     SFXHandle *sfx;
 
@@ -228,7 +228,7 @@ void mwPlyFxCnvFrmYUV422TwoPlane(MwsPlayer *player, MwsFrame *frame, void *luma,
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    sfxcnv_CnvFrmY84C44(sfx, &info, luma, chroma);
+    SFX_CnvFrmY84C44(sfx, &info, luma, chroma);
 }
 
 /* Not in the retail code. */
@@ -275,7 +275,7 @@ void mwPlyFxCnvFrmZ16(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    sfxcnv_CnvFrmZ16(sfx, &info, output);
+    SFX_CnvFrmZ16(sfx, &info, output);
 }
 
 void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
@@ -292,7 +292,7 @@ void mwPlyFxCnvFrmZ32(MwsPlayer *player, MwsFrame *frame, void *output) {
     }
     sfx = player->sfx;
     MWSFSFX_CnvFrmInfToSfx(player, frame, &info);
-    sfxcnv_CnvFrmZ32(sfx, &info, output);
+    SFX_CnvFrmZ32(sfx, &info, output);
 }
 
 void mwPlyFxSetCompoMode(MwsPlayer *player, int mode) {
@@ -308,11 +308,11 @@ void mwPlyFxSetCompoMode(MwsPlayer *player, int mode) {
         MWSFSVM_Error("E204012: mwPlyFxSetCompoMode: COMPO_AUTO needs setting in MWPLY Creation.");
         return;
     }
-    fn_12_8DC(player->sfx, mode);
+    SFX_SetCompoMode(player->sfx, mode);
 }
 
 void MWSFSFX_SetCompoMode(MwsPlayer *player, int mode) {
-    fn_12_8DC(player->sfx, mode);
+    SFX_SetCompoMode(player->sfx, mode);
 }
 
 int mwPlyFxGetCompoMode(MwsPlayer *player) {
@@ -320,15 +320,15 @@ int mwPlyFxGetCompoMode(MwsPlayer *player) {
         MWSFSVM_Error("E2011915: mwPlyFxGetCompoMode: handle is invalid.");
         return 0;
     }
-    return fn_12_8D4(player->sfx);
+    return SFX_GetCompoMode(player->sfx);
 }
 
 void MWSFSFX_SetColAdj(MwsPlayer *player, int adjustment) {
-    fn_12_750(player->sfx, adjustment);
+    SFX_SetColAdj(player->sfx, adjustment);
 }
 
 void MWSFD_SetColAdj(MwsPlayer *player, int adjustment) {
-    fn_12_750(player->sfx, adjustment);
+    SFX_SetColAdj(player->sfx, adjustment);
 }
 
 void mwPlyFxSetOutBufSize(MwsPlayer *player, int width, int height) {
@@ -336,7 +336,7 @@ void mwPlyFxSetOutBufSize(MwsPlayer *player, int width, int height) {
         MWSFSVM_Error("E2011916: mwPlyFxSetOutBufSize: handle is invalid.");
         return;
     }
-    fn_12_8C8(player->sfx, width, height);
+    SFX_SetOutBufSize(player->sfx, width, height);
 }
 
 void mwPlyFxGetOutBufSize(MwsPlayer *player, s32 *width, s32 *height) {
@@ -344,7 +344,7 @@ void mwPlyFxGetOutBufSize(MwsPlayer *player, s32 *width, s32 *height) {
         MWSFSVM_Error("E2011917: mwPlyFxGetOutBufSize: handle is invalid.");
         return;
     }
-    fn_12_8B4(player->sfx, width, height);
+    SFX_GetOutBufSize(player->sfx, width, height);
 }
 
 /* Not in the retail code. */
@@ -430,7 +430,7 @@ void MWSFTAG_InitTagInf(MwsPlayer *player) {
     player->tag_state = 0;
     player->tag_data = 0;
     player->tag_size = 0;
-    player->previous_picture_order = -1;
+    player->previous_concat_count = -1;
 }
 
 void MWSFTAG_ResetAinfSj(MwsPlayer *player) {
@@ -514,36 +514,36 @@ static void mwsftag_SetSfxTag(MwsPlayer *player) {
     data = player->tag_data;
     sfx = player->sfx;
     if (data == 0) {
-        fn_12_818(sfx, 0, 0);
+        SFX_SetTagInf(sfx, 0, 0);
         return;
     }
     source.data = data;
     source.len = player->tag_size;
     if (SJ_SearchTag(&source, "SFXINFS", "SFXINFE", &result) == 0) {
-        fn_12_818(sfx, 0, 0);
+        SFX_SetTagInf(sfx, 0, 0);
         return;
     }
-    fn_12_818(sfx, result.data, result.len);
+    SFX_SetTagInf(sfx, result.data, result.len);
 }
 
-void MWSFSFX_ResetSfxState(MwsPlayer *player, f32 near_clip, f32 far_clip) {
-    fn_12_7C4(player->sfx, near_clip, far_clip);
+void MWSFSFX_SetZclip(MwsPlayer *player, f32 near_clip, f32 far_clip) {
+    SFX_SetZclip(player->sfx, near_clip, far_clip);
 }
 
-void MWSFSFX_ClearSfxState(MwsPlayer *player, f32 *near_clip, f32 *far_clip) {
-    fn_12_7A0(player->sfx, near_clip, far_clip);
+void MWSFSFX_GetZclip(MwsPlayer *player, f32 *near_clip, f32 *far_clip) {
+    SFX_GetZclip(player->sfx, near_clip, far_clip);
 }
 
-void MWSFSFX_SetSfxParams(MwsPlayer *player, int value_a, int value_b, int flag) {
-    fn_12_77C(player->sfx, value_a, value_b, flag == 1);
+void MWSFSFX_SetLuminance(MwsPlayer *player, int value_a, int value_b, int flag) {
+    SFX_SetLuminance(player->sfx, value_a, value_b, flag == 1);
 }
 
-void MWSFSFX_GetSfxParams(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
+void MWSFSFX_GetLuminance(MwsPlayer *player, int *value_a, int *value_b, int *flag) {
     s32 a;
     s32 b;
     s32 f;
 
-    fn_12_758(player->sfx, &a, &b, &f);
+    SFX_GetLuminance(player->sfx, &a, &b, &f);
     if (f == 1) {
         *flag = 1;
     } else {
@@ -554,15 +554,15 @@ void MWSFSFX_GetSfxParams(MwsPlayer *player, int *value_a, int *value_b, int *fl
 }
 
 void MWSFSFX_SetPicUsrDat(MwsPlayer *player, const void *data, int size) {
-    SFX_SUD_SetData(player->sfx, data, size);
+    SFX_SetPicUsrDat(player->sfx, data, size);
 }
 
 int MWSFSFX_IsFrmCcs(MwsPlayer *player) {
-    return SFX_SUD_IsTypeC(player->sfx);
+    return SFX_GetTypeCcs(player->sfx);
 }
 
 int MWSFD_IsFrmDivField(MwsPlayer *player) {
-    return SFX_SUD_IsTypeD(player->sfx);
+    return SFX_GetTypeDivField(player->sfx);
 }
 
 /* Not in the retail code. */

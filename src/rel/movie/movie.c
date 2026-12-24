@@ -24,9 +24,9 @@ typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
 typedef struct MoviePlayer MoviePlayer;
 typedef struct MoviePlayerVtbl {
     u8 pad_0[0x14];
-    void (*stop)(MoviePlayer *);                /* 0x14 */
+    void (*destroy)(MoviePlayer *);                /* 0x14 */
     void (*start)(MoviePlayer *, void *);       /* 0x18 */
-    void (*close)(MoviePlayer *);               /* 0x1C */
+    void (*stop)(MoviePlayer *);               /* 0x1C */
     s32 (*getState)(MoviePlayer *);             /* 0x20 */
     u8 pad_24[4];
     void (*setPause)(MoviePlayer *, s32);       /* 0x28 */
@@ -47,28 +47,28 @@ typedef struct MovieFrame {
 
 typedef struct MovieCommand {
     s16 type;
-    s16 arg;
-    s16 duration;
+    s16 param;
+    s16 frames;
 } MovieCommand;
 
 typedef struct MovieInit {
     f32 rate;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
+    u32 display_cycle;
+    u32 display_latency;
+    u32 server_mode;
     u8 pad_10[0x10];
 } MovieInit;
 
 typedef struct MovieConfig {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    void *unk_18;
-    u32 unk_1C;
-    u32 unk_20;
+    u32 file_type;
+    u32 maximum_bps;
+    u32 width;
+    u32 height;
+    u32 frame_count;
+    u32 stream_count;
+    void *work;
+    u32 work_size;
+    u32 composition_mode;
     u8 pad_24[0xC];
 } MovieConfig;
 
@@ -82,12 +82,12 @@ typedef struct MovieSubtitle {
     u8 text[0x100];
 } MovieSubtitle;
 
-typedef struct MovieTask {
+typedef struct MovieSubmode {
     char name[0x20];
     void (*init)(void);
     void (*main)(void);
-    void (*disp)(void);
-} MovieTask;
+    void (*exit)(void);
+} MovieSubmode;
 
 typedef struct MovieMenuEntry {
     u8 x;
@@ -125,52 +125,52 @@ typedef struct ARQRequest {
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
 #include "rel/profile/profile_state.h"
-extern struct ProfileState lbl_1_bss_8B614;
+extern struct ProfileState profile_state;
 
 
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
 #include "rel/main_rel/task_manager.h"
-extern void timer_set_flag_da6(void);
-extern void fn_1_407C(void);
-extern void fn_1_41A8(void);
-extern void timer_clear_flag_da4(void);
+extern void timer_set_main_events_done(void);
+extern void event_exec(void);
+extern void event_exit(void);
+extern void timer_clear_unread_flag(void);
 extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
 extern f32 StaffRollInit(u32, u32, f32);
 extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
-extern void fn_1_479F0(s16);
-extern void fn_1_47A60(s16);
-extern void game_b_load_extra_by_index(u32);
-extern void game_b_free_extra(u32);
+extern void load_mode_bitmaps(s16);
+extern void load_free_mode_bitmaps(s16);
+extern void scene_models_load(u32);
+extern void scene_models_free(u32);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
-extern void fn_1_A5AA0(const char *, void *);
-extern void rel_unlink_module(void *);
-extern s8 fn_1_A5DC4(void);
-extern u8 fn_1_FA638(void);
-extern void fn_1_FA650(void);
-extern void fn_1_49514(GXColor value);
+extern void rel_load_module(const char *, void *);
+extern void RelDest(void *);
+extern s8 screen_is_wide(void);
+extern u8 game_progress_is_subtitles_on(void);
+extern void game_progress_toggle_subtitles(void);
+extern void font_set_color(GXColor value);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
 extern void sound_bgm_play(void *h, u8 track);
 extern void sound_stream_fade(u32, s32);
-extern void fn_1_13ABA8(u32 arg0);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
-extern void fn_1_1380F0(const char *);
-extern void fn_1_52070(u32);
-extern void fn_1_52088(void);
-extern void fn_1_520A0(void);
-extern void fn_1_520CC(void);
-extern s32 fn_1_4E724(FontDrawPacket *);
-extern s32 fn_1_4E92C(FontDrawPacket *, u32, s16, s16, void *);
-extern u8 fn_1_40ED4(void);
+extern void sels_disp_button_guide(u32 buttons);
+extern void SelS_DispPolygonBG(void *);
+extern void SelS_DispSpriteBG(void);
+extern void sels_disp_message_bar(const char *);
+extern void sprite_set_wide_anchor(u32);
+extern void sprite_clear_wide_anchor(void);
+extern void sprite_save_wide_anchor(void);
+extern void sprite_restore_wide_anchor(void);
+extern s32 sprite_draw_now(FontDrawPacket *);
+extern s32 sprite_draw_pixels_now(FontDrawPacket *, u32, s16, s16, void *);
+extern u8 game_get_capture_count(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, void (*)(u32));
@@ -183,39 +183,39 @@ extern u32 OSGetEuRgb60Mode(void);
 extern u32 VIGetNextField(void);
 extern char *strchr(const char *, int);
 extern s32 sscanf(const char *, const char *, ...);
-extern void (*fn_800068F4(void (*callback)(void)))(void);
-extern void (*fn_80006904(void (*callback)(void)))(void);
-extern void fn_8006CE1C(f32);
-extern f32 fn_8006CD40(f32);
-extern void fn_8006CD50(void);
-extern void fn_80070704(s32);
+extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
+extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
+extern void screen_fade_set_alpha(f32);
+extern f32 screen_2d_set_height(f32);
+extern void screen_2d_setup_projection(void);
+extern void av_system_set_deflicker(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
 extern void GXSetTevColorS10(u32 id, GXColorS10 color);
-extern void fn_800736C0(s32 index, GXColor color);
-extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_8007264C(u32, s32, s32, s32, u8);
-extern void fn_80072808(void);
+extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
+extern void gx_cache_set_tev_swap_mode_table(s32, s32, s32, s32, s32);
+extern void gxutil_set_vtx_attr_fmt(u32, s32, s32, s32, u8);
+extern void gx_cache_invalidate(void);
 
-void fn_5_200(void);
-void fn_5_220(void);
-void fn_5_320(void);
-void fn_5_37C(void);
-void fn_5_4C8(void);
-void fn_5_684(void);
-void fn_5_6E8(void);
-void fn_5_7A0(void);
-void fn_5_13B0(void);
-void fn_5_1404(MovieMenuEntry *menu);
-void fn_5_169C(void);
+void movie_mode_main(void);
+void movie_mode_draw(void);
+void movie_submode_init(void);
+void movie_mpeg_init(void);
+void movie_mpeg_main(void);
+void movie_mpeg_exit(void);
+void movie_test_init(void);
+void movie_test_main(void);
+void movie_test_exit(void);
+void movie_test_draw_menu(MovieMenuEntry *menu);
+void movie_mpeg_play_init(void);
 void movie_mpeg_play_main(void);
-s16 fn_5_2C54(u8 *text, s8 start, s8 count);
+s16 movie_parse_number(u8 *text, s8 start, s8 count);
 void movie_mpeg_play_disp(void);
-void fn_5_3BF8(void);
-void fn_5_3C44(void);
-void fn_5_3E54(s8 index);
-u32 fn_5_3E74(MovieSubtitle *subtitle);
-void fn_5_3F94(void);
-void fn_5_3FF0(void);
+void movie_mpeg_stop(void);
+void movie_mpeg_play_exit(void);
+void movie_mpeg_select_subtitle_file(s8 index);
+u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle);
+void movie_pause_for_disc_error(void);
+void movie_resume_after_disc_error(void);
 
 /* .bss: the player state block, then the module variables in first-use order */
 static MoviePlayer *sPlayer = NULL;     /* 0x00 */
@@ -229,12 +229,12 @@ static s8 sLineCount = 0;               /* 0x13 */
 static s8 sCmdIndex = 0;                /* 0x14 */
 static s32 sTimer = 0;                  /* 0x18 */
 static u8 sAdvance = 0;                 /* 0x1C */
-static void (*sPrevMain)(void) = NULL;  /* 0x20 */
-static void (*sPrevDisp)(void) = NULL;  /* 0x24 */
-static TaskManager *sHeap0 = 0;                  /* 0x28 */
-static TaskManager *sHeap1 = 0;                  /* 0x2C */
-static TaskManager *sHeap2 = 0;                  /* 0x30 */
-static TaskManager *sHeap3 = 0;                  /* 0x34 */
+static void (*sPrevDiscErrorBeginCallback)(void) = NULL;  /* 0x20 */
+static void (*sPrevDiscErrorEndCallback)(void) = NULL;  /* 0x24 */
+static TaskManager *sStaffRollMainEventManager = 0;                  /* 0x28 */
+static TaskManager *sStaffRollDispEventManager = 0;                  /* 0x2C */
+static TaskManager *sPlayMainEventManager = 0;                  /* 0x30 */
+static TaskManager *sPlayDispEventManager = 0;                  /* 0x34 */
 static u8 sRelInfo[8];                  /* 0x38 */
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
@@ -278,101 +278,101 @@ static char *sSubtitleFiles[30];            /* 0xAF4 */
 static s32 sStaffRoll;      /* 0xB6C */
 static ARQRequest sArq;     /* 0xB70 */
 static char *sSubtitleText; /* 0xB90 */
-static u8 lbl_5_bss_B94[0x24];  /* 0xB94 */
+static u8 movie_unused_36_bytes[0x24];  /* 0xB94 */
 
 /* .data */
-u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA, 0x2D0, 0x000 };
+u16 movie_unused_ten_halfwords[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA, 0x2D0, 0x000 };
 
 /* fzgx:begin _prolog */
 void _prolog(void) {
-    TaskManager *heap;
+    TaskManager *manager;
 
-    sHeap0 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(244, 254, 243));
-    sHeap1 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(245, 255, 244));
-    fn_1_3CF0(sHeap0, 2);
-    fn_1_3CF0(sHeap1, 2);
-    sHeap2 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(248, 258, 247));
-    heap = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(249, 259, 248));
-    sHeap3 = heap;
-    fn_1_3CF0(sHeap2, 2);
-    fn_1_3CF0(sHeap3, 2);
+    sStaffRollMainEventManager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(244, 254, 243));
+    sStaffRollDispEventManager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(245, 255, 244));
+    event_init(sStaffRollMainEventManager, 2);
+    event_init(sStaffRollDispEventManager, 2);
+    sPlayMainEventManager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(248, 258, 247));
+    manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(249, 259, 248));
+    sPlayDispEventManager = manager;
+    event_init(sPlayMainEventManager, 2);
+    event_init(sPlayDispEventManager, 2);
     StaffRollStop();
-    if (lbl_1_bss_964 != 9) {
-        fn_1_479F0(8);
+    if (mode_prev != 9) {
+        load_mode_bitmaps(8);
     }
-    lbl_1_bss_970.unk_0 = 0;
-    lbl_1_bss_970.unk_4 = 0;
-    if (strcmp(lbl_1_bss_198[0], "TESTMODE") != 0) { lbl_1_bss_96A = 0x83; } else { lbl_1_bss_96A = 0x82; }
-    lbl_1_bss_7167C = fn_5_200;
-    lbl_1_bss_71680 = fn_5_220;
-    lbl_1_bss_71684 = fn_5_320;
-    fn_1_A5AA0(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
-    if (lbl_1_bss_964 != 0xF) {
-        fn_8006CE1C(0.0f);
+    system_cursor.countdown = 0;
+    system_cursor.selected = 0;
+    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = 0x83; } else { mode_next_submode = 0x82; }
+    rel_loader_mode_main = movie_mode_main;
+    rel_loader_mode_draw = movie_mode_draw;
+    rel_loader_submode_init = movie_submode_init;
+    rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
+    if (mode_prev != 0xF) {
+        screen_fade_set_alpha(0.0f);
     } else {
-        fn_1_4A00(1, 0xF, sHeap1);
-        lbl_1_bss_8B614.unk_4 |= 0x20000000;
+        fade_begin(1, 0xF, sStaffRollDispEventManager);
+        profile_state.flags |= 0x20000000;
     }
     sPlayer = 0;
-    sPrevMain = fn_800068F4(fn_5_3F94);
-    sPrevDisp = fn_80006904(fn_5_3FF0);
+    sPrevDiscErrorBeginCallback = disc_error_set_begin_callback(movie_pause_for_disc_error);
+    sPrevDiscErrorEndCallback = disc_error_set_end_callback(movie_resume_after_disc_error);
     sound_scene_begin();
 }
 /* fzgx:end _prolog */
 
-/* fzgx:begin fn_5_200 */
-void fn_5_200(void) {
-    if ((s32)lbl_1_bss_970.unk_0 > 0) {
-        lbl_1_bss_970.unk_0 -= 1;
+/* fzgx:begin movie_mode_main */
+void movie_mode_main(void) {
+    if ((s32)system_cursor.countdown > 0) {
+        system_cursor.countdown -= 1;
     }
 }
-/* fzgx:end fn_5_200 */
+/* fzgx:end movie_mode_main */
 
-/* fzgx:begin fn_5_220 */
-void fn_5_220(void) {
-    fn_1_435C(sHeap0);
-    fn_1_407C();
-    fn_1_435C(sHeap2);
-    fn_1_407C();
-    timer_set_flag_da6();
-    fn_1_435C(sHeap1);
-    fn_1_407C();
-    fn_1_435C(sHeap3);
-    fn_1_407C();
+/* fzgx:begin movie_mode_draw */
+void movie_mode_draw(void) {
+    event_set_manager(sStaffRollMainEventManager);
+    event_exec();
+    event_set_manager(sPlayMainEventManager);
+    event_exec();
+    timer_set_main_events_done();
+    event_set_manager(sStaffRollDispEventManager);
+    event_exec();
+    event_set_manager(sPlayDispEventManager);
+    event_exec();
 }
-/* fzgx:end fn_5_220 */
+/* fzgx:end movie_mode_draw */
 
 /* fzgx:begin _epilog */
 void _epilog(void) {
-    fn_8006CE1C(0.0f);
-    timer_clear_flag_da4();
+    screen_fade_set_alpha(0.0f);
+    timer_clear_unread_flag();
     StaffRollStop();
-    fn_1_435C(sHeap0);
-    fn_1_41A8();
-    fn_1_435C(sHeap1);
-    fn_1_41A8();
-    fn_1_435C(sHeap2);
-    fn_1_41A8();
-    fn_1_435C(sHeap3);
-    fn_1_41A8();
+    event_set_manager(sStaffRollMainEventManager);
+    event_exit();
+    event_set_manager(sStaffRollDispEventManager);
+    event_exit();
+    event_set_manager(sPlayMainEventManager);
+    event_exit();
+    event_set_manager(sPlayDispEventManager);
+    event_exit();
     sound_scene_end();
-    fn_1_47A60(8);
-    fn_800068F4(sPrevMain);
-    fn_80006904(sPrevDisp);
-    sPrevMain = 0;
-    sPrevDisp = 0;
-    rel_unlink_module(sRelInfo);
+    load_free_mode_bitmaps(8);
+    disc_error_set_begin_callback(sPrevDiscErrorBeginCallback);
+    disc_error_set_end_callback(sPrevDiscErrorEndCallback);
+    sPrevDiscErrorBeginCallback = 0;
+    sPrevDiscErrorEndCallback = 0;
+    RelDest(sRelInfo);
 }
 /* fzgx:end _epilog */
 
-MovieTask lbl_5_data_40[4] = {
+MovieSubmode movie_submodes[4] = {
     { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
-    { "SMD_MOVIE_TEST", fn_5_6E8, fn_5_7A0, fn_5_13B0 },
-    { "SMD_MOVIE_MPEG", fn_5_37C, fn_5_4C8, fn_5_684 },
+    { "SMD_MOVIE_TEST", movie_test_init, movie_test_main, movie_test_exit },
+    { "SMD_MOVIE_MPEG", movie_mpeg_init, movie_mpeg_main, movie_mpeg_exit },
     { "SMD_MOVIE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
 
-MovieMenuEntry lbl_5_data_F0[63] = {
+MovieMenuEntry movie_test_menu[63] = {
     {2, 0, 3, "\x81" "E\x83v\x83\x8D\x83\x8D\x81[\x83O"},
     {2, 1, 4, "\x81" "E\x83V\x83i\x83\x8A\x83I\x81@\x82PA"},
     {2, 2, 5, "\x81" "E\x83V\x83i\x83\x8A\x83I\x81@\x82PB"},
@@ -438,164 +438,164 @@ MovieMenuEntry lbl_5_data_F0[63] = {
     {0, 0, -1, ""},
 };
 
-/* fzgx:begin fn_5_320 */
-void fn_5_320(void) {
-    MovieTask *task;
+/* fzgx:begin movie_submode_init */
+void movie_submode_init(void) {
+    MovieSubmode *task;
 
-    task = lbl_5_data_40;
-    task += lbl_1_bss_962 - 129;
-    lbl_1_bss_71688 = task->main;
-    lbl_1_bss_7168C = task->disp;
+    task = movie_submodes;
+    task += mode_current_submode - 129;
+    rel_loader_submode_main = task->main;
+    rel_loader_submode_exit = task->exit;
     task->init();
 }
-/* fzgx:end fn_5_320 */
+/* fzgx:end movie_submode_init */
 
-/* fzgx:begin fn_5_37C */
-void fn_5_37C(void) {
+/* fzgx:begin movie_mpeg_init */
+void movie_mpeg_init(void) {
 
     sMode = 0;
     sPauseReq = 0;
     sWork = 0;
     sDeflicker = 1;
-    sWidth = lbl_1_bss_58.width;
-    sHeight = lbl_1_bss_58.height;
-    sPosX = lbl_1_bss_58.x;
-    sPosY = lbl_1_bss_58.y;
-    sScaleX = lbl_1_bss_58.scale_x;
-    sScaleY = lbl_1_bss_58.scale_y;
-    sKind = lbl_1_bss_58.kind;
-    sLanguage = lbl_1_bss_58.language;
-    sFurigana = lbl_1_bss_58.furigana;
-    sBackground = lbl_1_bss_58.background;
-    sSkipMask = lbl_1_bss_58.skip_mask;
-    sLogo = lbl_1_bss_58.logo;
-    sPadPort = lbl_1_bss_58.pad_port;
-    sVolume = lbl_1_bss_58.volume;
+    sWidth = movie_display.width;
+    sHeight = movie_display.height;
+    sPosX = movie_display.x;
+    sPosY = movie_display.y;
+    sScaleX = movie_display.scale_x;
+    sScaleY = movie_display.scale_y;
+    sKind = movie_display.kind;
+    sLanguage = movie_display.language;
+    sFurigana = movie_display.furigana;
+    sBackground = movie_display.background;
+    sSkipMask = movie_display.skip_mask;
+    sLogo = movie_display.logo;
+    sPadPort = movie_display.pad_port;
+    sVolume = movie_display.volume;
 #if VERSION == VERSION_PAL
     sPal50 = OSGetEuRgb60Mode() != 1;
 #endif
     if (sBackground) {
-        fn_1_47F74(0x9a);
-        fn_1_47F74(0x9b);
-        fn_1_47F74(0x93);
-        game_b_load_extra_by_index(1);
+        bitmap_load(0x9a);
+        bitmap_load(0x9b);
+        bitmap_load(0x93);
+        scene_models_load(1);
     }
     if (sLogo) {
-        fn_1_47F74(1);
+        bitmap_load(1);
     }
 #if VERSION != VERSION_JPN
-    sSubtitles = sLanguage == 0 ? (s8)fn_1_FA638() : 1;
+    sSubtitles = sLanguage == 0 ? (s8)game_progress_is_subtitles_on() : 1;
 #endif
-    lbl_1_bss_58.skipped = 0;
+    movie_display.skipped = 0;
     if (sKind == 2) {
-        lbl_1_bss_970.unk_0 = 1;
+        system_cursor.countdown = 1;
     }
-    fn_5_169C();
+    movie_mpeg_play_init();
 }
-/* fzgx:end fn_5_37C */
+/* fzgx:end movie_mpeg_init */
 
-/* fzgx:begin fn_5_4C8 */
+/* fzgx:begin movie_mpeg_main */
 #if VERSION != VERSION_JPN
 static inline void toggleSubtitles(void) {
     sSubtitles = !sSubtitles;
-    fn_1_FA650();
+    game_progress_toggle_subtitles();
 }
 #endif
 
-void fn_5_4C8(void) {
+void movie_mpeg_main(void) {
     u32 flags;
     s32 a;
     s32 b;
-    s32 y;
+    s32 start;
 #if VERSION != VERSION_JPN
-    s32 x;
+    s32 z;
 #endif
 
     if (sMode == 1 || sMode == 0) {
         flags = 0;
         if (sFadeMode == 1) {
 #if VERSION != VERSION_JPN
-            x = 0;
+            z = 0;
 #endif
-            y = 0;
+            start = 0;
             b = 0;
             a = 0;
         } else if (!(sPadPort < 0 || sPadPort >= 4)) {
-            a = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 8);
-            b = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 9);
+            a = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 8);
+            b = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 9);
 #if VERSION != VERSION_JPN
-            x = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 4);
+            z = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 4);
 #endif
-            y = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 12);
+            start = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 12);
         } else {
-            a = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8);
-            b = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9);
+            a = PAD_BIT(pad_buttons[0].pressed.buttons, 8);
+            b = PAD_BIT(pad_buttons[0].pressed.buttons, 9);
 #if VERSION != VERSION_JPN
-            x = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 4);
+            z = PAD_BIT(pad_buttons[0].pressed.buttons, 4);
 #endif
-            y = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 12);
+            start = PAD_BIT(pad_buttons[0].pressed.buttons, 12);
         }
         if ((sSkipMask & 1) && a != 0) {
             flags |= 1;
         } else if ((sSkipMask & 2) && b != 0) {
             flags |= 2;
-        } else if ((sSkipMask & 4) && y != 0) {
+        } else if ((sSkipMask & 4) && start != 0) {
             flags |= 4;
         }
 #if VERSION == VERSION_USA
-        if (x != 0) {
+        if (z != 0) {
             toggleSubtitles();
         }
 #elif VERSION == VERSION_PAL
         /* the other languages always keep their subtitles on */
-        if (x != 0 && sLanguage == 0) {
+        if (z != 0 && sLanguage == 0) {
             toggleSubtitles();
         }
 #endif
         if (flags != 0) {
-            fn_5_3C44();
-            lbl_1_bss_58.skipped = flags;
+            movie_mpeg_play_exit();
+            movie_display.skipped = flags;
         }
     } else if (sMode == -1) {
-        if (lbl_1_bss_964 == 15) {
+        if (mode_prev == 15) {
             sMode = 2;
-            fn_1_4A00(0, 15, sHeap1);
+            fade_begin(0, 15, sStaffRollDispEventManager);
         } else {
-            fn_5_3C44();
+            movie_mpeg_play_exit();
         }
     } else if (sMode == 2) {
-        if (fn_1_4C10() == 0) {
-            fn_5_3C44();
+        if (fade_is_active() == 0) {
+            movie_mpeg_play_exit();
         }
     } else if (sMode != 0) {
-        lbl_1_bss_968 = lbl_1_bss_964;
+        mode_next = mode_prev;
     }
 }
-/* fzgx:end fn_5_4C8 */
+/* fzgx:end movie_mpeg_main */
 
-/* fzgx:begin fn_5_684 */
-void fn_5_684(void) {
+/* fzgx:begin movie_mpeg_exit */
+void movie_mpeg_exit(void) {
     if (sBackground != 0) {
-        fn_1_48140(154);
-        fn_1_48140(155);
-        fn_1_48140(147);
-        game_b_free_extra(1);
+        bitmap_free(154);
+        bitmap_free(155);
+        bitmap_free(147);
+        scene_models_free(1);
     }
     if (sLogo != 0) {
-        fn_1_48140(1);
+        bitmap_free(1);
     }
 }
-/* fzgx:end fn_5_684 */
+/* fzgx:end movie_mpeg_exit */
 
-/* fzgx:begin fn_5_6E8 */
-void fn_5_6E8(void) {
+/* fzgx:begin movie_test_init */
+void movie_test_init(void) {
     f32 one;
 
     one = 1.0f;
     sMode = -2;
     sPauseReq = 0;
     sWork = 0;
-    sLanguage = VERSION_SELECT(lbl_801A66B4, lbl_801A66B4, 5);
+    sLanguage = VERSION_SELECT(main_language, main_language, 5);
     sFurigana = 1;
     sPosX = 0;
     sPosY = 0;
@@ -610,20 +610,20 @@ void fn_5_6E8(void) {
 #if VERSION == VERSION_USA
     sSubtitles = 1;
 #endif
-    lbl_1_bss_970.unk_4 = 0;
-    fn_1_47F74(154);
-    fn_1_47F74(155);
-    fn_1_47F74(147);
-    game_b_load_extra_by_index(1);
-    fn_8006CE1C(0.0f);
+    system_cursor.selected = 0;
+    bitmap_load(154);
+    bitmap_load(155);
+    bitmap_load(147);
+    scene_models_load(1);
+    screen_fade_set_alpha(0.0f);
 }
-/* fzgx:end fn_5_6E8 */
+/* fzgx:end movie_test_init */
 
-/* fzgx:begin fn_5_7A0 */
+/* fzgx:begin movie_test_main */
 #include "game/pad.h"
-#define CUR_ID (lbl_5_data_F0[lbl_1_bss_970.unk_4].id)
+#define CUR_ID (movie_test_menu[system_cursor.selected].id)
 
-void fn_5_7A0(void) {
+void movie_test_main(void) {
     s32 delta;
     s8 v;
     MoviePlayer *player;
@@ -635,103 +635,103 @@ void fn_5_7A0(void) {
             player->vtbl->setPause(player, 0);
         }
     } else if (sMode == -1) {
-        fn_5_3C44();
+        movie_mpeg_play_exit();
     } else if (StaffRollIsActive() == 0 && sMode == -2) {
         delta = 0;
-        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 4)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
             sLanguage++;
             v = sLanguage;
             sLanguage = (v > 5) ? -1 : v;
         }
-        fn_5_1404(lbl_5_data_F0);
-        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
+        movie_test_draw_menu(movie_test_menu);
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
             delta = -1;
-        } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
             delta = 1;
         }
-        if (!PAD_BIT(lbl_1_bss_D58.held.analog, 9)) {
-            if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
+        if (!PAD_BIT(pad_any_buttons.held.analog, 9)) {
+            if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
                 delta += 21;
-            } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
+            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
                 delta -= 21;
             }
         }
         if (delta != 0) {
-            lbl_1_bss_970.unk_4 = (lbl_1_bss_970.unk_4 + (u32)delta + 62) % 62;
+            system_cursor.selected = (system_cursor.selected + (u32)delta + 62) % 62;
         }
     }
 
-    if (sMode != -2 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
+    if (sMode != -2 && PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
         StaffRollStop();
-        ADXT_Stop(lbl_1_bss_6EAD0->bgm);
-        fn_5_3C44();
+        ADXT_Stop(sound_streams->bgm);
+        movie_mpeg_play_exit();
     }
 
-    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 10)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 10)) {
 #if VERSION == VERSION_PAL
         sPal50 = !sPal50;
 #else
         sDeflicker = 1 - sDeflicker;
-        fn_80070704(sDeflicker);
+        av_system_set_deflicker(sDeflicker);
 #endif
     }
-    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 11)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 11)) {
         sFurigana = 1 - sFurigana;
     }
-    if (PAD_BIT(lbl_1_bss_D58.pressed.analog, 8)) {
+    if (PAD_BIT(pad_any_buttons.pressed.analog, 8)) {
         sBackground = 1 - sBackground;
     }
 
-    if (PAD_BIT(lbl_1_bss_D58.held.analog, 8)) {
-        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
+    if (PAD_BIT(pad_any_buttons.held.analog, 8)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
             sScaleX += 0.1f;
             sScaleY += 0.1f;
-        } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
             sScaleX -= 0.1f;
             sScaleY -= 0.1f;
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_D58.held.analog, 9)) {
-        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 3) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 3)) {
+    if (PAD_BIT(pad_any_buttons.held.analog, 9)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
             sPosY -= 8.0f;
-        } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 2) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
             sPosY += 8.0f;
         }
-        if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
             sPosX += 8.0f;
-        } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.analog, 0)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
             sPosX -= 8.0f;
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
         if (sMode != -2) {
-            fn_5_3C44();
+            movie_mpeg_play_exit();
         }
         switch (CUR_ID) {
-        case 3: strcpy(lbl_1_bss_198[0], "movie/story00"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 4: strcpy(lbl_1_bss_198[0], "movie/story01A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 5: strcpy(lbl_1_bss_198[0], "movie/story01B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 6: strcpy(lbl_1_bss_198[0], "movie/story02A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 7: strcpy(lbl_1_bss_198[0], "movie/story02B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 8: strcpy(lbl_1_bss_198[0], "movie/story03A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 9: strcpy(lbl_1_bss_198[0], "movie/story03B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 10: strcpy(lbl_1_bss_198[0], "movie/story04A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 11: strcpy(lbl_1_bss_198[0], "movie/story04B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 12: strcpy(lbl_1_bss_198[0], "movie/story05A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 13: strcpy(lbl_1_bss_198[0], "movie/story05B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 14: strcpy(lbl_1_bss_198[0], "movie/story06A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 15: strcpy(lbl_1_bss_198[0], "movie/story06B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 16: strcpy(lbl_1_bss_198[0], "movie/story07A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 17: strcpy(lbl_1_bss_198[0], "movie/story07B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 18: strcpy(lbl_1_bss_198[0], "movie/story08A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 19: strcpy(lbl_1_bss_198[0], "movie/story08B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
-        case 20: strcpy(lbl_1_bss_198[0], "movie/story09A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 3: strcpy(movie_script_commands[0], "movie/story00"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 4: strcpy(movie_script_commands[0], "movie/story01A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 5: strcpy(movie_script_commands[0], "movie/story01B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 6: strcpy(movie_script_commands[0], "movie/story02A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 7: strcpy(movie_script_commands[0], "movie/story02B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 8: strcpy(movie_script_commands[0], "movie/story03A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 9: strcpy(movie_script_commands[0], "movie/story03B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 10: strcpy(movie_script_commands[0], "movie/story04A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 11: strcpy(movie_script_commands[0], "movie/story04B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 12: strcpy(movie_script_commands[0], "movie/story05A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 13: strcpy(movie_script_commands[0], "movie/story05B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 14: strcpy(movie_script_commands[0], "movie/story06A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 15: strcpy(movie_script_commands[0], "movie/story06B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 16: strcpy(movie_script_commands[0], "movie/story07A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 17: strcpy(movie_script_commands[0], "movie/story07B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 18: strcpy(movie_script_commands[0], "movie/story08A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 19: strcpy(movie_script_commands[0], "movie/story08B"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
+        case 20: strcpy(movie_script_commands[0], "movie/story09A"); goto single; /* fzgx-allow: S1 cases 3-21 share the single-movie tail */
         case 21:
-            strcpy(lbl_1_bss_198[0], "movie/story09B");
+            strcpy(movie_script_commands[0], "movie/story09B");
         single:
-            strcpy(lbl_1_bss_198[1], "end");
+            strcpy(movie_script_commands[1], "end");
             sKind = 0;
             sVolume = -1;
             sScaleX = 1.0f;
@@ -743,59 +743,59 @@ void fn_5_7A0(void) {
             sDeflicker = 1;
             break;
         case 30:
-            strcpy(lbl_1_bss_198[0], "MAXON");
-            strcpy(lbl_1_bss_198[1], "BGMED");
-            strcpy(lbl_1_bss_198[2], "movie/story09B");
-            strcpy(lbl_1_bss_198[3], "STRL");
-            strcpy(lbl_1_bss_198[4], "MAXOFF");
-            strcpy(lbl_1_bss_198[5], "WAIT_0100");
-            strcpy(lbl_1_bss_198[6], "CUT0010");
-            strcpy(lbl_1_bss_198[7], "movie/story01B");
-            strcpy(lbl_1_bss_198[8], "CUT0140");
-            strcpy(lbl_1_bss_198[9], "movie/story02B");
-            strcpy(lbl_1_bss_198[10], "CUT0010");
-            strcpy(lbl_1_bss_198[11], "movie/story03B");
-            strcpy(lbl_1_bss_198[12], "CUT0065");
-            strcpy(lbl_1_bss_198[13], "movie/story04B");
-            strcpy(lbl_1_bss_198[14], "CUT0070");
-            strcpy(lbl_1_bss_198[15], "movie/story05B");
-            strcpy(lbl_1_bss_198[16], "CUT0080");
-            strcpy(lbl_1_bss_198[17], "movie/story06B");
-            strcpy(lbl_1_bss_198[18], "CUT1190");
-            strcpy(lbl_1_bss_198[19], "movie/story07B");
-            strcpy(lbl_1_bss_198[20], "CUT0000");
-            strcpy(lbl_1_bss_198[21], "movie/story08B");
-            strcpy(lbl_1_bss_198[22], "BGMOU_0500_0500");
-            strcpy(lbl_1_bss_198[23], "WAIT_1200");
-            strcpy(lbl_1_bss_198[24], "end");
+            strcpy(movie_script_commands[0], "MAXON");
+            strcpy(movie_script_commands[1], "BGMED");
+            strcpy(movie_script_commands[2], "movie/story09B");
+            strcpy(movie_script_commands[3], "STRL");
+            strcpy(movie_script_commands[4], "MAXOFF");
+            strcpy(movie_script_commands[5], "WAIT_0100");
+            strcpy(movie_script_commands[6], "CUT0010");
+            strcpy(movie_script_commands[7], "movie/story01B");
+            strcpy(movie_script_commands[8], "CUT0140");
+            strcpy(movie_script_commands[9], "movie/story02B");
+            strcpy(movie_script_commands[10], "CUT0010");
+            strcpy(movie_script_commands[11], "movie/story03B");
+            strcpy(movie_script_commands[12], "CUT0065");
+            strcpy(movie_script_commands[13], "movie/story04B");
+            strcpy(movie_script_commands[14], "CUT0070");
+            strcpy(movie_script_commands[15], "movie/story05B");
+            strcpy(movie_script_commands[16], "CUT0080");
+            strcpy(movie_script_commands[17], "movie/story06B");
+            strcpy(movie_script_commands[18], "CUT1190");
+            strcpy(movie_script_commands[19], "movie/story07B");
+            strcpy(movie_script_commands[20], "CUT0000");
+            strcpy(movie_script_commands[21], "movie/story08B");
+            strcpy(movie_script_commands[22], "BGMOU_0500_0500");
+            strcpy(movie_script_commands[23], "WAIT_1200");
+            strcpy(movie_script_commands[24], "end");
             sKind = 2;
-            lbl_1_bss_970.unk_0 = 1;
+            system_cursor.countdown = 1;
             sWidth = 0x280;
-            lbl_1_bss_58.width = 0x280;
+            movie_display.width = 0x280;
             sHeight = 0x150;
-            lbl_1_bss_58.height = 0x150;
+            movie_display.height = 0x150;
             sScaleX = 0.5f;
-            lbl_1_bss_58.scale_x = 0.5f;
+            movie_display.scale_x = 0.5f;
             sScaleY = 0.5f;
-            lbl_1_bss_58.scale_y = 0.5f;
+            movie_display.scale_y = 0.5f;
             sPosX = 0x88;
-            lbl_1_bss_58.x = 0x88;
+            movie_display.x = 0x88;
             sPosY = 0;
-            lbl_1_bss_58.y = 0;
+            movie_display.y = 0;
             sLanguage = -1;
             sFurigana = 0;
             sDeflicker = 1;
             sVolume = 0;
             break;
         case 31:
-            strcpy(lbl_1_bss_198[0], "STRL");
-            strcpy(lbl_1_bss_198[1], "CAP01_0900");
-            strcpy(lbl_1_bss_198[2], "CAP02_0900");
-            strcpy(lbl_1_bss_198[3], "CAP03_0900");
-            strcpy(lbl_1_bss_198[4], "CAP04_0900");
-            strcpy(lbl_1_bss_198[5], "CAP05_0900");
-            strcpy(lbl_1_bss_198[6], "CAP06_0900");
-            strcpy(lbl_1_bss_198[7], "end");
+            strcpy(movie_script_commands[0], "STRL");
+            strcpy(movie_script_commands[1], "CAP01_0900");
+            strcpy(movie_script_commands[2], "CAP02_0900");
+            strcpy(movie_script_commands[3], "CAP03_0900");
+            strcpy(movie_script_commands[4], "CAP04_0900");
+            strcpy(movie_script_commands[5], "CAP05_0900");
+            strcpy(movie_script_commands[6], "CAP06_0900");
+            strcpy(movie_script_commands[7], "end");
             sWidth = 0x140;
             sHeight = 0xF0;
             if (sBackground != 0) {
@@ -816,27 +816,27 @@ void fn_5_7A0(void) {
         case 64: case 65: case 66: case 67: case 68: case 69: case 70: case 71:
         case 72: case 73: case 74: case 75: case 76: case 77: case 78: case 79:
         case 80:
-            strcpy(lbl_1_bss_198[0], "STRL");
-            strcpy(lbl_1_bss_198[1], "WAIT_0200");
-            sprintf(lbl_1_bss_198[2], "BMP%02d_0300", CUR_ID - 40);
-            strcpy(lbl_1_bss_198[3], "BGMINM0120_0240");
-            sprintf(lbl_1_bss_198[4], "movie/ending/%s", lbl_1_data_370[CUR_ID - 40]);
-            strcpy(lbl_1_bss_198[5], "WAIT_0200");
-            strcpy(lbl_1_bss_198[6], "CAP01_0900");
-            strcpy(lbl_1_bss_198[7], "WAIT_0200");
-            strcpy(lbl_1_bss_198[8], "CAP02_0900");
-            strcpy(lbl_1_bss_198[9], "WAIT_0200");
-            strcpy(lbl_1_bss_198[10], "CAP03_0900");
-            strcpy(lbl_1_bss_198[11], "WAIT_0200");
-            strcpy(lbl_1_bss_198[12], "CAP04_0900");
-            strcpy(lbl_1_bss_198[13], "WAIT_0200");
-            strcpy(lbl_1_bss_198[14], "CAP05_0900");
-            strcpy(lbl_1_bss_198[15], "WAIT_0200");
-            strcpy(lbl_1_bss_198[16], "CAP06_0900");
-            strcpy(lbl_1_bss_198[17], "STRLWAIT");
-            strcpy(lbl_1_bss_198[18], "BGMOU_0200_0500");
-            strcpy(lbl_1_bss_198[19], "WAIT_0600");
-            strcpy(lbl_1_bss_198[20], "end");
+            strcpy(movie_script_commands[0], "STRL");
+            strcpy(movie_script_commands[1], "WAIT_0200");
+            sprintf(movie_script_commands[2], "BMP%02d_0300", CUR_ID - 40);
+            strcpy(movie_script_commands[3], "BGMINM0120_0240");
+            sprintf(movie_script_commands[4], "movie/ending/%s", movie_ending_codes[CUR_ID - 40]);
+            strcpy(movie_script_commands[5], "WAIT_0200");
+            strcpy(movie_script_commands[6], "CAP01_0900");
+            strcpy(movie_script_commands[7], "WAIT_0200");
+            strcpy(movie_script_commands[8], "CAP02_0900");
+            strcpy(movie_script_commands[9], "WAIT_0200");
+            strcpy(movie_script_commands[10], "CAP03_0900");
+            strcpy(movie_script_commands[11], "WAIT_0200");
+            strcpy(movie_script_commands[12], "CAP04_0900");
+            strcpy(movie_script_commands[13], "WAIT_0200");
+            strcpy(movie_script_commands[14], "CAP05_0900");
+            strcpy(movie_script_commands[15], "WAIT_0200");
+            strcpy(movie_script_commands[16], "CAP06_0900");
+            strcpy(movie_script_commands[17], "STRLWAIT");
+            strcpy(movie_script_commands[18], "BGMOU_0200_0500");
+            strcpy(movie_script_commands[19], "WAIT_0600");
+            strcpy(movie_script_commands[20], "end");
             sWidth = 0x140;
             sHeight = 0xF0;
             if (sBackground != 0) {
@@ -853,88 +853,88 @@ void fn_5_7A0(void) {
             break;
         }
 #if VERSION == VERSION_PAL
-        sSubtitles = sLanguage == 0 ? (s8)fn_1_FA638() : 1;
+        sSubtitles = sLanguage == 0 ? (s8)game_progress_is_subtitles_on() : 1;
 #endif
-        fn_5_169C();
+        movie_mpeg_play_init();
     }
 
-    if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 12) && !PAD_BIT(lbl_1_bss_D58.held.analog, 9)) {
-        lbl_1_bss_968 = 10;
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 12) && !PAD_BIT(pad_any_buttons.held.analog, 9)) {
+        mode_next = 10;
     }
 }
-/* fzgx:end fn_5_7A0 */
+/* fzgx:end movie_test_main */
 
-/* fzgx:begin fn_5_13B0 */
-void fn_5_13B0(void) {
+/* fzgx:begin movie_test_exit */
+void movie_test_exit(void) {
     if (sMode != -2) {
-        fn_5_3C44();
+        movie_mpeg_play_exit();
     }
-    fn_1_48140(154);
-    fn_1_48140(155);
-    fn_1_48140(147);
-    game_b_free_extra(1);
+    bitmap_free(154);
+    bitmap_free(155);
+    bitmap_free(147);
+    scene_models_free(1);
 }
-/* fzgx:end fn_5_13B0 */
+/* fzgx:end movie_test_exit */
 
-/* fzgx:begin fn_5_1404 */
-void fn_5_1404(MovieMenuEntry *menu) {
+/* fzgx:begin movie_test_draw_menu */
+void movie_test_draw_menu(MovieMenuEntry *menu) {
     MovieMenuEntry *entry;
     s32 i;
     f32 x;
     f32 y;
 
-    fn_1_49410();
-    fn_1_4955C(0.5f, 0.5f);
+    font_reset();
+    font_set_scale(0.5f, 0.5f);
     {
         GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-        fn_1_49514(color);
+        font_set_color(color);
     }
     for (entry = menu, i = 0; entry->id != -1; entry++, i++) {
         x = entry->x * 12 + 50;
         y = entry->y * 12 + 50;
-        fn_1_496FC(x, y);
-        fn_1_4AE0C("%s", entry->name);
-        if (i == lbl_1_bss_970.unk_4) {
-            fn_1_496FC(x - 12.0f - 4.0f, y);
+        font_set_pos(x, y);
+        font_printf("%s", entry->name);
+        if (i == system_cursor.selected) {
+            font_set_pos(x - 12.0f - 4.0f, y);
             {
                 GXColor color = {0xFF, 0x00, VERSION_SELECT(0x00, 0xFF, 0x00), 0xFF};
-                fn_1_49514(color);
+                font_set_color(color);
             }
-            fn_1_4A0D8("\x81\x84");
+            font_print("\x81\x84");
             {
                 GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-                fn_1_49514(color);
+                font_set_color(color);
             }
         }
     }
     {
         GXColor color = {0xFF, 0xFF, 0x80, 0xFF};
-        fn_1_49514(color);
+        font_set_color(color);
     }
-    fn_1_496FC(80.0f, 360.0f);
-    fn_1_4955C(0.6f, 0.6f);
-    fn_1_4965C(2);
+    font_set_pos(80.0f, 360.0f);
+    font_set_scale(0.6f, 0.6f);
+    font_set_style(2);
 #if VERSION == VERSION_PAL
-    fn_1_4AE0C("\203\214\201[\203g\201@\201@\201@ : %-5s   ( CHANGE:X )\n", !sPal50 ? "59.94" : "50.00");
+    font_printf("\203\214\201[\203g\201@\201@\201@ : %-5s   ( CHANGE:X )\n", !sPal50 ? "59.94" : "50.00");
 #else
-    fn_1_4AE0C("\x83" "f\x83t\x83\x8A\x83" "b\x83J\x81[ : %-3s     ( CHANGE:X )\n", sDeflicker ? "ON" : "OFF");
+    font_printf("\x83" "f\x83t\x83\x8A\x83" "b\x83J\x81[ : %-3s     ( CHANGE:X )\n", sDeflicker ? "ON" : "OFF");
 #endif
-    fn_1_4AE0C("\x83X\x83P\x81[\x83\x8B   : %3.1f     ( CHANGE:L\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83hUD )\n", sScaleX);
-    fn_1_4AE0C("\x83|\x83W\x83V\x83\x87\x83\x93  : %3d,%3d ( CHANGE:R\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83h )\n", sPosX, sPosY);
-    fn_1_4AE0C("\x82\xB0\x82\xF1\x82\xB2    : %8s( CHANGE:Z )\n",
+    font_printf("\x83X\x83P\x81[\x83\x8B   : %3.1f     ( CHANGE:L\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83hUD )\n", sScaleX);
+    font_printf("\x83|\x83W\x83V\x83\x87\x83\x93  : %3d,%3d ( CHANGE:R\x83g\x83\x8A\x83K\x81[+\x83p\x83" "b\x83h )\n", sPosX, sPosY);
+    font_printf("\x82\xB0\x82\xF1\x82\xB2    : %8s( CHANGE:Z )\n",
                sLanguage == 5 ? "JAPANESE" :
                sLanguage == 0 ? "ENGLISH " :
                sLanguage == 1 ? "GERMAN  " :
                sLanguage == 2 ? "FRENCH  " :
                sLanguage == 3 ? "SPANISH " :
                sLanguage == 4 ? "ITALIAN " : "");
-    fn_1_4AE0C("\x82\xD3\x82\xE8\x82\xAA\x82\xC8   : %-3s     ( CHANGE:Y )\n", sFurigana ? "ON" : "OFF");
-    fn_1_4AE0C("\x94w\x8Ci     : %-3s     ( CHANGE:L )\n", sBackground ? "ON" : "OFF");
+    font_printf("\x82\xD3\x82\xE8\x82\xAA\x82\xC8   : %-3s     ( CHANGE:Y )\n", sFurigana ? "ON" : "OFF");
+    font_printf("\x94w\x8Ci     : %-3s     ( CHANGE:L )\n", sBackground ? "ON" : "OFF");
 }
-/* fzgx:end fn_5_1404 */
+/* fzgx:end movie_test_draw_menu */
 
-/* fzgx:begin fn_5_169C */
-void fn_5_169C(void) {
+/* fzgx:begin movie_mpeg_play_init */
+void movie_mpeg_play_init(void) {
     MovieCommand *command;
     s16 pending;
     s8 i;
@@ -952,108 +952,108 @@ void fn_5_169C(void) {
     sTexSizeY = (GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0) + 31) & ~31;
     sTexSizeUV = (GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0) + 31) & ~31;
     for (i = 0; i < 2; i++) {
-        sPlaneY[i] = fn_1_45D0(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
-        sPlaneUV[i] = fn_1_45D0(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
+        sPlaneY[i] = alloc_from_heap(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
+        sPlaneUV[i] = alloc_from_heap(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
         DCInvalidateRange(sPlaneY[i], sTexSizeY);
         DCInvalidateRange(sPlaneUV[i], sTexSizeUV);
-        fn_80008BEC(sPlaneY[i], 0, sTexSizeY);
-        fn_80008BEC(sPlaneUV[i], 0x80, sTexSizeUV);
+        mem_util_set(sPlaneY[i], 0, sTexSizeY);
+        mem_util_set(sPlaneUV[i], 0x80, sTexSizeUV);
     }
     GXInitTexObj(&sTexY, sPlaneY[0], sWidth, sHeight, 1, 0, 0, 0);
     GXInitTexObj(&sTexUV, sPlaneUV[0], sWidth / 2, sHeight / 2, 3, 0, 0, 0);
     GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    if (lbl_1_bss_964 != 15) {
+    if (mode_prev != 15) {
         sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
-        sCapture = fn_1_45D0(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
+        sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
         sCapture = 0;
     }
-    fn_80008BEC(&init, 0, 0x20);
+    mem_util_set(&init, 0, 0x20);
 #if VERSION == VERSION_PAL
     init.rate = !sPal50 ? 59.94f : 50.0f;
 #else
     init.rate = 59.94f;
 #endif
-    init.unk_4 = 1;
-    init.unk_8 = 1;
-    init.unk_C = 0;
-    lbl_1_bss_194(&init);
-    fn_80008BEC(&config, 0, 0x30);
-    config.unk_20 = 0;
-    config.unk_0 = 1;
-    config.unk_4 = 0xC00000;
-    config.unk_8 = 640;
-    config.unk_C = 448;
-    config.unk_10 = 3;
-    config.unk_14 = 4;
-    config.unk_1C = lbl_1_bss_18C(&config);
-    config.unk_18 = fn_1_45D0(__OSCurrHeap, config.unk_1C, "movie.c", VERSION_SELECT(1113, 1146, 1091));
-    sPlayer = lbl_1_bss_188(&config);
-    sWork = config.unk_18;
-    fn_80008BEC(&sFrame, 0, 0x4C);
+    init.display_cycle = 1;
+    init.display_latency = 1;
+    init.server_mode = 0;
+    movie_mwPlyInitSfdFx_func(&init);
+    mem_util_set(&config, 0, 0x30);
+    config.composition_mode = 0;
+    config.file_type = 1;
+    config.maximum_bps = 0xC00000;
+    config.width = 640;
+    config.height = 448;
+    config.frame_count = 3;
+    config.stream_count = 4;
+    config.work_size = movie_mwPlyCalcWorkCprmSfd_func(&config);
+    config.work = alloc_from_heap(__OSCurrHeap, config.work_size, "movie.c", VERSION_SELECT(1113, 1146, 1091));
+    sPlayer = movie_mwPlyCreateSofdec_func(&config);
+    sWork = config.work;
+    mem_util_set(&sFrame, 0, 0x4C);
     sLineCount = 0;
     command = sCommands;
-    while (strcmp(lbl_1_bss_198[sLineCount], "end") != 0) {
+    while (strcmp(movie_script_commands[sLineCount], "end") != 0) {
         char language[2] = "";
         command->type = 0;
-        if (strncmp(lbl_1_bss_198[sLineCount], "CUT", 3) == 0) {
-            pending = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 3, 4);
+        if (strncmp(movie_script_commands[sLineCount], "CUT", 3) == 0) {
+            pending = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 4);
             command->type = 0;
-            command->arg = 0;
-            command->duration = 0;
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "STRLWAIT", 8) == 0) {
+            command->param = 0;
+            command->frames = 0;
+        } else if (strncmp(movie_script_commands[sLineCount], "STRLWAIT", 8) == 0) {
             command->type = 11;
-            command->arg = 0;
-            command->duration = 0;
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "STRL", 4) == 0) {
+            command->param = 0;
+            command->frames = 0;
+        } else if (strncmp(movie_script_commands[sLineCount], "STRL", 4) == 0) {
             command->type = 10;
-            command->arg = 0;
-            command->duration = 0;
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "MAX", 3) == 0) {
-            if (strncmp(lbl_1_bss_198[sLineCount], "MAXON", 5) == 0) {
+            command->param = 0;
+            command->frames = 0;
+        } else if (strncmp(movie_script_commands[sLineCount], "MAX", 3) == 0) {
+            if (strncmp(movie_script_commands[sLineCount], "MAXON", 5) == 0) {
                 command->type = 9;
-                command->arg = 1;
-                command->duration = 0;
+                command->param = 1;
+                command->frames = 0;
             } else {
                 command->type = 9;
-                command->arg = 0;
-                command->duration = 0;
+                command->param = 0;
+                command->frames = 0;
             }
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "WAIT_", 5) == 0) {
+        } else if (strncmp(movie_script_commands[sLineCount], "WAIT_", 5) == 0) {
             command->type = 1;
-            command->arg = 0;
-            command->duration = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 5, 4);
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "BMP", 3) == 0) {
+            command->param = 0;
+            command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 5, 4);
+        } else if (strncmp(movie_script_commands[sLineCount], "BMP", 3) == 0) {
             command->type = 3;
-            command->arg = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 3, 2);
-            command->duration = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 6, 4);
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "CAP", 3) == 0) {
+            command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 2);
+            command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
+        } else if (strncmp(movie_script_commands[sLineCount], "CAP", 3) == 0) {
             command->type = 4;
-            command->arg = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 3, 2) - 1;
-            command->duration = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 6, 4);
-        } else if (strncmp(lbl_1_bss_198[sLineCount], "BGM", 3) == 0) {
-            if (strncmp(lbl_1_bss_198[sLineCount], "BGMED", 5) == 0) {
+            command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 3, 2) - 1;
+            command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
+        } else if (strncmp(movie_script_commands[sLineCount], "BGM", 3) == 0) {
+            if (strncmp(movie_script_commands[sLineCount], "BGMED", 5) == 0) {
                 command->type = 5;
-                command->arg = 0;
-                command->duration = 0;
+                command->param = 0;
+                command->frames = 0;
             } else {
-                if (strncmp(lbl_1_bss_198[sLineCount], "BGMINM", 6) == 0) {
+                if (strncmp(movie_script_commands[sLineCount], "BGMINM", 6) == 0) {
                     command->type = 7;
-                } else if (strncmp(lbl_1_bss_198[sLineCount], "BGMIN", 5) == 0) {
+                } else if (strncmp(movie_script_commands[sLineCount], "BGMIN", 5) == 0) {
                     command->type = 6;
-                } else if (strncmp(lbl_1_bss_198[sLineCount], "BGMOU", 5) == 0) {
+                } else if (strncmp(movie_script_commands[sLineCount], "BGMOU", 5) == 0) {
                     command->type = 8;
                 }
-                command->arg = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 6, 4);
-                command->duration = fn_5_2C54((u8 *)lbl_1_bss_198[sLineCount], 11, 4);
+                command->param = movie_parse_number((u8 *)movie_script_commands[sLineCount], 6, 4);
+                command->frames = movie_parse_number((u8 *)movie_script_commands[sLineCount], 11, 4);
             }
         } else {
-            sprintf(sMovieFiles[sLineCount], "%s.sfd", lbl_1_bss_198[sLineCount]);
+            sprintf(sMovieFiles[sLineCount], "%s.sfd", movie_script_commands[sLineCount]);
             command->type = 2;
-            command->arg = 0;
-            command->duration = pending;
+            command->param = 0;
+            command->frames = pending;
             pending = 0;
             if (sLanguage != -1) {
                 switch (sLanguage) {
@@ -1066,16 +1066,16 @@ void fn_5_169C(void) {
 #endif
                 default: language[0] = 0; break;
                 }
-                sprintf(path, "%s%s.txt", lbl_1_bss_198[sLineCount], language);
-                if (fn_1_45730(path, &result) == 0) {
+                sprintf(path, "%s%s.txt", movie_script_commands[sLineCount], language);
+                if (load_open(path, &result) == 0) {
                     sSubtitleFiles[sLineCount] = NULL;
                 } else {
-                    size = (fn_1_45B2C(&result) + 31) & ~31;
+                    size = (load_get_size(&result) + 31) & ~31;
                     if (sSubtitleFiles[sLineCount] != NULL) {
                         OSPanic("movie.c", VERSION_SELECT(1223, 1257, 1201), "QA");
                     }
-                    sSubtitleFiles[sLineCount] = fn_1_4630(__OSCurrHeap, size, "movie.c", VERSION_SELECT(1224, 1258, 1202));
-                    fn_1_458A0(&result, sSubtitleFiles[sLineCount], size, 0);
+                    sSubtitleFiles[sLineCount] = alloc_zeroed_from_heap(__OSCurrHeap, size, "movie.c", VERSION_SELECT(1224, 1258, 1202));
+                    load_read(&result, sSubtitleFiles[sLineCount], size, 0);
                 }
             }
         }
@@ -1083,16 +1083,16 @@ void fn_5_169C(void) {
         sLineCount++;
     }
     command->type = 12;
-    command->arg = 0;
-    command->duration = 0;
+    command->param = 0;
+    command->frames = 0;
     if (VIGetNextField() != 0) {
         VIWaitForRetrace();
     }
-    fn_1_435C(sHeap2);
-    fn_1_3F8C("movie_mpeg_play_main", (TaskCallback)movie_mpeg_play_main, 0, 1);
-    fn_1_435C(sHeap3);
-    fn_1_3F8C("movie_mpeg_play_disp", (TaskCallback)movie_mpeg_play_disp, 0, 1);
-    fn_80070704(sDeflicker);
+    event_set_manager(sPlayMainEventManager);
+    event_set("movie_mpeg_play_main", (TaskCallback)movie_mpeg_play_main, 0, 1);
+    event_set_manager(sPlayDispEventManager);
+    event_set("movie_mpeg_play_disp", (TaskCallback)movie_mpeg_play_disp, 0, 1);
+    av_system_set_deflicker(sDeflicker);
     sFadeMode = 0;
     sFade = 1.0f;
     sFadeStep = 0.0f;
@@ -1101,7 +1101,7 @@ void fn_5_169C(void) {
     sAdvance = 1;
     sMode = 0;
 }
-/* fzgx:end fn_5_169C */
+/* fzgx:end movie_mpeg_play_init */
 
 /* fzgx:begin movie_mpeg_play_main */
 void movie_mpeg_play_main(void) {
@@ -1137,15 +1137,15 @@ void movie_mpeg_play_main(void) {
 #else
                 StaffRollInit(0, 0, 0.75f);
 #endif
-                fn_1_435C(sHeap0);
-                fn_1_3F8C("StaffRollMain", (TaskCallback)StaffRollMain, 0, 2);
-                fn_1_435C(sHeap1);
-                fn_1_3F8C("StaffRollDisp", (TaskCallback)StaffRollDisp, 0, 2);
+                event_set_manager(sStaffRollMainEventManager);
+                event_set("StaffRollMain", (TaskCallback)StaffRollMain, 0, 2);
+                event_set_manager(sStaffRollDispEventManager);
+                event_set("StaffRollDisp", (TaskCallback)StaffRollDisp, 0, 2);
                 sStaffRoll = 1;
             }
             break;
         case 9:
-            if (command->arg != 0) {
+            if (command->param != 0) {
                 sWidth = 640;
                 sHeight = 336;
                 sPosX = 0;
@@ -1153,16 +1153,16 @@ void movie_mpeg_play_main(void) {
                 sScaleX = 1.0f;
                 sScaleY = 1.0f;
             } else {
-                sWidth = lbl_1_bss_58.width;
-                sHeight = lbl_1_bss_58.height;
-                sPosX = lbl_1_bss_58.x;
-                sPosY = lbl_1_bss_58.y;
-                sScaleX = lbl_1_bss_58.scale_x;
-                sScaleY = lbl_1_bss_58.scale_y;
+                sWidth = movie_display.width;
+                sHeight = movie_display.height;
+                sPosX = movie_display.x;
+                sPosY = movie_display.y;
+                sScaleX = movie_display.scale_x;
+                sScaleY = movie_display.scale_y;
             }
             break;
         case 1:
-            sTimer = command->duration;
+            sTimer = command->frames;
             sAdvance = 0;
             break;
         case 2:
@@ -1177,17 +1177,17 @@ void movie_mpeg_play_main(void) {
             sFadeMode = 1;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
-            sTimer = command->duration;
+            sTimer = command->frames;
             sAdvance = 0;
             break;
         case 4:
             sFadeMode = 1;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
-            sTimer = command->duration;
+            sTimer = command->frames;
             sAdvance = 0;
             aram = 0xF24000;
-            aram += command->arg * sCaptureSize;
+            aram += command->param * sCaptureSize;
             DCInvalidateRange(sCapture, sCaptureSize);
             ARQPostRequest(&sArq, 0, 1, 1, aram, (uintptr_t)sCapture, sCaptureSize, 0);
             GXInvalidateTexAll();
@@ -1196,33 +1196,33 @@ void movie_mpeg_play_main(void) {
             sBgmId = 49;
             sBgmSync = 1;
             sBgmMode = 4;
-            sound_bgm_play(lbl_1_bss_6EAD0->bgm, 49);
-            ADXT_Pause(lbl_1_bss_6EAD0->bgm, 1);
+            sound_bgm_play(sound_streams->bgm, 49);
+            ADXT_Pause(sound_streams->bgm, 1);
             sBgmWait = 0;
             break;
         case 7:
             sBgmId = 40;
             sBgmSync = 1;
             sBgmMode = 2;
-            sBgmWait = command->arg;
-            sBgmFade = command->duration;
+            sBgmWait = command->param;
+            sBgmFade = command->frames;
             break;
         case 6:
             sBgmId = 40;
             sBgmSync = 0;
             sBgmMode = 1;
-            sBgmWait = command->arg;
-            sBgmFade = command->duration;
+            sBgmWait = command->param;
+            sBgmFade = command->frames;
             break;
         case 8:
             sBgmSync = 0;
             sBgmMode = 3;
-            sBgmWait = command->arg;
-            sBgmFade = command->duration;
+            sBgmWait = command->param;
+            sBgmFade = command->frames;
             break;
         case 12:
             sMode = -1;
-            lbl_1_bss_970.unk_0 = 1;
+            system_cursor.countdown = 1;
             break;
         }
     } else {
@@ -1266,70 +1266,70 @@ void movie_mpeg_play_main(void) {
         }
         break;
     case 2:
-        lbl_1_bss_184(sPlayer, &sFrame);
-        fn_5_3E54(sCmdIndex);
+        movie_mwPlyGetCurFrm_func(sPlayer, &sFrame);
+        movie_mpeg_select_subtitle_file(sCmdIndex);
         frameScale = 30000.0f / sFrame.rate;
         while (sSubtitleText != 0) {
-            fn_5_3E74(&subtitle);
+            movie_mpeg_read_subtitle(&subtitle);
             start = subtitle.start * frameScale;
             end = frameScale * (subtitle.start + subtitle.length);
             duration = end - start;
             if (start > sFrame.frame || sFrame.frame >= end) {
                 continue;
             }
-            textY = ((s8)fn_1_A5DC4() ? 360 : 334);
+            textY = ((s8)screen_is_wide() ? 360 : 334);
             maxDuration = duration > maxDuration ? duration : maxDuration;
 #if VERSION != VERSION_JPN
             if (!sSubtitles) {
                 continue;
             }
 #endif
-            fn_1_49410();
-            fn_1_495FC();
-            fn_1_495B0(0x80000000);
+            font_reset();
+            font_enable_shadow();
+            font_enable_flags(0x80000000);
             if (sLanguage == 5) {
-                fn_1_4965C(4);
+                font_set_style(4);
             } else {
-                fn_1_4965C(2);
-                fn_1_4955C(subtitle.size / 32.0f, subtitle.size / 24.0f);
+                font_set_style(2);
+                font_set_scale(subtitle.size / 32.0f, subtitle.size / 24.0f);
             }
-            fn_1_495C8(1);
-            fn_1_49590(0.5f);
+            font_set_align(1);
+            font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
             decode_octal_escapes((char *)subtitle.text, text);
 #else
-            fn_1_4AEE8(sFurigana);
-            fn_1_4AEC0(1);
+            font_set_furigana_visible(sFurigana);
+            font_set_furigana_markup(1);
 #endif
-            fn_1_496FC(320.0f, textY + ((subtitle.size + 14) * subtitle.line));
+            font_set_pos(320.0f, textY + ((subtitle.size + 14) * subtitle.line));
 #if VERSION == VERSION_PAL
-            fn_1_4AE0C("%s", text);
+            font_printf("%s", text);
 #else
-            fn_1_4AE0C("%s", subtitle.text);
+            font_printf("%s", subtitle.text);
 #endif
-            fn_1_496FC(321.0f, textY + ((subtitle.size + 14) * subtitle.line));
+            font_set_pos(321.0f, textY + ((subtitle.size + 14) * subtitle.line));
 #if VERSION == VERSION_PAL
-            fn_1_4AE0C("%s", text);
+            font_printf("%s", text);
 #else
-            fn_1_4AE0C("%s", subtitle.text);
+            font_printf("%s", subtitle.text);
 #endif
 #if VERSION != VERSION_PAL
-            fn_1_4AEC0(0);
+            font_set_furigana_markup(0);
 #endif
         }
         if (sFrame.valid != 0) {
             GXInvalidateTexAll();
             GXInitTexObjData(&sTexY, sPlaneY[sBufIndex]);
             GXInitTexObjData(&sTexUV, sPlaneUV[sBufIndex]);
-            lbl_1_bss_E4(sPlayer, &sFrame, sPlaneY[sBufIndex], sPlaneUV[sBufIndex]);
+            movie_mwPlyFxCnvFrmY84C44_func(sPlayer, &sFrame, sPlaneY[sBufIndex], sPlaneUV[sBufIndex]);
             DCFlushRangeNoSync(sPlaneY[sBufIndex], sTexSizeY);
             DCFlushRangeNoSync(sPlaneUV[sBufIndex], sTexSizeUV);
             sBufIndex++;
             if (sBufIndex >= 2) {
                 sBufIndex = 0;
             }
-            lbl_1_bss_180(sPlayer);
-            if (sFrame.frame >= lbl_1_bss_170(sPlayer) - command->duration - 30 && !sFadeMode) {
+            movie_mwPlyRelCurFrm_func(sPlayer);
+            if (sFrame.frame >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - command->frames - 30 && !sFadeMode) {
                 sFadeMode = 2;
                 sFade = 1.0f;
                 sFadeStep = 0.016666668f;
@@ -1339,10 +1339,10 @@ void movie_mpeg_play_main(void) {
     }
     if (sBgmMode != 0 && (!sBgmSync || sPlayer->vtbl->getState(sPlayer) == 2)) {
         if (sBgmMode == 2) {
-            if (sFrame.frame >= lbl_1_bss_170(sPlayer) - sBgmWait / 2) {
-                lbl_1_bss_6EAB4 |= 1;
+            if (sFrame.frame >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - sBgmWait / 2) {
+                sound_fade_flags |= 1;
                 sound_stream_fade(1, sBgmFade);
-                sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u8)sBgmId);
+                sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
                 sBgmMode = 0;
             }
         } else if (sBgmWait > 0) {
@@ -1350,16 +1350,16 @@ void movie_mpeg_play_main(void) {
         } else if (sBgmWait == 0) {
             switch (sBgmMode) {
             case 1:
-                lbl_1_bss_6EAB4 |= 1;
+                sound_fade_flags |= 1;
                 sound_stream_fade(1, sBgmFade);
-                sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u8)sBgmId);
+                sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
                 break;
             case 3:
-                lbl_1_bss_6EAB4 |= 4;
+                sound_fade_flags |= 4;
                 sound_stream_fade(4, sBgmFade);
                 break;
             case 4:
-                ADXT_Pause(lbl_1_bss_6EAD0->bgm, 0);
+                ADXT_Pause(sound_streams->bgm, 0);
                 break;
             }
             sBgmMode = 0;
@@ -1388,7 +1388,7 @@ void movie_mpeg_play_main(void) {
             sFade = 0.0f;
             sFadeMode = 0;
             if (sMode == 1) {
-                fn_5_3BF8();
+                movie_mpeg_stop();
             }
             sAdvance = 1;
         }
@@ -1402,8 +1402,8 @@ void movie_mpeg_play_main(void) {
 }
 /* fzgx:end movie_mpeg_play_main */
 
-/* fzgx:begin fn_5_2C54 */
-s16 fn_5_2C54(u8 *text, s8 start, s8 count) {
+/* fzgx:begin movie_parse_number */
+s16 movie_parse_number(u8 *text, s8 start, s8 count) {
     s16 value = 0;
     s8 i;
 
@@ -1413,17 +1413,17 @@ s16 fn_5_2C54(u8 *text, s8 start, s8 count) {
     }
     return value;
 }
-/* fzgx:end fn_5_2C54 */
+/* fzgx:end movie_parse_number */
 
 /* fzgx:begin movie_mpeg_play_disp */
-#define TEMPLATE lbl_1_rodata_26F8
+#define TEMPLATE sprite_default_packet
 #define FIFO_Z 0.00010000000474974513f
 
 void movie_mpeg_play_disp(void) {
     MovieCommand *entry;
     f32 screenW;
     f32 screenH;
-    f32 savedAspect;
+    f32 savedHeight;
     s32 x;
     s32 y;
     f32 right;
@@ -1432,10 +1432,10 @@ void movie_mpeg_play_disp(void) {
     f32 bottom;
     f32 width;
     s16 h;
-    FontDrawPacket loc_128;
-    FontDrawPacket loc_D0;
-    FontDrawPacket loc_78;
-    FontDrawPacket loc_20;
+    FontDrawPacket title;
+    FontDrawPacket logo;
+    FontDrawPacket picture;
+    FontDrawPacket fade;
 
     entry = &sCommands[sCmdIndex];
     if (sBackground != 0) {
@@ -1449,171 +1449,171 @@ void movie_mpeg_play_disp(void) {
         };
 
 #endif
-        fn_1_134AD4();
-        fn_1_13ABA8(0x20000000);
+        SelS_DispSpriteBG();
+        sels_disp_button_guide(0x20000000);
 #if VERSION == VERSION_PAL
-        fn_1_1380F0(playing[lbl_801A66B4]);
+        sels_disp_message_bar(playing[main_language]);
 #elif VERSION == VERSION_JPN
-        fn_1_1380F0("\203\200\201[\203r\201[\215\304\220\266\222\206\202\305\202\267\201B");
+        sels_disp_message_bar("\203\200\201[\203r\201[\215\304\220\266\222\206\202\305\202\267\201B");
 #else
-        fn_1_1380F0("Now Playing a Movie. ");
+        sels_disp_message_bar("Now Playing a Movie. ");
 #endif
-        loc_128 = TEMPLATE;
-        loc_128.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
-        loc_128.x = 167.0f;
-        loc_128.y = 38.0f;
-        loc_128.z = 90.0f;
-        loc_128.flags = 10;
-        fn_1_4F734(&loc_128);
-        fn_1_133DBC(NULL);
+        title = TEMPLATE;
+        title.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
+        title.x = 167.0f;
+        title.y = 38.0f;
+        title.z = 90.0f;
+        title.flags = 10;
+        SprToBuf(&title);
+        SelS_DispPolygonBG(NULL);
     }
     if (sLogo != 0) {
-        fn_1_52070(16);
-        loc_D0 = TEMPLATE;
-        loc_D0.image = 256;
-        loc_D0.x = 16.0f;
-        loc_D0.y = 464.0f;
-        loc_D0.z = 0.01f;
-        loc_D0.flags = 13;
-        loc_D0.alpha = sFade;
-        fn_1_51678(&loc_D0, 256, 0, 0, 250, 34);
-        fn_1_4F734(&loc_D0);
-        fn_1_52088();
-        fn_1_52070(624);
-        loc_D0 = TEMPLATE;
-        loc_D0.image = 257;
-        loc_D0.x = 616.0f;
-        loc_D0.y = 424.0f;
-        loc_D0.z = 2.0f;
-        loc_D0.flags = 7;
-        loc_D0.alpha = sFade;
-        fn_1_4F734(&loc_D0);
-        loc_D0.image = 259;
-        loc_D0.alpha = 0.75f * sFade;
-        loc_D0.z = 3.0f;
-        fn_1_4F734(&loc_D0);
-        fn_1_52088();
+        sprite_set_wide_anchor(16);
+        logo = TEMPLATE;
+        logo.image = 256;
+        logo.x = 16.0f;
+        logo.y = 464.0f;
+        logo.z = 0.01f;
+        logo.flags = 13;
+        logo.alpha = sFade;
+        sprite_set_image_rect(&logo, 256, 0, 0, 250, 34);
+        SprToBuf(&logo);
+        sprite_clear_wide_anchor();
+        sprite_set_wide_anchor(624);
+        logo = TEMPLATE;
+        logo.image = 257;
+        logo.x = 616.0f;
+        logo.y = 424.0f;
+        logo.z = 2.0f;
+        logo.flags = 7;
+        logo.alpha = sFade;
+        SprToBuf(&logo);
+        logo.image = 259;
+        logo.alpha = 0.75f * sFade;
+        logo.z = 3.0f;
+        SprToBuf(&logo);
+        sprite_clear_wide_anchor();
     }
-    if ((s8)fn_1_A5DC4() != 0) {
+    if ((s8)screen_is_wide() != 0) {
         screenW = 640.0f;
         screenH = 360.0f;
     } else {
         screenW = 640.0f;
         screenH = 480.0f;
     }
-    savedAspect = fn_8006CD40(screenH);
-    fn_8006CD50();
+    savedHeight = screen_2d_set_height(screenH);
+    screen_2d_setup_projection();
     switch (entry->type) {
     case 3:
     case 4:
-        fn_1_520A0();
-        fn_1_52088();
+        sprite_save_wide_anchor();
+        sprite_clear_wide_anchor();
         x = sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
         h = sHeight;
         y = sPosY + (f32)((screenH - (s16)(h * sScaleX)) / 2.0f);
-        loc_78 = TEMPLATE;
+        picture = TEMPLATE;
         width = (sWidth * sScaleX) / 8.0f;
-        loc_78.x = (s16)x;
-        loc_78.y = (480.0f * (s16)y) / screenH;
-        loc_78.z += 0.1f;
-        loc_78.image = 18;
-        loc_78.scale_x *= width;
-        loc_78.scale_y *= ((480.0f * (h * sScaleY)) / screenH) / 8.0f;
-        loc_78.color = (GXColor){0, 0, 0, 255};
-        fn_1_4E724(&loc_78);
+        picture.x = (s16)x;
+        picture.y = (480.0f * (s16)y) / screenH;
+        picture.z += 0.1f;
+        picture.image = 18;
+        picture.scale_x *= width;
+        picture.scale_y *= ((480.0f * (h * sScaleY)) / screenH) / 8.0f;
+        picture.color = (GXColor){0, 0, 0, 255};
+        sprite_draw_now(&picture);
         if (entry->type == 3) {
-            loc_78 = TEMPLATE;
-            loc_78.y = (480.0f * (s16)y) / screenH;
-            loc_78.x = (s16)x;
-            loc_78.scale_x *= (sWidth * sScaleX) / 320.0f;
-            loc_78.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 240.0f;
-            loc_78.image = entry->arg + 0x8701;
-            fn_1_4E724(&loc_78);
+            picture = TEMPLATE;
+            picture.y = (480.0f * (s16)y) / screenH;
+            picture.x = (s16)x;
+            picture.scale_x *= (sWidth * sScaleX) / 320.0f;
+            picture.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 240.0f;
+            picture.image = entry->param + 0x8701;
+            sprite_draw_now(&picture);
         } else if (entry->type == 4) {
-            if (entry->arg < fn_1_40ED4()) {
-                loc_78 = TEMPLATE;
-                loc_78.y = (480.0f * (s16)y) / screenH;
-                loc_78.x = (s16)x;
-                loc_78.scale_x *= (sWidth * sScaleX) / 320.0f;
-                loc_78.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 224.0f;
-                loc_78.color_add.r = 160;
-                loc_78.color_add.g = 128;
-                loc_78.color_add.b = 80;
-                loc_78.color.r = 160;
-                loc_78.color.g = 160;
-                loc_78.color.b = 160;
-                fn_1_4E92C(&loc_78, 1, 320, 224, sCapture);
+            if (entry->param < game_get_capture_count()) {
+                picture = TEMPLATE;
+                picture.y = (480.0f * (s16)y) / screenH;
+                picture.x = (s16)x;
+                picture.scale_x *= (sWidth * sScaleX) / 320.0f;
+                picture.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 224.0f;
+                picture.color_add.r = 160;
+                picture.color_add.g = 128;
+                picture.color_add.b = 80;
+                picture.color.r = 160;
+                picture.color.g = 160;
+                picture.color.b = 160;
+                sprite_draw_pixels_now(&picture, 1, 320, 224, sCapture);
             }
         }
-        fn_1_520CC();
+        sprite_restore_wide_anchor();
         break;
     case 2:
         if (sPlayer->vtbl->getState(sPlayer) == 2) {
-            fn_80074660(2);
-            fn_800745A4(0, 1, 4, 60, 0, 125);
-            fn_800745A4(1, 1, 4, 60, 0, 125);
-            fn_80073678(4);
+            gx_cache_set_num_tex_gens(2);
+            gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
+            gx_cache_set_tex_coord_gen2(1, 1, 4, 60, 0, 125);
+            gx_cache_set_num_tev_stages(4);
 #if VERSION != VERSION_JPN
-            fn_80073C6C(0);
-            fn_80073C6C(1);
-            fn_80073C6C(2);
-            fn_80073C6C(3);
+            gx_cache_set_tev_direct(0);
+            gx_cache_set_tev_direct(1);
+            gx_cache_set_tev_direct(2);
+            gx_cache_set_tev_direct(3);
 #endif
-            fn_800734A8(0, 0, 1, 255);
-            fn_80072C24(0, 15, 8, 14, 2);
-            fn_80072D64(0, 0, 0, 0, 0, 0);
-            fn_80072CC4(0, 7, 4, 6, 1);
-            fn_80072E20(0, 1, 0, 0, 0, 0);
-            fn_800735C8(0, 12);
-            fn_80073620(0, 28);
-            fn_80072AB0(0, 0, 1);
-            fn_800734A8(1, 1, 0, 255);
-            fn_80072C24(1, 15, 8, 14, 0);
-            fn_80072D64(1, 0, 0, 1, 0, 0);
-            fn_80072CC4(1, 7, 4, 6, 0);
-            fn_80072E20(1, 0, 0, 1, 0, 0);
-            fn_800735C8(1, 13);
-            fn_80073620(1, 29);
-            fn_80072AB0(1, 0, 0);
-            fn_800734A8(2, 0, 1, 255);
-            fn_80072C24(2, 15, 8, 14, 0);
-            fn_80072D64(2, 0, 0, 0, 1, 0);
-            fn_80072CC4(2, 7, 4, 6, 0);
-            fn_80072E20(2, 1, 0, 0, 1, 0);
-            fn_800735C8(2, 14);
-            fn_80073620(2, 30);
-            fn_80072AB0(2, 0, 2);
-            fn_800734A8(3, 255, 255, 255);
-            fn_80072C24(3, 0, 1, 14, 15);
-            fn_80072D64(3, 0, 0, 0, 1, 0);
-            fn_80072CC4(3, 7, 7, 7, 7);
-            fn_80072E20(3, 0, 0, 0, 1, 0);
-            fn_80072AB0(3, 0, 0);
-            fn_800735C8(3, 15);
-            { GXColorS10 color_18 = {-111, 0, -138, 68};
-              GXSetTevColorS10(1, color_18); }
-            { GXColor color_14 = {102, 0, 255, 50};
-              fn_800736C0(0, color_14); }
-            { GXColor color_10 = {148, 0, 148, 148};
-              fn_800736C0(1, color_10); }
-            { GXColor color_C = {203, 0, 5, 207};
-              fn_800736C0(2, color_C); }
-            { GXColor color_8 = {0, 255, 0, 0};
-              fn_800736C0(3, color_8); }
-            fn_800729B0(0, 0, 1, 2, 3);
-            fn_800729B0(1, 0, 3, 3, 3);
-            fn_800729B0(2, 0, 0, 3, 0);
-            fn_80074788(0);
-            fn_80073898(0);
-            fn_80074918(1, 7, 0);
-            fn_800728A8(1, 1, 0, 0);
-            fn_80073778(&sTexY, 0);
-            fn_80073778(&sTexUV, 1);
-            fn_800724C8();
-            fn_8007245C(0x2200);
-            fn_8007264C(0, 9, 1, 4, 0);
-            fn_8007264C(0, 13, 1, 3, 0);
-            fn_80072864(2);
+            gx_cache_set_tev_order(0, 0, 1, 255);
+            gx_cache_set_tev_color_in(0, 15, 8, 14, 2);
+            gx_cache_set_tev_color_op(0, 0, 0, 0, 0, 0);
+            gx_cache_set_tev_alpha_in(0, 7, 4, 6, 1);
+            gx_cache_set_tev_alpha_op(0, 1, 0, 0, 0, 0);
+            gx_cache_set_tev_kcolor_sel(0, 12);
+            gx_cache_set_tev_kalpha_sel(0, 28);
+            gx_cache_set_tev_swap_mode(0, 0, 1);
+            gx_cache_set_tev_order(1, 1, 0, 255);
+            gx_cache_set_tev_color_in(1, 15, 8, 14, 0);
+            gx_cache_set_tev_color_op(1, 0, 0, 1, 0, 0);
+            gx_cache_set_tev_alpha_in(1, 7, 4, 6, 0);
+            gx_cache_set_tev_alpha_op(1, 0, 0, 1, 0, 0);
+            gx_cache_set_tev_kcolor_sel(1, 13);
+            gx_cache_set_tev_kalpha_sel(1, 29);
+            gx_cache_set_tev_swap_mode(1, 0, 0);
+            gx_cache_set_tev_order(2, 0, 1, 255);
+            gx_cache_set_tev_color_in(2, 15, 8, 14, 0);
+            gx_cache_set_tev_color_op(2, 0, 0, 0, 1, 0);
+            gx_cache_set_tev_alpha_in(2, 7, 4, 6, 0);
+            gx_cache_set_tev_alpha_op(2, 1, 0, 0, 1, 0);
+            gx_cache_set_tev_kcolor_sel(2, 14);
+            gx_cache_set_tev_kalpha_sel(2, 30);
+            gx_cache_set_tev_swap_mode(2, 0, 2);
+            gx_cache_set_tev_order(3, 255, 255, 255);
+            gx_cache_set_tev_color_in(3, 0, 1, 14, 15);
+            gx_cache_set_tev_color_op(3, 0, 0, 0, 1, 0);
+            gx_cache_set_tev_alpha_in(3, 7, 7, 7, 7);
+            gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1, 0);
+            gx_cache_set_tev_swap_mode(3, 0, 0);
+            gx_cache_set_tev_kcolor_sel(3, 15);
+            { GXColorS10 tev_color_reg1 = {-111, 0, -138, 68};
+              GXSetTevColorS10(1, tev_color_reg1); }
+            { GXColor konst_color_0 = {102, 0, 255, 50};
+              gx_cache_set_tev_kcolor(0, konst_color_0); }
+            { GXColor konst_color_1 = {148, 0, 148, 148};
+              gx_cache_set_tev_kcolor(1, konst_color_1); }
+            { GXColor konst_color_2 = {203, 0, 5, 207};
+              gx_cache_set_tev_kcolor(2, konst_color_2); }
+            { GXColor konst_color_3 = {0, 255, 0, 0};
+              gx_cache_set_tev_kcolor(3, konst_color_3); }
+            gx_cache_set_tev_swap_mode_table(0, 0, 1, 2, 3);
+            gx_cache_set_tev_swap_mode_table(1, 0, 3, 3, 3);
+            gx_cache_set_tev_swap_mode_table(2, 0, 0, 3, 0);
+            gx_cache_set_num_chans(0);
+            gx_cache_set_num_ind_stages(0);
+            gx_cache_set_z_mode(1, 7, 0);
+            gx_cache_set_blend_mode(1, 1, 0, 0);
+            gx_cache_load_tex_obj(&sTexY, 0);
+            gx_cache_load_tex_obj(&sTexUV, 1);
+            gxutil_draw_noop();
+            gxutil_set_vtx_desc_direct(0x2200);
+            gxutil_set_vtx_attr_fmt(0, 9, 1, 4, 0);
+            gxutil_set_vtx_attr_fmt(0, 13, 1, 3, 0);
+            gx_cache_set_cull_mode(2);
             GXBegin(128, 0, 4);
             h = sHeight;
             left = sPosX + (f32)((screenW - (sWidth * sScaleX)) / 2.0f);
@@ -1630,59 +1630,59 @@ void movie_mpeg_play_disp(void) {
             GXTexCoord2u16(0, 1);
             GXPosition3f32(left, top, FIFO_Z);
             GXTexCoord2u16(0, 0);
-            fn_80072808();
+            gx_cache_invalidate();
         }
         break;
     }
-    fn_1_520A0();
-    fn_1_52088();
-    loc_20 = TEMPLATE;
-    loc_20.x = (s16)(sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
-    loc_20.y = (480.0f * (s16)(sPosY + (f32)((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
-    loc_20.z = 0.10001f;
-    loc_20.scale_x = (sWidth * sScaleX) / 8.0f;
-    loc_20.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;
-    loc_20.flags = 5;
-    loc_20.image = 18;
-    loc_20.color = (GXColor){0, 0, 0, 0};
-    loc_20.alpha = 1.0f - sFade;
-    fn_1_4E724(&loc_20);
-    fn_1_520CC();
-    fn_8006CD40(savedAspect);
+    sprite_save_wide_anchor();
+    sprite_clear_wide_anchor();
+    fade = TEMPLATE;
+    fade.x = (s16)(sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
+    fade.y = (480.0f * (s16)(sPosY + (f32)((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
+    fade.z = 0.10001f;
+    fade.scale_x = (sWidth * sScaleX) / 8.0f;
+    fade.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;
+    fade.flags = 5;
+    fade.image = 18;
+    fade.color = (GXColor){0, 0, 0, 0};
+    fade.alpha = 1.0f - sFade;
+    sprite_draw_now(&fade);
+    sprite_restore_wide_anchor();
+    screen_2d_set_height(savedHeight);
 }
 /* fzgx:end movie_mpeg_play_disp */
 
-/* fzgx:begin fn_5_3BF8 */
-void fn_5_3BF8(void) {
-    sPlayer->vtbl->close(sPlayer);
+/* fzgx:begin movie_mpeg_stop */
+void movie_mpeg_stop(void) {
+    sPlayer->vtbl->stop(sPlayer);
     sMode = 0;
     sPauseReq = 0;
 }
-/* fzgx:end fn_5_3BF8 */
+/* fzgx:end movie_mpeg_stop */
 
-/* fzgx:begin fn_5_3C44 */
-void fn_5_3C44(void) {
+/* fzgx:begin movie_mpeg_play_exit */
+void movie_mpeg_play_exit(void) {
     MoviePlayer *player;
     u8 i;
     s8 n;
 
     if (sMode == 1) {
         player = sPlayer;
-        player->vtbl->close(player);
+        player->vtbl->stop(player);
         sMode = 0;
         sPauseReq = 0;
     }
     player = sPlayer;
-    player->vtbl->stop(player);
-    lbl_1_bss_190();
+    player->vtbl->destroy(player);
+    movie_mwPlyFinishSfdFx_func();
     sPlayer = 0;
-    fn_1_46B4(__OSCurrHeap, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
+    alloc_free_to_heap(__OSCurrHeap, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
     sWork = 0;
     sSubtitleText = 0;
 
     while ((n = sLineCount) >= 0) {
         if (sSubtitleFiles[n] != 0) {
-            fn_1_46B4(__OSCurrHeap, sSubtitleFiles[n], "movie.c", VERSION_SELECT(1951, 2007, 1917));
+            alloc_free_to_heap(__OSCurrHeap, sSubtitleFiles[n], "movie.c", VERSION_SELECT(1951, 2007, 1917));
         }
         sSubtitleFiles[sLineCount] = 0;
         sLineCount--;
@@ -1690,40 +1690,40 @@ void fn_5_3C44(void) {
 
     for (i = 0; i < 2; i++) {
         if (sPlaneY[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, sPlaneY[i], "movie.c", VERSION_SELECT(1957, 2013, 1923));
+            alloc_free_to_heap(__OSCurrHeap, sPlaneY[i], "movie.c", VERSION_SELECT(1957, 2013, 1923));
             sPlaneY[i] = 0;
         }
         if (sPlaneUV[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, sPlaneUV[i], "movie.c", VERSION_SELECT(1958, 2014, 1924));
+            alloc_free_to_heap(__OSCurrHeap, sPlaneUV[i], "movie.c", VERSION_SELECT(1958, 2014, 1924));
             sPlaneUV[i] = 0;
         }
     }
     if (sCapture != 0) {
-        fn_1_46B4(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
+        alloc_free_to_heap(__OSCurrHeap, sCapture, "movie.c", VERSION_SELECT(1960, 2016, 1926));
         sCapture = 0;
     }
     StaffRollStop();
-    fn_1_435C(sHeap0);
-    fn_1_41A8();
-    fn_1_435C(sHeap1);
-    fn_1_41A8();
-    fn_1_435C(sHeap2);
-    fn_1_41A8();
-    fn_1_435C(sHeap3);
-    fn_1_41A8();
-    fn_80070704(1);
+    event_set_manager(sStaffRollMainEventManager);
+    event_exit();
+    event_set_manager(sStaffRollDispEventManager);
+    event_exit();
+    event_set_manager(sPlayMainEventManager);
+    event_exit();
+    event_set_manager(sPlayDispEventManager);
+    event_exit();
+    av_system_set_deflicker(1);
     sMode = -2;
 }
-/* fzgx:end fn_5_3C44 */
+/* fzgx:end movie_mpeg_play_exit */
 
-/* fzgx:begin fn_5_3E54 */
-void fn_5_3E54(s8 index) {
+/* fzgx:begin movie_mpeg_select_subtitle_file */
+void movie_mpeg_select_subtitle_file(s8 index) {
     sSubtitleText = sSubtitleFiles[index];
 }
-/* fzgx:end fn_5_3E54 */
+/* fzgx:end movie_mpeg_select_subtitle_file */
 
-/* fzgx:begin fn_5_3E74 */
-u32 fn_5_3E74(MovieSubtitle *subtitle) {
+/* fzgx:begin movie_mpeg_read_subtitle */
+u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle) {
     u32 count;
     s32 bracket;
     s16 i;
@@ -1756,32 +1756,32 @@ u32 fn_5_3E74(MovieSubtitle *subtitle) {
     }
     return count;
 }
-/* fzgx:end fn_5_3E74 */
+/* fzgx:end movie_mpeg_read_subtitle */
 
-/* fzgx:begin fn_5_3F94 */
-void fn_5_3F94(void) {
+/* fzgx:begin movie_pause_for_disc_error */
+void movie_pause_for_disc_error(void) {
     MoviePlayer *player;
 
-    if (sPrevMain != 0) {
-        sPrevMain();
+    if (sPrevDiscErrorBeginCallback != 0) {
+        sPrevDiscErrorBeginCallback();
     }
     player = sPlayer;
     if (player != 0) {
         player->vtbl->setPause(player, 1);
     }
 }
-/* fzgx:end fn_5_3F94 */
+/* fzgx:end movie_pause_for_disc_error */
 
-/* fzgx:begin fn_5_3FF0 */
-void fn_5_3FF0(void) {
+/* fzgx:begin movie_resume_after_disc_error */
+void movie_resume_after_disc_error(void) {
     MoviePlayer *player;
 
-    if (sPrevMain != 0) {
-        sPrevDisp();
+    if (sPrevDiscErrorBeginCallback != 0) {
+        sPrevDiscErrorEndCallback();
     }
     player = sPlayer;
     if (player != 0) {
         player->vtbl->setPause(player, 0);
     }
 }
-/* fzgx:end fn_5_3FF0 */
+/* fzgx:end movie_resume_after_disc_error */

@@ -4,34 +4,34 @@
 /* --- dol/C_MTXFrustum.c --- */
 /* --- dol/C_MTXFrustum.c --- */
 
-struct fn_80015D7C_Matrix {
+struct FrustumMtx {
     f32 m[16];
 };
 
-void C_MTXFrustum(struct fn_80015D7C_Matrix *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
-    f32 tmp;
-    f32 t2;
+void C_MTXFrustum(struct FrustumMtx *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
+    f32 inv_extent;
+    f32 double_near;
 
-    t2 = 2.0f * e;
-    tmp = 1.0f / (d - c);
-    out->m[0] = t2 * tmp;
+    double_near = 2.0f * e;
+    inv_extent = 1.0f / (d - c);
+    out->m[0] = double_near * inv_extent;
     out->m[1] = 0.0f;
-    out->m[2] = (d + c) * tmp;
+    out->m[2] = (d + c) * inv_extent;
     out->m[3] = 0.0f;
     out->m[4] = 0.0f;
-    tmp = 1.0f / (a - b);
+    inv_extent = 1.0f / (a - b);
     {
         f32 vertical_scale = 2.0f * e;
-        vertical_scale *= tmp;
+        vertical_scale *= inv_extent;
         out->m[5] = vertical_scale;
     }
-    out->m[6] = (a + b) * tmp;
+    out->m[6] = (a + b) * inv_extent;
     out->m[7] = 0.0f;
     out->m[8] = 0.0f;
     out->m[9] = 0.0f;
-    tmp = 1.0f / (f - e);
-    out->m[10] = -e * tmp;
-    out->m[11] = -(f * e) * tmp;
+    inv_extent = 1.0f / (f - e);
+    out->m[10] = -e * inv_extent;
+    out->m[11] = -(f * e) * inv_extent;
     out->m[12] = 0.0f;
     out->m[13] = 0.0f;
     out->m[14] = -1.0f;
@@ -44,7 +44,7 @@ extern f32 tanf(f32);
 void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
     f32 angle;
     f32 cot;
-    f32 tmp;
+    f32 inv_depth;
 
     fovY = 0.5f * fovY;
     angle = 0.0174532924f * fovY;
@@ -59,9 +59,9 @@ void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
     out[7] = 0.0f;
     out[8] = 0.0f;
     out[9] = 0.0f;
-    tmp = 1.0f / (f - n);
-    out[10] = -n * tmp;
-    out[11] = -(f * n) * tmp;
+    inv_depth = 1.0f / (f - n);
+    out[10] = -n * inv_depth;
+    out[11] = -(f * n) * inv_depth;
     out[12] = 0.0f;
     out[13] = 0.0f;
     out[14] = -1.0f;
@@ -69,7 +69,7 @@ void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
 }
 
 /* --- dol/C_MTXOrtho.c --- */
-typedef struct Fn80015EE8Out {
+typedef struct Mtx44 {
     f32 f0;
     f32 f1;
     f32 f2;
@@ -86,28 +86,28 @@ typedef struct Fn80015EE8Out {
     f32 f13;
     f32 f14;
     f32 f15;
-} Fn80015EE8Out;
+} Mtx44;
 
-void C_MTXOrtho(Fn80015EE8Out *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    f32 tmp;
+void C_MTXOrtho(Mtx44 *out, f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far) {
+    f32 inv_extent;
 
-    tmp = 1.0f / (arg4 - arg3);
-    out->f0 = 2.0f * tmp;
+    inv_extent = 1.0f / (right - left);
+    out->f0 = 2.0f * inv_extent;
     out->f1 = 0.0f;
     out->f2 = 0.0f;
-    out->f3 = -(arg4 + arg3) * tmp;
+    out->f3 = -(right + left) * inv_extent;
     out->f4 = 0.0f;
 
-    tmp = 1.0f / (arg1 - arg2);
-    out->f5 = 2.0f * tmp;
+    inv_extent = 1.0f / (top - bottom);
+    out->f5 = 2.0f * inv_extent;
     out->f6 = 0.0f;
-    out->f7 = -(arg1 + arg2) * tmp;
+    out->f7 = -(top + bottom) * inv_extent;
     out->f8 = 0.0f;
     out->f9 = 0.0f;
 
-    tmp = 1.0f / (arg6 - arg5);
-    out->f10 = -1.0f * tmp;
-    out->f11 = -arg6 * tmp;
+    inv_extent = 1.0f / (far - near);
+    out->f10 = -1.0f * inv_extent;
+    out->f11 = -far * inv_extent;
     out->f12 = 0.0f;
     out->f13 = 0.0f;
     out->f14 = 0.0f;

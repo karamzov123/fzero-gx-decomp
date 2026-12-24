@@ -33,18 +33,18 @@ typedef struct DVDCommand {
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 vu32 NextCommandNumber;
-volatile BOOL lbl_801A6898; /* fzgx-allow: S2 SDK asynchronous state */
-OSTime lbl_801A6890;
-volatile OSTime lbl_801A6888; /* fzgx-allow: S2 SDK asynchronous state */
+volatile BOOL dvd_last_command_was_read; /* fzgx-allow: S2 SDK asynchronous state */
+OSTime dvd_last_read_issued;
+volatile OSTime dvd_last_read_finished; /* fzgx-allow: S2 SDK asynchronous state */
 u32 WorkAroundSeekLocation;
 volatile u32 WorkAroundType; /* fzgx-allow: S2 SDK asynchronous state */
-BOOL lbl_801A6878;
+BOOL dvd_breaking;
 volatile BOOL WaitingCoverClose; /* fzgx-allow: S2 SDK asynchronous state */
 volatile u32 ResetOccurred; /* fzgx-allow: S2 SDK asynchronous state */
 volatile OSTime LastResetEnd; /* fzgx-allow: S2 SDK asynchronous state */
-DVDLowCallback lbl_801A6864;
+DVDLowCallback dvd_reset_cover_callback;
 DVDLowCallback Callback;
-u32 lbl_801A685C;
+u32 dvd_last_length;
 volatile BOOL StopAtNextInt; /* fzgx-allow: S2 SDK asynchronous state */
 static BOOL FirstRead = TRUE;
 
@@ -59,7 +59,7 @@ void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 void AlarmHandler_dvdlow(OSAlarm *alarm, OSContext *context);
 void AlarmHandlerForTimeout(OSAlarm *alarm, OSContext *context);
-void __DVDLowSetWAType(u32 arg0, u32 arg1);
+void __DVDLowSetWAType(u32 type, u32 seekLocation);
 DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 
@@ -83,10 +83,10 @@ static inline void SetTimeoutAlarm(OSTime timeout) {
 }
 
 static inline BOOL HitCache(DVDBuffer *cur, DVDBuffer *prev) {
-    u32 uVar1 = (prev->offset + prev->length - 1) >> 15;
-    u32 uVar2 = (cur->offset >> 15);
-    u32 iVar3 = (DVDGetCurrentDiskID()->streaming ? 1 : 0) ? 5 : 15;
-    if ((uVar2 > uVar1 - 2) || (uVar2 < uVar1 + iVar3 + 3)) {
+    u32 prev_end_block = (prev->offset + prev->length - 1) >> 15;
+    u32 cur_block = (cur->offset >> 15);
+    u32 block_margin = (DVDGetCurrentDiskID()->streaming ? 1 : 0) ? 5 : 15;
+    if ((cur_block > prev_end_block - 2) || (cur_block < prev_end_block + block_margin + 3)) {
         return 1;
     }
     return 0;
@@ -124,8 +124,8 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     u32 reg;
     u32 intr;
     u32 mask;
-    if (lbl_801A6898) {
-        lbl_801A6888 = __OSGetSystemTime();
+    if (dvd_last_command_was_read) {
+        dvd_last_read_finished = __OSGetSystemTime();
         FirstRead = 0;
         __DVDLowPrev.addr = __DVDLowCurr.addr;
         __DVDLowPrev.length = __DVDLowCurr.length;
@@ -134,7 +134,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
             cause |= 8;
         }
     }
-    lbl_801A6898 = 0;
+    dvd_last_command_was_read = 0;
     StopAtNextInt = 0;
     reg = __DIRegs[0];
     mask = reg & 0x2a;
@@ -159,10 +159,10 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
         mask = reg & 0x2;
         intr = (reg & 4) & (mask << 1);
         if (intr & 4) {
-            if (lbl_801A6864) {
-                lbl_801A6864(4);
+            if (dvd_reset_cover_callback) {
+                dvd_reset_cover_callback(4);
             }
-            lbl_801A6864 = 0;
+            dvd_reset_cover_callback = 0;
         }
         __DIRegs[1] = __DIRegs[1];
     } else if (WaitingCoverClose) {
@@ -177,7 +177,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     } else {
         __DIRegs[1] = 0;
     }
-    if ((cause & 8) && !lbl_801A6878) {
+    if ((cause & 8) && !dvd_breaking) {
         cause &= ~8;
     }
     if ((cause & 1)) {
@@ -196,14 +196,14 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
         if (cb) {
             cb(cause);
         }
-        lbl_801A6878 = 0;
+        dvd_breaking = 0;
     }
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
 
 void AlarmHandler_dvdlow(OSAlarm *alarm, OSContext *context) {
-    BOOL error = ProcessNextCommand();
+    BOOL processed = ProcessNextCommand();
     ((void)0);
 }
 
@@ -224,15 +224,15 @@ void AlarmHandlerForTimeout(OSAlarm *alarm, OSContext *context) {
 
 void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     StopAtNextInt = 0;
-    lbl_801A6898 = 1;
+    dvd_last_command_was_read = 1;
     Callback = callback;
-    lbl_801A6890 = __OSGetSystemTime();
+    dvd_last_read_issued = __OSGetSystemTime();
     __DIRegs[2] = 0xa8000000;
     __DIRegs[3] = offset / 4;
     __DIRegs[4] = length;
     __DIRegs[5] = (u32)addr;
     __DIRegs[6] = length;
-    lbl_801A685C = length;
+    dvd_last_length = length;
     __DIRegs[7] = 3;
     if (length > 0xa00000) {
         SetTimeoutAlarm(((20) * ((u32)__OSBusClock / 4)));
@@ -241,7 +241,7 @@ void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     }
 }
 
-void __DVDLowSetWAType(u32 arg0, u32 arg1);
+void __DVDLowSetWAType(u32 type, u32 seekLocation);
 DVDDiskID *DVDGetCurrentDiskID(void);
 void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset = offset & ~0x7FFF;
@@ -281,7 +281,7 @@ BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
             } else {
                 prev = (__DVDLowPrev.offset + __DVDLowPrev.length - 1) >> 15;
                 if (prev == __DVDLowCurr.offset >> 15 || prev + 1 == __DVDLowCurr.offset >> 15) {
-                    diff = __OSGetSystemTime() - lbl_801A6888;
+                    diff = __OSGetSystemTime() - dvd_last_read_finished;
                     if (((5) * (((u32)__OSBusClock / 4) / 1000)) < diff) {
                         DoJustRead(addr, length, offset, callback);
                     } else {
@@ -405,7 +405,7 @@ void DVDLowReset() {
 
 s32 DVDLowBreak(void) {
     StopAtNextInt = 1;
-    lbl_801A6878 = 1;
+    dvd_breaking = 1;
     return 1;
 }
 
@@ -420,12 +420,12 @@ DVDLowCallback DVDLowClearCallback() {
     return old;
 }
 
-void __DVDLowSetWAType(u32 arg0, u32 arg1) {
-    u32 t0;
-    t0 = OSDisableInterrupts();
-    WorkAroundType = (arg0 + 0);
-    WorkAroundSeekLocation = (arg1 + 0);
-    OSRestoreInterrupts(t0);
+void __DVDLowSetWAType(u32 type, u32 seekLocation) {
+    u32 interrupt_state;
+    interrupt_state = OSDisableInterrupts();
+    WorkAroundType = (type + 0);
+    WorkAroundSeekLocation = (seekLocation + 0);
+    OSRestoreInterrupts(interrupt_state);
 }
 
 #if VERSION == VERSION_PAL

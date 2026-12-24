@@ -248,11 +248,11 @@ void __AXClInit(void) {
 void __AXClQuit(void) {
 }
 
-void AXSetMode(u32 arg0) {
-    if (__AXClMode == arg0) {
+void AXSetMode(u32 mode) {
+    if (__AXClMode == mode) {
         return;
     }
-    __AXClMode = arg0;
+    __AXClMode = mode;
 }
 
 u32 AXGetMode(void) {

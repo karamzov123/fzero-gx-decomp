@@ -3,7 +3,7 @@
 #include "sofdec/mpv_context.h"
 extern void DCT_FsriIdctCbp(DctFsriParams *params);
 
-s32 fn_12_72F4(MPVContext *context) {
+s32 MPVCDEC_NintraBlocks(MPVContext *context) {
     u32 mask;
     s32 i;
     MPVCodingBlock *block;
@@ -22,7 +22,7 @@ s32 fn_12_72F4(MPVContext *context) {
     for (i = 0; i < 6; i++) {
         if ((s32)mask < 0) {
             block->coefficients = base->transform.coefficients[i];
-            params->block_nonzero[i] = context->decode_nonintra_block(context, block);
+            params->scan_results[i] = context->decode_nonintra_block(context, block);
         }
         mask <<= 1;
     }
@@ -88,26 +88,26 @@ s32 MPVCDEC_IntraBlocks(MPVContext *context) {
     block->dc_size_lut = context->y_dc_size;
     block->dc_predictor = &context->dc_predictor_y;
     block->coefficients = context->transform.coefficients[0];
-    params->block_nonzero[0] = context->decode_intra_block(context, block);
+    params->scan_results[0] = context->decode_intra_block(context, block);
     block->coefficients = context->transform.coefficients[1];
-    params->block_nonzero[1] = context->decode_intra_block(context, block);
+    params->scan_results[1] = context->decode_intra_block(context, block);
     block->coefficients = context->transform.coefficients[2];
-    params->block_nonzero[2] = context->decode_intra_block(context, block);
+    params->scan_results[2] = context->decode_intra_block(context, block);
     block->coefficients = context->transform.coefficients[3];
-    params->block_nonzero[3] = context->decode_intra_block(context, block);
+    params->scan_results[3] = context->decode_intra_block(context, block);
     block->dc_size_lut = context->chroma_dc_size;
     block->dc_predictor = &context->dc_predictor_cb;
     block->coefficients = context->transform.coefficients[4];
-    params->block_nonzero[4] = context->decode_intra_block(context, block);
+    params->scan_results[4] = context->decode_intra_block(context, block);
     block->dc_predictor = &context->dc_predictor_cr;
     block->coefficients = context->transform.coefficients[5];
-    params->block_nonzero[5] = context->decode_intra_block(context, block);
+    params->scan_results[5] = context->decode_intra_block(context, block);
     DCT_FsriIdctAll(params);
     return 0;
 }
 
 /* The block offsets of a macroblock in raster order: chroma planes 8 lines, luma 16 lines per row. */
-void fn_12_77F4(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes) {
+void MPVCDEC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes) {
     div_t result;
     s16 chroma_stride;
     s16 luma_stride;
@@ -125,15 +125,15 @@ void fn_12_77F4(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPla
 
 /* MWCC lays out .bss objects defined after the code in reverse definition order. */
 
-extern void fn_12_7E58(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void fn_12_847C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes,
+extern void MPVCDEC_StoreMacroblock(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern void MPVCDEC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes,
                        const MPVMotionInfo *motion);
-extern void fn_12_80BC(f64 *output, MPVMacroblockSources *sources, s32 mask);
-extern void fn_12_8344(f64 *output, MPVMacroblockSources *sources, s32 mask);
-extern void fn_12_8878(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *table);
+extern void MPVCDEC_AverageAddResidualBlocks(f64 *output, MPVMacroblockSources *sources, s32 mask);
+extern void MPVCDEC_AddResidualBlocks(f64 *output, MPVMacroblockSources *sources, s32 mask);
+extern void MPVCDEC_StoreIntraBlocks(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *table);
 
 /* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
-void fn_12_7870(MPVContext *context, s32 index, MPVBlockOffsets *offset, MPVPlaneSet *planes) {
+void MPVCDEC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offset, MPVPlaneSet *planes) {
     MPVMacroblockPosition *position;
     s16 column;
     s32 chroma_line;
@@ -154,7 +154,7 @@ void fn_12_7870(MPVContext *context, s32 index, MPVBlockOffsets *offset, MPVPlan
 
 
 /* Skips `count` macroblocks, ending at the current one. */
-void fn_12_78C0(MPVContext *context, s32 count) {
+void MPVCDEC_SkipBMacroblocks(MPVContext *context, s32 count) {
     s32 end;
     s32 current;
     void (*skip)(MPVContext *);
@@ -162,7 +162,7 @@ void fn_12_78C0(MPVContext *context, s32 count) {
     end = context->macroblock_index;
     current = end - count + 1;
     context->cbp_mask = 0;
-    skip = context->motion_skipped;
+    skip = context->reconstruct_skipped;
     while (current < end) {
         context->macroblock_index = current;
         skip(context);
@@ -211,7 +211,7 @@ static inline f64 *write_block(MPVContext *m, f64 *b) {
     return d + 8;
 }
 
-void fn_12_7940(MPVContext *m, s32 n) {
+void MPVCDEC_SkipPMacroblocks(MPVContext *m, s32 n) {
     s32 skip;
     f64 *blk;
     MPVPlaneSet *fb;
@@ -264,13 +264,13 @@ void fn_12_7940(MPVContext *m, s32 n) {
         read_block(m, blk + 40);
         out = write_block(m, blk + 40);
         blk = (f64 *)m->prediction;
-        fn_12_7E58(blk, &ofs, fbout);
+        MPVCDEC_StoreMacroblock(blk, &ofs, fbout);
     }
 }
 
 /* Copies a decoded macroblock (six 8x8 blocks of 8-byte rows, read in order) to the frame: the two
  * 8-row chroma blocks, then the 16x16 luma area as left/right halves. */
-void fn_12_7E58(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes) {
+void MPVCDEC_StoreMacroblock(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes) {
     u32 stride;
     u8 *dst;
     u8 *dst_right;
@@ -310,7 +310,7 @@ void fn_12_7E58(f64 *blocks, MPVBlockOffsets *offsets, MPVPlaneSet *planes) {
     }
 }
 
-void fn_12_80BC(f64 *output, MPVMacroblockSources *sources, s32 mask) {
+void MPVCDEC_AverageAddResidualBlocks(f64 *output, MPVMacroblockSources *sources, s32 mask) {
     u8 *data;
     u8 *ref;
     s16 *table;
@@ -368,7 +368,7 @@ void fn_12_80BC(f64 *output, MPVMacroblockSources *sources, s32 mask) {
     } while (count < 6);
 }
 
-void fn_12_8344(f64 *output, MPVMacroblockSources *sources, s32 mask) {
+void MPVCDEC_AddResidualBlocks(f64 *output, MPVMacroblockSources *sources, s32 mask) {
     u8 *data;
     s16 *table;
     s32 i;
@@ -410,17 +410,17 @@ void fn_12_8344(f64 *output, MPVMacroblockSources *sources, s32 mask) {
 }
 
 /* Motion compensation functions by condition 3, then by the half-pel bits (vertical, horizontal). */
-MPVMCFunction lbl_12_bss_4E40[2][4] __attribute__((aligned(32)));
+MPVMCFunction mpv_cdec_mc_funcs[2][4] __attribute__((aligned(32)));
 
 /* Motion-compensates one macroblock from a reference frame into `destination` (six 0x40-byte blocks). */
-void fn_12_847C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes,
+void MPVCDEC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes,
                 const MPVMotionInfo *motion) {
     s32 ah;
     s32 al;
-    s32 h;
-    s32 w;
-    s32 x;
-    s32 y;
+    s32 chroma_stride;
+    s32 luma_stride;
+    s32 chroma_offset;
+    s32 luma_offset;
     MPVMCContext *d;
     MPVMCFunction f;
     MPVMCFunction g;
@@ -430,42 +430,42 @@ void fn_12_847C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, 
     const u8 *v;
 
     sel = context->condition_state.conditions[3];
-    w = planes->luma_stride;
-    h = planes->chroma_stride;
+    luma_stride = planes->luma_stride;
+    chroma_stride = planes->chroma_stride;
     context->get_offsets(context, context->macroblock_index, offsets, planes);
     a = motion->horizontal;
     b = motion->vertical;
     ah = (a / 2) & 1;
     al = a & 1;
-    x = ((((b / 2) >> 1) * h) + ((offsets->chroma) + (((a / 2) >> 1))));
-    y = (((b >> 1) * w) + ((offsets->luma) + ((a >> 1))));
-    f = lbl_12_bss_4E40[sel][(((b / 2) & 1) << 1) + ah];
-    g = lbl_12_bss_4E40[sel][((b & 1) << 1) + al];
+    chroma_offset = ((((b / 2) >> 1) * chroma_stride) + ((offsets->chroma) + (((a / 2) >> 1))));
+    luma_offset = (((b >> 1) * luma_stride) + ((offsets->luma) + ((a >> 1))));
+    f = mpv_cdec_mc_funcs[sel][(((b / 2) & 1) << 1) + ah];
+    g = mpv_cdec_mc_funcs[sel][((b & 1) << 1) + al];
     d = &context->mc;
-    d->reference_stride = h;
+    d->reference_stride = chroma_stride;
     d->destination = destination;
-    v = planes->planes[0] + x;
+    v = planes->planes[0] + chroma_offset;
     d->reference0 = v;
-    d->reference1 = (h + (ah & (sel != 0 ? -1 : 0))) + v;
+    d->reference1 = (chroma_stride + (ah & (sel != 0 ? -1 : 0))) + v;
     f(d);
     d->destination = destination + 0x40;
-    v = planes->planes[1] + x;
+    v = planes->planes[1] + chroma_offset;
     d->reference0 = v;
-    d->reference1 = (h + (ah & (sel != 0 ? -1 : 0))) + v;
+    d->reference1 = (chroma_stride + (ah & (sel != 0 ? -1 : 0))) + v;
     f(d);
-    d->reference_stride = w;
+    d->reference_stride = luma_stride;
     d->destination = destination + 0x80;
-    v = planes->planes[2] + y;
+    v = planes->planes[2] + luma_offset;
     d->reference0 = v;
-    d->reference1 = (w + (al & (sel != 0 ? -1 : 0))) + v;
+    d->reference1 = (luma_stride + (al & (sel != 0 ? -1 : 0))) + v;
     g(d);
     d->destination = destination + 0xC0;
     d->reference0 = d->reference0 + 8;
     d->reference1 = d->reference1 + 8;
     g(d);
     d->destination = destination + 0x100;
-    d->reference0 = d->reference0 + (w - 1) * 8;
-    d->reference1 = d->reference1 + (w - 1) * 8;
+    d->reference0 = d->reference0 + (luma_stride - 1) * 8;
+    d->reference1 = d->reference1 + (luma_stride - 1) * 8;
     g(d);
     d->destination = destination + 0x140;
     d->reference0 = d->reference0 + 8;
@@ -474,72 +474,71 @@ void fn_12_847C(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, 
 }
 
 /* Bidirectional macroblock: forward and backward predictions averaged, then the residual. */
-void fn_12_86B8(MPVContext *context) {
+void MPVCDEC_ReconstructBidirect(MPVContext *context) {
     MPVBlockOffsets block;
     MPVPlaneSet *references = &context->frame_buffers.forward;
     MPVMacroblockSources *sources = &context->sources;
 
-    fn_12_847C(context, sources->prediction0, &block, &references[0], &context->forward_motion);
-    fn_12_847C(context, sources->prediction1, &block, &references[1], &context->backward_motion);
+    MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &references[0], &context->forward_motion);
+    MPVCDEC_PredictMacroblock(context, sources->prediction1, &block, &references[1], &context->backward_motion);
     {
         f64 *output = context->frame_buffers.output_rfb;
         context->frame_buffers.output_rfb = output + 48;
-        fn_12_80BC(output, sources, context->cbp_mask);
+        MPVCDEC_AverageAddResidualBlocks(output, sources, context->cbp_mask);
     }
 }
 
 /* Backward-predicted macroblock. */
-void fn_12_873C(MPVContext *context) {
+void MPVCDEC_ReconstructBackward(MPVContext *context) {
     MPVMacroblockSources *sources = &context->sources;
     MPVBlockOffsets block;
 
-    fn_12_847C(context, sources->prediction0, &block, &context->frame_buffers.backward, &context->backward_motion);
+    MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &context->frame_buffers.backward, &context->backward_motion);
     {
         f64 *output = context->frame_buffers.output_rfb;
         context->frame_buffers.output_rfb = output + 48;
-        fn_12_8344(output, sources, context->cbp_mask);
+        MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
     }
 }
 
 /* Forward-predicted macroblock. */
-void fn_12_879C(MPVContext *context) {
+void MPVCDEC_ReconstructForward(MPVContext *context) {
     MPVMacroblockSources *sources = &context->sources;
     MPVBlockOffsets block;
 
-    fn_12_847C(context, sources->prediction0, &block, &context->frame_buffers.forward, &context->forward_motion);
+    MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, &context->frame_buffers.forward, &context->forward_motion);
     {
         f64 *output = context->frame_buffers.output_rfb;
         context->frame_buffers.output_rfb = output + 48;
-        fn_12_8344(output, sources, context->cbp_mask);
+        MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
     }
 }
 
 /* Forward-predicted macroblock, also written to the backward frame. */
-void fn_12_87FC(MPVContext *context) {
+void MPVCDEC_ReconstructForwardRef(MPVContext *context) {
     MPVBlockOffsets block;
     MPVPlaneSet *forward = &context->frame_buffers.forward;
     MPVMacroblockSources *sources = &context->sources;
 
-    fn_12_847C(context, sources->prediction0, &block, forward, &context->forward_motion);
+    MPVCDEC_PredictMacroblock(context, sources->prediction0, &block, forward, &context->forward_motion);
     {
         f64 *output = context->frame_buffers.output_rfb;
         context->frame_buffers.output_rfb = output + 48;
-        fn_12_8344(output, sources, context->cbp_mask);
+        MPVCDEC_AddResidualBlocks(output, sources, context->cbp_mask);
     }
-    fn_12_7E58((f64 *)sources->prediction0, &block, forward + 1);
+    MPVCDEC_StoreMacroblock((f64 *)sources->prediction0, &block, forward + 1);
 }
 
 /* Clips the six IDCT blocks into their output blocks and copies each to `output`. The eight clipped
  * stores are written in the row loop: with them the function has 31 statements, one over MWCC's automatic-
- * inlining limit, so fn_12_89D4 and fn_12_8A10 call it as in retail (a one-line helper for them leaves 24). */
-void fn_12_8878(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *table) {
+ * inlining limit, so MPVCDEC_ReconstructIntra and MPVCDEC_ReconstructIntraRef call it as in retail (a one-line helper for them leaves 24). */
+void MPVCDEC_StoreIntraBlocks(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *table) {
     MPVOutputBlock *p;
     s32 groups;
     u8 *base;
     s32 stride;
     u8 *dst;
     s32 rows;
-    s32 i;
 
     p = blocks->blocks;
     for (groups = 6; groups > 0; groups--) {
@@ -568,15 +567,15 @@ void fn_12_8878(s16 *source, f64 *output, MPVOutputBlocks *blocks, const u8 *tab
 }
 
 /* Intra macroblock into the secondary output blocks. */
-void fn_12_89D4(MPVContext *context) {
+void MPVCDEC_ReconstructIntra(MPVContext *context) {
     f64 *output = context->frame_buffers.output_rfb;
 
     context->frame_buffers.output_rfb = output + 48;
-    fn_12_8878(context->transform.blocks[0].samples, output, &context->secondary_output_blocks, context->clip_base);
+    MPVCDEC_StoreIntraBlocks(context->transform.blocks[0].samples, output, &context->secondary_output_blocks, context->clip_base);
 }
 
 /* Intra macroblock written straight to the backward frame. */
-void fn_12_8A10(MPVContext *context) {
+void MPVCDEC_ReconstructIntraRef(MPVContext *context) {
     MPVOutputBlocks *output;
     MPVPlaneSet *planes;
     f64 *rfb;
@@ -597,5 +596,5 @@ void fn_12_8A10(MPVContext *context) {
     output->blocks[3].destination = output->blocks[2].destination + 8;
     output->blocks[4].destination = output->blocks[2].destination + (luma_stride << 3);
     output->blocks[5].destination = output->blocks[4].destination + 8;
-    fn_12_8878(context->transform.blocks[0].samples, rfb, output, context->clip_base);
+    MPVCDEC_StoreIntraBlocks(context->transform.blocks[0].samples, rfb, output, context->clip_base);
 }

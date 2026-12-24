@@ -8,7 +8,7 @@ typedef struct SFXAWork {
 
 #include "msl/string.h"
 
-SFXAWork lbl_12_bss_4C0;
+SFXAWork sfxa_work;
 
 void SFXA_GetLuminance(SFXAObject *object, s32 *low, s32 *high, s32 *reverse) {
     *reverse = object->reverse_luminance;
@@ -27,11 +27,11 @@ s32 SFXA_NeedLuminanceUpdate(SFXAObject *object) {
     return object->need_luminance_update;
 }
 
-void SFXA_ApplyDefaultTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
+void SFXA_MakeSplitLumaTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
     CFT_InitSplitLumaArgbTable(table);
 }
 
-void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 adjustment, CFTArgbTable *table) {
+void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
     CFT_InitAlphaRampArgbTable(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
     object->need_luminance_update = 0;
 }
@@ -39,15 +39,15 @@ void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 adjustment, CFTArgbTable 
 void SFXA_Destroy(SFXAObject *object) {
     if (object != 0) {
         object->active = 0;
-        lbl_12_bss_4C0.active_count--;
+        sfxa_work.active_count--;
     }
 }
 
 static inline SFXAObject *sfxa_FindFreeObject(void) {
-    SFXAObject *object = lbl_12_bss_4C0.objects;
+    SFXAObject *object = sfxa_work.objects;
     s32 i;
 
-    for (i = 0; i < lbl_12_bss_4C0.capacity; i++) {
+    for (i = 0; i < sfxa_work.capacity; i++) {
         if (object->active == 0) {
             return object;
         }
@@ -66,7 +66,7 @@ SFXAObject *SFXA_Create(void) {
     object->luminance_low = 0x1f;
     object->luminance_high = 0x64;
     object->need_luminance_update = 1;
-    lbl_12_bss_4C0.active_count++;
+    sfxa_work.active_count++;
     object->active = 1;
     return object;
 }
@@ -75,6 +75,6 @@ void SFXA_Finish(void) {
 }
 
 void SFXA_Init(void) {
-    memset(&lbl_12_bss_4C0, 0, sizeof(lbl_12_bss_4C0));
-    lbl_12_bss_4C0.capacity = 8;
+    memset(&sfxa_work, 0, sizeof(sfxa_work));
+    sfxa_work.capacity = 8;
 }

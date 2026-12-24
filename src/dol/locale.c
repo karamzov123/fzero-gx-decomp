@@ -38,7 +38,7 @@ struct lconv {
 int strcmp(const char *a, const char *b);
 
 /* __lconv */
-struct lconv lbl_8015B400 = {
+struct lconv __lconv = {
     ".", "", "", "", "", "", "", "", "",
     CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX,
     "",

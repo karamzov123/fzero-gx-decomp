@@ -4,40 +4,40 @@
 #include "types.h"
 #include "game/vec3.h"
 
-/* A machine's handling parameters. Custom parts use the same record; fn_1_14F6F8 combines three of them into one. */
+/* A machine's handling parameters. Custom parts use the same record; parts_calc_car_parameters combines three of them into one. */
 typedef struct MachineParameterRecord {
     const char *name;
     f32 weight;          /* 0x04: kg */
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    u8 unk_48;
-    u8 unk_49;
+    f32 accel_power;
+    f32 top_speed_factor;
+    f32 grip_limit;
+    f32 drift_grip_limit;
+    f32 grip_factor;
+    f32 slip_scale;
+    f32 steer_torque;
+    f32 slide_steer_torque;
+    f32 slide_yaw_scale;
+    f32 steer_yaw_scale;
+    f32 drift_torque_scale;
+    f32 boost_power;
+    f32 boost_duration;
+    f32 side_speed_drag;
+    f32 engine_speed_loss;
+    f32 damage_scale;
+    u8 grip_frames;
+    u8 body_flags;
     u8 pad_4A[2];
-    f32 unk_4C;
-    f32 unk_50;
-    Vec3 wheel_pos[4];   /* 0x54 */
+    f32 camera_follow_rate;
+    f32 camera_up_rate;
+    Vec3 corner_pos[4];   /* 0x54 */
     Vec3 point_pos[4];   /* 0x84 */
 } MachineParameterRecord; /* 0xB4 */
 
 typedef struct MachineParameterTable {
     MachineParameterRecord entries[41];
-    u8 tail_1CD4[0x38C]; /* Measured zero-filled storage, not compiler padding. */
+    u8 unused_zero_tail[0x38C]; /* Measured zero-filled storage, not compiler padding. */
 } MachineParameterTable;
 
-extern MachineParameterTable lbl_1_data_28060;
+extern MachineParameterTable machine_parameters;
 
 #endif

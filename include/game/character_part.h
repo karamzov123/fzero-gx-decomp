@@ -7,7 +7,7 @@
 
 /* One model of a character, on foot (rob.c) or in the machine (driver.c). */
 typedef struct CharacterPart {
-    /* 0x00 */ u16 unk_0;
+    /* 0x00 */ u16 unused_halfword;
     /* 0x02 */ u16 joint;           /* the joint a rigid model hangs from */
     /* 0x04 */ char *model_name;
     /* 0x08 */ const u8 *joints;    /* the joints its skin follows, one per matrix; NULL when it is rigid */

@@ -4,16 +4,16 @@
 #include "sofdec/mpv_context.h"
 
 extern void SJ_SplitChunk(const SJCK *, s32, SJCK *, SJCK *);
-extern s16 *lbl_12_bss_6934;
-extern s16 *lbl_12_bss_6930;
-extern s16 *lbl_12_bss_6928;
-extern s16 *lbl_12_bss_691C;
+extern s16 *mpvvlc_mbai_b_0;
+extern s16 *mpvvlc_mbai_b_1;
+extern s16 *mpvvlc_b_mbtype;
+extern s16 *mpvvlc_cbp;
 extern int MPV_GoNextDelimSj(SJ *stream);
-extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base);
-extern s16 *lbl_12_bss_6944;
-extern s16 *lbl_12_bss_6940;
-extern s16 *lbl_12_bss_6924;
-extern s16 *lbl_12_bss_6920;
+extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *base);
+extern s16 *mpvvlc_mbai_i_0;
+extern s16 *mpvvlc_mbai_i_1;
+extern s16 *mpvvlc_motion_0;
+extern s16 *mpvvlc_motion_1;
 
 static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     void (*callback)(void *) = (void (*)(void *))context->condition_state.conditions[8];
@@ -21,159 +21,159 @@ static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     callback(argument);
 }
 
-void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
-    SJCK localA;
-    SJCK localB;
+void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream) {
+    SJCK rest_chunk_a;
+    SJCK rest_chunk_b;
     s32 sh8;
-    u32 w0;
-    u32 w1;
+    u32 bit_window;
+    u32 next_word;
     s32 sh;
     const u32 *ptr;
-    u32 v_2;
+    u32 scratch_value;
     u32 v;
     u32 code;
     u32 t;
-    s32 len;
-    u8 run_code;
+    s32 increment;
+    u8 encoded_increment;
     s32 old;
     intptr_t n;
 
-    arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
+    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
 
-    ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-    sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-    w0 = BE32(ptr[0]) << sh;
-    w1 = BE32(ptr[1]);
+    ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
+    sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+    bit_window = BE32(ptr[0]) << sh;
+    next_word = BE32(ptr[1]);
     ptr += 2;
-    sh += arg0->header_bit_offset;
+    sh += context->chunk_bit_offset;
     if (sh >= 32) {
         sh -= 32;
-        w0 = w1 << sh;
-        w1 = BE32(ptr[0]);
+        bit_window = next_word << sh;
+        next_word = BE32(ptr[0]);
         ptr++;
     } else {
-        w0 <<= arg0->header_bit_offset;
+        bit_window <<= context->chunk_bit_offset;
     }
 
     for (;;) {
-        v = w0 >> 9;
+        v = bit_window >> 9;
         if (sh > 9) {
-            v |= w1 >> (41 - sh);
+            v |= next_word >> (41 - sh);
         }
         if (v == 0) {
             break;
         }
-        old = arg0->macroblock_index;
+        old = context->macroblock_index;
         /* Stuffing and escape codes retry without testing the start delimiter. */
         for (;;) {
-            code = w0 >> 20;
+            code = bit_window >> 20;
             if (sh > 20) {
-                code |= w1 >> (52 - sh);
+                code |= next_word >> (52 - sh);
             }
             if ((code >> 8) == 0) {
-                t = lbl_12_bss_6944[code];
+                t = mpvvlc_mbai_i_0[code];
             } else {
-                t = lbl_12_bss_6940[code >> 6];
+                t = mpvvlc_mbai_i_1[code >> 6];
             }
-            v_2 = t & 0xF;
-            sh += v_2;
+            scratch_value = t & 0xF;
+            sh += scratch_value;
             if (sh >= 32) {
                 sh -= 32;
-                w0 = w1 << sh;
-                w1 = BE32(ptr[0]);
+                bit_window = next_word << sh;
+                next_word = BE32(ptr[0]);
                 ptr++;
             } else {
-                w0 <<= v_2;
+                bit_window <<= scratch_value;
             }
-            run_code = (t >> 2) & 0xFF;
-            len = run_code >> 2;
-            if (len == 0x22) {
+            encoded_increment = (t >> 2) & 0xFF;
+            increment = encoded_increment >> 2;
+            if (increment == 0x22) {
                 continue;
             }
-            if (len == 0x23) {
-                arg0->macroblock_index += 0x21;
+            if (increment == 0x23) {
+                context->macroblock_index += 0x21;
                 continue;
             }
             break;
         }
-        if (len == 0x24) {
-            v_2 = -2;
+        if (increment == 0x24) {
+            scratch_value = -2;
         } else {
-            arg0->macroblock_index += len;
-            arg0->field_310 = t >> 10;
-            if (arg0->macroblock_index > arg0->last_macroblock_index) {
-                v_2 = -2;
+            context->macroblock_index += increment;
+            context->macroblock_type = t >> 10;
+            if (context->macroblock_index > context->last_macroblock_index) {
+                scratch_value = -2;
             } else {
-                v_2 = arg0->macroblock_index - old;
+                scratch_value = context->macroblock_index - old;
             }
         }
-        v_2 = v_2 + 0x10000;
-        if ((u32)v_2 == 0xFFFE) {
+        scratch_value = scratch_value + 0x10000;
+        if ((u32)scratch_value == 0xFFFE) {
             break;
         }
-        arg0->bit_reader.bits = w0;
-        arg0->bit_reader.next_bits = w1;
-        arg0->bit_reader.bit_offset = sh;
-        arg0->bit_reader.words = ptr;
-        arg0->decode_intra_blocks(arg0);
-        arg0->motion_intra(arg0);
-        if (--arg0->field_12F4 <= 0) {
-            arg0->field_12F4 = arg0->condition_state.conditions[7];
-            mpvdec_CallMacroblockCallback(arg0);
+        context->bit_reader.bits = bit_window;
+        context->bit_reader.next_bits = next_word;
+        context->bit_reader.bit_offset = sh;
+        context->bit_reader.words = ptr;
+        context->decode_intra_blocks(context);
+        context->reconstruct_intra(context);
+        if (--context->callback_countdown <= 0) {
+            context->callback_countdown = context->condition_state.conditions[7];
+            mpvdec_CallMacroblockCallback(context);
         }
-        w0 = arg0->bit_reader.bits;
-        w1 = arg0->bit_reader.next_bits;
-        sh = arg0->bit_reader.bit_offset;
-        ptr = arg0->bit_reader.words;
+        bit_window = context->bit_reader.bits;
+        next_word = context->bit_reader.next_bits;
+        sh = context->bit_reader.bit_offset;
+        ptr = context->bit_reader.words;
         /* This variant reads one continuation bit after each decoded block. */
-        v_2 = w0 >> 31;
+        scratch_value = bit_window >> 31;
         if (sh == 31) {
-            w0 = w1;
-            w1 = BE32(*ptr++);
+            bit_window = next_word;
+            next_word = BE32(*ptr++);
             sh = 0;
         } else {
-            w0 <<= 1;
+            bit_window <<= 1;
             sh++;
         }
-        if (v_2 != 1) {
+        if (scratch_value != 1) {
             break;
         }
         sh8 = sh & 7;
         n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
-        n -= (uintptr_t)arg0->header_chunk.data;
+        n -= (uintptr_t)context->chunk.data;
         /* Split off the consumed prefix when fewer than 2 KiB remain. */
-        if (arg0->header_chunk.len - n > 0x800) {
+        if (context->chunk.len - n > 0x800) {
             continue;
         }
-        SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localA);
-        arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
-        arg1->interface->unget_chunk(arg1, 1, &localA);
-        arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
-        ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-        sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-        w0 = BE32(ptr[0]) << sh;
-        w1 = BE32(ptr[1]);
+        SJ_SplitChunk(&context->chunk, (s32)n, &context->chunk, &rest_chunk_a);
+        stream->interface->put_chunk(stream, 0, &context->chunk);
+        stream->interface->unget_chunk(stream, 1, &rest_chunk_a);
+        stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
+        ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
+        sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+        bit_window = BE32(ptr[0]) << sh;
+        next_word = BE32(ptr[1]);
         ptr += 2;
         sh += sh8;
         if (sh >= 32) {
             sh -= 32;
-            w0 = w1 << sh;
-            w1 = BE32(ptr[0]);
+            bit_window = next_word << sh;
+            next_word = BE32(ptr[0]);
             ptr++;
         } else {
-            w0 <<= sh8;
+            bit_window <<= sh8;
         }
     }
 
-    arg0->header_bit_offset = sh & 7;
+    context->chunk_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
-    n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
-    SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localB);
-    arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
-    arg1->interface->unget_chunk(arg1, 1, &localB);
-    MPV_GoNextDelimSj( arg1);
+    n = (uintptr_t)ptr - 8 + ((sh - context->chunk_bit_offset + 7) >> 3) - (uintptr_t)context->chunk.data;
+    SJ_SplitChunk(&context->chunk, (s32)n, &context->chunk, &rest_chunk_b);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
+    stream->interface->unget_chunk(stream, 1, &rest_chunk_b);
+    MPV_GoNextDelimSj( stream);
 }
 
 static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset, const u32 **words, u32 *bits, u32 *next_bits, int *bit_offset) { *words = (const u32 *)((unsigned long)data & ~3UL);
@@ -206,10 +206,10 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
     int consumed;
     int first_macroblock = 1;
     stream->interface->get_chunk(
-        stream, 1, 0x7FFFFFFF, &context->header_chunk);
+        stream, 1, 0x7FFFFFFF, &context->chunk);
     mpvdec_InitMacroblockReader(
-        context->header_chunk.data,
-        context->header_bit_offset, &words, &bits, &next_bits, &bit_offset);
+        context->chunk.data,
+        context->chunk_bit_offset, &words, &bits, &next_bits, &bit_offset);
     for (;;) {
         int old_index;
         s16 descriptor;
@@ -232,9 +232,9 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 peek |= next_bits >> (53 - bit_offset);
             }
             if ((peek >> 7) == 0) {
-                descriptor = lbl_12_bss_6934[peek];
+                descriptor = mpvvlc_mbai_b_0[peek];
             } else {
-                descriptor = lbl_12_bss_6930[peek >> 6];
+                descriptor = mpvvlc_mbai_b_1[peek >> 6];
             }
             code_length = descriptor & 0xF;
             bit_offset += code_length;
@@ -258,7 +258,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 delta = (u32)-2;
             } else {
                 context->macroblock_index += increment;
-                context->field_310 = (u32)descriptor >> 10;
+                context->macroblock_type = (u32)descriptor >> 10;
                 if (context->macroblock_index >
                     context->last_macroblock_index) {
                     delta = (u32)-2;
@@ -277,15 +277,15 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             context->dc_predictor_cr = 0x400;
             context->dc_predictor_cb = 0x400;
         }
-        if ((context->field_310 & 0x20) == 0) {
+        if ((context->macroblock_type & 0x20) == 0) {
             int descriptor;
             u8 length;
             peek = bits >> 26;
             if (bit_offset > 26) {
                 peek |= next_bits >> (58 - bit_offset);
             }
-            descriptor = lbl_12_bss_6928[peek];
-            context->field_310 = (u32)descriptor >> 8;
+            descriptor = mpvvlc_b_mbtype[peek];
+            context->macroblock_type = (u32)descriptor >> 8;
             length = descriptor & 0xff;
             bit_offset += length;
             if (bit_offset >= 32) {
@@ -296,7 +296,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 bits <<= length;
             }
         }
-        if ((context->field_310 & 0x10) != 0) {
+        if ((context->macroblock_type & 0x10) != 0) {
             if (bit_offset >= 27) {
                 bit_offset -= 27;
                 if (bit_offset != 0) {
@@ -315,7 +315,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             }
             context->quantizer_scale = quantizer;
         }
-        if ((context->field_310 & 8) != 0) {
+        if ((context->macroblock_type & 8) != 0) {
             int horizontal_result;
             int vertical_result;
             context->bit_reader.bits = bits;
@@ -339,7 +339,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 break;
             }
         }
-        if ((context->field_310 & 4) != 0) {
+        if ((context->macroblock_type & 4) != 0) {
             int horizontal_result;
             int vertical_result;
             context->bit_reader.bits = bits;
@@ -363,14 +363,14 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                 break;
             }
         }
-        if ((context->field_310 & 2) != 0) {
+        if ((context->macroblock_type & 2) != 0) {
             s16 descriptor;
             u8 length;
             peek = bits >> 23;
             if (bit_offset > 23) {
                 peek |= next_bits >> (55 - bit_offset);
             }
-            descriptor = lbl_12_bss_691C[peek];
+            descriptor = mpvvlc_cbp[peek];
             context->cbp_mask = ((u32)(u16)descriptor << 16) & 0xFFF00000;
             length = descriptor & 0xff;
             bit_offset += length;
@@ -388,9 +388,9 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         context->bit_reader.next_bits = next_bits;
         context->bit_reader.bit_offset = bit_offset;
         context->bit_reader.words = words;
-        if ((context->field_310 & 1) != 0) {
+        if ((context->macroblock_type & 1) != 0) {
             context->decode_intra_blocks(context);
-            context->motion_intra(context);
+            context->reconstruct_intra(context);
             context->forward_motion.previous_horizontal = 0;
             context->forward_motion.previous_vertical = 0;
             context->forward_motion.horizontal =
@@ -403,19 +403,19 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             context->backward_motion.vertical = 0;
         } else {
             void (**motion_modes)(MPVContext *) =
-                &context->motion_skipped;
-            context->motion_skipped =
-                motion_modes[(context->field_310 & 0xC) >> 2];
+                &context->reconstruct_skipped;
+            context->reconstruct_skipped =
+                motion_modes[(context->macroblock_type & 0xC) >> 2];
             if (context->cbp_mask != 0) {
                 context->decode_nonintra_blocks(context);
             }
-            context->motion_skipped(context);
+            context->reconstruct_skipped(context);
             context->dc_predictor_y = 0x400;
             context->dc_predictor_cr = 0x400;
             context->dc_predictor_cb = 0x400;
         }
-        if (--context->field_12F4 <= 0) {
-            context->field_12F4 =
+        if (--context->callback_countdown <= 0) {
+            context->callback_countdown =
                 context->condition_state.conditions[7];
             mpvdec_CallMacroblockCallback(context);
         }
@@ -425,36 +425,36 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         words = context->bit_reader.words;
         residual_offset = ((7) & (bit_offset));
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
-                   (const u8 *)context->header_chunk.data;
-        if (context->header_chunk.len - consumed <=
+                   (const u8 *)context->chunk.data;
+        if (context->chunk.len - consumed <=
             0x800) {
-            SJ_SplitChunk( &context->header_chunk, consumed, &context->header_chunk, &refill_remainder);
+            SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &refill_remainder);
             stream->interface->put_chunk(
-                stream, 0, &context->header_chunk);
+                stream, 0, &context->chunk);
             stream->interface->unget_chunk(
                 stream, 1, &refill_remainder);
             stream->interface->get_chunk(
-                stream, 1, 0x7FFFFFFF, &context->header_chunk);
+                stream, 1, 0x7FFFFFFF, &context->chunk);
             mpvdec_InitMacroblockReader(
-                context->header_chunk.data,
+                context->chunk.data,
                 residual_offset, &words, &bits, &next_bits, &bit_offset);
         }
         first_macroblock = 0;
     }
-    context->header_bit_offset = ((7) & (bit_offset));
+    context->chunk_bit_offset = ((7) & (bit_offset));
     consumed = ((const u8 *)(words - 2) +
-                ((bit_offset - context->header_bit_offset + 7) >> 3)) -
-               (const u8 *)context->header_chunk.data;
-    SJ_SplitChunk( &context->header_chunk, consumed, &context->header_chunk, &final_remainder);
+                ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
+               (const u8 *)context->chunk.data;
+    SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &final_remainder);
     stream->interface->put_chunk(
-        stream, 0, &context->header_chunk);
+        stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1,
                                                                                  &final_remainder);
     MPV_GoNextDelimSj( stream);
 }
 
 /* mpvdec_MotionSub, from the CC0 MK Deception reconstruction (mpv_dec.c); no pragma. */
-s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base) {
+s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *motion, s32 *out, s32 *base) {
     u32 bits = state->bits;
     s32 bit_offset = state->bit_offset;
     u32 next_bits = state->next_bits;
@@ -467,16 +467,16 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
     s32 delta;
     s32 scaled_code;
     s32 result = 0;
-    s32 r_size = code->r_size;
-    s32 shift = code->shift;
+    s32 r_size = motion->r_size;
+    s32 shift = motion->shift;
 
     if (bit_offset > 21) {
         peek |= next_bits >> (53 - bit_offset);
     }
     if ((peek >> 7) == 0) {
-        entry = lbl_12_bss_6924[peek];
+        entry = mpvvlc_motion_0[peek];
     } else {
-        entry = lbl_12_bss_6920[peek >> 6];
+        entry = mpvvlc_motion_1[peek >> 6];
     }
 
     motion_code = (s8)entry;
@@ -514,7 +514,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
                     bit_offset += r_size;
                     bits <<= r_size;
                 }
-                delta = (code->limit - 1) - residual;
+                delta = (motion->limit - 1) - residual;
                 scaled_code = (s32)((u32)motion_code << r_size);
                 if (scaled_code > 0) {
                     motion_code = scaled_code - delta;
@@ -526,7 +526,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
             *out = (s32)((u32)motion_code << shift) >> shift;
             *base = *out;
         }
-        if (code->full_pel != 0) {
+        if (motion->full_pel != 0) {
             *out *= 2;
         }
     }
@@ -551,9 +551,9 @@ void mpvdec_ResetMotionInfo(MPVMotionInfo *motion) {
     motion->vertical = 0;
 }
 
-extern s16 *lbl_12_bss_693C;
-extern s16 *lbl_12_bss_6938;
-extern s16 *lbl_12_bss_692C;
+extern s16 *mpvvlc_mbai_p_0;
+extern s16 *mpvvlc_mbai_p_1;
+extern s16 *mpvvlc_p_mbtype;
 extern int MPV_GoNextDelimSj(SJ *);
 
 /* Decodes the macroblocks of a P picture (forward prediction only). */
@@ -571,10 +571,10 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
     int consumed;
     int first_macroblock = 1;
     stream->interface->get_chunk(
-        stream, 1, 0x7FFFFFFF, &context->header_chunk);
+        stream, 1, 0x7FFFFFFF, &context->chunk);
     mpvdec_InitMacroblockReader(
-        context->header_chunk.data,
-        context->header_bit_offset, &words, &bits, &next_bits, &bit_offset);
+        context->chunk.data,
+        context->chunk_bit_offset, &words, &bits, &next_bits, &bit_offset);
     for (;;) {
         int old_index;
         peek = bits;
@@ -596,9 +596,9 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                 peek |= next_bits >> (53 - bit_offset);
             }
             if ((peek >> 7) == 0) {
-                descriptor = lbl_12_bss_693C[peek];
+                descriptor = mpvvlc_mbai_p_0[peek];
             } else {
-                descriptor = lbl_12_bss_6938[peek >> 6];
+                descriptor = mpvvlc_mbai_p_1[peek >> 6];
             }
             code_length = descriptor & 0xF;
             bit_offset += code_length;
@@ -622,7 +622,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                 delta = (u32)-2;
             } else {
                 context->macroblock_index += increment;
-                context->field_310 = (u32)descriptor >> 10;
+                context->macroblock_type = (u32)descriptor >> 10;
                 if (context->macroblock_index >
                     context->last_macroblock_index) {
                     delta = (u32)-2;
@@ -646,15 +646,15 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
             context->dc_predictor_cr = 0x400;
             context->dc_predictor_cb = 0x400;
         }
-        if ((context->field_310 & 0x20) == 0) {
+        if ((context->macroblock_type & 0x20) == 0) {
             int descriptor;
             u8 length;
             peek = bits >> 27;
             if (bit_offset > 27) {
                 peek |= next_bits >> (59 - bit_offset);
             }
-            descriptor = lbl_12_bss_692C[peek];
-            context->field_310 = (u32)descriptor >> 8;
+            descriptor = mpvvlc_p_mbtype[peek];
+            context->macroblock_type = (u32)descriptor >> 8;
             length = descriptor & 0xff;
             bit_offset += length;
             if (bit_offset >= 32) {
@@ -665,7 +665,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                 bits <<= length;
             }
         }
-        if ((context->field_310 & 0x10) != 0) {
+        if ((context->macroblock_type & 0x10) != 0) {
             if (bit_offset >= 27) {
                 bit_offset -= 27;
                 if (bit_offset != 0) {
@@ -684,7 +684,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
             }
             context->quantizer_scale = quantizer;
         }
-        if ((context->field_310 & 8) != 0) {
+        if ((context->macroblock_type & 8) != 0) {
             int horizontal_result;
             int vertical_result;
             context->bit_reader.bits = bits;
@@ -714,14 +714,14 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                 0;
             context->forward_motion.vertical = 0;
         }
-        if ((context->field_310 & 2) != 0) {
+        if ((context->macroblock_type & 2) != 0) {
             s16 descriptor;
             u8 length;
             peek = bits >> 23;
             if (bit_offset > 23) {
                 peek |= next_bits >> (55 - bit_offset);
             }
-            descriptor = lbl_12_bss_691C[peek];
+            descriptor = mpvvlc_cbp[peek];
             context->cbp_mask = ((u32)(u16)descriptor << 16) & 0xFFF00000;
             length = descriptor & 0xff;
             bit_offset += length;
@@ -739,20 +739,20 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         context->bit_reader.next_bits = next_bits;
         context->bit_reader.bit_offset = bit_offset;
         context->bit_reader.words = words;
-        if ((context->field_310 & 1) != 0) {
+        if ((context->macroblock_type & 1) != 0) {
             context->decode_intra_blocks(context);
-            context->motion_intra(context);
+            context->reconstruct_intra(context);
         } else {
             if (context->cbp_mask != 0) {
                 context->decode_nonintra_blocks(context);
             }
-            context->motion_forward(context);
+            context->reconstruct_forward(context);
             context->dc_predictor_y = 0x400;
             context->dc_predictor_cr = 0x400;
             context->dc_predictor_cb = 0x400;
         }
-        if (--context->field_12F4 <= 0) {
-            context->field_12F4 =
+        if (--context->callback_countdown <= 0) {
+            context->callback_countdown =
                 context->condition_state.conditions[7];
             mpvdec_CallMacroblockCallback(context);
         }
@@ -762,192 +762,192 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         words = context->bit_reader.words;
         residual_offset = ((7) & (bit_offset));
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
-                   (const u8 *)context->header_chunk.data;
-        if (context->header_chunk.len - consumed <=
+                   (const u8 *)context->chunk.data;
+        if (context->chunk.len - consumed <=
             0x800) {
-            SJ_SplitChunk( &context->header_chunk, consumed, &context->header_chunk, &refill_remainder);
+            SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &refill_remainder);
             stream->interface->put_chunk(
-                stream, 0, &context->header_chunk);
+                stream, 0, &context->chunk);
             stream->interface->unget_chunk(
                 stream, 1, &refill_remainder);
             stream->interface->get_chunk(
-                stream, 1, 0x7FFFFFFF, &context->header_chunk);
+                stream, 1, 0x7FFFFFFF, &context->chunk);
             mpvdec_InitMacroblockReader(
-                context->header_chunk.data,
+                context->chunk.data,
                 residual_offset, &words, &bits, &next_bits, &bit_offset);
         }
         first_macroblock = 0;
     }
-    context->header_bit_offset = ((7) & (bit_offset));
+    context->chunk_bit_offset = ((7) & (bit_offset));
     consumed = ((const u8 *)(words - 2) +
-                ((bit_offset - context->header_bit_offset + 7) >> 3)) -
-               (const u8 *)context->header_chunk.data;
-    SJ_SplitChunk( &context->header_chunk, consumed, &context->header_chunk, &final_remainder);
+                ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
+               (const u8 *)context->chunk.data;
+    SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &final_remainder);
     stream->interface->put_chunk(
-        stream, 0, &context->header_chunk);
+        stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1,
                                                                                  &final_remainder);
     MPV_GoNextDelimSj( stream);
 }
 
-void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
-    SJCK localA;
-    SJCK localB;
+void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
+    SJCK rest_chunk_a;
+    SJCK rest_chunk_b;
     s32 sh8;
-    u32 w0;
-    u32 w1;
+    u32 bit_window;
+    u32 next_word;
     s32 sh;
     const u32 *ptr;
-    u32 v_2;
+    u32 scratch_value;
     u32 v;
     u32 code;
     u32 t;
-    s32 len;
-    u8 run_code;
+    s32 increment;
+    u8 encoded_increment;
     s32 old;
     intptr_t n;
 
-    arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
+    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
 
-    ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-    sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-    w0 = BE32(ptr[0]) << sh;
-    w1 = BE32(ptr[1]);
+    ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
+    sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+    bit_window = BE32(ptr[0]) << sh;
+    next_word = BE32(ptr[1]);
     ptr += 2;
-    sh += arg0->header_bit_offset;
+    sh += context->chunk_bit_offset;
     if (sh >= 32) {
         sh -= 32;
-        w0 = w1 << sh;
-        w1 = BE32(ptr[0]);
+        bit_window = next_word << sh;
+        next_word = BE32(ptr[0]);
         ptr++;
     } else {
-        w0 <<= arg0->header_bit_offset;
+        bit_window <<= context->chunk_bit_offset;
     }
 
     for (;;) {
-        v = w0 >> 9;
+        v = bit_window >> 9;
         if (sh > 9) {
-            v |= w1 >> (41 - sh);
+            v |= next_word >> (41 - sh);
         }
         if (v == 0) {
             break;
         }
-        old = arg0->macroblock_index;
+        old = context->macroblock_index;
         /* Stuffing and escape codes retry without testing the start delimiter. */
         for (;;) {
-            code = w0 >> 20;
+            code = bit_window >> 20;
             if (sh > 20) {
-                code |= w1 >> (52 - sh);
+                code |= next_word >> (52 - sh);
             }
             if ((code >> 8) == 0) {
-                t = lbl_12_bss_6944[code];
+                t = mpvvlc_mbai_i_0[code];
             } else {
-                t = lbl_12_bss_6940[code >> 6];
+                t = mpvvlc_mbai_i_1[code >> 6];
             }
-            v_2 = t & 0xF;
-            sh += v_2;
+            scratch_value = t & 0xF;
+            sh += scratch_value;
             if (sh >= 32) {
                 sh -= 32;
-                w0 = w1 << sh;
-                w1 = BE32(ptr[0]);
+                bit_window = next_word << sh;
+                next_word = BE32(ptr[0]);
                 ptr++;
             } else {
-                w0 <<= v_2;
+                bit_window <<= scratch_value;
             }
-            run_code = (t >> 2) & 0xFF;
-            len = run_code >> 2;
-            if (len == 0x22) {
+            encoded_increment = (t >> 2) & 0xFF;
+            increment = encoded_increment >> 2;
+            if (increment == 0x22) {
                 continue;
             }
-            if (len == 0x23) {
-                arg0->macroblock_index += 0x21;
+            if (increment == 0x23) {
+                context->macroblock_index += 0x21;
                 continue;
             }
             break;
         }
-        if (len == 0x24) {
-            v_2 = -2;
+        if (increment == 0x24) {
+            scratch_value = -2;
         } else {
-            arg0->macroblock_index += len;
-            arg0->field_310 = t >> 10;
-            if (arg0->macroblock_index > arg0->last_macroblock_index) {
-                v_2 = -2;
+            context->macroblock_index += increment;
+            context->macroblock_type = t >> 10;
+            if (context->macroblock_index > context->last_macroblock_index) {
+                scratch_value = -2;
             } else {
-                v_2 = arg0->macroblock_index - old;
+                scratch_value = context->macroblock_index - old;
             }
         }
-        v_2 = v_2 + 0x10000;
-        if ((u32)v_2 == 0xFFFE) {
+        scratch_value = scratch_value + 0x10000;
+        if ((u32)scratch_value == 0xFFFE) {
             break;
         }
-        if (arg0->field_310 & 0x10) {
+        if (context->macroblock_type & 0x10) {
             if (sh >= 27) {
                 sh -= 27;
                 if (sh != 0) {
-                    w0 |= w1 >> (5 - sh);
-                    v_2 = w0 >> 27;
-                    w0 = w1 << sh;
+                    bit_window |= next_word >> (5 - sh);
+                    scratch_value = bit_window >> 27;
+                    bit_window = next_word << sh;
                 } else {
-                    v_2 = w0 >> 27;
-                    w0 = w1;
+                    scratch_value = bit_window >> 27;
+                    bit_window = next_word;
                 }
-                w1 = BE32(ptr[0]);
+                next_word = BE32(ptr[0]);
                 ptr++;
             } else {
-                v_2 = w0 >> 27;
-                w0 <<= 5;
+                scratch_value = bit_window >> 27;
+                bit_window <<= 5;
                 sh += 5;
             }
-            arg0->quantizer_scale = v_2;
+            context->quantizer_scale = scratch_value;
         }
-        arg0->bit_reader.bits = w0;
-        arg0->bit_reader.next_bits = w1;
-        arg0->bit_reader.bit_offset = sh;
-        arg0->bit_reader.words = ptr;
-        arg0->decode_intra_blocks(arg0);
-        arg0->motion_intra(arg0);
-        if (--arg0->field_12F4 <= 0) {
-            arg0->field_12F4 = arg0->condition_state.conditions[7];
-            mpvdec_CallMacroblockCallback(arg0);
+        context->bit_reader.bits = bit_window;
+        context->bit_reader.next_bits = next_word;
+        context->bit_reader.bit_offset = sh;
+        context->bit_reader.words = ptr;
+        context->decode_intra_blocks(context);
+        context->reconstruct_intra(context);
+        if (--context->callback_countdown <= 0) {
+            context->callback_countdown = context->condition_state.conditions[7];
+            mpvdec_CallMacroblockCallback(context);
         }
-        w0 = arg0->bit_reader.bits;
-        w1 = arg0->bit_reader.next_bits;
-        sh = arg0->bit_reader.bit_offset;
-        ptr = arg0->bit_reader.words;
+        bit_window = context->bit_reader.bits;
+        next_word = context->bit_reader.next_bits;
+        sh = context->bit_reader.bit_offset;
+        ptr = context->bit_reader.words;
         sh8 = sh & 7;
         n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
-        n -= (uintptr_t)arg0->header_chunk.data;
+        n -= (uintptr_t)context->chunk.data;
         /* Split off the consumed prefix when fewer than 2 KiB remain. */
-        if (arg0->header_chunk.len - n > 0x800) {
+        if (context->chunk.len - n > 0x800) {
             continue;
         }
-        SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localA);
-        arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
-        arg1->interface->unget_chunk(arg1, 1, &localA);
-        arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
-        ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-        sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-        w0 = BE32(ptr[0]) << sh;
-        w1 = BE32(ptr[1]);
+        SJ_SplitChunk(&context->chunk, (s32)n, &context->chunk, &rest_chunk_a);
+        stream->interface->put_chunk(stream, 0, &context->chunk);
+        stream->interface->unget_chunk(stream, 1, &rest_chunk_a);
+        stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
+        ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
+        sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+        bit_window = BE32(ptr[0]) << sh;
+        next_word = BE32(ptr[1]);
         ptr += 2;
         sh += sh8;
         if (sh >= 32) {
             sh -= 32;
-            w0 = w1 << sh;
-            w1 = BE32(ptr[0]);
+            bit_window = next_word << sh;
+            next_word = BE32(ptr[0]);
             ptr++;
         } else {
-            w0 <<= sh8;
+            bit_window <<= sh8;
         }
     }
 
-    arg0->header_bit_offset = sh & 7;
+    context->chunk_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
-    n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
-    SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localB);
-    arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
-    arg1->interface->unget_chunk(arg1, 1, &localB);
-    MPV_GoNextDelimSj( arg1);
+    n = (uintptr_t)ptr - 8 + ((sh - context->chunk_bit_offset + 7) >> 3) - (uintptr_t)context->chunk.data;
+    SJ_SplitChunk(&context->chunk, (s32)n, &context->chunk, &rest_chunk_b);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
+    stream->interface->unget_chunk(stream, 1, &rest_chunk_b);
+    MPV_GoNextDelimSj( stream);
 }

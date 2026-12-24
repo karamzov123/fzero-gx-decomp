@@ -4,16 +4,16 @@
 #define MPV_PEEK_BITS(output_)                                              \
     do {                                                                    \
         (output_) = bit_buffer;                                             \
-        if (bit_count != 0) {                                               \
-            (output_) |= next_buffer >> (32 - bit_count);                   \
+        if (bit_offset != 0) {                                               \
+            (output_) |= next_buffer >> (32 - bit_offset);                   \
         }                                                                   \
     } while (0)
 
 #define MPV_FINISH_FROM(input_, number_)                                    \
     do {                                                                    \
-        if (bit_count >= 32) {                                              \
-            bit_count -= 32;                                                \
-            bit_buffer = next_buffer << bit_count;                          \
+        if (bit_offset >= 32) {                                              \
+            bit_offset -= 32;                                                \
+            bit_buffer = next_buffer << bit_offset;                          \
             next_buffer = BE32(*stream++);                                        \
         } else {                                                            \
             bit_buffer = (input_) << (number_);                             \
@@ -25,7 +25,7 @@
 #define MPV_CONSUME_BITS(number_)                                           \
     do {                                                                    \
         u32 consumed_bits = (u32)(number_);                                 \
-        bit_count += consumed_bits;                                         \
+        bit_offset += consumed_bits;                                         \
         MPV_FINISH_BITS(consumed_bits);                                     \
     } while (0)
 
@@ -73,7 +73,7 @@
 #define MPV_DIRECT1_CONT(offset_, level_, negative_, bits_, intra_)         \
     do {                                                                    \
         block->current_scan = (s32)scan[(offset_)];                         \
-        bit_count += (bits_);                                               \
+        bit_offset += (bits_);                                               \
         MPV_STORE_CURRENT(level_, negative_, intra_);                       \
         scan += (offset_);                                                  \
         MPV_FINISH_BITS(bits_);                                             \
@@ -83,7 +83,7 @@
                          offset2_, level2_, negative2_, bits_, intra_)      \
     do {                                                                    \
         block->current_scan = (s32)scan[(offset1_)];                        \
-        bit_count += (bits_);                                               \
+        bit_offset += (bits_);                                               \
         MPV_STORE_CURRENT(level1_, negative1_, intra_);                     \
         MPV_STORE_AT(offset2_, level2_, negative2_, intra_);                \
         scan += (offset2_);                                                 \
@@ -93,7 +93,7 @@
 #define MPV_DIRECT1_TERM(offset_, level_, negative_, bits_, intra_)         \
     do {                                                                    \
         block->current_scan = (s32)scan[(offset_)];                         \
-        bit_count += (bits_);                                               \
+        bit_offset += (bits_);                                               \
         MPV_STORE_CURRENT(level_, negative_, intra_);                       \
         MPV_FINISH_BITS(bits_);                                             \
     } while (0)
@@ -102,7 +102,7 @@
                          offset2_, level2_, negative2_, bits_, intra_)      \
     do {                                                                    \
         block->current_scan = (s32)scan[(offset1_)];                        \
-        bit_count += (bits_);                                               \
+        bit_offset += (bits_);                                               \
         MPV_STORE_CURRENT(level1_, negative1_, intra_);                     \
         MPV_STORE_AT(offset2_, level2_, negative2_, intra_);                \
         MPV_FINISH_BITS(bits_);                                             \
@@ -193,21 +193,21 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
 /* WARNING: compiler-diff device, not original code: `#pragma always_inline on` makes MWCC expand the helpers below, which
  * exceed the size limits of its bottom-up inliner (inline_max_size 512, inline_max_total_size 7000). The helpers
  * themselves are original: before scheduling, retail's block after mpvabdec_AdvanceFirst holds four register copies
- * that only the parameters of an inlined function leave (bit_buffer, next_buffer, bit_count, stream). Written as one
+ * that only the parameters of an inlined function leave (bit_buffer, next_buffer, bit_offset, stream). Written as one
  * body without the pragma, MPVABDEC_NintraBlock is two words off for want of them. Compilers up to GC/1.2.5n have no
  * such limits and expand the helpers with `-inline level=8`, but generate other code; from GC/1.3 on the code is right
  * and the limits are there. See docs/CRI_COMPILER.md. */
 #pragma always_inline on
 static inline void mpvabdec_DecodeFirst(MPVABDECContext* ctx,
                                       MPVABDECBlock* block, u32 initial_buffer,
-                                      u32 next_buffer, s32 bit_count)
+                                      u32 next_buffer, s32 bit_offset)
 {
     u32 initial_peek = initial_buffer;
     u32 prefix;
     s32 short_entry;
 
-    if (bit_count != 0) {
-        initial_peek |= next_buffer >> (32 - bit_count);
+    if (bit_offset != 0) {
+        initial_peek |= next_buffer >> (32 - bit_offset);
     }
     if ((s32)initial_peek < 0) {
         block->sign = (s32)((initial_peek >> 30) & 1);
@@ -260,14 +260,14 @@ static inline void mpvabdec_DecodeFirst(MPVABDECContext* ctx,
 
 /* Advance the reader after decoding the first coefficient. */
 static inline u32 mpvabdec_AdvanceFirst(u32 initial_buffer, u32 consumed_bits,
-                                      s32* bit_count, u32* next_buffer,
+                                      s32* bit_offset, u32* next_buffer,
                                       const u32** stream)
 {
     u32 bit_buffer;
-    *bit_count += consumed_bits;
-    if (*bit_count >= 32) {
-        *bit_count -= 32;
-        bit_buffer = *next_buffer << *bit_count;
+    *bit_offset += consumed_bits;
+    if (*bit_offset >= 32) {
+        *bit_offset -= 32;
+        bit_buffer = *next_buffer << *bit_offset;
         *next_buffer = BE32(*(*stream)++);
     } else {
         bit_buffer = initial_buffer << consumed_bits;
@@ -279,7 +279,7 @@ static inline u32 mpvabdec_AdvanceFirst(u32 initial_buffer, u32 consumed_bits,
 static inline s32 mpvabdec_DecodeNonIntraAC(MPVABDECContext* ctx,
                                          MPVABDECBlock* block,
                                          u32 bit_buffer, u32 next_buffer,
-                                         s32 bit_count, const u32* stream)
+                                         s32 bit_offset, const u32* stream)
 {
     const s8* scan;
     s32 scan_result;
@@ -754,7 +754,7 @@ static inline s32 mpvabdec_DecodeNonIntraAC(MPVABDECContext* ctx,
 
     ctx->bit_buffer = bit_buffer;
     ctx->next_buffer = next_buffer;
-    ctx->bit_count = bit_count;
+    ctx->bit_offset = bit_offset;
     ctx->stream = stream;
 
     scan_result = block->current_scan;
@@ -772,21 +772,21 @@ static inline s32 mpvabdec_DecodeNonIntra(MPVABDECContext* ctx, MPVABDECBlock* b
     const u32* stream;
     u32 bit_buffer;
     u32 next_buffer;
-    s32 bit_count;
+    s32 bit_offset;
 
     {
-        bit_count = ctx->bit_count;
+        bit_offset = ctx->bit_offset;
         initial_buffer = ctx->bit_buffer;
         next_buffer = ctx->next_buffer;
         stream = ctx->stream;
 
-        mpvabdec_DecodeFirst(ctx, block, initial_buffer, next_buffer, bit_count);
+        mpvabdec_DecodeFirst(ctx, block, initial_buffer, next_buffer, bit_offset);
         bit_buffer = mpvabdec_AdvanceFirst(initial_buffer, block->code_length,
-                                          &bit_count, &next_buffer, &stream);
+                                          &bit_offset, &next_buffer, &stream);
     }
 
     return mpvabdec_DecodeNonIntraAC(ctx, block, bit_buffer, next_buffer,
-                                     bit_count, stream);
+                                     bit_offset, stream);
 }
 
 s32 MPVABDEC_NintraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
@@ -834,7 +834,7 @@ s32 MPVABDEC_IntraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
 {
     u32 bit_buffer = ctx->bit_buffer;
     u32 next_buffer = ctx->next_buffer;
-    s32 bit_count = ctx->bit_count;
+    s32 bit_offset = ctx->bit_offset;
     const u32* stream = ctx->stream;
     const s8* scan;
     s32 result;
@@ -845,8 +845,8 @@ s32 MPVABDEC_IntraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
     s32 dc_value;
 
     peek16 = bit_buffer >> 16;
-    if (bit_count > 16) {
-        peek16 |= next_buffer >> (48 - bit_count);
+    if (bit_offset > 16) {
+        peek16 |= next_buffer >> (48 - bit_offset);
     }
     dc_code = block->dc_size_lut[peek16 >> 9];
     dc_value = (s32)(dc_code >> 4);
@@ -871,7 +871,7 @@ s32 MPVABDEC_IntraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
     block->current_scan = 0;
     scan = ctx->scan;
 
-    if (ctx->decode_mode != 4) {
+    if (ctx->picture_type != 4) {
         do {
             u32 peek;
             u32 index;
@@ -1340,7 +1340,7 @@ s32 MPVABDEC_IntraBlock(MPVABDECContext* ctx, MPVABDECBlock* block)
 
     ctx->bit_buffer = bit_buffer;
     ctx->next_buffer = next_buffer;
-    ctx->bit_count = bit_count;
+    ctx->bit_offset = bit_offset;
     ctx->stream = stream;
 
     result = block->current_scan;
@@ -1356,7 +1356,7 @@ s32 MPVABDEC_IntraBlockDc11(MPVABDECContext* ctx, MPVABDECBlock* block)
     u32 initial_buffer = ctx->bit_buffer;
     u32 bit_buffer;
     u32 next_buffer = ctx->next_buffer;
-    s32 bit_count = ctx->bit_count;
+    s32 bit_offset = ctx->bit_offset;
     const u32* stream = ctx->stream;
     const s8* scan;
     u32 peek;
@@ -1368,8 +1368,8 @@ s32 MPVABDEC_IntraBlockDc11(MPVABDECContext* ctx, MPVABDECBlock* block)
     s32 dc_value;
 
     peek = initial_buffer;
-    if (bit_count != 0) {
-        peek |= next_buffer >> (32 - bit_count);
+    if (bit_offset != 0) {
+        peek |= next_buffer >> (32 - bit_offset);
     }
     dc_code = block->dc_size_lut[peek >> 22];
     dc_value = (s32)(dc_code >> 4);
@@ -1382,7 +1382,7 @@ s32 MPVABDEC_IntraBlockDc11(MPVABDECContext* ctx, MPVABDECBlock* block)
             ((s32)peek >> (31 - dc_value)) +
             (s32)(peek >> 31);
     }
-    bit_count += dc_length;
+    bit_offset += dc_length;
     MPV_FINISH_FROM(initial_buffer, dc_length);
     dc_value += *block->dc_predictor;
     *block->dc_predictor = dc_value;
@@ -1856,7 +1856,7 @@ s32 MPVABDEC_IntraBlockDc11(MPVABDECContext* ctx, MPVABDECBlock* block)
 
     ctx->bit_buffer = bit_buffer;
     ctx->next_buffer = next_buffer;
-    ctx->bit_count = bit_count;
+    ctx->bit_offset = bit_offset;
     ctx->stream = stream;
 
     result = block->current_scan;

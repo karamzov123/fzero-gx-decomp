@@ -48,7 +48,7 @@ static u8 bb2Buf[((((u32)sizeof(DVDBB2) + 31) & ~31)) + 31];
 
 DVDDiskID *idTmp;
 DVDBB2 *bb2;
-s32 lbl_801A6910;
+s32 fst_load_step;
 
 void cb(s32 result, DVDCommandBlock *block);
 
@@ -56,20 +56,20 @@ void __fstLoad();
 
 void cb(s32 result, DVDCommandBlock *block) {
     if (result > 0) {
-        switch (lbl_801A6910) {
+        switch (fst_load_step) {
         case 0:
-            lbl_801A6910 = 1;
+            fst_load_step = 1;
             DVDReadAbsAsyncForBS(block, bb2, ((((u32)sizeof(bb2) + 31) & ~31)), 0x420, cb);
             break;
         case 1:
-            lbl_801A6910 = 2;
+            fst_load_step = 2;
             DVDReadAbsAsyncForBS(block, bb2->FSTAddress,
                         ((((u32)bb2->FSTLength + 31) & ~31)), bb2->FSTPosition,
                         cb);
         }
     } else if (result == -1) {
     } else if (result == -4) {
-        lbl_801A6910 = 0;
+        fst_load_step = 0;
         DVDReset();
         DVDReadDiskID(block, idTmp, cb);
     }

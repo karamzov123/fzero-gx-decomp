@@ -30,32 +30,32 @@
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
-extern void fn_16_B24(void);
-extern void fn_16_CAC(void);
-extern void fn_16_DC8(void);
-extern void fn_16_1038(void);
-extern void fn_16_14D4(void);
-extern void fn_16_18CC(void);
-extern void fn_16_1D18(void);
-extern void fn_16_1F1C(void);
-extern void fn_16_2054(void);
-extern void fn_16_2328(void);
-extern void fn_16_23A8(void);
-extern void fn_16_24A4(void);
-extern void fn_16_9EC(void);
-extern void fn_16_910(void);
-extern void *fn_16_B10(void);
-extern void fn_16_A34(void);
-extern void fn_1_4BB0(void);
-extern void fn_8006CE1C(f32);
+extern void profile_menu_init(void);
+extern void profile_menu_main(void);
+extern void profile_menu_exit(void);
+extern void profile_driver_init(void);
+extern void profile_driver_main(void);
+extern void profile_driver_exit(void);
+extern void profile_machine_init(void);
+extern void profile_machine_main(void);
+extern void profile_machine_exit(void);
+extern void profile_movie_init(void);
+extern void profile_movie_main(void);
+extern void profile_movie_exit(void);
+extern void profile_mode_draw(void);
+extern void profile_submode_init(void);
+extern void *profile_rob_preload_done_callback(void);
+extern void profile_init_noop(void);
+extern void fade_stop(void);
+extern void screen_fade_set_alpha(f32);
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/task_manager.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
-extern void game_b_load_extra_by_index(u32);
-extern u16 fn_1_A5D88(void);
+extern void scene_models_load(u32);
+extern u16 screen_get_fb_width(void);
 extern void DrawOrdSys(void);
 extern void LightMain(u8 *buf);
 
@@ -3701,11 +3701,11 @@ static ProfileMachineText machine40 = {
 }
 };
 /* the TU's other .data objects (0x82B00..0x82BF8) ahead of this function's strings */
-s32 lbl_16_data_82B00 = -1;
-s32 lbl_16_data_82B04 = -1;
-s32 lbl_16_data_82B08[2] = { -1, -1 };
+s32 profile_disp_event_id = -1;
+s32 profile_driver_rob_event = -1;
+s32 profile_partner_rob_events[2] = { -1, -1 };
 
-char *lbl_16_data_82B34[8] = {
+char *profile_motion_names[8] = {
     "SEL_WAIT",
     "SEL_WAIT",
     "SEL_WAIT",
@@ -3716,29 +3716,29 @@ char *lbl_16_data_82B34[8] = {
     "SEL_WAIT_02"
 };
 
-u32 lbl_16_data_82B54[41] = {
+u32 profile_car_bitmap_ids[41] = {
     0x0000004AU, 0x00000054U, 0x00000038U, 0x0000003EU, 0x00000037U, 0x00000055U, 0x00000030U, 0x00000035U, 0x0000003AU, 0x00000040U, 0x00000044U, 0x00000050U, 0x00000033U, 0x0000002EU, 0x00000031U, 0x0000004FU, 0x00000039U, 0x0000003DU, 0x0000004CU, 0x0000003FU, 0x00000048U, 0x00000052U, 0x00000045U, 0x00000053U, 0x0000003CU, 0x00000056U, 0x00000043U, 0x00000042U, 0x00000032U, 0x0000002FU, 0x00000034U, 0x00000036U, 0x0000004DU, 0x00000046U, 0x00000041U, 0x00000051U, 0x0000004EU, 0x00000047U, 0x0000003BU, 0x0000004BU, 0x00000049U
 };
 
 /* The TU's own .bss, in address order (retail 0x0..0x220). */
 /* Retail zero-initialises the light buffer pointer, which puts it first in .bss. */
-u8 *lbl_16_bss_0 = 0;
-char *lbl_16_bss_4[41];
-ProfileMachineText *lbl_16_bss_A8[41];
-TaskManager *lbl_16_bss_14C;
-TaskManager *lbl_16_bss_150;
-RenderView lbl_16_bss_154[2];
+u8 *profile_light_buffer = 0;
+char *profile_pilot_biographies[41];
+ProfileMachineText *profile_machine_texts[41];
+TaskManager *profile_calc_event_manager;
+TaskManager *profile_disp_event_manager;
+RenderView profile_render_views[2];
 #if VERSION == VERSION_PAL
 static FontDrawPacket drawPackets[2000]; /* the profile screen's own draw packet list */
 #endif
-s32 lbl_16_bss_21C;
-ProfileMachine lbl_16_bss_220[41];
-s16 lbl_16_bss_B060[41];
-s16 lbl_16_bss_B0B2;
-u32 lbl_16_bss_B0B4;
-ProfileBiographyBuffer lbl_16_bss_B0B8;
-s16 lbl_16_bss_860B8[4];
-ProfileRect lbl_16_bss_860C0;
+s32 profile_next_submode;
+ProfileMachine profile_machines[41];
+s16 profile_pilot_list[41];
+s16 profile_pilot_count;
+u32 profile_cleared_u32;
+ProfileBiographyBuffer profile_bio_buffer;
+s16 profile_bio_line_count[4];
+ProfileRect profile_scissor_rect;
 
 #if VERSION == VERSION_PAL
 extern void SprBufChg(FontDrawPacket *list, u32 count); /* draws text through this packet list */
@@ -3748,284 +3748,284 @@ extern void SprBufUnChg(void); /* back to the main module's own packet list */
 void _prolog(void) {
     s16 i;
 
-    lbl_1_bss_7167C = fn_16_96C;
-    lbl_1_bss_71680 = fn_16_9EC;
-    lbl_1_bss_71684 = fn_16_910;
-    lbl_1_bss_96A = PROFILE_MODE_MENU;
-    if (!(lbl_1_bss_8B614.unk_4 & 0x20000000)) {
-        fn_80008BEC(&lbl_1_bss_8B614, 0, sizeof(lbl_1_bss_8B614));
-        lbl_1_bss_8B614.unk_8 = lbl_1_bss_8B3A0.port;
-        lbl_1_bss_8B614.unk_A = lbl_801A66B4;
-        lbl_1_bss_8B614.unk_C = -1;
+    rel_loader_mode_main = profile_mode_main;
+    rel_loader_mode_draw = profile_mode_draw;
+    rel_loader_submode_init = profile_submode_init;
+    mode_next_submode = PROFILE_MODE_MENU;
+    if (!(profile_state.flags & 0x20000000)) {
+        mem_util_set(&profile_state, 0, sizeof(profile_state));
+        profile_state.port = race_select.port;
+        profile_state.language = main_language;
+        profile_state.car = -1;
     } else {
-        lbl_1_bss_8B614.unk_4 &= ~0x20000000;
-        lbl_1_bss_96A = PROFILE_MODE_DRIVER;
+        profile_state.flags &= ~0x20000000;
+        mode_next_submode = PROFILE_MODE_DRIVER;
     }
-    lbl_1_bss_8B614.busy = 0;
-    lbl_1_bss_8B614.unk_5C = 0x80000000;
-    lbl_1_bss_8B614.unk_60 = 0xF0000000;
-    lbl_1_bss_8B614.cursor = -1;
-    lbl_1_bss_8B614.unk_64 = fn_16_B10;
-    lbl_1_bss_8B614.unk_68 = 0;
-    lbl_1_bss_8B614.pilot.id = -1;
-    lbl_1_bss_8B614.partners[0].id = -1;
-    lbl_1_bss_8B614.partners[1].id = -1;
-    lbl_16_bss_4[0] = bio00[0];
-    lbl_16_bss_4[1] = bio01[0];
-    lbl_16_bss_4[2] = bio02[0];
-    lbl_16_bss_4[3] = bio03[0];
-    lbl_16_bss_4[4] = bio04[0];
-    lbl_16_bss_4[5] = bio05[0];
-    lbl_16_bss_4[6] = bio06[0];
-    lbl_16_bss_4[7] = bio07[0];
-    lbl_16_bss_4[8] = bio08[0];
-    lbl_16_bss_4[9] = bio09[0];
-    lbl_16_bss_4[10] = bio10[0];
-    lbl_16_bss_4[11] = bio11[0];
-    lbl_16_bss_4[12] = bio12[0];
-    lbl_16_bss_4[13] = bio13[0];
-    lbl_16_bss_4[14] = bio14[0];
-    lbl_16_bss_4[15] = bio15[0];
-    lbl_16_bss_4[16] = bio16[0];
-    lbl_16_bss_4[17] = bio17[0];
-    lbl_16_bss_4[18] = bio18[0];
-    lbl_16_bss_4[19] = bio19[0];
-    lbl_16_bss_4[20] = bio20[0];
-    lbl_16_bss_4[21] = bio21[0];
-    lbl_16_bss_4[22] = bio22[0];
-    lbl_16_bss_4[23] = bio23[0];
-    lbl_16_bss_4[24] = bio24[0];
-    lbl_16_bss_4[25] = bio25[0];
-    lbl_16_bss_4[26] = bio26[0];
-    lbl_16_bss_4[27] = bio27[0];
-    lbl_16_bss_4[28] = bio28[0];
-    lbl_16_bss_4[29] = bio29[0];
-    lbl_16_bss_4[30] = bio30[0];
-    lbl_16_bss_4[31] = bio31[0];
-    lbl_16_bss_4[32] = bio32[0];
-    lbl_16_bss_4[33] = bio33[0];
-    lbl_16_bss_4[34] = bio34[0];
-    lbl_16_bss_4[35] = bio35[0];
-    lbl_16_bss_4[36] = bio36[0];
-    lbl_16_bss_4[37] = bio37[0];
-    lbl_16_bss_4[38] = bio38[0];
-    lbl_16_bss_4[39] = bio39[0];
-    lbl_16_bss_4[40] = bio40[0];
-    lbl_16_bss_A8[0] = &machine00;
-    lbl_16_bss_A8[1] = &machine01;
-    lbl_16_bss_A8[2] = &machine02;
-    lbl_16_bss_A8[3] = &machine03;
-    lbl_16_bss_A8[4] = &machine04;
-    lbl_16_bss_A8[5] = &machine05;
-    lbl_16_bss_A8[6] = &machine06;
-    lbl_16_bss_A8[7] = &machine07;
-    lbl_16_bss_A8[8] = &machine08;
-    lbl_16_bss_A8[9] = &machine09;
-    lbl_16_bss_A8[10] = &machine10;
-    lbl_16_bss_A8[11] = &machine11;
-    lbl_16_bss_A8[12] = &machine12;
-    lbl_16_bss_A8[13] = &machine13;
-    lbl_16_bss_A8[14] = &machine14;
-    lbl_16_bss_A8[15] = &machine15;
-    lbl_16_bss_A8[16] = &machine16;
-    lbl_16_bss_A8[17] = &machine17;
-    lbl_16_bss_A8[18] = &machine18;
-    lbl_16_bss_A8[19] = &machine19;
-    lbl_16_bss_A8[20] = &machine20;
-    lbl_16_bss_A8[21] = &machine21;
-    lbl_16_bss_A8[22] = &machine22;
-    lbl_16_bss_A8[23] = &machine23;
-    lbl_16_bss_A8[24] = &machine24;
-    lbl_16_bss_A8[25] = &machine25;
-    lbl_16_bss_A8[26] = &machine26;
-    lbl_16_bss_A8[27] = &machine27;
-    lbl_16_bss_A8[28] = &machine28;
-    lbl_16_bss_A8[29] = &machine29;
-    lbl_16_bss_A8[30] = &machine30;
-    lbl_16_bss_A8[31] = &machine31;
-    lbl_16_bss_A8[32] = &machine32;
-    lbl_16_bss_A8[33] = &machine33;
-    lbl_16_bss_A8[34] = &machine34;
-    lbl_16_bss_A8[35] = &machine35;
-    lbl_16_bss_A8[36] = &machine36;
-    lbl_16_bss_A8[37] = &machine37;
-    lbl_16_bss_A8[38] = &machine38;
-    lbl_16_bss_A8[39] = &machine39;
-    lbl_16_bss_A8[40] = &machine40;
-    fn_1_4BB0();
-    fn_8006CE1C(0.0f);
-    lbl_16_bss_14C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(162, 162, 159));
-    lbl_16_bss_150 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(163, 163, 160));
-    fn_1_3CF0(lbl_16_bss_14C, 0x20);
-    fn_1_3CF0(lbl_16_bss_150, 0x20);
-    fn_1_435C(lbl_16_bss_14C);
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 14);
-    lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
-    light_init_buf(lbl_16_bss_0);
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_16_bss_0, 2);
+    profile_state.rob_load_state = 0;
+    profile_state.rob_lod_mask = 0x80000000;
+    profile_state.rob_color_mask = 0xF0000000;
+    profile_state.load_call_index = -1;
+    profile_state.rob_preload_callback = profile_rob_preload_done_callback;
+    profile_state.rob_preload_callback_arg = 0;
+    profile_state.pilot.load_index = -1;
+    profile_state.partners[0].load_index = -1;
+    profile_state.partners[1].load_index = -1;
+    profile_pilot_biographies[0] = bio00[0];
+    profile_pilot_biographies[1] = bio01[0];
+    profile_pilot_biographies[2] = bio02[0];
+    profile_pilot_biographies[3] = bio03[0];
+    profile_pilot_biographies[4] = bio04[0];
+    profile_pilot_biographies[5] = bio05[0];
+    profile_pilot_biographies[6] = bio06[0];
+    profile_pilot_biographies[7] = bio07[0];
+    profile_pilot_biographies[8] = bio08[0];
+    profile_pilot_biographies[9] = bio09[0];
+    profile_pilot_biographies[10] = bio10[0];
+    profile_pilot_biographies[11] = bio11[0];
+    profile_pilot_biographies[12] = bio12[0];
+    profile_pilot_biographies[13] = bio13[0];
+    profile_pilot_biographies[14] = bio14[0];
+    profile_pilot_biographies[15] = bio15[0];
+    profile_pilot_biographies[16] = bio16[0];
+    profile_pilot_biographies[17] = bio17[0];
+    profile_pilot_biographies[18] = bio18[0];
+    profile_pilot_biographies[19] = bio19[0];
+    profile_pilot_biographies[20] = bio20[0];
+    profile_pilot_biographies[21] = bio21[0];
+    profile_pilot_biographies[22] = bio22[0];
+    profile_pilot_biographies[23] = bio23[0];
+    profile_pilot_biographies[24] = bio24[0];
+    profile_pilot_biographies[25] = bio25[0];
+    profile_pilot_biographies[26] = bio26[0];
+    profile_pilot_biographies[27] = bio27[0];
+    profile_pilot_biographies[28] = bio28[0];
+    profile_pilot_biographies[29] = bio29[0];
+    profile_pilot_biographies[30] = bio30[0];
+    profile_pilot_biographies[31] = bio31[0];
+    profile_pilot_biographies[32] = bio32[0];
+    profile_pilot_biographies[33] = bio33[0];
+    profile_pilot_biographies[34] = bio34[0];
+    profile_pilot_biographies[35] = bio35[0];
+    profile_pilot_biographies[36] = bio36[0];
+    profile_pilot_biographies[37] = bio37[0];
+    profile_pilot_biographies[38] = bio38[0];
+    profile_pilot_biographies[39] = bio39[0];
+    profile_pilot_biographies[40] = bio40[0];
+    profile_machine_texts[0] = &machine00;
+    profile_machine_texts[1] = &machine01;
+    profile_machine_texts[2] = &machine02;
+    profile_machine_texts[3] = &machine03;
+    profile_machine_texts[4] = &machine04;
+    profile_machine_texts[5] = &machine05;
+    profile_machine_texts[6] = &machine06;
+    profile_machine_texts[7] = &machine07;
+    profile_machine_texts[8] = &machine08;
+    profile_machine_texts[9] = &machine09;
+    profile_machine_texts[10] = &machine10;
+    profile_machine_texts[11] = &machine11;
+    profile_machine_texts[12] = &machine12;
+    profile_machine_texts[13] = &machine13;
+    profile_machine_texts[14] = &machine14;
+    profile_machine_texts[15] = &machine15;
+    profile_machine_texts[16] = &machine16;
+    profile_machine_texts[17] = &machine17;
+    profile_machine_texts[18] = &machine18;
+    profile_machine_texts[19] = &machine19;
+    profile_machine_texts[20] = &machine20;
+    profile_machine_texts[21] = &machine21;
+    profile_machine_texts[22] = &machine22;
+    profile_machine_texts[23] = &machine23;
+    profile_machine_texts[24] = &machine24;
+    profile_machine_texts[25] = &machine25;
+    profile_machine_texts[26] = &machine26;
+    profile_machine_texts[27] = &machine27;
+    profile_machine_texts[28] = &machine28;
+    profile_machine_texts[29] = &machine29;
+    profile_machine_texts[30] = &machine30;
+    profile_machine_texts[31] = &machine31;
+    profile_machine_texts[32] = &machine32;
+    profile_machine_texts[33] = &machine33;
+    profile_machine_texts[34] = &machine34;
+    profile_machine_texts[35] = &machine35;
+    profile_machine_texts[36] = &machine36;
+    profile_machine_texts[37] = &machine37;
+    profile_machine_texts[38] = &machine38;
+    profile_machine_texts[39] = &machine39;
+    profile_machine_texts[40] = &machine40;
+    fade_stop();
+    screen_fade_set_alpha(0.0f);
+    profile_calc_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(162, 162, 159));
+    profile_disp_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(163, 163, 160));
+    event_init(profile_calc_event_manager, 0x20);
+    event_init(profile_disp_event_manager, 0x20);
+    event_set_manager(profile_calc_event_manager);
+    event_set_manager(profile_disp_event_manager);
+    event_set("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 14);
+    profile_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
+    light_init_buf(profile_light_buffer);
+    event_set_manager(profile_disp_event_manager);
+    event_set("LightMain", (TaskCallback)LightMain, profile_light_buffer, 2);
     sound_scene_begin();
-    fn_1_47F74(0x65);
-    fn_1_47F74(0x6D);
-    fn_1_47F74(0x80);
-    fn_1_47F74(0x58);
-    fn_1_47F74(0x69);
-    fn_1_47F74(0x75);
-    fn_1_47F74(0x64);
-    fn_1_47F74(0x74);
-    fn_1_47F74(0x63);
-    fn_1_47F74(0x6C);
-    fn_1_47F74(0x5A);
-    fn_1_47F74(0x6E);
-    fn_1_47F74(0x82);
-    fn_1_47F74(0x6B);
-    fn_1_47F74(0x79);
-    fn_1_47F74(0x68);
-    fn_1_47F74(0x6A);
-    fn_1_47F74(0x59);
-    fn_1_47F74(0x6F);
-    fn_1_47F74(0x57);
-    fn_1_47F74(0x72);
-    fn_1_47F74(0x7E);
-    fn_1_47F74(0x73);
-    fn_1_47F74(0x71);
-    fn_1_47F74(0x5B);
-    fn_1_47F74(0x81);
-    fn_1_47F74(0x62);
-    fn_1_47F74(0x7A);
-    fn_1_47F74(0x5D);
-    fn_1_47F74(0x7C);
-    fn_1_47F74(0x5C);
-    fn_1_47F74(0x61);
-    fn_1_47F74(0x60);
-    fn_1_47F74(0x5E);
-    fn_1_47F74(0x7F);
-    fn_1_47F74(0x5F);
-    fn_1_47F74(0x77);
-    fn_1_47F74(0x70);
-    fn_1_47F74(0x76);
-    fn_1_47F74(0x78);
-    fn_1_47F74(0x7D);
-    fn_1_47F74(0x9A);
-    fn_1_47F74(0x89);
-    fn_1_47F74(0x93);
-    game_b_load_extra_by_index(1);
-    for (i = 0; i < sizeof(lbl_16_bss_154) / sizeof(lbl_16_bss_154[0]); i++) {
-        fn_1_8CED0(&lbl_16_bss_154[i], fn_1_A5D88(), 0x1E0);
-        fn_1_8D0A4(&lbl_16_bss_154[i]);
+    bitmap_load(0x65);
+    bitmap_load(0x6D);
+    bitmap_load(0x80);
+    bitmap_load(0x58);
+    bitmap_load(0x69);
+    bitmap_load(0x75);
+    bitmap_load(0x64);
+    bitmap_load(0x74);
+    bitmap_load(0x63);
+    bitmap_load(0x6C);
+    bitmap_load(0x5A);
+    bitmap_load(0x6E);
+    bitmap_load(0x82);
+    bitmap_load(0x6B);
+    bitmap_load(0x79);
+    bitmap_load(0x68);
+    bitmap_load(0x6A);
+    bitmap_load(0x59);
+    bitmap_load(0x6F);
+    bitmap_load(0x57);
+    bitmap_load(0x72);
+    bitmap_load(0x7E);
+    bitmap_load(0x73);
+    bitmap_load(0x71);
+    bitmap_load(0x5B);
+    bitmap_load(0x81);
+    bitmap_load(0x62);
+    bitmap_load(0x7A);
+    bitmap_load(0x5D);
+    bitmap_load(0x7C);
+    bitmap_load(0x5C);
+    bitmap_load(0x61);
+    bitmap_load(0x60);
+    bitmap_load(0x5E);
+    bitmap_load(0x7F);
+    bitmap_load(0x5F);
+    bitmap_load(0x77);
+    bitmap_load(0x70);
+    bitmap_load(0x76);
+    bitmap_load(0x78);
+    bitmap_load(0x7D);
+    bitmap_load(0x9A);
+    bitmap_load(0x89);
+    bitmap_load(0x93);
+    scene_models_load(1);
+    for (i = 0; i < sizeof(profile_render_views) / sizeof(profile_render_views[0]); i++) {
+        render_view_init(&profile_render_views[i], screen_get_fb_width(), 0x1E0);
+        render_view_alloc_image(&profile_render_views[i]);
     }
-    fn_16_A34();
+    profile_init_noop();
 #if VERSION == VERSION_PAL
     SprBufChg(drawPackets, 2000);
 #endif
 }
 
-ProfileMode lbl_16_data_82C1C[6] = {
+ProfileSubmode profile_submodes[6] = {
         { "SMD_PROFILE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
-        { "SMD_PROFILE_MENU", fn_16_B24, fn_16_CAC, fn_16_DC8 },
-        { "SMD_DRIVER_PROFILE", fn_16_1038, fn_16_14D4, fn_16_18CC },
-        { "SMD_MACHINE_PROFILE", fn_16_1D18, fn_16_1F1C, fn_16_2054 },
-        { "SMD_MOVIE_PROFILE", fn_16_2328, fn_16_23A8, fn_16_24A4 },
+        { "SMD_PROFILE_MENU", profile_menu_init, profile_menu_main, profile_menu_exit },
+        { "SMD_DRIVER_PROFILE", profile_driver_init, profile_driver_main, profile_driver_exit },
+        { "SMD_MACHINE_PROFILE", profile_machine_init, profile_machine_main, profile_machine_exit },
+        { "SMD_MOVIE_PROFILE", profile_movie_init, profile_movie_main, profile_movie_exit },
         { "SMD_PROFILE_BOTTOM", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
 };
-char lbl_16_data_82D24[12] = "vehicle/";
-char lbl_16_data_82D30[4] = "..";
-char lbl_16_data_82D34[8] = "RobExec";
+char profile_str_vehicle_dir[12] = "vehicle/";
+char profile_str_parent_dir[4] = "..";
+char profile_str_rob_exec[8] = "RobExec";
 
 #include "types.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_shared.h"
-extern s32 lbl_16_bss_21C;
-extern s16 lbl_16_bss_B060[41];
-extern s16 lbl_16_bss_B0B2;
+extern s32 profile_next_submode;
+extern s16 profile_pilot_list[41];
+extern s16 profile_pilot_count;
 #include "rel/profile/profile_modes.h"
 void _epilog(void);
-void fn_16_910(void);
-void fn_16_9EC(void);
-void fn_16_A34(void);
-s32 fn_16_A38(void);
-void fn_16_AA8(void);
-void * fn_16_B10(void);
-void fn_16_B24(void);
-void fn_16_CAC(void);
-void fn_16_DC8(void);
-s16 fn_16_E20(void);
-extern s32 fn_1_F7BE4(s16);
+void profile_submode_init(void);
+void profile_mode_draw(void);
+void profile_init_noop(void);
+s32 profile_is_transition_running(void);
+void profile_update_anim(void);
+void * profile_rob_preload_done_callback(void);
+void profile_menu_init(void);
+void profile_menu_main(void);
+void profile_menu_exit(void);
+s16 profile_update_menu(void);
+extern s32 game_progress_is_car_owned(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
-extern void game_b_free_extra(u32 index);
-extern s32 fn_1_467F4(void);
+extern void scene_models_free(u32 index);
+extern s32 load_is_busy(void);
 extern void sound_scene_end(void);
-extern void pad_update_connections(void);
-extern void fn_1_41A8(void);
-extern void fn_1_451E4(void);
-extern void fn_1_469BC(void);
+extern void pad_update(void);
+extern void event_exit(void);
+extern void load_update(void);
+extern void load_cancel_all(void);
 #include "rel/main_rel/heap.h"
 extern void reset_exec(void);
 void _epilog(void) {
     s16 i;
 
-    for (i = 0; i < sizeof(lbl_16_bss_154) / sizeof(lbl_16_bss_154[0]); i++) {
-        fn_1_8D168(&lbl_16_bss_154[i]);
+    for (i = 0; i < sizeof(profile_render_views) / sizeof(profile_render_views[0]); i++) {
+        render_view_free_image(&profile_render_views[i]);
     }
-    game_b_free_extra(1);
-    fn_1_48140(0x93);
-    fn_1_48140(0x89);
-    fn_1_48140(0x9a);
-    fn_1_48140(0x65);
-    fn_1_48140(0x6d);
-    fn_1_48140(0x80);
-    fn_1_48140(0x58);
-    fn_1_48140(0x69);
-    fn_1_48140(0x75);
-    fn_1_48140(0x64);
-    fn_1_48140(0x74);
-    fn_1_48140(0x63);
-    fn_1_48140(0x6c);
-    fn_1_48140(0x5a);
-    fn_1_48140(0x6e);
-    fn_1_48140(0x82);
-    fn_1_48140(0x6b);
-    fn_1_48140(0x79);
-    fn_1_48140(0x68);
-    fn_1_48140(0x6a);
-    fn_1_48140(0x59);
-    fn_1_48140(0x6f);
-    fn_1_48140(0x57);
-    fn_1_48140(0x72);
-    fn_1_48140(0x7e);
-    fn_1_48140(0x73);
-    fn_1_48140(0x71);
-    fn_1_48140(0x5b);
-    fn_1_48140(0x81);
-    fn_1_48140(0x62);
-    fn_1_48140(0x7a);
-    fn_1_48140(0x5d);
-    fn_1_48140(0x7c);
-    fn_1_48140(0x5c);
-    fn_1_48140(0x61);
-    fn_1_48140(0x60);
-    fn_1_48140(0x5e);
-    fn_1_48140(0x7f);
-    fn_1_48140(0x5f);
-    fn_1_48140(0x77);
-    fn_1_48140(0x70);
-    fn_1_48140(0x76);
-    fn_1_48140(0x78);
-    fn_1_48140(0x7d);
+    scene_models_free(1);
+    bitmap_free(0x93);
+    bitmap_free(0x89);
+    bitmap_free(0x9a);
+    bitmap_free(0x65);
+    bitmap_free(0x6d);
+    bitmap_free(0x80);
+    bitmap_free(0x58);
+    bitmap_free(0x69);
+    bitmap_free(0x75);
+    bitmap_free(0x64);
+    bitmap_free(0x74);
+    bitmap_free(0x63);
+    bitmap_free(0x6c);
+    bitmap_free(0x5a);
+    bitmap_free(0x6e);
+    bitmap_free(0x82);
+    bitmap_free(0x6b);
+    bitmap_free(0x79);
+    bitmap_free(0x68);
+    bitmap_free(0x6a);
+    bitmap_free(0x59);
+    bitmap_free(0x6f);
+    bitmap_free(0x57);
+    bitmap_free(0x72);
+    bitmap_free(0x7e);
+    bitmap_free(0x73);
+    bitmap_free(0x71);
+    bitmap_free(0x5b);
+    bitmap_free(0x81);
+    bitmap_free(0x62);
+    bitmap_free(0x7a);
+    bitmap_free(0x5d);
+    bitmap_free(0x7c);
+    bitmap_free(0x5c);
+    bitmap_free(0x61);
+    bitmap_free(0x60);
+    bitmap_free(0x5e);
+    bitmap_free(0x7f);
+    bitmap_free(0x5f);
+    bitmap_free(0x77);
+    bitmap_free(0x70);
+    bitmap_free(0x76);
+    bitmap_free(0x78);
+    bitmap_free(0x7d);
     sound_scene_end();
-    fn_1_435C(lbl_16_bss_14C);
-    fn_1_41A8();
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_41A8();
-    fn_1_46B4(__OSCurrHeap, lbl_16_bss_0,
+    event_set_manager(profile_calc_event_manager);
+    event_exit();
+    event_set_manager(profile_disp_event_manager);
+    event_exit();
+    alloc_free_to_heap(__OSCurrHeap, profile_light_buffer,
               "profile.c", VERSION_SELECT(218, 221, 215));
-    fn_1_469BC();
-    while (fn_1_467F4() != 0) {
-        fn_1_451E4();
-        pad_update_connections();
+    load_cancel_all();
+    while (load_is_busy() != 0) {
+        load_update();
+        pad_update();
         reset_exec();
         VIWaitForRetrace();
     }
@@ -4035,123 +4035,123 @@ void _epilog(void) {
 }
 
 #include "rel/profile/profile_modes.h"
-/* --- rel/profile/fn_16_910.c --- */
+/* --- rel/profile/profile_submode_init.c --- */
 
 
 
 
-void fn_16_910(void) {
-    s32 index = lbl_1_bss_962 - PROFILE_MODE_TOP;
-    lbl_1_bss_71688 = lbl_16_data_82C1C[index].update;
-    lbl_1_bss_7168C = lbl_16_data_82C1C[index].leave;
-    lbl_16_data_82C1C[index].enter();
+void profile_submode_init(void) {
+    s32 index = mode_current_submode - PROFILE_MODE_TOP;
+    rel_loader_submode_main = profile_submodes[index].update;
+    rel_loader_submode_exit = profile_submodes[index].exit;
+    profile_submodes[index].init();
 }
 
-/* --- rel/profile/fn_16_96C.c --- */
+/* --- rel/profile/profile_mode_main.c --- */
 
 
 
-void fn_16_96C(void) {
-    fn_16_AA8();
-    if (fn_16_A38() == 0 && fn_1_4C10() == 0) {
-        if ((lbl_1_bss_8B614.unk_4 & 0x80000000) != 0) {
-            lbl_1_bss_8B614.unk_4 &= ~0x80000000;
-            lbl_1_bss_968 = 1;
-        } else if ((lbl_1_bss_8B614.unk_4 & 0x40000000) != 0) {
-            lbl_1_bss_8B614.unk_4 &= ~0x40000000;
-            lbl_1_bss_968 = 8;
+void profile_mode_main(void) {
+    profile_update_anim();
+    if (profile_is_transition_running() == 0 && fade_is_active() == 0) {
+        if ((profile_state.flags & 0x80000000) != 0) {
+            profile_state.flags &= ~0x80000000;
+            mode_next = 1;
+        } else if ((profile_state.flags & 0x40000000) != 0) {
+            profile_state.flags &= ~0x40000000;
+            mode_next = 8;
         }
     }
 }
 
-/* --- rel/profile/fn_16_9EC.c --- */
+/* --- rel/profile/profile_mode_draw.c --- */
 
 #include "rel/profile/profile_shared.h"
-extern void timer_set_flag_da6(void);
-extern void fn_1_407C(void);
+extern void timer_set_main_events_done(void);
+extern void event_exec(void);
 
 
-void fn_16_9EC(void) {
-    fn_1_435C(lbl_16_bss_14C);
-    fn_1_407C();
-    timer_set_flag_da6();
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_407C();
+void profile_mode_draw(void) {
+    event_set_manager(profile_calc_event_manager);
+    event_exec();
+    timer_set_main_events_done();
+    event_set_manager(profile_disp_event_manager);
+    event_exec();
 }
 
-/* --- rel/profile/fn_16_A34.c --- */
+/* --- rel/profile/profile_init_noop.c --- */
 
-// fn_16_A34: empty in retail (single blr).
-void fn_16_A34(void) {
+// profile_init_noop: empty in retail (single blr).
+void profile_init_noop(void) {
 }
 
-/* --- rel/profile/fn_16_A38.c --- */
+/* --- rel/profile/profile_is_transition_running.c --- */
 
 
 
-s32 fn_16_A38(void) {
-    if (lbl_16_bss_21C == -1) {
-        fn_1_4C10();
+s32 profile_is_transition_running(void) {
+    if (profile_next_submode == -1) {
+        fade_is_active();
     }
-    if ((lbl_1_bss_8B614.unk_4C & 0x80000000) != 0 &&
-        (lbl_1_bss_8B614.unk_4C & 0x1) == 0 &&
-        (lbl_1_bss_8B614.unk_4 & 0x10000000) == 0) {
+    if ((profile_state.anim_flags & 0x80000000) != 0 &&
+        (profile_state.anim_flags & 0x1) == 0 &&
+        (profile_state.flags & 0x10000000) == 0) {
         return 1;
     }
-    if (fn_1_4C10()) {
+    if (fade_is_active()) {
         return 1;
     }
     return 0;
 }
 
-/* --- rel/profile/fn_16_AA8.c --- */
+/* --- rel/profile/profile_update_anim.c --- */
 
 
 
-void fn_16_AA8(void) {
-    if (!(lbl_1_bss_8B614.unk_4C & 0x80000000)) {
+void profile_update_anim(void) {
+    if (!(profile_state.anim_flags & 0x80000000)) {
         return;
     }
-    lbl_1_bss_8B614.unk_52 += lbl_1_bss_8B614.unk_50;
-    if (lbl_1_bss_8B614.unk_50 <= 0 || lbl_1_bss_8B614.unk_52 < lbl_1_bss_8B614.unk_54) {
-        if (lbl_1_bss_8B614.unk_50 >= 0) {
+    profile_state.anim_timer += profile_state.anim_step;
+    if (profile_state.anim_step <= 0 || profile_state.anim_timer < profile_state.anim_duration) {
+        if (profile_state.anim_step >= 0) {
             return;
         }
-        if (lbl_1_bss_8B614.unk_52 > lbl_1_bss_8B614.unk_54) {
+        if (profile_state.anim_timer > profile_state.anim_duration) {
             return;
         }
     }
-    lbl_1_bss_8B614.unk_4C = 0;
+    profile_state.anim_flags = 0;
 }
 
-/* --- rel/profile/fn_16_B10.c --- */
+/* --- rel/profile/profile_rob_preload_done_callback.c --- */
 
 
 
-void * fn_16_B10(void) {
-    lbl_1_bss_8B614.busy = 2;
-    return &lbl_1_bss_8B614;
+void * profile_rob_preload_done_callback(void) {
+    profile_state.rob_load_state = 2;
+    return &profile_state;
 }
 
 /* advances a pending mode change or screen transition; nonzero while one is still running */
 struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
-extern s32 fn_1_80CC4(s32,s32,s32,void *);
-extern void fn_1_12AB38(void *);
-extern void fn_1_80270(void *,void *);
+extern s32 car_load_from_archive(s32,s32,s32,void *);
+extern void archive_change_dir(void *);
+extern void car_load(void *,void *);
 
 /* loads machine index into its table entry and draws it once with its default parameters */
 static void profileLoadMachine(s16 index) {
     struct Params params;
 
-    lbl_16_bss_220[index].handle = (s16)fn_1_80CC4(index, 0, 0, &lbl_16_bss_220[index]);
-    fn_80008BEC(&params, 0, sizeof(params));
+    profile_machines[index].handle = (s16)car_load_from_archive(index, 0, 0, &profile_machines[index]);
+    mem_util_set(&params, 0, sizeof(params));
     params.b = index;
     params.c = 0;
     params.d = 15;
     params.a = index;
-    fn_1_12AB38(lbl_16_data_82D24);
-    fn_1_80270(&params, &lbl_16_bss_220[index]);
-    fn_1_12AB38(lbl_16_data_82D30);
+    archive_change_dir(profile_str_vehicle_dir);
+    car_load(&params, &profile_machines[index]);
+    archive_change_dir(profile_str_parent_dir);
 }
 
 /* lists the unlocked pilots in order, pilot 30 first */
@@ -4159,137 +4159,137 @@ static void profile_list_pilots(void) {
     s16 i;
     s16 count = 0;
 
-    if (fn_1_F7BE4(30)) {
-        lbl_16_bss_B060[count++] = 30;
+    if (game_progress_is_car_owned(30)) {
+        profile_pilot_list[count++] = 30;
     }
-    for (i = 0; i < sizeof(lbl_16_bss_B060) / sizeof(lbl_16_bss_B060[0]); i++) {
-        if (i != 30 && fn_1_F7BE4(i)) {
-            lbl_16_bss_B060[count++] = i;
+    for (i = 0; i < sizeof(profile_pilot_list) / sizeof(profile_pilot_list[0]); i++) {
+        if (i != 30 && game_progress_is_car_owned(i)) {
+            profile_pilot_list[count++] = i;
         }
     }
-    lbl_16_bss_B0B2 = count;
+    profile_pilot_count = count;
 }
 
-/* --- rel/profile/fn_16_B24.c --- */
+/* --- rel/profile/profile_menu_init.c --- */
 
 
 #include "game/sound_streams.h"
 extern void ProfileMenuDisp(void *context);
 extern void sound_bgm_play(void *h, u8 track);
-extern u32 lbl_16_bss_B0B4;
+extern u32 profile_cleared_u32;
 
-void fn_16_B24(void) {
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_4A00(1, 15, lbl_16_bss_150);
-    lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("ProfileMenuDisp", ProfileMenuDisp, NULL, 8);
-    lbl_16_bss_21C = -1;
+void profile_menu_init(void) {
+    event_set_manager(profile_disp_event_manager);
+    fade_begin(1, 15, profile_disp_event_manager);
+    profile_cleared_u32 = 0;
+    profile_disp_event_id = event_set("ProfileMenuDisp", ProfileMenuDisp, NULL, 8);
+    profile_next_submode = -1;
     profile_list_pilots();
-    if (lbl_1_bss_8B614.unk_C == -1) {
-        lbl_1_bss_8B614.unk_C = 6;
+    if (profile_state.car == -1) {
+        profile_state.car = 6;
     }
-    lbl_1_bss_8B614.unk_4C = 0;
-    lbl_1_bss_8B614.unk_4C |= 0x80000000;
-    lbl_1_bss_8B614.unk_4C |= 0x10000000;
-    lbl_1_bss_8B614.unk_50 = 1;
-    lbl_1_bss_8B614.unk_52 = 0;
-    lbl_1_bss_8B614.unk_54 = 15;
-    lbl_1_bss_8B614.unk_30 = 0;
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 32);
+    profile_state.anim_flags = 0;
+    profile_state.anim_flags |= 0x80000000;
+    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_step = 1;
+    profile_state.anim_timer = 0;
+    profile_state.anim_duration = 15;
+    profile_state.color = 0;
+    sound_bgm_play(sound_streams->bgm, 32);
 }
 
-/* --- rel/profile/fn_16_CAC.c --- */
+/* --- rel/profile/profile_menu_main.c --- */
 
 
 
-void fn_16_CAC(void) {
-    s16 temp_r3;
+void profile_menu_main(void) {
+    s16 result;
 
-    if (!fn_16_A38()) {
-        if (lbl_16_bss_21C != -1) {
-            lbl_1_bss_96A = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1;
+    if (!profile_is_transition_running()) {
+        if (profile_next_submode != -1) {
+            mode_next_submode = profile_next_submode;
+            profile_next_submode = -1;
             return;
         }
-        temp_r3 = fn_16_E20();
-        if (temp_r3 != 0) {
-            fn_1_4A00(0, 0xF, lbl_16_bss_150);
-            lbl_16_bss_B0B4 = 0;
+        result = profile_update_menu();
+        if (result != 0) {
+            fade_begin(0, 0xF, profile_disp_event_manager);
+            profile_cleared_u32 = 0;
         }
-        if (temp_r3 == -1) {
-            lbl_1_bss_8B614.unk_4 |= 0x80000000;
+        if (result == -1) {
+            profile_state.flags |= 0x80000000;
         }
-        if (temp_r3 == 1) {
-            lbl_16_bss_21C = PROFILE_MODE_DRIVER;
+        if (result == 1) {
+            profile_next_submode = PROFILE_MODE_DRIVER;
         }
     }
 }
 
-/* --- rel/profile/fn_16_DC8.c --- */
+/* --- rel/profile/profile_menu_exit.c --- */
 
 
 
 
-void fn_16_DC8(void) {
-    if (lbl_16_data_82B00 != -1) {
-        fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+void profile_menu_exit(void) {
+    if (profile_disp_event_id != -1) {
+        event_set_manager(profile_disp_event_manager);
+        event_remove(profile_disp_event_id);
+        profile_disp_event_id = -1;
     }
 }
 
-/* --- rel/profile/fn_16_E20.c --- */
+/* --- rel/profile/profile_update_menu.c --- */
 #include "game/pad.h"
 
-s16 fn_16_E20(void) {
+s16 profile_update_menu(void) {
     s16 idx;
     s16 v;
     s16 i;
     s16 found;
     s32 t;
 
-    idx = lbl_1_bss_8B614.unk_8;
+    idx = profile_state.port;
     v = 0;
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.buttons, 0) || PAD_BIT(pad_buttons[idx].repeat.analog, 0)) {
         v = -1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.buttons, 1) || PAD_BIT(pad_buttons[idx].repeat.analog, 1)) {
         v++;
     }
     if (v != 0) {
         sound_se_play(0xA9010000);
         if (v < 0) {
-            lbl_1_bss_8B614.unk_4C = 0;
-            lbl_1_bss_8B614.unk_4C |= 0x80000000;
-            lbl_1_bss_8B614.unk_50 = v;
-            lbl_1_bss_8B614.unk_4C |= 0x20000001;
-            lbl_1_bss_8B614.unk_52 = 0;
-            lbl_1_bss_8B614.unk_54 = v * 5;
+            profile_state.anim_flags = 0;
+            profile_state.anim_flags |= 0x80000000;
+            profile_state.anim_step = v;
+            profile_state.anim_flags |= 0x20000001;
+            profile_state.anim_timer = 0;
+            profile_state.anim_duration = v * 5;
         } else {
-            lbl_1_bss_8B614.unk_4C = 0;
-            lbl_1_bss_8B614.unk_4C |= 0x80000000;
-            lbl_1_bss_8B614.unk_50 = v;
-            lbl_1_bss_8B614.unk_4C |= 0x40000001;
-            lbl_1_bss_8B614.unk_52 = 0;
-            lbl_1_bss_8B614.unk_54 = v * 5;
+            profile_state.anim_flags = 0;
+            profile_state.anim_flags |= 0x80000000;
+            profile_state.anim_step = v;
+            profile_state.anim_flags |= 0x40000001;
+            profile_state.anim_timer = 0;
+            profile_state.anim_duration = v * 5;
         }
         for (i = 0; i < 41; i++) {
-            if (lbl_16_bss_B060[i] == lbl_1_bss_8B614.unk_C) {
+            if (profile_pilot_list[i] == profile_state.car) {
                 found = i;
                 break;
             }
         }
         do {
             t = found + v;
-            found = (t > (lbl_16_bss_B0B2 - 1)) ? 0 : ((t < 0) ? (lbl_16_bss_B0B2 - 1) : t);
-        } while (fn_1_F7BE4(lbl_16_bss_B060[found]) == 0);
-        lbl_1_bss_8B614.unk_C = lbl_16_bss_B060[found];
+            found = (t > (profile_pilot_count - 1)) ? 0 : ((t < 0) ? (profile_pilot_count - 1) : t);
+        } while (game_progress_is_car_owned(profile_pilot_list[found]) == 0);
+        profile_state.car = profile_pilot_list[found];
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
         sound_se_play(0xA9010200);
         return -1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 8)) {
         sound_se_play(0xA9010100);
         return 1;
     }
@@ -4304,34 +4304,34 @@ s16 fn_16_E20(void) {
 
 
 
-extern s16 lbl_16_bss_860B8[4];
+extern s16 profile_bio_line_count[4];
 extern void DriverProfileDisp(void *context);
 #if VERSION == VERSION_JPN
-extern u8 *fn_1_4D784(s32, s32, s32, u8 *, const char *, ...);
+extern u8 *font_wrap_text(s32, s32, s32, u8 *, const char *, ...);
 #else
-extern u8 *fn_1_4D784(s32, s32, s32, s32, u8 *, const char *, ...);
+extern u8 *font_wrap_text(s32, s32, s32, s32, u8 *, const char *, ...);
 #endif
-extern s16 fn_1_12CB04(s16);
-extern s32 fn_1_46838(u32);
-extern s16 fn_1_12C930(s16);
-extern u8 *fn_1_12D254(s32, s32);
-extern s16 fn_1_12CCB0(s16, s16);
-extern u32 fn_1_46B44(uintptr_t, uintptr_t);
-extern s32 fn_1_80CC4(s32, s32, s32, void *);
-extern void fn_1_12AB38(void *);
-extern void fn_1_80270(void *, void *);
-extern void fn_800713E0(void *, void *);
-extern void fn_1_8019C(void *);
-extern void fn_1_A1964(u8 arg);
+extern s16 sels_get_partner_num(s16);
+extern s32 load_cancel(u32);
+extern s16 sels_get_car_chara_id(s16);
+extern u8 *sels_get_rob_arc_path(s32, s32);
+extern s16 sels_get_partner_chara_id(s16, s16);
+extern u32 load_queue_call(uintptr_t, uintptr_t);
+extern s32 car_load_from_archive(s32, s32, s32, void *);
+extern void archive_change_dir(void *);
+extern void car_load(void *, void *);
+extern void av_load_init_archive_textures(void *, void *);
+extern void car_init_common_textures(void *);
+extern void sound_play_pilot_theme(u8 pilot);
 
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
    STRIPPED-FUNCTION STAND-IN, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
    (screen centre), 0.001, 0.01, 0.5, 480, 2.0 and the unsigned int-to-float bias. Nothing in retail reads them
-   except 0.5 (fn_16_1038). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
+   except 0.5 (profile_driver_init). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
    original was a static helper copied into each file; no module kept its code. Retail has no copy; the link
    strips this one (strip_allow.txt). */
-static void profile_layout_rodata_4(f32 *o, u32 *w, u32 u) {
+static void profile_layout_rodata_screen(f32 *o, u32 *w, u32 u) {
     static const u32 zero[1] = { 0 };
     w[0] = zero[0];
     o[0] = 320.0f;
@@ -4348,145 +4348,145 @@ static void profile_layout_rodata_4(f32 *o, u32 *w, u32 u) {
 
 /* camera of the pilot page */
 static void profileSetPilotView(void) {
-    lbl_1_bss_8B614.unk_10 = 0.5f;
-    lbl_1_bss_8B614.unk_14 = -4.5f;
-    lbl_1_bss_8B614.unk_18 = -17.5f;
-    lbl_1_bss_8B614.unk_1C = 0.5f;
-    lbl_1_bss_8B614.unk_20 = 0.0f;
-    lbl_1_bss_8B614.unk_24 = 0.0f;
-    lbl_1_bss_8B614.unk_28 = 330;
-    lbl_1_bss_8B614.unk_2A = 330;
-    lbl_1_bss_8B614.unk_34 = 0.0f;
-    lbl_1_bss_8B614.unk_38 = 0.5f;
-    lbl_1_bss_8B614.unk_3C = -2.9f;
-    lbl_1_bss_8B614.unk_40 = 0.0f;
-    lbl_1_bss_8B614.unk_44 = 0.5f;
-    lbl_1_bss_8B614.unk_48 = 0.0f;
-    lbl_16_bss_154[1].fov_y = 30.0f;
+    profile_state.eye_x = 0.5f;
+    profile_state.eye_y = -4.5f;
+    profile_state.eye_z = -17.5f;
+    profile_state.target_x = 0.5f;
+    profile_state.target_y = 0.0f;
+    profile_state.target_z = 0.0f;
+    profile_state.rot_x = 330;
+    profile_state.rot_y = 330;
+    profile_state.pilot_eye_x = 0.0f;
+    profile_state.pilot_eye_y = 0.5f;
+    profile_state.pilot_eye_z = -2.9f;
+    profile_state.pilot_target_x = 0.0f;
+    profile_state.pilot_target_y = 0.5f;
+    profile_state.pilot_target_z = 0.0f;
+    profile_render_views[1].fov_y = 30.0f;
 }
 
 /* camera of the machine page */
 static void profileSetMachineView(void) {
-    lbl_1_bss_8B614.unk_10 = 0.0f;
-    lbl_1_bss_8B614.unk_14 = 0.87843137f;
-    lbl_1_bss_8B614.unk_18 = -11.0f;
-    lbl_1_bss_8B614.unk_1C = 0.0f;
-    lbl_1_bss_8B614.unk_20 = 0.87843137f;
-    lbl_1_bss_8B614.unk_24 = 0.0f;
-    lbl_1_bss_8B614.unk_28 = 330;
-    lbl_1_bss_8B614.unk_2A = 330;
+    profile_state.eye_x = 0.0f;
+    profile_state.eye_y = 0.87843137f;
+    profile_state.eye_z = -11.0f;
+    profile_state.target_x = 0.0f;
+    profile_state.target_y = 0.87843137f;
+    profile_state.target_z = 0.0f;
+    profile_state.rot_x = 330;
+    profile_state.rot_y = 330;
 }
 
-/* Ending-movie path setup. Defined ahead of fn_16_1038 in the original: its three string
- * literals precede "DriverProfileDisp" in retail .data, and fn_16_14D4 inlines it. */
+/* Ending-movie path setup. Defined ahead of profile_driver_init in the original: its three string
+ * literals precede "DriverProfileDisp" in retail .data, and profile_driver_main inlines it. */
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
-static void profile_ending_movie(struct ProfileState *state) {
-    sprintf(lbl_1_bss_198[0], "BMP%02d_0300", NEXT_INDEX(state->unk_C));
-    sprintf(lbl_1_bss_198[1], "movie/ending/%s", lbl_1_data_370[NEXT_INDEX(state->unk_C)]);
-    strcpy(lbl_1_bss_198[2], "end");
-    lbl_1_bss_58.language = lbl_801A66B4;
-    lbl_1_bss_58.furigana = 1;
-    lbl_1_bss_58.background = 0;
-    lbl_1_bss_58.width = 640;
-    lbl_1_bss_58.height = 336;
-    lbl_1_bss_58.skip_mask = 7;
-    lbl_1_bss_58.kind = 0;
-    lbl_1_bss_58.x = 0;
-    lbl_1_bss_58.y = 0;
-    lbl_1_bss_58.scale_x = 1.0f;
-    lbl_1_bss_58.scale_y = 1.0f;
-    lbl_1_bss_58.logo = 0;
-    lbl_1_bss_58.pad_port = -1;
-    lbl_1_bss_58.volume = -1;
-    lbl_1_bss_58.skipped = 0;
-    lbl_1_bss_58.width = 320;
-    lbl_1_bss_58.height = 240;
-    lbl_1_bss_58.skip_mask = 2;
-    lbl_1_bss_58.background = 1;
+static void profile_setup_ending_movie(struct ProfileState *state) {
+    sprintf(movie_script_commands[0], "BMP%02d_0300", NEXT_INDEX(state->car));
+    sprintf(movie_script_commands[1], "movie/ending/%s", movie_ending_codes[NEXT_INDEX(state->car)]);
+    strcpy(movie_script_commands[2], "end");
+    movie_display.language = main_language;
+    movie_display.furigana = 1;
+    movie_display.background = 0;
+    movie_display.width = 640;
+    movie_display.height = 336;
+    movie_display.skip_mask = 7;
+    movie_display.kind = 0;
+    movie_display.x = 0;
+    movie_display.y = 0;
+    movie_display.scale_x = 1.0f;
+    movie_display.scale_y = 1.0f;
+    movie_display.logo = 0;
+    movie_display.pad_port = -1;
+    movie_display.volume = -1;
+    movie_display.skipped = 0;
+    movie_display.width = 320;
+    movie_display.height = 240;
+    movie_display.skip_mask = 2;
+    movie_display.background = 1;
 }
 
-/* frees the last pilot's portrait and machine pictures and starts loading those of pilot index */
-static inline void profileLoadPictures(s16 index) {
+/* cancels the queued loads and queues the rob archives of pilot index and the partners */
+static inline void profile_preload_robs(s16 index) {
     s16 count;
     s16 i;
     s16 j;
 
-    count = fn_1_12CB04(index);
-    if (lbl_1_bss_8B614.pilot.id != -1) {
-        fn_1_46838(lbl_1_bss_8B614.pilot.id);
+    count = sels_get_partner_num(index);
+    if (profile_state.pilot.load_index != -1) {
+        load_cancel(profile_state.pilot.load_index);
     }
     for (i = 0; i < 2; i++) {
-        if (lbl_1_bss_8B614.partners[i].id != -1) {
-            fn_1_46838(lbl_1_bss_8B614.partners[i].id);
+        if (profile_state.partners[i].load_index != -1) {
+            load_cancel(profile_state.partners[i].load_index);
         }
     }
-    if (lbl_1_bss_8B614.cursor != -1) {
-        fn_1_46838(lbl_1_bss_8B614.cursor);
+    if (profile_state.load_call_index != -1) {
+        load_cancel(profile_state.load_call_index);
     }
-    lbl_1_bss_8B614.busy = 0;
-    lbl_1_bss_8B614.pilot.id = fn_1_465D0(lbl_1_bss_8B614.pilot.handle = fn_1_12D254(fn_1_12C930(index), lbl_1_bss_8B614.unk_5Cs), 1);
+    profile_state.rob_load_state = 0;
+    profile_state.pilot.load_index = load_queue_file(profile_state.pilot.arc_path = sels_get_rob_arc_path(sels_get_car_chara_id(index), profile_state.rob_lod_mask_signed), 1);
     for (j = 0; j < count; j++) {
-        lbl_1_bss_8B614.partners[j].handle = fn_1_12D254(fn_1_12CCB0(index, j), lbl_1_bss_8B614.unk_5Cs);
-        lbl_1_bss_8B614.partners[j].id = fn_1_465D0(lbl_1_bss_8B614.partners[j].handle, 1);
+        profile_state.partners[j].arc_path = sels_get_rob_arc_path(sels_get_partner_chara_id(index, j), profile_state.rob_lod_mask_signed);
+        profile_state.partners[j].load_index = load_queue_file(profile_state.partners[j].arc_path, 1);
     }
-    lbl_1_bss_8B614.busy = 1;
-    lbl_1_bss_8B614.cursor = fn_1_46B44(lbl_1_bss_8B614.unk_64u, lbl_1_bss_8B614.unk_68);
+    profile_state.rob_load_state = 1;
+    profile_state.load_call_index = load_queue_call(profile_state.rob_preload_callback_address, profile_state.rob_preload_callback_arg);
 }
 
-void fn_16_1038(void) {
+void profile_driver_init(void) {
     char buf[2048];
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(2);
-    fn_1_4955C(0.625f, 0.625f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_style(2);
+    font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_JPN
     /* language 5 is Japanese; this release has no word wrap argument */
-    if (lbl_1_bss_8B614.unk_A == 5) {
-        fn_1_4D784(0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+    if (profile_state.language == 5) {
+        font_wrap_text(0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     } else {
-        fn_1_4D784(1, 0, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        font_wrap_text(1, 0, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     }
 #else
-    switch (lbl_1_bss_8B614.unk_A) {
+    switch (profile_state.language) {
     case 0:
 #if VERSION == VERSION_PAL
     default:
 #endif
-        fn_1_49590(0.5f);
+        font_set_space_scale(0.5f);
         break;
     case 5:
         break;
     }
-    if (lbl_1_bss_8B614.unk_A == 5) {
-        fn_1_4D784(0, 0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+    if (profile_state.language == 5) {
+        font_wrap_text(0, 0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     } else {
-        fn_1_4D784(1, 0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        font_wrap_text(1, 0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     }
 #endif
-    strcpy(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A], buf);
-    lbl_1_bss_8B614.unk_E = 0;
-    lbl_16_bss_860B8[0] = fn_1_4B16C(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A]);
-    profileLoadPictures(lbl_1_bss_8B614.unk_C);
+    strcpy(profile_bio_buffer.biographies[profile_state.car][profile_state.language], buf);
+    profile_state.bio_scroll_line = 0;
+    profile_bio_line_count[0] = font_get_line_count(profile_bio_buffer.biographies[profile_state.car][profile_state.language]);
+    profile_preload_robs(profile_state.car);
 
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_4A00(1, 15, lbl_16_bss_150);
-    lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("DriverProfileDisp", DriverProfileDisp, NULL, 8);
-    lbl_16_bss_21C = -1;
-    profileLoadMachine(lbl_1_bss_8B614.unk_C);
-    fn_800713E0(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0], lbl_16_bss_220[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
-    fn_1_8019C(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0]);
-    fn_1_47F74(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
+    event_set_manager(profile_disp_event_manager);
+    fade_begin(1, 15, profile_disp_event_manager);
+    profile_cleared_u32 = 0;
+    profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
+    profile_next_submode = -1;
+    profileLoadMachine(profile_state.car);
+    av_load_init_archive_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0], profile_machines[profile_state.car].items[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0]);
+    bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
-    lbl_1_bss_8B614.unk_4C = 0;
-    lbl_1_bss_8B614.unk_4C |= 0x80000000;
-    lbl_1_bss_8B614.unk_4C |= 0x10000000;
-    lbl_1_bss_8B614.unk_50 = 1;
-    lbl_1_bss_8B614.unk_52 = 0;
-    lbl_1_bss_8B614.unk_54 = 15;
-    if (lbl_1_bss_966 != PROFILE_MODE_MACHINE) {
-        fn_1_A1964((u8)lbl_1_bss_8B614.unk_C);
+    profile_state.anim_flags = 0;
+    profile_state.anim_flags |= 0x80000000;
+    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_step = 1;
+    profile_state.anim_timer = 0;
+    profile_state.anim_duration = 15;
+    if (mode_prev_submode != PROFILE_MODE_MACHINE) {
+        sound_play_pilot_theme((u8)profile_state.car);
     }
 }
 
@@ -4501,76 +4501,76 @@ void fn_16_1038(void) {
 
 
 
-extern s16 fn_16_1A24(void);
-extern s16 fn_1_12C930(s16);
-extern int game_b_strtable_find(StringTable *, const char *);
-extern s16 fn_1_12CCB0(s16, s16);
-extern s16 fn_1_12CB04(s16);
+extern s16 profile_update_driver(void);
+extern s16 sels_get_car_chara_id(s16);
+extern int strtable_find(StringTable *, const char *);
+extern s16 sels_get_partner_chara_id(s16, s16);
+extern s16 sels_get_partner_num(s16);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 
 
-static inline void profile_start_cars(s16 index, struct ProfileState *s2, int name) {
+static inline void profile_load_partner_robs(s16 index, struct ProfileState *state, int name) {
     s16 i;
 
-    for (i = 0; i < fn_1_12CB04(index); i++) {
-        fn_1_8F198(&lbl_1_bss_8B614.partners[i].rob, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
-        fn_1_933D8(&lbl_1_bss_8B614.partners[i].rob, &lbl_1_bss_8B614.partners[i].rob.slots[ROB_BODY], name);
-        fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, (TaskCallback)RobExec, &lbl_1_bss_8B614.partners[i].rob, 8);
+    for (i = 0; i < sels_get_partner_num(index); i++) {
+        rob_load(&profile_state.partners[i].rob, sels_get_partner_chara_id(index, i), state->rob_lod_mask, state->rob_color_mask);
+        rob_set_motion(&profile_state.partners[i].rob, &profile_state.partners[i].rob.slots[ROB_BODY], name);
+        event_set_manager(profile_calc_event_manager);
+        profile_partner_rob_events[i] = event_set(profile_str_rob_exec, (TaskCallback)RobExec, &profile_state.partners[i].rob, 8);
     }
 }
 
-void fn_16_14D4(void) {
+void profile_driver_main(void) {
     s16 index;
     s32 name;
     s16 res;
 
-    index = lbl_1_bss_8B614.unk_C;
-    if (lbl_1_bss_8B614.busy == 2 && lbl_801A66C0 >= 120) {
-        s32 t = fn_1_12C930(index);
+    index = profile_state.car;
+    if (profile_state.rob_load_state == 2 && game_mode_frame_count >= 120) {
+        s32 t = sels_get_car_chara_id(index);
         Rob *rob;
-        rob = &lbl_1_bss_8B614.pilot.rob;
-        fn_1_8F198(rob, t, lbl_1_bss_8B614.unk_5C, lbl_1_bss_8B614.unk_60);
-        name = game_b_strtable_find(&lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY].skeleton->motions->names, lbl_16_data_82B34[0]);
-        fn_1_933D8(rob, &lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY], name);
-        fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, (TaskCallback)RobExec, rob, 8);
-        profile_start_cars(index, &lbl_1_bss_8B614, name);
-        lbl_1_bss_8B614.busy = 4;
-        lbl_1_bss_8B614.unk_4C = 0;
-        lbl_1_bss_8B614.unk_4C |= 0x80000000;
-        lbl_1_bss_8B614.unk_4C |= 0x04000001;
-        lbl_1_bss_8B614.unk_50 = 1;
-        lbl_1_bss_8B614.unk_52 = 0;
-        lbl_1_bss_8B614.unk_54 = 120;
+        rob = &profile_state.pilot.rob;
+        rob_load(rob, t, profile_state.rob_lod_mask, profile_state.rob_color_mask);
+        name = strtable_find(&profile_state.pilot.rob.slots[ROB_BODY].skeleton->motions->names, profile_motion_names[0]);
+        rob_set_motion(rob, &profile_state.pilot.rob.slots[ROB_BODY], name);
+        event_set_manager(profile_calc_event_manager);
+        profile_driver_rob_event = event_set(profile_str_rob_exec, (TaskCallback)RobExec, rob, 8);
+        profile_load_partner_robs(index, &profile_state, name);
+        profile_state.rob_load_state = 4;
+        profile_state.anim_flags = 0;
+        profile_state.anim_flags |= 0x80000000;
+        profile_state.anim_flags |= 0x04000001;
+        profile_state.anim_step = 1;
+        profile_state.anim_timer = 0;
+        profile_state.anim_duration = 120;
     }
-    if (fn_16_A38()) {
+    if (profile_is_transition_running()) {
         return;
     }
-    if (lbl_16_bss_21C != -1) {
-        lbl_1_bss_96A = lbl_16_bss_21C;
-        lbl_16_bss_21C = -1;
+    if (profile_next_submode != -1) {
+        mode_next_submode = profile_next_submode;
+        profile_next_submode = -1;
         return;
     }
-    res = fn_16_1A24();
+    res = profile_update_driver();
     if (res != 0) {
-        fn_1_4A00(0, 15, lbl_16_bss_150);
-        lbl_1_bss_8B614.unk_4C = 0;
-        lbl_1_bss_8B614.unk_4C |= 0x80000000;
-        lbl_16_bss_B0B4 = 0;
-        lbl_1_bss_8B614.unk_4C |= 0x08000000;
-        lbl_1_bss_8B614.unk_50 = 1;
-        lbl_1_bss_8B614.unk_52 = 0;
-        lbl_1_bss_8B614.unk_54 = 15;
+        fade_begin(0, 15, profile_disp_event_manager);
+        profile_state.anim_flags = 0;
+        profile_state.anim_flags |= 0x80000000;
+        profile_cleared_u32 = 0;
+        profile_state.anim_flags |= 0x08000000;
+        profile_state.anim_step = 1;
+        profile_state.anim_timer = 0;
+        profile_state.anim_duration = 15;
     }
     if (res == -1) {
-        lbl_16_bss_21C = PROFILE_MODE_MENU;
+        profile_next_submode = PROFILE_MODE_MENU;
     }
     if (res == 1) {
-        lbl_16_bss_21C = PROFILE_MODE_MACHINE;
+        profile_next_submode = PROFILE_MODE_MACHINE;
     } else if (res == 2) {
-        profile_ending_movie(&lbl_1_bss_8B614);
-        lbl_1_bss_8B614.unk_4 |= 0x40000000;
+        profile_setup_ending_movie(&profile_state);
+        profile_state.flags |= 0x40000000;
     }
 }
 
@@ -4580,19 +4580,19 @@ void fn_16_14D4(void) {
 
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_modes.h"
-void fn_16_18CC(void);
-s16 fn_16_1A24(void);
-void fn_16_1D18(void);
-void fn_16_1F1C(void);
-void fn_16_2054(void);
-s16 fn_16_20F4(void);
-void fn_16_2328(void);
-void fn_16_23A8(void);
-void fn_16_24A4(void);
-s16 fn_16_24FC(void);
-void fn_16_2528(void);
+void profile_driver_exit(void);
+s16 profile_update_driver(void);
+void profile_machine_init(void);
+void profile_machine_main(void);
+void profile_machine_exit(void);
+s16 profile_update_machine(void);
+void profile_movie_init(void);
+void profile_movie_main(void);
+void profile_movie_exit(void);
+s16 profile_update_movie(void);
+void profile_set_scissor(void);
 
-/* --- rel/profile/fn_16_18CC.c --- */
+/* --- rel/profile/profile_driver_exit.c --- */
 
 
 
@@ -4601,53 +4601,53 @@ void fn_16_2528(void);
 
 #include "rel/profile/profile_shared.h"
 
-extern s16 fn_1_12CB04(s16);
-extern void fn_1_80F1C(s32, void *);
+extern s16 sels_get_partner_num(s16);
+extern void car_free_with_archive(s32, void *);
 
-/* frees the car models profile_start_cars loaded and removes their display tasks */
-static inline void profile_stop_cars(s16 idx) {
+/* frees the robs of the pilot and the partners and removes their display tasks */
+static inline void profile_free_robs(s16 idx) {
     s16 i;
 
-    if (lbl_1_bss_8B614.busy == 4) {
-        fn_1_8F494(&lbl_1_bss_8B614.pilot.rob);
-        if (lbl_16_data_82B04 != -1) {
-            fn_1_435C(lbl_16_bss_14C);
-            fn_1_426C(lbl_16_data_82B04);
-            lbl_16_data_82B04 = -1;
+    if (profile_state.rob_load_state == 4) {
+        rob_free(&profile_state.pilot.rob);
+        if (profile_driver_rob_event != -1) {
+            event_set_manager(profile_calc_event_manager);
+            event_remove(profile_driver_rob_event);
+            profile_driver_rob_event = -1;
         }
-        for (i = 0; i < fn_1_12CB04(idx); i++) {
-            fn_1_8F494(&lbl_1_bss_8B614.partners[i].rob);
-            if (lbl_16_data_82B08[i] != -1) {
-                fn_1_435C(lbl_16_bss_14C);
-                fn_1_426C(lbl_16_data_82B08[i]);
-                lbl_16_data_82B08[i] = -1;
+        for (i = 0; i < sels_get_partner_num(idx); i++) {
+            rob_free(&profile_state.partners[i].rob);
+            if (profile_partner_rob_events[i] != -1) {
+                event_set_manager(profile_calc_event_manager);
+                event_remove(profile_partner_rob_events[i]);
+                profile_partner_rob_events[i] = -1;
             }
         }
-        lbl_1_bss_8B614.busy = 0;
+        profile_state.rob_load_state = 0;
     }
 }
 
-void fn_16_18CC(void) {
+void profile_driver_exit(void) {
     ProfileMachine *e;
 
-    if (lbl_16_data_82B00 != -1) {
-        fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+    if (profile_disp_event_id != -1) {
+        event_set_manager(profile_disp_event_manager);
+        event_remove(profile_disp_event_id);
+        profile_disp_event_id = -1;
     }
-    profile_stop_cars(lbl_1_bss_8B614.unk_C);
-    fn_1_48140(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
-    e = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
-    fn_1_80F1C((s16)e->handle, e);
+    profile_free_robs(profile_state.car);
+    bitmap_free(profile_car_bitmap_ids[profile_state.car]);
+    e = &profile_machines[profile_state.car];
+    car_free_with_archive((s16)e->handle, e);
 }
 
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
-extern int game_b_strtable_find(StringTable *, const char *);
-extern s16 lbl_16_bss_860B8[4];
-extern s32 fn_1_FA1A8(u32);
-extern char *lbl_16_data_82B34[8];
-s16 fn_16_1A24(void) {
+extern int strtable_find(StringTable *, const char *);
+extern s16 profile_bio_line_count[4];
+extern s32 game_progress_is_ending_movie_unlocked(u32);
+extern char *profile_motion_names[8];
+s16 profile_update_driver(void) {
     s16 idx;
     s16 dir;
     s32 sel;
@@ -4657,72 +4657,72 @@ s16 fn_16_1A24(void) {
     s32 name;
     Rob *rob;
 
-    idx = lbl_1_bss_8B614.unk_8;
+    idx = profile_state.port;
     dir = 0;
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
         sound_se_play(0xA9010200);
         return -1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 10)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 10)) {
         sound_se_play(0xA9010100);
         return 1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 11) && fn_1_FA1A8(lbl_1_bss_8B614.unk_C) == 1) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 11) && game_progress_is_ending_movie_unlocked(profile_state.car) == 1) {
         sound_se_play(0xA9010100);
         return 2;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 8)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
         dir = 1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
         dir--;
     }
-    sel = lbl_1_bss_8B614.unk_30 + dir;
-    lbl_1_bss_8B614.unk_30 = (sel > 3) ? 0 : ((sel < 0) ? 3 : sel);
+    sel = profile_state.color + dir;
+    profile_state.color = (sel > 3) ? 0 : ((sel < 0) ? 3 : sel);
     if (dir != 0) {
         sound_se_play(0xA9010000);
     }
-    max = lbl_16_bss_860B8[0] - 10;
-    prev = lbl_1_bss_8B614.unk_E;
+    max = profile_bio_line_count[0] - 10;
+    prev = profile_state.bio_scroll_line;
     if (max > 0) {
         dir = 0;
-        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.buttons, 2) || PAD_BIT(pad_buttons[idx].repeat.analog, 2)) {
             dir = 1;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.buttons, 3) || PAD_BIT(pad_buttons[idx].repeat.analog, 3)) {
             dir--;
         }
-        sel = lbl_1_bss_8B614.unk_E + dir;
+        sel = profile_state.bio_scroll_line + dir;
         if (sel < 0) {
             sel = 0;
         } else if (sel > max) {
             sel = max;
         }
-        lbl_1_bss_8B614.unk_E = sel;
+        profile_state.bio_scroll_line = sel;
     } else {
-        lbl_1_bss_8B614.unk_E = 0;
+        profile_state.bio_scroll_line = 0;
     }
-    if (prev != lbl_1_bss_8B614.unk_E) {
-        if ((lbl_1_bss_8B614.unk_4C & 0x80000000) == 0) {
-            lbl_1_bss_8B614.unk_50 = dir;
-            lbl_1_bss_8B614.unk_4C = 0;
-            lbl_1_bss_8B614.unk_4C |= 0x80000000;
-            lbl_1_bss_8B614.unk_4C |= 0x02000001;
-            lbl_1_bss_8B614.unk_52 = 0;
-            lbl_1_bss_8B614.unk_54 = dir * 5;
+    if (prev != profile_state.bio_scroll_line) {
+        if ((profile_state.anim_flags & 0x80000000) == 0) {
+            profile_state.anim_step = dir;
+            profile_state.anim_flags = 0;
+            profile_state.anim_flags |= 0x80000000;
+            profile_state.anim_flags |= 0x02000001;
+            profile_state.anim_timer = 0;
+            profile_state.anim_duration = dir * 5;
         }
         sound_se_play(0xA9010000);
     }
-    if (lbl_1_bss_8B614.busy == 4) {
-        rob = &lbl_1_bss_8B614.pilot.rob;
-        if (fn_1_95120(&rob->slots[ROB_BODY]) != 0) {
-            name = game_b_strtable_find(&rob->slots[ROB_BODY].skeleton->motions->names, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
-            fn_1_933D8(rob, &rob->slots[ROB_BODY], name);
-            for (i = 0; i < fn_1_12CB04(lbl_1_bss_8B614.unk_C); i++) {
-                fn_1_933D8(&lbl_1_bss_8B614.partners[i].rob, &lbl_1_bss_8B614.partners[i].rob.slots[ROB_BODY], name);
+    if (profile_state.rob_load_state == 4) {
+        rob = &profile_state.pilot.rob;
+        if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) != 0) {
+            name = strtable_find(&rob->slots[ROB_BODY].skeleton->motions->names, profile_motion_names[profile_state.motion]);
+            rob_set_motion(rob, &rob->slots[ROB_BODY], name);
+            for (i = 0; i < sels_get_partner_num(profile_state.car); i++) {
+                rob_set_motion(&profile_state.partners[i].rob, &profile_state.partners[i].rob.slots[ROB_BODY], name);
             }
-            lbl_1_bss_8B614.unk_0++;
-            lbl_1_bss_8B614.unk_0 &= 7;
+            profile_state.motion++;
+            profile_state.motion &= 7;
         }
     }
     return 0;
@@ -4730,85 +4730,85 @@ s16 fn_16_1A24(void) {
 
 #include "rel/profile/profile_modes.h"
 
-/* --- rel/profile/fn_16_1D18.c --- */
-extern u32 lbl_16_bss_B0B4;
-extern s32 lbl_16_bss_21C;
+/* --- rel/profile/profile_machine_init.c --- */
+extern u32 profile_cleared_u32;
+extern s32 profile_next_submode;
 extern void MachineProfileDisp(void *context);
-extern s32 fn_1_80CC4(s32,s32,s32,void *);
-extern void fn_1_12AB38(void *);
-extern void fn_1_80270(void *,void *);
-extern void fn_800713E0(void *, void *);
-extern void fn_1_8019C(void *);
+extern s32 car_load_from_archive(s32,s32,s32,void *);
+extern void archive_change_dir(void *);
+extern void car_load(void *,void *);
+extern void av_load_init_archive_textures(void *, void *);
+extern void car_init_common_textures(void *);
 
-void fn_16_1D18(void) {
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_4A00(1, 15, lbl_16_bss_150);
-    lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", MachineProfileDisp, NULL, 8);
-    lbl_16_bss_21C = -1;
+void profile_machine_init(void) {
+    event_set_manager(profile_disp_event_manager);
+    fade_begin(1, 15, profile_disp_event_manager);
+    profile_cleared_u32 = 0;
+    profile_disp_event_id = event_set("MachineProfileDisp", MachineProfileDisp, NULL, 8);
+    profile_next_submode = -1;
     profileSetMachineView();
-    profileLoadMachine(lbl_1_bss_8B614.unk_C);
-    fn_800713E0(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0], lbl_16_bss_220[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
-    fn_1_8019C(lbl_16_bss_220[lbl_1_bss_8B614.unk_C].objects[lbl_1_bss_8B614.unk_5Cs][0]);
-    fn_1_47F74(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
-    lbl_1_bss_8B614.unk_4C = 0;
-    lbl_1_bss_8B614.unk_4C |= 0x80000000;
-    lbl_1_bss_8B614.unk_4C |= 0x10000000;
-    lbl_1_bss_8B614.unk_50u = 1;
-    lbl_1_bss_8B614.unk_52u = 0;
-    lbl_1_bss_8B614.unk_54u = 15;
-    lbl_1_bss_8B614.unk_2C = 0;
+    profileLoadMachine(profile_state.car);
+    av_load_init_archive_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0], profile_machines[profile_state.car].items[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0]);
+    bitmap_load(profile_car_bitmap_ids[profile_state.car]);
+    profile_state.anim_flags = 0;
+    profile_state.anim_flags |= 0x80000000;
+    profile_state.anim_flags |= 0x10000000;
+    profile_state.anim_step_unsigned = 1;
+    profile_state.anim_timer_unsigned = 0;
+    profile_state.anim_duration_unsigned = 15;
+    profile_state.panels_hidden = 0;
 }
 
-/* --- rel/profile/fn_16_1F1C.c --- */
+/* --- rel/profile/profile_machine_main.c --- */
 
 
-void fn_16_1F1C(void) {
+void profile_machine_main(void) {
     s16 v;
 
-    if (!fn_16_A38()) {
-        if (lbl_16_bss_21C != -1) {
-            lbl_1_bss_96A = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1;
+    if (!profile_is_transition_running()) {
+        if (profile_next_submode != -1) {
+            mode_next_submode = profile_next_submode;
+            profile_next_submode = -1;
         } else {
-            v = fn_16_20F4();
+            v = profile_update_machine();
             if (v != 0) {
-                fn_1_4A00(0, 15, lbl_16_bss_150);
-                lbl_1_bss_8B614.unk_4C = 0;
-                lbl_1_bss_8B614.unk_4C |= 0x80000000;
-                lbl_16_bss_B0B4 = 0;
-                lbl_1_bss_8B614.unk_4C |= 0x08000000;
-                lbl_1_bss_8B614.unk_50 = 1;
-                lbl_1_bss_8B614.unk_52 = 0;
-                lbl_1_bss_8B614.unk_54 = 15;
+                fade_begin(0, 15, profile_disp_event_manager);
+                profile_state.anim_flags = 0;
+                profile_state.anim_flags |= 0x80000000;
+                profile_cleared_u32 = 0;
+                profile_state.anim_flags |= 0x08000000;
+                profile_state.anim_step = 1;
+                profile_state.anim_timer = 0;
+                profile_state.anim_duration = 15;
             }
             if (v == -1) {
-                lbl_16_bss_21C = PROFILE_MODE_DRIVER;
+                profile_next_submode = PROFILE_MODE_DRIVER;
             }
         }
     }
 }
 
-/* --- rel/profile/fn_16_2054.c --- */
+/* --- rel/profile/profile_machine_exit.c --- */
 
 
 
 
 
-void fn_16_2054(void) {
-    ProfileMachine *temp_r4;
+void profile_machine_exit(void) {
+    ProfileMachine *machine;
 
-    if (lbl_16_data_82B00 != -1) {
-        fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+    if (profile_disp_event_id != -1) {
+        event_set_manager(profile_disp_event_manager);
+        event_remove(profile_disp_event_id);
+        profile_disp_event_id = -1;
     }
-    fn_1_48140(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
-    temp_r4 = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
-    fn_1_80F1C((s16)temp_r4->handle, temp_r4);
+    bitmap_free(profile_car_bitmap_ids[profile_state.car]);
+    machine = &profile_machines[profile_state.car];
+    car_free_with_archive((s16)machine->handle, machine);
 }
 
-/* --- rel/profile/fn_16_20F4.c --- */
+/* --- rel/profile/profile_update_machine.c --- */
 #include "game/pad.h"
 /* keeps v in 0..max, jumping to the other end when it leaves the range */
 static inline s32 wrapIndex(s32 v, s32 max) {
@@ -4835,96 +4835,96 @@ static inline f32 clampRange(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
-s16 fn_16_20F4(void) {
-    s32 idx = lbl_1_bss_8B614.unk_8;
-    s16 flag = 0;
-    lbl_1_bss_8B614.unk_2A = wrapIndex(lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].held.stickX / 20, 0x168);
-    lbl_1_bss_8B614.unk_28 = wrapIndex(lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].held.stickY / 20, 0x168);
-    lbl_1_bss_8B614.unk_18 = clampRange(lbl_1_bss_8B614.unk_18 + lbl_1_bss_BF0[idx].substickY / 2.0f, -30.0f, -6.0f);
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 4)) {
+s16 profile_update_machine(void) {
+    s32 idx = profile_state.port;
+    s16 dir = 0;
+    profile_state.rot_y = wrapIndex(profile_state.rot_y + pad_axes[idx].held.stickX / 20, 0x168);
+    profile_state.rot_x = wrapIndex(profile_state.rot_x + pad_axes[idx].held.stickY / 20, 0x168);
+    profile_state.eye_z = clampRange(profile_state.eye_z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 4)) {
         sound_se_play(0xA9010000);
-        lbl_1_bss_8B614.unk_2C = lbl_1_bss_8B614.unk_2C != 1;
+        profile_state.panels_hidden = profile_state.panels_hidden != 1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 8)) {
-        flag = 1;
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
+        dir = 1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 9)) {
-        flag--;
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
+        dir--;
     }
-    if (flag != 0) {
-        lbl_1_bss_8B614.unk_30 = wrapIndex(lbl_1_bss_8B614.unk_30 + flag, 3);
+    if (dir != 0) {
+        profile_state.color = wrapIndex(profile_state.color + dir, 3);
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
         sound_se_play(0xA9010000 + 0x200);
         return -1;
     }
     return 0;
 }
 
-/* --- rel/profile/fn_16_2328.c --- */
+/* --- rel/profile/profile_movie_init.c --- */
 
 extern void MovieProfileDisp(void *context);
 
 
-void fn_16_2328(void) {
-    fn_1_435C(lbl_16_bss_150);
-    fn_1_4A00(1, 15, lbl_16_bss_150);
-    lbl_16_bss_B0B4 = 0;
-    lbl_16_data_82B00 = fn_1_3F8C("MovieProfileDisp", MovieProfileDisp, NULL, 8);
-    lbl_16_bss_21C = -1;
+void profile_movie_init(void) {
+    event_set_manager(profile_disp_event_manager);
+    fade_begin(1, 15, profile_disp_event_manager);
+    profile_cleared_u32 = 0;
+    profile_disp_event_id = event_set("MovieProfileDisp", MovieProfileDisp, NULL, 8);
+    profile_next_submode = -1;
 }
 
-/* --- rel/profile/fn_16_23A8.c --- */
+/* --- rel/profile/profile_movie_main.c --- */
 
 
-void fn_16_23A8(void) {
+void profile_movie_main(void) {
     s16 r;
 
-    if (!fn_16_A38()) {
-        if (lbl_16_bss_21C != -1) {
-            lbl_1_bss_96A = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1;
+    if (!profile_is_transition_running()) {
+        if (profile_next_submode != -1) {
+            mode_next_submode = profile_next_submode;
+            profile_next_submode = -1;
         } else {
-            r = fn_16_24FC();
+            r = profile_update_movie();
             if (r != 0) {
-                fn_1_4A00(0, 15, lbl_16_bss_150);
-                lbl_16_bss_B0B4 = 0;
+                fade_begin(0, 15, profile_disp_event_manager);
+                profile_cleared_u32 = 0;
             }
             if (r == -1) {
-                lbl_16_bss_21C = PROFILE_MODE_DRIVER;
+                profile_next_submode = PROFILE_MODE_DRIVER;
             }
         }
     }
 }
 
-/* --- rel/profile/fn_16_24A4.c --- */
+/* --- rel/profile/profile_movie_exit.c --- */
 
 
 
 
-void fn_16_24A4(void) {
-    if (lbl_16_data_82B00 != -1) {
-        fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+void profile_movie_exit(void) {
+    if (profile_disp_event_id != -1) {
+        event_set_manager(profile_disp_event_manager);
+        event_remove(profile_disp_event_id);
+        profile_disp_event_id = -1;
     }
 }
 
-/* --- rel/profile/fn_16_24FC.c --- */
+/* --- rel/profile/profile_update_movie.c --- */
 
 
 
-s16 fn_16_24FC(void) {
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B614.unk_8].pressed.buttons, 9)) {
+s16 profile_update_movie(void) {
+    if (PAD_BIT(pad_buttons[profile_state.port].pressed.buttons, 9)) {
         return -1;
     }
     return 0;
 }
 
-/* --- rel/profile/fn_16_2528.c --- */
+/* --- rel/profile/profile_set_scissor.c --- */
 
 #include "rel/profile/profile_shared.h"
-void fn_16_2528(void) {
-    fn_80074188(lbl_16_bss_860C0.x, lbl_16_bss_860C0.y, lbl_16_bss_860C0.width, lbl_16_bss_860C0.height);
+void profile_set_scissor(void) {
+    gx_cache_set_scissor(profile_scissor_rect.x, profile_scissor_rect.y, profile_scissor_rect.width, profile_scissor_rect.height);
 }

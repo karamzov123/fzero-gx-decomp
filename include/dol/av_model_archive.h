@@ -48,15 +48,15 @@ typedef struct AvFileCallbacks {
 typedef void *(*AvAllocFn)(u32 size);
 typedef void (*AvFreeFn)(void *ptr);
 
-void fn_80070D60(AvFileCallbacks *callbacks);
-AvAllocFn fn_80070DE0(AvAllocFn alloc);
-AvFreeFn fn_80070DF0(AvFreeFn release);
+void av_load_set_file_funcs(AvFileCallbacks *callbacks);
+AvAllocFn av_load_set_alloc_func(AvAllocFn alloc);
+AvFreeFn av_load_set_free_func(AvFreeFn release);
 
-struct AvTextureList *fn_80071484(const char *path);
-struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list);
+struct AvTextureList *av_load_texture_list(const char *path);
+struct AvTextureList *av_load_texture_list_from_memory(s32 *file, struct AvTextureList *list);
 
-AvModelArchive *fn_80070F44(const char *path, struct AvTextureList *textures);
-AvModelArchive *fn_80071100(void *data, AvModelArchive *archive, struct AvTextureList *textures);
-void fn_80078DA8(AvModelArchive *archive, struct AvModelFile *file, struct AvTextureList *textures);
+AvModelArchive *av_load_model_archive(const char *path, struct AvTextureList *textures);
+AvModelArchive *av_load_model_archive_from_memory(void *data, AvModelArchive *archive, struct AvTextureList *textures);
+void av_disp_init_model_archive(AvModelArchive *archive, struct AvModelFile *file, struct AvTextureList *textures);
 
 #endif

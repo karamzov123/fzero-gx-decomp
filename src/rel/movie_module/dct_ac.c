@@ -3,12 +3,12 @@
 
 /* dct_ac.c (CRI DCT): the accurate DCT. */
 
-double fn_80087E80(double x);  /* cos */
+double cos_double(double x);  /* cos */
 const char *DCT_GetVersion(void);  /* DCT_GetVersion */
 
-double lbl_12_bss_798[8][8];   /* dctac_i_const */
-double lbl_12_bss_998[8][8];   /* dctac_f_const */
-const char *lbl_12_bss_B98;    /* dctac_version_dummy */
+double dctac_i_const[8][8];   /* dctac_i_const */
+double dctac_f_const[8][8];   /* dctac_f_const */
+const char *dctac_version_dummy;    /* dctac_version_dummy */
 
 void DCT_AcTransform(const double *input, double *output, double transform[8][8]) {
     double temporary[64];
@@ -38,16 +38,16 @@ void DCT_AcTransform(const double *input, double *output, double transform[8][8]
 }
 
 static double dctac_Cos(double angle, int column) {
-    return fn_80087E80(angle * (0.5 + (double)column));
+    return cos_double(angle * (0.5 + (double)column));
 }
 
 void DCT_AcIdctDouble(const double *input, double *output) {
-    DCT_AcTransform(input, output, lbl_12_bss_798);
+    DCT_AcTransform(input, output, dctac_i_const);
 }
 
 /* Not in the retail code: the order of the .bss objects shows it. */
 void DCT_AcFdctDouble(const double *input, double *output) {
-    DCT_AcTransform(input, output, lbl_12_bss_998);
+    DCT_AcTransform(input, output, dctac_f_const);
 }
 
 void DCT_AcInit(void) {
@@ -60,9 +60,9 @@ void DCT_AcInit(void) {
     double scale;
     double angle;
 
-    lbl_12_bss_B98 = DCT_GetVersion();
-    inverse_row = &lbl_12_bss_798[0][0];
-    forward_column = &lbl_12_bss_998[0][0];
+    dctac_version_dummy = DCT_GetVersion();
+    inverse_row = &dctac_i_const[0][0];
+    forward_column = &dctac_f_const[0][0];
     for (row = 0; row < 8; row++, inverse_row += 8, forward_column++) {
         if (row == 0) {
             scale = 0.35355339059327379;

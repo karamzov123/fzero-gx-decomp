@@ -9,7 +9,7 @@ typedef struct ScreenImageFormat {
     u32 copy;
 } ScreenImageFormat;
 
-/* The images one kind of effect copies: a row of lbl_1_data_1D960 for each, and their number. */
+/* The images one kind of effect copies: a row of screen_effect_image_formats for each, and their number. */
 typedef struct ScreenEffectImages {
     u8 format[5];
     u8 count;

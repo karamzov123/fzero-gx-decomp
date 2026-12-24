@@ -5,10 +5,10 @@
 
 extern int SFD_SetElementOutSj(SfdHandle *sfd, int element_id, SJ *stream, void (*callback)(void *, int), void *argument); /* SFD_SetElementOutSj */
 
-MwsStManager lbl_12_data_E90 = {0, 0}; /* mwsstmng */
+MwsStManager mwsstmng = {0, 0}; /* mwsstmng */
 
 static int mwsst_IsValid(MwsStHandle *handle) {
-    if (lbl_12_data_E90.interface == 0) {
+    if (mwsstmng.interface == 0) {
         return 0;
     }
     if (handle->active != 1) {
@@ -25,15 +25,15 @@ void MWSST_StartSj(MwsStHandle *handle) {
         void *backend = handle->backend;
         SJ *stream = handle->stream;
 
-        if (lbl_12_data_E90.interface != 0 && lbl_12_data_E90.interface->start_sj != 0) {
-            lbl_12_data_E90.interface->start_sj(backend, stream);
+        if (mwsstmng.interface != 0 && mwsstmng.interface->start_sj != 0) {
+            mwsstmng.interface->start_sj(backend, stream);
         }
     }
 }
 
 static void mwsst_StopBackend(void *backend) {
-    if (lbl_12_data_E90.interface != 0 && lbl_12_data_E90.interface->stop != 0) {
-        lbl_12_data_E90.interface->stop(backend);
+    if (mwsstmng.interface != 0 && mwsstmng.interface->stop != 0) {
+        mwsstmng.interface->stop(backend);
     }
 }
 
@@ -51,8 +51,8 @@ int MWSST_GetStat(MwsStHandle *handle) {
         return 0;
     }
     backend = handle->backend;
-    if (lbl_12_data_E90.interface != 0 && lbl_12_data_E90.interface->get_status != 0) {
-        status = lbl_12_data_E90.interface->get_status(backend);
+    if (mwsstmng.interface != 0 && mwsstmng.interface->get_status != 0) {
+        status = mwsstmng.interface->get_status(backend);
     }
     return status;
 }
@@ -61,8 +61,8 @@ void MWSST_Pause(MwsStHandle *handle, int paused) {
     if (mwsst_IsValid(handle) == 1) {
         void *backend = handle->backend;
 
-        if (lbl_12_data_E90.interface != 0 && lbl_12_data_E90.interface->pause != 0) {
-            lbl_12_data_E90.interface->pause(backend, paused);
+        if (mwsstmng.interface != 0 && mwsstmng.interface->pause != 0) {
+            mwsstmng.interface->pause(backend, paused);
         }
     }
 }
@@ -72,7 +72,7 @@ void MWSST_Reset(MwsPlayer *player) {
     SfdHandle *sfd = player->sfd;
     MwsStHandle *backend = sound->backend;
     SJ *stream = sound->stream;
-    int element_id = sound->element_id;
+    int audio_stream = sound->audio_stream;
 
     if (mwsst_IsValid(sound) != 1) {
         return;
@@ -81,11 +81,11 @@ void MWSST_Reset(MwsPlayer *player) {
         MWSST_Stop(backend);
     }
     stream->interface->reset(stream);
-    SFD_SetElementOutSj(sfd, element_id + 0xC0, stream, 0, 0);
+    SFD_SetElementOutSj(sfd, audio_stream + 0xC0, stream, 0, 0);
 }
 
 static void mwsst_DestroyHn(MwsStHandle *sound) {
-    MwsStManagerInterface *interface = lbl_12_data_E90.interface;
+    MwsStManagerInterface *interface = mwsstmng.interface;
 
     if (sound != 0 && interface != 0 && interface->destroy != 0) {
         interface->destroy(sound);
@@ -93,11 +93,11 @@ static void mwsst_DestroyHn(MwsStHandle *sound) {
 }
 
 static void mwsst_ReleaseLib(void) {
-    MwsStManagerInterface *interface = lbl_12_data_E90.interface;
+    MwsStManagerInterface *interface = mwsstmng.interface;
 
-    if (interface != 0 && lbl_12_data_E90.active_count != 0) {
-        lbl_12_data_E90.active_count--;
-        if (lbl_12_data_E90.active_count == 0 && interface->finish != 0) {
+    if (interface != 0 && mwsstmng.active_count != 0) {
+        mwsstmng.active_count--;
+        if (mwsstmng.active_count == 0 && interface->finish != 0) {
             interface->finish();
         }
     }

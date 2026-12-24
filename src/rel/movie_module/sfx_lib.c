@@ -4,40 +4,40 @@
 #include "msl/string.h"
 SFXZObject *SFXZ_Create(void);
 void SFXZ_Destroy(SFXZObject *object);
-void SFXZ_StubA(void);
-void SFXZ_StubB(void);
+void SFXZ_Finish(void);
+void SFXZ_Init(void);
 SFXAObject *SFXA_Create(void);
 void SFXA_Destroy(SFXAObject *object);
 void SFXA_Finish(void);
 void SFXA_Init(void);
 void CFT_Ycc420plnToArgb8888Init(void);
 
-const char lbl_12_rodata_448[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
+const char sfx_version_string[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
 
-s32 lbl_12_bss_8 = 0;
-s32 lbl_12_bss_C = 0;
-SFXLibraryWork lbl_12_bss_10;
-const char *lbl_12_bss_4B8;
+s32 sfx_init_cnt = 0;
+s32 sfx_status = 0;
+SFXLibraryWork sfx_library_work;
+const char *sfx_version_pointer;
 
 s32 SFX_GetStatus(void) {
-    return lbl_12_bss_C;
+    return sfx_status;
 }
 
 s32 SFX_GetCcirFx(void) {
-    return lbl_12_bss_10.ccir_fx;
+    return sfx_library_work.ccir_fx;
 }
 
 void SFX_ReportError(void *handle, void *frame, const char *message) {
-    SFXErrorCallback callback = lbl_12_bss_10.error_callback;
-    void *object = lbl_12_bss_10.error_object;
+    SFXErrorCallback callback = sfx_library_work.error_callback;
+    void *object = sfx_library_work.error_object;
 
-    lbl_12_bss_10.error_count++;
+    sfx_library_work.error_count++;
     if (callback != 0) {
         callback(object, message);
     }
 }
 
-void SFX_DestroyHandle(SFXHandle *handle) {
+void SFX_Destroy(SFXHandle *handle) {
     if (handle != 0) {
         SFXZObject *depth = handle->depth;
         SFXAObject *alpha = handle->alpha;
@@ -45,15 +45,15 @@ void SFX_DestroyHandle(SFXHandle *handle) {
         handle->active = 0;
         SFXZ_Destroy(depth);
         SFXA_Destroy(alpha);
-        lbl_12_bss_10.active_count--;
+        sfx_library_work.active_count--;
     }
 }
 
 static inline SFXHandle *sfx_FindFreeHandle(void) {
-    SFXHandle *handle = lbl_12_bss_10.handles;
+    SFXHandle *handle = sfx_library_work.handles;
     s32 i;
 
-    for (i = 0; i < lbl_12_bss_10.handle_count; i++) {
+    for (i = 0; i < sfx_library_work.handle_count; i++) {
         if (handle->active == 0) {
             return handle;
         }
@@ -65,7 +65,7 @@ static inline s32 sfx_IsEnoughWork(s32 size) {
     return size >= 0x301f;
 }
 
-SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
+SFXHandle *SFX_Create(void *buffer, s32 buffer_size) {
     SFXHandle *handle = sfx_FindFreeHandle();
     SFXZObject *depth;
     SFXAObject *alpha;
@@ -82,7 +82,7 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     handle->output_pitch = 0;
     handle->output_height = 0;
     handle->depth_enabled = 1;
-    handle->field_28 = 0;
+    handle->cleared_word = 0;
     handle->table_type = 0;
     handle->work_buffers[0] = (u8 *)(((uintptr_t)buffer + 31) & ~31);
     handle->work_buffers[1] = handle->work_buffers[0] + 0x400;
@@ -95,46 +95,46 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     depth = SFXZ_Create();
     if (depth == 0) {
         SFX_ReportError(0, 0, "E201281: SfxZHn: can't create.");
-        SFX_DestroyHandle(handle);
+        SFX_Destroy(handle);
         return 0;
     }
     handle->depth = depth;
     alpha = SFXA_Create();
     if (alpha == 0) {
         SFX_ReportError(0, 0, "E202011: SfxAHn: can't create.");
-        SFX_DestroyHandle(handle);
+        SFX_Destroy(handle);
         return 0;
     }
     handle->alpha = alpha;
-    lbl_12_bss_10.active_count++;
+    sfx_library_work.active_count++;
     return handle;
 }
 
-void SFX_SetErrorCallback(SFXErrorCallback callback, void *object) {
-    lbl_12_bss_10.error_callback = callback;
-    lbl_12_bss_10.error_object = object;
+void SFX_SetErrFn(SFXErrorCallback callback, void *object) {
+    sfx_library_work.error_callback = callback;
+    sfx_library_work.error_object = object;
 }
 
 void SFX_Finish(void) {
-    if (lbl_12_bss_8 > 0) {
-        SFXZ_StubA();
+    if (sfx_init_cnt > 0) {
+        SFXZ_Finish();
         SFXA_Finish();
         SFX_SUD_Finish();
-        lbl_12_bss_8--;
+        sfx_init_cnt--;
     }
 }
 
 void SFX_Init(void) {
-    if (lbl_12_bss_8 < 1) {
-        lbl_12_bss_4B8 = lbl_12_rodata_448;
-        memset(&lbl_12_bss_10, 0, sizeof(lbl_12_bss_10));
-        lbl_12_bss_10.handle_count = 8;
-        lbl_12_bss_10.ccir_fx = 1;
+    if (sfx_init_cnt < 1) {
+        sfx_version_pointer = sfx_version_string;
+        memset(&sfx_library_work, 0, sizeof(sfx_library_work));
+        sfx_library_work.handle_count = 8;
+        sfx_library_work.ccir_fx = 1;
         CFT_Ycc420plnToArgb8888Init();
         SFX_SUD_Init();
-        SFXZ_StubB();
+        SFXZ_Init();
         SFXA_Init();
-        lbl_12_bss_C = 0;
-        lbl_12_bss_8++;
+        sfx_status = 0;
+        sfx_init_cnt++;
     }
 }

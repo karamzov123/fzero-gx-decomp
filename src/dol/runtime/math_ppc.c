@@ -19,15 +19,13 @@ f32 tanf(f32 x) {
 /* --- dol/sinf.c --- */
 extern f64 sin(f64 x);
 
-f32 sinf(f32 arg0) {
-    u32 t0;
-    return (f32)(sin(arg0));
+f32 sinf(f32 x) {
+    return (f32)(sin(x));
 }
 
 /* --- dol/cosf.c --- */
-extern f64 fn_80087E80(f64 x);
+extern f64 cos_double(f64 x);
 
-f32 cosf(f32 arg0) {
-    u32 t0;
-    return (f32)(fn_80087E80(arg0));
+f32 cosf(f32 x) {
+    return (f32)(cos_double(x));
 }

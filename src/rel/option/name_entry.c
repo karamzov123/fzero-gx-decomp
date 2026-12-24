@@ -16,34 +16,34 @@
 #include "font.h"
 #include "rel/main_rel/task_manager.h"
 
-/* lbl_4_bss_5680: the name-entry work area */
+/* option_name_entry_work: the name-entry work area */
 typedef struct {
-    u32 unk_0; /* 11 loads, 6 stores */
-    TaskManager *unk_4; /* 1 loads, 1 stores */
-    TaskManager *unk_8; /* 4 loads, 1 stores */
-    u8 unk_C; /* 8 loads, 1 stores */
-    u8 unk_D; /* 5 loads, 4 stores */
-    u8 unk_E; /* 10 loads, 3 stores */
-    u8 unk_F; /* 3 loads, 12 stores */
-    s8 unk_10; /* 1 loads, 0 stores */
-    u8 unk_11; /* 2 loads, 1 stores */
-    u16 unk_12; /* 3 loads, 3 stores */
-    u8 unk_14; /* 2 loads, 2 stores */
-    u8 unk_15; /* 2 loads, 2 stores */
-    u8 unk_16; /* 2 loads, 2 stores */
-    u8 unk_17; /* 2 loads, 2 stores */
-    u32 unk_18; /* 1 loads, 1 stores */
-    u32 unk_1C; /* 1 loads, 1 stores */
-    u32 unk_20; /* 3 loads, 2 stores */
+    u32 flags; /* 11 loads, 6 stores */
+    TaskManager *main_manager; /* 1 loads, 1 stores */
+    TaskManager *disp_manager; /* 4 loads, 1 stores */
+    u8 port; /* 8 loads, 1 stores */
+    u8 page; /* 5 loads, 4 stores */
+    u8 letter_index; /* 10 loads, 3 stores */
+    u8 row; /* 3 loads, 12 stores */
+    s8 dial_speed; /* 1 loads, 0 stores */
+    u8 dial_angle; /* 2 loads, 1 stores */
+    u16 cursor_x; /* 3 loads, 3 stores */
+    u8 up_arrow_timer; /* 2 loads, 2 stores */
+    u8 down_arrow_timer; /* 2 loads, 2 stores */
+    u8 left_arrow_timer; /* 2 loads, 2 stores */
+    u8 right_arrow_timer; /* 2 loads, 2 stores */
+    u32 main_task; /* 1 loads, 1 stores */
+    u32 disp_task; /* 1 loads, 1 stores */
+    u32 erase_bits; /* 3 loads, 2 stores */
     u8 pad_24[0x4];
     u8 name[0xE]; /* the name: two bytes for each character */
-    u8 unk_36; /* 2 loads, 1 stores */
-    u8 unk_37; /* 0 loads, 1 stores */
+    u8 last_char; /* 2 loads, 1 stores */
+    u8 last_char_trail; /* 0 loads, 1 stores */
     u8 pad_38[0x2];
-    u8 unk_3A; /* 2 loads, 2 stores */
-    u8 unk_3B; /* 5 loads, 2 stores */
-    void *unk_3C; /* 4 loads, 2 stores */
-} Obj_4_bss_5680_Target;
+    u8 dial_pulse_timer; /* 2 loads, 2 stores */
+    u8 page_count; /* 5 loads, 2 stores */
+    void *pages; /* 4 loads, 2 stores */
+} NameEntryWork;
 
 
 /* One page of the character table: the cursor, the character count, up to three character rows and the page name. */
@@ -60,44 +60,44 @@ typedef struct {
 
 #include "game/name_tables.h"
 
-extern TaskNode *fn_1_4060(void);
-extern void game_b_load_extra_by_index(u32);
-extern void game_b_free_extra(u32 index);
-extern void fn_1_A8F78(void);
-extern s32 fn_1_14CEB8(u8 *);
-extern void fn_1_134AD4(void);
-extern void fn_1_133DBC(void *);
-extern void fn_1_1380F0(const void *);
-extern void fn_1_13ABA8(u32 arg0);
-extern int fn_1_4F734(FontDrawPacket *);
-extern void fn_1_49514(GXColor value);
+extern TaskNode *event_finish_current(void);
+extern void scene_models_load(u32);
+extern void scene_models_free(u32 index);
+extern void debug_text_clear(void);
+extern s32 name_entry_censor_name(u8 *);
+extern void SelS_DispSpriteBG(void);
+extern void SelS_DispPolygonBG(void *);
+extern void sels_disp_message_bar(const void *);
+extern void sels_disp_button_guide(u32 buttons);
+extern int SprToBuf(FontDrawPacket *);
+extern void font_set_color(GXColor value);
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
-extern void *fn_800793D4(void *, s32, u32);
+extern void *av_copy_memset_lc(void *, s32, u32);
 extern char *strncat(char *, const char *, size_t);
-const char lbl_4_rodata_410[] = "\211p\220\224";
-const char lbl_4_rodata_418[] =
+const char option_name_entry_str_alnum_title_jpn[] = "\211p\220\224";
+const char option_name_entry_chars_alnum[] =
     "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"
     "\202s\202t\202u\202v\202w\202x\202y\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202"
     "\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202"
     "\224\202\225\202\226\202\227\202\230\202\231\202\232\202O\202P\202Q\202R\202S\202T\202U\202V\202"
     "W\202X\201\347\201\350";
-const char lbl_4_rodata_49C[] =
+const char option_name_entry_chars_alnum_2[] =
     "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
     "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
     "\202\231\202\232\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o"
     "\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201@\201@\201@\201@\201@\201@\201@\201@\201@"
     "\201@\201@\201@";
-const char lbl_4_rodata_520[] = "\213L\215\206";
-const char lbl_4_rodata_528[] =
+const char option_name_entry_str_symbols_title_jpn[] = "\213L\215\206";
+const char option_name_entry_chars_symbols_jpn[] =
     "\201A\201B\201L\201M\201E\201C\201D\201F\201G\201H\201I\201{\201|\201^\201\201\201\203\201\204"
     "\201O\201Q\201`\201b\201u\201v\201i\201j\201o\201p\201m\201n\201\217\201\220\201\223\201\224\201"
     "\225\201\226\201\227\201\347\201\350";
-const char lbl_4_rodata_578[] = "\202\320\202\347\202\252\202\310";
-const char lbl_4_rodata_584[] =
+const char option_name_entry_str_hiragana_title[] = "\202\320\202\347\202\252\202\310";
+const char option_name_entry_chars_hiragana[] =
     "\202\240\202\242\202\244\202\246\202\250\202\251\202\253\202\255\202\257\202\261\202\263\202\265"
     "\202\267\202\271\202\273\202\275\202\277\202\302\202\304\202\306\202\310\202\311\202\312\202\313"
     "\202\314\202\315\202\320\202\323\202\326\202\331\202\334\202\335\202\336\202\337\202\340\202\342"
@@ -106,7 +106,7 @@ const char lbl_4_rodata_584[] =
     "\202\303\202\305\202\307\202\316\202\321\202\324\202\327\202\332\202\317\202\322\202\325\202\330"
     "\202\333\202\237\202\241\202\243\202\245\202\247\202\301\202\341\202\343\202\345\202\354\201\347"
     "\201\350";
-const char lbl_4_rodata_630[] =
+const char option_name_entry_chars_hiragana_2[] =
     "\202\237\202\241\202\243\202\245\202\247\202\252\202\254\202\256\202\260\202\262\202\264\202\266"
     "\202\270\202\272\202\274\202\276\202\300\202\301\202\305\202\307\201@\201@\201@\201@\201@\202"
     "\316\202\321\202\324\202\327\202\332\201@\201@\201@\201@\201@\202\341\202\343\202\345\201@\201@"
@@ -114,49 +114,49 @@ const char lbl_4_rodata_630[] =
     "\265\202\267\202\271\202\273\202\275\202\277\202\302\202\304\202\306\202\317\202\322\202\325\202"
     "\330\202\333\202\315\202\320\202\323\202\326\202\331\202\240\202\242\202\244\202\246\202\250\202"
     "\302\202\342\202\344\202\346\202\355\201@\201@";
-const char lbl_4_rodata_6DC[] =
+const char option_name_entry_chars_hiragana_3[] =
     "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\202\303"
     "\201@\201@\201@\201@\201@\201@\201@\202\317\202\322\202\325\202\330\202\333\201@\201@\201@\201@"
     "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
     "\201@\201@\201@\201@\201@\201@\201@\202\301\201@\201@\202\315\202\320\202\323\202\326\202\331"
     "\202\316\202\321\202\324\202\327\202\332\201@\201@\201@\201@\201@\202\303\201@\201@\201@\201@"
     "\201@\201@";
-const char lbl_4_rodata_788[] = "\203J\203^\203J\203i";
-const char lbl_4_rodata_794[] =
+const char option_name_entry_str_katakana_title[] = "\203J\203^\203J\203i";
+const char option_name_entry_chars_katakana[] =
     "\203A\203C\203E\203G\203I\203J\203L\203N\203P\203R\203T\203V\203X\203Z\203\134\203^\203`\203c"
     "\203e\203g\203i\203j\203k\203l\203m\203n\203q\203t\202\326\203z\203}\203~\203\200\203\201\203"
     "\202\203\204\203\206\203\210\203\211\203\212\203\213\203\214\203\215\203\217\203\220\203\221\203"
     "\222\203\223\203\224\203K\203M\203O\203Q\203S\203U\203W\203Y\203[\203]\203_\203a\203d\203f\203h"
     "\203o\203r\203u\202\327\203{\203p\203s\203v\202\330\203|\203@\203B\203D\203F\203H\203\225\203"
     "\226\203b\203\203\203\205\203\207\203\216\201\347\201\350";
-const char lbl_4_rodata_848[] =
+const char option_name_entry_chars_katakana_2[] =
     "\203@\203B\203D\203F\203H\203K\203M\203O\203Q\203S\203U\203W\203Y\203[\203]\203_\203a\203b\203f"
     "\203h\201@\201@\201@\201@\201@\203o\203r\203u\202\327\203{\201@\201@\201@\201@\201@\203\203\203"
     "\205\203\207\201@\201@\201@\201@\201@\203\216\201@\201@\201@\201@\203E\203J\203L\203N\203P\203R"
     "\203T\203V\203X\203Z\203\134\203^\203`\203c\203e\203g\203p\203s\203v\202\330\203|\203n\203q\203t"
     "\202\326\203z\203A\203C\203E\203G\203I\203J\203P\203c\203\204\203\206\203\210\203\217\201@\201@";
-const char lbl_4_rodata_8FC[] =
+const char option_name_entry_chars_katakana_3[] =
     "\201@\201@\203\224\201@\201@\203\225\201@\201@\203\226\201@\201@\201@\201@\201@\201@\201@\201@"
     "\203d\201@\201@\201@\201@\201@\201@\201@\203p\203s\203v\202\330\203|\201@\201@\201@\201@\201@"
     "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\203D\203\225\201@\201@\203\226"
     "\201@\201@\201@\201@\201@\201@\201@\201@\203b\201@\201@\203n\203q\203t\202\326\203z\203o\203r"
     "\203u\202\327\203{\201@\201@\203\224\201@\201@\203K\203Q\203d\201@\201@\201@\201@\201@\201@";
-const char lbl_4_rodata_9B0[] = "Capital Letters";
-const char lbl_4_rodata_9C0[] =
+const char option_name_entry_str_capital_letters[] = "Capital Letters";
+const char option_name_entry_chars_capitals[] =
     "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"
     "\202s\202t\202u\202v\202w\202x\202y\201\347\201\350";
-const char lbl_4_rodata_9FC[] = "Small Letters";
-const char lbl_4_rodata_A0C[] =
+const char option_name_entry_str_small_letters[] = "Small Letters";
+const char option_name_entry_chars_small[] =
     "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214"
     "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
     "\202\231\202\232\201\347\201\350";
-const char lbl_4_rodata_A48[] = "Signs";
-const char lbl_4_rodata_A50[] =
+const char option_name_entry_str_signs[] = "Signs";
+const char option_name_entry_chars_signs[] =
     "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F\201G\201L\201M\201O\201Q"
     "\201b\201i\201j\201m\201n\201o\201p\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201"
     "\350";
-const char lbl_4_rodata_A94[] = "Numbers";
-const char lbl_4_rodata_A9C[] = "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
+const char option_name_entry_str_numbers[] = "Numbers";
+const char option_name_entry_chars_digits[] = "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X\201\347\201\350";
 
 #if VERSION == VERSION_PAL
 const char name_entry_german_capitals_label[] = "Gro\337buchstaben";
@@ -236,19 +236,19 @@ const char name_entry_italian_numbers[] =
 #endif
 
 /* The character pages of the Japanese version: letters and digits, symbols, hiragana, katakana. */
-NameEntryPage lbl_4_data_2F78[4] = {
-    {0, 0x40, {lbl_4_rodata_418, lbl_4_rodata_49C, NULL}, lbl_4_rodata_410},
-    {0, 0x26, {lbl_4_rodata_528, NULL, NULL}, lbl_4_rodata_520},
-    {0, 0x55, {lbl_4_rodata_584, lbl_4_rodata_630, lbl_4_rodata_6DC}, lbl_4_rodata_578},
-    {0, 0x58, {lbl_4_rodata_794, lbl_4_rodata_848, lbl_4_rodata_8FC}, lbl_4_rodata_788},
+NameEntryPage option_name_entry_japanese_pages[4] = {
+    {0, 0x40, {option_name_entry_chars_alnum, option_name_entry_chars_alnum_2, NULL}, option_name_entry_str_alnum_title_jpn},
+    {0, 0x26, {option_name_entry_chars_symbols_jpn, NULL, NULL}, option_name_entry_str_symbols_title_jpn},
+    {0, 0x55, {option_name_entry_chars_hiragana, option_name_entry_chars_hiragana_2, option_name_entry_chars_hiragana_3}, option_name_entry_str_hiragana_title},
+    {0, 0x58, {option_name_entry_chars_katakana, option_name_entry_chars_katakana_2, option_name_entry_chars_katakana_3}, option_name_entry_str_katakana_title},
 };
 
 /* The character pages of the other versions: capital letters, small letters, signs, numbers. */
-NameEntryPage lbl_4_data_2FC8[4] = {
-    {0, 0x1C, {lbl_4_rodata_9C0, NULL, NULL}, lbl_4_rodata_9B0},
-    {0, 0x1C, {lbl_4_rodata_A0C, NULL, NULL}, lbl_4_rodata_9FC},
-    {0, 0x20, {lbl_4_rodata_A50, NULL, NULL}, lbl_4_rodata_A48},
-    {0, 0x0C, {lbl_4_rodata_A9C, NULL, NULL}, lbl_4_rodata_A94},
+NameEntryPage option_name_entry_latin_pages[4] = {
+    {0, 0x1C, {option_name_entry_chars_capitals, NULL, NULL}, option_name_entry_str_capital_letters},
+    {0, 0x1C, {option_name_entry_chars_small, NULL, NULL}, option_name_entry_str_small_letters},
+    {0, 0x20, {option_name_entry_chars_signs, NULL, NULL}, option_name_entry_str_signs},
+    {0, 0x0C, {option_name_entry_chars_digits, NULL, NULL}, option_name_entry_str_numbers},
 };
 
 #if VERSION == VERSION_PAL
@@ -281,182 +281,182 @@ NameEntryPage name_entry_pages_italian[4] = {
     {0, 0x0C, {name_entry_italian_numbers, NULL, NULL}, name_entry_italian_numbers_label},
 };
 
-/* The pages of each language (lbl_801A66B4), and how many it has. */
+/* The pages of each language (main_language), and how many it has. */
 NameEntryPage *name_entry_pages[6] = {
-    lbl_4_data_2FC8,
+    option_name_entry_latin_pages,
     name_entry_pages_german,
     name_entry_pages_french,
     name_entry_pages_spanish,
     name_entry_pages_italian,
-    lbl_4_data_2F78,
+    option_name_entry_japanese_pages,
 };
 s32 name_entry_page_counts[6] = {4, 4, 4, 4, 4, 4};
 #endif
 
-Obj_4_bss_5680_Target *lbl_4_bss_5680 = NULL;
-u8 lbl_4_bss_5684;
-u8 lbl_4_bss_5685;
+NameEntryWork *option_name_entry_work = NULL;
+u8 option_name_entry_closing;
+u8 option_name_entry_resume_requested;
 
 /* fzgx:begin option_name_entry_fixed_letter_task */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-struct fn_8_D630_obj {
-u8 unk_0;
-u8 unk_1;
-char name[2];
-u16 unk_4;
-u16 unk_6;
-u16 unk_8;
-u16 unk_A;
-u8 unk_C;
+struct OptionNameEntryLetter {
+u8 state;
+u8 timer;
+char letter[2];
+u16 x;
+u16 y;
+u16 target_x;
+u16 target_y;
+u8 index;
 GXColor color;
 };
-static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
-void option_name_entry_fixed_letter_task(struct fn_8_D630_obj *arg0)
+static inline s32 option_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
+void option_name_entry_fixed_letter_task(struct OptionNameEntryLetter *letter)
 {
-struct fn_8_D630_obj *p;
+struct OptionNameEntryLetter *p;
 u8 name[4];
 GXColor ph;
-FontDrawPacket loc_20;
+FontDrawPacket packet;
 f32 f;
 f32 scale;
 u32 t;
-u32 n2;
+u32 bit_index;
 s32 e;
-p = arg0;
-if (lbl_4_bss_5684 != 0) {
-fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
-fn_1_4060();
+p = letter;
+if (option_name_entry_closing != 0) {
+alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+event_finish_current();
 return;
 }
-n2 = (p->unk_C + 1) & 0x1F;
-t = lbl_4_bss_5680->unk_20;
+bit_index = (p->index + 1) & 0x1F;
+t = option_name_entry_work->erase_bits;
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-if (PPC_RLWNM(t, n2, 31, 31) != 0) {
-if (p->unk_0 != 1 || p->unk_1 != 0x18) {
-p->unk_0 = 4;
-p->unk_1 = 0x10;
-lbl_4_bss_5680->unk_20 &= ~(0x80000000U >> p->unk_C);
-if (strncmp(p->name, "\x81@", 2) == 0) {
-strncpy(p->name, "\x81\xe7", 2);
-name[0] = p->name[0];
-name[1] = p->name[1];
+if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
+if (p->state != 1 || p->timer != 0x18) {
+p->state = 4;
+p->timer = 0x10;
+option_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
+if (strncmp(p->letter, "\x81@", 2) == 0) {
+strncpy(p->letter, "\x81\xe7", 2);
+name[0] = p->letter[0];
+name[1] = p->letter[1];
 }
 }
 }
-name[0] = p->name[0];
-name[1] = p->name[1];
+name[0] = p->letter[0];
+name[1] = p->letter[1];
 name[2] = 0;
-fn_1_49410();
-fn_1_494DC(0x2A);
-fn_1_495C8(9);
-switch (p->unk_0) {
+font_reset();
+font_set_type(0x2A);
+font_set_align(9);
+switch (p->state) {
 case 1:
 {
-u16 c4 = p->unk_4;
-s32 t4 = p->unk_8 - c4;
-f64 dd = 0.21 * t4;
+u16 cur_x = p->x;
+s32 delta_x = p->target_x - cur_x;
+f64 dd = 0.21 * delta_x;
 if ((s32)dd != 0) {
-p->unk_4 = (c4 + dd);
+p->x = (cur_x + dd);
 } else {
-e = fn_4_ADF4_sign(t4);
-p->unk_4 += e;
+e = option_name_entry_sign(delta_x);
+p->x += e;
 }
 {
-u16 c6 = p->unk_6;
-s32 t6 = p->unk_A - c6;
-dd = 0.21 * t6;
+u16 cur_y = p->y;
+s32 delta_y = p->target_y - cur_y;
+dd = 0.21 * delta_y;
 if ((s32)dd != 0) {
-p->unk_6 = (c6 + dd);
+p->y = (cur_y + dd);
 } else {
-e = fn_4_ADF4_sign(t6);
-p->unk_6 += e;
+e = option_name_entry_sign(delta_y);
+p->y += e;
 }
 }
 }
-fn_1_49514(p->color);
-fn_1_496FC(p->unk_4, p->unk_6);
+font_set_color(p->color);
+font_set_pos(p->x, p->y);
 {
-f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->unk_1) / 48.0f);
-fn_1_4955C(scale_d, scale_d);
+f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->timer) / 48.0f);
+font_set_scale(scale_d, scale_d);
 }
-if (p->unk_1 == 1) {
-p->unk_0 = 2;
-p->unk_4 = p->unk_8;
-p->unk_6 = p->unk_A;
+if (p->timer == 1) {
+p->state = 2;
+p->x = p->target_x;
+p->y = p->target_y;
 }
 break;
 case 2:
-if (p->unk_1 == 0) {
-p->unk_1 = 4;
+if (p->timer == 0) {
+p->timer = 4;
 sound_se_play(0xA9010100);
 }
 ph = p->color;
 {
 f32 quarter = 0.25f;
-f = p->unk_1 * quarter;
+f = p->timer * quarter;
 {
 ph.r += (255 - ph.r) * f;
 ph.g += (255 - ph.g) * f;
 ph.b += (255 - ph.b) * f;
 }
 }
-fn_1_49514(ph);
-fn_1_496FC(p->unk_4, p->unk_6);
+font_set_color(ph);
+font_set_pos(p->x, p->y);
 {
 f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
-fn_1_4955C(scale_d, scale_d);
+font_set_scale(scale_d, scale_d);
 }
-loc_20 = lbl_1_rodata_26F8;
-loc_20.image = 0x8F09;
-loc_20.x = p->unk_4;
-loc_20.y = p->unk_6;
-loc_20.z = 0.13f;
-loc_20.scale_x = loc_20.scale_y = (1.5 + 2.0 * f);
-loc_20.flags = 0xA;
-fn_1_4F734((FontDrawPacket *)&loc_20);
-if (p->unk_1 == 1) {
-p->unk_0 = 3;
-if (strncmp(p->name, "\x81\xe7", 2) == 0) {
-strncpy(p->name, "\x81@", 2);
-name[0] = p->name[0];
-name[1] = p->name[1];
+packet = sprite_default_packet;
+packet.image = 0x8F09;
+packet.x = p->x;
+packet.y = p->y;
+packet.z = 0.13f;
+packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
+packet.flags = 0xA;
+SprToBuf((FontDrawPacket *)&packet);
+if (p->timer == 1) {
+p->state = 3;
+if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
+strncpy(p->letter, "\x81@", 2);
+name[0] = p->letter[0];
+name[1] = p->letter[1];
 }
 }
 break;
 case 3:
-fn_1_49514(p->color);
-fn_1_496FC(p->unk_4, p->unk_6);
-fn_1_4955C(1.6666666f, 1.6666666f);
+font_set_color(p->color);
+font_set_pos(p->x, p->y);
+font_set_scale(1.6666666f, 1.6666666f);
 break;
 case 4:
-if (p->unk_1 == 0) {
-fn_1_46B4(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
-fn_1_4060();
+if (p->timer == 0) {
+alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+event_finish_current();
 return;
 }
-fn_1_49514(p->color);
-fn_1_496FC(p->unk_4, p->unk_6);
+font_set_color(p->color);
+font_set_pos(p->x, p->y);
 {
-f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->unk_1));
-fn_1_4955C(scale_d, scale_d);
+f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->timer));
+font_set_scale(scale_d, scale_d);
 }
 {
-f32 alpha = p->unk_1;
+f32 alpha = p->timer;
 alpha *= 0.0625f;
-fn_1_495A0(alpha);
+font_set_alpha(alpha);
 }
 break;
 }
 #if VERSION == VERSION_PAL
-fn_1_495B0(0x80000000U);
+font_enable_flags(0x80000000U);
 #endif
-fn_1_4A0D8((const char *)name);
-p->unk_1--;
+font_print((const char *)name);
+p->timer--;
 }
 /* fzgx:end option_name_entry_fixed_letter_task */
 
 /* fzgx:begin option_name_entry_line_task */
-extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
+extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 #include "dol/boot_picture.h"
 
 /* One line of letters on the screen (one per character page), created in option_name_entry_init. */
@@ -466,7 +466,7 @@ typedef struct NameEntryLine {
     u8 cursor;
     u8 pad_3;
     u16 y;
-    f32 scale;
+    f32 glyph_size;
 } NameEntryLine;
 
 /* The glyph size of each column of the name line. */
@@ -498,18 +498,18 @@ void option_name_entry_line_task(NameEntryLine *line) {
     GXColor color;
     FontDrawPacket packet;
 
-    fn_800793D4(lbl_801A63D0, 0, 1024);
-    text = (char *)lbl_801A63D0;
-    if (lbl_4_bss_5684 != 0) {
-        fn_1_46B4(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
-        fn_1_4060();
+    av_copy_memset_lc(boot_picture_image_ptr, 0, 1024);
+    text = (char *)boot_picture_image_ptr;
+    if (option_name_entry_closing != 0) {
+        alloc_free_to_heap(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
+        event_finish_current();
         return;
     }
-    fn_1_49410();
-    fn_1_494DC(42);
-    fn_1_495C8(9);
-    fn_1_4966C(12.0f, 0.0f);
-    page = &((NameEntryPage *)lbl_4_bss_5680->unk_3C)[line->page];
+    font_reset();
+    font_set_type(42);
+    font_set_align(9);
+    font_set_spacing(12.0f, 0.0f);
+    page = &((NameEntryPage *)option_name_entry_work->pages)[line->page];
     if (page->cursor - 10 >= 0 && page->cursor + 11 <= page->count) {
         strncpy(text, page->rows[0] + (page->cursor - 10) * 2, 42);
     } else if (page->cursor < 10) {
@@ -532,14 +532,14 @@ void option_name_entry_line_task(NameEntryLine *line) {
         strcpy(text, page->rows[0] + (page->cursor - 10) * 2);
         strncat(text, page->rows[0], (page->cursor + 11 - page->count) * 2);
     }
-    if (line->page == lbl_4_bss_5680->unk_D) {
-        left = (char *)lbl_801A63D0 + 44;
-        right = (char *)lbl_801A63D0 + 88;
+    if (line->page == option_name_entry_work->page) {
+        left = (char *)boot_picture_image_ptr + 44;
+        right = (char *)boot_picture_image_ptr + 88;
         strncpy(left, text + 6, 14);
         strncpy(right, text + 22, 14);
         sprintf(text, "%s\201@\201@\201@%s", left, right);
     }
-    diff = line->page - lbl_4_bss_5680->unk_D;
+    diff = line->page - option_name_entry_work->page;
     if (diff < 0) {
         diff += 4;
     }
@@ -578,9 +578,9 @@ void option_name_entry_line_task(NameEntryLine *line) {
     if ((s32)step != 0) {
         line->y += step;
     } else {
-        line->y += fn_4_ADF4_sign(diff);
+        line->y += option_name_entry_sign(diff);
     }
-    line->scale += 0.2 * (size - line->scale);
+    line->glyph_size += 0.2 * (size - line->glyph_size);
     if (line->cursor + 1 == page->cursor || line->cursor - 1 > page->cursor) {
         line->offset_x = 36;
     } else if (line->cursor - 1 == page->cursor || line->cursor + 1 < page->cursor) {
@@ -591,15 +591,15 @@ void option_name_entry_line_task(NameEntryLine *line) {
     if ((s32)step != 0) {
         line->offset_x += step;
     } else {
-        line->offset_x += fn_4_ADF4_sign(diff);
+        line->offset_x += option_name_entry_sign(diff);
     }
     line->cursor = page->cursor;
     mark = strstr(text, "\201\350");
     while (mark != NULL) {
         offset = (mark - text) / 2 - (strlen(text) - 1) / 4;
-        packet = lbl_1_rodata_26F8;
+        packet = sprite_default_packet;
         packet.image = 0x8F0E;
-        packet.x = line->offset_x + 320 + offset * line->scale;
+        packet.x = line->offset_x + 320 + offset * line->glyph_size;
         if (PPC_ABS(offset) > 0) {
             sign = 1;
             if (offset < 0) {
@@ -610,40 +610,40 @@ void option_name_entry_line_task(NameEntryLine *line) {
         packet.y = line->y;
         packet.z = 10.1f;
         packet.flags = 10;
-        packet.scale_x = packet.scale_y = line->scale / 24.0;
+        packet.scale_x = packet.scale_y = line->glyph_size / 24.0;
         {
             GXColor black = {0, 0, 0, 255};
             GXColor white = {255, 255, 255, 255};
-            packet.color = fn_800081C8(black, white, 1.0f);
+            packet.color = color_pulse(black, white, 1.0f);
         }
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
         mark = strstr(mark + 2, "\201\350");
     }
-    fn_1_496FC(line->offset_x + 320, line->y);
-    fn_1_4955C(line->scale / 24.0, line->scale / 24.0);
-    fn_1_49514(color);
-    fn_1_4954C(10.0f);
-    fn_1_4A0D8(text);
+    font_set_pos(line->offset_x + 320, line->y);
+    font_set_scale(line->glyph_size / 24.0, line->glyph_size / 24.0);
+    font_set_color(color);
+    font_set_z(10.0f);
+    font_print(text);
 }
 /* fzgx:end option_name_entry_line_task */
 
 /* fzgx:begin option_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
-    struct fn_8_D630_obj *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    struct OptionNameEntryLetter *e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
 
-    e->unk_8 = index * 56 + 0x7E;
-    e->unk_A = 0x17A;
-    e->unk_0 = 1;
-    e->unk_1 = 0x18;
-    e->unk_4 = 0x140;
-    e->unk_6 = 0xB2;
-    e->name[0] = letter[0];
-    e->name[1] = letter[1];
+    e->target_x = index * 56 + 0x7E;
+    e->target_y = 0x17A;
+    e->state = 1;
+    e->timer = 0x18;
+    e->x = 0x140;
+    e->y = 0xB2;
+    e->letter[0] = letter[0];
+    e->letter[1] = letter[1];
     e->color = color;
-    e->unk_C = index;
-    fn_1_435C(lbl_4_bss_5680->unk_8);
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
+    e->index = index;
+    event_set_manager(option_name_entry_work->disp_manager);
+    event_set("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
 }
 
 void option_name_entry_main_task(void) {
@@ -659,37 +659,37 @@ void option_name_entry_main_task(void) {
     added = 0;
     erased = 0;
     changed = 0;
-    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31) && lbl_4_bss_5685 == 0) {
+    if (FLAG_BIT(option_name_entry_work->flags, 31) && option_name_entry_resume_requested == 0) {
         return;
     }
-    page = (NameEntryPage *)lbl_4_bss_5680->unk_3C + lbl_4_bss_5680->unk_D;
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 12)) {
+    page = (NameEntryPage *)option_name_entry_work->pages + option_name_entry_work->page;
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 12)) {
         if (page->cursor == page->count - 1) {
-            lbl_4_bss_5680->unk_0 |= 0x20000000;
+            option_name_entry_work->flags |= 0x20000000;
             sound_se_play(0xA9010F00);
         } else {
-            NameEntryPage *end;
+            NameEntryPage *page_iter;
 
 #if VERSION != VERSION_JPN
-            lbl_4_bss_5680->unk_F = 0;
+            option_name_entry_work->row = 0;
 #endif
-            end = (NameEntryPage *)lbl_4_bss_5680->unk_3C;
-            for (i = 0; i < lbl_4_bss_5680->unk_3B; i++, end++) {
-                end->cursor = end->count - 1;
+            page_iter = (NameEntryPage *)option_name_entry_work->pages;
+            for (i = 0; i < option_name_entry_work->page_count; i++, page_iter++) {
+                page_iter->cursor = page_iter->count - 1;
             }
             sound_se_play(0xA9010F00);
         }
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 8) && lbl_4_bss_5685 == 0) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 8) && option_name_entry_resume_requested == 0) {
         if (page->cursor == page->count - 1) {
-            lbl_4_bss_5680->unk_0 |= 0x20000000;
+            option_name_entry_work->flags |= 0x20000000;
             sound_se_play(0xA9010F00);
         } else {
-            pos = lbl_4_bss_5680->unk_E;
+            pos = option_name_entry_work->letter_index;
             added = 1;
-            if (lbl_4_bss_5680->unk_E == 7 && lbl_4_bss_5680->unk_36 != 0) {
+            if (option_name_entry_work->letter_index == 7 && option_name_entry_work->last_char != 0) {
                 erased = 1;
             }
-            switch (lbl_4_bss_5680->unk_F) {
+            switch (option_name_entry_work->row) {
             case 0:
                 src = page->rows[0] + page->cursor * 2;
                 break;
@@ -702,144 +702,144 @@ void option_name_entry_main_task(void) {
             }
             strncpy(letter, src, 2);
             if (strncmp(src, "\201\347", 2) == 0) {
-                strncpy((char *)&lbl_4_bss_5680->name[lbl_4_bss_5680->unk_E * 2], "\201@", 2);
+                strncpy((char *)&option_name_entry_work->name[option_name_entry_work->letter_index * 2], "\201@", 2);
             } else {
-                strncpy((char *)&lbl_4_bss_5680->name[lbl_4_bss_5680->unk_E * 2], src, 2);
+                strncpy((char *)&option_name_entry_work->name[option_name_entry_work->letter_index * 2], src, 2);
             }
-            if (lbl_4_bss_5680->unk_E < 7) {
-                lbl_4_bss_5680->unk_E++;
+            if (option_name_entry_work->letter_index < 7) {
+                option_name_entry_work->letter_index++;
             } else {
-                NameEntryPage *end = (NameEntryPage *)lbl_4_bss_5680->unk_3C;
+                NameEntryPage *page_iter = (NameEntryPage *)option_name_entry_work->pages;
                 s32 j;
 
-                for (j = 0; j < lbl_4_bss_5680->unk_3B; j++, end++) {
-                    end->cursor = end->count - 1;
+                for (j = 0; j < option_name_entry_work->page_count; j++, page_iter++) {
+                    page_iter->cursor = page_iter->count - 1;
                 }
             }
-            lbl_4_bss_5680->unk_F = 0;
+            option_name_entry_work->row = 0;
         }
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 9) && lbl_4_bss_5685 == 0) {
-        erased = lbl_4_bss_5680->unk_E != 0;
-        if (lbl_4_bss_5680->unk_E == 7 && lbl_4_bss_5680->unk_36 != 0) {
-            lbl_4_bss_5680->unk_36 = 0;
-            lbl_4_bss_5680->unk_37 = 0;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 9) && option_name_entry_resume_requested == 0) {
+        erased = option_name_entry_work->letter_index != 0;
+        if (option_name_entry_work->letter_index == 7 && option_name_entry_work->last_char != 0) {
+            option_name_entry_work->last_char = 0;
+            option_name_entry_work->last_char_trail = 0;
         } else {
-            if (lbl_4_bss_5680->unk_E != 0) {
-                lbl_4_bss_5680->unk_E--;
+            if (option_name_entry_work->letter_index != 0) {
+                option_name_entry_work->letter_index--;
             }
-            for (i = lbl_4_bss_5680->unk_E; i <= 7; i++) {
+            for (i = option_name_entry_work->letter_index; i <= 7; i++) {
                 if (i < 7) {
-                    lbl_4_bss_5680->name[i * 2] = lbl_4_bss_5680->name[i * 2 + 2];
-                    lbl_4_bss_5680->name[i * 2 + 1] = lbl_4_bss_5680->name[i * 2 + 3];
+                    option_name_entry_work->name[i * 2] = option_name_entry_work->name[i * 2 + 2];
+                    option_name_entry_work->name[i * 2 + 1] = option_name_entry_work->name[i * 2 + 3];
                 } else {
-                    lbl_4_bss_5680->name[i * 2] = 0;
-                    lbl_4_bss_5680->name[i * 2 + 1] = 0;
+                    option_name_entry_work->name[i * 2] = 0;
+                    option_name_entry_work->name[i * 2 + 1] = 0;
                 }
             }
         }
-        lbl_4_bss_5680->unk_F = 0;
-        pos = lbl_4_bss_5680->unk_E;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3)) {
-        if (lbl_4_bss_5680->unk_D == 0) {
-            lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_3B - 1;
+        option_name_entry_work->row = 0;
+        pos = option_name_entry_work->letter_index;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3)) {
+        if (option_name_entry_work->page == 0) {
+            option_name_entry_work->page = option_name_entry_work->page_count - 1;
         } else {
-            lbl_4_bss_5680->unk_D--;
+            option_name_entry_work->page--;
         }
-        lbl_4_bss_5680->unk_F = 0;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
-        if (lbl_4_bss_5680->unk_D == lbl_4_bss_5680->unk_3B - 1) {
-            lbl_4_bss_5680->unk_D = 0;
+        option_name_entry_work->row = 0;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
+        if (option_name_entry_work->page == option_name_entry_work->page_count - 1) {
+            option_name_entry_work->page = 0;
         } else {
-            lbl_4_bss_5680->unk_D++;
+            option_name_entry_work->page++;
         }
-        lbl_4_bss_5680->unk_F = 0;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
-               PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8)) {
+        option_name_entry_work->row = 0;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
+               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8)) {
         if (page->cursor == 0) {
             page->cursor = page->count - 1;
         } else {
             page->cursor--;
         }
-        lbl_4_bss_5680->unk_F = 0;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) ||
-               PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
+        option_name_entry_work->row = 0;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) ||
+               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
         if (page->cursor == page->count - 1) {
             page->cursor = 0;
         } else {
             page->cursor++;
         }
-        lbl_4_bss_5680->unk_F = 0;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].pressed.buttons, 11)) {
+        option_name_entry_work->row = 0;
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 11)) {
         changed = 1;
-        lbl_4_bss_5680->unk_F++;
-        if (lbl_4_bss_5680->unk_F > 2) {
-            lbl_4_bss_5680->unk_F = 0;
-        } else if (lbl_4_bss_5680->unk_F == 1) {
+        option_name_entry_work->row++;
+        if (option_name_entry_work->row > 2) {
+            option_name_entry_work->row = 0;
+        } else if (option_name_entry_work->row == 1) {
             if (page->rows[1] == NULL) {
                 changed = 0;
-                lbl_4_bss_5680->unk_F = 0;
+                option_name_entry_work->row = 0;
             } else if (strncmp(page->rows[1] + page->cursor * 2, "\201@", 2) == 0) {
                 changed = 0;
-                lbl_4_bss_5680->unk_F = 0;
+                option_name_entry_work->row = 0;
             }
-        } else if (lbl_4_bss_5680->unk_F == 2) {
+        } else if (option_name_entry_work->row == 2) {
             if (page->rows[2] == NULL) {
-                lbl_4_bss_5680->unk_F = 0;
+                option_name_entry_work->row = 0;
             } else if (strncmp(page->rows[2] + page->cursor * 2, "\201@", 2) == 0) {
-                lbl_4_bss_5680->unk_F = 0;
+                option_name_entry_work->row = 0;
             }
         }
     }
     {
-        s32 previous = lbl_4_bss_5680->unk_10;
+        s32 previous = option_name_entry_work->dial_speed;
 
-        lbl_4_bss_5680->unk_10 = lbl_1_bss_A48[lbl_4_bss_5680->unk_C].held.stickX >> 2;
-        if (lbl_4_bss_5680->unk_10 == 0) {
-            if (lbl_1_bss_A48[lbl_4_bss_5680->unk_C].held.stickX > 0) {
-                lbl_4_bss_5680->unk_10 = 1;
-            } else if (lbl_1_bss_A48[lbl_4_bss_5680->unk_C].held.stickX < 0) {
-                lbl_4_bss_5680->unk_10 = -1;
+        option_name_entry_work->dial_speed = pad_axes[option_name_entry_work->port].held.stickX >> 2;
+        if (option_name_entry_work->dial_speed == 0) {
+            if (pad_axes[option_name_entry_work->port].held.stickX > 0) {
+                option_name_entry_work->dial_speed = 1;
+            } else if (pad_axes[option_name_entry_work->port].held.stickX < 0) {
+                option_name_entry_work->dial_speed = -1;
             } else {
-                lbl_4_bss_5680->unk_10 = previous < 0 ? -1 : 1;
+                option_name_entry_work->dial_speed = previous < 0 ? -1 : 1;
             }
         }
-        lbl_4_bss_5680->unk_11 -= lbl_4_bss_5680->unk_10;
+        option_name_entry_work->dial_angle -= option_name_entry_work->dial_speed;
     }
     {
-        s32 diff = lbl_4_bss_5680->unk_E * 56 + 98 - lbl_4_bss_5680->unk_12;
+        s32 diff = option_name_entry_work->letter_index * 56 + 98 - option_name_entry_work->cursor_x;
         f64 step = 0.3 * diff;
 
         if ((s32)step != 0) {
-            lbl_4_bss_5680->unk_12 += step;
+            option_name_entry_work->cursor_x += step;
         } else {
-            lbl_4_bss_5680->unk_12 += diff < 0 ? -1 : diff > 0;
+            option_name_entry_work->cursor_x += diff < 0 ? -1 : diff > 0;
         }
     }
-    if (lbl_4_bss_5680->unk_14 != 0) {
-        lbl_4_bss_5680->unk_14--;
+    if (option_name_entry_work->up_arrow_timer != 0) {
+        option_name_entry_work->up_arrow_timer--;
     }
-    if (lbl_4_bss_5680->unk_15 != 0) {
-        lbl_4_bss_5680->unk_15--;
+    if (option_name_entry_work->down_arrow_timer != 0) {
+        option_name_entry_work->down_arrow_timer--;
     }
-    if (lbl_4_bss_5680->unk_16 != 0) {
-        lbl_4_bss_5680->unk_16--;
+    if (option_name_entry_work->left_arrow_timer != 0) {
+        option_name_entry_work->left_arrow_timer--;
     }
-    if (lbl_4_bss_5680->unk_17 != 0) {
-        lbl_4_bss_5680->unk_17--;
+    if (option_name_entry_work->right_arrow_timer != 0) {
+        option_name_entry_work->right_arrow_timer--;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3)) {
-        lbl_4_bss_5680->unk_14 = 8;
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3)) {
+        option_name_entry_work->up_arrow_timer = 8;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
-        lbl_4_bss_5680->unk_15 = 8;
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
+        option_name_entry_work->down_arrow_timer = 8;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
-        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8)) {
-        lbl_4_bss_5680->unk_16 = 8;
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8)) {
+        option_name_entry_work->left_arrow_timer = 8;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) ||
-        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
-        lbl_4_bss_5680->unk_17 = 8;
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
+        option_name_entry_work->right_arrow_timer = 8;
     }
     if (added) {
         GXColor color = {0, 255, 255, 0};
@@ -847,10 +847,10 @@ void option_name_entry_main_task(void) {
         name_entry_fly_letter(pos, letter, color);
     }
     if (erased) {
-        lbl_4_bss_5680->unk_20 |= 0x80000000U >> pos;
+        option_name_entry_work->erase_bits |= 0x80000000U >> pos;
     }
     if (added) {
-        lbl_4_bss_5680->unk_3A = 12;
+        option_name_entry_work->dial_pulse_timer = 12;
     }
     if (added) {
         sound_se_play(0xA9010F00);
@@ -861,20 +861,20 @@ void option_name_entry_main_task(void) {
     if (changed) {
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 3) ||
-        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 2)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 0) ||
-        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 8) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.buttons, 1) ||
-        PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_5680->unk_C].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
         sound_se_play(0xA9010000);
     }
-    if (lbl_4_bss_5685 != 0) {
+    if (option_name_entry_resume_requested != 0) {
         sound_se_play(0xA9010200);
-        FLAG_CLEAR(lbl_4_bss_5680->unk_0, 31);
+        FLAG_CLEAR(option_name_entry_work->flags, 31);
     }
-    lbl_4_bss_5685 = 0;
+    option_name_entry_resume_requested = 0;
 }
 /* fzgx:end option_name_entry_main_task */
 
@@ -895,32 +895,32 @@ void option_name_entry_disp_main_task(void) {
     u8 buf[3];
     f32 pulse_scale;
     f32 cursor_scale;
-    u32 char_index;
-    u32 empty_index;
-    u32 text_index;
-    u32 cursor_x;
+    u32 slot_x;
+    u32 slot_index;
+    u32 empty_slot;
+    u32 empty_slot_x;
     u8 *text;
     NameEntryPage *alphabet;
-    fn_1_49410();
+    font_reset();
     {
-        alphabet = (NameEntryPage *)lbl_4_bss_5680->unk_3C + lbl_4_bss_5680->unk_D;
-        if (lbl_4_bss_5680->unk_3A != 0) {
-            pulse_scale = name_entry_pulse_scale(lbl_4_bss_5680->unk_3A);
-            lbl_4_bss_5680->unk_3A--;
+        alphabet = (NameEntryPage *)option_name_entry_work->pages + option_name_entry_work->page;
+        if (option_name_entry_work->dial_pulse_timer != 0) {
+            pulse_scale = name_entry_pulse_scale(option_name_entry_work->dial_pulse_timer);
+            option_name_entry_work->dial_pulse_timer--;
         } else {
             pulse_scale = 1.0f;
         }
-        fn_1_134AD4();
-        if (lbl_1_bss_960 != 3) {
-            packet = lbl_1_rodata_26F8;
+        SelS_DispSpriteBG();
+        if (mode_current != 3) {
+            packet = sprite_default_packet;
             packet.image = 0x8F0C;
             packet.x = (167.0f);
             packet.y = (38.0f);
             packet.z = (0.5f);
             packet.flags = 0xA;
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
         }
-        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
+        if (!FLAG_BIT(option_name_entry_work->flags, 31)) {
 #if VERSION == VERSION_PAL
             char *prompts[6] = {
                 "Please enter your name.",
@@ -931,94 +931,110 @@ void option_name_entry_disp_main_task(void) {
                 "\226\274\221O\202\360\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
             };
 
-            fn_1_1380F0(prompts[lbl_801A66B4]);
+            sels_disp_message_bar(prompts[main_language]);
 #else
-            if (lbl_801A66B4 == 5) {
-                fn_1_1380F0("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
+            if (main_language == 5) {
+                sels_disp_message_bar("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
-                fn_1_1380F0("Please enter your name.  ");
+                sels_disp_message_bar("Please enter your name.  ");
             }
 #endif
         } else {
-            fn_1_1380F0(lbl_1_data_418D4[lbl_801A66B4]);
+            sels_disp_message_bar(sels_wait_messages[main_language]);
         }
-        fn_1_13ABA8(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
-        packet = lbl_1_rodata_26F8;
+        sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
+        packet = sprite_default_packet;
         packet.image = 0x8F0A;
         packet.x = (0.0f);
         packet.y = (68.0f);
         packet.z = (10.1999998f);
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
         packet.x = (320.0f);
         packet.flags |= 0x80000;
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
         packet.image = 0x8F08;
         packet.x = (140.0f);
         packet.y = (98.0f);
         packet.z = (0.189999998f);
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
         packet.x = (320.0f);
         packet.flags |= 0x80000;
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
         packet.image = 0x8F05;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.180000007f);
         packet.flags = 0xA;
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
         packet.image = 0x8F06;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.170000002f);
         packet.flags = 0xA;
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
         packet.image = 0x8F0B;
-        empty_index = 0;
-        char_index = 0x62;
+        slot_index = 0;
+        slot_x = 0x62;
         packet.y = (352.0f);
         packet.z = (0.159999996f);
         do {
-            packet.x = char_index;
-            fn_1_4F734(&packet);
-            empty_index += 1;
-            char_index += 0x38;
-        } while (empty_index < 8);
-        packet = lbl_1_rodata_26F8;
+            packet.x = slot_x;
+            SprToBuf(&packet);
+            slot_index += 1;
+            slot_x += 0x38;
+        } while (slot_index < 8);
+        packet = sprite_default_packet;
         packet.image = 0x8F07;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.150000006f);
         packet.flags = 0xA;
-        packet.rotation_z = ((lbl_4_bss_5680->unk_11 << 8) & 0xFF00);
+        packet.rotation_z = ((option_name_entry_work->dial_angle << 8) & 0xFF00);
         if ((1.0) != pulse_scale) {
             packet.scale_y = pulse_scale;
             packet.scale_x = pulse_scale;
         }
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
         packet.x = (320.0f);
         packet.z = (0.140000001f);
         packet.flags = 0xA;
         packet.image = 0x8F0D;
         packet.y = (110.0f);
         {
-            u32 v = lbl_4_bss_5680->unk_14;
-            struct NameEntryColor tab_color = {0, 0, 0, 0};
-                        tab_color.r = (v * 0x10) & 0xF0;
-            tab_color.g = (v * 0x10) & 0xF0;
-            tab_color.b = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&tab_color;
+            u32 v = option_name_entry_work->up_arrow_timer;
+            struct NameEntryColor up_color = {0, 0, 0, 0};
+                        up_color.r = (v * 0x10) & 0xF0;
+            up_color.g = (v * 0x10) & 0xF0;
+            up_color.b = (v * 0x10) & 0xF0;
+            *(u32 *)&packet.color_add = *(u32 *)&up_color;
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734(&packet);
+        SprToBuf(&packet);
         packet.y = (250.0f);
         packet.image = 0x8F02;
         {
-            u32 v = lbl_4_bss_5680->unk_15;
+            u32 v = option_name_entry_work->down_arrow_timer;
+            struct NameEntryColor down_color = {0, 0, 0, 0};
+                        down_color.r = (v * 0x10) & 0xF0;
+            down_color.g = (v * 0x10) & 0xF0;
+            down_color.b = (v * 0x10) & 0xF0;
+            *(u32 *)&packet.color_add = *(u32 *)&down_color;
+            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
+        }
+        SprToBuf(&packet);
+        packet = sprite_default_packet;
+        packet.y = (180.0f);
+        packet.z = (0.140000001f);
+        packet.x = (250.0f);
+        packet.flags = 0xA;
+        packet.image = 0x8F04;
+        {
+            u32 v = option_name_entry_work->left_arrow_timer;
             struct NameEntryColor left_color = {0, 0, 0, 0};
                         left_color.r = (v * 0x10) & 0xF0;
             left_color.g = (v * 0x10) & 0xF0;
@@ -1026,15 +1042,11 @@ void option_name_entry_disp_main_task(void) {
             *(u32 *)&packet.color_add = *(u32 *)&left_color;
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734(&packet);
-        packet = lbl_1_rodata_26F8;
-        packet.y = (180.0f);
-        packet.z = (0.140000001f);
-        packet.x = (250.0f);
-        packet.flags = 0xA;
-        packet.image = 0x8F04;
+        SprToBuf(&packet);
+        packet.x = (390.0f);
+        packet.flags |= 0x80000;
         {
-            u32 v = lbl_4_bss_5680->unk_16;
+            u32 v = option_name_entry_work->right_arrow_timer;
             struct NameEntryColor right_color = {0, 0, 0, 0};
                         right_color.r = (v * 0x10) & 0xF0;
             right_color.g = (v * 0x10) & 0xF0;
@@ -1042,50 +1054,38 @@ void option_name_entry_disp_main_task(void) {
             *(u32 *)&packet.color_add = *(u32 *)&right_color;
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
-        fn_1_4F734(&packet);
-        packet.x = (390.0f);
-        packet.flags |= 0x80000;
-        {
-            u32 v = lbl_4_bss_5680->unk_17;
-            struct NameEntryColor cursor_color = {0, 0, 0, 0};
-                        cursor_color.r = (v * 0x10) & 0xF0;
-            cursor_color.g = (v * 0x10) & 0xF0;
-            cursor_color.b = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
-            packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
-        }
-        fn_1_4F734(&packet);
-        if (lbl_4_bss_5680->unk_E != 7 || lbl_4_bss_5680->unk_36 == 0) {
-            packet = lbl_1_rodata_26F8;
+        SprToBuf(&packet);
+        if (option_name_entry_work->letter_index != 7 || option_name_entry_work->last_char == 0) {
+            packet = sprite_default_packet;
             packet.y = (378.0f);
             packet.image = 0x8F09;
             packet.z = (0.129999995f);
-            cursor_scale = 1.1 + 0.25 * lbl_8006D188((lbl_801A66A0 << 8) & 0xFF00);
+            cursor_scale = 1.1 + 0.25 * mathutil_sin((game_frame_count << 8) & 0xFF00);
             packet.flags = 0xA;
             packet.scale_y = cursor_scale;
             packet.scale_x = cursor_scale;
-            text_index = lbl_4_bss_5680->unk_E;
-            cursor_x = (text_index * 0x38) + 0x7C;
-            while (text_index < 8) {
-                packet.x = cursor_x;
-                fn_1_4F734(&packet);
-                cursor_x += 0x38;
-                text_index += 1;
+            empty_slot = option_name_entry_work->letter_index;
+            empty_slot_x = (empty_slot * 0x38) + 0x7C;
+            while (empty_slot < 8) {
+                packet.x = empty_slot_x;
+                SprToBuf(&packet);
+                empty_slot_x += 0x38;
+                empty_slot += 1;
             }
         }
-        if (!FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
-            packet = lbl_1_rodata_26F8;
+        if (!FLAG_BIT(option_name_entry_work->flags, 31)) {
+            packet = sprite_default_packet;
             packet.image = 0x8F00;
-            packet.x = (lbl_4_bss_5680->unk_12);
+            packet.x = (option_name_entry_work->cursor_x);
             packet.y = (346.0f);
             packet.z = (0.119999997f);
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
             packet.image = 0x8F01;
             packet.y = (397.0f);
-            fn_1_4F734(&packet);
+            SprToBuf(&packet);
         }
         memset(buf, 0, 3);
-        switch (lbl_4_bss_5680->unk_F) {
+        switch (option_name_entry_work->row) {
         case 0:
         default:
             text = (u8 *)(alphabet->rows[0] + alphabet->cursor * 2);
@@ -1098,40 +1098,40 @@ void option_name_entry_disp_main_task(void) {
             break;
         }
         strncpy((char *)buf, (const char *)text, 2);
-        fn_1_49410();
-        fn_1_494DC(0x2A);
-        fn_1_495C8(9);
-        fn_1_496FC((321.0f), (178.0f));
+        font_reset();
+        font_set_type(0x2A);
+        font_set_align(9);
+        font_set_pos((321.0f), (178.0f));
         {
             f64 t = (2.1666666666666665) * pulse_scale;
-            fn_1_4955C(t, t);
+            font_set_scale(t, t);
         }
 #if VERSION == VERSION_PAL
-        fn_1_495B0(0x80000000U);
+        font_enable_flags(0x80000000U);
 #endif
-        fn_1_4A0D8((const char *)buf);
-        packet = lbl_1_rodata_26F8;
+        font_print((const char *)buf);
+        packet = sprite_default_packet;
         packet.image = 0x8F03;
         packet.x = (118.0f);
         packet.y = (118.0f);
         packet.z = (0.189999998f);
-        fn_1_4F734(&packet);
-        fn_1_49410();
-        fn_1_494DC(0x2A);
-        fn_1_496FC((140.0f), (118.0f));
+        SprToBuf(&packet);
+        font_reset();
+        font_set_type(0x2A);
+        font_set_pos((140.0f), (118.0f));
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        if (lbl_801A66B4 == 5) {
-            fn_1_4955C((0.625f), (0.625f));
+        if (main_language == 5) {
+            font_set_scale((0.625f), (0.625f));
         } else {
-            fn_1_4955C((0.5f), (0.5f));
-            fn_1_49590((0.300000012f));
-            fn_1_495B0(0x80000000U);
+            font_set_scale((0.5f), (0.5f));
+            font_set_space_scale((0.300000012f));
+            font_enable_flags(0x80000000U);
         }
-        fn_1_4A0D8(alphabet->label);
-        fn_1_133DBC((void *)1);
+        font_print(alphabet->label);
+        SelS_DispPolygonBG((void *)1);
     }
 }
 /* fzgx:end option_name_entry_disp_main_task */
@@ -1141,132 +1141,132 @@ typedef union Word8 {
 u32 w;
 f32 f;
 } Word8;
-typedef struct Node {
-u8 unk_0;
+typedef struct NameEntryLineInit {
+u8 page;
 u8 pad_1[3];
-u16 unk_4;
-Word8 unk_8;
-s8 unk_c;
+u16 y;
+Word8 glyph_size;
+s8 port;
 u8 pad_d[0x5];
-u16 unk_12;
+u16 cursor_x;
 u8 pad_14[0x4];
-u32 unk_18;
-u32 unk_1c;
+u32 unused_word;
+u32 unused_second_word;
 u8 pad_20[0x1b];
-u8 unk_3b;
-u32 unk_3c;
-} Node;
+u8 page_count;
+u32 pages;
+} NameEntryLineInit;
 
 /* Creates the letter object for one character of the name. */
 static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
-    struct fn_8_D630_obj *e;
+    struct OptionNameEntryLetter *e;
 
-    e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
-    e->unk_8 = index * 0x38 + 0x7E;
-    e->unk_A = 0x17A;
-    e->unk_0 = 2;
-    e->unk_1 = 0;
-    e->unk_4 = e->unk_8;
-    e->unk_6 = e->unk_A;
-    e->name[0] = ch[0];
-    e->name[1] = ch[1];
+    e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    e->target_x = index * 0x38 + 0x7E;
+    e->target_y = 0x17A;
+    e->state = 2;
+    e->timer = 0;
+    e->x = e->target_x;
+    e->y = e->target_y;
+    e->letter[0] = ch[0];
+    e->letter[1] = ch[1];
     e->color = *color;
-    e->unk_C = index;
-    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
+    e->index = index;
+    event_set("name_entry_fixed_letter", (TaskCallback)option_name_entry_fixed_letter_task, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
-static void name_entry_set_default_name(void) {
+static void name_entry_set_name_if_empty(void) {
     u32 i;
 
-    if (lbl_4_bss_5680->name[0] == 0) {
-        if (lbl_801A66B4 == 5) {
-            strcpy((char *)lbl_4_bss_5680->name, "\203G\203t\203[\203\215");
+    if (option_name_entry_work->name[0] == 0) {
+        if (main_language == 5) {
+            strcpy((char *)option_name_entry_work->name, "\203G\203t\203[\203\215");
         } else {
-            strcpy((char *)lbl_4_bss_5680->name, "\202e\201|\202y\202d\202q\202n");
+            strcpy((char *)option_name_entry_work->name, "\202e\201|\202y\202d\202q\202n");
         }
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
-            fn_1_435C(lbl_4_bss_5680->unk_8);
+            event_set_manager(option_name_entry_work->disp_manager);
             i = 0;
-            while (lbl_4_bss_5680->name[i * 2] != 0) {
-                name_entry_add_letter(i, &lbl_4_bss_5680->name[i * 2], &color);
+            while (option_name_entry_work->name[i * 2] != 0) {
+                name_entry_add_letter(i, &option_name_entry_work->name[i * 2], &color);
                 i++;
             }
         }
-        lbl_4_bss_5680->unk_E = i;
+        option_name_entry_work->letter_index = i;
     }
 }
 
-void option_name_entry_init(TaskManager *arg0, TaskManager *arg1, u8 arg2) {
-Node *n;
+void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
+NameEntryLineInit *n;
 u32 i;
 
 u16 *clear;
-lbl_4_bss_5680 = (Obj_4_bss_5680_Target *)fn_1_45D0(__OSCurrHeap, sizeof(Obj_4_bss_5680_Target), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
-fn_800793D4(lbl_4_bss_5680, 0, 0x40);
-lbl_4_bss_5680->unk_4 = arg0;
-lbl_4_bss_5680->unk_8 = arg1;
-fn_1_435C(arg0);
-lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)option_name_entry_main_task, 0, 0xa);
-fn_1_47F74(0x8f);
-if (lbl_1_bss_960 != 1) {
-fn_1_47F74(0x9a);
-fn_1_47F74(0x9e);
-game_b_load_extra_by_index(1);
+option_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
+av_copy_memset_lc(option_name_entry_work, 0, 0x40);
+option_name_entry_work->main_manager = main_manager;
+option_name_entry_work->disp_manager = disp_manager;
+event_set_manager(main_manager);
+option_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)option_name_entry_main_task, 0, 0xa);
+bitmap_load(0x8f);
+if (mode_current != 1) {
+bitmap_load(0x9a);
+bitmap_load(0x9e);
+scene_models_load(1);
 }
-fn_1_435C(arg1);
-lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)option_name_entry_disp_main_task, 0, 0xa);
+event_set_manager(disp_manager);
+option_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)option_name_entry_disp_main_task, 0, 0xa);
 #if VERSION == VERSION_PAL
-lbl_4_bss_5680->unk_3C = name_entry_pages[lbl_801A66B4];
-lbl_4_bss_5680->unk_3B = name_entry_page_counts[lbl_801A66B4];
+option_name_entry_work->pages = name_entry_pages[main_language];
+option_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-if (lbl_801A66B4 == 5) {
-lbl_4_bss_5680->unk_3C = lbl_4_data_2F78;
-lbl_4_bss_5680->unk_3B = 4;
+if (main_language == 5) {
+option_name_entry_work->pages = option_name_entry_japanese_pages;
+option_name_entry_work->page_count = 4;
 } else {
-lbl_4_bss_5680->unk_3C = lbl_4_data_2FC8;
-lbl_4_bss_5680->unk_3B = 4;
+option_name_entry_work->pages = option_name_entry_latin_pages;
+option_name_entry_work->page_count = 4;
 }
 #endif
 i = 0;
-while (i < lbl_4_bss_5680->unk_3B) {
-n = (Node *)fn_1_45D0(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
-fn_800793D4(n, 0, 0xc);
-n->unk_0 = i;
+while (i < option_name_entry_work->page_count) {
+n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
+av_copy_memset_lc(n, 0, 0xc);
+n->page = i;
 switch ((u8)i) {
 case 0:
-n->unk_4 = 0xb2;
-n->unk_8.f = name_entry_glyph_size(0);
+n->y = 0xb2;
+n->glyph_size.f = name_entry_glyph_size(0);
 break;
 case 1:
-n->unk_4 = 0x114;
-n->unk_8.f = name_entry_glyph_size(1);
+n->y = 0x114;
+n->glyph_size.f = name_entry_glyph_size(1);
 break;
 case 2:
-n->unk_4 = 0x139;
-n->unk_8.f = name_entry_glyph_size(2);
+n->y = 0x139;
+n->glyph_size.f = name_entry_glyph_size(2);
 break;
 case 3:
-n->unk_4 = 0x54;
-n->unk_8.f = name_entry_glyph_size(1);
+n->y = 0x54;
+n->glyph_size.f = name_entry_glyph_size(1);
 break;
 }
-fn_1_3F8C("name_entry_line", (TaskCallback)option_name_entry_line_task, n, 0xb);
+event_set("name_entry_line", (TaskCallback)option_name_entry_line_task, n, 0xb);
 i++;
 }
-lbl_4_bss_5680->unk_C = arg2;
+option_name_entry_work->port = port;
 i = 0;
-clear = (u16 *)lbl_4_bss_5680->unk_3C;
-while (i < lbl_4_bss_5680->unk_3B) {
+clear = (u16 *)option_name_entry_work->pages;
+while (i < option_name_entry_work->page_count) {
 *clear = 0;
 i++;
 }
-lbl_4_bss_5680->unk_12 = 0x62;
+option_name_entry_work->cursor_x = 0x62;
 sound_se_play(0xa9100000U);
-lbl_4_bss_5684 = 0;
-lbl_4_bss_5685 = 0;
+option_name_entry_closing = 0;
+option_name_entry_resume_requested = 0;
 }
 /* fzgx:end option_name_entry_init */
 
@@ -1277,75 +1277,75 @@ s32 option_name_entry_update(void) {
     u32 i;
 
     res = 0;
-    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 30)) {
+    if (FLAG_BIT(option_name_entry_work->flags, 30)) {
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
-            fn_1_435C(lbl_4_bss_5680->unk_8);
+            event_set_manager(option_name_entry_work->disp_manager);
             i = 0;
-            while (lbl_4_bss_5680->name[i * 2] != 0) {
-                name_entry_add_letter(i, &lbl_4_bss_5680->name[i * 2], &color);
+            while (option_name_entry_work->name[i * 2] != 0) {
+                name_entry_add_letter(i, &option_name_entry_work->name[i * 2], &color);
                 i++;
             }
         }
-        FLAG_CLEAR(lbl_4_bss_5680->unk_0, 30);
+        FLAG_CLEAR(option_name_entry_work->flags, 30);
     }
-    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 31)) {
+    if (FLAG_BIT(option_name_entry_work->flags, 31)) {
         return 1;
     }
-    if (FLAG_BIT(lbl_4_bss_5680->unk_0, 29) || FLAG_BIT(lbl_4_bss_5680->unk_0, 28)) {
+    if (FLAG_BIT(option_name_entry_work->flags, 29) || FLAG_BIT(option_name_entry_work->flags, 28)) {
         sound_se_play(0xA9010100);
-        FLAG_CLEAR(lbl_4_bss_5680->unk_0, 29);
-        FLAG_CLEAR(lbl_4_bss_5680->unk_0, 28);
-        lbl_4_bss_5680->unk_0 |= 0x80000000;
-        if (fn_1_14CEB8((u8 *)lbl_4_bss_5680->name) != 0) {
+        FLAG_CLEAR(option_name_entry_work->flags, 29);
+        FLAG_CLEAR(option_name_entry_work->flags, 28);
+        option_name_entry_work->flags |= 0x80000000;
+        if (name_entry_censor_name((u8 *)option_name_entry_work->name) != 0) {
             bit = 0;
-            lbl_4_bss_5680->unk_0 |= 0x40000000;
-            while (lbl_4_bss_5680->name[bit * 2] != 0) {
-                lbl_4_bss_5680->unk_20 |= 0x80000000 >> bit;
+            option_name_entry_work->flags |= 0x40000000;
+            while (option_name_entry_work->name[bit * 2] != 0) {
+                option_name_entry_work->erase_bits |= 0x80000000 >> bit;
                 bit++;
             }
         }
-        name_entry_set_default_name();
+        name_entry_set_name_if_empty();
         res = 1;
     }
     return res;
 }
 /* fzgx:end option_name_entry_update */
 
-/* fzgx:begin option_name_entry_finish */
-// Initialize the option name-entry state and dispatch the next menu resources.
-void option_name_entry_finish(void) {
-    lbl_4_bss_5684 = 1;
-    fn_1_435C(lbl_4_bss_5680->unk_4);
-    fn_1_426C(lbl_4_bss_5680->unk_18);
-    fn_1_A8F78();
-    fn_1_48140(143);
+/* fzgx:begin option_name_entry_exit */
+// Ends the name entry screen: ends its tasks, frees its images and the work area.
+void option_name_entry_exit(void) {
+    option_name_entry_closing = 1;
+    event_set_manager(option_name_entry_work->main_manager);
+    event_remove(option_name_entry_work->main_task);
+    debug_text_clear();
+    bitmap_free(143);
 
-    if (lbl_1_bss_960 != 1) {
-        if (lbl_1_bss_960 != 3) {
-            game_b_free_extra(1);
-            fn_1_48140(154);
+    if (mode_current != 1) {
+        if (mode_current != 3) {
+            scene_models_free(1);
+            bitmap_free(154);
         }
-        fn_1_48140(158);
+        bitmap_free(158);
     }
 
-    fn_1_435C(lbl_4_bss_5680->unk_8);
-    fn_1_426C(lbl_4_bss_5680->unk_1C);
-    fn_1_46B4(__OSCurrHeap, lbl_4_bss_5680, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
-    lbl_4_bss_5680 = 0;
+    event_set_manager(option_name_entry_work->disp_manager);
+    event_remove(option_name_entry_work->disp_task);
+    alloc_free_to_heap(__OSCurrHeap, option_name_entry_work, "name_entry.c", VERSION_SELECT(1378, 1482, 1376));
+    option_name_entry_work = 0;
 }
-/* fzgx:end option_name_entry_finish */
+/* fzgx:end option_name_entry_exit */
 
 /* fzgx:begin option_name_entry_get_name */
 // Copies the name-entry data into the active name-entry buffer.
-void option_name_entry_get_name(char *arg0) {
-    strcpy(arg0, (const char *)lbl_4_bss_5680->name);
+void option_name_entry_get_name(char *dest) {
+    strcpy(dest, (const char *)option_name_entry_work->name);
 }
 /* fzgx:end option_name_entry_get_name */
 
-/* fzgx:begin option_name_entry_request_close */
-void option_name_entry_request_close(void) {
-    lbl_4_bss_5685 = 1;
+/* fzgx:begin option_name_entry_resume */
+void option_name_entry_resume(void) {
+    option_name_entry_resume_requested = 1;
 }
-/* fzgx:end option_name_entry_request_close */
+/* fzgx:end option_name_entry_resume */

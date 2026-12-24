@@ -57,12 +57,12 @@ s32 InitMetroTRKCommTable(s32 transport);
 extern s32 OSEnableScheduler(void);
 extern void TRKLoadContext(u32 context, u32 exception);
 
-void TRKEXICallBack(u32 arg0, u32 arg1);
+void TRKEXICallBack(u32 chan, u32 context);
 
 /* --- dol/TRKTargetContinue.c --- */
 extern void ReserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
-extern void TRKTargetSetStopped(u32 arg0);
+extern void TRKTargetSetStopped(u32 chan);
 extern void UnreserveEXI2Port(void);
 
 s32 TRKTargetContinue(void) {

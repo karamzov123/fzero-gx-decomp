@@ -29,12 +29,12 @@ ARCallback ARRegisterDMACallback(ARCallback callback) {
 }
 
 u32 ARGetDMAStatus(void) {
-    u32 v0;
-    u32 t0;
-    t0 = OSDisableInterrupts();
-    v0 = __DSPRegs[5] & 0x200;
-    OSRestoreInterrupts(t0);
-    return v0;
+    u32 status;
+    u32 interrupt_state;
+    interrupt_state = OSDisableInterrupts();
+    status = __DSPRegs[5] & 0x200;
+    OSRestoreInterrupts(interrupt_state);
+    return status;
 }
 
 void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length) {
@@ -65,11 +65,11 @@ u32 ARAlloc(u32 value) {
     return previous;
 }
 
-u32 ARFree(u32 *arg0) {
+u32 ARFree(u32 *length) {
     u32 state = OSDisableInterrupts();
     __AR_BlockLength = (u32 *)((u8 *)__AR_BlockLength - 4);
-    if (arg0 != 0) {
-        *arg0 = *__AR_BlockLength;
+    if (length != 0) {
+        *length = *__AR_BlockLength;
     }
     {
         u32 value = *__AR_BlockLength;
@@ -122,10 +122,10 @@ u32 ARInit(u32 *stack_index_addr, u32 num_entries) {
 
 void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext exceptionContext;
-    u16 tmp;
-    tmp = __DSPRegs[5];
-    tmp = (u16)((tmp & ~0x00000088) | 0x20);
-    __DSPRegs[5] = tmp;
+    u16 dsp_control;
+    dsp_control = __DSPRegs[5];
+    dsp_control = (u16)((dsp_control & ~0x00000088) | 0x20);
+    __DSPRegs[5] = dsp_control;
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
     if (__AR_Callback) {
@@ -148,10 +148,10 @@ void __ARClearInterrupt(void);
 #if VERSION == VERSION_PAL
 /* PAL's SDK build keeps these two as ordinary functions between __ARHandler and __ARChecksize. */
 void __ARClearInterrupt(void) {
-    u16 tmp;
-    tmp = __DSPRegs[5];
-    tmp = (u16)((tmp & ~(0x00000080 | 0x00000008)) | 0x00000020);
-    __DSPRegs[5] = tmp;
+    u16 dsp_control;
+    dsp_control = __DSPRegs[5];
+    dsp_control = (u16)((dsp_control & ~(0x00000080 | 0x00000008)) | 0x00000020);
+    __DSPRegs[5] = dsp_control;
 }
 
 u16 __ARGetInterruptStatus(void) {
@@ -159,10 +159,10 @@ u16 __ARGetInterruptStatus(void) {
 }
 #else
 static inline void __ARClearInterrupt(void) {
-    u16 tmp;
-    tmp = __DSPRegs[5];
-    tmp = (u16)((tmp & ~(0x00000080 | 0x00000008)) | 0x00000020);
-    __DSPRegs[5] = tmp;
+    u16 dsp_control;
+    dsp_control = __DSPRegs[5];
+    dsp_control = (u16)((dsp_control & ~(0x00000080 | 0x00000008)) | 0x00000020);
+    __DSPRegs[5] = dsp_control;
 }
 #endif
 

@@ -45,14 +45,14 @@ typedef struct GcCiDebug {
     s32 canceling;
 } GcCiDebug;
 
-GcCiDebug lbl_801878B8;
-void *lbl_801878C4;
-CvFsErrorCallback lbl_801878C8;
-GcCiObject lbl_801878CC[GCCI_MAX_HANDLES];
+GcCiDebug gcci_debug;
+void *gcci_error_object;
+CvFsErrorCallback gcci_error_callback;
+GcCiObject gcci_obj[GCCI_MAX_HANDLES];
 // Retail startup reads and writes this trailing word without changing its value.
 static volatile u32 sGcCiStartupWord;
 
-extern char lbl_80188870[256];
+extern char gcci_root_dir[256];
 
 s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
 s32 DVDGetDriveStatus(void);
@@ -91,8 +91,8 @@ static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiG
 
 
 static inline void gcci_call_error(const char *message, void *handle) {
-    if (lbl_801878C8 != 0) {
-        lbl_801878C8(lbl_801878C4, message, handle);
+    if (gcci_error_callback != 0) {
+        gcci_error_callback(gcci_error_object, message, handle);
     }
 }
 
@@ -125,11 +125,11 @@ static inline void gcci_update_transfer(GcCiObject *handle) {
         return;
     }
     handle->dvd_status = DVDGetCommandBlockStatus(&handle->file_info.cb);
-    lbl_801878B8.dvd_status = handle->dvd_status;
+    gcci_debug.dvd_status = handle->dvd_status;
     switch (handle->dvd_status) {
     case DVD_STATE_FATAL_ERROR:
         handle->status = GCCI_STATUS_ERROR;
-        lbl_801878B8.transfer_status = GCCI_STATUS_ERROR;
+        gcci_debug.transfer_status = GCCI_STATUS_ERROR;
         break;
     case DVD_STATE_END:
         read_length = handle->request_sectors * handle->sector_length;
@@ -143,14 +143,14 @@ static inline void gcci_update_transfer(GcCiObject *handle) {
             DCStoreRange(fill, nbyte);
         }
         handle->status = GCCI_STATUS_COMPLETE;
-        lbl_801878B8.transfer_status = GCCI_STATUS_COMPLETE;
+        gcci_debug.transfer_status = GCCI_STATUS_COMPLETE;
         break;
     case DVD_STATE_CANCELED:
         read_length = DVDGetTransferredSize(&handle->file_info);
         DCInvalidateRange(handle->transfer_buffer, read_length);
         handle->transfer_length = handle->sector_length * (read_length / handle->sector_length);
         handle->sector_position += read_length / handle->sector_length;
-        handle->status = lbl_801878B8.transfer_status = GCCI_STATUS_IDLE;
+        handle->status = gcci_debug.transfer_status = GCCI_STATUS_IDLE;
         break;
     }
 }
@@ -192,9 +192,9 @@ static inline void gcci_StopTr(void *object) {
     }
     DVDGetCommandBlockStatus(&handle->file_info.cb);
     DVDGetDriveStatus();
-    lbl_801878B8.canceling = 1;
+    gcci_debug.canceling = 1;
     cancel_result = DVDCancel(&handle->file_info.cb);
-    lbl_801878B8.canceling = 0;
+    gcci_debug.canceling = 0;
     if (cancel_result < 0) {
         gcci_call_error(sGcCiCancelFailed, handle);
         return;
@@ -202,7 +202,7 @@ static inline void gcci_StopTr(void *object) {
     start = OSTicksToMilliseconds(OSGetTick());
     while (!gcci_is_dvd_finished(handle)) {
         handle->dvd_status = DVDGetCommandBlockStatus(&handle->file_info.cb);
-        lbl_801878B8.dvd_status = handle->dvd_status;
+        gcci_debug.dvd_status = handle->dvd_status;
         current = OSTicksToMilliseconds(OSGetTick());
         elapsed = (current >= start) ? (current - start) : (0xFFFFFFFF - start + current);
         if (elapsed > GCCI_CANCEL_TIMEOUT_MS) {
@@ -211,7 +211,7 @@ static inline void gcci_StopTr(void *object) {
         }
     }
     handle->status = GCCI_STATUS_IDLE;
-    lbl_801878B8.transfer_status = GCCI_STATUS_IDLE;
+    gcci_debug.transfer_status = GCCI_STATUS_IDLE;
     DVDGetCommandBlockStatus(&handle->file_info.cb);
     DVDGetDriveStatus();
 }
@@ -220,7 +220,7 @@ static inline void gcci_make_path(char *path, const char *filename) {
     u32 length;
     u32 index;
 
-    strcpy(path, lbl_80188870);
+    strcpy(path, gcci_root_dir);
     strcat(path, filename);
     length = (u32)strlen(path);
     current = path;
@@ -239,10 +239,10 @@ static inline GcCiObject *gcci_find_unused_handle(void) {
     int index;
 
     handle = 0;
-    current = lbl_801878CC;
+    current = gcci_obj;
     for (index = 0; index < GCCI_MAX_HANDLES; current++, index++) {
         if (current->used == 0) {
-            handle = &lbl_801878CC[index];
+            handle = &gcci_obj[index];
             break;
         }
     }
@@ -254,9 +254,9 @@ static inline GcCiObject *gcci_find_unused_handle(void) {
  * calls it, so the link strips it; its stores are the first references to the debug record and the error callback
  * pair, which gives .bss its retail order. */
 void gcCiInit(void) {
-    lbl_801878B8.transfer_status = 0;
-    lbl_801878C4 = 0;
-    lbl_801878C8 = 0;
+    gcci_debug.transfer_status = 0;
+    gcci_error_object = 0;
+    gcci_error_callback = 0;
 }
 
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info) {
@@ -265,8 +265,8 @@ void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info) {
 int gcCiGetNumTr(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -280,14 +280,14 @@ void gcCiSetSctLen(void *object, int sector_length) {
     u32 byte_position;
 
     if (handle == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiInvalidateNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiInvalidateNullHandle, NULL);
         }
     } else {
         old_sector_length = handle->sector_length;
         if ((old_sector_length % 32) != 0) {
-            if (lbl_801878C8 != NULL) {
-                lbl_801878C8(lbl_801878C4, sGcCiInvalidateSize, NULL);
+            if (gcci_error_callback != NULL) {
+                gcci_error_callback(gcci_error_object, sGcCiInvalidateSize, NULL);
             }
         } else {
             sector_position = handle->sector_position;
@@ -303,8 +303,8 @@ void gcCiSetSctLen(void *object, int sector_length) {
 int gcCiGetSctLen(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiCommandNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiCommandNullHandle, NULL);
         }
         return 0;
     }
@@ -314,8 +314,8 @@ int gcCiGetSctLen(void *object) {
 CvFsStatus gcCiGetStat(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -339,9 +339,9 @@ void gcCiStopTr(void *object) {
     }
     DVDGetCommandBlockStatus(&handle->file_info.cb);
     DVDGetDriveStatus();
-    lbl_801878B8.canceling = 1;
+    gcci_debug.canceling = 1;
     cancel_result = DVDCancel(&handle->file_info.cb);
-    lbl_801878B8.canceling = 0;
+    gcci_debug.canceling = 0;
     if (cancel_result < 0) {
         gcci_call_error(sGcCiCancelFailed, handle);
         return;
@@ -349,7 +349,7 @@ void gcCiStopTr(void *object) {
     start = OSTicksToMilliseconds(OSGetTick());
     while (!gcci_is_dvd_finished(handle)) {
         handle->dvd_status = DVDGetCommandBlockStatus(&handle->file_info.cb);
-        lbl_801878B8.dvd_status = handle->dvd_status;
+        gcci_debug.dvd_status = handle->dvd_status;
         current = OSTicksToMilliseconds(OSGetTick());
         elapsed = (current >= start) ? (current - start) : (0xFFFFFFFF - start + current);
         if (elapsed > GCCI_CANCEL_TIMEOUT_MS) {
@@ -358,7 +358,7 @@ void gcCiStopTr(void *object) {
         }
     }
     handle->status = GCCI_STATUS_IDLE;
-    lbl_801878B8.transfer_status = GCCI_STATUS_IDLE;
+    gcci_debug.transfer_status = GCCI_STATUS_IDLE;
     DVDGetCommandBlockStatus(&handle->file_info.cb);
     DVDGetDriveStatus();
 }
@@ -371,20 +371,20 @@ int gcCiReqRd(void *object, int sectors, void *buffer) {
     int result;
 
     if (handle == 0) {
-        if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, 0);
+        if (gcci_error_callback != 0) {
+            gcci_error_callback(gcci_error_object, sGcCiNullHandle, 0);
         }
         return 0;
     }
     if (sectors < 0) {
-        if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, sGcCiRequestSectors, handle);
+        if (gcci_error_callback != 0) {
+            gcci_error_callback(gcci_error_object, sGcCiRequestSectors, handle);
         }
         return 0;
     }
     if (buffer == 0) {
-        if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, sGcCiRequestBuffer, handle);
+        if (gcci_error_callback != 0) {
+            gcci_error_callback(gcci_error_object, sGcCiRequestBuffer, handle);
         }
         return 0;
     }
@@ -394,31 +394,31 @@ int gcCiReqRd(void *object, int sectors, void *buffer) {
     if (!gcci_is_dvd_finished(handle)) {
         return 0;
     }
-    if (gcci_is_any_transferring(lbl_801878CC)) {
+    if (gcci_is_any_transferring(gcci_obj)) {
         return 0;
     }
     if (sectors == 0) {
         handle->status = GCCI_STATUS_COMPLETE;
-        lbl_801878B8.transfer_status = GCCI_STATUS_COMPLETE;
+        gcci_debug.transfer_status = GCCI_STATUS_COMPLETE;
         return 0;
     }
     handle->transfer_length = 0;
     handle->transfer_buffer = buffer;
     handle->request_sectors = sectors;
-    gcci_update_table(lbl_801878CC);
+    gcci_update_table(gcci_obj);
     offset = handle->sector_position * handle->sector_length;
     length = handle->request_sectors * handle->sector_length;
     if (offset + length > handle->file_size) {
         length = handle->file_size - offset;
         if (length < 0) {
             handle->status = GCCI_STATUS_COMPLETE;
-            lbl_801878B8.transfer_status = GCCI_STATUS_COMPLETE;
+            gcci_debug.transfer_status = GCCI_STATUS_COMPLETE;
             return sectors;
         }
     }
     aligned_length = (length + 31) & ~31;
     DCInvalidateRange(buffer, aligned_length);
-    if (lbl_801322C8.synchronous == 0) {
+    if (gcci_read_mode.synchronous == 0) {
         result = DVDReadAsyncPrio(&handle->file_info, buffer, aligned_length, offset, gcci_rd_cbfn, GCCI_DVD_PRIORITY);
     } else {
         result = DVDReadPrio(&handle->file_info, buffer, aligned_length, offset, GCCI_DVD_PRIORITY);
@@ -427,15 +427,15 @@ int gcCiReqRd(void *object, int sectors, void *buffer) {
         return 0;
     }
     handle->status = GCCI_STATUS_TRANSFERRING;
-    lbl_801878B8.transfer_status = GCCI_STATUS_TRANSFERRING;
+    gcci_debug.transfer_status = GCCI_STATUS_TRANSFERRING;
     return handle->request_sectors;
 }
 
 int gcCiTell(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -448,8 +448,8 @@ int gcCiSeek(void *object, int offset, int origin) {
     s32 max_value;
 
     if (handle == 0) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -535,12 +535,12 @@ int gcCiGetFileSize(const char *filename) {
     u32 size;
 
     if (filename == NULL) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiSizeNullName, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiSizeNullName, NULL);
         }
         return 0;
     }
-    strcpy(buf, lbl_80188870);
+    strcpy(buf, gcci_root_dir);
     strcat(buf, filename);
     n = (u32)strlen(buf);
     p = buf;
@@ -550,8 +550,8 @@ int gcCiGetFileSize(const char *filename) {
         }
     }
     if (!DVDOpen(buf, &info)) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiSizeOpenFailed, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiSizeOpenFailed, NULL);
         }
         return 0;
     }
@@ -560,23 +560,22 @@ int gcCiGetFileSize(const char *filename) {
         size = 0x7fffffff;
     }
     if (!DVDClose(&info)) {
-        if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, sGcCiSizeCloseFailed, NULL);
+        if (gcci_error_callback != NULL) {
+            gcci_error_callback(gcci_error_object, sGcCiSizeCloseFailed, NULL);
         }
         return 0;
     }
     return size;
 }
 
-/* --- dol/gcCiEntryErrFunc.c --- */
 void gcCiEntryErrFunc(CvFsErrorCallback callback, void *object) {
-    lbl_801878C8 = callback;
-    lbl_801878C4 = object;
+    gcci_error_callback = callback;
+    gcci_error_object = object;
 }
 
 static inline void gcci_update_transfers(void) {
     int index = 0;
-    GcCiObject *current = lbl_801878CC;
+    GcCiObject *current = gcci_obj;
     do {
         gcci_update_transfer(current);
         index++;
@@ -586,7 +585,7 @@ static inline void gcci_update_transfers(void) {
 
 void gcCiExecServer(void) { gcci_update_transfers(); }
 
-CvFsInterface lbl_80132260 = {
+CvFsInterface gcci_interface = {
     gcCiExecServer,
     gcCiEntryErrFunc,
     gcCiGetFileSize,
@@ -606,9 +605,9 @@ CvFsInterface lbl_80132260 = {
 
 CvFsInterface *gcCiGetInterface(void) {
     sGcCiStartupWord = sGcCiStartupWord;
-    memset(lbl_80188870, 0, sizeof(lbl_80188870));
-    lbl_801878C8 = 0;
-    lbl_801878C4 = 0;
-    memset(&lbl_801878B8, 0, sizeof(lbl_801878B8));
-    return &lbl_80132260;
+    memset(gcci_root_dir, 0, sizeof(gcci_root_dir));
+    gcci_error_callback = 0;
+    gcci_error_object = 0;
+    memset(&gcci_debug, 0, sizeof(gcci_debug));
+    return &gcci_interface;
 }

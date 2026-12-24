@@ -1,18 +1,18 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
 name_entry_glyph_size        # name_entry.c, inlined in option_name_entry_line_task and option_name_entry_init
-name_entry_set_default_name  # name_entry.c, inlined in option_name_entry_update (sel: name_entry_update and name_entry_confirm_default)
+name_entry_set_name_if_empty  # name_entry.c, inlined in option_name_entry_update (sel: name_entry_update and name_entry_confirm)
 option_draw_cursor           # _prolog.c, inlined at every call
 option_draw_cursor_dim       # _prolog.c, inlined at every call
 option_draw_mark             # _prolog.c, inlined at every call
 option_draw_menu             # _prolog.c, inlined at every call
 option_draw_title            # _prolog.c, inlined at every call
 option_draw_caption          # _prolog.c, inlined at every call
-option_cal_kind              # _prolog.c, inlined at every call
-option_cal_set_center        # _prolog.c, inlined at every call
-fn_4_2D4                     # _prolog.c, inlined at every call in the Japanese version
-fn_4_EF8_sound               # _prolog.c, inlined at every call
-option_cal_set_gate          # _prolog.c, inlined at every call
+option_calib_set_kind              # _prolog.c, inlined at every call
+option_calib_set_default_ranges        # _prolog.c, inlined at every call
+option_draw_confirm                     # _prolog.c, inlined at every call in the Japanese version
+option_calib_play_gate_se               # _prolog.c, inlined at every call
+option_calib_init_port          # _prolog.c, inlined at every call
 option_begin_2d              # _prolog.c, inlined at every call
 option_end_2d                # _prolog.c, inlined at every call
 option_panel_origin          # _prolog.c, inlined at every call
@@ -20,7 +20,7 @@ option_panel_scale           # _prolog.c, inlined at every call
 option_print_stick           # _prolog.c, inlined at every call
 option_bar_rect              # _prolog.c, inlined at every call
 option_marker_pos            # _prolog.c, inlined at every call
-option_card_select           # _prolog.c, inlined at every call
+option_card_restart_cursor_blink           # _prolog.c, inlined at every call
 option_draw_card_heading     # _prolog.c, inlined at every call
 option_draw_yes_no           # _prolog.c, inlined at every call
 option_card_yes_no_input     # _prolog.c, inlined at every call

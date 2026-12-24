@@ -9,13 +9,13 @@
  * The base register is the caller's (retail materializes `lis r4,0xE000` ahead of the
  * argument setup, which an asm-owned lis cannot reproduce).
  *
- * Evidence (owner approved sibling kernels 2026-12-12): retail main_rel phys fn_1_DD4DC
+ * Evidence (owner approved sibling kernels 2026-12-12): retail main_rel phys phys_draw_obj_vecs
  * (two sites, loads f2/f1/f0 from 0xC/0x1C/0x2C, then three stfs into a local Mtx). Plain C
  * schedules the loads y, z, x. Own header: a landed header never grows (@N numbering). */
 
 #ifdef __MWERKS__
 
-static inline void mathutil_mtxA_load_translate(register f32 *mtxA, f32 *ox, f32 *oy, f32 *oz) {
+static inline void mathutil_mtxA_get_translate_cols(register f32 *mtxA, f32 *ox, f32 *oy, f32 *oz) {
     register f32 x, y, z;
     asm {
         lfs x, 0x0C(mtxA)
@@ -29,7 +29,7 @@ static inline void mathutil_mtxA_load_translate(register f32 *mtxA, f32 *ox, f32
 
 #else
 
-static inline void mathutil_mtxA_load_translate(f32 *mtxA, f32 *ox, f32 *oy, f32 *oz) {
+static inline void mathutil_mtxA_get_translate_cols(f32 *mtxA, f32 *ox, f32 *oy, f32 *oz) {
     *ox = mtxA[3];
     *oy = mtxA[7];
     *oz = mtxA[11];

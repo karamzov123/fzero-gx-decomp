@@ -12,73 +12,73 @@ typedef struct {
 
 /* Button state of one controller (entries 0..3) or one recogniser input (16 entries). */
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 unk_4;
-    u16 unk_6;
-} WinEntry;
+    u8 press_gap_frames;
+    u8 held_frames;
+    u8 gap_frames;
+    u8 wait_frames;
+    u16 buttons;
+    u16 prev_buttons;
+} CmdCodePad;
 
 
 extern void cmd_code_poll_pads(void);
-extern void cmd_code_combine_mask(u16 mask, WinEntry *state);
+extern void cmd_code_combine_mask(u16 mask, CmdCodePad *state);
 extern u32 cmd_code_find_match(void);
 
-WinEntry lbl_1_bss_8F8E0[4];
-WinEntry lbl_1_bss_8F900[16];
-u16 lbl_1_bss_8F980[16];
-u16 lbl_1_bss_8F9A0[15][32];
-ItemList *lbl_1_bss_8FD60;
-u16 lbl_1_bss_8FD64;
-u16 lbl_1_bss_8FD66;
+CmdCodePad cmd_code_pads[4];
+CmdCodePad cmd_code_combined[16];
+u16 cmd_code_history_pos[16];
+u16 cmd_code_history[15][32];
+ItemList *cmd_code_list;
+u16 cmd_code_match_index;
+u16 cmd_code_hold_timer;
 
 void cmd_code_init(void *value) {
-    u16 unk_484;
-    u16 unk_486;
+    u16 no_match;
+    u16 zero_timer;
 
-    fn_80008BEC(lbl_1_bss_8F8E0, 0, 0x20);
-    fn_80008BEC(lbl_1_bss_8F900, 0, 0x20);
-    fn_80008BEC(lbl_1_bss_8F980, 0, 0x20);
-    fn_80008BEC(lbl_1_bss_8F9A0, 0, 0x3c0);
+    mem_util_set(cmd_code_pads, 0, 0x20);
+    mem_util_set(cmd_code_combined, 0, 0x20);
+    mem_util_set(cmd_code_history_pos, 0, 0x20);
+    mem_util_set(cmd_code_history, 0, 0x3c0);
 
-    unk_484 = 0xffff;
-    unk_486 = 0;
-    lbl_1_bss_8FD60 = value;
-    lbl_1_bss_8FD64 = unk_484;
-    lbl_1_bss_8FD66 = unk_486;
+    no_match = 0xffff;
+    zero_timer = 0;
+    cmd_code_list = value;
+    cmd_code_match_index = no_match;
+    cmd_code_hold_timer = zero_timer;
 }
 
 u32 cmd_code_update(void) {
     s32 i;
     u16 pos;
     u16 *row;
-    WinEntry *e;
+    CmdCodePad *e;
 
-    if (lbl_1_bss_8FD66 != 0) {
-        lbl_1_bss_8FD66--;
-        return lbl_1_bss_8FD64;
+    if (cmd_code_hold_timer != 0) {
+        cmd_code_hold_timer--;
+        return cmd_code_match_index;
     }
     cmd_code_poll_pads();
     for (i = 1; i < 16; i++) {
-        e = &lbl_1_bss_8F900[i];
-        row = lbl_1_bss_8F9A0[i - 1];
-        pos = lbl_1_bss_8F980[i];
+        e = &cmd_code_combined[i];
+        row = cmd_code_history[i - 1];
+        pos = cmd_code_history_pos[i];
         cmd_code_combine_mask(i, e);
         if (row[pos] == 0) {
-            row[pos] = e->unk_4;
-        } else if (e->unk_4 != row[pos]) {
+            row[pos] = e->buttons;
+        } else if (e->buttons != row[pos]) {
             pos = (pos + 1) % 32;
-            lbl_1_bss_8F980[i] = pos;
-            row[pos] = e->unk_4;
+            cmd_code_history_pos[i] = pos;
+            row[pos] = e->buttons;
         }
     }
-    lbl_1_bss_8FD64 = cmd_code_find_match();
-    if (lbl_1_bss_8FD64 != 0xFFFF) {
-        lbl_1_bss_8FD66 = 120;
-        fn_80008BEC(lbl_1_bss_8F9A0, 0, sizeof(lbl_1_bss_8F9A0));
+    cmd_code_match_index = cmd_code_find_match();
+    if (cmd_code_match_index != 0xFFFF) {
+        cmd_code_hold_timer = 120;
+        mem_util_set(cmd_code_history, 0, sizeof(cmd_code_history));
     }
-    return lbl_1_bss_8FD64;
+    return cmd_code_match_index;
 }
 
 s32 cmd_code_match(u32 *commands) {
@@ -87,18 +87,18 @@ s32 cmd_code_match(u32 *commands) {
     s32 command_count;
     u16 *history;
     u16 held_buttons;
-    u16 controller;
+    u16 pad_mask;
     s32 history_end;
     u32 *scan;
 
-    controller = 0;
+    pad_mask = 0;
     scan = commands;
     held_buttons = 0;
     command_count = 0;
     while (*scan != 0xFFFFFFFF) {
         u32 event = *scan;
-        if (controller == 0) {
-            controller = (event & 0xf);
+        if (pad_mask == 0) {
+            pad_mask = (event & 0xf);
         }
         if ((event >> 24) == 2) {
             held_buttons = ((u16)held_buttons | (u16)(event >> 4));
@@ -109,9 +109,9 @@ s32 cmd_code_match(u32 *commands) {
     if (command_count == 0) {
         return 0;
     }
-    /* Each controller owns a 32-entry ring; preserve signed remainder semantics. */
-    history_end = lbl_1_bss_8F980[controller];
-    history = lbl_1_bss_8F9A0[controller - 1];
+    /* Each combination of controllers owns a 32-entry ring; preserve signed remainder semantics. */
+    history_end = cmd_code_history_pos[pad_mask];
+    history = cmd_code_history[pad_mask - 1];
     history_end += 0x20;
     history_index = 0;
     for (command_index = 0; command_index < command_count; command_index++) {
@@ -140,8 +140,8 @@ u32 cmd_code_find_match(void) {
 
     offset = 0;
     index = 0;
-    while (index < lbl_1_bss_8FD60->count) {
-        if (cmd_code_match(lbl_1_bss_8FD60->items[offset >> 2]) != 0) {
+    while (index < cmd_code_list->count) {
+        if (cmd_code_match(cmd_code_list->items[offset >> 2]) != 0) {
             return index & 0xffff;
         }
         offset += 4;
@@ -150,79 +150,79 @@ u32 cmd_code_find_match(void) {
     return 0xffff;
 }
 
-void cmd_code_combine_mask(u16 mask, WinEntry *state) {
-    WinEntry *p;
+void cmd_code_combine_mask(u16 mask, CmdCodePad *state) {
+    CmdCodePad *p;
     u32 max;
-    u32 sel;
-    u32 cnt;
-    WinEntry *first;
+    u32 buttons;
+    u32 idle_count;
+    CmdCodePad *first;
     u32 i;
 
-    p = lbl_1_bss_8F8E0;
+    p = cmd_code_pads;
     max = 0;
-    sel = 0;
-    cnt = 0;
+    buttons = 0;
+    idle_count = 0;
     first = 0;
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
             if (first == 0) {
                 first = p;
             }
-            if (p->unk_4 == 0) {
-                cnt++;
+            if (p->buttons == 0) {
+                idle_count++;
             } else {
-                if (sel == 0) {
-                    sel = p->unk_4;
-                } else if (sel != p->unk_4) {
-                    sel = 0x8000;
+                if (buttons == 0) {
+                    buttons = p->buttons;
+                } else if (buttons != p->buttons) {
+                    buttons = 0x8000;
                     break;
                 }
-                if (max < p->unk_1) {
-                    max = p->unk_1;
+                if (max < p->held_frames) {
+                    max = p->held_frames;
                 }
             }
         }
         p++;
     }
 
-    if (sel != 0x8000) {
-        if (sel == 0) {
-            state->unk_3 = 0;
-        } else if (cnt != 0) {
-            u32 cur = state->unk_3;
+    if (buttons != 0x8000) {
+        if (buttons == 0) {
+            state->wait_frames = 0;
+        } else if (idle_count != 0) {
+            u32 cur = state->wait_frames;
             if (cur < 10) {
-                sel = 0;
+                buttons = 0;
             } else {
-                sel = 0x8000;
+                buttons = 0x8000;
             }
             if (cur == 0) {
-                state->unk_3 = 1;
+                state->wait_frames = 1;
             } else {
-                state->unk_3 = cur + ((cur - 0x78) >> 31);
+                state->wait_frames = cur + ((cur - 0x78) >> 31);
             }
         } else if (max < 10) {
-            state->unk_3 = 0;
+            state->wait_frames = 0;
         } else {
-            if (state->unk_4 == 0x8000) {
-                sel = 0x8000;
+            if (state->buttons == 0x8000) {
+                buttons = 0x8000;
             }
-            if (state->unk_3 != 0) {
-                u32 v = state->unk_3;
-                state->unk_3 = v + ((v - 0x78) >> 31);
+            if (state->wait_frames != 0) {
+                u32 v = state->wait_frames;
+                state->wait_frames = v + ((v - 0x78) >> 31);
             }
         }
     }
 
-    if (sel != state->unk_4) {
-        state->unk_6 = state->unk_4;
-        state->unk_4 = sel;
-        state->unk_1 = 0;
-        state->unk_2 = 0;
+    if (buttons != state->buttons) {
+        state->prev_buttons = state->buttons;
+        state->buttons = buttons;
+        state->held_frames = 0;
+        state->gap_frames = 0;
     } else {
-        u32 t = state->unk_1;
-        state->unk_1 = t + 1;
-        t = state->unk_2;
-        state->unk_2 = t + 1;
+        u32 t = state->held_frames;
+        state->held_frames = t + 1;
+        t = state->gap_frames;
+        state->gap_frames = t + 1;
     }
 }
 
@@ -230,112 +230,112 @@ void cmd_code_poll_pads(void) {
     u16 a;
     u16 b;
     u32 i;
-    WinEntry *e;
+    CmdCodePad *e;
 
     for (i = 0; i < 4; i++) {
-        e = &lbl_1_bss_8F8E0[i];
+        e = &cmd_code_pads[i];
         a = 0;
         b = 0;
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 4)) {
             a |= 1;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 10)) {
             a |= 2;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 11)) {
             a |= 4;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 0)) {
             a |= 8;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 1)) {
             a |= 0x10;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 8)) {
             a |= 0x20;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 7)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, 7)) {
             a |= 0x100;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 6)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, 6)) {
             a |= 0x200;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 4)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, 4)) {
             a |= 0x400;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 5)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, 5)) {
             a |= 0x800;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 6)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 6)) {
             a |= 0x40;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 5)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, 5)) {
             a |= 0x80;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 4)) {
             b |= 1;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 10)) {
             b |= 2;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 11)) {
             b |= 4;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 0)) {
             b |= 8;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 1)) {
             b |= 0x10;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 8)) {
             b |= 0x20;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 7)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, 7)) {
             b |= 0x100;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 6)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, 6)) {
             b |= 0x200;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 4)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, 4)) {
             b |= 0x400;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 5)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, 5)) {
             b |= 0x800;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 6)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 6)) {
             b |= 0x40;
         }
-        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 5)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, 5)) {
             b |= 0x80;
         }
-        if ((a ^ b) != 0 && ((a & e->unk_4) == 0 || e->unk_1 >= 0xa)) {
+        if ((a ^ b) != 0 && ((a & e->buttons) == 0 || e->held_frames >= 0xa)) {
             a = 0;
         }
         if (a != 0) {
-            e->unk_0 = e->unk_2;
-            e->unk_2 = 0;
-            e->unk_1 = 0;
+            e->press_gap_frames = e->gap_frames;
+            e->gap_frames = 0;
+            e->held_frames = 0;
         } else {
-            u8 t = e->unk_2;
-            e->unk_2 = t + (((u32)t - 0x78) >> 31);
+            u8 t = e->gap_frames;
+            e->gap_frames = t + (((u32)t - 0x78) >> 31);
             if (b != 0) {
-                u8 t2 = e->unk_1;
-                e->unk_1 = t2 + (((u32)t2 - 0x78) >> 31);
+                u8 held_count = e->held_frames;
+                e->held_frames = held_count + (((u32)held_count - 0x78) >> 31);
             } else {
-                e->unk_1 = 0;
+                e->held_frames = 0;
             }
         }
         {
-            u16 t3 = e->unk_4;
-            if (t3 != b) {
-                e->unk_6 = t3;
-                e->unk_4 = b;
+            u16 old_buttons = e->buttons;
+            if (old_buttons != b) {
+                e->prev_buttons = old_buttons;
+                e->buttons = b;
             }
         }
     }
 }
 
-s32 calc_linear_offset(s32 a, s32 b, s32 c, s32 d) {
+s32 calc_mul_sub_add(s32 a, s32 b, s32 c, s32 d) {
     return a * b - c + d;
 }
 

@@ -1,41 +1,42 @@
 {
- "lbl_3_bss_140": {
+ "customize_garage": {
   "type": "MachineRecord [4]"
  },
- "lbl_3_bss_F0": {
+ "customize_state": {
   "fields": {
    "0": "u32"
-  }
+  },
+  "self": "Obj_3_bss_F0"
  },
- "lbl_3_data_1A40": {
+ "emb_paste_pending_submode": {
   "type": "s16"
  },
- "lbl_3_bss_7EDD8": {
+ "emb_paste_state": {
   "fields": {
    "2C": "s32[4]"
   }
  },
- "lbl_3_bss_20854": {
+ "customize_car_models": {
   "fields": {
    "0": "struct Slot *"
   }
  },
- "lbl_3_bss_7EE40": {
+ "emb_paste_record": {
   "type": "MachineRecord"
  },
- "lbl_3_bss_87040": {
+ "emb_paste_work_record": {
   "type": "MachineRecord"
  },
- "lbl_3_bss_241E0": {
+ "customize_render_views": {
   "type": "RenderView [4]"
  },
- "lbl_3_bss_6DE20": {
+ "customize_part_models": {
   "type": "CustomizeStockParts"
  },
- "lbl_3_bss_21960": {
+ "customize_garage_part_models": {
   "type": "MachineParts[4]"
  },
- "lbl_3_bss_7EBA8": {
+ "customize_emb_car_parts": {
   "type": "CarPart *"
  }
 }

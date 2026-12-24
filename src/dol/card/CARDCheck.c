@@ -12,7 +12,7 @@ BOOL OSRestoreInterrupts(BOOL level);
 
 u16 __CARDGetFontEncode();
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 OSSramEx *__OSLockSramEx();
 
@@ -58,7 +58,7 @@ s32 VerifyID(CARDControl *card) {
     sramEx = __OSLockSramEx();
     for (i = 0; i < 12; i++) {
         rand = (rand * 1103515245 + 12345) >> 16;
-        if (id->serial[i] != (u8)(sramEx->flashID[card - lbl_80177960][i] + rand)) {
+        if (id->serial[i] != (u8)(sramEx->flashID[card - __CARDBlock][i] + rand)) {
             __OSUnlockSramEx(0);
             return -6;
         }

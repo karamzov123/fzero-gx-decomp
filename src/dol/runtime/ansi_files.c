@@ -4,20 +4,20 @@
 
 #include "msl/file.h"
 
-u8 lbl_801A35B8[256] __attribute__((aligned(8)));
-u8 lbl_801A34B8[256] __attribute__((aligned(8)));
-u8 lbl_801A33B8[256] __attribute__((aligned(8)));
+u8 stdin_buff[256] __attribute__((aligned(8)));
+u8 stdout_buff[256] __attribute__((aligned(8)));
+u8 stderr_buff[256] __attribute__((aligned(8)));
 
 /* The retail table contains the three console streams and a zeroed spare. */
 FILE __files[4] __attribute__((aligned(8))) = {
     {0, {{0, 1, 1, 2, 0, 0}}, {0}, 0, 0, 0, {0}, {0}, 0,
-     lbl_801A35B8, sizeof(lbl_801A35B8), lbl_801A35B8, 0, 0, 0, 0,
+     stdin_buff, sizeof(stdin_buff), stdin_buff, 0, 0, 0, 0,
      0, __read_console, __write_console, __close_console, 0, &__files[1]},
     {1, {{0, 2, 1, 2, 0, 0}}, {0}, 0, 0, 0, {0}, {0}, 0,
-     lbl_801A34B8, sizeof(lbl_801A34B8), lbl_801A34B8, 0, 0, 0, 0,
+     stdout_buff, sizeof(stdout_buff), stdout_buff, 0, 0, 0, 0,
      0, __read_console, __write_console, __close_console, 0, &__files[2]},
     {2, {{0, 2, 0, 2, 0, 0}}, {0}, 0, 0, 0, {0}, {0}, 0,
-     lbl_801A33B8, sizeof(lbl_801A33B8), lbl_801A33B8, 0, 0, 0, 0,
+     stderr_buff, sizeof(stderr_buff), stderr_buff, 0, 0, 0, 0,
      0, __read_console, __write_console, __close_console, 0, &__files[3]},
     {0}
 };

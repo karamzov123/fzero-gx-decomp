@@ -9,13 +9,13 @@ typedef struct StoryProgress {
     s8 chapter;
     s8 difficulty;
     s8 port;
-    s8 cleared;
-    s16 unk_4;
-    s8 unk_6;
-    s8 unk_7;
-    s32 mode;
+    s8 save_state;
+    s16 car;
+    s8 rival_car;
+    s8 show_rank_tags;
+    s32 return_submode;
 } StoryProgress;
 
-extern StoryProgress lbl_1_bss_9C;
+extern StoryProgress story_progress;
 
 #endif

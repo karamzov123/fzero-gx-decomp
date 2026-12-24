@@ -4,17 +4,17 @@
 #include "types.h"
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
+    u32 total_time;
+    u32 best_lap_time;
     char name[0x10];
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
+    u16 max_speed;
+    u8 car;
+    u8 stock_car;
+    u8 balance;
+    u8 body;
+    u8 cockpit;
+    u8 booster;
+    u8 copied_byte;
     u8 pad_21[7];
     f64 pad_28;
     u8 flag;
@@ -25,8 +25,8 @@ typedef struct {
     RankEntry entries[10];
     /* The remaining retail storage has no recovered field layout. */
     u8 unrecovered[0x248];
-} Obj_1_bss_8EF68;
+} SortedRankEntries;
 
-extern Obj_1_bss_8EF68 lbl_1_bss_8EF68;
+extern SortedRankEntries ranking_sorted_entries;
 
 #endif

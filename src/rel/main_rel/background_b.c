@@ -7,10 +7,10 @@
 #include "game/main_rel/background_types.h"
 
 /* Evaluate a keyframe curve at time t; derivative != 0 returns the slope. */
-f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
+f32 bg_curve_eval_key(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
     BackgroundCurveKey *p;
     s32 i;
-    f32 a, dt, d, m0, m1, u, s, u2, u3, w, b, e;
+    f32 a, dt, d, out_tangent, u, s, u_squared, u_cubed, w, b, e;
     f64 lin;
 
     if (count < 2 || t <= keys[0].time) {
@@ -46,11 +46,11 @@ f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f
             a = t - p->time;
             dt = keys->time - p->time;
             d = p->value - keys->value;
-            m0 = (dt * p->tanOut);
+            out_tangent = (dt * p->tanOut);
             u = a / dt;
-            s = m0 + (dt * keys->tanIn);
-            return m0 + (((u * u) * (((2.0f * d) + s) / 3.0f))
-                         - (u * ((m0 + ((3.0f * d) + s)) / 2.0f)));
+            s = out_tangent + (dt * keys->tanIn);
+            return out_tangent + (((u * u) * (((2.0f * d) + s) / 3.0f))
+                         - (u * ((out_tangent + ((3.0f * d) + s)) / 2.0f)));
         }
     } else {
         switch (p->type) {
@@ -66,11 +66,11 @@ f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f
             a = t - p->time;
             dt = keys->time - p->time;
             u = a / dt;
-            u2 = (u * u);
-            u3 = (u2 * u);
-            w = u3 - u2;
-            e = (2.0f * w) - u2;
-            b = u + (w - u2);
+            u_squared = (u * u);
+            u_cubed = (u_squared * u);
+            w = u_cubed - u_squared;
+            e = (2.0f * w) - u_squared;
+            b = u + (w - u_squared);
             return (((1.0f + e) * p->value) - (e * keys->value))
                    + (dt * ((p->tanOut * b) + (w * keys->tanIn)));
         }
@@ -82,73 +82,73 @@ f32 eval_background_curve(s32 count, BackgroundCurveKey *keys, s32 derivative, f
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
  * after the loop, none of which MWCC emits. */
 #ifdef __MWERKS__
-asm f32 eval_background_curve_cached(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
+asm f32 bg_curve_eval_key_cursor(register s32 count, register const BackgroundCurveKey *keys, register s32 *cursor, register s32 derivative, register f32 t) {
     nofralloc
     subic. r7, r3, 0x2
-    blt L_0009E130
+    blt before_first_key
     lfs f2, 0x4(r4)
     fcmpo cr0, f1, f2
-    ble L_0009E130
+    ble before_first_key
     mulli r8, r3, 0x14
     subi r8, r8, 0x14
     add r8, r4, r8
     lfs f2, 0x4(r8)
     fcmpo cr0, f1, f2
-    bge L_0009E124
+    bge after_last_key
     lwz r9, 0x0(r5)
     cmpwi r9, 0x0
-    bgt+ L_0009DFF8
+    bgt+ cursor_above_zero
     xor r9, r9, r9
-    b L_0009E004
-L_0009DFF8:
+    b cursor_clamped
+cursor_above_zero:
     cmpw r9, r7
-    blt+ L_0009E004
+    blt+ cursor_clamped
     mr r9, r7
-L_0009E004:
+cursor_clamped:
     mulli r8, r9, 0x14
     add r4, r4, r8
     lfs f2, 0x4(r4)
     fcmpo cr0, f2, f1
-    bgt L_0009E05C
+    bgt search_backward_step
     subi r3, r3, 0x1
-    b L_0009E02C
-L_0009E020:
+    b search_forward_next
+search_forward_loop:
     lfs f2, 0x4(r4)
     fcmpo cr0, f2, f1
-    bgt+ L_0009E03C
-L_0009E02C:
+    bgt+ found_forward
+search_forward_next:
     addi r4, r4, 0x14
     addi r9, r9, 0x1
     cmpw r9, r3
-    blt L_0009E020
-L_0009E03C:
+    blt search_forward_loop
+found_forward:
     subi r7, r4, 0x14
     subi r9, r9, 0x1
     stw r9, 0x0(r5)
-    b L_0009E074
-    b L_0009E05C
-L_0009E050:
+    b interpolate
+    b search_backward_step
+search_backward_loop:
     lfs f2, 0x4(r4)
     fcmpo cr0, f2, f1
-    ble+ L_0009E068
-L_0009E05C:
+    ble+ found_backward
+search_backward_step:
     subi r4, r4, 0x14
     subic. r9, r9, 0x1
-    bge L_0009E050
-L_0009E068:
+    bge search_backward_loop
+found_backward:
     mr r7, r4
     addi r4, r4, 0x14
     stw r9, 0x0(r5)
-L_0009E074:
+interpolate:
     lis r6, 0xe000
     lwz r5, 0x0(r7)
     cmpwi r5, 0x0
-    bne+ L_0009E08C
+    bne+ check_linear
     lfs f1, 0x8(r7)
     blr
-L_0009E08C:
+check_linear:
     cmpwi r5, 0x1
-    bne+ L_0009E0C4
+    bne+ cubic
     lfs f2, 0x4(r4)
     lfs f9, 0x4(r7)
     fsubs f2, f2, f9
@@ -161,7 +161,7 @@ L_0009E08C:
     fmuls f4, f4, f3
     fmadds f1, f1, f9, f4
     blr
-L_0009E0C4:
+cubic:
     lfs f2, 0x4(r4)
     lfs f9, 0x4(r7)
     fsubs f2, f2, f9
@@ -186,14 +186,14 @@ L_0009E0C4:
     fmadds f9, f9, f4, f6
     fmadds f1, f9, f2, f1
     blr
-L_0009E124:
+after_last_key:
     mr r4, r8
     lfs f1, 0xc(r4)
-    b L_0009E138
-L_0009E130:
+    b store_cursor
+before_first_key:
     xor r7, r7, r7
     lfs f1, 0x10(r4)
-L_0009E138:
+store_cursor:
     stw r7, 0x0(r5)
     cmpwi r6, 0x0
     bgtlr
@@ -201,11 +201,11 @@ L_0009E138:
     blr
 }
 #else
-f32 eval_background_curve_cached(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 derivative, f32 t) {
+f32 bg_curve_eval_key_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 derivative, f32 t) {
     s32 idx;
     const BackgroundCurveKey *p;
     const BackgroundCurveKey *next;
-    f32 a, dt, d, m0, u, s, u2, u3, w, b, e;
+    f32 a, dt, d, out_tangent, u, s, u_squared, u_cubed, w, b, e;
     f64 lin;
 
     if (count < 2 || t <= keys[0].time) {
@@ -247,11 +247,11 @@ f32 eval_background_curve_cached(s32 count, const BackgroundCurveKey *keys, s32 
             a = t - p->time;
             dt = next->time - p->time;
             d = p->value - next->value;
-            m0 = (dt * p->tanOut);
+            out_tangent = (dt * p->tanOut);
             u = a / dt;
-            s = m0 + (dt * next->tanIn);
-            return m0 + (((u * u) * (((2.0f * d) + s) / 3.0f))
-                         - (u * ((m0 + ((3.0f * d) + s)) / 2.0f)));
+            s = out_tangent + (dt * next->tanIn);
+            return out_tangent + (((u * u) * (((2.0f * d) + s) / 3.0f))
+                         - (u * ((out_tangent + ((3.0f * d) + s)) / 2.0f)));
         }
     } else {
         switch (p->type) {
@@ -267,11 +267,11 @@ f32 eval_background_curve_cached(s32 count, const BackgroundCurveKey *keys, s32 
             a = t - p->time;
             dt = next->time - p->time;
             u = a / dt;
-            u2 = (u * u);
-            u3 = (u2 * u);
-            w = u3 - u2;
-            e = (2.0f * w) - u2;
-            b = u + (w - u2);
+            u_squared = (u * u);
+            u_cubed = (u_squared * u);
+            w = u_cubed - u_squared;
+            e = (2.0f * w) - u_squared;
+            b = u + (w - u_squared);
             return (((1.0f + e) * p->value) - (e * next->value))
                    + (dt * ((p->tanOut * b) + (w * next->tanIn)));
         }

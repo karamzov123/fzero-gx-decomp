@@ -8,14 +8,14 @@
  *
  * One kernel family per header, and a landed header never grows: each inline function
  * a header adds shifts MWCC's anonymous literal numbering (@N) in every includer, which
- * breaks their recorded pool maps (measured: +3 per kernel in fn_1_D9224). Add new
+ * breaks their recorded pool maps (measured: +3 per kernel in bg_san_init_flag). Add new
  * kernels in a new header. See include/mathutil.h.
  */
 
 /* (a - b) . (a - b), accumulated in one register. No exact SMB1 counterpart: it is SMB1's
  * mathutil_vec_distance kernel without the final sqrt, with the squares accumulated into
  * the x difference the way mathutil_sum_of_sq_3 does. Validated 2026-11-08 (GC/1.3.2
- * -O4,p) on main_rel fn_1_1177C4 (two vertex-coincidence tests against 1e-07). Plain C
+ * -O4,p) on main_rel accessory_init_plisia_hair (two vertex-coincidence tests against 1e-07). Plain C
  * gives 22 differing rows there; C differences plus mathutil_sum_of_sq_3 give 11. */
 #ifdef __MWERKS__
 static inline f32 mathutil_vec_sq_distance(register Vec3 *a, register Vec3 *b) {

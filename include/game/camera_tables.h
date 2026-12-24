@@ -22,7 +22,7 @@ typedef struct TransitionPreset {
     f32 fraction;
     TransitionKey from;
     TransitionKey to;
-    s16 mode;
+    s16 duration;
 } TransitionPreset;  /* 0x54 */
 
 /* A fixed camera relative to the car (camera_b.c, view kind 1). */
@@ -30,14 +30,14 @@ typedef struct GameCameraPose {
     Vec3 position;
     Vec3 target;
     s16 roll;
-    s16 unk_1A;
-    u32 unk_1C;
+    s16 unread_half;
+    u32 unread_word;
 } GameCameraPose;  /* 0x20 */
 
-/* Three views: distance, height and pitch (binary angle) each. */
+/* Three views: height, distance and pitch (binary angle) each. */
 typedef struct CameraView {
-    f32 x;
     f32 y;
+    f32 z;
     s16 pitch;
 } CameraView;
 

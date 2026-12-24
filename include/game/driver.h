@@ -10,12 +10,12 @@
 typedef struct Driver {
     /* 0x000 */ f32 mtx[4][3][4];
     /* 0x0C0 */ Vec3 hand_offset[2];
-    /* 0x0D8 */ f32 unk_D8;
+    /* 0x0D8 */ f32 head_roll;
     /* 0x0DC */ f32 yaw;
     /* 0x0E0 */ f32 roll;
     /* 0x0E4 */ f32 pitch;
-    /* 0x0E8 */ u8 type;
-    /* 0x0E9 */ u8 large; /* sits in a machine of kind 0x29 or later: offset and scaled by type */
+    /* 0x0E8 */ u8 chara_id;
+    /* 0x0E9 */ u8 in_custom_car; /* sits in a machine of kind 0x29 or later: offset and scaled by type */
     /* 0x0EA */ s16 rot_y;
     /* 0x0EC */ s16 rot_x;
     /* 0x0EE */ s16 rot_z;

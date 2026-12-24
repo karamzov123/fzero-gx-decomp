@@ -5,7 +5,7 @@
 #include "version.h"
 #include "msl/decimal.h"
 
-static f64 lbl_8015AF98[8] __attribute__((aligned(8))) = {
+static f64 dec2num_powers_of_ten[8] __attribute__((aligned(8))) = {
     10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 10000000.0, 100000000.0
 };
 
@@ -188,7 +188,6 @@ void __timesdec(decimal *result, const decimal *x, const decimal *y) {
     u32 accumulator = 0;
     u8 mantissa[SIGDIGLEN * 2];
     int i = x->sig.length + y->sig.length - 1;
-    u8 * pDigit;
     u8 * ip = mantissa + i + 1;
     u8 * ep = ip;
 
@@ -657,18 +656,18 @@ f64 __dec2num(const decimal *d) {
         while (i < e) {
             u32 ival = 0;
             int j;
-            f64 temp1, temp2;
+            f64 scaled_guess, refined_guess;
             int ndig = (e - i) % 8;
             if (ndig == 0)
                 ndig = 8;
             for (j = 0; j < ndig; ++j, ++i) {
                 ival = ival * 10 + *i;
             }
-            temp1 = first_guess * lbl_8015AF98[ndig - 1];
-            temp2 = temp1 + ival;
-            if (ival != 0 && temp1 == temp2)
+            scaled_guess = first_guess * dec2num_powers_of_ten[ndig - 1];
+            refined_guess = scaled_guess + ival;
+            if (ival != 0 && scaled_guess == refined_guess)
                 break;
-            first_guess = temp2;
+            first_guess = refined_guess;
             exponent -= ndig;
         }
         if (exponent < 0) {

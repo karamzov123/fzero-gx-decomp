@@ -12,7 +12,7 @@
  * with fctiw, stores the result to a stack word and restores the FPSCR. MWCC only
  * has an intrinsic for mffs, so the sequence can come only from inline assembly
  * inlined into the caller; the compiler then allocates the registers and schedules
- * it with the surrounding code (fn_1_1030D4).
+ * it with the surrounding code (spot_light_update_rot).
  *
  * The stack word pair is an s32 array, not a double: retail homes it at 4-byte
  * alignment (get_line_update stores to 0xc(r1)). Each inline site gets its own home. */

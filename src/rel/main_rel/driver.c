@@ -28,89 +28,89 @@ typedef struct {
     unsigned short reserved;
     char *input_arg_area;
     char *reg_save_area;
-} Sig_parse_format_MkVaListState;
+} DriverVaListState;
 
 typedef struct Resource {
     u8 pad_0[8];
-    void *unk_8;
+    void *file;
 } Resource;
 
-struct fn_1_A8270_Rec {
+struct DriverDrawModel {
 	u8 pad_0[4];
-	u32 unk_4;
+	u32 flags;
 	u8 pad_8[0x16];
 	u8 count;
 };
 
-typedef struct CarR29 {
-    u8 unk_00[0x14];
-    f32 unk_14;
-} CarR29;
+typedef struct DriverFoundModel {
+    u8 start_to_center[0x14];
+    f32 radius;
+} DriverFoundModel;
 
 #include "game/vec3.h"
 
-typedef Vec3 fzgx_Vec;
+typedef Vec3 DriverVec;
 #include "game/skeleton.h"
 
-typedef Sig_parse_format_MkVaListState Sig_parse_format_va_list;
+typedef DriverVaListState VsprintfVaList;
 
 typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
-extern void pad_update_merged(void);
-extern s16 fn_1_12C930(s16 arg0);
-extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
-extern void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat);
-extern void *fn_1_D3884(void *name);
-extern void fn_80006E10(const char *path);
-extern u32 fn_80077D40();
-extern uintptr_t fn_80071470(void *arg0, u32 arg1);
-extern void fn_80071718(void *value);
-extern void fn_1_A8270(Driver *self, s32 arg1);
-extern void fn_1_A8528(Driver *driver, CarBody *car);
-extern void fn_1_A7F84(DriverPose *pose, u32 joint);
-extern void lbl_8006DD7C(void);
-extern void fn_800711A8(void *value);
-extern void fn_1_A8DD4(const char *format, ...);
-extern void fn_1_A8F40(u8 arg0);
+extern void pad_poll_in_retrace(void);
+extern s16 sels_get_car_chara_id(s16 car);
+extern s16 sels_get_partner_chara_id(s16 car, s16 partner);
+extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
+extern void *mdlload_texture_list(void *name);
+extern void av_file_change_dir(const char *path);
+extern u32 av_disp_calc_tex_size();
+extern uintptr_t av_load_get_texture_data(void *file, u32 index);
+extern void av_load_free_texture_list(void *value);
+extern void driver_draw(Driver *self, s32 enlarged);
+extern void driver_update(Driver *driver, CarBody *car);
+extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
+extern void mathutil_mtxA_invert(void);
+extern void av_load_free_model_archive(void *value);
+extern void debug_text_printf(const char *format, ...);
+extern void debug_text_set_color(u8 color_code);
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_x(u32);
-extern void fn_1_12AB38(void *arg0);
-extern CarR29 *fn_80071268(void *, void *);
-extern void *fn_1_12AC00(void *arg0);
-extern void fn_1_12A2B8(u32 value);
-extern void fn_1_12A2D0(intptr_t value);
-extern void fn_1_12A2C4(u32 value);
-extern void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
-extern void lbl_8006D91C(s16 angle);
-extern void lbl_8006D998(s32 angle);
-extern void **fn_80077A18(void);
-extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
-extern void fn_1_55FC4(f32 scale);
-extern void fn_1_A861C(Driver *cam, CarBody *veh);
-extern void fn_1_A8834(Driver *cam, CarBody *veh);
-extern void debug_print_set_flag_0(u8 value);
+extern void archive_change_dir(void *path);
+extern DriverFoundModel *av_load_find_model(void *, void *);
+extern void *archive_load_tpl(void *path);
+extern void archive_set_enabled(u32 value);
+extern void ArchiveSetCurrent(intptr_t value);
+extern void archive_set_disc_fallback(u32 value);
+extern void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
+extern void mathutil_mtxA_from_rotate_z(s16 angle);
+extern void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
+extern void **av_disp_get_mtx_table(void);
+extern void av_disp_reset_model_mtxs(struct DriverDrawModel *, void *);
+extern void objput_set_cull_radius_scale(f32 scale);
+extern void driver_update_torso(Driver *driver, CarBody *veh);
+extern void driver_update_head(Driver *driver, CarBody *veh);
+extern void debug_print_set_kind(u8 value);
 #ifdef __MWERKS__
-extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
+extern s32 vsprintf(u32 s, u32 format, u32 args);
 #else
 #include <stdarg.h>
 extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
 extern int debug_print_puts(const char *str);
-extern void fn_8006F6A8(void *arg0);
-extern void fn_1_A89B0(Driver *obj, CarBody *arg1, s32 side);
-extern void debug_print_set_pos_raw(u32 arg0, u32 arg1);
-extern void debug_print_set_pos(u16 arg0, u16 arg1);
-extern void debug_print_set_flag_1(u8 value);
+extern void mathutil_mtxA_to_euler_zyx(void *self);
+extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
+extern void debug_print_set_pos_in_cells(u32 col, u32 row);
+extern void debug_print_set_pos(u16 x, u16 y);
+extern void debug_print_set_color_code(u8 value);
 extern void debug_print_init(void);
-extern void fn_1_44884(Vec3 *dir);
+extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
 
-Obj_1_data_34348 lbl_1_data_34348 = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
+DriverJointIds driver_joint_ids = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
 
-void fn_1_A7294(Car *arg0, u32 count) {
+void driver_load_for_cars(Car *cars, u32 count) {
     Car *e;
     u32 i;
     s32 t;
@@ -120,13 +120,13 @@ void fn_1_A7294(Car *arg0, u32 count) {
     Vec3 *vec;
 
     for (i = 0; i < count; i++) {
-        e = arg0 + i;
+        e = cars + i;
         for (t = 0; t < 3; t++) {
             e->drivers[t] = 0;
         }
     }
 
-    e = arg0;
+    e = cars;
     for (i = 0; i < count; i++, e++) {
         c = e->kind;
         if (c < 0) {
@@ -135,34 +135,34 @@ void fn_1_A7294(Car *arg0, u32 count) {
         if (c == 0x22 || c == 0x27) {
             continue;
         }
-        if (e->unk_390 & 0x100000) {
+        if (e->flags & 0x100000) {
             continue;
         }
         for (j = 0; j < 3; j++) {
             if (j == 0) {
-                v = fn_1_12C930(c);
+                v = sels_get_car_chara_id(c);
             } else {
-                v = fn_1_12CCB0(c, (j - 1));
+                v = sels_get_partner_chara_id(c, (j - 1));
             }
             if (v >= 0) {
-                if (!(c >= 0x29 && e->unk_3A0 != 0)) {
+                if (!(c >= 0x29 && e->parts != 0)) {
                     vec = 0;
                 } else {
-                    s16 k = e->unk_3A0[1].index; /* the cockpit */
+                    s16 k = e->parts[1].index; /* the cockpit */
                     if (k >= 0x19 && k <= 0x31) {
-                        vec = &lbl_1_data_35864[k - 0x19];
+                        vec = &driver_cockpit_seat_offsets[k - 0x19];
                     } else {
                         vec = 0;
                     }
                 }
                 if (vec) {
-                    Vec3 tmp;
-                    psvec_add(vec, fn_1_14DD68(e->unk_3A0), &tmp);
-                    vec = &tmp;
+                    Vec3 seat_point;
+                    psvec_add(vec, parts_get_cockpit_point(e->parts), &seat_point);
+                    vec = &seat_point;
                 }
-                e->drivers[j] = fn_1_4630(__OSCurrHeap, sizeof(Driver), "driver.c", 0x9e);
+                e->drivers[j] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Driver), "driver.c", 0x9e);
                 if (e->drivers[j] != 0) {
-                    fn_1_A7E60(c, v, e->drivers[j], e->unk_324, vec);
+                    driver_load(c, v, e->drivers[j], e->archive_id, vec);
                 }
             }
         }
@@ -174,147 +174,147 @@ static char driver_texture_variant_format[] = "%s_100_cv%d.tpl";
 
 static inline void driver_copy_textures(Car *entry, s32 variant) {
     char buffer[128];
-    s8 driver;
+    s8 car_kind;
     s32 j;
     Driver *slot;
-    s8 index;
+    s8 chara_id;
     Resource *resource;
 
-    driver = entry->kind;
+    car_kind = entry->kind;
     for (j = 0; j < 3; j++) {
         slot = entry->drivers[j];
         if (slot != NULL) {
             if (j == 0) {
-                index = fn_1_12C930(driver);
+                chara_id = sels_get_car_chara_id(car_kind);
             } else {
-                index = fn_1_12CCB0(driver, j - 1);
+                chara_id = sels_get_partner_chara_id(car_kind, j - 1);
             }
-            if (index >= 0) {
+            if (chara_id >= 0) {
                 if (variant == 0) {
-                    sprintf(buffer, driver_texture_format, lbl_1_data_20D1C[index]);
+                    sprintf(buffer, driver_texture_format, rob_chara_file_names[chara_id]);
                 } else {
-                    sprintf(buffer, driver_texture_variant_format, lbl_1_data_20D1C[index], variant);
+                    sprintf(buffer, driver_texture_variant_format, rob_chara_file_names[chara_id], variant);
                 }
-                resource = fn_1_D3884(buffer);
-                fn_80008BA8((void *)fn_80071470(((Resource *)slot->textures)->unk_8, 0),
-                            (void *)fn_80071470(resource->unk_8, 0), fn_80077D40(resource));
-                fn_80071718(resource);
+                resource = mdlload_texture_list(buffer);
+                mem_util_copy((void *)av_load_get_texture_data(((Resource *)slot->textures)->file, 0),
+                            (void *)av_load_get_texture_data(resource->file, 0), av_disp_calc_tex_size(resource));
+                av_load_free_texture_list(resource);
             }
         }
     }
 }
 
-void fn_1_A744C(Car *entries, u32 count) {
+void driver_set_color_for_cars(Car *entries, u32 count) {
     u32 i;
     Car *entry;
     s16 variant;
 
-    fn_80006E10("chara/");
+    av_file_change_dir("chara/");
     for (i = 0, entry = entries; i < count; i++, entry++) {
         variant = entry->cv % 4;
         if (variant != 0) {
             driver_copy_textures(entry, variant);
         }
     }
-    fn_80006E10("..");
+    av_file_change_dir("..");
 }
 
-void fn_1_A75DC(Car *obj, s32 variant) {
-    fn_80006E10("chara/");
+void driver_set_color_for_car(Car *obj, s32 variant) {
+    av_file_change_dir("chara/");
     driver_copy_textures(obj, variant);
-    fn_80006E10("..");
+    av_file_change_dir("..");
 }
 
-void fn_1_A7728(Car *car) {
+void driver_free_for_car(Car *car) {
     s32 index;
 
     for (index = 0; index < 3; index++) {
         if (car->drivers[index] != 0) {
             if (car->drivers[index]->textures != 0) {
-                fn_80071718(car->drivers[index]->textures);
+                av_load_free_texture_list(car->drivers[index]->textures);
                 car->drivers[index]->textures = 0;
             }
             if (car->drivers[index]->model != 0) {
-                fn_800711A8(car->drivers[index]->model);
+                av_load_free_model_archive(car->drivers[index]->model);
                 car->drivers[index]->model = 0;
             }
-            fn_1_46B4(__OSCurrHeap, car->drivers[index], "driver.c", 0x115);
+            alloc_free_to_heap(__OSCurrHeap, car->drivers[index], "driver.c", 0x115);
             car->drivers[index] = 0;
         }
     }
 }
 
 
-void fn_1_A77DC(Car *car) {
+void driver_update_for_car(Car *car) {
     s32 index;
 
     if (car->lod == 0 || car->lod == 1) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
-                fn_1_A8528(car->drivers[index], car->body);
+                driver_update(car->drivers[index], car->body);
             }
         }
     }
 }
 
 
-void fn_1_A7854(Car *car, s32 arg1) {
+void driver_draw_for_car(Car *car, s32 enlarged) {
     s32 index;
 
     if (car->lod == 0 || car->lod == 1) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
-                fn_1_A8270(car->drivers[index], arg1);
+                driver_draw(car->drivers[index], enlarged);
             }
         }
     }
 }
 
-void fn_1_A78CC(void) {
+void driver_alloc_list(void) {
     s32 index;
 
-    lbl_1_bss_6F638 = fn_1_4630(__OSCurrHeap, 44 * sizeof(Driver *), "driver.c", 0x145);
+    driver_list = alloc_zeroed_from_heap(__OSCurrHeap, 44 * sizeof(Driver *), "driver.c", 0x145);
     for (index = 0; index < 44; index++) {
-        lbl_1_bss_6F638[index] = fn_1_4630(__OSCurrHeap, sizeof(Driver), "driver.c", 0x147);
+        driver_list[index] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Driver), "driver.c", 0x147);
     }
 }
 
-void fn_1_A7968(void) {
+void driver_load_list(void) {
     s32 index;
 
     for (index = 0; index < 44; index++) {
-        fn_1_A7E60(41, index, lbl_1_bss_6F638[index], -1, NULL);
+        driver_load(41, index, driver_list[index], -1, NULL);
     }
 }
 
-void fn_1_A79D8(u32 type, Vec3 *seat) {
-    Driver *driver = lbl_1_bss_6F638[type];
+void driver_draw_list_entry(u32 chara_id, Vec3 *seat) {
+    Driver *driver = driver_list[chara_id];
     Vec3 old = driver->seat;
 
     driver->seat = *seat;
-    fn_1_A8528(driver, NULL);
-    fn_1_A8270(driver, 0);
+    driver_update(driver, NULL);
+    driver_draw(driver, 0);
     driver->seat = old;
 }
 
-void fn_1_A7A70(void) {
+void driver_free_list(void) {
     s32 index;
 
     for (index = 0; index < 44; index++) {
-        if (lbl_1_bss_6F638[index] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_6F638[index], "driver.c", 0x168);
-            lbl_1_bss_6F638[index] = 0;
+        if (driver_list[index] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, driver_list[index], "driver.c", 0x168);
+            driver_list[index] = 0;
         }
     }
 
-    if (lbl_1_bss_6F638 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6F638, "driver.c", 0x169);
-        lbl_1_bss_6F638 = 0;
+    if (driver_list != 0) {
+        alloc_free_to_heap(__OSCurrHeap, driver_list, "driver.c", 0x169);
+        driver_list = 0;
     }
 }
 
-void fn_1_A7B30(s32 index, Vec3 *out) {
-    Vec3 *table = lbl_1_data_35864;
+void driver_get_cockpit_seat_offset(s32 index, Vec3 *out) {
+    Vec3 *table = driver_cockpit_seat_offsets;
     *out = table[index - 25];
 }
 
@@ -328,43 +328,43 @@ typedef float f32;
  * then x, and only then stores x, y and z, as an inline's arguments are; where it stores members one by one, further
  * down, each store follows its own load. With plain stores 27 rows differ: retail keeps 0.0f in one register through
  * all of these stores. */
-static inline void A7B5C_init(Driver *obj, s8 kind, s8 type) {
+static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     obj->roll = 0.0f;
     obj->yaw = 0.0f;
     obj->pitch = 0.0f;
-    obj->unk_D8 = 0.0f;
+    obj->head_roll = 0.0f;
     vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.0f);
-    obj->type = type;
-    obj->large = (kind >= 0x29);
-    if (obj->large != 0) {
-        if (type == 0x21) {
+    obj->chara_id = chara_id;
+    obj->in_custom_car = (kind >= 0x29);
+    if (obj->in_custom_car != 0) {
+        if (chara_id == 0x21) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
-        } else if (type == 0x2a) {
+        } else if (chara_id == 0x2a) {
             vec_set_xyz(&obj->seat_offset, 0.1f, 0.0f, 0.1f);
-        } else if (type == 0x2b) {
+        } else if (chara_id == 0x2b) {
             vec_set_xyz(&obj->seat_offset, -0.1f, 0.0f, 0.1f);
-        } else if (type == 0x15) {
+        } else if (chara_id == 0x15) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.1f);
-        } else if (type == 0x29) {
+        } else if (chara_id == 0x29) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
         }
     }
 }
-void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) {
+void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) {
 f32 (*joints)[3][4];
 DriverPose *entry;
 s32 off;
 s32 i;
-A7B5C_init(obj, kind, type);
+driver_init(obj, kind, type);
 if (seat != NULL) {
 obj->seat = *seat;
 } else {
-obj->seat = lbl_1_data_343C4[type];
+obj->seat = driver_seat_positions[type];
 }
 if (src != NULL) {
 joints = obj->joints;
 for (i = 0; i < 10; i++, joints++) {
-lbl_8006DD14(src->joints[(s8)(&lbl_1_data_34348.unk_0)[i]].mtx, joints);
+mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, joints);
 }
 obj->hand_offset[0].x = src->joints[9].mtx[0][3];
 obj->hand_offset[0].y = src->joints[9].mtx[1][3];
@@ -379,139 +379,139 @@ f32 (*joints)[3][4];
 s32 j;
 joints = obj->joints;
 for (j = 0; j < 10; j++, joints++) {
-fn_1_A7F84(&lbl_1_data_345D4[type], j);
-lbl_8006DB74(joints);
+driver_calc_mtxA_from_pose(&driver_poses[type], j);
+mathutil_mtxA_to_mtx(joints);
 }
-entry = lbl_1_data_345D4;
+entry = driver_poses;
 entry += type;
-obj->hand_offset[0].x = entry->unk_48.x;
-obj->hand_offset[0].y = entry->unk_48.y;
-obj->hand_offset[0].z = entry->unk_48.z;
-obj->hand_offset[1].x = -entry->unk_48.x;
-obj->hand_offset[1].y = entry->unk_48.y;
-obj->hand_offset[1].z = entry->unk_48.z;
-obj->upper_arm = entry->unk_54;
-obj->forearm = entry->unk_58;
+obj->hand_offset[0].x = entry->hand_pos.x;
+obj->hand_offset[0].y = entry->hand_pos.y;
+obj->hand_offset[0].z = entry->hand_pos.z;
+obj->hand_offset[1].x = -entry->hand_pos.x;
+obj->hand_offset[1].y = entry->hand_pos.y;
+obj->hand_offset[1].z = entry->hand_pos.z;
+obj->upper_arm = entry->len1;
+obj->forearm = entry->len2;
 }
-lbl_8006DBAC(obj->joints[1]);
-lbl_8006DB74(obj->mtx[0]);
-lbl_8006DD7C();
-lbl_8006DAEC();
-lbl_8006DFC4(obj->joints[3]);
-lbl_8006DB74(obj->mtx[1]);
-lbl_8006DB30();
-lbl_8006DAEC();
-lbl_8006DFC4(obj->joints[5]);
-lbl_8006DB74(obj->mtx[2]);
-lbl_8006DB30();
-lbl_8006DAEC();
-lbl_8006DFC4(obj->joints[2]);
-lbl_8006DB74(obj->mtx[3]);
-lbl_8006DB30();
+mathutil_mtxA_from_mtx(obj->joints[1]);
+mathutil_mtxA_to_mtx(obj->mtx[0]);
+mathutil_mtxA_invert();
+mathutil_mtxA_push();
+mathutil_mtxA_mult_right(obj->joints[3]);
+mathutil_mtxA_to_mtx(obj->mtx[1]);
+mathutil_mtxA_pop();
+mathutil_mtxA_push();
+mathutil_mtxA_mult_right(obj->joints[5]);
+mathutil_mtxA_to_mtx(obj->mtx[2]);
+mathutil_mtxA_pop();
+mathutil_mtxA_push();
+mathutil_mtxA_mult_right(obj->joints[2]);
+mathutil_mtxA_to_mtx(obj->mtx[3]);
+mathutil_mtxA_pop();
 }
 
 // Initialize the selected car data and build its localized display values.
-void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat) {
+void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat) {
     char buffer[0x80];
     s32 index;
     const char *format_value;
 
-    index = arg1;
-    driver->parts = lbl_1_data_26B60[index];
-    driver->part_count = lbl_1_data_26C14[index];
+    index = chara_id;
+    driver->parts = rob_100_part_tables[index];
+    driver->part_count = rob_100_part_counts[index];
 
-    if (arg3 != -1) {
-        fn_1_12A2B8( (1));
-        fn_1_12A2C4( (1));
-        fn_1_12A2D0(arg3);
+    if (arc != -1) {
+        archive_set_enabled( (1));
+        archive_set_disc_fallback( (1));
+        ArchiveSetCurrent(arc);
     } else {
-        fn_1_12A2B8( (0));
+        archive_set_enabled( (0));
     }
 
-    fn_1_12AB38("chara");
-    format_value = lbl_1_data_20D1C[index];
+    archive_change_dir("chara");
+    format_value = rob_chara_file_names[index];
     sprintf(buffer, driver_texture_format, format_value);
-    driver->textures = fn_1_12AC00(buffer);
+    driver->textures = archive_load_tpl(buffer);
     sprintf(buffer, "%s_100.gma", format_value);
-    driver->model = fn_1_12ADA0(buffer, driver->textures);
-    fn_1_12AB38("..");
-    fn_1_12A2B8( (0));
-    fn_1_12A2C4( (0));
-    fn_1_A7B5C(driver, 0, arg0, arg1, seat);
+    driver->model = archive_load_gma(buffer, driver->textures);
+    archive_change_dir("..");
+    archive_set_enabled( (0));
+    archive_set_disc_fallback( (0));
+    driver_init_pose(driver, 0, car_kind, chara_id, seat);
 }
 
-void fn_1_A7F84(DriverPose *pose, u32 joint) {
+void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint) {
     switch (joint) {
     case 0:
-        lbl_8006D91C(0U);
+        mathutil_mtxA_from_rotate_z(0U);
         mathutil_mtxA_rotate_y(0U);
-        mathutil_mtxA_rotate_x(pose->unk_0);
+        mathutil_mtxA_rotate_x(pose->root_rot_x);
         return;
     case 1:
-        lbl_8006D91C(0x4000U);
-        mathutil_mtxA_rotate_y(pose->unk_2);
+        mathutil_mtxA_from_rotate_z(0x4000U);
+        mathutil_mtxA_rotate_y(pose->torso_rot_y);
         mathutil_mtxA_rotate_x(0x4000U);
         return;
     case 2:
-        lbl_8006D998(0x4000U);
-        mathutil_mtxA_rotate_y(pose->unk_4);
+        mathutil_mtxA_set_3x3_rotate_z(0x4000U);
+        mathutil_mtxA_rotate_y(pose->head_rot_y);
         mathutil_mtxA_rotate_x(0U);
-        lbl_801A6D00->mtxA[0][3] = 0.0f;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_1C;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_20;
+        av_system_mathutil_data->mtxA[0][3] = 0.0f;
+        av_system_mathutil_data->mtxA[1][3] = pose->head_offset_y;
+        av_system_mathutil_data->mtxA[2][3] = pose->head_offset_z;
         return;
     case 3:
-        lbl_8006D998(pose->unk_6.z);
-        mathutil_mtxA_rotate_y(pose->unk_6.y);
-        mathutil_mtxA_rotate_x(pose->unk_6.x);
-        lbl_801A6D00->mtxA[0][3] = pose->unk_24.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_24.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_24.z;
+        mathutil_mtxA_set_3x3_rotate_z(pose->upper_arm_rot.z);
+        mathutil_mtxA_rotate_y(pose->upper_arm_rot.y);
+        mathutil_mtxA_rotate_x(pose->upper_arm_rot.x);
+        av_system_mathutil_data->mtxA[0][3] = pose->upper_arm_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->upper_arm_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->upper_arm_offset.z;
         return;
     case 4:
-        lbl_8006D998(pose->unk_C.z);
-        mathutil_mtxA_rotate_y(pose->unk_C.y);
-        mathutil_mtxA_rotate_x(pose->unk_C.x);
-        lbl_801A6D00->mtxA[0][3] = pose->unk_30.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_30.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_30.z;
+        mathutil_mtxA_set_3x3_rotate_z(pose->forearm_rot.z);
+        mathutil_mtxA_rotate_y(pose->forearm_rot.y);
+        mathutil_mtxA_rotate_x(pose->forearm_rot.x);
+        av_system_mathutil_data->mtxA[0][3] = pose->forearm_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->forearm_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->forearm_offset.z;
         return;
     case 5:
-        lbl_8006D998((s16) (-0x4000 - (pose->unk_6.z + 0x4000)));
-        mathutil_mtxA_rotate_y(pose->unk_6.y);
-        mathutil_mtxA_rotate_x((s16) (-0x4000 - (pose->unk_6.x + 0x4000)));
-        lbl_801A6D00->mtxA[0][3] = (f32) -pose->unk_24.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_24.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_24.z;
+        mathutil_mtxA_set_3x3_rotate_z((s16) (-0x4000 - (pose->upper_arm_rot.z + 0x4000)));
+        mathutil_mtxA_rotate_y(pose->upper_arm_rot.y);
+        mathutil_mtxA_rotate_x((s16) (-0x4000 - (pose->upper_arm_rot.x + 0x4000)));
+        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->upper_arm_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->upper_arm_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->upper_arm_offset.z;
         return;
     case 6:
-        lbl_8006D998((s16) (0x4000 - (pose->unk_C.z - 0x4000)));
-        mathutil_mtxA_rotate_y(pose->unk_C.y);
-        mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->unk_C.x - 0x4000)));
-        lbl_801A6D00->mtxA[0][3] = (f32) -pose->unk_30.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_30.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_30.z;
+        mathutil_mtxA_set_3x3_rotate_z((s16) (0x4000 - (pose->forearm_rot.z - 0x4000)));
+        mathutil_mtxA_rotate_y(pose->forearm_rot.y);
+        mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->forearm_rot.x - 0x4000)));
+        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->forearm_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->forearm_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->forearm_offset.z;
         return;
     case 7:
-        lbl_8006D91C(-0x4000U);
-        mathutil_mtxA_rotate_y(pose->unk_12);
+        mathutil_mtxA_from_rotate_z(-0x4000U);
+        mathutil_mtxA_rotate_y(pose->waist_rot_y);
         mathutil_mtxA_rotate_x(-0x4000U);
         return;
     case 8:
-        lbl_8006D998((s16) (0x4000 - (pose->unk_14.z - 0x4000)));
-        mathutil_mtxA_rotate_y(pose->unk_14.y);
-        mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->unk_14.x - 0x4000)));
-        lbl_801A6D00->mtxA[0][3] = (f32) -pose->unk_3C.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_3C.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_3C.z;
+        mathutil_mtxA_set_3x3_rotate_z((s16) (0x4000 - (pose->leg_rot.z - 0x4000)));
+        mathutil_mtxA_rotate_y(pose->leg_rot.y);
+        mathutil_mtxA_rotate_x((s16) (0x4000 - (pose->leg_rot.x - 0x4000)));
+        av_system_mathutil_data->mtxA[0][3] = (f32) -pose->leg_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->leg_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->leg_offset.z;
         return;
     case 9:
-        lbl_8006D998(pose->unk_14.z);
-        mathutil_mtxA_rotate_y(pose->unk_14.y);
-        mathutil_mtxA_rotate_x(pose->unk_14.x);
-        lbl_801A6D00->mtxA[0][3] = pose->unk_3C.x;
-        lbl_801A6D00->mtxA[1][3] = pose->unk_3C.y;
-        lbl_801A6D00->mtxA[2][3] = pose->unk_3C.z;
+        mathutil_mtxA_set_3x3_rotate_z(pose->leg_rot.z);
+        mathutil_mtxA_rotate_y(pose->leg_rot.y);
+        mathutil_mtxA_rotate_x(pose->leg_rot.x);
+        av_system_mathutil_data->mtxA[0][3] = pose->leg_offset.x;
+        av_system_mathutil_data->mtxA[1][3] = pose->leg_offset.y;
+        av_system_mathutil_data->mtxA[2][3] = pose->leg_offset.z;
         /* fallthrough */
     default:
         return;
@@ -519,8 +519,8 @@ void fn_1_A7F84(DriverPose *pose, u32 joint) {
 }
 
 
-static inline s8 tab_index(s32 c) {
-	const s8 *p = (const s8 *)&lbl_1_data_34348;
+static inline s8 driver_get_joint_index(s32 c) {
+	const s8 *p = (const s8 *)&driver_joint_ids;
 	s32 k;
 	for (k = 0; k < 10; k++) {
 		if ((s8)c == *p) {
@@ -531,113 +531,113 @@ static inline s8 tab_index(s32 c) {
 	return 0;
 }
 
-void fn_1_A8270(Driver *self, s32 arg1) {
+void driver_draw(Driver *self, s32 enlarged) {
 	s32 i;
 	void **out;
 	void *model;
 	CharacterPart *part;
-	struct fn_1_A8270_Rec *rec;
+	struct DriverDrawModel *rec;
 	s32 ok;
 
 	model = self->model;
-	out = (void **)fn_80077A18();
-	lbl_8006DAEC();
+	out = (void **)av_disp_get_mtx_table();
+	mathutil_mtxA_push();
 	for (i = 0; i < self->part_count; i++) {
 		part = &self->parts[i];
-		rec = (struct fn_1_A8270_Rec *)fn_80071268(model, part->model_name);
+		rec = (struct DriverDrawModel *)av_load_find_model(model, part->model_name);
 		if (rec != 0) {
-			lbl_8006D9D8(&self->pos);
+			mathutil_mtxA_from_mtxB_translate(&self->pos);
 			mathutil_mtxA_rotate_z(self->rot_z);
 			mathutil_mtxA_rotate_y(self->rot_y);
 			mathutil_mtxA_rotate_x(self->rot_x);
-			if (self->large != 0) {
-				lbl_8006E0A4(&lbl_1_data_35654[self->type]);
+			if (self->in_custom_car != 0) {
+				mathutil_mtxA_translate(&driver_custom_car_offsets[self->chara_id]);
 			}
-			if (self->large != 0) {
-				lbl_8006E14C(lbl_1_data_355A4[self->type]);
+			if (self->in_custom_car != 0) {
+				mathutil_mtxA_scale_uniform(driver_custom_car_scales[self->chara_id]);
 			}
 			ok = 1;
-			if ((rec->unk_4 & 0xC) != 0 && part->joints != NULL) {
+			if ((rec->flags & 0xC) != 0 && part->joints != NULL) {
 				s32 j;
 				for (j = 0; j < rec->count; j++) {
 					const s8 *str = (const s8 *)part->joints;
 					u8 c = str[j];
-					s8 idx = tab_index(c);
+					s8 idx = driver_get_joint_index(c);
 					out[j] = self->joints[idx];
 				}
-			} else if ((rec->unk_4 & 0xC) != 0) {
-				fn_80077A20(rec, 0);
+			} else if ((rec->flags & 0xC) != 0) {
+				av_disp_reset_model_mtxs(rec, 0);
 			} else {
 				ok = 0;
 			}
 			if (ok != 0) {
-				if (arg1 != 0) {
-					lbl_8006E14C(5.0f);
-					fn_1_55FC4(5.0f);
+				if (enlarged != 0) {
+					mathutil_mtxA_scale_uniform(5.0f);
+					objput_set_cull_radius_scale(5.0f);
 				}
-				fn_80072558();
-				fn_1_556B8(rec);
+				gxutil_load_pos_nrm_mtxA();
+				objput_draw_model_immediate(rec);
 			}
 		}
 	}
-	lbl_8006DB30();
+	mathutil_mtxA_pop();
 }
 
-// Initializes the driver's state from the active configuration and shared systems.
-void fn_1_A8528(Driver *driver, CarBody *car) {
+// Initializes the driver's chara_id from the active configuration and shared systems.
+void driver_update(Driver *driver, CarBody *car) {
     s16 orientation[3];
     void *base;
 
     if (car != 0) {
         base = car->mtx;
     } else {
-        base = lbl_801A6D00->mtxA;
+        base = av_system_mathutil_data->mtxA;
     }
 
-    lbl_8006DAEC();
-    lbl_8006DBAC(base);
-    lbl_8006E0A4(&driver->seat);
-    lbl_8006E0A4(&driver->seat_offset);
-    fn_8006F6A8(orientation);
+    mathutil_mtxA_push();
+    mathutil_mtxA_from_mtx(base);
+    mathutil_mtxA_translate(&driver->seat);
+    mathutil_mtxA_translate(&driver->seat_offset);
+    mathutil_mtxA_to_euler_zyx(orientation);
 
-    driver->pos.x = lbl_801A6D00->mtxA[0][3];
-    driver->pos.y = lbl_801A6D00->mtxA[1][3];
-    driver->pos.z = lbl_801A6D00->mtxA[2][3];
+    driver->pos.x = av_system_mathutil_data->mtxA[0][3];
+    driver->pos.y = av_system_mathutil_data->mtxA[1][3];
+    driver->pos.z = av_system_mathutil_data->mtxA[2][3];
     driver->rot_x = orientation[0];
     driver->rot_y = orientation[1];
     driver->rot_z = orientation[2];
 
-    fn_1_A861C(driver, car);
-    fn_1_A8834(driver, car);
-    fn_1_A89B0(driver, car, 1);
-    fn_1_A89B0(driver, car, 0);
-    lbl_8006DB30();
+    driver_update_torso(driver, car);
+    driver_update_head(driver, car);
+    driver_update_arm(driver, car, 1);
+    driver_update_arm(driver, car, 0);
+    mathutil_mtxA_pop();
 }
 
-void fn_1_A861C(Driver *cam, CarBody *veh)
+void driver_update_torso(Driver *driver, CarBody *veh)
 {
-    lbl_8006DBAC(cam);
+    mathutil_mtxA_from_mtx(driver);
     if (veh == NULL) {
-        cam->pitch = 0.0f;
-        cam->yaw = 0.0f;
-        cam->roll = 0.0f;
+        driver->pitch = 0.0f;
+        driver->yaw = 0.0f;
+        driver->roll = 0.0f;
     } else {
-        f32 rad = -veh->unk_A0.y / veh->unk_B0;
-        f32 turn = 0.5f * (veh->unk_B8 / veh->mass);
-        f32 yaw = 50.0f * turn + 10.0f * (57.2957763671875f * rad);
-        f32 roll = -10.0f * (turn + 57.2957763671875f * rad);
-        f32 lift;
+        f32 rad = -veh->angular_momentum.y / veh->inertia_y;
+        f32 side_speed = 0.5f * (veh->local_momentum_x / veh->mass);
+        f32 yaw = 50.0f * side_speed + 10.0f * (57.2957763671875f * rad);
+        f32 roll = -10.0f * (side_speed + 57.2957763671875f * rad);
+        f32 speed_z;
         f32 limit;
         s32 locked;
 
-        lift = veh->unk_C0 / veh->mass;
+        speed_z = veh->local_momentum_z / veh->mass;
 
-        cam->pitch += 0.2f * (-30.0f * ((lift < -1.8518518209457397f ? -(1.8518518209457397f + lift) : 0.0f) / 4.166666507720947f) - cam->pitch);
+        driver->pitch += 0.2f * (-30.0f * ((speed_z < -1.8518518209457397f ? -(1.8518518209457397f + speed_z) : 0.0f) / 4.166666507720947f) - driver->pitch);
 
         locked = 0;
-        if (cam->large != 0) {
-            u8 state = cam->type;
-            if (state == 0x21 || state == 0x2a || state == 0x2b) {
+        if (driver->in_custom_car != 0) {
+            u8 chara_id = driver->chara_id;
+            if (chara_id == 0x21 || chara_id == 0x2a || chara_id == 0x2b) {
                 locked = 1;
             }
         }
@@ -647,36 +647,36 @@ void fn_1_A861C(Driver *cam, CarBody *veh)
         } else if (yaw < -limit) {
             yaw = -limit;
         }
-        cam->yaw += 0.2f * (yaw - cam->yaw);
+        driver->yaw += 0.2f * (yaw - driver->yaw);
 
         if (roll > 30.0f) {
             roll = 30.0f;
         } else if (roll < -30.0f) {
             roll = -30.0f;
         }
-        cam->roll += 0.2f * (roll - cam->roll);
+        driver->roll += 0.2f * (roll - driver->roll);
     }
-    mathutil_mtxA_rotate_z((182.04444885253906f * cam->pitch));
-    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * cam->yaw));
-    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * cam->roll));
-    lbl_8006DB74(cam->joints[1]);
+    mathutil_mtxA_rotate_z((182.04444885253906f * driver->pitch));
+    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * driver->yaw));
+    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * driver->roll));
+    mathutil_mtxA_to_mtx(driver->joints[1]);
 }
 
 /* The TU's shared literal pool (lbl_1_rodata_4A28 .. +0x58) in retail order, so the
  * function's own literals dedupe onto retail's displacements. */
 
-void fn_1_A8834(Driver *cam, CarBody *veh) {
-    lbl_8006DAEC();
+void driver_update_head(Driver *driver, CarBody *veh) {
+    mathutil_mtxA_push();
     if (veh == NULL) {
-        cam->unk_D8 = 0.0f;
+        driver->head_roll = 0.0f;
     } else {
-        f32 lateral;
+        f32 yaw_rate;
         f32 speed;
         f32 yaw;
         f32 roll;
 
-        lateral = -veh->unk_A0.y / veh->unk_B0;
-        speed = -veh->unk_C0 / veh->mass;
+        yaw_rate = -veh->angular_momentum.y / veh->inertia_y;
+        speed = -veh->local_momentum_z / veh->mass;
         speed = speed - 0.46296295523643494f;
         if (speed < 0.0f) {
             speed = 0.0f;
@@ -685,22 +685,22 @@ void fn_1_A8834(Driver *cam, CarBody *veh) {
         if (speed > 1.0f) {
             speed = 1.0f;
         }
-        yaw = 15.0f * (57.2957763671875f * lateral);
-        speed = speed * (-30.0f * veh->unk_1FC);
+        yaw = 15.0f * (57.2957763671875f * yaw_rate);
+        speed = speed * (-30.0f * veh->steer);
         roll = yaw + speed;
         if (roll > 45.0f) {
             roll = 45.0f;
         } else if (roll < -45.0f) {
             roll = -45.0f;
         }
-        cam->unk_D8 = cam->unk_D8 + 0.1f * (roll - cam->unk_D8);
+        driver->head_roll = driver->head_roll + 0.1f * (roll - driver->head_roll);
     }
-    lbl_8006DFC4(cam->mtx[3]);
-    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * (0.75f * cam->yaw)));
-    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * cam->pitch));
-    mathutil_mtxA_rotate_z((182.04444885253906f * cam->unk_D8));
-    lbl_8006DB74(cam->joints[2]);
-    lbl_8006DB30();
+    mathutil_mtxA_mult_right(driver->mtx[3]);
+    mathutil_mtxA_rotate_x((s32)(182.04444885253906f * (0.75f * driver->yaw)));
+    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * driver->pitch));
+    mathutil_mtxA_rotate_z((182.04444885253906f * driver->head_roll));
+    mathutil_mtxA_to_mtx(driver->joints[2]);
+    mathutil_mtxA_pop();
 }
 
 #include "mathutil_lc.h"
@@ -710,38 +710,38 @@ void fn_1_A8834(Driver *cam, CarBody *veh) {
 
 #define MTXA (mathutilData->mtxA)
 
-void fn_1_A89B0(Driver *obj, CarBody *arg1, s32 side) {
-    fzgx_Vec tip;
-    fzgx_Vec dir;
-    fzgx_Vec bend;
-    fzgx_Vec mid;
+void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
+    DriverVec tip;
+    DriverVec dir;
+    DriverVec bend;
+    DriverVec mid;
     f32 a;
     f32 b;
-    f32 scale;
-    f32 *vec;
-    fzgx_Vec *ofs;
-    s32 j1;
-    s32 j2;
-    f32 *m2;
+    f32 offset_x;
+    f32 *mtx;
+    DriverVec *ofs;
+    s32 first_joint;
+    s32 second_joint;
+    f32 *second_mtx;
     f32 v;
     f32 r1sq;
     f32 x;
     f32 y;
-    f32 r1;
+    f32 upper_len;
     f32 lenDiff;
     f32 dist;
 
-    if (arg1 != NULL) {
-        v = arg1->unk_1FC;
+    if (body != NULL) {
+        v = body->steer;
     } else {
         v = 0.0f;
     }
     if (side != 0) {
-        vec = obj->mtx[1][0];
-        scale = 0.05f;
+        mtx = obj->mtx[1][0];
+        offset_x = 0.05f;
         ofs = &obj->hand_offset[0];
-        j1 = 3;
-        j2 = 4;
+        first_joint = 3;
+        second_joint = 4;
         if (v > 0.0f) {
             a = v;
             b = 0.0f;
@@ -750,11 +750,11 @@ void fn_1_A89B0(Driver *obj, CarBody *arg1, s32 side) {
             b = v;
         }
     } else {
-        vec = obj->mtx[2][0];
-        scale = -0.05f;
+        mtx = obj->mtx[2][0];
+        offset_x = -0.05f;
         ofs = &obj->hand_offset[1];
-        j1 = 5;
-        j2 = 6;
+        first_joint = 5;
+        second_joint = 6;
         if (v > 0.0f) {
             a = 0.0f;
             b = v;
@@ -764,91 +764,91 @@ void fn_1_A89B0(Driver *obj, CarBody *arg1, s32 side) {
         }
     }
 
-    lbl_8006DAEC();
+    mathutil_mtxA_push();
     mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * b)));
-    lbl_8006DFC4(vec);
+    mathutil_mtxA_mult_right(mtx);
     mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * a)));
-    vec = &obj->joints[j1][0][0];
-    lbl_8006DB74(vec);
+    mtx = &obj->joints[first_joint][0][0];
+    mathutil_mtxA_to_mtx(mtx);
 
-    lbl_8006D758();
+    mathutil_mtxA_from_identity();
     mathutil_mtxA_set_translate(ofs);
-    mathutil_mtxA_translate_x(scale);
+    mathutil_mtxA_translate_x(offset_x);
     mathutil_mtxA_rotate_z((182.04445f * (-60.0f * v)));
-    lbl_8006E0B4(-scale, 0.0f, 0.02f);
+    mathutil_mtxA_translate_xyz(-offset_x, 0.0f, 0.02f);
     psvec_set(&tip.x, MTXA[2][3], MTXA[1][3], MTXA[0][3]);
-    m2 = &obj->joints[j2][0][0];
-    lbl_8006DBAC(vec);
+    second_mtx = &obj->joints[second_joint][0][0];
+    mathutil_mtxA_from_mtx(mtx);
 
-    dir.x = tip.x - lbl_801A6D00->mtxA[0][3];
-    dir.y = tip.y - lbl_801A6D00->mtxA[1][3];
-    dir.z = tip.z - lbl_801A6D00->mtxA[2][3];
-    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
-    lbl_8006D668(&dir);
-    fn_1_44884( (Vec3 *)(void *)(&dir));
+    dir.x = tip.x - av_system_mathutil_data->mtxA[0][3];
+    dir.y = tip.y - av_system_mathutil_data->mtxA[1][3];
+    dir.z = tip.z - av_system_mathutil_data->mtxA[2][3];
+    dist = mathutil_sqrt(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
+    mathutil_vec_normalize_len(&dir);
+    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&dir));
 
-    r1 = obj->upper_arm;
-    r1sq = r1 * r1;
+    upper_len = obj->upper_arm;
+    r1sq = upper_len * upper_len;
     lenDiff = r1sq - (obj->forearm * obj->forearm);
     x = (lenDiff + dist * dist) / (2.0f * dist);
-    if (r1 > x) {
-        y = lbl_8006D0B4(r1sq - x * x);
+    if (upper_len > x) {
+        y = mathutil_sqrt(r1sq - x * x);
     } else {
         y = 0.0f;
-        x = r1;
+        x = upper_len;
     }
     y = -y;
-    lbl_8006E1F0(&bend, x, y, 0.0f);
-    mid.x = vec[3] + bend.x;
-    mid.y = vec[7] + bend.y;
-    mid.z = vec[11] + bend.z;
-    lbl_8006D668(&bend);
-    fn_1_44884( (Vec3 *)(void *)(&bend));
-    lbl_8006DB74(vec);
+    mathutil_mtxA_tf_vec_xyz(&bend, x, y, 0.0f);
+    mid.x = mtx[3] + bend.x;
+    mid.y = mtx[7] + bend.y;
+    mid.z = mtx[11] + bend.z;
+    mathutil_vec_normalize_len(&bend);
+    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&bend));
+    mathutil_mtxA_to_mtx(mtx);
 
     bend.x = tip.x - mid.x;
     bend.y = tip.y - mid.y;
     bend.z = tip.z - mid.z;
-    lbl_8006D668(&bend);
-    fn_1_44884( (Vec3 *)(void *)(&bend));
+    mathutil_vec_normalize_len(&bend);
+    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&bend));
     mathutil_mtxA_set_translate(&mid);
-    lbl_8006DB74(m2);
-    lbl_8006DB30();
+    mathutil_mtxA_to_mtx(second_mtx);
+    mathutil_mtxA_pop();
 }
 
-u32 lbl_1_bss_6F640;
+u32 retrace_count;
 
-void fn_1_A8D4C(u32 retraceCount) {
-    lbl_1_bss_6F640 += 1;
+void retrace_count_callback(u32 retraceCount) {
+    retrace_count += 1;
 }
 
-void fn_1_A8D64(u32 retraceCount) {
-    pad_update_merged();
+void retrace_update_pads_callback(u32 retraceCount) {
+    pad_poll_in_retrace();
 }
 
-void fn_1_A8D84(void) {
-    lbl_1_bss_6F640 = 0;
-    VISetPreRetraceCallback(fn_1_A8D4C);
-    VISetPostRetraceCallback(fn_1_A8D64);
+void retrace_init(void) {
+    retrace_count = 0;
+    VISetPreRetraceCallback(retrace_count_callback);
+    VISetPostRetraceCallback(retrace_update_pads_callback);
 }
 
-// Returns the current driver state handle.
-u32 fn_1_A8DC4(void) {
-    return lbl_1_bss_6F640;
+// Returns the number of retrace callbacks so far.
+u32 retrace_get_count(void) {
+    return retrace_count;
 }
 
-void fn_1_A8DD4(const char *format, ...) {
+void debug_text_printf(const char *format, ...) {
     char buffer[0x200];
 #ifdef __MWERKS__
-    Sig_parse_format_va_list args;
+    VsprintfVaList args;
 
-    debug_print_set_flag_0(0);
+    debug_print_set_kind(0);
     __builtin_va_info(&args);
-    vsprintf((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
+    vsprintf((u32)buffer, (u32)(format), (u32)(VsprintfVaList *)(&args));
 #else
     va_list args;
 
-    debug_print_set_flag_0(0);
+    debug_print_set_kind(0);
     va_start(args, format);
     vsprintf(buffer, format, args);
     va_end(args);
@@ -856,38 +856,38 @@ void fn_1_A8DD4(const char *format, ...) {
     debug_print_puts(buffer);
 }
 
-// fn_1_A8E78: Take an argument, call debug_print_set_flag_0(0), then debug_print_puts with original arg.
+// debug_text_puts: Take an argument, call debug_print_set_kind(0), then debug_print_puts with original arg.
 
-void fn_1_A8E78(const char *text) {
-    debug_print_set_flag_0(0);
+void debug_text_puts(const char *text) {
+    debug_print_set_kind(0);
     debug_print_puts(text);
 }
 
-void fn_1_A8EB0(int arg0, int arg1) {
-    debug_print_set_flag_0(0);
-    debug_print_set_pos_raw(arg0, arg1);
+void debug_text_set_pos_in_cells(int col, int row) {
+    debug_print_set_kind(0);
+    debug_print_set_pos_in_cells(col, row);
 }
 
-// Reset the current selection before applying the two provided values.
-void fn_1_A8EF8(u16 arg0, u16 arg1) {
-    debug_print_set_flag_0(0);
-    debug_print_set_pos(arg0, arg1);
+// Sets the position of the debug text.
+void debug_text_set_pos(u16 x, u16 y) {
+    debug_print_set_kind(0);
+    debug_print_set_pos(x, y);
 }
 
-// Reset the mode before forwarding the supplied value.
-void fn_1_A8F40(u8 arg0) {
-    debug_print_set_flag_0(0);
-    debug_print_set_flag_1(arg0);
+// Sets the colour of the debug text.
+void debug_text_set_color(u8 color_code) {
+    debug_print_set_kind(0);
+    debug_print_set_color_code(color_code);
 }
 
-void fn_1_A8F78(void) {
-    debug_print_set_flag_0(0);
+void debug_text_clear(void) {
+    debug_print_set_kind(0);
     debug_print_init();
 }
 
 
-/* retail data of this TU that follows the fn_1_A7F84 switch table */
-Vec3 lbl_1_data_343C4[44] = {
+/* retail data of this TU that follows the driver_calc_mtxA_from_pose switch table */
+Vec3 driver_seat_positions[44] = {
     {0.0f, 0.62f, 1.085f},
     {0.0f, 0.35999998f, -0.4715f},
     {0.0f, 0.55f, 0.115f},
@@ -933,7 +933,7 @@ Vec3 lbl_1_data_343C4[44] = {
     {0.42f, 0.85f, -1.17f},
     {-0.42f, 0.85f, -1.17f},
 };
-DriverPose lbl_1_data_345D4[44] = {
+DriverPose driver_poses[44] = {
     {5461, -1075, 15645, {-13470, 11405, -16668}, {12909, 12235, 10276}, 5461, {30492, 15819, 31839}, 0.16962f, 0.016737f,
      {-0.167718f, 0.089449f, -0.002795f}, {-0.169178f, 0.035926f, -0.106301f}, {-0.065767f, -0.111901f, -0.061715f}, {-0.13f, 0.095f, -0.275f}, 0.116534f, 0.182986f},
     {8192, -3896, 16027, {-14526, 13427, -18654}, {14973, 12457, 11016}, 8192, {16456, 12371, 15714}, 0.194106f, 0.067651f,
@@ -1023,13 +1023,13 @@ DriverPose lbl_1_data_345D4[44] = {
     {5461, -3356, 15768, {-18001, 8012, -27239}, {19536, 12396, 9594}, 5461, {16223, 14480, 16238}, 0.152614f, 0.04579f,
      {-0.067721f, 0.098967f, 0.029578f}, {-0.10036f, 0.079838f, -0.006972f}, {-0.04531f, -0.020299f, -0.011719f}, {-0.085f, 0.1f, -0.07f}, 0.052604f, 0.067933f},
 };
-f32 lbl_1_data_355A4[44] = {
+f32 driver_custom_car_scales[44] = {
     1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 1.0f, 1.0f, 0.9f, 0.8f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 0.85f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 1.0f, 0.75f, 1.0f, 0.85f, 0.85f, 0.85f, 0.65f, 1.0f,
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, 1.0f,
 };
-Vec3 lbl_1_data_35654[44] = {
+Vec3 driver_custom_car_offsets[44] = {
     {0.0f, 0.04f, 0.01f},
     {0.0f, 0.0f, -0.04f},
     {0.0f, 0.0f, 0.02f},
@@ -1075,7 +1075,7 @@ Vec3 lbl_1_data_35654[44] = {
     {0.0f, 0.03f, -0.1f},
     {0.0f, 0.03f, -0.1f},
 };
-Vec3 lbl_1_data_35864[25] = {
+Vec3 driver_cockpit_seat_offsets[25] = {
     {0.0f, 0.14f, 0.09f},
     {0.0f, -0.02f, 0.19f},
     {0.0f, 0.36f, -1.26f},

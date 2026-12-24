@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-extern u8 lbl_1_data_2B0D4[0x70]; /* Course index to background */
-extern u8 lbl_1_data_2B144[0x18]; /* Background to icon index */
+extern u8 background_index_by_course[0x70]; /* Course index to background */
+extern u8 background_venue_ids[0x18]; /* Background to icon index */
 
 #endif

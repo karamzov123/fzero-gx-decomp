@@ -26,17 +26,17 @@ typedef struct {
     u8 pad_4[0x148];
     f32 mtx[3][4]; /* 0x14C */
     u8 pad_17C[0x40];
-    ShadowVec dir; /* 0x1BC */
-    f32 dist; /* 0x1C8 */
+    ShadowVec ground_normal; /* 0x1BC */
+    f32 ground_proximity; /* 0x1C8 */
     u8 pad_1CC[0x8];
-    ShadowVec pos; /* 0x1D4 */
+    ShadowVec ground_point; /* 0x1D4 */
 } ShadowTarget;
 
 typedef struct {
     u8 pad_0[0x38C];
-    u8 parts; /* 0x38C */
+    u8 lod_mask; /* 0x38C */
     u8 pad_38D[0x2B];
-    s16 unk_3B8; /* 0x3B8 */
+    s16 cv; /* 0x3B8 */
 } ShadowModel;
 
 /* A shadow map (0x4C bytes). */
@@ -61,7 +61,7 @@ typedef struct ShadowQuad {
     ShadowVec p3;
     void *texObj; /* 0x38 */
     GXColor color; /* 0x3C */
-    u32 mode; /* 0x40 */
+    u32 z_func; /* 0x40 */
 } ShadowQuad;
 
 #include "game/scene_work.h"
@@ -72,33 +72,33 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_80007C2C(void);
+extern void render_apply_clear_color(void);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void lbl_8006D848(f32);
-extern void lbl_8006D89C(f32, f32);
-extern void lbl_8006DF44(void);
-extern void lbl_8006DFD8(void *);
-extern void lbl_8006E0D8(f32, f32, f32);
-extern void lbl_8006E1D8(void *, f32, f32, f32);
-extern void fn_8006F1F0(void *, void *, void *);
-extern void fn_80072270(void *);
-extern void fn_800725DC(GXColor color);
-extern void fn_80072614(GXColor color);
-extern void fn_800737E4(void *, s32);
-extern void fn_80074300(u16, u16, u16, u16);
-extern void fn_80074438(u16, u16, u32, u32);
-extern void fn_800744F8(GXColor color, u32 z);
-extern void fn_80077BAC(void *);
+extern void mathutil_mtxA_from_scale_uniform(f32);
+extern void mathutil_mtxA_from_rotate_x_s_c(f32, f32);
+extern void mathutil_mtxA_rigid_invert(void);
+extern void mathutil_mtxA_mult_left(void *);
+extern void mathutil_mtxA_translate_neg_xyz(f32, f32, f32);
+extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
+extern void mathutil_mtxA_from_view_look_at_up(void *, void *, void *);
+extern void gxutil_set_projectionv(void *);
+extern void gxutil_set_mat_color0(GXColor color);
+extern void gxutil_set_amb_color0(GXColor color);
+extern void gx_cache_set_projection(void *, s32);
+extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
+extern void gx_cache_set_tex_copy_dst(u16, u16, u32, u32);
+extern void gx_cache_set_copy_clear(GXColor color, u32 z);
+extern void av_disp_set_draw_callback(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
 extern void *ord_tbl_get_entry_for_z(f32);
-extern int fn_1_56724(void);
-extern s32 fn_1_66B8(void *arg0, f32 arg1);
-extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
+extern int objput_keep_material(void);
+extern s32 camera_is_sphere_visible(void *sphere_pos, f32 radius);
+extern void car_draw(void *, s8, void *, s16, u8, f32);
 void shadowmap_draw_quad(ShadowQuad *quad);
 
-static const GXColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
+static const GXColor shadowmap_amb_color = {0, 0, 0, 0};
 
 void shadowmap_init(ShadowMap *maps, int count) {
     u32 size;
@@ -112,8 +112,8 @@ void shadowmap_init(ShadowMap *maps, int count) {
         map->flags = 0;
         map->state = 0;
         map->alpha = 0.0f;
-        map->texObj = fn_1_45D0(__OSCurrHeap, 0x20, "shadowmap.c", 0x67);
-        map->texBuf = fn_1_45D0(__OSCurrHeap, size, "shadowmap.c", 0x68);
+        map->texObj = alloc_from_heap(__OSCurrHeap, 0x20, "shadowmap.c", 0x67);
+        map->texBuf = alloc_from_heap(__OSCurrHeap, size, "shadowmap.c", 0x68);
         map->model = NULL;
         map->target = NULL;
         GXInitTexObj(map->texObj, map->texBuf, 0x40, 0x40, 0, 0, 0, 0);
@@ -123,14 +123,14 @@ void shadowmap_init(ShadowMap *maps, int count) {
     }
 }
 
-// Register each entry's resources, then clear it for reuse.
+// Frees the texture of each shadow map and clears it.
 void shadowmap_free(ShadowMap *maps, u32 count) {
     u32 i;
     ShadowMap *map;
 
     for (i = 0, map = maps; i < count; i++, map++) {
-        fn_1_46B4(__OSCurrHeap, map->texObj, "shadowmap.c", 0x87);
-        fn_1_46B4(__OSCurrHeap, map->texBuf, "shadowmap.c", 0x88);
+        alloc_free_to_heap(__OSCurrHeap, map->texObj, "shadowmap.c", 0x87);
+        alloc_free_to_heap(__OSCurrHeap, map->texBuf, "shadowmap.c", 0x88);
         memset(map, 0, sizeof(ShadowMap));
     }
 }
@@ -141,11 +141,11 @@ void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, ShadowModel *mod
 }
 
 static inline void shadow_set_chan(GXColor color) {
-    fn_80074788(1);
-    fn_80074660(0);
-    fn_80073678(1);
-    fn_80073898(0);
-    fn_800725DC(color);
+    gx_cache_set_num_chans(1);
+    gx_cache_set_num_tex_gens(0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_ind_stages(0);
+    gxutil_set_mat_color0(color);
 }
 
 void shadowmap_render(ShadowMap *map) {
@@ -188,9 +188,9 @@ void shadowmap_render(ShadowMap *map) {
     GXGetProjectionv(proj);
 
     if (flag) {
-        ax = PPC_FABS(target->dir.x);
-        ay = PPC_FABS(target->dir.y);
-        az = PPC_FABS(target->dir.z);
+        ax = PPC_FABS(target->ground_normal.x);
+        ay = PPC_FABS(target->ground_normal.y);
+        az = PPC_FABS(target->ground_normal.z);
         if (ax <= ay && ax <= az) {
             axisX = (ShadowVec){1.0f, 0.0f, 0.0f};
             vec = &axisX;
@@ -205,61 +205,61 @@ void shadowmap_render(ShadowMap *map) {
         vec->x = -vec->x;
         vec->y = -vec->y;
         vec->z = -vec->z;
-        psvec_scale(&target->dir, scale, &eye);
+        psvec_scale(&target->ground_normal, scale, &eye);
         at = (ShadowVec){0.0f, 0.0f, 0.0f};
-        fn_8006F1F0(&eye, vec, &at);
-        lbl_8006DB74(view);
+        mathutil_mtxA_from_view_look_at_up(&eye, vec, &at);
+        mathutil_mtxA_to_mtx(view);
     } else {
-        lbl_8006D89C(1.0f, 0.0f);
-        lbl_8006E0D8(0.0f, 20.0f, 0.0f);
-        lbl_8006DB74(view);
+        mathutil_mtxA_from_rotate_x_s_c(1.0f, 0.0f);
+        mathutil_mtxA_translate_neg_xyz(0.0f, 20.0f, 0.0f);
+        mathutil_mtxA_to_mtx(view);
     }
 
     C_MTXOrtho(ortho, 3.0f, -3.0f, -3.0f, 3.0f, 0.0f, 100.0f);
-    fn_800737E4(ortho, 1);
+    gx_cache_set_projection(ortho, 1);
     GXSetViewport(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
-    fn_80074188(0, 0, 128, 128);
-    fn_80074300(0, 0, 128, 128);
-    fn_80074438(64, 64, 0, 1);
-    fn_800744F8((GXColor){0, 0, 0, 0}, 0x00FFFFFF);
+    gx_cache_set_scissor(0, 0, 128, 128);
+    gx_cache_set_tex_copy_src(0, 0, 128, 128);
+    gx_cache_set_tex_copy_dst(64, 64, 0, 1);
+    gx_cache_set_copy_clear((GXColor){0, 0, 0, 0}, 0x00FFFFFF);
     GXCopyTex(map->texBuf, 1);
-    fn_80007C2C();
+    render_apply_clear_color();
 
     if (flag) {
-        lbl_8006DC6C(target->mtx);
-        lbl_8006DFD8(view);
+        mathutil_mtxA_set_3x3(target->mtx);
+        mathutil_mtxA_mult_left(view);
     } else {
-        lbl_8006DBAC(view);
+        mathutil_mtxA_from_mtx(view);
     }
 
-    fn_80072558();
+    gxutil_load_pos_nrm_mtxA();
     shadow_set_chan((GXColor){0x00, 0xFF, 0x00, 0xFF});
-    fn_80072614(lbl_1_rodata_28B0);
-    fn_800747D0(4, 0, 0, 0, 1, 2, 1);
-    fn_80073C6C(0);
-    fn_800734A8(0, 255, 255, 4);
-    fn_80072EDC(0, 4);
-    fn_800728A8(1, 1, 0, 0);
-    fn_80074918(1, 3, 1);
-    fn_80077BAC(fn_1_56724);
+    gxutil_set_amb_color0(shadowmap_amb_color);
+    gx_cache_set_chan_ctrl(4, 0, 0, 0, 1, 2, 1);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_order(0, 255, 255, 4);
+    gx_cache_set_tev_op(0, 4);
+    gx_cache_set_blend_mode(1, 1, 0, 0);
+    gx_cache_set_z_mode(1, 3, 1);
+    av_disp_set_draw_callback(objput_keep_material);
 
     model = map->model;
     for (i = 0; i < 6; i++) {
-        if (i != 5 && (model->parts & (1 << i))) {
-            fn_1_870BC(model, (s8)i, model, 0, model->unk_3B8 & 0xFF, 1.0f);
+        if (i != 5 && (model->lod_mask & (1 << i))) {
+            car_draw(model, (s8)i, model, 0, model->cv & 0xFF, 1.0f);
             break;
         }
     }
 
-    fn_80077BAC(0);
+    av_disp_set_draw_callback(0);
     GXCopyTex(map->texBuf, 1);
     GXInvalidateTexAll();
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
-    fn_80074188(left, top, width, height);
-    fn_80072270(proj);
+    gx_cache_set_scissor(left, top, width, height);
+    gxutil_set_projectionv(proj);
 }
 
-static inline void fn_1_56D4C_negate(ShadowVec *src, ShadowVec *dst) {
+static inline void shadowmap_negate_vec(ShadowVec *src, ShadowVec *dst) {
     dst->x = -src->x;
     dst->y = -src->y;
     dst->z = -src->z;
@@ -288,17 +288,17 @@ void shadowmap_update(ShadowMap *entry) {
     if (target->flags & 0x8000) {
         dist = 20.0f;
     } else {
-        dist = target->dist;
+        dist = target->ground_proximity;
     }
-    lbl_8006DBAC(target->mtx);
-    if (dist <= 0.0f || !fn_1_66B8(0, 6.0f)) {
+    mathutil_mtxA_from_mtx(target->mtx);
+    if (dist <= 0.0f || !camera_is_sphere_visible(0, 6.0f)) {
         entry->flags &= ~4;
         return;
     }
     entry->flags |= 1;
-    ax = PPC_FABS(target->dir.x);
-    ay = PPC_FABS(target->dir.y);
-    az = PPC_FABS(target->dir.z);
+    ax = PPC_FABS(target->ground_normal.x);
+    ay = PPC_FABS(target->ground_normal.y);
+    az = PPC_FABS(target->ground_normal.z);
     if (ax <= ay && ax <= az) {
         axis_x = (ShadowVec){1.0f, 0.0f, 0.0f};
         axis = &axis_x;
@@ -311,34 +311,34 @@ void shadowmap_update(ShadowMap *entry) {
     }
     if ((entry->flags >> 1) & 1) {
         a = *axis;
-        b = target->dir;
+        b = target->ground_normal;
         mathutil_vec_cross_prod(&a, &b, &c);
         mathutil_vec_cross_prod(&b, &c, &a);
         mathutil_vec_cross_prod(&c, &a, &b);
-        lbl_8006D668(&c);
-        lbl_8006D668(&a);
-        lbl_8006D668(&b);
+        mathutil_vec_normalize_len(&c);
+        mathutil_vec_normalize_len(&a);
+        mathutil_vec_normalize_len(&b);
         entry->mtx[0][0] = c.x;
         entry->mtx[0][1] = a.x;
         entry->mtx[0][2] = b.x;
-        entry->mtx[0][3] = target->pos.x;
+        entry->mtx[0][3] = target->ground_point.x;
         entry->mtx[1][0] = c.y;
         entry->mtx[1][1] = a.y;
         entry->mtx[1][2] = b.y;
-        entry->mtx[1][3] = target->pos.y;
+        entry->mtx[1][3] = target->ground_point.y;
         entry->mtx[2][0] = c.z;
         entry->mtx[2][1] = a.z;
         entry->mtx[2][2] = b.z;
-        entry->mtx[2][3] = target->pos.z;
+        entry->mtx[2][3] = target->ground_point.z;
     } else {
-        fn_1_56D4C_negate(&target->dir, &d);
+        shadowmap_negate_vec(&target->ground_normal, &d);
         mathutil_vec_cross_prod(axis, &d, &e);
-        lbl_8006D668(&e);
+        mathutil_vec_normalize_len(&e);
         mathutil_vec_cross_prod(&d, &e, &f);
-        lbl_8006D668(&f);
+        mathutil_vec_normalize_len(&f);
         {
             ShadowVec trans = {0.0f, 0.0f, 0.0f};
-            m = lbl_801A6D00->mtxA;
+            m = av_system_mathutil_data->mtxA;
             m[0][0] = e.x;
             m[0][1] = f.x;
             m[0][2] = d.x;
@@ -352,15 +352,15 @@ void shadowmap_update(ShadowMap *entry) {
             m[2][2] = d.z;
             m[2][3] = trans.z;
         }
-        lbl_8006DAEC();
-        lbl_8006DF44();
-        lbl_8006DB74(lbl_801A6D00->unk_60);
-        lbl_8006DB30();
-        lbl_8006E15C(1.0f, 1.0f, 0.0f);
-        lbl_8006DFC4(lbl_801A6D00->unk_60);
-        lbl_8006DFC4(target->mtx);
-        mathutil_mtxA_set_translate(&target->pos);
-        lbl_8006DB74(entry->mtx);
+        mathutil_mtxA_push();
+        mathutil_mtxA_rigid_invert();
+        mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
+        mathutil_mtxA_pop();
+        mathutil_mtxA_scale_xyz(1.0f, 1.0f, 0.0f);
+        mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
+        mathutil_mtxA_mult_right(target->mtx);
+        mathutil_mtxA_set_translate(&target->ground_point);
+        mathutil_mtxA_to_mtx(entry->mtx);
     }
     alpha = 0.05f * dist;
     entry->flags |= 4;
@@ -378,30 +378,30 @@ void shadowmap_update(ShadowMap *entry) {
 void shadowmap_draw_quad(ShadowQuad *quad) {
     GXColor color;
 
-    fn_80073778(quad->texObj, 0);
-    fn_800724C8();
-    fn_8007245C(0x2200);
-    fn_80074788(0);
-    fn_80074660(1);
-    fn_80073678(1);
-    fn_80073898(0);
-    fn_80073C6C(0);
-    fn_800745A4(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_800734A8(0, 0, 0, 0xFF);
-    fn_80072AB0(0, 0, 0);
+    gx_cache_load_tex_obj(quad->texObj, 0);
+    gxutil_draw_noop();
+    gxutil_set_vtx_desc_direct(0x2200);
+    gx_cache_set_num_chans(0);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_ind_stages(0);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3C, 0, 0x7D);
+    gx_cache_set_tev_order(0, 0, 0, 0xFF);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
     color = quad->color;
     GXSetTevColor(1, color);
-    fn_80072C24(0, 0xF, 0xF, 0xF, 2);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 7, 7, 4);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_800720B0(0);
-    fn_80072864(2);
+    gx_cache_set_tev_color_in(0, 0xF, 0xF, 0xF, 2);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 4);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_cull_mode(2);
     GXSetAlphaCompare(4, 0x4F, 0, 3, 0xFF);
-    fn_800728A8(1, 7, 6, 0);
-    fn_80074918(1, quad->mode, 0);
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
+    gx_cache_set_blend_mode(1, 7, 6, 0);
+    gx_cache_set_z_mode(1, quad->z_func, 0);
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
     GXBegin(0x80, 0, 4);
 
     GXPosition3f32(quad->p0.x, quad->p0.y, quad->p0.z);
@@ -413,7 +413,7 @@ void shadowmap_draw_quad(ShadowQuad *quad) {
     GXPosition3f32(quad->p3.x, quad->p3.y, quad->p3.z);
     GXTexCoord2f32(0.0f, 1.0f);
 
-    fn_80074918(1, 3, 1);
+    gx_cache_set_z_mode(1, 3, 1);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
 
@@ -438,40 +438,40 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     if (quad == NULL) {
         return;
     }
-    lbl_8006DCA4();
-    lbl_801A66CC->scratchVec.x = src->mtx[0][3];
-    lbl_801A66CC->scratchVec.y = src->mtx[1][3];
-    lbl_801A66CC->scratchVec.z = src->mtx[2][3];
-    if (test_sphere_in_frustum(&lbl_801A66CC->scratchVec, 3.0f) == 0) {
+    mathutil_mtxA_from_mtxB();
+    game_scene_work->scratchVec.x = src->mtx[0][3];
+    game_scene_work->scratchVec.y = src->mtx[1][3];
+    game_scene_work->scratchVec.z = src->mtx[2][3];
+    if (test_sphere_in_frustum(&game_scene_work->scratchVec, 3.0f) == 0) {
         return;
     }
-    lbl_8006DFC4(src->mtx);
-    list = ord_tbl_get_entry_for_z(lbl_801A6D00->mtxA[2][3]);
+    mathutil_mtxA_mult_right(src->mtx);
+    list = ord_tbl_get_entry_for_z(av_system_mathutil_data->mtxA[2][3]);
     quad->draw = shadowmap_draw_quad;
-    /* The camera position is the locked-cache matrix's translation. */
-    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->scratchVec);
-    lbl_801A66CC->scratchVec.z = -lbl_801A66CC->scratchVec.z;
-    if (lbl_801A66CC->scratchVec.z > 6.1) {
-        lbl_8006DB74(lbl_801A6D00->unk_60);
-        lbl_8006D848((lbl_801A66CC->scratchVec.z - 3.0f) / lbl_801A66CC->scratchVec.z);
-        lbl_8006DFC4(lbl_801A6D00->unk_60);
-        quad->mode = 3;
+    /* The shadow's position in view space is the translation of matrix A. */
+    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &game_scene_work->scratchVec);
+    game_scene_work->scratchVec.z = -game_scene_work->scratchVec.z;
+    if (game_scene_work->scratchVec.z > 6.1) {
+        mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
+        mathutil_mtxA_from_scale_uniform((game_scene_work->scratchVec.z - 3.0f) / game_scene_work->scratchVec.z);
+        mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
+        quad->z_func = 3;
     } else {
-        quad->mode = 7;
+        quad->z_func = 7;
     }
     size = 3.0f;
     if (FLAG_BIT(src->flags, 1)) {
         n = -size;
-        lbl_8006E1D8(&quad->p0, n, n, 0.0f);
-        lbl_8006E1D8(&quad->p1, size, n, 0.0f);
-        lbl_8006E1D8(&quad->p2, size, size, 0.0f);
-        lbl_8006E1D8(&quad->p3, n, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&quad->p0, n, n, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&quad->p1, size, n, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&quad->p2, size, size, 0.0f);
+        mathutil_mtxA_tf_point_xyz(&quad->p3, n, size, 0.0f);
     } else {
         n = -size;
-        lbl_8006E1D8(&quad->p0, n, 0.0f, n);
-        lbl_8006E1D8(&quad->p1, size, 0.0f, n);
-        lbl_8006E1D8(&quad->p2, size, 0.0f, size);
-        lbl_8006E1D8(&quad->p3, n, 0.0f, size);
+        mathutil_mtxA_tf_point_xyz(&quad->p0, n, 0.0f, n);
+        mathutil_mtxA_tf_point_xyz(&quad->p1, size, 0.0f, n);
+        mathutil_mtxA_tf_point_xyz(&quad->p2, size, 0.0f, size);
+        mathutil_mtxA_tf_point_xyz(&quad->p3, n, 0.0f, size);
     }
     quad->texObj = src->texObj;
     quad->color = *color;

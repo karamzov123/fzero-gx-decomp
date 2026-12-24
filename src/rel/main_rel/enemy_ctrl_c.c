@@ -51,192 +51,168 @@ typedef double f64;
 /* _prologue */
 
 /* _prologue */
-struct Sig_fn_8003432C_fn_8003432C_Arg2 {
-    u32 unk_0;
+struct EfbPeekColorOut {
+    u32 argb;
 };
 
 /* _prologue */
-struct Sig_GXPeekZ_GXPeekZ_Arg2 {
-    u32 unk_0;
+struct EfbPeekDepthOut {
+    u32 z;
 };
 
 /* _prologue */
 
-/* fn_1_C742C */
+/* hud_draw_view_split */
 typedef signed char s8;
 
-/* fn_1_D0E74 */
-struct fn_1_D0E74_lbl_1_data_3D648 {
+/* efb_peek_read */
+struct EfbPeekView {
     u8 pad_0[0x4];
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
+    u16 x;
+    u16 y;
+    u16 screen_y;
     u8 pad_A[0x16];
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
-    u8 unk_23;
+    u8 alpha;
+    u8 red;
+    u8 green;
+    u8 blue;
 };
 
 extern void GXPeekZ(u16 x, u16 y, u32* z);
 extern void GXPokeAlphaRead(u32 mode);
-/* The result is an int for its callers: fn_1_CA2A4 and fn_1_CA690 use r3 as it is (no clrlwi), and face.c and
+/* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern u32 fn_1_3F7E0(void);
-extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
-extern u16 fn_1_A5DB0(void);
-extern void debug_draw_begin(void);
-extern void debug_draw_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
-extern void debug_draw_end(void);
-/* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
+extern u32 game_get_surviving_racer_count(void);
+extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+extern u16 screen_get_xfb_height(void);
+extern void draw2d_begin(void);
+extern void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
+extern void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
+extern void draw2d_end(void);
+/* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
-void enemy_ctrl_cleanup(void);
-void enemy_ctrl_reset_ai_wrapper(void *arg0);
+void enemy_ctrl_free(void);
+void enemy_ctrl_reset_ai_wrapper(void *body);
 u8 *enemy_ctrl_get_line_data(void);
-void enemy_ctrl_set_mode_flag(u8 value);
-void fn_1_C6F8C(void);
-void fn_1_C7224(void);
-extern void fn_1_C742C(void);
-void fn_1_C96A4(s32 arg0, s32 x, s32 y);
-extern void fn_1_CA2A4(int);
-void fn_1_CA440(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_1_CA690(int, int, int);
-void fn_1_CAEBC(s32 arg0, s32 arg1, s32 arg2);
-void fn_1_CB404(u8 value);
-void fn_1_CC27C(s32 arg0, s32 arg1, s32 arg2);
-void fn_1_CC8E4(s32 arg0, s32 arg1, s32 arg2);
-void fn_1_CD36C(s32 arg0, s32 arg1, s32 arg2);
-void fn_1_D0728(void);
-void fn_1_D0790(void);
-void fn_1_D07AC(u32 index, u32 value);
-void fn_1_D07C4(u32 arg0, u32 arg1);
-void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);
-void fn_1_D0D68(s32 arg0);
-u32 fn_1_D0D88(void);
-u16* fn_1_D0D98(void);
-u8* fn_1_D0DA8(void);
-u8* fn_1_D0DB8(void);
-u8* fn_1_D0DC8(void);
-u8* fn_1_D0DD8(void);
-u8* fn_1_D0DE8(void);
-u16* fn_1_D0DF8(void);
-u8* fn_1_D0E08(void);
-u16* fn_1_D0E18(void);
-Obj_1_data_3D648* fn_1_D0E28(void);
-u8* fn_1_D0E34(void);
-u8* fn_1_D0E44(void);
-u8* fn_1_D0E54(void);
-u8* fn_1_D0E64(void);
-void fn_1_D0E74(void);
-void fn_1_D0F60(void);
+void enemy_ctrl_set_enabled(u8 value);
+void hud_draw_screen(void);
+void hud_draw_view(void);
+extern void hud_draw_view_split(void);
+void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
+extern void hud_draw_rank(int);
+void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
+extern void hud_draw_rank_ac(int, int, int);
+void hud_draw_speed_split(s32 car_index, s32 x, s32 y);
+void hud_start_lap_list_scroll(u8 value);
+void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);
+void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
+void hud_draw_player_number(s32 car_index, s32 x, s32 y);
+void hud_init(void);
+void hud_hide_all(void);
+void hud_set_lap_time(u32 index, u32 value);
+void hud_set_best_lap_time(u32 view, u32 time);
+void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
+void hud_draw_energy_meter_for_operation(s32 car_index);
+u32 efb_peek_is_enabled(void);
+u16* efb_peek_get_x_ptr(void);
+u8* efb_peek_get_y_ptr(void);
+u8* efb_peek_get_screen_y_ptr(void);
+u8* efb_peek_get_depth_ptr(void);
+u8* efb_peek_get_cols_ptr(void);
+u8* efb_peek_get_rows_ptr(void);
+u16* efb_peek_get_cell_size_ptr(void);
+u8* efb_peek_get_draw_x_ptr(void);
+u16* efb_peek_get_draw_y_ptr(void);
+EfbPeekState* efb_peek_get_state(void);
+u8* efb_peek_get_alpha_ptr(void);
+u8* efb_peek_get_red_ptr(void);
+u8* efb_peek_get_green_ptr(void);
+u8* efb_peek_get_blue_ptr(void);
+void efb_peek_read(void);
+void efb_peek_draw(void);
 
-extern void fn_1_CB424();
+extern void hud_draw_lap_time();
 
-Obj_1_data_3D648 lbl_1_data_3D648 = {
+EfbPeekState efb_peek_state = {
     0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}
 };
 
-u32 fn_1_D0D88(void) {
-    return lbl_1_data_3D648.unk_0;
+u32 efb_peek_is_enabled(void) {
+    return efb_peek_state.enabled;
 }
 
-u16* fn_1_D0D98(void) {
-    return &lbl_1_data_3D648.unk_4;
+u16* efb_peek_get_x_ptr(void) {
+    return &efb_peek_state.x;
 }
 
-// Return the address of the object's 16-bit field at offset 0x6.
-
-u8* fn_1_D0DA8(void) {
-    return (u8*)&lbl_1_data_3D648.unk_6;
+u8* efb_peek_get_y_ptr(void) {
+    return (u8*)&efb_peek_state.y;
 }
 
-// Returns the byte address of the object's field at offset 0x8.
-
-u8* fn_1_D0DB8(void) {
-    return (u8*)&lbl_1_data_3D648.unk_8;
+u8* efb_peek_get_screen_y_ptr(void) {
+    return (u8*)&efb_peek_state.screen_y;
 }
 
-u8* fn_1_D0DC8(void) {
-    return (u8*)&lbl_1_data_3D648 + 0xc;
+u8* efb_peek_get_depth_ptr(void) {
+    return (u8*)&efb_peek_state + 0xc;
 }
 
-// Return the address of the enemy-control value at offset 0x10.
-
-u8* fn_1_D0DD8(void) {
-    return (u8*)&lbl_1_data_3D648.unk_10;
+u8* efb_peek_get_cols_ptr(void) {
+    return (u8*)&efb_peek_state.cols;
 }
 
-// Return the address of the object's field at offset 0x12.
-
-u8* fn_1_D0DE8(void) {
-    return (u8*)&lbl_1_data_3D648.unk_12;
+u8* efb_peek_get_rows_ptr(void) {
+    return (u8*)&efb_peek_state.rows;
 }
 
-// Return the enemy-control field at offset 0x14.
-
-u16* fn_1_D0DF8(void) {
-    return &lbl_1_data_3D648.unk_14;
+u16* efb_peek_get_cell_size_ptr(void) {
+    return &efb_peek_state.cell_size;
 }
 
-// Return the address of the enemy-control field at offset 0x16.
-
-u8* fn_1_D0E08(void) {
-    return (u8*)&lbl_1_data_3D648.unk_16;
+u8* efb_peek_get_draw_x_ptr(void) {
+    return (u8*)&efb_peek_state.draw_x;
 }
 
-// Return the address of the enemy-control field at offset 0x18.
-
-u16* fn_1_D0E18(void) {
-    return &lbl_1_data_3D648.unk_18;
+u16* efb_peek_get_draw_y_ptr(void) {
+    return &efb_peek_state.draw_y;
 }
 
-// Return the enemy-control data block.
-
-Obj_1_data_3D648* fn_1_D0E28(void) {
-    return &lbl_1_data_3D648;
+EfbPeekState* efb_peek_get_state(void) {
+    return &efb_peek_state;
 }
 
-// Returns the status-byte array beginning at the shared enemy data block.
-
-u8* fn_1_D0E34(void) {
-    return &lbl_1_data_3D648.unk_20;
+u8* efb_peek_get_alpha_ptr(void) {
+    return &efb_peek_state.alpha;
 }
 
-// Return the address of the enemy controller's status byte.
-
-u8* fn_1_D0E44(void) {
-    return &lbl_1_data_3D648.unk_21;
+u8* efb_peek_get_red_ptr(void) {
+    return &efb_peek_state.red;
 }
 
-// Returns the address of this object's byte flag.
-
-u8* fn_1_D0E54(void) {
-    return &lbl_1_data_3D648.unk_22;
+u8* efb_peek_get_green_ptr(void) {
+    return &efb_peek_state.green;
 }
 
-// Returns the address of the enemy-control byte at offset 0x23.
-
-u8* fn_1_D0E64(void) {
-    return &lbl_1_data_3D648.unk_23;
+u8* efb_peek_get_blue_ptr(void) {
+    return &efb_peek_state.blue;
 }
 
-void fn_1_D0E74(void) {
+void efb_peek_read(void) {
     GXPokeAlphaRead(2);
-    GXPeekARGB(lbl_1_data_3D648.unk_4, lbl_1_data_3D648.unk_6, &lbl_1_data_3D648.unk_1C);
-    lbl_1_data_3D648.unk_20 = lbl_1_data_3D648.unk_1C >> 24;
-    lbl_1_data_3D648.unk_21 = lbl_1_data_3D648.unk_1C >> 16;
-    lbl_1_data_3D648.unk_22 = lbl_1_data_3D648.unk_1C >> 8;
-    lbl_1_data_3D648.unk_23 = lbl_1_data_3D648.unk_1C;
-    GXPeekZ(lbl_1_data_3D648.unk_4, lbl_1_data_3D648.unk_6, (void *)((struct Sig_GXPeekZ_GXPeekZ_Arg2 *)&lbl_1_data_3D648.pad_A[2]));
-    lbl_1_data_3D648.unk_8 = 480.0f * lbl_1_data_3D648.unk_6 / fn_1_A5DB0();
+    GXPeekARGB(efb_peek_state.x, efb_peek_state.y, &efb_peek_state.color);
+    efb_peek_state.alpha = efb_peek_state.color >> 24;
+    efb_peek_state.red = efb_peek_state.color >> 16;
+    efb_peek_state.green = efb_peek_state.color >> 8;
+    efb_peek_state.blue = efb_peek_state.color;
+    GXPeekZ(efb_peek_state.x, efb_peek_state.y, (void *)((struct EfbPeekDepthOut *)&efb_peek_state.pad_A[2]));
+    efb_peek_state.screen_y = 480.0f * efb_peek_state.y / screen_get_xfb_height();
 }
 
-/* Debug EFB magnifier: reads the (cols+1) x (rows+1) framebuffer pixels around (unk_4, unk_6)
+/* Debug EFB magnifier: reads the (cols+1) x (rows+1) framebuffer pixels around (x, y)
  * with GXPeekARGB (GXPeekARGB) and draws each as a cell_w x cell_h square at (x0, y0), outlining
  * the centre cell and the sampled area in white. Off-screen pixels are skipped. */
 
-void fn_1_D0F60(void) {
+void efb_peek_draw(void) {
     s32 cell_w;
     s32 cell_h;
     s32 i;
@@ -251,41 +227,41 @@ void fn_1_D0F60(void) {
     u32 argb;
     GXColor c;
 
-    cols = lbl_1_data_3D648.unk_10;
-    rows = lbl_1_data_3D648.unk_12;
-    x0 = lbl_1_data_3D648.unk_16;
-    y0 = lbl_1_data_3D648.unk_18;
-    cell_w = lbl_1_data_3D648.unk_14;
-    cell_h = lbl_1_data_3D648.unk_14;
+    cols = efb_peek_state.cols;
+    rows = efb_peek_state.rows;
+    x0 = efb_peek_state.draw_x;
+    y0 = efb_peek_state.draw_y;
+    cell_w = efb_peek_state.cell_size;
+    cell_h = efb_peek_state.cell_size;
     hw = cols / 2;
     hh = rows / 2;
-    debug_draw_begin();
+    draw2d_begin();
     for (i = -hw; i <= hw; i++) {
         for (j = -hh; j <= hh; j++) {
-            if (((lbl_1_data_3D648.unk_4 + i) > 639.0f ? 0 : (lbl_1_data_3D648.unk_4 + i) >= 0)
-                && ((y = lbl_1_data_3D648.unk_6 + j) > fn_1_A5DB0() - 1 ? 0 : y >= 0)) {
-                GXPeekARGB(lbl_1_data_3D648.unk_4 + i, y, &argb);
+            if (((efb_peek_state.x + i) > 639.0f ? 0 : (efb_peek_state.x + i) >= 0)
+                && ((y = efb_peek_state.y + j) > screen_get_xfb_height() - 1 ? 0 : y >= 0)) {
+                GXPeekARGB(efb_peek_state.x + i, y, &argb);
                 c.a = (argb & 0xFF000000) >> 24;
                 c.r = (argb & 0xFF0000) >> 16;
                 c.g = (argb & 0xFF00) >> 8;
                 c.b = argb & 0xFF;
-                debug_draw_rect_fill(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, c);
+                draw2d_rect_fill(x0 + i * cell_w + 1, y0 + j * cell_h + 1, cell_w - 1, cell_h - 1, c);
                 if (i == 0 && j == 0) {
                     static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    debug_draw_rect_outline(x0 - 1, y0 - 1, cell_w + 2, cell_h + 2, white);
+                    draw2d_rect_outline(x0 - 1, y0 - 1, cell_w + 2, cell_h + 2, white);
                 }
             }
         }
     }
     {
         static const GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-        debug_draw_rect_outline(lbl_1_data_3D648.unk_4 - hw - 1,
-                   480.0f * (lbl_1_data_3D648.unk_6 - hh - 1) / fn_1_A5DB0(),
+        draw2d_rect_outline(efb_peek_state.x - hw - 1,
+                   480.0f * (efb_peek_state.y - hh - 1) / screen_get_xfb_height(),
                    cols + 2,
-                   480.0f * (rows + 2) / fn_1_A5DB0(),
+                   480.0f * (rows + 2) / screen_get_xfb_height(),
                    white);
     }
-    debug_draw_end();
+    draw2d_end();
 }
 
-extern u32 fn_1_3F7E0(void);
+extern u32 game_get_surviving_racer_count(void);

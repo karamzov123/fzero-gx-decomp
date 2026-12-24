@@ -79,12 +79,12 @@ double __ieee754_pow(double x, double y)
 	double z, ax, z_h, z_l, p_h, p_l;
 	double y1, t1, t2, r, s, t, u, v, w;
 	double qqq; // necessary temp
-	int i0, i1, i, j, k, yisint, n;
+	int zero_value, unread_one, i, j, k, yisint, n;
 	int hx, hy, ix, iy;
 	unsigned int lx, ly;
 
-	i0 = 0;
-	i1 = 1 - i0;
+	zero_value = 0;
+	unread_one = 1 - zero_value;
 	hx = __HI(x);
 	lx = __LO(x);
 	hy = __HI(y);

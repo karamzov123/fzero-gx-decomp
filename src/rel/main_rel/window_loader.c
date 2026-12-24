@@ -8,74 +8,74 @@
 /* Loads the debug window module (fze.window.rel) and calls its hooks. A translation unit of its own: retail addresses
  * its strings from their own .data base, not from face.c's. No retail name is known for the file. */
 
-FaceWindowModule lbl_1_bss_7ACF8;
-void (*lbl_1_bss_7AD00)(void);
-void (*lbl_1_bss_7AD04)(void);
-void (*lbl_1_bss_7AD08[7])(void);
-void (*lbl_1_bss_7AD24[9])(void);
-extern u32 lbl_801A6CE0;
-extern uintptr_t lbl_801A6CFC;
-extern void* fn_1_48E8(u32, u32);
+FaceWindowModule window_loader_module;
+void (*window_hook_0)(void);
+void (*window_hook_1)(void);
+void (*window_hook_2[7])(void);
+void (*window_hook_3[9])(void);
+extern u32 av_system_flags;
+extern uintptr_t av_system_extra_mem_bottom;
+extern void* alloc_from_extra_mem_bottom(u32, u32);
 extern void OSLink(void*, void*);
 /* fzgx:begin window_load */
 typedef struct LocalData {
-    u8 unk_0[0x34];
+    u8 command_block_and_start[0x34];
     u32 size;
 } LocalData;
 
 typedef struct Allocated {
-    u8 unk_0[0x20];
-    u32 size;
-    u8 unk_24[0x10];
+    u8 module_info[0x20];
+    u32 bss_size;
+    u8 reloc_and_import_info[0x10];
     void (*init)(void);
 } Allocated;
 
 extern int DVDOpen(void*, LocalData*);
-extern int fn_80006354(LocalData*, void*, u32, u32);
+extern int disc_read_sync(LocalData*, void*, u32, u32);
 extern void DVDClose(LocalData*);
-void window_load_rel(void* unused, FaceWindowModule* output);
+void window_load_rel(void* path, FaceWindowModule* output);
 
 void window_load(void) {
     struct {
         u32 a[16];
-    } loc_8;
+    } path;
 
-    strcpy((char *)&loc_8, VERSION_SELECT("fze.", "fzp.", "fz."));
-    strcat((char *)&loc_8, "window");
-    strcat((char *)&loc_8, ".rel");
-    window_load_rel(&loc_8, &lbl_1_bss_7ACF8);
+    strcpy((char *)&path, VERSION_SELECT("fze.", "fzp.", "fz."));
+    strcat((char *)&path, "window");
+    strcat((char *)&path, ".rel");
+    window_load_rel(&path, &window_loader_module);
 }
 /* fzgx:end window_load */
 
 /* fzgx:begin window_load_rel */
-void window_load_rel(void* unused, FaceWindowModule* output) {
+void window_load_rel(void* path, FaceWindowModule* output) {
     LocalData local;
     Allocated* object;
     s32 size;
 
-    if ((lbl_801A6CE0 & 0x8) == 0) {
+    if ((av_system_flags & 0x8) == 0) {
         return;
     }
     output->data = 0;
     output->aux = 0;
-    if (DVDOpen(unused, &local) == 0) {
+    if (DVDOpen(path, &local) == 0) {
         return;
     }
     size = (local.size + 0x1f) & ~0x1f;
-    if (lbl_801A6CFC < 0x82000000) {
-        object = fn_1_48E8(size, 0x20);
+    if (av_system_extra_mem_bottom < 0x82000000) {
+        object = alloc_from_extra_mem_bottom(size, 0x20);
         output->data = object;
     } else {
         OSReport("Caution : Debug Window can't use. (Arena problem)\n");
         return;
     }
-    if (fn_80006354(&local, output->data, size, 0) != 0) {
+    if (disc_read_sync(&local, output->data, size, 0) != 0) {
         object = output->data;
         size = 0x20;
-        if (object->size != 0) {
-            size = object->size;
+        if (object->bss_size != 0) {
+            size = object->bss_size;
         }
-        output->aux = fn_1_48E8(size, 0x20);
+        output->aux = alloc_from_extra_mem_bottom(size, 0x20);
         OSLink(output->data, output->aux);
         object = output->data;
         object->init();
@@ -90,7 +90,7 @@ void window_load_rel(void* unused, FaceWindowModule* output) {
 /* fzgx:begin window_call_hook_0 */
 // window_call_hook_0: Conditionally call function pointer from BSS
 void window_call_hook_0(void) {
-    void (*fn_ptr)(void) = lbl_1_bss_7AD00;
+    void (*fn_ptr)(void) = window_hook_0;
     if (fn_ptr != 0) {
         fn_ptr();
     }
@@ -99,7 +99,7 @@ void window_call_hook_0(void) {
 
 /* fzgx:begin window_call_hook_1 */
 void window_call_hook_1(void) {
-    void (*fn_ptr)(void) = lbl_1_bss_7AD04;
+    void (*fn_ptr)(void) = window_hook_1;
     if (fn_ptr != 0) {
         fn_ptr();
     }
@@ -108,7 +108,7 @@ void window_call_hook_1(void) {
 
 /* fzgx:begin window_call_hook_2 */
 void window_call_hook_2(void) {
-    void (*fn_ptr)(void) = lbl_1_bss_7AD08[0];
+    void (*fn_ptr)(void) = window_hook_2[0];
     if (fn_ptr != 0) {
         fn_ptr();
     }
@@ -117,7 +117,7 @@ void window_call_hook_2(void) {
 
 /* fzgx:begin window_call_hook_3 */
 void window_call_hook_3(void) {
-    void (*fn_ptr)(void) = lbl_1_bss_7AD24[0];
+    void (*fn_ptr)(void) = window_hook_3[0];
     if (fn_ptr != 0) {
         fn_ptr();
     }

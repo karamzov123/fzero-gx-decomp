@@ -7,50 +7,50 @@ extern void (*adxt_destroy_cbf)(ADXTHandle *adxt);
 
 extern void ADXT_Stop(ADXTHandle *adxt);
 extern void ADXERR_CallErrFunc2(const char *, const char *);
-extern void fn_8004EBB4(void);
-extern void fn_8004EBD4(void);
-extern u32 fn_80053EA0(AhxPlayer *);
-extern u32 fn_80053EA8(AhxPlayer *);
-extern void fn_80053EB0(AhxPlayer *);
-extern void fn_800541EC(AhxPlayer *);
-extern void fn_80054224(AhxPlayer *);
-extern void fn_800542B4(AhxPlayer *, SJ *);
-extern int fn_800542BC(AhxPlayer *);
-extern void fn_800542C8(AhxPlayer *);
-extern AhxPlayer *fn_80054354(SJ *, s32, SJ **, void *, u32);
-extern s32 fn_800545B0(void);
-extern s32 fn_80054608(void);
+extern void ADXM_Unlock(void);
+extern void ADXM_Lock(void);
+extern u32 AhxPlayerGetDecodedSamples(AhxPlayer *);
+extern u32 AhxPlayerGetConsumedBytes(AhxPlayer *);
+extern void AhxPlayerExec(AhxPlayer *);
+extern void AhxPlayerStop(AhxPlayer *);
+extern void AhxPlayerStart(AhxPlayer *);
+extern void AhxPlayerSetInput(AhxPlayer *, SJ *);
+extern int AhxPlayerGetState(AhxPlayer *);
+extern void AhxPlayerDestroy(AhxPlayer *);
+extern AhxPlayer *AhxPlayerCreate(SJ *, s32, SJ **, void *, u32);
+extern s32 AhxPlayerFinish(void);
+extern s32 AhxPlayerInit(void);
 
-void fn_80051CC0(AdxBasicDecoder *decoder) {
+void AhxAdxtExecPlayer(AdxBasicDecoder *decoder) {
     s32 i;
     AhxPlayer *player;
 
-    fn_8004EBD4();
+    ADXM_Lock();
     player = decoder->ahx_decoder;
-    if (fn_800542BC(player) == 0) {
+    if (AhxPlayerGetState(player) == 0) {
         decoder->total_decoded_samples = 0;
-        fn_800541EC(player);
+        AhxPlayerStop(player);
     }
     if (decoder->status == 1) {
         decoder->total_decoded_samples = 0;
-        fn_80054224(player);
+        AhxPlayerStart(player);
         decoder->status = 2;
     } else if (decoder->status == 2) {
         for (i = 0; i < decoder->ahx_max_decoded_blocks; i++) {
-            fn_80053EB0(player);
+            AhxPlayerExec(player);
         }
-        decoder->decoded_samples = fn_80053EA0(player) - decoder->total_decoded_samples;
+        decoder->decoded_samples = AhxPlayerGetDecodedSamples(player) - decoder->total_decoded_samples;
         decoder->total_decoded_samples += decoder->decoded_samples;
-        decoder->decoded_data_length = fn_80053EA8(player);
-        if (fn_800542BC(player) == 3) {
-            fn_800541EC(player);
+        decoder->decoded_data_length = AhxPlayerGetConsumedBytes(player);
+        if (AhxPlayerGetState(player) == 3) {
+            AhxPlayerStop(player);
             decoder->status = 0;
         }
     }
-    fn_8004EBB4();
+    ADXM_Unlock();
 }
 
-void fn_80051DC4(ADXTHandle *adxt) {
+void AhxAdxtDestroyPlayer(ADXTHandle *adxt) {
     AdxBasicDecoder *decoder;
     AhxPlayer *player;
 
@@ -58,22 +58,22 @@ void fn_80051DC4(ADXTHandle *adxt) {
     decoder = adxt->decoder->decoder;
     player = decoder->ahx_decoder;
     if (player != 0) {
-        fn_8004EBD4();
-        fn_800541EC(player);
-        fn_800542C8(player);
+        ADXM_Lock();
+        AhxPlayerStop(player);
+        AhxPlayerDestroy(player);
         decoder->ahx_decoder = 0;
-        fn_8004EBB4();
-        fn_800545B0();
+        ADXM_Unlock();
+        AhxPlayerFinish();
     }
 }
 
-void fn_80051E30(ADXTHandle *adxt) {
+void ADXT_DetachAHX(ADXTHandle *adxt) {
     if (adxt_destroy_cbf != 0) {
         adxt_destroy_cbf(adxt);
     }
 }
 
-void fn_80051E64(ADXTHandle *adxt, void *work, u32 size) {
+void ADXT_AttachAHX(ADXTHandle *adxt, void *work, u32 size) {
     AdxSjdHandle *sjd;
     AdxBasicDecoder *decoder;
     SJ *input;
@@ -83,19 +83,19 @@ void fn_80051E64(ADXTHandle *adxt, void *work, u32 size) {
     if (adxt_destroy_cbf != 0) {
         adxt_destroy_cbf(adxt);
     }
-    fn_80054608();
+    AhxPlayerInit();
     sjd = adxt->decoder;
     input = adxt->stream_sj;
     decoder = sjd->decoder;
-    fn_8004EBD4();
-    player = fn_80054354(input, 1, adxt->output_sj, work, size);
+    ADXM_Lock();
+    player = AhxPlayerCreate(input, 1, adxt->output_sj, work, size);
     if (player == 0) {
         ADXERR_CallErrFunc2("E1052501 ADXT_AttachAHX", "can not attach AHX.");
     } else {
         decoder->ahx_decoder = player;
-        adxt_destroy_cbf = fn_80051DC4;
-        lbl_8017A280 = fn_80051CC0;
-        lbl_8017A284 = fn_800542B4;
-        fn_8004EBB4();
+        adxt_destroy_cbf = AhxAdxtDestroyPlayer;
+        ahxExecFunc = AhxAdxtExecPlayer;
+        ahxSetInputFunc = AhxPlayerSetInput;
+        ADXM_Unlock();
     }
 }

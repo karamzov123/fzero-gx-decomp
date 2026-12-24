@@ -1,8 +1,8 @@
 #include "types.h"
 #include "byte_order.h"
 
-extern int lbl_8017B028;
-const int lbl_800911E0[16] __attribute__((aligned(32))) = {
+extern int adx_decode_ste_as_mono_sw;
+const int adx_signed_nibble[16] __attribute__((aligned(32))) = {
     0, 1, 2, 3, 4, 5, 6, 7, -8, -7, -6, -5, -4, -3, -2, -1
 };
 
@@ -48,7 +48,7 @@ int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short dela
     state = random_state;
     multiplier = random_multiplier;
     increment = random_increment;
-    if (lbl_8017B028 == 0) {
+    if (adx_decode_ste_as_mono_sw == 0) {
         result = ADX_DecodeSte4AsSte(input, num_samples, output_l, delay_l, output_r, delay_r,
                              coefficient0, coefficient1, state, multiplier, increment);
     } else {
@@ -127,9 +127,9 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
             decoded_right += (c0 * previous_right + c1 * older_right) >> 12;
             CLAMP_SAMPLE(decoded_right);
             output_left[0] = older_left;
-            low_left = lbl_800911E0[packed_left & 15];
+            low_left = adx_signed_nibble[packed_left & 15];
             output_right[0] = decoded_right;
-            low_right = lbl_800911E0[packed_right & 15];
+            low_right = adx_signed_nibble[packed_right & 15];
             previous_left = low_left * gain_left +
                 PredictSample(c0, c1, older_left, previous_left);
             CLAMP_SAMPLE(previous_left);
@@ -238,8 +238,8 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
             CLAMP_SAMPLE(mixed);
             dst_right[0] = mixed;
             dst_left[0] = mixed;
-            low_left = lbl_800911E0[packed_left & 15];
-            low_right = lbl_800911E0[packed_right & 15];
+            low_left = adx_signed_nibble[packed_left & 15];
+            low_right = adx_signed_nibble[packed_right & 15];
             /* WARNING: compiler-diff device, not original code: the split prediction and the dead `zero` arm fix the
              * inner loop's register order. The honest form is one expression and CLAMP_SAMPLE. Technique (not code)
              * from the RE4 decomp (adonis-singh/re4). */
@@ -325,7 +325,7 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
             decoded = (packed >> 4) * gain +
                 ((coefficient0 * previous + coefficient1 * older) >> 12);
             CLAMP_SAMPLE(decoded);
-            quantized = lbl_800911E0[packed & 15];
+            quantized = adx_signed_nibble[packed & 15];
             output[0] = decoded;
             previous = quantized * gain +
                 ((coefficient0 * decoded + coefficient1 * previous) >> 12);

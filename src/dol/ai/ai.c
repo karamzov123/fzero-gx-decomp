@@ -20,17 +20,17 @@ const char *__AIVersion = "<< Dolphin SDK - AI\trelease build: Apr 17 2003 12:33
 #else
 const char *__AIVersion = "<< Dolphin SDK - AI\trelease build: Sep  5 2002 05:34:25 (0x2301) >>";
 #endif
-OSTime lbl_801A69D8;
-OSTime lbl_801A69D0;
-OSTime lbl_801A69C8;
-OSTime lbl_801A69C0;
-OSTime lbl_801A69B8;
-volatile s32 lbl_801A69B4; /* fzgx-allow: S2 SDK asynchronous state */
-volatile s32 lbl_801A69B0; /* fzgx-allow: S2 SDK asynchronous state */
-u8 *lbl_801A69AC;
-u8 *lbl_801A69A8;
-AIDCallback lbl_801A69A4;
-AISCallback lbl_801A69A0;
+OSTime ai_src_wait_buffer;
+OSTime ai_src_max_wait;
+OSTime ai_src_min_wait;
+OSTime ai_src_bound_48KHz;
+OSTime ai_src_bound_32KHz;
+volatile s32 __AID_Active; /* fzgx-allow: S2 SDK asynchronous state */
+volatile s32 __AI_init_flag; /* fzgx-allow: S2 SDK asynchronous state */
+u8 *__OldStack;
+u8 *__CallbackStack;
+AIDCallback __AID_Callback;
+AISCallback __AIS_Callback;
 
 u32 AIGetDSPSampleRate(void);
 u32 AIGetStreamPlayState(void);
@@ -126,7 +126,7 @@ void __AI_set_stream_sample_rate(u32 rate) {
     s32 state;
     u8 left;
     u8 right;
-    s32 temp_r26;
+    s32 dspFreqBit;
     if (rate == AIGetStreamSampleRate()) {
         return;
     }
@@ -135,11 +135,11 @@ void __AI_set_stream_sample_rate(u32 rate) {
     right = AIGetStreamVolRight();
     AISetStreamVolRight(0);
     AISetStreamVolLeft(0);
-    temp_r26 = __AIRegs[0] & 0x40;
+    dspFreqBit = __AIRegs[0] & 0x40;
     __AIRegs[0] &= ~0x40;
     oldInts = OSDisableInterrupts();
     __AI_SRC_INIT();
-    __AIRegs[0] |= temp_r26;
+    __AIRegs[0] |= dspFreqBit;
     __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
     __AIRegs[0] = (__AIRegs[0] & ~2) | (rate * 2);
     OSRestoreInterrupts(oldInts);
@@ -176,55 +176,55 @@ static inline void AISetStreamVolLeft_inline(u8 volume) { __AIRegs[1] = (__AIReg
 static inline void AISetStreamVolRight_inline(u8 volume) { __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8); }
 
 void AIInit(u8 *stack) {
-    if (lbl_801A69B0 == 1) {
+    if (__AI_init_flag == 1) {
         return;
     }
     OSRegisterVersion(__AIVersion);
-    lbl_801A69B8 = (((31524) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
-    lbl_801A69C0 = (((42024) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
-    lbl_801A69C8 = (((42000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
-    lbl_801A69D0 = (((63000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
-    lbl_801A69D8 = (((3000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
+    ai_src_bound_32KHz = (((31524) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
+    ai_src_bound_48KHz = (((42024) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
+    ai_src_min_wait = (((42000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
+    ai_src_max_wait = (((63000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
+    ai_src_wait_buffer = (((3000) * (((u32)__OSBusClock / 4) / 125000)) / 8000);
     AISetStreamVolRight_inline(0);
     AISetStreamVolLeft_inline(0);
     AISetStreamTrigger(0);
     AIResetStreamSampleCount();
     __AI_set_stream_sample_rate(1);
     AISetDSPSampleRate(0);
-    lbl_801A69A0 = 0;
-    lbl_801A69A4 = 0;
-    lbl_801A69A8 = stack;
+    __AIS_Callback = 0;
+    __AID_Callback = 0;
+    __CallbackStack = stack;
     __OSSetInterruptHandler(5, __AIDHandler);
     __OSUnmaskInterrupts(0x04000000);
     __OSSetInterruptHandler(8, __AISHandler);
     __OSUnmaskInterrupts(0x800000);
-    lbl_801A69B0 = 1;
+    __AI_init_flag = 1;
 }
 void __AISHandler(s16 interrupt, OSContext *context) {
     OSContext tmpContext;
     __AIRegs[0] |= 8;
     OSClearContext(&tmpContext);
     OSSetCurrentContext(&tmpContext);
-    if (lbl_801A69A0 != ((void *)0)) {
-        lbl_801A69A0(__AIRegs[2]);
+    if (__AIS_Callback != ((void *)0)) {
+        __AIS_Callback(__AIRegs[2]);
     }
     OSClearContext(&tmpContext);
     OSSetCurrentContext(context);
 }
 void __AIDHandler(s16 interrupt, OSContext *context) {
     OSContext tempContext;
-    u32 temp = __DSPRegs[5];
-    __DSPRegs[5] = (temp & ~0xA0) | 8;
+    u32 dsp_control = __DSPRegs[5];
+    __DSPRegs[5] = (dsp_control & ~0xA0) | 8;
     OSClearContext(&tempContext);
     OSSetCurrentContext(&tempContext);
-    if (lbl_801A69A4 && !lbl_801A69B4) {
-        lbl_801A69B4 = 1;
-        if (lbl_801A69A8) {
-            __AICallbackStackSwitch(lbl_801A69A4);
+    if (__AID_Callback && !__AID_Active) {
+        __AID_Active = 1;
+        if (__CallbackStack) {
+            __AICallbackStackSwitch(__AID_Callback);
         } else {
-            lbl_801A69A4();
+            __AID_Callback();
         }
-        lbl_801A69B4 = 0;
+        __AID_Active = 0;
     }
     OSClearContext(&tempContext);
     OSSetCurrentContext(context);
@@ -236,17 +236,17 @@ void __AIDHandler(s16 interrupt, OSContext *context) {
 #ifdef __MWERKS__
 asm void __AICallbackStackSwitch(register AIDCallback cb) {
     fralloc
-    lis r5, lbl_801A69AC@ha
-    addi r5, r5, lbl_801A69AC@l
+    lis r5, __OldStack@ha
+    addi r5, r5, __OldStack@l
     stw r1, 0(r5)
-    lis r5, lbl_801A69A8@ha
-    addi r5, r5, lbl_801A69A8@l
+    lis r5, __CallbackStack@ha
+    addi r5, r5, __CallbackStack@l
     lwz r1, 0(r5)
     subi r1, r1, 8
     mtlr cb
     blrl
-    lis r5, lbl_801A69AC@ha
-    addi r5, r5, lbl_801A69AC@l
+    lis r5, __OldStack@ha
+    addi r5, r5, __OldStack@l
     lwz r1, 0(r5)
     frfree
     blr
@@ -263,40 +263,40 @@ void __AI_SRC_INIT(void) {
     OSTime rising_32khz = 0;
     OSTime rising_48khz = 0;
     OSTime diff = 0;
-    OSTime t1 = 0;
-    OSTime temp = 0;
-    u32 temp0 = 0;
-    u32 temp1 = 0;
+    OSTime unused_time = 0;
+    OSTime wait_ticks = 0;
+    u32 start_count_32khz = 0;
+    u32 start_count_48khz = 0;
     u32 done = 0;
     u32 volume = 0;
     u32 Init_Cnt = 0;
     u32 walking = 0;
     walking = 0;
     Init_Cnt = 0;
-    temp = 0;
+    wait_ticks = 0;
     while (!done) {
         __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
         __AIRegs[0] &= ~2;
         __AIRegs[0] = (__AIRegs[0] & ~1) | 1;
-        temp0 = __AIRegs[2];
-        while (temp0 == __AIRegs[2])
+        start_count_32khz = __AIRegs[2];
+        while (start_count_32khz == __AIRegs[2])
             ;
         rising_32khz = OSGetTime();
         __AIRegs[0] = (__AIRegs[0] & ~2) | 2;
         __AIRegs[0] = (__AIRegs[0] & ~1) | 1;
-        temp1 = __AIRegs[2];
-        while (temp1 == __AIRegs[2])
+        start_count_48khz = __AIRegs[2];
+        while (start_count_48khz == __AIRegs[2])
             ;
         rising_48khz = OSGetTime();
         diff = rising_48khz - rising_32khz;
         __AIRegs[0] &= ~2;
         __AIRegs[0] &= ~1;
-        if (diff < (lbl_801A69B8 - lbl_801A69D8)) {
-            temp = lbl_801A69C8;
+        if (diff < (ai_src_bound_32KHz - ai_src_wait_buffer)) {
+            wait_ticks = ai_src_min_wait;
             done = 1;
             ++Init_Cnt;
-        } else if (diff >= (lbl_801A69B8 + lbl_801A69D8) && diff < (lbl_801A69C0 - lbl_801A69D8)) {
-            temp = lbl_801A69D0;
+        } else if (diff >= (ai_src_bound_32KHz + ai_src_wait_buffer) && diff < (ai_src_bound_48KHz - ai_src_wait_buffer)) {
+            wait_ticks = ai_src_max_wait;
             done = 1;
             ++Init_Cnt;
         } else {
@@ -305,6 +305,6 @@ void __AI_SRC_INIT(void) {
             ++Init_Cnt;
         }
     }
-    while ((rising_48khz + temp) > OSGetTime())
+    while ((rising_48khz + wait_ticks) > OSGetTime())
         ;
 }

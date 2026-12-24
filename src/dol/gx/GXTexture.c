@@ -150,8 +150,8 @@ void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFm
     u32 maxLOD;
     u16 rowT;
     u16 colT;
-    u32 rowC;
-    u32 colC;
+    u32 row_tile_count;
+    u32 column_tile_count;
     __GXTexObjInt* t = (__GXTexObjInt*)obj;
 
     memset(t, 0, 0x20);
@@ -227,9 +227,9 @@ void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFm
         break;
     }
 
-    rowC = (width + (1 << rowT) - 1) >> rowT;
-    colC = (height + (1 << colT) - 1) >> colT;
-    t->loadCnt = (rowC * colC) & 0x7FFF;
+    row_tile_count = (width + (1 << rowT) - 1) >> rowT;
+    column_tile_count = (height + (1 << colT) - 1) >> colT;
+    t->loadCnt = (row_tile_count * column_tile_count) & 0x7FFF;
     t->flags |= 2;
 }
 
@@ -279,31 +279,31 @@ void GXInitTexObjData(GXTexObj* obj, void* image_ptr) {
     SET_REG_FIELD(t->image3, 21, 0, imageBase);
 }
 
-void GXGetTexObjAll(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u16 *out_height,
-                 u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_enabled) {
-    *out_scaled = (data->scaled_value & 0x001FFFFFu) << 5;
+void GXGetTexObjAll(const GXTexObjAllView *data, u32 *out_image, u16 *out_width, u16 *out_height,
+                 u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_mipmap) {
+    *out_image = (data->texture_address & 0x001FFFFFu) << 5;
     *out_width = (u16)((data->dimensions & 0x3FFu) + 1);
     *out_height = (u16)(((data->dimensions >> 10) & 0x3FFu) + 1);
-    *out_value = data->value_14;
+    *out_value = data->format;
     *out_flags_low = data->flags & 3u;
     *out_flags_high = (data->flags >> 2) & 3u;
-    *out_enabled = (u8)(!((data->enabled & 1u) - 1u));
+    *out_mipmap = (u8)(!((data->texture_flags & 1u) - 1u));
 }
 
-u32 GXGetTexObjData(struct fn_800360D8_Arg0 *arg0) {
-    return ((arg0->unk_C & 0x1FFFFF) << 5);
+u32 GXGetTexObjData(struct GXTexObjDataView *obj) {
+    return ((obj->image3 & 0x1FFFFF) << 5);
 }
 
-u16 GXGetTexObjWidth(struct GXGetTexObjWidth_Arg0 *arg0) {
-    return ((arg0->unk_8 & 0x3FF) + 1);
+u16 GXGetTexObjWidth(struct GXTexObjWidthView *obj) {
+    return ((obj->image0 & 0x3FF) + 1);
 }
 
-u16 GXGetTexObjHeight(struct GXGetTexObjHeight_Arg0 *arg0) {
-    return (((arg0->unk_8 >> 10) & 0x3FF) + 1);
+u16 GXGetTexObjHeight(struct GXTexObjHeightView *obj) {
+    return (((obj->image0 >> 10) & 0x3FF) + 1);
 }
 
-u32 GXGetTexObjFmt(struct fn_80036104_Arg0 *arg0) {
-    return arg0->unk_14;
+u32 GXGetTexObjFmt(struct GXTexObjFmtView *obj) {
+    return obj->fmt;
 }
 
 #if VERSION == VERSION_PAL
@@ -313,7 +313,7 @@ GXBool GXGetTexObjMipMap(const GXTexObj *to) {
 }
 #endif
 
-void GXGetTexObjLODAll(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
+void GXGetTexObjLODAll(const GXTexObjLODView *data, u32 *out_table, u32 *out_bit,
                  f32 *out_low, f32 *out_high, f32 *out_signed,
                  u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
     int sign;
@@ -337,8 +337,8 @@ void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id) {
 #if VERSION == VERSION_PAL
     /* The register words before the register numbers are merged in. The library's debug build checks
        them; the release build kept the six locals, whose stack homes retail's frame still has. */
-    u32 m0 = t->mode0;
-    u32 m1 = t->mode1;
+    u32 mode0_word = t->mode0;
+    u32 mode1_word = t->mode1;
     u32 img0 = t->image0;
     u32 img1 = r->image1;
     u32 img2 = r->image2;
@@ -442,11 +442,11 @@ void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size)
 void __GXFlushTextureState(void);
 
 void GXInvalidateTexAll(void) {
-    u32 v0;
+    u32 reg;
     __GXFlushTextureState();
     *(u8 *)((u8 *)0xCC010000 + -32768) = 97;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    v0 = (0x66000000 + 4096);
-    *(u32 *)((u8 *)0xCC010000 + -32768) = v0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    reg = (0x66000000 + 4096);
+    *(u32 *)((u8 *)0xCC010000 + -32768) = reg;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     *(u8 *)((u8 *)0xCC010000 + -32768) = 97;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     *(u32 *)((u8 *)0xCC010000 + -32768) = (0x66000000 + 4352);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     __GXFlushTextureState();

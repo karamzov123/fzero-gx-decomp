@@ -6,8 +6,8 @@
 #include "game/race_result.h"
 #include "game/game_progress.h"
 
-/* The running race (lbl_1_bss_3C30, main_rel .bss, owned by game.c): the rules the mode chose, the racers' order and
- * records, and the steps the mode installs. fn_1_3EFF0 registers the function that installs them; fn_1_3EF14 copies
+/* The running race (game_race_state, main_rel .bss, owned by game.c): the rules the mode chose, the racers' order and
+ * records, and the steps the mode installs. game_request_start registers the function that installs them; game_get_race_state copies
  * the whole state out. It holds pointers, so a copy or view must use this type. */
 
 struct CarBody;
@@ -16,69 +16,69 @@ typedef u32 (*GameStepFn)(void *gs);
 typedef int (*GameModeFn)(RaceState *gs);
 
 struct RaceState {
-    u32 unk_0;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 unk_7;
-    u8 unk_8;
-    u8 unk_9;
-    u8 unk_A;
-    u8 unk_B;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E[30];
-    void *unk_2C[30];
-    u16 unk_A4;
-    u8 unk_A6;
-    u8 unk_A7;
-    GameStepFn unk_A8;
-    GameStepFn unk_AC;
-    GameStepFn unk_B0;
-    GameStepFn unk_B4;
-    GameStepFn unk_B8;
-    GameStepFn unk_BC;
-    u32 (*unk_C0)();
-    s32 (*unk_C4)(void);
-    GameStepFn unk_C8;
-    GameModeFn unk_CC;
-    void (*unk_D0)(struct RaceState *, struct CarBody *);
-    GamePlayer unk_D4[30];
-    u8 unk_1394[32];
-    u32 unk_13B4[8];
-    u32 unk_13D4[8];
-    u8 unk_13F4;
-    u8 unk_13F5;
-    u8 unk_13F6;
+    u32 flags;
+    u8 lap_count;
+    u8 mode;
+    u8 course_id;
+    u8 next_game_mode;
+    u8 player_count;
+    u8 racer_count;
+    u8 surviving_racer_count;
+    u8 goal_racer_count;
+    u8 goal_player_count;
+    u8 active_player_count;
+    u8 rank_order[30];
+    void *records[30];
+    u16 time_limit_frames;
+    u8 cup;
+    u8 race_index;
+    GameStepFn race_update;
+    GameStepFn race_start_init;
+    GameStepFn race_start_main;
+    GameStepFn race_main;
+    GameStepFn race_result_main;
+    GameStepFn fail_result_main;
+    u32 (*race_exit)();
+    s32 (*race_update_paused)(void);
+    GameStepFn race_setup;
+    GameModeFn check_race_end;
+    void (*control_racer)(struct RaceState *, struct CarBody *);
+    GamePlayer players[30];
+    u8 standings[32];
+    u32 leader_lap_end_times[8];
+    u32 second_lap_end_times[8];
+    u8 leader_laps_done;
+    u8 second_laps_done;
+    u8 machine_stock;
     u8 pad_13F7[0x1];
-    u16 unk_13F8[5];
-    u8 unk_1402;
-    u8 unk_1403;
-    u8 unk_1404;
-    u8 unk_1405;
+    u16 time_limit_table[5];
+    u8 time_extension_decrease;
+    u8 time_extension_gate_count;
+    u8 time_limit_laps;
+    u8 course_map_mark_mask;
     u8 pad_1406[0x3E];
-    TimeRecord unk_1444;
-    u32 unk_1464;
-    u8 unk_1468[4];
-    u8 unk_146C;
-    u8 unk_146D;
-    u16 unk_146E;
-    u8 unk_1470;
-    u8 unk_1471;
-    u8 unk_1472;
-    u8 unk_1473;
-    u32 unk_1474;
-    u16 unk_1478[4];
-    u32 unk_1480[4];
-    s64 unk_1490;
-    s64 unk_1498;
-    s64 unk_14A0;
-    u32 unk_14A8;
+    TimeRecord new_record;
+    u32 target_time;
+    u8 port_laps[4];
+    u8 booster_point_min;
+    u8 booster_point_step;
+    u16 max_speed_point_min;
+    u8 pilot_point_rate_level;
+    u8 pilot_point_player;
+    u8 pilot_point_use_first_player;
+    u8 destroy_bonus_stocks;
+    u32 race_frames;
+    u16 vs_win_counts[4];
+    u32 vs_points[4];
+    s64 start_time;
+    s64 paused_ticks;
+    s64 last_tick_time;
+    u32 dummy_frame_count;
     u8 pad_14AC[0xC];
 };
 
-CHECK_OFFSET(RaceState, unk_A8, 0xA8);
-CHECK_OFFSET(RaceState, unk_D4, 0xD4);
+CHECK_OFFSET(RaceState, race_update, 0xA8);
+CHECK_OFFSET(RaceState, players, 0xD4);
 CHECK_SIZE(RaceState, 0x14B8);
 
 #endif

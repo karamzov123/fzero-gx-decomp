@@ -30,7 +30,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R3 (Build independence)**: DONE (`pool_remapped_units: 0`, `primer: 0`).
 - **R4 (Platform boundary)**: `hw_literals: 0`, `intrinsics: 0`; **505/505 `src/**/*.c` files (219/219 REL + 286/286 DOL) compile cleanly under host 64-bit GCC `-std=c11 -fsyntax-only`** (portable `#ifdef __MWERKS__` fallbacks in `ppc_intrinsics.h`, `runtime/va_list.h`, `types.h` `AT_ADDRESS`/`FZGX_SECTION`/`FZGX_WEAK`, Sofdec/math/OS/TRK units).
 - **R5 (Portable game C)**:
-  - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `fn_800081C8` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
+  - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `color_pulse` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
   - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-23)**: all **506** C files, SDK included, compile and every module
     links with 0 duplicate definitions. **58** symbols are left undefined: what a port supplies, by group in [PLATFORM_BOUNDARY.md](PLATFORM_BOUNDARY.md). **12** symbols are declared with different types in different files (`--types`;
     201 before): the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
@@ -50,14 +50,14 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
       check PAL and Japan too, `memcard.c` needs its pair only there). Retail passes `0xC000` to
       `mathutil_mtxA_rotate_x` whole in some files, so the prototype there took an `int`; in others an explicit cast adds a compiler
       temporary that moves registers or schedules differently, so the prototype there took an `s16`. Both compute the same on a host.
-    - Left, 12: narrowing the callers do not show (`fn_1_14FEAC`, `fn_1_7F49C`, `fn_8003A3D4`, `fn_80074438`, `__CARDGetFontEncode`), handles
-      as integers (`fn_1_46B44`), structs by hidden reference (`CARDSetDiskID`, `__open_file`), `OSReport` in `usr_put.c` (retail call has
-      no varargs setup), and entries whose declarations read the same (`mbtowc`, `wcstombs`, `lbl_12_bss_7C64`); rerun `--types` for the list.
+    - Left, 12: narrowing the callers do not show (`parts_get_car_name`, `car_get_name`, `JpegDecReadScanHeader`, `gx_cache_set_tex_copy_dst`, `__CARDGetFontEncode`), handles
+      as integers (`load_queue_call`), structs by hidden reference (`CARDSetDiskID`, `__open_file`), `OSReport` in `usr_put.c` (retail call has
+      no varargs setup), and entries whose declarations read the same (`mbtowc`, `wcstombs`, `SFLIB_libwork`); rerun `--types` for the list.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.
     `AXAlloc.c`, `mix.c`, the sound command queue, the machine preload table (`game/sel_car.h`) and a dozen game sites are typed. Almost all
-    that remain are SDK files a port replaces. Game side, still open: `fn_80009CD4` in `os/heap.c` (resize in place). Typed with the file's
+    that remain are SDK files a port replaces. Game side, still open: `OSResizeAllocFileLine` in `os/heap.c` (resize in place). Typed with the file's
     own `DLExtract`/`DLInsert`/`DLAddFront` it gives the first 115 of 180 instructions; then retail keeps the leftover size in `r0` and
     the typed form in `r10`. Declaration order, signedness and an open-coded context switch do not change it.
   - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:
@@ -69,8 +69,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     Left: `narrow` 3, `wide` 193, `blob` 23 (word copies and colours), `union` 804, `bits` 8. Most unions are whole-word colour moves and fixed-type records, which are safe;
     `AXVPB` address halves read as `u32` (`ax_rna.c`) are not. The census cannot see a plain `u32 *` reading a file.
   - `addr_to_int`: **0**
-  - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
-  - `offset_views`: **24** (2026-12-23; down from 2,719; 0 active clusters in `views_census.py --skip state/r5_deferred.md`, 1 deferred cluster `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full` with 13 unaligned MC loads).
+  - `decl_census`: **1** remaining (`game_save_aram_cursors` volatile blocker in `sel.c`; `customize_part_models` unified as `u8[0xFD40]`; `rel_loaded_modules` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
+  - `offset_views`: **24** (2026-12-23; down from 2,719; 0 active clusters in `views_census.py --skip state/r5_deferred.md`, 1 deferred cluster `src/rel/movie_module/mpv_mcy.c:MPVMC16_OneRef1p` with 13 unaligned MC loads).
   - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-23): 0 errors, 97 integer-to-pointer casts,
     127 pointer-to-integer casts, 221 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266; census now passes `-ffreestanding` for the GameCube `void main` signature; **only 28 pointer-cast warnings remain outside Dolphin SDK/runtime/TRK** — all hardware/ARAM addresses, OS/module relocation, CRI `s32` condition/callback APIs, or measured codegen/generated-header floors: `ax_rna.c:977`, `mmu.c:77`, `DebuggerDriver.c:190`, `car.c:2936`, `load.c:485,487`, `main_rel/_prolog.c:794-818`, `bg_lig.c:175`, `game_b.c:150`, `sasnd_core.c:2085,2088`, `mpv_dec.c:18-19`, `mwsfdset.c:388`, `sfd_ply.c:674,685`, `avfile.c:96,98`, `cftfx.c:239,269`, `THPDec.c:1048,1065`, `lg.c:558,775`, `ranking.c:1177`). This is the
     real size of the item: the `ptr_to_int` pattern (**41**) sees only a few spellings in REL code, and the host C11 check is
@@ -105,8 +105,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     measured, 2026-12-22). A wrapper written `void f(void) { g(); }` matches because f's register arguments are still
     there for g; on any other platform they are gone. No other metric sees it: the code matches, and an old-style
     declaration compiles. Run the checker after every batch and keep it at 0. `--void` lists the mirror case, a result used
-    from a function defined `void`; the ones that carried a value are fixed (the `ADXSJD_Get*` queries, `fn_1_12A32C`,
-    `camera_forward_status` and others), what is left are unused or stripped results and assembly bodies. `--extra` lists
+    from a function defined `void`; the ones that carried a value are fixed (the `ADXSJD_Get*` queries, `archive_load`,
+    `camera_get_current_view_flags` and others), what is left are unused or stripped results and assembly bodies. `--extra` lists
     arguments the callee ignores. Two calls keep retail's missing argument under `__MWERKS__` and pass the intended value
     on a host: `LOAD_SLOT` in `toolkit_b.c` and `TITLE_BAR_HEIGHT` in `profile_b.c`. The second is inferred from the
     register order only, so it may still be a matching gap.
@@ -124,12 +124,12 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   in a local, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
-  only an f64 step in the last argument closes it. `coli_b.c:772` (`zero = zero`): keeps the local from being replaced by a hoisted constant (changes `fn_1_22F90` when removed).
-- **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (unpaused per owner 2026-12-23; lower priority than R1–R6).
+  only an f64 step in the last argument closes it. `coli_b.c:772` (`zero = zero`): keeps the local from being replaced by a hoisted constant (changes `car_phys_reset` when removed).
+- **R7 (Naming & interfaces)**: `fn_named: 0 / 7,384`: every function, global, member, argument and local has a readable name (2026-12-23).
 
 ### History & blocker notes
 
-- **R5 (`unk_views`: 15 on 2026-12-23, 22 when this was written):** `src/rel/main_rel/memcard.c` (`fn_1_B40C0`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
+- **R5 (`unk_views`: 15 on 2026-12-23, 22 when this was written):** `src/rel/main_rel/memcard.c` (`memcard_update_check_mode`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
 - **R5 (`offset_views`: 255, `ptr_to_int`: 53, REL game code; first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
@@ -231,9 +231,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   decoder (mpv_hdec.c: the GOP header fn_12_B9E8 is the library's own C now) and the motion compensation blocks
   of mpv_umc.c. One spelling still steers registers: fn_12_BBC0's loop over
   `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
-  Next: `fn_1_1091D4` and `fn_1_4270C`.
+  Next: `accessory_init_gordon_eri_o` and `skl_set_motion`.
 - **R6 (`devices`: 10, `lost_code`: 45 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `cri_behaviour`: 12, `pragma_setters`: 14 non-SDK):** non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
-- **R7 (naming & interfaces — unpaused per owner 2026-12-23; lower priority than R1–R6):** 4,262 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
+- **R7 (naming & interfaces — unpaused per owner 2026-12-23; lower priority than R1–R6):** 0 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work
 

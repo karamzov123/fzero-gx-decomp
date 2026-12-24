@@ -7,7 +7,7 @@
 #include "game/fog_channel.h"
 #include "game/main_rel/rain.h"
 
-/* The work memory behind lbl_1_data_2A7E0.unk_3C. Every course lays it out its own way; the course is the one whose
+/* The work memory behind current_background.unk_3C. Every course lays it out its own way; the course is the one whose
  * handlers run (the table in background.c, named by its "bg_*" strings). */
 
 /* bg_lig's lightning: up to five flashes one after another, then a pause. */
@@ -21,7 +21,7 @@ typedef struct LightningWork {
     s32 timer; /* frames until the next flash */
 } LightningWork;
 
-typedef struct MdlSpark {
+typedef struct BgLigCloud {
     Vec3 pos;
     Vec3 vel;
     Vec3 scale;
@@ -29,9 +29,9 @@ typedef struct MdlSpark {
     s16 phase;
     s16 step;
     s16 count;
-} MdlSpark;
+} BgLigCloud;
 
-/* bg_lig's rain on the ground: a noise texture that bends an animated 16x16 dot texture (fn_1_D4964 draws both). */
+/* bg_lig's rain on the ground: a noise texture that bends an animated 16x16 dot texture (bg_lig_init_rain_road_textures draws both). */
 typedef struct RainRippleFrame {
     u8 pixels[0x100];
     u32 tex_obj[8];
@@ -56,7 +56,7 @@ typedef struct BgLigWork {
     RainWork rain;
     u8 pad_C02C[0x14];
     LightningWork lightning;
-    MdlSpark sparks[4];
+    BgLigCloud sparks[4];
     u8 pad_C13C[0x4];
     RainRippleWork ripples;
     u8 pad_E77C[0x4];
@@ -69,28 +69,28 @@ CHECK_SIZE(BgLigWork, 0xFD68);
 
 /* bg_san's flags: an 11-wide grid of cloth nodes, joined by links, that moves the vertices of a flag model. */
 typedef struct CourseFlagNode {
-    u8 unk_0; /* 1: held in place */
-    u8 unk_1;
-    u8 unk_2; /* vertices at this node */
-    u16 unk_4[4];
+    u8 fixed; /* 1: held in place */
+    u8 cleared_byte;
+    u8 vtx_count; /* vertices at this node */
+    u16 vtx_indices[4];
     u8 pad_C[4];
-    Vec3 unk_10; /* position */
-    Vec3 unk_1C; /* previous position */
-    Vec3 unk_28; /* rest position */
-    Vec3 unk_34; /* velocity */
-    f32 unk_40;  /* weight */
+    Vec3 pos; /* position */
+    Vec3 prev_pos; /* previous position */
+    Vec3 rest_pos; /* rest position */
+    Vec3 vel; /* velocity */
+    f32 weight;  /* weight */
 } CourseFlagNode;
 
 typedef struct CourseFlagLink {
-    CourseFlagNode *unk_0;
-    CourseFlagNode *unk_4;
-    f32 unk_8; /* rest length squared */
+    CourseFlagNode *a;
+    CourseFlagNode *b;
+    f32 rest_len_sq; /* rest length squared */
 } CourseFlagLink;
 
 typedef struct CourseFlag {
-    u32 unk_0;
+    u32 cleared_word_00;
     void *model;
-    u32 unk_8;
+    u32 cleared_word_08;
     u32 node_count;
     u32 link_count;
     CourseFlagNode *nodes;
@@ -102,8 +102,8 @@ typedef struct CourseFlag {
 typedef struct BgSanWork {
     u8 pad_0000[0x6D4];
     SpotLightList spots;
-    void *unk_1C58;
-    void *unk_1C5C;
+    void *flag_model_a;
+    void *flag_model_b;
 } BgSanWork;
 
 /* the part of its work that bg_san_c.c uses: the same distances and rain as bg_lig */
@@ -116,10 +116,10 @@ typedef struct BgSanRainWork {
 /* bg_for (bg_san_d.c, bg_for.c) */
 typedef struct BgForWork {
     SpotLightList spots;
-    void *unk_1584;
+    void *leaf_model;
     CourseFlare flare;
-    void *unk_2260;
-    s16 unk_2264[4];
+    void *green_light_model;
+    s16 green_light_fade[4];
 } BgForWork;
 
 #endif

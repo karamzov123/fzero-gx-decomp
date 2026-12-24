@@ -9,11 +9,11 @@ OSTime OSGetTime(void);
 
 void __CARDDefaultApiCallback(s32 chan, s32 result);
 
-CARDDir *fn_8002C4BC(CARDControl *card);
+CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 u16 *__CARDGetFatBlock(CARDControl *card);
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 void CreateCallbackFat(s32 chan, s32 result);
 
@@ -22,13 +22,13 @@ void CreateCallbackFat(s32 chan, s32 result) {
     CARDDir *dir;
     CARDDir *ent;
     CARDCallback callback;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     callback = card->apiCallback;
     card->apiCallback = 0;
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     ent = &dir[card->freeNo];
     memcpy(ent->gameName, card->diskID->gameName, sizeof(ent->gameName));
     memcpy(ent->company, card->diskID->company, sizeof(ent->company));
@@ -76,7 +76,7 @@ s32 CARDCreateAsync(s32 chan, const char *fileName, u32 size, CARDFileInfo *file
         return -128;
     }
     freeNo = (u16)-1;
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     for (fileNo = 0; fileNo < 127; fileNo++) {
         ent = &dir[fileNo];
         if (ent->gameName[0] == 0xff) {

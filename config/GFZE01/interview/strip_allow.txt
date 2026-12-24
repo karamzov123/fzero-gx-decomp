@@ -1,9 +1,9 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Layout stubs of interview.c (lost-code stand-ins, docs/LOST_CODE.md): their code is stripped, their literals
 # fix the retail .rodata order. The other names are real static helpers whose every call is inlined.
-interview_layout_rodata_200  # interview.c, literals at .rodata 0x200
-fn_17_2938_reset             # interview.c, real helper: inlined in fn_17_2938
-fn_17_2938_start             # interview.c, real helper: inlined in fn_17_2938
-iv_question                  # interview.c, real helper: inlined in fn_17_DB4/2414/2938
-fn_17_424C_scatter           # interview.c, real helper: inlined in fn_17_424C
-interview_place              # interview.c, real helper: inlined in fn_17_3E08
+interview_layout_rodata_floats  # interview.c, literals at .rodata 0x200
+interview_reset             # interview.c, real helper: inlined in interview_init
+interview_start             # interview.c, real helper: inlined in interview_init
+interview_get_question                  # interview.c, real helper: inlined in interview_menu_main/2414/2938
+interview_scatter_pos           # interview.c, real helper: inlined in interview_load_sp_winner
+interview_place              # interview.c, real helper: inlined in interview_exec_robs

@@ -6,15 +6,15 @@
 // CFTFX_NoopB: empty in retail (single blr).
 void CFTFX_NoopB(void);
 
-/* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
+/* --- rel/movie_module/CFTFX_Ycc420plnToZ32.c --- */
 
 /* --- rel/movie_module/CFTFX_NoopA.c --- */
 // CFTFX_NoopA: empty in retail (single blr).
 void CFTFX_NoopA(void);
 
-/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
-/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
-/* CFTFX_Ycc420ToArgb8888Tbl, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
+/* --- rel/movie_module/CFTFX_YToArgb8888AlphaTbl.c --- */
+/* CFTFX_YToArgb8888AlphaTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);
@@ -23,11 +23,11 @@ typedef unsigned char CFTConvTable[256];
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
                                        CFTConvTable chroma_v);
 
-/* --- rel/movie_module/CFTFX_Ycc420ToArgb8888.c --- */
-/* CFTFX_Ycc420ToArgb8888, from the CC0 MK Deception decomp (cftfx.c) */
+/* --- rel/movie_module/CFTFX_YToArgb8888Alpha.c --- */
+/* CFTFX_YToArgb8888Alpha, from the CC0 MK Deception decomp (cftfx.c) */
 
-/* --- rel/movie_module/CFTFX_Ycc420ToYuyv.c --- */
-void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
+/* --- rel/movie_module/CFTFX_Ycc420plnToAcbycr8888.c --- */
+void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
     return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
@@ -47,7 +47,7 @@ static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 
     second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
 }
 
-void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
+void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
 /* --- rel/movie_module/CFT_Mat3Mul.c --- */
 typedef struct Matrix3 {

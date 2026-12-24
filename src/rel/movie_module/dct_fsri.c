@@ -3,7 +3,7 @@
 /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): built with GC/2.5, not the GC/2.0 of the other
  * CRI units. GC/2.0 does not hoist the load in DCT_FsriInitScanTbl's loop. */
 typedef struct DctFsriParams {
-    s8 coded[0x28];
+    s8 scan_results[0x28];
     s32 coded_block_pattern;
     f32 *coefficients;
     u32 **outputs;
@@ -17,19 +17,19 @@ const char *DCT_GetVersion(void);
 void DCT_AcInit(void);
 void DCT_AcIdctDouble(const double *input, double *output);
 
-const double lbl_12_rodata_610[8] = {
+const double dct_fsri_scale_factors[8] = {
     0.35355339059327379, 0.49039264020161522, 0.46193976625564337, 0.41573480615127262,
     0.35355339059327379, 0.27778511650980109, 0.19134171618254489, 0.097545161008064138,
 };
 
-f32 lbl_12_data_0[12] = {
+f32 dct_fsri_idct_constants[12] = {
     1.41421354f, 1.41421354f, 2.61312604f, 2.61312604f, 1.08239222f, 1.08239222f,
     0.765366852f, 0.765366852f, 0.5f, 0.5f, -0.5f, -0.5f,
 };
 
-const char *lbl_12_bss_BA8 = 0;
-double lbl_12_bss_BB0[64];
-float lbl_12_bss_DB0[64][64];
+const char *dct_fsri_version = 0;
+double dct_fsri_scale_matrix[64];
+float dct_fsri_sparse_table[64][64];
 
 /* fzgx:begin DCT_FsriInitScanTbl */
 static inline int dctFsriScanIndex(s32 index) {
@@ -51,7 +51,7 @@ static inline int dctFsriScanIndex(s32 index) {
 }
 
 static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, const double *value) {
-    lbl_12_bss_DB0[dctFsriScanIndex(coefficient)][index] = *value;
+    dct_fsri_sparse_table[dctFsriScanIndex(coefficient)][index] = *value;
 }
 
 void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask);
@@ -86,30 +86,30 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
     register f32 *p;
     u32 *dst;
     register f32 *q;
-    register f32 t0;
+    register f32 work_f;
     register f32 k1;
     register f32 k2;
     register f32 k3;
     register f32 k4;
     register f32 k5;
     register f32 k6;
-    register f32 t7;
-    register f32 t8;
-    register f32 t9;
-    register f32 t10;
-    register f32 t11;
-    register f32 t12;
-    register f32 t13;
-    register f32 t31;
+    register f32 work_g;
+    register f32 work_h;
+    register f32 work_i;
+    register f32 work_a;
+    register f32 work_b;
+    register f32 work_c;
+    register f32 work_d;
+    register f32 work_e;
     s32 i;
 
-    tbl = lbl_12_data_0;
+    tbl = dct_fsri_idct_constants;
     kp = tbl;
     work = ctx->work;
     MPVIDCT_LOAD_CONSTANTS(kp, k1, k2, k3, k4, k5, k6);
     coef = ctx->coefficients;
     outp = ctx->outputs;
-    flag = ctx->coded;
+    flag = ctx->scan_results;
     for (i = 0; i < 6; i++) {
         if (mask < 0) {
             if (*flag == 0) {
@@ -161,11 +161,11 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
                 p = coef - 2;
                 q = work - 2;
                 n = 4;
-                MPVIDCT_PASS1(p, q, n, k1, k2, k3, k4, t0, t7, t8, t9, t10, t11, t12, t13, t31);
+                MPVIDCT_PASS1(p, q, n, k1, k2, k3, k4, work_f, work_g, work_h, work_i, work_a, work_b, work_c, work_d, work_e);
                 q = (f32 *)dst;
                 p = work;
                 n = 4;
-                MPVIDCT_PASS2(p, q, n, k1, k2, k3, k4, k5, k6, t0, t7, t8, t9, t10, t11, t12, t13, t31);
+                MPVIDCT_PASS2(p, q, n, k1, k2, k3, k4, k5, k6, work_f, work_g, work_h, work_i, work_a, work_b, work_c, work_d, work_e);
             }
         }
         mask <<= 1;
@@ -182,10 +182,10 @@ void DCT_FsriIdctAll(DctFsriParams *params) {
 }
 /* fzgx:end DCT_FsriIdctAll */
 
-/* fzgx:begin fn_12_52E8 */
+/* fzgx:begin DCT_FsriSetGqr */
 /* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
 #ifdef __MWERKS__
-asm void fn_12_52E8(void) {
+asm void DCT_FsriSetGqr(void) {
     nofralloc
     li r0, 7
     oris r0, r0, 7
@@ -193,10 +193,10 @@ asm void fn_12_52E8(void) {
     blr
 }
 #else
-void fn_12_52E8(void) {
+void DCT_FsriSetGqr(void) {
 }
 #endif
-/* fzgx:end fn_12_52E8 */
+/* fzgx:end DCT_FsriSetGqr */
 
 /* fzgx:begin DCT_FsriInitSparseTbl */
 static void dctFsriInitTbl(void) {
@@ -205,7 +205,7 @@ static void dctFsriInitTbl(void) {
 
     for (row = 0; row < 8; row++) {
         for (column = 0; column < 8; column++) {
-            lbl_12_bss_BB0[row * 8 + column] = lbl_12_rodata_610[row] * lbl_12_rodata_610[column];
+            dct_fsri_scale_matrix[row * 8 + column] = dct_fsri_scale_factors[row] * dct_fsri_scale_factors[column];
         }
     }
 }
@@ -215,13 +215,13 @@ void DCT_FsriInitSparseTbl(void) {
     double destination[64];
     int coefficient;
 
-    memset(lbl_12_bss_DB0, 0, sizeof(lbl_12_bss_DB0));
+    memset(dct_fsri_sparse_table, 0, sizeof(dct_fsri_sparse_table));
     DCT_AcInit();
     for (coefficient = 0; coefficient < 64; coefficient++) {
         int index;
         for (index = 0; index < 64; index++) {
             if (index == coefficient) {
-                source[index] = 1.0 / lbl_12_bss_BB0[index];
+                source[index] = 1.0 / dct_fsri_scale_matrix[index];
             } else {
                 source[index] = 0.0;
             }
@@ -246,14 +246,14 @@ void DCT_FsriInitScaleTbl(float scale_table[64]) {
     int index;
 
     for (index = 0; index < 64; index++) {
-        scale_table[dctFsriScanIndex(index)] = lbl_12_bss_BB0[index];
+        scale_table[dctFsriScanIndex(index)] = dct_fsri_scale_matrix[index];
     }
 }
 /* fzgx:end DCT_FsriInitScaleTbl */
 
 /* fzgx:begin DCT_FsriInit */
 void DCT_FsriInit(void) {
-    lbl_12_bss_BA8 = DCT_GetVersion();
+    dct_fsri_version = DCT_GetVersion();
     dctFsriInitTbl();
     DCT_FsriInitSparseTbl();
 }

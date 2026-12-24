@@ -20,7 +20,7 @@ typedef struct SndBank {
     u32 listOffset;
     u32 programOffset;
     u32 levelOffset;
-    u32 eventOffset;
+    u32 seqOffset;
     u32 commonOffset;
     u32 trackOffset;
     u32 fxOffset;
@@ -29,25 +29,25 @@ typedef struct SndBank {
     u16 list[2]; /* [0] holds the count in its high byte, [1] the default list */
 } SndBank;
 
-typedef struct SndChan {
-    u32 unk_0;
+typedef struct SndBankState {
+    u32 loadedId;
     u32 base;
     SndBank *bank;
-    u8 unk_C;
+    u8 slotCount;
     u8 id;
-    u8 unk_E;
-    u8 unk_F;
-} SndChan;
+    u8 fxBankId;
+    u8 unusedByte;
+} SndBankState;
 
 typedef struct SndMix {
-    u8 *unk_0;
-    u8 *unk_4;
-    u8 unk_8;
-    u8 unk_9;
-    u8 unk_A;
-    u8 unk_B;
-    u8 unk_C;
-    u8 unk_D;
+    u8 *selectedList;
+    u8 *defaultList;
+    u8 selectedIndex;
+    u8 bankVolume;
+    u8 selectedVolume;
+    u8 defaultVolume;
+    u8 selectedVolumeBias;
+    u8 defaultVolumeBias;
     u8 volume;
     u8 pan;
 } SndMix;
@@ -90,32 +90,32 @@ typedef struct SndRegion {
 
 /* One step of a track's current record, indexed by the SND_STEP_* fields. */
 enum {
-    SND_STEP_STATE,
-    SND_STEP_FLAGS,
-    SND_STEP_VOICE,
-    SND_STEP_VOICE2,
-    SND_STEP_SIZE
+    SND_REGION_STATE,
+    SND_REGION_FLAGS,
+    SND_REGION_VOICE,
+    SND_REGION_VOICE2,
+    SND_REGION_SIZE
 };
 
 typedef struct SndTrack {
     u8 bank;
     u8 active;
-    u8 id;
+    u8 bankId;
     u8 volume;
     u8 pan;
-    u8 span;
+    u8 surroundPan;
     u8 auxA;
     u8 auxB;
-    u8 unk_8;
+    u8 unusedByte;
     u8 coarse;
     u8 fine;
-    u8 program;
-    u8 count;
-    u8 unk_D;
+    u8 key;
+    u8 lastRegion;
+    u8 unreadRecordByte;
     u8 fader;
     u8 prio;
     SndRegion *regions;
-    u8 voices[16][SND_STEP_SIZE];
+    u8 voices[16][SND_REGION_SIZE];
 } SndTrack;
 
 #if VERSION == VERSION_PAL
@@ -133,31 +133,31 @@ typedef struct SndNote {
     u16 sample;
     u8 pad_4[2];
     u8 pan;
-    u8 unk_7;
-    u8 unk_8;
-    u8 unk_9;
-    s8 unk_A;
-    s8 unk_B;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14;
-    u8 unk_15;
-    u8 unk_16;
-    u8 unk_17;
-    u8 unk_18;
+    u8 surroundPan;
+    u8 fader;
+    u8 volume;
+    s8 coarse;
+    s8 fine;
+    s16 attackRate;
+    s16 decayRate;
+    s16 sustainLevel;
+    s16 releaseRate;
+    u8 pitchRandom;
+    u8 useSlotSends;
+    u8 auxFlags;
+    u8 auxA;
+    u8 auxB;
     u8 pad_19[2];
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    f32 unk_20;
-    f32 unk_24;
-    u16 unk_28;
-    u16 unk_2A;
-    u8 unk_2C;
+    u8 exclusiveMode;
+    u8 exclusiveGroup;
+    u8 prio;
+    u8 pitchLfoWave;
+    u8 volLfoWave;
+    f32 pitchLfoRate;
+    f32 volLfoRate;
+    u16 pitchModDepth;
+    u16 volModDepth;
+    u8 levelCurve;
 #if VERSION == VERSION_PAL
     u8 pad_2D[2];
     u8 srcType;
@@ -168,68 +168,68 @@ typedef struct SndNote {
 #endif
 } SndNote;
 
-typedef struct SndHeader {
+typedef struct SndLayer {
     u16 count;
     u8 lo;
     u8 hi;
     u8 pad_4[2];
-    u8 unk_6;
+    u8 levelCurve;
     u8 pad_7[6];
-    s8 unk_D;
+    s8 pitchModRange;
     u8 pad_E;
-    s8 unk_F;
+    s8 volModRange;
     u8 pad_10[9];
-    u8 unk_19;
-    u8 unk_1A;
+    u8 bendUp;
+    u8 bendDown;
     u8 pad_1B[5];
     u8 min;
     u8 max;
     u16 offs[1];
-} SndHeader;
+} SndLayer;
 
-/* A 16-byte entry of a program's split list, copied into a slot when the program starts. */
-typedef struct SndSplit {
+/* A 16-byte record of a bank's list, copied into a slot when the list is loaded. */
+typedef struct SndListRecord {
     u8 flags;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
+    u8 part;
+    u8 programBank;
+    u8 program;
     u8 pad_4[2];
-    u8 unk_6;
-    u8 unk_7;
-    u8 unk_8;
-    u8 unk_9;
-    u8 unk_A;
-    u8 unk_B;
-    u8 unk_C;
-    u8 unk_D;
-    u8 unk_E;
+    u8 auxFlags;
+    u8 auxA;
+    u8 auxB;
+    u8 volume;
+    u8 fader;
+    u8 pan;
+    u8 surroundPan;
+    u8 coarse;
+    u8 fine;
     u8 pad_F;
-} SndSplit;
+} SndListRecord;
 
 typedef struct SndSlot {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3[3];
-    u8 unk_6;
-    u8 unk_7;
-    s8 unk_8;
-    u8 unk_9;
-    u8 unk_A;
-    u8 unk_B;
-    u8 unk_C;
-    u8 unk_D;
-    s8 unk_E;
-    s8 unk_F;
-    u8 unk_10;
-    u8 unk_11;
-    u8 unk_12;
-    u8 unk_13;
-    u8 unk_14;
-    u8 unk_15;
+    u8 used;
+    u8 flags;
+    u8 cullWhenSilent;
+    u8 partAndProgram[3];
+    u8 fader;
+    u8 volume;
+    s8 pan;
+    u8 surroundPan;
+    u8 auxFlags;
+    u8 auxA;
+    u8 auxB;
+    u8 baseCoarse;
+    s8 coarse;
+    s8 fine;
+    u8 mixVolume;
+    u8 pitchBend;
+    u8 sustain;
+    u8 modulation;
+    u8 unreadController2;
+    u8 clearedByte;
     u8 pad_16[2];
-    SndSplit *split;
-    u8 *seq;
+    SndListRecord *listRecord;
+    u8 *program;
 } SndSlot;
 
 typedef struct SndWave {
@@ -278,64 +278,64 @@ typedef struct SndAdpcm {
 } SndAdpcm;
 
 typedef struct SndVoice {
-    u8 state;
-    u8 active;
+    u8 type;
+    u8 playState;
     u8 slot;
     u8 flags;
-    u8 unk_4;
-    u8 unk_5;
+    u8 exclusiveGroup;
+    u8 exclusiveMode;
     u8 track;
     u8 index;
     u8 prio;
     u8 link0;
     u8 link1;
-    u8 channel;
+    u8 bank;
     s16 rnd;
-    u16 unk_E;
+    u16 releaseCountOrStage;
     s32 step;
     s32 vol;
-    u32 time;
+    u32 startCommand;
     SndNote *note;
-    SndHeader *hdr;
-    u32 unk_24;
-    u32 unk_28;
+    SndLayer *layer;
+    u32 serial;
+    u32 clearedWord;
     void *obj;
-    u8 env[0x40];
-    u8 unk_70[8];
-    s32 unk_78;
-    u8 unk_7C[8];
-    s32 volDelta;
-    u8 unk_88[8];
-    u8 unk_90;
-    u8 unk_91;
+    u8 sound[0x40];
+    u8 pitchArt[8];
+    s32 pitch;
+    u8 volArt[8];
+    s32 attenuation;
+    u8 panArt[8];
+    u8 pan;
+    u8 surroundPan;
     u8 pad_92[2];
-    u8 unk_94[8];
-    s32 unk_9C;
-    u8 unk_A0[8];
-    s32 unk_A8;
-    u8 unk_AC[8];
-    s32 unk_B4;
-    s32 unk_B8;
-    s32 unk_BC;
-    u8 unk_C0[8];
-    u8 unk_C8[0x20];
-    s32 unk_E8;
-    u8 unk_EC[8];
-    u8 unk_F4[0x20];
-    s32 volEnv;
+    u8 auxAArt[8];
+    s32 auxASend;
+    u8 auxBArt[8];
+    s32 auxBSend;
+    u8 envArt[8];
+    s32 envRate;
+    s32 envTarget;
+    s32 envLevel;
+    u8 pitchModArt[8];
+    u8 pitchLfo[0x20];
+    s32 pitchModDepth;
+    u8 volModArt[8];
+    u8 volLfo[0x20];
+    s32 volModDepth;
 } SndVoice;
 
 /* One sequence player. */
 typedef struct SndSeq {
     u8 flags;
-    u8 flags2;
-    u8 chan;
+    u8 headerFlags;
+    u8 bank;
     u8 status;
     u32 tempo;
     u32 cmd;
     s32 wait;
     u8 *base;
-    uintptr_t loop;  /* return address of a called sequence, SEQ_NO_LOOP without one */
+    uintptr_t order;  /* return address of a called sequence, SEQ_NO_ORDER without one */
     u8 *cur;
     s32 vol;
     s32 prevVol;
@@ -343,21 +343,21 @@ typedef struct SndSeq {
 } SndSeq;
 
 typedef struct SndState {
-    SndChan chan[16];
-    uintptr_t unk_100;
-    uintptr_t unk_104[16];
-    u32 unk_144[16];
-    u8 unk_184[16];
-    u32 unk_194;
-    u8 *unk_198;
-    u32 unk_19C;
-    u32 unk_1A0;
-    u32 unk_1A4;
-    u32 unk_1A8;
-    u32 unk_1AC[16];
-    u32 unk_1EC[16];
-    u8 unk_22C[16];
-    u32 unk_23C;
+    SndBankState bankState[16];
+    uintptr_t bankRam;
+    uintptr_t bankArea[16];
+    u32 bankAreaSize[16];
+    u8 bankAreaUsed[16];
+    u32 bankRamSize;
+    u8 *scratch;
+    u32 scratchSize;
+    u32 aramBase;
+    u32 silenceAddr;
+    u32 builtinWaveAddr;
+    u32 waveArea[16];
+    u32 waveAreaSize[16];
+    u8 waveAreaUsed[16];
+    u32 waveRamSize;
     u32 inQueue[64];
     u32 outQueue[64];
     u8 outCount;
@@ -365,101 +365,101 @@ typedef struct SndState {
     u8 outRead;
     u8 inWrite;
     u32 command;
-    u32 unk_448;
-    u32 unk_44C;
+    u32 fadeInStep;
+    u32 voiceSerial;
     u32 elapsed;
-    u32 unk_454;
-    u8 unk_458;
+    u32 externalMemory;
+    u8 fadeInBank;
     u8 outWrite;
     u8 inRead;
-    u8 curChan;
+    u8 curBank;
     u8 pad_45C;
     u8 ready;
     u8 budget;
-    u8 unk_45F;
-    u8 unk_460;
+    u8 areasReady;
+    u8 slotsInUse;
     u8 masterVolume;
-    u8 unk_462;
-    u8 unk_463;
+    u8 stereo;
+    u8 outputMode;
     s8 busy;
-    u8 unk_465;
+    u8 clearedByte;
     u8 pad_466[2];
     u32 frames;
-    u32 unk_46C;
-    u8 unk_470;
-    u8 unk_471;
-    u8 unk_472;
-    u8 unk_473;
-    u8 unk_474;
+    u32 rejectedCommand;
+    u8 auxAFxType;
+    u8 auxBFxType;
+    u8 curFxBankId;
+    u8 curFxIndex;
+    u8 fxBankId;
     u8 pad_475[3];
-    u32 unk_478;
-    u32 unk_47C;
+    u32 firstCopiedHeaderWord;
+    u32 secondCopiedHeaderWord;
     u8 pad_480[8];
     SndMix mix[16];
     SndSlot slot[64];
-    u8 voiceMap[16][16][4];
+    u8 slotMap[16][16][4];
     SndSeq seq[16];
     SndVoice voice[64];
     u8 volume;
     u8 pad_5A09[3];
-    u32 unk_5A0C;
-    s16 unk_5A10;
-    s16 unk_5A12;
-    s16 chanLevel[16];
-    s16 unk_5A34[16];
-    s16 unk_5A54[16];
+    u32 unreadOne;
+    s16 masterLevel;
+    s16 pendingMasterLevel;
+    s16 bankLevel[16];
+    s16 unflaggedSlotLevel[16];
+    s16 flaggedSlotLevel[16];
     s16 trackLevel[16];
-    s16 unk_5A94[16];
-    s16 unk_5AB4[16];
-    s16 unk_5AD4[16];
-    s16 trackLevelInit[16];
+    s16 clearedBankHalfwords[16];
+    s16 pendingUnflaggedSlotLevel[16];
+    s16 pendingFlaggedSlotLevel[16];
+    s16 trackLevelPending[16];
     u32 lastTick;
-    void (*unk_5B18)(u32, u32);
+    void (*commandCallback)(u32, u32);
 #if VERSION != VERSION_PAL
-    void (*callback)(s32, u32);
-    s32 unk_5B20;
+    void (*errorCallback)(s32, u32);
+    s32 fxHeap;
     u8 pad_5B24[4];
 #endif
 } SndState;
 
-CHECK_SIZE(SndChan, 0x10);
+CHECK_SIZE(SndBankState, 0x10);
 CHECK_SIZE(SndMix, 0x10);
 CHECK_SIZE(SndTrack, 0x54);
-CHECK_SIZE(SndSplit, 0x10);
+CHECK_SIZE(SndListRecord, 0x10);
 CHECK_SIZE(SndSlot, 0x20);
 CHECK_SIZE(SndWave, 0x44);
 CHECK_SIZE(SndVoice, 0x118);
 CHECK_SIZE(SndSeq, 0x28);
 CHECK_SIZE(SndState, VERSION_SELECT(0x5B28, 0x5B1C, 0x5B28));
-CHECK_OFFSET(SndNote, unk_2C, 0x2C);
-CHECK_OFFSET(SndHeader, min, 0x20);
-CHECK_OFFSET(SndSlot, split, 0x18);
-CHECK_OFFSET(SndSlot, seq, 0x1C);
-CHECK_OFFSET(SndVoice, env, 0x30);
-CHECK_OFFSET(SndVoice, volDelta, 0x84);
-CHECK_OFFSET(SndVoice, volEnv, 0x114);
-CHECK_OFFSET(SndState, unk_1A4, 0x1A4);
+CHECK_OFFSET(SndNote, levelCurve, 0x2C);
+CHECK_OFFSET(SndLayer, min, 0x20);
+CHECK_OFFSET(SndSlot, listRecord, 0x18);
+CHECK_OFFSET(SndSlot, program, 0x1C);
+CHECK_OFFSET(SndVoice, sound, 0x30);
+CHECK_OFFSET(SndVoice, attenuation, 0x84);
+CHECK_OFFSET(SndVoice, volModDepth, 0x114);
+CHECK_OFFSET(SndState, silenceAddr, 0x1A4);
 CHECK_OFFSET(SndState, command, 0x444);
-CHECK_OFFSET(SndState, curChan, 0x45B);
+CHECK_OFFSET(SndState, curBank, 0x45B);
 CHECK_OFFSET(SndState, masterVolume, 0x461);
 CHECK_OFFSET(SndState, mix, 0x488);
 CHECK_OFFSET(SndState, slot, 0x588);
-CHECK_OFFSET(SndState, voiceMap, 0xD88);
+CHECK_OFFSET(SndState, slotMap, 0xD88);
 CHECK_OFFSET(SndState, seq, 0x1188);
 CHECK_OFFSET(SndState, inQueue, 0x240);
 CHECK_OFFSET(SndState, outCount, 0x440);
 CHECK_OFFSET(SndState, elapsed, 0x450);
 CHECK_OFFSET(SndState, busy, 0x464);
 CHECK_OFFSET(SndState, frames, 0x468);
-CHECK_OFFSET(SndState, unk_478, 0x478);
+CHECK_OFFSET(SndState, firstCopiedHeaderWord, 0x478);
 CHECK_OFFSET(SndState, lastTick, 0x5B14);
 CHECK_OFFSET(SndState, voice, 0x1408);
 CHECK_OFFSET(SndState, volume, 0x5A08);
-CHECK_OFFSET(SndState, chanLevel, 0x5A14);
+CHECK_OFFSET(SndState, bankLevel, 0x5A14);
 CHECK_OFFSET(SndState, trackLevel, 0x5A74);
-CHECK_OFFSET(SndState, trackLevelInit, 0x5AF4);
+CHECK_OFFSET(SndState, trackLevelPending, 0x5AF4);
 #if VERSION != VERSION_PAL
-CHECK_OFFSET(SndState, callback, 0x5B1C);
+CHECK_OFFSET(SndState, errorCallback, 0x5B1C);
 #endif
 
 /* ARAM request block; layout of the SDK's ARQRequest. */
@@ -477,18 +477,18 @@ typedef struct ARQRequest {
 
 /* Effect work areas of the two aux sends, defined in sasnd_core.c. */
 #if VERSION == VERSION_PAL
-extern AXFX_REVERBHI_DPL2 lbl_801964A8;
+extern AXFX_REVERBHI_DPL2 snd_aux_a_reverb_hi_dpl2;
 #endif
-extern AXFX_DELAY lbl_801932A8;
-extern AXFX_DELAY lbl_80193308;
-extern AXFX_CHORUS lbl_80193368;
-extern AXFX_CHORUS lbl_80193404;
-extern AXFX_REVERBHI lbl_801934A0;
-extern AXFX_REVERBHI lbl_80193680;
-extern AXFX_REVERBSTD lbl_80193860;
-extern AXFX_REVERBSTD lbl_801939B4;
+extern AXFX_DELAY snd_aux_b_delay;
+extern AXFX_DELAY snd_aux_a_delay;
+extern AXFX_CHORUS snd_aux_b_chorus;
+extern AXFX_CHORUS snd_aux_a_chorus;
+extern AXFX_REVERBHI snd_aux_b_reverb_hi;
+extern AXFX_REVERBHI snd_aux_a_reverb_hi;
+extern AXFX_REVERBSTD snd_aux_b_reverb_std;
+extern AXFX_REVERBSTD snd_aux_a_reverb_std;
 
-extern SndState *lbl_801A6C80;
-extern SndTrack lbl_80192D68[16];
+extern SndState *sndState;
+extern SndTrack sndTracks[16];
 
 #endif

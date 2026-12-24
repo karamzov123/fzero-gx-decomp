@@ -23,7 +23,7 @@ static const double Lg6 = 1.531383769920937332e-01;
 
 static const double Lg7 = 1.479819860511658591e-01;
 
-double lbl_801A6DF0 __attribute__((aligned(8)));
+double e_log_zero __attribute__((aligned(8)));
 
 double __ieee754_log(double x) {
     double hfsq;
@@ -45,10 +45,10 @@ double __ieee754_log(double x) {
     k = 0;
     if (hx < 0x00100000) {
         if (((hx & 0x7fffffff) | lx) == 0)
-            return -two54 / lbl_801A6DF0;
+            return -two54 / e_log_zero;
         if (hx < 0) {
             errno = EDOM;
-            return (x - x) / lbl_801A6DF0;
+            return (x - x) / e_log_zero;
         }
         k -= 54;
         x *= two54;
@@ -63,9 +63,9 @@ double __ieee754_log(double x) {
     k += i >> 20;
     f = x - 1.0;
     if ((0x000fffff & (2 + hx)) < 3) {
-        if (f == lbl_801A6DF0) {
+        if (f == e_log_zero) {
             if (k == 0)
-                return lbl_801A6DF0;
+                return e_log_zero;
             dk = (double)k;
             return dk * ln2_hi + dk * ln2_lo;
         }

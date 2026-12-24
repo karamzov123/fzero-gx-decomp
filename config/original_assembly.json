@@ -53,57 +53,57 @@
   ],
   "src/dol/av/mmu.c": [
     {
-      "symbol": "fn_800071B8",
+      "symbol": "mmu_init",
       "form": "inline-block",
       "sha256": "c7e14763fc4605d6e010276348ccf57d419e8772639cdca25c81d17ecba8fd92",
       "evidence": "Original VM initialization routine: C arena/page-table setup wrapping privileged MMU inline asm (mfmsr/mtmsr/mtsdr1/mtsrin/tlbsync/mfdbatu/mtdbatu/mtdbatl); retail 0x800071B8..0x8000740C."
     },
     {
-      "symbol": "fn_800071B8",
+      "symbol": "mmu_init",
       "form": "inline-block",
       "sha256": "46667a74b1b49ce1261b51fbd3bf7024b49672d65fa2186ca43f0c298d9daf06",
       "evidence": "Original VM initialization routine: C arena/page-table setup wrapping privileged MMU inline asm (mfmsr/mtmsr/mtsdr1/mtsrin/tlbsync/mfdbatu/mtdbatu/mtdbatl); retail 0x800071B8..0x8000740C."
     },
     {
-      "symbol": "fn_800071B8",
+      "symbol": "mmu_init",
       "form": "inline-block",
       "sha256": "83c9b66587f30026943f97626ac40918feeff22f27cfdf8f30c165fc9c92566d",
       "evidence": "Original VM initialization routine: C arena/page-table setup wrapping privileged MMU inline asm (mfmsr/mtmsr/mtsdr1/mtsrin/tlbsync/mfdbatu/mtdbatu/mtdbatl); retail 0x800071B8..0x8000740C."
     },
     {
-      "symbol": "fn_800071B8",
+      "symbol": "mmu_init",
       "form": "inline-block",
       "sha256": "1d372896ee8a93d8cf2559d0531781b8c5106de2e7c2da11cfa237d043b0041f",
       "evidence": "Original VM initialization routine: C arena/page-table setup wrapping privileged MMU inline asm (mfmsr/mtmsr/mtsdr1/mtsrin/tlbsync/mfdbatu/mtdbatu/mtdbatl); retail 0x800071B8..0x8000740C."
     },
     {
-      "symbol": "fn_80007654",
+      "symbol": "mmu_get_vsid",
       "form": "asm-function",
-      "sha256": "aab6bf6ec72cac46c40853f1dec232349e1dcb03fe80de4a1430e7d964e9a91a",
+      "sha256": "79415cf3c0cd9dddd286be437a0b8e2c76d0e2f03d76a3606e5830dd2c7fbcd8",
       "evidence": "The engine page-table code (mmu.c) writes the segment-register read, the TLB/cache invalidation and the SDR1 hash-table address as CodeWarrior asm functions (nofralloc): mfsrin, tlbie/tlbsync with sync and dcbf, and mfsdr1 are privileged instructions MWCC never emits from C, and the functions have no compiler frames; the page-table maintenance is compiled C in the same TU."
     },
     {
-      "symbol": "fn_80007664",
+      "symbol": "mmu_set_pte",
       "form": "inline-block",
       "sha256": "ab19c73bfe74c656c19c942fe4f3aac286b8ed0596ba0e61726214ee556cf130",
       "evidence": "Original VM PTE update routine: C bitfield updates wrapping TLB/cache invalidation inline asm (sync/tlbie/tlbsync/dcbf); retail 0x80007664..0x80007700."
     },
     {
-      "symbol": "fn_80007664",
+      "symbol": "mmu_set_pte",
       "form": "inline-block",
       "sha256": "bcaedfad897acb3115d46aa94a607772834e72f5c56fae5560a1fbc0eb19f7ac",
       "evidence": "Original VM PTE update routine: C bitfield updates wrapping TLB/cache invalidation inline asm (sync/tlbie/tlbsync/dcbf); retail 0x80007664..0x80007700."
     },
     {
-      "symbol": "fn_80007700",
+      "symbol": "mmu_flush_pte",
       "form": "asm-function",
-      "sha256": "eec7286a308140bcd3ea199ca22c2ac1edfce910428f20810af953a205ba459d",
+      "sha256": "b4aa287133757c6c8ff67f840bbff3629128bf0d2bd72316087b28968adcb27d",
       "evidence": "The engine page-table code (mmu.c) writes the segment-register read, the TLB/cache invalidation and the SDR1 hash-table address as CodeWarrior asm functions (nofralloc): mfsrin, tlbie/tlbsync with sync and dcbf, and mfsdr1 are privileged instructions MWCC never emits from C, and the functions have no compiler frames; the page-table maintenance is compiled C in the same TU."
     },
     {
-      "symbol": "fn_800079A0",
+      "symbol": "mmu_get_pteg_addr",
       "form": "asm-function",
-      "sha256": "860d3e1c8cd059537e5f44bd39b6740c4a994b5848f7290cec53ad6395ca8e0c",
+      "sha256": "34f87d200af8abb5e895aa697b221204e37ec59f99976e0145d6dd2b8cae1efb",
       "evidence": "The engine page-table code (mmu.c) writes the segment-register read, the TLB/cache invalidation and the SDR1 hash-table address as CodeWarrior asm functions (nofralloc): mfsrin, tlbie/tlbsync with sync and dcbf, and mfsdr1 are privileged instructions MWCC never emits from C, and the functions have no compiler frames; the page-table maintenance is compiled C in the same TU."
     }
   ],
@@ -267,15 +267,15 @@
   ],
   "src/rel/main_rel/car.c": [
     {
-      "symbol": "fn_1_892CC",
+      "symbol": "car_copy_time",
       "form": "asm-function",
-      "sha256": "57614fc8f26e76021ed54bb509264ae3e5faefa20ad7974ce6fa915c2750316a",
-      "evidence": "Retail 0x892CC..0x892E8: frameless leaf copying 12 bytes through r5/r6, which are dummy parameters: all 8 callers in fn_1_8A1B4 load li r5,0 / li r6,0 before the call. MWCC -O0..-O4 and GC/1.1-2.7 never pick r5/r6 for this copy (CLAUDE.md dead end; cardev/r3_892CC). Same-engine SMB1 mathutil copy routines are asm nofralloc."
+      "sha256": "3e47682d35cceb5e46181043cfdb1051a10b23dde2d595d4d84b7d240e9683d8",
+      "evidence": "Retail 0x892CC..0x892E8: frameless leaf copying 12 bytes through r5/r6, which are dummy parameters: all 8 callers in car_update_progress load li r5,0 / li r6,0 before the call. MWCC -O0..-O4 and GC/1.1-2.7 never pick r5/r6 for this copy (CLAUDE.md dead end; cardev/r3_892CC). Same-engine SMB1 mathutil copy routines are asm nofralloc."
     },
     {
-      "symbol": "fn_1_892E8",
+      "symbol": "car_clear_time",
       "form": "asm-function",
-      "sha256": "b5b180600836542343c29b99ae1c38b0635c3c8348cab651b28167a823087caa",
+      "sha256": "4274e4233e8ea6fcfed330b0feb70edd7c2304f7d9a5ab7e2874ae2fd37a5f75",
       "evidence": "Retail 0x892E8..0x892FC: frameless leaf zeroing three words with subf r4,r4,r4 on a dummy parameter (callers load li r4,0). subf rX,rX,rX occurs nowhere else in the 16 targets; compiled code zeroes with li (cardev/r3_892E8 scan). SMB1 mathutil asm zeroes by self-subtraction."
     }
   ],
@@ -363,13 +363,13 @@
     {
       "symbol": "__OSLoadFPUContext",
       "form": "asm-function",
-      "sha256": "fec0324223d1ee5ac1096da467f0917e8cfd3fecb9ae7fd9c6369e72afab969d",
+      "sha256": "7544eb0e8f436df68d771f1306aae743e93853d3a067e4e6927004d71ef64efa",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
       "symbol": "__OSSaveFPUContext",
       "form": "asm-function",
-      "sha256": "731bf82b263062dfe8a7d2da84be2eca46d180f6e9d7063081b54ffcd8a9a32c",
+      "sha256": "0a97cbd8570a5a18fb57bf0d3a395563e874b1588bc44e8cf8e6cc2f2c612100",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
@@ -381,7 +381,7 @@
     {
       "symbol": "OSSetCurrentContext",
       "form": "asm-function",
-      "sha256": "513b3e6f0b24fab95951600b5c183843335bf2077b7c446b9df2df165da93982",
+      "sha256": "5184ae58b46a0d5a3c6e12297ee0c18d66cfcc7e5377ed700647b07a7e1bce71",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
@@ -393,7 +393,7 @@
     {
       "symbol": "OSLoadContext",
       "form": "asm-function",
-      "sha256": "90e8cecd7cf95f67279350d34f5d50f9aa62773cc401e8f7267ca8ab0fccb1be",
+      "sha256": "be421baa1a1586a90305bc53d31ed6f8d62e1e8c1d2002f14d6d5546f4b8d428",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
@@ -411,7 +411,7 @@
     {
       "symbol": "OSSwitchFPUContext",
       "form": "asm-function",
-      "sha256": "72eb7f65537ea23311340df789a96f41a022c9e44c9dfd991f989ef567abf924",
+      "sha256": "fe95167617149aed4813cd439c1b45c37afb68035d858d812cd2e390b7714713",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     }
   ],
@@ -505,7 +505,7 @@
     {
       "symbol": "__AICallbackStackSwitch",
       "form": "asm-function",
-      "sha256": "b01586acbb05c24db4682282bd60698d7877cf6934ae386c93f6de31f28cb473",
+      "sha256": "857af67a8dafad342a8952e324af26d707ed279611ffed34a10de83d0c97dee5",
       "evidence": "Dolphin SDK ai/ai.c writes __AICallbackStackSwitch as a CodeWarrior asm function (fralloc/frfree): retail 0x8001E5A8..0x8001E600 saves r1 to __OldStack, loads the DMA callback stack into r1, calls the callback with mtlr/blrl and restores r1, a stack switch that C cannot express; the rest of ai.c is compiled C in the same TU."
     }
   ],
@@ -519,7 +519,7 @@
     {
       "symbol": "__PSMTXRotAxisRadInternal",
       "form": "inline-block",
-      "sha256": "eafedb4eb1c2bf4a318555aa6c3bee6ae18d80cf7f2ec6cab32564a01d597ddb",
+      "sha256": "126a2092e3d8f113c94536ab13b4d355db5bb9eec440c092a32949005ec6d940",
       "evidence": "SDK mtx.c (zeldaret/tp, CC0, dcb97bed) writes this static helper as C with one paired-single asm block. It is not in retail: nothing calls it and the linker strips it, so there are no instructions to compare. Its presence in this build is inferred from the retail .sdata2 order 1.0f, 0.0f, 0.5f, 2.0f (0x801A6F48), where 0.5f comes before its first use in surviving code. Accepted by the owner on 2026-12-13."
     },
     {
@@ -539,7 +539,7 @@
     {
       "symbol": "HandleReverb_reverb_std",
       "form": "asm-function",
-      "sha256": "34a5da3f9049cc070c5050330ba24f670c884cec6e42f8019813583d6cf2e27b",
+      "sha256": "2c8377917418ab3e20c9a21c9b346ec5bc68c81fd6f4c6bf7e9544906391c06b",
       "evidence": "Dolphin SDK axfx/reverb_std.c writes the reverb kernel (HandleReverb) as a CodeWarrior asm function: retail 0x800248D4..0x80024C88 builds its own frame with stwu/stmw r17 and stfd f14-f20, converts samples through the 0x43300000 bias word by hand and schedules the delay-line FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
@@ -547,13 +547,13 @@
     {
       "symbol": "do_src1",
       "form": "asm-function",
-      "sha256": "8c952a52832af2fb2273a4238693a56a4340faebb288fb046f55168fa2de65c7",
+      "sha256": "e17456ea5d034e028c184e8b42a6c7775ebba7f2b4c69e2b93f922606f4e7c84",
       "evidence": "Dolphin SDK axfx/chorus.c writes the two chorus delay-line kernels (DoSrc1/DoSrc2) as CodeWarrior asm functions: retail 0x80024E6C..0x800251F0 builds their own frames, converts samples through the 0x43300000 bias by hand, walks the src coefficient table with lis/addi and schedules the FPR interpolation manually, which MWCC does not emit from C; the init, shutdown, settings and callback functions are compiled C in the same TU."
     },
     {
       "symbol": "do_src2",
       "form": "asm-function",
-      "sha256": "3bada89d80271e57afdee4b7c2506045104140ed59f4e56c032d19970d2339e4",
+      "sha256": "02ce86266307a972e3a2e94db9acbea9ca8653df7029a3bf7b83c4a83847e871",
       "evidence": "Dolphin SDK axfx/chorus.c writes the two chorus delay-line kernels (DoSrc1/DoSrc2) as CodeWarrior asm functions: retail 0x80024E6C..0x800251F0 builds their own frames, converts samples through the 0x43300000 bias by hand, walks the src coefficient table with lis/addi and schedules the FPR interpolation manually, which MWCC does not emit from C; the init, shutdown, settings and callback functions are compiled C in the same TU."
     }
   ],
@@ -561,13 +561,13 @@
     {
       "symbol": "DoCrossTalk",
       "form": "asm-function",
-      "sha256": "4acb511d46bce87dfd215c2d3f0340976a52311d3dba2e2f4387d0270cefc874",
+      "sha256": "f5275fd31bb2eed4c78c8e9ff53b2fc4cb6fdac9e68bcdc1fced8ea8a4b1f0d1",
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     },
     {
       "symbol": "HandleReverb_reverb_hi",
       "form": "asm-function",
-      "sha256": "2d284a51ff2cf5095e5b3392a0f704cabb9cca32a2715e413c2762164c2f7db0",
+      "sha256": "2c4672c40744d1d7a85771fb5e04c86d885fbef807d7c26c3899a8624b16458c",
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
@@ -575,7 +575,7 @@
     {
       "symbol": "HandleReverbDpl2",
       "form": "asm-function",
-      "sha256": "1cb5070ad92a66c0564163f590357a810fd825a067ef4d0e3a7a575bb3940367",
+      "sha256": "05dce28a58682d0a3393289cfd97eaf18726f02d2ddf26ae852d3c07eca7100c",
       "evidence": "Dolphin SDK axfx/reverb_hi_4ch.c writes the four-channel reverb kernel (HandleReverb) as a CodeWarrior asm function, as CC0 zeldaret/tp reconstructs it: PAL retail 0x8002727C..0x80027788 builds its own frame with stwu/stmw r14 and stfd f14-f25, stores arguments at fixed frame offsets, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the other functions of the TU are compiled C."
     }
   ],
@@ -583,13 +583,13 @@
     {
       "symbol": "TRKSaveExtended1Block",
       "form": "asm-function",
-      "sha256": "681cdf2b770ed98373d215b231d9d0e3b7363b502ba8a259f4e6abb22b202195",
+      "sha256": "8c702f233b63bde32a817291542c37a3ec0e0550f333466da307812faa601517",
       "evidence": "MetroTRK mpc_7xx_603e.c writes TRKSaveExtended1Block and TRKRestoreExtended1Block as CodeWarrior asm functions (nofralloc): retail 0x8008CB40..0x8008CEB0 moves segment registers, HID/BAT/SPRG/time-base/thermal/GQR/DMA special registers into and out of gTRKCPUState with mfsr/mfspr/mtspr, mftb/mttbl, which MWCC never emits from C, and has no compiler frames."
     },
     {
       "symbol": "TRKRestoreExtended1Block",
       "form": "asm-function",
-      "sha256": "30d4cc6c00f1b7a1858a360e48be5002eb273fe175b3586e2bb2a658ab99f5e5",
+      "sha256": "6fdd9633d08a1da53ca68012f87c447028923cd86f0c270a2920f3472a1fd6ad",
       "evidence": "MetroTRK mpc_7xx_603e.c writes TRKSaveExtended1Block and TRKRestoreExtended1Block as CodeWarrior asm functions (nofralloc): retail 0x8008CB40..0x8008CEB0 moves segment registers, HID/BAT/SPRG/time-base/thermal/GQR/DMA special registers into and out of gTRKCPUState with mfsr/mfspr/mtspr, mftb/mttbl, which MWCC never emits from C, and has no compiler frames."
     }
   ],
@@ -597,13 +597,13 @@
     {
       "symbol": "InitMetroTRK",
       "form": "asm-function",
-      "sha256": "c84f515f6e13e5ec378a674848e2cced79ba7c1973adf25e7f8129d13c30a4f4",
+      "sha256": "6acb3f4723b323ad0782b1d4e5c9421df11466054c761e0bbc6e4bac8431fc46",
       "evidence": "MetroTRK dolphin_trk.c writes InitMetroTRK and InitMetroTRK_BBA as CodeWarrior asm functions (nofralloc): retail 0x8008CEB0..0x8008CFDC saves the register file into gTRKCPUState with stmw r0, clears MSR[EE] with mfmsr/mtmsr/mtsrr1, reloads it with the invalid-form lmw r0 that only the CodeWarrior assembler accepts, switches r1 to _db_stack_addr and tail-branches into TRK_main, with no compiler frames; the target initialisation and exception-vector copy are compiled C in the same TU."
     },
     {
       "symbol": "InitMetroTRK_BBA",
       "form": "asm-function",
-      "sha256": "74f100eee47ef5fa9fe4f336c5cb18fb3a5537481e900c75c42e1f8e04b4968c",
+      "sha256": "68b334820a645f97bc96480d984b82101d4af925e4921fbcf17fc64704a5cc16",
       "evidence": "MetroTRK dolphin_trk.c writes InitMetroTRK and InitMetroTRK_BBA as CodeWarrior asm functions (nofralloc): retail 0x8008CEB0..0x8008CFDC saves the register file into gTRKCPUState with stmw r0, clears MSR[EE] with mfmsr/mtmsr/mtsrr1, reloads it with the invalid-form lmw r0 that only the CodeWarrior assembler accepts, switches r1 to _db_stack_addr and tail-branches into TRK_main, with no compiler frames; the target initialisation and exception-vector copy are compiled C in the same TU."
     }
   ],
@@ -611,7 +611,7 @@
     {
       "symbol": "TRKLoadContext",
       "form": "asm-function",
-      "sha256": "8238ee4f89bc10b1c3a3189611bf5552455cba2f4a4a326ce9081a01849f828e",
+      "sha256": "83fe4b8a315abaa91559bc5010b055eedca1b4756600c5eecc088e4d493856ee",
       "evidence": "MetroTRK dolphin_trk_glue.c writes TRKLoadContext as a CodeWarrior asm function (nofralloc): retail 0x8008D224..0x8008D2AC reloads the saved GPRs with lmw, restores CR/LR/CTR/XER with mtcrf/mtlr/mtctr/mtxer, clears MSR[EE|RI] with mfmsr/mtmsr, writes SPRG1-3 and branches to TRKInterruptHandler, with no compiler frame; the UART/EXI glue functions are compiled C in the same TU."
     }
   ],
@@ -631,25 +631,25 @@
     {
       "symbol": "TRK_ppc_memcpy",
       "form": "asm-function",
-      "sha256": "614a9cc21d5faa946b22c067241cec7b471d7c9c36f29b9898616a0fc049ae27",
+      "sha256": "509e68b647a92c5e00f1e2f7e60a174e16a52766052866f5634e21c1f677c49a",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
       "symbol": "TRKInterruptHandler",
       "form": "asm-function",
-      "sha256": "999d0331f403968539aaa44d3c65b1890320013c9a452fa0e0095fff9cafa277",
+      "sha256": "05a359596026ce88de17394ecbddf450765ca9c6883ef919259f780e891dfd5d",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
       "symbol": "TRKExceptionHandler",
       "form": "asm-function",
-      "sha256": "842d18b2e8cda2e4ee7e4a3e6d4ee4f2a8361779f27ffcb57f5b6c57eee310ba",
+      "sha256": "9e2a9f6bfc1f4a9bed1f0edc1044287e81c6db4df59bf603c03ae84f8fe9a85d",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
       "symbol": "TRKSwapAndGo",
       "form": "asm-function",
-      "sha256": "b1231decb93c2eee9d8f7090455ed06d82854d7330fa964ca2f905447f4b3ec5",
+      "sha256": "fce03f9de09a25a0a0a3802d1499d32a3fb9c968d9861ba0fed5ccaf8f482d01",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
@@ -675,7 +675,7 @@
     {
       "symbol": "__start",
       "form": "asm-function",
-      "sha256": "96c9c58d07f3ec0d4b56d2f0c06343d34e37a42f5009b405f7302d4acb25b5cd",
+      "sha256": "191c02f45c156560be10e9c1e89e604332ea3bf848722561d5dae58552efcfb5",
       "evidence": "Weak GX entry at .init 0x80003154..0x800032B0 calls register setup before installing the stack frame, handles loader registers and branches to exit. The body is transcribed from the existing matched GX __start.s; the SDK __start.c in SwareJonge/mkdd 2a9eb75fefd75c649c0488742db931571cbd7812 corroborates original weak CodeWarrior asm form and TU ownership."
     },
     {
@@ -703,7 +703,7 @@
     {
       "symbol": "__cvt_fp2unsigned",
       "form": "asm-function",
-      "sha256": "43cae92b6eefcefc0935578e408764bb84cacd340886ad2461ddfb37553a2481",
+      "sha256": "7b6036e2c9d57af1216ca0dabfbb986c8fa6da00387b7e22e8b2620db9b378f6",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
@@ -733,25 +733,25 @@
     {
       "symbol": "__div2u",
       "form": "asm-function",
-      "sha256": "3155900b998979ca6e7cec0d56d9d0618a2b9d6b0bc29ca19d944b5e13b35e0f",
+      "sha256": "e722acc93d6bcfc34e3a816ac2019579b3ddb0b01e38bfed46bd49caef195575",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
       "symbol": "__div2i",
       "form": "asm-function",
-      "sha256": "7e016f1870f9266238453f12c15286af63cfc183470379adf1aca53992e2221b",
+      "sha256": "f11109ad44972f395688b31d030cbdd453d3a7b4a91cc11b592d152f559cb49e",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
       "symbol": "__mod2u",
       "form": "asm-function",
-      "sha256": "1638dd83b8a6e285adc999ee3a53dfa0c52dd4e278a1ffc751acd4e5a099c993",
+      "sha256": "064498a33fd9d2717eb102ace3cbdce7791c786e7b54527028bb9ce111215194",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
       "symbol": "__mod2i",
       "form": "asm-function",
-      "sha256": "a4a391f207ef484883ff0eafce061a6be1c3983963a1987875278210c4eab8ec",
+      "sha256": "1a04aa07d33f8011437e1ac4bd41ffc21b8acb4e19eff38cf8873acdc7e2ff15",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
@@ -769,19 +769,19 @@
     {
       "symbol": "__shr2i",
       "form": "asm-function",
-      "sha256": "783fc83f26b3d8a8e44d3893d26312144d6137469bbbdff2f010230cd5d4180d",
+      "sha256": "db1b016caf6bb388099c70f8c7fbb72254ebb04e4245775db0fa6f04d7741ed4",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
       "symbol": "__cvt_sll_dbl",
       "form": "asm-function",
-      "sha256": "387670a88af43c0361816892beb97c29396b1ae9f7df28c7f0bf051a1b9bf750",
+      "sha256": "f25d982e271f87b2d325b3b737bb90e4fc2f8dfc8719141caae461cfa505dd43",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
       "symbol": "__cvt_dbl_usll",
       "form": "asm-function",
-      "sha256": "38ba8d1afcf8ba6e17716cfa6fb1eb05eb05c8dbe430aeddf08aef347d189f92",
+      "sha256": "a72384786d5f704f55b4045d3d0fe42187f1d10192915bd243e91697909aefa4",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     }
   ],
@@ -795,289 +795,289 @@
     {
       "symbol": "float_return_values",
       "form": "asm-function",
-      "sha256": "a7e49713b39d4a7e0cf1fb87721055b721d95421b4d657b34e4d2b6d03d2c11c",
+      "sha256": "322497bf3ce5604ac6cbaf8ff1291344426f0a17f98b079b24469639a606071a",
       "evidence": "Assembly by evidence (docs/ASM_POLICY.md section 1). CodeWarrior asm function with entry labels. Shared float returns of the square-root routines: each entry loads the bit pattern of NaN, 0.0f or +inf into f1 through the stack. Entries _return_zero, _return_inf, _sqrt_return_special and _rsqrt_return_special; the two *_return_special entries pick one from cr1 after the caller's mcrfs (bgt: +inf/0, blt: 0/+inf, else NaN). The word after _return_inf (-inf) is never reached. - Four further global entry points. Callers reach them directly. Each one follows an unconditional `b` or `blr`. The routine keeps the dead -inf word. Only assembly does this. Measured 2026-11-12 (x1 probes): MWCC deletes inline-asm code unreachable from the function's own entry (GC/1.2.5n, 1.3.2, 2.6; opt_dead_code, peephole, optimization_level 0), `entry`/`nofralloc` are rejected outside an asm function, and a C function cannot emit a global symbol at an interior offset (an ldscript alias makes `dtk rel make` panic, rel.rs:240). - Source: Super Monkey Ball (same engine) has only an asm version, float_return_values, under `#ifdef __MWERKS__`: https://github.com/camthesaxman/smb-decomp/blob/5cd6ffccf3f8508231c7cd9cce5b722be4465a2b/src/mathutil.c#L75-L96"
     },
     {
       "symbol": "approx_rsqrt",
       "form": "asm-function",
       "sha256": "7322d11ed67b0baf9dee42df133541c9a7ad8e2f13a202fd8f53ebb58867f04c",
-      "evidence": "Assembly by evidence (docs/ASM_POLICY.md section 1). f1 = 1/sqrt(f1) by frsqrte and two Newton steps; f2 = 0.5f. - This frameless leaf changes only f1-f5. - Five frameless routines call it with `bl`: lbl_8006D0B4, lbl_8006D118, lbl_8006D5F0, lbl_8006D6FC and lbl_8006DA50. Across the call, they keep values in f0, f6-f13, r3-r6 and a copy of the link register. The EABI makes these registers volatile. Thus the contract is outside the EABI. - C cannot give this body. MWCC always adds `frsp` after `__frsqrte` when the result is a float. Plain C gives 13 words against the 11 retail words on six compilers (measured 2026-11-13). An inline frsqrte kernel gives 11 words, but it puts temporaries in f0. The callers keep f0 live. - The Super Monkey Ball retail approx_rsqrt ends in `blr; blr`. C never gives two consecutive `blr`. - Source: Super Monkey Ball (same engine) has approx_rsqrt as an asm function: https://github.com/camthesaxman/smb-decomp/blob/5cd6ffccf3f8508231c7cd9cce5b722be4465a2b/src/mathutil.c#L101-L144 Its C version is under `#ifndef __MWERKS__`, so the MWCC build uses the asm."
+      "evidence": "Assembly by evidence (docs/ASM_POLICY.md section 1). f1 = 1/sqrt(f1) by frsqrte and two Newton steps; f2 = 0.5f. - This frameless leaf changes only f1-f5. - Five frameless routines call it with `bl`: mathutil_sqrt, mathutil_rsqrt_and_sqrt, mathutil_vec_set_len, mathutil_vec_cos_between_unchecked and mathutil_mtxA_normalize_axes. Across the call, they keep values in f0, f6-f13, r3-r6 and a copy of the link register. The EABI makes these registers volatile. Thus the contract is outside the EABI. - C cannot give this body. MWCC always adds `frsp` after `__frsqrte` when the result is a float. Plain C gives 13 words against the 11 retail words on six compilers (measured 2026-11-13). An inline frsqrte kernel gives 11 words, but it puts temporaries in f0. The callers keep f0 live. - The Super Monkey Ball retail approx_rsqrt ends in `blr; blr`. C never gives two consecutive `blr`. - Source: Super Monkey Ball (same engine) has approx_rsqrt as an asm function: https://github.com/camthesaxman/smb-decomp/blob/5cd6ffccf3f8508231c7cd9cce5b722be4465a2b/src/mathutil.c#L101-L144 Its C version is under `#ifndef __MWERKS__`, so the MWCC build uses the asm."
     },
     {
-      "symbol": "lbl_8006D0B4",
+      "symbol": "mathutil_sqrt",
       "form": "asm-function",
-      "sha256": "ffa688485984b0c7e97d39912d7310283e500c861bc66868339f8ac3061a82d1",
+      "sha256": "d97a8ab2157c02fe3417872911f180a18633e2eb8c9fa6454f0fe7a41168ead3",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D0E8",
+      "symbol": "mathutil_rsqrt",
       "form": "asm-function",
-      "sha256": "67a6a33cdeff81031dcad074e47bd858ba4b83a586aa1567a1cd8c5bd2da64d0",
+      "sha256": "09d3400bfb84c6d477780100ec008ed7e9c747112c23eac39e923ae0ad99b5d7",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D118",
+      "symbol": "mathutil_rsqrt_and_sqrt",
       "form": "asm-function",
-      "sha256": "f21d4dbdecef934c534397b766fc485daa163a84932ff32827fc555b6d8c018e",
+      "sha256": "e5e70a0359d918dc9ce2e24b98fd2493ed6c69867daf6d7dd12fb48a9ffc683c",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D188",
+      "symbol": "mathutil_sin",
       "form": "asm-function",
-      "sha256": "1976e1b83a597af927cb231ebe0b2ecbee03d197af48077b15b7dcbfa48430b2",
+      "sha256": "6d2147599b87fabd14319c5355d6f338f3031bcdb2a135d3d39cdbeb5489d3f4",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D1B8",
+      "symbol": "mathutil_sin_cos",
       "form": "asm-function",
-      "sha256": "d875958e5ad9d25ca9e0860cd14e6d9f9974df0394791aeafa5c34f0800f5fd7",
+      "sha256": "b95dff9575db010af82c615cee27e240865dfaf741c6bbe311f5c2e8b96eb6e4",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D21C",
+      "symbol": "mathutil_tan",
       "form": "asm-function",
-      "sha256": "b281226e2f16f5f72c92b19a236a4ef01d4deff5a2aac9170c5c9391e0bea37d",
+      "sha256": "06a95d22bd5eaf60ef341c1de8326f897b3fd9f8b8373e650e06dfc3ac528000",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D24C",
+      "symbol": "mathutil_atan2",
       "form": "asm-function",
-      "sha256": "b74385bc425f7dcd566d19eafb1b8d9dbb10ffe8a0512eb22af20a1d7ea2d8d6",
+      "sha256": "61a92b14dadfd66ade330bb3a5d1a3bee6cb941ceb415b432429ac294592061a",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D534",
+      "symbol": "mathutil_vec_cos_between",
       "form": "asm-function",
-      "sha256": "b02ce48cd0c5e0e7ae60b9bb297bd9ab5653b7d45e20cf603d5c8968e354c857",
+      "sha256": "b4f3e9d30253b2729b00041cf0214e947280b3b05a3c57c6fbfe18b3e9de2261",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D5F0",
+      "symbol": "mathutil_vec_set_len",
       "form": "asm-function",
-      "sha256": "aa7929223d575934ff798b1b418538f679eda135e03797c977b64ad6e269918d",
+      "sha256": "9c5204f1200c38fc9dd12432b040038310a0d85d00bf23c5c0b83cbb867658cb",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D668",
+      "symbol": "mathutil_vec_normalize_len",
       "form": "asm-function",
-      "sha256": "e57cfe56d09a807e74ba6d7e45181e96a5e60112de8ade78383ccbfe8110b979",
+      "sha256": "e945353a133b587e2e9f3199a0beeed407570d7c0429dd8b7c34f0e469fd7261",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D6FC",
+      "symbol": "mathutil_vec_cos_between_unchecked",
       "form": "asm-function",
-      "sha256": "cec5f3e04588028ca40fc000ca57f269da8dde4e6f4d8fe25496b42a7c32ed7c",
+      "sha256": "a95023cfc703a0806fbcdc641cacc3bc1d62d5d3e064bb2710d996a078d0bb45",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D758",
+      "symbol": "mathutil_mtxA_from_identity",
       "form": "asm-function",
-      "sha256": "1496981c3f40c552e727da79a07cce47a10cb3fbe482abd7a1ea39fc1ee4884e",
+      "sha256": "856dacf40ab1872bed61740dcef56a7c8f7642b87958e10321ef919331d6a915",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D784",
+      "symbol": "mathutil_mtx_from_identity",
       "form": "asm-function",
-      "sha256": "ec568324dea7ec55bba972b18b1d28895a320bc010c55995c47a422b338074eb",
+      "sha256": "3cf7c4eb687ab56e435fc4352ebd8e545d43548c1563399681f8fd1aa6cd26d9",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D7B0",
+      "symbol": "mathutil_mtxA_set_3x3_identity",
       "form": "asm-function",
-      "sha256": "212caa2616bce7f028b892482d83154d3c47df99ff4adcb18d3613f6220c09fb",
+      "sha256": "edc1b5a06d542ad02d03bd8ee9cd5152c348ed9c86ddb39d5ee4512fe5826909",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D7DC",
+      "symbol": "mathutil_mtxA_from_translate",
       "form": "asm-function",
-      "sha256": "33c8f7a9f82a589a6d0b0e5dc660069c91fa244d3e795d7d2385a148ad27a293",
+      "sha256": "34ec3db22ba1e2d60d37cf1599765432b313d8a098ab15d7f22409fe79848089",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8006D830",
+      "symbol": "mathutil_mtxA_from_scale",
       "form": "asm-function",
-      "sha256": "76deea4e212d6137f5281142643cf6d212b3a32170185ca8cc6bea5422e5b0ff",
+      "sha256": "c28f40e1377a53b89289638b86caf3af66855bcf2f700add690f68c723f5e4f1",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D890",
+      "symbol": "mathutil_mtxA_from_rotate_x",
       "form": "asm-function",
-      "sha256": "f7f0c44c886c2206b345cb70b6cb44bd6e39d8dcd7dfe5cb361d44a7c90e3932",
+      "sha256": "82d3e15a39aa7f6f0eb9e0b59c843a3873246055710afb7886b61449b9a595fc",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D8D8",
+      "symbol": "mathutil_mtxA_from_rotate_y",
       "form": "asm-function",
-      "sha256": "5ed0312c637e64624162fdced97001275b3143e3a9780b25b3cb08daa5cfbecd",
+      "sha256": "02c2c058793dabf268ffc0d239a745a8d7b88a3458e76a0d0e37206ee6523a71",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D91C",
+      "symbol": "mathutil_mtxA_from_rotate_z",
       "form": "asm-function",
-      "sha256": "3b510f798b453994c2460fd4f961517c61af54af9167be93a5b40d413081b05a",
+      "sha256": "370dcacc55f9cd1554d75969caa182bc45f48313d32510ae17ddee802a90286d",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D95C",
+      "symbol": "mathutil_mtxA_set_3x3_rotate_y",
       "form": "asm-function",
-      "sha256": "e911def3f200257fd63313dab8eaa80fca9e319644a84380376663ff9c0026f3",
+      "sha256": "416de9f7f16da8858acc862498212b0464e8eaf9f01cd19a1ec5a50988d66548",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D998",
+      "symbol": "mathutil_mtxA_set_3x3_rotate_z",
       "form": "asm-function",
-      "sha256": "ee4f77d31ac26a18e3cd5c035615e9c1561bb84c4ffb09a89f884162c6a17c0f",
+      "sha256": "db1987b8c8bd4f733831f83066cbd413df775d99daca86b8085589e5e6bd496e",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006D9D8",
+      "symbol": "mathutil_mtxA_from_mtxB_translate",
       "form": "asm-function",
-      "sha256": "f495330663b095d1883a5c240184b5eeb242dd10959b502305eb5cb1fb855671",
+      "sha256": "178b8b996a5548055e1207a33da65694c70976970f4a1e1ed89c297f31df89ee",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DA50",
+      "symbol": "mathutil_mtxA_normalize_axes",
       "form": "asm-function",
-      "sha256": "3745fb2a5904c21ffbfb05f888221504203603a837071009fb30589ed96d6619",
+      "sha256": "1a8793803e4fffc1d43d3ff57f993792da167aaf11c6bc26313ddfd038d71a15",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DAEC",
+      "symbol": "mathutil_mtxA_push",
       "form": "asm-function",
-      "sha256": "941db8a67296896dbc76e59aa908e44ad60b3f8731516dca0e4bbdfb32989e39",
+      "sha256": "04d9c5638263c0b10db918fe9e067a4d53f12dabdc55b2f574ec45215dfffde6",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DB30",
+      "symbol": "mathutil_mtxA_pop",
       "form": "asm-function",
-      "sha256": "374dca9685a49cd235f7148121fb444635fc071ab72e5f006cb501d8d5420741",
+      "sha256": "48d5c216bcc083d07f82e24bdd4440eef87918e40c673050732f20f7b5731515",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DB74",
+      "symbol": "mathutil_mtxA_to_mtx",
       "form": "asm-function",
-      "sha256": "de6f0b4e2c1f9e78a4e59fa1e4d6d235237c843a89576743e4dd74b052b987f8",
+      "sha256": "cde71a891a51b74587b82b7a52ff995366e4880fe094e7b7721a201d05ecbb91",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DBAC",
+      "symbol": "mathutil_mtxA_from_mtx",
       "form": "asm-function",
-      "sha256": "a610392e7963f6cc6f950d38178e87017ecd82cc5f84a8fd5951719b0935e2c4",
+      "sha256": "b7b6ebc883b49c4656443fbfbe6f6dc4e420ca4a62d401504707d1b849496168",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DBE4",
+      "symbol": "mathutil_mtxA_peek",
       "form": "asm-function",
-      "sha256": "75b153e49aab88c51ee72ff37ed611b00b3a6b6fb71db29fe2e47c552ac0b5c6",
+      "sha256": "12a2a41bec6d303e46f15cf442fef7c70fb249fb766701875f77117d85e8d367",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DC20",
+      "symbol": "mathutil_mtx_stack_drop",
       "form": "asm-function",
-      "sha256": "d50fc90d11793d66239489c2d29c6de69121ac445784b918091e76ed1029622c",
+      "sha256": "6635cd5e018fbf1687f38dcb23910646f04adc618ead82f80a3592f861eadeac",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DC34",
+      "symbol": "mathutil_mtxA_get_3x3",
       "form": "asm-function",
-      "sha256": "d257b86f015b7913f4baad5c43660baf2e5af31779d7c238b433403a98a41fdc",
+      "sha256": "4904a1cc822da52fe3d3c46545e4d829719370e1a8a2bff6056b10836e2f574c",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DC6C",
+      "symbol": "mathutil_mtxA_set_3x3",
       "form": "asm-function",
-      "sha256": "4c01e1d1b36a892f3d148365ade6bf902f7053d969246dcd5c9986621ec1e773",
+      "sha256": "f2eb011d2c7353dfeb733460bda385b32ffddef75c8b8a38d20fd4acd745ecef",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DCA4",
+      "symbol": "mathutil_mtxA_from_mtxB",
       "form": "asm-function",
-      "sha256": "08f89530232ec8f06faaa94c40c879393a280ff6e801e297ac5ca7e4d45bc182",
+      "sha256": "72158c3ed86bcaecb6a3c27f2d216273022ae2e10b8a6a9ae3dbf4831d1d39d0",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DCDC",
+      "symbol": "mathutil_mtxA_to_mtxB",
       "form": "asm-function",
-      "sha256": "9a1bb5d5ec6faf621f154ac2b3d2bd8cfb20d76125dde3cd2a18ebb253ac915c",
+      "sha256": "7d5cdf9610acecdc47e753855a40e3bc1a55737e57ee96731487713767b5d166",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DD14",
+      "symbol": "mathutil_mtx_copy",
       "form": "asm-function",
-      "sha256": "01aec701df975bbf80354c281b2d81b542bfa77e405bad14d4af2a74a9f6bf21",
+      "sha256": "b1464ce09e683e85257b2e31a1cc0d4ff3bd4b6b4313bb8340374cd158dbfd47",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DD48",
+      "symbol": "mathutil_mtx_copy_3x3",
       "form": "asm-function",
-      "sha256": "39295b673f0ca274339a963883044483f2d0e70bcc269ac1317bd6e1a9d3972c",
+      "sha256": "798d8f5c57c1b15c0f3e3b36956dec2360519d6c7f6b7fcdf13b830670c103bd",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DD7C",
+      "symbol": "mathutil_mtxA_invert",
       "form": "asm-function",
-      "sha256": "857e0946abc1a0005224cda708a2b1fbdb0f5d629504f67ba8a782996927a5c1",
+      "sha256": "ffaa9a2a6e152779b6c754dca9b9693497f9b836c1035870b0eca70fbf1e7ca6",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DF44",
+      "symbol": "mathutil_mtxA_rigid_invert",
       "form": "asm-function",
-      "sha256": "998a05d13e0c24a6e221ec6a16e33495db32dd50e3438bff9538425e8434b593",
+      "sha256": "3a4a497266f701590a4261a3c352bf9164e9399e0c36891b15fca136d7190d99",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006DFC4",
+      "symbol": "mathutil_mtxA_mult_right",
       "form": "asm-function",
-      "sha256": "89439b355a85966f4b6e54e1a1e856e614cb560dbb5f089d1826afc253ab2cd1",
+      "sha256": "ecf3e1f4a5cdd4cf32112a9009190d45d6d51aa83fb443a7359f8055612920bc",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006E0A4",
+      "symbol": "mathutil_mtxA_translate",
       "form": "asm-function",
-      "sha256": "35a5699b750c04157ea6a737853a4b6fb9c2237471de17c9457768b5ed2b616a",
+      "sha256": "ed8d24c7976e713050e01f51eb70e0a7207c48dab1a139efc160393ff5ca0fc2",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006E13C",
+      "symbol": "mathutil_mtxA_scale",
       "form": "asm-function",
-      "sha256": "a49ce1f9d86579eb049c18a991cc3e17339120050de7436bbc472b4c4b87fc1d",
+      "sha256": "8578569df20fca872219dd923ccef10c289afc83cc5b22fd53d755856022ba22",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "lbl_8006E1B0",
+      "symbol": "mathutil_mtxA_tf_point",
       "form": "asm-function",
-      "sha256": "c4183c3563fcc6d0aba9819b6e2706519c0334de6aa55e3775ac584ab6e4904e",
+      "sha256": "5c7ccc595172d83c683b9b0eab0c508445183b8ec9f03539082721df9af89c3a",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8006E250",
+      "symbol": "mathutil_mtxA_rigid_inv_tf_point",
       "form": "asm-function",
-      "sha256": "f14208721f10d4eba689187b5dbc9a2ad2488a662b2eb8f86c46e22a83d73ebc",
+      "sha256": "bb4e092c760ed7691cac31d93a97fcaa45f046a04cc091585fff64f298f65db3",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
       "symbol": "mathutil_mtxA_rotate_x",
       "form": "asm-function",
-      "sha256": "09a188e8f2c37c716229e4b5421654dc38de45e5ba4983e6090c42adc5769010",
+      "sha256": "ecf3e47f8611546670ff6e64f163a0baa6d8ba7c0d622cd7420cbdb2e5bc7a48",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
       "symbol": "mathutil_mtxA_rotate_y",
       "form": "asm-function",
-      "sha256": "955a12025ca1ff8d4c0d1674adcdf4f609127d5022f6d3faf1fd95838d7f7994",
+      "sha256": "07cc68c09153192de736c8cb79246edc020d01ada7b1db792fbfd79bd5ba953d",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
       "symbol": "mathutil_mtxA_rotate_z",
       "form": "asm-function",
-      "sha256": "b076f5be14acde94509128088370e7c6ab057364676131a1d42f5edcc6feea66",
+      "sha256": "11b24fe7f355dde05a9a570fff2a37c5d7c6cf55696dd98b7f412c8a73478103",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
       "symbol": "mathutil_mtxA_from_quat",
       "form": "asm-function",
-      "sha256": "1c0643b86c977c11c677887761e418fd3ea475fe39af7dced24aa89b660d03f9",
+      "sha256": "03ac9c3ffa66a5cfda61ee9dad0e9c24f515083fe57bd3fc82f9b26aa4118570",
       "evidence": "Assembly by evidence (docs/ASM_POLICY.md section 1). mtxA = rotation matrix of the unit quaternion q (x, y, z, w at 0, 4, 8, 12). The translation column is 0. mtxA is the engine's locked-cache matrix at 0xE0000000. The routine is a leaf with no frame. It has no asm-only instruction. The evidence is its structure, its registers and the SMB1 twin. - Duplicated products: the routine calculates each product two times, in a fused pair. y*2z, x*2z and x*2y each occur in one fmsubs and one fmadds with the same operands. x*x, y*y and z*z each occur in one fmuls and one fmadds. - Natural C at -O4 merges the duplicates (common subexpressions). It gives fmuls and then fsubs/fadds: 45 words against the 42 retail words, with 43 words different. This result is the same under GC/1.3.2 and GC/1.2.5n (measured 2026-11-13). - The 42-word shape comes from C only with optimizer pragmas off: opt_common_subs, and also opt_propagation and scheduling. These pragmas are compiler-diff devices. With one, two or three of these pragmas, 39-40 of the 42 words still differ. - Constants: the routine makes 0 and 2 from the locked-cache 1.0f at +0x19C (fsubs f4, f5, f5; fadds f6, f5, f5). It does not load them as literals. - Registers: x, y, z and w stay in f0-f3 in order. The six off-diagonal results go to f9-f13 and f2. The routine stores each result immediately. For this order, at the f10 result only x, 2y, 2z, w*2y and w*2z are live. MWCC takes the lowest free register, so it does not pick f10-f13. When C calculates all six results before the stores, MWCC gives f7, f0, f2, f4, f6, f1. - Source: Super Monkey Ball (same engine) has mathutil_mtxA_from_quat as a nofralloc asm function with the same instruction shape: https://github.com/camthesaxman/smb-decomp/blob/5cd6ffccf3f8508231c7cd9cce5b722be4465a2b/src/mathutil.c#L2328-L2407 Its C version is under `#ifdef C_ONLY`. Only the GCC build sets C_ONLY (Makefile L54), so the matching build uses the asm."
     },
     {
@@ -1087,162 +1087,162 @@
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "func_80008378",
+      "symbol": "mathutil_quat_scale_by_len_sq",
       "form": "asm-function",
-      "sha256": "12ad6585a65bbf3f5896faeee7996503ce39231bb3e9f38362c4a8fb7ab1a754",
+      "sha256": "66f57a1b7d56d0f79b51e14eba3fa8fd112eaa4f1f61791b22ecb163367fb8db",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     }
   ],
   "src/dol/av/mathutil_vec.c": [
     {
-      "symbol": "fn_8006FC1C",
+      "symbol": "mathutil_str_equal",
       "form": "asm-function",
-      "sha256": "908f3598b226e50657a83a9bfa6a88595b922f411c0110150dbf7c5f96c0a6e7",
+      "sha256": "31fe35c518733dcfa599c0a11b72bb7130ff196ae038f2113548a9c4999bcb54",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8006FC5C",
+      "symbol": "mathutil_strn_equal",
       "form": "asm-function",
-      "sha256": "8a24d65851e35d626ca69e22eabcd3c6ec7f61e017e359b36e5effc0858e6e9d",
+      "sha256": "bfccc7319a8f404e506f77d0a852e9a0091e74062f656bdf57f3011917c3a844",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     }
   ],
   "src/rel/main_rel/background_b.c": [
     {
-      "symbol": "eval_background_curve_cached",
+      "symbol": "bg_curve_eval_key_cursor",
       "form": "asm-function",
-      "sha256": "cea4b17d58279ae919a50b861de51e949e550e9c2aa36f1d93529603cc38a0b9",
-      "evidence": "Evidenced original assembly (docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly): the cached keyframe curve evaluator uses six bCC+ static branch hints, two self-XOR register zeroes, direct locked-cache 0xE000019C constant loads through the clobbered parameter r6 and a dead duplicate branch, none of which MWCC emits; written as a CodeWarrior asm function in background_b.c beside its C wrapper eval_background_curve (the TU split out of the draft map's background.c)."
+      "sha256": "4616db3e8bd08194bdd3168ee6c45349553c373b6e4d7b805e86dc1c5d13b0c6",
+      "evidence": "Evidenced original assembly (docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly): the cached keyframe curve evaluator uses six bCC+ static branch hints, two self-XOR register zeroes, direct locked-cache 0xE000019C constant loads through the clobbered parameter r6 and a dead duplicate branch, none of which MWCC emits; written as a CodeWarrior asm function in background_b.c beside its C wrapper bg_curve_eval_key (the TU split out of the draft map's background.c)."
     }
   ],
   "src/dol/av/gxutil.c": [
     {
-      "symbol": "u_gxutil_upload_some_mtx",
+      "symbol": "gxutil_load_pos_nrm_mtx",
       "form": "asm-function",
-      "sha256": "96a73b8cba98a694da5128b628416176b12915d922dceadd055e835477e6c028",
+      "sha256": "041c592dd852e35541d8f80209646373e6b6055bbeb5ac19518c2458b0fcf4d4",
       "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     },
     {
-      "symbol": "fn_80072558",
+      "symbol": "gxutil_load_pos_nrm_mtxA",
       "form": "asm-function",
-      "sha256": "3f4f6425e7fc419cdfeb7f5c821ca482d2b369277bf429eaf63941b215358c2f",
+      "sha256": "f79abab986ba99da718be3cf8db6e9074eb4cae3a8aa4f7c2a4c5b64eb0094f0",
       "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     }
   ],
   "src/dol/av/avdisp.c": [
     {
-      "symbol": "fn_80078344",
+      "symbol": "av_disp_call_display_list",
       "form": "asm-function",
-      "sha256": "73e4c96b6fcd82f6aa93eae2113a66319c24c6380a4633505820be5fffad26d9",
+      "sha256": "92b13aa21db3d6a3682b9b8e67cfcce5b0deea6219e30366ce191f9d22eeed7b",
       "evidence": "Retail 0x80078344..0x8007835C is a frameless leaf that writes the GX CALL_DL command (0x40) and the list address/size to the write-gather FIFO: li r6,0x40; lis r7,0xCC00; ori r7,r7,0x8000; stb/stw/stw through r7. MWCC probes (GC/1.3.2 and GC/2.5, -O4,p and optimization_level 0; GXWGFifo union, volatile pointer, constant locals, register locals) always emit r0/r5 with a lis 0xCC01 high-adjusted displacement, or a stack frame with r30/r31 at level 0; the scratch r6/r7 register contract and lis/ori address composition only appear from asm or from C with three dummy K&R register parameters at level 0 (the former compiler-diff device). Callers treat it as a non-inlined call (no dont_inline needed)."
     },
     {
-      "symbol": "fn_80078538",
+      "symbol": "av_disp_skin_vertices",
       "form": "asm-function",
-      "sha256": "5a87b4fe34984b458a8a11a5f918506469c2b90cbd4b88b1b1be849970c4978e",
+      "sha256": "ef67eb6be1ca581f05dcb17e2af9c6a4df425f097798f902a014ba6343fa2afd",
       "evidence": "Retail 0x80078538..0x800786B0: locked-cache skinning loop driving DMA_U/DMA_L (SPR 922/923) and HID2 (SPR 920) with mtspr/mfspr, dcbt, paired singles and mcrf between condition registers, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
-      "symbol": "fn_80078884",
+      "symbol": "av_disp_draw_strips_offset32",
       "form": "asm-function",
-      "sha256": "3d03e5c2792b990fc83ee502eeca95a6117fab11d34cd531de84f78a8cd1f969",
+      "sha256": "2f61530d0780a03d4c95b9c30c575d5e4cec1094cb62a42e6f351673cbac8513",
       "evidence": "Retail 0x80078884..0x80078944: display-list vertex writer; dcbt prefetch, psq_l/psq_st FIFO bursts, mcrf to cr1/cr5-cr7 and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
-      "symbol": "fn_80078944",
+      "symbol": "av_disp_draw_strips_offset16",
       "form": "asm-function",
-      "sha256": "89ad131626baf82a762c82e7f38492aab1c0443d1bd7512c3eefe5525d193959",
+      "sha256": "f2d998d4fe37292f6d6f411dab9163423ea3042e2de6a1393e486b351d721905",
       "evidence": "Retail 0x80078944..0x800789D8: 16-bit-index variant of the vertex writer with lhzu list walk, lis/ori FIFO base and static branch hints, no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
     },
     {
-      "symbol": "func_8008D6BC",
+      "symbol": "av_disp_write_bp_reg",
       "form": "asm-function",
-      "sha256": "7297d9e76dbef271859788d108413159c2e3f846bc07bad2cc63db434983dfae",
-      "evidence": "Retail func_8008D6BC is a frameless leaf writing the GX LOAD_BP_REG command (0x61) and r3 to the write-gather FIFO: lis r5,0xCC00; li r4,0x61; ori r5,r5,0x8000; stb r4,0(r5); stw r3,0(r5); blr, returning its argument. Same MWCC probe result as fn_80078344: natural C at -O4,p or level 0 gives lis 0xCC01 with a displacement and r0, never the lis/ori composition with argument-register scratch; the former C needed dummy K&R register parameters at optimization level 0."
+      "sha256": "669d0c2191ee41d8a651fa4a200d57f6abb90d8e1f8cbb604eeac0620f502be0",
+      "evidence": "Retail av_disp_write_bp_reg is a frameless leaf writing the GX LOAD_BP_REG command (0x61) and r3 to the write-gather FIFO: lis r5,0xCC00; li r4,0x61; ori r5,r5,0x8000; stb r4,0(r5); stw r3,0(r5); blr, returning its argument. Same MWCC probe result as av_disp_call_display_list: natural C at -O4,p or level 0 gives lis 0xCC01 with a displacement and r0, never the lis/ori composition with argument-register scratch; the former C needed dummy K&R register parameters at optimization level 0."
     }
   ],
   "src/dol/av/boot_picture.c": [
     {
-      "symbol": "fn_80005E0C",
+      "symbol": "boot_picture_busy_wait",
       "form": "asm-function",
-      "sha256": "dbab610b01c8f2c9acc301c4acd316900e487c2c30f2b08c967a83255c0a2837",
-      "evidence": "The engine boot code (game_main.c) writes fn_80005E0C as a CodeWarrior asm function (nofralloc): retail 0x80005E0C..0x80005EDC is a counted timing loop that reads IBAT0U with mfibatu and clears paired singles with ps_sub around stores to a small-data buffer addressed through its uncached mirror (addis 0x4000), instructions MWCC never emits from C, with no compiler frame."
+      "sha256": "f65b2d048ba28f3ac703aa08bd55c17c69375154de230dcd35be136bda18c64c",
+      "evidence": "The engine boot code (game_main.c) writes boot_picture_busy_wait as a CodeWarrior asm function (nofralloc): retail 0x80005E0C..0x80005EDC is a counted timing loop that reads IBAT0U with mfibatu and clears paired singles with ps_sub around stores to a small-data buffer addressed through its uncached mirror (addis 0x4000), instructions MWCC never emits from C, with no compiler frame."
     }
   ],
   "src/rel/movie_module/dct_fsri.c": [
     {
-      "symbol": "fn_12_52E8",
+      "symbol": "DCT_FsriSetGqr",
       "form": "asm-function",
-      "sha256": "0ff2531e53d9391b04fade83d9f3333ec523f233d4f43e74f4c8cd2e3176351a",
+      "sha256": "fed6783256445b3057539d98a5212c16d81430a8d178c1d57cbbe4212735d0c4",
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
     }
   ],
   "src/rel/movie_module/uty_ppc.c": [
     {
-      "symbol": "fn_12_33664",
+      "symbol": "UTY_RestoreGqr",
       "form": "asm-function",
-      "sha256": "37277a853a51eda040354901049a9003e8b29e7e34ba14aac64c46e2c59a8280",
+      "sha256": "8dd41ca1ea75640e2ec587329d0baf7fce74ffb3c46ec45ad237406cc0a24694",
       "evidence": "Retail movie_module 0x33664..0x33698: frameless GQR2..GQR7 restore in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
     },
     {
-      "symbol": "fn_12_33698",
+      "symbol": "UTY_SaveGqr",
       "form": "asm-function",
-      "sha256": "714afb8dc5e3a7220981f86a4c6258fe8c4ed8fa0d0b3c746e26dc4cfb14221c",
+      "sha256": "79ac31485b8e6754eb867f171c5c18ceef7354dcab4d37af047e0e5a3b78d04b",
       "evidence": "Retail movie_module 0x33698..0x336CC: frameless GQR2..GQR7 save in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
     }
   ],
   "src/rel/movie_module/mpv_umc.c": [
     {
-      "symbol": "fn_12_12564",
+      "symbol": "MPVUMC_SetGqr",
       "form": "asm-function",
-      "sha256": "058ec057249fdd461494f11a9f89f977866c11720b7f1838d88da20877c4e1c1",
-      "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between MPVUMC_ReconstructSkipped and MPVUMC_Noop; the 40 bytes are unchanged."
+      "sha256": "282f0b5590437e04db5a7d1c51cc35fb608a7ac0f9c8b0b243fd212194d99323",
+      "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between MPVUMC_ReconstructIntra and MPVUMC_Noop; the 40 bytes are unchanged."
     }
   ],
   "src/dol/thp/THPBits.c": [
     {
-      "symbol": "fn_8003D42C",
+      "symbol": "JpegDecReadBit",
       "form": "asm-function",
-      "sha256": "892d27a1a76ebfe01a801f41d86b7531cd132944328f5cc2daa56698fbfb8d67",
+      "sha256": "fb68114770ee069c2ebd005c7f92720734a658942de55d2f22cbcc19190e230a",
       "evidence": "Retail 0x8003D42C, THP bit reader: no MWCC frame, result built in r5 and copied to r3 at the single exit, a jump into the middle of the marker-skipping loop, and cursor steps (-1, +3, +2) around fixed lbz 1(r4)/lbz 2(r4) offsets that MWCC's propagation and peephole fold or reorder when the same shape is written in C (9 and 2 differing rows, previously hidden by two optimizer pragmas). GC/1.2.5n stops with an internal compiler error (LoopDetection.c) on the C shape at -O3 and -O4, which fits a routine kept apart at a lower level. Same family as the asm leaves and blocks of THPDec.c. Circumstantial; owner accepted the asm form on 2026-12-14."
     }
   ],
   "src/dol/thp/THPDec.c": [
     {
-      "symbol": "fn_8003AB08",
+      "symbol": "JpegDecDecodeMcuRowLinear",
       "form": "inline-block",
-      "sha256": "39d9b2f0ea5322627725c19ffa87b7198eccc55f579f4c6fc3fe9a798009bd9d",
+      "sha256": "15eeb6151df7c7d0ece8067af42bc81e53a19018307033fd9cbcde8fa240a1c7",
       "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
     },
     {
-      "symbol": "fn_8003AB08",
+      "symbol": "JpegDecDecodeMcuRowLinear",
       "form": "inline-block",
       "sha256": "5a9b380c199c45a4bc1e1ac127bdf6bb97dda6f5056ca43e3b8ccd35b0e8f02a",
       "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
     },
     {
-      "symbol": "fn_8003B010",
+      "symbol": "JpegDecDecodeMcuRowTiled",
       "form": "inline-block",
-      "sha256": "90e47be36789325145a404154a14293063c4864f8b2cf69f354f7d3413720a31",
-      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as fn_8003AB08. Reproduces retail word for word."
+      "sha256": "d2163a7aab2922310259b316e1295bf3abcf99934ac31f359ef93b124fc23410",
+      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as JpegDecDecodeMcuRowLinear. Reproduces retail word for word."
     },
     {
-      "symbol": "fn_8003B010",
+      "symbol": "JpegDecDecodeMcuRowTiled",
       "form": "inline-block",
-      "sha256": "1b5125d7d43330ed11f2651886f0d0d518407a648ebb0f82a257273295426ada",
-      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as fn_8003AB08. Reproduces retail word for word."
+      "sha256": "a54b00f249ea71dca6f3f598ac18368ab6d4a29d50835fafba021860c0b94cb3",
+      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as JpegDecDecodeMcuRowLinear. Reproduces retail word for word."
     },
     {
-      "symbol": "fn_8003BCE4",
+      "symbol": "JpegDecConvTileRow422ToRGBA8",
       "form": "asm-function",
-      "sha256": "b22e560a197ef06825d2f9f11a28937f4df4f1a6aa7ada4ca85874880cb1fb98",
+      "sha256": "d9df5acf8b869942654acf21e05322c4207eb3b02c014b6ae51b4c25ae6aa122",
       "evidence": "Retail 0x8003BCE4..0x8003BD78, frameless YCbCr-to-RGB leaf: psq_l with GQR2 quantisation, ps_sub/ps_madd and paired-single stores over r3..r7 with no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps). It is the last code of the TU, so the GC/1.2.5n peephole leak reaches no C."
     },
     {
-      "symbol": "fn_8003BD78",
+      "symbol": "JpegDecConvTileRow444ToRGBA8",
       "form": "asm-function",
-      "sha256": "5a16839bbd68f04778689e7aa4d4921dd030d9f37a6beffb4cf5b72161e3d6a4",
-      "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of fn_8003BCE4 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
+      "sha256": "17e8da85379336cfc8f96821aeda3d3e4adc6a092abd849b62d4d065d7fa2663",
+      "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of JpegDecConvTileRow422ToRGBA8 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
     }
   ],
   "src/dol/trk/flush_cache.c": [
@@ -1263,15 +1263,15 @@
   ],
   "src/rel/movie_module/cftyp422_ppc.c": [
     {
-      "symbol": "fn_12_3CB74",
+      "symbol": "CFT_Ycc420plnToArgb8888Tbl",
       "form": "asm-function",
-      "sha256": "050b54af9cf98048ff0b5a4b712b75ea3f0f819549b8f3539b56909a5efc777d",
+      "sha256": "f7d4052a8f56e3774857677ce2241c66761a53959e72b85532f512caa2e4f086",
       "evidence": "Retail 0x3CB74..0x3D144, caller-provided conversion table. GQR4 programming, dcbz, paired merges and quantized psq_st tile writes. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
     },
     {
-      "symbol": "fn_12_3D144",
+      "symbol": "CFT_Ycc420plnToArgb8888",
       "form": "asm-function",
-      "sha256": "9bf1f66056fe70d41ec0a0bad5e42ae09c817d1c7e4f07fa293e4e09c816af18",
+      "sha256": "73203ea1cd5e5e1371950cdeb6b049416585eb9664347e2f4d4f3f0ef4ff3b20",
       "evidence": "Retail 0x3D144..0x3D624, static conversion tables. GQR4 programming, dcbz and quantized paired stores. Alpha relocates to the native 255.0f literal at .rodata+0x58. Retained mixed routine from the verified standalone object. The frame and outer C control flow remain mixed-review, see docs/findings/gfze01-assembly-origin-audit.md#movie-middleware."
     }
   ],

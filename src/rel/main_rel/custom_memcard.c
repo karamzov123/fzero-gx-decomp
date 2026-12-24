@@ -9,50 +9,50 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/task_manager.h"
 
-extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
-extern u8 fn_1_B7C00(void);
-extern s32 fn_1_B7C5C(void);
-extern s32 fn_1_B7CD4(void);
-extern s32 fn_1_B7E98(s32);
-extern void fn_1_C2454(void);
-extern s32 fn_1_C24A4(void);
+extern void memcard_start_request(u8, u8, MemcardRequest *);
+extern u8 memcard_get_busy_slots(void);
+extern s32 memcard_get_result(void);
+extern s32 memcard_has_succeeded(void);
+extern s32 memcard_is_card_inserted(s32);
+extern void memcard_init_game_save(void);
+extern s32 memcard_update_game_save(void);
 
 typedef struct {
     u8 pad_00[0x24];
-    u32 unk_24;
-    u32 unk_28;
-    void *unk_2C;
+    u32 size;
+    u32 time;
+    void *info;
 } MemcardEntry;
 
 
 typedef struct {
-    void *unk_0;
+    void *buffer;
     u8 pad_4[0x40];
 } CustomMemcardAsync;
 
 void CustomMemcardMain(void);
 void CustomMemcardDisp(void);
-void fn_1_1310FC(void);
-void fn_1_131154(void);
-void fn_1_131194(void);
-void fn_1_1312F0(void);
-void fn_1_131390(void);
-void fn_1_1314A4(void);
-void fn_1_131558(void);
-void fn_1_131620(void);
+void custom_memcard_game_init(void);
+void custom_memcard_game_process(void);
+void custom_memcard_save_init(void);
+void custom_memcard_save_process(void);
+void custom_memcard_load_init(void);
+void custom_memcard_load_process(void);
+void custom_memcard_list_load_init(void);
+void custom_memcard_list_load_process(void);
 
-void (*lbl_1_data_40D50[8])(void) __attribute__((aligned(8))) = {
-    fn_1_1310FC,
-    fn_1_131154,
-    fn_1_131194,
-    fn_1_1312F0,
-    fn_1_131390,
-    fn_1_1314A4,
-    fn_1_131558,
-    fn_1_131620,
+void (*custom_memcard_state_funcs[8])(void) __attribute__((aligned(8))) = {
+    custom_memcard_game_init,
+    custom_memcard_game_process,
+    custom_memcard_save_init,
+    custom_memcard_save_process,
+    custom_memcard_load_init,
+    custom_memcard_load_process,
+    custom_memcard_list_load_init,
+    custom_memcard_list_load_process,
 };
 
-const char *lbl_1_data_40E5C[8] = {
+const char *custom_memcard_state_names[8] = {
     "CUSTOM_MEMCARD_GAME_INIT",
     "CUSTOM_MEMCARD_GAME_PROCESS",
     "CUSTOM_MEMCARD_SAVE_INIT",
@@ -63,50 +63,50 @@ const char *lbl_1_data_40E5C[8] = {
     "CUSTOM_MEMCARD_LIST_LOAD_PROCESS",
 };
 
-s32 lbl_1_bss_8CA40 __attribute__((aligned(32)));
-s32 lbl_1_bss_8CA44;
-s32 s_cm_slot;
-void *s_cm_save_ptr;
-void *s_cm_load_ptr;
-void **s_cm_list_ptr;
-void *s_cm_work_buf;
-TaskManager *s_cm_main_group;
-TaskManager *s_cm_disp_group;
-u32 s_cm_main_task;
-u32 s_cm_disp_task;
-u32 lbl_1_bss_8CA6C;
+s32 custom_memcard_state __attribute__((aligned(32)));
+s32 custom_memcard_next_state;
+s32 custom_memcard_slot;
+void *custom_memcard_save_data;
+void *custom_memcard_load_data;
+void **custom_memcard_list_data;
+void *custom_memcard_work_buffer;
+TaskManager *custom_memcard_main_event_manager;
+TaskManager *custom_memcard_disp_event_manager;
+u32 custom_memcard_main_event_id;
+u32 custom_memcard_disp_event_id;
+u32 custom_memcard_last_slot;
 u8 s_cm_flag_30;
-char s_cm_date_str[0x10C];
-MemcardEntry s_cm_entries[128];
-u8 lbl_1_bss_8E380;
-CustomMemcardAsync lbl_1_bss_8E384;
+char custom_memcard_comment[0x10C];
+MemcardEntry custom_memcard_entries[128];
+u8 custom_memcard_garage_loading;
+CustomMemcardAsync custom_memcard_garage_buffer;
 
-void fn_1_130EE8(TaskManager *arg0, TaskManager *arg1) {
-    lbl_1_bss_8CA40 = -1;
-    lbl_1_bss_8CA44 = -1;
-    s_cm_slot = -1;
-    s_cm_save_ptr = 0;
-    s_cm_load_ptr = 0;
-    s_cm_list_ptr = 0;
-    s_cm_work_buf = 0;
-    s_cm_main_group = arg0;
-    s_cm_disp_group = arg1;
-    fn_1_435C(arg0);
-    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
-    fn_1_435C(arg1);
-    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (TaskCallback)CustomMemcardDisp, 0, 8);
+void custom_memcard_init(TaskManager *main_manager, TaskManager *disp_manager) {
+    custom_memcard_state = -1;
+    custom_memcard_next_state = -1;
+    custom_memcard_slot = -1;
+    custom_memcard_save_data = 0;
+    custom_memcard_load_data = 0;
+    custom_memcard_list_data = 0;
+    custom_memcard_work_buffer = 0;
+    custom_memcard_main_event_manager = main_manager;
+    custom_memcard_disp_event_manager = disp_manager;
+    event_set_manager(main_manager);
+    custom_memcard_main_event_id = event_set("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
+    event_set_manager(disp_manager);
+    custom_memcard_disp_event_id = event_set("CustomMemcardDisp", (TaskCallback)CustomMemcardDisp, 0, 8);
 }
 
 void CustomMemcardMain(void) {
-    if (lbl_1_bss_8CA44 >= 0) {
-        s32 pending_operation = lbl_1_bss_8CA44;
-        lbl_1_bss_8CA44 = -1;
-        lbl_1_bss_8CA40 = pending_operation;
+    if (custom_memcard_next_state >= 0) {
+        s32 state = custom_memcard_next_state;
+        custom_memcard_next_state = -1;
+        custom_memcard_state = state;
     }
     {
-        s32 operation = lbl_1_bss_8CA40;
-        if (operation >= 0) {
-            lbl_1_data_40D50[operation]();
+        s32 state = custom_memcard_state;
+        if (state >= 0) {
+            custom_memcard_state_funcs[state]();
         }
     }
 }
@@ -114,282 +114,282 @@ void CustomMemcardMain(void) {
 void CustomMemcardDisp(void) {
 }
 
-void fn_1_131004(void) {
-    fn_1_435C(s_cm_main_group);
-    fn_1_426C(s_cm_main_task);
-    fn_1_435C(s_cm_disp_group);
-    fn_1_426C(s_cm_disp_task);
+void custom_memcard_exit(void) {
+    event_set_manager(custom_memcard_main_event_manager);
+    event_remove(custom_memcard_main_event_id);
+    event_set_manager(custom_memcard_disp_event_manager);
+    event_remove(custom_memcard_disp_event_id);
 }
 
-void fn_1_131050(void *value, s32 state) {
+void custom_memcard_request_save(void *data, s32 slot) {
     s32 previous;
 
-    if (value == 0) {
+    if (data == 0) {
         return;
     }
 
-    previous = lbl_1_bss_8CA40;
-    s_cm_save_ptr = value;
-    s_cm_slot = state;
-    lbl_1_bss_8CA6C = state;
+    previous = custom_memcard_state;
+    custom_memcard_save_data = data;
+    custom_memcard_slot = slot;
+    custom_memcard_last_slot = slot;
 
     if (previous == -1) {
-        lbl_1_bss_8CA44 = 2;
+        custom_memcard_next_state = 2;
     }
 }
 
-void fn_1_131084(void *arg0, s32 arg1) {
-    s32 v0;
-    if (arg0 == 0) {
+void custom_memcard_request_load(void *data, s32 slot) {
+    s32 state;
+    if (data == 0) {
         return;
     }
-    v0 = lbl_1_bss_8CA40;
-    s_cm_load_ptr = arg0;
-    s_cm_slot = arg1;
-    lbl_1_bss_8CA6C = arg1;
-    if (v0 != -1) {
+    state = custom_memcard_state;
+    custom_memcard_load_data = data;
+    custom_memcard_slot = slot;
+    custom_memcard_last_slot = slot;
+    if (state != -1) {
         return;
     }
-    lbl_1_bss_8CA44 = 4;
+    custom_memcard_next_state = 4;
 }
 
-void fn_1_1310B8(void) {
-    s32 status = lbl_1_bss_8CA40;
+void custom_memcard_request_game_save(void) {
+    s32 status = custom_memcard_state;
     if (status != -1) {
         return;
     }
-    lbl_1_bss_8CA44 = 0;
-    s_cm_slot = 0;
-    lbl_1_bss_8CA6C = 0;
+    custom_memcard_next_state = 0;
+    custom_memcard_slot = 0;
+    custom_memcard_last_slot = 0;
 }
 
-s32 fn_1_1310E0(void) {
-    return lbl_1_bss_8CA40 != -1;
+s32 custom_memcard_is_busy(void) {
+    return custom_memcard_state != -1;
 }
 
-void fn_1_1310FC(void) {
-    if (s_cm_slot == -1) {
-        lbl_1_bss_8CA40 = -1;
+void custom_memcard_game_init(void) {
+    if (custom_memcard_slot == -1) {
+        custom_memcard_state = -1;
     } else {
-        fn_1_C2454();
-        lbl_1_bss_8CA44 = 1;
+        memcard_init_game_save();
+        custom_memcard_next_state = 1;
         s_cm_flag_30 = 0;
     }
 }
 
-void fn_1_131154(void) {
-    if (fn_1_C24A4() == 0 && fn_1_B7C00() == 0) {
-        lbl_1_bss_8CA40 = -1;
+void custom_memcard_game_process(void) {
+    if (memcard_update_game_save() == 0 && memcard_get_busy_slots() == 0) {
+        custom_memcard_state = -1;
     }
 }
 
-void fn_1_131194(void) {
+void custom_memcard_save_init(void) {
     OSCalendarTime cal;
     MemcardRequest request;
     void *buf;
 
-    if (s_cm_save_ptr == 0) {
-        lbl_1_bss_8CA40 = -1;
-        s_cm_slot = -1;
-        s_cm_save_ptr = 0;
+    if (custom_memcard_save_data == 0) {
+        custom_memcard_state = -1;
+        custom_memcard_slot = -1;
+        custom_memcard_save_data = 0;
         OSPanic("custom_memcard.c", 0xF5, "ERROR: save_data_pointer is NULL\n");
-    } else if (s_cm_slot == -1) {
-        lbl_1_bss_8CA40 = -1;
+    } else if (custom_memcard_slot == -1) {
+        custom_memcard_state = -1;
     } else {
-        buf = (void *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
-        s_cm_work_buf = buf;
-        fn_80008BA8(buf, s_cm_save_ptr, 0x20700);
+        buf = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
+        custom_memcard_work_buffer = buf;
+        mem_util_copy(buf, custom_memcard_save_data, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
-        fn_80008BEC(&request, 0, sizeof(request));
+        mem_util_set(&request, 0, sizeof(request));
         request.flags = 0;
-        request.file = 3;
-        request.buffer = s_cm_work_buf;
-        request.comment = s_cm_date_str;
-        sprintf(s_cm_date_str, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
-        fn_1_AA6D8(0, s_cm_slot, &request);
-        lbl_1_bss_8CA44 = 3;
+        request.file_type = 3;
+        request.buffer = custom_memcard_work_buffer;
+        request.comment = custom_memcard_comment;
+        sprintf(custom_memcard_comment, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
+        memcard_start_request(0, custom_memcard_slot, &request);
+        custom_memcard_next_state = 3;
     }
 }
 
-void fn_1_1312F0(void) {
-    void *memcard;
+void custom_memcard_save_process(void) {
+    void *buffer;
 
-    if (fn_1_B7C00() == 0) {
-        if (fn_1_B7CD4() == 0) {
-            OSReport("result_code: %d\n", fn_1_B7C5C());
+    if (memcard_get_busy_slots() == 0) {
+        if (memcard_has_succeeded() == 0) {
+            OSReport("result_code: %d\n", memcard_get_result());
         }
 
-        memcard = s_cm_work_buf;
-        lbl_1_bss_8CA40 = -1;
-        s_cm_slot = -1;
-        s_cm_save_ptr = 0;
-        if (memcard != 0) {
-            fn_1_46B4(__OSCurrHeap, memcard, "custom_memcard.c", 0x136);
-            s_cm_work_buf = 0;
+        buffer = custom_memcard_work_buffer;
+        custom_memcard_state = -1;
+        custom_memcard_slot = -1;
+        custom_memcard_save_data = 0;
+        if (buffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, buffer, "custom_memcard.c", 0x136);
+            custom_memcard_work_buffer = 0;
         }
     }
 }
 
-void fn_1_131390(void) {
+void custom_memcard_load_init(void) {
     OSCalendarTime cal;
     MemcardRequest request;
     u8 *buf;
 
-    if (s_cm_load_ptr == 0) {
+    if (custom_memcard_load_data == 0) {
         OSPanic("custom_memcard.c", 0x147, "ERROR: load_data_pointer is NULL\n");
-        lbl_1_bss_8CA40 = -1;
-        s_cm_slot = -1;
-        s_cm_load_ptr = 0;
-    } else if (s_cm_slot == -1) {
-        lbl_1_bss_8CA40 = -1;
+        custom_memcard_state = -1;
+        custom_memcard_slot = -1;
+        custom_memcard_load_data = 0;
+    } else if (custom_memcard_slot == -1) {
+        custom_memcard_state = -1;
     } else {
-        buf = (u8 *)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
-        s_cm_work_buf = buf;
-        fn_80008BEC(buf, 0, 0x20700);
+        buf = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
+        custom_memcard_work_buffer = buf;
+        mem_util_set(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
-        fn_80008BEC(&request, 0, sizeof(request));
+        mem_util_set(&request, 0, sizeof(request));
         request.flags = 0x104;
-        request.file = 3;
-        request.buffer = s_cm_work_buf;
+        request.file_type = 3;
+        request.buffer = custom_memcard_work_buffer;
         request.comment = 0;
-        fn_1_AA6D8(2, s_cm_slot, &request);
-        lbl_1_bss_8CA44 = 5;
+        memcard_start_request(2, custom_memcard_slot, &request);
+        custom_memcard_next_state = 5;
     }
 }
 
-void fn_1_1314A4(void) {
-    void *card;
+void custom_memcard_load_process(void) {
+    void *buffer;
 
-    if (fn_1_B7C00() == 0) {
-        if (fn_1_B7CD4() == 0) {
-            OSReport("result_code: %d\n", fn_1_B7C5C());
+    if (memcard_get_busy_slots() == 0) {
+        if (memcard_has_succeeded() == 0) {
+            OSReport("result_code: %d\n", memcard_get_result());
         }
 
-        fn_80008BA8(s_cm_load_ptr, s_cm_work_buf, 0x20700);
+        mem_util_copy(custom_memcard_load_data, custom_memcard_work_buffer, 0x20700);
 
-        card = s_cm_work_buf;
-        lbl_1_bss_8CA40 = -1;
-        s_cm_slot = -1;
-        s_cm_load_ptr = 0;
+        buffer = custom_memcard_work_buffer;
+        custom_memcard_state = -1;
+        custom_memcard_slot = -1;
+        custom_memcard_load_data = 0;
 
-        if (card != 0) {
-            fn_1_46B4(__OSCurrHeap, card, "custom_memcard.c", 0x188);
-            s_cm_work_buf = 0;
+        if (buffer != 0) {
+            alloc_free_to_heap(__OSCurrHeap, buffer, "custom_memcard.c", 0x188);
+            custom_memcard_work_buffer = 0;
         }
     }
 }
 
-void fn_1_131558(void) {
+void custom_memcard_list_load_init(void) {
     MemcardRequest request;
 
-    if (s_cm_list_ptr == 0) {
+    if (custom_memcard_list_data == 0) {
         OSPanic("custom_memcard.c", 0x197, "ERROR: list_data_pointer is NULL\n");
-        lbl_1_bss_8CA40 = -1;
-        s_cm_slot = -1;
-    } else if (s_cm_slot == -1) {
-        lbl_1_bss_8CA40 = -1;
+        custom_memcard_state = -1;
+        custom_memcard_slot = -1;
+    } else if (custom_memcard_slot == -1) {
+        custom_memcard_state = -1;
     } else {
-        fn_80008BEC(s_cm_entries, 0, 0x1800);
-        fn_80008BEC(&request, 0, sizeof(request));
-        request.file = 3;
-        request.buffer = s_cm_entries;
-        fn_1_AA6D8(4, s_cm_slot, &request);
-        lbl_1_bss_8CA44 = 7;
+        mem_util_set(custom_memcard_entries, 0, 0x1800);
+        mem_util_set(&request, 0, sizeof(request));
+        request.file_type = 3;
+        request.buffer = custom_memcard_entries;
+        memcard_start_request(4, custom_memcard_slot, &request);
+        custom_memcard_next_state = 7;
     }
 }
 
-void fn_1_131620(void) {
+void custom_memcard_list_load_process(void) {
     u32 i;
     MemcardEntry *card;
     MemcardEntry *entry;
     s32 result;
 
-    if (fn_1_B7C00() == 0) {
-        if (fn_1_B7CD4() == 0) {
-            result = fn_1_B7C5C();
+    if (memcard_get_busy_slots() == 0) {
+        if (memcard_has_succeeded() == 0) {
+            result = memcard_get_result();
             OSReport("result_code: %d\n", result);
-            card = s_cm_entries;
+            card = custom_memcard_entries;
             for (i = 0; i < 128; i++, card++) {
-                if (card->unk_24 != 0) {
-                    fn_1_46B4(__OSCurrHeap, card->unk_2C, "custom_memcard.c", 0x1c9);
+                if (card->size != 0) {
+                    alloc_free_to_heap(__OSCurrHeap, card->info, "custom_memcard.c", 0x1c9);
                 }
             }
-            lbl_1_bss_8CA40 = -1;
+            custom_memcard_state = -1;
         } else {
-            entry = s_cm_entries;
+            entry = custom_memcard_entries;
             for (i = 0; i < 128; i++, entry++) {
-                if (entry->unk_24 != 0) {
-                    s_cm_list_ptr[i] = entry->unk_2C;
+                if (entry->size != 0) {
+                    custom_memcard_list_data[i] = entry->info;
                 } else {
-                    s_cm_list_ptr[i] = 0;
+                    custom_memcard_list_data[i] = 0;
                 }
             }
-            lbl_1_bss_8CA40 = -1;
-            s_cm_slot = -1;
+            custom_memcard_state = -1;
+            custom_memcard_slot = -1;
         }
     }
 }
 
-u32 fn_1_1317B4(void) {
-    return lbl_1_bss_8CA6C;
+u32 custom_memcard_get_last_slot(void) {
+    return custom_memcard_last_slot;
 }
 
-/* Marks whether the custom-machine list has been loaded.
+/* Set while the garage file is being loaded.
  * REVIEW NOTE: inferred helper. Both writes of the flag go through it, it is inlined at both, and its stripped copy
- * (strip_allow.txt) gives the flag its .bss place before the buffer that fn_1_1317C4 touches first. */
-static void custom_memcard_set_loaded(u8 loaded) {
-    lbl_1_bss_8E380 = loaded;
+ * (strip_allow.txt) gives the flag its .bss place before the buffer that custom_memcard_start_garage_load touches first. */
+static void custom_memcard_set_garage_loading(u8 loading) {
+    custom_memcard_garage_loading = loading;
 }
 
-void fn_1_1317C4(void) {
+void custom_memcard_start_garage_load(void) {
     MemcardRequest request;
 
-    lbl_1_bss_8E384.unk_0 = fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
+    custom_memcard_garage_buffer.buffer = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
-    fn_80008BEC(&request, 0, sizeof(request));
+    mem_util_set(&request, 0, sizeof(request));
     request.flags = 4;
     request.flags |= 0x4000;
     request.flags |= 0x2000;
-    request.file = 3;
-    request.buffer = lbl_1_bss_8E384.unk_0;
+    request.file_type = 3;
+    request.buffer = custom_memcard_garage_buffer.buffer;
     request.comment = 0;
 
-    if (fn_1_B7E98(0) != 0) {
-        fn_1_AA6D8(2, 0, &request);
-    } else if (fn_1_B7E98(1) != 0) {
-        fn_1_AA6D8(2, 1, &request);
+    if (memcard_is_card_inserted(0) != 0) {
+        memcard_start_request(2, 0, &request);
+    } else if (memcard_is_card_inserted(1) != 0) {
+        memcard_start_request(2, 1, &request);
     } else {
-        fn_1_AA6D8(2, 0, &request);
+        memcard_start_request(2, 0, &request);
     }
 
-    custom_memcard_set_loaded(1);
+    custom_memcard_set_garage_loading(1);
 }
 
-s32 fn_1_1318B8(void) {
-    return lbl_1_bss_8E380 != 0;
+s32 custom_memcard_is_garage_loading(void) {
+    return custom_memcard_garage_loading != 0;
 }
 
-s32 fn_1_1318D4(void) {
+s32 custom_memcard_update_garage_load(void) {
     s32 error;
 
-    if (lbl_1_bss_8E380 == 0) {
+    if (custom_memcard_garage_loading == 0) {
         return 0;
     }
 
-    if (fn_1_B7C00() != 0) {
+    if (memcard_get_busy_slots() != 0) {
         return 1;
     }
 
-    if (fn_1_B7CD4() == 0) {
-        error = fn_1_B7C5C();
+    if (memcard_has_succeeded() == 0) {
+        error = memcard_get_result();
         OSReport("result_code: %d\n", error);
     }
 
-    if (lbl_1_bss_8E384.unk_0 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_8E384.unk_0, "custom_memcard.c", 0x22b);
-        lbl_1_bss_8E384.unk_0 = 0;
+    if (custom_memcard_garage_buffer.buffer != 0) {
+        alloc_free_to_heap(__OSCurrHeap, (void *)custom_memcard_garage_buffer.buffer, "custom_memcard.c", 0x22b);
+        custom_memcard_garage_buffer.buffer = 0;
     }
 
-    custom_memcard_set_loaded(0);
+    custom_memcard_set_garage_loading(0);
     return 1;
 }

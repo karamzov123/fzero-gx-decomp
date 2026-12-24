@@ -2,64 +2,64 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 
-extern void fn_800744F8(GXColor color, u32 z);
-extern void fn_80008204(GXColor *color);
+extern void gx_cache_set_copy_clear(GXColor color, u32 z);
+extern void render_fill_view(GXColor *color);
 
-GXColor lbl_801A6408 = {0, 0, 0, 255};
-s32 lbl_801A6728;
+GXColor render_clear_color = {0, 0, 0, 255};
+s32 render_clear_color_claimed;
 
-static inline void RenderSetClearColor(GXColor color) {
-    lbl_801A6408.r = color.r;
-    lbl_801A6408.g = color.g;
-    lbl_801A6408.b = color.b;
-    lbl_801A6408.a = color.a;
-    fn_800744F8(lbl_801A6408, 0x00FFFFFF);
+static inline void render_set_clear_color(GXColor color) {
+    render_clear_color.r = color.r;
+    render_clear_color.g = color.g;
+    render_clear_color.b = color.b;
+    render_clear_color.a = color.a;
+    gx_cache_set_copy_clear(render_clear_color, 0x00FFFFFF);
 }
 
-void fn_80007A44(void) {
+void render_clear_screen_black(void) {
     GXColor black = {0, 0, 0, 0xFF};
 
-    RenderSetClearColor(black);
-    fn_80008204(&lbl_801A6408);
-    lbl_801A6728 = 0;
+    render_set_clear_color(black);
+    render_fill_view(&render_clear_color);
+    render_clear_color_claimed = 0;
 }
 
-void fn_80007AB4(GXColor color) {
-    if (lbl_801A6408.r != color.r || lbl_801A6408.g != color.g || lbl_801A6408.b != color.b ||
-        lbl_801A6408.a != color.a) {
-        RenderSetClearColor(color);
-        fn_80008204(&lbl_801A6408);
+void render_claim_clear_color(GXColor color) {
+    if (render_clear_color.r != color.r || render_clear_color.g != color.g || render_clear_color.b != color.b ||
+        render_clear_color.a != color.a) {
+        render_set_clear_color(color);
+        render_fill_view(&render_clear_color);
     }
-    lbl_801A6728 = 1;
+    render_clear_color_claimed = 1;
 }
 
-/* The same steps as fn_80007AB4 for black. Calling it inlines the same code but puts the two color copies in the
+/* The same steps as render_claim_clear_color for black. Calling it inlines the same code but puts the two color copies in the
  * opposite stack slots. */
-void fn_80007B68(void) {
+void render_claim_black_clear_color(void) {
     GXColor compare;
     GXColor next;
     GXColor black = {0, 0, 0, 0xFF};
 
     compare = black;
     next = black;
-    if (lbl_801A6408.r != compare.r || lbl_801A6408.g != compare.g || lbl_801A6408.b != compare.b ||
-        lbl_801A6408.a != compare.a) {
-        RenderSetClearColor(next);
-        fn_80008204(&lbl_801A6408);
+    if (render_clear_color.r != compare.r || render_clear_color.g != compare.g || render_clear_color.b != compare.b ||
+        render_clear_color.a != compare.a) {
+        render_set_clear_color(next);
+        render_fill_view(&render_clear_color);
     }
-    lbl_801A6728 = 1;
+    render_clear_color_claimed = 1;
 }
 
-void fn_80007C2C(void) {
-    fn_800744F8(lbl_801A6408, 0x00FFFFFF);
+void render_apply_clear_color(void) {
+    gx_cache_set_copy_clear(render_clear_color, 0x00FFFFFF);
 }
 
-void fn_80007C60(s32 force) {
-    if (force || !lbl_801A6728) {
+void render_reset_clear_color(s32 force) {
+    if (force || !render_clear_color_claimed) {
         GXColor black = {0, 0, 0, 0xFF};
 
-        RenderSetClearColor(black);
+        render_set_clear_color(black);
     }
-    lbl_801A6728 = 0;
+    render_clear_color_claimed = 0;
 }
 

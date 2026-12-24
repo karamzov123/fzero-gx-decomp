@@ -10,11 +10,11 @@ typedef struct SFHObjectInfo {
 
 #include "msl/string.h"
 
-const char lbl_12_rodata_10A8[] = "\nCRI SFH/GC Ver.1.14 Build:May  9 2003 15:19:31\n";
+const char sfh_build_str[] = "\nCRI SFH/GC Ver.1.14 Build:May  9 2003 15:19:31\n";
 
-s32 lbl_12_bss_1B758 = 0;
-SFHObjectInfo lbl_12_bss_1B75C;
-const char *lbl_12_bss_1B768;
+s32 sfh_init_cnt = 0;
+SFHObjectInfo sfh_libwork;
+const char *sfh_version_str;
 
 typedef struct SFHStreamRecord {
     u8 reserved[0x18];
@@ -39,7 +39,7 @@ typedef struct SFHStreamRecord {
     u8 trailing[0x18];
 } SFHStreamRecord;
 
-/* fzgx:begin fn_12_30BF8 */
+/* fzgx:begin SFH_AnlyFtrGopM */
 static inline s32 sfh_is_valid(const SFHHandle *handle) {
     s32 valid;
     switch (handle->state) {
@@ -116,7 +116,7 @@ static inline const SFHStreamRecord *sfh_find_handle_stream(const SFHHandle *han
     return stream;
 }
 
-s32 fn_12_30BF8(SFHHandle *handle, u8 stream_id, s32 *result) {
+s32 SFH_AnlyFtrGopM(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -125,10 +125,10 @@ s32 fn_12_30BF8(SFHHandle *handle, u8 stream_id, s32 *result) {
     if (*result > 0x3F) *result = -1;
     return 1;
 }
-/* fzgx:end fn_12_30BF8 */
+/* fzgx:end SFH_AnlyFtrGopM */
 
-/* fzgx:begin fn_12_30D8C */
-s32 fn_12_30D8C(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrGopN */
+s32 SFH_AnlyFtrGopN(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -137,10 +137,10 @@ s32 fn_12_30D8C(SFHHandle *handle, u8 stream_id, s32 *result) {
     if (*result > 0x3F) *result = -1;
     return 1;
 }
-/* fzgx:end fn_12_30D8C */
+/* fzgx:end SFH_AnlyFtrGopN */
 
-/* fzgx:begin fn_12_30F20 */
-s32 fn_12_30F20(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrExpand */
+s32 SFH_AnlyFtrExpand(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -148,10 +148,10 @@ s32 fn_12_30F20(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->expand;
     return 1;
 }
-/* fzgx:end fn_12_30F20 */
+/* fzgx:end SFH_AnlyFtrExpand */
 
-/* fzgx:begin fn_12_310A0 */
-s32 fn_12_310A0(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrSeqHdrFix */
+s32 SFH_AnlyFtrSeqHdrFix(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0)
@@ -161,10 +161,10 @@ s32 fn_12_310A0(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = (stream->flags >> 4) & 1;
     return 1;
 }
-/* fzgx:end fn_12_310A0 */
+/* fzgx:end SFH_AnlyFtrSeqHdrFix */
 
-/* fzgx:begin fn_12_31224 */
-s32 fn_12_31224(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrFixFlag */
+s32 SFH_AnlyFtrFixFlag(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -172,10 +172,10 @@ s32 fn_12_31224(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->flags & 1;
     return 1;
 }
-/* fzgx:end fn_12_31224 */
+/* fzgx:end SFH_AnlyFtrFixFlag */
 
-/* fzgx:begin fn_12_313A8 */
-s32 fn_12_313A8(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrPicType */
+s32 SFH_AnlyFtrPicType(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -183,10 +183,10 @@ s32 fn_12_313A8(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->picture_type;
     return 1;
 }
-/* fzgx:end fn_12_313A8 */
+/* fzgx:end SFH_AnlyFtrPicType */
 
-/* fzgx:begin fn_12_31528 */
-s32 fn_12_31528(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyFtrColType */
+s32 SFH_AnlyFtrColType(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -194,9 +194,9 @@ s32 fn_12_31528(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->color_type;
     return 1;
 }
-/* fzgx:end fn_12_31528 */
+/* fzgx:end SFH_AnlyFtrColType */
 
-/* fzgx:begin fn_12_316A8 */
+/* fzgx:begin SFH_AnlyVideoPicRate */
 static inline s32 sfh_picture_rate(u32 code) {
     switch (code) {
     case 1: return 23976;
@@ -210,7 +210,7 @@ static inline s32 sfh_picture_rate(u32 code) {
     default: return 0;
     }
 }
-s32 fn_12_316A8(SFHHandle *handle, u8 stream_id, s32 *result) {
+s32 SFH_AnlyVideoPicRate(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -218,10 +218,10 @@ s32 fn_12_316A8(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = sfh_picture_rate(stream->media_bytes[3]);
     return 1;
 }
-/* fzgx:end fn_12_316A8 */
+/* fzgx:end SFH_AnlyVideoPicRate */
 
-/* fzgx:begin fn_12_31860 */
-s32 fn_12_31860(SFHHandle *handle, u8 stream_id, s32 *width, s32 *height) {
+/* fzgx:begin SFH_AnlyVideoSize */
+s32 SFH_AnlyVideoSize(SFHHandle *handle, u8 stream_id, s32 *width, s32 *height) {
     const SFHStreamRecord *stream;
     const u8 *dimensions;
     stream = sfh_find_handle_stream(handle, stream_id);
@@ -236,10 +236,10 @@ s32 fn_12_31860(SFHHandle *handle, u8 stream_id, s32 *width, s32 *height) {
     *height &= 0xFFF;
     return 1;
 }
-/* fzgx:end fn_12_31860 */
+/* fzgx:end SFH_AnlyVideoSize */
 
-/* fzgx:begin fn_12_319EC */
-s32 fn_12_319EC(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyVideoBitRate */
+s32 SFH_AnlyVideoBitRate(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     s32 encoded_rate;
     s32 bit_rate;
@@ -256,10 +256,10 @@ s32 fn_12_319EC(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = value;
     return 1;
 }
-/* fzgx:end fn_12_319EC */
+/* fzgx:end SFH_AnlyVideoBitRate */
 
-/* fzgx:begin fn_12_31B5C */
-s32 fn_12_31B5C(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyVideoCodec */
+s32 SFH_AnlyVideoCodec(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -267,9 +267,9 @@ s32 fn_12_31B5C(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->codec;
     return 1;
 }
-/* fzgx:end fn_12_31B5C */
+/* fzgx:end SFH_AnlyVideoCodec */
 
-/* fzgx:begin fn_12_31CA4 */
+/* fzgx:begin SFH_AnlyAudioSmplRate */
 /* The .sfd header is little-endian. */
 static inline u32 sfh_swap_word(u32 value) {
     u32 low = (u16)value;
@@ -277,7 +277,7 @@ static inline u32 sfh_swap_word(u32 value) {
     return LE_SWAPPED(value, (low << 24) | ((low << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24));
 }
 
-s32 fn_12_31CA4(SFHHandle *handle, u8 stream_id, s32 *result) {
+s32 SFH_AnlyAudioSmplRate(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -285,10 +285,10 @@ s32 fn_12_31CA4(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = sfh_swap_word(stream->media_word);
     return 1;
 }
-/* fzgx:end fn_12_31CA4 */
+/* fzgx:end SFH_AnlyAudioSmplRate */
 
-/* fzgx:begin fn_12_31DFC */
-s32 fn_12_31DFC(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyAudioChNum */
+s32 SFH_AnlyAudioChNum(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -296,10 +296,10 @@ s32 fn_12_31DFC(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->codec_bytes[1];
     return 1;
 }
-/* fzgx:end fn_12_31DFC */
+/* fzgx:end SFH_AnlyAudioChNum */
 
-/* fzgx:begin fn_12_31F44 */
-s32 fn_12_31F44(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyAudioLayer */
+s32 SFH_AnlyAudioLayer(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -308,10 +308,10 @@ s32 fn_12_31F44(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->codec_bytes[0];
     return 1;
 }
-/* fzgx:end fn_12_31F44 */
+/* fzgx:end SFH_AnlyAudioLayer */
 
-/* fzgx:begin fn_12_320A0 */
-s32 fn_12_320A0(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_AnlyAudioCodec */
+s32 SFH_AnlyAudioCodec(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     stream = sfh_find_handle_stream(handle, stream_id);
     if (stream == 0) return 0;
@@ -319,9 +319,9 @@ s32 fn_12_320A0(SFHHandle *handle, u8 stream_id, s32 *result) {
     *result = stream->codec;
     return 1;
 }
-/* fzgx:end fn_12_320A0 */
+/* fzgx:end SFH_AnlyAudioCodec */
 
-/* fzgx:begin fn_12_321E8 */
+/* fzgx:begin SFH_AnlyMaxFrmNum */
 static inline s32 sfh_read_header_u32(SFHHandle *handle, s32 offset, s32 *result) {
     const u8 *header = handle->header;
 
@@ -342,24 +342,24 @@ static inline s32 sfh_swap_half(s16 value) {
     return LE_SWAPPED(value, (s16)(u16)(((value << 8) & 0xFF00) | ((value >> 8) & 0xFF)));
 }
 
-s32 fn_12_321E8(SFHHandle *handle, s32 *result) {
+s32 SFH_AnlyMaxFrmNum(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32(handle, 0xc0, result);
 }
-/* fzgx:end fn_12_321E8 */
+/* fzgx:end SFH_AnlyMaxFrmNum */
 
-/* fzgx:begin fn_12_32280 */
-s32 fn_12_32280(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyMaxVideoLen */
+s32 SFH_AnlyMaxVideoLen(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32(handle, 0xbc, result);
 }
-/* fzgx:end fn_12_32280 */
+/* fzgx:end SFH_AnlyMaxVideoLen */
 
-/* fzgx:begin fn_12_32318 */
-s32 fn_12_32318(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyMaxAudioLen */
+s32 SFH_AnlyMaxAudioLen(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32(handle, 0xb8, result);
 }
-/* fzgx:end fn_12_32318 */
+/* fzgx:end SFH_AnlyMaxAudioLen */
 
-/* fzgx:begin fn_12_323B0 */
+/* fzgx:begin SFH_AnlyByteRate */
 static inline s32 sfh_read_header_u32_version(SFHHandle *handle, s32 offset, s32 minimum_version, s32 *result) {
     const u8 *header = handle->header;
 
@@ -369,68 +369,68 @@ static inline s32 sfh_read_header_u32_version(SFHHandle *handle, s32 offset, s32
     return 1;
 }
 
-s32 fn_12_323B0(SFHHandle *handle, s32 *result) {
+s32 SFH_AnlyByteRate(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32_version(handle, 0xB4, 0x6E, result);
 }
-/* fzgx:end fn_12_323B0 */
+/* fzgx:end SFH_AnlyByteRate */
 
-/* fzgx:begin fn_12_3245C */
-s32 fn_12_3245C(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyPrivateElemNum */
+s32 SFH_AnlyPrivateElemNum(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u8(handle, 0xb3, result);
 }
-/* fzgx:end fn_12_3245C */
+/* fzgx:end SFH_AnlyPrivateElemNum */
 
-/* fzgx:begin fn_12_324E4 */
-s32 fn_12_324E4(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyVideoElemNum */
+s32 SFH_AnlyVideoElemNum(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u8(handle, 0xb2, result);
 }
-/* fzgx:end fn_12_324E4 */
+/* fzgx:end SFH_AnlyVideoElemNum */
 
-/* fzgx:begin fn_12_3256C */
-s32 fn_12_3256C(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyAudioElemNum */
+s32 SFH_AnlyAudioElemNum(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u8(handle, 0xb1, result);
 }
-/* fzgx:end fn_12_3256C */
+/* fzgx:end SFH_AnlyAudioElemNum */
 
-/* fzgx:begin fn_12_325F4 */
-s32 fn_12_325F4(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyElemNum */
+s32 SFH_AnlyElemNum(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u8(handle, 0xb0, result);
 }
-/* fzgx:end fn_12_325F4 */
+/* fzgx:end SFH_AnlyElemNum */
 
-/* fzgx:begin fn_12_3267C */
-s32 fn_12_3267C(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyPackSize */
+s32 SFH_AnlyPackSize(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32(handle, 0x8c, result);
 }
-/* fzgx:end fn_12_3267C */
+/* fzgx:end SFH_AnlyPackSize */
 
-/* fzgx:begin fn_12_32714 */
-s32 fn_12_32714(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyPketSizeLen */
+s32 SFH_AnlyPketSizeLen(SFHHandle *handle, s32 *result) {
     typedef struct {
         u8 pad_0[0x88];
-        s16 unk_88;
+        s16 packet_size_length;
     } SFHHeader_88;
     const SFHHeader_88 *header = (const SFHHeader_88 *)handle->header;
 
     if (!sfh_is_analyzable(handle)) return 0;
-    *result = sfh_swap_half(header->unk_88);
+    *result = sfh_swap_half(header->packet_size_length);
     return 1;
 }
-/* fzgx:end fn_12_32714 */
+/* fzgx:end SFH_AnlyPketSizeLen */
 
-/* fzgx:begin fn_12_327AC */
-s32 fn_12_327AC(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyPackType */
+s32 SFH_AnlyPackType(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u8(handle, 0x84, result);
 }
-/* fzgx:end fn_12_327AC */
+/* fzgx:end SFH_AnlyPackType */
 
-/* fzgx:begin fn_12_32834 */
-s32 fn_12_32834(SFHHandle *handle, s32 *result) {
+/* fzgx:begin SFH_AnlyHdrSize */
+s32 SFH_AnlyHdrSize(SFHHandle *handle, s32 *result) {
     return sfh_read_header_u32(handle, 0x80, result);
 }
-/* fzgx:end fn_12_32834 */
+/* fzgx:end SFH_AnlyHdrSize */
 
-/* fzgx:begin fn_12_328CC */
+/* fzgx:begin SFH_AnlyMuxVerNum */
 static inline s32 sfh_get_tool_str(SFHHandle *handle, const u8 *source, char *output) {
     if (!sfh_is_valid(handle)) return 0;
     memset(output, 0, 0x21);
@@ -472,7 +472,7 @@ static inline s32 sfh_get_str_ver(const char *text, s32 *major, s32 *minor) {
     return 1;
 }
 
-s32 fn_12_328CC(SFHHandle *handle, s32 *major, s32 *minor) {
+s32 SFH_AnlyMuxVerNum(SFHHandle *handle, s32 *major, s32 *minor) {
     const u8 *header;
     const u8 *tool_string;
     char tool_version[33];
@@ -483,9 +483,9 @@ s32 fn_12_328CC(SFHHandle *handle, s32 *major, s32 *minor) {
     if (!sfh_get_str_ver(tool_version, major, minor)) return 0;
     return 1;
 }
-/* fzgx:end fn_12_328CC */
+/* fzgx:end SFH_AnlyMuxVerNum */
 
-/* fzgx:begin fn_12_32A70 */
+/* fzgx:begin SFH_IsEffFtrInf */
 static inline const SFHStreamRecord *sfh_find_stream(const u8 *header,
                                                      u32 stream_id) {
     s32 i;
@@ -525,7 +525,7 @@ static inline s32 sfh_effective_features(const SFHStreamRecord *stream, u32 stre
     return valid;
 }
 
-s32 fn_12_32A70(SFHHandle *handle, u8 stream_id, s32 *result) {
+s32 SFH_IsEffFtrInf(SFHHandle *handle, u8 stream_id, s32 *result) {
     const SFHStreamRecord *stream;
     s32 stream_class;
     u32 stream_id_value;
@@ -551,10 +551,10 @@ s32 fn_12_32A70(SFHHandle *handle, u8 stream_id, s32 *result) {
     }
     return 1;
 }
-/* fzgx:end fn_12_32A70 */
+/* fzgx:end SFH_IsEffFtrInf */
 
-/* fzgx:begin fn_12_32DBC */
-s32 fn_12_32DBC(SFHHandle *handle, u8 stream_id, s32 *result) {
+/* fzgx:begin SFH_IsExistStmId */
+s32 SFH_IsExistStmId(SFHHandle *handle, u8 stream_id, s32 *result) {
     const u8 *header;
     *result = 0;
     header = handle->header;
@@ -567,9 +567,9 @@ s32 fn_12_32DBC(SFHHandle *handle, u8 stream_id, s32 *result) {
     }
     return 1;
 }
-/* fzgx:end fn_12_32DBC */
+/* fzgx:end SFH_IsExistStmId */
 
-/* fzgx:begin fn_12_32EAC */
+/* fzgx:begin SFH_IsSfdHeader */
 static s32 sfh_is_free(SFHHandle *handle) {
     return handle->state == 0 ? 1 : 0;
 }
@@ -586,7 +586,7 @@ static inline s32 sfh_anly_tool_ver(SFHHandle *handle, s32 *major, s32 *minor) {
     return 1;
 }
 
-s32 fn_12_32EAC(SFHHandle *handle, s32 *result) {
+s32 SFH_IsSfdHeader(SFHHandle *handle, s32 *result) {
     const u8 *identifier;
     s32 major;
     s32 minor;
@@ -608,26 +608,26 @@ s32 fn_12_32EAC(SFHHandle *handle, s32 *result) {
     *result = 1;
     return 1;
 }
-/* fzgx:end fn_12_32EAC */
+/* fzgx:end SFH_IsSfdHeader */
 
-/* fzgx:begin fn_12_330E0 */
-void fn_12_330E0(SFHHandle *handle) {
+/* fzgx:begin SFH_Destroy */
+void SFH_Destroy(SFHHandle *handle) {
     handle->state = 0;
     handle->header = 0;
     handle->header_size = 0;
     handle->version = 0;
-    lbl_12_bss_1B75C.active_count--;
+    sfh_libwork.active_count--;
 }
-/* fzgx:end fn_12_330E0 */
+/* fzgx:end SFH_Destroy */
 
-/* fzgx:begin fn_12_3310C */
-SFHHandle *fn_12_3310C(const void *header, s32 header_size) {
-    s32 capacity = lbl_12_bss_1B75C.capacity;
-    SFHHandle *objects = lbl_12_bss_1B75C.objects;
+/* fzgx:begin SFH_Create */
+SFHHandle *SFH_Create(const void *header, s32 header_size) {
+    s32 capacity = sfh_libwork.capacity;
+    SFHHandle *objects = sfh_libwork.objects;
     SFHHandle *handle = 0;
     s32 i;
 
-    if (lbl_12_bss_1B75C.active_count >= capacity) {
+    if (sfh_libwork.active_count >= capacity) {
         return 0;
     }
     for (i = 0; i < capacity; i++) {
@@ -639,23 +639,23 @@ SFHHandle *fn_12_3310C(const void *header, s32 header_size) {
     handle->state = 1;
     handle->header = header;
     handle->header_size = header_size;
-    lbl_12_bss_1B75C.active_count++;
+    sfh_libwork.active_count++;
     return handle;
 }
-/* fzgx:end fn_12_3310C */
+/* fzgx:end SFH_Create */
 
-/* fzgx:begin fn_12_33178 */
-void fn_12_33178(void) {
-    lbl_12_bss_1B758--;
-    if (lbl_12_bss_1B758 <= 0) {
-        lbl_12_bss_1B75C.capacity = 0;
-        lbl_12_bss_1B75C.active_count = 0;
-        lbl_12_bss_1B75C.objects = 0;
+/* fzgx:begin SFH_Finish */
+void SFH_Finish(void) {
+    sfh_init_cnt--;
+    if (sfh_init_cnt <= 0) {
+        sfh_libwork.capacity = 0;
+        sfh_libwork.active_count = 0;
+        sfh_libwork.objects = 0;
     }
 }
-/* fzgx:end fn_12_33178 */
+/* fzgx:end SFH_Finish */
 
-/* fzgx:begin fn_12_331A8 */
+/* fzgx:begin SFH_Init */
 static inline void sfh_ClearHn(SFHHandle *objects, s32 capacity) {
     s32 i;
 
@@ -667,15 +667,15 @@ static inline void sfh_ClearHn(SFHHandle *objects, s32 capacity) {
     }
 }
 
-void fn_12_331A8(s32 capacity, SFHHandle *objects) {
-    if (lbl_12_bss_1B758 > 0) {
+void SFH_Init(s32 capacity, SFHHandle *objects) {
+    if (sfh_init_cnt > 0) {
         return;
     }
-    lbl_12_bss_1B758++;
-    lbl_12_bss_1B768 = lbl_12_rodata_10A8;
+    sfh_init_cnt++;
+    sfh_version_str = sfh_build_str;
     sfh_ClearHn(objects, capacity);
-    lbl_12_bss_1B75C.capacity = capacity;
-    lbl_12_bss_1B75C.active_count = 0;
-    lbl_12_bss_1B75C.objects = objects;
+    sfh_libwork.capacity = capacity;
+    sfh_libwork.active_count = 0;
+    sfh_libwork.objects = objects;
 }
-/* fzgx:end fn_12_331A8 */
+/* fzgx:end SFH_Init */

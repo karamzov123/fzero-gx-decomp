@@ -4,36 +4,36 @@
 /* Out-of-line Amusement Vision mathutil matrix/vector/scalar API (dol/av/mathutil.c). */
 #include "types.h"
 
-f32 lbl_8006D0B4(f32 x);
-f32 lbl_8006D21C(s32 angle);
-f32 lbl_8006D668(void *vec);
-f32 lbl_8006D6FC(void *value, void *target);
-void lbl_8006D758(void);
-void lbl_8006D784(void *mtx);
-void lbl_8006D7DC(void *mtx);
-void lbl_8006D7F4(f32 x, f32 y, f32 z);
-void lbl_8006D9D8(void *vec);
-void lbl_8006DAEC(void);
-void lbl_8006DB30(void);
-void lbl_8006DB74(void *mtx);
-void lbl_8006DBAC(void *mtx);
-void lbl_8006DBE4(void);
-void lbl_8006DC20(void);
-void lbl_8006DC6C(void *mtx);
-void lbl_8006DCA4();
-void lbl_8006DCDC(void);
-void lbl_8006DD14(void *a, void *b);
-void lbl_8006DFC4(void *mtx);
-void lbl_8006DFE8(void *vec);
-void lbl_8006E0A4(void *vec);
-void lbl_8006E0B4(f32 x, f32 y, f32 z);
-void lbl_8006E0C8(void *vec);
-void lbl_8006E13C(void *vec);
-void lbl_8006E14C(f32 s);
-void lbl_8006E15C(f32 x, f32 y, f32 z);
-void lbl_8006E1B0(void *src, void *dst);
-void lbl_8006E1C0(void *src, void *dst);
-void lbl_8006E1F0(void *out, f32 x, f32 y, f32 z);
-void fn_8006E250(void *a, void *b);
+f32 mathutil_sqrt(f32 x);
+f32 mathutil_tan(s32 angle);
+f32 mathutil_vec_normalize_len(void *vec);
+f32 mathutil_vec_cos_between_unchecked(void *value, void *target);
+void mathutil_mtxA_from_identity(void);
+void mathutil_mtx_from_identity(void *mtx);
+void mathutil_mtxA_from_translate(void *vec);
+void mathutil_mtxA_from_translate_xyz(f32 x, f32 y, f32 z);
+void mathutil_mtxA_from_mtxB_translate(void *vec);
+void mathutil_mtxA_push(void);
+void mathutil_mtxA_pop(void);
+void mathutil_mtxA_to_mtx(void *mtx);
+void mathutil_mtxA_from_mtx(void *mtx);
+void mathutil_mtxA_peek(void);
+void mathutil_mtx_stack_drop(void);
+void mathutil_mtxA_set_3x3(void *mtx);
+void mathutil_mtxA_from_mtxB();
+void mathutil_mtxA_to_mtxB(void);
+void mathutil_mtx_copy(void *a, void *b);
+void mathutil_mtxA_mult_right(void *mtx);
+void mathutil_mtxA_from_mtxB_mult_right(void *mtx);
+void mathutil_mtxA_translate(void *vec);
+void mathutil_mtxA_translate_xyz(f32 x, f32 y, f32 z);
+void mathutil_mtxA_translate_neg(void *vec);
+void mathutil_mtxA_scale(void *vec);
+void mathutil_mtxA_scale_uniform(f32 s);
+void mathutil_mtxA_scale_xyz(f32 x, f32 y, f32 z);
+void mathutil_mtxA_tf_point(void *src, void *dst);
+void mathutil_mtxA_tf_vec(void *src, void *dst);
+void mathutil_mtxA_tf_vec_xyz(void *out, f32 x, f32 y, f32 z);
+void mathutil_mtxA_rigid_inv_tf_point(void *a, void *b);
 
 #endif

@@ -133,7 +133,7 @@ static inline int wctomb(char *s, wchar_t wchar) { return unicode_to_UTF8(s, wch
 size_t wcstombs(char *s, const wchar_t *pwcs, size_t n) {
     int chars_written = 0;
     int result;
-    char temp[3];
+    char multibyte_char[3];
     wchar_t *source;
     if (!s || !pwcs)
         return 0;
@@ -143,9 +143,9 @@ size_t wcstombs(char *s, const wchar_t *pwcs, size_t n) {
             *(s + chars_written) = '\0';
             break;
         } else {
-            result = wctomb(temp, *source++);
+            result = wctomb(multibyte_char, *source++);
             if ((chars_written + result) <= n) {
-                strncpy(s + chars_written, temp, result);
+                strncpy(s + chars_written, multibyte_char, result);
                 chars_written += result;
             } else
                 break;

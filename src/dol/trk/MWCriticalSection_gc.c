@@ -3,23 +3,23 @@
 
 
 /* --- dol/MWTRACE.c --- */
-void MWTRACE(u32 arg0, ...);
+void MWTRACE(u32 level, ...);
 
 /* --- dol/MWExitCriticalSection.c --- */
 /* --- dol/MWExitCriticalSection.c --- */
-struct fn_8008E718_Arg0 {
-    u32 unk_0;
+struct MWCriticalSection {
+    u32 interrupt_state;
 };
 
-void MWExitCriticalSection(struct fn_8008E718_Arg0 *arg0) {
-    OSRestoreInterrupts(arg0->unk_0);
+void MWExitCriticalSection(struct MWCriticalSection *cs) {
+    OSRestoreInterrupts(cs->interrupt_state);
 }
 
 /* --- dol/MWEnterCriticalSection.c --- */
-void MWEnterCriticalSection(void *arg0) {
-    u32 t0;
-    t0 = OSDisableInterrupts();
-    *(u32 *)((u8 *)arg0 + 0) = t0;
+void MWEnterCriticalSection(void *cs) {
+    u32 interrupt_state;
+    interrupt_state = OSDisableInterrupts();
+    *(u32 *)((u8 *)cs + 0) = interrupt_state;
 }
 
 /* --- dol/MWInitializeCriticalSection.c --- */

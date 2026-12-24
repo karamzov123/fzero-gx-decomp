@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-void fn_1_47F74(s32 index);
-void fn_1_48140(int index);
-u16 fn_1_48690(u32 unused);
+void bitmap_load(s32 index);
+void bitmap_free(int index);
+u16 bitmap_get_image_width(u32 image);
 
 #endif

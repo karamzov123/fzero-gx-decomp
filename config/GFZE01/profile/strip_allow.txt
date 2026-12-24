@@ -1,8 +1,8 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
-profile_ending_movie  # profile.c, inlined one time in fn_16_14D4
-profile_layout_rodata_4  # profile.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub holding .rodata 0x4..0x2C ahead of fn_16_1038's own literals (a stripped helper). Retail has no copy
-profileSetPilotView  # profile.c, inlined one time in fn_16_1038
-profileSetMachineView  # profile.c, inlined one time in fn_16_1D18
-profileLoadMachine  # profile.c, inlined in fn_16_1038 and fn_16_1D18
-profile_list_pilots  # profile.c, inlined one time in fn_16_B24
+profile_setup_ending_movie  # profile.c, inlined one time in profile_driver_main
+profile_layout_rodata_screen  # profile.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub holding .rodata 0x4..0x2C ahead of profile_driver_init's own literals (a stripped helper). Retail has no copy
+profileSetPilotView  # profile.c, inlined one time in profile_driver_init
+profileSetMachineView  # profile.c, inlined one time in profile_machine_init
+profileLoadMachine  # profile.c, inlined in profile_driver_init and profile_machine_init
+profile_list_pilots  # profile.c, inlined one time in profile_menu_init

@@ -16,9 +16,8 @@ void ADXCRS_Lock(void) {
     SVM_Lock();
 }
 
-/* --- dol/ADXCRS_Init.c --- */
-u32 lbl_8017B020[2];
+u32 adxcrs_level[2];
 
 void ADXCRS_Init(void) {
-    lbl_8017B020[0] = 0;
+    adxcrs_level[0] = 0;
 }

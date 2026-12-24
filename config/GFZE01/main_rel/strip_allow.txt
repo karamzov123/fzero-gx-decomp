@@ -2,53 +2,53 @@
 # Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
 disp_model_info  # car_test.c, inlined two times in car_test_draw_hud
 disp_tex_info  # car_test.c, inlined two times in car_test_draw_hud
-fn_1_D0428_course_name  # enemy_ctrl_b.c, inlined one time in fn_1_D0428
+hud_draw_course_view_course_name  # enemy_ctrl_b.c, inlined one time in hud_draw_course_view
 game_debug_scenario  # game.c, Lost-code stand-in (docs/LOST_CODE.md). Dead function that holds the four debug strings of .data 0x5F0C. Retail has no copy
-game_slot_table_fill  # game.c, inlined in fn_1_304A8 and in the 14 inlined copies of fn_1_304A8
-game_copy_names  # game.c, inlined in fn_1_3A044, fn_1_3AEC4, fn_1_3C880 and fn_1_3DB9C
-game_set_pause_port  # game.c, inlined in fn_1_320A4 and fn_1_3CDB0
-game_keep_goal_record  # game.c, inlined in fn_1_32A40 and two times in fn_1_3A330
-game_goal_slot  # game.c, inlined in fn_1_32A40
-game_goal_flag  # game.c, inlined in fn_1_32A40
-game_set_rival_machines  # game.c, inlined one time in fn_1_3522C
-game_message_box_reset  # game.c, inlined in ticket_control and fn_1_3522C
-game_start_burner  # game.c, inlined in fn_1_3522C and fn_1_39420
-game_goto_setting  # game.c, inlined in fn_1_33A20, fn_1_3B7D4 and fn_1_3CE94
-game_goto_next_stage  # game.c, inlined in fn_1_33A20, fn_1_3B7D4 and fn_1_3CE94
-game_restart  # game.c, inlined in fn_1_33A20, fn_1_3B7D4 and fn_1_3CE94
-game_draw_sprite_strip  # game.c, inlined one time in fn_1_37AA8
-game_start_gameover_event  # game.c, inlined in fn_1_3CE94, fn_1_33A20 and fn_1_3B7D4
-apply_handicap  # game.c, inlined one time in fn_1_331EC
-game_save_heap_free  # game.c, inlined five times in fn_1_36330
-game_replay_menu_place  # game.c, inlined one time in fn_1_36B10
-cell_index  # coli.c, inlined in fn_1_15578 and fn_1_163BC
-stcoli_restart  # coli_b.c, inlined in fn_1_2BF8C
-stcoli_param_unknown  # coli_b.c, owner-accepted placeholder: recreates the unread literals 8A0..8BC, retail body not known
-stcoli_update_speed  # coli_b.c, inlined in fn_1_24A4C
-stcoli_damage_timer  # coli_b.c, inlined in fn_1_24A4C
-stcoli_slide  # coli_b.c, inlined in fn_1_266A8
-stcoli_fallback_axis  # coli_b.c, inlined in fn_1_290E8
-stcoli_align_to_ground  # coli_b.c, inlined in fn_1_290E8
-font_advance  # font.c, plain static helper inlined at every call in fn_1_4A0D8
+game_save_vs_result  # game.c, inlined in game_request_exit and in the 14 inlined copies of game_request_exit
+game_restore_race_places  # game.c, inlined in game_race_start_exit, game_race_exit, game_race_result_exit and game_fail_result_exit
+game_set_menu_port  # game.c, inlined in game_open_result_menu and game_fail_result_init
+game_keep_goal_record  # game.c, inlined in game_update_racer and two times in game_race_main
+game_goal_slot  # game.c, inlined in game_update_racer
+game_goal_flag  # game.c, inlined in game_update_racer
+game_set_rival_cars_from_grid  # game.c, inlined one time in game_init_race_objects
+game_reset_prize_message  # game.c, inlined in ticket_control and game_init_race_objects
+game_add_car_events  # game.c, inlined in game_init_race_objects and game_course_view_exit
+game_goto_setting  # game.c, inlined in game_update_pause_menu, game_race_result_main and game_fail_result_main
+game_goto_next_stage  # game.c, inlined in game_update_pause_menu, game_race_result_main and game_fail_result_main
+game_restart  # game.c, inlined in game_update_pause_menu, game_race_result_main and game_fail_result_main
+game_draw_replay_strip  # game.c, inlined one time in game_mode_draw
+game_start_gameover_event  # game.c, inlined in game_fail_result_main, game_update_pause_menu and game_race_result_main
+apply_handicap  # game.c, inlined one time in game_control_racer
+game_save_heap_free  # game.c, inlined five times in game_init
+game_replay_menu_place  # game.c, inlined one time in game_mode_main
+cell_index  # coli.c, inlined in coli_sweep_course and coli_touch_surfaces
+car_phys_restart  # coli_b.c, inlined in car_phys_update_restart
+car_phys_stripped_scale_chain  # coli_b.c, owner-accepted placeholder: recreates the unread literals 8A0..8BC, retail body not known
+car_phys_update_speed  # coli_b.c, inlined in car_phys_end_frame
+car_phys_start_restart_timer  # coli_b.c, inlined in car_phys_end_frame
+car_phys_absorb_landing  # coli_b.c, inlined in car_phys_collide_course
+car_phys_pick_roll_axis  # coli_b.c, inlined in car_phys_apply_gravity_and_align
+car_phys_align_in_air  # coli_b.c, inlined in car_phys_apply_gravity_and_align
+font_advance  # font.c, plain static helper inlined at every call in font_print
 get_tex_id  # font.c, no retail caller: reconstructed from its own error string (.data 1C39C)
-font_clip_reset  # font.c, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494
-font_set_saved  # font.c, inlined in fn_1_4DC20 and fn_1_4DC6C
+font_reset_bounds  # font.c, inlined in font_test_draw, font_begin_text_bounds and font_begin_highlight_bounds
+font_set_saved  # font.c, inlined in font_save_state and font_restore_state
 font_test  # font.c, no retail caller: reconstructed from its strings ("%s", "It's Font\nTest.") and .rodata 26E8..26F4
 SprBufChg  # not GFZP01: sprite.c, only called in PAL (profile.c); its assert string is in the .data of all regions
 SprBufUnChg  # not GFZP01: sprite.c, the other half of SprBufChg
 sprite_scale_80_60  # sprite.c, placeholder for a stripped retail function (its trace: .rodata 283C/2840 80.0f 60.0f)
-depth_fade_far  # car.c, removed helper inferred from the unread .rodata 3528 f64 0.1 (body inferred), before fn_1_7EB8C
-fn_1_80294_share  # car.c, auto-inlined in fn_1_80294 (out-of-line copy stripped)
-fn_1_8A1B4_clear  # car.c, auto-inlined two times in fn_1_8A1B4 (out-of-line copy stripped)
-sign_of  # car.c, auto-inlined in fn_1_8B9B8 (out-of-line copy stripped)
-rob_open_lip  # rob.c, inlined in RobExec
+depth_fade_far  # car.c, removed helper inferred from the unread .rodata 3528 f64 0.1 (body inferred), before car_draw_body_emblem
+car_calc_arena_percent  # car.c, auto-inlined in car_load_data (out-of-line copy stripped)
+car_is_out_of_course  # car.c, auto-inlined two times in car_update_progress (out-of-line copy stripped)
+sign_of  # car.c, auto-inlined in car_update_ranking (out-of-line copy stripped)
+rob_blend_lip  # rob.c, inlined in RobExec
 rob_set_blink_wait  # rob.c, inlined in RobExec
-rob_load_coin_models  # rob.c, no retail caller: reconstruction from the unread .gma strings at .data 27C50 only
-pulse_color  # memcard.c, static helper inlined in fn_1_B5310/fn_1_B5654/fn_1_B5A3C (out-of-line copy stripped)
-draw_question  # memcard.c, static helper inlined in fn_1_BC310 via draw_confirm (out-of-line copy stripped)
-draw_confirm  # memcard.c, static helper inlined in fn_1_BC310 (out-of-line copy stripped)
-memcard_restore_backup  # memcard.c, static helper inlined in fn_1_AECCC (out-of-line copy stripped)
-accessory_node_fall  # accessory.c, plain static helper (rope node gravity step) inlined by -inline auto in fn_1_10D7D4; the link drops the out-of-line copy
+rob_format_lod_model_names  # rob.c, no retail caller: reconstruction from the unread .gma strings at .data 27C50 only
+memcard_pulse_black_white  # memcard.c, static helper inlined in memcard_draw_slot_select/memcard_draw_format_query/memcard_draw_overwrite_query (out-of-line copy stripped)
+memcard_draw_question  # memcard.c, static helper inlined in memcard_draw_file_menu via memcard_draw_delete_confirm (out-of-line copy stripped)
+memcard_draw_delete_confirm  # memcard.c, static helper inlined in memcard_draw_file_menu (out-of-line copy stripped)
+memcard_restore_backup  # memcard.c, static helper inlined in memcard_update_save_sector_mode (out-of-line copy stripped)
+accessory_apply_node_gravity  # accessory.c, plain static helper (rope node gravity step) inlined by -inline auto in accessory_update_james_jacket; the link drops the out-of-line copy
 draw_no_entry_placeholder  # sel_static_disp_b.c, placeholder: retail body unknown, its .rodata/.data literals have no reader. Retail has no copy
 panel_placeholder_a  # sel_static_disp_b.c, placeholder: retail body unknown, its .rodata literals have no reader. Retail has no copy
 panel_placeholder_b  # sel_static_disp_b.c, placeholder: retail body unknown, its .rodata/.data literals have no reader. Retail has no copy
@@ -61,81 +61,81 @@ get_line_pos  # get_line.c: out-of-line copy of an auto-inlined static helper (-
 bg_lig_b_stripped_spawner_a  # bg_lig_b.c, Lost-code stand-in (docs/LOST_CODE.md). Dead function for retail .rodata 0x63C8..0x642F from stripped spawner. Retail has no copy
 bg_lig_b_stripped_spawner_b  # bg_lig_b.c, Lost-code stand-in (docs/LOST_CODE.md). Dead function for retail .rodata 0x6430..0x643B from stripped spawner. Retail has no copy
 snap_to_grid  # ranking_c.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
-spline_set_spawn_pos  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
-spline_set_spawn_rot_scale  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+bg_cas_set_coin_pos  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+bg_cas_set_coin_vel  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_line_scan  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_outside_ranges  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_deal_slots  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 prolog_stripped_file_name  # _prolog.c, Lost-code stand-in (docs/LOST_CODE.md). Dead function that places "main.c" at .data 0x418. Retail has no copy
-bg_aur_motes_start  # bg_aur.c, no GX caller: draws and moves ten motes, reconstructed from its .rodata and the same three functions of spline_b.c and bg_cas_d.c. Retail has no copy
-bg_aur_motes_update  # bg_aur.c, as bg_aur_motes_start
-bg_aur_motes_draw  # bg_aur.c, as bg_aur_motes_start
-effect_car_stripped_0  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_1  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_2  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_3  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_throw_debris  # effect_car.c, no GX caller: starts effect kind 26, reconstructed from its .rodata and the kind 26 handlers. Retail has no copy
-effect_car_stripped_5  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_6  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_stripped_7  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-fn_1_6AF70_slide  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
-fn_1_6AF70_trail_length  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
-fn_1_6AF70_trail_count  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
-fn_1_6AF70_life  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
-fn_1_6B8A4_limit  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
-fn_1_6B8A4_size  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
-custom_memcard_set_loaded  # custom_memcard.c, auto-inlined in fn_1_1317C4 and fn_1_1318D4 (out-of-line copy stripped)
-bg_cas_c_stripped_1  # bg_cas_c.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-bg_cas_c_stripped_2  # bg_cas_c.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-spline_print_shop_state  # spline_d.c, USA and PAL, no GX caller: debug print of the shop state, reconstructed from its format strings (.data 0x3E910..0x3E9B0). Retail has no copy
-update_mode  # live_camera.c, inlined two times in LiveCameraExec; its 9350.0f and 1800.0f pool before the 210.0 compare
+bg_aur_init_motes  # bg_aur.c, no GX caller: draws and moves ten motes, reconstructed from its .rodata and the same three functions of spline_b.c and bg_cas_d.c. Retail has no copy
+bg_aur_update_motes  # bg_aur.c, as bg_aur_init_motes
+bg_aur_draw_motes  # bg_aur.c, as bg_aur_init_motes
+effect_car_stripped_angle_color_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_stripped_half_and_34_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_stripped_angle_scale_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_stripped_tenth_and_two_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_spawn_water  # effect_car.c, no GX caller: starts effect kind 26, reconstructed from its .rodata and the kind 26 handlers. Retail has no copy
+effect_car_stripped_zero_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_stripped_tenth_and_nine_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_stripped_two_hundred_range_constants  # effect_car.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+effect_car_drift_slide_vel  # effect_car.c, auto-inlined in effect_car_spawn_drift_ptcl (out-of-line copy stripped)
+effect_car_drift_trail_length  # effect_car.c, auto-inlined in effect_car_spawn_drift_ptcl (out-of-line copy stripped)
+effect_car_drift_trail_count  # effect_car.c, auto-inlined in effect_car_spawn_drift_ptcl (out-of-line copy stripped)
+effect_car_drift_life  # effect_car.c, auto-inlined in effect_car_spawn_drift_ptcl (out-of-line copy stripped)
+effect_car_jump_clamp_power  # effect_car.c, auto-inlined in effect_car_spawn_jump_ptcl (out-of-line copy stripped)
+effect_car_jump_size  # effect_car.c, auto-inlined in effect_car_spawn_jump_ptcl (out-of-line copy stripped)
+custom_memcard_set_garage_loading  # custom_memcard.c, auto-inlined in custom_memcard_start_garage_load and custom_memcard_update_garage_load (out-of-line copy stripped)
+emb_projection_stripped_offset_constants  # bg_cas_c.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+emb_projection_stripped_color_constants  # bg_cas_c.c, Lost-code stand-in (docs/LOST_CODE.md). Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
+game_progress_print_shop_state  # spline_d.c, USA and PAL, no GX caller: debug print of the shop state, reconstructed from its format strings (.data 0x3E910..0x3E9B0). Retail has no copy
+live_camera_override_next_shot  # live_camera.c, inlined two times in LiveCameraExec; its 9350.0f and 1800.0f pool before the 210.0 compare
 phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
-unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start
+unit_sign  # phys.c, inlined in phys_calc_cylinder_end_hit; defined first because retail pools its limits at the TU start
 phys_dir_tiny  # phys.c, inlined at the direction-vector draws of DCFA4 and DD4DC; defined first because retail pools the 2^-23 double there
 phys_dir_scale  # phys.c, inlined at the same draws; retail pools 0.0f and 5.0f here
 phys_draw_color  # phys.c, inlined in DCFA4; retail pools 1.0f here, before the color table
 # Layout stubs of live_camera.c (lost-code stand-ins, docs/LOST_CODE.md): their code is stripped, their literals fix the retail .rodata order.
-live_camera_layout_rodata_cc   # live_camera.c, fn_1_10AF0 case-3 literals at .rodata 0xCC..0xF7
-live_camera_layout_rodata_130  # live_camera.c, removed-code literals at .rodata 0x130..0x14F
+live_camera_layout_rodata_cc   # live_camera.c, live_camera_update_course_shot case-3 literals at .rodata 0xCC..0xF7
+live_camera_layout_rodata_doubles  # live_camera.c, removed-code literals at .rodata 0x130..0x14F
 live_camera_layout_rodata_1c8  # live_camera.c, removed-code literal at .rodata 0x1C8
-input_update_buttons  # _prolog_b.c, inlined into pad_update_connections; MWCC also keeps the out-of-line copy of a plain static helper
-is_pressed  # _prolog_b.c, inlined through button_combo into pad_update_axes
-input_update_floats  # _prolog_b.c, inlined into pad_update_connections
-input_update_replay  # _prolog_b.c, inlined into pad_update_connections
-bg_common_start_records  # bg_common.c, inlined one time in Starter
-bg_win_c_layout_rodata_DD68  # bg_win_c.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub holding the unread .rodata 0xDD68..0xDDBC (a stripped helper). Retail has no copy
-fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
-ghost_probe_7E9E8  # ghost.c, Lost-code stand-in (docs/LOST_CODE.md). Stands in for a stripped function that first used lbl_1_bss_7E9E8 (.bss first-use order); retail has no copy
-som_probe_1810  # som.c, Lost-code stand-in (docs/LOST_CODE.md). Stands in for a stripped function that first used the decoder thread object lbl_1_bss_1810 (.bss first-use order); retail has no copy
+pad_update_buttons  # _prolog_b.c, inlined into pad_update; MWCC also keeps the out-of-line copy of a plain static helper
+is_pressed  # _prolog_b.c, inlined through button_combo into pad_update_controls
+pad_update_analog  # _prolog_b.c, inlined into pad_update
+pad_update_replay  # _prolog_b.c, inlined into pad_update
+starter_reset  # bg_common.c, inlined one time in Starter
+bg_win_c_standin_draw_constants  # bg_win_c.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub holding the unread .rodata 0xDD68..0xDDBC (a stripped helper). Retail has no copy
+background_update_playing_motion  # background.c, inlined two times in background_update_object_anims
+ghost_standin_clear_selected  # ghost.c, Lost-code stand-in (docs/LOST_CODE.md). Stands in for a stripped function that first used ghost_selected (.bss first-use order); retail has no copy
+som_standin_clear_thread  # som.c, Lost-code stand-in (docs/LOST_CODE.md). Stands in for a stripped function that first used the decoder thread object som_thread (.bss first-use order); retail has no copy
 ghost_debug_strings  # ghost.c, Lost-code stand-in (docs/LOST_CODE.md). Keeps the .data strings of stripped printing functions; retail has no copy
-phys_accelerate  # phys.c, inlined in fn_1_E3C38 and fn_1_E5CC4; defined right after fn_1_DD890 because retail pools the gravity constant there
-phys_slide  # phys.c, inlined in fn_1_E3C38 and fn_1_E5CC4; defined right after fn_1_DD890 because retail pools the gravity constant there
-phys_advance  # phys.c, inlined in fn_1_E3C38 and fn_1_E5CC4; defined right after fn_1_DD890 because retail pools the gravity constant there
-phys_print_vec  # phys.c, no retail caller: reconstructed from its three format strings (.data, after those of fn_1_E52F8)
+phys_accelerate  # phys.c, inlined in phys_calc_objs and phys_test_calc_objs; defined right after phys_draw_obj because retail pools the gravity constant there
+phys_slide  # phys.c, inlined in phys_calc_objs and phys_test_calc_objs; defined right after phys_draw_obj because retail pools the gravity constant there
+phys_advance  # phys.c, inlined in phys_calc_objs and phys_test_calc_objs; defined right after phys_draw_obj because retail pools the gravity constant there
+phys_print_vec  # phys.c, no retail caller: reconstructed from its three format strings (.data, after those of phys_print_speed_at_obj)
 phys_stripped_model_names  # phys.c, Lost-code stand-in (docs/LOST_CODE.md) (the last two model-name strings); retail has no copy
 phys_stripped_axis  # phys.c, Lost-code stand-in (docs/LOST_CODE.md) (the trailing {0, 0, 1}, green colours and 200.0f); retail has no copy
 phys_stripped_yellow  # phys.c, Lost-code stand-in (docs/LOST_CODE.md) (the trailing yellow colour image); retail has no copy
-fn_1_10AF0_shake  # live_camera.c, inlined one time in fn_1_10AF0
-fn_1_CFF94  # enemy_ctrl_b.c, GFZJ01 only: static there and inlined one time in fn_1_D0428
-fn_1_A5F44  # prog.c, PAL only: the progressive scan prompt PAL no longer calls (its strings and tables are in the retail data)
-fn_1_A6480  # prog.c, PAL only: the input half of the same prompt
-to_wide  # sel_static_disp_c.c, static helper USA and PAL; inlined in fn_1_14C35C (out-of-line copy stripped)
-change_mode  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
+live_camera_shake_if_near  # live_camera.c, inlined one time in live_camera_update_course_shot
+hud_draw_course_view_lap_count  # enemy_ctrl_b.c, GFZJ01 only: static there and inlined one time in hud_draw_course_view
+prog_draw_question  # prog.c, PAL only: the progressive scan prompt PAL no longer calls (its strings and tables are in the retail data)
+prog_step_question  # prog.c, PAL only: the input half of the same prompt
+to_wide  # sel_static_disp_c.c, static helper USA and PAL; inlined in result_tm_input_init (out-of-line copy stripped)
+result_set_mode  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
 scroll_to_place  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
 jump_to_place  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
-open_race_places  # sel_static_disp_c.c, static helper inlined in fn_1_14A328 and the replay functions (out-of-line copy stripped)
+open_race_places  # sel_static_disp_c.c, static helper inlined in result_time_main and the replay functions (out-of-line copy stripped)
 open_series_places  # sel_static_disp_c.c, static helper inlined in the series functions (out-of-line copy stripped)
-load_emblems  # sel_static_disp_d.c, static helper inlined in fn_1_1502BC (out-of-line copy stripped)
-fn_1_7B2E8_bounds  # screen_effect_b.c, inlined in fn_1_7B2E8
-draw_course  # screen_effect_b.c, inlined in fn_1_7B558
+parts_load_emblems  # sel_static_disp_d.c, static helper inlined in parts_load_car_emblems (out-of-line copy stripped)
+stage_calc_select_bounds  # screen_effect_b.c, inlined in stage_load_select
+stage_draw_select_model  # screen_effect_b.c, inlined in stage_draw_select
 face_set_projection  # face.c, inlined into FaceDisp; MWCC also keeps the out-of-line copy of a plain static helper
 face_draw_model  # face.c, inlined into FaceDisp
 screen_effect_create_heap  # screen_effect.c, no caller; inferred from its unread string, its size word and the paired free
-bg_win_banner_init  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
-bg_win_banner_open  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
-bg_win_draw_split_time  # bg_win_c.c, inlined into fn_1_15EFEC; MWCC also keeps the out-of-line copy of a plain static helper
+game_result_init_banner  # bg_win_c.c, inlined into game_result_draw_view_messages; MWCC also keeps the out-of-line copy of a plain static helper
+game_result_open_banner  # bg_win_c.c, inlined into game_result_draw_view_messages; MWCC also keeps the out-of-line copy of a plain static helper
+game_result_draw_lap_time  # bg_win_c.c, inlined into game_result_draw_view_messages; MWCC also keeps the out-of-line copy of a plain static helper
 camera_b_stripped_literals  # camera_b.c, Lost-code stand-in (docs/LOST_CODE.md). Dead function that places 0.02, 64.0f and 135.0 at .rodata 0x3B0. Retail has no copy
 camera_b_stripped_vectors  # camera_b.c, the same stand-in: two zero vectors at .rodata 0x3C8. Retail has no copy
 screen_effect_b_data_tail  # screen_effect_b.c, Lost-code stand-in (docs/LOST_CODE.md). Holds the unread "FC"/"ROAD_MDL_NOCOLI" .data strings
-sel_static_disp_stripped_head  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the literals at the head of .rodata, before fn_1_13198C); retail has no copy
-sel_static_disp_stripped_scales  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the 0.87f/9.0f/0.65f pool words after fn_1_136CC4); retail has no copy
+sel_static_disp_stripped_head  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the literals at the head of .rodata, before sels_disp_rob); retail has no copy
+sel_static_disp_stripped_scales  # sel_static_disp.c, Lost-code stand-in (docs/LOST_CODE.md) (the 0.87f/9.0f/0.65f pool words after sels_disp_car_ratings_row); retail has no copy

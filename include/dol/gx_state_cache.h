@@ -4,8 +4,8 @@
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 
-/* Shadow of the GX state set through the fn_800727xx..fn_800749xx setters, which skip redundant GX
- * calls. The display heap allocates it (fn_80070158 in avsystem.c); every byte starts as 0xFF, "not
+/* Shadow of the GX state set through the gx_cache_ setters, which skip redundant GX
+ * calls. av_system_init_lc (avsystem.c) reserves it in the locked cache; every byte starts as 0xFF, "not
  * set yet". Offsets and widths follow from the setters. */
 
 typedef enum GXStateTevBias {
@@ -63,7 +63,7 @@ typedef struct GXStateIndMtx {
 } GXStateIndMtx;
 
 typedef struct GXStateTevIndirect {
-    s32 stage, format, bias, matrix, wrapS, wrapT;
+    s32 indStage, format, bias, matrix, wrapS, wrapT;
     u8 addPrevious, unmodifiedLod;
     s32 alpha;
 } GXStateTevIndirect;
@@ -134,52 +134,52 @@ typedef struct GXStateCache {
     /* 0xC90 */ u8 pad_C90[0x10];
 } GXStateCache; /* 0xCA0 bytes */
 
-extern GXStateCache *lbl_801A6D38;
+extern GXStateCache *gx_cache;
 
-s32 fn_80072778(void);
-void fn_80072808(void);
-void fn_80072864(s32 mode);
-void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
-void fn_800729B0(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
-void fn_80072A50(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
-void fn_80072AB0(s32 stage, s32 ras, s32 tex);
-void fn_80072B28(u8 enable);
-void fn_80072B7C(u8 enable);
-void fn_80072BD0(u8 beforeTexture);
-void fn_80072C24(s32 stage, s32 a, s32 b, s32 c, s32 d);
-void fn_80072CC4(s32 stage, s32 a, s32 b, s32 c, s32 d);
-void fn_80072D64(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-void fn_80072E20(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
-void fn_80072EDC(s32 stage, s32 mode);
-void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
-void fn_800735C8(s32 stage, s32 select);
-void fn_80073620(s32 stage, s32 select);
-void fn_80073678(u8 count);
-void fn_800736C0(s32 index, GXStateColor color);
-void fn_80073778(void *object, s32 index);
-void fn_800737E4(f32 matrix[4][4], s32 type);
-void fn_80073898(u8 count);
-void fn_800738E0(s32 stage, s32 coord, s32 map);
-void fn_800739E0(s32 stage, s32 s, s32 t);
-void fn_80073A58(s32 id, const void *offset, s8 exponent);
-void fn_80073B50(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT, u8 addPrevious,
+s32 gx_cache_init(void);
+void gx_cache_invalidate(void);
+void gx_cache_set_cull_mode(s32 mode);
+void gx_cache_set_blend_mode(s32 type, s32 source, s32 dest, s32 op);
+void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
+void gx_cache_force_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
+void gx_cache_set_tev_swap_mode(s32 stage, s32 ras, s32 tex);
+void gx_cache_set_color_update(u8 enable);
+void gx_cache_set_alpha_update(u8 enable);
+void gx_cache_set_z_comp_loc(u8 beforeTexture);
+void gx_cache_set_tev_color_in(s32 stage, s32 a, s32 b, s32 c, s32 d);
+void gx_cache_set_tev_alpha_in(s32 stage, s32 a, s32 b, s32 c, s32 d);
+void gx_cache_set_tev_color_op(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
+void gx_cache_set_tev_alpha_op(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out);
+void gx_cache_set_tev_op(s32 stage, s32 mode);
+void gx_cache_set_tev_order(s32 stage, s32 coord, s32 map, s32 color);
+void gx_cache_set_tev_kcolor_sel(s32 stage, s32 select);
+void gx_cache_set_tev_kalpha_sel(s32 stage, s32 select);
+void gx_cache_set_num_tev_stages(u8 count);
+void gx_cache_set_tev_kcolor(s32 index, GXStateColor color);
+void gx_cache_load_tex_obj(void *object, s32 index);
+void gx_cache_set_projection(f32 matrix[4][4], s32 type);
+void gx_cache_set_num_ind_stages(u8 count);
+void gx_cache_set_ind_tex_order(s32 stage, s32 coord, s32 map);
+void gx_cache_set_ind_tex_coord_scale(s32 stage, s32 s, s32 t);
+void gx_cache_set_ind_tex_mtx(s32 id, const void *offset, s8 exponent);
+void gx_cache_set_tev_indirect(s32 stage, s32 indStage, s32 format, s32 bias, s32 matrix, s32 wrapS, s32 wrapT, u8 addPrevious,
                  u8 unmodifiedLod, s32 alpha);
-void fn_80073C6C(s32 stage);
-void fn_80073D60(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
-void fn_80073E8C(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u16 spacingT, s32 format, s32 matrix,
+void gx_cache_set_tev_direct(s32 stage);
+void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
+void gx_cache_set_tev_ind_tile(s32 stage, s32 indStage, u16 tileS, u16 tileT, u16 spacingS, u16 spacingT, s32 format, s32 matrix,
                  s32 bias, s32 alpha);
-void fn_80074188(u32 left, u32 top, u32 width, u32 height);
-void fn_8007423C(u16 left, u16 top, u16 width, u16 height);
-void fn_80074300(u16 left, u16 top, u16 width, u16 height);
-void fn_800743C4(u16 width, u16 height);
-void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap);
-void fn_800744F8(GXStateColor color, u32 z);
-void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix);
-void fn_80074660(u8 count);
-void fn_800746A8(u8 width, s32 offset);
-void fn_80074718(u8 size, s32 offset);
-void fn_80074788(u8 count);
-void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
-void fn_80074918(u8 enable, s32 func, u8 update);
+void gx_cache_set_scissor(u32 left, u32 top, u32 width, u32 height);
+void gx_cache_set_disp_copy_src(u16 left, u16 top, u16 width, u16 height);
+void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
+void gx_cache_set_disp_copy_dst(u16 width, u16 height);
+void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
+void gx_cache_set_copy_clear(GXStateColor color, u32 z);
+void gx_cache_set_tex_coord_gen2(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix);
+void gx_cache_set_num_tex_gens(u8 count);
+void gx_cache_set_line_width(u8 width, s32 offset);
+void gx_cache_set_point_size(u8 size, s32 offset);
+void gx_cache_set_num_chans(u8 count);
+void gx_cache_set_chan_ctrl(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 diffuse, s32 attenuation);
+void gx_cache_set_z_mode(u8 enable, s32 func, u8 update);
 
 #endif

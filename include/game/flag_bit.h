@@ -32,7 +32,7 @@
 #define BIT_TEST_MSB(word, n) PPC_RLWNM((word), ((n) + 1) & 31, 31, 31)
 
 /* Clears bit n of a flag word through the intrinsic. Used where retail shows it: a pointer reload before the store
- * (the name_entry.c files) or an unfolded constant mask (coli.c fn_1_1D0CC). */
+ * (the name_entry.c files) or an unfolded constant mask (coli.c coli_test_cylinder_road). */
 #define FLAG_CLEAR(word, n) ((word) = PPC_RLWINM((word), 0, (32 - (n)) & 31, (30 - (n)) & 31))
 
 #endif

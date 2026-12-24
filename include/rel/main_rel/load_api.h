@@ -3,10 +3,10 @@
 
 #include "types.h"
 
-s32 fn_1_45730(const void *name, void *handle);
-intptr_t fn_1_45850(void *handle);
-intptr_t fn_1_458A0(void *handle, void *addr, u32 length, u32 offset);
-u32 fn_1_45B2C(void *handle);
-s32 fn_1_465D0(const void *path, s32 kind);
+s32 load_open(const void *name, void *handle);
+intptr_t load_close(void *handle);
+intptr_t load_read(void *handle, void *addr, u32 length, u32 offset);
+u32 load_get_size(void *handle);
+s32 load_queue_file(const void *path, s32 kind);
 
 #endif

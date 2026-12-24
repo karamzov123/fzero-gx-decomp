@@ -3,7 +3,7 @@
 #include "types.h"
 
 OSTime OSGetTime(void);
-CARDDir *fn_8002C4BC(CARDControl *card);
+CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
@@ -26,7 +26,7 @@ s32 CARDRenameAsync(s32 chan, const char *old, const char *new, CARDCallback cal
         return result;
     }
     newNo = oldNo = -1;
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     for (fileNo = 0; fileNo < 127; fileNo++) {
         ent = &dir[fileNo];
         if (ent->gameName[0] == 0xff) {

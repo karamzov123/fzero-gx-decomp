@@ -34,12 +34,12 @@
 typedef struct {
     s16 angle;
     f32 scale;
-    f32 unk_8;
+    f32 cleared_float;
     f32 x;
     f32 y;
     f32 z;
     u8 pad_18[0x24];
-} OpSprite;
+} LicenseCardModel;
 
 /* A scene of the operation guide: name and its init/main/exit handlers. */
 typedef struct {
@@ -73,175 +73,175 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x484];
-    u32 a;
-    void *b, *c, *d, *e, *f, *g;
+    u32 cpu_driver;
+    void *b, *c, *d, *e, *f, *progress;
 } OpMachine;
 
 
 
 #include "game/game_main.h"
 
-extern u32 lbl_801A63C0;  /* random seed */
-extern u32 lbl_1_data_3D544[4];
+extern u32 game_rand_seed;  /* random seed */
+extern u32 hud_flags[4];
 #include "game/sound_streams.h"
 #include "rel/main_rel/pad_analog.h"
 
 #include "game/mode.h"
 #include "game/system_cursor.h"
-extern void (*lbl_1_bss_26C60)(void);
+extern void (*game_replay_event_reader)(void);
 
-extern void fn_1_2C688(void *);
-extern void pad_update_connections(void);
-extern MachineRecord *fn_1_36AD0(void);
+extern void car_phys_clear_course_state(void *);
+extern void pad_update(void);
+extern MachineRecord *game_get_machine_records_ptr(void);
 #ifdef __MWERKS__
-extern void fn_1_3EB78(s32, void *, void *, u32 *);
-extern void fn_1_3EC88(s32, void *);
+extern void game_set_player_cars(s32, void *, void *, u32 *);
+extern void game_set_player_entrants(s32, void *);
 #else
-extern void fn_1_3EB78(u8, void *, void *, u32 *);
-extern void fn_1_3EC88(u8, void *);
+extern void game_set_player_cars(u8, void *, void *, u32 *);
+extern void game_set_player_entrants(u8, void *);
 #endif
-extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
-extern void fn_1_3EF08(u8);
-extern void fn_1_3EF14(RaceState *);
-extern void fn_1_3EF8C(u8);
-extern void fn_1_3EFF0(void *, u8);
-extern void fn_1_3F02C(void *);
-extern int fn_1_3F038(void);
-extern void fn_1_3F894(void);
-extern u32 fn_1_3F8C0(void);
-extern void fn_1_3FBF4(u32);
-extern void game_b_load_extra_by_index(u32 index);
-extern void game_b_free_extra(u32 index);
-extern void fn_1_469BC(void);
-extern void fn_1_46EE8(void);
-extern void fn_1_49514(GXColor value);
-extern void fn_1_4BB0(void);
-extern void fn_1_4CF3C(f32, const char *, ...);
-extern void fn_1_4D0A0(void);
-extern void fn_1_4D0D4(GXColor color, f32 value);
-extern s8 fn_1_5370(s8, u32);
-extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
-extern void fn_1_55FF0(f32);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_56298(f32, f32, f32, f32);
-extern OpMachine *fn_1_86254(u32);
-extern void fn_1_985EC(void *);
+extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
+extern void game_set_demo_player_car_count(u8);
+extern void game_get_race_state(RaceState *);
+extern void game_set_race_mode(u8);
+extern void game_request_start(void *, u8);
+extern void game_set_exit_callback(void *);
+extern int game_run_frame(void);
+extern void game_request_immediate_exit(void);
+extern u32 game_get_race_heap(void);
+extern void game_set_pause_flag(u32);
+extern void scene_models_load(u32 index);
+extern void scene_models_free(u32 index);
+extern void load_cancel_all(void);
+extern void load_free_unlocked_slots(void);
+extern void font_set_color(GXColor value);
+extern void fade_stop(void);
+extern void font_printf_fit_width(f32, const char *, ...);
+extern void font_begin_text_bounds(void);
+extern void font_draw_frame(GXColor color, f32 value);
+extern s8 camera_set_type(s8, u32);
+extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
+extern void objput_set_alpha(f32);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_mul_color(f32, f32, f32, f32);
+extern void objput_set_add_color(f32, f32, f32, f32);
+extern OpMachine *car_get_body(u32);
+extern void burner_reset_car(void *);
 extern void sound_bgm_play(void *h, u8 track);
 extern f32 get_aspect_ratio(void);
 extern void set_perspective(f32, f32, f32, f32);
 extern void save_perspective(void);
 extern void restore_perspective(void);
-extern void fn_1_A8F78(void);
-extern void fn_1_D0790(void);
-extern void fn_1_D0D68(s32 arg0);
-extern void fn_1_F2E50(u32);
-extern void fn_1_F2EB8(void);
-extern void fn_1_F38C0(void);
-extern u32 fn_1_F453C(void *, u32 *, s32);
-extern void fn_1_F4794(u16);
-extern void fn_1_F47A0(u32);
+extern void debug_text_clear(void);
+extern void hud_hide_all(void);
+extern void hud_draw_energy_meter_for_operation(s32 car_index);
+extern void replay_set_mode(u32);
+extern void replay_start(void);
+extern void replay_init_playback(void);
+extern u32 replay_read_bits(void *, u32 *, s32);
+extern void replay_set_input_end(u16);
+extern void replay_set_random_seed(u32);
 extern void CalcSingleLight(void *);
-extern void camera_init(void);
+extern void camera_reset_first_view(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void fn_80006E10(const char *path);
+extern void av_file_change_dir(const char *path);
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void fn_8006CE1C(f32);
-extern void fn_8006E978(f32 *, OpVec *, OpVec *);
+extern void screen_fade_set_alpha(f32);
+extern void mathutil_quat_from_two_vecs(f32 *, OpVec *, OpVec *);
 #if VERSION == VERSION_JPN
 extern void GXSetProjectionv(f32 *);
 #else
-extern void fn_80072270(f32 *);
+extern void gxutil_set_projectionv(f32 *);
 #endif
-extern void fn_800737E4(f32 (*)[4], s32);
+extern void gx_cache_set_projection(f32 (*)[4], s32);
 #ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
+extern f32 mathutil_sin(s16);
 #else
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 #endif
 extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 
-void fn_8_5C54(s32 arg0);
-void fn_8_5FD4(void);
-void fn_8_6594(void *arg0);
-void fn_8_663C(void *arg0);
-void fn_8_67B0(void);
-void fn_8_67F8(void);
-void fn_8_6C90(void);
-void fn_8_6F1C(void);
-void fn_8_71A8(void);
-void fn_8_7484(void);
-void fn_8_7734(void);
-void fn_8_79C0(void);
-void fn_8_7C4C(void);
-void fn_8_7EFC(void);
-void fn_8_81AC(void);
-void fn_8_8440(void);
-void fn_8_86FC(void);
-void fn_8_89B8(void);
-void fn_8_8C44(void);
-void fn_8_8C48(void);
-void fn_8_8C80(void);
-void fn_8_8E00(void);
-void fn_8_988C(void);
-void fn_8_9B04(void);
-void fn_8_9B40(void);
-void fn_8_9B44(void);
-void fn_8_9FB4(void);
-void fn_8_A3A4(void);
-void fn_8_A954(void);
-void fn_8_ABBC(void);
-void fn_8_ADF4(void);
-void fn_8_B138(void);
-void fn_8_B380(void);
-void fn_8_B840(void);
-void fn_8_BAEC(void);
-void fn_8_BC04(void);
-void fn_8_BD08(void);
-void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right);
-void fn_8_C9A8(s32 x, s32 y, f32 alpha);
-void fn_8_CC2C(void *state, void *value);
-void fn_8_CC4C(s32 x, s32 y);
+void operation_read_replay(s32 starts_race);
+void operation_read_replay_events(void);
+void operation_race_setup(void *race_state);
+void license_card_race_setup(void *race_state);
+void operation_race_exit(void);
+void license_card_race_exit(void);
+void operation_show_page_accelerator(void);
+void operation_show_page_air_brake(void);
+void operation_show_page_steering(void);
+void operation_show_page_dash_plate(void);
+void operation_show_page_normal_turn(void);
+void operation_show_page_slide_turn(void);
+void operation_show_page_drift_turn(void);
+void operation_show_page_booster(void);
+void operation_show_page_booster_energy(void);
+void operation_show_page_energy_meter(void);
+void operation_show_page_pit(void);
+void operation_show_page_jump(void);
+void operation_show_page_dummy(void);
+void operation_watch_init(void);
+void operation_watch_exit(void);
+void operation_watch_main(void);
+void operation_menu_init(void);
+void operation_menu_main(void);
+void operation_menu_exit(void);
+void license_card_show_page_variations(void);
+void license_card_show_page_original_machine(void);
+void license_card_show_page_pilot_points(void);
+void license_card_show_page_parts_exchange(void);
+void license_card_show_page_saved_data(void);
+void license_card_show_page_password(void);
+void license_card_show_page_internet_ranking(void);
+void license_card_show_page_ax_exchange(void);
+void license_card_show_page_machine_data(void);
+void license_card_fade_to_internet_ranking(void);
+void license_card_fade_to_memcard(void);
+void license_card_update_pages(void);
+void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right);
+void license_card_draw_url(s32 x, s32 y, f32 alpha);
+void license_card_skew_callback(void *state, void *value);
+void operation_draw_pointer(s32 x, s32 y);
 
-static s32 lbl_8_bss_2A8 = 0;   /* the guide's music has been started */
-static u32 lbl_8_bss_2AC = 0;   /* bit position in the replay stream */
-static u8 *lbl_8_bss_2B0 = 0;   /* replay stream buffer */
-static s32 lbl_8_bss_2B4 = 0;
-static CarPart *lbl_8_bss_2B8 = 0; /* card models */
-static CarPart *lbl_8_bss_2BC = 0;
-static s32 lbl_8_bss_2C0 = 0;   /* scene countdown */
-static s32 lbl_8_bss_2C4 = 0;
-static s32 lbl_8_bss_2C8 = 0;   /* card page frame */
-static OpSprite lbl_8_bss_2CC;
-static OpSprite lbl_8_bss_308;
-static OpSprite lbl_8_bss_344;
-static OpSprite lbl_8_bss_380;
-static s32 lbl_8_bss_3BC;
-static s32 lbl_8_bss_3C0;
-static s32 lbl_8_bss_3C4;
-static s32 lbl_8_bss_3C8;
-static s32 lbl_8_bss_3CC;   /* help page frame */
-static s32 lbl_8_bss_3D0;   /* help page duration */
-static s32 lbl_8_bss_3D4;   /* guide frame */
-static s32 lbl_8_bss_3D8;   /* the replay is paused under the page */
-static s32 lbl_8_bss_3DC;   /* current help page */
-static s32 lbl_8_bss_3E0;
-static u8 *lbl_8_bss_3E4[9];  /* replay data per demo */
-static u8 *lbl_8_bss_408[9];  /* machine per demo */
-static u8 *lbl_8_bss_42C[9];
-static u8 *lbl_8_bss_450[9];
-static u8 *lbl_8_bss_474[9][4];
-static u32 lbl_8_bss_504[9];  /* replay data size */
-static s32 lbl_8_bss_528;
-static u8 lbl_8_bss_52C[0x14];  /* not referenced by any retail function */
+static s32 operation_guide_music_started = 0;   /* the guide's music has been started */
+static u32 operation_replay_bit_position = 0;   /* bit position in the replay stream */
+static u8 *operation_stream = 0;   /* replay stream buffer */
+static s32 operation_race_setup_cleared = 0;
+static CarPart *license_card_car_a = 0; /* card models */
+static CarPart *license_card_car_b = 0;
+static s32 operation_start_timer = 0;   /* scene countdown */
+static s32 license_card_page_changed = 0;
+static s32 license_card_frame = 0;   /* card page frame */
+static LicenseCardModel license_card_card;
+static LicenseCardModel license_card_ring_model;
+static LicenseCardModel license_card_car_model;
+static LicenseCardModel license_card_logo_model;
+static s32 license_card_variations_blink;
+static s32 license_card_banner_blink;
+static s32 license_card_parts_exchange_active;
+static s32 license_card_parts_exchange_frames;
+static s32 operation_page_frames_left;   /* help page frame */
+static s32 operation_page_duration_frames;   /* help page duration */
+static s32 operation_frame;   /* guide frame */
+static s32 operation_is_paused;   /* the replay is paused under the page */
+static s32 operation_page;   /* current help page */
+static s32 operation_flash_frames;
+static u8 *operation_replay_data[9];  /* replay data per demo */
+static u8 *operation_demo_car_data[9];  /* machine per demo */
+static u8 *operation_demo_progress_data[9];
+static u8 *operation_demo_curve_cache_data[9];
+static u8 *operation_demo_track_query_data[9][4];
+static u32 operation_demo_replay_sizes[9];  /* replay data size */
+static s32 operation_pause_cue_timer;
+static u8 operation_unused_20_bytes[0x14];  /* not referenced by any retail function */
 
 /* Link states and race events (debug names; nothing in the REL reads them). */
-char lbl_8_data_7E50[4] = "NON";
-static char *lbl_8_data_8050[45] = {
-    lbl_8_data_7E50,
+char title_str_non[4] = "NON";
+static char *title_link_state_names[45] = {
+    title_str_non,
     "MASTER RECV",
     "MASTER SEND",
     "SLAVE SEND",
@@ -287,234 +287,234 @@ static char *lbl_8_data_8050[45] = {
     "PAUSE",
     "ERROR",
 };
-static char *lbl_8_data_814C[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
-static OpMode lbl_8_data_817C[2] = {
-    {"menu", fn_8_988C, fn_8_9B04, fn_8_9B40},
-    {"watch", fn_8_8C48, fn_8_8E00, fn_8_8C80},
+static char *title_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
+static OpMode title_str_menu_watch_modes[2] = {
+    {"menu", operation_menu_init, operation_menu_main, operation_menu_exit},
+    {"watch", operation_watch_init, operation_watch_main, operation_watch_exit},
 };
 
 /* Help page text: English, German, French, Spanish, Italian, Japanese. */
-static char *lbl_8_data_81BC[6] = {"ACCELERATOR\n", "", "", "", "", "\203A\203N\203Z\203\213\n"};
-static char *lbl_8_data_81F0[6] = {"speed up.\n", "", "", "", "", "\211\301\221\254\202\265\202\334\202\267\201B\n"};
-static char *lbl_8_data_8224[6] = {"AIR BRAKE\n", "", "", "", "", "\203G\203A\203u\203\214\201[\203L\n"};
-static char *lbl_8_data_8258[6] = {"slow down.\n", "", "", "", "", "\214\270\221\254\202\265\202\334\202\267\201B\n"};
-static char *lbl_8_data_828C[6] = {"STEERING\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\n"};
-static char *lbl_8_data_82E4[6] = {"Control your machine with\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\306\203A\203N\203Z\203\213\202\305\203}\203V\203\223\202\360\n"};
-static char *lbl_8_data_8344[6] = {"the steering wheel and the accelerator.\n", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"};
-static char *lbl_8_data_837C[6] = {"DASH PLATE\n", "", "", "", "", "\203_\203b\203V\203\205\203v\203\214\201[\203g\n"};
-static char *lbl_8_data_83E4[6] = {"Speed will temporarily increase\n", "", "", "", "", "\222\312\211\337\202\267\202\351\202\306\203X\203s\201[\203h\202\252\210\352\216\236\223I\202\311\203A\203b\203v\202\265\202\334\202\267\n"};
-static char *lbl_8_data_8420[6] = {"when passing over a dash plate.\n", "", "", "", "", ""};
-static char *lbl_8_data_8458[6] = {"NORMAL TURN\n", "", "", "", "", "\203m\201[\203}\203\213\203^\201[\203\223\n"};
-static char *lbl_8_data_84B8[6] = {"Cornering with the steering.\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\276\202\257\202\314\203R\201[\203i\203\212\203\223\203O\202\305\202\267\201B\n"};
-static char *lbl_8_data_84EC[6] = {"SLIDE TURN\n", "", "", "", "", "\203X\203\211\203C\203h\203^\201[\203\223\n"};
-static char *lbl_8_data_8554[6] = {"Pull the paddle while cornering.\n", "", "", "", "", "\203R\201[\203i\203\212\203\223\203O\222\206\202\311\203p\203h\203\213\203\214\203o\201[\202\360\210\370\202\253\202\334\202\267\201B\n"};
-static char *lbl_8_data_8588[6] = {"DRIFT TURN\n", "", "", "", "", "\203h\203\212\203t\203g\203^\201[\203\223\n"};
-static char *lbl_8_data_8600[6] = {"Brake before you enter the curve with the accelerator\n", "", "", "", "", "\203R\201[\203i\201[\202\314\216\350\221O\202\305\203A\203N\203Z\203\213\202\360\223\245\202\361\202\276\202\334\202\334\n"};
-static char *lbl_8_data_8674[6] = {"stepped on, then turn the steering wheel.\n", "", "", "", "", "\203u\203\214\201[\203L\202\360\214y\202\255\223\245\202\335\202\310\202\252\202\347\203X\203e\203A\203\212\203\223\203O\202\360\220\330\202\350\202\334\202\267\n"};
-static char *lbl_8_data_86A4[6] = {"BOOSTER\n", "", "", "", "", "\203u\201[\203X\203g\n"};
-static char *lbl_8_data_8704[6] = {"The speed of the machine will instantly\n", "", "", "", "", "2\216\374\226\332\202\251\202\347\216g\227p\211\302\224\\\202\305\202\267\201B\n"};
-static char *lbl_8_data_8770[6] = {"increase by pressing the boost button once.\n", "", "", "", "", "\217u\212\324\223I\202\311\203X\203s\201[\203h\202\252\203A\203b\203v\202\265\202\334\202\267\201B\n"};
-static char *lbl_8_data_87DC[6] = {"Use the booster as many times as you want;\n", "", "", "", "", "\203u\201[\203X\203^\201[\202\311\211\361\220\224\220\247\214\300\202\315\202\240\202\350\202\334\202\271\202\361\202\252\201A\n"};
-static char *lbl_8_data_8840[6] = {"however, usage depletes the energy.\n", "", "", "", "", "\216g\227p\202\267\202\351\202\306\203G\203l\203\213\203M\201[\202\360\217\301\224\357\202\265\202\334\202\267\201B\n"};
-static char *lbl_8_data_887C[6] = {"ENERGY METER\n", "", "", "", "", "\203G\203i\203W\201[\203\201\201[\203^\201[\n"};
-static char *lbl_8_data_88D0[6] = {"No energy, no boost.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252" "0\202\311\202\310\202\351\202\306\203u\201[\203X\203^\201[\202\315\n"};
-static char *lbl_8_data_88FC[6] = {"", "", "", "", "", "\216g\227p\202\305\202\253\202\334\202\271\202\361\201B\n"};
-static char *lbl_8_data_8924[6] = {"PIT\n", "", "", "", "", "\203s\203b\203g\n"};
-static char *lbl_8_data_8974[6] = {"Energy can be replenished\n", "", "", "", "", "\203s\203b\203g\203G\203\212\203A\202\360\221\226\215s\202\267\202\351\202\306\n"};
-static char *lbl_8_data_89CC[6] = {"by traveling through the pit area.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252\211\361\225\234\202\265\202\334\202\267\201B\n"};
-static char *lbl_8_data_89F8[6] = {"JUMP\n", "", "", "", "", "\203W\203\203\203\223\203v\n"};
-static char *lbl_8_data_8A58[6] = {"Pull or press the steering wheel to\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n"};
-static char *lbl_8_data_8ABC[6] = {"adjust your leap and landing point.\n", "", "", "", "", "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B"};
+static char *operation_text_accelerator[6] = {"ACCELERATOR\n", "", "", "", "", "\203A\203N\203Z\203\213\n"};
+static char *operation_captions_speed_up[6] = {"speed up.\n", "", "", "", "", "\211\301\221\254\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_air_brake[6] = {"AIR BRAKE\n", "", "", "", "", "\203G\203A\203u\203\214\201[\203L\n"};
+static char *operation_captions_slow_down[6] = {"slow down.\n", "", "", "", "", "\214\270\221\254\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_steering[6] = {"STEERING\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\n"};
+static char *operation_captions_control_your_machine_with[6] = {"Control your machine with\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\306\203A\203N\203Z\203\213\202\305\203}\203V\203\223\202\360\n"};
+static char *operation_captions_the_steering_wheel_and_the_accelerator[6] = {"the steering wheel and the accelerator.\n", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\213\202\265\202\304\202\255\202\276\202\263\202\242\201B\n"};
+static char *operation_captions_dash_plate[6] = {"DASH PLATE\n", "", "", "", "", "\203_\203b\203V\203\205\203v\203\214\201[\203g\n"};
+static char *operation_captions_speed_will_temporarily_increase[6] = {"Speed will temporarily increase\n", "", "", "", "", "\222\312\211\337\202\267\202\351\202\306\203X\203s\201[\203h\202\252\210\352\216\236\223I\202\311\203A\203b\203v\202\265\202\334\202\267\n"};
+static char *operation_captions_when_passing_over_a_dash_plate[6] = {"when passing over a dash plate.\n", "", "", "", "", ""};
+static char *operation_captions_normal_turn[6] = {"NORMAL TURN\n", "", "", "", "", "\203m\201[\203}\203\213\203^\201[\203\223\n"};
+static char *operation_captions_cornering_with_the_steering[6] = {"Cornering with the steering.\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\276\202\257\202\314\203R\201[\203i\203\212\203\223\203O\202\305\202\267\201B\n"};
+static char *operation_captions_slide_turn[6] = {"SLIDE TURN\n", "", "", "", "", "\203X\203\211\203C\203h\203^\201[\203\223\n"};
+static char *operation_captions_pull_the_paddle_while_cornering[6] = {"Pull the paddle while cornering.\n", "", "", "", "", "\203R\201[\203i\203\212\203\223\203O\222\206\202\311\203p\203h\203\213\203\214\203o\201[\202\360\210\370\202\253\202\334\202\267\201B\n"};
+static char *operation_captions_drift_turn[6] = {"DRIFT TURN\n", "", "", "", "", "\203h\203\212\203t\203g\203^\201[\203\223\n"};
+static char *operation_captions_brake_before_you_enter_the_curve[6] = {"Brake before you enter the curve with the accelerator\n", "", "", "", "", "\203R\201[\203i\201[\202\314\216\350\221O\202\305\203A\203N\203Z\203\213\202\360\223\245\202\361\202\276\202\334\202\334\n"};
+static char *operation_captions_stepped_on_then_turn_the_steering[6] = {"stepped on, then turn the steering wheel.\n", "", "", "", "", "\203u\203\214\201[\203L\202\360\214y\202\255\223\245\202\335\202\310\202\252\202\347\203X\203e\203A\203\212\203\223\203O\202\360\220\330\202\350\202\334\202\267\n"};
+static char *operation_captions_booster[6] = {"BOOSTER\n", "", "", "", "", "\203u\201[\203X\203g\n"};
+static char *operation_captions_the_speed_of_the_machine_will[6] = {"The speed of the machine will instantly\n", "", "", "", "", "2\216\374\226\332\202\251\202\347\216g\227p\211\302\224\\\202\305\202\267\201B\n"};
+static char *operation_captions_increase_by_pressing_the_boost_button[6] = {"increase by pressing the boost button once.\n", "", "", "", "", "\217u\212\324\223I\202\311\203X\203s\201[\203h\202\252\203A\203b\203v\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_use_the_booster_as_many_times[6] = {"Use the booster as many times as you want;\n", "", "", "", "", "\203u\201[\203X\203^\201[\202\311\211\361\220\224\220\247\214\300\202\315\202\240\202\350\202\334\202\271\202\361\202\252\201A\n"};
+static char *operation_captions_however_usage_depletes_the_energy[6] = {"however, usage depletes the energy.\n", "", "", "", "", "\216g\227p\202\267\202\351\202\306\203G\203l\203\213\203M\201[\202\360\217\301\224\357\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_energy_meter[6] = {"ENERGY METER\n", "", "", "", "", "\203G\203i\203W\201[\203\201\201[\203^\201[\n"};
+static char *operation_captions_no_energy_no_boost[6] = {"No energy, no boost.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252" "0\202\311\202\310\202\351\202\306\203u\201[\203X\203^\201[\202\315\n"};
+static char *operation_captions_energy_zero_cannot_use[6] = {"", "", "", "", "", "\216g\227p\202\305\202\253\202\334\202\271\202\361\201B\n"};
+static char *operation_captions_pit[6] = {"PIT\n", "", "", "", "", "\203s\203b\203g\n"};
+static char *operation_captions_energy_can_be_replenished[6] = {"Energy can be replenished\n", "", "", "", "", "\203s\203b\203g\203G\203\212\203A\202\360\221\226\215s\202\267\202\351\202\306\n"};
+static char *operation_captions_by_traveling_through_the_pit_area[6] = {"by traveling through the pit area.\n", "", "", "", "", "\203G\203l\203\213\203M\201[\202\252\211\361\225\234\202\265\202\334\202\267\201B\n"};
+static char *operation_captions_jump[6] = {"JUMP\n", "", "", "", "", "\203W\203\203\203\223\203v\n"};
+static char *operation_captions_pull_or_press_the_steering_wheel[6] = {"Pull or press the steering wheel to\n", "", "", "", "", "\203X\203e\203A\203\212\203\223\203O\202\314\217\343\211\272\202\305\224\362\213\227\227\243\202\342\n"};
+static char *operation_captions_adjust_your_leap_and_landing_point[6] = {"adjust your leap and landing point.\n", "", "", "", "", "\222\205\222n\222n\223_\202\360\203R\203\223\203g\203\215\201[\203\213\202\305\202\253\202\334\202\267\201B"};
 
 #include "game/race_result.h"
 
 
-#define OP_READ(n) fn_1_F453C(lbl_8_bss_2B0, &lbl_8_bss_2AC, (n))
+#define OP_READ(n) replay_read_bits(operation_stream, &operation_replay_bit_position, (n))
 
-void fn_8_5C54(s32 arg0) {
-    u8 locC[4];
+void operation_read_replay(s32 starts_race) {
+    u8 player_cars[4];
     MachineEntrant info[4];
-    u8 loc8[4];
+    u8 car_colors[4];
     u32 a;
     u32 count;
     s32 k;
     u32 i;
     u32 j;
     u8 *src;
-    s32 tmp;
+    s32 read_value;
     s32 n;
 
-    lbl_8_bss_2AC = 0;
-    tmp = OP_READ(8);
-    tmp;
-    tmp = OP_READ(6);
-    a = tmp;
-    fn_1_F47A0(OP_READ(32));
-    tmp = OP_READ(32);
-    lbl_801A63C0 = tmp;
-    tmp = OP_READ(5);
-    count = tmp;
-    tmp = OP_READ(3);
-    lbl_1_bss_8B3A0.unk_8 = tmp;
-    tmp = OP_READ(2);
-    tmp;
+    operation_replay_bit_position = 0;
+    read_value = OP_READ(8);
+    read_value;
+    read_value = OP_READ(6);
+    a = read_value;
+    replay_set_random_seed(OP_READ(32));
+    read_value = OP_READ(32);
+    game_rand_seed = read_value;
+    read_value = OP_READ(5);
+    count = read_value;
+    read_value = OP_READ(3);
+    race_select.class_id = read_value;
+    read_value = OP_READ(2);
+    read_value;
     n = 0;
     for (i = 0; i < count; i++) {
-        tmp = OP_READ(1);
-        lbl_1_bss_26B80[i].is_player = tmp;
-        tmp = OP_READ(6);
-        lbl_1_bss_26B80[i].car = tmp;
-        if (lbl_1_bss_26B80[i].is_player != 0) {
-            tmp = OP_READ(2);
-            lbl_1_bss_26B80[i].color = tmp;
-            tmp = OP_READ(7);
-            lbl_1_bss_26B80[i].level = tmp;
+        read_value = OP_READ(1);
+        game_grid_slots[i].is_player = read_value;
+        read_value = OP_READ(6);
+        game_grid_slots[i].car = read_value;
+        if (game_grid_slots[i].is_player != 0) {
+            read_value = OP_READ(2);
+            game_grid_slots[i].color = read_value;
+            read_value = OP_READ(7);
+            game_grid_slots[i].balance = read_value;
             k = n & 0xFF;
-            locC[k] = lbl_1_bss_26B80[i].car;
-            loc8[k] = lbl_1_bss_26B80[i].color;
-            tmp = OP_READ(1);
-            if ((u8)tmp) {
+            player_cars[k] = game_grid_slots[i].car;
+            car_colors[k] = game_grid_slots[i].color;
+            read_value = OP_READ(1);
+            if ((u8)read_value) {
                 for (j = 0; j < 0x81C0; j++) {
-                    tmp = OP_READ(8);
-                    ((u8 *)&fn_1_36AD0()[i])[j] = tmp;
+                    read_value = OP_READ(8);
+                    ((u8 *)&game_get_machine_records_ptr()[i])[j] = read_value;
                 }
-                src = (u8 *)&fn_1_36AD0()[i].entrant;
-                fn_80008BA8(&info[k], src, 12);
+                src = (u8 *)&game_get_machine_records_ptr()[i].entrant;
+                mem_util_copy(&info[k], src, 12);
             } else {
-                info[k].car = lbl_1_bss_26B80[i].car;
-                info[k].color = 1 << lbl_1_bss_26B80[i].color;
-                info[k].level = lbl_1_bss_26B80[i].level;
-                info[k].unk_4 = 0;
+                info[k].car = game_grid_slots[i].car;
+                info[k].color = 1 << game_grid_slots[i].color;
+                info[k].balance = game_grid_slots[i].balance;
+                info[k].part_count = 0;
                 info[k].emblem_count = 0;
-                info[k].unk_5 = 0;
-                info[k].unk_0 = 0;
-                fn_80008BEC(info[i].name, 0x41, 5);
+                info[k].cleared_byte = 0;
+                info[k].cleared_lead_byte = 0;
+                mem_util_set(info[i].name, 0x41, 5);
             }
             n++;
         } else {
-            lbl_1_bss_26B80[i].color = 0;
-            lbl_1_bss_26B80[i].level = 0;
+            game_grid_slots[i].color = 0;
+            game_grid_slots[i].balance = 0;
         }
     }
     for (k = 0; k < (n & 0xFF); k++) {
-        tmp = OP_READ(2);
-        lbl_1_bss_7EFD8.unk_38[k] = tmp + 1;
+        read_value = OP_READ(2);
+        replay_state.controller_kinds[k] = read_value + 1;
     }
-    if (arg0 != 0) {
-        fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, a, 10, count, 0);
-        fn_1_3EB78(n, locC, loc8, 0);
-        fn_1_3EC88(n, info);
-        fn_1_3EFF0(fn_8_6594, 1);
-        fn_1_3F02C(fn_8_67B0);
+    if (starts_race != 0) {
+        game_set_race_mode(6);
+        game_init_race_state(0, 3, 1, a, 10, count, 0);
+        game_set_player_cars(n, player_cars, car_colors, 0);
+        game_set_player_entrants(n, info);
+        game_request_start(operation_race_setup, 1);
+        game_set_exit_callback(operation_race_exit);
     }
 }
 
-static inline f32 op_read_f32(void) {
+static inline f32 operation_read_f32(void) {
     u32 bits = OP_READ(32);
     return *(f32 *)&bits;
 }
 
-void fn_8_5FD4(void) {
+void operation_read_replay_events(void) {
     RaceState race;
     s32 i;
     s32 j;
 
-    fn_1_3EF14(&race);
-    lbl_1_bss_7EFD8.buffer->event_count = OP_READ(8);
-    lbl_1_bss_7EFD8.player_count = race.unk_8;
-    for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
-        lbl_1_bss_7EFD8.buffer->events[i].first_frame = OP_READ(14);
-        lbl_1_bss_7EFD8.buffer->events[i].last_frame = OP_READ(14);
-        lbl_1_bss_7EFD8.buffer->events[i].kind = OP_READ(4);
-        lbl_1_bss_7EFD8.buffer->events[i].index = OP_READ(5);
-        lbl_1_bss_7EFD8.buffer->events[i].value = OP_READ(5);
-        lbl_1_bss_7EFD8.buffer->events[i].count = OP_READ(5);
-        lbl_1_bss_7EFD8.buffer->events[i].result = OP_READ(5);
-        lbl_1_bss_7EFD8.buffer->events[i].stage = OP_READ(5);
-        for (j = 0; j < lbl_1_bss_7EFD8.player_count; j++) {
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].x = op_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].y = op_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].begin[j].z = op_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].x = op_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].y = op_read_f32();
-            lbl_1_bss_7EFD8.buffer->events[i].end[j].z = op_read_f32();
+    game_get_race_state(&race);
+    replay_state.buffer->event_count = OP_READ(8);
+    replay_state.player_count = race.player_count;
+    for (i = 0; i < replay_state.buffer->event_count; i++) {
+        replay_state.buffer->events[i].first_frame = OP_READ(14);
+        replay_state.buffer->events[i].last_frame = OP_READ(14);
+        replay_state.buffer->events[i].kind = OP_READ(4);
+        replay_state.buffer->events[i].car_index = OP_READ(5);
+        replay_state.buffer->events[i].other_car_index = OP_READ(5);
+        replay_state.buffer->events[i].start_rank = OP_READ(5);
+        replay_state.buffer->events[i].rank = OP_READ(5);
+        replay_state.buffer->events[i].leader = OP_READ(5);
+        for (j = 0; j < replay_state.player_count; j++) {
+            replay_state.buffer->events[i].begin[j].x = operation_read_f32();
+            replay_state.buffer->events[i].begin[j].y = operation_read_f32();
+            replay_state.buffer->events[i].begin[j].z = operation_read_f32();
+            replay_state.buffer->events[i].end[j].x = operation_read_f32();
+            replay_state.buffer->events[i].end[j].y = operation_read_f32();
+            replay_state.buffer->events[i].end[j].z = operation_read_f32();
         }
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.x = op_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.y = op_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_begin.z = op_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.x = op_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.y = op_read_f32();
-        lbl_1_bss_7EFD8.buffer->events[i].stage_end.z = op_read_f32();
+        replay_state.buffer->events[i].stage_begin.x = operation_read_f32();
+        replay_state.buffer->events[i].stage_begin.y = operation_read_f32();
+        replay_state.buffer->events[i].stage_begin.z = operation_read_f32();
+        replay_state.buffer->events[i].stage_end.x = operation_read_f32();
+        replay_state.buffer->events[i].stage_end.y = operation_read_f32();
+        replay_state.buffer->events[i].stage_end.z = operation_read_f32();
     }
 
-    lbl_1_bss_7EFD8.buffer->index = OP_READ(13);
-    for (i = 0; i <= lbl_1_bss_7EFD8.buffer->index; i++) {
-        lbl_1_bss_7EFD8.buffer->inputs[i].requests = OP_READ(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].brake = OP_READ(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].pitch = OP_READ(7);
-        lbl_1_bss_7EFD8.buffer->inputs[i].side = OP_READ(7);
-        lbl_1_bss_7EFD8.buffer->inputs[i].count = OP_READ(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].steer = OP_READ(8);
-        lbl_1_bss_7EFD8.buffer->inputs[i].accel = OP_READ(8);
+    replay_state.buffer->index = OP_READ(13);
+    for (i = 0; i <= replay_state.buffer->index; i++) {
+        replay_state.buffer->inputs[i].requests = OP_READ(8);
+        replay_state.buffer->inputs[i].slide = OP_READ(8);
+        replay_state.buffer->inputs[i].accel = OP_READ(7);
+        replay_state.buffer->inputs[i].brake = OP_READ(7);
+        replay_state.buffer->inputs[i].count = OP_READ(8);
+        replay_state.buffer->inputs[i].steer = OP_READ(8);
+        replay_state.buffer->inputs[i].pitch = OP_READ(8);
     }
-    fn_1_F4794(lbl_1_bss_7EFD8.buffer->index);
-    lbl_1_bss_7EFD8.buffer->index = 0;
+    replay_set_input_end(replay_state.buffer->index);
+    replay_state.buffer->index = 0;
 }
 
-int fn_8_6558(void) {
+int operation_race_update(void) {
     return 0;
 }
 
-int fn_8_6560(void) {
+int operation_race_check_end(void) {
     return 0;
 }
 
-int fn_8_6568(void) {
+int operation_race_update_paused(void) {
     return 2;
 }
 
-s32 fn_8_6570(void) {
-    fn_1_D0790();
+s32 operation_race_start(void) {
+    hud_hide_all();
     return 0;
 }
 
 
-void fn_8_6594(void *arg0) {
-    RaceState *task = arg0;
-    u32 t2;
-    task->unk_A8 = (GameStepFn)fn_8_6558;
-    task->unk_C4 = (s32 (*)(void))fn_8_6568;
-    task->unk_CC = (GameModeFn)fn_8_6560;
-    task->unk_AC = (GameStepFn)fn_8_6570;
-    fn_1_5370(0, 0);
-    task->unk_0 |= 513;
-    task->unk_0 |= 0x800000;
-    lbl_8_bss_2B4 = 0;
-    t2 = OSSetCurrentHeap(fn_1_3F8C0());
-    fn_1_47F74(148);
-    OSSetCurrentHeap(t2);
+void operation_race_setup(void *race_state) {
+    RaceState *race = race_state;
+    u32 previous_heap;
+    race->race_update = (GameStepFn)operation_race_update;
+    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
+    race->check_race_end = (GameModeFn)operation_race_check_end;
+    race->race_start_init = (GameStepFn)operation_race_start;
+    camera_set_type(0, 0);
+    race->flags |= 513;
+    race->flags |= 0x800000;
+    operation_race_setup_cleared = 0;
+    previous_heap = OSSetCurrentHeap(game_get_race_heap());
+    bitmap_load(148);
+    OSSetCurrentHeap(previous_heap);
 }
 
-void fn_8_663C(void *arg0) {
-    RaceState *task = arg0;
+void license_card_race_setup(void *race_state) {
+    RaceState *race = race_state;
     PartSelection parts1;
     PartSelection parts0;
-    u32 t2;
+    u32 previous_heap;
 
-    task->unk_A8 = (GameStepFn)fn_8_6558;
-    task->unk_C4 = (s32 (*)(void))fn_8_6568;
-    task->unk_CC = (GameModeFn)fn_8_6560;
-    task->unk_AC = (GameStepFn)fn_8_6570;
-    task->unk_0 |= 513;
-    task->unk_0 = (task->unk_0 | 0x200000) | 256;
-    task->unk_0 |= 32768;
-    task->unk_0 |= 0x1000000;
-    lbl_8_bss_2B4 = 0;
-    fn_1_5370(1, 0);
-    t2 = OSSetCurrentHeap(fn_1_3F8C0());
-    lbl_8_bss_2B8 = fn_1_4630(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
-    lbl_8_bss_2BC = fn_1_4630(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
+    race->race_update = (GameStepFn)operation_race_update;
+    race->race_update_paused = (s32 (*)(void))operation_race_update_paused;
+    race->check_race_end = (GameModeFn)operation_race_check_end;
+    race->race_start_init = (GameStepFn)operation_race_start;
+    race->flags |= 513;
+    race->flags = (race->flags | 0x200000) | 256;
+    race->flags |= 32768;
+    race->flags |= 0x1000000;
+    operation_race_setup_cleared = 0;
+    camera_set_type(1, 0);
+    previous_heap = OSSetCurrentHeap(game_get_race_heap());
+    license_card_car_a = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
+    license_card_car_b = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
     parts1.lod_mask = 2;
     parts1.indices[0] = 7;
     parts1.indices[1] = 31;
@@ -523,141 +523,141 @@ void fn_8_663C(void *arg0) {
     parts0.indices[0] = 7;
     parts0.indices[1] = 27;
     parts0.indices[2] = 59;
-    fn_80006E10("vehicle_parts/");
-    fn_1_14D728(&parts1, lbl_8_bss_2B8);
-    fn_1_14D728(&parts0, lbl_8_bss_2BC);
-    fn_80006E10("..");
-    OSSetCurrentHeap(t2);
+    av_file_change_dir("vehicle_parts/");
+    parts_load_car(&parts1, license_card_car_a);
+    parts_load_car(&parts0, license_card_car_b);
+    av_file_change_dir("..");
+    OSSetCurrentHeap(previous_heap);
 }
 
-void fn_8_67B0(void) {
-    u32 t0, t1, t3;
-    t0 = fn_1_3F8C0();
-    t1 = OSSetCurrentHeap(t0);
-    fn_1_48140(148);
-    t3 = OSSetCurrentHeap(t1);
-    fn_8_8C80();
+void operation_race_exit(void) {
+    u32 race_heap, previous_heap, replaced_heap;
+    race_heap = game_get_race_heap();
+    previous_heap = OSSetCurrentHeap(race_heap);
+    bitmap_free(148);
+    replaced_heap = OSSetCurrentHeap(previous_heap);
+    operation_watch_exit();
 }
 
-void fn_8_67F8(void) {
-    u32 t0, t1;
+void license_card_race_exit(void) {
+    u32 race_heap, previous_heap;
 
-    t0 = fn_1_3F8C0();
-    t1 = OSSetCurrentHeap(t0);
-    fn_1_48140(148);
-    if (lbl_8_bss_2B8 != 0) {
-        fn_1_14DBCC(lbl_8_bss_2B8);
-        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B8, "operation.c", 1035);
-        lbl_8_bss_2B8 = 0;
+    race_heap = game_get_race_heap();
+    previous_heap = OSSetCurrentHeap(race_heap);
+    bitmap_free(148);
+    if (license_card_car_a != 0) {
+        parts_free_car(license_card_car_a);
+        alloc_free_to_heap(__OSCurrHeap, license_card_car_a, "operation.c", 1035);
+        license_card_car_a = 0;
     }
-    if (lbl_8_bss_2BC != 0) {
-        fn_1_14DBCC(lbl_8_bss_2BC);
-        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2BC, "operation.c", 1040);
-        lbl_8_bss_2BC = 0;
+    if (license_card_car_b != 0) {
+        parts_free_car(license_card_car_b);
+        alloc_free_to_heap(__OSCurrHeap, license_card_car_b, "operation.c", 1040);
+        license_card_car_b = 0;
     }
-    OSSetCurrentHeap(t1);
-    fn_8_8C80();
+    OSSetCurrentHeap(previous_heap);
+    operation_watch_exit();
 }
 
-void fn_8_68D8(void) {
-    lbl_8_bss_2C0 = 4;
-    lbl_8_bss_2A8 = 0;
+void operation_init(void) {
+    operation_start_timer = 4;
+    operation_guide_music_started = 0;
 }
 
-void fn_8_68F4(void) {
-    if (lbl_8_bss_2C0 == 1) {
-        if (lbl_8_bss_2B0 != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B0, "operation.c", 1152);
+void operation_update(void) {
+    if (operation_start_timer == 1) {
+        if (operation_stream != 0) {
+            alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1152);
         }
-        lbl_8_bss_2B0 = (u8 *)fn_1_4630(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
-        if (lbl_801A66B4 == 5) {
-            game_b_load_extra_by_index(4);
+        operation_stream = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
+        if (main_language == 5) {
+            scene_models_load(4);
         } else {
-            game_b_load_extra_by_index(5);
+            scene_models_load(5);
         }
-        fn_8_988C();
-        fn_8_9B04();
-        fn_8_8C48();
-        lbl_8_bss_2C0--;
-    } else if (lbl_8_bss_2C0-- <= 0) {
-        fn_8_8E00();
+        operation_menu_init();
+        operation_menu_main();
+        operation_watch_init();
+        operation_start_timer--;
+    } else if (operation_start_timer-- <= 0) {
+        operation_watch_main();
     }
 }
 
-void fn_8_69D8(void) {
-    if (lbl_801A66B4 == 5) {
-        game_b_free_extra(4);
+void operation_exit(void) {
+    if (main_language == 5) {
+        scene_models_free(4);
     } else {
-        game_b_free_extra(5);
+        scene_models_free(5);
     }
-    if (lbl_8_bss_2B0 != 0) {
-        fn_1_46B4(__OSCurrHeap, lbl_8_bss_2B0, "operation.c", 1199);
-        lbl_8_bss_2B0 = 0;
+    if (operation_stream != 0) {
+        alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1199);
+        operation_stream = 0;
     }
 }
 
-void fn_8_6A50(void) {
-    lbl_8_bss_2C4 = 0;
-    lbl_8_bss_2C0 = 4;
-    lbl_8_bss_2A8 = 0;
+void license_card_init(void) {
+    license_card_page_changed = 0;
+    operation_start_timer = 4;
+    operation_guide_music_started = 0;
 }
 
-void fn_8_6A70(void) {
-    u32 v6;
+void license_card_update(void) {
+    u32 course;
 
-    if (lbl_8_bss_2C0 == 1) {
+    if (operation_start_timer == 1) {
         switch ((rand15() >> 8) % 6) {
         case 0:
-            v6 = 31;
+            course = 31;
             break;
         case 1:
-            v6 = 32;
+            course = 32;
             break;
         case 2:
-            v6 = 33;
+            course = 33;
             break;
         case 3:
-            v6 = 34;
+            course = 34;
             break;
         case 4:
-            v6 = 35;
+            course = 35;
             break;
         default:
-            v6 = 36;
+            course = 36;
         }
-        fn_1_3EF8C(6);
-        fn_1_3ED8C(0, 3, 1, v6, 10, 15, 0);
-        fn_1_3EB78(0, 0, 0, 0);
-        fn_1_3EFF0(fn_8_663C, 1);
-        fn_1_3F02C(fn_8_67F8);
-        fn_1_3EF08(0);
-        lbl_8_bss_2C8 = 0;
-        if (lbl_801A66B4 == 5) {
-            game_b_load_extra_by_index(4);
+        game_set_race_mode(6);
+        game_init_race_state(0, 3, 1, course, 10, 15, 0);
+        game_set_player_cars(0, 0, 0, 0);
+        game_request_start(license_card_race_setup, 1);
+        game_set_exit_callback(license_card_race_exit);
+        game_set_demo_player_car_count(0);
+        license_card_frame = 0;
+        if (main_language == 5) {
+            scene_models_load(4);
         } else {
-            game_b_load_extra_by_index(5);
+            scene_models_load(5);
         }
-        lbl_8_bss_2C0--;
-        fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_308, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_344, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_380, 0, sizeof(OpSprite));
-        lbl_8_bss_3BC = 0;
-        lbl_8_bss_3C0 = 0;
-        lbl_8_bss_3C4 = 0;
-        lbl_8_bss_3C8 = 0;
+        operation_start_timer--;
+        mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        license_card_variations_blink = 0;
+        license_card_banner_blink = 0;
+        license_card_parts_exchange_active = 0;
+        license_card_parts_exchange_frames = 0;
     } else {
-        if (lbl_8_bss_2C0-- <= 0) {
-            fn_8_BD08();
+        if (operation_start_timer-- <= 0) {
+            license_card_update_pages();
         }
     }
 }
 
-void fn_8_6C50(void) {
-    if (lbl_801A66B4 == 5) {
-        game_b_free_extra(4);
+void license_card_exit(void) {
+    if (main_language == 5) {
+        scene_models_free(4);
     } else {
-        game_b_free_extra(5);
+        scene_models_free(5);
     }
 }
 
@@ -667,7 +667,7 @@ void fn_8_6C50(void) {
  * 15.0, 320.0f, 640.0f, 1.0, 150.0f, 0.1f, 20.0f, 0.8333333f and the int-to-double constant in this
  * order; 0.1f is read by no retail function, so the helper that used them was inlined and its
  * out-of-line copy stripped (strip_allow.txt). This stub reproduces that run. */
-static void op_layout_rodata_page(f64 *d, f32 *f, s32 i) {
+static void operation_order_page_constants(f64 *d, f32 *f, s32 i) {
     d[0] = 15.0;
     f[0] = 320.0f;
     f[1] = 640.0f;
@@ -679,109 +679,109 @@ static void op_layout_rodata_page(f64 *d, f32 *f, s32 i) {
     d[2] = i;
 }
 
-void fn_8_6C90(void) {
+void operation_show_page_accelerator(void) {
     s32 n;
     f64 sq;
     f32 t;
     f32 k;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 0x1e) {
+    if (operation_page_frames_left == operation_page_duration_frames - 0x1e) {
         sound_se_play(0xA9120E00);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = (1.0 - (f32)lbl_8_bss_3CC / 15.0);
+    if (operation_page_frames_left < 15.0) {
+        t = (1.0 - (f32)operation_page_frames_left / 15.0);
         n = (320.0f + (640.0f * t));
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = (1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0);
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
         n = (320.0f - (640.0f * t));
     } else {
         t = 0.0f;
         n = 320;
     }
     sq = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x8000u << 16);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(n, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
+    font_reset();
+    font_enable_flags(0x8000u << 16);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(n, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
         k = 1.0f;
-        fn_1_4955C(k, k);
+        font_set_scale(k, k);
     } else {
         k = 0.8333333134651184f;
-        fn_1_4955C(k, k);
+        font_set_scale(k, k);
     }
-    fn_1_495A0(sq);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_81BC[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_81F0[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * (f32)sq}, 20.0f);
+    font_set_alpha(sq);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_text_accelerator[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_speed_up[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * (f32)sq}, 20.0f);
 }
 
-void fn_8_6F1C(void) {
-    f32 temp_f0;
-    f32 temp_f2;
-    f32 temp_f31;
-    s32 var_r30;
+void operation_show_page_air_brake(void) {
+    f32 offset_or_remaining;
+    f32 slide;
+    f32 alpha;
+    s32 x;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120D00U);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        temp_f2 = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
-        temp_f0 = 640.0f * temp_f2;
-        var_r30 = 320.0f + temp_f0;
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        temp_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
-        temp_f0 = 640.0f * temp_f2;
-        var_r30 = 320.0f - temp_f0;
+    if (operation_page_frames_left < 15.0) {
+        slide = 1.0 - (f32)operation_page_frames_left / 15.0;
+        offset_or_remaining = 640.0f * slide;
+        x = 320.0f + offset_or_remaining;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
+        offset_or_remaining = 640.0f * slide;
+        x = 320.0f - offset_or_remaining;
     } else {
-        temp_f2 = 0.0f;
-        var_r30 = 0x140;
+        slide = 0.0f;
+        x = 0x140;
     }
-    temp_f0 = 1.0f - temp_f2;
-    temp_f31 = temp_f0 * temp_f0;
-    fn_1_49410();
-    fn_1_495B0(0x80000000U);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(var_r30, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    offset_or_remaining = 1.0f - slide;
+    alpha = offset_or_remaining * offset_or_remaining;
+    font_reset();
+    font_enable_flags(0x80000000U);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.833333313f, 0.833333313f);
+        font_set_scale(0.833333313f, 0.833333313f);
     }
-    fn_1_495A0(temp_f31);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_8224[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8258[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * temp_f31}, 20.0f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_air_brake[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_slow_down[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
 }
 
-void fn_8_71A8(void) {
+void operation_show_page_steering(void) {
     s32 x;
     f32 t;
     f32 sq;
     s32 end;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120A00);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
-        end = lbl_8_bss_3D0;
-        if (lbl_8_bss_3CC > end - 15.0) {
-            t = 1.0 - (f32)(end - lbl_8_bss_3CC) / 15.0;
+        end = operation_page_duration_frames;
+        if (operation_page_frames_left > end - 15.0) {
+            t = 1.0 - (f32)(end - operation_page_frames_left) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -789,42 +789,42 @@ void fn_8_71A8(void) {
         }
     }
     sq = (1.0f - t) * (1.0f - t);
-    end = lbl_8_bss_3D0;
-    if (end > lbl_8_bss_3CC && lbl_8_bss_3CC > end - 180) {
-        fn_8_CC4C(0x1B7, 0xB1);
+    end = operation_page_duration_frames;
+    if (end > operation_page_frames_left && operation_page_frames_left > end - 180) {
+        operation_draw_pointer(0x1B7, 0xB1);
     }
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.8333333f, 0.8333333f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
-    fn_1_495A0(sq);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_828C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_82E4[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8344[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
+    font_set_alpha(sq);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_steering[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_control_your_machine_with[main_language]);
+    font_printf(operation_captions_the_steering_wheel_and_the_accelerator[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
 }
 
-void fn_8_7484(void) {
+void operation_show_page_dash_plate(void) {
     s32 x;
     f32 t;
     f32 alpha;
 
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = (640.0f * t) + 320.0f;
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -832,398 +832,398 @@ void fn_8_7484(void) {
     }
     alpha = 1.0f - t;
     alpha = alpha * alpha;
-    if (lbl_8_bss_3D0 - 60 > lbl_8_bss_3CC && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180) {
-        fn_8_CC4C(0x12e, 0xad);
+    if (operation_page_duration_frames - 60 > operation_page_frames_left && operation_page_frames_left > operation_page_duration_frames - 180) {
+        operation_draw_pointer(0x12e, 0xad);
     }
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.8333333f, 0.8333333f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_837C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_83E4[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8420[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_dash_plate[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_speed_will_temporarily_increase[main_language]);
+    font_printf(operation_captions_when_passing_over_a_dash_plate[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
 }
 
-void fn_8_7734(void) {
+void operation_show_page_normal_turn(void) {
     s32 x;
     f32 t;
     f32 a;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120600);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     a = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0((u32)1 << 31);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    font_reset();
+    font_enable_flags((u32)1 << 31);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.8333333f, 0.8333333f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
-    fn_1_495A0(a);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_8458[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_84B8[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * a}, 20.0f);
+    font_set_alpha(a);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_normal_turn[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_cornering_with_the_steering[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * a}, 20.0f);
 }
 
-void fn_8_79C0(void) {
-    f32 temp_f31;
-    f32 var_f2;
-    f32 tmp;
-    s32 var_r30;
+void operation_show_page_slide_turn(void) {
+    f32 alpha;
+    f32 slide;
+    f32 offset_or_remaining;
+    s32 x;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120800U);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        var_f2 = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
-        tmp = 640.0f * var_f2;
-        var_r30 = 320.0f + tmp;
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        var_f2 = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
-        tmp = 640.0f * var_f2;
-        var_r30 = 320.0f - tmp;
+    if (operation_page_frames_left < 15.0) {
+        slide = 1.0 - (f32)operation_page_frames_left / 15.0;
+        offset_or_remaining = 640.0f * slide;
+        x = 320.0f + offset_or_remaining;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
+        offset_or_remaining = 640.0f * slide;
+        x = 320.0f - offset_or_remaining;
     } else {
-        var_f2 = 0.0f;
-        var_r30 = 0x140;
+        slide = 0.0f;
+        x = 0x140;
     }
-    temp_f31 = (1.0f - var_f2) * (1.0f - var_f2);
-    fn_1_49410();
-    fn_1_495B0(0x80000000U);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9U);
-    fn_1_496FC(var_r30, 150.0f);
-    fn_1_4954C(0.0900000036f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    alpha = (1.0f - slide) * (1.0f - slide);
+    font_reset();
+    font_enable_flags(0x80000000U);
+    font_set_space_scale(0.5f);
+    font_set_align(9U);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.0900000036f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.833333313f, 0.833333313f);
+        font_set_scale(0.833333313f, 0.833333313f);
     }
-    fn_1_495A0(temp_f31);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_84EC[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8554[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * temp_f31}, 20.0f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_slide_turn[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_pull_the_paddle_while_cornering[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
 }
 
-void fn_8_7C4C(void) {
+void operation_show_page_drift_turn(void) {
     f32 t;
     s32 x;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120900);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
-    fn_1_49410();
+    font_reset();
     t = (1.0f - t) * (1.0f - t);
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.3f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.3f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.8333333f, 0.8333333f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
-    fn_1_495A0(t);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_8588[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8600[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8674[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
+    font_set_alpha(t);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_drift_turn[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_brake_before_you_enter_the_curve[main_language]);
+    font_printf(operation_captions_stepped_on_then_turn_the_steering[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
 }
 
-void fn_8_7EFC(void) {
+void operation_show_page_booster(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
+    if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120100);
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) fn_1_4955C(1.0f, 1.0f);
-    else fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_86A4[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8704[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8770[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    else font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_booster[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_the_speed_of_the_machine_will[main_language]);
+    font_printf(operation_captions_increase_by_pressing_the_boost_button[main_language]);
+    font_draw_frame((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
 }
 
-void fn_8_81AC(void) {
+void operation_show_page_booster_energy(void) {
     f32 t;
     f32 alpha;
     s32 x;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9120C00);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(1.0f, 1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) {
+        font_set_scale(1.0f, 1.0f);
     } else {
-        fn_1_4955C(0.8333333f, 0.8333333f);
+        font_set_scale(0.8333333f, 0.8333333f);
     }
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_4AE0C(lbl_8_data_87DC[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8840[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
-    if (lbl_8_bss_3CC < 240 && lbl_8_bss_3CC > 0) {
-        fn_8_CC4C(505, 394);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_printf(operation_captions_use_the_booster_as_many_times[main_language]);
+    font_printf(operation_captions_however_usage_depletes_the_energy[main_language]);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
+    if (operation_page_frames_left < 240 && operation_page_frames_left > 0) {
+        operation_draw_pointer(505, 394);
     }
 }
 
-void fn_8_8440(void) {
+void operation_show_page_energy_meter(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
+    if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120200);
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) fn_1_4955C(1.0f, 1.0f);
-    else fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_887C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_88D0[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_88FC[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
-    fn_8_CC4C(505, 394);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    else font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_energy_meter[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_no_energy_no_boost[main_language]);
+    font_printf(operation_captions_energy_zero_cannot_use[main_language]);
+    font_draw_frame((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
+    operation_draw_pointer(505, 394);
 }
 
-void fn_8_86FC(void) {
+void operation_show_page_pit(void) {
     s32 x;
     f32 t, alpha;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
+    if (operation_page_frames_left == operation_page_duration_frames - 1)
         sound_se_play(0xA9120300);
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) fn_1_4955C(1.0f, 1.0f);
-    else fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_8924[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8974[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_89CC[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
-    fn_8_CC4C(505, 394);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    else font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_pit[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_energy_can_be_replenished[main_language]);
+    font_printf(operation_captions_by_traveling_through_the_pit_area[main_language]);
+    font_draw_frame((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
+    operation_draw_pointer(505, 394);
 }
 
-void fn_8_89B8(void) {
+void operation_show_page_jump(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 150.0f);
-    fn_1_4954C(0.09f);
-    if (lbl_801A66B4 == 5) fn_1_4955C(1.0f, 1.0f);
-    else fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_89F8[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4AE0C(lbl_8_data_8A58[lbl_801A66B4]);
-    fn_1_4AE0C(lbl_8_data_8ABC[lbl_801A66B4]);
-    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
-    fn_8_CC4C(0x1b7, 0xb1);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 150.0f);
+    font_set_z(0.09f);
+    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    else font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_jump[main_language]);
+    font_set_vertex_callback(0);
+    font_printf(operation_captions_pull_or_press_the_steering_wheel[main_language]);
+    font_printf(operation_captions_adjust_your_leap_and_landing_point[main_language]);
+    font_draw_frame((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
+    operation_draw_pointer(0x1b7, 0xb1);
 }
 
-void fn_8_8C44(void) {
+void operation_show_page_dummy(void) {
 }
 
-void fn_8_8C48(void) {
-    lbl_1_bss_26C60 = fn_8_5FD4;
-    lbl_8_bss_3D4 = 0;
-    lbl_8_bss_3CC = 0;
-    lbl_8_bss_3D8 = 0;
-    lbl_8_bss_3DC = -1;
-    lbl_8_bss_3E0 = 0;
+void operation_watch_init(void) {
+    game_replay_event_reader = operation_read_replay_events;
+    operation_frame = 0;
+    operation_page_frames_left = 0;
+    operation_is_paused = 0;
+    operation_page = -1;
+    operation_flash_frames = 0;
 }
 
-void fn_8_8C80(void) {
+void operation_watch_exit(void) {
     s32 i;
     s32 j;
 
-    fn_1_469BC();
-    fn_1_46EE8();
+    load_cancel_all();
+    load_free_unlocked_slots();
     for (i = 0; i < 9; i++) {
-        if (lbl_8_bss_3E4[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_8_bss_3E4[i], "operation.c", 1975);
-            lbl_8_bss_3E4[i] = 0;
+        if (operation_replay_data[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, operation_replay_data[i], "operation.c", 1975);
+            operation_replay_data[i] = 0;
         }
-        if (lbl_8_bss_408[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_8_bss_408[i], "operation.c", 1979);
-            lbl_8_bss_408[i] = 0;
+        if (operation_demo_car_data[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, operation_demo_car_data[i], "operation.c", 1979);
+            operation_demo_car_data[i] = 0;
         }
-        if (lbl_8_bss_42C[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_8_bss_42C[i], "operation.c", 1983);
-            lbl_8_bss_42C[i] = 0;
+        if (operation_demo_progress_data[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, operation_demo_progress_data[i], "operation.c", 1983);
+            operation_demo_progress_data[i] = 0;
         }
-        if (lbl_8_bss_450[i] != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_8_bss_450[i], "operation.c", 1987);
-            lbl_8_bss_450[i] = 0;
+        if (operation_demo_curve_cache_data[i] != 0) {
+            alloc_free_to_heap(__OSCurrHeap, operation_demo_curve_cache_data[i], "operation.c", 1987);
+            operation_demo_curve_cache_data[i] = 0;
         }
         for (j = 0; j < 4; j++) {
-            if (lbl_8_bss_474[i][j] != 0) {
-                fn_1_46B4(__OSCurrHeap, lbl_8_bss_474[i][j], "operation.c", 1992);
-                lbl_8_bss_474[i][j] = 0;
+            if (operation_demo_track_query_data[i][j] != 0) {
+                alloc_free_to_heap(__OSCurrHeap, operation_demo_track_query_data[i][j], "operation.c", 1992);
+                operation_demo_track_query_data[i][j] = 0;
             }
         }
     }
 }
 
 /* The help pages of the guide, in cue order. */
-static void (*lbl_8_data_8AF4[13])(void) = {
-    fn_8_6C90,
-    fn_8_6F1C,
-    fn_8_71A8,
-    fn_8_7484,
-    fn_8_7734,
-    fn_8_79C0,
-    fn_8_7C4C,
-    fn_8_7EFC,
-    fn_8_81AC,
-    fn_8_8440,
-    fn_8_86FC,
-    fn_8_89B8,
-    fn_8_8C44,
+static void (*operation_pages[13])(void) = {
+    operation_show_page_accelerator,
+    operation_show_page_air_brake,
+    operation_show_page_steering,
+    operation_show_page_dash_plate,
+    operation_show_page_normal_turn,
+    operation_show_page_slide_turn,
+    operation_show_page_drift_turn,
+    operation_show_page_booster,
+    operation_show_page_booster_energy,
+    operation_show_page_energy_meter,
+    operation_show_page_pit,
+    operation_show_page_jump,
+    operation_show_page_dummy,
 };
-static OpCue lbl_8_data_8B28[13] = {
+static OpCue operation_page_cues[13] = {
     {100, 120, 0, 0},
     {240, 120, 0, 0},
     {470, 180, 0, 0},
@@ -1238,7 +1238,7 @@ static OpCue lbl_8_data_8B28[13] = {
     {3220, 240, 1, 150},
     {3480, -1, 0, 0},
 };
-static OpReplay lbl_8_data_8C64[9] = {
+static OpReplay operation_replays[9] = {
     {"run_stop", 1},
     {"left_right", 390},
     {"dash_plate", 720},
@@ -1249,24 +1249,23 @@ static OpReplay lbl_8_data_8C64[9] = {
     {"boost_energy_pit", 2700},
     {"jump", 3180},
 };
-static char lbl_8_data_8CAC[] = "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)";  /* not referenced by any retail function */
+static char operation_str_guide_start_jpn[] = "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)";  /* not referenced by any retail function */
 
 
-void fn_8_8E00(void) {
-    s32 count;
+void operation_watch_main(void) {
     RaceState work;
-    OpMtx m1, m0;
-    LightDef view;
-    OpVec up, eye;
+    OpMtx place_mtx, aim_mtx;
+    LightDef light;
+    OpVec view_axis, model_dir;
     f32 quat[4];
     void *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
     u32 *size;
     u8 **data;
     u8 **machine_data;
-    u8 *(*part_data)[4];
-    u8 **data_450;
-    u8 **data_42C;
+    u8 *(*track_query_data)[4];
+    u8 **curve_cache;
+    u8 **progress_data;
     s32 i;
     OpMachine *machine;
     u32 save_a;
@@ -1278,212 +1277,212 @@ void fn_8_8E00(void) {
     f32 scale;
     LightDef *src;
 
-    fn_1_3EF14(&work);
-    if (lbl_8_bss_3CC <= 0) fn_1_3FBF4(0);
+    game_get_race_state(&work);
+    if (operation_page_frames_left <= 0) game_set_pause_flag(0);
     {
-        size = lbl_8_bss_504;
-        data = lbl_8_bss_3E4;
-        machine_data = lbl_8_bss_408;
-        replay = lbl_8_data_8C64;
-        part_data = lbl_8_bss_474;
-        data_450 = lbl_8_bss_450;
-        data_42C = lbl_8_bss_42C;
-        for (i = 0; i < 9; i++, replay++, size++, data++, machine_data++, part_data++, data_450++, data_42C++) {
-            if (lbl_8_bss_3D4 == replay->frame) {
-                fn_80008BA8(lbl_8_bss_2B0, data[0], size[0]);
-                fn_8_5C54(0);
-                machine = fn_1_86254(0);
-                save_a = machine->a; save_b = machine->b; save_c = machine->c; save_d = machine->d; save_e = machine->e; save_f = machine->f; save_g = machine->g;
-                fn_80008BA8(machine, machine_data[0], 0x620);
-                machine->a = save_a; machine->b = save_b; machine->c = save_c; machine->d = save_d; machine->e = save_e; machine->f = save_f; machine->g = save_g;
-                fn_80008BA8(machine->b, part_data[0][0], 0xc0);
-                fn_80008BA8(machine->c, part_data[0][1], 0xc0);
-                fn_80008BA8(machine->d, part_data[0][2], 0xc0);
-                fn_80008BA8(machine->e, part_data[0][3], 0xc0);
-                fn_80008BA8(machine->f, data_450[0], 0x194);
-                fn_80008BA8(machine->g, data_42C[0], 0x1fc);
-                fn_1_2C688(machine);
-                fn_1_985EC(machine);
-                lbl_1_bss_26C60();
-                fn_1_F2E50(1);
-                fn_1_F38C0();
-                fn_1_F2EB8();
-                camera_init();
-                pad_update_connections();
+        size = operation_demo_replay_sizes;
+        data = operation_replay_data;
+        machine_data = operation_demo_car_data;
+        replay = operation_replays;
+        track_query_data = operation_demo_track_query_data;
+        curve_cache = operation_demo_curve_cache_data;
+        progress_data = operation_demo_progress_data;
+        for (i = 0; i < 9; i++, replay++, size++, data++, machine_data++, track_query_data++, curve_cache++, progress_data++) {
+            if (operation_frame == replay->frame) {
+                mem_util_copy(operation_stream, data[0], size[0]);
+                operation_read_replay(0);
+                machine = car_get_body(0);
+                save_a = machine->cpu_driver; save_b = machine->b; save_c = machine->c; save_d = machine->d; save_e = machine->e; save_f = machine->f; save_g = machine->progress;
+                mem_util_copy(machine, machine_data[0], 0x620);
+                machine->cpu_driver = save_a; machine->b = save_b; machine->c = save_c; machine->d = save_d; machine->e = save_e; machine->f = save_f; machine->progress = save_g;
+                mem_util_copy(machine->b, track_query_data[0][0], 0xc0);
+                mem_util_copy(machine->c, track_query_data[0][1], 0xc0);
+                mem_util_copy(machine->d, track_query_data[0][2], 0xc0);
+                mem_util_copy(machine->e, track_query_data[0][3], 0xc0);
+                mem_util_copy(machine->f, curve_cache[0], 0x194);
+                mem_util_copy(machine->progress, progress_data[0], 0x1fc);
+                car_phys_clear_course_state(machine);
+                burner_reset_car(machine);
+                game_replay_event_reader();
+                replay_set_mode(1);
+                replay_init_playback();
+                replay_start();
+                camera_reset_first_view();
+                pad_update();
             }
         }
     }
-    if (fn_1_3F038()) {
-        lbl_1_bss_96A = 0xa3;
+    if (game_run_frame()) {
+        mode_next_submode = 0xa3;
         return;
     }
-    lbl_1_data_3D544[0] |= 0x40000000;
-    fn_1_D0D68(0);
-    if (lbl_8_bss_3D4 > 3 && lbl_8_bss_2A8 == 0) {
-        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
-        lbl_8_bss_2A8 = 1;
+    hud_flags[0] |= 0x40000000;
+    hud_draw_energy_meter_for_operation(0);
+    if (operation_frame > 3 && operation_guide_music_started == 0) {
+        sound_bgm_play(sound_streams->bgm, 0x34);
+        operation_guide_music_started = 1;
     }
     {
-        cue = lbl_8_data_8B28;
+        cue = operation_page_cues;
         for (j = 0; j < 13; j++, cue++) {
-            if (lbl_8_bss_3D4 == cue->frame && cue->duration == -1) {
-                lbl_8_bss_3D4 = 59940;
-            } else if (lbl_8_bss_3D4 == cue->frame) {
+            if (operation_frame == cue->frame && cue->duration == -1) {
+                operation_frame = 59940;
+            } else if (operation_frame == cue->frame) {
                 s32 timer, pause, duration;
                 duration = cue->duration;
                 pause = cue->pause;
                 timer = cue->timer;
-                lbl_8_bss_3CC = duration;
-                lbl_8_bss_3D0 = duration;
-                lbl_8_bss_3D8 = pause;
-                lbl_8_bss_528 = timer;
-                lbl_8_bss_3DC = j;
-                if (pause) fn_1_3FBF4(1);
+                operation_page_frames_left = duration;
+                operation_page_duration_frames = duration;
+                operation_is_paused = pause;
+                operation_pause_cue_timer = timer;
+                operation_page = j;
+                if (pause) game_set_pause_flag(1);
             }
         }
     }
-    if (lbl_8_bss_3D8 && lbl_8_bss_528 <= 0) {
-        fn_1_3FBF4(0);
-        lbl_8_bss_3D8 = 0;
-        lbl_8_bss_528 = 0;
+    if (operation_is_paused && operation_pause_cue_timer <= 0) {
+        game_set_pause_flag(0);
+        operation_is_paused = 0;
+        operation_pause_cue_timer = 0;
     }
-    lbl_8_bss_528--;
-    if (lbl_8_bss_3CC > 0) {
-        lbl_8_bss_3CC--;
-        if (lbl_8_bss_3DC >= 0 && lbl_8_bss_3DC < 13) lbl_8_data_8AF4[lbl_8_bss_3DC]();
+    operation_pause_cue_timer--;
+    if (operation_page_frames_left > 0) {
+        operation_page_frames_left--;
+        if (operation_page >= 0 && operation_page < 13) operation_pages[operation_page]();
     }
-    if (lbl_8_bss_3D4 > 59940)
-        fn_8006CE1C((lbl_8_bss_3D4 - 59940) / 60.0f);
-    if (lbl_8_bss_3D4 > 60000) {
-        fn_8006CE1C(1.0f);
-        fn_1_3F894();
+    if (operation_frame > 59940)
+        screen_fade_set_alpha((operation_frame - 59940) / 60.0f);
+    if (operation_frame > 60000) {
+        screen_fade_set_alpha(1.0f);
+        game_request_immediate_exit();
     }
-    src = &lbl_1_data_1E5C0;
-    lbl_8_bss_3D4++;
-    a = lbl_1_bss_C70[0].steer;
-    b = lbl_1_bss_C70[0].accel;
-    c = lbl_1_bss_C70[0].brake;
-    d = lbl_1_bss_C70[0].pitch;
-    e = lbl_1_bss_C70[0].side;
-    view = *src;
-    if (lbl_801A66B4 == 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION]) return;
-    if (lbl_801A66B4 != 5 && !lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]) return;
-    if (lbl_801A66B4 == 5) {
-        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[2].model;
-        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[4].model;
-        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[6].model;
-        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[11].model;
+    src = &light_menu_def;
+    operation_frame++;
+    a = pad_analog[0].steer;
+    b = pad_analog[0].pitch;
+    c = pad_analog[0].slide;
+    d = pad_analog[0].accel;
+    e = pad_analog[0].brake;
+    light = *src;
+    if (main_language == 5 && !scene_models[SCENE_MODELS_OPERATION]) return;
+    if (main_language != 5 && !scene_models[SCENE_MODELS_OPERATION_US]) return;
+    if (main_language == 5) {
+        model0 = scene_models[SCENE_MODELS_OPERATION]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION]->entries[2].model;
+        model2 = scene_models[SCENE_MODELS_OPERATION]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION]->entries[4].model;
+        model4 = scene_models[SCENE_MODELS_OPERATION]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION]->entries[6].model;
+        model6 = scene_models[SCENE_MODELS_OPERATION]->entries[12].model; model7 = scene_models[SCENE_MODELS_OPERATION]->entries[11].model;
     } else {
-        model0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[0].model; model1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[2].model;
-        model2 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[3].model; model3 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[4].model;
-        model4 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[5].model; model5 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[6].model;
-        model6 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[12].model; model7 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[11].model;
+        model0 = scene_models[SCENE_MODELS_OPERATION_US]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION_US]->entries[2].model;
+        model2 = scene_models[SCENE_MODELS_OPERATION_US]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION_US]->entries[4].model;
+        model4 = scene_models[SCENE_MODELS_OPERATION_US]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION_US]->entries[6].model;
+        model6 = scene_models[SCENE_MODELS_OPERATION_US]->entries[12].model; model7 = scene_models[SCENE_MODELS_OPERATION_US]->entries[11].model;
     }
     {
         f32 factor = 0.7f;
-        view.dir[0] = (src->dir[0] * factor) - (src->dir[1] * factor);
-        view.dir[1] = (src->dir[0] * factor) + (src->dir[1] * factor);
+        light.dir[0] = (src->dir[0] * factor) - (src->dir[1] * factor);
+        light.dir[1] = (src->dir[0] * factor) + (src->dir[1] * factor);
     }
-    view.dir[2] = src->dir[2];
-    CalcSingleLight(&view);
-    scale = 0.01f / (240.0f / lbl_8006D21C(0x1000));
+    light.dir[2] = src->dir[2];
+    CalcSingleLight(&light);
+    scale = 0.01f / (240.0f / mathutil_tan(0x1000));
     save_perspective();
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
     {
-        static const OpVec up0 = {0.0f, 0.0f, 1.0f};
-        up = up0;
+        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        view_axis = view_axis_init;
     }
     {
-        OpVec temp = {0.0f, 0.0f, 0.01f};
-        temp.x = -200.0f * scale;
-        temp.y = 120.0f * scale;
-        eye = temp;
+        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        new_dir.x = -200.0f * scale;
+        new_dir.y = 120.0f * scale;
+        model_dir = new_dir;
     }
-    lbl_8006D668(&eye);
-    fn_8006E978(quat, &up, &eye);
+    mathutil_vec_normalize_len(&model_dir);
+    mathutil_quat_from_two_vecs(quat, &view_axis, &model_dir);
     mathutil_mtxA_from_quat(quat);
-    lbl_8006DB74(&m0);
-    lbl_8006D758();
-    lbl_8006E0B4(200.0f * scale, -120.0f * scale, -0.01f);
-    lbl_8006E14C(10.0f * scale);
-    lbl_8006DB74(&m1);
-    lbl_8006DBAC(&m1);
-    fn_80072558();
-    if (model3) fn_1_556B8(model3);
-    fn_1_5621C(1.0f, 1.0 - PPC_FABS(d), 1.0 - PPC_FABS(d), 1.0f);
-    lbl_8006DBAC(&m1);
+    mathutil_mtxA_to_mtx(&aim_mtx);
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(200.0f * scale, -120.0f * scale, -0.01f);
+    mathutil_mtxA_scale_uniform(10.0f * scale);
+    mathutil_mtxA_to_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(&place_mtx);
+    gxutil_load_pos_nrm_mtxA();
+    if (model3) objput_draw_model_immediate(model3);
+    objput_set_mul_color(1.0f, 1.0 - PPC_FABS(d), 1.0 - PPC_FABS(d), 1.0f);
+    mathutil_mtxA_from_mtx(&place_mtx);
     mathutil_mtxA_rotate_x(-10240.0f * d);
-    lbl_8006E0B4(1.8f, 0.0f, 0.0f);
-    fn_80072558();
-    if (model0) fn_1_556B8(model0);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-    fn_1_5621C(1.0f, 1.0 - PPC_FABS(e), 1.0 - PPC_FABS(e), 1.0f);
-    lbl_8006DBAC(&m1);
+    mathutil_mtxA_translate_xyz(1.8f, 0.0f, 0.0f);
+    gxutil_load_pos_nrm_mtxA();
+    if (model0) objput_draw_model_immediate(model0);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+    objput_set_mul_color(1.0f, 1.0 - PPC_FABS(e), 1.0 - PPC_FABS(e), 1.0f);
+    mathutil_mtxA_from_mtx(&place_mtx);
     mathutil_mtxA_rotate_x(-10240.0f * e);
-    lbl_8006E0B4(-1.8f, 0.0f, 0.0f);
-    fn_80072558();
-    if (model4) fn_1_556B8(model4);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+    mathutil_mtxA_translate_xyz(-1.8f, 0.0f, 0.0f);
+    gxutil_load_pos_nrm_mtxA();
+    if (model4) objput_draw_model_immediate(model4);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     {
-        static const OpVec up0 = {0.0f, 0.0f, 1.0f};
-        up = up0;
+        static const OpVec view_axis_init = {0.0f, 0.0f, 1.0f};
+        view_axis = view_axis_init;
     }
     {
-        OpVec temp = {0.0f, 0.0f, 0.01f};
-        temp.x = -200.0f * scale;
-        temp.y = -20.0f * scale;
-        eye = temp;
+        OpVec new_dir = {0.0f, 0.0f, 0.01f};
+        new_dir.x = -200.0f * scale;
+        new_dir.y = -20.0f * scale;
+        model_dir = new_dir;
     }
-    lbl_8006D668(&eye);
-    fn_8006E978(quat, &up, &eye);
+    mathutil_vec_normalize_len(&model_dir);
+    mathutil_quat_from_two_vecs(quat, &view_axis, &model_dir);
     mathutil_mtxA_from_quat(quat);
-    lbl_8006DB74(&m0);
-    lbl_8006D758();
-    lbl_8006E0B4(200.0f * scale, 20.0f * scale, -0.01f);
+    mathutil_mtxA_to_mtx(&aim_mtx);
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(200.0f * scale, 20.0f * scale, -0.01f);
     mathutil_mtxA_rotate_z(-4096.0f * a);
     mathutil_mtxA_rotate_x(-2048.0f * b);
-    lbl_8006E14C(10.0f * scale);
-    lbl_8006DB74(&m1);
-    fn_80072558();
-    if (model5) fn_1_556B8(model5);
-    if (c > 0.0f) fn_1_5621C(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
-    lbl_8006DBAC(&m1);
-    lbl_8006E0B4(1.1f, 0.0f, -0.51f);
+    mathutil_mtxA_scale_uniform(10.0f * scale);
+    mathutil_mtxA_to_mtx(&place_mtx);
+    gxutil_load_pos_nrm_mtxA();
+    if (model5) objput_draw_model_immediate(model5);
+    if (c > 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
+    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_translate_xyz(1.1f, 0.0f, -0.51f);
     if (c > 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
-    if (model6) fn_1_556B8(model6);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-    if (c < 0.0f) fn_1_5621C(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
-    lbl_8006DBAC(&m1);
-    lbl_8006E0B4(-1.1f, 0.0f, -0.51f);
+    if (model6) objput_draw_model_immediate(model6);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+    if (c < 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
+    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_translate_xyz(-1.1f, 0.0f, -0.51f);
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
-    if (model7) fn_1_556B8(model7);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-    if ((lbl_1_bss_CC0[0] >> 6) & 1) lbl_8_bss_3E0 = 5;
-    if (lbl_8_bss_3E0 > 0) {
-        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
-        lbl_8_bss_3E0--;
+    if (model7) objput_draw_model_immediate(model7);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+    if ((pad_new_requests[0] >> 6) & 1) operation_flash_frames = 5;
+    if (operation_flash_frames > 0) {
+        objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);
+        operation_flash_frames--;
     }
-    lbl_8006DBAC(&m1);
-    fn_80072558();
-    if (model1) fn_1_556B8(model1);
-    lbl_8006DBAC(&m1);
-    fn_80072558();
-    if (lbl_8_bss_3E0 > 0) {
-        fn_1_56298(0.8f, 0.8f, 0.8f, 0.8f);
+    mathutil_mtxA_from_mtx(&place_mtx);
+    gxutil_load_pos_nrm_mtxA();
+    if (model1) objput_draw_model_immediate(model1);
+    mathutil_mtxA_from_mtx(&place_mtx);
+    gxutil_load_pos_nrm_mtxA();
+    if (operation_flash_frames > 0) {
+        objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);
     }
-    fn_1_556B8(model2);
-    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
+    objput_draw_model_immediate(model2);
+    objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     restore_perspective();
 }
 
-void fn_8_988C(void) {
+void operation_menu_init(void) {
     OpReplay *replay;
     u32 *size;
     u8 **data;
     u8 **machine_data;
-    u8 **data_42C;
-    u8 **data_450;
-    u8 **part_data;
+    u8 **progress_data;
+    u8 **curve_cache;
+    u8 **track_query_data;
     u8 res[0x5c];
     u8 buf[0xfc];
     s32 i;
@@ -1491,66 +1490,66 @@ void fn_8_988C(void) {
     s32 j;
     uintptr_t dest;
 
-    fn_1_A8F78();
-    fn_1_4BB0();
-    fn_8006CE1C(0.0f);
-    lbl_1_bss_970.unk_0 = 1200;
-    replay = lbl_8_data_8C64;
-    size = lbl_8_bss_504;
-    data = lbl_8_bss_3E4;
-    machine_data = lbl_8_bss_408;
-    data_42C = lbl_8_bss_42C;
-    data_450 = lbl_8_bss_450;
-    part_data = lbl_8_bss_474[0];
+    debug_text_clear();
+    fade_stop();
+    screen_fade_set_alpha(0.0f);
+    system_cursor.countdown = 1200;
+    replay = operation_replays;
+    size = operation_demo_replay_sizes;
+    data = operation_replay_data;
+    machine_data = operation_demo_car_data;
+    progress_data = operation_demo_progress_data;
+    curve_cache = operation_demo_curve_cache_data;
+    track_query_data = operation_demo_track_query_data[0];
     for (i = 0; i < 9; i++) {
         sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
-        if (fn_1_45730((const char *)buf, res) != 0) {
-            size[0] = fn_1_45B2C(res);
-            data[0] = (u8 *)fn_1_4630(__OSCurrHeap, size[0], "operation.c", 2454);
+        if (load_open((const char *)buf, res) != 0) {
+            size[0] = load_get_size(res);
+            data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, size[0], "operation.c", 2454);
             DCFlushRange(data[0], size[0] + 32);
-            fn_1_458A0(res, data[0], (size[0] + 31) & ~31, 0);
-            fn_1_45850(res);
+            load_read(res, data[0], (size[0] + 31) & ~31, 0);
+            load_close(res);
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
-        if (fn_1_45730((const char *)buf, res) != 0) {
-            machine_data[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x620, "operation.c", 2472);
-            data_42C[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x1fc, "operation.c", 2473);
-            data_450[0] = (u8 *)fn_1_4630(__OSCurrHeap, 0x194, "operation.c", 2474);
+        if (load_open((const char *)buf, res) != 0) {
+            machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
+            progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
+            curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                part_data[j] = (u8 *)fn_1_4630(__OSCurrHeap, 0xc0, "operation.c", 2476);
+                track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            fn_1_458A0(res, lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
-            fn_1_45850(res);
-            base = (uintptr_t)lbl_8_bss_2B0;
-            fn_80008BA8(machine_data[0], (void *)base, 0x5a0);
-            fn_80008BA8(data_42C[0], (void *)(base + 0x5a0), 0x1fc);
+            load_read(res, operation_stream, (load_get_size(res) + 31) & ~31, 0);
+            load_close(res);
+            base = (uintptr_t)operation_stream;
+            mem_util_copy(machine_data[0], (void *)base, 0x5a0);
+            mem_util_copy(progress_data[0], (void *)(base + 0x5a0), 0x1fc);
             dest = base + 0x79c;
             for (j = 0; j < 4; j++) {
-                fn_80008BA8(part_data[j], (void *)dest, 0xc0);
+                mem_util_copy(track_query_data[j], (void *)dest, 0xc0);
                 dest += 0xc0;
             }
-            fn_80008BA8(data_450[0], (void *)dest, 0x194);
+            mem_util_copy(curve_cache[0], (void *)dest, 0x194);
         }
         replay++;
         size++;
         data++;
         machine_data++;
-        data_42C++;
-        data_450++;
-        part_data += 4;
+        progress_data++;
+        curve_cache++;
+        track_query_data += 4;
     }
 }
 
-void fn_8_9B04(void) {
-    fn_80008BA8(lbl_8_bss_2B0, lbl_8_bss_3E4[0], lbl_8_bss_504[0]);
-    fn_8_5C54(1);
+void operation_menu_main(void) {
+    mem_util_copy(operation_stream, operation_replay_data[0], operation_demo_replay_sizes[0]);
+    operation_read_replay(1);
 }
 
-void fn_8_9B40(void) {
+void operation_menu_exit(void) {
 }
 
 /* Animation curves of the card pages (x, y, z, scale, and the two blend curves). */
-static BackgroundCurveKey lbl_8_data_8CF8[17] = {
+static BackgroundCurveKey license_card_ax_exchange_keys_x[17] = {
     {2, 0.0f, -177.00002f, 0.0f, 0.0f},
     {2, 0.2f, -184.29779f, -111.64445f, -111.64445f},
     {2, 0.266667f, -194.14139f, -180.8272f, -180.8272f},
@@ -1569,7 +1568,7 @@ static BackgroundCurveKey lbl_8_data_8CF8[17] = {
     {2, 0.766667f, 137.99571f, 303.45953f, 303.45953f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_8E4C[16] = {
+static BackgroundCurveKey license_card_ax_exchange_keys_y[16] = {
     {2, 0.0f, 138.0f, 0.0f, 0.0f},
     {2, 0.183333f, 125.271f, -216.68176f, -216.68176f},
     {2, 0.35f, 42.899998f, -856.38934f, -856.38934f},
@@ -1587,28 +1586,28 @@ static BackgroundCurveKey lbl_8_data_8E4C[16] = {
     {2, 0.75f, 66.58791f, 298.7617f, 298.7617f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_8F8C[2] = {
+static BackgroundCurveKey license_card_ax_exchange_keys_z[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_8FB4[3] = {
+static BackgroundCurveKey license_card_ax_exchange_keys_scale[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.580228f, 0.795051f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_8FF0[3] = {
+static BackgroundCurveKey license_card_ax_exchange_keys_unread[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static BackgroundCurve lbl_8_data_902C[5] = {
-    {17, lbl_8_data_8CF8},
-    {16, lbl_8_data_8E4C},
-    {2, lbl_8_data_8F8C},
-    {3, lbl_8_data_8FB4},
-    {3, lbl_8_data_8FF0},
+static BackgroundCurve license_card_ax_exchange_curves[5] = {
+    {17, license_card_ax_exchange_keys_x},
+    {16, license_card_ax_exchange_keys_y},
+    {2, license_card_ax_exchange_keys_z},
+    {3, license_card_ax_exchange_keys_scale},
+    {3, license_card_ax_exchange_keys_unread},
 };
-static BackgroundCurveKey lbl_8_data_9054[10] = {
+static BackgroundCurveKey license_card_original_machine_keys_x[10] = {
     {2, 0.0f, -161.49538f, 0.0f, 0.0f},
     {2, 0.2f, -155.60663f, 82.429054f, 82.429054f},
     {2, 0.266667f, -147.56592f, 173.49886f, 173.49886f},
@@ -1620,7 +1619,7 @@ static BackgroundCurveKey lbl_8_data_9054[10] = {
     {2, 0.716667f, 126.328926f, 330.98026f, 330.98026f},
     {2, 1.0f, 160.1824f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_911C[9] = {
+static BackgroundCurveKey license_card_original_machine_keys_y[9] = {
     {2, 0.0f, 90.093445f, 0.0f, 0.0f},
     {2, 0.216667f, 73.16291f, -205.13216f, -205.13216f},
     {2, 0.283333f, 56.18966f, -297.7627f, -297.7627f},
@@ -1631,28 +1630,28 @@ static BackgroundCurveKey lbl_8_data_911C[9] = {
     {2, 0.7f, 73.69887f, 162.1952f, 162.1952f},
     {2, 1.0f, 91.408676f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_91D0[2] = {
+static BackgroundCurveKey license_card_original_machine_keys_z[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_91F8[3] = {
+static BackgroundCurveKey license_card_original_machine_keys_scale[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.649339f, 0.858503f, 1.0f, 1.0f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_9234[3] = {
+static BackgroundCurveKey license_card_original_machine_keys_unread[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static BackgroundCurve lbl_8_data_9270[5] = {
-    {10, lbl_8_data_9054},
-    {9, lbl_8_data_911C},
-    {2, lbl_8_data_91D0},
-    {3, lbl_8_data_91F8},
-    {3, lbl_8_data_9234},
+static BackgroundCurve license_card_original_machine_curves[5] = {
+    {10, license_card_original_machine_keys_x},
+    {9, license_card_original_machine_keys_y},
+    {2, license_card_original_machine_keys_z},
+    {3, license_card_original_machine_keys_scale},
+    {3, license_card_original_machine_keys_unread},
 };
-static BackgroundCurveKey lbl_8_data_9298[15] = {
+static BackgroundCurveKey license_card_variations_keys_x[15] = {
     {2, 0.0f, -71.0f, 0.0f, 0.0f},
     {2, 0.216667f, -88.80731f, -272.35635f, -272.35635f},
     {2, 0.283333f, -113.4f, -470.6827f, -470.6827f},
@@ -1669,7 +1668,7 @@ static BackgroundCurveKey lbl_8_data_9298[15] = {
     {2, 0.766667f, 141.97197f, 262.5364f, 262.5364f},
     {2, 1.0f, 160.00002f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_93C4[17] = {
+static BackgroundCurveKey license_card_variations_keys_y[17] = {
     {2, 0.0f, 9e+01f, 0.0f, 0.0f},
     {2, 0.216667f, 76.83815f, -203.32216f, -203.32216f},
     {2, 0.316667f, 43.453022f, -502.0282f, -502.0282f},
@@ -1688,139 +1687,139 @@ static BackgroundCurveKey lbl_8_data_93C4[17] = {
     {2, 0.716667f, 53.875824f, 419.70862f, 419.70862f},
     {2, 1.0f, 9e+01f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_9518[2] = {
+static BackgroundCurveKey license_card_variations_keys_z[2] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 1.0f, 0.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_9540[3] = {
+static BackgroundCurveKey license_card_variations_keys_scale[3] = {
     {2, 0.0f, 0.0f, 0.0f, 0.0f},
     {2, 0.5f, 0.717514f, 1.33686f, 1.33686f},
     {2, 1.0f, 1.0f, 0.0f, 0.0f},
 };
-static BackgroundCurveKey lbl_8_data_957C[3] = {
+static BackgroundCurveKey license_card_variations_keys_unread[3] = {
     {2, 0.0f, 0.5f, 0.0f, 0.0f},
     {2, 0.5f, 0.5f, 0.0f, 0.0f},
     {2, 1.0f, 0.5f, 0.0f, 0.0f},
 };
-static BackgroundCurve lbl_8_data_95B8[5] = {
-    {15, lbl_8_data_9298},
-    {17, lbl_8_data_93C4},
-    {2, lbl_8_data_9518},
-    {3, lbl_8_data_9540},
-    {3, lbl_8_data_957C},
+static BackgroundCurve license_card_variations_curves[5] = {
+    {15, license_card_variations_keys_x},
+    {17, license_card_variations_keys_y},
+    {2, license_card_variations_keys_z},
+    {3, license_card_variations_keys_scale},
+    {3, license_card_variations_keys_unread},
 };
 
 /* The card pages of the attract sequence: handler, length and duration of each page. */
-static void (*lbl_8_data_95E0[11])(void) = {
-    fn_8_9B44,
-    fn_8_9FB4,
-    fn_8_A3A4,
-    fn_8_A954,
-    fn_8_ABBC,
-    fn_8_BAEC,
-    fn_8_ADF4,
-    fn_8_B138,
-    fn_8_BC04,
-    fn_8_B380,
-    fn_8_B840,
+static void (*license_card_pages[11])(void) = {
+    license_card_show_page_variations,
+    license_card_show_page_original_machine,
+    license_card_show_page_pilot_points,
+    license_card_show_page_parts_exchange,
+    license_card_show_page_saved_data,
+    license_card_fade_to_internet_ranking,
+    license_card_show_page_password,
+    license_card_show_page_internet_ranking,
+    license_card_fade_to_memcard,
+    license_card_show_page_ax_exchange,
+    license_card_show_page_machine_data,
 };
-static s32 lbl_8_data_960C[11] = {480, 480, 480, 480, 480, 30, 300, 300, 30, 480, 480};
-static s32 lbl_8_data_9638[11] = {480, 480, 480, 480, 480, 30, 300, 300, 30, 480, 480};
-static s32 lbl_8_data_9664 = 11;
+static s32 license_card_page_lengths[11] = {480, 480, 480, 480, 480, 30, 300, 300, 30, 480, 480};
+static s32 license_card_page_durations[11] = {480, 480, 480, 480, 480, 30, 300, 300, 30, 480, 480};
+static s32 license_card_page_count = 11;
 
 /* Card page text: English, German, French, Spanish, Italian, Japanese. */
-static char *lbl_8_data_96AC[6] = {"A total of 40 + alpha card variations.", "", "", "", "", "\203J\201[\203h\202\315\221S\225\224\202\305" "41\216\355\227\336+\203\277\201B\n"};
-static char *lbl_8_data_9778[6] = {"You will get an original machine\nas you create the F-ZERO LICENSE CARD.", "", "", "", "", "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n"};
-static char *lbl_8_data_982C[6] = {"You will earn the Pilot Points by playing\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B"};
-static char *lbl_8_data_990C[6] = {"Collect and exchange the Pilot Points\nfor parts items to build\nyour own custom machine.", "", "", "", "", "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B"};
-static char *lbl_8_data_99BC[6] = {"You can save other information like\npilot rank earnings and racing data.", "", "", "", "", "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B"};
-static char *lbl_8_data_9AB8[6] = {"You will get your password\nby playing the Time Attack Mode\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B"};
-static char *lbl_8_data_9B8C[6] = {"Enter your password at the\nF-ZERO official website to join\nthe Internet Ranking!", "", "", "", "", "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B"};
-static char *lbl_8_data_9CA0[6] = {"You can exchange your F-ZERO GX data\nwith F-ZERO AX by using\nthe NINTENDO GAMECUBE Memory Card.", "", "", "", "", "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\nF-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n\230A\223\256\202\305\202\253\202\334\202\267\201B"};
-static char *lbl_8_data_9E04[6] = {"You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\nalso download the F-ZERO AX machine data\nto your Memory Card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B"};
-static char *lbl_8_data_A01C[6] = {"Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\nCards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\nplay. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.", "", "", "", "", "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B"};
+static char *operation_captions_card_variations[6] = {"A total of 40 + alpha card variations.", "", "", "", "", "\203J\201[\203h\202\315\221S\225\224\202\305" "41\216\355\227\336+\203\277\201B\n"};
+static char *operation_captions_get_original_machine[6] = {"You will get an original machine\nas you create the F-ZERO LICENSE CARD.", "", "", "", "", "/bcff8040/F-ZERO \203\211\203C\203Z\203\223\203X\203J\201[\203h/bcffffff/\202\360\215\354\220\254\202\267\202\351\202\306\n/bcffff00/\203I\203\212\203W\203i\203\213\203}\203V\203\223/bcffffff/\202\252\202\340\202\347\202\246\202\334\202\267\201B\n"};
+static char *operation_captions_earn_pilot_points[6] = {"You will earn the Pilot Points by playing\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "\203J\201[\203h\202\360\216g\202\301\202\304\203v\203\214\203C\202\267\202\351\202\306\n/bcff8040/\203p\203C\203\215\203b\203g\203|\203C\203\223\203g/bcffffff/\202\252\223\374\202\350\202\334\202\267\201B"};
+static char *operation_captions_exchange_pilot_points_for_parts[6] = {"Collect and exchange the Pilot Points\nfor parts items to build\nyour own custom machine.", "", "", "", "", "\202\261\202\314\203|\203C\203\223\203g\202\360\217W\202\337\202\351\202\306/bcff8040/\203p\201[\203c\202\314\214\360\212\267/bcffffff/\202\252\202\305\202\253\202\334\202\267\201B\n\216\251\225\252\202\276\202\257\202\314\203}\203V\203\223\202\311\203J\203X\203^\203}\203C\203Y\202\265\202\304\202\255\202\276\202\263\202\242\201B"};
+static char *operation_captions_save_other_information[6] = {"You can save other information like\npilot rank earnings and racing data.", "", "", "", "", "\202\261\202\314\221\274\202\311\202\340\203p\203C\203\215\203b\203g\203\211\203\223\203N\202\314\212l\223\276\202\342\n\203v\203\214\203C\203f\201[\203^\202\360\203Z\201[\203u\202\267\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\201B"};
+static char *operation_captions_get_password_by_time_attack[6] = {"You will get your password\nby playing the Time Attack Mode\nwith your F-ZERO LICENSE CARD.", "", "", "", "", "F-ZERO\203\211\203C\203Z\203\223\203X\203J\201[\203h\202\360\216g\227p\202\265\202\304\n/bcff8040/\203^\203C\203\200\203A\203^\203b\203N\203\202\201[\203h/bcffffff/\202\360\203v\203\214\203C\202\267\202\351\202\306\n/bcffff00/\203p\203X\203\217\201[\203h/bcffffff/\202\252\225\\\216\246\202\263\202\352\202\334\202\267\201B"};
+static char *operation_captions_enter_password_on_website[6] = {"Enter your password at the\nF-ZERO official website to join\nthe Internet Ranking!", "", "", "", "", "F-ZERO\214\366\216\256\203y\201[\203W\202\305\203p\203X\203\217\201[\203h\202\360\223\374\227\315\202\267\202\352\202\316\201A\n/bcff8040/\203C\203\223\203^\201[\203l\203b\203g\203\211\203\223\203L\203\223\203O/bcffffff/\202\311\216Q\211\301\202\305\202\253\202\334\202\267\201B"};
+static char *operation_captions_exchange_data_with_ax[6] = {"You can exchange your F-ZERO GX data\nwith F-ZERO AX by using\nthe NINTENDO GAMECUBE Memory Card.", "", "", "", "", "/bcff8040/\203j\203\223\203e\203\223\203h\201[\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203g\nF-ZERO GX/bcffffff/\202\314\203f\201[\203^\202\314\223\374\202\301\202\275\203\201\203\202\203\212\201[\203J\201[\203h\202\360\n\216g\227p\202\267\202\351\202\306\201A/bcffff00/F-ZERO AX/bcffffff/\202\306\n\230A\223\256\202\305\202\253\202\334\202\267\201B"};
+static char *operation_captions_load_machine_data_from_card[6] = {"You can load your F-ZERO GX machine data\nfrom your Memory Card and you can\nalso download the F-ZERO AX machine data\nto your Memory Card.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\360\221}\223\374\202\267\202\351\202\306\201A/bcff8040/\203j\203\223\203e\203\223\203h\201[\n\203Q\201[\203\200\203L\203\205\201[\203u\227p\203\\\203t\203gF-ZERO GX/bcffffff/\202\314\n\203}\203V\203\223\203f\201[\203^\202\314\203\215\201[\203h\202\342/bcffff00/F-ZERO AX/bcffffff/\202\314\n\203X\203y\203V\203\203\203\213\203f\201[\203^\202\360\203_\203E\203\223\203\215\201[\203h\202\305\202\253\202\334\202\267\201B"};
+static char *operation_captions_keep_card_slot_clear[6] = {"Please make sure there is no foreign object in the\nslot, before you insert the Memory Card. Memory\nCards without F-ZERO GX game data can not be\nused. Do not touch the Memory Card during the game\nplay. It can damage the file. It is recommended to\nsave only the F-ZERO GX data in the Memory Card.", "", "", "", "", "/bc808080/\203\201\203\202\203\212\201[\203J\201[\203h\202\360\215\267\202\265\215\236\202\336\221O\202\311\203X\203\215\203b\203g\202\311\210\331\217\355\202\252\202\310\202\242\202\261\202\306\202\360\n\212m\224F\202\265\202\304\211\272\202\263\202\242\201B/bc5050a0/F-ZERO GX/bc808080/\210\310\212O\202\314\203f\201[\203^\202\360\n\223\374\202\352\202\310\202\242\202\305\216g\227p\202\267\202\351\202\261\202\306\202\360\220\204\217\247\202\265\202\334\202\267\201B\n\203v\203\214\203C\222\206\202\314\203J\201[\203h\202\314\224\262\202\253\215\267\202\265\202\315\201A\220\342\221\316\202\311\202\250\202\342\202\337\202\255\202\276\202\263\202\242\201B"};
 
-void fn_8_9B44(void) {
+void license_card_show_page_variations(void) {
     f32 first;
     s32 x;
     f32 t;
-    f32 alpha;
+    f32 ratio;
     f32 f;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9100100);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
-    alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_96AC[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
-    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 180) {
-        alpha = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 180);
-        alpha = 2.0f * (1.0f - alpha);
-        if (alpha > 1.0f) {
-            alpha = 1.0f;
+    ratio = (1.0f - t) * (1.0f - t);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(ratio);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_card_variations[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){255, 255, 255, 255.0f * ratio}, 20.0f);
+    if (operation_page_frames_left < operation_page_duration_frames - 180) {
+        ratio = (f32)operation_page_frames_left / (operation_page_duration_frames - 180);
+        ratio = 2.0f * (1.0f - ratio);
+        if (ratio > 1.0f) {
+            ratio = 1.0f;
         }
-        first = bg_curve_eval(0.0f, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
-        bg_curve_eval(0.0f, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
-        bg_curve_eval(0.0f, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
-        lbl_8_bss_2CC.x = bg_curve_eval(alpha, lbl_8_data_95B8[0].count, lbl_8_data_95B8[0].keys);
-        lbl_8_bss_2CC.y = bg_curve_eval(alpha, lbl_8_data_95B8[1].count, lbl_8_data_95B8[1].keys);
-        lbl_8_bss_2CC.z = bg_curve_eval(alpha, lbl_8_data_95B8[2].count, lbl_8_data_95B8[2].keys);
-        lbl_8_bss_2CC.scale = bg_curve_eval(alpha, lbl_8_data_95B8[3].count, lbl_8_data_95B8[3].keys);
-        lbl_8_bss_2CC.x = first + (0.85 * (lbl_8_bss_2CC.x - first));
+        first = bg_curve_eval(0.0f, license_card_variations_curves[0].count, license_card_variations_curves[0].keys);
+        bg_curve_eval(0.0f, license_card_variations_curves[1].count, license_card_variations_curves[1].keys);
+        bg_curve_eval(0.0f, license_card_variations_curves[2].count, license_card_variations_curves[2].keys);
+        license_card_card.x = bg_curve_eval(ratio, license_card_variations_curves[0].count, license_card_variations_curves[0].keys);
+        license_card_card.y = bg_curve_eval(ratio, license_card_variations_curves[1].count, license_card_variations_curves[1].keys);
+        license_card_card.z = bg_curve_eval(ratio, license_card_variations_curves[2].count, license_card_variations_curves[2].keys);
+        license_card_card.scale = bg_curve_eval(ratio, license_card_variations_curves[3].count, license_card_variations_curves[3].keys);
+        license_card_card.x = first + (0.85 * (license_card_card.x - first));
     }
-    lbl_8_bss_380.x = -160.0f;
-    lbl_8_bss_380.y = 90.0f;
-    if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 60) {
-        f = (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 60.0f;
-        lbl_8_bss_380.scale = f;
-        lbl_8_bss_380.scale = f * f;
-    } else if (lbl_8_bss_3CC < 60) {
-        f = lbl_8_bss_3CC / 60.0f;
-        lbl_8_bss_380.scale = f;
-        lbl_8_bss_380.scale = f * f;
+    license_card_logo_model.x = -160.0f;
+    license_card_logo_model.y = 90.0f;
+    if (operation_page_frames_left > operation_page_duration_frames - 60) {
+        f = (operation_page_duration_frames - operation_page_frames_left) / 60.0f;
+        license_card_logo_model.scale = f;
+        license_card_logo_model.scale = f * f;
+    } else if (operation_page_frames_left < 60) {
+        f = operation_page_frames_left / 60.0f;
+        license_card_logo_model.scale = f;
+        license_card_logo_model.scale = f * f;
     } else {
-        lbl_8_bss_380.scale = 1.0f;
+        license_card_logo_model.scale = 1.0f;
     }
-    lbl_8_bss_3BC = 0;
-    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 90 && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180 &&
-        lbl_8_bss_3CC % 30 > 10) {
-        lbl_8_bss_3BC = 1;
+    license_card_variations_blink = 0;
+    if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 &&
+        operation_page_frames_left % 30 > 10) {
+        license_card_variations_blink = 1;
     }
 }
 
-void fn_8_9FB4(void) {
+void license_card_show_page_original_machine(void) {
     s32 x;
     f32 t;
     f32 sq;
     f32 base;
 
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
     } else {
-        if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-            t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+        if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+            t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
             x = 320.0f - (640.0f * t);
         } else {
             t = 0.0f;
@@ -1828,126 +1827,126 @@ void fn_8_9FB4(void) {
         }
     }
     sq = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(sq);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_9778[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(sq);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_get_original_machine[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
     {
-        if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 30) {
-            lbl_8_bss_2CC.x = 112.0f - 272.0f * (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 30.0f;
-            lbl_8_bss_2CC.y = 90.0f;
+        if (operation_page_frames_left > operation_page_duration_frames - 30) {
+            license_card_card.x = 112.0f - 272.0f * (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
+            license_card_card.y = 90.0f;
         } else {
-            lbl_8_bss_2CC.x = -160.0f;
-            lbl_8_bss_2CC.y = 90.0f;
+            license_card_card.x = -160.0f;
+            license_card_card.y = 90.0f;
         }
-        lbl_8_bss_2CC.angle = 0;
-        lbl_8_bss_344.angle = lbl_801A66A0 << 9;
-        if (lbl_8_bss_3CC < (lbl_8_bss_3D0 - 90)) {
-            t = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 90);
+        license_card_card.angle = 0;
+        license_card_car_model.angle = game_frame_count << 9;
+        if (operation_page_frames_left < (operation_page_duration_frames - 90)) {
+            t = (f32)operation_page_frames_left / (operation_page_duration_frames - 90);
             t = 2.0f * (1.0f - t);
             if (t > 1.0f) {
                 t = 1.0f;
             }
-            base = bg_curve_eval(0.0f, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
-            bg_curve_eval(0.0f, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
-            bg_curve_eval(0.0f, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
-            lbl_8_bss_344.x = bg_curve_eval(t, lbl_8_data_9270[0].count, lbl_8_data_9270[0].keys);
-            lbl_8_bss_344.y = bg_curve_eval(t, lbl_8_data_9270[1].count, lbl_8_data_9270[1].keys);
-            lbl_8_bss_344.z = bg_curve_eval(t, lbl_8_data_9270[2].count, lbl_8_data_9270[2].keys);
-            lbl_8_bss_344.y -= 70.0f;
-            lbl_8_bss_344.scale = bg_curve_eval(t, lbl_8_data_9270[3].count, lbl_8_data_9270[3].keys);
-            lbl_8_bss_344.x = base + (0.85 * (lbl_8_bss_344.x - base));
+            base = bg_curve_eval(0.0f, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
+            bg_curve_eval(0.0f, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
+            bg_curve_eval(0.0f, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
+            license_card_car_model.x = bg_curve_eval(t, license_card_original_machine_curves[0].count, license_card_original_machine_curves[0].keys);
+            license_card_car_model.y = bg_curve_eval(t, license_card_original_machine_curves[1].count, license_card_original_machine_curves[1].keys);
+            license_card_car_model.z = bg_curve_eval(t, license_card_original_machine_curves[2].count, license_card_original_machine_curves[2].keys);
+            license_card_car_model.y -= 70.0f;
+            license_card_car_model.scale = bg_curve_eval(t, license_card_original_machine_curves[3].count, license_card_original_machine_curves[3].keys);
+            license_card_car_model.x = base + (0.85 * (license_card_car_model.x - base));
         }
     }
 }
 
-void fn_8_A3A4(void) {
+void license_card_show_page_pilot_points(void) {
     s32 pos;
     f32 t;
 
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         pos = 320.0f + 640.0f * t;
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         pos = 320.0f - 640.0f * t;
     } else {
         t = 0.0f;
         pos = 0x140;
     }
     t = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(pos, 345.0f);
-    fn_1_4954C(0.0900000036f);
-    fn_1_4955C(0.833333313f, 0.833333313f);
-    fn_1_495A0(t);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_982C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
-    fn_1_49410();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_8_CC2C);
-    fn_1_49748(5.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(pos, 345.0f);
-    fn_1_4954C(0.0900000036f);
-    fn_1_4955C(1.0f, 1.11111116f);
-    fn_1_49514((GXColor){0xFF, 0x40, 0x40, 0xFF});
-    if (lbl_8_bss_3CC <= lbl_8_bss_3D0 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 2 / 3) {
-        t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 * 2 / 3) / (lbl_8_bss_3D0 / 3);
-        fn_1_495A0(lbl_8006D0B4(t));
-        fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
-        fn_1_4AE0C("1000PTS");
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(pos, 345.0f);
+    font_set_z(0.0900000036f);
+    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_alpha(t);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_earn_pilot_points[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
+    font_reset();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(pos, 345.0f);
+    font_set_z(0.0900000036f);
+    font_set_scale(1.0f, 1.11111116f);
+    font_set_color((GXColor){0xFF, 0x40, 0x40, 0xFF});
+    if (operation_page_frames_left <= operation_page_duration_frames && operation_page_frames_left > operation_page_duration_frames * 2 / 3) {
+        t = (f32)(operation_page_frames_left - operation_page_duration_frames * 2 / 3) / (operation_page_duration_frames / 3);
+        font_set_alpha(mathutil_sqrt(t));
+        font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
+        font_printf("1000PTS");
     }
-    if (lbl_8_bss_3CC <= lbl_8_bss_3D0 * 5 / 6 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 3 / 6) {
-        t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 * 3 / 6) / (lbl_8_bss_3D0 / 3);
-        fn_1_495A0(lbl_8006D0B4(t));
-        fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
-        fn_1_4AE0C("2000PTS");
+    if (operation_page_frames_left <= operation_page_duration_frames * 5 / 6 && operation_page_frames_left > operation_page_duration_frames * 3 / 6) {
+        t = (f32)(operation_page_frames_left - operation_page_duration_frames * 3 / 6) / (operation_page_duration_frames / 3);
+        font_set_alpha(mathutil_sqrt(t));
+        font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
+        font_printf("2000PTS");
     }
-    if (lbl_8_bss_3CC <= lbl_8_bss_3D0 * 2 / 3 && lbl_8_bss_3CC > lbl_8_bss_3D0 / 3) {
-        t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 / 3) / (lbl_8_bss_3D0 / 3);
-        fn_1_495A0(lbl_8006D0B4(t));
-        fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
-        fn_1_4AE0C("4000PTS");
+    if (operation_page_frames_left <= operation_page_duration_frames * 2 / 3 && operation_page_frames_left > operation_page_duration_frames / 3) {
+        t = (f32)(operation_page_frames_left - operation_page_duration_frames / 3) / (operation_page_duration_frames / 3);
+        font_set_alpha(mathutil_sqrt(t));
+        font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
+        font_printf("4000PTS");
     }
-    if (lbl_8_bss_3CC <= lbl_8_bss_3D0 * 3 / 6 && lbl_8_bss_3CC > lbl_8_bss_3D0 / 6) {
-        t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 / 6) / (lbl_8_bss_3D0 / 3);
-        fn_1_495A0(lbl_8006D0B4(t));
-        fn_1_496FC(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
-        fn_1_4AE0C("8000PTS");
+    if (operation_page_frames_left <= operation_page_duration_frames * 3 / 6 && operation_page_frames_left > operation_page_duration_frames / 6) {
+        t = (f32)(operation_page_frames_left - operation_page_duration_frames / 6) / (operation_page_duration_frames / 3);
+        font_set_alpha(mathutil_sqrt(t));
+        font_set_pos(160.0f, 150.0f - 60.0f * (1.0f - t) * (1.0f - t));
+        font_printf("8000PTS");
     }
-    lbl_8_bss_2CC.angle = 0;
-    lbl_8_bss_344.angle = lbl_801A66A0 << 9;
+    license_card_card.angle = 0;
+    license_card_car_model.angle = game_frame_count << 9;
 }
 
-void fn_8_A954(void) {
+void license_card_show_page_parts_exchange(void) {
     s32 position;
     f32 t;
     f32 opacity;
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         position = 320.0f + 640.0f * t;
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         position = 320.0f - 640.0f * t;
     } else {
         t = 0.0f;
@@ -1955,191 +1954,191 @@ void fn_8_A954(void) {
     }
     t = 1.0f - t;
     opacity = t * t;
-    fn_1_49410();
-    fn_1_495B0(0x8000u << 16);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(position, 345.0f);
-    fn_1_4954C(0.0900000036f);
-    fn_1_4955C(0.833333313f, 0.833333313f);
-    fn_1_495A0(opacity);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_990C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * opacity}, 20.0f);
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 / 2 + 60) {
-        lbl_8_bss_3C8 = 120;
-        lbl_8_bss_3C4 = 1;
+    font_reset();
+    font_enable_flags(0x8000u << 16);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(position, 345.0f);
+    font_set_z(0.0900000036f);
+    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_alpha(opacity);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_exchange_pilot_points_for_parts[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * opacity}, 20.0f);
+    if (operation_page_frames_left == operation_page_duration_frames / 2 + 60) {
+        license_card_parts_exchange_frames = 120;
+        license_card_parts_exchange_active = 1;
     }
-    lbl_8_bss_2CC.angle = 0;
-    lbl_8_bss_344.angle = lbl_801A66A0 << 9;
+    license_card_card.angle = 0;
+    license_card_car_model.angle = game_frame_count << 9;
 }
 
-void fn_8_ABBC(void) {
+void license_card_show_page_saved_data(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_99BC[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
-    lbl_8_bss_2CC.angle = 0;
-    lbl_8_bss_344.angle = lbl_801A66A0 << 9;
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_save_other_information[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
+    license_card_card.angle = 0;
+    license_card_car_model.angle = game_frame_count << 9;
 }
 
-void fn_8_ADF4(void) {
+void license_card_show_page_password(void) {
     s32 cb;
     f32 t;
     f32 alpha;
     f32 inv;
     s32 ca;
     s32 x;
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9121600);
     }
-    if (lbl_8_bss_3CC < 15.0) {
-        t = (1.0 - (f32)lbl_8_bss_3CC / 15.0);
+    if (operation_page_frames_left < 15.0) {
+        t = (1.0 - (f32)operation_page_frames_left / 15.0);
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = (1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0);
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         x = 320;
     }
     alpha = (1.0f - t) * (1.0f - t);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333134651184f, 0.8333333134651184f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_9AB8[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
-    lbl_8_bss_380.scale = 0.0f;
-    lbl_8_bss_344.scale = 0.0f;
-    lbl_8_bss_308.scale = 0.0f;
-    lbl_8_bss_2CC.scale = 1.0f;
-    lbl_8_bss_2CC.x = 0.0f;
-    lbl_8_bss_2CC.y = 90.0f;
-    if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 30) {
-        alpha = (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 30.0f;
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333134651184f, 0.8333333134651184f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_get_password_by_time_attack[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
+    license_card_logo_model.scale = 0.0f;
+    license_card_car_model.scale = 0.0f;
+    license_card_ring_model.scale = 0.0f;
+    license_card_card.scale = 1.0f;
+    license_card_card.x = 0.0f;
+    license_card_card.y = 90.0f;
+    if (operation_page_frames_left > operation_page_duration_frames - 30) {
+        alpha = (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
         inv = 1.0f - alpha;
         alpha = alpha * alpha;
         alpha = alpha * alpha;
         ca = (100.0f * inv);
-        fn_8_C9A8(ca, ca, alpha);
+        license_card_draw_url(ca, ca, alpha);
         cb = (-100.0f * inv);
-        fn_8_C9A8(ca, cb, alpha);
-        fn_8_C9A8(cb, ca, alpha);
-        fn_8_C9A8(cb, cb, alpha);
+        license_card_draw_url(ca, cb, alpha);
+        license_card_draw_url(cb, ca, alpha);
+        license_card_draw_url(cb, cb, alpha);
     } else {
-        fn_8_C9A8(0, 0, 1.0f);
+        license_card_draw_url(0, 0, 1.0f);
     }
 }
 
-static inline void op_place_sprite(OpSprite *sprite, f32 scale, f32 x, f32 y) {
+static inline void license_card_place_sprite(LicenseCardModel *sprite, f32 scale, f32 x, f32 y) {
     sprite->scale = scale;
     sprite->x = x;
     sprite->y = y;
 }
 
-void fn_8_B138(void) {
-    s32 target;
+void license_card_show_page_internet_ranking(void) {
+    s32 text_x;
     f32 blend;
     f32 alpha;
 
-    if (lbl_8_bss_3CC < 15.0) {
-        blend = 1.0 - ((f32)lbl_8_bss_3CC / 15.0);
-        target = (640.0f * blend) + 320.0f;
+    if (operation_page_frames_left < 15.0) {
+        blend = 1.0 - ((f32)operation_page_frames_left / 15.0);
+        text_x = (640.0f * blend) + 320.0f;
     } else {
-        if (lbl_8_bss_3CC > (lbl_8_bss_3D0 - 15.0)) {
-            blend = 1.0 - ((f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0);
-            target = 320.0f - (blend * 640.0f);
+        if (operation_page_frames_left > (operation_page_duration_frames - 15.0)) {
+            blend = 1.0 - ((f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
+            text_x = 320.0f - (blend * 640.0f);
         } else {
             blend = 0.0f;
-            target = 0x140;
+            text_x = 0x140;
         }
     }
     alpha = (1.0f - blend) * (1.0f - blend);
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(target, 345.0f);
-    fn_1_4954C(0.0900000036f);
-    fn_1_4955C(0.833333313f, 0.833333313f);
-    fn_1_495A0(alpha);
-    fn_1_4D0A0();
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_9B8C[lbl_801A66B4]);
-    fn_1_49738(0);
-    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
-    op_place_sprite(&lbl_8_bss_2CC, 1.0f, 0.0f, 90.0f);
-    fn_8_C9A8(0, 0, 1.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(text_x, 345.0f);
+    font_set_z(0.0900000036f);
+    font_set_scale(0.833333313f, 0.833333313f);
+    font_set_alpha(alpha);
+    font_begin_text_bounds();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_enter_password_on_website[main_language]);
+    font_set_vertex_callback(0);
+    font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
+    license_card_place_sprite(&license_card_card, 1.0f, 0.0f, 90.0f);
+    license_card_draw_url(0, 0, 1.0f);
 }
 
-static inline void op_update_banner(OpSprite *banner) {
+static inline void license_card_update_banner(LicenseCardModel *banner) {
     banner->x = -160.0f;
     banner->y = 90.0f;
-    if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 60) {
-        banner->scale = (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 60.0f;
+    if (operation_page_frames_left > operation_page_duration_frames - 60) {
+        banner->scale = (operation_page_duration_frames - operation_page_frames_left) / 60.0f;
         banner->scale *= banner->scale;
     } else {
         banner->scale = 1.0f;
     }
-    lbl_8_bss_3C0 = 0;
-    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 90 && lbl_8_bss_3CC > lbl_8_bss_3D0 - 180 && lbl_8_bss_3CC % 30 > 10) {
-        lbl_8_bss_3C0 = 1;
+    license_card_banner_blink = 0;
+    if (operation_page_frames_left < operation_page_duration_frames - 90 && operation_page_frames_left > operation_page_duration_frames - 180 && operation_page_frames_left % 30 > 10) {
+        license_card_banner_blink = 1;
     }
 }
 
-void fn_8_B380(void) {
+void license_card_show_page_ax_exchange(void) {
     s32 x;
     f32 ratio;
     f32 fade;
-    f32 scale;
+    f32 curve_time;
     f32 base;
 
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
+    if (operation_page_frames_left == operation_page_duration_frames - 1) {
         sound_se_play(0xA9121000);
     }
 
-    if (lbl_8_bss_3CC < 15.0) {
-        ratio = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        ratio = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * ratio);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        ratio = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        ratio = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * ratio);
     } else {
         ratio = 0.0f;
@@ -2147,67 +2146,67 @@ void fn_8_B380(void) {
     }
     fade = (1.0f - ratio) * (1.0f - ratio);
 
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333f, 0.8333333f);
-    fn_1_495A0(fade);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_9CA0[lbl_801A66B4]);
-    fn_1_49738(0);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333f, 0.8333333f);
+    font_set_alpha(fade);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_exchange_data_with_ax[main_language]);
+    font_set_vertex_callback(0);
 
 {
     GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
     color.a = 255.0f * fade;
-    fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
+    sprite_draw_frame(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
 }
 
-    if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 180) {
-        scale = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 180);
-        scale = 2.0f * (1.0f - scale);
-        if (scale > 1.0f) {
-            scale = 1.0f;
+    if (operation_page_frames_left < operation_page_duration_frames - 180) {
+        curve_time = (f32)operation_page_frames_left / (operation_page_duration_frames - 180);
+        curve_time = 2.0f * (1.0f - curve_time);
+        if (curve_time > 1.0f) {
+            curve_time = 1.0f;
         }
-        base = bg_curve_eval(0.0f, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        bg_curve_eval(0.0f, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
-        bg_curve_eval(0.0f, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
-        lbl_8_bss_308.x = bg_curve_eval(scale, lbl_8_data_902C[0].count, lbl_8_data_902C[0].keys);
-        lbl_8_bss_308.y = bg_curve_eval(scale, lbl_8_data_902C[1].count, lbl_8_data_902C[1].keys);
-        lbl_8_bss_308.z = bg_curve_eval(scale, lbl_8_data_902C[2].count, lbl_8_data_902C[2].keys);
-        lbl_8_bss_308.scale = bg_curve_eval(scale, lbl_8_data_902C[3].count, lbl_8_data_902C[3].keys);
-        lbl_8_bss_308.x = base + 0.85 * (lbl_8_bss_308.x - base);
-        lbl_8_bss_308.y += 20.0f * scale;
+        base = bg_curve_eval(0.0f, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
+        bg_curve_eval(0.0f, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
+        bg_curve_eval(0.0f, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
+        license_card_ring_model.x = bg_curve_eval(curve_time, license_card_ax_exchange_curves[0].count, license_card_ax_exchange_curves[0].keys);
+        license_card_ring_model.y = bg_curve_eval(curve_time, license_card_ax_exchange_curves[1].count, license_card_ax_exchange_curves[1].keys);
+        license_card_ring_model.z = bg_curve_eval(curve_time, license_card_ax_exchange_curves[2].count, license_card_ax_exchange_curves[2].keys);
+        license_card_ring_model.scale = bg_curve_eval(curve_time, license_card_ax_exchange_curves[3].count, license_card_ax_exchange_curves[3].keys);
+        license_card_ring_model.x = base + 0.85 * (license_card_ring_model.x - base);
+        license_card_ring_model.y += 20.0f * curve_time;
     }
 
-    op_update_banner(&lbl_8_bss_380);
+    license_card_update_banner(&license_card_logo_model);
 
-    fn_1_49410();
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(0.48f, 0.48f);
+    font_reset();
+    if (main_language == 5) {
+        font_set_scale(0.48f, 0.48f);
     } else {
-        fn_1_4955C(0.44f, 0.44f);
+        font_set_scale(0.44f, 0.44f);
     }
-    fn_1_495C8(18);
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_496FC(591.0f, 289.0f);
-    fn_1_4AE0C(lbl_8_data_A01C[lbl_801A66B4]);
+    font_set_align(18);
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_pos(591.0f, 289.0f);
+    font_printf(operation_captions_keep_card_slot_clear[main_language]);
 }
 
 
-void fn_8_B840(void) {
+void license_card_show_page_machine_data(void) {
     f32 t;
     f32 opacity;
     s32 x;
-    if (lbl_8_bss_3CC < 15.0) {
-        t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
+    if (operation_page_frames_left < 15.0) {
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
-    } else if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 15.0) {
-        t = 1.0 - (f32)(lbl_8_bss_3D0 - lbl_8_bss_3CC) / 15.0;
+    } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -2215,60 +2214,60 @@ void fn_8_B840(void) {
     }
     t = 1.0f - t;
     opacity = t * t;
-    fn_1_49410();
-    fn_1_495B0(1U << 31);
-    fn_1_49590(0.5f);
-    fn_1_495C8(9);
-    fn_1_496FC(x, 345.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(0.8333333134651184f, 0.8333333134651184f);
-    fn_1_495A0(opacity);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(5.0f);
-    fn_1_4AE0C(lbl_8_data_9E04[lbl_801A66B4]);
-    fn_1_49738(0);
+    font_reset();
+    font_enable_flags(1U << 31);
+    font_set_space_scale(0.5f);
+    font_set_align(9);
+    font_set_pos(x, 345.0f);
+    font_set_z(0.09f);
+    font_set_scale(0.8333333134651184f, 0.8333333134651184f);
+    font_set_alpha(opacity);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_printf(operation_captions_load_machine_data_from_card[main_language]);
+    font_set_vertex_callback(0);
     {
         GXColor color = {255, 255, 255, 255};
         color.a = 255.0f * opacity;
-        fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
+        sprite_draw_frame(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
-    fn_1_49410();
-    if (lbl_801A66B4 == 5) {
-        fn_1_4955C(0.48f, 0.48f);
+    font_reset();
+    if (main_language == 5) {
+        font_set_scale(0.48f, 0.48f);
     } else {
-        fn_1_4955C(0.44f, 0.44f);
+        font_set_scale(0.44f, 0.44f);
     }
-    fn_1_495C8(18);
-    fn_1_495B0(1U << 31);
-    fn_1_49590(0.5f);
-    fn_1_496FC(591.0f, 289.0f);
-    fn_1_4AE0C(lbl_8_data_A01C[lbl_801A66B4]);
+    font_set_align(18);
+    font_enable_flags(1U << 31);
+    font_set_space_scale(0.5f);
+    font_set_pos(591.0f, 289.0f);
+    font_printf(operation_captions_keep_card_slot_clear[main_language]);
 }
 
-void fn_8_BAEC(void) {
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 / 2) {
-        fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_308, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_344, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_380, 0, sizeof(OpSprite));
-        fn_1_5370(1, 0);
+void license_card_fade_to_internet_ranking(void) {
+    if (operation_page_frames_left == operation_page_duration_frames / 2) {
+        mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        camera_set_type(1, 0);
     }
-    lbl_8_bss_344.angle = lbl_801A66A0 * 512;
-    fn_8006CE1C(1.0f - (f32)PPC_FABS((f32)(lbl_8_bss_3D0 / 2 - lbl_8_bss_3CC)) / (lbl_8_bss_3D0 / 2));
+    license_card_car_model.angle = game_frame_count * 512;
+    screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_duration_frames / 2 - operation_page_frames_left)) / (operation_page_duration_frames / 2));
 }
 
-void fn_8_BC04(void) {
-    if (lbl_8_bss_3CC == lbl_8_bss_3D0 / 2) {
-        fn_80008BEC(&lbl_8_bss_2CC, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_308, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_344, 0, sizeof(OpSprite));
-        fn_80008BEC(&lbl_8_bss_380, 0, sizeof(OpSprite));
-        fn_1_5370(1, 0);
+void license_card_fade_to_memcard(void) {
+    if (operation_page_frames_left == operation_page_duration_frames / 2) {
+        mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_ring_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_car_model, 0, sizeof(LicenseCardModel));
+        mem_util_set(&license_card_logo_model, 0, sizeof(LicenseCardModel));
+        camera_set_type(1, 0);
     }
-    fn_8006CE1C(1.0f - (f32)PPC_FABS((f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 / 2)) / (lbl_8_bss_3D0 / 2));
+    screen_fade_set_alpha(1.0f - (f32)PPC_FABS((f32)(operation_page_frames_left - operation_page_duration_frames / 2)) / (operation_page_duration_frames / 2));
 }
 
-void fn_8_BD08(void) {
+void license_card_update_pages(void) {
     RaceState race;
     FontDrawPacket pkt;
     s32 *durs;
@@ -2279,8 +2278,8 @@ void fn_8_BD08(void) {
     s32 sum;
     s32 idx;
 
-    fn_1_3EF14(&race);
-    pkt = lbl_1_rodata_26F8;
+    game_get_race_state(&race);
+    pkt = sprite_default_packet;
     pkt.image = 0x12;
     {
         static const GXColor clear = { 0x00, 0x00, 0x00, 0x00 };
@@ -2292,124 +2291,124 @@ void fn_8_BD08(void) {
     pkt.y = 0.0f;
     pkt.scale_y = 6.5f;
     pkt.scale_x = 81.25f;
-    fn_1_4F734(&pkt);
-    fn_1_49410();
-    fn_1_494DC(5);
-    fn_1_495B0(0x80000000);
-    fn_1_49738((FontVertexCallback)fn_8_CC2C);
-    fn_1_49748(5.0f);
-    fn_1_49590(0.5f);
-    fn_1_495C8(1);
-    fn_1_496FC(320.0f, 26.0f);
-    fn_1_4954C(0.09f);
-    fn_1_4955C(1.1111112f, 1.1111112f);
-    if (lbl_8_bss_2C8 < 0x96F) {
+    SprToBuf(&pkt);
+    font_reset();
+    font_set_type(5);
+    font_enable_flags(0x80000000);
+    font_set_vertex_callback((FontVertexCallback)license_card_skew_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_space_scale(0.5f);
+    font_set_align(1);
+    font_set_pos(320.0f, 26.0f);
+    font_set_z(0.09f);
+    font_set_scale(1.1111112f, 1.1111112f);
+    if (license_card_frame < 0x96F) {
         const char *msg = "F-ZERO LICENSE CARD";
-        fn_1_4CF3C(620.0f, msg);
-    } else if (lbl_8_bss_2C8 < 0xBE5) {
+        font_printf_fit_width(620.0f, msg);
+    } else if (license_card_frame < 0xBE5) {
         const char *msg = "INTERNET RANKING";
-        fn_1_4CF3C(620.0f, msg);
-    } else if (lbl_8_bss_2C8 < 0xFB4) {
+        font_printf_fit_width(620.0f, msg);
+    } else if (license_card_frame < 0xFB4) {
         const char *msg = "NINTENDO GAMECUBE MEMORY CARD";
-        fn_1_4CF3C(620.0f, msg);
+        font_printf_fit_width(620.0f, msg);
     }
-    if (fn_1_3F038() != 0) {
-        lbl_1_bss_96A = 0xA3;
+    if (game_run_frame() != 0) {
+        mode_next_submode = 0xA3;
         return;
     }
-    if (lbl_8_bss_2C8 > 3 && lbl_8_bss_2A8 == 0) {
-        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x34);
-        lbl_8_bss_2A8 = 1;
+    if (license_card_frame > 3 && operation_guide_music_started == 0) {
+        sound_bgm_play(sound_streams->bgm, 0x34);
+        operation_guide_music_started = 1;
     }
-    count = lbl_8_data_9664;
-    durs = lbl_8_data_9638;
-    lens = lbl_8_data_960C;
-    frame = lbl_8_bss_2C8;
+    count = license_card_page_count;
+    durs = license_card_page_durations;
+    lens = license_card_page_lengths;
+    frame = license_card_frame;
     sum = 0;
     for (i = 0; i < count; i++) {
         if (sum == frame) {
-            lbl_8_bss_3DC = i;
-            lbl_8_bss_3CC = lbl_8_bss_3D0 = *durs;
+            operation_page = i;
+            operation_page_frames_left = operation_page_duration_frames = *durs;
         }
         sum += *lens;
         durs++;
         lens++;
     }
-    if (lbl_8_bss_3CC <= 0) {
-        lbl_8_bss_3CC = 0;
-        lbl_8_bss_3D0 = 0;
-        lbl_8_bss_3DC = -1;
+    if (operation_page_frames_left <= 0) {
+        operation_page_frames_left = 0;
+        operation_page_duration_frames = 0;
+        operation_page = -1;
     }
-    lbl_8_bss_344.angle = lbl_8_bss_2CC.angle = lbl_8_bss_308.angle = lbl_801A66A0 << 9;
-    if (lbl_8_bss_3CC > 0) {
-        lbl_8_bss_3CC--;
-        idx = lbl_8_bss_3DC;
+    license_card_car_model.angle = license_card_card.angle = license_card_ring_model.angle = game_frame_count << 9;
+    if (operation_page_frames_left > 0) {
+        operation_page_frames_left--;
+        idx = operation_page;
         if (idx >= 0 && idx < count) {
-            lbl_8_data_95E0[idx]();
+            license_card_pages[idx]();
         }
     }
-    if (lbl_8_bss_2C8 == 0xFB4) {
-        lbl_8_bss_2C8 = 59940;
+    if (license_card_frame == 0xFB4) {
+        license_card_frame = 59940;
     }
-    if (lbl_8_bss_2C8 >= 59940) {
-        if (lbl_8_bss_2C4 != 0) {
-            fn_8006CE1C(1.0f);
+    if (license_card_frame >= 59940) {
+        if (license_card_page_changed != 0) {
+            screen_fade_set_alpha(1.0f);
         } else {
-            fn_8006CE1C((lbl_8_bss_2C8 - 59940) / 60.0f);
+            screen_fade_set_alpha((license_card_frame - 59940) / 60.0f);
         }
     }
-    if (lbl_8_bss_2C8 > 60000) {
-        fn_8006CE1C(1.0f);
-        fn_1_3F894();
+    if (license_card_frame > 60000) {
+        screen_fade_set_alpha(1.0f);
+        game_request_immediate_exit();
     }
-    lbl_8_bss_2C8++;
+    license_card_frame++;
 }
 
-static inline void op_draw_part(OpSprite *part, void *model, f32 k, f32 scale) {
-    fn_1_56000(1, 7, 1);
-    lbl_8006D758();
-    lbl_8006E0B4(part->x * k, (part->y - 30.0f) * k, -0.01f);
+static inline void license_card_draw_model(LicenseCardModel *part, void *model, f32 k, f32 scale) {
+    objput_set_z_mode(1, 7, 1);
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(part->x * k, (part->y - 30.0f) * k, -0.01f);
     mathutil_mtxA_rotate_y(part->angle);
-    lbl_8006E14C(scale * part->scale);
-    fn_80072558();
-    fn_1_556B8(model);
-    fn_1_56000(1, 3, 1);
+    mathutil_mtxA_scale_uniform(scale * part->scale);
+    gxutil_load_pos_nrm_mtxA();
+    objput_draw_model_immediate(model);
+    objput_set_z_mode(1, 3, 1);
 }
 
-static inline void op_draw_emblem(OpSprite *part, void *model, f32 k, void **a, void **b) {
-    lbl_8006D758();
-    lbl_8006E0B4(part->x * k, (part->y - 30.0f) * k, -0.01f);
+static inline void license_card_draw_machine(LicenseCardModel *part, void *model, f32 k, void **a, void **b) {
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(part->x * k, (part->y - 30.0f) * k, -0.01f);
     mathutil_mtxA_rotate_x(0x1000);
     mathutil_mtxA_rotate_y(part->angle);
-    lbl_8006E14C(0.001f * part->scale);
-    fn_80072558();
-    fn_1_14DE80(model, a, b, 1, 1.0f);
-    lbl_8006DAEC();
-    fn_1_14E054(model, *a, 1, 1.0f);
-    lbl_8006DBE4();
-    fn_1_14E198(model, *b, 1, 1.0f);
-    lbl_8006DC20();
+    mathutil_mtxA_scale_uniform(0.001f * part->scale);
+    gxutil_load_pos_nrm_mtxA();
+    parts_draw_body(model, a, b, 1, 1.0f);
+    mathutil_mtxA_push();
+    parts_draw_cockpit(model, *a, 1, 1.0f);
+    mathutil_mtxA_peek();
+    parts_draw_booster(model, *b, 1, 1.0f);
+    mathutil_mtx_stack_drop();
 }
 
-static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
-    lbl_8006D758();
-    lbl_8006E0B4(x * k, y * k, -0.009f);
-    lbl_8006E14C(1.5e-5f);
-    fn_80072558();
-    fn_1_5621C(1.0f, 1.0f, 0.0f, 1.0f);
-    fn_1_556B8(model);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+static inline void license_card_draw_blinking_model(void *model, f32 x, f32 y, f32 k) {
+    mathutil_mtxA_from_identity();
+    mathutil_mtxA_translate_xyz(x * k, y * k, -0.009f);
+    mathutil_mtxA_scale_uniform(1.5e-5f);
+    gxutil_load_pos_nrm_mtxA();
+    objput_set_mul_color(1.0f, 1.0f, 0.0f, 1.0f);
+    objput_draw_model_immediate(model);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 void OperationCardDisp(void) {
     f32 factor;
-    LightDef camera;
+    LightDef light;
     f32 ortho[4][4];
     f32 projection[7];
-    void *shadow;
-    void *glow;
-    void *emblem;
-    void *ring0;
+    void *cockpit;
+    void *booster;
+    void *car;
+    void *card;
     void *ring1;
     void *band;
     void *logo;
@@ -2418,94 +2417,94 @@ void OperationCardDisp(void) {
     f32 k;
     s32 n;
     f32 t;
-    shadow = 0;
-    glow = 0;
+    cockpit = 0;
+    booster = 0;
     factor = 0.7f;
-    a = lbl_1_data_1E5C0.dir[0] * factor;
-    b = lbl_1_data_1E5C0.dir[1] * factor;
-    camera = lbl_1_data_1E5C0;
-    camera.dir[0] = a - b;
-    camera.dir[1] = a + b;
-    camera.dir[2] = lbl_1_data_1E5C0.dir[2];
-    CalcSingleLight(&camera);
-    if (lbl_801A66B4 == 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION] == 0) {
+    a = light_menu_def.dir[0] * factor;
+    b = light_menu_def.dir[1] * factor;
+    light = light_menu_def;
+    light.dir[0] = a - b;
+    light.dir[1] = a + b;
+    light.dir[2] = light_menu_def.dir[2];
+    CalcSingleLight(&light);
+    if (main_language == 5 && scene_models[SCENE_MODELS_OPERATION] == 0) {
         return;
     }
-    if (lbl_801A66B4 != 5 && lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] == 0) {
+    if (main_language != 5 && scene_models[SCENE_MODELS_OPERATION_US] == 0) {
         return;
     }
-    if (lbl_801A66B4 == 5) {
-        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[8].model;
-        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[10].model;
-        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[7].model;
-        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[9].model;
+    if (main_language == 5) {
+        card = scene_models[SCENE_MODELS_OPERATION]->entries[8].model;
+        ring1 = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
+        logo = scene_models[SCENE_MODELS_OPERATION]->entries[7].model;
+        band = scene_models[SCENE_MODELS_OPERATION]->entries[9].model;
     } else {
-        ring0 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[8].model;
-        ring1 = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[10].model;
-        logo = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[7].model;
-        band = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[9].model;
+        card = scene_models[SCENE_MODELS_OPERATION_US]->entries[8].model;
+        ring1 = scene_models[SCENE_MODELS_OPERATION_US]->entries[10].model;
+        logo = scene_models[SCENE_MODELS_OPERATION_US]->entries[7].model;
+        band = scene_models[SCENE_MODELS_OPERATION_US]->entries[9].model;
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);
-    fn_800737E4(ortho, 1);
-    lbl_8006D758();
-    fn_80072558();
+    gx_cache_set_projection(ortho, 1);
+    mathutil_mtxA_from_identity();
+    gxutil_load_pos_nrm_mtxA();
     {
         GXColor shade = { 0x00, 0x00, 0x00, 0x80 };
-        fn_8_C7B0(&shade, -1.0f, 481.0f, -1.0f, 641.0f);
+        license_card_draw_rect(&shade, -1.0f, 481.0f, -1.0f, 641.0f);
     }
 #if VERSION == VERSION_JPN
     GXSetProjectionv(projection);
 #else
-    fn_80072270(projection);
+    gxutil_set_projectionv(projection);
 #endif
     save_perspective();
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
-    k = 0.01f / (240.0f / lbl_8006D21C(0x1000));
+    k = 0.01f / (240.0f / mathutil_tan(0x1000));
     if (logo != 0) {
-        op_draw_part(&lbl_8_bss_380, logo, k, 1.5e-5f);
+        license_card_draw_model(&license_card_logo_model, logo, k, 1.5e-5f);
     }
-    if (ring0 != 0) {
-        op_draw_part(&lbl_8_bss_2CC, ring0, k, 6e-5f);
+    if (card != 0) {
+        license_card_draw_model(&license_card_card, card, k, 6e-5f);
     }
     if (ring1 != 0) {
-        op_draw_part(&lbl_8_bss_308, ring1, k, 5e-5f);
+        license_card_draw_model(&license_card_ring_model, ring1, k, 5e-5f);
     }
-    if (lbl_8_bss_3C4 != 0 && lbl_8_bss_3C8 <= 0) {
-        emblem = lbl_8_bss_2BC;
-    } else if (lbl_8_bss_3C4 != 0) {
-        n = lbl_8_bss_3C8;
+    if (license_card_parts_exchange_active != 0 && license_card_parts_exchange_frames <= 0) {
+        car = license_card_car_b;
+    } else if (license_card_parts_exchange_active != 0) {
+        n = license_card_parts_exchange_frames;
         /* REVIEW NOTE: never read. Retail keeps only the int-to-float stack stores, so the expression is inferred. */
         t = PPC_FABS((n - 60) / 30.0f);
         if (n > 90.0) {
-            emblem = (n % 10 > 9) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
+            car = (n % 10 > 9) ? license_card_car_b : license_card_car_a;
         } else if (n > 60.0) {
-            emblem = (n % 10 > 6) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
+            car = (n % 10 > 6) ? license_card_car_b : license_card_car_a;
         } else if (n > 30.0) {
-            emblem = (n % 10 > 4) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
+            car = (n % 10 > 4) ? license_card_car_b : license_card_car_a;
         } else {
-            emblem = (n % 10 > 1) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
+            car = (n % 10 > 1) ? license_card_car_b : license_card_car_a;
         }
-        lbl_8_bss_3C8--;
+        license_card_parts_exchange_frames--;
     } else {
-        emblem = lbl_8_bss_2B8;
+        car = license_card_car_a;
     }
-    if (emblem != 0) {
-        fn_1_56000(1, 7, 1);
-        op_draw_emblem(&lbl_8_bss_344, emblem, k, &shadow, &glow);
-        fn_1_56000(1, 3, 1);
-        op_draw_emblem(&lbl_8_bss_344, emblem, k, &shadow, &glow);
+    if (car != 0) {
+        objput_set_z_mode(1, 7, 1);
+        license_card_draw_machine(&license_card_car_model, car, k, &cockpit, &booster);
+        objput_set_z_mode(1, 3, 1);
+        license_card_draw_machine(&license_card_car_model, car, k, &cockpit, &booster);
     }
     if (band != 0) {
-        k = 0.009f / (240.0f / lbl_8006D21C(0x1000));
-        fn_1_56000(1, 7, 1);
-        if (lbl_8_bss_3C0 != 0) {
-            op_draw_band(band, -177.0f, 108.0f, k);
+        k = 0.009f / (240.0f / mathutil_tan(0x1000));
+        objput_set_z_mode(1, 7, 1);
+        if (license_card_banner_blink != 0) {
+            license_card_draw_blinking_model(band, -177.0f, 108.0f, k);
         }
-        if (lbl_8_bss_3BC != 0) {
-            op_draw_band(band, -71.0f, 60.0f, k);
+        if (license_card_variations_blink != 0) {
+            license_card_draw_blinking_model(band, -71.0f, 60.0f, k);
         }
-        fn_1_56000(1, 3, 1);
+        objput_set_z_mode(1, 3, 1);
     }
     restore_perspective();
 }
@@ -2515,23 +2514,23 @@ void OperationCardDisp(void) {
 #define GX_PIPE (*(volatile PPCWGPipe *)GX_FIFO_BASE)  /* volatile: hardware port */
 #define GXPosition3f32(x, y, z) (GX_PIPE.f32 = (x), GX_PIPE.f32 = (y), GX_PIPE.f32 = (z))
 
-void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
+void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXColor c;
-    fn_80074918(1, 7, 1);
-    fn_80074788(1);
-    fn_80074660(0);
-    fn_80073678(1);
-    fn_80073C6C(0);
-    fn_800747D0(4, 0, 0, 0, 0, 2, 2);
-    fn_80072AB0(0, 0, 0);
-    fn_800734A8(0, 255, 255, 4);
-    fn_80072C24(0, 15, 15, 15, 2);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 7, 7, 1);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_800728A8(1, 4, 5, 0);
-    fn_80072864(2);
-    fn_8007245C(512);
+    gx_cache_set_z_mode(1, 7, 1);
+    gx_cache_set_num_chans(1);
+    gx_cache_set_num_tex_gens(0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_order(0, 255, 255, 4);
+    gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_cull_mode(2);
+    gxutil_set_vtx_desc_direct(512);
     c = *color;
     GXSetTevColor(1, c);
     GXBegin(128, 7, 4);
@@ -2539,84 +2538,84 @@ void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXPosition3f32(right, top, -1.0f);
     GXPosition3f32(right, bottom, -1.0f);
     GXPosition3f32(left, bottom, -1.0f);
-    fn_80074918(1, 3, 1);
+    gx_cache_set_z_mode(1, 3, 1);
 }
 
-void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_49590(0.5f);
-    fn_1_495C8(8);
-    fn_1_4954C(0.0900000036f);
-    fn_1_495A0(alpha);
-    fn_1_4965C(4);
-    fn_1_49738(fn_1_5233C);
-    fn_1_49748(3.0f);
-    fn_1_49514((GXColor){0xFF, 0xC8, 0x00, 255.0f * alpha});
-    fn_1_4955C(2.0f, 2.0f);
-    fn_1_496FC(x + 100, y + 240);
-    fn_1_4AE0C("http");
-    fn_1_4955C(2.0f, 2.0f);
-    fn_1_496FC(x + 189, y + 240);
-    fn_1_4AE0C(":");
-    fn_1_4955C(1.0f, 2.0f);
-    fn_1_496FC(x + 221, y + 240);
-    fn_1_4AE0C("//");
-    fn_1_4955C(2.0f, 2.0f);
-    fn_1_496FC(x + 269, y + 240);
-    fn_1_4AE0C("f-zero.jp");
-    fn_1_4955C(1.0f, 2.0f);
-    fn_1_496FC(x + 520, y + 240);
-    fn_1_4AE0C("/");
+void license_card_draw_url(s32 x, s32 y, f32 alpha) {
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_space_scale(0.5f);
+    font_set_align(8);
+    font_set_z(0.0900000036f);
+    font_set_alpha(alpha);
+    font_set_style(4);
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(3.0f);
+    font_set_color((GXColor){0xFF, 0xC8, 0x00, 255.0f * alpha});
+    font_set_scale(2.0f, 2.0f);
+    font_set_pos(x + 100, y + 240);
+    font_printf("http");
+    font_set_scale(2.0f, 2.0f);
+    font_set_pos(x + 189, y + 240);
+    font_printf(":");
+    font_set_scale(1.0f, 2.0f);
+    font_set_pos(x + 221, y + 240);
+    font_printf("//");
+    font_set_scale(2.0f, 2.0f);
+    font_set_pos(x + 269, y + 240);
+    font_printf("f-zero.jp");
+    font_set_scale(1.0f, 2.0f);
+    font_set_pos(x + 520, y + 240);
+    font_printf("/");
 }
 
-void fn_8_CC2C(void *arg0, void *arg1) {
-    const FontDrawPacket *packet = arg0;
-    FontVertex *vertex = arg1;
+void license_card_skew_callback(void *draw_packet, void *vertices) {
+    const FontDrawPacket *packet = draw_packet;
+    FontVertex *vertex = vertices;
     f32 delta;
-    vertex[0].x = vertex[0].x + (delta = packet->unk_54);
+    vertex[0].x = vertex[0].x + (delta = packet->vertex_callback_param);
     vertex[1].x = vertex[1].x + delta;
 }
 
 /* The spinning cursor model: its shadow first, then the model itself. */
-void fn_8_CC4C(s32 x, s32 y) {
+void operation_draw_pointer(s32 x, s32 y) {
     void *model;
     f32 scale;
     f32 t;
 
-    if ((lbl_801A66B4 != 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION] != 0) && (lbl_801A66B4 == 5 || lbl_1_bss_38460[SCENE_MODELS_OPERATION_US] != 0)) {
-        if (lbl_801A66B4 == 5) {
-            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION]->entries[1].model;
+    if ((main_language != 5 || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == 5 || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
+        if (main_language == 5) {
+            model = scene_models[SCENE_MODELS_OPERATION]->entries[1].model;
         } else {
-            model = lbl_1_bss_38460[SCENE_MODELS_OPERATION_US]->entries[1].model;
+            model = scene_models[SCENE_MODELS_OPERATION_US]->entries[1].model;
         }
-        fn_1_56000(1, 7, 1);
-        scale = 0.03f / (240.0f / lbl_8006D21C(0x1000));
+        objput_set_z_mode(1, 7, 1);
+        scale = 0.03f / (240.0f / mathutil_tan(0x1000));
         save_perspective();
         set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
-        t = (lbl_801A66C8 % 40) / 40.0f;
-        lbl_8006D758();
-        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
-        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        t = (game_total_frame_count % 40) / 40.0f;
+        mathutil_mtxA_from_identity();
+        mathutil_mtxA_translate_xyz((x - 320) * scale, (y - 240) * scale, -0.03f);
+        mathutil_mtxA_translate_xyz((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
         mathutil_mtxA_rotate_z(-0x2000);
-        lbl_8006E14C(0.000055f);
-        fn_80072558();
-        fn_1_55FF0(lbl_8006D188(32768.0f * t));
-        fn_1_5621C(0.0f, 0.0f, 0.0f, 1.0f);
-        fn_1_556B8(model);
-        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-        lbl_8006D758();
-        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
-        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        mathutil_mtxA_scale_uniform(0.000055f);
+        gxutil_load_pos_nrm_mtxA();
+        objput_set_alpha(mathutil_sin(32768.0f * t));
+        objput_set_mul_color(0.0f, 0.0f, 0.0f, 1.0f);
+        objput_draw_model_immediate(model);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+        mathutil_mtxA_from_identity();
+        mathutil_mtxA_translate_xyz((x - 320) * scale, (y - 240) * scale, -0.03f);
+        mathutil_mtxA_translate_xyz((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
         mathutil_mtxA_rotate_z(-0x2000);
-        lbl_8006E14C(0.00005f);
-        fn_80072558();
-        fn_1_55FF0(lbl_8006D188(32768.0f * t));
-        fn_1_5621C(1.0f, 1.0f, 0.0f, 1.0f);
-        fn_1_556B8(model);
-        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+        mathutil_mtxA_scale_uniform(0.00005f);
+        gxutil_load_pos_nrm_mtxA();
+        objput_set_alpha(mathutil_sin(32768.0f * t));
+        objput_set_mul_color(1.0f, 1.0f, 0.0f, 1.0f);
+        objput_draw_model_immediate(model);
+        objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         restore_perspective();
-        fn_1_55FF0(1.0f);
-        fn_1_56000(1, 3, 1);
+        objput_set_alpha(1.0f);
+        objput_set_z_mode(1, 3, 1);
     }
 }

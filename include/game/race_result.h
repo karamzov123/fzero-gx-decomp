@@ -16,54 +16,54 @@ typedef struct RaceResultEntry {
 } RaceResultEntry;
 
 typedef struct GamePlayer {
-    void *unk_0;
-    u16 unk_4;
-    u16 unk_6;       /* 0x06: sum of unk_13 */
+    void *name;
+    u16 total_points;
+    u16 total_destroy_count;       /* 0x06: sum of race_destroy_counts */
     u8 rank;         /* 0x08: from 0 */
-    u8 unk_9[5];
-    u8 unk_E[5];
-    u8 unk_13[5];
-    u16 unk_18[5];
-    u16 unk_22;
-    u32 unk_24[5];
-    u32 unk_38[5];
-    u16 unk_4C[5];
+    u8 race_points[5];
+    u8 race_places[5];
+    u8 race_destroy_counts[5];
+    u16 max_speeds[5];
+    u16 cleared_halfword_22;
+    u32 race_times[5];
+    u32 best_lap_times[5];
+    u16 race_scores[5];
     u8 pad_56[0x2];
     u32 lap_times[8]; /* 0x58 */
-    u32 unk_78;
-    u8 unk_7C;
-    u8 unk_7D;
-    u8 unk_7E;
+    u32 total_score;
+    u8 body;
+    u8 cockpit;
+    u8 booster;
     u8 pad_7F[0x1];
-    u8 unk_80;
-    u8 unk_81;
-    u8 unk_82;
-    u8 unk_83;
-    s16 unk_84;
-    s16 unk_86;
-    s16 unk_88;
-    u16 unk_8A;
-    s16 unk_8C;
-    s16 unk_8E;
-    u32 unk_90;
-    u32 unk_94;
-    s16 unk_98;
-    u16 unk_9A;
-    s16 unk_9C;
-    u16 unk_9E;
+    u8 stock_car;
+    u8 balance;
+    u8 car;
+    u8 prev_rank;
+    s16 place_points;
+    s16 destroy_points;
+    s16 total_time_points;
+    u16 cleared_halfword_8A;
+    s16 safe_driving_points;
+    s16 booster_points;
+    u32 champion_points;
+    u32 target_time_points;
+    s16 max_speed_points;
+    u16 cleared_halfword_9A;
+    s16 special_points;
+    u16 win_count;
 } GamePlayer;        /* 0xA0 */
 
 typedef struct RaceResult {
     RaceResultEntry entries[30];  /* 0x000 */
     GamePlayer player;            /* 0x0F0: the player's own result */
-    u8 unk_190;
+    u8 next_game_mode;
     u8 flags;                     /* 0x191: 2 = VS battle */
     u8 player_count;              /* 0x192 */
     u8 pad_193;
     u8 order[4];                  /* 0x194: player number by finishing position */
 } RaceResult;                     /* 0x198 */
 
-extern RaceResult lbl_1_bss_525C;
+extern RaceResult game_race_result;
 
 /* The "arrived at the shop" box (ticket_control, disp_ticket_message). It shows one page per item won: the tickets,
  * then the staff ghost, the story chapter, the music, the cars, the parts and the arcade courses. */
@@ -89,17 +89,17 @@ typedef struct TicketMessage {
     u8 music;                /* 0xEB: 0xFF for none */
 } TicketMessage;             /* 0xEC */
 
-extern TicketMessage lbl_1_bss_5138;
+extern TicketMessage game_prize_message;
 
 /* A starting grid slot, as a replay stores it. */
 typedef struct GridSlot {
     u8 is_player;  /* 0x0 */
     u8 car;        /* 0x1 */
     u8 color;      /* 0x2: players only */
-    u8 level;      /* 0x3 */
-    u8 unk_4;
+    u8 balance;      /* 0x3 */
+    u8 car_index;
 } GridSlot;
 
-extern GridSlot lbl_1_bss_26B80[30];
+extern GridSlot game_grid_slots[30];
 
 #endif

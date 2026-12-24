@@ -25,12 +25,12 @@ typedef struct {
     s16 timer;
 } ProgScan;
 
-/* A controller state (0x14 bytes). */
+/* A color. */
 
 
-extern u8 lbl_801A66B0[4];
+extern u8 game_reset_saved_data[4];
 #include "game/game_main.h"
-extern GamePad lbl_1_bss_9F8[4];
+extern GamePad pad_buttons[4];
 #include "game/mode.h"
 #include "game/pad_state.h"
 
@@ -40,13 +40,13 @@ extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);
 extern void GXCopyDisp(void* dest, u8 clear);
-extern void fn_8006CE1C(f32 value);
-extern void fn_80070620(s32 value);
-extern void fn_8007423C(u16 x, u16 y, u16 w, u16 h);
-extern void fn_800743C4(u16 w, u16 h);
-extern void pad_update_connections(void);
+extern void screen_fade_set_alpha(f32 value);
+extern void av_system_set_render_mode(s32 value);
+extern void gx_cache_set_disp_copy_src(u16 x, u16 y, u16 w, u16 h);
+extern void gx_cache_set_disp_copy_dst(u16 w, u16 h);
+extern void pad_update(void);
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_49514(GXColor value);
+extern void font_set_color(GXColor value);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -55,30 +55,30 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
-extern void frustum_set_camera(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+extern void frustum_set_camera(void *rot, void *pos, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 extern void frustum_get(u8 *buf);
-extern void debug_draw_begin(void);
-extern void debug_draw_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-extern void debug_draw_end(void);
+extern void draw2d_begin(void);
+extern void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+extern void draw2d_end(void);
 
 extern f32 get_aspect_ratio(void);
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 
-void fn_1_A5F44(void);
-s32 fn_1_A6480(void);
-void fn_1_A6870(u32 *mode);
+void prog_draw_question(void);
+s32 prog_step_question(void);
+void screen_apply_mode(u32 *mode);
 
 #if VERSION == VERSION_PAL
 u8 tv_mode_language = 0; /* the language the question started in */
 #endif
-u32 lbl_1_bss_6F5F0;
+u32 screen_mode;
 #if VERSION != VERSION_JPN
-void *lbl_1_bss_6F5F4; /* the title scene's task manager */
+void *prog_question_fade_arg; /* the title scene's task manager */
 #endif
-s32 lbl_1_bss_6F600;
+s32 screen_show_border_lines;
 #if VERSION == VERSION_PAL
-TvMode rgn_lbl_1_bss_7031C;
+TvMode tv_mode_question;
 
 /* The 50/60 Hz question, by message and language. */
 static char *s_tv_mode_text[4][6] = {
@@ -116,63 +116,63 @@ static char *s_tv_mode_text[4][6] = {
     },
 };
 #endif
-static ProgScan lbl_1_bss_6F5F8;
-ProgScan *lbl_1_data_341B8 = &lbl_1_bss_6F5F8;
+static ProgScan prog_question_state;
+ProgScan *prog_question = &prog_question_state;
 
-u16 fn_1_A5D88(void) {
-    return lbl_801A6CF4->fbWidth;
+u16 screen_get_fb_width(void) {
+    return av_system_render_mode_ptr->fbWidth;
 }
 
-u16 fn_1_A5D9C(void) {
-    return lbl_801A6CF4->efbHeight;
+u16 screen_get_efb_height(void) {
+    return av_system_render_mode_ptr->efbHeight;
 }
 
-u16 fn_1_A5DB0(void) {
+u16 screen_get_xfb_height(void) {
 #if VERSION == VERSION_PAL
     return 448;
 #else
-    return lbl_801A6CF4->xfbHeight;
+    return av_system_render_mode_ptr->xfbHeight;
 #endif
 }
 
-// Return whether relocation processing is in one of the active states.
-s8 fn_1_A5DC4(void) {
-    if ((s32)lbl_1_bss_6F5F0 == 1 || (s32)lbl_1_bss_6F5F0 == 2) {
+// Return 1 when the screen mode is wide.
+s8 screen_is_wide(void) {
+    if ((s32)screen_mode == 1 || (s32)screen_mode == 2) {
         return 1;
     }
     return 0;
 }
 
-void fn_1_A5DEC(void) {
+void prog_init_question(void) {
     u32 ticks;
     u32 start;
 
     if (VIGetDTVStatus() != 0) {
-        pad_update_connections();
+        pad_update();
         start = OSGetTick();
         do {
             ticks = (OS_BUS_CLOCK >> 2) / 1000;
         } while (((OSGetTick() / ticks) - (start / ticks)) < 500);
-        pad_update_connections();
-        if (PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[1].held.buttons, 9) ||
-            PAD_BIT(lbl_1_bss_9F8[2].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[3].held.buttons, 9) ||
+        pad_update();
+        if (PAD_BIT(pad_buttons[0].held.buttons, 9) || PAD_BIT(pad_buttons[1].held.buttons, 9) ||
+            PAD_BIT(pad_buttons[2].held.buttons, 9) || PAD_BIT(pad_buttons[3].held.buttons, 9) ||
             OSGetProgressiveMode() != 0) {
-            lbl_1_data_341B8->enabled = 1;
+            prog_question->enabled = 1;
             return;
         }
-        lbl_1_data_341B8->enabled = 0;
+        prog_question->enabled = 0;
         return;
     }
-    lbl_1_data_341B8->enabled = 0;
+    prog_question->enabled = 0;
 }
 
-void fn_1_A5EFC(void) {
+void prog_start_question(void) {
 #if VERSION != VERSION_PAL
-    lbl_1_bss_6F5F0 = 0;
-    if ((s32)lbl_1_data_341B8->enabled != 0) {
-        lbl_1_data_341B8->state = 0;
-        lbl_1_data_341B8->progressive = 1;
-        lbl_1_data_341B8->timer = 600;
+    screen_mode = 0;
+    if ((s32)prog_question->enabled != 0) {
+        prog_question->state = 0;
+        prog_question->progressive = 1;
+        prog_question->timer = 600;
     }
 #endif
 }
@@ -199,46 +199,46 @@ static char s_set_to_english[] = "Screen display has been set to";
 static char s_prog_mode_english[] = "progressive scan mode.";
 static char s_interlace_english[] = "interlace mode.";
 
-void fn_1_A5F44(void) {
+void prog_draw_question(void) {
     GXColor color;
 
-    fn_1_49410();
-    fn_1_494DC(42);
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(0);
+    font_reset();
+    font_set_type(42);
+    font_enable_flags(0x80000000);
+    font_set_style(0);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(color);
-    fn_1_4954C(0.1f);
-    fn_1_495C8(9);
-    switch (lbl_1_data_341B8->state) {
+    font_set_color(color);
+    font_set_z(0.1f);
+    font_set_align(9);
+    switch (prog_question->state) {
     case 0:
-        fn_1_496FC(320.0f, 184.0f);
-        fn_1_4AF10(s_display_in);
-        fn_1_496FC(320.0f, 221.0f);
-        fn_1_4AF10(s_prog_question);
-        fn_1_496FC(256.0f, 258.0f);
-        fn_1_4AF10(s_yes);
-        if ((s32)lbl_1_data_341B8->progressive == 1) {
-            fn_1_496FC(256.0f, 258.0f);
-            fn_1_4A0D8(s_cursor_yes);
+        font_set_pos(320.0f, 184.0f);
+        font_print_furigana_markup(s_display_in);
+        font_set_pos(320.0f, 221.0f);
+        font_print_furigana_markup(s_prog_question);
+        font_set_pos(256.0f, 258.0f);
+        font_print_furigana_markup(s_yes);
+        if ((s32)prog_question->progressive == 1) {
+            font_set_pos(256.0f, 258.0f);
+            font_print(s_cursor_yes);
         }
-        fn_1_496FC(384.0f, 258.0f);
-        fn_1_4AF10(s_no);
-        if ((s32)lbl_1_data_341B8->progressive != 1) {
-            fn_1_496FC(384.0f, 258.0f);
-            fn_1_4A0D8(s_cursor_no);
+        font_set_pos(384.0f, 258.0f);
+        font_print_furigana_markup(s_no);
+        if ((s32)prog_question->progressive != 1) {
+            font_set_pos(384.0f, 258.0f);
+            font_print(s_cursor_no);
         }
         break;
     case 4:
-        fn_1_496FC(320.0f, 184.0f);
-        fn_1_4AF10(s_set_to);
-        fn_1_496FC(320.0f, 258.0f);
-        fn_1_4AF10(s_was_set);
-        fn_1_496FC(320.0f, 221.0f);
-        if ((s32)lbl_1_data_341B8->progressive == 1) {
-            fn_1_4AF10(s_prog_mode);
+        font_set_pos(320.0f, 184.0f);
+        font_print_furigana_markup(s_set_to);
+        font_set_pos(320.0f, 258.0f);
+        font_print_furigana_markup(s_was_set);
+        font_set_pos(320.0f, 221.0f);
+        if ((s32)prog_question->progressive == 1) {
+            font_print_furigana_markup(s_prog_mode);
         } else {
-            fn_1_4AF10(s_interlace);
+            font_print_furigana_markup(s_interlace);
         }
         break;
     case 1:
@@ -246,7 +246,7 @@ void fn_1_A5F44(void) {
     }
 }
 #else
-void fn_1_A5F44(void) {
+void prog_draw_question(void) {
 #if VERSION == VERSION_PAL
     char *displayIn[6] = {
         "Would you like to display in",
@@ -363,55 +363,55 @@ void fn_1_A5F44(void) {
 #endif
     GXColor color;
 
-    fn_1_49410();
-    fn_1_494DC(42);
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(0);
+    font_reset();
+    font_set_type(42);
+    font_enable_flags(0x80000000);
+    font_set_style(0);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(color);
+    font_set_color(color);
 #if VERSION == VERSION_PAL
-    fn_1_49590(0.5f);
+    font_set_space_scale(0.5f);
 #endif
-    fn_1_4954C(0.1f);
-    fn_1_495C8(9);
-    switch (lbl_1_data_341B8->state) {
+    font_set_z(0.1f);
+    font_set_align(9);
+    switch (prog_question->state) {
     case 0:
     case 5:
-        fn_1_496FC(320.0f, 184.0f);
-        fn_1_4AF10(displayIn[lbl_801A66B4]);
-        fn_1_496FC(320.0f, 221.0f);
-        fn_1_4AF10(progQuestion[lbl_801A66B4]);
-        fn_1_496FC(256.0f, 258.0f);
-        fn_1_4AF10(yes[lbl_801A66B4]);
-        if ((s32)lbl_1_data_341B8->progressive == 1 && lbl_1_data_341B8->state != 5) {
-            fn_1_496FC(256.0f, 258.0f);
-            fn_1_4A0D8(cursorYes[lbl_801A66B4]);
+        font_set_pos(320.0f, 184.0f);
+        font_print_furigana_markup(displayIn[main_language]);
+        font_set_pos(320.0f, 221.0f);
+        font_print_furigana_markup(progQuestion[main_language]);
+        font_set_pos(256.0f, 258.0f);
+        font_print_furigana_markup(yes[main_language]);
+        if ((s32)prog_question->progressive == 1 && prog_question->state != 5) {
+            font_set_pos(256.0f, 258.0f);
+            font_print(cursorYes[main_language]);
         }
-        fn_1_496FC(384.0f, 258.0f);
-        fn_1_4AF10(no[lbl_801A66B4]);
-        if ((s32)lbl_1_data_341B8->progressive != 1 && lbl_1_data_341B8->state != 5) {
-            fn_1_496FC(384.0f, 258.0f);
-            fn_1_4A0D8(cursorNo[lbl_801A66B4]);
+        font_set_pos(384.0f, 258.0f);
+        font_print_furigana_markup(no[main_language]);
+        if ((s32)prog_question->progressive != 1 && prog_question->state != 5) {
+            font_set_pos(384.0f, 258.0f);
+            font_print(cursorNo[main_language]);
         }
         break;
     case 4:
-        fn_1_496FC(320.0f, 184.0f);
-        fn_1_4AF10(setTo[lbl_801A66B4]);
-        fn_1_496FC(320.0f, 221.0f);
-        if ((s32)lbl_1_data_341B8->progressive == 1) {
-            fn_1_4AF10(progMode[lbl_801A66B4]);
+        font_set_pos(320.0f, 184.0f);
+        font_print_furigana_markup(setTo[main_language]);
+        font_set_pos(320.0f, 221.0f);
+        if ((s32)prog_question->progressive == 1) {
+            font_print_furigana_markup(progMode[main_language]);
 #if VERSION == VERSION_PAL
-            fn_1_4AF10(progMode2[lbl_801A66B4]);
+            font_print_furigana_markup(progMode2[main_language]);
 #endif
         } else {
-            fn_1_4AF10(interlace[lbl_801A66B4]);
+            font_print_furigana_markup(interlace[main_language]);
 #if VERSION == VERSION_PAL
-            fn_1_4AF10(interlace2[lbl_801A66B4]);
+            font_print_furigana_markup(interlace2[main_language]);
 #endif
         }
-        if (lbl_801A66B4 != 5) {
-            fn_1_496FC(320.0f, 258.0f);
-            fn_1_4AF10(wasSet[lbl_801A66B4]);
+        if (main_language != 5) {
+            font_set_pos(320.0f, 258.0f);
+            font_print_furigana_markup(wasSet[main_language]);
         }
         break;
     case 1:
@@ -420,72 +420,72 @@ void fn_1_A5F44(void) {
 }
 #endif
 
-s32 fn_1_A6480(void) {
-    s32 buttonA;
-#if VERSION == VERSION_JPN /* Japan's code keeps start and buttonB in each other's registers */
-    s32 start;
-    s32 buttonB;
+s32 prog_step_question(void) {
+    s32 left;
+#if VERSION == VERSION_JPN /* Japan's code keeps button_a and right in each other's registers */
+    s32 button_a;
+    s32 right;
 #else
-    s32 buttonB;
-    s32 start;
+    s32 right;
+    s32 button_a;
 #endif
 
-    buttonA = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
-        buttonA = 0;
+    left = 1;
+    if (!PAD_BIT(pad_any_buttons.pressed.buttons, 0) && !PAD_BIT(pad_any_buttons.pressed.analog, 0)) {
+        left = 0;
     }
-    buttonB = 1;
-    if (!PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) && !PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
-        buttonB = 0;
+    right = 1;
+    if (!PAD_BIT(pad_any_buttons.pressed.buttons, 1) && !PAD_BIT(pad_any_buttons.pressed.analog, 1)) {
+        right = 0;
     }
-    start = PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8);
-    switch (lbl_1_data_341B8->state) {
+    button_a = PAD_BIT(pad_any_buttons.pressed.buttons, 8);
+    switch (prog_question->state) {
     case 0:
 #if VERSION != VERSION_JPN
-        fn_8006CE1C(0.0f);
+        screen_fade_set_alpha(0.0f);
 #endif
         if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
-            lbl_1_data_341B8->state = 2;
+            prog_question->state = 2;
         } else {
-            if (buttonA != 0) {
-                lbl_1_data_341B8->progressive = 1;
-            } else if (buttonB != 0) {
-                lbl_1_data_341B8->progressive = 0;
+            if (left != 0) {
+                prog_question->progressive = 1;
+            } else if (right != 0) {
+                prog_question->progressive = 0;
             }
-            if ((--lbl_1_data_341B8->timer) <= 0 || start != 0) {
-                lbl_1_data_341B8->state = 2;
+            if ((--prog_question->timer) <= 0 || button_a != 0) {
+                prog_question->state = 2;
             }
         }
         break;
     case 2:
-        if ((s32)lbl_1_data_341B8->progressive == 1) {
-            lbl_1_data_341B8->timer = 100;
+        if ((s32)prog_question->progressive == 1) {
+            prog_question->timer = 100;
             OSSetProgressiveMode(1);
         } else {
-            lbl_1_data_341B8->timer = 1;
+            prog_question->timer = 1;
             OSSetProgressiveMode(0);
         }
-        lbl_1_data_341B8->state = 3;
+        prog_question->state = 3;
         break;
     case 3:
-        if (--lbl_1_data_341B8->timer <= 0) {
-            lbl_1_data_341B8->state = 4;
-            lbl_1_data_341B8->timer = 300;
-        } else if (lbl_1_data_341B8->timer == 70) {
-            fn_80070620(1);
+        if (--prog_question->timer <= 0) {
+            prog_question->state = 4;
+            prog_question->timer = 300;
+        } else if (prog_question->timer == 70) {
+            av_system_set_render_mode(1);
         }
         break;
     case 4:
-        if ((--lbl_1_data_341B8->timer) <= 0 || start != 0) {
+        if ((--prog_question->timer) <= 0 || button_a != 0) {
             return 1;
         }
         break;
 #if VERSION != VERSION_JPN
     case 5:
-        if (fn_1_4C10() == 0) {
-            lbl_1_data_341B8->state = 0;
-            lbl_1_data_341B8->progressive = 1;
-            lbl_1_data_341B8->timer = 600;
+        if (fade_is_active() == 0) {
+            prog_question->state = 0;
+            prog_question->progressive = 1;
+            prog_question->timer = 600;
         }
         break;
 #endif
@@ -495,7 +495,7 @@ s32 fn_1_A6480(void) {
 
 #if VERSION == VERSION_PAL
 /* PAL does not ask for progressive scan. */
-s32 fn_1_A66FC(void *manager) {
+s32 prog_update_question(void *manager) {
     return 1;
 }
 #else
@@ -507,41 +507,41 @@ s32 fn_1_A66FC(void *manager) {
 #endif
 
 // Records the reset state and performs the appropriate relocation startup or recovery.
-s32 fn_1_A66FC(PROGRESSIVE_ASK_PARAMS) {
+s32 prog_update_question(PROGRESSIVE_ASK_PARAMS) {
     s32 result;
 
 #if VERSION != VERSION_JPN
-    lbl_1_bss_6F5F4 = manager;
+    prog_question_fade_arg = manager;
 #endif
     if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
         if (OSGetProgressiveMode() != 0) {
             result = 1;
         } else {
             OSSetProgressiveMode(0);
-            lbl_1_data_341B8->enabled = 0;
+            prog_question->enabled = 0;
             result = 1;
         }
-        if (lbl_801A66B0[3] != 0) {
-            lbl_1_bss_6F5F0 = 1;
-            fn_1_A6870(&lbl_1_bss_6F5F0);
+        if (game_reset_saved_data[3] != 0) {
+            screen_mode = 1;
+            screen_apply_mode(&screen_mode);
         }
-    } else if ((s32)lbl_1_data_341B8->enabled != 0) {
-        fn_1_A5F44();
-        result = fn_1_A6480();
+    } else if ((s32)prog_question->enabled != 0) {
+        prog_draw_question();
+        result = prog_step_question();
     } else {
         OSSetProgressiveMode(0);
-        lbl_1_data_341B8->enabled = 0;
+        prog_question->enabled = 0;
         result = 1;
     }
     return result;
 }
 #endif
 
-void fn_1_A67E8(void) {
+void screen_cycle_mode(void) {
     s32 mode;
     s32 next;
 
-    next = lbl_1_bss_6F5F0 + 1;
+    next = screen_mode + 1;
     if (next > 3) {
         mode = 0;
     } else {
@@ -550,16 +550,16 @@ void fn_1_A67E8(void) {
             mode = next;
         }
     }
-    lbl_1_bss_6F5F0 = mode;
-    fn_1_A6870(&lbl_1_bss_6F5F0);
+    screen_mode = mode;
+    screen_apply_mode(&screen_mode);
 }
 
-void fn_1_A6840(u8 value) {
+void screen_set_mode(u8 value) {
     u32 *value_ptr;
 
-    value_ptr = &lbl_1_bss_6F5F0;
+    value_ptr = &screen_mode;
     *value_ptr = value & 0xff;
-    fn_1_A6870(value_ptr);
+    screen_apply_mode(value_ptr);
 }
 
 #if VERSION == VERSION_PAL
@@ -568,75 +568,75 @@ static inline void set_overscan(u32 *mode) {
     switch (*mode) {
     case 0:
     case 1:
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 16);
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
         break;
     case 2:
-        lbl_801A6CF4->xfbHeight = 360;
-        lbl_801A6CF4->viHeight = 360;
-        lbl_801A6CF4->viXOrigin = 40;
-        lbl_801A6CF4->viYOrigin = 60;
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 12);
+        av_system_render_mode_ptr->xfbHeight = 360;
+        av_system_render_mode_ptr->viHeight = 360;
+        av_system_render_mode_ptr->viXOrigin = 40;
+        av_system_render_mode_ptr->viYOrigin = 60;
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 12);
         break;
     case 3:
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0);
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 0);
         break;
     }
 }
 #endif
 
-void fn_1_A6870(u32 *mode) {
+void screen_apply_mode(u32 *mode) {
     GXRenderModeObj *rmode;
     s32 tv;
     s8 flag;
     struct {
-        u8 unk_0[0x6c];
-        f32 unk_6c[6];
-    } loc_18;
-    f32 loc_14;
-    f32 loc_10;
-    f32 loc_C;
-    f32 loc_8;
+        u8 eye_and_normals[0x6c];
+        f32 rot_and_fov[6];
+    } frustum;
+    f32 fovy;
+    f32 aspect;
+    f32 near;
+    f32 far;
 
 #if VERSION == VERSION_PAL
     switch (VIGetTvFormat()) {
     case 0:
-        lbl_801A6CF4 = OSGetProgressiveMode() != 0 ? &GXNtsc480Prog : &GXNtsc480IntDf;
+        av_system_render_mode_ptr = OSGetProgressiveMode() != 0 ? &GXNtsc480Prog : &GXNtsc480IntDf;
         set_overscan(mode);
         break;
     case 2:
-        lbl_801A6CF4 = &GXMpal480IntDf;
+        av_system_render_mode_ptr = &GXMpal480IntDf;
         set_overscan(mode);
         break;
     case 1:
     case 5:
         if (OSGetEuRgb60Mode() == 1) {
-            lbl_801A6CF4 = &GXEurgb60Hz480IntDf;
+            av_system_render_mode_ptr = &GXEurgb60Hz480IntDf;
             set_overscan(mode);
         } else {
-            lbl_801A6CF4 = &GXPal528IntDf;
-            GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0);
-            lbl_8019E150.efbHeight = 448;
+            av_system_render_mode_ptr = &GXPal528IntDf;
+            GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 0);
+            av_system_render_mode.efbHeight = 448;
         }
         break;
     default:
         OSPanic("prog.c", 650, "init_system: invalid TV format\n");
         break;
     }
-    lbl_801A6CF4 = &lbl_8019E150;
+    av_system_render_mode_ptr = &av_system_render_mode;
 #else
     switch (VIGetTvFormat()) {
     case 0:
         if (OSGetProgressiveMode() != 0) {
-            *lbl_801A6CF4 = GXNtsc480Prog;
+            *av_system_render_mode_ptr = GXNtsc480Prog;
         } else {
-            *lbl_801A6CF4 = GXNtsc480IntDf;
+            *av_system_render_mode_ptr = GXNtsc480IntDf;
         }
         break;
     case 1:
-        *lbl_801A6CF4 = GXPal528IntDf;
+        *av_system_render_mode_ptr = GXPal528IntDf;
         break;
     case 2:
-        *lbl_801A6CF4 = GXMpal480IntDf;
+        *av_system_render_mode_ptr = GXMpal480IntDf;
         break;
     default:
         OSPanic("prog.c", VERSION_SELECT(557, 0, 573), "init_system: invalid TV format\n");
@@ -645,40 +645,40 @@ void fn_1_A6870(u32 *mode) {
 
     switch (*mode) {
     case 0:
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 16);
-        lbl_801A6CF4 = &lbl_8019E150;
-        VIConfigure(&lbl_8019E150);
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
+        av_system_render_mode_ptr = &av_system_render_mode;
+        VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
         *mode = 0;
         break;
     case 1:
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 16);
-        lbl_801A6CF4 = &lbl_8019E150;
-        VIConfigure(&lbl_8019E150);
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 16);
+        av_system_render_mode_ptr = &av_system_render_mode;
+        VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
         *mode = 1;
         break;
     case 2:
-        lbl_801A6CF4->xfbHeight = 360;
-        lbl_801A6CF4->viHeight = 360;
-        lbl_801A6CF4->viXOrigin = 40;
-        lbl_801A6CF4->viYOrigin = 60;
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 12);
-        lbl_801A6CF4 = &lbl_8019E150;
-        VIConfigure(&lbl_8019E150);
+        av_system_render_mode_ptr->xfbHeight = 360;
+        av_system_render_mode_ptr->viHeight = 360;
+        av_system_render_mode_ptr->viXOrigin = 40;
+        av_system_render_mode_ptr->viYOrigin = 60;
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 12);
+        av_system_render_mode_ptr = &av_system_render_mode;
+        VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
         *mode = 2;
         break;
     case 3:
-        GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0);
-        lbl_801A6CF4 = &lbl_8019E150;
-        VIConfigure(&lbl_8019E150);
+        GXAdjustForOverscan(av_system_render_mode_ptr, &av_system_render_mode, 0, 0);
+        av_system_render_mode_ptr = &av_system_render_mode;
+        VIConfigure(&av_system_render_mode);
         VIWaitForRetrace();
         VIWaitForRetrace();
         VIFlush();
@@ -687,77 +687,77 @@ void fn_1_A6870(u32 *mode) {
     }
 #endif
 
-    fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
-    fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
+    gx_cache_set_disp_copy_src(0, 0, av_system_render_mode_ptr->fbWidth, av_system_render_mode_ptr->efbHeight);
+    gx_cache_set_disp_copy_dst(av_system_render_mode_ptr->fbWidth, av_system_render_mode_ptr->xfbHeight);
 #if VERSION == VERSION_PAL
-    GXSetDispCopyYScale(GXGetYScaleFactor(lbl_801A6CF4->efbHeight, lbl_801A6CF4->xfbHeight));
+    GXSetDispCopyYScale(GXGetYScaleFactor(av_system_render_mode_ptr->efbHeight, av_system_render_mode_ptr->xfbHeight));
 #endif
-    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 1);
-    GXCopyDisp(lbl_801A6D30->frameBuffers[1], 0);
-    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 0);
+    GXCopyDisp(av_system_display->frameBuffers[0], 1);
+    GXCopyDisp(av_system_display->frameBuffers[1], 0);
+    GXCopyDisp(av_system_display->frameBuffers[0], 0);
 #if VERSION == VERSION_PAL
-    VIConfigure(lbl_801A6CF4);
+    VIConfigure(av_system_render_mode_ptr);
     VIWaitForRetrace();
     VIWaitForRetrace();
     VIFlush();
 #endif
 
-    frustum_get(loc_18.unk_0);
-    frustum_set_camera(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], get_aspect_ratio(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
-    get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
-    set_perspective(loc_14, get_aspect_ratio(), loc_C, loc_8);
+    frustum_get(frustum.eye_and_normals);
+    frustum_set_camera(frustum.eye_and_normals, frustum.rot_and_fov, frustum.rot_and_fov[2], get_aspect_ratio(), frustum.rot_and_fov[4], frustum.rot_and_fov[5]);
+    get_perspective(&fovy, &aspect, &near, &far);
+    set_perspective(fovy, get_aspect_ratio(), near, far);
 
-    rmode = lbl_801A6CF4;
+    rmode = av_system_render_mode_ptr;
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);
-    fn_80074188(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
-    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern, 1, lbl_801A6CF4->vfilter);
+    gx_cache_set_scissor(0, 0, av_system_render_mode_ptr->fbWidth, av_system_render_mode_ptr->efbHeight);
+    GXSetCopyFilter(av_system_render_mode_ptr->aa, av_system_render_mode_ptr->sample_pattern, 1, av_system_render_mode_ptr->vfilter);
 
-    tv = lbl_1_bss_6F5F0;
+    tv = screen_mode;
     if (tv == 1 || tv == 2) {
         flag = 1;
     } else {
         flag = 0;
     }
     if (flag) {
-        lbl_801A66B0[3] = 1;
+        game_reset_saved_data[3] = 1;
     } else {
-        lbl_801A66B0[3] = 0;
+        game_reset_saved_data[3] = 0;
     }
 }
 
-void fn_1_A6E68(void) {
+void screen_draw_border_lines(void) {
 #if VERSION != VERSION_PAL
-    if (448.0f == lbl_801A6CF4->xfbHeight)
+    if (448.0f == av_system_render_mode_ptr->xfbHeight)
 #endif
     {
-        debug_draw_begin();
+        draw2d_begin();
         {
             GXColor color = {0xFF, 0x00, 0x00, 0xFF};
-            debug_draw_line(0, 25, 640, 25, color);
+            draw2d_line(0, 25, 640, 25, color);
         }
         {
             GXColor color = {0xFF, 0x00, 0x00, 0xFF};
-            debug_draw_line(0, 454, 640, 454, color);
+            draw2d_line(0, 454, 640, 454, color);
         }
-        debug_draw_end();
+        draw2d_end();
     }
 }
 
-u32 *fn_1_A6F10(void) {
-    return &lbl_1_bss_6F5F0;
+u32 *screen_get_mode_ptr(void) {
+    return &screen_mode;
 }
 
-u32 fn_1_A6F1C(void) {
-    return lbl_1_bss_6F5F0;
+u32 screen_get_mode(void) {
+    return screen_mode;
 }
 
 #if VERSION != VERSION_JPN
-s32 fn_1_A6F2C(void) {
+s32 prog_is_question_open(void) {
     s32 result = 0;
     s8 state;
 
-    if (lbl_1_bss_962 == 0x99) {
-        state = lbl_1_data_341B8->state;
+    if (mode_current_submode == 0x99) {
+        state = prog_question->state;
         if (state == 0 || state == 5) {
             result = 1;
         }
@@ -766,11 +766,11 @@ s32 fn_1_A6F2C(void) {
     return result;
 }
 
-s32 fn_1_A6F6C(void) {
+s32 prog_is_question_restarting(void) {
     s32 result = 0;
 
-    if (lbl_1_bss_962 == 0x99) {
-        if (lbl_1_data_341B8->state == 5) {
+    if (mode_current_submode == 0x99) {
+        if (prog_question->state == 5) {
             result = 1;
         }
     }
@@ -778,9 +778,9 @@ s32 fn_1_A6F6C(void) {
     return result;
 }
 
-void fn_1_A6FA0(void) {
-    fn_1_4A00(0, 0x3c, lbl_1_bss_6F5F4);
-    lbl_1_data_341B8->state = 5;
+void prog_restart_question(void) {
+    fade_begin(0, 0x3c, prog_question_fade_arg);
+    prog_question->state = 5;
 }
 #endif
 
@@ -788,90 +788,90 @@ void fn_1_A6FA0(void) {
 static char *tv_mode_text(s16 message, s16 language);
 
 /* Starts the 50/60 Hz question. */
-void rgn_fn_1_A721C(void) {
-    rgn_lbl_1_bss_7031C.use60 = savedEuRgb60Mode != 0;
-    rgn_lbl_1_bss_7031C.timer = 0;
-    rgn_lbl_1_bss_7031C.state = 0;
+void tv_mode_start_question(void) {
+    tv_mode_question.use60 = savedEuRgb60Mode != 0;
+    tv_mode_question.timer = 0;
+    tv_mode_question.state = 0;
     OSSetEuRgb60Mode(0);
-    fn_1_A6870(&lbl_1_bss_6F5F0);
-    tv_mode_language = lbl_801A66B4;
+    screen_apply_mode(&screen_mode);
+    tv_mode_language = main_language;
 }
 
 /* The 50/60 Hz question: returns 1 when it is over. */
-s16 rgn_fn_1_A728C(void) {
+s16 tv_mode_update_question(void) {
     s16 move = 0;
     s32 answer;
     s32 rate;
     GXColor color;
 
-    fn_1_49410();
-    fn_1_494DC(42);
-    fn_1_495B0(0x80000000);
-    fn_1_4965C(0);
-    fn_1_495C8(9);
+    font_reset();
+    font_set_type(42);
+    font_enable_flags(0x80000000);
+    font_set_style(0);
+    font_set_align(9);
     color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(color);
-    fn_1_4954C(0.1f);
-    fn_1_49590(0.5f);
-    switch (rgn_lbl_1_bss_7031C.state) {
+    font_set_color(color);
+    font_set_z(0.1f);
+    font_set_space_scale(0.5f);
+    switch (tv_mode_question.state) {
     case 0:
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.75f, 0.75f);
-        fn_1_4AE0C(tv_mode_text(0, tv_mode_language));
-        fn_1_496FC(600.0f, 120.0f);
-        fn_1_4955C(1.25f, 1.25f);
-        fn_1_4AE0C("%d\n", (600 - rgn_lbl_1_bss_7031C.timer) / 60 + 1);
-        fn_1_4955C(1.0f, 1.0f);
-        if (rgn_lbl_1_bss_7031C.use60) {
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.75f, 0.75f);
+        font_printf(tv_mode_text(0, tv_mode_language));
+        font_set_pos(600.0f, 120.0f);
+        font_set_scale(1.25f, 1.25f);
+        font_printf("%d\n", (600 - tv_mode_question.timer) / 60 + 1);
+        font_set_scale(1.0f, 1.0f);
+        if (tv_mode_question.use60) {
             GXColor color = {0xF0, 0xF0, 0x00, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         } else {
             GXColor color = {0x80, 0x80, 0x80, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_496FC(160.0f, 360.0f);
-        fn_1_4AE0C("%s", tv_mode_text(1, tv_mode_language));
-        if (!rgn_lbl_1_bss_7031C.use60) {
+        font_set_pos(160.0f, 360.0f);
+        font_printf("%s", tv_mode_text(1, tv_mode_language));
+        if (!tv_mode_question.use60) {
             GXColor color = {0xF0, 0xF0, 0x00, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         } else {
             GXColor color = {0x80, 0x80, 0x80, 0x00};
-            fn_1_49514(color);
+            font_set_color(color);
         }
-        fn_1_496FC(480.0f, 360.0f);
-        fn_1_4AE0C("%s", tv_mode_text(2, tv_mode_language));
-        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 0)) {
+        font_set_pos(480.0f, 360.0f);
+        font_printf("%s", tv_mode_text(2, tv_mode_language));
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, 0) || PAD_BIT(pad_any_buttons.pressed.analog, 0)) {
             move = 1;
         }
-        if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1) || PAD_BIT(lbl_1_bss_D58.pressed.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, 1) || PAD_BIT(pad_any_buttons.pressed.analog, 1)) {
             move--;
         }
-        answer = rgn_lbl_1_bss_7031C.use60 + move;
-        rgn_lbl_1_bss_7031C.use60 = answer < 0 ? 0 : answer > 1 ? 1 : answer;
-        if (rgn_lbl_1_bss_7031C.timer > 600 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
-            rgn_lbl_1_bss_7031C.state = 1;
-            rgn_lbl_1_bss_7031C.timer = 0;
+        answer = tv_mode_question.use60 + move;
+        tv_mode_question.use60 = answer < 0 ? 0 : answer > 1 ? 1 : answer;
+        if (tv_mode_question.timer > 600 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, 8))) {
+            tv_mode_question.state = 1;
+            tv_mode_question.timer = 0;
         }
         break;
     case 1:
-        fn_1_496FC(320.0f, 240.0f);
-        fn_1_4955C(0.75f, 0.75f);
-        rate = rgn_lbl_1_bss_7031C.use60 ? 60 : 50;
-        fn_1_4AE0C(tv_mode_text(3, tv_mode_language), rate);
-        if (rgn_lbl_1_bss_7031C.timer > 180 || (rgn_lbl_1_bss_7031C.timer > 60 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8))) {
-            rgn_lbl_1_bss_7031C.state = 2;
-            if (rgn_lbl_1_bss_7031C.use60) {
+        font_set_pos(320.0f, 240.0f);
+        font_set_scale(0.75f, 0.75f);
+        rate = tv_mode_question.use60 ? 60 : 50;
+        font_printf(tv_mode_text(3, tv_mode_language), rate);
+        if (tv_mode_question.timer > 180 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, 8))) {
+            tv_mode_question.state = 2;
+            if (tv_mode_question.use60) {
                 OSSetEuRgb60Mode(1);
             } else {
                 OSSetEuRgb60Mode(0);
             }
-            fn_1_A6870(&lbl_1_bss_6F5F0);
+            screen_apply_mode(&screen_mode);
         }
         break;
     case 2:
         return 1;
     }
-    rgn_lbl_1_bss_7031C.timer++;
+    tv_mode_question.timer++;
     return 0;
 }
 

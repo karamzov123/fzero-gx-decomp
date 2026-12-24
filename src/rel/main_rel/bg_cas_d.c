@@ -27,104 +27,103 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_9CCE8_Vec3;
+} BgMetVec;
 
 
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void fn_1_1011CC(int, int);
-extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern void fn_1_55210(void *value);
-extern void fn_1_55FC4(f32 scale);
-extern void fn_1_55FF0(f32 scale);
+extern void bg_met_setup_sprite_tev(int, int);
+extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
+extern void objput_draw_model(void *value);
+extern void objput_set_cull_radius_scale(f32 scale);
+extern void objput_set_alpha(f32 alpha);
 #ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
+extern u32 effect_rand15(void);
 #else
-extern u16 fn_1_584AC(void);
+extern u16 effect_rand15(void);
 #endif
-extern u32 fn_1_904(void);
-extern u32 fn_1_914(void);
-extern void fn_1_9A7A8(u32 *value);
-extern void fn_1_9AD54(void);
-extern void fn_1_9AD88(void);
+extern u32 main_get_frame_wait_usec(void);
+extern u32 main_get_frame_retrace_count(void);
+extern void background_set_add_color(u32 *value);
+extern void background_update_common(void);
+extern void background_draw_common(void);
 extern void bg_draw_quad(void *);
-extern void fn_8006E294(void *);
-extern void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3);
-extern void lbl_8006D1BC(s32, f32 *, f32 *);
-extern s32 lbl_8006D24C(f32, f32);
-extern void lbl_8006D7B0(void);
-extern void lbl_8006D848(f32);
-extern void lbl_8006D8D8(s16 angle);
+extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
+extern void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);
+extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
+extern s32 mathutil_atan2(f32, f32);
+extern void mathutil_mtxA_set_3x3_identity(void);
+extern void mathutil_mtxA_from_scale_uniform(f32);
+extern void mathutil_mtxA_from_rotate_y(s16 angle);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
-extern void fn_1_FEC7C(void *);
-extern void fn_1_FED34(void *);
-extern void fn_1_FF038(void *);
-extern void fn_1_FF420(void *);
-extern void fn_1_FF6B8(void *);
-extern void fn_1_FFA0C(void *);
-extern void fn_1_FFC60(void *);
-extern void fn_1_FFE7C(void *);
-extern void fn_1_10069C(void *);
-extern void fn_800736C0(s32 index, GXColor color);
-extern void fn_1_9A508();
-extern const f32 lbl_1_rodata_76A8;
+extern void bg_met_init_comets(void *);
+extern void bg_met_update_comets(void *);
+extern void bg_met_draw_comets(void *);
+extern void bg_met_init_comet_particles(void *);
+extern void bg_met_update_comet_particles(void *);
+extern void bg_met_draw_comet_particles(void *);
+extern void bg_met_init_motes(void *);
+extern void bg_met_update_motes(void *);
+extern void bg_met_draw_motes(void *);
+extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
+extern void background_init_common();
 
 
-// fn_1_FE5E0: No-op return
-void fn_1_FE5E0(void) {
+// bg_met_load: No-op return
+void bg_met_load(void) {
     return;
 }
 
 typedef struct {
     u8 pad_0[0x1B1E4];
-    u16 unk_1B1E4;
-} Obj_1_data_2A7E0_At3C_Ext;
+    u16 add_color_timer;
+} BgMetTimerWork;
 
-void fn_1_FE5E4(void) {
-    Obj_1_data_2A7E0_At3C *obj;
+void bg_met_init(void) {
+    BackgroundWork *obj;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    fn_1_9A508(&lbl_1_data_2A7E0);
-    fn_1_FFC60(obj);
-    fn_1_FEC7C(obj);
-    ((Obj_1_data_2A7E0_At3C_Ext *)obj)->unk_1B1E4 = 0;
-    obj->unk_430 = 0.0f;
+    obj = current_background.work;
+    background_init_common(&current_background);
+    bg_met_init_motes(obj);
+    bg_met_init_comets(obj);
+    ((BgMetTimerWork *)obj)->add_color_timer = 0;
+    obj->comet_density = 0.0f;
 }
 
-// fn_1_FE640: empty in retail (single blr).
-void fn_1_FE640(void) {
+// bg_met_start: empty in retail (single blr).
+void bg_met_start(void) {
 }
 
-#define BG_CAS_CLAMP(lo, hi, v) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+#define BG_MET_CLAMP(lo, hi, v) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 typedef struct {
     u8 pad_0[0x1B1E4];
-    s16 unk_1B1E4;
-} Obj_1_FE644_Ext;
+    s16 add_color_timer;
+} BgMetUpdateWork;
 
 
-void fn_1_FE644(void) {
-    Obj_1_FE644_Ext *ext;
-    Obj_1_data_2A7E0_At3C *obj;
+void bg_met_update(void) {
+    BgMetUpdateWork *ext;
+    BackgroundWork *obj;
     GXColor out;
     f32 fade;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    ext = (Obj_1_FE644_Ext *)obj;
-    fn_1_9AD54();
-    if ((s32)obj->unk_10 != 0) {
-        fn_1_FFE7C(obj);
+    obj = current_background.work;
+    ext = (BgMetUpdateWork *)obj;
+    background_update_common();
+    if ((s32)obj->ship_count_or_motes_enabled != 0) {
+        bg_met_update_motes(obj);
     }
-    fn_1_FED34(obj);
+    bg_met_update_comets(obj);
     fade = 0.0f;
-    if (ext->unk_1B1E4 < 0x1E78) {
-        ext->unk_1B1E4++;
+    if (ext->add_color_timer < 0x1E78) {
+        ext->add_color_timer++;
     }
-    if (ext->unk_1B1E4 > 0x4B0) {
-        fade = BG_CAS_CLAMP(0.0f, 1.0f, (s16)(ext->unk_1B1E4 - 0x4B0) / 6600.0f);
+    if (ext->add_color_timer > 0x4B0) {
+        fade = BG_MET_CLAMP(0.0f, 1.0f, (s16)(ext->add_color_timer - 0x4B0) / 6600.0f);
     }
     {
         GXColor color = {0, 0, 0, 0};
@@ -134,26 +133,26 @@ void fn_1_FE644(void) {
         color.b = (15.0f * fade);
         out = color;
     }
-    fn_1_9A7A8((u32 *)&out);
+    background_set_add_color((u32 *)&out);
 }
 
-// fn_1_FE780: Empty return
-void fn_1_FE780(void) {
+// bg_met_exit: Empty return
+void bg_met_exit(void) {
 }
 
-// Update the background object and process it when its active state is set.
-void fn_1_FE784(void) {
-    Obj_1_data_2A7E0_At3C *background_object = lbl_1_data_2A7E0.unk_3C;
+// Draws the background, the motes with one view, and the comets.
+void bg_met_draw(void) {
+    BackgroundWork *background_object = current_background.work;
 
-    fn_1_9AD88();
-    if ((s32)background_object->unk_10 != 0) {
-        fn_1_10069C(background_object);
+    background_draw_common();
+    if ((s32)background_object->ship_count_or_motes_enabled != 0) {
+        bg_met_draw_motes(background_object);
     }
-    fn_1_FF038(background_object);
+    bg_met_draw_comets(background_object);
 }
 
-// fn_1_FE7D4: empty in retail (single blr).
-void fn_1_FE7D4(void) {
+// bg_met_noop: empty in retail (single blr).
+void bg_met_noop(void) {
 }
 
 
@@ -164,12 +163,12 @@ typedef struct {
     Vec3 vel;      /* 0x1C */
     s16 rot;         /* 0x28 */
     s16 rotVel;      /* 0x2A */
-    f32 scale;       /* 0x2C */
+    f32 alpha;       /* 0x2C */
     f32 size;        /* 0x30 */
-} CasParticle;
+} BgMetCometParticle;
 
 typedef struct {
-    s32 active;      /* 0x00 */
+    s32 is_on_path;      /* 0x00 */
     s32 life;        /* 0x04 */
     Vec3 pos;   /* 0x08 */
     Vec3 prev;  /* 0x14 */
@@ -179,38 +178,38 @@ typedef struct {
     s16 spin_x;      /* 0x30 */
     s16 spin_y;      /* 0x32 */
     f32 alpha;
-    f32 size;        /* 0x38 */    CasParticle particles[20]; /* 0x3C */
-} CasEmitter;
+    f32 size;        /* 0x38 */    BgMetCometParticle particles[20]; /* 0x3C */
+} BgMetComet;
 
-typedef struct FF038Tex {
+typedef struct BgMetTexModel {
     u8 pad[0x24];
     void *texobj;
-} FF038Tex;
+} BgMetTexModel;
 
-typedef struct CasEmitterGroup {
+typedef struct BgMetCometField {
     u8 pad_000[0x424];
-    void *unk424;
-    FF038Tex *unk428;
-    FF038Tex *unk42C;
+    void *comet_model;
+    BgMetTexModel *path_trail_model;
+    BgMetTexModel *sky_trail_model;
     f32 density;
-    CasEmitter entries[100];
-} CasEmitterGroup;
+    BgMetComet entries[100];
+} BgMetCometField;
 /* uniform random value in [0, 1] */
-#define RANDF() ((f32)(u16)fn_1_584AC() / 32767.0f)
+#define RANDF() ((f32)(u16)effect_rand15() / 32767.0f)
 
-/* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
+/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
-extern void lbl_8006D5F0(void *, void *, f32);
+extern void mathutil_vec_set_len(void *, void *, f32);
 
-void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
+void bg_met_spawn_comet(BgMetComet *p, s32 on_path) {
     CourseSpawn *e;
     Vec3 d;
 
-    e = lbl_1_bss_3BE0->spawns;
-    e += (u16)fn_1_584AC() % lbl_1_bss_3BE0->spawn_count;
-    p->active = arg1;
-    if (arg1 != 0) {
+    e = stcoli_data->spawns;
+    e += (u16)effect_rand15() % stcoli_data->spawn_count;
+    p->is_on_path = on_path;
+    if (on_path != 0) {
         p->life = 100.0f + 300.0f * RANDF();
         p->pos = e->pos;
         p->prev = p->pos;
@@ -218,7 +217,7 @@ void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
         d.y = e->scale.y - e->pos.y;
         d.z = e->scale.z - e->pos.z;
         {
-            lbl_8006D5F0(&d, &p->vel, (e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
+            mathutil_vec_set_len(&d, &p->vel, (e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
         }
         p->size = 2.0f + 2.0f * RANDF();
         p->size *= (e->rot_x >> 7) / 10.0f;
@@ -229,98 +228,98 @@ void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
 
             d = dir;
         }
-        lbl_8006D8D8(fn_1_584AC());
-        lbl_8006E1C0(&d, &d);
-        lbl_8006D5F0(&d, &p->pos, 2500.0f + 1000.0f * RANDF());
+        mathutil_mtxA_from_rotate_y(effect_rand15());
+        mathutil_mtxA_tf_vec(&d, &d);
+        mathutil_vec_set_len(&d, &p->pos, 2500.0f + 1000.0f * RANDF());
         p->pos.y = 1400.0f + 300.0f * RANDF();
         p->vel.x = RANDF() - 0.5 - 5.0;
         p->vel.y = -(4.0f + 7.0f * RANDF());
         p->vel.z = RANDF() - 0.5;
         p->size = 2.0f + 2.5f * RANDF();
     }
-    p->rot_x = fn_1_584AC();
-    p->rot_y = fn_1_584AC();
+    p->rot_x = effect_rand15();
+    p->rot_y = effect_rand15();
     p->spin_x = (s32)(768.0f * RANDF()) + 256;
     p->spin_y = (s32)(768.0f * RANDF()) + 256;
     p->alpha = 0.0f;
 }
 
-void fn_1_FEC7C(void *object) {
+void bg_met_init_comets(void *object) {
     s32 count;
     s32 index;
-    CasEmitter *entry;
+    BgMetComet *entry;
 
-    CasEmitterGroup *group = object;
+    BgMetCometField *group = object;
 
     entry = group->entries;
     memset(entry, 0, sizeof(group->entries));
     index = 0;
-    while (index < (count = lbl_1_bss_3BE0->spawn_count)) {
-        fn_1_FE7D8(entry, 1);
-        fn_1_FF420(entry);
+    while (index < (count = stcoli_data->spawn_count)) {
+        bg_met_spawn_comet(entry, 1);
+        bg_met_init_comet_particles(entry);
         index++;
         entry++;
     }
     while (count < 0x64) {
-        fn_1_FE7D8(entry, 0);
-        fn_1_FF420(entry);
+        bg_met_spawn_comet(entry, 0);
+        bg_met_init_comet_particles(entry);
         count++;
         entry++;
     }
 }
 
-void fn_1_FED34(void *arg0) {
-    u8 sp8[16];
-    s32 var_r30;
-    s32 var_r29;
-    CasEmitterGroup *group = arg0;
-    CasEmitter *em;
-    u32 temp_r3;
-    f32 var_f31;
-    f32 var_f0;
-    f32 temp_delta;
-    f32 temp_f1;
-    f32 temp_f3;
+void bg_met_update_comets(void *work) {
+    u8 view_pos[16];
+    s32 i;
+    s32 active_count;
+    BgMetCometField *group = work;
+    BgMetComet *em;
+    u32 wait_usec;
+    f32 target_density;
+    f32 max_density;
+    f32 delta;
+    f32 max_count;
+    f32 density;
 
     em = group->entries;
-    temp_r3 = fn_1_904();
-    if (temp_r3 < 0xDACU) {
-        var_f31 = (0.100000001f);
-    } else if (temp_r3 < 0x1388U) {
-        var_f31 = (0.5f);
+    wait_usec = main_get_frame_wait_usec();
+    if (wait_usec < 0xDACU) {
+        target_density = (0.100000001f);
+    } else if (wait_usec < 0x1388U) {
+        target_density = (0.5f);
     } else {
-        var_f31 = (1.0f);
+        target_density = (1.0f);
     }
-    if (fn_1_914() > 1U) {
-        var_f31 = (0.0f);
+    if (main_get_frame_retrace_count() > 1U) {
+        target_density = (0.0f);
     }
-    fn_1_681C(0U, (u32 *)(void *)(sp8));
-    if (fn_1_1FB80(sp8, 1U) != 0U) {
-        var_f0 = (0.0f);
-    } else if (fn_1_1FB80(sp8, 2U) != 0U) {
-        var_f0 = (0.25f);
-    } else if (fn_1_1FB80(sp8, 4U) != 0U) {
-        var_f0 = (0.5f);
+    camera_get_view_pos(0U, (u32 *)(void *)(view_pos));
+    if (coli_get_trigger_area_flags(view_pos, 1U) != 0U) {
+        max_density = (0.0f);
+    } else if (coli_get_trigger_area_flags(view_pos, 2U) != 0U) {
+        max_density = (0.25f);
+    } else if (coli_get_trigger_area_flags(view_pos, 4U) != 0U) {
+        max_density = (0.5f);
     } else {
-        var_f0 = (1.0f);
+        max_density = (1.0f);
     }
-    if (var_f31 > var_f0) {
-        var_f31 = var_f0;
+    if (target_density > max_density) {
+        target_density = max_density;
     }
-    temp_f3 = group->density;
-    var_r30 = 0;
-    temp_delta = (0.100000001f) * (var_f31 - temp_f3);
-    temp_f1 = (100.0f);
-    group->density = temp_f3 + temp_delta;
-    var_r29 = (temp_f1 * group->density);
+    density = group->density;
+    i = 0;
+    delta = (0.100000001f) * (target_density - density);
+    max_count = (100.0f);
+    group->density = density + delta;
+    active_count = (max_count * group->density);
     do {
         s32 count = em->life;
         if (count != 0) {
             em->life = count - 1;
         }
-        if (var_r30 <= var_r29) {
+        if (i <= active_count) {
             if (em->life <= 0) {
-                fn_1_FE7D8(em, em->active);
+                bg_met_spawn_comet(em, em->is_on_path);
             }
         } else if (em->life > 0x1E) {
             em->life = 0x1E;
@@ -344,7 +343,7 @@ void fn_1_FED34(void *arg0) {
                 }
             }
             if (em->life < 0x3C) {
-                if (em->active != 0) {
+                if (em->is_on_path != 0) {
                     em->alpha *= (f32)em->life / (60.0f);
                 } else {
                     if (em->life < 0x3C) {
@@ -355,28 +354,28 @@ void fn_1_FED34(void *arg0) {
                     }
                 }
             }
-            fn_1_FF6B8(em);
+            bg_met_update_comet_particles(em);
         }
-        var_r30 += 1;
+        i += 1;
         em++;
-    } while (var_r30 < 0x64);
+    } while (i < 0x64);
 }
 
 
-typedef struct FF038Sprite {
-    f32 unk0;
-    f32 unk4;
+typedef struct BgMetTrailQuad {
+    f32 half_size;
+    f32 cull_radius;
     u8 mtx[0x30];
     u32 flags;       /* 0x38 */
     u8 color[4];     /* 0x3C */
-} FF038Sprite;
-/* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
+} BgMetTrailQuad;
+/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
-void fn_1_FF038(void *owner_raw) {
-    CasEmitterGroup *owner = (CasEmitterGroup *)owner_raw;
+void bg_met_draw_comets(void *owner_raw) {
+    BgMetCometField *owner = (BgMetCometField *)owner_raw;
     s32 i;
-    CasEmitter *e;
+    BgMetComet *e;
     f32 width;
     f32 len;
     f32 dist;
@@ -385,7 +384,7 @@ void fn_1_FF038(void *owner_raw) {
     f32 cr;
     f32 cg;
     f32 cb;
-    FF038Sprite sprite;
+    BgMetTrailQuad sprite;
     Vec3 end;
     Vec3 a;
     Vec3 b;
@@ -396,9 +395,9 @@ void fn_1_FF038(void *owner_raw) {
     e = owner->entries;
     for (i = 0; i < 100; i++, e++) {
         if (e->life > 0) {
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             width = 22.0f * e->size;
-            if (e->active) {
+            if (e->is_on_path) {
                 len = 15.0f * e->size / 4.0f;
             } else {
                 len = 30.0f * e->size / 4.0f;
@@ -411,23 +410,23 @@ void fn_1_FF038(void *owner_raw) {
             mid.x = 0.5f * (a.x + b.x);
             mid.y = 0.5f * (a.y + b.y);
             mid.z = 0.5f * (a.z + b.z);
-            dist = 0.9 * lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&a, (Vec3 *)&b));
+            dist = 0.9 * mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&a, (Vec3 *)&b));
             if (test_sphere_in_frustum(&mid, dist)) {
-                lbl_8006E1B0(&mid, &mid);
-                lbl_8006E1B0(&a, &a);
-                lbl_8006E1B0(&b, &b);
-                fn_8006EDBC( (Vec3 *)(void *)(&a), (Vec3 *)(void *)(&b), &rx, &ry);
-                lbl_8006D7DC(&mid);
+                mathutil_mtxA_tf_point(&mid, &mid);
+                mathutil_mtxA_tf_point(&a, &a);
+                mathutil_mtxA_tf_point(&b, &b);
+                mathutil_calc_look_at_pitch_yaw( (Vec3 *)(void *)(&a), (Vec3 *)(void *)(&b), &rx, &ry);
+                mathutil_mtxA_from_translate(&mid);
                 mathutil_mtxA_rotate_y(ry);
                 mathutil_mtxA_rotate_x(rx);
-                lbl_8006E15C(1.0f, 1.0f, dist / width);
+                mathutil_mtxA_scale_xyz(1.0f, 1.0f, dist / width);
                 mathutil_mtxA_rotate_x(0x4000);
-                fn_8006E294(&end);
-                mathutil_mtxA_rotate_y(lbl_8006D24C(end.x, end.z));
+                mathutil_mtxA_rigid_inv_tf_origin(&end);
+                mathutil_mtxA_rotate_y(mathutil_atan2(end.x, end.z));
                 memset(&sprite, 0, sizeof(sprite));
-                lbl_8006DB74(sprite.mtx);
+                mathutil_mtxA_to_mtx(sprite.mtx);
                 {
-                    k = 0.6f + 0.4f * ((u16)fn_1_584AC() / 32767.0f);
+                    k = 0.6f + 0.4f * ((u16)effect_rand15() / 32767.0f);
                     cr = 255.0f * (0.5f * (1.0f + k));
                     cg = 255.0f * (0.8f * k);
                     cb = 255.0f * (0.3f * k);
@@ -437,51 +436,51 @@ void fn_1_FF038(void *owner_raw) {
                     sprite.color[3] = 0xFF;
                     sprite.flags |= 4;
                 }
-                fn_1_1011CC(0, 1);
-                fn_800728A8(1, 4, 1, 0);
-                if (e->active) {
-                    sprite.unk4 = width;
-                    sprite.unk0 = 1.3f * (0.70710677f * width);
-                    lbl_8006D758();
-                    fn_80073778(owner->unk428->texobj, 0);
+                bg_met_setup_sprite_tev(0, 1);
+                gx_cache_set_blend_mode(1, 4, 1, 0);
+                if (e->is_on_path) {
+                    sprite.cull_radius = width;
+                    sprite.half_size = 1.3f * (0.70710677f * width);
+                    mathutil_mtxA_from_identity();
+                    gx_cache_load_tex_obj(owner->path_trail_model->texobj, 0);
                     bg_draw_quad(&sprite);
                 } else {
-                    sprite.unk4 = width;
-                    sprite.unk0 = 0.6f * (0.70710677f * width);
-                    lbl_8006D758();
-                    fn_80073778(owner->unk42C->texobj, 0);
+                    sprite.cull_radius = width;
+                    sprite.half_size = 0.6f * (0.70710677f * width);
+                    mathutil_mtxA_from_identity();
+                    gx_cache_load_tex_obj(owner->sky_trail_model->texobj, 0);
                     bg_draw_quad(&sprite);
                 }
-                lbl_8006DCA4();
-                if (e->active) {
-                    lbl_8006D9D8(&e->pos);
-                    lbl_8006E14C(e->size);
-                    fn_1_55FC4(e->size);
+                mathutil_mtxA_from_mtxB();
+                if (e->is_on_path) {
+                    mathutil_mtxA_from_mtxB_translate(&e->pos);
+                    mathutil_mtxA_scale_uniform(e->size);
+                    objput_set_cull_radius_scale(e->size);
                     mathutil_mtxA_rotate_y(e->rot_y);
                     mathutil_mtxA_rotate_x(e->rot_x);
-                    fn_80072558();
-                    fn_1_55FF0(e->alpha);
-                    fn_1_55210(owner->unk424);
-                    fn_1_FFA0C(e);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_set_alpha(e->alpha);
+                    objput_draw_model(owner->comet_model);
+                    bg_met_draw_comet_particles(e);
                 }
             }
         }
     }
 }
 
-/* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
+/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
 /* random fraction in [0, 1] */
-#define RAND_FRAC() ((f32)(u16)fn_1_584AC() / 32767.0f)
+#define RAND_FRAC() ((f32)(u16)effect_rand15() / 32767.0f)
 
 /* velocity jittered by up to 10% */
 #define JITTER(v) (0.9 * (v) + 0.1 * (v) * RAND_FRAC())
 
-void fn_1_FF420(void *em_raw) {
-    CasEmitter *em = (CasEmitter *)em_raw;
+void bg_met_init_comet_particles(void *em_raw) {
+    BgMetComet *em = (BgMetComet *)em_raw;
     s32 i;
-    CasParticle *p;
+    BgMetCometParticle *p;
     f32 v;
 
     p = em->particles;
@@ -496,17 +495,17 @@ void fn_1_FF420(void *em_raw) {
         p->vel.y = JITTER(v);
         v = em->vel.z;
         p->vel.z = JITTER(v);
-        p->rot = fn_1_584AC();
+        p->rot = effect_rand15();
         p->rotVel = (s32)(1280.0 * (RAND_FRAC() - 0.5)) + 512;
-        p->scale = 1.0f;
+        p->alpha = 1.0f;
         p->size = 22.0f * em->size;
     }
 }
 
-void fn_1_FF6B8(void *em_raw) {
-    CasEmitter *em = (CasEmitter *)em_raw;
+void bg_met_update_comet_particles(void *em_raw) {
+    BgMetComet *em = (BgMetComet *)em_raw;
     s32 i;
-    CasParticle *p;
+    BgMetCometParticle *p;
     f32 v;
 
     p = em->particles;
@@ -524,9 +523,9 @@ void fn_1_FF6B8(void *em_raw) {
             p->vel.y = JITTER(v);
             v = em->vel.z;
             p->vel.z = JITTER(v);
-            p->rot = fn_1_584AC();
+            p->rot = effect_rand15();
             p->rotVel = (s32)(1280.0 * (RAND_FRAC() - 0.5)) + 512;
-            p->scale = 1.0f;
+            p->alpha = 1.0f;
             p->size = 22.0f * em->size;
         }
         p->vel.x *= 0.9f;
@@ -539,19 +538,19 @@ void fn_1_FF6B8(void *em_raw) {
         p->rot += p->rotVel;
         p->size *= 0.98;
         if (p->life < 20) {
-            p->scale *= p->life / 20.0f;
+            p->alpha *= p->life / 20.0f;
         }
     }
 }
 
 typedef struct {
-    f32 scale;        /* 0x00 */
-    f32 size;         /* 0x04 */
+    f32 half_size;        /* 0x00 */
+    f32 cull_radius;         /* 0x04 */
     f32 mtx[3][4];    /* 0x08 */
     u32 flags;        /* 0x38 */
     u8 r, g, b, a;    /* 0x3C */
-} CasDrawParams;
-#define cas_set_color(P, S, A, Z) do { \
+} BgMetSprite;
+#define set_comet_particle_color(P, S, A, Z) do { \
     f32 r, g, b; \
     S = 0.2f * S; \
     S = 0.8f + S; \
@@ -563,47 +562,47 @@ typedef struct {
     (P)->b = 255.0f * b * A; \
     (P)->a = 0xff; \
     (P)->flags |= 4; \
-    (P)->size = Z; \
+    (P)->cull_radius = Z; \
 } while (0)
 
-void fn_1_FFA0C(void *em_raw) {
-    CasEmitter *em = (CasEmitter *)em_raw;
-    CasDrawParams params;
+void bg_met_draw_comet_particles(void *em_raw) {
+    BgMetComet *em = (BgMetComet *)em_raw;
+    BgMetSprite params;
     f32 mtx[3][4];
     f32 vec[3];
-    FF038Tex *obj;
-    CasParticle *p;
+    BgMetTexModel *obj;
+    BgMetCometParticle *p;
     s32 i;
     f32 size;
     f32 dist;
     f32 shade;
 
     p = em->particles;
-    obj = (FF038Tex *)lbl_1_bss_38458->entries[EFFECT_MODEL_45].model;
+    obj = (BgMetTexModel *)effect_models->entries[EFFECT_MODEL_45].model;
     for (i = 0; i < 20; i++, p++) {
         if (p->life > 0) {
             size = p->size;
-            lbl_8006DCA4();
+            mathutil_mtxA_from_mtxB();
             if (test_sphere_in_frustum(&p->pos, size)) {
-                lbl_8006D9D8(&p->pos);
-                lbl_8006D7B0();
+                mathutil_mtxA_from_mtxB_translate(&p->pos);
+                mathutil_mtxA_set_3x3_identity();
                 mathutil_mtxA_rotate_z(p->rot);
                 psvec_set(vec, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-                dist = lbl_8006D0B4(mathutil_sum_of_sq_3(vec[0], vec[1], mathutilData->mtxA[2][3]));
+                dist = mathutil_sqrt(mathutil_sum_of_sq_3(vec[0], vec[1], mathutilData->mtxA[2][3]));
                 if (dist > 0.1f + size) {
-                    lbl_8006DB74(mtx);
-                    lbl_8006D848((dist - size) / dist);
-                    lbl_8006DFC4(mtx);
+                    mathutil_mtxA_to_mtx(mtx);
+                    mathutil_mtxA_from_scale_uniform((dist - size) / dist);
+                    mathutil_mtxA_mult_right(mtx);
                 }
                 memset(&params, 0, sizeof(params));
-                lbl_8006DB74(params.mtx);
-                params.scale = 0.70710677f * size;
-                shade = (u16)fn_1_584AC() / 32767.0f;
-                cas_set_color(&params, shade, p->scale, size);
-                fn_1_1011CC(0, 1);
-                fn_800728A8(1, 4, 1, 0);
-                lbl_8006D758();
-                fn_80073778(obj->texobj, 0);
+                mathutil_mtxA_to_mtx(params.mtx);
+                params.half_size = 0.70710677f * size;
+                shade = (u16)effect_rand15() / 32767.0f;
+                set_comet_particle_color(&params, shade, p->alpha, size);
+                bg_met_setup_sprite_tev(0, 1);
+                gx_cache_set_blend_mode(1, 4, 1, 0);
+                mathutil_mtxA_from_identity();
+                gx_cache_load_tex_obj(obj->texobj, 0);
                 bg_draw_quad(&params);
             }
         }
@@ -618,76 +617,76 @@ typedef struct {
     f32 size;
     f32 base_size;
     s32 life;
-} CasDriftParticle;
+} BgMetMote;
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    f32 distance;
+    u32 tex_obj;
+    u32 unread_tex_obj;
+    f32 camera_speed;
     f32 density;
-    u32 unk_10;
-    CasDriftParticle particles[20];
-} CasDriftField;
+    u32 motes_enabled;
+    BgMetMote particles[20];
+} BgMetMoteField;
 
-CHECK_SIZE(CasDriftParticle, 0x34);
-CHECK_OFFSET(CasDriftField, particles, 0x14);
-CHECK_OFFSET(CasEmitterGroup, entries, 0x434);
-CHECK_SIZE(CasEmitter, 0x44C);
+CHECK_SIZE(BgMetMote, 0x34);
+CHECK_OFFSET(BgMetMoteField, particles, 0x14);
+CHECK_OFFSET(BgMetCometField, entries, 0x434);
+CHECK_SIZE(BgMetComet, 0x44C);
 
-void fn_1_FFC60(void *arg0) {
-    s32 v11;
-    CasDriftField *field = arg0;
-    CasDriftParticle *particle;
-    f32 v3;
-    f32 v4;
+void bg_met_init_motes(void *work) {
+    s32 remaining;
+    BgMetMoteField *mote_field = work;
+    BgMetMote *particle;
+    f32 rand_max;
+    f32 box_size;
     typedef struct {
         u8 pad_00[0x24];
-        u32 unk_24;
+        u32 textureObjects;
     } CasEffectModel;
-    CasEffectModel *v5;
-    f32 v6;
-    f32 v7;
-    f32 v8;
-    f32 v0;
-    u32 t2;
-    s32 t3;
-    u32 t5;
-    if ((u32)fn_1_58C4() < 2) {
-        field->unk_10 = 1;
+    CasEffectModel *model;
+    f32 unit;
+    f32 min_size;
+    f32 max_life;
+    f32 zero;
+    u32 rand_y;
+    s32 rand_z;
+    u32 rand_value;
+    if ((u32)camera_get_view_count() < 2) {
+        mote_field->motes_enabled = 1;
     } else {
-        field->unk_10 = 0;
+        mote_field->motes_enabled = 0;
         return;
     }
-    v0 = 0.0f;
-    field->density = v0;
-    particle = field->particles;
-    v3 = 32767.0f;
-    v4 = 6.0f;
-    v5 = (CasEffectModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
-    v6 = 1.0f;
-    v7 = 0.02f;
-    v8 = 15.0f;
-    field->unk_0 = v5->unk_24;
-    field->unk_4 = v5->unk_24;
-    v11 = 20;
+    zero = 0.0f;
+    mote_field->density = zero;
+    particle = mote_field->particles;
+    rand_max = 32767.0f;
+    box_size = 6.0f;
+    model = (CasEffectModel *)effect_models->entries[EFFECT_MODEL_20].model;
+    unit = 1.0f;
+    min_size = 0.02f;
+    max_life = 15.0f;
+    mote_field->tex_obj = model->textureObjects;
+    mote_field->unread_tex_obj = model->textureObjects;
+    remaining = 20;
     do {
-        particle->pos.x = v4 * ((f32)(u32)((fn_1_584AC()) & 0xFFFF) / v3);
-        t2 = fn_1_584AC();
-        particle->pos.y = v4 * ((f32)(u32)(t2 & 0xFFFF) / v3);
-        t3 = fn_1_584AC();
-        particle->pos.z = v4 * ((f32)(u32)(t3 & 0xFFFF) / v3);
+        particle->pos.x = box_size * ((f32)(u32)((effect_rand15()) & 0xFFFF) / rand_max);
+        rand_y = effect_rand15();
+        particle->pos.y = box_size * ((f32)(u32)(rand_y & 0xFFFF) / rand_max);
+        rand_z = effect_rand15();
+        particle->pos.z = box_size * ((f32)(u32)(rand_z & 0xFFFF) / rand_max);
         particle->prev = particle->pos;
-        particle->vel.x = v0;
-        particle->vel.y = v0;
-        particle->vel.z = v0;
-        particle->alpha = v0;
-        particle->base_size = v7 * (v6 + (f32)(u32)(fn_1_584AC() & 0xFFFF) / v3);
+        particle->vel.x = zero;
+        particle->vel.y = zero;
+        particle->vel.z = zero;
+        particle->alpha = zero;
+        particle->base_size = min_size * (unit + (f32)(u32)(effect_rand15() & 0xFFFF) / rand_max);
         particle->size = particle->base_size;
-        t5 = fn_1_584AC();
-        --v11;
-        particle->life = (s32)(v8 * ((f32)(u32)(t5 & 0xFFFF) / v3));
+        rand_value = effect_rand15();
+        --remaining;
+        particle->life = (s32)(max_life * ((f32)(u32)(rand_value & 0xFFFF) / rand_max));
         particle++;
-    } while (v11 > 0);
+    } while (remaining > 0);
 }
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
@@ -702,14 +701,14 @@ void fn_1_FFC60(void *arg0) {
 #endif  // GAME_VEC3_H
 
 
-static inline f32 fn_1_FFE7C_clamp(f32 value, f32 minimum, f32 maximum) {
+static inline f32 bg_met_clamp(f32 value, f32 minimum, f32 maximum) {
     if (value < minimum) return minimum;
     if (value > maximum) return maximum;
     return value;
 }
 
 /* squared length of a vector */
-static inline f32 cas_vec_sq_len(const void *v) {
+static inline f32 vec3_len_sq(const void *v) {
     f32 x = ((const Vec3 *)v)->x;
     f32 y = ((const Vec3 *)v)->y;
     f32 z = ((const Vec3 *)v)->z;
@@ -718,104 +717,104 @@ static inline f32 cas_vec_sq_len(const void *v) {
 }
 
 /* moves a value towards a target by a fraction of the distance */
-static inline void cas_approach(f32 *value, f32 target, f32 rate) {
+static inline void approach(f32 *value, f32 target, f32 rate) {
     *value += rate * (target - *value);
 }
 
-void fn_1_FFE7C(void *arg0) {
-    f32 v2;
-    f64 v3;
-    f32 v4;
-    f32 v5;
-    f32 v6;
-    u32 v7;
-    f32 v9;
-    f32 v10;
-    f64 v11;
-    f32 v12;
-    s32 v13;
-    CasDriftField *field = arg0;
-    CasDriftParticle *particle;
-    s32 v8;
-    f32 v16;
-    f32 v38;
-    f32 v43;
-    f32 v70;
-    f32 v71;
-    u32 v80;
-    f32 v81;
-    fn_1_9CCE8_Vec3 loc_20;
-    fn_1_9CCE8_Vec3 loc_14;
-    u32 loc_8[3];
+void bg_met_update_motes(void *work) {
+    f32 density;
+    f64 min_distance;
+    f32 max_count;
+    f32 distance;
+    f32 scratch_value;
+    u32 area_flags;
+    f32 max_scale;
+    f32 excess;
+    f64 int_bias;
+    f32 inv_scale;
+    s32 i;
+    BgMetMoteField *mote_field = work;
+    BgMetMote *particle;
+    s32 mote_count;
+    f32 zero;
+    f32 fade_rate;
+    f32 speed;
+    f32 box_size;
+    f32 box_min;
+    u32 life;
+    f32 alpha;
+    BgMetVec eye;
+    BgMetVec prev_eye;
+    u32 view_pos[3];
     /* frame */
-    f32 t4;
-    u32 t6;
+    f32 camera_speed;
+    u32 trigger_flags;
 
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
-    fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
-    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
-    fn_8006E294(&loc_20);
-    t4 = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_20, (Vec3 *)&loc_14));
-    field->distance = t4;
-    fn_1_681C(0, (u32 *)(void *)(loc_8));
-    t6 = fn_1_1FB80(loc_8, 4096);
-    if (t6 != 0) {
-        v6 = 0.0;
+    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
+    mathutil_mtxA_rigid_inv_tf_origin((BgMetVec *)&prev_eye);
+    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
+    mathutil_mtxA_rigid_inv_tf_origin(&eye);
+    camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&eye, (Vec3 *)&prev_eye));
+    mote_field->camera_speed = camera_speed;
+    camera_get_view_pos(0, (u32 *)(void *)(view_pos));
+    trigger_flags = coli_get_trigger_area_flags(view_pos, 4096);
+    if (trigger_flags != 0) {
+        scratch_value = 0.0;
     } else {
-        v6 = 1.0f;
+        scratch_value = 1.0f;
     }
-    v2 = field->density;
-    v3 = 0.5;
-    v4 = 20.0f;
-    field->density = v2 + 0.15f * (v6 - v2);
-    v5 = field->distance;
-    v7 = t6;
-    v8 = (v4 * field->density);
-    if (v5 > v3) {
-        v9 = 2.0f;
-        v6 = 1.5f;
-        v10 = (v5 - v9);
-        v6 = fn_1_FFE7C_clamp(v10, v6, v9);
-        v11 = 4503601774854144.0;
-        v12 = (1.0f / v6);
-        v6 = v8;
-        v8 = (v6 * v12);
+    density = mote_field->density;
+    min_distance = 0.5;
+    max_count = 20.0f;
+    mote_field->density = density + 0.15f * (scratch_value - density);
+    distance = mote_field->camera_speed;
+    area_flags = trigger_flags;
+    mote_count = (max_count * mote_field->density);
+    if (distance > min_distance) {
+        max_scale = 2.0f;
+        scratch_value = 1.5f;
+        excess = (distance - max_scale);
+        scratch_value = bg_met_clamp(excess, scratch_value, max_scale);
+        int_bias = 4503601774854144.0;
+        inv_scale = (1.0f / scratch_value);
+        scratch_value = mote_count;
+        mote_count = (scratch_value * inv_scale);
     }
-    particle = field->particles;
-    for (v13 = 20; v13 > 0; v13--) {
-        if (v8 > v13 && particle->life == 0) {
-            particle->pos.x = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-            particle->pos.y = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-            particle->pos.z = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    particle = mote_field->particles;
+    for (i = 20; i > 0; i--) {
+        if (mote_count > i && particle->life == 0) {
+            particle->pos.x = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->pos.y = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->pos.z = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
             particle->prev = particle->pos;
-            particle->vel.x = -0.075f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->vel.y = -0.1f + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            v16 = 0.0f;
-            particle->vel.z = v16 + 0.4f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->alpha = v16;
-            particle->size = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
-            particle->base_size = 0.02f * (1.0f + (f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+            particle->vel.x = -0.075f + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->vel.y = -0.1f + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            zero = 0.0f;
+            particle->vel.z = zero + 0.4f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->alpha = zero;
+            particle->size = 0.02f * (1.0f + (f32)(effect_rand15() & 0xFFFF) / 32767.0f);
+            particle->base_size = 0.02f * (1.0f + (f32)(effect_rand15() & 0xFFFF) / 32767.0f);
             particle->size = particle->base_size;
-            particle->life = (s32)(30.0f + 180.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
+            particle->life = (s32)(30.0f + 180.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f));
         }
         if (particle->life > 0) {
-            v43 = lbl_8006D0B4(cas_vec_sq_len(&particle->vel));
-            particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * v43)) * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
-            particle->vel.x += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-            particle->vel.y += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
-            particle->vel.z += 0.04f * (v43 * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f));
+            speed = mathutil_sqrt(vec3_len_sq(&particle->vel));
+            particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * speed)) * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f));
+            particle->vel.x += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.y += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
+            particle->vel.z += 0.04f * (speed * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f));
             particle->vel.y -= 0.0005f;
-            cas_approach(&particle->vel.x, -0.15f, 0.04f);
-            cas_approach(&particle->vel.y, -0.2f, 0.04f);
-            cas_approach(&particle->vel.z, 0.0f, 0.04f);
+            approach(&particle->vel.x, -0.15f, 0.04f);
+            approach(&particle->vel.y, -0.2f, 0.04f);
+            approach(&particle->vel.z, 0.0f, 0.04f);
             particle->prev = particle->pos;
-            particle->pos.x += particle->vel.x + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->pos.y += particle->vel.y + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            particle->pos.z += particle->vel.z + 0.05f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f - 0.5f);
-            v70 = 6.0f;
-            v71 = 0.0f;
-            while (particle->pos.x < v71) {
-                particle->pos.x += v70;
+            particle->pos.x += particle->vel.x + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.y += particle->vel.y + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            particle->pos.z += particle->vel.z + 0.05f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f - 0.5f);
+            box_size = 6.0f;
+            box_min = 0.0f;
+            while (particle->pos.x < box_min) {
+                particle->pos.x += box_size;
             }
             while (particle->pos.x > 6.0f) {
                 particle->pos.x -= 6.0f;
@@ -833,13 +832,13 @@ void fn_1_FFE7C(void *arg0) {
                 particle->pos.z -= 6.0f;
             }
             particle->life--;
-            v80 = particle->life;
-            if ((s32)v80 < 15.0f) {
-                particle->alpha *= (f32)(s32)v80 / (f32)(s32)(v80 + 1);
+            life = particle->life;
+            if ((s32)life < 15.0f) {
+                particle->alpha *= (f32)(s32)life / (f32)(s32)(life + 1);
             } else {
-                v81 = particle->alpha;
-                v38 = (0.2f);
-                particle->alpha = v81 + v38 * (1.0f - v81);
+                alpha = particle->alpha;
+                fade_rate = (0.2f);
+                particle->alpha = alpha + fade_rate * (1.0f - alpha);
             }
             if (particle->life <= 0) {
                 particle->alpha = 0.0f;
@@ -866,27 +865,27 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn183D28Vec3;
+} BgMetPoint;
 
 
 typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
-typedef struct F65Node {
+typedef struct BgMetMoteNode {
     F65Vec pos;     /* 0x00 */
-    F65Vec unk_C;   /* 0x0C */
-    F65Vec prev;    /* 0x18 */
+    F65Vec prev;   /* 0x0C */
+    F65Vec vel;    /* 0x18 */
     f32 alpha;      /* 0x24 */
     f32 size;       /* 0x28 */
-    f32 unk_2C;
-    s32 unk_30;
-} F65Node; /* 0x34 */
+    f32 base_size;
+    s32 life;
+} BgMetMoteNode; /* 0x34 */
 
-struct fn_1_10069C_Arg0 {
-    void *unk_0;
+struct BgMetMoteDraw {
+    void *tex_obj;
     u8 pad_4[4];
-    f32 unk_8;
+    f32 camera_speed;
     u8 pad_C[8];
-    F65Node nodes[20]; /* 0x14 */
+    BgMetMoteNode nodes[20]; /* 0x14 */
 };
 
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
@@ -906,14 +905,13 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
 
-/* fades from 1 by `rate` a frame once `age` passes 1, down to `low` */
-static inline f32 F65Fade(f32 age, f32 rate, f32 low) {
-    return F65_CLAMP(1.0f - (age - 1.0f) * rate, low, 1.0f);
+/* fades from 1 by `rate` a frame once `distance` passes 1, down to `low` */
+static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
+    return F65_CLAMP(1.0f - (distance - 1.0f) * rate, low, 1.0f);
 }
 
-void fn_1_10069C(void *obj_raw) {
-    struct fn_1_10069C_Arg0 *obj = (struct fn_1_10069C_Arg0 *)obj_raw;
-#define arg0 effect
+void bg_met_draw_motes(void *obj_raw) {
+    struct BgMetMoteDraw *obj = (struct BgMetMoteDraw *)obj_raw;
     F65Vec quad[4];
     F65Mtx mtxA;
     F65Mtx mtxB;
@@ -928,7 +926,7 @@ void fn_1_10069C(void *obj_raw) {
     f32 sn;
     f32 cs;
     s32 n;
-    F65Node *node;
+    BgMetMoteNode *node;
     s32 k;
     f32 scale;
     f32 alpha;
@@ -938,46 +936,46 @@ void fn_1_10069C(void *obj_raw) {
     f32 ratio;
     f32 width;
     f32 len;
-    struct fn_1_10069C_Arg0 *effect;
+    struct BgMetMoteDraw *effect;
     s32 j;
     s32 i;
 
     effect = obj;
-    scale = F65Fade(arg0->unk_8, 0.049999997f, 0.8f);
+    scale = clamped_linear_falloff(effect->camera_speed, 0.049999997f, 0.8f);
 
-    fn_80073778(arg0->unk_0, 0);
-    fn_800728A8(1, 1, 1, 0);
-    fn_80074918(1, 3, 0);
-    fn_800720B0(0);
-    fn_80072864(0);
-    fn_80073C6C(0);
-    fn_800745A4(0, 1, 4, 60, 0, 125);
-    fn_800734A8(0, 0, 0, 255);
-    fn_800735C8(0, 12);
-    fn_80073620(0, 28);
-    fn_80072C24(0, 15, 8, 14, 15);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 4, 6, 7);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_80073678(1);
-    fn_80074660(1);
-    fn_80073898(0);
-    fn_80074788(0);
-    fn_800724C8();
-    fn_8007245C(0x2200);
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
+    gx_cache_load_tex_obj(effect->tex_obj, 0);
+    gx_cache_set_blend_mode(1, 1, 1, 0);
+    gx_cache_set_z_mode(1, 3, 0);
+    gxutil_set_fog_enable(0);
+    gx_cache_set_cull_mode(0);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
+    gx_cache_set_tev_order(0, 0, 0, 255);
+    gx_cache_set_tev_kcolor_sel(0, 12);
+    gx_cache_set_tev_kalpha_sel(0, 28);
+    gx_cache_set_tev_color_in(0, 15, 8, 14, 15);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 4, 6, 7);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_num_ind_stages(0);
+    gx_cache_set_num_chans(0);
+    gxutil_draw_noop();
+    gxutil_set_vtx_desc_direct(0x2200);
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
 
     CUR(0) = 216;
     CUR(1) = 122;
     CUR(2) = 76;
     CUR(3) = 255;
-    fn_800736C0(0, cur);
+    gx_cache_set_tev_kcolor(0, cur);
     GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
-    lbl_8006DBAC((Vec3 *)(lbl_801A6D00->mtxB));
-    fn_8006E294((fn_1_9CCE8_Vec3 *)snap);
+    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
+    mathutil_mtxA_rigid_inv_tf_origin((BgMetVec *)snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;
     }
@@ -990,11 +988,11 @@ void fn_1_10069C(void *obj_raw) {
     snap[0] = 6.0f * (s32)(0.16666667f * snap[0]);
     snap[1] = 6.0f * (s32)(0.16666667f * snap[1]);
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
-    lbl_8006E0A4(snap);
-    lbl_8006DB74(&mtxA);
-    lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
-    lbl_8006E0A4(snap);
-    lbl_8006DB74(&mtxB);
+    mathutil_mtxA_translate(snap);
+    mathutil_mtxA_to_mtx(&mtxA);
+    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
+    mathutil_mtxA_translate(snap);
+    mathutil_mtxA_to_mtx(&mtxB);
 
     for (i = -1; i <= 1; i++) {
         offset[2] = 6.0f * i;
@@ -1002,30 +1000,30 @@ void fn_1_10069C(void *obj_raw) {
             offset[1] = 6.0f * j;
             for (k = -1; k <= 1; k++) {
                 offset[0] = 6.0f * k;
-                lbl_8006DBAC((Vec3 *)&mtxA);
-                lbl_8006E0A4(offset);
-                lbl_8006DB74(&mtxC);
-                lbl_8006DBAC((Vec3 *)&mtxB);
-                lbl_8006E0A4(offset);
-                lbl_8006DB74(&mtxD);
+                mathutil_mtxA_from_mtx((Vec3 *)&mtxA);
+                mathutil_mtxA_translate(offset);
+                mathutil_mtxA_to_mtx(&mtxC);
+                mathutil_mtxA_from_mtx((Vec3 *)&mtxB);
+                mathutil_mtxA_translate(offset);
+                mathutil_mtxA_to_mtx(&mtxD);
 
-                for (node = arg0->nodes, n = 20; n > 0; n--, node++) {
+                for (node = effect->nodes, n = 20; n > 0; n--, node++) {
                     alpha = node->alpha * scale;
                     if (alpha <= 0.0f) {
                         continue;
                     }
                     size = 2.0f * node->size;
-                    ratio = 3.8f * arg0->unk_8 + 1.0f;
+                    ratio = 3.8f * effect->camera_speed + 1.0f;
                     grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
-                    lbl_8006DBAC((Vec3 *)&mtxC);
+                    mathutil_mtxA_from_mtx((Vec3 *)&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
                     }
-                    lbl_8006E1B0((Fn183D28Vec3 *)node, (Fn183D28Vec3 *)&pos);
+                    mathutil_mtxA_tf_point((BgMetPoint *)node, (BgMetPoint *)&pos);
                     if (pos.z >= -0.1) {
                         continue;
                     }
-                    dist = lbl_8006D0B4(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
+                    dist = mathutil_sqrt(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
                     if (dist > 10.0f) {
                         continue;
                     }
@@ -1034,11 +1032,11 @@ void fn_1_10069C(void *obj_raw) {
                     } else if (dist < 1.0f) {
                         alpha *= dist;
                     }
-                    lbl_8006DBAC((Vec3 *)&mtxD);
-                    dir.x = node->pos.x - node->prev.x;
-                    dir.y = node->pos.y - node->prev.y;
-                    dir.z = node->pos.z - node->prev.z;
-                    lbl_8006E1B0((Fn183D28Vec3 *)&dir, (Fn183D28Vec3 *)&dir);
+                    mathutil_mtxA_from_mtx((Vec3 *)&mtxD);
+                    dir.x = node->pos.x - node->vel.x;
+                    dir.y = node->pos.y - node->vel.y;
+                    dir.z = node->pos.z - node->vel.z;
+                    mathutil_mtxA_tf_point((BgMetPoint *)&dir, (BgMetPoint *)&dir);
                     if (dir.z >= -0.1) {
                         continue;
                     }
@@ -1070,23 +1068,23 @@ void fn_1_10069C(void *obj_raw) {
                     }
                     if (0.0f != snap[0] || 0.0f != snap[1]) {
                         snap[2] = 0.0f;
-                        len = lbl_8006D668(snap);
+                        len = mathutil_vec_normalize_len(snap);
                         pos.x -= size * snap[0];
                         pos.y -= size * snap[1];
                         dir.x += size * snap[0];
                         dir.y += size * snap[1];
                         width = 2.0f * size;
                         len += width;
-                        lbl_8006D7DC(&pos);
-                        lbl_8006D1BC(lbl_8006D24C(snap[1], snap[0]), &sn, &cs);
+                        mathutil_mtxA_from_translate(&pos);
+                        mathutil_sin_cos_split(mathutil_atan2(snap[1], snap[0]), &sn, &cs);
                         mathutil_mtxA_rotate_z_s_c(sn, cs);
-                        lbl_8006E15C(len / width, 1.0f, 1.0f);
+                        mathutil_mtxA_scale_xyz(len / width, 1.0f, 1.0f);
                         mathutil_mtxA_rotate_z_s_c(-sn, cs);
-                        lbl_8006E0C8(&pos);
-                        lbl_8006E1B0((Fn183D28Vec3 *)&quad[0], (Fn183D28Vec3 *)&quad[0]);
-                        lbl_8006E1B0((Fn183D28Vec3 *)&quad[1], (Fn183D28Vec3 *)&quad[1]);
-                        lbl_8006E1B0((Fn183D28Vec3 *)&quad[2], (Fn183D28Vec3 *)&quad[2]);
-                        lbl_8006E1B0((Fn183D28Vec3 *)&quad[3], (Fn183D28Vec3 *)&quad[3]);
+                        mathutil_mtxA_translate_neg(&pos);
+                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[0], (BgMetPoint *)&quad[0]);
+                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[1], (BgMetPoint *)&quad[1]);
+                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[2], (BgMetPoint *)&quad[2]);
+                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[3], (BgMetPoint *)&quad[3]);
                     }
                     newColor.r = 255.0f * alpha;
                     newColor.g = 127.5f * alpha;
@@ -1094,7 +1092,7 @@ void fn_1_10069C(void *obj_raw) {
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
                         cur = newColor;
-                        fn_800736C0(0, cur);
+                        gx_cache_set_tev_kcolor(0, cur);
                         GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }
@@ -1114,46 +1112,46 @@ void fn_1_10069C(void *obj_raw) {
 }
 
 
-void fn_1_1011CC(int arg0, int arg1) {
-    fn_80074788(0);
-    fn_80072864(0);
-    fn_800745A4(0, 1, 4, 0x3c, 0, 0x7d);
-    fn_800734A8(0, 0, 0, 0xff);
-    fn_80072AB0(0, 0, 0);
-    fn_800735C8(0, 0xc);
-    fn_80073620(0, 0x1c);
-    fn_80073C6C(0);
-    if (arg0 != 0) {
-        fn_80072C24(0, 0xf, 0xe, 8, 0xf);
+void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
+    gx_cache_set_num_chans(0);
+    gx_cache_set_cull_mode(0);
+    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_tev_order(0, 0, 0, 0xff);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_kcolor_sel(0, 0xc);
+    gx_cache_set_tev_kalpha_sel(0, 0x1c);
+    gx_cache_set_tev_direct(0);
+    if (use_texture_color != 0) {
+        gx_cache_set_tev_color_in(0, 0xf, 0xe, 8, 0xf);
     } else {
-        fn_80072C24(0, 0xf, 0xf, 0xf, 0xe);
+        gx_cache_set_tev_color_in(0, 0xf, 0xf, 0xf, 0xe);
     }
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    if (arg1 != 0) {
-        fn_80072CC4(0, 7, 6, 4, 7);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    if (use_texture_alpha != 0) {
+        gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
     } else {
-        fn_80072CC4(0, 7, 7, 7, 6);
+        gx_cache_set_tev_alpha_in(0, 7, 7, 7, 6);
     }
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_80073678(1);
-    fn_80074660(1);
-    fn_80074918(1, 3, 0);
-    fn_800720B0(0);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_tex_gens(1);
+    gx_cache_set_z_mode(1, 3, 0);
+    gxutil_set_fog_enable(0);
 }
 
 
-int fn_1_101348(int index, u32 *value) {
-    Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
+int bg_met_register_model(int index, u32 *value) {
+    BackgroundWork *obj = current_background.work;
 
     switch (index) {
     case 0:
-        obj->unk_424 = *value;
+        obj->comet_model = *value;
         break;
     case 1:
-        obj->unk_428 = *value;
+        obj->path_trail_model = *value;
         break;
     case 2:
-        obj->unk_42C = *value;
+        obj->sky_trail_model = *value;
         break;
     default:
         break;
@@ -1163,10 +1161,10 @@ int fn_1_101348(int index, u32 *value) {
 }
 
 
-s32 fn_1_1013A0(s32 arg0, CourseObject *arg1) {
-    switch (arg0) {
+s32 bg_met_register_entry(s32 rule, CourseObject *object) {
+    switch (rule) {
     case 0:
-        arg1->flags |= 0x1000000;
+        object->flags |= 0x1000000;
         break;
     }
 
@@ -1174,63 +1172,63 @@ s32 fn_1_1013A0(s32 arg0, CourseObject *arg1) {
 }
 
 
-// fn_1_1013C0: empty in retail (single blr).
-void fn_1_1013C0(void) {
+// bg_mut_load: empty in retail (single blr).
+void bg_mut_load(void) {
 }
 
 
-void fn_1_1013C4(void) {
-    Obj_1_data_2A7E0_At3C *ptr = lbl_1_data_2A7E0.unk_3C;
-    fn_1_9A508(&lbl_1_data_2A7E0);
-    ptr->unk_0 = -1;
+void bg_mut_init(void) {
+    BackgroundWork *ptr = current_background.work;
+    background_init_common(&current_background);
+    ptr->placed_object_index_or_cube_count = -1;
 }
 
 
-// fn_1_101400: empty in retail (single blr).
-void fn_1_101400(void) {
+// bg_mut_start: empty in retail (single blr).
+void bg_mut_start(void) {
 }
 
 
-void fn_1_101404(void) {
-    fn_1_9AD54();
+void bg_mut_update(void) {
+    background_update_common();
 }
 
 
-// fn_1_101424: empty in retail (single blr).
-void fn_1_101424(void) {
+// bg_mut_exit: empty in retail (single blr).
+void bg_mut_exit(void) {
 }
 
 
-void fn_1_101428(void) {
-    fn_1_9AD88();
+void bg_mut_draw(void) {
+    background_draw_common();
 }
 
 
-// fn_1_101448: Empty function (blr only)
-void fn_1_101448(void) {
+// bg_mut_noop: Empty function (blr only)
+void bg_mut_noop(void) {
 }
 
 
-// fn_1_10144C: returns a constant.
-s32 fn_1_10144C(u32 arg0, void *arg1) {
+// bg_mut_register_model: returns a constant.
+s32 bg_mut_register_model(u32 kind, void *model) {
     return 0;
 }
 
 
-int fn_1_101454(int arg0, CourseObject *arg1) {
-    Obj_1_data_2A7E0_At3C *entry;
+int bg_mut_register_entry(int rule, CourseObject *object) {
+    BackgroundWork *entry;
     CourseObject *cursor;
 
-    entry = lbl_1_data_2A7E0.unk_3C;
-    switch (arg0) {
+    entry = current_background.work;
+    switch (rule) {
     case 0:
-        cursor = lbl_1_bss_3BE0->objects;
-        entry->unk_0 = 0;
-        while (cursor != arg1) {
-            entry->unk_0 += 1;
+        cursor = stcoli_data->objects;
+        entry->placed_object_index_or_cube_count = 0;
+        while (cursor != object) {
+            entry->placed_object_index_or_cube_count += 1;
             cursor++;
         }
-        arg1->flags |= 1u << 31;
+        object->flags |= 1u << 31;
         break;
     default:
         break;

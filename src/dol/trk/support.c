@@ -25,49 +25,49 @@ typedef struct MessageBuffer {
 struct RequestBuffer {
     u32 length;
     u8 type;
-    u8 unk_5[3];
-    u32 unk_8;
-    u32 unk_C;
-    u8 arg;
-    u8 unk_11[0x2f];
+    u8 unused_after_type[3];
+    u32 handle;
+    u32 position;
+    u8 mode;
+    u8 unused_tail[0x2f];
 };
 
-struct fn_8008A91C_buffer {
-    u32 unk_0;
-    u8 unk_4;
-    u8 unk_5[3];
-    void *unk_8;
-    u8 unk_c[0x34];
+struct CloseFileRequest {
+    u32 length;
+    u8 type;
+    u8 unused_after_type[3];
+    void *handle;
+    u8 unused_tail[0x34];
 };
 
 struct Request {
     u32 length;
     u8 type;
-    u8 unk_5[3];
-    u8 arg;
-    u8 unk_9[3];
+    u8 unused_after_type[3];
+    u8 file_mode;
+    u8 unused_after_arg[3];
     u16 string_length;
-    u8 unk_E[0x32];
+    u8 unused_tail[0x32];
 };
 
 struct TRKAccessFileRequest {
     u32 length;
     u8 command;
-    u8 field_0x05[3];
+    u8 unused_after_command[3];
     u32 handle;
     u16 data_length;
-    u8 field_0x0E[0x32];
+    u8 unused_tail[0x32];
 };
 
 struct TRKFileSupportReply {
     u32 length;
     u8 command;
-    u8 field_0x05[3];
+    u8 unused_after_command[3];
     u32 handle;
-    u8 field_0x0C[4];
+    u8 unused_after_handle[4];
     u32 io_result;
     u16 data_length;
-    u8 field_0x16[2];
+    u8 unused_after_data_length[2];
     u32 position;
 };
 
@@ -80,21 +80,21 @@ extern void OutputData(const u8 *data, u32 length);
 extern void MWTRACE(u32, ...);
 extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, MessageBuffer **buffer);
 extern MessageBuffer *TRKGetBuffer(MessageBufferID buffer_id);
-extern uintptr_t TRKReleaseBuffer(u32 arg0);
-extern s32 TRKSetBufferPosition(void *arg0, u32 arg1);
+extern uintptr_t TRKReleaseBuffer(u32 handle);
+extern s32 TRKSetBufferPosition(void *handle, u32 position);
 extern DSError TRKAppendBuffer_ui8(MessageBuffer *buffer, const u8 *data, int count);
 extern DSError TRKReadBuffer_ui8(MessageBuffer *buffer, u8 *data, int count);
-extern s32 TRKMessageSend(void *arg0);
+extern s32 TRKMessageSend(void *handle);
 extern s32 TRKTestForPacket(void);
 extern void TRKProcessInput(u32);
 
 DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);
 
-u32 HandlePositionFileSupportRequest(u32 arg0, s32 *arg1, u8 arg2, s32 *arg3) {
-    MessageBufferID local_10;
-    MessageBufferID local_c;
-    MessageBuffer *local_8;
+u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *ioResult) {
+    MessageBufferID reply_id;
+    MessageBufferID message_id;
+    MessageBuffer *message;
     struct RequestBuffer request;
     s32 result;
     void *buf;
@@ -102,65 +102,65 @@ u32 HandlePositionFileSupportRequest(u32 arg0, s32 *arg1, u8 arg2, s32 *arg3) {
     memset(&request, 0, 0x40);
     request.type = 0xd4;
     request.length = 0x40;
-    request.unk_8 = arg0;
-    request.unk_C = *arg1;
-    request.arg = arg2;
-    result = TRKGetFreeBuffer(&local_c, &local_8);
+    request.handle = handle;
+    request.position = *position;
+    request.mode = mode;
+    result = TRKGetFreeBuffer(&message_id, &message);
     if (!result) {
-        result = (u32)TRKAppendBuffer_ui8(local_8, (const u8 *)&request, 0x40);
+        result = (u32)TRKAppendBuffer_ui8(message, (const u8 *)&request, 0x40);
     }
     if (!result) {
-        *arg3 = 0;
-        *arg1 = 0xffffffff;
-        result = TRKRequestSend(local_8, &local_10, 3, 3, 0);
+        *ioResult = 0;
+        *position = 0xffffffff;
+        result = TRKRequestSend(message, &reply_id, 3, 3, 0);
         if (!result) {
-            buf = TRKGetBuffer(local_10);
+            buf = TRKGetBuffer(reply_id);
             if (buf) {
-                *arg3 = *(u32 *)((u8 *)buf + 0x20);
-                *arg1 = *(u32 *)((u8 *)buf + 0x28);
+                *ioResult = *(u32 *)((u8 *)buf + 0x20);
+                *position = *(u32 *)((u8 *)buf + 0x28);
             }
         }
-        TRKReleaseBuffer(local_10);
+        TRKReleaseBuffer(reply_id);
     }
-    TRKReleaseBuffer(local_c);
+    TRKReleaseBuffer(message_id);
     return result;
 }
 
-s32 HandleCloseFileSupportRequest(void *arg0, u32 *arg1) {
-    MessageBufferID unk_10;
-    MessageBufferID unk_c;
-    MessageBuffer *unk_8;
-    struct fn_8008A91C_buffer buffer;
+s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
+    MessageBufferID reply_id;
+    MessageBufferID message_id;
+    MessageBuffer *message;
+    struct CloseFileRequest buffer;
     s32 result;
     void *buffer_ptr;
 
     memset(&buffer, 0, 0x40);
-    buffer.unk_4 = 0xd3;
-    buffer.unk_0 = 0x40;
-    buffer.unk_8 = arg0;
-    result = TRKGetFreeBuffer(&unk_c, &unk_8);
+    buffer.type = 0xd3;
+    buffer.length = 0x40;
+    buffer.handle = handle;
+    result = TRKGetFreeBuffer(&message_id, &message);
     if (!result) {
-        result = (s32)TRKAppendBuffer_ui8(unk_8, (const u8 *)&buffer, 0x40);
+        result = (s32)TRKAppendBuffer_ui8(message, (const u8 *)&buffer, 0x40);
     }
     if (!result) {
-        *arg1 = 0;
-        result = TRKRequestSend(unk_8, &unk_10, 3, 3, 0);
+        *ioResult = 0;
+        result = TRKRequestSend(message, &reply_id, 3, 3, 0);
         if (!result) {
-            buffer_ptr = TRKGetBuffer(unk_10);
+            buffer_ptr = TRKGetBuffer(reply_id);
         }
         if (!result) {
-            *arg1 = *(u32 *)((u8 *)buffer_ptr + 0x20);
+            *ioResult = *(u32 *)((u8 *)buffer_ptr + 0x20);
         }
-        TRKReleaseBuffer(unk_10);
+        TRKReleaseBuffer(reply_id);
     }
-    TRKReleaseBuffer(unk_c);
+    TRKReleaseBuffer(message_id);
     return result;
 }
 
 u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *length) {
-    MessageBufferID local_10;
-    MessageBufferID local_c;
-    MessageBuffer *local_8;
+    MessageBufferID reply_id;
+    MessageBufferID message_id;
+    MessageBuffer *message;
     struct Request request;
     s32 result;
     void *buf;
@@ -169,25 +169,25 @@ u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *le
     *status = 0;
     request.type = 0xd2;
     request.length = strlen(name) + 0x41;
-    request.arg = type;
+    request.file_mode = type;
     request.string_length = strlen(name) + 1;
-    TRKGetFreeBuffer(&local_c, &local_8);
-    result = (u32)TRKAppendBuffer_ui8(local_8, (const u8 *)&request, 0x40);
+    TRKGetFreeBuffer(&message_id, &message);
+    result = (u32)TRKAppendBuffer_ui8(message, (const u8 *)&request, 0x40);
     if (!result) {
         result = strlen(name);
-        result = (u32)TRKAppendBuffer_ui8(local_8, (const u8 *)name, result + 1);
+        result = (u32)TRKAppendBuffer_ui8(message, (const u8 *)name, result + 1);
     }
     if (!result) {
         *length = 0;
-        result = TRKRequestSend(local_8, &local_10, 7, 3, 0);
+        result = TRKRequestSend(message, &reply_id, 7, 3, 0);
         if (!result) {
-            buf = TRKGetBuffer(local_10);
+            buf = TRKGetBuffer(reply_id);
         }
         *length = *(u32 *)((u8 *)buf + 0x20);
         *status = *(u32 *)((u8 *)buf + 0x18);
-        TRKReleaseBuffer(local_10);
+        TRKReleaseBuffer(reply_id);
     }
-    TRKReleaseBuffer(local_c);
+    TRKReleaseBuffer(message_id);
     return result;
 }
 

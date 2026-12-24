@@ -21,12 +21,11 @@ extern u32 SIGetStatus(s32 chan);
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-extern u32 lbl_801A6818;
-extern u32 lbl_801A699C;
-extern u32 lbl_801A69A0;
-extern void (*lbl_801A69A4)(void);
+extern u32 __PADFixBits;
+extern u32 __AIS_Callback;
+extern void (*__AID_Callback)(void);
 
-AT_EXTERN u8 __gUnknown800030E3 AT_ADDRESS(FZGX_ADDR___gUnknown800030E3);
+AT_EXTERN u8 PADGameChoice AT_ADDRESS(FZGX_ADDR_PADGameChoice);
 AT_EXTERN u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
 
 static BOOL Initialized;
@@ -309,7 +308,7 @@ BOOL PADRecalibrate(u32 mask) {
 #if VERSION == VERSION_PAL
     BarrelBits &= ~mask;
 #endif
-    if (!(__gUnknown800030E3 & 0x40)) {
+    if (!(PADGameChoice & 0x40)) {
         RecalibrateBits |= mask;
     }
     SIDisablePolling(disableBits);
@@ -328,7 +327,7 @@ BOOL PADInit() {
     if (__PADSpec)
         PADSetSpec(__PADSpec);
     Initialized = 1;
-    if (lbl_801A6818 != 0) {
+    if (__PADFixBits != 0) {
         OSTime time = OSGetTime();
         __OSWirelessPadFixMode = (u16)((((time) & 0xffff) + ((time >> 16) & 0xffff) +
                                         ((time >> 32) & 0xffff) + ((time >> 48) & 0xffff)) &
@@ -433,7 +432,7 @@ void PADControlAllMotors(u32 *commands) {
                 command = 0;
             }
 #if VERSION == VERSION_PAL
-            if (__gUnknown800030E3 & 0x20) {
+            if (PADGameChoice & 0x20) {
                 command = 0;
             }
 #endif
@@ -459,7 +458,7 @@ void PADControlMotor(s32 chan, u32 command) {
             command = 0;
         }
 #if VERSION == VERSION_PAL
-        if (__gUnknown800030E3 & 0x20) {
+        if (PADGameChoice & 0x20) {
             command = 0;
         }
 #endif
@@ -699,14 +698,14 @@ BOOL __PADDisableRecalibration(BOOL disable) {
     BOOL enabled;
     BOOL prev;
     enabled = OSDisableInterrupts();
-    prev = (__gUnknown800030E3 & 0x40) ? 1 : 0;
+    prev = (PADGameChoice & 0x40) ? 1 : 0;
 #if VERSION == VERSION_PAL
-    __gUnknown800030E3 &= ~0x40;
+    PADGameChoice &= ~0x40;
 #else
-    __gUnknown800030E3 &= (u8)~0x40;
+    PADGameChoice &= (u8)~0x40;
 #endif
     if (disable) {
-        __gUnknown800030E3 |= 0x40;
+        PADGameChoice |= 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -715,9 +714,9 @@ BOOL __PADDisableRecalibration(BOOL disable) {
 void (*AIRegisterDMACallback(void (*callback)(void)))(void) {
     BOOL enabled;
     void (*prev)(void);
-    prev = lbl_801A69A4;
+    prev = __AID_Callback;
     enabled = OSDisableInterrupts();
-    lbl_801A69A4 = callback;
+    __AID_Callback = callback;
     OSRestoreInterrupts(enabled);
     return prev;
 }

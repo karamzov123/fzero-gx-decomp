@@ -39,8 +39,8 @@ struct CvFsInterface {
     int (*RemoveDir)(const char* dirname);
     int (*DeleteFile)(const char* filename);
     int (*GetFileSizeEx)(const char* filename, void* parameter);
-    int (*OptFn1)(void* object, int operation, int arg2, int arg3);
-    int (*OptFn2)(void* object, int arg1, int arg2, int arg3);
+    int (*OptFn1)(void* object, int operation, int second_operand, int third_operand);
+    int (*OptFn2)(void* object, int first_operand, int second_operand, int third_operand);
 };
 
 void cvFsAddDev(char* name, CvFsInterfaceFactory factory, void* init_parameter);

@@ -3,19 +3,19 @@
 
 
 /* --- dol/CARDOpen.c --- */
-extern DVDDiskID lbl_80177B80;
+extern DVDDiskID __CARDDiskNone;
 
-extern CARDDir *fn_8002C4BC(CARDControl *card);
+extern CARDDir *__CARDGetDirBlock(CARDControl *card);
 
 BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {
     char *entName = (char *)ent->fileName;
-    char c1;
-    char c2;
+    char entry_char;
+    char name_char;
     int n = 32;
     while (--n >= 0) {
-        if ((c1 = *entName++) != (c2 = *fileName++))
+        if ((entry_char = *entName++) != (name_char = *fileName++))
             return 0;
-        else if (c2 == '\0')
+        else if (name_char == '\0')
             return 1;
     }
     if (*fileName == '\0')
@@ -29,14 +29,14 @@ s32 __CARDAccess(CARDControl *card, CARDDir *ent) {
 
     if (ent->gameName[0] == 0xFF)
         return -4;
-    if (diskID == &lbl_80177B80 ||
+    if (diskID == &__CARDDiskNone ||
         (memcmp(ent->gameName, diskID->gameName, sizeof(ent->gameName)) == 0 &&
          memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0))
         return 0;
 #else
     if (ent->gameName[0] == 0xFF)
         return -4;
-    if (card->diskID == &lbl_80177B80 ||
+    if (card->diskID == &__CARDDiskNone ||
         (memcmp(ent->gameName, card->diskID->gameName, sizeof(ent->gameName)) == 0 &&
          memcmp(ent->company, card->diskID->company, sizeof(ent->company)) == 0))
         return 0;
@@ -54,11 +54,11 @@ s32 __CARDIsWritable(CARDControl *card, CARDDir *ent) {
     if (result == -10) {
         perm = ent->permission & __CARDPermMask;
         if ((perm & 0x20) &&
-            (memcmp(ent->gameName, lbl_80177B80.gameName, sizeof(ent->gameName)) == 0 &&
-             memcmp(ent->company, lbl_80177B80.company, sizeof(ent->company)) == 0)) {
+            (memcmp(ent->gameName, __CARDDiskNone.gameName, sizeof(ent->gameName)) == 0 &&
+             memcmp(ent->company, __CARDDiskNone.company, sizeof(ent->company)) == 0)) {
             return 0;
         } else if ((perm & 0x40) &&
-                   (memcmp(ent->gameName, lbl_80177B80.gameName, sizeof(ent->gameName)) == 0 &&
+                   (memcmp(ent->gameName, __CARDDiskNone.gameName, sizeof(ent->gameName)) == 0 &&
                     memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0)) {
             return 0;
         }
@@ -90,7 +90,7 @@ s32 __CARDGetFileNo(CARDControl *card, const char *fileName, s32 *pfileNo) {
     s32 result;
     if (!card->attached)
         return -3;
-    dir = fn_8002C4BC(card);
+    dir = __CARDGetDirBlock(card);
     for (fileNo = 0; fileNo < 127; fileNo++) {
         ent = &dir[fileNo];
         result = __CARDAccess(card, ent);
@@ -117,7 +117,7 @@ s32 CARDOpen(s32 chan, const char *fileName, CARDFileInfo *fileInfo) {
         return result;
     result = __CARDGetFileNo(card, fileName, &fileNo);
     if (result >= 0) {
-        dir = fn_8002C4BC(card);
+        dir = __CARDGetDirBlock(card);
         ent = &dir[fileNo];
         if (!((ent->startBlock) >= 5 && (ent->startBlock) < (card)->cBlock))
             result = -6;

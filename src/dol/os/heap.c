@@ -34,44 +34,40 @@ typedef struct HeapContext {
 } HeapContext;
 
 volatile OSHeapHandle __OSCurrHeap = -1; /* __OSCurrHeap */
-HeapContext lbl_8015BE40[8]; /* saved heap contexts */
-HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
-HeapDesc *lbl_801A6744;
-int lbl_801A6740;
-void *lbl_801A673C;
-void *lbl_801A6738;
-int lbl_801A6734;
-int lbl_801A6730;
+HeapContext HeapContexts[8]; /* saved heap contexts */
+HeapContext DisplacedHeapContext;    /* the state a context switch displaced */
+HeapDesc *HeapArray;
+int NumHeaps;
+void *ArenaStart;
+void *ArenaEnd;
+int sub_heap_active;
+int HeapContextIndex;
 
 #define CurrHeap __OSCurrHeap
-#define HeapArray lbl_801A6744
-#define NumHeaps lbl_801A6740
-#define ArenaStart lbl_801A673C
-#define ArenaEnd lbl_801A6738
 
-void *fn_80009830(int heap, u32 size, const char *file, int line);
-void fn_80009AA8(int heap, void *ptr, const char *file, int line);
-long fn_80009CD4(void *ptr, u32 size, const char *file, int line);
-void fn_80009468(void *arena);
-void fn_8000951C(int heap);
-void fn_800095A4(void);
-int fn_80008FB0(void *start, void *end);
+void *OSAllocFromHeapFileLine(int heap, u32 size, const char *file, int line);
+void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line);
+long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
+void OSInitHeapContexts(void *arena);
+void OSEnterHeapContext(int heap);
+void OSLeaveHeapContext(void);
+int __OSCreateHeap(void *start, void *end);
 
 void *OSAllocFromHeap(int heap, u32 size) {
-    return fn_80009830(heap, size, "", 0);
+    return OSAllocFromHeapFileLine(heap, size, "", 0);
 }
 
 void OSFreeToHeap(int heap, void *ptr) {
-    fn_80009AA8(heap, ptr, "", 0);
+    OSFreeToHeapFileLine(heap, ptr, "", 0);
 }
 
 int OSSetCurrentHeap(int heap) {
     int prev;
 
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     prev = CurrHeap;
     CurrHeap = heap;
-    fn_800095A4();
+    OSLeaveHeapContext();
     return prev;
 }
 
@@ -95,26 +91,26 @@ void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps) {
     CurrHeap = -1;
     start = (void *)(((uintptr_t)end + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
     ArenaStart = start;
-    fn_80009468(end);
+    OSInitHeapContexts(end);
     return start;
 }
 
 int OSCreateHeap(void *start, void *end) {
-    lbl_801A6734 = 0;
-    return fn_80008FB0(start, end);
+    sub_heap_active = 0;
+    return __OSCreateHeap(start, end);
 }
 
-int fn_80008F88(void *start, void *end) {
-    lbl_801A6734 = 1;
-    return fn_80008FB0(start, end);
+int OSCreateSubHeap(void *start, void *end) {
+    sub_heap_active = 1;
+    return __OSCreateHeap(start, end);
 }
 
-int fn_80008FB0(void *start, void *end) {
+int __OSCreateHeap(void *start, void *end) {
     int heap;
     HeapDesc *hd;
     Cell *cell;
 
-    fn_8000951C((int)start);
+    OSEnterHeapContext((int)start);
     start = (void *)(((uintptr_t)start + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
     end = (void *)((uintptr_t)end & ~(ALIGNMENT - 1));
     hd = HeapArray;
@@ -128,26 +124,26 @@ int fn_80008FB0(void *start, void *end) {
             cell->size = hd->size;
             hd->free = cell;
             hd->allocated = NULL;
-            fn_800095A4();
+            OSLeaveHeapContext();
             return heap;
         }
         hd++;
         heap++;
     }
-    fn_800095A4();
+    OSLeaveHeapContext();
     return -1;
 }
 
 void OSDestroyHeap(int heap) {
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     HeapArray[heap].size = -1;
-    fn_800095A4();
+    OSLeaveHeapContext();
 }
 
 #define CHECK(line, condition)                                          \
     if (!(condition)) {                                                 \
         OSReport("OSCheckHeap: Failed " #condition " in %d", line);     \
-        fn_800095A4();                                                  \
+        OSLeaveHeapContext();                                                  \
         return -1;                                                      \
     }
 
@@ -159,7 +155,7 @@ long OSCheckHeap(int heap) {
     long free = 0;
     long total;
 
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     CHECK(0x350, HeapArray);
     CHECK(0x351, 0 <= heap && heap < NumHeaps);
 
@@ -197,68 +193,68 @@ long OSCheckHeap(int heap) {
     total = ftotal + atotal;
     CHECK(0x37C, total == hd->size);
 
-    fn_800095A4();
+    OSLeaveHeapContext();
     return free;
 }
 
-void fn_80009468(void *arena) {
+void OSInitHeapContexts(void *arena) {
     HeapContext *context;
     int i;
 
-    for (i = 0, context = lbl_8015BE40; i < 8; i++, context++) {
+    for (i = 0, context = HeapContexts; i < 8; i++, context++) {
         context->currHeap = -1;
         context->heapArray = NULL;
         context->numHeaps = 0;
         context->arenaStart = NULL;
         context->arenaEnd = NULL;
     }
-    lbl_801A6730 = -1;
+    HeapContextIndex = -1;
 }
 
-void fn_8000951C(int heap) {
-    if (lbl_801A6730 != -1) {
-        lbl_8015BEE0.currHeap = CurrHeap;
-        lbl_8015BEE0.heapArray = HeapArray;
-        lbl_8015BEE0.numHeaps = NumHeaps;
-        lbl_8015BEE0.arenaStart = ArenaStart;
-        lbl_8015BEE0.arenaEnd = ArenaEnd;
-        CurrHeap = lbl_8015BE40[lbl_801A6730].currHeap;
-        HeapArray = lbl_8015BE40[lbl_801A6730].heapArray;
-        NumHeaps = lbl_8015BE40[lbl_801A6730].numHeaps;
-        ArenaStart = lbl_8015BE40[lbl_801A6730].arenaStart;
-        ArenaEnd = lbl_8015BE40[lbl_801A6730].arenaEnd;
+void OSEnterHeapContext(int heap) {
+    if (HeapContextIndex != -1) {
+        DisplacedHeapContext.currHeap = CurrHeap;
+        DisplacedHeapContext.heapArray = HeapArray;
+        DisplacedHeapContext.numHeaps = NumHeaps;
+        DisplacedHeapContext.arenaStart = ArenaStart;
+        DisplacedHeapContext.arenaEnd = ArenaEnd;
+        CurrHeap = HeapContexts[HeapContextIndex].currHeap;
+        HeapArray = HeapContexts[HeapContextIndex].heapArray;
+        NumHeaps = HeapContexts[HeapContextIndex].numHeaps;
+        ArenaStart = HeapContexts[HeapContextIndex].arenaStart;
+        ArenaEnd = HeapContexts[HeapContextIndex].arenaEnd;
     }
 }
 
-void fn_800095A4(void) {
-    if (lbl_801A6730 != -1) {
-        lbl_8015BE40[lbl_801A6730].currHeap = CurrHeap;
-        lbl_8015BE40[lbl_801A6730].heapArray = HeapArray;
-        lbl_8015BE40[lbl_801A6730].numHeaps = NumHeaps;
-        lbl_8015BE40[lbl_801A6730].arenaStart = ArenaStart;
-        lbl_8015BE40[lbl_801A6730].arenaEnd = ArenaEnd;
-        CurrHeap = lbl_8015BEE0.currHeap;
-        HeapArray = lbl_8015BEE0.heapArray;
-        NumHeaps = lbl_8015BEE0.numHeaps;
-        ArenaStart = lbl_8015BEE0.arenaStart;
-        ArenaEnd = lbl_8015BEE0.arenaEnd;
+void OSLeaveHeapContext(void) {
+    if (HeapContextIndex != -1) {
+        HeapContexts[HeapContextIndex].currHeap = CurrHeap;
+        HeapContexts[HeapContextIndex].heapArray = HeapArray;
+        HeapContexts[HeapContextIndex].numHeaps = NumHeaps;
+        HeapContexts[HeapContextIndex].arenaStart = ArenaStart;
+        HeapContexts[HeapContextIndex].arenaEnd = ArenaEnd;
+        CurrHeap = DisplacedHeapContext.currHeap;
+        HeapArray = DisplacedHeapContext.heapArray;
+        NumHeaps = DisplacedHeapContext.numHeaps;
+        ArenaStart = DisplacedHeapContext.arenaStart;
+        ArenaEnd = DisplacedHeapContext.arenaEnd;
     }
 }
 
-HeapDesc *fn_8000961C(int heap) {
+HeapDesc *OSGetHeapDesc(int heap) {
     HeapDesc *hd;
 
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     if (heap < 0 || heap >= NumHeaps) {
-        fn_800095A4();
+        OSLeaveHeapContext();
         return NULL;
     }
     hd = &HeapArray[heap];
     if (hd->size < 0) {
-        fn_800095A4();
+        OSLeaveHeapContext();
         return NULL;
     }
-    fn_800095A4();
+    OSLeaveHeapContext();
     return hd;
 }
 
@@ -319,14 +315,14 @@ static inline Cell *DLInsert(Cell *list, Cell *cell) {
     return cell;
 }
 
-void *fn_80009830(int heap, u32 size, const char *file, int line) {
+void *OSAllocFromHeapFileLine(int heap, u32 size, const char *file, int line) {
     HeapDesc *hd;
     Cell *cell;
     Cell *newCell;
     long allocSize;
     long leftoverSize;
 
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     hd = &HeapArray[heap];
     allocSize = size + HEADERSIZE + ALIGNMENT - 1;
     allocSize &= ~(ALIGNMENT - 1);
@@ -336,7 +332,7 @@ void *fn_80009830(int heap, u32 size, const char *file, int line) {
         }
     }
     if (cell == NULL) {
-        fn_800095A4();
+        OSLeaveHeapContext();
         return NULL;
     }
     leftoverSize = cell->size - allocSize;
@@ -358,24 +354,24 @@ void *fn_80009830(int heap, u32 size, const char *file, int line) {
         }
     }
     hd->allocated = DLAddFront(hd->allocated, cell);
-    fn_800095A4();
+    OSLeaveHeapContext();
     return (u8 *)cell + HEADERSIZE;
 }
 
-void fn_80009AA8(int heap, void *ptr, const char *file, int line) {
+void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line) {
     HeapDesc *hd;
     Cell *cell;
 
-    fn_8000951C(heap);
+    OSEnterHeapContext(heap);
     cell = (Cell *)((u8 *)ptr - HEADERSIZE);
     hd = &HeapArray[heap];
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free = DLInsert(hd->free, cell);
-    fn_800095A4();
+    OSLeaveHeapContext();
 }
 
-long fn_80009CAC(void *ptr, u32 size) {
-    return fn_80009CD4(ptr, size, "", 0);
+long OSResizeAlloc(void *ptr, u32 size) {
+    return OSResizeAllocFileLine(ptr, size, "", 0);
 }
 
 static inline u32 find_block(u32 link, uintptr_t address) {
@@ -386,117 +382,117 @@ static inline u32 find_block(u32 link, uintptr_t address) {
     return 0;
 }
 
-long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line) {
-    uintptr_t arg0 = (uintptr_t)ptr;
-    u32 v0;
-    u32 v7, v11, v14, v16, v13, v15, v20, v21, v23, v24, v28, v29, v30, v31;
-    uintptr_t v19, v17, v9, v18, v25, v26, v12, v8, v27, v22, v10;
-    v0 = CurrHeap;
-    fn_8000951C(0);
-    v7 = v0 * 12;
-    v8 = arg0 - 32;
-    v9 = *(u32 *)(v8 + 8);
-    v12 = (u32)lbl_801A6744 + v7;
-    v10 = v8 + v9;
-    v11 = find_block(*(u32 *)(v12 + 4), v10);
-    if (!v11 && v9 <= arg1 + 64) return 0;
-    v13 = *(u32 *)(v8 + 4);
-    v14 = *(u32 *)(v12 + 8);
-    if (v13 != 0) {
-        *(u32 *)v13 = *(u32 *)v8;
+long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line) {
+    uintptr_t address = (uintptr_t)ptr;
+    u32 heap;
+    u32 hdOffset, adjacentFree, allocHead, newAllocHead, allocNext, allocPrev, oldFreeHead, mergedNext, blockSize, mergedSize, restNext, restPrev, allocatedHead;
+    uintptr_t freePrev, freeHead, cellSize, freeNext, newSize, rest, hd, cell, leftoverSize, blockEnd, cellEnd;
+    heap = CurrHeap;
+    OSEnterHeapContext(0);
+    hdOffset = heap * 12;
+    cell = address - 32;
+    cellSize = *(u32 *)(cell + 8);
+    hd = (u32)HeapArray + hdOffset;
+    cellEnd = cell + cellSize;
+    adjacentFree = find_block(*(u32 *)(hd + 4), cellEnd);
+    if (!adjacentFree && cellSize <= size + 64) return 0;
+    allocNext = *(u32 *)(cell + 4);
+    allocHead = *(u32 *)(hd + 8);
+    if (allocNext != 0) {
+        *(u32 *)allocNext = *(u32 *)cell;
     }
-    v15 = *(u32 *)v8;
-    v16 = v14;
-    if (v15 == 0) {
-        v16 = *(u32 *)(v8 + 4);
+    allocPrev = *(u32 *)cell;
+    newAllocHead = allocHead;
+    if (allocPrev == 0) {
+        newAllocHead = *(u32 *)(cell + 4);
     } else {
-        *(u32 *)(v15 + 4) = *(u32 *)(v8 + 4);
+        *(u32 *)(allocPrev + 4) = *(u32 *)(cell + 4);
     }
-    *(u32 *)(v12 + 8) = v16;
-    v17 = *(u32 *)(v12 + 4);
-    v18 = v17;
-    v19 = 0;
-    while (v18 != 0) {
-        if (v8 <= v18) break;
-        v19 = v18;
-        v18 = *(u32 *)(v18 + 4);
+    *(u32 *)(hd + 8) = newAllocHead;
+    freeHead = *(u32 *)(hd + 4);
+    freeNext = freeHead;
+    freePrev = 0;
+    while (freeNext != 0) {
+        if (cell <= freeNext) break;
+        freePrev = freeNext;
+        freeNext = *(u32 *)(freeNext + 4);
     }
-    v20 = v17;
-    *(u32 *)(v8 + 4) = v18;
-    *(u32 *)v8 = v19;
-    v21 = v18;
-    if (v18 != 0) {
-        *(u32 *)v21 = v8;
-        v24 = *(u32 *)(v8 + 8);
-        v22 = v8 + v24;
-        if (v22 == v21) {
-            *(u32 *)(v8 + 8) = v24 + *(u32 *)(v21 + 8);
-            v21 = *(u32 *)(v21 + 4);
-            *(u32 *)(v8 + 4) = v21;
-            if (v21 != 0) *(u32 *)v21 = v8;
+    oldFreeHead = freeHead;
+    *(u32 *)(cell + 4) = freeNext;
+    *(u32 *)cell = freePrev;
+    mergedNext = freeNext;
+    if (freeNext != 0) {
+        *(u32 *)mergedNext = cell;
+        blockSize = *(u32 *)(cell + 8);
+        blockEnd = cell + blockSize;
+        if (blockEnd == mergedNext) {
+            *(u32 *)(cell + 8) = blockSize + *(u32 *)(mergedNext + 8);
+            mergedNext = *(u32 *)(mergedNext + 4);
+            *(u32 *)(cell + 4) = mergedNext;
+            if (mergedNext != 0) *(u32 *)mergedNext = cell;
         }
     }
-    v17 = v20;
-    if (v19 != 0) {
-        *(u32 *)(v19 + 4) = v8;
-        v24 = *(u32 *)(v19 + 8);
-        v22 = v19 + v24;
-        if (v22 == v8) {
-            *(u32 *)(v19 + 8) = v24 + *(u32 *)(v8 + 8);
-            *(u32 *)(v19 + 4) = v21;
-            if (v21 != 0) *(u32 *)v21 = v19;
+    freeHead = oldFreeHead;
+    if (freePrev != 0) {
+        *(u32 *)(freePrev + 4) = cell;
+        blockSize = *(u32 *)(freePrev + 8);
+        blockEnd = freePrev + blockSize;
+        if (blockEnd == cell) {
+            *(u32 *)(freePrev + 8) = blockSize + *(u32 *)(cell + 8);
+            *(u32 *)(freePrev + 4) = mergedNext;
+            if (mergedNext != 0) *(u32 *)mergedNext = freePrev;
         }
     } else {
-        v17 = v8;
+        freeHead = cell;
     }
-    *(u32 *)(v12 + 4) = v17;
-    v25 = (arg1 + 63) & ~31;
-    v26 = v8 + v25;
-    v27 = v9 - v25;
-    v28 = *(u32 *)(v8 + 8);
-    *(u32 *)(v8 + 8) = v25;
-    *(u32 *)(v26 + 8) = v28 - v25;
-    *(u32 *)v26 = *(u32 *)v8;
-    *(u32 *)(v26 + 4) = *(u32 *)(v8 + 4);
-    v29 = *(u32 *)(v26 + 4);
-    if (v29 != 0) *(u32 *)v29 = v26;
-    v30 = *(u32 *)v26;
-    if (v30 != 0) *(u32 *)(v30 + 4) = v26;
-    else *(u32 *)(v12 + 4) = v26;
-    v31 = *(u32 *)(v12 + 8);
-    *(u32 *)(v8 + 4) = v31;
-    *(u32 *)v8 = 0;
-    if (v31 != 0) *(u32 *)v31 = v8;
-    *(u32 *)(v12 + 8) = v8;
-    if (lbl_801A6730 != -1) {
-        lbl_8015BE40[lbl_801A6730].currHeap = __OSCurrHeap;
-        lbl_8015BE40[lbl_801A6730].heapArray = lbl_801A6744;
-        lbl_8015BE40[lbl_801A6730].numHeaps = lbl_801A6740;
-        lbl_8015BE40[lbl_801A6730].arenaStart = (void *)lbl_801A673C;
-        lbl_8015BE40[lbl_801A6730].arenaEnd = (void *)lbl_801A6738;
-        __OSCurrHeap = lbl_8015BEE0.currHeap;
-        lbl_801A6744 = lbl_8015BEE0.heapArray;
-        lbl_801A6740 = lbl_8015BEE0.numHeaps;
-        lbl_801A673C = lbl_8015BEE0.arenaStart;
-        lbl_801A6738 = lbl_8015BEE0.arenaEnd;
+    *(u32 *)(hd + 4) = freeHead;
+    newSize = (size + 63) & ~31;
+    rest = cell + newSize;
+    leftoverSize = cellSize - newSize;
+    mergedSize = *(u32 *)(cell + 8);
+    *(u32 *)(cell + 8) = newSize;
+    *(u32 *)(rest + 8) = mergedSize - newSize;
+    *(u32 *)rest = *(u32 *)cell;
+    *(u32 *)(rest + 4) = *(u32 *)(cell + 4);
+    restNext = *(u32 *)(rest + 4);
+    if (restNext != 0) *(u32 *)restNext = rest;
+    restPrev = *(u32 *)rest;
+    if (restPrev != 0) *(u32 *)(restPrev + 4) = rest;
+    else *(u32 *)(hd + 4) = rest;
+    allocatedHead = *(u32 *)(hd + 8);
+    *(u32 *)(cell + 4) = allocatedHead;
+    *(u32 *)cell = 0;
+    if (allocatedHead != 0) *(u32 *)allocatedHead = cell;
+    *(u32 *)(hd + 8) = cell;
+    if (HeapContextIndex != -1) {
+        HeapContexts[HeapContextIndex].currHeap = __OSCurrHeap;
+        HeapContexts[HeapContextIndex].heapArray = HeapArray;
+        HeapContexts[HeapContextIndex].numHeaps = NumHeaps;
+        HeapContexts[HeapContextIndex].arenaStart = (void *)ArenaStart;
+        HeapContexts[HeapContextIndex].arenaEnd = (void *)ArenaEnd;
+        __OSCurrHeap = DisplacedHeapContext.currHeap;
+        HeapArray = DisplacedHeapContext.heapArray;
+        NumHeaps = DisplacedHeapContext.numHeaps;
+        ArenaStart = DisplacedHeapContext.arenaStart;
+        ArenaEnd = DisplacedHeapContext.arenaEnd;
     }
-    return -v27;
+    return -leftoverSize;
 }
 
 
-long fn_80009FA4(int heap) {
+long OSGetHeapSize(int heap) {
     return HeapArray[heap].size;
 }
 
-long fn_80009FB4(void *ptr) {
+long OSGetAllocCellSize(void *ptr) {
     return ((Cell *)((u8 *)ptr - HEADERSIZE))->size;
 }
 
 /* Messages of functions the linker removed (OSDumpHeap and an allocation check). */
-char lbl_80122518[] = "\nOSDumpHeap(%d):\n";
-char lbl_8012252C[] = "--------Inactive\n";
-char lbl_80122540[] = "addr\tsize\t\tend\tprev\tnext\n";
-char lbl_8012255C[] = "--------Allocated\n";
-char lbl_80122570[] = "%x\t%d\t%x\t%x\t%x\n";
-char lbl_80122580[] = "--------Free\n";
-char lbl_80122590[] = "Not allocate heap block.";
+char os_heap_str_dump_heap_header[] = "\nOSDumpHeap(%d):\n";
+char os_heap_str_inactive[] = "--------Inactive\n";
+char os_heap_str_column_header[] = "addr\tsize\t\tend\tprev\tnext\n";
+char os_heap_str_allocated[] = "--------Allocated\n";
+char os_heap_str_cell_format[] = "%x\t%d\t%x\t%x\t%x\n";
+char os_heap_str_free[] = "--------Free\n";
+char os_heap_str_not_allocate_block[] = "Not allocate heap block.";

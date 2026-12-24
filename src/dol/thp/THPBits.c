@@ -2,8 +2,8 @@
 #include "thp_decoder.h"
 
 /* Reads one bit of the THP entropy-coded stream and, when a fresh byte is needed, steps over 0xFF marker bytes.
- * Written as an assembly function like the leaf kernels fn_8003BCE4 and fn_8003BD78 and the inline passes of
- * fn_8003AB08 in THPDec.c. Evidence, from the retail object: the loop is entered by a jump into its middle
+ * Written as an assembly function like the leaf kernels JpegDecConvTileRow422ToRGBA8 and JpegDecConvTileRow444ToRGBA8 and the inline passes of
+ * JpegDecDecodeMcuRowLinear in THPDec.c. Evidence, from the retail object: the loop is entered by a jump into its middle
  * (`beq marker` lands between the cursor step and the test), the cursor steps by -1, +3 and +2 around fixed
  * lbz 1(r4) / lbz 2(r4) offsets that MWCC's copy and constant propagation would fold into the loads and stores, and
  * the compare with 255 follows the step exactly as written. MWCC 1.2.5n does not compile the same shape from C at
@@ -12,7 +12,7 @@
  * source for this routine was consulted. Replaces the previous C body with `#pragma opt_propagation off` and
  * `#pragma peephole off`, which only steered the compiler. */
 #ifdef __MWERKS__
-asm u32 fn_8003D42C(register THPDecoder *decoder) {
+asm u32 JpegDecReadBit(register THPDecoder *decoder) {
     nofralloc
     lwz r4, THPDecoder.bitPos(r3)
     cmpwi r4, 33
@@ -58,7 +58,7 @@ done:
     blr
 }
 #else
-u32 fn_8003D42C(THPDecoder *decoder) {
+u32 JpegDecReadBit(THPDecoder *decoder) {
     u32 bitPos = decoder->bitPos;
     u32 byte;
     if (bitPos == 33) {

@@ -5,7 +5,7 @@
 
 /* The mathutil block (MathutilData, 0x1C0 bytes LCAlloc'd by avsystem.c), as C code reaches it: through this
    pointer (SMB1's `mathutilData` variable). Matrix A, the current matrix every mathutil call works on, is
-   lbl_801A6D00->mtxA; the inline kernels in mathutil_mtxA_*.h address the same block at LC_BASE. */
-extern MathutilData *lbl_801A6D00;
+   av_system_mathutil_data->mtxA; the inline kernels in mathutil_mtxA_*.h address the same block at LC_BASE. */
+extern MathutilData *av_system_mathutil_data;
 
 #endif

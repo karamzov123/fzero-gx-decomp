@@ -8,59 +8,59 @@ typedef struct DivResult {
 } DivResult;
 
 /* Active VLC table pointers (.bss 0x68F0..0x6948; reversed by -inline deferred) */
-s16 *lbl_12_bss_6944; /* mpvvlc_mbai_i_0 */
-s16 *lbl_12_bss_6940; /* mpvvlc_mbai_i_1 */
-s16 *lbl_12_bss_693C; /* mpvvlc_mbai_p_0 */
-s16 *lbl_12_bss_6938; /* mpvvlc_mbai_p_1 */
-s16 *lbl_12_bss_6934; /* mpvvlc_mbai_b_0 */
-s16 *lbl_12_bss_6930; /* mpvvlc_mbai_b_1 */
-s16 *lbl_12_bss_692C; /* mpvvlc_p_mbtype */
-s16 *lbl_12_bss_6928; /* mpvvlc_b_mbtype */
-s16 *lbl_12_bss_6924; /* mpvvlc_motion_0 */
-s16 *lbl_12_bss_6920; /* mpvvlc_motion_1 */
-s16 *lbl_12_bss_691C; /* mpvvlc_cbp */
-s8 *lbl_12_bss_6918;  /* mpvvlc_y_dcsiz */
-s8 *lbl_12_bss_6914;  /* mpvvlc_c_dcsiz */
-s8 *lbl_12_bss_6910;  /* mpvvlc2_y_dcsiz */
-s8 *lbl_12_bss_690C;  /* mpvvlc2_c_dcsiz */
-const s16 *lbl_12_bss_6908; /* mpvvlc_run_level_0c */
-const s16 *lbl_12_bss_6904; /* mpvvlc_run_level_0b */
-const s16 *lbl_12_bss_6900; /* mpvvlc_run_level_0a */
-const s16 *lbl_12_bss_68FC; /* mpvvlc_run_level_1 */
-const s16 *lbl_12_bss_68F8; /* mpvvlc_run_level_2 */
-const s16 *lbl_12_bss_68F4; /* mpvvlc_run_level_4 */
-const u32 *lbl_12_bss_68F0; /* mpvvlc_run_level_8 */
+s16 *mpvvlc_mbai_i_0; /* mpvvlc_mbai_i_0 */
+s16 *mpvvlc_mbai_i_1; /* mpvvlc_mbai_i_1 */
+s16 *mpvvlc_mbai_p_0; /* mpvvlc_mbai_p_0 */
+s16 *mpvvlc_mbai_p_1; /* mpvvlc_mbai_p_1 */
+s16 *mpvvlc_mbai_b_0; /* mpvvlc_mbai_b_0 */
+s16 *mpvvlc_mbai_b_1; /* mpvvlc_mbai_b_1 */
+s16 *mpvvlc_p_mbtype; /* mpvvlc_p_mbtype */
+s16 *mpvvlc_b_mbtype; /* mpvvlc_b_mbtype */
+s16 *mpvvlc_motion_0; /* mpvvlc_motion_0 */
+s16 *mpvvlc_motion_1; /* mpvvlc_motion_1 */
+s16 *mpvvlc_cbp; /* mpvvlc_cbp */
+s8 *mpvvlc_y_dcsiz;  /* mpvvlc_y_dcsiz */
+s8 *mpvvlc_c_dcsiz;  /* mpvvlc_c_dcsiz */
+s8 *mpvvlc2_y_dcsiz;  /* mpvvlc2_y_dcsiz */
+s8 *mpvvlc2_c_dcsiz;  /* mpvvlc2_c_dcsiz */
+const s16 *mpvvlc_run_level_0c; /* mpvvlc_run_level_0c */
+const s16 *mpvvlc_run_level_0b; /* mpvvlc_run_level_0b */
+const s16 *mpvvlc_run_level_0a; /* mpvvlc_run_level_0a */
+const s16 *mpvvlc_run_level_1; /* mpvvlc_run_level_1 */
+const s16 *mpvvlc_run_level_2; /* mpvvlc_run_level_2 */
+const s16 *mpvvlc_run_level_4; /* mpvvlc_run_level_4 */
+const u32 *mpvvlc_run_level_8; /* mpvvlc_run_level_8 */
 
 /* Backing VLC tables (.bss 0x52F0..0x68F0; reversed by -inline deferred) */
-s16 lbl_12_bss_66F0[0x100];               /* mpvvlt_mbai_i_0 */
-s16 lbl_12_bss_6670[0x40];                /* mpvvlt_mbai_i_1 */
-s16 lbl_12_bss_6570[0x80];                /* mpvvlt_mbai_p_0 */
-s16 lbl_12_bss_6530[0x20];                /* mpvvlt_mbai_p_1 */
-s16 lbl_12_bss_6430[0x80];                /* mpvvlt_mbai_b_0 */
-s16 lbl_12_bss_63F0[0x20];                /* mpvvlt_mbai_b_1 */
-u16 lbl_12_bss_63B0[0x20];                /* mpvvlt_p_mbtype */
-signed short lbl_12_bss_6330[0x40];       /* mpvvlt_b_mbtype */
-s16 lbl_12_bss_6230[0x80];                /* mpvvlt_motion_0 */
-s16 lbl_12_bss_61F0[0x20];                /* mpvvlt_motion_1 */
+s16 mpvvlt_mbai_i_0[0x100];               /* mpvvlt_mbai_i_0 */
+s16 mpvvlt_mbai_i_1[0x40];                /* mpvvlt_mbai_i_1 */
+s16 mpvvlt_mbai_p_0[0x80];                /* mpvvlt_mbai_p_0 */
+s16 mpvvlt_mbai_p_1[0x20];                /* mpvvlt_mbai_p_1 */
+s16 mpvvlt_mbai_b_0[0x80];                /* mpvvlt_mbai_b_0 */
+s16 mpvvlt_mbai_b_1[0x20];                /* mpvvlt_mbai_b_1 */
+u16 mpvvlt_p_mbtype[0x20];                /* mpvvlt_p_mbtype */
+signed short mpvvlt_b_mbtype[0x40];       /* mpvvlt_b_mbtype */
+s16 mpvvlt_motion_0[0x80];                /* mpvvlt_motion_0 */
+s16 mpvvlt_motion_1[0x20];                /* mpvvlt_motion_1 */
 s16 mpvvlt_cbp[0x200];                    /* .bss 0x5DF0 */
-unsigned char lbl_12_bss_5D70[0x80];      /* mpvvlt_y_dcsiz */
-unsigned char lbl_12_bss_5CF0[0x80];      /* mpvvlt_c_dcsiz */
-unsigned char lbl_12_bss_58F0[0x400];     /* mpvvlt2_y_dcsiz */
-unsigned char lbl_12_bss_54F0[0x400];     /* mpvvlt2_c_dcsiz */
-u32 lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
+unsigned char mpvvlt_y_dcsiz[0x80];      /* mpvvlt_y_dcsiz */
+unsigned char mpvvlt_c_dcsiz[0x80];      /* mpvvlt_c_dcsiz */
+unsigned char mpvvlt2_y_dcsiz[0x400];     /* mpvvlt2_y_dcsiz */
+unsigned char mpvvlt2_c_dcsiz[0x400];     /* mpvvlt2_c_dcsiz */
+u32 mpvvlt_run_level_8[0x80];       /* mpvvlt_run_level_8 */
 
 extern void UTY_MemcpyD(unsigned int *destination, unsigned int *source, unsigned int count);
 extern DivResult div(s32 numer, s32 denom);
-void MPVVLC_InitCoeffTblA(void);
-void MPVVLC_InitCoeffTblB(void);
-void MPVVLC_InitCoeffTblC(void);
-void MPVVLC_InitScaleTbl(void);
+void mpvvlc_InitMbaiIpic(void);
+void mpvvlc_InitMbaiPpic(void);
+void mpvvlc_InitMbaiBpic(void);
+void mpvvlc_InitMbTypePpic(void);
 void mpvvlc_InitMbTypeBpic(void);
-void MPVVLC_InitRunLevelTbl(void);
-signed short *fn_12_FA5C(signed short *output);
+void mpvvlc_InitMotion(void);
+signed short *mpvvlc_InitCbpSub1(signed short *output);
 signed short *mpvvlc_InitCbpSub2(signed short *output);
-void MPVVLC_InitCbpSub1(void);
-void MPVVLC_InitCbpSub2(void);
+void mpvvlc_InitDcSizY(void);
+void mpvvlc_InitDcSizC(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
 void mpvvlc_InitIntRunLevel(void);
@@ -86,39 +86,39 @@ static inline void mpvvlc_EmitCbp(signed short **output, long count, signed shor
         *(*output)++ = value;
     }
 }
-typedef struct MovieModule {
-    u8 unk_000[0x2a8];
-    void (*callback)(struct MovieModule *);
-    u8 unk_2ac[0x5c];
-    s32 current_frame;
-    u8 unk_30c[0x08];
-    s32 field_314;
-} MovieModule;
+typedef struct MpvContextView {
+    u8 start_to_reconstruct_intra[0x2a8];
+    void (*reconstruct_skipped)(struct MpvContextView *);
+    u8 reconstruct_backward_to_motion[0x5c];
+    s32 macroblock_index;
+    u8 last_macroblock_index_and_type[0x08];
+    s32 cbp_mask;
+} MpvContextView;
 
-void MPVVLC_SetEndFrame(MovieModule *movie, s32 frame) {
-    s32 end_frame;
-    s32 current_frame;
-    void (*callback)(MovieModule *);
+void MPVVLC_SkipBMacroblocks(MpvContextView *movie, s32 count) {
+    s32 last_macroblock;
+    s32 macroblock;
+    void (*callback)(MpvContextView *);
 
-    end_frame = movie->current_frame;
-    movie->field_314 = 0;
-    current_frame = end_frame - frame + 1;
-    callback = movie->callback;
-    while (current_frame < end_frame) {
-        movie->current_frame = current_frame;
+    last_macroblock = movie->macroblock_index;
+    movie->cbp_mask = 0;
+    macroblock = last_macroblock - count + 1;
+    callback = movie->reconstruct_skipped;
+    while (macroblock < last_macroblock) {
+        movie->macroblock_index = macroblock;
         callback(movie);
-        current_frame += 1;
+        macroblock += 1;
     }
-    movie->current_frame = end_frame;
+    movie->macroblock_index = last_macroblock;
 }
-struct fn_12_7870_Arg2 {
-    u32 unk_0;
-    s32 unk_4;
+struct MacroblockOffsetPair {
+    u32 chroma;
+    s32 luma;
 };
-struct fn_12_7870_Arg3 {
+struct MacroblockStrides {
     u8 pad_0[0xC];
-    s16 unk_C;
-    s16 unk_E;
+    s16 chroma_stride;
+    s16 luma_stride;
 };
 
 /* The block position of a macroblock. */
@@ -128,12 +128,12 @@ typedef struct MacroblockPos {
 } MacroblockPos;
 
 typedef struct MacroblockTable {
-    u8 unk_0000[0x1344];
+    u8 context_before_positions[0x1344];
     MacroblockPos positions[1];
 } MacroblockTable;
 
 /* Gives the offset of a macroblock in a chroma plane (8 lines) and in the luma plane (16 lines). */
-void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct fn_12_7870_Arg2 *offset, struct fn_12_7870_Arg3 *stride) {
+void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct MacroblockOffsetPair *offset, struct MacroblockStrides *stride) {
     MacroblockPos *position;
     s16 column;
     s32 chroma_line;
@@ -143,35 +143,35 @@ void MPVVLC_GetMacroblockOffset(MacroblockTable *movie, s32 index, struct fn_12_
 
     position = &movie->positions[index];
     column = position->column;
-    chroma_stride = stride->unk_C;
-    luma_stride = stride->unk_E;
+    chroma_stride = stride->chroma_stride;
+    luma_stride = stride->luma_stride;
     chroma_line = position->row * 8;
     luma_line = chroma_line * 2;
-    offset->unk_0 = chroma_line * chroma_stride + column * 8;
-    offset->unk_4 = luma_line * luma_stride + column * 16;
+    offset->chroma = chroma_line * chroma_stride + column * 8;
+    offset->luma = luma_line * luma_stride + column * 16;
 }
-typedef struct MovieContext {
-    u8 unk_000[0x1d8];
-    u32 unk_1d8;
-} MovieContext;
+typedef struct MpvRowView {
+    u8 start_to_picture_height[0x1d8];
+    u32 macroblocks_per_row;
+} MpvRowView;
 
-typedef struct MovieDimensions {
-    u8 unk_00[0x0c];
-    s16 width;
-    s16 height;
-} MovieDimensions;
+typedef struct MovieStrides {
+    u8 planes[0x0c];
+    s16 chroma_stride;
+    s16 luma_stride;
+} MovieStrides;
 
-void MPVVLC_IndexToCoord(MovieContext *movie, u32 value, u32 *out, const MovieDimensions *dimensions) {
-    DivResult d = div(value, movie->unk_1d8);
-    s32 width = dimensions->width;
-    s32 height = dimensions->height;
+void MPVVLC_CalcMacroblockOffset(MpvRowView *movie, u32 index, u32 *out, const MovieStrides *strides) {
+    DivResult d = div(index, movie->macroblocks_per_row);
+    s32 chroma_stride = strides->chroma_stride;
+    s32 luma_stride = strides->luma_stride;
 
-    out[0] = (d.quot << 3) * width + (d.rem << 3);
-    out[1] = (d.quot << 4) * height + (d.rem << 4);
+    out[0] = (d.quot << 3) * chroma_stride + (d.rem << 3);
+    out[1] = (d.quot << 4) * luma_stride + (d.rem << 4);
 }
 #define MPVVLC_VLC_AREA_SIZE 0x5B0
 
-/* MPVVLC_IsVlcSizErr: tests the size of the tables that fn_12_10D68 copies to the work area. */
+/* MPVVLC_IsVlcSizErr: tests the size of the tables that MPVVLC_InitTables copies to the work area. */
 s32 MPVVLC_IsVlcSizErr(void) {
     s32 size = MPVVLC_VLC_AREA_SIZE;
 
@@ -204,101 +204,101 @@ static const s16 mpvvlt_run_level_4[8] = {
 };
 
 static inline void mpvvlc_InitCbp(void) {
-    s16 *p = fn_12_FA5C(mpvvlt_cbp);
+    s16 *p = mpvvlc_InitCbpSub1(mpvvlt_cbp);
     mpvvlc_InitCbpSub2(p);
 }
 
 void MPVVLC_InitTables(u8 *vlc) {
-    MPVVLC_InitCoeffTblA();
-    MPVVLC_InitCoeffTblB();
-    MPVVLC_InitCoeffTblC();
-    MPVVLC_InitScaleTbl();
+    mpvvlc_InitMbaiIpic();
+    mpvvlc_InitMbaiPpic();
+    mpvvlc_InitMbaiBpic();
+    mpvvlc_InitMbTypePpic();
     mpvvlc_InitMbTypeBpic();
-    MPVVLC_InitRunLevelTbl();
+    mpvvlc_InitMotion();
     mpvvlc_InitCbp();
-    MPVVLC_InitCbpSub1();
-    MPVVLC_InitCbpSub2();
+    mpvvlc_InitDcSizY();
+    mpvvlc_InitDcSizC();
     mpvvlc2_InitDcSizY();
     mpvvlc2_InitDcSizC();
     mpvvlc_InitIntRunLevel();
 
-    lbl_12_bss_6944 = lbl_12_bss_66F0;
-    lbl_12_bss_6940 = lbl_12_bss_6670;
-    lbl_12_bss_693C = lbl_12_bss_6570;
-    lbl_12_bss_6938 = lbl_12_bss_6530;
-    lbl_12_bss_6934 = lbl_12_bss_6430;
-    lbl_12_bss_6930 = lbl_12_bss_63F0;
-    lbl_12_bss_692C = (s16 *)lbl_12_bss_63B0;
-    lbl_12_bss_6928 = lbl_12_bss_6330;
-    lbl_12_bss_6924 = lbl_12_bss_6230;
-    lbl_12_bss_6920 = lbl_12_bss_61F0;
-    lbl_12_bss_691C = mpvvlt_cbp;
-    lbl_12_bss_6918 = (s8 *)lbl_12_bss_5D70;
-    lbl_12_bss_6914 = (s8 *)lbl_12_bss_5CF0;
-    lbl_12_bss_6910 = (s8 *)lbl_12_bss_58F0;
-    lbl_12_bss_690C = (s8 *)lbl_12_bss_54F0;
-    lbl_12_bss_6908 = mpvvlt_run_level_0c;
-    lbl_12_bss_6904 = mpvvlt_run_level_0b;
-    lbl_12_bss_6900 = mpvvlt_run_level_0a;
-    lbl_12_bss_68FC = mpvvlt_run_level_1;
-    lbl_12_bss_68F8 = mpvvlt_run_level_2;
-    lbl_12_bss_68F4 = mpvvlt_run_level_4;
-    lbl_12_bss_68F0 = lbl_12_bss_52F0;
+    mpvvlc_mbai_i_0 = mpvvlt_mbai_i_0;
+    mpvvlc_mbai_i_1 = mpvvlt_mbai_i_1;
+    mpvvlc_mbai_p_0 = mpvvlt_mbai_p_0;
+    mpvvlc_mbai_p_1 = mpvvlt_mbai_p_1;
+    mpvvlc_mbai_b_0 = mpvvlt_mbai_b_0;
+    mpvvlc_mbai_b_1 = mpvvlt_mbai_b_1;
+    mpvvlc_p_mbtype = (s16 *)mpvvlt_p_mbtype;
+    mpvvlc_b_mbtype = mpvvlt_b_mbtype;
+    mpvvlc_motion_0 = mpvvlt_motion_0;
+    mpvvlc_motion_1 = mpvvlt_motion_1;
+    mpvvlc_cbp = mpvvlt_cbp;
+    mpvvlc_y_dcsiz = (s8 *)mpvvlt_y_dcsiz;
+    mpvvlc_c_dcsiz = (s8 *)mpvvlt_c_dcsiz;
+    mpvvlc2_y_dcsiz = (s8 *)mpvvlt2_y_dcsiz;
+    mpvvlc2_c_dcsiz = (s8 *)mpvvlt2_c_dcsiz;
+    mpvvlc_run_level_0c = mpvvlt_run_level_0c;
+    mpvvlc_run_level_0b = mpvvlt_run_level_0b;
+    mpvvlc_run_level_0a = mpvvlt_run_level_0a;
+    mpvvlc_run_level_1 = mpvvlt_run_level_1;
+    mpvvlc_run_level_2 = mpvvlt_run_level_2;
+    mpvvlc_run_level_4 = mpvvlt_run_level_4;
+    mpvvlc_run_level_8 = mpvvlt_run_level_8;
 
     if (vlc != 0) {
         u8 *p;
         u8 *rl;
 
         p = vlc + MPVVLC_VLC_AREA_SIZE;
-        p -= sizeof(lbl_12_bss_52F0);
-        lbl_12_bss_68F0 = (const u32 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_52F0, sizeof(lbl_12_bss_52F0) / 4);
+        p -= sizeof(mpvvlt_run_level_8);
+        mpvvlc_run_level_8 = (const u32 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_8, sizeof(mpvvlt_run_level_8) / 4);
         p -= sizeof(mpvvlt_run_level_4);
-        lbl_12_bss_68F4 = (const s16 *)p;
+        mpvvlc_run_level_4 = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_4, sizeof(mpvvlt_run_level_4) / 4);
         p -= sizeof(mpvvlt_run_level_2);
-        lbl_12_bss_68F8 = (const s16 *)p;
+        mpvvlc_run_level_2 = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_2, sizeof(mpvvlt_run_level_2) / 4);
         p -= sizeof(mpvvlt_run_level_1);
-        lbl_12_bss_68FC = (const s16 *)p;
+        mpvvlc_run_level_1 = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_1, sizeof(mpvvlt_run_level_1) / 4);
         p -= sizeof(mpvvlt_run_level_0a);
-        lbl_12_bss_6900 = (const s16 *)p;
+        mpvvlc_run_level_0a = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0a, sizeof(mpvvlt_run_level_0a) / 4);
         p -= sizeof(mpvvlt_run_level_0b);
-        lbl_12_bss_6904 = (const s16 *)p;
+        mpvvlc_run_level_0b = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0b, sizeof(mpvvlt_run_level_0b) / 4);
         p -= sizeof(mpvvlt_run_level_0c);
-        lbl_12_bss_6908 = (const s16 *)p;
+        mpvvlc_run_level_0c = (const s16 *)p;
         UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_run_level_0c, sizeof(mpvvlt_run_level_0c) / 4);
         rl = p;
-        p -= sizeof(lbl_12_bss_5D70);
-        lbl_12_bss_6918 = (s8 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_5D70, sizeof(lbl_12_bss_5D70) / 4);
-        p = rl - (sizeof(lbl_12_bss_5D70) + sizeof(lbl_12_bss_5CF0));
-        lbl_12_bss_6914 = (s8 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_5CF0, sizeof(lbl_12_bss_5CF0) / 4);
-        p = rl - (sizeof(lbl_12_bss_5D70) + sizeof(lbl_12_bss_5CF0) + sizeof(lbl_12_bss_6230));
-        lbl_12_bss_6924 = (s16 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_6230, sizeof(lbl_12_bss_6230) / 4);
-        p = rl - (sizeof(lbl_12_bss_5D70) + sizeof(lbl_12_bss_5CF0) + sizeof(lbl_12_bss_6230) +
-                  sizeof(lbl_12_bss_61F0));
-        lbl_12_bss_6920 = (s16 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_61F0, sizeof(lbl_12_bss_61F0) / 4);
-        p = rl - (sizeof(lbl_12_bss_5D70) + sizeof(lbl_12_bss_5CF0) + sizeof(lbl_12_bss_6230) +
-                  sizeof(lbl_12_bss_61F0) + sizeof(lbl_12_bss_63B0));
-        lbl_12_bss_692C = (s16 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_63B0, sizeof(lbl_12_bss_63B0) / 4);
-        p = rl - (sizeof(lbl_12_bss_5D70) + sizeof(lbl_12_bss_5CF0) + sizeof(lbl_12_bss_6230) +
-                  sizeof(lbl_12_bss_61F0) + sizeof(lbl_12_bss_63B0) + sizeof(lbl_12_bss_6330));
-        lbl_12_bss_6928 = (s16 *)p;
-        UTY_MemcpyD((unsigned int *)p, (unsigned int *)lbl_12_bss_6330, sizeof(lbl_12_bss_6330) / 4);
+        p -= sizeof(mpvvlt_y_dcsiz);
+        mpvvlc_y_dcsiz = (s8 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_y_dcsiz, sizeof(mpvvlt_y_dcsiz) / 4);
+        p = rl - (sizeof(mpvvlt_y_dcsiz) + sizeof(mpvvlt_c_dcsiz));
+        mpvvlc_c_dcsiz = (s8 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_c_dcsiz, sizeof(mpvvlt_c_dcsiz) / 4);
+        p = rl - (sizeof(mpvvlt_y_dcsiz) + sizeof(mpvvlt_c_dcsiz) + sizeof(mpvvlt_motion_0));
+        mpvvlc_motion_0 = (s16 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_motion_0, sizeof(mpvvlt_motion_0) / 4);
+        p = rl - (sizeof(mpvvlt_y_dcsiz) + sizeof(mpvvlt_c_dcsiz) + sizeof(mpvvlt_motion_0) +
+                  sizeof(mpvvlt_motion_1));
+        mpvvlc_motion_1 = (s16 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_motion_1, sizeof(mpvvlt_motion_1) / 4);
+        p = rl - (sizeof(mpvvlt_y_dcsiz) + sizeof(mpvvlt_c_dcsiz) + sizeof(mpvvlt_motion_0) +
+                  sizeof(mpvvlt_motion_1) + sizeof(mpvvlt_p_mbtype));
+        mpvvlc_p_mbtype = (s16 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_p_mbtype, sizeof(mpvvlt_p_mbtype) / 4);
+        p = rl - (sizeof(mpvvlt_y_dcsiz) + sizeof(mpvvlt_c_dcsiz) + sizeof(mpvvlt_motion_0) +
+                  sizeof(mpvvlt_motion_1) + sizeof(mpvvlt_p_mbtype) + sizeof(mpvvlt_b_mbtype));
+        mpvvlc_b_mbtype = (s16 *)p;
+        UTY_MemcpyD((unsigned int *)p, (unsigned int *)mpvvlt_b_mbtype, sizeof(mpvvlt_b_mbtype) / 4);
     }
 }
-void MPVVLC_InitCoeffTblA(void) {
+void mpvvlc_InitMbaiIpic(void) {
     s16 *p;
     s32 i;
-    p = lbl_12_bss_66F0;
+    p = mpvvlt_mbai_i_0;
     for (i = 0; i < 16; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     for (i = 0; i < 2; i++)
@@ -361,7 +361,7 @@ void MPVVLC_InitCoeffTblA(void) {
                 *p++ = v;
         }
     };
-    p = lbl_12_bss_6670;
+    p = mpvvlt_mbai_i_1;
     for (i = 0; i < 4; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
@@ -417,10 +417,10 @@ void MPVVLC_InitCoeffTblA(void) {
         }
     };
 }
-void MPVVLC_InitCoeffTblB(void) {
+void mpvvlc_InitMbaiPpic(void) {
     s16 *p;
     s32 i;
-    p = lbl_12_bss_6570;
+    p = mpvvlt_mbai_p_0;
     for (i = 0; i < 8; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     *p++ = (((0) << 10) | ((35) << 4) | (11));
@@ -468,7 +468,7 @@ void MPVVLC_InitCoeffTblB(void) {
                 *p++ = ((((0x20 | 0x08 | 0x02)) << 10) | ((k) << 4) | ((7) + 1));
         }
     };
-    p = lbl_12_bss_6530;
+    p = mpvvlt_mbai_p_1;
     for (i = 0; i < 2; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
@@ -509,10 +509,10 @@ void MPVVLC_InitCoeffTblB(void) {
         }
     };
 }
-void MPVVLC_InitCoeffTblC(void) {
+void mpvvlc_InitMbaiBpic(void) {
     s16 *p;
     s32 i;
-    p = lbl_12_bss_6430;
+    p = mpvvlt_mbai_b_0;
     for (i = 0; i < 8; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     *p++ = (((0) << 10) | ((35) << 4) | (11));
@@ -567,7 +567,7 @@ void MPVVLC_InitCoeffTblC(void) {
                 *p++ = ((((0x20 | 0x08 | 0x04 | 0x02)) << 10) | ((k) << 4) | ((7) + 2));
         }
     };
-    p = lbl_12_bss_63F0;
+    p = mpvvlt_mbai_b_1;
     for (i = 0; i < 2; i++)
         *p++ = (((0) << 10) | ((36) << 4) | (0));
     {
@@ -613,8 +613,8 @@ void MPVVLC_InitCoeffTblC(void) {
         }
     };
 }
-void MPVVLC_InitScaleTbl(void) {
-    u16 *table = lbl_12_bss_63B0;
+void mpvvlc_InitMbTypePpic(void) {
+    u16 *table = mpvvlt_p_mbtype;
     s32 i = 0;
 
     table[0] = 0x1106;
@@ -653,7 +653,7 @@ void MPVVLC_InitScaleTbl(void) {
     }
 }
 void mpvvlc_InitMbTypeBpic(void) {
-    signed short *output = lbl_12_bss_6330;
+    signed short *output = mpvvlt_b_mbtype;
     int i;
     long entry_count = 16;
     *output++ = 0x1F00;
@@ -678,11 +678,10 @@ void mpvvlc_InitMbTypeBpic(void) {
         *output++ = 0x0E02;
 }
 
-/* --- rel/movie_module/MPVVLC_InitScaleTbl.c --- */
-void MPVVLC_InitRunLevelTbl(void) {
+void mpvvlc_InitMotion(void) {
     s16 *p;
     s32 i;
-    p = lbl_12_bss_6230;
+    p = mpvvlt_motion_0;
     for (i = 0; i < 24; i++)
         *p++ = 0x7F;
     {
@@ -737,7 +736,7 @@ void MPVVLC_InitRunLevelTbl(void) {
                 *p++ = v;
         }
     };
-    p = lbl_12_bss_61F0;
+    p = mpvvlt_motion_1;
     for (i = 0; i < 2; i++)
         *p++ = 0x7F;
     {
@@ -791,9 +790,7 @@ void MPVVLC_InitRunLevelTbl(void) {
     };
 }
 
-/* --- rel/movie_module/mpvvlc_InitMbTypeBpic.c --- */
-/* --- rel/movie_module/mpvvlc_InitMbTypeBpic.c --- */
-signed short *fn_12_FA5C(signed short *output) {
+signed short *mpvvlc_InitCbpSub1(signed short *output) {
     *output++ = 0;
     *output++ = 0;
     *output++ = -0x18F7;
@@ -906,9 +903,8 @@ signed short *mpvvlc_InitCbpSub2(signed short *output) {
     return output;
 }
 
-/* --- rel/movie_module/fn_12_FA5C.c --- */
-void MPVVLC_InitCbpSub1(void) {
-    signed char *output = (signed char *)lbl_12_bss_5D70;
+void mpvvlc_InitDcSizY(void) {
+    signed char *output = (signed char *)mpvvlt_y_dcsiz;
     mpvvlc_fill_u8(&output, 32, 0x12);
     mpvvlc_fill_u8(&output, 32, 0x22);
     mpvvlc_fill_u8(&output, 16, 0x03);
@@ -921,9 +917,8 @@ void MPVVLC_InitCbpSub1(void) {
     *output = 0x87;
 }
 
-/* --- rel/movie_module/mpvvlc_InitCbpSub2.c --- */
-void MPVVLC_InitCbpSub2(void) {
-    signed char *output = (signed char *)lbl_12_bss_5CF0;
+void mpvvlc_InitDcSizC(void) {
+    signed char *output = (signed char *)mpvvlt_c_dcsiz;
     mpvvlc_fill_u8(&output, 32, 0x02);
     mpvvlc_fill_u8(&output, 32, 0x12);
     mpvvlc_fill_u8(&output, 32, 0x22);
@@ -935,7 +930,7 @@ void MPVVLC_InitCbpSub2(void) {
     *output = 0x88;
 }
 void mpvvlc2_InitDcSizY(void) {
-    signed char *output = (signed char *)lbl_12_bss_58F0;
+    signed char *output = (signed char *)mpvvlt2_y_dcsiz;
     mpvvlc_EmitDc(&output, 256, 0x12);
     mpvvlc_EmitDc(&output, 256, 0x22);
     mpvvlc_EmitDc(&output, 128, 0x03);
@@ -962,7 +957,7 @@ void mpvvlc2_InitDcSizY(void) {
     output[15] = 0xB9;
 }
 void mpvvlc2_InitDcSizC(void) {
-    signed char *output = (signed char *)lbl_12_bss_54F0;
+    signed char *output = (signed char *)mpvvlt2_c_dcsiz;
     mpvvlc_EmitDc(&output, 256, 0x02);
     mpvvlc_EmitDc(&output, 256, 0x12);
     mpvvlc_EmitDc(&output, 256, 0x22);
@@ -988,14 +983,13 @@ void mpvvlc2_InitDcSizC(void) {
     output[15] = 0xBA;
 }
 
-/* --- rel/movie_module/mpvvlc2_InitDcSizY.c --- */
-#define RL(len, run, level) (((len) << 16) | ((run) << 8) | (level))
+#define RL(len, level, run) (((len) << 16) | ((level) << 8) | (run))
 
 void mpvvlc_InitIntRunLevel(void) {
     u32 *p;
     s32 i;
 
-    p = lbl_12_bss_52F0;
+    p = mpvvlt_run_level_8;
     for (i = 0; i < 4; i++) *p++ = RL(0, 0, 0);
     for (i = 0; i < 4; i++) *p++ = RL(6, 0x40, 0x40);
     for (i = 0; i < 2; i++) *p++ = RL(8, 2, 2);

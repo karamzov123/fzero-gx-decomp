@@ -49,7 +49,7 @@ BOOL TRKGetNextEvent(TRKEvent *event);
 
 void TRKDestructEvent(TRKEvent *);
 
-s32 TRKTargetInterrupt(TRKEvent *arg0);
+s32 TRKTargetInterrupt(TRKEvent *event);
 
 DSError TRKTargetSupportRequest();
 

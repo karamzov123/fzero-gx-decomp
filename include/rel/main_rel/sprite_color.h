@@ -3,6 +3,6 @@
 
 #include "dolphin/gx/GXStruct.h"
 
-GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t);
+GXColor color_blend(const GXColor *a, const GXColor *b, f32 t);
 
 #endif

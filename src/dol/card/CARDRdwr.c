@@ -3,7 +3,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 
-extern CARDControl lbl_80177960[2];
+extern CARDControl __CARDBlock[2];
 
 /* --- dol/CARDRdwr.c --- */
 void BlockReadCallback(s32 chan, s32 result);
@@ -13,7 +13,7 @@ void BlockWriteCallback(s32 chan, s32 result);
 void BlockReadCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -41,7 +41,7 @@ error:
 
 s32 __CARDRead(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback) {
     CARDControl *card;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (!card->attached) {
         return -3;
     }
@@ -55,7 +55,7 @@ s32 __CARDRead(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback)
 void BlockWriteCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
@@ -83,7 +83,7 @@ error:
 
 s32 __CARDWrite(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback) {
     CARDControl *card;
-    card = &lbl_80177960[chan];
+    card = &__CARDBlock[chan];
     if (!card->attached) {
         return -3;
     }
@@ -95,7 +95,7 @@ s32 __CARDWrite(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback
 }
 
 s32 CARDGetXferredBytes(s32 chan) {
-    return lbl_80177960[chan].xferred;
+    return __CARDBlock[chan].xferred;
 }
 
 u16 *__CARDGetFatBlock(CARDControl *card) {

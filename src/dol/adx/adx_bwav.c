@@ -3,8 +3,8 @@
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
-char *lbl_8012B6F0 = "fmt ";
-char *lbl_8012B6F4 = "data";
+char *adxb_wav_fmt_id = "fmt ";
+char *adxb_wav_data_id = "data";
 
 typedef struct {
     u16 formatTag;
@@ -22,25 +22,25 @@ s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits
                 s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock,
                 s16 *codec);
 
-void ADXB_ExecOneWav(AdxBasicDecoder *arg0) {
-    if (arg0->codec_type == 2) {
-        ADXB_ExecOneWav4(arg0);
-    } else if (arg0->codec_type == 1) {
-        ADXB_ExecOneWav8(arg0);
-    } else if (arg0->codec_type == 0) {
-        ADXB_ExecOneWav16(arg0);
+void ADXB_ExecOneWav(AdxBasicDecoder *decoder) {
+    if (decoder->codec_type == 2) {
+        ADXB_ExecOneWav4(decoder);
+    } else if (decoder->codec_type == 1) {
+        ADXB_ExecOneWav8(decoder);
+    } else if (decoder->codec_type == 0) {
+        ADXB_ExecOneWav16(decoder);
     }
 }
 
-s32 ADXB_CheckWav(const u8 *arg0) {
-    u32 v0;
-    if (memcmp(arg0, "RIFF", 4) == 0 &&
-        memcmp((const u8 *)arg0 + 8, "WAVE", 4) == 0) {
-        v0 = 1;
+s32 ADXB_CheckWav(const u8 *input) {
+    u32 is_match;
+    if (memcmp(input, "RIFF", 4) == 0 &&
+        memcmp((const u8 *)input + 8, "WAVE", 4) == 0) {
+        is_match = 1;
     } else {
-        v0 = 0;
+        is_match = 0;
     }
-    return v0;
+    return is_match;
 }
 
 void ADXB_ExecOneWav4(AdxBasicDecoder *decoder) {
@@ -173,35 +173,35 @@ void ADXB_ExecOneWav16(AdxBasicDecoder *decoder) {
     }
 }
 
-s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *arg0, u8 *arg1, s32 arg2) {
+s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *decoder, u8 *input, s32 length) {
     s16 local;
     s32 result;
 
-    arg0->header_decoded = 1;
-    result = ADX_DecodeInfoWav(arg1, arg2, &local, &arg0->encoding, &arg0->bits_per_sample,
-                         &arg0->block_length, &arg0->channel_count, (s32 *)&arg0->sample_rate,
-                         (s32 *)&arg0->total_samples, (s32 *)&arg0->samples_per_block,
-                         &arg0->codec_type);
+    decoder->header_decoded = 1;
+    result = ADX_DecodeInfoWav(input, length, &local, &decoder->encoding, &decoder->bits_per_sample,
+                         &decoder->block_length, &decoder->channel_count, (s32 *)&decoder->sample_rate,
+                         (s32 *)&decoder->total_samples, (s32 *)&decoder->samples_per_block,
+                         &decoder->codec_type);
     if (result < 0) {
         return 0;
     }
-    arg0->coefficient = 0;
-    arg0->loop_type = 0;
-    arg0->loop_count = 0;
-    arg0->loop_end_offset = 0;
-    arg0->loop_end_sample = 0;
-    arg0->loop_start_offset = 0;
-    arg0->loop_start_sample = 0;
-    arg0->loop_insert_samples = 0;
-    arg0->decode.channel_count = arg0->channel_count;
-    arg0->decode.block_size = arg0->block_length;
-    arg0->decode.samples_per_block = arg0->samples_per_block;
-    arg0->decode.pcm_buffer = arg0->pcm_buffer;
-    arg0->decode.pcm_size = arg0->pcm_size;
-    arg0->decode.pcm_distance = arg0->pcm_distance;
-    arg0->current_write_position = 0;
-    arg0->total_decoded_samples = 0;
-    arg0->format_type = 1;
+    decoder->coefficient = 0;
+    decoder->loop_type = 0;
+    decoder->loop_count = 0;
+    decoder->loop_end_offset = 0;
+    decoder->loop_end_sample = 0;
+    decoder->loop_start_offset = 0;
+    decoder->loop_start_sample = 0;
+    decoder->loop_insert_samples = 0;
+    decoder->decode.channel_count = decoder->channel_count;
+    decoder->decode.block_size = decoder->block_length;
+    decoder->decode.samples_per_block = decoder->samples_per_block;
+    decoder->decode.pcm_buffer = decoder->pcm_buffer;
+    decoder->decode.pcm_size = decoder->pcm_size;
+    decoder->decode.pcm_distance = decoder->pcm_distance;
+    decoder->current_write_position = 0;
+    decoder->total_decoded_samples = 0;
+    decoder->format_type = 1;
     return local;
 }
 
@@ -234,7 +234,7 @@ s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits
     escaped = &sampleCount == &samplesPerBlock;
     escaped = (void *)&samplesPerBlock == &codec;
     for (i = 0; i < size; i++) {
-        if (memcmp(&buf[i], lbl_8012B6F0, 4) == 0) {
+        if (memcmp(&buf[i], adxb_wav_fmt_id, 4) == 0) {
             break;
         }
     }
@@ -249,7 +249,7 @@ s32 ADX_DecodeInfoWav(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits
         return -1;
     }
     for (i = 0; i < size; i++) {
-        if (memcmp(&buf[i], lbl_8012B6F4, 4) == 0) {
+        if (memcmp(&buf[i], adxb_wav_data_id, 4) == 0) {
             break;
         }
     }

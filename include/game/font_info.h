@@ -14,15 +14,15 @@ typedef struct FontInfo {
     s8 rows;
     f32 cell_w;
     f32 cell_h;
-    f32 unk_1C;
-    f32 unk_20;
+    f32 texel_w;
+    f32 texel_h;
     char *name;
     u16 tex_size;
-    u16 *kana;
-    s16 *kana_image;
+    u16 *chars;
+    s16 *char_slots;
     f32 scale;
 } FontInfo;
 
-extern FontInfo lbl_1_data_1AEA8[44];
+extern FontInfo font_table[44];
 
 #endif

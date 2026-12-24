@@ -12,15 +12,15 @@ typedef struct RelocData {
     u32 values[1];
 } RelocData;
 
-extern void *fn_1_48B0(uintptr_t size, u32 align);
-extern void *fn_1_D3884(char *path);
-extern void fn_800711A8(void *model);
-extern void fn_80071718(void *texture);
+extern void *alloc_from_extra_mem_top(uintptr_t size, u32 align);
+extern void *mdlload_texture_list(char *path);
+extern void av_load_free_model_archive(void *model);
+extern void av_load_free_texture_list(void *texture);
 extern s32 DVDConvertPathToEntrynum(char *path);
-extern u32 lbl_801A6CE0;
+extern u32 av_system_flags;
 
-struct AvTextureList *lbl_1_bss_384B8; /* bg/<course>.tpl (background.c) */
-char *lbl_1_data_66A0[8] = {
+struct AvTextureList *background_texture_list; /* bg/<course>.tpl (background.c) */
+char *scene_model_names[8] = {
     "init/ptnfz",
     "init/sel",
     "init/race",
@@ -31,113 +31,113 @@ char *lbl_1_data_66A0[8] = {
     NULL,
 };
 
-uintptr_t lbl_1_bss_38450;
-AvModelArchive *lbl_1_bss_38454;
-AvModelArchive *lbl_1_bss_38458;
-uintptr_t lbl_1_bss_3845C;
-AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
-s32 lbl_1_bss_3847C[7];
-void *lbl_1_bss_38498[7];
-AvModelArchive *lbl_1_bss_384B4; /* bg/<course>.gma (background.c) */
+uintptr_t common_model_textures;
+AvModelArchive *common_models;
+AvModelArchive *effect_models;
+uintptr_t effect_model_textures;
+AvModelArchive *scene_models[SCENE_MODELS_COUNT];
+s32 game_scene_model_entries[7];
+void *scene_model_textures[7];
+AvModelArchive *background_model_archive; /* bg/<course>.gma (background.c) */
 
-void game_b_load_stage_named(u32 index, char *name);
-void game_b_load_extra_named(u32 index, char *name);
-void game_b_free_extra(u32 index);
+void scene_models_preload_named(u32 index, char *name);
+void scene_models_load_named(u32 index, char *name);
+void scene_models_free(u32 index);
 
 // Initializes the related game state with the standard allocation size.
-void *game_b_alloc_state(u32 size) {
-    return fn_1_48B0(size, 0x20);
+void *scene_models_alloc(u32 size) {
+    return alloc_from_extra_mem_top(size, 0x20);
 }
 
-// Initializes the shared resource handles when the subsystem is enabled.
-void game_b_init_resources(void) {
+// Loads the textures and models of init/common.
+void scene_models_load_common(void) {
     AvAllocFn previous;
     void *decoded_data;
-    if ((lbl_801A6CE0 & 1) == 0) {
-        lbl_1_bss_38450 = 0;
-        lbl_1_bss_38454 = 0;
+    if ((av_system_flags & 1) == 0) {
+        common_model_textures = 0;
+        common_models = 0;
         return;
     }
-    previous = fn_80070DE0(game_b_alloc_state);
-    decoded_data = fn_1_D3884("init/common.tpl");
-    lbl_1_bss_38450 = (uintptr_t)decoded_data;
-    lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);
-    fn_80070DE0(previous);
+    previous = av_load_set_alloc_func(scene_models_alloc);
+    decoded_data = mdlload_texture_list("init/common.tpl");
+    common_model_textures = (uintptr_t)decoded_data;
+    common_models = mdlload_model_archive("init/common.gma", decoded_data);
+    av_load_set_alloc_func(previous);
 }
 
-// Initializes both shared data blocks with their default state.
-void game_b_load_efcmdl(void) {
-    fn_1_465D0("init/efcmdl.tpl", 1);
-    fn_1_465D0("init/efcmdl.gma", 1);
+// Queues the two effect model files for loading.
+void scene_models_preload_effects(void) {
+    load_queue_file("init/efcmdl.tpl", 1);
+    load_queue_file("init/efcmdl.gma", 1);
 }
 
-void game_b_init_effect_archive(void) {
+void scene_models_load_effects(void) {
     void *value;
-    if (lbl_1_bss_38458 == 0) {
-        value = fn_1_D3884("init/efcmdl.tpl");
-        lbl_1_bss_3845C = (uintptr_t)value;
-        lbl_1_bss_38458 = fn_1_D358C("init/efcmdl.gma", value);
+    if (effect_models == 0) {
+        value = mdlload_texture_list("init/efcmdl.tpl");
+        effect_model_textures = (uintptr_t)value;
+        effect_models = mdlload_model_archive("init/efcmdl.gma", value);
     }
 }
 
-void game_b_free_effect_archive(void) {
-    if (lbl_1_bss_38458 != 0) {
-        fn_800711A8(lbl_1_bss_38458);
-        lbl_1_bss_38458 = 0;
+void scene_models_free_effects(void) {
+    if (effect_models != 0) {
+        av_load_free_model_archive(effect_models);
+        effect_models = 0;
     }
-    if (lbl_1_bss_3845C != 0) {
-        fn_80071718((void *)lbl_1_bss_3845C);
-        lbl_1_bss_3845C = 0;
+    if (effect_model_textures != 0) {
+        av_load_free_texture_list((void *)effect_model_textures);
+        effect_model_textures = 0;
     }
 }
 
-// Forwards the selected message entry to the formatter.
-void game_b_load_stage_by_index(u32 index) {
-    game_b_load_stage_named(index, lbl_1_data_66A0[index]);
+// Queues the files of one scene model set.
+void scene_models_preload(u32 index) {
+    scene_models_preload_named(index, scene_model_names[index]);
 }
 
-// Format the value with each registered template and publish both results.
-void game_b_load_stage_named(u32 index, char *name) {
+// Queues name.tpl and name.gma.
+void scene_models_preload_named(u32 index, char *name) {
     char buffer[128];
     sprintf(buffer, "%s.tpl", name);
-    fn_1_465D0(buffer, 1);
+    load_queue_file(buffer, 1);
     sprintf(buffer, "%s.gma", name);
-    fn_1_465D0(buffer, 1);
+    load_queue_file(buffer, 1);
 }
 
-// Forwards the indexed message entry to the follow-up handler.
-void game_b_load_extra_by_index(u32 index) {
-    game_b_load_extra_named(index, lbl_1_data_66A0[index]);
+// Loads one scene model set into its slot.
+void scene_models_load(u32 index) {
+    scene_models_load_named(index, scene_model_names[index]);
 }
 
-void game_b_load_extra_named(u32 index, char *name) {
+void scene_models_load_named(u32 index, char *name) {
     char tpl_path[128];
     char gma_path[128];
     s32 entry;
     sprintf(gma_path, "%s.gma", name);
     entry = DVDConvertPathToEntrynum(gma_path);
-    if (lbl_1_bss_38460[index] == 0 || lbl_1_bss_3847C[index] != entry) {
-        game_b_free_extra(index);
-        lbl_1_bss_3847C[index] = entry;
+    if (scene_models[index] == 0 || game_scene_model_entries[index] != entry) {
+        scene_models_free(index);
+        game_scene_model_entries[index] = entry;
         sprintf(tpl_path, "%s.tpl", name);
-        lbl_1_bss_38498[index] = fn_1_D3884(tpl_path);
-        lbl_1_bss_38460[index] = fn_1_D358C(gma_path, lbl_1_bss_38498[index]);
+        scene_model_textures[index] = mdlload_texture_list(tpl_path);
+        scene_models[index] = mdlload_model_archive(gma_path, scene_model_textures[index]);
     }
 }
 
-void game_b_free_extra(u32 index) {
-    if (lbl_1_bss_38498[index] != 0) {
-        fn_80071718(lbl_1_bss_38498[index]);
+void scene_models_free(u32 index) {
+    if (scene_model_textures[index] != 0) {
+        av_load_free_texture_list(scene_model_textures[index]);
     }
-    if (lbl_1_bss_38460[index] != 0) {
-        fn_800711A8(lbl_1_bss_38460[index]);
+    if (scene_models[index] != 0) {
+        av_load_free_model_archive(scene_models[index]);
     }
-    lbl_1_bss_38498[index] = 0;
-    lbl_1_bss_38460[index] = 0;
-    lbl_1_bss_3847C[index] = -1;
+    scene_model_textures[index] = 0;
+    scene_models[index] = 0;
+    game_scene_model_entries[index] = -1;
 }
 
-void game_b_reloc_table(RelocData *data) {
+void offset_table_relocate(RelocData *data) {
     u32 *values = data->values;
     u32 count = data->count;
     u32 i = 0;
@@ -153,7 +153,7 @@ void game_b_reloc_table(RelocData *data) {
     data->count |= ((u32)1 << 31);
 }
 
-char *game_b_strtable_get(StringTable *table, u32 index) {
+char *strtable_get(StringTable *table, u32 index) {
     u32 count = table->count & 0x7fffffff;
     char *str = table->strings;
 
@@ -169,7 +169,7 @@ char *game_b_strtable_get(StringTable *table, u32 index) {
     return str;
 }
 
-int game_b_strtable_find(StringTable *table, const char *value) {
+int strtable_find(StringTable *table, const char *value) {
     u32 count = table->count & 0x7fffffff;
     char *str = table->strings;
     u32 index = 0;

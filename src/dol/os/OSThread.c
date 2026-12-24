@@ -174,7 +174,7 @@ void OSInitThreadQueue(OSThreadQueue *queue) {
     queue->head = queue->tail = 0;
 }
 
-OSThread *fn_800102AC(void) {
+OSThread *OSGetCurrentThread(void) {
     return __OSCurrentThread;
 }
 
@@ -315,7 +315,7 @@ OSThread *SelectThread(BOOL yield) {
         return 0;
     }
     currentContext = OSGetCurrentContext();
-    currentThread = fn_800102AC();
+    currentThread = OSGetCurrentThread();
     if (currentContext != &currentThread->context) {
         return 0;
     }
@@ -393,7 +393,7 @@ BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, v
     BOOL enable;
     uintptr_t stackThing;
     int i;
-    u32 tmp[2];
+    u32 unused_words[2];
     if (priority < 0 || priority > 31) {
         return 0;
     }
@@ -667,7 +667,7 @@ void OSSleepThread(OSThreadQueue *queue) {
     BOOL enabled;
     OSThread *currentThread;
     enabled = OSDisableInterrupts();
-    currentThread = fn_800102AC();
+    currentThread = OSGetCurrentThread();
     currentThread->state = OS_THREAD_STATE_WAITING;
     currentThread->queue = queue;
     do {

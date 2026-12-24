@@ -13,12 +13,12 @@ typedef struct {
     u32 pad_tail;
 } CustomPartTablePadded;
 
-extern CustomPartTable lbl_1_data_46528;
-extern CustomPartTable lbl_1_data_476D4;
-extern CustomPartTablePadded lbl_1_data_48878;
+extern CustomPartTable custom_body_parts;
+extern CustomPartTable custom_cockpit_parts;
+extern CustomPartTablePadded custom_booster_parts;
 
 /* Custom body parts (25 entries) */
-CustomPartTable lbl_1_data_46528 __attribute__((aligned(8))) = {
+CustomPartTable custom_body_parts __attribute__((aligned(8))) = {
     "GC-D3",
     {
         {
@@ -190,7 +190,7 @@ CustomPartTable lbl_1_data_46528 __attribute__((aligned(8))) = {
             {{1.20000005f, -0.100000001f, -1.70000005f}, {-1.20000005f, -0.100000001f, -1.70000005f}, {1.20000005f, -0.100000001f, 1.70000005f}, {-1.20000005f, -0.100000001f, 1.70000005f}},
         },
         {
-            lbl_1_data_46528.last_code, 380.0f,
+            custom_body_parts.last_code, 380.0f,
             0.0f, 0.0f, 0.400000006f, 0.150000006f, 0.0900000036f, 0.0f, 0.0f, 0.0f, 40.0f, 9.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.14999998f,
             0, 0, {0, 0}, 0.0f, 0.0f,
             {{1.5f, 0.0f, -1.64999998f}, {-1.5f, 0.0f, -1.64999998f}, {1.5f, 0.0f, 1.64999998f}, {-1.5f, 0.0f, 1.64999998f}},
@@ -200,7 +200,7 @@ CustomPartTable lbl_1_data_46528 __attribute__((aligned(8))) = {
 };
 
 /* Custom cockpit parts (25 entries) */
-CustomPartTable lbl_1_data_476D4 __attribute__((aligned(4))) = {
+CustomPartTable custom_cockpit_parts __attribute__((aligned(4))) = {
     "AC-C4",
     {
         {
@@ -330,7 +330,7 @@ CustomPartTable lbl_1_data_476D4 __attribute__((aligned(4))) = {
             {{0.200000003f, -0.100000001f, -0.200000003f}, {-0.200000003f, -0.100000001f, -0.200000003f}, {0.200000003f, -0.100000001f, 0.200000003f}, {-0.200000003f, -0.100000001f, 0.200000003f}},
         },
         {
-            lbl_1_data_476D4.last_code, 310.0f,
+            custom_cockpit_parts.last_code, 310.0f,
             0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 140.0f, 30.0f, 0.0f, 0.0f, 0.660000026f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f,
             3, 0, {0, 0}, 1.0f, 1.0f,
             {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
@@ -344,7 +344,7 @@ CustomPartTable lbl_1_data_476D4 __attribute__((aligned(4))) = {
             {{0.200000003f, -0.100000001f, -0.200000003f}, {-0.200000003f, -0.100000001f, -0.200000003f}, {0.200000003f, -0.100000001f, 0.200000003f}, {-0.200000003f, -0.100000001f, 0.200000003f}},
         },
         {
-            lbl_1_data_46528.last_code, 260.0f,
+            custom_body_parts.last_code, 260.0f,
             0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 105.0f, 22.0f, 0.0f, 0.0f, 0.800000012f, 0.0f, 0.0f, 0.0f, 0.0f, 1.04999995f,
             5, 0, {0, 0}, 1.0f, 1.0f,
             {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
@@ -382,7 +382,7 @@ CustomPartTable lbl_1_data_476D4 __attribute__((aligned(4))) = {
 };
 
 /* Custom booster parts (25 entries) */
-CustomPartTablePadded lbl_1_data_48878 __attribute__((aligned(8))) = {
+CustomPartTablePadded custom_booster_parts __attribute__((aligned(8))) = {
     "GC-A3",
     {
         {
@@ -414,7 +414,7 @@ CustomPartTablePadded lbl_1_data_48878 __attribute__((aligned(8))) = {
             {{0.200000003f, -0.100000001f, -0.200000003f}, {-0.200000003f, -0.100000001f, -0.200000003f}, {0.200000003f, -0.100000001f, 0.200000003f}, {-0.200000003f, -0.100000001f, 0.200000003f}},
         },
         {
-            lbl_1_data_46528.last_code, 240.0f,
+            custom_body_parts.last_code, 240.0f,
             0.639999986f, 0.119999997f, 0.0f, 0.0f, 0.0f, 1.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 13.1999998f, 1.29999995f, 0.0120000001f, 0.00999999978f, 0.0f,
             0, 0, {0, 0}, 0.0f, 0.0f,
             {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
@@ -554,7 +554,7 @@ CustomPartTablePadded lbl_1_data_48878 __attribute__((aligned(8))) = {
             {{0.200000003f, -0.100000001f, -0.200000003f}, {-0.200000003f, -0.100000001f, -0.200000003f}, {0.200000003f, -0.100000001f, 0.200000003f}, {-0.200000003f, -0.100000001f, 0.200000003f}},
         },
         {
-            lbl_1_data_48878.last_code, 660.0f,
+            custom_booster_parts.last_code, 660.0f,
             0.349999994f, 0.200000003f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 18.0f, 1.89999998f, 0.0289999992f, 0.00999999978f, 0.0f,
             0, 0, {0, 0}, 0.0f, 0.0f,
             {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},

@@ -5,116 +5,116 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 
-extern GXRenderModeObj *lbl_801A6CF4;
+extern GXRenderModeObj *av_system_render_mode_ptr;
 #include "mathutil_data.h"
-void (*lbl_801A6CAC)(void);
-GXColor lbl_801A6CA8;
-f32 lbl_801A6CA4;
-f32 lbl_801A6CA0;
+void (*screen_2d_draw_callback)(void);
+GXColor screen_fade_color;
+f32 screen_2d_width;
+f32 screen_2d_height;
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void fn_800737E4(void *, s32);
-void fn_8006CE44(void);
+extern void gx_cache_set_projection(void *, s32);
+void screen_fade_draw(void);
 
-void fn_8006CCC8(void) {
-    GXRenderModeObj *mode = lbl_801A6CF4;
+void screen_2d_init(void) {
+    GXRenderModeObj *mode = av_system_render_mode_ptr;
     GXColor black = {0, 0, 0, 0xFF};
     u16 width;
     u16 height;
 
-    lbl_801A6CAC = 0;
-    lbl_801A6CA8 = black;
+    screen_2d_draw_callback = 0;
+    screen_fade_color = black;
     width = mode->viWidth;
-    lbl_801A6CA4 = width;
+    screen_2d_width = width;
     height = mode->viHeight;
-    lbl_801A6CA0 = height;
+    screen_2d_height = height;
 }
 
-void fn_8006CD20(f32 width, f32 height) {
-    lbl_801A6CA4 = width;
-    lbl_801A6CA0 = height;
+void screen_2d_set_size(f32 width, f32 height) {
+    screen_2d_width = width;
+    screen_2d_height = height;
 }
 
-void fn_8006CD2C(f32 *width, f32 *height) {
-    *width = lbl_801A6CA4;
-    *height = lbl_801A6CA0;
+void screen_2d_get_size(f32 *width, f32 *height) {
+    *width = screen_2d_width;
+    *height = screen_2d_height;
 }
 
-f32 fn_8006CD40(f32 height) {
-    f32 previous = lbl_801A6CA0;
+f32 screen_2d_set_height(f32 height) {
+    f32 previous = screen_2d_height;
 
-    lbl_801A6CA0 = height;
+    screen_2d_height = height;
     return previous;
 }
 
-void fn_8006CD50(void) {
+void screen_2d_setup_projection(void) {
     struct { u32 a[18]; } projection;
 
-    C_MTXOrtho(&projection, 0.0f, lbl_801A6CA0, 0.0f, lbl_801A6CA4, 0.0f, 1000.0f);
-    fn_800737E4(&projection, 1);
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
+    C_MTXOrtho(&projection, 0.0f, screen_2d_height, 0.0f, screen_2d_width, 0.0f, 1000.0f);
+    gx_cache_set_projection(&projection, 1);
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
 }
 
-void fn_8006CDA8(void) {
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
-    if (lbl_801A6CAC != 0) {
-        lbl_801A6CAC();
+void screen_2d_draw(void) {
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    if (screen_2d_draw_callback != 0) {
+        screen_2d_draw_callback();
     }
-    lbl_8006D758();
-    GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
-    fn_8006CE44();
+    mathutil_mtxA_from_identity();
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    screen_fade_draw();
 }
 
-void fn_8006CDFC(GXColor color) {
-    lbl_801A6CA8.r = color.r;
-    lbl_801A6CA8.g = color.g;
-    lbl_801A6CA8.b = color.b;
+void screen_fade_set_color(GXColor color) {
+    screen_fade_color.r = color.r;
+    screen_fade_color.g = color.g;
+    screen_fade_color.b = color.b;
 }
 
-void fn_8006CE1C(f32 alpha) {
-    lbl_801A6CA8.a = 255.0f * alpha;
+void screen_fade_set_alpha(f32 alpha) {
+    screen_fade_color.a = 255.0f * alpha;
 }
 
-void fn_8006CE44(void) {
+void screen_fade_draw(void) {
     GXColor color;
     f32 width;
     f32 height;
 
-    if (lbl_801A6CA8.a == 0) {
+    if (screen_fade_color.a == 0) {
         return;
     }
-    fn_80074918(0, 7, 0);
-    fn_80074788(1);
-    fn_80074660(0);
-    fn_80073678(1);
-    fn_80073898(0);
-    fn_80073C6C(0);
-    fn_800747D0(4, 0, 0, 0, 0, 2, 2);
-    fn_80072AB0(0, 0, 0);
-    fn_800734A8(0, 255, 255, 4);
-    fn_80072C24(0, 15, 15, 15, 2);
-    fn_80072D64(0, 0, 0, 0, 1, 0);
-    fn_80072CC4(0, 7, 7, 7, 1);
-    fn_80072E20(0, 0, 0, 0, 1, 0);
-    fn_800728A8(1, 4, 5, 0);
-    fn_80072864(2);
-    fn_8007245C(512);
-    color = lbl_801A6CA8;
+    gx_cache_set_z_mode(0, 7, 0);
+    gx_cache_set_num_chans(1);
+    gx_cache_set_num_tex_gens(0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_num_ind_stages(0);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_order(0, 255, 255, 4);
+    gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_cull_mode(2);
+    gxutil_set_vtx_desc_direct(512);
+    color = screen_fade_color;
     GXSetTevColor(1, color);
     GXBegin(128, 7, 4);
 
     GX_WRITE_F32(0.0f);
     GX_WRITE_F32(0.0f);
     GX_WRITE_F32(-1.0f);
-    width = lbl_801A6CA4;
+    width = screen_2d_width;
     GX_WRITE_F32(width);
     GX_WRITE_F32(0.0f);
     GX_WRITE_F32(-1.0f);
     GX_WRITE_F32(width);
-    height = lbl_801A6CA0;
+    height = screen_2d_height;
     GX_WRITE_F32(height);
     GX_WRITE_F32(-1.0f);
     GX_WRITE_F32(0.0f);

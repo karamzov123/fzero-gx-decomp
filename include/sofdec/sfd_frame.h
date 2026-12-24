@@ -22,19 +22,19 @@ typedef struct SfdVideoFrameInfo {
     int display_time_scale;
     int output_format;
     void *frame_buffer;
-    int decoded_dct_count;
-    int skipped_dct_count;
-    int picture_order;
-    int field_30;
-    int field_34;
+    int error_count;
+    int recovered_count;
+    int concat_count;
+    int movie_time_value;
+    int total_time_value;
     MwsPictureUserData *picture_user;
     int structure;
-    int field_40;
-    int field_44;
-    int field_48;
-    int field_4C;
-    int field_50;
-    int field_54;
+    int chroma_format;
+    int progressive_frame;
+    int copied_word_48;
+    int copied_word_4C;
+    int chroma_position_h;
+    int chroma_position_v;
 } SfdVideoFrameInfo;
 
 /* One picture time stamp of a ring buffer. */

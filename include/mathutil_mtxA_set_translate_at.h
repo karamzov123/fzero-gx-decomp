@@ -10,17 +10,17 @@
  * does for the read side.
  *
  * Evidence (sibling kernel with retail call-site evidence, owner 2026-12-12): main_rel
- * motasglist_b.c fn_1_433E0 ends every loop iteration with `lis rB, 0xE000; stfs x, 0x0C(rB);
+ * motasglist_b.c skl_apply_blend_and_scale ends every loop iteration with `lis rB, 0xE000; stfs x, 0x0C(rB);
  * stfs y, 0x1C(rB); stfs z, 0x2C(rB)` and clears the translation three times with the same
- * stores of one zero register (fn_1_438AC and fn_1_43E08 show the same stores). The C spelling
+ * stores of one zero register (skl_calc_joint and skl_calc_joint_lerp_frames show the same stores). The C spelling
  * `mtxA[3] = x; ...` needed `opt_propagation off`: propagation forwards the constant base into
  * a late lowering temp, so retail's loop-wide base register is coloured last (r26 instead of
  * r31). The base is an asm operand here, so MWCC keeps it one web (IroPropagate.c
  * CodeGen_PropagateIntoAsm only forwards what is a plain copy of the same type; the asm also
  * keeps IRO_SplitLifetimes from splitting it). The parameters are (z, y, x), as in psvec_set,
  * which is the order that numbers x, y, z the way retail's registers fall. 0 diff on
- * fn_1_433E0 without the pragma.
- * DOL avmaterial.c fn_80074D88 sets the translation to (0, 0, 1) with the same stores off one
+ * skl_apply_blend_and_scale without the pragma.
+ * DOL avmaterial.c av_material_append_refraction_stage sets the translation to (0, 0, 1) with the same stores off one
  * `lis rB, 0xE000` (SMB1's mathutil_mtxA_set_translate_xyz); plain C there swaps the constants'
  * and the base's registers (16 rows). 0 diff with this kernel.
  * Own header: a landed header never grows (@N numbering). */

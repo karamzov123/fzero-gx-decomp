@@ -72,7 +72,7 @@ extern int __StringRead(void *, int, int);
 
 extern double exp(double);
 extern f64 __dec2num(const decimal *);
-extern struct lconv lbl_8015B400;
+extern struct lconv __lconv;
 
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
@@ -114,7 +114,7 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
     int RadixPointFound = 0;
     short exponent = 0;
     int dot;
-    dot = *(unsigned char *)(lbl_8015B400).decimal_point;
+    dot = *(unsigned char *)(__lconv).decimal_point;
     *overflow = 0;
     c = (count++, (*ReadProc)(ReadProcArg, 0, __GetAChar));
     while (count <= max_width && c != -1 && !(scan_state & (finished | failure))) {

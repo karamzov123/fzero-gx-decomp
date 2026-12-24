@@ -58,7 +58,7 @@ static inline void psvec_scale(const register void *a, register f32 s, register 
     }
 }
 
-/* dst = acc + v * s (retail loads the accumulator first: fn_1_236CC) */
+/* dst = acc + v * s (retail loads the accumulator first: car_phys_update) */
 static inline void psvec_scale_add(const register void *acc, const register void *v, register f32 s, register void *dst) {
     register f32 axy, vxy, az, vz;
     asm {
@@ -73,7 +73,7 @@ static inline void psvec_scale_add(const register void *acc, const register void
     }
 }
 
-/* d = a - b; out = b + d * s (the interpolation kernel: fn_1_115BE8, fn_1_108A90) */
+/* d = a - b; out = b + d * s (the interpolation kernel: accessory_update_jody_hair, accessory_push_nodes_from_sphere) */
 static inline void psvec_sub_scale_add(const register void *a, const register void *b, register f32 s, register void *d, register void *out) {
     register f32 axy, bxy, az, bz;
     asm {
@@ -94,7 +94,7 @@ static inline void psvec_sub_scale_add(const register void *a, const register vo
 
 /* dst = (x, y, z). The parameters are declared z, y, x: an inlined asm block's
  * register parameters take f0, f1, f2 in declaration order, and retail merges
- * x from f2 with y from f1 while z sits in f0 (fn_1_2A694). */
+ * x from f2 with y from f1 while z sits in f0 (car_phys_sweep_center). */
 static inline void psvec_set(register void *dst, register f32 z, register f32 y, register f32 x) {
     asm {
         ps_merge00 x, x, y

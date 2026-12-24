@@ -17,28 +17,28 @@
 #include "rel/main_rel/face.h"
 #include "dol/av_model_archive.h"
 
-/* the face windows: entries, the two per-racer texture lists, racer count, window count, split-screen flag */
-Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8 = 0;
-void **lbl_1_bss_7ACDC = 0;
-void **lbl_1_bss_7ACE0 = 0;
-u8 lbl_1_bss_7ACE4 = 0;
-u8 lbl_1_bss_7ACE5 = 0;
-u32 lbl_1_bss_7ACE8 = 0;
-u32 lbl_1_bss_7ACEC;
-uintptr_t lbl_1_bss_7ACF0;
+/* the faces: entries, model archive and texture list per car, car count, entry count, players-only flag */
+FaceListEntry *face_entries = 0;
+void **face_models = 0;
+void **face_textures = 0;
+u8 face_car_num = 0;
+u8 face_entry_count = 0;
+u32 face_players_only = 0;
+u32 face_heap_size;
+uintptr_t face_heap_memory;
 
-extern u32 fn_80008F88(void *start, void *end);
-extern void fn_1_D2F50(void);
-extern void fn_80071718(struct AvTextureList *list);
-extern void fn_800711A8(void *archive);
-extern void fn_1_D2F84(void);
-extern s16 fn_1_3F0C8();
-extern u32 fn_1_864E8(s32 value);
-extern u8 fn_1_86810(u32);
+extern u32 OSCreateSubHeap(void *start, void *end);
+extern void face_switch_to_heap(void);
+extern void av_load_free_texture_list(struct AvTextureList *list);
+extern void av_load_free_model_archive(void *archive);
+extern void face_restore_heap(void);
+extern s16 game_get_submode();
+extern u32 car_get_flags(s32 value);
+extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
-extern s32 fn_1_D2E18(u8*, u8*);
+extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
-static char *lbl_1_data_3D870[45] = {
+static char *face_link_state_names[45] = {
     "NON", "MASTER RECV", "MASTER SEND", "SLAVE SEND", "SLAVE RECV", "INIT", "TEST", "TESTEND", "SETUP",
     "SETUP_DONE", "SETUP_COUNTER", "SETUP_CNT_DONE", "UNLINK", "COIN", "ENTRY_WAIT", "CHALLENGER",
     "CHALLENGER_OK", "ENTRY", "ENTRY_OK", "SINGLECHECK", "SINGLECHECK_OK", "COURSE", "COURSE_OK",
@@ -46,81 +46,81 @@ static char *lbl_1_data_3D870[45] = {
     "LINKWAIT", "LINKWAITOK", "LINKSEL", "LINKDELIVERYSTART", "LINKDELIVERY", "LINKDELIVERYOK", "LINKSELOK",
     "COURSEVIEW", "COURSEVIEW_OK", "LINKREQ", "LINKSTANDBY", "LINKOK", "LINK", "PAUSE", "ERROR"
 };
-u32 lbl_1_data_3D924 = -1; /* the face heap */
-static u32 lbl_1_data_3D928 = -1; /* the heap that was current before it */
+u32 face_heap = -1; /* the face heap */
+static u32 face_prev_heap = -1; /* the heap that was current before it */
 
-/* fzgx:begin fn_1_D123C */
+/* fzgx:begin face_load */
 typedef struct {
     u32 flags;
-    s32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
+    s32 id;
+    u32 addr;
+    u32 size;
 } LoadEntry;
 
 typedef struct {
-    u32 unk_0;
+    u32 kind;
     u8 pad_4[0x48];
     LoadEntry entry;
 } LoadResult;
 
-typedef struct Fn1_D123CPtr {
+typedef struct FaceCarData {
     u8 pad_0[0x3B8];
-    s16 unk_3B8;
-} Fn1_D123CPtr;
+    s16 cv;
+} FaceCarData;
 
-extern s16 fn_1_12C7B8(s16 arg);
-extern s16 fn_1_12C930(s16 arg0);
-extern s8 fn_1_86690(s8 index);
-extern void *fn_1_868C0(s8 index);
-extern void fn_80006E10(const char *path);
+extern s16 sels_get_stock_car(s16 car);
+extern s16 sels_get_car_chara_id(s16 car);
+extern s8 car_get_kind(s8 index);
+extern void *car_get_data(s8 index);
+extern void av_file_change_dir(const char *path);
 #include "game/story_progress.h"
 
-/* Loads the face texture and model of one player. */
-s32 fn_1_D123C(u8 arg0) {
+/* Loads the face texture and model of one car. */
+s32 face_load(u8 car_index) {
     char buf[0x78];
     LoadResult res;
     s32 sid;
-    Fn1_D123CPtr *ptr;
+    FaceCarData *ptr;
     s16 f;
-    char *v4;
-    u8 v1;
-    u8 v5;
+    char *chara_name;
+    u8 stock_car;
+    u8 color_variant;
     u32 *entry;
     u32 *aligned;
     u32 size;
     u32 *aligned2;
     u32 size2;
-    AvModelArchive *entry2;
+    AvModelArchive *archive;
 
-    fn_80006E10("chara");
-    sid = (s8)arg0;
-    v1 = fn_1_12C7B8(fn_1_86690(sid));
-    ptr = (Fn1_D123CPtr *)fn_1_868C0(sid);
-    v4 = lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
-    f = ptr->unk_3B8;
-    v5 = f;
-    v5 %= 4;
-    if (v5 != 0 && v5 != 4) {
-        sprintf(buf, "%s_face_cv%d.tpl", v4, v5);
-        if (fn_1_45730(buf, &res) == 0) {
-            sprintf(buf, "%s_face.tpl", v4);
-            OSReport("Can't open face color valiation! type:%2d col:%2d\n", v1, v5);
+    av_file_change_dir("chara");
+    sid = (s8)car_index;
+    stock_car = sels_get_stock_car(car_get_kind(sid));
+    ptr = (FaceCarData *)car_get_data(sid);
+    chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id(stock_car)];
+    f = ptr->cv;
+    color_variant = f;
+    color_variant %= 4;
+    if (color_variant != 0 && color_variant != 4) {
+        sprintf(buf, "%s_face_cv%d.tpl", chara_name, color_variant);
+        if (load_open(buf, &res) == 0) {
+            sprintf(buf, "%s_face.tpl", chara_name);
+            OSReport("Can't open face color valiation! type:%2d col:%2d\n", stock_car, color_variant);
         }
-        fn_1_45850(&res);
+        load_close(&res);
     } else {
-        sprintf(buf, "%s_face.tpl", v4);
+        sprintf(buf, "%s_face.tpl", chara_name);
     }
-    if (lbl_1_bss_960 == 9) {
-        switch (lbl_1_bss_9C.chapter) {
+    if (mode_current == 9) {
+        switch (story_progress.chapter) {
         case 3:
-            if (v1 == 6) sprintf(buf, "falcon_face_st3.tpl");
+            if (stock_car == 6) sprintf(buf, "falcon_face_st3.tpl");
             break;
         case 5:
-            if (v1 == 6) sprintf(buf, "falcon_face_st5.tpl");
+            if (stock_car == 6) sprintf(buf, "falcon_face_st5.tpl");
             break;
         case 4:
-            if (v1 == 0x17 && v5 != 0) {
-                switch (arg0 % 5) {
+            if (stock_car == 0x17 && color_variant != 0) {
+                switch (car_index % 5) {
                 case 0: sprintf(buf, "michael_face_st4_1.tpl"); break;
                 case 1: sprintf(buf, "michael_face_st4_2.tpl"); break;
                 case 2: sprintf(buf, "michael_face_st4_3.tpl"); break;
@@ -131,36 +131,36 @@ s32 fn_1_D123C(u8 arg0) {
             break;
         }
     }
-    if (fn_1_45730(buf, &res) == 0) {
-        fn_80006E10("..");
+    if (load_open(buf, &res) == 0) {
+        av_file_change_dir("..");
         return 0;
     }
-    size = fn_1_45B2C(&res);
-    if (lbl_1_bss_7ACE0[arg0] != 0) {
-        entry = (u32 *)lbl_1_bss_7ACE0[arg0];
+    size = load_get_size(&res);
+    if (face_textures[car_index] != 0) {
+        entry = (u32 *)face_textures[car_index];
     } else {
-        entry = fn_1_45D0(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
+        entry = alloc_from_heap(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
     }
     aligned = (u32 *)(((uintptr_t)entry + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
-    fn_1_458A0(&res, aligned, size, 0);
+    load_read(&res, aligned, size, 0);
     entry[0] = aligned[0];
     ((u32 **)entry)[1] = &aligned[1];
     ((u32 **)entry)[2] = aligned;
     entry[3] = 0;
-    lbl_1_bss_7ACE0[arg0] = entry;
-    sprintf(buf, "%s_face.gma", v4);
-    if (lbl_1_bss_960 == 9) {
-        switch (lbl_1_bss_9C.chapter) {
+    face_textures[car_index] = entry;
+    sprintf(buf, "%s_face.gma", chara_name);
+    if (mode_current == 9) {
+        switch (story_progress.chapter) {
         case 3:
-            if (v1 == 6) sprintf(buf, "falcon_face_st3.gma");
+            if (stock_car == 6) sprintf(buf, "falcon_face_st3.gma");
             break;
         case 5:
-            if (v1 == 6) sprintf(buf, "falcon_face_st5.gma");
+            if (stock_car == 6) sprintf(buf, "falcon_face_st5.gma");
             break;
         case 4:
-            if (v1 == 0x17 && v5 != 0) {
-                switch (arg0 % 5) {
+            if (stock_car == 0x17 && color_variant != 0) {
+                switch (car_index % 5) {
                 case 0: sprintf(buf, "michael_face_st4_1.gma"); break;
                 case 1: sprintf(buf, "michael_face_st4_2.gma"); break;
                 case 2: sprintf(buf, "michael_face_st4_3.gma"); break;
@@ -171,231 +171,231 @@ s32 fn_1_D123C(u8 arg0) {
             break;
         }
     }
-    if (fn_1_45730(buf, &res) == 0) {
-        fn_80006E10("..");
+    if (load_open(buf, &res) == 0) {
+        av_file_change_dir("..");
         return 0;
     }
-    size2 = fn_1_45B2C(&res);
-    if (lbl_1_bss_7ACDC[arg0] != 0) {
-        entry2 = (AvModelArchive *)lbl_1_bss_7ACDC[arg0];
+    size2 = load_get_size(&res);
+    if (face_models[car_index] != 0) {
+        archive = (AvModelArchive *)face_models[car_index];
     } else {
-        entry2 = fn_1_45D0(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
+        archive = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
     }
-    aligned2 = (u32 *)((u8 *)entry2 + 0x20);
+    aligned2 = (u32 *)((u8 *)archive + 0x20);
     DCInvalidateRange(aligned2, size2);
-    fn_1_458A0(&res, aligned2, size2, 0);
-    fn_80071100(aligned2, entry2, lbl_1_bss_7ACE0[arg0]);
-    entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
-    lbl_1_bss_7ACDC[arg0] = entry2;
-    fn_80006E10("..");
+    load_read(&res, aligned2, size2, 0);
+    av_load_model_archive_from_memory(aligned2, archive, face_textures[car_index]);
+    archive->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
+    face_models[car_index] = archive;
+    av_file_change_dir("..");
     return 1;
 }
-/* fzgx:end fn_1_D123C */
+/* fzgx:end face_load */
 
-/* fzgx:begin fn_1_D1780 */
+/* fzgx:begin face_create_heap */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-void fn_1_D1780(void) {
+void face_create_heap(void) {
     uintptr_t result;
 
-    lbl_1_bss_7ACEC = 0x40000;
-    result = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x40000, "face.c", 0x14a);
-    lbl_1_bss_7ACF0 = result;
-    lbl_1_data_3D924 = fn_80008F88((void *)result, (void *)(result + lbl_1_bss_7ACEC));
+    face_heap_size = 0x40000;
+    result = (uintptr_t)alloc_from_heap(__OSCurrHeap, 0x40000, "face.c", 0x14a);
+    face_heap_memory = result;
+    face_heap = OSCreateSubHeap((void *)result, (void *)(result + face_heap_size));
 }
-/* fzgx:end fn_1_D1780 */
+/* fzgx:end face_create_heap */
 
-/* fzgx:begin fn_1_D17E8 */
-void fn_1_D17E8(void) {
-    OSDestroyHeap(lbl_1_data_3D924);
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_7ACF0, "face.c", 0x152);
-    lbl_1_data_3D924 = -1;
+/* fzgx:begin face_destroy_heap */
+void face_destroy_heap(void) {
+    OSDestroyHeap(face_heap);
+    alloc_free_to_heap(__OSCurrHeap, (void *)face_heap_memory, "face.c", 0x152);
+    face_heap = -1;
 }
-/* fzgx:end fn_1_D17E8 */
+/* fzgx:end face_destroy_heap */
 
-/* fzgx:begin fn_1_D1848 */
-extern u8 fn_1_86624(void);
-typedef u8 Sig_GXGetTexBufferSize_GXBool;
+/* fzgx:begin face_init */
+extern u8 car_get_count(void);
+typedef u8 TexBufferMipFlag;
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 
-void fn_1_D1848(void) {
+void face_init(void) {
     u32 texsize;
     s32 i;
-    Obj_1_bss_7ACD8_Target *obj;
+    FaceListEntry *obj;
     u8 idx;
 
     
-    fn_1_D2F50();
-    lbl_1_bss_7ACD8 = (Obj_1_bss_7ACD8_Target *)fn_1_4630(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
-    lbl_1_bss_7ACE8 = 0;
-    idx = fn_1_86624();
-    lbl_1_bss_7ACE4 = idx;
-    lbl_1_bss_7ACDC = (void **)fn_1_4630(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
-    lbl_1_bss_7ACE0 = (void **)fn_1_4630(__OSCurrHeap, lbl_1_bss_7ACE4 * sizeof(void *), "face.c", 0x174);
+    face_switch_to_heap();
+    face_entries = (FaceListEntry *)alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
+    face_players_only = 0;
+    idx = car_get_count();
+    face_car_num = idx;
+    face_models = (void **)alloc_zeroed_from_heap(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
+    face_textures = (void **)alloc_zeroed_from_heap(__OSCurrHeap, face_car_num * sizeof(void *), "face.c", 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
-    obj = lbl_1_bss_7ACD8;
+    obj = face_entries;
     for (i = 0; i < 6; i++) {
         FaceInit init = { 0.0f, 0.0f, 1.8f };
         obj->pos = init;
-        obj->unk_1C = 0;
-        obj->unk_4 = 0xFF;
-        obj->unk_0 &= 0x7FFFFFFFu;
-        obj->unk_0 &= ~0x40000000;
-        obj->texture = fn_1_45D0(__OSCurrHeap, texsize, "face.c", 0x18A);
+        obj->change_delay = 0;
+        obj->car_index = 0xFF;
+        obj->flags &= 0x7FFFFFFFu;
+        obj->flags &= ~0x40000000;
+        obj->texture = alloc_from_heap(__OSCurrHeap, texsize, "face.c", 0x18A);
         memset(obj->texture, 0, 4);
         obj++;
     }
-    fn_1_D2F84();
+    face_restore_heap();
 }
-/* fzgx:end fn_1_D1848 */
+/* fzgx:end face_init */
 
-/* fzgx:begin fn_1_D19B8 */
+/* fzgx:begin face_preload */
 
-extern u8 fn_1_86624(void);
+extern u8 car_get_count(void);
 
 
-void fn_1_D19B8(u8 *arg0) {
-    s32 v2;
-    char *v1;
-    u8 v3;
-    s8 v6;
+void face_preload(u8 *racer_colors) {
+    s32 color_bit;
+    char *chara_name;
+    u8 color_variant;
+    s8 chapter;
     s32 i;
-    char loc_88[0x80];
-    char loc_8[0x80];
+    char path[0x80];
+    char story_path[0x80];
 
-    fn_80006E10("chara");
+    av_file_change_dir("chara");
 
-    fn_1_465D0("face_gma.arc", 3);
-    fn_1_465D0("face_tpl.arc", 3);
+    load_queue_file("face_gma.arc", 3);
+    load_queue_file("face_tpl.arc", 3);
     i = 0;
-    while (i < (s8)fn_1_86624()) {
-        v1 = lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
-        fn_1_868C0(i);
-        v2 = 31 - PPC_CNTLZW((s8)*arg0);
-        v3 = v2;
-        v3 %= 4;
-        if (v3 != 0 && v3 != 4) {
-            sprintf(loc_88, "%s_face_cv%d.tpl", v1, v3);
-            fn_1_465D0(loc_88, 1);
+    while (i < (s8)car_get_count()) {
+        chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id((s8)sels_get_stock_car(car_get_kind(i)))];
+        car_get_data(i);
+        color_bit = 31 - PPC_CNTLZW((s8)*racer_colors);
+        color_variant = color_bit;
+        color_variant %= 4;
+        if (color_variant != 0 && color_variant != 4) {
+            sprintf(path, "%s_face_cv%d.tpl", chara_name, color_variant);
+            load_queue_file(path, 1);
         }
         i++;
-        arg0++;
+        racer_colors++;
     }
 
-    if (lbl_1_bss_960 == 9) {
-        v6 = (u8)lbl_1_bss_9C.chapter;
-        switch (v6) {
+    if (mode_current == 9) {
+        chapter = (u8)story_progress.chapter;
+        switch (chapter) {
         case 3:
-            sprintf(loc_8, "falcon_face_st3.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "falcon_face_st3.tpl");
-            fn_1_465D0(loc_8, 1);
+            sprintf(story_path, "falcon_face_st3.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "falcon_face_st3.tpl");
+            load_queue_file(story_path, 1);
             break;
         case 5:
-            sprintf(loc_8, "falcon_face_st5.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "falcon_face_st5.tpl");
-            fn_1_465D0(loc_8, 1);
+            sprintf(story_path, "falcon_face_st5.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "falcon_face_st5.tpl");
+            load_queue_file(story_path, 1);
             break;
         case 4:
-            sprintf(loc_8, "michael_face_st4_1.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_1.tpl");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_2.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_2.tpl");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_3.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_3.tpl");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_4.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_4.tpl");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_5.gma");
-            fn_1_465D0(loc_8, 1);
-            sprintf(loc_8, "michael_face_st4_5.tpl");
-            fn_1_465D0(loc_8, 1);
+            sprintf(story_path, "michael_face_st4_1.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_1.tpl");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_2.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_2.tpl");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_3.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_3.tpl");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_4.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_4.tpl");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_5.gma");
+            load_queue_file(story_path, 1);
+            sprintf(story_path, "michael_face_st4_5.tpl");
+            load_queue_file(story_path, 1);
             break;
         }
     }
 
-    fn_80006E10("..");
+    av_file_change_dir("..");
 }
-/* fzgx:end fn_1_D19B8 */
+/* fzgx:end face_preload */
 
-/* fzgx:begin fn_1_D1C94 */
+/* fzgx:begin face_load_all */
 
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
+    u32 flags;
+    u32 car_index;
+    u32 stock_car;
     u8 pad_C[0x4];
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
+    u32 shown_rank;
+    u32 rank;
+    u32 player;
+    u32 change_delay;
     u8 pad_20[0x18];
-    u32 unk_38;
-    u32 unk_3C;
+    u32 shake_timer;
+    u32 hop_timer;
     u8 pad_40[0x24];
 } Ent;
 
-extern u8 fn_1_D2E44(u32);
-extern u32 fn_1_3F440(u8);
-extern void fn_1_D2F50(void);
-extern void fn_1_D2F84(void);
-extern void fn_80071718(struct AvTextureList *list);
-extern void fn_800711A8(void *archive);
+extern u8 face_get_rank(u32);
+extern u32 game_get_player_at_rank(u8);
+extern void face_switch_to_heap(void);
+extern void face_restore_heap(void);
+extern void av_load_free_texture_list(struct AvTextureList *list);
+extern void av_load_free_model_archive(void *archive);
 
-void fn_1_D1C94(void) {
+void face_load_all(void) {
     Ent *obj;
     s32 count;
     u32 mask;
     s32 i;
     s32 n;
 
-    if ((s32)lbl_1_data_3D924 != -1) {
-        fn_1_D2F50();
-        if ((s32)lbl_1_bss_7ACE8 != 0) {
-            u8 c = lbl_1_bss_7ACE4;
-            lbl_1_bss_7ACE5 = c;
+    if ((s32)face_heap != -1) {
+        face_switch_to_heap();
+        if ((s32)face_players_only != 0) {
+            u8 c = face_car_num;
+            face_entry_count = c;
             if (c > 4) {
-                lbl_1_bss_7ACE5 = 4;
+                face_entry_count = 4;
             }
         } else {
-            lbl_1_bss_7ACE5 = 0;
+            face_entry_count = 0;
             mask = 0x20000880;
             n = 0;
-            while ((u32)n < lbl_1_bss_7ACE4) {
-                if ((fn_1_864E8(n) & mask) == 0) {
-                    lbl_1_bss_7ACE5++;
+            while ((u32)n < face_car_num) {
+                if ((car_get_flags(n) & mask) == 0) {
+                    face_entry_count++;
                 }
                 n++;
             }
-            if (lbl_1_bss_7ACE5 > 6) {
-                lbl_1_bss_7ACE5 = 6;
+            if (face_entry_count > 6) {
+                face_entry_count = 6;
             }
         }
 
-        obj = (Ent *)lbl_1_bss_7ACD8;
+        obj = (Ent *)face_entries;
         i = 0;
-        while ((u32)i < lbl_1_bss_7ACE5) {
+        while ((u32)i < face_entry_count) {
             if (obj == 0) {
-                fn_1_D2F84();
+                face_restore_heap();
                 return;
             }
-            if (obj->unk_4 != 0xff) {
-                u32 off = obj->unk_4 & 0xFF;
-                if (lbl_1_bss_7ACE0[off] != NULL) {
-                    fn_80071718(lbl_1_bss_7ACE0[off]);
-                    lbl_1_bss_7ACE0[off] = NULL;
+            if (obj->car_index != 0xff) {
+                u32 off = obj->car_index & 0xFF;
+                if (face_textures[off] != NULL) {
+                    av_load_free_texture_list(face_textures[off]);
+                    face_textures[off] = NULL;
                 }
-                if (lbl_1_bss_7ACDC[off] != NULL) {
-                    fn_800711A8(lbl_1_bss_7ACDC[off]);
-                    lbl_1_bss_7ACDC[off] = NULL;
+                if (face_models[off] != NULL) {
+                    av_load_free_model_archive(face_models[off]);
+                    face_models[off] = NULL;
                 }
             }
             i++;
@@ -403,29 +403,29 @@ void fn_1_D1C94(void) {
         }
 
         count = 0;
-        if ((s32)lbl_1_bss_7ACE8 != 0) {
+        if ((s32)face_players_only != 0) {
             i = 0;
-            obj = (Ent *)lbl_1_bss_7ACD8;
-            while ((u32)i < lbl_1_bss_7ACE5) {
-                u8 res = fn_1_D2E44(i);
+            obj = (Ent *)face_entries;
+            while ((u32)i < face_entry_count) {
+                u8 res = face_get_rank(i);
                 if (obj == 0) {
-                    fn_1_D2F84();
+                    face_restore_heap();
                     return;
                 }
-                if ((u32)count <= (lbl_1_bss_7ACE5 - 1)) {
+                if ((u32)count <= (face_entry_count - 1)) {
                     u32 v = res;
-                    obj->unk_10 = v;
-                    obj->unk_14 = v;
-                    obj->unk_18 = i;
-                    obj->unk_4 = i;
-                    obj->unk_8 = fn_1_12C7B8(fn_1_86690(i));
-                    obj->unk_3C = 0;
-                    obj->unk_38 = 0;
-                    obj->unk_1C = 20;
-                    if (fn_1_D123C(obj->unk_4) != 0) {
-                        obj->unk_0 &= 0x7FFFFFFF;
+                    obj->shown_rank = v;
+                    obj->rank = v;
+                    obj->player = i;
+                    obj->car_index = i;
+                    obj->stock_car = sels_get_stock_car(car_get_kind(i));
+                    obj->hop_timer = 0;
+                    obj->shake_timer = 0;
+                    obj->change_delay = 20;
+                    if (face_load(obj->car_index) != 0) {
+                        obj->flags &= 0x7FFFFFFF;
                     } else {
-                        obj->unk_0 |= 0x80000000;
+                        obj->flags |= 0x80000000;
                     }
                     count++;
                     obj++;
@@ -433,30 +433,30 @@ void fn_1_D1C94(void) {
                 i++;
             }
         } else {
-            obj = (Ent *)lbl_1_bss_7ACD8;
+            obj = (Ent *)face_entries;
             n = 0;
-            while ((u32)n < lbl_1_bss_7ACE4) {
-                u8 res = fn_1_D2E44(n);
+            while ((u32)n < face_car_num) {
+                u8 res = face_get_rank(n);
                 s32 lim;
                 if (obj == 0) {
-                    fn_1_D2F84();
+                    face_restore_heap();
                     return;
                 }
-                lim = lbl_1_bss_7ACE5 - 1;
+                lim = face_entry_count - 1;
                 if ((s32)(res & 0xFF) <= lim && (u32)count <= lim) {
                     u32 v = res;
-                    obj->unk_10 = v;
-                    obj->unk_14 = v;
-                    obj->unk_18 = fn_1_3F440(res);
-                    obj->unk_4 = n;
-                    obj->unk_8 = fn_1_12C7B8(fn_1_86690(n));
-                    obj->unk_3C = 0;
-                    obj->unk_38 = 0;
-                    obj->unk_1C = 20;
-                    if (fn_1_D123C(obj->unk_4) != 0) {
-                        obj->unk_0 &= 0x7FFFFFFF;
+                    obj->shown_rank = v;
+                    obj->rank = v;
+                    obj->player = game_get_player_at_rank(res);
+                    obj->car_index = n;
+                    obj->stock_car = sels_get_stock_car(car_get_kind(n));
+                    obj->hop_timer = 0;
+                    obj->shake_timer = 0;
+                    obj->change_delay = 20;
+                    if (face_load(obj->car_index) != 0) {
+                        obj->flags &= 0x7FFFFFFF;
                     } else {
-                        obj->unk_0 |= 0x80000000;
+                        obj->flags |= 0x80000000;
                     }
                     count++;
                     obj++;
@@ -464,65 +464,65 @@ void fn_1_D1C94(void) {
                 n++;
             }
         }
-        fn_1_D2F84();
+        face_restore_heap();
     }
 }
-/* fzgx:end fn_1_D1C94 */
+/* fzgx:end face_load_all */
 
-/* fzgx:begin fn_1_D1F88 */
-void fn_1_D1F88(void) {
+/* fzgx:begin face_free_all */
+void face_free_all(void) {
     s32 i;
-    Obj_1_bss_7ACD8_Target* obj;
+    FaceListEntry* obj;
     u32 index;
 
-    if ((s32)lbl_1_data_3D924 != -1) {
-        fn_1_D2F50();
+    if ((s32)face_heap != -1) {
+        face_switch_to_heap();
         i = 0;
-        obj = lbl_1_bss_7ACD8;
+        obj = face_entries;
         for (; i < 6; i++, obj++) {
             if (obj->texture != NULL) {
-                fn_1_46B4(__OSCurrHeap, obj->texture, "face.c", 0x271);
+                alloc_free_to_heap(__OSCurrHeap, obj->texture, "face.c", 0x271);
                 obj->texture = NULL;
             }
-            if (i < lbl_1_bss_7ACE5) {
-                index = obj->unk_4 & 0xFF;
-                if (lbl_1_bss_7ACE0[index] != NULL) {
-                    fn_80071718(lbl_1_bss_7ACE0[index]);
-                    lbl_1_bss_7ACE0[index] = NULL;
+            if (i < face_entry_count) {
+                index = obj->car_index & 0xFF;
+                if (face_textures[index] != NULL) {
+                    av_load_free_texture_list(face_textures[index]);
+                    face_textures[index] = NULL;
                 }
-                if (lbl_1_bss_7ACDC[index] != NULL) {
-                    fn_800711A8(lbl_1_bss_7ACDC[index]);
-                    lbl_1_bss_7ACDC[index] = NULL;
+                if (face_models[index] != NULL) {
+                    av_load_free_model_archive(face_models[index]);
+                    face_models[index] = NULL;
                 }
             }
         }
-        if (lbl_1_bss_7ACDC != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACDC, "face.c", 0x277);
-            lbl_1_bss_7ACDC = 0;
+        if (face_models != 0) {
+            alloc_free_to_heap(__OSCurrHeap, face_models, "face.c", 0x277);
+            face_models = 0;
         }
-        if (lbl_1_bss_7ACE0 != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACE0, "face.c", 0x278);
-            lbl_1_bss_7ACE0 = 0;
+        if (face_textures != 0) {
+            alloc_free_to_heap(__OSCurrHeap, face_textures, "face.c", 0x278);
+            face_textures = 0;
         }
-        if (lbl_1_bss_7ACD8 != 0) {
-            fn_1_46B4(__OSCurrHeap, lbl_1_bss_7ACD8, "face.c", 0x27B);
-            lbl_1_bss_7ACD8 = 0;
+        if (face_entries != 0) {
+            alloc_free_to_heap(__OSCurrHeap, face_entries, "face.c", 0x27B);
+            face_entries = 0;
         }
-        fn_1_D2F84();
+        face_restore_heap();
     }
 }
-/* fzgx:end fn_1_D1F88 */
+/* fzgx:end face_free_all */
 
-/* fzgx:begin fn_1_D2110 */
-extern u32 fn_80008F88(void *start, void *end);
-extern void fn_1_D2F50(void);
-extern void fn_80071718(struct AvTextureList *list);
-extern void fn_800711A8(void *archive);
-extern void fn_1_D2F84(void);
-extern s16 fn_1_3F0C8();
-extern u32 fn_1_864E8(s32 value);
-extern u8 fn_1_86810(u32);
-extern s32 fn_1_D2E18(u8*, u8*);
+/* fzgx:begin face_update_pos */
+extern u32 OSCreateSubHeap(void *start, void *end);
+extern void face_switch_to_heap(void);
+extern void av_load_free_texture_list(struct AvTextureList *list);
+extern void av_load_free_model_archive(void *archive);
+extern void face_restore_heap(void);
+extern s16 game_get_submode();
+extern u32 car_get_flags(s32 value);
+extern u8 car_get_rank(u32);
+extern s32 face_compare_rank(u8*, u8*);
 typedef struct {
     f32 x;
     f32 y;
@@ -531,15 +531,15 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0x20];
-    FaceVec prev;  /* 0x20 */
+    FaceVec eye_pos;  /* 0x20 */
     FaceVec pos;   /* 0x2C */
-    u32 timer;     /* 0x38 */
-    u32 state;     /* 0x3C */
+    u32 shake_timer;     /* 0x38 */
+    u32 hop_timer;     /* 0x3C */
 } FaceObj;
 
-extern u16 fn_1_584AC(void);
+extern u16 effect_rand15(void);
 
-void fn_1_D2110(FaceObj *o) {
+void face_update_pos(FaceObj *o) {
     FaceVec d = { 0.0f, 0.0f, 0.0f };
     f32 tz;
     f32 tx;
@@ -547,7 +547,7 @@ void fn_1_D2110(FaceObj *o) {
     f32 s;
     u32 lab_v;
 
-    lab_v = o->state;
+    lab_v = o->hop_timer;
     if (lab_v != 0) {
         if (lab_v > 35 && lab_v < 40) {
             d.y = 0.08f;
@@ -562,15 +562,15 @@ void fn_1_D2110(FaceObj *o) {
     o->pos.x += d.x;
     o->pos.y -= d.y;
     o->pos.z -= d.z;
-    if (o->state != 0) {
+    if (o->hop_timer != 0) {
         o->pos.x += 0.1 * -o->pos.x;
         o->pos.y += 0.1 * -o->pos.y;
         o->pos.z += 0.1 * (1.8f - o->pos.z);
-    } else if (o->timer != 0) {
-        s = o->timer / 10.0f;
-        tx = 0.5 * (s * ((u16)fn_1_584AC() / 32767.0f - 0.5));
-        ty = s * ((u16)fn_1_584AC() / 32767.0f - 0.5);
-        tz = 1.8f + s * ((u16)fn_1_584AC() / 32767.0f - 0.5);
+    } else if (o->shake_timer != 0) {
+        s = o->shake_timer / 10.0f;
+        tx = 0.5 * (s * ((u16)effect_rand15() / 32767.0f - 0.5));
+        ty = s * ((u16)effect_rand15() / 32767.0f - 0.5);
+        tz = 1.8f + s * ((u16)effect_rand15() / 32767.0f - 0.5);
         o->pos.x += 0.2 * (tx - o->pos.x);
         o->pos.y += 0.2 * (ty - o->pos.y);
         o->pos.z += 0.2 * (tz - o->pos.z);
@@ -579,38 +579,38 @@ void fn_1_D2110(FaceObj *o) {
         o->pos.y += 0.1 * -o->pos.y;
         o->pos.z += 0.1 * (1.8f - o->pos.z);
     }
-    o->prev = o->pos;
+    o->eye_pos = o->pos;
 }
-/* fzgx:end fn_1_D2110 */
+/* fzgx:end face_update_pos */
 
 /* fzgx:begin Face */
 
 typedef struct FaceEntry {
     u32 flags;
-    u32 id;
-    s32 unk8;
+    u32 car_index;
+    s32 stock_car;
     u8 padC[4];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
+    u32 shown_rank;
+    u32 rank;
+    u32 player;
+    u32 change_delay;
     u8 pad20[0x18];
-    u32 unk38;
-    u32 unk3C;
+    u32 shake_timer;
+    u32 hop_timer;
     u8 pad40[0x20];
     void *texture;
 } FaceEntry;
 
 
 
-extern void fn_1_D2F50(void);
-extern void fn_1_D2F84(void);
+extern void face_switch_to_heap(void);
+extern void face_restore_heap(void);
 
 void Face(void) {
-    s8 player;
+    s8 index;
     s32 id;
     u8 j;
-    FaceEntry *e_2;
+    FaceEntry *entry;
     FaceEntry *g;
     u32 idx;
     u8 m;
@@ -624,72 +624,72 @@ void Face(void) {
     u8 q;
     u8 k;
 
-    if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
-        fn_1_D2F50();
-        e = (FaceEntry *)lbl_1_bss_7ACD8;
-        for (i = 0; i < lbl_1_bss_7ACE5; i++, e++) {
-            e->unk14 = fn_1_D2E44((u8)e->id);
+    if (camera_get_view_count() <= 1 && (s32)face_heap != -1) {
+        face_switch_to_heap();
+        e = (FaceEntry *)face_entries;
+        for (i = 0; i < face_entry_count; i++, e++) {
+            e->rank = face_get_rank((u8)e->car_index);
         }
-        e_2 = (FaceEntry *)lbl_1_bss_7ACD8;
-        for (j = 0; j < lbl_1_bss_7ACE5; j++, e_2++) {
-            fn_1_D2110((void *)e_2);
-            if (e_2->unk3C != 0) {
-                e_2->unk3C--;
+        entry = (FaceEntry *)face_entries;
+        for (j = 0; j < face_entry_count; j++, entry++) {
+            face_update_pos((void *)entry);
+            if (entry->hop_timer != 0) {
+                entry->hop_timer--;
             }
-            if (e_2->unk38 != 0) {
-                e_2->unk38--;
+            if (entry->shake_timer != 0) {
+                entry->shake_timer--;
             }
-            if ((fn_1_864E8(e_2->id) & 0x2800000) && fn_1_3F0C8() == 41) {
-                e_2->unk38 = 10;
+            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == 41) {
+                entry->shake_timer = 10;
             }
-            if (e_2->unk10 != e_2->unk14) {
-                e_2->unk1C--;
+            if (entry->shown_rank != entry->rank) {
+                entry->change_delay--;
             } else {
-                e_2->unk1C = 20;
+                entry->change_delay = 20;
             }
-            if (e_2->unk1C != 0) {
+            if (entry->change_delay != 0) {
                 continue;
             }
-            f = (FaceEntry *)lbl_1_bss_7ACD8;
-            for (k = 0; k < lbl_1_bss_7ACE5; k++, f++) {
-                if ((s32)lbl_1_bss_7ACE8 == 0 && f->unk10 < 6 && f->unk14 >= 6) {
-                    idx = (u8)f->id;
-                    if (lbl_1_bss_7ACE0[idx] != NULL) {
-                        fn_80071718(lbl_1_bss_7ACE0[idx]);
-                        lbl_1_bss_7ACE0[idx] = NULL;
+            f = (FaceEntry *)face_entries;
+            for (k = 0; k < face_entry_count; k++, f++) {
+                if ((s32)face_players_only == 0 && f->shown_rank < 6 && f->rank >= 6) {
+                    idx = (u8)f->car_index;
+                    if (face_textures[idx] != NULL) {
+                        av_load_free_texture_list(face_textures[idx]);
+                        face_textures[idx] = NULL;
                     }
-                    if (lbl_1_bss_7ACDC[idx] != NULL) {
-                        fn_800711A8(lbl_1_bss_7ACDC[idx]);
-                        lbl_1_bss_7ACDC[idx] = NULL;
+                    if (face_models[idx] != NULL) {
+                        av_load_free_model_archive(face_models[idx]);
+                        face_models[idx] = NULL;
                     }
                 }
-                if (f->unk10 != 0 && f->unk14 == 0 && fn_1_3F0C8() == 41) {
-                    f->unk3C = 70;
+                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == 41) {
+                    f->hop_timer = 70;
                 } else {
-                    f->unk3C = 0;
+                    f->hop_timer = 0;
                 }
-                f->unk10 = f->unk14;
-                if ((s32)lbl_1_bss_7ACE8 != 0) {
-                    f->unk18 = f->id;
+                f->shown_rank = f->rank;
+                if ((s32)face_players_only != 0) {
+                    f->player = f->car_index;
                 } else {
-                    f->unk18 = fn_1_3F440(f->unk14);
+                    f->player = game_get_player_at_rank(f->rank);
                 }
             }
-            if ((s32)lbl_1_bss_7ACE8 != 0) {
+            if ((s32)face_players_only != 0) {
                 continue;
             }
-            player = j;
-            for (m = 0; m < lbl_1_bss_7ACE4; m++) {
+            index = j;
+            for (m = 0; m < face_car_num; m++) {
                 id = m;
-                slot = fn_1_D2E44((u8)id);
+                slot = face_get_rank((u8)id);
                 if (slot >= 6) {
                     continue;
                 }
-                g = (FaceEntry *)lbl_1_bss_7ACD8;
+                g = (FaceEntry *)face_entries;
                 found = 1;
                 f = g;
-                for (n = 0; n < lbl_1_bss_7ACE5; n++, f++) {
-                    if (f->unk10 < 6 && found && m == f->id) {
+                for (n = 0; n < face_entry_count; n++, f++) {
+                    if (f->shown_rank < 6 && found && m == f->car_index) {
                         found = 0;
                     }
                 }
@@ -697,33 +697,33 @@ void Face(void) {
                     continue;
                 }
                 pending = 1;
-                for (q = 0; q < lbl_1_bss_7ACE5; q++, g++) {
-                    if (g->unk10 >= 6 && pending) {
-                        g->unk10 = slot;
-                        g->unk14 = slot;
-                        g->id = id;
-                        g->unk8 = fn_1_12C7B8(fn_1_86690(player));
-                        if ((s32)lbl_1_bss_7ACE8 != 0) {
-                            g->unk18 = m;
+                for (q = 0; q < face_entry_count; q++, g++) {
+                    if (g->shown_rank >= 6 && pending) {
+                        g->shown_rank = slot;
+                        g->rank = slot;
+                        g->car_index = id;
+                        g->stock_car = sels_get_stock_car(car_get_kind(index));
+                        if ((s32)face_players_only != 0) {
+                            g->player = m;
                         } else {
-                            g->unk18 = fn_1_3F440(g->unk14);
+                            g->player = game_get_player_at_rank(g->rank);
                         }
-                        if (fn_1_D123C(m)) {
+                        if (face_load(m)) {
                             g->flags &= ~0x80000000;
                         } else {
                             g->flags |= 0x80000000;
                         }
-                        if (g->unk14 == 0) {
-                            g->unk3C = 70;
+                        if (g->rank == 0) {
+                            g->hop_timer = 70;
                         } else {
-                            g->unk3C = 0;
+                            g->hop_timer = 0;
                         }
                         pending = 0;
                     }
                 }
             }
         }
-        fn_1_D2F84();
+        face_restore_heap();
     }
 }
 /* fzgx:end Face */
@@ -740,59 +740,59 @@ typedef struct FaceVec_2 {
 
 typedef struct FaceEntry_2 {
     u32 flags;
-    u32 id;
-    s32 unk8;
+    u32 car_index;
+    s32 stock_car;
     u8 padC[4];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
-    FaceVec_2 prev;
+    u32 shown_rank;
+    u32 rank;
+    u32 player;
+    u32 change_delay;
+    FaceVec_2 eye_pos;
     FaceVec_2 pos;
-    u32 unk38;
-    u32 unk3C;
+    u32 shake_timer;
+    u32 hop_timer;
     u8 pad40[0x20];
-    void *unk60;
+    void *texture;
 } FaceEntry_2;
 
 
 typedef struct FaceRacer {
     u8 pad0[0x94];
-    u32 unk94;
-    u32 unk98;
-    u32 unk9C;
-    u32 unkA0;
-    u32 unkA4;
+    u32 momentum_x;
+    u32 momentum_y;
+    u32 momentum_z;
+    u32 angular_momentum_x;
+    u32 angular_momentum_y;
     u8 padA8[0x190 - 0xA8];
-    u32 unk190;
+    u32 spin_angle;
     u8 pad194[2];
-    u8 unk196;
+    u8 spin_dir;
     u8 pad197[0x478 - 0x197];
-    f32 unk478;
+    f32 drag;
 } FaceRacer;
 
 
 #include "mathutil_data.h"
 #include "game/game_main.h"
 
-extern void fn_1_D2F50(void);
-extern void fn_1_D2F84(void);
+extern void face_switch_to_heap(void);
+extern void face_restore_heap(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
-extern void fn_1_56298(f32, f32, f32, f32);
-extern f32 fn_1_867F8(u32);
-extern FaceRacer *fn_1_86254(u32);
+extern void objput_set_add_color(f32, f32, f32, f32);
+extern f32 car_get_energy(u32);
+extern FaceRacer *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
-extern void fn_800737E4(f32 (*)[4], s32);
-extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
-extern void fn_80074CF4(f32, f32, f32);
-extern void fn_80074300(u16, u16, u16, u16);
-extern void fn_80074438(u16, u16, s32, u8);
-extern void fn_800744F8(GXColor color, u32 z);
+extern void gx_cache_set_projection(f32 (*)[4], s32);
+extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
+extern void av_material_set_ambient_color(f32, f32, f32);
+extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
+extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
+extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
-extern void fn_80007C2C(void);
-extern void fn_80077A18(void);
-extern void *fn_80071268(void *, void *);
+extern void render_apply_clear_color(void);
+extern void av_disp_get_mtx_table(void);
+extern void *av_load_find_model(void *, void *);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
 #else
@@ -808,7 +808,7 @@ extern void mathutil_mtxA_rotate_z(s16);
 #else
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
-extern void fn_80072270(f32 *);
+extern void gxutil_set_projectionv(f32 *);
 
 
 /* REVIEW NOTE: face_set_projection and face_draw_model are inferred. Retail inlines both; the order of this unit's float
@@ -817,24 +817,24 @@ static void face_set_projection(u32 x, u32 y, u32 width, u32 height) {
     f32 persp[4][4];
 
     C_MTXPerspective(persp, 5.0f, (f32)width / (f32)height, 0.1f, 90000.0f);
-    fn_800737E4(persp, 0);
+    gx_cache_set_projection(persp, 0);
     GXSetViewport(x, y, width, height, 0.0f, 1.0f);
-    fn_80074188(x, y, width, height);
+    gx_cache_set_scissor(x, y, width, height);
 }
 
 static void face_draw_model(void *model, u32 id) {
     f32 view[3][4];
 
-    fn_80077A18();
-    lbl_8006DB74(view);
-    model = fn_80071268(model, "KAO");
+    av_disp_get_mtx_table();
+    mathutil_mtxA_to_mtx(view);
+    model = av_load_find_model(model, "KAO");
     if (model != NULL) {
-        lbl_8006DFE8(view);
+        mathutil_mtxA_from_mtxB_mult_right(view);
         mathutil_mtxA_rotate_x(-0x4000);
         mathutil_mtxA_rotate_z(-0x4000);
         mathutil_mtxA_translate_z(-0.02f);
-        if (fn_1_3F0C8() == 41) {
-            FaceRacer *racer = fn_1_86254(id);
+        if (game_get_submode() == 41) {
+            FaceRacer *racer = car_get_body(id);
             u32 seed;
             f32 a;
             f32 b;
@@ -842,30 +842,30 @@ static void face_draw_model(void *model, u32 id) {
             f32 rx;
             f32 ry;
 
-            if (racer->unk190 != 0) {
-                if (racer->unk196 != 0) {
-                    mathutil_mtxA_rotate_z(-racer->unk190);
+            if (racer->spin_angle != 0) {
+                if (racer->spin_dir != 0) {
+                    mathutil_mtxA_rotate_z(-racer->spin_angle);
                 } else {
-                    mathutil_mtxA_rotate_z(racer->unk190);
+                    mathutil_mtxA_rotate_z(racer->spin_angle);
                 }
             }
-            seed = racer->unk94 ^ racer->unk98 ^ racer->unk9C;
-            k = 4e-5f * racer->unk478;
-            a = ((seed ^ racer->unkA4) & 0xFFFF) / 65536.0f;
-            b = ((seed ^ racer->unkA0) & 0xFFFF) / 65536.0f;
+            seed = racer->momentum_x ^ racer->momentum_y ^ racer->momentum_z;
+            k = 4e-5f * racer->drag;
+            a = ((seed ^ racer->angular_momentum_y) & 0xFFFF) / 65536.0f;
+            b = ((seed ^ racer->angular_momentum_x) & 0xFFFF) / 65536.0f;
             rx = k * a;
             ry = k * b;
             mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);
             mathutil_mtxA_rotate_y((s16)(10430.378f * ry) * 2);
         }
-        fn_80072558();
-        fn_1_556B8(model);
+        gxutil_load_pos_nrm_mtxA();
+        objput_draw_model_immediate(model);
     }
 }
 
-static inline void face_set_color(void) {
+static inline void face_set_copy_clear(void) {
     GXColor c = { 0, 0, 0, 0 };
-    fn_800744F8(c, 0xFFFFFF);
+    gx_cache_set_copy_clear(c, 0xFFFFFF);
 }
 
 void FaceDisp(void) {
@@ -884,171 +884,171 @@ void FaceDisp(void) {
     f32 t;
     f64 size;
 
-    if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
-        fn_1_D2F50();
-        lbl_8006DD14(lbl_801A6D00->mtxB, saved);
+    if (camera_get_view_count() <= 1 && (s32)face_heap != -1) {
+        face_switch_to_heap();
+        mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved);
         GXGetViewportv(viewport);
         GXGetScissor(&sx, &sy, &sw, &sh);
         GXGetProjectionv(proj);
         frustum_save();
-        fn_80074918(1, 7, 0);
+        gx_cache_set_z_mode(1, 7, 0);
         face_set_projection(512, 352, 128, 128);
-        e = (FaceEntry_2 *)lbl_1_bss_7ACD8;
-        for (i = 0; i < lbl_1_bss_7ACE5; i++, e++) {
-            if (e->unk10 < 6) {
-                if (fn_1_3F0C8() == 42) {
-                    e->unk38 = e->unk3C = 0;
+        e = (FaceEntry_2 *)face_entries;
+        for (i = 0; i < face_entry_count; i++, e++) {
+            if (e->shown_rank < 6) {
+                if (game_get_submode() == 42) {
+                    e->shake_timer = e->hop_timer = 0;
                 }
                 {
                     FaceVec_2 zero = { 0.0f, 0.0f, 0.0f };
-                    fn_8006F120(&e->prev, &zero);
+                    mathutil_mtxA_from_view_look_at(&e->eye_pos, &zero);
                 }
-                lbl_8006DB74(lbl_801A6D00->mtxB);
-                if (e->unk38 != 0 && fn_1_3F0C8() == 41) {
-                    if (e->unk38 % 3 == 0) {
-                        fn_1_56298(0.5f, 0.5f, 0.5f, 0.5f);
+                mathutil_mtxA_to_mtx(av_system_mathutil_data->mtxB);
+                if (e->shake_timer != 0 && game_get_submode() == 41) {
+                    if (e->shake_timer % 3 == 0) {
+                        objput_set_add_color(0.5f, 0.5f, 0.5f, 0.5f);
                     } else {
-                        fn_1_56298(0.1f, 0.1f, 0.1f, 0.5f);
+                        objput_set_add_color(0.1f, 0.1f, 0.1f, 0.5f);
                     }
                 } else {
-                    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
+                    objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
                 }
-                energy = fn_1_867F8(e->id);
-                if (energy < 25.0f && fn_1_3F0C8() == 41) {
+                energy = car_get_energy(e->car_index);
+                if (energy < 25.0f && game_get_submode() == 41) {
                     period = 30;
                     if (energy < 15.0f) {
                         period = 15;
                     }
-                    t = (lbl_801A66A0 % period) / (f32)period;
+                    t = (game_frame_count % period) / (f32)period;
                     t = t < 0.1f ? 0.1f : (t > 1.0f ? 1.0f : t);
-                    fn_80074CF4(1.0f, t, t);
+                    av_material_set_ambient_color(1.0f, t, t);
                 } else {
-                    fn_80074CF4(1.0f, 1.0f, 1.0f);
+                    av_material_set_ambient_color(1.0f, 1.0f, 1.0f);
                 }
-                model = lbl_1_bss_7ACDC[e->id];
-                lbl_8006D758();
-                fn_80074300(512, 352, 128, 128);
+                model = face_models[e->car_index];
+                mathutil_mtxA_from_identity();
+                gx_cache_set_tex_copy_src(512, 352, 128, 128);
                 size = 64.0;
-                fn_80074438(size, size, 5, 1);
-                face_set_color();
-                GXCopyTex(e->unk60, 1);
-                fn_80007C2C();
+                gx_cache_set_tex_copy_dst(size, size, 5, 1);
+                face_set_copy_clear();
+                GXCopyTex(e->texture, 1);
+                render_apply_clear_color();
                 if (model != NULL) {
-                    face_draw_model(model, e->id);
-                    GXCopyTex(e->unk60, 1);
+                    face_draw_model(model, e->car_index);
+                    GXCopyTex(e->texture, 1);
                 }
                 GXInvalidateTexAll();
-                fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
+                objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
             }
         }
-        fn_80074918(1, 3, 1);
+        gx_cache_set_z_mode(1, 3, 1);
         frustum_restore();
-        lbl_8006DD14(saved, lbl_801A6D00->mtxB);
+        mathutil_mtx_copy(saved, av_system_mathutil_data->mtxB);
         GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
-        fn_80074188(sx, sy, sw, sh);
-        fn_80072270(proj);
-        fn_1_D2F84();
+        gx_cache_set_scissor(sx, sy, sw, sh);
+        gxutil_set_projectionv(proj);
+        face_restore_heap();
     }
 }
 /* fzgx:end FaceDisp */
 
 /* Unknown retail objects: three string literals that nothing reads. Probably a stripped function's, which loaded the
  * face of one story character. */
-static char lbl_1_data_3DB04[] = "goroh";
-static char lbl_1_data_3DB0C[] = "%s_face_cv4.tpl";
-static char lbl_1_data_3DB1C[] = "%s_face_cv5.tpl";
+static char face_str_goroh[] = "goroh";
+static char face_str_face_cv4_tpl[] = "%s_face_cv4.tpl";
+static char face_str_face_cv5_tpl[] = "%s_face_cv5.tpl";
 
-/* fzgx:begin fn_1_D2D24 */
-Obj_1_bss_7ACD8_Target *fn_1_D2D24(s32 index) {
-    return &lbl_1_bss_7ACD8[index];
+/* fzgx:begin face_get_entry */
+FaceListEntry *face_get_entry(s32 index) {
+    return &face_entries[index];
 }
-/* fzgx:end fn_1_D2D24 */
+/* fzgx:end face_get_entry */
 
-/* fzgx:begin fn_1_D2D38 */
-u32 fn_1_D2D38(void) {
-    return lbl_1_bss_7ACE8;
+/* fzgx:begin face_is_players_only */
+u32 face_is_players_only(void) {
+    return face_players_only;
 }
-/* fzgx:end fn_1_D2D38 */
+/* fzgx:end face_is_players_only */
 
-/* fzgx:begin fn_1_D2D48 */
-u8 fn_1_D2D48(void) {
-    return lbl_1_bss_7ACE5;
+/* fzgx:begin face_get_entry_count */
+u8 face_get_entry_count(void) {
+    return face_entry_count;
 }
-/* fzgx:end fn_1_D2D48 */
+/* fzgx:end face_get_entry_count */
 
-/* fzgx:begin fn_1_D2D58 */
-Obj_1_bss_7ACD8_Target *fn_1_D2D58(s32 player) {
+/* fzgx:begin face_find_by_rank */
+FaceListEntry *face_find_by_rank(s32 player) {
     s32 i;
 
-    for (i = 0; i < lbl_1_bss_7ACE5; i++) {
-        if (player == lbl_1_bss_7ACD8[i].unk_10) {
-            if (fn_1_3F0C8(player) == 0x29 &&
-                (fn_1_864E8(lbl_1_bss_7ACD8[i].unk_4) & 0x20000880) != 0) {
+    for (i = 0; i < face_entry_count; i++) {
+        if (player == face_entries[i].shown_rank) {
+            if (game_get_submode(player) == 0x29 &&
+                (car_get_flags(face_entries[i].car_index) & 0x20000880) != 0) {
                 return 0;
             }
-            return &lbl_1_bss_7ACD8[i];
+            return &face_entries[i];
         }
     }
     return 0;
 }
-/* fzgx:end fn_1_D2D58 */
+/* fzgx:end face_find_by_rank */
 
-/* fzgx:begin fn_1_D2E18 */
-// fn_1_D2E18: 3-way byte comparison (a > b returns 1, a < b returns -1, a == b returns 0)
-s32 fn_1_D2E18(u8* a, u8* b) {
+/* fzgx:begin face_compare_rank */
+// face_compare_rank: 3-way byte comparison (a > b returns 1, a < b returns -1, a == b returns 0)
+s32 face_compare_rank(u8* a, u8* b) {
     u8 va = *a;
     u8 vb = *b;
-    s32 d1;
-    s32 d2;
+    s32 diff_ab;
+    s32 diff_ba;
     if (va > vb) {
         return 1;
     }
-    d1 = va - vb;
-    d2 = vb - va;
-    return (d1 | d2) >> 31;
+    diff_ab = va - vb;
+    diff_ba = vb - va;
+    return (diff_ab | diff_ba) >> 31;
 }
-/* fzgx:end fn_1_D2E18 */
+/* fzgx:end face_compare_rank */
 
-/* fzgx:begin fn_1_D2E44 */
-u8 fn_1_D2E44(u32 index) {
+/* fzgx:begin face_get_rank */
+u8 face_get_rank(u32 index) {
     u8 values[4];
     u8 j;
     u32 i;
 
-    if ((s32)lbl_1_bss_7ACE8 != 0) {
+    if ((s32)face_players_only != 0) {
         if (index >= 4) {
             OSPanic("face.c", 0x4f3, "Not Player CarId!");
         }
-        for (i = 0; (u8)i < lbl_1_bss_7ACE5; i++) {
-            values[(u8)i] = fn_1_86810((u8)i);
+        for (i = 0; (u8)i < face_entry_count; i++) {
+            values[(u8)i] = car_get_rank((u8)i);
         }
-        qsort(values, lbl_1_bss_7ACE5, 1, (int (*)(const void *, const void *))fn_1_D2E18);
-        for (j = 0; j < lbl_1_bss_7ACE5; j++) {
-            if (values[j] == fn_1_86810(index)) {
+        qsort(values, face_entry_count, 1, (int (*)(const void *, const void *))face_compare_rank);
+        for (j = 0; j < face_entry_count; j++) {
+            if (values[j] == car_get_rank(index)) {
                 return j;
             }
         }
         return values[index];
     }
-    return fn_1_86810(index);
+    return car_get_rank(index);
 }
-/* fzgx:end fn_1_D2E44 */
+/* fzgx:end face_get_rank */
 
-/* fzgx:begin fn_1_D2F50 */
-// Stores the initialized enemy-control handle for later subsystem updates.
-void fn_1_D2F50(void) {
-    lbl_1_data_3D928 = OSSetCurrentHeap(lbl_1_data_3D924);
+/* fzgx:begin face_switch_to_heap */
+// Makes the face heap current and keeps the old one.
+void face_switch_to_heap(void) {
+    face_prev_heap = OSSetCurrentHeap(face_heap);
 }
-/* fzgx:end fn_1_D2F50 */
+/* fzgx:end face_switch_to_heap */
 
-/* fzgx:begin fn_1_D2F84 */
-void fn_1_D2F84(void) {
-    OSSetCurrentHeap(lbl_1_data_3D928);
+/* fzgx:begin face_restore_heap */
+void face_restore_heap(void) {
+    OSSetCurrentHeap(face_prev_heap);
 }
-/* fzgx:end fn_1_D2F84 */
+/* fzgx:end face_restore_heap */
 
-/* fzgx:begin fn_1_D2FB0 */
-u32 fn_1_D2FB0(void) {
-    return lbl_1_data_3D924;
+/* fzgx:begin face_get_heap */
+u32 face_get_heap(void) {
+    return face_heap;
 }
-/* fzgx:end fn_1_D2FB0 */
+/* fzgx:end face_get_heap */

@@ -8,8 +8,8 @@
 
 /* A textured quad in its own matrix (background_d.c draws it). */
 typedef struct BackgroundQuad {
-    f32 width;
-    f32 height;
+    f32 half_size;
+    f32 cull_radius;
     f32 mtx[3][4];
     u32 flags; /* 1: outside the view, 2: the height is the radius, 4: always drawn */
     union {
@@ -34,8 +34,8 @@ CHECK_SIZE(BgSprite, 0x18);
 struct AvModel;
 
 /* The frame's queues (ptclput.c), 0x100 of each at most. The model supplies the quad's texture. */
-int ptclput_add_pair(const BackgroundQuad *quad, const struct AvModel *model);
-s32 ptclput_add_entry(BgSprite *sprite);
+int ptclput_add_quad(const BackgroundQuad *quad, const struct AvModel *model);
+s32 ptclput_add_sprite(BgSprite *sprite);
 void bg_draw_quad_nostate(BackgroundQuad *quad);
 void bg_draw_sprite_nostate(BgSprite *sprite);
 

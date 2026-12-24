@@ -11,100 +11,100 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_DC6FC(void *context);
-extern void fn_1_DC5E8(BgForWork *, u32);
-extern void fn_1_9AD54(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_9A508(void);
-extern u32 fn_1_9D260(void);
-extern void fn_1_72648(void);
+extern void bg_for_queue_green_light(void *context);
+extern void bg_for_draw_spot_lights(BgForWork *, u32);
+extern void background_update_common(void);
+extern void background_draw_common(void);
+extern void background_init_common(void);
+extern u32 background_get_view_count_mask(void);
+extern void screen_effect_free_heap(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
-extern void fn_1_DC764();
+extern void bg_for_draw_green_light();
 extern void ord_tbl_insert_node(void *, void *);
 
-// fn_1_DC204: empty in retail (single blr).
-void fn_1_DC204(void) {
+// bg_for_load: empty in retail (single blr).
+void bg_for_load(void) {
 }
 
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_DC3A4();
+extern void bg_for_init_spot_lights();
 
-void fn_1_DC208(void) {
-    BgForWork *obj = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
+void bg_for_init(void) {
+    BgForWork *obj = (BgForWork *)current_background.work;
 
     obj->spots.count = 0;
-    fn_1_9A508();
-    fn_1_103D28(&obj->flare, 0.5f, 0x14);
-    fn_1_DC3A4(obj);
+    background_init_common();
+    sun_flare_init(&obj->flare, 0.5f, 0x14);
+    bg_for_init_spot_lights(obj);
 }
 
-// fn_1_DC264: empty in retail (single blr).
-void fn_1_DC264(void) {
+// bg_for_start: empty in retail (single blr).
+void bg_for_start(void) {
 }
 
-void fn_1_9AD54(void);
+void background_update_common(void);
 
-void fn_1_DCB10(void);
-void fn_1_DC454();
-void fn_1_DC648();
-void fn_1_627C(s32);
+void bg_for_spawn_smoke(void);
+void bg_for_update_spot_lights();
+void bg_for_update_green_light_fade();
+void camera_reset_viewport(s32);
 
-// Initializes scene data and updates each active scene entry.
-void fn_1_DC268(void) {
-    BgForWork *scene_data;
+// Update handler: smoke, spot lights and the green light fade.
+void bg_for_update(void) {
+    BgForWork *work;
     s32 entry_index;
-    intptr_t entry_count;
+    intptr_t view_info;
 
-    scene_data = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
-    fn_1_9AD54();
-    entry_count = fn_1_9D260();
-    fn_1_DCB10();
-    fn_1_DC454(scene_data, entry_count);
+    work = (BgForWork *)current_background.work;
+    background_update_common();
+    view_info = background_get_view_count_mask();
+    bg_for_spawn_smoke();
+    bg_for_update_spot_lights(work, view_info);
 
-    entry_count = fn_1_58C4();
-    for (entry_index = 0; entry_index < entry_count; entry_index++) {
-        fn_1_5948(entry_index);
-        fn_1_DC648(scene_data);
-        fn_1_627C(entry_index);
+    view_info = camera_get_view_count();
+    for (entry_index = 0; entry_index < view_info; entry_index++) {
+        camera_setup_view(entry_index);
+        bg_for_update_green_light_fade(work);
+        camera_reset_viewport(entry_index);
     }
 }
 
 #include "rel/main_rel/bg_san.h"
 
-extern void fn_1_DC404();
+extern void bg_for_exit_spot_lights();
 
-void fn_1_DC2F8(void) {
+void bg_for_exit(void) {
     BgForWork *obj;
 
-    obj = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
-    fn_1_72648();
-    fn_1_DC404(obj);
-    fn_1_103F10(&obj->flare);
+    obj = (BgForWork *)current_background.work;
+    screen_effect_free_heap();
+    bg_for_exit_spot_lights(obj);
+    sun_flare_exit(&obj->flare);
 }
 
-// Builds the active background scene and publishes it to the renderer.
-void fn_1_DC33C(void) {
+// Draw handler: sun flare, green light and spot lights.
+void bg_for_draw(void) {
     BgForWork *background;
-    u32 scene_data;
+    u32 view_count_mask;
 
-    background = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
-    scene_data = fn_1_9D260();
-    fn_1_103F58(&background->flare);
-    fn_1_DC6FC(background);
-    fn_1_DC5E8(background, scene_data);
-    fn_1_9AD88();
+    background = (BgForWork *)current_background.work;
+    view_count_mask = background_get_view_count_mask();
+    sun_flare_draw(&background->flare);
+    bg_for_queue_green_light(background);
+    bg_for_draw_spot_lights(background, view_count_mask);
+    background_draw_common();
 }
 
-// fn_1_DC3A0: empty in retail (single blr).
-void fn_1_DC3A0(void) {
+// bg_for_noop: empty in retail (single blr).
+void bg_for_noop(void) {
 }
 
 
 
-// Marks each entry as initialized and processes all entries in the container.
-void fn_1_DC3A4(BgForWork *container) {
+// Sets up the depth peek of every spot light.
+void bg_for_init_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
@@ -112,39 +112,39 @@ void fn_1_DC3A4(BgForWork *container) {
     entry = container->spots.lights;
     while (count > 0) {
         entry->point_count = 1;
-        fn_1_103090(entry);
+        spot_light_init_peek(entry);
         count--;
         entry++;
     }
 }
 
-// Calls the cleanup routine for each entry in the container.
+// Releases every spot light.
 
 
-void fn_1_DC404(BgForWork *container) {
+void bg_for_exit_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
     count = container->spots.count;
     entry = container->spots.lights;
     while (count > 0) {
-        fn_1_1030A4(entry);
+        spot_light_exit(entry);
         count--;
         entry++;
     }
 }
 
 #include "game/game_main.h"
-extern f32 lbl_8006D188(s32);
+extern f32 mathutil_sin(s32);
 
 
 
-void fn_1_DC454(BgForWork *container, u32 arg) {
+void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     u32 saved_arg;
     s32 count;
     SpotLight *entry;
 
-    saved_arg = arg;
+    saved_arg = view_count_mask;
     entry = container->spots.lights;
     count = container->spots.count;
     while (count > 0) {
@@ -157,14 +157,14 @@ void fn_1_DC454(BgForWork *container, u32 arg) {
             entry->color.y = 0.0f;
             entry->color.z = 0.0f;
         } else {
-            entry->color.x = PPC_FABS(lbl_8006D188(
-                (182.04444885253906f * lbl_801A66A0)));
-            entry->color.y = PPC_FABS(lbl_8006D188(
-                ((((lbl_801A66A0) * (182.04444885253906f)) * (0.5)))));
-            entry->color.z = PPC_FABS(lbl_8006D188(
-                (2.0 * (182.04444885253906f * lbl_801A66A0))));
+            entry->color.x = PPC_FABS(mathutil_sin(
+                (182.04444885253906f * game_frame_count)));
+            entry->color.y = PPC_FABS(mathutil_sin(
+                ((((game_frame_count) * (182.04444885253906f)) * (0.5)))));
+            entry->color.z = PPC_FABS(mathutil_sin(
+                (2.0 * (182.04444885253906f * game_frame_count))));
         }
-        fn_1_1030D4(entry, saved_arg);
+        spot_light_update_rot(entry, saved_arg);
         count--;
         entry++;
     }
@@ -173,33 +173,33 @@ void fn_1_DC454(BgForWork *container, u32 arg) {
 
 
 // Apply the supplied argument to each active entry in the container.
-void fn_1_DC5E8(BgForWork *container, u32 arg) {
+void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     s32 count;
     SpotLight *entry;
 
     entry = container->spots.lights;
     count = container->spots.count;
     while (count > 0) {
-        fn_1_103264(entry, arg);
+        spot_light_draw(entry, view_count_mask);
         count--;
         entry++;
     }
 }
 
-extern s32 fn_1_1FB80(u8 *, s32);
+extern s32 coli_get_trigger_area_flags(u8 *, s32);
 
-void fn_1_DC648(void *object) {
+void bg_for_update_green_light_fade(void *object) {
     u32 index;
-    u32 direction;
+    u32 area_flags;
     u32 offset;
     u8 local;
     s32 value;
 
-    index = fn_1_5910();
-    fn_1_681C(index, &local);
-    direction = fn_1_1FB80(&local, 1);
+    index = camera_get_current_view();
+    camera_get_view_pos(index, &local);
+    area_flags = coli_get_trigger_area_flags(&local, 1);
     offset = (index << 1) + 0x2264;
-    if ((direction & 1) != 0) {
+    if ((area_flags & 1) != 0) {
         value = *(s16 *)((u8 *)object + offset);
         value += 1;
         *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
@@ -210,28 +210,28 @@ void fn_1_DC648(void *object) {
     }
 }
 
-typedef struct Handler {
-    u8 unk_00[4];
-    void (*unk_04)(void);
-    void *unk_08;
-} Handler;
+typedef struct BgForGreenLightNode {
+    u8 next[4];
+    void (*drawFunc)(void);
+    void *work;
+} BgForGreenLightNode;
 
-// Registers the callback and its context with a newly allocated handler.
-void fn_1_DC6FC(void *context) {
+// Queues the draw of the green light.
+void bg_for_queue_green_light(void *context) {
     void *value;
-    Handler *handler;
+    BgForGreenLightNode *handler;
 
     value = ord_tbl_get_entry(0);
     handler = ord_tbl_alloc_node(12);
     if (handler != 0) {
-        handler->unk_04 = fn_1_DC764;
-        handler->unk_08 = context;
+        handler->drawFunc = bg_for_draw_green_light;
+        handler->work = context;
         ord_tbl_insert_node(value, handler);
     }
 }
 
 
-/* .rodata 0x66D0: the literals fn_1_DC208 and fn_1_DC454 pool before this function's own */
+/* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
 typedef struct {
     f32 x;
     f32 y;
@@ -241,28 +241,28 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0x108];
-    f32 unk_108;
-} SanProgress;
+    f32 rel_xpos;
+} CarProgress;
 
 
-extern void fn_1_869B0(s32, SanVec *);
-extern void fn_1_862A8(s32, SanVec *);
-extern SanProgress *fn_1_8627C(s32);
-extern void fn_1_6914(u8, SanVec *);
-extern f32 lbl_8006D188(s32);
+extern void car_get_road_forward(s32, SanVec *);
+extern void car_get_ground_normal(s32, SanVec *);
+extern CarProgress *car_get_progress(s32);
+extern void camera_get_view_interest(u8, SanVec *);
+extern f32 mathutil_sin(s32);
 
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void fn_800737E4(f32 (*)[4], s32);
-extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_80074A60(s32, s32);
-extern void lbl_8006D860(f32, f32, f32);
-extern void fn_80072B7C(u8);
-extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void fn_1_560F0(s32, f32 (*)[4]);
-extern void fn_80074A6C(void);
-extern void fn_80072270(f32 *);
+extern void gx_cache_set_projection(f32 (*)[4], s32);
+extern void objput_set_mul_color(f32, f32, f32, f32);
+extern void av_material_set_blend_override(s32, s32);
+extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
+extern void gx_cache_set_alpha_update(u8);
+extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
+extern void objput_set_tex_mtx(s32, f32 (*)[4]);
+extern void av_material_reset_blend_override(void);
+extern void gxutil_set_projectionv(f32 *);
 
-static inline void san_cross(const SanVec *a, const SanVec *b, SanVec *out) {
+static inline void bg_for_vec_cross(const SanVec *a, const SanVec *b, SanVec *out) {
     f32 ax, ay, az, bx, bz, by;
     f32 x, y, z;
 
@@ -283,12 +283,12 @@ static inline void san_cross(const SanVec *a, const SanVec *b, SanVec *out) {
     out->z = z;
 }
 
-/* retail translates mtxA in place (each fmadds result in its column-0 load register), as in fn_1_44A74 */
-void fn_1_DC764(Handler *handler) {
-    BgForWork *obj = handler->unk_08;
-    void *model = obj->unk_2260;
-    s32 port;
-    s16 mode;
+/* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
+void bg_for_draw_green_light(BgForGreenLightNode *handler) {
+    BgForWork *obj = handler->work;
+    void *model = obj->green_light_model;
+    s32 view;
+    s16 car;
     SanVec from;
     SanVec to;
     SanVec dir;
@@ -300,7 +300,7 @@ void fn_1_DC764(Handler *handler) {
     f32 mtx[3][4];
     f32 lateral;
     f32 d;
-    f32 d2;
+    f32 side_cos;
     f32 size;
     f32 scale;
     f32 base;
@@ -309,55 +309,55 @@ void fn_1_DC764(Handler *handler) {
     f32 t;
     s8 sign;
 
-    port = fn_1_5910();
-    mode = camera_get_mode();
-    if (mode == -1) {
+    view = camera_get_current_view();
+    car = camera_get_current_view_car();
+    if (car == -1) {
         return;
     }
-    if (obj->unk_2264[port] <= 0) {
+    if (obj->green_light_fade[view] <= 0) {
         return;
     }
-    fn_1_869B0(mode, &fwd);
-    fn_1_862A8(mode, &up);
-    san_cross(&fwd, &up, &side);
-    lateral = fn_1_8627C(mode)->unk_108;
-    fn_1_681C(port, &from);
-    fn_1_6914(port, &to);
+    car_get_road_forward(car, &fwd);
+    car_get_ground_normal(car, &up);
+    bg_for_vec_cross(&fwd, &up, &side);
+    lateral = car_get_progress(car)->rel_xpos;
+    camera_get_view_pos(view, &from);
+    camera_get_view_interest(view, &to);
     dir.x = to.x - from.x;
     dir.y = to.y - from.y;
     dir.z = to.z - from.z;
-    d = lbl_8006D6FC(&fwd, &dir);
+    d = mathutil_vec_cos_between_unchecked(&fwd, &dir);
     if (d > 0.0f) {
         sign = 1;
     } else {
         sign = -1;
     }
-    d2 = lbl_8006D6FC(&side, &dir);
-    wave = 0.85f + (f32)(0.15f * lbl_8006D188(65536.0f * (lbl_801A66A0 % 60) / 60.0f));
+    side_cos = mathutil_vec_cos_between_unchecked(&side, &dir);
+    wave = 0.85f + (f32)(0.15f * mathutil_sin(65536.0f * (game_frame_count % 60) / 60.0f));
     base = 0.0f;
     size = base + (f64)(wave / 2.0f * PPC_FABS(d));
-    scale = size * obj->unk_2264[port] / 30.0f;
+    scale = size * obj->green_light_fade[view] / 30.0f;
     GXGetProjectionv(proj);
     C_MTXOrtho(ortho, 5.0f, -5.0f, -5.0f, 5.0f, 0.1f, 90000.0f);
-    fn_800737E4(ortho, 1);
-    lbl_8006D7F4(0.0f, 0.0f, -0.1f);
-    fn_80072558();
-    fn_1_5621C(scale, scale, scale, 1.0f);
-    fn_80074A60(1, 1);
-    x = -(sign * (d2 + lateral / 60.0f));
-    lbl_8006D860(1.0 / (1.0 + (f64)(3.0 * PPC_FABS(x))), 1.0f, 1.0f);
+    gx_cache_set_projection(ortho, 1);
+    mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -0.1f);
+    gxutil_load_pos_nrm_mtxA();
+    objput_set_mul_color(scale, scale, scale, 1.0f);
+    av_material_set_blend_override(1, 1);
+    x = -(sign * (side_cos + lateral / 60.0f));
+    mathutil_mtxA_from_scale_xyz(1.0 / (1.0 + (f64)(3.0 * PPC_FABS(x))), 1.0f, 1.0f);
     t = (x > 0.0f) ? 0.0f : -(3.0f * x);
     mathutil_mtxA_translate_x(t);
-    fn_80072B7C(0);
-    fn_1_56000(1, 3, 0);
-    lbl_8006DB74(mtx);
-    fn_1_560F0(0, mtx);
-    fn_1_556B8(model);
-    fn_80072B7C(1);
-    fn_1_56000(1, 3, 1);
-    fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
-    fn_80074A6C();
-    fn_80072270(proj);
+    gx_cache_set_alpha_update(0);
+    objput_set_z_mode(1, 3, 0);
+    mathutil_mtxA_to_mtx(mtx);
+    objput_set_tex_mtx(0, mtx);
+    objput_draw_model_immediate(model);
+    gx_cache_set_alpha_update(1);
+    objput_set_z_mode(1, 3, 1);
+    objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
+    av_material_reset_blend_override();
+    gxutil_set_projectionv(proj);
 }
 
 #include "rel/main_rel/bg_lig.h"
@@ -365,17 +365,17 @@ void fn_1_DC764(Handler *handler) {
 
 
 
-void fn_1_DCB10(void) {
+void bg_for_spawn_smoke(void) {
     CourseFile **global;
     s32 i;
     CourseSpawn *entry;
 
-    global = &lbl_1_bss_3BE0;
+    global = &stcoli_data;
     i = 0;
     entry = (*global)->spawns;
     while (i < (*global)->spawn_count) {
         if (entry->flags & 2) {
-            bg_lig_spawn_spark_particle(&entry->pos, 6.0f);
+            bg_lig_spawn_smoke(&entry->pos, 6.0f);
         }
         i++;
         entry++;
@@ -384,19 +384,19 @@ void fn_1_DCB10(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-s32 fn_1_DCB9C(s32 value, void **data) {
+s32 bg_for_register_model(s32 value, void **data) {
     BgForWork *obj;
 
-    obj = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
+    obj = (BgForWork *)current_background.work;
     switch (value) {
     case 0:
-        obj->unk_1584 = *data;
+        obj->leaf_model = *data;
         break;
     case 1:
         obj->flare.model = *data;
         break;
     case 2:
-        obj->unk_2260 = *data;
+        obj->green_light_model = *data;
         break;
     }
     return 1;

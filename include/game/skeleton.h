@@ -104,11 +104,11 @@ typedef struct Skeleton {
 CHECK_SIZE(Skeleton, 0x70);
 CHECK_OFFSET(Skeleton, motion.frame, 0x4C);
 
-void fn_1_4247C(Skeleton *skeleton, SkeletonJoint *joints, u16 *file);
-void fn_1_426AC(Skeleton *skeleton, const JointMirror *mirror);
-void fn_1_426E4(Skeleton *skeleton, MotionArchive *motions);
-void fn_1_4270C(Skeleton *skeleton, const MotionRange *range, u32 motion);
-void fn_1_42E74(Skeleton *skeleton);
-void fn_1_43058(Skeleton *skeleton, u16 frame_a, u16 frame_b, f32 t);
+void skl_init(Skeleton *skeleton, SkeletonJoint *joints, u16 *file);
+void skl_set_mirror_table(Skeleton *skeleton, const JointMirror *mirror);
+void skl_set_motion_table(Skeleton *skeleton, MotionArchive *motions);
+void skl_set_motion(Skeleton *skeleton, const MotionRange *range, u32 motion);
+void skl_update(Skeleton *skeleton);
+void skl_update_lerp_frames(Skeleton *skeleton, u16 frame_a, u16 frame_b, f32 t);
 
 #endif  // GAME_SKELETON_H

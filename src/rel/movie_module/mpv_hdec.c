@@ -9,8 +9,8 @@
 extern void mpvdec_ResetDcPredictors(MPVContext *context);
 extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
-extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
-extern int mpv_classify_start_code(const u8 *data);
+extern u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
+extern int MPV_CheckDelim(const u8 *data);
 extern void mpvhdec_DecSlice();
 
 extern int atoi(const char *str);
@@ -20,66 +20,66 @@ extern s32 MPVABDEC_IntraBlockDc11(MPVContext *context, MPVCodingBlock *block);
 extern s32 MPVABDEC_NintraBlock(MPVContext *context, MPVCodingBlock *block);
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
-extern s32 fn_12_72F4(MPVContext *context);
-extern void MPVVLC_IndexToCoord(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern s32 MPVCDEC_NintraBlocks(MPVContext *context);
+extern void MPVVLC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
 extern void MPVVLC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void MPVVLC_SetEndFrame(MPVContext *context, s32 count);
-extern void MPVUMC_CopyIntraBlocks(MPVContext *context, s32 count);
-extern void MPVUMC_ReconstructI(MPVContext *context);
-extern void MPVUMC_ReconstructP(MPVContext *context);
-extern void MPVUMC_ReconstructB(MPVContext *context);
-extern void MPVUMC_ReconstructSkipped(MPVContext *context);
-extern void fn_12_77F4(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void fn_12_7870(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
-extern void fn_12_78C0(MPVContext *context, s32 count);
-extern void fn_12_7940(MPVContext *context, s32 count);
-extern void fn_12_86B8(MPVContext *context);
-extern void fn_12_873C(MPVContext *context);
-extern void fn_12_879C(MPVContext *context);
-extern void fn_12_87FC(MPVContext *context);
-extern void fn_12_89D4(MPVContext *context);
-extern void fn_12_8A10(MPVContext *context);
+extern void MPVVLC_SkipBMacroblocks(MPVContext *context, s32 count);
+extern void MPVUMC_SkipPMacroblocks(MPVContext *context, s32 count);
+extern void MPVUMC_ReconstructBidirect(MPVContext *context);
+extern void MPVUMC_ReconstructBackward(MPVContext *context);
+extern void MPVUMC_ReconstructForward(MPVContext *context);
+extern void MPVUMC_ReconstructIntra(MPVContext *context);
+extern void MPVCDEC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern void MPVCDEC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
+extern void MPVCDEC_SkipBMacroblocks(MPVContext *context, s32 count);
+extern void MPVCDEC_SkipPMacroblocks(MPVContext *context, s32 count);
+extern void MPVCDEC_ReconstructBidirect(MPVContext *context);
+extern void MPVCDEC_ReconstructBackward(MPVContext *context);
+extern void MPVCDEC_ReconstructForward(MPVContext *context);
+extern void MPVCDEC_ReconstructForwardRef(MPVContext *context);
+extern void MPVCDEC_ReconstructIntra(MPVContext *context);
+extern void MPVCDEC_ReconstructIntraRef(MPVContext *context);
 extern void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream);
 extern void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream);
-extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 size);
-extern void UTY_MemsetD(u32 *dst, u32 value, u32 count);
+extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 count);
+extern void UTY_MemsetDword(u32 *dst, u32 value, u32 count);
 
 static void (*const mpvhdec_tbl_768[5])(MPVContext *, SJ *) = {
     0, mpvdec_DecodeIMacroblocks, mpvdec_DecodePMacroblocks, mpvdec_DecodeBMacroblocks, mpvdec_DecodeDMacroblocks
 };
 static void (*const mpvhdec_tbl_77C[2][5])(MPVContext *, s32) = {
-    { 0, 0, MPVUMC_CopyIntraBlocks, MPVVLC_SetEndFrame, 0 },
-    { 0, 0, fn_12_7940, fn_12_78C0, 0 }
+    { 0, 0, MPVUMC_SkipPMacroblocks, MPVVLC_SkipBMacroblocks, 0 },
+    { 0, 0, MPVCDEC_SkipPMacroblocks, MPVCDEC_SkipBMacroblocks, 0 }
 };
 static const MPVOffsetFunction mpvhdec_tbl_7A4[2] = {
-    MPVVLC_GetMacroblockOffset, fn_12_7870
+    MPVVLC_GetMacroblockOffset, MPVCDEC_GetMacroblockOffset
 };
 static const MPVOffsetFunction mpvhdec_tbl_7AC[2] = {
-    MPVVLC_IndexToCoord, fn_12_77F4
+    MPVVLC_CalcMacroblockOffset, MPVCDEC_CalcMacroblockOffset
 };
 static void (*const mpvhdec_tbl_7B4[2][2][5])(MPVContext *) = {
     {
-        { 0, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped },
-        { 0, fn_12_8A10, fn_12_8A10, fn_12_89D4, fn_12_8A10 }
+        { 0, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra },
+        { 0, MPVCDEC_ReconstructIntraRef, MPVCDEC_ReconstructIntraRef, MPVCDEC_ReconstructIntra, MPVCDEC_ReconstructIntraRef }
     },
     {
-        { 0, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped, MPVUMC_ReconstructSkipped },
-        { 0, fn_12_89D4, fn_12_89D4, fn_12_89D4, fn_12_89D4 }
+        { 0, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra, MPVUMC_ReconstructIntra },
+        { 0, MPVCDEC_ReconstructIntra, MPVCDEC_ReconstructIntra, MPVCDEC_ReconstructIntra, MPVCDEC_ReconstructIntra }
     }
 };
 static void (*const mpvhdec_tbl_804[2][5])(MPVContext *) = {
-    { 0, 0, MPVUMC_ReconstructB, MPVUMC_ReconstructB, 0 },
-    { 0, 0, fn_12_87FC, fn_12_879C, 0 }
+    { 0, 0, MPVUMC_ReconstructForward, MPVUMC_ReconstructForward, 0 },
+    { 0, 0, MPVCDEC_ReconstructForwardRef, MPVCDEC_ReconstructForward, 0 }
 };
 static void (*const mpvhdec_tbl_82C[2][5])(MPVContext *) = {
-    { 0, 0, 0, MPVUMC_ReconstructP, 0 },
-    { 0, 0, 0, fn_12_873C, 0 }
+    { 0, 0, 0, MPVUMC_ReconstructBackward, 0 },
+    { 0, 0, 0, MPVCDEC_ReconstructBackward, 0 }
 };
 static void (*const mpvhdec_tbl_854[2][5])(MPVContext *) = {
-    { 0, 0, 0, MPVUMC_ReconstructI, 0 },
-    { 0, 0, 0, fn_12_86B8, 0 }
+    { 0, 0, 0, MPVUMC_ReconstructBidirect, 0 },
+    { 0, 0, 0, MPVCDEC_ReconstructBidirect, 0 }
 };
 extern SJ *SJMEM_Create(void *data, s32 size);
 int MPVHDEC_DecHeader(void *handle, SJ *stream);
@@ -104,9 +104,9 @@ SJ *stream;
     u32 value;
     int consumed;
 
-    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    bit_offset = (context->header_chunk.data - (const u8 *)words) * 8;
+    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
+    words = (const u32 *)((uintptr_t)context->chunk.data & ~3);
+    bit_offset = (context->chunk.data - (const u8 *)words) * 8;
     first_bits = BE32(words[0]);
     second_word = BE32(words[1]);
     words += 2;
@@ -164,16 +164,16 @@ SJ *stream;
         } else {
             bits <<= 9;
         }
-        consumed = ((const u8 *)(words - 2) + ((bit_offset + 7) >> 3)) - context->header_chunk.data;
-        if (context->header_chunk.len <= consumed) {
+        consumed = ((const u8 *)(words - 2) + ((bit_offset + 7) >> 3)) - context->chunk.data;
+        if (context->chunk.len <= consumed) {
             return;
         }
     }
 
-    context->header_bit_offset = bit_offset & 7;
-    consumed = ((const u8 *)(words - 2) + ((bit_offset - context->header_bit_offset + 7) >> 3)) - context->header_chunk.data;
-    SJ_SplitChunk(&context->header_chunk, consumed, &context->header_chunk, &remainder);
-    stream->interface->put_chunk(stream, 0, &context->header_chunk);
+    context->chunk_bit_offset = bit_offset & 7;
+    consumed = ((const u8 *)(words - 2) + ((bit_offset - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data;
+    SJ_SplitChunk(&context->chunk, consumed, &context->chunk, &remainder);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     context->decode_macroblock(context, stream);
 }
@@ -187,7 +187,7 @@ int MPV_MoveChunk(SJ *stream, int channel, int size) {
     return chunk.len;
 }
 
-static inline int C2C8_MPV_MoveChunk(SJ *stream, int channel, int size) {
+static inline int mpvhdec_MoveChunk(SJ *stream, int channel, int size) {
     SJCK chunk;
     int source_channel = channel;
     channel = channel == 0;
@@ -211,7 +211,7 @@ static inline int mpvhdec_ReadDelimSj(SJ *stream) {
                                                                                          &chunk);
             return 0;
         }
-        delimiter = mpv_find_start_code_fwd(chunk.data, chunk.len, -1);
+        delimiter = MPV_SearchDelim(chunk.data, chunk.len, -1);
         if (delimiter != 0) {
             break;
         }
@@ -220,7 +220,7 @@ static inline int mpvhdec_ReadDelimSj(SJ *stream) {
         stream->interface->unget_chunk(stream, 1,
                                                                                      &remainder);
     }
-    delimiter_type = mpv_classify_start_code(delimiter);
+    delimiter_type = MPV_CheckDelim(delimiter);
     SJ_SplitChunk(&chunk, delimiter - chunk.data, &chunk, &remainder);
     stream->interface->put_chunk(stream, 0, &chunk);
     stream->interface->unget_chunk(stream, 1,
@@ -231,41 +231,41 @@ static inline int mpvhdec_ReadDelimSj(SJ *stream) {
 static inline int mpvhdec_DetectDecoderMode(MPVContext *context, const u8 *data, int length) {
     const u8 *delimiter;
     int delimiter_type;
-    if (context->field_12D4 != 0) {
-        return context->field_12D4;
+    if (context->stream_type != 0) {
+        return context->stream_type;
     }
-    delimiter = mpv_find_start_code_fwd((u8 *)data, length, 0x40);
+    delimiter = MPV_SearchDelim((u8 *)data, length, 0x40);
     if (delimiter == 0) {
-        return context->field_12D4;
+        return context->stream_type;
     }
     delimiter += 4;
-    delimiter = mpv_find_start_code_fwd((u8 *)delimiter, length - (delimiter - data), -1);
+    delimiter = MPV_SearchDelim((u8 *)delimiter, length - (delimiter - data), -1);
     if (delimiter == 0) {
-        return context->field_12D4;
+        return context->stream_type;
     }
-    delimiter_type = mpv_classify_start_code(delimiter);
+    delimiter_type = MPV_CheckDelim(delimiter);
     if (delimiter_type & 0x10) {
-        context->field_12D4 = 2;
+        context->stream_type = 2;
     } else if (delimiter_type != 0) {
-        context->field_12D4 = 1;
+        context->stream_type = 1;
     }
-    return context->field_12D4;
+    return context->stream_type;
 }
 
-static inline int mpvhdec_SeekPictureData(MPVContext *context, SJ *stream, int wanted_mask) {
+static inline int mpvhdec_SeekDelim(MPVContext *context, SJ *stream, int wanted_mask) {
     int condition;
     int error;
     int delimiter_type;
     condition =
         context->condition_state.conditions[1];
-    if (context->field_12C0 != 0) {
-        context->field_12C0 = 0;
-        context->field_12C4++;
-        context->error_info.decoded_count++;
+    if (context->error_pending != 0) {
+        context->error_pending = 0;
+        context->error_total++;
+        context->error_info.error_count++;
         if (condition == 0) {
             return -2;
         }
-        context->error_info.skipped_count++;
+        context->error_info.recovered_count++;
     }
     if (condition == 0) {
         error = -2;
@@ -281,7 +281,7 @@ static inline int mpvhdec_SeekPictureData(MPVContext *context, SJ *stream, int w
             error = 0;
             break;
         }
-        if (C2C8_MPV_MoveChunk(stream, 1, 4) != 4) {
+        if (mpvhdec_MoveChunk(stream, 1, 4) != 4) {
             break;
         }
     }
@@ -291,18 +291,18 @@ static inline int mpvhdec_SeekPictureData(MPVContext *context, SJ *stream, int w
 int MPVHDEC_DecPicture(MPVContext *context, SJ *stream) {
     int error;
 
-    context->field_12F4 =
+    context->callback_countdown =
         context->condition_state.conditions[7];
     for (;;) {
         SJCK chunk;
 
-        error = mpvhdec_SeekPictureData((MPVContext *)context, stream, -1);
+        error = mpvhdec_SeekDelim((MPVContext *)context, stream, -1);
         if (error != 0) {
             return MPV_ReportError(context, error);
         }
         stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &chunk);
         stream->interface->unget_chunk(stream, 1, &chunk);
-        if (chunk.len >= 4 && (mpv_classify_start_code(chunk.data) & 1) != 0) {
+        if (chunk.len >= 4 && (MPV_CheckDelim(chunk.data) & 1) != 0) {
             mpvhdec_DecSlice(context, stream);
         } else {
             return 0;
@@ -322,14 +322,14 @@ int MPV_GoNextDelimSj(SJ *stream) {
             delimiter_type = 0;
             break;
         }
-        delimiter = ((const unsigned char *)mpv_find_start_code_fwd( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
+        delimiter = ((const unsigned char *)MPV_SearchDelim( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
         if (delimiter == 0) {
             SJ_SplitChunk( &chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0, &chunk);
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
-        delimiter_type = ((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(delimiter)));
+        delimiter_type = ((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(delimiter)));
         SJ_SplitChunk( &chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);
@@ -348,9 +348,9 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
         current = data + offset;
         if (strncmp((const char *)(current += 4), "IDCPREC", 7) == 0) {
             if (atoi((const char *)current + 0x10) == 0) {
-                context->field_12E4 = 0;
+                context->intra_dc_precision = 0;
             } else {
-                context->field_12E4 = 3;
+                context->intra_dc_precision = 3;
             }
         }
         if (strncmp((const char *)current, "STCCODE", 7) == 0) {
@@ -358,24 +358,24 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
             context->stc_code_1 = atoi((const char *)current + 0x18);
             context->stc_code_2 = atoi((const char *)current + 0x20);
         }
-        if (((int)mpv_classify_start_code( (const u8 *)(const unsigned char *)(current))) != 0) {
+        if (((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
             break;
         }
         offset++;
     }
-    if (context->field_12E4 == 0) {
+    if (context->intra_dc_precision == 0) {
         context->decode_intra_block = MPVABDEC_IntraBlock;
-        context->y_dc_size = lbl_12_bss_6918;
-        context->chroma_dc_size = lbl_12_bss_6914;
+        context->y_dc_size = mpvvlc_y_dcsiz;
+        context->chroma_dc_size = mpvvlc_c_dcsiz;
     } else {
         context->decode_intra_block = MPVABDEC_IntraBlockDc11;
-        context->y_dc_size = lbl_12_bss_6910;
-        context->chroma_dc_size = lbl_12_bss_690C;
+        context->y_dc_size = mpvvlc2_y_dcsiz;
+        context->chroma_dc_size = mpvvlc2_c_dcsiz;
     }
     if (context->stc_code_0 == 8) {
         result = -1;
     } else {
-        if (context->field_12E4 == 0) {
+        if (context->intra_dc_precision == 0) {
             context->decode_intra_block = MPVABDEC_IntraBlock;
         } else {
             context->decode_intra_block = MPVABDEC_IntraBlockDc11;
@@ -400,7 +400,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     delimiter_offset = 4;
     index = context->user_data_index;
     while (delimiter_offset < length - 3) {
-        if ((int)mpv_classify_start_code(data + delimiter_offset) != 0) {
+        if ((int)MPV_CheckDelim(data + delimiter_offset) != 0) {
             break;
         }
         delimiter_offset++;
@@ -481,7 +481,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
         shift++;                                                \
     }
 
-s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
+s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *stream) {
     SJCK result;
     u32 word;
     s32 shift;
@@ -496,9 +496,9 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
     s32 mode;
 
     ctx->user_data_index = 3;
-    movie->interface->get_chunk(movie, 1, 0x7fffffff, &ctx->header_chunk);
-    p = (u32 *)((uintptr_t)ctx->header_chunk.data & ~3);
-    shift = ((u8 *)ctx->header_chunk.data - (u8 *)p) * 8;
+    stream->interface->get_chunk(stream, 1, 0x7fffffff, &ctx->chunk);
+    p = (u32 *)((uintptr_t)ctx->chunk.data & ~3);
+    shift = ((u8 *)ctx->chunk.data - (u8 *)p) * 8;
     word = BE32(p[1]);
     p += 2;
     if (shift >= 32) { word = BE32(*p++); shift -= 32; }
@@ -535,12 +535,12 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
     ctx->decode_macroblock = mpvhdec_tbl_768[type];
     ctx->skip_macroblocks = mpvhdec_tbl_77C[ne][type];
     ctx->decode_intra_blocks = MPVCDEC_IntraBlocks;
-    ctx->decode_nonintra_blocks = fn_12_72F4;
-    ctx->motion_intra = mpvhdec_tbl_7B4[mode][ne][type];
-    ctx->motion_backward = mpvhdec_tbl_82C[ne][type];
-    ctx->motion_forward = mpvhdec_tbl_804[ne][type];
-    ctx->motion_bidirect = mpvhdec_tbl_854[ne][type];
-    ctx->motion_skipped = ctx->motion_forward;
+    ctx->decode_nonintra_blocks = MPVCDEC_NintraBlocks;
+    ctx->reconstruct_intra = mpvhdec_tbl_7B4[mode][ne][type];
+    ctx->reconstruct_backward = mpvhdec_tbl_82C[ne][type];
+    ctx->reconstruct_forward = mpvhdec_tbl_804[ne][type];
+    ctx->reconstruct_bidirect = mpvhdec_tbl_854[ne][type];
+    ctx->reconstruct_skipped = ctx->reconstruct_forward;
 
     /* skip extra information: 1-bit flag followed by an 8-bit byte */
     for (;;) {
@@ -560,15 +560,15 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
         } else {
             current <<= 9;
         }
-        if (ctx->header_chunk.len <= (s32)(((u8 *)(p - 2) + ((shift + 7) >> 3)) - ctx->header_chunk.data)) {
+        if (ctx->chunk.len <= (s32)(((u8 *)(p - 2) + ((shift + 7) >> 3)) - ctx->chunk.data)) {
             return -3;
         }
     }
 
-    ctx->header_bit_offset = shift & 7;
-    SJ_SplitChunk(&ctx->header_chunk, ((u8 *)(p - 2) + ((shift - ctx->header_bit_offset + 7) >> 3)) - ctx->header_chunk.data, &ctx->header_chunk, &result);
-    movie->interface->put_chunk(movie, 0, &ctx->header_chunk);
-    movie->interface->unget_chunk(movie, 1, &result);
+    ctx->chunk_bit_offset = shift & 7;
+    SJ_SplitChunk(&ctx->chunk, ((u8 *)(p - 2) + ((shift - ctx->chunk_bit_offset + 7) >> 3)) - ctx->chunk.data, &ctx->chunk, &result);
+    stream->interface->put_chunk(stream, 0, &ctx->chunk);
+    stream->interface->unget_chunk(stream, 1, &result);
     return 0;
 }
 
@@ -585,10 +585,10 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
 
     context->user_data_index = 2;
     context->condition_state.picture.group_count++;
-    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
+    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
+    words = (const u32 *)((uintptr_t)context->chunk.data & ~3);
     word = BE32(words[1]);
-    bit_offset = (context->header_chunk.data - (u8 *)words) << 3;
+    bit_offset = (context->chunk.data - (u8 *)words) << 3;
     words += 2;
     if (bit_offset >= 32) {
         word = BE32(*words++);
@@ -641,11 +641,11 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
         bit_offset++;
     }
 
-    context->header_bit_offset = bit_offset & 7;
-    SJ_SplitChunk(&context->header_chunk,
-                  (const u8 *)(words - 2) + ((bit_offset - context->header_bit_offset + 7) >> 3) - context->header_chunk.data,
-                  &context->header_chunk, &remainder);
-    stream->interface->put_chunk(stream, 0, &context->header_chunk);
+    context->chunk_bit_offset = bit_offset & 7;
+    SJ_SplitChunk(&context->chunk,
+                  (const u8 *)(words - 2) + ((bit_offset - context->chunk_bit_offset + 7) >> 3) - context->chunk.data,
+                  &context->chunk, &remainder);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;
 }
@@ -704,9 +704,9 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     uintptr_t word;
 
     context->user_data_index = 1;
-    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    shift = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
+    stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
+    p = (u32 *)((uintptr_t)context->chunk.data & ~3);
+    shift = ((u8 *)context->chunk.data - (u8 *)p) * 8;
     word = BE32(p[1]);
     p += 2;
     if (shift >= 32) {
@@ -732,19 +732,19 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     if (flag != 0) {
         for (i = 0; i < 64; i++) {
             GET_BITS(8, value)
-            context->intra_quant_matrix[lbl_12_bss_4E00[i]] = value;
+            context->intra_quant_matrix[mpv_scan_index_table[i]] = value;
         }
     } else {
-        UTY_MemcpyD((u32 *)context->intra_quant_matrix, (u32 *)lbl_12_bss_4DC0, 16);
+        UTY_MemcpyD((u32 *)context->intra_quant_matrix, (u32 *)mpv_default_intra_matrix, 16);
     }
     GET_BIT(flag)
     if (flag != 0) {
         for (j = 0; j < 64; j++) {
             GET_BITS(8, value)
-            context->nonintra_quant_matrix[lbl_12_bss_4E00[j]] = value;
+            context->nonintra_quant_matrix[mpv_scan_index_table[j]] = value;
         }
     } else {
-        UTY_MemsetD((u32 *)context->nonintra_quant_matrix, 0x10101010, 16);
+        UTY_MemsetDword((u32 *)context->nonintra_quant_matrix, 0x10101010, 16);
     }
 
     context->condition_state.picture.macroblocks_per_row = (context->condition_state.picture.width + 15) >> 4;
@@ -775,30 +775,30 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
         context->get_offsets = mpvhdec_tbl_7AC[next];
     }
 
-    context->header_bit_offset = shift & 7;
-    SJ_SplitChunk( &context->header_chunk, ((const u8 *)(p - 2) + ((shift - context->header_bit_offset + 7) >> 3)) - context->header_chunk.data, &context->header_chunk, &remainder);
-    stream->interface->put_chunk(stream, 0, &context->header_chunk);
+    context->chunk_bit_offset = shift & 7;
+    SJ_SplitChunk( &context->chunk, ((const u8 *)(p - 2) + ((shift - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data, &context->chunk, &remainder);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;
 }
 
-s32 MPVHDEC_DecHeaderMem(void *arg0, SJCK *args, s32 *result) {
+s32 MPVHDEC_DecHeaderMem(void *decoder, SJCK *header, s32 *result) {
     s32 status;
-    s32 elapsed;
-    SJ *movie;
+    s32 remaining;
+    SJ *stream;
 
-    movie = SJMEM_Create(args->data, args->len);
-    if (movie == 0) {
+    stream = SJMEM_Create(header->data, header->len);
+    if (stream == 0) {
         return -1;
     }
-    status = MPVHDEC_DecHeader(arg0, movie);
-    elapsed = movie->interface->get_num_data(movie, 1);
-    *result = args->len - elapsed;
-    movie->interface->destroy(movie);
+    status = MPVHDEC_DecHeader(decoder, stream);
+    remaining = stream->interface->get_num_data(stream, 1);
+    *result = header->len - remaining;
+    stream->interface->destroy(stream);
     return status;
 }
 
-static inline int C2C8_MPV_GoNextDelimSj(SJ *stream) {
+static inline int mpvhdec_GoNextDelimSj(SJ *stream) {
     SJCK chunk;
     SJCK remainder;
     const u8 *delimiter;
@@ -812,7 +812,7 @@ static inline int C2C8_MPV_GoNextDelimSj(SJ *stream) {
             delimiter_type = 0;
             break;
         }
-        delimiter = mpv_find_start_code_fwd(chunk.data, chunk.len, -1);
+        delimiter = MPV_SearchDelim(chunk.data, chunk.len, -1);
         if (delimiter == 0) {
             SJ_SplitChunk(&chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0,
@@ -821,7 +821,7 @@ static inline int C2C8_MPV_GoNextDelimSj(SJ *stream) {
                 stream, 1, &remainder);
             continue;
         }
-        delimiter_type = mpv_classify_start_code(delimiter);
+        delimiter_type = MPV_CheckDelim(delimiter);
         SJ_SplitChunk(&chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1,
@@ -839,10 +839,10 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
     s32 cnt;
     u8 *cursor;
     stream->interface->get_chunk(
-        stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
+        stream, 1, 0x7FFFFFFF, &context->chunk);
+    p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
+    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -851,13 +851,13 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
     if (bits) {
         initial <<= bits;
     }
-    context->header_bit_offset = bits & 7;
-    cnt = (bits - context->header_bit_offset + 7) >> 3;
+    context->chunk_bit_offset = bits & 7;
+    cnt = (bits - context->chunk_bit_offset + 7) >> 3;
     cursor = (u8 *)(p - 1) + cnt;
-    SJ_SplitChunk(&context->header_chunk, cursor - context->header_chunk.data, &context->header_chunk, &remainder);
-    stream->interface->put_chunk(stream, 0, &context->header_chunk);
+    SJ_SplitChunk(&context->chunk, cursor - context->chunk.data, &context->chunk, &remainder);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
-    C2C8_MPV_GoNextDelimSj(stream);
+    mpvhdec_GoNextDelimSj(stream);
 }
 
 static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
@@ -868,10 +868,10 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     s32 cnt;
     u8 *cursor;
     stream->interface->get_chunk(
-        stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
+        stream, 1, 0x7FFFFFFF, &context->chunk);
+    p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
+    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -880,15 +880,15 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     if (bits) {
         initial <<= bits;
     }
-    mpvhdec_ReadUserData((MPVContext *)context, context->header_chunk.data,
-               context->header_chunk.len);
-    context->header_bit_offset = bits & 7;
-    cnt = (bits - context->header_bit_offset + 7) >> 3;
+    mpvhdec_ReadUserData((MPVContext *)context, context->chunk.data,
+               context->chunk.len);
+    context->chunk_bit_offset = bits & 7;
+    cnt = (bits - context->chunk_bit_offset + 7) >> 3;
     cursor = (u8 *)(p - 1) + cnt;
-    SJ_SplitChunk(&context->header_chunk, cursor - context->header_chunk.data, &context->header_chunk, &remainder);
-    stream->interface->put_chunk(stream, 0, &context->header_chunk);
+    SJ_SplitChunk(&context->chunk, cursor - context->chunk.data, &context->chunk, &remainder);
+    stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
-    C2C8_MPV_GoNextDelimSj(stream);
+    mpvhdec_GoNextDelimSj(stream);
 }
 
 int MPVHDEC_DecHeader(void *handle, SJ *stream) {
@@ -913,7 +913,7 @@ int MPVHDEC_DecHeader(void *handle, SJ *stream) {
         return MPVM2V_DecHeader(context, stream);
     }
     for (;;) {
-        error = mpvhdec_SeekPictureData(context, stream, -1);
+        error = mpvhdec_SeekDelim(context, stream, -1);
         if (error != 0) {
             return MPV_ReportError(context, error);
         }
@@ -922,7 +922,7 @@ int MPVHDEC_DecHeader(void *handle, SJ *stream) {
         stream->interface->unget_chunk(stream, 1,
                                                                                      &chunk);
         delimiter_type =
-            chunk.len < 4 ? 0 : mpv_classify_start_code(chunk.data);
+            chunk.len < 4 ? 0 : MPV_CheckDelim(chunk.data);
         if (delimiter_type == 0 || (delimiter_type & 3) != 0) {
             break;
         }

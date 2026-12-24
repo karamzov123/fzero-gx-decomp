@@ -38,7 +38,7 @@ int SFPTS_WritePtsQue(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
         return 0;
     }
     if (sfpts_Write(&handle->buffers[buffer].work.ring.pts_queue, entry) == -1) {
-        return sflib_RecordError(handle, 0xFF000421);
+        return SFLIB_SetErr(handle, 0xFF000421);
     }
     return 0;
 }
@@ -65,7 +65,7 @@ static int sfpts_Search(SfdPtsEntry *entries, int current, int count, int capaci
 /* The handle moved on by the stride of its buffers, so that buffers[0] is the given buffer.
  * REVIEW NOTE: inferred helper.  Retail forms handle + buffer * 0x74 without the offset of buffers; the CC0
  * Shadow the Hedgehog source has the same helper in a later version of this function. */
-static inline SfdHandle *sfpts_GetQueue(SfdHandle *handle, int buffer) {
+static inline SfdHandle *sfpts_GetBufferBase(SfdHandle *handle, int buffer) {
     SfdHandle *base = (SfdHandle *)((u8 *)handle + buffer * sizeof(SfdBufferState));
     return base;
 }
@@ -83,7 +83,7 @@ int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, uintptr_t position, SfdPtsEn
     SfdHandle *base;
 
     output->pts = -1;
-    base = sfpts_GetQueue(handle, buffer);
+    base = sfpts_GetBufferBase(handle, buffer);
     entries = base->buffers[0].work.ring.pts_queue.entries;
     start = (uintptr_t)base->buffers[0].work.ring.supply.buffer;
     size = base->buffers[0].work.ring.supply.buffer_size;

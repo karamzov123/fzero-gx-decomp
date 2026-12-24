@@ -75,7 +75,7 @@ typedef struct AdxBasicDecoder {
     /* 0x40 */ s32 pcm_size;
     /* 0x44 */ s32 pcm_distance;
     /* 0x48 */ AdxDecodeParams decode;
-    /* 0x74 */ s32 field_74;
+    /* 0x74 */ s32 cleared_74;
     /* 0x78 */ AdxGetWriteInfo get_write_info;
     /* 0x7C */ void *get_write_object;
     /* 0x80 */ AdxAddWriteInfo add_write_info;
@@ -180,14 +180,14 @@ s32 ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, u8 *input, s32 length);
 void ADXB_ExecOneAhx(AdxBasicDecoder *decoder);
 
 /* adx_bahx.c: the AHX library installs its two hooks here. */
-extern void (*lbl_8017A280)(AdxBasicDecoder *decoder);
-extern void (*lbl_8017A284)(AhxPlayer *player, SJ *input);
+extern void (*ahxExecFunc)(AdxBasicDecoder *decoder);
+extern void (*ahxSetInputFunc)(AhxPlayer *player, SJ *input);
 void ADXB_SetAhxDecSmpl(AdxBasicDecoder *decoder, s32 samples);
 void ADXB_SetAhxInSj(AdxBasicDecoder *decoder, SJ *input);
 
 /* adx_bsc.c */
 AdxBasicDecoder *ADXB_Create(s32 max_channels, s16 *pcm_buffer, s32 pcm_size, s32 pcm_distance);
-void fn_80045D3C(AdxBasicDecoder *decoder); /* ADXB_Destroy */
+void ADXB_Destroy(AdxBasicDecoder *decoder); /* ADXB_Destroy */
 void ADXB_Init(void);
 s32 ADXB_DecodeHeader(AdxBasicDecoder *decoder, u8 *input, s32 length);
 void ADXB_EntryGetWrFunc(AdxBasicDecoder *decoder, AdxGetWriteInfo function, void *object);

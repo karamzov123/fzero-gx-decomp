@@ -28,7 +28,7 @@ s32 MPS_ClassifyStartCode(const u8 *data) {
     }
 }
 
-int MPS_ClassifyStartCodeExact(const u8 *data) {
+int MPS_CheckDelim(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
 
     value <<= 8;

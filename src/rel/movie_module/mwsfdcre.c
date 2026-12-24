@@ -18,13 +18,13 @@ typedef struct SfdBufferCreateConfig {
     const SfdTransportSetup *transport_setup;
     void *memory;
     int buffer_sizes[7];
-    int field_24;
-    int ring_alignment;
+    int unused_word;
+    int pack_size;
 } SfdBufferCreateConfig;
 
 typedef struct SfdCreateConfig {
     SfdBufferCreateConfig buffer;
-    int picture_user_buffer_minimum;
+    int frame_count;
     int maximum_width;
     int maximum_height;
     int video_output_format;
@@ -48,7 +48,7 @@ typedef struct SfdBufferSupply {
     void *buffer;
     int buffer_size;
     int extra_size;
-    int field_14;
+    int nonpositive_word;
 } SfdBufferSupply;
 
 typedef struct MwsPictureUserWork {
@@ -56,13 +56,13 @@ typedef struct MwsPictureUserWork {
     u8 element_buffer[0x7C0];
 } MwsPictureUserWork;
 
-extern const SfdTransportInterface lbl_12_rodata_B58; /* SFD_tr_in_mem */
-extern const SfdTransportInterface lbl_12_rodata_B90; /* SFD_tr_sd_mps */
-extern const SfdTransportInterface lbl_12_rodata_BD8; /* SFD_tr_vd_mpv */
-extern const SfdTransportInterface lbl_12_rodata_EC8; /* SFD_tr_vo_manu */
-extern const SfdTransportInterface lbl_12_rodata_A18; /* SFD_tr_ad_adxt */
-extern const SfdTransportInterface lbl_12_rodata_A80; /* SFD_tr_ao_auto_p */
-extern const SfdTransportInterface lbl_12_rodata_E90; /* SFD_tr_uo */
+extern const SfdTransportInterface SFD_tr_in_mem; /* SFD_tr_in_mem */
+extern const SfdTransportInterface SFD_tr_sd_mps; /* SFD_tr_sd_mps */
+extern const SfdTransportInterface SFD_tr_vd_mpv; /* SFD_tr_vd_mpv */
+extern const SfdTransportInterface SFD_tr_vo_manu; /* SFD_tr_vo_manu */
+extern const SfdTransportInterface SFD_tr_ad_adxt; /* SFD_tr_ad_adxt */
+extern const SfdTransportInterface SFD_tr_ao_auto_p; /* SFD_tr_ao_auto_p */
+extern const SfdTransportInterface SFD_tr_uo; /* SFD_tr_uo */
 
 extern SJ *SJMEM_Create(void *buffer, int size);                              /* SJMEM_Create */
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
@@ -71,7 +71,7 @@ extern void LSC_Destroy(LSC *loader);                                        /* 
 extern LSC *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
 extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
-extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
+extern int SFD_SetErrFn(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
 extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);             /* SFD_SetSupplySj */
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
@@ -109,18 +109,18 @@ extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);
 extern void mwSfdStartMem(MwsPlayer *player, void *data, int size);
 
 static const SfdTransportSetup mwsfd_mps_trsetup = {{
-    &lbl_12_rodata_B58, &lbl_12_rodata_B90, &lbl_12_rodata_BD8, &lbl_12_rodata_A18,
-    0, 0, &lbl_12_rodata_EC8, &lbl_12_rodata_A80, &lbl_12_rodata_E90
+    &SFD_tr_in_mem, &SFD_tr_sd_mps, &SFD_tr_vd_mpv, &SFD_tr_ad_adxt,
+    0, 0, &SFD_tr_vo_manu, &SFD_tr_ao_auto_p, &SFD_tr_uo
 }};
 static const SfdTransportSetup mwsfd_mpv_trsetup = {{
-    &lbl_12_rodata_B58, 0, &lbl_12_rodata_BD8, 0, 0, 0, &lbl_12_rodata_EC8, 0, 0
+    &SFD_tr_in_mem, 0, &SFD_tr_vd_mpv, 0, 0, 0, &SFD_tr_vo_manu, 0, 0
 }};
 static const SfdTransportSetup mwsfd_vonlysfd_trsetup = {{
-    &lbl_12_rodata_B58, &lbl_12_rodata_B90, &lbl_12_rodata_BD8, 0, 0, 0,
-    &lbl_12_rodata_EC8, 0, &lbl_12_rodata_E90
+    &SFD_tr_in_mem, &SFD_tr_sd_mps, &SFD_tr_vd_mpv, 0, 0, 0,
+    &SFD_tr_vo_manu, 0, &SFD_tr_uo
 }};
 
-MwsPlyInterface lbl_12_data_D38 = { /* mwsfd_if */
+MwsPlyInterface mwsfd_if = { /* mwsfd_if */
     {0, 0, 0}, mwSfdVsync, mwSfdExecSvrHndl, mwSfdDestroy, mwSfdStartFname, mwSfdStop, mwSfdGetStat, mwSfdGetTime,
     mwSfdPause, mwSfdSetOutVol, mwSfdGetOutVol, mwSfdSetOutPan, mwSfdGetOutPan, mwSfdStartSj, mwSfdStartMem
 };
@@ -216,32 +216,32 @@ int mwsfcre_CalcSfdWork(MwsCreateParams *params) {
     int work_vib;
     int bps;
     int file_type;
-    int sector_count;
+    int stream_count;
     long work_tab;
     int work_rfb;
 
-    sector_count = params->decoder_count;
+    stream_count = params->stream_count;
     file_type = params->file_type;
     bps = params->maximum_bps;
-    if (sector_count <= 0) {
-        sector_count = 1;
+    if (stream_count <= 0) {
+        stream_count = 1;
     }
     if (file_type == 2) {
-        work_sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        work_sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         work_sib = 0;
         work_vib = 0;
         work_aib = 0;
         work_adxibuf = 0;
         work_adxwk = 0;
     } else if (file_type == 3) {
-        work_sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        work_sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         work_vib = bps / 8 / 0x800 * 0x800 / 2 + 0x800;
         work_sib = 0;
         work_aib = 0;
         work_adxibuf = 0;
         work_adxwk = 0;
     } else {
-        work_sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        work_sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         work_vib = bps / 8 / 0x800 * 0x800 / 2 + 0x800;
         work_sib = 0;
         work_aib = 0x5DCC;
@@ -295,21 +295,21 @@ void MWSFCRE_SetSupplySj(MwsPlayer *player) {
         supply.buffer = player->memory_buffer;
         supply.buffer_size = player->memory_buffer_size;
         supply.extra_size = 0;
-        supply.field_14 = 0;
+        supply.nonpositive_word = 0;
     } else if (stream == player->input_sj) {
         supply.kind = 0;
         supply.stream_joint = stream;
         supply.buffer = player->input_buffer;
         supply.buffer_size = player->input_buffer_size;
         supply.extra_size = player->input_buffer_extra_size;
-        supply.field_14 = 0;
+        supply.nonpositive_word = 0;
     } else {
         supply.kind = player->supply_mode;
         supply.stream_joint = stream;
         supply.buffer = player->supply_buffer;
         supply.buffer_size = player->supply_buffer_size;
         supply.extra_size = player->supply_buffer_extra_size;
-        supply.field_14 = 0;
+        supply.nonpositive_word = 0;
     }
     if (SFD_SetSupplySj(sfd, &supply) != 0) {
         MWSFLIB_SetErrCode(-0x138);
@@ -390,35 +390,35 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
     MwsPictureUserConfig *picture_user;
     int current_height;
     int current_width;
-    int sector_count;
+    int stream_count;
     int bps;
 
     file_type = params->file_type;
     frame_count = params->frame_count;
     width = params->width;
     height = params->height;
-    sector_count = params->decoder_count;
+    stream_count = params->stream_count;
 
     bps = params->maximum_bps;
-    if (sector_count <= 0) {
-        sector_count = 1;
+    if (stream_count <= 0) {
+        stream_count = 1;
     }
     if (file_type == 2) {
-        sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         sib = 0;
         vib = 0;
         aib = 0;
         adxibuf = 0;
         adxwk = 0;
     } else if (file_type == 3) {
-        sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         vib = bps / 8 / 0x800 * 0x800 / 2 + 0x800;
         sib = 0;
         aib = 0;
         adxibuf = 0;
         adxwk = 0;
     } else {
-        sjb = sector_count * (bps / 8 / 0x800 * 0x800);
+        sjb = stream_count * (bps / 8 / 0x800 * 0x800);
         vib = bps / 8 / 0x800 * 0x800 / 2 + 0x800;
         sib = 0;
         aib = 0x5DCC;
@@ -494,7 +494,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
         player->input_buffer_extra_size = 0x800;
         break;
     }
-    create.buffer.ring_alignment = mwsfd_packsize;
+    create.buffer.pack_size = mwsfd_packsize;
     if (sib != 0) {
         sib = sib - sib % mwsfd_packsize;
     }
@@ -504,13 +504,13 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
     create.buffer.buffer_sizes[0] = sib;
     create.buffer.buffer_sizes[1] = vib;
     create.buffer.buffer_sizes[2] = aib;
-    create.picture_user_buffer_minimum = frame_count;
+    create.frame_count = frame_count;
     create.maximum_width = width;
     create.maximum_height = height;
     create.video_output_format = output_format;
     create.handle_memory = decoder_work;
     create.handle_memory_size = 0x4000;
-    fn_12_2A6FC(&mwsfd_mpvpara, reference_buffers, frame_buffers);
+    SFD_SetMpvParaTbl(&mwsfd_mpvpara, reference_buffers, frame_buffers);
     switch (file_type) {
     case 1:
         SFD_SetAdxtPara(&mwsfd_adxtpara);
@@ -525,7 +525,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
         MWSFSVM_Error("E20010703C mwPlyCreateSofdec: create error");
         return 0;
     }
-    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (SFD_SetErrFn(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E20010703D mwPlyCreateSofdec: set errcb");
         return 0;
@@ -571,7 +571,7 @@ static inline void mwsfcre_AttachPicUsrBuf(MwsPlayer *player) {
         return;
     }
     if (MWSFD_GetUsePicUsr() == 1) {
-        fn_12_2A434(player->sfd, buffer, frame_count + 3, element_size);
+        SFD_SetPicUsrBuf(player->sfd, buffer, frame_count + 3, element_size);
     }
 }
 
@@ -582,7 +582,7 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
         MWSFSVM_Error("E0203261: MWSFCRE_ResetSfdHn: SFD_Stop() failed.");
         return -1;
     }
-    if (sflib_SetErrorCallback(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
+    if (SFD_SetErrFn(sfd, MWSFLIB_SfdErrFunc, player) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
         MWSFSVM_Error("E0203262: MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.");
         return -1;
@@ -592,33 +592,33 @@ int MWSFCRE_ResetSfdHn(MwsPlayer *player) {
 }
 
 static inline void mwsfcre_SetSfdCond(MwsPlayer *player, MwsLibraryWork *work) {
-    double frame_time;
-    int frames;
-    int pool;
-    int frequency;
+    double rounded_delay;
+    int delay;
+    int latency;
+    int cycle;
     SfdHandle *sfd;
 
     sfd = player->sfd;
-    pool = work->frame_pool;
-    frequency = work->video_frequency;
+    latency = work->display_latency;
+    cycle = work->display_cycle;
     SFD_SetCond(sfd, 8, 0);
     SFD_SetCond(sfd, 1, 1);
     SFD_SetCond(sfd, 0, 0);
     SFD_SetCond(sfd, 0x17, 4);
-    frame_time = 0.5 + (double)(frequency * pool * 1000);
-    if ((double)(int)frame_time > frame_time) {
-        frames = (int)frame_time - 1;
+    rounded_delay = 0.5 + (double)(cycle * latency * 1000);
+    if ((double)(int)rounded_delay > rounded_delay) {
+        delay = (int)rounded_delay - 1;
     } else {
-        frames = (int)frame_time;
+        delay = (int)rounded_delay;
     }
-    SFD_SetCond(sfd, 0x2D, frames);
-    SFD_SetCond(sfd, 0x2C, frames);
-    SFD_SetCond(sfd, 0x2A, frames);
+    SFD_SetCond(sfd, 0x2D, delay);
+    SFD_SetCond(sfd, 0x2C, delay);
+    SFD_SetCond(sfd, 0x2A, delay);
     SFD_SetCond(sfd, 0xF, 2);
     SFD_SetCond(sfd, 0x33, 0);
     SFD_SetCond(sfd, 0xE, 0);
     SFD_SetCond(sfd, 0x1C, 0);
-    fn_12_2A5C8(sfd, 5, 0);
+    SFD_SetMpvCond(sfd, 5, 0);
 }
 
 static inline int mwsfcre_ChkMallocFn(const MwsCreateParams *params) {
@@ -636,7 +636,7 @@ static inline int mwsfcre_ChkMallocFn(const MwsCreateParams *params) {
     return result;
 }
 
-static inline void mwsfcre_InitCompoWork(MwsPlayer *player, const MwsCreateParams *params) {
+static inline void mwsfcre_InitMalloc(MwsPlayer *player, const MwsCreateParams *params) {
     long index;
 
     player->arena = params->work;
@@ -656,7 +656,7 @@ MwsPlayer *mwPlyCreateSofdec(MwsCreateParams *params) {
     SFXHandle *sfx;
     int flow_limit;
     int index;
-    int sector_count;
+    int stream_count;
     int maximum_bps;
     int file_type;
 
@@ -687,7 +687,7 @@ MwsPlayer *mwPlyCreateSofdec(MwsCreateParams *params) {
     if (player != 0) {
         memset(player, 0, sizeof(*player));
     }
-    mwsfcre_InitCompoWork(player, params);
+    mwsfcre_InitMalloc(player, params);
 
     sfd = mwsfcre_CreateSfd(player, params);
     player->sfd = sfd;
@@ -698,18 +698,18 @@ MwsPlayer *mwPlyCreateSofdec(MwsCreateParams *params) {
     }
     mwsfcre_AttachPicUsrBuf(player);
 
-    sector_count = params->decoder_count;
+    stream_count = params->stream_count;
     file_type = params->file_type;
     maximum_bps = params->maximum_bps;
-    if (sector_count <= 0) {
-        sector_count = 1;
+    if (stream_count <= 0) {
+        stream_count = 1;
     }
     if (file_type == 2) {
-        flow_limit = sector_count * (maximum_bps / 8 / 0x800 * 0x800);
+        flow_limit = stream_count * (maximum_bps / 8 / 0x800 * 0x800);
     } else if (file_type == 3) {
-        flow_limit = sector_count * (maximum_bps / 8 / 0x800 * 0x800);
+        flow_limit = stream_count * (maximum_bps / 8 / 0x800 * 0x800);
     } else {
-        flow_limit = sector_count * (maximum_bps / 8 / 0x800 * 0x800);
+        flow_limit = stream_count * (maximum_bps / 8 / 0x800 * 0x800);
     }
     mwsfcre_SetSfdCond(player, work);
 
@@ -726,21 +726,21 @@ MwsPlayer *mwPlyCreateSofdec(MwsCreateParams *params) {
         mwSfdDestroy(player);
         return 0;
     }
-    player->interface = &lbl_12_data_D38;
+    player->interface = &mwsfd_if;
     player->flow_limit = flow_limit;
     player->create = *params;
     player->playback_mode = 1;
     player->decoder_server_active = 0;
     player->status = 0;
-    player->field_050 = params->composition_mode;
+    player->composition_mode = params->composition_mode;
     if (SFD_GetTrHn(sfd, 3, &player->adxt) != 0) {
         player->adxt = 0;
     }
-    player->field_06C = 1;
+    player->unread_one = 1;
     player->concat_play = 0;
     player->terminating_supply = 0;
     player->paused = 0;
-    player->field_073 = 0;
+    player->cleared_byte = 0;
     player->sleeping_server = 0;
     MWSFSVR_SetHnMwplySvrFlg(player, 0);
     MWSFSVR_SetHnSfdSvrFlg(player, 0);
@@ -862,7 +862,7 @@ static inline void MWSFCRE_DestroySfd(MwsPlayer *player) {
     }
     memset(player, 0, sizeof(*player));
     player->used = 0;
-    player->interface = &lbl_12_data_D38;
+    player->interface = &mwsfd_if;
 }
 
 void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
@@ -903,10 +903,10 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
     inf.file_type = file_type;
     inf.width = header.width;
     inf.height = header.height;
-    inf.field_10 = header.frame_rate;
-    inf.field_14 = header.sample_rate;
-    inf.field_18 = header.channel_count;
-    UTY_GetHeaderInfo(data, size, &inf);
+    inf.frame_rate = header.frame_rate;
+    inf.sample_rate = header.sample_rate;
+    inf.channel_count = header.channel_count;
+    UTY_GetMaxFrmNum(data, size, &inf);
     if (inf.file_type == 0) {
         playable = 0;
     } else if (inf.width * inf.height > 0x65400) {

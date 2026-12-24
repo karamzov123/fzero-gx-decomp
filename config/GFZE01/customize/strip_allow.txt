@@ -1,23 +1,23 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
 # Static helpers inlined into customize.c whose out-of-line bodies are stripped:
 preload_archives               # customize.c, inlined into _prolog
-customize_save_panel           # customize.c, inlined into fn_3_4380
+customize_draw_white_window           # customize.c, inlined into customize_fzcar_sel_init
 message_position               # customize.c, inlined into dialog helpers
-customize_default_parts        # customize.c, inlined into fn_3_0
+customize_default_parts        # customize.c, inlined into customize_set_parts_from_garage_slot
 customize_input_blocked        # customize.c, inlined into the scene functions
-customize_change_scene         # customize.c, inlined into the scene functions
-customize_set_confirm          # customize.c, inlined into fn_3_48E0 and the dialog functions
-customize_load_parts           # customize.c, inlined into fn_3_6E14 and fn_3_7CF8
-customize_clear_paint          # customize.c, inlined into fn_3_990C and fn_3_BA74
+customize_change_submode         # customize.c, inlined into the scene functions
+customize_set_after_save          # customize.c, inlined into customize_fzcar_sel_main and the dialog functions
+customize_load_parts           # customize.c, inlined into customize_item_shop_exit and customize_load_parts_cust_data
+customize_clear_emb_car          # customize.c, inlined into customize_colch_menu_init and customize_setup_emb_projection
 # Layout stubs of customize.c (lost-code stand-ins, docs/LOST_CODE.md): their code is stripped, their literals and
 # first accesses fix the retail .rodata and .bss order.
-customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
+customize_layout_rodata_screen      # customize.c, .rodata 0x0..0x27
 customize_layout_rodata_face   # customize.c, face/message literal order
 # toolkit_b.c: static helpers inlined at every call; their out-of-line bodies are stripped.
-fn_3_2AAF4_frame               # toolkit_b.c, inlined into CD_ShopTopDisp
-toolkit_b_turn_light           # toolkit_b.c, inlined into fn_3_1EC2C and seven other scene setups
-toolkit_b_fade                 # toolkit_b.c, inlined into fn_3_2C290
+customize_set_shop_top_frame               # toolkit_b.c, inlined into CD_ShopTopDisp
+customize_load_light           # toolkit_b.c, inlined into customize_parts_shop_view_callback and seven other scene setups
+toolkit_b_fade                 # toolkit_b.c, inlined into customize_emblem_paste_view_callback
 # emb_paste_editor.c: emb_paste_draw_confirm is inlined into emblem_paste_disp (its out-of-line body is stripped),
-# and emb_paste_copy_entry into fn_3_F984.
+# and emb_paste_copy_entry into emb_paste_update_load.
 emb_paste_draw_confirm         # emb_paste_editor.c, inlined into emblem_paste_disp
-emb_paste_copy_entry           # emb_paste_editor.c, inlined into fn_3_F984
+emb_paste_copy_entry           # emb_paste_editor.c, inlined into emb_paste_update_load

@@ -2,15 +2,12 @@
 #include "msl/string.h"
 
 
-/* --- dol/ADXERR_Init.c --- */
-/* --- dol/ADXERR_Init.c --- */
 void ADXERR_Init(void);
 
-/* --- dol/ADXT_ExecFsSvr.c --- */
-struct fn_80047608_lbl_8017B158 {
-    u32 unk_0;
+struct AdxtFsSvrStep {
+    u32 step;
 };
-struct fn_80047608_lbl_8017B158 lbl_8017B158[2];
+struct AdxtFsSvrStep adxt_fs_server_step[2];
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXSTM_ExecServer(void);
@@ -20,18 +17,18 @@ extern void ADXF_ExecServer(void);
 
 void ADXT_ExecFsSvr(void) {
     ADXCRS_Lock();
-    if ((s32) lbl_8017B158->unk_0 != 0) {
+    if ((s32) adxt_fs_server_step->step != 0) {
         ADXCRS_Unlock();
         return;
     }
-    lbl_8017B158->unk_0 = 1;
+    adxt_fs_server_step->step = 1;
     ADXCRS_Unlock();
     ADXSTM_ExecServer();
-    lbl_8017B158->unk_0 = 2;
+    adxt_fs_server_step->step = 2;
     cvFsExecServer();
-    lbl_8017B158->unk_0 = 5;
+    adxt_fs_server_step->step = 5;
     ADXSTM_ExecServer();
-    lbl_8017B158->unk_0 = 6;
+    adxt_fs_server_step->step = 6;
     ADXF_ExecServer();
-    lbl_8017B158->unk_0 = 0;
+    adxt_fs_server_step->step = 0;
 }

@@ -7,7 +7,7 @@
 
 s32 SFX_GetCompoType();
 void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
-void sfxcnv_CnvToArgb8888Legacy(SFXHandle *handle, SFXFrameInfo *frame, void *output);
+void sfxcnv_CnvToArgb8888Fmt1(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 
 /* Dead-stripped CRI Sofdec SFX library functions whose literals remain in retail .rodata 0x60..0x194 */
 void SFX_CnvFrmRgb888(void) {
@@ -46,7 +46,7 @@ static inline s32 sfxcnv_GetZFormat(s32 zbit)
     }
 }
 
-void sfxcnv_CnvZbitToCft16(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
+void sfxcnv_CnvZbitToCftFmt2(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
 {
     CFTTiledFrame source;
     CFTZOutput destination;
@@ -84,14 +84,14 @@ void sfxcnv_CnvZbitToCft16(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, voi
         make_table = (handle->table_type != 100);
         if (make_table == 1) {
             handle->table_type = 13;
-            SFXZ_MakeZ32Table(handle->depth, frame->table_source, (u32 *)handle->work_buffers[0]);
+            SFXZ_MakeZ32Table(handle->depth, frame->frame_number, (u32 *)handle->work_buffers[0]);
         }
         CFTFX_NoopB(&source, &destination, handle->work_buffers[0]);
         break;
     }
 }
 
-void sfxcnv_CnvZbitToCft32(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
+void sfxcnv_CnvZbitToCftFmt3(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
 {
     CFTYcc420Planar source;
     CFTZOutput destination;
@@ -134,7 +134,7 @@ void sfxcnv_CnvZbitToCft32(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, voi
         make_table = (handle->table_type != 100);
         if (make_table == 1) {
             handle->table_type = 11;
-            SFXZ_MakeZ16Table(handle->depth, frame->table_source, (u16 *)handle->work_buffers[0]);
+            SFXZ_MakeZ16Table(handle->depth, frame->frame_number, (u16 *)handle->work_buffers[0]);
         }
         CFTFX_NoopA(&source, &destination, handle->work_buffers[0]);
         break;
@@ -142,30 +142,30 @@ void sfxcnv_CnvZbitToCft32(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, voi
         make_table = (handle->table_type != 100);
         if (make_table == 1) {
             handle->table_type = 13;
-            SFXZ_MakeZ32Table(handle->depth, frame->table_source, (u32 *)handle->work_buffers[0]);
+            SFXZ_MakeZ32Table(handle->depth, frame->frame_number, (u32 *)handle->work_buffers[0]);
         }
-        CFTFX_Ycc420ToRgba8Tile(&source, &destination, (u32 *)handle->work_buffers[0]);
+        CFTFX_Ycc420plnToZ32(&source, &destination, (u32 *)handle->work_buffers[0]);
         break;
     }
 }
 
-void sfxcnv_CnvFrmZcmnImpl(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
+void sfxcnv_CnvFrmZcmn(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, void *output)
 {
     if (handle->composition_mode == 0) {
         handle->composition_mode = SFX_GetCompoType(frame, "COMPO");
     }
 
-    if (SFXZ_IsClipRangeValid(handle->depth) != 1) {
+    if (SFXZ_IsZclipSet(handle->depth) != 1) {
         SFX_ReportError(handle, frame, "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.");
         return;
     }
 
     switch (frame->format) {
     case 3:
-        sfxcnv_CnvZbitToCft32(handle, frame, zbit, output);
+        sfxcnv_CnvZbitToCftFmt3(handle, frame, zbit, output);
         break;
     case 2:
-        sfxcnv_CnvZbitToCft16(handle, frame, zbit, output);
+        sfxcnv_CnvZbitToCftFmt2(handle, frame, zbit, output);
         break;
     case 1:
     default:
@@ -174,14 +174,14 @@ void sfxcnv_CnvFrmZcmnImpl(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, voi
     }
 }
 
-void sfxcnv_CnvFrmZ32(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmZ32(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
-    sfxcnv_CnvFrmZcmnImpl(handle, frame, 32, output);
+    sfxcnv_CnvFrmZcmn(handle, frame, 32, output);
 }
 
-void sfxcnv_CnvFrmZ16(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmZ16(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
-    sfxcnv_CnvFrmZcmnImpl(handle, frame, 16, output);
+    sfxcnv_CnvFrmZcmn(handle, frame, 16, output);
 }
 
 static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
@@ -202,7 +202,7 @@ static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
     }
 }
 
-static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 compo)
+static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 table_type)
 {
     s32 cur = handle->table_type;
     s32 make_table = 1;
@@ -211,8 +211,8 @@ static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 com
 
     if (cur == 100) {
         make_table = 0;
-    } else if (cur == compo) {
-        switch (compo) {
+    } else if (cur == table_type) {
+        switch (table_type) {
         case 2:
             if (SFXA_NeedLuminanceUpdate(handle->alpha) != 1) {
                 make_table = 0;
@@ -228,19 +228,19 @@ static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 com
         return;
     }
 
-    handle->table_type = compo;
-    switch (compo) {
+    handle->table_type = table_type;
+    switch (table_type) {
     case 2:
-        SFXA_UpdateLuminanceTable(handle->alpha, frame->table_source, (CFTArgbTable *)handle->work_buffers[0]);
+        SFXA_UpdateLuminanceTable(handle->alpha, frame->frame_number, (CFTArgbTable *)handle->work_buffers[0]);
         break;
     case 3:
-        SFXA_ApplyDefaultTable(handle->alpha, frame->table_source, (CFTArgbTable *)handle->work_buffers[0]);
+        SFXA_MakeSplitLumaTable(handle->alpha, frame->frame_number, (CFTArgbTable *)handle->work_buffers[0]);
         break;
     case 0x16:
-        CFTFX_MakeYcc422ColAdjTbl(handle->work_buffers[0]);
+        CFT_MakeYcc422ColAdjTbl(handle->work_buffers[0]);
         break;
     case 0x15:
-        CFT_MakeYcc422DefaultTbl(handle->work_buffers[0]);
+        CFT_MakeArgb8888ColAdjTbl(handle->work_buffers[0]);
         break;
     case 1:
         table = handle->work_buffers[0];
@@ -293,7 +293,7 @@ static inline void sfxcnv_CnvToY84C44(SFXHandle *handle, SFXFrameInfo *frame, vo
     }
 }
 
-void sfxcnv_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, void *chroma)
+void SFX_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, void *chroma)
 {
     s32 format = frame->format;
 
@@ -318,10 +318,10 @@ static inline s32 sfxcnv_IsSplitField(SFXHandle *handle)
 {
     s32 split;
 
-    switch (fn_12_740(handle)) {
+    switch (SFX_GetFieldMode(handle)) {
     case -1:
         split = 0;
-        if (SFX_SUD_IsSet(handle) == 1 && SFX_SUD_IsTypeD(handle) == 1 && fn_12_738(handle) == 0) {
+        if (SFX_SUD_IsSet(handle) == 1 && SFX_GetTypeDivField(handle) == 1 && SFX_GetDivFieldDisabled(handle) == 0) {
             split = 1;
         }
         break;
@@ -338,7 +338,7 @@ static inline s32 sfxcnv_IsSplitField(SFXHandle *handle)
     return split;
 }
 
-void sfxcnv_CnvToYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output, s32 use_table)
+void sfxcnv_CnvNormalYcc420plnToYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output, s32 use_table)
 {
     CFTYcc420Planar source;
     CFTYcc422Output destination;
@@ -386,23 +386,23 @@ void sfxcnv_CnvToYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output, s3
     }
 }
 
-void sfxcnv_DispatchYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void sfxcnv_CnvToYuv422(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     switch (handle->composition_mode) {
     case 0x11:
-        if (fn_12_748(handle) != 1) {
-            sfxcnv_CnvToYuv422(handle, frame, output, 0);
+        if (SFX_GetColAdj(handle) != 1) {
+            sfxcnv_CnvNormalYcc420plnToYuv422(handle, frame, output, 0);
             break;
         }
         SFX_MakeTable(handle, frame, 0x16);
-        sfxcnv_CnvToYuv422(handle, frame, output, 1);
+        sfxcnv_CnvNormalYcc420plnToYuv422(handle, frame, output, 1);
         break;
     case 0x101:
-        sfxcnv_CnvToYuv422(handle, frame, output, 0);
+        sfxcnv_CnvNormalYcc420plnToYuv422(handle, frame, output, 0);
         break;
     case 0x1001:
         SFX_MakeTable(handle, frame, 0x15);
-        sfxcnv_CnvToYuv422(handle, frame, output, 1);
+        sfxcnv_CnvNormalYcc420plnToYuv422(handle, frame, output, 1);
         break;
     case 0x41:
     case 0xF1:
@@ -423,7 +423,7 @@ void sfxcnv_CnvFrmYUV422(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
     switch (format) {
     case 3:
-        sfxcnv_DispatchYuv422(handle, frame, output);
+        sfxcnv_CnvToYuv422(handle, frame, output);
         break;
     case 2:
     default:
@@ -451,17 +451,17 @@ void sfxcnv_CnvFrmYUV422Field(SFXHandle *handle, SFXFrameInfo *frame, void *outp
     s32 half;
     s32 height = frame->frame_height;
 
-    fn_12_8B4(handle, &pitch, &output_height);
+    SFX_GetOutBufSize(handle, &pitch, &output_height);
     frame->frame_height /= 2;
     half = height / 2;
-    fn_12_68C(frame, half);
+    SFX_SetPlaneHeights(frame, half);
     sfxcnv_CnvFrmYUV422(handle, frame, output);
-    fn_12_68C(frame, height);
-    fn_12_6B8(frame, half);
+    SFX_SetPlaneHeights(frame, height);
+    SFX_SkipPlaneLines(frame, half);
     sfxcnv_CnvFrmYUV422(handle, frame, (u8 *)output + pitch * 2);
 }
 
-void sfxcnv_CnvFrmYUV422Dispatch(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmYUV422(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     if (SFX_GetStatus() == 0 && sfxcnv_IsSplitField(handle) == 1) {
         sfxcnv_CnvFrmYUV422Field(handle, frame, output);
@@ -539,11 +539,11 @@ static inline void sfxcnv_CnvMbYcc420FieldToArgb8888(SFXHandle *handle, SFXFrame
     CFTFX_NoopE(&source, &destination, handle->work_buffers[0]);
 }
 
-void sfxcnv_CnvToArgb8888Legacy(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void sfxcnv_CnvToArgb8888Fmt1(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     switch (handle->composition_mode) {
     case 0x11:
-        if (fn_12_748(handle) != 1) {
+        if (SFX_GetColAdj(handle) != 1) {
             sfxcnv_CnvMbYcc420ToArgb8888(handle, frame, output, 0);
             break;
         }
@@ -612,21 +612,21 @@ static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFra
     if (frame->chroma_position_h == 1) {
         if (table != 0) {
             if (err != 1) {
-                fn_12_3CB74(&source, &destination, table);
+                CFT_Ycc420plnToArgb8888Tbl(&source, &destination, table);
             }
         } else {
             if (err != 1) {
-                fn_12_3D144(&source, &destination);
+                CFT_Ycc420plnToArgb8888(&source, &destination);
             }
         }
     } else {
         if (table != 0) {
             if (err != 1) {
-                fn_12_3CB74(&source, &destination, table);
+                CFT_Ycc420plnToArgb8888Tbl(&source, &destination, table);
             }
         } else {
             if (err != 1) {
-                fn_12_3D144(&source, &destination);
+                CFT_Ycc420plnToArgb8888(&source, &destination);
             }
         }
     }
@@ -635,7 +635,7 @@ static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFra
 // 0x00001F84..0x000023CC
 
 /* The first half is the normal conversion without a table, the second half converts the alpha plane. */
-void sfxcnv_CnvNormalYcc420ToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     CFTYcc420Planar second_source;
     CFTArgb8888Output second_destination;
@@ -665,10 +665,10 @@ void sfxcnv_CnvNormalYcc420ToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, vo
     }
 
     if (((s32)SFX_GetCcirFx()) == 1) {
-        CFTFX_Ycc420ToArgb8888Tbl(&second_source, &second_destination, handle->work_buffers[0]);
+        CFTFX_YToArgb8888AlphaTbl(&second_source, &second_destination, handle->work_buffers[0]);
     }
     else {
-        CFTFX_Ycc420ToArgb8888(&second_source, &second_destination);
+        CFTFX_YToArgb8888Alpha(&second_source, &second_destination);
     }
 }
 
@@ -676,7 +676,7 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     switch (handle->composition_mode) {
     case 0x11:
-        if (fn_12_748( handle) != 1) {
+        if (SFX_GetColAdj( handle) != 1) {
             sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 0);
             break;
         }
@@ -687,11 +687,11 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
         sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 0);
         break;
     case 0xF1:
-        CFTFX_Ycc420ToYuyv(frame->y.pixels, output, frame->y.width, frame->y.height);
+        CFTFX_Ycc420plnToAcbycr8888(frame->y.pixels, output, frame->y.width, frame->y.height);
         break;
     case 0x21:
         SFX_MakeTable(handle, frame, 1);
-        sfxcnv_CnvNormalYcc420ToArgb8888(handle, frame, output);
+        sfxcnv_CnvAlphaYcc420plnToArgb8888(handle, frame, output);
         break;
     case 0x31:
         SFX_MakeTable(handle, frame, 2);
@@ -711,7 +711,7 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
 }
 
-void fn_12_2F04(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     CFTArgb8888Output destination;
     CFTTiledFrame source;
@@ -726,7 +726,7 @@ void fn_12_2F04(SFXHandle *handle, SFXFrameInfo *frame, void *output)
         sfxcnv_CnvToArgb8888(handle, frame, output);
         break;
     case 1:
-        sfxcnv_CnvToArgb8888Legacy(handle, frame, output);
+        sfxcnv_CnvToArgb8888Fmt1(handle, frame, output);
         break;
     case 2:
         switch (handle->composition_mode) {
@@ -757,7 +757,7 @@ void fn_12_2F04(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
 }
 
-void sfxcnv_Cleanup(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void SFX_CnvFrmARGB8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
-    fn_12_2F04(handle, frame, output);
+    SFX_CnvFrmArgb8888(handle, frame, output);
 }

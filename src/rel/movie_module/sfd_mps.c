@@ -23,8 +23,8 @@ int SFBUF_RingGetWrite(SfdHandle *handle, int index, SfdBufferTransfer *transfer
 void SFBUF_GetUoch(SfdHandle *handle, int index, int channel, SfdBufferChannel *output); /* SFBUF_GetUoch */
 int SFCON_IsSystemEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsSystemEndcodeSkip */
 int SFCON_IsEndcodeSkip(SfdHandle *handle);                                   /* SFCON_IsEndcodeSkip */
-void sfhds_LoadSeekHeader(SfdHandle *handle);                                  /* SFHDS_ReprocessHdr */
-int sfhds_HandleHeaderChunk(SfdHandle *handle, int type, const u8 *data, int size, int *header_flag); /* SFHDS_SetHdr */
+void SFHDS_ReprocessHdr(SfdHandle *handle);
+int SFHDS_SetHdr(SfdHandle *handle, int stream_index, const u8 *data, int size, int *header_flag);
 int SFPTS_WritePtsQue(SfdHandle *handle, int index, SfdPtsEntry *entry);    /* SFPTS_WritePtsQue */
 void *MEM_Copy(void *destination, const void *source, u32 size);    /* MEM_Copy */
 
@@ -44,7 +44,7 @@ int SFMPS_AddRead(SfdHandle *handle, intptr_t parameter, int value);
 int SFMPS_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 /* SFD_tr_sd_mps */
-const SfdTransportInterface lbl_12_rodata_B90 = {
+const SfdTransportInterface SFD_tr_sd_mps = {
     SFMPS_Init, SFMPS_Finish, SFMPS_ExecServer, SFMPS_Create, SFMPS_Destroy, SFMPS_Standby, SFMPS_Start,
     SFMPS_Stop, SFMPS_Pause, SFMPS_GetWrite, SFMPS_AddWrite, SFMPS_GetRead, SFMPS_AddRead, SFMPS_Seek,
 };
@@ -57,16 +57,16 @@ int sfmps_CopyPrvate(SfdHandle *handle, int stream_index, const u8 *data, int si
 int sfmps_CopyPadding(SfdHandle *handle, int stream_index, const u8 *data, int size, int pts);
 
 /* sfmps_CopyPketFn */
-const SfmpsCopyFn lbl_12_rodata_BC8[4] = {sfmps_CopyAudio, sfmps_CopyVideo, sfmps_CopyPrvate, sfmps_CopyPadding};
+const SfmpsCopyFn sfmps_copy_funcs[4] = {sfmps_CopyAudio, sfmps_CopyVideo, sfmps_CopyPrvate, sfmps_CopyPadding};
 
-SfmpsLibWork lbl_12_bss_7E8C; /* sfmps_libwork */
-int lbl_12_bss_7E88;          /* copy_sj_error */
+SfmpsLibWork sfmps_libwork; /* sfmps_libwork */
+int copy_sj_error;          /* copy_sj_error */
 
 int SFD_SetElementOutSj(SfdHandle *handle, int element_id, SJ *stream, SfmpsElementFn callback, void *argument) {
     SfmpsWork *work;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000171);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000171);
     }
     if (element_id < 0xBC || element_id > 0xFF) {
         return 0;
@@ -83,7 +83,7 @@ int SFMPS_Init(SfdHandle *handle) {
     s32 size = sizeof(SfmpsWork); /* A long, not an int: retail keeps the test of this constant. */
 
     if (size > (int)(0x80 * sizeof(void *))) {
-        result = sflib_RecordError(0, 0xFF000D0C);
+        result = SFLIB_SetErr(0, 0xFF000D0C);
     } else {
         result = 0;
     }
@@ -91,15 +91,15 @@ int SFMPS_Init(SfdHandle *handle) {
         for (;;) {
         }
     }
-    if (mps_init(32, &lbl_12_bss_7E8C) != 0) {
-        return sflib_RecordError(0, 0xFF000D01);
+    if (MPS_Init(32, &sfmps_libwork) != 0) {
+        return SFLIB_SetErr(0, 0xFF000D01);
     }
-    lbl_12_bss_7E88 = 0;
+    copy_sj_error = 0;
     return 0;
 }
 
 int SFMPS_Finish(SfdHandle *handle) {
-    mps_shutdown();
+    MPS_Finish();
     return 0;
 }
 
@@ -113,7 +113,7 @@ static inline int sfmps_GetRead(SfdHandle *handle, const u8 **data, int *size, i
     SfdBufferTransfer transfer;
     int result;
 
-    result = SFBUF_RingGetRead(handle, handle->transports[1].parameter_10, &transfer);
+    result = SFBUF_RingGetRead(handle, handle->transports[1].input_buffer, &transfer);
     if (result != 0) {
         return result;
     }
@@ -127,7 +127,7 @@ static inline int sfmps_AddRead(SfdHandle *handle, int size) {
     int read_result;
     int result;
 
-    read_result = SFBUF_RingAddRead(handle, handle->transports[1].parameter_10, size);
+    read_result = SFBUF_RingAddRead(handle, handle->transports[1].input_buffer, size);
     result = 0;
     if (read_result != 0) {
         result = read_result;
@@ -175,9 +175,9 @@ static inline int sfmps_ReadAll(void *object) {
 
 int sfmps_ExecServerSub(SfdHandle *handle) {
     int result;
-    int term1 = SFBUF_GetTermFlg(handle, handle->transports[1].parameter_18);
-    int term2 = SFBUF_GetTermFlg(handle, handle->transports[1].parameter_14);
-    int term3 = SFBUF_GetTermFlg(handle, handle->transports[1].parameter_1C);
+    int term1 = SFBUF_GetTermFlg(handle, handle->transports[1].audio_output_buffer);
+    int term2 = SFBUF_GetTermFlg(handle, handle->transports[1].output_buffer);
+    int term3 = SFBUF_GetTermFlg(handle, handle->transports[1].user_output_buffer);
 
     if ((term1 & term2 & term3) == 1) {
         return 0;
@@ -204,10 +204,10 @@ static inline SfdSeeSystem *sfmps_GetSeekSystem(SfdHandle *handle) {
 
 static inline int sfmps_IsBufferEnd(SfdHandle *handle, const u8 *data, int size) {
     SfdBufferState *buffers = handle->buffers;
-    SfdBufferState *buffer = &buffers[handle->transports[1].parameter_10];
+    SfdBufferState *buffer = &buffers[handle->transports[1].input_buffer];
 
     if (buffer->work.ring.supply.kind == 0 &&
-        (buffer->work.ring.supply.extra_size != 0 || buffer->work.ring.supply.field_14 != 0)) {
+        (buffer->work.ring.supply.extra_size != 0 || buffer->work.ring.supply.nonpositive_word != 0)) {
         return 0;
     }
     if (data + size == buffer->work.ring.supply.buffer + buffer->work.ring.supply.buffer_size) {
@@ -222,7 +222,7 @@ static inline void sfmps_SaveSystemHeader(MpsHandle *decoder, SfdSeeSystem *seek
     u8 *destination;
     int copy_size;
 
-    MPS_GetValuesAt20(decoder, &system);
+    MPS_GetLastSysHd(decoder, &system);
     copy_size = 0xB0;
     if (size < copy_size) {
         copy_size = size;
@@ -260,13 +260,13 @@ static inline void sfmps_SearchDelim(SfdHandle *handle, const u8 *data, int size
     int unit;
     int amount;
 
-    unit = handle->create_config.buffer.ring_alignment;
+    unit = handle->create_config.buffer.pack_size;
     if (size >= unit + 3 && sfmps_IsZero((const s8 *)data, unit)) {
         *skip = unit;
         return;
     }
     for (amount = 0; size >= 4; amount++, data++, size--) {
-        if ((MPS_ClassifyStartCodeExact(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
+        if ((MPS_CheckDelim(data) & (MPS_DELIM_END | MPS_DELIM_PKET | MPS_DELIM_PACK)) != 0) {
             *skip = amount;
             return;
         }
@@ -294,8 +294,8 @@ int sfmps_DecodeOneUnit(SfdHandle *handle, const u8 *data, int size, int *consum
     if (sfmps_IsDecodable(handle, data, size, readable) == 0) {
         return 0;
     }
-    if (mps_decode_stream(decoder, data, size, &decoded, &header_flags) != 0) {
-        result = sflib_RecordError(handle, 0xFF000D03);
+    if (MPS_DecHd(decoder, data, size, &decoded, &header_flags) != 0) {
+        result = SFLIB_SetErr(handle, 0xFF000D03);
     }
     if ((header_flags & MPS_DELIM_SYSHD) != 0) {
         system = sfmps_GetSeekSystem(handle);
@@ -312,7 +312,7 @@ int sfmps_DecodeOneUnit(SfdHandle *handle, const u8 *data, int size, int *consum
         sfmps_SearchDelim(handle, data, size, &skip);
         *consumed = skip;
     } else if ((header_flags & MPS_DELIM_PKET) == 0) {
-        result = sflib_RecordError(handle, 0xFF000D05);
+        result = SFLIB_SetErr(handle, 0xFF000D05);
     } else {
         data += decoded;
         size -= decoded;
@@ -344,7 +344,7 @@ static inline int sfmps_CopyToSj(SJ *sj, const u8 *data, int size) {
         MEM_Copy(second.data, data, second.len);
         sj->interface->put_chunk(sj, 1, &second);
         if (second.len != size) {
-            lbl_12_bss_7E88++;
+            copy_sj_error++;
         }
     }
     return 1;
@@ -377,8 +377,8 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     *consumed = 0;
     *copied = 0;
     work = SFMPS_WORK(handle);
-    if (MPS_GetValuesAtA0(work->decoder, &header) != 0) {
-        result = sflib_RecordError(handle, 0xFF000D06);
+    if (MPS_GetPketHd(work->decoder, &header) != 0) {
+        result = SFLIB_SetErr(handle, 0xFF000D06);
     }
     payload_length = header.payload_length;
     stream_id = header.stream_id;
@@ -386,7 +386,7 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     stream_index = header.stream_index;
     pts = header.pts;
     if (payload_length < 0) {
-        return sflib_RecordError(handle, 0xFF000D0E);
+        return SFLIB_SetErr(handle, 0xFF000D0E);
     }
     if (payload_length == 0) {
         *consumed = 0;
@@ -400,7 +400,7 @@ int sfmps_CopyPketData(SfdHandle *handle, const u8 *data, int available, int *co
     if (output != 0) {
         *copied = sfmps_CopyToElement(work, output, stream_id, data, payload_length);
     } else {
-        *copied = lbl_12_rodata_BC8[stream_type](handle, stream_index, data, payload_length, pts);
+        *copied = sfmps_copy_funcs[stream_type](handle, stream_index, data, payload_length, pts);
     }
     switch (*copied) {
     case 1:
@@ -473,8 +473,8 @@ int sfmps_CopyAudio(SfdHandle *handle, int stream_index, const u8 *data, int siz
         return 1;
     }
     work = SFMPS_WORK(handle);
-    if (work->selected_audio_id == -1) {
-        work->selected_audio_id = stream_index;
+    if (work->selected_audio_stream == -1) {
+        work->selected_audio_stream = stream_index;
     }
     if (work->first_audio_stream == -1) {
         work->first_audio_stream = stream_index;
@@ -482,27 +482,27 @@ int sfmps_CopyAudio(SfdHandle *handle, int stream_index, const u8 *data, int siz
     desired = SFSET_GetCond(handle, 0x1E);
     if (desired != -1) {
         if (sfmps_IsAudioChange(handle, work, stream_index)) {
-            work->selected_audio_id = desired;
+            work->selected_audio_stream = desired;
         }
     }
     work->previous_audio_stream = stream_index;
-    if (work->selected_audio_id != stream_index) {
+    if (work->selected_audio_stream != stream_index) {
         return 1;
     }
     if (pts >= 0) {
-        minimum = work->video_pts_baseline;
+        minimum = work->pts_baseline;
         if (pts < minimum) {
             minimum = pts;
         }
-        work->video_pts_baseline = minimum;
+        work->pts_baseline = minimum;
         minimum = work->audio_pts_baseline;
         if (pts < minimum) {
             minimum = pts;
         }
         work->audio_pts_baseline = minimum;
-        pts -= work->video_pts_baseline;
+        pts -= work->pts_baseline;
     }
-    return sfmps_CopyToBuffer(handle, handle->transports[1].parameter_18, data, size, pts);
+    return sfmps_CopyToBuffer(handle, handle->transports[1].audio_output_buffer, data, size, pts);
 }
 
 static inline void sfmps_UpdateBounds(SfdHandle *handle) {
@@ -514,7 +514,7 @@ static inline void sfmps_UpdateBounds(SfdHandle *handle) {
     MpsSystemHeader header;
 
     for (i = 0; i < 3; i++) {
-        MPS_GetValuesAt40Indexed(decoder, &header, i);
+        MPS_GetSysHd(decoder, &header, i);
         max_audio = (max_audio > header.audio_bound) ? max_audio : header.audio_bound;
         max_video = (max_video > header.video_bound) ? max_video : header.video_bound;
     }
@@ -578,25 +578,25 @@ int sfmps_CopyVideo(SfdHandle *handle, int stream_index, const u8 *data, int siz
         return 1;
     }
     work = SFMPS_WORK(handle);
-    if (work->selected_video_id == -1) {
-        work->selected_video_id = sfmps_SelectVideo(handle, stream_index);
+    if (work->selected_video_stream == -1) {
+        work->selected_video_stream = sfmps_SelectVideo(handle, stream_index);
     }
     if (work->first_video_stream == -1) {
         work->first_video_stream = stream_index;
     }
     desired = SFSET_GetCond(handle, 0x1D);
     if (desired != -1) {
-        if (sfmps_IsVideoChange(handle, work, stream_index) && work->selected_video_id != desired) {
+        if (sfmps_IsVideoChange(handle, work, stream_index) && work->selected_video_stream != desired) {
             if (sfmps_IsVideoHeader(data, size)) {
-                work->selected_video_id = desired;
+                work->selected_video_stream = desired;
             }
         }
     }
     work->previous_video_stream = stream_index;
-    if (work->selected_video_id != stream_index) {
+    if (work->selected_video_stream != stream_index) {
         return 1;
     }
-    return sfmps_CopyToBuffer(handle, handle->transports[1].parameter_14, data, size, pts);
+    return sfmps_CopyToBuffer(handle, handle->transports[1].output_buffer, data, size, pts);
 }
 
 static inline int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *data, int size) {
@@ -607,7 +607,7 @@ static inline int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *
     SJ *sj;
     int result;
 
-    SFBUF_GetUoch(handle, handle->transports[1].parameter_1C, stream_index, &channel);
+    SFBUF_GetUoch(handle, handle->transports[1].user_output_buffer, stream_index, &channel);
     sj = channel.stream_joint;
     handle_callback = channel.handle_callback;
     object_callback = channel.object_callback;
@@ -628,7 +628,7 @@ static inline int sfmps_CopyUoch(SfdHandle *handle, int stream_index, const u8 *
 }
 
 static inline int sfmps_CopyUo(SfdHandle *handle, int stream_index, const u8 *data, int size) {
-    if (handle->transports[1].parameter_1C == 8) {
+    if (handle->transports[1].user_output_buffer == 8) {
         return 1;
     }
     return sfmps_CopyUoch(handle, stream_index, data, size);
@@ -637,7 +637,7 @@ static inline int sfmps_CopyUo(SfdHandle *handle, int stream_index, const u8 *da
 int sfmps_CopyPrvate(SfdHandle *handle, int stream_index, const u8 *data, int size, int pts) {
     int header_flag;
 
-    if (sfhds_HandleHeaderChunk(handle, stream_index, data, size, &header_flag) != 0) {
+    if (SFHDS_SetHdr(handle, stream_index, data, size, &header_flag) != 0) {
         if (header_flag != 0) {
             data -= 0x12;
             size += 0x12;
@@ -660,14 +660,14 @@ int sfmps_IsDecodable(SfdHandle *handle, const u8 *data, int size, int readable)
     int is_end;
 
     work = SFMPS_WORK(handle);
-    index = handle->transports[1].parameter_10;
-    unit = handle->create_config.buffer.ring_alignment;
+    index = handle->transports[1].input_buffer;
+    unit = handle->create_config.buffer.pack_size;
 
     if (size >= 4) {
-        delimiter = MPS_ClassifyStartCodeExact(data);
+        delimiter = MPS_CheckDelim(data);
         if (delimiter == MPS_DELIM_END) {
-            if (handle->transports[1].state < 0) {
-                handle->transports[1].state = SFBUF_GetRTot(handle, index) + 4;
+            if (handle->transports[1].end_position < 0) {
+                handle->transports[1].end_position = SFBUF_GetRTot(handle, index) + 4;
             }
             work->delimiter_state = 1;
         } else if (delimiter != 0) {
@@ -684,15 +684,15 @@ int sfmps_IsDecodable(SfdHandle *handle, const u8 *data, int size, int readable)
         is_end = 1;
     }
     if (is_end) {
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_18, 1);
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_14, 1);
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_1C, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].audio_output_buffer, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].output_buffer, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].user_output_buffer, 1);
         return 0;
     }
     if (readable < 4 && SFBUF_GetTermFlg(handle, index) == 1) {
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_18, 1);
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_14, 1);
-        SFBUF_SetTermFlg(handle, handle->transports[1].parameter_1C, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].audio_output_buffer, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].output_buffer, 1);
+        SFBUF_SetTermFlg(handle, handle->transports[1].user_output_buffer, 1);
         return 0;
     }
     if (size < unit) {
@@ -715,19 +715,19 @@ static inline void sfmps_GetHeaders(SfdHandle *handle) {
 
     work = SFMPS_WORK(handle);
     decoder = work->decoder;
-    MPS_GetValuesAt14(decoder, &pack);
+    MPS_GetPackHd(decoder, &pack);
     if (pack.mux_rate != -1 && pack.mux_rate > 0) {
-        handle->playback_settings.values_18[0] = pack.mux_rate;
+        handle->playback_settings.stream_values[0] = pack.mux_rate;
     }
-    MPS_GetValuesAt40Indexed(decoder, &system, 1);
+    MPS_GetSysHd(decoder, &system, 1);
     if (system.fixed_flag != -1) {
-        handle->playback_settings.values_18[1] = system.fixed_flag;
+        handle->playback_settings.stream_values[1] = system.fixed_flag;
     }
-    if (handle->playback_settings.values_18[3] == -1) {
-        handle->playback_settings.values_18[3] = work->max_audio_bound;
+    if (handle->playback_settings.stream_values[3] == -1) {
+        handle->playback_settings.stream_values[3] = work->max_audio_bound;
     }
-    if (handle->playback_settings.values_18[4] == -1) {
-        handle->playback_settings.values_18[4] = work->max_video_bound;
+    if (handle->playback_settings.stream_values[4] == -1) {
+        handle->playback_settings.stream_values[4] = work->max_video_bound;
     }
 }
 
@@ -741,14 +741,14 @@ static inline void sfmps_SaveSeekSystem(SfdHandle *handle) {
         work = SFMPS_WORK(handle);
         audio_pts = work->audio_pts_baseline;
         if (audio_pts != 0x7FFFFFFF) {
-            handle->timer_state.audio_start_pts = audio_pts - system->video_pts_baseline;
+            handle->timer_state.audio_start_pts = audio_pts - system->pts_baseline;
             if (system->active == 0) {
-                system->byte_rate = handle->playback_settings.values_18[0] * 50;
-                system->rate_bound = handle->playback_settings.values_18[1];
+                system->byte_rate = handle->playback_settings.stream_values[0] * 50;
+                system->fixed_flag = handle->playback_settings.stream_values[1];
                 system->video_bound = work->max_video_bound;
                 system->audio_bound = work->max_audio_bound;
-                system->scr_base = handle->timer_state.field_114;
-                system->video_pts_baseline = work->video_pts_baseline;
+                system->scr_base = handle->timer_state.scr_base;
+                system->pts_baseline = work->pts_baseline;
                 system->first_video_stream = work->first_video_stream;
                 system->first_audio_stream = work->first_audio_stream;
             }
@@ -768,15 +768,15 @@ void sfmps_ProcPrep(SfdHandle *handle) {
 
     sfmps_UpdateBounds(handle);
 
-    prep2 = SFBUF_GetPrepFlg(handle, handle->transports[1].parameter_18);
-    prep1 = SFBUF_GetPrepFlg(handle, handle->transports[1].parameter_14);
-    prep3 = SFBUF_GetPrepFlg(handle, handle->transports[1].parameter_1C);
+    prep2 = SFBUF_GetPrepFlg(handle, handle->transports[1].audio_output_buffer);
+    prep1 = SFBUF_GetPrepFlg(handle, handle->transports[1].output_buffer);
+    prep3 = SFBUF_GetPrepFlg(handle, handle->transports[1].user_output_buffer);
     if ((prep2 | prep1 | prep3) != 1) {
-        if (SFBUF_GetPrepFlg(handle, handle->transports[1].parameter_10) == 1) {
-            need = handle->conditions_primary[22];
+        if (SFBUF_GetPrepFlg(handle, handle->transports[1].input_buffer) == 1) {
+            need = handle->conditions[22];
             size = handle->create_config.buffer.buffer_sizes[0];
             buffers = handle->buffers;
-            buffer = &buffers[handle->transports[1].parameter_10];
+            buffer = &buffers[handle->transports[1].input_buffer];
             if (size <= 0) {
                 size = buffer->work.ring.supply.buffer_size;
             }
@@ -787,9 +787,9 @@ void sfmps_ProcPrep(SfdHandle *handle) {
                 need = size;
             }
             if (SFBUF_GetWTot(handle, 0) >= need) {
-                SFBUF_SetPrepFlg(handle, handle->transports[1].parameter_18, 1);
-                SFBUF_SetPrepFlg(handle, handle->transports[1].parameter_14, 1);
-                SFBUF_SetPrepFlg(handle, handle->transports[1].parameter_1C, 1);
+                SFBUF_SetPrepFlg(handle, handle->transports[1].audio_output_buffer, 1);
+                SFBUF_SetPrepFlg(handle, handle->transports[1].output_buffer, 1);
+                SFBUF_SetPrepFlg(handle, handle->transports[1].user_output_buffer, 1);
             }
         }
     }
@@ -813,15 +813,15 @@ static inline void sfmps_InitWork(SfmpsWork *work) {
     work->decoder = 0;
     work->max_video_bound = 0;
     work->max_audio_bound = 0;
-    work->video_pts_baseline = 0x7FFFFFFF;
+    work->pts_baseline = 0x7FFFFFFF;
     work->audio_pts_baseline = 0x7FFFFFFF;
     work->concat_count = 0;
     work->previous_video_stream = 0x7FFFFFFF;
     work->previous_audio_stream = 0x7FFFFFFF;
     work->first_video_stream = -1;
     work->first_audio_stream = -1;
-    work->selected_video_id = -1;
-    work->selected_audio_id = -1;
+    work->selected_video_stream = -1;
+    work->selected_audio_stream = -1;
     work->delimiter_state = 0;
     for (i = 0; i < 0x44; i++) {
         work->element_outputs[i] = 0;
@@ -838,25 +838,25 @@ int SFMPS_Create(SfdHandle *handle) {
 
     handle->transports[1].context = work;
     sfmps_InitWork(work);
-    decoder = mps_alloc_handle();
+    decoder = MPS_Create();
     if (decoder == 0) {
-        return sflib_RecordError(handle, 0xFF000D08);
+        return SFLIB_SetErr(handle, 0xFF000D08);
     }
-    if (mps_set_error_callback(decoder, sfmps_ErrFn, handle) != 0) {
-        mps_free_handle(decoder);
-        return sflib_RecordError(handle, 0xFF000D09);
+    if (MPS_SetErrFn(decoder, sfmps_ErrFn, handle) != 0) {
+        MPS_Destroy(decoder);
+        return SFLIB_SetErr(handle, 0xFF000D09);
     }
     work->decoder = decoder;
     return 0;
 }
 
 void sfmps_ErrFn(void *object, int error) {
-    sflib_RecordError(object, error);
+    SFLIB_SetErr(object, error);
 }
 
 int SFMPS_Destroy(SfdHandle *handle) {
-    if (mps_free_handle(SFMPS_WORK(handle)->decoder) != 0) {
-        return sflib_RecordError(handle, 0xFF000D0A);
+    if (MPS_Destroy(SFMPS_WORK(handle)->decoder) != 0) {
+        return SFLIB_SetErr(handle, 0xFF000D0A);
     }
     return 0;
 }
@@ -878,19 +878,19 @@ int SFMPS_Pause(SfdHandle *handle, int state) {
 }
 
 int SFMPS_GetWrite(SfdHandle *handle, void *transfer) {
-    return sflib_RecordError(handle, 0xFF000D0B);
+    return SFLIB_SetErr(handle, 0xFF000D0B);
 }
 
 int SFMPS_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
-    return sflib_RecordError(handle, 0xFF000D0B);
+    return SFLIB_SetErr(handle, 0xFF000D0B);
 }
 
 int SFMPS_GetRead(SfdHandle *handle, void *transfer) {
-    return sflib_RecordError(handle, 0xFF000D0B);
+    return SFLIB_SetErr(handle, 0xFF000D0B);
 }
 
 int SFMPS_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
-    return sflib_RecordError(handle, 0xFF000D0B);
+    return SFLIB_SetErr(handle, 0xFF000D0B);
 }
 
 static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, SfdSeeSystem *system) {
@@ -901,10 +901,10 @@ static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, 
     int header_flags;
     int consumed;
 
-    first = mps_decode_stream(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
-    second = mps_decode_stream(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
+    first = MPS_DecHd(decoder, headers->data[0], headers->length[0], &consumed, &header_flags);
+    second = MPS_DecHd(decoder, headers->data[1], headers->length[1], &consumed, &header_flags);
     if (first != 0 || second != 0) {
-        return sflib_RecordError(handle, 0xFF000D0D);
+        return SFLIB_SetErr(handle, 0xFF000D0D);
     }
     return 0;
 }
@@ -921,15 +921,15 @@ int SFMPS_Seek(SfdHandle *handle, intptr_t parameter, int value) {
         return 0;
     }
     work = SFMPS_WORK(handle);
-    sfhds_LoadSeekHeader(handle);
+    SFHDS_ReprocessHdr(handle);
     result = sfmps_DecodeSystemHeaders(handle, work, system);
     if (result != 0) {
         return result;
     }
     work->first_video_stream = system->first_video_stream;
     work->first_audio_stream = system->first_audio_stream;
-    handle->timer_state.field_114 = system->scr_base;
-    work->video_pts_baseline = system->video_pts_baseline;
+    handle->timer_state.scr_base = system->scr_base;
+    work->pts_baseline = system->pts_baseline;
     return 0;
 }
 

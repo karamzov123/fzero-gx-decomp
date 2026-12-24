@@ -8,36 +8,36 @@ void *MEM_Copy(void *dst, const void *src, u32 size) {
 }
 
 #define READ_BITS(n, dst) \
-    if ((s32)v5 >= 32 - (n)) { \
-        v5 -= 32 - (n); \
-        if (v5 != 0) { \
-            v10 |= v7 >> ((n) - v5); \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7 << v5; \
+    if ((s32)bit_count >= 32 - (n)) { \
+        bit_count -= 32 - (n); \
+        if (bit_count != 0) { \
+            bit_buffer |= next_word >> ((n) - bit_count); \
+            (dst) = bit_buffer >> (32 - (n)); \
+            bit_buffer = next_word << bit_count; \
         } else { \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7; \
+            (dst) = bit_buffer >> (32 - (n)); \
+            bit_buffer = next_word; \
         } \
-        v7 = BE32(*(u32 *)v8); \
-        v8 += 4; \
+        next_word = BE32(*(u32 *)stream); \
+        stream += 4; \
     } else { \
-        (dst) = v10 >> (32 - (n)); \
-        v10 <<= (n); \
-        v5 += (n); \
+        (dst) = bit_buffer >> (32 - (n)); \
+        bit_buffer <<= (n); \
+        bit_count += (n); \
     }
 #define SKIP_BITS(n) \
-    v5 += (n); \
-    if ((s32)v5 >= 32) { \
-        v5 -= 32; \
-        v10 = v7 << v5; \
-        v7 = BE32(*(u32 *)v8); \
-        v8 += 4; \
+    bit_count += (n); \
+    if ((s32)bit_count >= 32) { \
+        bit_count -= 32; \
+        bit_buffer = next_word << bit_count; \
+        next_word = BE32(*(u32 *)stream); \
+        stream += 4; \
     } else { \
-        v10 <<= (n); \
+        bit_buffer <<= (n); \
     }
 #define PEEK_BITS(n, dst) \
-    (dst) = v10 >> (32 - (n)); \
-    if ((s32)v5 > 32 - (n)) { \
-        (dst) |= v7 >> (64 - (n) - v5); \
+    (dst) = bit_buffer >> (32 - (n)); \
+    if ((s32)bit_count > 32 - (n)) { \
+        (dst) |= next_word >> (64 - (n) - bit_count); \
     }
 

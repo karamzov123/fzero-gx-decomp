@@ -9,7 +9,7 @@
  *
  * Evidence (owner approved sibling kernels 2026-12-12, each noted with its evidence):
  *  - SMB1's src/mathutil.h has mathutil_sum_of_sq_2 with exactly this body.
- *  - Retail sites with this shape: GFZE01 fn_8006F4E0, fn_8006F5C4, fn_8006F6A8 (squared
+ *  - Retail sites with this shape: GFZE01 mathutil_mtxA_to_euler_yxz, mathutil_mtxA_to_roll_yaw_pitch, mathutil_mtxA_to_euler_zyx (squared
  *    length of two lanes feeding the sqrt/atan2 helper). They square one lane into the
  *    accumulator and fuse the other lane into it;
  *    C spellings measured fmuls, fmuls, fadds (never fused).

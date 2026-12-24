@@ -21,16 +21,16 @@ int OSRestoreInterrupts(int enabled);
 
 // Hardware or OS state can change asynchronously.
 
-u8 lbl_801A6688 = 0x80U;
+u8 db_exi2_send_count = 0x80U;
 
 BOOL DBGEXIImm(void *buf, s32 len, u32 type);
 
-BOOL DBGWrite(u32 count, const void *buffer, s32 size);
+BOOL DBGWrite(u32 offset, const void *buffer, s32 size);
 
-static inline u32 DBGEXISelect(u32 device) {
+static inline u32 DBGEXISelect(u32 freq) {
     u32 state = __EXIRegs[10];
     state &= 0x405;
-    state |= 0x80 | (device << 4);
+    state |= 0x80 | (freq << 4);
     __EXIRegs[10] = state;
     return 1;
 }
@@ -50,26 +50,26 @@ static inline BOOL DBGWriteMailbox(u32 p1) {
     u32 cmd = (3u << 30);
     u32 v;
     u32 base = p1;
-    BOOL total = 0;
+    BOOL failed = 0;
     DBGEXISelect(4);
     v = (base & 0x1FFFFFFF) | cmd;
-    total |= !((DBGEXIImm(&v, sizeof(v), 1)) != 0);
-    total |= !((DBGEXISync()) != 0);
-    total |= !((DBGEXIDeselect()) != 0);
-    return !((total) != 0);
+    failed |= !((DBGEXIImm(&v, sizeof(v), 1)) != 0);
+    failed |= !((DBGEXISync()) != 0);
+    failed |= !((DBGEXIDeselect()) != 0);
+    return !((failed) != 0);
 }
 
 static inline BOOL _DBGReadStatus(u32 *p1) {
-    BOOL total = 0;
+    BOOL failed = 0;
     u32 v;
     DBGEXISelect(4);
     v = 1 << 30;
-    total |= !((DBGEXIImm(&v, 2, 1)) != 0);
-    total |= !((DBGEXISync()) != 0);
-    total |= !((DBGEXIImm(p1, sizeof(*p1), 0)) != 0);
-    total |= !((DBGEXISync()) != 0);
-    total |= !((DBGEXIDeselect()) != 0);
-    return !((total) != 0);
+    failed |= !((DBGEXIImm(&v, 2, 1)) != 0);
+    failed |= !((DBGEXISync()) != 0);
+    failed |= !((DBGEXIImm(p1, sizeof(*p1), 0)) != 0);
+    failed |= !((DBGEXISync()) != 0);
+    failed |= !((DBGEXIDeselect()) != 0);
+    return !((failed) != 0);
 }
 
 int DBWrite(const void *src, int size) {
@@ -79,14 +79,14 @@ int DBWrite(const void *src, int size) {
     do {
         _DBGReadStatus(&busyFlag);
     } while (busyFlag & 2);
-    lbl_801A6688++;
-    v = (lbl_801A6688 & 1) ? 0x1000 : 0;
+    db_exi2_send_count++;
+    v = (db_exi2_send_count & 1) ? 0x1000 : 0;
     while (!DBGWrite(v | 0x1C000, src, (((size) + (4) - 1) & (-(4))))) {
     }
     do {
         _DBGReadStatus(&busyFlag);
     } while (busyFlag & 2);
-    v = lbl_801A6688;
+    v = db_exi2_send_count;
     while (!DBGWriteMailbox((0x1F000000) | v << 0x10 | size)) {
     }
     do {
@@ -97,20 +97,20 @@ int DBWrite(const void *src, int size) {
     return 0;
 }
 
-u8 lbl_801A6E3C;
-uintptr_t lbl_801A6E38;
-s32 lbl_801A6E34;
-u32 lbl_801A6E30;
-uintptr_t lbl_801A6E2C;
-u32 lbl_801A6E28 __attribute__((aligned(8)));
+u8 db_exi2_input_pending;
+uintptr_t db_exi2_input_flag_addr;
+s32 db_exi2_recv_size;
+u32 db_exi2_recv_mail;
+uintptr_t db_exi2_dbg_callback;
+u32 db_exi2_mtr_callback __attribute__((aligned(8)));
 
-BOOL DBGRead(u32 count, u32 *buffer, s32 size);
+BOOL DBGRead(u32 offset, u32 *buffer, s32 size);
 
 u32 DBRead(void *buffer, u32 count) {
     u32 interrupt_state;
     u32 base;
     interrupt_state = OSDisableInterrupts();
-    if (lbl_801A6E30 & 0x10000) {
+    if (db_exi2_recv_mail & 0x10000) {
         base = 0x1000;
     } else {
         base = 0;
@@ -118,8 +118,8 @@ u32 DBRead(void *buffer, u32 count) {
     base += 0x20000;
     base -= 0x2000;
     DBGRead(base, buffer, (count + 3) & ~3);
-    lbl_801A6E34 = 0;
-    lbl_801A6E3C = 0;
+    db_exi2_recv_size = 0;
+    db_exi2_input_pending = 0;
     OSRestoreInterrupts(interrupt_state);
     return 0;
 }
@@ -128,66 +128,66 @@ BOOL DBGReadStatus(u32 *value);
 BOOL DBGReadMailbox(u32 *value);
 
 u32 DBQueryData(void) {
-    u32 v0;
-    u32 v1;
+    u32 interrupts;
+    u32 mail;
 
-    lbl_801A6E3C = 0;
-    if (lbl_801A6E34 == 0) {
-        v0 = OSDisableInterrupts();
-        DBGReadStatus(&v1);
-        if (v1 & 1) {
-            DBGReadMailbox(&v1);
-            v1 &= 0x1FFFFFFF;
-            if ((v1 & 0x1F000000) == 0x1F000000) {
-                lbl_801A6E30 = v1;
-                lbl_801A6E34 = v1 & 0x7FFF;
-                lbl_801A6E3C = 1;
+    db_exi2_input_pending = 0;
+    if (db_exi2_recv_size == 0) {
+        interrupts = OSDisableInterrupts();
+        DBGReadStatus(&mail);
+        if (mail & 1) {
+            DBGReadMailbox(&mail);
+            mail &= 0x1FFFFFFF;
+            if ((mail & 0x1F000000) == 0x1F000000) {
+                db_exi2_recv_mail = mail;
+                db_exi2_recv_size = mail & 0x7FFF;
+                db_exi2_input_pending = 1;
             }
         }
-        OSRestoreInterrupts(v0);
+        OSRestoreInterrupts(interrupts);
     }
-    return lbl_801A6E34;
+    return db_exi2_recv_size;
 }
 
 extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask global);
 extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global);
-void DBGHandler(s32 arg0, void *arg1);
+void DBGHandler(s32 interrupt, void *context);
 void MWCallback(void);
 
 u32 DBInitInterrupts(void) {
     __OSMaskInterrupts((0x20000 + -32768));
     __OSMaskInterrupts(64);
-    lbl_801A6E2C = (uintptr_t)MWCallback;
+    db_exi2_dbg_callback = (uintptr_t)MWCallback;
     __OSSetInterruptHandler(25, (void *)DBGHandler);
     return __OSUnmaskInterrupts(64);
 }
 
 
 
-void DBInitComm(u32 *arg0, u32 arg1) {
+void DBInitComm(u32 *inputFlagPtr, u32 mtrCallback) {
     BOOL enabled = OSDisableInterrupts();
-    lbl_801A6E38 = (uintptr_t)&lbl_801A6E3C;
-    *arg0 = lbl_801A6E38;
-    lbl_801A6E28 = arg1;
+    db_exi2_input_flag_addr = (uintptr_t)&db_exi2_input_pending;
+    *inputFlagPtr = db_exi2_input_flag_addr;
+    db_exi2_mtr_callback = mtrCallback;
     __OSMaskInterrupts(0x18000);
     __EXIRegs[10] = 0;
     OSRestoreInterrupts(enabled);
 }
 
 
-void DBGHandler(s32 arg0, void *arg1) {
+void DBGHandler(s32 interrupt, void *context) {
     __PIRegs[0] = 0x1000;
-    if (lbl_801A6E2C != 0) {
-        ((void (*)(s16, void *))lbl_801A6E2C)(arg0, arg1);
+    if (db_exi2_dbg_callback != 0) {
+        ((void (*)(s16, void *))db_exi2_dbg_callback)(interrupt, context);
     }
 }
 
 
 void MWCallback(void) {
-    lbl_801A6E3C = 1;
-    if (lbl_801A6E28 != 0) {
-        ((void (*)(s32))lbl_801A6E28)(0);
+    db_exi2_input_pending = 1;
+    if (db_exi2_mtr_callback != 0) {
+        ((void (*)(s32))db_exi2_mtr_callback)(0);
     }
 }
 
@@ -208,13 +208,13 @@ BOOL DBGReadStatus(u32 *value) { return _DBGReadStatus(value); }
 
 
 
-BOOL DBGWrite(u32 count, const void *buffer, s32 size) {
+BOOL DBGWrite(u32 offset, const void *buffer, s32 size) {
     BOOL failed = 0;
     const u32 *cursor = buffer;
     u32 command;
     u32 value;
     DBGEXISelect(4);
-    command = (count & 0x1FFFC) << 8 | 0xA0000000;
+    command = (offset & 0x1FFFC) << 8 | 0xA0000000;
     failed |= !((DBGEXIImm(&command, sizeof(command), 1)) != 0);
     failed |= !((DBGEXISync()) != 0);
     while (size != 0) {
@@ -237,13 +237,13 @@ BOOL DBGWrite(u32 count, const void *buffer, s32 size) {
 
 
 
-BOOL DBGRead(u32 count, u32 *buffer, s32 size) {
+BOOL DBGRead(u32 offset, u32 *buffer, s32 size) {
     BOOL failed = 0;
     u32 *cursor = buffer;
     u32 command;
     u32 value;
     DBGEXISelect(4);
-    command = (count & 0x1FFFC) << 8 | 0x20000000;
+    command = (offset & 0x1FFFC) << 8 | 0x20000000;
     failed |= !((DBGEXIImm(&command, sizeof(command), 1)) != 0);
     failed |= !((DBGEXISync()) != 0);
     while (size != 0) {
@@ -267,16 +267,16 @@ BOOL DBGRead(u32 count, u32 *buffer, s32 size) {
 
 
 BOOL DBGReadMailbox(u32 *value) {
-    BOOL total = 0;
+    BOOL failed = 0;
     u32 v;
     DBGEXISelect(4);
     v = 0x60000000;
-    total |= !((DBGEXIImm(&v, 2, 1)) != 0);
-    total |= !((DBGEXISync()) != 0);
-    total |= !((DBGEXIImm(value, sizeof(*value), 0)) != 0);
-    total |= !((DBGEXISync()) != 0);
-    total |= !((DBGEXIDeselect()) != 0);
-    return !((total) != 0);
+    failed |= !((DBGEXIImm(&v, 2, 1)) != 0);
+    failed |= !((DBGEXISync()) != 0);
+    failed |= !((DBGEXIImm(value, sizeof(*value), 0)) != 0);
+    failed |= !((DBGEXISync()) != 0);
+    failed |= !((DBGEXIDeselect()) != 0);
+    return !((failed) != 0);
 }
 
 

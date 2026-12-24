@@ -7,58 +7,58 @@ extern double j0(double);
 static const double huge = 1.0e300;
 
 double floor(double x) {
-    int i0;
-    int i1;
-    int j0;
+    int hi_word;
+    int lo_word;
+    int exponent;
     unsigned int i;
     unsigned int j;
-    i0 = *(int *)&x;
-    i1 = *(1 + (int *)&x);
-    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
-    if (j0 < 20) {
-        if (j0 < 0) {
+    hi_word = *(int *)&x;
+    lo_word = *(1 + (int *)&x);
+    exponent = ((hi_word >> 20) & 0x7ff) - 0x3ff;
+    if (exponent < 20) {
+        if (exponent < 0) {
             if (huge + x > 0.0) {
-                if (i0 >= 0) {
-                    i0 = i1 = 0;
-                } else if (((i0 & 0x7fffffff) | i1) != 0) {
-                    i0 = 0xbff00000;
-                    i1 = 0;
+                if (hi_word >= 0) {
+                    hi_word = lo_word = 0;
+                } else if (((hi_word & 0x7fffffff) | lo_word) != 0) {
+                    hi_word = 0xbff00000;
+                    lo_word = 0;
                 }
             }
         } else {
-            i = 0x000fffff >> j0;
-            if (((i0 & i) | i1) == 0)
+            i = 0x000fffff >> exponent;
+            if (((hi_word & i) | lo_word) == 0)
                 return x;
             if (huge + x > 0.0) {
-                if (i0 < 0)
-                    i0 += 0x00100000 >> j0;
-                i0 &= ~i;
-                i1 = 0;
+                if (hi_word < 0)
+                    hi_word += 0x00100000 >> exponent;
+                hi_word &= ~i;
+                lo_word = 0;
             }
         }
-    } else if (j0 > 51) {
-        if (j0 == 0x400)
+    } else if (exponent > 51) {
+        if (exponent == 0x400)
             return x + x;
         return x;
     } else {
-        i = 0xffffffffU >> (j0 - 20);
-        if ((i1 & i) == 0)
+        i = 0xffffffffU >> (exponent - 20);
+        if ((lo_word & i) == 0)
             return x;
         if (huge + x > 0.0) {
-            if (i0 < 0) {
-                if (j0 == 20) {
-                    i0 += 1;
+            if (hi_word < 0) {
+                if (exponent == 20) {
+                    hi_word += 1;
                 } else {
-                    j = i1 + (1 << (52 - j0));
-                    if (j < (unsigned int)i1)
-                        i0 += 1;
-                    i1 = j;
+                    j = lo_word + (1 << (52 - exponent));
+                    if (j < (unsigned int)lo_word)
+                        hi_word += 1;
+                    lo_word = j;
                 }
             }
-            i1 &= ~i;
+            lo_word &= ~i;
         }
     }
-    *(int *)&x = i0;
-    *(1 + (int *)&x) = i1;
+    *(int *)&x = hi_word;
+    *(1 + (int *)&x) = lo_word;
     return x;
 }

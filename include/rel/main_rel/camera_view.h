@@ -4,10 +4,10 @@
 /* Active camera view queries defined in rel/main_rel/camera.c. */
 #include "types.h"
 
-u32 fn_1_58C4(void);
-u32 fn_1_5910(void);
-void fn_1_5948(int index);
-void fn_1_681C(u8 index, void *output);
-s16 camera_get_mode(void);
+u32 camera_get_view_count(void);
+u32 camera_get_current_view(void);
+void camera_setup_view(int index);
+void camera_get_view_pos(u8 index, void *output);
+s16 camera_get_current_view_car(void);
 
 #endif

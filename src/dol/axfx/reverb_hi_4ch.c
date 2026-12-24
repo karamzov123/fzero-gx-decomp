@@ -254,9 +254,9 @@ asm static void HandleReverbDpl2(register s32* sptr, register AXFX_REVHI_WORK_DP
     fsubs f12, f12, f5
     li r31, 159
     mtctr r31
-L_00000964:
+sample_loop:
     fmr f13, f12
-    beq cr7, L_00000994
+    beq cr7, predelay_done
     lwz r30, AXFX_REVHI_WORK_DPL2.preDelayLine(r28)
     lwz r29, AXFX_REVHI_WORK_DPL2.preDelayPtr(r28)
     add r31, r22, r30
@@ -264,11 +264,11 @@ L_00000964:
     lfs f13, -4(r29)
     cmpw r29, r31
     stfs f12, -4(r29)
-    bne+ L_00000990
+    bne+ predelay_store_ptr
     mr r29, r30
-L_00000990:
+predelay_store_ptr:
     stw r29, AXFX_REVHI_WORK_DPL2.preDelayPtr(r30)
-L_00000994:
+predelay_done:
     fmadds f8, f22, f16, f13
     lwzu r29, 4(r3)
     fmadds f9, f23, f17, f13
@@ -286,34 +286,34 @@ L_00000994:
     cmpw cr5, r19, r24
     fadds f14, f14, f17
     cmpw cr6, r18, r24
-    bne+ L_000009E0
+    bne+ comb0_in_checked
     li r21, 0
-L_000009E0:
+comb0_in_checked:
     fmadds f8, f24, f18, f13
-    bne+ cr1, L_000009EC
+    bne+ cr1, comb0_out_checked
     li r20, 0
-L_000009EC:
+comb0_out_checked:
     stfsx f8, r6, r17
     addi r17, r17, 4
-    bne+ cr5, L_000009FC
+    bne+ cr5, comb1_in_checked
     li r19, 0
-L_000009FC:
+comb1_in_checked:
     lfsx f18, r6, r16
     addi r16, r16, 4
     cmpw r17, r23
-    bne+ cr6, L_00000A10
+    bne+ cr6, comb1_out_checked
     li r18, 0
-L_00000A10:
+comb1_out_checked:
     fadds f14, f14, f18
     cmpw cr1, r16, r23
     lwz r26, AXFX_REVHI_DELAYLINE.inputs(r27)
     fmadds f9, f2, f19, f14
-    bne+ L_00000A28
+    bne+ comb2_in_checked
     li r17, 0
-L_00000A28:
-    bne+ cr1, L_00000A30
+comb2_in_checked:
+    bne+ cr1, comb2_out_checked
     li r16, 0
-L_00000A30:
+comb2_out_checked:
     xoris r29, r29, 0x8000
     stfsx f9, r26, r12
     fnmsubs f14, f2, f9, f19
@@ -324,16 +324,16 @@ L_00000A30:
     lwz r26, AXFX_REVHI_DELAYLINE.inputs + 0x14(r27)
     cmpw cr6, r11, r15
     fmadds f8, f2, f20, f14
-    bne+ cr5, L_00000A60
+    bne+ cr5, allpass0_in_checked
     li r12, 0x0
-L_00000A60:
+allpass0_in_checked:
     stw r29, 0x5c(r1)
     stfsx f8, r26, r10
     fnmsubs f14, f2, f8, f20
     addi r10, r10, 4
-    bne+ cr6, L_00000A78
+    bne+ cr6, allpass0_out_checked
     li r11, 0
-L_00000A78:
+allpass0_out_checked:
     lfsx f20, r26, r9
     cmpw r10, r14
     fmuls f14, f14, f6
@@ -341,15 +341,15 @@ L_00000A78:
     cmpw cr1, r9, r14
     lfd f10, 0x58(r1)
     fmadds f14, f15, f25, f14
-    bne+ L_00000A9C
+    bne+ allpass1_in_checked
     li r10, 0
-L_00000A9C:
+allpass1_in_checked:
     lwz r26, AXFX_REVHI_DELAYLINE.inputs + 0x28(r27)
     fmadds f9, f2, f21, f14
     fmr f25, f14
-    bne+ cr1, L_00000AB0
+    bne+ cr1, allpass1_out_checked
     li r9, 0
-L_00000AB0:
+allpass1_out_checked:
     stfsx f9, r26, r8
     fnmsubs f14, f2, f9, f21
     lwz r31, AXFX_REVHI_DELAYLINE.length + 0x28(r27)
@@ -361,18 +361,18 @@ L_00000AB0:
     cmpw cr5, r8, r31
     cmpw cr6, r7, r31
     fctiwz f14, f14
-    bne+ cr5, L_00000AE4
+    bne+ cr5, allpass2_in_checked
     li r8, 0
-L_00000AE4:
-    bne+ cr6, L_00000AEC
+allpass2_in_checked:
+    bne+ cr6, allpass2_out_checked
     li r7, 0
-L_00000AEC:
+allpass2_out_checked:
     li r31, -4
     fsubs f12, f10, f5
     stfiwx f14, sptr, r31
-    bdnz L_00000964
+    bdnz sample_loop
     fmr f13, f12
-    beq cr7, L_00000B2C
+    beq cr7, tail_predelay_done
     lwz r30, AXFX_REVHI_WORK_DPL2.preDelayLine(r28)
     lwz r29, AXFX_REVHI_WORK_DPL2.preDelayPtr(r28)
     add r31, r22, r30
@@ -380,11 +380,11 @@ L_00000AEC:
     lfs f13, -4(r29)
     cmpw r29, r31
     stfs f12, -4(r29)
-    bne+ L_00000B28
+    bne+ tail_predelay_store_ptr
     mr r29, r30
-L_00000B28:
+tail_predelay_store_ptr:
     stw r29, AXFX_REVHI_WORK_DPL2.preDelayPtr(r30)
-L_00000B2C:
+tail_predelay_done:
     fmadds f8, f22, f16, f13
     fmadds f9, f23, f17, f13
     stfsx f8, rv, r21
@@ -401,34 +401,34 @@ L_00000B2C:
     cmpw cr5, r19, r24
     fadds f14, f14, f17
     cmpw cr6, r18, r24
-    bne+ L_00000B74
+    bne+ tail_comb0_in_checked
     li r21, 0
-L_00000B74:
+tail_comb0_in_checked:
     fmadds f8, f24, f18, f13
-    bne+ cr1, L_00000B80
+    bne+ cr1, tail_comb0_out_checked
     li r20, 0
-L_00000B80:
+tail_comb0_out_checked:
     stfsx f8, r6, r17
     addi r17, r17, 4
-    bne+ cr5, L_00000B90
+    bne+ cr5, tail_comb1_in_checked
     li r19, 0
-L_00000B90:
+tail_comb1_in_checked:
     lfsx f18, r6, r16
     addi r16, r16, 4
     cmpw r17, r23
-    bne+ cr6, L_00000BA4
+    bne+ cr6, tail_comb1_out_checked
     li r18, 0
-L_00000BA4:
+tail_comb1_out_checked:
     fadds f14, f14, f18
     cmpw cr1, r16, r23
     lwz r26, AXFX_REVHI_DELAYLINE.inputs(r27)
     fmadds f9, f2, f19, f14
-    bne+ L_00000BBC
+    bne+ tail_comb2_in_checked
     li r17, 0
-L_00000BBC:
-    bne+ cr1, L_00000BC4
+tail_comb2_in_checked:
+    bne+ cr1, tail_comb2_out_checked
     li r16, 0
-L_00000BC4:
+tail_comb2_out_checked:
     stfsx f9, r26, r12
     fnmsubs f14, f2, f9, f19
     addi r12, r12, 4
@@ -438,32 +438,32 @@ L_00000BC4:
     lwz r26, AXFX_REVHI_DELAYLINE.inputs + 0x14(r27)
     cmpw cr6, r11, r15
     fmadds f8, f2, f20, f14
-    bne+ cr5, L_00000BF0
+    bne+ cr5, tail_allpass0_in_checked
     li r12, 0
-L_00000BF0:
+tail_allpass0_in_checked:
     stfsx f8, r26, r10
     fnmsubs f14, f2, f8, f20
     addi r10, r10, 4
-    bne+ cr6, L_00000C04
+    bne+ cr6, tail_allpass0_out_checked
     li r11, 0
-L_00000C04:
+tail_allpass0_out_checked:
     lfsx f20, r26, r9
     cmpw r10, r14
     fmuls f14, f14, f6
     addi r9, r9, 4
     cmpw cr1, r9, r14
     fmadds f14, f15, f25, f14
-    bne+ L_00000C24
+    bne+ tail_allpass1_in_checked
     li r10, 0
-L_00000C24:
+tail_allpass1_in_checked:
     lwz r26, AXFX_REVHI_DELAYLINE.inputs + 0x28(r27)
     lwz k, 0x50(r1)
     lwz rv, 0x54(r1)
     fmadds f9, f2, f21, f14
     fmr f25, f14
-    bne+ cr1, L_00000C40
+    bne+ cr1, tail_allpass1_out_checked
     li r9, 0
-L_00000C40:
+tail_allpass1_out_checked:
     stfsx f9, r26, r8
     fnmsubs f14, f2, f9, f21
     lwz r29, AXFX_REVHI_DELAYLINE.length + 0x28(r27)
@@ -475,12 +475,12 @@ L_00000C40:
     cmpw cr5, r8, r29
     cmpw cr6, r7, r29
     fctiwz f14, f14
-    bne+ cr5, L_00000C74
+    bne+ cr5, tail_allpass2_in_checked
     li r8, 0
-L_00000C74:
-    bne+ cr6, L_00000C7C
+tail_allpass2_in_checked:
+    bne+ cr6, tail_allpass2_out_checked
     li r7, 0
-L_00000C7C:
+tail_allpass2_out_checked:
     slwi r30, k, 1
     add r30, r30, k
     mulli r31, r30, 0x14 // sizeof AXFX_REVHI_DELAYLINE

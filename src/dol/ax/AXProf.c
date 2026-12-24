@@ -1,37 +1,37 @@
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
-u32 lbl_801A6B7C;
-u32 lbl_801A6B78;
-u32 lbl_801A6B74;
-uintptr_t lbl_801A6B70;
+u32 __AXProfileInitialized;
+u32 __AXCurrentProfile;
+u32 __AXMaxProfiles;
+uintptr_t __AXProfile;
 
 uintptr_t __AXGetCurrentProfile(void) {
     uintptr_t result;
 
-    if (lbl_801A6B7C != 0) {
-        result = lbl_801A6B70 + lbl_801A6B78++ * 56;
-        lbl_801A6B78 %= lbl_801A6B74;
+    if (__AXProfileInitialized != 0) {
+        result = __AXProfile + __AXCurrentProfile++ * 56;
+        __AXCurrentProfile %= __AXMaxProfiles;
         return result;
     }
     return 0;
 }
 
 void AXInitProfile(uintptr_t buffer, u32 count) {
-    lbl_801A6B70 = buffer;
-    lbl_801A6B74 = count;
-    lbl_801A6B78 = 0;
-    lbl_801A6B7C = 1;
+    __AXProfile = buffer;
+    __AXMaxProfiles = count;
+    __AXCurrentProfile = 0;
+    __AXProfileInitialized = 1;
 }
 
 u32 AXGetProfile(void) {
     BOOL level = OSDisableInterrupts();
-    u32 count = lbl_801A6B78;
+    u32 count = __AXCurrentProfile;
 
-    if (lbl_801A6B78 != 0) {
+    if (__AXCurrentProfile != 0) {
         count--;
     }
-    lbl_801A6B78 = 0;
+    __AXCurrentProfile = 0;
     OSRestoreInterrupts(level);
     return count;
 }

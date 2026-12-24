@@ -13,8 +13,8 @@ extern int SFBUF_GetRTot(SfdHandle *handle, int buffer);                        
 extern int SFBUF_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply);             /* SFBUF_SetSupplySj */
 extern void SFBUF_DestroySj(SfdHandle *handle);                                     /* SFBUF_DestroySj */
 extern int SFBUF_InitHn(SfdHandle *handle, SfdBufferState *buffers, SfdBufferCreateConfig *create); /* SFBUF_InitHn */
-extern void sfhds_ResetHeaderState(SfdHeaderState *state);                                 /* SFHDS_FinishFhd */
-extern void sfhds_ClearHeaderState(SfdHeaderState *state);                                 /* SFHDS_InitFhd */
+extern void SFHDS_FinishFhd(SfdHeaderState *state);
+extern void SFHDS_InitFhd(SfdHeaderState *state);
 extern int SFPL2_Standby(SfdHandle *handle);                                      /* SFPL2_Standby */
 extern int SFPL2_Pause(SfdHandle *handle, int paused);                          /* SFPL2_Pause */
 extern void SFSEE_ExecServer(SfdHandle *handle);                                     /* SFSEE_ExecServer */
@@ -27,13 +27,13 @@ extern s32 SFTIM_IsStagnant(SfdHandle *handle);                                 
 extern void SFTIM_VbIn(void);                                                  /* SFTIM_VbIn */
 extern void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state);               /* SFTIM_InitHn */
 extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *setup); /* SFTRN_InitHn */
-extern void SFD_ResetTimerSummary(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
+extern void SFTMR_InitTsum(SfdTimerSummary *summary);                              /* SFTMR_InitTsum */
 extern int UTY_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* UTY_CmpTime */
-extern void UTY_MemsetD(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
-extern s64 UTY_TmrGetTick(void);                                                   /* UTY_GetTmr */
+extern void UTY_MemsetDword(u32 *destination, u32 value, u32 count);                /* UTY_MemsetDword */
+extern s64 UTY_GetTmr(void);                                                   /* UTY_GetTmr */
 extern void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
-const u32 lbl_12_rodata_C78[102] = { /* SFPLY_cond_dfl */
+const u32 SFPLY_cond_dfl[102] = { /* SFPLY_cond_dfl */
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0xFFFFFFFD, 1, 0xFFFFFFFC, 1, 0, 3,
     0x1000, 0, 1, 60, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0xFFFF8AD0, 0xFFFFC950,
     8000, 59940, 4000, 4000, 0x29, 0, 0, 0, 0, 5, 0, 5, 0x022291E0, 0, 0, 0, 0x7FFFFFFF, 0, 0, 1,
@@ -47,8 +47,8 @@ void sfply_ExecOne(SfdHandle *handle);
 SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup);
 
 void SFPLY_Init(void) {
-    if (lbl_12_rodata_C78[73] != 0x5A5A5A5A) {
-        sflib_RecordError(0, 0xFF000201);
+    if (SFPLY_cond_dfl[73] != 0x5A5A5A5A) {
+        SFLIB_SetErr(0, 0xFF000201);
     }
 }
 
@@ -64,7 +64,7 @@ int SFD_IsHnSvrWait(SfdHandle *handle) {
 }
 
 int SFD_IsSvrWait(void) {
-    SfdHandle **handles = lbl_12_bss_7C64.handles;
+    SfdHandle **handles = SFLIB_libwork.handles;
     int i;
     SfdHandle *handle;
     int waiting;
@@ -89,8 +89,8 @@ int SFD_IsSvrWait(void) {
 }
 
 int SFD_ExecOne(SfdHandle *handle) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000138);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000138);
     }
     handle->server_request = 1;
     sfply_ExecOne(handle);
@@ -102,7 +102,7 @@ static int sfply_IsTermAll(SfdHandle *handle) {
     int audio_terminated;
     int terminated;
 
-    if (handle->conditions_primary[6] == 0 && handle->conditions_primary[5] == 0) {
+    if (handle->conditions[6] == 0 && handle->conditions[5] == 0) {
         return 1;
     }
     terminated = 0;
@@ -126,16 +126,16 @@ static int sfply_IsTermAll(SfdHandle *handle) {
 }
 
 static int sfply_IsStartable(SfdHandle *handle) {
-    if (handle->conditions_primary[14] == 0) {
+    if (handle->conditions[14] == 0) {
         return 1;
     }
-    if (handle->conditions_primary[5] == 0) {
+    if (handle->conditions[5] == 0) {
         return 1;
     }
-    if (handle->timer_state.field_26C != 0) {
+    if (handle->timer_state.force_startable != 0) {
         return 1;
     }
-    if (handle->timer_state.frame_clock >= handle->conditions_primary[45]) {
+    if (handle->timer_state.frame_clock >= handle->conditions[45]) {
         return 1;
     }
     if (sfply_IsTermAll(handle) != 0) {
@@ -175,7 +175,7 @@ void sfply_ExecOne(SfdHandle *handle) {
         return;
     }
     handle->server_request = 0;
-    start = UTY_TmrGetTick();
+    start = UTY_GetTmr();
     if ((u32)(state - 2) <= 1 || state == 4) {
         SFTRN_CallTrSetup(handle, 2);
         SFSEE_ExecServer(handle);
@@ -212,7 +212,7 @@ void sfply_ExecOne(SfdHandle *handle) {
         break;
     }
     handle->playback_state = state;
-    SFTMR_AddTsum(&handle->timer_summaries[5], UTY_TmrGetTick() - start);
+    SFTMR_AddTsum(&handle->timer_summaries[5], UTY_GetTmr() - start);
 }
 
 static int sfply_IsPrepared(SfdHandle *handle) {
@@ -253,25 +253,25 @@ int sfply_StatPrep(SfdHandle *handle) {
         return state;
     }
 
-    if (handle->conditions_primary[5] == 1 && SFBUF_GetWTot(handle, 1) == 0 && SFBUF_GetRTot(handle, 1) == 0) {
-        handle->conditions_primary[5] = 0;
+    if (handle->conditions[5] == 1 && SFBUF_GetWTot(handle, 1) == 0 && SFBUF_GetRTot(handle, 1) == 0) {
+        handle->conditions[5] = 0;
     }
-    if (handle->conditions_primary[6] == 1 && SFBUF_GetWTot(handle, 2) == 0 && SFBUF_GetRTot(handle, 2) == 0) {
-        handle->conditions_primary[6] = 0;
+    if (handle->conditions[6] == 1 && SFBUF_GetWTot(handle, 2) == 0 && SFBUF_GetRTot(handle, 2) == 0) {
+        handle->conditions[6] = 0;
     }
-    SFSEE_FixAvPlay(handle, handle->conditions_primary[5], handle->conditions_primary[6]);
-    if (handle->conditions_primary[6] == 0 && handle->conditions_primary[15] == 2) {
+    SFSEE_FixAvPlay(handle, handle->conditions[5], handle->conditions[6]);
+    if (handle->conditions[6] == 0 && handle->conditions[15] == 2) {
         SFSET_SetCond(handle, 0x0F, 1);
     }
-    if (handle->conditions_primary[5] == 0 && handle->conditions_primary[15] == 1) {
+    if (handle->conditions[5] == 0 && handle->conditions[15] == 1) {
         SFSET_SetCond(handle, 0x0F, 2);
     }
 
     selector = 0;
-    if (handle->conditions_primary[6] == 1) {
+    if (handle->conditions[6] == 1) {
         selector |= 1;
     }
-    if (handle->conditions_primary[5] == 1) {
+    if (handle->conditions[5] == 1) {
         selector |= 2;
     }
     switch (selector) {
@@ -325,7 +325,7 @@ static int sfply_StopTr(SfdHandle *handle) {
 }
 
 static int sfply_IsVidBufFull(SfdHandle *handle) {
-    int buffer = handle->transports[2].parameter_10;
+    int buffer = handle->transports[2].input_buffer;
     SfdBufferRing *ring = &handle->buffers[buffer].work.ring;
     int data_size = ring->supply.stream_joint->interface->get_num_data(ring->supply.stream_joint, 1);
 
@@ -338,8 +338,8 @@ static int sfply_IsVidBufFull(SfdHandle *handle) {
 static int sfply_IsEndTime(SfdHandle *handle) {
     s32 value;
     s32 scale;
-    int end_value = handle->conditions_primary[20];
-    int end_scale = handle->conditions_primary[21];
+    int end_value = handle->conditions[20];
+    int end_scale = handle->conditions[21];
 
     if (end_value == -4) {
         return 0;
@@ -413,7 +413,7 @@ static int sfply_IsTermAny(SfdHandle *handle) {
 }
 
 static int sfply_IsAudBufFull(SfdHandle *handle) {
-    int buffer = handle->transports[3].parameter_10;
+    int buffer = handle->transports[3].input_buffer;
     SfdBufferRing *ring = &handle->buffers[buffer].work.ring;
     int data_size = ring->supply.stream_joint->interface->get_num_data(ring->supply.stream_joint, 1);
 
@@ -440,8 +440,8 @@ static int sfply_IsBpaOff(SfdHandle *handle) {
         }
     }
     SFTIM_GetTime(handle, &value, &scale);
-    end_value = handle->timer_state.field_240;
-    end_scale = handle->timer_state.field_244;
+    end_value = handle->timer_state.max_frame_time_value;
+    end_scale = handle->timer_state.max_frame_time_scale;
     end_value -= UTY_MulDiv(SFSET_GetCond(handle, 0x45), end_scale, 1000000);
     if (SFD_CmpTime(value, scale, end_value, end_scale) != 0) {
         return 1;
@@ -463,7 +463,7 @@ int sfply_StatPlay(SfdHandle *handle) {
     if (result != 0) {
         return handle->playback_state;
     }
-    sflib_Unlock(&token);
+    SFLIB_LockCs(&token);
     result = 0;
     if (handle->playback_runtime.buffer_pause == 0) {
         if (sfply_IsBpaOn(handle) != 0) {
@@ -477,7 +477,7 @@ int sfply_StatPlay(SfdHandle *handle) {
             result = SFPL2_Pause(handle, 0);
         }
     }
-    sflib_Lock(&token);
+    SFLIB_UnlockCs(&token);
     if (result != 0) {
         return handle->playback_state;
     }
@@ -533,7 +533,7 @@ int sfply_IsBpaOn(SfdHandle *handle) {
     if (finished != 0) {
         return 0;
     }
-    if (SFSET_GetCond(handle, 5) == 1 && handle->playback_runtime.field_20 == 0) {
+    if (SFSET_GetCond(handle, 5) == 1 && handle->playback_runtime.input_short == 0) {
         return 0;
     }
     if (SFSET_GetCond(handle, 6) == 1 && SFBUF_RingGetDataSiz(handle, 2) > 0) {
@@ -548,8 +548,8 @@ int sfply_IsBpaOn(SfdHandle *handle) {
         }
     }
     SFTIM_GetTime(handle, &value, &scale);
-    end_value = handle->timer_state.field_240;
-    end_scale = handle->timer_state.field_244;
+    end_value = handle->timer_state.max_frame_time_value;
+    end_scale = handle->timer_state.max_frame_time_scale;
     end_value -= UTY_MulDiv(SFSET_GetCond(handle, 0x44), end_scale, 1000000);
     if (value <= 0 || end_value <= 0) {
         return 0;
@@ -579,12 +579,12 @@ static int sfply_FindFreeHn(SfdHandle **handles) {
 }
 
 SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup) {
-    SfdHandle **handles = lbl_12_bss_7C64.handles;
+    SfdHandle **handles = SFLIB_libwork.handles;
     SfdHandle *handle;
     int slot;
 
     if (sfply_ChkCrePara(create) != 0) {
-        sflib_RecordError(0, 0xFF000203);
+        SFLIB_SetErr(0, 0xFF000203);
         return 0;
     }
     slot = sfply_FindFreeHn(handles);
@@ -599,11 +599,11 @@ SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup) {
 static void sfply_InitTsum(SfdTimerSummary *summaries) {
     int i;
 
-    UTY_MemsetD((u32 *)summaries, 0, sizeof(SfdTimerSummary) * 6 / sizeof(u32));
+    UTY_MemsetDword((u32 *)summaries, 0, sizeof(SfdTimerSummary) * 6 / sizeof(u32));
     for (i = 0; i < 5; i++) {
-        SFD_ResetTimerSummary(&summaries[i]);
+        SFTMR_InitTsum(&summaries[i]);
     }
-    SFD_ResetTimerSummary(&summaries[5]);
+    SFTMR_InitTsum(&summaries[5]);
 }
 
 SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
@@ -611,7 +611,7 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     u8 *work;
 
     work = create->handle_memory;
-    UTY_MemsetD((u32 *)work, 0, create->handle_memory_size >> 2);
+    UTY_MemsetDword((u32 *)work, 0, create->handle_memory_size >> 2);
     handle = (SfdHandle *)(((uintptr_t)work + 0x1F) & ~0x1F);
     handle->requested_state = 0;
     handle->playback_state = 0;
@@ -620,38 +620,38 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     handle->server_request = 1;
     handle->paused = 0;
     handle->pause_count = 0;
-    sfhds_ClearHeaderState(&handle->header_state);
+    SFHDS_InitFhd(&handle->header_state);
 
-    UTY_MemsetD((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
-    handle->playback_settings.values_00[0] = 0;
-    handle->playback_settings.values_00[1] = 0;
-    handle->playback_settings.values_00[2] = 0;
-    handle->playback_settings.values_00[3] = 0;
-    handle->playback_settings.values_00[4] = 0;
+    UTY_MemsetDword((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
+    handle->playback_settings.video_values[0] = 0;
+    handle->playback_settings.video_values[1] = 0;
+    handle->playback_settings.video_values[2] = 0;
+    handle->playback_settings.video_values[3] = 0;
+    handle->playback_settings.video_values[4] = 0;
     handle->playback_settings.frame_rate_code = 0;
-    handle->playback_settings.values_18[0] = 0;
-    handle->playback_settings.values_18[1] = 1;
-    handle->playback_settings.values_18[2] = 0;
-    handle->playback_settings.values_18[3] = -1;
-    handle->playback_settings.values_18[4] = -1;
-    handle->playback_settings.values_18[5] = -1;
+    handle->playback_settings.stream_values[0] = 0;
+    handle->playback_settings.stream_values[1] = 1;
+    handle->playback_settings.stream_values[2] = 0;
+    handle->playback_settings.stream_values[3] = -1;
+    handle->playback_settings.stream_values[4] = -1;
+    handle->playback_settings.stream_values[5] = -1;
 
-    UTY_MemsetD((u32 *)&handle->playback_runtime, 0, sizeof(handle->playback_runtime) / sizeof(u32));
+    UTY_MemsetDword((u32 *)&handle->playback_runtime, 0, sizeof(handle->playback_runtime) / sizeof(u32));
     handle->playback_runtime.decoded_pictures = 0;
     handle->playback_runtime.skipped_pictures = 0;
-    handle->playback_runtime.field_08 = 0;
-    handle->playback_runtime.field_0C = 0;
-    handle->playback_runtime.field_10 = 0;
+    handle->playback_runtime.mpv_decoded_count = 0;
+    handle->playback_runtime.mpv_skipped_count = 0;
+    handle->playback_runtime.empty_macroblock_pictures = 0;
     handle->playback_runtime.frame_outstanding = 0;
     handle->playback_runtime.buffer_pause = 0;
     handle->playback_runtime.buffer_pause_count = 0;
-    handle->playback_runtime.field_20 = 0;
-    handle->playback_runtime.field_24 = 0;
+    handle->playback_runtime.input_short = 0;
+    handle->playback_runtime.no_free_frame = 0;
 
     sfply_InitTsum(handle->timer_summaries);
-    sflib_ClearErrorInfo(&handle->error_info);
-    MEM_Copy(handle->conditions_primary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_primary));
-    MEM_Copy(handle->conditions_secondary, lbl_12_bss_7C64.default_conditions, sizeof(handle->conditions_secondary));
+    SFLIB_InitErrInf(&handle->error_info);
+    MEM_Copy(handle->conditions, SFLIB_libwork.default_conditions, sizeof(handle->conditions));
+    MEM_Copy(handle->default_conditions, SFLIB_libwork.default_conditions, sizeof(handle->default_conditions));
     SFTIM_InitHn(handle, &handle->timer_state);
     if (SFBUF_InitHn(handle, handle->buffers, &create->buffer) != 0) {
         return 0;
@@ -695,16 +695,16 @@ int SFD_Destroy(SfdHandle *handle) {
     int result;
     int i;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000131);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000131);
     }
     sfply_StopHn(handle);
-    sfhds_ResetHeaderState(&handle->header_state);
+    SFHDS_FinishFhd(&handle->header_state);
     SFBUF_DestroySj(handle);
     handle->playback_state = 0;
     handle->requested_state = 0;
     result = SFTRN_CallTrSetup(handle, 4);
-    slot = lbl_12_bss_7C64.handles;
+    slot = SFLIB_libwork.handles;
     for (i = 0; i < 8; i++) {
         if (*slot == handle) {
             *slot = 0;
@@ -717,8 +717,8 @@ int SFD_Destroy(SfdHandle *handle) {
 int SFD_Start(SfdHandle *handle) {
     int result;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000132);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000132);
     }
     if (SFSET_GetCond(handle, 0x2F) == 1) {
         result = SFPL2_Standby(handle);
@@ -733,8 +733,8 @@ int SFD_Start(SfdHandle *handle) {
 int SFD_Stop(SfdHandle *handle) {
     int result;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000133);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000133);
     }
     result = sfply_StopHn(handle);
     handle->server_request = 1;
@@ -754,11 +754,11 @@ static int sfply_StopHn(SfdHandle *handle) {
     if (result != 0) {
         return result;
     }
-    sflib_Unlock(&token);
-    lbl_12_bss_7C64.reset_in_progress = 1;
+    SFLIB_LockCs(&token);
+    SFLIB_libwork.reset_in_progress = 1;
     result = sfply_ResetHn(handle);
-    lbl_12_bss_7C64.reset_in_progress = 0;
-    sflib_Lock(&token);
+    SFLIB_libwork.reset_in_progress = 0;
+    SFLIB_UnlockCs(&token);
     if (result != 0) {
         return result;
     }
@@ -779,12 +779,12 @@ static int sfply_ResetHn(SfdHandle *handle) {
     int old_total = 0;
 
     create = handle->create_config;
-    preserve_supply = handle->conditions_primary[8];
+    preserve_supply = handle->conditions[8];
     if (preserve_supply != 0) {
         sfply_GetSupply(handle, &supply);
         old_total = supply.total;
     }
-    sfhds_ResetHeaderState(&handle->header_state);
+    SFHDS_FinishFhd(&handle->header_state);
     SFBUF_DestroySj(handle);
     handle->playback_state = 0;
     handle->requested_state = 0;
@@ -792,13 +792,13 @@ static int sfply_ResetHn(SfdHandle *handle) {
     if (error != 0) {
         return error;
     }
-    MEM_Copy(conditions, handle->conditions_secondary, sizeof(conditions));
+    MEM_Copy(conditions, handle->default_conditions, sizeof(conditions));
     handle = sfply_InitHn(&create, 0);
     if (handle == 0) {
-        return sflib_RecordError(0, 0xFF000202);
+        return SFLIB_SetErr(0, 0xFF000202);
     }
-    MEM_Copy(handle->conditions_primary, conditions, sizeof(conditions));
-    MEM_Copy(handle->conditions_secondary, conditions, sizeof(conditions));
+    MEM_Copy(handle->conditions, conditions, sizeof(conditions));
+    MEM_Copy(handle->default_conditions, conditions, sizeof(conditions));
     if (preserve_supply != 0) {
         error = sfply_GetSupply(handle, &supply);
         if (error != 0) {
@@ -815,21 +815,21 @@ static int sfply_ResetHn(SfdHandle *handle) {
 }
 
 int SFPLY_GetResetFlg(void) {
-    return lbl_12_bss_7C64.reset_in_progress;
+    return SFLIB_libwork.reset_in_progress;
 }
 
 int SFD_TermSupply(SfdHandle *handle) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000135);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000135);
     }
-    SFBUF_SetTermFlg(handle, handle->transports[0].parameter_14, 1);
+    SFBUF_SetTermFlg(handle, handle->transports[0].output_buffer, 1);
     handle->server_request = 1;
     return 0;
 }
 
 static int sfply_SetSupply(SfdHandle *handle, intptr_t parameter, int value) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000135);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000135);
     }
     return SFTRN_CallTrtTrif(handle, 0, 10, parameter, value);
 }
@@ -837,8 +837,8 @@ static int sfply_SetSupply(SfdHandle *handle, intptr_t parameter, int value) {
 static int sfply_GetSupply(SfdHandle *handle, SfdBufferTransfer *transfer) {
     int result;
 
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000134);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000134);
     }
     result = SFTRN_CallTrtTrif(handle, 0, 9, (intptr_t)transfer, 0);
     return result;
@@ -848,8 +848,8 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
     int result;
 
     *frame = 0;
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000136);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000136);
     }
     result = SFTRN_CallTrtTrif(handle, 6, 11, (intptr_t)frame, 0);
     if (*frame != 0) {
@@ -859,16 +859,16 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
 }
 
 int SFD_RelFrm(SfdHandle *handle, void *frame) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000137);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000137);
     }
     handle->playback_runtime.frame_outstanding = 0;
     return SFTRN_CallTrtTrif(handle, 6, 12, (intptr_t)frame, 0);
 }
 
 int SFD_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply) {
-    if (sflib_CheckHandle(handle) != 0) {
-        return sflib_RecordError(0, 0xFF000139);
+    if (SFLIB_CheckHn(handle) != 0) {
+        return SFLIB_SetErr(0, 0xFF000139);
     }
     return SFBUF_SetSupplySj(handle, supply);
 }

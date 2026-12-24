@@ -23,7 +23,7 @@ enum {
 };
 
 /* CRI's own globals, names and zero initializers from the MK Deception decomp (CC0, adx_tlk.c). Only the
- * explicit "= 0" puts them in .bss in this order, ahead of lbl_8017E598, which has no initializer. The six
+ * explicit "= 0" puts them in .bss in this order, ahead of adx_tlk_unused_four_words, which has no initializer. The six
  * adxt_svrcnt counters have no reader in this build. */
 s32 adxt_time_mode = 0;
 s32 adxt_tsvr_enter_cnt = 0;
@@ -37,11 +37,11 @@ u32 adxt_svrcnt_hndl = 0;
 void (*adxt_destroy_cbf)(ADXTHandle *handle) = 0;
 f32 adxt_time_diff = 0.0f;
 s32 adxt_time_unit = 0;
-u32 lbl_8017E598[4];
+u32 adx_tlk_unused_four_words[4];
 
-extern ADXTHandle lbl_80178CBC[16];
-extern s32 lbl_80178CB8;
-u32 lbl_8012B910[2] = { 1, 0 };
+extern ADXTHandle adxt_obj[16];
+extern s32 adxt_vsync_cnt;
+u32 adxt_resync_switch[2] = { 1, 0 };
 
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern void ADXCRS_Lock(void);
@@ -50,7 +50,7 @@ extern void ADXSJD_ExecServer(void);
 extern void ADXRNA_ExecServer(void);
 extern s32 ADXRNA_DiscardData(AXRNAHandle *rna, s32 samples);
 extern void ADXT_ExecHndl(ADXTHandle *handle);
-extern void fn_80047548(void (*)(void *, const char *), void *);
+extern void ADXERR_EntryErrFunc(void (*)(void *, const char *), void *);
 extern void ADXERR_CallErrFunc1(const char *message);
 extern void ADXRNA_SetPlaySw(AXRNAHandle *rna, s32 enabled);
 extern void ADXRNA_SetTransSw(AXRNAHandle *rna, s32 enabled);
@@ -69,7 +69,7 @@ extern s32 ADXSJD_GetNumChan(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetSfreq(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetTotalNumSmpl(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetOutBps(AdxSjdHandle *decoder);
-extern s32 ADXSJD_SetDecPos(AdxSjdHandle *decoder);
+extern s32 ADXSJD_GetDecNumSmpl(AdxSjdHandle *decoder);
 extern void ADXSJD_Stop(AdxSjdHandle *decoder);
 extern void ADXSJD_Start(AdxSjdHandle *decoder);
 extern void ADXSJD_SetInSj(AdxSjdHandle *decoder, SJ *input);
@@ -79,14 +79,14 @@ extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
 extern void ADXSTM_Destroy(ADXStream *stream);
 extern ADXStream *ADXSTM_Create(SJ *, s32);
 extern void ADXSTM_SetBufSize(ADXStream *, s32, s32);
-extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
+extern void ADXSTM_SetEos(ADXStream *stream, s32 stream_count);
 extern void ADXSTM_EntryEosFunc(ADXStream *, void (*)(void *), void *);
 extern u32 ADXSTM_Seek(ADXStream *, u32);
 extern void ADXSTM_StopNw(ADXStream *);
 extern void ADXSTM_BindFileNw(ADXStream *, const char *, void *, s32, s32);
 extern s32 ADXSTM_Start(ADXStream *);
 extern s32 ADXSTM_GetNumSctIbuf(ADXStream *stream);
-extern void fn_80056CD0(LSCObject *controller);
+extern void LSC_Stop(LSCObject *controller);
 extern void LSC_SetStmHndl(LSCObject *, ADXStream *);
 extern void LSC_Destroy(LSCObject *);
 extern LSCObject *LSC_Create(SJ *);
@@ -99,7 +99,7 @@ void ADXT_Stop(ADXTHandle *handle);
 s32 ADXT_GetStat(ADXTHandle *handle);
 s32 ADXT_GetNumChan(ADXTHandle *handle);
 s32 ADXT_GetSfreq(ADXTHandle *handle);
-void ADXT_Destroy(ADXTHandle *arg0);
+void ADXT_Destroy(ADXTHandle *adxt);
 
 
 s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
@@ -168,8 +168,8 @@ s32 ADXT_IsHeader(const u8 *data, s32 size, s32 *header_size) {
     return 1;
 }
 
-void ADXT_SetTimeOfst(ADXTHandle *arg0, s32 arg1) {
-    arg0->time_offset = arg1;
+void ADXT_SetTimeOfst(ADXTHandle *adxt, s32 time_offset) {
+    adxt->time_offset = time_offset;
 }
 
 static inline void adxt_ExecServers(void) {
@@ -186,7 +186,7 @@ static inline void adxt_ExecServers(void) {
     ADXCRS_Lock();
     ADXSJD_ExecServer();
     adxt_tsvr_enter_cnt = 2;
-    entry = lbl_80178CBC;
+    entry = adxt_obj;
     for (index = 0; index < ADXT_MAX_HANDLES; index++, entry++) {
         if (entry->used == 1) {
             ADXT_ExecHndl(entry);
@@ -219,13 +219,13 @@ s32 ADXT_DiscardSmpl(ADXTHandle *handle, s32 samples) {
     ADXT_GetTime(handle, &count, &scale);
     adxt_time_mode = saved_time_mode;
     handle->playback_time = (adxt_time_unit * ((f32)count / scale));
-    handle->playback_start_vsync = lbl_80178CB8;
+    handle->playback_start_vsync = adxt_vsync_cnt;
     return discarded;
 }
 
 /* ADXT_EntryErrFunc */
-void fn_8004BBA4(void (*callback)(void *object, const char *message), void *object) {
-    fn_80047548(callback, object);
+void ADXT_EntryErrFunc(void (*callback)(void *object, const char *message), void *object) {
+    ADXERR_EntryErrFunc(callback, object);
 }
 
 void ADXT_GetTranspose(ADXTHandle *handle, s32 *semitones, s32 *cents) {
@@ -262,7 +262,7 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
             ADXRNA_SetPlaySw(handle->rna, 0);
         } else {
             ADXRNA_SetPlaySw(handle->rna, 1);
-            handle->playback_start_vsync = lbl_80178CB8;
+            handle->playback_start_vsync = adxt_vsync_cnt;
         }
         saved_time_mode = adxt_time_mode;
         adxt_time_mode = 0;
@@ -273,12 +273,12 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
     ADXCRS_Unlock();
 }
 
-s32 ADXT_IsReadyPlayStart(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_IsReadyPlayStart(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080831 ADXT_IsReadyPlayStart: parameter error");
         return -1;
     }
-    return arg0->decoder_ready;
+    return adxt->play_start_ready;
 }
 
 static const char adxt_set_wait_error[] = "E02080830 ADXT_SetWaitPlayStart: parameter error";
@@ -287,12 +287,12 @@ static const char adxt_set_loop_error[] = "E02080828 ADXT_SetLpFlg: parameter er
 static const char adxt_get_loop_error[] = "E02080829 ADXT_GetLpCnt: parameter error";
 static const char adxt_clear_error[] = "E02080844 ADXT_ClearErrCode: parameter error";
 
-s32 ADXT_GetErrCode(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_GetErrCode(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080843 ADXT_GetErrCode: parameter error");
         return -1;
     }
-    return arg0->error_code;
+    return adxt->error_code;
 }
 
 static const char adxt_completed_error[] = "E02080802 ADXT_IsCompleted: parameter error";
@@ -341,8 +341,8 @@ void ADXT_ExecServer(void) {
         ADXSJD_ExecServer();
         adxt_tsvr_enter_cnt = 2;
         for (index = 0; index < 16; index++) {
-            if (lbl_80178CBC[index].used == 1) {
-                ADXT_ExecHndl(&lbl_80178CBC[index]);
+            if (adxt_obj[index].used == 1) {
+                ADXT_ExecHndl(&adxt_obj[index]);
             }
         }
         adxt_tsvr_enter_cnt = 3;
@@ -352,46 +352,46 @@ void ADXT_ExecServer(void) {
     }
 }
 
-void ADXT_SetAutoRcvr(ADXTHandle *arg0, u32 arg1) {
-    arg0->auto_receiver = arg1;
+void ADXT_SetAutoRcvr(ADXTHandle *adxt, u32 auto_recover) {
+    adxt->auto_recover = auto_recover;
 }
 
-void ADXT_SetSvrFreq(ADXTHandle *arg0, s32 arg1) {
-    if (arg0 == 0) {
+void ADXT_SetSvrFreq(ADXTHandle *adxt, s32 frequency) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080840 ADXT_SetSvrFreq: parameter error");
     } else {
-        arg0->server_frequency = arg1;
+        adxt->server_frequency = frequency;
     }
 }
 
-s32 ADXT_GetOutVol(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_GetOutVol(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080824 ADXT_GetOutVol: parameter error");
         return 0;
     }
-    return arg0->output_volume;
+    return adxt->output_volume;
 }
 
-void ADXT_SetOutVol(ADXTHandle *arg0, s32 arg1) {
-    if (arg0 == 0) {
+void ADXT_SetOutVol(ADXTHandle *adxt, s32 volume) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080823 ADXT_SetOutVol: parameter error");
     } else {
         s16 def_vol;
-        arg0->output_volume = arg1;
-        def_vol = ADXSJD_GetDefOutVol(arg0->decoder);
-        ADXRNA_SetOutVol(arg0->rna, arg0->output_volume + def_vol);
+        adxt->output_volume = volume;
+        def_vol = ADXSJD_GetDefOutVol(adxt->decoder);
+        ADXRNA_SetOutVol(adxt->rna, adxt->output_volume + def_vol);
     }
 }
 
 static const char adxt_get_balance_error[] = "E02080871 ADXT_GetOutBalance: parameter error";
 static const char adxt_set_balance_error[] = "E02080870 ADXT_SetOutBalance: parameter error";
 
-s16 ADXT_GetOutPan(ADXTHandle *arg0, s32 arg1) {
-    if (arg0 == 0) {
+s16 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080826 ADXT_GetOutPan: parameter error");
         return 0;
     }
-    return arg0->output_pan[arg1];
+    return adxt->output_pan[channel];
 }
 
 void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
@@ -412,24 +412,24 @@ void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
     }
 }
 
-s32 ADXT_GetNumChan(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_GetNumChan(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1(adxt_get_channels_error);
         return -1;
     }
-    if (arg0->status >= 2) {
-        return ADXSJD_GetNumChan(arg0->decoder);
+    if (adxt->status >= 2) {
+        return ADXSJD_GetNumChan(adxt->decoder);
     }
     return 0;
 }
 
-s32 ADXT_GetSfreq(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_GetSfreq(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1(adxt_get_frequency_error);
         return -1;
     }
-    if (arg0->status >= 2) {
-        return ADXSJD_GetSfreq(arg0->decoder);
+    if (adxt->status >= 2) {
+        return ADXSJD_GetSfreq(adxt->decoder);
     }
     return 0;
 }
@@ -437,13 +437,13 @@ s32 ADXT_GetSfreq(ADXTHandle *arg0) {
 static const char adxt_get_bits_error[] = "E02080821 ADXT_GetFmtBps: parameter error";
 static const char adxt_get_header_length_error[] = "E02080822 ADXT_GetHdrLen: parameter error";
 
-s32 ADXT_GetNumSmpl(ADXTHandle *arg0) {
-    if (arg0 == 0) {
+s32 ADXT_GetNumSmpl(ADXTHandle *adxt) {
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080817 ADXT_GetNumSmpl: parameter error");
         return -1;
     }
-    if (arg0->status >= 2) {
-        return ADXSJD_GetTotalNumSmpl(arg0->decoder);
+    if (adxt->status >= 2) {
+        return ADXSJD_GetTotalNumSmpl(adxt->decoder);
     }
     return 0;
 }
@@ -476,7 +476,7 @@ static inline void adxt_GetTimeSub(ADXTHandle *handle, s32 *count, s32 *scale) {
     if (status == 3 || status == 4) {
         s32 decoded;
         *scale = ADXSJD_GetSfreq(handle->decoder);
-        decoded = ADXSJD_SetDecPos(handle->decoder);
+        decoded = ADXSJD_GetDecNumSmpl(handle->decoder);
         *count = handle->linked_decoded_samples + (decoded - (ADXRNA_GetNumData(handle->rna) + adxt_GetNumSmplObuf(handle)));
     } else if (status == 5) {
         *count = ADXSJD_GetTotalNumSmpl(handle->decoder);
@@ -491,8 +491,8 @@ static inline void adxt_GetTimeSub(ADXTHandle *handle, s32 *count, s32 *scale) {
 }
 
 void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
-    s32 count2;
-    s32 scale2;
+    s32 now_count;
+    s32 now_scale;
     s32 status;
     f32 diff;
 
@@ -508,29 +508,29 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
     status = handle->status;
     if (status == 3 || status == 4) {
         if (handle->paused == 0) {
-            *count = handle->playback_time + (lbl_80178CB8 - handle->playback_start_vsync) * 100;
+            *count = handle->playback_time + (adxt_vsync_cnt - handle->playback_start_vsync) * 100;
         } else {
             *count = handle->playback_time;
         }
-        adxt_GetTimeSub(handle, &count2, &scale2);
-        diff = 1000.0f * ((f32)count2 / scale2 - (f32)*count / adxt_time_unit);
+        adxt_GetTimeSub(handle, &now_count, &now_scale);
+        diff = 1000.0f * ((f32)now_count / now_scale - (f32)*count / adxt_time_unit);
         adxt_time_diff = diff;
         if (diff > 60.0f || diff < -60.0f) {
-            if (lbl_8012B910[0] == 1) {
+            if (adxt_resync_switch[0] == 1) {
                 s32 saved = adxt_time_mode;
                 adxt_time_mode = 0;
-                ADXT_GetTime(handle, &count2, &scale2);
+                ADXT_GetTime(handle, &now_count, &now_scale);
                 adxt_time_mode = saved;
                 adxt_resync_cnt++;
             }
-            handle->playback_time = (adxt_time_unit * ((f32)count2 / scale2));
-            handle->playback_start_vsync = lbl_80178CB8;
+            handle->playback_time = (adxt_time_unit * ((f32)now_count / now_scale));
+            handle->playback_start_vsync = adxt_vsync_cnt;
         }
     } else if (status == 5) {
-        count2 = ADXSJD_GetTotalNumSmpl(handle->decoder);
-        scale2 = ADXSJD_GetSfreq(handle->decoder);
-        count2 = count2 * (16 / ADXSJD_GetOutBps(handle->decoder));
-        *count = (s32)((f32)adxt_time_unit * ((f32)count2 / (f32)scale2));
+        now_count = ADXSJD_GetTotalNumSmpl(handle->decoder);
+        now_scale = ADXSJD_GetSfreq(handle->decoder);
+        now_count = now_count * (16 / ADXSJD_GetOutBps(handle->decoder));
+        *count = (s32)((f32)adxt_time_unit * ((f32)now_count / (f32)now_scale));
         *count = ((*count) + ((handle->playback_time) + (1)));
     } else {
         *count = 0;
@@ -539,12 +539,12 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
     *scale = adxt_time_unit;
 }
 
-s32 ADXT_GetStat(ADXTHandle *arg0) {
-    if (!arg0) {
+s32 ADXT_GetStat(ADXTHandle *adxt) {
+    if (!adxt) {
         ADXERR_CallErrFunc1(adxt_get_status_error);
         return -1;
     }
-    return arg0->status;
+    return adxt->status;
 }
 
 static inline void ADXT_Stop_inline(ADXTHandle *handle) {
@@ -558,7 +558,7 @@ static inline void ADXT_Stop_inline(ADXTHandle *handle) {
     }
     ADXCRS_Lock();
     if (handle->stream_type == ADXT_STREAM_TYPE_LINKED) {
-        fn_80056CD0(handle->linked_stream_controller);
+        LSC_Stop(handle->linked_stream_controller);
         if (handle->input_sj != 0) {
             handle->input_sj->interface->reset(handle->input_sj);
         }
@@ -572,8 +572,8 @@ static inline void ADXT_Stop_inline(ADXTHandle *handle) {
         handle->input_sj = 0;
         input->interface->destroy(input);
     }
-    if (handle->amplifier != 0) {
-        ADXAMP_Stop(handle->amplifier);
+    if (handle->amp != 0) {
+        ADXAMP_Stop(handle->amp);
     }
     handle->input_sj = 0;
     handle->status = ADXT_STATUS_STOP;
@@ -597,14 +597,14 @@ static inline void adxt_start_sj(ADXTHandle *adxt, SJ *sj) {
     ADXSJD_Start(adxt->decoder);
     adxt->status = ADXT_STATUS_DECODING_HEADER;
     adxt->loop_count = 0;
-    adxt->decoder_ready = 0;
+    adxt->play_start_ready = 0;
     adxt->eos_sector = 0x7FFFFFFF;
-    adxt->loop_sample_count = -1;
+    adxt->trap_num_samples = -1;
     adxt->playback_time = 0;
     adxt->linked_decoded_samples = 0;
-    adxt->playback_start_vsync = lbl_80178CB8;
-    if (adxt->amplifier != 0) {
-        ADXAMP_Start(adxt->amplifier);
+    adxt->playback_start_vsync = adxt_vsync_cnt;
+    if (adxt->amp != 0) {
+        ADXAMP_Start(adxt->amp);
     }
 }
 
@@ -635,136 +635,136 @@ void adxt_start_stm(ADXTHandle *adxt, const char *filename, void *directory, s32
     adxt_start_sj(adxt, adxt->stream_sj);
 }
 
-void ADXT_Destroy(ADXTHandle *arg0) {
-    ADXStream *v4;
-    s32 v6;
-    if (arg0 == 0) {
+void ADXT_Destroy(ADXTHandle *adxt) {
+    ADXStream *stream;
+    s32 i;
+    if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080805 ADXT_Destroy: parameter error");
     } else {
         if (adxt_destroy_cbf != 0) {
-            adxt_destroy_cbf(arg0);
+            adxt_destroy_cbf(adxt);
         }
-        if (arg0->used == 1) {
-            ADXT_Stop_inline(arg0);
+        if (adxt->used == 1) {
+            ADXT_Stop_inline(adxt);
         }
-        if (arg0->rna != 0) {
-            AXRNAHandle *rna = arg0->rna;
-            arg0->rna = 0;
+        if (adxt->rna != 0) {
+            AXRNAHandle *rna = adxt->rna;
+            adxt->rna = 0;
             ADXRNA_Destroy(rna);
         }
-        if (arg0->decoder != 0) {
-            AdxSjdHandle *dec = arg0->decoder;
-            arg0->decoder = 0;
+        if (adxt->decoder != 0) {
+            AdxSjdHandle *dec = adxt->decoder;
+            adxt->decoder = 0;
             ADXSJD_Destroy(dec);
         }
-        v4 = arg0->stream;
-        if (v4 != 0) {
-            arg0->stream = 0;
-            ADXSTM_EntryEosFunc(v4, 0, 0);
-            ADXSTM_Destroy(v4);
+        stream = adxt->stream;
+        if (stream != 0) {
+            adxt->stream = 0;
+            ADXSTM_EntryEosFunc(stream, 0, 0);
+            ADXSTM_Destroy(stream);
         }
-        if (arg0->linked_stream_controller != 0) {
-            LSCObject *lsc = arg0->linked_stream_controller;
-            arg0->linked_stream_controller = 0;
+        if (adxt->linked_stream_controller != 0) {
+            LSCObject *lsc = adxt->linked_stream_controller;
+            adxt->linked_stream_controller = 0;
             LSC_Destroy(lsc);
         }
         ADXCRS_Lock();
-        if (arg0->stream_sj != 0) {
-            SJ *sj = arg0->stream_sj;
-            arg0->stream_sj = 0;
+        if (adxt->stream_sj != 0) {
+            SJ *sj = adxt->stream_sj;
+            adxt->stream_sj = 0;
             sj->interface->destroy(sj);
         }
-        v6 = 0;
-        while (v6 < arg0->maximum_channels) {
-            if (arg0->output_sj[v6] != 0) {
-                SJ *sj = arg0->output_sj[v6];
-                arg0->output_sj[v6] = 0;
+        i = 0;
+        while (i < adxt->maximum_channels) {
+            if (adxt->output_sj[i] != 0) {
+                SJ *sj = adxt->output_sj[i];
+                adxt->output_sj[i] = 0;
                 sj->interface->destroy(sj);
             }
-            if (arg0->amplifier_input[v6] != 0) {
-                SJ *sj = arg0->amplifier_input[v6];
-                arg0->amplifier_input[v6] = 0;
+            if (adxt->amp_input[i] != 0) {
+                SJ *sj = adxt->amp_input[i];
+                adxt->amp_input[i] = 0;
                 sj->interface->destroy(sj);
             }
-            if (arg0->amplifier_output[v6] != 0) {
-                SJ *sj = arg0->amplifier_output[v6];
-                arg0->amplifier_output[v6] = 0;
+            if (adxt->amp_output[i] != 0) {
+                SJ *sj = adxt->amp_output[i];
+                adxt->amp_output[i] = 0;
                 sj->interface->destroy(sj);
             }
-            v6++;
+            i++;
         }
-        if (arg0->amplifier != 0) {
-            ADX_AMP *amp = arg0->amplifier;
-            arg0->amplifier = 0;
+        if (adxt->amp != 0) {
+            ADX_AMP *amp = adxt->amp;
+            adxt->amp = 0;
             ADXAMP_Destroy(amp);
         }
-        memset(arg0, 0, 192);
-        arg0->used = 0;
+        memset(adxt, 0, 192);
+        adxt->used = 0;
         ADXCRS_Unlock();
     }
 }
 
-ADXTHandle *ADXT_Create(s32 arg0, void *arg1, s32 arg2) {
-    ADXTHandle *v2;
-    u8 *v0 = (u8 *)(((uintptr_t)arg1 + 63) & ~0x3F);
-    s32 v1 = arg2 - (v0 - (u8 *)arg1);
-    s32 channels = arg0;
-    s32 v5;
-    s32 v17;
-    if (channels < 0 || arg1 == 0 || arg2 < 0) {
+ADXTHandle *ADXT_Create(s32 maximum_channels, void *work, s32 work_size) {
+    ADXTHandle *adxt;
+    u8 *aligned_work = (u8 *)(((uintptr_t)work + 63) & ~0x3F);
+    s32 aligned_size = work_size - (aligned_work - (u8 *)work);
+    s32 channels = maximum_channels;
+    s32 handle_index;
+    s32 channel;
+    if (channels < 0 || work == 0 || work_size < 0) {
         ADXERR_CallErrFunc1("E02080804 ADXT_Create: parameter error");
         return 0;
     }
-    for (v5 = 0; v5 < 16; v5++) {
-        if (lbl_80178CBC[v5].used == 0) break;
+    for (handle_index = 0; handle_index < 16; handle_index++) {
+        if (adxt_obj[handle_index].used == 0) break;
     }
-    if (v5 == 16) return 0;
-    v2 = &lbl_80178CBC[v5];
-    memset(v2, 0, 192);
-    v2->maximum_channels = channels;
-    v2->input_buffer = v0 + ((channels * 12384) << 1);
-    v2->input_buffer_size = ((v1 - ((channels * 12384) << 1) - 292) / 2048) << 11;
-    v2->input_extra_size = 36;
+    if (handle_index == 16) return 0;
+    adxt = &adxt_obj[handle_index];
+    memset(adxt, 0, 192);
+    adxt->maximum_channels = channels;
+    adxt->input_buffer = aligned_work + ((channels * 12384) << 1);
+    adxt->input_buffer_size = ((aligned_size - ((channels * 12384) << 1) - 292) / 2048) << 11;
+    adxt->input_extra_size = 36;
     {
-        u8 *base = v2->input_buffer;
-        s32 extra = v2->input_extra_size;
-        s32 size = v2->input_buffer_size;
-        v2->work_end = (size + extra + base);
+        u8 *base = adxt->input_buffer;
+        s32 extra = adxt->input_extra_size;
+        s32 size = adxt->input_buffer_size;
+        adxt->filename_buffer = (size + extra + base);
     }
-    v2->output_buffer = v0;
-    v2->output_buffer_size = 8192;
-    v2->output_buffer_distance = 8288;
-    v2->input_sj = 0;
-    v2->stream_sj = SJRBF_Create(v2->input_buffer, v2->input_buffer_size, v2->input_extra_size);
-    if (v2->stream_sj == 0) { ADXT_Destroy(v2); return 0; }
-    if ((v2->stream = ADXSTM_Create(v2->stream_sj, 0)) == 0) { ADXT_Destroy(v2); return 0; }
-    for (v17 = 0; v17 < channels; v17++) {
-        v2->output_sj[v17] = SJRBF_Create(v2->output_buffer + ((v2->output_buffer_distance * v17) << 1),
-                                         v2->output_buffer_size << 1, (v2->output_buffer_distance - v2->output_buffer_size) << 1);
-        if (v2->output_sj[v17] == 0) { ADXT_Destroy(v2); return 0; }
+    adxt->output_buffer = aligned_work;
+    adxt->output_buffer_size = 8192;
+    adxt->output_buffer_distance = 8288;
+    adxt->input_sj = 0;
+    adxt->stream_sj = SJRBF_Create(adxt->input_buffer, adxt->input_buffer_size, adxt->input_extra_size);
+    if (adxt->stream_sj == 0) { ADXT_Destroy(adxt); return 0; }
+    if ((adxt->stream = ADXSTM_Create(adxt->stream_sj, 0)) == 0) { ADXT_Destroy(adxt); return 0; }
+    for (channel = 0; channel < channels; channel++) {
+        adxt->output_sj[channel] = SJRBF_Create(adxt->output_buffer + ((adxt->output_buffer_distance * channel) << 1),
+                                         adxt->output_buffer_size << 1, (adxt->output_buffer_distance - adxt->output_buffer_size) << 1);
+        if (adxt->output_sj[channel] == 0) { ADXT_Destroy(adxt); return 0; }
     }
-    if ((v2->decoder = ADXSJD_Create(v2->stream_sj, channels, v2->output_sj)) == 0) { ADXT_Destroy(v2); return 0; }
-    if ((v2->rna = ADXRNA_Create(v2->output_sj, channels, v0 + channels * 16576)) == 0) { ADXT_Destroy(v2); return 0; }
-    if ((v2->linked_stream_controller = LSC_Create(v2->stream_sj)) == 0) { ADXT_Destroy(v2); return 0; }
-    LSC_SetStmHndl(v2->linked_stream_controller, v2->stream);
-    v2->server_frequency = 60;
-    v2->stream_buffer_sectors = v2->input_buffer_size / 2048;
-    v2->minimum_buffer_sectors = (0.85f * v2->stream_buffer_sectors);
-    v2->output_volume = 0;
-    for (v17 = 0; v17 < channels; v17++) v2->output_pan[v17] = -128;
-    v2->field_46 = 0;
-    v2->stream_loop_enabled = 1;
-    v2->field_54 = 0;
-    v2->field_58 = 0;
-    v2->field_5C = 0;
-    v2->error_code = 0;
-    v2->field_64 = 0;
-    v2->field_68 = 0;
-    v2->field_6A = 0;
-    v2->auto_receiver = 1;
-    v2->paused = 0;
-    v2->time_offset = 0;
-    v2->link_enabled = 0;
-    v2->used = 1;
-    return v2;
+    if ((adxt->decoder = ADXSJD_Create(adxt->stream_sj, channels, adxt->output_sj)) == 0) { ADXT_Destroy(adxt); return 0; }
+    if ((adxt->rna = ADXRNA_Create(adxt->output_sj, channels, aligned_work + channels * 16576)) == 0) { ADXT_Destroy(adxt); return 0; }
+    if ((adxt->linked_stream_controller = LSC_Create(adxt->stream_sj)) == 0) { ADXT_Destroy(adxt); return 0; }
+    LSC_SetStmHndl(adxt->linked_stream_controller, adxt->stream);
+    adxt->server_frequency = 60;
+    adxt->stream_buffer_sectors = adxt->input_buffer_size / 2048;
+    adxt->minimum_buffer_sectors = (0.85f * adxt->stream_buffer_sectors);
+    adxt->output_volume = 0;
+    for (channel = 0; channel < channels; channel++) adxt->output_pan[channel] = -128;
+    adxt->cleared_46 = 0;
+    adxt->stream_loop_enabled = 1;
+    adxt->cleared_54 = 0;
+    adxt->cleared_58 = 0;
+    adxt->cleared_5C = 0;
+    adxt->error_code = 0;
+    adxt->cleared_64 = 0;
+    adxt->cleared_68 = 0;
+    adxt->cleared_6A = 0;
+    adxt->auto_recover = 1;
+    adxt->paused = 0;
+    adxt->time_offset = 0;
+    adxt->link_enabled = 0;
+    adxt->used = 1;
+    return adxt;
 }

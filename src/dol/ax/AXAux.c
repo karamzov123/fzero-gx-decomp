@@ -3,121 +3,121 @@
 
 static u32 __AXBufferAuxA[3][480];
 static u32 __AXBufferAuxB[3][480];
-u32 lbl_801A6AF0;
-u32 lbl_801A6AEC;
-u32 lbl_801A6AE8;
-u32 lbl_801A6AE4;
-u32 lbl_801A6AE0;
-uintptr_t lbl_801A6ADC;
-u8 *lbl_801A6AD8;
-u8 *lbl_801A6AD4;
-u8 *lbl_801A6AD0;
-void *lbl_801A6ACC;
-void *lbl_801A6AC8;
-void (*lbl_801A6AC4)(void *, void *);
-void (*lbl_801A6AC0)(void *, void *);
+u32 __AXAuxCpuReadWritePosition;
+u32 __AXAuxDspReadPositionDPL2;
+u32 __AXAuxDspWritePositionDPL2;
+u32 __AXAuxDspReadPosition;
+u32 __AXAuxDspWritePosition;
+uintptr_t __AXAuxBDspRead;
+u8 *__AXAuxBDspWrite;
+u8 *__AXAuxADspRead;
+u8 *__AXAuxADspWrite;
+void *__AXContextAuxB;
+void *__AXContextAuxA;
+void (*__AXCallbackAuxB)(void *, void *);
+void (*__AXCallbackAuxA)(void *, void *);
 
 
-struct fn_80020D58_entry_a {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u32 unk_3C;
+struct AXAuxBufferBlockA {
+    u32 sample0;
+    u32 sample1;
+    u32 sample2;
+    u32 sample3;
+    u32 sample4;
+    u32 sample5;
+    u32 sample6;
+    u32 sample7;
+    u32 sample8;
+    u32 sample9;
+    u32 sample10;
+    u32 sample11;
+    u32 sample12;
+    u32 sample13;
+    u32 sample14;
+    u32 sample15;
 };
 
-struct fn_80020D58_entry_b {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u32 unk_3C;
+struct AXAuxBufferBlockB {
+    u32 sample0;
+    u32 sample1;
+    u32 sample2;
+    u32 sample3;
+    u32 sample4;
+    u32 sample5;
+    u32 sample6;
+    u32 sample7;
+    u32 sample8;
+    u32 sample9;
+    u32 sample10;
+    u32 sample11;
+    u32 sample12;
+    u32 sample13;
+    u32 sample14;
+    u32 sample15;
 };
 
 void __AXAuxInit(void) {
-    struct fn_80020D58_entry_a *entry_a;
-    struct fn_80020D58_entry_b *entry_b;
+    struct AXAuxBufferBlockA *entry_a;
+    struct AXAuxBufferBlockB *entry_b;
     u32 i;
 
-    lbl_801A6AC0 = 0;
-    lbl_801A6AC4 = 0;
-    lbl_801A6AC8 = 0;
-    lbl_801A6ACC = 0;
-    lbl_801A6AE0 = 0;
-    lbl_801A6AE4 = 1;
-    lbl_801A6AE8 = 0;
-    lbl_801A6AEC = 1;
-    lbl_801A6AF0 = 2;
-    entry_a = (struct fn_80020D58_entry_a *)__AXBufferAuxA;
-    entry_b = (struct fn_80020D58_entry_b *)__AXBufferAuxB;
+    __AXCallbackAuxA = 0;
+    __AXCallbackAuxB = 0;
+    __AXContextAuxA = 0;
+    __AXContextAuxB = 0;
+    __AXAuxDspWritePosition = 0;
+    __AXAuxDspReadPosition = 1;
+    __AXAuxDspWritePositionDPL2 = 0;
+    __AXAuxDspReadPositionDPL2 = 1;
+    __AXAuxCpuReadWritePosition = 2;
+    entry_a = (struct AXAuxBufferBlockA *)__AXBufferAuxA;
+    entry_b = (struct AXAuxBufferBlockB *)__AXBufferAuxB;
     for (i = 0; i < 30; i++) {
-        entry_a->unk_0 = 0;
-        entry_b->unk_0 = 0;
-        entry_a->unk_4 = 0;
-        entry_b->unk_4 = 0;
-        entry_a->unk_8 = 0;
-        entry_b->unk_8 = 0;
-        entry_a->unk_C = 0;
-        entry_b->unk_C = 0;
-        entry_a->unk_10 = 0;
-        entry_b->unk_10 = 0;
-        entry_a->unk_14 = 0;
-        entry_b->unk_14 = 0;
-        entry_a->unk_18 = 0;
-        entry_b->unk_18 = 0;
-        entry_a->unk_1C = 0;
-        entry_b->unk_1C = 0;
-        entry_a->unk_20 = 0;
-        entry_b->unk_20 = 0;
-        entry_a->unk_24 = 0;
-        entry_b->unk_24 = 0;
-        entry_a->unk_28 = 0;
-        entry_b->unk_28 = 0;
-        entry_a->unk_2C = 0;
-        entry_b->unk_2C = 0;
-        entry_a->unk_30 = 0;
-        entry_b->unk_30 = 0;
-        entry_a->unk_34 = 0;
-        entry_b->unk_34 = 0;
-        entry_a->unk_38 = 0;
-        entry_b->unk_38 = 0;
-        entry_a->unk_3C = 0;
-        entry_b->unk_3C = 0;
+        entry_a->sample0 = 0;
+        entry_b->sample0 = 0;
+        entry_a->sample1 = 0;
+        entry_b->sample1 = 0;
+        entry_a->sample2 = 0;
+        entry_b->sample2 = 0;
+        entry_a->sample3 = 0;
+        entry_b->sample3 = 0;
+        entry_a->sample4 = 0;
+        entry_b->sample4 = 0;
+        entry_a->sample5 = 0;
+        entry_b->sample5 = 0;
+        entry_a->sample6 = 0;
+        entry_b->sample6 = 0;
+        entry_a->sample7 = 0;
+        entry_b->sample7 = 0;
+        entry_a->sample8 = 0;
+        entry_b->sample8 = 0;
+        entry_a->sample9 = 0;
+        entry_b->sample9 = 0;
+        entry_a->sample10 = 0;
+        entry_b->sample10 = 0;
+        entry_a->sample11 = 0;
+        entry_b->sample11 = 0;
+        entry_a->sample12 = 0;
+        entry_b->sample12 = 0;
+        entry_a->sample13 = 0;
+        entry_b->sample13 = 0;
+        entry_a->sample14 = 0;
+        entry_b->sample14 = 0;
+        entry_a->sample15 = 0;
+        entry_b->sample15 = 0;
         entry_a++;
         entry_b++;
     }
 }
 
 void __AXAuxQuit(void) {
-    lbl_801A6AC0 = 0;
-    lbl_801A6AC4 = 0;
+    __AXCallbackAuxA = 0;
+    __AXCallbackAuxB = 0;
 }
 
 uintptr_t __AXGetAuxAInput(uintptr_t *address) {
-    if (lbl_801A6AC0 != 0) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (lbl_801A6AE0 * 1920));
+    if (__AXCallbackAuxA != 0) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (__AXAuxDspWritePosition * 1920));
     return (uintptr_t)address;
     }
     *address = 0;
@@ -125,32 +125,32 @@ uintptr_t __AXGetAuxAInput(uintptr_t *address) {
 
 
 void __AXGetAuxAInputDpl2(uintptr_t *address) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + lbl_801A6AE0 * 0x780 + 0x500);
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + __AXAuxDspWritePosition * 0x780 + 0x500);
 }
 
 
 void __AXGetAuxAOutput(uintptr_t *address) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920));
+    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920));
 }
 
 
 void __AXGetAuxAOutputDpl2R(uintptr_t *address) {
-    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 640);
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920)) + 640);
 }
 
 
 void __AXGetAuxAOutputDpl2Ls(uintptr_t *address) {
-    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 1280);
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (__AXAuxDspReadPosition * 1920)) + 1280);
 }
 
 
 void __AXGetAuxAOutputDpl2Rs(uintptr_t *address) {
-    *address = (uintptr_t)(((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920)) + 1280);
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxB + (__AXAuxDspReadPosition * 1920)) + 1280);
 }
 
 uintptr_t __AXGetAuxBInput(uintptr_t *address) {
-    if (lbl_801A6AC4 != 0) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE0 * 1920));
+    if (__AXCallbackAuxB != 0) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspWritePosition * 1920));
     return (uintptr_t)address;
     }
     *address = 0;
@@ -158,17 +158,17 @@ uintptr_t __AXGetAuxBInput(uintptr_t *address) {
 
 
 void __AXGetAuxBOutput(uintptr_t *address) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920));
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPosition * 1920));
 }
 
 
 void __AXGetAuxBForDPL2(uintptr_t *address) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE8 * 1920));
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspWritePositionDPL2 * 1920));
 }
 
 
 void __AXGetAuxBOutputDPL2(uintptr_t *address) {
-    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AEC * 1920));
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (__AXAuxDspReadPositionDPL2 * 1920));
 }
 
 extern u32 __AXClMode;
@@ -176,62 +176,62 @@ typedef struct AX_AUX_DATA { s32 *l; s32 *r; s32 *s; } AX_AUX_DATA;
 typedef struct AX_AUX_DATA_DPL2 { s32 *l; s32 *r; s32 *ls; s32 *rs; } AX_AUX_DATA_DPL2;
 
 void __AXProcessAux(void) {
-    lbl_801A6AD0 = (u8 *)&__AXBufferAuxA[lbl_801A6AE0][0];
-    lbl_801A6AD4 = (u8 *)&__AXBufferAuxA[lbl_801A6AE4][0];
-    lbl_801A6AD8 = (u8 *)&__AXBufferAuxB[lbl_801A6AE0][0];
-    lbl_801A6ADC = (uintptr_t)&__AXBufferAuxB[lbl_801A6AE4][0];
+    __AXAuxADspWrite = (u8 *)&__AXBufferAuxA[__AXAuxDspWritePosition][0];
+    __AXAuxADspRead = (u8 *)&__AXBufferAuxA[__AXAuxDspReadPosition][0];
+    __AXAuxBDspWrite = (u8 *)&__AXBufferAuxB[__AXAuxDspWritePosition][0];
+    __AXAuxBDspRead = (uintptr_t)&__AXBufferAuxB[__AXAuxDspReadPosition][0];
 
-    if (lbl_801A6AC0) {
+    if (__AXCallbackAuxA) {
         if (__AXClMode == 2) {
             AX_AUX_DATA_DPL2 auxData;
-            auxData.l = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][0];
-            auxData.r = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][160];
-            auxData.ls = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][320];
-            auxData.rs = (s32 *)&__AXBufferAuxB[lbl_801A6AF0][320];
+            auxData.l = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][0];
+            auxData.r = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][160];
+            auxData.ls = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][320];
+            auxData.rs = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][320];
             DCInvalidateRange(auxData.l, sizeof(__AXBufferAuxA[0]));
             DCInvalidateRange(auxData.rs, sizeof(__AXBufferAuxB[0]) / 3);
-            lbl_801A6AC0(&auxData, lbl_801A6AC8);
+            __AXCallbackAuxA(&auxData, __AXContextAuxA);
             DCFlushRangeNoSync(auxData.l, sizeof(__AXBufferAuxA[0]));
             DCFlushRangeNoSync(auxData.rs, sizeof(__AXBufferAuxB[0]) / 3);
         } else {
             AX_AUX_DATA auxData;
-            auxData.l = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][0];
-            auxData.r = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][160];
-            auxData.s = (s32 *)&__AXBufferAuxA[lbl_801A6AF0][320];
+            auxData.l = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][0];
+            auxData.r = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][160];
+            auxData.s = (s32 *)&__AXBufferAuxA[__AXAuxCpuReadWritePosition][320];
             DCInvalidateRange(auxData.l, sizeof(__AXBufferAuxA[0]));
-            lbl_801A6AC0(&auxData, lbl_801A6AC8);
+            __AXCallbackAuxA(&auxData, __AXContextAuxA);
             DCFlushRangeNoSync(auxData.l, sizeof(__AXBufferAuxA[0]));
         }
     }
 
-    if (lbl_801A6AC4 && __AXClMode != 2) {
+    if (__AXCallbackAuxB && __AXClMode != 2) {
         AX_AUX_DATA auxData;
-        auxData.l = (s32 *)&__AXBufferAuxB[lbl_801A6AF0][0];
-        auxData.r = (s32 *)&__AXBufferAuxB[lbl_801A6AF0][160];
-        auxData.s = (s32 *)&__AXBufferAuxB[lbl_801A6AF0][320];
+        auxData.l = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][0];
+        auxData.r = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][160];
+        auxData.s = (s32 *)&__AXBufferAuxB[__AXAuxCpuReadWritePosition][320];
         DCInvalidateRange(auxData.l, sizeof(__AXBufferAuxB[0]));
-        lbl_801A6AC4(&auxData, lbl_801A6ACC);
+        __AXCallbackAuxB(&auxData, __AXContextAuxB);
         DCFlushRangeNoSync(auxData.l, sizeof(__AXBufferAuxB[0]));
     }
 
-    lbl_801A6AE0 += 1;
-    lbl_801A6AE0 %= 3;
-    lbl_801A6AE4 += 1;
-    lbl_801A6AE4 %= 3;
-    lbl_801A6AE8 += 1;
-    lbl_801A6AE8 &= 1;
-    lbl_801A6AEC += 1;
-    lbl_801A6AEC &= 1;
-    lbl_801A6AF0 += 1;
-    lbl_801A6AF0 %= 3;
+    __AXAuxDspWritePosition += 1;
+    __AXAuxDspWritePosition %= 3;
+    __AXAuxDspReadPosition += 1;
+    __AXAuxDspReadPosition %= 3;
+    __AXAuxDspWritePositionDPL2 += 1;
+    __AXAuxDspWritePositionDPL2 &= 1;
+    __AXAuxDspReadPositionDPL2 += 1;
+    __AXAuxDspReadPositionDPL2 &= 1;
+    __AXAuxCpuReadWritePosition += 1;
+    __AXAuxCpuReadWritePosition %= 3;
 }
 
 void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context) {
-    lbl_801A6AC0 = callback;
-    lbl_801A6AC8 = context;
+    __AXCallbackAuxA = callback;
+    __AXContextAuxA = context;
 }
 
 void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context) {
-    lbl_801A6AC4 = callback;
-    lbl_801A6ACC = context;
+    __AXCallbackAuxB = callback;
+    __AXContextAuxB = context;
 }

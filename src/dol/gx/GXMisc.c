@@ -9,10 +9,10 @@
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os.h>
 
-OSThreadQueue lbl_801A6C1C;
-GXBool lbl_801A6C18;
-GXDrawDoneCallback lbl_801A6C14;
-GXDrawSyncCallback lbl_801A6C10;
+OSThreadQueue gx_finish_queue;
+GXBool gx_draw_done_flag;
+GXDrawDoneCallback gx_draw_done_callback;
+GXDrawSyncCallback gx_draw_sync_callback;
 
 void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
@@ -161,7 +161,7 @@ void GXSetDrawDone(void) {
     reg = 0x45000002;
     GX_WRITE_RAS_REG(reg);
     GXFlush();
-    lbl_801A6C18 = 0;
+    gx_draw_done_flag = 0;
     OSRestoreInterrupts(enabled);
 }
 
@@ -169,8 +169,8 @@ void GXSetDrawDone(void) {
 static inline void GXWaitDrawDone(void) {
     BOOL enabled = OSDisableInterrupts();
 
-    while (lbl_801A6C18 == 0) {
-        OSSleepThread(&lbl_801A6C1C);
+    while (gx_draw_done_flag == 0) {
+        OSSleepThread(&gx_finish_queue);
     }
     OSRestoreInterrupts(enabled);
 }
@@ -271,10 +271,10 @@ void GXPeekZ(u16 x, u16 y, u32* z) {
 
 
 GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback) {
-    GXDrawSyncCallback old = lbl_801A6C10;
+    GXDrawSyncCallback old = gx_draw_sync_callback;
     BOOL enabled = OSDisableInterrupts();
 
-    lbl_801A6C10 = callback;
+    gx_draw_sync_callback = callback;
     OSRestoreInterrupts(enabled);
     return old;
 }
@@ -285,10 +285,10 @@ void GXTokenInterruptHandler(s16 interrupt, OSContext* context) {
     u32 reg;
 
     token = GX_GET_PE_REG(7);
-    if (lbl_801A6C10 != NULL) {
+    if (gx_draw_sync_callback != NULL) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(&exceptionContext);
-        lbl_801A6C10(token);
+        gx_draw_sync_callback(token);
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
     }
@@ -299,10 +299,10 @@ void GXTokenInterruptHandler(s16 interrupt, OSContext* context) {
 
 
 GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback) {
-    GXDrawDoneCallback old = lbl_801A6C14;
+    GXDrawDoneCallback old = gx_draw_done_callback;
     BOOL enabled = OSDisableInterrupts();
 
-    lbl_801A6C14 = callback;
+    gx_draw_done_callback = callback;
     OSRestoreInterrupts(enabled);
     return old;
 }
@@ -314,22 +314,22 @@ void GXFinishInterruptHandler(s16 interrupt, OSContext* context) {
     reg = GX_GET_PE_REG(5);
     SET_REG_FIELD(reg, 1, 3, 1);
     GX_SET_PE_REG(5, reg);
-    lbl_801A6C18 = 1;
-    if (lbl_801A6C14 != NULL) {
+    gx_draw_done_flag = 1;
+    if (gx_draw_done_callback != NULL) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(&exceptionContext);
-        lbl_801A6C14();
+        gx_draw_done_callback();
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
     }
-    OSWakeupThread(&lbl_801A6C1C);
+    OSWakeupThread(&gx_finish_queue);
 }
 
 void __GXPEInit(void) {
     u32 reg;
     __OSSetInterruptHandler(0x12, GXTokenInterruptHandler);
     __OSSetInterruptHandler(0x13, GXFinishInterruptHandler);
-    OSInitThreadQueue(&lbl_801A6C1C);
+    OSInitThreadQueue(&gx_finish_queue);
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     reg = GX_GET_PE_REG(5);

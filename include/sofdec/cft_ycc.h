@@ -45,12 +45,12 @@ typedef struct CFTTiledFrame {
 } CFTTiledFrame;
 
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *plane);  /* mwPlyCalcYccPlane */
-void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
-void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destination);
-u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table);
-void CFTFX_Ycc420ToRgba8Tile(CFTYcc420Planar *source, CFTZOutput *destination, u32 *table);
-void CFTFX_MakeYcc422ColAdjTbl(void *table);
-void CFT_MakeYcc422DefaultTbl(void *buffer);
+void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
+void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destination);
+u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table);
+void CFTFX_Ycc420plnToZ32(CFTYcc420Planar *source, CFTZOutput *destination, u32 *table);
+void CFT_MakeYcc422ColAdjTbl(void *table);
+void CFT_MakeArgb8888ColAdjTbl(void *buffer);
 /* Empty in this build: the macroblock converters and the 16-bit depth converters. */
 void CFTFX_NoopA();
 void CFTFX_NoopB();

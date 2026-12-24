@@ -57,15 +57,15 @@ typedef struct AdxfPartitionEntry {
     } files;
 } AdxfPartitionEntry;
 
-extern s32 lbl_80186630;            /* ADXF_Init reference count */
-extern s32 lbl_80186634;            /* reset to -1 */
-extern s32 lbl_80186638;
-extern s32 lbl_8018663C;
-extern s32 lbl_80186640;            /* next command history slot */
-extern u16 lbl_80186644[16];        /* per-command sequence counters */
-extern ADXFCommandRecord lbl_80186664[16]; /* command history */
-extern s32 lbl_80186764;            /* 1: invalidate the read buffer on close */
-extern AdxfPartitionEntry *lbl_80186768[256]; /* partition table */
-extern ADXFFile lbl_80186B68[16];   /* ADXF handles */
+extern s32 adxf_init_cnt;            /* ADXF_Init reference count */
+extern s32 adx_fini_unread_minus_one;            /* reset to -1 */
+extern s32 adx_fini_cleared_s32_a;
+extern s32 adx_fini_cleared_s32_b;
+extern s32 adxf_history_next;            /* next command history slot */
+extern u16 adxf_command_counts[16];        /* per-command sequence counters */
+extern ADXFCommandRecord adxf_history[16]; /* command history */
+extern s32 adxf_ocbi_flag;            /* 1: invalidate the read buffer on close */
+extern AdxfPartitionEntry *adxf_partitions[256]; /* partition table */
+extern ADXFFile adxf_obj[16];   /* ADXF handles */
 
 #endif

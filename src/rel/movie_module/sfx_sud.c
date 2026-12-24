@@ -7,11 +7,11 @@ s32 SUD_IsTypeD(const void *data, s32 size);
 void SUD_Finish(void);
 void SUD_Init(void);
 
-s32 SFX_SUD_IsTypeC(SFXHandle *handle) {
+s32 SFX_GetTypeCcs(SFXHandle *handle) {
     return SUD_IsTypeC(handle->picture_user_data, handle->picture_user_data_size);
 }
 
-s32 SFX_SUD_IsTypeD(SFXHandle *handle) {
+s32 SFX_GetTypeDivField(SFXHandle *handle) {
     return SUD_IsTypeD(handle->picture_user_data, handle->picture_user_data_size);
 }
 
@@ -19,7 +19,7 @@ s32 SFX_SUD_IsSet(SFXHandle *handle) {
     return handle->picture_user_data != 0;
 }
 
-void SFX_SUD_SetData(SFXHandle *handle, const void *data, s32 size) {
+void SFX_SetPicUsrDat(SFXHandle *handle, const void *data, s32 size) {
     handle->picture_user_data = data;
     handle->picture_user_data_size = size;
 }

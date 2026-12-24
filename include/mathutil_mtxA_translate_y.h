@@ -16,7 +16,7 @@
  * no C spelling reproduces that (13 spellings measured, EXP/dv4, L1b-L1d), and the C
  * translates needed opt_lifetimes off. Same asm body as translate_x / translate_z with the
  * column offsets 0x04 / 0x14 / 0x24. Retail sites validated (0 diff): main_rel coli.c
- * fn_1_1B2A4, fn_1_203E4, fn_1_1C0D0, fn_1_1EBD4; coli_b.c fn_1_29A0C; accessory_b.c
+ * coli_test_modulated_road, coli_calc_mtxA_on_road, coli_test_modulated_road_tilted_walls, coli_test_capsule_road; coli_b.c car_phys_calc_draw_mtx; accessory_b.c
  * CheckDisp. */
 
 #ifdef __MWERKS__

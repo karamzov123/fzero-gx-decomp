@@ -24,14 +24,14 @@
 #define TOOLKIT_EURO(de, fr, es, it) "", "", "", ""
 #endif
 
-/* the tool box (lbl_3_bss_A2438) */
+/* the tool box (toolkit_state) */
 typedef struct Toolkit {
     u8 port;
     u8 pad_1[3];
     u32 mode;  /* 0x80000000 or 0x40000000: choosing a tool; 0x20000000: a tool is in use */
     u32 flags; /* 0x40000000: a question is open */
     u8 pen;    /* pen size, 0 to 4: 1 to 9 pixels */
-    u8 unk_D;
+    u8 cleared_byte;
     u8 tool;   /* tool in use */
     u8 cursor; /* tool under the cursor */
     u8 yes;    /* the question's cursor is on YES */
@@ -53,29 +53,29 @@ typedef struct Tool {
 } Tool;
 
 
-extern GamePad lbl_1_bss_9F8[4];
+extern GamePad pad_buttons[4];
 #include "game/game_main.h"
-extern s32 lbl_3_bss_A1798;
-extern s32 lbl_3_bss_A179C;
+extern s32 emblem_maker_memcard_visible;
+extern s32 emb_memcard_done;
 
-extern void fn_1_50A90(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 width, u32 height);
-extern s32 fn_1_4FC50(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
-extern s8 fn_1_A5DC4(void);
-extern f32 lbl_8006D188(s32 angle);
-extern f32 lbl_8006D118(f32 x, f32 *root);
-extern void emb_memcard_start_save(void);
-extern void emb_memcard_start_load(void);
+extern void sprite_draw_nine_slice_tiled(FontDrawPacket *packet, u32 border_width, u32 border_height, u32 width, u32 height);
+extern s32 sprite_add_pixels(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
+extern s8 screen_is_wide(void);
+extern f32 mathutil_sin(s32 angle);
+extern f32 mathutil_rsqrt_and_sqrt(f32 x, f32 *root);
+extern void emb_memcard_init_save(void);
+extern void emb_memcard_init_load(void);
 extern void emb_memcard_update(void);
 extern void emb_memcard_cleanup(void);
-extern void fn_3_14008(void);
-extern u8 *fn_3_1401C(void);
-extern u8 *fn_3_1402C(u8 index);
-extern u8 fn_3_14064(void);
-extern void fn_3_141A8(u32 flags);
-extern u8 fn_3_1441C(void);
-extern u8 fn_3_1443C(void);
-extern void fn_3_1445C(void);
-extern void fn_3_146BC(s16 time);
+extern void emblem_maker_request_quit(void);
+extern u8 *emblem_maker_get_canvas(void);
+extern u8 *emblem_maker_get_sample(u8 index);
+extern u8 emblem_maker_get_sample_count(void);
+extern void emblem_maker_undo_redo(u32 flags);
+extern u8 emblem_maker_is_undo_oldest(void);
+extern u8 emblem_maker_is_undo_newest(void);
+extern void emblem_maker_push_undo(void);
+extern void emblem_maker_draw_undo(s16 time);
 extern void emblem_canvas_draw_hline_clipped(u8 *canvas, s16 x, s16 y, s16 n, GXColor color);
 extern void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color);
 extern GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y);
@@ -83,45 +83,45 @@ extern void emblem_canvas_swap_pixels(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1
 extern void emblem_canvas_swap_hline(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 extern void emblem_canvas_fill_rect(u8 *canvas, s16 y0, s16 x0, s16 y1, s16 x1, GXColor color);
 extern void customize_editor_open(void);
-extern void customize_editor_close(void);
+extern void customize_editor_open_wait_press(void);
 extern void customize_editor_cycle_zoom(void);
 extern GXColor color_picker_get_color(void);
 
-u8 fn_3_19C94(void);
-void fn_3_19CB8(void);
-void fn_3_19CCC(void);
-void fn_3_1AB34(u8 *canvas, s16 x, s16 y, GXColor color);
-void fn_3_1ABD8(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void fn_3_1ACE4(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void fn_3_1ADA4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
-void fn_3_1AE40(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
-void fn_3_1AEE4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
-void fn_3_1B008(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
-void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color);
-void fn_3_1B4BC(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void fn_3_1BA20(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void fn_3_1BF08(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+u8 toolkit_get_tool(void);
+void toolkit_set_tool_in_use(void);
+void toolkit_set_selecting2(void);
+void toolkit_draw_point(u8 *canvas, s16 x, s16 y, GXColor color);
+void toolkit_draw_rect(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+void toolkit_fill_rect(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+void toolkit_invert_rect_vertical(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
+void toolkit_invert_rect_horizontal(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
+void toolkit_rotate_rect_left(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
+void toolkit_rotate_rect_right(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
+void toolkit_flood_fill(u8 *canvas, s16 x, s16 y, GXColor color);
+void toolkit_draw_line(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
 
-void fn_3_19D14(EmblemEditor *editor);
-void fn_3_19D88(EmblemEditor *editor);
-void fn_3_19F40(EmblemEditor *editor);
-void fn_3_19F9C(EmblemEditor *editor);
-void fn_3_19FE0(EmblemEditor *editor);
-void fn_3_19EB8(EmblemEditor *editor);
-void fn_3_1A1B8(EmblemEditor *editor);
-void fn_3_1A024(EmblemEditor *editor);
-void fn_3_19EFC(EmblemEditor *editor);
-void fn_3_19E40(EmblemEditor *editor);
-void fn_3_19DC8(EmblemEditor *editor);
-void fn_3_1A648(EmblemEditor *editor);
-void fn_3_1A488(EmblemEditor *editor);
-void fn_3_1A1D8(EmblemEditor *editor);
-void fn_3_1A264(EmblemEditor *editor);
-void fn_3_1A0F4(EmblemEditor *editor);
-void fn_3_1A068(EmblemEditor *editor);
-void fn_3_1A2EC(EmblemEditor *editor);
+void toolkit_use_draw(EmblemEditor *editor);
+void toolkit_use_erase(EmblemEditor *editor);
+void toolkit_use_fill(EmblemEditor *editor);
+void toolkit_use_line(EmblemEditor *editor);
+void toolkit_use_circle(EmblemEditor *editor);
+void toolkit_use_rect(EmblemEditor *editor);
+void toolkit_use_zoom(EmblemEditor *editor);
+void toolkit_use_filled_circle(EmblemEditor *editor);
+void toolkit_use_filled_rect(EmblemEditor *editor);
+void toolkit_use_rotate(EmblemEditor *editor);
+void toolkit_use_invert(EmblemEditor *editor);
+void toolkit_use_load_sample(EmblemEditor *editor);
+void toolkit_use_clear(EmblemEditor *editor);
+void toolkit_use_undo(EmblemEditor *editor);
+void toolkit_use_redo(EmblemEditor *editor);
+void toolkit_use_load_emblem(EmblemEditor *editor);
+void toolkit_use_save_emblem(EmblemEditor *editor);
+void toolkit_use_close_editor(EmblemEditor *editor);
 
-Tool lbl_3_data_3618[18] = {
+Tool toolkit_tools[18] = {
     {0, TOOLKIT_IMAGE(0x8629), TOOLKIT_IMAGE(0x8617), 0},
     {1, TOOLKIT_IMAGE(0x8624), TOOLKIT_IMAGE(0x8612), 0},
     {2, TOOLKIT_IMAGE(0x8628), TOOLKIT_IMAGE(0x8616), 0},
@@ -142,13 +142,13 @@ Tool lbl_3_data_3618[18] = {
     {17, TOOLKIT_IMAGE(0x8623), TOOLKIT_IMAGE(0x8611), 0},
 };
 
-void (*lbl_3_data_3738[18])(EmblemEditor *) = {
-    fn_3_19D14, fn_3_19D88, fn_3_19F40, fn_3_19F9C, fn_3_19FE0, fn_3_19EB8,
-    fn_3_1A1B8, fn_3_1A024, fn_3_19EFC, fn_3_19E40, fn_3_19DC8, fn_3_1A648,
-    fn_3_1A488, fn_3_1A1D8, fn_3_1A264, fn_3_1A0F4, fn_3_1A068, fn_3_1A2EC
+void (*toolkit_tool_funcs[18])(EmblemEditor *) = {
+    toolkit_use_draw, toolkit_use_erase, toolkit_use_fill, toolkit_use_line, toolkit_use_circle, toolkit_use_rect,
+    toolkit_use_zoom, toolkit_use_filled_circle, toolkit_use_filled_rect, toolkit_use_rotate, toolkit_use_invert, toolkit_use_load_sample,
+    toolkit_use_clear, toolkit_use_undo, toolkit_use_redo, toolkit_use_load_emblem, toolkit_use_save_emblem, toolkit_use_close_editor
 };
 
-char *lbl_3_data_3A24[18][6] = {
+char *toolkit_tool_names[18][6] = {
     {TOOLKIT_TEXT("Draw", "Plot Points"), TOOLKIT_EURO("Zeichnen", "Dessiner", "Dibujar", "Disegna"), VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267", "\223_\202\360\202\251\202\253\202\334\202\267")},
     {TOOLKIT_TEXT("Erase", "Delete Points"), TOOLKIT_EURO("L\366schen", "Effacer", "Borrar", "Cancella"), "\223_\202\360\217\301\202\265\202\334\202\267"},
     {TOOLKIT_TEXT("Fill", "Paint"), TOOLKIT_EURO("Ausf\374llen", "Remplir", "Rellenar", "Riempi"), "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
@@ -169,7 +169,7 @@ char *lbl_3_data_3A24[18][6] = {
     {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"), TOOLKIT_EURO("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"), "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
 };
 
-char *lbl_3_data_3C94[5][6] = {
+char *toolkit_question_text[5][6] = {
     {"Is it OK to quit\077", TOOLKIT_EURO("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"), "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
     {"OK to erase the emblem\077", TOOLKIT_EURO("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077", "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
     {TOOLKIT_TEXT("Load a sample\077", ""), TOOLKIT_EURO("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077", "\277Quieres cargar una muestra\077", "Carica un campione\077"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
@@ -177,22 +177,22 @@ char *lbl_3_data_3C94[5][6] = {
     {TOOLKIT_TEXT("NO", "No"), TOOLKIT_EURO("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"}
 };
 
-Toolkit lbl_3_bss_A2438;
-u8 *lbl_3_bss_A2454; /* a second canvas, for the rotations and the memory card */
-u8 lbl_3_bss_A2458[8];
+Toolkit toolkit_state;
+u8 *toolkit_work_canvas; /* a second canvas, for the rotations and the memory card */
+u8 toolkit_memcard_idle[8];
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-#define TOOLKIT lbl_3_bss_A2438
-#define TOOLS lbl_3_data_3618
-#define PAD lbl_1_bss_9F8[TOOLKIT.port]
+#define TOOLKIT toolkit_state
+#define TOOLS toolkit_tools
+#define PAD pad_buttons[TOOLKIT.port]
 
-static inline void toolkit_init(Toolkit *toolkit) {
+static inline void toolkit_reset(Toolkit *toolkit) {
     toolkit->mode = 0x80000000;
     toolkit->pen = 2;
     toolkit->sample_top = 0;
     toolkit->sample_col = 0;
     toolkit->sample_row = 0;
-    toolkit->unk_D = 0;
+    toolkit->cleared_byte = 0;
     toolkit->tool = 0;
     toolkit->cursor = 0;
     toolkit->yes = 0;
@@ -200,21 +200,21 @@ static inline void toolkit_init(Toolkit *toolkit) {
     toolkit->arrow_down = 0;
 }
 
-void fn_3_1857C(void) {
-    toolkit_init(&TOOLKIT);
+void toolkit_init(void) {
+    toolkit_reset(&TOOLKIT);
     TOOLKIT.port = 0;
-    lbl_3_bss_A2454 = fn_1_45D0(__OSCurrHeap, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
-    lbl_3_bss_A2458[0] = 1;
+    toolkit_work_canvas = alloc_from_heap(__OSCurrHeap, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
+    toolkit_memcard_idle[0] = 1;
 }
 
 /* moves the cursor over the tool box and picks a tool */
-void fn_3_18614(void) {
+void toolkit_update(void) {
     EmblemEditor *editor;
     s32 tool;
     u8 id;
 
-    editor = fn_3_14074();
-    tool = fn_3_19C94();
+    editor = emblem_maker_get_editor();
+    tool = toolkit_get_tool();
     editor->tool = tool;
     if (TOOLKIT.mode & 0x20000000) {
         return;
@@ -227,7 +227,7 @@ void fn_3_18614(void) {
     case 15:
     case 16:
     case 17:
-        lbl_3_data_3738[tool](editor);
+        toolkit_tool_funcs[tool](editor);
         return;
     }
 
@@ -236,22 +236,22 @@ void fn_3_18614(void) {
         id = TOOLS[TOOLKIT.cursor].id;
         TOOLKIT.tool = id;
         if (id == 6) {
-            lbl_3_data_3738[TOOLKIT.cursor](editor);
+            toolkit_tool_funcs[TOOLKIT.cursor](editor);
             return;
         }
         if (id == 11 || id == 12 || id == 14 || id == 15 || id == 16 || id == 17 || id == 13) {
             return;
         }
         if (id == 0 || id == 1) {
-            fn_3_19CB8();
-            customize_editor_close();
+            toolkit_set_tool_in_use();
+            customize_editor_open_wait_press();
         } else {
-            fn_3_19CB8();
+            toolkit_set_tool_in_use();
             customize_editor_open();
         }
     } else if (PAD_BIT(PAD.pressed.buttons, 9)) {
         sound_se_play(0xA9150500);
-        fn_3_19CCC();
+        toolkit_set_selecting2();
         TOOLKIT.flags |= 0x40000000;
         editor->flags |= 0x10000000;
         TOOLKIT.yes = 0;
@@ -287,17 +287,17 @@ void fn_3_18614(void) {
 
 /* the YES / NO line of a question */
 #if VERSION == VERSION_PAL
-void fn_3_1C364(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language);
-#define DRAW_YES_NO() fn_3_1C364(&TOOLKIT, 0.8f, 0.8f, lbl_801A66B4)
+void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language);
+#define DRAW_YES_NO() toolkit_draw_yes_no(&TOOLKIT, 0.8f, 0.8f, main_language)
 #else
 #define DRAW_YES_NO()                                                                                     \
-    fn_1_4AE0C("%s%s%s   %s%s%s\n", TOOLKIT.yes ? "/bcfff200/" : "/bcffffff/",                            \
-               lbl_3_data_3C94[3][lbl_801A66B4], "/bcffffff/", TOOLKIT.yes ? "/bcffffff/" : "/bcfff200/", \
-               lbl_3_data_3C94[4][lbl_801A66B4], "/bcffffff/")
+    font_printf("%s%s%s   %s%s%s\n", TOOLKIT.yes ? "/bcfff200/" : "/bcffffff/",                            \
+               toolkit_question_text[3][main_language], "/bcffffff/", TOOLKIT.yes ? "/bcffffff/" : "/bcfff200/", \
+               toolkit_question_text[4][main_language], "/bcffffff/")
 #endif
 
 /* draws the tool box, the questions and the list of samples; time runs from 0 to 15 and fades the tools in */
-void fn_3_18960(s16 time) {
+void toolkit_draw(s16 time) {
     u8 i;
     u8 j;
     s16 xoff;
@@ -313,75 +313,75 @@ void fn_3_18960(s16 time) {
         TOOLKIT.fade = CLAMP(TOOLKIT.fade + 1, 0, 10);
     }
 
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x863E);
     p.x = 24.0f;
     p.y = 86.0f;
     p.z = 100.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     for (i = 0; i < 6; i++) {
-        p = lbl_1_rodata_26F8;
+        p = sprite_default_packet;
         p.image = TOOLKIT_IMAGE(0x8608);
         p.x = 24.0f;
         p.y = i * 46 + 113;
         p.z = 100.0f;
         p.flags = 5;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
     }
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x863F);
     p.x = 24.0f;
     p.y = 385.0f;
     p.z = 100.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
-    p = lbl_1_rodata_26F8;
+    SprToBuf(&p);
+    p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x863B);
     p.x = 170.0f;
     p.y = 104.0f;
     p.z = 100.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
-    p = lbl_1_rodata_26F8;
+    SprToBuf(&p);
+    p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x860C);
     p.x = 40.0f;
     p.y = 96.0f;
     p.z = 90.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
 
     /* the frame around the tool under the cursor */
     xoff = TOOLKIT.cursor % 3 * 48;
     yoff = TOOLKIT.cursor / 3 * 46;
-    p = lbl_1_rodata_26F8;
+    p = sprite_default_packet;
     p.image = TOOLKIT_IMAGE(0x8604);
     p.x = xoff + 19;
     p.y = yoff + 104;
     p.alpha = 0.5f + TOOLKIT.fade / 20.0f;
     p.z = 90.0f;
     p.flags = 5;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = xoff + 51;
     p.y = yoff + 104;
     p.z = 90.0f;
     p.flags = 0x80005;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = xoff + 19;
     p.y = yoff + 136;
     p.z = 90.0f;
     p.flags = 0x100005;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
     p.x = xoff + 51;
     p.y = yoff + 136;
     p.z = 90.0f;
     p.flags |= 0x80000;
-    fn_1_4F734(&p);
+    SprToBuf(&p);
 
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 3; j++) {
             index = i * 3 + j;
-            p = lbl_1_rodata_26F8;
+            p = sprite_default_packet;
             p.image = TOOLS[index].image;
             p.x = j * 48 + 49;
             p.y = i * 46 + 134;
@@ -397,9 +397,9 @@ void fn_3_18960(s16 time) {
             p.color.b = 255;
             p.color.a = 255;
             p.flags = 10;
-            fn_1_4F734(&p);
+            SprToBuf(&p);
 
-            p = lbl_1_rodata_26F8;
+            p = sprite_default_packet;
             p.image = TOOLS[index].image_lit;
             p.x = j * 48 + 49;
             p.y = i * 46 + 134;
@@ -423,155 +423,155 @@ void fn_3_18960(s16 time) {
             p.color.b = 255;
             p.color.a = 255;
             p.flags = 10;
-            fn_1_4F734(&p);
+            SprToBuf(&p);
         }
     }
 
     /* the name of the tool */
-    fn_1_49410();
-    fn_1_495B0(0x80000000);
-    fn_1_495C8(1);
-    fn_1_496FC(320.0f, 372.0f);
+    font_reset();
+    font_enable_flags(0x80000000);
+    font_set_align(1);
+    font_set_pos(320.0f, 372.0f);
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    if (fn_3_19C94() == 16 || fn_3_19C94() == 15 || fn_3_19C94() == 11 ||
-        PPC_RLWNM(fn_3_14074()->flags, 7, 31, 31)) {
-        fn_1_4954C(30.0f);
+    if (toolkit_get_tool() == 16 || toolkit_get_tool() == 15 || toolkit_get_tool() == 11 ||
+        PPC_RLWNM(emblem_maker_get_editor()->flags, 7, 31, 31)) {
+        font_set_z(30.0f);
     } else {
-        fn_1_4954C(0.1f);
+        font_set_z(0.1f);
     }
-    if (lbl_801A66B4 != 5) {
-        fn_1_49590(0.5f);
-        fn_1_4955C(0.6f, 0.6f);
-        fn_1_496FC(320.0f, 375.0f);
+    if (main_language != 5) {
+        font_set_space_scale(0.5f);
+        font_set_scale(0.6f, 0.6f);
+        font_set_pos(320.0f, 375.0f);
     } else {
-        fn_1_4955C(0.75f, 0.75f);
+        font_set_scale(0.75f, 0.75f);
     }
-    fn_1_4AE0C("%s\n", lbl_3_data_3A24[TOOLKIT.cursor][lbl_801A66B4]);
+    font_printf("%s\n", toolkit_tool_names[TOOLKIT.cursor][main_language]);
 
     /* "Is it OK to quit?" */
-    if (fn_3_19C94() == 17) {
-        p = lbl_1_rodata_26F8;
+    if (toolkit_get_tool() == 17) {
+        p = sprite_default_packet;
         p.image = 12;
         p.x = 320.0f;
         p.y = 248.0f;
         p.z = 20.0f;
         p.alpha = 1.0f;
         p.flags = 10;
-        fn_1_50A90(&p, 7, 7, 360, 68);
-        fn_1_49410();
-        fn_1_4955C(0.8f, 0.8f);
+        sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
+        font_reset();
+        font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_PAL
-        if (lbl_801A66B4 == 4) {
-            fn_1_496FC(330.0f, 240.0f);
+        if (main_language == 4) {
+            font_set_pos(330.0f, 240.0f);
         } else {
-            fn_1_496FC(320.0f, 240.0f);
+            font_set_pos(320.0f, 240.0f);
         }
 #else
-        fn_1_496FC(320.0f, 240.0f);
+        font_set_pos(320.0f, 240.0f);
 #endif
-        fn_1_495C8(9);
-        fn_1_495B0(0x80000000);
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
+        font_set_align(9);
+        font_enable_flags(0x80000000);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
         }
-        fn_1_4AE0C("%s\n", lbl_3_data_3C94[0][lbl_801A66B4]);
+        font_printf("%s\n", toolkit_question_text[0][main_language]);
         DRAW_YES_NO();
     }
 
     /* "OK to erase the emblem?" */
-    if (fn_3_19C94() == 12) {
-        p = lbl_1_rodata_26F8;
+    if (toolkit_get_tool() == 12) {
+        p = sprite_default_packet;
         p.image = 12;
         p.x = 320.0f;
         p.y = 248.0f;
         p.z = 20.0f;
         p.alpha = 1.0f;
         p.flags = 10;
-        fn_1_50A90(&p, 7, 7, 400, 68);
-        fn_1_49410();
-        fn_1_4955C(0.8f, 0.8f);
-        fn_1_496FC(320.0f, 240.0f);
+        sprite_draw_nine_slice_tiled(&p, 7, 7, 400, 68);
+        font_reset();
+        font_set_scale(0.8f, 0.8f);
+        font_set_pos(320.0f, 240.0f);
 #if VERSION == VERSION_PAL
-        fn_1_495C8(9);
+        font_set_align(9);
 #endif
-        fn_1_495B0(0x80000000);
-        if (lbl_801A66B4 != 5) {
-            fn_1_49590(0.5f);
+        font_enable_flags(0x80000000);
+        if (main_language != 5) {
+            font_set_space_scale(0.5f);
         }
 #if VERSION != VERSION_PAL
-        fn_1_495C8(9);
+        font_set_align(9);
 #endif
-        fn_1_4AE0C("%s\n", lbl_3_data_3C94[1][lbl_801A66B4]);
+        font_printf("%s\n", toolkit_question_text[1][main_language]);
         DRAW_YES_NO();
     }
 
-    if (fn_3_19C94() == 15 || fn_3_19C94() == 16) {
-        if (lbl_3_bss_A2458[0] || lbl_3_bss_A179C != 0) {
-            lbl_3_bss_A1798 = 0;
+    if (toolkit_get_tool() == 15 || toolkit_get_tool() == 16) {
+        if (toolkit_memcard_idle[0] || emb_memcard_done != 0) {
+            emblem_maker_memcard_visible = 0;
         } else {
-            lbl_3_bss_A1798 = 1;
+            emblem_maker_memcard_visible = 1;
         }
     } else {
-        lbl_3_bss_A1798 = 0;
+        emblem_maker_memcard_visible = 0;
     }
 
     /* the list of samples */
-    if (fn_3_19C94() == 11) {
-        p = lbl_1_rodata_26F8;
+    if (toolkit_get_tool() == 11) {
+        p = sprite_default_packet;
         p.image = 12;
         p.x = 320.0f;
         p.y = 240.0f;
         p.z = 25.0f;
         p.flags = 10;
-        fn_1_50A90(&p, 7, 7, 429, 340);
+        sprite_draw_nine_slice_tiled(&p, 7, 7, 429, 340);
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 5; j++) {
-                image = fn_3_1402C(TOOLKIT.sample_top + i * 5 + j);
+                image = emblem_maker_get_sample(TOOLKIT.sample_top + i * 5 + j);
                 if (image) {
-                    p = lbl_1_rodata_26F8;
+                    p = sprite_default_packet;
                     p.x = j * 75 + 139;
                     p.y = i * 72 + 100;
                     p.scale_y = 1.02f;
-                    if (fn_1_A5DC4()) {
+                    if (screen_is_wide()) {
                         p.scale_x = 1.01f;
                     } else {
                         p.scale_x = 1.02f;
                     }
                     p.z = 20.0f;
                     p.flags = 5;
-                    fn_1_4FC50(&p, 5, 64, 64, image);
+                    sprite_add_pixels(&p, 5, 64, 64, image);
                 }
             }
         }
         xoff = TOOLKIT.sample_col * 75;
         yoff = TOOLKIT.sample_row * 72;
-        p = lbl_1_rodata_26F8;
+        p = sprite_default_packet;
         p.image = TOOLKIT_IMAGE(0x8604);
         p.x = xoff + 125;
         p.y = yoff + 86;
         p.z = 20.0f;
         p.flags = 5;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
         p.x = xoff + 188;
         p.y = yoff + 86;
         p.z = 20.0f;
         p.flags = 0x80005;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
         p.x = xoff + 125;
         p.y = yoff + 151;
         p.z = 20.0f;
         p.flags = 0x100005;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
         p.x = xoff + 188;
         p.y = yoff + 151;
         p.z = 20.0f;
         p.flags |= 0x80000;
-        fn_1_4F734(&p);
+        SprToBuf(&p);
 
         /* the arrows for more rows above and below */
         if (TOOLKIT.sample_top - 5 >= 0) {
-            pulse = 0.4f * lbl_8006D188(32768.0f * (TOOLKIT.arrow_up / 10.0f));
-            p = lbl_1_rodata_26F8;
+            pulse = 0.4f * mathutil_sin(32768.0f * (TOOLKIT.arrow_up / 10.0f));
+            p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
             p.image = 0x8901;
@@ -580,14 +580,14 @@ void fn_3_18960(s16 time) {
             p.z = 20.0f;
             p.rotation_z = -0x4000;
             p.flags = 10;
-            fn_1_4F734(&p);
+            SprToBuf(&p);
             if (TOOLKIT.arrow_up < 10) {
                 TOOLKIT.arrow_up++;
             }
         }
-        if (TOOLKIT.sample_top + 20 < fn_3_14064()) {
-            pulse = 0.4f * lbl_8006D188(32768.0f * (TOOLKIT.arrow_down / 10.0f));
-            p = lbl_1_rodata_26F8;
+        if (TOOLKIT.sample_top + 20 < emblem_maker_get_sample_count()) {
+            pulse = 0.4f * mathutil_sin(32768.0f * (TOOLKIT.arrow_down / 10.0f));
+            p = sprite_default_packet;
             p.scale_y = p.scale_x = 1.0f + pulse;
             p.alpha = 1.0f - pulse;
             p.image = 0x8901;
@@ -596,7 +596,7 @@ void fn_3_18960(s16 time) {
             p.z = 20.0f;
             p.rotation_z = 0x4000;
             p.flags = 10;
-            fn_1_4F734(&p);
+            SprToBuf(&p);
             if (TOOLKIT.arrow_down < 10) {
                 TOOLKIT.arrow_down++;
             }
@@ -605,165 +605,165 @@ void fn_3_18960(s16 time) {
         /* "Load a sample?" */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(TOOLKIT.flags, 2, 31, 31)) {
-            p = lbl_1_rodata_26F8;
+            p = sprite_default_packet;
             p.image = 12;
             p.x = 320.0f;
             p.y = 248.0f;
             p.z = 18.0f;
             p.alpha = 1.0f;
             p.flags = 10;
-            fn_1_50A90(&p, 7, 7, 360, 68);
-            fn_1_49410();
-            fn_1_4955C(0.8f, 0.8f);
-            fn_1_496FC(320.0f, 240.0f);
-            fn_1_4954C(12.0f);
-            fn_1_495C8(9);
-            fn_1_495B0(0x80000000);
-            if (lbl_801A66B4 != 5) {
-                fn_1_49590(0.5f);
+            sprite_draw_nine_slice_tiled(&p, 7, 7, 360, 68);
+            font_reset();
+            font_set_scale(0.8f, 0.8f);
+            font_set_pos(320.0f, 240.0f);
+            font_set_z(12.0f);
+            font_set_align(9);
+            font_enable_flags(0x80000000);
+            if (main_language != 5) {
+                font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
-                if (lbl_801A66B4 == 2) {
-                    fn_1_496FC(320.0f, 232.0f);
-                    fn_1_4955C(0.65f, 0.65f);
+                if (main_language == 2) {
+                    font_set_pos(320.0f, 232.0f);
+                    font_set_scale(0.65f, 0.65f);
                 }
 #endif
             }
-            fn_1_4AE0C("%s\n", lbl_3_data_3C94[2][lbl_801A66B4]);
+            font_printf("%s\n", toolkit_question_text[2][main_language]);
             DRAW_YES_NO();
         }
     }
 
-    if (fn_3_19C94() == 13 || fn_3_19C94() == 14) {
-        fn_3_146BC(time);
+    if (toolkit_get_tool() == 13 || toolkit_get_tool() == 14) {
+        emblem_maker_draw_undo(time);
     }
 }
 
-void fn_3_19C50(void) {
-    fn_1_46B4(__OSCurrHeap, lbl_3_bss_A2454, "toolkit.c", VERSION_SELECT(0x294, 0x297, 0x294));
+void toolkit_exit(void) {
+    alloc_free_to_heap(__OSCurrHeap, toolkit_work_canvas, "toolkit.c", VERSION_SELECT(0x294, 0x297, 0x294));
 }
 
-u8 fn_3_19C94(void) {
+u8 toolkit_get_tool(void) {
     return TOOLKIT.tool;
 }
 
-void fn_3_19CA4(void) {
+void toolkit_set_selecting(void) {
     TOOLKIT.mode = 0x80000000;
 }
 
-void fn_3_19CB8(void) {
+void toolkit_set_tool_in_use(void) {
     TOOLKIT.mode = 0x20000000;
 }
 
-void fn_3_19CCC(void) {
+void toolkit_set_selecting2(void) {
     TOOLKIT.mode = 0x40000000;
 }
 
-u8 fn_3_19CE0(void) {
+u8 toolkit_is_selecting(void) {
     return TOOLKIT.mode == 0x80000000 || TOOLKIT.mode == 0x40000000;
 }
 
-/* the tools, rows of lbl_3_data_3738 */
+/* the tools, rows of toolkit_tool_funcs */
 
 /* 0: draw */
-void fn_3_19D14(EmblemEditor *editor) {
-    fn_3_1AB34(editor->canvas, editor->x, editor->y, editor->color);
+void toolkit_use_draw(EmblemEditor *editor) {
+    toolkit_draw_point(editor->canvas, editor->x, editor->y, editor->color);
 }
 
-void fn_3_19D50(void) {
+void toolkit_cycle_pen_size(void) {
     TOOLKIT.pen = (TOOLKIT.pen + 1) % 5;
 }
 
 /* 1: erase */
-void fn_3_19D88(EmblemEditor *editor) {
+void toolkit_use_erase(EmblemEditor *editor) {
     GXColor clear = {0, 0, 0, 0};
 
-    fn_3_1AB34(editor->canvas, editor->x, editor->y, clear);
+    toolkit_draw_point(editor->canvas, editor->x, editor->y, clear);
 }
 
 /* 10: flip */
-void fn_3_19DC8(EmblemEditor *editor) {
+void toolkit_use_invert(EmblemEditor *editor) {
     editor->color = color_picker_get_color();
     if ((editor->turn & 0x80000000) | (editor->turn & 0x40000000)) {
-        fn_3_1ADA4(editor->canvas, 0, 0, 64, 64);
+        toolkit_invert_rect_vertical(editor->canvas, 0, 0, 64, 64);
     } else if (editor->turn & 0x30000000) {
-        fn_3_1AE40(editor->canvas, 0, 0, 64, 64);
+        toolkit_invert_rect_horizontal(editor->canvas, 0, 0, 64, 64);
     }
 }
 
 /* 9: rotate */
-void fn_3_19E40(EmblemEditor *editor) {
+void toolkit_use_rotate(EmblemEditor *editor) {
     editor->color = color_picker_get_color();
     if (editor->turn & 0x20000000) {
-        fn_3_1AEE4(editor->canvas, 0, 0, 64, 64);
+        toolkit_rotate_rect_left(editor->canvas, 0, 0, 64, 64);
     } else if (editor->turn & 0x10000000) {
-        fn_3_1B008(editor->canvas, 0, 0, 64, 64);
+        toolkit_rotate_rect_right(editor->canvas, 0, 0, 64, 64);
     }
 }
 
 /* 5: rectangle */
-void fn_3_19EB8(EmblemEditor *editor) {
-    fn_3_1ABD8(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
+void toolkit_use_rect(EmblemEditor *editor) {
+    toolkit_draw_rect(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
 }
 
 /* 8: filled rectangle */
-void fn_3_19EFC(EmblemEditor *editor) {
-    fn_3_1ACE4(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
+void toolkit_use_filled_rect(EmblemEditor *editor) {
+    toolkit_fill_rect(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
 }
 
 /* 2: fill */
-void fn_3_19F40(EmblemEditor *editor) {
-    fn_3_1B130(editor->canvas, editor->x, editor->y, editor->color);
+void toolkit_use_fill(EmblemEditor *editor) {
+    toolkit_flood_fill(editor->canvas, editor->x, editor->y, editor->color);
 }
 
-GXColor fn_3_19F7C(u8 *canvas, s16 x, s16 y) {
+GXColor toolkit_get_pixel(u8 *canvas, s16 x, s16 y) {
     return emblem_canvas_get_pixel(canvas, x, y);
 }
 
 /* 3: line */
-void fn_3_19F9C(EmblemEditor *editor) {
-    fn_3_1B4BC(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
+void toolkit_use_line(EmblemEditor *editor) {
+    toolkit_draw_line(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
 }
 
 /* 4: circle */
-void fn_3_19FE0(EmblemEditor *editor) {
-    fn_3_1BA20(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
+void toolkit_use_circle(EmblemEditor *editor) {
+    toolkit_draw_circle(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
 }
 
 /* 7: filled circle */
-void fn_3_1A024(EmblemEditor *editor) {
-    fn_3_1BF08(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
+void toolkit_use_filled_circle(EmblemEditor *editor) {
+    toolkit_fill_circle(editor->canvas, editor->start_x, editor->start_y, editor->x, editor->y, editor->color);
 }
 
 /* 16: save the emblem */
-void fn_3_1A068(EmblemEditor *editor) {
-    if (lbl_3_bss_A2458[0]) {
-        emb_memcard_start_save();
-        lbl_3_bss_A2458[0] = 0;
-    } else if (lbl_3_bss_A179C != 0) {
+void toolkit_use_save_emblem(EmblemEditor *editor) {
+    if (toolkit_memcard_idle[0]) {
+        emb_memcard_init_save();
+        toolkit_memcard_idle[0] = 0;
+    } else if (emb_memcard_done != 0) {
         emb_memcard_cleanup();
-        lbl_3_bss_A2458[0] = 1;
+        toolkit_memcard_idle[0] = 1;
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
-        lbl_3_bss_A179C = 0;
+        emb_memcard_done = 0;
     } else {
         emb_memcard_update();
     }
 }
 
 /* 15: load an emblem */
-void fn_3_1A0F4(EmblemEditor *editor) {
-    if (lbl_3_bss_A2458[0]) {
-        fn_80008BA8(lbl_3_bss_A2454, editor->canvas, 0x2000);
-        emb_memcard_start_load();
-        lbl_3_bss_A2458[0] = 0;
-    } else if (lbl_3_bss_A179C != 0) {
+void toolkit_use_load_emblem(EmblemEditor *editor) {
+    if (toolkit_memcard_idle[0]) {
+        mem_util_copy(toolkit_work_canvas, editor->canvas, 0x2000);
+        emb_memcard_init_load();
+        toolkit_memcard_idle[0] = 0;
+    } else if (emb_memcard_done != 0) {
         emb_memcard_cleanup();
-        lbl_3_bss_A2458[0] = 1;
+        toolkit_memcard_idle[0] = 1;
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
-        lbl_3_bss_A179C = 0;
-        if (memcmp(lbl_3_bss_A2454, editor->canvas, 0x2000) != 0) {
-            fn_3_1445C();
+        emb_memcard_done = 0;
+        if (memcmp(toolkit_work_canvas, editor->canvas, 0x2000) != 0) {
+            emblem_maker_push_undo();
         }
     } else {
         emb_memcard_update();
@@ -771,15 +771,15 @@ void fn_3_1A0F4(EmblemEditor *editor) {
 }
 
 /* 6: zoom */
-void fn_3_1A1B8(EmblemEditor *editor) {
+void toolkit_use_zoom(EmblemEditor *editor) {
     customize_editor_cycle_zoom();
 }
 
 /* 13: undo */
-void fn_3_1A1D8(EmblemEditor *editor) {
+void toolkit_use_undo(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 8)) {
-        if (!fn_3_1441C()) {
-            fn_3_141A8(0x80000000);
+        if (!emblem_maker_is_undo_oldest()) {
+            emblem_maker_undo_redo(0x80000000);
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 9)) {
@@ -789,10 +789,10 @@ void fn_3_1A1D8(EmblemEditor *editor) {
 }
 
 /* 14: redo */
-void fn_3_1A264(EmblemEditor *editor) {
+void toolkit_use_redo(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 8)) {
-        if (!fn_3_1443C()) {
-            fn_3_141A8(0x40000000);
+        if (!emblem_maker_is_undo_newest()) {
+            emblem_maker_undo_redo(0x40000000);
         }
     }
     if (PAD_BIT(PAD.repeat.buttons, 9)) {
@@ -802,7 +802,7 @@ void fn_3_1A264(EmblemEditor *editor) {
 }
 
 /* 17: quit, after a question */
-void fn_3_1A2EC(EmblemEditor *editor) {
+void toolkit_use_close_editor(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (!TOOLKIT.yes) {
             sound_se_play(0xA9010000);
@@ -819,7 +819,7 @@ void fn_3_1A2EC(EmblemEditor *editor) {
         sound_se_play(0xA9150400);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
-        fn_3_14008();
+        emblem_maker_request_quit();
         TOOLKIT.yes = 0;
     }
     if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
@@ -831,7 +831,7 @@ void fn_3_1A2EC(EmblemEditor *editor) {
 }
 
 /* 12: erase the emblem, after a question */
-void fn_3_1A488(EmblemEditor *editor) {
+void toolkit_use_clear(EmblemEditor *editor) {
     if (PAD_BIT(PAD.repeat.buttons, 0) || PAD_BIT(PAD.repeat.analog, 0)) {
         if (!TOOLKIT.yes) {
             sound_se_play(0xA9010000);
@@ -850,9 +850,9 @@ void fn_3_1A488(EmblemEditor *editor) {
         sound_se_play(0xA9150400);
         TOOLKIT.mode = 0x40000000;
         TOOLKIT.tool = 0;
-        emblem_canvas_fill_rect(fn_3_1401C(), 0, 0, 64, 64, clear);
+        emblem_canvas_fill_rect(emblem_maker_get_canvas(), 0, 0, 64, 64, clear);
         TOOLKIT.yes = 0;
-        fn_3_1445C();
+        emblem_maker_push_undo();
     }
     if (PAD_BIT(PAD.pressed.buttons, 9) || (!TOOLKIT.yes && PAD_BIT(PAD.pressed.buttons, 8))) {
         sound_se_play(0xA9150500);
@@ -866,7 +866,7 @@ void fn_3_1A488(EmblemEditor *editor) {
 #define SAMPLE_QUESTION() PPC_RLWNM(TOOLKIT.flags, 2, 31, 31)
 
 /* 11: load a sample, after a question */
-void fn_3_1A648(EmblemEditor *editor) {
+void toolkit_use_load_sample(EmblemEditor *editor) {
     u8 *canvas;
     u8 *sample;
 
@@ -888,7 +888,7 @@ void fn_3_1A648(EmblemEditor *editor) {
             }
             TOOLKIT.yes = 0;
         } else if (TOOLKIT.sample_col < 4) {
-            if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < fn_3_14064()) {
+            if (TOOLKIT.sample_top + TOOLKIT.sample_row * 5 + TOOLKIT.sample_col + 1 < emblem_maker_get_sample_count()) {
                 sound_se_play(0xA9150600);
                 TOOLKIT.sample_col++;
             }
@@ -909,7 +909,7 @@ void fn_3_1A648(EmblemEditor *editor) {
     }
     if (PAD_BIT(PAD.repeat.buttons, 2) || PAD_BIT(PAD.repeat.analog, 2)) {
         if (!SAMPLE_QUESTION()) {
-            if (TOOLKIT.sample_top + 20 < fn_3_14064()) {
+            if (TOOLKIT.sample_top + 20 < emblem_maker_get_sample_count()) {
                 if (TOOLKIT.sample_row < 3) {
                     sound_se_play(0xA9150600);
                     TOOLKIT.sample_row++;
@@ -918,12 +918,12 @@ void fn_3_1A648(EmblemEditor *editor) {
                     TOOLKIT.arrow_up = 10;
                     TOOLKIT.arrow_down = 0;
                     TOOLKIT.sample_top += 5;
-                    if (TOOLKIT.sample_col + TOOLKIT.sample_row * 5 + TOOLKIT.sample_top >= fn_3_14064()) {
+                    if (TOOLKIT.sample_col + TOOLKIT.sample_row * 5 + TOOLKIT.sample_top >= emblem_maker_get_sample_count()) {
                         TOOLKIT.sample_row--;
                     }
                 }
             } else if (TOOLKIT.sample_row < 3) {
-                if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < fn_3_14064()) {
+                if (TOOLKIT.sample_col + (TOOLKIT.sample_row + 1) * 5 + TOOLKIT.sample_top < emblem_maker_get_sample_count()) {
                     sound_se_play(0xA9150600);
                     TOOLKIT.sample_row++;
                 }
@@ -931,21 +931,21 @@ void fn_3_1A648(EmblemEditor *editor) {
         }
     }
     if (PAD_BIT(PAD.pressed.buttons, 8)) {
-        canvas = fn_3_1401C();
-        sample = fn_3_1402C(TOOLKIT.sample_top + TOOLKIT.sample_col + TOOLKIT.sample_row * 5);
+        canvas = emblem_maker_get_canvas();
+        sample = emblem_maker_get_sample(TOOLKIT.sample_top + TOOLKIT.sample_col + TOOLKIT.sample_row * 5);
         if (!SAMPLE_QUESTION()) {
             TOOLKIT.flags |= 0x40000000;
         } else if (TOOLKIT.yes) {
             if (sample) {
-                fn_80008BA8(canvas, sample, 0x2000);
+                mem_util_copy(canvas, sample, 0x2000);
             } else {
-                fn_80008BEC(canvas, 0, 1);
+                mem_util_set(canvas, 0, 1);
             }
             TOOLKIT.flags &= ~0x40000000;
             TOOLKIT.mode = 0x40000000;
             TOOLKIT.tool = 0;
             TOOLKIT.yes = 0;
-            fn_3_1445C();
+            emblem_maker_push_undo();
             sound_se_play(0xA9150400);
         } else {
             TOOLKIT.flags &= ~0x40000000;
@@ -966,7 +966,7 @@ void fn_3_1A648(EmblemEditor *editor) {
 }
 
 /* draws the pen, a square of 1 to 9 pixels around (x, y) */
-void fn_3_1AB34(u8 *canvas, s16 x, s16 y, GXColor color) {
+void toolkit_draw_point(u8 *canvas, s16 x, s16 y, GXColor color) {
     u16 size;
     s32 half;
     s16 i;
@@ -982,43 +982,43 @@ void fn_3_1AB34(u8 *canvas, s16 x, s16 y, GXColor color) {
 /* orders two corners: (x0, y0) becomes the upper left one.
  * F-Zero AX (GFZJ8P Rev C, customize module) has it as a function of its own, 0x900128E8, with the same four callers. */
 static inline void order_corners(s16 *x0, s16 *y0, s16 *x1, s16 *y1) {
-    s16 temp;
+    s16 swap_coord;
 
     if (*x0 > *x1) {
-        temp = *x0;
+        swap_coord = *x0;
         *x0 = *x1;
-        *x1 = temp;
+        *x1 = swap_coord;
     }
     if (*y0 > *y1) {
-        temp = *y0;
+        swap_coord = *y0;
         *y0 = *y1;
-        *y1 = temp;
+        *y1 = swap_coord;
     }
 }
 
 /* draws a rectangle with the pen */
-void fn_3_1ABD8(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void toolkit_draw_rect(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     order_corners(&x0, &y0, &x1, &y1);
-    fn_3_1B4BC(canvas, x0, y0, x1, y0, color);
-    fn_3_1B4BC(canvas, x0, y1, x1, y1, color);
-    fn_3_1B4BC(canvas, x0, y0, x0, y1, color);
-    fn_3_1B4BC(canvas, x1, y0, x1, y1, color);
+    toolkit_draw_line(canvas, x0, y0, x1, y0, color);
+    toolkit_draw_line(canvas, x0, y1, x1, y1, color);
+    toolkit_draw_line(canvas, x0, y0, x0, y1, color);
+    toolkit_draw_line(canvas, x1, y0, x1, y1, color);
 }
 
 /* fills a rectangle, line by line with the pen */
-void fn_3_1ACE4(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void toolkit_fill_rect(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s16 height;
     s16 i;
 
     order_corners(&x0, &y0, &x1, &y1);
     height = y1 - y0;
     for (i = 0; i <= height; i++) {
-        fn_3_1B4BC(canvas, x0, y0 + i, x1, y0 + i, color);
+        toolkit_draw_line(canvas, x0, y0 + i, x1, y0 + i, color);
     }
 }
 
 /* flips a rectangle upside down: swaps its rows in pairs, from the outside in */
-void fn_3_1ADA4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
+void toolkit_invert_rect_vertical(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
     s16 i;
     s16 half;
 
@@ -1029,7 +1029,7 @@ void fn_3_1ADA4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
 }
 
 /* flips a rectangle left to right */
-void fn_3_1AE40(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
+void toolkit_invert_rect_horizontal(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
     s16 y;
     s16 x;
     s16 half;
@@ -1062,35 +1062,35 @@ static inline void canvas_copy(u8 *dst, s16 left, s16 top, s16 right, s16 bottom
 }
 
 /* rotates a rectangle to the left, through the second canvas */
-void fn_3_1AEE4(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
+void toolkit_rotate_rect_left(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
     s16 y;
     s16 x;
 
     for (y = top; y < bottom; y++) {
         for (x = left; x < right; x++) {
-            emblem_canvas_set_pixel(lbl_3_bss_A2454, y, bottom - 1 - x, emblem_canvas_get_pixel(canvas, x, y));
+            emblem_canvas_set_pixel(toolkit_work_canvas, y, bottom - 1 - x, emblem_canvas_get_pixel(canvas, x, y));
         }
     }
-    canvas_copy(canvas, left, top, right, bottom, lbl_3_bss_A2454);
+    canvas_copy(canvas, left, top, right, bottom, toolkit_work_canvas);
 }
 
 /* rotates a rectangle to the right, through the second canvas */
-void fn_3_1B008(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
+void toolkit_rotate_rect_right(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom) {
     s16 y;
     s16 x;
 
     for (y = top; y < bottom; y++) {
         for (x = left; x < right; x++) {
-            emblem_canvas_set_pixel(lbl_3_bss_A2454, right - 1 - y, x, emblem_canvas_get_pixel(canvas, x, y));
+            emblem_canvas_set_pixel(toolkit_work_canvas, right - 1 - y, x, emblem_canvas_get_pixel(canvas, x, y));
         }
     }
-    canvas_copy(canvas, left, top, right, bottom, lbl_3_bss_A2454);
+    canvas_copy(canvas, left, top, right, bottom, toolkit_work_canvas);
 }
 
 #define SAME_COLOR(p, q) ((p).r == (q).r && (p).g == (q).g && (p).b == (q).b && (p).a == (q).a)
 
 /* scanline flood fill of the area that has the colour of the pixel at (x, y) */
-void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
+void toolkit_flood_fill(u8 *canvas, s16 x, s16 y, GXColor color) {
     s16 queue_x[0x1000];
     s16 queue_y[0x1000];
     GXColor pixel;
@@ -1101,8 +1101,8 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
     s16 tail = 1;
 
     target = emblem_canvas_get_pixel(canvas, x, y);
-    fn_80008BEC(queue_x, 0xFF, sizeof(queue_x));
-    fn_80008BEC(queue_y, 0xFF, sizeof(queue_y));
+    mem_util_set(queue_x, 0xFF, sizeof(queue_x));
+    mem_util_set(queue_y, 0xFF, sizeof(queue_y));
     queue_x[0] = x;
     queue_y[0] = y;
     if (target.r >> 3 == color.r >> 3 && target.g >> 3 == color.g >> 3 && target.b >> 3 == color.b >> 3 &&
@@ -1160,7 +1160,7 @@ void fn_3_1B130(u8 *canvas, s16 x, s16 y, GXColor color) {
 }
 
 /* draws a line with the pen */
-void fn_3_1B4BC(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void toolkit_draw_line(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s16 start;
     s16 end;
     s16 i;
@@ -1176,7 +1176,7 @@ void fn_3_1B4BC(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
             end = y0;
         }
         for (i = start; i <= end; i++) {
-            fn_3_1AB34(canvas, x0, i, color);
+            toolkit_draw_point(canvas, x0, i, color);
         }
     } else if (y1 == y0) {
         if (x1 > x0) {
@@ -1187,45 +1187,45 @@ void fn_3_1B4BC(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
             end = x0;
         }
         for (i = start; i <= end; i++) {
-            fn_3_1AB34(canvas, i, y0, color);
+            toolkit_draw_point(canvas, i, y0, color);
         }
     } else {
         slope = (f32)(y1 - y0) / (x1 - x0);
         error = 0.0f;
-        fn_3_1AB34(canvas, x0, y0, color);
+        toolkit_draw_point(canvas, x0, y0, color);
         if (slope < 0.0f) {
             if (x0 > x1) {
-                s16 temp = x0;
+                s16 swap_coord = x0;
                 x0 = x1;
-                x1 = temp;
-                temp = y0;
+                x1 = swap_coord;
+                swap_coord = y0;
                 y0 = y1;
-                y1 = temp;
+                y1 = swap_coord;
             }
             while (x0 < x1) {
                 if (slope > -1.0f) {
-                    fn_3_1AB34(canvas, x0, y0, color);
+                    toolkit_draw_point(canvas, x0, y0, color);
                 }
                 error -= slope;
                 x0++;
                 while (error > 0.5) {
                     error -= 1.0f;
                     y0--;
-                    fn_3_1AB34(canvas, x0, y0, color);
+                    toolkit_draw_point(canvas, x0, y0, color);
                 }
             }
         } else {
             order_corners(&x0, &y0, &x1, &y1);
             while (x0 < x1) {
                 if (slope < 1.0f) {
-                    fn_3_1AB34(canvas, x0, y0, color);
+                    toolkit_draw_point(canvas, x0, y0, color);
                 }
                 error += slope;
                 x0++;
                 while (error > 0.5) {
                     error -= 1.0f;
                     y0++;
-                    fn_3_1AB34(canvas, x0, y0, color);
+                    toolkit_draw_point(canvas, x0, y0, color);
                 }
             }
         }
@@ -1233,7 +1233,7 @@ void fn_3_1B4BC(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
 }
 
 /* draws a circle with the pen: centre (x0, y0), through (x1, y1) */
-void fn_3_1BA20(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s32 dx = x1 - x0;
     s32 dy = y1 - y0;
     s16 radius;
@@ -1241,39 +1241,39 @@ void fn_3_1BA20(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     f32 k;
     s16 x;
     s16 y;
-    s16 d1;
-    s16 d2;
+    s16 y_step_error;
+    s16 x_step_error;
 
     radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
-    k = lbl_8006D118(1.0f, &scale);
+    k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
-    d1 = 2.0f + (1.0f + -2.0f * scale * radius);
-    d2 = 1.0f + (2.0f + -4.0f * scale * radius);
+    y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);
+    x_step_error = 1.0f + (2.0f + -4.0f * scale * radius);
     y = 0;
     while (x >= 0) {
-        fn_3_1AB34(canvas, x0 + x, y0 + y, color);
-        fn_3_1AB34(canvas, x0 - x, y0 + y, color);
-        fn_3_1AB34(canvas, x0 + x, y0 - y, color);
-        fn_3_1AB34(canvas, x0 - x, y0 - y, color);
-        if (d1 < 0) {
+        toolkit_draw_point(canvas, x0 + x, y0 + y, color);
+        toolkit_draw_point(canvas, x0 - x, y0 + y, color);
+        toolkit_draw_point(canvas, x0 + x, y0 - y, color);
+        toolkit_draw_point(canvas, x0 - x, y0 - y, color);
+        if (y_step_error < 0) {
             y++;
-            d1 = d1 + (2.0f + 4.0f * y);
-            d2 = d2 + 4.0f * y;
-        } else if (d2 >= 0) {
+            y_step_error = y_step_error + (2.0f + 4.0f * y);
+            x_step_error = x_step_error + 4.0f * y;
+        } else if (x_step_error >= 0) {
             x--;
-            d1 = d1 - 4.0f * x;
-            d2 = d2 - (4.0f * x - 2.0f);
+            y_step_error = y_step_error - 4.0f * x;
+            x_step_error = x_step_error - (4.0f * x - 2.0f);
         } else {
             y++;
             x--;
-            d1 = d1 + (2.0f + (4.0f * y - 4.0f * x));
-            d2 = d2 + (2.0f + (4.0f * y - 4.0f * x));
+            y_step_error = y_step_error + (2.0f + (4.0f * y - 4.0f * x));
+            x_step_error = x_step_error + (2.0f + (4.0f * y - 4.0f * x));
         }
     }
 }
 
 /* fills a circle with the pen: centre (x0, y0), through (x1, y1) */
-void fn_3_1BF08(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
+void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s32 dx = x1 - x0;
     s32 dy = y1 - y0;
     s16 radius;
@@ -1281,45 +1281,45 @@ void fn_3_1BF08(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     f32 k;
     s16 x;
     s16 y;
-    s16 d1;
-    s16 d2;
+    s16 y_step_error;
+    s16 x_step_error;
 
     radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
-    k = lbl_8006D118(1.0f, &scale);
+    k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
-    d1 = 2.0f + (1.0f + -2.0f * scale * radius);
-    d2 = 1.0f + (2.0f + -4.0f * scale * radius);
+    y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);
+    x_step_error = 1.0f + (2.0f + -4.0f * scale * radius);
     y = 0;
     while (x >= 0) {
-        fn_3_1B4BC(canvas, x0 - x, y0 - y, x0 + x, y0 - y, color);
-        fn_3_1B4BC(canvas, x0 - x, y0 + y, x0 + x, y0 + y, color);
-        if (d1 < 0) {
+        toolkit_draw_line(canvas, x0 - x, y0 - y, x0 + x, y0 - y, color);
+        toolkit_draw_line(canvas, x0 - x, y0 + y, x0 + x, y0 + y, color);
+        if (y_step_error < 0) {
             y++;
-            d1 = d1 + (2.0f + 4.0f * y);
-            d2 = d2 + 4.0f * y;
-        } else if (d2 >= 0) {
+            y_step_error = y_step_error + (2.0f + 4.0f * y);
+            x_step_error = x_step_error + 4.0f * y;
+        } else if (x_step_error >= 0) {
             x--;
-            d1 = d1 - 4.0f * x;
-            d2 = d2 - (4.0f * x - 2.0f);
+            y_step_error = y_step_error - 4.0f * x;
+            x_step_error = x_step_error - (4.0f * x - 2.0f);
         } else {
             y++;
             x--;
-            d1 = d1 + (2.0f + (4.0f * y - 4.0f * x));
-            d2 = d2 + (2.0f + (4.0f * y - 4.0f * x));
+            y_step_error = y_step_error + (2.0f + (4.0f * y - 4.0f * x));
+            x_step_error = x_step_error + (2.0f + (4.0f * y - 4.0f * x));
         }
     }
 }
 
 #if VERSION == VERSION_PAL
-/* GFZP01 only: the yes/no line of a question, which GFZE01 prints in place in fn_3_18960 */
-void fn_3_1C364(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language) {
+/* GFZP01 only: the yes/no line of a question, which GFZE01 prints in place in toolkit_draw */
+void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language) {
     if (language != 5) {
-        fn_1_496FC(320.0f, 260.0f);
+        font_set_pos(320.0f, 260.0f);
     }
-    fn_1_495C8(9);
-    fn_1_4955C(scale_x, scale_y);
-    fn_1_4AE0C("%s%s%s   %s%s%s\n", toolkit->yes ? "/bcfff200/" : "/bcffffff/", lbl_3_data_3C94[3][lbl_801A66B4],
-               "/bcffffff/", toolkit->yes ? "/bcffffff/" : "/bcfff200/", lbl_3_data_3C94[4][lbl_801A66B4],
+    font_set_align(9);
+    font_set_scale(scale_x, scale_y);
+    font_printf("%s%s%s   %s%s%s\n", toolkit->yes ? "/bcfff200/" : "/bcffffff/", toolkit_question_text[3][main_language],
+               "/bcffffff/", toolkit->yes ? "/bcffffff/" : "/bcfff200/", toolkit_question_text[4][main_language],
                "/bcffffff/");
 }
 #endif

@@ -9,24 +9,23 @@
 /* Display model records, as the display code in src/dol/av reads them. Offsets and widths are facts;
  * the names follow the GX state each field feeds. */
 
-/* One 0x20-byte texture layer of a model. */
 /* One 0x60-byte material, followed by its display lists. */
 typedef struct AvMaterial {
     /* 0x00 */ u32 flags;
     /* 0x04 */ GXStateColor material;
     /* 0x08 */ GXStateColor ambient;
     /* 0x0C */ GXStateColor specular;
-    /* 0x10 */ u8 unk_10;
+    /* 0x10 */ u8 unread_byte;
     /* 0x11 */ u8 alpha;
     /* 0x12 */ u8 textureCount;
     /* 0x13 */ u8 lists;
-    /* 0x14 */ u16 unk_14;
+    /* 0x14 */ u16 unread_halfword;
     /* 0x16 */ u16 textures[3];
     /* 0x1C */ u32 vertexAttributes;
     /* 0x20 */ u8 matrices[8];
     /* 0x28 */ u32 listSize[2];
     /* 0x30 */ Vec3 center;
-    /* 0x3C */ f32 unk_3C;
+    /* 0x3C */ f32 refractionScale;
     /* 0x40 */ u32 blend; /* bits 0-3 source, 4-7 destination factor */
     /* 0x44 */ u8 pad_44[4];
     /* 0x48 */ void *skinnedList[2];
@@ -59,8 +58,8 @@ typedef struct AvTevState {
     s32 indStage;
     s32 postMtx;
     s32 indMtx;
-    u32 unk_1C;
-    u32 unk_20;
+    u32 indTexMtxId;
+    u32 cleared_word;
     u8 pad_24[8];
 } AvTevState;
 
@@ -74,7 +73,7 @@ typedef struct AvTevInput {
     s16 alphaMode;
 } AvTevInput;
 
-/* Argument of the material callback (fn_80074A7C), which may append TEV stages. */
+/* Argument of the material callback (av_material_set_callback), which may append TEV stages. */
 typedef struct AvMaterialCall {
     u32 first;
     AvMaterial *material;
@@ -84,16 +83,16 @@ typedef struct AvMaterialCall {
 
 typedef void (*AvMaterialCallback)(AvMaterialCall *call);
 
-extern f32 lbl_8019F130[4]; /* RGB scale and alpha applied to every material */
+extern f32 av_material_ambient_color[4]; /* RGB scale and alpha applied to every material */
 
 /* State the material code keeps from one material to the next. */
 typedef struct AvMaterialState {
     /* 0x00 */ u8 first;
     /* 0x01 */ s8 textureCount;
     /* 0x02 */ u8 lighting;
-    /* 0x03 */ s8 unk_3;
-    /* 0x04 */ s8 unk_4;
-    /* 0x05 */ s8 unk_5;
+    /* 0x03 */ s8 unread_byte_03;
+    /* 0x04 */ s8 unread_byte_04;
+    /* 0x05 */ s8 unread_byte_05;
     /* 0x08 */ s32 multiplyStage;
     /* 0x0C */ s32 addStage;
     /* 0x10 */ GXStateColor specular;
@@ -106,7 +105,7 @@ typedef struct AvMaterialState {
     /* 0x3C */ s32 normalMatrixLoaded;
     /* 0x40 */ s32 sphereMatrixLoaded;
     /* 0x44 */ s32 highlightLoaded;
-    /* 0x48 */ s32 unk_48;
+    /* 0x48 */ s32 cleared_word;
     /* 0x4C */ s32 specularLoaded;
     /* 0x50 */ Vec3 eye;
 } AvMaterialState;

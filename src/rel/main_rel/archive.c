@@ -11,25 +11,25 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
 
-extern s32 lbl_1_bss_897A4;
-extern s32 lbl_1_bss_897A8;
-extern ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
-extern void *fn_1_D38A4(void *data, void *base);
-extern void *fn_1_D3884(void *name);
-extern s32 fn_1_12A350(char *name, u32 arg1);
-extern void *fn_1_12AC28(void *arg0, void **arg1, u32 *arg2);
+extern s32 archive_enabled;
+extern s32 archive_disc_fallback;
+extern ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap);
+extern void *mdlload_texture_list_from_memory(void *data, void *base);
+extern void *mdlload_texture_list(void *name);
+extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
+extern void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size);
 
-extern void fn_80006E10(const char *path);
-extern void fn_1_12A2D0(intptr_t value);
-extern void fn_1_12A2B8(u32);
-extern void fn_1_12AB38(void *arg0);
-extern void *fn_1_12AC00(void *arg0);
+extern void av_file_change_dir(const char *path);
+extern void ArchiveSetCurrent(intptr_t value);
+extern void archive_set_enabled(u32);
+extern void archive_change_dir(void *path);
+extern void *archive_load_tpl(void *path);
 
-/* fzgx:begin fn_1_12A290 */
-u32 lbl_1_data_40600 = 0xFFFFFFFF;
-u32 lbl_1_data_40604 = 0xFFFFFFFF;
-char lbl_1_data_40608[] = "archive.c";
-char lbl_1_data_40614[] = "ArchiveSetCurrent: id is not used.\n";
+/* fzgx:begin archive_get_data */
+u32 archive_saved_heap = 0xFFFFFFFF;
+u32 archive_unused_u32_minus_one = 0xFFFFFFFF;
+char archive_str_archive_c[] = "archive.c";
+char archive_str_set_current_id_unused[] = "ArchiveSetCurrent: id is not used.\n";
 char archiveFull[] = "ArchiveAllocARC: Work is full.\n";
 char compressedExtension[] = ".lz";
 char badFormat[] = "ArchiveAllocARC: Bad archive format.\n";
@@ -37,75 +37,75 @@ char missingFile[] = "ArchiveAllocARC: %s doesn't exist.\n";
 char headerError[] = "archive_read: Can't get .lz header.\n";
 char closeError[] = "archive_read: Can't close .lz file.\n";
 char readError[] = "archive_read: Can't read .arc file.\n";
-char lbl_1_data_40720[] = "ArchiveFreeARC: Current work is already freed.\n";
-char lbl_1_data_40750[] = "alloc_read : Can't open3.";
-char lbl_1_data_4076C[] = "archive_open_start_addr: Can't ARCOpen.";
+char archive_str_free_already_freed[] = "ArchiveFreeARC: Current work is already freed.\n";
+char archive_str_alloc_read_cant_open[] = "alloc_read : Can't open3.";
+char archive_str_open_cant_arcopen[] = "archive_open_start_addr: Can't ARCOpen.";
 
-uintptr_t lbl_1_bss_897A0 = 0;
-s32 lbl_1_bss_897A4 = 0;
-s32 lbl_1_bss_897A8 = 0;
-ArchiveTable lbl_1_bss_897AC;
-u8 lbl_1_bss_8B2C0[0x20];
+uintptr_t archive_current_id = 0;
+s32 archive_enabled = 0;
+s32 archive_disc_fallback = 0;
+ArchiveTable archive_table;
+u8 archive_lz_header[0x20];
 
-void *fn_1_12A290(s32 index) {
+void *archive_get_data(s32 index) {
     if (index == -1) {
         return 0;
     }
-    return lbl_1_bss_897AC.entries[index].data;
+    return archive_table.entries[index].data;
 }
-/* fzgx:end fn_1_12A290 */
+/* fzgx:end archive_get_data */
 
-/* fzgx:begin fn_1_12A2B8 */
-void fn_1_12A2B8(u32 value) {
-    lbl_1_bss_897A4 = value;
+/* fzgx:begin archive_set_enabled */
+void archive_set_enabled(u32 value) {
+    archive_enabled = value;
 }
-/* fzgx:end fn_1_12A2B8 */
+/* fzgx:end archive_set_enabled */
 
-/* fzgx:begin fn_1_12A2C4 */
-void fn_1_12A2C4(u32 value) {
-    lbl_1_bss_897A8 = value;
+/* fzgx:begin archive_set_disc_fallback */
+void archive_set_disc_fallback(u32 value) {
+    archive_disc_fallback = value;
 }
-/* fzgx:end fn_1_12A2C4 */
+/* fzgx:end archive_set_disc_fallback */
 
-/* fzgx:begin fn_1_12A2D0 */
+/* fzgx:begin ArchiveSetCurrent */
 
 // Store the selected entry when it is valid; otherwise report an invalid entry.
-void fn_1_12A2D0(intptr_t value) {
+void ArchiveSetCurrent(intptr_t value) {
     ArchiveEntry *entry;
 
-    entry = &lbl_1_bss_897AC.entries[value];
+    entry = &archive_table.entries[value];
     if (entry->active == 1) {
-        lbl_1_bss_897A0 = value;
+        archive_current_id = value;
     } else {
 
-        OSPanic(lbl_1_data_40608, 0x5d, lbl_1_data_40614);
+        OSPanic(archive_str_archive_c, 0x5d, archive_str_set_current_id_unused);
     }
 }
-/* fzgx:end fn_1_12A2D0 */
+/* fzgx:end ArchiveSetCurrent */
 
-/* fzgx:begin fn_1_12A32C */
-s32 fn_1_12A32C(void *arg0) {
-    return fn_1_12A350( (char *)(void *)(arg0), 0);
+/* fzgx:begin archive_load */
+s32 archive_load(void *path) {
+    return ArchiveAllocARC( (char *)(void *)(path), 0);
 }
-/* fzgx:end fn_1_12A32C */
+/* fzgx:end archive_load */
 
-/* fzgx:begin fn_1_12A350 */
+/* fzgx:begin ArchiveAllocARC */
 
-s32 fn_1_12A350(char *name, u32 arg1)
+s32 ArchiveAllocARC(char *name, u32 leave_gap)
 {
     int i;
-    ArchiveEntry *base = lbl_1_bss_897AC.entries;
+    ArchiveEntry *base = archive_table.entries;
     u8 buf[0x60];
 
     for (i = 0; i < 64; i++) {
         if (base[i].active == 0) {
-            lbl_1_bss_897A0 = i;
+            archive_current_id = i;
             goto found; /* skip panic when a free slot exists */
         }
     }
-    OSPanic(lbl_1_data_40608, 0x7f, archiveFull);
+    OSPanic(archive_str_archive_c, 0x7f, archiveFull);
 found:
-    if (fn_1_45730(name, buf) == 1) {
+    if (load_open(name, buf) == 1) {
         int len = strlen(name);
         u32 flag;
         if (len >= 3 && strncmp(&name[len - 3], compressedExtension, 3) == 0) {
@@ -113,193 +113,193 @@ found:
         } else {
             flag = 0;
         }
-        if (ARCInitHandle(fn_1_12A4B0(buf, flag, arg1),
-                        &lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle) == 0) {
-            OSPanic(lbl_1_data_40608, 0x94, badFormat);
+        if (ARCInitHandle(archive_read(buf, flag, leave_gap),
+                        &archive_table.entries[archive_current_id].handle) == 0) {
+            OSPanic(archive_str_archive_c, 0x94, badFormat);
         }
     } else {
-        OSPanic(lbl_1_data_40608, 0x97, missingFile);
+        OSPanic(archive_str_archive_c, 0x97, missingFile);
     }
     {
-        s32 slot = (s32)lbl_1_bss_897A0;
-        lbl_1_bss_897AC.entries[slot].active = 1;
+        s32 slot = (s32)archive_current_id;
+        archive_table.entries[slot].active = 1;
         return slot;
     }
 }
-/* fzgx:end fn_1_12A350 */
+/* fzgx:end ArchiveAllocARC */
 
-/* fzgx:begin fn_1_12A4B0 */
-ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
-    void *tmp2;
+/* fzgx:begin archive_read */
+ARCHeader *archive_read(void *file, s32 compressed, s32 leave_gap) {
+    void *kept_buffer;
     u32 size;
     void *hp;
     ArchiveEntry *e;
-    void *tmp;
+    void *new_buffer;
 
-    if (arg1 != 0) {
+    if (compressed != 0) {
         u32 aligned;
 
-        if (fn_1_458A0(arg0, lbl_1_bss_8B2C0, 0x20, 0) < 0) {
-            OSPanic(lbl_1_data_40608, 0xB9, headerError);
+        if (load_read(file, archive_lz_header, 0x20, 0) < 0) {
+            OSPanic(archive_str_archive_c, 0xB9, headerError);
         }
         /* The archive header stores two little-endian 32-bit words. */
-        hp = lbl_1_bss_8B2C0;
+        hp = archive_lz_header;
         (void)PPC_LWBRX(hp, 0);
         size = PPC_LWBRX(hp, 4);
         aligned = (size + 0x1F) & ~0x1F;
-        if (arg2 != 0) {
-            tmp = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC1);
-            tmp2 = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC2);
-            e = lbl_1_bss_897AC.entries;
-            e += lbl_1_bss_897A0;
-            e->data = tmp2;
-            fn_1_46B4(__OSCurrHeap, tmp, lbl_1_data_40608, 0xC3);
+        if (leave_gap != 0) {
+            new_buffer = alloc_from_heap(__OSCurrHeap, aligned, archive_str_archive_c, 0xC1);
+            kept_buffer = alloc_from_heap(__OSCurrHeap, aligned, archive_str_archive_c, 0xC2);
+            e = archive_table.entries;
+            e += archive_current_id;
+            e->data = kept_buffer;
+            alloc_free_to_heap(__OSCurrHeap, new_buffer, archive_str_archive_c, 0xC3);
         } else {
-            tmp = fn_1_45D0(__OSCurrHeap, aligned, lbl_1_data_40608, 0xC5);
-            e = lbl_1_bss_897AC.entries;
-            e += lbl_1_bss_897A0;
-            e->data = tmp;
+            new_buffer = alloc_from_heap(__OSCurrHeap, aligned, archive_str_archive_c, 0xC5);
+            e = archive_table.entries;
+            e += archive_current_id;
+            e->data = new_buffer;
         }
-        if (fn_1_45850(arg0) == 0) {
-            OSPanic(lbl_1_data_40608, 0xD2, closeError);
+        if (load_close(file) == 0) {
+            OSPanic(archive_str_archive_c, 0xD2, closeError);
             return 0;
         }
-        som_decode_image_async(arg0, lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data);
-        DCFlushRange(lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data, aligned);
+        som_decode_handle_async(file, archive_table.entries[archive_current_id].data);
+        DCFlushRange(archive_table.entries[archive_current_id].data, aligned);
     } else {
         u32 aligned;
 
-        aligned = ((u32)fn_1_45B2C(arg0) + 0x1F) & ~0x1F;
-        tmp = fn_1_45D0(__OSCurrHeap, (aligned + 0x1F) & ~0x1F, lbl_1_data_40608, 0xF2);
-        e = lbl_1_bss_897AC.entries;
-        e += lbl_1_bss_897A0;
-        e->data = tmp;
-        if (fn_1_458A0(arg0, e->data, aligned, 0) < 0) {
-            OSPanic(lbl_1_data_40608, 0xF5, readError);
+        aligned = ((u32)load_get_size(file) + 0x1F) & ~0x1F;
+        new_buffer = alloc_from_heap(__OSCurrHeap, (aligned + 0x1F) & ~0x1F, archive_str_archive_c, 0xF2);
+        e = archive_table.entries;
+        e += archive_current_id;
+        e->data = new_buffer;
+        if (load_read(file, e->data, aligned, 0) < 0) {
+            OSPanic(archive_str_archive_c, 0xF5, readError);
         }
-        fn_1_45850(arg0);
+        load_close(file);
     }
 
-    return lbl_1_bss_897AC.entries[lbl_1_bss_897A0].data;
+    return archive_table.entries[archive_current_id].data;
 }
-/* fzgx:end fn_1_12A4B0 */
+/* fzgx:end archive_read */
 
-/* fzgx:begin fn_1_12A6D8 */
-void *fn_1_12A6D8(void *arg0) {
+/* fzgx:begin archive_open_start_addr */
+void *archive_open_start_addr(void *path) {
     ARCFileInfo local;
-    if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &local) != 0) {
+    if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &local) != 0) {
         return ARCGetStartAddrInMem(&local);
     }
     return 0;
 }
-/* fzgx:end fn_1_12A6D8 */
+/* fzgx:end archive_open_start_addr */
 
-/* fzgx:begin fn_1_12A734 */
-void fn_1_12A734(s32 idx) {
-    if (lbl_1_bss_897AC.entries[idx].active == 1) {
-        fn_1_46B4(__OSCurrHeap, lbl_1_bss_897AC.entries[idx].data, lbl_1_data_40608, 0x145);
-        lbl_1_bss_897AC.entries[idx].active = 0;
+/* fzgx:begin ArchiveFreeARC */
+void ArchiveFreeARC(s32 idx) {
+    if (archive_table.entries[idx].active == 1) {
+        alloc_free_to_heap(__OSCurrHeap, archive_table.entries[idx].data, archive_str_archive_c, 0x145);
+        archive_table.entries[idx].active = 0;
     } else {
-        OSPanic(lbl_1_data_40608, 0x149, lbl_1_data_40720);
+        OSPanic(archive_str_archive_c, 0x149, archive_str_free_already_freed);
     }
 }
-/* fzgx:end fn_1_12A734 */
+/* fzgx:end ArchiveFreeARC */
 
-/* fzgx:begin fn_1_12A7C4 */
-s32 fn_1_12A7C4(const char *path, void *dst, u32 size) {
+/* fzgx:begin archive_copy_file */
+s32 archive_copy_file(const char *path, void *dst, u32 size) {
     void *result;
     ARCFileInfo work;
     u8 info[0x60];
 
-    if (lbl_1_bss_897A4 != 0) {
-        intptr_t count = lbl_1_bss_897A0;
-        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle, path, &work) != 0) {
+    if (archive_enabled != 0) {
+        intptr_t id = archive_current_id;
+        if (ARCOpen(&archive_table.entries[id].handle, path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
         if (result != 0) {
-            fn_80008BA8(dst, result, size);
+            mem_util_copy(dst, result, size);
         } else {
             return 0;
         }
     } else {
-        if (fn_1_45730(path, info) != 0) {
+        if (load_open(path, info) != 0) {
             s32 aligned;
-            aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            fn_1_458A0(info, dst, aligned, 0);
-            fn_1_45850(info);
+            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
+            load_read(info, dst, aligned, 0);
+            load_close(info);
         }
     }
 
     return 1;
 }
-/* fzgx:end fn_1_12A7C4 */
+/* fzgx:end archive_copy_file */
 
-/* fzgx:begin fn_1_12A8A4 */
-s32 fn_1_12A8A4(const char *path, void *arg1) {
+/* fzgx:begin alloc_read */
+s32 alloc_read(const char *path, void *out_data) {
     void *result;
     ARCFileInfo work;
     u8 info[0x60];
 
-    if (lbl_1_bss_897A4 != 0) {
-        intptr_t count = lbl_1_bss_897A0;
-        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle,
+    if (archive_enabled != 0) {
+        intptr_t id = archive_current_id;
+        if (ARCOpen(&archive_table.entries[id].handle,
                         (void *)path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
-        *(void **)arg1 = result;
-        if (*(void **)arg1 == 0) {
+        *(void **)out_data = result;
+        if (*(void **)out_data == 0) {
             return 0;
         }
     } else {
-        if (fn_1_45730((void *)path, info) != 0) {
+        if (load_open((void *)path, info) != 0) {
             s32 aligned;
-            aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            *(void **)arg1 = fn_1_45D0(__OSCurrHeap, aligned,
-                                       lbl_1_data_40608, 0x188);
-            fn_1_458A0(info, *(void **)arg1, aligned, 0);
-            fn_1_45850(info);
+            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
+            *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
+                                       archive_str_archive_c, 0x188);
+            load_read(info, *(void **)out_data, aligned, 0);
+            load_close(info);
         } else {
-            OSPanic(lbl_1_data_40608, 0x18C, lbl_1_data_40750);
+            OSPanic(archive_str_archive_c, 0x18C, archive_str_alloc_read_cant_open);
         }
     }
 
     return 1;
 }
-/* fzgx:end fn_1_12A8A4 */
+/* fzgx:end alloc_read */
 
-/* fzgx:begin fn_1_12A9BC */
-s32 fn_1_12A9BC(void *arg0, void *arg1) {
+/* fzgx:begin archive_try_alloc_read */
+s32 archive_try_alloc_read(void *path, void *out_data) {
     void *result;
     s32 ok = 1;
     ARCFileInfo work;
     u8 info[0x50];
 
-    if (lbl_1_bss_897A4 != 0) {
-        intptr_t count = lbl_1_bss_897A0;
-        if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle,
-                        arg0, &work) != 0) {
+    if (archive_enabled != 0) {
+        intptr_t id = archive_current_id;
+        if (ARCOpen(&archive_table.entries[id].handle,
+                        path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
         }
-        *(void **)arg1 = result;
-        if (*(void **)arg1 == 0) {
+        *(void **)out_data = result;
+        if (*(void **)out_data == 0) {
             ok = 0;
         }
     } else {
-        if (fn_1_45730(arg0, info) != 0) {
+        if (load_open(path, info) != 0) {
 {
     s32 aligned;
-            aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
-            *(void **)arg1 = fn_1_45D0(__OSCurrHeap, aligned,
-                                       lbl_1_data_40608, 0x1AC);
-            fn_1_458A0(info, *(void **)arg1, aligned, 0);
+            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
+            *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
+                                       archive_str_archive_c, 0x1AC);
+            load_read(info, *(void **)out_data, aligned, 0);
 }
-            fn_1_45850(info);
+            load_close(info);
         } else {
             ok = 0;
         }
@@ -307,152 +307,153 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
 
     return ok;
 }
-/* fzgx:end fn_1_12A9BC */
+/* fzgx:end archive_try_alloc_read */
 
-/* fzgx:begin fn_1_12AAC8 */
-u32 fn_1_12AAC8(void *arg0) {
-    ARCFileInfo local_8;
+/* fzgx:begin archive_get_file_size */
+u32 archive_get_file_size(void *path) {
+    ARCFileInfo file_info;
     ARCHandle *obj;
 
-    obj = &lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle;
-    if (ARCOpen(obj, arg0, &local_8) == 0) {
-        OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
+    obj = &archive_table.entries[archive_current_id].handle;
+    if (ARCOpen(obj, path, &file_info) == 0) {
+        OSPanic(archive_str_archive_c, 0x1BE, archive_str_open_cant_arcopen);
     }
-    return ARCGetLength(&local_8);
+    return ARCGetLength(&file_info);
 }
-/* fzgx:end fn_1_12AAC8 */
+/* fzgx:end archive_get_file_size */
 
-/* fzgx:begin fn_1_12AB38 */
-void fn_1_12AB38(void *arg0) {
-    if (lbl_1_bss_897A4 != 0) {
-        intptr_t index = lbl_1_bss_897A0;
-        ARCChangeDir(&lbl_1_bss_897AC.entries[index].handle, arg0);
-        if (lbl_1_bss_897A8 != 0) {
-            fn_80006E10(arg0);
+/* fzgx:begin archive_change_dir */
+void archive_change_dir(void *path) {
+    if (archive_enabled != 0) {
+        intptr_t index = archive_current_id;
+        ARCChangeDir(&archive_table.entries[index].handle, path);
+        if (archive_disc_fallback != 0) {
+            av_file_change_dir(path);
         }
     } else {
-        fn_80006E10(arg0);
+        av_file_change_dir(path);
     }
 }
-/* fzgx:end fn_1_12AB38 */
+/* fzgx:end archive_change_dir */
 
-/* fzgx:begin fn_1_12ABB4 */
-// Register the archive table only on its first use.
-void fn_1_12ABB4(void *archive) {
-    if (lbl_1_bss_897A4 == 0) {
-        fn_1_46B4(__OSCurrHeap, archive, lbl_1_data_40608, 0x1e0);
+/* fzgx:begin archive_free_file_data */
+// Free the data of a file; does nothing while an archive is current,
+// the data then lies inside the archive.
+void archive_free_file_data(void *file_data) {
+    if (archive_enabled == 0) {
+        alloc_free_to_heap(__OSCurrHeap, file_data, archive_str_archive_c, 0x1e0);
     }
 }
-/* fzgx:end fn_1_12ABB4 */
+/* fzgx:end archive_free_file_data */
 
-/* fzgx:begin fn_1_12AC00 */
-void *fn_1_12AC00(void *arg0) {
-    return fn_1_12AC28(arg0, 0, 0);
+/* fzgx:begin archive_load_tpl */
+void *archive_load_tpl(void *path) {
+    return archive_load_tpl_copy(path, 0, 0);
 }
-/* fzgx:end fn_1_12AC00 */
+/* fzgx:end archive_load_tpl */
 
-/* fzgx:begin fn_1_12AC28 */
-void *fn_1_12AC28(void *arg0, void **arg1, u32 *arg2) {
+/* fzgx:begin archive_load_tpl_copy */
+void *archive_load_tpl_copy(void *path, void **out_copy, u32 *out_size) {
     void *ret;
     void *lookup;
-    void *archive;
+    void *tpl_data;
     ARCFileInfo info1;
     ARCFileInfo info2;
 
-    if (lbl_1_bss_897A4 != 0) {
-        if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info1) != 0) {
+    if (archive_enabled != 0) {
+        if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &info1) != 0) {
             lookup = ARCGetStartAddrInMem(&info1);
         } else {
             lookup = 0;
         }
-        archive = lookup;
+        tpl_data = lookup;
         if (lookup != 0) {
-            if (arg1 != 0 && arg2 != 0) {
-                if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info2) == 0) {
-                    OSPanic(lbl_1_data_40608, 0x1be, lbl_1_data_4076C);
+            if (out_copy != 0 && out_size != 0) {
+                if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &info2) == 0) {
+                    OSPanic(archive_str_archive_c, 0x1be, archive_str_open_cant_arcopen);
                 }
-                *arg2 = ARCGetLength(&info2);
-                if (*arg2 != 0) {
-                    *arg1 = fn_1_4630(__OSCurrHeap, *arg2,
-                        lbl_1_data_40608, 0x1fc);
-                    fn_80008BA8(*arg1, lookup, *arg2);
-                    archive = *arg1;
+                *out_size = ARCGetLength(&info2);
+                if (*out_size != 0) {
+                    *out_copy = alloc_zeroed_from_heap(__OSCurrHeap, *out_size,
+                        archive_str_archive_c, 0x1fc);
+                    mem_util_copy(*out_copy, lookup, *out_size);
+                    tpl_data = *out_copy;
                 }
-                ret = fn_1_D38A4(archive, 0);
+                ret = mdlload_texture_list_from_memory(tpl_data, 0);
             } else {
-                ret = fn_1_D38A4(lookup, 0);
+                ret = mdlload_texture_list_from_memory(lookup, 0);
             }
-        } else if (lbl_1_bss_897A8 != 0) {
-            ret = fn_1_D3884(arg0);
+        } else if (archive_disc_fallback != 0) {
+            ret = mdlload_texture_list(path);
         } else {
             ret = 0;
         }
     } else {
-        ret = fn_1_D3884(arg0);
+        ret = mdlload_texture_list(path);
     }
     return ret;
 }
-/* fzgx:end fn_1_12AC28 */
+/* fzgx:end archive_load_tpl_copy */
 
-/* fzgx:begin fn_1_12ADA0 */
-void *fn_1_12ADA0(const char *path, void *texture) {
-    return fn_1_12ADC8(path, texture, 0, 0);
+/* fzgx:begin archive_load_gma */
+void *archive_load_gma(const char *path, void *texture) {
+    return archive_load_gma_copy(path, texture, 0, 0);
 }
-/* fzgx:end fn_1_12ADA0 */
+/* fzgx:end archive_load_gma */
 
-/* fzgx:begin fn_1_12ADC8 */
-void *fn_1_12ADC8(const char *path, void *texture, void **copy, u32 *size) {
-    ARCFileInfo loc_14;
-    ARCFileInfo loc_8;
-    void *v0;
-    void *v26;
+/* fzgx:begin archive_load_gma_copy */
+void *archive_load_gma_copy(const char *path, void *texture, void **copy, u32 *size) {
+    ARCFileInfo file_info;
+    ARCFileInfo length_info;
+    void *file_data;
+    void *model_data;
 
-    if (lbl_1_bss_897A4 != 0) {
-        if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_14) != 0) {
-            v0 = ARCGetStartAddrInMem(&loc_14);
+    if (archive_enabled != 0) {
+        if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &file_info) != 0) {
+            file_data = ARCGetStartAddrInMem(&file_info);
         } else {
-            v0 = 0;
+            file_data = 0;
         }
-        v26 = v0;
-        if (v0 != 0) {
+        model_data = file_data;
+        if (file_data != 0) {
             if ((copy != 0) && (size != 0)) {
-                if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, path, &loc_8) == 0) {
-                    OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
+                if (ARCOpen(&archive_table.entries[archive_current_id].handle, path, &length_info) == 0) {
+                    OSPanic(archive_str_archive_c, 0x1BE, archive_str_open_cant_arcopen);
                 }
-                *size = (u32)ARCGetLength(&loc_8);
+                *size = (u32)ARCGetLength(&length_info);
                 if (*size != 0) {
-                    *copy = fn_1_4630(__OSCurrHeap, *size, lbl_1_data_40608, 0x22A);
-                    fn_80008BA8(*copy, v0, *size);
-                    v26 = *copy;
+                    *copy = alloc_zeroed_from_heap(__OSCurrHeap, *size, archive_str_archive_c, 0x22A);
+                    mem_util_copy(*copy, file_data, *size);
+                    model_data = *copy;
                 }
-                return fn_1_D35B0(v26, 0, texture);
+                return mdlload_model_archive_from_memory(model_data, 0, texture);
             }
-            return fn_1_D35B0(v0, 0, texture);
+            return mdlload_model_archive_from_memory(file_data, 0, texture);
         }
-        if (lbl_1_bss_897A8 != 0) {
-            return fn_1_D358C(path, texture);
+        if (archive_disc_fallback != 0) {
+            return mdlload_model_archive(path, texture);
         }
         return 0;
     }
-    return fn_1_D358C(path, texture);
+    return mdlload_model_archive(path, texture);
 }
 
-/* fzgx:end fn_1_12ADC8 */
+/* fzgx:end archive_load_gma_copy */
 
-/* fzgx:begin fn_1_12AF50 */
-u32 fn_1_12AF50(u32 value) {
-    u32 old_value = lbl_1_data_40600;
-    lbl_1_data_40600 = value;
+/* fzgx:begin archive_set_saved_heap */
+u32 archive_set_saved_heap(u32 value) {
+    u32 old_value = archive_saved_heap;
+    archive_saved_heap = value;
     return old_value;
 }
-/* fzgx:end fn_1_12AF50 */
+/* fzgx:end archive_set_saved_heap */
 
-/* fzgx:begin fn_1_12AF64 */
-u32 fn_1_12AF64(void) {
+/* fzgx:begin archive_take_saved_heap */
+u32 archive_take_saved_heap(void) {
     u32 value;
 
-    value = lbl_1_data_40600;
-    lbl_1_data_40600 = -1;
+    value = archive_saved_heap;
+    archive_saved_heap = -1;
     return value;
 }
-/* fzgx:end fn_1_12AF64 */
+/* fzgx:end archive_take_saved_heap */

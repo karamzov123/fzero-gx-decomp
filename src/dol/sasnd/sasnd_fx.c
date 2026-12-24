@@ -12,7 +12,7 @@ extern void AXFXReverbStdCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBST
 extern u32 AXFXReverbHiInit(void *);
 extern void AXFXReverbHiCallback(void *, void *);
 extern s32 AXFXChorusInit(void *);
-extern void AXFXChorusCallback(void *arg0, void *arg1);
+extern void AXFXChorusCallback(void *bufferUpdate, void *chorus);
 extern void AXFXDelayInit(void *);
 extern void AXFXDelayCallback(void *, void *);
 #if VERSION == VERSION_PAL
@@ -20,28 +20,28 @@ extern s32 AXFXReverbHiInitDpl2(void *);
 extern s32 AXFXReverbHiShutdownDpl2(void *);
 extern void AXFXReverbHiCallbackDpl2(void *, void *);
 
-void fn_8006331C(u8 id, u8 index);
+void SndSetFx(u8 id, u8 index);
 #else
 
 /* The AXFX library's work areas come from the sound heap; 1.30 no longer checks that they fit. */
 static inline s32 AvailableHeap(void) {
-    if (lbl_801A6C80->unk_5B20 == -1) {
+    if (sndState->fxHeap == -1) {
         return OSCheckHeap(__OSCurrHeap);
     }
-    return OSCheckHeap(lbl_801A6C80->unk_5B20);
+    return OSCheckHeap(sndState->fxHeap);
 }
 
 static inline void FailAuxA(s32 required, s32 available) {
-    lbl_801A6C80->unk_470 = 255;
-    if (lbl_801A6C80->callback != NULL) {
-        lbl_801A6C80->callback(-1, required - available);
+    sndState->auxAFxType = 255;
+    if (sndState->errorCallback != NULL) {
+        sndState->errorCallback(-1, required - available);
     }
 }
 
 static inline void FailAuxB(s32 required, s32 available) {
-    lbl_801A6C80->unk_471 = 255;
-    if (lbl_801A6C80->callback != NULL) {
-        lbl_801A6C80->callback(-2, required - available);
+    sndState->auxBFxType = 255;
+    if (sndState->errorCallback != NULL) {
+        sndState->errorCallback(-2, required - available);
     }
 }
 #endif
@@ -100,22 +100,22 @@ static inline s32 DelaySize(u32 *param) {
 #endif
 
 static inline void ShutdownAuxA(void) {
-    switch (lbl_801A6C80->unk_470) {
+    switch (sndState->auxAFxType) {
     case 0:
-        AXFXReverbStdShutdown(&lbl_801939B4);
+        AXFXReverbStdShutdown(&snd_aux_a_reverb_std);
         break;
     case 1:
-        AXFXReverbHiShutdown(&lbl_80193680);
+        AXFXReverbHiShutdown(&snd_aux_a_reverb_hi);
         break;
     case 2:
-        AXFXChorusShutdown(&lbl_80193404);
+        AXFXChorusShutdown(&snd_aux_a_chorus);
         break;
     case 3:
-        AXFXDelayShutdown(&lbl_80193308);
+        AXFXDelayShutdown(&snd_aux_a_delay);
         break;
 #if VERSION == VERSION_PAL
     case 4:
-        AXFXReverbHiShutdownDpl2(&lbl_801964A8);
+        AXFXReverbHiShutdownDpl2(&snd_aux_a_reverb_hi_dpl2);
         break;
 #endif
     }
@@ -123,18 +123,18 @@ static inline void ShutdownAuxA(void) {
 }
 
 static inline void ShutdownAuxB(void) {
-    switch (lbl_801A6C80->unk_471) {
+    switch (sndState->auxBFxType) {
     case 0:
-        AXFXReverbStdShutdown(&lbl_80193860);
+        AXFXReverbStdShutdown(&snd_aux_b_reverb_std);
         break;
     case 1:
-        AXFXReverbHiShutdown(&lbl_801934A0);
+        AXFXReverbHiShutdown(&snd_aux_b_reverb_hi);
         break;
     case 2:
-        AXFXChorusShutdown(&lbl_80193368);
+        AXFXChorusShutdown(&snd_aux_b_chorus);
         break;
     case 3:
-        AXFXDelayShutdown(&lbl_801932A8);
+        AXFXDelayShutdown(&snd_aux_b_delay);
         break;
     }
     AXRegisterAuxBCallback(NULL, NULL);
@@ -142,22 +142,22 @@ static inline void ShutdownAuxB(void) {
 
 #if VERSION == VERSION_PAL
 /* Handles event 0xA4: 0xA47 selects the effect bank, 0xA40 starts one of its effects. */
-void fn_80064F74(void) {
-    u8 value = (lbl_801A6C80->command >> 8) & 0x7F;
+void SndExecFxCommand(void) {
+    u8 value = (sndState->command >> 8) & 0x7F;
 
-    switch (lbl_801A6C80->command & 0xFF700000) {
+    switch (sndState->command & 0xFF700000) {
     case 0xA4000000:
-        fn_8006331C(lbl_801A6C80->unk_474, value);
+        SndSetFx(sndState->fxBankId, value);
         break;
     case 0xA4700000:
-        lbl_801A6C80->unk_474 = value;
+        sndState->fxBankId = value;
         break;
     }
 }
 #endif
 
 /* Starts effect `index` of bank `id` on the two aux sends; 127 stops them. */
-void fn_8006331C(u8 id, u8 index) {
+void SndSetFx(u8 id, u8 index) {
     u32 i;
     u32 found = 255;
     u32 *cursor;
@@ -174,7 +174,7 @@ void fn_8006331C(u8 id, u8 index) {
         if (index != 255) {
             if (index != 127) {
                 for (i = 0; i < 16; i++) {
-                    if (lbl_801A6C80->chan[i].unk_0 != 0xFFFFFFFF && id == lbl_801A6C80->chan[i].unk_E) {
+                    if (sndState->bankState[i].loadedId != 0xFFFFFFFF && id == sndState->bankState[i].fxBankId) {
                         found = i;
                         break;
                     }
@@ -182,10 +182,10 @@ void fn_8006331C(u8 id, u8 index) {
                 if (found == 255) {
                     return;
                 }
-                if (lbl_801A6C80->unk_472 == id && lbl_801A6C80->unk_473 == index) {
+                if (sndState->curFxBankId == id && sndState->curFxIndex == index) {
                     return;
                 }
-                bank = lbl_801A6C80->chan[found].bank;
+                bank = sndState->bankState[found].bank;
                 table = (u32 *)((u8 *)bank + bank->fxOffset);
                 cursor = table;
 #if VERSION == VERSION_PAL
@@ -199,128 +199,128 @@ void fn_8006331C(u8 id, u8 index) {
                 record = (u32 *)((u8 *)table + *cursor);
                 ShutdownAuxA();
                 ShutdownAuxB();
-                lbl_801A6C80->unk_470 = record[0] >> 24;
-                lbl_801A6C80->unk_471 = record[0] >> 16;
-                lbl_801A6C80->unk_472 = id;
-                lbl_801A6C80->unk_473 = index;
+                sndState->auxAFxType = record[0] >> 24;
+                sndState->auxBFxType = record[0] >> 16;
+                sndState->curFxBankId = id;
+                sndState->curFxIndex = index;
 
 #if VERSION == VERSION_PAL
-                switch (lbl_801A6C80->unk_470) {
+                switch (sndState->auxAFxType) {
                 case 0:
-                    SetReverbStd(&lbl_801939B4, record);
-                    AXFXReverbStdInit(&lbl_801939B4);
-                    AXRegisterAuxACallback(AXFXReverbStdCallback, &lbl_801939B4);
+                    SetReverbStd(&snd_aux_a_reverb_std, record);
+                    AXFXReverbStdInit(&snd_aux_a_reverb_std);
+                    AXRegisterAuxACallback(AXFXReverbStdCallback, &snd_aux_a_reverb_std);
                     offset = 20;
                     break;
                 case 1:
-                    SetReverbHi(&lbl_80193680, record);
-                    AXFXReverbHiInit(&lbl_80193680);
-                    AXRegisterAuxACallback(AXFXReverbHiCallback, &lbl_80193680);
+                    SetReverbHi(&snd_aux_a_reverb_hi, record);
+                    AXFXReverbHiInit(&snd_aux_a_reverb_hi);
+                    AXRegisterAuxACallback(AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
                     offset = 24;
                     break;
                 case 2:
-                    SetChorus(&lbl_80193404, record);
-                    AXFXChorusInit(&lbl_80193404);
-                    AXRegisterAuxACallback(AXFXChorusCallback, &lbl_80193404);
+                    SetChorus(&snd_aux_a_chorus, record);
+                    AXFXChorusInit(&snd_aux_a_chorus);
+                    AXRegisterAuxACallback(AXFXChorusCallback, &snd_aux_a_chorus);
                     offset = 12;
                     break;
                 case 3:
-                    SetDelay(&lbl_80193308, record);
-                    AXFXDelayInit(&lbl_80193308);
-                    AXRegisterAuxACallback(AXFXDelayCallback, &lbl_80193308);
+                    SetDelay(&snd_aux_a_delay, record);
+                    AXFXDelayInit(&snd_aux_a_delay);
+                    AXRegisterAuxACallback(AXFXDelayCallback, &snd_aux_a_delay);
                     offset = 36;
                     break;
                 case 4:
                     /* The four-channel reverb works in Dolby Pro Logic II mode only. */
-                    if (lbl_801A6C80->unk_463 == 3) {
-                        SetReverbHiDpl2(&lbl_801964A8, record);
-                        AXFXReverbHiInitDpl2(&lbl_801964A8);
-                        AXRegisterAuxACallback(AXFXReverbHiCallbackDpl2, &lbl_801964A8);
+                    if (sndState->outputMode == 3) {
+                        SetReverbHiDpl2(&snd_aux_a_reverb_hi_dpl2, record);
+                        AXFXReverbHiInitDpl2(&snd_aux_a_reverb_hi_dpl2);
+                        AXRegisterAuxACallback(AXFXReverbHiCallbackDpl2, &snd_aux_a_reverb_hi_dpl2);
                     } else {
-                        lbl_801A6C80->unk_470 = 255;
-                        lbl_801A6C80->unk_471 = 255;
-                        lbl_801A6C80->unk_472 = 255;
-                        lbl_801A6C80->unk_473 = 255;
+                        sndState->auxAFxType = 255;
+                        sndState->auxBFxType = 255;
+                        sndState->curFxBankId = 255;
+                        sndState->curFxIndex = 255;
                     }
                     offset = 20;
                     break;
                 }
-                switch (lbl_801A6C80->unk_471) {
+                switch (sndState->auxBFxType) {
                 case 0: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetReverbStd(&lbl_80193860, param);
-                    AXFXReverbStdInit(&lbl_80193860);
-                    AXRegisterAuxBCallback(AXFXReverbStdCallback, &lbl_80193860);
+                    SetReverbStd(&snd_aux_b_reverb_std, param);
+                    AXFXReverbStdInit(&snd_aux_b_reverb_std);
+                    AXRegisterAuxBCallback(AXFXReverbStdCallback, &snd_aux_b_reverb_std);
                     break;
                 }
                 case 1: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetReverbHi(&lbl_801934A0, param);
-                    AXFXReverbHiInit(&lbl_801934A0);
-                    AXRegisterAuxBCallback(AXFXReverbHiCallback, &lbl_801934A0);
+                    SetReverbHi(&snd_aux_b_reverb_hi, param);
+                    AXFXReverbHiInit(&snd_aux_b_reverb_hi);
+                    AXRegisterAuxBCallback(AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
                     break;
                 }
                 case 2: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetChorus(&lbl_80193368, param);
-                    AXFXChorusInit(&lbl_80193368);
-                    AXRegisterAuxBCallback(AXFXChorusCallback, &lbl_80193368);
+                    SetChorus(&snd_aux_b_chorus, param);
+                    AXFXChorusInit(&snd_aux_b_chorus);
+                    AXRegisterAuxBCallback(AXFXChorusCallback, &snd_aux_b_chorus);
                     break;
                 }
                 case 3: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetDelay(&lbl_801932A8, param);
-                    AXFXDelayInit(&lbl_801932A8);
-                    AXRegisterAuxBCallback(AXFXDelayCallback, &lbl_801932A8);
+                    SetDelay(&snd_aux_b_delay, param);
+                    AXFXDelayInit(&snd_aux_b_delay);
+                    AXRegisterAuxBCallback(AXFXDelayCallback, &snd_aux_b_delay);
                     break;
                 }
                 }
 #else
                 available = AvailableHeap();
-                switch (lbl_801A6C80->unk_470) {
+                switch (sndState->auxAFxType) {
                 case 0:
-                    SetReverbStd(&lbl_801939B4, record);
+                    SetReverbStd(&snd_aux_a_reverb_std, record);
                     required = record[2] * 384 + 52536;
                     if (required <= available) {
-                        AXFXReverbStdInit(&lbl_801939B4);
-                        AXRegisterAuxACallback(AXFXReverbStdCallback, &lbl_801939B4);
+                        AXFXReverbStdInit(&snd_aux_a_reverb_std);
+                        AXRegisterAuxACallback(AXFXReverbStdCallback, &snd_aux_a_reverb_std);
                     } else {
                         FailAuxA(required, available);
                     }
                     offset = 20;
                     break;
                 case 1:
-                    SetReverbHi(&lbl_80193680, record);
+                    SetReverbHi(&snd_aux_a_reverb_hi, record);
                     required = record[2] * 384 + 81328;
                     if (required <= available) {
-                        AXFXReverbHiInit(&lbl_80193680);
-                        AXRegisterAuxACallback(AXFXReverbHiCallback, &lbl_80193680);
+                        AXFXReverbHiInit(&snd_aux_a_reverb_hi);
+                        AXRegisterAuxACallback(AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
                     } else {
                         FailAuxA(required, available);
                     }
                     offset = 24;
                     break;
                 case 2:
-                    SetChorus(&lbl_80193404, record);
+                    SetChorus(&snd_aux_a_chorus, record);
                     required = 5760;
                     if (required <= available) {
-                        AXFXChorusInit(&lbl_80193404);
-                        AXRegisterAuxACallback(AXFXChorusCallback, &lbl_80193404);
+                        AXFXChorusInit(&snd_aux_a_chorus);
+                        AXRegisterAuxACallback(AXFXChorusCallback, &snd_aux_a_chorus);
                     } else {
                         FailAuxA(required, available);
                     }
                     offset = 12;
                     break;
                 case 3:
-                    SetDelay(&lbl_80193308, record);
+                    SetDelay(&snd_aux_a_delay, record);
                     required = DelaySize(record);
                     if (required <= available) {
-                        AXFXDelayInit(&lbl_80193308);
-                        AXRegisterAuxACallback(AXFXDelayCallback, &lbl_80193308);
+                        AXFXDelayInit(&snd_aux_a_delay);
+                        AXRegisterAuxACallback(AXFXDelayCallback, &snd_aux_a_delay);
                     } else {
                         FailAuxA(required, available);
                     }
@@ -328,15 +328,15 @@ void fn_8006331C(u8 id, u8 index) {
                     break;
                 }
                 available = AvailableHeap();
-                switch (lbl_801A6C80->unk_471) {
+                switch (sndState->auxBFxType) {
                 case 0: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetReverbStd(&lbl_80193860, param);
+                    SetReverbStd(&snd_aux_b_reverb_std, param);
                     required = param[2] * 384 + 52536;
                     if (required <= available) {
-                        AXFXReverbStdInit(&lbl_80193860);
-                        AXRegisterAuxBCallback(AXFXReverbStdCallback, &lbl_80193860);
+                        AXFXReverbStdInit(&snd_aux_b_reverb_std);
+                        AXRegisterAuxBCallback(AXFXReverbStdCallback, &snd_aux_b_reverb_std);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -345,11 +345,11 @@ void fn_8006331C(u8 id, u8 index) {
                 case 1: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetReverbHi(&lbl_801934A0, param);
+                    SetReverbHi(&snd_aux_b_reverb_hi, param);
                     required = param[2] * 384 + 81328;
                     if (required <= available) {
-                        AXFXReverbHiInit(&lbl_801934A0);
-                        AXRegisterAuxBCallback(AXFXReverbHiCallback, &lbl_801934A0);
+                        AXFXReverbHiInit(&snd_aux_b_reverb_hi);
+                        AXRegisterAuxBCallback(AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -358,11 +358,11 @@ void fn_8006331C(u8 id, u8 index) {
                 case 2: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetChorus(&lbl_80193368, param);
+                    SetChorus(&snd_aux_b_chorus, param);
                     required = 5760;
                     if (required <= available) {
-                        AXFXChorusInit(&lbl_80193368);
-                        AXRegisterAuxBCallback(AXFXChorusCallback, &lbl_80193368);
+                        AXFXChorusInit(&snd_aux_b_chorus);
+                        AXRegisterAuxBCallback(AXFXChorusCallback, &snd_aux_b_chorus);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -371,11 +371,11 @@ void fn_8006331C(u8 id, u8 index) {
                 case 3: {
                     u32 *param = (u32 *)((u8 *)record + offset);
 
-                    SetDelay(&lbl_801932A8, param);
+                    SetDelay(&snd_aux_b_delay, param);
                     required = DelaySize(param);
                     if (required <= available) {
-                        AXFXDelayInit(&lbl_801932A8);
-                        AXRegisterAuxBCallback(AXFXDelayCallback, &lbl_801932A8);
+                        AXFXDelayInit(&snd_aux_b_delay);
+                        AXRegisterAuxBCallback(AXFXDelayCallback, &snd_aux_b_delay);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -386,10 +386,10 @@ void fn_8006331C(u8 id, u8 index) {
             } else {
                 ShutdownAuxA();
                 ShutdownAuxB();
-                lbl_801A6C80->unk_470 = 255;
-                lbl_801A6C80->unk_471 = 255;
-                lbl_801A6C80->unk_472 = 255;
-                lbl_801A6C80->unk_473 = 255;
+                sndState->auxAFxType = 255;
+                sndState->auxBFxType = 255;
+                sndState->curFxBankId = 255;
+                sndState->curFxIndex = 255;
             }
         }
     }

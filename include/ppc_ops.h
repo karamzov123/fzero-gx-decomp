@@ -30,8 +30,8 @@ static inline void ppc_dcbi_line(register void *line) {
 }
 
 /* The 64-bit time base read with the upper-word retry (mftbu, mftb, mftbu, cmpw, bne), the
- * SDK's OSGetTime inlined. Validated 2026-11-04: retail movie_module UTY_TmrGetTick
- * (`if (lbl_12_bss_1B778 == 1) return 0; return ppc_get_time_base();`, returning s64) is
+ * SDK's OSGetTime inlined. Validated 2026-11-04: retail movie_module UTY_GetTmr
+ * (`if (uty_tmr_unit == 1) return 0; return ppc_get_time_base();`, returning s64) is
  * reproduced byte for byte, hi in r3 and lo in r4. */
 static inline s64 ppc_get_time_base(void) {
     register u32 hi, lo, check;

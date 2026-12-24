@@ -39,8 +39,8 @@ SECTIONS
     GameChoice = 0x800030E3;
     __GXFifo = 0xCC008000;
     /* SDK absolute globals; configure.py generates their C constants. */
-    DAT_800030e2 = 0x800030E2;
-    DAT_cc003000 = 0xCC003000;
+    OSResetRebootFlag = 0x800030E2;
+    OSResetPIRegs = 0xCC003000;
     OS_CURRENT_FPU_CONTEXT = 0x800000D8;
     __OSCurrentThread = 0x800000E4;
     __OSDeviceCode = 0x800030E6;
@@ -69,14 +69,14 @@ SECTIONS
     OS_CURRENT_THREAD = 0x800000E4;
     OS_REBOOT_BOOL = 0x800030E2;
     OS_THREAD_QUEUE = 0x800000DC;
-    UNK_817FFFF8 = 0x817FFFF8;
-    UNK_817FFFFC = 0x817FFFFC;
+    OSRebootClearedWord = 0x817FFFF8;
+    OSRebootHotResetCode = 0x817FFFFC;
     __OSActiveThreadQueue = 0x800000DC;
     __OSTVMode = 0x800000CC;
     /* SDK absolute globals; configure.py generates their C constants. */
     GXFIFO = 0xCC008000;
     /* SDK absolute globals; configure.py generates their C constants. */
-    __gUnknown800030E3 = 0x800030E3;
+    PADGameChoice = 0x800030E3;
     /* Retail labels sharing a C function entry. */
     __OSDBJUMPEND = __OSSetExceptionHandler;
     /* SDK absolute globals; configure.py generates their C constants. */

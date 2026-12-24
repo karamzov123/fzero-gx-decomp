@@ -17,23 +17,23 @@ void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
     summary->count++;
 }
 
-/* --- rel/movie_module/SFD_ResetTimerSummary.c --- */
-struct fn_12_2FE30_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
+/* --- rel/movie_module/SFTMR_InitTsum.c --- */
+struct SfdTimerSummaryWords {
+    u32 total_hi;
+    u32 total_lo;
+    u32 minimum_hi;
+    u32 minimum_lo;
+    u32 maximum_hi;
+    u32 maximum_lo;
+    u32 count;
 };
 
-void SFD_ResetTimerSummary(struct fn_12_2FE30_Arg0 *arg0) {
-    arg0->unk_4 = 0;
-    arg0->unk_0 = 0;
-    arg0->unk_C = -1;
-    arg0->unk_8 = (0x80000000 - 1);
-    arg0->unk_14 = 0;
-    arg0->unk_10 = 0;
-    arg0->unk_18 = 0;
+void SFTMR_InitTsum(struct SfdTimerSummaryWords *summary) {
+    summary->total_lo = 0;
+    summary->total_hi = 0;
+    summary->minimum_lo = -1;
+    summary->minimum_hi = (0x80000000 - 1);
+    summary->maximum_lo = 0;
+    summary->maximum_hi = 0;
+    summary->count = 0;
 }

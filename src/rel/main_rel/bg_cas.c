@@ -13,47 +13,47 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern void fn_1_627C(s32);
-extern void fn_1_9A508(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_76BF8(void);
-extern void fn_1_72648(void);
-extern void bg_cas_init_state(Obj_1_bss_84428 *data);
-extern void bg_cas_set_flag_one(int *value);
-extern void fn_1_9AD54(void);
-extern void bg_cas_update_spline_obj(void);
+extern void camera_reset_viewport(s32);
+extern void background_init_common(void);
+extern void background_draw_common(void);
+extern void screen_effect_free_all(void);
+extern void screen_effect_free_heap(void);
+extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
+extern void bg_cas_start_coin_spawner(int *value);
+extern void background_update_common(void);
+extern void bg_cas_update_coins(void);
 
 #include "game/game_main.h"
 
-typedef struct SplineEntry {
+typedef struct BgCasDiceViews {
     u8 pad0[0x104];
-    u32 f104;
+    u32 scissor_left;
     u8 pad1[0xC];
-    u32 f114;
+    u32 scissor_top;
     u8 pad2[0xC];
-    u32 f124;
+    u32 scissor_width;
     u8 pad3[0xC];
-    u32 f134;
+    u32 scissor_height;
     u8 pad4[0xC];
-    u32 f144;
+    u32 divided_width;
     u8 pad5[0xC];
-    u32 f154;
+    u32 divided_height;
     u8 pad6[0xC];
-    f32 f164;
-} SplineEntry;
+    f32 view_size_divisor;
+} BgCasDiceViews;
 
-typedef struct SplineMain {
+typedef struct BgCasWork {
     u8 pad0[4];
-    u8 unk_4;
+    u8 dice_count;
     u8 pad5[0x163];
-    f32 unk_168;
-} SplineMain;
+    f32 view_size_divisor;
+} BgCasWork;
 
-void bg_cas_draw_spline_main(SplineMain *arg0);
+void bg_cas_init_dice_views(BgCasWork *work);
 
-Obj_1_bss_84428 lbl_1_bss_84428;
+BgCasCoinSpawner bg_cas_coin_spawner;
 
-CubeFace lbl_1_data_3EED0[6] = {
+CubeFace bg_cas_dice_faces[6] = {
     {{0, 1, 3, 2}, {1.0f, 0.0f, 0.0f}},
     {{0, 4, 5, 1}, {0.0f, 1.0f, 0.0f}},
     {{0, 2, 6, 4}, {0.0f, 0.0f, 1.0f}},
@@ -62,7 +62,7 @@ CubeFace lbl_1_data_3EED0[6] = {
     {{1, 5, 7, 3}, {0.0f, 0.0f, -1.0f}},
 };
 
-Vec3 lbl_1_data_3EF30[8] = {
+Vec3 bg_cas_dice_corners[8] = {
     {1.0f, 1.0f, 1.0f},
     {1.0f, 1.0f, -1.0f},
     {1.0f, -1.0f, 1.0f},
@@ -74,171 +74,171 @@ Vec3 lbl_1_data_3EF30[8] = {
 };
 
 #include "dol/boot_picture.h"
-extern u8 fn_1_76504(s32, void *, s32);
-extern void fn_1_7269C(u8, u8, void *);
-extern void fn_1_72768(u8, void *);
-extern void bg_cas_draw_views(void);
+extern u8 ScrefcSetMode(s32, void *, s32);
+extern void screen_effect_set_image(u8, u8, void *);
+extern void screen_effect_set_callback(u8, void *);
+extern void bg_cas_draw_dice(void);
 
-void bg_cas_setup_view(void) {
+void bg_cas_load(void) {
     u32 local[4] = {0, 0x028001E0, 0, 1};
-    Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
+    BackgroundWork *obj = current_background.work;
 
-    obj->unk_16C = (u8)fn_1_76504(35, local, 0);
-    fn_1_7269C((u8)obj->unk_16C, 0, lbl_801A63D0);
-    fn_1_72768((u8)obj->unk_16C, bg_cas_draw_views);
+    obj->effect_slot = (u8)ScrefcSetMode(35, local, 0);
+    screen_effect_set_image((u8)obj->effect_slot, 0, boot_picture_image_ptr);
+    screen_effect_set_callback((u8)obj->effect_slot, bg_cas_draw_dice);
 }
 
-extern void fn_1_76BF8(void);
-extern void fn_1_72648(void);
-extern void fn_1_9A508(void);
-extern void bg_cas_init_state(Obj_1_bss_84428 *data);
-extern void bg_cas_set_flag_one(int *value);
+extern void screen_effect_free_all(void);
+extern void screen_effect_free_heap(void);
+extern void background_init_common(void);
+extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
+extern void bg_cas_start_coin_spawner(int *value);
 
-// Reset spline state while preserving the active spline entry.
-void bg_cas_reset_splines(void) {
-    s32 spline_index;
-    Obj_1_data_2A7E0_At3C *obj;
+// Set up the stage again; the dice model is kept.
+void bg_cas_init(void) {
+    s32 view_count;
+    BackgroundWork *obj;
     u8 *status;
-    void *saved_entry;
+    void *dice_model;
 
-    spline_index = fn_1_58C4();
-    obj = lbl_1_data_2A7E0.unk_3C;
-    status = (u8 *)&obj->unk_4;
-    saved_entry = obj->unk_170;
-    fn_80008BEC(obj, 0, 0x174);
-    obj->unk_170 = saved_entry;
+    view_count = camera_get_view_count();
+    obj = current_background.work;
+    status = (u8 *)&obj->skeleton_lap_or_dice_count;
+    dice_model = obj->dice_model;
+    mem_util_set(obj, 0, 0x174);
+    obj->dice_model = dice_model;
 
-    if (obj->unk_170 != 0 && spline_index <= 1) {
-        bg_cas_draw_spline_main((SplineMain *)obj);
+    if (obj->dice_model != 0 && view_count <= 1) {
+        bg_cas_init_dice_views((BgCasWork *)obj);
     } else {
-        fn_1_76BF8();
-        fn_1_72648();
+        screen_effect_free_all();
+        screen_effect_free_heap();
         *status = 0;
     }
 
-    obj->unk_0 = -1;
-    fn_1_9A508();
-    bg_cas_init_state(&lbl_1_bss_84428);
-    bg_cas_set_flag_one((int *)&lbl_1_bss_84428);
+    obj->placed_object_index_or_cube_count = -1;
+    background_init_common();
+    bg_cas_init_coin_spawner(&bg_cas_coin_spawner);
+    bg_cas_start_coin_spawner((int *)&bg_cas_coin_spawner);
 
     if (*status == 0) {
-        fn_1_76BF8();
-        fn_1_72648();
+        screen_effect_free_all();
+        screen_effect_free_heap();
         *status = 0;
     }
 }
 
-// bg_cas_stub_a: empty in retail (single blr).
-void bg_cas_stub_a(void) {
+// Stage start: nothing to do.
+void bg_cas_start(void) {
 }
 
-void bg_cas_scene_enter(void) {
-    fn_1_9AD54();
-    bg_cas_update_spline_obj();
+void bg_cas_update(void) {
+    background_update_common();
+    bg_cas_update_coins();
 }
 
-void bg_cas_scene_update(void) {
-    fn_1_76BF8();
-    fn_1_72648();
+void bg_cas_exit(void) {
+    screen_effect_free_all();
+    screen_effect_free_heap();
 }
 
-void bg_cas_scene_exit(void) {
-    fn_1_9AD88();
+void bg_cas_draw(void) {
+    background_draw_common();
 }
 
-// bg_cas_stub_b: empty in retail (single blr).
-void bg_cas_stub_b(void) {
+// Stage table slot 6: nothing to do.
+void bg_cas_noop(void) {
 }
 
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
-void bg_cas_draw_spline_main(SplineMain *arg0) {
-    SplineEntry *v4;
-    u8 *v3;
-    f32 v1;
-    u32 v7;
-    u32 v5;
-    u32 v8;
-    u32 v6;
-    s32 v2;
-    SplineEntry *v0;
-    s16 v9;
-    s16 v10;
-    f32 v11;
-    f32 v12;
-    f32 v13;
-    f32 v14;
-    f32 v15;
-    f32 v16;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    int t0;
-    u32 t3;
-    u32 t4;
+void bg_cas_init_dice_views(BgCasWork *work) {
+    BgCasDiceViews *view;
+    u8 *mtx_ptr;
+    f32 unit;
+    u32 x;
+    u32 width;
+    u32 y;
+    u32 height;
+    s32 i;
+    BgCasDiceViews *views;
+    s16 center_x;
+    s16 center_y;
+    f32 x_ratio;
+    f32 y_f;
+    f32 left;
+    f32 top;
+    f32 ndc_height;
+    f32 ndc_width;
+    f32 fovy;
+    f32 aspect;
+    f32 near_z;
+    f32 far_z;
+    int view_count;
+    u32 scaled_width;
+    u32 scaled_height;
 
-    t0 = fn_1_58C4();
-    v0 = (SplineEntry *)((u8 *)arg0 + 4);
-    v1 = 1.0f;
-    arg0->unk_4 = 0;
-    arg0->unk_168 = v1;
-    v2 = 0;
-    v4 = v0;
-    v3 = (u8 *)v0;
-    while (v2 < t0) {
-        fn_1_5948(v2);
-        GXGetScissor(&v4->f104, &v4->f114, &v4->f124, &v4->f134);
-        t3 = (v4->f124 / v0->f164);
-        v4->f144 = t3;
-        t4 = (v4->f134 / v0->f164);
-        v4->f154 = t4;
-        v5 = v4->f124;
-        v6 = v4->f134;
-        v7 = v4->f104;
-        v8 = v4->f114;
-        v9 = (v7 + (v5 >> 1));
-        v10 = (v8 + (v6 >> 1));
-        v11 = ((f32)(s16)v7 / v9);
-        v12 = (s16)v8;
-        v13 = (v11 - v1);
-        v14 = ((v12 / v10) - v1);
-        get_perspective(&sp14, &sp10, &spC, &sp8);
-        v15 = ((((f32)(s16)(v8 + v6) / v10) - v1) - v14);
-        v16 = ((((f32)(s16)(v7 + v5) / v9) - v1) - v13);
-        C_MTXLightPerspective((f32 *)(((0x44) + v3)), sp14, sp10, (v1 / v16), (-1.0f / v15), ((-v13) / v16), ((-v14) / v15));
-        fn_1_627C(v2);
-        v4 = (SplineEntry *)((u8 *)v4 + 4);
-        v3 += 0x30;
-        v2++;
+    view_count = camera_get_view_count();
+    views = (BgCasDiceViews *)((u8 *)work + 4);
+    unit = 1.0f;
+    work->dice_count = 0;
+    work->view_size_divisor = unit;
+    i = 0;
+    view = views;
+    mtx_ptr = (u8 *)views;
+    while (i < view_count) {
+        camera_setup_view(i);
+        GXGetScissor(&view->scissor_left, &view->scissor_top, &view->scissor_width, &view->scissor_height);
+        scaled_width = (view->scissor_width / views->view_size_divisor);
+        view->divided_width = scaled_width;
+        scaled_height = (view->scissor_height / views->view_size_divisor);
+        view->divided_height = scaled_height;
+        width = view->scissor_width;
+        height = view->scissor_height;
+        x = view->scissor_left;
+        y = view->scissor_top;
+        center_x = (x + (width >> 1));
+        center_y = (y + (height >> 1));
+        x_ratio = ((f32)(s16)x / center_x);
+        y_f = (s16)y;
+        left = (x_ratio - unit);
+        top = ((y_f / center_y) - unit);
+        get_perspective(&fovy, &aspect, &near_z, &far_z);
+        ndc_height = ((((f32)(s16)(y + height) / center_y) - unit) - top);
+        ndc_width = ((((f32)(s16)(x + width) / center_x) - unit) - left);
+        C_MTXLightPerspective((f32 *)(((0x44) + mtx_ptr)), fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
+        camera_reset_viewport(i);
+        view = (BgCasDiceViews *)((u8 *)view + 4);
+        mtx_ptr += 0x30;
+        i++;
     }
 }
 
 #include "game/vec3.h"
 
 typedef struct {
-    f32 value0, value4, value8;
-} Sig_fn_8006F900_Fn8006F900Data;
+    f32 x, y, z;
+} NdcPos;
 
 #include "mathutil_data.h"
-extern s16 fn_1_3F0C8(void);
-extern void fn_1_76BD0(u8, u8);
-extern void *fn_1_72714(u8, u8);
+extern s16 game_get_submode(void);
+extern void screen_effect_set_capture_disabled(u8, u8);
+extern void *screen_effect_get_tex_obj(u8, u8);
 extern f32 get_perspective_tan(void);
-extern void fn_1_55FF0(f32);
+extern void objput_set_alpha(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void fn_8006F900(Vec3 *, Sig_fn_8006F900_Fn8006F900Data *, f32);
-extern void lbl_8006DFD8(void *);
+extern void mathutil_mtxA_project_to_ndc(Vec3 *, NdcPos *, f32);
+extern void mathutil_mtxA_mult_left(void *);
 #include "mathutil_vec_distance_sq.h"
 
 typedef struct {
     u32 flags;
-    u32 mask;
-    u32 unk8;
-    Vec3 origin;
-    s16 rx, ry, rz;
+    u32 draw_area_mask;
+    u32 unused_word;
+    Vec3 pos;
+    s16 rot_x, rot_y, rot_z;
     s16 pad1e;
     Vec3 scale;
 } DrawRecord;
@@ -249,96 +249,96 @@ typedef struct {
     DrawRecord *records[16];
     f32 matrix[4][12];
     u8 pad104[0x64];
-    u32 image;
-} DrawList;
+    u32 effect_slot;
+} BgCasDiceList;
 
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 
-void bg_cas_draw_views(void) {
+void bg_cas_draw_dice(void) {
     s32 view;
     Vec3 vertices[4];
     f32 matrix[12];
     Vec3 pos;
-    Sig_fn_8006F900_Fn8006F900Data transformed;
+    NdcPos transformed;
     Vec3 center;
-    Obj_1_data_2A7E0_At3C *obj;
-    u8 selected;
+    BackgroundWork *obj;
+    u8 none_near;
     s32 count;
-    DrawList *list;
+    BgCasDiceList *list;
     s32 j;
     DrawRecord *record;
-    DrawRecord *record_2;
-    s32 slot;
+    DrawRecord *draw_record;
+    s32 dice_index;
     u8 *indices;
     Vec3 *points;
     /* Unsigned address induction, with the retail signed loop comparison. */
     u32 i;
     s32 k;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    list = (DrawList *)((u8 *)obj + 4);
-    fn_1_5910();
+    obj = current_background.work;
+    list = (BgCasDiceList *)((u8 *)obj + 4);
+    camera_get_current_view();
     if (list->count == 0)
         return;
-    if (fn_1_3F0C8() == 45)
+    if (game_get_submode() == 45)
         return;
-    selected = 1;
-    count = fn_1_58C4();
+    none_near = 1;
+    count = camera_get_view_count();
     for (view = 0; view < count; view++) {
-        fn_1_5948(view);
-        lbl_8006DCA4();
-        fn_1_681C((u8)view, &pos);
-        for (slot = 0; slot < list->count; slot++) {
-            record = list->records[slot];
-            if ((record->mask == -1U || (record->mask & lbl_1_data_2A7E0.unk_50)) &&
-                (record->flags & lbl_1_data_2A7E0.unk_4C)) {
-                if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && test_sphere_in_frustum(&record->origin, 20.0f)) {
-                    selected = 0;
+        camera_setup_view(view);
+        mathutil_mtxA_from_mtxB();
+        camera_get_view_pos((u8)view, &pos);
+        for (dice_index = 0; dice_index < list->count; dice_index++) {
+            record = list->records[dice_index];
+            if ((record->draw_area_mask == -1U || (record->draw_area_mask & current_background.draw_area_mask)) &&
+                (record->flags & current_background.view_count_mask)) {
+                if (mathutil_vec_distance_sq(&pos, &record->pos) < 490000.0f && test_sphere_in_frustum(&record->pos, 20.0f)) {
+                    none_near = 0;
                     goto done; /* goto: leaves both loops at the first near object */
                 }
             }
         }
     }
 done:
-    fn_1_76BD0(obj->unk_16C, selected);
-    count = fn_1_58C4();
+    screen_effect_set_capture_disabled(obj->effect_slot, none_near);
+    count = camera_get_view_count();
     for (i = 0; (s32)i < count; i++) {
-        fn_1_5948(i);
+        camera_setup_view(i);
         for (j = 0; j < list->count; j++) {
-            record_2 = list->records[j];
-            if ((record_2->mask == -1U || (record_2->mask & lbl_1_data_2A7E0.unk_50)) &&
-                (record_2->flags & lbl_1_data_2A7E0.unk_4C)) {
-                lbl_8006DCA4();
-                lbl_8006E0A4(&record_2->origin);
-                mathutil_mtxA_rotate_z(record_2->rz);
-                mathutil_mtxA_rotate_y(record_2->ry);
-                mathutil_mtxA_rotate_x(record_2->rx);
+            draw_record = list->records[j];
+            if ((draw_record->draw_area_mask == -1U || (draw_record->draw_area_mask & current_background.draw_area_mask)) &&
+                (draw_record->flags & current_background.view_count_mask)) {
+                mathutil_mtxA_from_mtxB();
+                mathutil_mtxA_translate(&draw_record->pos);
+                mathutil_mtxA_rotate_z(draw_record->rot_z);
+                mathutil_mtxA_rotate_y(draw_record->rot_y);
+                mathutil_mtxA_rotate_x(draw_record->rot_x);
                 mathutil_mtxA_rotate_z(0x1c71);
                 mathutil_mtxA_rotate_y(0);
                 mathutil_mtxA_rotate_x(0x2000);
-                lbl_8006E14C((13.0f));
-                lbl_8006E13C(&record_2->scale);
-                fn_80072558();
-                fn_800724C8();
-                fn_80073778(fn_1_72714(list->image, 0), 0);
-                fn_80072864(2);
-                fn_800745A4(0, 0, 0, 30, 0, 125);
-                fn_800734A8(0, 0, 0, 255);
-                fn_80072EDC(0, 3);
-                fn_80073C6C(0);
-                fn_80073678(1);
-                fn_80074660(1);
-                fn_80073898(0);
-                fn_80074788(0);
-                fn_8007245C(512);
-                fn_80074918(1, 3, 0);
-                fn_800728A8(1, 4, 0, 0);
-                lbl_8006DAEC();
-                indices = (u8 *)lbl_1_data_3EED0;
-                points = lbl_1_data_3EF30;
+                mathutil_mtxA_scale_uniform((13.0f));
+                mathutil_mtxA_scale(&draw_record->scale);
+                gxutil_load_pos_nrm_mtxA();
+                gxutil_draw_noop();
+                gx_cache_load_tex_obj(screen_effect_get_tex_obj(list->effect_slot, 0), 0);
+                gx_cache_set_cull_mode(2);
+                gx_cache_set_tex_coord_gen2(0, 0, 0, 30, 0, 125);
+                gx_cache_set_tev_order(0, 0, 0, 255);
+                gx_cache_set_tev_op(0, 3);
+                gx_cache_set_tev_direct(0);
+                gx_cache_set_num_tev_stages(1);
+                gx_cache_set_num_tex_gens(1);
+                gx_cache_set_num_ind_stages(0);
+                gx_cache_set_num_chans(0);
+                gxutil_set_vtx_desc_direct(512);
+                gx_cache_set_z_mode(1, 3, 0);
+                gx_cache_set_blend_mode(1, 4, 0, 0);
+                mathutil_mtxA_push();
+                indices = (u8 *)bg_cas_dice_faces;
+                points = bg_cas_dice_corners;
                 for (k = 0; k < 6; k++) {
-                    lbl_8006DBE4();
+                    mathutil_mtxA_peek();
                     vertices[0] = points[indices[k * 16]];
                     vertices[1] = points[indices[k * 16 + 1]];
                     vertices[2] = points[indices[k * 16 + 2]];
@@ -346,244 +346,244 @@ done:
                     center.x = (vertices[0].x + vertices[2].x) / 2.0f;
                     center.y = (vertices[0].y + vertices[2].y) / 2.0f;
                     center.z = (vertices[0].z + vertices[2].z) / 2.0f;
-                    fn_8006F900(&center, &transformed, get_perspective_tan());
-                    lbl_8006DAEC();
-                    lbl_8006D7F4(50.0 * -transformed.value0,
-                                10.0 * -transformed.value4,
+                    mathutil_mtxA_project_to_ndc(&center, &transformed, get_perspective_tan());
+                    mathutil_mtxA_push();
+                    mathutil_mtxA_from_translate_xyz(50.0 * -transformed.x,
+                                10.0 * -transformed.y,
                                 (0.0f));
-                    lbl_8006DB74(matrix);
-                    lbl_8006DB30();
-                    lbl_8006DFD8(matrix);
-                    lbl_8006DFD8((list->matrix[i]));
-                    GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);
+                    mathutil_mtxA_to_mtx(matrix);
+                    mathutil_mtxA_pop();
+                    mathutil_mtxA_mult_left(matrix);
+                    mathutil_mtxA_mult_left((list->matrix[i]));
+                    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);
                     GXPosition3f32(vertices[2].x, vertices[2].y, vertices[2].z);
                     GXPosition3f32(vertices[3].x, vertices[3].y, vertices[3].z);
                 }
-                lbl_8006DC20();
-                if (obj->unk_170) {
-                    fn_80074918(1, 3, 1);
-                    lbl_8006DCA4();
-                    lbl_8006E0A4(&record_2->origin);
-                    mathutil_mtxA_rotate_z(record_2->rz);
-                    mathutil_mtxA_rotate_y(record_2->ry);
-                    mathutil_mtxA_rotate_x(record_2->rx);
-                    lbl_8006E13C(&record_2->scale);
-                    fn_80072558();
-                    fn_1_55FF0((0.5f));
-                    fn_1_556B8(obj->unk_170);
-                    fn_1_55FF0((1.0f));
+                mathutil_mtx_stack_drop();
+                if (obj->dice_model) {
+                    gx_cache_set_z_mode(1, 3, 1);
+                    mathutil_mtxA_from_mtxB();
+                    mathutil_mtxA_translate(&draw_record->pos);
+                    mathutil_mtxA_rotate_z(draw_record->rot_z);
+                    mathutil_mtxA_rotate_y(draw_record->rot_y);
+                    mathutil_mtxA_rotate_x(draw_record->rot_x);
+                    mathutil_mtxA_scale(&draw_record->scale);
+                    gxutil_load_pos_nrm_mtxA();
+                    objput_set_alpha((0.5f));
+                    objput_draw_model_immediate(obj->dice_model);
+                    objput_set_alpha((1.0f));
                 }
             }
         }
-        fn_1_627C(i);
+        camera_reset_viewport(i);
     }
 }
 
-Obj_1_bss_84428 *bg_cas_get_state(void) {
-    return &lbl_1_bss_84428;
+BgCasCoinSpawner *bg_cas_get_coin_spawner(void) {
+    return &bg_cas_coin_spawner;
 }
 
 typedef struct {
     f32 x, y, z;
 } SplineVec;
 
-void bg_cas_init_state(Obj_1_bss_84428 *data) {
+void bg_cas_init_coin_spawner(BgCasCoinSpawner *data) {
     SplineVec first = {0.0f, 20.0f, 0.0f};
     SplineVec second = {20.0f, 0.0f, 0.0f};
 
-    data->unk_0 = 0;
-    data->unk_4 = -1;
-    lbl_1_bss_84428.unk_6 = 3;
-    lbl_1_bss_84428.unk_8 = 20;
-    lbl_1_bss_84428.unk_A = 0;
-    lbl_1_bss_84428.unk_C = 30;
+    data->active = 0;
+    data->timer = -1;
+    bg_cas_coin_spawner.interval = 3;
+    bg_cas_coin_spawner.spawn_max = 20;
+    bg_cas_coin_spawner.coin_max = 0;
+    bg_cas_coin_spawner.unread_fixed_30 = 30;
 
-    fn_80008BA8(&lbl_1_bss_84428.unk_10, &first, 0xc);
-    fn_80008BA8(&lbl_1_bss_84428.unk_1C, &second, 0xc);
+    mem_util_copy(&bg_cas_coin_spawner.box_center, &first, 0xc);
+    mem_util_copy(&bg_cas_coin_spawner.box_size, &second, 0xc);
 }
 
-// Set the destination value to one.
-void bg_cas_set_flag_one(int *value) {
+// Start the coin spawner.
+void bg_cas_start_coin_spawner(int *value) {
     *value = 1;
 }
 
 typedef struct {
     u8 pad_0[0x8];
-    s16 unk_8;
+    s16 id;
     u8 pad_A[0xE];
-    f32 unk_18;
+    f32 restitution;
     u8 pad_1C[0x3C];
-    f32 unk_58;
+    f32 pos_y;
     u8 pad_5C[0x28];
-    f32 unk_84;
+    f32 radius;
     u8 pad_88[0x6C];
-    f32 unk_F4;
+    f32 scale_x;
     u8 pad_F8[0x5C];
-    u32 unk_154;
-} SplineObj;
+    u32 age;
+} BgCasCoin;
 
-extern u32 lbl_801A63C0;
+extern u32 game_rand_seed;
 
 
-extern s16 fn_1_E5430(s16);
-extern SplineObj *fn_1_E54A8(s16, s16);
-extern s32 fn_1_E5770(SplineObj *, u64);
-extern void fn_1_E5930(SplineObj *, u64);
-extern void fn_1_E594C(SplineObj *, u64);
-extern s16 fn_1_E5568(s16);
-extern void fn_1_DE180(SplineObj *, SplineVec *, f32);
+extern s16 phys_get_obj_count(s16);
+extern BgCasCoin *phys_get_obj(s16, s16);
+extern s32 phys_has_obj_flags(BgCasCoin *, u64);
+extern void phys_set_obj_flags(BgCasCoin *, u64);
+extern void phys_clear_obj_flags(BgCasCoin *, u64);
+extern s16 phys_count_remaining_objs(s16);
+extern void phys_bounce_obj(BgCasCoin *, SplineVec *, f32);
 /* retail evaluates the float argument before the object at both call sites */
 #ifdef __MWERKS__
-extern void fn_1_E57F4(f32, SplineObj *);
+extern void phys_set_obj_alpha(f32, BgCasCoin *);
 #else
-extern void fn_1_E57F4(void *base, f32 value);
-#define fn_1_E57F4(value, obj) (fn_1_E57F4)((obj), (value))
+extern void phys_set_obj_alpha(void *base, f32 value);
+#define phys_set_obj_alpha(value, obj) (phys_set_obj_alpha)((obj), (value))
 #endif
-extern void fn_1_E5988(SplineObj *, SplineVec *);
-extern void fn_1_E5A94(SplineObj *, SplineVec *);
-extern void fn_1_E57FC(SplineObj *, SplineVec *);
+extern void phys_set_obj_pos(BgCasCoin *, SplineVec *);
+extern void phys_set_obj_ang_vel(BgCasCoin *, SplineVec *);
+extern void phys_set_obj_vel(BgCasCoin *, SplineVec *);
 
 
-static inline f32 spline_clamp01(f32 x) {
+static inline f32 bg_cas_clamp01(f32 x) {
     return (x < 0.0f) ? 0.0f : ((x > 1.0f) ? 1.0f : x);
 }
 
 /* Fade pass: age every object and fade it out over its last 30 frames. */
-static inline void spline_fade_pass(void) {
-    s16 i2;
-    SplineObj *obj2;
+static inline void bg_cas_fade_coins(void) {
+    s16 coin_idx;
+    BgCasCoin *coin;
     s16 n;
     f32 limit;
     f32 rem;
     f32 t;
 
-    n = fn_1_E5430(4);
-    for (i2 = 0; i2 < n; i2++) {
-        obj2 = fn_1_E54A8(4, i2);
-        if (!fn_1_E5770(obj2, 3)) {
-            obj2->unk_154++;
+    n = phys_get_obj_count(4);
+    for (coin_idx = 0; coin_idx < n; coin_idx++) {
+        coin = phys_get_obj(4, coin_idx);
+        if (!phys_has_obj_flags(coin, 3)) {
+            coin->age++;
         }
-        limit = (obj2->unk_8 % 4 == 0) ? 240.0f : 120.0f;
-        if (obj2->unk_154 > limit) {
-            obj2->unk_154 = 0;
-            fn_1_E5930(obj2, 3);
+        limit = (coin->id % 4 == 0) ? 240.0f : 120.0f;
+        if (coin->age > limit) {
+            coin->age = 0;
+            phys_set_obj_flags(coin, 3);
         } else {
-            rem = limit - obj2->unk_154;
+            rem = limit - coin->age;
             if (rem < 30.0f) {
                 t = rem / 30.0f;
-                fn_1_E57F4(spline_clamp01(t), obj2);
+                phys_set_obj_alpha(bg_cas_clamp01(t), coin);
             }
         }
     }
 }
 
 /* Spawn scan over the n objects, starting at the running spawn count. */
-static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp) {
+static void bg_cas_set_coin_pos(BgCasCoin *coin, SplineVec *out, SplineVec *local_pos) {
     /* Unused preset table: retail keeps its initializer in the literal pool. */
-    Obj_1_bss_84428 presets[3] = {{1}, {1, 300, 5, 5, 200}, {1, 600, 3, 20, 500}};
+    BgCasCoinSpawner presets[3] = {{1}, {1, 300, 5, 5, 200}, {1, 600, 3, 20, 500}};
     f32 dx;
     f32 dy;
     f32 dz;
 
     /* position: box center offset by a random point of the box */
-    psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, tmp);
-    dx = lbl_1_bss_84428.unk_1C.x * (rand15() / 32767.0f);
-    dy = lbl_1_bss_84428.unk_1C.y * (rand15() / 32767.0f);
-    dz = lbl_1_bss_84428.unk_1C.z * (rand15() / 32767.0f);
-    tmp->x += dx;
-    tmp->y += dy;
-    tmp->z += dz;
-    psvec_add(&lbl_1_bss_84428.unk_10, tmp, out);
-    fn_1_E5988(obj3, out);
+    psvec_scale(&bg_cas_coin_spawner.box_size, -0.5f, local_pos);
+    dx = bg_cas_coin_spawner.box_size.x * (rand15() / 32767.0f);
+    dy = bg_cas_coin_spawner.box_size.y * (rand15() / 32767.0f);
+    dz = bg_cas_coin_spawner.box_size.z * (rand15() / 32767.0f);
+    local_pos->x += dx;
+    local_pos->y += dy;
+    local_pos->z += dz;
+    psvec_add(&bg_cas_coin_spawner.box_center, local_pos, out);
+    phys_set_obj_pos(coin, out);
 }
 
-static void spline_set_spawn_rot_scale(SplineObj *obj3, SplineVec *scale, SplineVec *rot) {
-    rot->x = 0.05235988f * (rand15() % 2 + 2);
-    rot->y = 0.05235988f * (rand15() % 2 + 2);
-    rot->z = 0.05235988f * (rand15() % 2 + 2);
-    fn_1_E5A94(obj3, rot);
+static void bg_cas_set_coin_vel(BgCasCoin *coin, SplineVec *vel, SplineVec *ang_vel) {
+    ang_vel->x = 0.05235988f * (rand15() % 2 + 2);
+    ang_vel->y = 0.05235988f * (rand15() % 2 + 2);
+    ang_vel->z = 0.05235988f * (rand15() % 2 + 2);
+    phys_set_obj_ang_vel(coin, ang_vel);
 
-    fn_80008BEC(scale, 0, sizeof(*scale));
-    scale->z = (rand15() % 180 + 30) / 216.0;
-    fn_1_E57FC(obj3, scale);
+    mem_util_set(vel, 0, sizeof(*vel));
+    vel->z = (rand15() % 180 + 30) / 216.0;
+    phys_set_obj_vel(coin, vel);
 }
 
-static inline void spline_spawn_loop(s16 n) {
-    s16 i3;
+static inline void bg_cas_spawn_coins(s16 n) {
+    s16 coin_index;
     s16 count;
-    SplineObj *obj3;
+    BgCasCoin *coin;
 
     count = 0;
-    for (i3 = count; i3 < n; i3++) {
-        obj3 = fn_1_E54A8(4, i3);
-        if (fn_1_E5770(obj3, 3) && count < lbl_1_bss_84428.unk_8 && fn_1_E5568(4) < lbl_1_bss_84428.unk_A) {
+    for (coin_index = count; coin_index < n; coin_index++) {
+        coin = phys_get_obj(4, coin_index);
+        if (phys_has_obj_flags(coin, 3) && count < bg_cas_coin_spawner.spawn_max && phys_count_remaining_objs(4) < bg_cas_coin_spawner.coin_max) {
             SplineVec out;
-            SplineVec tmp;
-            SplineVec scale;
-            SplineVec rot;
+            SplineVec coin_pos_offset;
+            SplineVec vel;
+            SplineVec ang_vel;
 
-            fn_1_E594C(obj3, 3);
-            fn_1_E594C(obj3, 0x8000);
-            fn_1_E57F4(1.0f, obj3);
-            obj3->unk_154 = 0;
-            spline_set_spawn_pos(obj3, &out, &tmp);
-            spline_set_spawn_rot_scale(obj3, &scale, &rot);
+            phys_clear_obj_flags(coin, 3);
+            phys_clear_obj_flags(coin, 0x8000);
+            phys_set_obj_alpha(1.0f, coin);
+            coin->age = 0;
+            bg_cas_set_coin_pos(coin, &out, &coin_pos_offset);
+            bg_cas_set_coin_vel(coin, &vel, &ang_vel);
             count++;
         }
     }
 }
 
-void bg_cas_update_spline_obj(void) {
-    SplineObj *obj1;
-    s16 i1;
+void bg_cas_update_coins(void) {
+    BgCasCoin *coin;
+    s16 coin_index;
     s16 n;
     f32 v;
     f32 base;
 
-    n = fn_1_E5430(4);
+    n = phys_get_obj_count(4);
     {
         SplineVec up = {0.0f, 1.0f, 0.0f};
 
         base = 0.0f;
-        for (i1 = 0; i1 < n; i1++) {
-            obj1 = fn_1_E54A8(4, i1);
-            if (fn_1_E5770(obj1, 0x20)) {
-                v = 0.99f * obj1->unk_84 * obj1->unk_F4;
-                if (obj1->unk_58 < base + v) {
-                    obj1->unk_58 = base + v;
-                    fn_1_DE180(obj1, &up, 0.05f * obj1->unk_18);
-                    fn_1_E5930(obj1, 0x40000000);
+        for (coin_index = 0; coin_index < n; coin_index++) {
+            coin = phys_get_obj(4, coin_index);
+            if (phys_has_obj_flags(coin, 0x20)) {
+                v = 0.99f * coin->radius * coin->scale_x;
+                if (coin->pos_y < base + v) {
+                    coin->pos_y = base + v;
+                    phys_bounce_obj(coin, &up, 0.05f * coin->restitution);
+                    phys_set_obj_flags(coin, 0x40000000);
                 }
             }
         }
     }
 
-    spline_fade_pass();
+    bg_cas_fade_coins();
 
-    if ((s32)lbl_1_bss_84428.unk_0 == 1) {
-        if (lbl_1_bss_84428.unk_4 != -1) {
-            lbl_1_bss_84428.unk_4 = (lbl_1_bss_84428.unk_4-- > 0) ? lbl_1_bss_84428.unk_4-- : 0;
+    if ((s32)bg_cas_coin_spawner.active == 1) {
+        if (bg_cas_coin_spawner.timer != -1) {
+            bg_cas_coin_spawner.timer = (bg_cas_coin_spawner.timer-- > 0) ? bg_cas_coin_spawner.timer-- : 0;
         }
-        if (lbl_1_bss_84428.unk_4 == 0) {
-            lbl_1_bss_84428.unk_0 = 0;
+        if (bg_cas_coin_spawner.timer == 0) {
+            bg_cas_coin_spawner.active = 0;
         }
 
-        n = fn_1_E5430(4);
-        if (lbl_801A66A0 % lbl_1_bss_84428.unk_6 == 0) {
-            spline_spawn_loop(n);
+        n = phys_get_obj_count(4);
+        if (game_frame_count % bg_cas_coin_spawner.interval == 0) {
+            bg_cas_spawn_coins(n);
         }
     }
 }
 
-int bg_cas_event_a(int flag, void **value) {
-    Obj_1_data_2A7E0_At3C *object = lbl_1_data_2A7E0.unk_3C;
+int bg_cas_register_model(int rule, void **value) {
+    BackgroundWork *object = current_background.work;
 
-    switch (flag) {
+    switch (rule) {
     case 0:
-        object->unk_170 = *value;
+        object->dice_model = *value;
         break;
     default:
         break;
@@ -593,17 +593,17 @@ int bg_cas_event_a(int flag, void **value) {
     return 1;
 }
 
-int bg_cas_event_b(int mode, CourseObject *value) {
-    Obj_1_data_2A7E0_At3C *entry = lbl_1_data_2A7E0.unk_3C;
+int bg_cas_register_entry(int rule, CourseObject *value) {
+    BackgroundWork *entry = current_background.work;
 
-    switch (mode) {
+    switch (rule) {
     case 0: {
-        CourseObject *cursor = lbl_1_bss_3BE0->objects;
-        entry->unk_0 = 0;
+        CourseObject *cursor = stcoli_data->objects;
+        entry->placed_object_index_or_cube_count = 0;
         while (cursor != value) {
-            u32 count = entry->unk_0;
+            u32 count = entry->placed_object_index_or_cube_count;
             cursor++;
-            entry->unk_0 = count + 1;
+            entry->placed_object_index_or_cube_count = count + 1;
         }
         value->flags |= 0x80000000;
         break;
