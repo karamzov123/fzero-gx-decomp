@@ -1103,6 +1103,8 @@ static const f32 sCrToG = -0.71414f;
 static const f32 sCbToG = -0.34414f;
 static const f32 sCbToB = 1.772f;
 
+/* Original assembly (this function and JpegDecConvTileRow444ToRGBA8): the color conversion is written in paired-single
+ * instructions, with quantized loads and stores that compiled C does not produce. */
 #ifdef __MWERKS__
 asm void JpegDecConvTileRow422ToRGBA8(register u8 *out, register u8 *y, register u8 *u, register u8 *v, register u8 *alpha) {
     nofralloc

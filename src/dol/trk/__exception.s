@@ -1,3 +1,5 @@
+# MetroTRK exception vectors (__exception.s): machine code placed at the fixed PowerPC vector offsets, entered by the
+# processor and left with rfi. It starts with the text "Metrowerks Target Resident Kernel". Assembled, not compiled.
 .include "macros.inc"
 .file "gTRKInterruptVectorTable.c"
 
