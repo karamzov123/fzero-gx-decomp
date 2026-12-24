@@ -53,7 +53,6 @@ extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
 extern u32 av_disp_calc_tex_size(void *list);
-extern uintptr_t av_load_get_texture_data(void *file, u32 index);
 extern void av_load_free_texture_list(void *value);
 extern void driver_draw(Driver *self, s32 enlarged);
 extern void driver_update(Driver *driver, CarBody *car);

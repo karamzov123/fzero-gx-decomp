@@ -1,3 +1,4 @@
+#include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -17,7 +18,7 @@ typedef struct {
     u32 frame;
     u32 wait;
     u32 flags;
-    void *script;
+    InterviewScript *script;
     u8 *cursor;
     u32 typed_len;
     u32 row;
@@ -31,11 +32,6 @@ typedef struct {
     u32 char_interval;
     u8 text[0xFC];
 } SubtitleState;
-
-typedef struct {
-    u8 pad_0[0x134];
-    u8 *text;
-} SubtitleScript;
 
 #include "game/mode.h"
 #include "rel/main_rel/memcard_api.h"
@@ -297,7 +293,7 @@ void subtitle_init(void) {
 #endif
 }
 
-void subtitle_start(SubtitleScript *src) {
+void subtitle_start(InterviewScript *src) {
     subtitle_clear();
     subtitle_state.script = src;
     subtitle_state.cursor = src->text;

@@ -48,17 +48,7 @@ typedef struct CarLod {
     u8 pad_A[0x2];
 } CarLod;
 
-typedef struct CarTex {
-    u32 flags;
-    u32 data_offset;
-    u16 width;
-    u16 height;
-    u16 max_lod;
-    u16 pad_e;
-} CarTex;
-
-struct AvTextureDataFile;  /* the loaded file behind an AvTextureList (avload.c) */
-
+#include "game/main_rel/car_fmi.h"
 #include "game/main_rel/parts.h"
 
 #include "game/main_rel/car_progress.h"
@@ -281,18 +271,9 @@ CHECK_SIZE(CarBody, 0x620);
 /* run on each machine as it is set up (CarCalc) */
 typedef void (*CarHook)(CarBody *car);
 
-/* a 0x14-byte record of a machine; the first 12 bytes are copied out as a vector */
-typedef struct CarJoint {
-    Vec3 pos;
-    u8 pad_C[0x8];
-} CarJoint;
-
 /* one machine (0x440 bytes) */
 typedef struct Car {
-    u8 pad_0[2];
-    s8 part_count;
-    u8 pad_3[0x205];
-    CarJoint joints[14];
+    CarFmi fmi;
     s16 index;
     u8 pad_322[0x2];
     s32 archive_id;

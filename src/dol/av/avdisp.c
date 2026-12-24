@@ -46,19 +46,7 @@ typedef struct AvSkinList {
     u32 flags;
 } AvSkinList;
 
-typedef struct AvTextureFileEntry {
-    u32 flags;
-    u32 imageOffset;
-    u16 width;
-    u16 height;
-    u16 maxLod;
-    u16 unused_half;
-} AvTextureFileEntry;
 
-typedef struct AvLoadedTextureList {
-    u32 count;
-    AvTextureFileEntry *entries;
-} AvLoadedTextureList;
 
 typedef struct AvTextureList AvTextureList;
 
@@ -305,7 +293,7 @@ u32 av_disp_calc_vtx_num(AvModelArchive *archive) {
     return total;
 }
 
-u32 av_disp_calc_tex_size(AvLoadedTextureList *list) {
+u32 av_disp_calc_tex_size(AvTextureList *list) {
     u32 i;
     u32 total = 0;
     u32 maxLod;

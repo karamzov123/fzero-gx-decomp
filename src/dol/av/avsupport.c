@@ -8,7 +8,7 @@
 DVDFileInfo av_support_dvd_file;
 
 
-extern void av_load_init_tex_obj(AvTexture *, void *, struct AvTextureList *);
+extern void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTextureList *textures);
 extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
 extern BOOL DVDClose(DVDFileInfo *file);
 
@@ -18,7 +18,7 @@ void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textu
     } else if (textures == NULL) {
         layer->object = NULL;
     } else {
-        av_load_init_tex_obj(layer, (u8 *)textures->entries + layer->index * 16, textures);
+        av_load_init_tex_obj(layer, &textures->entries[layer->index], textures);
     }
 }
 

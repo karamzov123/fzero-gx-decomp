@@ -19,7 +19,7 @@ void mwPlySetMallocFn(MwsMallocFn malloc_fn, MwsFreeFn free_fn, void *object);
 /* rel/movie_module/mwsfdfrm.c */
 void mwPlySetFrmSync(MwsPlayer *player, int sync);
 int mwPlyGetFrmSync(MwsPlayer *player);
-void mwPlyGetCurFrm(void *object, void *frame_output);
+void mwPlyGetCurFrm(void *object, void *frame_output); /* an MwsPlayer and an MwsFrame */
 void MWSFFRM_InitSfhInfTable(MwsPlayer *player);
 void mwPlyRelCurFrm(MwsPlayer *player);
 int mwPlyIsNextFrmReady(MwsPlayer *player);
@@ -76,6 +76,7 @@ int mwSfdGetOutVol(MwsPlayer *player);
 void mwSfdSetOutPan(MwsPlayer *player, int channel, int pan);
 int mwSfdGetOutPan(MwsPlayer *player, int channel);
 int mwPlyGetNumSkipEmptyB(MwsPlayer *player);
+void mwPlyGetPlyInf(MwsPlayer *player, MwsPlyInf *inf);
 void mwPlySetEmptyBpicSkip(MwsPlayer *player, int enabled);
 SJ *mwPlyGetInputSj(MwsPlayer *player);
 /* rel/movie_module/mwsfdsfx.c */

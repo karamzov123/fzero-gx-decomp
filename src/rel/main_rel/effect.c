@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/avline.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
@@ -99,11 +100,6 @@ typedef struct HboardTexture {
 /* effect_update_carstab_srip01 */
 
 /* effect_draw_carstab_srip01 */
-
-/* effect_draw_carstab_srip01 */
-typedef struct {
-    f32 m[12];
-} Mtx;
 
 /* effect_draw_carstab_srip01 */
 
@@ -1702,7 +1698,7 @@ void effect_update_carstab_srip01(EffectObject *effect) {
 #include "mathutil_lc.h"
 void effect_draw_carstab_srip01(EffectObject *effect) {
     AvModel *r;
-    Mtx pos;
+    Mtx34 pos;
     Vec3 dir;
     f32 x, y, z;
     f32 len;
@@ -2082,7 +2078,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
 #include "mathutil_lc.h"
 void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
     AvModel *r;
-    Mtx pos;
+    Mtx34 pos;
     Vec3 dir;
     f32 len;
 
@@ -5379,7 +5375,7 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
  AvModel *model;
  Vec3 pos;
  Vec3 view_pos;
- Mtx mtx;
+ Mtx34 mtx;
  f32 scale;
  f32 alpha;
  f32 ratio;

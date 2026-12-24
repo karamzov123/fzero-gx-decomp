@@ -8,6 +8,7 @@
    sorted text-packet indices (0x8B8); the vector at 0xD4 is scratch that many callers reuse. The ranges were
    recovered from eleven private views of the block, which agree (ColiState ends exactly where the race time
    begins). Hand-owned. */
+#include "game/coli_probe.h"
 #include "types.h"
 #include "game/vec3.h"
 
@@ -50,20 +51,6 @@ typedef struct ColiContact {
     Vec3 position;
     u32 *link;
 } ColiContact;
-
-typedef struct ColiProbe {
-    u8 pad_0[0x30];
-    Vec3 scale;
-    f32 capsule_flat_width;
-    f32 capsule_diameter;
-    Vec3 pos;
-    Vec3 forward;
-    Vec3 up;
-    f32 road_flat_width;
-    f32 hcylin;
-    Vec3 floor_pos;
-    u32 m_search;
-} ColiProbe;
 
 typedef struct ColiVolume {
     f32 mtx[3][4];

@@ -1416,8 +1416,8 @@ static void live_camera_override_next_shot(LiveCamera *camera) {
         camera->shot != 5 && camera->shot != -1) {
         obj = car_get_progress(camera->car_index);
         if (obj != 0) {
-            if (obj->m_search & 0x01000000) {
-                if ((obj->m_search & 1) && stage_get_course_id() != 35)
+            if (obj->road.m_search & 0x01000000) {
+                if ((obj->road.m_search & 1) && stage_get_course_id() != 35)
                     return;
                 if ((u16)effect_rand15() % 2)
                     camera->next_shot = 1;

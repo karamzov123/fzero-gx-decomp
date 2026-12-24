@@ -179,7 +179,7 @@ void *mdlload_texture_list_lz(void *name) {
     u32 size2;
     u32 size;
     void *compressed_data;
-    s32 *aligned;
+    AvTextureFile *aligned;
     void *data;
     struct AvTextureList *result;
 
@@ -194,7 +194,7 @@ void *mdlload_texture_list_lz(void *name) {
     size2 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
     data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "mdlload.c", 0x1d6);
-    aligned = (s32 *)(((uintptr_t)data + 0x3f) & ~(uintptr_t)0x1f);
+    aligned = (AvTextureFile *)(((uintptr_t)data + 0x3f) & ~(uintptr_t)0x1f);
     if (aligned == 0) {
         return 0;
     }
@@ -220,7 +220,7 @@ void *mdlload_texture_list_lz(void *name) {
 
 void *mdlload_texture_list_lz_unbuffered(void *name) {
     LoadHandle buffer;
-    s32 *aligned;
+    AvTextureFile *aligned;
     u32 size;
     struct AvTextureList *list;
     u32 first_header_word;
@@ -237,7 +237,7 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
     unpacked_size = PPC_LWBRX(som_lz_header, 4);
     size = OSRoundUp32B(unpacked_size);
     list = alloc_from_heap(__OSCurrHeap, (OSRoundUp32B(size) + 32), "mdlload.c", 470);
-    aligned = (s32 *)(((uintptr_t)list + 63) & ~(uintptr_t)31);
+    aligned = (AvTextureFile *)(((uintptr_t)list + 63) & ~(uintptr_t)31);
     if (aligned == NULL) {
         return 0;
     }

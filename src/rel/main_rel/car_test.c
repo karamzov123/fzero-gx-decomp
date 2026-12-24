@@ -194,7 +194,7 @@ static void disp_tex_info(struct AvTextureList *tex) {
     debug_text_printf("ntex      :%d\n", tex->count);
     for (i = 0; i < (u32)tex->count; i++) {
         debug_text_printf("tex[%2d] ", i);
-        debug_text_printf("%3dx%3d mip%d\n", ((CarTex *)tex->entries)[i].width, ((CarTex *)tex->entries)[i].height, ((CarTex *)tex->entries)[i].max_lod);
+        debug_text_printf("%3dx%3d mip%d\n", tex->entries[i].width, tex->entries[i].height, tex->entries[i].maxLod);
     }
 }
 
@@ -259,7 +259,7 @@ void car_test_draw_car(Car *car) {
             k = 0;
             for (; i < count; i++) {
                 if (((1 << i) & car_test_scene->disp_masks[car_test_scene->car]) && i != 0) {
-                    if ((s16)k > car->part_count - 1) {
+                    if ((s16)k > car->fmi.part_count - 1) {
                         break;
                     }
                     if (strstr(car->lods[car_test_scene->lod].info->entries[i].name, "pos_")

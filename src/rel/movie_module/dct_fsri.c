@@ -1,16 +1,6 @@
+#include "sofdec/mpv_context.h"
 #include "types.h"
 #include "sofdec/mpvidct_ppc.h"
-/* COMPILER VERSION NOTE (docs/CRI_COMPILER.md): built with GC/2.5, not the GC/2.0 of the other
- * CRI units. GC/2.0 does not hoist the load in DCT_FsriInitScanTbl's loop. */
-typedef struct DctFsriParams {
-    s8 scan_results[0x28];
-    s32 coded_block_pattern;
-    f32 *coefficients;
-    u32 **outputs;
-    u8 pad_34[0x14];
-    f32 *work;
-    u8 pad_4C[8];
-} DctFsriParams;
 
 #include "msl/string.h"
 const char *DCT_GetVersion(void);
@@ -134,7 +124,7 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
     f32 *tbl;
     f32 *coef;
     register f32 *kp;
-    u32 **outp;
+    DctFsriBlock **outp;
     f32 *work;
     register f32 *p;
     u32 *dst;
@@ -158,10 +148,10 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
 
     tbl = dct_fsri_idct_constants;
     kp = tbl;
-    work = ctx->work;
+    work = ctx->workspace;
     MPVIDCT_LOAD_CONSTANTS(kp, k1, k2, k3, k4, k5, k6);
     coef = ctx->coefficients;
-    outp = ctx->outputs;
+    outp = ctx->output_blocks;
     flag = ctx->scan_results;
     for (i = 0; i < 6; i++) {
         if (mask < 0) {
@@ -170,7 +160,7 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
                 s32 v;
                 u32 w;
                 u32 *out;
-                out = *outp;
+                out = (*outp)->packed;
                 if (dc < 0.0) {
                     v = (s16)(dc - 0.5f);
                 } else {
@@ -210,7 +200,7 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
                 out[1] = w;
                 out[0] = w;
             } else {
-                dst = *outp;
+                dst = (*outp)->packed;
                 p = coef - 2;
                 q = work - 2;
                 n = 4;

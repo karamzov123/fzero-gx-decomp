@@ -37,42 +37,9 @@ typedef struct PerfDrawState {
     u8 pad_8C[0x4];
 } PerfDrawState;
 
-typedef struct PerfEntry {
-    u8 id;
-    u8 pad[3];
-    u32 start;
-    u32 end;
-    u32 gpStart;
-    u32 gpEnd;
-    s32 split;
-    u32 firstStart;
-    u32 firstGpStart;
-    u32 cacheMissCycles[4];
-    u32 instructions[4];
-    u32 cpReq[2];
-    u32 tcReq[2];
-    u32 cpuRdReq[2];
-    u32 cpuWrReq[2];
-    u32 dspReq[2];
-    u32 ioReq[2];
-    u32 viReq[2];
-    u32 peReq[2];
-    u32 rfReq[2];
-    u32 fiReq[2];
-    u32 xfWaitIn[2];
-    u32 xfWaitOut[2];
-    u32 rasBusy[2];
-    u32 rasClocks[2];
-} PerfEntry;
 
 #include "dolphin/perf_event.h"
 
-typedef struct PerfFrame {
-    PerfEntry *records;
-    u32 count;
-    u32 ticks;
-    u32 cacheMissCycles;
-} PerfFrame;
 
 PerfLines perf_draw_grid_lines = {
     {0.0f, 0.0f, 0.0f}, 10.0f,
@@ -315,10 +282,10 @@ void DrawBWBar(PerfEntry *s) {
     }
 
     if (perf_draw_show_ipc) {
-        instructions = s->instructions[1] - s->instructions[0];
+        instructions = s->gpEndInstructions - s->gpStartInstructions;
         ipc = (f32)instructions / (f32)interval;
         ipcscale = ipc / 2.0f;
-        missCycles = s->cacheMissCycles[1] - s->cacheMissCycles[0];
+        missCycles = s->gpEndCacheMissCycles - s->gpStartCacheMissCycles;
         lastY = 7.0f + (140.0f + (7.0f + perf_draw_top_y));
         height = ipcscale * 50.0f;
         if (height > 1.0f) {
@@ -479,7 +446,7 @@ void PERFDumpScreen(void) {
 
     grid_data = (u8 *)&perf_draw_grid_lines;
     if (perf_draw_callback != 0) {
-        records = perf_frames[perf_current_frame].records;
+        records = perf_frames[perf_current_frame].entries;
         if ((s32)perf_draw_auto_scale != 0) {
             perf_draw_num_video_frames = perf_frames[perf_current_frame].ticks / (__OSCoreClock / 60) + 1;
         }
@@ -578,7 +545,7 @@ void PERFDumpScreen(void) {
                     y = (id + 1) * 7;
                     position(TicksToX(record->start), y, -1.0f);
                     position(TicksToX(record->end), y, -1.0f);
-                    delta = record->cacheMissCycles[3] - record->cacheMissCycles[2];
+                    delta = record->endCacheMissCycles - record->startCacheMissCycles;
                     if (delta != 0) {
                         e = delta + record->start;
                         x = TicksToX(e);
@@ -626,7 +593,7 @@ void PERFDumpScreen(void) {
                     y = (id + 1) * 7;
                     position(TicksToX(record->start), y, -1.0f);
                     position(TicksToX(record->end), y, -1.0f);
-                    delta = record->cacheMissCycles[3] - record->cacheMissCycles[2];
+                    delta = record->endCacheMissCycles - record->startCacheMissCycles;
                     if (delta != 0) {
                         e = delta + record->start;
                         x = TicksToX(e);

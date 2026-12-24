@@ -10,13 +10,6 @@
 #include "types.h"
 
 
-typedef struct AvTextureFileEntry {
-    u32 flags;
-    u32 imageOffset;
-    u16 width;
-    u16 height;
-    u16 maxLod;
-} AvTextureFileEntry;
 
 struct DVDFileInfo *(*av_load_get_handle_func)(void);
 s32 (*av_load_open_func)(const char *path, struct DVDFileInfo *file);
@@ -235,7 +228,7 @@ void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureLis
                 if (layers[j].flags & 0x200000) {
                     index = swap_texture(layers[j].index, swaps);
                     layers[j].object = (GXTexObj *)model->textureObjects + j;
-                    av_load_init_tex_obj(&layers[j], (AvTextureFileEntry *)textures->entries + index, textures);
+                    av_load_init_tex_obj(&layers[j], textures->entries + index, textures);
                 }
             }
         }
@@ -259,20 +252,14 @@ void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList
     }
 }
 
-struct AvTextureDataEntry { u32 imageOffset; u8 pad_4[0xC]; };
-struct AvTextureDataFile {
-    u8 pad_0[0x8];
-    struct AvTextureDataEntry entries[1];
-};
-
-uintptr_t av_load_get_texture_data(struct AvTextureDataFile *file, u32 index) {
+uintptr_t av_load_get_texture_data(AvTextureFile *file, u32 index) {
     return ((uintptr_t)file + file->entries[index].imageOffset);
 }
 
 struct AvTextureList *av_load_texture_list(const char *path) {
     s32 size;
     struct AvTextureList *list;
-    s32 *file;
+    AvTextureFile *file;
     struct DVDFileInfo *handle;
 
     handle = av_load_get_handle_func();
@@ -288,8 +275,8 @@ struct AvTextureList *av_load_texture_list(const char *path) {
     av_load_read_func(handle, file, size, 0);
     av_load_close_func(handle);
     av_load_after_close_func(handle);
-    list->count = *file;
-    list->entries = file + 1;
+    list->count = file->count;
+    list->entries = file->entries;
     list->file = file;
     list->flags = 0;
     return list;
@@ -298,27 +285,27 @@ struct AvTextureList *av_load_texture_list(const char *path) {
 struct AvTextureList *av_load_texture_list_from_aram(u32 address, u32 size) {
     u32 rounded = OSRoundUp32B(size);
     struct AvTextureList *list;
-    s32 *file;
+    AvTextureFile *file;
 
     list = av_load_alloc_func(rounded + 32);
     if (list == NULL) {
         av_load_panic("alloc: tex:<%s> not enough memory.", "from ARAM");
     }
-    file = (s32 *)(((uintptr_t)list + 63) & ~31);
+    file = (AvTextureFile *)(((uintptr_t)list + 63) & ~31);
     DCInvalidateRange(file, rounded);
     while (ARGetDMAStatus() != 0) {
     }
     ARStartDMA(1, (uintptr_t)file, address, size);
     while (ARGetDMAStatus() != 0) {
     }
-    list->count = *file;
-    list->entries = file + 1;
+    list->count = file->count;
+    list->entries = file->entries;
     list->file = file;
     list->flags = 0;
     return list;
 }
 
-struct AvTextureList *av_load_texture_list_from_memory(s32 *file, struct AvTextureList *list) {
+struct AvTextureList *av_load_texture_list_from_memory(AvTextureFile *file, struct AvTextureList *list) {
     s32 allocated = 0;
 
     if (list == NULL) {
@@ -328,8 +315,8 @@ struct AvTextureList *av_load_texture_list_from_memory(s32 *file, struct AvTextu
         }
         allocated = 1;
     }
-    list->count = *file;
-    list->entries = file + 1;
+    list->count = file->count;
+    list->entries = file->entries;
     list->file = file;
     if (!allocated) {
         list->flags = AV_TEXTURE_LIST_CALLER_STORAGE;

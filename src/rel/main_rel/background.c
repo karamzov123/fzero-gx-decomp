@@ -1,3 +1,4 @@
+#include "game/main_rel/background_name_rule.h"
 #include "rel/main_rel/bg_san_c_api.h"
 #include "rel/main_rel/bg_lig_api.h"
 #include "rel/main_rel/game_api.h"
@@ -55,12 +56,6 @@
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/camera_api.h"
-
-/* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
-typedef struct {
-    s32 type;
-    const char *name;
-} BackgroundNameRule;
 
 
 #include "game/main_rel/background_tables.h"
@@ -178,7 +173,6 @@ extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
 extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
-extern u8 * coli_get_state(void);
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
 extern s32 background_register_start_model(s32 rule_index, void **entry);
 extern void objput_draw_model_culled_mtxA(AvModelCullView *);
@@ -2632,7 +2626,7 @@ void background_init_start_grid(void) {
     }
 
     if (stcoli_data != 0) {
-        result = (ColiState *)coli_get_state();
+        result = coli_get_state();
         count = stcoli_data->segment_count;
         if (count > 0) {
             count--;

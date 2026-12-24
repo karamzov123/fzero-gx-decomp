@@ -104,7 +104,7 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);
 extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
-extern u8 * coli_get_state(void);
+extern ColiState *coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
 extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
@@ -1959,7 +1959,7 @@ void phys_place_objs_on_stage(void) {
     s16 n;
     PhysObj *obj;
     s16 j;
-    u8 *road_normal;
+    Vec3 *road_normal;
     PhysObj *list;
     s16 i;
     s16 *p;
@@ -1969,7 +1969,7 @@ void phys_place_objs_on_stage(void) {
     for (i = 0; i < 6; i++) {
         n = phys_get_obj_count(i);
         list = phys_get_obj(i, 0);
-        road_normal = coli_get_state() + 0x45c;
+        road_normal = &coli_get_state()->probes[0].up;
         obj = list;
         for (j = 0; j < n; ) {
             obj->home_sects[0] = obj->sects[0] = coli_find_nearest_sect(&obj->pos, &ftmp);
@@ -1977,9 +1977,9 @@ void phys_place_objs_on_stage(void) {
             obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
             if ((obj->flags & 0x10000ULL) != 0) {
                 coli_calc_road_frames(ftmp, obj->sects[0], 0);
-                mem_util_copy(&obj->normal, road_normal, 12);
+                mem_util_copy(&obj->normal, road_normal, sizeof(Vec3));
                 mathutil_vec_normalize_len(&obj->normal);
-                mem_util_copy(&obj->home_normal, &obj->normal, 12);
+                mem_util_copy(&obj->home_normal, &obj->normal, sizeof(Vec3));
             }
             j++;
             obj += 1;

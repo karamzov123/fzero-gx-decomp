@@ -23,13 +23,6 @@ typedef struct SfdHdrInf {
     u8 unused_tail[0x14];
 } SfdHdrInf;
 
-typedef struct MwsPlyInf {
-    int drop_frames;
-    int skip_decode;
-    int skip_display;
-    int skip_empty_b;
-    int buffer_pause_count;
-} MwsPlyInf;
 
 extern int SFD_GetPlyInf(SfdHandle *sfd, SfdPlyInf *inf);              /* SFD_GetPlyInf */
 extern int SFD_GetStreamInf(SfdHandle *sfd, SfdHdrInf *inf);              /* SFD_GetHdrInf */

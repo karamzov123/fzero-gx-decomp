@@ -2,6 +2,7 @@
 #define GAME_MAIN_REL_PARTS_H
 
 #include "types.h"
+#include "game/main_rel/car_fmi.h"
 
 /* Body, cockpit and booster indices. The loader skips -1 and uses one bit
  * per level of detail. Consecutive requests are 0x10 bytes apart. */
@@ -22,7 +23,7 @@ typedef struct CarPartLod {
 typedef struct CarPart {
     s16 index;
     u8 pad_2[0x1E];
-    u8 data[0x320];
+    CarFmi fmi;
     void *textures;
     CarPartLod *lods[6];
     u8 pad_35C[4];

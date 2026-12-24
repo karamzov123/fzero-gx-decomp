@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/coli_b_api.h"
 #include "minmax.h"
@@ -136,7 +137,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 
-ColiState *coli_get_state(void);
 s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT, ColiSweepPoly *poly, s32 count, u32 flags, f32 radius);
 s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f32 radius);
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
@@ -172,9 +172,6 @@ u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(void *pos, u32 mask);
 f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, Vec3f *end, struct LinesegClosest *closest);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
-f32 coli_get_road_width(CarProgress *self, f32 *out_ratio);
-void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
-void coli_get_road_point(CarProgress *obj, f32 x, void *out);
 int coli_find_sect_near_start(void *pos, f32 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
@@ -4813,13 +4810,13 @@ f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4
 /* fzgx:end coli_calc_lineseg_lineseg_distance_sq */
 
 /* fzgx:begin coli_get_road_width */
-f32 coli_get_road_width(CarProgress *self, f32 *out_ratio) {
+f32 coli_get_road_width(ColiProbe *self, f32 *out_ratio) {
     u32 flags = self->m_search;
     f32 ratio;
     f32 width;
 
     if ((flags & 0x01c00000) != 0) {
-        ratio = self->scale_y / self->scale_x;
+        ratio = self->scale.y / self->scale.x;
         if (ratio < 0.05) {
             ratio = 0.0f;
         }
@@ -4874,10 +4871,10 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
     f32 sign;
 
     if (0.0 == height_ratio) {
-        mathutil_mtxA_set_3x3(obj);
+        mathutil_mtxA_set_3x3(obj->mtx);
         mathutil_mtxA_set_translate(&obj->floor_pos);
     } else {
-        mathutil_mtxA_from_mtx(obj);
+        mathutil_mtxA_from_mtx(obj->mtx);
     }
     flags = obj->m_search;
     if (flags & 1) {
@@ -4932,12 +4929,12 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
 /* fzgx:end coli_calc_mtxA_on_road */
 
 /* fzgx:begin coli_get_road_point */
-void coli_get_road_point(CarProgress *obj, f32 x, void *out) {
+void coli_get_road_point(ColiProbe *obj, f32 x, Vec3 *out) {
     f32 ratio;
     f32 scale;
 
     scale = coli_get_road_width(obj, &ratio);
-    coli_calc_mtxA_on_road((void *)obj, 1, out, x, scale, ratio);
+    coli_calc_mtxA_on_road(obj, 1, out, x, scale, ratio);
 }
 /* fzgx:end coli_get_road_point */
 

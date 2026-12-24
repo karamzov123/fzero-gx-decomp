@@ -375,7 +375,7 @@ void parts_load_car(PartSelection *selection, CarPart *parts) {
             }
         }
         sprintf(fmi, "parts_%s.fmi", names[part]);
-        archive_copy_file(fmi, parts[kind].data, sizeof(parts[kind].data));
+        archive_copy_file(fmi, &parts[kind].fmi, sizeof(parts[kind].fmi));
     }
 }
 /* fzgx:end parts_load_car */

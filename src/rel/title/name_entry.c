@@ -755,10 +755,6 @@ void title_name_entry_main_task(void *context) {
 
 /* fzgx:begin title_name_entry_disp_main_task */
 /* Colors use a packed word at the font boundary and signed byte channels internally. */
-struct NameEntryColor {
-    s8 channels[4];
-};
-
 
 
 
@@ -896,11 +892,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.y = 110.0f;
         {
             u32 v = title_name_entry_work->up_arrow_timer;
-            struct NameEntryColor up_color = {0, 0, 0, 0};
-                        up_color.channels[0] = (v * 0x10) & 0xF0;
-            up_color.channels[1] = (v * 0x10) & 0xF0;
-            up_color.channels[2] = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&up_color;
+            packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
@@ -908,11 +900,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F02;
         {
             u32 v = title_name_entry_work->down_arrow_timer;
-            struct NameEntryColor down_color = {0, 0, 0, 0};
-                        down_color.channels[0] = (v * 0x10) & 0xF0;
-            down_color.channels[1] = (v * 0x10) & 0xF0;
-            down_color.channels[2] = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&down_color;
+            packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
@@ -924,11 +912,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.image = 0x8F04;
         {
             u32 v = title_name_entry_work->left_arrow_timer;
-            struct NameEntryColor left_color = {0, 0, 0, 0};
-                        left_color.channels[0] = (v * 0x10) & 0xF0;
-            left_color.channels[1] = (v * 0x10) & 0xF0;
-            left_color.channels[2] = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&left_color;
+            packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
@@ -936,11 +920,7 @@ void title_name_entry_disp_main_task(void *context) {
         packet.flags |= 0x80000;
         {
             u32 v = title_name_entry_work->right_arrow_timer;
-            struct NameEntryColor right_color = {0, 0, 0, 0};
-            right_color.channels[0] = (v * 0x10) & 0xF0;
-            right_color.channels[1] = (v * 0x10) & 0xF0;
-            right_color.channels[2] = (v * 0x10) & 0xF0;
-            *(u32 *)&packet.color_add = *(u32 *)&right_color;
+            packet.color_add = (GXColor){v * 0x10, v * 0x10, v * 0x10, 0};
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
