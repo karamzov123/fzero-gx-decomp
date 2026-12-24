@@ -231,7 +231,6 @@ struct CarGroundNormalOut {
 
 
 /* car_copy_time */
-typedef struct { u32 a, b, c; } V3;
 
 
 /* car_calc_mtxA_from_course_pos */
@@ -641,7 +640,7 @@ void car_calc_part_mtxs_prabbit(Car *object);
 void car_calc_part_mtxs_gtaxi(Car *object);
 void car_calc_part_mtxs_rrock(Car *object);
 void car_calc_part_mtxs_rainp(Car *car);
-void car_copy_time(V3 *dst, V3 *src, u32 a, u32 b);
+void car_copy_time(CarTime *dst, const CarTime *src, u32 a, u32 b);
 void car_clear_time(u32 *p, u32 val);
 void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z);
 void car_calc_mtxA_from_restart_pos(void *car);
@@ -5908,7 +5907,7 @@ void car_calc_part_mtxs_rainp(Car *car) {
 /* Original assembly (CodeWarrior asm function): copies three words. a and b are scratch
  * registers that every caller passes as 0 (retail car_update_progress loads r5/r6 = 0 before each call). */
 #ifdef __MWERKS__
-asm void car_copy_time(register V3 *dst, register V3 *src, register u32 a, register u32 b) {
+asm void car_copy_time(register CarTime *dst, register const CarTime *src, register u32 a, register u32 b) {
     nofralloc
     lwz a, 0(src)
     lwz b, 4(src)
@@ -5919,12 +5918,10 @@ asm void car_copy_time(register V3 *dst, register V3 *src, register u32 a, regis
     blr
 }
 #else
-void car_copy_time(V3 *dst, V3 *src, u32 a, u32 b) {
+void car_copy_time(CarTime *dst, const CarTime *src, u32 a, u32 b) {
     (void)a;
     (void)b;
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
+    *dst = *src;
 }
 #endif
 /* fzgx:end car_copy_time */
@@ -6835,18 +6832,18 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
                     }
                     car_calc_time_fields(&p->lap_times[0]);
                 }
-                car_copy_time((void *)&p->lap_times[8], (void *)&p->lap_times[7], 0, 0);
-                car_copy_time((void *)&p->lap_times[7], (void *)&p->lap_times[6], 0, 0);
-                car_copy_time((void *)&p->lap_times[6], (void *)&p->lap_times[5], 0, 0);
-                car_copy_time((void *)&p->lap_times[5], (void *)&p->lap_times[4], 0, 0);
-                car_copy_time((void *)&p->lap_times[4], (void *)&p->lap_times[3], 0, 0);
-                car_copy_time((void *)&p->lap_times[3], (void *)&p->lap_times[2], 0, 0);
-                car_copy_time((void *)&p->lap_times[2], (void *)&p->lap_times[1], 0, 0);
-                car_copy_time((void *)&p->lap_times[1], (void *)&p->lap_times[0], 0, 0);
+                car_copy_time(&p->lap_times[8], &p->lap_times[7], 0, 0);
+                car_copy_time(&p->lap_times[7], &p->lap_times[6], 0, 0);
+                car_copy_time(&p->lap_times[6], &p->lap_times[5], 0, 0);
+                car_copy_time(&p->lap_times[5], &p->lap_times[4], 0, 0);
+                car_copy_time(&p->lap_times[4], &p->lap_times[3], 0, 0);
+                car_copy_time(&p->lap_times[3], &p->lap_times[2], 0, 0);
+                car_copy_time(&p->lap_times[2], &p->lap_times[1], 0, 0);
+                car_copy_time(&p->lap_times[1], &p->lap_times[0], 0, 0);
                 if ((p->best_lap_time.frames == 0 && 0.0f == p->best_lap_time.frac) ||
                     p->lap_times[0].frames < p->best_lap_time.frames ||
                     (p->lap_times[0].frames == p->best_lap_time.frames && p->lap_times[0].frac < p->best_lap_time.frac)) {
-                    car_copy_time((void *)&p->best_lap_time, (void *)&p->lap_times[0], 0, 0);
+                    car_copy_time(&p->best_lap_time, &p->lap_times[0], 0, 0);
                     p->best_lap_index = p->lap > 0 ? p->lap - 1 : 0;
                 }
                 car_sum_times(&p->total_time, &p->total_time, &p->lap_times[0]);
