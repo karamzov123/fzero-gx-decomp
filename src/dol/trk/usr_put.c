@@ -1,12 +1,6 @@
 #include "types.h"
 
-typedef struct TRKBuffer {
-    u32 mutex;
-    BOOL isInUse;
-    u32 length;
-    u32 position;
-    u8 data[(0x800 + 0x80)];
-} TRKBuffer;
+#include "dol/trk/trk_buffer.h"
 
 extern TRKBuffer gTRKMsgBufs[3];
 extern u32 gTRKFramingState[6];

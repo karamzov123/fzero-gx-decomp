@@ -14,13 +14,7 @@ typedef enum TRKFileCommand {
     TRK_MSG_POSITION_FILE = 0xD4
 } TRKFileCommand;
 
-typedef struct MessageBuffer {
-    u32 mutex;
-    BOOL is_in_use;
-    u32 length;
-    u32 position;
-    u8 data[0x880];
-} MessageBuffer;
+#include "dol/trk/trk_buffer.h"
 
 struct RequestBuffer {
     u32 length;
@@ -78,26 +72,26 @@ enum {
 
 extern void OutputData(const u8 *data, u32 length);
 extern void MWTRACE(u32, ...);
-extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, MessageBuffer **buffer);
-extern MessageBuffer *TRKGetBuffer(MessageBufferID buffer_id);
+extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, TRKBuffer **buffer);
+extern TRKBuffer *TRKGetBuffer(MessageBufferID buffer_id);
 extern uintptr_t TRKReleaseBuffer(u32 handle);
 extern s32 TRKSetBufferPosition(void *handle, u32 position);
-extern DSError TRKAppendBuffer_ui8(MessageBuffer *buffer, const u8 *data, int count);
-extern DSError TRKReadBuffer_ui8(MessageBuffer *buffer, u8 *data, int count);
+extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
+extern DSError TRKReadBuffer_ui8(TRKBuffer *buffer, u8 *data, int count);
 extern s32 TRKMessageSend(void *handle);
 extern s32 TRKTestForPacket(void);
 extern void TRKProcessInput(u32);
 
-DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
+DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);
 
 u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *ioResult) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
-    MessageBuffer *message;
+    TRKBuffer *message;
     struct RequestBuffer request;
     s32 result;
-    void *buf;
+    TRKBuffer *buf;
 
     memset(&request, 0, 0x40);
     request.type = 0xd4;
@@ -116,8 +110,8 @@ u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *io
         if (!result) {
             buf = TRKGetBuffer(reply_id);
             if (buf) {
-                *ioResult = *(u32 *)((u8 *)buf + 0x20);
-                *position = *(u32 *)((u8 *)buf + 0x28);
+                *ioResult = *(u32 *)&buf->data[16];
+                *position = *(u32 *)&buf->data[24];
             }
         }
         TRKReleaseBuffer(reply_id);
@@ -129,10 +123,10 @@ u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *io
 s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
-    MessageBuffer *message;
+    TRKBuffer *message;
     struct CloseFileRequest buffer;
     s32 result;
-    void *buffer_ptr;
+    TRKBuffer *buffer_ptr;
 
     memset(&buffer, 0, 0x40);
     buffer.type = 0xd3;
@@ -149,7 +143,7 @@ s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
             buffer_ptr = TRKGetBuffer(reply_id);
         }
         if (!result) {
-            *ioResult = *(u32 *)((u8 *)buffer_ptr + 0x20);
+            *ioResult = *(u32 *)&buffer_ptr->data[16];
         }
         TRKReleaseBuffer(reply_id);
     }
@@ -160,10 +154,10 @@ s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
 u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *length) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
-    MessageBuffer *message;
+    TRKBuffer *message;
     struct Request request;
     s32 result;
-    void *buf;
+    TRKBuffer *buf;
 
     memset(&request, 0, 0x40);
     *status = 0;
@@ -183,18 +177,18 @@ u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *le
         if (!result) {
             buf = TRKGetBuffer(reply_id);
         }
-        *length = *(u32 *)((u8 *)buf + 0x20);
-        *status = *(u32 *)((u8 *)buf + 0x18);
+        *length = *(u32 *)&buf->data[16];
+        *status = *(u32 *)&buf->data[8];
         TRKReleaseBuffer(reply_id);
     }
     TRKReleaseBuffer(message_id);
     return result;
 }
 
-DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
+DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout) {
     s32 error;
-    MessageBuffer *reply;
+    TRKBuffer *reply;
     u32 polls;
     s32 attemptsLeft;
     u16 command;
@@ -257,10 +251,10 @@ DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_
                     BOOL read) {
     DSError error;
     MessageBufferID reply_id;
-    MessageBuffer *reply_buffer;
+    TRKBuffer *reply_buffer;
     u32 length;
     MessageBufferID request_id;
-    MessageBuffer *request_buffer;
+    TRKBuffer *request_buffer;
     u32 done;
     u8 reply_io_result;
     u32 reply_length;

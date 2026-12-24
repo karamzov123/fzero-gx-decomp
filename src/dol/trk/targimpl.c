@@ -46,13 +46,7 @@ typedef struct TRKEvent {
     MessageBufferID msgBufID;
 } TRKEvent;
 
-typedef struct TRKBuffer {
-    u32 mutex;
-    BOOL isInUse;
-    u32 length;
-    u32 position;
-    u8 data[0x880];
-} TRKBuffer;
+#include "dol/trk/trk_buffer.h"
 
 typedef struct StopInfo_PPC {
     u32 PC;

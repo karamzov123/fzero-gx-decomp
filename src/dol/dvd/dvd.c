@@ -248,7 +248,7 @@ void cbForStateError(u32 intType) {
 
     if (intType == 16) {
         block = executing;
-        *(s32 *)((u8 *)block + 12) = -1;
+        block->state = -1;
         stateTimeout();
     } else {
         __DVDPrintFatalMessage();

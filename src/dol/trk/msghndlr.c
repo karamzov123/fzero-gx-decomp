@@ -5,13 +5,7 @@
 
 typedef int DSError;
 
-typedef struct TRKBuffer {
-    u32 mutex;
-    BOOL isInUse;
-    u32 length;
-    u32 position;
-    u8 data[0x880];
-} TRKBuffer;
+#include "dol/trk/trk_buffer.h"
 
 typedef struct TRKReplyBuffer {
     u32 length;
@@ -116,8 +110,8 @@ s32 TRKDoStep(TRKBuffer *buffer) {
     struct { u8 a[64]; } ackReply;
     TRKSetBufferPosition(buffer, 0);
     option = buffer->data[8];
-    rangeStart = *(u32 *)((u8 *)buffer + 32);
-    rangeEnd = *(u32 *)((u8 *)buffer + 36);
+    rangeStart = *(u32 *)&buffer->data[16];
+    rangeEnd = *(u32 *)&buffer->data[20];
     switch (option) {
     case 0:
     case 16:
@@ -237,8 +231,8 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
 
     self = buffer;
     result = self->data[8];
-    first_register = *(u16 *)((u8 *)self + 0x1C);
-    last_register = *(u16 *)((u8 *)self + 0x20);
+    first_register = *(u16 *)&self->data[12];
+    last_register = *(u16 *)&self->data[16];
 
     TRKSetBufferPosition(self, 0);
 
@@ -327,7 +321,7 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
     TRKReplyBuffer rangeReply;
     TRKReplyBuffer errorReply;
     size_t access_length;
-    if (*(u16 *)((u8 *)buffer + 28) > *(u16 *)((u8 *)buffer + 32)) {
+    if (*(u16 *)&buffer->data[12] > *(u16 *)&buffer->data[16]) {
         memset(&rangeReply, 0, 64);
         rangeReply.flag = 128;
         rangeReply.length = 64;

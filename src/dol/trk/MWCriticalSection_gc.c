@@ -5,8 +5,6 @@
 /* --- dol/MWTRACE.c --- */
 void MWTRACE(u32 level, ...);
 
-/* --- dol/MWExitCriticalSection.c --- */
-/* --- dol/MWExitCriticalSection.c --- */
 struct MWCriticalSection {
     u32 interrupt_state;
 };
@@ -16,10 +14,8 @@ void MWExitCriticalSection(struct MWCriticalSection *cs) {
 }
 
 /* --- dol/MWEnterCriticalSection.c --- */
-void MWEnterCriticalSection(void *cs) {
-    u32 interrupt_state;
-    interrupt_state = OSDisableInterrupts();
-    *(u32 *)((u8 *)cs + 0) = interrupt_state;
+void MWEnterCriticalSection(struct MWCriticalSection *cs) {
+    cs->interrupt_state = OSDisableInterrupts();
 }
 
 /* --- dol/MWInitializeCriticalSection.c --- */
