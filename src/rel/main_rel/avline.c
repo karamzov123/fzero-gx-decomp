@@ -53,8 +53,8 @@ typedef struct {
 } AvLine;
 
 #include "mathutil_data.h"
+#include "dol/gx_state_cache.h"
 
-extern void gx_cache_set_line_width(u8, u32);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);

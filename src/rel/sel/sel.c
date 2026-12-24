@@ -56,6 +56,9 @@ extern volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 see above */
 extern s16 sels_use_normal_car_map;
 extern u8 sel_half_size_views[0x18];
 #include "game/sound_streams.h"
+#include "dol/avfile.h"
+#include "rel/main_rel/archive.h"
+#include "rel/main_rel/screen.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
@@ -677,7 +680,6 @@ RenderView sel_rob_views[4];
 extern void sels_clear_player_state(void *);
 extern void car_map_init_sel(s16 *, s16, void *, s16, s16);
 extern void sels_set_machine_records(void *);
-extern u16 screen_get_fb_width(void);
 extern void SelCarMapDisp(void);
 extern int memcard_get_game_card_serial(s64 *);
 extern void sels_clear_emb_projections(void);
@@ -743,7 +745,6 @@ extern void sels_exit_machine_config(void *, void *, void *, void *, void *, voi
 extern void sels_free_custom_car_models(MachineParts *parts);
 extern void SelMagCardCheckDisp(void);
 #include "game/scene_models.h"
-extern void archive_change_dir(void *);
 extern void *mdlload_texture_list(void *);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
@@ -776,14 +777,10 @@ extern void SelCardAllDisp(void);
 extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
-extern s32 archive_load(void *);
-extern void archive_set_enabled(u32);
 extern void car_load(void *, void *);
 extern void car_init_load_entry(s8, u8 *);
 extern void car_load_array(u8 *, u8 *, s8);
-extern void ArchiveSetCurrent(intptr_t);
 extern void sels_clear_car_models(void *);
-extern void ArchiveFreeARC(s32);
 extern void sound_stream_fade(u32 flags, s32 frames);
 extern int link_stub_zero_a(void);
 extern void link_stub_noop(void);
@@ -803,7 +800,6 @@ extern s32 car_map_move_cursor(s16, s16, s16, SelCarMapCellEntry *, s16, s16);
 extern void sels_start_rob_decide_motion(s16, s16, void *, void *, void *);
 extern void sound_play_car_select_se(s32);
 extern void * sels_get_rob_arc_path(s32, u32);
-extern void av_file_change_dir(const char *);
 extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void game_set_machine_record(u8, MachineRecord *);
 u32 sel_card_load_calc_arg;

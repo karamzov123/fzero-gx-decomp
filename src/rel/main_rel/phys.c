@@ -37,6 +37,9 @@
 #include "mathutil_sum_of_sq_2.h"
 #include "mathutil_dot_3.h"
 #include "mathutil_mtxA_get_translate_vec.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 
 typedef float f32;
@@ -145,16 +148,13 @@ extern BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
-extern f32 get_perspective_tan(void);
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void mathutil_mtx_mult(void *, void *, void *);
-extern f32 get_aspect_ratio(void);
 extern s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg);
 extern void background_setup_view(void);
 extern void phys_draw_obj(PhysObj *);
 extern void background_restore_ord_tbl(void);
 
-extern s8 screen_is_wide(void);
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
 extern void phys_move_obj_by_curves(PhysObj *obj);
 extern void phys_land_to_stand(PhysObj *obj, Vec3 *dir);
@@ -164,7 +164,6 @@ extern s32 phys_collide_car(CarBody *car, PhysObj *obj);
 extern s32 phys_collide_stage(PhysObj *obj);
 extern void phys_calc_objs(PhysObj *objs, s16 count);
 extern void debug_text_set_pos(s16, s16);
-extern void font_set_color(GXColor value);
 extern void phys_test_edit_params(u8 *obj, s16 count);
 extern void phys_test_calc_objs(PhysObj *objs, s16 count);
 extern u32 bg_common_marker_object_ids[2];

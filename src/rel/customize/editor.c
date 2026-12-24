@@ -30,6 +30,7 @@ typedef struct EditWindow {
 } EditWindow;
 
 #include "game/game_main.h"
+#include "rel/main_rel/screen.h"
 
 extern void (*toolkit_tool_funcs[18])(EmblemEditor *);
 extern u8 toolkit_get_tool(void);
@@ -46,7 +47,6 @@ extern void DCStoreRange(void *, u32);
 extern f32 mathutil_sin(s32);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 extern void sprite_load_pixels_callback(const FontDrawPacket *, FontVertex *);
-extern s8 screen_is_wide(void);
 extern void draw2d_begin(void);
 extern void draw2d_rect_fill(s16, s16, s16, s16, GXColor);
 extern void draw2d_end(void);

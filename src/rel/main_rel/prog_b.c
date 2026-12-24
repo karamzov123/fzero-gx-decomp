@@ -1,6 +1,8 @@
 #include "types.h"
 #include "game/driver.h"
 #include "dol/mathutil.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 /* The perspective of the 3D view. */
 typedef struct {
@@ -12,7 +14,6 @@ typedef struct {
     f32 invTan;
 } Perspective;
 
-extern s8 screen_is_wide(void);
 extern void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void gxutil_save_projection(void);
 extern void gxutil_restore_projection(void);

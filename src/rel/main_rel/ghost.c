@@ -34,6 +34,9 @@
 #include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
 #include "game/memcard_menu.h"
+#include "dol/avfile.h"
+#include "font_color.h"
+#include "rel/main_rel/archive.h"
 
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
@@ -258,7 +261,6 @@ extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
 void ghost_decode_file(void);
 void ghost_set_selected(s32 index);
 void ghost_read_selected(void);
-extern void ArchiveFreeARC(s32);
 extern void car_free(void *);
 extern void av_load_free_texture_list(void *);
 extern void *game_get_goal_record(u8, f32 *, u8 *);
@@ -266,15 +268,10 @@ void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 ghost_unpack_float(const u32 *value);
 extern MachineRecord *game_get_machine_records_ptr(void);
 void ghost_setup_playback(void);
-extern void av_file_change_dir(char *);
 extern void car_init_load_entry(s8, void *);
 extern void car_init_load_entry_p();
 extern void car_init_load_entry_e();
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
-extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
-extern void archive_set_enabled(u32 value);
-extern void ArchiveSetCurrent(intptr_t value);
-extern void archive_change_dir(void *path);
 extern void car_load_data(void *, void *, s32);
 extern void burner_free_car_burners(void *);
 extern int memcard_is_card_inserted(int index);
@@ -296,7 +293,6 @@ extern void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, 
 s32 ghost_is_selected(s32 index);
 void ghost_unset_selected(s32 index);
 void ghost_toggle_selected(s32 index);
-extern void font_set_color(GXColor value);
 s32 ghost_is_staff_ghost_beaten(s32 course);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);

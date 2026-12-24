@@ -28,6 +28,9 @@
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
 #include "game/rand.h"
+#include "dol/avfile.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
 
 
 /* A 2D sprite of the card pages: angle, scale and position. */
@@ -114,7 +117,6 @@ extern void scene_models_load(u32 index);
 extern void scene_models_free(u32 index);
 extern void load_cancel_all(void);
 extern void load_free_unlocked_slots(void);
-extern void font_set_color(GXColor value);
 extern void fade_stop(void);
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void font_begin_text_bounds(void);
@@ -128,10 +130,6 @@ extern void objput_set_add_color(f32, f32, f32, f32);
 extern OpMachine *car_get_body(u32);
 extern void burner_reset_car(void *);
 extern void sound_bgm_play(void *h, u8 track);
-extern f32 get_aspect_ratio(void);
-extern void set_perspective(f32, f32, f32, f32);
-extern void save_perspective(void);
-extern void restore_perspective(void);
 extern void debug_text_clear(void);
 extern void hud_hide_all(void);
 extern void hud_draw_energy_meter_for_operation(s32 car_index);
@@ -144,7 +142,6 @@ extern void replay_set_random_seed(u32);
 extern void CalcSingleLight(void *);
 extern void camera_reset_first_view(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void av_file_change_dir(const char *path);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void screen_fade_set_alpha(f32);
 extern void mathutil_quat_from_two_vecs(f32 *, OpVec *, OpVec *);

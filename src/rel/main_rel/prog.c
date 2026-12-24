@@ -42,11 +42,12 @@ extern void OSSetProgressiveMode(s32 mode);
 extern void GXCopyDisp(void* dest, u8 clear);
 extern void screen_fade_set_alpha(f32 value);
 extern void av_system_set_render_mode(s32 value);
-extern void gx_cache_set_disp_copy_src(u16 x, u16 y, u16 w, u16 h);
-extern void gx_cache_set_disp_copy_dst(u16 w, u16 h);
 extern void pad_update(void);
 #include "rel/main_rel/task_manager.h"
-extern void font_set_color(GXColor value);
+#include "dol/gx_state_cache.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -61,9 +62,6 @@ extern void draw2d_begin(void);
 extern void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
 extern void draw2d_end(void);
 
-extern f32 get_aspect_ratio(void);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 
 void prog_draw_question(void);
 s32 prog_step_question(void);

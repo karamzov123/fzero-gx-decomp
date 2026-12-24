@@ -41,15 +41,13 @@ extern GXColor render_clear_color;
 extern s32 render_clear_color_claimed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
+#include "dol/gx_state_cache.h"
 
 extern f32 mathutil_sin(s32);
 extern void mathutil_mtxA_to_quat(RenderQuat *);
 extern void mathutil_quat_slerp(RenderQuat *, RenderQuat *, RenderQuat *, f32);
 extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
-extern void gx_cache_set_line_width(u8, u32);
 extern void av_copy_memcpy_lc(void *, void *, u32);
 extern void av_copy_memset_lc(void *, int, u32);
 extern void av_copy_memcpy_words(void *, void *, u32);

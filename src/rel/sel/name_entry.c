@@ -56,6 +56,7 @@ typedef struct {
 
 #include "game/mode.h"
 #include "game/game_main.h"
+#include "font_color.h"
 
 
 #include "game/name_tables.h"
@@ -69,8 +70,6 @@ extern void SelS_DispSpriteBG(void);
 extern void SelS_DispPolygonBG(void *);
 extern void sels_disp_message_bar(const void *);
 extern void sels_disp_button_guide(u32 buttons);
-extern int SprToBuf(FontDrawPacket *);
-extern void font_set_color(GXColor value);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

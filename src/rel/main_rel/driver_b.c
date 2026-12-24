@@ -27,15 +27,12 @@ typedef struct Draw2d {
 } Draw2d;
 
 #include "mathutil_data.h"
-extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void gx_cache_set_projection(f32 matrix[4][4], s32 type);
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/perspective.h"
 extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 fractionalBits, f32 near, f32 far);
 extern void GXSetCurrentMtx(u32 value);
 extern void mathutil_mtxA_from_view_look_at_up(Vec *pos, Vec *up, Vec *at);
 extern void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
-extern void gx_cache_set_line_width(u8 value, s32 offset);
-extern void gx_cache_set_point_size(u8 value, s32 tex_offset);
 void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 Draw2d draw2d_state;

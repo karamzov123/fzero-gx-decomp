@@ -37,6 +37,8 @@ extern s16 game_get_submode();
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
+#include "dol/avfile.h"
+#include "dol/gx_state_cache.h"
 extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
@@ -68,7 +70,6 @@ extern s16 sels_get_stock_car(s16 car);
 extern s16 sels_get_car_chara_id(s16 car);
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
-extern void av_file_change_dir(const char *path);
 #include "game/story_progress.h"
 
 /* Loads the face texture and model of one car. */
@@ -782,9 +783,6 @@ extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
 extern void av_material_set_ambient_color(f32, f32, f32);
-extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
-extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void render_apply_clear_color(void);
 extern void av_disp_get_mtx_table(void);

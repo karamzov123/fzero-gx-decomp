@@ -13,6 +13,8 @@
 #include "psvec.h"
 #include "game/vec3.h"
 #include "version.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 
 
@@ -209,7 +211,6 @@ typedef struct {
 
 
 extern void *car_get_data(s8 index);
-extern s8 screen_is_wide(void);
 extern f32 camera_update_uphill_blend(void *camera);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
@@ -247,7 +248,6 @@ extern void camera_update_goal_moves(GoalMoveUpdateCamera *);
 extern u16 car_get_restart_timer(int index);
 extern void debug_text_set_pos_in_cells(int col, int row);
 extern void debug_text_puts(const char *text);
-extern f32 get_aspect_ratio(void);
 extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);

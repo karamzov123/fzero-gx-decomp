@@ -5,6 +5,7 @@
 #include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/reset.h"
+#include "rel/main_rel/screen.h"
 
 extern s32 memcard_is_writing(void);
 extern void LGExit(void);
@@ -19,10 +20,7 @@ extern void sound_system_shutdown(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
 extern u8 game_reset_saved_data[4];
 extern int OSGetResetSwitchState(void);
-extern int prog_is_question_open(void);
 extern int disc_error_is_in_poll_callback(void);
-extern int prog_is_question_restarting(void);
-extern void prog_restart_question(void);
 
 ResetState reset_state;
 

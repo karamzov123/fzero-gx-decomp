@@ -24,6 +24,8 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/selection_text.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 
 extern RenderView customize_render_views[4];
 typedef struct {
@@ -121,8 +123,6 @@ extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_use_mask(FontDrawPacket *);
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-extern u16 screen_get_xfb_height(void);
-extern s8 screen_is_wide(void);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -153,7 +153,6 @@ extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32 buttons);
 extern void sels_disp_message_bar_full(void *);
 extern char *parts_get_name(s16, char *, s16);
-extern f32 get_aspect_ratio(void);
 s32 customize_item_shop_view_callback(void);
 void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
 extern void customize_get_visible_range(s16 *, s16 *, int);

@@ -1,8 +1,8 @@
 #include "types.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
+#include "dol/gx_state_cache.h"
 
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 extern void render_fill_view(GXColor *color);
 
 GXColor render_clear_color = {0, 0, 0, 255};

@@ -53,6 +53,7 @@ typedef struct Line3 {
 } Line3;
 
 #include "game/game_main.h"
+#include "font_color.h"
 
 extern u32 timer_slot_elapsed_us(u32);
 extern void timer_slot_start(u32);
@@ -74,7 +75,6 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern GamePad pad_buttons[4];
 extern char *car_code_names[];
 
-extern void font_set_color(GXColor value);
 extern void car_print_tex_list(CarTexList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
 extern u32 av_disp_calc_tex_size(CarTexList *);

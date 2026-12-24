@@ -12,6 +12,7 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "lc_mtx.h"
 #include "mathutil_distance_2d.h"
 #include "rel/main_rel/globals.h"
+#include "dol/avfile.h"
 
 typedef struct EnemyFile EnemyFile;
 
@@ -227,7 +228,6 @@ extern s32 car_is_debug_enabled(void);
 extern u32 replay_pick_random_seed(void);
 extern void enemy_ctrl_update_scripted_mode(Machine *m);
 extern void enemy_ctrl_update_formation(Machine *car);
-extern void av_file_change_dir(const char *path);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
 extern size_t fread(void *dst, size_t size, size_t count, void *file);

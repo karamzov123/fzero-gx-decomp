@@ -51,6 +51,7 @@ typedef struct {
 
 
 #include "game/pad_state.h"
+#include "font_color.h"
 extern u32 av_system_flags;
 
 extern f32 mathutil_rsqrt(f32);
@@ -68,7 +69,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
-extern void font_set_color(GXColor);
 extern void objput_draw_model(void *value);
 extern void objput_set_cull_radius_scale(f32 scale);
 extern void objput_set_alpha(f32 alpha);

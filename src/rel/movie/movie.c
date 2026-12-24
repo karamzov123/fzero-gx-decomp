@@ -17,6 +17,9 @@
 #include "font.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
+#include "dol/gx_state_cache.h"
+#include "font_color.h"
+#include "rel/main_rel/screen.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -150,10 +153,8 @@ extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void rel_load_module(const char *, void *);
 extern void RelDest(void *);
-extern s8 screen_is_wide(void);
 extern u8 game_progress_is_subtitles_on(void);
 extern void game_progress_toggle_subtitles(void);
-extern void font_set_color(GXColor value);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
@@ -191,10 +192,7 @@ extern void screen_2d_setup_projection(void);
 extern void av_system_set_deflicker(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
 extern void GXSetTevColorS10(u32 id, GXColorS10 color);
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
-extern void gx_cache_set_tev_swap_mode_table(s32, s32, s32, s32, s32);
 extern void gxutil_set_vtx_attr_fmt(u32, s32, s32, s32, u8);
-extern void gx_cache_invalidate(void);
 
 void movie_mode_main(void);
 void movie_mode_draw(void);

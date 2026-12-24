@@ -37,9 +37,8 @@ extern ProfileRect profile_scissor_rect;
 extern s32 sels_stock_car_ratings[41][3];
 #include "game/game_main.h"
 #include "mathutil_data.h"
+#include "rel/main_rel/screen.h"
 
-extern s8 screen_is_wide(void);
-extern u16 screen_get_xfb_height(void);
 /* Old-style declaration: profile_draw_title_bar leaves out the image argument. r3 still holds the image there, and only
  * a call without the argument gives retail's register order. A host build passes the image. */
 extern u16 bitmap_get_image_height();

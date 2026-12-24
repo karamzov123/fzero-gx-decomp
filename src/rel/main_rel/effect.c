@@ -35,6 +35,8 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/perspective.h"
 
 #define EFFECT_MODEL(index) ((void *)effect_models->entries[index].model)
 
@@ -840,7 +842,6 @@ extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
 extern void ptclput_free(void);
 extern void ptclput_reset(void);
-extern f32 get_perspective_tan(void);
 extern void debug_text_puts(const char *);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
@@ -850,11 +851,6 @@ extern void mathutil_vec_to_pitch_yaw(void *, s16 *, s16 *);
 extern void mathutil_mtxA_to_yaw_pitch_roll(s16 *, s16 *, s16 *);
 extern void mathutil_mtx_slerp_rotation(f32, Vec3 *, Vec3 *, void *);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
-extern void gx_cache_set_ind_tex_order(s32, s32, s32);
-extern void gx_cache_set_ind_tex_mtx(int, void *, s8);
-extern void gx_cache_set_tev_indirect(s32, s32, s32, s32, s32, s32, s32, u8, u8, s32);
-extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
-extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
 extern f32 mathutil_sin(s32);
 extern void mathutil_sin_cos(s16,void *);
 #ifdef __MWERKS__

@@ -21,6 +21,7 @@
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 #include "game/motes.h"
+#include "dol/gx_state_cache.h"
 
 typedef MOTES(36) BgFirMotes;
 
@@ -269,7 +270,6 @@ typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
 #ifdef __MWERKS__
 extern s16 mathutil_atan2(f32, f32);
 #else

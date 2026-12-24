@@ -46,6 +46,9 @@ typedef struct PPScene {
 
 
 #include "game/pad.h"
+#include "font_color.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -113,7 +116,6 @@ typedef struct PPCardSerial {
 } PPCardSerial;
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
-extern void font_set_color(GXColor color);
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -183,7 +185,6 @@ extern u32 game_rand_seed;
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_num(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
-extern u16 screen_get_fb_width(void);
 extern u32 strtable_find(StringTable *, const char *);
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void ax_get_random_parts_and_car(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
@@ -209,7 +210,6 @@ typedef struct PPRect {
 extern void parts_get_info(s16, PPPartInfo *);
 extern char *parts_get_name(s16, char *, s16);
 extern s16 parts_get_kind(s16);
-extern u16 screen_get_xfb_height(void);
 
 
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
@@ -3447,11 +3447,7 @@ void pilotpoint_machine_get_init(void) {
 #include "game/rand.h"
 extern s32 memcard_is_card_inserted(s32);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
-extern void save_perspective(void);
-extern f32 get_aspect_ratio(void);
-extern void set_perspective(f32, f32, f32, f32);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void restore_perspective(void);
 extern s32 game_progress_get_tickets(void);
 extern void game_progress_set_tickets(s32);
 extern void objput_set_add_color(f32, f32, f32, f32);

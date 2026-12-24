@@ -33,6 +33,7 @@ extern s32 ranking_load_course(s32);
 extern void ranking_free(void);
 extern void result_ranking_exit(void);
 #include "game/game_main.h"
+#include "font_color.h"
 extern void font_begin_highlight_bounds(void);
 extern void sprite_draw_buffer(void);
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
@@ -44,7 +45,6 @@ extern void memcard_make_file_comment(int, void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
-extern void font_set_color(GXColor);
 extern void font_draw_highlight(GXColor color, f32 z, f32 ofs);
 extern void font_set_add_color(GXColor);
 

@@ -8,6 +8,7 @@
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "dol/gx_state_cache.h"
 
 /* Object put: queues model draws into the depth ordering table (ord_tbl.c) together with the render
  * state and light matrices that were current when they were queued. */
@@ -83,7 +84,6 @@ typedef struct {
 
 #include "game/scene_work.h"
 extern void av_disp_init(void);
-extern void gx_cache_invalidate(void);
 extern void av_material_set_tex_mtx(s32 index, void *mtx);
 extern void av_disp_draw_model_opaque(ObjPutObject *obj);
 extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);

@@ -6,10 +6,10 @@
 #include "rel/main_rel/bg_for.h"
 #include "game/vec3.h"
 #include "game/bg_for_camera.h"
+#include "rel/main_rel/perspective.h"
 
 
 
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
 
 FixCamera fix_camera_pose;

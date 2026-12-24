@@ -11,6 +11,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
+#include "font_color.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -505,9 +506,7 @@ extern u32 game_get_surviving_racer_count(void);
 extern s32 game_get_rival_car_index(void);
 extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32 value);
-extern void font_set_color(GXColor value);
 extern Sprite *sprite_alloc_object(void);
-extern int SprToBuf(FontDrawPacket *);
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern void sprite_set_cell_grid(s16, s16, s16, s16, s16, s16);
 extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);

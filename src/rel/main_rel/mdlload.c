@@ -29,6 +29,8 @@ typedef struct { u32 dummy[8]; } MdlTexObj;
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "mathutil_data.h"
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/perspective.h"
 extern u8 som_lz_header[32];
 
 extern f32 mathutil_sin(s32 angle);
@@ -36,9 +38,6 @@ extern f32 mathutil_sin(s32 angle);
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern void gx_cache_set_ind_tex_order(s32, s32, s32);
-extern void gx_cache_set_ind_tex_coord_scale(s32, s32, s32);
-extern void gx_cache_set_tev_ind_tile(s32, s32, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void camera_reset_viewport(s32 index);
 extern s32 camera_is_sphere_visible(void *pos, f32 radius);
 extern void camera_get_view_prev_pos(u8 index, void *out);
@@ -57,8 +56,6 @@ extern void background_set_add_color(GXColor *color);
 extern void background_update_common(void);
 extern void background_draw_common(void);
 extern u32 background_get_view_count_mask(void);
-extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-extern f32 get_perspective_tan(void);
 extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);
 
 void *mdlload_count_archive_models(AvModelArchive *model);

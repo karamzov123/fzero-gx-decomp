@@ -51,13 +51,14 @@ extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
 extern void sound_send_track_command(s32, u32, s32);
 extern s8 car_get_count();
 extern s8 car_get_camera_slot(s32 index);
-extern f32 get_aspect_ratio(void);
 extern u8 free_camera_editor_open;
 extern s32 camera_get_view_kind(s32 value);
 extern f32 free_camera_ease[6];
 extern CameraCarBodyView *car_get_body(s32 index);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 extern u8 sound_scene_is_active;
 extern u8 sound_car_sounds_enabled;
 extern s32 game_is_sound_enabled(void);
@@ -103,8 +104,6 @@ extern void CameraDisp(void);
 extern u8 *free_camera_get_view_mtx(void);
 extern CameraManager *free_camera_get(void);
 extern void camera_setup_view_mtx(CameraManager *);
-extern u16 screen_get_fb_width(void);
-extern u16 screen_get_xfb_height(void);
 extern u8 sound_calc_car_volume_and_pan(u32 index, s8 *, s8 *, u8 *);
 #ifdef __MWERKS__
 extern void sound_update_car_air_and_drift_sounds(u32, u32, u8, u8);
@@ -493,8 +492,6 @@ struct FrustumEyePos { f32 x; f32 y; f32 z; };
 struct FrustumEyeRot { u32 rot_xy; u16 rot_z; };
 extern void frustum_set_camera(struct FrustumEyePos *, struct FrustumEyeRot *, f32, f32, f32, f32);
 extern void mathutil_mtxA_to_euler_yxz(s16 *);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern s8 screen_is_wide(void);
 extern void frustum_set(void *);
 extern s32 mathutil_vec_is_nan_or_inf(f32 *);
 extern s32 mathutil_mtx_is_nan_or_inf(f32 *);

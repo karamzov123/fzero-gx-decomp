@@ -8,6 +8,7 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
+#include "dol/gx_state_cache.h"
 
 extern u32 av_system_flags;
 extern u32 av_system_fifo_size;
@@ -24,10 +25,8 @@ extern void *GXSetDrawDoneCallback(void (*)(void));
 extern void *GXGetGPFifo(void);
 extern void *GXGetCPUFifo(void);
 extern void GXSaveCPUFifo(void *fifo);
-extern void gx_cache_set_color_update(u8);
 extern void GXCopyDisp(void* dest, u8 clear);
 extern void GXSetDrawSync(u16 token);
-extern void gx_cache_set_z_comp_loc(u8 beforeTexture);
 extern void gxutil_reset_vtx_desc_cache(void);
 
 void av_frame_set_default_z_alpha(void);

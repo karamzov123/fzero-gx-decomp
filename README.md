@@ -17,8 +17,7 @@
 
 A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003) for the Nintendo GameCube.
 
-> [!TIP]
-> **Congratulations to everyone who contributed!** All 16 retail executables now rebuild byte for byte at **100.0% code and 100.0% data** across **USA (`GFZE01`), PAL (`GFZP01`), and Japan (`GFZJ01`)**, and all seven recompilation-scope requirements ([docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md), R1–R7) are complete—all **506** C files compile and all **16** modules link on a 64-bit host.
+**Congratulations to everyone who contributed!** All 16 retail executables now rebuild byte for byte at **100.0% code and 100.0% data** across **USA (`GFZE01`), PAL (`GFZP01`), and Japan (`GFZJ01`)**, and all seven recompilation-scope requirements ([docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md), R1–R7) are complete—all **506** C files compile and all **16** modules link on a 64-bit host.
 
 > [!IMPORTANT]
 > This repository does **not** contain any copyrighted game assets, binary dumps, or ROM files. A legally obtained copy of the retail game is required to extract the original targets and build the project.

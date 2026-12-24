@@ -37,6 +37,8 @@ extern void GXSetProjectionv(f32 *values);
 extern u8 game_goal_view_mask;
 #include "psvec.h"
 #include "fpscr_trunc.h"
+#include "dol/gx_state_cache.h"
+#include "font_color.h"
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -354,7 +356,6 @@ extern s32 ranking_get_new_record_index(void);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u8 game_get_lap_count(void);
 extern u16 bitmap_get_image_height(u32);
-extern void font_set_color(GXColor value);
 extern void font_set_add_color(GXColor value);
 extern void font_print_fit_width(f32, FontStateView *);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
@@ -362,7 +363,6 @@ extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *packet, u32 border_width, u32 border_height, u32 width, u32 height);
 extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_set_image_rect(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern void sprite_add_mask(FontDrawPacket *);
 extern void sprite_set_wide_anchor(int);
 extern void sprite_clear_wide_anchor(void);
@@ -392,7 +392,6 @@ extern u8 face_get_entry_count(void);
 extern void CalcSingleLight(void *);
 extern s32 mathutil_str_equal(void *, const char *);
 extern void gxutil_set_projectionv(struct ResultProjection *);
-extern void gx_cache_set_projection(ResultMtx44 *, s32);
 extern f32 game_goal_record_max_speeds[4];
 extern u8 game_goal_record_destroy_counts[4];
 extern u32 bitmap_chara_by_chara_id[44];

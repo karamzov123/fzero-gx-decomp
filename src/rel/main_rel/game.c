@@ -48,6 +48,10 @@
 /* GameEntry: see GameEntry */
 
 #include "game/vec3.h"
+#include "dol/avfile.h"
+#include "font_color.h"
+#include "rel/main_rel/archive.h"
+#include "rel/main_rel/perspective.h"
 
 
 
@@ -334,9 +338,6 @@ extern void mode_set_draw_before_exit(s32);
 extern void check_reset(void);
 extern void Check(void);
 extern void CheckDisp(void);
-extern void archive_change_dir(void *path);
-extern u32 archive_set_saved_heap(u32);
-extern u32 archive_take_saved_heap(void);
 extern void sels_init_machine_config(GameLink *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
@@ -421,7 +422,6 @@ extern void bitmap_free_all_in_heap(int);
 extern void bitmap_destroy_heap(s32);
 extern s32 bitmap_is_loaded(s32);
 extern u16 bitmap_get_image_height(u32);
-extern void font_set_color(GXColor value);
 extern void fade_set_color(GXColor value);
 extern void fade_clear_active(void);
 extern void sprite_reset_objects(void);
@@ -531,8 +531,6 @@ extern void sound_se_play_always(u32 sound_id);
 extern void sound_send_track_command(int track, u32 command, int command_value);
 extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void driver_set_color_for_car(Car *, s32);
 extern void debug_text_clear(void);
 extern void debug_print_enable(void);
@@ -634,7 +632,6 @@ extern void game_progress_set_cup_won(u8, u8);
 extern int game_progress_is_cup_won(u8, u8);
 extern void game_progress_unlock_ending_movie(s32);
 extern void emb_projection_reset_view_counts(void);
-extern void av_file_change_dir(const char *path);
 extern void mmu_set_write_protect(uintptr_t, u32, u32);
 extern u32 OSCreateSubHeap(void *start, void *end);
 extern s32 ADXT_IsReadyPlayStart(void *);

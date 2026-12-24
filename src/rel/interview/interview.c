@@ -37,6 +37,11 @@
 #include "rel/interview/camera_track.h"
 #include "psvec_set_xyz.h"
 #include "game/rand.h"
+#include "dol/avfile.h"
+#include "font_color.h"
+#include "rel/main_rel/archive.h"
+#include "rel/main_rel/perspective.h"
+#include "rel/main_rel/screen.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state while the result panels are up */
@@ -173,17 +178,13 @@ extern void timer_set_main_events_done(void);
 extern void free_camera_update_by_pad(void);
 extern void camera_setup_view_mtx(void *);
 extern void mathutil_mtxA_to_euler_yxz(void *rot);
-extern f32 get_aspect_ratio(void);
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
-extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 
 extern void render_claim_clear_color(GXColor color);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void save_perspective(void);
 extern void objput_set_cull_radius_scale(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_set_alpha(f32);
-extern void restore_perspective(void);
 extern s32 rob_free_lip_archive(s16 value);
 extern void StageCalc(void);
 extern void BackGroundCalc(void);
@@ -193,13 +194,7 @@ extern void StageDisp(void);
 extern void BackGroundDisp(void);
 extern void stage_load(int);
 extern void stage_unload(void);
-extern void av_file_change_dir(const char *);
 extern char *car_get_file_name(s16, char *, s32);
-extern s32 ArchiveAllocARC(char *name, u32 leave_gap);
-extern void archive_change_dir(const char *);
-extern void *archive_load_tpl(const char *);
-extern void ArchiveSetCurrent(intptr_t);
-extern void ArchiveFreeARC(s32 idx);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void car_free(void *);
@@ -93761,7 +93756,6 @@ void interview_update_question_menu(void) {
 }
 
 
-extern void font_set_color(GXColor);
 extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
 #define INTERVIEW_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
@@ -94193,7 +94187,6 @@ void interview_init_tv_logo(void) {
 
 
 extern f32 mathutil_sin(s32);
-extern s8 screen_is_wide(void);
 
 
 void interview_update_tv_logo(void) {
@@ -94305,7 +94298,6 @@ void tv_logo_disp(void) {
 }
 
 
-extern void archive_set_enabled(s32);
 
 
 void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
@@ -94712,7 +94704,6 @@ typedef struct {
 
 
 extern void car_init_load_entry(s8, InterviewCarEntry *);
-extern void archive_set_enabled(s32);
 extern void car_load_data(InterviewCarEntry *, Car *, s32);
 extern void car_set_color(Car *, s16, s16);
 extern void *car_load_emblem_models(MachineRecord *, s16);
@@ -95129,7 +95120,6 @@ GXColor c[3];
 } GXColors;
 
 extern int free_camera_is_editor_open(void);
-extern void font_set_color(GXColor);
 extern char *strtable_get(StringTable *table, u32 index);
 
 static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex index) { return array[index]; }
@@ -95408,7 +95398,6 @@ typedef struct InterviewModel {
 extern u32 interview_board_rand_state;
 extern u32 game_rand_seed;
 
-extern s8 screen_is_wide(void);
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern void *av_load_find_model(void *, char *);
 extern void *av_disp_reset_model_mtxs(InterviewModel *, void **);
@@ -96643,7 +96632,6 @@ void interview_draw_news_bar(void) {
 
 
 
-extern s8 screen_is_wide(void);
 
 void interview_draw_scrolling_text(const char *text) {
     f32 width;
