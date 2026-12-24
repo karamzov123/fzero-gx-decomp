@@ -2363,7 +2363,7 @@ void live_camera_init_offset_shot(LiveCamera *c)
     car_get_body_mtx(c->car_index, &c->follow_mtx);
     car_get_pos(c->car_index, &a);
     mathutil_mtxA_set_3x3(c->follow_mtx);
-    mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
+    mathutil_mtxA_set_translate(&a);
     mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, &c->pos);
     c->intr = a;
     car_get_ground_normal(c->car_index, &b);
@@ -2403,7 +2403,7 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
     car_get_ground_normal(cam->car_index, &ground_normal);
     mathutil_mtxA_set_3x3(car_body_mtx);
 
-    mathutil_mtxA_set_translate((Vec3 *)(void *)&car_pos);
+    mathutil_mtxA_set_translate(&car_pos);
     mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[cam->shot_preset].offset, &cam->pos);
 
     cam->intr = car_pos;
@@ -2583,9 +2583,9 @@ void live_camera_update_sweep_shot(LiveCamera *cam) {
     car_get_ground_normal(cam->car_index, &up);
     live_camera_ease_vec_by_rate(&cam->up_vec, &up.x, 0.05f, live_camera_time_step);
     mathutil_mtxA_push();
-    id = ((u32)coli_find_nearest_sect( &cam->pos, (f32 *)(u32 *)(&buf)));
+    id = (u32)coli_find_nearest_sect(&cam->pos, &buf);
     target = cam->intr;
-    coli_sweep_course( &cam->pos, &target, (void *)(u32 *)(&buf), &hit, 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, &target, &buf, &hit, 0x40005, &id, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
