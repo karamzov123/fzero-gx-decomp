@@ -2772,8 +2772,8 @@ void hud_draw_story_gauges(void) {
             sprite_set_wide_anchor(0xA0);
         }
         if (hud_story_source.race_state != NULL && hud_story_source.progress != NULL) {
-            CarProgress *u8p = (CarProgress *)hud_story_source.progress;
-            v = u8p->course_length * hud_story_source.race_state[4] - u8p->race_distance;
+            CarProgress *progress = hud_story_source.progress;
+            v = progress->course_length * hud_story_source.race_state->lap_count - progress->race_distance;
         }
         x0 = 105.0f;
         y0 = 24.0f;
