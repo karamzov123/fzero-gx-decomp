@@ -25,6 +25,7 @@
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
 #include "game/memcard_request.h"
+#include "game/memcard_menu.h"
 #include "game/card_file.h"
 #include "version.h"
 /* __LINE__ arguments of OSPanic/OSAlloc calls: the PAL release has extra source lines ahead of each call. */
@@ -289,52 +290,8 @@ typedef struct {
 } CalDateView;
 
 
-/* memcard_init_file_menu */
-typedef struct {
-    u8 pad_0[0x1A];
-    s16 mark_card;
-    s16 mark_index;
-    u8 pad_1E[4];
-    u8 state;
-    u8 pad_23[0x19];
-    u8 sort;
-    u8 sort_request;
-} MemcardMenuInit;
-
-
 /* memcard_update_file_menu */
 typedef unsigned long long u64_L;
-
-/* memcard_update_file_menu */
-typedef struct {
-u32 flags;
-u8 options;
-u8 pad_5[0xF];
-u8 action;
-u8 pad_15[0x33];
-} MemcardMenuUpdate;
-
-
-/* memcard_update_file_menu */
-typedef struct BAState {
-u32 flags;
-u8 options;
-s8 listed_cards;
-u8 pad_6[0xE];
-s8 action;
-u8 pad_15;
-s16 card, cursor, mark_card, mark_index;
-u8 card_present[2];
-u8 prev_card_present[2];
-u8 state;
-u8 pad_23[0xD];
-s16 count[2];
-s32 option_cursor;
-u8 pad_38[4];
-u8 sort, sort_request, hidden;
-u8 pad_3F;
-s32 result[2];
-} BAState;
 
 /* memcard_sort_files_by_type */
 #if VERSION == VERSION_JPN
@@ -365,47 +322,6 @@ typedef struct {
     u8 min, sec;
     u16 ms;
 } McGhostB;
-
-/* memcard_free_file_menu */
-typedef struct {
-    u32 flags;                  /* 0x00 */
-    s8 options;                 /* 0x04 */
-    u8 pad_5[0xF];
-    s8 action;              /* 0x14 */
-    u8 pad_15;
-    s16 card;                   /* 0x16 */
-    s16 cursor;                 /* 0x18 */
-    s16 mark_card;              /* 0x1A */
-    s16 mark_index;             /* 0x1C */
-    u8 card_present[2];               /* 0x1E */
-    u8 prev_card_present[2];               /* 0x20 */
-    s8 state;                   /* 0x22 */
-    u8 pad_23[9];
-    s16 top[2];                 /* 0x2C */
-    s16 count[2];               /* 0x30 */
-    u8 pad_34[8];
-    u8 sort;                    /* 0x3C */
-    u8 sort_request;            /* 0x3D */
-    u8 hidden;                  /* 0x3E */
-    u8 pad_3F;
-    s32 result[2];              /* 0x40 */
-} McMenu;
-
-/* memcard_draw_frame_left */
-typedef struct {
-    u8 pad_0[0x14];
-    s8 action;
-    s16 card;
-    s16 cursor;
-    s16 mark_card;
-    s16 mark_index;
-} MemcardMenuAction;
-
-/* memcard_draw_frame_left */
-typedef struct {
-    u8 start_to_action[0x16];
-    s16 card;
-} MemcardMenuDelete;
 
 /* memcard_draw_frame_left */
 typedef struct TimeParts {
@@ -444,57 +360,11 @@ typedef struct {
     u8 pad_0[0x5C];
 } FileInfo;
 
-/* memcard_start_file_save */
-typedef struct {
-    u8 pad_0[8];
-    void *buffer;
-    u32 size;
-    s32 file_type;
-    u8 pad_14[2];
-    s16 card;
-    u8 pad_18[2];
-    s16 mark_card;
-    s16 mark_index;
-    u8 pad_1E[0x12];
-    s16 count[4];
-} MemcardMenuSave;
-
-/* memcard_load_selected_file */
-typedef struct {
-    u32 flags;
-    u32 options_and_pad;
-    void *buffer;
-    u32 size;
-    u8 pad_10[0xA];
-    s16 mark_card;
-    s16 mark_index;
-} MemcardMenuLoad;
-
 /* memcard_finish_file_action */
 typedef struct McFileKeyWords {
     u32 course_mode_car_word;
     u32 custom_parts_word;
 } McFileKeyWords;
-
-/* memcard_finish_file_action */
-typedef struct McState {
-    u8 pad_0[5];
-    u8 listed_cards;
-    u8 pad_6[0xE];
-    s8 action;
-    u8 pad_15;
-    s16 card;
-    s16 cursor;
-    s16 mark_card;
-    s16 mark_index;
-    u8 card_present_a;
-    u8 card_present_b;
-    u8 pad_20[2];
-    u8 state;
-    u8 pad_23[0x19];
-    u8 sort;
-    u8 sort_request;
-} McState;
 
 /* memcard_reset_game_data */
 typedef struct CARDFileInfo_L_C3378 {
@@ -708,11 +578,7 @@ void memcard_init_file_lists(void);
 void memcard_free_file_lists(void);
 void memcard_clear_file_list(s32 index);
 void memcard_request_file_list(s32 index, s32 flags);
-void memcard_init_file_menu(MemcardMenuInit *menu);
-s32 memcard_update_file_menu(MemcardMenuUpdate *menu);
 void memcard_sort_files_by_type(void *unused);
-void memcard_free_file_menu(void *unused);
-void memcard_draw_file_menu(McMenu *menu);
 void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color);
 void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
 void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 frame_height, GXColor *frame_color);
@@ -726,12 +592,10 @@ void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scr
 void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale);
 void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused);
 void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_custom, u32 body_id, u32 cockpit_id, u32 booster_id, f32 unused);
-void memcard_start_file_action(MemcardMenuAction *obj);
-void memcard_start_file_save(MemcardMenuSave *menu, McFile *first, McFile *second);
-void memcard_load_selected_file(MemcardMenuLoad *menu, void *unused1, void *unused2);
-void memcard_start_file_copy(MemcardMenuSave *menu, McFile *first, McFile *second);
-void memcard_start_file_delete(MemcardMenuDelete *object, McFile *data, void *unused2);
-void memcard_finish_file_action(McState *state);
+void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *second);
+void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2);
+void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *second);
+void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unused2);
 void memcard_finish_file_save(void *unused0, void *unused1, void *unused2);
 void memcard_add_copied_file(void *menu, McFile *file, McFile *src);
 void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2);
@@ -9747,7 +9611,7 @@ static inline void memcard_read_serial(s32 chan, u64 *serial) {
     memcard_unmount(chan); \
 } while (0)
 
-void memcard_init_file_menu(MemcardMenuInit *menu) {
+void memcard_init_file_menu(MemcardFileMenu *menu) {
     u64 *serial;
     mem_util_set((void *)menu, 0, 0x48);
     menu->state = 3;
@@ -9828,8 +9692,8 @@ memcard_unmount(chan);
 }
 #endif
 
-s32 memcard_update_file_menu(MemcardMenuUpdate *menu) {
-BAState *st = (BAState *)menu;
+s32 memcard_update_file_menu(MemcardFileMenu *menu) {
+MemcardFileMenu *st = menu;
 u32 i;
 u32 pressed;
 s32 rank;
@@ -10309,7 +10173,7 @@ void memcard_sort_files_by_type(void *unused) {
 
 // Free the save buffer of the file menu and close its bitmap cache.
 
-void memcard_free_file_menu(void *unused) {
+void memcard_free_file_menu(MemcardFileMenu *unused) {
     (void)unused;
     if (memcard_menu_buffer != 0) {
         alloc_free_to_heap(__OSCurrHeap, memcard_menu_buffer, "memcard.c", MC_LINE(0x2ad4));
@@ -10437,7 +10301,7 @@ static inline GXColor memcard_pulse_red_green(GXColor c) {
     return c;
 }
 
-void memcard_draw_file_menu(McMenu *menu) {
+void memcard_draw_file_menu(MemcardFileMenu *menu) {
     char text[VERSION_SELECT(0x104, 0xFC, 0x104)];
     FontDrawPacket packet;
     OSCalendarTime date;
@@ -11988,7 +11852,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     }
 }
 
-void memcard_start_file_action(MemcardMenuAction *obj) {
+void memcard_start_file_action(MemcardFileMenu *obj) {
     u64 time;
     void *first;
     void *second;
@@ -12025,7 +11889,7 @@ void memcard_start_file_action(MemcardMenuAction *obj) {
 }
 
 /* VIEWS */
-void memcard_start_file_save(MemcardMenuSave *menu, McFile *first, McFile *second) {
+void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *second) {
     u8 *buf;
     u32 size2;
     u8 small;
@@ -12115,7 +11979,7 @@ void memcard_start_file_save(MemcardMenuSave *menu, McFile *first, McFile *secon
 /* VIEWS */
 // Parses the entry's hexadecimal size field and reallocates the request buffer.
 
-void memcard_load_selected_file(MemcardMenuLoad *menu, void *unused1, void *unused2) {
+void memcard_load_selected_file(MemcardFileMenu *menu, void *unused1, void *unused2) {
     McFile *entry;
 
     entry = &memcard_files[menu->mark_card][menu->mark_index];
@@ -12140,7 +12004,7 @@ void memcard_load_selected_file(MemcardMenuLoad *menu, void *unused1, void *unus
 }
 
 /* VIEWS */
-void memcard_start_file_copy(MemcardMenuSave *menu, McFile *first, McFile *second) {
+void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *second) {
     void *icon;
     u32 c;
     s32 i;
@@ -12215,7 +12079,7 @@ void memcard_start_file_copy(MemcardMenuSave *menu, McFile *first, McFile *secon
 }
 
 
-void memcard_start_file_delete(MemcardMenuDelete *object, McFile *data, void *unused2) {
+void memcard_start_file_delete(MemcardFileMenu *object, McFile *data, void *unused2) {
     MemcardRequest local;
 
     mem_util_set(&local, 0, sizeof(local));
@@ -12255,7 +12119,7 @@ static inline void memcard_sort_slot_files_by_time(McFile *entries, McFileKeyWor
     }
 }
 
-void memcard_finish_file_action(McState *state) {
+void memcard_finish_file_action(MemcardFileMenu *state) {
     McFile *dst;
     McFile *src;
     u32 card;
@@ -12287,10 +12151,10 @@ void memcard_finish_file_action(McState *state) {
             memcard_clear_file_list(state->card);
             state->listed_cards &= ~(1 << state->card);
             if (state->card == 0) {
-                state->card_present_a = 0;
+                state->card_present[0] = 0;
             }
             if (state->card == 1) {
-                state->card_present_b = 0;
+                state->card_present[1] = 0;
             }
         }
         return;

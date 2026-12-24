@@ -1,24 +1,12 @@
 #include "types.h"
 #include "version.h"
-
-typedef struct {
-    u32 flags;
-    u8 options;
-    u8 pad_5[0x1D];
-    s8 state;
-    u8 pad_23[0x25];
-} OptionCardFilesMenu;
+#include "game/memcard_menu.h"
 
 extern void memcard_init_file_lists(void);
-extern void memcard_init_file_menu(OptionCardFilesMenu *);
 extern void memcard_free_file_lists(void);
 extern void sels_disp_message_bar(void* message);
 extern void sels_disp_button_guide(u32 buttons);
 extern u8 memcard_get_busy_slots(void);
-extern s32 memcard_update_file_menu(OptionCardFilesMenu *);
-extern void memcard_draw_file_menu(OptionCardFilesMenu *);
-extern void memcard_start_file_action(OptionCardFilesMenu *);
-extern void memcard_finish_file_action(OptionCardFilesMenu *);
 #include "game/game_main.h"
 
 void option_card_files_menu_update(void);
@@ -44,7 +32,7 @@ char *option_card_files_state_captions[6] = {
 
 u32 option_card_files_state_frames_left = 0;  /* frames left in the current state */
 u32 option_card_files_next_state_frames = 0;  /* frames of the next state */
-OptionCardFilesMenu option_card_files_menu;
+MemcardFileMenu option_card_files_menu;
 s32 option_card_files_frame_result;  /* result of the frame */
 
 // Prepares the file lists and the file menu and starts in state 0.

@@ -8,18 +8,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 #include "dolphin/gx/GXStruct.h"
-
-/* the file menu of memcard.c, as the emblem editor uses it */
-typedef struct MemcardWork {
-    u32 flags;
-    u8 options;
-    u8 pad_5[3];
-    u8 *buffer;
-    u32 size;
-    u32 file_type;
-    s8 action;
-    u8 pad_15[0x33];
-} MemcardWork;
+#include "game/memcard_menu.h"
 
 extern u8 **emblem_maker_canvases; /* the editor's canvas, or the saved emblems */
 extern s32 emblem_maker_memcard_visible;
@@ -31,12 +20,6 @@ extern s32 memcard_get_result(void);
 extern s32 memcard_has_succeeded(void);
 extern void memcard_init_file_lists(void);
 extern void memcard_free_file_lists(void);
-extern void memcard_init_file_menu(MemcardWork *);
-extern s32 memcard_update_file_menu(MemcardWork *);
-extern void memcard_free_file_menu(MemcardWork *);
-extern void memcard_draw_file_menu(MemcardWork *);
-extern void memcard_start_file_action(MemcardWork *);
-extern void memcard_finish_file_action(MemcardWork *);
 extern u8 emblem_maker_get_canvas_index(void);
 extern void GXSetTevColor(s32, GXColor);
 void emb_memcard_state_wait(void);
@@ -46,7 +29,7 @@ void emb_memcard_state_load_proc(void);
 void emb_memcard_state_del_proc(void);
 void emb_memcard_state_finish(void);
 
-MemcardWork emb_memcard_menu;
+MemcardFileMenu emb_memcard_menu;
 u8 **emb_memcard_canvases;
 /* Unknown retail object: .bss 0x7EDA4..0x7EDC0, 0x1C bytes after the card work area that no code in this TU reads. */
 u8 emb_memcard_unused_28_bytes[0x1C];
@@ -183,7 +166,7 @@ void emb_memcard_state_save_proc(void) {
 }
 
 void emb_memcard_state_load_proc(void) {
-    MemcardWork *work = &emb_memcard_menu;
+    MemcardFileMenu *work = &emb_memcard_menu;
 
     mem_util_copy(emb_memcard_canvases[emb_memcard_canvas_index], work->buffer, work->size);
     if (work->buffer != 0) {
@@ -195,7 +178,7 @@ void emb_memcard_state_load_proc(void) {
 }
 
 void emb_memcard_state_del_proc(void) {
-    MemcardWork *work;
+    MemcardFileMenu *work;
 
     if (!memcard_get_busy_slots()) {
         work = &emb_memcard_menu;

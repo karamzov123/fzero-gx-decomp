@@ -33,6 +33,7 @@
 #include "rel/main_rel/ghost_state.h"
 #include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
+#include "game/memcard_menu.h"
 
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
@@ -40,18 +41,6 @@ typedef struct {
     u32 bits_64_95;  // 4 loads, 3 stores
     u32 bits_96_127;  // 4 loads, 3 stores
 } GhostSelectedBits;
-typedef struct {
-    u32 flags;  // 0 loads, 1 stores
-    u8 options;  // 0 loads, 1 stores
-    u8 pad_5[0x3];
-    uintptr_t buffer;
-    u32 size;
-    u32 file_type;
-    u8 action;  // 1 loads, 0 stores
-    u8 pad_15[0x1];
-    s16 card;
-    u8 pad_18[0x30];
-} GhostFileMenu;
 
 typedef float f32;
 typedef unsigned char u8;
@@ -258,7 +247,6 @@ typedef struct {
 
 extern u32 game_get_race_heap(void);
 void ghost_draw_cars(void);
-extern void memcard_free_file_menu(u8 *);
 extern void memcard_free_file_lists(void);
 extern void bitmap_cache_close(int);
 extern void bitmap_destroy_heap(s32);
@@ -360,10 +348,7 @@ extern f32 sprite_to_viewport_x(f32);
 extern void av_material_set_blend_override(s32, s32);
 extern void av_material_reset_blend_override(void);
 extern u8 game_get_lap_count(void);
-extern void memcard_start_file_action(void *);
-extern void memcard_init_file_menu(GhostFileMenu *obj);
 extern s32 memcard_get_result(void);
-extern void memcard_finish_file_action(void *);
 void ghost_aram_done(void);
 extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
@@ -392,8 +377,6 @@ extern void mathutil_mtxA_from_quat(void *);
 void ghost_clear_list(s32 unused);
 extern void bitmap_create_heap(int index);
 extern void bitmap_cache_open(int index, int flag);
-extern s32 memcard_update_file_menu(GhostFileMenu *menu);
-extern void memcard_draw_file_menu(GhostFileMenu *);
 void ghost_calc_idle(void);
 void ghost_calc_start(void);
 void ghost_calc_play(void);
@@ -440,7 +423,7 @@ s32 ghost_time_diffs[5];
 u8 ghost_body_matrices[5][0x30];
 u8 ghost_body_positions[5][0xC];
 s32 ghost_lap_time_diff;
-GhostFileMenu ghost_file_menu;
+MemcardFileMenu ghost_file_menu;
 /* ARAM transfer completion flag: set by the ARQ callback ghost_aram_done while ghost_write_aram and ghost_read_selected wait on it. */
 volatile s32 ghost_aram_transfer_done; /* fzgx-allow: S2 set asynchronously by an ARQ callback */
 char ghost_labels[5][0x11];
@@ -3438,7 +3421,7 @@ void ghost_disp_save_menu(void) {
         return;
     }
 
-    memcard_free_file_menu((u8 *)&ghost_file_menu);
+    memcard_free_file_menu(&ghost_file_menu);
     memcard_free_file_lists();
     for (i = 0; i < 0x7F; i++) {
         if (ghost_list_frames[i] != 0) {
@@ -3671,7 +3654,7 @@ void ghost_disp_save_request(void) {
     u32 i;
     void *v;
     uintptr_t h;
-    GhostFileMenu *o;
+    MemcardFileMenu *o;
 
     
     ghost_draw_cars();
@@ -3680,7 +3663,7 @@ void ghost_disp_save_request(void) {
     mem_util_copy((void *)h, &ghost_list[0], 0x28);
     mem_util_copy((void *)(ghost_save_buffer + 0x28), ghost_list_frames[0], 0x3e80);
     o = &ghost_file_menu;
-    o->buffer = ghost_save_buffer;
+    o->buffer = (void *)ghost_save_buffer;
     o->size = 0x3ea8;
     o->file_type = 2;
     memcard_start_file_action(o);
@@ -3843,7 +3826,7 @@ void ghost_calc_save_end(void) {
 void ghost_disp_save_end(void) {
     ghost_draw_cars();
     ghost_state_id = ghost_saved_state;
-    memcard_free_file_menu((((u8 *)&ghost_file_menu)));
+    memcard_free_file_menu(&ghost_file_menu);
     memcard_free_file_lists();
     bitmap_cache_close(2);
     bitmap_destroy_heap(2);

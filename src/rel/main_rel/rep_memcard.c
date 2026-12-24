@@ -6,18 +6,7 @@
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "rel/main_rel/task_manager.h"
-
-/* replay data loaded from or saved to the memory card, 0x4C bytes */
-typedef struct {
-    u32 flags;
-    u8 options;
-    u8 pad_5[0x3];
-    void *buffer;
-    u32 size;
-    u32 file_type;
-    s8 action;
-    u8 pad_15[0x37];
-} RepMemcardReplay;
+#include "game/memcard_menu.h"
 
 /* message text state, 0x130 bytes (0x12C in Japan) */
 typedef struct {
@@ -57,17 +46,6 @@ extern void debug_text_set_pos_in_cells(s32 x, s32 y);
 extern u8 memcard_get_busy_slots(void);
 extern void memcard_init_file_lists(void);
 extern void memcard_free_file_lists(void);
-extern void memcard_init_file_menu(RepMemcardReplay *replay);
-extern s32 memcard_update_file_menu(RepMemcardReplay *replay);
-extern void memcard_free_file_menu(RepMemcardReplay *replay);
-extern void memcard_draw_file_menu(RepMemcardReplay *replay);
-#ifdef __MWERKS__
-extern void memcard_start_file_action(void *obj);
-#else
-extern void memcard_start_file_action(void *obj);
-#define memcard_start_file_action(action) (memcard_start_file_action)(action)
-#endif
-extern void memcard_finish_file_action(RepMemcardReplay *replay);
 #ifdef __MWERKS__
 extern s32 game_progress_is_subtitles_on(void);
 #else
@@ -101,8 +79,8 @@ u32 rep_memcard_data_size = 0;    /* its size */
 void *rep_memcard_buffer = 0;
 TaskManager *rep_memcard_event_manager = 0;
 u8 rep_memcard_canceled = 0;
-RepMemcardReplay rep_memcard_menu;
-SubtitleState subtitle_state;
+MemcardFileMenu rep_memcard_menu;
+SubtitleState subtitle_state __attribute__((aligned(8)));
 
 void rep_memcard_init(TaskManager *event_manager) {
     rep_memcard_event_manager = event_manager;
@@ -151,7 +129,7 @@ void rep_memcard_exit(void) {
 // Open the file menu with the options this mode allows.
 void rep_memcard_state_init(void) {
     s16 mode;
-    RepMemcardReplay *replay;
+    MemcardFileMenu *replay;
 
     memcard_init_file_lists();
     memcard_init_file_menu(&rep_memcard_menu);
