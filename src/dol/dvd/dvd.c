@@ -951,28 +951,16 @@ void cbForStateBusy(u32 intType) {
     }
 }
 
-u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 offset, void *callback, u32 prio) {
-    u32 result;
-    u32 interrupts;
-    u64 alignment;
+static inline BOOL issueCommand(s32 prio, DVDCommandBlock *block) {
+    BOOL level;
+    BOOL result;
 
-    alignment = 0;
-    block->command = 1;
-    block->addr = addr;
-    block->length = length;
-    block->offset = offset;
-    block->transferredSize = 0;
-    block->callback = (DVDCBCallback)callback;
-
-    if (autoInvalidation != 0) {
-        if (block->command == 1 ||
-            (block->command - 4) <= 1 ||
-            block->command == 0xe) {
-            DCInvalidateRange(block->addr, block->length);
-        }
+    if (autoInvalidation != 0 &&
+        (block->command == 1 || block->command == 4 || block->command == 5 || block->command == 0xe)) {
+        DCInvalidateRange(block->addr, block->length);
     }
 
-    interrupts = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     block->state = 2;
     result = __DVDPushWaitingQueue(prio, block);
 
@@ -980,15 +968,27 @@ u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 offs
         stateReady();
     }
 
-    OSRestoreInterrupts(interrupts);
+    OSRestoreInterrupts(level);
     return result;
+}
+
+u32 DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, u32 length, u32 offset, void *callback, u32 prio) {
+    BOOL idle;
+
+    block->command = 1;
+    block->addr = addr;
+    block->length = length;
+    block->offset = offset;
+    block->transferredSize = 0;
+    block->callback = (DVDCBCallback)callback;
+
+    idle = issueCommand(prio, block);
+    return idle;
 }
 
 u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 offset,
                 void *callback) {
-    u32 result;
-    u32 interrupts;
-    u64 alignment;
+    BOOL idle;
 
     block->command = 4;
     block->addr = addr;
@@ -997,32 +997,13 @@ u32 DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, u32 length, u32 off
     block->transferredSize = 0;
     block->callback = (DVDCBCallback)callback;
 
-    if (autoInvalidation != 0) {
-        if (block->command == 1 ||
-            (block->command - 4) <= 1 ||
-            block->command == 0xe) {
-            DCInvalidateRange(block->addr, block->length);
-        }
-    }
-
-    interrupts = OSDisableInterrupts();
-    block->state = 2;
-    result = __DVDPushWaitingQueue(2, block);
-
-    if (executing == NULL && PauseFlag == 0) {
-        stateReady();
-    }
-
-    OSRestoreInterrupts(interrupts);
-    return result;
+    idle = issueCommand(2, block);
+    return idle;
 }
 
 u32 DVDReadDiskID(DVDCommandBlock *block, void *addr, void *callback) {
-    u32 result;
-    u32 interrupts;
-    u64 alignment;
+    BOOL idle;
 
-    alignment = 0;
     block->command = 5;
     block->addr = addr;
     block->length = 0x20;
@@ -1030,84 +1011,31 @@ u32 DVDReadDiskID(DVDCommandBlock *block, void *addr, void *callback) {
     block->transferredSize = 0;
     block->callback = (DVDCBCallback)callback;
 
-    if (autoInvalidation != 0) {
-        if (block->command == 1 ||
-            (block->command - 4) <= 1 ||
-            block->command == 0xe) {
-            DCInvalidateRange(block->addr, block->length);
-        }
-    }
-
-    interrupts = OSDisableInterrupts();
-    block->state = 2;
-    result = __DVDPushWaitingQueue(2, block);
-
-    if (executing == NULL && PauseFlag == 0) {
-        stateReady();
-    }
-
-    OSRestoreInterrupts(interrupts);
-    return result + (u32)alignment;
+    idle = issueCommand(2, block);
+    return idle;
 }
 
 u32 DVDCancelStreamAsync(DVDCommandBlock *block, void *callback) {
-    u32 result;
-    u32 interrupts;
-    u64 alignment;
+    BOOL idle;
 
     block->command = 7;
     block->callback = (DVDCBCallback)callback;
 
-    if (autoInvalidation != 0) {
-        if (block->command == 1 ||
-            (block->command - 4) <= 1 ||
-            block->command == 0xe) {
-            DCInvalidateRange(block->addr, block->length);
-        }
-    }
-
-    interrupts = OSDisableInterrupts();
-    block->state = 2;
-    result = __DVDPushWaitingQueue(1, block);
-
-    if (executing == NULL && PauseFlag == 0) {
-        stateReady();
-    }
-
-    OSRestoreInterrupts(interrupts);
-    return result;
+    idle = issueCommand(1, block);
+    return idle;
 }
 
 u32 DVDInquiryAsync(DVDCommandBlock *block, void *addr, void *callback) {
-    u32 result;
-    u32 interrupts;
-    u64 alignment;
+    BOOL idle;
 
-    alignment = 0;
     block->command = 0xe;
     block->addr = addr;
     block->length = 0x20;
     block->transferredSize = 0;
     block->callback = (DVDCBCallback)callback;
 
-    if (autoInvalidation != 0) {
-        if (block->command == 1 ||
-            (block->command - 4) <= 1 ||
-            block->command == 0xe) {
-            DCInvalidateRange(block->addr, block->length);
-        }
-    }
-
-    interrupts = OSDisableInterrupts();
-    block->state = 2;
-    result = __DVDPushWaitingQueue(2, block);
-
-    if (executing == NULL && PauseFlag == 0) {
-        stateReady();
-    }
-
-    OSRestoreInterrupts(interrupts);
-    return result + (u32)alignment;
+    idle = issueCommand(2, block);
+    return idle;
 }
 
 void DVDReset(void) {

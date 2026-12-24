@@ -29,22 +29,30 @@ void ResetProc(s32 chan) {
     }
 }
 
-s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
-    BOOL interrupts;
-    u32 unused[2];
-    intptr_t result;
+static inline s32 SISetCallback(s32 channel, void (*callback)(s32, s32)) {
     SISteeringControl *entry;
+    BOOL interrupts;
+    s32 result;
 
     entry = &si_steering_control[channel];
-    result = callback != 0 ? (intptr_t)callback : (intptr_t)(uintptr_t)DefaultCallback;
+    callback = callback != 0 ? callback : (void (*)(s32, s32))DefaultCallback;
     interrupts = OSDisableInterrupts();
     if (entry->callback != 0) {
         result = -2;
     } else {
-        entry->callback = (void (*)(s32, s32))result;
+        entry->callback = callback;
         result = 0;
     }
     OSRestoreInterrupts(interrupts);
+    return result;
+}
+
+s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
+    s32 result;
+    SISteeringControl *entry;
+
+    entry = &si_steering_control[channel];
+    result = SISetCallback(channel, callback);
     if (result != 0) {
         return result;
     }
@@ -54,7 +62,8 @@ s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
 
 void __SISteeringHandler(s32 channel, u32 status, OSContext *interruptedContext) {
     SISteeringControl *entry;
-    u32 unused[2];
+    void (*proc)(s32);
+    void (*callback)(s32, s32);
     OSContext context;
 
     entry = &si_steering_control[channel];
@@ -67,18 +76,16 @@ void __SISteeringHandler(s32 channel, u32 status, OSContext *interruptedContext)
             entry->status = 0;
         }
         if (entry->proc != 0) {
-            void (*proc)(s32) = entry->proc;
+            proc = entry->proc;
             entry->proc = 0;
             proc(channel);
         }
         if (entry->callback != 0) {
             OSClearContext(&context);
             OSSetCurrentContext(&context);
-            {
-                void (*cb)(s32, s32) = entry->callback;
-                entry->callback = 0;
-                cb(channel, entry->status);
-            }
+            callback = entry->callback;
+            entry->callback = 0;
+            callback(channel, entry->status);
             OSClearContext(&context);
             OSSetCurrentContext(interruptedContext);
         }

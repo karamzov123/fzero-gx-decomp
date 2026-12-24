@@ -3402,7 +3402,6 @@ void effect_draw_car_spark(EffectObject *effect) {
     f32 red;
     f32 green;
     f32 blue;
-    f32 dy;
     f32 len2;
     f32 alpha;
     f32 dist;
