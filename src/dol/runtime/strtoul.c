@@ -286,7 +286,7 @@ long strtol(const char *str, char **end, int base) {
         *end = (char *)str + count;
     }
     if (overflow || (!negative && uvalue > 0x7FFFFFFF) || (negative && uvalue > 0x80000000)) {
-        svalue = (negative ? 0x80000000 : 0x7FFFFFFF);
+        svalue = (negative ? -0x7FFFFFFF - 1 : 0x7FFFFFFF);
         errno = ERANGE;
     } else {
         svalue = (negative ? (long)-uvalue : (long)uvalue);

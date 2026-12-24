@@ -152,7 +152,8 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
         index++;
     }
 
-    lower = times[index];
+    /* Before the first key index is -1: the console reads times[-1], so a 64-bit machine must not zero-extend it. */
+    lower = times[(s32)index];
     upper = times[index + 1];
     ratio = (value - lower) / (upper - lower);
 

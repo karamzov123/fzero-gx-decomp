@@ -46,3 +46,5 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `SndExecSeqCommand` (`sasnd_core.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
 | `axrna_get_voice_address` (`ax_rna.c`) | Reads two halfwords as one word; little endian gets a wrong position and `axrna_update_play` loops forever | Build the word from both halves |
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
+| `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |
+| `mathutil_quat_from_two_vecs` (`mathutil_quat.c`) | Exactly opposite vectors give a wrong rotation, because the axis is not perpendicular to them | Take any perpendicular axis |

@@ -1176,9 +1176,9 @@ static void host_yuv_row(u8 *out, const u8 *y, const u8 *u, const u8 *v, const u
         f32 cr = v[i / share] - sYCbCrBias;
 
         out[2 * i] = *alpha;
-        out[2 * i + 1] = host_u8(sCrToR * cr + y[i]);
-        out[2 * i + 0x20] = host_u8(sCbToG * cb + (sCrToG * cr + y[i]));
-        out[2 * i + 0x21] = host_u8(sCbToB * cb + y[i]);
+        out[2 * i + 1] = host_u8(__builtin_fmaf(sCrToR, cr, y[i]));
+        out[2 * i + 0x20] = host_u8(__builtin_fmaf(sCbToG, cb, __builtin_fmaf(sCrToG, cr, y[i])));
+        out[2 * i + 0x21] = host_u8(__builtin_fmaf(sCbToB, cb, y[i]));
     }
 }
 

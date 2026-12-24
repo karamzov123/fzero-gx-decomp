@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/floor.c --- */
@@ -12,8 +13,8 @@ double floor(double x) {
     int exponent;
     unsigned int i;
     unsigned int j;
-    hi_word = *(int *)&x;
-    lo_word = *(1 + (int *)&x);
+    hi_word = DOUBLE_HI(int, x);
+    lo_word = DOUBLE_LO(int, x);
     exponent = ((hi_word >> 20) & 0x7ff) - 0x3ff;
     if (exponent < 20) {
         if (exponent < 0) {
@@ -58,7 +59,7 @@ double floor(double x) {
             lo_word &= ~i;
         }
     }
-    *(int *)&x = hi_word;
-    *(1 + (int *)&x) = lo_word;
+    DOUBLE_HI(int, x) = hi_word;
+    DOUBLE_LO(int, x) = lo_word;
     return x;
 }

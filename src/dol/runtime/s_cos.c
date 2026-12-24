@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/__kernel_tan.c --- */
@@ -31,7 +32,7 @@ f64 cos_double(f64 value) {
     s32 bits;
     u32 quadrant;
 
-    bits = *(s32 *)&value;
+    bits = DOUBLE_HI(s32, value);
     bits &= 0x7fffffff;
     if (bits <= 0x3fe921fb) {
         return __kernel_cos(value, 0.0);
