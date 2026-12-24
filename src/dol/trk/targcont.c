@@ -1,4 +1,5 @@
 #include "types.h"
+#include <dolphin/os/OSThread.h>
 #include "dolphin/os/OSError.h"
 
 
@@ -40,7 +41,6 @@ extern s32 ddh_cc_initinterrupts(void);
 s32 InitMetroTRKCommTable(s32 transport);
 
 /* --- dol/TRKEXICallBack.c --- */
-extern s32 OSEnableScheduler(void);
 extern void TRKLoadContext(u32 context, u32 exception);
 
 void TRKEXICallBack(u32 chan, u32 context);

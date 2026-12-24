@@ -3,6 +3,7 @@
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/vi.h"
+#include <dolphin/os/OSThread.h>
 #include "dolphin/os/OSCache.h"
 #include "dol/mem_util.h"
 #include "msl/string.h"
@@ -21,7 +22,10 @@ typedef void (*SomCallback)(u32);
 /* The decoder's argument block and thread (OSThread and a 0x2000-byte stack). The stream state is separate objects,
  * defined here to give retail's .bss addressing. */
 u8 som_decode_args[0x10] __attribute__((aligned(32)));
-u8 som_thread[8984] __attribute__((aligned(16)));
+struct SomThread {
+    OSThread thread;
+    u8 stack[0x2000];
+} som_thread __attribute__((aligned(16)));
 
 /* A file request of the stream decoder: a file name, where to decode to, and a callback that gets the size. */
 typedef struct SomSource {
@@ -51,7 +55,6 @@ volatile u8 som_read_buffer_index; /* fzgx-allow: S2 retail reloads it after its
  * polled in som_read_byte_async's wait loop (plain: 64 rows in som_read_byte_async). */
 volatile s32 som_read_done; /* fzgx-allow: S2 set by the DMA completion callback */
 extern void disc_error_check(void);
-extern u32 OSIsThreadTerminated(u8 *);
 
 /* Retail returns a stack-slot address and immediately dereferences it in the
  * wrapper. Host compilers cannot rely on that lifetime; return the size itself. */
@@ -91,7 +94,7 @@ u32 som_decode_mem(void *src, void *dst) {
 
 /* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps the thread object's place in
  * .bss; the lost function probably started the decoder thread. */
-static void som_standin_clear_thread(void) { som_thread[0] = 0; }
+static void som_standin_clear_thread(void) { som_thread.stack[0] = 0; }
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args) {
     u8 c;
@@ -280,7 +283,7 @@ u32 som_decode_handle_async(const LoadHandle *handle, void *dst) {
 
 u32 som_is_thread_running(void) {
     disc_error_check();
-    return OSIsThreadTerminated(som_thread) == 0;
+    return OSIsThreadTerminated(&som_thread.thread) == 0;
 }
 
 enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };

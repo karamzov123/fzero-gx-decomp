@@ -7,7 +7,6 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
-extern void OSWakeupThread(OSThreadQueue *queue);
 
 CARDControl __CARDBlock[2];
 DVDDiskID __CARDDiskNone;
@@ -437,7 +436,6 @@ extern u16 OSGetFontEncode(void);
 extern void OSRegisterVersion(const char *);
 extern void DSPInit(void);
 extern void OSInitAlarm(void);
-extern void OSInitThreadQueue(OSThreadQueue *);
 extern void OSCreateAlarm(OSAlarm *);
 extern void OSRegisterResetFunction(OSResetFunctionInfo *);
 
@@ -583,7 +581,6 @@ s32 CARDFreeBlocks(s32 chan, s32 *byteNotUsed, s32 *filesNotUsed) {
     return __CARDPutControlBlock(card, 0);
 }
 
-void OSSleepThread(OSThreadQueue *queue);
 
 s32 __CARDSync(s32 channel) {
     CARDControl *card;

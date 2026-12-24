@@ -301,9 +301,7 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
 
 static inline __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
 
-s32 OSDisableScheduler();
 
-s32 OSEnableScheduler();
 
 
 

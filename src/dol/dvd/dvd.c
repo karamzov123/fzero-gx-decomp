@@ -12,7 +12,6 @@
 #include "msl/string.h"
 extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 extern void __DVDPrintFatalMessage(void);
-extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern void __fstLoad(void);
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
@@ -98,8 +97,6 @@ void OSReport(const char *msg, ...);
 void OSCreateAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void OSRegisterVersion(const char *id);
-void OSSleepThread(OSThreadQueue *queue);
-void OSWakeupThread(OSThreadQueue *queue);
 BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
 BOOL DVDLowWaitCoverClose(DVDLowCallback callback);

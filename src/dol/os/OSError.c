@@ -38,9 +38,7 @@ u32 OSGetStackPointer();
 
 int vprintf(const char *, va_list);
 
-s32 OSDisableScheduler();
 
-s32 OSEnableScheduler();
 
 
 

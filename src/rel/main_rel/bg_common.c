@@ -115,8 +115,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 
@@ -574,8 +572,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -955,8 +951,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1094,8 +1088,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1385,8 +1377,6 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 extern u8 get_line_active;
 extern void *starter_compo_images[2];
-extern s32 OSIsThreadTerminated(void *thread);
-extern void OSCancelThread(void *thread);
 extern void load_cancel_all(void);
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
@@ -1874,9 +1864,6 @@ s32 starter_compo_decode_thread(void) {
 }
 
 extern s32 starter_compo_decode_thread(void);
-extern s32 OSIsThreadTerminated(void *thread);
-extern BOOL OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 priority, u16 attr);
-extern s32 OSResumeThread(void *thread);
 
 void starter_compo_read_done_callback(void) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {

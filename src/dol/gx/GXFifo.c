@@ -15,8 +15,6 @@ OSThread *gx_current_thread;
 __GXFifoObj *gx_gp_fifo;
 __GXFifoObj *gx_cpu_fifo;
 
-s32 OSResumeThread(OSThread *thread);
-s32 OSSuspendThread(OSThread *thread);
 void PPCSync(void);
 void GXFlush(void);
 void __GXFifoReadEnable(void);
@@ -27,7 +25,6 @@ void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr);
 void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr);
 void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark);
 void __GXSaveCPUFifoAux(__GXFifoObj *realFifo);
-OSThread *OSGetCurrentThread(void);
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 static void GXOverflowHandler(s16 interrupt, OSContext* context) {

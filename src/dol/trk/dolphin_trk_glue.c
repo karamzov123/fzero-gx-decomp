@@ -1,4 +1,5 @@
 #include "dol/trk_memory.h"
+#include <dolphin/os/OSThread.h>
 #include "dolphin/os/OSCache.h"
 #include "dolphin/os/OSError.h"
 
@@ -29,7 +30,6 @@ const u32 trk_board_display_strings[65] = {
 };
 
 extern void PPCHalt(void);
-extern s32 OSEnableScheduler(void);
 void TRKInterruptHandler(void);
 
 extern int Hu_IsStub(void);

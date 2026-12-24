@@ -9,7 +9,6 @@
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK state mutated by exception handlers */
 typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
-typedef void *(*OSThreadStartFunction)(void *);
 
 enum OS_THREAD_STATE {
     OS_THREAD_STATE_NULL = 0,
@@ -40,14 +39,11 @@ AT_EXTERN OSThread *__OSCurrentThread AT_ADDRESS(FZGX_ADDR___OSCurrentThread);
 AT_EXTERN OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);
 AT_EXTERN OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext);
 
-void OSInitThreadQueue(OSThreadQueue *queue);
 void UnsetRun(OSThread *thread);
 OSPriority __OSGetEffectivePriority(OSThread *thread);
 OSThread *SetEffectivePriority(OSThread *thread, OSPriority priority);
 OSThread *SelectThread(BOOL yield);
 void __OSReschedule(void);
-void OSExitThread(void *val);
-void OSWakeupThread(OSThreadQueue *queue);
 u32 OSGetStackPointer(void);
 OSContext *OSGetCurrentContext(void);
 void __OSUnlockAllMutex(OSThread *thread);

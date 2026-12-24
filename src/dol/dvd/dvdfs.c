@@ -36,8 +36,6 @@ BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 off
                          void (*callback)(s32 result, DVDCommandBlock *block), s32 prio);
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
-void OSSleepThread(OSThreadQueue *queue);
-void OSWakeupThread(OSThreadQueue *queue);
 
 BOOL DVDGetCurrentDir(char *path, u32 maxlen);
 void cbForReadAsync(s32 result, DVDCommandBlock *block);

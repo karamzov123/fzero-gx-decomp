@@ -114,11 +114,8 @@ void __OSDoHotReset(s32 reset_code) {
 
 extern BOOL __PADDisableRecalibration(BOOL);
 extern OSSram *__OSLockSram(void);
-extern int OSEnableScheduler(void);
 extern void LCDisable(void);
-extern u32 OSDisableScheduler(void);
 extern BOOL __OSSyncSram(void);
-extern void OSCancelThread(OSThread *);
 extern void __OSReboot(u32, u32);
 extern void __OSStopAudioSystem(void);
 extern void __OSUnlockSram(u32);
