@@ -105,5 +105,10 @@ count) links on the GameCube and breaks on a 64-bit host.
 - `lab.py`: compiles candidate texts of one file and compares objects in three regions; see its docstring. Used for
   every hand search of the device audit.
 - `casts.py FILE...`: strips redundant pointer casts around names and string literals.
+- `ptr_casts.py FILE...`: removes every pointer cast that neither MWCC nor a C11 host compiler needs, by bisection.
+- `callbacks.py`: gives functions cast to a callback type that type's parameters, and drops the cast.
+- `gotos.py`, `for_loops.py`: gotos and counted while loops as structured statements.
+- `fold_temps.py`, `ptr_locals.py`: folds one-use temporaries; pointer types for integer locals that hold an address.
+- `reindent.py`: whitespace-only indentation of functions written against the left margin.
 - When retail's frame is 8 bytes larger than the C gives, look for an inlined helper with its own local, or a local
   that is never read, before keeping a steering construct. This replaced the one-member struct wrappers in the DOL.
