@@ -1482,7 +1482,7 @@ s32 sels_get_time_left(void) {
 void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course) {
     stage_load_select(*course);
     event_set_manager(manager);
-    *result = event_set(sels_str_task_mini_stage_disp, (TaskCallback)SelS_MiniStageDisp, course, level);
+    *result = event_set(sels_str_task_mini_stage_disp, SelS_MiniStageDisp, course, level);
 }
 /* fzgx:end sels_init_mini_stage */
 

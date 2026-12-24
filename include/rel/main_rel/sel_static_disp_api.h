@@ -34,7 +34,7 @@ void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
 s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 void sels_set_unavailable_mul_color(void);
 void sels_reset_mul_color(void);
-void SelS_MiniStageDisp(u8 *course_ptr);
+void SelS_MiniStageDisp(void *context);
 void sels_disp_next_course(u8 course);
 void sels_disp_time_left(void);
 void sels_disp_separator_bar(s32 x, s32 y, s32 width, s32 alternate);

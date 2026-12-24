@@ -166,7 +166,7 @@ extern void effect_init(void);
 extern void effect_exit(void);
 extern void light_init_buf(void *);
 extern u32 light_calc_buf_size(u16, u16, u16);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
@@ -285,7 +285,7 @@ void winning_free_winner_robs(void);
 void winning_draw_player_tags(void);
 void winning_preload_other_robs(void);
 void winning_load_other_robs(void);
-void set_other_rob_pos(Rob *rob);
+void set_other_rob_pos(void *context);
 void winning_load_other_rob(s32 racer);
 void winning_free_other_robs(void);
 void winning_activate_robs(void);
@@ -1199,7 +1199,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     event_set("WinningCalc", WinningCalc, NULL, 5);
     event_set_manager(disp_manager);
     light_init_buf(winning_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, winning_light_buffer, 3);
+    event_set("LightMain", LightMain, winning_light_buffer, 3);
     event_set("mot_light_calc", mot_light_calc, NULL, 5);
     event_set("WinningDisp", WinningDisp, NULL, 10);
     event_set("mot_light_disp", mot_light_disp, NULL, 11);
@@ -1686,7 +1686,8 @@ void winning_load_other_robs(void) {
 /* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
  * GX has the same constants. */
-void set_other_rob_pos(Rob *rob) {
+void set_other_rob_pos(void *context) {
+    Rob *rob = context;
     s16 n = rob->winner;
     StageInfo *info = (StageInfo *)current_background.work;
 
@@ -1723,7 +1724,7 @@ static inline void winning_rob_create(s16 id) {
     rob->winner = winning_other_rob_place;
     event_set_manager(winning_scene_calc_event_manager);
     event_set("RobExec", RobExec, rob, 10);
-    event_set("set_other_rob_pos", (TaskCallback)set_other_rob_pos, rob, 11);
+    event_set("set_other_rob_pos", set_other_rob_pos, rob, 11);
     event_set_manager(winning_scene_disp_event_manager);
     event_set("RobDispClip", RobDispClip, rob, 10);
 }

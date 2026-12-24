@@ -152,7 +152,8 @@ void light_init_buf(u8 *buf) {
     light_current_mask = 0;
 }
 
-void LightMain(u8 *buf) {
+void LightMain(void *context) {
+    u8 *buf = context;
     int i;
 
     av_copy_memset_lc(buf, 0, light_objects_size + light_specs_size + light_sets_size);

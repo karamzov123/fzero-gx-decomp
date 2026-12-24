@@ -59,7 +59,7 @@ extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void scene_models_load(u32);
 extern void DrawOrdSys(void);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 
 /* wording of a string literal in the USA and the Japanese release */
 #if VERSION == VERSION_JPN
@@ -3866,7 +3866,7 @@ void _prolog(void) {
     profile_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     light_init_buf(profile_light_buffer);
     event_set_manager(profile_disp_event_manager);
-    event_set("LightMain", (TaskCallback)LightMain, profile_light_buffer, 2);
+    event_set("LightMain", LightMain, profile_light_buffer, 2);
     sound_scene_begin();
     bitmap_load(0x65);
     bitmap_load(0x6D);

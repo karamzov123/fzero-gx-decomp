@@ -865,21 +865,21 @@ extern void mathutil_mtxA_rotate_z(s32 value);
 extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 
 void effect_init(void);
-void Effect(void);
+void Effect(void *context);
 void effect_exit(void);
-void EffectDisp(void);
-void EffectDispBefore(void);
-void EffectDispAfter(void);
+void EffectDisp(void *context);
+void EffectDispBefore(void *context);
+void EffectDispAfter(void *context);
 s16 effect_spawn_for_car(const void *source);
 s16 effect_spawn_for_car_pool2(EffectObject *source);
 void effect_free_type(s32 type);
 void effect_reset(void);
-void effect_init_car_effect(void *effect);
-void effect_update_car_effect(void *effect);
-void effect_draw_car_effect(void *effect);
-void effect_exit_car_effect(void *effect);
-void effect_init_car_colip(void *effect);
-void effect_update_car_colip(void *effect);
+void effect_init_car_effect(EffectObject *effect);
+void effect_update_car_effect(EffectObject *effect);
+void effect_draw_car_effect(EffectObject *effect);
+void effect_exit_car_effect(EffectObject *effect);
+void effect_init_car_colip(EffectObject *effect);
+void effect_update_car_colip(EffectObject *effect);
 void effect_draw_car_colip(EffectObject *effect);
 void effect_exit_car_colip(EffectObject *effect);
 void effect_init_dummy(EffectObject *effect);
@@ -890,7 +890,7 @@ void effect_init_coli_particle(EffectObject *effect);
 void effect_update_coli_particle(EffectObject *effect);
 void effect_draw_coli_particle(EffectObject *effect);
 void effect_exit_coli_particle(EffectObject *effect);
-void effect_init_drift_ptcl(void *obj);
+void effect_init_drift_ptcl(EffectObject *effect);
 void effect_update_drift_ptcl(EffectObject *self);
 void effect_draw_drift_ptcl(EffectObject *effect);
 void effect_exit_drift_ptcl(EffectObject *effect);
@@ -980,10 +980,10 @@ void effect_init_car_jump_ptcl(EffectObject *object);
 void effect_update_car_jump_ptcl(EffectObject *p);
 void effect_draw_car_jump_ptcl(EffectObject *obj);
 void effect_exit_car_jump_ptcl(EffectObject *effect);
-void effect_init_hboard_plane(void *effect);
-void effect_update_hboard_plane(void *effect);
-void effect_draw_hboard_plane(void *effect);
-void effect_exit_hboard_plane(void *effect);
+void effect_init_hboard_plane(EffectObject *effect);
+void effect_update_hboard_plane(EffectObject *effect);
+void effect_draw_hboard_plane(EffectObject *effect);
+void effect_exit_hboard_plane(EffectObject *effect);
 void effect_draw_hboard_plane_impl(void *effect);
 void effect_draw_hboard_plane_distort_tex(void *effect);
 void effect_draw_hboard_plane_distort_ring(void *effect);
@@ -1003,7 +1003,7 @@ void effect_update_car_spin_atk(EffectObject *e);
 void effect_draw_car_spin_atk(EffectObject *object);
 void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node);
 void effect_init_car_break_smoke(EffectObject *object);
-void effect_update_car_break_smoke(u8 *effect);
+void effect_update_car_break_smoke(EffectObject *effect);
 void effect_draw_car_break_smoke(EffectObject *self);
 void effect_draw_smoke_node(ArgObj *draw_node);
 void effect_exit_car_break_smoke(EffectObject *effect);
@@ -1016,7 +1016,7 @@ void effect_exit_car_break_ptcl(EffectObject *effect);
 void effect_update_car_break_ptcl(EffectObject *effect);
 void effect_draw_car_break_ptcl(EffectObject *);
 void effect_init_car_break_ball(EffectObject *obj);
-void effect_update_car_break_ball(void *effect);
+void effect_update_car_break_ball(EffectObject *effect);
 void effect_draw_car_break_ball(EffectObject *object);
 void effect_draw_car_break_ball_node(BreakBallDrawNode *node);
 void effect_exit_car_break_ball(EffectObject *effect);
@@ -1045,7 +1045,7 @@ void effect_init_car_bomb_missile(EffectObject *object);
 void effect_exit_car_bomb_missile(EffectObject *effect);
 void effect_update_car_bomb_missile(EffectObject *effect);
 void effect_draw_car_bomb_missile(EffectObject *effect);
-void effect_init_car_bomb_missile_smoke(u8 *object);
+void effect_init_car_bomb_missile_smoke(EffectObject *effect);
 void effect_update_car_bomb_missile_smoke(EffectObject *obj);
 void effect_draw_car_bomb_missile_smoke(EffectObject *effect);
 void effect_exit_car_bomb_missile_smoke(EffectObject *effect);
@@ -1088,19 +1088,19 @@ char *effect_type_names[68] = {
 };
 typedef void (*EffectHandler)(EffectObject *);
 EffectHandler effect_init_funcs[69] = {
-    effect_init_coli_particle, (EffectHandler)effect_init_car_effect, (EffectHandler)effect_init_drift_ptcl,
-    effect_init_carstab_srip01, (EffectHandler)effect_init_car_colip, effect_init_car_thunder01,
+    effect_init_coli_particle, effect_init_car_effect, effect_init_drift_ptcl,
+    effect_init_carstab_srip01, effect_init_car_colip, effect_init_car_thunder01,
     effect_init_rocket_start_e3scn, effect_init_rstart_e3scn_ptcl, effect_init_rstart_e3scn_ptclfrag,
     effect_init_rstart_e3scn_ring, effect_init_car_front_thunder, effect_init_car_front_thunder_out,
     effect_init_car_belt, effect_init_car_smoke, effect_init_car_repair,
     effect_init_car_spark, effect_init_car_thunder02, effect_init_car_thunder03,
     effect_init_car_emergency, effect_init_bg_thunder01, effect_init_car_leaf,
     effect_init_car_hitmark, effect_init_car_hitmark2, (EffectHandler)effect_init_car_turbo_end,
-    effect_init_car_jump_ptcl, (EffectHandler)effect_init_hboard_plane, effect_init_car_water,
+    effect_init_car_jump_ptcl, effect_init_hboard_plane, effect_init_car_water,
     effect_init_car_water_smoke, effect_init_car_spin_atk, effect_init_car_break_smoke,
     effect_init_car_break_start_ptcl, effect_init_car_break_ptcl, effect_init_car_break_ball,
     effect_init_car_break_ball_bomb, effect_init_car_bomb_fire, effect_init_car_bomb_missile,
-    (EffectHandler)effect_init_car_bomb_missile_smoke, effect_init_car_ufo, effect_init_car_bomb_ctrl,
+    effect_init_car_bomb_missile_smoke, effect_init_car_ufo, effect_init_car_bomb_ctrl,
     effect_init_car_dirt, effect_init_dummy, effect_init_dummy,
     effect_init_dummy, effect_init_dummy, effect_init_dummy,
     effect_init_dummy, effect_init_dummy, effect_init_dummy,
@@ -1113,17 +1113,17 @@ EffectHandler effect_init_funcs[69] = {
     effect_init_dummy, effect_init_dummy, NULL
 };
 EffectHandler effect_update_funcs[69] = {
-    effect_update_coli_particle, (EffectHandler)effect_update_car_effect, effect_update_drift_ptcl,
-    effect_update_carstab_srip01, (EffectHandler)effect_update_car_colip, effect_update_car_thunder01,
+    effect_update_coli_particle, effect_update_car_effect, effect_update_drift_ptcl,
+    effect_update_carstab_srip01, effect_update_car_colip, effect_update_car_thunder01,
     effect_update_rocket_start_e3scn, effect_update_rstart_e3scn_ptcl, effect_update_rstart_e3scn_ptclfrag,
     effect_update_rstart_e3scn_ring, effect_update_car_front_thunder, effect_update_car_front_thunder_out,
     effect_update_car_belt, effect_update_car_smoke, effect_update_car_repair,
     effect_update_car_spark, effect_update_car_thunder02, effect_update_car_thunder03,
     effect_update_car_emergency, effect_update_bg_thunder01, effect_update_car_leaf,
     effect_update_car_hitmark, effect_update_car_hitmark2, effect_update_car_turbo_end,
-    effect_update_car_jump_ptcl, (EffectHandler)effect_update_hboard_plane, effect_update_car_water,
-    effect_update_car_water_smoke, effect_update_car_spin_atk, (EffectHandler)effect_update_car_break_smoke,
-    effect_update_car_break_start_ptcl, effect_update_car_break_ptcl, (EffectHandler)effect_update_car_break_ball,
+    effect_update_car_jump_ptcl, effect_update_hboard_plane, effect_update_car_water,
+    effect_update_car_water_smoke, effect_update_car_spin_atk, effect_update_car_break_smoke,
+    effect_update_car_break_start_ptcl, effect_update_car_break_ptcl, effect_update_car_break_ball,
     effect_update_car_break_ball_bomb, effect_update_car_bomb_fire, effect_update_car_bomb_missile,
     effect_update_car_bomb_missile_smoke, effect_update_car_ufo, effect_update_car_bomb_ctrl,
     effect_update_car_dirt, effect_update_dummy, effect_update_dummy,
@@ -1138,7 +1138,7 @@ EffectHandler effect_update_funcs[69] = {
     effect_update_dummy, effect_update_dummy, NULL
 };
 EffectHandler effect_draw_funcs[69] = {
-    effect_draw_coli_particle, (EffectHandler)effect_draw_car_effect, effect_draw_drift_ptcl,
+    effect_draw_coli_particle, effect_draw_car_effect, effect_draw_drift_ptcl,
     effect_draw_carstab_srip01, effect_draw_car_colip, effect_draw_car_thunder01,
     effect_draw_rocket_start_e3scn, effect_draw_rstart_e3scn_ptcl, effect_draw_rstart_e3scn_ptclfrag,
     effect_draw_rstart_e3scn_ring, effect_draw_car_front_thunder, effect_draw_car_front_thunder_out,
@@ -1146,7 +1146,7 @@ EffectHandler effect_draw_funcs[69] = {
     effect_draw_car_spark, effect_draw_car_thunder02, effect_draw_car_thunder03,
     effect_draw_car_emergency, effect_draw_bg_thunder01, (EffectHandler)effect_draw_car_leaf,
     (EffectHandler)effect_draw_car_hitmark, effect_draw_car_hitmark2, effect_draw_car_turbo_end,
-    effect_draw_car_jump_ptcl, (EffectHandler)effect_draw_hboard_plane, effect_draw_car_water,
+    effect_draw_car_jump_ptcl, effect_draw_hboard_plane, effect_draw_car_water,
     effect_draw_car_water_smoke, effect_draw_car_spin_atk, effect_draw_car_break_smoke,
     effect_draw_car_break_start_ptcl, effect_draw_car_break_ptcl, effect_draw_car_break_ball,
     effect_draw_car_break_ball_bomb, effect_draw_car_bomb_fire, effect_draw_car_bomb_missile,
@@ -1163,7 +1163,7 @@ EffectHandler effect_draw_funcs[69] = {
     effect_draw_dummy, effect_draw_dummy, NULL
 };
 EffectHandler effect_exit_funcs[69] = {
-    effect_exit_coli_particle, (EffectHandler)effect_exit_car_effect, effect_exit_drift_ptcl,
+    effect_exit_coli_particle, effect_exit_car_effect, effect_exit_drift_ptcl,
     effect_exit_carstab_srip01, effect_exit_car_colip, effect_exit_car_thunder01,
     effect_exit_rocket_start_e3scn, effect_exit_rstart_e3scn_ptcl, effect_exit_rstart_e3scn_ptclfrag,
     effect_exit_rstart_e3scn_ring, effect_exit_car_front_thunder, effect_exit_car_front_thunder_out,
@@ -1171,7 +1171,7 @@ EffectHandler effect_exit_funcs[69] = {
     effect_exit_car_spark, effect_exit_car_thunder02, effect_exit_car_thunder03,
     effect_exit_car_emergency, effect_exit_bg_thunder01, effect_exit_car_leaf,
     effect_exit_car_hitmark, effect_exit_car_hitmark2, effect_exit_car_turbo_end,
-    effect_exit_car_jump_ptcl, (EffectHandler)effect_exit_hboard_plane, effect_exit_car_water,
+    effect_exit_car_jump_ptcl, effect_exit_hboard_plane, effect_exit_car_water,
     effect_exit_car_water_smoke, effect_exit_car_spin_atk, effect_exit_car_break_smoke,
     effect_exit_car_break_start_ptcl, effect_exit_car_break_ptcl, effect_exit_car_break_ball,
     effect_exit_car_break_ball_bomb, effect_exit_car_bomb_fire, effect_exit_car_bomb_missile,
@@ -1259,7 +1259,7 @@ void effect_init(void) {
 /* fzgx:end effect_init */
 
 /* fzgx:begin Effect */
-void Effect(void) {
+void Effect(void *context) {
     s32 count;
     EffectObject *entry;
 
@@ -1343,7 +1343,7 @@ void effect_exit(void) {
 /* fzgx:end effect_exit */
 
 /* fzgx:begin EffectDisp */
-void EffectDisp(void) {
+void EffectDisp(void *context) {
 
     u32 value;
     EffectObject *entry;
@@ -1440,7 +1440,7 @@ void EffectDisp(void) {
 /* fzgx:end EffectDisp */
 
 /* fzgx:begin EffectDispBefore */
-void EffectDispBefore(void) {
+void EffectDispBefore(void *context) {
     EffectObject *effect;
     s32 count;
     s32 remaining;
@@ -1468,7 +1468,7 @@ void EffectDispBefore(void) {
 /* fzgx:end EffectDispBefore */
 
 /* fzgx:begin EffectDispAfter */
-void EffectDispAfter(void) {
+void EffectDispAfter(void *context) {
 
     s32 count;
     EffectObject *entry;
@@ -1704,37 +1704,37 @@ void effect_reset(void) {
 /* fzgx:begin effect_init_car_effect */
 // effect_init_car_effect: wrapper that calls effect_car_init
 
-void effect_init_car_effect(void *effect) {
+void effect_init_car_effect(EffectObject *effect) {
     effect_car_init(effect);
 }
 /* fzgx:end effect_init_car_effect */
 
 /* fzgx:begin effect_update_car_effect */
-void effect_update_car_effect(void *effect) {
+void effect_update_car_effect(EffectObject *effect) {
     effect_car_update(effect);
 }
 /* fzgx:end effect_update_car_effect */
 
 /* fzgx:begin effect_draw_car_effect */
-void effect_draw_car_effect(void *effect) {
+void effect_draw_car_effect(EffectObject *effect) {
     effect_car_draw(effect);
 }
 /* fzgx:end effect_draw_car_effect */
 
 /* fzgx:begin effect_exit_car_effect */
-void effect_exit_car_effect(void *effect) {
+void effect_exit_car_effect(EffectObject *effect) {
     effect_car_exit(effect);
 }
 /* fzgx:end effect_exit_car_effect */
 
 /* fzgx:begin effect_init_car_colip */
-void effect_init_car_colip(void *effect) {
+void effect_init_car_colip(EffectObject *effect) {
     effect_car_colip_init(effect);
 }
 /* fzgx:end effect_init_car_colip */
 
 /* fzgx:begin effect_update_car_colip */
-void effect_update_car_colip(void *effect) {
+void effect_update_car_colip(EffectObject *effect) {
     effect_car_colip_update(effect);
 }
 /* fzgx:end effect_update_car_colip */
@@ -1822,7 +1822,7 @@ typedef struct DriftPtclEffect {
     f32 drag_target;
 } DriftPtclEffect;
 
-void effect_init_drift_ptcl(void *obj) {
+void effect_init_drift_ptcl(EffectObject *obj) {
     DriftPtclEffect *self = (DriftPtclEffect *)obj;
     if (self->timer == 0) {
         u32 s = effect_rand_seed * 0x41c64e6d + 0x3039;
@@ -4752,25 +4752,25 @@ void effect_exit_car_jump_ptcl(EffectObject *effect) {
 int effect_init_hboard_plane_impl();
 int effect_exit_hboard_plane_impl();
 int effect_update_hboard_plane_impl();
-void effect_init_hboard_plane(void *effect) {
+void effect_init_hboard_plane(EffectObject *effect) {
     effect_init_hboard_plane_impl(effect);
 }
 /* fzgx:end effect_init_hboard_plane */
 
 /* fzgx:begin effect_update_hboard_plane */
-void effect_update_hboard_plane(void *effect) {
+void effect_update_hboard_plane(EffectObject *effect) {
     effect_update_hboard_plane_impl(effect);
 }
 /* fzgx:end effect_update_hboard_plane */
 
 /* fzgx:begin effect_draw_hboard_plane */
-void effect_draw_hboard_plane(void *effect) {
+void effect_draw_hboard_plane(EffectObject *effect) {
     effect_draw_hboard_plane_impl(effect);
 }
 /* fzgx:end effect_draw_hboard_plane */
 
 /* fzgx:begin effect_exit_hboard_plane */
-void effect_exit_hboard_plane(void *effect) {
+void effect_exit_hboard_plane(EffectObject *effect) {
     effect_exit_hboard_plane_impl(effect);
 }
 /* fzgx:end effect_exit_hboard_plane */
@@ -5669,7 +5669,7 @@ void effect_init_car_break_smoke(EffectObject *object) {
 /* fzgx:end effect_init_car_break_smoke */
 
 /* fzgx:begin effect_update_car_break_smoke */
-void effect_update_car_break_smoke(u8 *effect) {
+void effect_update_car_break_smoke(EffectObject *effect) {
     EffectObject *o = (EffectObject *)effect;
     f32 delta;
     f32 accel_x;
@@ -6074,7 +6074,7 @@ void effect_init_car_break_ball(EffectObject *obj) {
 /* fzgx:end effect_init_car_break_ball */
 
 /* fzgx:begin effect_update_car_break_ball */
-void effect_update_car_break_ball(void *effect) {
+void effect_update_car_break_ball(EffectObject *effect) {
     ClosureEffectMatrix matrix;
     Vec3 position;
     Vec3 offset;
@@ -6988,7 +6988,7 @@ typedef struct BombMissileSmokeEffect {
     u16 angle;
 } BombMissileSmokeEffect;
 
-void effect_init_car_bomb_missile_smoke(u8 *object) {
+void effect_init_car_bomb_missile_smoke(EffectObject *object) {
     BombMissileSmokeEffect *obj = (BombMissileSmokeEffect *)object;
     u32 value;
 

@@ -109,7 +109,7 @@ extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void stage_preload(s32, s32);
 extern char *car_get_file_name(s16, char *, s32);
 extern void car_preload_common_textures(void);
@@ -5947,7 +5947,7 @@ void title_operation_init(void) {
         title_light_buf = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         light_init_buf(title_light_buf);
         event_set_manager(title_event_manager);
-        title_light_event = event_set("LightMain", (TaskCallback)LightMain, title_light_buf, 2);
+        title_light_event = event_set("LightMain", LightMain, title_light_buf, 2);
     }
 }
 
@@ -6008,7 +6008,7 @@ void title_card_init(void) {
         title_light_buf = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         light_init_buf(title_light_buf);
         event_set_manager(title_event_manager);
-        title_light_event = event_set("LightMain", (TaskCallback)LightMain, title_light_buf, 2);
+        title_light_event = event_set("LightMain", LightMain, title_light_buf, 2);
         title_license_card_disp_event = event_set("OperationCardDisp", OperationCardDisp, 0, 0x1C);
     }
 }

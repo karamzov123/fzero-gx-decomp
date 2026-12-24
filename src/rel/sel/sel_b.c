@@ -564,7 +564,7 @@ extern int memcard_is_card_inserted(int index);
 extern void *sels_get_emb_projection(u8 slot);
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern int memcard_get_game_card_serial(SelCardSerial *);
-extern void SelComDisp(void *task, f32 overwritten_float);
+extern void SelComDisp(void *context);
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void SelChallengerStandbyDisp(void *context);
 extern u32 game_progress_is_diamond_cup_unlocked(void);
@@ -573,7 +573,7 @@ extern s32 game_progress_is_course_owned(u8);
 extern int memcard_get_result(void);
 extern s32 memcard_has_succeeded(void);
 extern void memcard_forget_game_card(void);
-extern void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float);
+extern void SelSinglecheckDisp(void *context);
 extern void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 extern void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
 extern void sel_disp_vs_debug_text(RaceSelect *select);
@@ -643,7 +643,7 @@ extern void sels_disp_polygon_bg_reduced(void* mode);
 extern void sel_disp_player_window_numbers(void);
 extern void sprite_draw_tiled(FontDrawPacket *, f32, f32);
 extern u8 sel_half_size_views[0x18];
-extern s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value);
+extern s32 sel_car_map_view_callback(void *context);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 extern void sprite_set_cell_grid(s16, s16, s16, s16, s16, s16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -651,10 +651,10 @@ extern void sprite_draw_text_in_frame(u8 *color, const char *id, f32 x, f32 y, f
 extern void sel_disp_ac_entry(struct SelAcEntry *entry);
 extern void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag);
 extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
-extern s32 sel_pilot_view_callback(s16 *id);
+extern s32 sel_pilot_view_callback(void *context);
 extern void sprite_add_mask(void *);
 extern void sprite_use_mask(void *obj);
-extern s32 sel_pilot_view_callback_ac(s16 *id);
+extern s32 sel_pilot_view_callback_ac(void *context);
 extern f32 sprite_get_wide_x(s32 value);
 extern f32 sprite_get_wide_width(s32 value);
 extern void sel_window_cover_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
@@ -743,11 +743,11 @@ extern void sel_disp_ac_ghost_choice(s32 blink);
 extern void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y);
 extern void sels_disp_ax_course_record_window(u32, u32, u32, u32);
 extern void sprite_skew_callback(const FontDrawPacket *, FontVertex *);
-extern s32 sels_rob_view_callback(void *obj);
+extern s32 sels_rob_view_callback(void *context);
 extern void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 sels_car_view_callback(void *ctx, f32 unused_value);
 extern void sels_disp_rob(s16, Vec3 *, Vec3 *, Rob *, Rob *, s32);
-extern s32 sel_player_window_pilot_view_callback(s16 *id);
+extern s32 sel_player_window_pilot_view_callback(void *context);
 extern u32 sel_magcard_load_state;
 extern void sel_disp_magcard_data_message(s16 x, s16 y);
 extern void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s16 language, s32 variant);
@@ -2993,7 +2993,7 @@ void sel_disp_car_map_view(void) {
     } else {
         pos.y -= 2.0f;
     }
-    render_view_draw_to_image(sel_car_map_view, (RenderViewCallback)sel_car_map_view_callback, &pos);
+    render_view_draw_to_image(sel_car_map_view, sel_car_map_view_callback, &pos);
     packet = sprite_default_packet;
     if ((state->flags & 0x40000000) && sels_use_normal_car_map == 0) {
         offset = memcard_get_game_card_serial( (SelCardSerial *)(u32 *)(result)) == 1 ? 0.0f : 6.0f;
@@ -3077,7 +3077,8 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
 
 
 
-s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
+s32 sel_car_map_view_callback(void *context) {
+    SelCarMapViewVec *grid_pos = context;
     s16 id;
     RaceSelect *sel;
     f32 rowZ;
@@ -3366,7 +3367,7 @@ void sel_disp_player_window_car(s16 player, u8 window, s32 unavailable) {
 /* fzgx:end sel_disp_player_window_car */
 
 /* fzgx:begin SelComDisp */
-void SelComDisp(void *task, f32 overwritten_float) {
+void SelComDisp(void *task) {
     f32 text_scale;
     f32 x;
     font_reset();
@@ -3386,7 +3387,7 @@ void SelComDisp(void *task, f32 overwritten_float) {
 /* fzgx:end SelComDisp */
 
 /* fzgx:begin SelSinglecheckDisp */
-void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float) {
+void SelSinglecheckDisp(void *context) {
     f32 text_scale;
     f32 x;
     font_reset();
@@ -5108,7 +5109,7 @@ void sel_disp_pilot_view(void) {
         if (load_state == 4) {
             render_view_init( view, 0x70, 0x70);
             view->fov_y = 30.0f;
-            render_view_draw_to_image(view, (RenderViewCallback)sel_pilot_view_callback, &sel);
+            render_view_draw_to_image(view, sel_pilot_view_callback, &sel);
         }
         if (sel_half_size_views[0]) {
             pkt3.scale_x *= 2.0f;
@@ -5150,7 +5151,7 @@ void sel_disp_pilot_view_ac(void) {
     if (tab[idx * 0x14] == 4) {
         render_view_init(p, bitmap_get_image_width(pkt.image), bitmap_get_image_height(pkt.image));
         p->fov_y = 30.0f;
-        render_view_draw_to_image(p, (RenderViewCallback)sel_pilot_view_callback_ac, (void *)&idx);
+        render_view_draw_to_image(p, sel_pilot_view_callback_ac, (void *)&idx);
     }
 
     if (sel_half_size_views[0]) {
@@ -5165,7 +5166,8 @@ void sel_disp_pilot_view_ac(void) {
 /* fzgx:begin sel_pilot_view_callback */
 #define GAME_VEC3_H
 
-s32 sel_pilot_view_callback(s16 *id) {
+s32 sel_pilot_view_callback(void *context) {
+    s16 *id = context;
     Vec3 pos;
     Vec3 intr;
     Vec3 a;
@@ -5201,7 +5203,8 @@ s32 sel_pilot_view_callback(s16 *id) {
 /* fzgx:end sel_pilot_view_callback */
 
 /* fzgx:begin sel_pilot_view_callback_ac */
-s32 sel_pilot_view_callback_ac(s16 *id) {
+s32 sel_pilot_view_callback_ac(void *context) {
+    s16 *id = context;
     s16 k = sels_get_car_chara_id(race_select.players[*id].car);
     /* 41 entries: an s16 angle in degrees, then four floats */
     SelPilotViewCamera table[41] = {
@@ -5439,7 +5442,7 @@ void sel_disp_player_window_pilots(void) {
                 }
                 render_view_init(&sel_rob_views[n], 0x91, 0x72);
                 sel_rob_views[n].fov_y = 30.0f;
-                render_view_draw_as_sprite(&sel_rob_views[n], &pkt2, (RenderViewCallback)sel_player_window_pilot_view_callback, &j);
+                render_view_draw_as_sprite(&sel_rob_views[n], &pkt2, sel_player_window_pilot_view_callback, &j);
                 n++;
             }
         }
@@ -5448,7 +5451,8 @@ void sel_disp_player_window_pilots(void) {
 /* fzgx:end sel_disp_player_window_pilots */
 
 /* fzgx:begin sel_player_window_pilot_view_callback */
-s32 sel_player_window_pilot_view_callback(s16 *id) {
+s32 sel_player_window_pilot_view_callback(void *context) {
+    s16 *id = context;
     Vec3 pos;
     Vec3 intr;
     s16 col;
@@ -5639,7 +5643,7 @@ void SelMagCardDataDisp(void *context) {
     config.cam_intr_z = 0.0f;
     render_view_init(sel_rob_views, 640, 396);
     sel_rob_views[0].fov_y = 30.0f;
-    render_view_draw_as_sprite(sel_rob_views, &desc, (RenderViewCallback)sels_rob_view_callback, &config);
+    render_view_draw_as_sprite(sel_rob_views, &desc, sels_rob_view_callback, &config);
     SelS_DispSpriteBG();
     sels_disp_ac_bg_objects();
     sels_disp_ac_card_icons();

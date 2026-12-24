@@ -83,7 +83,7 @@ extern u8 sound_prev_car_laps[4];
 extern u8 sound_cars_by_distance[];
 extern void fix_camera_init(void *camera, f32 aspect);
 #include "rel/main_rel/task_manager.h"
-extern void FixCameraExec(FixCamera *camera);
+extern void FixCameraExec(void *context);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern void frustum_set(void *value);
@@ -2151,7 +2151,7 @@ typedef struct {
 
 
 extern void fix_camera_init(void *camera, f32 aspect);
-extern void FixCameraExec(FixCamera *camera);
+extern void FixCameraExec(void *context);
 
 void camera_setup_fix_view(s8 type) {
     s16 index;
@@ -2161,7 +2161,7 @@ void camera_setup_fix_view(s8 type) {
     camera_fix_view_pose = &fix_camera_pose;
     fix_camera_init(camera_fix_view_pose, get_aspect_ratio());
     event_set_manager((*(FixViewManagerView * *)&camera_manager)->exec_event_manager);
-    result = event_set("FixCameraExec", (TaskCallback)FixCameraExec, camera_fix_view_pose, 0x14);
+    result = event_set("FixCameraExec", FixCameraExec, camera_fix_view_pose, 0x14);
     {
         FixViewManagerView *camera = (*(FixViewManagerView * *)&camera_manager);
         index = camera->exec_event_count;

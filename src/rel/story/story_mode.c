@@ -162,7 +162,7 @@ extern void load_free_all_slots(void);
 extern void bitmap_preload(u32);
 extern s32 som_is_thread_running(void);
 extern void light_init_buf(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
 extern void reset_exec(void);
@@ -226,7 +226,7 @@ s32 story_mode_game_exit(void);
 void story_mode_disp_chapter_select(void);
 void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f32 x, f32 y);
 void story_mode_disp_mission(void);
-void disp_pause_menu(s32 *timer);
+void disp_pause_menu(void *context);
 void story_mode_remove_scenario_events(void);
 void story_mode_wait_for_loads(void);
 void story_mode_free_stream_buffer(uintptr_t *handle);
@@ -4455,7 +4455,7 @@ void _prolog(void) {
     }
     story_mode_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     light_init_buf(story_mode_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, story_mode_light_buffer, 2);
+    event_set("LightMain", LightMain, story_mode_light_buffer, 2);
     rel_loader_mode_main = story_mode_main;
     rel_loader_mode_draw = story_mode_draw;
     rel_loader_submode_init = story_mode_submode_init;
@@ -5461,7 +5461,7 @@ s32 story_mode_game_pause(void) {
     switch (state[0]) {
     case 1:
         event_set_manager(story_mode_draw_event_manager);
-        story_mode_pause_menu_event = event_set("disp_pause_menu", (TaskCallback)disp_pause_menu, &story_mode_pause_menu_timer, 5);
+        story_mode_pause_menu_event = event_set("disp_pause_menu", disp_pause_menu, &story_mode_pause_menu_timer, 5);
         story_mode_pause_menu_timer = 10;
         state[0] = 2;
         return 4;
@@ -5950,7 +5950,8 @@ void story_mode_disp_mission(void) {
 /* fzgx:end story_mode_disp_mission */
 
 /* fzgx:begin disp_pause_menu */
-void disp_pause_menu(s32 *timer) {
+void disp_pause_menu(void *context) {
+    s32 *timer = context;
     f32 f;
     FontDrawPacket pkt;
     u8 *state;

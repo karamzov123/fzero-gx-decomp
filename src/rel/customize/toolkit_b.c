@@ -186,12 +186,12 @@ extern s32 game_progress_is_car_owned_or_in_shop(s16);
 extern u32 car_get_kind_flags(s16);
 extern s32 game_progress_is_car_new(s16);
 extern s16 car_get_cost(s16);
-s32 customize_car_shop_view_callback(Vec3 *);
+s32 customize_car_shop_view_callback(void *context);
 void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 value, s16 id, s16 unavailable, s16 level, s16 special, u32 icon, s16 left, s16 right);
 void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);
-s32 customize_car_select_view_callback(Vec3 *);
+s32 customize_car_select_view_callback(void *context);
 void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right);
-s32 customize_garage_view_callback(s16 *);
+s32 customize_garage_view_callback(void *context);
 void customize_draw_garage_menu(s16 kind);
 /* The original calls here leave out the second argument, the flag every other caller but one sets to 1: r4 holds
  * whatever was last in it. A host build passes the 1. */
@@ -1525,7 +1525,8 @@ s32 customize_color_change_view_callback(void *context) {
 /* The machine select grid. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90026F74) keeps the two
    cell sizes in locals and centres each axis by half a cell times the cell count minus one; GX's constants
    are the folded products. */
-s32 customize_car_shop_view_callback(Vec3 *origin) {
+s32 customize_car_shop_view_callback(void *context) {
+    Vec3 *origin = context;
     Vec3 base = *origin;
     f32 width = 3.517647f;
     f32 depth = 3.517647f;
@@ -1585,7 +1586,8 @@ s32 customize_car_shop_view_callback(Vec3 *origin) {
 }
 
 /* The same grid for the garage, rows 3.6 apart, only the visible rows (AX fzD.customize.rel 0x900273A0). */
-s32 customize_car_select_view_callback(Vec3 *origin) {
+s32 customize_car_select_view_callback(void *context) {
+    Vec3 *origin = context;
     Vec3 base = *origin;
     f32 width = 3.517647f;
     f32 depth = 3.6f;
@@ -1658,7 +1660,8 @@ const f32 customize_unused_float_run_a_6 = 0.0f;
 const f32 customize_unused_float_run_a_7 = 0.0f;
 const f32 customize_unused_float_run_a_8 = 0.0f;
 
-s32 customize_garage_view_callback(s16 *selected) {
+s32 customize_garage_view_callback(void *context) {
+    s16 *selected = context;
     s16 order[4] = {0, 3, 2, 1};
     s16 base[4] = {0, 1, 2, 3};
     f32 mtx[3][4];
@@ -3719,7 +3722,7 @@ void CD_CarShopDisp(void *context) {
 #if VERSION != VERSION_JPN
         customize_render_views[0].aspect = 1.3333334f;
 #endif
-        render_view_draw_as_sprite(&customize_render_views[0], &view, (RenderViewCallback)customize_car_shop_view_callback, &origin);
+        render_view_draw_as_sprite(&customize_render_views[0], &view, customize_car_shop_view_callback, &origin);
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
@@ -3974,7 +3977,7 @@ void CD_FZCarSelDisp(void *context) {
 #if VERSION != VERSION_JPN
         customize_render_views[0].aspect = 1.3333334f;
 #endif
-        render_view_draw_as_sprite(&customize_render_views[0], &view, (RenderViewCallback)customize_car_select_view_callback, &origin);
+        render_view_draw_as_sprite(&customize_render_views[0], &view, customize_car_select_view_callback, &origin);
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
@@ -4090,7 +4093,7 @@ void CD_SaveNoSel(void *context) {
 #if VERSION != VERSION_JPN
     customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_garage_view_callback, &customize_state.garage_slot);
+    render_view_draw(&customize_render_views[0], customize_garage_view_callback, &customize_state.garage_slot);
     SelS_DispSpriteBG();
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
     sels_disp_message_bar_full(customize_get_message(TOOLKIT_B_MSG(43), customize_state.language));

@@ -90,7 +90,7 @@ extern void scene_models_preload(u32);
 extern void bitmap_preload(s32);
 extern void load_queue_reset_stream_buffer(void);
 extern void screen_fade_set_alpha(f32);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void sound_counter_set(u8, s16);
 extern s16 sels_get_cup_course(s16, s16);
 extern void sels_save_screen_change_time(void);
@@ -674,7 +674,7 @@ extern void result_ranking_update_course(u8 *sel, s16 port);
 extern void record_exit(void);
 extern u32 pad_si_types[4];
 extern int car_map_is_car_available(s16, SelCarMapCellRef *, s16, s16);
-extern void SelComDisp(void *task, f32 overwritten_float);
+extern void SelComDisp(void *context);
 extern u32 game_rand_seed;
 extern void sels_set_default_part_colors(s16, s16);
 extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
@@ -773,7 +773,7 @@ extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern void load_game_progress_from_save(void);
 u32 sel_game_data_loaded;
 extern void SelMagCardSucceedDisp(void *context);
-extern void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float);
+extern void SelSinglecheckDisp(void *context);
 u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;
 
@@ -891,7 +891,7 @@ void _prolog(void) {
     system_cursor.selected = 13;
     screen_fade_set_alpha(0.0f);
     event_set_manager(sel_draw_event_manager);
-    event_set("LightMain", (TaskCallback)LightMain, sel_light_buf, 2);
+    event_set("LightMain", LightMain, sel_light_buf, 2);
     race_select.show_button_guide = 1;
     race_select.screen_states = sel_screen_states;
     if (!(state->flags & 0x30)) {
@@ -2963,7 +2963,7 @@ void sel_init_player_cars(void) {
 /* fzgx:begin sel_com_init */
 void sel_com_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelComDisp", (TaskCallback)SelComDisp, 0, 8);
+    sel_disp_event = event_set("SelComDisp", SelComDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 }
@@ -6340,7 +6340,7 @@ void sel_magcard_succeed_exit(void) {
 /* fzgx:begin sel_singlecheck_init */
 void sel_singlecheck_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelSinglecheckDisp", (TaskCallback)SelSinglecheckDisp, 0, 8);
+    sel_disp_event = event_set("SelSinglecheckDisp", SelSinglecheckDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 }

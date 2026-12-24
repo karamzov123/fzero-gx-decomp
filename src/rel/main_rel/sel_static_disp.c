@@ -136,7 +136,7 @@ extern f32 sels_next_course_scroll;
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 extern void font_print_fit_width(f32 limit, const char *text);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
-extern void sprite_additive_callback(const FontDrawPacket *packet);
+extern void sprite_additive_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 #include "game/story_progress.h"
 extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
@@ -1267,7 +1267,8 @@ struct Obj {
 };
 
 
-s32 sels_rob_view_callback(Obj* obj) {
+s32 sels_rob_view_callback(void *context) {
+    Obj*obj = context;
     Vec3 cam_pos_copy;
     Vec3 cam_intr_copy;
     s16 index;
@@ -3832,7 +3833,7 @@ void sels_disp_rob_view_1p(RobView1pContext* self) {
 
     render_view_init(self->rob_views, 0x280, 0x18c);
     self->rob_views->fov_y = 3.0e1f;
-    render_view_draw_as_sprite(self->rob_views, &local, (RenderViewCallback)sels_rob_view_callback, self);
+    render_view_draw_as_sprite(self->rob_views, &local, sels_rob_view_callback, self);
 }
 
 
@@ -3971,7 +3972,7 @@ void sels_disp_rob_views_2p(struct RobViews2pContext *ctx) {
             }
             render_view_init(&ctx->rob_views[row], 0x1A0, 0xC0);
             ctx->rob_views[row].fov_y = 30.0f;
-            render_view_draw_as_sprite(&ctx->rob_views[row], &loc, (RenderViewCallback)sels_rob_view_callback, ctx);
+            render_view_draw_as_sprite(&ctx->rob_views[row], &loc, sels_rob_view_callback, ctx);
             row++;
         }
     }
@@ -4022,7 +4023,7 @@ void sels_disp_rob_views_4p(struct RobViews4pContext *ctx) {
             loc.scale_y *= 1.0857143f;
             render_view_init(&ctx->rob_views[view], 0xa0, 0x8c);
             ctx->rob_views[view].fov_y = 3.0e1f;
-            render_view_draw_as_sprite(&ctx->rob_views[view], &loc, (RenderViewCallback)sels_rob_view_callback, ctx);
+            render_view_draw_as_sprite(&ctx->rob_views[view], &loc, sels_rob_view_callback, ctx);
             view++;
         }
     }
@@ -4664,7 +4665,8 @@ static char *const sels_story_chapter_hints[][VERSION_SELECT(5, 5, 1)] = {
 #endif
 };
 
-void SelS_MiniStageDisp(u8 *course_ptr) {
+void SelS_MiniStageDisp(void *context) {
+    u8 *course_ptr = context;
     char buf[256];
     FontDrawPacket story_title;
     FontDrawPacket course_title;
@@ -6557,7 +6559,7 @@ void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scal
     pkt.color.g = v * tbl.e[(u8)idx].g;
     pkt.color.b = v * tbl.e[(u8)idx].b;
     pkt.flags = 0x4000000 + 0xA;
-    pkt.vertex_callback = (FontVertexCallback)sprite_additive_callback;
+    pkt.vertex_callback = sprite_additive_callback;
     SprToBuf(&pkt);
 }
 

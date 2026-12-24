@@ -22,7 +22,7 @@ extern void screen_fade_set_alpha(f32);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
 extern void fade_set_transparent(void);
-extern void fade_ctrl(FadeWork *);
+extern void fade_ctrl(void *context);
 extern void fade_ctrl_free_func(FadeWork *, u32);
 extern void event_set_free_func(s32, void (*)(FadeWork *, u32));
 extern void screen_fade_set_color(GXColor color);
@@ -265,7 +265,7 @@ void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
     fade_work.duration = duration;
     fade_work.event_manager = value;
     prev_manager = event_set_manager(value);
-    data->event_id = event_set((const char *)fade_str_fade_ctrl, (TaskCallback)fade_ctrl, &fade_work, 0);
+    data->event_id = event_set((const char *)fade_str_fade_ctrl, fade_ctrl, &fade_work, 0);
     event_set_free_func(data->event_id, fade_ctrl_free_func);
     event_set_manager(prev_manager);
 }
@@ -352,7 +352,8 @@ void fade_ctrl_free_func(FadeWork *obj, u32 reason) {
     }
 }
 
-void fade_ctrl(FadeWork *obj) {
+void fade_ctrl(void *context) {
+    FadeWork *obj = context;
     f32 base;
     u8 max;
     u8 elapsed;

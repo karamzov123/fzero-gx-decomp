@@ -250,10 +250,10 @@ void sprite_restore_wide_anchor(void);
 f32 sprite_get_wide_x(s32 value);
 f32 sprite_get_wide_width(s32 value);
 void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
-void sprite_two_color_callback(const FontDrawPacket *packet);
+void sprite_two_color_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct FontVertex *vertices);
 void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
-void sprite_additive_callback(const FontDrawPacket *packet);
+void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
 void sprite_round_outline_callback_0deg(const FontDrawPacket *packet, FontVertex *vertices);
@@ -1753,7 +1753,7 @@ void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
 /* fzgx:end sprite_skew_callback */
 
 /* fzgx:begin sprite_two_color_callback */
-void sprite_two_color_callback(const FontDrawPacket *packet) {
+void sprite_two_color_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     GXColor add;
     GXColor color;
 
@@ -1873,7 +1873,7 @@ void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *verti
 /* fzgx:end sprite_load_pixels_callback */
 
 /* fzgx:begin sprite_additive_callback */
-void sprite_additive_callback(const FontDrawPacket *packet) {
+void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     GXColor color;
 
     color.r = packet->color.r;

@@ -143,7 +143,7 @@ extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void mathutil_mtx_mult(void *, void *, void *);
-extern s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg);
+extern s32 phys_shadow_volumes_view_callback(void *context);
 extern void phys_draw_obj(PhysObj *);
 
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
@@ -4124,7 +4124,7 @@ static inline s32 phys_objs_overlap_xz(PhysShadowObjView *a, PhysShadowObjView *
     if ((r+b->radius*b->sx)*(r+b->radius*b->sx) >= phys_vec_sq_len(&d)) return 1;
     return 0;
 }
-s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg) {
+s32 phys_shadow_volumes_view_callback(void *context) {
     CarBody *car;
     CarBody *fetched_body;
     PhysShadowMtx matrix;
@@ -4286,7 +4286,7 @@ void PhysShadowPreRend(void *context) {
 
     phys_shadow.block.view.near_plane = 0.1f;
     phys_shadow.block.view.far_plane = 90000.0f;
-    render_view_draw_to_image(&phys_shadow.block.view, (RenderViewCallback)phys_shadow_volumes_view_callback, NULL);
+    render_view_draw_to_image(&phys_shadow.block.view, phys_shadow_volumes_view_callback, NULL);
 }
 
 /* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a

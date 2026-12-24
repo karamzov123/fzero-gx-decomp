@@ -91,7 +91,7 @@ extern void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index);
 extern void interview_load_robs(void);
 extern void interview_exec_robs(void);
 extern void interview_free_robs(void);
-extern void sp_winners_set();
+extern void sp_winners_set(void *context);
 extern void interview_load_sp_winner(void);
 extern void interview_update_extra_models(void);
 extern void interview_draw_extra_models(void);
@@ -93968,7 +93968,7 @@ extern void sound_scene_begin(void);
 extern void scene_models_load_effects(void);
 extern u32 light_calc_buf_size(u16,u16,u16);
 extern void light_init_buf(u8 *buf);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void av_material_set_ambient_color(f32,f32,f32);
@@ -94001,7 +94001,7 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     event_set("InterviewCalc", InterviewCalc, 0, 5);
     event_set_manager(disp_event_manager);
     light_init_buf(interview_light_buffer);
-    event_set("LightMain", (TaskCallback)LightMain, interview_light_buffer, 3);
+    event_set("LightMain", LightMain, interview_light_buffer, 3);
     event_set("mot_light_calc", mot_light_calc, 0, 5);
     event_set("InterviewDisp", InterviewDisp, 0, 0xB);
     event_set("mot_light_disp", mot_light_disp, 0, 0xC);
@@ -94503,7 +94503,8 @@ static void interview_scatter_pos(Vec3 *pos, u32 *seed) {
     pos->y = 3.0f + interview_rand15(seed) / 32767.0f;
 }
 
-void sp_winners_set(Rob *robot) {
+void sp_winners_set(void *context) {
+    Rob *robot = context;
     if (robot->character == 4) {
         Vec3 pos = {0.9f, 0.0f, 0.0f};
 
@@ -94559,7 +94560,7 @@ void interview_load_sp_winner(void) {
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
         event_set("RobExec", RobExec, obj, 10);
-        event_set("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
+        event_set("sp_winners_set", sp_winners_set, obj, 11);
         break;
     case 8:
         rob_load_without_arc(obj, 8, 0x10000000, mask);

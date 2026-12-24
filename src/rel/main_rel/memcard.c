@@ -401,7 +401,7 @@ extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32)
 extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
-extern void sprite_two_color_callback(const FontDrawPacket *packet);
+extern void sprite_two_color_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 extern void sprite_draw_window(GXColor *, f32, f32, f32, f32, f32);
 extern void sprite_set_offset(s32 x, s32 y);
 extern void sprite_set_alpha_scale(f32 value);
@@ -12544,7 +12544,7 @@ s32 memcard_update_game_save(void) {
     packet.scale_y = 0.5f;
     packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
     packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
+    packet.vertex_callback = sprite_two_color_callback;
     packet.z = 0.05f;
     SprToBuf(&packet);
     }
@@ -12560,7 +12560,7 @@ s32 memcard_update_game_save(void) {
     packet.scale_y = 0.5f;
     packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
     packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
+    packet.vertex_callback = sprite_two_color_callback;
     packet.alpha = 0.8f;
     packet.z = 0.05f;
     SprToBuf(&packet);
@@ -12577,7 +12577,7 @@ s32 memcard_update_game_save(void) {
     packet.scale_y = 0.5f;
     packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
     packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
+    packet.vertex_callback = sprite_two_color_callback;
     packet.alpha = 0.5f;
     packet.z = 0.05f;
     SprToBuf(&packet);
@@ -12594,7 +12594,7 @@ s32 memcard_update_game_save(void) {
     packet.scale_y = 0.5f;
     packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
     packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
-    packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
+    packet.vertex_callback = sprite_two_color_callback;
     packet.alpha = 0.2f;
     packet.z = 0.05f;
     SprToBuf(&packet);

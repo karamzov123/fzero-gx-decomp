@@ -74,8 +74,8 @@ typedef void (*BgWinResultSeFunc)(int, u8);
 
 extern void event_finish_current(void);
 #include "rel/main_rel/task_manager.h"
-extern void ex_time_cnt(u8 *value);
-extern void count_down_event(u8 *value);
+extern void ex_time_cnt(void *context);
+extern void count_down_event(void *context);
 extern void game_result_draw_view_messages(s32);
 extern void game_result_draw_view_end(int, int);
 extern u32 bitmap_is_loaded(s32);
@@ -162,7 +162,7 @@ void GameResultDisp(void *context) {
 
 /* the packet is only read: through a const pointer the GC/2.5 scheduler hoists the +0x54 load above the
  * saved-LR store, as retail does */
-void game_result_set_view_scissor(const FontDrawPacket *packet) {
+void game_result_set_view_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     s32 index = packet->vertex_callback_param;
 
     gx_cache_set_scissor(game_result_viewports[index][0], game_result_viewports[index][1], game_result_viewports[index][2],
@@ -417,7 +417,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 p.alpha = 1.0f - stretch4 / 20.0f;
             }
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
             if (work == 1 && p.alpha < 1.0f) {
@@ -446,7 +446,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.alpha = fade5;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
 
@@ -461,7 +461,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
         } else if (place < 9) {
@@ -476,7 +476,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.alpha = fade5;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
 
@@ -491,7 +491,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
         } else {
@@ -507,7 +507,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.flags = 0x400000A;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
 
@@ -522,7 +522,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.scale_y *= scale;
             p.flags = 0x400000B;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
 
@@ -537,7 +537,7 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
             p.alpha = fade5;
             p.flags = 0x4000005;
             CONVERT(p);
-            p.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+            p.vertex_callback = game_result_set_view_scissor;
             SET_VALUE(p, view);
             SprToBuf(&p);
         }
@@ -661,7 +661,8 @@ f32 game_result_get_lap_list_rows(u32 view) {
     return game_result_views[view].lap_list_rows;
 }
 
-void count_down_event(u8 *value) {
+void count_down_event(void *context) {
+    u8 *value = context;
     u8 time = *value;
 
     if (time == 0) {
@@ -671,7 +672,8 @@ void count_down_event(u8 *value) {
     }
 }
 
-void ex_time_cnt(u8 *value) {
+void ex_time_cnt(void *context) {
+    u8 *value = context;
     u8 time = *value;
 
     if (time == 0) {
@@ -713,7 +715,7 @@ void game_result_show_leader_gap(s32 index, u32 value, void *manager) {
         game_result_views[index].flags |= 8;
         game_result_views[index].lap_end_total_time = value;
         result = event_set_manager(manager);
-        event_set("count_down_event", (TaskCallback)count_down_event, &game_result_views[index].time_gap_timer, 13);
+        event_set("count_down_event", count_down_event, &game_result_views[index].time_gap_timer, 13);
         game_result_views[index].time_gap_timer = 0x3c;
         event_set_manager(result);
     }
@@ -753,7 +755,7 @@ void game_result_show_second_gap(void) {
             GameResultView *entry = (GameResultView *)((u8 *)game_result_views + offset);
             entry->flags |= 0x10;
             result = event_set_manager(value);
-            event_set("count_down_event", (TaskCallback)count_down_event, &entry->time_gap_timer, 13);
+            event_set("count_down_event", count_down_event, &entry->time_gap_timer, 13);
             (&game_result_views[0].time_gap_timer)[offset] = 0x3c;
             event_set_manager(result);
         }
@@ -766,7 +768,7 @@ void game_result_show_boost(s32 index, void *manager) {
     if (!(game_result_views[index].flags & 1)) {
         void *value = event_set_manager(manager);
 
-        event_set("ex_time_cnt", (TaskCallback)ex_time_cnt, &game_result_views[index].boost_timer, 13);
+        event_set("ex_time_cnt", ex_time_cnt, &game_result_views[index].boost_timer, 13);
         game_result_views[index].boost_timer = 0xff;
         event_set_manager(value);
         game_result_views[index].flags |= 1;
@@ -783,7 +785,7 @@ void game_result_show_final_lap(s32 index, void *manager) {
     if (!(obj->flags & 2)) {
         void *value = event_set_manager(manager);
 
-        event_set("ex_time_cnt", (TaskCallback)ex_time_cnt, &obj->final_lap_timer, 13);
+        event_set("ex_time_cnt", ex_time_cnt, &obj->final_lap_timer, 13);
         (&game_result_views[0].final_lap_timer)[offset] = 0xff;
         event_set_manager(value);
         obj->flags |= 2;
@@ -795,7 +797,7 @@ void game_result_show_lap_time(s32 index, u32 lap_time, u8 laps_done, void *mana
     GameResultView *entry;
 
     obj = event_set_manager(manager);
-    event_set("count_down_event", (TaskCallback)count_down_event, &(&game_result_views[0].flags)[index * 0x34] + 3, 13);
+    event_set("count_down_event", count_down_event, &(&game_result_views[0].flags)[index * 0x34] + 3, 13);
     (&game_result_views[0].flags)[index * 0x34 + 3] = 0x5a;
     event_set_manager(obj);
     entry = (GameResultView *)((u8 *)game_result_views + index * 0x34);
@@ -809,7 +811,7 @@ void game_result_show_lap_time(s32 index, u32 lap_time, u8 laps_done, void *mana
 void game_result_show_time_extension(s32 index, void *manager) {
     void *value = event_set_manager(manager);
 
-    event_set("ex_time_cnt", (TaskCallback)ex_time_cnt, &game_result_views[index].time_extension_timer, 13);
+    event_set("ex_time_cnt", ex_time_cnt, &game_result_views[index].time_extension_timer, 13);
     game_result_views[index].time_extension_timer = 0xff;
     event_set_manager(value);
     game_result_views[index].time_extension_timer = 0xff;
@@ -825,7 +827,7 @@ static void game_result_init_banner(FontDrawPacket *packet, s32 index, u32 image
     packet->z = z;
     packet->image = image;
     packet->flags = 0x400000A;
-    packet->vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+    packet->vertex_callback = game_result_set_view_scissor;
     packet->vertex_callback_param = (f32)index;
 }
 
@@ -872,7 +874,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     packet.flags = 0x400000A;
     packet.scale_y = scale_y;
     packet.vertex_callback_param = (f32)index;
-    packet.vertex_callback = (FontVertexCallback)game_result_set_view_scissor;
+    packet.vertex_callback = game_result_set_view_scissor;
     if (player->final_lap_timer > 110) {
         u32 colors[4] = {15, 7, 13, 5};
         f32 uvs[16] = {0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 0.5f, 0.0f, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f};

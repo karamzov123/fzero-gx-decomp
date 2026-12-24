@@ -73,7 +73,8 @@ void fix_camera_init(FixCamera *camera, f32 aspect) {
     camera->far = 90000.0f;
 }
 
-void FixCameraExec(FixCamera *camera) {
+void FixCameraExec(void *context) {
+    FixCamera *camera = context;
     mathutil_mtxA_push();
     camera->prevPos = camera->pos;
     mathutil_mtx_copy(camera->viewMtx, camera->prevViewMtx);

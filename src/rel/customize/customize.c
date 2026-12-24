@@ -55,7 +55,7 @@ u32 light_calc_buf_size(u16, u16, u16); /* rel/main_rel/light.c */
 void light_init_buf(void *); /* rel/main_rel/light.c */
 s32 load_queue_file(char *, s32); /* rel/main_rel/load.c */
 void DrawOrdSys(void); /* rel/main_rel/ord_tbl.c */
-void LightMain(void *); /* rel/main_rel/light.c */
+void LightMain(void *context); /* rel/main_rel/light.c */
 void emb_paste_clear_event_managers(void); /* rel/customize/emb_paste_editor.c */
 void emblem_maker_clear_event_managers(void); /* rel/customize/emblem.c */
 void timer_clear_unread_flag(void); /* rel/main_rel/_prolog_b.c */
@@ -164,7 +164,7 @@ s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returnin
 #else
 int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif
-void FixCameraExec(void *); /* rel/main_rel/bg_for.c */
+void FixCameraExec(void *context); /* rel/main_rel/bg_for.c */
 void game_progress_clear_new_parts(void); /* rel/main_rel/spline_d.c */
 void font_printf(const char*, ...); /* rel/main_rel/font.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */

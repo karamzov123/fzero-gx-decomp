@@ -90,7 +90,7 @@ extern void light_init_buf(void *);
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void event_exit(void);
-extern void LightMain(void *);
+extern void LightMain(void *context);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
 extern void bitmap_create_heap(int);
@@ -1955,7 +1955,8 @@ u32 pilotpoint_garage_control(void) {
 /* fzgx:end pilotpoint_garage_control */
 
 /* fzgx:begin pilotpoint_offer_part_view_callback */
-s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
+s32 pilotpoint_offer_part_view_callback(void *context) {
+    s16 *view_index = context;
     PPVec *eye;
     s16 slot;
     s16 kind;
@@ -2030,7 +2031,8 @@ s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
 /* fzgx:end pilotpoint_offer_part_view_callback */
 
 /* fzgx:begin pilotpoint_offer_pilot_view_callback */
-s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
+s32 pilotpoint_offer_pilot_view_callback(void *context) {
+    s16 *pilot_index = context;
     Rob *obj;
     s16 id;
     s32 off;
@@ -2617,7 +2619,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             if (parts_get_kind(pilotpoint_exchange.offers[i].id) == 1) {
                 spr.y += 7.0f;
             }
-            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, (RenderViewCallback)pilotpoint_offer_part_view_callback, &cnt0);
+            render_view_draw_as_sprite(&pilotpoint_offer_part_views[cnt0], &spr, pilotpoint_offer_part_view_callback, &cnt0);
             spr.y = savedY;
             cnt0++;
         }
@@ -2625,7 +2627,7 @@ void pilotpoint_draw_offers(s16 x, s16 y) {
             spr.x = x + 0x221;
             spr.flags |= 0x4000000;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_offer_pilot_scissor;
-            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, (RenderViewCallback)pilotpoint_offer_pilot_view_callback, &cnt1);
+            render_view_draw_as_sprite(&pilotpoint_offer_pilot_views[cnt1], &spr, pilotpoint_offer_pilot_view_callback, &cnt1);
             cnt1++;
         }
         if (i == pilotpoint_exchange.cursor) {

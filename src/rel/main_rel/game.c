@@ -318,7 +318,7 @@ extern void camera_set_wide_pers_level(u8);
 extern void free_camera_update(void);
 extern u32 live_camera_get_table_duration(void);
 extern void starter_init(void);
-extern void Starter(void *countdown, f32 unused_value);
+extern void Starter(void *context);
 extern void StarterDisp(void *context);
 extern void starter_exit(void);
 extern void get_line_update(void *);
@@ -429,7 +429,7 @@ extern void stage_load(u32 course);
 extern void stage_preload(u32, int);
 extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
 extern void light_init_buf(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void FogMain(void *context);
 extern void FogOff(void);
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
@@ -641,14 +641,14 @@ static inline void game_heap_report(u32 heap) { }
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-void dummy_count_up(u32 *frame_count);
+void dummy_count_up(void *context);
 void game_color_approach(u8 *value, const u8 *target, int step);
 uintptr_t replay_exit_gap(void);
 s32 game_update_replay_quit_confirm(void);
 void game_award_gp_prizes(void);
 void disp_fail_record(void *context);
 void game_format_prize_message(TicketMessage *msg);
-void disp_ticket_message(TicketMessage *box);
+void disp_ticket_message(void *context);
 void ticket_control(TicketMessage *obj);
 void game_save_race_result(s32 finished);
 s32 game_update_finish_wait(void);
@@ -660,7 +660,7 @@ s32 game_open_menu(u32 flags, u8 kind);
 s32 game_update_menu_input(void);
 void game_menu_disp(void *context);
 void game_update_menu(void);
-void car_status_check(CarBody *car);
+void car_status_check(void *context);
 void game_init_stage(void);
 void game_request_exit(void);
 void setting_gap(void *context);
@@ -676,14 +676,14 @@ void game_update_racer(CarBody *racer);
 void game_control_racer(CarBody *r);
 int game_check_race_end(RaceState *race);
 void game_update_pause_menu(void);
-void start_countdown(u16 *timer);
+void start_countdown(void *context);
 void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select);
 void game_preload_car_archives(void);
 void sound_init(SoundStreams *obj);
 void game_update_sound(void);
 void game_free_sound(void* context, int reason);
 void game_free_sound_noop(void);
-void time_count_dec(u32* count);
+void time_count_dec(void *context);
 void game_init_race_objects(void);
 void game_reset_race(void);
 void game_setup_race_start(void);
@@ -764,7 +764,7 @@ s32 game_is_sound_enabled(void);
 void game_request_immediate_exit(void);
 u32 game_get_race_heap(void);
 void game_reset_arrow_timers(void);
-void yajirushi_disp(f32 unused_value);
+void yajirushi_disp(void *context);
 void game_set_pause_flag(u32 paused);
 s32 game_get_countdown_timer(void);
 u32 game_is_replay_enabled(void);
@@ -1131,7 +1131,8 @@ static void game_debug_scenario(s32 cup) {
     OSReport("get scenario 9\n");
 }
 
-void dummy_count_up(u32 *frame_count) {
+void dummy_count_up(void *context) {
+    u32 *frame_count = context;
     if (game_submode != 0x29 || (game_race_state.flags & 0x800)) {
         return;
     }
@@ -1748,7 +1749,8 @@ void game_format_prize_message(TicketMessage *msg) {
 /* fzgx:end game_format_prize_message */
 
 /* fzgx:begin disp_ticket_message */
-void disp_ticket_message(TicketMessage *box) {
+void disp_ticket_message(void *context) {
+    TicketMessage *box = context;
     f32 fade;
     f32 scale;
     f32 alpha;
@@ -2909,7 +2911,8 @@ void game_update_menu(void) {
 /* fzgx:end game_update_menu */
 
 /* fzgx:begin car_status_check */
-void car_status_check(CarBody *car) {
+void car_status_check(void *context) {
+    CarBody *car = context;
     s32 sum;
     s32 flag;
     f32 frames;
@@ -3052,7 +3055,7 @@ void game_init_stage(void)
 
     game_reset_arrow_timers();
     event_set_manager(game_draw_event_manager);
-    game_yajirushi_disp_event = event_set("yajirushi_disp", (TaskCallback)yajirushi_disp, NULL, 0x1c);
+    game_yajirushi_disp_event = event_set("yajirushi_disp", yajirushi_disp, NULL, 0x1c);
     phys_init();
     event_set_manager(game_draw_event_manager);
     game_phys_obj_disp_event = event_set("PhysObjDisp", (TaskCallback)PhysObjDisp, NULL, 9);
@@ -3552,7 +3555,7 @@ void game_init_cars(void)
         pl->special_points = 0;
         if (game_race_state.mode == 2 && i == 0) {
             event_set_manager(game_main_event_manager);
-            game_car_status_check_event = event_set("car_status_check", (TaskCallback)car_status_check, res, 0x1E);
+            game_car_status_check_event = event_set("car_status_check", car_status_check, res, 0x1E);
         }
         sub = game_racer_entrants[i];
         if (sub != NULL) {
@@ -4531,7 +4534,8 @@ void game_update_pause_menu(void)
 /* fzgx:end game_update_pause_menu */
 
 /* fzgx:begin start_countdown */
-void start_countdown(u16 *timer) {
+void start_countdown(void *context) {
+    u16 *timer = context;
     s8 i;
 
     if (ghost_is_loading() != 0) {
@@ -4760,7 +4764,8 @@ void game_free_sound_noop(void) {
 /* fzgx:begin time_count_dec */
 // Decrement the counter while the associated state is active.
 
-void time_count_dec(u32* count) {
+void time_count_dec(void *context) {
+    u32*count = context;
     if (game_is_paused() == 0) {
         switch (game_submode) {
         case 0x29:
@@ -4902,16 +4907,16 @@ void game_init_race_objects(void) {
     }
     effect_init();
     event_set_manager(game_main_event_manager);
-    game_count_up_event = event_set("dummy_count_up", (TaskCallback)dummy_count_up, &game_race_state.dummy_frame_count, 13);
+    game_count_up_event = event_set("dummy_count_up", dummy_count_up, &game_race_state.dummy_frame_count, 13);
     if (!(game_race_state.flags & 0x1000000)) {
         event_set_manager(game_main_event_manager);
-        event_set("Effect", (TaskCallback)Effect, 0, 11);
+        event_set("Effect", Effect, 0, 11);
         event_set_manager(game_draw_event_manager);
-        event_set("EffectDispBefore", (TaskCallback)EffectDispBefore, 0, 0);
+        event_set("EffectDispBefore", EffectDispBefore, 0, 0);
         event_set_manager(game_draw_event_manager);
-        event_set("EffectDisp", (TaskCallback)EffectDisp, 0, 22);
+        event_set("EffectDisp", EffectDisp, 0, 22);
         event_set_manager(game_draw_event_manager);
-        event_set("EffectDispAfter", (TaskCallback)EffectDispAfter, 0, 27);
+        event_set("EffectDispAfter", EffectDispAfter, 0, 27);
     }
     if (mode_current != 10 && mode_current != 12) {
         check_reset();
@@ -4925,7 +4930,7 @@ void game_init_race_objects(void) {
     game_light_buffer = alloc_from_heap(__OSCurrHeap, size, "game.c", VERSION_SELECT(6063, 6076, 6016));
     light_init_buf(game_light_buffer);
     event_set_manager(game_draw_event_manager);
-    event_set("LightMain", (TaskCallback)LightMain, game_light_buffer, 3);
+    event_set("LightMain", LightMain, game_light_buffer, 3);
     game_heap_report(__OSCurrHeap);
     event_set_manager(game_draw_event_manager);
     event_set("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 25);
@@ -5347,7 +5352,7 @@ void game_init(void) {
     }
     game_reset_capture_count();
     event_set_manager(game_ui_event_manager);
-    event_set("time_count_dec", (TaskCallback)time_count_dec, &game_time_count_counter, 2);
+    event_set("time_count_dec", time_count_dec, &game_time_count_counter, 2);
 }
 /* fzgx:end game_init */
 
@@ -6437,8 +6442,8 @@ void game_race_start_init(void)
         event_set_manager(game_main_event_manager);
         event_set_create_mask(1);
         event_set_manager(game_main_event_manager);
-        game_start_countdown_event = event_set("start_countdown", (TaskCallback)start_countdown, &game_countdown_timer, 0xD);
-        game_starter_event = event_set("Starter", (TaskCallback)Starter, &game_countdown_timer, 0xD);
+        game_start_countdown_event = event_set("start_countdown", start_countdown, &game_countdown_timer, 0xD);
+        game_starter_event = event_set("Starter", Starter, &game_countdown_timer, 0xD);
         event_set_manager(game_draw_event_manager);
         game_starter_disp_event = event_set("StarterDisp", StarterDisp, NULL, 0x1A);
         event_clear_create_mask();
@@ -8156,7 +8161,7 @@ void game_reset_arrow_timers(void) {
 /* fzgx:begin yajirushi_disp */
 #include "mathutil_mtxA_z_axis_scaled.h"
 
-void yajirushi_disp(f32 unused_value) {
+void yajirushi_disp(void *context) {
     s16 e;
     CarBody *a;
     u32 id;
@@ -8354,7 +8359,7 @@ void game_start_prize_message(TaskManager *calc_manager, TaskManager *disp_manag
     value = event_set_manager(calc_manager);
     event_set("ticket_control", (TaskCallback)ticket_control, &game_prize_message, 30);
     event_set_manager(disp_manager);
-    event_set("disp_ticket_message", (TaskCallback)disp_ticket_message, &game_prize_message, 30);
+    event_set("disp_ticket_message", disp_ticket_message, &game_prize_message, 30);
     event_set_manager(value);
     game_prize_message.active = 1;
     game_format_prize_message(&game_prize_message);

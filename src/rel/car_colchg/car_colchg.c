@@ -74,7 +74,7 @@ extern void timer_set_main_events_done(void);
 extern void event_exit(void);
 extern void camera_manager_destroy(void);
 extern void car_free_stock_array(void *);
-extern void LightMain(u8 *buf);
+extern void LightMain(void *context);
 extern void screen_fade_set_alpha(f32);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void debug_text_printf(const char *, ...);
@@ -102,8 +102,8 @@ void colchg_mode_draw(void);
 void light_calc(void *context);
 void colchg_submode_init(void);
 void colchg_menu_disp(void *context);
-void colchg_selcar_disp(Car *cars);
-void colchg_selmate_disp(Car *cars);
+void colchg_selcar_disp(void *context);
+void colchg_selmate_disp(void *context);
 void colchg_chgcol_disp(Car *cars);
 void colchg_ezsel_disp(void *context);
 void colchg_save_disp(void *context);
@@ -145,7 +145,7 @@ void _prolog(void) {
     screen_fade_set_alpha(0.0f);
     av_material_set_ambient_color(0.25f, 0.25f, 0.25f);
     event_set_manager(colchg_disp_event_manager);
-    event_set("LightMain", (TaskCallback)LightMain, colchg_light_buf, 2);
+    event_set("LightMain", LightMain, colchg_light_buf, 2);
     event_set("light_calc", light_calc, 0, 3);
     for (i = 0; i < 2; i++) {
         render_view_init(&colchg_views[i], 0x200, 0x200);
@@ -242,7 +242,7 @@ void colchg_menu_exit(void) {
 void colchg_selcar_init(void) {
     colchg_load_cars();
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_selcar_disp", (TaskCallback)colchg_selcar_disp, colchg_cars, 8);
+    colchg_disp_event = event_set("colchg_selcar_disp", colchg_selcar_disp, colchg_cars, 8);
     fade_begin(1, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_selcar_init */
@@ -289,7 +289,7 @@ void colchg_selmate_init(void) {
     ColorEntry *entries = car_color_lists[colchg_select->car];
 
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_selmate_disp", (TaskCallback)colchg_selmate_disp, colchg_cars, 8);
+    colchg_disp_event = event_set("colchg_selmate_disp", colchg_selmate_disp, colchg_cars, 8);
     fade_begin(1, 15, colchg_disp_event_manager);
     colchg_select->material_id = entries[colchg_select->material_index].id;
     colchg_saved_color[0] = entries[colchg_select->material_index].color;
@@ -597,7 +597,8 @@ s32 colchg_car_from_below_view_callback(Car *car) {
 
 /* fzgx:begin colchg_selcar_disp */
 #include "rel/main_rel/car_name.h"
-void colchg_selcar_disp(Car *cars) {
+void colchg_selcar_disp(void *context) {
+    Car *cars = context;
     char format[32];
     char longest[32];
     char text[32];
@@ -656,7 +657,8 @@ static inline s16 colchg_count_materials(ColorEntry *entry) {
     return count;
 }
 
-void colchg_selmate_disp(Car *cars) {
+void colchg_selmate_disp(void *context) {
+    Car *cars = context;
     FontDrawPacket panel;
     s16 i;
     ColorEntry *entry;

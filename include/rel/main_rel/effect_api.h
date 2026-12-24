@@ -5,11 +5,11 @@
 
 u16 effect_rand15(void);
 void effect_init(void);
-void Effect(void);
+void Effect(void *context);
 void effect_exit(void);
-void EffectDisp(void);
-void EffectDispBefore(void);
-void EffectDispAfter(void);
+void EffectDisp(void *context);
+void EffectDispBefore(void *context);
+void EffectDispAfter(void *context);
 s16 effect_spawn_for_car(const void *source);
 void effect_free_type(s32 type);
 void effect_reset(void);

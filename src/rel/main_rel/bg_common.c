@@ -1120,7 +1120,7 @@ extern void starter_compo_read_done_callback(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
-void Starter(void *countdown, f32 unused_value) {
+void Starter(void *countdown) {
     StarterRecord *rec;
     s32 view_count;
     s32 j;
