@@ -132,13 +132,14 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
   spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
   for `gxutil_set_fog_color` alone (12,000 forms without the flag, none matches).
-  Also newly marked: `profile_b.c` (a call without its argument, 68 words with it) and `OSAudioSystem.c`
-  (a dead compare, 78 other forms). A sweep of every unread local whose
+  Also newly marked: `profile_b.c` (a call without its argument, 68 words with it). A sweep of every unread local whose
   removal changes an object found the SDK pads of `dvd.c`, `arc.c`, `CARDBlock.c`, `CARDDir.c`, `SISteering.c`, `db.c` and
   `phys.c`: all came from an inlined helper, a function-level local or a private copy of a type, and are gone. When
   retail's frame is 8 bytes too large, look for an inlined helper with a result local first. The unread locals left
-  (`dsp_task.c`, `OSThread.c`, `OSMemory.c`, `OSAudioSystem.c`, `ai.c`, `exi2.c`, `OSReset.c`, `DVDCancelAsync`) are frame
-  slots that MWCC 1.2.5 reserves only for a declared local, so the originals had one there.
+  (`dsp_task.c`, `OSThread.c`, `OSMemory.c`, `exi2.c`, `DVDCancelAsync`) are frame slots that MWCC 1.2.5 reserves only for a
+  declared local, so the originals had one there. The debug SDK named the others (2026-12-24, doldecomp/dolsdk2001 and 2004):
+  `OSAudioSystem.c` checks the DSP's message and sets `err_flag` (its marked dead compare is gone too), `OSReset.c` keeps
+  `rc` and `enabled`, and `ai.c` has a profile time.
   The older ones, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
   139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
   library is built with the top-down inliner (2026-12-24, docs/CRI_COMPILER.md).
