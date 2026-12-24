@@ -45,6 +45,17 @@ extern DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL 
 #define MEMORY_BUFFER(name) u8 name[0x800]
 #endif
 
+static inline s32 TRKStandardACK(TRKBuffer *buffer, u32 command, u32 replyError) {
+    TRKReplyBuffer reply;
+
+    memset(&reply, 0, sizeof(reply));
+    reply.flag = command;
+    reply.length = sizeof(reply);
+    reply.status = replyError;
+    TRKWriteUARTN(&reply, sizeof(reply));
+    return 0;
+}
+
 DSError TRKDoSetOption(TRKBuffer *message) {
     TRKReplyBuffer reply;
     u8 enable = message->data[0x0C];
@@ -67,7 +78,6 @@ DSError TRKDoSetOption(TRKBuffer *message) {
 }
 
 s32 TRKDoStop(TRKBuffer *message) {
-    TRKReplyBuffer buffer;
     s32 type;
 
     type = TRKTargetStop();
@@ -89,11 +99,7 @@ s32 TRKDoStop(TRKBuffer *message) {
         break;
     }
 
-    memset(&buffer, 0, 0x40);
-    buffer.flag = 0x80;
-    buffer.length = 0x40;
-    buffer.status = type;
-    TRKWriteUARTN(&buffer, 0x40);
+    TRKStandardACK(message, 0x80, type);
     return 0;
 }
 
@@ -103,11 +109,6 @@ s32 TRKDoStep(TRKBuffer *buffer) {
     u32 pc_or_result;
     u32 rangeStart;
     u32 rangeEnd;
-    struct { u8 a[64]; } countReply;
-    struct { u8 a[64]; } rangeReply;
-    struct { u8 a[64]; } optionReply;
-    struct { u8 a[64]; } runningReply;
-    struct { u8 a[64]; } ackReply;
     TRKSetBufferPosition(buffer, 0);
     option = buffer->data[8];
     rangeStart = *(u32 *)&buffer->data[16];
@@ -117,47 +118,23 @@ s32 TRKDoStep(TRKBuffer *buffer) {
     case 16:
         count = buffer->data[12];
         if (count < 1) {
-            memset(&countReply, 0, 64);
-            countReply.a[4] = 128;
-            *(u32 *)&countReply = 64;
-            countReply.a[8] = 17;
-            TRKWriteUARTN(&countReply, 64);
-            return 0;
+            return TRKStandardACK(buffer, 0x80, 0x11);
         }
         break;
     case 1:
     case 17:
         pc_or_result = TRKTargetGetPC();
         if (pc_or_result < rangeStart || pc_or_result > rangeEnd) {
-            memset(&rangeReply, 0, 64);
-            rangeReply.a[4] = 128;
-            *(u32 *)&rangeReply = 64;
-            rangeReply.a[8] = 17;
-            TRKWriteUARTN(&rangeReply, 64);
-            return 0;
+            return TRKStandardACK(buffer, 0x80, 0x11);
         }
         break;
     default:
-        memset(&optionReply, 0, 64);
-        optionReply.a[4] = 128;
-        *(u32 *)&optionReply = 64;
-        optionReply.a[8] = 18;
-        TRKWriteUARTN(&optionReply, 64);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, 0x12);
     }
     if (!TRKTargetStopped()) {
-        memset(&runningReply, 0, 64);
-        runningReply.a[4] = 128;
-        *(u32 *)&runningReply = 64;
-        runningReply.a[8] = 22;
-        TRKWriteUARTN(&runningReply, 64);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, 0x16);
     }
-    memset(&ackReply, 0, 64);
-    ackReply.a[4] = 128;
-    *(u32 *)&ackReply = 64;
-    ackReply.a[8] = 0;
-    TRKWriteUARTN(&ackReply, 64);
+    TRKStandardACK(buffer, 0x80, 0);
     pc_or_result = 0;
     switch (option) {
     case 0:
@@ -173,41 +150,19 @@ s32 TRKDoStep(TRKBuffer *buffer) {
 }
 
 s32 TRKDoContinue(TRKBuffer *message) {
-    TRKReplyBuffer buffer0;
-    TRKReplyBuffer buffer1;
 
     MWTRACE(1, "DoContinue\n");
     if (!TRKTargetStopped()) {
-        memset(&buffer0, 0, 0x40);
-        buffer0.flag = 0x80;
-        buffer0.length = 0x40;
-        buffer0.status = 0x16;
-        TRKWriteUARTN(&buffer0, 0x40);
-        return 0;
+        return TRKStandardACK(message, 0x80, 0x16);
     }
 
-    memset(&buffer1, 0, 0x40);
-    buffer1.flag = 0x80;
-    buffer1.length = 0x40;
-    buffer1.status = 0;
-    TRKWriteUARTN(&buffer1, 0x40);
+    TRKStandardACK(message, 0x80, 0);
     return TRKTargetContinue();
 }
 
 /* The link drops this handler. Its trace survives between DoContinue and SendACK. */
 DSError TRKDoFlushCache(TRKBuffer *message) {
     MWTRACE(1, "DoFlushCache unimplemented!!!\n");
-    return 0;
-}
-
-static inline s32 TRKStandardACK(TRKBuffer *buffer, u32 command, u32 replyError) {
-    TRKReplyBuffer reply;
-
-    memset(&reply, 0, sizeof(reply));
-    reply.flag = command;
-    reply.length = sizeof(reply);
-    reply.status = replyError;
-    TRKWriteUARTN(&reply, sizeof(reply));
     return 0;
 }
 
@@ -222,8 +177,6 @@ static inline DSError TRKSendACK(TRKBuffer *message) {
 s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     TRKBuffer *self;
     TRKReplyBuffer ack_reply;
-    TRKReplyBuffer range_error_reply;
-    TRKReplyBuffer error_reply;
     size_t size;
     s32 result;
     u16 first_register;
@@ -237,12 +190,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
     TRKSetBufferPosition(self, 0);
 
     if (first_register > last_register) {
-        memset(&range_error_reply, 0, 0x40);
-        range_error_reply.flag = 0x80;
-        range_error_reply.length = 0x40;
-        range_error_reply.status = 0x14;
-        TRKWriteUARTN(&range_error_reply, 0x40);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, 0x14);
     }
 
     TRKSetBufferPosition(self, 0x40);
@@ -303,12 +251,7 @@ s32 TRKDoWriteRegisters(TRKBuffer *buffer) {
             break;
         }
 
-        memset(&error_reply, 0, 0x40);
-        error_reply.flag = 0x80;
-        error_reply.length = 0x40;
-        error_reply.status = result;
-        TRKWriteUARTN(&error_reply, 0x40);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, result);
     }
 
     return TRKSendACK(self);
@@ -318,16 +261,9 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
     s32 error;
     s32 replyError;
     TRKReplyBuffer reply;
-    TRKReplyBuffer rangeReply;
-    TRKReplyBuffer errorReply;
     size_t access_length;
     if (*(u16 *)&buffer->data[12] > *(u16 *)&buffer->data[16]) {
-        memset(&rangeReply, 0, 64);
-        rangeReply.flag = 128;
-        rangeReply.length = 64;
-        rangeReply.status = 20;
-        TRKWriteUARTN(&rangeReply, 64);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, 0x14);
     }
     reply.flag = 128;
     *(u32 *)&reply = 1128;
@@ -357,12 +293,7 @@ s32 TRKDoReadRegisters(TRKBuffer *buffer) {
         case 1798: replyError = 32; break;
         default: replyError = 3; break;
         }
-        memset(&errorReply, 0, 64);
-        errorReply.flag = 128;
-        errorReply.length = 64;
-        errorReply.status = replyError;
-        TRKWriteUARTN(&errorReply, 64);
-        return 0;
+        return TRKStandardACK(buffer, 0x80, replyError);
     }
     return TRKSendACK(buffer);
 }

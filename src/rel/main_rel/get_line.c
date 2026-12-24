@@ -205,17 +205,17 @@ u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,
 
 u32 get_line_get_cur_frame(void *out_pos, void *out_up, u32 *out_forward, void *out_half_height) {
     u8 *coli_state;
-    struct { u32 a[3]; } prev_pos;
+    u32 prev_pos[3];
     u32 next_pos[3];
     s32 next_index;
     s32 prev_index;
     coli_state = coli_get_state();
     prev_index = get_line_sample_index - 1;
     prev_index = prev_index < 0 ? 511 : prev_index;
-    get_line_sample_point(coli_state, prev_index, &prev_pos, 0, 0);
+    get_line_sample_point(coli_state, prev_index, prev_pos, 0, 0);
     next_index = get_line_sample_index + 1;
     get_line_sample_point(coli_state, next_index < 512 ? next_index : 0, next_pos, 0, 0);
-    psvec_sub(next_pos, &prev_pos, out_forward);
+    psvec_sub(next_pos, prev_pos, out_forward);
     mathutil_vec_normalize_len(out_forward);
     return get_line_sample_point(coli_state, get_line_sample_index, out_pos, out_up, out_half_height);
 }

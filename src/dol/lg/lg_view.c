@@ -49,10 +49,10 @@ f32 screen_2d_set_height(f32 height) {
 }
 
 void screen_2d_setup_projection(void) {
-    struct { u32 a[18]; } projection;
+    u32 projection[18];
 
-    C_MTXOrtho(&projection, 0.0f, screen_2d_height, 0.0f, screen_2d_width, 0.0f, 1000.0f);
-    gx_cache_set_projection(&projection, 1);
+    C_MTXOrtho(projection, 0.0f, screen_2d_height, 0.0f, screen_2d_width, 0.0f, 1000.0f);
+    gx_cache_set_projection(projection, 1);
     mathutil_mtxA_from_identity();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
 }

@@ -61,7 +61,6 @@ typedef struct {
 typedef struct { s32 values[41]; } MachineMapping;
 
 
-struct SelRobEndWait { u16 state; };
 
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
 #include "game/game_main.h"
@@ -104,7 +103,7 @@ extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 t
 extern int strtable_find(StringTable *, const char *);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
-extern int sels_start_rob_end_motion(struct SelRobEndWait *, void *);
+extern int sels_start_rob_end_motion(u16 *, void *);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
 u8 sel_half_size_views[0x18];
@@ -1278,12 +1277,12 @@ u8 sels_is_rob_motion_over(void *wait, Rob *rob) {
 /* a character and the ones that id with it */
 typedef struct DecideRobs { Rob *first; Rob *partner_robs; } DecideRobs;
 
-int sels_start_rob_end_motion(struct SelRobEndWait *wait, void *rob_pair) {
+int sels_start_rob_end_motion(u16 *state, void *rob_pair) {
     DecideRobs *robs = rob_pair;
     s16 i;
     int motion;
     if ((race_select.flags & ~0x7FFFFFFF) == 0) {
-        wait->state = 2;
+        *state = 2;
         if (mode_current == 2) {
             robs->first->flags |= 0x80000000;
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
@@ -1296,14 +1295,12 @@ int sels_start_rob_end_motion(struct SelRobEndWait *wait, void *rob_pair) {
                 rob_set_motion(&robs->partner_robs[i], &robs->partner_robs[i].slots[ROB_BODY], motion);
             }
         }
-    } else wait->state = 2;
+    } else *state = 2;
     return 0;
 }
 /* fzgx:end sels_start_rob_end_motion */
 
 /* fzgx:begin sels_start_rob_decide_motion */
-struct SelRobEndWait;
-
 typedef struct PlayerDecideWait {
     u8 pad_00[0x4];
     u32 wait_frames;

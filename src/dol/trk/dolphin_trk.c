@@ -8,11 +8,7 @@
 #include "ppc_ops.h"
 #endif
 
-struct TRKLockedCacheRange {
-    u32 base;
-};
-
-struct TRKLockedCacheRange trk_locked_cache_base[2];
+u32 trk_locked_cache_base[2];
 /* MetroTRK's TRK_ISR_OFFSETS: the exception vectors TRK installs, zero-terminated. */
 u32 TRK_ISR_OFFSETS[16] = {
     0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700, 0
@@ -139,7 +135,7 @@ void EnableMetroTRKInterrupts(void) {
 }
 
 u32 TRKTargetTranslate(u32 address) {
-    if (address >= trk_locked_cache_base[0].base && address < trk_locked_cache_base[0].base + 0x4000 &&
+    if (address >= trk_locked_cache_base[0] && address < trk_locked_cache_base[0] + 0x4000 &&
         (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         return address;
     }
@@ -162,7 +158,7 @@ void __TRK_copy_vectors(void) {
     s32 index;
     u32 mask;
 
-    if (trk_locked_cache_base[0].base <= 0x44 && trk_locked_cache_base[0].base + 0x4000 > 0x44 &&
+    if (trk_locked_cache_base[0] <= 0x44 && trk_locked_cache_base[0] + 0x4000 > 0x44 &&
         (gTRKCPUState.Extended1.DBAT3U & 3) != 0) {
         mask_address = 0x44; /* low physical word */
     } else {
@@ -186,7 +182,7 @@ s32 TRKInitializeTarget(void) {
     gTRKState.isStopped = 1;
     msr = __TRK_get_MSR();
     gTRKState.msr = msr;
-    trk_locked_cache_base[0].base = 0xE0000000;
+    trk_locked_cache_base[0] = 0xE0000000;
     return 0;
 }
 

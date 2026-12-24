@@ -774,7 +774,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     f32 suffix_x;
     f32 suffix_y;
     FontDrawPacket packet;
-    struct { u32 a[4]; } rank_text;
+    u32 rank_text[4];
     s32 rank;
     f32 rank_width;
 
@@ -819,8 +819,8 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             font_set_z((5.0f));
             font_set_align(2);
             font_set_pos((s32)rank_x, rank_y);
-            sprintf((char *)&rank_text, "%d", (rank + 1));
-            font_print((const char *)&rank_text);
+            sprintf((char *)rank_text, "%d", (rank + 1));
+            font_print((const char *)rank_text);
             place = rank + 1;
             use_th = 0;
             place_mod100 = place % 100;
@@ -868,9 +868,9 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             font_set_spacing((-6.0f), (0.0f));
             font_set_z((5.0f));
             font_set_pos((s32)arg0_local, (s32)pos_y);
-            sprintf((char *)&rank_text, "%d", (rank + 1));
-            font_print((const char *)&rank_text);
-            rank_width = font_get_max_width((const char *)&rank_text);
+            sprintf((char *)rank_text, "%d", (rank + 1));
+            font_print((const char *)rank_text);
+            rank_width = font_get_max_width((const char *)rank_text);
             place = rank + 1;
             place_mod100 = place % 100;
             use_th = 0;
@@ -1008,7 +1008,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     GXColor white;
     GXColor loc_C;
     GXColor green;
-    struct { u32 a[6]; void *x_span_list; u32 x_span_count; void *y_span_list; u32 y_span_count; } window_args;
+    ResultCarWindowArgs window_args;
     FontDrawPacket packet;
     white = (GXColor){255,255,255,255};
     normal_color = total_time_color = white;
@@ -1018,18 +1018,18 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     green = (GXColor){160,255,0,255};
     best_lap_color = best_lap_only_color = green;
     {
-    struct { u32 a[4]; } x_spans = {{26, 35, 316, 325}};
-    struct { u32 a[6]; } y_spans = {{24, 33, 101, 110, 178, 187}};
-    window_args.a[0] = pos_x;
-    window_args.a[1] = pos_y;
-    window_args.a[2] = 354;
-    window_args.a[3] = 222;
-    window_args.a[4] = 340;
-    window_args.a[5] = 208;
-    window_args.x_span_list = &x_spans;
-    window_args.x_span_count = 4;
-    window_args.y_span_list = &y_spans;
-    window_args.y_span_count = 6;
+    u32 x_spans[4] = {26, 35, 316, 325};
+    u32 y_spans[6] = {24, 33, 101, 110, 178, 187};
+    window_args.x = pos_x;
+    window_args.y = pos_y;
+    window_args.frame_width = 354;
+    window_args.frame_height = 222;
+    window_args.fill_width = 340;
+    window_args.fill_height = 208;
+    window_args.list0 = x_spans;
+    window_args.count0 = 4;
+    window_args.list1 = y_spans;
+    window_args.count1 = 6;
     result_draw_window((void *)&window_args);
     packet = sprite_default_packet;
     image = 0x9903;

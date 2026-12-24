@@ -5317,7 +5317,7 @@ void effect_update_car_water_smoke(EffectObject *p) {
 
 /* fzgx:begin effect_draw_car_water_smoke */
 void effect_draw_car_water_smoke(EffectObject *obj) {
-    struct WaterSmokeViewPos { s32 a, b, c; } value;
+    Vec3 value;
     BackgroundQuad data;
     void *model;
     s32 red;
@@ -5532,8 +5532,8 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
     f32 red_f, green_f, blue_f;
     f32 radius, brightness;
     f32 dist;
-    struct { f32 a[12]; } mtx;
-    struct { u32 a[12]; } saved_mtx;
+    f32 mtx[12];
+    u32 saved_mtx[12];
     BgSprite sprite;
     Vec3 car_pos;
     Vec3 mid;
@@ -5586,11 +5586,11 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         tx = half * (av_system_mathutil_data->mtxB[0][3] + prev_view_mtx[0][3]);
         ty = half * (av_system_mathutil_data->mtxB[1][3] + prev_view_mtx[1][3]);
         tz = half * (av_system_mathutil_data->mtxB[2][3] + prev_view_mtx[2][3]);
-        mathutil_mtx_slerp_rotation(0.5f, (Vec3 *)prev_view_mtx, (Vec3 *)av_system_mathutil_data->mtxB, &mtx);
-        mtx.a[3] = tx;
-        mtx.a[7] = ty;
-        mtx.a[11] = tz;
-        mathutil_mtxA_from_mtx((Vec3 *)&mtx);
+        mathutil_mtx_slerp_rotation(0.5f, (Vec3 *)prev_view_mtx, (Vec3 *)av_system_mathutil_data->mtxB, mtx);
+        mtx[3] = tx;
+        mtx[7] = ty;
+        mtx[11] = tz;
+        mathutil_mtxA_from_mtx((Vec3 *)mtx);
         mathutil_mtxA_tf_point(&mid, (Vec3 *)trail_points);
         segment_count = effect->per_type_int;
         if ((s32)segment_count < 8) {
@@ -5677,9 +5677,9 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
             f32 z = point_pos.z;
             dist = mathutil_sqrt(mathutil_sum_of_sq_3(x, y, z));
             if (dist > 0.1f + radius) {
-                mathutil_mtxA_to_mtx(&saved_mtx);
+                mathutil_mtxA_to_mtx(saved_mtx);
                 mathutil_mtxA_from_scale_uniform((dist - radius) / dist);
-                mathutil_mtxA_mult_right(&saved_mtx);
+                mathutil_mtxA_mult_right(saved_mtx);
             }
             sprite.pos = model->center;
             sprite.size = 0.7071067690849304f * radius;
@@ -6056,13 +6056,13 @@ void effect_draw_car_break_ptcl(EffectObject *effect) {
     f32 model_scale;
     u32 timer;
     f32 alpha;
-    struct { f32 a[3]; } draw_pos;
+    Vec3 draw_pos;
     lift = effect->scale_target;
     model = (uintptr_t)effect->model;
-    draw_pos.a[0] = (effect->pos.x + (lift * effect->per_type_vec_b.x));
-    draw_pos.a[1] = (effect->pos.y + (lift * effect->per_type_vec_b.y));
+    draw_pos.x = (effect->pos.x + (lift * effect->per_type_vec_b.x));
+    draw_pos.y = (effect->pos.y + (lift * effect->per_type_vec_b.y));
     z = effect->pos.z;
-    draw_pos.a[2] = (z + (lift * effect->per_type_vec_b.z));
+    draw_pos.z = (z + (lift * effect->per_type_vec_b.z));
     model_scale = effect->scale;
     mathutil_mtxA_from_mtxB_translate(&draw_pos);
     mathutil_mtxA_rotate_y(effect->rot.y);
@@ -6628,7 +6628,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     f32 size_factor;
     f32 random_x;
     EffectObject effect;
-    struct { u32 a[12]; } mtx;
+    f32 mtx[12];
     Vec3 spawn_pos;
     struct BombGroundNormal normal;
     Vec3 car_pos;
@@ -6640,7 +6640,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     f32 tz, ty, tx;
     f64 clamped;
     car_index = ctrl->car_index;
-    car_get_body_mtx(car_index, &mtx);
+    car_get_body_mtx(car_index, mtx);
     car_get_pos(car_index, &car_pos);
     car_get_ground_normal(car_index, &normal);
     car_get_prev_pos(car_index, &prev_pos);
@@ -6657,7 +6657,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     if (offset_len < 0.0f) offset_len = 0.0f;
     else if (offset_len > 0.7f) offset_len = 0.7f;
     mathutil_vec_set_len(&ctrl->per_type_vec_a, &spawn_pos, offset_len);
-    mathutil_mtxA_set_3x3(&mtx);
+    mathutil_mtxA_set_3x3(mtx);
     tx = car_pos.x;
     ty = car_pos.y;
     tz = car_pos.z;
@@ -6749,7 +6749,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     }
     effect.scale = 3.0f * (0.4f + (0.6f * EFFECT_GAME_RAND01()));
     effect.scale_target = 6.0f * (0.8f + (0.2f * EFFECT_GAME_RAND01()));
-    mathutil_mtxA_set_3x3(&mtx);
+    mathutil_mtxA_set_3x3(mtx);
     {
         f32 z, y, x;
         x = car_pos.x;

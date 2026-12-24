@@ -12422,11 +12422,11 @@ s32 memcard_update_game_save(void) {
     f32 scale_or_phase;
     SaveRaceSelect *settings;
     u8 *serialized_data;
-    struct { char text[256]; } comment;
+    char comment[256];
     FontDrawPacket packet;
     MemcardRequest request;
     OSCalendarTime calendar;
-    struct { char text[32]; } date;
+    char date[32];
 
     s32 condition_result;
     s32 y;
@@ -12492,17 +12492,17 @@ s32 memcard_update_game_save(void) {
             mem_util_copy(serialized_data, race_select.balance, 4);
             mem_util_copy(serialized_data + 4, &race_select.cup, 6);
             mem_util_copy(serialized_data + 10, race_select.players, 128);
-            strncpy((void *)comment.text, (void *)memcard_slots[memcard_game_slot].game_comment, 32);
+            strncpy((void *)comment, (void *)memcard_slots[memcard_game_slot].game_comment, 32);
             OSTicksToCalendarTime(OSGetTime(), &calendar);
-            sprintf(date.text, (const char *)"%02d/%02d/%02d ",
+            sprintf(date, (const char *)"%02d/%02d/%02d ",
                 calendar.year % 100, calendar.mon + 1, calendar.mday);
-            strncpy((void *)comment.text, (void *)date.text, 8);
+            strncpy((void *)comment, (void *)date, 8);
             memset(&request, 0, sizeof(request));
             request.flags = 4;
             request.file_type = 1;
             request.flags |= 0x2000;
             request.buffer = &memcard_game_data;
-            request.comment = comment.text;
+            request.comment = comment;
             memcard_start_request(0, 0, &request);
         }
         memcard_game_save_started[0] = 1;

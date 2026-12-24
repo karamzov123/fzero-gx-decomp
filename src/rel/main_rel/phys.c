@@ -2052,7 +2052,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     f32 etank_mass;
     f32 etank_friction;
     f32 etank_air_drag;
-    struct { u32 a[6]; } radii = {{0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000}};
+    u32 radii[6] = {0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000};
     AvModelArchive *rock_archive;
     struct AvModel *rock_course_model;
     struct AvModel *rock_background_model;
@@ -2061,7 +2061,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     struct AvModel *srock_background_model;
     /* 2 instruction(s) not lifted: see the ??? markers */
     obj_type = type;
-    type_radius = ((f32 *)radii.a)[obj->type];
+    type_radius = ((f32 *)radii)[obj->type];
     obj->radius = type_radius;
     obj->coli_group_mask = (1 << obj->type);
     switch (obj_type) {

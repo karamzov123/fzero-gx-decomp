@@ -25,7 +25,7 @@ u32 _prolog(void) {
     s32 load_offset;
     u32 key_state;
     DVDFileInfo file;
-    struct { u8 a[121]; } name_buffer;
+    u8 name_buffer[121];
     u32 block_size;
     int negated_key;
     u8 *name;
@@ -46,7 +46,7 @@ u32 _prolog(void) {
     load_offset = block_size * (((OSGetTick()) & (block_size - 1)) + 1);
     negated_key = prolog_calc_constant(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0x10000 - 12838, 0x10000 - 12838, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
     key_state = -negated_key;
-    name = (u8 *)(((uintptr_t)&name_buffer.a[3] & ~0x3));
+    name = (u8 *)(((uintptr_t)&name_buffer[3] & ~0x3));
     lab_t0 = name;
     memset(lab_t0, 98, 40);
     PPC_STWBRX(BE32(*(u32 *)magic) ^ VERSION_SELECT(11566, 11566, 9508), name, 0);
