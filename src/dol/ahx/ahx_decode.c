@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
@@ -481,7 +482,7 @@ AhxDecoder *AhxDecoderCreate(AhxDecoder *obj, u32 size) {
         return 0;
     }
 
-    entry->samples = (f32 *)(((uintptr_t)entry->sample_buffer + 0x1F) & ~31);
+    entry->samples = (f32 *)OSRoundUp32B(entry->sample_buffer);
     if ((uintptr_t)entry->samples & 0x1f) {
         for (;;) {
         }

@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "game/accessory.h"
 #include "game/hud_source.h"
@@ -571,9 +572,9 @@ void main_reserve_arena_buffers(void) {
     arena_lo = (uintptr_t)OSGetArenaLo();
     OSGetArenaHi();
     *main_reserved_arena_buffers.stream_buffer = arena_lo;
-    aligned_lo = (arena_lo + main_reserved_arena_buffers.stream_buffer_size + 0x1f) & ~0x1f;
+    aligned_lo = OSRoundUp32B(arena_lo + main_reserved_arena_buffers.stream_buffer_size);
     *main_reserved_arena_buffers.ord_tbl_buffer = aligned_lo;
-    aligned_lo = (aligned_lo + main_reserved_arena_buffers.ord_tbl_buffer_size + 0x1f) & ~0x1f;
+    aligned_lo = OSRoundUp32B(aligned_lo + main_reserved_arena_buffers.ord_tbl_buffer_size);
     OSSetArenaLo((void *)aligned_lo);
 }
 

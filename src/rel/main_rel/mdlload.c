@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/fog_channel.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
@@ -104,9 +105,9 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     }
 
     size0 = (PPC_LWBRX(som_lz_header, 0) + 39) & ~31;
-    size1 = (PPC_LWBRX(som_lz_header, 4) + 31) & ~31;
+    size1 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
-    buffer0 = alloc_from_heap(__OSCurrHeap, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
+    buffer0 = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size1) + 32, "mdlload.c", 0x7a);
     data = (u8 *)buffer0 + 32;
     if (data == 0) {
         return 0;
@@ -146,8 +147,8 @@ void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
 
     (void)PPC_LWBRX(som_lz_header, 0);
     data_size = PPC_LWBRX(som_lz_header, 4);
-    aligned_size = (data_size + 0x1f) & ~0x1f;
-    data = alloc_from_heap(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
+    aligned_size = OSRoundUp32B(data_size);
+    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned_size) + 0x20, "mdlload.c", 0x7a);
     result = (AvModelArchive *)((u8 *)data + 0x20);
     if (result == 0) {
         return 0;
@@ -188,9 +189,9 @@ void *mdlload_texture_list_lz(void *name) {
     }
 
     size = (PPC_LWBRX(som_lz_header, 0) + 0x27) & ~0x1f;
-    size2 = (PPC_LWBRX(som_lz_header, 4) + 0x1f) & ~0x1f;
+    size2 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
-    data = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
+    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "mdlload.c", 0x1d6);
     aligned = (s32 *)(((uintptr_t)data + 0x3f) & ~(uintptr_t)0x1f);
     if (aligned == 0) {
         return 0;
@@ -232,8 +233,8 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
 
     first_header_word = PPC_LWBRX(som_lz_header, 0);
     unpacked_size = PPC_LWBRX(som_lz_header, 4);
-    size = (unpacked_size + 31) & ~31;
-    list = alloc_from_heap(__OSCurrHeap, (((size + 31) & ~31) + 32), "mdlload.c", 470);
+    size = OSRoundUp32B(unpacked_size);
+    list = alloc_from_heap(__OSCurrHeap, (OSRoundUp32B(size) + 32), "mdlload.c", 470);
     aligned = (s32 *)(((uintptr_t)list + 63) & ~(uintptr_t)31);
     if (aligned == NULL) {
         return 0;

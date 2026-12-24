@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "rel/main_rel/course_background.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
@@ -1827,14 +1828,14 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
     object_index = first;
     wobble_offset = first_wobble_offset;
 #define OBJ drawn_object
-    while ((s32)object_index <= (s32)last) {
+    for (; (s32)object_index <= (s32)last; wobble_offset += 0x1000, object_index++, drawn_object++) {
         if ((OBJ->flags & 0x40000) != 0 || OBJ->skeleton != 0)
             background_update_object_anims(OBJ, 1, 0);
         object_flags = OBJ->flags;
-        if ((object_flags & 0x800000) == 0) goto next; /* Keep the verified branch to next. */
-        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) goto next; /* Keep the verified branch to next. */
-        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) goto next; /* Keep the verified branch to next. */
-        if ((object_flags & 0x80000000) != 0) goto next; /* Keep the verified branch to next. */
+        if ((object_flags & 0x800000) == 0) continue;
+        if ((OBJ->draw_area_mask & STATE.draw_area_mask) == 0) continue;
+        if ((object_flags & 0xE0) != 0 && (object_flags & STATE.lap_mask) == 0) continue;
+        if ((object_flags & 0x80000000) != 0) continue;
         if (mtx != 0) {
             mathutil_mtxA_from_mtxB_mult_right(mtx);
             max_scale = 1.0f;
@@ -1892,7 +1893,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         model = selected_lod_model;
         if ((OBJ->flags & 0x40000000) != 0)
             model = scene_models[SCENE_MODELS_RACE]->entries[32].model;
-        if (model == 0) goto next; /* Keep the verified branch to next. */
+        if (model == 0) continue;
         draw_alpha = (f32)(draw_alpha * (1.0 - OBJ->transparency));
         if ((OBJ->flags & 0x400) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
@@ -1900,7 +1901,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         skinned_flags = model->flags & 0xC;
         if (skinned_flags != 0) {
             object_skeleton = OBJ->skeleton;
-            if (object_skeleton->skeleton == 0) goto next; /* Keep the verified branch to next. */
+            if (object_skeleton->skeleton == 0) continue;
             mathutil_mtxA_push();
             creature_skeleton = OBJ->skeleton;
             if (creature_skeleton->kind == 1) {
@@ -1943,7 +1944,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         } else {
             frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
         }
-        if ((s32)frustum_visible == 0) goto next; /* Keep the verified branch to next. */
+        if ((s32)frustum_visible == 0) continue;
         gxutil_load_pos_nrm_mtxA();
         light_active = 0;
         if ((OBJ->flags & 0xE000000) != 0) {
@@ -2039,10 +2040,6 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
         }
         if ((OBJ->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
         if (light_active != 0) objput_set_material_callback(0);
-next:
-        wobble_offset += 0x1000;
-        object_index++;
-        drawn_object++;
     }
 #undef OBJ
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);
@@ -2579,7 +2576,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         sprintf(path, "%s.skl", name);
                         if (load_open(path, info) != 0) {
                             skl_size = load_get_size(info);
-                            skl_size = (skl_size + 0x1F) & ~0x1F;
+                            skl_size = OSRoundUp32B(skl_size);
                             skl[j] = alloc_from_heap(__OSCurrHeap, skl_size, "background.c", 0x8F5);
                             load_read(info, skl[j], skl_size, 0);
                             load_close(info);
@@ -2596,7 +2593,7 @@ void background_load_skeletons(CourseObject *obj, s32 count) {
                         sprintf(path, "%s_test.mta", name);
                         if (load_open(path, info) != 0) {
                             mta_size = load_get_size(info);
-                            mta_size = (mta_size + 0x1F) & ~0x1F;
+                            mta_size = OSRoundUp32B(mta_size);
                             mta[j] = alloc_from_heap(__OSCurrHeap, mta_size, "background.c", 0x907);
                             load_read(info, mta[j], mta_size, 0);
                             load_close(info);

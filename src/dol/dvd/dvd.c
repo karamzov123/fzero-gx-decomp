@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
@@ -198,7 +199,7 @@ void DVDInit() {
     __DVDFSInit();
     __DVDClearWaitingQueue();
     __DVDInitWA();
-    bootInfo = (OSBootInfo *)((void *)((u32)(0x0000) + (0x8000 << 16)));
+    bootInfo = (OSBootInfo *)OSPhysicalToCached(0x0000);
     IDShouldBe = &(bootInfo->DVDDiskID);
     __OSSetInterruptHandler(21, __DVDInterruptHandler);
     __OSUnmaskInterrupts(0x400);
@@ -218,7 +219,7 @@ void stateReadingFST(void) {
     if (bootInfo->FSTMaxLength < BB2.FSTLength) {
         OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
-    DVDLowRead(bootInfo->FSTLocation, (BB2.FSTLength + 0x1f) & ~0x1f,
+    DVDLowRead(bootInfo->FSTLocation, OSRoundUp32B(BB2.FSTLength),
                 BB2.FSTPosition, cbForStateReadingFST);
 }
 
@@ -517,7 +518,7 @@ void cbForStateCheckID2(u32 intType) {
             OSPanic("dvd.c", VERSION_SELECT(647, 650, 647), "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
         DVDLowRead(bootInfo->FSTLocation,
-                    (BB2.FSTLength + 0x1f) & ~0x1f,
+                    OSRoundUp32B(BB2.FSTLength),
                     BB2.FSTPosition,
                     cbForStateReadingFST);
     } else {

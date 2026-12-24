@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
@@ -803,7 +804,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         OSReport("StoryGhost : %s  %d\n", path1, DVDConvertPathToEntrynum(path1));
         if (load_open(path1, file1) != 0) {
             ghost_count++;
-            size = (load_get_size(file1) + 0x1F) & ~0x1F;
+            size = OSRoundUp32B(load_get_size(file1));
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x264));
             DCFlushRange(ghost_file_buffer, size + 0x20);
             load_read(file1, ghost_file_buffer, size, 0);
@@ -816,7 +817,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
             alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x27A));
         sprintf(path2, "./staff_ghost/ghost%d.dat", ghost_staff_course[0]);
         if (load_open(path2, file2) != 0) {
-            size = (load_get_size(file2) + 0x1F) & ~0x1F;
+            size = OSRoundUp32B(load_get_size(file2));
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x27E));
             DCFlushRange(ghost_file_buffer, size + 0x20);
             load_read(file2, ghost_file_buffer, size, 0);

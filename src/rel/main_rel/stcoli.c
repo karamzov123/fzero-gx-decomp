@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
@@ -278,7 +279,7 @@ void stcoli_load(s32 course, s32 load_skeletons) {
     }
     load_read(file, som_lz_header, 0x20, 0);
     compSize = (PPC_LWBRX(som_lz_header, 0) + 0x27) & ~0x1F;
-    uncompSize = (PPC_LWBRX(som_lz_header, 4) + 0x1F) & ~0x1F;
+    uncompSize = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
     uncompData = alloc_from_heap(__OSCurrHeap, uncompSize, "stcoli.c", 0x181);
     compData = alloc_from_heap(__OSCurrHeap, compSize, "stcoli.c", 0x182);
     if (load_read(file, compData, compSize, 0) < 0) {

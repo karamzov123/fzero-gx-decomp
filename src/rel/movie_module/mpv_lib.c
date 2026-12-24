@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "sofdec/mpv_tables.h"
 #include "ppc_ops.h"
@@ -147,7 +148,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     if ((s32)mpv_library_work.use_alias != 0) {
         buf |= 0x02000000;
     }
-    aligned = (buf + 0x1F) & ~0x1F;
+    aligned = OSRoundUp32B(buf);
     UTY_MemsetDword((u32 *)aligned, 0, (u32)(max_handles * 0x2000 + 0x2000) >> 2);
 
     work_end = (u8 *)aligned + max_handles * 0x2000;

@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -242,7 +243,7 @@ void load_update(void) {
         load_stream_work.flags |= 1;
         load_stream_work.total = av_file_get_size(file);
         load_stream_work.index = 0;
-        load_stream_work.remaining = (load_stream_work.total + 31) & ~31;
+        load_stream_work.remaining = OSRoundUp32B(load_stream_work.total);
         load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
         slot = load_alloc_slot(load_stream_work.total);
         load_stream_work.slot = slot;
@@ -502,7 +503,7 @@ LoadSlot *load_alloc_slot(u32 size) {
     u32 addr;
     u32 aligned_size;
 
-    aligned_size = (size + 0x1F) & ~0x1F;
+    aligned_size = OSRoundUp32B(size);
     do {
         if (load_aram_end - load_aram_cursor > aligned_size) {
             addr = load_aram_cursor;
@@ -671,7 +672,7 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
         reset_exec();
     }
     header = (ArcHeader *)load_stream_buffer;
-    size = (header->size + 0x1f) & ~0x1f;
+    size = OSRoundUp32B(header->size);
     offset = header->offset;
     archive->size = size + offset;
     load_aram_read_busy = 1;
@@ -693,7 +694,7 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
             slot = &load_slots[load_next_free_slot];
             slot->flags = (locked ? 0x10000000 : 0) | 0x40000000;
             slot->addr = aram + slotAddr;
-            slot->size = (slotSize + 0x1f) & ~0x1f;
+            slot->size = OSRoundUp32B(slotSize);
             if (named) {
                 load_get_archive_entry_path(&result, i, name, 0x40);
                 slot->id = av_file_path_to_entrynum(name);

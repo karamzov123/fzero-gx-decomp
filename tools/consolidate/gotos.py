@@ -1,7 +1,7 @@
 """gotos.py FILE...: replaces gotos that stand for a structured statement.
 
 goto to a label followed by `return x;`      -> return x;
-goto to the step at the end of a do loop     -> a for loop with that step, and continue
+goto to the step at the end of a loop        -> a for loop with that step, and continue
 goto to an empty label at the end of a loop  -> continue
 goto to the line after the loop              -> break
 Kept only where the object code is the same in all three regions; a label without users goes too.
@@ -77,6 +77,10 @@ def variants(t):
                                 x[init] = None
                                 x[s] = f'{m[1]}for ({lines[init].strip()} {v} {cmp_}; {", ".join(inc)}) {{'; x[e] = m[1] + '}'
                                 yield lb, put('continue;', extra=x)
+                elif s < at < e and re.match(r'\s*\}$', lines[e]) and (w := re.match(r'(\s*)while \((.*)\) \{$', lines[s])) and step and all(re.match(r'(\w+(\+\+|--)|\w+ [-+]= [^;,]+);$', x) for x in step):
+                    x = {k: None for k in range(at + 1, e)}
+                    x[s] = f'{w[1]}for (; {w[2]}; {", ".join(q[:-1] for q in step)}) {{'
+                    yield lb, put('continue;', extra=x)
                 elif at > e and not any(x.strip() for x in lines[e + 1:at]):
                     yield lb, put('break;')
 

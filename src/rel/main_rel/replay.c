@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include "game/pad_state.h"
 #include "dolphin/os/OSTime.h"
@@ -758,7 +759,7 @@ void replay_pack(void) {
     replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].steer, 8, 0x8C000);
     replay_write_bits(stream, bit_pos, replay_state.buffer->inputs[i].pitch, 8, 0x8C000);
     }
-    rep_memcard_set_data(stream, ((((bit_pos[0] + 7) >> 3) + 31) & ~0x1F));
+    rep_memcard_set_data(stream, OSRoundUp32B((bit_pos[0] + 7) >> 3));
     screen_effect_resume();
 }
 

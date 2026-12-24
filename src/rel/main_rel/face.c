@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -136,7 +137,7 @@ s32 face_load(u8 car_index) {
     if (face_textures[car_index] != 0) {
         entry = (u32 *)face_textures[car_index];
     } else {
-        entry = alloc_from_heap(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
+        entry = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size) + 0x20, "face.c", 0xD2);
     }
     aligned = (u32 *)(((uintptr_t)entry + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
@@ -176,7 +177,7 @@ s32 face_load(u8 car_index) {
     if (face_models[car_index] != 0) {
         archive = (AvModelArchive *)face_models[car_index];
     } else {
-        archive = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
+        archive = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "face.c", 0x121);
     }
     aligned2 = (u32 *)((u8 *)archive + 0x20);
     DCInvalidateRange(aligned2, size2);

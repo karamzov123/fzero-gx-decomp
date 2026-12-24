@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/pad_state.h"
@@ -1958,11 +1959,11 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
     DVDOpen(bin_path, &info_bin);
     DVDOpen(tbl_path, &info_tbl);
     len_bin = info_bin.length;
-    len_tbl = (info_tbl.length + 31) & ~31;
-    buf_bin = (void *)alloc_from_heap(__OSCurrHeap, (len_bin + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 815));
+    len_tbl = OSRoundUp32B(info_tbl.length);
+    buf_bin = (void *)alloc_from_heap(__OSCurrHeap, OSRoundUp32B(len_bin), sound_str_file, SOUND_LINE(766, 757, 815));
     buf_tbl = (void *)alloc_from_heap(__OSCurrHeap, len_tbl, sound_str_file, SOUND_LINE(766, 757, 816));
     if (buf_bin && buf_tbl) {
-        disc_read_sync(&info_bin, buf_bin, (len_bin + 31) & ~31, 0);
+        disc_read_sync(&info_bin, buf_bin, OSRoundUp32B(len_bin), 0);
         disc_read_sync(&info_tbl, buf_tbl, len_tbl, 0);
         DVDClose((DVDCommandBlock *)&info_bin);
         DVDClose((DVDCommandBlock *)&info_tbl);
@@ -2022,7 +2023,7 @@ void sound_load_mode_bank(void) {
     case 7:
         DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode7_pack0_file);
         mode7_pack0_length = mode7_pack0_file.length;
-        mode7_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode7_pack0_length = (mode7_pack0_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        mode7_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode7_pack0_buffer) {
             disc_read_sync(&mode7_pack0_file, mode7_pack0_buffer, mode7_pack0_length, 0);
             DVDClose((DVDCommandBlock *)&mode7_pack0_file);
@@ -2034,7 +2035,7 @@ void sound_load_mode_bank(void) {
     case 10:
         DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode10_pack0_file);
         mode10_pack0_length = mode10_pack0_file.length;
-        mode10_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode10_pack0_length = (mode10_pack0_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        mode10_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode10_pack0_buffer) {
             disc_read_sync(&mode10_pack0_file, mode10_pack0_buffer, mode10_pack0_length, 0);
             DVDClose((DVDCommandBlock *)&mode10_pack0_file);
@@ -2046,7 +2047,7 @@ void sound_load_mode_bank(void) {
     case 2: case 8: case 9: case 12:
         DVDOpen((const char *)sound_pack_bin_paths.pack1, &pack1_file);
         pack1_length = pack1_file.length;
-        pack1_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack1_length = (pack1_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        pack1_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack1_length = OSRoundUp32B(pack1_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack1_buffer) {
             disc_read_sync(&pack1_file, pack1_buffer, pack1_length, 0);
             DVDClose((DVDCommandBlock *)&pack1_file);
@@ -2057,7 +2058,7 @@ void sound_load_mode_bank(void) {
     case 1: case 5: case 13:
         DVDOpen((const char *)sound_pack_bin_paths.pack2, &pack2_file);
         pack2_length = pack2_file.length;
-        pack2_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack2_length = (pack2_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        pack2_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack2_length = OSRoundUp32B(pack2_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack2_buffer) {
             disc_read_sync(&pack2_file, pack2_buffer, pack2_length, 0);
             DVDClose((DVDCommandBlock *)&pack2_file);
@@ -2069,7 +2070,7 @@ void sound_load_mode_bank(void) {
         if (mode_current_submode == 61) break;
         DVDOpen((const char *)sound_pack_bin_paths.pack3, &mode4_pack3_file);
         mode4_pack3_length = mode4_pack3_file.length;
-        mode4_pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode4_pack3_length = (mode4_pack3_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        mode4_pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode4_pack3_buffer) {
             disc_read_sync(&mode4_pack3_file, mode4_pack3_buffer, mode4_pack3_length, 0);
             DVDClose((DVDCommandBlock *)&mode4_pack3_file);
@@ -2080,7 +2081,7 @@ void sound_load_mode_bank(void) {
     case 14: case 16:
         DVDOpen((const char *)sound_pack_bin_paths.pack3, &pack3_file);
         pack3_length = pack3_file.length;
-        pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack3_length = (pack3_length + 31) & ~31, sound_str_file, SOUND_LINE(766, 757, 766));
+        pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack3_length = OSRoundUp32B(pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack3_buffer) {
             disc_read_sync(&pack3_file, pack3_buffer, pack3_length, 0);
             DVDClose((DVDCommandBlock *)&pack3_file);
@@ -4004,7 +4005,7 @@ void rel_load_module(const char *path, RelModuleHandle *handle) {
     handle->bss = 0;
 
     if (av_file_open(path, &file) != 0) {
-        avail = (av_file_get_size(&file) + 0x1f) & ~0x1f;
+        avail = OSRoundUp32B(av_file_get_size(&file));
         result = avail;
         handle->module = alloc_from_heap(__OSCurrHeap, (u32)avail, (const char *)(p + 0x150), 0x48);
         result = av_file_read(&file, handle->module, (s32)result, 0);

@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/motasglist.h"
@@ -63,7 +64,7 @@ MotaList *motasglist_create(MotaFile *file) {
 
     out->character = src_file->character;
     out->flags = src_file->flags | MOTA_FILE;
-    out->motions = alloc_from_heap(__OSCurrHeap, (src_file->motion_count * 52 + 31) & ~31, "motasglist.c", 0x67);
+    out->motions = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->motion_count * 52), "motasglist.c", 0x67);
     out->motion_count = src_file->motion_count;
     out->group = 0;
     out->archive = 0;
@@ -71,7 +72,7 @@ MotaList *motasglist_create(MotaFile *file) {
     out->key_count = src_file->key_count;
     out->copied_18 = src_file->copied_18;
     out->group_count = src_file->group_count;
-    out->groups = alloc_from_heap(__OSCurrHeap, (src_file->group_count * 12 + 31) & ~31, "motasglist.c", 0x70);
+    out->groups = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->group_count * 12), "motasglist.c", 0x70);
     out->names = (char *)src_file + src_file->names;
     out->skeleton_file = 0;
     out->skeleton = 0;
@@ -89,8 +90,8 @@ MotaList *motasglist_create(MotaFile *file) {
     } else {
         out->keys = 0;
     }
-    out->current_keys = alloc_from_heap(__OSCurrHeap, ((src_file->slot_count << 4) + 31) & ~31, "motasglist.c", 0x82);
-    out->next_keys = alloc_from_heap(__OSCurrHeap, ((src_file->slot_count << 4) + 31) & ~31, "motasglist.c", 0x83);
+    out->current_keys = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->slot_count << 4), "motasglist.c", 0x82);
+    out->next_keys = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(src_file->slot_count << 4), "motasglist.c", 0x83);
     for (i = 0; i < src_file->slot_count; i++) {
         motasglist_copy_key(&out->current_keys[i], &motasglist_null_key);
         motasglist_copy_key(&out->next_keys[i], &motasglist_null_key);

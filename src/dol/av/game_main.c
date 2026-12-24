@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/avfile.h"
 #include "game/game_main.h"
@@ -222,7 +223,7 @@ void game_main_load_string_table(void) {
     u32 size;
 
     if (DVDOpen(VERSION_SELECT("fze.str", "fzp.str", "fz.str"), &info)) {
-        size = (info.length + 0x1f) & ~0x1f;
+        size = OSRoundUp32B(info.length);
         buffer = OSAllocFromArenaHi(size, 0x20);
         if (disc_read_sync(&info, buffer, size, 0)) {
             OSSetStringTable(buffer);
@@ -252,7 +253,7 @@ void game_main_run_sample_rel(void) {
     arena_hi = OSGetArenaHi();
     padding = ((OSGetTick() & 0x1Fu) + 1) << 5;
     DVDOpen(VERSION_SELECT("fze.sample.rel", "fzp.sample.rel", "fz.sample.rel"), &file_info);
-    size = (file_info.length + 0x1F) & ~0x1Fu;
+    size = OSRoundUp32B(file_info.length);
     total = size + padding;
     module = OSAllocFromArenaHi(total, 0x20);
     disc_read_sync(&file_info, module, size, 0);

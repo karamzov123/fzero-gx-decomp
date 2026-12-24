@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
+#include "dolphin/os_address.h"
 #include "dol/avfile.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -2613,7 +2614,7 @@ void font_load_file_to_aram(void)
         OSPanic("font.c", FONT_LINE(0xA77, 0xA87, 0xB50), "Stopped...\n");
     }
 
-    size = (av_file_get_size(&file) + 0x1F) & ~0x1F;
+    size = OSRoundUp32B(av_file_get_size(&file));
     p = (void *)OSAllocFromArenaHi(size, 0x20);
     av_file_read(&file, p, size, 0);
     flag = 1;

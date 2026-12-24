@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include <types.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -220,14 +221,14 @@ void __ARChecksize(void) {
     ARAM_mode = 3;
     ARAM_size = __AR_InternalSize = 0x1000000;
     __DSPRegs[9] = (u16)((__DSPRegs[9] & ~(0x00000007 | 0x00000038)) | 0x20 | 2 | 1);
-    test_data = (u32 *)((((uintptr_t)((uintptr_t)(test_data_pad)) + 32 - 1) & ~(32 - 1)));
-    dummy_data = (u32 *)((((uintptr_t)((uintptr_t)(dummy_data_pad)) + 32 - 1) & ~(32 - 1)));
-    buffer = (u32 *)((((uintptr_t)((uintptr_t)(buffer_pad)) + 32 - 1) & ~(32 - 1)));
-    save1 = (u32 *)((((uintptr_t)((uintptr_t)(save_pad_1)) + 32 - 1) & ~(32 - 1)));
-    save2 = (u32 *)((((uintptr_t)((uintptr_t)(save_pad_2)) + 32 - 1) & ~(32 - 1)));
-    save3 = (u32 *)((((uintptr_t)((uintptr_t)(save_pad_3)) + 32 - 1) & ~(32 - 1)));
-    save4 = (u32 *)((((uintptr_t)((uintptr_t)(save_pad_4)) + 32 - 1) & ~(32 - 1)));
-    save5 = (u32 *)((((uintptr_t)((uintptr_t)(save_pad_5)) + 32 - 1) & ~(32 - 1)));
+    test_data = (u32 *)OSRoundUp32B(test_data_pad);
+    dummy_data = (u32 *)OSRoundUp32B(dummy_data_pad);
+    buffer = (u32 *)OSRoundUp32B(buffer_pad);
+    save1 = (u32 *)OSRoundUp32B(save_pad_1);
+    save2 = (u32 *)OSRoundUp32B(save_pad_2);
+    save3 = (u32 *)OSRoundUp32B(save_pad_3);
+    save4 = (u32 *)OSRoundUp32B(save_pad_4);
+    save5 = (u32 *)OSRoundUp32B(save_pad_5);
     for (i = 0; i < 8; i++) {
         *(test_data + i) = 0xdeadbeef;
         *(dummy_data + i) = 0xbad0bad0;
@@ -324,6 +325,6 @@ void __ARChecksize(void) {
         }
         __DSPRegs[9] = (u16)((__DSPRegs[9] & ~(0x07 | 0x38)) | ARAM_mode);
     }
-    *(u32 *)((void *)((u32)(0x00D0) + (0xC000 << 16))) = ARAM_size;
+    *(u32 *)OSPhysicalToUncached(0x00D0) = ARAM_size;
     __AR_Size = ARAM_size;
 }

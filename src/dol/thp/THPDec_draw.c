@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "gqr.h"
@@ -137,7 +138,7 @@ static inline void JpegDecInit(THPDecoder *dec) {
 
     memset(dec, 0, sizeof(THPDecoder));
     dec->heap = (u8 *)dec;
-    dec->heap += (sizeof(THPDecoder) + 0x1F) & ~0x1F;
+    dec->heap += OSRoundUp32B(sizeof(THPDecoder));
     dec->ptr = dec->scan;
     dec->bitPos = 0x21;
     dec->outputY = 0;
@@ -148,7 +149,7 @@ static inline void JpegDecInit(THPDecoder *dec) {
     dec->cleared_half_b = 0;
     dec->validHuffmanTabs = 0;
     dec->validQuantTabs = 0;
-    buf = (u8 *)(((uintptr_t)dec->heap + 0x1F) & ~0x1F);
+    buf = (u8 *)OSRoundUp32B(dec->heap);
     dec->heap = buf + 0x800;
     for (i = 0; i < 16; i++) {
         dec->blocks[i] = buf + i * 0x80;

@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
@@ -504,7 +505,7 @@ u8 *av_disp_draw_effective_material(AvMaterial *material, AvTexture *textures, A
                     av_disp_call_display_list(material->skinnedList[i], material->skinnedSize[i]);
                 } else {
                     if (model->flags & 0x20) {
-                        material->skinnedList[i] = (void *)(((uintptr_t)model->skinnedEnd + 31) & ~0x1F);
+                        material->skinnedList[i] = (void *)OSRoundUp32B(model->skinnedEnd);
                         gxutil_begin_display_list(material->skinnedList[i], 0x80000);
                         GXResetWriteGatherPipe();
                     }

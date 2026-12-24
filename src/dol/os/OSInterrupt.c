@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
@@ -87,7 +88,7 @@ __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt) {
 }
 
 void __OSInterruptInit(void) {
-    InterruptHandlerTable = ((void *)((u32)(0x3040) + (0x8000 << 16)));
+    InterruptHandlerTable = OSPhysicalToCached(0x3040);
     memset(InterruptHandlerTable, 0, 32 * sizeof(__OSInterruptHandler));
     *(OSInterruptMask *)FZGX_ADDR___OSGlobalInterruptMask = 0;
     *(OSInterruptMask *)FZGX_ADDR___OSLocalInterruptMask = 0;

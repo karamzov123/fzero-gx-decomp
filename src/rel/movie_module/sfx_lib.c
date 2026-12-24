@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "sofdec/sfx.h"
 
@@ -84,7 +85,7 @@ SFXHandle *SFX_Create(void *buffer, s32 buffer_size) {
     handle->depth_enabled = 1;
     handle->cleared_word = 0;
     handle->table_type = 0;
-    handle->work_buffers[0] = (u8 *)(((uintptr_t)buffer + 31) & ~31);
+    handle->work_buffers[0] = (u8 *)OSRoundUp32B(buffer);
     handle->work_buffers[1] = handle->work_buffers[0] + 0x400;
     handle->work_buffers[2] = handle->work_buffers[1] + 0x400;
     handle->work_buffers[3] = handle->work_buffers[2] + 0x400;

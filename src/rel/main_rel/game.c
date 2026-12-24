@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
 #include "game/light.h"
@@ -5183,7 +5184,7 @@ void game_init(void) {
     scene_models_load_effects();
     game_heap_report(__OSCurrHeap);
     if (game_race_mode == 1) {
-        game_capture_buffer_size = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 0x1F) & ~0x1F;
+        game_capture_buffer_size = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
         game_capture_buffer = (void *)alloc_from_heap(__OSCurrHeap, game_capture_buffer_size, "game.c", VERSION_SELECT(6564, 6577, 6517));
         DCInvalidateRange(game_capture_buffer, game_capture_buffer_size);
     }
@@ -8849,7 +8850,7 @@ u8 game_get_capture_count(void) {
 
 /* fzgx:begin game_get_capture_aram_addr */
 u32 game_get_capture_aram_addr(void) {
-    return (((game_capture_count * (((GXGetTexBufferSize(320, 224, 1, 0, 0)) + 31) & ~0x1F)) + 0xF20000) + 16384);
+    return (((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0))) + 0xF20000) + 16384);
 }
 /* fzgx:end game_get_capture_aram_addr */
 

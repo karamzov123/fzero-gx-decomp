@@ -1,5 +1,6 @@
 /* Built with MetroTRK's library flags, GC/1.3.2 -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on
  * -inline auto,deferred (units.json); deferred code generation reverses the order of the C functions. */
+#include "dolphin/os_address.h"
 #include "dol/trk_memory.h"
 #include "dol/trk_state.h"
 #include "version.h"
@@ -207,7 +208,7 @@ void TRK__read_aram(register intptr_t c, register u32 start, u32 *length) {
 
     aram = start & ~0x1F;
     size = *length + (start & 0x1F);
-    size = (size + 0x1F) & ~0x1F;
+    size = OSRoundUp32B(size);
     counter = 0;
 
     for (i = 0; i < size; i += 0x20) {
@@ -248,7 +249,7 @@ void TRK__write_aram(register intptr_t c, register u32 start, u32 *length) {
     aram = start & ~0x1F;
     counter = 0;
     size = *length + (start & 0x1F);
-    size = (size + 0x1F) & ~0x1F;
+    size = OSRoundUp32B(size);
 
     for (i = 0; i < size; i += 0x20) {
         PPC_DCBF((void *)counter, data);

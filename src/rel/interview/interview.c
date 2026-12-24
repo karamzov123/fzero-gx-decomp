@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "rel/main_rel/globals.h"
 #include "types.h"
@@ -95880,7 +95881,7 @@ InterviewScript *interview_load_scripts(u32 car) {
         load_open(VERSION_SELECT("falcon_int.bin", "falcon_int_e.bin", "falcon_int.bin"), &file);
     }
     {
-        const u32 size = (load_get_size(&file) + 0x1f) & ~0x1f;
+        const u32 size = OSRoundUp32B(load_get_size(&file));
         p = alloc_zeroed_from_heap(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
         load_read(&file, p, size, 0);
     }

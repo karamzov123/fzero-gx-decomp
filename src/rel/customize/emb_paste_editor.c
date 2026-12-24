@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/emb_projection.h"
 #include "types.h"
 #include "game/main_rel/car_types.h"
@@ -2192,7 +2193,7 @@ void emb_paste_init(void) {
                     emb_paste_emblem_banks[2].present[i] = 1;
                     emb_paste_emblem_banks[2].images[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAAB, 0xAF1, 0xA90));
                     mem_util_set(emb_paste_emblem_banks[2].images[i], 0, 0x2000);
-                    load_read(&file1, buffer1, 0x2000, ((i << 13) + 31) & ~31);
+                    load_read(&file1, buffer1, 0x2000, OSRoundUp32B(i << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[i], buffer1, 0x2000);
                 } else {
                     emb_paste_emblem_banks[2].present[i] = 0;
@@ -2215,7 +2216,7 @@ void emb_paste_init(void) {
                     emb_paste_emblem_banks[2].present[count] = 1;
                     emb_paste_emblem_banks[2].images[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emb_paste_editor.c", VERSION_SELECT(0xAE3, 0xB29, 0xAC8));
                     mem_util_set(emb_paste_emblem_banks[2].images[count], 0, 0x2000);
-                    load_read(&file2, buffer2, 0x2000, (((i - oldCount) << 13) + 31) & ~31);
+                    load_read(&file2, buffer2, 0x2000, OSRoundUp32B((i - oldCount) << 13));
                     mem_util_copy(emb_paste_emblem_banks[2].images[count], buffer2, 0x2000);
                     count++;
                 }

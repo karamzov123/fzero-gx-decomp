@@ -3,6 +3,7 @@
 /* Private GX types shared by the GX library translation units (SDK layout). */
 /* Function bodies and accessors for the newer PAL library follow zeldaret/tp (CC0, dcb97bed,
    state/sdkimports/licenses/tp.txt). */
+#include "dolphin/os_address.h"
 #include <types.h>
 #include "version.h"
 #include "dolphin/gx/GXStruct.h"
@@ -1593,9 +1594,7 @@ extern void *__piReg;
         GX_WRITE_U32(c); \
     } while (0)
 
-#define OSPhysicalToCached(paddr) ((void *)((u32)(paddr) + 0x80000000)) /* fzgx-allow: A1 the cached main-memory window */
 #define OSUncachedToPhysical(addr) ((u32)(addr) - 0xC0000000) /* fzgx-allow: A1 uncached window base */
-#define OSPhysicalToUncached(paddr) ((void *)(0xC0000000 + (u32)(paddr))) /* fzgx-allow: A1 uncached window base */
 #define GXCOLOR_AS_U32(color) (*(u32 *)&(color))
 
 #define _GX_TF_ZTF 0x10 /* texture format flag: Z texture */

@@ -1,4 +1,5 @@
 /* AV system: locked-cache blocks, arenas, render mode and GX start-up. */
+#include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -282,7 +283,7 @@ void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
 
     frame_buffer_size = (((((av_system_render_mode_ptr->fbWidth + 15) & 0xFFF0) * 528) << 1));
     front_buffer = av_system_alloc_from_arena(frame_buffer_size);
-    flush_size = ((frame_buffer_size + 31) & ~0x1F);
+    flush_size = OSRoundUp32B(frame_buffer_size);
     DCFlushRange(front_buffer, flush_size);
     if ((av_system_flags & 0x10) == 0) {
         back_buffer = av_system_alloc_from_arena(frame_buffer_size);
@@ -406,7 +407,7 @@ void av_system_init_mtx_stack(u32 count, s32 locked) {
 void *av_system_alloc_from_arena(u32 size) {
     u8 *memory;
 
-    size = (size + 31) & ~31u;
+    size = OSRoundUp32B(size);
     if (av_system_alloc_from_top != 0) {
         memory = OSGetArenaHi();
         memory -= size;

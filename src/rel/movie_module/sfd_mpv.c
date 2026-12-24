@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "msl/string.h"
 #include "sofdec/sfd_handle.h"
 #include "sofdec/sfd_mpv_tables.h"
@@ -131,11 +132,11 @@ void SFD_SetMpvParaTbl(SfdMpvParameters *parameters, void **reference_buffers, v
     sfmpv_params = *parameters;
     sfmpv_params.reference_buffer = 0;
     sfmpv_params.frame_buffer = 0;
-    sfmpv_reference_buffers[0] = (u8 *)(((uintptr_t)reference_buffers[0] + 31) & ~31);
-    sfmpv_reference_buffers[1] = (u8 *)(((uintptr_t)reference_buffers[1] + 31) & ~31);
+    sfmpv_reference_buffers[0] = (u8 *)OSRoundUp32B(reference_buffers[0]);
+    sfmpv_reference_buffers[1] = (u8 *)OSRoundUp32B(reference_buffers[1]);
     for (i = 0; i < 16; i++) {
         if (i < parameters->frame_count) {
-            sfmpv_para_buffers[i] = (u8 *)(((uintptr_t)frame_buffers[i] + 31) & ~31);
+            sfmpv_para_buffers[i] = (u8 *)OSRoundUp32B(frame_buffers[i]);
         } else {
             sfmpv_para_buffers[i] = 0;
         }

@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
@@ -458,7 +459,7 @@ u8 som_read_byte_sync(void *file, u8 *buffer) {
     if (som_read_index == 0) {
         size = som_sync_buffer_size;
         if (som_file_offset + som_sync_buffer_size > load_get_size(file)) {
-            size = (load_get_size(file) - som_file_offset + 0x1F) & ~0x1F;
+            size = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         if (size > 0) {
             load_read(file, buffer, size, som_file_offset);
@@ -496,7 +497,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
         n = som_async_buffer_size;
         som_read_buffer_index = 0;
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
-            n = ((load_get_size(file) - som_file_offset) + 0x1f) & ~0x1f;
+            n = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         if (n > 0) {
             som_start_read(file, buffers, n);
@@ -508,7 +509,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     if (som_read_index == 0) {
         n = som_async_buffer_size;
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
-            n = ((load_get_size(file) - som_file_offset) + 0x1f) & ~0x1f;
+            n = OSRoundUp32B(load_get_size(file) - som_file_offset);
         }
         som_wait_for_read();
 #ifndef __MWERKS__

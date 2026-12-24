@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "msl/math.h"
 #include "sofdec/sfd_handle.h"
 
@@ -164,11 +165,11 @@ void SFADXT_SetSpeed(SfdHandle *handle, int speed) {
 void SFD_SetAdxtPara(SfdAdxtParameters *parameters) {
     sfadxt_para.stream_buffer_size = parameters->stream_buffer_size;
     sfadxt_para.stream_buffer_extra_size = parameters->stream_buffer_extra_size;
-    sfadxt_para.stream_buffer = (void *)(((uintptr_t)parameters->stream_buffer + 0x1F) & ~0x1F);
+    sfadxt_para.stream_buffer = (void *)OSRoundUp32B(parameters->stream_buffer);
     sfadxt_para.maximum_channels = parameters->maximum_channels;
     sfadxt_para.decoder_work_size = parameters->decoder_work_size;
     sfadxt_para.decoder_buffer_size = parameters->decoder_buffer_size;
-    sfadxt_para.decoder_buffer = (void *)(((uintptr_t)parameters->decoder_buffer + 0x1F) & ~0x1F);
+    sfadxt_para.decoder_buffer = (void *)OSRoundUp32B(parameters->decoder_buffer);
 }
 
 int SFADXT_Init(SfdHandle *handle) {

@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dol/ahx.h"
@@ -322,7 +323,7 @@ void AhxSynthInit(void) {
             char *matrix_src;
             char *matrix_dst;
 
-            ahxSynthWindow = (f32 *)(((uintptr_t)ahxSynthWindowTable + 0x1F) & ~0x1F);
+            ahxSynthWindow = (f32 *)OSRoundUp32B(ahxSynthWindowTable);
             window_dst = (char *)ahxSynthWindow + 0x800;
 
             for (n = 0x2AB; n > 0; n--) {
@@ -338,7 +339,7 @@ void AhxSynthInit(void) {
             }
 
             matrix_src = (char *)ahxSynthMatrix + 0x2000;
-            ahxSynthMatrixAligned = (f32 *)(((uintptr_t)ahxSynthMatrix + 0x1F) & ~0x1F);
+            ahxSynthMatrixAligned = (f32 *)OSRoundUp32B(ahxSynthMatrix);
             matrix_dst = (char *)ahxSynthMatrixAligned + 0x2000;
 
             for (n = 0xAAB; n > 0; n--) {

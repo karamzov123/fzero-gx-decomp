@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "version.h"
 #include "msl/string.h"
 #include "ppc_intrinsics.h"
@@ -326,7 +327,7 @@ void OSInit(void) {
                                                                  : OSBootInfoPtr->arenaLo);
         if ((OSBootInfoPtr->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
             (*BI2DebugFlag < 2)) {
-            debugArenaLo = (char *)(((uintptr_t)_stack_addr + 0x1f) & ~0x1f);
+            debugArenaLo = (char *)OSRoundUp32B(_stack_addr);
             OSSetArenaLo(debugArenaLo);
         }
         OSSetArenaHi((OSBootInfoPtr->arenaHi == ((void *)0)) ? __ArenaHi
@@ -423,7 +424,7 @@ void OSExceptionInit(void) {
     oldOpCode = *opCodeAddr;
     handlerStart = (u8 *)__OSEVStart;
     handlerSize = (u32)((u8 *)__OSEVEnd - (u8 *)__OSEVStart);
-    destAddr = (void *)((void *)((u32)(0x60) + (0x8000 << 16)));
+    destAddr = (void *)OSPhysicalToCached(0x60);
     if (*(u32 *)destAddr == 0) {
         DBPrintf("Installing OSDBIntegrator\n");
         memcpy(destAddr, (void *)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
@@ -450,13 +451,13 @@ void OSExceptionInit(void) {
             }
         }
         destAddr =
-            (void *)((void *)((u32)(__OSExceptionLocations[(u32)exception]) + (0x8000 << 16)));
+            (void *)OSPhysicalToCached(__OSExceptionLocations[(u32)exception]);
         memcpy(destAddr, handlerStart, handlerSize);
         DCFlushRangeNoSync(destAddr, handlerSize);
         PPC_SYNC();
         ICInvalidateRange(destAddr, handlerSize);
     }
-    OSExceptionTable = ((void *)((u32)(0x3000) + (0x8000 << 16)));
+    OSExceptionTable = OSPhysicalToCached(0x3000);
     for (exception = 0; exception < (14 + 1); exception++) {
         __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
     }

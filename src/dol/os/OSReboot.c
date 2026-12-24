@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSCache.h>
@@ -143,7 +144,7 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
         ReadApploader(time);
     }
     offset = os_reboot_apploader_header.size + 0x20;
-    numBytes = ((((u32)os_reboot_apploader_header.rebootSize + 31) & ~31));
+    numBytes = OSRoundUp32B(os_reboot_apploader_header.rebootSize);
     lab_t5 = 0;
     DVDReadAbsAsyncPrio(&dvdCmd3, (void *)(FZGX_ADDR___OSRebootBuffer), numBytes, offset + 0x2440, 0, lab_t5);
     time = OSGetTime();

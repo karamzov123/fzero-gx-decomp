@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/machine_record.h"
 #include "types.h"
@@ -1477,7 +1478,7 @@ void operation_menu_init(void) {
             operation_demo_replay_sizes[i] = load_get_size(file);
             operation_replay_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, operation_demo_replay_sizes[i], "operation.c", 2454);
             DCFlushRange(operation_replay_data[i], operation_demo_replay_sizes[i] + 32);
-            load_read(file, operation_replay_data[i], (operation_demo_replay_sizes[i] + 31) & ~31, 0);
+            load_read(file, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
             load_close(file);
         }
         sprintf(path, "operation/op_fzc_%s.bin", operation_replays[i].name);
@@ -1490,7 +1491,7 @@ void operation_menu_init(void) {
             for (j = 0; j < 4; j++) {
                 operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            load_read(file, operation_stream, (load_get_size(file) + 31) & ~31, 0);
+            load_read(file, operation_stream, OSRoundUp32B(load_get_size(file)), 0);
             load_close(file);
             data = operation_stream;
             mem_util_copy(operation_demo_car_data[i], data, 0x5a0);

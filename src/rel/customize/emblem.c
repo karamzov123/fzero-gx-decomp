@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -483,7 +484,7 @@ u32 emblem_maker_load_samples(const char *path, u8 **out) {
             for (i = 0; i < count; i++) {
                 emblem_maker_samples[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
                 mem_util_set(emblem_maker_samples[i], 0, 0x2000);
-                load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                load_read(file, buffer, 0x2000, OSRoundUp32B(i << 13));
                 mem_util_copy(emblem_maker_samples[i], buffer, 0x2000);
             }
             load_close(file);
@@ -515,7 +516,7 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
                     (game_progress_is_car_owned(i) != 0)) {
                     out[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
                     mem_util_set(out[count], 0, 0x2000);
-                    load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                    load_read(file, buffer, 0x2000, OSRoundUp32B(i << 13));
                     mem_util_copy(out[count], buffer, 0x2000);
                     count++;
                 }

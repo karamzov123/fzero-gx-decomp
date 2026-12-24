@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "game/emb_projection.h"
 #include "game/rob.h"
@@ -813,7 +814,7 @@ void _prolog(void) {
     if (load_open("vehicle/vehicle_sel.arc.lz", &info) == 0) {
         OSPanic(sel_str_file_sel, 0x298, "vehicle archive file is nothing");
     }
-    sel_vehicle_archive_size = ((u32)load_get_size(&info) + 0x1F) & ~0x1F;
+    sel_vehicle_archive_size = OSRoundUp32B(load_get_size(&info));
     load_close(&info);
     game_save_aram_cursors[0] = 0;
     game_save_aram_cursors[1] = 0;

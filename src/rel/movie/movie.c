@@ -1,3 +1,4 @@
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "game/movie_display.h"
 #include "game/movie_player_table.h"
@@ -935,8 +936,8 @@ void movie_mpeg_play_init(void) {
     sFadeMode = 0;
     sFade = 1.0f;
     sFadeStep = 0.0f;
-    sTexSizeY = (GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0) + 31) & ~31;
-    sTexSizeUV = (GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0) + 31) & ~31;
+    sTexSizeY = OSRoundUp32B(GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0));
+    sTexSizeUV = OSRoundUp32B(GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0));
     for (i = 0; i < 2; i++) {
         sPlaneY[i] = alloc_from_heap(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
         sPlaneUV[i] = alloc_from_heap(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
@@ -950,7 +951,7 @@ void movie_mpeg_play_init(void) {
     GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     if (mode_prev != 15) {
-        sCaptureSize = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 31) & ~31;
+        sCaptureSize = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
         sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
@@ -1056,7 +1057,7 @@ void movie_mpeg_play_init(void) {
                 if (load_open(path, &result) == 0) {
                     sSubtitleFiles[sLineCount] = NULL;
                 } else {
-                    size = (load_get_size(&result) + 31) & ~31;
+                    size = OSRoundUp32B(load_get_size(&result));
                     if (sSubtitleFiles[sLineCount] != NULL) {
                         OSPanic("movie.c", VERSION_SELECT(1223, 1257, 1201), "QA");
                     }

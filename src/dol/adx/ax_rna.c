@@ -1,4 +1,5 @@
 /* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
+#include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dolphin/ar.h"
@@ -908,7 +909,7 @@ void AXRNA_Init(void) {
     if (axrna_init_cnt == 0) {
         RNARES_Init();
         memset(axrna_obj, 0, sizeof(axrna_obj));
-        axrna_zero_buffer = (u8 *)(((uintptr_t)axrna_zero_storage + 31) & ~31);
+        axrna_zero_buffer = (u8 *)OSRoundUp32B(axrna_zero_storage);
     }
     axrna_init_cnt++;
 }
