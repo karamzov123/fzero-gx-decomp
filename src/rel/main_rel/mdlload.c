@@ -1,3 +1,4 @@
+#include "dol/av_material.h"
 #include "dol/av.h"
 #include "rel/main_rel/bg_lig_b_api.h"
 #include "rel/main_rel/coli_api.h"
@@ -71,7 +72,7 @@ void bg_lig_update_undrawn_clouds(BgLigWork *work);
 void bg_lig_update_flash(BgLigWork *work);
 void bg_lig_spawn_random_thunder(void);
 void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask);
-void bg_lig_append_rain_road_stages(void *state);
+void bg_lig_append_rain_road_stages(AvMaterialCall *state);
 void bg_lig_spawn_undrawn_cloud(BgLigCloud *e);
 
 extern u8 mdlload_model_count;
@@ -655,40 +656,25 @@ void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0x15];
-    u8 id;
-} BgLigMaterial;
 
-typedef struct {
-    u8 pad_0[0x4];
-    BgLigMaterial *material;
-    u8 pad_8[0x4];
-    s32 tev_stage;
-    s32 tex_coord;
-    s32 tex_mtx;
-    s32 tex_map;
-    s32 ind_stage;
-} BgLigMaterialCallbackArg;
 
 /* Callback stored by bg_lig_init_rain_road_textures in current_background.unk_2C[0]. Does nothing when the sel entry for camera_get_current_view's view is
  * -1, when state->unk_4->unk_15 is 2, or (unless it is 1) when the five state words equal the ones saved last time;
  * otherwise saves them, issues the GX setup calls with a 2x4 texture matrix (GXLoadTexMtxImm) and advances the words. */
-void bg_lig_append_rain_road_stages(void *material_args) {
-    BgLigMaterialCallbackArg *state = material_args;
+void bg_lig_append_rain_road_stages(AvMaterialCall *state) {
     f32 mtx[3][4];
     BgLigWork *work;
     RainRippleWork *ripples;
-    s32 used_tex_coord = state->tex_coord + 1;
-    s32 end_tex_coord = state->tex_coord + 2;
-    s32 first_tex_map = state->tex_map;
+    s32 used_tex_coord = state->tev.coord + 1;
+    s32 end_tex_coord = state->tev.coord + 2;
+    s32 first_tex_map = state->tev.map;
     s32 second_tex_map = first_tex_map + 1;
     s32 end_tex_map = first_tex_map + 2;
-    s32 used_tex_mtx = state->tex_mtx + 3;
-    s32 end_tex_mtx = state->tex_mtx + 6;
-    s32 tev_stage = state->tev_stage;
+    s32 used_tex_mtx = state->tev.texMtx + 3;
+    s32 end_tex_mtx = state->tev.texMtx + 6;
+    s32 tev_stage = state->tev.stage;
     s32 end_tev_stage = tev_stage + 1;
-    s32 ind_stage = state->ind_stage;
+    s32 ind_stage = state->tev.indStage;
     s32 end_ind_stage = ind_stage + 1;
     u32 view;
     u8 mode;
@@ -702,16 +688,16 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     }
     mode = state->material->id;
     if (mode == 2 ||
-        (mode != 1 && bg_lig_rain_road_last_tex_coord == state->tex_coord && bg_lig_rain_road_last_tex_map == state->tex_map &&
-         bg_lig_rain_road_last_tex_mtx == state->tex_mtx && bg_lig_rain_road_last_tev_stage == state->tev_stage &&
-         bg_lig_rain_road_last_ind_stage == state->ind_stage)) {
+        (mode != 1 && bg_lig_rain_road_last_tex_coord == state->tev.coord && bg_lig_rain_road_last_tex_map == state->tev.map &&
+         bg_lig_rain_road_last_tex_mtx == state->tev.texMtx && bg_lig_rain_road_last_tev_stage == state->tev.stage &&
+         bg_lig_rain_road_last_ind_stage == state->tev.indStage)) {
         return;
     }
-    bg_lig_rain_road_last_tex_coord = state->tex_coord;
-    bg_lig_rain_road_last_tex_map = state->tex_map;
-    bg_lig_rain_road_last_tex_mtx = state->tex_mtx;
-    bg_lig_rain_road_last_tev_stage = state->tev_stage;
-    bg_lig_rain_road_last_ind_stage = state->ind_stage;
+    bg_lig_rain_road_last_tex_coord = state->tev.coord;
+    bg_lig_rain_road_last_tex_map = state->tev.map;
+    bg_lig_rain_road_last_tex_mtx = state->tev.texMtx;
+    bg_lig_rain_road_last_tev_stage = state->tev.stage;
+    bg_lig_rain_road_last_ind_stage = state->tev.indStage;
     gx_cache_set_tev_op(tev_stage, 1);
     gx_cache_set_tev_order(tev_stage, used_tex_coord, second_tex_map, 4);
     gx_cache_set_tex_coord_gen2(used_tex_coord, 1, 4, used_tex_mtx, 0, 0x7D);
@@ -731,12 +717,12 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     gx_cache_set_ind_tex_order(ind_stage, used_tex_coord, first_tex_map);
     gx_cache_load_tex_obj(ripples->frames[ripples->levels[view]][(game_frame_count >> 1) & 7].tex_obj, first_tex_map);
     gx_cache_set_tev_ind_tile(tev_stage, ind_stage, 0x10, 0x10, 0x10, 0x10, 2, 1, 0, 0);
-    gx_cache_set_ind_tex_coord_scale(state->ind_stage, 4, 4);
-    state->ind_stage = end_ind_stage;
-    state->tev_stage = end_tev_stage;
-    state->tex_coord = end_tex_coord;
-    state->tex_map = end_tex_map;
-    state->tex_mtx = end_tex_mtx;
+    gx_cache_set_ind_tex_coord_scale(state->tev.indStage, 4, 4);
+    state->tev.indStage = end_ind_stage;
+    state->tev.stage = end_tev_stage;
+    state->tev.coord = end_tex_coord;
+    state->tev.map = end_tex_map;
+    state->tev.texMtx = end_tex_mtx;
 }
 
 /* pos += dir * len */

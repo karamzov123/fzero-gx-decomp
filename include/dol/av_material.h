@@ -19,7 +19,8 @@ typedef struct AvMaterial {
     /* 0x11 */ u8 alpha;
     /* 0x12 */ u8 textureCount;
     /* 0x13 */ u8 lists;
-    /* 0x14 */ u16 unread_halfword;
+    /* 0x14 */ u8 unread_byte_14;
+    /* 0x15 */ u8 id;          /* the material callbacks select by it: a paint colour, a water surface, a road kind */
     /* 0x16 */ u16 textures[3];
     /* 0x1C */ u32 vertexAttributes;
     /* 0x20 */ u8 matrices[8];
@@ -58,7 +59,7 @@ typedef struct AvTevState {
     s32 indStage;
     s32 postMtx;
     s32 indMtx;
-    u32 indTexMtxId;
+    s32 indTexMtxId;
     u32 cleared_word;
     u8 pad_24[8];
 } AvTevState;

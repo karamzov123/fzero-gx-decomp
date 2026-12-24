@@ -1,3 +1,4 @@
+#include "dol/av_material.h"
 #include "rel/main_rel/car_api.h"
 #include "dol/thp.h"
 #include "game/car_map.h"
@@ -13,25 +14,11 @@
 extern int JpegDecReadInfo(void *data, void *info);
 extern int JpegDecReadHeader(void *ctx, void *status, void *work, void *data, void *info);
 
-/* A cell of a selection grid. */
 
 
-typedef struct {
-    u8 pad_0[4];
-    GXColor color4; /* 0x4 */
-    GXColor color8; /* 0x8 */
-    u8 pad_C[9];
-    u8 id; /* 0x15 */
-} MenuMaterial;
+extern AvMaterialCallback av_material_set_callback(AvMaterialCallback callback);
 
-typedef struct {
-    u8 pad_0[4];
-    MenuMaterial *mat; /* 0x4 */
-} MenuModel;
-
-extern void av_material_set_callback(void (*func)(MenuModel *));
-
-void parts_color_callback(MenuModel *model);
+void parts_color_callback(AvMaterialCall *call);
 
 int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work) {
     u8 status[4];
@@ -164,12 +151,12 @@ static inline void color_scale(GXColor *c, f32 k) {
     c->b *= k;
 }
 
-void parts_color_callback(MenuModel *model) {
+void parts_color_callback(AvMaterialCall *call) {
     MachineRecord *data;
     s16 idx;
     s16 i;
     u32 color;
-    MenuMaterial *mat;
+    AvMaterial *mat;
     GXColor c;
 
     data = parts_color_record;
@@ -180,15 +167,15 @@ void parts_color_callback(MenuModel *model) {
         } else {
             color = data->parts[idx].colors[i];
         }
-        mat = model->mat;
+        mat = call->material;
         if (mat->id == (u8)color) {
             c.r = color >> 24;
             c.g = color >> 16;
             c.b = color >> 8;
             c.a = 0xFF;
-            mem_util_copy(&mat->color8, &c, 4);
+            mem_util_copy(&mat->ambient, &c, 4);
             color_scale(&c, 1.0f);
-            mem_util_copy(&model->mat->color4, &c, 4);
+            mem_util_copy(&call->material->material, &c, 4);
         }
     }
 }

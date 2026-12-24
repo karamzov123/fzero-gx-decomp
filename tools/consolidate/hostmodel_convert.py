@@ -19,7 +19,7 @@ EFFECTIVE = 0x18        # vertices and index lists the CPU reads, instead of dis
 # The host's structs (include/dol/av_model.h, av_material.h). Floats are moved as 32-bit words.
 MODEL = struct.Struct('<II4I3HBBI4xQ8sQI12x')
 LAYER = struct.Struct('<IHbBQBBHIQ8s')
-MATERIAL = struct.Struct('<I12s4BH3HI8s2I3III4xQQ2I8x')
+MATERIAL = struct.Struct('<I12s6B3HI8s2I3III4xQQ2I8x')
 assert (MODEL.size, LAYER.size, MATERIAL.size) == (80, 40, 104)
 
 
@@ -62,8 +62,8 @@ def layer(src, at, limit):
 
 def material(src, at, limit):
     """The host's record, with the display-list flags and the two list sizes."""
-    fields = src.unpack('I12s4BH3HI8s2I3III4xII2I8x', at, limit)
-    return MATERIAL.pack(*fields), fields[5], fields[12:14]
+    fields = src.unpack('I12s6B3HI8s2I3III4xII2I8x', at, limit)
+    return MATERIAL.pack(*fields), fields[5], fields[13:15]
 
 
 def display_lists(src, at, count, limit):

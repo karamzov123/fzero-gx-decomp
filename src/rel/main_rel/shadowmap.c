@@ -1,3 +1,4 @@
+#include "game/main_rel/shadow_map.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/render.h"
 #include "rel/main_rel/ord_tbl_api.h"
@@ -23,40 +24,13 @@
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_api.h"
 
-typedef Vec3 ShadowVec;
-
-
-/* The object that casts the shadow. */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x148];
-    f32 mtx[3][4]; /* 0x14C */
-    u8 pad_17C[0x40];
-    ShadowVec ground_normal; /* 0x1BC */
-    f32 ground_proximity; /* 0x1C8 */
-    u8 pad_1CC[0x8];
-    ShadowVec ground_point; /* 0x1D4 */
-} ShadowTarget;
-
-/* A shadow map (0x4C bytes). */
-typedef struct {
-    u32 flags;
-    u32 state;
-    f32 alpha;
-    f32 mtx[3][4]; /* 0x0C */
-    void *texObj; /* 0x3C */
-    void *texBuf; /* 0x40 */
-    Car *model; /* 0x44 */
-    ShadowTarget *target; /* 0x48 */
-} ShadowMap;
-
 /* A shadow quad of the draw list (0x44 bytes). */
 typedef struct ShadowQuad {
     OrdTblNode node;
-    ShadowVec p0;
-    ShadowVec p1;
-    ShadowVec p2;
-    ShadowVec p3;
+    Vec3 p0;
+    Vec3 p1;
+    Vec3 p2;
+    Vec3 p3;
     void *texObj; /* 0x38 */
     GXColor color; /* 0x3C */
     u32 z_func; /* 0x40 */
@@ -118,7 +92,7 @@ void shadowmap_free(ShadowMap *maps, u32 count) {
     }
 }
 
-void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, Car *model) {
+void shadowmap_set_target(ShadowMap *map, CarBody *target, Car *model) {
     map->target = target;
     map->model = model;
 }
@@ -132,22 +106,22 @@ static inline void shadow_set_chan(GXColor color) {
 }
 
 void shadowmap_render(ShadowMap *map) {
-    ShadowTarget *target;
+    CarBody *target;
     Car *model;
     s32 flag;
     f32 scale;
     s32 i;
-    ShadowVec *vec;
+    Vec3 *vec;
     f32 ax, ay, az;
     f32 ortho[16];
     f32 view[12];
     f32 viewport[6];
     f32 proj[7];
-    ShadowVec eye;
-    ShadowVec axisX;
-    ShadowVec axisY;
-    ShadowVec axisZ;
-    ShadowVec at;
+    Vec3 eye;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
+    Vec3 at;
     u32 left;
     u32 top;
     u32 width;
@@ -175,13 +149,13 @@ void shadowmap_render(ShadowMap *map) {
         ay = PPC_FABS(target->ground_normal.y);
         az = PPC_FABS(target->ground_normal.z);
         if (ax <= ay && ax <= az) {
-            axisX = (ShadowVec){1.0f, 0.0f, 0.0f};
+            axisX = (Vec3){1.0f, 0.0f, 0.0f};
             vec = &axisX;
         } else if (ay <= az && ay <= ax) {
-            axisY = (ShadowVec){0.0f, 1.0f, 0.0f};
+            axisY = (Vec3){0.0f, 1.0f, 0.0f};
             vec = &axisY;
         } else {
-            axisZ = (ShadowVec){0.0f, 0.0f, 1.0f};
+            axisZ = (Vec3){0.0f, 0.0f, 1.0f};
             vec = &axisZ;
         }
         scale = -3.0f;
@@ -189,7 +163,7 @@ void shadowmap_render(ShadowMap *map) {
         vec->y = -vec->y;
         vec->z = -vec->z;
         psvec_scale(&target->ground_normal, scale, &eye);
-        at = (ShadowVec){0.0f, 0.0f, 0.0f};
+        at = (Vec3){0.0f, 0.0f, 0.0f};
         mathutil_mtxA_from_view_look_at_up(&eye, vec, &at);
         mathutil_mtxA_to_mtx(view);
     } else {
@@ -242,30 +216,30 @@ void shadowmap_render(ShadowMap *map) {
     gxutil_set_projectionv(proj);
 }
 
-static inline void shadowmap_negate_vec(ShadowVec *src, ShadowVec *dst) {
+static inline void shadowmap_negate_vec(Vec3 *src, Vec3 *dst) {
     dst->x = -src->x;
     dst->y = -src->y;
     dst->z = -src->z;
 }
 /* locked-cache current matrix (translation column) */
 void shadowmap_update(ShadowMap *entry) {
-    ShadowTarget *target;
+    CarBody *target;
     f32 (*m)[4];
     f32 dist;
     f32 ax;
     f32 ay;
     f32 az;
     f32 alpha;
-    ShadowVec *axis;
-    ShadowVec c;
-    ShadowVec a;
-    ShadowVec b;
-    ShadowVec e;
-    ShadowVec f;
-    ShadowVec d;
-    ShadowVec axis_x;
-    ShadowVec axis_y;
-    ShadowVec axis_z;
+    Vec3 *axis;
+    Vec3 c;
+    Vec3 a;
+    Vec3 b;
+    Vec3 e;
+    Vec3 f;
+    Vec3 d;
+    Vec3 axis_x;
+    Vec3 axis_y;
+    Vec3 axis_z;
     target = entry->target;
     entry->flags &= ~3;
     if (target->flags & 0x8000) {
@@ -283,13 +257,13 @@ void shadowmap_update(ShadowMap *entry) {
     ay = PPC_FABS(target->ground_normal.y);
     az = PPC_FABS(target->ground_normal.z);
     if (ax <= ay && ax <= az) {
-        axis_x = (ShadowVec){1.0f, 0.0f, 0.0f};
+        axis_x = (Vec3){1.0f, 0.0f, 0.0f};
         axis = &axis_x;
     } else if (ay <= az && ay <= ax) {
-        axis_y = (ShadowVec){0.0f, 1.0f, 0.0f};
+        axis_y = (Vec3){0.0f, 1.0f, 0.0f};
         axis = &axis_y;
     } else {
-        axis_z = (ShadowVec){0.0f, 0.0f, 1.0f};
+        axis_z = (Vec3){0.0f, 0.0f, 1.0f};
         axis = &axis_z;
     }
     if ((entry->flags >> 1) & 1) {
@@ -320,7 +294,7 @@ void shadowmap_update(ShadowMap *entry) {
         mathutil_vec_cross_prod(&d, &e, &f);
         mathutil_vec_normalize_len(&f);
         {
-            ShadowVec trans = {0.0f, 0.0f, 0.0f};
+            Vec3 trans = {0.0f, 0.0f, 0.0f};
             m = av_system_mathutil_data->mtxA;
             m[0][0] = e.x;
             m[0][1] = f.x;

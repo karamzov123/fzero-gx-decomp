@@ -182,7 +182,7 @@ static s32 print_material(DrawCall *call) {
     const AvMaterial *m = call->material;
     printf("material %x colors=%08x lists=%x textures=%d:%d,%d,%d alpha=%d bytes=%x,%x sizes=%u,%u center=%08x,%08x,%08x refraction=%08x "
            "blend=%x matrices=%08x\n", m->flags, crc(0, &m->material, 12), m->lists, m->textureCount, m->textures[0], m->textures[1],
-           m->textures[2], m->alpha, m->unread_byte, m->unread_halfword, m->listSize[0], m->listSize[1], bits(m->center.x),
+           m->textures[2], m->alpha, m->unread_byte, m->unread_byte_14 << 8 | m->id, m->listSize[0], m->listSize[1], bits(m->center.x),
            bits(m->center.y), bits(m->center.z), bits(m->refractionScale), m->blend, crc(0, m->matrices, 8));
     return 1;
 }

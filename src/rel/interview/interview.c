@@ -95300,24 +95300,18 @@ void interview_draw_board(void) {
 
 
 
-typedef struct InterviewModel {
-    u8 pad_0[0x18];
-    u16 part_count;
-    u8 pad_1A[0x26];
-    AvTexture parts[1];
-} InterviewModel;
 
 extern u32 interview_board_rand_state;
 extern u32 game_rand_seed;
 
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern void *av_load_find_model(void *, char *);
-extern void *av_disp_reset_model_mtxs(InterviewModel *, void **);
+extern void *av_disp_reset_model_mtxs(AvModel *, void **);
 void interview_draw_board_closeup(void) {
     Rob *rob;
     void *base;
     s16 i;
-    InterviewModel *model;
+    AvModel *model;
     AvTexture *first;
     CharacterPart *entry;
     u32 j;
@@ -95380,10 +95374,10 @@ void interview_draw_board_closeup(void) {
         objput_set_cull_radius_scale(0.003f);
         av_disp_reset_model_mtxs(model, NULL);
         gxutil_load_pos_nrm_mtxA();
-        first = model->parts;
+        first = (AvTexture *)(model + 1);
         interview_board_rand_state = interview_board_rand_state * 0x676A4B6B + 0x33CB;
         objput_load_or_clear_tex_mtxs(0);
-        for (j = 0; j < model->part_count; j++) {
+        for (j = 0; j < model->textureCount; j++) {
             if (j == 0) {
                 first->flags |= 0x20000;
                 first->blend |= 0x100;

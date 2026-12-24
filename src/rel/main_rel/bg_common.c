@@ -1,3 +1,4 @@
+#include "dol/av_material.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -107,25 +108,8 @@ typedef struct {
     s16 rot_jerk;
 } StarterRecord;
 
-typedef struct {
-    s32 tev_stage;
-    s32 tex_coord;
-    s32 tex_mtx;
-    s32 tex_map;
-    s32 ind_stage;
-    s32 post_mtx;
-    s32 av_ind_mtx;
-    s32 ind_mtx;
-    s32 cleared_20;
-    s32 copied_24;
-    s32 copied_28;
-} BgTexState;
 
-typedef struct {
-    u8 pad_0[0xC];
-    BgTexState state;
-} BgMaterialCall;
-extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void bg_noise_setup_tev(AvMaterialCall *call);
 extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
@@ -588,14 +572,14 @@ extern u32 bg_common_marker_object_ids[2];
 
 
 
-void bg_noise_setup_tev(BgMaterialCall *obj) {
+void bg_noise_setup_tev(AvMaterialCall *call) {
     f32 mtx[2][3];
-    BgTexState s;
+    AvTevState s;
     f32 scale;
     f32 v;
 
-    s = obj->state;
-    gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
+    s = call->tev;
+    gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.map);
 
     scale = 2.0f * bg_noise_level;
     v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
@@ -605,17 +589,17 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     mtx[1][0] = 0.0f;
     mtx[1][1] = v;
     mtx[1][2] = 0.0f;
-    gx_cache_set_ind_tex_mtx(s.ind_mtx, mtx, 1);
+    gx_cache_set_ind_tex_mtx(s.indTexMtxId, mtx, 1);
 
-    gx_cache_set_tex_coord_gen2(s.tex_coord, 1, 4, 0x3c, 0, 0x7d);
-    gx_cache_set_ind_tex_order(s.ind_stage, s.tex_coord, s.tex_map);
-    gx_cache_set_ind_tex_coord_scale(s.ind_stage, 0, 0);
-    gx_cache_set_tev_ind_warp(0, s.ind_stage, 1, 0, s.ind_mtx);
+    gx_cache_set_tex_coord_gen2(s.coord, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_ind_tex_order(s.indStage, s.coord, s.map);
+    gx_cache_set_ind_tex_coord_scale(s.indStage, 0, 0);
+    gx_cache_set_tev_ind_warp(0, s.indStage, 1, 0, s.indTexMtxId);
 
-    s.ind_stage++;
-    s.tex_coord++;
-    s.ind_mtx++;
-    obj->state = s;
+    s.indStage++;
+    s.coord++;
+    s.indTexMtxId++;
+    call->tev = s;
 }
 
 
@@ -915,7 +899,7 @@ void starter_init(void) {
 }
 
 #include "mathutil_lc.h"
-extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void bg_noise_setup_tev(AvMaterialCall *call);
 extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
@@ -1049,7 +1033,7 @@ void starter_calc_path(int index, int use_matrix) {
     camera_reset_viewport(id);
 }
 
-extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void bg_noise_setup_tev(AvMaterialCall *call);
 extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);
@@ -1328,7 +1312,7 @@ void start_gate_init(void) {
 void start_gate_update(void) {
 }
 
-extern void bg_noise_setup_tev(BgMaterialCall *obj);
+extern void bg_noise_setup_tev(AvMaterialCall *call);
 extern void sun_flare_draw_node(OrdTblNode *);
 extern void starter_load_compo(void);
 extern void starter_free_compo(void);

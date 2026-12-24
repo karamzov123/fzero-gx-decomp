@@ -1204,20 +1204,12 @@ void ProfileMenuDisp(void *context) {
     profile_draw_selection_footer(profile_state.car);
 }
 
-typedef struct ProfileTurntableView {
-    u8 pad_00[0x0C];
-    s16 machine_index;
-    u8 pad_0E[0x02];
-    u8 camera_eye[0x0C];
-    u8 camera_look_at[0x0C];
-    s16 rot_x;
-} ProfileTurntableView;
 
 s32 profile_turntable_machine_view_callback(void *context) {
-    ProfileTurntableView *obj = context;
+    struct ProfileState *obj = context;
     void *model;
 
-    mathutil_mtxA_from_view_look_at_roll(obj->camera_eye, obj->camera_look_at, 0);
+    mathutil_mtxA_from_view_look_at_roll(&obj->eye_x, &obj->target_x, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
@@ -1227,7 +1219,7 @@ s32 profile_turntable_machine_view_callback(void *context) {
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
     gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[obj->machine_index];
+    model = &profile_machines[obj->car];
     car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
     return 0;
 }
@@ -1459,23 +1451,14 @@ u32 pilot;
     return 0.05f * v;
 }
 
-typedef struct ProfileMachinePreviewView {
-    u8 pad_00[0x0C];
-    s16 machine_index;
-    u8 pad_0E[0x02];
-    u8 camera_eye[0x0C];
-    u8 camera_look_at[0x0C];
-    s16 rot_x;
-    s16 rot_y;
-} ProfileMachinePreviewView;
 
 s32 profile_machine_preview_view_callback(void *context) {
-    ProfileMachinePreviewView *obj = context;
+    struct ProfileState *obj = context;
     Vec3 offset = { 0.0f, 0.0f, 0.0f };
     void *model;
 
-    offset.y = -profile_get_machine_model_height(obj->machine_index);
-    mathutil_mtxA_from_view_look_at_roll(obj->camera_eye, obj->camera_look_at, 0);
+    offset.y = -profile_get_machine_model_height(obj->car);
+    mathutil_mtxA_from_view_look_at_roll(&obj->eye_x, &obj->target_x, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
     mathutil_mtxA_from_identity();
@@ -1486,7 +1469,7 @@ s32 profile_machine_preview_view_callback(void *context) {
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
     gxutil_load_pos_nrm_mtxA();
-    model = &profile_machines[obj->machine_index];
+    model = &profile_machines[obj->car];
     car_draw(model, 0, model, 0, profile_state.color & 0xFF, 1.0f);
     return 0;
 }

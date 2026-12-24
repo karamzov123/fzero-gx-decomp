@@ -1,3 +1,5 @@
+#include "dol/av_material.h"
+#include "game/main_rel/shadow_map.h"
 #include "dol/mtx.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/get_line_api.h"
@@ -82,25 +84,10 @@ typedef struct {
     u32 entries[41];
 } FnTable;
 
-/* car_free_emblem_models */
-typedef struct {
-    u8 pad[0x15];
-    u8 code;
-} State;
 
-/* car_free_emblem_models */
-typedef struct {
-    u8 pad[4];
-    State *state;
-} CarColorCallbackObj;
 
 /* car_free_emblem_models */
 
-/* car_free_emblem_models */
-typedef struct {
-    u8 pad_00[2];
-    s8 part_count;
-} CarJointSource;
 
 
 
@@ -141,10 +128,6 @@ typedef struct CarCrashModel {
 
 
 
-/* car_init_models */
-typedef struct CarShadow {
-    u8 pad[0x4c];
-} CarShadow;
 
 /* car_init_models */
 #include "game/effect.h"
@@ -250,12 +233,12 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
 extern void objput_draw_model(void *);
 extern void objput_draw_model_unsplit(AvModel *);
 extern void objput_set_add_color_u8(GXColor *);
-extern void shadowmap_init(void *, int);
-extern void shadowmap_free(void *, int);
-extern void shadowmap_set_target(void *, void *, void *);
+extern void shadowmap_init(ShadowMap *, int);
+extern void shadowmap_free(ShadowMap *, u32);
+extern void shadowmap_set_target(ShadowMap *, CarBody *, Car *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
-extern void shadowmap_queue_quad(void *, GXColor *);
+extern void shadowmap_queue_quad(ShadowMap *, GXColor *);
 extern void burner_create_car_burners(void *, void *);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
@@ -285,10 +268,7 @@ extern void av_load_init_archive_textures(void *archive, void *textures);
 extern uintptr_t av_load_get_texture_data(struct AvTextureDataFile *file, u32 index);
 extern void av_load_free_texture_list(void *);
 extern void gxutil_set_projectionv(void *);
-extern void gx_cache_set_projection(void *, s32);
-extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
-extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
-extern void (*av_material_set_callback(void (*)(void)))(void);
+extern AvMaterialCallback av_material_set_callback(AvMaterialCallback callback);
 extern u32 av_disp_calc_vtx_num(void *);
 extern u32 av_disp_calc_tex_size(void *);
 extern void *av_copy_memset_lc(void *, u32, u32);
@@ -427,9 +407,9 @@ void car_set_flash_add_color(CarBody *car);
 void car_reset_flash_timers(void);
 void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 void car_draw_main_model(Car *car, s8 index, f32 alpha);
-void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int flag, f32 f);
-void car_draw_parts(Car *self, CarJointSource *joint_source, s8 lod, f32 value);
-void car_draw_parts_immediate(Car *self, CarJointSource *joint_source, s8 lod, f32 value);
+void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f);
+void car_draw_parts(Car *self, Car *joint_source, s8 lod, f32 value);
+void car_draw_parts_immediate(Car *self, Car *joint_source, s8 lod, f32 value);
 void car_calc_part_mtxs_from_joints(Car *object, Car *data);
 void car_calc_part_mtxs_rgaze(Car *object);
 void car_calc_part_mtxs_wcat(Car *object);
@@ -546,7 +526,7 @@ void car_coarsen_lod(Car *car, s32 *value, s32 row);
 void car_load_story_model(void);
 void car_free_story_model(void);
 void car_draw_story_model(void *mtx);
-void car_override_color_callback(CarColorCallbackObj *obj);
+void car_override_color_callback(AvMaterialCall *call);
 void car_set_override_color(Car *obj, u32 value);
 void car_begin_color_override(uintptr_t value);
 void car_end_color_override(void);
@@ -2151,7 +2131,7 @@ void car_set_color_by_mask(Car *car, u8 fromMask, u8 toMask) {
 static CarBody *car_bodies = 0;
 static Car *car_records = 0;
 static MachineParts *car_part_buffers = 0;
-static CarShadow *car_shadows = 0;
+static ShadowMap *car_shadows = 0;
 static s16 car_custom_car_count = 0;
 static s8 car_body_count = 0;
 static u8 car_surviving_count = 0;
@@ -2420,11 +2400,11 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     CarBody *runtimeBase;
     Car *objectBase;
     u32 player_count = 0;
-    CarShadow *shadowBase;
+    ShadowMap *shadowBase;
     u32 i;
     CarBody *runtime;
     Car *object;
-    CarShadow *shadow;
+    ShadowMap *shadow;
     EffectObject effect;
 
     car_has_emb_projection = 0;
@@ -2469,7 +2449,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
         effect.user_data = runtime;
         effect_spawn(&effect);
     }
-    shadow = alloc_zeroed_from_heap(__OSCurrHeap, count * 0x4c, car_str_file, 0x7cc);
+    shadow = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(ShadowMap), car_str_file, 0x7cc);
     {
         int shadow_count = car_body_count;
         car_shadows = shadow;
@@ -3455,7 +3435,7 @@ void CarDisp(Car *car) {
             shadow.g = 0;
             shadow.b = 0;
             shadow.a = 128.0f * scale;
-            shadowmap_queue_quad((u8 *)car_shadows + body->index * 0x4c, &shadow);
+            shadowmap_queue_quad(&car_shadows[body->index], &shadow);
         }
     }
 
@@ -4414,7 +4394,7 @@ void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 
     } else {
         car_calc_part_mtxs_from_joints(car, joint_source);
     }
-    car_draw_parts(car, (CarJointSource *)joint_source, a, alpha);
+    car_draw_parts(car, joint_source, a, alpha);
     mathutil_mtxA_peek();
     car_draw_main_model(car, a, alpha);
     car_end_color_override();
@@ -4475,7 +4455,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
 /* fzgx:end car_draw_main_model */
 
 /* fzgx:begin car_draw_parts_common */
-void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int flag, f32 f) {
+void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f) {
     s32 k;
     CarModel **row;
     s32 n;
@@ -4535,13 +4515,13 @@ static char car_str_fmt_trip[12] = "TRIP:%f\n";
 /* Unknown retail object: .rodata 3C28, no retail function reads it (between car_set_flash_add_color's and car_calc_part_mtxs_rgaze's literals) */
 const f32 car_pad_2 = 0.25f;
 
-void car_draw_parts(Car *self, CarJointSource *joint_source, s8 lod, f32 value) {
+void car_draw_parts(Car *self, Car *joint_source, s8 lod, f32 value) {
     car_draw_parts_common(self, joint_source, lod, value >= 1.0f, value);
 }
 /* fzgx:end car_draw_parts */
 
 /* fzgx:begin car_draw_parts_immediate */
-void car_draw_parts_immediate(Car *self, CarJointSource *joint_source, s8 lod, f32 value) {
+void car_draw_parts_immediate(Car *self, Car *joint_source, s8 lod, f32 value) {
     car_draw_parts_common(self, joint_source, lod, 1, value);
 }
 /* fzgx:end car_draw_parts_immediate */
@@ -7759,7 +7739,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     u32 scissor_height;
     u8 saved_projection[0x1c];
     u8 saved_mtx_b[52];
-    u8 projection_mtx[64];
+    f32 projection_mtx[4][4];
     s32 result;
 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);
@@ -7767,7 +7747,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv( (f32*)(saved_projection));
     frustum_save();
-    C_MTXPerspective( (f32 *)(projection_mtx), view->fov_y, view->aspect, view->near_plane, view->far_plane);
+    C_MTXPerspective(projection_mtx[0], view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
@@ -7804,7 +7784,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     u32 scissor_left;
     u8 saved_projection[0x1c];
     f32 saved_viewport[6];
-    u8 projection_mtx[0x40];
+    f32 projection_mtx[4][4];
     u8 saved_mtx_b[0x30];
     u32 result;
 
@@ -7813,7 +7793,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv((f32 *)saved_projection);
     frustum_save();
-    C_MTXPerspective( (f32 *)(projection_mtx), view->fov_y, view->aspect, view->near_plane, view->far_plane);
+    C_MTXPerspective(projection_mtx[0], view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
@@ -8206,14 +8186,14 @@ void car_draw_story_model(void *mtx) {
 /* fzgx:end car_draw_story_model */
 
 /* fzgx:begin car_override_color_callback */
-void car_override_color_callback(CarColorCallbackObj *obj) {
+void car_override_color_callback(AvMaterialCall *call) {
     u32 value;
     s8 color[4];
 
     if (car_override_color_car != 0) {
         value = car_override_color_car->override_color;
         if (value != 0xffffffff) {
-            if (obj->state->code == (u8)value) {
+            if (call->material->id == (u8)value) {
                 u32 red = value >> 24;
                 u32 green = (value >> 16) & 0xff;
                 u32 blue = (value >> 8) & 0xff;
@@ -8222,8 +8202,8 @@ void car_override_color_callback(CarColorCallbackObj *obj) {
                 color[1] = green;
                 color[2] = blue;
                 ((u8 *)color)[3] = 0xff;
-                mem_util_copy((u8 *)obj->state + 8, color, 4);
-                mem_util_copy((u8 *)obj->state + 4, color, 4);
+                mem_util_copy(&call->material->ambient, color, 4);
+                mem_util_copy(&call->material->material, color, 4);
             }
         }
     }
@@ -8239,7 +8219,7 @@ void car_set_override_color(Car *obj, u32 value) {
 /* fzgx:begin car_begin_color_override */
 void car_begin_color_override(uintptr_t value) {
     car_override_color_car = (Car *)value;
-    av_material_set_callback((void (*)(void))car_override_color_callback);
+    av_material_set_callback(car_override_color_callback);
 }
 /* fzgx:end car_begin_color_override */
 

@@ -602,11 +602,6 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
 void effect_car_colip_init(EffectObject *effect) {
     effect->view_count_mask = 0xffff;
 }
-typedef struct ColipSource {
-    u8 pad0[0x18];
-    Vec3 pos;
-    Vec3 normal;
-} ColipSource;
 
 
 static inline f32 effect_car_vec_dist(Vec3 *a, Vec3 *b) {
@@ -637,7 +632,7 @@ void effect_car_colip_update(EffectObject *effect) {
     Vec3 delta;
     Vec3 carPos;
     Vec3 up;
-    ColipSource *source;
+    BodyPoint *source;
     f32 minDist;
     f32 speed;
     f32 power;
@@ -652,7 +647,7 @@ void effect_car_colip_update(EffectObject *effect) {
         return;
     }
     prev = effect->pos;
-    effect->pos = source->pos;
+    effect->pos = source->world_pos;
     minDist = effect_car_colip_nearest_view_dist(&effect->pos);
     if (minDist > 60.0f) {
         return;
@@ -660,7 +655,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (car_get_flags(effect->car_index) & 0x1000000) {
         return;
     }
-    normal = source->normal;
+    normal = source->push;
     power = 4.0f * mathutil_vec_normalize_len(&normal);
     delta.x = effect->pos.x - prev.x;
     delta.y = effect->pos.y - prev.y;

@@ -1,3 +1,4 @@
+#include "dol/av_material.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/gx_state_cache.h"
 #include "minmax.h"
@@ -273,39 +274,16 @@ void bg_big_update_waters(void) {
     }
 }
 
-typedef struct {
-    s32 tev_stage;  // 0x0
-    s32 tex_coord;      // 0x4
-    s32 tex_mtx;    // 0x8
-    s32 tex_map;      // 0xc
-    s32 ind_stage;      // 0x10
-    s32 post_mtx;
-    s32 av_ind_mtx;
-    s32 ind_mtx;      // 0x1c
-    s32 cleared_20;
-    s32 copied_24;
-    s32 copied_28;
-} MaterialGxUse;
-
-typedef struct {
-    u8 pad_0[0x15];
-    u8 id;
-} Material;
-
-typedef struct {
-    u32 first;
-    Material *material; // 0x4
-    u32 textures;
-    MaterialGxUse alloc;  // 0xc
-} MaterialCallbackArg;
 
 
-void bg_big_setup_water_tev(MaterialCallbackArg *state) {
-    MaterialGxUse base;
-    MaterialGxUse cur;
+
+
+void bg_big_setup_water_tev(AvMaterialCall *state) {
+    AvTevState base;
+    AvTevState cur;
     f32 mtx[6];
     u8 i;
-    Material *material;
+    AvMaterial *material;
     s32 j;
     int count;
     BgBigWater *entry;
@@ -314,8 +292,8 @@ void bg_big_setup_water_tev(MaterialCallbackArg *state) {
     s32 x, tex, y, z, w;
     s32 scroll_tex_coord, scroll_tex_mtx, scroll_tex_map;
 
-    cur = state->alloc;
-    base = state->alloc;
+    cur = state->tev;
+    base = state->tev;
     material = state->material;
     for (i = 0; i < 5; i++) {
         entry = &bg_big_waters[i];
@@ -325,7 +303,7 @@ void bg_big_setup_water_tev(MaterialCallbackArg *state) {
         if (material->id != entry->id) {
             continue;
         }
-        count = base.tev_stage;
+        count = base.stage;
         for (j = 0; j < 3; j++) {
             k = count - j - 1;
             if (k < 0) {
@@ -338,16 +316,16 @@ void bg_big_setup_water_tev(MaterialCallbackArg *state) {
             }
             layer = &entry->warp[j];
             if (layer->active != 0) {
-                x = base.tex_coord + layer->off[0];
-                y = base.tex_map + layer->off[1];
-                z = base.ind_stage + layer->off[2];
-                w = base.ind_mtx + layer->off[3];
+                x = base.coord + layer->off[0];
+                y = base.map + layer->off[1];
+                z = base.indStage + layer->off[2];
+                w = base.indTexMtxId + layer->off[3];
                 tex = layer->tex;
-                cur.tex_coord = MAX(cur.tex_coord, x + 1);
-                cur.tex_mtx = MAX(cur.tex_mtx, tex + 3);
-                cur.tex_map = MAX(cur.tex_map, y + 1);
-                cur.ind_stage = MAX(cur.ind_stage, z + 1);
-                cur.ind_mtx = MAX(cur.ind_mtx, w + 1);
+                cur.coord = MAX(cur.coord, x + 1);
+                cur.texMtx = MAX(cur.texMtx, tex + 3);
+                cur.map = MAX(cur.map, y + 1);
+                cur.indStage = MAX(cur.indStage, z + 1);
+                cur.indTexMtxId = MAX(cur.indTexMtxId, w + 1);
                 mtx[0] = entry->warp_s[j];
                 mtx[1] = 0.0f;
                 mtx[2] = 0.0f;
@@ -366,19 +344,19 @@ void bg_big_setup_water_tev(MaterialCallbackArg *state) {
             }
             layer = &entry->scroll[j];
             if (layer->active != 0) {
-                scroll_tex_coord = base.tex_coord + layer->off[0];
-                scroll_tex_map = base.tex_map + layer->off[1];
+                scroll_tex_coord = base.coord + layer->off[0];
+                scroll_tex_map = base.map + layer->off[1];
                 scroll_tex_mtx = layer->tex;
-                cur.tex_coord = MAX(cur.tex_coord, scroll_tex_coord + 1);
-                cur.tex_mtx = MAX(cur.tex_mtx, scroll_tex_mtx + 3);
-                cur.tex_map = MAX(cur.tex_map, scroll_tex_map + 1);
+                cur.coord = MAX(cur.coord, scroll_tex_coord + 1);
+                cur.texMtx = MAX(cur.texMtx, scroll_tex_mtx + 3);
+                cur.map = MAX(cur.map, scroll_tex_map + 1);
                 gx_cache_load_tex_obj(bg_big_water_tex_objs[entry->tex_index[j]], scroll_tex_map);
                 GXLoadTexMtxImm(layer->mtx, scroll_tex_mtx, 1);
                 gx_cache_set_tex_coord_gen2(scroll_tex_coord, 1, 4, scroll_tex_mtx, 0, 0x7d);
                 gx_cache_set_tev_order(k, scroll_tex_coord, scroll_tex_map, 4);
             }
         }
-        state->alloc = cur;
+        state->tev = cur;
         break;
     }
 }

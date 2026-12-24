@@ -89,10 +89,6 @@ typedef struct {
     f32 z;
 } MtxOriginVec;
 
-typedef struct {
-    u8 pad[0x1e];
-    u8 count;
-} JointModel;
 
 
 
@@ -143,7 +139,7 @@ extern u8 result_mode;
 extern s32 av_frame_wait_draw_done(void);
 extern void av_load_free_texture_list(void *textures);
 extern void av_load_free_model_archive(void *archive);
-extern void background_draw_joint_model_func(JointModel *burner, Skeleton *skeleton, u8 *indices);
+extern void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
 extern void mathutil_mtxA_from_scale_uniform(f32);
@@ -186,7 +182,7 @@ extern u8 * coli_get_state(void);
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
 extern s32 background_register_start_model(s32 rule_index, void **entry);
 extern void objput_draw_model_culled_mtxA(AvModelCullView *);
-extern void av_disp_draw_model(JointModel *);
+extern void av_disp_draw_model(AvModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
 extern void bg_san_load(void);
@@ -2428,19 +2424,19 @@ void background_free_model_files(void) {
     }
 }
 
-// Builds the joint_model's entry pointers from its index list, then finalizes it.
-void background_draw_joint_model_func(JointModel *joint_model, Skeleton *skeleton, u8 *indices) {
+// Points the model's matrix table at the joints its index list names, then draws it.
+void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices) {
     f32 (**out)[4];
     s32 i;
 
     out = av_disp_get_mtx_table();
     i = 0;
-    while (i < joint_model->count) {
+    while (i < model->matrixCount) {
         *out = skeleton->joints[indices[i]].mtx;
         out++;
         i++;
     }
-    av_disp_draw_model(joint_model);
+    av_disp_draw_model(model);
 }
 
 void background_draw_joint_model(void *model, void *skeleton, void *joint_indices) {

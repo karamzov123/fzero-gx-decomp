@@ -1,3 +1,4 @@
+#include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
@@ -887,18 +888,11 @@ s32 bg_san_register_entry(s32 rule, CourseObject *object) {
 /* one 0xC-byte link between two nodes */
 
 
-/* 0x40-byte vertex of the model returned by av_disp_get_effective_vertices */
-typedef struct {
-    Vec3 position;
-    u8 pad_C[0x29];
-    u8 is_free;
-    u8 pad_36[0xA];
-} FlagInitVertex;
 
 
 void bg_san_init_flag(CourseFlag *flag, void *model) {
     u32 *count;
-    FlagInitVertex *verts;
+    ModelVertex *verts;
     u32 i;
     u32 j;
     u32 k;
@@ -928,7 +922,7 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
         flag->nodes = alloc_zeroed_from_heap(__OSCurrHeap, *count * sizeof(CourseFlagNode), "bg_san.c", 0x516);
         flag->positions = alloc_zeroed_from_heap(__OSCurrHeap, *count * sizeof(Vec3), "bg_san.c", 0x517);
         for (i = 0; i < *count; i++) {
-            flag->positions[i] = verts->position;
+            flag->positions[i] = verts->pos;
             verts++;
         }
 
@@ -941,7 +935,7 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
             CourseFlagNode *g = nodes;
 
             for (j = 0; j < m; j++, g++) {
-                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->position) < 1e-05) {
+                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->pos) < 1e-05) {
                     found = j;
                     break;
                 }
@@ -953,14 +947,14 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
                 flag->nodes[found].vtx_count++;
             } else {
                 g = &nodes[flag->node_count];
-                g->rest_pos = verts->position;
+                g->rest_pos = verts->pos;
                 g->prev_pos = g->rest_pos;
                 g->pos = g->prev_pos;
                 {
                     Vec3 zero = {0.0f, 0.0f, 0.0f};
                     g->vel = zero;
                 }
-                g->fixed = verts->is_free;
+                g->fixed = verts->flags;
                 mem_util_set(g->vtx_indices, 0xFF, sizeof(g->vtx_indices));
                 g->vtx_count = 1;
                 g->vtx_indices[0] = i;
@@ -1110,11 +1104,6 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
 /* one 0xC-byte link between two nodes */
 
 
-/* 0x40-byte vertex of the model returned by av_disp_get_effective_vertices */
-typedef struct {
-    Vec3 position;
-    u8 pad_C[0x34];
-} FlagUpdateVertex;
 
 
 extern u32 game_rand_seed;
@@ -1135,7 +1124,7 @@ static inline void course_flag_jitter_node(CourseFlagNode *node) {
  * times, damps the velocities and adds a random push, then copies each node's position into the model's
  * vertices listed in the node. */
 void bg_san_update_flag(CourseFlag *flag, void *model, s32 index) {
-    FlagUpdateVertex *verts;
+    ModelVertex *verts;
     u32 j;
     u32 pass;
     CourseFlagLink *link;
@@ -1216,7 +1205,7 @@ void bg_san_update_flag(CourseFlag *flag, void *model, s32 index) {
 
         for (i = 0, node = flag->nodes; i < flag->node_count; i++, node++) {
             for (j = 0; j < node->vtx_count; j++) {
-                verts[node->vtx_indices[j]].position = node->pos;
+                verts[node->vtx_indices[j]].pos = node->pos;
             }
         }
     }
