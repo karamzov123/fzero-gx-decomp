@@ -1,15 +1,11 @@
+#include "dolphin/gx/GXInternal.h"
 #include <types.h>
 #include "sdk_addresses.h"
 #include "types.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 
-void __GXSetSUTexRegs(void);
-void __GXUpdateBPMask(void);
 void __GXSetGenMode(void);
-void __GXSetVCD(void);
-void __GXSetVAT(void);
-void __GXCalculateVLim(void);
 void __GXSendFlushPrim(void);
 
 /* The PAL library reads the dirty flags once, the USA and Japan one before every test. */

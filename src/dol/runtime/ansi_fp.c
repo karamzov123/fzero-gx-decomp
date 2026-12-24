@@ -1,4 +1,5 @@
 /* MSL ansi_fp.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/math_functions.h"
 #include "msl/float_limits.h"
 #include "types.h"
 #include "msl/ctype.h"
@@ -12,11 +13,8 @@ static f64 dec2num_powers_of_ten[8] __attribute__((aligned(8))) = {
 
 f64 __dec2num(const decimal *d);
 
-extern double ldexp(double, int);
 
-extern double pow(double, double);
 
-extern double copysign(double, double);
 
 
 void __num2dec_internal(decimal *d, f64 x);
@@ -25,9 +23,7 @@ void __minus_dec(decimal *z, const decimal *x, const decimal *y);
 
 BOOL __equals_dec(const decimal *x, const decimal *y);
 
-extern double frexp(double, int *);
 
-extern double modf(double, double *);
 
 void __two_exp(decimal *result, s32 exp);
 

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
@@ -18,7 +19,6 @@ static u8 GX2HWFiltConv[6] = {0x00, 0x04, 0x01, 0x05, 0x02, 0x06};
 static u8 HW2GXFiltConv[8] = {0x00, 0x02, 0x04, 0x00, 0x01, 0x03, 0x05, 0x00};
 
 
-void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src, u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn);
 
 static inline void __GXGetTexTileShift(GXTexFmt format, u32 *widthTiles, u32 *heightTiles) {
     switch (format) {
@@ -439,7 +439,6 @@ void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size)
     SET_REG_FIELD(t->loadTlut1, 8, 24, 0x65);
 }
 
-void __GXFlushTextureState(void);
 
 void GXInvalidateTexAll(void) {
     u32 reg;

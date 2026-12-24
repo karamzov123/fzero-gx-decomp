@@ -1,3 +1,4 @@
+#include "dol/mtx.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
@@ -128,7 +129,6 @@ void bg_cas_draw(void) {
 void bg_cas_noop(void) {
 }
 
-extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
 void bg_cas_init_dice_views(BgCasWork *work) {
     f32 unit;
     u32 x;

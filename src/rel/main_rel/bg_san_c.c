@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/game_api.h"
@@ -272,7 +273,6 @@ extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern u32 GXGetTexObjData(void *);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 void bg_por_draw_ship_trails(OrdTblNode *node) {
     Vec3 mid;
     Vec3 b;

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include <types.h>
@@ -5,7 +6,6 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
 
-void __GXSetGenMode(void);
 
 GXRenderModeObj GXNtsc480IntDf = {
     VI_TVMODE_NTSC_INT,
@@ -155,7 +155,6 @@ void GXSetDispCopyDst(u16 wd, u16 ht) {
     SET_REG_FIELD(gx->cpDispStride,  8, 24, 0x4D);
 }
 
-extern void __GetImageTileCount(GXTexFmt format, u16 width, u16 height, u32 *a, u32 *b, u32 *c);
 
 void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap) {
     u32 rowTiles;

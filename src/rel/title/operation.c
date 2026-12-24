@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/coli_b_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "rel/main_rel/game_b_api.h"
@@ -119,10 +120,8 @@ extern void game_set_pause_flag(u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
 extern u32 replay_read_bits(void *, u32 *, s32);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void GXSetTevColor(s32 id, GXColor color);
 extern void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *);
 #if VERSION == VERSION_JPN
-extern void GXSetProjectionv(f32 *);
 #else
 extern void gxutil_set_projectionv(f32 *);
 #endif

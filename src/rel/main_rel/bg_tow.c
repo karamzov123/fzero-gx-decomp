@@ -1,3 +1,5 @@
+#include "game/main_rel/live_camera_types.h"
+#include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
@@ -15,13 +17,7 @@ extern u32 game_rand_seed;
 #include "mathutil_data.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/objput_api.h"
-extern void mathutil_mtxA_invert(void);
-extern void mathutil_mtxA_from_view_look_at_up(Vec3 *eye, Vec3 *up_vec, Vec3 *target);
-extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void mathutil_mtxA_rotate_y(s32 angle);
-extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void objput_draw_model(void *model);
-extern void car_get_pos(s32 car, Vec3 *out);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_road_forward(s32 car, Vec3 *out);
 extern void background_draw_object_range(void *objects, u32 first, u32 last, void *mtx);

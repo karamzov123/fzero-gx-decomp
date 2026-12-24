@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/bg_lig_api.h"
@@ -364,7 +365,6 @@ struct SelLanguageOffsets { s32 a[6]; };
 /* sel_disp_car_cursors (renamed) */
 /* sel_car_map_view_callback (renamed) */
 /* sel_car_map_view_callback (renamed) */
-typedef SelLookAtVec SelCarMapViewVec;
 /* sel_car_map_view_callback (renamed) */
 /* sel_disp_ac_course_record (renamed) */
 typedef struct {
@@ -431,7 +431,6 @@ struct SelChallengerEntry {
     u8 best_ranks[7];
     u8 name[1];
 };
-extern f32 mathutil_sin(s32);
 extern int sel_count_controllers(void);
 extern RenderView sel_car_map_view[1];
 extern s32 memcard_enabled;
@@ -577,11 +576,8 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern s16 sel_car_lod;
 extern MachineParts sel_player_custom_car_models[4];
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
-extern void mathutil_mtxA_from_view_look_at_roll(SelLookAtVec *, SelLookAtVec *, s16);
 extern s32 game_progress_is_cup_won(u8, u8);
 extern int sel_is_course_owned(s16 value);
 extern void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha);
@@ -2914,7 +2910,7 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
 
 
 s32 sel_car_map_view_callback(void *context) {
-    SelCarMapViewVec *grid_pos = context;
+    Vec3 *grid_pos = context;
     s16 id;
     RaceSelect *sel;
     f32 rowZ;
@@ -2942,14 +2938,14 @@ s32 sel_car_map_view_callback(void *context) {
     f32 mtx[3][4];
     struct {
         u32 unused_head_word;
-        SelCarMapViewVec origin;
-        SelCarMapViewVec target;
+        Vec3 origin;
+        Vec3 target;
         u32 unused_tail_word_a;
         u32 unused_tail_word_b;
     } xf;
     s16 mask;
-    SelCarMapViewVec pos;
-    SelCarMapViewVec cur;
+    Vec3 pos;
+    Vec3 cur;
     s64 res;
 
     pos = *grid_pos;

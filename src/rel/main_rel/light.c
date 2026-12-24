@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "game/light.h"
@@ -11,9 +12,6 @@ typedef struct {
 } LightObj;
 
 /* A specular light setup (0xC bytes). */
-typedef struct {
-    u32 data[3];
-} LightSpec;
 
 /* A light set: its mask, its specular light and the light object of each of the 8 channels. */
 typedef struct {
@@ -22,9 +20,6 @@ typedef struct {
     u16 lights[8];
 } LightSet;
 
-extern void av_copy_memset_lc(void *dst, int value, u32 size);
-extern void av_material_set_specular_light_dir(void *spec);
-extern u32 av_material_set_light_mask(u32 mask);
 
 LightDef light_scene_def_null = {{0.0f, 0.0f, 0.0f}, {-1.0f, -1.0f, -1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
 LightDef light_base_def = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0x64, 0x64, 0x64, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF}, 0, 0.0f, 0.95f, 0.0f, 90.0f};
@@ -115,7 +110,7 @@ static u16 light_object_count;
 static u16 light_spec_count;
 static u16 light_set_count;
 static LightObj *light_objects;
-static LightSpec *light_specs;
+static Vec3 *light_specs;
 static LightSet *light_sets;
 static u16 light_loaded_objects[8];
 static s32 light_current_mask;
@@ -144,7 +139,7 @@ void light_init_buf(u8 *buf) {
     av_copy_memset_lc(buf, 0, light_objects_size + light_specs_size + light_sets_size);
     light_object_count = light_spec_count = light_set_count = 0;
     light_objects = (LightObj *)buf;
-    light_specs = (LightSpec *)(buf + light_objects_size);
+    light_specs = (Vec3 *)(buf + light_objects_size);
     light_sets = (LightSet *)((u8 *)light_specs + light_specs_size);
     for (i = 0; i < 8; i++) {
         light_loaded_objects[i] = 0xFFFF;
@@ -177,7 +172,7 @@ void light_load_obj(LightObj *obj, u32 mask) {
     light_object_count++;
 }
 
-void light_load_spec(LightSpec *spec) {
+void light_load_spec(Vec3 *spec) {
     if (light_spec_count >= light_max_specs) {
         OSPanic("light.c", 143, "spec light over.");
     }

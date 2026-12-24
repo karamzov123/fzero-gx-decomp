@@ -1,3 +1,4 @@
+#include "rel/main_rel/bg_for_api.h"
 #include "rel/customize/emblem_api.h"
 #include "rel/customize/emb_paste_editor_api.h"
 #include "dol/av.h"
@@ -105,7 +106,6 @@ s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
 s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 void * car_load_emblem_models(void *, s16); /* rel/main_rel/car.c */
 void car_free_emblem_models(void *); /* rel/main_rel/car.c */
-void fix_camera_init(void *camera, f32 aspect);
 void car_free_with_archive(s32, void *); /* rel/main_rel/car.c */
 void av_load_free_texture_list(void *); /* dol/av/avload.c */
 void car_init_load_entry(s8, CarLoadEntry *); /* rel/main_rel/car.c */
@@ -123,7 +123,6 @@ s16 parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returnin
 #else
 int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif
-void FixCameraExec(void *context); /* rel/main_rel/bg_for.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_flags(s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
@@ -200,19 +199,7 @@ extern s32 customize_car_bitmaps_loaded[45];
 extern u32 customize_cleared_garage_slots;
 extern u8 customize_dialog_choice;
 /* the customize screen camera (0xA0 bytes, the layout of bg_for.c's camera) */
-typedef struct {
-    Vec3 pos;
-    Vec3 prev_pos;
-    Vec3 target;
-    Vec3 up;
-    f32 fovy;
-    f32 aspect;
-    f32 near;
-    f32 far;
-    f32 proj[3][4];
-    f32 view[3][4];
-} CustomizeCamera;
-extern CustomizeCamera customize_camera;
+extern FixCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
 extern CarLoadEntry customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
@@ -667,7 +654,7 @@ EmbProjection customize_garage_projections[4];
 PartInfo customize_part_infos[75];
 u32 customize_cleared_garage_slots;
 u8 customize_dialog_choice;
-CustomizeCamera customize_camera;
+FixCamera customize_camera;
 CustomizeStockParts customize_part_models __attribute__((aligned(32)));
 CarLoadEntry customize_car_loads[41];
 s32 customize_cmd_code_applied;

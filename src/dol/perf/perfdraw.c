@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx.h"
@@ -124,20 +125,6 @@ u32 perf_draw_graph_ticks;
 
 extern void PSMTXIdentity(void *);
 extern u32 GXSetProjection(void *, u32);
-extern void GXClearVtxDesc(void);
-extern void GXSetTevOrder(u32 stage, u32 coord, u32 map, u32 color);
-extern void GXSetTevOp(u32 stage, u32 mode);
-extern void GXSetVtxDesc(u32 attr, u32 type);
-extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
-extern void GXSetChanCtrl(u32 chan, u8 enable, u32 amb_src, u32 mat_src, u32 lod_mask, u32 diff_fn, u32 attn_fn);
-extern void GXSetNumTexGens(u8);
-extern void GXSetNumChans(u8);
-extern void GXSetNumTevStages(u8);
-extern void GXSetBlendMode(s32, s32, s32, s32);
-extern void GXSetZMode(u8, s32, u8);
-extern void GXSetZCompLoc(u8 before_tex);
-extern void GXSetChanMatColor(s32 chan, GXColor color);
-extern void GXSetLineWidth(u8 width, u32 texOffsets);
 
 #ifdef __MWERKS__
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */

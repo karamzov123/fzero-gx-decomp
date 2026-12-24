@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os/OSTime.h"
@@ -46,7 +47,6 @@ void GXSetMisc(GXMiscToken token, u32 val) {
     }
 }
 
-extern void __GXSetDirtyState(void);
 
 void GXFlush(void) {
     if (gx->dirtyState) {
@@ -80,7 +80,6 @@ typedef signed long long OSTime;
 
 void __GXAbort(void);
 
-GXFifoObj *GXGetGPFifo(void);
 
 
 

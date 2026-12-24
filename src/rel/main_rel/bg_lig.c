@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -104,7 +105,6 @@ s32 bg_lig_register_entry(u32 rule, CourseObject *object) {
 
 #include "dolphin/GXVert.h"
 extern s32 *OSGetHeapDesc(s32);
-extern void GXSetTevColor(s32 id, GXColor color);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;

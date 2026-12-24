@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
 #include "types.h"
@@ -25,10 +26,6 @@ extern const char **bitmap_image_names[188];
 extern u16 *bitmap_image_ids[188];
 
 extern void *OSAllocFromArenaLo(u32, u32);
-typedef enum { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8, GX_TF_RGB565, GX_TF_RGB5A3, GX_TF_RGBA8, GX_TF_CMPR=14 } GXTexFmt;
-typedef struct { u32 dummy[8]; } GXTexObj;
-typedef enum { GX_CLAMP, GX_REPEAT, GX_MIRROR, GX_MAX_TEXWRAPMODE } GXTexWrapMode;
-extern void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
 s32 bitmap_load_common(BitmapResource *record, s32 heap_id, s32 to_arena, s32 allocate);
 void bitmap_free_common(s32 index, s32 keep_heap);
 void bitmap_create_heap(int index);

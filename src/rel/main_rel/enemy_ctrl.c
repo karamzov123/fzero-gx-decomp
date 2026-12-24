@@ -1,3 +1,4 @@
+#include "msl/file_io.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/enemy_ctrl_d_api.h"
 #include "dol/mathutil.h"
@@ -27,7 +28,6 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
 
-typedef struct EnemyFile EnemyFile;
 
 struct EnemyRoadProbe {
     u8 pad_0[0x30];
@@ -121,11 +121,6 @@ extern f32 car_get_course_gap(s32 a, s32 b);
 extern s32 car_is_debug_enabled(void);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
-extern size_t fread(void *dst, size_t size, size_t count, void *file);
-extern EnemyFile *fopen(const char *name, const char *mode);
-extern size_t fwrite(const void *data, size_t size, size_t count, void *file);
-extern int fflush(void *file);
-extern int fclose(void *file);
 
 const u8 enemy_ctrl_level_rates[64] = {
         0x62, 0x55, 0x2d, 0x46, 0x64, 0x64, 0x0a, 0x00, 0x64, 0x5a, 0x32, 0x50, 0x6e, 0x6e, 0x14, 0x05,
@@ -473,7 +468,7 @@ static inline void cpu_init_slots(s32 index) {
 void enemy_ctrl_init(CarBody *cars) {
     ColiState *track;
     s32 loaded;
-    EnemyFile *fp;
+    FILE *fp;
     s32 i;
     s32 j;
     u32 prev;
@@ -617,7 +612,7 @@ void EnemyTotalControlMain(CarBody *cars) {
     u32 j;
     CpuDriver *cpu;
     CarBody *car;
-    EnemyFile *file;
+    FILE *file;
     s8 count;
     f32 gap;
     f32 side;

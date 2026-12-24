@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include <types.h>
@@ -271,7 +272,6 @@ void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f
     gx->bpSentNot = 1;
 }
 #else
-extern void __GXSetRange(f32 near_z, f32 side_x);
 
 void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z, u32 field) {
     f32 sx;

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/ar.h"
 #include "dolphin/os_address.h"
 #include "dol/av_model_archive.h"
@@ -8,9 +9,6 @@
 #include "dolphin/os/OSError.h"
 #include "types.h"
 
-typedef struct GXTexObj {
-    u32 dummy[8];
-} GXTexObj;
 
 typedef struct AvTextureFileEntry {
     u32 flags;
@@ -30,8 +28,6 @@ AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
 
 extern void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 
 void av_load_panic(const char *format, const char *name);
 u32 av_load_calc_max_lod(u32 width, u32 height);

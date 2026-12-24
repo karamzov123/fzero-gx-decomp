@@ -1,3 +1,4 @@
+#include "dol/mtx.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/bg_lig_api.h"
 #include "font_color.h"
@@ -27,9 +28,6 @@
 
 /* accessory_b.c: rear-view danger indicator and overhead name/marker tags (main.rel, one TU) */
 
-typedef struct {
-    f32 m[16];
-} Mtx44;
 
 
 
@@ -49,7 +47,6 @@ typedef struct {
     char text[1];
 } DisplayData;
 
-extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
 extern void objput_draw_model(void *obj);

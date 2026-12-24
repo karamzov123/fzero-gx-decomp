@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -13,7 +14,6 @@ f32 screen_2d_width;
 f32 screen_2d_height;
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void GXSetTevColor(s32 id, GXColor color);
 extern void gx_cache_set_projection(void *, s32);
 void screen_fade_draw(void);
 

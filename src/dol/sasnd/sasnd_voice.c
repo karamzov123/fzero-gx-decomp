@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (SndKillVoices inlines SndKillVoice). */
+#include "msl/stdlib.h"
 #include "dolphin/ax.h"
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
@@ -86,7 +87,6 @@ extern f32 AXARTReverseSaw[];
 extern f32 AXARTTriangle[];
 extern f32 AXARTNoise[];
 
-extern u32 rand(void);
 extern s32 SndCalcPitchBend(u8, u8, u8);
 extern s32 SndAllocVoice(u8);
 extern void AXARTInitSound(void *, void *, u32);

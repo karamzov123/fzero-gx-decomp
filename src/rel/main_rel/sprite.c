@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/perspective.h"
 #include "dol/gx_state_cache.h"
@@ -25,7 +26,6 @@
 
 
 /* font_init */
-typedef struct { u32 dummy[8]; } GXTexObj;
 
 
 
@@ -43,42 +43,8 @@ typedef struct ShapeParams {
 #include "game/main_rel/sprite_object.h"
 
 /* sprite_load_mask_stage */
-typedef enum {
-    GX_TF_I4 = 0x0,
-    GX_TF_I8 = 0x1,
-    GX_TF_IA4 = 0x2,
-    GX_TF_IA8 = 0x3,
-    GX_TF_RGB565 = 0x4,
-    GX_TF_RGB5A3 = 0x5,
-    GX_TF_RGBA8 = 0x6,
-    GX_TF_CMPR = 0xE,
-    GX_CTF_R4 = 0x0 | 0x20,
-    GX_CTF_RA4 = 0x2 | 0x20,
-    GX_CTF_RA8 = 0x3 | 0x20,
-    GX_CTF_YUVA8 = 0x6 | 0x20,
-    GX_CTF_A8 = 0x7 | 0x20,
-    GX_CTF_R8 = 0x8 | 0x20,
-    GX_CTF_G8 = 0x9 | 0x20,
-    GX_CTF_B8 = 0xA | 0x20,
-    GX_CTF_RG8 = 0xB | 0x20,
-    GX_CTF_GB8 = 0xC | 0x20,
-    GX_TF_Z8 = 0x1 | 0x10,
-    GX_TF_Z16 = 0x3 | 0x10,
-    GX_TF_Z24X8 = 0x6 | 0x10,
-    GX_CTF_Z4 = 0x0 | 0x10 | 0x20,
-    GX_CTF_Z8M = 0x9 | 0x10 | 0x20,
-    GX_CTF_Z8L = 0xA | 0x10 | 0x20,
-    GX_CTF_Z16L = 0xC | 0x10 | 0x20,
-    GX_TF_A8 = GX_CTF_A8,
-} GXTexFmt;
 
 /* sprite_load_mask_stage */
-typedef enum {
-    GX_CLAMP,
-    GX_REPEAT,
-    GX_MIRROR,
-    GX_MAX_TEXWRAPMODE,
-} GXTexWrapMode;
 
 /* sprite_load_mask_stage */
 typedef struct {
@@ -144,15 +110,12 @@ typedef struct {
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
 extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 extern s8 screen_is_wide(void);
 extern s32 screen_get_mode(void);
-extern void GXSetTevColor(u32, GXColor);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);

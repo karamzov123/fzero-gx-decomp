@@ -1,107 +1,35 @@
 
+#include "dolphin/ax.h"
 #include "dolphin/os/OSCache.h"
 #include "types.h"
 
-typedef struct AXPBMIX {
-    unsigned short vL, vDeltaL, vR, vDeltaR;
-    unsigned short vAuxAL, vDeltaAuxAL, vAuxAR, vDeltaAuxAR;
-    unsigned short vAuxBL, vDeltaAuxBL, vAuxBR, vDeltaAuxBR;
-    unsigned short vAuxBS, vDeltaAuxBS, vS, vDeltaS;
-    unsigned short vAuxAS, vDeltaAuxAS;
-} AXPBMIX;
 
-typedef struct AXPBITD {
-    unsigned short flag, bufferHi, bufferLo, shiftL, shiftR;
-    unsigned short targetShiftL, targetShiftR;
-} AXPBITD;
 
-typedef struct AXPBUPDATE {
-    unsigned short updNum[5];
-    unsigned short dataHi, dataLo;
-} AXPBUPDATE;
 
-typedef struct AXPBDPOP {
-    short aL, aAuxAL, aAuxBL, aR, aAuxAR, aAuxBR, aS, aAuxAS, aAuxBS;
-} AXPBDPOP;
 
-typedef struct AXPBVE {
-    unsigned short currentVolume;
-    short currentDelta;
-} AXPBVE;
 
-typedef struct AXPBFIR {
-    unsigned short numCoefs, coefsHi, coefsLo;
-} AXPBFIR;
 
-typedef struct AXPBADDR {
-    unsigned short loopFlag, format;
-    unsigned short loopAddressHi, loopAddressLo;
-    unsigned short endAddressHi, endAddressLo;
-    unsigned short currentAddressHi, currentAddressLo;
-} AXPBADDR;
 
-typedef struct AXPBADPCM {
-    unsigned short a[8][2];
-    unsigned short gain, pred_scale, yn1, yn2;
-} AXPBADPCM;
 
-typedef struct AXPBSRC {
-    unsigned short ratioHi, ratioLo, currentAddressFrac;
-    unsigned short last_samples[4];
-} AXPBSRC;
 
-typedef struct AXPBADPCMLOOP {
-    unsigned short loop_pred_scale, loop_yn1, loop_yn2;
-} AXPBADPCMLOOP;
 
-typedef struct AXPBLPF {
-    unsigned short on, yn1, a0, b0;
-} AXPBLPF;
 
-typedef struct AXPB {
-    unsigned short nextHi, nextLo, currHi, currLo;
-    unsigned short srcSelect, coefSelect, mixerCtrl, state, type;
-    AXPBMIX mix;
-    AXPBITD itd;
-    AXPBUPDATE update;
-    AXPBDPOP dpop;
-    AXPBVE ve;
-    AXPBFIR fir;
-    AXPBADDR addr;
-    AXPBADPCM adpcm;
-    AXPBSRC src;
-    AXPBADPCMLOOP adpcmLoop;
-    AXPBLPF lpf;
-    unsigned short pad[25];
-} AXPB;
 
 void __AXNextFrame(void *sbuffer, void *buffer);
 
 extern u16 __AXCompressorTable[3360];
 
-void __AXGetAuxAInput(uintptr_t *address);
 
-void __AXGetAuxAInputDpl2(uintptr_t *address);
 
-void __AXGetAuxAOutput(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2R(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2Ls(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2Rs(uintptr_t *address);
 
-void __AXGetAuxBInput(uintptr_t *address);
 
-void __AXGetAuxBOutput(uintptr_t *address);
 
-void __AXGetAuxBForDPL2(uintptr_t *address);
 
-void __AXGetAuxBOutputDPL2(uintptr_t *address);
 
-uintptr_t __AXGetStudio(void);
 
-AXPB *__AXGetPBs(void);
 
 
 

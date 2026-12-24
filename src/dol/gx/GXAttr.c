@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include "types.h"
@@ -8,11 +9,9 @@
 
 extern u32 gx_cpu_fifo;
 
-GXFifoObj*GXGetCPUFifo(void);
 
 extern u32 gx_gp_fifo;
 
-GXFifoObj*GXGetGPFifo(void);
 
 static void __GXXfVtxSpecs(void) {
     u32 nCols;
@@ -540,7 +539,6 @@ void GXInvalidateVtxCache(void) {
     GX_WRITE_U8(0x48);
 }
 
-void __GXSetMatrixIndex(GXAttr index);
 
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx) {
     u32 reg = 0;

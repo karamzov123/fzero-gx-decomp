@@ -1,3 +1,5 @@
+#include "sofdec/mwsfd.h"
+#include "sofdec/lsc.h"
 #include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 
@@ -7,23 +9,6 @@
 
 extern int ADXM_IsSetupThrd(void);                                    /* ADXM_IsSetupThrd */
 extern void ADXM_WaitVsync(void);                                   /* ADXM_WaitVsync */
-extern int LSC_GetNumStm(LSCObject *loader);                             /* LSC_GetNumStm */
-extern void mwPlyRestoreRsc(void);                                   /* mwPlyRestoreRsc */
-extern void mwPlySaveRsc(void);                                   /* mwPlySaveRsc */
-extern int MWSFLSC_IsFsStatErr(LSCObject *loader);                             /* MWSFLSC_IsFsStatErr */
-extern void MWSFSVM_GotoIdleBorder(void);                                   /* MWSFSVM_GotoIdleBorder */
-extern int MWSFSVM_TestAndSet(int *lock);                               /* MWSFSVM_TestAndSet */
-extern void MWSFSVM_UnlockType5(int state);
-extern int MWSFSVM_LockType5(void);
-extern void MWSFSVM_UnlockType3(int state);
-extern int MWSFSVM_LockType3(void);
-extern int MWSTM_GetStat(ADXStream *stream);                       /* MWSTM_GetStat */
-extern int MWSTM_ReqStart(ADXStream *stream);                       /* MWSTM_ReqStart */
-extern void MWSTM_SetFileRange(ADXStream *stream, const char *filename, void *directory, int offset, int sector_count); /* MWSTM_SetFileRange */
-extern int MWSTM_IsFsStatErr(ADXStream *stream);                       /* MWSTM_IsFsStatErr */
-extern void MWSFSEE_ChkSupply(MwsPlayer *player);                      /* MWSFSEE_ChkSupply */
-extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                      /* MWSFCRE_SetSupplySj */
-extern void mwPlySfdStart(MwsPlayer *player);                      /* mwPlySfdStart */
 
 MwsPlayer *mwsfd_hn_last; /* mwsfd_hn_last */
 int mwg_vcnt; /* mwg_vcnt */

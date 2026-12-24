@@ -1,3 +1,5 @@
+#include "dol/av.h"
+#include "dolphin/gx/GXInternal.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -9,11 +11,6 @@
 
 typedef f32 Mtx44[4][4];
 
-typedef struct Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
 
 /* 2D debug drawing state: drawing is on, and the projection saved by draw2d_begin */
 typedef struct Draw2d {
@@ -30,9 +27,6 @@ typedef struct Draw2d {
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
 extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 fractionalBits, f32 near, f32 far);
-extern void GXSetCurrentMtx(u32 value);
-extern void mathutil_mtxA_from_view_look_at_up(Vec *pos, Vec *up, Vec *at);
-extern void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 Draw2d draw2d_state;
@@ -57,9 +51,9 @@ void draw2d_begin(void) {
     gx_cache_set_num_chans(1);
     mathutil_mtxA_push();
     {
-        Vec pos = {0.0f, 0.0f, 100.0f};
-        Vec up = {0.0f, 1.0f, 0.0f};
-        Vec at = {0.0f, 0.0f, -100.0f};
+        Vec3 pos = {0.0f, 0.0f, 100.0f};
+        Vec3 up = {0.0f, 1.0f, 0.0f};
+        Vec3 at = {0.0f, 0.0f, -100.0f};
 
         mathutil_mtxA_from_view_look_at_up(&pos, &up, &at);
     }

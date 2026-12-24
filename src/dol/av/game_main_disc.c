@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/render.h"
 #include "dolphin/os/OSReset.h"
@@ -39,9 +40,6 @@ typedef struct {
     u16 width;
 } FontGlyph;
 
-typedef struct {
-    u32 dummy[8];
-} GXTexObj;
 
 typedef struct OSFontHeader {
     u16 fontType; u16 firstChar; u16 lastChar; u16 invalChar;
@@ -76,11 +74,9 @@ u8 disc_error_reset_hold_frames;
 u8 disc_error_in_poll_callback;
 #endif
 
-extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_fog(f32 start, f32 buffer, s32 length);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void gx_cache_set_projection(struct Mtx44Struct *, s32);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern u16 OSGetFontEncode(void);
 extern u32 OSLoadFont(OSFontHeader *, void *);

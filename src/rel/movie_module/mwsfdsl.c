@@ -1,3 +1,5 @@
+#include "sofdec/mwsfd.h"
+#include "sofdec/lsc.h"
 #include "sofdec/sfd_lib.h"
 #include "sofdec/mwply.h"
 
@@ -5,19 +7,6 @@
  * inlining, so this file is in the opposite order of the retail code. */
 
 extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
-extern void LSC_Start(LSCObject *loader);
-extern void LSC_SetLpFlg(LSCObject *loader, int loop);                          /* LSC_SetLpFlg */
-extern void LSC_SetFlowLimit(LSCObject *loader, int limit);                         /* LSC_SetFlowLimit */
-extern const char *LSC_GetStmFname(LSCObject *loader, int id);                     /* LSC_GetStmFname */
-extern int LSC_GetStmId(LSCObject *loader, int index);                          /* LSC_GetStmId */
-extern int LSC_GetNumStm(LSCObject *loader);                                     /* LSC_GetNumStm */
-extern int LSC_GetStat(LSCObject *loader);                                     /* LSC_GetStat */
-extern void LSC_Stop(LSCObject *loader);
-extern int LSC_EntryFileRange(LSCObject *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
-extern int LSC_EntryFname(LSCObject *loader, const char *filename);               /* LSC_EntryFname */
-extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
-extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
-extern void mwSfdStartSj(MwsPlayer *player, SJ *sj);                      /* mwSfdStartSj */
 
 static char mwsfsl_afs_fname[0x120];
 

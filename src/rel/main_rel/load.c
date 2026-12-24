@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "rel/main_rel/reset_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
@@ -53,7 +54,6 @@ extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 extern uintptr_t main_load_stream_buffer[2];
 
 
-extern void GXSetTevColor(s32 id, GXColor color);
 
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];

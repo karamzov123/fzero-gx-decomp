@@ -1,3 +1,5 @@
+#include "dolphin/gx/GXInternal.h"
+#include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/background_c_api.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/reset_api.h"
@@ -80,22 +82,17 @@ extern StarterBoxVertex starter_box_vertices[8];
 
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} StarterVec;
 
 typedef struct {
-    StarterVec dir;
-    StarterVec up;
+    Vec3 dir;
+    Vec3 up;
 } StarterBasis;
 
 typedef struct {
     f32 pos[3];
-    StarterVec start;
-    StarterVec mid;
-    StarterVec end;
+    Vec3 start;
+    Vec3 mid;
+    Vec3 end;
     StarterBasis basis;
     u8 mtx[0x30];
     f32 angle;
@@ -949,7 +946,6 @@ extern s32 starter_path_random;
 #include "mathutil_data.h"
 
 extern void camera_reset_viewport(int);
-extern void car_get_pos(s32, StarterVec *);
 extern u32 game_rand_seed;
 extern s32 camera_get_view_kind(s32);
 extern void camera_reset_viewport(int);
@@ -993,7 +989,7 @@ static void starter_reset(void) {
 }
 
 void starter_calc_path(int index, int use_matrix) {
-    static const StarterVec default_pos = { 0.0f, 0.0f, 0.0f };
+    static const Vec3 default_pos = { 0.0f, 0.0f, 0.0f };
     static const StarterBasis default_basis = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f } };
     static const f32 start_far_dir = 1040.0f;
     static const f32 mid_up = 9.5f;
@@ -1004,7 +1000,7 @@ void starter_calc_path(int index, int use_matrix) {
     u32 id;
     StarterRecord *state;
     s32 car;
-    StarterVec pos;
+    Vec3 pos;
     f32 a;
     f32 b;
 
@@ -1707,8 +1703,6 @@ void rain_draw_view(RainWork *rain, f32 distance, f32 limit) {
 
 extern u32 load_get_file_addr(char *);
 extern void *load_get_start_addr(void *);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
 /* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */

@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "dolphin/base/PPCArch.h"
 #include "dolphin/os_address.h"
@@ -91,10 +92,6 @@ AvDrawCallback av_disp_draw_callback;
 
 #include "mathutil_data.h"
 
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void GXSetCurrentMtx(u32 id);
-extern void GXResetWriteGatherPipe(void);
-extern void __GXSetDirtyState(void);
 extern void av_support_init_layer_texture(AvTexture *texture, AvTextureList *list);
 
 

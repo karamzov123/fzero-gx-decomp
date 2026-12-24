@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "rel/customize/emblem_api.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -17,7 +18,6 @@ extern u8 **emblem_maker_canvases; /* the editor's canvas, or the saved emblems 
 extern s32 emblem_maker_memcard_visible;
 extern s32 emb_memcard_done;
 
-extern void GXSetTevColor(s32, GXColor);
 void emb_memcard_state_wait(void);
 void emb_memcard_state_action_init(void);
 void emb_memcard_state_save_proc(void);

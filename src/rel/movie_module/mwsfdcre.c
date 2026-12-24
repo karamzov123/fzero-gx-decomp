@@ -1,3 +1,4 @@
+#include "sofdec/lsc.h"
 #include "sofdec/mwply.h"
 #include "sofdec/sfx.h"
 #include "msl/string.h"
@@ -66,9 +67,7 @@ extern const SfdTransportInterface SFD_tr_uo; /* SFD_tr_uo */
 
 extern SJ *SJMEM_Create(void *buffer, int size);                              /* SJMEM_Create */
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
-extern void LSC_SetStmHndl(LSCObject *loader, ADXStream *stream);                     /* LSC_SetStmHndl */
 extern void LSC_Destroy(LSCObject *loader);                                        /* LSC_Destroy */
-extern LSCObject *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
 extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
 extern int SFD_SetErrFn(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */

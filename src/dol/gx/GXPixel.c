@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 #include <types.h>
@@ -247,7 +248,6 @@ void GXSetFieldMask(GXBool odd_mask, GXBool even_mask) {
     gx->bpSentNot = 0;
 }
 
-extern void __GXFlushTextureState(void);
 
 void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio) {
     u32 reg;

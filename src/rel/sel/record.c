@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/spline_d_api.h"
@@ -37,7 +38,6 @@ extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);
 extern int memcard_is_card_inserted(int);
 extern void memcard_make_file_comment(int, void *);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
-extern void GXSetTevColor(s32 id, GXColor color);
 
 #if VERSION == VERSION_JPN
 static

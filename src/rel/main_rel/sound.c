@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dolphin/ar.h"
@@ -86,11 +87,6 @@ typedef struct {
     f32 x, y, z;
 } SndVec;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} TfVec3;
 
 extern u32 AXInit(void);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -161,7 +157,6 @@ extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose(DVDFileInfo *fileInfo);
 extern s32 SndSendFxCommand(s32 command, u32 fx_word);
-extern s32 disc_read_sync(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset);
 extern u32 SndLoadBank(void *, u32);
 extern s32 replay_is_playing(void);
 extern void ADXT_StartFname(void *, const char *);
@@ -182,8 +177,6 @@ extern s32 SndGetBankVolume(u32 bankIndex, s32 command);
 extern s32 ADXT_GetOutVol(ADXTHandle *adxt);
 extern u32 car_get_flags2(u32 index);
 extern void car_get_pos(s32 index, Vec3 *out);
-extern void mathutil_vec_to_pitch_yaw(void *vec, s16 *pitch, s16 *yaw);
-extern f32 mathutil_sin(s32);
 extern void car_get_prev_pos(int index, Vec3 *out);
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
 extern s32 camera_get_mode(void);
@@ -3719,9 +3712,9 @@ static inline f32 clamp_value(f32 x, f32 hi, f32 lo)
     return x;
 }
 
-void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
+void sound_play_se_at_pos(u32 sound_id, Vec3 *pos)
 {
-    TfVec3 rel;
+    Vec3 rel;
     Vec3 listener;
     s16 pitch_angle;
     s16 angle;
