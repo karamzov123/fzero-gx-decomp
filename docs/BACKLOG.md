@@ -157,6 +157,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
   only an f64 step in the last argument closes it.
+  Open item, one inferred compiler: GC/1.3.2cri is a model of the compiler CRI names in its version strings, worked out from this
+  game's own code and not confirmed by another game (docs/CRI_COMPILER.md, limits). Replace it if the real compiler is found.
   Assembly audit (2026-12-24): the 195 ledger rows with status `asm` are the only functions not written in C, and every source file holding
   them now states its evidence. The five without a special instruction (three in `avdisp.c`, two in `mathutil_vec.c`) were checked by hand.
 - **R7 (Naming & interfaces)**: `fn_named: 0 / 7,384`: every function, global, member, argument and local has a readable name (2026-12-23).
