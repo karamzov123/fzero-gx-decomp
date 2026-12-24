@@ -2102,7 +2102,7 @@ void background_setup_view(void) {
     } else if (stcoli_data != NULL && target >= 0) {
         car = (car_get_body(target));
         progress = (car_get_progress(target));
-        car_get_pos(target, (ViewSetupVec *)(&pos));
+        car_get_pos(target, &pos);
         flags = car_get_flags(target);
         restart_timer = car != NULL ? car->restart_timer : 0;
         if (progress != NULL && progress->followed_sects[0] >= 0) {
@@ -2126,7 +2126,7 @@ void background_setup_view(void) {
                 pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
                 group = background_last_draw_areas[slot];
             } else {
-                background_last_draw_areas[slot] |= coli_get_draw_area_flags( (ViewSetupVec *)(&pos), 0x7FFFFFFF);
+                background_last_draw_areas[slot] |= coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
                 background_last_draw_areas[slot] |= group;
                 stored = background_last_draw_areas[slot];
             }
@@ -2140,7 +2140,7 @@ void background_setup_view(void) {
             (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
             background_last_draw_areas[slot] = group;
         }
-        draw_mask = coli_get_draw_area_flags( (ViewSetupVec *)(&pos), 0x7FFFFFFF);
+        draw_mask = coli_get_draw_area_flags(&pos, 0x7FFFFFFF);
         if (current_background.index == 4) {
             if (stage_get_course_id() == 27) {
                 draw_mask &= 0x7FFFFFF9;

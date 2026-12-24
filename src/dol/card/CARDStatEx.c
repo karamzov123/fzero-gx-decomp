@@ -48,7 +48,7 @@ s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDDir *src, CARDCallback call
     if (result < 0) {
         return result;
     }
-    base = (CARDDir *)__CARDGetDirBlock(card);
+    base = __CARDGetDirBlock(card);
     ent = base + fileNo;
 #if VERSION == VERSION_PAL
     result = __CARDIsWritable(card, ent);

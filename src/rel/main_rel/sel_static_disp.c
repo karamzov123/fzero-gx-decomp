@@ -2328,7 +2328,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     packet.color.g = 34;
     packet.color.b = 98;
     packet.z = 9999.0f;
-    sprite_draw_now( (FontDrawPacket *)(&packet));
+    sprite_draw_now(&packet);
     sprite_set_wide_anchor(320);
     }
 }

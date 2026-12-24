@@ -2327,7 +2327,7 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    actor = (CarProgress *)car_get_progress(car_index);
+    actor = car_get_progress(car_index);
     if (actor == 0) {
         return;
     }
@@ -2401,7 +2401,7 @@ void hud_update_reverse_warning(Sprite *object) {
     }
     if (object->state == 0x1e) {
         car_index = object->car_index;
-        target = ((void *)car_get_progress(car_index));
+        target = car_get_progress(car_index);
         if (target != 0) {
             if (target->is_reverse == 0) {
                 object->active = 0;
@@ -3512,9 +3512,9 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet.x = marker_x;
             packet.y = (y + mark_screen_pos.y);
             if (i == 4) {
-                sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, 1, 4);
+                sprite_set_cell(&packet, packet.image, 1, 4);
             } else {
-                sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, (i % 2), (i / 2));
+                sprite_set_cell(&packet, packet.image, (i % 2), (i / 2));
             }
             SprToBuf( &packet);
         }
@@ -3529,7 +3529,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             sprite_set_cell_grid(0, 0, 8, 14, 4, 5);
             packet = sprite_default_packet;
             packet.image = HUD_IMAGE(0x9425);
-            sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, 2, 2);
+            sprite_set_cell(&packet, packet.image, 2, 2);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
             packet.x = (x + ghost_screen_pos.x) - 4.0f;
@@ -3541,7 +3541,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet.image = HUD_IMAGE(0x9425);
             cell_x = cell_index & 3;
             cell_y = (cell_index >> 2) + 2;
-            sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, cell_x, cell_y);
+            sprite_set_cell(&packet, packet.image, cell_x, cell_y);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
             packet.x = 4.0f + (x + ghost_screen_pos.x);

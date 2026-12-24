@@ -215,7 +215,7 @@ void cloth_disp_task(void *context) {
     if (model == NULL) {
         return;
     }
-    av_disp_get_effective_vertices( (ClothObj *)(model));
+    av_disp_get_effective_vertices(model);
     font_reset();
     font_set_pos(20.0f, 50.0f);
     font_printf("%s", cloth_test_mode_names[cloth_test_mode]);

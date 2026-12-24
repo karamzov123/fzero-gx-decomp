@@ -1561,7 +1561,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
             output = (struct ColiSweepScale *)vector;
             coli_dispatch(end, start, flags, obj, output, ctx, curve_cache, index, t);
         }
-        coli_test_child_nodes(end, start, flags, (void *)obj, (void *)(vector), item, ctx, curve_cache, t, index);
+        coli_test_child_nodes(end, start, flags, obj, (void *)(vector), item, ctx, curve_cache, t, index);
         game_scene_work->coli.branch_record_count++;
     }
     game_scene_work->coli.branch_record_count += missed;
@@ -3165,7 +3165,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     int ok;
 
     if (stage_get_course_id() == 36 || stage_get_course_id() == 37) {
-        coli_test_modulated_road_tilted_walls(end, start, search_flags, (void *)seg, (void *)scale, ctx, curve_cache, id, time);
+        coli_test_modulated_road_tilted_walls(end, start, search_flags, seg, (void *)scale, ctx, curve_cache, id, time);
         return;
     }
     side_mask = ~0x1FFFFFFFU;
@@ -3346,7 +3346,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         local_start.y -= lift;
         if (-0.5f >= local_end.x) side_mask &= 0x7FFFFFFF;
         if (left) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -3363,7 +3363,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
         local_start.y -= lift2;
         if (0.5f <= local_end.x) side_mask &= ~0x40000000;
         if (right) {
-            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -3795,7 +3795,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
         }
-        if (coli_test_road_wall(a, b, &pa, &pb, (void *)wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), 1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), 1.0f)) {
             hit |= 0x80000000;
         }
         mathutil_mtxA_pop();
@@ -3824,7 +3824,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
         }
-        if (coli_test_road_wall(a, b, &pa, &pb, (void *)wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), -1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), -1.0f)) {
             hit |= 0x40000000;
         }
         mathutil_mtxA_pop();
@@ -5059,7 +5059,7 @@ void coli_get_road_point(CarProgress *obj, f32 x, void *out) {
     f32 ratio;
     f32 scale;
 
-    scale = coli_get_road_width((void *)obj, &ratio);
+    scale = coli_get_road_width(obj, &ratio);
     coli_calc_mtxA_on_road((void *)obj, 1, out, x, scale, ratio);
 }
 /* fzgx:end coli_get_road_point */
@@ -5668,7 +5668,7 @@ void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t) {
     f32 right_height;
     f32 left_height;
 
-    coli_apply_node_curves((void *)self, frame, (void *)0, t);
+    coli_apply_node_curves(self, frame, (void *)0, t);
     if ((self->flags & 0x800) != 0) {
         right_height = self->right_height;
     } else {

@@ -3868,7 +3868,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
             packet.flags = 10;
             packet.color = color;
             packet.color_add = flash;
-            sprite_draw_nine_slice((FontDrawPacket *)(&packet), barWidth[count], 92.0f, 32.0f, 28.0f);
+            sprite_draw_nine_slice(&packet, barWidth[count], 92.0f, 32.0f, 28.0f);
 
             found = 0;
             for (j = 3; j >= 0; j--) {
@@ -4063,9 +4063,9 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
         sels_disp_course_difficulty(select->course);
     }
     }
-    sel_disp_left_right_arrows( (RaceSelect *)(select), 232);
+    sel_disp_left_right_arrows(select, 232);
     if ((s32)draw_model != 0) {
-        sel_disp_course_model( (const RaceSelect *)(RaceSelect *)(select), 0);
+        sel_disp_course_model(select, 0);
     }
 }
 /* fzgx:end sel_disp_course_menu */
@@ -4217,7 +4217,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             font_print("\x81\x9A");
         }
         if (draw_model) {
-            sel_disp_course_model((const RaceSelect *)select, panel_x);
+            sel_disp_course_model(select, panel_x);
         }
 
         pkt = sprite_default_packet;
@@ -7768,7 +7768,7 @@ s32 sel_has_record_course_in_dir(s32 direction) {
     current = 0;
     result = -1;
 
-    sels_find_cup_course(sel_record_course_id, (s16 *)(&cup), (s16 *)(&current));
+    sels_find_cup_course(sel_record_course_id, &cup, &current);
 
     if (direction != 0) {
         current += direction;

@@ -337,7 +337,7 @@ void OSInit(void) {
         OSInitAlarm();
         __OSModuleInit();
         __OSInterruptInit();
-        __OSSetInterruptHandler(22, (void *)__OSResetSWInterruptHandler);
+        __OSSetInterruptHandler(22, __OSResetSWInterruptHandler);
         __OSContextInit();
         __OSCacheInit();
         EXIInit();

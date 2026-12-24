@@ -394,7 +394,7 @@ long OSResizeAllocFileLine(Cell *ptr, u32 size, const char *file, int line) {
     heap = CurrHeap;
     OSEnterHeapContext(0);
     hd = &HeapArray[heap];
-    cell = (Cell *)ptr - 1;
+    cell = ptr - 1;
     oldSize = cell->size;
     next = (Cell *)((u8 *)cell + oldSize);
     if (DLLookup(hd->free, next) == NULL && oldSize <= size + MINOBJSIZE) {

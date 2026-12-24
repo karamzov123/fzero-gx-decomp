@@ -1715,7 +1715,7 @@ void effect_exit_coli_particle(EffectObject *effect) {
 /* fzgx:end effect_exit_coli_particle */
 
 void effect_init_drift_ptcl(EffectObject *obj) {
-    EffectObject *self = (EffectObject *)obj;
+    EffectObject *self = obj;
     if (self->timer == 0) {
         u32 s = effect_rand_seed * 0x41c64e6d + 0x3039;
         u32 r;
@@ -6866,7 +6866,7 @@ void effect_draw_car_bomb_missile(EffectObject *effect)
 /* fzgx:end effect_draw_car_bomb_missile */
 
 void effect_init_car_bomb_missile_smoke(EffectObject *object) {
-    EffectObject *obj = (EffectObject *)object;
+    EffectObject *obj = object;
     u32 value;
 
     if (obj->timer == 0) {

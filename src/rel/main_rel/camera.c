@@ -1047,7 +1047,7 @@ s16 camera_get_view_car(s32 index) {
     CameraManager * state;
 {
     
-    state = (CameraManager *)camera_manager;
+    state = camera_manager;
 
     if (state == 0) {
         return -1;
@@ -1660,7 +1660,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
             }
 
-            target = ((CarBody *)car_get_body(id))->progress;
+            target = car_get_body(id)->progress;
             if (target != 0) {
                 sound_play_reverse_and_lap_se(id, me, target);
                 if (numCams < 2 && target != 0 && target != (CarProgress *)-1) {

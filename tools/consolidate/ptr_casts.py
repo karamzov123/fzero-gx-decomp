@@ -18,8 +18,9 @@ CAST = re.compile(r'(?<![\w)\]])\((?:const )?(?:struct )?(?!intptr_t|uintptr_t)[
 
 
 def spots(t):
-    """[(start, end, replacement)] of removable casts, macros left out."""
+    """[(start, end, replacement)] of removable casts, macros and comments left out."""
     out, macro, pos = [], False, 0
+    notes = [m.span() for m in re.finditer(r'(?s)/\*.*?\*/|//[^\n]*', t)]
     for l in t.split('\n'):
         skip = macro or l.lstrip().startswith('#')
         macro = skip and l.endswith('\\')
@@ -34,7 +35,7 @@ def spots(t):
                 else:
                     out.append((pos + m.start(), pos + m.end(), ''))
         pos += len(l) + 1
-    return out
+    return [s for s in out if not any(a <= s[0] < b for a, b in notes)]
 
 
 def cut(t, s):

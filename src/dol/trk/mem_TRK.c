@@ -22,7 +22,7 @@ FZGX_SECTION(".init") void *TRK_memcpy(void *dest, const void *src, size_t n) {
 void TRK_fill_mem(void *dst, int val, size_t n) {
     u32 v, i, j;
     v = (u8)val;
-    ((u8 *)dst) = ((u8 *)dst) - 1;
+    dst = ((u8 *)dst) - 1;
     if (n >= 32) {
         i = (~(u32)dst) & 3;
         if (i) {
@@ -33,8 +33,8 @@ void TRK_fill_mem(void *dst, int val, size_t n) {
         }
         if (v)
             v |= v << 24 | v << 16 | v << 8;
-        ((u32 *)dst) = ((u32 *)(((u8 *)dst) + 4)) - 1;
-        ((u32 *)dst) = ((u32 *)(((u8 *)dst) + 1)) - 1;
+        dst = ((u32 *)(((u8 *)dst) + 4)) - 1;
+        dst = ((u32 *)(((u8 *)dst) + 1)) - 1;
         i = n / 32;
         if (i) {
             do {
@@ -48,7 +48,7 @@ void TRK_fill_mem(void *dst, int val, size_t n) {
                 *++((u32 *)dst) = v;
             } while (--i);
         }
-        ((u8 *)dst) = ((u8 *)(((u32 *)dst) + 1)) - 1;
+        dst = ((u8 *)(((u32 *)dst) + 1)) - 1;
         n %= 4;
     }
     if (n)
@@ -58,7 +58,7 @@ void TRK_fill_mem(void *dst, int val, size_t n) {
 }
 #else
 void TRK_fill_mem(void *dst, int val, size_t n) {
-    u8 *d = (u8 *)dst;
+    u8 *d = dst;
     u8 v = (u8)val;
     while (n-- > 0) {
         *d++ = v;

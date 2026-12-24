@@ -406,7 +406,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     }
     copy_size = delimiter_offset;
     if (index == 1) {
-        sequence_result = mpvhdec_ParseSeqUserData( (MPVContext *)(context), data, delimiter_offset);
+        sequence_result = mpvhdec_ParseSeqUserData(context, data, delimiter_offset);
     }
     user_sj = (index[context->user_streams]).stream;
     if (user_sj != 0) {

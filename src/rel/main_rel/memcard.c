@@ -8810,7 +8810,7 @@ void memcard_draw(void) {
             if (!(w->flags & 4)) {
                 font_set_pos(320.0f , 360.0f );
                 if (subs[1] != -1) {
-                    font_print((((MemcardCaptionRow *)(memcard_captions)) [subs[1]][main_language]));
+                    font_print(memcard_captions[subs[1]][main_language]);
                 }
             }
         }

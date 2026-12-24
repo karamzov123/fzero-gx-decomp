@@ -337,7 +337,7 @@ void StageCalc(void *context) {
                     if (camera_is_live_course_shot() != 0) {
                         camera_get_view_pos((u8)i, &pos);
                     } else {
-                        car_get_pos(idx, (Vec3 *)(&pos));
+                        car_get_pos(idx, &pos);
                     }
                     if (coli_get_trigger_area_flags( &pos, 0x4000) & 0x4000) {
                         src = &stage_area_fog;

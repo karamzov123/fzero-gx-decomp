@@ -62,5 +62,5 @@ s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback)
     }
 #endif
     local.permission = attr;
-    return __CARDSetStatusExAsync(chan, fileNo, (CARDDir *)&local, callback);
+    return __CARDSetStatusExAsync(chan, fileNo, &local, callback);
 }

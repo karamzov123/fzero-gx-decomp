@@ -858,7 +858,7 @@ void car_phys_update(CarBody *b) {
         b->ground_normal = hit;
     }
     momentum = b->momentum;
-    steer_torque = car_phys_apply_steer_torque((void *)b);
+    steer_torque = car_phys_apply_steer_torque(b);
     car_phys_update_drift_flags(b);
     yaw_momentum = BODY_VA0(b)->y;
     if (b->run_frames != 0) {
@@ -882,7 +882,7 @@ void car_phys_update(CarBody *b) {
     psvec_scale_add(&b->pos, &b->momentum, inv, &b->pos);
     car_phys_hit_mine(b);
     mathutil_mtxA_set_translate(&b->pos);
-    car_phys_apply_angular_momentum((void *)b, (BODY_VA0(b)), 0.0f);
+    car_phys_apply_angular_momentum(b, (BODY_VA0(b)), 0.0f);
     zero = 0.0f;
     car_phys_set_mtxA_translate(zero, zero, zero);
     mathutil_mtxA_to_mtx(b->body_mtx);

@@ -2620,7 +2620,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     if (car_custom_car_count != 0) {
         car_part_buffers = alloc_zeroed_from_heap(__OSCurrHeap, car_custom_car_count * sizeof(MachineParts), car_str_file, 0x7aa);
     }
-    car_load_race_cars((void *)input, count, load_mode);
+    car_load_race_cars(input, count, load_mode);
     qsort(car_records, count, sizeof(Car), (int (*)(const void *, const void *))car_compare_index);
     runtime = car_bodies;
     object = car_records;

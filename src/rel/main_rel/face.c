@@ -353,7 +353,7 @@ void face_load_all(void) {
             }
         }
 
-        obj = (FaceListEntry *)face_entries;
+        obj = face_entries;
         for (i = 0; (u32)i < face_entry_count; i++, obj++) {
             if (obj == 0) {
                 face_restore_heap();
@@ -374,7 +374,7 @@ void face_load_all(void) {
 
         count = 0;
         if ((s32)face_players_only != 0) {
-            obj = (FaceListEntry *)face_entries;
+            obj = face_entries;
             for (i = 0; (u32)i < face_entry_count; i++) {
                 u8 res = face_get_rank(i);
                 if (obj == 0) {
@@ -401,7 +401,7 @@ void face_load_all(void) {
                 }
             }
         } else {
-            obj = (FaceListEntry *)face_entries;
+            obj = face_entries;
             for (n = 0; (u32)n < face_car_num; n++) {
                 u8 res = face_get_rank(n);
                 s32 lim;
@@ -572,11 +572,11 @@ void Face(void *context) {
 
     if (camera_get_view_count() <= 1 && (s32)face_heap != -1) {
         face_switch_to_heap();
-        e = (FaceListEntry *)face_entries;
+        e = face_entries;
         for (i = 0; i < face_entry_count; i++, e++) {
             e->rank = face_get_rank((u8)e->car_index);
         }
-        entry = (FaceListEntry *)face_entries;
+        entry = face_entries;
         for (j = 0; j < face_entry_count; j++, entry++) {
             face_update_pos((void *)entry);
             if (entry->hop_timer != 0) {
@@ -596,7 +596,7 @@ void Face(void *context) {
             if (entry->change_delay != 0) {
                 continue;
             }
-            f = (FaceListEntry *)face_entries;
+            f = face_entries;
             for (k = 0; k < face_entry_count; k++, f++) {
                 if ((s32)face_players_only == 0 && f->shown_rank < 6 && f->rank >= 6) {
                     idx = (u8)f->car_index;

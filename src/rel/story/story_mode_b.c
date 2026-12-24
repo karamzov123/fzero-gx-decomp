@@ -825,7 +825,7 @@ for(j=0;j<phys_get_obj_count(index);j++) {
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CarBody *car=(CarBody *)car_get_body(i);
+            CarBody *car = car_get_body(i);
             MachineParameterRecord *spec=&machine_parameters.entries[car->kind];
             switch(index) {
             case 9:
@@ -873,7 +873,7 @@ for(i=first;i<=end;i++) {
         else if(selector==98) {end=scenario_racer_count-1;first=1;}
         else {end=selector;first=selector;}
         for(j=first;j<=end;j++) {
-            CarBody *car=(CarBody *)car_get_body(j);
+            CarBody *car = car_get_body(j);
             switch(op) {
             case 0: car->flags=value; break;
             case 1: car->flags|=0x80000000U>>value; break;
@@ -924,7 +924,7 @@ for(i=first;i<=end;i++) {
         CarBody *car;
         u32 flags;
         index=(s32)trigger->first_operand;
-        car=(CarBody *)car_get_body(index);
+        car = car_get_body(index);
         car_get_progress(index);
         flags=car_get_flags(index);
         car_place_on_course(car,y,z,1.0f,x,-1);
@@ -942,7 +942,7 @@ for(i=first;i<=end;i++) {
         Vec3 pos;
         s32 entry;
         index=(s32)trigger->first_operand;
-        car=(CarBody *)car_get_body(index);
+        car = car_get_body(index);
         car_get_progress(index);
         flags=car_get_flags(index);
         entry=coli_find_sect_at_distance(&result,0,x);
@@ -961,7 +961,7 @@ for(i=first;i<=end;i++) {
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CpuDriver *control=((CarBody *)car_get_body(i))->cpu_driver;
+            CpuDriver *control=car_get_body(i)->cpu_driver;
             switch(op) {
             case -99: control->flags|=value; break;
             case -98: control->flags&=~value; break;
@@ -981,7 +981,7 @@ for(i=first;i<=end;i++) {
         }
         break;
     case 16: {
-        CarBody *car=(CarBody *)car_get_body((s32)trigger->first_operand);
+        CarBody *car = car_get_body((s32)trigger->first_operand);
         Vec3 a=car->momentum;
         Vec3 b=car->angular_momentum;
         f32 x=car->engine_speed;
