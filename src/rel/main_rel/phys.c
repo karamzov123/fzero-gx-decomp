@@ -1,3 +1,5 @@
+#include "game/main_rel/live_camera_types.h"
+#include "rel/main_rel/coli_api.h"
 #include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "dol/av_material.h"
@@ -86,7 +88,7 @@ typedef struct {
 
 extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
-extern void phys_set_obj_alpha(PhysObj *base, f32 value);
+extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
@@ -103,9 +105,7 @@ extern CarBody *car_get_body(u32 index);
 extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
-extern ColiState *coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
-extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
 extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
 extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 extern void phys_set_obj_scale(PhysObj *base, void *value);
@@ -146,12 +146,6 @@ extern u32 bg_common_marker_object_ids[2];
 extern AvModelArchive *background_model_archive;
 extern struct AvModel *phys_find_archive_model(AvModelArchive *table, const char* string);
 extern void phys_find_obj_placed_objects(PhysObj *obj);
-#ifdef __MWERKS__
-extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
-#else
-extern void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache);
-#define coli_calc_road_frames(t, index, curve_cache) (coli_calc_road_frames)((index), (t), (curve_cache))
-#endif
 extern s16 phys_get_obj_id(PhysObj *base);
 extern s16 phys_get_obj_type(PhysObj *base);
 extern s16 phys_get_obj_sect(PhysObj *self);
@@ -373,7 +367,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     s16 angle3[3];
     f32 magnitude;
     f32 scale;
-    phys_set_obj_alpha(obj, 0.0f);
+    phys_set_obj_alpha(0.0f, obj);
     if (obj->id > 100) return;
     mathutil_mtx_from_identity(matrix.m);
     mathutil_mtxA_from_mtx(obj->mtx);
@@ -1596,7 +1590,7 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
             phys_set_obj_scale(obj, 0);
             break;
         case 0x74:
-            phys_set_obj_alpha(obj, 1.0f);
+            phys_set_obj_alpha(1.0f, obj);
             break;
         case 0x54:
             obj->age = 0;
@@ -2929,7 +2923,7 @@ f32 phys_get_obj_air_drag(PhysObj *base) {
     return base->air_drag;
 }
 
-void phys_set_obj_alpha(PhysObj *base, f32 value) {
+void phys_set_obj_alpha(f32 value, PhysObj *base) {
     base->alpha = value;
 }
 

@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av_material.h"
 #include "dol/mathutil_angle.h"
@@ -45,13 +46,6 @@ extern u8 som_lz_header[32];
 
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
-extern void camera_reset_viewport(s32 index);
-extern s32 camera_is_sphere_visible(void *pos, f32 radius);
-extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern void camera_get_view_interest(u8 index, Vec3 *out);
-extern void camera_get_view_up(u8 index, Vec3 *out);
-extern s32 camera_is_view_driving(u8 index);
-extern s32 camera_is_live_stage_shot(void);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
 extern void background_set_add_color(GXColor *color);
 

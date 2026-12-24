@@ -118,7 +118,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect);
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
 f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch);
 u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache);
-void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
+void coli_calc_road_frames(f32 t, s32 index, void *curve_cache);
 s32 coli_find_nearest_branch(Vec3 *pos);
 int coli_is_sect_range_joined_within(int a, int b, int count, f32 threshold);
 int coli_is_sect_range_joined(int current, int next, int limit);
@@ -149,7 +149,7 @@ f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4
 int coli_find_sect_near_start(void *pos, f32 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
-s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
+s32 coli_find_sect_at_distance(f32 *out, f32 x, s32 start);
 s32 coli_follow_sect_or_keep(void *point, f32 *ratio, s32 index);
 s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch);
@@ -1488,7 +1488,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
 
 /* local view of the collision work area at [game_scene_work]; the track query's area starts at +0x1B0 */
 
-void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache) {
+void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache) {
     CourseSegment *table;
     CourseCheckpoint *rec;
     void *node;
@@ -5256,7 +5256,7 @@ s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, V
 /* fzgx:end coli_find_sect_on_branch */
 
 /* fzgx:begin coli_find_sect_at_distance */
-s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x) {
+s32 coli_find_sect_at_distance(f32 *out, f32 x, s32 start) {
     CourseFile *tbl;
     s32 v;
     s32 offset;

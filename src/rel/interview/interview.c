@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
@@ -214,9 +215,6 @@ extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(u8 *value, int index);
 extern void free_camera_set_marker_look(f32, f32);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_restore_wide_anchor(void);
 
 
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
@@ -93708,7 +93706,6 @@ void interview_update_question_menu(void) {
 }
 
 
-extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
 
 void interview_draw_question_menu(void) {

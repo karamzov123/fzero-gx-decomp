@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/render.h"
@@ -91,13 +92,6 @@ extern void game_get_race_state(RaceState *);
 extern void bitmap_preload(s32 index);
 extern u16 bitmap_get_image_height(u32);
 extern s32 sprite_draw_now(FontDrawPacket *);
-extern void sprite_draw_buffer(void);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
-extern void sprite_draw_text_in_frame(GXColor *, char *, f32, f32, f32, f32, f32);
-extern void sprite_set_offset(s32, s32);
-extern void sprite_set_alpha_scale(f32);
 #if VERSION == VERSION_JPN
 extern s32 prog_update_question(void);
 #define GAME_DATA_READY() prog_update_question()
@@ -5057,9 +5051,9 @@ static void draw_message(char *text) {
     font_reset();
     font_set_spacing(-1.0f, 8.0f);
     if (text == title_msg_no_space[main_language]) {
-        sprite_draw_text_in_frame(&color, text, 320.0f, 150.0f, 0.07f, 30.0f, 0.55f);
+        sprite_draw_text_in_frame(&color, 320.0f, 150.0f, 0.07f, 30.0f, 0.55f, text);
     } else {
-        sprite_draw_text_in_frame(&color, text, 320.0f, 150.0f, 0.07f, 30.0f, 0.75f);
+        sprite_draw_text_in_frame(&color, 320.0f, 150.0f, 0.07f, 30.0f, 0.75f, text);
     }
     font_set_furigana_markup(0);
     font_set_furigana_offset_y(0.0f);
@@ -5142,9 +5136,9 @@ static void draw_message(char *text) {
     font_reset();
     begin_text_style();
     if (text == title_msg_no_space[main_language]) {
-        sprite_draw_text_in_frame(&color, text, 320.0f, 190.0f, 0.07f, 30.0f, 0.55f);
+        sprite_draw_text_in_frame(&color, 320.0f, 190.0f, 0.07f, 30.0f, 0.55f, text);
     } else {
-        sprite_draw_text_in_frame(&color, text, 320.0f, 150.0f, 0.07f, 30.0f, 0.75f);
+        sprite_draw_text_in_frame(&color, 320.0f, 150.0f, 0.07f, 30.0f, 0.75f, text);
     }
     end_text_style();
 }

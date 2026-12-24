@@ -4,6 +4,7 @@
 /* sasnd Ver 1.13h: state shared by the library's translation units. Member offsets and widths
  * are measured from retail accesses; names stay offset-based until a role is established. */
 
+#include "dolphin/axart.h"
 #include "dolphin/axfx.h"
 #include "types.h"
 #include "layout_check.h"
@@ -299,30 +300,17 @@ typedef struct SndVoice {
     SndLayer *layer;
     u32 serial;
     u32 clearedWord;
-    void *obj;
-    u8 sound[0x40];
-    u8 pitchArt[8];
-    s32 pitch;
-    u8 volArt[8];
-    s32 attenuation;
-    u8 panArt[8];
-    u8 pan;
-    u8 surroundPan;
-    u8 pad_92[2];
-    u8 auxAArt[8];
-    s32 auxASend;
-    u8 auxBArt[8];
-    s32 auxBSend;
-    u8 envArt[8];
-    s32 envRate;
-    s32 envTarget;
-    s32 envLevel;
-    u8 pitchModArt[8];
-    u8 pitchLfo[0x20];
-    s32 pitchModDepth;
-    u8 volModArt[8];
-    u8 volLfo[0x20];
-    s32 volModDepth;
+    AXVPB *obj;
+    AXART_SOUND sound;
+    AXART_3D art3d; /* not used by this library; the gap has exactly its size */
+    AXART_PITCH pitchArt;
+    AXART_VOLUME volArt;
+    AXART_PANNING panArt;
+    AXART_AUXA_VOLUME auxAArt;
+    AXART_AUXB_VOLUME auxBArt;
+    AXART_VOLUME_ENV envArt;
+    AXART_PITCH_MOD pitchModArt;
+    AXART_VOLUME_MOD volModArt;
 } SndVoice;
 
 /* One sequence player. */
@@ -436,8 +424,8 @@ CHECK_OFFSET(SndLayer, min, 0x20);
 CHECK_OFFSET(SndSlot, listRecord, 0x18);
 CHECK_OFFSET(SndSlot, program, 0x1C);
 CHECK_OFFSET(SndVoice, sound, 0x30);
-CHECK_OFFSET(SndVoice, attenuation, 0x84);
-CHECK_OFFSET(SndVoice, volModDepth, 0x114);
+CHECK_OFFSET(SndVoice, volArt.attenuation, 0x84);
+CHECK_OFFSET(SndVoice, volModArt.attenuation, 0x114);
 CHECK_OFFSET(SndState, silenceAddr, 0x1A4);
 CHECK_OFFSET(SndState, command, 0x444);
 CHECK_OFFSET(SndState, curBank, 0x45B);

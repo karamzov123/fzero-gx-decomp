@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_api.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/mathutil_angle.h"
@@ -526,8 +527,6 @@ typedef struct {
 
 /* effect_draw_car_bomb_missile_smoke */
 
-extern u32 camera_get_current_view_flags(void);
-extern s16 camera_get_view_preset_id(u32);
 struct TrackQuery;
 struct CurveCache;
 struct CarBody;
@@ -539,9 +538,6 @@ extern void objput_queue_model(void *);
 extern void avline_draw_seg_vtx(void *, void *);
 extern void avline_draw_strip_vtx(u16, void *);
 extern s32 avline_add_buffered(u16, u16, void *);
-extern s32 camera_is_sphere_visible(void *, f32);
-extern s32 camera_is_view_driving(u8);
-extern s32 camera_is_car_viewed(u8);
 extern u32 car_get_ground_normal(u32, struct BombGroundNormal *);
 extern void car_get_pos(int, void *);
 extern void car_get_prev_pos(int, void *);

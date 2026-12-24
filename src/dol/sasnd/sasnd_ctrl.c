@@ -6,7 +6,6 @@
 
 extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void AXFreeVoice(void *);
-extern void AXARTRemoveSound(void *);
 #if VERSION == VERSION_PAL
 #endif
 
@@ -422,7 +421,7 @@ s32 SndVoiceDropCallback(AXVPB *object) {
             if (sndState->voice[i].type == 3) {
                 SndDetachTrackVoice(i);
             } else {
-                AXARTRemoveSound(sndState->voice[i].sound);
+                AXARTRemoveSound(&sndState->voice[i].sound);
             }
             sndState->voice[i].obj = 0;
             sndState->voice[i].type = 0xFF;

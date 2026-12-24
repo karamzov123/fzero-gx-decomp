@@ -1,3 +1,5 @@
+#include "dol/av_model.h"
+#include "dol/av.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -30,27 +32,17 @@ typedef f32 ObjPutMtx[3][4];
 
 #include "game/main_rel/objput_types.h"
 
-/* The object being drawn: a sphere tested against the frustum. */
-typedef struct {
-    u8 head_and_flags[8];
-    Vec3 pos;
-    f32 radius;
-    u8 textureCount[2];
-    u16 opaqueCount;
-    u16 translucentCount;
-} ObjPutObject;
-
 /* A queued draw: an ord_tbl node followed by the state captured when it was queued. */
 typedef struct ObjPutNode {
     OrdTblNode node;
-    ObjPutObject *obj;
+    AvModel *obj;
     ObjPutMtx mtx;
     u16 lightSet;
     ObjPutState state;
     ObjPutMtx *texMtxs[4];
 } ObjPutNode;
 
-typedef void (*ObjPutCallback)(ObjPutObject *obj, void *arg0, void *arg1);
+typedef void (*ObjPutCallback)(AvModel *obj, void *arg0, void *arg1);
 
 /* A queued draw that calls back into the caller. */
 typedef struct {
@@ -64,35 +56,17 @@ typedef struct {
 #include "game/scene_work.h"
 extern void av_disp_init(void);
 extern void av_material_set_tex_mtx(s32 index, void *mtx);
-extern void av_disp_draw_model_opaque(ObjPutObject *obj);
-extern void av_disp_draw_model_geometry(ObjPutObject *obj);
-extern void av_disp_draw_model(ObjPutObject *obj);
-extern void av_disp_draw_model_translucent(ObjPutObject *obj);
 extern void av_material_set_ambient_color(f32 r, f32 g, f32 b);
 extern void av_material_set_mul_color_u8(GXColor *color);
 extern void av_material_set_add_color_u8(GXColor *color);
 extern void av_disp_set_alpha(f32 value);
 extern void av_disp_set_cull_flip(s32 value);
-extern void (*av_material_set_callback(void (*)(void)))(void);
-#ifdef __MWERKS__
-extern uintptr_t av_disp_set_draw_callback(uintptr_t callback);
-#else
-struct AvDrawCall;
-extern s32 (*av_disp_set_draw_callback(s32 (*callback)(struct AvDrawCall *)))(struct AvDrawCall *);
-#define av_disp_set_draw_callback(cb) ((uintptr_t)(av_disp_set_draw_callback)((s32 (*)(struct AvDrawCall *))(cb)))
-#endif
-#ifdef __MWERKS__
-extern void gxutil_set_fog(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
-#else
-extern void gxutil_set_fog(f32 start, f32 end, s32 type); /* fog parameters (avdisp) */
-#define gxutil_set_fog(type, start, end) (gxutil_set_fog)((start), (end), (s32)(type))
-#endif
 extern void gxutil_set_fog_color(GXColor color);
 
-void objput_draw_model(ObjPutObject *obj);
-void objput_draw_model_immediate(ObjPutObject *obj);
-void objput_queue_model(ObjPutObject *obj);
-void objput_queue_model_at_entry(ObjPutObject *obj, s32 index);
+void objput_draw_model(AvModel *obj);
+void objput_draw_model_immediate(AvModel *obj);
+void objput_queue_model(AvModel *obj);
+void objput_queue_model_at_entry(AvModel *obj, s32 index);
 void objput_draw_model_node(ObjPutNode *node);
 void objput_draw_func_node(ObjPutCallbackNode *node);
 void objput_draw_translucent_node(ObjPutNode *node);
@@ -149,7 +123,7 @@ void objput_init(void) {
     objput_tex_mtx_state.texMtxMask = 0;
 }
 
-void objput_draw_model(ObjPutObject *obj) {
+void objput_draw_model(AvModel *obj) {
     ObjPutNode *node;
     void *entry;
     s32 ok;
@@ -164,7 +138,7 @@ void objput_draw_model(ObjPutObject *obj) {
             objput_apply_immediate_state(&objput_state);
             av_disp_draw_model_opaque(obj);
         }
-        entry = ord_tbl_get_entry_for_pos(&obj->pos);
+        entry = ord_tbl_get_entry_for_pos(&obj->center);
         node = ord_tbl_alloc_node(sizeof(ObjPutNode));
         if (node != NULL) {
             node->node.drawFunc = (OrdTblDrawFunc)objput_draw_translucent_node;
@@ -196,7 +170,7 @@ void objput_draw_model(ObjPutObject *obj) {
     }
 }
 
-void objput_draw_model_at_entry(ObjPutObject *obj, s32 index) {
+void objput_draw_model_at_entry(AvModel *obj, s32 index) {
     ObjPutNode *node;
     void *entry;
     s32 ok;
@@ -243,16 +217,16 @@ void objput_draw_model_at_entry(ObjPutObject *obj, s32 index) {
     }
 }
 
-void objput_draw_model_culled(ObjPutObject *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_culled(AvModel *obj) {
+    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
         objput_draw_model(obj);
         return;
     }
     objput_reset_draw_params();
 }
 
-void objput_draw_model_culled_mtxA(ObjPutObject *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_culled_mtxA(AvModel *obj) {
+    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model(obj);
         return;
@@ -260,7 +234,7 @@ void objput_draw_model_culled_mtxA(ObjPutObject *obj) {
     objput_reset_draw_params();
 }
 
-void objput_draw_model_unsplit(ObjPutObject *obj) {
+void objput_draw_model_unsplit(AvModel *obj) {
     if (obj->translucentCount != 0 || 1.0f != objput_state.alpha) {
         objput_queue_model(obj);
     } else {
@@ -268,21 +242,21 @@ void objput_draw_model_unsplit(ObjPutObject *obj) {
     }
 }
 
-void objput_draw_model_geometry(ObjPutObject *obj) {
+void objput_draw_model_geometry(AvModel *obj) {
     objput_apply_immediate_state(&objput_state);
     av_disp_draw_model_geometry(obj);
     objput_reset_draw_params();
 }
 
 /* Draws the object at once. */
-void objput_draw_model_immediate(ObjPutObject *obj) {
+void objput_draw_model_immediate(AvModel *obj) {
     objput_apply_immediate_state(&objput_state);
     av_disp_draw_model(obj);
     objput_reset_draw_params();
 }
 
-void objput_draw_model_immediate_culled(ObjPutObject *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_immediate_culled(AvModel *obj) {
+    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
         objput_apply_immediate_state(&objput_state);
         av_disp_draw_model(obj);
         objput_reset_draw_params();
@@ -291,8 +265,8 @@ void objput_draw_model_immediate_culled(ObjPutObject *obj) {
     objput_reset_draw_params();
 }
 
-void objput_draw_model_immediate_culled_mtxA(ObjPutObject *obj) {
-    if (test_scaled_sphere_in_frustum(&obj->pos, obj->radius, objput_cull_radius_scale)) {
+void objput_draw_model_immediate_culled_mtxA(AvModel *obj) {
+    if (test_scaled_sphere_in_frustum(&obj->center, obj->radius, objput_cull_radius_scale)) {
         gxutil_load_pos_nrm_mtxA();
         objput_apply_immediate_state(&objput_state);
         av_disp_draw_model(obj);
@@ -303,13 +277,13 @@ void objput_draw_model_immediate_culled_mtxA(ObjPutObject *obj) {
 }
 
 /* Queues the object in the depth ordering table at its view depth. */
-void objput_queue_model(ObjPutObject *obj) {
+void objput_queue_model(AvModel *obj) {
     ObjPutNode *node;
     void *entry;
     s32 ok;
     s32 i;
 
-    entry = ord_tbl_get_entry_for_pos(&obj->pos);
+    entry = ord_tbl_get_entry_for_pos(&obj->center);
     node = ord_tbl_alloc_node(sizeof(ObjPutNode));
     if (node != NULL) {
         ok = 1;
@@ -339,7 +313,7 @@ void objput_queue_model(ObjPutObject *obj) {
 }
 
 /* Queues the object in the given entry of the depth ordering table. */
-void objput_queue_model_at_entry(ObjPutObject *obj, s32 index) {
+void objput_queue_model_at_entry(AvModel *obj, s32 index) {
     ObjPutNode *node;
     void *entry;
     s32 ok;
@@ -375,14 +349,14 @@ void objput_queue_model_at_entry(ObjPutObject *obj, s32 index) {
 }
 
 /* Queues a callback draw, or calls it at once when the object needs no sorting. */
-void objput_draw_model_with_func(ObjPutCallback callback, ObjPutObject *obj, void *callback_arg0, void *callback_arg1) {
+void objput_draw_model_with_func(ObjPutCallback callback, AvModel *obj, void *callback_arg0, void *callback_arg1) {
     ObjPutCallbackNode *node;
     void *entry;
     s32 ok;
     s32 i;
 
     if (obj->translucentCount != 0 || 1.0f != objput_state.alpha) {
-        entry = ord_tbl_get_entry_for_pos(&obj->pos);
+        entry = ord_tbl_get_entry_for_pos(&obj->center);
         node = ord_tbl_alloc_node(sizeof(ObjPutCallbackNode));
         if (node != NULL) {
             ok = 1;
@@ -605,13 +579,13 @@ void objput_set_fog_color(u8 r, u8 g, u8 b) {
 }
 
 /* Sets the material callback, here and for the models drawn later; gives the one the library had. */
-uintptr_t objput_set_material_callback(uintptr_t callback) {
+AvMaterialCallback objput_set_material_callback(AvMaterialCallback callback) {
     objput_state.materialCallback = callback;
-    return (uintptr_t)av_material_set_callback((void (*)(void))callback);
+    return av_material_set_callback(callback);
 }
 
 /* Likewise the draw callback. */
-uintptr_t objput_set_draw_callback(uintptr_t callback) {
+AvDrawCallback objput_set_draw_callback(AvDrawCallback callback) {
     objput_state.drawCallback = callback;
     return av_disp_set_draw_callback(callback);
 }
@@ -644,7 +618,7 @@ void objput_apply_state(ObjPutState *state) {
     gx_cache_set_z_mode(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
     av_disp_set_cull_flip(state->cullFlip);
     GXSetDstAlpha(state->dstAlphaEnable, state->dstAlpha);
-    av_material_set_callback((void (*)(void))state->materialCallback);
+    av_material_set_callback(state->materialCallback);
     av_disp_set_draw_callback(state->drawCallback);
     if (state->drawCallback == 0) {
         if (state->fogEnable != 0) {
@@ -671,7 +645,7 @@ void objput_restore_state(void) {
     gx_cache_set_z_mode(objput_state.zCompareEnable, objput_state.zCompareFunc, objput_state.zUpdateEnable);
     av_disp_set_cull_flip(objput_state.cullFlip);
     GXSetDstAlpha(objput_state.dstAlphaEnable, objput_state.dstAlpha);
-    av_material_set_callback((void (*)(void))objput_state.materialCallback);
+    av_material_set_callback(objput_state.materialCallback);
     av_disp_set_draw_callback(objput_state.drawCallback);
 }
 
@@ -715,6 +689,6 @@ void objput_set_dst_alpha(int enable, u8 alpha) {
     GXSetDstAlpha(enable, alpha);
 }
 
-int objput_keep_material(void) {
+s32 objput_keep_material(AvDrawCall *call) {
     return 1;
 }

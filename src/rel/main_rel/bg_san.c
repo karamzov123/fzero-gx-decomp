@@ -56,7 +56,7 @@ extern void screen_effect_set_image(u8, u8, void *);
 extern void bg_san_init_sand_clouds(BgSanWork *obj, s32 unused);
 extern void bg_san_update_sand_clouds(BgSanWork *obj, u32 index);
 
-extern void phys_append_shadow_tev_stage(void *obj);
+extern void phys_append_shadow_tev_stage(AvMaterialCall *call);
 #include "game/game_main.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"

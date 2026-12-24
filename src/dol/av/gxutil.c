@@ -1,4 +1,5 @@
 /* GX helpers: fog, projection, vertex descriptors and matrix upload. */
+#include "dol/av.h"
 #include "dol/mtx.h"
 #include "types.h"
 #include "msl/string.h"
@@ -69,7 +70,6 @@ u32 gxutil_vtx_attr_packed_sizes[21] __attribute__((aligned(4))) = {
 #define WAIT_GATHER_PIPE()
 #endif
 
-extern void *av_copy_memset_lc(void *, u32, u32);
 extern void gxutil_set_mat_color0(GXColor color);
 extern void gxutil_set_amb_color0(GXColor color);
 extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXStateColor color);
@@ -85,7 +85,7 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
 
-void gxutil_set_fog(f32 start, f32 end, s32 type);
+void gxutil_set_fog(s32 type, f32 start, f32 end);
 void gxutil_set_fog_enable(s32 enable);
 void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near_z, f32 far_z);
 
@@ -157,13 +157,13 @@ void gxutil_init(void) {
     gxutil_state.mat_color0 = black;
     gxutil_state.amb_color0 = black;
     gxutil_set_perspective(60.0f, (4.0f / 3.0f), 0.01f, 2000.0f);
-    gxutil_set_fog(0.0f, 0.0f, 4);
+    gxutil_set_fog(4, 0.0f, 0.0f);
     gxutil_set_fog_enable(0);
     gxutil_set_mat_color0(white);
     gxutil_set_amb_color0(white);
 }
 
-void gxutil_set_fog(f32 start, f32 end, s32 type) {
+void gxutil_set_fog(s32 type, f32 start, f32 end) {
     f32 near_z;
     f32 far_z;
     f32 t;

@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/game_b_api.h"
@@ -41,7 +42,6 @@ extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void *av_copy_memset_lc(void *, s32, u32);
 const char option_name_entry_str_alnum_title_jpn[] = "\211p\220\224";
 const char option_name_entry_chars_alnum[] =
     "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"

@@ -1,3 +1,5 @@
+#include "rel/main_rel/reset_api.h"
+#include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
 #include "rel/main_rel/rumble_api.h"
 #include "dolphin/os/OSReset.h"
@@ -14,9 +16,7 @@
 #include "rel/main_rel/sound_api.h"
 
 extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
-extern void OSSetSaveRegion(void *start, void *end);
 extern u8 game_reset_saved_data[4];
-extern int OSGetResetSwitchState(void);
 
 ResetState reset_state;
 
@@ -64,8 +64,8 @@ void reset_exec(void) {
 /* fzgx:end reset_exec */
 
 /* fzgx:begin reset_check */
-void reset_check(u16 *data) {
-    u16 *entry;
+void reset_check(PADStatus *pads) {
+    PADStatus *pad;
     ResetState *state = &reset_state;
     int i;
 
@@ -84,13 +84,13 @@ void reset_check(u16 *data) {
         state->requested = 1;
     }
 
-    entry = data;
+    pad = pads;
     for (i = 0; i < 4; i++) {
-        if ((*entry & 0x1600) == 0x1600) {
+        if ((pad->button & 0x1600) == 0x1600) {
             state->hold_frames++;
             break;
         }
-        entry += 6;
+        pad++;
     }
 
     if (i == 4) {

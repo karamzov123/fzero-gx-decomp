@@ -1,3 +1,4 @@
+#include "game/main_rel/live_camera_types.h"
 #include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "game/mtx34.h"
@@ -96,7 +97,6 @@ extern const f32 car_enlarged_scales[4];
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 void coli_test_flat_road(void);
-s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed);

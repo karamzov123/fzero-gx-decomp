@@ -623,14 +623,14 @@ static void display_lists(void) {
         memory_used -= size;
     }
 }
-void gxutil_set_fog(f32 start, f32 end, s32 type), gxutil_set_fog_color(GXStateColor color), gxutil_set_material_fog_enable(s32 enable),
+void gxutil_set_fog(s32 type, f32 start, f32 end), gxutil_set_fog_color(GXStateColor color), gxutil_set_material_fog_enable(s32 enable),
     gxutil_set_perspective(f32 fovy, f32 aspect, f32 nearz, f32 farz), gxutil_set_mat_color0(GXStateColor color),
     gxutil_set_amb_color0(GXStateColor color);
 u32 gxutil_get_vertex_size(u32 mask, s32 packed);
 static void game_helpers(void) {
     int n, i;
     init();
-    gxutil_set_fog(1, 2, 2);
+    gxutil_set_fog(2, 1, 2);
     gxutil_set_fog_enable(0);
     gxutil_set_fog_enable(1);
     for (n = 0; n < 300; n++) {
@@ -638,7 +638,7 @@ static void game_helpers(void) {
         f32 start = uniform(5, 500), end = start + uniform(10, 900), nearz = uniform(0.1f, 2), farz = uniform(2000, 90000), fovy = uniform(20, 100);
         u32 was, kind = n % 7 == 0 ? 4 : 2;
         gxutil_set_perspective(fovy, 1.5f, nearz, farz);
-        gxutil_set_fog(start, end, kind);
+        gxutil_set_fog(kind, start, end);
         gxutil_set_fog_color(c);
         gxutil_set_mat_color0(c);
         gxutil_set_amb_color0(a);
@@ -662,13 +662,13 @@ static void game_helpers(void) {
         same(bp[0xF1], was, "material fog on again");
     }
     gxutil_set_fog_enable(0);
-    gxutil_set_fog(10, 20, 2);
+    gxutil_set_fog(2, 10, 20);
     gxutil_set_fog_enable(0);
     drain();
     same(FIELD(bp[0xF1], 21, 3), 2, "retail: fog set while off stays on");
     gxutil_set_fog_enable(1);
     gxutil_set_material_fog_enable(0);
-    gxutil_set_fog(10, 30, 2);
+    gxutil_set_fog(2, 10, 30);
     gxutil_set_material_fog_enable(0);
     drain();
     same(FIELD(bp[0xF1], 21, 3), 2, "retail: fog set while off for a material stays on");

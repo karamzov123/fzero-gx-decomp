@@ -1411,7 +1411,7 @@ static inline u32 sels_is_z_pressed(RaceSelect *state) {
     return (inputs[index].pressed.buttons >> 4) & 1;
 }
 
-void sels_update_course_music(u16 course) {
+void sels_update_course_music(s16 course) {
     u8 *background_indices;
     s32 course_id;
     s32 lab_t0;

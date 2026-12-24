@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/memcard_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -252,14 +253,6 @@ typedef struct OptionLabel {
 
 #include "rel/main_rel/task_manager.h"
 extern void bitmap_destroy_heap(u32);
-extern void sprite_draw_buffer(void);
-extern void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
-#ifdef __MWERKS__
-extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
-#else
-extern void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
-#define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)(color, (name), (x), (y), (z), (w), (h))
-#endif
 #ifdef __MWERKS__
 /* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
  * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI

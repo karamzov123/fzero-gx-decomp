@@ -71,7 +71,7 @@ void FogApply(void) {
     color.g = fog_state.g;
     color.b = fog_state.b;
     if (fog_state.enabled != 0) {
-        gxutil_set_fog(fog_state.start, fog_state.end, fog_state.type);
+        gxutil_set_fog(fog_state.type, fog_state.start, fog_state.end);
         copy = color;
         gxutil_set_fog_color(copy);
         gxutil_set_fog_enable(1);

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dol/lg.h"
 #include "rel/main_rel/light_api.h"
@@ -3958,7 +3959,6 @@ void profile_menu_init(void);
 void profile_menu_main(void);
 void profile_menu_exit(void);
 s16 profile_update_menu(void);
-extern s32 game_progress_is_car_owned(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
@@ -4624,7 +4624,6 @@ void profile_driver_exit(void) {
 #include "game/pad.h"
 #include "rel/profile/profile_state.h"
 extern s16 profile_bio_line_count[4];
-extern s32 game_progress_is_ending_movie_unlocked(u32);
 extern char *profile_motion_names[8];
 s16 profile_update_driver(void) {
     s16 idx;

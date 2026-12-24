@@ -80,16 +80,9 @@ void SndExecSystemCommand(void);
 #endif
 void SndReleaseVoice(u32 index);
 void SndKillVoice(u32 voiceIndex);
-extern f32 AXARTSine[];
-extern f32 AXARTSquare[];
-extern f32 AXARTSaw[];
-extern f32 AXARTReverseSaw[];
-extern f32 AXARTTriangle[];
-extern f32 AXARTNoise[];
 
 extern s32 SndCalcPitchBend(u8, u8, u8);
 extern s32 SndAllocVoice(u8);
-extern void AXARTInitSound(void *, void *, u32);
 extern f64 log10(f64);
 extern void AXSetVoiceAdpcmLoop(void *, u16 *);
 extern void AXSetVoiceAddr(void *, SndVoiceParams *);
@@ -98,17 +91,6 @@ extern void AXSetVoiceSrcType(void *, s32);
 #if VERSION == VERSION_PAL
 extern void AXSetVoiceLpf(void *, SndLpf *);
 #endif
-extern void AXARTInitArtPanning(void *);
-extern void AXARTInitArtPitch(void *);
-extern void AXARTInitArtVolume(void *);
-extern void AXARTInitArtAuxAVolume(void *);
-extern void AXARTInitArtAuxBVolume(void *);
-extern void AXARTInitArtVolumeEnv(void *);
-extern void AXARTInitArtPitchMod(void *);
-extern void AXARTInitArtVolumeMod(void *);
-extern void AXARTInitLfo(void *, f32 *, u32, f32);
-extern void AXARTAddArticulator(void *, void *);
-extern void AXARTAddSound(void *);
 extern void MIXAuxAPreFader(void *);
 extern void MIXAuxAPostFader(void *);
 extern void MIXAuxBPreFader(void *);
@@ -118,7 +100,6 @@ extern void AXSetVoiceState(void *, u16);
 extern void AXSetVoicePriority(void *, u32);
 extern void MIXReleaseChannel(void *);
 extern void AXFreeVoice(void *);
-extern void AXARTRemoveSound(void *);
 
 extern void SndUpdateMatchingVoices(u16, u32);
 extern void SndExecPartEvent(u32);
@@ -715,7 +696,7 @@ void SndKillVoice(u32 voiceIndex) {
         if (sndState->voice[voiceIndex].type == 3) {
             SndDetachTrackVoice(voiceIndex);
         } else {
-            AXARTRemoveSound(sndState->voice[voiceIndex].sound);
+            AXARTRemoveSound(&sndState->voice[voiceIndex].sound);
         }
         sndState->voice[voiceIndex].type = 0xFF;
         sndState->voice[voiceIndex].startCommand = 0;
@@ -743,11 +724,11 @@ void SndReleaseVoice(u32 index) {
         } else {
             value = sndState->voice[index].note->releaseRate;
             if (value != 0) {
-                sndState->voice[index].envRate = value << 16;
+                sndState->voice[index].envArt.delta = value << 16;
             } else {
-                sndState->voice[index].envRate = -960 << 16;
+                sndState->voice[index].envArt.delta = -960 << 16;
             }
-            sndState->voice[index].envTarget = -960 << 16;
+            sndState->voice[index].envArt.target = -960 << 16;
             sndState->voice[index].releaseCountOrStage = 2;
         }
         if (sndState->voice[index].prio >= 2 && !(sndState->voice[index].prio & 0x80)) {
@@ -973,7 +954,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
         wave = &local_wave;
     }
 
-    AXARTInitSound(sndState->voice[voice].sound, sndState->voice[voice].obj, 32000);
+    AXARTInitSound(&sndState->voice[voice].sound, sndState->voice[voice].obj, 32000);
     vol = SndCalcSlotVolume(layer, note, slotIndex, vel, &db, &level);
     if (wave->stereo == 1) {
         pan = 4;
@@ -1122,70 +1103,70 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
 #if VERSION == VERSION_PAL
     AXSetVoiceLpf(sndState->voice[voice].obj, &note->lpf);
 #endif
-    AXARTInitArtPanning(sndState->voice[voice].panArt);
-    AXARTInitArtPitch(sndState->voice[voice].pitchArt);
-    AXARTInitArtVolume(sndState->voice[voice].volArt);
-    AXARTInitArtAuxAVolume(sndState->voice[voice].auxAArt);
-    AXARTInitArtAuxBVolume(sndState->voice[voice].auxBArt);
-    AXARTInitArtVolumeEnv(sndState->voice[voice].envArt);
-    AXARTInitArtPitchMod(sndState->voice[voice].pitchModArt);
-    AXARTInitArtVolumeMod(sndState->voice[voice].volModArt);
+    AXARTInitArtPanning(&sndState->voice[voice].panArt);
+    AXARTInitArtPitch(&sndState->voice[voice].pitchArt);
+    AXARTInitArtVolume(&sndState->voice[voice].volArt);
+    AXARTInitArtAuxAVolume(&sndState->voice[voice].auxAArt);
+    AXARTInitArtAuxBVolume(&sndState->voice[voice].auxBArt);
+    AXARTInitArtVolumeEnv(&sndState->voice[voice].envArt);
+    AXARTInitArtPitchMod(&sndState->voice[voice].pitchModArt);
+    AXARTInitArtVolumeMod(&sndState->voice[voice].volModArt);
     if (note->pitchLfoWave == 0) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTSine, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTSine, 0x40, note->pitchLfoRate);
     } else if (note->pitchLfoWave == 1) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTSquare, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTSquare, 0x40, note->pitchLfoRate);
     } else if (note->pitchLfoWave == 2) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTSaw, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTSaw, 0x40, note->pitchLfoRate);
     } else if (note->pitchLfoWave == 3) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTReverseSaw, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTReverseSaw, 0x40, note->pitchLfoRate);
     } else if (note->pitchLfoWave == 4) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTTriangle, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTTriangle, 0x40, note->pitchLfoRate);
     } else if (note->pitchLfoWave == 5) {
-        AXARTInitLfo(sndState->voice[voice].pitchLfo, AXARTNoise, 0x40, note->pitchLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].pitchModArt.lfo, AXARTNoise, 0x40, note->pitchLfoRate);
     }
     if (note->volLfoWave == 0) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTSine, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTSine, 0x40, note->volLfoRate);
     } else if (note->volLfoWave == 1) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTSquare, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTSquare, 0x40, note->volLfoRate);
     } else if (note->volLfoWave == 2) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTSaw, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTSaw, 0x40, note->volLfoRate);
     } else if (note->volLfoWave == 3) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTReverseSaw, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTReverseSaw, 0x40, note->volLfoRate);
     } else if (note->volLfoWave == 4) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTTriangle, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTTriangle, 0x40, note->volLfoRate);
     } else if (note->volLfoWave == 5) {
-        AXARTInitLfo(sndState->voice[voice].volLfo, AXARTNoise, 0x40, note->volLfoRate);
+        AXARTInitLfo(&sndState->voice[voice].volModArt.lfo, AXARTNoise, 0x40, note->volLfoRate);
     }
     pitchModDepth = PitchModDepth(layer, note, slotIndex);
     pitchModDepth <<= 16;
-    sndState->voice[voice].pitchModDepth = pitchModDepth;
+    sndState->voice[voice].pitchModArt.cents = pitchModDepth;
     volModDepth = VolModDepth(layer, note, slotIndex);
-    sndState->voice[voice].volModDepth = volModDepth << 16;
+    sndState->voice[voice].volModArt.attenuation = volModDepth << 16;
     sndState->voice[voice].vol = vol;
-    sndState->voice[voice].attenuation = (vol - volModDepth) << 16;
-    sndState->voice[voice].pan = pan;
-    sndState->voice[voice].surroundPan = surroundPan;
-    sndState->voice[voice].pitch = pitch;
-    sndState->voice[voice].auxASend = SEND_LEVEL(auxASend);
-    sndState->voice[voice].auxBSend = SEND_LEVEL(auxBSend);
+    sndState->voice[voice].volArt.attenuation = (vol - volModDepth) << 16;
+    sndState->voice[voice].panArt.pan = pan;
+    sndState->voice[voice].panArt.span = surroundPan;
+    sndState->voice[voice].pitchArt.cents = pitch;
+    sndState->voice[voice].auxAArt.attenuation = SEND_LEVEL(auxASend);
+    sndState->voice[voice].auxBArt.attenuation = SEND_LEVEL(auxBSend);
     if (note->attackRate != 0) {
-        sndState->voice[voice].envRate = note->attackRate << 16;
-        sndState->voice[voice].envTarget = 0;
-        sndState->voice[voice].envLevel = -960 << 16;
+        sndState->voice[voice].envArt.delta = note->attackRate << 16;
+        sndState->voice[voice].envArt.target = 0;
+        sndState->voice[voice].envArt.attenuation = -960 << 16;
     } else {
-        sndState->voice[voice].envRate = 0;
-        sndState->voice[voice].envTarget = 0;
-        sndState->voice[voice].envLevel = 0;
+        sndState->voice[voice].envArt.delta = 0;
+        sndState->voice[voice].envArt.target = 0;
+        sndState->voice[voice].envArt.attenuation = 0;
     }
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].pitchArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].volArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].auxAArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].auxBArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].envArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].panArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].pitchModArt);
-    AXARTAddArticulator(sndState->voice[voice].sound, sndState->voice[voice].volModArt);
-    AXARTAddSound(sndState->voice[voice].sound);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].pitchArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].volArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].auxAArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].auxBArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].envArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].panArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].pitchModArt.art);
+    AXARTAddArticulator(&sndState->voice[voice].sound, &sndState->voice[voice].volModArt.art);
+    AXARTAddSound(&sndState->voice[voice].sound);
     if (fx & 1) {
         MIXAuxAPreFader(sndState->voice[voice].obj);
     } else {
@@ -1216,7 +1197,7 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
                 vol = right;
                 pan = 0x7C;
             }
-            AXARTInitSound(sndState->voice[voice2].sound, sndState->voice[voice2].obj, 32000);
+            AXARTInitSound(&sndState->voice[voice2].sound, sndState->voice[voice2].obj, 32000);
             if ((wave->format & 3) == 0) {
                 params2.format = 10;
             } else if ((wave->format & 3) == 1) {
@@ -1256,68 +1237,68 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
             params2.end_lo = loop_end;
             params2.cur_hi = start >> 16;
             params2.cur_lo = start;
-            AXARTInitArtPanning(sndState->voice[voice2].panArt);
-            AXARTInitArtPitch(sndState->voice[voice2].pitchArt);
-            AXARTInitArtVolume(sndState->voice[voice2].volArt);
-            AXARTInitArtAuxAVolume(sndState->voice[voice2].auxAArt);
-            AXARTInitArtAuxBVolume(sndState->voice[voice2].auxBArt);
-            AXARTInitArtVolumeEnv(sndState->voice[voice2].envArt);
-            AXARTInitArtPitchMod(sndState->voice[voice2].pitchModArt);
-            AXARTInitArtVolumeMod(sndState->voice[voice2].volModArt);
+            AXARTInitArtPanning(&sndState->voice[voice2].panArt);
+            AXARTInitArtPitch(&sndState->voice[voice2].pitchArt);
+            AXARTInitArtVolume(&sndState->voice[voice2].volArt);
+            AXARTInitArtAuxAVolume(&sndState->voice[voice2].auxAArt);
+            AXARTInitArtAuxBVolume(&sndState->voice[voice2].auxBArt);
+            AXARTInitArtVolumeEnv(&sndState->voice[voice2].envArt);
+            AXARTInitArtPitchMod(&sndState->voice[voice2].pitchModArt);
+            AXARTInitArtVolumeMod(&sndState->voice[voice2].volModArt);
             if (note->pitchLfoWave == 0) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTSine, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTSine, 0x40, note->pitchLfoRate);
             } else if (note->pitchLfoWave == 1) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTSquare, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTSquare, 0x40, note->pitchLfoRate);
             } else if (note->pitchLfoWave == 2) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTSaw, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTSaw, 0x40, note->pitchLfoRate);
             } else if (note->pitchLfoWave == 3) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTReverseSaw, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTReverseSaw, 0x40, note->pitchLfoRate);
             } else if (note->pitchLfoWave == 4) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTTriangle, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTTriangle, 0x40, note->pitchLfoRate);
             } else if (note->pitchLfoWave == 5) {
-                AXARTInitLfo(sndState->voice[voice2].pitchLfo, AXARTNoise, 0x40, note->pitchLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].pitchModArt.lfo, AXARTNoise, 0x40, note->pitchLfoRate);
             }
             if (note->volLfoWave == 0) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTSine, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTSine, 0x40, note->volLfoRate);
             } else if (note->volLfoWave == 1) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTSquare, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTSquare, 0x40, note->volLfoRate);
             } else if (note->volLfoWave == 2) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTSaw, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTSaw, 0x40, note->volLfoRate);
             } else if (note->volLfoWave == 3) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTReverseSaw, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTReverseSaw, 0x40, note->volLfoRate);
             } else if (note->volLfoWave == 4) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTTriangle, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTTriangle, 0x40, note->volLfoRate);
             } else if (note->volLfoWave == 5) {
-                AXARTInitLfo(sndState->voice[voice2].volLfo, AXARTNoise, 0x40, note->volLfoRate);
+                AXARTInitLfo(&sndState->voice[voice2].volModArt.lfo, AXARTNoise, 0x40, note->volLfoRate);
             }
-            sndState->voice[voice2].pitchModDepth = pitchModDepth;
-            sndState->voice[voice2].volModDepth = volModDepth << 16;
+            sndState->voice[voice2].pitchModArt.cents = pitchModDepth;
+            sndState->voice[voice2].volModArt.attenuation = volModDepth << 16;
             sndState->voice[voice2].vol = vol;
-            sndState->voice[voice2].attenuation = (vol - volModDepth) << 16;
-            sndState->voice[voice2].attenuation = vol << 16;
-            sndState->voice[voice2].pan = pan;
-            sndState->voice[voice2].surroundPan = surroundPan;
-            sndState->voice[voice2].pitch = pitch;
-            sndState->voice[voice2].auxASend = SEND_LEVEL(auxASend);
-            sndState->voice[voice2].auxBSend = SEND_LEVEL(auxBSend);
+            sndState->voice[voice2].volArt.attenuation = (vol - volModDepth) << 16;
+            sndState->voice[voice2].volArt.attenuation = vol << 16;
+            sndState->voice[voice2].panArt.pan = pan;
+            sndState->voice[voice2].panArt.span = surroundPan;
+            sndState->voice[voice2].pitchArt.cents = pitch;
+            sndState->voice[voice2].auxAArt.attenuation = SEND_LEVEL(auxASend);
+            sndState->voice[voice2].auxBArt.attenuation = SEND_LEVEL(auxBSend);
             if (note->attackRate != 0) {
-                sndState->voice[voice2].envRate = note->attackRate << 16;
-                sndState->voice[voice2].envTarget = 0;
-                sndState->voice[voice2].envLevel = -960 << 16;
+                sndState->voice[voice2].envArt.delta = note->attackRate << 16;
+                sndState->voice[voice2].envArt.target = 0;
+                sndState->voice[voice2].envArt.attenuation = -960 << 16;
             } else {
-                sndState->voice[voice2].envRate = 0;
-                sndState->voice[voice2].envTarget = 0;
-                sndState->voice[voice2].envLevel = 0;
+                sndState->voice[voice2].envArt.delta = 0;
+                sndState->voice[voice2].envArt.target = 0;
+                sndState->voice[voice2].envArt.attenuation = 0;
             }
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].pitchArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].volArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].auxAArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].auxBArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].envArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].panArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].pitchModArt);
-            AXARTAddArticulator(sndState->voice[voice2].sound, sndState->voice[voice2].volModArt);
-            AXARTAddSound(sndState->voice[voice2].sound);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].pitchArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].volArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].auxAArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].auxBArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].envArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].panArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].pitchModArt.art);
+            AXARTAddArticulator(&sndState->voice[voice2].sound, &sndState->voice[voice2].volModArt.art);
+            AXARTAddSound(&sndState->voice[voice2].sound);
             if (fx & 1) {
                 MIXAuxAPreFader(sndState->voice[voice2].obj);
             } else {
@@ -1746,7 +1727,7 @@ void SndUpdateVoiceVolume(u32 voiceIndex) {
             result = right;
         }
     }
-    sndState->voice[voiceIndex].attenuation = (result - (sndState->voice[voiceIndex].volModDepth >> 16)) << 16;
+    sndState->voice[voiceIndex].volArt.attenuation = (result - (sndState->voice[voiceIndex].volModArt.attenuation >> 16)) << 16;
     sndState->voice[voiceIndex].vol = result;
 }
 
@@ -1780,10 +1761,10 @@ void SndUpdateVoicePan(u32 voiceIndex) {
         } else {
             result = right;
         }
-        sndState->voice[voiceIndex].attenuation = (result - (sndState->voice[voiceIndex].volModDepth >> 16)) << 16;
+        sndState->voice[voiceIndex].volArt.attenuation = (result - (sndState->voice[voiceIndex].volModArt.attenuation >> 16)) << 16;
         sndState->voice[voiceIndex].vol = result;
     } else {
-        sndState->voice[voiceIndex].pan = pan;
+        sndState->voice[voiceIndex].panArt.pan = pan;
     }
 }
 
@@ -1794,7 +1775,7 @@ void SndUpdateVoiceSurroundPan(u32 voiceIndex) {
     u8 slot = sndState->voice[voiceIndex].slot;
     u8 v = note->surroundPan & 0x80 ? sndState->slot[slot].surroundPan : note->surroundPan;
 
-    sndState->voice[voiceIndex].surroundPan = snd_pan_curve[v];
+    sndState->voice[voiceIndex].panArt.span = snd_pan_curve[v];
 }
 
 #endif
@@ -1820,8 +1801,8 @@ void SndUpdateVoiceSends(s32 voiceIndex) {
         LEVEL(auxA, info->auxA);
         LEVEL(auxB, info->auxB);
     }
-    sndState->voice[voiceIndex].auxASend = SEND_LEVEL(auxA);
-    sndState->voice[voiceIndex].auxBSend = SEND_LEVEL(auxB);
+    sndState->voice[voiceIndex].auxAArt.attenuation = SEND_LEVEL(auxA);
+    sndState->voice[voiceIndex].auxBArt.attenuation = SEND_LEVEL(auxB);
 }
 
 void SndUpdateVoicePitch(u32 voice) {
@@ -1837,7 +1818,7 @@ void SndUpdateVoicePitch(u32 voice) {
     }
     layer = sndState->voice[voice].layer;
     note = sndState->voice[voice].note;
-    sndState->voice[voice].pitch = Pitch(slot, program, sndState->voice[voice].startCommand >> 16, layer, &sndState->voice[voice].rnd, note) << 16;
+    sndState->voice[voice].pitchArt.cents = Pitch(slot, program, sndState->voice[voice].startCommand >> 16, layer, &sndState->voice[voice].rnd, note) << 16;
 }
 
 void SndUpdateVoiceModDepth(s32 id, u8 mode) {
@@ -1857,8 +1838,8 @@ void SndUpdateVoiceModDepth(s32 id, u8 mode) {
     if (mode != 1) {
         return;
     }
-    sndState->voice[id].pitchModDepth = PitchModDepth(layer, note, sndState->voice[id].slot) << 16;
+    sndState->voice[id].pitchModArt.cents = PitchModDepth(layer, note, sndState->voice[id].slot) << 16;
     t = VolModDepth(layer, note, sndState->voice[id].slot);
-    sndState->voice[id].volModDepth = t << 16;
-    sndState->voice[id].attenuation = (sndState->voice[id].vol - t) << 16;
+    sndState->voice[id].volModArt.attenuation = t << 16;
+    sndState->voice[id].volArt.attenuation = (sndState->voice[id].vol - t) << 16;
 }

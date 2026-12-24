@@ -1,3 +1,4 @@
+#include "rel/main_rel/phys_api.h"
 #include "game/mtx34.h"
 #include "dol/mtx.h"
 #include "dol/mathutil_angle.h"
@@ -350,23 +351,7 @@ void bg_cas_start_coin_spawner(int *value) {
 extern u32 game_rand_seed;
 
 
-extern s16 phys_get_obj_count(s16);
-extern PhysObj *phys_get_obj(s16 type, s16 index);
-extern s32 phys_has_obj_flags(PhysObj *, u64);
-extern void phys_set_obj_flags(PhysObj *, u64);
-extern void phys_clear_obj_flags(PhysObj *, u64);
-extern s16 phys_count_remaining_objs(s16);
-extern void phys_bounce_obj(PhysObj *, Vec3 *, f32);
 /* retail evaluates the float argument before the object at both call sites */
-#ifdef __MWERKS__
-extern void phys_set_obj_alpha(f32, PhysObj *);
-#else
-extern void phys_set_obj_alpha(void *base, f32 value);
-#define phys_set_obj_alpha(value, obj) (phys_set_obj_alpha)((obj), (value))
-#endif
-extern void phys_set_obj_pos(PhysObj *base, Vec3 *value);
-extern void phys_set_obj_ang_vel(PhysObj *base, Vec3 *value);
-extern void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {

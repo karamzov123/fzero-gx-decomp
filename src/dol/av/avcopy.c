@@ -83,7 +83,7 @@ void av_copy_memcpy_lc(u8 *dst, u8 *src, u32 nBytes) {
     LCQueueWait(0);
 }
 
-void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size) {
+void *av_copy_memset_lc(void *dest, s32 fill_byte, u32 size) {
     u32 i;
     u32 blocks;
     u32 tail;
@@ -104,7 +104,7 @@ void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size) {
         for (i = 0; i < blocks; i++) {
             LCQueueWait(0xE);
             LCStoreBlocks(dest, av_copy_lc_buffer, 0x20);
-            dest += 0x400;
+            dest = (u8 *)dest + 0x400;
         }
     }
     if (chunks != 0) {
@@ -113,7 +113,7 @@ void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size) {
         }
         LCQueueWait(0xE);
         LCStoreBlocks(dest, av_copy_lc_buffer, chunks);
-        dest += chunks << 5;
+        dest = (u8 *)dest + (chunks << 5);
     }
     if (tail != 0) {
         memset(dest, fill_byte & 0xFF, tail);

@@ -14,7 +14,7 @@
 /* dol/av/avcopy.c */
 void av_copy_init(void);
 void av_copy_memcpy_lc(u8 *dst, u8 *src, u32 nBytes);
-void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size);
+void *av_copy_memset_lc(void *dest, s32 fill_byte, u32 size);
 void av_copy_memcpy_words(u8 *dst, u8 *src, s32 len);
 /* dol/av/avdisp.c */
 void av_disp_init(void);
@@ -36,16 +36,17 @@ s32 av_frame_wait_draw_done(void);
 void av_frame_show_buffer(void);
 void av_frame_set_buffer_hold(s32 value);
 u32 av_frame_get_fifo_used(void);
-void av_frame_set_retrace_interval(u32 interval);
+void av_frame_set_retrace_interval(s32 interval);
 u16 av_frame_set_draw_sync(void);
 /* dol/av/avload.c */
 void av_load_free_model_archive(AvModelArchive *archive);
 AvModel *av_load_find_model(AvModelArchive *archive, const char *name);
 /* dol/av/avmaterial.c */
-void av_material_set_tex_mtx(u32 index, void *matrix);
+void av_material_set_tex_mtx(s32 index, void *matrix);
 void av_material_set_blend_override(s32 source, s32 dest);
 void av_material_reset_blend_override(void);
 AvMaterialCallback av_material_set_callback(AvMaterialCallback callback);
+AvDrawCallback av_disp_set_draw_callback(AvDrawCallback callback);
 void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a);
 void av_material_set_mul_color_u8(GXStateColor *color);
 void av_material_set_add_color(f32 r, f32 g, f32 b, f32 a);
@@ -92,7 +93,7 @@ void disc_error_set_skip_callback(s32 (*callback)(void));
 int disc_error_is_in_poll_callback(void);
 /* dol/av/gxutil.c */
 void gxutil_init(void);
-void gxutil_set_fog(f32 start, f32 end, s32 type);
+void gxutil_set_fog(s32 type, f32 start, f32 end);
 void gxutil_set_fog_color(GXStateColor color);
 void gxutil_set_material_fog_enable(s32 enable);
 void gxutil_set_perspective(f32 fovy, f32 aspect, f32 near_z, f32 far_z);

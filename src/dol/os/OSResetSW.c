@@ -94,6 +94,6 @@ BOOL OSGetResetButtonState(void) {
     return state;
 }
 
-u32 OSGetResetSwitchState(void) {
+s32 OSGetResetSwitchState(void) {
     return OSGetResetButtonState();
 }

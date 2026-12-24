@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* dol/adx/svm.c */
-unsigned int SVM_TestAndSet(int *value);
+s32 SVM_TestAndSet(int *value);
 void SVM_Finish(void);
 void SVM_Init(void);
 int SVM_ExecSvrMwIdle(void);

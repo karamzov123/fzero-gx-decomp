@@ -1,3 +1,5 @@
+#include "rel/main_rel/car_api.h"
+#include "dol/av.h"
 #include "rel/main_rel/bg_san_api.h"
 #include "rel/main_rel/bg_san_b_api.h"
 #include "rel/main_rel/bg_san_d_api.h"
@@ -39,8 +41,6 @@
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
-extern s32 mathutil_str_equal(const char *a, const char *b);
-extern s32 mathutil_strn_equal(const char *a, const char *b, s32 n);
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"
@@ -114,9 +114,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
-extern s32 av_frame_wait_draw_done(void);
 extern void av_load_free_texture_list(void *textures);
-extern void av_load_free_model_archive(void *archive);
 extern void background_draw_joint_model_func(AvModel *model, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
@@ -129,10 +127,8 @@ extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_free_model_files(void);
 extern u32 av_disp_calc_tex_size(void *list);
-extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
-extern s8 car_get_count(void);
 extern void background_start_object_motion(CourseObjectSkeleton *, s32);
 extern u32 coli_find_nearest_sect(void *, void *);
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
@@ -144,17 +140,9 @@ extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
 extern void objput_draw_model_geometry(void *value);
-extern void av_disp_setup_first_material(void *);
-extern void av_material_load_sphere_map_mtxs(void);
-extern void av_disp_draw_model_geometry(void *);
-extern u32 car_get_lap(u32 index);
-extern CarBody *car_get_body(int index);
 extern void *car_get_progress(s32 index);
-extern u32 car_get_flags(int index);
 #include "mathutil_data.h"
-extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
 extern void objput_draw_model_culled_mtxA(AvModel *);
-extern void av_disp_draw_model(AvModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
 extern LightPair light_scene_pair_00_null;
@@ -1457,7 +1445,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         view = current_background.view;
         if (list && list->skeleton) {
             car = current_background.car;
-            if (car >= 0 && car < car_get_count() && view < 4) {
+            if (car >= 0 && car < (s8)car_get_count() && view < 4) {
                 obj->flags &= ~0x800000;
                 background_start_object_motion(list, 1);
                 if (background_update_playing_motion(list)) {
@@ -1477,7 +1465,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
             car2 = current_background.car;
             if ((obj->flags & 0xE0) && !(obj->flags & current_background.lap_mask)) {
                 obj->flags &= ~0x800000;
-            } else if (car2 >= 0 && car2 < car_get_count() && view < 4) {
+            } else if (car2 >= 0 && car2 < (s8)car_get_count() && view < 4) {
                 cur = &anim->frame[view];
                 if (*cur == -1) {
                     car_get_pos(car2, loc);
@@ -1613,7 +1601,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     CourseModelSet *lod_table;
     CourseObjectSkeleton *object_skeleton, *creature_skeleton;
     SkeletonJoint * center_joint;
-    void **light_table;
+    AvMaterialCallback *light_table;
     u8 *color;
     Vec3 creature_pos;
     Vec3 creature_prev_pos;
@@ -1627,7 +1615,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
     GXColor zero_add_color;
     GXColor zero_add_color_after;
     s32 model_sets_swapped;
-    void **light;
+    AvMaterialCallback *light;
 
     previous = 0;
     texture_active = 0;
@@ -1782,7 +1770,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         if ((objects->flags & 0xE000000) != 0) {
             for (slot_index = 0, light = light_table; slot_index < 3; slot_index++, light++) {
                 if (*light != 0 && ((PPC_RLWNM(objects->flags, (32 - (slot_index + 25)) & 31, 31, 31))) != 0) {
-                    objput_set_material_callback((uintptr_t)*light);
+                    objput_set_material_callback(*light);
                     light_active = 1;
                 }
             }
@@ -1937,7 +1925,7 @@ void background_setup_view(void) {
         }
     }
     bits = 0x80;
-    if (target >= 0 && target < car_get_count()) {
+    if (target >= 0 && target < (s8)car_get_count()) {
         t = ((s32)car_get_lap(target)) + 1;
         if (t <= 1) {
             bits = 0x20;
@@ -2517,7 +2505,7 @@ void background_init_start_grid(void) {
     value = 0.0f;
     current_background.start_board_active = 1;
     if (mode_current == MD_STORY) {
-        current_background.grid_car_count = car_get_count();
+        current_background.grid_car_count = (s8)car_get_count();
     } else {
         current_background.grid_car_count = 0x1e;
     }
@@ -2530,7 +2518,7 @@ void background_init_start_grid(void) {
         } else {
             count = 0;
         }
-        coli_calc_road_frames(count, 1.0f, 0);
+        coli_calc_road_frames(1.0f, count, 0);
         value = result->probes[0].road_flat_width;
     }
 

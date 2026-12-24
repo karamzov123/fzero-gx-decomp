@@ -29,7 +29,8 @@ void timer_slot_start(u32 timer_index) {
  * Ball, the engine's earlier game (camthesaxman/smb-decomp, src/perf.c, perf_stop_timer, whose matching source has to
  * declare the parameter the same way). Reading it through a cast of its address, `*(u32 *)&timer_index`, gives the same
  * bytes; plain `*&timer_index`, a pointer local, an old-style definition and a struct, union or enum parameter do not,
- * and neither does any optimization level (375 forms, 2026-12-24). Nothing shows which form the original had. */
+ * and neither does any optimization level (375 forms, 2026-12-24) or its address taken in compiled-out code (39 forms).
+ * Nothing shows which form the original had. */
 u32 timer_slot_elapsed_us(volatile s32 timer_index) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - timer_slot_ticks[timer_index]) * 8) / (OS_TIMER_CLOCK / 125000);

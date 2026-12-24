@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/alloc_api.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/os_address.h"
@@ -28,7 +29,6 @@ typedef struct Allocated {
     void (*init)(void);
 } Allocated;
 
-extern int disc_read_sync(DVDFileInfo*, void*, u32, u32);
 void window_load_rel(void* path, FaceWindowModule* output);
 
 void window_load(void) {
@@ -63,7 +63,7 @@ void window_load_rel(void* path, FaceWindowModule* output) {
         OSReport("Caution : Debug Window can't use. (Arena problem)\n");
         return;
     }
-    if (disc_read_sync(&local, output->data, size, 0) != 0) {
+    if (disc_read_sync(&local, output->data, (u32)size, 0) != 0) {
         object = output->data;
         size = 0x20;
         if (object->bss_size != 0) {

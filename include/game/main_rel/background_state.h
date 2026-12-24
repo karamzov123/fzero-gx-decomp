@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_BACKGROUND_STATE_H
 #define GAME_MAIN_REL_BACKGROUND_STATE_H
 
+#include "dol/av_callback.h"
 #include "types.h"
 #include "game/mtx34.h"
 
@@ -28,7 +29,7 @@ typedef struct BackgroundState {
     u8 pad_A[0x2];
     u32 frames[4];
     f32 frames_f32[4];
-    void *material_callbacks[3];
+    AvMaterialCallback material_callbacks[3];
     void *view_hook;
     void *work; /* the course's own memory, see game/main_rel/course_work.h */
     u32 rand_seed;

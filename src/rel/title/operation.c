@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "rel/main_rel/sprite_api.h"
 #include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
@@ -116,7 +117,6 @@ extern int game_run_frame(void);
 extern void game_request_immediate_exit(void);
 extern u32 game_get_race_heap(void);
 extern void game_set_pause_flag(u32);
-extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
 extern u32 replay_read_bits(void *, u32 *, s32);
 #if VERSION == VERSION_JPN
 #else

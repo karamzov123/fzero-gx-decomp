@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/mathutil_angle.h"
@@ -190,17 +191,8 @@ void decode_octal_escapes(const u8 *src, u8 *dst);
 void font_save_state(void);
 void font_restore_state(void);
 u32 font_set_anchor(u32 value);
-void sprite_setup_gx(void);
-void sprite_begin_draw(void);
-void sprite_set_projection(s32 perspective);
-void sprite_end_draw(void);
 s32 sprite_draw_now(FontDrawPacket *packet);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-f32 sprite_to_viewport_x(f32 value);
-f32 sprite_to_viewport_y(f32 value);
-f32 sprite_to_viewport_width(f32 value);
-f32 sprite_to_viewport_height(f32 value);
-void sprite_draw_frame(FontColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 
 /* TU A .bss (tentative definitions: MWCC places them in first-access order) */
 s32 font_furigana_markup = 0;

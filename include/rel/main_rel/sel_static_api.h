@@ -30,7 +30,7 @@ s32 sels_is_time_over(void);
 s32 sels_get_time_left(void);
 void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course);
 void sels_update_mini_stage(void);
-void sels_update_course_music(u16 course);
+void sels_update_course_music(s16 course);
 void sels_clear_player_state(PlayerWait *wait);
 void sels_clear_car_models(Car *entries);
 void sels_free_custom_car_models(MachineParts *models);

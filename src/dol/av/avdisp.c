@@ -51,12 +51,6 @@ typedef struct AvSkinList {
 
 typedef struct AvTextureList AvTextureList;
 
-typedef struct AvDrawCall {
-    u32 unused_word;
-    AvMaterial *material;
-    AvTexture *textures;
-    u32 unused_tail[11];
-} AvDrawCall;
 
 /* GXCullMode values. */
 typedef enum AvCullMode {
@@ -66,7 +60,6 @@ typedef enum AvCullMode {
     AV_CULL_ALL
 } AvCullMode;
 
-typedef s32 (*AvDrawCallback)(AvDrawCall *call);
 
 char *av_disp_str_invalid_model = "Invalid Model";
 

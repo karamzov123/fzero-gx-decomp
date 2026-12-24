@@ -32,7 +32,7 @@ void camera_set_first_view_car(s16 value);
 u32 camera_get_current_view_flags(void);
 u32 camera_get_view_flags(u32 index);
 void camera_set_view_cut(u8 index);
-u32 camera_is_view_driving(u8 index);
+s32 camera_is_view_driving(u8 index);
 u32 camera_is_fix_mode(void);
 s32 camera_is_live_course_shot(void);
 s32 camera_is_live_stage_shot(void);

@@ -58,7 +58,6 @@ typedef struct {
     f32 m[3][4];
 } LiveCamMtx;
 
-extern void sound_bgm_play(AdxtStopHandle *, u32);
 extern void live_camera_init_course_shot(LiveCamCourseState *);
 extern void car_get_pos(int, Vec3 *);
 /* returns a status in r3 (effect_update_car_break_ptcl tests it; stcoli.c callers store it) */

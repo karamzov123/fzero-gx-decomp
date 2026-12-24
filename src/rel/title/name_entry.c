@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/game_b_api.h"
@@ -34,7 +35,6 @@
 #include "game/language.h"
 
 
-extern void *av_copy_memset_lc(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
    (Shift JIS, two bytes per letter). The Japanese pages come first, then the English pages. */

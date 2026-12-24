@@ -122,8 +122,8 @@ u32 get_line_sample_point(ColiState *state,u32 sample_index,Vec3 *out_pos,Vec3 *
  f32 pos,sign,width,half;
  f32 (*m)[4]=(void*)LC_BASE;
  u32 sect;
- sect=coli_find_sect_at_distance(&sect_ratio,0,sample_index*enemy_ctrl_line_step);
- coli_calc_road_frames(sect, sect_ratio, 0);
+ sect=coli_find_sect_at_distance(&sect_ratio, sample_index*enemy_ctrl_line_step, 0);
+ coli_calc_road_frames(sect_ratio, sect, 0);
  record_count=state->branch_record_count;
  if(record_count==1) probe_index=0;
  else probe_index=get_line_current_line%(record_count-1)+1;

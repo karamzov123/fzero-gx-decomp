@@ -84,6 +84,7 @@ def undeclare(t, name):
         if x != t: return x
 
 
+ALL_HEADERS = '\n'.join(re.sub(r'#ifdef __MWERKS__.*?#else', '', open(f, errors='replace').read(), flags=re.S) for f in sorted(pathlib.Path('include').rglob('*.h')))
 EMPTY_PAIR = re.compile(r'(?m)^#if(?:def __MWERKS__|ndef __MWERKS__|n?def __GNUC__)[^\n]*\n(?:#else[^\n]*\n)?#endif[^\n]*\n')
 
 
@@ -98,10 +99,65 @@ def mwcc(path, t):
     return r.stdout + r.stderr
 
 
+SCALAR = {'int': 's32', 'long': 's32', 'signed long': 's32', 'unsigned long': 'u32', 'unsigned int': 'u32', 'short': 's16', 'char': 's8', 'BOOL': 's32',
+          'unsigned short': 'u16', 'unsigned char': 'u8', **{x: x for x in ('s8', 'u8', 's16', 'u16', 's32', 'u32', 'f32', 'f64')}, 'float': 'f32', 'double': 'f64'}
+
+
+def signature(t, name):
+    """(return type, parameter types) of the first prototype of name; None for what is not a scalar"""
+    m = re.search(r'(?m)^[ \t]*(?:extern )?((?:const |struct |unsigned |signed )*\w[\w ]*?)([ *]+)' + name + r'\(([^;{}]*)\);', strip(t))
+    if not m: return None
+    def kind(s):
+        s = re.sub(r'\bconst\b', '', s).strip()
+        if '*' in s or '[' in s or '(' in s: return None
+        return SCALAR.get(s) or SCALAR.get(' '.join(s.split()[:-1]))
+    return kind(m[1] + ('*' if '*' in m[2] else '')), [kind(x) for x in m[3].split(',')]
+
+
+def cast_calls(t, name, old, new, ret, args):
+    """calls of name with the conversions that its old prototype implied written as casts"""
+    out, p = '', 0
+    for m in re.finditer(r'\b' + name + r'\(', t):
+        if m.start() < p or re.search(r'(?m)^(?:extern )?[\w *]*$', t[t.rfind('\n', 0, m.start()) + 1:m.start()]) and t[t.rfind('\n', 0, m.start()) + 1] not in ' \t': continue
+        e, d, parts, s = m.end(), 0, [], m.end()
+        while d or t[e] != ')':
+            if t[e] in '([{': d += 1
+            elif t[e] in ')]}': d -= 1
+            elif t[e] == ',' and not d: parts.append(t[s:e]); s = e + 1
+            e += 1
+        parts.append(t[s:e])
+        if args and len(parts) == len(old[1]) == len(new[1]):
+            for i, (a, b) in enumerate(zip(old[1], new[1])):
+                v = parts[i].strip()
+                if a and b and a != b and (args is True or i in args) and not (re.fullmatch(r'\d+|0[xX][0-9a-fA-F]+', v) and b[0] != 'f'):
+                    parts[i] = parts[i].replace(v, f'({a})' + (v if re.fullmatch(r'[\w.>\[\]-]+|\([^()]*\)', v) else f'({v})'))
+        r = f'({old[0]})' if ret and old[0] and new[0] and old[0] != new[0] else ''
+        out += t[p:m.start()] + r + t[m.start():m.end()] + ','.join(parts) + ')'; p = e + 1
+    return out + t[p:]
+
+
+def with_casts(first, x, before, own_text):
+    """x with casts in place of the prototypes it lost, if some mix of them gives the same objects"""
+    lost = [n for n in dict.fromkeys(re.findall(r'(?m)^[ \t]*(?:extern )?(?:const |struct |unsigned |signed )*\w[\w ]*[ *]+(\w+)\([^;{}]*\);', strip(before)))
+            if not re.search(PROTO.replace('NAME', n), x)]
+    todo = [(n, a, b) for n in lost for a in [signature(before, n)] for b in [signature(own_text, n)] if a and b and a != b]
+    score = lambda r: 999 if 'compile' in r else 0 if r == 'SAME' else 1 + r.count(',')
+    best = score(first.try_(x))
+    for n, a, b in todo:
+        z, differ = x, [i for i, (u, v) in enumerate(zip(a[1], b[1])) if u and v and u != v]
+        for ret, args in ((1, ()), *((0, (i,)) for i in differ), (0, True), (1, True)):  # the fewest casts first
+            y = cast_calls(x, n, a, b, ret, args)
+            if y == x: continue
+            s = score(first.try_(y))
+            if not s: return y
+            if s < best: z, best = y, s
+        x = z
+
+
 def one(a):
     p, names, own = a
     from lab import Lab
-    try: L = Lab(p, R, True)
+    try: L, first = Lab(p, R, True), Lab(p, R[:1], True)
     except Exception as e: return p, len(names), 0, 'baseline ' + repr(e)[:80]
     cur = L.text; left = set(names); why = []
 
@@ -119,7 +175,7 @@ def one(a):
             if y is None: return es[0]
             x = y
         else: return 'too many conflicts'
-        r = L.try_(x)
+        r = first.try_(x)
         for _ in range(12):  # MWCC sees prototypes the host does not (long is not int; the __MWERKS__ side of a pair)
             if 'does not compile' not in r: break
             m = re.search(r"identifier '(\w+)\(", mwcc(p, x).replace('\n#   ', ''))
@@ -127,16 +183,21 @@ def one(a):
             if not y or y == x: break
             x = EMPTY_PAIR.sub('', y); e = errors(p, x)
             if e: return f'without the private {m[1]}: {e[0]}'
-            r = L.try_(x)
+            r = first.try_(x)
         else: return 'too many conflicts'
+        if r != 'SAME' and 'compile' not in r:
+            y = with_casts(first, x, L.text, ALL_HEADERS)
+            if y: x, r = y, 'SAME'
+        if r == 'SAME': r = L.try_(x)
         if r != 'SAME': return 'object: ' + r[:60] + ' ' + ' '.join(l.strip('# ') for l in mwcc(p, x).split('\n')[4:8])[:160]
-        cur = x; left.difference_update(g)
+        cur = x; left.difference_update(g); open(p, 'w').write(cur)
 
     def grow(g):
         g = [n for n in g if n in left and re.search(PROTO.replace('NAME', n), cur)]
         if not g: return
         e = take(g)
-        if e and len(g) > 1: h = len(g) // 2; grow(g[:h]); grow(g[h:])
+        if e and e.startswith('object'): why.extend(f'{n}: {e}' for n in g)  # including the header is what changes the object, not the choice of functions
+        elif e and len(g) > 1: h = len(g) // 2; grow(g[:h]); grow(g[h:])
         elif e: why.append(f'{g[0]}: {e}')
     groups = collections.defaultdict(list)  # one header at a time: including it settles all of its functions
     for n in names: groups[own[n]].append(n)

@@ -1076,7 +1076,7 @@ s32 game_progress_is_diamond_cup_new(void) {
 void game_progress_clear_diamond_cup_new(void) {
     game_progress_extra->diamond_cup_flags &= ~2;
 }
-u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
+s32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
     if (for_grand_prix == 1) {
         u32 flags = game_progress.courses_owned;
         s16 i;
@@ -1107,7 +1107,7 @@ void game_progress_set_cup_won(u8 class_id, u8 cup) {
 s32 game_progress_is_cup_won(u8 class_id, u8 cup) {
     return game_progress_extra->cups_won[class_id] & (1 << cup);
 }
-u32 game_progress_is_ending_movie_unlocked(u32 car) {
+s32 game_progress_is_ending_movie_unlocked(u32 car) {
 #if VERSION == VERSION_JPN
     return game_progress_is_ending_movie_unlocked_raw((s16)car);
 #else

@@ -15,7 +15,7 @@ void spline_quat_exp(Quat *out, Quat *in);
 void spline_quat_slerp(Quat *out, Quat *a, Quat *b, f32 t);
 void spline_quat_nlerp(Quat *dst, Quat *a, Quat *b, f32 t);
 
-f32 spline_eval(s32 count, f32 *times, f32 *points, f32 *coefs, f32 value) {
+f32 spline_eval(f32 value, s32 count, f32 *times, f32 *points, f32 *coefs) {
     s32 lo;
     s32 hi;
     s32 mid;

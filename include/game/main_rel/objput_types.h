@@ -1,6 +1,7 @@
 #ifndef GAME_MAIN_REL_OBJPUT_TYPES_H
 #define GAME_MAIN_REL_OBJPUT_TYPES_H
 
+#include "dol/av_callback.h"
 #include "types.h"
 #include "dolphin/gx/GXStruct.h"
 
@@ -25,8 +26,8 @@ typedef struct {
     GXColor fogColor;
     f32 fogStart;
     f32 fogEnd;
-    uintptr_t materialCallback;
-    uintptr_t drawCallback;
+    AvMaterialCallback materialCallback;
+    AvDrawCallback drawCallback;
 } ObjPutState;
 
 #endif

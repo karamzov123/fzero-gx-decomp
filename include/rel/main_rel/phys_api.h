@@ -26,7 +26,7 @@ f32 phys_get_obj_kinetic_friction(PhysObj *base);
 u32 phys_get_obj_hit_car_mask(PhysObj *base);
 f32 phys_get_obj_radius(PhysObj *base);
 f32 phys_get_obj_air_drag(PhysObj *base);
-void phys_set_obj_alpha(PhysObj *base, f32 value);
+void phys_set_obj_alpha(f32 value, PhysObj *base);
 void phys_set_obj_vel(PhysObj *object, Vec3 *source);
 void phys_set_obj_rot(PhysObj *base, const void *value);
 void phys_set_obj_scale(PhysObj *base, void *value);

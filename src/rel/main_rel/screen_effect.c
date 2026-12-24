@@ -161,7 +161,7 @@ extern void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 
 extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
 extern void gx_cache_set_ind_tex_order(s32 stage, s32 coord, s32 map);
 extern void gx_cache_set_ind_tex_coord_scale(s32 index, s32 s, s32 t);
-extern void gx_cache_set_ind_tex_mtx(int index, void *offset, s8 value);
+extern void gx_cache_set_ind_tex_mtx(s32 id, const void *offset, s8 exponent);
 extern void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
 extern void screen_effect_capture_image(ScreenEffect *, u32);
 extern void screen_effect_draw_sphere_cull_front(void);

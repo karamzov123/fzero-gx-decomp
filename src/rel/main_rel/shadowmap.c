@@ -1,3 +1,6 @@
+#include "dol/gx_state_cache.h"
+#include "dol/av.h"
+#include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "game/main_rel/shadow_map.h"
 #include "dolphin/gx/GXInternal.h"
@@ -40,15 +43,7 @@ typedef struct ShadowQuad {
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 
-extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void gxutil_set_projectionv(void *);
-extern void gxutil_set_mat_color0(GXColor color);
-extern void gxutil_set_amb_color0(GXColor color);
-extern void gx_cache_set_projection(void *, s32);
-extern void gx_cache_set_tex_copy_src(u16, u16, u16, u16);
-extern void gx_cache_set_tex_copy_dst(u16, u16, s32, u8);
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
-extern void av_disp_set_draw_callback(void *);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 void shadowmap_draw_quad(OrdTblNode *node);
 
@@ -107,7 +102,7 @@ void shadowmap_render(ShadowMap *map) {
     s32 i;
     Vec3 *vec;
     f32 ax, ay, az;
-    f32 ortho[16];
+    Mtx44 ortho;
     Mtx view;
     f32 viewport[6];
     f32 proj[7];

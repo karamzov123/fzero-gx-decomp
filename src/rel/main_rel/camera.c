@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dol/render.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/camera_c_api.h"
@@ -64,7 +65,6 @@ extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
 extern u8 sound_cars_by_distance[];
 #include "rel/main_rel/task_manager.h"
-extern void av_copy_memset_lc(void *, u32, u32);
 extern void camera_reset_view(void *, f32);
 extern void game_camera_stop_shake(s16 index);
 extern s16 camera_get_view_car(s32 value);
@@ -686,7 +686,6 @@ void camera_setup_view(u32 view) {
     camera_update_car_sounds();
 }
 
-extern void av_copy_memset_lc(void *, u32, u32);
 
 void camera_reset_viewport(s32 index) {
     f32 width;
@@ -1176,7 +1175,7 @@ void camera_set_view_cut(u8 index) {
     }
 }
 
-u32 camera_is_view_driving(u8 index) {
+s32 camera_is_view_driving(u8 index) {
     CameraManager *state = camera_manager;
 
     if (state == 0) {

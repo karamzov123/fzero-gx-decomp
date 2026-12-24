@@ -1,6 +1,7 @@
 #ifndef DOL_AV_MATERIAL_H
 #define DOL_AV_MATERIAL_H
 
+#include "dol/av_callback.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "dol/gx_state_cache.h"
@@ -75,14 +76,19 @@ typedef struct AvTevInput {
 } AvTevInput;
 
 /* Argument of the material callback (av_material_set_callback), which may append TEV stages. */
-typedef struct AvMaterialCall {
+struct AvMaterialCall {
     u32 first;
     AvMaterial *material;
     AvTexture *textures;
     AvTevState tev;
-} AvMaterialCall;
+};
 
-typedef void (*AvMaterialCallback)(AvMaterialCall *call);
+struct AvDrawCall {
+    u32 unused_word;
+    AvMaterial *material;
+    AvTexture *textures;
+    u32 unused_tail[11];
+};
 
 extern f32 av_material_ambient_color[4]; /* RGB scale and alpha applied to every material */
 

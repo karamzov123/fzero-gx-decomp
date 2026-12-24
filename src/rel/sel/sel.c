@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/som_api.h"
 #include "rel/main_rel/custom_memcard_api.h"
 #include "rel/main_rel/memcard_api.h"
@@ -395,7 +396,7 @@ void sel_cust_load_exit(void);
 void sel_wait_for_loads(void);
 void sel_free_stream_buffer(void **handle);
 void sel_store_aram_cursor(u32 *cursor);
-u32 sel_is_game_data_loaded(void);
+s32 sel_is_game_data_loaded(void);
 u8 sel_is_game_data_load_started(void);
 void memcard_load_calc(void *context);
 void sel_memcard_check_init(void);
@@ -427,7 +428,6 @@ extern void sels_set_player_decision(s16, u32, u32);
 extern u8 sel_secret_course_music;
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
-extern s32 game_progress_is_course_owned(u8 value);
 u16 sel_course_decide_frames;
 u8 sel_course_flash_timer;
 u16 sel_course_enlarge_timer;
@@ -458,7 +458,6 @@ s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
 SelMachineConfig sel_machine_config;
 
-extern u32 game_progress_is_master_class_unlocked(void);
 extern void sels_save_cursor_move_time(s16);
 extern u8 link_is_player_present(u8);
 extern u8 link_get_own_index(void);
@@ -493,8 +492,6 @@ extern void sels_clear_car_models(void *);
 extern int link_stub_zero_a(void);
 extern void link_stub_noop(void);
 u8 sel_challenger_standby_is_over;
-extern int game_progress_is_diamond_cup_unlocked(void);
-extern int game_progress_is_ax_cup_unlocked(int);
 extern void sels_update_course_music(s16);
 #include "game/pad_state.h"
 extern const char *sels_wait_motion_names[];
@@ -5807,7 +5804,7 @@ u32 sel_memcard_load_flags = 0;
 /* fzgx:end sel_store_aram_cursor */
 
 /* fzgx:begin sel_is_game_data_loaded */
-u32 sel_is_game_data_loaded(void) {
+s32 sel_is_game_data_loaded(void) {
     return sel_game_data_loaded;
 }
 /* fzgx:end sel_is_game_data_loaded */

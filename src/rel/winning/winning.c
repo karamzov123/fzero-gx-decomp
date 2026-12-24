@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -111,11 +112,6 @@ extern u8 game_menu_ports[4];
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
 extern void game_get_race_state(RaceState *);
-extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
-extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
 extern void light_load_obj(GXLightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void car_create_update_event(u32 *, TaskManager *, void *);

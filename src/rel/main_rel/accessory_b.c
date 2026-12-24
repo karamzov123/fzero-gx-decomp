@@ -1,3 +1,5 @@
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/camera_api.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "rel/main_rel/replay_api.h"
@@ -50,11 +52,8 @@ typedef struct {
     char text[1];
 } DisplayData;
 
-extern s8 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
 extern void objput_draw_model(void *obj);
-extern s16 camera_get_view_car(s32 index);
-extern s32 camera_is_view_driving(u8);
 extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32);
 extern void car_get_ground_normal(s32, struct Vec3 *);
@@ -66,7 +65,6 @@ extern f32 car_get_course_gap(u32, s32);
 extern u32 ghost_get_count(void);
 extern u8 *ghost_get_label(u32);
 extern s32 ghost_is_shown(void);
-extern void gx_cache_set_projection(void *, s32);
 
 #include "game/story_progress.h"
 
@@ -615,7 +613,7 @@ void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     Mtx44 out;
 
     C_MTXOrtho(out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
-    gx_cache_set_projection(&out, 1);
+    gx_cache_set_projection(out, 1);
     gx_cache_set_z_mode(1, 3, 1);
 }
 

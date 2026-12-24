@@ -1,3 +1,4 @@
+#include "rel/main_rel/frustum_api.h"
 #include "dol/render.h"
 #include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
@@ -111,8 +112,6 @@ extern void camera_reset_goal_moves(GameCamera *);
 extern void camera_update_goal_moves(GameCamera *);
 extern u16 car_get_restart_timer(int index);
 extern void car_get_ground_normal(int,void *);
-extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
-extern void frustum_get(u8 *data);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
 extern int coli_find_nearest_sect(void *, void *);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
@@ -372,7 +371,7 @@ void GameCameraExec(GameCamera *cam) {
     Vec3 local_point;
     Vec3 local_normal;
     Vec3 ground_normal;
-    s16 view_angles[4];
+    S16Vec3 view_angles;
     s16 move_angles[4];
     f32 sin_pitch, cos_pitch, sin_yaw, cos_yaw;
     s16 view_pitch, view_yaw;
@@ -739,9 +738,9 @@ void GameCameraExec(GameCamera *cam) {
         mathutil_mtxA_from_view_look_at_up(&cam->pos, &cam->up_vec, &cam->intr);
     }
     mathutil_mtxA_to_mtx(cam->cam_mtx);
-    mathutil_mtxA_to_euler_yxz(view_angles);
+    mathutil_mtxA_to_euler_yxz(&view_angles.x);
     frustum_set_camera(&cam->pos, &view_angles, cam->pers, cam->asp, 0.0f , 0.0f );
-    frustum_get((u8 *)cam + 0x15C);
+    frustum_get(&cam->frustum);
     mathutil_mtxA_pop();
 }
 

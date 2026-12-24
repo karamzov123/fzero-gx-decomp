@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/spline_c_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
@@ -89,9 +90,7 @@ extern void game_get_race_state(RaceState *);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 #include "game/pad_state.h"
 extern s32 memcard_enabled;
-extern void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sprite_draw_buffer(void);
 extern int memcard_get_game_card_serial(s64 *serial);
 
 extern u8 pilotpoint_get_player_index(void);
@@ -3343,7 +3342,6 @@ void pilotpoint_machine_get_init(void) {
 #include "rel/main_rel/car_name.h"
 #include "game/rand.h"
 extern int memcard_is_card_inserted(s32 index);
-extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 
 static f32 pp_fade = 1.0f;
 static s16 pp_timer = 3720;
@@ -3374,7 +3372,7 @@ static void pilotpoint_draw_name_frame(f32 scale) {
     pkt.y = 402.0f;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    sprite_draw_nine_slice_tiled(&pkt, 7, 7, (400.0f * scale), (36.0f * scale));
+    sprite_draw_nine_slice_tiled(&pkt, 7, 7, 400.0f * scale, 36.0f * scale);
 }
 
 static void pilotpoint_draw_message_frame(f32 scale, f32 y) {
@@ -3387,9 +3385,9 @@ static void pilotpoint_draw_message_frame(f32 scale, f32 y) {
     pkt.z = 10.0f;
     pkt.flags = 0xA;
     if (main_language != LANGUAGE_JAPANESE) {
-        sprite_draw_nine_slice_tiled(&pkt, 7, 7, (548.0f * scale), (134.0f * scale));
+        sprite_draw_nine_slice_tiled(&pkt, 7, 7, 548.0f * scale, 134.0f * scale);
     } else {
-        sprite_draw_nine_slice_tiled(&pkt, 7, 7, (586.0f * scale), (134.0f * scale));
+        sprite_draw_nine_slice_tiled(&pkt, 7, 7, 586.0f * scale, 134.0f * scale);
     }
 }
 
@@ -3402,7 +3400,7 @@ static void pilotpoint_draw_ticket_frame(s16 n) {
     pkt.y = 329.0f;
     pkt.z = 10.0f;
     pkt.flags = 0xA;
-    sprite_draw_nine_slice_tiled(&pkt, 7, 7, (14.21f * n), (3.2f * n));
+    sprite_draw_nine_slice_tiled(&pkt, 7, 7, 14.21f * n, 3.2f * n);
 }
 
 /* Unknown retail object: .rodata 0x314, 4 bytes (colour 00 80 80 FF). No code or data in any REL refers to it. */
@@ -4082,7 +4080,6 @@ void pilotpoint_memcard_disp(void *context) {
 
 
 void pilotpoint_draw_card_messages(f32);
-extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
 /* font.c defines it as void (s32); retail compares its f1 result with 500.0f */
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
 

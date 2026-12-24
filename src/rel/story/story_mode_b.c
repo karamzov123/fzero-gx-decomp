@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/coli_b_api.h"
@@ -38,11 +39,7 @@
 
 
 
-extern u8 car_get_rank(int);
-extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32);
-extern s32 car_get_sect(u32);
-extern f32 car_get_sect_ratio(u32);
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
@@ -51,14 +48,7 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
 extern void game_init_race_state(void *setup, u8 first_operand, u8 time_limit_laps, u8 course, u8 show_rank_tags, u8 racers, u32 flags);
-extern void car_place_on_start_grid_at_speed(f32);
 extern void *car_get_data(s8);
-extern void car_set_override_color(void *,u32);
-extern u32 car_get_flags(int);
-extern void car_place_on_course(void *, f32, f32, f32, f32, int);
-extern void car_init_ranking_without_race(void);
-extern void car_set_all_cpu_control(void);
-extern void car_restore_all_player_control(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
 #include "game/sound_streams.h"
@@ -936,8 +926,8 @@ for(i=first;i<=end;i++) {
         car = car_get_body(index);
         car_get_progress(index);
         flags=car_get_flags(index);
-        entry=coli_find_sect_at_distance(&result,0,x);
-        coli_calc_road_frames(entry,result,0);
+        entry=coli_find_sect_at_distance(&result, x, 0);
+        coli_calc_road_frames(result, entry, 0);
         coli_get_road_point(coli_get_state()->probes,z,&pos);
         car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
         car_init_ranking_without_race();

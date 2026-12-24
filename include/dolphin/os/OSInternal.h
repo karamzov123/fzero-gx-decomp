@@ -31,7 +31,7 @@ void OSSetSaveRegion(void *start, void *end);
 void OSGetSavedRegion(void **start, void **end);
 /* dol/os/OSResetSW.c */
 void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context);
-u32 OSGetResetSwitchState(void);
+s32 OSGetResetSwitchState(void);
 /* dol/os/heap.c */
 int OSCreateSubHeap(void *start, void *end);
 void *OSAllocFromHeapFileLine(int heap, u32 size, const char *file, int line);

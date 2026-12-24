@@ -350,7 +350,7 @@ void ADXT_ExecServer(void) {
     }
 }
 
-void ADXT_SetAutoRcvr(ADXTHandle *adxt, u32 auto_recover) {
+void ADXT_SetAutoRcvr(ADXTHandle *adxt, s32 auto_recover) {
     adxt->auto_recover = auto_recover;
 }
 
@@ -384,7 +384,7 @@ void ADXT_SetOutVol(ADXTHandle *adxt, s32 volume) {
 static const char adxt_get_balance_error[] = "E02080871 ADXT_GetOutBalance: parameter error";
 static const char adxt_set_balance_error[] = "E02080870 ADXT_SetOutBalance: parameter error";
 
-s16 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel) {
+s32 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel) {
     if (adxt == 0) {
         ADXERR_CallErrFunc1("E02080826 ADXT_GetOutPan: parameter error");
         return 0;

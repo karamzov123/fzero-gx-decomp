@@ -2,13 +2,12 @@
 #include "types.h"
 #include "dolphin/os/OSError.h"
 #include "dolphin/os.h"
+#include "dolphin/os/OSInternal.h"
 #include "dolphin/os_address.h"
 #include "dol/avfile.h"
 #include "game/rel_module.h"
 #include "rel/main_rel/heap.h"
 
-extern void OSLink(OSModuleHeader *module, void *bss);
-extern void OSLinkFixed(OSModuleHeader *module, void *bss);
 extern u32 rel_loaded_count;
 extern RelModule *rel_loaded_modules[11];
 
@@ -69,9 +68,9 @@ void rel_load_module(const char *path, RelModule *rel) {
 
             /* when the block holds the .bss as well, OSLinkFixed lets it overwrite the relocations */
             if (result != 0) {
-                OSLinkFixed(rel->module, bss);
+                OSLinkFixed(&rel->module->info, bss);
             } else {
-                OSLink(rel->module, bss);
+                OSLink(&rel->module->info, bss);
             }
 
             ((void (*)(void))rel->module->prolog)();

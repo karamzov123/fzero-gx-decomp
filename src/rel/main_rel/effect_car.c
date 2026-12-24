@@ -1,3 +1,4 @@
+#include "game/main_rel/live_camera_types.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
@@ -58,7 +59,6 @@ extern void effect_car_update_wreck(EffectObject *car, void *ground_normal);
 extern void effect_car_spawn_story_explosion(void *car, void *ground_normal);
 extern void effect_car_spawn_explosion(EffectObject *self, void *ground_normal);
 extern void effect_car_spawn_ufo_effects(void *car, void *ground_normal, u16 restart_timer);
-extern void car_get_pos(int value, void *result);
 extern void effect_car_spawn_belt(EffectObject *car);
 extern CarProgress *car_get_progress(s32 index);
 extern void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count);

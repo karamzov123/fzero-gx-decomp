@@ -1,3 +1,6 @@
+#include "dol/av.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/car_api.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "msl/file_io.h"
@@ -93,28 +96,7 @@ typedef struct {
 
 
 
-extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
-extern ColiState *coli_get_state(void);
-extern void coli_get_road_point(ColiProbe *road, f32 pos, Vec3 *out);
-#ifdef __MWERKS__
-extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
-#else
-extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
-#define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
-#endif
-extern CarBody *car_get_body(int index);
 extern CarProgress *car_get_progress(s32 index);
-extern f32 car_get_speed(s32 index);
-extern u8 car_get_count(void);
-extern u32 car_has_drifting_corner(u32 index);
-extern u8 car_get_best_player_rank(void);
-extern u8 car_get_worst_player_rank(void);
-extern f32 car_get_best_player_race_distance(void);
-extern f32 car_get_worst_player_race_distance(void);
-extern f32 car_get_side_gap(u32 a, s32 b);
-extern f32 car_get_course_gap(s32 a, s32 b);
-extern s32 car_is_debug_enabled(void);
-extern void *av_copy_memset_lc(void *dest, u32 fill_byte, u32 size);
 
 const u8 enemy_ctrl_level_rates[64] = {
         0x62, 0x55, 0x2d, 0x46, 0x64, 0x64, 0x0a, 0x00, 0x64, 0x5a, 0x32, 0x50, 0x6e, 0x6e, 0x14, 0x05,
@@ -447,7 +429,7 @@ static inline void cpu_init_slots(s32 index) {
         }
         dest = &((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
         sublane = e->group;
-        coli_calc_road_frames(coli_find_sect_at_distance(&sect_param, e->start, 0), sect_param, 0);
+        coli_calc_road_frames(sect_param, coli_find_sect_at_distance(&sect_param, e->start, 0), 0);
         t = coli_get_state();
         if (sublane == 0 && t->branch_record_count > 1) {
             sublane = 1;
@@ -506,7 +488,7 @@ void enemy_ctrl_init(CarBody *cars) {
     prev = 0;
     for (i = 0; i < 512; i++) {
         prev = coli_find_sect_at_distance(&sect_ratio, i * enemy_ctrl_line_step, prev);
-        coli_calc_road_frames(prev, sect_ratio, 0);
+        coli_calc_road_frames(sect_ratio, prev, 0);
         for (j = 0; j < 4; j++) {
             if (track->branch_record_count == 1) {
                 lane = 0;
@@ -623,7 +605,7 @@ void EnemyTotalControlMain(CarBody *cars) {
     for (i = 0; i < count; i++) {
         enemy_ctrl_cpu_pairs->branch[i] = car_get_progress(i)->branch;
         for (j = i + 1; j < count; j++) {
-            gap = car_get_course_gap(i, j);
+            gap = car_get_course_gap((s32)i, j);
             side = car_get_side_gap(i, j);
             if (PPC_FABS(gap) < 10.0) {
                 if (gap < 0.0) {
@@ -1025,7 +1007,7 @@ void EnemyControlMain(CarBody *car) {
                     if (enemy_ctrl_cpu_pairs->branch[car->index] != enemy_ctrl_cpu_pairs->branch[i]) {
                         continue;
                     }
-                    gap = car_get_course_gap(car->index, i);
+                    gap = car_get_course_gap((s32)car->index, i);
                     if (fabs(best_dist) < fabs(gap)) {
                         continue;
                     }
@@ -1400,7 +1382,7 @@ void EnemyControlMain(CarBody *car) {
 
     /* boost */
     if (ai->state == 4 || (ai->state == 3 && ai->recover_timer == 0) ||
-        (ai->state == 6 && car_get_course_gap(car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
+        (ai->state == 6 && car_get_course_gap((s32)car->index, ai->target_car) < 0.0) || ai->boost_wait_timer != 0 || ((ai->flags >> 4) & 1)) {
         boost = 0.0f;
     } else {
         none = 1;
@@ -1514,7 +1496,7 @@ void EnemyControlMain(CarBody *car) {
         }
         break;
     case 6:
-        if (car_get_course_gap(car->index, ai->target_car) > 0.0f) {
+        if (car_get_course_gap((s32)car->index, ai->target_car) > 0.0f) {
             ai->accel = enemy_ctrl_cpu_level.max_accel;
         } else {
             ai->accel = 0.0f;

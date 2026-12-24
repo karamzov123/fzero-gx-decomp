@@ -1,3 +1,5 @@
+#include "dol/gx_state_cache.h"
+#include "rel/main_rel/sprite_api.h"
 #include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/memcard_api.h"
@@ -133,11 +135,9 @@ typedef struct {
 extern s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
 extern void car_draw(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void car_draw_main_model(void *, s8, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void gx_cache_set_projection(void *, s32);
 extern void camera_setup_view_mtx(CameraState *state);
 extern void objput_draw_model(void *);
 extern void light_load_spec(Vec3 *);
@@ -946,7 +946,7 @@ void emblem_paste_disp(void *context) {
     S16Vec3 rot;
 
     C_MTXPerspective(&projection, 55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
-    gx_cache_set_projection(&projection, 0);
+    gx_cache_set_projection(projection, 0);
     emb_paste_setup_light();
     if ((BIT(emb_paste_state.state, 7) && emb_paste_state.slide_timer <= -15) || (BIT(emb_paste_state.prev_state, 8) && BIT(emb_paste_state.state, 7))) {
         emb_projection_setup_machine(&emb_paste_work_record, &emb_paste_projection_work);

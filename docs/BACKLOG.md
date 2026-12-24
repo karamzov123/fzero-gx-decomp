@@ -53,6 +53,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     - *A definition may take parameters it ignores*: the code is the same, so declare the ones callers pass.
     - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 76). In order: the host form alone; the definition
       with the type its callers were compiled with (`u8` flags); the host form with the narrowing written at the call, `f((s16)x)`.
+    - *2026-12-24*: eight pairs were definitions with their parameters in the wrong order (MWCC_IDIOMS.md, "The order of mixed integer and
+      floating-point parameters"). `use_headers.py` replaced about 150 more private prototypes; it now writes a cast where the caller was compiled
+      with another integer type. `SndVoice` holds the AXART articulator structs, the model and draw callbacks have their types
+      (`AvMaterialCallback`, `AvDrawCallback`), and `objput.c` draws `AvModel`s.
     - *The 76 left are evidence, do not search them again* (2026-12-23, every cast form at every call;
       check PAL and Japan too, `memcard.c` needs its pair only there). Retail passes `0xC000` to
       `mathutil_mtxA_rotate_x` whole in some files, so the prototype there took an `int`; in others an explicit cast adds a compiler

@@ -155,7 +155,7 @@ u32 av_frame_get_fifo_used(void) {
     return av_frame_fifo_used;
 }
 
-void av_frame_set_retrace_interval(u32 interval) {
+void av_frame_set_retrace_interval(s32 interval) {
     av_frame_retrace_interval = interval;
 }
 

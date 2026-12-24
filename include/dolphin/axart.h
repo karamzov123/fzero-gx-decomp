@@ -140,6 +140,11 @@ typedef struct AXART_SOUND {
 } AXART_SOUND;
 
 extern f32 AXARTSine[AXART_SINE_CNT];
+extern f32 AXARTSquare[AXART_SINE_CNT];
+extern f32 AXARTSaw[AXART_SINE_CNT];
+extern f32 AXARTReverseSaw[AXART_SINE_CNT];
+extern f32 AXARTTriangle[AXART_SINE_CNT];
+extern f32 AXARTNoise[AXART_SINE_CNT];
 
 void AXARTInit(void);
 void AXARTQuit(void);

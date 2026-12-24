@@ -1714,3 +1714,10 @@ Two devices that thousands of spellings had not removed fell when the inferred h
   helper that reads the current item itself, not in the argument its caller passes.
 
 So put "written out" and "helper reads it itself" on the axes of a search, for every helper that retail has no evidence for.
+
+## The order of mixed integer and floating-point parameters is only visible in the callers (2026-12-24)
+
+`void f(s32 type, f32 start, f32 end)` and `void f(f32 start, f32 end, s32 type)` have the same body: `r3`, `f1`, `f2`. A caller evaluates
+and loads its arguments in the declared order, so `lbz r3; lfs f1; lfs f2` shows the first form. When one caller needs a private prototype with
+the parameters in another order, change the definition, the header and all calls to that order and compare every caller. All
+eight cases in the project were wrong definitions; none was a caller with a prototype of its own.

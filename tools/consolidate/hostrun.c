@@ -132,7 +132,7 @@ void mathutil_mtxA_project_to_screen(void *, Vec3 *, f32), mathutil_mtxA_project
 void mathutil_mtx_slerp_rotation(f32, f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void mathutil_mtx_nlerp_rotation(f32, void *, void *, void *);
 s32 mathutil_str_equal(const char *, const char *), mathutil_strn_equal(const char *, const char *, s32);
-f32 spline_eval(s32, f32 *, f32 *, f32 *, f32);
+f32 spline_eval(f32, s32, f32 *, f32 *, f32 *);
 void spline_init(u32, f32 *, f32 *, f32 *), spline_squad_eval(Quat *, u32, f32, f32 *, Quat *);
 void spline_quat_log(f32 *, f32 *), spline_quat_exp(f32 *, f32 *), spline_quat_slerp(f32 *, f32 *, f32 *, f32);
 
@@ -623,7 +623,7 @@ static void splines(void) {
             v = uniform(times[0], times[count - 1]);
             for (i = 0; i < count - 2 && times[i + 1] < v; i++) {}
             t = (double)v - times[i]; dx = h[i]; dy = (double)points[i + 1] - points[i];
-            near(spline_eval(count, times, points, coefs, v),
+            near(spline_eval(v, count, times, points, coefs),
                  points[i] + t * (dy / dx - dx * (2 * c[i] + c[i + 1]) + t * (3 * c[i] + t * (c[i + 1] - c[i]) / dx)), 2e-3, "spline_eval");
         }
         free(coefs);
@@ -705,7 +705,7 @@ static void spline_two_keys(void) {
     f32 *times = malloc(8), *points = malloc(8), *coefs = malloc(8);
     times[0] = 0; times[1] = 1; points[0] = 2; points[1] = 3;
     spline_init(2, times, points, coefs);
-    near(spline_eval(2, times, points, coefs, 0.5f), 2.5, 1e-6, "two keys are a straight line");
+    near(spline_eval(0.5f, 2, times, points, coefs), 2.5, 1e-6, "two keys are a straight line");
 }
 int main(void) {
     run("math: sqrt, sin, cos, tan", roots_and_tables);

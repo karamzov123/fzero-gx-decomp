@@ -13,7 +13,7 @@
 #include "rel/main_rel/bg_san.h"
 
 struct MaterialCallbackArg;
-extern void bg_big_setup_water_tev(struct MaterialCallbackArg *state);
+extern void bg_big_setup_water_tev(AvMaterialCall *call);
 
 #include "rel/main_rel/bg_san.h"
 #include "rel/main_rel/background_api.h"

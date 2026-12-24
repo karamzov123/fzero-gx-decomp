@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dol/av.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/gx/GXInternal.h"
@@ -39,20 +40,6 @@ extern u16 OSGetFontEncode(void);
 extern u32 OSGetResetCode(void);
 extern void DVDInit(void);
 extern void OSInit(void);
-extern void disc_error_init(void);
-extern void mmu_init(void);
-extern void av_system_init_lc(s32 useLC);
-extern void av_system_init_arena(void);
-extern void av_system_set_render_mode(s32 progressive);
-extern void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha);
-extern void av_system_init_mtx_stack(u32 count, s32 locked);
-extern s32 disc_read_sync(DVDFileInfo *, void *, s32, s32);
-extern void av_frame_init(void);
-extern void av_frame_set_buffer_hold(s32);
-extern void av_system_set_single_frame_buffer(u32);
-extern void gxutil_set_perspective(f32, f32, f32, f32);
-extern u8 *av_system_alloc_lc_blocks(u32 block_count);
-extern void av_copy_init(void);
 extern void OSGetSavedRegion(void *, void *);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void OSSetStringTable(const void *table);
@@ -60,8 +47,6 @@ extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
-extern void *av_copy_memset_lc(void *, u32, u32);
-s32 boot_picture_busy_wait(void);
 
 void game_main_init(void);
 void game_main_init_render_state(void);
@@ -70,7 +55,6 @@ void game_main_restore_saved_region(void);
 void game_main_load_string_table(void);
 void game_main_init_pad(void);
 void game_main_run_sample_rel(void);
-void boot_picture_show(void);
 
 #if VERSION == VERSION_PAL
 

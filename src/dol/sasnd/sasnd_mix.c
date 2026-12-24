@@ -5,7 +5,6 @@
 extern void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
-extern void AXARTRemoveSound(void *);
 
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
 
@@ -14,7 +13,7 @@ s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
     MIXReleaseChannel(sndState->voice[i].obj); \
     AXFreeVoice(sndState->voice[i].obj); \
     sndState->voice[i].obj = 0; \
-    AXARTRemoveSound(sndState->voice[i].sound); \
+    AXARTRemoveSound(&sndState->voice[i].sound); \
     if (sndState->voice[i].type != 0xFF) { \
         sndState->voice[i].type = 0xFF; \
         sndState->voice[i].startCommand = 0; \
@@ -92,7 +91,7 @@ static inline void update_mix_levels(s32 all, s32 bankIndex) {
         if (sndState->voice[i].type == 4) {
             if (all == 0x10 || bankIndex == sndState->voice[i].bank) {
                 r = SndCalcNoteLevel(sndState->voice[i].note, sndState->voice[i].bank);
-                sndState->voice[i].attenuation = (r - (sndState->voice[i].volModDepth >> 16)) << 16;
+                sndState->voice[i].volArt.attenuation = (r - (sndState->voice[i].volModArt.attenuation >> 16)) << 16;
                 sndState->voice[i].vol = r;
             }
         }

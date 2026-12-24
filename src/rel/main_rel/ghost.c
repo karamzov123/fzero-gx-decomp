@@ -1,3 +1,5 @@
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/sprite_api.h"
 #include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
@@ -107,13 +109,6 @@ extern void car_load_data(void *, void *, s32);
 void ghost_clear_selected(void);
 void ghost_store_selected(void);
 s32 ghost_is_staff_ghost_owned(s32 course);
-extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
-#ifdef __MWERKS__
-void sprite_draw_text_in_frame(u8 *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text);
-#else
-void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
-#define sprite_draw_text_in_frame(color, x, y, z, s, t, id) (sprite_draw_text_in_frame)((color), (id), (x), (y), (z), (s), (t))
-#endif
 s32 ghost_is_selected(s32 index);
 void ghost_unset_selected(s32 index);
 void ghost_toggle_selected(s32 index);
@@ -152,17 +147,8 @@ void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *, void *, s8, f32);
 extern void car_draw_parts_immediate(void *, void *, s8, f32);
-extern f32 sprite_to_viewport_y(f32);
-extern f32 sprite_to_viewport_x(f32);
 void ghost_aram_done(void);
-extern void spline_init(u32, void *, f32 *, void *);
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
-#ifdef __MWERKS__
-extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
-#else
-extern f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value);
-#define spline_eval(value, count, x, z, y) (spline_eval)((s32)(count), (x), (z), (y), (value))
-#endif
 extern void mathutil_mtxA_rotate_z(s32 value);
 extern void mathutil_mtxA_rotate_y(s32 value);
 #ifdef __MWERKS__
@@ -170,7 +156,6 @@ extern void mathutil_mtxA_rotate_x(s16 value);
 #else
 extern void mathutil_mtxA_rotate_x(s32 value);
 #endif
-extern void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q);
 void ghost_clear_list(s32 unused);
 void ghost_calc_idle(void);
 void ghost_calc_start(void);
@@ -1363,33 +1348,33 @@ void ghost_update_select_menu(void)
         t = (20 - (ghost_menu_open_timer)) / 2e+01f;
         if (count < 7) {
             height = count * 244 / 7;
-            sprite_draw_frame((u8 *)&panelColor, 525.0f,
+            sprite_draw_frame(&panelColor, 525.0f,
                 (210 - ((244 - height) >> 1)),
                 201.0f * t, t * (height + 10), 0.0208f);
         } else {
-            sprite_draw_frame((u8 *)&panelColor, 525.0f, 2.1e+02f,
+            sprite_draw_frame(&panelColor, 525.0f, 2.1e+02f,
                 201.0f * t, 254.0f * t, 0.0208f);
         }
         return;
     }
     {
 #if VERSION == VERSION_JPN
-        sprite_draw_text_in_frame((u8 *)&panelColor,
+        sprite_draw_text_in_frame(&panelColor,
             519.0f, 70.0f, 0.021f, 12.0f, 0.5f, "GHOST SELECT");
 #else
-        sprite_draw_text_in_frame((u8 *)&panelColor,
+        sprite_draw_text_in_frame(&panelColor,
             519.0f, 70.0f, 0.021f, 12.0f, 0.5f, ghost_select_titles[main_language]);
 #endif
     }
     if (count < 7) {
         height = count * 244 / 7;
-        sprite_draw_frame((u8 *)&panelColor, 5.2e+02f,
+        sprite_draw_frame(&panelColor, 5.2e+02f,
             (210 - ((244 - height) >> 1)), 211.0f,
             (height + 10), 0.0208f);
         memcard_draw_scroll_bar(0x265, 0x58, 0.0207f, 16.0f,
             height, 0.0f, 1.0f);
     } else {
-        sprite_draw_frame((u8 *)&panelColor, 5.2e+02f, 2.1e+02f,
+        sprite_draw_frame(&panelColor, 5.2e+02f, 2.1e+02f,
             211.0f, 254.0f, 0.0208f);
         memcard_draw_scroll_bar(0x265, 0x58, 0.0207f, 16.0f,
             244.0f, (ghost_menu_top) / (f32)count, 7.0f / count);

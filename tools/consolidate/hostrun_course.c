@@ -86,8 +86,8 @@ static double dot(const Vec3 *a, const Vec3 *b) { return (double)a->x * b->x + (
 
 extern CourseFile *stcoli_data;
 void stcoli_load(s32 course, s32 load_skeletons), stcoli_unload(void);
-void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache), coli_get_road_point(ColiProbe *, f32 x, Vec3 *out);
-s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio), coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
+void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache), coli_get_road_point(ColiProbe *, f32 x, Vec3 *out);
+s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio), coli_find_sect_at_distance(f32 *out, f32 x, s32 start);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *ratio, s32 index, s32 branch, Vec3 *out_pos);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch), coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
 f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch), coli_get_road_width(ColiProbe *, f32 *);
@@ -201,7 +201,7 @@ static void frames(void) {
         for (end = 0; end < 2; end++) {
             /* these checkpoints of course 27 lie up to 50 above or below the curves of the same file */
             int lifted = course == 27 && (i >= 34 && i <= 39 || i >= 471 && i <= 475);
-            coli_calc_road_frames(i, end, NULL);
+            coli_calc_road_frames(end, i, NULL);
             for (branch = 0; branch < stcoli_data->segments[i].checkpoint_count; branch++) {
                 Vec3 *want = end ? &checkpoint(i, branch)->end : &checkpoint(i, branch)->start, *got = &game_scene_work->coli.probes[branch].pos;
                 expect(hypot(got->x - want->x, got->z - want->z) < 0.5 && (lifted || fabs(got->y - want->y) < 0.5), "segment %d end %d branch %d: %g %g %g, checkpoint %g %g %g", i, end, branch, got->x, got->y, got->z, want->x, want->y, want->z);
@@ -225,12 +225,12 @@ static void lookups(void) {
     int i, count = stcoli_data->segment_count;
     for (i = 0; i < 300; i++) {
         float distance = uniform(0, 0.9999f) * *stcoli_data->length, ratio, found;
-        int segment = coli_find_sect_at_distance(&ratio, rnd() % count, distance), branch = 0, at, from;
+        int segment = coli_find_sect_at_distance(&ratio, distance, rnd() % count), branch = 0, at, from;
         CourseCheckpoint *here = checkpoint(segment, 0);
         Vec3 pos, foot;
         near(here->track_start + ratio * (here->track_end - here->track_start), distance, 1e-4, "distance");
         if (ratio < 0.05 || ratio > 0.95 || segment == 0 || segment == count - 1 || stcoli_data->segments[segment].checkpoint_count > 1) continue;
-        coli_calc_road_frames(segment, ratio, NULL);
+        coli_calc_road_frames(ratio, segment, NULL);
         pos = game_scene_work->coli.probes[0].pos;
         expect(coli_check_in_sect(&pos, segment, 0) == segment, "segment %d does not contain its point", segment);
         near(coli_get_sect_ratio(&pos, segment, 0), ratio, 0.2, "ratio in the segment");
@@ -287,7 +287,7 @@ static int sweep(int segment, int branch, const f32 *frame, u32 flags) {
     if (fabs(coli_get_sect_ratio(&from, segment, branch) - 0.5) > 1e-4) return -1;
     point.x = from.x - normal.x; point.y = from.y - normal.y; point.z = from.z - normal.z;
     to.x = point.x - normal.x; to.y = point.y - normal.y; to.z = point.z - normal.z;
-    coli_calc_road_frames(segment, 0.5f, NULL);
+    coli_calc_road_frames(0.5f, segment, NULL);
     return coli_sweep_road(&to, &from, flags | 0x40000, sects, stcoli_data->segments[segment].checkpoint_count, NULL, &cache);
 }
 static int skipped, met, walls, strips, slopes;
@@ -301,7 +301,7 @@ static void surface(void) {
             ColiContact *answer = &game_scene_work->coli.hits[3];
             Vec3 up;
             double lift = 0;
-            coli_calc_road_frames(i, 0.5f, NULL);
+            coli_calc_road_frames(0.5f, i, NULL);
             probe = game_scene_work->coli.probes[branch];
             for (other = 1; other < count; other++) shared |= other != branch && apart(&probe.pos, &game_scene_work->coli.probes[other].pos) < probe.scale.x;
             width = coli_get_road_width(&probe, &height);
@@ -353,7 +353,7 @@ static void sides(void) {
         const CourseTrackNode *road = find_node(segment->track, 0x02000000);
         ColiProbe probe;
         if (segment->checkpoint_count > 1) continue;
-        coli_calc_road_frames(i, 0.5f, NULL);
+        coli_calc_road_frames(0.5f, i, NULL);
         probe = game_scene_work->coli.probes[0];
         if (road) find_strips(road, i, &probe, (checkpoint(i, 0)->curve_start + checkpoint(i, 0)->curve_end) / 2);
         for (side = 0; road && side < 2; side++) {
@@ -454,7 +454,7 @@ static void lines(void) {
             double x, y;
             expect(enemy_ctrl_line_data[lane * 512 + i] == across, "line %d at %d: %d, the file says %d", lane, i, enemy_ctrl_line_data[lane * 512 + i], across);
             while (segment + 1 < stcoli_data->segment_count && checkpoint(segment + 1, 0)->track_start <= distance) segment++;
-            coli_calc_road_frames(segment, (distance - checkpoint(segment, 0)->track_start) / (checkpoint(segment, 0)->track_end - checkpoint(segment, 0)->track_start), NULL);
+            coli_calc_road_frames((distance - checkpoint(segment, 0)->track_start) / (checkpoint(segment, 0)->track_end - checkpoint(segment, 0)->track_start), segment, NULL);
             count = game_scene_work->coli.branch_record_count;
             probe = &game_scene_work->coli.probes[count == 1 ? 0 : lane % (count - 1) + 1];
             flat = !(probe->m_search & 0x02200000) && probe->scale.y / probe->scale.x < 0.05;     /* a pipe pressed flat */

@@ -155,7 +155,7 @@ static int svm_exec_svr(int server_type) {
 }
 
 
-unsigned int SVM_TestAndSet(int *value) {
+s32 SVM_TestAndSet(int *value) {
     unsigned int result;
     int previous;
     if (svm_test_and_set != 0) {

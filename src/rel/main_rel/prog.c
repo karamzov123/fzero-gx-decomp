@@ -1,3 +1,4 @@
+#include "rel/main_rel/frustum_api.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/lg.h"
@@ -49,8 +50,6 @@ extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern u32 savedEuRgb60Mode;
 #endif
-extern void frustum_set_camera(void *rot, void *pos, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
-extern void frustum_get(u8 *buf);
 
 
 void prog_draw_question(void);
@@ -576,10 +575,7 @@ void screen_apply_mode(u32 *mode) {
     GXRenderModeObj *rmode;
     s32 tv;
     s8 flag;
-    struct {
-        u8 eye_and_normals[0x6c];
-        f32 rot_and_fov[6];
-    } frustum;
+    Frustum frustum;
     f32 fovy;
     f32 aspect;
     f32 near;
@@ -690,8 +686,8 @@ void screen_apply_mode(u32 *mode) {
     VIFlush();
 #endif
 
-    frustum_get(frustum.eye_and_normals);
-    frustum_set_camera(frustum.eye_and_normals, frustum.rot_and_fov, frustum.rot_and_fov[2], get_aspect_ratio(), frustum.rot_and_fov[4], frustum.rot_and_fov[5]);
+    frustum_get(&frustum);
+    frustum_set_camera(&frustum.eye, &frustum.rot, frustum.fov, get_aspect_ratio(), frustum.offsetX, frustum.offsetY);
     get_perspective(&fovy, &aspect, &near, &far);
     set_perspective(fovy, get_aspect_ratio(), near, far);
 

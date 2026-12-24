@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -513,8 +514,6 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
 
 
 extern f32 burner_calc_near_camera_fade(CarBody *owner);
-extern int camera_is_view_driving(u8);
-extern void camera_get_view_follow_mtx(u8, void *);
 
 
 #define LC_MTX ((f32 *)LC_BASE)
@@ -892,7 +891,6 @@ void burner_flame_draw_node(OrdTblNode *node) {
 void burner_flame_noop(void) {
 }
 
-extern int camera_is_view_driving(u8);
 
 static inline f32 clampz(f32 t)
 {

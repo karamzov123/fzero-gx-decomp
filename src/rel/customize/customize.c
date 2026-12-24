@@ -1,3 +1,4 @@
+#include "rel/main_rel/sprite_api.h"
 #include "game/shop_item.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -87,7 +88,6 @@
 
 /* ---- other TUs (prototypes from their definitions) ---- */
 s32 load_unlock_file(const char *path); /* rel/main_rel/load.c (defined with an s32 parameter) */
-void sprite_draw_text_in_frame(GXColor *, const char *, f32, f32, f32, f32, f32); /* rel/main_rel/sprite.c */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
 s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
@@ -122,9 +122,6 @@ void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /*
 #else
 void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 #endif
-void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z); /* rel/main_rel/sprite.c */
-void sprite_set_offset(s32, s32); /* rel/main_rel/sprite.c */
-void sprite_set_alpha_scale(f32); /* rel/main_rel/sprite.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
 s32 game_progress_is_item_owned(s16); /* rel/main_rel/spline_d.c */
@@ -1012,9 +1009,9 @@ void customize_draw_card_message(const char *text) {
     customize_str_replace(buffer, buffer, "SLOT", customize_card_slot_names[save_slot][main_language]);
     customize_str_replace(buffer, buffer, "SLOT", customize_card_slot_names[save_slot][main_language]);
     if (text == customize_no_space_texts[main_language]) {
-        sprite_draw_text_in_frame(&color, buffer, 320.0f, 150.0f, 0.09f, 30.0f, 0.55f);
+        sprite_draw_text_in_frame(&color, 320.0f, 150.0f, 0.09f, 30.0f, 0.55f, buffer);
     } else {
-        sprite_draw_text_in_frame(&color, buffer, 320.0f, 150.0f, 0.09f, 30.0f, 0.75f);
+        sprite_draw_text_in_frame(&color, 320.0f, 150.0f, 0.09f, 30.0f, 0.75f, buffer);
     }
     font_set_furigana_markup(0);
     font_set_furigana_offset_y(0.0f);

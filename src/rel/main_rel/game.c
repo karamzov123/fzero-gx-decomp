@@ -1575,7 +1575,7 @@ void disp_ticket_message(void *context) {
     packet.flags = 10;
     packet.alpha = box->open;
     packet.image = 2;
-    sprite_draw_nine_slice_tiled(&packet, 18.0f * fade, 45.0f * fade, w, h);
+    sprite_draw_nine_slice_tiled(&packet, (u32)(18.0f * fade), (u32)(45.0f * fade), w, h);
 }
 /* fzgx:end disp_ticket_message */
 

@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline_api.h"
 #include "dol/mathutil_angle.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/spline_c_api.h"
@@ -52,9 +53,6 @@ extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32,
 #endif
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
-extern s16 game_progress_count_owned_cars(void);
-extern s32 game_progress_is_car_owned(s16);
-extern s32 game_progress_is_ending_movie_unlocked(u32);
 #ifdef __MWERKS__
 extern void car_draw(void *, s8, void *, u32, u32, f32);
 #else

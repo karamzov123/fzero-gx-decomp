@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/background_api.h"
 #include "dolphin/gx/GXPriv.h"
 #include "dolphin/os_address.h"
@@ -50,7 +51,6 @@ typedef struct {
 
 
 
-extern void av_copy_memset_lc(void *, int, u32);
 extern u8 som_lz_header[32];
 extern f32 enemy_ctrl_line_step;
 extern f32 enemy_ctrl_line_scale;

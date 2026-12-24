@@ -1,3 +1,4 @@
+#include "rel/sel/sel_api.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/spline_api.h"
@@ -312,7 +313,6 @@ typedef struct SelectDialog {
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_entry (renamed) */
-extern int sel_count_controllers(void);
 extern RenderView sel_car_map_view[1];
 extern s32 memcard_enabled;
 extern s16 sels_use_normal_car_map;
@@ -330,7 +330,6 @@ extern void SelMagCardBuyDisp(void *context);
 extern void SelChallengerWaitDisp(void *context);
 extern void SelMagCardSucceedDisp(void *context);
 extern void SelModeDisp(void *context);
-extern s16 sel_get_screen_step(RaceSelect *self, s32 index);
 extern void *sels_get_emb_projection(u8 slot);
 extern void SelComDisp(void *context);
 extern void SelChallengerStandbyDisp(void *context);
@@ -379,7 +378,6 @@ extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 farg
 extern void *car_get_name(s16 car, s16 language, void *name);
 extern void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy);
 extern void sels_disp_bottom_clasps(void);
-extern s16 sel_find_car_cell(s16 *col, s16 *row, s16 id, int mask);
 extern void sel_disp_car_pilot_windows(void);
 extern void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32 scale_x, f32 scale_y);
 #ifdef __MWERKS__
@@ -425,7 +423,6 @@ extern void sel_disp_card_all_magcard_choice(s32 a, s32 b, s32 c);
 extern void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value);
 extern void sel_disp_card_all_memcard_status(void);
 extern void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 alpha);
-extern u8 sel_is_challenger_standby_done(void);
 extern void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale);
 extern void sels_disp_course_background(u8 course, int is_record, int is_story);
 extern void sel_disp_record_navigation(s32 show);
@@ -482,8 +479,6 @@ extern s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog);
 extern void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha);
 extern void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha);
 extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
-extern s32 sel_is_game_data_loaded(void);
-extern u8 sel_is_game_data_load_started(void);
 extern u8 result_show_pilots;
 extern u32 result_ranking_left_time;
 extern u32 result_ranking_right_time;
@@ -3079,10 +3074,10 @@ void SelComDisp(void *task) {
     font_set_pos((3.2e+02f), (2.4e+02f));
     if ((s32)main_language == LANGUAGE_JAPANESE) {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame(0, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
+    sprite_draw_text_in_frame(0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B");
     } else {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame(0, "Now receiving players' data.", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
+    sprite_draw_text_in_frame(0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "Now receiving players' data.");
     }
 }
 /* fzgx:end SelComDisp */
@@ -3099,10 +3094,10 @@ void SelSinglecheckDisp(void *context) {
     font_set_pos((3.2e+02f), (2.4e+02f));
     if ((s32)main_language == LANGUAGE_JAPANESE) {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
+    sprite_draw_text_in_frame((void *)0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B");
     } else {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, "Wait a Moment...", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
+    sprite_draw_text_in_frame((void *)0, x, (2.4e+02f), 0.1f, (2e+01f), 1.25f, "Wait a Moment...");
     }
 }
 /* fzgx:end SelSinglecheckDisp */
@@ -7323,12 +7318,7 @@ void sel_disp_opponent_wait_message(void) {
 
     font_reset();
     font_enable_flags(-2147483648);
-    sprite_draw_text_in_frame(0, value,
-        (3.2e+02f),
-        (2.4e+02f),
-        (0.1f),
-        (16.0f),
-        (1.0f));
+    sprite_draw_text_in_frame(0, (3.2e+02f), (2.4e+02f), (0.1f), (16.0f), (1.0f), value);
 }
 /* fzgx:end sel_disp_opponent_wait_message */
 
@@ -7472,7 +7462,7 @@ void sel_disp_record_navigation(s32 show) {
             font_set_space_scale(0.5f);
             /* min(1, (time - 40) / 5): the argument is written twice, as a MIN macro does */
             t = MIN(1.0f, (time - 40.0f) / 5.0f);
-            sprite_draw_text_in_frame(0, buf, 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f);
+            sprite_draw_text_in_frame(0, 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f, buf);
         }
     }
 

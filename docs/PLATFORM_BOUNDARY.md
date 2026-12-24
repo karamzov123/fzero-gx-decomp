@@ -45,6 +45,12 @@ once for MWCC and once for other compilers. MWCC decides whether a value is narr
 remaining pairs the caller was compiled with a different prototype from the definition's. The host form of a pair follows the
 definition; the MWCC form is evidence about the original headers and must stay until one prototype gives both.
 
+The definition can be the wrong side. A definition's own code does not show in which order integer and floating-point parameters are
+declared, because they arrive in different registers; the order in which a caller loads them does. Eight pairs that differed only in that
+order (`gxutil_set_fog`, `coli_calc_road_frames`, `coli_find_sect_at_distance`, `spline_eval` and four others) went away on 2026-12-24 when
+the definition took the caller's order: every other caller still matched. The same holds for `s32` against `u32`: try the callers' type
+on the definition before writing a cast or a pair.
+
 ## File formats and byte order
 
 Everything here comes from reading the code. The first words of one file per format on the Japanese disc were compared with it, except

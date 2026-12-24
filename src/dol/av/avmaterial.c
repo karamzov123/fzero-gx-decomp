@@ -84,7 +84,7 @@ static void avmaterial_stripped_layout(void) {
     mathutil_mtxA_scale_uniform(255.0f);
 }
 
-void av_material_set_tex_mtx(u32 index, void *matrix) {
+void av_material_set_tex_mtx(s32 index, void *matrix) {
     if (index == 0) {
         if (matrix != 0) {
             mathutil_mtx_copy(matrix, av_material_tex_mtx0);

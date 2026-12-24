@@ -454,7 +454,7 @@ void SndUpdate(void) {
         if (type == 0xFF) {
             continue;
         }
-        if (((AXVPB *)sndState->voice[i].obj)->pb.state == 0) {
+        if (sndState->voice[i].obj->pb.state == 0) {
             if (type != 4 || sndState->voice[i].playState != 0) {
                 SndKillVoice(i);
             }
@@ -468,14 +468,14 @@ void SndUpdate(void) {
                     r += sndState->voice[i].step;
                     MIXSetInput(sndState->voice[i].obj, r);
                 }
-            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envLevel == (s32)0xFC400000) {
+            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envArt.attenuation == (s32)0xFC400000) {
                 SndKillVoice(i);
             }
         } else if (sndState->voice[i].playState == 1) {
-            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envLevel == 0) {
+            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envArt.attenuation == 0) {
                 note = sndState->voice[i].note;
-                sndState->voice[i].envRate = note->decayRate << 16;
-                sndState->voice[i].envTarget = note->sustainLevel << 16;
+                sndState->voice[i].envArt.delta = note->decayRate << 16;
+                sndState->voice[i].envArt.target = note->sustainLevel << 16;
                 sndState->voice[i].releaseCountOrStage = 1;
             }
         }
@@ -1627,7 +1627,7 @@ void SndUpdateVoices(void) {
         if (type == 0xFF) {
             continue;
         }
-        if (((AXVPB *)sndState->voice[i].obj)->pb.state == 0) {
+        if (sndState->voice[i].obj->pb.state == 0) {
             if (type != 4 || sndState->voice[i].playState != 0) {
                 SndKillVoice(i);
             }
@@ -1641,14 +1641,14 @@ void SndUpdateVoices(void) {
                     r += sndState->voice[i].step;
                     MIXSetInput(sndState->voice[i].obj, r);
                 }
-            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envLevel == (s32)0xFC400000) {
+            } else if (sndState->voice[i].releaseCountOrStage == 2 && sndState->voice[i].envArt.attenuation == (s32)0xFC400000) {
                 SndKillVoice(i);
             }
         } else if (sndState->voice[i].playState == 1) {
-            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envLevel == 0) {
+            if (sndState->voice[i].releaseCountOrStage == 0 && sndState->voice[i].envArt.attenuation == 0) {
                 note = sndState->voice[i].note;
-                sndState->voice[i].envRate = note->decayRate << 16;
-                sndState->voice[i].envTarget = note->sustainLevel << 16;
+                sndState->voice[i].envArt.delta = note->decayRate << 16;
+                sndState->voice[i].envArt.target = note->sustainLevel << 16;
                 sndState->voice[i].releaseCountOrStage = 1;
             }
         }

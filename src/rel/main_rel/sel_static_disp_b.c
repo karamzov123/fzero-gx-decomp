@@ -2186,12 +2186,10 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
 #endif
                 }
             } else {
-                sprite_draw_text_in_frame(0, prompt_buf, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f,
-                           (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f);
+                sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f, (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
             }
 #else
-            sprite_draw_text_in_frame(0, prompt_buf, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f,
-                       (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f);
+            sprite_draw_text_in_frame(0, (row->x_offset + 290), (row->draw_y + 46), 0.01f, 20.0f, (9.0f + 7.0f * MIN(1.0f, (row->anim_frame - 40.0f) / 5.0f)) / 24.0f, prompt_buf);
 #endif
         }
     } else {

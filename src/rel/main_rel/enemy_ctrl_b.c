@@ -250,12 +250,7 @@ extern void sprite_add_mask(const FontDrawPacket *);
 extern void sprite_use_mask(void *obj);
 extern void sprite_object_to_viewport(Sprite *);
 extern void sprite_draw_in_viewport(FontDrawPacket *src);
-#ifdef __MWERKS__
 extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
-#else
-extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
-#define sprite_printf_outline(x, y, fmt, wide_anchor_x) (sprite_printf_outline)((s32)(x), (s32)(y), (wide_anchor_x), (fmt))
-#endif
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 extern CarProgress *car_get_progress(s32 index);
 

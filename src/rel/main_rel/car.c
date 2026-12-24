@@ -1,3 +1,4 @@
+#include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/burner_api.h"
 #include "game/mtx34.h"
 #include "dol/render.h"
@@ -169,31 +170,11 @@ typedef struct CarDbgRect {
 } CarDbgRect;
 
 
-extern ColiState *coli_get_state(void);
 extern void parts_load_car_emblems(void *, void *, s16);
 extern void parts_free_car_emblems(void *emblems);
 /* float first: car_update_progress loads t before index */
-#ifdef __MWERKS__
-extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
-#else
-extern void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache);
-#define coli_calc_road_frames(t, index, curve_cache) (coli_calc_road_frames)((index), (t), (curve_cache))
-#endif
-extern s32 coli_find_nearest_branch(Vec3 *);
-extern s32 coli_is_sect_range_joined(s32, s32, s32);
-extern s32 coli_is_sect_range_without_cylinder_change(s32, s32, s32);
-extern s32 coli_is_sect_range_without_split(s32, s32, s32);
-extern s32 coli_is_sect_range_without_merge(s32, s32, s32);
-extern u32 coli_get_trigger_area_flags(void *, s32);
 extern f32 coli_calc_point_lineseg_distance(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
-extern int coli_find_sect_near_start(void *pos, f32 *out);
 extern int coli_find_nearest_sect(f32 *, f32 *);
-extern s32 coli_find_sect_on_branch(Vec3 *, f32 *, s32, s32, Vec3 *);
-extern s32 coli_find_sect_at_distance(f32 *, s32, f32);
-extern s32 coli_follow_sect_or_keep(void *point, f32 *ratio, s32 index);
-extern s32 coli_follow_sect(Vec3 *, f32 *, intptr_t);
-extern s32 coli_check_in_sect(Vec3 *, s32, s32);
-extern s32 coli_pass_time_extension_gate(Vec3 *, Vec3 *, u32 *);
 extern void game_get_race_state(RaceState *);
 extern s32 load_get_file_addr(const char *path);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
@@ -288,7 +269,7 @@ void car_set_calc_callback(CarHook hook);
 void car_set_all_start_hold(void);
 void car_clear_all_start_hold(void);
 void car_get_port_cars(void *out);
-void car_set_port_and_camera_slot(u8 car_index, s8 port, s8 camera_slot);
+void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot);
 s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b);
 s32 car_compare_index(Car *a, Car *b);
 void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode);
@@ -433,7 +414,7 @@ f32 car_get_road_flat_width(u32 index);
 u32 car_get_lap(u32 index);
 u32 car_get_branch_record_count(u32 index);
 u32 car_get_branch(u32 index);
-u32 car_get_sect(u32 index);
+s32 car_get_sect(u32 index);
 f32 car_get_sect_ratio(u32 index);
 u32 car_get_followed_sect(u32 index);
 u32 car_get_nearest_sect(u32 index);
@@ -444,7 +425,7 @@ u8 car_get_progress_rank(u32 index);
 u8 car_get_unread_progress_byte(u32 index);
 u16 car_get_yaw_on_road(u32 index);
 f32 car_get_rel_xpos(u32 index);
-u32 car_get_time_extension_gate_count(u32 index);
+u32 car_get_time_extension_gate_count(s32 index);
 f32 car_get_pitch_input(u32 index);
 f32 car_get_slide_input(u32 index);
 f32 car_get_steer_input(u32 index);
@@ -2148,7 +2129,7 @@ void car_get_port_cars(void *out) {
 /* fzgx:end car_get_port_cars */
 
 /* fzgx:begin car_set_port_and_camera_slot */
-void car_set_port_and_camera_slot(u8 car_index, s8 port, s8 camera_slot) {
+void car_set_port_and_camera_slot(s8 car_index, s8 port, s8 camera_slot) {
     if (port != -1) {
         *((u8 *)&car_pending_port_cars + port) = car_index;
     }
@@ -5776,7 +5757,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
     if (p->lap > p->restart_lap || p->line_cross_count > p->restart_line_cross_count) {
         dist = 5.0f;
-        cp = coli_find_sect_at_distance(&frac, cp, dist);
+        cp = coli_find_sect_at_distance(&frac, dist, cp);
     } else {
         p->lap = p->restart_lap;
         p->line_cross_count = p->restart_line_cross_count;
@@ -5785,44 +5766,44 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     if (stcoli_data->is_open != 0) {
         if (5.0f > dist) {
             dist = 5.0f;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         } else if (5.0f > *stcoli_data->length - dist) {
             dist = *stcoli_data->length - 5.0f;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         }
     } else if (5.0f > dist || 5.0f > *stcoli_data->length - dist) {
         if (p->restart_pos.z < 0.0f) {
             dist = 5.0f;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         } else {
             dist = *stcoli_data->length - 5.0f;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         }
     }
 
-    n = coli_find_sect_at_distance(&sect_ratio, cp, 20.0f + dist);
+    n = coli_find_sect_at_distance(&sect_ratio, 20.0f + dist, cp);
     if (n != cp && coli_is_sect_range_without_cylinder_change(n, cp, count) == 0) {
         dist -= 20.0f;
-        cp = coli_find_sect_at_distance(&frac, cp, dist);
+        cp = coli_find_sect_at_distance(&frac, dist, cp);
     }
-    n = coli_find_sect_at_distance(&sect_ratio, cp, dist - 20.0f);
+    n = coli_find_sect_at_distance(&sect_ratio, dist - 20.0f, cp);
     if (n != cp && coli_is_sect_range_without_cylinder_change(n, cp, count) == 0) {
         dist = 20.0f + dist;
-        cp = coli_find_sect_at_distance(&frac, cp, dist);
+        cp = coli_find_sect_at_distance(&frac, dist, cp);
     }
     if (stage_get_course_id() == 0x10 || stage_get_course_id() == 0x1C) {
-        n = coli_find_sect_at_distance(&sect_ratio, cp, 40.0f + dist);
+        n = coli_find_sect_at_distance(&sect_ratio, 40.0f + dist, cp);
         if (n != cp && coli_is_sect_range_without_split(n, cp, count) == 0) {
             dist -= 40.0f;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         }
-        n = coli_find_sect_at_distance(&sect_ratio, cp, dist - 20.0f);
+        n = coli_find_sect_at_distance(&sect_ratio, dist - 20.0f, cp);
         if (n != cp && coli_is_sect_range_without_merge(n, cp, count) == 0) {
             dist = 20.0f + dist;
-            cp = coli_find_sect_at_distance(&frac, cp, dist);
+            cp = coli_find_sect_at_distance(&frac, dist, cp);
         }
     }
-    n = coli_find_sect_at_distance(&sect_ratio, cp, 100.0f + dist);
+    n = coli_find_sect_at_distance(&sect_ratio, 100.0f + dist, cp);
     if (n != cp && coli_is_sect_range_joined(n, cp, count) == 0) {
         for (i = 0; i < count; i++) {
             a = (cp + i + count) % count;
@@ -5844,10 +5825,10 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
             }
         }
     }
-    n = coli_find_sect_at_distance(&sect_ratio, cp, dist - 5.0f);
+    n = coli_find_sect_at_distance(&sect_ratio, dist - 5.0f, cp);
     if (n != cp && coli_is_sect_range_joined(n, cp, count) == 0) {
         dist = 5.0f + dist;
-        cp = coli_find_sect_at_distance(&frac, cp, dist);
+        cp = coli_find_sect_at_distance(&frac, dist, cp);
     }
 
     if (stage_get_course_id() == 3 && (cp == 0x3F || cp == 0x3E)) {
@@ -5867,7 +5848,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
 
         for (j = 0; j < 4; j++) {
             if (tbl[j][0] - 10.0f < dist && 10.0f + tbl[j][1] > dist) {
-                cp = coli_find_sect_at_distance(&frac, cp, 10.0f + tbl[j][1]);
+                cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[j][1], cp);
                 sa = stcoli_data->segments[cp].checkpoints;
                 dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
             }
@@ -5879,7 +5860,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
 
         for (k = 0; k < 7; k++) {
             if (tbl[k][0] - 10.0f < dist && 10.0f + tbl[k][1] > dist) {
-                cp = coli_find_sect_at_distance(&frac, cp, 10.0f + tbl[k][1]);
+                cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[k][1], cp);
                 sa = stcoli_data->segments[cp].checkpoints;
                 dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
             }
@@ -5889,7 +5870,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         f32 tbl[2] = {16954.0f, 16970.0f};
 
         if (tbl[0] - 10.0f < dist && 10.0f + tbl[1] > dist) {
-            cp = coli_find_sect_at_distance(&frac, cp, 10.0f + tbl[1]);
+            cp = coli_find_sect_at_distance(&frac, 10.0f + tbl[1], cp);
         }
     }
 
@@ -7109,7 +7090,7 @@ u32 car_get_branch(u32 index) {
 /* fzgx:begin car_get_sect */
 // Return the value stored in the indexed car's nested state object.
 
-u32 car_get_sect(u32 index) {
+s32 car_get_sect(u32 index) {
     CarBody *base;
     CarBody *addr;
 
@@ -7292,7 +7273,7 @@ f32 car_get_rel_xpos(u32 index) {
 /* fzgx:end car_get_rel_xpos */
 
 /* fzgx:begin car_get_time_extension_gate_count */
-u32 car_get_time_extension_gate_count(u32 index) {
+u32 car_get_time_extension_gate_count(s32 index) {
     CarBody *base;
     CarProgress *p;
 

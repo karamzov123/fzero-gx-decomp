@@ -128,7 +128,7 @@ void sprite_draw_buffer(void);
 void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy);
-void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
+void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height);
 void sprite_set_cell_grid(s16 origin_x, s16 origin_y, s16 width, s16 height, s16 columns, s16 rows);
 void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
 void sprite_add_mask(const FontDrawPacket *src);
@@ -152,7 +152,7 @@ void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct 
 void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
-void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
+void sprite_printf_outline(s32 x, s32 y, const char *format, f32 depth, ...);
 void sprite_round_outline_callback_0deg(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_round_outline_callback_22deg(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_round_outline_callback_45deg(const FontDrawPacket *packet, FontVertex *vertices);
@@ -162,10 +162,10 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
 void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
 
-void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void sprite_draw_frame(GXColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
-void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
-void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale);
+void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text);
+void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name);
 void sprite_draw_rank_icon(void *packet, u8 idx);
 extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
 char *ordinal_get_suffix(u32 number);
@@ -1154,7 +1154,7 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
 #define DRAW() SprToBuf((FontDrawPacket *)&packet)
 
 
-void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height) {
+void sprite_draw_nine_slice_tiled(void *sprite_packet, s32 border_width, s32 border_height, s32 width, s32 height) {
     FontDrawPacket *obj = sprite_packet;
     f32 texBottom;
     u32 dst_height;
@@ -1822,14 +1822,14 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
 
 // slightly deeper), then, unless the language is Japanese, a layer 3 lower through sprite_round_outline_bottom_callback.
 
-void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...) {
+void sprite_printf_outline(s32 x, s32 y, const char *format, f32 depth, ...) {
     char buffer[4096];
     __va_list args;
     FontVertexCallback callbacks[4] = { sprite_round_outline_callback_0deg, sprite_round_outline_callback_22deg, sprite_round_outline_callback_45deg, sprite_round_outline_callback_67deg };
     u32 i;
     f32 step;
 
-    PPC_VA_START(args, format);
+    PPC_VA_START(args, depth);
     vsprintf(buffer, format, args);
     PPC_VA_END(args);
 
@@ -2131,7 +2131,7 @@ GXColor color_blend(const GXColor *a, const GXColor *b, f32 t) {
 /* fzgx:end color_blend */
 
 /* fzgx:begin sprite_draw_frame */
-void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
+void sprite_draw_frame(GXColor *color, f32 a, f32 b, f32 c, f32 d, f32 e)
 {
     FontDrawPacket params = sprite_default_packet;
 
@@ -2140,8 +2140,8 @@ void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e)
     params.y = b;
     params.z = e;
     if (color != NULL) {
-        params.alpha = color[3] / 255.0;
-        params.color = *(GXColor *)color;
+        params.alpha = color->a / 255.0;
+        params.color = *color;
     }
     params.flags = 10;
     sprite_draw_nine_slice_margins(&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
@@ -2167,7 +2167,7 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
 /* fzgx:end sprite_draw_window */
 
 /* fzgx:begin sprite_draw_text_in_frame */
-void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t)
+void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text)
 {
     f32 s_local = s;
     FontDrawPacket p;
@@ -2192,8 +2192,8 @@ void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z,
     p.y = y;
     p.z = z;
     if (color != 0) {
-        p.alpha = color[3] / 255.0;
-        p.color = *(GXColor *)color;
+        p.alpha = color->a / 255.0;
+        p.color = *color;
     }
     p.flags = 10;
     sprite_draw_nine_slice_margins(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
@@ -2201,7 +2201,7 @@ void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z,
 /* fzgx:end sprite_draw_text_in_frame */
 
 /* fzgx:begin sprite_draw_text_in_window */
-void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 padding, f32 scale)
+void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name)
 {
 	f32 total;
 	f32 box_height;
@@ -2225,8 +2225,8 @@ void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z
 		rec.y = y;
 		rec.z = z;
 		if (color != 0) {
-			rec.alpha = (color[3] / 255.0);
-			rec.color = *(GXColor *)color;
+			rec.alpha = (color->a / 255.0);
+			rec.color = *color;
 		}
 		rec.flags = 10;
 

@@ -67,7 +67,7 @@ s32 ADXSJD_GetLpEndPos(AdxSjdHandle *handle) {
     return ADXB_GetLpEndPos(handle->decoder);
 }
 
-u32 ADXSJD_GetLpStartOfst(AdxSjdHandle *handle) {
+s32 ADXSJD_GetLpStartOfst(AdxSjdHandle *handle) {
     u32 offset;
     if (handle == 0) {
         offset = 0;
@@ -109,15 +109,15 @@ s32 ADXSJD_GetFormat(AdxSjdHandle *handle) {
     return ADXB_GetFormat(handle->decoder);
 }
 
-void ADXSJD_SetTrapDtLen(AdxSjdHandle *handle, u32 data_length) {
+void ADXSJD_SetTrapDtLen(AdxSjdHandle *handle, s32 data_length) {
     handle->trap_data_length = data_length;
 }
 
-void ADXSJD_SetTrapCnt(AdxSjdHandle *handle, u32 count) {
+void ADXSJD_SetTrapCnt(AdxSjdHandle *handle, s32 count) {
     handle->trap_count = count;
 }
 
-void ADXSJD_SetTrapNumSmpl(AdxSjdHandle *handle, u32 num_samples) {
+void ADXSJD_SetTrapNumSmpl(AdxSjdHandle *handle, s32 num_samples) {
     handle->trap_num_samples = num_samples;
 }
 
@@ -126,7 +126,7 @@ void ADXSJD_EntryTrapFunc(AdxSjdHandle *handle, AdxSjdTrapCallback function, voi
     handle->trap_object = object;
 }
 
-void ADXSJD_SetDecPos(AdxSjdHandle *handle, u32 position) {
+void ADXSJD_SetDecPos(AdxSjdHandle *handle, s32 position) {
     handle->decode_position = position;
 }
 
@@ -364,7 +364,7 @@ void ADXSJD_Start(AdxSjdHandle *handle) {
 void ADXSJD_TermSupply(AdxSjdHandle *handle) {
 }
 
-void ADXSJD_SetMaxDecSmpl(AdxSjdHandle *handle, u32 num_samples) {
+void ADXSJD_SetMaxDecSmpl(AdxSjdHandle *handle, s32 num_samples) {
     handle->max_decode_samples = num_samples;
     ADXB_SetAhxDecSmpl(handle->decoder, num_samples);
 }
