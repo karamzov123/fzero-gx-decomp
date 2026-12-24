@@ -1,3 +1,5 @@
+#include "rel/main_rel/alloc_api.h"
+#include "rel/main_rel/game_api.h"
 #include "rel/main_rel/coli_b_api.h"
 #include "game/race_state.h"
 #include "game/vec3.h"
@@ -36,7 +38,6 @@
 
 
 
-extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
 extern CarBody *car_get_body(int);
 extern CarProgress *car_get_progress(s32);
@@ -49,12 +50,7 @@ s32 Scenario_CompareS32(s32 op, s32 a, s32 b);
 s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
-extern int fade_is_fade_in(void);
-extern int game_is_restart_pending(void);
 extern void game_init_race_state(void *setup, u8 first_operand, u8 time_limit_laps, u8 course, u8 show_rank_tags, u8 racers, u32 flags);
-extern void game_set_time_limits(s32 context, s32 trigger, s32 gate1_seconds, s32 gate2_seconds, s32 gate3_seconds, u8 decrease_seconds);
-extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
-extern void game_set_rival_cars(u8 count, u8 *name_src, u8 *code_src, u32 *value_src);
 extern void car_place_on_start_grid_at_speed(f32);
 extern void *car_get_data(s8);
 extern void car_set_override_color(void *,u32);
@@ -65,7 +61,6 @@ extern u8 *coli_get_state(void);
 extern void coli_get_road_point(void *,f32,void *);
 extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
-extern s32 game_is_pause_flag_set(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
 #include "game/sound_streams.h"

@@ -1,3 +1,5 @@
+#include "rel/main_rel/replay_api.h"
+#include "rel/main_rel/ghost_api.h"
 #include "dol/av.h"
 #include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/alloc_api.h"
@@ -115,8 +117,6 @@ extern s32 SndSendSystemCommand(u16 id, u32 command, s16 value);
 extern s32 SndSendControlChange(u32 bank, u32 part, u32 command, u32 setting);
 extern void sound_play_course_out_se(s32 value);
 extern u32 game_get_race_mode(void);
-extern u32 ghost_get_count(void);
-extern s32 ghost_get_result(void);
 extern s8 car_get_kind(s8 index);
 extern int ADXT_GetStat(ADXTHandle *adxt);
 extern s32 ADXT_GetStatPause(ADXTHandle *object);
@@ -158,7 +158,6 @@ extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose(DVDFileInfo *fileInfo);
 extern s32 SndSendFxCommand(s32 command, u32 fx_word);
 extern u32 SndLoadBank(void *, u32);
-extern s32 replay_is_playing(void);
 extern void ADXT_StartFname(void *, const char *);
 #ifdef __MWERKS__
 extern Car *car_find_data_by_kind(s8 id);

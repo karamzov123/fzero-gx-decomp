@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/alloc_api.h"
 #include "rel/main_rel/effect_car_api.h"
@@ -578,19 +579,10 @@ extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 camera_is_sphere_visible(void *, f32);
 extern s32 camera_is_view_driving(u8);
 extern s32 camera_is_car_viewed(u8);
-extern void *car_get_body(int);
 extern u32 car_get_ground_normal(u32, struct BombGroundNormal *);
 extern void car_get_pos(int, void *);
-extern void car_get_body_mtx(int, void *);
-extern void car_get_model_mtx(int, void *);
-extern u32 car_get_flags(int);
-extern u32 car_get_surface_flags(int);
-extern f32 car_get_speed(int);
 extern void car_get_prev_pos(int, void *);
-extern s8 car_get_camera_slot(s32 index);
-extern void car_get_effect_pos(u32, Vec3 *);
 extern void *car_get_data(s8);
-extern u32 car_get_sect(u32 index);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);

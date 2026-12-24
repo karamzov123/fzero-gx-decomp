@@ -1,3 +1,4 @@
+#include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/burner_api.h"
 #include "msl/math_functions.h"
@@ -148,7 +149,6 @@ void ghost_disp_save_menu(void);
 void ghost_disp_decode_selected(void);
 void ghost_write_aram(u32 aramAddr, void *buf, u32 len);
 extern void * car_get_progress(s32);
-extern s32 replay_is_playing(void);
 void ghost_calc_race(void);
 extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);

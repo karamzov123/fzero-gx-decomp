@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "dol/sasnd.h"
 #include "rel/main_rel/bg_for_api.h"
@@ -47,14 +48,11 @@ extern CarBody *car_get_body(s32 index);
 #include "rel/main_rel/screen.h"
 extern u8 sound_scene_is_active;
 extern u8 sound_car_sounds_enabled;
-extern s32 game_is_sound_enabled(void);
-extern s16 game_get_submode(void);
 extern void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max);
 extern void car_get_pos(s32, Vec3 *);
 extern s32 camera_compare_car_dist(const u8 *lhs_index, const u8 *rhs_index);
 extern u32 car_get_flags(s32 index);
 extern f32 car_get_engine_speed(s32 index);
-extern s32 game_is_rolling_start(void);
 extern void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch, s8 *fine);
 extern void sound_play_car_engine_start_se(s32 car);
 extern u32 car_get_surface_flags(s32 index);
@@ -691,7 +689,6 @@ void camera_setup_view(u32 view) {
 }
 
 extern void av_copy_memset_lc(void *, u32, u32);
-extern s32 game_is_replay_enabled(void);
 
 void camera_reset_viewport(s32 index) {
     f32 width;

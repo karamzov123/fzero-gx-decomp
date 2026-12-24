@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
 #include "dol/lg.h"
@@ -14,7 +15,6 @@
 #include "rel/main_rel/objput_api.h"
 
 u32 alloc_pause_wait_frames[2];
-extern s32 game_is_replay_enabled(void);
 void game_get_race_state(RaceState *);
 extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/game_api.h"
 #include "dolphin/si.h"
 #include "rel/main_rel/replay_api.h"
 #include "minmax.h"
@@ -25,13 +26,11 @@ struct PadAxesView {
 };
 
 extern void reset_check(void *);
-extern s32 game_is_paused(void);
 extern u8 pad_get_controller_kind(u32 port);
 extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
 extern s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous);
 extern void pad_poll_raw(PADStatus *pads);
 extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
-extern s32 game_is_replay_enabled(void);
 extern void pad_update_controls(PadAxes *axes);
 extern void pad_update_repeat(void);
 extern s32 reset_is_requested(void);

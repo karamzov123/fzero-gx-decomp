@@ -1,3 +1,4 @@
+#include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "game/game_camera.h"
@@ -85,7 +86,6 @@ typedef struct LiveCameraVec {
 
 extern void *car_get_data(s8 index);
 extern f32 camera_update_uphill_blend(GameCamera *camera);
-extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void camera_get_view_preset(GameCamera *camera, CameraOutput *output);

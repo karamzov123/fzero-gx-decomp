@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 #include "msl/string.h"
 #include "version.h"
@@ -14,27 +15,11 @@ typedef struct TRKReplyBuffer {
     u8 pad_9[0x37];
 } TRKReplyBuffer;
 
-extern s32 TRKTargetStop(void);
-extern s32 TRKWriteUARTN(const void *data, u32 size);
-extern s32 TRKSetBufferPosition(TRKBuffer *, u32);
-extern uintptr_t TRKResetBuffer(TRKBuffer *, u32);
-extern s32 TRKMessageSend(TRKBuffer *);
-extern BOOL TRKTargetStopped(void);
-extern s32 TRKTargetContinue(void);
-extern u32 TRKTargetGetPC(void);
-extern s32 TRKTargetSingleStep(u32, BOOL);
-extern s32 TRKTargetStepOutOfRange(u32, u32, BOOL);
 extern DSError TRKTargetAccessDefault(u32, u32, TRKBuffer *, size_t *, BOOL);
 extern DSError TRKTargetAccessExtended1(u32, u32, TRKBuffer *, size_t *, BOOL);
-extern s32 TRKTargetAccessFP(u32 buffer, u32 lastRegister, TRKBuffer *message, size_t *registersLengthPtr, s32 read);
-extern s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, size_t *bytesReadOrWritten, BOOL readRegisters);
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
-extern s32 TRKTargetAccessMemory(uintptr_t buffer, u32 lastRegister, u32 *message, u32 registersLengthPtr, s32 read);
-extern void MWTRACE(u32, ...);
-extern s32 usr_puts_serial(const char *message);
-extern void SetUseSerialIO(u32 serialIO);
 
 #if VERSION == VERSION_PAL
 /* The PAL SDK's debugger also reads and writes audio RAM, which needs a 32-byte aligned buffer. */
@@ -66,7 +51,6 @@ typedef struct TRKMemoryRequest {
     u32 address;
 } TRKMemoryRequest;
 
-extern void __TRK_copy_vectors(void);
 extern void __TRK_reset(void);
 extern void TRKConstructEvent(void *event, u32 type);
 extern void TRKPostEvent(void *value);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/alloc_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/font_api.h"
@@ -499,8 +500,6 @@ extern void sels_disp_car_ratings(s16 car, s16 player, s32 unavailable, f32 farg
 #else
 extern void sels_disp_car_ratings(s32 car, s16 player, s32 unavailable, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 #endif
-extern int fade_is_fade_in(void);
-extern f32 fade_get_progress(void);
 extern void *car_get_name(s16 car, s16 language, void *name);
 extern void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy);
 extern void sels_disp_bottom_clasps(void);

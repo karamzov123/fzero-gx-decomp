@@ -1,3 +1,6 @@
+#include "rel/main_rel/bg_san_c_api.h"
+#include "rel/main_rel/bg_lig_api.h"
+#include "rel/main_rel/game_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/bg_common_api.h"
@@ -77,7 +80,6 @@ extern void bg_san_set_creature_prev_pos(const Vec3 *pos, s16 index);
 extern void bg_san_spawn_dust(void *pos, f32 scale);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
 extern void background_draw_start_grid(void);
-extern s32 game_is_rolling_start(void);
 extern s32 background_is_3p_or_4p();
 
 
@@ -137,7 +139,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
 extern u32 background_get_view_count_mask(void);
-extern s16 game_get_submode(void);
 extern u8 result_mode;
 extern s32 av_frame_wait_draw_done(void);
 extern void av_load_free_texture_list(void *textures);
@@ -188,7 +189,6 @@ extern void objput_draw_model_culled_mtxA(AvModelCullView *);
 extern void av_disp_draw_model(JointModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
-extern s32 bg_lig_register_entry(s32 rule, CourseObject *object);
 extern void bg_san_load(void);
 extern void bg_san_init(void);
 extern void bg_san_start(void);
@@ -207,15 +207,6 @@ extern void bg_big_draw(void);
 extern void bg_big_noop(void);
 extern s32 bg_big_register_model(u32, void *);
 extern s32 bg_big_register_entry(s32 mode, CourseObject *object);
-extern void bg_por_load(void);
-extern void bg_por_init(void);
-extern void bg_por_start(void);
-extern void bg_por_update(void);
-extern void bg_por_exit(void);
-extern void bg_por_draw(void);
-extern void bg_por_noop(void);
-extern s32 bg_por_register_model(u32, void *);
-extern s32 bg_por_register_entry(s32 kind, CourseObject *source);
 extern void bg_for_load(void);
 extern void bg_for_init(void);
 extern void bg_for_start(void);

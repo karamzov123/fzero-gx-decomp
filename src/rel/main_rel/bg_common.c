@@ -1,3 +1,4 @@
+#include "rel/main_rel/replay_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "game/main_rel/live_camera_types.h"
 #include "rel/main_rel/background_c_api.h"
@@ -1082,7 +1083,6 @@ extern u32 bg_common_marker_object_ids[2];
 
 extern u32 game_rand_seed;
 extern s32 camera_get_view_kind(s32);
-extern s32 replay_is_playing(void);
 extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
 extern void camera_reset_viewport(int);
@@ -1183,7 +1183,6 @@ void Starter(void *countdown) {
 #include "game/game_main.h"
 
 extern u32 camera_get_current_view_kind(void);
-extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void av_disp_set_cull_flip(s32);

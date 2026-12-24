@@ -1,3 +1,4 @@
+#include "rel/main_rel/memcard_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "sofdec/adx_lib.h"
 #include "rel/option/option_step_selection_api.h"
@@ -258,20 +259,6 @@ extern void sprite_draw_text_in_window(void *, f32, f32, f32, f32, f32, char *);
 extern void sprite_draw_text_in_window(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
 #define sprite_draw_text_in_window(color, x, y, z, w, h, name) (sprite_draw_text_in_window)(color, (name), (x), (y), (z), (w), (h))
 #endif
-extern void memcard_start_request(u8, u8, MemcardRequest *);
-extern u8 memcard_get_busy_slots(void);
-extern s32 memcard_get_result(void);
-extern int memcard_has_succeeded(void);
-extern void memcard_make_file_comment(u32, void *);
-extern void memcard_set_game_comment(void *);
-extern int memcard_is_card_inserted(s32 index);
-extern int memcard_get_game_card_serial(s64 *serial);
-extern s32 memcard_mount_and_check(u32);
-extern void memcard_unmount(s32 index);
-extern u32 memcard_find_existing_files(u32);
-extern void memcard_draw_error(s32, u8, u32, u32);
-extern void memcard_apply_game_data(void);
-extern u32 memcard_make_timestamp(void);
 #ifdef __MWERKS__
 /* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
  * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI

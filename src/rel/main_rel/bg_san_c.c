@@ -1,3 +1,4 @@
+#include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
@@ -54,7 +55,6 @@ void bg_por_init(void) {
 #include "types.h"
 #include "minmax.h"
 
-extern void camera_reset_viewport(s32 index);
 
 void bg_por_start(void) {
     BgPorWork *work = current_background.work;
@@ -68,7 +68,6 @@ void bg_por_start(void) {
     }
 }
 
-extern void camera_reset_viewport(s32 index);
 
 void bg_por_update(void) {
     s32 count;
@@ -263,9 +262,6 @@ Vec3 bg_por_last_car_pos[4];
 s32 bg_por_last_car = -1;
 #include "mathutil_data.h"
 
-extern s32 camera_is_live_course_shot(void);
-extern s32 camera_is_free_active(void);
-extern u32 camera_get_current_view_flags(void);
 extern CarProgress *car_get_progress(s32);
 
 extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);

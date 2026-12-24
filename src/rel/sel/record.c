@@ -1,3 +1,4 @@
+#include "rel/main_rel/spline_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/font_api.h"
@@ -30,7 +31,6 @@ extern u8 memcard_get_busy_slots(void);
 #include "game/pad.h"
 extern GamePad pad_buttons[4];
 extern u8 result_mode;
-extern s32 game_progress_is_course_owned(u8 value);
 #include "game/game_main.h"
 #include "font_color.h"
 #include "rel/main_rel/ranking_api.h"

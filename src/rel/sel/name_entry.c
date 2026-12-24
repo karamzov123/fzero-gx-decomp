@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
@@ -35,10 +36,6 @@
 #include "game/name_tables.h"
 #include "game/language.h"
 
-extern void SelS_DispSpriteBG(void);
-extern void SelS_DispPolygonBG(void *);
-extern void sels_disp_message_bar(const void *message);
-extern void sels_disp_button_guide(u32 buttons);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else

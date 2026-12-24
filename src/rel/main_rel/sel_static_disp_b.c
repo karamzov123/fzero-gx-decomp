@@ -1,3 +1,4 @@
+#include "rel/main_rel/face_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/mtx.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -241,8 +242,6 @@ extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 #endif
 extern s16 hud_draw_rank_faces(struct ResultFaceBounds *, u8, s32);
-extern s32 face_is_players_only(void);
-extern u8 face_get_entry_count(void);
 extern void gxutil_set_projectionv(struct ResultProjection *);
 extern f32 game_goal_record_max_speeds[4];
 extern u8 game_goal_record_destroy_counts[4];

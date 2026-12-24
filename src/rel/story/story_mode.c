@@ -1,3 +1,4 @@
+#include "rel/main_rel/som_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
 #include "dol/lg.h"
@@ -109,7 +110,6 @@ extern CarProgress *game_get_goal_record(u8 index, f32 *value, u8 *flag);
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
 extern void load_queue_reset_stream_buffer(void);
 extern void bitmap_preload(u32);
-extern s32 som_is_thread_running(void);
 extern void car_preload(void *);
 
 void story_mode_main(void);

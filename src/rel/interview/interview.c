@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_api.h"
 #include "dol/render.h"
 #include "rel/car_colchg/car_colchg_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -93253,8 +93254,6 @@ extern u8 game_menu_ports[4];
 
 
 
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_chara_car(s32 chara_id);
 
 /* rows of the debug menu; the last one, the language, is not in GFZJ01 */
 #define IV_ROWS VERSION_SELECT(5, 5, 4)
@@ -94325,8 +94324,6 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     event_set("RobDispClip", RobDispClip, obj, 10);
 }
 
-extern s16 sels_get_partner_chara_id(s16, s16);
-extern s16 sels_get_partner_num(s16);
 
 
 /* F-Zero AX (disc GFZJ8P Rev C, fzD.interview.rel, address 90003a94) clears the slots with the same 16-bit counter
@@ -94379,8 +94376,6 @@ void interview_load_robs(void) {
     }
 }
 
-extern s16 sels_get_chara_car(s32);
-extern s16 sels_get_partner_num(s16);
 
 
 /* Places the two characters of interview_robs[0] and [1], and the rest of each one's crew.
@@ -94837,10 +94832,7 @@ void interview_free_car(void) {
 /* The interview objects and .bss that interview_update_debug (the debug menu input) and interview_draw_debug (its display) share */
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
 extern void *free_camera_get(void);
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_chara_car(s32);
 extern void free_camera_enable_control(void);
-extern s16 sels_get_partner_num(s16);
 
 /* Steps slot->motion by dir, wrapping at count (the entries of the slot's table), and passes a change on to rob_set_motion.
  * REVIEW NOTE: the order of the parameters is not known; interview_update_debug compiles the same for every order. The count is an
@@ -95490,8 +95482,6 @@ void interview_chain_interviewer_motion(void *motion_name) {
     }
 }
 
-extern s16 sels_get_chara_car(s32);
-extern s16 sels_get_partner_num(s16);
 
 void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time) {
     Rob *object = interview_robs[0];
@@ -95546,8 +95536,6 @@ void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_t
 }
 
 
-extern s16 sels_get_chara_car(s32);
-extern s16 sels_get_partner_num(s16);
 
 void interview_chain_pilot_motion(void *motion_name, f32 farg0) {
     Rob *object = interview_robs[0];
@@ -95599,7 +95587,6 @@ void interview_lower_mike(InterviewWork *interview) {
 #include "sofdec/adxt.h"
 
 
-extern s16 sels_get_car_chara_id(s16);
 
 
 void interview_start_question_talk(InterviewWork *entry) {
@@ -95627,9 +95614,6 @@ void interview_start_question_talk(InterviewWork *entry) {
 // Starts the talk of the pilot and the partners for the chosen question.
 
 
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_chara_car(s32);
-extern s16 sels_get_partner_num(s16);
 void interview_start_answer_talk(InterviewWork *interview) {
     char name[0x80];
     Rob *rob = interview_robs[0];
@@ -95772,7 +95756,6 @@ void mot_light_disp(void *context) {
 
 
 
-extern s16 sels_get_car_chara_id(s16);
 
 InterviewScript *interview_load_scripts(u32 car) {
     char buf[128];

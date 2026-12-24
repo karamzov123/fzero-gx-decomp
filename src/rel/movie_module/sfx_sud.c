@@ -1,11 +1,8 @@
+#include "sofdec/sud_lib.h"
 #include "sofdec/sfx.h"
 
 /* sfx_sud.c (CRI SFX): the picture's user data. */
 
-extern s32 SUD_IsTypeC(const void *data, s32 size);
-extern s32 SUD_IsTypeD(const void *data, s32 size);
-void SUD_Finish(void);
-void SUD_Init(void);
 
 void SFX_SUD_Init(void) {
     SUD_Init();

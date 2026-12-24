@@ -1,3 +1,6 @@
+#include "rel/main_rel/som_api.h"
+#include "rel/main_rel/custom_memcard_api.h"
+#include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/game_b_api.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -467,7 +470,6 @@ u16 sel_course_enlarge_timer;
 extern int link_stub_zero_b(void);
 extern int link_is_off(void);
 extern s32 sels_is_time_over(void);
-extern u8 memcard_get_busy_slots(void);
 extern void sels_find_cup_course(s16, void *, void *);
 u8 sel_course_secret_armed;
 s32 sel_machine_config_rob_events[4];
@@ -479,9 +481,7 @@ RenderView sel_rob_views[4];
 extern void sels_clear_player_state(void *);
 extern void car_map_init_sel(s16 *, s16, CarMapCell *, s16, s16);
 extern void sels_set_machine_records(void *);
-extern int memcard_get_game_card_serial(s64 *serial);
 extern s32 memcard_enabled;
-extern int memcard_is_card_inserted(s32 index);
 extern void sels_init_car_color_sets(void);
 #include "game/game_main.h"
 extern u8 sel_record_course_id;
@@ -524,7 +524,6 @@ extern int link_stub_zero_c(void);
 extern int link_is_state(void);
 #define link_is_state(records) (link_is_state)()
 #endif
-extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
 extern void car_load_array(Car *, CarLoadEntry *, s8);
 extern void sels_clear_car_models(void *);
@@ -547,19 +546,9 @@ extern void sels_start_rob_decide_motion(s16, s16, void *, void *, void *);
 extern void * sels_get_rob_arc_path(s32, u32);
 u32 sel_card_load_calc_arg;
 s16 sel_time_attack_cursor;
-extern void custom_memcard_init(void *, void *);
-extern s32 custom_memcard_is_busy(void);
-extern void custom_memcard_request_load(void *, s32);
 SelPilotViewLoadState sel_pilot_view_load_states[4];
-extern int custom_memcard_get_last_slot(void);
-extern s32 memcard_get_result(void);
-extern void custom_memcard_exit(void);
-extern s32 som_is_thread_running(void);
 void *sel_cust_load_buffer;
 s32 sel_cust_load_is_requested;
-extern s32 memcard_get_probe_result(u32);
-extern int memcard_has_succeeded(void);
-extern void memcard_start_request(u8, u8, MemcardRequest *);
 u32 sel_game_data_loaded;
 u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;

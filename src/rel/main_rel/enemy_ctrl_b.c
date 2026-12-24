@@ -1,3 +1,5 @@
+#include "rel/main_rel/face_api.h"
+#include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/live_camera_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/bg_win_c_api.h"
@@ -369,8 +371,6 @@ struct HudLapTimeRowInput {
 /* hud_draw_course_map_marks */
 
 
-extern s32 camera_is_free_active(void);
-extern s8 camera_get_mode(void);
 extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
 extern void game_get_race_state(void *out);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
@@ -389,14 +389,9 @@ extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
 extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
 #define sprite_printf_outline(x, y, fmt, wide_anchor_x) (sprite_printf_outline)((s32)(x), (s32)(y), (wide_anchor_x), (fmt))
 #endif
-extern u8 camera_get_3p_layout(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 extern CarProgress *car_get_progress(s32 index);
-extern EnemyCtrlFace *face_get_entry(s32);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
-extern s32 face_is_players_only(void);
-extern u8 face_get_entry_count(void);
-extern FaceListEntry *face_find_by_rank(s32 player);
 
 
 extern const f64 hud_int_to_double_bias;

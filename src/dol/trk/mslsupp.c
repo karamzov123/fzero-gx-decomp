@@ -1,10 +1,9 @@
+#include "dol/trk.h"
 #include "msl/file_callbacks.h"
 #include "types.h"
 
 #include "msl/file.h"
 
-extern u8 GetUseSerialIO(void);
-extern s32 GetTRKConnected(void);
 extern u8 TRKPositionFile(u32 command, u32 handle, void *position, u8 mode);
 extern u32 TRKCloseFile(u32, u32);
 extern u32 TRKOpenFile(u32, const void *, u32, void *);

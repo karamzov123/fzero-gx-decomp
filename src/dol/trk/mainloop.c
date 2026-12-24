@@ -1,3 +1,4 @@
+#include "dol/trk.h"
 #include "types.h"
 
 
@@ -27,17 +28,12 @@ typedef struct TRKEvent {
     MessageBufferID msgBufID;
 } TRKEvent;
 
-void TRKGetInput(void);
 
 extern void *gTRKInputPendingPtr;
 
-extern void *TRKGetBuffer(int index);
 
-void *TRKGetBuffer(int idx);
 
-extern BOOL TRKDispatchMessage(TRKBuffer *buffer);
 
-s32 TRKTargetContinue(void);
 
 BOOL TRKGetNextEvent(TRKEvent *event);
 
@@ -45,9 +41,7 @@ void TRKDestructEvent(TRKEvent *);
 
 s32 TRKTargetInterrupt(TRKEvent *event);
 
-DSError TRKTargetSupportRequest();
 
-extern BOOL TRKTargetStopped(void);
 
 static inline void TRKHandleRequestEvent(TRKEvent *event) {
     TRKBuffer *buffer = TRKGetBuffer(event->msgBufID);

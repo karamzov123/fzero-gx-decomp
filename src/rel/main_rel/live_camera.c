@@ -1,3 +1,4 @@
+#include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/frustum_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/spline_api.h"
@@ -135,7 +136,6 @@ extern u32 car_get_flags(int index);
 extern void camera_set_forced_view_count(u8 value);
 extern void camera_set_first_view_car(s16 value);
 #include "game/name_tables.h"
-extern s32 replay_is_playing(void);
 extern u16 bitmap_get_image_height(u32 value);
 extern void sprite_draw_nine_slice_margins(void *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
@@ -175,8 +175,6 @@ extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_ground_normal(int index, void *out);
 extern s32 coli_find_nearest_sect(void *pos, void *out_ratio);
-extern u32 replay_get_total_frames(void);
-extern u32 replay_get_frame(void);
 extern void camera_set_view_cut(u8 index);
 extern s32 mathutil_atan2(f32, f32);
 extern void mathutil_vec_set_len(Vec3 *, Vec3 *, f32);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/alloc_api.h"
 #include "dol/render.h"
 #include "dol/av.h"
 #include "dol/lg.h"
@@ -82,10 +83,6 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 #define FRAMES(n) (n)
 #endif
 extern void game_exit(void);
-extern int fade_is_fade_in(void);
-extern void debug_save_reset(void);
-extern s32 debug_save_update_buffer(void);
-extern void debug_save_apply_loaded(void);
 extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 extern void game_set_demo_player_car_count(u8);

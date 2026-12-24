@@ -1,3 +1,4 @@
+#include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bg_aur_b_api.h"
 #include "rel/main_rel/bg_cas_c_api.h"
@@ -155,7 +156,6 @@ extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist
 extern void light_load_obj(GXLightObj *, int);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern s32 memcard_has_error(void);
 #include "rel/main_rel/task_manager.h"
 extern void car_free_emblem_models(Car *);
 
@@ -1238,12 +1238,6 @@ s16 emb_paste_count_emblems(MachineEmblem *entry) {
     return count;
 }
 
-extern void memcard_init_file_lists(void);
-extern u8 memcard_get_busy_slots(void);
-extern int memcard_is_card_inserted(s32 index);
-extern void memcard_request_file_list(s32, u32);
-extern int memcard_has_succeeded(void);
-extern void memcard_free_file_lists(void);
 
 
 /* copies one card entry's 0x2000-byte block into a new allocation of its bank */

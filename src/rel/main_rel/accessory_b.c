@@ -1,3 +1,4 @@
+#include "rel/main_rel/replay_api.h"
 #include "dol/mtx.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/bg_lig_api.h"
@@ -63,7 +64,6 @@ extern f32 car_get_course_gap(u32, s32);
 extern u32 ghost_get_count(void);
 extern u8 *ghost_get_label(u32);
 extern s32 ghost_is_shown(void);
-extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_project_to_screen(void *, void *, f32);
 extern void gx_cache_set_projection(void *, s32);
 

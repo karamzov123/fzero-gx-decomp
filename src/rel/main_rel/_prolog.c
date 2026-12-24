@@ -1,3 +1,4 @@
+#include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/reset_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
@@ -115,10 +116,7 @@ extern u32 av_frame_set_draw_sync(void);
 extern u16 av_frame_set_draw_sync(void);
 #endif
 extern void memcard_draw(void);
-extern s32 efb_peek_is_enabled(void);
 extern s32 av_frame_wait_draw_done(void);
-extern void efb_peek_read(void);
-extern void efb_peek_draw(void);
 extern u32 av_frame_get_fifo_used(void);
 extern void parts_init_name_codes(void *data, s16 value);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);

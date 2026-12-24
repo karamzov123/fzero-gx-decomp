@@ -1,3 +1,4 @@
+#include "dol/odemuexi2.h"
 #include "dol/trk.h"
 #include "types.h"
 
@@ -17,13 +18,6 @@ extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
 extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
-extern void DBClose(void);
-extern void DBOpen(void);
-extern s32 DBWrite(const void *src, int size);
-extern s32 DBRead(void *buffer, u32 count);
-extern s32 DBQueryData(void);
-extern u32 DBInitInterrupts(void);
-extern void DBInitComm(u32 *input_pending, u32 callback);
 
 s32 gdev_cc_initialized __attribute__((aligned(16)));
 extern u8 gdev_recv_buffer[0x500];

@@ -1,3 +1,4 @@
+#include "rel/main_rel/ranking_b_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
@@ -119,12 +120,6 @@ extern struct ProfileState profile_state;
 
 
 #include "rel/main_rel/task_manager.h"
-extern void StaffRollStop(void);
-extern s32 StaffRollIsActive(void);
-extern s32 StaffRollIsFinished(void);
-extern f32 StaffRollInit(u32, u32, f32);
-extern void StaffRollMain(void *context);
-extern void StaffRollDisp(void *context);
 #include "game/rel_module.h"
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */

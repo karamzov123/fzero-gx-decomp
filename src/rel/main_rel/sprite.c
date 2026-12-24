@@ -1,3 +1,4 @@
+#include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/ranking_d_api.h"
 #include "rel/main_rel/perspective.h"
@@ -112,10 +113,6 @@ extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
-extern u16 screen_get_fb_width(void);
-extern u16 screen_get_xfb_height(void);
-extern s8 screen_is_wide(void);
-extern s32 screen_get_mode(void);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);

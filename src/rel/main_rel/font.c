@@ -1,3 +1,4 @@
+#include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "dolphin/ar.h"
@@ -107,9 +108,6 @@ extern void *OSAllocFromArenaLo(u32, u32);
 
 void font_grow_text_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void font_grow_highlight_bounds(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
-extern u16 screen_get_fb_width(void);
-extern u16 screen_get_xfb_height(void);
-extern s32 screen_get_mode(void);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #include "game/mode.h"
 #include "game/pad_state.h"

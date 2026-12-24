@@ -1,3 +1,6 @@
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "rel/main_rel/game_api.h"
@@ -115,9 +118,6 @@ extern u8 game_menu_ports[4];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern s8 camera_set_type(s8 type, u32 car_index);
-extern void camera_reset_viewport(s32);
-extern void camera_manager_destroy(void);
 extern void game_get_race_state(RaceState *);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, s32, s32, s32, s32);
 extern void sprite_set_wide_anchor(u32);
@@ -138,27 +138,12 @@ extern void sound_stream_fade(u32, s32);
 #endif
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern s32 game_progress_is_master_class_new(void);
-extern void game_progress_clear_master_class_new(void);
-extern s32 game_progress_is_diamond_cup_new(void);
-extern void game_progress_clear_diamond_cup_new(void);
 extern void get_line_update(void *);
-extern s16 sels_get_chara_car(s32 chara_id);
-extern s16 sels_get_stock_car(s16);
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_partner_num(s16);
-extern s16 sels_get_partner_chara_id(s16, s16);
-extern s16 sels_get_cup_course(s16, s16);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightPos(LightObj *, f32, f32, f32);
 extern void GXInitLightDir(LightObj *, f32, f32, f32);
 extern void GXInitLightColor(LightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern s32 camera_is_free_active(void);
-extern void free_camera_update(void);
-extern void camera_set_wide_pers_level(u8);
-extern void camera_set_view_state(u8, s16);
-extern LiveCamera *live_camera_get(void);
 
 void winning_mode_main(void);
 void winning_mode_draw(void);

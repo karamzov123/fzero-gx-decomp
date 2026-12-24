@@ -1,3 +1,4 @@
+#include "sofdec/adx_lib.h"
 #include "sofdec/mwsfd.h"
 #include "sofdec/lsc.h"
 #include "sofdec/sfd_lib.h"
@@ -7,8 +8,6 @@
  * inlining, so this file is in the opposite order of the retail code. The call that retail does
  * not keep is marked; its message is in the retail .rodata of this file. */
 
-extern int ADXM_IsSetupThrd(void);
-extern void ADXM_WaitVsync(void);                                   /* ADXM_WaitVsync */
 
 MwsPlayer *mwsfd_hn_last; /* mwsfd_hn_last */
 int mwg_vcnt; /* mwg_vcnt */

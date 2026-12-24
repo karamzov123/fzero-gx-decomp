@@ -1,3 +1,5 @@
+#include "rel/main_rel/som_api.h"
+#include "rel/main_rel/camera_api.h"
 #include "sofdec/adx_lib.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/live_camera_api.h"
@@ -304,11 +306,6 @@ typedef struct {
 } GameMenuWidget;
 
 #include "dolphin/ar.h"
-extern s16 camera_get_game_view_car(u32 index);
-extern s32 camera_is_free_active(void);
-extern u32 camera_get_current_view_kind(void);
-extern void camera_set_wide_pers_level(u8);
-extern void free_camera_update(void);
 extern void get_line_update(void *);
 extern void sels_init_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
@@ -319,7 +316,6 @@ extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskMan
 extern void sels_update_player_wait(PlayerWait *);
 extern void sels_set_machine_records(void *);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
-extern s32 som_is_thread_running(void);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
 extern void event_set_free_func(u32 task, void *func);
 extern void event_set_current_func(void (*func)(void));
@@ -331,12 +327,7 @@ extern void bitmap_preload(s32);
 extern void bitmap_destroy_heap(s32);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_reset_objects(void);
-extern s8 camera_set_type(s8 type, u32 car_index);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
-extern void camera_reset_all_views(void);
-extern void camera_reset_viewport(u32);
-extern void camera_manager_destroy(void);
-extern void camera_change_view_car(void);
 #ifdef __MWERKS__
 extern u32 ScrefcSetMode(s32, const void *, s32);
 #else
@@ -372,7 +363,6 @@ extern void *car_get_progress(int index);
 extern s8 car_get_count(void);
 #if VERSION == VERSION_JPN
 extern u8 car_get_player_count(void);
-extern void camera_set_forced_view_count(u8 value);
 #endif
 extern u8 car_get_rank(s32);
 extern Car *car_get_data(s8 index);

@@ -1,3 +1,4 @@
+#include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bg_for_api.h"
 #include "rel/customize/emblem_api.h"
 #include "rel/customize/emb_paste_editor_api.h"
@@ -92,8 +93,6 @@ s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
 #else
 s32 game_progress_is_part_owned(s32); /* rel/main_rel/spline_d.c */
 #endif
-s16 parts_get_part_of_kind(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
-s16 parts_get_count_of_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 car_is_owned(s16); /* rel/main_rel/car.c */
 void game_progress_get_item(s16, void *); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
@@ -119,13 +118,9 @@ void game_progress_add_music_to_shop(s32); /* rel/main_rel/spline_d.c */
 #else
 #endif
 #ifdef __MWERKS__
-extern s16 parts_get_count(void);
 #else
-int parts_get_count(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 #endif
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
-u32 parts_get_flags(s16); /* rel/main_rel/sel_static_disp_c.c */
-s16 parts_get_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
 void parts_set_color_record(void *); /* rel/main_rel/bg_aur_b.c */
 #ifdef __MWERKS__
 void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
