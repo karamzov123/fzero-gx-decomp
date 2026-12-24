@@ -157,8 +157,8 @@ s32 font_get_line_count(const char *text);
 s32 font_get_char_count(const char *text);
 f32 font_measure(s32 mode, const char *str);
 void font_make_pad_format(char *out, const char *format, const char *text, const char *prefix);
-void font_file_dma_done_callback(u32 request);
-void font_glyph_dma_done_callback(u32 request);
+void font_file_dma_done_callback(uintptr_t request);
+void font_glyph_dma_done_callback(uintptr_t request);
 void font_load_file_to_aram(void);
 void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer);
 void font_test_init(void);
@@ -2490,11 +2490,11 @@ void font_make_pad_format(char *out, const char *format, const char *text, const
     sprintf(out, format, length + extra_count);
 }
 
-void font_file_dma_done_callback(u32 request) {
+void font_file_dma_done_callback(uintptr_t request) {
     font_file_dma_busy = 0;
 }
 
-void font_glyph_dma_done_callback(u32 request) {
+void font_glyph_dma_done_callback(uintptr_t request) {
     font_glyph_dma_busy = 0;
 }
 

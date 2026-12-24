@@ -1057,7 +1057,7 @@ extern s32 camera_get_view_kind(s32);
 extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
 extern void camera_reset_viewport(int);
-extern void starter_compo_read_done_callback(u32 request);
+extern void starter_compo_read_done_callback(uintptr_t request);
 
 
 void Starter(void *countdown) {
@@ -1783,7 +1783,7 @@ s32 starter_compo_decode_thread(void) {
 
 extern s32 starter_compo_decode_thread(void);
 
-void starter_compo_read_done_callback(u32 request) {
+void starter_compo_read_done_callback(uintptr_t request) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {
         return;
     }

@@ -51,7 +51,7 @@ void __ARQServiceQueueLo(void) {
 }
 
 // __ARQCallbackHack: empty in retail (single blr).
-void __ARQCallbackHack(u32 request) {
+void __ARQCallbackHack(uintptr_t request) {
 }
 
 

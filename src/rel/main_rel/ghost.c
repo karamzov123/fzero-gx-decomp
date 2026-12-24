@@ -147,7 +147,7 @@ void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *, void *, s8, f32);
 extern void car_draw_parts_immediate(void *, void *, s8, f32);
-void ghost_aram_done(u32 request);
+void ghost_aram_done(uintptr_t request);
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);
 extern void mathutil_mtxA_rotate_z(s32 value);
 extern void mathutil_mtxA_rotate_y(s32 value);
@@ -3372,7 +3372,7 @@ void ghost_clear_list(s32 unused) {
 
 // Set the transfer completion flag for the asynchronous callback.
 
-void ghost_aram_done(u32 request) {
+void ghost_aram_done(uintptr_t request) {
     ghost_aram_transfer_done = 1;
 }
 
