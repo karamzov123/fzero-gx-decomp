@@ -430,7 +430,7 @@ static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *
 /* Every field write leaves through the one failure exit of adxsje_output_header. */
 #define ADXSJE_WRITE(source, element_size, count)                                  \
     if (adxsje_write68((source), (element_size), (count), output) != (count)) {    \
-        goto fail;                                                                 \
+        goto fail; /* one failure exit, as in the original control flow */                \
     }
 
 s32 adxsje_output_header(AdxSjeHandle *encoder, SJ *output) {
