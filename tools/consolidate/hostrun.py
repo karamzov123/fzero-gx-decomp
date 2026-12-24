@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """Run the parts of the host build that need no graphics, sound or console hardware, and check them.
 
-  hostrun.py [AREA ...]      areas: math runtime lz arc thp audio video saves load collision (default: all)
+  hostrun.py [AREA ...]      areas: math runtime lz arc thp audio video saves load collision course motion (default: all)
 
 Builds hostrun.c once per area with the game files it exercises, with the host's gcc, AddressSanitizer and
 UndefinedBehaviorSanitizer, and prints per group "ok", "DIFF" (with the first differences) or "CRASH". A group that fails
 for an understood reason says which after "known:"; any other DIFF or CRASH makes the exit status 1. The lz area reads
 a retail file from orig/ and compares with tools/avlz.py; the audio, video, saves and load areas
-(hostrun_data.c) read the Japanese disc image, audio and video compare with ffmpeg; without those they are "NOT RUN".
+(hostrun_data.c) and the course and motion areas (hostrun_course.c, with files that hostconv.py converts at run time)
+read the Japanese disc image, audio and video compare with ffmpeg; without those they are "NOT RUN".
 Nothing from orig/ is written outside build/hostrun/. Needs a configured build (build/GFZE01/include). This is a probe
 for faults of the host build, not a proof of the game.
 """
 import concurrent.futures as cf, pathlib, re, shutil, subprocess, sys
 
-sys.path.insert(0, 'tools')
+sys.path[:0] = ['tools', 'tools/consolidate']
 import avlz
+import hostconv
 import linecrypt
 
 FLAGS = ('-std=c11 -fno-common -w -O1 -g -fno-strict-aliasing -fsanitize=address,undefined -DBUILD_VERSION=0 -DVERSION_GFZE01 '
@@ -38,7 +40,9 @@ AREAS['video'] = [f'src/rel/movie_module/{n}.c' for n in MPV] + [f'src/dol/adx/{
 AREAS['saves'] = [f'src/rel/main_rel/{n}.c' for n in ('replay', 'ghost', 'ranking')] + ['src/rel/replay/replay_mode.c']
 AREAS['load'] = ['src/rel/main_rel/load.c', 'src/rel/main_rel/som.c', 'src/dol/av/avfile.c']
 AREAS['collision'] = [f'src/rel/main_rel/{n}.c' for n in ('coli', 'coli_b', 'phys', 'frustum')] + ['src/dol/av/avcopy.c', *AREAS['math'][:3]]
-DATA_AREAS = {'audio', 'video', 'saves', 'load', 'collision'}      # in hostrun_data.c
+AREAS['course'] = [f'src/rel/main_rel/{n}.c' for n in ('stcoli', 'coli', 'enemy_ctrl', 'background_b', 'background_c', 'som')] + AREAS['math'][:3]
+AREAS['motion'] = [f'src/rel/main_rel/{n}.c' for n in ('motasglist', 'motasglist_b', 'game_b')] + AREAS['math'][:3]
+HARNESS = dict.fromkeys(('audio', 'video', 'saves', 'load', 'collision'), 'hostrun_data.c') | dict.fromkeys(('course', 'motion'), 'hostrun_course.c')
 OUT = pathlib.Path('build/hostrun')
 DISC = pathlib.Path('orig/GFZJ01.iso')      # the Japanese disc image, for the areas that need game files
 LZ_FILE = pathlib.Path('orig/GFZE01/files/enemy_line/line__.bin')
@@ -103,6 +107,37 @@ def load_args():
     return [str(packed), str(reference)]
 
 
+def disc_folder(name):
+    out = OUT / 'disc' / f'{name}_all'
+    if not out.exists():
+        out.mkdir(parents=True)
+        sh('build/tools/dtk', 'vfs', 'cp', '--no-decompress', f'{DISC}:files/{name}', str(out))
+    return out
+
+
+def course_args():
+    args = []
+    for path in sorted(disc_folder('stage').rglob('COLI_COURSE*.lz')):
+        name, original = path.name, avlz.decompress(path.read_bytes())
+        for label, data in ((f'course{name[11:13]}', original), (name, hostconv.pack(hostconv.convert(original, hostconv.COURSE, 'File')[0]))):
+            (OUT / label).write_bytes(data)
+            args += [label, str(OUT / label)]
+    for path in disc_folder('enemy_line').rglob('line[0-9]*.bin'):
+        args += [path.name, str(path)]
+    return args
+
+
+def motion_args():
+    args, readers = [], {'.skl': hostconv.skeleton, '.mta': hostconv.motions, '.mal': hostconv.motion_list}
+    out = OUT / 'motion_files'
+    out.mkdir(exist_ok=True)
+    for path in sorted(disc_folder('motion').rglob('*.m*')) + sorted(disc_folder('motion').rglob('*.skl')):
+        data = path.read_bytes()
+        (out / path.name).write_bytes(readers[path.suffix](data))
+        args += [path.name, str(out / path.name), '=' + path.name, str(path)]
+    return args
+
+
 def build(area):
     objs = []
     for src in AREAS[area]:
@@ -117,7 +152,7 @@ def build(area):
             sh('objcopy', f'--redefine-syms={renames}', o)
     harness = OUT / f'{area}__hostrun.o'
     sh('gcc', *FLAGS, f'-DHOSTRUN_{area.upper()}', '-c',
-       f'tools/consolidate/hostrun{"_data" if area in DATA_AREAS else ""}.c', '-o', str(harness))
+       f'tools/consolidate/{HARNESS.get(area, "hostrun.c")}', '-o', str(harness))
     exe = OUT / area
     # What the files reference and nothing here calls (graphics, DVD, OS) stays unresolved.
     sh('gcc', *FLAGS, '-no-pie', '-Wl,--unresolved-symbols=ignore-all', str(harness), *objs, '-lm', '-o', str(exe))

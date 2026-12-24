@@ -6,45 +6,9 @@
 #include "dolphin/os/OSError.h"
 #include "mathutil.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "psvec.h"
 #include "game/rand.h"
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BgTowVec;
-
-
-/* The search lights: the main object, the other parts and one camera setup per view. */
-typedef struct {
-    s32 partCount;
-    s32 camPointCount;
-    CourseObject *main;
-    CourseObject *parts[16];
-    s32 isFlash[16];
-    BgTowVec pos[4];
-    BgTowVec dir[4];
-    BgTowVec up[4];
-    f32 car_mtx[4][12];
-    BgTowVec target[4];
-    BgTowVec road_forward[4];
-    f32 look_mtx[4][12];
-    f32 camPointMtx[16][12];
-} BgTowSearch;
-
-/* The background work of the tower stage (current_background.work). */
-typedef struct {
-    s32 windowCount;
-    CourseObject *windows[64];
-    s32 tex_row[64];
-    f32 window_tex_s[64];
-    f32 window_tex_t[64];
-    f32 window_tex2_t[64];
-    f32 windowMtx[64][12];
-    void *model;
-    BgTowSearch search;
-} BgTowWork;
 
 extern u32 game_rand_seed;
 #include "mathutil_data.h"

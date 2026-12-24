@@ -21,6 +21,7 @@
 #include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "dol/av_model.h"
 #include "rel/main_rel/background_curve.h"
 #include "fpscr.h"
@@ -723,7 +724,28 @@ char *background_file_names[22] = {
     NULL,
 };
 u32 background_work_sizes[22] = {
-    0x0, 0x4, 0x202C0, 0x202C0, 0x18B0, 0x18B0, 0xFD80, 0xFD80, 0x1C60, 0x1C60, 0x226C, 0x764, 0x764, 0x174, 0x1B1E8, 0x1704, 0x2748, 0x4, 0x4, 0x157CC, 0x128, 0x0,
+    0x0,
+    0x4,
+    0x202C0,
+    0x202C0,
+    sizeof(BgBigWork),
+    sizeof(BgBigWork),
+    (sizeof(BgLigWork) + 31) & ~31,
+    (sizeof(BgLigWork) + 31) & ~31,
+    sizeof(BgSanWork),
+    sizeof(BgSanWork),
+    sizeof(BgForWork),
+    0x764,
+    0x764,
+    0x174,
+    0x1B1E8,
+    sizeof(BgTowWork),
+    sizeof(BgAurWork),
+    0x4,
+    0x4,
+    sizeof(RankingWork),
+    sizeof(BgWinGxWork),
+    0x0,
 };
 BackgroundNameRule *background_model_rules[22] = {
     NULL,
@@ -2689,17 +2711,12 @@ void background_find_start_models(int course_id) {
     background_for_each_named_model(table, (FilterCallback)background_register_start_model);
 }
 
-typedef struct {
-    u8 pad[0x468];
-    f32 value;
-} ColiStateGridView;
-
 void background_init_start_grid(void) {
     f32 value;
     s32 offset;
     s32 i;
     s32 count;
-    ColiStateGridView *result;
+    ColiState *result;
 
     value = 0.0f;
     current_background.start_board_active = 1;
@@ -2710,7 +2727,7 @@ void background_init_start_grid(void) {
     }
 
     if (stcoli_data != 0) {
-        result = (ColiStateGridView *)coli_get_state();
+        result = (ColiState *)coli_get_state();
         count = stcoli_data->segment_count;
         if (count > 0) {
             count--;
@@ -2718,7 +2735,7 @@ void background_init_start_grid(void) {
             count = 0;
         }
         coli_calc_road_frames(count, 1.0f, 0);
-        value = result->value;
+        value = result->probes[0].road_flat_width;
     }
 
     i = 0;

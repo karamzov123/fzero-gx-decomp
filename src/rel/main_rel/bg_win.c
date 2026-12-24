@@ -2,6 +2,7 @@
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 
 /* String-resource layout shared by the endian conversion and name lookup.
@@ -33,23 +34,6 @@ typedef struct {
     u8 pad_8[0x8];
 } BgWinStrings;
 
-typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
-typedef struct {
-    u8 pad_0[0x04];
-    BgWinGxPos positions[5];
-    u8 pad_40[0x0C];
-    CourseObject *win_object_kind_2;
-    CourseObject *win_object_kind_3;
-    CourseObject *win_object_kind_4;
-    CourseObject *win_object_kind_5;
-    u8 podium_spot_count;
-    u8 bg_count;
-    u8 ground_count;
-    u8 pad_5F;
-    CourseObject *podium_spot_objects[5];
-    CourseObject *podium_objects[20];
-    CourseObject *ground_objects[20];
-} BgWinGxWork;
 extern s32 mathutil_str_equal(const char *a, const char *b);
 BgWinStrings bg_win_strings;
 

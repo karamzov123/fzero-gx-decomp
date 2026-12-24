@@ -9,7 +9,7 @@
 
 typedef struct RelocData {
     u32 count;
-    u32 values[1];
+    uintptr_t values[1];
 } RelocData;
 
 extern void *alloc_from_extra_mem_top(uintptr_t size, u32 align);
@@ -139,7 +139,7 @@ void scene_models_free(u32 index) {
 
 void offset_table_relocate(void *raw) {
     RelocData *data = (RelocData *)raw;
-    u32 *values = data->values;
+    uintptr_t *values = data->values;
     u32 count = data->count;
     u32 i = 0;
 

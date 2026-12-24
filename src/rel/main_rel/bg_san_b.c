@@ -5,6 +5,7 @@
 #include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/bg_san.h"
 
 extern void bg_big_update_waters(void);
@@ -23,30 +24,6 @@ void bg_big_load(void) {
 }
 
 
-
-typedef struct {
-    void *object;
-    f32 pos_x;
-    f32 pos_y;
-    f32 pos_z;
-    u8 pad_10[0xC];
-    u32 mtx;
-    u8 pad_20[0x2C];
-    f32 max_scale;
-} BgBigPool;
-
-/* the work memory of the bg_big course */
-typedef struct BgBigWork {
-    u8 pad_000[0x10];
-    s32 count;
-    BgBigPool entries[30];
-    u8 pad_974[0x2C];
-    u32 per_view_words[84];
-    f32 unread_radius;
-    u8 pad_AF4[0xE0];
-    void *water_tex;
-    CourseFlare flare;
-} BgBigWork;
 
 void bg_big_init(void) {
     BgBigWork *obj;

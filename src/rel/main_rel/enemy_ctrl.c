@@ -8,6 +8,7 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "game/pad.h"
+#include "game/scene_work.h"
 extern GamePad pad_buttons[4];
 extern void mathutil_mtxA_rigid_inv_tf_point(void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
@@ -20,19 +21,6 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "rel/main_rel/replay_api.h"
 
 typedef struct EnemyFile EnemyFile;
-
-struct EnemyRoadProbe {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[4];
-    f32 capsule_flat_width;
-    u8 pad_40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    u8 pad_70[0xC];
-    u32 m_search;
-};
 
 typedef struct {
     u32 zone;
@@ -154,13 +142,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 laneCount;
-    u8 pad_20[0x3E0];
-    struct EnemyRoadProbe lanes[1];
-} EnemyTrack;
-
 typedef struct CpuOutput {
     u32 flags;
     f32 steer;
@@ -186,7 +167,7 @@ typedef struct CpuOutputCar {
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
 extern void *stcoli_get_cpu_zones(void);
 extern void *coli_get_state(void);
-extern void coli_get_road_point(struct EnemyRoadProbe *lane, f32 t, f32 *dst);
+extern void coli_get_road_point(ColiProbe *lane, f32 t, f32 *dst);
 #ifdef __MWERKS__
 extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
 #else
@@ -525,7 +506,7 @@ static inline void cpu_init_slots(s32 index) {
     f32 mid;
     f32 *dest;
     u32 sublane;
-    EnemyTrack *t;
+    ColiState *t;
     f32 sect_param;
     k = index;
     for (e = enemy_ctrl_cpu_zones; e->end > -1.0; index++, e++) {
@@ -546,11 +527,11 @@ static inline void cpu_init_slots(s32 index) {
         dest = ((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
         sublane = e->group;
         coli_calc_road_frames(coli_find_sect_at_distance(&sect_param, e->start, 0), sect_param, 0);
-        t = (EnemyTrack *)coli_get_state();
-        if (sublane == 0 && t->laneCount > 1) {
+        t = coli_get_state();
+        if (sublane == 0 && t->branch_record_count > 1) {
             sublane = 1;
         }
-        coli_get_road_point(&t->lanes[sublane], mid, dest);
+        coli_get_road_point(&t->probes[sublane], mid, dest);
         ((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->zone = index;
         ((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->mask = 0;
         k += sizeof(CpuSlot);
@@ -558,7 +539,7 @@ static inline void cpu_init_slots(s32 index) {
 }
 
 void enemy_ctrl_init(Machine *cars) {
-    EnemyTrack *track;
+    ColiState *track;
     s32 loaded;
     EnemyFile *fp;
     s32 i;
@@ -600,18 +581,18 @@ void enemy_ctrl_init(Machine *cars) {
         av_file_change_dir("..");
     }
 
-    track = (EnemyTrack *)coli_get_state();
+    track = coli_get_state();
     prev = 0;
     for (i = 0; i < 512; i++) {
         prev = coli_find_sect_at_distance(&sect_ratio, i * enemy_ctrl_line_step, prev);
         coli_calc_road_frames(prev, sect_ratio, 0);
         for (j = 0; j < 4; j++) {
-            if (track->laneCount == 1) {
+            if (track->branch_record_count == 1) {
                 lane = 0;
             } else {
-                lane = j % (track->laneCount - 1) + 1;
+                lane = j % (track->branch_record_count - 1) + 1;
             }
-            coli_get_road_point(&track->lanes[lane], enemy_ctrl_line_data[j * 512 + i] / 256.0, enemy_ctrl_line_points[j * 512 + i]);
+            coli_get_road_point(&track->probes[lane], enemy_ctrl_line_data[j * 512 + i] / 256.0, enemy_ctrl_line_points[j * 512 + i]);
         }
     }
 

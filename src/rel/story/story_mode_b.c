@@ -7,6 +7,7 @@
 #include "game/hud_source.h"
 #include "game/pad_state.h"
 #include "game/race_select.h"
+#include "game/scene_work.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/heap.h"
@@ -1011,7 +1012,7 @@ for(i=first;i<=end;i++) {
         flags=car_get_flags(index);
         entry=coli_find_sect_at_distance(&result,0,x);
         coli_calc_road_frames(entry,result,0);
-        coli_get_road_point((coli_get_state()+0x400),z,&pos);
+        coli_get_road_point(((ColiState *)coli_get_state())->probes,z,&pos);
         car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
         car_init_ranking_without_race();
         car->flags=flags|(car->flags&0x400);

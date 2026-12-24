@@ -5,6 +5,8 @@
 #include "layout_check.h"
 #include "game/spot_light.h"
 #include "game/fog_channel.h"
+#include "game/course_data.h"
+#include "game/motes.h"
 #include "game/main_rel/rain.h"
 
 /* The work memory behind current_background.unk_3C. Every course lays it out its own way; the course is the one whose
@@ -123,5 +125,155 @@ typedef struct BgForWork {
     void *green_light_model;
     s16 green_light_fade[4];
 } BgForWork;
+
+/* bg_big (bg_san_b.c) */
+typedef struct {
+    void *object;
+    f32 pos_x;
+    f32 pos_y;
+    f32 pos_z;
+    u8 pad_10[0xC];
+    u32 mtx;
+    u8 pad_20[0x2C];
+    f32 max_scale;
+} BgBigPool;
+
+/* the work memory of the bg_big course */
+typedef struct BgBigWork {
+    u8 pad_000[0x10];
+    s32 count;
+    BgBigPool entries[30];
+    u8 pad_974[0x2C];
+    u32 per_view_words[84];
+    f32 unread_radius;
+    u8 pad_AF4[0xE0];
+    void *water_tex;
+    CourseFlare flare;
+} BgBigWork;
+
+/* bg_tow (bg_tow.c) */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} BgTowVec;
+
+
+/* The search lights: the main object, the other parts and one camera setup per view. */
+typedef struct {
+    s32 partCount;
+    s32 camPointCount;
+    CourseObject *main;
+    CourseObject *parts[16];
+    s32 isFlash[16];
+    BgTowVec pos[4];
+    BgTowVec dir[4];
+    BgTowVec up[4];
+    f32 car_mtx[4][12];
+    BgTowVec target[4];
+    BgTowVec road_forward[4];
+    f32 look_mtx[4][12];
+    f32 camPointMtx[16][12];
+} BgTowSearch;
+
+/* The background work of the tower stage (current_background.work). */
+typedef struct {
+    s32 windowCount;
+    CourseObject *windows[64];
+    s32 tex_row[64];
+    f32 window_tex_s[64];
+    f32 window_tex_t[64];
+    f32 window_tex2_t[64];
+    f32 windowMtx[64][12];
+    void *model;
+    BgTowSearch search;
+} BgTowWork;
+
+/* bg_aur (bg_aur.c) */
+/* Elevator stop (bg_aur_register_entry types 4-8, "ELEV STOP OVER!"): a model object whose shaft
+ * texture scrolls. */
+typedef struct {
+    f32 pos;
+    f32 speed;
+    f32 arrived;
+    f32 base;
+    f32 scroll[3];
+    f32 scroll_speed[3];
+    f32 scroll_speed0[3];
+    CourseObject *obj;
+    /* set by the registration type of bg_aur_register_entry */
+    u8 is_top_or_colony;
+    u8 is_tower_base;
+    u8 is_cargo;
+    u8 is_box;
+} BgAurElev;
+
+typedef MOTES(10) BgAurMotes;
+
+typedef struct {
+    s32 setup;
+    s32 timer[32];
+    SpotLightList spots;
+    BgAurMotes motes;
+    BgAurElev elevs[64];
+    s32 elev_count;
+    s32 started;
+    s32 wait;
+    f32 top_height_max;
+    f32 top_height_min;
+    f32 tower_base_height_max;
+    f32 tower_base_height_min;
+    f32 time;
+    f32 duration;
+} BgAurWork;
+
+/* bg_win_gx (bg_win.c) */
+typedef struct { u32 x; u32 y; u32 z; } BgWinGxPos;
+typedef struct {
+    u8 pad_0[0x04];
+    BgWinGxPos positions[5];
+    u8 pad_40[0x0C];
+    CourseObject *win_object_kind_2;
+    CourseObject *win_object_kind_3;
+    CourseObject *win_object_kind_4;
+    CourseObject *win_object_kind_5;
+    u8 podium_spot_count;
+    u8 bg_count;
+    u8 ground_count;
+    u8 pad_5F;
+    CourseObject *podium_spot_objects[5];
+    CourseObject *podium_objects[20];
+    CourseObject *ground_objects[25];
+} BgWinGxWork;
+
+/* bg_rai (ranking_c.c) */
+typedef struct {
+    s32 active;
+    s32 cooldown;
+    Vec3 velocity;
+    Vec3 spin;
+    Vec3 cleared_vec;
+    s32 ix;
+    s32 iy;
+    s32 iz;
+    CourseObject *model;
+} BgRaiCube;
+
+/* the course object's work (BackgroundState.work): the floating objects and the grid cells they stand in */
+typedef struct RankingWork {
+    s32 count;
+    s32 lap; /* of the car the progress follows */
+    s32 next; /* the slot that starts to move next */
+    u32 grid[20][20][40];
+    BgRaiCube slots[400];
+} RankingWork;
+
+CHECK_SIZE(BgSanWork, 0x1C60);
+CHECK_SIZE(BgForWork, 0x226C);
+CHECK_SIZE(BgBigWork, 0x18B0);
+CHECK_SIZE(BgTowWork, 0x1704);
+CHECK_SIZE(BgAurWork, 0x2748);
+CHECK_SIZE(BgWinGxWork, 0x128);
+CHECK_SIZE(RankingWork, 0x157CC);
 
 #endif

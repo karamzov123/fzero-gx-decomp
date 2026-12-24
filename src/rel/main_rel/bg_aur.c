@@ -14,6 +14,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "mathutil.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -30,44 +31,6 @@
 
 typedef Vec3 BgAurVec;
 
-
-
-/* Elevator stop (bg_aur_register_entry types 4-8, "ELEV STOP OVER!"): a model object whose shaft
- * texture scrolls. */
-typedef struct {
-    f32 pos;
-    f32 speed;
-    f32 arrived;
-    f32 base;
-    f32 scroll[3];
-    f32 scroll_speed[3];
-    f32 scroll_speed0[3];
-    CourseObject *obj;
-    /* set by the registration type of bg_aur_register_entry */
-    u8 is_top_or_colony;
-    u8 is_tower_base;
-    u8 is_cargo;
-    u8 is_box;
-} BgAurElev;
-
-typedef MOTES(10) BgAurMotes;
-
-typedef struct {
-    s32 setup;
-    s32 timer[32];
-    SpotLightList spots;
-    BgAurMotes motes;
-    BgAurElev elevs[64];
-    s32 elev_count;
-    s32 started;
-    s32 wait;
-    f32 top_height_max;
-    f32 top_height_min;
-    f32 tower_base_height_max;
-    f32 tower_base_height_min;
-    f32 time;
-    f32 duration;
-} BgAurWork;
 
 
 typedef struct {

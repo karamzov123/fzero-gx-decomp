@@ -33,91 +33,12 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-/* stcoli_unload */
-typedef struct StcoliNode StcoliNode;
-
-struct StcoliNode {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode *items;
-    u8 rest[0x3c];
-};
-
 typedef struct StcoliVec {
     u32 x;
     u32 y;
     u32 z;
 } StcoliVec;
 
-
-/* stcoli_unload */
-typedef struct {
-    s32 scale_x_key_count, scale_y_key_count, scale_z_key_count, rot_x_key_count, rot_y_key_count, rot_z_key_count, pos_x_key_count, pos_y_key_count, pos_z_key_count; /* key counts of the curves at scale_x_keys to pos_z_keys */
-    BackgroundCurveKey *scale_x_keys, *scale_y_keys, *scale_z_keys, *rot_x_keys, *rot_y_keys, *rot_z_keys, *pos_x_keys, *pos_y_keys, *pos_z_keys;
-} Cfg;
-
-typedef struct {
-    u8 pad_0[0x4];
-    Cfg *curves;
-    u8 pad_8[0xc];
-    f32 fx;
-    f32 fy;
-    f32 fz;
-    f32 rxv;
-    f32 ryv;
-    f32 rzv;
-    f32 pos_x;
-    f32 pos_y;
-    f32 pos_z;
-} Entity;
-
-/* stcoli_unload */
-typedef struct {
-    s32 scale_x_key_count;
-    s32 scale_y_key_count;
-    s32 scale_z_key_count;
-    s32 rot_x_key_count;
-    s32 rot_y_key_count;
-    s32 rot_z_key_count;
-    s32 pos_x_key_count;
-    s32 pos_y_key_count;
-    s32 pos_z_key_count;
-    BackgroundCurveKey *scale_x_keys;
-    BackgroundCurveKey *scale_y_keys;
-    BackgroundCurveKey *scale_z_keys;
-    BackgroundCurveKey *rot_x_keys;
-    BackgroundCurveKey *rot_y_keys;
-    BackgroundCurveKey *rot_z_keys;
-    BackgroundCurveKey *pos_x_keys;
-    BackgroundCurveKey *pos_y_keys;
-    BackgroundCurveKey *pos_z_keys;
-} NodeCurves;
-
-typedef struct {
-    u32 flags;
-    NodeCurves *curves;
-    u32 unused_before_child_count;
-    u32 child_count;
-    u32 children;
-    u32 scale_x;
-    f32 scale_y;
-} Src;
-
-typedef struct {
-    u32 flags;
-    NodeCurves *cfg;
-    u32 unused_before_child_count;
-    s32 child_count;
-    Src *children;
-    u32 scale_x;
-    f32 scale_y;
-    f32 scale_z;
-    f32 rot_x;
-    f32 rot_y;
-    f32 rot_z;
-    f32 pos_x;
-} Motion;
 
 /* stcoli_unload */
 typedef struct {
@@ -135,114 +56,11 @@ typedef struct {
 /* coli_sweep_road */
 struct ColiSweepScale { u32 x, y, z; };
 
-struct ColiTestNode {
-    u32 flags;
-    u8 pad_4[0x8];
-    s32 count;
-    struct ColiTestNode *entries;
-    u8 pad_14[0x38];
-    s32 branch;
-};
-
 struct ColiNodeScale {
     u32 x;
     u32 y;
     u32 z;
 };
-
-
-struct RoadWallNode {
-    u32 flags;
-    u8 pad_4[0x38];
-    f32 right_height;
-    f32 left_height;
-};
-
-
-/* coli_test_flat_road */
-typedef struct {
-    u8 pad_0[0x30];
-    f32 width;
-} SegSub;
-
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x4];
-    SegSub *wall_frame;
-    u8 pad_C[0x30];
-    f32 right_height;
-    f32 left_height;
-} Seg;
-
-typedef struct {
-    u8 pad_0[0x40];
-    f32 left_height;
-} RoadsideSlopeNode;
-
-
-/* coli_test_surface_strip */
-typedef struct {
-u32 flags;
-u8 *curves;
-} StcoliEntity;
-
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 pos_y_key_count;
-    u8 pad_20[0x20];
-    BackgroundCurveKey *pos_y_keys;
-} SegChild;
-
-typedef struct {
-    u32 flags;
-    SegChild *curves;
-    u8 pad_8[0x28];
-    f32 pos_y;
-    u8 pad_34[0x8];
-    f32 right_height;
-    f32 left_height;
-} ModulatedRoadNode;
-
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 pos_y_key_count;
-    u8 pad_20[0x20];
-    BackgroundCurveKey *pos_y_keys;
-} TiltedWallCurves;
-
-typedef struct {
-    u32 flags;
-    TiltedWallCurves *curves;
-    u8 pad_8[0x28];
-    f32 pos_y;
-} TiltedWallNode;
-
-/* coli_test_cylinder_road */
-typedef struct {
-    u32 flags;
-} Segment;
-
-/* coli_test_open_cylinder_road */
-typedef struct {
-    u8 pad_0[0x4];
-    s32 scale_y_key_count;
-    u8 pad_8[0x20];
-    BackgroundCurveKey *scale_y_keys;
-} SegCfg;
-
-typedef struct {
-    u8 pad_0[0x4];
-    SegCfg *curves;
-    u8 pad_8[0x10];
-    f32 scale_y;
-} SegSrc;
-
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x8];
-    s32 count;
-    SegSrc *children;
-} OpenCylinderNode;
 
 
 /* coli_calc_point_lineseg_distance */
@@ -292,54 +110,6 @@ struct RoadPointFrame {
     u8 pad_70[0xC];
     u32 m_search;
 };
-
-/* coli_draw_no_road */
-typedef struct RoadDrawFrame {
-    u32 flags;
-    unsigned char pad04[0x38];
-    f32 right_height;
-    f32 left_height;
-} RoadDrawFrame;
-
-typedef struct {
-    u8 pad_0[0x4];
-    s32 scale_y_key_count;
-    u8 pad_8[0x20];
-    BackgroundCurveKey *scale_y_keys;
-} StcoliCurveSrc;
-
-typedef struct {
-    u8 pad_0[0x4];
-    StcoliCurveSrc *curves;
-    u8 pad_8[0x10];
-    f32 scale_y;
-} StcoliChildNode;
-
-typedef struct {
-    u8 pad_0[0xc];
-    s32 count;
-    StcoliChildNode *children;
-} StcoliDrawEntity;
-
-typedef struct {
-    u8 pad_0[0x4];
-    s32 scale_y_key_count;
-    u8 pad_8[0x10];
-    s32 pos_x_key_count;
-    u8 pad_1C[0xC];
-    BackgroundCurveKey *scale_y_keys;
-    u8 pad_2C[0x10];
-    BackgroundCurveKey *pos_x_keys;
-} CapsuleDrawCurves;
-
-typedef struct {
-    u8 pad_0[0x4];
-    CapsuleDrawCurves *curves;
-    u8 pad_8[0x10];
-    f32 scale_y;
-    u8 pad_1C[0x10];
-    f32 pos_x;
-} CapsuleDrawNode;
 
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern CourseCellState *stcoli_cell_states;
@@ -406,21 +176,21 @@ int coli_is_sect_range_without_cylinder_change(int a, int b, int c);
 int coli_is_branch_count_monotonic(int first, int second, int count, int no_rise);
 int coli_is_sect_range_without_split(int a, int b, int c);
 int coli_is_sect_range_without_merge(int a, int b, int c);
-void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cache, f32 t);
-void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d);
-void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
-void coli_calc_child_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache, f32 value);
+void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *curve_cache, f32 t);
+void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, void *c, f32 d);
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
+void coli_calc_child_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value);
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_calc_node_frames(StcoliNode *root, StcoliVec *vec, void *curve_cache, f32 value);
-int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, struct RoadWallNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
-void coli_test_roadside_slope(Vec3 *end, Vec3 *start, RoadsideSlopeNode *node, f32 *scale_x, f32 local_x);
-void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value);
-void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, ModulatedRoadNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
-void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWallNode *wall, f32 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
-void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinderNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
+void coli_calc_node_frames(CourseTrackNode *root, StcoliVec *vec, void *curve_cache, f32 value);
+int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
+void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x);
+void coli_test_surface_strip(Vec3 *end, void *pos, u32 flags, CourseTrackNode *entity, f32 *out, TrackQuery *ctx, void *work, s32 index, f32 value);
+void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
+void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTrackNode *wall, f32 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
+void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
+void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
+void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(void *pos, u32 mask);
 f32 coli_calc_point_lineseg_distance(struct LinesegPoint *point, struct LinesegStart *start, struct LinesegEnd *end, struct LinesegClosest *closest);
@@ -437,12 +207,12 @@ s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch);
 void coli_draw_no_road(void *self, void *frame, f32 t);
 void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right);
-void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t);
+void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t);
 void coli_draw_surface_strip(void *self, void *frame, f32 t);
-void coli_draw_modulated_road(RoadDrawFrame *self, void *frame);
+void coli_draw_modulated_road(CourseTrackNode *self, void *frame);
 void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
-void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time);
-void coli_draw_capsule_road(CapsuleDrawNode *obj, Vec3 *scale, f32 t);
+void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time);
+void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t);
 s32 coli_pass_time_extension_gate(Vec3 *start, Vec3 *end, u32 *mask);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
 void car_phys_sim_accel(MachineParameterRecord *ctrl, f32 *engine_speed, f32 *speed);
@@ -1385,7 +1155,7 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
     register f32 sb;
     register f32 sa;
     s32 result;
-    s32 is_loop;
+    s32 is_open;
     s32 i;
     s32 count;
     s32 cur;
@@ -1411,7 +1181,7 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
     }
     result = -1;
     cur = *branch;
-    is_loop = stcoli_data->is_loop;
+    is_open = stcoli_data->is_open;
     if (cur == 0) {
         cur = 1;
     }
@@ -1448,13 +1218,13 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
         if (j == 0) {
             fwd = neg <= b;
             back = z < 0.0f;
-            if (is_loop != 0) {
+            if (is_open != 0) {
                 back = 1;
             }
         } else if (j == count - 1) {
             fwd = z >= 0.0f;
             back = neg <= a;
-            if (is_loop != 0 && stage_get_course_id() != 41) {
+            if (is_open != 0 && stage_get_course_id() != 41) {
                 fwd = 1;
             }
         } else {
@@ -2259,8 +2029,8 @@ int coli_is_sect_range_without_merge(int a, int b, int c) {
 /* fzgx:end coli_is_sect_range_without_merge */
 
 /* fzgx:begin coli_apply_node_curves */
-void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cache, f32 t) {
-    Cfg *curves = node->curves;
+void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *curve_cache, f32 t) {
+    CourseTrackCurves *curves = node->curves;
     s32 *slot;
     f32 a;
     f32 b;
@@ -2275,17 +2045,17 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
         if (curves->pos_x_keys != NULL) {
             a = bg_curve_eval_cursor(curves->pos_x_key_count, curves->pos_x_keys, slot, t);
         } else {
-            a = node->pos_x;
+            a = node->pos.x;
         }
         if (curves->pos_y_keys != NULL) {
             b = bg_curve_eval_cursor(curves->pos_y_key_count, curves->pos_y_keys, slot + 1, t);
         } else {
-            b = node->pos_y;
+            b = node->pos.y;
         }
         if (curves->pos_z_keys != NULL) {
             c = bg_curve_eval_cursor(curves->pos_z_key_count, curves->pos_z_keys, slot + 2, t);
         } else {
-            c = node->pos_z;
+            c = node->pos.z;
         }
         if (0.0f != a || 0.0f != b || 0.0f != c) {
             mathutil_mtxA_translate_xyz(node_scale[0] * a, node_scale[1] * b, node_scale[2] * c);
@@ -2293,17 +2063,17 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
         if (curves->rot_x_keys != NULL) {
             a = bg_curve_eval_cursor(curves->rot_x_key_count, curves->rot_x_keys, slot + 3, t);
         } else {
-            a = node->rxv;
+            a = node->rot.x;
         }
         if (curves->rot_y_keys != NULL) {
             b = bg_curve_eval_cursor(curves->rot_y_key_count, curves->rot_y_keys, slot + 4, t);
         } else {
-            b = node->ryv;
+            b = node->rot.y;
         }
         if (curves->rot_z_keys != NULL) {
             c = bg_curve_eval_cursor(curves->rot_z_key_count, curves->rot_z_keys, slot + 5, t);
         } else {
-            c = node->rzv;
+            c = node->rot.z;
         }
         if (0.0f != c) {
             if (((s32)(182.04445f * c) & 0xFFFF) != 0) {
@@ -2323,36 +2093,36 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
         if (curves->scale_x_keys != NULL) {
             r = bg_curve_eval_cursor(curves->scale_x_key_count, curves->scale_x_keys, slot + 6, t);
         } else {
-            r = node->fx;
+            r = node->scale.x;
         }
         node_scale[0] = node_scale[0] * r;
         if (curves->scale_y_keys != NULL) {
             r = bg_curve_eval_cursor(curves->scale_y_key_count, curves->scale_y_keys, slot + 7, t);
         } else {
-            r = node->fy;
+            r = node->scale.y;
         }
         node_scale[1] = node_scale[1] * r;
         if (curves->scale_z_keys != NULL) {
             r = bg_curve_eval_cursor(curves->scale_z_key_count, curves->scale_z_keys, slot + 8, t);
         } else {
-            r = node->fz;
+            r = node->scale.z;
         }
         node_scale[2] = node_scale[2] * r;
     } else {
         if (curves->pos_x_keys != NULL) {
             a = bg_curve_eval(t, curves->pos_x_key_count, curves->pos_x_keys);
         } else {
-            a = node->pos_x;
+            a = node->pos.x;
         }
         if (curves->pos_y_keys != NULL) {
             b = bg_curve_eval(t, curves->pos_y_key_count, curves->pos_y_keys);
         } else {
-            b = node->pos_y;
+            b = node->pos.y;
         }
         if (curves->pos_z_keys != NULL) {
             c = bg_curve_eval(t, curves->pos_z_key_count, curves->pos_z_keys);
         } else {
-            c = node->pos_z;
+            c = node->pos.z;
         }
         if (0.0f != a || 0.0f != b || 0.0f != c) {
             mathutil_mtxA_translate_xyz(node_scale[0] * a, node_scale[1] * b, node_scale[2] * c);
@@ -2360,17 +2130,17 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
         if (curves->rot_x_keys != NULL) {
             b = bg_curve_eval(t, curves->rot_x_key_count, curves->rot_x_keys);
         } else {
-            b = node->rxv;
+            b = node->rot.x;
         }
         if (curves->rot_y_keys != NULL) {
             a = bg_curve_eval(t, curves->rot_y_key_count, curves->rot_y_keys);
         } else {
-            a = node->ryv;
+            a = node->rot.y;
         }
         if (curves->rot_z_keys != NULL) {
             c = bg_curve_eval(t, curves->rot_z_key_count, curves->rot_z_keys);
         } else {
-            c = node->rzv;
+            c = node->rot.z;
         }
         if (0.0f != c) {
             if (((s32)(182.04445f * c) & 0xFFFF) != 0) {
@@ -2390,19 +2160,19 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
         if (curves->scale_x_keys != NULL) {
             r = bg_curve_eval(t, curves->scale_x_key_count, curves->scale_x_keys);
         } else {
-            r = node->fx;
+            r = node->scale.x;
         }
         node_scale[0] = node_scale[0] * r;
         if (curves->scale_y_keys != NULL) {
             r = bg_curve_eval(t, curves->scale_y_key_count, curves->scale_y_keys);
         } else {
-            r = node->fy;
+            r = node->scale.y;
         }
         node_scale[1] = node_scale[1] * r;
         if (curves->scale_z_keys != NULL) {
             r = bg_curve_eval(t, curves->scale_z_key_count, curves->scale_z_keys);
         } else {
-            r = node->fz;
+            r = node->scale.z;
         }
         node_scale[2] = node_scale[2] * r;
     }
@@ -2417,11 +2187,11 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
 
 /* fzgx:begin coli_enter_node */
 #include "mathutil_lc.h"
-void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
+void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, void *c, f32 d)
 {
     ColiProbe *p;
     u32 mask;
-    NodeCurves *cf;
+    CourseTrackCurves *cf;
     f64 magnitude;
     f32 scx;
     f32 height_scale;
@@ -2461,10 +2231,10 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
         }
     }
     if ((a->flags & 0x400000) != 0) {
-        cf = a->cfg;
-        scx = (cf->pos_x_keys != NULL) ? bg_curve_eval(d, cf->pos_x_key_count, cf->pos_x_keys) : a->pos_x;
+        cf = a->curves;
+        scx = (cf->pos_x_keys != NULL) ? bg_curve_eval(d, cf->pos_x_key_count, cf->pos_x_keys) : a->pos.x;
         scx = 2.0f * scx;
-        height_scale = (cf->scale_y_keys != NULL) ? bg_curve_eval(d, cf->scale_y_key_count, cf->scale_y_keys) : a->scale_y;
+        height_scale = (cf->scale_y_keys != NULL) ? bg_curve_eval(d, cf->scale_y_key_count, cf->scale_y_keys) : a->scale.y;
 {
     f32 bx;
         bx = b->x;
@@ -2486,9 +2256,9 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
     if (p != 0) {
         p->m_search |= mask;
         if ((a->flags & 0x800000) != 0 && a->child_count == 1) {
-            NodeCurves *child_curves = ((Src *)a->children)->curves;
+            CourseTrackCurves *child_curves = a->children->curves;
             p->road_flat_width = b->x;
-            p->hcylin = (child_curves->scale_y_keys != NULL) ? bg_curve_eval(d, child_curves->scale_y_key_count, child_curves->scale_y_keys) : ((Src *)a->children)->scale_y;
+            p->hcylin = (child_curves->scale_y_keys != NULL) ? bg_curve_eval(d, child_curves->scale_y_key_count, child_curves->scale_y_keys) : a->children->scale.y;
         } else if ((a->flags & 0x200000) == 0) {
             p->road_flat_width = (a->flags & 0x400000) ? px : b->x;
             p->hcylin = 1.0f;
@@ -2506,16 +2276,16 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
 /* fzgx:end coli_enter_node */
 
 /* fzgx:begin coli_test_child_nodes */
-void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
     struct ColiNodeScale saved;
     int i;
-    struct ColiTestNode *entry;
+    CourseTrackNode *entry;
 
-    if (node->count > 0) {
+    if (node->child_count > 0) {
         mathutil_mtxA_push();
-        entry = node->entries;
+        entry = node->children;
         i = 0;
-        while (i < node->count) {
+        while (i < node->child_count) {
             if (branch == 0 || entry->branch == 0 || entry->branch == branch) {
                 if ((entry->flags & 0x2) == 0) {
                     saved = *node_scale;
@@ -2534,16 +2304,16 @@ void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestN
 /* fzgx:end coli_test_child_nodes */
 
 /* fzgx:begin coli_calc_child_frames */
-void coli_calc_child_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
+void coli_calc_child_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
     StcoliVec saved;
     s32 i;
-    StcoliNode *child;
+    CourseTrackNode *child;
 
-    if (node->count > 0) {
+    if (node->child_count > 0) {
         mathutil_mtxA_push();
-        child = node->items;
+        child = node->children;
         i = 0;
-        while (i < node->count) {
+        while (i < node->child_count) {
             if ((child->flags & 0x1e0002) == 0) {
                 saved = *vec;
                 mathutil_mtxA_peek();
@@ -2565,7 +2335,7 @@ void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node
 /* fzgx:end coli_test_no_road */
 
 /* fzgx:begin coli_calc_node_frames */
-void coli_calc_node_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
+void coli_calc_node_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
     coli_enter_node(0x800000, (void *)node, (void *)vec, NULL, value);
     coli_calc_child_frames(node, vec, curve_cache, value);
 }
@@ -2576,7 +2346,7 @@ void coli_calc_node_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache, 
 #define fabsf(x) PPC_FABSF(x)
 
 static inline int coli_road_wall_allowed(TrackQuery *ctx,
-    struct RoadWallNode *wall, int id, int side)
+    CourseTrackNode *wall, int id, int side)
 {
     s32 index;
     s32 count;
@@ -2648,7 +2418,7 @@ static inline void coli_road_wall_axis_x(Vec3 *out, f32 scale)
 }
 
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local,
-    struct RoadWallNode *wall, f32 *scale_x, TrackQuery *ctx,
+    CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx,
     int sect, u32 *arg9_input, int arg10_input, f32 side)
 {
     f32 half_side;
@@ -2783,7 +2553,7 @@ static inline int coli_flat_road_is_finite(f32 x)
     return (bits.u & 0x7F800000) != 0x7F800000;
 }
 
-static inline int coli_flat_road_match(TrackQuery *ctx, Seg *seg, s32 id)
+static inline int coli_flat_road_match(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -2812,7 +2582,7 @@ static inline int coli_flat_road_match(TrackQuery *ctx, Seg *seg, s32 id)
     return 0;
 }
 
-static inline int coli_flat_road_allowed(TrackQuery *ctx, Seg *seg, s32 id)
+static inline int coli_flat_road_allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -2858,7 +2628,7 @@ static inline void coli_flat_road_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
 {
     int has_ctx;
     u32 hit;
@@ -3194,7 +2964,7 @@ static inline void coli_roadside_slope_axis_y(Vec3 *out, f32 scale)
 }
 
 
-void coli_test_roadside_slope(Vec3 *end, Vec3 *start, RoadsideSlopeNode *node, f32 *scale_x, f32 local_x)
+void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x)
 {
     ColiContact *c = &game_scene_work->coli.hits[4];
     s32 is_right = local_x > 0.0f;
@@ -3284,11 +3054,21 @@ typedef struct SurfaceCurveKey {
     u8 value_and_tangents[0xC];
 } SurfaceCurveKey;
 
-void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value) {
-u32 shapes[9] = {0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44};
-u32 counts[9] = {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20};
+#define CURVE_OFFSET(field) ((u32)(uintptr_t)&((CourseTrackCurves *)0)->field)
+
+void coli_test_surface_strip(Vec3 *end, void *pos, u32 flags, CourseTrackNode *entity, f32 *out, TrackQuery *ctx, void *work, s32 index, f32 value) {
+u32 shapes[9] = {
+    CURVE_OFFSET(scale_x_keys), CURVE_OFFSET(scale_y_keys), CURVE_OFFSET(scale_z_keys),
+    CURVE_OFFSET(rot_x_keys), CURVE_OFFSET(rot_y_keys), CURVE_OFFSET(rot_z_keys),
+    CURVE_OFFSET(pos_x_keys), CURVE_OFFSET(pos_y_keys), CURVE_OFFSET(pos_z_keys),
+};
+u32 counts[9] = {
+    CURVE_OFFSET(scale_x_key_count), CURVE_OFFSET(scale_y_key_count), CURVE_OFFSET(scale_z_key_count),
+    CURVE_OFFSET(rot_x_key_count), CURVE_OFFSET(rot_y_key_count), CURVE_OFFSET(rot_z_key_count),
+    CURVE_OFFSET(pos_x_key_count), CURVE_OFFSET(pos_y_key_count), CURVE_OFFSET(pos_z_key_count),
+};
 Vec3 local;
-u8 *cfg;
+CourseTrackCurves *cfg;
 s32 i;
 SurfaceCurveKey *shape;
 f32 minV;
@@ -3303,10 +3083,10 @@ minV = main_float_max;
 maxV = 0.0f;
 cfg = entity->curves;
 for (i = 0; i < 9; i++) {
-shape = *(SurfaceCurveKey **)(cfg + shapes[i]);
+shape = *(SurfaceCurveKey **)((u8 *)cfg + shapes[i]);
 if (shape != ((void *)0) ) {
 t = shape->time;
-n = *(u32 *)(cfg + counts[i]);
+n = *(u32 *)((u8 *)cfg + counts[i]);
 if (minV > t) {
 minV = t;
 }
@@ -3333,6 +3113,7 @@ game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
 }
 }
 }
+#undef CURVE_OFFSET
 /* fzgx:end coli_test_surface_strip */
 
 /* fzgx:begin coli_test_modulated_road */
@@ -3347,7 +3128,7 @@ static inline int coli_modulated_road_is_finite(f32 x)
     return (bits.u & 0x7F800000) != 0x7F800000;
 }
 
-static inline int coli_modulated_road_match(TrackQuery *ctx, ModulatedRoadNode *seg, s32 id)
+static inline int coli_modulated_road_match(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -3376,7 +3157,7 @@ static inline int coli_modulated_road_match(TrackQuery *ctx, ModulatedRoadNode *
     return 0;
 }
 
-static inline int coli_modulated_road_allowed(TrackQuery *ctx, ModulatedRoadNode *seg, s32 id)
+static inline int coli_modulated_road_allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -3423,7 +3204,7 @@ static inline void coli_modulated_road_axis_y(Vec3 *out, f32 scale)
 }
 
 
-void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, ModulatedRoadNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
+void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
 {
     u32 hit;
     u32 seen;
@@ -3498,7 +3279,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
     local_start.x /= scale->x;
     mathutil_mtxA_pop();
     {
-        SegChild *child = seg->curves;
+        CourseTrackCurves *child = seg->curves;
         BackgroundCurveKey *keys = child->pos_y_keys;
         if (keys != NULL) {
             first = keys[0].time;
@@ -3512,7 +3293,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
             }
             h = bg_curve_eval(first + ((0.5f + place) * span), child->pos_y_key_count, keys);
         } else {
-            h = seg->pos_y;
+            h = seg->pos.y;
         }
     }
     h *= scale->y;
@@ -3627,11 +3408,11 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         }
     }
     if (seg->flags & 0x400) {
-        SegChild *child = seg->curves;
+        CourseTrackCurves *child = seg->curves;
         mathutil_mtxA_push();
         saved_end_y = local_end.y;
         saved_start_y = local_start.y;
-        lift = child->pos_y_keys != NULL ? child->pos_y_keys->value : seg->pos_y;
+        lift = child->pos_y_keys != NULL ? child->pos_y_keys->value : seg->pos.y;
         lift *= scale->y;
         mathutil_mtxA_translate_y(lift);
         local_end.y -= lift;
@@ -3647,8 +3428,8 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         local_start.y = saved_start_y;
     }
     if (seg->flags & 0x800) {
-        SegChild *child = seg->curves;
-        lift2 = child->pos_y_keys != NULL ? child->pos_y_keys[child->pos_y_key_count - 1].value : seg->pos_y;
+        CourseTrackCurves *child = seg->curves;
+        lift2 = child->pos_y_keys != NULL ? child->pos_y_keys[child->pos_y_key_count - 1].value : seg->pos.y;
         lift2 *= scale->y;
         mathutil_mtxA_translate_y(lift2);
         local_end.y -= lift2;
@@ -3712,7 +3493,7 @@ static inline void coli_tilted_walls_to_local(Vec3 *a, Vec3 *b, Vec3 *pa,
     mathutil_mtxA_pop();
 }
 
-static inline s16 coli_tilted_walls_slope_angle(TiltedWallCurves *cfg, f32 at, f32 *scale, f32 span)
+static inline s16 coli_tilted_walls_slope_angle(CourseTrackCurves *cfg, f32 at, f32 *scale, f32 span)
 {
     if (cfg->pos_y_keys != NULL) {
         f32 k = bg_curve_eval_slope(at, cfg->pos_y_key_count, cfg->pos_y_keys);
@@ -3721,7 +3502,7 @@ static inline s16 coli_tilted_walls_slope_angle(TiltedWallCurves *cfg, f32 at, f
     return 0;
 }
 
-static inline int coli_tilted_walls_match(TrackQuery *ctx, TiltedWallNode *wall, int id)
+static inline int coli_tilted_walls_match(TrackQuery *ctx, CourseTrackNode *wall, int id)
 {
     s32 index;
     s32 count;
@@ -3761,7 +3542,7 @@ static inline int coli_tilted_walls_match(TrackQuery *ctx, TiltedWallNode *wall,
     return 0;
 }
 
-static inline int coli_tilted_walls_allowed(TrackQuery *ctx, TiltedWallNode *wall, int id)
+static inline int coli_tilted_walls_allowed(TrackQuery *ctx, CourseTrackNode *wall, int id)
 {
     s32 index;
     s32 count;
@@ -3821,25 +3602,25 @@ static inline void coli_tilted_walls_axis_y(Vec3 *out, f32 depth)
     out->z = z;
 }
 
-static inline f32 coli_tilted_walls_first_pos_y(TiltedWallNode *wall)
+static inline f32 coli_tilted_walls_first_pos_y(CourseTrackNode *wall)
 {
     if (wall->curves->pos_y_keys != NULL) {
         return wall->curves->pos_y_keys[0].value;
     }
-    return wall->pos_y;
+    return wall->pos.y;
 }
 
-static inline f32 coli_tilted_walls_last_pos_y(TiltedWallNode *wall)
+static inline f32 coli_tilted_walls_last_pos_y(CourseTrackNode *wall)
 {
-    TiltedWallCurves *cfg = wall->curves;
+    CourseTrackCurves *cfg = wall->curves;
 
     if (cfg->pos_y_keys != NULL) {
         return cfg->pos_y_keys[cfg->pos_y_key_count - 1].value;
     }
-    return wall->pos_y;
+    return wall->pos.y;
 }
 
-void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWallNode *wall, f32 *scale,
+void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTrackNode *wall, f32 *scale,
     TrackQuery *ctx, void *curve_cache, int id, f32 time)
 {
     int ok;
@@ -3852,7 +3633,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWa
     s32 right;
     s32 below;
     SceneWork *mgr;
-    TiltedWallCurves *cfg;
+    CourseTrackCurves *cfg;
     BackgroundCurveKey *keys;
     ColiContact *contact;
     Vec3 pa;
@@ -3928,7 +3709,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWa
             h = bg_curve_eval(at, cfg->pos_y_key_count, keys);
         }
     } else {
-        h = wall->pos_y;
+        h = wall->pos.y;
     }
     h *= scale[1];
     below = h >= pa.y;
@@ -4152,7 +3933,7 @@ static inline int finite(f32 x)
     return ((*(u32 *)&x & 0x7F800000) - 0x7F800000) != 0;
 }
 
-static inline int allowed(TrackQuery *ctx, Segment *seg, s32 id, int side)
+static inline int allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id, int side)
 {
     s32 index;
     s32 count;
@@ -4208,7 +3989,7 @@ static inline int allowed(TrackQuery *ctx, Segment *seg, s32 id, int side)
     return 0;
 }
 
-void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
+void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
     s32 sect, f32 time)
 {
     Vec3 end_local;
@@ -4415,13 +4196,13 @@ static inline int coli_open_cylinder_is_finite(f32 x)
     return ((*(u32 *)&x & 0x7F800000) - 0x7F800000) != 0;
 }
 
-static inline f32 coli_open_cylinder_scale_y(OpenCylinderNode *seg, f32 t)
+static inline f32 coli_open_cylinder_scale_y(CourseTrackNode *seg, f32 t)
 {
-    SegSrc *src = seg->children;
-    return src->curves->scale_y_keys != NULL ? bg_curve_eval(t, src->curves->scale_y_key_count, src->curves->scale_y_keys) : src->scale_y;
+    CourseTrackNode *src = seg->children;
+    return src->curves->scale_y_keys != NULL ? bg_curve_eval(t, src->curves->scale_y_key_count, src->curves->scale_y_keys) : src->scale.y;
 }
 
-static inline int coli_open_cylinder_allowed(TrackQuery *ctx, OpenCylinderNode *seg, s32 id, int side)
+static inline int coli_open_cylinder_allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id, int side)
 {
     s32 index;
     s32 count;
@@ -4477,7 +4258,7 @@ static inline int coli_open_cylinder_allowed(TrackQuery *ctx, OpenCylinderNode *
     return 0;
 }
 
-void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinderNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
+void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
     s32 sect, f32 time)
 {
     Vec3 end_local;
@@ -4523,7 +4304,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
     edge = 1;
     hit = 0;
     hit_inner = 0;
-    if (node->count == 1) {
+    if (node->child_count == 1) {
         half = coli_open_cylinder_scale_y(node, time);
         if (half < 0.0f) {
             half = 0.0f;
@@ -4773,7 +4554,7 @@ static inline void coli_capsule_road_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-static inline int coli_capsule_road_allowed(TrackQuery *ctx, Segment *seg, int id, int side)
+static inline int coli_capsule_road_allowed(TrackQuery *ctx, CourseTrackNode *seg, int id, int side)
 {
     s32 index;
     s32 count;
@@ -4842,7 +4623,7 @@ static inline void coli_set_capsule_surface_flags(SceneWork *g)
     }
 }
 
-void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time)
+void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time)
 {
     Vec3 a;
     Vec3 b;
@@ -5367,7 +5148,7 @@ int coli_find_sect_near_start(void *pos, f32 *out) {
     result = 0;
     object = stcoli_data;
     if (object != 0) {
-        if (object->is_loop != 0) {
+        if (object->is_open != 0) {
             index = 0;
         } else {
             index = object->segment_count - 1;
@@ -5391,7 +5172,7 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
     Vec3 f;
     Vec3 e;
     Vec3 d;
-    s32 is_loop;
+    s32 is_open;
     s32 count;
     s32 best;
     s16 *list;
@@ -5432,7 +5213,7 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
         return -1;
     }
     best_dist = 0.0f;
-    is_loop = stcoli_data->is_loop;
+    is_open = stcoli_data->is_open;
     best = -1;
     if (stcoli_data->segment_grid) {
         ix = fpscr_floorf((pos->x - stcoli_data->grid_x) / stcoli_data->grid_width);
@@ -5505,13 +5286,13 @@ s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio) {
             if (id == 0) {
                 inside_end = -thr <= end_dist;
                 inside_start = z < 0.0f;
-                if (is_loop) {
+                if (is_open) {
                     inside_start = 1;
                 }
             } else if (id == count - 1) {
                 inside_end = z >= 0.0f;
                 inside_start = -thr <= start_dist;
-                if (is_loop && stage_get_course_id() != 41) {
+                if (is_open && stage_get_course_id() != 41) {
                     inside_end = 1;
                 }
             } else {
@@ -5576,7 +5357,7 @@ static inline s32 is_odd(s32 k) {
 /* Search the sects outward from `index`, alternating forward (side 0) and backward (side 1), or only forward
  * when the header's unk_7D is set. */
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos) {
-    s32 is_loop;
+    s32 is_open;
     s32 k;
     s32 count;
     u32 ref;
@@ -5629,11 +5410,11 @@ s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, V
     result = -1;
     prev1[0] = prev1[1] = 1;
     prev0[0] = prev0[1] = 1;
-    is_loop = stcoli_data->is_loop;
+    is_open = stcoli_data->is_open;
     ref = segs[index].track->flags;
     refid = segs[index].checkpoint_count;
     for (k = 0; k < count; k++) {
-        side = is_loop ? 0 : is_odd(k);
+        side = is_open ? 0 : is_odd(k);
         cur = (index + step[side] + count) % count;
         if (branch != 0 && (ref != segs[cur].track->flags || refid != segs[cur].checkpoint_count)) {
             skip[side] = 1;
@@ -5663,13 +5444,13 @@ s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, V
         if (cur == 0) {
             inside_end = -thr <= end_dist;
             inside_start = z < 0.0f;
-            if (is_loop) {
+            if (is_open) {
                 inside_start = 1;
             }
         } else if (cur == count - 1) {
             inside_end = z >= 0.0f;
             inside_start = -thr <= start_dist;
-            if (is_loop && stage_get_course_id() != 41) {
+            if (is_open && stage_get_course_id() != 41) {
                 inside_end = 1;
             }
         } else {
@@ -5804,7 +5585,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     s32 count;
     s32 ok_a;
     s32 ok_b;
-    s32 is_loop;
+    s32 is_open;
     f32 thresh;
     register f32 n1z;
     register f32 n1y;
@@ -5837,7 +5618,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     }
     seg = stcoli_data->segments;
     p = seg[idx].checkpoints + branch;
-    is_loop = stcoli_data->is_loop;
+    is_open = stcoli_data->is_open;
     x = pos->x;
     y = pos->y;
     z = pos->z;
@@ -5854,13 +5635,13 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
     if (idx == 0) {
         ok_b = -thresh <= b;
         ok_a = pos->z < 0.0f;
-        if (is_loop) {
+        if (is_open) {
             ok_a = 1;
         }
     } else if (idx == count - 1) {
         ok_b = pos->z >= 0.0f;
         ok_a = -thresh <= a;
-        if (is_loop && stage_get_course_id() != 41) {
+        if (is_open && stage_get_course_id() != 41) {
             ok_b = 1;
         }
     } else {
@@ -5955,7 +5736,7 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
 /* fzgx:end coli_draw_road_line */
 
 /* fzgx:begin coli_draw_flat_road */
-void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t) {
+void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t) {
     f32 right_height;
     f32 left_height;
 
@@ -5982,7 +5763,7 @@ void coli_draw_surface_strip(void *self, void *frame, f32 t) {
 /* fzgx:end coli_draw_surface_strip */
 
 /* fzgx:begin coli_draw_modulated_road */
-void coli_draw_modulated_road(RoadDrawFrame *self, void *frame) {
+void coli_draw_modulated_road(CourseTrackNode *self, void *frame) {
     f32 right_height;
     f32 left_height;
 
@@ -6040,15 +5821,15 @@ void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t) {
 
 #include "dolphin/GXVert.h"
 
-void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time) {
+void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time) {
     Vec3 v;
     Vec3 pts[16];
     Vec3 *p;
     s32 i;
     s32 angle;
     f32 t;
-    StcoliChildNode *child;
-    StcoliCurveSrc *src;
+    CourseTrackNode *child;
+    CourseTrackCurves *src;
 
     coli_apply_node_curves((void *)entity, (void *)scale, (void *)NULL, time);
     p = pts;
@@ -6071,13 +5852,13 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
     GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
     mathutil_mtxA_pop();
 
-    if (entity->count == 1) {
+    if (entity->child_count == 1) {
         child = entity->children;
         src = child->curves;
         if (src->scale_y_keys != NULL) {
             t = bg_curve_eval(time, src->scale_y_key_count, src->scale_y_keys);
         } else {
-            t = child->scale_y;
+            t = child->scale.y;
         }
         t = -0.5f + t;
         vec_set_xyz(&v, 0.5f, t, 0.0f);
@@ -6105,7 +5886,7 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
 
 #include "dolphin/GXVert.h"
 
-void coli_draw_capsule_road(CapsuleDrawNode *obj, Vec3 *scale, f32 t) {
+void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t) {
     Vec3 *q;
     Vec3 *b;
     Vec3 *p;
@@ -6114,7 +5895,7 @@ void coli_draw_capsule_road(CapsuleDrawNode *obj, Vec3 *scale, f32 t) {
     f32 value;
     s32 i;
     s32 j;
-    CapsuleDrawCurves *anim;
+    CourseTrackCurves *anim;
     s32 angle;
     Vec3 buf[18];
 
@@ -6122,13 +5903,13 @@ void coli_draw_capsule_road(CapsuleDrawNode *obj, Vec3 *scale, f32 t) {
     if (anim->pos_x_keys != NULL) {
         value = bg_curve_eval(t, anim->pos_x_key_count, anim->pos_x_keys);
     } else {
-        value = obj->pos_x;
+        value = obj->pos.x;
     }
     width = PPC_FABS(value * (2.0f * scale->x));
     if (anim->scale_y_keys != NULL) {
         value = bg_curve_eval(t, anim->scale_y_key_count, anim->scale_y_keys);
     } else {
-        value = obj->scale_y;
+        value = obj->scale.y;
     }
     diameter = PPC_FABS(value * scale->y);
 

@@ -29,6 +29,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
+#include "game/scene_work.h"
 #include "game/main_rel/phys_types.h"
 #include "dol/av_model.h"
 #include "mathutil_vec_dot_prod.h"
@@ -2239,7 +2240,7 @@ void phys_place_objs_on_stage(void) {
     for (i = 0; i < 6; i++) {
         n = phys_get_obj_count(i);
         list = (PhysPlaceObj *)phys_get_obj(i, 0);
-        road_normal = coli_get_state() + 0x45c;
+        road_normal = (u8 *)&((ColiState *)coli_get_state())->probes[0].up;
         obj = list;
         for (j = 0; j < n; ) {
             a = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp)));

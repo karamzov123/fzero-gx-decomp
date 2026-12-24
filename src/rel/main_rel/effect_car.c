@@ -10,6 +10,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/effect_car.h"
 #include "game/vec3.h"
 #include "rel/main_rel/car.h"
@@ -1831,14 +1832,14 @@ static inline void vscale(Vec3 *src, Vec3 *dst, f32 s) {
 void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count) {
     EffectObject work;
     Vec3 pos;
-    BackgroundWork *obj;
+    BgForWork *obj;
     f32 speed;
     f32 rise;
     f32 ratio;
     f32 spread;
     u8 n;
 
-    obj = current_background.work;
+    obj = (BgForWork *)current_background.work;
     speed = car_get_speed(car->car_index);
     if (0.0f == speed) {
         return;

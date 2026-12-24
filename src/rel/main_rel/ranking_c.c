@@ -6,6 +6,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/ranking.h"
 #include "game/rand.h"
 
@@ -15,27 +16,6 @@ typedef Vec3 RankingVector;
 
 
 
-
-typedef struct {
-    s32 active;
-    s32 cooldown;
-    RankingVector velocity;
-    RankingVector spin;
-    RankingVector cleared_vec;
-    s32 ix;
-    s32 iy;
-    s32 iz;
-    CourseObject *model;
-} BgRaiCube;
-
-/* the course object's work (BackgroundState.work): the floating objects and the grid cells they stand in */
-typedef struct RankingWork {
-    s32 count;
-    s32 lap; /* of the car the progress follows */
-    s32 next; /* the slot that starts to move next */
-    u32 grid[20][20][40];
-    BgRaiCube slots[400];
-} RankingWork;
 
 typedef struct {
     u8 pad_0[0x118];

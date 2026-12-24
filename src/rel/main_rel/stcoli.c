@@ -129,40 +129,40 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
     if (node->curves != 0) {
         node->curves = (CourseTrackCurves *)((u8 *)node->curves + base);
     }
-    if (node->relocated_ptr != 0) {
-        node->relocated_ptr = (void *)((u8 *)node->relocated_ptr + base);
+    if (node->wall_frame != 0) {
+        node->wall_frame = (CourseWallFrame *)((u8 *)node->wall_frame + base);
     }
     if (node->children != 0) {
         node->children = (CourseTrackNode *)((u8 *)node->children + base);
     }
 
     curves = node->curves;
-    if (curves->keys[0] != 0) {
-        curves->keys[0] = (BackgroundCurveKey *)((u8 *)curves->keys[0] + base);
+    if (curves->scale_x_keys != 0) {
+        curves->scale_x_keys = (BackgroundCurveKey *)((u8 *)curves->scale_x_keys + base);
     }
-    if (curves->keys[1] != 0) {
-        curves->keys[1] = (BackgroundCurveKey *)((u8 *)curves->keys[1] + base);
+    if (curves->scale_y_keys != 0) {
+        curves->scale_y_keys = (BackgroundCurveKey *)((u8 *)curves->scale_y_keys + base);
     }
-    if (curves->keys[2] != 0) {
-        curves->keys[2] = (BackgroundCurveKey *)((u8 *)curves->keys[2] + base);
+    if (curves->scale_z_keys != 0) {
+        curves->scale_z_keys = (BackgroundCurveKey *)((u8 *)curves->scale_z_keys + base);
     }
-    if (curves->keys[3] != 0) {
-        curves->keys[3] = (BackgroundCurveKey *)((u8 *)curves->keys[3] + base);
+    if (curves->rot_x_keys != 0) {
+        curves->rot_x_keys = (BackgroundCurveKey *)((u8 *)curves->rot_x_keys + base);
     }
-    if (curves->keys[4] != 0) {
-        curves->keys[4] = (BackgroundCurveKey *)((u8 *)curves->keys[4] + base);
+    if (curves->rot_y_keys != 0) {
+        curves->rot_y_keys = (BackgroundCurveKey *)((u8 *)curves->rot_y_keys + base);
     }
-    if (curves->keys[5] != 0) {
-        curves->keys[5] = (BackgroundCurveKey *)((u8 *)curves->keys[5] + base);
+    if (curves->rot_z_keys != 0) {
+        curves->rot_z_keys = (BackgroundCurveKey *)((u8 *)curves->rot_z_keys + base);
     }
-    if (curves->keys[6] != 0) {
-        curves->keys[6] = (BackgroundCurveKey *)((u8 *)curves->keys[6] + base);
+    if (curves->pos_x_keys != 0) {
+        curves->pos_x_keys = (BackgroundCurveKey *)((u8 *)curves->pos_x_keys + base);
     }
-    if (curves->keys[7] != 0) {
-        curves->keys[7] = (BackgroundCurveKey *)((u8 *)curves->keys[7] + base);
+    if (curves->pos_y_keys != 0) {
+        curves->pos_y_keys = (BackgroundCurveKey *)((u8 *)curves->pos_y_keys + base);
     }
-    if (curves->keys[8] != 0) {
-        curves->keys[8] = (BackgroundCurveKey *)((u8 *)curves->keys[8] + base);
+    if (curves->pos_z_keys != 0) {
+        curves->pos_z_keys = (BackgroundCurveKey *)((u8 *)curves->pos_z_keys + base);
     }
 
     if (node->child_count > 0) {
