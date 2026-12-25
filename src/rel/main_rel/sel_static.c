@@ -54,7 +54,7 @@
 
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
 #include "game/game_main.h"
-extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
+extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 *subHandles, s32 tracked);
 extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
@@ -1072,7 +1072,7 @@ static inline void sels_free_robs(Rob *objs, s16 n, s32 tracked) {
 }
 
 /* REVIEW NOTE: sels_remove_rob_events is inferred, the counterpart of sels_free_robs (retail inlines it). */
-static inline void sels_remove_rob_events(void *owner, s32 *handles, s16 n) {
+static inline void sels_remove_rob_events(TaskManager *owner, s32 *handles, s16 n) {
     s16 j;
 
     for (j = 0; j < n; j++) {
@@ -1080,7 +1080,7 @@ static inline void sels_remove_rob_events(void *owner, s32 *handles, s16 n) {
     }
 }
 
-void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
+void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, TaskManager *owner, s32 *handles, s32 *subHandles, s32 tracked) {
     s16 i;
     s16 id;
     s16 n;

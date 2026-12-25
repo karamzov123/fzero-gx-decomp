@@ -1,3 +1,4 @@
+#include "game/skeleton.h"
 #include "rel/main_rel/camera_api.h"
 #include "dol/render.h"
 #include "rel/main_rel/sel_static_api.h"

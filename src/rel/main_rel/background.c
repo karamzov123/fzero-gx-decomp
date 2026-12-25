@@ -1,3 +1,4 @@
+#include "game/skeleton.h"
 #include "rel/main_rel/car_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/bg_san_api.h"

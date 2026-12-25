@@ -2070,7 +2070,7 @@ void sound_mode_exit(void) {
 }
 
 /* sets the volume of a track on its stream; `fade` is the voice stream's rate */
-static inline void sound_track_volume(void *h, u8 track, f32 fade) {
+static inline void sound_track_volume(ADXTHandle *h, u8 track, f32 fade) {
     SoundStreams *handles = sound_streams;
     u32 flags;
 

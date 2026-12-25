@@ -55,9 +55,9 @@ Vec3 *parts_get_booster_point(CarPart *parts);
 void parts_draw_body(CarPart *parts, void **cockpit, void **booster, s16 index, f32 alpha);
 void parts_draw_body_immediate(CarPart *parts, void **cockpit, void **booster, s16 index, f32 alpha);
 void parts_draw_cockpit(CarPart *parts, void *origin, s16 index, f32 alpha);
-void parts_draw_cockpit_immediate(CarPart *parts, void *origin, s16 index, f32 alpha);
+void parts_draw_cockpit_immediate(CarPart *parts, Vec3 *origin, s16 index, f32 alpha);
 void parts_draw_booster(CarPart *parts, void *origin, s16 index, f32 alpha);
-void parts_draw_booster_immediate(CarPart *parts, void *origin, s16 index, f32 alpha);
+void parts_draw_booster_immediate(CarPart *parts, Vec3 *origin, s16 index, f32 alpha);
 void parts_draw_car(CarPart *parts, s16 lod, f32 alpha);
 void parts_draw_car_immediate(CarPart *parts, s16 lod, f32 alpha);
 

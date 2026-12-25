@@ -90,17 +90,17 @@ void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *
 void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, CurveCache *c, f32 d);
 void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
 void coli_calc_child_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache, f32 value);
-void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_calc_node_frames(CourseTrackNode *root, Vec3 *vec, void *curve_cache, f32 value);
+void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, CurveCache *curve_cache, s32 sect, f32 time);
+void coli_calc_node_frames(CourseTrackNode *root, Vec3 *vec, CurveCache *curve_cache, f32 value);
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, s32 id, f32 time);
 void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x);
 void coli_test_surface_strip(Vec3 *end, Vec3 *pos, u32 flags, CourseTrackNode *entity, f32 *out, TrackQuery *ctx, void *work, s32 index, f32 value);
-void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
-void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTrackNode *wall, f32 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
-void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
+void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, s32 id, f32 time);
+void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTrackNode *wall, f32 *scale, TrackQuery *ctx, CurveCache *curve_cache, int id, f32 time);
+void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, CurveCache *curve_cache, s32 sect, f32 time);
+void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, CurveCache *curve_cache, s32 sect, f32 time);
+void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, int id, f32 time);
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(Vec3 *pos, u32 mask);
 f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest);
@@ -2078,13 +2078,13 @@ void coli_calc_child_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache,
 /* fzgx:end coli_calc_child_frames */
 
 /* fzgx:begin coli_test_no_road */
-void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time) {
+void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, CurveCache *curve_cache, s32 sect, f32 time) {
     coli_enter_node(flags, node, node_scale, curve_cache, time);
 }
 /* fzgx:end coli_test_no_road */
 
 /* fzgx:begin coli_calc_node_frames */
-void coli_calc_node_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache, f32 value) {
+void coli_calc_node_frames(CourseTrackNode *node, Vec3 *vec, CurveCache *curve_cache, f32 value) {
     coli_enter_node(0x800000, (void *)node, (void *)vec, NULL, value);
     coli_calc_child_frames(node, vec, curve_cache, value);
 }
@@ -2374,7 +2374,7 @@ static inline void coli_flat_road_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, s32 id, f32 time)
 {
     int has_ctx;
     u32 hit;
@@ -2943,7 +2943,7 @@ static inline void coli_modulated_road_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
+void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, s32 id, f32 time)
 {
     u32 hit;
     u32 seen;
@@ -3357,7 +3357,7 @@ static inline f32 coli_tilted_walls_last_pos_y(CourseTrackNode *wall)
 }
 
 void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTrackNode *wall, f32 *scale,
-    TrackQuery *ctx, void *curve_cache, int id, f32 time)
+    TrackQuery *ctx, CurveCache *curve_cache, int id, f32 time)
 {
     int ok;
     s32 use_own;
@@ -3724,7 +3724,7 @@ static inline int allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id, int sid
     return 0;
 }
 
-void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
+void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, CurveCache *curve_cache,
     s32 sect, f32 time)
 {
     Vec3 end_local;
@@ -3993,7 +3993,7 @@ static inline int coli_open_cylinder_allowed(TrackQuery *ctx, CourseTrackNode *s
     return 0;
 }
 
-void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, void *curve_cache,
+void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, TrackQuery *ctx, CurveCache *curve_cache,
     s32 sect, f32 time)
 {
     Vec3 end_local;
@@ -4356,7 +4356,7 @@ static inline void coli_set_capsule_surface_flags(SceneWork *g)
     }
 }
 
-void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time)
+void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, int id, f32 time)
 {
     Vec3 a;
     Vec3 b;

@@ -355,7 +355,7 @@ static inline void SetRates(CpuLevel *p, u32 level) {
     p->attack_rate = 0.01 * enemy_ctrl_level_rates[level * 8 + 7];
 }
 
-static inline void *CourseData(u8 course) {
+static inline f32 *CourseData(u8 course) {
     if (course <= 35) {
         return (void *)enemy_ctrl_course_ranges[course];
     }

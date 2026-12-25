@@ -28,7 +28,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
 s32 coli_find_nearest_branch(Vec3 *pos);
 int coli_is_sect_range_joined_within(int a, int b, int count, f32 threshold);
 int coli_is_branch_count_monotonic(int first, int second, int count, int no_rise);
-void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
+void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *node, Vec3 *node_scale, void *ctx, CurveCache *curve_cache, s32 sect, f32 time);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
 s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
@@ -41,7 +41,7 @@ s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask);
 
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, CurveCache *curve_cache, s32 id, f32 time);
 
 f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest);
 

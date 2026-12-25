@@ -143,7 +143,7 @@ void SFXZ_MakeZ16Table(SFXZObject *object, s32 index, u16 *table);
 /* sfx_cnv.c */
 void SFX_CnvFrmZ32(SFXHandle *handle, SFXFrameInfo *frame, void *output);             /* SFX_CnvFrmZ32 */
 void SFX_CnvFrmZ16(SFXHandle *handle, SFXFrameInfo *frame, void *output);             /* SFX_CnvFrmZ16 */
-void SFX_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, void *chroma);
+void SFX_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, u32 *chroma);
 void SFX_CnvFrmYUV422(SFXHandle *handle, SFXFrameInfo *frame, void *output);  /* SFX_CnvFrmYUV422 */
 void SFX_CnvFrmARGB8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);               /* SFX_CnvFrmARGB8888 */
 

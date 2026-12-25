@@ -480,7 +480,7 @@ void parts_free_cars(CarPart *parts, s16 count) {
 /* fzgx:begin parts_get_cockpit_point */
 /* A part's record of the body: where the cockpit and the booster go.
  * REVIEW NOTE: inferred helper. The two functions below are the same but for the offset. */
-static inline void *parts_find_body_point(CarPart *parts, int offset) {
+static inline Vec3 *parts_find_body_point(CarPart *parts, int offset) {
     void *found = NULL;
     s16 i;
 
@@ -554,7 +554,7 @@ void parts_draw_cockpit(CarPart *parts, void *origin, s16 lod, f32 alpha) {
 /* fzgx:end parts_draw_cockpit */
 
 /* fzgx:begin parts_draw_cockpit_immediate */
-void parts_draw_cockpit_immediate(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+void parts_draw_cockpit_immediate(CarPart *parts, Vec3 *origin, s16 lod, f32 alpha) {
     parts_draw_cockpit_common(parts, origin, lod, 1, alpha);
 }
 /* fzgx:end parts_draw_cockpit_immediate */
@@ -597,7 +597,7 @@ void parts_draw_booster(CarPart *parts, void *origin, s16 lod, f32 alpha) {
 /* fzgx:end parts_draw_booster */
 
 /* fzgx:begin parts_draw_booster_immediate */
-void parts_draw_booster_immediate(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+void parts_draw_booster_immediate(CarPart *parts, Vec3 *origin, s16 lod, f32 alpha) {
     parts_draw_booster_common(parts, origin, lod, 1, alpha);
 }
 /* fzgx:end parts_draw_booster_immediate */

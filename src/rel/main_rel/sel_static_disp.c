@@ -277,7 +277,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
 void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 flags, f32 z, f32 alpha);
 
 u8 sels_get_player_order(u8 player);
-void sels_disp_own_player_name(void *ctx);
+void sels_disp_own_player_name(SelMachineConfig *ctx);
 EmbProjection *sels_get_emb_projection(u8 slot);
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
@@ -4964,7 +4964,7 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
 }
 
 /* Labels aligned like the player icon beside them. */
-void sels_disp_own_player_name(void *ctx) {
+void sels_disp_own_player_name(SelMachineConfig *ctx) {
     char name[17] = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
     char text[29] = {"\202\261\202\320\202\302\202\266\202\314\202Q\202P\213\211\203\211\203C\203Z\203\223\203X\201\232"};
     FontDrawPacket packet;

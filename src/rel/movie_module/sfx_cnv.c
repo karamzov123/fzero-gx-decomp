@@ -6,7 +6,7 @@
  * 0xF1 packed, 0x101 depth in the lower half, 0x1001 full range. */
 
 extern int SFX_GetCompoType();
-void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
+void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output);
 void sfxcnv_CnvToArgb8888Fmt1(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 
 static inline s32 sfxcnv_GetZFormat(s32 zbit)
@@ -249,7 +249,7 @@ void SFX_CnvFrmArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
 }
 
-void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output)
 {
     switch (handle->composition_mode) {
     case 0x11:
@@ -593,7 +593,7 @@ static inline void sfxcnv_CnvToY84C44(SFXHandle *handle, SFXFrameInfo *frame, vo
     }
 }
 
-void SFX_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, void *chroma)
+void SFX_CnvFrmY84C44(SFXHandle *handle, SFXFrameInfo *frame, void *luma, u32 *chroma)
 {
     s32 format = frame->format;
 
