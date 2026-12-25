@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/screen_rect.h"
@@ -1779,10 +1780,10 @@ u32 pilotpoint_garage_control(void) {
     }
     intro_fraction_abs = PPC_FABS(intro_fraction);
     if (intro_fraction_abs <= 1.0 && intro_fraction_abs >= 0.0) return 0;
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) direction = 1;
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) direction--;
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) vertical = -1;
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) vertical++;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) direction = 1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) direction--;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) vertical = -1;
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) vertical++;
     sel->cursor = pilotpoint_wrap_index(sel->cursor + direction, 0, 7);
     while ((pilotpoint_exchange.offers[sel->cursor].flags & 1) || !pilotpoint_can_afford_offer(pilotpoint_exchange.offers[sel->cursor].flags)) {
         if (!direction) direction = 1;
@@ -3273,13 +3274,13 @@ const GXColor pilotpoint_unused_color_teal = {0x00, 0x80, 0x80, 0xFF};
 #define PILOTPOINT_DRAW_RING_MODEL(v, scale) \
     save_perspective(); \
     set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f); \
-    objput_set_z_mode(1, 7, 1); \
+    objput_set_z_mode(1, GX_ALWAYS, 1); \
     mathutil_mtxA_from_identity(); \
     mathutil_mtxA_translate(v); \
     mathutil_mtxA_scale_uniform(scale); \
     gxutil_load_pos_nrm_mtxA(); \
     objput_draw_model_immediate(pilotpoint_machine_get_ring_model); \
-    objput_set_z_mode(1, 3, 1); \
+    objput_set_z_mode(1, GX_LEQUAL, 1); \
     restore_perspective()
 
 void pilotpoint_machine_get_main(void) {
@@ -3556,7 +3557,7 @@ void pilotpoint_machine_get_main(void) {
 
             save_perspective();
             set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
-            objput_set_z_mode(1, 7, 1);
+            objput_set_z_mode(1, GX_ALWAYS, 1);
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&eye);
             mathutil_mtxA_scale_uniform(0.23f);
@@ -3565,7 +3566,7 @@ void pilotpoint_machine_get_main(void) {
             objput_set_alpha(1.0f - 0.2f * s);
             objput_draw_model_immediate(pilotpoint_machine_get_ring_model);
             objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             restore_perspective();
         }
         if (pp_frame >= 25) {

@@ -1,4 +1,5 @@
 /* Frame loop: GP sync and time-out, frame-buffer swap and the common vertex formats. */
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "types.h"
@@ -174,8 +175,8 @@ u16 av_frame_set_draw_sync(void) {
 }
 
 void av_frame_set_default_z_alpha(void) {
-    gx_cache_set_z_mode(1, 3, 1);
-    GXSetAlphaCompare(7, 0, 0, 7, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     gx_cache_set_z_comp_loc(1);
 }
 

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
 #include "minmax.h"
@@ -382,7 +383,7 @@ static void bg_aur_update_motes(BgAurMotes *motes) {
 static inline void bg_aur_motes_flush(void) {
     s32 i;
 
-    GXBegin(0x90, 0, 8);
+    GXBegin(GX_TRIANGLES, GX_VTXFMT0, 8);
     for (i = 0; i < 8; i++) {
         GXPosition3f32(0.0f, 0.0f, -10.0f);
         GXTexCoord2f32(0.0f, 0.0f);
@@ -431,20 +432,20 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
     fade = 1.0f - (motes->camera_speed - 1.0f) * 0.049999997f;
     fade = CLAMP_LOW_FIRST(fade, 0.8f, 1.0f);
 
-    gx_cache_load_tex_obj(motes->texture, 0);
-    gx_cache_set_blend_mode(1, 1, 1, 0);
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_load_tex_obj(motes->texture, GX_TEXMAP0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_color_in(0, 15, 8, 14, 15);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 4, 6, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_KONST, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_ind_stages(0);
@@ -452,13 +453,13 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(0x2200);
     mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
 
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 255;
-    gx_cache_set_tev_kcolor(0, color);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
     bg_aur_motes_flush();
 
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
@@ -548,10 +549,10 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
                     if (color.r != new_color.r || color.g != new_color.g || color.b != new_color.b) {
                         new_color.a = 255;
                         color = new_color;
-                        gx_cache_set_tev_kcolor(0, color);
+                        gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
                         bg_aur_motes_flush();
                     }
-                    GXBegin(0x80, 0, 4);
+                    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                     bg_aur_mote_vertex(&quad[0], 0.0f, 0.0f);
                     bg_aur_mote_vertex(&quad[1], 1.0f, 0.0f);
                     bg_aur_mote_vertex(&quad[2], 1.0f, 1.0f);

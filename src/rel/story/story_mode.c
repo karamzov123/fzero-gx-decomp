@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
@@ -4634,11 +4635,11 @@ void story_mode_sel_scn_main(void) {
     } else if (story_mode_wait_timer == 0) {
         switch (story_mode_select_step) {
         case 1:
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, 1)) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) {
                 story_mode_select_arrow_timers[1] = 15;
                 delta = 1;
                 story_mode_select_arrow_timers[0] = 0;
-            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, 0)) {
+            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) {
                 story_mode_select_arrow_timers[0] = 15;
                 delta = -1;
                 story_mode_select_arrow_timers[1] = 0;
@@ -4657,7 +4658,7 @@ void story_mode_sel_scn_main(void) {
                 sound_se_play(0xA9010000);
             }
             story_mode_progress->chapter += delta;
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 8) && game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) && game_progress_is_chapter_owned(0, story_mode_progress->chapter) != 0) {
                 if (story_mode_progress->chapter > 0 && game_progress_is_chapter_owned(1, story_mode_progress->chapter) != 0) {
                     story_mode_next_select_step = 2;
                     story_mode_window_open_speed = -10;
@@ -4676,9 +4677,9 @@ void story_mode_sel_scn_main(void) {
                 }
 #if VERSION == VERSION_JPN
             }
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 9)) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
 #else
-            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 9)) {
+            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
 #endif
                 race_select.flags = 0;
                 story_mode_wait_timer = 0x20;
@@ -4689,18 +4690,18 @@ void story_mode_sel_scn_main(void) {
             }
             break;
         case 2:
-            if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, 1)) &&
+            if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_RIGHT)) &&
                 story_mode_progress->difficulty < 2 && game_progress_is_chapter_owned(story_mode_progress->difficulty + 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty++;
                 story_mode_frame_count = 0;
                 sound_se_play(0xA9010000);
-            } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, 0)) &&
+            } else if ((PAD_BIT(pad_buttons[story_mode_progress->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[story_mode_progress->port].repeat.analog, PAD_STICK_LEFT)) &&
                        story_mode_progress->difficulty > 0 && game_progress_is_chapter_owned(story_mode_progress->difficulty - 1, story_mode_progress->chapter) != 0) {
                 story_mode_progress->difficulty--;
                 story_mode_frame_count = 0;
                 sound_se_play(0xA9010000);
             }
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 8)) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A)) {
                 story_mode_select_step = 3;
                 story_mode_wait_timer = 0x20;
                 story_mode_window_open_speed = -10;
@@ -4710,9 +4711,9 @@ void story_mode_sel_scn_main(void) {
                 sound_fade_flags |= 0x24;
 #if VERSION == VERSION_JPN
             }
-            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 9)) {
+            if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
 #else
-            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 9)) {
+            } else if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B)) {
 #endif
                 story_mode_window_open_speed = -10;
                 story_mode_next_select_step = 1;
@@ -5387,8 +5388,8 @@ s32 story_mode_game_pause(void) {
         state[0] = 2;
         return 4;
     case 2:
-        if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 9) || PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 8) ||
-            PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, 12)) {
+        if (PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_B) || PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_A) ||
+            PAD_BIT(pad_buttons[story_mode_progress->port].pressed.buttons, PAD_START)) {
             state[0] = 3;
             story_mode_pause_menu_timer = 10;
         }
@@ -5523,7 +5524,7 @@ void story_mode_disp_chapter_select(void) {
     } else {
         set_perspective(55.0f, 1.3333334f, 0.1f, 90000.0f);
     }
-    objput_set_z_mode(0, 7, 0);
+    objput_set_z_mode(0, GX_ALWAYS, 0);
     {
         s32 courses[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
         Mtx mtx;
@@ -5542,7 +5543,7 @@ void story_mode_disp_chapter_select(void) {
         objput_set_alpha(0.5f);
         objput_draw_model_immediate(scene_models[SCENE_MODELS_STORY]->entries[(s8)courses[chapter]].model);
         objput_load_or_clear_tex_mtxs(0);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
         restore_perspective();
     }
     font_reset();

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/image_id.h"
 #include "dol/arc.h"
 #include "dolphin/gx/GXInternal.h"
@@ -1049,26 +1050,26 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
     s32 i;
     s32 draw;
 
-    gx_cache_set_z_mode(0, 7, 0);
+    gx_cache_set_z_mode(0, GX_ALWAYS, 0);
     gx_cache_set_num_chans(1);
     gx_cache_set_num_tex_gens(0);
     gx_cache_set_num_tev_stages(1);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_order(0, 255, 255, 4);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
     gxutil_set_vtx_desc_direct(512);
     {
         GXColor color = { 0x00, 0x00, 0x00, 0xFF };
-        GXSetTevColor(1, color);
+        GXSetTevColor(GX_TEVREG0, color);
     }
-    GXBegin(128, 7, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     load_put_pos(pos->x, pos->y, pos->z);
     load_put_pos(pos->x + width, pos->y, pos->z);
     load_put_pos(pos->x + width, pos->y + height, pos->z);
@@ -1079,18 +1080,18 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
     pos->y += 1.0f;
     {
         GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
-        GXSetTevColor(1, color);
+        GXSetTevColor(GX_TEVREG0, color);
     }
-    GXBegin(128, 7, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     load_put_pos(pos->x, pos->y, pos->z - 0.001f);
     load_put_pos(pos->x + width, pos->y, pos->z - 0.001f);
     load_put_pos(pos->x + width, pos->y + height, pos->z - 0.001f);
     load_put_pos(pos->x, pos->y + height, pos->z - 0.001f);
     {
         GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
-        GXSetTevColor(1, color);
+        GXSetTevColor(GX_TEVREG0, color);
     }
-    GXBegin(128, 7, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     load_put_pos(pos->x + load_aram_start * width / 16777216.0f, pos->y, pos->z - 0.002f);
     load_put_pos(pos->x + load_aram_end * width / 16777216.0f, pos->y, pos->z - 0.002f);
     load_put_pos(pos->x + load_aram_end * width / 16777216.0f, pos->y + height, pos->z - 0.002f);
@@ -1101,43 +1102,43 @@ void load_draw_aram_map(Vec3 *pos, f32 width, f32 height) {
         draw = 0;
         if (slot->flags == 0x40000000) {
             GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x50000000) {
             GXColor color = { 0xFF, 0x7F, 0xFF, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x20000000) {
             GXColor color = { 0x7F, 0x00, 0x00, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x30000000) {
             GXColor color = { 0x7F, 0x3F, 0x7F, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x80000000) {
             GXColor color = { 0xFF, 0xFF, 0x00, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x04000000) {
             GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x14000000) {
             GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x48000000) {
             GXColor color = { 0x4F, 0xFF, 0x4F, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         } else if (slot->flags == 0x58000000) {
             GXColor color = { 0xAF, 0xFF, 0x4F, 0xFF };
-            GXSetTevColor(1, color);
+            GXSetTevColor(GX_TEVREG0, color);
             draw = 1;
         }
         if (draw) {
-            GXBegin(128, 7, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT7, 4);
             load_put_pos(pos->x + slot->addr * width / 16777216.0f, pos->y, pos->z - 0.002f);
             load_put_pos(pos->x + width * (slot->addr + slot->size) / 16777216.0f, pos->y, pos->z - 0.002f);
             load_put_pos(pos->x + width * (slot->addr + slot->size) / 16777216.0f, pos->y + height, pos->z - 0.002f);

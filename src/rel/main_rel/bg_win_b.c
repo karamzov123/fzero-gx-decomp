@@ -221,76 +221,76 @@ void cmd_code_poll_pads(void) {
         pad = &cmd_code_pads[i];
         a = 0;
         b = 0;
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_Z)) {
             a |= 1;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_X)) {
             a |= 2;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_Y)) {
             a |= 4;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_LEFT)) {
             a |= 8;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_RIGHT)) {
             a |= 0x10;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A)) {
             a |= 0x20;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.analog, 7)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, PAD_CSTICK_UP)) {
             a |= 0x100;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.analog, 6)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, PAD_CSTICK_DOWN)) {
             a |= 0x200;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.analog, 4)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, PAD_CSTICK_LEFT)) {
             a |= 0x400;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.analog, 5)) {
+        if (PAD_BIT(pad_buttons[i].pressed.analog, PAD_CSTICK_RIGHT)) {
             a |= 0x800;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 6)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_L)) {
             a |= 0x40;
         }
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 5)) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_R)) {
             a |= 0x80;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_Z)) {
             b |= 1;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_X)) {
             b |= 2;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_Y)) {
             b |= 4;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_LEFT)) {
             b |= 8;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_RIGHT)) {
             b |= 0x10;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_A)) {
             b |= 0x20;
         }
-        if (PAD_BIT(pad_buttons[i].held.analog, 7)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, PAD_CSTICK_UP)) {
             b |= 0x100;
         }
-        if (PAD_BIT(pad_buttons[i].held.analog, 6)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, PAD_CSTICK_DOWN)) {
             b |= 0x200;
         }
-        if (PAD_BIT(pad_buttons[i].held.analog, 4)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, PAD_CSTICK_LEFT)) {
             b |= 0x400;
         }
-        if (PAD_BIT(pad_buttons[i].held.analog, 5)) {
+        if (PAD_BIT(pad_buttons[i].held.analog, PAD_CSTICK_RIGHT)) {
             b |= 0x800;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 6)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_L)) {
             b |= 0x40;
         }
-        if (PAD_BIT(pad_buttons[i].held.buttons, 5)) {
+        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_R)) {
             b |= 0x80;
         }
         if ((a ^ b) != 0 && ((a & pad->buttons) == 0 || pad->held_frames >= 0xa)) {

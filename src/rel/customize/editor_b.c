@@ -147,7 +147,7 @@ void color_picker_handle_input(void) {
             }
         }
         /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 2 diff lines in this test */
-        if (PAD_BIT(pad_buttons[color_picker.port].held.analog, 4) || PAD_BIT(pad_buttons[color_picker.port].held.analog, 5)) {
+        if (PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_LEFT) || PAD_BIT(pad_buttons[color_picker.port].held.analog, PAD_CSTICK_RIGHT)) {
             old = color_picker.custom_color[color_picker.cursor];
             color_picker_set_color((GXColor){color_picker.custom_color[0], color_picker.custom_color[1], color_picker.custom_color[2], 255});
             if (color_picker.hold > 40) {

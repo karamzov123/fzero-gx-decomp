@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "game/car_color_list.h"
 #include "dolphin/gx/GXLightObj.h"
@@ -122,7 +123,7 @@ void _prolog(void) {
 /* fzgx:begin colchg_mode_main */
 void colchg_mode_main(void) {
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
             mode_next_submode = SMD_CARCOLCHG_SAVE;
         }
     }
@@ -174,18 +175,18 @@ void colchg_menu_main(void) {
 
     if (fade_is_active() == 0) {
         delta = 0;
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
             delta = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_DOWN)) {
             delta++;
         }
         value = system_cursor.selected + delta;
         value = system_cursor.selected = CLAMP_HIGH_FIRST(value, 0x73, 0x73);
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
             mode_next_submode = value;
         }
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_SAVE;
         }
     }
@@ -216,14 +217,14 @@ void colchg_selcar_main(void) {
     s8 delta;
 
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_MENU;
         }
         delta = 0;
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
             delta = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
             delta++;
         }
         if (delta != 0) {
@@ -231,7 +232,7 @@ void colchg_selcar_main(void) {
             colchg_select->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
         entries = car_color_lists[colchg_select->car];
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8) && entries->id != -1) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A) && entries->id != -1) {
             mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
@@ -267,19 +268,19 @@ void colchg_selmate_main(void) {
 
     entries = car_color_lists[colchg_select->car];
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
             mode_next_submode = SMD_CARCOLCHG_CHGCOL;
         }
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_SELCAR;
         }
         change = 0;
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
             change = -1;
         }
         // Direct polling of the button-edge reads and the second button-edge source.
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
             change++;
         }
         if (change != 0) {
@@ -356,16 +357,16 @@ void colchg_chgcol_main(void) {
     u8 shift;
 
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
         delta = 0;
         step = 0;
         entries = car_color_lists[colchg_select->car];
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
             delta = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_DOWN)) {
             delta++;
         }
         if (delta != 0) {
@@ -374,10 +375,10 @@ void colchg_chgcol_main(void) {
         }
         color = entries[colchg_select->material_index].color;
         chan = colchg_unpack_color(rgb, color);
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
             step = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
             step++;
         }
         if (step != 0) {
@@ -422,21 +423,21 @@ void colchg_ezsel_main(void) {
     s32 value;
 
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_MENU;
         }
         change = 0;
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
             change = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
             change++;
         }
         if (change != 0) {
             value = colchg_select->car + change;
             colchg_select->car = value > 40 ? 0 : value < 0 ? 40 : value;
         }
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
             mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
@@ -463,7 +464,7 @@ void colchg_save_init(void) {
 /* fzgx:begin colchg_save_main */
 void colchg_save_main(void) {
     if (fade_is_active() == 0) {
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next = MD_TITLE;
         }
     }
@@ -492,10 +493,10 @@ void colchg_load_init(void) {
 void colchg_load_main(void) {
     if (fade_is_active() == 0) {
         mode_next_submode = SMD_CARCOLCHG_SELCAR;
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
             mode_next_submode = SMD_CARCOLCHG_MENU;
         }
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
             mode_next_submode = SMD_CARCOLCHG_SELMATE;
         }
     }
@@ -589,7 +590,7 @@ void colchg_selcar_disp(void *context) {
     font_set_scale(1.0f, 1.0f);
     font_set_scale(1.0f, 1.0f);
     font_printf("(%2d)\n", colchg_select->car);
-    if (PAD_BIT(pad_any_buttons.held.buttons, 8) && entries->id == -1) {
+    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_A) && entries->id == -1) {
         /* "this machine cannot change color" */
         font_printf("\x82\xB1\x82\xCC\x82\xAD\x82\xE9\x82\xDC\x82\xCD\x83J\x83\x89\x81[\x83`\x83" "F\x83\x93\x83W\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\n");
     }
@@ -707,9 +708,9 @@ void light_calc(void *context) {
     light_load_spec(&dir);
     GXInitLightPos(&light, dir.x, dir.y, dir.z);
     GXInitLightDir(&light, dir.x, dir.y, dir.z);
-    GXInitLightSpot(&light, 0.0f, 0);
+    GXInitLightSpot(&light, 0.0f, GX_SP_OFF);
     GXInitLightColor(&light, color);
-    GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
+    GXInitLightDistAttn(&light, 0.0f, 0.0f, GX_DA_OFF);
     light_load_obj(&light, 1);
     light_set_mask(1);
     av_material_set_ambient_color(0.6f, 0.6f, 0.6f);

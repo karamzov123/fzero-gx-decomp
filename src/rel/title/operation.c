@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/hud_flag.h"
 #include "game/image_id.h"
@@ -2085,14 +2086,14 @@ void license_card_update_pages(void) {
 }
 
 static inline void license_card_draw_model(LicenseCardModel *part, AvModel *model, f32 k, f32 scale) {
-    objput_set_z_mode(1, 7, 1);
+    objput_set_z_mode(1, GX_ALWAYS, 1);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(part->x * k, (part->y - 30.0f) * k, -0.01f);
     mathutil_mtxA_rotate_y(part->angle);
     mathutil_mtxA_scale_uniform(scale * part->scale);
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(model);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 static inline void license_card_draw_machine(LicenseCardModel *part, CarPart *model, f32 k, void **a, void **b) {
@@ -2166,7 +2167,7 @@ void OperationCardDisp(void *context) {
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);
-    gx_cache_set_projection(ortho, 1);
+    gx_cache_set_projection(ortho, GX_ORTHOGRAPHIC);
     mathutil_mtxA_from_identity();
     gxutil_load_pos_nrm_mtxA();
     {
@@ -2210,21 +2211,21 @@ void OperationCardDisp(void *context) {
         car = license_card_car_a;
     }
     if (car != 0) {
-        objput_set_z_mode(1, 7, 1);
+        objput_set_z_mode(1, GX_ALWAYS, 1);
         license_card_draw_machine(&license_card_car_model, car, k, &cockpit, &booster);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
         license_card_draw_machine(&license_card_car_model, car, k, &cockpit, &booster);
     }
     if (band != 0) {
         k = 0.009f / (240.0f / mathutil_tan(0x1000));
-        objput_set_z_mode(1, 7, 1);
+        objput_set_z_mode(1, GX_ALWAYS, 1);
         if (license_card_banner_blink != 0) {
             license_card_draw_blinking_model(band, -177.0f, 108.0f, k);
         }
         if (license_card_variations_blink != 0) {
             license_card_draw_blinking_model(band, -71.0f, 60.0f, k);
         }
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
     }
     restore_perspective();
 }
@@ -2233,29 +2234,29 @@ void OperationCardDisp(void *context) {
 
 void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXColor c;
-    gx_cache_set_z_mode(1, 7, 1);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 1);
     gx_cache_set_num_chans(1);
     gx_cache_set_num_tex_gens(0);
     gx_cache_set_num_tev_stages(1);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_order(0, 255, 255, 4);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
     gxutil_set_vtx_desc_direct(512);
     c = *color;
-    GXSetTevColor(1, c);
-    GXBegin(128, 7, 4);
+    GXSetTevColor(GX_TEVREG0, c);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     GXPosition3f32(left, top, -1.0f);
     GXPosition3f32(right, top, -1.0f);
     GXPosition3f32(right, bottom, -1.0f);
     GXPosition3f32(left, bottom, -1.0f);
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 void license_card_draw_url(s32 x, s32 y, f32 alpha) {
@@ -2306,7 +2307,7 @@ void operation_draw_pointer(s32 x, s32 y) {
         } else {
             model = scene_models[SCENE_MODELS_OPERATION_US]->entries[1].model;
         }
-        objput_set_z_mode(1, 7, 1);
+        objput_set_z_mode(1, GX_ALWAYS, 1);
         scale = 0.03f / (240.0f / mathutil_tan(0x1000));
         save_perspective();
         set_perspective(45.0f, get_aspect_ratio(), 0.001f, 100.0f);
@@ -2333,6 +2334,6 @@ void operation_draw_pointer(s32 x, s32 y) {
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         restore_perspective();
         objput_set_alpha(1.0f);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }

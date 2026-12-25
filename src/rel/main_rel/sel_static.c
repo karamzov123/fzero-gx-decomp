@@ -281,11 +281,11 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
                 sel = i;
             }
         }
-        if (PAD_BIT(pad_buttons[idx].pressed.analog, 4)) {
+        if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_LEFT)) {
             t = sel + 1;
             sel = WRAP(t, 0, 3);
             sound_se_play(0xA9010000);
-        } else if (PAD_BIT(pad_buttons[idx].pressed.analog, 5)) {
+        } else if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_RIGHT)) {
             t = sel - 1;
             sel = WRAP(t, 0, 3);
             sound_se_play(0xA9010000);
@@ -298,11 +298,11 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
             }
         }
         old = sel;
-        if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)) {
             t = sel + 1;
             sel = WRAP(t, 0, 3);
         }
-        if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_R)) {
             t = sel - 1;
             sel = WRAP(t, 0, 3);
         }
@@ -447,7 +447,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
         }
         if (st->state == 0) {
             if (BIT_TEST_MSB(data->player_bits, i) &&
-                PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
+                PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 if (mode_current == MD_SEL) {
                     sound_se_play(0xA9010200);
@@ -457,7 +457,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             sels_set_player_rob_motion(i, id, rob, partner_rob, 1, sels_wait_motion_names, 3);
         } else {
             race_select.show_button_guide = 0;
-            if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
+            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 sels_set_player_rob_motion(i, id, rob, partner_rob, 0, sels_wait_motion_names, 3);
                 sels_clear_player_state(st);
@@ -470,11 +470,11 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
                 continue;
             } else if (st->state == 1) {
                 if (!(race_select.flags & 0x80000000)) {
-                    if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) &&
+                    if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) &&
                         (ignore_loading != 0 || load_is_busy() == 0)) {
                         st->state = 2;
                     }
-                } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 8)) {
+                } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A)) {
                     st->state = 2;
                 }
                 if (st->state == 2) {
@@ -491,26 +491,26 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             delta = (x < 0) ? -2 : 2;
         } else if (PPC_ABS(x) > 40) {
             delta = (x < 0) ? -1 : 1;
-        } else if (PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
+        } else if (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) {
             delta = -1;
-        } else if (PAD_BIT(pad_buttons[i].repeat.analog, 1)) {
+        } else if (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) {
             delta = 1;
         } else {
             delta = 0;
         }
         balance = data->balance[i] + delta;
         race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
-        if (PAD_BIT(pad_buttons[i].repeat.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT)) {
             balance = race_select.balance[i] - 1;
             race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
-        if (PAD_BIT(pad_buttons[i].repeat.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT)) {
             balance = race_select.balance[i] + 1;
             race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
         sound_counter_tick(race_select.balance[i], i);
         sels_select_car_color(i, data, st);
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) || sels_is_time_over() != 0) {
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) || sels_is_time_over() != 0) {
             if (st->state == 0) {
                 sels_set_time_limit(0);
                 st->state = 1;

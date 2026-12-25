@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/font_api.h"
@@ -413,18 +414,18 @@ void sprite_setup_gx(void) {
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
-    gx_cache_set_tev_order(0, 0, 0, 0xff);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_color_in(0, 0xf, 2, 8, 4);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 1, 4, 2);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_z_mode(1, 7, 0);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
 }
 /* fzgx:end sprite_setup_gx */
 
@@ -449,8 +450,8 @@ void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, 
     mathutil_mtxA_to_mtx(mtx.m);
     tex_coord_id = tex_coord & 0xFF;
     tex_mtx_id = tex_mtx & 0xFF;
-    gx_cache_set_tex_coord_gen2(tex_coord_id, 1, 4, tex_mtx_id, 0, 125);
-    GXLoadTexMtxImm(&mtx, tex_mtx_id, 1);
+    gx_cache_set_tex_coord_gen2(tex_coord_id, GX_TG_MTX2x4, GX_TG_TEX0, tex_mtx_id, 0, GX_PTIDENTITY);
+    GXLoadTexMtxImm(&mtx, tex_mtx_id, GX_MTX2x4);
     if (mask->flags & SPRITE_PIXELS) {
         size = sprite_get_format_pixel_size(mask->format);
         width = mask->width;
@@ -474,19 +475,19 @@ void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, 
     }
     stage_id = tev_stage & 0xFF;
     gx_cache_set_tev_direct(stage_id);
-    gx_cache_set_tev_order(stage_id, tex_coord_id, tex_map & 0xFF, 255);
+    gx_cache_set_tev_order(stage_id, tex_coord_id, tex_map & 0xFF, GX_COLOR_NULL);
     if ((GXTexFmt)mask->format == GX_TF_I4 || (GXTexFmt)mask->format == GX_TF_I8) {
-        gx_cache_set_tev_color_in(stage_id, 15, 15, 15, 0);
-        gx_cache_set_tev_color_op(stage_id, 0, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(stage_id, 7, 0, 4, 7);
-        gx_cache_set_tev_alpha_op(stage_id, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(stage_id, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_CPREV);
+        gx_cache_set_tev_color_op(stage_id, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_tev_alpha_in(stage_id, GX_CA_ZERO, GX_CA_APREV, GX_CA_TEXA, GX_CA_ZERO);
+        gx_cache_set_tev_alpha_op(stage_id, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     } else {
-        gx_cache_set_tev_swap_mode_table(2, 0, 0, 0, 0);
-        gx_cache_set_tev_swap_mode(stage_id, 0, 2);
-        gx_cache_set_tev_color_in(stage_id, 8, 15, 0, 15);
-        gx_cache_set_tev_color_op(stage_id, 8, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(stage_id, 4, 7, 0, 7);
-        gx_cache_set_tev_alpha_op(stage_id, 14, 0, 0, 1, 0);
+        gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_RED, GX_CH_RED, GX_CH_RED);
+        gx_cache_set_tev_swap_mode(stage_id, GX_TEV_SWAP0, GX_TEV_SWAP2);
+        gx_cache_set_tev_color_in(stage_id, GX_CC_TEXC, GX_CC_ZERO, GX_CC_CPREV, GX_CC_ZERO);
+        gx_cache_set_tev_color_op(stage_id, GX_TEV_COMP_R8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_tev_alpha_in(stage_id, GX_CA_TEXA, GX_CA_ZERO, GX_CA_APREV, GX_CA_ZERO);
+        gx_cache_set_tev_alpha_op(stage_id, GX_TEV_COMP_RGB8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     }
 }
 /* fzgx:end sprite_load_mask_stage */
@@ -506,12 +507,12 @@ void sprite_set_projection(s32 perspective) {
     if (perspective != 0) {
         C_MTXPerspective(av_system_mathutil_data->projection,
                     55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
-        gx_cache_set_projection(av_system_mathutil_data->projection, 0);
+        gx_cache_set_projection(av_system_mathutil_data->projection, GX_PERSPECTIVE);
     } else {
         C_MTXOrtho(av_system_mathutil_data->projection,
                     0.0f, 480.0f, 0.0f, 640.0f,
                     0.0f, 90000.0f);
-        gx_cache_set_projection(av_system_mathutil_data->projection, 1);
+        gx_cache_set_projection(av_system_mathutil_data->projection, GX_ORTHOGRAPHIC);
     }
 }
 /* fzgx:end sprite_set_projection */
@@ -519,7 +520,7 @@ void sprite_set_projection(s32 perspective) {
 /* fzgx:begin sprite_end_draw */
 void sprite_end_draw(void) {
     restore_perspective();
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 }
 /* fzgx:end sprite_end_draw */
 
@@ -544,7 +545,7 @@ s32 sprite_draw_now(FontDrawPacket *packet) {
     }
 
     restore_perspective();
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 
     return ret;
 }
@@ -584,7 +585,7 @@ s32 sprite_draw_image(const FontDrawPacket *self) {
     info = &bitmap_records[index].images->info[self->image & 0xff];
     x = info->width;
     y = info->height;
-    gx_cache_load_tex_obj((bitmap_records[index].images->textures[self->image & 0xff]), 0);
+    gx_cache_load_tex_obj((bitmap_records[index].images->textures[self->image & 0xff]), GX_TEXMAP0);
     sprite_draw_quad((FontDrawPacket *)self, x, y);
     return 1;
 }
@@ -601,10 +602,10 @@ s32 sprite_draw_pixels(const FontDrawPacket *packet) {
                  (packet->height * (packet->width * sprite_get_format_pixel_size(packet->format))));
     {
         u32 width = packet->width, height = packet->height;
-        GXInitTexObj(&sprite_pixels_tex_obj, packet->pixels, width, height, packet->format, 0, 0, 0);
+        GXInitTexObj(&sprite_pixels_tex_obj, packet->pixels, width, height, packet->format, GX_CLAMP, GX_CLAMP, 0);
     }
-    GXInitTexObjLOD(&sprite_pixels_tex_obj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    gx_cache_load_tex_obj(&sprite_pixels_tex_obj, 0);
+    GXInitTexObjLOD(&sprite_pixels_tex_obj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    gx_cache_load_tex_obj(&sprite_pixels_tex_obj, GX_TEXMAP0);
     sprite_draw_quad((FontDrawPacket *)packet, packet->width, packet->height);
     return 1;
 }
@@ -644,11 +645,11 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     if (perspective) {
         C_MTXPerspective(av_system_mathutil_data->projection, 55.0f, get_aspect_ratio(),
             0.1f, 90000.0f);
-        gx_cache_set_projection(av_system_mathutil_data->projection, 0);
+        gx_cache_set_projection(av_system_mathutil_data->projection, GX_PERSPECTIVE);
     } else {
         C_MTXOrtho(av_system_mathutil_data->projection, x, 480.0f,
             x, 640.0f, x, 90000.0f);
-        gx_cache_set_projection(av_system_mathutil_data->projection, 1);
+        gx_cache_set_projection(av_system_mathutil_data->projection, GX_ORTHOGRAPHIC);
     }
     flags = sprite_packet->flags;
     av_system_mathutil_data->projectionKind = perspective;
@@ -780,31 +781,31 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         add_color.g = MIN(packet->color.g + packet->add_color.g, 255);
         add_color.b = MIN(packet->color.b + packet->add_color.b, 255);
         add_color.a = 0;
-        GXSetTevColor(1, color);
-        GXSetTevColor(2, add_color);
+        GXSetTevColor(GX_TEVREG0, color);
+        GXSetTevColor(GX_TEVREG1, add_color);
     } else {
         color.r = packet->color.r;
         color.g = packet->color.g;
         color.b = packet->color.b;
         color.a = 255.0f * packet->alpha;
-        GXSetTevColor(1, color);
-        GXSetTevColor(2, packet->add_color);
+        GXSetTevColor(GX_TEVREG0, color);
+        GXSetTevColor(GX_TEVREG1, packet->add_color);
     }
     if ((sprite_packet->flags & SPRITE_CALLBACK) && packet->callback)
         packet->callback(sprite_packet, corners);
     if (!perspective) {
         corners[0].z = corners[1].z = corners[2].z = corners[3].z = depth;
     }
-    GXBegin(0x80, 7, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     draw_vertex(&corners[0], u0, v0);
     draw_vertex(&corners[1], u1, v0);
     draw_vertex(&corners[3], u1, v1);
     draw_vertex(&corners[2], u0, v1);
-    gx_cache_set_tev_swap_mode(1, 0, 0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
     if ((sprite_packet->flags & SPRITE_MASKED) && packet->mask) {
         sprite_setup_gx();
         gx_cache_set_num_tex_gens(1);
-        gx_cache_set_tev_swap_mode(1, 0, 0);
+        gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
     }
     if (sprite_packet->flags & SPRITE_CALLBACK) {
         u32 height;
@@ -936,7 +937,7 @@ void sprite_draw_buffer(void) {
         }
     }
     restore_perspective();
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
     sprite_buf_count = 0;
 }
 /* fzgx:end sprite_draw_buffer */
@@ -1619,10 +1620,10 @@ void sprite_two_color_callback(const FontDrawPacket *packet, FontVertex *vertice
     add.g = packet->color_add.g;
     add.b = packet->color_add.b;
     add.a = 0;
-    GXSetTevColor(1, color);
-    GXSetTevColor(2, add);
-    gx_cache_set_tev_color_in(0, 4, 2, 8, 15);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
+    GXSetTevColor(GX_TEVREG0, color);
+    GXSetTevColor(GX_TEVREG1, add);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_C1, GX_CC_C0, GX_CC_TEXC, GX_CC_ZERO);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
 }
 /* fzgx:end sprite_two_color_callback */
 
@@ -1681,8 +1682,8 @@ void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct 
         v1 = flip ? sprite_packet->v0 : sprite_packet->v1;
 #endif
         outline_color = entry->color;
-        GXSetTevColor(2, outline_color);
-        GXBegin(0x80, 7, 16);
+        GXSetTevColor(GX_TEVREG1, outline_color);
+        GXBegin(GX_QUADS, GX_VTXFMT7, 16);
         OUTLINE_VERTEX(vertices[0].x, vertices[0].y - dy, u0, v0);
         OUTLINE_VERTEX(vertices[1].x, vertices[1].y - dy, u1, v0);
         OUTLINE_VERTEX(vertices[3].x, vertices[3].y - dy, u1, v1);
@@ -1710,7 +1711,7 @@ void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct 
 #endif
         color.a = 0;
         transparent_color = color;
-        GXSetTevColor(2, transparent_color);
+        GXSetTevColor(GX_TEVREG1, transparent_color);
     }
 }
 #undef OUTLINE_VERTEX
@@ -1720,9 +1721,9 @@ void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct 
 void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     u32 width = packet->width, height = packet->height;
 
-    GXInitTexObj(&sprite_callback_tex_obj, packet->pixels, width, height, packet->format, 0, 0, 0);
-    GXInitTexObjLOD(&sprite_callback_tex_obj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    gx_cache_load_tex_obj(&sprite_callback_tex_obj, 0);
+    GXInitTexObj(&sprite_callback_tex_obj, packet->pixels, width, height, packet->format, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&sprite_callback_tex_obj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    gx_cache_load_tex_obj(&sprite_callback_tex_obj, GX_TEXMAP0);
 }
 /* fzgx:end sprite_load_pixels_callback */
 
@@ -1734,9 +1735,9 @@ void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices
     color.g = packet->color.g;
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
-    GXSetTevColor(1, color);
-    GXSetTevColor(2, packet->color_add);
-    gx_cache_set_blend_mode(1, 1, 1, 0);
+    GXSetTevColor(GX_TEVREG0, color);
+    GXSetTevColor(GX_TEVREG1, packet->color_add);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_CLEAR);
 }
 /* fzgx:end sprite_additive_callback */
 
@@ -1751,14 +1752,14 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
 
     state = sprite_last_mask;
     if (state != 0) {
-        gx_cache_set_z_mode(1, 3, 1);
+        gx_cache_set_z_mode(1, GX_LEQUAL, 1);
         mathutil_mtxA_from_translate_xyz(state->x, state->y, 0.0f);
         mathutil_mtxA_scale_xyz(state->scale_x, state->scale_y, 1.0f);
         mathutil_mtxA_rotate_z(state->rotation_z);
         mathutil_mtxA_invert();
         mathutil_mtxA_to_mtx(scratch);
-        gx_cache_set_tex_coord_gen2(1, 1, 4, 0x21, 0, 0x7d);
-        GXLoadTexMtxImm(scratch, 0x21, 1);
+        gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1, 0, GX_PTIDENTITY);
+        GXLoadTexMtxImm(scratch, GX_TEXMTX1, GX_MTX2x4);
         value = state->image;
         index = (value >> 8) & 0xffff;
         entry = bitmap_records;
@@ -1769,17 +1770,17 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
             obj == 0) {
             return;
         }
-        gx_cache_load_tex_obj(&obj->textures[value & 0xff], 1);
+        gx_cache_load_tex_obj(&obj->textures[value & 0xff], GX_TEXMAP1);
     }
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_tev_stages(2);
-    gx_cache_set_tev_direct(1);
-    gx_cache_set_tev_order(1, 1, 1, 0xff);
-    gx_cache_set_tev_color_in(0, 0xf, 0xf, 0xf, 0xf);
-    gx_cache_set_tev_color_in(1, 4, 0xc, 8, 0xf);
-    gx_cache_set_tev_color_op(1, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(1, 7, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE1);
+    gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_C1, GX_CC_ONE, GX_CC_TEXC, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
 }
 /* fzgx:end sprite_gradient_callback */
 
@@ -1892,41 +1893,41 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     gxutil_set_vtx_desc_direct(0x2200U);
     gx_cache_set_num_tev_stages(5U);
     gx_cache_set_num_tex_gens(4U);
-    gx_cache_set_tex_coord_gen2(0U, 1, 4, 0x1EU, 0U, 0x7DU);
-    gx_cache_set_tex_coord_gen2(1U, 1, 4, 0x21U, 0U, 0x7DU);
-    gx_cache_set_tex_coord_gen2(2U, 1, 4, 0x24U, 0U, 0x7DU);
-    gx_cache_set_tex_coord_gen2(3U, 1, 4, 0x27U, 0U, 0x7DU);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_direct(1);
-    gx_cache_set_tev_direct(2);
-    gx_cache_set_tev_direct(3);
-    gx_cache_set_tev_direct(4);
+    gx_cache_set_tex_coord_gen2(0U, GX_TG_MTX2x4, GX_TG_TEX0, 0x1EU, 0U, 0x7DU);
+    gx_cache_set_tex_coord_gen2(1U, GX_TG_MTX2x4, GX_TG_TEX0, 0x21U, 0U, 0x7DU);
+    gx_cache_set_tex_coord_gen2(2U, GX_TG_MTX2x4, GX_TG_TEX0, 0x24U, 0U, 0x7DU);
+    gx_cache_set_tex_coord_gen2(3U, GX_TG_MTX2x4, GX_TG_TEX0, 0x27U, 0U, 0x7DU);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE1);
+    gx_cache_set_tev_direct(GX_TEVSTAGE2);
+    gx_cache_set_tev_direct(GX_TEVSTAGE3);
+    gx_cache_set_tev_direct(GX_TEVSTAGE4);
     gx_cache_set_tev_order(0U, 0U, 0U, 0xFFU);
     gx_cache_set_tev_order(1U, 1U, 0U, 0xFFU);
     gx_cache_set_tev_order(2U, 2U, 0U, 0xFFU);
     gx_cache_set_tev_order(3U, 3U, 0U, 0xFFU);
     gx_cache_set_tev_order(4U, 0xFFU, 0xFFU, 0xFFU);
-    gx_cache_set_tev_color_in(0, 0xF, 0xF, 0xF, 8);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
     gx_cache_set_tev_color_op(0U, 0U, 0U, 0U, 1U, 0U);
     gx_cache_set_tev_alpha_in(0U, 7U, 7U, 7U, 4U);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1U, 0);
-    gx_cache_set_tev_color_in(1, 0xF, 8, 0xC, 0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
     gx_cache_set_tev_color_op(1U, 0U, 0U, 0U, 1U, 0U);
     gx_cache_set_tev_alpha_in(1U, 4U, 7U, 7U, 0U);
-    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1U, 0);
-    gx_cache_set_tev_color_in(2, 0xF, 8, 0xC, 0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
     gx_cache_set_tev_color_op(2U, 0U, 0U, 0U, 1U, 0U);
     gx_cache_set_tev_alpha_in(2U, 4U, 7U, 7U, 0U);
-    gx_cache_set_tev_alpha_op(2, 0, 0, 0, 1U, 0);
-    gx_cache_set_tev_color_in(3, 0xF, 8, 0xC, 0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE3, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
     gx_cache_set_tev_color_op(3U, 0U, 0U, 0U, 1U, 0U);
     gx_cache_set_tev_alpha_in(3U, 4U, 7U, 7U, 0U);
-    gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1U, 0);
-    gx_cache_set_tev_color_in(4, 0xF, 2, 0, 4);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE4, GX_CC_ZERO, GX_CC_C0, GX_CC_CPREV, GX_CC_C1);
     gx_cache_set_tev_color_op(4U, 0U, 0U, 0U, 1U, 0U);
     gx_cache_set_tev_alpha_in(4U, 7U, 1U, 0U, 2U);
-    gx_cache_set_tev_alpha_op(4, 0, 0, 0, 1U, 0);
-    gx_cache_set_z_mode(1U, 3, 1U);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE4, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+    gx_cache_set_z_mode(1U, GX_LEQUAL, 1U);
 }
 /* fzgx:end sprite_setup_round_outline_tev */
 
@@ -1937,54 +1938,54 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
     mathutil_mtxA_from_identity();
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(-6144);
     av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-22528);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 1);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX2x4);
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(-2048);
     av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-18432);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 33, 1);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX1, GX_MTX2x4);
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(2048);
     av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-14336);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 36, 1);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX2, GX_MTX2x4);
     av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(6144);
     av_system_mathutil_data->mtxA[1][3] = 0.125f + packet->vertex_callback_param * mathutil_sin(-10240);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 39, 1);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX3, GX_MTX2x4);
     gxutil_set_vtx_desc_direct(8704);
     gx_cache_set_num_tev_stages(5);
     gx_cache_set_num_tex_gens(4);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 30, 0, 125);
-    gx_cache_set_tex_coord_gen2(1, 1, 4, 33, 0, 125);
-    gx_cache_set_tex_coord_gen2(2, 1, 4, 36, 0, 125);
-    gx_cache_set_tex_coord_gen2(3, 1, 4, 39, 0, 125);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_direct(1);
-    gx_cache_set_tev_direct(2);
-    gx_cache_set_tev_direct(3);
-    gx_cache_set_tev_direct(4);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_order(1, 1, 0, 255);
-    gx_cache_set_tev_order(2, 2, 0, 255);
-    gx_cache_set_tev_order(3, 3, 0, 255);
-    gx_cache_set_tev_order(4, 255, 255, 255);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 8);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 4);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_color_in(1, 15, 8, 12, 0);
-    gx_cache_set_tev_color_op(1, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(1, 4, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_color_in(2, 15, 8, 12, 0);
-    gx_cache_set_tev_color_op(2, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(2, 4, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(2, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_color_in(3, 15, 8, 12, 0);
-    gx_cache_set_tev_color_op(3, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(3, 4, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_color_in(4, 15, 2, 0, 4);
-    gx_cache_set_tev_color_op(4, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(4, 7, 1, 0, 2);
-    gx_cache_set_tev_alpha_op(4, 0, 0, 0, 1, 0);
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, 0, GX_PTIDENTITY);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1, 0, GX_PTIDENTITY);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD2, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX2, 0, GX_PTIDENTITY);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD3, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX3, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE1);
+    gx_cache_set_tev_direct(GX_TEVSTAGE2);
+    gx_cache_set_tev_direct(GX_TEVSTAGE3);
+    gx_cache_set_tev_direct(GX_TEVSTAGE4);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_order(GX_TEVSTAGE2, GX_TEXCOORD2, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_order(GX_TEVSTAGE3, GX_TEXCOORD3, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_order(GX_TEVSTAGE4, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE3, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE3, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE4, GX_CC_ZERO, GX_CC_C0, GX_CC_CPREV, GX_CC_C1);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE4, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE4, GX_CA_ZERO, GX_CA_A0, GX_CA_APREV, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE4, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 }
 /* fzgx:end sprite_round_outline_bottom_callback */
 #endif

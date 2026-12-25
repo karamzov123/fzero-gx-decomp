@@ -137,8 +137,8 @@ void prog_init_question(void) {
             ticks = (OS_BUS_CLOCK >> 2) / 1000;
         } while (((OSGetTick() / ticks) - (start / ticks)) < 500);
         pad_update();
-        if (PAD_BIT(pad_buttons[0].held.buttons, 9) || PAD_BIT(pad_buttons[1].held.buttons, 9) ||
-            PAD_BIT(pad_buttons[2].held.buttons, 9) || PAD_BIT(pad_buttons[3].held.buttons, 9) ||
+        if (PAD_BIT(pad_buttons[0].held.buttons, PAD_B) || PAD_BIT(pad_buttons[1].held.buttons, PAD_B) ||
+            PAD_BIT(pad_buttons[2].held.buttons, PAD_B) || PAD_BIT(pad_buttons[3].held.buttons, PAD_B) ||
             OSGetProgressiveMode() != 0) {
             prog_question->enabled = 1;
             return;
@@ -414,14 +414,14 @@ s32 prog_step_question(void) {
 #endif
 
     left = 1;
-    if (!PAD_BIT(pad_any_buttons.pressed.buttons, 0) && !PAD_BIT(pad_any_buttons.pressed.analog, 0)) {
+    if (!PAD_BIT(pad_any_buttons.pressed.buttons, PAD_LEFT) && !PAD_BIT(pad_any_buttons.pressed.analog, PAD_STICK_LEFT)) {
         left = 0;
     }
     right = 1;
-    if (!PAD_BIT(pad_any_buttons.pressed.buttons, 1) && !PAD_BIT(pad_any_buttons.pressed.analog, 1)) {
+    if (!PAD_BIT(pad_any_buttons.pressed.buttons, PAD_RIGHT) && !PAD_BIT(pad_any_buttons.pressed.analog, PAD_STICK_RIGHT)) {
         right = 0;
     }
-    button_a = PAD_BIT(pad_any_buttons.pressed.buttons, 8);
+    button_a = PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A);
     switch (prog_question->state) {
     case 0:
 #if VERSION != VERSION_JPN
@@ -820,15 +820,15 @@ s16 tv_mode_update_question(void) {
         }
         font_set_pos(480.0f, 360.0f);
         font_printf("%s", tv_mode_text(2, tv_mode_language));
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 0) || PAD_BIT(pad_any_buttons.pressed.analog, 0)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.pressed.analog, PAD_STICK_LEFT)) {
             move = 1;
         }
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 1) || PAD_BIT(pad_any_buttons.pressed.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.pressed.analog, PAD_STICK_RIGHT)) {
             move--;
         }
         answer = tv_mode_question.use60 + move;
         tv_mode_question.use60 = CLAMP_LOW_FIRST(answer, 0, 1);
-        if (tv_mode_question.timer > 600 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, 8))) {
+        if (tv_mode_question.timer > 600 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A))) {
             tv_mode_question.state = 1;
             tv_mode_question.timer = 0;
         }
@@ -838,7 +838,7 @@ s16 tv_mode_update_question(void) {
         font_set_scale(0.75f, 0.75f);
         rate = tv_mode_question.use60 ? 60 : 50;
         font_printf(tv_mode_text(3, tv_mode_language), rate);
-        if (tv_mode_question.timer > 180 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, 8))) {
+        if (tv_mode_question.timer > 180 || (tv_mode_question.timer > 60 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A))) {
             tv_mode_question.state = 2;
             if (tv_mode_question.use60) {
                 OSSetEuRgb60Mode(1);

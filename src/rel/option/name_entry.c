@@ -606,7 +606,7 @@ void option_name_entry_main_task(void *context) {
         return;
     }
     page = option_name_entry_work->pages + option_name_entry_work->page;
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 12)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, PAD_START)) {
         if (page->cursor == page->count - 1) {
             option_name_entry_work->flags |= 0x20000000;
             sound_se_play(0xA9010F00);
@@ -622,7 +622,7 @@ void option_name_entry_main_task(void *context) {
             }
             sound_se_play(0xA9010F00);
         }
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 8) && option_name_entry_resume_requested == 0) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, PAD_A) && option_name_entry_resume_requested == 0) {
         if (page->cursor == page->count - 1) {
             option_name_entry_work->flags |= 0x20000000;
             sound_se_play(0xA9010F00);
@@ -661,7 +661,7 @@ void option_name_entry_main_task(void *context) {
             }
             option_name_entry_work->row = 0;
         }
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 9) && option_name_entry_resume_requested == 0) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, PAD_B) && option_name_entry_resume_requested == 0) {
         erased = option_name_entry_work->letter_index != 0;
         if (option_name_entry_work->letter_index == 7 && option_name_entry_work->last_char != 0) {
             option_name_entry_work->last_char = 0;
@@ -682,37 +682,37 @@ void option_name_entry_main_task(void *context) {
         }
         option_name_entry_work->row = 0;
         pos = option_name_entry_work->letter_index;
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3)) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_UP)) {
         if (option_name_entry_work->page == 0) {
             option_name_entry_work->page = option_name_entry_work->page_count - 1;
         } else {
             option_name_entry_work->page--;
         }
         option_name_entry_work->row = 0;
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_DOWN)) {
         if (option_name_entry_work->page == option_name_entry_work->page_count - 1) {
             option_name_entry_work->page = 0;
         } else {
             option_name_entry_work->page++;
         }
         option_name_entry_work->row = 0;
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
-               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8)) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
+               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
         if (page->cursor == 0) {
             page->cursor = page->count - 1;
         } else {
             page->cursor--;
         }
         option_name_entry_work->row = 0;
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) ||
-               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) ||
+               PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
         if (page->cursor == page->count - 1) {
             page->cursor = 0;
         } else {
             page->cursor++;
         }
         option_name_entry_work->row = 0;
-    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, 11)) {
+    } else if (PAD_BIT(pad_buttons[option_name_entry_work->port].pressed.buttons, PAD_Y)) {
         changed = 1;
         option_name_entry_work->row++;
         if (option_name_entry_work->row > 2) {
@@ -770,18 +770,18 @@ void option_name_entry_main_task(void *context) {
     if (option_name_entry_work->right_arrow_timer != 0) {
         option_name_entry_work->right_arrow_timer--;
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_UP)) {
         option_name_entry_work->up_arrow_timer = 8;
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_DOWN)) {
         option_name_entry_work->down_arrow_timer = 8;
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
-        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_L)) {
         option_name_entry_work->left_arrow_timer = 8;
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) ||
-        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
         option_name_entry_work->right_arrow_timer = 8;
     }
     if (added) {
@@ -804,13 +804,13 @@ void option_name_entry_main_task(void *context) {
     if (changed) {
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 3) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 3) ||
-        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 2) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 2)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_UP) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_DOWN)) {
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 0) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 0) ||
-        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 8) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, 1) ||
-        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 1) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_LEFT) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_L) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.buttons, PAD_RIGHT) ||
+        PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_STICK_RIGHT) || PAD_BIT(pad_buttons[option_name_entry_work->port].repeat.analog, PAD_TRIGGER_R)) {
         sound_se_play(0xA9010000);
     }
     if (option_name_entry_resume_requested != 0) {

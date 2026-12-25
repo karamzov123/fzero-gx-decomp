@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -54,8 +55,8 @@ void avline_draw_seg_color(Vec3 *a, Vec3 *b, GXColor *color) {
 
     avline_apply_state();
     c = *color;
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    GXBegin(0xA8, 0, 2);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    GXBegin(GX_LINES, GX_VTXFMT0, 2);
     GXPosition3f32(a->x, a->y, a->z);
     GXColor4u8(c.r, c.g, c.b, c.a);
     GXPosition3f32(b->x, b->y, b->z);
@@ -72,8 +73,8 @@ void avline_draw_strip_color(u16 n, Vec3 *verts, GXColor *color) {
     }
     avline_apply_state();
     c = *color;
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    GXBegin(0xB0, 0, n);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, n);
     p = verts;
     for (i = n; i > 0; i--) {
         GXPosition3f32(p->x, p->y, p->z);
@@ -84,8 +85,8 @@ void avline_draw_strip_color(u16 n, Vec3 *verts, GXColor *color) {
 
 void avline_draw_seg_vtx(AvVertex *a, AvVertex *b) {
     avline_apply_state();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    GXBegin(0xA8, 0, 2);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    GXBegin(GX_LINES, GX_VTXFMT0, 2);
     GXPosition3f32(a->pos.x, a->pos.y, a->pos.z);
     GXColor4u8(a->color.r, a->color.g, a->color.b, a->color.a);
     GXPosition3f32(b->pos.x, b->pos.y, b->pos.z);
@@ -100,8 +101,8 @@ void avline_draw_strip_vtx(u16 n, AvVertex *verts) {
         return;
     }
     avline_apply_state();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    GXBegin(0xB0, 0, n);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, n);
     vertex = verts;
     for (i = n; i > 0; i--) {
         GXPosition3f32(vertex->pos.x, vertex->pos.y, vertex->pos.z);
@@ -170,10 +171,10 @@ void avline_apply_state(void) {
     gx_cache_set_blend_mode(avline_state.blendType, avline_state.blendSrc, avline_state.blendDst,
                 avline_state.blendOp);
     gxutil_set_fog_enable(0);
-    gx_cache_set_chan_ctrl(4, 0, 1, 1, 0, 2, 1);
-    gx_cache_set_tev_order(0, 0xFF, 0xFF, 4);
-    gx_cache_set_tev_op(0, 4);
-    gx_cache_set_tev_direct(0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_SPOT);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(0);
     gx_cache_set_num_ind_stages(0);
@@ -190,9 +191,9 @@ void avline_draw_node(OrdTblNode *node) {
     saved = avline_state;
     avline_state = draw->state;
     avline_apply_state(); /* retail inlines this same-TU function here */
-    gx_cache_set_z_mode(1, 3, 1);
-    GXLoadPosMtxImm(draw->mtx, 0);
-    GXBegin(draw->prim, 0, draw->count);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
+    GXLoadPosMtxImm(draw->mtx, GX_PNMTX0);
+    GXBegin(draw->prim, GX_VTXFMT0, draw->count);
     count = draw->count;
     vertex = draw->verts;
     for (i = 0; i < count; i++) {
@@ -231,7 +232,7 @@ static inline void AvLine_draw(u16 count, AvVertex *v) {
     s32 i;
 
     if (count >= 2) {
-        GXBegin(0xB0, 0, count);
+        GXBegin(GX_LINESTRIP, GX_VTXFMT0, count);
         for (i = 0; i < count; i++) {
             GXPosition3f32(v->pos.x, v->pos.y, v->pos.z);
             GXColor4u8(v->color.r, v->color.g, v->color.b, v->color.a);
@@ -249,9 +250,9 @@ void avline_flush_buffered(void) {
     avline_state.blendDst = 1;
     avline_state.blendOp = 0;
     mathutil_mtxA_from_mtxB();
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
     avline_apply_state();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     for (i = 0; i < avline_buffered_count; i++) {
         line = &avline_buffered_lines[i];
         avline_state.line_width = line->line_width;

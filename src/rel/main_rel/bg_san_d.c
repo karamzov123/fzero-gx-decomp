@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/float_constants.h"
 #include "dol/mtx.h"
 #include "rel/main_rel/car_api.h"
@@ -279,7 +280,7 @@ void bg_for_draw_green_light(OrdTblNode *node) {
     scale = size * obj->green_light_fade[view] / 30.0f;
     GXGetProjectionv(proj);
     C_MTXOrtho(ortho, 5.0f, -5.0f, -5.0f, 5.0f, 0.1f, 90000.0f);
-    gx_cache_set_projection(ortho, 1);
+    gx_cache_set_projection(ortho, GX_ORTHOGRAPHIC);
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -0.1f);
     gxutil_load_pos_nrm_mtxA();
     objput_set_mul_color(scale, scale, scale, 1.0f);
@@ -289,12 +290,12 @@ void bg_for_draw_green_light(OrdTblNode *node) {
     t = (x > 0.0f) ? 0.0f : -(3.0f * x);
     mathutil_mtxA_translate_x(t);
     gx_cache_set_alpha_update(0);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     mathutil_mtxA_to_mtx(mtx);
     objput_set_tex_mtx(0, mtx);
     objput_draw_model_immediate(model);
     gx_cache_set_alpha_update(1);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     av_material_reset_blend_override();
     gxutil_set_projectionv(proj);

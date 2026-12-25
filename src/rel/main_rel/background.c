@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/flag_bit.h"
@@ -1725,14 +1726,14 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             texture_active = 0;
             objput_load_or_clear_tex_mtxs(0);
         }
-        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, 3, 0);
+        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_set_cull_radius_scale(max_scale);
         objput_set_alpha(draw_alpha);
         object_flags = objects->flags;
         if ((object_flags & 0x400000) != 0) {
-            objput_set_z_mode(1, 3, 0);
+            objput_set_z_mode(1, GX_LEQUAL, 0);
             if (skinned_flags == 0) objput_draw_model_immediate(model);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             objput_set_cull_radius_scale(max_scale);
             objput_set_alpha(draw_alpha);
             if ((*state).ord_entries_halved != 0)
@@ -1782,7 +1783,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             }
             objput_set_add_color_u8(&zero_add_color_after);
         }
-        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, 3, 1);
+        if ((objects->flags & 0x800) != 0) objput_set_z_mode(1, GX_LEQUAL, 1);
         if (light_active != 0) objput_set_material_callback(0);
     }
     if (texture_active != 0) objput_load_or_clear_tex_mtxs(0);

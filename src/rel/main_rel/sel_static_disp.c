@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -216,7 +217,7 @@ void SelS_DispSpriteBG(void);
 
 void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sides, f32 hide_side_overlays);
 
-void sels_disp_car_name(s16 x, s16 y, u32 format, s16 index, s16 language, s16 slot, int unavailable, f32 scale_x, f32 scale_y);
+void sels_disp_car_name(s16 x, s16 y, u32 anchor, s16 index, s16 language, s16 slot, int unavailable, f32 scale_x, f32 scale_y);
 
 void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 align, s16 car, s16 language, s16 player, s32 unavailable);
 
@@ -1759,7 +1760,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     av_material_set_light_mask(0);
     get_perspective(&old_fovy, &old_aspect, &old_near, &old_far);
     set_perspective(55.0f, 1.3333334f, 0.1f, 90000.0f);
-    objput_set_z_mode(0, 7, 0);
+    objput_set_z_mode(0, GX_ALWAYS, 0);
     models = scene_models;
     model_pos.x = 0.0f;
     model_pos.y = 0.3f;
@@ -1895,7 +1896,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
     }
     }
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     set_perspective(old_fovy, old_aspect, old_near, old_far);
     if (draw_corners != 0) {
     packet = sprite_default_packet;
@@ -3233,7 +3234,7 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
             *pc++ = color;
         }
     }
-    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     draw2d_begin();
     draw2d_points(xs, ys, colors, 0x98);
     draw2d_end();
@@ -3243,19 +3244,19 @@ void sels_disp_accel_graph(f32 value, s32 x, s32 y, s32 w, s32 h, s16 car, s16 i
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3C, 0, 0x7D);
-    gx_cache_set_tev_order(0, 0, 0, 0xFF);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_color_in(0, 0xF, 2, 8, 4);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 1, 4, 2);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-    gx_cache_set_z_mode(1, 7, 0);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
 #if VERSION == VERSION_JPN
     alloc_free_to_heap(__OSCurrHeap, xs, "sel_static_disp.c", 3201);
     alloc_free_to_heap(__OSCurrHeap, ys, "sel_static_disp.c", 3202);

@@ -1,6 +1,7 @@
 /* dol/av is one GC/2.5 library; this file and gxutil.c need it. gx_cache_set_chan_ctrl's early return keeps it over the
  * 30-statement automatic-inlining limit. */
 /* GX state cache: setters that skip GX calls which would not change the state. */
+#include "dolphin/gx/GXEnum.h"
 #include "types.h"
 #include "msl/string.h"
 #include "dol/gx_state_cache.h"
@@ -50,17 +51,17 @@ extern u16 GXGetTexObjWidth(void *object);
 
 s32 gx_cache_init(void) {
     memset(gx_cache, 0xFF, sizeof(*gx_cache));
-    gx_cache_force_tev_swap_mode_table(0, 0, 1, 2, 3);
-    gx_cache_force_tev_swap_mode_table(1, 0, 1, 2, 0);
-    gx_cache_force_tev_swap_mode_table(2, 0, 1, 2, 1);
-    gx_cache_force_tev_swap_mode_table(3, 0, 1, 2, 2);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP1, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_RED);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_GREEN);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP3, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_BLUE);
     return 1;
 }
 
 void gx_cache_invalidate(void) {
     memset(gx_cache, 0xFF, sizeof(*gx_cache));
-    gx_cache_force_tev_swap_mode_table(0, 0, 1, 2, 3);
-    gx_cache_force_tev_swap_mode_table(1, 0, 1, 2, 0);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+    gx_cache_force_tev_swap_mode_table(GX_TEV_SWAP1, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_RED);
 }
 
 void gx_cache_set_cull_mode(s32 mode) {
@@ -607,12 +608,12 @@ void gx_cache_set_chan_ctrl(u32 id, u8 enable, s32 ambient, s32 material, u32 li
     case 3:
         break;
     case 4:
-        gx_cache_set_chan_ctrl(0, enable, ambient, material, lights, diffuse, attenuation);
+        gx_cache_set_chan_ctrl(GX_COLOR0, enable, ambient, material, lights, diffuse, attenuation);
         id = 2;
         channel = &gx_cache->channel[2];
         break;
     case 5:
-        gx_cache_set_chan_ctrl(1, enable, ambient, material, lights, diffuse, attenuation);
+        gx_cache_set_chan_ctrl(GX_COLOR1, enable, ambient, material, lights, diffuse, attenuation);
         id = 3;
         channel = &gx_cache->channel[3];
         break;

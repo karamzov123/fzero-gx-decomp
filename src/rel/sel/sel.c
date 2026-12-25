@@ -1017,15 +1017,15 @@ void sel_mode_init(void) {
         if (BIT_TEST_MSB(race_select.player_bits, i) == 0) {           \
             continue;                                                               \
         }                                                                           \
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 9)) {                                     \
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B)) {                                     \
             delta--;                                                                \
         }                                                                           \
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 8)) {                                     \
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A)) {                                     \
             delta++;                                                                \
         }                                                                           \
-        if (PAD_BIT(pad_buttons[i].pressed.buttons, 8)) {                                     \
+        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A)) {                                     \
             sels_set_player_decision(i, sound, 1);                                               \
-        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9)) {                              \
+        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B)) {                              \
             sels_set_player_decision(i, sound, 0);                                               \
         }                                                                           \
     }
@@ -1281,7 +1281,7 @@ static inline void sel_start_course_decision(void) {
     if (sel_course_flash_timer == 0) {
         sel_course_flash_timer = 20;
     }
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 12) != 0 &&
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_START) != 0 &&
         sel_course_secret_armed != 0 &&
         (pad_buttons[1].held.buttons & 0xb) == 0xb &&
         ((pad_buttons[1].held.buttons >> 2) & 1) == 0) {
@@ -1354,15 +1354,15 @@ void sel_course_main(void) {
                 for (i = 0; i < 4; i++) {
                     if (((-1) != pad_status[i].err) &&
                         (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                        if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                             count--;
                         }
-                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                             count++;
                         }
-                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                             sels_set_player_decision(i, 5, 1);
-                        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                             sels_set_player_decision(i, 5, 0);
                         }
                     }
@@ -1407,15 +1407,15 @@ void sel_course_main(void) {
                     for (i = 0; i < 4; i++) {
                         if (((-1) != pad_status[i].err) &&
                             (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 count--;
                             }
-                            if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                            if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                                 count++;
                             }
-                            if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                            if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                                 sels_set_player_decision(i, 6, 1);
-                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 sels_set_player_decision(i, 6, 0);
                             }
                         }
@@ -1467,15 +1467,15 @@ void sel_course_main(void) {
                 for (i = 0; i < 4; i++) {
                     if (((-1) != pad_status[i].err) &&
                         (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                        if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                        if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                             count--;
                         }
-                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                             count++;
                         }
-                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                        if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                             sels_set_player_decision(i, 6, 1);
-                        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                        } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                             sels_set_player_decision(i, 6, 0);
                         }
                     }
@@ -1515,16 +1515,16 @@ void sel_course_main(void) {
                     for (i = 0; i < 4; i++) {
                         if (((-1) != pad_status[i].err) &&
                             (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 count--;
                             }
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
                                 count = count + 1;
                             }
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
                                 sels_set_player_decision(i, 5, 1);
                                 sels_save_screen_change_time();
-                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 sels_set_player_decision(i, 5, 0);
                                 sels_save_screen_change_time();
                             }
@@ -1571,15 +1571,15 @@ void sel_course_main(void) {
                     for (i = 0; i < 4; i++) {
                         if (((-1) != pad_status[i].err) &&
                             (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 count--;
                             }
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
                                 count = count + 1;
                             }
-                            if (PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) {
+                            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) {
                                 sels_set_player_decision(i, 5, 1);
-                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                            } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                 sels_set_player_decision(i, 5, 0);
                             }
                         }
@@ -1629,22 +1629,22 @@ void sel_course_main(void) {
                     }
                     break;
                 case 1:
-                    if ((race_select.mode == RACE_MODE_TIME_ATTACK) && PAD_BIT(pad_buttons[0].pressed.buttons, 11) != 0) {
+                    if ((race_select.mode == RACE_MODE_TIME_ATTACK) && PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) != 0) {
                         ghost_start_list_load();
                     } else {
                         sel_update_course_menu(&race_select);
                         for (i = 0; i < 4; i++) {
                             if (((-1) != pad_status[i].err) &&
                                 (BIT_TEST_MSB(race_select.player_bits, i)) != 0) {
-                                if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                                if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                     count--;
                                 }
-                                if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                                if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                                     count++;
                                 }
-                                if ((PAD_BIT(pad_buttons[i].pressed.buttons, 8) != 0) || sels_is_time_over() != 0) {
+                                if ((PAD_BIT(pad_buttons[i].pressed.buttons, PAD_A) != 0) || sels_is_time_over() != 0) {
                                     sels_set_player_decision(i, 6, 1);
-                                } else if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) != 0) {
+                                } else if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_B) != 0) {
                                     sels_set_player_decision(i, 6, 0);
                                 }
                             }
@@ -2090,10 +2090,10 @@ void sel_machine_main(void) {
                 for (i = 0; i < 4; i++) {
                     if (pad_status[i].err != -1 &&
                         BIT_TEST_MSB(race_select.player_bits, i)) {
-                        if (PAD_BIT(pad_buttons[i].held.buttons, 11)) {
+                        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_Y)) {
                             count++;
                         }
-                        if (PAD_BIT(pad_buttons[i].held.buttons, 11)) {
+                        if (PAD_BIT(pad_buttons[i].held.buttons, PAD_Y)) {
                             sels_set_player_decision(i, 2, 1);
                         }
                     }
@@ -2740,8 +2740,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
     master_unlocked = game_progress_is_master_class_unlocked() ? 1 : 0;
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 && BIT_TEST_MSB(race_select.player_bits, i)) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) || PAD_BIT(pad_buttons[i].repeat.analog, 3)) cursor_delta--;
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) || PAD_BIT(pad_buttons[i].repeat.analog, 2)) cursor_delta++;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) cursor_delta--;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) cursor_delta++;
             buttons = pad_buttons[i].repeat.buttons;
             if (((buttons >> 2) & 1) || (((analog = pad_buttons[i].repeat.analog) >> 2) & 1)) sels_save_cursor_move_time(i);
             else if (((buttons >> 3) & 1) || ((analog >> 3) & 1)) sels_save_cursor_move_time(i);
@@ -2760,8 +2760,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
     if (state->setting_cursor == 8) {
         for (k = 0; k < 4; k++) {
             if (pad_status[k].err != -1 && BIT_TEST_MSB(race_select.player_bits, k)) {
-                if (PAD_BIT(pad_buttons[k].pressed.buttons, 9)) decide_delta--;
-                if (PAD_BIT(pad_buttons[k].pressed.buttons, 8)) decide_delta = (decide_delta + 1);
+                if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_B)) decide_delta--;
+                if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[k].pressed.buttons;
                 if ((buttons >> 8) & 1) sels_set_player_decision(k, 9, 1);
                 else if ((buttons >> 9) & 1) sels_set_player_decision(k, 9, 0);
@@ -2772,8 +2772,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
     } else {
         for (n = 0; n < 4; n++) {
             if (pad_status[n].err != -1 && BIT_TEST_MSB(race_select.player_bits, n)) {
-                if (PAD_BIT(pad_buttons[n].pressed.buttons, 9)) decide_delta--;
-                if (PAD_BIT(pad_buttons[n].pressed.buttons, 8)) decide_delta = (decide_delta + 1);
+                if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_B)) decide_delta--;
+                if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[n].pressed.buttons;
                 if ((buttons >> 8) & 1) sels_set_player_decision(n, 9, 1);
                 else if ((buttons >> 9) & 1) sels_set_player_decision(n, 9, 0);
@@ -2789,8 +2789,8 @@ s16 sel_update_practice_settings(RaceSelect *state) {
         value_delta = 0;
         for (m = 0; m < 4; m++) {
             if (pad_status[m].err != -1 && BIT_TEST_MSB(race_select.player_bits, m)) {
-                if (PAD_BIT(pad_buttons[m].repeat.buttons, 0) || PAD_BIT(pad_buttons[m].repeat.analog, 0)) value_delta--;
-                if (PAD_BIT(pad_buttons[m].repeat.buttons, 1) || PAD_BIT(pad_buttons[m].repeat.analog, 1)) value_delta++;
+                if (PAD_BIT(pad_buttons[m].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[m].repeat.analog, PAD_STICK_LEFT)) value_delta--;
+                if (PAD_BIT(pad_buttons[m].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[m].repeat.analog, PAD_STICK_RIGHT)) value_delta++;
                 side_buttons = pad_buttons[m].repeat.buttons;
                 if (((side_buttons >> 1) & 1) || (((side_analog = pad_buttons[m].repeat.analog) >> 1) & 1)) sels_save_cursor_move_time(m);
                 else if ((side_buttons & 1) || (side_analog & 1)) sels_save_cursor_move_time(m);
@@ -2884,8 +2884,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
 
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 && BIT_TEST_MSB(race_select.player_bits, i)) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) || PAD_BIT(pad_buttons[i].repeat.analog, 3)) cursor_delta--;
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) || PAD_BIT(pad_buttons[i].repeat.analog, 2)) cursor_delta++;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) cursor_delta--;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) cursor_delta++;
             buttons = pad_buttons[i].repeat.buttons;
             if (((buttons >> 2) & 1) || (((analog = pad_buttons[i].repeat.analog) >> 2) & 1)) sels_save_cursor_move_time(i);
             else if (((buttons >> 3) & 1) || ((analog >> 3) & 1)) sels_save_cursor_move_time(i);
@@ -2904,8 +2904,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
     if (state->setting_cursor == 8) {
         for (k = 0; k < 4; k++) {
             if (pad_status[k].err != -1 && BIT_TEST_MSB(race_select.player_bits, k)) {
-                if (PAD_BIT(pad_buttons[k].pressed.buttons, 9)) decide_delta--;
-                if (PAD_BIT(pad_buttons[k].pressed.buttons, 8)) decide_delta = (decide_delta + 1);
+                if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_B)) decide_delta--;
+                if (PAD_BIT(pad_buttons[k].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[k].pressed.buttons;
                 if ((buttons >> 8) & 1) sels_set_player_decision(k, 9, 1);
                 else if ((buttons >> 9) & 1) sels_set_player_decision(k, 9, 0);
@@ -2916,8 +2916,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
     } else {
         for (n = 0; n < 4; n++) {
             if (pad_status[n].err != -1 && BIT_TEST_MSB(race_select.player_bits, n)) {
-                if (PAD_BIT(pad_buttons[n].pressed.buttons, 9)) decide_delta--;
-                if (PAD_BIT(pad_buttons[n].pressed.buttons, 8)) decide_delta = (decide_delta + 1);
+                if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_B)) decide_delta--;
+                if (PAD_BIT(pad_buttons[n].pressed.buttons, PAD_A)) decide_delta = (decide_delta + 1);
                 buttons = pad_buttons[n].pressed.buttons;
                 if ((buttons >> 8) & 1) sels_set_player_decision(n, 9, 1);
                 else if ((buttons >> 9) & 1) sels_set_player_decision(n, 9, 0);
@@ -2933,8 +2933,8 @@ s16 sel_update_vs_settings(RaceSelect *state) {
         value_delta = 0;
         for (m = 0; m < 4; m++) {
             if (pad_status[m].err != -1 && BIT_TEST_MSB(race_select.player_bits, m)) {
-                if (PAD_BIT(pad_buttons[m].repeat.buttons, 0) || PAD_BIT(pad_buttons[m].repeat.analog, 0)) value_delta--;
-                if (PAD_BIT(pad_buttons[m].repeat.buttons, 1) || PAD_BIT(pad_buttons[m].repeat.analog, 1)) value_delta++;
+                if (PAD_BIT(pad_buttons[m].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[m].repeat.analog, PAD_STICK_LEFT)) value_delta--;
+                if (PAD_BIT(pad_buttons[m].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[m].repeat.analog, PAD_STICK_RIGHT)) value_delta++;
                 side_buttons = pad_buttons[m].repeat.buttons;
                 if (((side_buttons >> 1) & 1) || (((side_analog = pad_buttons[m].repeat.analog) >> 1) & 1)) sels_save_cursor_move_time(m);
                 else if ((side_buttons & 1) || (side_analog & 1)) sels_save_cursor_move_time(m);
@@ -3312,11 +3312,11 @@ void sel_magcard_main(void) {
             continue;
         }
 
-        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12) != 0) {
+        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START) != 0) {
             count++;
         }
 
-        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12) != 0) {
+        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START) != 0) {
             sels_set_player_decision(i, 2, 1);
         }
     }
@@ -3513,10 +3513,10 @@ void sel_magcard_data_main(void) {
                 if (BIT_TEST_MSB(race_select.player_bits, j) == 0) {
                     continue;
                 }
-                if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+                if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                     count++;
                 }
-                if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+                if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                     sels_set_player_decision(j, 0, 1);
                 }
             }
@@ -3533,10 +3533,10 @@ void sel_magcard_data_main(void) {
                 if (BIT_TEST_MSB(race_select.player_bits, k) == 0) {
                     continue;
                 }
-                if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+                if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                     count++;
                 }
-                if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+                if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                     sels_set_player_decision(k, 0, 1);
                     sels_save_screen_change_time();
                 }
@@ -3555,10 +3555,10 @@ void sel_magcard_data_main(void) {
             if (BIT_TEST_MSB(race_select.player_bits, n) == 0) {
                 continue;
             }
-            if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+            if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                 count++;
             }
-            if (PAD_BIT(sel_get_pressed_buttons(index), 8)) {
+            if (PAD_BIT(sel_get_pressed_buttons(index), PAD_A)) {
                 sels_set_player_decision(n, 0, 1);
                 sels_save_screen_change_time();
             }
@@ -3663,20 +3663,20 @@ void sel_magcard_buy_main(void) {
     }
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 && BIT_TEST_MSB(race_select.player_bits, i) &&
-            PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8)) {
+            PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_A)) {
             sels_set_player_decision(i, 2, 1);
         }
     }
-    if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_A)) {
         sels_set_time_limit(0);
     }
     for (j = 0; j < 4; j++) {
         if (pad_status[j].err != -1 && BIT_TEST_MSB(race_select.player_bits, j) &&
-            PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12)) {
+            PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START)) {
             sels_set_player_decision(j, 2, 1);
         }
     }
-    if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12) || sels_is_time_over() != 0) {
+    if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START) || sels_is_time_over() != 0) {
         sel_next_screen = SMD_SEL_MAG_NAME_INPUT;
         sels_set_time_limit(0);
         fade_begin(0, sel_fade_frames, sel_draw_event_manager);
@@ -3944,9 +3944,9 @@ void sel_caution_main(void) {
     for (port_index = 0; port_index < 4; port_index++) {
         if (pad_status[port_index].err != -1 &&
             BIT_TEST_MSB(race_select.player_bits, port_index) != 0) {
-            if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8) != 0)
+            if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_A) != 0)
                 confirm_count = confirm_count + 1;
-            if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8) != 0)
+            if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_A) != 0)
                 sels_set_player_decision(port_index, 2, 1);
         }
     }
@@ -4022,10 +4022,10 @@ void sel_card_all_main(void) {
             for (i = 0; i < 4; i++) {
                 if (pad_status[i].err != -1) {
                     if (BIT_TEST_MSB(race_select.player_bits, i) != 0) {
-                        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12) != 0) {
+                        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START) != 0) {
                             count++;
                         }
-                        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 12) != 0) {
+                        if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, PAD_START) != 0) {
                             sels_set_player_decision(i, 0, 1);
                         }
                     }
@@ -4269,18 +4269,18 @@ void sel_update_mode_menu(RaceSelect *menu) {
         if ((pad_si_types[i] == SI_GC_CONTROLLER || pad_si_types[i] == SI_GC_RECEIVER ||
              pad_si_types[i] == SI_GC_WAVEBIRD || pad_si_types[i] == SI_GC_STEERING) &&
             BIT_TEST_MSB(race_select.player_bits, i)) {
-            if ((PAD_BIT(pad_buttons[i].repeat.buttons, 3)) || (PAD_BIT(pad_buttons[i].repeat.analog, 3))) direction = 0;
-            if ((PAD_BIT(pad_buttons[i].repeat.buttons, 2)) || (PAD_BIT(pad_buttons[i].repeat.analog, 2))) direction = 1;
-            if ((PAD_BIT(pad_buttons[i].repeat.buttons, 0)) || (PAD_BIT(pad_buttons[i].repeat.analog, 0))) direction = 2;
-            if ((PAD_BIT(pad_buttons[i].repeat.buttons, 1)) || (PAD_BIT(pad_buttons[i].repeat.analog, 1))) direction = 3;
-            if (((PAD_BIT(pad_buttons[i].repeat.buttons, 0)) || (PAD_BIT(pad_buttons[i].repeat.analog, 0))) &&
-                ((PAD_BIT(pad_buttons[i].repeat.buttons, 3)) || (PAD_BIT(pad_buttons[i].repeat.analog, 3)))) direction = 4;
-            if (((PAD_BIT(pad_buttons[i].repeat.buttons, 0)) || (PAD_BIT(pad_buttons[i].repeat.analog, 0))) &&
-                ((PAD_BIT(pad_buttons[i].repeat.buttons, 2)) || (PAD_BIT(pad_buttons[i].repeat.analog, 2)))) direction = 5;
-            if (((PAD_BIT(pad_buttons[i].repeat.buttons, 1)) || (PAD_BIT(pad_buttons[i].repeat.analog, 1))) &&
-                ((PAD_BIT(pad_buttons[i].repeat.buttons, 3)) || (PAD_BIT(pad_buttons[i].repeat.analog, 3)))) direction = 6;
-            if (((PAD_BIT(pad_buttons[i].repeat.buttons, 1)) || (PAD_BIT(pad_buttons[i].repeat.analog, 1))) &&
-                ((PAD_BIT(pad_buttons[i].repeat.buttons, 2)) || (PAD_BIT(pad_buttons[i].repeat.analog, 2)))) direction = 7;
+            if ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP))) direction = 0;
+            if ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN))) direction = 1;
+            if ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT))) direction = 2;
+            if ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT))) direction = 3;
+            if (((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT))) &&
+                ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)))) direction = 4;
+            if (((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT))) &&
+                ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)))) direction = 5;
+            if (((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT))) &&
+                ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)))) direction = 6;
+            if (((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT))) &&
+                ((PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN)) || (PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)))) direction = 7;
             if (direction != -1) {
                 s16 next = nav[slot->value][direction];
                 if (next != -1) {
@@ -4296,11 +4296,11 @@ void sel_update_mode_menu(RaceSelect *menu) {
     for (j = 0; j < 4; j++) {
         if (pad_status[j].err != -1 &&
             BIT_TEST_MSB(race_select.player_bits, j)) {
-            if (PAD_BIT(pad_buttons[j].pressed.buttons, 9)) decide_delta--;
-            if ((PAD_BIT(pad_buttons[j].pressed.buttons, 8)) || sels_is_time_over()) decide_delta++;
-            if ((PAD_BIT(pad_buttons[j].pressed.buttons, 8)) || sels_is_time_over()) {
+            if (PAD_BIT(pad_buttons[j].pressed.buttons, PAD_B)) decide_delta--;
+            if ((PAD_BIT(pad_buttons[j].pressed.buttons, PAD_A)) || sels_is_time_over()) decide_delta++;
+            if ((PAD_BIT(pad_buttons[j].pressed.buttons, PAD_A)) || sels_is_time_over()) {
                 sels_set_player_decision(j, 1, 1);
-            } else if (PAD_BIT(pad_buttons[j].pressed.buttons, 9)) {
+            } else if (PAD_BIT(pad_buttons[j].pressed.buttons, PAD_B)) {
                 sels_set_player_decision(j, 1, 0);
             }
         }
@@ -4434,19 +4434,19 @@ s16 sel_update_time_attack_menu(RaceSelect *state) {
             continue;
         }
         if (BIT_TEST_MSB(race_select.player_bits, i) != 0) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) ||
-                PAD_BIT(pad_buttons[i].repeat.analog, 3)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) ||
+                PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) {
                 counter--;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) ||
-                PAD_BIT(pad_buttons[i].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) ||
+                PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) {
                 counter++;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) ||
-                PAD_BIT(pad_buttons[i].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) ||
+                PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) {
                 sels_save_cursor_move_time(i);
-            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) ||
-                       PAD_BIT(pad_buttons[i].repeat.analog, 3)) {
+            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) ||
+                       PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) {
                 sels_save_cursor_move_time(i);
             }
         }
@@ -4486,21 +4486,21 @@ void sel_update_player_num_menu(SelPlayerNumMenu *obj) {
         }
 
         if (BIT_TEST_MSB(race_select.player_bits, j) != 0) {
-            if (PAD_BIT(pad_buttons[j].repeat.buttons, 3) ||
-                PAD_BIT(pad_buttons[j].repeat.analog, 3)) {
+            if (PAD_BIT(pad_buttons[j].repeat.buttons, PAD_UP) ||
+                PAD_BIT(pad_buttons[j].repeat.analog, PAD_STICK_UP)) {
                 delta--;
             }
 
-            if (PAD_BIT(pad_buttons[j].repeat.buttons, 2) ||
+            if (PAD_BIT(pad_buttons[j].repeat.buttons, PAD_DOWN) ||
                 ((1 & ((pad_buttons[j].repeat.analog >> 2))))) {
                 delta++;
             }
 
-            if (PAD_BIT(pad_buttons[j].repeat.buttons, 2) ||
-                PAD_BIT(pad_buttons[j].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[j].repeat.buttons, PAD_DOWN) ||
+                PAD_BIT(pad_buttons[j].repeat.analog, PAD_STICK_DOWN)) {
                 sels_save_cursor_move_time(j);
-            } else if (PAD_BIT(pad_buttons[j].repeat.buttons, 3) ||
-                       PAD_BIT(pad_buttons[j].repeat.analog, 3)) {
+            } else if (PAD_BIT(pad_buttons[j].repeat.buttons, PAD_UP) ||
+                       PAD_BIT(pad_buttons[j].repeat.analog, PAD_STICK_UP)) {
                 sels_save_cursor_move_time(j);
             }
         }
@@ -4576,15 +4576,15 @@ void sel_update_car_num_menu(RaceSelect *menu) {
     sel_count_pads();
     for (port = 0; port < 4; port++) {
         if (pad_status[port].err != -1 && BIT_TEST_MSB(race_select.player_bits, port)) {
-            if (PAD_BIT(pad_buttons[port].repeat.buttons, 3) || PAD_BIT(pad_buttons[port].repeat.analog, 3)) {
+            if (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_UP)) {
                 dir--;
             }
-            if (PAD_BIT(pad_buttons[port].repeat.buttons, 2) || PAD_BIT(pad_buttons[port].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_DOWN)) {
                 dir++;
             }
-            if (PAD_BIT(pad_buttons[port].repeat.buttons, 2) || PAD_BIT(pad_buttons[port].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_DOWN)) {
                 sels_save_cursor_move_time(port);
-            } else if (PAD_BIT(pad_buttons[port].repeat.buttons, 3) || PAD_BIT(pad_buttons[port].repeat.analog, 3)) {
+            } else if (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_UP)) {
                 sels_save_cursor_move_time(port);
             }
         }
@@ -4629,15 +4629,15 @@ void sel_update_class_menu(RaceSelect *state) {
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 &&
             BIT_TEST_MSB(race_select.player_bits, i)) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) || PAD_BIT(pad_buttons[i].repeat.analog, 3)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) {
                 delta--;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) || PAD_BIT(pad_buttons[i].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) {
                 delta++;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 2) || PAD_BIT(pad_buttons[i].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_DOWN)) {
                 sels_save_cursor_move_time(i);
-            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, 3) || PAD_BIT(pad_buttons[i].repeat.analog, 3)) {
+            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_UP)) {
                 sels_save_cursor_move_time(i);
             }
         }
@@ -4716,15 +4716,15 @@ void sel_update_cup_menu(RaceSelect *state) {
 
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 && BIT_TEST_MSB(race_select.player_bits, i)) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) {
                 delta--;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) {
                 delta++;
             }
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) {
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) {
                 sels_save_cursor_move_time(i);
-            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
+            } else if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) {
                 sels_save_cursor_move_time(i);
             }
         }
@@ -4822,10 +4822,10 @@ void sel_update_course_menu(RaceSelect *cursor) {
     dir = 0;
     for (i = 0; i < 4; i++) {
         if (pad_status[i].err != -1 && BIT_TEST_MSB(race_select.player_bits, i)) {
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) dir--;
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) dir++;
-            if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) sels_save_cursor_move_time(i);
-            else if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) sels_save_cursor_move_time(i);
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) dir--;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) dir++;
+            if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) sels_save_cursor_move_time(i);
+            else if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) sels_save_cursor_move_time(i);
         }
     }
     if (race_select.mode == RACE_MODE_GRAND_PRIX) {
@@ -4843,20 +4843,20 @@ void sel_update_course_menu(RaceSelect *cursor) {
         s16 j;
         for (j = 0; j < 4; j++) {
             if (pad_status[j].err != -1 && BIT_TEST_MSB(race_select.player_bits, j)) {
-                if (PAD_BIT(pad_buttons[j].repeat.analog, 8)) vdir--;
-                if (PAD_BIT(pad_buttons[j].repeat.analog, 9)) vdir++;
-                if (PAD_BIT(pad_buttons[j].repeat.analog, 9)) sels_save_cursor_move_time(j);
-                else if (PAD_BIT(pad_buttons[j].repeat.analog, 8)) sels_save_cursor_move_time(j);
+                if (PAD_BIT(pad_buttons[j].repeat.analog, PAD_TRIGGER_L)) vdir--;
+                if (PAD_BIT(pad_buttons[j].repeat.analog, PAD_TRIGGER_R)) vdir++;
+                if (PAD_BIT(pad_buttons[j].repeat.analog, PAD_TRIGGER_R)) sels_save_cursor_move_time(j);
+                else if (PAD_BIT(pad_buttons[j].repeat.analog, PAD_TRIGGER_L)) sels_save_cursor_move_time(j);
             }
         }
         if (vdir != 0) {
             race_select.ghost_choice = WRAP(race_select.ghost_choice + vdir, 0, 3);
             sound_se_play(0xA9010000);
         }
-        if (race_select.ghost_choice == 3 && PAD_BIT(pad_any_buttons.held.analog, 8)) {
+        if (race_select.ghost_choice == 3 && PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_L)) {
             race_select.ghost_choice = 5;
         }
-        if (race_select.ghost_choice == 5 && !PAD_BIT(pad_any_buttons.held.analog, 8)) {
+        if (race_select.ghost_choice == 5 && !PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_L)) {
             race_select.ghost_choice = 3;
         }
     }

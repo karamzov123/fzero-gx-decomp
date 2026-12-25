@@ -133,10 +133,10 @@ void cloth_calc_task(void *context) {
         return;
     }
     vertices = av_disp_get_effective_vertices(obj);
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Z)) {
         cloth_test_state ^= 1;
     }
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_UP)) {
         cloth_test_mode = (cloth_test_mode + 4) % 3;
         if (obj->flags & 0x10) {
             u32 i;
@@ -149,7 +149,7 @@ void cloth_calc_task(void *context) {
                 { Vec3 z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
             }
         }
-    } else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
+    } else if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_DOWN)) {
         cloth_test_mode = (cloth_test_mode + 2) % 3;
         if (obj->flags & 0x10) {
             u32 i;
@@ -191,7 +191,7 @@ void cloth_disp_task(void *context) {
     if (table == NULL) {
         return;
     }
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 0) || PAD_BIT(pad_any_buttons.pressed.buttons, 1)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.pressed.buttons, PAD_RIGHT)) {
         return;
     }
     model = table->entries[cloth_test_model_index].model;

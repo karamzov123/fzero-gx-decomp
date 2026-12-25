@@ -177,7 +177,7 @@ void toolkit_update(void) {
         return;
     }
 
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A)) {
         sound_se_play(0xA9150400);
         id = toolkit_tools[toolkit_state.cursor].id;
         toolkit_state.tool = id;
@@ -195,7 +195,7 @@ void toolkit_update(void) {
             toolkit_set_tool_in_use();
             customize_editor_open();
         }
-    } else if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 9)) {
+    } else if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B)) {
         sound_se_play(0xA9150500);
         toolkit_set_selecting2();
         toolkit_state.flags |= 0x40000000;
@@ -205,25 +205,25 @@ void toolkit_update(void) {
         return;
     }
 
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 0) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (toolkit_state.cursor % 3 != 0) {
             toolkit_state.cursor--;
             sound_se_play(0xA9150600);
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 1) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.cursor % 3 < 2) {
             sound_se_play(0xA9150600);
             toolkit_state.cursor++;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 3) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (toolkit_state.cursor - 3 >= 0) {
             sound_se_play(0xA9150600);
             toolkit_state.cursor -= 3;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 2) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 2)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
         if (toolkit_state.cursor + 3 < 18) {
             sound_se_play(0xA9150600);
             toolkit_state.cursor += 3;
@@ -723,12 +723,12 @@ void toolkit_use_zoom(EmblemEditor *editor) {
 
 /* 13: undo */
 void toolkit_use_undo(EmblemEditor *editor) {
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_A)) {
         if (!emblem_maker_is_undo_oldest()) {
             emblem_maker_undo_redo(0x80000000);
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B)) {
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
     }
@@ -736,12 +736,12 @@ void toolkit_use_undo(EmblemEditor *editor) {
 
 /* 14: redo */
 void toolkit_use_redo(EmblemEditor *editor) {
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_A)) {
         if (!emblem_maker_is_undo_newest()) {
             emblem_maker_undo_redo(0x40000000);
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_B)) {
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
     }
@@ -749,26 +749,26 @@ void toolkit_use_redo(EmblemEditor *editor) {
 
 /* 17: quit, after a question */
 void toolkit_use_close_editor(EmblemEditor *editor) {
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 0) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (!toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
         toolkit_state.yes = 1;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 1) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
         toolkit_state.yes = 0;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8) && toolkit_state.yes) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A) && toolkit_state.yes) {
         sound_se_play(0xA9150400);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
         emblem_maker_request_quit();
         toolkit_state.yes = 0;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 9) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8))) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
         sound_se_play(0xA9150500);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
@@ -778,19 +778,19 @@ void toolkit_use_close_editor(EmblemEditor *editor) {
 
 /* 12: erase the emblem, after a question */
 void toolkit_use_clear(EmblemEditor *editor) {
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 0) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (!toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
         toolkit_state.yes = 1;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 1) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (toolkit_state.yes) {
             sound_se_play(0xA9010000);
         }
         toolkit_state.yes = 0;
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8) && toolkit_state.yes) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A) && toolkit_state.yes) {
         GXColor clear = {0, 0, 0, 0};
 
         sound_se_play(0xA9150400);
@@ -800,7 +800,7 @@ void toolkit_use_clear(EmblemEditor *editor) {
         toolkit_state.yes = 0;
         emblem_maker_push_undo();
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 9) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8))) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B) || (!toolkit_state.yes && PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A))) {
         sound_se_play(0xA9150500);
         toolkit_state.mode = 0x40000000;
         toolkit_state.tool = 0;
@@ -816,7 +816,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
     u8 *canvas;
     u8 *sample;
 
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 0) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_LEFT)) {
         if (SAMPLE_QUESTION()) {
             if (!toolkit_state.yes) {
                 sound_se_play(0xA9010000);
@@ -827,7 +827,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             toolkit_state.sample_col--;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 1) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_RIGHT)) {
         if (SAMPLE_QUESTION()) {
             if (toolkit_state.yes) {
                 sound_se_play(0xA9010000);
@@ -840,7 +840,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             }
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 3) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_UP)) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_row != 0) {
                 sound_se_play(0xA9150600);
@@ -853,7 +853,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             }
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, 2) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, 2)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[toolkit_state.port].repeat.analog, PAD_STICK_DOWN)) {
         if (!SAMPLE_QUESTION()) {
             if (toolkit_state.sample_top + 20 < emblem_maker_get_sample_count()) {
                 if (toolkit_state.sample_row < 3) {
@@ -876,7 +876,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             }
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_A)) {
         canvas = emblem_maker_get_canvas();
         sample = emblem_maker_get_sample(toolkit_state.sample_top + toolkit_state.sample_col + toolkit_state.sample_row * 5);
         if (!SAMPLE_QUESTION()) {
@@ -898,7 +898,7 @@ void toolkit_use_load_sample(EmblemEditor *editor) {
             toolkit_state.yes = 0;
         }
     }
-    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[toolkit_state.port].pressed.buttons, PAD_B)) {
         if (SAMPLE_QUESTION()) {
             toolkit_state.flags &= ~0x40000000;
             toolkit_state.yes = 0;

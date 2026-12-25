@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -172,7 +173,7 @@ static inline f32 FabsInline(f32 x) {
 #define PERF_DRAW_RECT(x1, x2, y1, y2, color) \
     do {                                      \
         GXSetChanMatColor(4, color);                \
-        GXBegin(128, 0, 4);               \
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);               \
         GX_WRITE_F32(x1);                \
         GX_WRITE_F32(y1);                \
         GX_WRITE_F32(-1.0f);        \
@@ -289,7 +290,7 @@ void DrawBWBar(PerfEntry *s) {
             PERF_DRAW_RECT(x1, x2, lastY, lastY + height, perf_draw_ipc_color);
         }
         GXSetChanMatColor(4, perf_draw_cpu_time_color);
-        GXBegin(128, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         height = (50.0f * (f32)missCycles) / (f32)interval;
         GX_WRITE_F32(x1);
         GX_WRITE_F32((50.0f + lastY) - height);
@@ -450,16 +451,16 @@ void PERFDumpScreen(void) {
         perf_draw_graph_ticks = (__OSCoreClock / 60) * perf_draw_num_video_frames;
         perf_draw_pixels_per_frame = 616.0f / perf_draw_num_video_frames;
         total = TicksToX(perf_frames[perf_current_frame].ticks);
-        GXLoadPosMtxImm(perf_draw_state.mID, 0);
+        GXLoadPosMtxImm(perf_draw_state.mID, GX_PNMTX0);
         GXSetChanMatColor(4, perf_draw_time_bg_color);
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         position(0.0f, 0.0f, -1.0f);
         position(0.0f, perf_draw_top_y, -1.0f);
         position(616.0f, perf_draw_top_y, -1.0f);
         position(616.0f, 0.0f, -1.0f);
         GXSetChanMatColor(4, perf_draw_grid_color);
         GXSetLineWidth(12, 0);
-        GXBegin(0xA8, 0, 8);
+        GXBegin(GX_LINES, GX_VTXFMT0, 8);
         position(DATA(0), DATA(4), -1.0f);
         position(DATA(8), DATA(12), -1.0f);
         position(DATA(16), DATA(20), -1.0f);
@@ -469,7 +470,7 @@ void PERFDumpScreen(void) {
         position(DATA(48), DATA(52), -1.0f);
         position(DATA(56), DATA(60), -1.0f);
         if (perf_draw_num_video_frames > 1) {
-            GXBegin(0xA8, 0, (u16)((perf_draw_num_video_frames - 1) * 2));
+            GXBegin(GX_LINES, GX_VTXFMT0, (u16)((perf_draw_num_video_frames - 1) * 2));
             for (j = 1; j < perf_draw_num_video_frames; j++) {
                 x = TicksToX(j * (__OSCoreClock / 60));
                 position(x, DATA(0x44), -1.0f);
@@ -478,17 +479,17 @@ void PERFDumpScreen(void) {
         }
         GXSetChanMatColor(4, perf_draw_total_color);
         GXSetLineWidth(32, 0);
-        GXBegin(0xA8, 0, 2);
+        GXBegin(GX_LINES, GX_VTXFMT0, 2);
         position(0.0f, 0.0f, -1.0f);
         position(total, 0.0f, -1.0f);
         GXSetChanMatColor(4, perf_draw_cpu_time_color);
-        GXBegin(0xA8, 0, 2);
+        GXBegin(GX_LINES, GX_VTXFMT0, 2);
         position(0.0f, 0.0f, -1.0f);
         position(TicksToX(perf_frames[perf_current_frame].cacheMissCycles), 0.0f, -1.0f);
         if ((s32)perf_draw_show_bandwidth != 0) {
             panel_y = 7.0f + perf_draw_top_y;
             GXSetChanMatColor(4, perf_draw_bandwidth_bg_color);
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             position(0.0f, panel_y, -1.0f);
             position(0.0f, 140.0f + panel_y, -1.0f);
             position(total, 140.0f + panel_y, -1.0f);
@@ -497,21 +498,21 @@ void PERFDumpScreen(void) {
         if ((s32)perf_draw_show_ipc != 0) {
             panel_y = 7.0f + (140.0f + (7.0f + perf_draw_top_y));
             GXSetChanMatColor(4, perf_draw_ipc_bg_color);
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             position(0.0f, panel_y, -1.0f);
             position(0.0f, 50.0f + panel_y, -1.0f);
             position(total, 50.0f + panel_y, -1.0f);
             position(total, panel_y, -1.0f);
             GXSetChanMatColor(4, perf_draw_link_color);
             GXSetLineWidth(6, 0);
-            GXBegin(0xA8, 0, 2);
+            GXBegin(GX_LINES, GX_VTXFMT0, 2);
             position(0.0f, 25.0f + panel_y, -1.0f);
             position(total, 25.0f + panel_y, -1.0f);
         }
         if ((s32)perf_draw_show_xf != 0) {
             panel_y = 14.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y)));
             GXSetChanMatColor(4, perf_draw_wait_bg_color);
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             position(0.0f, panel_y, -1.0f);
             position(0.0f, 50.0f + panel_y, -1.0f);
             position(total, 50.0f + panel_y, -1.0f);
@@ -520,7 +521,7 @@ void PERFDumpScreen(void) {
         if ((s32)perf_draw_show_ras[0] != 0) {
             panel_y = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + perf_draw_top_y))));
             GXSetChanMatColor(4, perf_draw_wait_bg_color);
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             position(0.0f, panel_y, -1.0f);
             position(0.0f, 50.0f + panel_y, -1.0f);
             position(total, 50.0f + panel_y, -1.0f);
@@ -538,7 +539,7 @@ void PERFDumpScreen(void) {
                 case 1:
                     GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
-                    GXBegin(0xA8, 0, 2);
+                    GXBegin(GX_LINES, GX_VTXFMT0, 2);
                     y = (id + 1) * 7;
                     position(TicksToX(record->start), y, -1.0f);
                     position(TicksToX(record->end), y, -1.0f);
@@ -547,7 +548,7 @@ void PERFDumpScreen(void) {
                         e = delta + record->start;
                         x = TicksToX(e);
                         GXSetChanMatColor(4, perf_draw_cpu_time_color);
-                        GXBegin(0xA8, 0, 2);
+                        GXBegin(GX_LINES, GX_VTXFMT0, 2);
                         position(TicksToX(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
@@ -555,13 +556,13 @@ void PERFDumpScreen(void) {
                         if (record->split == 0) {
                             GXSetChanMatColor(4, perf_draw_gp_time_color);
                             GXSetLineWidth(32, 0);
-                            GXBegin(0xA8, 0, 2);
+                            GXBegin(GX_LINES, GX_VTXFMT0, 2);
                             position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
                             position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                             DrawBWBar(record);
                             GXSetChanMatColor(4, perf_draw_link_color);
                             GXSetLineWidth(6, 0);
-                            GXBegin(0xA8, 0, 4);
+                            GXBegin(GX_LINES, GX_VTXFMT0, 4);
                             position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
                             position(TicksToX(record->start), y, -1.0f);
                             position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
@@ -569,13 +570,13 @@ void PERFDumpScreen(void) {
                         } else {
                             GXSetChanMatColor(4, perf_draw_gp_time_color);
                             GXSetLineWidth(32, 0);
-                            GXBegin(0xA8, 0, 2);
+                            GXBegin(GX_LINES, GX_VTXFMT0, 2);
                             position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
                             position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                             DrawBWBar(record);
                             GXSetChanMatColor(4, perf_draw_link_color);
                             GXSetLineWidth(6, 0);
-                            GXBegin(0xA8, 0, 4);
+                            GXBegin(GX_LINES, GX_VTXFMT0, 4);
                             position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
                             position(TicksToX(record->firstStart), y, -1.0f);
                             position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
@@ -586,7 +587,7 @@ void PERFDumpScreen(void) {
                 case 0:
                     GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
-                    GXBegin(0xA8, 0, 2);
+                    GXBegin(GX_LINES, GX_VTXFMT0, 2);
                     y = (id + 1) * 7;
                     position(TicksToX(record->start), y, -1.0f);
                     position(TicksToX(record->end), y, -1.0f);
@@ -595,7 +596,7 @@ void PERFDumpScreen(void) {
                         e = delta + record->start;
                         x = TicksToX(e);
                         GXSetChanMatColor(4, perf_draw_cpu_time_color);
-                        GXBegin(0xA8, 0, 2);
+                        GXBegin(GX_LINES, GX_VTXFMT0, 2);
                         position(TicksToX(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
@@ -604,14 +605,14 @@ void PERFDumpScreen(void) {
                     if (record->split == 0) {
                         GXSetChanMatColor(4, perf_draw_gp_time_color);
                         GXSetLineWidth(32, 0);
-                        GXBegin(0xA8, 0, 2);
+                        GXBegin(GX_LINES, GX_VTXFMT0, 2);
                         position(TicksToX(record->gpStart), perf_draw_top_y, -1.0f);
                         position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                         DrawBWBar(record);
                     } else {
                         GXSetChanMatColor(4, perf_draw_gp_time_color);
                         GXSetLineWidth(32, 0);
-                        GXBegin(0xA8, 0, 2);
+                        GXBegin(GX_LINES, GX_VTXFMT0, 2);
                         position(TicksToX(record->firstGpStart), perf_draw_top_y, -1.0f);
                         position(TicksToX(record->gpEnd), perf_draw_top_y, -1.0f);
                         DrawBWBar(record);

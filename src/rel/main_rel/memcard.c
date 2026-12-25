@@ -1992,7 +1992,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
 }
 
 static inline int memcard_poll_slot_confirm(void) {
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
         sound_se_play_always(0xA9011100);
         return 1;
     }
@@ -2096,7 +2096,7 @@ void memcard_update_slot_select(void) {
         if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && memcard_slot_cursor == 1) {
             sound_se_play_always(0xA9011300);
             memcard_slot_cursor = 0;
-        } else if ((PAD_BIT(input->repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) &&
+        } else if ((PAD_BIT(input->repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) &&
                    memcard_slot_cursor == 0) {
             sound_se_play_always(0xA9011300);
             memcard_slot_cursor = 1;
@@ -2550,19 +2550,19 @@ void memcard_update_format_query(CardTask *task) {
 
     if ((task->flags & 1) == 0) {
         state = task->work;
-        if ((PAD_BIT(pad_buttons[0].repeat.buttons, 0) != 0 ||
-             PAD_BIT(pad_buttons[0].repeat.analog, 0) != 0) &&
+        if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
+             PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
             sound_se_play_always(0xA9011300);
             state->selection = 0;
-        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, 1) != 0 ||
-                    PAD_BIT(pad_buttons[0].repeat.analog, 1) != 0) &&
+        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
+                    PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
                    state->selection == 0) {
             sound_se_play_always(0xA9011300);
             state->selection = 1;
         }
 
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) != 0) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) != 0) {
             sound_se_play_always(0xA9011100);
             value = 1;
         } else {
@@ -2706,19 +2706,19 @@ void memcard_update_overwrite_query(CardTask *task) {
 
     if ((task->flags & 1) == 0) {
         state = task->work;
-        if ((PAD_BIT(pad_buttons[0].repeat.buttons, 0) != 0 ||
-             PAD_BIT(pad_buttons[0].repeat.analog, 0) != 0) &&
+        if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) != 0 ||
+             PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) != 0) &&
             state->selection == 1) {
             sound_se_play_always(0xA9011300);
             state->selection = 0;
-        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, 1) != 0 ||
-                    PAD_BIT(pad_buttons[0].repeat.analog, 1) != 0) &&
+        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) != 0 ||
+                    PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) != 0) &&
                    state->selection == 0) {
             sound_se_play_always(0xA9011300);
             state->selection = 1;
         }
 
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) != 0) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) != 0) {
             sound_se_play_always(0xA9011100);
             value = 1;
         } else {
@@ -3035,7 +3035,7 @@ static inline void memcard_close_message(CardTask *slot) {
         if (memcard_wait_message(slot)) {
             memcard_finish(slot);
         }
-    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
         memcard_finish(slot);
     }
 }
@@ -3372,7 +3372,7 @@ void memcard_update_save_mode(CardTask *task)
         task->work->flags &= ~0x200;
         if (task->work->flags & 0x8000) {
             task->submode_request = MEMCARD_SM_NOSAVE_EXIT;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (task->work->flags & 0x800)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && (task->work->flags & 0x800)) {
             task->submode_request = MEMCARD_SM_DELETE_FILE;
             task->work->flags &= ~0x800;
             task->work->flags &= ~2;
@@ -3380,9 +3380,9 @@ void memcard_update_save_mode(CardTask *task)
             task->flags &= ~4;
             task->message_row = -1;
             task->sub_message_row = -1;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             task->submode_request = MEMCARD_SM_NOSAVE_EXIT;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(task->work->flags & 2)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && !(task->work->flags & 2)) {
             if (VERSION_SELECT(1, 1, task->prev_submode == MEMCARD_SM_MOUNT) && task->workArea != 0) {
                 while (CARDUnmount(task->chan) == CARD_RESULT_BUSY) {
                 }
@@ -3427,7 +3427,7 @@ void memcard_update_save_mode(CardTask *task)
             } else {
                 memcard_note_last_slot(task);
             }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (task->work->flags & 0x400)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (task->work->flags & 0x400)) {
             memcard_ask_format(task);
         }
         memcard_pad_pressed = 0;
@@ -3439,7 +3439,7 @@ void memcard_update_save_mode(CardTask *task)
             task->mode = 0xFE;
             break;
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             task->mode = 0xFE;
         }
         break;
@@ -4039,7 +4039,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                 if (card_slot->work->flags & 0x8000) {
                     card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
                 } else {
-                    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (card_slot->work->flags & 0x800)) {
+                    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && (card_slot->work->flags & 0x800)) {
                         card_slot->submode_request = MEMCARD_SM_DELETE_FILE;
                         card_slot->work->flags &= ~0x800;
                         card_slot->work->flags &= ~0x2;
@@ -4047,17 +4047,17 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                         card_slot->flags &= ~4;
                         card_slot->message_row = -1;
                         card_slot->sub_message_row = -1;
-                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
-                        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
+                        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A))
                             card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
                         else
                             card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT_NOMSG;
-                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && (card_slot->work->flags & 2) == 0) {
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && (card_slot->work->flags & 2) == 0) {
                         if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
                             memcard_unmount_slot(card_slot, MC_LINE(3613));
                         }
                         memcard_retry(card_slot);
-                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & 0x400)) {
                         memcard_ask_format(card_slot);
                     }
                 }
@@ -4067,7 +4067,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
             case MEMCARD_SM_NOLOAD_EXIT:
                 if (card_slot->work->flags & 0x8000)
                     card_slot->mode = 0xFE;
-                else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A))
                     card_slot->mode = 0xFE;
                 break;
 
@@ -4215,7 +4215,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
             }
 
             case MEMCARD_SM_FORMAT_END:
-                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                     card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
                     card_slot->work->result = MEMCARD_RESULT_CANCELED;
                 }
@@ -4519,14 +4519,14 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                 if (card_slot->work->flags & 0x8000) {
                     card_slot->submode_request = MEMCARD_SM_NOSAVE_EXIT;
                 } else {
-                    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                         card_slot->submode_request = MEMCARD_SM_NOSAVE_EXIT;
-                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && (card_slot->work->flags & 2) == 0) {
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && (card_slot->work->flags & 2) == 0) {
                         if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
                             memcard_unmount_slot(card_slot, MC_LINE(4221));
                         }
                         memcard_retry(card_slot);
-                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+                    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & 0x400)) {
                         memcard_ask_format(card_slot);
                     }
                 }
@@ -4536,7 +4536,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
             case MEMCARD_SM_NOSAVE_EXIT:
                 if (card_slot->work->flags & 0x8000)
                     card_slot->mode = 0xFE;
-                else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+                else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A))
                     card_slot->mode = 0xFE;
                 break;
 
@@ -4800,7 +4800,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
         }
         if (card_slot->work->flags & 0x8000) {
             card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && (card_slot->work->flags & 0x800)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && (card_slot->work->flags & 0x800)) {
             card_slot->submode_request = MEMCARD_SM_DELETE_FILE;
             card_slot->work->flags &= ~0x800;
             card_slot->work->flags &= ~2;
@@ -4817,7 +4817,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
             } else if (card_slot->work->result == CARD_RESULT_ENCODING) {
                 card_slot->sub_message_row = MEMCARD_CAPTION_SAVE_RETRY_FORMAT;
                 card_slot->work->flags &= ~2;
-                if (PAD_BIT(pad_buttons[0].pressed.buttons, 11)) {
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y)) {
                     if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
                         memcard_unmount_slot(card_slot, MC_LINE(4638));
                     }
@@ -4832,32 +4832,32 @@ void memcard_update_load_mode(CardTask *card_slot) {
                     card_slot->flags &= ~4;
                     memcard_note_last_slot(card_slot);
                 }
-                if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & 0x400)) {
                     memcard_ask_format(card_slot);
                 }
-                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                     card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
                 }
 #endif
             } else {
                 card_slot->sub_message_row = MEMCARD_CAPTION_PRESS_A;
-                if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+                if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                     card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
                 }
             }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
             } else {
                 card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT_NOMSG;
             }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && (card_slot->work->flags & 2) == 0) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && (card_slot->work->flags & 2) == 0) {
             if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
                 memcard_unmount_slot(card_slot, MC_LINE(4689));
             }
             memcard_retry(card_slot);
             memcard_note_last_slot(card_slot);
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & 0x400)) {
             memcard_ask_format(card_slot);
         }
         memcard_pad_pressed = 0;
@@ -4886,7 +4886,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
         }
         if (card_slot->work->flags & 0x8000) {
             card_slot->mode = 0xfe;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             card_slot->mode = 0xfe;
         }
         break;
@@ -5045,7 +5045,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
             if (memcard_wait_message(card_slot)) {
                 card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT_NOMSG;
             }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             card_slot->submode_request = MEMCARD_SM_NOLOAD_EXIT;
         }
         card_slot->work->result = MEMCARD_RESULT_CANCELED;
@@ -5386,14 +5386,14 @@ void memcard_update_list_mode(CardTask *card_slot) {
             task->submode_request = MEMCARD_SM_NOLIST_EXIT;
         else {
             input = &pad_buttons[0];
-            if (PAD_BIT(input->pressed.buttons, 8))
+            if (PAD_BIT(input->pressed.buttons, PAD_A))
                 task->submode_request = MEMCARD_SM_NOLIST_EXIT;
-            else if (PAD_BIT(input->pressed.buttons, 11) && !(flags & 2)) {
+            else if (PAD_BIT(input->pressed.buttons, PAD_Y) && !(flags & 2)) {
                 if (task->prev_submode == MEMCARD_SM_MOUNT) {
                     memcard_unmount_slot(task, MC_LINE(5422));
                 }
                 memcard_retry(task);
-            } else if (PAD_BIT(input->pressed.buttons, 10)) {
+            } else if (PAD_BIT(input->pressed.buttons, PAD_X)) {
                 if (task->work->flags & 0x400) {
                     memcard_ask_format(task);
                 }
@@ -5405,7 +5405,7 @@ void memcard_update_list_mode(CardTask *card_slot) {
     case MEMCARD_SM_NOLIST_EXIT:
         if (task->work->flags & 0x8000)
             task->mode = 254;
-        else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8))
+        else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A))
             task->mode = 254;
         break;
     case MEMCARD_SM_MOUNT:
@@ -5533,7 +5533,7 @@ void memcard_update_list_mode(CardTask *card_slot) {
         }
         break;
     case MEMCARD_SM_FORMAT_END:
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             task->submode_request = MEMCARD_SM_NOLIST_EXIT;
             task->work->result = MEMCARD_RESULT_CANCELED;
         }
@@ -5714,15 +5714,15 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
             } else {
                 GamePad *pad = &pad_buttons[0];
                 u32 pressed = (u16)(pad->pressed.buttons);
-                if (PAD_BIT(pressed, 8)) {
+                if (PAD_BIT(pressed, PAD_A)) {
                 ctx->submode_request = MEMCARD_SM_NOLIST_EXIT;
-            } else if (PAD_BIT(pressed, 11) && (w->flags & 2) == 0) {
+            } else if (PAD_BIT(pressed, PAD_Y) && (w->flags & 2) == 0) {
                 if (ctx->prev_submode == MEMCARD_SM_MOUNT) {
                     memcard_unmount_slot(ctx, MC_LINE(5942));
                 }
                 memcard_retry(ctx);
                 memcard_note_last_slot(ctx);
-            } else if (PAD_BIT(pad->pressed.buttons, 10)) {
+            } else if (PAD_BIT(pad->pressed.buttons, PAD_X)) {
                 CardWork *card_work = ctx->work;
                 if ((card_work->flags & 0x400) != 0) {
                     ctx->submode_request = MEMCARD_SM_FORMAT_QUERY;
@@ -5879,7 +5879,7 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 if (memcard_wait_message(ctx)) {
                     ctx->submode_request = MEMCARD_SM_NOLIST_EXIT;
                 }
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 ctx->submode_request = MEMCARD_SM_NOLIST_EXIT;
             }
             ctx->work->result = MEMCARD_RESULT_CANCELED;
@@ -6293,9 +6293,9 @@ void memcard_update_delete_mode(CardTask *card_slot) {
         if (f & 0x8000) {
             card_slot->submode_request = MEMCARD_SM_NODEL_EXIT;
         } else {
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 card_slot->submode_request = MEMCARD_SM_NODEL_EXIT;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(f & 2)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && !(f & 2)) {
             if (card_slot->prev_submode == MEMCARD_SM_MOUNT) {
                 memcard_unmount_slot(card_slot, MC_LINE(6738));
             }
@@ -6311,7 +6311,7 @@ void memcard_update_delete_mode(CardTask *card_slot) {
             card_slot->flags &= ~4;
             memcard_note_last_slot(card_slot);
             }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (card_slot->work->flags & 0x400)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (card_slot->work->flags & 0x400)) {
             memcard_ask_format(card_slot);
         }
         }
@@ -6322,7 +6322,7 @@ void memcard_update_delete_mode(CardTask *card_slot) {
     case MEMCARD_SM_NODEL_EXIT:
         if (card_slot->work->flags & 0x8000) {
             card_slot->mode = 0xFE;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             card_slot->mode = 0xFE;
         }
         break;
@@ -6526,7 +6526,7 @@ void memcard_update_delete_mode(CardTask *card_slot) {
         break;
 
     case MEMCARD_SM_DELETE_END:
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             memcard_finish(card_slot);
         }
         break;
@@ -6568,14 +6568,14 @@ void memcard_update_check_mode(CardTask *card_slot)
             task->work->flags &= ~0x200;
             if ((work_flags = task->work->flags) & 0x8000) {
                 task->submode_request = MEMCARD_SM_NOLIST_EXIT;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 task->submode_request = MEMCARD_SM_NOLIST_EXIT;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 11) && !(work_flags & 2)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) && !(work_flags & 2)) {
                 if (task->prev_submode == MEMCARD_SM_MOUNT) {
                     memcard_unmount_slot(task, MC_LINE(7120));
                 }
                 memcard_retry(task);
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 10) && (task->work->flags & 0x400)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X) && (task->work->flags & 0x400)) {
                 memcard_ask_format(task);
             }
             memcard_pad_pressed = 0;
@@ -6583,7 +6583,7 @@ void memcard_update_check_mode(CardTask *card_slot)
         case MEMCARD_SM_NOLIST_EXIT:
             if (task->work->flags & 0x8000) {
                 task->mode = 254;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 task->mode = 254;
             }
             break;
@@ -6701,7 +6701,7 @@ void memcard_update_check_mode(CardTask *card_slot)
             }
             break;
         case MEMCARD_SM_FORMAT_END:
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 task->submode_request = MEMCARD_SM_NOLIST_EXIT;
                 task->work->result = MEMCARD_RESULT_CANCELED;
             }
@@ -8377,7 +8377,7 @@ s32 memcard_draw_space_warning(s32 index)
         old = memcard_space_warning_frame;
         memcard_space_warning_frame = old + 1;
         if (old >= 15) memcard_space_warning_frame = 15;
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && memcard_space_warning_frame >= 15)
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && memcard_space_warning_frame >= 15)
             memcard_space_warning_opening = 0;
     } else {
         old = memcard_space_warning_frame;
@@ -8831,15 +8831,15 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         st->count[0]++;
         st->count[1]++;
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) { st->cursor--; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) { st->cursor++; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->cursor--; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->cursor++; sound_se_play_always(0xA9011300); }
         if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) { st->card = 1; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(0xA9011300); }
         n = st->count[st->card];
         st->cursor = (st->cursor + n) % n;
         pressed = pad_buttons[0].pressed.buttons;
-        if (PAD_BIT(pressed, 9)) { sound_se_play_always(0xA9011000); return 1; }
-        if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, 8)) {
+        if (PAD_BIT(pressed, PAD_B)) { sound_se_play_always(0xA9011000); return 1; }
+        if ((st->listed_cards & (1 << st->card)) && PAD_BIT(pressed, PAD_A)) {
             if (st->count[st->card] - 1 != st->cursor || (st->options & 1)) {
                 sound_se_play_always(0xA9011100);
                 st->state = 6;
@@ -8858,8 +8858,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                 else return 0;
                 break;
             }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) { st->option_cursor--; sound_se_play_always(0xA9011300); }
-            if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) { st->option_cursor++; sound_se_play_always(0xA9011300); }
+            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) { st->option_cursor--; sound_se_play_always(0xA9011300); }
+            if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) { st->option_cursor++; sound_se_play_always(0xA9011300); }
             if (st->option_cursor < 0) st->option_cursor = 0;
             if (st->option_cursor > pressed - 1) st->option_cursor = pressed - 1;
             rank = 0;
@@ -8876,7 +8876,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
             if (MC_CORRUPT(memcard_files[st->card][st->cursor]) != 0 &&
                 st->cursor < st->count[st->card] - 1) st->action = 8;
 #endif
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
                 sound_se_play_always(0xA9011100);
                 st->mark_card = st->card;
                 st->mark_index = st->cursor;
@@ -8885,7 +8885,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                     st->state = 7;
                     memcard_delete_cursor = 1;
                 } else return 0;
-            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+            } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
                 sound_se_play_always(0xA9011000);
                 st->state = 4;
             }
@@ -8893,9 +8893,9 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
     case 7:
         if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { memcard_delete_cursor = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) { memcard_delete_cursor = 1; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) *(u8 *)(&memcard_delete_cursor) = 1;
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) || PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { memcard_delete_cursor = 1; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) *(u8 *)(&memcard_delete_cursor) = 1;
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             if (memcard_delete_cursor == 0) { sound_se_play_always(0xA9011100); return 0; }
             sound_se_play_always(0xA9011000);
             st->state = 6;
@@ -8903,11 +8903,11 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         break;
     case 5:
         if ((pad_buttons[0].repeat.buttons & 1) || (pad_buttons[0].repeat.analog & 1)) { st->card = 0; sound_se_play_always(0xA9011300); }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) { st->card = 1; sound_se_play_always(0xA9011300); }
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) { st->card = 1; sound_se_play_always(0xA9011300); }
         st->cursor = st->count[st->card] - 1;
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             if (st->card != st->mark_card || st->cursor != st->mark_index) { sound_se_play_always(0xA9011100); return 0; }
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             sound_se_play_always(0xA9011000);
             st->card = st->mark_card;
             st->cursor = st->mark_index;
@@ -8917,8 +8917,8 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
         }
         break;
     case 8:
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) st->option_cursor--;
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) st->option_cursor++;
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) st->option_cursor--;
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) st->option_cursor++;
         if (st->option_cursor < 0) st->option_cursor = 0;
         if (st->option_cursor > 1) st->option_cursor = 1;
         break;
@@ -11232,9 +11232,9 @@ s32 memcard_update_game_save(void) {
         }
         font_set_furigana_markup(0);
         font_set_furigana_offset_y(0.0f);
-        if (memcard_slots[0].probe_result != CARD_RESULT_NOCARD && PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (memcard_slots[0].probe_result != CARD_RESULT_NOCARD && PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             memcard_game_save_warning_shown = 0;
-        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             memcard_game_save_warning_shown = 0;
             memcard_last_result = MEMCARD_RESULT_OVERWRITE_CANCELED;
             memcard_game_save_cancelled[0] = 1;

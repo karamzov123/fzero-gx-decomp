@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/race_state.h"
 #include "game/image_id.h"
@@ -416,7 +417,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
         GXGetProjectionv((f32 *)&saved_projection);
         GXGetScissor(&scissor_x, &scissor_y, &scissor_width, &scissor_height);
         C_MTXOrtho(ortho_mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 90000.0f);
-        gx_cache_set_projection(ortho_mtx, 1);
+        gx_cache_set_projection(ortho_mtx, GX_ORTHOGRAPHIC);
         q = &light_menu_def;
         light = *q;
         light.dir[0] = 0.3f;
@@ -433,7 +434,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
         mathutil_mtxA_rotate_z(32768);
         mathutil_mtxA_rotate_x(-16384);
         gxutil_load_pos_nrm_mtxA();
-        gx_cache_set_z_mode(1, 3, 0);
+        gx_cache_set_z_mode(1, GX_LEQUAL, 0);
         parts_set_color_record(car_get_garage_record(car_view->body));
         car_draw(car_view, lod, car_view, 0, car_view->cv, 1.0f);
         gx_cache_set_scissor(scissor_x, scissor_y, scissor_width, scissor_height);

@@ -472,16 +472,16 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     case IF_BUTTON:
         switch (trigger->first_operand) {
         case BUTTON_A_OR_B: {
-            result = (PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 8) | PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 9)) ? 1 : 0;
+            result = (PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_A) | PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_B)) ? 1 : 0;
             break;
         }
         case BUTTON_A: {
-            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 8);
+            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_A);
             result = pressed;
             break;
         }
         case BUTTON_B: {
-            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, 9);
+            u32 pressed = PAD_BIT(pad_buttons[scenario_controller_port].pressed.buttons, PAD_B);
             result = pressed;
             break;
         }

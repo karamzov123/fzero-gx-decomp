@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/ranking_b_api.h"
@@ -415,19 +416,19 @@ void movie_mpeg_main(void) {
             b = 0;
             a = 0;
         } else if (!(sPadPort < 0 || sPadPort >= 4)) {
-            a = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 8);
-            b = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 9);
+            a = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, PAD_A);
+            b = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, PAD_B);
 #if VERSION != VERSION_JPN
-            z = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 4);
+            z = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, PAD_Z);
 #endif
-            start = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, 12);
+            start = PAD_BIT(pad_buttons[sPadPort].pressed.buttons, PAD_START);
         } else {
-            a = PAD_BIT(pad_buttons[0].pressed.buttons, 8);
-            b = PAD_BIT(pad_buttons[0].pressed.buttons, 9);
+            a = PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A);
+            b = PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B);
 #if VERSION != VERSION_JPN
-            z = PAD_BIT(pad_buttons[0].pressed.buttons, 4);
+            z = PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Z);
 #endif
-            start = PAD_BIT(pad_buttons[0].pressed.buttons, 12);
+            start = PAD_BIT(pad_buttons[0].pressed.buttons, PAD_START);
         }
         if ((sSkipMask & 1) && a != 0) {
             flags |= 1;
@@ -531,21 +532,21 @@ void movie_test_main(void) {
         movie_mpeg_play_exit();
     } else if (StaffRollIsActive() == 0 && sMode == -2) {
         delta = 0;
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Z)) {
             sLanguage++;
             v = sLanguage;
             sLanguage = (v > 5) ? -1 : v;
         }
         movie_test_draw_menu(movie_test_menu);
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
             delta = -1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_DOWN)) {
             delta = 1;
         }
-        if (!PAD_BIT(pad_any_buttons.held.analog, 9)) {
-            if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (!PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_R)) {
+            if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
                 delta += 21;
-            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
                 delta -= 21;
             }
         }
@@ -554,13 +555,13 @@ void movie_test_main(void) {
         }
     }
 
-    if (sMode != -2 && PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+    if (sMode != -2 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
         StaffRollStop();
         ADXT_Stop(sound_streams->bgm);
         movie_mpeg_play_exit();
     }
 
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 10)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_X)) {
 #if VERSION == VERSION_PAL
         sPal50 = !sPal50;
 #else
@@ -568,37 +569,37 @@ void movie_test_main(void) {
         av_system_set_deflicker(sDeflicker);
 #endif
     }
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 11)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Y)) {
         sFurigana = 1 - sFurigana;
     }
-    if (PAD_BIT(pad_any_buttons.pressed.analog, 8)) {
+    if (PAD_BIT(pad_any_buttons.pressed.analog, PAD_TRIGGER_L)) {
         sBackground = 1 - sBackground;
     }
 
-    if (PAD_BIT(pad_any_buttons.held.analog, 8)) {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
+    if (PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_L)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
             sScaleX += 0.1f;
             sScaleY += 0.1f;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_DOWN)) {
             sScaleX -= 0.1f;
             sScaleY -= 0.1f;
         }
     }
 
-    if (PAD_BIT(pad_any_buttons.held.analog, 9)) {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 3) || PAD_BIT(pad_any_buttons.repeat.analog, 3)) {
+    if (PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_R)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_UP)) {
             sPosY -= 8.0f;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2) || PAD_BIT(pad_any_buttons.repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_DOWN)) {
             sPosY += 8.0f;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.analog, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_RIGHT)) {
             sPosX += 8.0f;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.analog, 0)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.analog, PAD_STICK_LEFT)) {
             sPosX -= 8.0f;
         }
     }
 
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
         if (sMode != -2) {
             movie_mpeg_play_exit();
         }
@@ -751,7 +752,7 @@ void movie_test_main(void) {
         movie_mpeg_play_init();
     }
 
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 12) && !PAD_BIT(pad_any_buttons.held.analog, 9)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START) && !PAD_BIT(pad_any_buttons.held.analog, PAD_TRIGGER_R)) {
         mode_next = MD_TITLE;
     }
 }
@@ -830,8 +831,8 @@ void movie_mpeg_play_init(void) {
     sFadeMode = 0;
     sFade = 1.0f;
     sFadeStep = 0.0f;
-    sTexSizeY = OSRoundUp32B(GXGetTexBufferSize(sWidth, sHeight, 1, 0, 0));
-    sTexSizeUV = OSRoundUp32B(GXGetTexBufferSize(sWidth / 2, sHeight / 2, 3, 0, 0));
+    sTexSizeY = OSRoundUp32B(GXGetTexBufferSize(sWidth, sHeight, GX_TF_I8, 0, 0));
+    sTexSizeUV = OSRoundUp32B(GXGetTexBufferSize(sWidth / 2, sHeight / 2, GX_TF_IA8, 0, 0));
     for (i = 0; i < 2; i++) {
         sPlaneY[i] = alloc_from_heap(__OSCurrHeap, sTexSizeY, "movie.c", VERSION_SELECT(1074, 1103, 1052));
         sPlaneUV[i] = alloc_from_heap(__OSCurrHeap, sTexSizeUV, "movie.c", VERSION_SELECT(1075, 1104, 1053));
@@ -840,12 +841,12 @@ void movie_mpeg_play_init(void) {
         mem_util_set(sPlaneY[i], 0, sTexSizeY);
         mem_util_set(sPlaneUV[i], 0x80, sTexSizeUV);
     }
-    GXInitTexObj(&sTexY, sPlaneY[0], sWidth, sHeight, 1, 0, 0, 0);
-    GXInitTexObj(&sTexUV, sPlaneUV[0], sWidth / 2, sHeight / 2, 3, 0, 0, 0);
-    GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&sTexY, sPlaneY[0], sWidth, sHeight, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObj(&sTexUV, sPlaneUV[0], sWidth / 2, sHeight / 2, GX_TF_IA8, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&sTexY, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    GXInitTexObjLOD(&sTexUV, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     if (mode_prev != MD_PROFILE) {
-        sCaptureSize = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
+        sCaptureSize = OSRoundUp32B(GXGetTexBufferSize(320, 224, GX_TF_I8, 0, 0));
         sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
     } else {
@@ -1430,71 +1431,71 @@ void movie_mpeg_play_disp(void *context) {
     case 2:
         if (sPlayer->interface->get_stat(sPlayer) == 2) {
             gx_cache_set_num_tex_gens(2);
-            gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-            gx_cache_set_tex_coord_gen2(1, 1, 4, 60, 0, 125);
+            gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+            gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
             gx_cache_set_num_tev_stages(4);
 #if VERSION != VERSION_JPN
-            gx_cache_set_tev_direct(0);
-            gx_cache_set_tev_direct(1);
-            gx_cache_set_tev_direct(2);
-            gx_cache_set_tev_direct(3);
+            gx_cache_set_tev_direct(GX_TEVSTAGE0);
+            gx_cache_set_tev_direct(GX_TEVSTAGE1);
+            gx_cache_set_tev_direct(GX_TEVSTAGE2);
+            gx_cache_set_tev_direct(GX_TEVSTAGE3);
 #endif
-            gx_cache_set_tev_order(0, 0, 1, 255);
-            gx_cache_set_tev_color_in(0, 15, 8, 14, 2);
-            gx_cache_set_tev_color_op(0, 0, 0, 0, 0, 0);
-            gx_cache_set_tev_alpha_in(0, 7, 4, 6, 1);
-            gx_cache_set_tev_alpha_op(0, 1, 0, 0, 0, 0);
-            gx_cache_set_tev_kcolor_sel(0, 12);
-            gx_cache_set_tev_kalpha_sel(0, 28);
-            gx_cache_set_tev_swap_mode(0, 0, 1);
-            gx_cache_set_tev_order(1, 1, 0, 255);
-            gx_cache_set_tev_color_in(1, 15, 8, 14, 0);
-            gx_cache_set_tev_color_op(1, 0, 0, 1, 0, 0);
-            gx_cache_set_tev_alpha_in(1, 7, 4, 6, 0);
-            gx_cache_set_tev_alpha_op(1, 0, 0, 1, 0, 0);
-            gx_cache_set_tev_kcolor_sel(1, 13);
-            gx_cache_set_tev_kalpha_sel(1, 29);
-            gx_cache_set_tev_swap_mode(1, 0, 0);
-            gx_cache_set_tev_order(2, 0, 1, 255);
-            gx_cache_set_tev_color_in(2, 15, 8, 14, 0);
-            gx_cache_set_tev_color_op(2, 0, 0, 0, 1, 0);
-            gx_cache_set_tev_alpha_in(2, 7, 4, 6, 0);
-            gx_cache_set_tev_alpha_op(2, 1, 0, 0, 1, 0);
-            gx_cache_set_tev_kcolor_sel(2, 14);
-            gx_cache_set_tev_kalpha_sel(2, 30);
-            gx_cache_set_tev_swap_mode(2, 0, 2);
-            gx_cache_set_tev_order(3, 255, 255, 255);
-            gx_cache_set_tev_color_in(3, 0, 1, 14, 15);
-            gx_cache_set_tev_color_op(3, 0, 0, 0, 1, 0);
-            gx_cache_set_tev_alpha_in(3, 7, 7, 7, 7);
-            gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1, 0);
-            gx_cache_set_tev_swap_mode(3, 0, 0);
-            gx_cache_set_tev_kcolor_sel(3, 15);
+            gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL);
+            gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_C0);
+            gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
+            gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_KONST, GX_CA_A0);
+            gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
+            gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+            gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+            gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP1);
+            gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP0, GX_COLOR_NULL);
+            gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_CPREV);
+            gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_2, 0, GX_TEVPREV);
+            gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_TEXA, GX_CA_KONST, GX_CA_APREV);
+            gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_2, 0, GX_TEVPREV);
+            gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE1, GX_TEV_KCSEL_K1);
+            gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE1, GX_TEV_KASEL_K1_A);
+            gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
+            gx_cache_set_tev_order(GX_TEVSTAGE2, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL);
+            gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_CPREV);
+            gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+            gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_TEXA, GX_CA_KONST, GX_CA_APREV);
+            gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+            gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE2, GX_TEV_KCSEL_K2);
+            gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE2, GX_TEV_KASEL_K2_A);
+            gx_cache_set_tev_swap_mode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP2);
+            gx_cache_set_tev_order(GX_TEVSTAGE3, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+            gx_cache_set_tev_color_in(GX_TEVSTAGE3, GX_CC_CPREV, GX_CC_APREV, GX_CC_KONST, GX_CC_ZERO);
+            gx_cache_set_tev_color_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+            gx_cache_set_tev_alpha_in(GX_TEVSTAGE3, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO);
+            gx_cache_set_tev_alpha_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+            gx_cache_set_tev_swap_mode(GX_TEVSTAGE3, GX_TEV_SWAP0, GX_TEV_SWAP0);
+            gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE3, GX_TEV_KCSEL_K3);
             { GXColorS10 tev_color_reg1 = {-111, 0, -138, 68};
-              GXSetTevColorS10(1, tev_color_reg1); }
+              GXSetTevColorS10(GX_TEVREG0, tev_color_reg1); }
             { GXColor konst_color_0 = {102, 0, 255, 50};
-              gx_cache_set_tev_kcolor(0, konst_color_0); }
+              gx_cache_set_tev_kcolor(GX_KCOLOR0, konst_color_0); }
             { GXColor konst_color_1 = {148, 0, 148, 148};
-              gx_cache_set_tev_kcolor(1, konst_color_1); }
+              gx_cache_set_tev_kcolor(GX_KCOLOR1, konst_color_1); }
             { GXColor konst_color_2 = {203, 0, 5, 207};
-              gx_cache_set_tev_kcolor(2, konst_color_2); }
+              gx_cache_set_tev_kcolor(GX_KCOLOR2, konst_color_2); }
             { GXColor konst_color_3 = {0, 255, 0, 0};
-              gx_cache_set_tev_kcolor(3, konst_color_3); }
-            gx_cache_set_tev_swap_mode_table(0, 0, 1, 2, 3);
-            gx_cache_set_tev_swap_mode_table(1, 0, 3, 3, 3);
-            gx_cache_set_tev_swap_mode_table(2, 0, 0, 3, 0);
+              gx_cache_set_tev_kcolor(GX_KCOLOR3, konst_color_3); }
+            gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+            gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP1, GX_CH_RED, GX_CH_ALPHA, GX_CH_ALPHA, GX_CH_ALPHA);
+            gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_RED, GX_CH_ALPHA, GX_CH_RED);
             gx_cache_set_num_chans(0);
             gx_cache_set_num_ind_stages(0);
-            gx_cache_set_z_mode(1, 7, 0);
-            gx_cache_set_blend_mode(1, 1, 0, 0);
-            gx_cache_load_tex_obj(&sTexY, 0);
-            gx_cache_load_tex_obj(&sTexUV, 1);
+            gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+            gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
+            gx_cache_load_tex_obj(&sTexY, GX_TEXMAP0);
+            gx_cache_load_tex_obj(&sTexUV, GX_TEXMAP1);
             gxutil_draw_noop();
             gxutil_set_vtx_desc_direct(0x2200);
-            gxutil_set_vtx_attr_fmt(0, 9, 1, 4, 0);
-            gxutil_set_vtx_attr_fmt(0, 13, 1, 3, 0);
-            gx_cache_set_cull_mode(2);
-            GXBegin(128, 0, 4);
+            gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+            gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 0);
+            gx_cache_set_cull_mode(GX_CULL_BACK);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             h = sHeight;
             left = sPosX + ((screenW - (sWidth * sScaleX)) / 2.0f);
             top = sPosY + ((screenH - (h * sScaleX)) / 2.0f);

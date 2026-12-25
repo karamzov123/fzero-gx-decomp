@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/float_constants.h"
 #include "dol/av.h"
@@ -295,7 +296,7 @@ void car_test_draw_hud(CarTest *test) {
                    "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
         return;
     }
-    if (PAD_BIT(pad_buttons[1].held.buttons, 11)) {
+    if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
         s8 lod;
         u8 tex_index;
 
@@ -369,11 +370,11 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("\n[MoveLight]\n");
         font_printf("Pad2 C-STICK,L,R\n");
         font_set_scale(1.0f, 1.0f);
-        if (PAD_BIT(pad_buttons[1].held.analog, 3)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_STICK_UP)) {
             AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
-        if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_STICK_DOWN)) {
             struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
@@ -444,11 +445,11 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("TexSize:%7d\n", av_disp_calc_tex_size(tex));
         font_printf("VtxNum :%7d\n", av_disp_calc_vtx_num(info));
         font_set_scale(1.0f, 1.0f);
-        if (PAD_BIT(pad_buttons[1].held.analog, 3)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_STICK_UP)) {
             AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
-        if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_STICK_DOWN)) {
             struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
@@ -534,10 +535,10 @@ void car_test_update(CarTest *test) {
     }
     switch (test->mode) {
     case CAR_TEST_MODE_TOP:
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
             dx = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
             dx++;
         }
         test->sel += dx;
@@ -547,16 +548,16 @@ void car_test_update(CarTest *test) {
         if (test->sel > 4) {
             test->sel = 1;
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             test->mode = test->sel;
             return;
         }
         break;
     case CAR_TEST_MODE_SELECT:
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             dx = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
             dx++;
         }
         test->car += dx;
@@ -567,11 +568,11 @@ void car_test_update(CarTest *test) {
             test->car = 0;
         }
         count = (s8)test->cars[test->car].lods[test->lod].info->count;
-        if (PAD_BIT(pad_buttons[1].held.buttons, 11)) {
-            if (PAD_BIT(pad_buttons[1].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
+            if (PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_UP)) {
                 tex_step = -1;
             }
-            if (PAD_BIT(pad_buttons[1].repeat.analog, 2)) {
+            if (PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_DOWN)) {
                 tex_step++;
             }
             {
@@ -590,10 +591,10 @@ void car_test_update(CarTest *test) {
                 }
             }
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
             dy = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
             dy++;
         }
         test->model += dy;
@@ -611,36 +612,36 @@ void car_test_update(CarTest *test) {
             test->tex_index[3] = 0;
             test->tex_index[4] = 0;
         }
-        if (test->model != count && PAD_BIT(pad_buttons[0].pressed.buttons, 11)) {
+        if (test->model != count && PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y)) {
             test->disp_masks[test->car] ^= 1 << test->model;
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 10)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_X)) {
             if (test->disp_masks[test->car] & 0x80000000) {
                 memset(&test->disp_masks[test->car], 0, 4);
             } else {
                 memset(&test->disp_masks[test->car], -1, 4);
             }
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
             test->mode = CAR_TEST_MODE_CHECK;
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
         }
-        if (PAD_BIT(pad_buttons[1].pressed.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_Z)) {
             test->flags ^= 0x80000000;
         }
         dlod = 0;
-        if (PAD_BIT(pad_buttons[1].held.buttons, 11)) {
-            if (PAD_BIT(pad_buttons[1].repeat.analog, 1)) {
+        if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Y)) {
+            if (PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_RIGHT)) {
                 dlod = 1;
-            } else if (PAD_BIT(pad_buttons[1].repeat.analog, 0)) {
+            } else if (PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_LEFT)) {
                 dlod = -1;
             }
-        } else if (PAD_BIT(pad_buttons[0].repeat.analog, 6) || PAD_BIT(pad_buttons[0].repeat.analog, 5)) {
+        } else if (PAD_BIT(pad_buttons[0].repeat.analog, PAD_CSTICK_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_CSTICK_RIGHT)) {
             dlod = 1;
-        } else if (PAD_BIT(pad_buttons[0].repeat.analog, 7) || PAD_BIT(pad_buttons[0].repeat.analog, 4)) {
+        } else if (PAD_BIT(pad_buttons[0].repeat.analog, PAD_CSTICK_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_CSTICK_LEFT)) {
             dlod = -1;
         }
         if (dlod != 0) {
@@ -654,19 +655,19 @@ void car_test_update(CarTest *test) {
         }
         break;
     case CAR_TEST_MODE_CHECK:
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             test->mode = CAR_TEST_MODE_SELECT;
         }
-        if (PAD_BIT(pad_buttons[1].repeat.buttons, 3)) {
+        if (PAD_BIT(pad_buttons[1].repeat.buttons, PAD_UP)) {
             dx = -1;
         }
-        if (PAD_BIT(pad_buttons[1].repeat.buttons, 2)) {
+        if (PAD_BIT(pad_buttons[1].repeat.buttons, PAD_DOWN)) {
             dx++;
         }
-        if (PAD_BIT(pad_buttons[1].repeat.buttons, 0)) {
+        if (PAD_BIT(pad_buttons[1].repeat.buttons, PAD_LEFT)) {
             dy = -1;
         }
-        if (PAD_BIT(pad_buttons[1].repeat.buttons, 1)) {
+        if (PAD_BIT(pad_buttons[1].repeat.buttons, PAD_RIGHT)) {
             dy++;
         }
         test->channel += dx;
@@ -690,22 +691,22 @@ void car_test_update(CarTest *test) {
             STEP_CHANNEL(test->lights->color[3], dy);
             break;
         }
-        if (PAD_BIT(pad_buttons[1].pressed.buttons, 4)) {
+        if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_Z)) {
             test->flags ^= 0x80000000;
             return;
         }
         break;
     case CAR_TEST_MODE_BGCOL_CHG:
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
             dx = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
             dx++;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             dy = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
             dy++;
         }
         test->channel += dx;
@@ -729,34 +730,34 @@ void car_test_update(CarTest *test) {
             STEP_CHANNEL(test->bg_color[3], dy);
             break;
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 11)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y)) {
             av_copy_memset_lc(test->bg_color, 0, 4);
         }
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
             return;
         }
         break;
     case CAR_TEST_MODE_LIGHT_CHG:
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3) ||
-            PAD_BIT(pad_buttons[1].repeat.buttons, 3) || PAD_BIT(pad_buttons[1].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP) ||
+            PAD_BIT(pad_buttons[1].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_UP)) {
             dx = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2) ||
-            PAD_BIT(pad_buttons[1].repeat.buttons, 2) || PAD_BIT(pad_buttons[1].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN) ||
+            PAD_BIT(pad_buttons[1].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_DOWN)) {
             dx++;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0) ||
-            PAD_BIT(pad_buttons[1].repeat.buttons, 0) || PAD_BIT(pad_buttons[1].repeat.analog, 0)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT) ||
+            PAD_BIT(pad_buttons[1].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_LEFT)) {
             dy = -1;
         }
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1) ||
-            PAD_BIT(pad_buttons[1].repeat.buttons, 1) || PAD_BIT(pad_buttons[1].repeat.analog, 1)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT) ||
+            PAD_BIT(pad_buttons[1].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[1].repeat.analog, PAD_STICK_RIGHT)) {
             dy++;
         }
         test->channel += dx;
@@ -799,28 +800,28 @@ void car_test_update_lights(void) {
     if (car_test_scene->flags & 0x40000000) {
         return;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 4)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT)) {
         car_test_scene->lights->rot_y += DEG_TO_S16(1);
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 5)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT)) {
         car_test_scene->lights->rot_y += DEG_TO_S16(359);
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 7)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP)) {
         car_test_scene->lights->rot_z += DEG_TO_S16(1);
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 6)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN)) {
         car_test_scene->lights->rot_z += DEG_TO_S16(359);
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 8)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_L)) {
         car_test_scene->lights->distance += 0.1f;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 9)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R)) {
         car_test_scene->lights->distance -= 0.1f;
     }
     car_test_scene->lights->rot_y %= DEG_TO_S16(360);
     car_test_scene->lights->rot_z %= DEG_TO_S16(360);
     car_test_scene->lights->distance = CLAMP_LOW_FIRST(car_test_scene->lights->distance, 0.01f, 17.320507f);
-    if (PAD_BIT(pad_buttons[1].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_B)) {
         car_test_scene->lights->distance = 17.320507f;
         car_test_scene->lights->rot_y = DEG_TO_S16(315);
         car_test_scene->lights->rot_z = DEG_TO_S16(45);
@@ -834,8 +835,8 @@ void car_test_update_lights(void) {
     mathutil_mtxA_rotate_z(car_test_scene->lights->rot_z);
     mathutil_mtxA_tf_point(&v, &v);
 
-    if (PAD_BIT(pad_buttons[1].held.analog, 7) || PAD_BIT(pad_buttons[1].held.analog, 4) || PAD_BIT(pad_buttons[1].held.analog, 6) || PAD_BIT(pad_buttons[1].held.analog, 5) ||
-        PAD_BIT(pad_buttons[1].held.analog, 8) || PAD_BIT(pad_buttons[1].held.analog, 9) || PAD_BIT(pad_buttons[1].held.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT) ||
+        PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_L) || PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R) || PAD_BIT(pad_buttons[1].held.buttons, PAD_A)) {
         Vec3 origin = {0.0f, 0.0f, 0.0f};
         GXColor green = {0x00, 0xFF, 0x00, 0xFF};
         GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -879,12 +880,12 @@ void car_test_update_lights(void) {
     light_load_spec(&v);
     GXInitLightPos(&light, v.x, v.y, v.z);
     GXInitLightDir(&light, v.x, v.y, v.z);
-    GXInitLightSpot(&light, 0.0f, 0);
+    GXInitLightSpot(&light, 0.0f, GX_SP_OFF);
     {
         GXColor c = *(GXColor *)car_test_scene->lights->color;
         GXInitLightColor(&light, c);
     }
-    GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
+    GXInitLightDistAttn(&light, 0.0f, 0.0f, GX_DA_OFF);
     light_load_obj(&light, 1);
     light_set_mask(1);
     av_material_set_ambient_color(0.6f, 0.6f, 0.6f);

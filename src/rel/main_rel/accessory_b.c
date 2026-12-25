@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -628,8 +629,8 @@ void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     Mtx44 out;
 
     C_MTXOrtho(out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
-    gx_cache_set_projection(out, 1);
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_projection(out, GX_ORTHOGRAPHIC);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 

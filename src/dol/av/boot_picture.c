@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dolphin/gx/GXEnum.h"
 #include "dol/mtx.h"
 #include "dolphin/gx/GXTexObj.h"
 #include "dolphin/gx/GXInternal.h"
@@ -66,7 +67,7 @@ void boot_picture_show(void) {
 }
 
 void boot_picture_init_tex_obj(GXTexObj *tex_obj) {
-    GXInitTexObj(tex_obj, boot_picture_image_ptr, 640, 480, 14, 0, 0, 0);
+    GXInitTexObj(tex_obj, boot_picture_image_ptr, 640, 480, GX_TF_CMPR, GX_CLAMP, GX_CLAMP, 0);
     GXInvalidateTexAll();
 }
 
@@ -84,41 +85,41 @@ void boot_picture_draw(GXTexObj *tex_obj) {
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_op(0, 0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_color_in(0, 15, 2, 8, 4);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 1, 4, 2);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-    GXSetTevColor(1, color);
-    gx_cache_set_z_mode(1, 1, 1);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_MODULATE);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_C0, GX_CC_TEXC, GX_CC_C1);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetTevColor(GX_TEVREG0, color);
+    gx_cache_set_z_mode(1, GX_LESS, 1);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     {
         GXColor fog = {0, 0, 0, 0};
 
         GXSetFog(0, 0.0f, 100.0f, 0.0f, 100.0f, fog);
     }
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
     mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     C_MTXOrtho(mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 20000.0f);
-    gx_cache_set_projection(mtx, 1);
+    gx_cache_set_projection(mtx, GX_ORTHOGRAPHIC);
     color.r = 255;
     color.g = 255;
     color.b = 255;
     color.a = 255;
-    GXSetTevColor(1, color);
+    GXSetTevColor(GX_TEVREG0, color);
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 0;
-    GXSetTevColor(2, color);
-    gx_cache_load_tex_obj(tex_obj, 0);
-    GXBegin(128, 7, 4);
+    GXSetTevColor(GX_TEVREG1, color);
+    gx_cache_load_tex_obj(tex_obj, GX_TEXMAP0);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
 
     l = cx - 320.0;
     r = 320.0 + cx;

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/inline_math.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
@@ -355,18 +356,18 @@ void bg_met_draw_comets(BgMetWork *owner) {
                     sprite.flags |= 4;
                 }
                 bg_met_setup_sprite_tev(0, 1);
-                gx_cache_set_blend_mode(1, 4, 1, 0);
+                gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
                 if (comet->is_on_path) {
                     sprite.cull_radius = width;
                     sprite.half_size = 1.3f * (0.70710677f * width);
                     mathutil_mtxA_from_identity();
-                    gx_cache_load_tex_obj(owner->path_trail_model->textureObjects, 0);
+                    gx_cache_load_tex_obj(owner->path_trail_model->textureObjects, GX_TEXMAP0);
                     bg_draw_quad(&sprite);
                 } else {
                     sprite.cull_radius = width;
                     sprite.half_size = 0.6f * (0.70710677f * width);
                     mathutil_mtxA_from_identity();
-                    gx_cache_load_tex_obj(owner->sky_trail_model->textureObjects, 0);
+                    gx_cache_load_tex_obj(owner->sky_trail_model->textureObjects, GX_TEXMAP0);
                     bg_draw_quad(&sprite);
                 }
                 mathutil_mtxA_from_mtxB();
@@ -505,9 +506,9 @@ void bg_met_draw_comet_particles(BgMetComet *em_raw) {
                 shade = (u16)effect_rand15() / 32767.0f;
                 set_comet_particle_color(&params, shade, particle->alpha, size);
                 bg_met_setup_sprite_tev(0, 1);
-                gx_cache_set_blend_mode(1, 4, 1, 0);
+                gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
                 mathutil_mtxA_from_identity();
-                gx_cache_load_tex_obj(obj->textureObjects, 0);
+                gx_cache_load_tex_obj(obj->textureObjects, GX_TEXMAP0);
                 bg_draw_quad(&params);
             }
         }
@@ -762,20 +763,20 @@ void bg_met_draw_motes(BgMetMotes *obj) {
     effect = obj;
     scale = clamped_linear_falloff(effect->camera_speed, 0.049999997f, 0.8f);
 
-    gx_cache_load_tex_obj(effect->texture, 0);
-    gx_cache_set_blend_mode(1, 1, 1, 0);
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_load_tex_obj(effect->texture, GX_TEXMAP0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_color_in(0, 15, 8, 14, 15);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 4, 6, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_KONST, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_ind_stages(0);
@@ -783,14 +784,14 @@ void bg_met_draw_motes(BgMetMotes *obj) {
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(0x2200);
     mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
 
     CUR(0) = 216;
     CUR(1) = 122;
     CUR(2) = 76;
     CUR(3) = 255;
-    gx_cache_set_tev_kcolor(0, cur);
-    GXBegin(0x90, 0, 8);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, cur);
+    GXBegin(GX_TRIANGLES, GX_VTXFMT0, 8);
     F65_DUMMY_QUADS();
 
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
@@ -911,11 +912,11 @@ void bg_met_draw_motes(BgMetMotes *obj) {
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
                         cur = newColor;
-                        gx_cache_set_tev_kcolor(0, cur);
-                        GXBegin(0x90, 0, 8);
+                        gx_cache_set_tev_kcolor(GX_KCOLOR0, cur);
+                        GXBegin(GX_TRIANGLES, GX_VTXFMT0, 8);
                         F65_DUMMY_QUADS();
                     }
-                    GXBegin(0x80, 0, 4);
+                    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                     GXPosition3f32(quad[0].x, quad[0].y, quad[0].z);
                     GXTexCoord2f32(0.0f, 0.0f);
                     GXPosition3f32(quad[1].x, quad[1].y, quad[1].z);
@@ -933,28 +934,28 @@ void bg_met_draw_motes(BgMetMotes *obj) {
 
 void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
     gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 0x3c, 0, 0x7d);
-    gx_cache_set_tev_order(0, 0, 0, 0xff);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 0xc);
-    gx_cache_set_tev_kalpha_sel(0, 0x1c);
-    gx_cache_set_tev_direct(0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
     if (use_texture_color != 0) {
-        gx_cache_set_tev_color_in(0, 0xf, 0xe, 8, 0xf);
+        gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_KONST, GX_CC_TEXC, GX_CC_ZERO);
     } else {
-        gx_cache_set_tev_color_in(0, 0xf, 0xf, 0xf, 0xe);
+        gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_KONST);
     }
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     if (use_texture_alpha != 0) {
-        gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
+        gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
     } else {
-        gx_cache_set_tev_alpha_in(0, 7, 7, 7, 6);
+        gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
     }
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
 }
 

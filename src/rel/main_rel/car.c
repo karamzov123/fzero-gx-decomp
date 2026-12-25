@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_mode.h"
 #include "game/course_id.h"
@@ -6663,7 +6664,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
-    gx_cache_set_projection(projection_mtx, 0);
+    gx_cache_set_projection(projection_mtx, GX_PERSPECTIVE);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
                 (u32)view->scissor_width, (u32)view->scissor_height);
@@ -6680,7 +6681,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
         GXCopyTex(view->image, view->clear);
         GXInvalidateTexAll();
     }
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     frustum_restore();
     mathutil_mtx_copy(saved_mtx_b, av_system_mathutil_data->mtxB);
     GXSetViewport(saved_viewport[0], saved_viewport[1], saved_viewport[2], saved_viewport[3],
@@ -6709,7 +6710,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
-    gx_cache_set_projection(projection_mtx, 0);
+    gx_cache_set_projection(projection_mtx, GX_PERSPECTIVE);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
                 (u32)view->scissor_width, (u32)view->scissor_height);
@@ -6726,7 +6727,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     gx_cache_set_tex_copy_dst(view->texture_width, view->texture_height, view->format, view->mipmap);
     GXCopyTex(view->image, view->clear);
     GXInvalidateTexAll();
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     frustum_restore();
     mathutil_mtx_copy(saved_mtx_b, av_system_mathutil_data->mtxB);
     GXSetViewport(saved_viewport[0], saved_viewport[1], saved_viewport[2], saved_viewport[3], saved_viewport[4], saved_viewport[5]);

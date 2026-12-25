@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/hud_flag.h"
@@ -808,16 +809,16 @@ s32 game_update_replay_quit_confirm(void) {
         return 4;
     }
     if (game_confirm_widget.flags & 1) {
-        if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 0) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 0)) {
+        if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_LEFT)) {
             game_confirm_widget.answer = 0;
-        } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 1) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 1)) {
+        } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
             game_confirm_widget.answer = 1;
         } else {
             cancel = 0;
             confirm = 0;
-            if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 9) || PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 12)) {
+            if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_B) || PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
                 cancel = 1;
-            } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 8)) {
+            } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_A)) {
                 if (game_confirm_widget.answer == 0) {
                     confirm = 1;
                 } else {
@@ -2078,7 +2079,7 @@ s32 game_update_menu_input(void) {
         }
     }
 
-    if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 3) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_UP)) {
         for (i = 13; i != 0; i--) {
             item = (game_menu_cursor + i) % 14;
             if (game_menu_item_mask & (1 << item)) {
@@ -2087,7 +2088,7 @@ s32 game_update_menu_input(void) {
             }
         }
         sound_se_play_always(0xA9011300);
-    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 2) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 2)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_DOWN)) {
         for (i = 1; i < 14; i++) {
             item = (game_menu_cursor + i) % 14;
             if (game_menu_item_mask & (1 << item)) {
@@ -2098,7 +2099,7 @@ s32 game_update_menu_input(void) {
         sound_se_play_always(0xA9011300);
     }
 
-    if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 8) && !(game_menu_disabled_mask & (1 << game_menu_cursor))) {
+    if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_A) && !(game_menu_disabled_mask & (1 << game_menu_cursor))) {
         game_menu_choice = 1 << game_menu_cursor;
         decided = 1;
         if (game_menu_choice == 1) {
@@ -2396,20 +2397,20 @@ static inline s32 game_update_menu_confirm(void) {
     s32 decided;
 
     decided = 0;
-    if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 0) ||
-        PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_LEFT)) {
         if (game_menu_confirm_cursor == 1) {
             sound_se_play_always(0xA9011300);
         }
         game_menu_confirm_cursor = 0;
-    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, 1) ||
-               PAD_BIT(pad_buttons[game_menu_port].repeat.analog, 1)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_port].repeat.buttons, PAD_RIGHT) ||
+               PAD_BIT(pad_buttons[game_menu_port].repeat.analog, PAD_STICK_RIGHT)) {
         if (game_menu_confirm_cursor == 0) {
             sound_se_play_always(0xA9011300);
         }
         game_menu_confirm_cursor = 1;
     }
-    if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_A)) {
         if (game_menu_confirm_cursor == 0) {
             decided = 1;
             game_menu_choice = 1 << game_menu_cursor;
@@ -2418,8 +2419,8 @@ static inline s32 game_update_menu_confirm(void) {
             game_menu_confirm_shown = 0;
             sound_se_play_always(0xA9011000);
         }
-    } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 9) ||
-               PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, 12)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_B) ||
+               PAD_BIT(pad_buttons[game_menu_port].pressed.buttons, PAD_START)) {
         game_menu_confirm_shown = 0;
         sound_se_play_always(0xA9011000);
     }
@@ -4698,7 +4699,7 @@ void game_init(void) {
     scene_models_load_effects();
     game_heap_report(__OSCurrHeap);
     if (game_race_mode == RACE_MODE_GRAND_PRIX) {
-        game_capture_buffer_size = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
+        game_capture_buffer_size = OSRoundUp32B(GXGetTexBufferSize(320, 224, GX_TF_I8, 0, 0));
         game_capture_buffer = alloc_from_heap(__OSCurrHeap, game_capture_buffer_size, "game.c", VERSION_SELECT(6564, 6577, 6517));
         DCInvalidateRange(game_capture_buffer, game_capture_buffer_size);
     }
@@ -4931,14 +4932,14 @@ static inline void game_set_menu_port_from_pad(void)
     s32 i;
     if (game_race_state.player_count != 0) {
         for (i = 0; i < game_race_state.player_count; i++) {
-            if (PAD_BIT(pad_buttons[game_menu_ports[i]].pressed.buttons, 12)) {
+            if (PAD_BIT(pad_buttons[game_menu_ports[i]].pressed.buttons, PAD_START)) {
                 game_menu_port = game_menu_ports[i];
                 break;
             }
         }
     } else {
         for (i = 0; i < 4; i++) {
-            if (PAD_BIT(pad_buttons[i].pressed.buttons, 12)) {
+            if (PAD_BIT(pad_buttons[i].pressed.buttons, PAD_START)) {
                 game_menu_port = i;
                 break;
             }
@@ -4994,13 +4995,13 @@ void game_mode_main(void)
 #if VERSION == VERSION_JPN
     if (car_get_player_count() == 0) {
         old = game_selected_camera;
-        if (PAD_BIT(pad_buttons[1].pressed.buttons, 3)) {
+        if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_UP)) {
             game_selected_camera++;
             if (game_selected_camera > car_get_count()) {
                 game_selected_camera = 1;
             }
         }
-        if (PAD_BIT(pad_buttons[1].pressed.buttons, 2)) {
+        if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_DOWN)) {
             game_selected_camera--;
             if (game_selected_camera == 0) {
                 game_selected_camera = car_get_count();
@@ -5109,7 +5110,7 @@ void game_mode_main(void)
      * the same place. The first bit is retail's. The second test (bit 11 of the pressed buttons, the pair camera_c.c
      * uses for its debug views) is not recoverable: any bit of the pressed word gives the same code, and an empty body
      * alone is deleted by the compiler, so a second one-bit test is what keeps the first alive. */
-    if (PAD_BIT(pad_any_buttons.held.buttons, 10) && PAD_BIT(pad_any_buttons.pressed.buttons, 11)) {
+    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_X) && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_Y)) {
     }
     if (game_next_submode != -1) {
         if (game_next_submode == SMD_GAME_TOP) {
@@ -5809,7 +5810,7 @@ void game_course_view_main(void)
         can_skip = 1;
     }
     if (can_skip) {
-        if (PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, 8) || PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, 12)) {
+        if (PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A) || PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_START)) {
             if (game_submode_timer > 30) {
                 game_submode_timer = 30;
             }
@@ -8097,7 +8098,7 @@ u8 game_get_capture_count(void) {
 
 /* fzgx:begin game_get_capture_aram_addr */
 u32 game_get_capture_aram_addr(void) {
-    return ((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0))) + 0xF20000) + 16384;
+    return ((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, GX_TF_I8, 0, 0))) + 0xF20000) + 16384;
 }
 /* fzgx:end game_get_capture_aram_addr */
 

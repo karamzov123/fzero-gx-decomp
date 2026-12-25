@@ -142,7 +142,7 @@ void gxutil_init(void) {
     gxutil_state.mat_color0 = black;
     gxutil_state.amb_color0 = black;
     gxutil_set_perspective(60.0f, (4.0f / 3.0f), 0.01f, 2000.0f);
-    gxutil_set_fog(4, 0.0f, 0.0f);
+    gxutil_set_fog(GX_FOG_PERSP_EXP, 0.0f, 0.0f);
     gxutil_set_fog_enable(0);
     gxutil_set_mat_color0(white);
     gxutil_set_amb_color0(white);
@@ -518,7 +518,7 @@ wait3:
     blr
 }
 #else
-void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, 0); }
+void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, GX_PNMTX0); }
 #endif
 
 void gxutil_set_mat_color0(GXColor color) {

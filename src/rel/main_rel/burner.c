@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/inline_math.h"
 #include "game/skeleton.h"
@@ -548,29 +549,29 @@ void burner_flame_draw_node(OrdTblNode *node) {
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_tf_vec(&dir, &fwd);
     gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_color_in(0, 15, 14, 12, 15);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_KONST, GX_CC_ONE, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
 #if VERSION != VERSION_JPN
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
 #endif
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
     if (camera_is_view_driving(camera_get_current_view())) {
         if (owner->index == camera_get_current_view_car()) {
-            gx_cache_set_z_mode(1, 7, 0);
+            gx_cache_set_z_mode(1, GX_ALWAYS, 0);
         }
     }
 
@@ -586,7 +587,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         if (test_sphere_in_frustum(&emit->center, sz)) {
             BgSprite p;
             Vec3 c;
-            gx_cache_load_tex_obj(emit->textureObjects, 0);
+            gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
             p.flags = 0;
             p.pos = emit->center;
             p.size = 0.70710677f * sz;
@@ -618,7 +619,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
             z = LC_MTX[11];
             psvec_set(&pos, z, LC_MTX[7], LC_MTX[3]);
             burner_pull_to_camera(z, 1.7f);
-            gx_cache_load_tex_obj(emit->textureObjects, 0);
+            gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
             p.flags = 0;
             p.pos = emit->center;
             p.size = 0.70710677f * sz;
@@ -653,7 +654,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                     Vec3 c;
                     z = pos.z;
                     burner_pull_to_camera(z, 2.0f);
-                    gx_cache_load_tex_obj(emit->textureObjects, 0);
+                    gx_cache_load_tex_obj(emit->textureObjects, GX_TEXMAP0);
                     p.flags = 0;
                     p.pos = emit->center;
                     p.size = 0.70710677f * sz;
@@ -755,7 +756,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                 ang += 0x2345;
                 sz *= 0.95f;
             }
-            gx_cache_load_tex_obj(em->textureObjects, 0);
+            gx_cache_load_tex_obj(em->textureObjects, GX_TEXMAP0);
             mathutil_mtxA_from_mtxB();
             if (n > 0) {
                 bg_draw_sprite_list(n, buf);
@@ -847,7 +848,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                                 sz *= 0.95f;
                             }
                         }
-                        gx_cache_load_tex_obj(em->textureObjects, 0);
+                        gx_cache_load_tex_obj(em->textureObjects, GX_TEXMAP0);
                         mathutil_mtxA_from_mtxB();
                         if (n > 0) {
                             bg_draw_sprite_list(n, sprites);

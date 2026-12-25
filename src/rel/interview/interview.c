@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -92465,7 +92466,7 @@ void interview_menu_main(void) {
 
     if (interview_flags & 0x00200000) {
         if (interview_is_ticket_message_shown()) {
-            s32 pressed = PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, 8);
+            s32 pressed = PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A);
             if (game_prize_message.active != 0 && pressed != 0 &&
                 game_prize_message.timer >= 15 && game_prize_message.timer <= 120) {
                 game_prize_message.timer = 120;
@@ -92482,22 +92483,22 @@ void interview_menu_main(void) {
     debug_text_puts("Push A    :Interview\n");
     debug_text_puts("Push MENU :Title\n\n");
     winner = interview_result->entries;
-    if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 3) ||
-        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_UP) ||
+        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) {
         dir = -1;
-    } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 2) ||
-               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 2)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_DOWN) ||
+               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) {
         dir = 1;
     } else {
         dir = 0;
     }
     /* retail stores a halfword at 0xFC (sth), though symbols.txt typed the slice interview_master_class_new (now interview_robs+0x22) as byte data */
     interview_menu_cursor = (interview_menu_cursor + dir + IV_ROWS) % IV_ROWS;
-    if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 0) ||
-        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_LEFT) ||
+        PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_LEFT)) {
         dir = -1;
-    } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 1) ||
-               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 1)) {
+    } else if (PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_RIGHT) ||
+               PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_RIGHT)) {
         dir = 1;
     } else {
         dir = 0;
@@ -92602,12 +92603,12 @@ void interview_menu_main(void) {
     } else {
         interview_flags &= ~0x00400000;
     }
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (!memcard_get_busy_slots()) {
             mode_next = MD_TITLE;
         }
     }
-    if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
         if (!memcard_get_busy_slots()) {
             interview_flags &= ~0xC;
             /* retail stores one byte at 0x28 (stb), though symbols.txt types interview_exit_delay as 4-byte data */
@@ -92872,13 +92873,13 @@ void interview_update_question_menu(void) {
         }
         interview_question_menu_open = 0;
     }
-    if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 3) ||
-         PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 3)) &&
+    if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_UP) ||
+         PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_UP)) &&
         interview_question_menu_open) {
         dir = -1;
         sound_se_play(0xA91A0500);
-    } else if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, 2) ||
-                PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, 2)) &&
+    } else if ((PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.buttons, PAD_DOWN) ||
+                PAD_BIT(pad_buttons[game_menu_ports[0]].repeat.analog, PAD_STICK_DOWN)) &&
                interview_question_menu_open) {
         dir = 1;
         sound_se_play(0xA91A0500);
@@ -92912,7 +92913,7 @@ void interview_update_question_menu(void) {
             color->b += 0.1 * (80 - color->b);
         }
     }
-    if ((PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, 8)) && !memcard_get_busy_slots() && interview_question_menu_open) {
+    if ((PAD_BIT(pad_buttons[game_menu_ports[0]].pressed.buttons, PAD_A)) && !memcard_get_busy_slots() && interview_question_menu_open) {
         n = interview_get_question(kind, interview_cup, interview_class,
                              interview_question_cursor);
         interview_script_work.question = n - 1;
@@ -93363,7 +93364,7 @@ void tv_logo_disp(void *context) {
 
     base = current_background.work;
 
-    objput_set_z_mode(1, 7, 1);
+    objput_set_z_mode(1, GX_ALWAYS, 1);
     save_perspective();
     set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
 
@@ -93402,7 +93403,7 @@ void tv_logo_disp(void *context) {
     }
 
     restore_perspective();
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
@@ -93909,7 +93910,7 @@ void interview_draw_car(void) {
     objput_set_cull_radius_scale(scale);
     gxutil_load_pos_nrm_mtxA();
     mathutil_mtxA_to_mtx(matrix);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     objput_set_alpha(1.0f);
     if (interview_car != 0) {
         index = interview_car->lod;
@@ -93928,7 +93929,7 @@ void interview_draw_car(void) {
         mathutil_mtxA_from_mtx(matrix);
         EmbProjectionDummyObjPutMain(interview_car_projector);
     }
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 void interview_free_car(void) {
@@ -94480,7 +94481,7 @@ void interview_draw_board_closeup(void) {
         rate = 0.01f / rate;
         ofs.x = -100.0f * rate;
         pos = ofs;
-        objput_set_z_mode(1, 7, 1);
+        objput_set_z_mode(1, GX_ALWAYS, 1);
         save_perspective();
         set_perspective(10.0f, get_aspect_ratio(), 0.001f, 100.0f);
         mathutil_mtxA_from_identity();
@@ -94518,7 +94519,7 @@ void interview_draw_board_closeup(void) {
         first->flags &= ~0x20000;
         first->blend &= ~0x100;
         restore_perspective();
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
         }
     }
 }
@@ -94828,9 +94829,9 @@ void mot_light_calc(void *context) {
     light_load_spec(&interview_light_pos);
     GXInitLightPos(&interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
     GXInitLightDir(&interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
-    GXInitLightSpot(&interview_light_obj, 0.0f, 0);
+    GXInitLightSpot(&interview_light_obj, 0.0f, GX_SP_OFF);
     { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(&interview_light_obj, data); }
-    GXInitLightDistAttn(&interview_light_obj, 0.0f, 0.0f, 0);
+    GXInitLightDistAttn(&interview_light_obj, 0.0f, 0.0f, GX_DA_OFF);
     light_load_obj(&interview_light_obj, 1);
     light_set_mask(1);
 }

@@ -150,15 +150,15 @@ void free_camera_update_by_pad(void) {
         Vec3 view_at;
         f32 dist;
 
-        if (free_camera_control_enabled != 0 && !PAD_BIT(pad_buttons[0].held.buttons, 6)) {
+        if (free_camera_control_enabled != 0 && !PAD_BIT(pad_buttons[0].held.buttons, PAD_L)) {
             offsetA.x = speed * pad_axes[0].held.stickX / 60.0;
-            if (PAD_BIT(pad_buttons[0].held.analog, 9)) {
+            if (PAD_BIT(pad_buttons[0].held.analog, PAD_TRIGGER_R)) {
                 offsetA.y = clamped * pad_axes[0].held.stickY / 60.0;
             } else {
                 offsetA.z = -clamped * pad_axes[0].held.stickY / 60.0;
             }
             offsetB.x = speed * pad_axes[0].held.substickX / 60.0;
-            if (PAD_BIT(pad_buttons[0].held.analog, 9)) {
+            if (PAD_BIT(pad_buttons[0].held.analog, PAD_TRIGGER_R)) {
                 offsetB.y = clamped * pad_axes[0].held.substickY / 60.0;
             } else {
                 offsetB.z = -clamped * pad_axes[0].held.substickY / 60.0;
@@ -186,11 +186,11 @@ void free_camera_update_by_pad(void) {
         }
     }
     free_camera_interest_dist = mathutil_sqrt(mathutil_vec_distance_sq(&free_camera.pos, &free_camera.at));
-    if (PAD_BIT(pad_buttons[0].held.analog, 9) && free_camera_control_enabled != 0) {
-        free_camera.roll += PAD_BIT(pad_buttons[0].held.buttons, 0) ? 0x800 : PAD_BIT(pad_buttons[0].held.buttons, 1) ? -0x800 : 0;
-        free_camera.pers += PAD_BIT(pad_buttons[0].held.buttons, 2) ? 1 : PAD_BIT(pad_buttons[0].held.buttons, 3) ? -1 : 0;
+    if (PAD_BIT(pad_buttons[0].held.analog, PAD_TRIGGER_R) && free_camera_control_enabled != 0) {
+        free_camera.roll += PAD_BIT(pad_buttons[0].held.buttons, PAD_LEFT) ? 0x800 : PAD_BIT(pad_buttons[0].held.buttons, PAD_RIGHT) ? -0x800 : 0;
+        free_camera.pers += PAD_BIT(pad_buttons[0].held.buttons, PAD_DOWN) ? 1 : PAD_BIT(pad_buttons[0].held.buttons, PAD_UP) ? -1 : 0;
         free_camera.pers = CLAMP_LOW_FIRST(free_camera.pers, 0.1, 90000.0);
-        if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
             free_camera.roll = 0;
             free_camera.pers = 55.0f;
         }

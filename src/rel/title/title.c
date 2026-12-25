@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -268,16 +269,16 @@ void title_logo_fire_callback(const FontDrawPacket *packet, FontVertex *vertices
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_tev_stages(3);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_swap_mode_table(0, 0, 1, 2, 3);
-    gx_cache_set_tev_swap_mode_table(1, 0, 0, 0, 2);
-    gx_cache_set_tev_direct(1);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_swap_mode(1, 0, 1);
-    gx_cache_set_tev_order(1, 0, 0, 4);
-    gx_cache_set_tev_color_in(1, 8, 9, 8, 15);
-    gx_cache_set_tev_color_op(1, 8, 0, 0, 1, 3);
-    gx_cache_set_tev_alpha_in(1, 7, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP1, GX_CH_RED, GX_CH_RED, GX_CH_RED, GX_CH_BLUE);
+    gx_cache_set_tev_direct(GX_TEVSTAGE1);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP1);
+    gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_TEXC, GX_CC_TEXA, GX_CC_TEXC, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_COMP_R8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG2);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     next = (title_fire_buffer_index ^ 1) * 256;
 
     /* the bottom rows: one hot texel in eight, the others cool down */
@@ -314,23 +315,23 @@ void title_logo_fire_callback(const FontDrawPacket *packet, FontVertex *vertices
     }
 
     DCFlushRange(title_fire_texels + next, 256);
-    GXInitTexObj(tex_obj, title_fire_texels + next, 16, 16, 1, 2, 2, 0);
-    gx_cache_load_tex_obj(tex_obj, 1);
+    GXInitTexObj(tex_obj, title_fire_texels + next, 16, 16, GX_TF_I8, GX_MIRROR, GX_MIRROR, 0);
+    gx_cache_load_tex_obj(tex_obj, GX_TEXMAP1);
     title_fire_buffer_index ^= 1;
     mathutil_mtxA_push();
     mathutil_mtxA_from_translate_xyz(0.0f, 0.4f, 0.0f);
     mathutil_mtxA_scale_xyz(3.5f, 0.67f, 1.0f);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 1);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 64, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX2x4);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX0, GX_MTX3x4);
     mathutil_mtxA_pop();
-    gx_cache_set_tev_swap_mode(2, 0, 0);
-    gx_cache_set_tex_coord_gen2(1, 1, 4, 30, 0, 125);
-    gx_cache_set_tev_direct(2);
-    gx_cache_set_tev_order(2, 1, 1, 4);
-    gx_cache_set_tev_color_in(2, 15, 8, 6, 0);
-    gx_cache_set_tev_color_op(2, 1, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(2, 7, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(2, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_direct(GX_TEVSTAGE2);
+    gx_cache_set_tev_order(GX_TEVSTAGE2, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C2, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
 }
 
 /* The fire logo: the burning pass, then the plain logo over it. */

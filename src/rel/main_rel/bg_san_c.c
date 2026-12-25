@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "dol/av.h"
@@ -291,18 +292,18 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
     tex = effect_models->entries[EFFECT_MODEL_56].model->textureObjects;
 
     mathutil_mtxA_from_mtxB();
-    gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, 0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(tex, 0);
+    gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_load_tex_obj(tex, GX_TEXMAP0);
     GXInitTexObj(tex, (void *)(uintptr_t)GXGetTexObjData(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
-                 GXGetTexObjFmt(tex), 0, 1, 0);
+                 GXGetTexObjFmt(tex), GX_CLAMP, GX_REPEAT, 0);
     gxutil_set_vtx_desc_direct(0x2A00);
-    gx_cache_set_chan_ctrl(4, 0, 1, 1, 0, 2, 2);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 4);
-    gx_cache_set_tev_op(0, 0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_MODULATE);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
     gx_cache_set_num_chans(1);
@@ -402,7 +403,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
         trail = &self->ribbon;
         source = self->ship;
         if (self->age >= 128) {
-            GXBegin(152, 0, 30);
+            GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 30);
             {
             Vec3 upper_to_view, upper_segment;
             s32 upper_index = (trail->head + 1) % 128;
@@ -441,7 +442,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 }
             }
             }
-            GXBegin(152, 0, 30);
+            GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 30);
             {
             Vec3 lower_to_view, lower_segment;
             s32 lower_index = (trail->head + 1) % 128;

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -1943,7 +1944,7 @@ void ghost_disp_race(void) {
             mathutil_vec_normalize_len(&cam);
             psvec_scale(&cam, 0.05f, &cam);
             psvec_add(&pos, &cam, &cam);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&cam);
             mathutil_mtxA_mult_right(mtx.m);
@@ -1968,7 +1969,7 @@ void ghost_disp_race(void) {
             }
             d = 1.0f;
             objput_set_mul_color(d, d, d, d);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             {
                 f32 dist = mathutil_vec_distance_sq(&cam, &pos);
@@ -2027,7 +2028,7 @@ void ghost_disp_race(void) {
             av_material_reset_blend_override();
             d = 1.0f;
             objput_set_mul_color(d, d, d, d);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
         }
     }
 
@@ -2181,7 +2182,7 @@ void ghost_draw_cars(void) {
             mathutil_vec_normalize_len(&cam);
             psvec_scale(&cam, 0.05f, &cam);
             psvec_add(&pos, &cam, &cam);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&cam);
             mathutil_mtxA_mult_right(mtx.m);
@@ -2206,7 +2207,7 @@ void ghost_draw_cars(void) {
             }
             d = 0.0f;
             objput_set_mul_color(d, d, d, d);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             {
                 f32 dist = mathutil_vec_distance_sq(&cam, &pos);
@@ -2246,7 +2247,7 @@ void ghost_draw_cars(void) {
             av_material_reset_blend_override();
             d = 1.0f;
             objput_set_mul_color(d, d, d, d);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
         }
     }
 }

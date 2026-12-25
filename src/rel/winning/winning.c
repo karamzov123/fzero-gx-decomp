@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
@@ -441,18 +442,18 @@ void winning_menu_main(void) {
         return;
     }
     entry = winning_result;
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
         dir = -1;
-    } else if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) {
+    } else if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
         dir = 1;
     } else {
         dir = 0;
     }
     winning_debug_menu_cursor = (winning_debug_menu_cursor + dir + 9) % 9;
 
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
         dir = -1;
-    } else if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) {
+    } else if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
         dir = 1;
     } else {
         dir = 0;
@@ -1889,9 +1890,9 @@ void winning_debug_control(void) {
 
     camera = free_camera_get();
 
-    if (PAD_BIT(pad_any_buttons.repeat.buttons, 3)) {
+    if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP)) {
         dir = -1;
-    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2)) {
+    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN)) {
         dir = 1;
     } else {
         dir = 0;
@@ -1900,10 +1901,10 @@ void winning_debug_control(void) {
     winning_debug_cursor = (winning_debug_cursor + dir + (winning_winner_count + 3)) % (winning_winner_count + 3);
     winning_debug_entry_index = CLAMP_LOW_FIRST(winning_debug_cursor, 0, winning_winner_count - 1);
 
-    if (!PAD_BIT(pad_any_buttons.held.buttons, 11)) {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+    if (!PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
             dir = -1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
             dir = 1;
         } else {
             dir = 0;
@@ -2605,9 +2606,9 @@ void mot_light_calc(void *context) {
     light_load_spec(&winning_light_pos);
     GXInitLightPos(&winning_light_obj, winning_light_pos.x, winning_light_pos.y, winning_light_pos.z);
     GXInitLightDir(&winning_light_obj, winning_light_pos.x, winning_light_pos.y, winning_light_pos.z);
-    GXInitLightSpot(&winning_light_obj, 0.0f, 0);
+    GXInitLightSpot(&winning_light_obj, 0.0f, GX_SP_OFF);
     GXInitLightColor(&winning_light_obj, color);
-    GXInitLightDistAttn(&winning_light_obj, 0.0f, 0.0f, 0);
+    GXInitLightDistAttn(&winning_light_obj, 0.0f, 0.0f, GX_DA_OFF);
     light_load_obj(&winning_light_obj, 1);
     light_set_mask(1);
 }

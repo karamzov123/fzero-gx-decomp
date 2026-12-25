@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/thp.h"
 #include "dolphin/gx/GXInternal.h"
@@ -651,7 +652,7 @@ void JpegDecDecodeRGBA8(JpegCtx *handle, u8 *dst, u8 alpha) {
     jpeg_dec_profile_records[2].t3_start = PPCMfpmc1();
     PPCMtmmcr0(0x8B);
     PPCMtmmcr1(0x78400000);
-    DCStoreRange(dst, GXGetTexBufferSize(dec->width, dec->height, 6, 0, 0));
+    DCStoreRange(dst, GXGetTexBufferSize(dec->width, dec->height, GX_TF_RGBA8, 0, 0));
     PPCMtmmcr1(0);
     PPCMtmmcr0(0);
     jpeg_dec_profile_records[2].count++;

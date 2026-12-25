@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/spline_api.h"
@@ -363,24 +364,24 @@ void record_draw(void) {
 
     if (memcard_get_busy_slots() != 0 || record_is_dialog_open != 0) {
         sprite_draw_buffer();
-        gx_cache_set_z_mode(0, 7, 0);
+        gx_cache_set_z_mode(0, GX_ALWAYS, 0);
         gx_cache_set_num_chans(1);
         gx_cache_set_num_tex_gens(0);
         gx_cache_set_num_tev_stages(1);
-        gx_cache_set_tev_direct(0);
-        gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-        gx_cache_set_tev_swap_mode(0, 0, 0);
-        gx_cache_set_tev_order(0, 255, 255, 4);
-        gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
-        gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
-        gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-        gx_cache_set_blend_mode(1, 4, 5, 0);
-        gx_cache_set_cull_mode(2);
+        gx_cache_set_tev_direct(GX_TEVSTAGE0);
+        gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+        gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+        gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
+        gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+        gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+        gx_cache_set_cull_mode(GX_CULL_BACK);
         gxutil_set_vtx_desc_direct(512);
         color = (GXColor){0x00, 0x00, 0x00, 0xA0};
-        GXSetTevColor(1, color);
-        GXBegin(128, 7, 4);
+        GXSetTevColor(GX_TEVREG0, color);
+        GXBegin(GX_QUADS, GX_VTXFMT7, 4);
         GXPosition3f32(0.0f, 0.0f, -1.0f);
         GXPosition3f32(640.0f, 0.0f, -1.0f);
         GXPosition3f32(640.0f, 480.0f, -1.0f);

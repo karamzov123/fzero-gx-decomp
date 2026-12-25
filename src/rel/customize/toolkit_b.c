@@ -1348,7 +1348,7 @@ s32 customize_parts_select_view_callback(void *context) {
             saved = 0;
             blink = customize_garage_anim_counter / 10.0f;
             /* PAD_BIT (game/pad.h) stands in here only: plain shifts leave 20 diff lines in this function */
-            show_all = (PAD_BIT(pad_buttons[controller].held.buttons, 10) && customize_parts_cust_dialog_active == 0) ? 1 : 0;
+            show_all = (PAD_BIT(pad_buttons[controller].held.buttons, PAD_X) && customize_parts_cust_dialog_active == 0) ? 1 : 0;
             cockpit = NULL;
             booster = NULL;
             if ((customize_garage[index].flags & 0x80000000) | (customize_garage[index].flags & 0x40000000)) {

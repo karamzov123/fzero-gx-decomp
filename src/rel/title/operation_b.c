@@ -140,9 +140,9 @@ void title_ranking_screen_update(void) {
         font_draw_frame((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     }
     result_ranking_update(&title_ranking_course, 0);
-    if (PAD_BIT(pad_buttons[1].pressed.buttons, 3) || PAD_BIT(pad_buttons[1].pressed.buttons, 2) || PAD_BIT(pad_buttons[1].pressed.buttons, 0)
-        || PAD_BIT(pad_buttons[1].pressed.buttons, 1) || PAD_BIT(pad_buttons[0].pressed.buttons, 11) || PAD_BIT(pad_buttons[0].pressed.buttons, 9)
-        || PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_LEFT)
+        || PAD_BIT(pad_buttons[1].pressed.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Y) || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)
+        || PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
         if (0 == title_ranking_was_operated) {
             title_ranking_frames_left += 1800.0;
             title_ranking_was_operated = 1;

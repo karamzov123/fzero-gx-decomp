@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/course_id.h"
 #include "game/float_constants.h"
@@ -3173,22 +3174,22 @@ void phys_test_edit_params(PhysObj *obj, s16 count) {
     if (count == 0) {
         return;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[1].repeat.buttons, 3)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[1].repeat.buttons, PAD_UP)) {
         phys_test_param_cursor -= 1;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[1].repeat.buttons, 2)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[1].repeat.buttons, PAD_DOWN)) {
         phys_test_param_cursor += 1;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[1].repeat.buttons, 0)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[1].repeat.buttons, PAD_LEFT)) {
         f = -0.1f;
     }
-    if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[1].repeat.buttons, 1)) {
+    if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[1].repeat.buttons, PAD_RIGHT)) {
         f = 0.1f;
     }
-    if (PAD_BIT(pad_buttons[0].held.buttons, 8) || PAD_BIT(pad_buttons[1].held.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[0].held.buttons, PAD_A) || PAD_BIT(pad_buttons[1].held.buttons, PAD_A)) {
         f *= 10.0f;
     }
-    if (PAD_BIT(pad_buttons[0].held.buttons, 9) || PAD_BIT(pad_buttons[1].held.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[0].held.buttons, PAD_B) || PAD_BIT(pad_buttons[1].held.buttons, PAD_B)) {
         f = f / 10.0f;
     }
     v = phys_test_param_cursor;
@@ -3305,35 +3306,35 @@ void phys_test_init(void) {
     s16 i;
 
     type = 2;
-    if (PAD_BIT(pad_buttons[0].held.analog, 7)) {
+    if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_UP)) {
         type = 0;
     }
-    if (PAD_BIT(pad_buttons[0].held.analog, 5)) {
+    if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_RIGHT)) {
         type = 1;
     }
-    if (PAD_BIT(pad_buttons[0].held.analog, 4)) {
+    if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_LEFT)) {
         type = 2;
     }
-    if (PAD_BIT(pad_buttons[0].held.analog, 6)) {
+    if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_DOWN)) {
         type = 4;
     }
-    if (PAD_BIT(pad_buttons[0].held.buttons, 11)) {
+    if (PAD_BIT(pad_buttons[0].held.buttons, PAD_Y)) {
         type = 3;
-        if (PAD_BIT(pad_buttons[0].held.analog, 7)) {
+        if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_UP)) {
             type = 5;
         }
-        if (PAD_BIT(pad_buttons[0].held.analog, 4)) {
+        if (PAD_BIT(pad_buttons[0].held.analog, PAD_CSTICK_LEFT)) {
             type = 3;
         }
     }
     phys_test_obj_count = 5;
-    if (PAD_BIT(pad_buttons[1].held.analog, 7)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP)) {
         phys_test_obj_count = 100;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 6)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN)) {
         phys_test_obj_count = 1;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 4) || PAD_BIT(pad_buttons[1].held.analog, 5)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT) || PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT)) {
         phys_test_obj_count = 25;
     }
     phys_test_floor_angle = 0;
@@ -3421,7 +3422,7 @@ void phys_test_calc(void) {
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_from_mtx(mtx);
     mathutil_mtxA_tf_vec(&up, &phys_test_floor_normal);
-    if (PAD_BIT(pad_buttons[1].held.buttons, 4)) {
+    if (PAD_BIT(pad_buttons[1].held.buttons, PAD_Z)) {
         phys_test_floor_angle = 0;
     }
     for (group = 0; group < 6; group++) {
@@ -3429,17 +3430,17 @@ void phys_test_calc(void) {
     }
     {
         Vec3 offset = {50.0f, 0.0f, 0.0f};
-        if (PAD_BIT(pad_buttons[1].held.analog, 7)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_UP)) {
             phys_test_cannon_angle_z += 0xB6;
         }
-        if (PAD_BIT(pad_buttons[1].held.analog, 6)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_DOWN)) {
             phys_test_cannon_angle_z -= 0xB6;
         }
         phys_test_cannon_angle_z %= 0x10000;
-        if (PAD_BIT(pad_buttons[1].held.analog, 5)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_RIGHT)) {
             phys_test_cannon_angle_y -= 0xB6;
         }
-        if (PAD_BIT(pad_buttons[1].held.analog, 4)) {
+        if (PAD_BIT(pad_buttons[1].held.analog, PAD_CSTICK_LEFT)) {
             phys_test_cannon_angle_y += 0xB6;
         }
         phys_test_cannon_angle_y %= 0x10000;
@@ -3448,16 +3449,16 @@ void phys_test_calc(void) {
         mathutil_mtxA_rotate_z(phys_test_cannon_angle_z);
         mathutil_mtxA_tf_point(&offset, &phys_test_cannon_pos);
     }
-    if (PAD_BIT(pad_buttons[1].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_A)) {
         phys_test_cannon_state = 1;
     }
-    if (PAD_BIT(pad_buttons[1].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[1].pressed.buttons, PAD_B)) {
         phys_test_cannon_state = 0;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 9)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_R)) {
         phys_test_launch_speed += 0.1f;
     }
-    if (PAD_BIT(pad_buttons[1].held.analog, 8)) {
+    if (PAD_BIT(pad_buttons[1].held.analog, PAD_TRIGGER_L)) {
         phys_test_launch_speed -= 0.1f;
     }
     for (group = 0; group < 6; group++) {
@@ -3514,16 +3515,16 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     s16 i;
     Mtx work;
 
-    gx_cache_set_tev_order(call->tev.stage, call->tev.coord, call->tev.map, 4);
-    gx_cache_set_tev_op(call->tev.stage, 1);
-    gx_cache_set_tex_coord_gen2(call->tev.coord, 0, 0, call->tev.texMtx, 0, 0x7d);
+    gx_cache_set_tev_order(call->tev.stage, call->tev.coord, call->tev.map, GX_COLOR0A0);
+    gx_cache_set_tev_op(call->tev.stage, GX_DECAL);
+    gx_cache_set_tex_coord_gen2(call->tev.coord, GX_TG_MTX3x4, GX_TG_POS, call->tev.texMtx, 0, GX_PTIDENTITY);
     gx_cache_load_tex_obj(&phys_shadow.block.tex_obj, call->tev.map);
     for (i = 0; i < phys_shadow.block.count; i++) {
         C_MTXLightFrustum(work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
                     phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
                     phys_shadow.block.light_scale_s, phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
         mathutil_mtx_mult(work, phys_shadow.block.mtx[i], work);
-        GXLoadTexMtxImm(work, call->tev.texMtx, 0);
+        GXLoadTexMtxImm(work, call->tev.texMtx, GX_MTX3x4);
     }
 
     call->tev.stage++;
@@ -3587,8 +3588,8 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     car = fetched_body;
     entry = phys_find_placed_object("BIGROCK01");
     model = entry->models->lods->model;
-    gx_cache_load_tex_obj(model->textureObjects, 0);
-    gx_cache_load_tex_obj(model->textureObjects, 1);
+    gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
+    gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP1);
     origin = (Vec3){0.0f, 0.0f, 0.0f};
     mathutil_mtxA_from_translate(&origin);
     mathutil_mtxA_to_mtx(matrix.m);
@@ -3616,7 +3617,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     }
     f = 1.0f;
     objput_set_mul_color(f, f, f, f);
-    gx_cache_set_z_mode(1, 1, 0);
+    gx_cache_set_z_mode(1, GX_LESS, 0);
     for (i = 0; i < 6; i++) {
         for (k = 0; k < phys_get_obj_count(i); k++) {
             visible = 0;
@@ -3700,18 +3701,18 @@ s32 phys_shadow_volumes_view_callback(void *context) {
                 continue;
             if (obj->id == 115 && phys_objs_overlap_xz(obj, &phys_rock_objs[116]))
                 continue;
-            gx_cache_set_z_mode(1, 1, 0);
-            gx_cache_set_blend_mode(2, 1, 0, 10);
-            gx_cache_set_cull_mode(1);
+            gx_cache_set_z_mode(1, GX_LESS, 0);
+            gx_cache_set_blend_mode(GX_BM_LOGIC, GX_BL_ONE, GX_BL_ZERO, GX_LO_INV);
+            gx_cache_set_cull_mode(GX_CULL_FRONT);
             GXDrawCylinder(edges);
-            gx_cache_set_blend_mode(2, 1, 0, 10);
-            gx_cache_set_cull_mode(2);
+            gx_cache_set_blend_mode(GX_BM_LOGIC, GX_BL_ONE, GX_BL_ZERO, GX_LO_INV);
+            gx_cache_set_cull_mode(GX_CULL_BACK);
             GXDrawCylinder(edges);
         }
     }
-    gx_cache_set_cull_mode(2);
-    gx_cache_set_blend_mode(0, 1, 0, 10);
-    gx_cache_set_z_mode(1, 1, 1);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
+    gx_cache_set_blend_mode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_INV);
+    gx_cache_set_z_mode(1, GX_LESS, 1);
     return 0;
 }
 

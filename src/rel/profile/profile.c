@@ -4197,10 +4197,10 @@ s16 profile_update_menu(void) {
 
     idx = profile_state.port;
     v = 0;
-    if (PAD_BIT(pad_buttons[idx].repeat.buttons, 0) || PAD_BIT(pad_buttons[idx].repeat.analog, 0)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_STICK_LEFT)) {
         v = -1;
     }
-    if (PAD_BIT(pad_buttons[idx].repeat.buttons, 1) || PAD_BIT(pad_buttons[idx].repeat.analog, 1)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_STICK_RIGHT)) {
         v++;
     }
     if (v != 0) {
@@ -4232,11 +4232,11 @@ s16 profile_update_menu(void) {
         } while (game_progress_is_car_owned(profile_pilot_list[found]) == 0);
         profile_state.car = profile_pilot_list[found];
     }
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
         sound_se_play(0xA9010200);
         return -1;
     }
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 8)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_A)) {
         sound_se_play(0xA9010100);
         return 1;
     }
@@ -4567,22 +4567,22 @@ s16 profile_update_driver(void) {
 
     idx = profile_state.port;
     dir = 0;
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
         sound_se_play(0xA9010200);
         return -1;
     }
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 10)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_X)) {
         sound_se_play(0xA9010100);
         return 1;
     }
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 11) && game_progress_is_ending_movie_unlocked(profile_state.car) == 1) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_Y) && game_progress_is_ending_movie_unlocked(profile_state.car) == 1) {
         sound_se_play(0xA9010100);
         return 2;
     }
-    if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)) {
         dir = 1;
     }
-    if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_R)) {
         dir--;
     }
     sel = profile_state.color + dir;
@@ -4594,10 +4594,10 @@ s16 profile_update_driver(void) {
     prev = profile_state.bio_scroll_line;
     if (max > 0) {
         dir = 0;
-        if (PAD_BIT(pad_buttons[idx].repeat.buttons, 2) || PAD_BIT(pad_buttons[idx].repeat.analog, 2)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_STICK_DOWN)) {
             dir = 1;
         }
-        if (PAD_BIT(pad_buttons[idx].repeat.buttons, 3) || PAD_BIT(pad_buttons[idx].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[idx].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_STICK_UP)) {
             dir--;
         }
         sel = profile_state.bio_scroll_line + dir;
@@ -4719,21 +4719,21 @@ s16 profile_update_machine(void) {
     profile_state.rot_y = wrapIndex(profile_state.rot_y + pad_axes[idx].held.stickX / 20, 0x168);
     profile_state.rot_x = wrapIndex(profile_state.rot_x + pad_axes[idx].held.stickY / 20, 0x168);
     profile_state.eye.z = clampf(profile_state.eye.z + pad_axis_values[idx].substickY / 2.0f, -30.0f, -6.0f);
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 4)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_Z)) {
         sound_se_play(0xA9010000);
         profile_state.panels_hidden = profile_state.panels_hidden != 1;
     }
-    if (PAD_BIT(pad_buttons[idx].repeat.analog, 8)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)) {
         dir = 1;
     }
-    if (PAD_BIT(pad_buttons[idx].repeat.analog, 9)) {
+    if (PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_R)) {
         dir--;
     }
     if (dir != 0) {
         profile_state.color = wrapIndex(profile_state.color + dir, 3);
         sound_se_play(0xA9010000);
     }
-    if (PAD_BIT(pad_buttons[idx].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[idx].pressed.buttons, PAD_B)) {
         sound_se_play(0xA9010000 + 0x200);
         return -1;
     }
@@ -4777,7 +4777,7 @@ void profile_movie_exit(void) {
 }
 
 s16 profile_update_movie(void) {
-    if (PAD_BIT(pad_buttons[profile_state.port].pressed.buttons, 9)) {
+    if (PAD_BIT(pad_buttons[profile_state.port].pressed.buttons, PAD_B)) {
         return -1;
     }
     return 0;

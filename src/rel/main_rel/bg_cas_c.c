@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/flag_bit.h"
 #include "dol/av.h"
@@ -69,10 +70,10 @@ void emb_projection_init(EmbProjection *projectors, int count) {
 
     emb_projection_near = 2.0f;
     emb_projection_far = 8.0f;
-    size = GXGetTexBufferSize(0x10, 0x10, 1, 0, 0);
+    size = GXGetTexBufferSize(0x10, 0x10, GX_TF_I8, 0, 0);
     mem_util_set(emb_projection_depth_ramp, 0, size);
     mem_util_set(emb_projection_facing_mask, 0, 0x20);
-    emb_projection_depth_map_size = GXGetTexBufferSize(0x80, 0x80, 1, 0, 0);
+    emb_projection_depth_map_size = GXGetTexBufferSize(0x80, 0x80, GX_TF_I8, 0, 0);
     emb_projection_clear_work(projectors, count);
     emb_projection_cleared_u32 = 0;
     emb_projection_init_textures();
@@ -107,8 +108,8 @@ void emb_projection_init_textures(void) {
     mem_util_copy(emb_projection_facing_mask + 0x18, emb_projection_facing_mask, 8);
     DCFlushRange(emb_projection_facing_mask, 0x20);
 
-    GXInitTexObj(&emb_projection_facing_mask_tex, emb_projection_facing_mask, 8, 4, 1, 0, 0, 0);
-    GXInitTexObjLOD(&emb_projection_facing_mask_tex, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&emb_projection_facing_mask_tex, emb_projection_facing_mask, 8, 4, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&emb_projection_facing_mask_tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
 }
 
 void emb_projection_init_depth_ramp(void) {
@@ -117,7 +118,7 @@ void emb_projection_init_depth_ramp(void) {
     u32 size;
     u32 i;
 
-    size = GXGetTexBufferSize(0x10, 0x10, 1, 0, 0);
+    size = GXGetTexBufferSize(0x10, 0x10, GX_TF_I8, 0, 0);
     tex = &emb_projection_depth_ramp_tex;
     buf = emb_projection_depth_ramp;
 
@@ -130,8 +131,8 @@ void emb_projection_init_depth_ramp(void) {
         }
     }
 
-    GXInitTexObj(tex, buf, 0x10, 0x10, 1, 0, 1, 0);
-    GXInitTexObjLOD(tex, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(tex, buf, 0x10, 0x10, GX_TF_I8, GX_CLAMP, GX_REPEAT, 0);
+    GXInitTexObjLOD(tex, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     DCFlushRange(buf, size);
 }
 
@@ -168,11 +169,11 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     mathutil_mtx_mult(light_mtx.m, view->view_mtx.m, view->proj_tex_mtx.m);
     mathutil_mtx_mult(depth_mtx.m, view->view_mtx.m, view->depth_mtx.m);
     C_MTXFrustum(frustum_mtx, view->size_y, -view->size_y, -view->size_x, view->size_x, emb_projection_near, emb_projection_far);
-    gx_cache_set_projection(frustum_mtx, 0);
+    gx_cache_set_projection(frustum_mtx, GX_PERSPECTIVE);
     GXSetViewport(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
     gx_cache_set_scissor(0, 0, 128, 128);
     gx_cache_set_tex_copy_src(0, 0, 128, 128);
-    gx_cache_set_tex_copy_dst(128, 128, 17, 0);
+    gx_cache_set_tex_copy_dst(128, 128, GX_TF_Z8, 0);
     {
         GXColor black = {0, 0, 0, 0};
         clear_color = black;
@@ -184,8 +185,8 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     projector->render(projector, view);
     DCInvalidateRange(view->depth_map, emb_projection_depth_map_size);
     GXCopyTex(view->depth_map, 1);
-    GXInitTexObj(view, view->depth_map, 128, 128, 1, 0, 0, 0);
-    GXInitTexObjLOD(view, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(view, view->depth_map, 128, 128, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(view, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     GXInvalidateTexAll();
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     gx_cache_set_scissor(scissor_x, scissor_y, scissor_width, scissor_height);
@@ -198,21 +199,21 @@ void emb_projection_setup_tev(void) {
     u16 j;
     s32 i;
 
-    gx_cache_set_tev_kcolor(0, color);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
 
     for (i = 0; (u16)i < 4; i++) {
         j = i;
-        gx_cache_set_tev_kcolor_sel(j, 12);
-        gx_cache_set_tev_kalpha_sel(j, 28);
+        gx_cache_set_tev_kcolor_sel(j, GX_TEV_KCSEL_K0);
+        gx_cache_set_tev_kalpha_sel(j, GX_TEV_KASEL_K0_A);
     }
 
-    gx_cache_load_tex_obj(&emb_projection_depth_ramp_tex, 0);
-    gx_cache_load_tex_obj(&emb_projection_current_view[0]->depth_tex, 1);
-    gx_cache_load_tex_obj(&emb_projection_current_view[0]->emblem_tex, 2);
-    gx_cache_load_tex_obj(&emb_projection_facing_mask_tex, 3);
+    gx_cache_load_tex_obj(&emb_projection_depth_ramp_tex, GX_TEXMAP0);
+    gx_cache_load_tex_obj(&emb_projection_current_view[0]->depth_tex, GX_TEXMAP1);
+    gx_cache_load_tex_obj(&emb_projection_current_view[0]->emblem_tex, GX_TEXMAP2);
+    gx_cache_load_tex_obj(&emb_projection_facing_mask_tex, GX_TEXMAP3);
 
-    GXLoadTexMtxImm(&emb_projection_current_view[0]->depth_mtx, 30, 0);
-    GXLoadTexMtxImm(&emb_projection_current_view[0]->proj_tex_mtx, 33, 0);
+    GXLoadTexMtxImm(&emb_projection_current_view[0]->depth_mtx, GX_TEXMTX0, GX_MTX3x4);
+    GXLoadTexMtxImm(&emb_projection_current_view[0]->proj_tex_mtx, GX_TEXMTX1, GX_MTX3x4);
 
     mathutil_mtxA_push();
     {
@@ -225,7 +226,7 @@ void emb_projection_setup_tev(void) {
         mathutilData->mtxA[2][3] = trans.z;
     }
 
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x24, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX2, GX_MTX3x4);
     mathutil_mtxA_from_identity();
 
     av_system_mathutil_data->mtxA[0][0] = 0.0f;
@@ -242,44 +243,44 @@ void emb_projection_setup_tev(void) {
     av_system_mathutil_data->mtxA[2][2] = 0.0f;
     av_system_mathutil_data->mtxA[2][3] = 1.0f;
 
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x46, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX2, GX_MTX3x4);
     mathutil_mtxA_pop();
 
     gx_cache_set_num_tex_gens(4);
-    gx_cache_set_tex_coord_gen2(0, 0, 0, 30, 0, 125);
-    gx_cache_set_tex_coord_gen2(1, 0, 0, 33, 0, 125);
-    gx_cache_set_tex_coord_gen2(2, 0, 0, 33, 0, 125);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTIDENTITY);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX1, 0, GX_PTIDENTITY);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD2, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX1, 0, GX_PTIDENTITY);
     gx_cache_set_num_tev_stages(4);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_order(0, 0, 0, 0xFF);
-    gx_cache_set_tev_color_in(0, 0xF, 0xF, 0xF, 0xF);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 4);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_direct(1);
-    gx_cache_set_tev_swap_mode(1, 0, 0);
-    gx_cache_set_tev_order(1, 1, 1, 0xFF);
-    gx_cache_set_tev_color_in(1, 0xF, 0xF, 0xF, 0xF);
-    gx_cache_set_tev_color_op(1, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(1, 4, 0, 6, 7);
-    gx_cache_set_tev_alpha_op(1, 14, 0, 0, 0, 0);
-    gx_cache_set_tev_direct(2);
-    gx_cache_set_tev_swap_mode(2, 0, 0);
-    gx_cache_set_tev_order(2, 2, 2, 4);
-    gx_cache_set_tev_color_in(2, 0xF, 0xF, 0xF, 8);
-    gx_cache_set_tev_color_op(2, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(2, 7, 0, 4, 7);
-    gx_cache_set_tev_alpha_op(2, 0, 0, 1, 1, 0);
-    gx_cache_set_tev_direct(3);
-    gx_cache_set_tev_swap_mode(3, 0, 0);
-    gx_cache_set_tex_coord_gen2(3, 0, 1, 36, 1, 70);
-    gx_cache_set_tev_order(3, 3, 3, 4);
-    gx_cache_set_tev_color_in(3, 0xF, 0xF, 0xF, 0);
-    gx_cache_set_tev_color_op(3, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(3, 7, 4, 0, 7);
-    gx_cache_set_tev_alpha_op(3, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_direct(GX_TEVSTAGE1);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE1, GX_CA_TEXA, GX_CA_APREV, GX_CA_KONST, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE1, GX_TEV_COMP_RGB8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
+    gx_cache_set_tev_direct(GX_TEVSTAGE2);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE2, GX_TEXCOORD2, GX_TEXMAP2, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_APREV, GX_CA_TEXA, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_2, 1, GX_TEVPREV);
+    gx_cache_set_tev_direct(GX_TEVSTAGE3);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE3, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD3, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX2, 1, GX_PTTEXMTX2);
+    gx_cache_set_tev_order(GX_TEVSTAGE3, GX_TEXCOORD3, GX_TEXMAP3, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE3, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE3, GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE3, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
 }
 
 s32 emb_projection_draw_callback(AvDrawCall *call) {
@@ -367,13 +368,13 @@ allowed:
 
         emb_projection_set_white(&white);
         gx_cache_set_num_chans(1);
-        gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
+        gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
         c = white;
     }
-    GXSetTevColor(0, c);
-    gx_cache_set_z_mode(1, 7, 0);
+    GXSetTevColor(GX_TEVPREV, c);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(2);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
     for (i = 0; (s16)i < projection->count; i++) {
         if (projection->views[i].emblem != 0) {
             emb_projection_current_view[0] = &projection->views[i];
@@ -511,33 +512,33 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     mathutil_mtxA_from_mtx(light_mtx.m);
     mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_translate_z(5.0f - depth_scale);
-    GXInitTexObj(&emb_projection_current_view[0]->emblem_tex, emblem->image, 64, 64, 5, 0, 0, 0);
-    GXInitTexObjLOD(&emb_projection_current_view[0]->emblem_tex, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&emb_projection_current_view[0]->emblem_tex, emblem->image, 64, 64, GX_TF_RGB5A3, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&emb_projection_current_view[0]->emblem_tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(0x2200);
     set_grey(&color);
     gx_cache_set_num_chans(1);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-    GXSetTevColor(1, color);
-    gx_cache_set_z_mode(1, 7, 0);
-    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetTevColor(GX_TEVREG0, color);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     gxutil_set_fog_enable(0);
-    gx_cache_set_cull_mode(2);
-    gx_cache_load_tex_obj(&emb_projection_current_view[0]->emblem_tex, 0);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
+    gx_cache_set_cull_mode(GX_CULL_BACK);
+    gx_cache_load_tex_obj(&emb_projection_current_view[0]->emblem_tex, GX_TEXMAP0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX3x4);
     gx_cache_set_num_tex_gens(1);
-    gx_cache_set_tex_coord_gen2(0, 0, 0, 30, 0, 125);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTIDENTITY);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_ind_stages(0);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_order(0, 0, 0, 4);
-    gx_cache_set_tev_color_in(0, 2, 8, 3, 15);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 4, 1, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_C0, GX_CC_TEXC, GX_CC_A0, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     depth_scale = emb_projection_lerp_depth(depth_scale) / emb_projection_near;
-    GXBegin(128, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
         f32 a = depth_scale * left;
         f32 c = depth_scale * top;
@@ -607,8 +608,8 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
             mathutil_mtxA_rotate_y(ctx->views[i].emblem->rot.y);
             mathutil_mtxA_to_mtx(ctx->views[i].view_mtx.m);
             texobj = &ctx->views[i].emblem_tex;
-            GXInitTexObj(texobj, ctx->views[i].emblem->image, 0x40, 0x40, 5, 0, 0, 0);
-            GXInitTexObjLOD(texobj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+            GXInitTexObj(texobj, ctx->views[i].emblem->image, 0x40, 0x40, GX_TF_RGB5A3, GX_CLAMP, GX_CLAMP, 0);
+            GXInitTexObjLOD(texobj, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
         }
     }
 

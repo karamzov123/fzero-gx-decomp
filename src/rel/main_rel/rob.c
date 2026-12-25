@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/flag_bit.h"
 #include "game/float_constants.h"
 #include "sofdec/adx_lib.h"
@@ -1717,19 +1718,19 @@ void rob_test_exec(Rob *rob) {
         }
         rob_start_talk(rob, buf);
     }
-    if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, 9)) {
+    if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B)) {
         rob_test_cursor = 0;
         rob_test_is_view_on = 0;
     }
-    if (rob_test_is_view_on == 0 && PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+    if (rob_test_is_view_on == 0 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
         rob_test_cursor = 0;
         rob_test_is_view_on = 1;
     }
     if (rob_test_is_view_on == 0) {
         dir = 0;
-    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 3)) {
+    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP)) {
         dir = -1;
-    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2)) {
+    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN)) {
         dir = 1;
     } else {
         dir = 0;
@@ -1783,18 +1784,18 @@ void rob_test_exec(Rob *rob) {
     }
     step = 0;
     if (rob_test_is_view_on) {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
             step = 1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
             step = -1;
         }
     } else {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 2)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN)) {
             step = 1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 3)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP)) {
             step = -1;
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1) || PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
             rob_test_is_list_play ^= 1;
         }
     }
@@ -2017,7 +2018,7 @@ void rob_test_exec(Rob *rob) {
     rob->pos.x = 0.0f;
     rob->pos.y = 0.0f;
     rob->pos.z = 0.0f;
-    if (PAD_BIT(pad_any_buttons.held.buttons, 11)) {
+    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
         rob_test_focus_camera(rob);
     }
 }
@@ -2066,25 +2067,25 @@ void rob_test_exec_list_play(Rob *rob) {
         rob_start_talk(rob, buf);
     }
 
-    if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, 9) && rob_test_motion_list->count == 0) {
+    if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B) && rob_test_motion_list->count == 0) {
         rob_test_cursor = 0;
         rob_test_is_view_on = 0;
-    } else if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, 9) && rob_test_motion_list->count != 0) {
+    } else if (rob_test_is_view_on != 0 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_B) && rob_test_motion_list->count != 0) {
         rob_test_motion_list->motions[rob_test_motion_list->count - 1] = 0;
         rob_test_motion_list->blend[rob_test_motion_list->count - 1] = 0.0f;
         rob_test_motion_list->length[rob_test_motion_list->count - 1] = 0.0f;
         rob_test_motion_list->count--;
     }
-    if (rob_test_is_view_on == 0 && PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+    if (rob_test_is_view_on == 0 && PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
         rob_test_cursor = 0;
         rob_test_is_view_on = 1;
     }
 
     if (rob_test_is_view_on == 0) {
         move = 0;
-    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 3)) {
+    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP)) {
         move = -1;
-    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 2)) {
+    } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN)) {
         move = 1;
     } else {
         move = 0;
@@ -2093,15 +2094,15 @@ void rob_test_exec_list_play(Rob *rob) {
 
     step = 0;
     if (rob_test_is_view_on != 0) {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
             step = 1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
             step = -1;
         }
     } else {
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 2)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_DOWN)) {
             step = 1;
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 3)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_UP)) {
             step = -1;
         }
     }
@@ -2241,24 +2242,24 @@ void rob_test_exec_list_play(Rob *rob) {
 
     for (i = 0; i < rob_test_motion_list->count; i++) {
         if (rob_test_cursor == i * 2 + 6) {
-            if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+            if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
                 total = rob->slots[ROB_BODY].motions->names.count & 0x7FFFFFFF;
                 rob_test_motion_list->motions[i] = (rob_test_motion_list->motions[i] - 1 + total) % total;
-            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
                 total = rob->slots[ROB_BODY].motions->names.count & 0x7FFFFFFF;
                 rob_test_motion_list->motions[i] = (rob_test_motion_list->motions[i] + 1 + total) % total;
             }
-            if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+            if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
                 rob_test_motion_list->frame = 0.0f;
                 rob_test_motion_list->total = 0.0f;
                 rob_set_motion(rob, &rob->slots[ROB_BODY], rob_test_motion_list->motions[i]);
             }
         } else if (rob_test_cursor == i * 2 + 7) {
-            if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+            if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
                 if (rob_test_motion_list->blend[i] > 0.0f) {
                     rob_test_motion_list->blend[i] -= 1.0f;
                 }
-            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+            } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
                 if (rob_test_motion_list->blend[i] < 1000.0f) {
                     rob_test_motion_list->blend[i] += 1.0f;
                 }
@@ -2276,22 +2277,22 @@ void rob_test_exec_list_play(Rob *rob) {
 
     if (rob_test_cursor == rob_test_motion_list->count * 2 + 6) {
         max = 0xFFFF;
-        if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
+        if (PAD_BIT(pad_any_buttons.pressed.buttons, PAD_A)) {
             max = rob->slots[ROB_BODY].motions->names.count;
             if (rob_test_motion_list->count < 10 &&
                 max != rob_test_motion_list->motions[rob_test_motion_list->count]) {
                 rob_test_motion_list->count++;
             }
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT)) {
             max = rob->slots[ROB_BODY].motions->names.count;
             rob_test_motion_list->motions[rob_test_motion_list->count] =
                 (rob_test_motion_list->motions[rob_test_motion_list->count] - 1 + (max + 1)) % (max + 1);
-        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+        } else if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
             max = rob->slots[ROB_BODY].motions->names.count;
             rob_test_motion_list->motions[rob_test_motion_list->count] =
                 (rob_test_motion_list->motions[rob_test_motion_list->count] + 1 + (max + 1)) % (max + 1);
         }
-        if (PAD_BIT(pad_any_buttons.repeat.buttons, 0) || PAD_BIT(pad_any_buttons.repeat.buttons, 1)) {
+        if (PAD_BIT(pad_any_buttons.repeat.buttons, PAD_LEFT) || PAD_BIT(pad_any_buttons.repeat.buttons, PAD_RIGHT)) {
             if (max != rob_test_motion_list->motions[rob_test_motion_list->count]) {
                 rob_set_motion(rob, &rob->slots[ROB_BODY], rob_test_motion_list->motions[rob_test_motion_list->count]);
             }
@@ -2330,7 +2331,7 @@ void rob_test_exec_list_play(Rob *rob) {
     rob->pos.x = 0.0f;
     rob->pos.y = 0.0f;
     rob->pos.z = 0.0f;
-    if (PAD_BIT(pad_any_buttons.held.buttons, 11)) {
+    if (PAD_BIT(pad_any_buttons.held.buttons, PAD_Y)) {
         rob_test_focus_camera(rob);
     }
 }
@@ -3683,7 +3684,7 @@ void rob_draw_floor_grid(Rob *rob) {
     f32 z1;
 
     mathutil_mtxA_from_mtxB();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     cx = (s32)rob->pos.x;
     cz = (s32)rob->pos.z;
     gxutil_draw_noop();
@@ -3691,14 +3692,14 @@ void rob_draw_floor_grid(Rob *rob) {
     gx_cache_set_num_chans(1);
     gxutil_set_mat_color0(grid_mat_color);
     gxutil_set_amb_color0(grid_amb_color);
-    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 0, 2);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     gx_cache_set_num_tex_gens(0);
     gx_cache_set_num_tev_stages(1);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_order(0, 255, 255, 4);
-    gx_cache_set_tev_op(0, 4);
-    gx_cache_set_cull_mode(0);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
     for (pass = 0; pass < 2; pass++) {
         for (i = -10; i <= 10; i++) {
             x0 = (cx + i) - 0.5f;
@@ -3709,7 +3710,7 @@ void rob_draw_floor_grid(Rob *rob) {
                 }
                 z0 = (cz + j) - 0.5f;
                 z1 = 0.5f + (cz + j);
-                GXBegin(0x80, 7, 4);
+                GXBegin(GX_QUADS, GX_VTXFMT7, 4);
                 GXPosition3f32(x0, 0.0f, z0);
                 GXTexCoord2f32(0.0f, 0.0f);
                 GXPosition3f32(x1, 0.0f, z0);

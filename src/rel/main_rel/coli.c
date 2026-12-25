@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/course_id.h"
 #include "game/float_constants.h"
 #include "game/inline_math.h"
@@ -4974,7 +4975,7 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
     mathutil_mtxA_push();
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
-    GXBegin(0xb0, 0, 2);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
     GX_WRITE_F32(a.x);
     GX_WRITE_F32(a.y);
     GX_WRITE_F32(a.z);
@@ -4982,12 +4983,12 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
     GX_WRITE_F32(b.y);
     GX_WRITE_F32(b.z);
     if (hasLeft) {
-        GXBegin(0xb0, 0, 2);
+        GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
         gx_pos3(c.x, c.y, c.z);
         gx_pos3(d.x, d.y, d.z);
     }
     if (hasRight) {
-        GXBegin(0xb0, 0, 2);
+        GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
         gx_pos3(e.x, e.y, e.z);
         gx_pos3(f.x, f.y, f.z);
     }
@@ -5067,7 +5068,7 @@ void coli_draw_cylinder_road(CourseTrackNode *entity, Vec3 *scale, f32 t) {
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     point = points;
-    GXBegin(0xB0, 0, 17);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 17);
     for (i = 0; i < 16; i++) {
         GXPosition3f32(point->x, point->y, point->z);
         point++;
@@ -5104,7 +5105,7 @@ void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time)
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     p = pts;
-    GXBegin(0xb0, 0, 17);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 17);
     for (i = 0; i < 16; i++) {
         GXPosition3f32(p->x, p->y, p->z);
         p++;
@@ -5132,7 +5133,7 @@ void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time)
         mathutil_mtxA_push();
         mathutil_mtxA_from_mtxB();
         gxutil_load_pos_nrm_mtxA();
-        GXBegin(0xb0, 0, 2);
+        GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
         GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
         GXPosition3f32(pts[1].x, pts[1].y, pts[1].z);
         mathutil_mtxA_pop();
@@ -5194,7 +5195,7 @@ void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t) {
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     p = buf;
-    GXBegin(0xB0, 0, 19);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 19);
     for (i = 0; i < 18; i++) {
         GXPosition3f32(p->x, p->y, p->z);
         p++;

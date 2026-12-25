@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/image_id.h"
 #include "game/flag_bit.h"
@@ -1205,10 +1206,10 @@ void effect_draw_carstab_srip01(EffectObject *effect) {
         t = (len - 0.1f) / len;
         mathutil_mtxA_from_scale_uniform(t);
         mathutil_mtxA_mult_right(pos.m);
-        objput_set_z_mode(1, 3, 0);
-        gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, 0);
+        objput_set_z_mode(1, GX_LEQUAL, 0);
+        gxutil_load_pos_nrm_mtx(av_system_mathutil_data->mtxA, GX_PNMTX0);
         objput_draw_model_immediate(model);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
 /* fzgx:end effect_draw_carstab_srip01 */
@@ -1577,10 +1578,10 @@ void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
             mathutil_mtxA_mult_right(pos.m);
         }
         objput_set_mul_color(effect->color.x, effect->color.y, effect->color.z, 1.0f);
-        objput_set_z_mode(1, 3, 0);
+        objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_queue_model(model);
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
 /* fzgx:end effect_draw_rstart_e3scn_ptcl */
@@ -1655,11 +1656,11 @@ void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
     mathutil_mtxA_rotate_z(effect->rot.z);
     mul_color = effect->color.x;
     objput_set_mul_color(mul_color, effect->color.y, effect->color.z, effect->intensity);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     objput_queue_model(model);
     mul_color = 1.0f;
     objput_set_mul_color(mul_color, mul_color, mul_color, mul_color);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
 /* fzgx:end effect_draw_rstart_e3scn_ptclfrag */
@@ -1737,12 +1738,12 @@ void effect_draw_rstart_e3scn_ring(EffectObject *effect)
         mathutil_mtxA_from_scale_uniform((t - (2.0f * effect->scale)) / t);
         mathutil_mtxA_mult_right(mtx);
     }
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     objput_set_mul_color(effect->color.x, effect->color.y, effect->color.z, 0.2f);
     objput_queue_model(entity);
     t = 1.0f;
     objput_set_mul_color(t, t, t, t);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 /* fzgx:end effect_draw_rstart_e3scn_ring */
 
@@ -2769,23 +2770,23 @@ void effect_draw_car_thunder02(EffectObject *object) {
 /* The material of the glow sprites: one intensity texture in the constant colour, added to the picture. */
 static inline void effect_set_glow_material(AvModel *model) {
     gx_cache_set_num_chans(0);
-    gx_cache_set_cull_mode(0);
-    gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 255);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_kcolor_sel(0, 12);
-    gx_cache_set_tev_kalpha_sel(0, 28);
-    gx_cache_set_tev_direct(0);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 14);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 6, 4, 7);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_KONST);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(1);
-    gx_cache_set_z_mode(1, 3, 0);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(model->textureObjects, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
 }
 
 /* fzgx:begin effect_draw_car_thunder02_node */
@@ -3376,9 +3377,9 @@ void effect_draw_bg_thunder01(EffectObject *effect)
         }
     }
     model = effect_bg_thunder01_find_model(name);
-    gx_cache_load_tex_obj(model->textureObjects, 0);
+    gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
     scale = effect_bg_thunder01_orient(effect, &start, &end);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     scale = 0.01 * (1.86f * (effect->scale * scale));
     mathutil_mtxA_scale_uniform(scale);
     objput_set_cull_radius_scale(scale);
@@ -3390,7 +3391,7 @@ void effect_draw_bg_thunder01(EffectObject *effect)
         objput_set_alpha(alpha);
     }
     objput_draw_model(model);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 
     if (effect->per_type_state != 0) {
         name = "LIG_EFF_THUNDER_C3";
@@ -3398,9 +3399,9 @@ void effect_draw_bg_thunder01(EffectObject *effect)
         name = "LIG_EFF_THUNDER_C2";
     }
     model = effect_bg_thunder01_find_model(name);
-    gx_cache_load_tex_obj(model->textureObjects, 0);
+    gx_cache_load_tex_obj(model->textureObjects, GX_TEXMAP0);
     effect_bg_thunder01_orient(effect, &start, &end);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     mathutil_mtxA_scale_uniform(effect->scale);
     objput_set_cull_radius_scale(effect->scale);
     gxutil_load_pos_nrm_mtxA();
@@ -3411,7 +3412,7 @@ void effect_draw_bg_thunder01(EffectObject *effect)
         objput_set_alpha(alpha);
     }
     objput_draw_model(model);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 
 /* fzgx:end effect_draw_bg_thunder01 */
@@ -3607,12 +3608,12 @@ void effect_draw_car_hitmark(EffectObject *effect) {
     }
     mathutil_mtxA_scale_uniform(size);
     objput_set_cull_radius_scale(size);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     objput_set_mul_color(r, g, b, 1.0f);
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(obj);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
 }
 /* fzgx:end effect_draw_car_hitmark */
 
@@ -3976,7 +3977,7 @@ int effect_init_hboard_plane_impl(EffectObject *obj) {
 
     obj->user_data = alloc_from_heap(__OSCurrHeap, sizeof(HboardTexture), "effect.c", 0x17a6);
     child = obj->user_data;
-    size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
+    size = GXGetTexBufferSize(0x14, 0xe, GX_TF_I4, 0, 0);
     child->image = alloc_from_heap(__OSCurrHeap, size, "effect.c", 0x17ab);
 
     initial = 30.0f;
@@ -4095,18 +4096,18 @@ void effect_draw_hboard_plane_distort_tex(EffectObject *effect)
     mathutil_mtxA_scale_uniform(self->scale / obj->radius);
     mathutil_mtxA_rotate_x(-0x8000);
     if (test_sphere_in_frustum(&obj->center, self->scale) != 0) {
-        objput_set_z_mode(1, 3, 0);
+        objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_set_mul_color(col, col, col, 1.0f);
         gxutil_load_pos_nrm_mtxA();
         objput_draw_model_immediate(obj);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     }
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
     gx_cache_set_tex_copy_src((s32)vp[0], (s32)vp[1], w, h);
-    gx_cache_set_tex_copy_dst(hw, hh, 0, 1);
+    gx_cache_set_tex_copy_dst(hw, hh, GX_TF_I4, 1);
     GXCopyTex(tex->image, 1);
-    GXInitTexObj((GXTexObj *)tex, tex->image, hw, hh, 0, 0, 0, 0);
+    GXInitTexObj((GXTexObj *)tex, tex->image, hw, hh, GX_TF_I4, GX_CLAMP, GX_CLAMP, 0);
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     gx_cache_set_scissor((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
@@ -4140,9 +4141,9 @@ void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
                                      (2 * (s32)effect_hboard_plane_duration))));
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(0xa00);
-    gx_cache_set_z_mode(1, 7, 0);
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    GXBegin(0x98, 0, 42);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 42);
     center = 0.0f;
     for (i = 0; i <= 20; i++) {
         inneralpha = (u8)center;
@@ -4156,7 +4157,7 @@ void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
         GXPosition3f32(center + (middle * sc[1]), y2, 0.0f);
         GXColor4u8(0, 0, 0, (alpha & 0xFF));
     }
-    GXBegin(0x98, 0, 42);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 42);
     center = 0.0f;
 
     for (i = 0; i <= 20; i++) {
@@ -4172,7 +4173,7 @@ void effect_draw_hboard_plane_distort_ring(EffectObject *effect) {
     }
     gx_cache_set_num_chans(0);
 #if VERSION != VERSION_JPN
-gx_cache_set_num_ind_stages(0);gx_cache_set_tev_direct(0);
+gx_cache_set_num_ind_stages(0);gx_cache_set_tev_direct(GX_TEVSTAGE0);
 #endif
 }
 /* fzgx:end effect_draw_hboard_plane_distort_ring */
@@ -4195,13 +4196,13 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     w = (s32)viewport[2] >> 1;
     h = (s32)viewport[3] >> 1;
     gx_cache_set_tex_copy_src((s32)viewport[0], (s32)viewport[1], (s32)viewport[2], (s32)viewport[3]);
-    gx_cache_set_tex_copy_dst(w, h, 4, 1);
+    gx_cache_set_tex_copy_dst(w, h, GX_TF_RGB565, 1);
     GXCopyTex(buf, 0);
-    GXInitTexObj(&screen_tex, buf, w, h, 4, 0, 0, 0);
+    GXInitTexObj(&screen_tex, buf, w, h, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
 #if VERSION == VERSION_JPN
     gx_cache_set_num_chans(0);
 #endif
-    gx_cache_set_cull_mode(0);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
     GXGetProjectionv(proj);
     mathutil_mtxA_push();
     mathutil_mtxA_push();
@@ -4218,7 +4219,7 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_pop();
     mathutil_mtxA_mult_left(mtx);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX3x4);
     mathutil_mtxA_pop();
     zero = 0.0f;
     half = 0.5f;
@@ -4228,29 +4229,29 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     ind_mtx[3] = half;
     ind_mtx[4] = zero;
     ind_mtx[5] = zero;
-    gx_cache_set_ind_tex_mtx(1, ind_mtx, 0);
+    gx_cache_set_ind_tex_mtx(GX_ITM_0, ind_mtx, 0);
     gx_cache_set_num_chans(1);
 #if VERSION == VERSION_JPN
-    gx_cache_set_chan_ctrl(2, 0, 1, 1, 0, 0, 2);
+    gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 #else
-    gx_cache_set_chan_ctrl(0, 0, 0, 0, 0, 0, 2);
-    gx_cache_set_chan_ctrl(2, 0, 0, 1, 0, 0, 2);
+    gx_cache_set_chan_ctrl(GX_COLOR0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 #endif
-    gx_cache_load_tex_obj(&screen_tex, 0);
-    gx_cache_load_tex_obj(distort_tex, 1);
-    gx_cache_set_tex_coord_gen2(0, 0, 0, 30, 0, 125);
-    gx_cache_set_tev_order(0, 0, 0, 4);
-    gx_cache_set_tev_swap_mode(0, 0, 0);
-    gx_cache_set_tev_color_in(0, 15, 15, 15, 8);
-    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 5);
-    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-    gx_cache_set_z_mode(1, 7, 0);
+    gx_cache_load_tex_obj(&screen_tex, GX_TEXMAP0);
+    gx_cache_load_tex_obj(distort_tex, GX_TEXMAP1);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    gx_cache_set_tev_swap_mode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+    gx_cache_set_tev_color_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
     gxutil_set_fog_enable(0);
-    gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_set_tex_coord_gen2(1, 0, 0, 30, 0, 125);
-    gx_cache_set_ind_tex_order(0, 1, 1);
-    gx_cache_set_tev_indirect(0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_set_tex_coord_gen2(GX_TEXCOORD1, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTIDENTITY);
+    gx_cache_set_ind_tex_order(GX_INDTEXSTAGE0, GX_TEXCOORD1, GX_TEXMAP1);
+    gx_cache_set_tev_indirect(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_NONE, GX_ITM_0, GX_ITW_OFF, GX_ITW_OFF, 0, 0, GX_ITBA_OFF);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_ind_stages(1);
@@ -4920,12 +4921,12 @@ void effect_draw_smoke_node(OrdTblNode *draw_node) {
     mathutil_mtxA_rotate_z(obj->per_type_short_b);
     mathutil_mtxA_scale_uniform(scale);
     objput_set_cull_radius_scale(scale);
-    objput_set_z_mode(1, 3, 0);
+    objput_set_z_mode(1, GX_LEQUAL, 0);
     gxutil_load_pos_nrm_mtxA();
     objput_set_mul_color(obj->color.x, obj->color.y, obj->color.z,
                          obj->timer < 60 ? (0.016666668f * obj->timer) * alpha : alpha);
     objput_draw_model_immediate(model);
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
 /* fzgx:end effect_draw_smoke_node */

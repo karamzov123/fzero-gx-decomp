@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dol/mtx.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
@@ -38,13 +39,13 @@ void draw2d_begin(void) {
     get_perspective(&dd->fovy, &dd->aspect, &dd->near_z, &dd->far_z);
     gxutil_set_vtx_desc_direct(2560);
     gxutil_set_fog_enable(0);
-    gx_cache_set_chan_ctrl(4, 0, 1, 1, 0, 2, 1);
-    gx_cache_set_tev_order(0, 255, 255, 4);
-    gx_cache_set_tev_op(0, 4);
-    gx_cache_set_tev_direct(0);
-    gxutil_set_vtx_attr_fmt(0, 9, 1, 4, 8);
-    gx_cache_set_point_size(6, 0);
-    gx_cache_set_line_width(6, 0);
+    gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_SPOT);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
+    gx_cache_set_tev_direct(GX_TEVSTAGE0);
+    gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 8);
+    gx_cache_set_point_size(6, GX_TO_ZERO);
+    gx_cache_set_line_width(6, GX_TO_ZERO);
     gx_cache_set_num_tev_stages(1);
     gx_cache_set_num_tex_gens(0);
     gx_cache_set_num_ind_stages(0);
@@ -57,12 +58,12 @@ void draw2d_begin(void) {
 
         mathutil_mtxA_from_view_look_at_up(&pos, &up, &at);
     }
-    GXSetCurrentMtx(0);
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     mathutil_mtxA_pop();
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 90000.0f);
-    gx_cache_set_projection(proj, 1);
-    gx_cache_set_z_mode(1, 7, 0);
+    gx_cache_set_projection(proj, GX_ORTHOGRAPHIC);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 0);
     dd->active = 1;
 }
 
@@ -71,7 +72,7 @@ void draw2d_begin(void) {
  * while draw2d_state.active is set. */
 void draw2d_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     if (draw2d_state.active != 0) {
-        GXBegin(0xA8, 0, 2);
+        GXBegin(GX_LINES, GX_VTXFMT0, 2);
         GXPosition3f32(0.5f + x0, 0.5f + y0, 0.0f);
         GXColor4u8(color.r, color.g, color.b, color.a);
         GXPosition3f32(0.5f + x1, 0.5f + y1, 0.0f);
@@ -103,7 +104,7 @@ void draw2d_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color) {
  * by 0.5, while draw2d_state.active is set. */
 void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (draw2d_state.active != 0) {
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
         GXColor4u8(color.r, color.g, color.b, color.a);
         GXPosition3f32(0.5f + (x + w), 0.5f + y, 0.0f);
@@ -121,7 +122,7 @@ void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color) {
  * (x, y)), each coordinate offset by 0.5, while draw2d_state.active is set. */
 void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left) {
     if (draw2d_state.active != 0) {
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
         GXColor4u8(top_left.r, top_left.g, top_left.b, top_left.a);
         GXPosition3f32(0.5f + (x + w), 0.5f + y, 0.0f);
@@ -137,7 +138,7 @@ void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_
 void draw2d_points(s16 *x, s16 *y, u8 *color, u32 n) {
     u32 i;
     if (draw2d_state.active != 0) {
-        GXBegin(0x98, 0, (u16)n);
+        GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, (u16)n);
         for (i = 0; i < n; i++) {
             GXPosition3f32(*x++, *y++, 0.0f);
             GXColor4u8(color[0], color[1], color[2], color[3]);
@@ -151,6 +152,6 @@ void draw2d_end(void) {
     Draw2d *dd = (Draw2d *)&draw2d_state;
 
     set_perspective(dd->fovy, dd->aspect, dd->near_z, dd->far_z);
-    gx_cache_set_z_mode(1, 3, 1);
+    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
     dd->active = 1;
 }

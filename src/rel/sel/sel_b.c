@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "game/race_mode.h"
@@ -2551,11 +2552,11 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
     }
     DCFlushRange(sel_noise_texels, 0x400);
     GXInvalidateTexAll();
-    GXInitTexObj(sel_noise_tex_obj, sel_noise_texels, 4, 128, 3, 1, 1, 0);
-    gx_cache_load_tex_obj(sel_noise_tex_obj, 2);
+    GXInitTexObj(sel_noise_tex_obj, sel_noise_texels, 4, 128, GX_TF_IA8, GX_REPEAT, GX_REPEAT, 0);
+    gx_cache_load_tex_obj(sel_noise_tex_obj, GX_TEXMAP2);
     gx_cache_set_num_ind_stages(1);
-    gx_cache_set_ind_tex_order(0, 0, 2);
-    gx_cache_set_tev_ind_warp(0, 0, 1, 0, 1);
+    gx_cache_set_ind_tex_order(GX_INDTEXSTAGE0, GX_TEXCOORD0, GX_TEXMAP2);
+    gx_cache_set_tev_ind_warp(GX_TEVSTAGE0, GX_INDTEXSTAGE0, 1, 0, GX_ITM_0);
     sel_update_noise();
     tex_mtx[0][0] = 0.5f;
     tex_mtx[0][1] = 0.0f;
@@ -2563,11 +2564,11 @@ void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertice
     tex_mtx[1][0] = 0.0f;
     tex_mtx[1][1] = 0.5f;
     tex_mtx[1][2] = 0.0f;
-    gx_cache_set_ind_tex_mtx(1, tex_mtx, 1);
-    gx_cache_set_ind_tex_coord_scale(0, 1, 1);
+    gx_cache_set_ind_tex_mtx(GX_ITM_0, tex_mtx, 1);
+    gx_cache_set_ind_tex_coord_scale(GX_INDTEXSTAGE0, GX_ITS_2, GX_ITS_2);
     mathutil_mtx_from_identity(mtx);
-    GXLoadPosMtxImm(mtx, 0);
-    GXLoadTexMtxImm(mtx, 0x1E, 1);
+    GXLoadPosMtxImm(mtx, GX_PNMTX0);
+    GXLoadTexMtxImm(mtx, GX_TEXMTX0, GX_MTX2x4);
 }
 /* fzgx:end sel_noise_vertex_callback */
 
@@ -4377,13 +4378,13 @@ void sel_disp_left_right_arrows(const RaceSelect *select, s32 y) {
         for (i = 0; i < 4; i++) {
             if (pad_status[i].err != -1 &&
                 (BIT_TEST_MSB(race_select.player_bits, i))) {
-                if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1) ||
-                    PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
+                if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT) ||
+                    PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) {
                     move_time = select->cursor_move_time[i];
-                    if (PAD_BIT(pad_buttons[i].repeat.buttons, 1) || PAD_BIT(pad_buttons[i].repeat.analog, 1)) {
+                    if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_RIGHT)) {
                         sel_left_right_arrow_side = 0;
                     }
-                    if (PAD_BIT(pad_buttons[i].repeat.buttons, 0) || PAD_BIT(pad_buttons[i].repeat.analog, 0)) {
+                    if (PAD_BIT(pad_buttons[i].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[i].repeat.analog, PAD_STICK_LEFT)) {
                         sel_left_right_arrow_side = 1;
                     }
                 }
@@ -4523,10 +4524,10 @@ void sel_car_view_vertex_callback(const FontDrawPacket *packet, FontVertex *vert
     GXColor color;
 
     color.a = 0xff;
-    gx_cache_set_tev_kcolor(3, color);
-    gx_cache_set_tev_kalpha_sel(0, 0x1f);
-    gx_cache_set_tev_alpha_in(0, 4, 7, 6, 7);
-    gx_cache_set_tev_alpha_op(0, 0xe, 0, 0, 0, 0);
+    gx_cache_set_tev_kcolor(GX_KCOLOR3, color);
+    gx_cache_set_tev_kalpha_sel(GX_TEVSTAGE0, GX_TEV_KASEL_K3_A);
+    gx_cache_set_tev_alpha_in(GX_TEVSTAGE0, GX_CA_TEXA, GX_CA_ZERO, GX_CA_KONST, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(GX_TEVSTAGE0, GX_TEV_COMP_RGB8_GT, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
 }
 /* fzgx:end sel_car_view_vertex_callback */
 

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dol/av_material.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/gx_state_cache.h"
@@ -60,7 +61,7 @@ void bg_big_init_waters(void **values, u8 count) {
     src = values;
     for (i = 0; i < bg_big_water_tex_count; i++) {
         *dst = *src;
-        GXInitTexObjLOD(*dst, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObjLOD(*dst, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
         src++;
         dst++;
     }
@@ -311,8 +312,8 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
             }
             if (entry->flags[j] != 0) {
                 gx_cache_set_tev_direct(k);
-                gx_cache_set_tev_op(k, 4);
-                gx_cache_set_tev_order(k, 0xff, 0xff, 0xff);
+                gx_cache_set_tev_op(k, GX_PASSCLR);
+                gx_cache_set_tev_order(k, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
             }
             layer = &entry->warp[j];
             if (layer->active != 0) {
@@ -332,12 +333,12 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
                 mtx[3] = 0.0f;
                 mtx[4] = entry->warp_t[j];
                 mtx[5] = 0.0f;
-                GXLoadTexMtxImm(layer->mtx, tex, 1);
-                gx_cache_set_tex_coord_gen2(x, 1, 4, tex, 0, 0x7d);
+                GXLoadTexMtxImm(layer->mtx, tex, GX_MTX2x4);
+                gx_cache_set_tex_coord_gen2(x, GX_TG_MTX2x4, GX_TG_TEX0, tex, 0, GX_PTIDENTITY);
                 gx_cache_load_tex_obj(bg_big_water_tex_objs[entry->tex_index[j]], y);
                 gx_cache_set_ind_tex_order(z, x, y);
                 gx_cache_set_tev_ind_warp(k, z, 0, 0, w);
-                gx_cache_set_ind_tex_coord_scale(z, 0, 0);
+                gx_cache_set_ind_tex_coord_scale(z, GX_ITS_1, GX_ITS_1);
                 gx_cache_set_ind_tex_mtx(w, mtx, 0);
             } else {
                 gx_cache_set_tev_direct(k);
@@ -351,9 +352,9 @@ void bg_big_setup_water_tev(AvMaterialCall *state) {
                 cur.texMtx = MAX(cur.texMtx, scroll_tex_mtx + 3);
                 cur.map = MAX(cur.map, scroll_tex_map + 1);
                 gx_cache_load_tex_obj(bg_big_water_tex_objs[entry->tex_index[j]], scroll_tex_map);
-                GXLoadTexMtxImm(layer->mtx, scroll_tex_mtx, 1);
-                gx_cache_set_tex_coord_gen2(scroll_tex_coord, 1, 4, scroll_tex_mtx, 0, 0x7d);
-                gx_cache_set_tev_order(k, scroll_tex_coord, scroll_tex_map, 4);
+                GXLoadTexMtxImm(layer->mtx, scroll_tex_mtx, GX_MTX2x4);
+                gx_cache_set_tex_coord_gen2(scroll_tex_coord, GX_TG_MTX2x4, GX_TG_TEX0, scroll_tex_mtx, 0, GX_PTIDENTITY);
+                gx_cache_set_tev_order(k, scroll_tex_coord, scroll_tex_map, GX_COLOR0A0);
             }
         }
         state->tev = cur;

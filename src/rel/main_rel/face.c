@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "dol/av.h"
 #include "dol/mtx.h"
@@ -222,7 +223,7 @@ void face_init(void) {
     face_car_num = idx;
     face_models = alloc_zeroed_from_heap(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
     face_textures = alloc_zeroed_from_heap(__OSCurrHeap, face_car_num * sizeof(void *), "face.c", 0x174);
-    texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
+    texsize = GXGetTexBufferSize(0x40, 0x40, GX_TF_RGB5A3, 0, 0);
     obj = face_entries;
     for (i = 0; i < 6; i++) {
         Vec3 init = { 0.0f, 0.0f, 1.8f };
@@ -668,7 +669,7 @@ static void face_set_projection(u32 x, u32 y, u32 width, u32 height) {
     f32 persp[4][4];
 
     C_MTXPerspective(persp, 5.0f, (f32)width / (f32)height, 0.1f, 90000.0f);
-    gx_cache_set_projection(persp, 0);
+    gx_cache_set_projection(persp, GX_PERSPECTIVE);
     GXSetViewport(x, y, width, height, 0.0f, 1.0f);
     gx_cache_set_scissor(x, y, width, height);
 }
@@ -742,7 +743,7 @@ void FaceDisp(void *context) {
         GXGetScissor(&sx, &sy, &sw, &sh);
         GXGetProjectionv(proj);
         frustum_save();
-        gx_cache_set_z_mode(1, 7, 0);
+        gx_cache_set_z_mode(1, GX_ALWAYS, 0);
         face_set_projection(512, 352, 128, 128);
         face = face_entries;
         for (i = 0; i < face_entry_count; i++, face++) {
@@ -780,7 +781,7 @@ void FaceDisp(void *context) {
                 mathutil_mtxA_from_identity();
                 gx_cache_set_tex_copy_src(512, 352, 128, 128);
                 size = 64.0;
-                gx_cache_set_tex_copy_dst(size, size, 5, 1);
+                gx_cache_set_tex_copy_dst(size, size, GX_TF_RGB5A3, 1);
                 face_set_copy_clear();
                 GXCopyTex(face->texture, 1);
                 render_apply_clear_color();
@@ -792,7 +793,7 @@ void FaceDisp(void *context) {
                 objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
             }
         }
-        gx_cache_set_z_mode(1, 3, 1);
+        gx_cache_set_z_mode(1, GX_LEQUAL, 1);
         frustum_restore();
         mathutil_mtx_copy(saved, av_system_mathutil_data->mtxB);
         GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);

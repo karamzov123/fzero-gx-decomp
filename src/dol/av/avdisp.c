@@ -956,7 +956,7 @@ void av_disp_end_model(s32 usesMtxPalette) {
     s32 mode;
 
     if (usesMtxPalette) {
-        GXSetCurrentMtx(0);
+        GXSetCurrentMtx(GX_PNMTX0);
     }
     av_material_ambient_color[3] = 1.0f;
     mode = av_disp_hw_cull_mode;
@@ -964,7 +964,7 @@ void av_disp_end_model(s32 usesMtxPalette) {
         mode ^= 3;
     }
     gx_cache->cullMode = mode;
-    gxutil_set_vtx_attr_fmt(0, 10, 0, 4, 0);
+    gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_NRM, GX_NRM_XYZ, GX_F32, 0);
 }
 
 /* Original assembly: the FIFO address as in av_disp_call_display_list, with r0 never used. */

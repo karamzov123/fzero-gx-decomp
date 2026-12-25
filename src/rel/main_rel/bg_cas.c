@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/inline_math.h"
 #include "rel/main_rel/phys_api.h"
 #include "game/mtx34.h"
@@ -258,19 +259,19 @@ done:
                 mathutil_mtxA_scale(&draw_record->scale);
                 gxutil_load_pos_nrm_mtxA();
                 gxutil_draw_noop();
-                gx_cache_load_tex_obj(screen_effect_get_tex_obj(list->effect_slot, 0), 0);
-                gx_cache_set_cull_mode(2);
-                gx_cache_set_tex_coord_gen2(0, 0, 0, 30, 0, 125);
-                gx_cache_set_tev_order(0, 0, 0, 255);
-                gx_cache_set_tev_op(0, 3);
-                gx_cache_set_tev_direct(0);
+                gx_cache_load_tex_obj(screen_effect_get_tex_obj(list->effect_slot, 0), GX_TEXMAP0);
+                gx_cache_set_cull_mode(GX_CULL_BACK);
+                gx_cache_set_tex_coord_gen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTIDENTITY);
+                gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+                gx_cache_set_tev_op(GX_TEVSTAGE0, GX_REPLACE);
+                gx_cache_set_tev_direct(GX_TEVSTAGE0);
                 gx_cache_set_num_tev_stages(1);
                 gx_cache_set_num_tex_gens(1);
                 gx_cache_set_num_ind_stages(0);
                 gx_cache_set_num_chans(0);
                 gxutil_set_vtx_desc_direct(512);
-                gx_cache_set_z_mode(1, 3, 0);
-                gx_cache_set_blend_mode(1, 4, 0, 0);
+                gx_cache_set_z_mode(1, GX_LEQUAL, 0);
+                gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ZERO, GX_LO_CLEAR);
                 mathutil_mtxA_push();
                 faces = bg_cas_dice_faces;
                 points = bg_cas_dice_corners;
@@ -292,8 +293,8 @@ done:
                     mathutil_mtxA_pop();
                     mathutil_mtxA_mult_left(matrix);
                     mathutil_mtxA_mult_left(list->texture_mtx[i]);
-                    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
-                    GXBegin(128, 0, 4);
+                    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX3x4);
+                    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
                     GXPosition3f32(vertices[1].x, vertices[1].y, vertices[1].z);
                     GXPosition3f32(vertices[2].x, vertices[2].y, vertices[2].z);
@@ -301,7 +302,7 @@ done:
                 }
                 mathutil_mtx_stack_drop();
                 if (obj->dice_model) {
-                    gx_cache_set_z_mode(1, 3, 1);
+                    gx_cache_set_z_mode(1, GX_LEQUAL, 1);
                     mathutil_mtxA_from_mtxB();
                     mathutil_mtxA_translate(&draw_record->pos);
                     mathutil_mtxA_rotate_z(draw_record->rot_z);

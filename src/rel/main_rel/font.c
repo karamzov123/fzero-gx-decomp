@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/sprite_flags.h"
 #include "game/image_id.h"
 #include "rel/main_rel/sprite_api.h"
@@ -570,7 +571,7 @@ int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena) {
     if ((code >= 0x839F && code <= 0x83BE) || code == 0x8452) {
         fmt = 0xE;
     }
-    GXInitTexObj(&font_glyph_tex_objs[tex], (void *)font_glyph_buffers[tex], font->width, font->height, fmt, 0, 0, 0);
+    GXInitTexObj(&font_glyph_tex_objs[tex], (void *)font_glyph_buffers[tex], font->width, font->height, fmt, GX_CLAMP, GX_CLAMP, 0);
     font->char_slots[glyph_index] = tex;
     if (from_arena) {
         font_glyph_heaps[tex] = -1;
@@ -717,15 +718,15 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     mathutil_mtxA_tf_point(&v[2], &v[2]);
     mathutil_mtxA_tf_point(&v[3], &v[3]);
     font_apply_style(sprite, (void *)v);
-    gx_cache_load_tex_obj(&font_glyph_tex_objs[texId], 0);
+    gx_cache_load_tex_obj(&font_glyph_tex_objs[texId], GX_TEXMAP0);
 
     if (sprite->flags & 0x10000000) {
         color.r = sprite->color.r;
         color.g = sprite->color.g;
         color.b = sprite->color.b;
         color.a = 255.0f * sprite->alpha;
-        GXSetTevColor(1, color);
-        GXSetTevColor(2, sprite->color_add);
+        GXSetTevColor(GX_TEVREG0, color);
+        GXSetTevColor(GX_TEVREG1, sprite->color_add);
     } else {
         color.r = 0;
         color.g = 0;
@@ -735,8 +736,8 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
         addColor.g = sprite->color.g + sprite->color_add.g;
         addColor.b = sprite->color.b + sprite->color_add.b;
         addColor.a = 0;
-        GXSetTevColor(1, color);
-        GXSetTevColor(2, addColor);
+        GXSetTevColor(GX_TEVREG0, color);
+        GXSetTevColor(GX_TEVREG1, addColor);
     }
 
     u0 = sprite->u0;
@@ -751,7 +752,7 @@ void TEXSprPut_Sub(const FontDrawPacket *sprite) {
         }
     }
 
-    GXBegin(0x80, 7, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
     GXPosition3f32(v[0].x, v[0].y, z);
     GXTexCoord2f32(u0, t0);
     GXPosition3f32(v[1].x, v[1].y, z);

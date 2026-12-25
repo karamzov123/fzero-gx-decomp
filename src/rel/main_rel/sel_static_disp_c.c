@@ -478,7 +478,7 @@ void GameResultCtrl(void *context) {
 
         if (flag != 0) {
             result_modes[result_mode].main();
-            if (PAD_BIT(pad_buttons[0].pressed.buttons, 4)) {
+            if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_Z)) {
                 result_show_pilots ^= 1;
             }
         }
@@ -647,7 +647,7 @@ void result_time_main(void) {
     if (game_exit_requested != 0) {
         return;
     }
-    if (!PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
+    if (!PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A)) {
         return;
     }
     if ((game_race_state.flags & RACE_FLAG_PRACTICE) != 0) {
@@ -703,13 +703,13 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
         target = &result_list_race_target;
     }
     if ((game_anim_frame_count - result_anim_start_frame) > end_frame) {
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_UP) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_UP)) {
             n = *target;
             if (n > 0) {
                 *target = n - 1;
                 sound_se_play(0xA9010400U);
             }
-        } else if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT(pad_buttons[0].repeat.analog, 2)) {
+        } else if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_DOWN)) {
             n = *target;
             if (n < (result_list_count - result_page_rows)) {
                 *target = n + 1;
@@ -791,14 +791,14 @@ void result_gp_rank_init(void) {
 /* fzgx:begin result_gp_rank_main */
 void result_gp_rank_main(void) {
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 1, 0);
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && !PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
             open_series_places(2);
             sound_se_play(0xA9010400);
         } else {
             result_list_speed_up_scroll();
         }
-    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         result_mode = 0;
         sound_se_play(0xA9010400);
     }
@@ -830,14 +830,14 @@ void result_gp_total_main(void) {
         return;
     }
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 0, 1);
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && !PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
             result_mode = 8;
             sound_se_play(0xA9010400);
         } else {
             result_list_speed_up_scroll();
         }
-    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         open_race_places(1);
         sound_se_play(0xA9010400);
     }
@@ -888,7 +888,7 @@ void result_vs_rank_main(void) {
         return;
     }
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 1, 0);
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && !PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
             open_series_places(4);
             sound_se_play(0xA9010400);
@@ -923,14 +923,14 @@ void result_vs_total_main(void) {
         return;
     }
     result_list_update_scroll(LIST_COUNT(), 1, 30, 180, 0, 1);
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) && !PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_A) && !PAD_BIT(pad_any_buttons.pressed.buttons, PAD_START)) {
         if (game_anim_frame_count - result_anim_start_frame >= 195) {
             result_mode = 8;
             sound_se_play(0xA9010400);
         } else {
             result_list_speed_up_scroll();
         }
-    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
+    } else if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_B)) {
         open_race_places(3);
         sound_se_play(0xA9010400);
     }
@@ -1055,11 +1055,11 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
     u32 sound;
     s32 next;
 
-    blocked = PAD_BIT(pad_buttons[port].held.buttons, 3) || PAD_BIT(pad_buttons[port].held.analog, 3) || PAD_BIT(pad_buttons[port].held.buttons, 2) || PAD_BIT(pad_buttons[port].held.analog, 2);
-    next = PAD_BIT(pad_buttons[port].pressed.buttons, 11);
-    left = (PAD_BIT(pad_buttons[port].repeat.buttons, 0) || PAD_BIT(pad_buttons[port].repeat.analog, 0)) && !blocked;
-    right = (PAD_BIT(pad_buttons[port].repeat.buttons, 1) || PAD_BIT(pad_buttons[port].repeat.analog, 1)) && !blocked;
-    change_sort = PAD_BIT(pad_buttons[port].pressed.buttons, 10);
+    blocked = PAD_BIT(pad_buttons[port].held.buttons, PAD_UP) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_UP) || PAD_BIT(pad_buttons[port].held.buttons, PAD_DOWN) || PAD_BIT(pad_buttons[port].held.analog, PAD_STICK_DOWN);
+    next = PAD_BIT(pad_buttons[port].pressed.buttons, PAD_Y);
+    left = (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_LEFT)) && !blocked;
+    right = (PAD_BIT(pad_buttons[port].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[port].repeat.analog, PAD_STICK_RIGHT)) && !blocked;
+    change_sort = PAD_BIT(pad_buttons[port].pressed.buttons, PAD_X);
 
     if (sel != NULL) {
         cup = 0;
@@ -1416,7 +1416,7 @@ void result_update_name_entry(void) {
     u16 bits10;  /* pad_buttons[0].repeat.buttons */
     u32 buttons;
 
-    if (PAD_BIT(pad_buttons[0].pressed.buttons, 12)) {  /* retail reloads the buttons after this test */
+    if (PAD_BIT(pad_buttons[0].pressed.buttons, PAD_START)) {  /* retail reloads the buttons after this test */
         result_name_entry_char = result_name_entry_char_count - 1;
     }
     buttons = pad_buttons[0].pressed.buttons;
@@ -1463,9 +1463,9 @@ void result_update_name_entry(void) {
     } else if (((bits10 = pad_buttons[0].repeat.buttons) & 1) || ((bits12 = pad_buttons[0].repeat.analog) & 1) || ((bits10 >> 1) & 1) ||
                ((bits12 >> 1) & 1)) {
         sound_se_play_always(0xA9011300);
-        if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) {
+        if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_LEFT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_LEFT)) {
             result_name_entry_char--;
-        } else if (PAD_BIT(pad_buttons[0].repeat.buttons, 1) || PAD_BIT(pad_buttons[0].repeat.analog, 1)) {
+        } else if (PAD_BIT(pad_buttons[0].repeat.buttons, PAD_RIGHT) || PAD_BIT(pad_buttons[0].repeat.analog, PAD_STICK_RIGHT)) {
             result_name_entry_char++;
         }
         result_name_entry_char = (result_name_entry_char + result_name_entry_char_count) % result_name_entry_char_count;

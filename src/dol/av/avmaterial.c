@@ -1,4 +1,5 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
+#include "dolphin/gx/GXEnum.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "types.h"
@@ -220,28 +221,28 @@ void av_material_append_refraction_stage(AvMaterial *material, AvTevState *tev, 
 
     if (av_material_refraction_enabled != 0) {
         mathutil_mtxA_push();
-        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
+        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX3x4);
         av_system_mathutil_data->mtxA[2][0] = 0.0f;
         av_system_mathutil_data->mtxA[2][1] = 0.0f;
         av_system_mathutil_data->mtxA[2][2] = 0.0f;
         mathutil_mtxA_set_translate_at(mathutilData->mtxA[0], 1.0f, 0.0f, 0.0f);
-        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 45, 0);
+        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX5, GX_MTX3x4);
         mathutil_mtxA_from_identity();
         av_system_mathutil_data->mtxA[0][0] = 0.5f * -gxutil_projection[1];
         av_system_mathutil_data->mtxA[1][1] = 0.5f * gxutil_projection[3];
         av_system_mathutil_data->mtxA[0][2] = 0.5f;
         av_system_mathutil_data->mtxA[1][2] = 0.5f;
-        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 76, 0);
+        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX4, GX_MTX3x4);
         mathutil_mtxA_from_identity();
         av_system_mathutil_data->mtxA[0][0] = 0.5f;
         av_system_mathutil_data->mtxA[1][1] = 0.5f;
         av_system_mathutil_data->mtxA[0][2] = 0.5f;
         av_system_mathutil_data->mtxA[1][2] = 0.5f;
-        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 73, 0);
+        GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX3, GX_MTX3x4);
         mathutil_mtxA_pop();
         gx_cache_load_tex_obj(&av_material_refraction_offset_tex, tev->map);
         gx_cache_set_ind_tex_order(tev->indStage, tev->coord, tev->map);
-        gx_cache_set_tex_coord_gen2(tev->coord, 0, 1, 45, 0, 73);
+        gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX5, 0, GX_PTTEXMTX3);
         scale = av_material_refraction_scale;
         indirect[0][0] = 0.0f;
         indirect[0][1] = 0.0f;
@@ -249,21 +250,21 @@ void av_material_append_refraction_stage(AvMaterial *material, AvTevState *tev, 
         indirect[1][0] = 0.0f;
         indirect[1][1] = 0.5f * (material->refractionScale * scale);
         indirect[1][2] = 0.0f;
-        gx_cache_set_ind_tex_mtx(1, indirect, 1);
-        gx_cache_set_tev_indirect(tev->stage, tev->indStage, 0, 7, 1, 0, 0, 0, 0, 0);
+        gx_cache_set_ind_tex_mtx(GX_ITM_0, indirect, 1);
+        gx_cache_set_tev_indirect(tev->stage, tev->indStage, GX_ITF_8, GX_ITB_STU, GX_ITM_0, GX_ITW_OFF, GX_ITW_OFF, 0, 0, GX_ITBA_OFF);
         tev->indStage++;
         tev->coord++;
         tev->map++;
         gx_cache_load_tex_obj(&av_material_refraction_screen_tex, tev->map);
-        gx_cache_set_tex_coord_gen2(tev->coord, 0, 0, 30, 0, 76);
-        gx_cache_set_tev_kcolor(1, av_material_refraction_color);
-        gx_cache_set_tev_kcolor_sel(tev->stage, 13);
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-        gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
-        gx_cache_set_tev_color_in(tev->stage, 0, 8, 14, 15);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(tev->stage, 0, 6, 6, 7);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, 0, GX_PTTEXMTX4);
+        gx_cache_set_tev_kcolor(GX_KCOLOR1, av_material_refraction_color);
+        gx_cache_set_tev_kcolor_sel(tev->stage, GX_TEV_KCSEL_K1);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+        gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_CPREV, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_APREV, GX_CA_KONST, GX_CA_KONST, GX_CA_ZERO);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         tev->stage++;
         tev->coord++;
         tev->map++;
@@ -331,7 +332,7 @@ void av_material_init(void) {
     av_material_tex_mtx_set[2] = 0;
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, 1.0f);
     mathutil_mtxA_to_mtx(av_material_unit_z_mtx);
-    GXLoadTexMtxImm(av_material_unit_z_mtx, 33, 0);
+    GXLoadTexMtxImm(av_material_unit_z_mtx, GX_TEXMTX1, GX_MTX3x4);
 
     up.x = 0.0f;
     up.y = 1.0f;
@@ -351,8 +352,8 @@ void av_material_init(void) {
     memset(av_material_step_texels, 0xFF, 0x20);
     memset(av_material_step_texels + 0x20, 0, 0x20);
     DCFlushRange(av_material_step_texels, sizeof(av_material_step_texels));
-    GXInitTexObj(&av_material_step_tex, av_material_step_texels, 16, 4, 1, 0, 0, 0);
-    GXInitTexObjLOD(&av_material_step_tex, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&av_material_step_tex, av_material_step_texels, 16, 4, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&av_material_step_tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
 
     /* 64x64 RGBA8 in 4x4 texel tiles: an AR block, then a GB block holding the texel's own position. */
     for (tileT = 0; tileT < 16; tileT++) {
@@ -373,21 +374,21 @@ void av_material_init(void) {
         }
     }
     DCFlushRange(av_material_refraction_offset_texels, sizeof(av_material_refraction_offset_texels));
-    GXInitTexObj(&av_material_refraction_offset_tex, av_material_refraction_offset_texels, 64, 64, 6, 2, 2, 0);
-    GXInitTexObjLOD(&av_material_refraction_offset_tex, 3, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&av_material_refraction_offset_tex, av_material_refraction_offset_texels, 64, 64, GX_TF_RGBA8, GX_MIRROR, GX_MIRROR, 0);
+    GXInitTexObjLOD(&av_material_refraction_offset_tex, GX_LIN_MIP_NEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
 
     av_material_refraction_enabled = 0;
     av_material_refraction_color = white;
     av_material_refraction_scale = 1.0f;
-    gx_cache_set_blend_mode(0, 1, 0, 0);
-    gx_cache_set_tev_swap_mode_table(0, 0, 1, 2, 3);
-    gx_cache_set_tev_swap_mode_table(1, 0, 1, 2, 0);
-    gx_cache_set_tev_swap_mode_table(2, 0, 1, 2, 1);
-    gx_cache_set_tev_swap_mode_table(3, 0, 1, 2, 2);
-    gx_cache_set_tev_kcolor(0, black);
-    gx_cache_set_tev_kcolor(1, black);
-    gx_cache_set_tev_kcolor(2, black);
-    gx_cache_set_tev_kcolor(3, black);
+    gx_cache_set_blend_mode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP1, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_RED);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_GREEN);
+    gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP3, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_BLUE);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, black);
+    gx_cache_set_tev_kcolor(GX_KCOLOR1, black);
+    gx_cache_set_tev_kcolor(GX_KCOLOR2, black);
+    gx_cache_set_tev_kcolor(GX_KCOLOR3, black);
     av_material_callback = 0;
     av_material_texture_disabled = 0;
     av_material_lit_sphere_enabled = 0;
@@ -401,15 +402,15 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
         material = (AvMaterial *)((u8 *)material + 0x20);
     }
     if (av_material_tex_mtx0_set != 0) {
-        GXLoadTexMtxImm(av_material_tex_mtx0, 36, 0);
+        GXLoadTexMtxImm(av_material_tex_mtx0, GX_TEXMTX2, GX_MTX3x4);
     } else {
-        GXLoadTexMtxImm(av_material_unit_z_mtx, 36, 0);
+        GXLoadTexMtxImm(av_material_unit_z_mtx, GX_TEXMTX2, GX_MTX3x4);
     }
     for (i = 0; i < 3; i++) {
         if (av_material_tex_mtx_set[i] != 0) {
-            GXLoadTexMtxImm(av_material_tex_mtx[i], 51 + i * 3, 0);
+            GXLoadTexMtxImm(av_material_tex_mtx[i], 51 + i * 3, GX_MTX3x4);
         } else {
-            GXLoadTexMtxImm(av_material_unit_z_mtx, 51 + i * 3, 0);
+            GXLoadTexMtxImm(av_material_unit_z_mtx, 51 + i * 3, GX_MTX3x4);
         }
     }
     av_material_set_chan_colors(material);
@@ -423,10 +424,10 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     av_material_state.multiplyStage = 16;
     av_material_state.addStage = 16;
     if (av_material_mul_color_set != 0) {
-        gx_cache_set_tev_kcolor(2, av_material_mul_color);
+        gx_cache_set_tev_kcolor(GX_KCOLOR2, av_material_mul_color);
     }
     if (av_material_add_color_set != 0) {
-        gx_cache_set_tev_kcolor(3, av_material_add_color);
+        gx_cache_set_tev_kcolor(GX_KCOLOR3, av_material_add_color);
     }
     av_material_state.blendSource = 4;
     av_material_state.blendDest = 5;
@@ -436,7 +437,7 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     if (material->flags & 0x40) {
         av_material_state.blendDest = (material->blend >> 4) & 0xF;
     }
-    gx_cache_set_blend_mode(1, av_material_state.blendSource, av_material_state.blendDest, 0);
+    gx_cache_set_blend_mode(GX_BM_BLEND, av_material_state.blendSource, av_material_state.blendDest, GX_LO_CLEAR);
     av_material_state.textureCount = -1;
     av_material_state.layerFlags[0] = -1;
     av_material_state.layerFlags[1] = -1;
@@ -504,7 +505,7 @@ void av_material_setup(AvMaterial *material, AvTexture *textures) {
     if ((material->flags & 0x80) != 0 || av_material_texture_disabled != 0) {
         av_material_append_untextured_stage(material, &tev, &input);
     } else {
-        gxutil_set_vtx_attr_fmt(0, 10, 0, 4, 0);
+        gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_NRM, GX_NRM_XYZ, GX_F32, 0);
         if (av_material_append_texture_layers(material, &tev, textures, &input) == 0) {
             av_material_append_untextured_stage(material, &tev, &input);
         }
@@ -566,7 +567,7 @@ void av_material_set_blend_mode(AvMaterial *material) {
         dest = av_material_blend_override_dest;
     }
     if (av_material_state.blendSource != source || av_material_state.blendDest != dest) {
-        gx_cache_set_blend_mode(1, source, dest, 0);
+        gx_cache_set_blend_mode(GX_BM_BLEND, source, dest, GX_LO_CLEAR);
         av_material_state.blendSource = source;
         av_material_state.blendDest = dest;
     }
@@ -574,63 +575,63 @@ void av_material_set_blend_mode(AvMaterial *material) {
 
 void av_material_append_texture_stage(AvTevState *tev, AvTevInput *input) {
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
     switch (input->colorMode) {
     case 1:
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, 12, input->color);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, input->color);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 2:
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, 12, input->color);
-        gx_cache_set_tev_color_op(tev->stage, 1, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, input->color);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 0:
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, input->color, 15);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, input->color, GX_CC_ZERO);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 4:
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, 10, 15);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 3);
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG2);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         tev->stage++;
         gx_cache_set_tev_direct(tev->stage);
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-        gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 0xFF);
-        gx_cache_set_tev_color_in(tev->stage, input->color, 6, 9, 15);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+        gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR_NULL);
+        gx_cache_set_tev_color_in(tev->stage, input->color, GX_CC_C2, GX_CC_TEXA, GX_CC_ZERO);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 3:
-        gx_cache_set_tev_color_in(tev->stage, 15, 15, 15, input->color);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, input->color);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     }
     switch (input->alphaMode) {
     case 1:
-        gx_cache_set_tev_alpha_in(tev->stage, 4, 7, 7, input->alpha);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 2:
-        gx_cache_set_tev_alpha_in(tev->stage, 4, 7, 7, input->alpha);
-        gx_cache_set_tev_alpha_op(tev->stage, 1, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 0:
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 4, input->alpha, 7);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_TEXA, input->alpha, GX_CA_ZERO);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 4:
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, 4);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 5:
-        gx_cache_set_tev_kalpha_sel(tev->stage, 0);
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, 6);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_kalpha_sel(tev->stage, GX_TEV_KASEL_1);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     case 3:
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
     }
     tev->stage++;
@@ -642,7 +643,7 @@ void av_material_append_texture_stage(AvTevState *tev, AvTevInput *input) {
     av_system_mathutil_data->mtxA[0][3] = 0.0f; \
     av_system_mathutil_data->mtxA[1][3] = 0.0f; \
     av_system_mathutil_data->mtxA[2][3] = 0.0f; \
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0); \
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_TEXMTX0, GX_MTX3x4); \
     mathutil_mtxA_pop(); \
     av_material_state.normalMatrixLoaded = 1
 
@@ -661,38 +662,38 @@ void av_material_append_texture_stage(AvTevState *tev, AvTevInput *input) {
 
 #define SetSphereMatrix() \
     SetSphereRows(); \
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 64, 0); \
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX0, GX_MTX3x4); \
     mathutil_mtxA_pop()
 
 static inline void AlphaLayer(AvTevState *tev, AvTevInput *input, u32 flags, s32 source) {
     gx_cache_set_tev_direct(tev->stage);
     switch (flags & 0xC0000) {
     case 0x40000:
-        gx_cache_set_tev_swap_mode_table(2, 0, 1, 2, 1);
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 2);
+        gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_GREEN);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
     case 0x80000:
-        gx_cache_set_tev_swap_mode_table(2, 0, 1, 2, 2);
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 2);
+        gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_BLUE);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
     case 0xC0000:
-        gx_cache_set_tev_swap_mode_table(2, 0, 1, 2, 3);
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 2);
+        gx_cache_set_tev_swap_mode_table(GX_TEV_SWAP2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP2);
         break;
     default:
-        gx_cache_set_tev_swap_mode(tev->stage, 0, 1);
+        gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP1);
         break;
     }
     if (flags & 0x20000) {
-        gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 36, 0, 125);
+        gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_TEXMTX2, 0, GX_PTIDENTITY);
     } else {
-        gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 60, 0, 125);
+        gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_IDENTITY, 0, GX_PTIDENTITY);
     }
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
-    gx_cache_set_tev_color_in(tev->stage, 15, 15, 15, input->color);
-    gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 4, input->alpha, 7);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, input->color);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_TEXA, input->alpha, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage++;
     tev->coord++;
 }
@@ -700,25 +701,25 @@ static inline void AlphaLayer(AvTevState *tev, AvTevInput *input, u32 flags, s32
 static inline void BumpLayer(AvTevState *tev, AvTevInput *input, s32 source) {
     s32 bump = tev->coord + 12;
 
-    gxutil_set_vtx_attr_fmt(0, 25, 1, 4, 0);
+    gxutil_set_vtx_attr_fmt(GX_VTXFMT0, GX_VA_NBT, GX_TEX_ST, GX_F32, 0);
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 60, 0, 125);
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-    gx_cache_set_tev_color_in(tev->stage, 8, 15, 15, input->color);
-    gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 0, 0);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(tev->stage, GX_CC_TEXC, GX_CC_ZERO, GX_CC_ZERO, input->color);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage++;
     tev->coord++;
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tex_coord_gen2(tev->coord, 2, bump, 60, 0, 125);
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 255);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-    gx_cache_set_tev_color_in(tev->stage, 8, 15, 15, 0);
-    gx_cache_set_tev_color_op(tev->stage, 1, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, 0);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_BUMP0, bump, GX_IDENTITY, 0, GX_PTIDENTITY);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR_NULL);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_color_in(tev->stage, GX_CC_TEXC, GX_CC_ZERO, GX_CC_ZERO, GX_CC_CPREV);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage++;
     tev->coord++;
 }
@@ -737,7 +738,7 @@ void av_material_append_sphere_map_stage(AvTevState *tev, AvTevInput *input, u8 
     GXStateColor color;
 
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
     if (av_material_state.normalMatrixLoaded == 0) {
         LoadNormalMatrix();
     }
@@ -751,18 +752,18 @@ void av_material_append_sphere_map_stage(AvTevState *tev, AvTevInput *input, u8 
     color.g = strength;
     color.b = strength;
     color.a = strength;
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
-    gx_cache_set_tev_kcolor(0, color);
-    gx_cache_set_tev_kcolor_sel(tev->stage, 12);
-    gx_cache_set_tex_coord_gen2(tev->coord, 0, 1, 30, 1, 64);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
+    gx_cache_set_tev_kcolor_sel(tev->stage, GX_TEV_KCSEL_K0);
+    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX0, 1, GX_PTTEXMTX0);
     if (multiply) {
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, input->color, 15);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, input->color, GX_CC_ZERO);
     } else {
-        gx_cache_set_tev_color_in(tev->stage, 15, 8, 14, input->color);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, input->color);
     }
-    gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage++;
     tev->coord++;
 }
@@ -772,7 +773,7 @@ void av_material_append_lit_sphere_map_stages(AvTevState *tev, AvTevInput *input
     GXStateColor color;
 
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
     if (av_material_state.normalMatrixLoaded == 0) {
         LoadNormalMatrix();
     }
@@ -786,23 +787,23 @@ void av_material_append_lit_sphere_map_stages(AvTevState *tev, AvTevInput *input
     color.g = strength;
     color.b = strength;
     color.a = strength;
-    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, 4);
-    gx_cache_set_tev_kcolor(0, color);
-    gx_cache_set_tev_kcolor_sel(tev->stage, 12);
-    gx_cache_set_tex_coord_gen2(tev->coord, 0, 1, 30, 1, 64);
-    gx_cache_set_tev_color_in(tev->stage, 15, 8, 14, 15);
-    gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 2);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 2);
+    gx_cache_set_tev_order(tev->stage, tev->coord, tev->map, GX_COLOR0A0);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
+    gx_cache_set_tev_kcolor_sel(tev->stage, GX_TEV_KCSEL_K0);
+    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX0, 1, GX_PTTEXMTX0);
+    gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG1);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG1);
     tev->stage++;
     tev->coord++;
     gx_cache_set_tev_direct(tev->stage);
-    gx_cache_set_tev_swap_mode(tev->stage, 0, 0);
-    gx_cache_set_tev_order(tev->stage, 0xFF, 0xFF, 0xFF);
-    gx_cache_set_tev_color_in(tev->stage, 15, 4, 10, input->color);
-    gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, 2);
-    gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_swap_mode(tev->stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_order(tev->stage, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_C1, GX_CC_RASC, input->color);
+    gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A1);
+    gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage++;
 }
 
@@ -828,7 +829,7 @@ void av_material_load_specular_mtxs(void) {
     mathutil_mtxA_from_view_look_at_up(&origin, &up, &half);
     mathutil_mtxA_to_mtx(view);
     SetSphereRows();
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 67, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX1, GX_MTX3x4);
     mathutil_mtxA_from_identity();
     av_system_mathutil_data->mtxA[0][0] = 0.0f;
     av_system_mathutil_data->mtxA[0][2] = 0.5f;
@@ -837,7 +838,7 @@ void av_material_load_specular_mtxs(void) {
     av_system_mathutil_data->mtxA[2][2] = 0.0f;
     av_system_mathutil_data->mtxA[2][3] = 1.0f;
     mathutil_mtxA_mult_right(view);
-    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 70, 0);
+    GXLoadTexMtxImm(av_system_mathutil_data->mtxA, GX_PTTEXMTX2, GX_MTX3x4);
     mathutil_mtxA_pop();
     av_material_state.highlightLoaded = 1;
 }
@@ -856,35 +857,35 @@ void av_material_append_specular_stages(AvTevState *tev, AvTevInput *input) {
         color.r *= av_material_specular_scale_r;
         color.g *= av_material_specular_scale_g;
         color.b *= av_material_specular_scale_b;
-        gx_cache_set_tev_kcolor(1, color);
+        gx_cache_set_tev_kcolor(GX_KCOLOR1, color);
         av_material_state.specularLoaded = 1;
     }
     if (av_material_state.normalMatrixLoaded == 0) {
         LoadNormalMatrix();
     }
     if (av_material_state.highlightLoaded == 0) {
-        gx_cache_load_tex_obj(&av_material_step_tex, 0);
+        gx_cache_load_tex_obj(&av_material_step_tex, GX_TEXMAP0);
         av_material_load_specular_mtxs();
     }
     stage = tev->stage;
     gx_cache_set_tev_direct(stage);
-    gx_cache_set_tev_swap_mode(stage, 0, 0);
-    gx_cache_set_tev_kcolor_sel(stage, 13);
-    gx_cache_set_tex_coord_gen2(tev->coord, 0, 1, 30, 1, 70);
-    gx_cache_set_tev_order(stage, tev->coord, 0, 4);
-    gx_cache_set_tev_color_in(stage, 15, 8, 14, 15);
-    gx_cache_set_tev_color_op(stage, 0, 0, 0, 1, 3);
-    gx_cache_set_tev_alpha_in(stage, 7, 7, 7, input->alpha);
-    gx_cache_set_tev_alpha_op(stage, 0, 0, 0, 1, 3);
+    gx_cache_set_tev_swap_mode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(stage, GX_TEV_KCSEL_K1);
+    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX0, 1, GX_PTTEXMTX2);
+    gx_cache_set_tev_order(stage, tev->coord, GX_TEXMAP0, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(stage, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG2);
+    gx_cache_set_tev_alpha_in(stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+    gx_cache_set_tev_alpha_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVREG2);
     gx_cache_set_tev_direct(stage + 1);
-    gx_cache_set_tev_swap_mode(stage + 1, 0, 0);
-    gx_cache_set_tev_kcolor_sel(stage + 1, 13);
-    gx_cache_set_tex_coord_gen2(tev->coord + 1, 0, 1, 30, 1, 67);
-    gx_cache_set_tev_order(stage + 1, tev->coord + 1, tev->map, 4);
-    gx_cache_set_tev_color_in(stage + 1, 15, 8, 6, input->color);
-    gx_cache_set_tev_color_op(stage + 1, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(stage + 1, 7, 7, 7, input->alpha);
-    gx_cache_set_tev_alpha_op(stage + 1, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_swap_mode(stage + 1, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    gx_cache_set_tev_kcolor_sel(stage + 1, GX_TEV_KCSEL_K1);
+    gx_cache_set_tex_coord_gen2(tev->coord + 1, GX_TG_MTX3x4, GX_TG_NRM, GX_TEXMTX0, 1, GX_PTTEXMTX1);
+    gx_cache_set_tev_order(stage + 1, tev->coord + 1, tev->map, GX_COLOR0A0);
+    gx_cache_set_tev_color_in(stage + 1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C2, input->color);
+    gx_cache_set_tev_color_op(stage + 1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(stage + 1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+    gx_cache_set_tev_alpha_op(stage + 1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     tev->stage += 2;
     tev->coord += 2;
 }
@@ -925,12 +926,12 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
             if (texture->flags & 0x20000) {
                 matrix = (texture->blend >> 8) & 3;
                 if (matrix != 0) {
-                    gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 48 + matrix * 3, 0, 125);
+                    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, 48 + matrix * 3, 0, GX_PTIDENTITY);
                 } else {
-                    gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 36, 0, 125);
+                    gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_TEXMTX2, 0, GX_PTIDENTITY);
                 }
             } else {
-                gx_cache_set_tex_coord_gen2(tev->coord, 1, source, 60, 0, 125);
+                gx_cache_set_tex_coord_gen2(tev->coord, GX_TG_MTX2x4, source, GX_IDENTITY, 0, GX_PTIDENTITY);
             }
             av_material_append_texture_stage(tev, input);
         } else if (flags & 0x2000) {
@@ -968,17 +969,17 @@ s32 av_material_append_texture_layers(AvMaterial *material, AvTevState *tev, AvT
 
 void av_material_append_untextured_stage(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
     if (av_material_state.textureCount != 0 || input->colorChanged != 0 || input->alphaChanged != 0) {
-        gx_cache_set_tev_order(tev->stage, 255, 255, 4);
-        gx_cache_set_tev_color_in(tev->stage, 15, 15, 15, input->color);
-        gx_cache_set_tev_color_op(tev->stage, 0, 0, 0, 1, 0);
-        gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
-        gx_cache_set_tev_alpha_op(tev->stage, 0, 0, 0, 1, 0);
+        gx_cache_set_tev_order(tev->stage, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, input->color);
+        gx_cache_set_tev_color_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
+        gx_cache_set_tev_alpha_op(tev->stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     } else if (input->colorChanged != 0) {
         if (input->colorChanged != 0) {
-            gx_cache_set_tev_color_in(tev->stage, 15, 15, 15, input->color);
+            gx_cache_set_tev_color_in(tev->stage, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, input->color);
         }
         if (input->alphaChanged != 0) {
-            gx_cache_set_tev_alpha_in(tev->stage, 7, 7, 7, input->alpha);
+            gx_cache_set_tev_alpha_in(tev->stage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, input->alpha);
         }
     }
     av_material_state.layerFlags[0] = -1;
@@ -989,13 +990,13 @@ void av_material_set_lit_channels(AvMaterial *material) {
     if (material->flags & 0x100) {
         if (av_material_state.lighting != 4) {
             av_material_state.lighting = 4;
-            gx_cache_set_chan_ctrl(2, 0, 0, 1.0f == av_material_ambient_color[3] ? 1 : 0, 0, 0, 2);
-            gx_cache_set_chan_ctrl(0, 1, 0, 1, av_material_light_mask, 2, av_material_specular_attn_off);
+            gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, 1.0f == av_material_ambient_color[3] ? 1 : 0, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+            gx_cache_set_chan_ctrl(GX_COLOR0, 1, GX_SRC_REG, GX_SRC_VTX, av_material_light_mask, GX_DF_CLAMP, av_material_specular_attn_off);
         }
     } else if (av_material_state.lighting != 3) {
         av_material_state.lighting = 3;
-        gx_cache_set_chan_ctrl(2, 0, 0, 0, 0, 0, 2);
-        gx_cache_set_chan_ctrl(0, 1, 0, 0, av_material_light_mask, 2, av_material_specular_attn_off);
+        gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+        gx_cache_set_chan_ctrl(GX_COLOR0, 1, GX_SRC_REG, GX_SRC_REG, av_material_light_mask, GX_DF_CLAMP, av_material_specular_attn_off);
     }
 }
 
@@ -1006,10 +1007,10 @@ void av_material_set_unlit_color(AvMaterial *material, AvTevInput *input) {
         if (av_material_state.lighting != 2) {
             av_material_state.lighting = 2;
             if (1.0f == av_material_ambient_color[3]) {
-                gx_cache_set_chan_ctrl(4, 0, 1, 1, 0, 0, 2);
+                gx_cache_set_chan_ctrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
             } else {
-                gx_cache_set_chan_ctrl(2, 0, 0, 0, 0, 0, 2);
-                gx_cache_set_chan_ctrl(0, 0, 1, 1, 0, 0, 2);
+                gx_cache_set_chan_ctrl(GX_ALPHA0, 0, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+                gx_cache_set_chan_ctrl(GX_COLOR0, 0, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
             }
         }
     } else {
@@ -1022,7 +1023,7 @@ void av_material_set_unlit_color(AvMaterial *material, AvTevInput *input) {
             color = material->material;
         }
         color.a = material->alpha * av_material_ambient_color[3];
-        GXSetTevColor(1, color);
+        GXSetTevColor(GX_TEVREG0, color);
         input->color = AV_COLOR_REG0;
         input->alpha = AV_ALPHA_REG0;
     }
@@ -1041,23 +1042,23 @@ void av_material_update_specular_color(AvMaterial *material) {
 }
 
 void av_material_setup_mul_color_stage(s32 stage) {
-    gx_cache_set_tev_kcolor_sel(stage, 14);
-    gx_cache_set_tev_kalpha_sel(stage, 30);
+    gx_cache_set_tev_kcolor_sel(stage, GX_TEV_KCSEL_K2);
+    gx_cache_set_tev_kalpha_sel(stage, GX_TEV_KASEL_K2_A);
     gx_cache_set_tev_direct(stage);
-    gx_cache_set_tev_order(stage, 255, 255, 255);
-    gx_cache_set_tev_color_in(stage, 15, 0, 14, 15);
-    gx_cache_set_tev_color_op(stage, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(stage, 7, 0, 6, 7);
-    gx_cache_set_tev_alpha_op(stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_order(stage, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(stage, GX_CC_ZERO, GX_CC_CPREV, GX_CC_KONST, GX_CC_ZERO);
+    gx_cache_set_tev_color_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(stage, GX_CA_ZERO, GX_CA_APREV, GX_CA_KONST, GX_CA_ZERO);
+    gx_cache_set_tev_alpha_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
 }
 
 void av_material_setup_add_color_stage(s32 stage) {
-    gx_cache_set_tev_kcolor_sel(stage, 15);
-    gx_cache_set_tev_kalpha_sel(stage, 31);
+    gx_cache_set_tev_kcolor_sel(stage, GX_TEV_KCSEL_K3);
+    gx_cache_set_tev_kalpha_sel(stage, GX_TEV_KASEL_K3_A);
     gx_cache_set_tev_direct(stage);
-    gx_cache_set_tev_order(stage, 255, 255, 255);
-    gx_cache_set_tev_color_in(stage, 0, 15, 15, 14);
-    gx_cache_set_tev_color_op(stage, 0, 0, 0, 1, 0);
-    gx_cache_set_tev_alpha_in(stage, 0, 7, 7, 6);
-    gx_cache_set_tev_alpha_op(stage, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_order(stage, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    gx_cache_set_tev_color_in(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_KONST);
+    gx_cache_set_tev_color_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    gx_cache_set_tev_alpha_in(stage, GX_CA_APREV, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
+    gx_cache_set_tev_alpha_op(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
 }

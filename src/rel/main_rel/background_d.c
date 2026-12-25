@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "types.h"
@@ -25,7 +26,7 @@ static inline void bg_begin_quad(void) {
     gxutil_set_vtx_desc_direct(0x2200);
     mathutil_mtxA_push();
     mathutil_mtxA_from_identity();
-    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
+    GXLoadPosMtxImm(av_system_mathutil_data->mtxA, GX_PNMTX0);
     mathutil_mtxA_pop();
 }
 
@@ -73,8 +74,8 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
             return;
         }
         col = sprites->color;
-        gx_cache_set_tev_kcolor(0, col);
-        GXBegin(0x90, 0, 8);
+        gx_cache_set_tev_kcolor(GX_KCOLOR0, col);
+        GXBegin(GX_TRIANGLES, GX_VTXFMT0, 8);
         start = sprites;
         remaining--;
         sprites++;
@@ -96,7 +97,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
             remaining--;
             sprites++;
         }
-        GXBegin(0x80, 0, (u16)(n * 4));
+        GXBegin(GX_QUADS, GX_VTXFMT0, (u16)(n * 4));
         sprites = start;
         while (n > 0) {
             if (!(sprites->flags & 1)) {
@@ -132,7 +133,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
 
 /* Eight empty vertices in front of the quad (retail does this before every sprite). */
 static inline void bg_draw_empty_triangles(void) {
-    GXBegin(0x90, 0, 8);
+    GXBegin(GX_TRIANGLES, GX_VTXFMT0, 8);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(0.0f, 0.0f, 0.0f);
@@ -164,9 +165,9 @@ void bg_draw_sprite(BgSprite *sprite) {
     sprite->flags &= ~1;
     bg_begin_quad();
     col = sprite->color;
-    gx_cache_set_tev_kcolor(0, col);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, col);
     bg_draw_empty_triangles();
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     size = sprite->size;
     neg = -size;
     mathutil_mtxA_push();
@@ -212,9 +213,9 @@ void bg_draw_quad(BackgroundQuad *quad) {
     quad->flags &= ~1;
     bg_begin_quad();
     color = quad->color;
-    gx_cache_set_tev_kcolor(0, color);
+    gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
     bg_draw_empty_triangles();
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     size = quad->half_size;
     neg = -size;
     mathutil_mtxA_push();
@@ -255,9 +256,9 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
     } else {
         quad->flags &= ~1;
         color = quad->color;
-        gx_cache_set_tev_kcolor(0, color);
+        gx_cache_set_tev_kcolor(GX_KCOLOR0, color);
         bg_draw_empty_triangles();
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         size = quad->half_size;
         neg = -size;
         mathutil_mtxA_push();
@@ -289,9 +290,9 @@ void bg_draw_sprite_nostate(BgSprite *sprite) {
     } else {
         sprite->flags &= ~1;
         col = sprite->color;
-        gx_cache_set_tev_kcolor(0, col);
+        gx_cache_set_tev_kcolor(GX_KCOLOR0, col);
         bg_draw_empty_triangles();
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         size = sprite->size;
         neg = -size;
         mathutil_mtxA_push();

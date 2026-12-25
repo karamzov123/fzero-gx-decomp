@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXEnum.h"
 #include "game/main_rel/car_flags.h"
 #include "game/race_state.h"
 #include "game/replay_event_names.h"
@@ -333,7 +334,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         } else {
             roll_angle = 0;
         }
-        objput_set_z_mode(1, 3, 0);
+        objput_set_z_mode(1, GX_LEQUAL, 0);
         objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
         if (((light->flags >> 27) & 1) == 0) {
             dir_z = beam_dir.z;
@@ -461,7 +462,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         }
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
     }
 }
 
@@ -504,10 +505,10 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     mtx[1][2] = 0.0f;
     gx_cache_set_ind_tex_mtx(s.indTexMtxId, mtx, 1);
 
-    gx_cache_set_tex_coord_gen2(s.coord, 1, 4, 0x3c, 0, 0x7d);
+    gx_cache_set_tex_coord_gen2(s.coord, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     gx_cache_set_ind_tex_order(s.indStage, s.coord, s.map);
-    gx_cache_set_ind_tex_coord_scale(s.indStage, 0, 0);
-    gx_cache_set_tev_ind_warp(0, s.indStage, 1, 0, s.indTexMtxId);
+    gx_cache_set_ind_tex_coord_scale(s.indStage, GX_ITS_1, GX_ITS_1);
+    gx_cache_set_tev_ind_warp(GX_TEVSTAGE0, s.indStage, 1, 0, s.indTexMtxId);
 
     s.indStage++;
     s.coord++;
@@ -740,7 +741,7 @@ void sun_flare_draw_node(OrdTblNode *ord_node) {
             if (intensity < limit_low) intensity_clamped = limit_low;
         }
         ray_dim = 1.0f - 0.7f * intensity_clamped;
-        objput_set_z_mode(1, 3, 0);
+        objput_set_z_mode(1, GX_LEQUAL, 0);
         angle_base = 24576.0f;
         ray_model = flare->model;
         angle = angle_base + 8192.0f * (0.7f * screen_x + screen_y);
@@ -772,13 +773,13 @@ void sun_flare_draw_node(OrdTblNode *ord_node) {
         }
         mathutil_mtxA_pop();
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
-        objput_set_z_mode(1, 3, 1);
+        objput_set_z_mode(1, GX_LEQUAL, 1);
         halo_angle_range = 4096.0f;
         halo_angle_base = 24576.0f;
         halo_model = flare->model;
         halo_angle = halo_angle_base + halo_angle_range * (screen_x + (0.5f * screen_y));
         if (intensity > 0.0f) {
-            objput_set_z_mode(1, 3, 0);
+            objput_set_z_mode(1, GX_LEQUAL, 0);
             mathutil_mtxA_rotate_z((s16)halo_angle);
             max_intensity = 1.0f;
             halo_level = intensity;
@@ -794,7 +795,7 @@ void sun_flare_draw_node(OrdTblNode *ord_node) {
             objput_draw_model_immediate(halo_model);
             gx_cache_set_alpha_update(1);
             objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
-            objput_set_z_mode(1, 3, 1);
+            objput_set_z_mode(1, GX_LEQUAL, 1);
         }
         mathutil_mtxA_pop();
     }
@@ -1064,11 +1065,11 @@ void StarterDisp(void *context) {
     gxutil_draw_noop();
     gxutil_set_vtx_desc_direct(512);
     gx_cache_set_num_tev_stages(1);
-    gx_cache_set_tev_order(0, 255, 255, 255);
-    gx_cache_set_tev_op(0, 4);
-    gx_cache_set_blend_mode(1, 0, 1, 0);
-    gx_cache_set_z_mode(1, 7, 1);
-    gx_cache_set_cull_mode(1);
+    gx_cache_set_tev_order(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    gx_cache_set_tev_op(GX_TEVSTAGE0, GX_PASSCLR);
+    gx_cache_set_blend_mode(GX_BM_BLEND, GX_BL_ZERO, GX_BL_ONE, GX_LO_CLEAR);
+    gx_cache_set_z_mode(1, GX_ALWAYS, 1);
+    gx_cache_set_cull_mode(GX_CULL_FRONT);
     for (i = 0; i < 6; i++) {
         face = &starter_box_faces[i];
         vertices = (Vec3 *)starter_box_vertices;
@@ -1076,14 +1077,14 @@ void StarterDisp(void *context) {
         loc[1] = vertices[face->corner[1]];
         loc[2] = vertices[face->corner[2]];
         loc[3] = vertices[face->corner[3]];
-        GXBegin(128, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(loc[0].x, loc[0].y, loc[0].z);
         GXPosition3f32(loc[1].x, loc[1].y, loc[1].z);
         GXPosition3f32(loc[2].x, loc[2].y, loc[2].z);
         GXPosition3f32(loc[3].x, loc[3].y, loc[3].z);
     }
-    gx_cache_set_cull_mode(0);
-    objput_set_z_mode(1, 1, 1);
+    gx_cache_set_cull_mode(GX_CULL_NONE);
+    objput_set_z_mode(1, GX_LESS, 1);
     models = scene_models;
     for (pass = STARTER_PASS_NORMAL; pass <= (is_four_view ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); pass++) {
         mathutil_mtxA_from_mtxB();
@@ -1155,7 +1156,7 @@ void StarterDisp(void *context) {
         mathutil_mtxA_pop();
         if (pass == STARTER_PASS_MIRRORED) av_disp_set_cull_flip(0);
     }
-    objput_set_z_mode(1, 3, 1);
+    objput_set_z_mode(1, GX_LEQUAL, 1);
     }
     }
 }
@@ -1539,7 +1540,7 @@ void starter_load_compo(void) {
         starter_compo_jpeg =
             (uintptr_t)alloc_from_heap(__OSCurrHeap, starter_compo_max_jpeg_size, "bg_common.c", BG_COMMON_LINE(0x847));
     }
-    size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
+    size = GXGetTexBufferSize(0x80, 0x80, GX_TF_RGBA8, 0, 0);
     starter_compo_image_size = size;
     if (starter_compo_images[0] != 0 || starter_compo_images[1] != 0 || starter_compo_jpeg_work != 0) {
         OSReport("already allocated jpeg_buff!\n");
@@ -1562,7 +1563,7 @@ void starter_load_compo(void) {
             if (tex->replaceable == 1) {
                 starter_compo_tex_objs[starter_compo_tex_obj_count++] = (uintptr_t)tex->object;
                 GXInitTexObj(tex->object, starter_compo_images[starter_compo_image_index], 0x80,
-                             0x80, 6, 0, 0, 0);
+                             0x80, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, 0);
             }
             tex++;
         }

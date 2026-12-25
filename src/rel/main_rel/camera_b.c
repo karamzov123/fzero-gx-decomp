@@ -815,12 +815,12 @@ void camera_update_view_preset(GameCamera *cam) {
         cam->saved_view_preset = value;
         if ((s8)controller != -1 && mode_current != MD_TITLE && !game_is_menu_open()) {
             if (replay_is_playing()) {
-                if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, 2) ||
-                    PAD_BIT(pad_buttons[(s8)controller].repeat.analog, 2)) {
+                if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, PAD_DOWN) ||
+                    PAD_BIT(pad_buttons[(s8)controller].repeat.analog, PAD_STICK_DOWN)) {
                     value++;
                 }
-                if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, 3) ||
-                    PAD_BIT(pad_buttons[(s8)controller].repeat.analog, 3)) {
+                if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, PAD_UP) ||
+                    PAD_BIT(pad_buttons[(s8)controller].repeat.analog, PAD_STICK_UP)) {
                     value--;
                 }
             } else {
