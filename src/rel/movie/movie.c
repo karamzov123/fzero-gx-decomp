@@ -1169,7 +1169,7 @@ void movie_mpeg_play_main(void *context) {
             if (start > sFrame.movie_frame_number || sFrame.movie_frame_number >= end) {
                 continue;
             }
-            textY = (screen_is_wide() ? 360 : 334);
+            textY = screen_is_wide() ? 360 : 334;
             maxDuration = MAX(duration, maxDuration);
 #if VERSION != VERSION_JPN
             if (!sSubtitles) {

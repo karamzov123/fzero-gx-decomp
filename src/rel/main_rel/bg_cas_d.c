@@ -237,10 +237,10 @@ void bg_met_update_comets(BgMetWork *group) {
     }
     density = group->comet_density;
     i = 0;
-    delta = (0.1f) * (target_density - density);
-    max_count = (100.0f);
+    delta = 0.1f * (target_density - density);
+    max_count = 100.0f;
     group->comet_density = density + delta;
-    active_count = (max_count * group->comet_density);
+    active_count = max_count * group->comet_density;
     do {
         s32 count = em->life;
         if (count != 0) {
@@ -257,8 +257,8 @@ void bg_met_update_comets(BgMetWork *group) {
             em->pos.x += em->vel.x;
             em->pos.y += em->vel.y;
             em->pos.z += em->vel.z;
-            em->rot_x = (em->rot_x + em->spin_x);
-            em->rot_y = (em->rot_y + em->spin_y);
+            em->rot_x = em->rot_x + em->spin_x;
+            em->rot_y = em->rot_y + em->spin_y;
             em->prev = em->pos;
             if (em->life >= 0x3C) {
                 if (em->alpha < 1.0f) {
@@ -333,7 +333,7 @@ void bg_met_draw_comets(BgMetWork *owner) {
                 mathutil_mtxA_tf_point(&mid, &mid);
                 mathutil_mtxA_tf_point(&a, &a);
                 mathutil_mtxA_tf_point(&b, &b);
-                mathutil_calc_look_at_pitch_yaw( (Vec3 *)(void *)(&a), (Vec3 *)(void *)(&b), &rx, &ry);
+                mathutil_calc_look_at_pitch_yaw((Vec3 *)(void *)(&a), (Vec3 *)(void *)(&b), &rx, &ry);
                 mathutil_mtxA_from_translate(&mid);
                 mathutil_mtxA_rotate_y(ry);
                 mathutil_mtxA_rotate_x(rx);

@@ -136,7 +136,7 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
         OSFreeToHeapFileLine(heap, allocation, file, line);
     }
 
-    entry = (((DelayFreeEntry *)&alloc_delayed_frees));
+    entry = ((DelayFreeEntry *)&alloc_delayed_frees);
     remaining = 0x20;
     while (remaining > 0) {
         if (entry->ptr == NULL) {
@@ -156,7 +156,7 @@ void alloc_free_delayed(int heap, void *allocation, u32 frames, const char *file
 
 void *alloc_from_extra_mem_top(uintptr_t size, u32 align) {
     uintptr_t start;
-    start = (align * ((av_system_extra_mem_top - size) / align));
+    start = align * ((av_system_extra_mem_top - size) / align);
     if ((align * ((av_system_extra_mem_top - size) / align)) < av_system_extra_mem_bottom) {
     start = 0;
     return (void *)start;
@@ -220,7 +220,7 @@ void fade_begin(s32 fade_in, u8 duration, TaskManager *value) {
 
     if (data->event_id != -1) {
         fade_stop();
-        fade_work.start_alpha = (65535.0f * fade_calc_alpha(&fade_work));
+        fade_work.start_alpha = 65535.0f * fade_calc_alpha(&fade_work);
     } else if (fade_in != 0) {
         data->start_alpha = -1;
     } else {
@@ -275,15 +275,15 @@ f32 fade_get_progress(void) {
     f32 ratio;
 
     if ((fade_work.flags & 1) == 0) {
-        return (-1.0f);
+        return -1.0f;
     }
 
     ratio = (f32)fade_work.timer / fade_work.duration;
     if (ratio < 0.0f) {
-        return (0.0f);
+        return 0.0f;
     }
     if (ratio > 1.0f) {
-        return (1.0f);
+        return 1.0f;
     }
     return ratio;
 }
@@ -382,7 +382,7 @@ void fade_ctrl(void *context) {
     }
     if ((obj->flags & 1) == 0) {
         obj->event_id = -1;
-        obj->start_alpha = (65535.0f * value);
+        obj->start_alpha = 65535.0f * value;
         event_finish_current();
     }
 }

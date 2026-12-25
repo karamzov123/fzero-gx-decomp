@@ -1804,8 +1804,8 @@ void customize_update_text_menu(s16 last_item, MenuEntry *entries, s16 back_subm
     }
     for (; entries[i].submode != -1; i++) {
         MenuEntry *e = &entries[i];
-        x = (e->column * 24 + 50);
-        y = (e->row * 24 + 50);
+        x = e->column * 24 + 50;
+        y = e->row * 24 + 50;
         font_set_pos(x, y);
         font_printf("%s", e->label);
         if (i == system_cursor.selected) {

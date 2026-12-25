@@ -4160,9 +4160,9 @@ static void customize_set_shop_top_frame(FontDrawPacket *packet, s32 selected) {
     packet->scale_y *= 9.45f;
     packet->flags = 10;
     if (selected) {
-        packet->color.r = (40.0f + (40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
-        packet->color.g = (80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
-        packet->color.b = (80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f)));
+        packet->color.r = 40.0f + (40.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f));
+        packet->color.g = 80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f));
+        packet->color.b = 80.0f + (80.0f * mathutil_sin(16384.0f + 65536.0f * (game_menu_frame_count % 60) / 60.0f));
     } else {
         packet->color = (GXColor){0, 0, 0, 0};
     }

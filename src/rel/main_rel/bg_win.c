@@ -137,7 +137,7 @@ char *bg_win_translate_string(char *name) {
         return name;
     }
 
-    name_length = ((u32)strlen(name));
+    name_length = (u32)strlen(name);
     for (index = 0; index < table->count; index++) {
         BgWinStringEntry *entry = (BgWinStringEntry *)((u8 *)table + table->entries_offset) + index;
         if (name_length == entry->length &&

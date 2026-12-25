@@ -169,7 +169,7 @@ void replay_find_prev_input(ReplayInput *value, ReplayInput **cursor, u8 index) 
     ReplayInput *entry;
 
     // Move backward through replay entries until the requested flag or boundary is found.
-    target = ((u8)(index | 4));
+    target = (u8)(index | 4);
     inputs = replay_state.buffer->inputs;
     *cursor = value;
 
@@ -194,7 +194,7 @@ u8 replay_find_next_input(ReplayInput *value, ReplayInput **cursor, u8 index_u8)
     u8 raw;
     u8 flags;
 
-    target = ((u8)(index | 4));
+    target = (u8)(index | 4);
     inputs = replay_state.buffer->inputs;
 
     if (replay_state.at_first_input != 0) {
@@ -694,7 +694,7 @@ void replay_pack(void) {
     human_count++;
     }
     }
-    human_count = (human_count & 0xFF);
+    human_count = human_count & 0xFF;
     for (i = 0; i < human_count; i++) {
     replay_write_bits(stream, bit_pos, replay_state.wheel_steering[i], 1, 0x8C000);
     }
@@ -819,7 +819,7 @@ u32 replay_get_total_frames(void) {
 }
 
 u8 replay_can_be_saved(void) {
-    return ((PPC_CNTLZW(((replay_flags >> 4) & 0x1)) >> 5) & 0xFF);
+    return (PPC_CNTLZW(((replay_flags >> 4) & 0x1)) >> 5) & 0xFF;
 }
 
 s32 replay_get_events_at_frame(u32 key, ReplayEventInfo *out) {

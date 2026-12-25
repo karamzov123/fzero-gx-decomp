@@ -177,14 +177,14 @@ void bg_big_init_water_motion(u8 idx) {
     for (i = 0; i < 3; i++) {
         switch (idx) {
         case 0:
-            p->scroll[i].vel.x = (0.2f / 60.0f);
-            p->scroll[i].vel.y = (0.3f / 60.0f);
+            p->scroll[i].vel.x = 0.2f / 60.0f;
+            p->scroll[i].vel.y = 0.3f / 60.0f;
             p->warp[i].scale.x = 0.25f;
             p->warp[i].scale.y = 0.25f;
             break;
         case 1:
-            p->scroll[i].vel.x = (0.1f / 60.0f);
-            p->scroll[i].vel.y = (0.15f / 60.0f);
+            p->scroll[i].vel.x = 0.1f / 60.0f;
+            p->scroll[i].vel.y = 0.15f / 60.0f;
             p->warp[i].scale.x = 0.3f;
             p->warp[i].scale.y = 0.25f;
             break;

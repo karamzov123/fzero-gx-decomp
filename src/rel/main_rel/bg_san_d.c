@@ -140,7 +140,7 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
     saved_arg = view_count_mask;
     entry = container->spots.lights;
     for (count = container->spots.count; count > 0; count--, entry++) {
-        if (((1) & ((entry->flags >> 28)))) {
+        if ((1 & ((entry->flags >> 28)))) {
             entry->color.x = 0.65f;
             entry->color.y = 0.75f;
             entry->color.z = 1.0f;

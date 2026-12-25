@@ -109,7 +109,7 @@ void bg_tow_update_windows(BgTowWork *work) {
         if (work->window_tex_t[i] <= -0.923f) {
             work->window_tex_s[i] = -0.95f;
             work->window_tex_t[i] = -0.923f;
-            work->tex_row[i] = ((work->window_tex_t[i] - 0.005f) / -0.032f);
+            work->tex_row[i] = (work->window_tex_t[i] - 0.005f) / -0.032f;
         }
 
         if (work->window_tex_t[i] == -0.923f) {
@@ -118,7 +118,7 @@ void bg_tow_update_windows(BgTowWork *work) {
                 work->window_tex2_t[i] = 0.0f;
                 work->window_tex_s[i] = 0.031f;
                 work->window_tex_t[i] = 0.005f;
-                work->tex_row[i] = ((work->window_tex_t[i] - 0.005f) / -0.032f);
+                work->tex_row[i] = (work->window_tex_t[i] - 0.005f) / -0.032f;
             }
         }
     }
@@ -135,7 +135,7 @@ void bg_tow_draw_windows(BgTowWork *work) {
         if (obj->draw_area_mask == 0xFFFFFFFF || (obj->draw_area_mask & current_background.draw_area_mask) != 0) {
             mathutil_mtxA_from_mtxB_mult_right(work->windowMtx[i]);
             mathutil_mtxA_scale(&obj->scale);
-            mathutil_mtxA_translate(&(work->model)->center);
+            mathutil_mtxA_translate(&work->model->center);
             gxutil_load_pos_nrm_mtxA();
             mathutil_mtx_from_identity(window_tex_mtx);
             window_tex_mtx[0][3] = work->window_tex_s[i];
@@ -320,7 +320,7 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
         work->windows[work->windowCount] = obj;
         work->window_tex_s[work->windowCount] = -0.95f + 0.981f * rand_unit();
         work->window_tex_t[work->windowCount] = 0.005f + -0.928f * rand_unit();
-        work->tex_row[work->windowCount] = ((work->window_tex_t[work->windowCount] - 0.005f) / -0.032f);
+        work->tex_row[work->windowCount] = (work->window_tex_t[work->windowCount] - 0.005f) / -0.032f;
         work->window_tex2_t[work->windowCount] = 0.0f;
         mathutil_mtxA_from_translate(&obj->pos);
         mathutil_mtxA_rotate_z(obj->rot_z);

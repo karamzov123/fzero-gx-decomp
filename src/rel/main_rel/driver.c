@@ -282,7 +282,7 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     obj->head_roll = 0.0f;
     vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.0f);
     obj->chara_id = chara_id;
-    obj->in_custom_car = (kind >= 0x29);
+    obj->in_custom_car = kind >= 0x29;
     if (obj->in_custom_car != 0) {
         if (chara_id == CHARA_DAI) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
@@ -367,11 +367,11 @@ void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat) 
     driver->part_count = rob_100_part_counts[index];
 
     if (arc != -1) {
-        archive_set_enabled( (1));
-        archive_set_disc_fallback( (1));
+        archive_set_enabled(1);
+        archive_set_disc_fallback(1);
         ArchiveSetCurrent(arc);
     } else {
-        archive_set_enabled( (0));
+        archive_set_enabled(0);
     }
 
     archive_change_dir("chara");
@@ -381,8 +381,8 @@ void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat) 
     sprintf(buffer, "%s_100.gma", format_value);
     driver->model = archive_load_gma(buffer, driver->textures);
     archive_change_dir("..");
-    archive_set_enabled( (0));
-    archive_set_disc_fallback( (0));
+    archive_set_enabled(0);
+    archive_set_disc_fallback(0);
     driver_init_pose(driver, 0, car_kind, chara_id, seat);
 }
 
@@ -727,7 +727,7 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     dir.z = tip.z - av_system_mathutil_data->mtxA[2][3];
     dist = mathutil_sqrt(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
     mathutil_vec_normalize_len(&dir);
-    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&dir));
+    skl_set_mtxA_rot_from_x_axis((Vec3 *)(void *)(&dir));
 
     upper_len = obj->upper_arm;
     r1sq = upper_len * upper_len;
@@ -745,14 +745,14 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     mid.y = mtx[1][3] + bend.y;
     mid.z = mtx[2][3] + bend.z;
     mathutil_vec_normalize_len(&bend);
-    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&bend));
+    skl_set_mtxA_rot_from_x_axis((Vec3 *)(void *)(&bend));
     mathutil_mtxA_to_mtx(mtx);
 
     bend.x = tip.x - mid.x;
     bend.y = tip.y - mid.y;
     bend.z = tip.z - mid.z;
     mathutil_vec_normalize_len(&bend);
-    skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&bend));
+    skl_set_mtxA_rot_from_x_axis((Vec3 *)(void *)(&bend));
     mathutil_mtxA_set_translate(&mid);
     mathutil_mtxA_to_mtx(second_mtx);
     mathutil_mtxA_pop();

@@ -109,7 +109,7 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
         slope[i + 1] = (2.0f * (times[i + 2] - times[i])) - (q * diff[i]);
     }
 
-    coefs[count - 2] -= (diff[count - 2] * coefs[count - 1]);
+    coefs[count - 2] -= diff[count - 2] * coefs[count - 1];
 
     for (i = count - 2; i > 0; i--) {
         coefs[i] = (coefs[i] - (diff[i] * coefs[i + 1])) / slope[i];

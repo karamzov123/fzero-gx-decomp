@@ -257,14 +257,14 @@ void MPVMC16_OneRefV2(MPVMCContext *context) {
             bottom2 = BE32(((const u32 *)reference1)[2]);
             top3 = BE32(((const u32 *)reference0)[3]);
             bottom3 = BE32(((const u32 *)reference1)[3]);
-            output[0] = BE32((((top0) & (bottom0)) + ((((top0) ^ (bottom0)) & (high_bits)) >> 1) +
-                         (((top0) ^ (bottom0)) & (low_bits))));
-            output[1] = BE32((((top1) & (bottom1)) + ((((top1) ^ (bottom1)) & (high_bits)) >> 1) +
-                         (((top1) ^ (bottom1)) & (low_bits))));
-            output[16] = BE32((((top2) & (bottom2)) + ((((top2) ^ (bottom2)) & (high_bits)) >> 1) +
-                          (((top2) ^ (bottom2)) & (low_bits))));
-            output[17] = BE32((((top3) & (bottom3)) + ((((top3) ^ (bottom3)) & (high_bits)) >> 1) +
-                          (((top3) ^ (bottom3)) & (low_bits))));
+            output[0] = BE32((((top0) & bottom0) + (((top0 ^ bottom0) & high_bits) >> 1) +
+                         ((top0 ^ bottom0) & low_bits)));
+            output[1] = BE32((((top1) & bottom1) + (((top1 ^ bottom1) & high_bits) >> 1) +
+                         ((top1 ^ bottom1) & low_bits)));
+            output[16] = BE32((((top2) & bottom2) + (((top2 ^ bottom2) & high_bits) >> 1) +
+                          ((top2 ^ bottom2) & low_bits)));
+            output[17] = BE32((((top3) & bottom3) + (((top3 ^ bottom3) & high_bits) >> 1) +
+                          ((top3 ^ bottom3) & low_bits)));
             reference0 += stride;
             reference1 += stride;
             output += 2;
@@ -298,14 +298,14 @@ void MPVMC16_OneRefV2(MPVMCContext *context) {
             bottom2 = (bottom2 << 8) | (bottom3 >> 24);
             tail0 = (top3 << 8) | tail0;
             tail1 = (bottom3 << 8) | tail1;
-            output[0] = BE32((((top0) & (bottom0)) + ((((top0) ^ (bottom0)) & (high_bits)) >> 1) +
-                         (((top0) ^ (bottom0)) & (low_bits))));
-            output[1] = BE32((((top1) & (bottom1)) + ((((top1) ^ (bottom1)) & (high_bits)) >> 1) +
-                         (((top1) ^ (bottom1)) & (low_bits))));
-            output[16] = BE32((((top2) & (bottom2)) + ((((top2) ^ (bottom2)) & (high_bits)) >> 1) +
-                          (((top2) ^ (bottom2)) & (low_bits))));
-            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits))));
+            output[0] = BE32((((top0) & bottom0) + (((top0 ^ bottom0) & high_bits) >> 1) +
+                         ((top0 ^ bottom0) & low_bits)));
+            output[1] = BE32((((top1) & bottom1) + (((top1 ^ bottom1) & high_bits) >> 1) +
+                         ((top1 ^ bottom1) & low_bits)));
+            output[16] = BE32((((top2) & bottom2) + (((top2 ^ bottom2) & high_bits) >> 1) +
+                          ((top2 ^ bottom2) & low_bits)));
+            output[17] = BE32((((tail0) & tail1) + (((tail0 ^ tail1) & high_bits) >> 1) +
+                          ((tail0 ^ tail1) & low_bits)));
             output += 2;
             if (row == 7) {
                 output += 16;
@@ -337,14 +337,14 @@ void MPVMC16_OneRefV2(MPVMCContext *context) {
             bottom2 = (bottom2 << 16) | (bottom3 >> 16);
             tail0 = (top3 << 16) | tail0;
             tail1 = (bottom3 << 16) | tail1;
-            output[0] = BE32((((top0) & (bottom0)) + ((((top0) ^ (bottom0)) & (high_bits)) >> 1) +
-                         (((top0) ^ (bottom0)) & (low_bits))));
-            output[1] = BE32((((top1) & (bottom1)) + ((((top1) ^ (bottom1)) & (high_bits)) >> 1) +
-                         (((top1) ^ (bottom1)) & (low_bits))));
-            output[16] = BE32((((top2) & (bottom2)) + ((((top2) ^ (bottom2)) & (high_bits)) >> 1) +
-                          (((top2) ^ (bottom2)) & (low_bits))));
-            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits))));
+            output[0] = BE32((((top0) & bottom0) + (((top0 ^ bottom0) & high_bits) >> 1) +
+                         ((top0 ^ bottom0) & low_bits)));
+            output[1] = BE32((((top1) & bottom1) + (((top1 ^ bottom1) & high_bits) >> 1) +
+                         ((top1 ^ bottom1) & low_bits)));
+            output[16] = BE32((((top2) & bottom2) + (((top2 ^ bottom2) & high_bits) >> 1) +
+                          ((top2 ^ bottom2) & low_bits)));
+            output[17] = BE32((((tail0) & tail1) + (((tail0 ^ tail1) & high_bits) >> 1) +
+                          ((tail0 ^ tail1) & low_bits)));
             output += 2;
             if (row == 7) {
                 output += 16;
@@ -376,14 +376,14 @@ void MPVMC16_OneRefV2(MPVMCContext *context) {
             bottom2 = (bottom2 << 24) | (bottom3 >> 8);
             tail0 = (top3 << 24) | (tail0 >> 8);
             tail1 = (bottom3 << 24) | (tail1 >> 8);
-            output[0] = BE32((((top0) & (bottom0)) + ((((top0) ^ (bottom0)) & (high_bits)) >> 1) +
-                         (((top0) ^ (bottom0)) & (low_bits))));
-            output[1] = BE32((((top1) & (bottom1)) + ((((top1) ^ (bottom1)) & (high_bits)) >> 1) +
-                         (((top1) ^ (bottom1)) & (low_bits))));
-            output[16] = BE32((((top2) & (bottom2)) + ((((top2) ^ (bottom2)) & (high_bits)) >> 1) +
-                          (((top2) ^ (bottom2)) & (low_bits))));
-            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits))));
+            output[0] = BE32((((top0) & bottom0) + (((top0 ^ bottom0) & high_bits) >> 1) +
+                         ((top0 ^ bottom0) & low_bits)));
+            output[1] = BE32((((top1) & bottom1) + (((top1 ^ bottom1) & high_bits) >> 1) +
+                         ((top1 ^ bottom1) & low_bits)));
+            output[16] = BE32((((top2) & bottom2) + (((top2 ^ bottom2) & high_bits) >> 1) +
+                          ((top2 ^ bottom2) & low_bits)));
+            output[17] = BE32((((tail0) & tail1) + (((tail0 ^ tail1) & high_bits) >> 1) +
+                          ((tail0 ^ tail1) & low_bits)));
             output += 2;
             if (row == 7) {
                 output += 16;

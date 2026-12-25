@@ -730,7 +730,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
             *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (result_list_count - result_page_rows));
             n = *target;
             x = *pos;
-            near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
+            near = (x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1);
             if (near != 0) {
                 *pos = (f32)n;
             }
@@ -769,7 +769,7 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
             result_list_previous_scroll = *pos;
             n = *target;
             x = *pos;
-            near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
+            near = (x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1);
             if (near != 0) {
                 *pos = (f32)n;
                 elapsed = result_list_scroll_end;

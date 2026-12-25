@@ -902,7 +902,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             } else {
                 src = &pos;
                 dst = &a;
-                if (mathutil_vec_distance_sq(dst, src) > (model->radius) * model->radius) {
+                if (mathutil_vec_distance_sq(dst, src) > model->radius * model->radius) {
                     continue;
                 }
                 mathutil_mtxA_rigid_inv_tf_point(src, dst);
@@ -1303,7 +1303,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         }
         if (flags & 0x20000) {
             tmpItem = item;
-            result = (coli_walk_to_sect(point, &tmpRatio, index, &tmpItem, 1));
+            result = coli_walk_to_sect(point, &tmpRatio, index, &tmpItem, 1);
             if (result < 0) {
                 ratio = coli_get_sect_ratio(point, index, item);
             } else {
@@ -1312,7 +1312,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
                 item = tmpItem;
             }
         } else {
-            index = (coli_walk_to_sect(point, &ratio, index, &item, 0));
+            index = coli_walk_to_sect(point, &ratio, index, &item, 0);
         }
         if (index < 0) {
             if (ctx) coli_skip(ctx);
@@ -2166,7 +2166,7 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
     s32 *index_ptr;
     f32 depth;
     f32 scale;
-    half_side = (0.5f * side);
+    half_side = 0.5f * side;
     wall_x = 0.5f;
     if (side > 0.0f) {
         wall_x = -0.5f;
@@ -4770,7 +4770,7 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
     }
     if (point_only) {
         mtx = LC_MTXA;
-        psvec_set(out, (2[mtx])[3], (1[mtx])[3], (0[mtx])[3]);
+        psvec_set(out, 2[mtx][3], 1[mtx][3], 0[mtx][3]);
     }
 }
 
@@ -4803,7 +4803,7 @@ int coli_find_sect_near_start(Vec3 *pos, f32 *out) {
             index = object->segment_count - 1;
         }
         do {
-            result = (coli_find_sect_on_branch(pos, &value, index--, 0, 0));
+            result = coli_find_sect_on_branch(pos, &value, index--, 0, 0);
         } while (result < 0 && index >= 0);
         if (result < 0) {
             result = 0;
@@ -5203,7 +5203,7 @@ s32 coli_follow_sect_or_keep(Vec3 *point, f32 *ratio, s32 index) {
     int status;
 
     local = 0;
-    status = (coli_walk_to_sect(point, ratio, index, (void *)&local, 0));
+    status = coli_walk_to_sect(point, ratio, index, (void *)&local, 0);
     if (status < 0) {
         local = 0;
         *ratio = coli_get_sect_ratio(point, index, 0);
@@ -5402,14 +5402,14 @@ void coli_draw_flat_road(CourseTrackNode *self, f32 *frame, f32 t) {
     } else {
         left_height = 0.0f;
     }
-    coli_draw_road_line( (uintptr_t)(frame), left_height, right_height);
+    coli_draw_road_line((uintptr_t)(frame), left_height, right_height);
 }
 /* fzgx:end coli_draw_flat_road */
 
 /* fzgx:begin coli_draw_surface_strip */
 void coli_draw_surface_strip(CourseTrackNode *self, f32 *frame, f32 t) {
     coli_apply_node_curves(self, frame, 0, t);
-    coli_draw_road_line( (uintptr_t)(frame), 1.0f, 1.0f);
+    coli_draw_road_line((uintptr_t)(frame), 1.0f, 1.0f);
 }
 /* fzgx:end coli_draw_surface_strip */
 
@@ -5428,7 +5428,7 @@ void coli_draw_modulated_road(CourseTrackNode *self, void *frame) {
     } else {
         left_height = 0.0f;
     }
-    coli_draw_road_line( (uintptr_t)(frame), left_height, right_height);
+    coli_draw_road_line((uintptr_t)(frame), left_height, right_height);
 }
 /* fzgx:end coli_draw_modulated_road */
 
@@ -5451,7 +5451,7 @@ void coli_draw_cylinder_road(CourseTrackNode *entity, Vec3 *scale, f32 t) {
         vec_set_xyz(point, 0.5f * mathutil_sin(angle), 0.5f * mathutil_sin(angle + 0x4000), 0.0f);
         point->x *= scale->x;
         point->y *= scale->y;
-        mathutil_mtxA_tf_point( point, point);
+        mathutil_mtxA_tf_point(point, point);
         point++;
     }
     mathutil_mtxA_push();

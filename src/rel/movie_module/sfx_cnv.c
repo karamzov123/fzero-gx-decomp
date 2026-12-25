@@ -37,7 +37,7 @@ static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
     case 0x101:
         return 1;
     default:
-        SFX_ReportError( 0, 0, ("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
+        SFX_ReportError(0, 0, ("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
         return 0;
     }
 }
@@ -252,7 +252,7 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, u32 *output)
 {
     switch (handle->composition_mode) {
     case 0x11:
-        if (SFX_GetColAdj( handle) != 1) {
+        if (SFX_GetColAdj(handle) != 1) {
             sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 0);
             break;
         }
@@ -312,7 +312,7 @@ void sfxcnv_CnvAlphaYcc420plnToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, 
     second_destination.plane.pixels = output;
     second_destination.plane.width = frame->frame_width;
     second_destination.plane.height = frame->frame_height / 2;
-    if (!(handle->output_pitch)) {
+    if (!handle->output_pitch) {
         second_destination.plane.pitch = frame->y.width * 4;
     }
     else {
@@ -686,7 +686,7 @@ void sfxcnv_CnvZbitToCftFmt3(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, v
 
     switch (zbit) {
     case 0x10:
-        make_table = (handle->table_type != 100);
+        make_table = handle->table_type != 100;
         if (make_table == 1) {
             handle->table_type = 11;
             SFXZ_MakeZ16Table(handle->depth, frame->frame_number, (u16 *)handle->work_buffers[0]);
@@ -694,7 +694,7 @@ void sfxcnv_CnvZbitToCftFmt3(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, v
         CFTFX_NoopA(&source, &destination, handle->work_buffers[0]);
         break;
     case 0x20:
-        make_table = (handle->table_type != 100);
+        make_table = handle->table_type != 100;
         if (make_table == 1) {
             handle->table_type = 13;
             SFXZ_MakeZ32Table(handle->depth, frame->frame_number, (u32 *)handle->work_buffers[0]);
@@ -739,7 +739,7 @@ void sfxcnv_CnvZbitToCftFmt2(SFXHandle *handle, SFXFrameInfo *frame, s32 zbit, v
     case 0x10:
         break;
     case 0x20:
-        make_table = (handle->table_type != 100);
+        make_table = handle->table_type != 100;
         if (make_table == 1) {
             handle->table_type = 13;
             SFXZ_MakeZ32Table(handle->depth, frame->frame_number, (u32 *)handle->work_buffers[0]);

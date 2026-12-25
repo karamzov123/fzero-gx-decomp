@@ -162,23 +162,23 @@ void bg_cas_init_dice_views(BgCasWork *work) {
     for (i = 0; i < view_count; i++) {
         camera_setup_view(i);
         GXGetScissor(&dice->scissor_left[i], &dice->scissor_top[i], &dice->scissor_width[i], &dice->scissor_height[i]);
-        scaled_width = (dice->scissor_width[i] / dice->view_size_divisor);
+        scaled_width = dice->scissor_width[i] / dice->view_size_divisor;
         dice->divided_width[i] = scaled_width;
-        scaled_height = (dice->scissor_height[i] / dice->view_size_divisor);
+        scaled_height = dice->scissor_height[i] / dice->view_size_divisor;
         dice->divided_height[i] = scaled_height;
         width = dice->scissor_width[i];
         height = dice->scissor_height[i];
         x = dice->scissor_left[i];
         y = dice->scissor_top[i];
-        center_x = (x + (width >> 1));
-        center_y = (y + (height >> 1));
-        x_ratio = ((f32)(s16)x / center_x);
+        center_x = x + (width >> 1);
+        center_y = y + (height >> 1);
+        x_ratio = (f32)(s16)x / center_x;
         y_f = (s16)y;
-        left = (x_ratio - unit);
-        top = ((y_f / center_y) - unit);
+        left = x_ratio - unit;
+        top = (y_f / center_y) - unit;
         get_perspective(&fovy, &aspect, &near_z, &far_z);
-        ndc_height = ((((f32)(s16)(y + height) / center_y) - unit) - top);
-        ndc_width = ((((f32)(s16)(x + width) / center_x) - unit) - left);
+        ndc_height = (((f32)(s16)(y + height) / center_y) - unit) - top;
+        ndc_width = (((f32)(s16)(x + width) / center_x) - unit) - left;
         C_MTXLightPerspective(dice->texture_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
         camera_reset_viewport(i);
     }
@@ -287,7 +287,7 @@ done:
                     mathutil_mtxA_push();
                     mathutil_mtxA_from_translate_xyz(50.0 * -transformed.x,
                                 10.0 * -transformed.y,
-                                (0.0f));
+                                0.0f);
                     mathutil_mtxA_to_mtx(matrix);
                     mathutil_mtxA_pop();
                     mathutil_mtxA_mult_left(matrix);

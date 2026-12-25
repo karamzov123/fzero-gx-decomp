@@ -40,7 +40,7 @@ void peek_z_exec(void) {
                 GXPeekZ(point->x, point->y, &point->depth);
                 GXPokeAlphaRead(2);
                 GXPeekARGB(point->x, point->y, &result);
-                point->alpha = (result >> 24);
+                point->alpha = result >> 24;
             }
         }
         node = node->next;

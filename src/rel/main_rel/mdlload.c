@@ -430,7 +430,7 @@ void bg_lig_spawn_random_thunder(void) {
             s32 divisor;
             s32 remainder;
 
-            random_value = (game_rand_seed * 0x676A4B6B + 0x33CB);
+            random_value = game_rand_seed * 0x676A4B6B + 0x33CB;
             game_rand_seed = random_value;
             random_value = (random_value >> 16) & 0x7FFF;
             divisor = (u16)item->rot_x;
@@ -501,17 +501,17 @@ void bg_lig_update_flash(BgLigWork *work) {
     pink.a = 0x80;
     if (brightness > 0.99f) {
         color = white;
-        color.r = (color.r * brightness);
-        color.g = (color.g * brightness);
-        color.b = (color.b * brightness);
-        color.a = (color.a * brightness);
+        color.r = color.r * brightness;
+        color.g = color.g * brightness;
+        color.b = color.b * brightness;
+        color.a = color.a * brightness;
     } else {
-        color = color_blend(white, pink, ((0.5f) * lightning->brightness));
+        color = color_blend(white, pink, (0.5f * lightning->brightness));
         color_scale = lightning->brightness / 1.65f;
-        color.r = (color.r * color_scale);
-        color.g = (color.g * color_scale);
-        color.b = (color.b * color_scale);
-        color.a = (color.a * color_scale);
+        color.r = color.r * color_scale;
+        color.g = color.g * color_scale;
+        color.b = color.b * color_scale;
+        color.a = color.a * color_scale;
     }
     background_set_add_color(color);
 }

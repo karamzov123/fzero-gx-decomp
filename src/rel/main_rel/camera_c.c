@@ -144,7 +144,7 @@ void free_camera_update_by_pad(void) {
     mathutil_calc_look_at_pitch_yaw(&free_camera.pos, &free_camera.at, &rotX, &rotY);
     speed = free_camera_interest_dist;
     speed = 0.04000000000000001 * speed;
-    speed *= (1.0 + 4.0 * pad_axes[0].held.triggerLeft / 140.0);
+    speed *= 1.0 + 4.0 * pad_axes[0].held.triggerLeft / 140.0;
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
         Vec3 offsetA = {0.0f, 0.0f, 0.0f};
@@ -516,7 +516,7 @@ void free_camera_editor_input(void) {
 #define END_ADDR ((void *)&free_camera_no_value)
 
 #define SELECT_COLOR(n) \
-    if ((s32)free_camera_editor_item == (n)) font_set_color(colors[0]); else font_set_color(colors[2])
+    if ((s32)free_camera_editor_item == n) font_set_color(colors[0]); else font_set_color(colors[2])
 
 #define PRINT_VALUE(fmt, val) \
     if (p != END_ADDR) font_printf(fmt, val); else font_print(fmt)

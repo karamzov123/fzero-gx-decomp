@@ -94459,16 +94459,16 @@ void interview_draw_board_closeup(void) {
         params.y = 175.0f;
         params.z = 100.0f;
         params.flags = 5;
-        params.scale_x *= (124 / bitmap_get_image_width(params.image));
-        params.scale_y *= (137 / bitmap_get_image_height(params.image));
+        params.scale_x *= 124 / bitmap_get_image_width(params.image);
+        params.scale_y *= 137 / bitmap_get_image_height(params.image);
         params.alpha = 0.7f;
     } else {
         params.x = 37.0f;
         params.y = 175.0f;
         params.z = 100.0f;
         params.flags = 5;
-        params.scale_x *= (158 / bitmap_get_image_width(params.image));
-        params.scale_y *= (137 / bitmap_get_image_height(params.image));
+        params.scale_x *= 158 / bitmap_get_image_width(params.image);
+        params.scale_y *= 137 / bitmap_get_image_height(params.image);
         params.alpha = 0.7f;
     }
     params.color = k_iv_shadow_black;
@@ -95420,10 +95420,10 @@ void interview_draw_address(s16 x) {
 void interview_draw_live_header(void) {
     FontDrawPacket packet;
     packet = sprite_default_packet;
-    packet.image = (0x10000 - 29689);
+    packet.image = 0x10000 - 29689;
     sprite_add_mask(&packet);
     packet = sprite_default_packet;
-    packet.image = (0x10000 - 29694);
+    packet.image = 0x10000 - 29694;
     packet.x = 0.0f;
     packet.y = 25.0f;
     packet.z = 5.0f;
@@ -95431,7 +95431,7 @@ void interview_draw_live_header(void) {
     sprite_use_mask(&packet);
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = (0x10000 - 29695);
+    packet.image = 0x10000 - 29695;
     packet.x = 24.0f;
     packet.y = 26.0f;
     packet.z = 3.0f;

@@ -181,7 +181,7 @@ void colchg_menu_main(void) {
             delta++;
         }
         value = system_cursor.selected + delta;
-        value = (system_cursor.selected = CLAMP_HIGH_FIRST(value, 0x73, 0x73));
+        value = system_cursor.selected = CLAMP_HIGH_FIRST(value, 0x73, 0x73);
         if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
             mode_next_submode = value;
         }

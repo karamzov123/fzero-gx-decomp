@@ -432,7 +432,7 @@ void car_phys_set_params(CarBody *self, MachineParameterRecord *source) {
         self->flags &= ~0x100;
     }
     if (source->body_flags & 2) {
-        self->flags |= (1u << 31);
+        self->flags |= 1u << 31;
     } else {
         self->flags &= 0x7fffffff;
     }
@@ -622,7 +622,7 @@ void car_phys_reset_at_speed(CarBody *self, f32 value) {
     factor = value / 216.0;
     amount = factor * self->mass;
     car_phys_reset(self, 1);
-    if ((0.0f) != value) {
+    if (0.0f != value) {
         mathutil_mtxA_tf_vec_xyz(&self->momentum, 0.0f, 0.0f, -amount);
         one = 1.0f;
         self->engine_speed = value / 200.0f;
@@ -796,25 +796,25 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         mass_b = car_b->mass;
     } else { radius_b = car_b->collision_radius; mass_b = car_b->mass; }
     distance = vec3_distance(&car_a->pos, &car_b->pos);
-    if (distance > radius_b + (radius_a + (car_a->speed/(216.0) + car_b->speed/(216.0)))) {
+    if (distance > radius_b + (radius_a + (car_a->speed/216.0 + car_b->speed/216.0))) {
         CLEAR_PAIR();
         return 0;
     }
     car_phys_update_car_ahead_dir(car_a,car_b,distance);
     car_phys_update_car_ahead_dir(car_b,car_a,distance);
     moved = vec3_distance(&car_a->frame_start_pos,&car_a->pos);
-    if (moved > (13.88888888888889)) {
+    if (moved > 13.88888888888889) {
         psvec_sub(&car_a->pos, &car_a->frame_start_pos, &start_a);
         mathutil_vec_set_len(13.888889f, &start_a, &start_a);
         psvec_add(&car_a->pos, &start_a, &start_a);
-        mathutil_vec_set_len(((13.88888888888889)*mass_a), &car_a->momentum, &momentum_a);
+        mathutil_vec_set_len((13.88888888888889*mass_a), &car_a->momentum, &momentum_a);
     } else { start_a = car_a->frame_start_pos; momentum_a = car_a->momentum; }
     moved = vec3_distance(&car_b->frame_start_pos,&car_b->pos);
-    if (moved > (13.88888888888889)) {
+    if (moved > 13.88888888888889) {
         psvec_sub(&car_b->pos, &car_b->frame_start_pos, &start_b);
         mathutil_vec_set_len(13.888889f, &start_b, &start_b);
         psvec_add(&car_b->pos, &start_b, &start_b);
-        mathutil_vec_set_len(((13.88888888888889)*mass_b), &car_b->momentum, &momentum_b);
+        mathutil_vec_set_len((13.88888888888889*mass_b), &car_b->momentum, &momentum_b);
     } else { start_b = car_b->frame_start_pos; momentum_b = car_b->momentum; }
     if (!car_phys_sweep_spheres(&start_a,&car_a->pos,&start_b,&car_b->pos,&hit_time,&no_motion,radius_a,radius_b)) {
         if (!no_motion) { CLEAR_PAIR(); }
@@ -944,10 +944,10 @@ s32 car_phys_collide_cars(CarBody *car_a, CarBody *car_b) {
         RumbleSetUnlessRetired(car_b->port,(void *)4,(void *)12);
         damage = damage0+damage;
         }
-        if (damage > (0.4)) {
+        if (damage > 0.4) {
             RumbleSetUnlessRetired(car_a->port,(void *)2,(void *)9);
             RumbleSetUnlessRetired(car_b->port,(void *)2,(void *)9);
-        } else if (damage > (0.1)) {
+        } else if (damage > 0.1) {
             RumbleSetUnlessRetired(car_a->port,(void *)3,(void *)9);
             RumbleSetUnlessRetired(car_b->port,(void *)3,(void *)9);
         }
@@ -2062,7 +2062,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             car->run_frames = 1;
         }
         if (car->flags & 0x8000)
-            car->start_charge = (car->start_charge + accel);
+            car->start_charge = car->start_charge + accel;
         else if (car->start_charge > 0.0f) {
             car->engine_speed = 1.0f;
             car->flags |= 0x180000;
@@ -2071,7 +2071,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     } else {
         start_charge = car->start_charge;
         if (start_charge > 0.0f) {
-            charge_left = (start_charge - 2.0f);
+            charge_left = start_charge - 2.0f;
             car->start_charge = charge_left;
             if (charge_left < 0.0f)
                 car->start_charge = 0.0f;
@@ -2082,12 +2082,12 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     }
     status_word = car->flags;
     if (status_word & 0x8000) {
-        car->engine_speed = (0.014f * car->start_charge);
+        car->engine_speed = 0.014f * car->start_charge;
         car->thrust_cut_frames = 0;
         car->thrust_cut_timer = 0;
         return -forward;
     }
-    forward = (forward / car->mass);
+    forward = forward / car->mass;
     if ((s8)(u8)car->port != -1) {
         boost_pressed = (status_word >> 6) & 1;
         if (car->boost_lock_timer) {
@@ -2103,8 +2103,8 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     }
     status_word = car->flags;
     if (status_word & 0x400000) {
-        boost_ratio = (1.0f - (car->boost_thrust / (9.0f * car->boost_power)));
-        boost_frames = (0.5f * (60.0f * car->boost_duration));
+        boost_ratio = 1.0f - (car->boost_thrust / (9.0f * car->boost_power));
+        boost_frames = 0.5f * (60.0f * car->boost_duration);
         car_phys_reward_boost(car);
         if ((u8)boost_frames > car->boost_timer)
             car->boost_timer = boost_frames;
@@ -2112,7 +2112,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         car->flags |= 0x20;
         if (boost_ratio < 0.2f)
             boost_ratio = 0.2f;
-        car->boost_thrust = (car->boost_thrust + ((2.0f * car->boost_power) * boost_ratio));
+        car->boost_thrust = car->boost_thrust + ((2.0f * car->boost_power) * boost_ratio);
         RumbleSetUnlessRetired(car->port, (void *)3, (void *)15);
         if (car->dash_plate_count < 100)
             car->dash_plate_count++;
@@ -2120,9 +2120,9 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         car->flags = status_word & ~0x40;
         car->flags |= 0x20;
     } else if ((status_word & 0x40) && car->energy > 1.0f && accel > 0.0f) {
-        boost_ratio = (1.0f - (car->boost_thrust / (9.0f * car->boost_power)));
+        boost_ratio = 1.0f - (car->boost_thrust / (9.0f * car->boost_power));
         car_phys_reward_boost(car);
-        boost_frames = (60.0f * car->boost_duration);
+        boost_frames = 60.0f * car->boost_duration;
         car->boost_timer = boost_frames;
         car->boost_drain_timer = boost_frames;
         car->flags |= 0x20;
@@ -2131,30 +2131,30 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             boost_ratio = 0.2f;
         if (car->boost_count < 100)
             car->boost_count++;
-        car->boost_thrust = (car->boost_thrust + (car->boost_power * boost_ratio));
+        car->boost_thrust = car->boost_thrust + (car->boost_power * boost_ratio);
         RumbleSetUnlessRetired(car->port, (void *)1, (void *)15);
     } else {
         car->flags &= 0xffdfff9f;
-        car->boost_thrust = (car->boost_thrust - ((4.0f + (0.5f * car->boost_thrust)) / 60.0f));
+        car->boost_thrust = car->boost_thrust - ((4.0f + (0.5f * car->boost_thrust)) / 60.0f);
     }
     if (car->flags & 8) {
         boost_thrust = car->boost_thrust;
-        car->boost_thrust = (boost_thrust - ((3.0f + (0.5f * boost_thrust)) / 60.0f));
+        car->boost_thrust = boost_thrust - ((3.0f + (0.5f * boost_thrust)) / 60.0f);
         accel *= 0.8f;
     } else {
         prev_boost_thrust = car->boost_thrust;
-        car->boost_thrust = (prev_boost_thrust - ((2.0f + (0.5f * prev_boost_thrust)) / 60.0f));
+        car->boost_thrust = prev_boost_thrust - ((2.0f + (0.5f * prev_boost_thrust)) / 60.0f);
     }
     if (car->boost_thrust < 0.0f)
         car->boost_thrust = 0.0f;
     accel *= 40.0f * car->accel_power;
     if (car->flags & 0x20) {
         if (car->boost_drain_timer) {
-            car->energy = (car->energy - (0.16666667f * car->boost_drain_scale));
+            car->energy = car->energy - (0.16666667f * car->boost_drain_scale);
             car->boost_drain_timer--;
         }
         if (--car->boost_timer == 0 && car->speed > 1200.0f) {
-            lockout_frames = ((car->speed - 1200.0f) / 60.0f);
+            lockout_frames = (car->speed - 1200.0f) / 60.0f;
             if (lockout_frames > 10.0f)
                 lockout_frames = 10.0f;
             if (lockout_frames > car->boost_lock_timer)
@@ -2164,7 +2164,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
             car->energy = 0.01f;
             car->boost_drain_timer = 0;
             if (car->flags & 0x200000) {
-                boost_frames = (0.5f * (60.0f * car->boost_duration));
+                boost_frames = 0.5f * (60.0f * car->boost_duration);
                 if (car->boost_timer > (u8)boost_frames)
                     car->boost_timer = boost_frames;
             } else
@@ -2173,17 +2173,17 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     }
     {
         f32 top_speed_term, mass, zero, response_divisor;
-        target_speed = (accel / 348.0f);
+        target_speed = accel / 348.0f;
         drive_term = car->top_speed_factor;
-        top_speed_term = (40.0f * drive_term);
+        top_speed_term = 40.0f * drive_term;
         target_speed += car->engine_speed;
         two = 2.0f;
-        response_divisor = ((36.0f + top_speed_term) + (car->boost_thrust * two));
+        response_divisor = (36.0f + top_speed_term) + (car->boost_thrust * two);
         mass = car->mass;
         zero = 0.0f;
-        side = ((side * car->accel_power) / mass);
-        drive_term = (target_speed - forward);
-        response = (target_speed / response_divisor);
+        side = (side * car->accel_power) / mass;
+        drive_term = target_speed - forward;
+        response = target_speed / response_divisor;
         if (response < zero)
             response = zero;
         response *= 4.0f * (car->accel_power * (0.6f + car->accel_power));
@@ -2199,10 +2199,10 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     }
     if (drive_term > 0.0f && (forward < 0.0f || ((car->surface_flags >> 29) & 1)))
         response *= 5.0f;
-    speed_loss = ((1.0f - slip) * ((drive_term * response) + (side * car->side_speed_drag)));
+    speed_loss = (1.0f - slip) * ((drive_term * response) + (side * car->side_speed_drag));
     if (car->accel < 1.0f)
-        speed_loss = (speed_loss * (0.05f + (0.95f * car->accel)));
-    car->engine_speed = (target_speed - speed_loss);
+        speed_loss = speed_loss * (0.05f + (0.95f * car->accel));
+    car->engine_speed = target_speed - speed_loss;
     if (car->brake > 0.05f) {
         if (car->brake_frames < 30)
             car->brake_frames++;
@@ -2210,17 +2210,17 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         car->brake_frames = 0;
     if (car->flags2 & 4) {
         if (car->brake_frames >= 15)
-            brake_drop = (car->brake * (0.5f * response));
+            brake_drop = car->brake * (0.5f * response);
         else
             brake_drop = 0.0f;
     } else
-        brake_drop = (car->brake * (0.5f * response));
+        brake_drop = car->brake * (0.5f * response);
     if (brake_drop > 0.12f)
         brake_drop = 0.12f;
     if (brake_drop > car->engine_speed)
         car->engine_speed = 0.0f;
     else
-        car->engine_speed = (car->engine_speed - brake_drop);
+        car->engine_speed = car->engine_speed - brake_drop;
     if (car->engine_speed > car->engine_speed_loss)
         car->engine_speed -= car->engine_speed_loss;
     else
@@ -2230,13 +2230,13 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
         if (!(car->flags & 0x2000))
             coast_scale = 0.3f;
         if (forward < 0.0f)
-            drive_term = (drive_term * (0.5f * coast_scale));
+            drive_term = drive_term * (0.5f * coast_scale);
         else if (drive_term < 0.0f)
-            drive_term = (drive_term * (0.5f * coast_scale));
+            drive_term = drive_term * (0.5f * coast_scale);
     }
     if (car->thrust_cut_frames) {
         f32 ratio = car->thrust_cut_timer / (3.0f * car->thrust_cut_frames);
-        car->engine_speed = (car->engine_speed * (1.0f - (0.6f * (ratio * ratio))));
+        car->engine_speed = car->engine_speed * (1.0f - (0.6f * (ratio * ratio)));
         if (car->thrust_cut_timer > car->thrust_cut_frames || car->engine_speed <= 0.0f) {
             car->thrust_cut_timer = 0;
             car->thrust_cut_frames = 0;
@@ -2245,10 +2245,10 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
     }
     status_word = car->flags;
     if (status_word & 0x80) {
-        speed_ratio = (car->speed / 100.0f);
+        speed_ratio = car->speed / 100.0f;
         if (speed_ratio > 1.0f)
             speed_ratio = 1.0f;
-        drive_term = (drive_term * (0.2f - (0.15f * speed_ratio)));
+        drive_term = drive_term * (0.2f - (0.15f * speed_ratio));
     }
     if (status_word & 0x200020) {
         if (car->mass > 1000.0f)
@@ -2524,7 +2524,7 @@ void car_phys_hit_mine(CarBody *r) {
         dist = scale / 4.0f;
         s = sign * mathutil_sqrt(1.0f - dist * dist);
         dist = s * s;
-        scale = mathutil_sqrt((1.0f) - dist);
+        scale = mathutil_sqrt(1.0f - dist);
         if (scale > (FLT_EPSILON)) {
             mathutil_vec_set_len(scale, &d, &d);
         } else {
@@ -2751,7 +2751,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
     p->flags2 &= ~0x300;
     p->surface_flags = 0;
     if (!(p->flags & 0x10000000)) {
-        car_phys_check_surfaces( p);
+        car_phys_check_surfaces(p);
     }
     if (pending) {
         p->flags &= ~0x400000;
@@ -2766,7 +2766,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
     base = (u8 *)p;
     for (i = 0; i < 4; i++) {
         part = (CarCorner *)(base + 0x244);
-        car_phys_calc_corner_pos( p, part);
+        car_phys_calc_corner_pos(p, part);
         if (part->flags & 4) {
             p->corners[0].flags |= 4;
             p->corners[1].flags |= 4;
@@ -2792,7 +2792,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
         if (!(((CarCorner *)(base2 + 0x244))->flags & 2)) {
             all_airborne = 0;
         }
-        car_phys_set_sweep_start( p, (BodyPoint *)(q + 0x3B4));
+        car_phys_set_sweep_start(p, (BodyPoint *)(q + 0x3B4));
         base2 += 0x5c;
         q += 0x30;
     }
@@ -2842,7 +2842,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, Vec3 *normal) {
         }
     }
 
-    car_phys_update_attacks( (p));
+    car_phys_update_attacks(p);
 
     if (p->collide_damage_timer != 0) {
         p->collide_damage_timer--;
@@ -3714,7 +3714,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
         if ((coli_sweep_course(&end, &start, &frac, &wheel->hit_normal, 0x60005, node->in_sect,
                        node->sect_branch_count, 0, body->curve_cache, body)) != 0) {
             dist = vec3_distance(&wheel->contact, &start);
-            dist = ((1.0f) - frac) * dist;
+            dist = (1.0f - frac) * dist;
             hit = 1;
             wheel->contact = end;
         } else {
@@ -3901,7 +3901,7 @@ f32 car_phys_get_road_heading_cos(CarBody *car) {
 
     progress = obj->progress;
     if (!(progress->road.m_search & 0x01800000) || (obj->ground_proximity <= 0.0f)) {
-        return (1.0f);
+        return 1.0f;
     }
     game_scene_work->scratchVec.x = -av_system_mathutil_data->mtxA[0][2];
     game_scene_work->scratchVec.y = -av_system_mathutil_data->mtxA[1][2];

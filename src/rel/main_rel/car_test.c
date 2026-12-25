@@ -570,7 +570,7 @@ void car_test_check_car(Car *car) {
 /* step a colour channel, held at the ends of its range */
 #define STEP_CHANNEL(c, step) \
     (c) += (step);            \
-    (c) = ((c) > 0xFFU) ? 0xFF : (c)
+    c = (c > 0xFFU) ? 0xFF : c
 
 void car_test_update(CarTest *test) {
     s8 dx;

@@ -1659,7 +1659,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
                 texture = archive_load_tpl_copy(buf, &car->tex_copies[n], &car->tex_copy_sizes[n]);
             } else {
                 car->tex_copies[n] = 0;
-                texture = (archive_load_tpl(buf));
+                texture = archive_load_tpl(buf);
             }
             car_total_tex_size += car->tex_size = av_disp_calc_tex_size(texture);
             car->tex_percent = car_calc_arena_percent(&car->tex_size);
@@ -1792,7 +1792,7 @@ void car_free_with_archive(s32 arc, Car *car) {
         ArchiveFreeARC((s16)arc);
     }
     if (car_common_textures != 0) {
-        av_load_free_texture_list( (car_common_textures));
+        av_load_free_texture_list(car_common_textures);
         car_common_textures = 0;
     }
 }
@@ -2849,17 +2849,17 @@ f32 car_calc_screen_size(Car *obj, s16 index, u8 is_custom, f32 value) {
     }
 
     if (model == NULL) {
-        return (-1.0f);
+        return -1.0f;
     }
 
     mathutil_mtxA_from_mtxB_mult_right(obj->body->mtx);
     mathutil_mtxA_tf_point(&model->center, &result);
 
     if (result.z > (-FLT_EPSILON)) {
-        return (1000.0f);
+        return 1000.0f;
     }
 
-    return (240.0f) * ((2.0f) * model->radius * saved_value) / (-result.z * get_perspective_tan());
+    return 240.0f * (2.0f * model->radius * saved_value) / (-result.z * get_perspective_tan());
 }
 /* fzgx:end car_calc_screen_size */
 
@@ -2967,8 +2967,8 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     f32 result;
 
     index = (u8)(camera_get_current_view());
-    camera_get_view_pos( (u8)(index), &view_pos);
-    camera_get_view_interest( (u8)(index), &interest);
+    camera_get_view_pos((u8)(index), &view_pos);
+    camera_get_view_interest((u8)(index), &interest);
 
     psvec_sub(&interest.x, &view_pos.x, &delta0.x);
     mathutil_mtxA_from_mtx(obj->mtx);
@@ -2980,7 +2980,7 @@ s8 car_is_seen_from_behind(CarBody *obj) {
 
     psvec_sub(&front_point.x, &obj->pos.x, &delta1.x);
     result = mathutil_vec_cos_between(&delta0, &delta1);
-    return (result > 0.8f);
+    return result > 0.8f;
 }
 /* fzgx:end car_is_seen_from_behind */
 
@@ -3085,7 +3085,7 @@ s16 car_get_crash_model_index(s16 value, s16 divisor) {
         break;
     }
 
-    return (selected % divisor);
+    return selected % divisor;
 }
 /* fzgx:end car_get_crash_model_index */
 
@@ -3209,7 +3209,7 @@ void CarDisp(Car *car) {
             }
             if (car->flags & 0x200000) {
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model((car_crash_model.model)->entries[car_get_crash_model_index(car->kind, (car_crash_model.model)->count)].model);
+                objput_draw_model(car_crash_model.model->entries[car_get_crash_model_index(car->kind, car_crash_model.model->count)].model);
             } else {
                 if (car_is_forced_mid_lod(body->index)) {
                     idx = car_get_loaded_lod(car, 2);
@@ -3468,7 +3468,7 @@ s32 car_compare_grid_order(s16 *a, s16 *b) {
     obj = car_grid_race_state;
     entry_b = &car_bodies[ib];
 
-    if (((0) != obj) && obj->race_index != 0) {
+    if ((0 != obj) && obj->race_index != 0) {
         u16 index = obj->race_index - 1;
         u8 *data = obj->players[0].race_places;
 
@@ -3609,7 +3609,7 @@ void car_place_on_course(CarBody *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     CarProgress *child;
 
     child = (obj)->progress;
-    if (((0) == stcoli_data) || ((0) == child)) {
+    if ((0 == stcoli_data) || (0 == child)) {
         mathutil_mtxA_from_translate_xyz(0.0f, 1.0f, -0.1f);
         active = 1;
     } else {
@@ -3626,7 +3626,7 @@ void car_place_on_course(CarBody *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
         }
         child->restart_sect = result;
         child->restart_ratio = value;
-        if (stcoli_data->is_open != 0 && ((0) == result) && value < 0.0f) {
+        if (stcoli_data->is_open != 0 && (0 == result) && value < 0.0f) {
             p = coli_get_state()->probes;
             coli_calc_road_frames(0.0f, 0, 0);
             mathutil_mtxA_from_mtx(p->mtx);
@@ -3738,7 +3738,7 @@ void car_get_pos(int index, Vec3 *out) {
 
 void car_get_body_mtx(int index, void *mtx) {
 
-    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].body_mtx) != 0) {
+    if (mathutil_mtx_is_nan_or_inf(car_bodies[index].body_mtx) != 0) {
         mathutil_mtx_from_identity(mtx);
     } else {
         mathutil_mtx_copy(car_bodies[index].body_mtx, mtx);
@@ -3751,7 +3751,7 @@ void car_get_body_mtx(int index, void *mtx) {
 
 void car_get_tilt_mtx(int index, void *mtx) {
 
-    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].tilt_mtx) != 0) {
+    if (mathutil_mtx_is_nan_or_inf(car_bodies[index].tilt_mtx) != 0) {
         mathutil_mtx_from_identity(mtx);
     } else {
         mathutil_mtx_copy(car_bodies[index].tilt_mtx, mtx);
@@ -3764,7 +3764,7 @@ void car_get_model_mtx(int index, void *out_mtx) {
     f32 (*mtx)[4] = (f32 (*)[4])out_mtx;
     f32 v;
 
-    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].mtx) != 0) {
+    if (mathutil_mtx_is_nan_or_inf(car_bodies[index].mtx) != 0) {
         mathutil_mtx_from_identity(out_mtx);
         v = 0.0f;
         mtx[0][3] = v;
@@ -3987,7 +3987,7 @@ Car *car_get_port_data(s32 port) {
     {
         s32 id;
         s16 k;
-        id = ((s8)port);
+        id = (s8)port;
         for (k = 0; k < count; k++) {
             if (car_port_cpu_car_indexes[id] == car_records[k].body->index) {
                 return &car_records[k];
@@ -4195,7 +4195,7 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
         return;
     }
 
-    is_one = (alpha == 1.0f);
+    is_one = alpha == 1.0f;
     model = *car->lods[index].models;
     if (model == NULL) {
         return;
@@ -4259,7 +4259,7 @@ void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f
         if (n > lim - 1) {
             break;
         }
-        if (((u8 *)strstr(((*((k) + tab->entries)).name), "pos_")) != (u8 *)tab->entries[k].name) {
+        if (((u8 *)strstr(((*(k + tab->entries)).name), "pos_")) != (u8 *)tab->entries[k].name) {
             row = self->lods[lod].models;
             p = row[k];
             if (p == 0) {
@@ -6061,7 +6061,7 @@ void car_update_progress(CarBody *car, s32 reset, RaceState *race) {
             if (stage_get_course_id() == 0x2A) {
                 p->followed_sects[0] = coli_find_nearest_sect(&p->followed_pos, p->followed_ratios);
             } else {
-                p->followed_sects[0] = (coli_find_sect_near_start(&p->followed_pos, p->followed_ratios));
+                p->followed_sects[0] = coli_find_sect_near_start(&p->followed_pos, p->followed_ratios);
             }
         }
         p->needs_sect_search = 0;
@@ -6434,7 +6434,7 @@ static u8 car_worst_player_index = 0;
 static const GXColor car_pad_3[3] = {{0xC0, 0x00, 0x00, 0xFF}, {0x00, 0x00, 0xC0, 0xFF}, {0x00, 0x00, 0x00, 0x00}};
 const f64 car_pad_4 = 640.0;
 void car_init_ranking_without_race(void) {
-    car_init_ranking( (0));
+    car_init_ranking(0);
 }
 /* fzgx:end car_init_ranking_without_race */
 
@@ -6446,8 +6446,8 @@ void car_init_ranking(RaceState *race) {
         car_index_at_rank[i] = i;
         car_rank_of_index[i] = i;
     }
-    av_copy_memset_lc( car_course_gaps, 0, 0x6CC);
-    av_copy_memset_lc( car_side_gaps, 0, 0x6CC);
+    av_copy_memset_lc(car_course_gaps, 0, 0x6CC);
+    av_copy_memset_lc(car_side_gaps, 0, 0x6CC);
     car_best_player_index = 0;
     car_worst_player_index = 0;
     car_best_player_rank = 1;
@@ -7513,8 +7513,8 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     s32 result;
 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);
-    GXGetViewportv( saved_viewport);
-    GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
+    GXGetViewportv(saved_viewport);
+    GXGetScissor(&scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
@@ -7560,7 +7560,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);
     GXGetViewportv(saved_viewport);
-    GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
+    GXGetScissor(&scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
@@ -7804,7 +7804,7 @@ void SetAllCarLOD(void *context) {
     s16 course_or_lod;
     RaceState info;
     u32 total;
-    game_get_race_state( &info);
+    game_get_race_state(&info);
     total = 0;
     switch (camera_get_view_count()) {
     case 1:

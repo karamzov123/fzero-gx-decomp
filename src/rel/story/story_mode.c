@@ -5675,9 +5675,9 @@ void story_mode_disp_chapter_select(void) {
                 pkt5.flags = 10;
                 pkt5.alpha = 0.5f;
                 pkt5.image = 0xBA1C;
-                pkt5.color.r = (40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
-                pkt5.color.g = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
-                pkt5.color.b = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
+                pkt5.color.r = 40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
+                pkt5.color.g = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
+                pkt5.color.b = 80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f));
                 sprite_draw_nine_slice_tiled(&pkt5, 7, 7, 128, 24);
                 if (chapter > 0) {
                     font_reset();
@@ -5805,12 +5805,12 @@ void story_mode_disp_mission(void) {
     pkt.alpha = 0.5f;
     pkt.image = 0xBA1C;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
-    pkt.color.r = (40.0f + 40.0f * wave);
+    pkt.color.r = 40.0f + 40.0f * wave;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
-    pkt.color.g = (80.0f + 80.0f * wave);
+    pkt.color.g = 80.0f + 80.0f * wave;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
     pkt.flags = 10;
-    pkt.color.b = (80.0f + 80.0f * wave);
+    pkt.color.b = 80.0f + 80.0f * wave;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
     pkt.image = 0xBA1A;

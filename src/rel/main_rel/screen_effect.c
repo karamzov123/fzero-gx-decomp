@@ -212,7 +212,7 @@ static u32 sGridDepth[66];
 extern char screen_effect_str_cant_double_create_heap[];
 
 /* REVIEW NOTE: inferred. Every region strips this function, but its message ("Can't Double Create Heap") and its size word
-   (0x6C8E0) have no other user, screen_effect_free_heap frees the block it allocates, and screen_effect_alloc_image and screen_effect_free run in the heap it
+   0x6C8E0 have no other user, screen_effect_free_heap frees the block it allocates, and screen_effect_alloc_image and screen_effect_free run in the heap it
    creates. face_create_heap in face.c is its twin for the face windows. The original line numbers are not known. */
 void screen_effect_create_heap(u32 size) {
     if (screen_effect_heap_block != 0) {
@@ -1977,7 +1977,7 @@ u8 screen_effect_depth_to_alpha(u32 depth) {
     s32 alpha;
 
     alpha = 0.1422991f * (s32)((depth - 0x1000000) + 2048);
-    return (alpha < 0 ? 0 : (alpha <= 255 ? alpha : 0xff));
+    return alpha < 0 ? 0 : (alpha <= 255 ? alpha : 0xff);
 }
 
 void screen_effect_draw_sphere_cull_front(void)

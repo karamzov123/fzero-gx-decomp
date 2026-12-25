@@ -307,7 +307,7 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
             s32 delta_x = p->target_x - cur_x;
             f64 dd = 0.21 * delta_x;
             if ((s32)dd != 0) {
-                p->x = (cur_x + dd);
+                p->x = cur_x + dd;
             } else {
                 e = name_entry_sign(delta_x);
                 p->x += e;
@@ -317,7 +317,7 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
                 s32 delta_y = p->target_y - cur_y;
                 dd = 0.21 * delta_y;
                 if ((s32)dd != 0) {
-                    p->y = (cur_y + dd);
+                    p->y = cur_y + dd;
                 } else {
                     e = name_entry_sign(delta_y);
                     p->y += e;
@@ -362,7 +362,7 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
         packet.x = p->x;
         packet.y = p->y;
         packet.z = 0.13f;
-        packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
+        packet.scale_x = packet.scale_y = 1.5 + 2.0 * f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         if (p->timer == 1) {
@@ -823,9 +823,9 @@ void name_entry_main_task(void *context) {
 /* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {
-        return (0.5 + (f32)(c - 10) / 6.0);
+        return 0.5 + (f32)(c - 10) / 6.0;
     }
-    return (0.5 + (f32)(10 - c) / 20.0);
+    return 0.5 + (f32)(10 - c) / 20.0;
 }
 void name_entry_disp_main_task(void *context) {
     FontDrawPacket packet;
@@ -930,8 +930,8 @@ void name_entry_disp_main_task(void *context) {
         packet.y = 178.0f;
         packet.z = 0.15f;
         packet.flags = 0xA;
-        packet.rotation_z = ((sel_name_entry_work->dial_angle << 8) & 0xFF00);
-        if ((1.0) != pulse_scale) {
+        packet.rotation_z = (sel_name_entry_work->dial_angle << 8) & 0xFF00;
+        if (1.0 != pulse_scale) {
             packet.scale_y = pulse_scale;
             packet.scale_x = pulse_scale;
         }
@@ -997,7 +997,7 @@ void name_entry_disp_main_task(void *context) {
         if (!FLAG_BIT(sel_name_entry_work->flags, 31)) {
             packet = sprite_default_packet;
             packet.image = 0x8F00;
-            packet.x = (sel_name_entry_work->cursor_x);
+            packet.x = sel_name_entry_work->cursor_x;
             packet.y = 346.0f;
             packet.z = 0.12f;
             SprToBuf(&packet);

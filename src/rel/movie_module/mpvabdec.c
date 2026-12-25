@@ -205,7 +205,7 @@ static inline void mpvabdec_DecodeFirst(MPVContext* ctx,
         initial_peek |= next_buffer >> (32 - bit_offset);
     }
     if ((s32)initial_peek < 0) {
-        block->sign = ((initial_peek >> 30) & 1);
+        block->sign = (initial_peek >> 30) & 1;
         block->level = 1;
         block->run = 0;
         block->code_length = 2;
@@ -250,7 +250,7 @@ static inline void mpvabdec_DecodeFirst(MPVContext* ctx,
     }
     block->run = (s32)(u8)short_entry;
     block->level = (s32)(s8)((u32)short_entry >> 8);
-    block->sign = (initial_peek & 1);
+    block->sign = initial_peek & 1;
 }
 
 /* Advance the reader after decoding the first coefficient. */
@@ -745,7 +745,7 @@ static inline s32 mpvabdec_DecodeNonIntraAC(MPVContext* ctx,
             break;
         }
         break;
-    } while (1);
+    } while 1;
 
     ctx->bit_reader.bits = bit_buffer;
     ctx->bit_reader.next_bits = next_buffer;
@@ -805,12 +805,12 @@ s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
         peek |= next_buffer >> (32 - bit_offset);
     }
     dc_code = (u8)block->dc_size_lut[peek >> 22];
-    dc_value = (dc_code >> 4);
+    dc_value = dc_code >> 4;
     dc_length = dc_code & 0xF;
     if (dc_value != 0) {
         peek <<= dc_length;
         dc_length += dc_value;
-        peek = (((s32)peek >> 1) ^ 0x80000000);
+        peek = ((s32)peek >> 1) ^ 0x80000000;
         dc_value =
             ((s32)peek >> (31 - dc_value)) +
             (peek >> 31);
@@ -1285,7 +1285,7 @@ s32 MPVABDEC_IntraBlockDc11(MPVContext* ctx, MPVCodingBlock* block)
             break;
         }
         break;
-    } while (1);
+    } while 1;
 
     ctx->bit_reader.bits = bit_buffer;
     ctx->bit_reader.next_bits = next_buffer;
@@ -1319,7 +1319,7 @@ s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
         peek16 |= next_buffer >> (48 - bit_offset);
     }
     dc_code = (u8)block->dc_size_lut[peek16 >> 9];
-    dc_value = (dc_code >> 4);
+    dc_value = dc_code >> 4;
     dc_length = dc_code & 0xF;
     if (dc_value != 0) {
         u32 sign_bit;
@@ -1804,7 +1804,7 @@ s32 MPVABDEC_IntraBlock(MPVContext* ctx, MPVCodingBlock* block)
                 break;
             }
             break;
-        } while (1);
+        } while 1;
 
     }
 

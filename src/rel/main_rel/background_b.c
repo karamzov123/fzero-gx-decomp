@@ -45,7 +45,7 @@ f32 bg_curve_eval_key(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t
             a = t - p->time;
             dt = keys->time - p->time;
             d = p->value - keys->value;
-            out_tangent = (dt * p->tanOut);
+            out_tangent = dt * p->tanOut;
             u = a / dt;
             s = out_tangent + (dt * keys->tanIn);
             return out_tangent + (((u * u) * (((2.0f * d) + s) / 3.0f))
@@ -65,8 +65,8 @@ f32 bg_curve_eval_key(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t
             a = t - p->time;
             dt = keys->time - p->time;
             u = a / dt;
-            u_squared = (u * u);
-            u_cubed = (u_squared * u);
+            u_squared = u * u;
+            u_cubed = u_squared * u;
             w = u_cubed - u_squared;
             e = (2.0f * w) - u_squared;
             b = u + (w - u_squared);
@@ -246,7 +246,7 @@ f32 bg_curve_eval_key_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cur
             a = t - p->time;
             dt = next->time - p->time;
             d = p->value - next->value;
-            out_tangent = (dt * p->tanOut);
+            out_tangent = dt * p->tanOut;
             u = a / dt;
             s = out_tangent + (dt * next->tanIn);
             return out_tangent + (((u * u) * (((2.0f * d) + s) / 3.0f))
@@ -266,8 +266,8 @@ f32 bg_curve_eval_key_cursor(s32 count, const BackgroundCurveKey *keys, s32 *cur
             a = t - p->time;
             dt = next->time - p->time;
             u = a / dt;
-            u_squared = (u * u);
-            u_cubed = (u_squared * u);
+            u_squared = u * u;
+            u_cubed = u_squared * u;
             w = u_cubed - u_squared;
             e = (2.0f * w) - u_squared;
             b = u + (w - u_squared);

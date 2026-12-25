@@ -3063,7 +3063,7 @@ static inline u32 option_pcust_get_binding_mask(s32 kind, s32 field) {
 #define OPTION_PLACE_GC_PAD_ICON(p)                                 \
     (p).x = 140.0 + 1.40625 * (p).x;                          \
     (p).y = 144.0 + 1.40625 * (p).y;                          \
-    (p).scale_x = (p).scale_y = 1.40625 * (p).scale_x
+    p.scale_x = p.scale_y = 1.40625 * p.scale_x
 
 #define OPTION_PLACE_CONTROLLER_ICON(p, kind)                              \
     if (kind == 2) {                                        \

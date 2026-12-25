@@ -131,9 +131,9 @@ void bg_rai_update(void) {
             slot->model->rot_z += (s32)(spin_z * slot->spin.z);
         } else {
             damp = 0.01;
-            slot->model->rot_x = (slot->model->rot_x + damp * -slot->model->rot_x);
-            slot->model->rot_y = (slot->model->rot_y + damp * -slot->model->rot_y);
-            slot->model->rot_z = (slot->model->rot_z + damp * -slot->model->rot_z);
+            slot->model->rot_x = slot->model->rot_x + damp * -slot->model->rot_x;
+            slot->model->rot_y = slot->model->rot_y + damp * -slot->model->rot_y;
+            slot->model->rot_z = slot->model->rot_z + damp * -slot->model->rot_z;
         }
         slot->model->flags &= 0xFEFFFFFF;
         if (slot->active != 0 && (data->lap == 1 || data->lap >= 3)) {
@@ -263,7 +263,7 @@ s32 bg_rai_register_entry(s32 kind, CourseObject *object) {
         } else {
             record->active = 0;
         }
-        magnitude = (10.0 * (0.8 + (rand15() / 32767.0f) * 0.2));
+        magnitude = 10.0 * (0.8 + (rand15() / 32767.0f) * 0.2);
         axis = rand15() % 3;
         switch (axis) {
         case 0:

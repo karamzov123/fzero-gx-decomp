@@ -1144,7 +1144,7 @@ s32 font_parse_tag(u8 *text, FontState *state) {
     }
     tag_char = text[1];
     if (tag_char == 0x62 || tag_char == 0x6F) {
-        mode = (((0x62 - tag_char) | (tag_char - 0x62)) >> 31);
+        mode = ((0x62 - tag_char) | (tag_char - 0x62)) >> 31;
         p = text + 2;
         if (text[2] != 0x63) {
             return 0;
@@ -3034,8 +3034,8 @@ void font_draw_frame_at_z(FontColor color, f32 z, f32 padding) {
             f32 top = font_text_bounds.top;
             w = PPC_ABS((right - left));
             h = PPC_ABS((top - bottom));
-            cx = ((left + right) / 2.0f);
-            cy = ((top + bottom) / 2.0f);
+            cx = (left + right) / 2.0f;
+            cy = (top + bottom) / 2.0f;
         }
         sprite_draw_frame(&color, cx, cy, w + padding, h + padding, z);
     }
@@ -3064,8 +3064,8 @@ void font_draw_window_at_z(FontColor fill_color, f32 z, f32 padding) {
         width = PPC_ABS((right-left));
         height = PPC_ABS((top-bottom));
         draw = sprite_default_packet;
-        x = ((left+right)/2.0f);
-        y = ((top+bottom)/2.0f);
+        x = (left+right)/2.0f;
+        y = (top+bottom)/2.0f;
         a = fill_color.a;
         draw.image = 2;
         draw.x = x;

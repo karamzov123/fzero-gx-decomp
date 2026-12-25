@@ -1138,11 +1138,11 @@ void background_load(int course_id) {
 }
 
 void background_reset_object_anims(void) {
-    background_update_object_anims( stcoli_data->objects, stcoli_data->object_count, 1);
+    background_update_object_anims(stcoli_data->objects, stcoli_data->object_count, 1);
 }
 
 void background_update_common(void) {
-    background_update_object_anims( stcoli_data->objects, stcoli_data->object_count, 0);
+    background_update_object_anims(stcoli_data->objects, stcoli_data->object_count, 0);
 }
 
 // Claims a black clear colour, then draws the objects of the course.
@@ -1208,7 +1208,7 @@ void background_start_object_motion(CourseObjectSkeleton *skeleton_set, s32 by_t
                     skeleton = skeleton_set->skeleton;
                     c = entry->motion;
                     motion_name[0] = 0x4d;
-                    motion_name[1] = (c + 0x30);
+                    motion_name[1] = c + 0x30;
                     motion_name[2] = 0;
                     ret = strtable_find(&skeleton->motions->names, motion_name);
                     if (ret == 0xffffffff) {
@@ -1428,7 +1428,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
                 t = len;
             }
         } else {
-            t -= (len * fpscr_floor(t / len));
+            t -= len * fpscr_floor(t / len);
         }
         t += anim->start;
         t /= 60.0f;
@@ -1839,7 +1839,7 @@ void background_setup_view(void) {
     u32 off;
 
     view_count = camera_get_view_count();
-    slot = (camera_get_current_view());
+    slot = camera_get_current_view();
     target = camera_get_current_view_car();
     background_view_car = target;
     if (target == 0xFF) {
@@ -1870,8 +1870,8 @@ void background_setup_view(void) {
     if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = 0x80000000;
     } else if (stcoli_data != NULL && target >= 0) {
-        car = (car_get_body(target));
-        progress = (car_get_progress(target));
+        car = car_get_body(target);
+        progress = car_get_progress(target);
         car_get_pos(target, &pos);
         flags = car_get_flags(target);
         restart_timer = car != NULL ? car->restart_timer : 0;

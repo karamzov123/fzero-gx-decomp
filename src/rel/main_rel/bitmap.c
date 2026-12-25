@@ -290,7 +290,7 @@ void bitmap_free_common(s32 index, s32 keep_heap) {
             low = 1;
         }
         i = low;
-        end = (index + 1);
+        end = index + 1;
     }
 
     record = &bitmap_records[i];

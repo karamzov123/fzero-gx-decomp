@@ -476,7 +476,7 @@ void check_draw_overhead_tags(void) {
             if (o->camera_slot != -1 && camera_get_current_view() == o->camera_slot)
                 continue;
             idx = check_get_car_with_port(i);
-            is_rival = (i == rival_car);
+            is_rival = i == rival_car;
             if (mode == 0 || progress[0x115] >= 3) {
                 if (idx == -1 && !is_rival)
                     continue;

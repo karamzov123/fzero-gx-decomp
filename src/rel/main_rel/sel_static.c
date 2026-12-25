@@ -168,7 +168,7 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
             view_num = 2;
         }
         if (race_select.flags & 0x40000000) {
-            height = (480.0f / view_num);
+            height = 480.0f / view_num;
             sels_init_views(ctx->car_views, view_num, (screen_get_fb_width() / view_num), height);
             sels_init_views(&ctx->car_views[1], 3, (screen_get_fb_width() >> 2U) & 0x3FFF, 0x78U);
         } else if (view_num == 4) {
@@ -336,7 +336,7 @@ void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
                         if (obj->players[k].car == obj->players[idx].car) {
                             n = obj->players[k].color_bit;
                             if (n == (1 << t)) {
-                                mask |= (1 << t);
+                                mask |= 1 << t;
                             }
                         }
                     }

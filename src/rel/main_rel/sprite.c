@@ -502,7 +502,7 @@ void sprite_begin_draw(void) {
 void sprite_set_projection(s32 perspective) {
 
     if (perspective != 0) {
-        C_MTXPerspective( (av_system_mathutil_data->projection),
+        C_MTXPerspective(av_system_mathutil_data->projection,
                     55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
         gx_cache_set_projection(av_system_mathutil_data->projection, 0);
     } else {
@@ -773,7 +773,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         color.r = 0;
         color.g = 0;
         color.b = 0;
-        color.a = (255.0f * packet->alpha);
+        color.a = 255.0f * packet->alpha;
         add_color.r = MIN(packet->color.r + packet->add_color.r, 255);
         add_color.g = MIN(packet->color.g + packet->add_color.g, 255);
         add_color.b = MIN(packet->color.b + packet->add_color.b, 255);
@@ -784,7 +784,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
         color.r = packet->color.r;
         color.g = packet->color.g;
         color.b = packet->color.b;
-        color.a = (255.0f * packet->alpha);
+        color.a = 255.0f * packet->alpha;
         GXSetTevColor(1, color);
         GXSetTevColor(2, packet->add_color);
     }
@@ -1094,12 +1094,12 @@ void sprite_draw_tiled(FontDrawPacket *obj, f32 dx, f32 dy) {
     s32 y_start;
 
     x_start = obj->x;
-    x_end = (obj->x + dx);
+    x_end = obj->x + dx;
     y_start = obj->y;
-    y_end = (obj->y + dy);
+    y_end = obj->y + dy;
 
-    width = (obj->scale_x * bitmap_get_image_width(obj->image));
-    height = (obj->scale_y * bitmap_get_image_height(obj->image));
+    width = obj->scale_x * bitmap_get_image_width(obj->image);
+    height = obj->scale_y * bitmap_get_image_height(obj->image);
 
     for (y = y_start; y < y_end; y += height) {
         for (x = x_start; x < x_end; x += width) {
@@ -1167,15 +1167,15 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     FontDrawPacket packet;
     u16 raw_image_width;
     u16 raw_image_height;
-    positive_mask = (((-border_width) & ~border_width) >> 31);
-    corner_width = (border_width & positive_mask);
-    min_width = (corner_width << 1);
-    corner_height = (border_height & (((-border_height) & ~border_height) >> 31));
+    positive_mask = ((-border_width) & ~border_width) >> 31;
+    corner_width = border_width & positive_mask;
+    min_width = corner_width << 1;
+    corner_height = border_height & (((-border_height) & ~border_height) >> 31);
     dst_width = min_width;
     if (width > (s32)min_width) {
         dst_width = width;
     }
-    min_height = (corner_height << 1);
+    min_height = corner_height << 1;
     dst_height = min_height;
     if (height > (s32)min_height) {
         dst_height = height;
@@ -1183,12 +1183,12 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     raw_image_width = bitmap_get_image_width(*(u32 *)(sprite_packet));
     image_width = (u32)(raw_image_width & 0xFFFF);
     raw_image_height = bitmap_get_image_height(*(u32 *)(sprite_packet));
-    image_height_int = (raw_image_height & 0xFFFF);
+    image_height_int = raw_image_height & 0xFFFF;
     flags = obj->flags;
-    x_align = (flags & 0x3);
+    x_align = flags & 0x3;
     image_height = image_height_int;
-    src_center_width = (image_width - (s32)min_width);
-    src_center_height = (image_height - (s32)min_height);
+    src_center_width = image_width - (s32)min_width;
+    src_center_height = image_height - (s32)min_height;
     inner_width = (s32)(dst_width - min_width);
     inner_height = (s32)(dst_height - min_height);
     switch (x_align) {
@@ -1248,7 +1248,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
     packet.scale_y *= ratioY;
     DRAW();
 
-    if ((0.0f) != inner_width) {
+    if (0.0f != inner_width) {
         count = ratioX;
         bottomTexY = (s32)corner_height + src_center_height;
         for (i = 0; i < count; i++) {
@@ -1281,7 +1281,7 @@ void sprite_draw_nine_slice_tiled(FontDrawPacket *sprite_packet, s32 border_widt
         packet.flags &= ~15;
         DRAW();
     }
-    if ((0.0f) != inner_height) {
+    if (0.0f != inner_height) {
         s16 iY;
         s16 countY;
         countY = ratioY;
@@ -1863,36 +1863,36 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     (void)vertices;
     mathutil_mtxA_from_identity();
 #if VERSION == VERSION_JPN
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(s + game_frame_count * 50 + 0x4000));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(s + game_frame_count * 50));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(s + game_frame_count * 50 + 0x4000);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(s + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x1EU, 1U);
     angle_odd_quarter = s + 0x4000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter + game_frame_count * 50 + 0x4000));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter + game_frame_count * 50));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter + game_frame_count * 50 + 0x4000);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x21U, 1U);
     angle_half = s + 0x8000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half + game_frame_count * 50 + 0x4000));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half + game_frame_count * 50));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_half + game_frame_count * 50 + 0x4000);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_half + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x24U, 1U);
     angle_three_quarters = s + 0xC000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_three_quarters + game_frame_count * 50));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50 + 0x4000);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_three_quarters + game_frame_count * 50);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x27U, 1U);
 #else
     angle_odd_quarter = s + 0x4000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x1EU, 1U);
     angle_half = s + 0x8000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_half);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x21U, 1U);
     angle_odd_quarter = s + 0xC000;
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_half));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_half);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x24U, 1U);
-    (av_system_mathutil_data->mtxA[0][3]) = ((packet->vertex_callback_param) * mathutil_sin((s + 0x10000)));
-    (av_system_mathutil_data->mtxA[1][3]) = ((packet->vertex_callback_param) * mathutil_sin(angle_odd_quarter));
+    av_system_mathutil_data->mtxA[0][3] = packet->vertex_callback_param * mathutil_sin((s + 0x10000));
+    av_system_mathutil_data->mtxA[1][3] = packet->vertex_callback_param * mathutil_sin(angle_odd_quarter);
     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 0x27U, 1U);
 #endif
     gxutil_set_vtx_desc_direct(0x2200U);
@@ -2056,7 +2056,7 @@ void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b)
     u8 c;
     if (t < period / 2) {
         f = mathutil_sin((65536.0f * t / period));
-        c = (val * f);
+        c = val * f;
         a->b = c;
         a->g = c;
         a->r = c;
@@ -2067,9 +2067,9 @@ void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b)
         }
     } else {
         f = mathutil_sin((65536.0f * t / period));
-        f = ((1.0f - x) * f);
+        f = (1.0f - x) * f;
         f = 1.0f + f;
-        c = (255.0f * f);
+        c = 255.0f * f;
         b->b = c;
         b->g = c;
         b->r = c;
@@ -2094,10 +2094,10 @@ static f32 sprite_scale_80_60(f32 x) {
 
 GXColor color_blend(GXColor a, GXColor b, f32 t) {
     GXColor color;
-    color.r = a.r * t + b.r * ((1.0f) - t);
-    color.g = a.g * t + b.g * ((1.0f) - t);
-    color.b = a.b * t + b.b * ((1.0f) - t);
-    color.a = a.a * t + b.a * ((1.0f) - t);
+    color.r = a.r * t + b.r * (1.0f - t);
+    color.g = a.g * t + b.g * (1.0f - t);
+    color.b = a.b * t + b.b * (1.0f - t);
+    color.a = a.a * t + b.a * (1.0f - t);
     return color;
 }
 /* fzgx:end color_blend */
@@ -2195,7 +2195,7 @@ void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding
         rec.y = y;
         rec.z = z;
         if (color != 0) {
-            rec.alpha = (color->a / 255.0);
+            rec.alpha = color->a / 255.0;
             rec.color = *color;
         }
         rec.flags = 10;

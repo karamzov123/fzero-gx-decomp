@@ -294,7 +294,7 @@ void motasglist_update(MotaList *list) {
             next = &motasglist_null_key;
             current = &motasglist_null_key;
         }
-        if (((0) == ((b->flags & 4)))) {
+        if ((0 == ((b->flags & 4)))) {
             motasglist_copy_key(b, current);
         }
         motasglist_copy_key(c, next);
@@ -311,7 +311,7 @@ void motasglist_interp_keys(MotaList *list, u32 slot, MotaPose *pose) {
 
     pose->motion = key->motion;
     pose->next_motion = next->motion;
-    delta = (next->frame - key->frame);
+    delta = next->frame - key->frame;
     if (0.0f == delta) {
         delta = 1.0f;
     }

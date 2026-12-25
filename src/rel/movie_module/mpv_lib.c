@@ -110,7 +110,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
         if (err == 0xFF03FF05) {
             return err;
         }
-        while (1) {
+        while 1 {
         }
     }
 

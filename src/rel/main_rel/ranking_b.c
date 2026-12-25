@@ -137,7 +137,7 @@ void StaffRollDispScroll(void) {
     first_line = staff_roll_lines;
     line = first_line;
     line_y = 0.0f;
-    top_y = (scroll_y - (448.0f / staff_roll_speed));
+    top_y = scroll_y - (448.0f / staff_roll_speed);
     while (*(s16 *)line != -2) {
         line_y += (f32)*(s16*)line / staff_roll_speed;
         if (line_y >= top_y && line_y <= staff_roll_progress) {

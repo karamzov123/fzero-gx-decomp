@@ -1291,7 +1291,7 @@ void force_effect_update_engine(ForceEffectWheel *wheel)
         if ((v = 10.0f * wheel->car.engine_speed) > 60.0f) {
             v = 60.0f;
         }
-        idx = ((10.0f + v) * c);
+        idx = (10.0f + v) * c;
     }
 
     wave = ranking_force_effect_table[wheel->car.engine_wave_index % 5];

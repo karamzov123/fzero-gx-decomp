@@ -264,7 +264,7 @@ void StageCalc(void *context) {
                     } else {
                         car_get_pos(idx, &pos);
                     }
-                    if (coli_get_trigger_area_flags( &pos, 0x4000) & 0x4000) {
+                    if (coli_get_trigger_area_flags(&pos, 0x4000) & 0x4000) {
                         src = &stage_area_fog;
                     } else {
                         src = &stage_course_fog;
@@ -697,7 +697,7 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
 
     node = lod_table->lods;
     data = node->model;
-    if (((0) == data)) {
+    if ((0 == data)) {
         return 0;
     }
 
@@ -988,7 +988,7 @@ AvModel *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_fla
     }
     if (e->model != NULL && i < draw_lod_count) {
         if (threshold_table != NULL) {
-            obj = stage_get_last_lod_model( (CourseModelSet *)(lod_table));
+            obj = stage_get_last_lod_model((CourseModelSet *)(lod_table));
         }
         if (has40) {
             f32 last_threshold;
@@ -1051,7 +1051,7 @@ void stage_update_object_anims(void) {
             t = stage_state.time;
             if (!(src->anim_flags & 1)) {
                 len = src->end - src->start;
-                t -= (len * fpscr_floor(t / len));
+                t -= len * fpscr_floor(t / len);
                 t += src->start;
             }
             t /= 60.0f;
@@ -1166,7 +1166,7 @@ void stage_calc_fog_anim(f32 time) {
     hi *= 60.0f;
     t = time - lo;
     len = hi - lo;
-    t -= (len * fpscr_floor(t / len));
+    t -= len * fpscr_floor(t / len);
     t += lo;
     t /= 60.0f;
     stage_course_fog.key.start = bg_curve_eval(t, c[0].count, c[0].keys);

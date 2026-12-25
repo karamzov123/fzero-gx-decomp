@@ -535,7 +535,7 @@ void bg_noise_setup_tev(AvMaterialCall *call) {
     f32 v;
 
     s = call->tev;
-    gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.map);
+    gx_cache_load_tex_obj(effect_models->entries[EFFECT_MODEL_27].model->textureObjects, s.map);
 
     scale = 2.0f * bg_noise_level;
     v = (effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);

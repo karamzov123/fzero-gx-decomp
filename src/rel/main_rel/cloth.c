@@ -504,7 +504,7 @@ void cloth_update_dangle_mode(void) {
     if (model == NULL) {
         return;
     }
-    out = av_disp_get_effective_vertices( model);
+    out = av_disp_get_effective_vertices(model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;
@@ -636,7 +636,7 @@ void cloth_update_spin_mode(void) {
     if (model == NULL) {
         return;
     }
-    out = av_disp_get_effective_vertices( model);
+    out = av_disp_get_effective_vertices(model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;

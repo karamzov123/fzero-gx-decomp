@@ -1385,7 +1385,7 @@ void sound_ax_frame_callback(void) {
 }
 
 void sound_aram_init(void) {
-    ARInit( sound_aram_stack, 2);
+    ARInit(sound_aram_stack, 2);
     ARQInit();
     sound_is_initialized = 0;
 }
@@ -2182,7 +2182,7 @@ void sound_play_course_bgm(u8 course_id) {
         if (course_id > 45) track = -1;
         else if (sel_secret_course_music || sels_music_0_on) track = 44;
         else if (sels_music_1_on) track = 43;
-        else track = ((sound_course_tracks)[course_id]);
+        else track = sound_course_tracks[course_id];
         if (track == -1) {
             if (++sound_fallback_track_index > 5) sound_fallback_track_index = 0;
             sound_bgm_play(sound_streams->bgm, sound_fallback_tracks[sound_fallback_track_index]);
@@ -2733,13 +2733,13 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
     row = (u8 *)&sound_car_slots[0];
     entry = counter_entry + 1;
     for (i = 0; i < sound_car_slot_count; row += 0x14, i++) {
-        if (car == (1[row])) {
+        if (car == 1[row]) {
             if (count > 2) {
                 return;
             }
-            if ((2[row]) != 0) {
+            if (2[row] != 0) {
                 if ((s8)(0[counter_entry]) == 0) {
-                    SndSendControlChange(1, 0x10, 0xB0270000, (2[row]));
+                    SndSendControlChange(1, 0x10, 0xB0270000, 2[row]);
                     if (intensity <= 0.1f) {
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090200);
@@ -2824,7 +2824,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = (car_get_body(car));
+        obj = car_get_body(car);
         if (PPC_ABS(obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;
@@ -2973,7 +2973,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     }
 
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_tf_point( &pos, &local);
+    mathutil_mtxA_tf_point(&pos, &local);
     mathutil_vec_to_pitch_yaw(&local, &pitch, &yaw);
 
     speed_gain = car_get_speed(index);

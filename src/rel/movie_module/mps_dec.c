@@ -27,7 +27,7 @@ int MPS_DecHd(MpsHandle *handle, const u8 *data, int size, int *offset, int *fla
 
     while (size >= 4) {
         count = processed = 0;
-        kind = MPS_ClassifyStartCode( data);
+        kind = MPS_ClassifyStartCode(data);
         switch (kind) {
         case 0x10000:
             mps_parse_pack_header(&handle->pack_header, data, (u32 *)&count);

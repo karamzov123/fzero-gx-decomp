@@ -1419,7 +1419,7 @@ void ticket_control(TicketMessage *obj) {
         sound_se_play_always(0xA9011100);
     }
     if (++obj->timer > 0x78) {
-        t = (obj->timer - 0x78);
+        t = obj->timer - 0x78;
         if (t > 15.0f) {
             threshold = obj->part_count + obj->car_count + obj->arcade_count + 4;
             obj->timer = 0;
@@ -1612,7 +1612,7 @@ void to_gameover_event(void *context) {
             game_step_blocks_pause_menu = 0;
             if (object->race_exit != 0) {
                 result = object->race_exit(object);
-                if (result & 4) (game_step_blocks_pause_menu) = 1;
+                if (result & 4) game_step_blocks_pause_menu = 1;
                 if (result & 2) game_request_exit();
                 if (result & 1) return;
             }
@@ -1652,7 +1652,7 @@ void game_init_race_standings(void) {
         game_calc_standings();
     } else {
         for (i = 0; i < state->racer_count; i++) {
-            u8 id = (state->records[i])->rank;
+            u8 id = state->records[i]->rank;
 
             game_race_state.standings[id] = i;
             state->players[i].rank = id;
@@ -1801,7 +1801,7 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
 
         if (racer->max_speed >= game_race_state.max_speed_point_min) {
             speed = racer->max_speed;
-            player->max_speed_points = (speed - game_race_state.max_speed_point_min);
+            player->max_speed_points = speed - game_race_state.max_speed_point_min;
             if (player->max_speed_points > 1000) {
                 player->max_speed_points = 1000;
             }
@@ -2027,7 +2027,7 @@ s32 game_open_menu(u32 flags, u8 kind) {
     }
     game_menu_width = VERSION_SELECT(40.0f, 80.0f, 40.0f) + width;
     game_menu_height = 30.0f + (count * 24);
-    game_menu_y -= (count * 10);
+    game_menu_y -= count * 10;
     return game_menu_height;
 }
 /* fzgx:end game_open_menu */
@@ -2260,7 +2260,7 @@ void game_menu_disp(void *context) {
             n++;
         }
     }
-    height = (n * 12 + 40);
+    height = n * 12 + 40;
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         font_set_color(white);
@@ -2546,7 +2546,7 @@ void car_status_check(void *context) {
         }
         frames = game_scene_work->race_sec + game_scene_work->race_min * 60;
         frames *= 60.0f;
-        frames += (((game_scene_work->race_ms) * 60.0f)) / 1000.0f;
+        frames += ((game_scene_work->race_ms * 60.0f)) / 1000.0f;
         if (PPC_FABS(frames - car->progress->race_time.frames) > 20.0) {
             flag = 1;
         }
@@ -2560,7 +2560,7 @@ void car_status_check(void *context) {
 }
 
 /* Static helper: inlined five times in game_init. Its out-of-line copy registers the .bss table
-   game_heap_free_sizes here, between 25C48 (car_status_check) and 25CA4 (game_init_stage), as retail has it. */
+   game_heap_free_sizes here, between 25C48 (car_status_check) and 25CA4 game_init_stage, as retail has it. */
 static void game_save_heap_free(u32 heap)
 {
     game_heap_free_sizes[heap] = OSCheckHeap(heap);
@@ -3457,8 +3457,8 @@ int game_check_racer_retired(CarBody* obj) {
             lim = 100.0f;
             fv = 0.0f;
         }
-        cond = (fv < lim);
-        cond |= (obj->restart_timer != 0);
+        cond = fv < lim;
+        cond |= obj->restart_timer != 0;
         if (obj->flags & 0x00000800) {
             cond = 1;
         }
@@ -3471,7 +3471,7 @@ int game_check_racer_retired(CarBody* obj) {
         }
     }
 
-    if (((0x00080000) & game_race_state.flags)) {
+    if ((0x00080000 & game_race_state.flags)) {
         obj->flags |= 0x10000000;
         return 1;
     }
@@ -3783,11 +3783,11 @@ static void apply_handicap(MachineParameterRecord *in, CarBody *r, f32 diff) {
     if (diff > 3000.0f)
         diff = 3000.0f;
     diff *= 0.00033333333f;
-    in->top_speed_factor += (1.1f * diff);
-    in->accel_power += (0.3f * diff);
-    in->grip_limit += (0.3f * (in->grip_limit * diff));
-    in->damage_scale -= (0.7f * (in->damage_scale * diff));
-    in->boost_power += (0.2f * (in->boost_power * diff));
+    in->top_speed_factor += 1.1f * diff;
+    in->accel_power += 0.3f * diff;
+    in->grip_limit += 0.3f * (in->grip_limit * diff);
+    in->damage_scale -= 0.7f * (in->damage_scale * diff);
+    in->boost_power += 0.2f * (in->boost_power * diff);
     r->boost_drain_scale = 1.0f - (0.2f * diff);
 }
 
@@ -5743,7 +5743,7 @@ void game_customize_exit(void) {
     u32 save2;
     Car *car;
 
-    single = (game_race_state.player_count == 1);
+    single = game_race_state.player_count == 1;
     for (i = 0; i < game_race_state.player_count; i++) {
         if (game_racer_entrants[i] == NULL) {
             game_racer_balances[i] = race_select.balance[i];
@@ -7700,7 +7700,7 @@ void game_set_target_time(u32 value) {
 
 void game_set_booster_point_params(u8 value, u32 input) {
     game_race_state.booster_point_min = value;
-    game_race_state.booster_point_step = ((input / 5) >> 1);
+    game_race_state.booster_point_step = (input / 5) >> 1;
 }
 /* fzgx:end game_set_booster_point_params */
 
@@ -7841,9 +7841,9 @@ void yajirushi_disp(void *context) {
 /* fzgx:begin game_set_pause_flag */
 void game_set_pause_flag(u32 paused) {
     u32 flags;
-    flags = (game_race_state.flags & 0xFFFFFFFD);
+    flags = game_race_state.flags & 0xFFFFFFFD;
     if ((s32)paused != 0) {
-    flags = (game_race_state.flags | 2);
+    flags = game_race_state.flags | 2;
     }
     game_race_state.flags = flags;
 }
@@ -8453,7 +8453,7 @@ u8 game_get_capture_count(void) {
 
 /* fzgx:begin game_get_capture_aram_addr */
 u32 game_get_capture_aram_addr(void) {
-    return (((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0))) + 0xF20000) + 16384);
+    return ((game_capture_count * OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0))) + 0xF20000) + 16384;
 }
 /* fzgx:end game_get_capture_aram_addr */
 

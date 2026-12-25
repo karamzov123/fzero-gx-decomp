@@ -715,7 +715,7 @@ u32 camera_get_current_view_kind(void) {
         status = camera->current_view;
     }
 
-    return (camera_get_view_kind(status));
+    return camera_get_view_kind(status);
 }
 
 s32 camera_get_view_kind(s32 value) {
@@ -1088,13 +1088,13 @@ void camera_set_view_cut(u8 index) {
         OSPanic("camera.c", 0x564, "CMN is NULL in camera.c");
     }
     if ((camera_manager->flags & (1 << 31)) != 0) {
-        free_camera_get()->flags |= (1 << 31);
+        free_camera_get()->flags |= 1 << 31;
     }
     mode = camera_manager->mode;
     switch (mode) {
     case 9:
     case 10:
-        live_camera->flags |= (1 << 31);
+        live_camera->flags |= 1 << 31;
         break;
     default: {
         /* The entry's flag byte takes the low byte of the bit-31 flag (0): retail keeps the
@@ -1262,10 +1262,10 @@ void camera_update_car_sounds(void) {
         switch (status) {
         case 0: case 1: case 2: case 3: case 4:
         case 5: case 6: case 7: case 8: case 10:
-            camera_mix_car_sounds( &game_camera_entries[camera_index].pos, car_count, 4);
+            camera_mix_car_sounds(&game_camera_entries[camera_index].pos, car_count, 4);
             break;
         case 9:
-            camera_mix_car_sounds( &live_camera->pos, car_count, 4);
+            camera_mix_car_sounds(&live_camera->pos, car_count, 4);
             break;
         }
     }
@@ -1685,7 +1685,7 @@ void camera_setup_car_views(s8 type) {
     } else
 #endif
     for (i = 0; i < count; i++) {
-        s8 index = (car_get_camera_slot(i));
+        s8 index = car_get_camera_slot(i);
 
         if (index != -1) {
             found++;

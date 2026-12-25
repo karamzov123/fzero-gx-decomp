@@ -306,7 +306,7 @@ void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motio
         }
     }
     skl_set_motion(skeleton, range, motion);
-    new_length = (skeleton->motion.end - skeleton->motion.start);
+    new_length = skeleton->motion.end - skeleton->motion.start;
     if (keep) {
         skeleton->flags |= 1;
         skeleton->prev_motion.speed *= length / new_length;

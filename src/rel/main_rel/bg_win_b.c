@@ -88,10 +88,10 @@ s32 cmd_code_match(u32 *commands) {
     for (scan = commands; *scan != 0xFFFFFFFF; scan++, command_count++) {
         u32 event = *scan;
         if (pad_mask == 0) {
-            pad_mask = (event & 0xf);
+            pad_mask = event & 0xf;
         }
         if ((event >> 24) == 2) {
-            held_buttons = ((u16)held_buttons | (u16)(event >> 4));
+            held_buttons = (u16)held_buttons | (u16)(event >> 4);
         }
     }
     if (command_count == 0) {
@@ -105,7 +105,7 @@ s32 cmd_code_match(u32 *commands) {
     for (command_index = 0; command_index < command_count; command_index++) {
         uintptr_t command = commands[(u16)(command_count - command_index - 1)];
         /* Buttons occupy bits 4..19, below the command-type byte. */
-        u16 buttons = (command >> 4);
+        u16 buttons = command >> 4;
         u16 recorded = history[(u16)((history_end - history_index) % 32)];
         if ((command >> 24) == 2) {
             continue;

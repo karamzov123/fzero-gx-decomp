@@ -3656,7 +3656,7 @@ void rob_load_or_preload_models(Rob *rob, s32 idx, u32 lod_mask, u32 color_mask,
 
 /* fzgx:begin rob_load_models */
 /* Retail .data 27C50..27C87 holds these five formats right after rob_load_or_preload_models's strings and no retail function
-   reads them: a static loader of the lod models that the retail link removed (strip.txt). Its body is a
+   reads them: a static loader of the lod models that the retail link removed strip.txt. Its body is a
    reconstruction from its strings only. */
 static void rob_format_lod_model_names(char *buf, char *name) {
     sprintf(buf, "%s_100.gma", name);
@@ -3756,7 +3756,7 @@ u16 rob_find_hand_motion_id(void *context, const char *name) {
 
     if (rob->slots[ROB_HAND_R].skeleton != 0 && rob->slots[ROB_HAND_R].motions != 0) {
         rob->hand_motion = strtable_find(&rob->slots[ROB_HAND_R].motions->names, "TE_R");
-        return (strtable_find(&rob->slots[ROB_HAND_R].motions->names, name) + 1);
+        return strtable_find(&rob->slots[ROB_HAND_R].motions->names, name) + 1;
     }
 
     rob->hand_motion = 0;
@@ -3771,7 +3771,7 @@ u16 rob_find_face_motion_id(void *context, const char *name) {
 
     if (rob->slots[ROB_FACE].skeleton != 0 && rob->slots[ROB_FACE].motions != 0) {
         rob->face_motion = strtable_find(&rob->slots[ROB_FACE].motions->names, rob_str_part_face);
-        return (strtable_find(&rob->slots[ROB_FACE].motions->names, name) + 1);
+        return strtable_find(&rob->slots[ROB_FACE].motions->names, name) + 1;
     }
 
     rob->face_motion = 0;
@@ -3786,7 +3786,7 @@ u16 rob_find_eye_motion_id(void *context, const char *name) {
 
     if (rob->slots[ROB_EYE].skeleton != 0 && rob->slots[ROB_EYE].motions != 0) {
         rob->eye_motion = strtable_find(&rob->slots[ROB_EYE].motions->names, "EYE");
-        return (strtable_find(&rob->slots[ROB_EYE].motions->names, name) + 1);
+        return strtable_find(&rob->slots[ROB_EYE].motions->names, name) + 1;
     }
 
     rob->eye_motion = 0;
@@ -3804,7 +3804,7 @@ u16 rob_find_acce_motion_id(void *context, const char *name) {
 u16 rob_find_acce_motion_id_by_index(Rob *rob, const char *name, s32 index) {
     if (rob->accessories[index].skeleton != 0 && rob->accessories[index].motions != 0) {
         rob->accessory_motions[index] = strtable_find(&rob->accessories[index].motions->names, "ACCE");
-        return (strtable_find(&rob->accessories[index].motions->names, name) + 1);
+        return strtable_find(&rob->accessories[index].motions->names, name) + 1;
     }
 
     rob->accessory_motions[index] = 0;
@@ -3819,7 +3819,7 @@ u16 rob_find_lip_motion_id(void *context, const char *name) {
 
     if (rob->slots[ROB_LIP].skeleton != 0 && rob->slots[ROB_LIP].motions != 0) {
         rob->lip_motion = strtable_find(&rob->slots[ROB_LIP].motions->names, "LIP");
-        return (strtable_find(&rob->slots[ROB_LIP].motions->names, name) + 1);
+        return strtable_find(&rob->slots[ROB_LIP].motions->names, name) + 1;
     }
 
     rob->lip_motion = 0;

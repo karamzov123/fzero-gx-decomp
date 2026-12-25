@@ -168,8 +168,8 @@ void MPVCDEC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOff
     b = motion->vertical;
     ah = (a / 2) & 1;
     al = a & 1;
-    chroma_offset = ((((b / 2) >> 1) * chroma_stride) + ((offsets->chroma) + (((a / 2) >> 1))));
-    luma_offset = (((b >> 1) * luma_stride) + ((offsets->luma) + ((a >> 1))));
+    chroma_offset = (((b / 2) >> 1) * chroma_stride) + (offsets->chroma + (((a / 2) >> 1)));
+    luma_offset = ((b >> 1) * luma_stride) + (offsets->luma + ((a >> 1)));
     f = mpv_cdec_mc_funcs[sel][(((b / 2) & 1) << 1) + ah];
     g = mpv_cdec_mc_funcs[sel][((b & 1) << 1) + al];
     d = &context->mc;

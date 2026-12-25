@@ -391,7 +391,7 @@ static inline void sfhds_ParseVideo(SFHHandle *decoder, SfdHeaderState *header) 
     }
     header->video.picture_rate = sfhds_AnlyVideoPicRate(decoder, number);
     if (SFH_IsEffFtrInf(decoder, number, &effective_features) == 0) effective_features = 0;
-    header->video.has_effective_features = (effective_features != 0);
+    header->video.has_effective_features = effective_features != 0;
     if (effective_features != 0) {
         header->video.color_type = sfhds_AnlyFtrColType(decoder, number);
         header->video.picture_type = sfhds_AnlyFtrPicType(decoder, number);

@@ -424,7 +424,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 }
                 psvec_scale(&upper_side, ((2.5 * source->scale.x) * (1.0 + upper_t)), &upper_offset);
                 upper_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&upper_to_view, &upper_segment))));
-                alpha = (upper_sine * (255.0f * mathutil_sin((32768.0f * upper_t))));
+                alpha = upper_sine * (255.0f * mathutil_sin((32768.0f * upper_t)));
                 if (self->age < 248) {
                     alpha *= (self->age - 128) / 120.0f;
                 }
@@ -461,9 +461,9 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 }
                 psvec_scale(&lower_side, ((2.5 * source->scale.x) * (1.0 + lower_t)), &lower_offset);
                 lower_sine = PPC_FABS(mathutil_sin(mathutil_acos(mathutil_vec_cos_between(&lower_to_view, &lower_segment))));
-                lower_alpha = (lower_sine * (255.0f * mathutil_sin((32768.0f * lower_t))));
+                lower_alpha = lower_sine * (255.0f * mathutil_sin((32768.0f * lower_t)));
                 if (self->age < 248) {
-                    lower_alpha = ((u8)lower_alpha * ((self->age - 128) / 120.0f));
+                    lower_alpha = (u8)lower_alpha * ((self->age - 128) / 120.0f);
                 }
                 {
                     GXPosition3f32(lower_point->pos.x + lower_offset.x, lower_point->pos.y + lower_offset.y, lower_point->pos.z + lower_offset.z);

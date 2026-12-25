@@ -362,7 +362,7 @@ void bg_san_draw_dust(BgSanWork *work) {
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
    which is what failed the 16-target link. */
 static inline u8 scale_to_byte(f32 value, f32 scale) {
-	return (value * scale);
+	return value * scale;
 }
 
 void bg_san_draw_dust_particle(OrdTblNode *node) {
@@ -682,9 +682,9 @@ void bg_san_draw_sand_cloud(OrdTblNode *node) {
     scale = CLAMP_LOW_FIRST(dist, 0.0f, 1.0f);
     bright = env->cloud_brightness;
     packet.half_size = 0.70710677f * size;
-    packet.color.r = (bright * ((u8)src->color.x * scale));
-    packet.color.g = (bright * ((u8)src->color.y * scale));
-    packet.color.b = (bright * ((u8)src->color.z * scale));
+    packet.color.r = bright * ((u8)src->color.x * scale);
+    packet.color.g = bright * ((u8)src->color.y * scale);
+    packet.color.b = bright * ((u8)src->color.z * scale);
     packet.color.a = 0xFF;
 
     if (scale * bright < 0.1f) {

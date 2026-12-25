@@ -342,10 +342,10 @@ s32 game_progress_is_part_owned(s32 value) {
 s32 game_progress_is_part_new(s32 value) {
     u64 mask;
     if ((s16)value > 63) {
-        mask = ((u64)1 << (s16)(value - 64));
+        mask = (u64)1 << (s16)(value - 64);
         return (game_progress.parts_new_64 & mask) ? 1 : 0;
     }
-    mask = ((u64)1 << (s16)value);
+    mask = (u64)1 << (s16)value;
     return (game_progress.parts_new_0 & mask) ? 1 : 0;
 }
 void game_progress_set_part_owned(s16 value) {
@@ -541,7 +541,7 @@ void game_progress_set_course_new(u32 value) {
 void game_progress_clear_course_new(u32 course) {
     u32 courses;
     courses = game_progress.courses_owned;
-    game_progress.courses_owned = (courses & ~((u32)0x80000000 >> ((course & 0xFF) + 16)));
+    game_progress.courses_owned = courses & ~((u32)0x80000000 >> ((course & 0xFF) + 16));
 }
 void game_progress_init_music(void) {
     game_progress_clear_music();
@@ -570,7 +570,7 @@ void game_progress_init_new_music(void) {
 }
 void game_progress_add_music_to_shop(s32 value) {
     value *= 2;
-    game_progress.music_in_shop |= (((u32)1 << 31) >> (31 - value));
+    game_progress.music_in_shop |= ((u32)1 << 31) >> (31 - value);
 }
 void game_progress_remove_music_from_shop(s32 value) {
     value *= 2;
@@ -585,7 +585,7 @@ u8 game_progress_is_music_in_shop(s32 music) {
 }
 void game_progress_set_music_new(s32 value) {
     value *= 2;
-    game_progress.music_in_shop |= (((u32)1 << 31) >> (31 - (value + 1)));
+    game_progress.music_in_shop |= ((u32)1 << 31) >> (31 - (value + 1));
 }
 void game_progress_clear_music_new(s32 value) {
     value *= 2;
@@ -1108,7 +1108,7 @@ s32 game_progress_is_ending_movie_unlocked(u32 car) {
 #else
     u32 raw_unlocked;
     raw_unlocked = game_progress_is_ending_movie_unlocked_raw((s16)car);
-    return (((-raw_unlocked) | raw_unlocked) >> 31);
+    return ((-raw_unlocked) | raw_unlocked) >> 31;
 #endif
 }
 

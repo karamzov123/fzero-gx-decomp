@@ -270,9 +270,9 @@ void profile_draw_selection_footer(s16 car) {
         second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
-            height = (32.0f + 28.0f * first_half_ratio);
+            height = 32.0f + 28.0f * first_half_ratio;
         } else if (profile_state.anim_flags & 0x08000000) {
-            height = (32.0f + 28.0f * (1.0f - second_half_ratio));
+            height = 32.0f + 28.0f * (1.0f - second_half_ratio);
             alpha = 1.0f - first_half_ratio;
         } else {
             alpha = 1.0f;
@@ -353,9 +353,9 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
         second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
-            height = (32.0f + 44.0f * first_half_ratio);
+            height = 32.0f + 44.0f * first_half_ratio;
         } else if (profile_state.anim_flags & 0x08000000) {
-            height = (32.0f + 44.0f * (1.0f - second_half_ratio));
+            height = 32.0f + 44.0f * (1.0f - second_half_ratio);
             alpha = 1.0f - first_half_ratio;
         } else {
             alpha = 1.0f;

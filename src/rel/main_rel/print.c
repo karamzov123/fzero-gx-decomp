@@ -106,7 +106,7 @@ void debug_print_draw_kind(int kind) {
                     debug_print_entries[i].y);
             }
             debug_print_set_font_color(debug_print_entries[i].color_code);
-            font_print( (const char *)(const u8 *)((debug_print_entries[i].name)));
+            font_print((const char *)(const u8 *)(debug_print_entries[i].name));
         }
     }
 
@@ -119,13 +119,13 @@ void debug_print_set_font_color(u32 color_code) {
     u32 g;
     u32 b;
     GXColor color;
-    r = ((color_code & 0xC0) | 63);
-    g = (((color_code << 2) & 0xC0) | 63);
-    b = (((color_code << 4) & 0xC0) | 63);
+    r = (color_code & 0xC0) | 63;
+    g = ((color_code << 2) & 0xC0) | 63;
+    b = ((color_code << 4) & 0xC0) | 63;
     color.r = r;
     color.g = g;
     color.b = b;
-    color.a = (((color_code & 0x3) << 6) | 63);
+    color.a = ((color_code & 0x3) << 6) | 63;
     font_set_color(color);
 }
 
@@ -145,7 +145,7 @@ void debug_print_set_pos_in_cells(u32 col, u32 row) {
     (*(&debug_print_entry)).x = col;
     (*(&debug_print_entry)).y = row;
     (*(&debug_print_entry)).cursor_x = 0;
-    (*(&debug_print_entry)).flags = (flags & 0xFFFFFFFD);
+    (*(&debug_print_entry)).flags = flags & 0xFFFFFFFD;
 }
 
 // Set the two values and mark the shared state as ready.

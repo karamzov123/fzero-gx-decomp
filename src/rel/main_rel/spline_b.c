@@ -98,7 +98,7 @@ void bg_fir_init_motes(BgFirWork *motes) {
         node->alpha = 0.0f;
         node->base_size = 0.02f * ((rand15() / 32767.0f) + 1.0f);
         node->size = node->base_size;
-        node->life = (15.0f * (rand15() / 32767.0f));
+        node->life = 15.0f * (rand15() / 32767.0f);
     }
 }
 
@@ -130,7 +130,7 @@ void bg_fir_update_motes(BgFirWork *motes) {
     work->camera_speed = mathutil_sqrt(mathutil_vec_distance_sq(&cur_camera_pos, &prev_camera_pos));
     density = work->density;
     work->density = density + 0.1f * (1.0f - density);
-    active_count = (36.0f * work->density);
+    active_count = 36.0f * work->density;
     if (work->camera_speed > 0.5) {
         active_count = active_count * (1.0f / CLAMP_LOW_FIRST(work->camera_speed - 2.0f, 1.5f, 2.0f));
     }
@@ -149,7 +149,7 @@ void bg_fir_update_motes(BgFirWork *motes) {
             mote->size = 0.02f * (1.0f + RND());
             mote->base_size = 0.02f * (1.0f + RND());
             mote->size = mote->base_size;
-            mote->life = (30.0f + 180.0f * RND());
+            mote->life = 30.0f + 180.0f * RND();
         }
         if (mote->life > 0) {
             speed = mathutil_sqrt(vec3_len_sq(&mote->vel));

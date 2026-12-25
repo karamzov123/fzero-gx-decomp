@@ -164,7 +164,7 @@ static void bg_win_c_standin_draw_constants(FontColor *color, f32 *out, f32 x) {
     (p).scale_x = sprite_to_viewport_width((p).scale_x); \
     (p).scale_y = sprite_to_viewport_height((p).scale_y); \
     (p).x = sprite_to_viewport_x((p).x); \
-    (p).y = sprite_to_viewport_y((p).y)
+    p.y = sprite_to_viewport_y(p.y)
 
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
 
@@ -805,8 +805,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     packet.x = sprite_to_viewport_x(320.0f);
     packet.y = sprite_to_viewport_y(150.0f);
     packet.z = 0.001f;
-    packet.scale_x *= camera_get_view_count() == 1 ? (1.0f) : (0.8f);
-    scale_y = packet.scale_y * (camera_get_view_count() == 1 ? (1.0f) : (0.8f));
+    packet.scale_x *= camera_get_view_count() == 1 ? 1.0f : 0.8f;
+    scale_y = packet.scale_y * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
     packet.flags = 0x400000A;
     packet.scale_y = scale_y;
     packet.vertex_callback_param = (f32)index;
@@ -836,8 +836,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             offset = 350.0f * remain;
             if (i & 1) offset_y = -offset_y;
             if (i & 2) offset = -offset;
-            packet.x = sprite_to_viewport_x((320.0f) - offset);
-            packet.y = sprite_to_viewport_y((150.0f) - offset_y);
+            packet.x = sprite_to_viewport_x(320.0f - offset);
+            packet.y = sprite_to_viewport_y(150.0f - offset_y);
             SprToBuf(&packet);
             uv += 4;
             flags_ptr++;
@@ -849,7 +849,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             sine_limit = 1.0f;
             level = 1.4f * level;
             if (level > sine_limit) level = sine_limit;
-            brightness = (255.0f) * level;
+            brightness = 255.0f * level;
             packet.color_add.b = brightness;
             packet.color_add.g = brightness;
             packet.color_add.r = brightness;
@@ -860,10 +860,10 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             ratio = time / 10.0f;
             packet.alpha = ratio;
             remain_sq = (unit - ratio) * (unit - ratio);
-            rise = (90.0f) * remain_sq;
+            rise = 90.0f * remain_sq;
             packet.y -= rise;
-            zoom = unit + ((2.0f) * remain_sq);
-            packet.scale_x = ((1.5f) * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
+            zoom = unit + (2.0f * remain_sq);
+            packet.scale_x = (1.5f * zoom) * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
             packet.scale_y = zoom * (camera_get_view_count() == 1 ? 1.0f : 0.8f);
         }
         SprToBuf(&packet);

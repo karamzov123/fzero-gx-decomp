@@ -40,7 +40,7 @@ s32 SUD_IsTypeC(const void *data, s32 size) {
     if (data == 0 || size < 0) {
         return 0;
     }
-    return strncmp( (const char *)data + 0x13, sud_str_type_c, 1) == 0;
+    return strncmp((const char *)data + 0x13, sud_str_type_c, 1) == 0;
 }
 
 void SUD_SearchSudDat(const u8 *data, s32 size, const u8 **sud_data, s32 *sud_size) {

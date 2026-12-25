@@ -690,7 +690,7 @@ void result_draw_destroy_count(u32 pos_x, u32 pos_y, u32 view) {
 /* fzgx:begin result_draw_lap_times */
 /* Placeholder whose retail body is unknown: .rodata 9488..94A7 ("NO NAME", "NO DATA", 100.0f, 350.0f, 44.0f, 8.0f) and
    .data 4248C/42494 ("NAME", "PILOT RANK") are read by no retail code and sits between result_draw_destroy_count's and result_draw_lap_times's literals, so it is the pool of a static
-   function the REL link strips (strip_allow.txt). Its later users (result_draw_faces, result_draw_row_balance, result_draw_row_win_count) share 100.0f,
+   function the REL link strips strip_allow.txt. Its later users (result_draw_faces, result_draw_row_balance, result_draw_row_win_count) share 100.0f,
    44.0f and 8.0f with it. Only its literals and their order are known. */
 static void draw_no_entry_placeholder(void) {
     char name[8] = "NO NAME";
@@ -843,7 +843,7 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
 /* Placeholders whose retail bodies are unknown: .rodata 94FC..95A7 is read by no retail code except 20.0f (9568, later
    read by result_draw_list_header/result_draw_row_name) and 0.8f (95A4, later read by result_draw_row_value/result_draw_course_records), nor .data 424A4 ("%-2d"). It sits between
    result_draw_lap_times's and result_draw_time_text's literals, so it is the pool of two static functions the REL link strips
-   (strip_allow.txt), panel variants of result_draw_lap_times/result_draw_max_speed (same colour words and frame lists). Only their local
+   strip_allow.txt, panel variants of result_draw_lap_times/result_draw_max_speed (same colour words and frame lists). Only their local
    initializers, literals and their order are known. */
 static void panel_placeholder_a(u32 *out) {
     GXColor colors[6] = {
@@ -895,7 +895,7 @@ void result_draw_time_text(u32 pos_x, u32 pos_y, u32 view, u32 min, u32 sec, u32
 
 /* fzgx:begin result_draw_max_speed */
 /* Placeholder whose retail body is unknown: .data 424BC ("%02d;%02d<%03d") is read by no retail code and sits between
-   result_draw_time_text's and result_draw_max_speed's literals, so it belongs to a static function the REL link strips (strip_allow.txt),
+   result_draw_time_text's and result_draw_max_speed's literals, so it belongs to a static function the REL link strips strip_allow.txt,
    a twin of result_draw_time_text with the other time separators (its other literals are result_draw_time_text's). */
 static void draw_time_placeholder(u32 x, u32 y, u32 min, u32 sec, u32 msec) {
     font_set_pos((s32)x, (s32)y);
@@ -1253,7 +1253,7 @@ static inline BOOL in_range(const ResultRow *row, s32 hi) {
 
 #define CLIP(pos, size, x, w, max) \
     pos = (x) > (max) ? (max) : (x); \
-    size = ((pos + w) > (max) ? (max) : (pos + w)) - pos
+    size = ((pos + w) > max ? max : (pos + w)) - pos
 
 static inline BOOL is_not_total_ranking(s32 list_kind) {
     BOOL r = TRUE;

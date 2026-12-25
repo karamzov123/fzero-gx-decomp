@@ -335,12 +335,12 @@ void burner_flame_update(BurnerObj *obj) {
         if (obj->state == 2) {
             scale = 0.8 * ratio;
             old = obj->strength;
-            v = (old * (1.0 + scale));
+            v = old * (1.0 + scale);
             obj->strength = v;
         } else {
             scale = 0.1 * ratio;
             old = obj->strength;
-            v = (old * (1.0 + scale));
+            v = old * (1.0 + scale);
             obj->strength = v;
         }
         v = obj->strength;
@@ -400,7 +400,7 @@ void burner_flame_update(BurnerObj *obj) {
     if (mode_current != MD_WINNING) {
         v = p->accel;
         accel = CLAMP_LOW_FIRST(v, 0.0, 1.0);
-        goal_strength = (goal_strength * accel);
+        goal_strength = goal_strength * accel;
     }
     if (p->restart_timer != 0) {
         goal_strength *= 0.0f;
@@ -411,10 +411,10 @@ void burner_flame_update(BurnerObj *obj) {
     if (i != 0) {
         if (obj->state == 2) {
             scale = 0.8 * ratio;
-            goal_strength = (goal_strength * (1.0 + scale));
+            goal_strength = goal_strength * (1.0 + scale);
         } else {
             scale = 0.1 * ratio;
-            goal_strength = (goal_strength * (1.0 + scale));
+            goal_strength = goal_strength * (1.0 + scale);
         }
     }
     old = obj->strength;
@@ -476,7 +476,7 @@ void burner_flame_queue(BurnerObj *b, BurnerType *type) {
     r += 1.7f;
 
     mathutil_mtxA_from_mtxB();
-    if (test_sphere_in_frustum( &p, r)) {
+    if (test_sphere_in_frustum(&p, r)) {
         mathutil_mtxA_from_mtxB();
         data = ord_tbl_get_entry_for_pos(&b->worldPos);
         event = ord_tbl_alloc_node(sizeof(BurnerNode));
@@ -688,7 +688,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         memset(buf, 0, 0x1e1);
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_tf_point(&b->worldPos, &pos);
-        edge = (1.0 - PPC_FABS(mathutil_vec_cos_between(&pos, &fwd)));
+        edge = 1.0 - PPC_FABS(mathutil_vec_cos_between(&pos, &fwd));
         fa = 0.11313709f * (10.0f + 80.0f * edge);
         fa = -(fa * size / (pos.z * pers_tan));
         if (fa > 0.05f) {

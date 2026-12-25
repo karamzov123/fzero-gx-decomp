@@ -79,7 +79,7 @@ void FixCameraExec(void *context) {
     camera->prevPos = camera->pos;
     mathutil_mtx_copy(camera->viewMtx, camera->prevViewMtx);
     set_perspective(camera->fovy, camera->aspect, camera->near, camera->far);
-    mathutil_mtxA_from_view_look_at_up( (&camera->pos), (&camera->up), (&camera->target));
+    mathutil_mtxA_from_view_look_at_up((&camera->pos), (&camera->up), (&camera->target));
     mathutil_mtxA_to_mtx(camera->viewMtx);
     mathutil_mtxA_to_mtxB();
     mathutil_mtxA_pop();

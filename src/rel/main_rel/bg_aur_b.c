@@ -404,7 +404,7 @@ s32 car_map_move_cursor(s16 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 c
     s16 ent;
     s16 grp;
     s32 res;
-    s16 total = (rows * cols);
+    s16 total = rows * cols;
 
     if (race_select.flags & 0x20000) {
         car_map_find_car(&grp, &ent, id, CELL_UNAVAILABLE | CELL_LOCKED, table, rows, cols);
@@ -413,13 +413,13 @@ s32 car_map_move_cursor(s16 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 c
     }
     if (x != 0) {
         do {
-            ent = ((ent + x + total) % cols);
+            ent = (ent + x + total) % cols;
             res = car_map_get_reachable_car(grp, ent, table, rows, cols);
         } while ((s16)res < 0);
     }
     if (y != 0) {
         do {
-            grp = ((grp + y + total) % rows);
+            grp = (grp + y + total) % rows;
             res = car_map_get_reachable_car(grp, ent, table, rows, cols);
         } while ((s16)res < 0);
     }
@@ -431,7 +431,7 @@ s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, CarMapCell *table, s16 row
     s16 grp;
     s16 prev;
     s32 res;
-    s16 total = (rows * cols);
+    s16 total = rows * cols;
     s16 saved;
 
     if (race_select.flags & 0x20000) {
@@ -443,7 +443,7 @@ s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, CarMapCell *table, s16 row
     if (x != 0) {
         do {
             prev = ent;
-            ent = ((ent + x + total) % cols);
+            ent = (ent + x + total) % cols;
             if (x > 0 && prev > ent) {
                 break;
             }
@@ -461,7 +461,7 @@ s32 car_map_move_cursor_no_wrap(s32 id, s16 y, s16 x, CarMapCell *table, s16 row
     if (y != 0) {
         do {
             prev = grp;
-            grp = ((grp + y + total) % rows);
+            grp = (grp + y + total) % rows;
             if (y > 0 && prev > grp) {
                 break;
             }
@@ -506,7 +506,7 @@ static inline s16 car_map_scan_cols(s16 grp, s16 ent, s16 step, CarMapCell *tabl
 }
 
 s32 car_map_move_cursor_nearest(s16 player, s32 id, s16 y, s16 x, CarMapCell *table, s16 rows, s16 cols) {
-    s16 total = (rows * cols);
+    s16 total = rows * cols;
     s16 row;
     s16 col;
     s16 lo;
@@ -521,7 +521,7 @@ s32 car_map_move_cursor_nearest(s16 player, s32 id, s16 y, s16 x, CarMapCell *ta
     }
     if (x != 0) {
         do {
-            col = ((col + x + total) % cols);
+            col = (col + x + total) % cols;
             id = car_map_get_reachable_car(race_select.anchor[player].row, col, table, rows, cols);
             if ((s16)id < 0) {
                 lo_cnt = car_map_scan_rows(race_select.anchor[player].row, col, -1, table, rows, cols, &lo);
@@ -542,7 +542,7 @@ s32 car_map_move_cursor_nearest(s16 player, s32 id, s16 y, s16 x, CarMapCell *ta
     }
     if (y != 0) {
         do {
-            row = ((row + y + total) % rows);
+            row = (row + y + total) % rows;
             id = car_map_get_reachable_car(row, race_select.anchor[player].col, table, rows, cols);
             if ((s16)id < 0) {
                 lo_cnt = car_map_scan_cols(row, race_select.anchor[player].col, -1, table, rows, cols, &lo);

@@ -4259,9 +4259,9 @@ extern s16 sels_get_partner_chara_id(s16, s16);
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.
    STRIPPED-FUNCTION STAND-IN, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
    (screen centre), 0.001, 0.01, 0.5, 480, 2.0 and the unsigned int-to-float bias. Nothing in retail reads them
-   except 0.5 (profile_driver_init). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
+   except 0.5 profile_driver_init. customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
    original was a static helper copied into each file; no module kept its code. Retail has no copy; the link
-   strips this one (strip_allow.txt). */
+   strips this one strip_allow.txt. */
 static void profile_layout_rodata_screen(f32 *o, u32 *w, u32 u) {
     static const u32 zero[1] = { 0 };
     w[0] = zero[0];

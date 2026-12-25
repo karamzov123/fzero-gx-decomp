@@ -503,7 +503,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     }
 
     context->chunk_bit_offset = shift & 7;
-    SJ_SplitChunk( &context->chunk, ((const u8 *)(p - 2) + ((shift - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data, &context->chunk, &remainder);
+    SJ_SplitChunk(&context->chunk, ((const u8 *)(p - 2) + ((shift - context->chunk_bit_offset + 7) >> 3)) - context->chunk.data, &context->chunk, &remainder);
     stream->interface->put_chunk(stream, 0, &context->chunk);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;
@@ -703,27 +703,27 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     }
     copy_size = delimiter_offset;
     if (index == 1) {
-        sequence_result = mpvhdec_ParseSeqUserData( (MPVContext *)(MPVContext *)(context), data, delimiter_offset);
+        sequence_result = mpvhdec_ParseSeqUserData((MPVContext *)(MPVContext *)(context), data, delimiter_offset);
     }
-    user_sj = ((index)[context->user_streams]).stream;
+    user_sj = index[context->user_streams].stream;
     if (user_sj != 0) {
-        (user_sj->interface)->get_chunk(
+        user_sj->interface->get_chunk(
             user_sj, 0, copy_size, &first);
         memcpy(first.data, data, first.len);
-        (user_sj->interface)->put_chunk(user_sj, 1,
+        user_sj->interface->put_chunk(user_sj, 1,
                                                                                   &first);
         if (first.len < copy_size) {
-            (user_sj->interface)->get_chunk(
+            user_sj->interface->get_chunk(
                 user_sj, 0, copy_size - first.len, &second);
             memcpy(second.data, data + first.len,
                    second.len);
-            (user_sj->interface)->put_chunk(user_sj, 1,
+            user_sj->interface->put_chunk(user_sj, 1,
                                                                                       &second);
         }
-        if (((index)[context->user_streams]).callback !=
+        if (index[context->user_streams].callback !=
             0) {
-            ((index)[context->user_streams]).callback(
-                ((index)[context->user_streams])
+            index[context->user_streams].callback(
+                index[context->user_streams]
                     .callback_argument,
                 index);
         }
@@ -736,7 +736,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
             picture_copy_size = copy_size;
         }
         context->picture_user.size = picture_copy_size;
-        memcpy((context->picture_user.buffer), data,
+        memcpy(context->picture_user.buffer, data,
                context->picture_user.size);
     }
     if (sequence_result != 0) {
@@ -765,7 +765,7 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
             context->stc_code_1 = atoi((const char *)current + 0x18);
             context->stc_code_2 = atoi((const char *)current + 0x20);
         }
-        if ((MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
+        if ((MPV_CheckDelim((const u8 *)(const unsigned char *)(current))) != 0) {
             break;
         }
         offset++;
@@ -806,13 +806,13 @@ int MPV_GoNextDelimSj(SJ *stream) {
         }
         delimiter = MPV_SearchDelim(chunk.data, chunk.len, -1);
         if (delimiter == 0) {
-            SJ_SplitChunk( &chunk, chunk.len - 3, &chunk, &remainder);
+            SJ_SplitChunk(&chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0, &chunk);
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
         delimiter_type = MPV_CheckDelim(delimiter);
-        SJ_SplitChunk( &chunk, delimiter - chunk.data, &chunk, &remainder);
+        SJ_SplitChunk(&chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);
         break;
