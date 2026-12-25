@@ -44,6 +44,7 @@
 #include "rel/main_rel/driver_api.h"
 #include "game/chara_id.h"
 #include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/motasglist_api.h"
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -77,7 +78,6 @@ extern char *strtable_get(StringTable *table, u16 index);
 extern char *strtable_get(StringTable *table, u32 index);
 #endif
 extern s32 strtable_find(StringTable *table, const char *value);
-extern MotaList *motasglist_create(void *file);
 #ifdef __MWERKS__
 extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u16 motion, s32 blend, u16 flags);
 #else
@@ -92,22 +92,12 @@ extern void *av_disp_reset_model_mtxs(AvModel *model, void **table);
 #include "mathutil_data.h"
 #include "game/game_camera.h"
 #include "minmax.h"
-extern void car_draw_emblem_part_common(void * car, u32 part, u32 flags, f32 alpha);
 extern void car_free_stock_array(void *cars);
 extern void car_load_array(u8 *cars, u8 *entries, s8 count);
 extern void car_create_update_event(void *race, void *manager, void *car_callback);
-extern void car_apply_wheel_input(u8 *car);
-extern void car_set_grid_race_state(void *value);
 extern void *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
-extern void car_draw_parts_immediate(void *self, void *joint_source, s8 lod, f32 value);
-extern void car_init_ranking(void *race);
-extern CarBodyView *car_get_first_body(void);
-extern u32 *car_get_pos_y_ptr(void);
-extern u32 *car_get_pos_z_ptr(void);
-extern u8 *car_get_count_ptr(void);
-extern void car_set_cpu_control(CarBodyView *car);
 void rob_init(Rob *rob, s32 idx, u32 mask, u32 mask2);
 void rob_free_motions(Rob *rob);
 void rob_test_print_part(Rob *rob, RobSlot *slot, s32 is_selected);

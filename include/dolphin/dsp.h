@@ -55,4 +55,7 @@ extern DSPTaskInfo *dsp_cleared_task_pointer;
 extern DSPTaskInfo *dsp_asserted_task;
 extern BOOL dsp_asserted_task_pending;
 
+/* dol/dsp/dsp_task.c */
+void __DSP_boot_task(DSPTaskInfo *task);
+
 #endif

@@ -1,6 +1,7 @@
 #ifndef DOL_TRK_H
 #define DOL_TRK_H
 
+#include "dol/trk/nub_event.h"
 #include "dol/trk/ds_error.h"
 #include "dol/trk/circle_buffer.h"
 #include "msl/file.h"
@@ -196,5 +197,10 @@ DSError TRKInitializeEventQueue(void);
 DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr, BOOL read);
 DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr, BOOL read);
 DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read);
+
+/* dol/trk/nubevent.c */
+void TRKDestructEvent(TRKEvent *event);
+/* dol/trk/targimpl.c */
+s32 TRKTargetInterrupt(TRKEvent *event);
 
 #endif

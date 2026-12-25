@@ -28,4 +28,9 @@ void JpegDecDecodeYUY2(JpegCtx *handle, u8 *dst, u32 width, u32 height);
 void JpegDecDecodeYUVPlanes(JpegCtx *handle, u8 *tileY, u8 *tileU, u8 *tileV);
 void JpegDecDecodeRGBA8(JpegCtx *handle, u8 *dst, u8 alpha);
 
+/* dol/thp/THPDec.c */
+u8 JpegDecReadHuffTables(ThpDec *info);
+u8 JpegDecReadFrameHeader(ThpDec *d);
+u8 JpegDecReadQuantTables(ThpDec *decoder);
+
 #endif

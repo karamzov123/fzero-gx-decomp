@@ -35,4 +35,7 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uint
 void ARQSetChunkSize(u32 size);
 u32 ARQGetChunkSize(void);
 
+/* dol/ar/ar.c */
+ARCallback ARRegisterDMACallback(ARCallback callback);
+
 #endif

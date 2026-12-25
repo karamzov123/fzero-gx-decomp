@@ -185,4 +185,7 @@ void AXFXReverbHiCallbackDpl2(AXFX_BUFFERUPDATE_DPL2* bufferUpdate, AXFX_REVERBH
 int AXFXReverbStdShutdown(AXFX_REVERBSTD* rev);
 int AXFXReverbStdInit(AXFX_REVERBSTD* rev);
 
+/* dol/axfx/chorus.c */
+void AXFXChorusCallback(AXFXChorusBufferUpdate *bufferUpdate, AXFX_CHORUS *chorus);
+
 #endif

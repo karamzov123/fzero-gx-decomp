@@ -15,4 +15,8 @@ void AISetStreamVolLeft(u8 volume);
 void AISetStreamVolRight(u8 volume);
 void AIInit(u8 *stack);
 
+/* dol/ai/ai.c */
+extern AISCallback __AIS_Callback;
+extern AIDCallback __AID_Callback;
+
 #endif

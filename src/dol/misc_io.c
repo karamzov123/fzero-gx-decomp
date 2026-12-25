@@ -1,9 +1,9 @@
 #include "msl/file_io.h"
 #include "types.h"
+#include "dol/runtime.h"
 
 void __stdio_atexit(void);
 
-extern void (*__stdio_exit)(void);
 
 
 #include "msl/file.h"

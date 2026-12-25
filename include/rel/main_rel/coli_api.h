@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_COLI_API_H
 #define REL_MAIN_REL_COLI_API_H
 
+#include "game/course_data.h"
 #include "game/main_rel/car_types.h"
 #include "game/scene_work.h"
 #include "game/vec3.h"
@@ -39,5 +40,7 @@ void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
 s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask);
 
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
+
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 
 #endif

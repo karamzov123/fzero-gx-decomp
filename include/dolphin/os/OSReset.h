@@ -18,4 +18,7 @@ void OSRegisterResetFunction(OSResetFunctionInfo *func);
 /* dol/os/OSReset.c */
 void OSResetSystem(int reset, u32 resetCode, int force_menu);
 
+/* dol/os/OSReset.c */
+void __OSDoHotReset(s32 reset_code);
+
 #endif

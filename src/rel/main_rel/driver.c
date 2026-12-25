@@ -1,3 +1,4 @@
+#include "runtime/va_list.h"
 #include "dolphin/vi.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "rel/main_rel/mdlload_api.h"
@@ -29,13 +30,6 @@
 #include "rel/main_rel/car.h"
 #include "game/chara_id.h"
 
-typedef struct {
-    signed char gpr;
-    signed char fpr;
-    unsigned short reserved;
-    char *input_arg_area;
-    char *reg_save_area;
-} DriverVaListState;
 
 #include "game/vec3.h"
 
@@ -45,7 +39,6 @@ typedef Vec3 DriverVec;
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/sel_static_api.h"
 
-typedef DriverVaListState VsprintfVaList;
 
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
@@ -61,12 +54,7 @@ extern void **av_disp_get_mtx_table(void);
 extern void av_disp_reset_model_mtxs(AvModel *, void *);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
-#ifdef __MWERKS__
-extern s32 vsprintf(u32 s, u32 format, u32 args);
-#else
-#include <stdarg.h>
-extern int vsprintf(char *buf, const char *format, va_list args);
-#endif
+extern int vsprintf(char *s, const char *format, __va_list arg);
 extern void mathutil_mtxA_to_euler_zyx(void *self);
 extern void driver_update_arm(Driver *obj, CarBody *body, s32 side);
 extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
@@ -795,20 +783,12 @@ u32 retrace_get_count(void) {
 
 void debug_text_printf(const char *format, ...) {
     char buffer[0x200];
-#ifdef __MWERKS__
-    VsprintfVaList args;
+    __va_list args;
 
     debug_print_set_kind(0);
-    __builtin_va_info(&args);
-    vsprintf((u32)buffer, (u32)(format), (u32)(VsprintfVaList *)(&args));
-#else
-    va_list args;
-
-    debug_print_set_kind(0);
-    va_start(args, format);
+    PPC_VA_START(args, format);
     vsprintf(buffer, format, args);
-    va_end(args);
-#endif
+    PPC_VA_END(args);
     debug_print_puts(buffer);
 }
 

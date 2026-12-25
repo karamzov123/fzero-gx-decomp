@@ -4,7 +4,6 @@
 
 extern void AXRegisterAuxACallback(void *, void *);
 extern void AXRegisterAuxBCallback(void *, void *);
-extern void AXFXChorusCallback(void *bufferUpdate, void *chorus);
 #if VERSION == VERSION_PAL
 #else
 

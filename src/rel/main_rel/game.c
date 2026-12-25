@@ -147,7 +147,7 @@ extern u8 ScrefcSetMode(s32, const void *, s32);
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void car_preload_crash_models(void);
-extern void car_init_load_entry(u8, CarLoadEntry *);
+extern void car_init_load_entry(s8 car_id, CarLoadEntry *entry);
 extern void car_init_common_textures(void *);
 extern void car_set_color(Car *, s16, s16);
 extern void car_set_color_by_mask(Car *, u8, u8);

@@ -144,4 +144,7 @@ void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList
 /* dol/av/game_main_disc.c */
 void disc_error_set_poll_callback(void (*callback)(void));
 
+/* dol/av/game_main_disc.c */
+void disc_error_set_poll_callback(void (*callback)(void));
+
 #endif

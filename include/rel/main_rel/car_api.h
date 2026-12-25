@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_CAR_API_H
 #define REL_MAIN_REL_CAR_API_H
 
+#include "game/race_state.h"
 #include "dol/av_model.h"
 #include "game/main_rel/car_types.h"
 #include "game/vec3.h"
@@ -173,5 +174,16 @@ s8 car_get_loaded_lod(Car *car, s8 level);
 void *car_get_garage_record(CarBody *obj);
 
 void car_get_prev_pos(int index, Vec3 *out);
+
+void car_draw_parts_immediate(Car *self, Car *joint_source, s8 lod, f32 value);
+void car_set_grid_race_state(RaceState *value);
+void car_set_cpu_control(CarBody *car);
+void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha);
+void car_apply_wheel_input(CarBody *car);
+void car_init_ranking(RaceState *race);
+CarBody *car_get_first_body(void);
+f32 *car_get_pos_y_ptr(void);
+f32 *car_get_pos_z_ptr(void);
+s8 *car_get_count_ptr(void);
 
 #endif

@@ -66,7 +66,6 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 #include "msl/stdlib.h"
 
-extern void font_apply_style(const FontDrawPacket *params, f32 out[4][3]);
 f32 *sprite_get_object0_x_ptr(void);
 f32 *sprite_get_object0_y_ptr(void);
 f32 *sprite_get_object0_z_ptr(void);

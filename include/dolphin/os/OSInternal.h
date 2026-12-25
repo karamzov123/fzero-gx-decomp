@@ -65,4 +65,7 @@ extern void *__OSSavedRegionStart;
 __OSExceptionHandler __OSGetExceptionHandler(__OSException exception);
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
 
+/* dol/os/heap.c */
+HeapDesc *OSGetHeapDesc(int heap);
+
 #endif

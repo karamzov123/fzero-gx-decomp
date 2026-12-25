@@ -27,4 +27,6 @@ void font_restore_state(void);
 u32 font_set_anchor(u32 value);
 void decode_octal_escapes(const u8 *src, u8 *dst);
 
+void font_apply_style(const FontDrawPacket *params, f32 out[4][3]);
+
 #endif

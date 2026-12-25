@@ -34,4 +34,7 @@ void RNAERR_CallErrFunc(const char *message);
 void RNARES_Finish(void);
 void RNARES_Init(void);
 
+/* dol/adx/rna_err.c */
+void RNAERR_EntryErrFunc(RNAErrCallback callback, void *object);
+
 #endif

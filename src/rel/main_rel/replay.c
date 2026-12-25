@@ -50,7 +50,7 @@ void replay_alloc(void) {
     state->desynced = 0;
 }
 
-extern u32 car_get_flags(int);
+extern u32 car_get_flags(int index);
 extern s8 car_get_count(void);
 extern u8 car_get_port(int);
 extern u8 replay_find_next_input(ReplayInput *, ReplayInput **, u8);

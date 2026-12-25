@@ -64,4 +64,7 @@ unsigned long long __strtoull(int base, int max_width, int (*read_proc)(void *, 
 extern const int init_jk[4];
 extern const double PIo2[8];
 
+/* dol/runtime/abort_exit.c */
+extern ExitFunction __stdio_exit;
+
 #endif

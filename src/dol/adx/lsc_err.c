@@ -5,11 +5,7 @@
 LscErrFn lsc_error_callback = 0;
 void *lsc_error_object = NULL;
 char lsc_error_message[256];
-#ifdef __MWERKS__
-extern void vsprintf(char *, const char *, void *);
-#else
-extern int vsprintf(char *, const char *, va_list);
-#endif
+extern int vsprintf(char *s, const char *format, __va_list arg);
 
 void LSC_CallErrFunc(const char *fmt, ...) {
     __va_list ap;

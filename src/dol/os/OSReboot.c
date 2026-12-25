@@ -10,6 +10,7 @@
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
 #include "dolphin/os/OSInternal.h"
+#include "dolphin/os/OSReset.h"
 
 typedef struct _ApploaderHeader {
     char date[16];
@@ -24,7 +25,6 @@ extern void DVDInit();
 
 
 
-extern BOOL DVDCancelStreamAsync(DVDCommandBlock *block, DVDCBCallback callback);
 
 DVDDiskID *DVDGetCurrentDiskID();
 
@@ -57,7 +57,6 @@ BOOL os_reboot_prepared;
 void *os_save_region_end;
 void *os_save_region_start;
 
-extern void __OSDoHotReset(int);
 
 static inline void ReadApploader(OSTime time1) {
     if (DVDCheckDisk() == 0 || OSGetTime() - time1 > ((u32)__OSBusClock / 4)) {

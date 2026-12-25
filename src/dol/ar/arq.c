@@ -3,7 +3,6 @@
 #include "types.h"
 #include "dolphin/ar.h"
 
-extern void ARRegisterDMACallback(void (*)(void));
 #ifdef VERSION_GFZP01
 const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:33:56 (0x2301) >>";
 #else

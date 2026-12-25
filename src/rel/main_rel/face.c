@@ -42,7 +42,7 @@ uintptr_t face_heap_memory;
 extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void face_restore_heap(void);
-extern u32 car_get_flags(s32 value);
+extern u32 car_get_flags(int index);
 extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
 #include "dol/avfile.h"

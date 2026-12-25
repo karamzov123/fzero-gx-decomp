@@ -14,6 +14,7 @@
 #include "sdk_addresses.h"
 
 #include "game/game_main.h"
+#include "dolphin/os/OSInternal.h"
 
 
 
@@ -104,7 +105,6 @@ s32 bg_lig_register_entry(s32 rule, CourseObject *object) {
 }
 
 #include "dolphin/GXVert.h"
-extern s32 *OSGetHeapDesc(s32);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;

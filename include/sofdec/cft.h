@@ -13,4 +13,8 @@ typedef struct Matrix3 {
 /* rel/movie_module/cftyp422_ppc.c */
 void CFT_Ycc420plnToArgb8888Init(void);
 
+/* rel/movie_module/cftcoladj.c */
+void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
+void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
+
 #endif

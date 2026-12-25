@@ -773,7 +773,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     return res;
 }
 
-extern u32 car_get_flags(int);
+extern u32 car_get_flags(int index);
 extern u16 car_get_restart_timer(int);
 
 void camera_update_view_state(GameCamera *obj) {

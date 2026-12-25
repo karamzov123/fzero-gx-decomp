@@ -1,6 +1,7 @@
 #ifndef REL_MAIN_REL_MOTASGLIST_API_H
 #define REL_MAIN_REL_MOTASGLIST_API_H
 
+#include "game/motion_list.h"
 #include "types.h"
 
 typedef struct MotaFile {
@@ -20,5 +21,7 @@ typedef struct MotaFile {
     u16 flags;
     u32 groups;
 } MotaFile;
+
+MotaList *motasglist_create(MotaFile *file);
 
 #endif

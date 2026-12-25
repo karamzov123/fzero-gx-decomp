@@ -18,11 +18,11 @@ extern SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 
 
-extern AdxSjeHandle *ADXSJE_Create(int count, SJ **inputs, SJ *output);
+extern AdxSjeHandle *ADXSJE_Create(s32 input_count, SJ **input, SJ *output);
 
 extern void ADXSJE_Destroy(AdxSjeHandle *encoder);
 
-extern void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, int channels, int sample_rate, int sample_count);
+extern void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, s32 channels, s32 sample_rate, s32 sample_count);
 
 extern void ADXSJE_Start(AdxSjeHandle *encoder);
 

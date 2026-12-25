@@ -191,4 +191,10 @@ extern s32 adxt_fs_server_step[2];
 extern s32 adxt_vsync_cnt;
 extern ADXTHandle adxt_obj[16];
 
+/* dol/adx/adx_sje.c */
+void ADXSJE_Destroy(AdxSjeHandle *encoder);
+void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, s32 channels, s32 sample_rate, s32 sample_count);
+void ADXSJE_Start(AdxSjeHandle *encoder);
+void ADXSJE_Stop(AdxSjeHandle *encoder);
+
 #endif

@@ -85,4 +85,10 @@ extern OSThreadQueue __DVDThreadQueue;
 s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDConvertPathToEntrynum(const char *pathPtr);
 
+/* dol/dvd/dvd.c */
+u32 DVDReadDiskID(DVDCommandBlock *block, void *addr, void *callback);
+u32 DVDCancelStreamAsync(DVDCommandBlock *block, void *callback);
+/* dol/dvd/dvdlow.c */
+s32 DVDLowBreak(void);
+
 #endif

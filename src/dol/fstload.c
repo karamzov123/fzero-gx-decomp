@@ -11,7 +11,6 @@
 #include "dolphin/os/OSBootInfo.h"
 
 
-extern BOOL DVDReadDiskID(DVDCommandBlock *block, DVDDiskID *diskID, DVDCBCallback callback);
 
 
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock *block, void *addr, s32 length, s32 offset,

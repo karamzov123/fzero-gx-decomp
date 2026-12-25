@@ -72,7 +72,6 @@ extern BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback
 extern BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
 extern BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 extern void DVDLowReset(void);
-extern BOOL DVDLowBreak(void);
 extern DVDLowCallback DVDLowClearCallback(void);
 void stateReadingFST(void);
 void cbForStateReadingFST(u32 intType);

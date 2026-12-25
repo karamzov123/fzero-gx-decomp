@@ -9,7 +9,6 @@
  * from CC0 ShulkMaster/mk-deception, src/runtime/printf.c, donor revision
  * 33b1e0082c7630ee4f20b828559966872ae670e1. The functions are in retail order. */
 
-typedef __va_list va_list;
 
 #ifdef __MWERKS__
 typedef unsigned short wchar_t;
@@ -55,10 +54,10 @@ typedef struct {
 size_t wcstombs(char *dst, const wchar_t *src, size_t n);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
-                 const char *format_str, va_list arg);
+                 const char *format_str, __va_list arg);
 void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
-const char *parse_format(const char *format_string, va_list *arg, print_format *format);
+const char *parse_format(const char *format_string, __va_list *arg, print_format *format);
 char *long2str(long num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *double2hex(long double num, char *buff, print_format format);
@@ -67,20 +66,20 @@ void round_decimal(decimal *dec, int new_length);
 char *float2str(long double num, char *buff, print_format format);
 
 int sprintf(char *s, const char *format, ...);
-int vsprintf(char *s, const char *format, va_list arg);
-int vprintf(const char *format, va_list arg);
+int vsprintf(char *s, const char *format, __va_list arg);
+int vprintf(const char *format, __va_list arg);
 int printf(const char *format, ...);
 void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
-int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, va_list arg);
+int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, __va_list arg);
 char *float2str(long double num, char *buff, print_format format);
 void round_decimal(decimal *dec, int new_length);
 char *double2hex(long double num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *long2str(long num, char *buff, print_format format);
-const char *parse_format(const char *format_string, va_list *arg, print_format *format);
+const char *parse_format(const char *format_string, __va_list *arg, print_format *format);
 
-const char *parse_format(const char *format_string, va_list *arg, print_format *format) {
+const char *parse_format(const char *format_string, __va_list *arg, print_format *format) {
     print_format f;
     const char *s = format_string;
     int c;
@@ -836,7 +835,7 @@ char *float2str(long double num, char *buff, print_format format) {
 }
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
-                 const char *format_str, va_list arg) {
+                 const char *format_str, __va_list arg) {
     int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;
@@ -865,7 +864,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
             return -1;
         }
         format_ptr = curr_format;
-        format_ptr = parse_format(format_ptr, (va_list *)arg, &format);
+        format_ptr = parse_format(format_ptr, (__va_list *)arg, &format);
         switch (format.conversion_char) {
         case 'd':
         case 'i':
@@ -1072,7 +1071,7 @@ void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num) {
 
 int printf(const char *format, ...) {
     int ret;
-    va_list args;
+    __va_list args;
     if (fwide((&__files[1]), -1) >= 0) {
         return -1;
     }
@@ -1086,7 +1085,7 @@ int printf(const char *format, ...) {
 
 int fprintf(FILE *file, const char *format, ...) {
     int ret;
-    va_list args;
+    __va_list args;
     if (fwide(file, -1) >= 0) {
         return -1;
     }
@@ -1098,7 +1097,7 @@ int fprintf(FILE *file, const char *format, ...) {
     return ret;
 }
 
-int vprintf(const char *format, va_list arg) {
+int vprintf(const char *format, __va_list arg) {
     int ret;
     if (fwide(&__files[1], -1) >= 0) {
         return -1;
@@ -1109,7 +1108,7 @@ int vprintf(const char *format, va_list arg) {
     return ret;
 }
 
-int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
+int vsnprintf(char *s, size_t n, const char *format, __va_list arg) {
     int end;
     __OutStrCtrl osc;
     osc.CharStr = s;
@@ -1122,18 +1121,18 @@ int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
     return end;
 }
 
-int vsprintf(char *s, const char *format, va_list arg) {
+int vsprintf(char *s, const char *format, __va_list arg) {
     return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
 
 int sprintf(char *s, const char *format, ...) {
 #ifdef __MWERKS__
-    va_list args;
+    __va_list args;
     ((void)(format), PPC_VA_START(args, format));
     return vsnprintf(s, 0xFFFFFFFF, format, args);
 #else
     int ret;
-    va_list args;
+    __va_list args;
     PPC_VA_START(args, format);
     ret = vsnprintf(s, 0xFFFFFFFF, format, args);
     PPC_VA_END(args);

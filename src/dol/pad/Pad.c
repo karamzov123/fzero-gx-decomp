@@ -13,6 +13,7 @@
 #include "sdk_addresses.h"
 #include "ppc_intrinsics.h"
 #include "version.h"
+#include "dol/ai.h"
 
 /* SDK assertions: checked in the debug library, empty statements in this release one. */
 #define ASSERTMSG(cond, msg) ((void)0)
@@ -20,8 +21,6 @@
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-extern u32 __AIS_Callback;
-extern void (*__AID_Callback)(void);
 
 AT_EXTERN u8 PADGameChoice AT_ADDRESS(FZGX_ADDR_PADGameChoice);
 AT_EXTERN u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);

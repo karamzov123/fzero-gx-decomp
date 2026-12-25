@@ -19,4 +19,8 @@ void VISetNextFrameBuffer(void *fb);
 u32 VIGetNextField(void);
 u32 VIGetCurrentLine(void);
 
+/* dol/vi/vi.c */
+VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
+VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
+
 #endif

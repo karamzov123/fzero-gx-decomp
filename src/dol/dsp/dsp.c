@@ -103,7 +103,6 @@ void DSPInit(void) {
     OSRestoreInterrupts(old);
 }
 
-extern void __DSP_boot_task(DSPTaskInfo *);
 
 u32 DSPCheckInit(void) {
     return __DSP_init_flag;

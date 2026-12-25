@@ -147,14 +147,6 @@ typedef struct SelAcPlayer {
     u8 pad_42;
     char name[17];
 } SelAcPlayer;
-typedef struct SelVaListState {
-    signed char gpr;
-    signed char fpr;
-    unsigned short reserved;
-    char *input_arg_area;
-    char *reg_save_area;
-} SelVaList[1];
-typedef SelVaList Sig_parse_format_va_list;
 typedef struct SelSameCarGroup {
     s16 member[4];
     s16 machine;
@@ -279,11 +271,7 @@ extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *
 extern s32 sel_pilot_view_callback(void *context);
 extern s32 sel_pilot_view_callback_ac(void *context);
 extern void sel_disp_challenger_common(void);
-#ifdef __MWERKS__
-extern s32 vsprintf(void *s, const void *format, void *args);
-#else
-extern int vsprintf(char *buf, const char *format, va_list args);
-#endif
+extern int vsprintf(char *s, const char *format, __va_list arg);
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
 extern void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha);
@@ -5587,26 +5575,15 @@ void sel_disp_card_all_frame(void) {
 void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...) {
     char text[512];
     FontDrawPacket packet;
-#ifdef __MWERKS__
-    Sig_parse_format_va_list args;
+    __va_list args;
     static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
     s32 width_units = (s32)row->value_width;
     f32 f;
     const char *label = row->label;
     const char *format = row->format;
-    __builtin_va_info(&args);
-    vsprintf(text, format, &args);
-#else
-    va_list args;
-    static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
-    s32 width_units = (s32)row->value_width;
-    f32 f;
-    const char *label = row->label;
-    const char *format = row->format;
-    va_start(args, row);
+    PPC_VA_START(args, row);
     vsprintf(text, format, args);
-    va_end(args);
-#endif
+    PPC_VA_END(args);
 
     font_reset();
     font_set_pos((f32)(s32)(x + 14), (f32)(s32)(y - 4));
