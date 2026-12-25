@@ -12,8 +12,8 @@
 #include "rel/main_rel/spline_api.h"
 #include "thp_decoder.h"
 
-extern int JpegDecReadInfo(void *data, void *info);
-extern int JpegDecReadHeader(void *ctx, void *status, void *work, void *data, void *info);
+extern int JpegDecReadInfo(u8 *data, JpegInfo *info);
+extern int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfo *info);
 
 
 
@@ -23,12 +23,12 @@ void parts_color_callback(AvMaterialCall *call);
 int jpeg_decode(void *jpeg, int mode, void *image, void *u_or_width, void *v_or_height, void *work) {
     u8 status[4];
     JpegCtx ctx;
-    u8 jpeg_info[8];
+    JpegInfo jpeg_info;
 
-    if (JpegDecReadInfo(jpeg, jpeg_info) == 0) {
+    if (JpegDecReadInfo(jpeg, &jpeg_info) == 0) {
         return 0;
     }
-    if (JpegDecReadHeader(&ctx, status, work, jpeg, jpeg_info) == 0) {
+    if (JpegDecReadHeader(&ctx, status, work, jpeg, &jpeg_info) == 0) {
         return 0;
     }
     switch (mode) {

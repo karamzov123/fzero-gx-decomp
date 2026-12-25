@@ -46,7 +46,7 @@ extern u32 effect_rand15(void);
 #else
 extern u16 effect_rand15(void);
 #endif
-extern void background_set_add_color(u32 *value);
+extern void background_set_add_color(GXColor *color);
 extern void bg_met_init_comets(BgMetWork *);
 extern void bg_met_update_comets(BgMetWork *);
 extern void bg_met_draw_comets(BgMetWork *);
@@ -104,7 +104,7 @@ void bg_met_update(void) {
         color.b = 15.0f * fade;
         out = color;
     }
-    background_set_add_color((u32 *)&out);
+    background_set_add_color(&out);
 }
 
 // bg_met_exit: Empty return

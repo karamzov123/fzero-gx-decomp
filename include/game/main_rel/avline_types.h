@@ -1,14 +1,13 @@
 #ifndef GAME_MAIN_REL_AVLINE_TYPES_H
 #define GAME_MAIN_REL_AVLINE_TYPES_H
 
+#include "game/vec3.h"
 #include "types.h"
 #include "dolphin/gx/GXStruct.h"
 
 /* A line vertex (0x10 bytes). */
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
+    Vec3 pos;
     GXColor color;
 } AvVertex;
 

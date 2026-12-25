@@ -1,3 +1,4 @@
+#include "rel/main_rel/enemy_ctrl_b_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/face_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -123,7 +124,6 @@ typedef struct ResultRow {
     FontDrawPacket packet[3];
 } ResultRow;
 
-extern void *car_get_data(s8);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 #ifdef __MWERKS__
 extern u32 screen_get_fb_width(void);
@@ -132,7 +132,7 @@ extern u32 screen_get_xfb_height(void);
 extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 #endif
-extern s16 hud_draw_rank_faces(struct ResultFaceBounds *, u8, s32);
+extern s16 hud_draw_rank_faces(const HudRankFaceEntry *entries, u8 count, s32 flag);
 extern void gxutil_set_projectionv(GxutilProjection *);
 extern u32 bitmap_chara_by_chara_id[44];
 
@@ -943,7 +943,7 @@ static const u8 result_unused_color_green_b[4] = { 0x19, 0xFF, 0x19, 0x00 };
 
 void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     FontDrawPacket packet;
-    struct ResultFaceBounds face_bounds[6];
+    HudRankFaceEntry face_bounds[6];
     u8 name_buf[17];
     s32 i;
     u8 entry_count;
@@ -967,15 +967,15 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
     for (i = 0; i < entry_count; i++) {
         face_bounds[i].x = pos_x + 22 + i * 88;
         face_bounds[i].y = pos_y + 30;
-        face_bounds[i].width = 68.0f;
+        face_bounds[i].size = 68.0f;
         face_bounds[i].number_x = pos_x + 22 + i * 88;
         face_bounds[i].number_y = pos_y + 26;
         if (face_is_players_only() != 0) {
             const char *player_names[4] = { "\203A\203C\203\213\203g\203\223\201@\203Z\203i", "\202`\201D\203`\203F\203U\203\212\203X\201@", "\203l\203\213\203\\\203\223\201@\203s\203P\201@", "\203A\203\211\203\223\201@\203v\203\215\203X\203g" };
             const char *license_names[4] = { "\203}\203X\203^\201[\203\211\203C\203Z\203\223\203X", "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X", "\203p\203C\203\215\203b\203g\214\363\225\342\220\266", "\202r\202r\213\211\203\211\203C\203Z\203\223\203X" };
             name = name_buf;
-            center_x = face_bounds[i].x + face_bounds[i].width / 2.0f;
-            center_y = 10.0f + (face_bounds[i].y + face_bounds[i].width / 2.0f);
+            center_x = face_bounds[i].x + face_bounds[i].size / 2.0f;
+            center_y = 10.0f + (face_bounds[i].y + face_bounds[i].size / 2.0f);
             mem_util_set(name, 0, 17);
             strncpy(name, player_names[i], 16);
             license_name = license_names[i];

@@ -5,7 +5,6 @@
 #include "dolphin/ax.h"
 
 extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
-extern void AXFreeVoice(void *);
 #if VERSION == VERSION_PAL
 #endif
 

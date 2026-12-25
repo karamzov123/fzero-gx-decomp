@@ -8,9 +8,6 @@
 #include "dol/trk/trk_buffer.h"
 #include "types.h"
 
-struct MWCriticalSection {
-    u32 interrupt_state;
-};
 typedef int DSIOResult;
 
 /* dol/trk/MWCriticalSection_gc.c */
@@ -133,9 +130,9 @@ void TRKProcessInput(u32 value);
 s32 TRKInitializeSerialHandler(void);
 int TRKTerminateSerialHandler(void);
 /* dol/trk/support.c */
-u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *length);
-s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult);
-u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *ioResult);
+u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *new_handle, DSIOResult *io_result);
+s32 HandleCloseFileSupportRequest(void *handle, DSIOResult *io_result);
+u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, DSIOResult *io_result);
 /* dol/trk/targcont.c */
 s32 TRKTargetContinue(void);
 /* dol/trk/target_options.c */
@@ -202,5 +199,9 @@ DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read);
 void TRKDestructEvent(TRKEvent *event);
 /* dol/trk/targimpl.c */
 s32 TRKTargetInterrupt(TRKEvent *event);
+
+/* dol/trk/nubevent.c */
+void TRKConstructEvent(TRKEvent *event, NubEventType type);
+DSError TRKPostEvent(TRKEvent *event);
 
 #endif

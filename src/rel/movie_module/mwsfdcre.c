@@ -19,17 +19,17 @@ typedef struct MwsPictureUserWork {
     u8 element_buffer[0x7C0];
 } MwsPictureUserWork;
 
-extern const SfdTransportInterface SFD_tr_in_mem; /* SFD_tr_in_mem */
-extern const SfdTransportInterface SFD_tr_sd_mps; /* SFD_tr_sd_mps */
-extern const SfdTransportInterface SFD_tr_vd_mpv; /* SFD_tr_vd_mpv */
-extern const SfdTransportInterface SFD_tr_vo_manu; /* SFD_tr_vo_manu */
-extern const SfdTransportInterface SFD_tr_ad_adxt; /* SFD_tr_ad_adxt */
-extern const SfdTransportInterface SFD_tr_ao_auto_p; /* SFD_tr_ao_auto_p */
-extern const SfdTransportInterface SFD_tr_uo; /* SFD_tr_uo */
+extern const SfdTransportInterface SFD_tr_in_mem;
+extern const SfdTransportInterface SFD_tr_sd_mps;
+extern const SfdTransportInterface SFD_tr_vd_mpv;
+extern const SfdTransportInterface SFD_tr_vo_manu;
+extern const SfdTransportInterface SFD_tr_ad_adxt;
+extern const SfdTransportInterface SFD_tr_ao_auto_p;
+extern const SfdTransportInterface SFD_tr_uo;
 
-extern SJ *SJMEM_Create(void *buffer, int size);                              /* SJMEM_Create */
-extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
-extern void LSC_Destroy(LSCObject *loader);                                        /* LSC_Destroy */
+extern SJ *SJMEM_Create(void *buffer, int size);
+extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);
+extern void LSC_Destroy(LSCObject *loader);
 
 static const SfdTransportSetup mwsfd_mps_trsetup = {{
     &SFD_tr_in_mem, &SFD_tr_sd_mps, &SFD_tr_vd_mpv, &SFD_tr_ad_adxt,

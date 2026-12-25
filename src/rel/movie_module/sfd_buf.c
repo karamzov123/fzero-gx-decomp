@@ -4,7 +4,7 @@
 /* sfd_buf.c (CRI SFD): the buffers of a handle. The library is compiled with deferred inlining, so this
  * file is in the opposite order of the retail code. */
 
-extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size); /* SJRBF_Create */
+extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 
 void SFBUF_Init(int *work) {
 }

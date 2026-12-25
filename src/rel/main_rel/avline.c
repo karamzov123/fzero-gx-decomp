@@ -86,9 +86,9 @@ void avline_draw_seg_vtx(AvVertex *a, AvVertex *b) {
     avline_apply_state();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
     GXBegin(0xA8, 0, 2);
-    GXPosition3f32(a->x, a->y, a->z);
+    GXPosition3f32(a->pos.x, a->pos.y, a->pos.z);
     GXColor4u8(a->color.r, a->color.g, a->color.b, a->color.a);
-    GXPosition3f32(b->x, b->y, b->z);
+    GXPosition3f32(b->pos.x, b->pos.y, b->pos.z);
     GXColor4u8(b->color.r, b->color.g, b->color.b, a->color.a);
 }
 
@@ -104,7 +104,7 @@ void avline_draw_strip_vtx(u16 n, AvVertex *verts) {
     GXBegin(0xB0, 0, n);
     p = verts;
     for (i = n; i > 0; i--) {
-        GXPosition3f32(p->x, p->y, p->z);
+        GXPosition3f32(p->pos.x, p->pos.y, p->pos.z);
         GXColor4u8(p->color.r, p->color.g, p->color.b, p->color.a);
         p++;
     }
@@ -196,7 +196,7 @@ void avline_draw_node(OrdTblNode *node) {
     count = draw->count;
     v = draw->verts;
     for (i = 0; i < count; i++) {
-        GXPosition3f32(v->x, v->y, v->z);
+        GXPosition3f32(v->pos.x, v->pos.y, v->pos.z);
         GXColor4u8(v->color.r, v->color.g, v->color.b, v->color.a);
         v++;
     }
@@ -233,7 +233,7 @@ static inline void AvLine_draw(u16 count, AvVertex *v) {
     if (count >= 2) {
         GXBegin(0xB0, 0, count);
         for (i = 0; i < count; i++) {
-            GXPosition3f32(v->x, v->y, v->z);
+            GXPosition3f32(v->pos.x, v->pos.y, v->pos.z);
             GXColor4u8(v->color.r, v->color.g, v->color.b, v->color.a);
             v++;
         }

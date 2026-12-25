@@ -89,26 +89,26 @@
 
 /* ---- other TUs (prototypes from their definitions) ---- */
 u8 game_progress_is_music_in_shop(s32); /* rel/main_rel/spline_d.c */
-extern s16 game_progress_count_owned_cars(void); /* rel/main_rel/spline_d.c */
+extern s16 game_progress_count_owned_cars(void);
 #ifdef __MWERKS__
 s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
 #else
 s32 game_progress_is_part_owned(s32); /* rel/main_rel/spline_d.c */
 #endif
 #ifdef __MWERKS__
-extern s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+extern s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16);
 #else
-extern s32 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+extern s32 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16);
 #endif
 s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
-extern s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-extern void car_free_emblem_models(void *); /* rel/main_rel/car.c */
-extern void av_load_free_texture_list(void *); /* dol/av/avload.c */
-extern void car_load_array(void *, void *, s8); /* rel/main_rel/car.c */
+extern s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16);
+extern void car_free_emblem_models(void *);
+extern void av_load_free_texture_list(void *);
+extern void car_load_array(void *, void *, s8);
 int game_progress_is_course_in_shop(u8); /* rel/main_rel/spline_d.c (defined returning u32) */
-extern void game_progress_add_course_to_shop(u32); /* rel/main_rel/spline_d.c */
-extern void game_progress_add_part_to_shop(s16); /* rel/main_rel/spline_d.c */
-extern void game_progress_add_music_to_shop(s32); /* rel/main_rel/spline_d.c */
+extern void game_progress_add_course_to_shop(u32);
+extern void game_progress_add_part_to_shop(s16);
+extern void game_progress_add_music_to_shop(s32);
 #ifdef __MWERKS__
 #else
 #endif
@@ -116,21 +116,21 @@ extern void game_progress_add_music_to_shop(s32); /* rel/main_rel/spline_d.c */
 #else
 #endif
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
-extern void parts_set_color_record(void *); /* rel/main_rel/bg_aur_b.c */
+extern void parts_set_color_record(void *);
 #ifdef __MWERKS__
-extern void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
+extern void emb_projection_set_customize_selection(s16, MachineParts *, void *, u8);
 #else
-extern void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
+extern void emb_projection_set_customize_selection(u8, MachineParts *, void *, u8);
 #endif
-extern void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+extern void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16);
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
 s32 game_progress_is_item_owned(s16); /* rel/main_rel/spline_d.c */
-extern void game_progress_set_part_owned(s16); /* rel/main_rel/spline_d.c */
-extern u32 parts_get_color_byte(u32, s16); /* rel/main_rel/bg_aur_b.c */
-extern void parts_set_color_byte(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
-extern void car_map_init_car_shop(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+extern void game_progress_set_part_owned(s16);
+extern u32 parts_get_color_byte(u32, s16);
+extern void parts_set_color_byte(u32 *, s16, int);
+extern void car_map_init_car_shop(s16 *, s16, void *, s16, s16);
 s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
-extern void game_progress_set_car_owned(s16); /* rel/main_rel/spline_d.c */
+extern void game_progress_set_car_owned(s16);
 
 /* ---- the TU's .bss ---- */
 extern MachineRecord customize_garage[4];

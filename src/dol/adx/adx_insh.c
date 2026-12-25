@@ -18,7 +18,6 @@ extern SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 
 
-extern AdxSjeHandle *ADXSJE_Create(s32 input_count, SJ **input, SJ *output);
 
 extern void ADXSJE_Destroy(AdxSjeHandle *encoder);
 

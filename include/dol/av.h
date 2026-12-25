@@ -147,4 +147,9 @@ void disc_error_set_poll_callback(void (*callback)(void));
 /* dol/av/game_main_disc.c */
 void disc_error_set_poll_callback(void (*callback)(void));
 
+/* dol/av/avdisp.c */
+Mtx *av_disp_reset_model_mtxs(AvModel *model, Mtx **table);
+/* dol/av/game_main_disc.c */
+void disc_error_set_poll_callback(void (*callback)(void));
+
 #endif

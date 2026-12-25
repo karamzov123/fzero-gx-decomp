@@ -1,3 +1,4 @@
+#include "game/main_rel/avline_types.h"
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "dol/mathutil_angle.h"
@@ -28,7 +29,6 @@
 #include "fpscr.h"
 #include "rel/main_rel/task_manager.h"
 
-typedef struct { Vec3 pos; GXColor color; } ClothLineVertex;
 typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
@@ -55,7 +55,7 @@ typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_
 #include "game/game_camera.h"
 
 extern void av_load_free_texture_list(void *);
-extern void avline_queue_seg(ClothLineVertex *, ClothLineVertex *);
+extern void avline_queue_seg(AvVertex *a, AvVertex *b);
 ClothTestModel cloth_test_models[1] __attribute__((aligned(8))) = { { 0x23, "m_fut2" } };
 u32 cloth_unused_u32_one = 1;
 char *cloth_test_mode_names[3] = {
@@ -184,7 +184,7 @@ void cloth_disp_task(void *context) {
     CameraState *cam;
     AvModelArchive *table;
     AvModel *model;
-    ClothLineVertex v[2];
+    AvVertex v[2];
     u32 i;
 
     cam = free_camera_get();

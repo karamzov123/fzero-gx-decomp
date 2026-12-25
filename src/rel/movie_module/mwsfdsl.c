@@ -6,7 +6,7 @@
 /* mwsfdsl.c (CRI MWPLY): seamless and loop playback. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
+extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count);
 
 static char mwsfsl_afs_fname[0x120];
 

@@ -58,7 +58,7 @@ GcCiObject gcci_obj[GCCI_MAX_HANDLES];
 static volatile u32 sGcCiStartupWord;
 
 
-extern s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
+extern s32 DVDGetTransferredSize(DVDCommandBlock *block);
 void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
 extern s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, void (*callback)(s32, DVDFileInfo *), s32 prio);
 s32 DVDClose(DVDFileInfo *fileInfo);
@@ -141,7 +141,7 @@ static inline void gcci_update_transfer(GcCiObject *handle) {
         gcci_debug.transfer_status = GCCI_STATUS_COMPLETE;
         break;
     case DVD_STATE_CANCELED:
-        read_length = DVDGetTransferredSize(&handle->file_info);
+        read_length = DVDGetTransferredSize(&handle->file_info.cb);
         DCInvalidateRange(handle->transfer_buffer, read_length);
         handle->transfer_length = handle->sector_length * (read_length / handle->sector_length);
         handle->sector_position += read_length / handle->sector_length;

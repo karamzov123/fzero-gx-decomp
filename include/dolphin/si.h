@@ -5,11 +5,17 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 
-struct SIOutput {
+/* One report of a steering wheel. */
+typedef struct SISteeringReport {
     u16 buttons;
-    u8 data[6];
+    u8 flags;
+    s8 wheel;
+    u8 accel;
+    u8 brake;
+    u8 left_paddle;
+    u8 right_paddle;
     s8 status;
-};
+} SISteeringReport;
 
 #define SI_ERROR_NO_RESPONSE 0x0008
 #define SI_ERROR_UNKNOWN 0x0040

@@ -48,7 +48,6 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
 extern void game_init_race_state(void *setup, u8 first_operand, u8 time_limit_laps, u8 course, u8 show_rank_tags, u8 racers, u32 flags);
-extern void *car_get_data(s8);
 #include "game/story_progress.h"
 #include "game/sound_streams.h"
 #include "game/main_rel/phys_types.h"

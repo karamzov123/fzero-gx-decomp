@@ -311,4 +311,7 @@ void AXSetVoiceAdpcmLoop(AXVPB* p, AXPBADPCMLOOP* adpcmloop);
 void AXSetVoiceAddr(AXVPB* p, AXPBADDR* addr);
 void AXSetVoiceAdpcm(AXVPB* p, AXPBADPCM* adpcm);
 
+/* dol/ax/AXAlloc.c */
+void AXFreeVoice(AXVPB *voice);
+
 #endif

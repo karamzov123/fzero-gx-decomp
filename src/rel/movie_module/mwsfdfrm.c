@@ -11,13 +11,13 @@
 
 typedef struct SFHHandle SFHHandle;
 
-extern void SUD_SearchSudDat(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
+extern void SUD_SearchSudDat(const void *data, int size, void **result, int *result_size);
 extern SFHHandle *SFH_Create(const void *header, u32 header_size);
-extern void SFH_Destroy(SFHHandle *header);                                           /* SFH_Destroy */
-extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);                   /* SFH_AnlyFtrColType */
-extern int SFH_AnlyMaxFrmNum(SFHHandle *header, int *count);                                /* SFH_AnlyMaxFrmNum */
-extern int SFH_IsExistStmId(SFHHandle *header, u8 stream_id, int *result);                 /* SFH_IsExistStmId */
-extern int SFH_IsSfdHeader(SFHHandle *header, int *result);                               /* SFH_IsSfdHeader */
+extern void SFH_Destroy(SFHHandle *header);
+extern int SFH_AnlyFtrColType(SFHHandle *header, u8 stream_id, int *type);
+extern int SFH_AnlyMaxFrmNum(SFHHandle *header, int *count);
+extern int SFH_IsExistStmId(SFHHandle *header, u8 stream_id, int *result);
+extern int SFH_IsSfdHeader(SFHHandle *header, int *result);
 
 int mwPlyIsNextFrmReady(MwsPlayer *player);
 void mwl_convFrmInfFromSFD(MwsPlayer *player, SfdVideoFrameInfo *source, MwsFrame *output);

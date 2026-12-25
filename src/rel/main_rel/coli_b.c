@@ -57,7 +57,6 @@ typedef struct ContactAxisResult {
 } ContactAxisResult;
 
 extern CarProgress *car_get_progress(s32 index);
-extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
 #include "game/game_main.h"
 /* One collision contact (hit or candidate) of the collision work area, 0x48 bytes. */

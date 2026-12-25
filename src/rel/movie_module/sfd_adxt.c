@@ -19,37 +19,37 @@ typedef struct ADXTHandle ADXTHandle;
 #define SFADXT_WORK(handle) ((SfadxtWork *)(handle)->transports[3].context)
 #define SFADXT_TEST(handle) (&(handle)->timer_state.test_work)
 
-extern void ADXT_Init(void);                                                   /* ADXT_Init */
+extern void ADXT_Init(void);
 extern void ADXT_Finish(void);
-extern ADXTHandle *ADXT_Create(int maximum_channels, void *work, int work_size); /* ADXT_Create */
-extern void ADXT_Destroy(ADXTHandle *adxt);                                       /* ADXT_Destroy */
-extern void ADXT_StartSj(ADXTHandle *adxt, SJ *sj);                               /* ADXT_StartSj */
+extern ADXTHandle *ADXT_Create(int maximum_channels, void *work, int work_size);
+extern void ADXT_Destroy(ADXTHandle *adxt);
+extern void ADXT_StartSj(ADXTHandle *adxt, SJ *sj);
 extern void ADXT_Stop(ADXTHandle *adxt);
 extern void ADXT_Pause(ADXTHandle *adxt, int paused);
-extern void ADXT_SetAutoRcvr(ADXTHandle *adxt, int enabled);                          /* ADXT_SetAutoRcvr */
-extern void ADXGC_SetAdjsfreqFlg(ADXTHandle *adxt, int enabled);                          /* ADXGC_SetAdjsfreqFlg */
+extern void ADXT_SetAutoRcvr(ADXTHandle *adxt, int enabled);
+extern void ADXGC_SetAdjsfreqFlg(ADXTHandle *adxt, int enabled);
 extern int ADXT_GetStat(ADXTHandle *adxt);
-extern int ADXT_GetErrCode(ADXTHandle *adxt);                                        /* ADXT_GetErrCode */
+extern int ADXT_GetErrCode(ADXTHandle *adxt);
 extern int ADXT_GetSfreq(ADXTHandle *adxt);
-extern int ADXT_GetNumSmpl(ADXTHandle *adxt);                                        /* ADXT_GetNumSmpl */
+extern int ADXT_GetNumSmpl(ADXTHandle *adxt);
 extern int ADXT_GetNumChan(ADXTHandle *adxt);
-extern void ADXT_GetTime(ADXTHandle *adxt, s32 *value, s32 *scale);               /* ADXT_GetTime */
-extern int ADXT_DiscardSmpl(ADXTHandle *adxt, int samples);                           /* ADXT_DiscardSmpl */
-extern void ADXT_SetSvrFreq(ADXTHandle *adxt, int frequency);                        /* ADXT_SetSvrFreq */
+extern void ADXT_GetTime(ADXTHandle *adxt, s32 *value, s32 *scale);
+extern int ADXT_DiscardSmpl(ADXTHandle *adxt, int samples);
+extern void ADXT_SetSvrFreq(ADXTHandle *adxt, int frequency);
 int ADXT_IsHeader(const u8 *data, int size, int *header_size);
 int ADXT_IsEndcode(const u8 *data, int size, int *end_size);
 extern void ADXT_InsertHdrSfa(ADXTHandle *adxt, int channels, int sample_rate, int samples);
 extern void ADXT_SetTimeOfst(ADXTHandle *adxt, int offset);
 extern int ADXT_InsertSilence(ADXTHandle *adxt, int channels, int samples);
 extern void ADXT_SetTranspose(ADXTHandle *handle, int semitones, int cents);
-extern int ADXT_GetOutVol(ADXTHandle *adxt);                                        /* ADXT_GetOutVol */
-extern void ADXT_SetOutVol(ADXTHandle *adxt, int volume);                           /* ADXT_SetOutVol */
-extern s32 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel);                           /* ADXT_GetOutPan */
+extern int ADXT_GetOutVol(ADXTHandle *adxt);
+extern void ADXT_SetOutVol(ADXTHandle *adxt, int volume);
+extern s32 ADXT_GetOutPan(ADXTHandle *adxt, s32 channel);
 extern void ADXT_SetOutPan(ADXTHandle *adxt, int channel, int pan);
-extern void SFA_Init(void);                                                   /* SFA_Init */
-extern void SFA_Finish(void);                                                   /* SFA_Finish */
-extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);           /* SJRBF_Create */
-extern void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);       /* SJ_SplitChunk */
+extern void SFA_Init(void);
+extern void SFA_Finish(void);
+extern SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
+extern void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);
 #ifdef __MWERKS__
 #else
 #endif

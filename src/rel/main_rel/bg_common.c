@@ -115,8 +115,8 @@ extern void avline_set_blend(s32 type, s32 src, s32 dst, s32 op);
 extern void avline_queue_seg_list(u16 n, void *src);
 
 extern void start_gate_init(void);
-extern s32 bg_common_register_entry(u32 rule, CourseObject *object);
-extern void background_for_each_named_object(CourseObject *, s32, void *, void *);
+extern s32 bg_common_register_entry(s32 rule, CourseObject *object);
+extern void background_for_each_named_object(CourseObject *objects, s32 object_count, BackgroundNameRule *name_rules, s32 (*callback)(s32, CourseObject *));
 extern void bg_noise_init(void);
 extern void bg_noise_update(void);
 extern void start_gate_update(void);
@@ -1691,7 +1691,7 @@ void starter_compo_read_done_callback(void) {
     OSResumeThread(&starter_compo_thread);
 }
 
-s32 bg_common_register_entry(u32 rule, CourseObject *object) {
+s32 bg_common_register_entry(s32 rule, CourseObject *object) {
     u32 *counter;
     CourseObject *entry;
 

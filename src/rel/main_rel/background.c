@@ -79,7 +79,6 @@ typedef struct {
 
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-extern void bg_san_spawn_dust(void *pos, f32 scale);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
 extern void background_draw_start_grid(void);
 extern s32 background_is_3p_or_4p();

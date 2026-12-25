@@ -2,17 +2,11 @@
 #define REL_MAIN_REL_SEL_STATIC_DISP_D_API_H
 
 #include "types.h"
+#include "game/car_load_entry.h"
 #include "game/machine_parameters.h"
 #include "game/main_rel/parts.h"
 
 #define PART_KINDS 3u /* unsigned: retail compares the kind unsigned in every loop over the three */
-typedef struct {
-    u8 index_bytes[2];
-    s16 car;
-    u8 lod_mask_and_color[8];
-    u32 flags;
-    s16 parts[PART_KINDS];
-} PartsGameEntry;
 typedef struct {
     void *model;
     void *texture;
@@ -44,5 +38,7 @@ void parts_init_name_codes(u32 *out, s16 count);
 char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
 
 extern s32 parts_name_codes[77];
+
+void parts_free_car_emblems(PartEmblem (*emblems)[6]);
 
 #endif

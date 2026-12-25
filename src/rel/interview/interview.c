@@ -197,7 +197,6 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/main_rel/course_work.h"
 extern void frustum_set_camera(void *pos, void *rot, f32 fov, f32 aspect, f32 offsetX, f32 offsetY);
 
-extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 extern void av_load_free_texture_list(void *);
 extern void light_load_spec(Vec3 *spec);
 extern void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z);
@@ -94433,7 +94432,6 @@ void interview_draw_board(void) {
     }
 }
 
-extern void *av_disp_reset_model_mtxs(AvModel *, void **);
 void interview_draw_board_closeup(void) {
     Rob *rob;
     void *base;

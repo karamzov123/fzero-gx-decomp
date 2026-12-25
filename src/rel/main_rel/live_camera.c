@@ -106,7 +106,7 @@ extern void car_get_ground_normal(int index, Vec3 *out);
 extern void camera_set_view_cut(u8 index);
 extern void live_camera_set_shake(s32 duration, const f32 *delta);
 extern void car_get_model_mtx(int index, void *out_mtx);
-extern void mathutil_mtx_nlerp_rotation(f32 t, void *from_rows, void *to_rows, void *asp);
+extern void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]);
 /* one livecam_N.bin record (0x28 bytes); live_camera_load_data loads them to live_camera_course_records */
 typedef struct {
     u32 point_index;
@@ -2427,7 +2427,7 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
         mathutil_mtxA_to_mtx(state->follow_mtx);
     } else {
         car_get_body_mtx(state->car_index, &mtx);
-        mathutil_mtx_nlerp_rotation(0.2f, state->follow_mtx, &mtx, state->follow_mtx);
+        mathutil_mtx_nlerp_rotation(0.2f, state->follow_mtx, mtx, state->follow_mtx);
         mathutil_mtxA_set_3x3(state->follow_mtx);
         mathutil_mtxA_set_translate(&pos);
     }
@@ -2638,7 +2638,7 @@ void live_camera_update_rival_shot(LiveCamera *cam) {
     car_get_pos(live_camera_rival_car, &pt);
     car_get_body_mtx(live_camera_rival_car, mtx);
     dist_sq = live_camera_dist_sq(&target, &pt);
-    mathutil_mtx_nlerp_rotation(0.2f, &cam->follow_mtx, mtx, &cam->follow_mtx);
+    mathutil_mtx_nlerp_rotation(0.2f, cam->follow_mtx, mtx, cam->follow_mtx);
 
     switch (cam->mode) {
     case 3:

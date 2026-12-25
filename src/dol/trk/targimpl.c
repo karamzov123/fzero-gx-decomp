@@ -62,9 +62,7 @@ const ASMTemplate trk_spr_stub_template = {0x60000000, 0x60000000, 0x60000000, 0
 const ASMTemplate trk_ps_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 const ASMTemplate trk_fp_stub_template = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 
-extern void TRKConstructEvent(TRKEvent *, NubEventType);
-extern DSError TRKPostEvent(TRKEvent *);
-extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, void *io_result, BOOL need_reply, BOOL read);
+extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply, BOOL read);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 extern DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
 extern DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
@@ -874,7 +872,7 @@ u32 TRKTargetGetPC(void) {
 }
 
 s32 TRKTargetSupportRequest(void) {
-    s32 io_result;
+    DSIOResult io_result;
     s32 position_copy;
     TRKEvent event;
     u32 *length_ptr;
@@ -895,7 +893,7 @@ s32 TRKTargetSupportRequest(void) {
         }
         gTRKCPUState.Default.GPR[3] = io_result;
     } else if (state == 0xD3) {
-        result = HandleCloseFileSupportRequest((void *)gTRKCPUState.Default.GPR[4], (void *)&io_result);
+        result = HandleCloseFileSupportRequest((void *)gTRKCPUState.Default.GPR[4], &io_result);
         if (io_result == 0 && result != 0) {
             io_result = 1;
         }

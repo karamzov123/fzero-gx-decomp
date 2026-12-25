@@ -4,7 +4,6 @@
 #include "dolphin/os/OSInterrupt.h"
 #include "dolphin/ax.h"
 
-extern void AXFreeVoice(void *);
 
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);
 

@@ -83,7 +83,7 @@ extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_
 extern void phys_set_obj_alpha(f32 value, PhysObj *base);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
-extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec3 *print);
+extern void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx);
 extern void debug_text_printf(const char *format, ...);
 extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
@@ -131,7 +131,7 @@ extern void * phys_get_obj_accel_ptr(PhysObj *base);
 extern void * phys_get_obj_ang_vel_ptr(PhysObj *base);
 extern f32 phys_get_obj_radius(PhysObj *base);
 extern f32 phys_get_obj_air_drag(PhysObj *base);
-extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
+extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, GXColor *color);
 
 char *phys_type_names[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
 
@@ -473,7 +473,7 @@ void phys_draw_obj(PhysObj *obj) {
             mathutil_mtxA_rotate_y(deg_to_angle * (u32)degrees);
         }
         mathutil_mtxA_to_mtx(mtx.m);
-        background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, (Vec3 *)&mtx);
+        background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, mtx.m);
         placed->flags |= 0x80000000;
         for (i = 0; i < 4; i++) {
             if (obj->extra_placed_object_indices[i] != -1) {
@@ -483,7 +483,7 @@ void phys_draw_obj(PhysObj *obj) {
                 placed->transparency = 1.0f - alpha;
                 mathutil_mtxA_from_mtx(obj->mtx);
                 mathutil_mtxA_to_mtx(mtx.m);
-                background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], (Vec3 *)&mtx);
+                background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], mtx.m);
                 placed->flags |= 0x80000000;
             }
         }
@@ -2993,7 +2993,7 @@ void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
         line_start.x = cur;
         line_start.z = zpos;
         line_end.z = -zpos;
-        avline_draw_seg_color(&line_start, &line_end, (u8 *)&color);
+        avline_draw_seg_color(&line_start, &line_end, &color);
         cur += stepx;
     }
     for (i = 0; i < b + 1; i++) {
@@ -3003,7 +3003,7 @@ void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
         line_start.z = zpos;
         line_start.x = xpos;
         line_end.x = -xpos;
-        avline_draw_seg_color(&line_start, &line_end, (u8 *)&color);
+        avline_draw_seg_color(&line_start, &line_end, &color);
         zpos += stepz;
     }
 }
@@ -3433,7 +3433,7 @@ void phys_test_draw(void) {
         }
         {
             Vec3 origin = {0.0f, 0.0f, 0.0f};
-            avline_draw_seg_color( &origin, &phys_test_cannon_pos, (u8 *)(GXColor *)(color));
+            avline_draw_seg_color( &origin, &phys_test_cannon_pos, color);
         }
     }
     PhysObjDisp();

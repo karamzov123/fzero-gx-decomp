@@ -76,26 +76,7 @@ typedef struct HboardTexture {
 
 /* _prologue */
 
-typedef struct {
-    Vec3 pos;
-    GXColor color;
-} ThunderVertex;
-
-typedef struct {
-    Vec3 pos;
-    GXColor color;
-} FrontThunderPoint;
-
 #include "game/main_rel/effect_types.h"
-
-typedef struct { Vec3 pos; s32 color; } FrontThunderOutVertex;
-
-typedef struct {
-    Vec3 pos;
-    u8 color[4];
-} SparkLineVertex;
-
-typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
@@ -106,13 +87,12 @@ struct CurveCache;
 struct CarBody;
 extern s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *normal, u32 mask, s32 *sects, s32 branch_record_count, struct TrackQuery *ctx, struct CurveCache *curve_cache, struct CarBody *racer);
 extern void objput_draw_model(void *);
-extern void avline_draw_seg_vtx(void *, void *);
-extern void avline_draw_strip_vtx(u16, void *);
-extern s32 avline_add_buffered(u16, u16, void *);
+extern void avline_draw_seg_vtx(AvVertex *a, AvVertex *b);
+extern void avline_draw_strip_vtx(u16 n, AvVertex *verts);
+extern s32 avline_add_buffered(u16 line_width, u16 count, AvVertex *verts);
 extern void car_get_ground_normal(int index, Vec3 *out);
 extern void car_get_pos(int, void *);
-extern void *car_get_data(s8);
-extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
+extern void mathutil_mtx_nlerp_rotation(f32 t, f32 (*from_rows)[4], f32 (*to_rows)[4], f32 (*out)[4]);
 #include "dol/boot_picture.h"
 #include "game/game_main.h"
 #include "game/scene_work.h"
@@ -1323,7 +1303,7 @@ static inline void effect_vec_to_color(GXColor *c, Vec3 *v) {
 }
 
 void effect_draw_car_thunder01(EffectObject *effect) {
-    ThunderVertex verts[12];
+    AvVertex verts[12];
     Vec3 pts[2];
     BgSprite glow;
     Vec3 target;
@@ -1348,7 +1328,7 @@ void effect_draw_car_thunder01(EffectObject *effect) {
     f32 radius;
     Vec3 *w;
     s32 i;
-    ThunderVertex *out;
+    AvVertex *out;
     s32 n;
     s16 count;
 
@@ -1421,7 +1401,7 @@ void effect_draw_car_thunder01(EffectObject *effect) {
         cur.y = bg_curve_eval(t, 2, effect_car_thunder01_curve_y);
         cur.z = bg_curve_eval(t, 2, effect_car_thunder01_curve_z);
         {
-            ThunderVertex *v = &out[1];
+            AvVertex *v = &out[1];
             v->pos.x = cur.x + effect_jitter(0.25f);
             v->pos.y = cur.y + effect_jitter(0.25f);
             v->pos.z = cur.z + effect_jitter(0.25f);
@@ -1827,10 +1807,10 @@ FrontThunderOffset effect_car_front_thunder_shape[14] = {
 
 void effect_draw_car_front_thunder(EffectObject *e) {
     FrontThunderOffset *wave;
-    FrontThunderPoint pts[14];
+    AvVertex pts[14];
     int j;
     s32 i;
-    FrontThunderPoint seg[2];
+    AvVertex seg[2];
     Vec3 origin;
     Vec3 off;
     GXColor color;
@@ -1872,7 +1852,7 @@ void effect_draw_car_front_thunder(EffectObject *e) {
 
     i = 2;
     do {
-        FrontThunderPoint *p;
+        AvVertex *p;
         s32 n;
         wave = effect_car_front_thunder_shape;
         ++wave;
@@ -1982,15 +1962,15 @@ f32 effect_car_front_thunder_out_shape[15][2] = {
 void effect_draw_car_front_thunder_out(EffectObject *effect) {
     f32 red, green, blue;
     f32 *shape;
-    FrontThunderOutVertex *tail3;
-    FrontThunderOutVertex *tail2;
+    AvVertex *tail3;
+    AvVertex *tail2;
     s32 i;
-    FrontThunderOutVertex *point;
+    AvVertex *point;
     s32 width;
     f32 jitter;
-    FrontThunderOutVertex pts[15];
+    AvVertex pts[15];
     f32 mtx[3][4];
-    FrontThunderOutVertex seg[2];
+    AvVertex seg[2];
     Vec3 car_pos;
     Vec3 point_offset;
     Vec3 position;
@@ -2019,7 +1999,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     rgba[2] = __OSf32tou8(blue);
     rgba[3] = 255;
     pts[0].pos = position;
-    pts[0].color = *(u32 *)rgba;
+    pts[0].color = *(GXColor *)rgba;
     offset.x = effect->per_type_vec_a.x;
     for (shape = &effect_car_front_thunder_out_shape[1][0], point = &pts[1], i = 1; i < effect->per_type_short_a; shape += 2, i++, point++) {
         point_offset.x = 0.4 * offset.x;
@@ -2031,7 +2011,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
         mathutil_mtxA_set_3x3(mtx);
         mathutil_mtxA_set_translate(&position);
         mathutil_mtxA_tf_point(&point_offset, &point->pos);
-        point->color = *(u32 *)rgba;
+        point->color = *(GXColor *)rgba;
         jitter = 0.1 * i;
         point->pos.x += jitter * (EFFECT_RAND01() - 0.5f);
         point->pos.y += jitter * (EFFECT_RAND01() - 0.5f);
@@ -2094,7 +2074,7 @@ void effect_init_car_belt(EffectObject *self) {
 /* fzgx:begin effect_update_car_belt */
 
 void effect_update_car_belt(EffectObject *self) {
-    f32 mtx[12];
+    f32 mtx[3][4];
     f32 pos[3];
     f32 t;
     s32 age;
@@ -2555,9 +2535,9 @@ static inline f32 effect_clamped_len_sq(Vec3 *v) {
 
 void effect_draw_car_spark(EffectObject *effect) {
     BackgroundQuad draw;
-    SparkLineVertex b;
-    SparkLineVertex a;
-    SparkLineVertex *bp;
+    AvVertex b;
+    AvVertex a;
+    AvVertex *bp;
     Vec3 prev;
     Vec3 mid;
     f32 red;
@@ -2610,14 +2590,14 @@ void effect_draw_car_spark(EffectObject *effect) {
         mid.z = 0.5f * (a.pos.z + b.pos.z);
         if (test_sphere_in_frustum(&mid, 0.5f * dist) != 0) {
             t = a.pos.z;
-            a.color[0] = 255.0f * effect->color.x;
-            a.color[1] = 255.0f * effect->color.y;
-            a.color[2] = 255.0f * effect->color.z;
-            a.color[3] = 255.0f * effect->intensity;
-            b.color[0] = 88.0f * effect->color.x;
-            b.color[1] = 88.0f * effect->color.y;
-            b.color[2] = 88.0f * effect->color.z;
-            b.color[3] = 255.0f * effect->intensity;
+            a.color.r = 255.0f * effect->color.x;
+            a.color.g = 255.0f * effect->color.y;
+            a.color.b = 255.0f * effect->color.z;
+            a.color.a = 255.0f * effect->intensity;
+            b.color.r = 88.0f * effect->color.x;
+            b.color.g = 88.0f * effect->color.y;
+            b.color.b = 88.0f * effect->color.z;
+            b.color.a = 255.0f * effect->intensity;
             if (t < -3.0) {
                 t = 1.5f;
             } else if (t > 0.0) {
@@ -2757,7 +2737,7 @@ static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0
 void effect_draw_car_thunder02_node(OrdTblNode *node) {
     EffectObject *effect;
     s32 i;
-    Thunder02Vertex *vout;
+    AvVertex *vout;
     f32 colorR,colorG,colorB;
     f32 intensity,bend,size,half_size;
     f64 tan_z,tan_y,tan_x;
@@ -2766,7 +2746,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     f32 span_len,curve_pos_x,curve_pos_y,curve_pos_z,end_dist,start_dist;
     u32 seed;
     AvModel *model; void *quad_model;
-    Thunder02Vertex verts[16];
+    AvVertex verts[16];
     struct { u32 a[12]; } loc_DC;
     Mtx loc_AC;
     BackgroundQuad quad;

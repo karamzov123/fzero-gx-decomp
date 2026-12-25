@@ -42,22 +42,6 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 
-typedef float f32;
-
-typedef unsigned char u8;
-
-typedef struct { u8 head_and_flags[8]; u32 center_x,center_y,center_z; f32 radius; } ObjputModelView;
-
-typedef ObjputModelView ScreenEffectModelView;
-
-typedef struct {
-    void *a;
-    void *b;
-    void *c;
-    u32 d;
-} LoadArgs;
-
-typedef ObjputModelView ScreenEffectModelView;
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(void *);
 extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 coarsest, f32 value);
@@ -71,8 +55,8 @@ extern void mathutil_mtxA_rotate_y(s16);
 #else
 extern void mathutil_mtxA_rotate_y(s32);
 #endif
-extern void objput_draw_model_immediate_culled(ObjputModelView *);
-extern void objput_draw_model_immediate_culled_mtxA(ScreenEffectModelView *);
+extern void objput_draw_model_immediate_culled(AvModel *obj);
+extern void objput_draw_model_immediate_culled_mtxA(AvModel *obj);
 extern void mathutil_mtxA_rotate_z(s32);
 
 #include "mathutil_data.h"
@@ -82,7 +66,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void gxutil_set_projectionv(f32 *);
 extern AvModelArchive *background_model_archive;
 extern u32 av_disp_calc_tex_size(void *list);
-extern void stcoli_bind_groups(void *);
+extern void stcoli_bind_groups(AvModelArchive ***model_sets);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);
 #include "game/game_main.h"
@@ -397,9 +381,9 @@ void StageDisp(void *context) {
                                 layer++;
                             }while(layer<4);
 }
-                            objput_draw_model_immediate_culled((ObjputModelView *)group_model);
+                            objput_draw_model_immediate_culled((AvModel *)group_model);
                             objput_load_or_clear_tex_mtxs(0);
-                        } else objput_draw_model_immediate_culled((ObjputModelView *)group_model);
+                        } else objput_draw_model_immediate_culled((AvModel *)group_model);
                     }
                     k++; lod_table++;
                 }
@@ -417,7 +401,7 @@ void StageDisp(void *context) {
                     scale_factor=MAX(inst->scale.z, max_xy);
                     objput_set_cull_radius_scale(scale_factor);
                     {uintptr_t inst_model=stage_select_lod_model(inst->models, 0, 0, scale_factor);
-                    if(inst_model) objput_draw_model_immediate_culled_mtxA((ScreenEffectModelView *)inst_model);}
+                    if(inst_model) objput_draw_model_immediate_culled_mtxA((AvModel *)inst_model);}
                     k++; inst++;
                 }
                 mathutil_mtx_stack_drop();
@@ -1248,7 +1232,7 @@ static void stage_calc_select_bounds(void) {
 }
 
 void stage_load(u32 course) {
-    LoadArgs args = {0};
+    AvModelArchive **archives[4] = {0}; /* ends with a null */
     char texture_file[32];
     char file[32];
 
@@ -1268,12 +1252,12 @@ void stage_load(u32 course) {
     if (!stage_skip_background_load) {
         background_load(course);
     }
-    args.a = &stage_model_archive;
-    args.b = &scene_models[SCENE_MODELS_RACE];
+    archives[0] = &stage_model_archive;
+    archives[1] = &scene_models[SCENE_MODELS_RACE];
     if (!stage_skip_background_load) {
-        args.c = &background_model_archive;
+        archives[2] = &background_model_archive;
     }
-    stcoli_bind_groups(&args);
+    stcoli_bind_groups(archives);
     stage_state.course_id = course;
     stage_skip_background_load = 0;
     stage_init_objects();

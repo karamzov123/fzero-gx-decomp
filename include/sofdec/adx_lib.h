@@ -197,4 +197,15 @@ void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, s32 channels, s32 sample_rate, s
 void ADXSJE_Start(AdxSjeHandle *encoder);
 void ADXSJE_Stop(AdxSjeHandle *encoder);
 
+/* dol/adx/adx_sje.c */
+AdxSjeHandle* ADXSJE_Create(s32 input_count, struct SJ** input, struct SJ* output);
+/* dol/adx/cri_cvfs.c */
+CvFsObject* cvFsOpen(const char* filename, void* parameter, int mode);
+void cvFsClose(CvFsObject *handle);
+int cvFsSeek(CvFsObject *handle, int offset, int origin);
+int cvFsTell(CvFsObject *handle);
+int cvFsGetStat(CvFsObject *handle);
+int cvFsReqRd(CvFsObject *handle, int sectors, void *buffer);
+void cvFsStopTr(CvFsObject *handle);
+
 #endif

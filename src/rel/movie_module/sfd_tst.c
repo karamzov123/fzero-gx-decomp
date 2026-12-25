@@ -7,7 +7,7 @@
 
 #include "msl/string.h"
 
-extern int sfadxt_stat; /* sfadxt_stat */
+extern int sfadxt_stat;
 
 int sftst_debout_siz = 0;
 char *sftst_debout_buf = 0;

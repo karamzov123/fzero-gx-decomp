@@ -2,8 +2,9 @@
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSAlloc.h"
 
-extern void AXRegisterAuxACallback(void *, void *);
-extern void AXRegisterAuxBCallback(void *, void *);
+typedef void (*AXAuxCallback)(void *data, void *context);
+extern void AXRegisterAuxACallback(AXAuxCallback callback, void *context);
+extern void AXRegisterAuxBCallback(AXAuxCallback callback, void *context);
 #if VERSION == VERSION_PAL
 #else
 
@@ -177,25 +178,25 @@ void SndSetFx(u8 id, u8 index) {
                 case 0:
                     SetReverbStd(&snd_aux_a_reverb_std, record);
                     AXFXReverbStdInit(&snd_aux_a_reverb_std);
-                    AXRegisterAuxACallback(AXFXReverbStdCallback, &snd_aux_a_reverb_std);
+                    AXRegisterAuxACallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_a_reverb_std);
                     offset = 20;
                     break;
                 case 1:
                     SetReverbHi(&snd_aux_a_reverb_hi, record);
                     AXFXReverbHiInit(&snd_aux_a_reverb_hi);
-                    AXRegisterAuxACallback(AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
+                    AXRegisterAuxACallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
                     offset = 24;
                     break;
                 case 2:
                     SetChorus(&snd_aux_a_chorus, record);
                     AXFXChorusInit(&snd_aux_a_chorus);
-                    AXRegisterAuxACallback(AXFXChorusCallback, &snd_aux_a_chorus);
+                    AXRegisterAuxACallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_a_chorus);
                     offset = 12;
                     break;
                 case 3:
                     SetDelay(&snd_aux_a_delay, record);
                     AXFXDelayInit(&snd_aux_a_delay);
-                    AXRegisterAuxACallback(AXFXDelayCallback, &snd_aux_a_delay);
+                    AXRegisterAuxACallback((AXAuxCallback)AXFXDelayCallback, &snd_aux_a_delay);
                     offset = 36;
                     break;
                 case 4:
@@ -203,7 +204,7 @@ void SndSetFx(u8 id, u8 index) {
                     if (sndState->outputMode == 3) {
                         SetReverbHiDpl2(&snd_aux_a_reverb_hi_dpl2, record);
                         AXFXReverbHiInitDpl2(&snd_aux_a_reverb_hi_dpl2);
-                        AXRegisterAuxACallback(AXFXReverbHiCallbackDpl2, &snd_aux_a_reverb_hi_dpl2);
+                        AXRegisterAuxACallback((AXAuxCallback)AXFXReverbHiCallbackDpl2, &snd_aux_a_reverb_hi_dpl2);
                     } else {
                         sndState->auxAFxType = 255;
                         sndState->auxBFxType = 255;
@@ -219,7 +220,7 @@ void SndSetFx(u8 id, u8 index) {
 
                     SetReverbStd(&snd_aux_b_reverb_std, param);
                     AXFXReverbStdInit(&snd_aux_b_reverb_std);
-                    AXRegisterAuxBCallback(AXFXReverbStdCallback, &snd_aux_b_reverb_std);
+                    AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_b_reverb_std);
                     break;
                 }
                 case 1: {
@@ -227,7 +228,7 @@ void SndSetFx(u8 id, u8 index) {
 
                     SetReverbHi(&snd_aux_b_reverb_hi, param);
                     AXFXReverbHiInit(&snd_aux_b_reverb_hi);
-                    AXRegisterAuxBCallback(AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
+                    AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
                     break;
                 }
                 case 2: {
@@ -235,7 +236,7 @@ void SndSetFx(u8 id, u8 index) {
 
                     SetChorus(&snd_aux_b_chorus, param);
                     AXFXChorusInit(&snd_aux_b_chorus);
-                    AXRegisterAuxBCallback(AXFXChorusCallback, &snd_aux_b_chorus);
+                    AXRegisterAuxBCallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_b_chorus);
                     break;
                 }
                 case 3: {
@@ -243,7 +244,7 @@ void SndSetFx(u8 id, u8 index) {
 
                     SetDelay(&snd_aux_b_delay, param);
                     AXFXDelayInit(&snd_aux_b_delay);
-                    AXRegisterAuxBCallback(AXFXDelayCallback, &snd_aux_b_delay);
+                    AXRegisterAuxBCallback((AXAuxCallback)AXFXDelayCallback, &snd_aux_b_delay);
                     break;
                 }
                 }
@@ -255,7 +256,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = record[2] * 384 + 52536;
                     if (required <= available) {
                         AXFXReverbStdInit(&snd_aux_a_reverb_std);
-                        AXRegisterAuxACallback(AXFXReverbStdCallback, &snd_aux_a_reverb_std);
+                        AXRegisterAuxACallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_a_reverb_std);
                     } else {
                         FailAuxA(required, available);
                     }
@@ -266,7 +267,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = record[2] * 384 + 81328;
                     if (required <= available) {
                         AXFXReverbHiInit(&snd_aux_a_reverb_hi);
-                        AXRegisterAuxACallback(AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
+                        AXRegisterAuxACallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_a_reverb_hi);
                     } else {
                         FailAuxA(required, available);
                     }
@@ -277,7 +278,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = 5760;
                     if (required <= available) {
                         AXFXChorusInit(&snd_aux_a_chorus);
-                        AXRegisterAuxACallback(AXFXChorusCallback, &snd_aux_a_chorus);
+                        AXRegisterAuxACallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_a_chorus);
                     } else {
                         FailAuxA(required, available);
                     }
@@ -288,7 +289,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = DelaySize(record);
                     if (required <= available) {
                         AXFXDelayInit(&snd_aux_a_delay);
-                        AXRegisterAuxACallback(AXFXDelayCallback, &snd_aux_a_delay);
+                        AXRegisterAuxACallback((AXAuxCallback)AXFXDelayCallback, &snd_aux_a_delay);
                     } else {
                         FailAuxA(required, available);
                     }
@@ -304,7 +305,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = param[2] * 384 + 52536;
                     if (required <= available) {
                         AXFXReverbStdInit(&snd_aux_b_reverb_std);
-                        AXRegisterAuxBCallback(AXFXReverbStdCallback, &snd_aux_b_reverb_std);
+                        AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbStdCallback, &snd_aux_b_reverb_std);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -317,7 +318,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = param[2] * 384 + 81328;
                     if (required <= available) {
                         AXFXReverbHiInit(&snd_aux_b_reverb_hi);
-                        AXRegisterAuxBCallback(AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
+                        AXRegisterAuxBCallback((AXAuxCallback)AXFXReverbHiCallback, &snd_aux_b_reverb_hi);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -330,7 +331,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = 5760;
                     if (required <= available) {
                         AXFXChorusInit(&snd_aux_b_chorus);
-                        AXRegisterAuxBCallback(AXFXChorusCallback, &snd_aux_b_chorus);
+                        AXRegisterAuxBCallback((AXAuxCallback)AXFXChorusCallback, &snd_aux_b_chorus);
                     } else {
                         FailAuxB(required, available);
                     }
@@ -343,7 +344,7 @@ void SndSetFx(u8 id, u8 index) {
                     required = DelaySize(param);
                     if (required <= available) {
                         AXFXDelayInit(&snd_aux_b_delay);
-                        AXRegisterAuxBCallback(AXFXDelayCallback, &snd_aux_b_delay);
+                        AXRegisterAuxBCallback((AXAuxCallback)AXFXDelayCallback, &snd_aux_b_delay);
                     } else {
                         FailAuxB(required, available);
                     }

@@ -3,6 +3,10 @@
 
 #include "types.h"
 
+struct MWCriticalSection {
+    u32 interrupt_state;
+};
+
 /* The ring buffer of the debugger's serial drivers. */
 typedef struct CircleBuffer {
     uintptr_t read_ptr;
@@ -11,7 +15,7 @@ typedef struct CircleBuffer {
     u32 size;
     u32 bytes_to_read;
     u32 bytes_to_write;
-    u32 cs;
+    struct MWCriticalSection cs;
 } CircleBuffer;
 
 #endif

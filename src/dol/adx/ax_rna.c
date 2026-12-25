@@ -568,7 +568,6 @@ void AXRNA_SetTransSw(AXRNAHandle *handle, int enabled) {
 }
 
 extern void RNARES_Destroy(RNAResource *resource);
-extern void AXFreeVoice(AXVPB *voice);
 extern void MIXReleaseChannel(void *);
 
 void AXRNA_Destroy(AXRNAHandle *handle) {

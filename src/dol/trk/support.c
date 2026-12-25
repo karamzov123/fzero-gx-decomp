@@ -219,7 +219,7 @@ DSError TRKRequestSend(TRKBuffer *request, MessageBufferID *reply_id, int timeou
     return error;
 }
 
-u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *length) {
+u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *new_handle, DSIOResult *io_result) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
     TRKBuffer *message;
@@ -228,7 +228,7 @@ u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *le
     TRKBuffer *buf;
 
     memset(&request, 0, 0x40);
-    *status = 0;
+    *new_handle = 0;
     request.type = 0xd2;
     request.length = strlen(name) + 0x41;
     request.file_mode = type;
@@ -240,20 +240,20 @@ u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *le
         result = (u32)TRKAppendBuffer_ui8(message, (const u8 *)name, result + 1);
     }
     if (!result) {
-        *length = 0;
+        *io_result = 0;
         result = TRKRequestSend(message, &reply_id, 7, 3, 0);
         if (!result) {
             buf = TRKGetBuffer(reply_id);
         }
-        *length = *(u32 *)&buf->data[16];
-        *status = *(u32 *)&buf->data[8];
+        *io_result = *(u32 *)&buf->data[16];
+        *new_handle = *(u32 *)&buf->data[8];
         TRKReleaseBuffer(reply_id);
     }
     TRKReleaseBuffer(message_id);
     return result;
 }
 
-s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
+s32 HandleCloseFileSupportRequest(void *handle, DSIOResult *ioResult) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
     TRKBuffer *message;
@@ -284,7 +284,7 @@ s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
     return result;
 }
 
-u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, s32 *ioResult) {
+u32 HandlePositionFileSupportRequest(u32 handle, s32 *position, u8 mode, DSIOResult *ioResult) {
     MessageBufferID reply_id;
     MessageBufferID message_id;
     TRKBuffer *message;

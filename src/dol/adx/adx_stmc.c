@@ -62,13 +62,6 @@ extern void SVM_Lock(void);
 extern void SVM_Unlock(void);
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-extern CvFsObject *cvFsOpen(const char *filename, void *directory, s32 mode);
-extern void cvFsClose(CvFsObject *file);
-extern s32 cvFsSeek(CvFsObject *file, s32 offset, s32 origin);
-extern s32 cvFsTell(CvFsObject *file);
-extern s32 cvFsGetStat(CvFsObject *file);
-extern s32 cvFsReqRd(CvFsObject *file, s32 sectors, void *buffer);
-extern void cvFsStopTr(CvFsObject *file);
 
 s32 adxstmf_rtim_ofst = 0;
 s32 adxstmf_rtim_num = 16;

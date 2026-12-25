@@ -61,8 +61,8 @@ Vec3 bg_cas_dice_corners[8] = {
 
 #include "dol/boot_picture.h"
 extern u8 ScrefcSetMode(s32, void *, s32);
-extern void screen_effect_set_callback(u8, void *);
-extern void bg_cas_draw_dice(void);
+extern void screen_effect_set_callback(u8 slot, void (*callback)(void *));
+extern void bg_cas_draw_dice(void *context);
 
 void bg_cas_load(void) {
     ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
@@ -191,7 +191,7 @@ void bg_cas_init_dice_views(BgCasWork *work) {
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 
-void bg_cas_draw_dice(void) {
+void bg_cas_draw_dice(void *context) {
     s32 view;
     Vec3 vertices[4];
     Mtx matrix;

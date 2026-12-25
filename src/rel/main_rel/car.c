@@ -105,25 +105,13 @@ typedef struct CarCrashModel {
 
 typedef struct CarDebugTexObj CarDebugTexObj;
 
-typedef struct CarDbgRect {
-    f32 z;
-    f32 x1;
-    f32 y1;
-    f32 x0;
-    f32 y0;
-    u32 flag;
-    u32 value;
-    u8 pad_1C[0x34];
-} CarDbgRect;
-
 extern void parts_load_car_emblems(void *, void *, s16);
-extern void parts_free_car_emblems(void *emblems);
 /* float first: car_update_progress loads t before index */
 extern f32 coli_calc_point_lineseg_distance(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable);
 extern void objput_draw_model(void *);
-extern void shadowmap_render(void *);
-extern void shadowmap_update(void *);
+extern void shadowmap_render(ShadowMap *map);
+extern void shadowmap_update(ShadowMap *map);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 car_is_forced_mid_lod(u8);
@@ -138,7 +126,7 @@ extern void driver_update_for_car(Car *);
 extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
-extern void render_draw_texture_preview(void *texture, void *rect);
+extern void render_draw_texture_preview(void *texture, RenderRect *rect);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);
@@ -181,7 +169,7 @@ void car_free(void *car);
 void car_free_array(Car *cars, s8 count);
 void car_free_stock_array(Car *cars);
 s32 car_calc_load_size(CarLoadEntry *list, s32 count);
-void car_preload(CarPreloadEntry *entry);
+void car_preload(CarLoadEntry *entry);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
 void car_init_load_entry(s8 car_id, CarLoadEntry *entry);
@@ -1428,15 +1416,14 @@ s32 car_calc_load_size(CarLoadEntry *list, s32 count) {
 /* fzgx:end car_calc_load_size */
 
 /* fzgx:begin car_preload */
-void car_preload(CarPreloadEntry *entry)
-{
+void car_preload(CarLoadEntry *entry) {
     char buf[32];
     s16 id;
     s32 common;
     u8 n;
     s16 i;
 
-    id = entry->id;
+    id = entry->car;
     common = 0;
     if (entry->flags & 0x100000) {
         common = 1;
@@ -2311,10 +2298,10 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     objectBase = car_records;
     for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
         event_set_manager(update_manager);
-        event_set(car_str_car_shadow_calc, shadowmap_update, shadowBase, 0x16);
+        event_set(car_str_car_shadow_calc, (TaskCallback)shadowmap_update, shadowBase, 0x16);
         event_set_manager(draw_manager);
         shadowmap_set_target(shadowBase, runtimeBase, objectBase);
-        event_set(car_str_car_shadow_pre_rend, shadowmap_render, shadowBase, 0);
+        event_set(car_str_car_shadow_pre_rend, (TaskCallback)shadowmap_render, shadowBase, 0);
         event_set(car_str_car_disp, (TaskCallback)CarDisp, objectBase, 0x11);
         if (mode_current == MD_TITLE)
             continue;
@@ -7393,7 +7380,7 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
     f32 cx;
     f32 cy;
     f32 t;
-    CarDbgRect rect;
+    RenderRect rect;
     u32 image_ptr;
     u16 width;
     u16 height;
@@ -7406,9 +7393,9 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
     cx = (x - 320.0f) / 320.0f;
     cy = (y - 240.0f) / 240.0f;
 
-    rect.flag = (pad_any_buttons.held.buttons >> 11) & 1;
+    rect.mode = (pad_any_buttons.held.buttons >> 11) & 1;
     mem_util_set(&rect, 0, sizeof(rect));
-    mem_util_copy(&rect.value, &value, 4);
+    mem_util_copy(&rect.color, &value, 4);
     tex_index = MIN(tex_index, obj->textureCount - 1);
     debug_text_set_pos(x, y);
     if (obj != NULL && entries != NULL) {
@@ -7428,12 +7415,12 @@ void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value
             debug_text_printf("CmnTex\n");
         } else {
             GXGetTexObjAll(e->object, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);
-            rect.x0 = cx;
-            rect.y0 = cy;
+            rect.right = cx;
+            rect.bottom = cy;
             t = scale * ((f32)width / height);
-            rect.x1 = cx + MIN(t, scale);
+            rect.left = cx + MIN(t, scale);
             t = scale * ((f32)height / width);
-            rect.y1 = cy + MIN(t, scale);
+            rect.top = cy + MIN(t, scale);
             rect.z = -1.0f;
             debug_text_printf("%3dX%3d\n", width, height);
             render_draw_texture_preview(e->object, &rect);
@@ -7546,7 +7533,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     u32 scissor_top;
     u32 scissor_width;
     u32 scissor_height;
-    u8 saved_projection[0x1c];
+    f32 saved_projection[7];
     Mtx saved_mtx_b;
     f32 projection_mtx[4][4];
     s32 result;
@@ -7554,7 +7541,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);
     GXGetViewportv( saved_viewport);
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
-    GXGetProjectionv( (f32*)(saved_projection));
+    GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);
@@ -7591,7 +7578,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     u32 scissor_width;
     u32 scissor_top;
     u32 scissor_left;
-    u8 saved_projection[0x1c];
+    f32 saved_projection[7];
     f32 saved_viewport[6];
     f32 projection_mtx[4][4];
     Mtx saved_mtx_b;
@@ -7600,7 +7587,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);
     GXGetViewportv(saved_viewport);
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
-    GXGetProjectionv((f32 *)saved_projection);
+    GXGetProjectionv(saved_projection);
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);

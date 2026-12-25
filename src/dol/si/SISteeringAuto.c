@@ -15,7 +15,7 @@ struct SIResponse {
 u32 si_steering_enabled_bits;
 uintptr_t si_steering_sampling_callback;
 
-u32 SIReadSteering(u32 channel, struct SIOutput *response) {
+u32 SIReadSteering(u32 channel, SISteeringReport *response) {
     u32 interrupts;
     u32 mask;
     SISteeringControl *entry;
@@ -42,12 +42,12 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
         entry->status = 0;
         if (response != 0) {
             response->buttons = (si_response.input_high >> 16);
-            response->data[0] = (si_response.input_high >> 8);
-            response->data[1] = (u8)si_response.input_high - 0x80;
-            response->data[2] = (si_response.input_low >> 24);
-            response->data[3] = (si_response.input_low >> 16);
-            response->data[4] = (si_response.input_low >> 8);
-            response->data[5] = si_response.input_low;
+            response->flags = (si_response.input_high >> 8);
+            response->wheel = (u8)si_response.input_high - 0x80;
+            response->accel = (si_response.input_low >> 24);
+            response->brake = (si_response.input_low >> 16);
+            response->left_paddle = (si_response.input_low >> 8);
+            response->right_paddle = si_response.input_low;
         }
     }
 

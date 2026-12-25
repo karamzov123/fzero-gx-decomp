@@ -114,8 +114,6 @@ extern u8 game_menu_ports[4];
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
 extern void light_load_spec(Vec3 *);
-extern void car_create_update_event(u32 *, TaskManager *, void *);
-extern Car *car_get_data(s8);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u8);

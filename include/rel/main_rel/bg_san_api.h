@@ -20,4 +20,6 @@ void bg_san_get_creature_prev_pos(Vec3 *dst, s16 index);
 s32 bg_san_register_model(s32 index, AvModelEntry *entry);
 s32 bg_san_register_entry(s32 rule, CourseObject *object);
 
+void bg_san_spawn_dust(Vec3 *pos, f32 scale);
+
 #endif

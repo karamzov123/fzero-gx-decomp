@@ -7,8 +7,8 @@
 /* mwsfdply.c (CRI MWPLY): start, stop and pause. The library is compiled with deferred inlining,
  * so this file is in the opposite order of the retail code. */
 
-extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
-extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
+extern int ADXF_GetFnameRangeEx(int partition, int file, char *filename, void **directory, int *offset, int *sector_count);
+extern SJ *SJMEM_Create(void *buffer, int size);
 
 void mwSfdStartFnameSub(MwsPlayer *player, const char *filename, int offset, int length);
 static inline void mwsfply_StopDecoder(MwsPlayer *player);

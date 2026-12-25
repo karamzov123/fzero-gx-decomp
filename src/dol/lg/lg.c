@@ -19,17 +19,6 @@ typedef struct LGFlags {
     u8 rest : 6;
 } LGFlags;
 
-typedef struct LGRawStatus {
-    u16 buttons;
-    u8 flags;
-    s8 wheel;
-    u8 accel;
-    u8 brake;
-    u8 left_paddle;
-    u8 right_paddle;
-    s8 status;
-} LGRawStatus;
-
 typedef struct LGCalib {
     u8 pad_0[3];
     s8 min_wheel;
@@ -53,7 +42,7 @@ typedef struct LGCalib {
     u8 dead_left_paddle;
     u8 dead_right_paddle;
     u8 pad_1D;
-    LGRawStatus last_raw;
+    SISteeringReport last_raw;
     s32 pedal_wait;
 } LGCalib;
 
@@ -140,7 +129,7 @@ struct LGDevice {
     LGFlags flags;
     u8 pad_5[3];
     LGHandle value;
-    LGRawStatus raw;
+    SISteeringReport raw;
     LGCalib calib;
     LGStatus status;
     u8 pad_4E[2];
@@ -162,8 +151,8 @@ f32 lg_velocity_filter_coefs[10] __attribute__((aligned(8))) = {
 };
 s32 lg_velocity_filter_fixed[11];
 
-extern void SIReadSteering(s32, void *);
-extern s32 SIResetSteeringAsync(s32, void *);
+extern u32 SIReadSteering(u32 channel, SISteeringReport *response);
+extern s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32));
 #ifdef __MWERKS__
 extern f64 pow(f32, f32);
 #else
@@ -192,8 +181,8 @@ s32 LGEffectCalcDamper(LGEffect *effect, struct LGCondParam *cond);
 void LGFFInitState(LGFFData *ff, LGFFData *self);
 s32 LGFFUpdate(LGFFData *ff);
 
-void LGResetCallback(u32 chan, u32 result) {
-    if ((s32)result == 0) {
+void LGResetCallback(s32 chan, s32 result) {
+    if (result == 0) {
         return;
     }
     lg_devices[chan].status.err = -1;
@@ -241,7 +230,7 @@ static inline s8 LGCalcHalfDifference(s32 a, s32 b) {
     return result;
 }
 
-void LGUpdatePedals(LGStatus *out, LGRawStatus *in, LGCalib *calib) {
+void LGUpdatePedals(LGStatus *out, SISteeringReport *in, LGCalib *calib) {
     if ((in->flags ^ calib->last_raw.flags) & 8) {
         calib->pedal_wait = 0x40;
         calib->min_accel = 0x50;
@@ -271,7 +260,7 @@ void LGUpdatePedals(LGStatus *out, LGRawStatus *in, LGCalib *calib) {
     }
 }
 
-void LGUpdatePaddles(LGStatus *out, LGRawStatus *in, LGCalib *calib) {
+void LGUpdatePaddles(LGStatus *out, SISteeringReport *in, LGCalib *calib) {
     s32 value;
 
     if (in->left_paddle > calib->max_left_paddle - calib->dead_left_paddle * 2) {
@@ -320,7 +309,7 @@ static inline s8 LGScaleSignedAxis(s8 value, s8 *min, s8 *max, s8 dead) {
     return result;
 }
 
-void LGUpdateStatus(LGStatus *status, LGRawStatus *raw, LGCalib *calib) {
+void LGUpdateStatus(LGStatus *status, SISteeringReport *raw, LGCalib *calib) {
     status->wheel = LGScaleSignedAxis(raw->wheel, &calib->min_wheel, &calib->max_wheel, calib->dead_wheel);
     LGUpdatePedals(status, raw, calib);
     LGUpdatePaddles(status, raw, calib);
@@ -333,7 +322,7 @@ void LGUpdateStatus(LGStatus *status, LGRawStatus *raw, LGCalib *calib) {
 void LGSamplingCallback(void) {
     s32 i;
     LGDevice *entry;
-    LGRawStatus *out;
+    SISteeringReport *out;
 
     i = 0;
     do {
@@ -430,7 +419,7 @@ void LGExit(void) {
 
 s32 LGOpen(s32 index, LGHandle *out) {
     LGDevice *entry;
-    LGRawStatus *data;
+    SISteeringReport *data;
     s8 state;
 
     if (index >= 4 || index < 0) {

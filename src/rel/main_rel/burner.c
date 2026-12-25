@@ -262,7 +262,6 @@ void burner_flame_init(BurnerObj *obj) {
 void burner_flame_remove(void) {
 }
 
-extern Car *car_get_data(s8 index);
 #include "game/mode.h"
 #include "mathutil_data.h"
 

@@ -51,7 +51,6 @@ extern void driver_update(Driver *driver, CarBody *car);
 extern void driver_calc_mtxA_from_pose(DriverPose *pose, u32 joint);
 #include "mathutil_data.h"
 extern void **av_disp_get_mtx_table(void);
-extern void av_disp_reset_model_mtxs(AvModel *, void *);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern int vsprintf(char *s, const char *format, __va_list arg);

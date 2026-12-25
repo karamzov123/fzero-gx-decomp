@@ -61,33 +61,33 @@ static s8 stcoli_debug_course = -1;
 
 u8 stcoli_pad_1[24];
 
-static inline AvModel *stcoli_find_model(CourseModelLod *elem, ColiModelSet **list) {
+static inline AvModel *stcoli_find_model(CourseModelLod *elem, AvModelArchive ***list) {
     u8 *str;
-    ColiModelSet **tab;
+    AvModelArchive ***tab;
     u8 *name;
     s32 k;
     s32 isMV;
     str = (u8 *)elem->name;
     for (tab = list; tab[0] != 0; tab++) {
-        if (tab[0]->archive == 0) {
+        if (*tab[0] == 0) {
             continue;
         }
         k = 0;
-        for (; k < (s32)tab[0]->archive->count; k++) {
-            name = (u8 *)tab[0]->archive->entries[k].name;
+        for (; k < (s32)(*tab[0])->count; k++) {
+            name = (u8 *)(*tab[0])->entries[k].name;
             isMV = 0;
             if (name[0] == 'M' && name[1] == 'V' && name[2] == '_') {
                 isMV = 1;
             }
             if ((isMV && strcmp((char *)name + 3, (char *)str) == 0) || (!isMV && strcmp((char *)name, (char *)str) == 0)) {
-                return tab[0]->archive->entries[k].model;
+                return (*tab[0])->entries[k].model;
             }
         }
     }
     return 0;
 }
 
-void stcoli_bind_groups(ColiModelSet **model_sets) {
+void stcoli_bind_groups(AvModelArchive ***model_sets) {
     AvTexture *bits;
     u16 *idx;
     AvMaterial *material;

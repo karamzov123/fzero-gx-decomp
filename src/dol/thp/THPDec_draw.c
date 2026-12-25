@@ -141,7 +141,7 @@ static inline void JpegDecSkipApp(THPDecoder *dec) {
     }
 }
 
-int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfoWH *info) {
+int JpegDecReadHeader(JpegCtx *ctx, u8 *status, THPDecoder *work, u8 *data, JpegInfo *info) {
     u8 found;
     u8 marker;
     u8 r;

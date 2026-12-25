@@ -53,8 +53,6 @@ typedef struct TRKMemoryRequest {
 } TRKMemoryRequest;
 
 extern void __TRK_reset(void);
-extern void TRKConstructEvent(void *event, u32 type);
-extern void TRKPostEvent(void *value);
 
 static u32 trkConnected;
 

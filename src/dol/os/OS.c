@@ -56,7 +56,6 @@ void OSRegisterVersion(const char *id);
 
 extern void DVDInit();
 
-extern BOOL DVDInquiryAsync(DVDCommandBlock *block, DVDDriveInfo *info, DVDCBCallback callback);
 
 
 

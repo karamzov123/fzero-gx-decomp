@@ -384,7 +384,7 @@ extern void sels_set_machine_records(void *);
 #include "game/game_main.h"
 extern u8 sel_record_course_id;
 extern int car_map_is_car_available(s16, CarMapCell *, s16, s16);
-extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
+extern void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event);
 s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
 SelMachineConfig sel_machine_config;
@@ -2686,7 +2686,7 @@ void sel_config_init(void) {
     desc->rob_color_mask = 0xF0000000;
     desc->use_rob_arc = 1;
     desc->unread_one_word = 1;
-    sels_init_machine_config((u8 *)desc, sel_main_event_manager, sel_draw_event_manager,
+    sels_init_machine_config(desc, sel_main_event_manager, sel_draw_event_manager,
                 sel_machine_config_rob_events, sel_machine_config_partner_events[0],
                 &sel_disp_event);
     fade_frames = sel_fade_frames;

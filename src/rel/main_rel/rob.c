@@ -86,18 +86,13 @@ extern void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u3
 extern void skl_aim_joint_at(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void av_load_free_texture_list(struct AvTextureList *textures);
 extern f32 (**av_disp_get_mtx_table(void))[4];
-extern void *av_disp_reset_model_mtxs(AvModel *model, void **table);
 #include "game/pad_state.h"
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/game_camera.h"
 #include "minmax.h"
-extern void car_free_stock_array(void *cars);
 extern void car_load_array(u8 *cars, u8 *entries, s8 count);
-extern void car_create_update_event(void *race, void *manager, void *car_callback);
 extern void *car_get_progress(s32 index);
-extern void *car_get_data(s8 index);
-extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
 void rob_init(Rob *rob, s32 idx, u32 mask, u32 mask2);
 void rob_free_motions(Rob *rob);
 void rob_test_print_part(Rob *rob, RobSlot *slot, s32 is_selected);

@@ -10,11 +10,6 @@ typedef struct JpegInfo {
     u16 height;
     u32 format;
 } JpegInfo;
-typedef struct JpegInfoWH {
-    u16 width;
-    u16 height;
-    u32 format;
-} JpegInfoWH;
 
 /* dol/thp/THPDec.c */
 u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec);

@@ -88,7 +88,7 @@ u32 perf_draw_bandwidth_clocks;
 f32 perf_draw_top_y;
 u32 perf_draw_graph_ticks;
 
-extern void PSMTXIdentity(void *);
+extern void PSMTXIdentity(f32 (*m)[4]);
 
 #ifdef __MWERKS__
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */
@@ -102,7 +102,7 @@ extern u32 __OSCoreClock;
 void __PERFDrawInit(void (*callback)(void)) {
     u32 counter;
 
-    PSMTXIdentity(&perf_draw_state);
+    PSMTXIdentity(perf_draw_state.mID);
     counter = perf_num_events;
     perf_draw_callback = callback;
     perf_draw_graph_ticks = __OSCoreClock / 60 * 3;
@@ -450,7 +450,7 @@ void PERFDumpScreen(void) {
         perf_draw_graph_ticks = (__OSCoreClock / 60) * perf_draw_num_video_frames;
         perf_draw_pixels_per_frame = 616.0f / perf_draw_num_video_frames;
         total = TicksToX(perf_frames[perf_current_frame].ticks);
-        GXLoadPosMtxImm(&perf_draw_state, 0);
+        GXLoadPosMtxImm(perf_draw_state.mID, 0);
         GXSetChanMatColor(4, perf_draw_time_bg_color);
         GXBegin(0x80, 0, 4);
         position(0.0f, 0.0f, -1.0f);

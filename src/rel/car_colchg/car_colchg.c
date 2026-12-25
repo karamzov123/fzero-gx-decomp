@@ -64,7 +64,6 @@ extern ColorEntry *car_color_lists[];
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void car_free_stock_array(void *);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern void light_load_spec(Vec3 *);
 extern void car_load_array(void *, CarLoadEntry *, s8);

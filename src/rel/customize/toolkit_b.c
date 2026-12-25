@@ -105,7 +105,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
-extern void objput_draw_model(void *);
+extern void objput_draw_model(AvModel *obj);
 s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
@@ -1262,7 +1262,7 @@ s32 customize_item_shop_view_callback(void *context) {
             mathutil_mtxA_scale_uniform(0.5f);
             mathutil_mtxA_translate_xyz(0.0f, 0.2f * mathutil_sin(182.04445f * (game_frame_count * 4 % 360)), 0.0f);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model(shape);
+            objput_draw_model(&shape->header);
             break;
         case 1:
             mathutil_mtxA_from_mtxB();
@@ -1323,7 +1323,7 @@ void customize_draw_base(void) {
         }
     }
     gxutil_load_pos_nrm_mtxA();
-    objput_draw_model(shape);
+    objput_draw_model(&shape->header);
 }
 
 /* The three chosen parts: the category being picked blinks, the other two are faint unless all are shown. */

@@ -8,9 +8,9 @@
 
 typedef int (*SvmServerFn)(void *object);
 
-extern int vsprintf(char *output, const char *format, __va_list arguments); /* vsprintf */
-extern void SVM_SetCbSvrId(int server_type, int id, SvmServerFn function, void *object); /* SVM_SetCbSvrId */
-extern int SVM_SetCbSvr(int server_type, SvmServerFn function, void *object); /* SVM_SetCbSvr */
+extern int vsprintf(char *output, const char *format, __va_list arguments);
+extern void SVM_SetCbSvrId(int server_type, int id, SvmServerFn function, void *object);
+extern int SVM_SetCbSvr(int server_type, SvmServerFn function, void *object);
 
 static int mwg_vbin_fid;
 static int mwg_vsync_fid;

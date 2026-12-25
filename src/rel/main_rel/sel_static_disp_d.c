@@ -1011,14 +1011,14 @@ s16 parts_get_kind(s16 part) {
 
 /* fzgx:begin parts_copy_from_record */
 
-void parts_copy_from_record(PartsGameEntry *entry, MachineRecord *record) {
+void parts_copy_from_record(CarLoadEntry *entry, MachineRecord *record) {
     s16 i;
 
     if (entry->car > 0x28) {
         for (i = 0; i < PART_KINDS; i++) {
-            entry->parts[i] = record->parts[i].id;
-            if (parts_get_index_in_kind(entry->parts[i], i) == -1) {
-                entry->parts[i] = parts_get_part_of_kind(i, 0);
+            entry->parts.indices[i] = record->parts[i].id;
+            if (parts_get_index_in_kind(entry->parts.indices[i], i) == -1) {
+                entry->parts.indices[i] = parts_get_part_of_kind(i, 0);
             }
         }
         entry->flags |= 0x04000000;

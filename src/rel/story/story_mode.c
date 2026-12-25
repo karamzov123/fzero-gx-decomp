@@ -107,7 +107,7 @@ extern u32 hud_flags[4];
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *race);
 extern void sels_set_machine_records(MachineRecord *value);
 extern void load_queue_set_stream_buffer(uintptr_t, s32);
-extern void car_preload(void *);
+extern void car_preload(CarLoadEntry *entry);
 
 void story_mode_main(void);
 void story_mode_draw(void);

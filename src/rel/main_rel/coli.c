@@ -47,9 +47,7 @@ struct ColiNodeScale {
     u32 z;
 };
 
-struct LinesegStart { u32 x; u32 y; u32 z; };
 
-struct LinesegClosest { u32 x; u32 y; u32 z; };
 
 extern CourseCellState *stcoli_cell_states;
 extern f32 main_float_max;
@@ -105,7 +103,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
 void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, int id, f32 time);
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(void *pos, u32 mask);
-f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, Vec3f *end, struct LinesegClosest *closest);
+f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 int coli_find_sect_near_start(void *pos, f32 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
@@ -4631,7 +4629,7 @@ static inline BOOL coli_point_lineseg_is_finite(f32 v) {
  return (*(u32 *)&v & 0x7f800000) != 0x7f800000;
 }
 
-f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, Vec3f *end, struct LinesegClosest *closest) {
+f32 coli_calc_point_lineseg_distance(Vec3 *point, Vec3 *start, Vec3 *end, Vec3 *closest) {
  f32 t;
  Vec3 d, a, b;
  f32 l, m;
@@ -4639,7 +4637,7 @@ f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, V
  psvec_sub(start,point,&a);
  t = -coli_vec_dot(&d, &a) / coli_vec_sq_len(&d);
  if (!coli_point_lineseg_is_finite(t)) {
-  *closest = *(struct LinesegClosest *)start;
+  *closest = *start;
   return coli_vec_len(&a);
  }
  if (0.0f <= t && t <= 1.0f) {
@@ -4652,10 +4650,10 @@ f32 coli_calc_point_lineseg_distance(Vec3f *point, struct LinesegStart *start, V
  l=coli_vec_sq_len(&a);
  m=coli_vec_sq_len(&b);
  if (l<m) {
-  *closest=*(struct LinesegClosest *)start;
+  *closest=*start;
   return mathutil_sqrt(l);
  }
- *closest=*(struct LinesegClosest *)end;
+ *closest=*end;
  return mathutil_sqrt(m);
 }
 /* fzgx:end coli_calc_point_lineseg_distance */

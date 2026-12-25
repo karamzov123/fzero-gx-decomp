@@ -91,4 +91,7 @@ u32 DVDCancelStreamAsync(DVDCommandBlock *block, void *callback);
 /* dol/dvd/dvdlow.c */
 s32 DVDLowBreak(void);
 
+/* dol/dvd/dvd.c */
+u32 DVDInquiryAsync(DVDCommandBlock *block, void *addr, void *callback);
+
 #endif

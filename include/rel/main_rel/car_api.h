@@ -9,14 +9,6 @@
 #include "types.h"
 #include "game/car_load_entry.h"
 
-typedef struct {
-    s16 index;
-    s16 id;
-    u32 lod_mask;
-    u8 color_mask;
-    u32 flags;
-} CarPreloadEntry;
-
 void car_draw_emblem_part_animated(void *car, u32 part, f32 alpha);
 void car_draw_emblem_part_placed(void *car, u32 part, f32 alpha);
 void car_draw_emblem_part(void *car, u32 part, f32 alpha);
@@ -185,5 +177,10 @@ CarBody *car_get_first_body(void);
 f32 *car_get_pos_y_ptr(void);
 f32 *car_get_pos_z_ptr(void);
 s8 *car_get_count_ptr(void);
+
+void car_draw_parts(Car *self, Car *joint_source, s8 lod, f32 value);
+Car *car_get_data(s8 index);
+void car_create_update_event(void *race, TaskManager *manager, CarHook car_callback);
+void car_free_stock_array(Car *cars);
 
 #endif
