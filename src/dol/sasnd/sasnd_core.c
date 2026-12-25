@@ -404,15 +404,15 @@ void SndUpdate(void) {
 
     for (i = 0; i < 0x40; i++) {
         type = sndState->voice[i].type;
-        if (type == 0xFF) {
+        if (type == SND_VOICE_FREE) {
             continue;
         }
         if (sndState->voice[i].obj->pb.state == 0) {
-            if (type != 4 || sndState->voice[i].playState != SND_PLAY_STOPPED) {
+            if (type != SND_VOICE_UNUSED_KIND || sndState->voice[i].playState != SND_PLAY_STOPPED) {
                 SndKillVoice(i);
             }
         } else if (sndState->voice[i].playState == SND_PLAY_RELEASING) {
-            if (type == 3) {
+            if (type == SND_VOICE_TRACK) {
                 r = MIXGetInput(sndState->voice[i].obj);
                 if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
                     SndKillVoice(i);
@@ -1577,15 +1577,15 @@ void SndUpdateVoices(void) {
 
     for (i = 0; i < 0x40; i++) {
         type = sndState->voice[i].type;
-        if (type == 0xFF) {
+        if (type == SND_VOICE_FREE) {
             continue;
         }
         if (sndState->voice[i].obj->pb.state == 0) {
-            if (type != 4 || sndState->voice[i].playState != SND_PLAY_STOPPED) {
+            if (type != SND_VOICE_UNUSED_KIND || sndState->voice[i].playState != SND_PLAY_STOPPED) {
                 SndKillVoice(i);
             }
         } else if (sndState->voice[i].playState == SND_PLAY_RELEASING) {
-            if (type == 3) {
+            if (type == SND_VOICE_TRACK) {
                 r = MIXGetInput(sndState->voice[i].obj);
                 if (sndState->voice[i].releaseCountOrStage == 0 || r <= -450) {
                     SndKillVoice(i);

@@ -26,6 +26,12 @@
 #include <dolphin/base/PPCArch.h>
 #include "sdk_addresses.h"
 
+/* OSBootInfo.consoleType; a retail console is below 0x10000000 */
+#define OS_CONSOLE_MAC_EMULATOR 0x10000000
+#define OS_CONSOLE_PC_EMULATOR 0x10000001
+#define OS_CONSOLE_ARTHUR 0x10000002
+#define OS_CONSOLE_MINNOW 0x10000003
+
 
 
 #include "dolphin/os/OSBootInfo.h"
@@ -224,7 +230,7 @@ void __OSFPRInit(void) {  }
 
 u32 OSGetConsoleType(void) {
     if (OSBootInfoPtr == ((void *)0) || OSBootInfoPtr->consoleType == 0) {
-        return 0x10000002;
+        return OS_CONSOLE_ARTHUR;
     }
     return OSBootInfoPtr->consoleType;
 }
@@ -329,7 +335,7 @@ void OSInit(void) {
         OSReport("Console Type : ");
         if (OSBootInfoPtr == ((void *)0) ||
             (inputConsoleType = OSBootInfoPtr->consoleType) == 0) {
-            inputConsoleType = 0x10000002;
+            inputConsoleType = OS_CONSOLE_ARTHUR;
         } else {
             inputConsoleType = OSBootInfoPtr->consoleType;
         }
@@ -340,16 +346,16 @@ void OSInit(void) {
         case 0x10000000:
         case 0x20000000:
             switch (inputConsoleType & 0x0FFFFFFF) {
-            case 0x10000000:
+            case OS_CONSOLE_MAC_EMULATOR:
                 OSReport("Mac Emulator\n");
                 break;
-            case 0x10000001:
+            case OS_CONSOLE_PC_EMULATOR:
                 OSReport("PC Emulator\n");
                 break;
-            case 0x10000002:
+            case OS_CONSOLE_ARTHUR:
                 OSReport("EPPC Arthur\n");
                 break;
-            case 0x10000003:
+            case OS_CONSOLE_MINNOW:
                 OSReport("EPPC Minnow\n");
                 break;
             default:

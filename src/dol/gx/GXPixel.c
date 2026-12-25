@@ -204,7 +204,7 @@ void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt) {
         else
             aa = 0;
         SET_REG_FIELD(gx->genMode, 1, 9, aa);
-        gx->dirtyState |= 4;
+        gx->dirtyState |= GX_DIRTY_GEN_MODE;
     }
 
     if (gx_pixel_fmt_table[pix_fmt] == 4) {

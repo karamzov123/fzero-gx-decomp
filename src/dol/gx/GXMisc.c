@@ -31,7 +31,7 @@ void GXSetMisc(GXMiscToken token, u32 val) {
         gx->bpSentNot = 1;
 
         if (gx->vNum != 0) {
-            gx->dirtyState |= 8;
+            gx->dirtyState |= GX_DIRTY_VCD;
         }
         break;
     case GX_MT_DL_SAVE_CONTEXT:

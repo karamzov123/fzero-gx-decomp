@@ -301,11 +301,11 @@ void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXCha
 
     GX_WRITE_RAS_REG(*ptref);
     gx->bpSentNot = 0;
-    gx->dirtyState |= 1;
+    gx->dirtyState |= GX_DIRTY_SU_TEX;
 }
 
 void GXSetNumTevStages(u8 nStages) {
 
     SET_REG_FIELD(gx->genMode, 4, 10, nStages - 1);
-    gx->dirtyState |= 4;
+    gx->dirtyState |= GX_DIRTY_GEN_MODE;
 }

@@ -640,8 +640,8 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
             if (menu->players[0].car == i) {
                 found = i;
             }
-            if (menu->players[0].car > 40 && (recs[car_get_own_player_index()].flags & 0x80000000) &&
-                !(recs[car_get_own_player_index()].flags & 0x40000000) && i == recs[car_get_own_player_index()].car) {
+            if (menu->players[0].car > 40 && (recs[car_get_own_player_index()].flags & MACHINE_IN_USE) &&
+                !(recs[car_get_own_player_index()].flags & MACHINE_FROM_PARTS) && i == recs[car_get_own_player_index()].car) {
                 found = i;
             }
             for (j = 1; j < 4; j++) {
@@ -658,8 +658,8 @@ void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
                     found = i;
                     break;
                 }
-                if (id > 40 && (recs[j].flags & 0x80000000) &&
-                    !(recs[j].flags & 0x40000000) && i == recs[j].car) {
+                if (id > 40 && (recs[j].flags & MACHINE_IN_USE) &&
+                    !(recs[j].flags & MACHINE_FROM_PARTS) && i == recs[j].car) {
                     found = i;
                     break;
                 }
@@ -694,8 +694,8 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
     obj = parts;
     mask = 1 << lod;
     for (i = 0; i < 4; i++) {
-        if (((entry->flags & (1 << 31)) != 0) &&
-            ((entry->flags & (1 << 30)) != 0)) {
+        if (((entry->flags & MACHINE_IN_USE) != 0) &&
+            ((entry->flags & MACHINE_FROM_PARTS) != 0)) {
             parts_load_custom_car(entry, *obj, mask);
         }
         entry++;

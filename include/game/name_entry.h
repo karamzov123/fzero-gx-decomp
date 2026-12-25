@@ -14,6 +14,20 @@ typedef struct NameEntryPage {
 } NameEntryPage;
 
 /* The work area of a name-entry screen (option, title and sel each hold one). */
+/* NameEntryWork.flags */
+#define NAME_ENTRY_CONFIRMED 0x10000000  /* name_entry_confirm was called */
+#define NAME_ENTRY_END_CHOSEN 0x20000000  /* A or Start on the last key */
+#define NAME_ENTRY_REFUSED 0x40000000  /* the name was censored: its letters are erased */
+#define NAME_ENTRY_DONE 0x80000000
+
+/* NameEntryLetter.state */
+enum {
+    LETTER_FLIES = 1, /* from the strip to its place */
+    LETTER_LANDS = 2,
+    LETTER_RESTS = 3,
+    LETTER_ERASED = 4,
+};
+
 typedef struct NameEntryWork {
     u32 flags;
     TaskManager *main_manager;

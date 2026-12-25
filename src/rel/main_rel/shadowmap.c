@@ -30,6 +30,10 @@
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/camera_api.h"
 
+/* ShadowMap.flags */
+#define SHADOW_IN_VIEW 0x1
+#define SHADOW_PLACED 0x4  /* mtx is set */
+
 /* A shadow quad of the draw list (0x44 bytes). */
 typedef struct ShadowQuad {
     OrdTblNode node;
@@ -240,10 +244,10 @@ void shadowmap_update(ShadowMap *entry) {
     }
     mathutil_mtxA_from_mtx(target->mtx);
     if (dist <= 0.0f || !camera_is_sphere_visible(0, 6.0f)) {
-        entry->flags &= ~4;
+        entry->flags &= ~SHADOW_PLACED;
         return;
     }
-    entry->flags |= 1;
+    entry->flags |= SHADOW_IN_VIEW;
     ax = PPC_FABS(target->ground_normal.x);
     ay = PPC_FABS(target->ground_normal.y);
     az = PPC_FABS(target->ground_normal.z);
@@ -311,7 +315,7 @@ void shadowmap_update(ShadowMap *entry) {
         mathutil_mtxA_to_mtx(entry->mtx);
     }
     alpha = 0.05f * dist;
-    entry->flags |= 4;
+    entry->flags |= SHADOW_PLACED;
     if (alpha < 0.0f) {
         alpha = 0.0f;
     } else if (alpha > 1.0f) {
@@ -376,11 +380,11 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     f32 size;
     f32 n;
 
-    if (!FLAG_BIT(src->flags, 2)) {
+    if (!FLAG_BIT(src->flags, 2 /* SHADOW_PLACED */)) {
         return;
     }
     flags = src->flags & src->state;
-    if (!(flags & 1) && !(flags & 2)) {
+    if (!(flags & SHADOW_IN_VIEW) && !(flags & 2)) {
         return;
     }
     quad = ord_tbl_alloc_node(sizeof(ShadowQuad));

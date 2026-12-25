@@ -545,7 +545,7 @@ void _prolog(void) {
     race_select.show_button_guide = 1;
     race_select.screen_states = sel_screen_states;
     if (!(state->flags & (SELECT_START_AT_MACHINE | SELECT_START_AT_COURSE))) {
-        race_select.mode = -1;
+        race_select.mode = SELECT_MODE_NONE;
     }
     state->flags &= ~SELECT_LEAVE;
     state->flags &= ~SELECT_TO_TITLE;
@@ -567,7 +567,7 @@ void _prolog(void) {
             race_select.balance[i] = 50;
             sound_counter_set(50, i);
         }
-        race_select.mode = 9;
+        race_select.mode = SELECT_MODE_AX_RACE;
         race_select.player_num = 1;
         race_select.car_num = 30;
         race_select.class_id = 1;
@@ -998,7 +998,7 @@ void sel_mode_init(void) {
         }
     }
     sel_next_screen = -1;
-    race_select.mode = -1;
+    race_select.mode = SELECT_MODE_NONE;
     race_select.show_button_guide = 1;
     sels_set_time_limit(360);
     previous = race_select.prev_mode;
@@ -1070,7 +1070,7 @@ void sel_mode_main(void) {
     }
     menu = &race_select;
     mode = menu->mode;
-    if (mode == -1) {
+    if (mode == SELECT_MODE_NONE) {
         sel_update_mode_menu(menu);
         return;
     }
@@ -1087,7 +1087,7 @@ void sel_mode_main(void) {
                     sound_se_play(SE_MENU_DECIDE);
                 }
                 if (delta < 0 && MAY_CANCEL()) {
-                    race_select.mode = -1;
+                    race_select.mode = SELECT_MODE_NONE;
                     sound_se_play(SE_MENU_CANCEL);
                 }
                 break;
@@ -1127,7 +1127,7 @@ void sel_mode_main(void) {
                 }
                 if (delta < 0 || ((s16)sel_count_controllers()) < 2) {
                     if (MAY_CANCEL()) {
-                        race_select.mode = -1;
+                        race_select.mode = SELECT_MODE_NONE;
                         sound_se_play(SE_MENU_CANCEL);
                         sel_start_slide(1, 0, 0x1E, SLIDE_FORWARD | SLIDE_VS_BATTLE);
                     }
@@ -1150,7 +1150,7 @@ void sel_mode_main(void) {
                 }
             }
             if (delta < 0 && MAY_CANCEL_G()) {
-                race_select.mode = -1;
+                race_select.mode = SELECT_MODE_NONE;
                 sound_se_play(SE_MENU_CANCEL);
                 sel_start_slide(1, 0, 0x1E, SLIDE_FORWARD | SLIDE_GRAND_PRIX);
             }
@@ -1170,7 +1170,7 @@ void sel_mode_main(void) {
                 race_select.show_button_guide = 0;
             }
             if (delta < 0 && MAY_CANCEL_G()) {
-                race_select.mode = -1;
+                race_select.mode = SELECT_MODE_NONE;
                 sound_se_play(SE_MENU_CANCEL);
                 sel_start_slide(1, 0, 0x1E, SLIDE_FORWARD | SLIDE_TIME_ATTACK);
             }
@@ -1705,7 +1705,7 @@ void sel_course_main(void) {
 void sel_course_exit(void) {
     if (sel_course_resets_mode == 1) {
         sel_course_resets_mode = 0;
-        race_select.mode = -1;
+        race_select.mode = SELECT_MODE_NONE;
     }
     if (race_select.mode != RACE_MODE_GRAND_PRIX) {
         bitmap_cache_close(IMAGE_GROUP_ADVGC);
@@ -2226,7 +2226,7 @@ void sel_machine_exit(void) {
         sels_free_emblem_car_models();
     } else {
         s16 mode = race_select.mode;
-        if ((u16)mode <= 1 || mode == 3 || mode == 2) {
+        if ((u16)mode <= RACE_MODE_GRAND_PRIX || mode == RACE_MODE_PRACTICE || mode == RACE_MODE_TIME_ATTACK) {
             sels_free_emb_projections();
             sels_free_emblem_car_models();
             emb_projection_disable_draw();
@@ -3889,7 +3889,7 @@ void sel_challenger_wait_main(void) {
     }
 
     if ((pad_buttons[race_select.port].pressed.buttons >> PAD_START) & 1) {
-        race_select.mode = 9;
+        race_select.mode = SELECT_MODE_AX_RACE;
         sel_apply_mode_settings(&race_select);
         sel_next_screen = SMD_SEL_CAUTION;
         fade_begin(SCREEN_FADE_OUT, sel_fade_frames, sel_draw_event_manager);

@@ -13,6 +13,7 @@ enum {
 };
 
 /* RaceSelect.mode only: the rest of the mode screen, and the F-Zero AX menu. */
+#define SELECT_MODE_NONE (-1)  /* the mode menu is open */
 #define SELECT_MODE_STORY 4
 #define SELECT_MODE_CUSTOMIZE 5
 #define SELECT_MODE_OPTION 6

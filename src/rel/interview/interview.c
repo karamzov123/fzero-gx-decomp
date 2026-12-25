@@ -209,6 +209,9 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/scene_models.h"
 #include "game/mode.h"
 
+/* InterviewWork.flags; bit 0 is only cleared */
+#define INTERVIEW_SCRIPT_RUNS 0x2
+
 #include "game/pad_state.h"
 
 #include "game/game_main.h"
@@ -93212,7 +93215,7 @@ void InterviewCalc(void *context) {
     interview_update_stage();
     interview_update_tv_logo();
     interview_update_car();
-    if (interview_script_work.flags & 2) {
+    if (interview_script_work.flags & INTERVIEW_SCRIPT_RUNS) {
         interview_update_script();
 #if VERSION != VERSION_JPN
         if (interview_language == LANGUAGE_JAPANESE) {
@@ -93268,7 +93271,7 @@ void InterviewDisp(void *context) {
     }
     interview_draw_car();
     interview_draw_extra_models();
-    if ((interview_script_work.flags & 2) != 0) {
+    if ((interview_script_work.flags & INTERVIEW_SCRIPT_RUNS) != 0) {
         interview_draw_script();
     }
     interview_draw_hud();
@@ -94836,7 +94839,7 @@ void interview_start_closing_talk(InterviewWork *object) {
 void interview_start_script(InterviewWork *interview) {
     interview->frame = 0;
     interview->flags &= ~1;
-    interview->flags = 2;
+    interview->flags = INTERVIEW_SCRIPT_RUNS;
     interview->script = &interview->scripts[interview->question];
     interview_start_camera(interview);
     subtitle_start(interview->script);
@@ -94849,7 +94852,7 @@ void interview_start_script(InterviewWork *interview) {
 }
 
 void interview_stop_script(InterviewWork *self) {
-    self->flags &= ~2;
+    self->flags &= ~INTERVIEW_SCRIPT_RUNS;
     self->flags &= 1;
 }
 

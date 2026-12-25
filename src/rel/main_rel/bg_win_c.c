@@ -34,6 +34,14 @@
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/ghost_api.h"
 
+/* how the race ended for a view */
+enum {
+    VIEW_END_ENERGY_OUT = 1,
+    VIEW_END_COURSE_OUT = 2,
+    VIEW_END_GOAL = 3,
+    VIEW_END_TIME_OVER = 4,
+};
+
 /* GameResultView.flags */
 #define VIEW_BOOST_SHOWN 0x1
 #define VIEW_FINAL_LAP_SHOWN 0x2
@@ -561,13 +569,13 @@ void game_result_draw_view_end(s32 index, u32 flags) {
 
     flags &= 0xff;
     if (game_time_over_view_mask & flags) {
-        state = 4;
+        state = VIEW_END_TIME_OVER;
     } else if (game_course_out_view_mask & flags) {
-        state = 2;
+        state = VIEW_END_COURSE_OUT;
     } else if (game_energy_out_view_mask & flags) {
-        state = 1;
+        state = VIEW_END_ENERGY_OUT;
     } else if (game_goal_view_mask & flags) {
-        state = 3;
+        state = VIEW_END_GOAL;
     } else {
         return;
     }
@@ -585,24 +593,24 @@ void game_result_draw_view_end(s32 index, u32 flags) {
     font_set_align(TEXT_CENTER | TEXT_MIDDLE);
 
     switch (state) {
-    case 1: {
+    case VIEW_END_ENERGY_OUT: {
         u16 v = game_view_end_timers[index];
         if (game_result_views[index].retire_shown != 0) {
             game_result_draw_retire(v);
         }
         break;
     }
-    case 2: {
+    case VIEW_END_COURSE_OUT: {
         u16 v = game_view_end_timers[index];
         if (game_result_views[index].retire_shown != 0) {
             game_result_draw_retire(v);
         }
         break;
     }
-    case 3:
+    case VIEW_END_GOAL:
         game_result_draw_goal(game_view_end_timers[index], index);
         break;
-    case 4: {
+    case VIEW_END_TIME_OVER: {
         u16 v = game_view_end_timers[index];
         if (game_result_views[index].retire_shown != 0) {
             game_result_draw_retire(v);

@@ -266,7 +266,7 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
     }
 
     parts[0] = *list->main;
-    parts[0].flags &= 0x7FFFFFFF;
+    parts[0].flags &= ~OBJECT_HIDDEN;
     psvec_add(&parts[0].pos.x, offset, &parts[0].pos.x);
     mathutil_mtxA_from_translate(&parts[0].pos);
     mathutil_mtxA_mult_right(rotation);
@@ -281,7 +281,7 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
         part = &parts[i + 1];
         pos = &part->pos;
         parts[i + 1] = *list->parts[i];
-        parts[i + 1].flags &= 0x7FFFFFFF;
+        parts[i + 1].flags &= ~OBJECT_HIDDEN;
         psvec_add(pos, offset, pos);
         mathutil_mtxA_from_translate(&parts[0].pos);
         mathutil_mtxA_mult_right(rotation);
@@ -316,7 +316,7 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
 
     switch (kind) {
     case 0:
-        obj->flags |= 0x80000000;
+        obj->flags |= OBJECT_HIDDEN;
         work->windows[work->windowCount] = obj;
         work->window_tex_s[work->windowCount] = -0.95f + 0.981f * rand_unit();
         work->window_tex_t[work->windowCount] = 0.005f + -0.928f * rand_unit();
@@ -333,14 +333,14 @@ s32 bg_tow_register_entry(s32 kind, CourseObject *obj) {
         }
         break;
     case 1:
-        obj->flags |= 0x80000000;
+        obj->flags |= OBJECT_HIDDEN;
         work->search.main = obj;
         break;
     case 2:
     case 3:
     case 5:
         search = &work->search;
-        obj->flags |= 0x80000000;
+        obj->flags |= OBJECT_HIDDEN;
         search->parts[search->partCount] = obj;
         if (kind == 5) {
             search->isFlash[search->partCount] = 1;

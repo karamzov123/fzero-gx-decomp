@@ -16,22 +16,22 @@ void __GXSetDirtyState(void) {
     u32 dState = gx->dirtyState;
 #endif
 
-    if (DIRTY_STATE & 1) {
+    if (DIRTY_STATE & GX_DIRTY_SU_TEX) {
         __GXSetSUTexRegs();
     }
-    if (DIRTY_STATE & 2) {
+    if (DIRTY_STATE & GX_DIRTY_BP_MASK) {
         __GXUpdateBPMask();
     }
-    if (DIRTY_STATE & 4) {
+    if (DIRTY_STATE & GX_DIRTY_GEN_MODE) {
         __GXSetGenMode();
     }
-    if (DIRTY_STATE & 8) {
+    if (DIRTY_STATE & GX_DIRTY_VCD) {
         __GXSetVCD();
     }
-    if (DIRTY_STATE & 0x10) {
+    if (DIRTY_STATE & GX_DIRTY_VAT) {
         __GXSetVAT();
     }
-    if (DIRTY_STATE & 0x18) {
+    if (DIRTY_STATE & GX_DIRTY_VLIM) {
         __GXCalculateVLim();
     }
 
@@ -96,7 +96,7 @@ void GXSetCullMode(GXCullMode mode) {
     }
 
     SET_REG_FIELD(gx->genMode, 2, 14, mode);
-    gx->dirtyState |= 4;
+    gx->dirtyState |= GX_DIRTY_GEN_MODE;
 }
 
 void GXSetCoPlanar(GXBool enable) {

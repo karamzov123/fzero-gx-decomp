@@ -57,6 +57,18 @@ extern u8 game_goal_view_mask;
 #include "rel/main_rel/sprite_api.h"
 #include "game/language.h"
 
+/* the rows of BMP_RESGC_ASC_CUP */
+enum {
+    RACE_LABEL_RUBY_CUP = 0,
+    RACE_LABEL_SAPPHIRE_CUP = 1,
+    RACE_LABEL_EMERALD_CUP = 2,
+    RACE_LABEL_DIAMOND_CUP = 3,
+    RACE_LABEL_AX_CUP = 4,
+    RACE_LABEL_VS_BATTLE = 5,
+    RACE_LABEL_TIME_ATTACK = 6,
+    RACE_LABEL_PRACTICE = 7,
+};
+
 
 typedef struct ResultCarWindowArgs {
  s32 x,y,frame_width,frame_height,fill_width,fill_height; u32 *list0; s32 count0; u32 *list1; s32 count1;
@@ -301,31 +313,31 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
 /* fzgx:begin result_draw_race_mode_label */
 void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     FontDrawPacket packet;
-    s32 mode;
+    s32 label;
 
     if (game_race_state.flags & RACE_FLAG_PRACTICE) {
-        mode = 7;
+        label = RACE_LABEL_PRACTICE;
     } else {
         switch (game_race_state.mode) {
         case RACE_MODE_GRAND_PRIX:
             switch (game_race_state.cup) {
-            case CUP_RUBY: mode = 0; break;
-            case CUP_SAPPHIRE: mode = 1; break;
-            case CUP_EMERALD: mode = 2; break;
-            case CUP_DIAMOND: mode = 3; break;
-            case CUP_AX: mode = 4; break;
-            default: mode = 0; break;
+            case CUP_RUBY: label = RACE_LABEL_RUBY_CUP; break;
+            case CUP_SAPPHIRE: label = RACE_LABEL_SAPPHIRE_CUP; break;
+            case CUP_EMERALD: label = RACE_LABEL_EMERALD_CUP; break;
+            case CUP_DIAMOND: label = RACE_LABEL_DIAMOND_CUP; break;
+            case CUP_AX: label = RACE_LABEL_AX_CUP; break;
+            default: label = RACE_LABEL_RUBY_CUP; break;
             }
             break;
         case RACE_MODE_VS_BATTLE:
         case RACE_MODE_NO_RECORD:
-            mode = 5;
+            label = RACE_LABEL_VS_BATTLE;
             break;
         case RACE_MODE_TIME_ATTACK:
-            mode = 6;
+            label = RACE_LABEL_TIME_ATTACK;
             break;
         default:
-            mode = 7;
+            label = RACE_LABEL_PRACTICE;
             break;
         }
     }
@@ -333,7 +345,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     packet = sprite_default_packet;
     packet.image = BMP_RESGC_ASC_CUP;
     sprite_set_cell_grid(0, 0, 0xA0, 0x10, 1, 8);
-    sprite_set_cell(&packet, packet.image, 0, mode);
+    sprite_set_cell(&packet, packet.image, 0, label);
     packet.x = 596.0f;
     packet.y = pos_y - 8;
     packet.flags = SPRITE_TOP_RIGHT;

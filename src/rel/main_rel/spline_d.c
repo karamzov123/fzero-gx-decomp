@@ -26,6 +26,10 @@
 #include "game/car_id.h"
 #include "rel/main_rel/game_api.h"
 
+/* master_class_flags, diamond_cup_flags */
+#define PROGRESS_UNLOCKED 0x1
+#define PROGRESS_NEW 0x2  /* the player has not been told yet */
+
 extern void game_progress_set_chapter_owned(u8, u8);
 extern s32 game_progress_is_chapter_owned(u8, u8);
 extern void game_progress_set_car_owned(s16);
@@ -1033,35 +1037,35 @@ void game_progress_set_gp_race_finished(u8 car, u8 class_id, u8 cup, u8 race_ind
     game_progress.gp_races_finished[index / 8] |= 1 << (index % 8);
 }
 void game_progress_unlock_master_class(void) {
-    if ((game_progress_extra->master_class_flags & 1) == 0) {
-        game_progress_extra->master_class_flags |= 2;
+    if ((game_progress_extra->master_class_flags & PROGRESS_UNLOCKED) == 0) {
+        game_progress_extra->master_class_flags |= PROGRESS_NEW;
     }
-    game_progress_extra->master_class_flags |= 1;
+    game_progress_extra->master_class_flags |= PROGRESS_UNLOCKED;
 }
 u32 game_progress_is_master_class_unlocked(void) {
-    return game_progress_extra->master_class_flags & 1;
+    return game_progress_extra->master_class_flags & PROGRESS_UNLOCKED;
 }
 // Reads the second status byte and returns its bit-mask value.
 s32 game_progress_is_master_class_new(void) {
-    return game_progress_extra->master_class_flags & 2;
+    return game_progress_extra->master_class_flags & PROGRESS_NEW;
 }
 void game_progress_clear_master_class_new(void) {
-    game_progress_extra->master_class_flags &= ~2;
+    game_progress_extra->master_class_flags &= ~PROGRESS_NEW;
 }
 void game_progress_unlock_diamond_cup(void) {
-    if ((game_progress_extra->diamond_cup_flags & 1) == 0) {
-        game_progress_extra->diamond_cup_flags |= 2;
+    if ((game_progress_extra->diamond_cup_flags & PROGRESS_UNLOCKED) == 0) {
+        game_progress_extra->diamond_cup_flags |= PROGRESS_NEW;
     }
-    game_progress_extra->diamond_cup_flags |= 1;
+    game_progress_extra->diamond_cup_flags |= PROGRESS_UNLOCKED;
 }
 int game_progress_is_diamond_cup_unlocked(void) {
-    return game_progress_extra->diamond_cup_flags & 1;
+    return game_progress_extra->diamond_cup_flags & PROGRESS_UNLOCKED;
 }
 s32 game_progress_is_diamond_cup_new(void) {
-    return game_progress_extra->diamond_cup_flags & 2;
+    return game_progress_extra->diamond_cup_flags & PROGRESS_NEW;
 }
 void game_progress_clear_diamond_cup_new(void) {
-    game_progress_extra->diamond_cup_flags &= ~2;
+    game_progress_extra->diamond_cup_flags &= ~PROGRESS_NEW;
 }
 s32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix) {
     if (for_grand_prix == 1) {

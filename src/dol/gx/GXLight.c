@@ -241,7 +241,7 @@ void GXSetNumChans(u8 nChans) {
 
     SET_REG_FIELD(gx->genMode, 3, 4, nChans);
     GX_WRITE_XF_REG(9, nChans);
-    gx->dirtyState |= 4;
+    gx->dirtyState |= GX_DIRTY_GEN_MODE;
 }
 
 

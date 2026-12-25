@@ -5651,7 +5651,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         } else if (race_select.slide_flags & SLIDE_FORWARD) {
             alpha = 1.0f - CLAMP_LOW_FIRST(race_select.slide_value / half, 0.0f, 1.0f);
         }
-    } else if (race_select.mode == -1) {
+    } else if (race_select.mode == SELECT_MODE_NONE) {
         return;
     }
     font_reset();
@@ -5798,7 +5798,7 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
         } else if (race_select.slide_flags & SLIDE_FORWARD) {
             rate = 1.0f - CLAMP_LOW_FIRST(MAX(race_select.slide_value - half, 0.0f) / half, 0.0f, 1.0f);
         }
-    } else if (race_select.mode == -1) {
+    } else if (race_select.mode == SELECT_MODE_NONE) {
         return;
     }
     packet = sprite_default_packet;

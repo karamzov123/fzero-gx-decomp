@@ -370,7 +370,7 @@ void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id) {
 
     gx->tImage0[id] = t->image0;
     gx->tMode0[id] = t->mode0;
-    gx->dirtyState |= 1;
+    gx->dirtyState |= GX_DIRTY_SU_TEX;
     gx->bpSentNot = 0;
 }
 

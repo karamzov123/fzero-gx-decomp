@@ -286,8 +286,8 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
     t = sel_name_entry_work->erase_bits;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
-        if (p->state != 1 || p->timer != 0x18) {
-            p->state = 4;
+        if (p->state != LETTER_FLIES || p->timer != 0x18) {
+            p->state = LETTER_ERASED;
             p->timer = 0x10;
             sel_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
             if (strncmp(p->letter, "\x81@", 2) == 0) {
@@ -334,7 +334,7 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
             font_set_scale(scale_d, scale_d);
         }
         if (p->timer == 1) {
-            p->state = 2;
+            p->state = LETTER_LANDS;
             p->x = p->target_x;
             p->y = p->target_y;
         }
@@ -369,7 +369,7 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
         packet.flags = SPRITE_CENTER;
         SprToBuf(&packet);
         if (p->timer == 1) {
-            p->state = 3;
+            p->state = LETTER_RESTS;
             if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
                 strncpy(p->letter, "\x81@", 2);
                 name[0] = p->letter[0];
@@ -578,7 +578,7 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor c
 
     e->target_x = index * 56 + 0x7E;
     e->target_y = 0x17A;
-    e->state = 1;
+    e->state = LETTER_FLIES;
     e->timer = 0x18;
     e->x = 0x140;
     e->y = 0xB2;
@@ -603,13 +603,13 @@ void name_entry_main_task(void *context) {
     added = 0;
     erased = 0;
     changed = 0;
-    if (FLAG_BIT(sel_name_entry_work->flags, 31) && sel_name_entry_resume_requested == 0) {
+    if (FLAG_BIT(sel_name_entry_work->flags, 31 /* NAME_ENTRY_DONE */) && sel_name_entry_resume_requested == 0) {
         return;
     }
     page = sel_name_entry_work->pages + sel_name_entry_work->page;
     if (PAD_BIT(pad_buttons[sel_name_entry_work->port].pressed.buttons, PAD_START)) {
         if (page->cursor == page->count - 1) {
-            sel_name_entry_work->flags |= 0x20000000;
+            sel_name_entry_work->flags |= NAME_ENTRY_END_CHOSEN;
             sound_se_play(SE_NAME_ENTRY_LETTER);
         } else {
             NameEntryPage *page_iter;
@@ -625,7 +625,7 @@ void name_entry_main_task(void *context) {
         }
     } else if (PAD_BIT(pad_buttons[sel_name_entry_work->port].pressed.buttons, PAD_A) && sel_name_entry_resume_requested == 0) {
         if (page->cursor == page->count - 1) {
-            sel_name_entry_work->flags |= 0x20000000;
+            sel_name_entry_work->flags |= NAME_ENTRY_END_CHOSEN;
             sound_se_play(SE_NAME_ENTRY_LETTER);
         } else {
             pos = sel_name_entry_work->letter_index;
@@ -816,7 +816,7 @@ void name_entry_main_task(void *context) {
     }
     if (sel_name_entry_resume_requested != 0) {
         sound_se_play(SE_MENU_CANCEL);
-        FLAG_CLEAR(sel_name_entry_work->flags, 31);
+        FLAG_CLEAR(sel_name_entry_work->flags, 31 /* NAME_ENTRY_DONE */);
     }
     sel_name_entry_resume_requested = 0;
 }
@@ -860,7 +860,7 @@ void name_entry_disp_main_task(void *context) {
             packet.flags = SPRITE_CENTER;
             SprToBuf(&packet);
         }
-        if (!FLAG_BIT(sel_name_entry_work->flags, 31)) {
+        if (!FLAG_BIT(sel_name_entry_work->flags, 31 /* NAME_ENTRY_DONE */)) {
 #if VERSION == VERSION_PAL
             char *prompts[6] = {
                 "Please enter your name.",
@@ -997,7 +997,7 @@ void name_entry_disp_main_task(void *context) {
                 empty_slot += 1;
             }
         }
-        if (!FLAG_BIT(sel_name_entry_work->flags, 31)) {
+        if (!FLAG_BIT(sel_name_entry_work->flags, 31 /* NAME_ENTRY_DONE */)) {
             packet = sprite_default_packet;
             packet.image = BMP_NAME_CURSOR_TOP;
             packet.x = sel_name_entry_work->cursor_x;
@@ -1066,7 +1066,7 @@ static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
     e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     e->target_x = index * 0x38 + 0x7E;
     e->target_y = 0x17A;
-    e->state = 2;
+    e->state = LETTER_LANDS;
     e->timer = 0;
     e->x = e->target_x;
     e->y = e->target_y;
@@ -1173,7 +1173,7 @@ s32 name_entry_update(void) {
     u32 i;
 
     res = 0;
-    if (FLAG_BIT(sel_name_entry_work->flags, 30)) {
+    if (FLAG_BIT(sel_name_entry_work->flags, 30 /* NAME_ENTRY_REFUSED */)) {
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
@@ -1182,19 +1182,19 @@ s32 name_entry_update(void) {
                 name_entry_add_letter(i, &sel_name_entry_work->name[i * 2], &color);
             }
         }
-        FLAG_CLEAR(sel_name_entry_work->flags, 30);
+        FLAG_CLEAR(sel_name_entry_work->flags, 30 /* NAME_ENTRY_REFUSED */);
     }
-    if (FLAG_BIT(sel_name_entry_work->flags, 31)) {
+    if (FLAG_BIT(sel_name_entry_work->flags, 31 /* NAME_ENTRY_DONE */)) {
         return 1;
     }
-    if (FLAG_BIT(sel_name_entry_work->flags, 29) || FLAG_BIT(sel_name_entry_work->flags, 28)) {
+    if (FLAG_BIT(sel_name_entry_work->flags, 29 /* NAME_ENTRY_END_CHOSEN */) || FLAG_BIT(sel_name_entry_work->flags, 28 /* NAME_ENTRY_CONFIRMED */)) {
         sound_se_play(SE_MENU_DECIDE);
-        FLAG_CLEAR(sel_name_entry_work->flags, 29);
-        FLAG_CLEAR(sel_name_entry_work->flags, 28);
-        sel_name_entry_work->flags |= 0x80000000;
+        FLAG_CLEAR(sel_name_entry_work->flags, 29 /* NAME_ENTRY_END_CHOSEN */);
+        FLAG_CLEAR(sel_name_entry_work->flags, 28 /* NAME_ENTRY_CONFIRMED */);
+        sel_name_entry_work->flags |= NAME_ENTRY_DONE;
         if (name_entry_censor_name(sel_name_entry_work->name) != 0) {
             bit = 0;
-            sel_name_entry_work->flags |= 0x40000000;
+            sel_name_entry_work->flags |= NAME_ENTRY_REFUSED;
             while (sel_name_entry_work->name[bit * 2] != 0) {
                 sel_name_entry_work->erase_bits |= 0x80000000 >> bit;
                 bit++;
@@ -1234,6 +1234,6 @@ void name_entry_exit(void) {
 /* fzgx:begin name_entry_confirm */
 void name_entry_confirm(void) {
     name_entry_set_name_if_empty();
-    sel_name_entry_work->flags |= 0x10000000;
+    sel_name_entry_work->flags |= NAME_ENTRY_CONFIRMED;
 }
 /* fzgx:end name_entry_confirm */

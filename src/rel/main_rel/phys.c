@@ -1681,7 +1681,7 @@ void phys_find_obj_placed_objects(PhysObj *obj) {
             entry = &stcoli_data->objects[obj->placed_object_index];
             switch (obj->type) {
             case PHYS_TYPE_COIN:
-                entry->models->flags |= 0x20;
+                entry->models->flags |= LODS_GEOMETRY_ONLY;
                 break;
             }
             entry->flags |= OBJECT_HIDDEN;
@@ -3345,12 +3345,12 @@ void phys_test_init(void) {
     phys_test_floor_angle = 0;
     v = phys_test_obj_count;
     switch (type) {
-    case 0: phys_pylon_count = v; break;
-    case 1: phys_flag0_count = v; break;
-    case 2: phys_rock_count = v; break;
-    case 3: phys_srock_count = v; break;
-    case 4: phys_coin_count = v; break;
-    case 5: phys_etank_count = v; break;
+    case PHYS_TYPE_PYLON: phys_pylon_count = v; break;
+    case PHYS_TYPE_FLAG0: phys_flag0_count = v; break;
+    case PHYS_TYPE_ROCK: phys_rock_count = v; break;
+    case PHYS_TYPE_SROCK: phys_srock_count = v; break;
+    case PHYS_TYPE_COIN: phys_coin_count = v; break;
+    case PHYS_TYPE_ETANK: phys_etank_count = v; break;
     }
     phys_alloc_tables();
     phys_attr_all();

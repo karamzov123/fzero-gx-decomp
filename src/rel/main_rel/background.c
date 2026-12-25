@@ -77,6 +77,9 @@
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/camera_api.h"
 
+/* draw_area_mask: one bit for each part of a course */
+#define DRAW_AREA_ALWAYS 0x80000000
+
 #include "game/main_rel/background_tables.h"
 #include "minmax.h"
 #include "rel/main_rel/light_api.h"
@@ -1616,7 +1619,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             if ((billboard_flags & OBJECT_BILLBOARD) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
         model_set = objects->models;
-        if ((model_set->flags & 0x100) != 0) {
+        if ((model_set->flags & LODS_BY_VIEW_COUNT) != 0) {
             view_count = (*state).view_count;
             if (view_count == 1) lod_table = &background_lod_table_1view;
             else {
@@ -1625,15 +1628,15 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             }
             model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
         } else if ((*state).view_count >= 3) {
-            if (use_view_lod != 0 && (objects->flags & OBJECT_ALWAYS_IMMEDIATE) == 0 && (model_set->flags & 0x40) == 0) {
+            if (use_view_lod != 0 && (objects->flags & OBJECT_ALWAYS_IMMEDIATE) == 0 && (model_set->flags & LODS_SECOND_FADE) == 0) {
                 model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
-            } else if ((model_set->flags & 0x41) != 0) {
+            } else if ((model_set->flags & LODS_FADES) != 0) {
                 model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, (*state).multi_view, max_scale);
             } else {
                 model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, (*state).multi_view, max_scale);
                 draw_alpha = 1.0f;
             }
-        } else if ((model_set->flags & 0x41) != 0) {
+        } else if ((model_set->flags & LODS_FADES) != 0) {
             model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, (*state).multi_view, max_scale);
         } else {
             model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, (*state).multi_view, max_scale);
@@ -1647,7 +1650,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
         if ((objects->flags & OBJECT_TOWARD_VIEW) != 0)
             background_pull_mtx_toward_view(&model->center, model->radius * max_scale);
         motion = objects->motion;
-        skinned_flags = model->flags & 0xC;
+        skinned_flags = model->flags & (AV_MODEL_STITCHED | AV_MODEL_SKINNED);
         if (skinned_flags != 0) {
             object_skeleton = objects->skeleton;
             if (object_skeleton->skeleton == 0) continue;
@@ -1772,7 +1775,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mt
             } else if ((objects->flags & OBJECT_ALWAYS_IMMEDIATE) != 0) {
                 objput_draw_model_immediate(model);
                 previous = 0;
-            } else if ((objects->models->flags & 0x20) != 0) {
+            } else if ((objects->models->flags & LODS_GEOMETRY_ONLY) != 0) {
                 av_disp_draw_model_geometry(model);
                 previous = 0;
             } else {
@@ -1859,7 +1862,7 @@ void background_setup_view(void) {
     group = 0;
     draw_mask = 0;
     if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
-        draw_mask = 0x80000000;
+        draw_mask = DRAW_AREA_ALWAYS;
     } else if (stcoli_data != NULL && target >= 0) {
         car = car_get_body(target);
         progress = car_get_progress(target);
@@ -1915,7 +1918,7 @@ void background_setup_view(void) {
     draw_mask |= group;
     draw_mask |= stored;
     if (draw_mask == 0) {
-        draw_mask = 0x80000000;
+        draw_mask = DRAW_AREA_ALWAYS;
     }
     current_background.lap_mask = bits;
     current_background.view_count_mask = background_get_view_count_mask();
@@ -2353,7 +2356,7 @@ void background_free_skeletons(CourseObject *items, s32 count) {
 
     i = 0;
     while (i < count) {
-        if ((items->flags & 0x1000) != 0 &&
+        if ((items->flags & OBJECT_SKINNED) != 0 &&
             items->skeleton != 0 &&
             items->skeleton->skeleton != 0) {
             alloc_free_to_heap(__OSCurrHeap, items->skeleton->skeleton, "background.c", 0x92b);

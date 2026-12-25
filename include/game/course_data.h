@@ -143,6 +143,9 @@ typedef struct CourseMesh {
 #define LODS_BY_DISTANCE 0x2  /* the thresholds are distances, not sizes on the screen */
 #define LODS_SECOND_FADE 0x40  /* two more entries at the end hold the range of a second fade */
 #define LODS_SECOND_BY_DISTANCE 0x80  /* that range is a distance */
+#define LODS_GEOMETRY_ONLY 0x20  /* the materials are already set: for many copies in a row */
+#define LODS_BY_VIEW_COUNT 0x100  /* the thresholds are those of background_lod_table_1view and its neighbors */
+#define LODS_FADES (LODS_LAST_FADES | LODS_SECOND_FADE)
 
 typedef struct CourseModelSet {
     /* 0x00 */ u32 flags;

@@ -706,7 +706,7 @@ void sel_disp_vs_player_num_menu(void) {
     } else if ((flags & SLIDE_FORWARD) != 0) {
     alpha = 1.0f - CLAMP_LOW_FIRST(race_select.slide_value / slide_half, 0.0f, 1.0f);
     }
-    } else if (race_select.mode == -1) {
+    } else if (race_select.mode == SELECT_MODE_NONE) {
         return;
     }
     dim_scale = 0.2f;
@@ -812,7 +812,7 @@ void sel_disp_class_menu(void) {
             clamped = CLAMP_LOW_FIRST(race_select.slide_value / half, 0.0f, alpha);
             alpha = 1.0f - clamped;
         }
-    } else if (race_select.mode == -1) {
+    } else if (race_select.mode == SELECT_MODE_NONE) {
         return;
     }
 
@@ -892,7 +892,7 @@ void sel_disp_time_attack_menu(void) {
         } else if (flags & SLIDE_FORWARD) {
             alpha = 1.0f - CLAMP_LOW_FIRST(race_select.slide_value / half, 0.0f, 1.0f);
         }
-    } else if (race_select.mode == -1) {
+    } else if (race_select.mode == SELECT_MODE_NONE) {
         return;
     }
 
@@ -1025,15 +1025,15 @@ void SelModeDisp(void *context) {
         active = 0;
         is_master_unlocked = (game_progress_is_master_class_unlocked()) != 0;
         mode = race_select.mode;
-        if (mode == 0 || mode == -1) {
+        if (mode == RACE_MODE_VS_BATTLE || mode == SELECT_MODE_NONE) {
             sel_disp_vs_player_num_menu();
         }
         mode = race_select.mode;
-        if (mode == 1 || mode == 11 || mode == -1) {
+        if (mode == RACE_MODE_GRAND_PRIX || mode == 11 || mode == SELECT_MODE_NONE) {
             sel_disp_class_menu();
         }
         mode = race_select.mode;
-        if (mode == 2 || mode == -1) {
+        if (mode == RACE_MODE_TIME_ATTACK || mode == SELECT_MODE_NONE) {
             sel_disp_time_attack_menu();
         }
 
@@ -1472,7 +1472,7 @@ void SelCourseDisp(void *context) {
         }
         if (state->flags & SELECT_DEBUG) {
             sels_disp_time_left();
-            if (race_select.mode == 0xa) sels_disp_ac_button_guide(0x48800000, 0);
+            if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) sels_disp_ac_button_guide(0x48800000, 0);
             else sels_disp_ac_button_guide(0x40800000, 0);
             switch (mode) {
             case 0:
@@ -1485,7 +1485,7 @@ void SelCourseDisp(void *context) {
                 if (race_select.screen_states->opponent_waiting != 0) {
                     sel_disp_opponent_wait_message();
                     sels_disp_message_bar(sels_wait_messages[main_language]);
-                } else if (race_select.mode == 0xa) {
+                } else if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
                     sels_disp_message_bar(sel_get_message(7, (s16)main_language));
                 } else {
                     sels_disp_message_bar(sel_get_message(6, (s16)main_language));
@@ -1495,14 +1495,14 @@ void SelCourseDisp(void *context) {
             }
         } else {
             sels_disp_time_left();
-            if (race_select.mode == 0xa) sels_disp_ac_button_guide(0x48800000, 0);
+            if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) sels_disp_ac_button_guide(0x48800000, 0);
             else sels_disp_ac_button_guide(0x40800000, 0);
             sel_disp_ac_course_menu(&race_select, ready);
             sel_disp_course_title();
             if (race_select.screen_states->opponent_waiting != 0) {
                 sel_disp_opponent_wait_message();
                 sels_disp_message_bar(sels_wait_messages[main_language]);
-            } else if (race_select.mode == 0xa) {
+            } else if (race_select.mode == SELECT_MODE_AX_TIME_ATTACK) {
                 sels_disp_message_bar(sel_get_message(7, (s16)main_language));
             } else {
                 sels_disp_message_bar(sel_get_message(6, (s16)main_language));
@@ -1538,7 +1538,7 @@ void SelCourseDisp(void *context) {
             break;
         }
     }
-    if ((race_select.mode == RACE_MODE_TIME_ATTACK || race_select.mode == 0xa) && mode == 1) ghost_update_select_menu();
+    if ((race_select.mode == RACE_MODE_TIME_ATTACK || race_select.mode == SELECT_MODE_AX_TIME_ATTACK) && mode == 1) ghost_update_select_menu();
 }
 /* fzgx:end SelCourseDisp */
 
@@ -1902,7 +1902,7 @@ void sel_disp_mode_title(void) {
     local.x = 167.0f;
     local.y = 38.0f;
     local.z = 90.0f;
-    local.flags = 0xA;
+    local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
 /* fzgx:end sel_disp_mode_title */
@@ -1915,7 +1915,7 @@ void sel_disp_cup_title(void) {
     local.x = 167.0f;
     local.y = 38.0f;
     local.z = 90.0f;
-    local.flags = 0xA;
+    local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
 /* fzgx:end sel_disp_cup_title */
@@ -1928,7 +1928,7 @@ void sel_disp_course_title(void) {
     local.x = 167.0f;
     local.y = 38.0f;
     local.z = 90.0f;
-    local.flags = 0xA;
+    local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
 /* fzgx:end sel_disp_course_title */
@@ -1941,7 +1941,7 @@ void sel_disp_car_title(void) {
     local.x = 167.0f;
     local.y = 38.0f;
     local.z = 90.0f;
-    local.flags = 0xA;
+    local.flags = SPRITE_CENTER;
     SprToBuf(&local);
 }
 /* fzgx:end sel_disp_car_title */
@@ -3005,7 +3005,7 @@ void sel_disp_mode_menu(void) {
     } else if (flags & SLIDE_FORWARD) {
         alpha = 1.0f - clamp_unit(race_select.slide_value / slide_half);
     } else {
-        if (race_select.mode != -1)
+        if (race_select.mode != SELECT_MODE_NONE)
             alpha = 1.0f;
         else
             alpha = 0.0f;
@@ -3139,7 +3139,7 @@ void sel_disp_mode_menu(void) {
             packet.flags = SPRITE_CENTER;
             packet.alpha = 0.64705884f;
             if (selected_mode == ((struct SelModeIcon *)&icon_table + (s16)entry_index)->mode) {
-                if (race_select.mode != -1) {
+                if (race_select.mode != SELECT_MODE_NONE) {
                     packet.color.r = 80;
                     packet.color.g = 160;
                     packet.color.b = 160;
