@@ -214,7 +214,7 @@ extern void sel_disp_car_title(void);
 extern void sel_disp_left_right_arrows(const RaceSelect *select, s32 y);
 extern void sel_disp_opponent_wait_message(void);
 extern void sels_disp_bottom_frame_1p(s32 draw_side_images, s32 alternate, s32 wide_sides, f32 hide_side_overlays);
-extern void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s16 id, s16 slot, s32 unavailable);
+extern void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 align, s16 car, s16 language, s16 player, s32 unavailable);
 extern void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class);
 #ifdef __MWERKS__
 extern void sels_disp_car_ratings(s16 car, s16 player, s32 unavailable, f32 x, f32 y, f32 value_offset_x, f32 scale_x, f32 scale_y);
@@ -251,7 +251,7 @@ extern void sel_disp_challenger_common(void);
 extern int sel_get_card_all_page(int state, int use_second_page, int is_available);
 extern void sel_disp_card_all_heading(const char *text);
 extern void sel_disp_card_all_dialog(s32 page, u32 slide_timer, s32 is_sliding_out, f32 alpha);
-extern void sel_disp_card_all_magcard_choice(s32 a, s32 b, s32 c);
+extern void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer);
 extern void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value);
 extern void sel_disp_card_all_memcard_status(void);
 extern void sel_disp_card_all_magcard_choice_boxes(u32 x_offset, u32 choice_flags, f32 alpha);
@@ -271,7 +271,7 @@ extern int sels_get_player_by_order(u32);
 extern int sels_get_player_by_order(u8);
 #endif
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
 extern int sel_is_course_owned(s16 value);
@@ -6468,32 +6468,32 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
 /* fzgx:end sel_disp_card_all_dialog_panel */
 
 /* fzgx:begin sel_disp_card_all_magcard_choice */
-void sel_disp_card_all_magcard_choice(s32 a, s32 b, s32 c) {
+void sel_disp_card_all_magcard_choice(s32 page, s32 prev_page, s32 slide_timer) {
     s32 x_offset = 0;
     s32 wheel_angle = 0;
     f32 box_alpha = 1.0f;
     u32 choice_flags = 0;
 
-    if (((u32)(a - 8) <= 3) || ((u32)(a - 0x6c) <= 2) || a == 0x6f) {
-        if (((u32)(b - 8) <= 3) || ((u32)(b - 0x6c) <= 2) || b == 0x6f) {
-            if (a >= 100) {
-                wheel_angle = (s32)(8192.0f * mathutil_sin((s32)(65536.0f * (f32)(c % 20) / 20.0f)));
+    if (((u32)(page - 8) <= 3) || ((u32)(page - 0x6c) <= 2) || page == 0x6f) {
+        if (((u32)(prev_page - 8) <= 3) || ((u32)(prev_page - 0x6c) <= 2) || prev_page == 0x6f) {
+            if (page >= 100) {
+                wheel_angle = (s32)(8192.0f * mathutil_sin((s32)(65536.0f * (f32)(slide_timer % 20) / 20.0f)));
             } else {
-                wheel_angle = (s32)(-8192.0f * mathutil_sin((s32)(65536.0f * (f32)(c % 20) / 20.0f)));
+                wheel_angle = (s32)(-8192.0f * mathutil_sin((s32)(65536.0f * (f32)(slide_timer % 20) / 20.0f)));
             }
         } else {
-            x_offset = (s32)(-640.0f * (f32)c / 10.0f);
+            x_offset = (s32)(-640.0f * (f32)slide_timer / 10.0f);
         }
-    } else if (((u32)(b - 8) <= 3) || ((u32)(b - 0x6c) <= 2) || b == 0x6f) {
-        a = b;
+    } else if (((u32)(prev_page - 8) <= 3) || ((u32)(prev_page - 0x6c) <= 2) || prev_page == 0x6f) {
+        page = prev_page;
         choice_flags = 0x20000000;
-        box_alpha = 0.5f + (0.5f * (f32)c) / 10.0f;
+        box_alpha = 0.5f + (0.5f * (f32)slide_timer) / 10.0f;
     } else {
         return;
     }
 
     sel_disp_ac_steering_wheel(x_offset, wheel_angle);
-    switch (a) {
+    switch (page) {
     case 8:    choice_flags |= 0xd0000000; break;
     case 9:    choice_flags |= (0x80000000 | 0x40000000); break;
     case 10:   choice_flags |= 0x48000000; break;

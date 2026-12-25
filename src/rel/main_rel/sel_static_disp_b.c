@@ -107,7 +107,7 @@ typedef struct ResultRow {
     FontDrawPacket packet[3];
 } ResultRow;
 
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 #ifdef __MWERKS__
 extern u32 screen_get_fb_width(void);
 extern u32 screen_get_xfb_height(void);
@@ -1243,7 +1243,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
     ResultRow *row = &rowbuf;
     FontDrawPacket packet;
     s32 i;
-    RankEntry *e;
+    RankEntry *entry;
     GamePlayer *rec;
     s32 idx;
     u32 left;
@@ -1310,17 +1310,17 @@ void result_draw_list(s32 list_kind, u8 *course) {
             if (!in_range(row, 9)) {
                 continue;
             }
-            e = &ranking_sorted_entries.entries[row->index];
-            row->stock_car = e->stock_car;
-            row->record_name = e->name;
-            row->time = e->total_time;
-            row->best_lap_time = e->best_lap_time;
-            row->max_speed = e->max_speed;
-            row->car = e->car;
-            row->balance = e->balance;
-            row->body = e->body;
-            row->cockpit = e->cockpit;
-            row->booster = e->booster;
+            entry = &ranking_sorted_entries.entries[row->index];
+            row->stock_car = entry->stock_car;
+            row->record_name = entry->name;
+            row->time = entry->total_time;
+            row->best_lap_time = entry->best_lap_time;
+            row->max_speed = entry->max_speed;
+            row->car = entry->car;
+            row->balance = entry->balance;
+            row->body = entry->body;
+            row->cockpit = entry->cockpit;
+            row->booster = entry->booster;
         } else if (in_8_9_10(list_kind)) {
             if (!in_range(row, game_race_state.racer_count - 1)) {
                 continue;
@@ -1736,7 +1736,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     s32 y;
     u8 idx;
     s32 n;
-    Car *p;
+    Car *car;
     FontDrawPacket packet;
 
     x = (obj->x_offset + 0x78) + obj->monitor_slide_x;
@@ -1775,9 +1775,9 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         if (in_4_5_6_9_10(list_kind)) {
             idx = 0;
         } else {
-            p = car_get_data(obj->racer);
-            if (p != NULL) {
-                idx = p->cv % 4;
+            car = car_get_data(obj->racer);
+            if (car != NULL) {
+                idx = car->cv % 4;
             } else {
                 idx = 0;
             }

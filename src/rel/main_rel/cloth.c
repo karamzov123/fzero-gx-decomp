@@ -494,7 +494,7 @@ void cloth_update_dangle_mode(void) {
     AvModel *model;
     ModelVertex *out;
     CameraState *cam;
-    CasEdge *e;
+    CasEdge *edge;
     u32 i;
     u32 j;
     CasNode *n;
@@ -514,18 +514,18 @@ void cloth_update_dangle_mode(void) {
             n->step.y -= 0.0027222224f;
         }
     }
-    for (i = 0, e = cloth_links; i < cloth_link_count; i++, e++) {
+    for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
         CasNode *a;
         CasNode *b;
         Vec3 delta;
         f32 length;
-        a = e->a;
-        b = e->b;
+        a = edge->a;
+        b = edge->b;
         length = cloth_link_delta(&a->pos, &b->pos, &delta);
-        if (length - 0.0001f > e->len_sq) {
+        if (length - 0.0001f > edge->len_sq) {
             f32 inv, r, s, k, wa, wb;
             inv = mathutil_rsqrt_and_sqrt(length, &length);
-            r = mathutil_sqrt(e->len_sq);
+            r = mathutil_sqrt(edge->len_sq);
             s = inv * (length - r);
             length = s;
             delta.x *= s;
@@ -543,14 +543,14 @@ void cloth_update_dangle_mode(void) {
         }
     }
     cam = free_camera_get();
-    for (i = 0, e = cloth_links; i < cloth_link_count; i++, e++) {
+    for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
         CasNode *a;
         CasNode *b;
         Vec3 v;
         f32 da, db;
         s32 near;
-        a = e->a;
-        b = e->b;
+        a = edge->a;
+        b = edge->b;
         near = 0;
         da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->at));
         db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->at));
@@ -618,7 +618,7 @@ struct ClothArchiveModel;
 void cloth_update_spin_mode(void) {
     AvModel *model;
     ModelVertex *out;
-    CasEdge *e;
+    CasEdge *edge;
     u32 i;
     u32 j;
     CasNode *n;
@@ -652,18 +652,18 @@ void cloth_update_spin_mode(void) {
             mathutil_mtxA_tf_point(&n->rest_pos, &n->pos);
         }
     }
-    for (i = 0, e = cloth_links; i < cloth_link_count; i++, e++) {
+    for (i = 0, edge = cloth_links; i < cloth_link_count; i++, edge++) {
         CasNode *a;
         CasNode *b;
         Vec3 delta;
         f32 length;
-        a = e->a;
-        b = e->b;
+        a = edge->a;
+        b = edge->b;
         length = cloth_link_delta(&a->pos, &b->pos, &delta);
-        if (length - 0.0001f > e->len_sq) {
+        if (length - 0.0001f > edge->len_sq) {
             f32 inv, r, s, k, wa, wb;
             inv = mathutil_rsqrt_and_sqrt(length, &length);
-            r = mathutil_sqrt(e->len_sq);
+            r = mathutil_sqrt(edge->len_sq);
             s = inv * (length - r);
             length = s;
             delta.x *= s;

@@ -572,25 +572,25 @@ static inline void phys_deflect(Vec3 *src, Vec3 *up, Vec3 *c, f32 len, f32 side)
 /* The movement step of phys_calc_objs and phys_test_calc_objs: phys_accelerate, phys_land_to_stand, phys_slide, phys_advance. These are plain
  * static functions at this place: retail pools the gravity constant here (0x67C8), long before the two callers, which
  * hold inlined copies. The out-of-line copies are stripped (strip_allow.txt). */
-static void phys_accelerate(PhysObj *e) {
+static void phys_accelerate(PhysObj *obj) {
     Vec3 f;
     Vec3 s;
     Vec3 g;
 
-    if ((e->flags & PHYS_NOGRAVITY) == 0) {
-        psvec_scale(&e->normal, -0.98f / 360.0f * e->mass, &g);
-        psvec_add(&e->force, &g, &e->force);
+    if ((obj->flags & PHYS_NOGRAVITY) == 0) {
+        psvec_scale(&obj->normal, -0.98f / 360.0f * obj->mass, &g);
+        psvec_add(&obj->force, &g, &obj->force);
     }
-    if (0.0f != e->air_drag && (e->flags & PHYS_NOAIR) == 0) {
-        psvec_scale(&e->vel, -e->air_drag, &f);
-        psvec_add(&e->force, &f, &e->force);
-        psvec_scale(&e->ang_vel, -phys_min1(e->air_drag / e->mass), &s);
-        psvec_add(&e->ang_vel, &s, &e->ang_vel);
+    if (0.0f != obj->air_drag && (obj->flags & PHYS_NOAIR) == 0) {
+        psvec_scale(&obj->vel, -obj->air_drag, &f);
+        psvec_add(&obj->force, &f, &obj->force);
+        psvec_scale(&obj->ang_vel, -phys_min1(obj->air_drag / obj->mass), &s);
+        psvec_add(&obj->ang_vel, &s, &obj->ang_vel);
     }
 }
 
 /* friction and deflection along a surface with normal up */
-static void phys_slide(PhysObj *e, Vec3 *up) {
+static void phys_slide(PhysObj *obj, Vec3 *up) {
     f32 len;
     f32 dot;
     f32 friction;
@@ -599,31 +599,31 @@ static void phys_slide(PhysObj *e, Vec3 *up) {
     Vec3 friction_force;
     Vec3 c;
 
-    if ((e->flags & PHYS_LAND) != 0) {
-        len = mathutil_sqrt(vec3_len_sq(&e->force));
-        if ((e->flags & PHYS_STAY) == 0 || 0.0f != len) {
-            dot = mathutil_vec_cos_between(&e->force, up);
+    if ((obj->flags & PHYS_LAND) != 0) {
+        len = mathutil_sqrt(vec3_len_sq(&obj->force));
+        if ((obj->flags & PHYS_STAY) == 0 || 0.0f != len) {
+            dot = mathutil_vec_cos_between(&obj->force, up);
             if (!(dot > 0.0f)) {
-                k = -(((e->flags & PHYS_STAY) != 0) ? e->static_friction : e->kinetic_friction);
+                k = -(((obj->flags & PHYS_STAY) != 0) ? obj->static_friction : obj->kinetic_friction);
                 friction = dot * (k * len);
                 side = mathutil_sqrt(1.0f - dot * dot);
-                phys_deflect(&e->force, up, &c, len, side);
-                mem_util_copy(&e->force, &c, 12);
-                if ((e->flags & PHYS_STAY) != 0) {
-                    mathutil_vec_set_len(-friction, &e->force, &friction_force);
+                phys_deflect(&obj->force, up, &c, len, side);
+                mem_util_copy(&obj->force, &c, 12);
+                if ((obj->flags & PHYS_STAY) != 0) {
+                    mathutil_vec_set_len(-friction, &obj->force, &friction_force);
                 } else {
-                    mathutil_vec_set_len(-friction, &e->vel, &friction_force);
+                    mathutil_vec_set_len(-friction, &obj->vel, &friction_force);
                 }
-                psvec_add(&friction_force, &e->force, &e->force);
+                psvec_add(&friction_force, &obj->force, &obj->force);
             }
         }
     }
 }
 
-static void phys_advance(PhysObj *e) {
-    if ((e->flags & PHYS_STOP) == 0) {
-        psvec_scale(&e->force, 1.0f / e->mass, &e->accel);
-        psvec_add(&e->vel, &e->accel, &e->vel);
+static void phys_advance(PhysObj *obj) {
+    if ((obj->flags & PHYS_STOP) == 0) {
+        psvec_scale(&obj->force, 1.0f / obj->mass, &obj->accel);
+        psvec_add(&obj->vel, &obj->accel, &obj->vel);
     }
 }
 
@@ -1316,7 +1316,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     f32 t;
     f32 sc;
     f32 scale;
-    ColiState *p;
+    ColiState *coli_state;
     s32 ret;
     s16 r;
     u32 now;
@@ -1334,7 +1334,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     psvec_scale(&ofs, -sc, &ofs);
     psvec_add(&cur, &ofs, &cur);
     psvec_add(&prev, &ofs, &prev);
-    p = coli_get_state();
+    coli_state = coli_get_state();
     obj->sects[0] = coli_find_nearest_sect(&cur, &info);
     obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
     switch (obj->shape) {
@@ -1366,7 +1366,7 @@ s32 phys_collide_stage(PhysObj *obj) {
         if (obj->sects[0] >= 0 &&
             coli_sweep_course(&cur, &prev, &t, &hit_normal, 5, &obj->sects[0],
                        stcoli_data->segments[obj->sects[0]].checkpoint_count, 0, 0, 0) != 0) {
-            if ((((struct { u8 pad_0[0x118]; u32 hit3_flags; } *)p)->hit3_flags & 4) != 0) {
+            if ((((struct { u8 pad_0[0x118]; u32 hit3_flags; } *)coli_state)->hit3_flags & 4) != 0) {
                 phys_bounce_obj(obj, &hit_normal, 0.05f * obj->restitution);
             }
             ret = 1;
@@ -2939,7 +2939,7 @@ void phys_set_obj_air_drag(PhysObj *base, f32 value) {
     base->air_drag = value;
 }
 
-void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
+void phys_test_draw_floor_grid(s16 columns, s16 rows, f32 w, f32 h) {
     GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     Vec3 line_start;
     Vec3 line_end;
@@ -2951,12 +2951,12 @@ void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
     f32 cur;
 
     avline_set_line_width(6);
-    stepx = w / a;
-    stepz = h / b;
+    stepx = w / columns;
+    stepz = h / rows;
     xpos = 0.5f * -w;
     zpos = 0.5f * -h;
     cur = xpos;
-    for (i = 0; i < a + 1; i++) {
+    for (i = 0; i < columns + 1; i++) {
         mem_util_set(&line_start, 0, 0xC);
         mem_util_set(&line_end, 0, 0xC);
         line_end.x = cur;
@@ -2966,7 +2966,7 @@ void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h) {
         avline_draw_seg_color(&line_start, &line_end, &color);
         cur += stepx;
     }
-    for (i = 0; i < b + 1; i++) {
+    for (i = 0; i < rows + 1; i++) {
         mem_util_set(&line_start, 0, 0xC);
         mem_util_set(&line_end, 0, 0xC);
         line_end.z = zpos;
@@ -3162,7 +3162,7 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-void phys_test_edit_params(PhysObj *p, s16 count) {
+void phys_test_edit_params(PhysObj *obj, s16 count) {
     f32 f;
     s32 v;
     s32 t;
@@ -3202,23 +3202,23 @@ void phys_test_edit_params(PhysObj *p, s16 count) {
     for (i = 0; i < count;) {
         switch (phys_test_param_cursor) {
         case 0:
-            p->restitution += f;
+            obj->restitution += f;
             break;
         case 1:
-            p->mass += f;
+            obj->mass += f;
             break;
         case 2:
-            p->static_friction += f;
+            obj->static_friction += f;
             break;
         case 3:
-            p->kinetic_friction += f;
+            obj->kinetic_friction += f;
             break;
         case 4:
-            p->air_drag += f / 60.0f;
+            obj->air_drag += f / 60.0f;
             break;
         }
         i++;
-        p++;
+        obj++;
     }
 }
 
@@ -3564,7 +3564,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     BgForMatrixAngles angles;
     CourseObject *entry;
     AvModel *model;
-    PhysObj *p;
+    PhysObj *obj;
     s16 j;
     s16 sect;
     s16 i;
@@ -3620,12 +3620,12 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             visible = 0;
             near = 0;
             middle = 0;
-            p = phys_get_obj(i, k);
-            mathutil_mtxA_from_mtxB_mult_right(p->mtx);
-            if (test_scaled_sphere_in_frustum(&p->model->center, p->model->radius,
-                                              MAX(MAX(p->scale.x, p->scale.y), p->scale.z)))
+            obj = phys_get_obj(i, k);
+            mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
+            if (test_scaled_sphere_in_frustum(&obj->model->center, obj->model->radius,
+                                              MAX(MAX(obj->scale.x, obj->scale.y), obj->scale.z)))
                 visible = 1;
-            difference = p->sects[0] - car->progress->sects[0];
+            difference = obj->sects[0] - car->progress->sects[0];
             distance = difference < 0 ? -difference : difference;
             if (distance < 2)
                 near = 1;
@@ -3633,7 +3633,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
                 middle = 1;
             else
                 continue;
-            if (!(p->flags & 0x2000000000ULL))
+            if (!(obj->flags & 0x2000000000ULL))
                 continue;
             if (visible != 1 && near != 1)
                 continue;
@@ -3643,10 +3643,10 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             else if (middle == 1)
                 edges = 6;
             base = (Vec3){0.0f, 0.0f, 1.0f};
-            size = p->scale.x * p->radius;
+            size = obj->scale.x * obj->radius;
             depth = 2.0f * size;
             camera_get_view_pos(car->camera_slot, &delta);
-            psvec_sub(&p->pos, &delta, &delta);
+            psvec_sub(&obj->pos, &delta, &delta);
             delta.y = 0.0f;
             mathutil_mtxA_rotate_x(0x4000);
             f = vec3_len_sq(&delta);
@@ -3673,7 +3673,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
                 factor2 = -2.0f * size;
                 psvec_scale(&facing, factor2, &facing);
             }
-            mathutil_mtxA_from_translate(&p->pos);
+            mathutil_mtxA_from_translate(&obj->pos);
             mathutil_mtxA_translate(&facing);
             mathutil_mtxA_rotate_z(angles.angle_z);
             mathutil_mtxA_rotate_y(angles.angle_y);
@@ -3682,21 +3682,21 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             mathutil_mtxA_to_mtx(matrix.m);
             mathutil_mtxA_from_mtxB_mult_right(matrix.m);
             gxutil_load_pos_nrm_mtxA();
-            if (p->id == 4 && phys_objs_overlap_xz(p, &phys_rock_objs[3]))
+            if (obj->id == 4 && phys_objs_overlap_xz(obj, &phys_rock_objs[3]))
                 continue;
-            if (p->id == 15 && phys_objs_overlap_xz(p, &phys_rock_objs[16]))
+            if (obj->id == 15 && phys_objs_overlap_xz(obj, &phys_rock_objs[16]))
                 continue;
-            if (p->id == 22 && phys_objs_overlap_xz(p, &phys_rock_objs[23]))
+            if (obj->id == 22 && phys_objs_overlap_xz(obj, &phys_rock_objs[23]))
                 continue;
-            if (p->id == 63 && phys_objs_overlap_xz(p, &phys_rock_objs[72]))
+            if (obj->id == 63 && phys_objs_overlap_xz(obj, &phys_rock_objs[72]))
                 continue;
-            if (p->id == 69 && phys_objs_overlap_xz(p, &phys_rock_objs[72]))
+            if (obj->id == 69 && phys_objs_overlap_xz(obj, &phys_rock_objs[72]))
                 continue;
-            if (p->id == 103 && phys_objs_overlap_xz(p, &phys_rock_objs[117]))
+            if (obj->id == 103 && phys_objs_overlap_xz(obj, &phys_rock_objs[117]))
                 continue;
-            if (p->id == 104 && phys_objs_overlap_xz(p, &phys_rock_objs[118]))
+            if (obj->id == 104 && phys_objs_overlap_xz(obj, &phys_rock_objs[118]))
                 continue;
-            if (p->id == 115 && phys_objs_overlap_xz(p, &phys_rock_objs[116]))
+            if (obj->id == 115 && phys_objs_overlap_xz(obj, &phys_rock_objs[116]))
                 continue;
             gx_cache_set_z_mode(1, 1, 0);
             gx_cache_set_blend_mode(2, 1, 0, 10);

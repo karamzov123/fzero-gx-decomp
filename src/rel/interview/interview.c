@@ -95084,11 +95084,11 @@ void interview_calc_camera(InterviewCamera *state) {
     camera->roll = state->roll;
     camera->pers = state->fov;
     if ((interview_flags & 1) && interview_state < 5 && state->move >= 2) {
-        Rob *p = interview_robs[1];
+        Rob *rob = interview_robs[1];
 
-        camera->pos.x = p->pos.x;
-        camera->pos.z = p->pos.z - 1.0f;
-        camera->at.x = p->pos.x;
+        camera->pos.x = rob->pos.x;
+        camera->pos.z = rob->pos.z - 1.0f;
+        camera->at.x = rob->pos.x;
     }
 }
 

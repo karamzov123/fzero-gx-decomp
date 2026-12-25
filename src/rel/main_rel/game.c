@@ -189,7 +189,7 @@ extern void sound_scene_end(void);
 extern void sound_stop_race_sounds(void);
 extern void sound_enable_car_sounds(void);
 extern void sound_reset_race(void);
-extern void sound_bgm_play(ADXTHandle *h, u8 track);
+extern void sound_bgm_play(ADXTHandle *adxt, u8 track);
 extern void sound_play_course_bgm(u8);
 extern void sound_prepare_final_lap_bgm(u8);
 extern void sound_se_play_always(u32 sound_id);
@@ -279,7 +279,7 @@ void game_update_retired_racer(CarBody *racer, s32 port);
 int game_check_racer_retired(CarBody* obj);
 void game_record_racer_lap(CarBody *racer, u32 port);
 void game_update_racer(CarBody *racer);
-void game_control_racer(CarBody *r);
+void game_control_racer(CarBody *body);
 s32 game_check_race_end(RaceState *race);
 void game_update_pause_menu(void);
 void start_countdown(void *context);
@@ -974,7 +974,7 @@ static inline void game_add_ax_course_prizes(void) {
 }
 
 void game_award_gp_prizes(void) {
-    TicketMessage *p;
+    TicketMessage *message;
     s32 i;
     s32 count;
     s32 found;
@@ -1003,18 +1003,18 @@ void game_award_gp_prizes(void) {
         n = 1;
     }
     row = ranking_gp_prize_parts[class_id];
-    p = &game_prize_message;
+    message = &game_prize_message;
     for (i = 0; i < 1; i++) {
         for (count = n; count > 0; count--) {
             id = row[cup_index + i][count - 1];
             if (id == 0xFFFE) {
-                found = game_add_special_parts(p);
+                found = game_add_special_parts(message);
                 if (found) {
                     break;
                 }
             } else if (id != 0xFFFF) {
                 if (!game_progress_is_car_owned_or_in_shop(id)) {
-                    u8 k = p->car_count++;
+                    u8 k = message->car_count++;
                     found = 1;
                     game_prize_message.cars[k] = id;
                     break;
@@ -1026,7 +1026,7 @@ void game_award_gp_prizes(void) {
         }
     }
     if (!found) {
-        game_add_prize_parts(p, rank, class_id, cup_index);
+        game_add_prize_parts(message, rank, class_id, cup_index);
     }
     if (rank == 0) {
         i = 0;
@@ -1448,7 +1448,7 @@ void ticket_control(TicketMessage *obj) {
 static void game_save_vs_result(void)
 {
     s32 k;
-    GamePlayer *p;
+    GamePlayer *player;
     s32 idx;
 
     if (game_race_state.flags & 0x00400000) {
@@ -1456,13 +1456,13 @@ static void game_save_vs_result(void)
     }
     game_calc_standings();
     for (k = 0; k < game_race_state.player_count; k++) {
-        p = &game_race_state.players[k];
+        player = &game_race_state.players[k];
         if (game_submode <= SMD_GAME_RACE) {
-            idx = p->prev_rank;
+            idx = player->prev_rank;
         } else {
-            idx = p->rank;
+            idx = player->rank;
         }
-        game_race_result.entries[idx].type = p->stock_car;
+        game_race_result.entries[idx].type = player->stock_car;
         game_race_result.entries[idx].color = game_racer_colors[k];
         game_race_result.order[idx] = k;
     }
@@ -1479,7 +1479,7 @@ void game_save_race_result(s32 finished)
     MachineRecord *buf;
     s32 j;
     RaceResultEntry *e;
-    GamePlayer *p;
+    GamePlayer *player;
 
     if (game_race_state.flags & 0x00400000) {
         return;
@@ -1488,10 +1488,10 @@ void game_save_race_result(s32 finished)
     buf = game_machine_records;
     game_race_result.player_count = 0;
     for (j = i = 0; j < 30 && i < game_race_state.racer_count; j++, i++) {
-        p = &game_race_state.players[i];
-        e = &game_race_result.entries[p->rank];
-        e->type = p->stock_car;
-        e->car = p->car;
+        player = &game_race_state.players[i];
+        e = &game_race_result.entries[player->rank];
+        e->type = player->stock_car;
+        e->car = player->car;
         e->color = game_racer_colors[i];
         if (game_racer_entrants[i] != 0) {
             e->machine = &buf[i];
@@ -1499,14 +1499,14 @@ void game_save_race_result(s32 finished)
             e->machine = NULL;
         }
     }
-    p = &game_race_state.players[car_get_own_player_index()];
-    p->total_destroy_count = 0;
-    p->total_destroy_count += p->race_destroy_counts[0];
-    p->total_destroy_count += p->race_destroy_counts[1];
-    p->total_destroy_count += p->race_destroy_counts[2];
-    p->total_destroy_count += p->race_destroy_counts[3];
-    p->total_destroy_count += p->race_destroy_counts[4];
-    mem_util_copy(&game_race_result.player, p, sizeof(GamePlayer));
+    player = &game_race_state.players[car_get_own_player_index()];
+    player->total_destroy_count = 0;
+    player->total_destroy_count += player->race_destroy_counts[0];
+    player->total_destroy_count += player->race_destroy_counts[1];
+    player->total_destroy_count += player->race_destroy_counts[2];
+    player->total_destroy_count += player->race_destroy_counts[3];
+    player->total_destroy_count += player->race_destroy_counts[4];
+    mem_util_copy(&game_race_result.player, player, sizeof(GamePlayer));
     game_race_result.flags = 0;
     if (finished != 0) {
         game_race_result.next_game_mode = game_race_state.next_game_mode;
@@ -1869,32 +1869,32 @@ void game_calc_pilot_points(GamePlayer *player, CarBody *racer) {
 void game_record_racer_result(CarBody *racer) {
     RaceState *st = &game_race_state;
     CarProgress *info = racer->progress;
-    GamePlayer *e = &st->players[racer->index];
+    GamePlayer *player = &st->players[racer->index];
     s32 i;
     s32 mult;
 
     u8 k = st->race_index;
 
-    if (e->race_places[k] != 0xFE && e->race_places[k] != 0xFF) {
+    if (player->race_places[k] != 0xFE && player->race_places[k] != 0xFF) {
         return;
     }
-    e->race_times[k] = (info->total_time.min << 20) | (info->total_time.sec << 12) | info->total_time.ms;
-    e->best_lap_times[st->race_index] = (info->best_lap_time.min << 20) | (info->best_lap_time.sec << 12) | info->best_lap_time.ms;
+    player->race_times[k] = (info->total_time.min << 20) | (info->total_time.sec << 12) | info->total_time.ms;
+    player->best_lap_times[st->race_index] = (info->best_lap_time.min << 20) | (info->best_lap_time.sec << 12) | info->best_lap_time.ms;
     if (racer->max_speed > 9999.0f) {
-        e->max_speeds[st->race_index] = 9999;
+        player->max_speeds[st->race_index] = 9999;
     } else {
-        e->max_speeds[st->race_index] = racer->max_speed;
+        player->max_speeds[st->race_index] = racer->max_speed;
     }
     if (racer->destroy_count > 30) {
-        e->race_destroy_counts[st->race_index] = 30;
+        player->race_destroy_counts[st->race_index] = 30;
     } else {
-        e->race_destroy_counts[st->race_index] = racer->destroy_count;
+        player->race_destroy_counts[st->race_index] = racer->destroy_count;
     }
     if (!(racer->flags & 0x10000)) {
-        e->race_places[st->race_index] = 0xFE;
+        player->race_places[st->race_index] = 0xFE;
         if (game_race_state.mode != 0) {
-            e->race_points[st->race_index] = 0;
-            e->race_scores[st->race_index] = 0;
+            player->race_points[st->race_index] = 0;
+            player->race_scores[st->race_index] = 0;
         }
     } else {
         s16 id = racer->index;
@@ -1904,26 +1904,26 @@ void game_record_racer_result(CarBody *racer) {
                 break;
             }
         }
-        e->race_places[st->race_index] = i;
-        e->race_scores[st->race_index] = 0;
+        player->race_places[st->race_index] = i;
+        player->race_scores[st->race_index] = 0;
         if (game_race_state.mode != 0) {
             if (i < 30) {
-                e->race_points[st->race_index] = game_race_points_by_place[i];
+                player->race_points[st->race_index] = game_race_points_by_place[i];
             } else {
-                e->race_points[st->race_index] = 0;
+                player->race_points[st->race_index] = 0;
             }
         }
-        e->total_points += e->race_points[st->race_index];
-        mult = 4 - e->race_places[st->race_index];
+        player->total_points += player->race_points[st->race_index];
+        mult = 4 - player->race_places[st->race_index];
         if (mult < 1) {
             mult = 1;
         } else if (mult == 4) {
             mult++;
         }
-        e->race_scores[st->race_index] = mult * (racer->points + e->race_points[st->race_index] * 2);
-        e->total_score += e->race_scores[st->race_index];
+        player->race_scores[st->race_index] = mult * (racer->points + player->race_points[st->race_index] * 2);
+        player->total_score += player->race_scores[st->race_index];
     }
-    game_calc_pilot_points(e, racer);
+    game_calc_pilot_points(player, racer);
 }
 /* fzgx:end game_record_racer_result */
 
@@ -1946,12 +1946,12 @@ static void game_start_gameover_event(void) {
 
 static void game_restore_race_places(void) {
     s32 i;
-    GamePlayer *p;
+    GamePlayer *player;
 
     for (i = 0; i < game_race_state.racer_count; i++) {
-        p = &game_race_state.players[i];
-        p->race_places[game_race_state.race_index] = game_saved_race_places[i];
-        p->race_destroy_counts[game_race_state.race_index] = game_saved_destroy_counts[i];
+        player = &game_race_state.players[i];
+        player->race_places[game_race_state.race_index] = game_saved_race_places[i];
+        player->race_destroy_counts[game_race_state.race_index] = game_saved_destroy_counts[i];
     }
 }
 
@@ -2948,7 +2948,7 @@ void game_init_cars(void)
 {
     s8 port_cars[4];
     u32 bits[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
-    CarLoadEntry *e;
+    CarLoadEntry *entry;
     CarBody *res;
     MachineEntrant *sub;
     MachineRecord *record;
@@ -2961,12 +2961,12 @@ void game_init_cars(void)
 
     car_get_port_cars(port_cars);
     for (i = 0; i < game_race_state.racer_count; i++) {
-        e = &game_car_entries[i];
-        car_init_load_entry(game_racer_cars[i], e);
-        e->index = i;
-        e->color_mask = game_racer_colors[i];
-        e->flags = game_racer_car_flags[i];
-        e->lod_mask = car_get_load_lod_mask(1);
+        entry = &game_car_entries[i];
+        car_init_load_entry(game_racer_cars[i], entry);
+        entry->index = i;
+        entry->color_mask = game_racer_colors[i];
+        entry->flags = game_racer_car_flags[i];
+        entry->lod_mask = car_get_load_lod_mask(1);
         port = -1;
         for (k = 0; k < 4; k++) {
             if (port_cars[k] == i) {
@@ -2976,35 +2976,35 @@ void game_init_cars(void)
         }
         if (i < game_race_state.player_count) {
             if (game_race_state.player_count > 1) {
-                e->lod_mask = car_get_load_lod_mask(2);
-                switch (e->color_mask) {
+                entry->lod_mask = car_get_load_lod_mask(2);
+                switch (entry->color_mask) {
                 case 1:
-                    e->color_mask = 0x10;
+                    entry->color_mask = 0x10;
                     break;
                 case 2:
-                    e->color_mask = 0x20;
+                    entry->color_mask = 0x20;
                     break;
                 case 4:
-                    e->color_mask = 0x40;
+                    entry->color_mask = 0x40;
                     break;
                 case 8:
-                    e->color_mask = 0x80;
+                    entry->color_mask = 0x80;
                     break;
                 }
             } else {
-                e->lod_mask = car_get_load_lod_mask(0);
-                e->flags |= bits[i];
+                entry->lod_mask = car_get_load_lod_mask(0);
+                entry->flags |= bits[i];
             }
             if (port != -1) {
                 record = game_get_machine_records_ptr() + port;
-                parts_copy_from_record(e, record);
+                parts_copy_from_record(entry, record);
             }
         }
         if (game_race_state.player_count == 0) {
             if (i < game_demo_player_car_count || i == 0) {
-                e->lod_mask = car_get_load_lod_mask(0);
-                e->flags |= 0x80000000;
-                e->color_mask = 1;
+                entry->lod_mask = car_get_load_lod_mask(0);
+                entry->flags |= 0x80000000;
+                entry->color_mask = 1;
             }
         }
     }
@@ -3414,8 +3414,8 @@ void game_record_racer_lap(CarBody *racer, u32 port) {
             game_result_show_boost(camera_slot, game_main_event_manager);
         }
         if (lap == (game_race_state.lap_count - 1) && game_race_state.mode != 3) {
-            TaskManager *a = game_main_event_manager;
-            game_result_show_final_lap(racer->camera_slot, a);
+            TaskManager *manager = game_main_event_manager;
+            game_result_show_final_lap(racer->camera_slot, manager);
         }
         hud_set_best_lap_time((u8)racer->camera_slot,
                    (((progress->best_lap_time.min << 20) | (progress->best_lap_time.sec << 12)) | progress->best_lap_time.ms));
@@ -3693,7 +3693,7 @@ static inline f32 game_get_race_distance(CarProgress *t) {
  return t->lap_distance+distance;
 }
 
-static void apply_handicap(MachineParameterRecord *in, CarBody *r, f32 diff) {
+static void apply_handicap(MachineParameterRecord *in, CarBody *body, f32 diff) {
     if (diff > 3000.0f)
         diff = 3000.0f;
     diff *= 0.00033333333f;
@@ -3702,129 +3702,129 @@ static void apply_handicap(MachineParameterRecord *in, CarBody *r, f32 diff) {
     in->grip_limit += 0.3f * (in->grip_limit * diff);
     in->damage_scale -= 0.7f * (in->damage_scale * diff);
     in->boost_power += 0.2f * (in->boost_power * diff);
-    r->boost_drain_scale = 1.0f - (0.2f * diff);
+    body->boost_drain_scale = 1.0f - (0.2f * diff);
 }
 
-void game_control_racer(CarBody *r) {
+void game_control_racer(CarBody *body) {
     MachineParameterRecord in;
     s32 freeze = 0;
     s16 kind, port;
     s16 i;
-    if (!(game_race_state.flags & 0x10) && r->progress->lap < 1)
-        r->flags &= ~0x40;
+    if (!(game_race_state.flags & 0x10) && body->progress->lap < 1)
+        body->flags &= ~0x40;
     if (game_race_state.control_racer)
-        game_race_state.control_racer(&game_race_state, r);
+        game_race_state.control_racer(&game_race_state, body);
     if (game_race_state.time_limit_frames)
-        r->flags &= ~0x10000000;
+        body->flags &= ~0x10000000;
     if (game_race_state.mode == 2) {
-        if (!(r->flags & 0x10000) && (r->energy > 100.0f || r->energy > game_energy_at_update))
-            r->flags2 |= 0x40;
-        game_energy_at_control = r->energy;
+        if (!(body->flags & 0x10000) && (body->energy > 100.0f || body->energy > game_energy_at_update))
+            body->flags2 |= 0x40;
+        game_energy_at_control = body->energy;
     }
-    if ((game_race_state.flags & 0x40000) && !game_race_state.time_limit_frames && !(r->flags & 0x200)) {
-        if (r->speed < 1.0f)
-            r->steer = 0.0f;
-        r->pitch = 0.0f;
-        r->brake = 0.5f;
-        r->slide = 0.0f;
-        r->accel = 0.0f;
-        r->flags &= 0xfff7dfff;
-        r->flags &= 0xfffdfff7;
-        r->flags |= 0x10000000;
-    } else if ((game_race_state.flags & 0x80) && !(r->flags & 0x200)) {
-        if (r->speed < 1.0f)
-            r->steer = 0.0f;
-        r->pitch = 0.0f;
-        r->brake = 1.0f;
-        r->slide = 0.0f;
-        r->accel = 0.0f;
-        r->flags &= 0xfff7dfff;
-        r->flags &= 0xfffdfff7;
+    if ((game_race_state.flags & 0x40000) && !game_race_state.time_limit_frames && !(body->flags & 0x200)) {
+        if (body->speed < 1.0f)
+            body->steer = 0.0f;
+        body->pitch = 0.0f;
+        body->brake = 0.5f;
+        body->slide = 0.0f;
+        body->accel = 0.0f;
+        body->flags &= 0xfff7dfff;
+        body->flags &= 0xfffdfff7;
+        body->flags |= 0x10000000;
+    } else if ((game_race_state.flags & 0x80) && !(body->flags & 0x200)) {
+        if (body->speed < 1.0f)
+            body->steer = 0.0f;
+        body->pitch = 0.0f;
+        body->brake = 1.0f;
+        body->slide = 0.0f;
+        body->accel = 0.0f;
+        body->flags &= 0xfff7dfff;
+        body->flags &= 0xfffdfff7;
     } else if (game_submode <= SMD_GAME_RACE_START) {
-        r->steer = 0.0f;
-        r->pitch = 0.0f;
-        r->slide = 0.0f;
+        body->steer = 0.0f;
+        body->pitch = 0.0f;
+        body->slide = 0.0f;
         if (game_race_state.flags & 0x100) {
             freeze = 1;
-            if (!(r->flags & 0x20000000))
-                r->accel = 0.6f;
-            r->brake = 0.0f;
-            r->flags &= 0xfff7dfbf;
-            r->flags &= 0xfffdfff7;
+            if (!(body->flags & 0x20000000))
+                body->accel = 0.6f;
+            body->brake = 0.0f;
+            body->flags &= 0xfff7dfbf;
+            body->flags &= 0xfffdfff7;
         }
     } else if (game_race_state.flags & 0x80000) {
-        r->steer = 0.0f;
-        r->pitch = 0.0f;
-        r->brake = 0.3f;
-        r->slide = 0.0f;
-        r->accel = 0.0f;
-        r->flags &= 0xfff7dfff;
-        r->flags &= 0xfffdfff7;
+        body->steer = 0.0f;
+        body->pitch = 0.0f;
+        body->brake = 0.3f;
+        body->slide = 0.0f;
+        body->accel = 0.0f;
+        body->flags &= 0xfff7dfff;
+        body->flags &= 0xfffdfff7;
     }
 #if VERSION != VERSION_JPN
-    if (game_race_state.mode == 2 && !(r->flags & 0x10000) && (r->flags2 & 0x40))
+    if (game_race_state.mode == 2 && !(body->flags & 0x10000) && (body->flags2 & 0x40))
         game_race_state.mode = 6;
 #endif
-    if (r->port != -1 && game_countdown_started && !r->controller_kind) {
+    if (body->port != -1 && game_countdown_started && !body->controller_kind) {
         if (game_race_state.flags & 0x800000) {
             if (!replay_is_playing()) {
-                r->controller_kind = pad_get_controller_kind(r->port);
-                replay_state.controller_kinds[r->index] = r->controller_kind;
-                replay_state.wheel_steering[r->index] = pad_wheel_steering_settings[r->index];
-                pad_wheel_steering_on[r->index] = pad_wheel_steering_settings[r->index];
+                body->controller_kind = pad_get_controller_kind(body->port);
+                replay_state.controller_kinds[body->index] = body->controller_kind;
+                replay_state.wheel_steering[body->index] = pad_wheel_steering_settings[body->index];
+                pad_wheel_steering_on[body->index] = pad_wheel_steering_settings[body->index];
             } else {
-                r->controller_kind = replay_state.controller_kinds[r->index];
-                pad_wheel_steering_on[r->index] = replay_state.wheel_steering[r->index];
+                body->controller_kind = replay_state.controller_kinds[body->index];
+                pad_wheel_steering_on[body->index] = replay_state.wheel_steering[body->index];
             }
         } else {
-            pad_wheel_steering_on[r->index] = pad_wheel_steering_settings[r->index];
-            r->controller_kind = pad_get_controller_kind(r->port);
+            pad_wheel_steering_on[body->index] = pad_wheel_steering_settings[body->index];
+            body->controller_kind = pad_get_controller_kind(body->port);
         }
-    } else if (!(game_race_state.flags & 0x800) && game_countdown_started && r->port != -1) {
-        s8 controller_kind = pad_get_controller_kind(r->port);
-        if (controller_kind && r->controller_kind != controller_kind) {
+    } else if (!(game_race_state.flags & 0x800) && game_countdown_started && body->port != -1) {
+        s8 controller_kind = pad_get_controller_kind(body->port);
+        if (controller_kind && body->controller_kind != controller_kind) {
             game_record_settings_changed = 1;
-            r->controller_kind = controller_kind;
+            body->controller_kind = controller_kind;
         }
     }
-    port = r->port;
-    kind = r->kind;
+    port = body->port;
+    kind = body->kind;
     if (port == -1) {
         for (i = 0; i < 4; i++) {
-            if (r->index == car_get_port_cpu_car_index(i)) {
+            if (body->index == car_get_port_cpu_car_index(i)) {
                 port = i;
                 break;
             }
         }
     }
     car_get_machine_parameters(port, kind, &in);
-    if (freeze && !(r->flags & 0x4000000)) {
-        r->accel_power = in.accel_power;
-        r->top_speed_factor = in.top_speed_factor;
+    if (freeze && !(body->flags & 0x4000000)) {
+        body->accel_power = in.accel_power;
+        body->top_speed_factor = in.top_speed_factor;
     } else {
-        MachineEntrant *p = game_racer_entrants[r->index];
-        if (p) {
-            f32 v = p->balance;
+        MachineEntrant *entrant = game_racer_entrants[body->index];
+        if (entrant) {
+            f32 v = entrant->balance;
             v *= 0.01f;
             car_phys_apply_balance(&in, v);
         } else {
-            f32 v = game_racer_balances[r->index];
+            f32 v = game_racer_balances[body->index];
             v *= 0.01f;
             car_phys_apply_balance(&in, v);
         }
     }
     if (game_race_state.flags & 0x20000) {
-        CarProgress *t = game_race_state.records[0];
-        if (!(r->flags & 0x4000200)) {
-            apply_handicap(&in, r, game_get_race_distance(t) - game_get_race_distance(r->progress));
+        CarProgress *progress = game_race_state.records[0];
+        if (!(body->flags & 0x4000200)) {
+            apply_handicap(&in, body, game_get_race_distance(progress) - game_get_race_distance(body->progress));
         }
     }
-    if (!(r->flags & 0x4000000) && !freeze)
-        car_phys_set_params(r, &in);
+    if (!(body->flags & 0x4000000) && !freeze)
+        car_phys_set_params(body, &in);
     if (game_race_state.flags & 0x8000)
-        r->flags |= 1;
-    if (game_car_goal_flags[r->index] && game_submode == SMD_GAME_RACE_RESULT)
-        r->flags |= 1;
+        body->flags |= 1;
+    if (game_car_goal_flags[body->index] && game_submode == SMD_GAME_RACE_RESULT)
+        body->flags |= 1;
 }
 /* fzgx:end game_control_racer */
 
@@ -7144,7 +7144,7 @@ void game_calc_standings(void)
     s32 cnt;
     s32 score;
     s32 other;
-    GamePlayer *p;
+    GamePlayer *player;
 
     for (j = 0; j < lim; i++, j++) {
         if (!game_race_state.mode) {
@@ -7154,13 +7154,13 @@ void game_calc_standings(void)
         }
         id = game_race_state.rank_order[i];
         cnt = 0;
-        p = &game_race_state.players[id];
+        player = &game_race_state.players[id];
         if (!game_race_state.mode) {
             score = game_race_state.vs_points[id];
-            p->total_points = score;
-            p->win_count = game_race_state.vs_win_counts[id];
+            player->total_points = score;
+            player->win_count = game_race_state.vs_win_counts[id];
         } else {
-            score = p->total_points;
+            score = player->total_points;
         }
         mode = game_race_state.mode;
         for (k = 0; k < game_race_state.racer_count; k++) {
@@ -7183,9 +7183,9 @@ void game_calc_standings(void)
             }
         }
         game_race_state.standings[cnt] = id;
-        p->rank = cnt;
+        player->rank = cnt;
         if (!game_race_state.race_index && game_race_state.mode) {
-            p->prev_rank = cnt;
+            player->prev_rank = cnt;
         }
     }
 }
@@ -7416,9 +7416,9 @@ void game_reset_arrow_timers(void) {
 
 void yajirushi_disp(void *context) {
     s16 e;
-    CarBody *a;
+    CarBody *body;
     u32 id;
-    CarProgress *b;
+    CarProgress *progress;
     s32 cnt;
     u16 arrow_timer;
     s32 d;
@@ -7430,14 +7430,14 @@ void yajirushi_disp(void *context) {
         id = camera_get_current_view();
         e = camera_get_game_view_car((u8)id);
         if (e != -1) {
-            a = car_get_body(e);
-            if (a != 0 && (a->flags & 0x800) == 0) {
-                b = car_get_progress(e);
-                if (b != 0) {
-                    mathutil_mtxA_from_mtx(a->body_mtx);
+            body = car_get_body(e);
+            if (body != 0 && (body->flags & 0x800) == 0) {
+                progress = car_get_progress(e);
+                if (progress != 0) {
+                    mathutil_mtxA_from_mtx(body->body_mtx);
                     mathutil_mtxA_z_axis_scaled(&vec, -1.0f);
-                    if (a->restart_timer == 0 &&
-                        mathutil_vec_cos_between_unchecked(&vec, &b->road.forward) < 0.5) {
+                    if (body->restart_timer == 0 &&
+                        mathutil_vec_cos_between_unchecked(&vec, &progress->road.forward) < 0.5) {
                         if (game_arrow_timers[id] < 110) {
                             game_arrow_timers[id] += 1;
                         }
@@ -7455,8 +7455,8 @@ void yajirushi_disp(void *context) {
                         }
                     }
                     if (cnt != 0) {
-                        psvec_scale(&b->road.forward, 1000000.0f, &vec.x);
-                        psvec_add(&a->pos, &vec.x, &vec.x);
+                        psvec_scale(&progress->road.forward, 1000000.0f, &vec.x);
+                        psvec_add(&body->pos, &vec.x, &vec.x);
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&vec, &vec);
                         mathutil_vec_to_pitch_yaw(&vec, &xa, &ya);

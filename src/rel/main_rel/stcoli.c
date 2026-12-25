@@ -95,13 +95,13 @@ void stcoli_bind_groups(AvModelArchive ***model_sets) {
     s32 i;
     AvModel *found;
     CourseModelSet *g;
-    CourseModelLod *e;
+    CourseModelLod *lod;
     s32 j;
     g = stcoli_data->model_sets;
     for (i = 0; i < stcoli_data->model_set_count; i++, g++) {
-        e = g->lods;
-        for (j = 0; j < g->count; j++, e++) {
-            e->model = found = stcoli_find_model(e, model_sets);
+        lod = g->lods;
+        for (j = 0; j < g->count; j++, lod++) {
+            lod->model = found = stcoli_find_model(lod, model_sets);
             if (found != 0 && found->opaqueCount == 1 && found->translucentCount == 0) {
                 bits = (AvTexture *)(found + 1);
                 material = (AvMaterial *)((u8 *)found + found->materialOffset);
@@ -109,9 +109,9 @@ void stcoli_bind_groups(AvModelArchive ***model_sets) {
                 idx = material->textures;
                 for (; n > 0; n--) {
                     if (bits[*idx].flags & 1) {
-                        e->flags |= 0x10;
+                        lod->flags |= 0x10;
                     } else {
-                        e->flags |= 8;
+                        lod->flags |= 8;
                     }
                     idx++;
                 }

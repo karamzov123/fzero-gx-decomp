@@ -44,7 +44,7 @@ typedef struct ShadowQuad {
 #include "mathutil_data.h"
 
 extern void gxutil_set_projectionv(void *);
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 void shadowmap_draw_quad(OrdTblNode *node);
 
 static const GXColor shadowmap_amb_color = {0, 0, 0, 0};

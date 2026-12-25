@@ -44,7 +44,7 @@ u32 cmd_code_update(void) {
     s32 i;
     u16 pos;
     u16 *row;
-    CmdCodePad *e;
+    CmdCodePad *pad;
 
     if (cmd_code_hold_timer != 0) {
         cmd_code_hold_timer--;
@@ -52,16 +52,16 @@ u32 cmd_code_update(void) {
     }
     cmd_code_poll_pads();
     for (i = 1; i < 16; i++) {
-        e = &cmd_code_combined[i];
+        pad = &cmd_code_combined[i];
         row = cmd_code_history[i - 1];
         pos = cmd_code_history_pos[i];
-        cmd_code_combine_mask(i, e);
+        cmd_code_combine_mask(i, pad);
         if (row[pos] == 0) {
-            row[pos] = e->buttons;
-        } else if (e->buttons != row[pos]) {
+            row[pos] = pad->buttons;
+        } else if (pad->buttons != row[pos]) {
             pos = (pos + 1) % 32;
             cmd_code_history_pos[i] = pos;
-            row[pos] = e->buttons;
+            row[pos] = pad->buttons;
         }
     }
     cmd_code_match_index = cmd_code_find_match();
@@ -136,14 +136,14 @@ u32 cmd_code_find_match(void) {
 }
 
 void cmd_code_combine_mask(u16 mask, CmdCodePad *state) {
-    CmdCodePad *p;
+    CmdCodePad *pad;
     u32 max;
     u32 buttons;
     u32 idle_count;
     CmdCodePad *first;
     u32 i;
 
-    p = cmd_code_pads;
+    pad = cmd_code_pads;
     max = 0;
     buttons = 0;
     idle_count = 0;
@@ -151,23 +151,23 @@ void cmd_code_combine_mask(u16 mask, CmdCodePad *state) {
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
             if (first == 0) {
-                first = p;
+                first = pad;
             }
-            if (p->buttons == 0) {
+            if (pad->buttons == 0) {
                 idle_count++;
             } else {
                 if (buttons == 0) {
-                    buttons = p->buttons;
-                } else if (buttons != p->buttons) {
+                    buttons = pad->buttons;
+                } else if (buttons != pad->buttons) {
                     buttons = 0x8000;
                     break;
                 }
-                if (max < p->held_frames) {
-                    max = p->held_frames;
+                if (max < pad->held_frames) {
+                    max = pad->held_frames;
                 }
             }
         }
-        p++;
+        pad++;
     }
 
     if (buttons != 0x8000) {
@@ -215,10 +215,10 @@ void cmd_code_poll_pads(void) {
     u16 a;
     u16 b;
     u32 i;
-    CmdCodePad *e;
+    CmdCodePad *pad;
 
     for (i = 0; i < 4; i++) {
-        e = &cmd_code_pads[i];
+        pad = &cmd_code_pads[i];
         a = 0;
         b = 0;
         if (PAD_BIT(pad_buttons[i].pressed.buttons, 4)) {
@@ -293,28 +293,28 @@ void cmd_code_poll_pads(void) {
         if (PAD_BIT(pad_buttons[i].held.buttons, 5)) {
             b |= 0x80;
         }
-        if ((a ^ b) != 0 && ((a & e->buttons) == 0 || e->held_frames >= 0xa)) {
+        if ((a ^ b) != 0 && ((a & pad->buttons) == 0 || pad->held_frames >= 0xa)) {
             a = 0;
         }
         if (a != 0) {
-            e->press_gap_frames = e->gap_frames;
-            e->gap_frames = 0;
-            e->held_frames = 0;
+            pad->press_gap_frames = pad->gap_frames;
+            pad->gap_frames = 0;
+            pad->held_frames = 0;
         } else {
-            u8 t = e->gap_frames;
-            e->gap_frames = t + (((u32)t - 0x78) >> 31);
+            u8 t = pad->gap_frames;
+            pad->gap_frames = t + (((u32)t - 0x78) >> 31);
             if (b != 0) {
-                u8 held_count = e->held_frames;
-                e->held_frames = held_count + (((u32)held_count - 0x78) >> 31);
+                u8 held_count = pad->held_frames;
+                pad->held_frames = held_count + (((u32)held_count - 0x78) >> 31);
             } else {
-                e->held_frames = 0;
+                pad->held_frames = 0;
             }
         }
         {
-            u16 old_buttons = e->buttons;
+            u16 old_buttons = pad->buttons;
             if (old_buttons != b) {
-                e->prev_buttons = old_buttons;
-                e->buttons = b;
+                pad->prev_buttons = old_buttons;
+                pad->buttons = b;
             }
         }
     }

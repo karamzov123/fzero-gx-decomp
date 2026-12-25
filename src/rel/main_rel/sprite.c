@@ -136,9 +136,9 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
 void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
 
-void sprite_draw_frame(GXColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+void sprite_draw_frame(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
 void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z);
-void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text);
+void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 margin, f32 scale, const char *text);
 void sprite_draw_text_in_window(GXColor *color, f32 x, f32 y, f32 z, f32 padding, f32 scale, const char *name);
 void sprite_draw_rank_icon(void *packet, u8 idx);
 char *ordinal_get_suffix(u32 number);
@@ -923,14 +923,14 @@ void sprite_draw_buffer(void) {
     sprite_begin_draw();
     av_system_mathutil_data->projectionKind = 0xFF;
     for (i = 0; i < sprite_buf_count; i++) {
-        FontDrawPacket *e = &sprite_buf[a[i]];
-        if (e->flags & 0x2000000) continue;
-        if (e->flags & 0x400000) {
-            TEXSprPut_Sub(e);
-        } else if (e->flags & 0x800000) {
-            sprite_draw_pixels(e);
+        FontDrawPacket *packet = &sprite_buf[a[i]];
+        if (packet->flags & 0x2000000) continue;
+        if (packet->flags & 0x400000) {
+            TEXSprPut_Sub(packet);
+        } else if (packet->flags & 0x800000) {
+            sprite_draw_pixels(packet);
         } else {
-            sprite_draw_image(e);
+            sprite_draw_image(packet);
         }
     }
     restore_perspective();
@@ -1367,10 +1367,10 @@ void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y)
 /* fzgx:end sprite_set_cell */
 
 /* fzgx:begin sprite_set_image_rect */
-void sprite_set_image_rect(FontDrawPacket *p, u32 image, s16 x, s16 y, s16 width, s16 height) {
+void sprite_set_image_rect(FontDrawPacket *packet, u32 image, s16 x, s16 y, s16 width, s16 height) {
     f32 inv_height, inv_width;
     s32 texture_height, texture_width;
-    p->image = image;
+    packet->image = image;
     texture_height = (s16)bitmap_get_image_height(image);
     texture_width = (s16)bitmap_get_image_width(image);
     inv_width = 1.0f / texture_width;
@@ -1381,13 +1381,13 @@ void sprite_set_image_rect(FontDrawPacket *p, u32 image, s16 x, s16 y, s16 width
         sy = height * inv_height;
         u = x * inv_width;
         v = y * inv_height;
-        p->scale_x *= sx;
-        p->scale_y *= sy;
-        p->u0 = u;
-        p->v0 = v;
+        packet->scale_x *= sx;
+        packet->scale_y *= sy;
+        packet->u0 = u;
+        packet->v0 = v;
     }
-    p->u1 = inv_width * (x + width);
-    p->v1 = inv_height * (y + height);
+    packet->u1 = inv_width * (x + width);
+    packet->v1 = inv_height * (y + height);
 }
 /* fzgx:end sprite_set_image_rect */
 
@@ -2093,20 +2093,20 @@ GXColor color_blend(GXColor a, GXColor b, f32 t) {
 /* fzgx:end color_blend */
 
 /* fzgx:begin sprite_draw_frame */
-void sprite_draw_frame(GXColor *color, f32 a, f32 b, f32 c, f32 d, f32 e)
+void sprite_draw_frame(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32 z)
 {
-    FontDrawPacket params = sprite_default_packet;
+    FontDrawPacket packet = sprite_default_packet;
 
-    params.image = 12;
-    params.x = a;
-    params.y = b;
-    params.z = e;
+    packet.image = 12;
+    packet.x = x;
+    packet.y = y;
+    packet.z = z;
     if (color != NULL) {
-        params.alpha = color->a / 255.0;
-        params.color = *color;
+        packet.alpha = color->a / 255.0;
+        packet.color = *color;
     }
-    params.flags = 10;
-    sprite_draw_nine_slice_margins(&params, c, d, 8.0f, 8.0f, 8.0f, 8.0f);
+    packet.flags = 10;
+    sprite_draw_nine_slice_margins(&packet, width, height, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end sprite_draw_frame */
 
@@ -2128,36 +2128,36 @@ void sprite_draw_window(GXColor *color, f32 x, f32 y, f32 width, f32 height, f32
 /* fzgx:end sprite_draw_window */
 
 /* fzgx:begin sprite_draw_text_in_frame */
-void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *text)
+void sprite_draw_text_in_frame(GXColor *color, f32 x, f32 y, f32 z, f32 margin, f32 scale, const char *text)
 {
-    f32 s_local = s;
-    FontDrawPacket p;
+    f32 padding = margin;
+    FontDrawPacket packet;
     f32 text_width;
-    f32 a, b;
+    f32 width, height;
     if (z < 0.01f) {
         z = 0.01f;
     }
     font_set_pos(x, y);
     font_set_z(z - 0.0005);
-    font_set_scale(t, t);
+    font_set_scale(scale, scale);
     font_set_align(9);
     font_print(text);
     text_width = font_get_max_width(text);
-    a = text_width;
-    s_local *= t;
-    a = s_local + a;
-    b = s_local + font_get_height(text);
-    p = sprite_default_packet;
-    p.image = 12;
-    p.x = x;
-    p.y = y;
-    p.z = z;
+    width = text_width;
+    padding *= scale;
+    width = padding + width;
+    height = padding + font_get_height(text);
+    packet = sprite_default_packet;
+    packet.image = 12;
+    packet.x = x;
+    packet.y = y;
+    packet.z = z;
     if (color != 0) {
-        p.alpha = color->a / 255.0;
-        p.color = *color;
+        packet.alpha = color->a / 255.0;
+        packet.color = *color;
     }
-    p.flags = 10;
-    sprite_draw_nine_slice_margins(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
+    packet.flags = 10;
+    sprite_draw_nine_slice_margins(&packet, width, height, 8.0f, 8.0f, 8.0f, 8.0f);
 }
 /* fzgx:end sprite_draw_text_in_frame */
 

@@ -90,8 +90,8 @@ extern s8 camera_get_mode(void);
 extern CarProgress *car_get_progress(s32 index);
 extern void live_camera_update_shake(LiveCamera *camera);
 extern f32 car_get_speed(int index);
-extern void live_camera_init_offset_shot(LiveCamera *c);
-extern void live_camera_init_mounted_shot(LiveCamera *c);
+extern void live_camera_init_offset_shot(LiveCamera *camera);
+extern void live_camera_init_mounted_shot(LiveCamera *camera);
 extern void live_camera_init_sweep_shot(LiveCamera *camera);
 extern void live_camera_init_rival_shot(LiveCamera *cam);
 extern void live_camera_init_stage_shot(LiveCamera *shot);
@@ -1992,7 +1992,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     s32 n;
     s32 best;
     s32 *p;
-    LiveCamRecord *r;
+    LiveCamRecord *record;
     f32 d;
     Vec3 target;
     Vec3 here;
@@ -2001,7 +2001,7 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     u8 mode;
 
     live_camera_unread_s32_one = 1;
-    rec = &(r = live_camera_course_records)[cam->shot_preset];
+    rec = &(record = live_camera_course_records)[cam->shot_preset];
     mode = cam->mode;
     if (mode == 5 || mode <= 1 || mode == 2) {
         nrec = live_camera_course_record_num;
@@ -2024,8 +2024,8 @@ void live_camera_init_course_shot(LiveCamera *cam) {
             n = 0;
             p = list;
             mode = 1;
-            for (i = 0; i < nrec; r++, i++) {
-                if (best == r->point_index) {
+            for (i = 0; i < nrec; record++, i++) {
+                if (best == record->point_index) {
                     *p = i;
                     mode = 0;
                     p++;
@@ -2113,7 +2113,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     s32 n;
     s32 best;
     s32 *p;
-    LiveCamRecord *r;
+    LiveCamRecord *record;
     f32 d;
     u16 point;
     s32 list[20];
@@ -2159,7 +2159,7 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             }
         }
         nrec = live_camera_course_record_num;
-        r = live_camera_course_records;
+        record = live_camera_course_records;
         car_get_pos(cam->car_index, &here);
         i = live_camera_ball_point_num;
         ball = live_camera_ball_points;
@@ -2174,8 +2174,8 @@ void live_camera_update_course_shot(LiveCamera *cam) {
             n = 0;
             p = list;
             flag = 1;
-            for (i = 0; i < nrec; r++, i++) {
-                if (best == r->point_index) {
+            for (i = 0; i < nrec; record++, i++) {
+                if (best == record->point_index) {
                     *p = i;
                     flag = 0;
                     p++;
@@ -2264,31 +2264,31 @@ static inline void live_camera_ease_vec(Vec3 *cur, Vec3 *target, f32 t) {
     cur->y = cur->y + (t * (0.05f * (target->y - cur->y)));
     cur->z = cur->z + (t * (0.05f * (target->z - cur->z)));
 }
-void live_camera_init_offset_shot(LiveCamera *c)
+void live_camera_init_offset_shot(LiveCamera *camera)
 {
     Vec3 b;
     Vec3 a;
     u32 r;
     u32 state;
 
-    if (c->mode == 5 || c->mode <= 1 || c->mode == 2) {
+    if (camera->mode == 5 || camera->mode <= 1 || camera->mode == 2) {
         state = game_rand_seed * 0x676a4b6b + 0x33cb;
         game_rand_seed = state;
         r = (state >> 16) & 0x7fff;
-        c->next_shot_preset = r % 6;
-        c->shot_preset = r % 6;
+        camera->next_shot_preset = r % 6;
+        camera->shot_preset = r % 6;
     }
-    car_get_body_mtx(c->car_index, &c->follow_mtx);
-    car_get_pos(c->car_index, &a);
-    mathutil_mtxA_set_3x3(c->follow_mtx);
+    car_get_body_mtx(camera->car_index, &camera->follow_mtx);
+    car_get_pos(camera->car_index, &a);
+    mathutil_mtxA_set_3x3(camera->follow_mtx);
     mathutil_mtxA_set_translate(&a);
-    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, &c->pos);
-    c->intr = a;
-    car_get_ground_normal(c->car_index, &b);
-    live_camera_ease_vec(&c->up_vec, &b, live_camera_time_step);
+    mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[camera->shot_preset].offset, &camera->pos);
+    camera->intr = a;
+    car_get_ground_normal(camera->car_index, &b);
+    live_camera_ease_vec(&camera->up_vec, &b, live_camera_time_step);
     {
         LiveCameraSpot *base = live_camera_offset_shot_positions;
-        live_camera_set_offset_roll_pers(c, base, c->shot_preset);
+        live_camera_set_offset_roll_pers(camera, base, camera->shot_preset);
     }
 }
 
@@ -2340,36 +2340,36 @@ void live_camera_update_offset_shot(LiveCamera *cam) {
  * the TU: it belongs to code the link removed. This stub (stripped too) puts those literals at their retail offsets. */
 static void live_camera_layout_rodata_doubles(f64 *d, f32 *f) { d[0] = 17.0; d[1] = -1.0; *f = 0.4f; d[2] = 0.4; }
 
-void live_camera_init_mounted_shot(LiveCamera *c)
+void live_camera_init_mounted_shot(LiveCamera *camera)
 {
     Vec3 pos;
     u32 state;
     u32 r;
 
-    if (c->mode == 5 || c->mode <= 1 || c->mode == 2) {
+    if (camera->mode == 5 || camera->mode <= 1 || camera->mode == 2) {
         state = game_rand_seed * 0x676a4b6b + 0x33cb;
         game_rand_seed = state;
         r = (state >> 16) & 0x7fff;
-        c->next_shot_preset = r % 20;
-        c->shot_preset = r % 20;
+        camera->next_shot_preset = r % 20;
+        camera->shot_preset = r % 20;
     }
-    c->unread_half_a = 2;
+    camera->unread_half_a = 2;
     {
         Vec3 v = {0.0f, 0.0f, 0.0f};
 
-        c->local_pos = v;
+        camera->local_pos = v;
     }
-    c->unread_half_b = 0;
+    camera->unread_half_b = 0;
     live_camera_cleared_f32_a = 0.0f;
     live_camera_cleared_f32_b = 0.0f;
-    car_get_ground_normal(c->car_index, &c->up_vec);
-    car_get_body_mtx(c->car_index, &c->follow_mtx);
-    c->pers = 55.0f;
-    car_get_pos(c->car_index, &pos);
-    if (live_camera_mounted_shot_presets[c->shot_preset].use_model_mtx != 0) {
-        car_get_model_mtx(c->car_index, &c->follow_mtx);
-        mathutil_mtxA_from_mtx(c->follow_mtx);
-        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset].pos, &c->pos);
+    car_get_ground_normal(camera->car_index, &camera->up_vec);
+    car_get_body_mtx(camera->car_index, &camera->follow_mtx);
+    camera->pers = 55.0f;
+    car_get_pos(camera->car_index, &pos);
+    if (live_camera_mounted_shot_presets[camera->shot_preset].use_model_mtx != 0) {
+        car_get_model_mtx(camera->car_index, &camera->follow_mtx);
+        mathutil_mtxA_from_mtx(camera->follow_mtx);
+        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[camera->shot_preset].pos, &camera->pos);
     }
 }
 

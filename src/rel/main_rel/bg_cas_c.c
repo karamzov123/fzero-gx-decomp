@@ -291,7 +291,7 @@ void emb_projection_reset_view_counts(void) {
 }
 
 
-void EmbProjectionDummyObjPutMain(EmbProjection *m) {
+void EmbProjectionDummyObjPutMain(EmbProjection *projection) {
     s32 live_car;
     s32 (*should_skip_func)(void);
     s32 (*can_draw_func)(EmbProjection *);
@@ -299,33 +299,33 @@ void EmbProjectionDummyObjPutMain(EmbProjection *m) {
     u32 status;
     u8 state;
     u8 lim;
-    Car *p;
+    Car *car;
     u8 ok;
     GXColor c;
     s32 i;
 
-    if (m == 0) {
+    if (projection == 0) {
         return;
     }
-    should_skip_func = m->should_skip;
+    should_skip_func = projection->should_skip;
     if (should_skip_func != 0 && should_skip_func() != 0) {
         return;
     }
     if (emb_projection_draw_disabled != 0) {
         return;
     }
-    if ((m->flags & 0x40000000) != 0) {
-        p = m->car;
+    if ((projection->flags & 0x40000000) != 0) {
+        car = projection->car;
         status = camera_get_current_view_kind();
         state = camera_get_mode();
         lim = (u8)game_get_player_count();
-        if (p == 0) {
+        if (car == 0) {
             ok = 0;
         } else {
-            cur = emb_projection_view_counts[p->index];
+            cur = emb_projection_view_counts[car->index];
             if ((s16)status == 2 && state == 6) {
                 live_car = camera_get_3p_live_car();
-                if (!(live_car == p->index)) {
+                if (!(live_car == car->index)) {
                     ok = 0;
                 } else {
                     goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
@@ -333,10 +333,10 @@ void EmbProjectionDummyObjPutMain(EmbProjection *m) {
             } else if ((s16)status == 2) {
                 goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
             } else {
-                if (++emb_projection_view_counts[p->index] >= lim) {
-                    emb_projection_view_counts[p->index] = 0;
+                if (++emb_projection_view_counts[car->index] >= lim) {
+                    emb_projection_view_counts[car->index] = 0;
                 }
-                if (!(cur == p->index)) {
+                if (!(cur == car->index)) {
                     ok = 0;
                 } else {
                     goto allowed; /* fzgx-allow: S1 shared success block matches retail control flow */
@@ -344,7 +344,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *m) {
             }
         }
     } else {
-        if (!((m->flags & 0x80000000) == 0)) {
+        if (!((projection->flags & 0x80000000) == 0)) {
             ok = 0;
         } else {
 allowed:
@@ -354,8 +354,8 @@ allowed:
     if (ok == 0) {
         return;
     }
-    can_draw_func = m->can_draw;
-    if (can_draw_func != 0 && can_draw_func(m) == 0) {
+    can_draw_func = projection->can_draw;
+    if (can_draw_func != 0 && can_draw_func(projection) == 0) {
         return;
     }
     gxutil_draw_noop();
@@ -373,10 +373,10 @@ allowed:
     gx_cache_set_z_mode(1, 7, 0);
     gxutil_set_fog_enable(0);
     gx_cache_set_cull_mode(2);
-    for (i = 0; (s16)i < m->count; i++) {
-        if (m->views[i].emblem != 0) {
-            emb_projection_current_view[0] = &m->views[i];
-            m->draw(m, &m->views[i]);
+    for (i = 0; (s16)i < projection->count; i++) {
+        if (projection->views[i].emblem != 0) {
+            emb_projection_current_view[0] = &projection->views[i];
+            projection->draw(projection, &projection->views[i]);
         }
     }
 }
@@ -428,19 +428,19 @@ void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView
 }
 
 s32 emb_projection_can_draw_model(EmbProjection *projector) {
-    Car *p;
+    Car *car;
 
     if (projector == 0) {
         return 0;
     }
-    p = projector->car;
-    if (p == 0) {
+    car = projector->car;
+    if (car == 0) {
         return 0;
     }
-    if ((BIT_TEST_MSB(p->flags, 5) != 0 && p->parts == 0)) {
+    if ((BIT_TEST_MSB(car->flags, 5) != 0 && car->parts == 0)) {
         return 0;
     }
-    if (p->emblem_models == 0) {
+    if (car->emblem_models == 0) {
         return 0;
     }
     return 1;
@@ -630,32 +630,32 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
 
 
 s32 emb_projection_can_draw_car(EmbProjection *projector) {
-    Car *p;
-    CarBody *q;
+    Car *car;
+    CarBody *body;
     if (projector == 0) {
         return 0;
     }
-    p = projector->car;
-    if (p == 0) {
+    car = projector->car;
+    if (car == 0) {
         return 0;
     }
-    if (p->index >= 4) {
+    if (car->index >= 4) {
         return 0;
     }
-    if (p->emblem_models == 0) {
+    if (car->emblem_models == 0) {
         return 0;
     }
-    if (p->lod == CARLOD_NODISP) {
+    if (car->lod == CARLOD_NODISP) {
         return 0;
     }
-    if (BIT_TEST_MSB(p->flags, 5) && p->parts == 0) {
+    if (BIT_TEST_MSB(car->flags, 5) && car->parts == 0) {
         return 0;
     }
-    if ((p->flags & 0x200000) != 0) {
+    if ((car->flags & 0x200000) != 0) {
         return 0;
     }
-    q = p->body;
-    if (q != 0 && (q->flags2 & 0x10) != 0) {
+    body = car->body;
+    if (body != 0 && (body->flags2 & 0x10) != 0) {
         return 0;
     }
     return 1;

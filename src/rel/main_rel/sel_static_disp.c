@@ -926,7 +926,7 @@ void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32
     s16 e;
     Rob *cur;
     s16 v;
-    Rob *p;
+    Rob *rob;
     s16 i;
 
     e = race_select.players[idx].car;
@@ -976,24 +976,24 @@ void sels_disp_rob(s16 idx, Vec3 eye, Vec3 target, Rob *robs, Rob *partners, s32
         sels_reset_mul_color();
     }
 
-    p = &partners[idx * 2];
+    rob = &partners[idx * 2];
     for (i = 0; i < sels_get_partner_num(e); i++) {
-        if (p != 0) {
-            p->pos.x = 0.0f;
-            p->pos.y = 0.0f;
-            p->pos.z = 0.0f;
-            if (p->color != v) {
-                rob_set_color(p, v);
+        if (rob != 0) {
+            rob->pos.x = 0.0f;
+            rob->pos.y = 0.0f;
+            rob->pos.z = 0.0f;
+            if (rob->color != v) {
+                rob_set_color(rob, v);
             }
             if (1 == mode) {
                 sels_set_unavailable_mul_color();
             }
-            rob_draw(p);
+            rob_draw(rob);
             if (1 == mode) {
                 sels_reset_mul_color();
             }
         }
-        p = 1 + p;
+        rob = 1 + rob;
     }
 }
 
@@ -1005,7 +1005,7 @@ s32 sels_rob_view_callback(void *context) {
     return 0;
 }
 
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 
 #include "game/mode.h"
 #include "mathutil_data.h"

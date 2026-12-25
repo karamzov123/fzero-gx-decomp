@@ -120,7 +120,7 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
 }
 
 
-void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q) {
+void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *quats) {
     u32 i;
     u32 index;
     f32 lower;
@@ -150,11 +150,11 @@ void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q) {
     }
 
     if (index < 1 || count - 3 < index) {
-        mathutil_quat_slerp(out, (q + index), (q + index + 1), ratio);
+        mathutil_quat_slerp(out, (quats + index), (quats + index + 1), ratio);
     } else {
-        spline_quat_squad_tangent(&next_tangent, (q + index), (q + index + 1), (q + index + 2));
-        spline_quat_squad_tangent(&tangent, (q + index - 1), (q + index), (q + index + 1));
-        spline_quat_slerp(&point_slerp, (q + index), (q + index + 1), ratio);
+        spline_quat_squad_tangent(&next_tangent, (quats + index), (quats + index + 1), (quats + index + 2));
+        spline_quat_squad_tangent(&tangent, (quats + index - 1), (quats + index), (quats + index + 1));
+        spline_quat_slerp(&point_slerp, (quats + index), (quats + index + 1), ratio);
         spline_quat_slerp(&tangent_slerp, &tangent, &next_tangent, ratio);
         spline_quat_slerp(out, &point_slerp, &tangent_slerp, 2.0f * ratio * (1.0f - ratio));
     }

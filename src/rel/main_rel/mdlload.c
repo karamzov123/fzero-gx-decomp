@@ -66,7 +66,7 @@ void bg_lig_update_flash(BgLigWork *work);
 void bg_lig_spawn_random_thunder(void);
 void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask);
 void bg_lig_append_rain_road_stages(AvMaterialCall *state);
-void bg_lig_spawn_undrawn_cloud(BgLigCloud *e);
+void bg_lig_spawn_undrawn_cloud(BgLigCloud *cloud);
 
 s32 bg_lig_rain_road_last_tex_coord;
 s32 bg_lig_rain_road_last_tex_map;
@@ -726,7 +726,7 @@ static inline void bg_lig_cloud_rand_range(f32 *out, f32 range, s32 r) {
 }
 
 /* one step of the executable's random generator, game_rand_seed */
-void bg_lig_spawn_undrawn_cloud(BgLigCloud *e) {
+void bg_lig_spawn_undrawn_cloud(BgLigCloud *cloud) {
     Vec3 eye;
     Vec3 prev_eye;
     Vec3 interest;
@@ -773,15 +773,15 @@ void bg_lig_spawn_undrawn_cloud(BgLigCloud *e) {
     mathutil_vec_cross_prod(&dir, &up, &side);
     bg_lig_cloud_rand_range(&s, b * (dist * get_perspective_tan()), r);
     bg_lig_cloud_offset(&pos, &side, s);
-    e->pos = pos;
+    cloud->pos = pos;
     size = 136.0f * (1.0f - t);
-    e->scale.x = size;
-    e->scale.y = size;
-    e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + 0.4f * RAND01());
-    e->phase = rand15();
-    e->step = 96.0f * (RAND01() - 0.5f);
-    e->count = 20;
+    cloud->scale.x = size;
+    cloud->scale.y = size;
+    cloud->scale.z = size;
+    cloud->value = (90.0f + base) * (0.6f + 0.4f * RAND01());
+    cloud->phase = rand15();
+    cloud->step = 96.0f * (RAND01() - 0.5f);
+    cloud->count = 20;
 }
 
 // bg_lig_init_undrawn_clouds: iterate through 4 structures, calling bg_lig_spawn_undrawn_cloud on each.

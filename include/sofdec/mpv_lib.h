@@ -15,7 +15,7 @@ void MPVCDEC_ReconstructForwardRef(MPVContext *context);
 void MPVCDEC_ReconstructForward(MPVContext *context);
 void MPVCDEC_ReconstructBackward(MPVContext *context);
 void MPVCDEC_ReconstructBidirect(MPVContext *context);
-void MPVCDEC_SkipPMacroblocks(MPVContext *m, s32 n);
+void MPVCDEC_SkipPMacroblocks(MPVContext *mpv, s32 n);
 void MPVCDEC_SkipBMacroblocks(MPVContext *context, s32 count);
 void MPVCDEC_GetMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offset, MPVPlaneSet *planes);
 void MPVCDEC_CalcMacroblockOffset(MPVContext *context, s32 index, MPVBlockOffsets *offsets, MPVPlaneSet *planes);
@@ -83,7 +83,7 @@ void MPVMC16_OneRefH2(MPVMCContext *context);
 void MPVMC16_OneRefHV2(MPVMCContext *context);
 /* rel/movie_module/mpv_umc.c */
 void MPVUMC_InitFuncTables(void);
-void MPVUMC_InitOutRfb(MPVContext *m);
+void MPVUMC_InitOutRfb(MPVContext *mpv);
 void MPVUMC_Noop(MPVContext *context);
 void MPVUMC_SetGqr(void);
 void MPVUMC_ReconstructIntra(MPVContext *context);

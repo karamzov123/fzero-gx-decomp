@@ -469,7 +469,7 @@ void face_free_all(void) {
 
 /* fzgx:begin face_update_pos */
 
-void face_update_pos(FaceListEntry *o) {
+void face_update_pos(FaceListEntry *face) {
     Vec3 d = { 0.0f, 0.0f, 0.0f };
     f32 tz;
     f32 tx;
@@ -477,7 +477,7 @@ void face_update_pos(FaceListEntry *o) {
     f32 s;
     u32 lab_v;
 
-    lab_v = o->hop_timer;
+    lab_v = face->hop_timer;
     if (lab_v != 0) {
         if (lab_v > 35 && lab_v < 40) {
             d.y = 0.08f;
@@ -489,27 +489,27 @@ void face_update_pos(FaceListEntry *o) {
             d.y = 0.08f;
         }
     }
-    o->pos.x += d.x;
-    o->pos.y -= d.y;
-    o->pos.z -= d.z;
-    if (o->hop_timer != 0) {
-        o->pos.x += 0.1 * -o->pos.x;
-        o->pos.y += 0.1 * -o->pos.y;
-        o->pos.z += 0.1 * (1.8f - o->pos.z);
-    } else if (o->shake_timer != 0) {
-        s = o->shake_timer / 10.0f;
+    face->pos.x += d.x;
+    face->pos.y -= d.y;
+    face->pos.z -= d.z;
+    if (face->hop_timer != 0) {
+        face->pos.x += 0.1 * -face->pos.x;
+        face->pos.y += 0.1 * -face->pos.y;
+        face->pos.z += 0.1 * (1.8f - face->pos.z);
+    } else if (face->shake_timer != 0) {
+        s = face->shake_timer / 10.0f;
         tx = 0.5 * (s * (EFFECT_RAND01() - 0.5));
         ty = s * (EFFECT_RAND01() - 0.5);
         tz = 1.8f + s * (EFFECT_RAND01() - 0.5);
-        o->pos.x += 0.2 * (tx - o->pos.x);
-        o->pos.y += 0.2 * (ty - o->pos.y);
-        o->pos.z += 0.2 * (tz - o->pos.z);
+        face->pos.x += 0.2 * (tx - face->pos.x);
+        face->pos.y += 0.2 * (ty - face->pos.y);
+        face->pos.z += 0.2 * (tz - face->pos.z);
     } else {
-        o->pos.x += 0.1 * -o->pos.x;
-        o->pos.y += 0.1 * -o->pos.y;
-        o->pos.z += 0.1 * (1.8f - o->pos.z);
+        face->pos.x += 0.1 * -face->pos.x;
+        face->pos.y += 0.1 * -face->pos.y;
+        face->pos.z += 0.1 * (1.8f - face->pos.z);
     }
-    o->eye_pos = o->pos;
+    face->eye_pos = face->pos;
 }
 /* fzgx:end face_update_pos */
 
@@ -728,7 +728,7 @@ void FaceDisp(void *context) {
     u32 sh;
     void *model;
     s32 i;
-    FaceListEntry *e;
+    FaceListEntry *face;
     f32 energy;
     s32 period;
     f32 t;
@@ -743,19 +743,19 @@ void FaceDisp(void *context) {
         frustum_save();
         gx_cache_set_z_mode(1, 7, 0);
         face_set_projection(512, 352, 128, 128);
-        e = face_entries;
-        for (i = 0; i < face_entry_count; i++, e++) {
-            if (e->shown_rank < 6) {
+        face = face_entries;
+        for (i = 0; i < face_entry_count; i++, face++) {
+            if (face->shown_rank < 6) {
                 if (game_get_submode() == SMD_GAME_RACE_RESULT) {
-                    e->shake_timer = e->hop_timer = 0;
+                    face->shake_timer = face->hop_timer = 0;
                 }
                 {
                     Vec3 zero = { 0.0f, 0.0f, 0.0f };
-                    mathutil_mtxA_from_view_look_at(&e->eye_pos, &zero);
+                    mathutil_mtxA_from_view_look_at(&face->eye_pos, &zero);
                 }
                 mathutil_mtxA_to_mtx(av_system_mathutil_data->mtxB);
-                if (e->shake_timer != 0 && game_get_submode() == SMD_GAME_RACE) {
-                    if (e->shake_timer % 3 == 0) {
+                if (face->shake_timer != 0 && game_get_submode() == SMD_GAME_RACE) {
+                    if (face->shake_timer % 3 == 0) {
                         objput_set_add_color(0.5f, 0.5f, 0.5f, 0.5f);
                     } else {
                         objput_set_add_color(0.1f, 0.1f, 0.1f, 0.5f);
@@ -763,7 +763,7 @@ void FaceDisp(void *context) {
                 } else {
                     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
                 }
-                energy = car_get_energy(e->car_index);
+                energy = car_get_energy(face->car_index);
                 if (energy < 25.0f && game_get_submode() == SMD_GAME_RACE) {
                     period = 30;
                     if (energy < 15.0f) {
@@ -775,17 +775,17 @@ void FaceDisp(void *context) {
                 } else {
                     av_material_set_ambient_color(1.0f, 1.0f, 1.0f);
                 }
-                model = face_models[e->car_index];
+                model = face_models[face->car_index];
                 mathutil_mtxA_from_identity();
                 gx_cache_set_tex_copy_src(512, 352, 128, 128);
                 size = 64.0;
                 gx_cache_set_tex_copy_dst(size, size, 5, 1);
                 face_set_copy_clear();
-                GXCopyTex(e->texture, 1);
+                GXCopyTex(face->texture, 1);
                 render_apply_clear_color();
                 if (model != NULL) {
-                    face_draw_model(model, e->car_index);
-                    GXCopyTex(e->texture, 1);
+                    face_draw_model(model, face->car_index);
+                    GXCopyTex(face->texture, 1);
                 }
                 GXInvalidateTexAll();
                 objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);

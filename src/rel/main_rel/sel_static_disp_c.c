@@ -338,26 +338,26 @@ u8 name_entry_ascii_matches[130];
 
 #if VERSION == VERSION_USA
 /* Full-width form of a single-byte character, or NULL. */
-static char *to_wide(u8 c) {
+static char *to_wide(u8 code) {
     u32 i;
 
     for (i = 0; i < sizeof(ascii_upper); i++) {
-        if (c == ascii_upper[i]) {
+        if (code == ascii_upper[i]) {
             return &wide_upper[i * 2];
         }
     }
     for (i = 0; i < sizeof(ascii_lower); i++) {
-        if (c == ascii_lower[i]) {
+        if (code == ascii_lower[i]) {
             return &wide_lower[i * 2];
         }
     }
     for (i = 0; i < sizeof(ascii_symbols); i++) {
-        if (c == ascii_symbols[i]) {
+        if (code == ascii_symbols[i]) {
             return &wide_symbols[i * 2];
         }
     }
     for (i = 0; i < sizeof(ascii_digits); i++) {
-        if (c == ascii_digits[i]) {
+        if (code == ascii_digits[i]) {
             return &wide_digits[i * 2];
         }
     }
@@ -365,7 +365,7 @@ static char *to_wide(u8 c) {
 }
 #elif VERSION == VERSION_PAL
 /* Full-width form of a single-byte character in the current language, or NULL (PAL only). */
-char *result_get_wide_char(u8 *c) {
+char *result_get_wide_char(u8 *text) {
     s32 i;
     s32 upper_count;
     s32 lower_count;
@@ -415,22 +415,22 @@ char *result_get_wide_char(u8 *c) {
     }
 
     for (i = 0; i < upper_count; i++) {
-        if (*c == ascii_upper[i]) {
+        if (*text == ascii_upper[i]) {
             return &wide_upper[i * 2];
         }
     }
     for (i = 0; i < lower_count; i++) {
-        if (*c == ascii_lower[i]) {
+        if (*text == ascii_lower[i]) {
             return &wide_lower[i * 2];
         }
     }
     for (i = 0; i < sizeof(ascii_symbols); i++) {
-        if (*c == ascii_symbols[i]) {
+        if (*text == ascii_symbols[i]) {
             return &wide_symbols[i * 2];
         }
     }
     for (i = 0; i < sizeof(ascii_digits); i++) {
-        if (*c == ascii_digits[i]) {
+        if (*text == ascii_digits[i]) {
             return &wide_digits[i * 2];
         }
     }
@@ -852,20 +852,20 @@ void result_gp_total_exit(void) {
 
 void result_vs_rank_init(void) {
     s32 i;
-    RankEntry *e;
+    RankEntry *entry;
     GamePlayer *rec;
     s32 flag;
 
     /* copy the first 10 seats of the list at +0xE and fields of their records */
     for (i = 0; i < 10; i++) {
-        e = &ranking_sorted_entries.entries[i];
-        e->car = game_race_state.rank_order[i];
-        rec = &game_race_state.players[e->car];
-        e->total_time = rec->race_times[game_race_state.race_index];
-        e->best_lap_time = rec->best_lap_times[game_race_state.race_index];
-        e->max_speed = rec->max_speeds[game_race_state.race_index];
-        e->stock_car = rec->stock_car;
-        e->balance = rec->balance;
+        entry = &ranking_sorted_entries.entries[i];
+        entry->car = game_race_state.rank_order[i];
+        rec = &game_race_state.players[entry->car];
+        entry->total_time = rec->race_times[game_race_state.race_index];
+        entry->best_lap_time = rec->best_lap_times[game_race_state.race_index];
+        entry->max_speed = rec->max_speeds[game_race_state.race_index];
+        entry->stock_car = rec->stock_car;
+        entry->balance = rec->balance;
     }
     if (game_is_sound_enabled() != 0) {
         sound_se_play(0xA9070000);

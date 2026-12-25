@@ -23,7 +23,7 @@ extern void ADXT_Init(void);
 extern void ADXT_Finish(void);
 extern ADXTHandle *ADXT_Create(int maximum_channels, void *work, int work_size);
 extern void ADXT_Destroy(ADXTHandle *adxt);
-extern void ADXT_StartSj(ADXTHandle *adxt, SJ *sj);
+extern void ADXT_StartSj(ADXTHandle *handle, SJ *input);
 extern void ADXT_Stop(ADXTHandle *adxt);
 extern void ADXT_Pause(ADXTHandle *adxt, int paused);
 extern void ADXT_SetAutoRcvr(ADXTHandle *adxt, int enabled);

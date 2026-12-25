@@ -993,20 +993,20 @@ void title_name_entry_disp_main_task(void *context) {
 /* fzgx:begin title_name_entry_init */
 /* Creates the letter object for one character of the name. */
 static void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
-    struct NameEntryLetter *e;
+    struct NameEntryLetter *letter;
 
-    e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
-    e->target_x = index * 0x38 + 0x7E;
-    e->target_y = 0x17A;
-    e->state = 2;
-    e->timer = 0;
-    e->x = e->target_x;
-    e->y = e->target_y;
-    e->letter[0] = ch[0];
-    e->letter[1] = ch[1];
-    e->color = *color;
-    e->index = index;
-    event_set("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, e, 0xB);
+    letter = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    letter->target_x = index * 0x38 + 0x7E;
+    letter->target_y = 0x17A;
+    letter->state = 2;
+    letter->timer = 0;
+    letter->x = letter->target_x;
+    letter->y = letter->target_y;
+    letter->letter[0] = ch[0];
+    letter->letter[1] = ch[1];
+    letter->color = *color;
+    letter->index = index;
+    event_set("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, letter, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1032,7 +1032,7 @@ static void name_entry_set_name_if_empty(void) {
 }
 
 void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-    NameEntryLine *n;
+    NameEntryLine *line;
     u32 i;
     NameEntryPage *first_page;
     title_name_entry_work = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
@@ -1062,28 +1062,28 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     }
 #endif
     for (i = 0; i < title_name_entry_work->page_count; i++) {
-        n = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
-        av_copy_memset_lc(n, 0, sizeof(*n));
-        n->page = i;
+        line = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
+        av_copy_memset_lc(line, 0, sizeof(*line));
+        line->page = i;
         switch ((u8)i) {
         case 0:
-            n->y = 0xb2;
-            n->glyph_size = 32.0f;
+            line->y = 0xb2;
+            line->glyph_size = 32.0f;
             break;
         case 1:
-            n->y = 0x114;
-            n->glyph_size = 24.0f;
+            line->y = 0x114;
+            line->glyph_size = 24.0f;
             break;
         case 2:
-            n->y = 0x139;
-            n->glyph_size = 18.0f;
+            line->y = 0x139;
+            line->glyph_size = 18.0f;
             break;
         case 3:
-            n->y = 0x54;
-            n->glyph_size = 24.0f;
+            line->y = 0x54;
+            line->glyph_size = 24.0f;
             break;
         }
-        event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
+        event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, line, 0xb);
     }
     title_name_entry_work->port = port;
     first_page = title_name_entry_work->pages;

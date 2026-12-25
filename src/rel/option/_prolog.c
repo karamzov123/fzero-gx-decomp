@@ -161,7 +161,7 @@ void option_save_wait_init(void);
 void option_save_wait_main(void);
 void option_save_wait_exit(void);
 void option_name_to_half_width(u8 *name);
-u8 *option_find_half_width_char(u8 *s);
+u8 *option_find_half_width_char(u8 *wide);
 #if VERSION == VERSION_PAL
 void option_language_init(void);
 void option_language_main(void);
@@ -4965,7 +4965,7 @@ void option_name_to_half_width(u8 *name) {
 }
 
 /* Maps a two-byte (SJIS) character to its one-byte equivalent. */
-u8 *option_find_half_width_char(u8 *s) {
+u8 *option_find_half_width_char(u8 *wide) {
 #if VERSION == VERSION_PAL
     static u8 wide_upper_en[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\201\347\201\350";
     static u8 wide_lower_en[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
@@ -5056,35 +5056,35 @@ u8 *option_find_half_width_char(u8 *s) {
         break;
     }
     for (i = 0; i < upper_size; i += 2) {
-        if (s[0] == option_wide_upper[i] && s[1] == option_wide_upper[i + 1]) {
+        if (wide[0] == option_wide_upper[i] && wide[1] == option_wide_upper[i + 1]) {
             return &option_half_width_upper[i / 2];
         }
     }
     for (i = 0; i < lower_size; i += 2) {
-        if (s[0] == option_wide_lower[i] && s[1] == option_wide_lower[i + 1]) {
+        if (wide[0] == option_wide_lower[i] && wide[1] == option_wide_lower[i + 1]) {
             return &option_narrow_lower[i / 2];
         }
     }
 #else
 
     for (i = 0; i < 54; i += 2) {
-        if (s[0] == wide_upper[i] && s[1] == wide_upper[i + 1]) {
+        if (wide[0] == wide_upper[i] && wide[1] == wide_upper[i + 1]) {
             return &narrow_upper[i / 2];
         }
     }
     for (i = 0; i < 54; i += 2) {
-        if (s[0] == wide_lower[i] && s[1] == wide_lower[i + 1]) {
+        if (wide[0] == wide_lower[i] && wide[1] == wide_lower[i + 1]) {
             return &narrow_lower[i / 2];
         }
     }
 #endif
     for (i = 0; i < VERSION_SELECT(64, 64, 66); i += 2) {
-        if (s[0] == wide_symbol[i] && s[1] == wide_symbol[i + 1]) {
+        if (wide[0] == wide_symbol[i] && wide[1] == wide_symbol[i + 1]) {
             return &narrow_symbol[i / 2];
         }
     }
     for (i = 0; i < 22; i += 2) {
-        if (s[0] == wide_digit[i] && s[1] == wide_digit[i + 1]) {
+        if (wide[0] == wide_digit[i] && wide[1] == wide_digit[i + 1]) {
             return &narrow_digit[i / 2];
         }
     }

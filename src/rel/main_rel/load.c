@@ -94,11 +94,11 @@ u32 load_get_aram_end(void);
 
 void load_init(void) {
     s32 i;
-    LoadSlot *p;
+    LoadSlot *slot;
 
-    p = load_slots;
-    for (i = 0; i < 0x400; i++, p++) {
-        p->flags = 0;
+    slot = load_slots;
+    for (i = 0; i < 0x400; i++, slot++) {
+        slot->flags = 0;
     }
     for (i = 0; i < 0x200; i++) {
         load_commands[i].type = 0;
@@ -530,19 +530,19 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
     char buf[256];
     LoadSlot *tab;
     u32 key;
-    LoadSlot *e;
+    LoadSlot *slot;
     s32 ok;
 
-    e = load_slots;
+    slot = load_slots;
     result = -1;
-    for (i = 0; i < 0x400 && result == -1; i++, e++) {
-        if ((e->flags & 0x04000000) != 0) {
+    for (i = 0; i < 0x400 && result == -1; i++, slot++) {
+        if ((slot->flags & 0x04000000) != 0) {
             while (load_is_reading()) {
                 reset_exec();
             }
             load_aram_read_busy = 1;
-            DCInvalidateRange(load_stream_buffer, e->size);
-            ARQPostRequest(&arq, 0, 1, 1, e->addr, (uintptr_t)load_stream_buffer, e->size, load_aram_read_done);
+            DCInvalidateRange(load_stream_buffer, slot->size);
+            ARQPostRequest(&arq, 0, 1, 1, slot->addr, (uintptr_t)load_stream_buffer, slot->size, load_aram_read_done);
             while (load_is_reading()) {
                 reset_exec();
             }
@@ -559,7 +559,7 @@ s32 load_find_in_archives(const char *name, LoadSlot **out) {
                 result = ARCConvertPathToEntrynum(&res, (u8 *)buf);
             }
             if (result > 0) {
-                key = e->addr + ((ARCEntry *)(load_stream_buffer + hdr->fstStart))[result].parentOrPosition;
+                key = slot->addr + ((ARCEntry *)(load_stream_buffer + hdr->fstStart))[result].parentOrPosition;
                 tab = load_slots;
                 for (n = 0; n < 0x400; n++, tab++) {
                     if ((tab->flags & 0x48000000) == 0x48000000 && tab->addr == key) {

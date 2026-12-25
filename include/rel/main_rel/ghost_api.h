@@ -40,7 +40,7 @@ u32 ghost_is_staff_ghost_earned(s32 course, u32 time);
 void ghost_reset_story_start_timer(void);
 void StoryGhostStartDisp(void);
 u32 ghost_get_staff_time(u32 cup, u32 index);
-void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
+void ghost_load(TaskManager *calc_manager, TaskManager *draw_manager, u8 race_type, u8 course);
 
 extern u32 ghost_title_exit_count;
 

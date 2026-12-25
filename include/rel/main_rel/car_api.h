@@ -35,7 +35,7 @@ void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
 u8 car_get_port_cpu_car_index(s16 index);
 void car_exit(void);
 void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
-void car_place_on_course(CarBody *obj, f32 a, f32 b, f32 c, f32 d, int mode);
+void car_place_on_course(CarBody *obj, f32 speed, f32 x, f32 y, f32 z, int sect);
 void car_place_on_start_grid(void);
 void car_place_on_start_grid_at_speed(f32 speed);
 void car_reset_cpu_drivers(void);

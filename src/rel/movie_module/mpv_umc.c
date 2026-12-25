@@ -71,28 +71,28 @@ void MPVUMC_InitFuncTables(void) {
     mpv_umc_luma_funcs[1][1][1] = MPVMC16_OneRefV2;
 }
 
-void MPVUMC_InitOutRfb(MPVContext *m) {
-    s32 width = m->condition_state.picture.width;
-    s32 height = m->condition_state.picture.height;
+void MPVUMC_InitOutRfb(MPVContext *mpv) {
+    s32 width = mpv->condition_state.picture.width;
+    s32 height = mpv->condition_state.picture.height;
     s32 macroblocks_wide;
     s32 macroblocks_high;
     s32 rounded_width;
     s32 luma_stride;
     s32 chroma_stride;
     s32 rounded_height;
-    u8 *output_rfb = (u8 *)m->frame_buffers.output_rfb;
+    u8 *output_rfb = (u8 *)mpv->frame_buffers.output_rfb;
 
     macroblocks_wide = (width + 15) / 16;
     rounded_width = macroblocks_wide * 16;
     luma_stride = (rounded_width + 31) / 32 * 32;
     chroma_stride = (rounded_width / 2 + 31) / 32 * 32;
-    m->output.luma_stride = luma_stride;
-    m->output.chroma_stride = chroma_stride;
+    mpv->output.luma_stride = luma_stride;
+    mpv->output.chroma_stride = chroma_stride;
     macroblocks_high = (height + 15) / 16;
     rounded_height = macroblocks_high * 16;
-    m->output.luma = output_rfb;
-    m->output.chroma0 = m->output.luma + rounded_height * luma_stride;
-    m->output.chroma1 = m->output.chroma0 + (rounded_height / 2) * chroma_stride;
+    mpv->output.luma = output_rfb;
+    mpv->output.chroma0 = mpv->output.luma + rounded_height * luma_stride;
+    mpv->output.chroma1 = mpv->output.chroma0 + (rounded_height / 2) * chroma_stride;
 }
 
 // MPVUMC_Noop: empty in retail (single blr).

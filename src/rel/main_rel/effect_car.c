@@ -326,7 +326,7 @@ static inline s32 effect_car_vec_is_longer(Vec3 *a, Vec3 *b) {
     return lenA >= lenB;
 }
 
-void effect_car_spawn_car_hit(s8 a, s8 b) {
+void effect_car_spawn_car_hit(s8 car_a, s8 car_b) {
     EffectObject effect;
     Mtx matA;
     Mtx matB;
@@ -352,10 +352,10 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     s32 effectType;
     s32 id;
 
-    pa = car_get_body(a);
-    pb = car_get_body(b);
-    carA = car_get_data(a);
-    carB = car_get_data(b);
+    pa = car_get_body(car_a);
+    pb = car_get_body(car_b);
+    carA = car_get_data(car_a);
+    carB = car_get_data(car_b);
     {
         s32 lod = carA->lod;
         if (carA->flags & 0x1000000) return;
@@ -368,12 +368,12 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     effect.color.x = 255.0f;
     effect.color.y = 102.0f;
     effect.color.z = 0.0f;
-    car_get_pos(a, &posA);
-    car_get_pos(b, &posB);
-    car_get_prev_pos(a, &prevA);
-    car_get_prev_pos(b, &prevB);
-    car_get_body_mtx(a, matA);
-    car_get_body_mtx(b, matB);
+    car_get_pos(car_a, &posA);
+    car_get_pos(car_b, &posB);
+    car_get_prev_pos(car_a, &prevA);
+    car_get_prev_pos(car_b, &prevB);
+    car_get_body_mtx(car_a, matA);
+    car_get_body_mtx(car_b, matB);
     velA.x = posA.x - prevA.x;
     velA.y = posA.y - prevA.y;
     velA.z = posA.z - prevA.z;
@@ -387,8 +387,8 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     dir.y = posB.y - posA.y;
     dir.z = posB.z - posA.z;
     mathutil_vec_normalize_len(&dir);
-    car_get_ground_normal(a, &upA);
-    car_get_ground_normal(b, &upB);
+    car_get_ground_normal(car_a, &upA);
+    car_get_ground_normal(car_b, &upB);
     upA.x += 0.8 * dir.x;
     upA.y += 0.8 * dir.y;
     upA.z += 0.8 * dir.z;
@@ -402,11 +402,11 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     posA.z += dir.z;
     speed_sq = 3.0f * speed_sq;
     intensity = CLAMP_LOW_FIRST(speed_sq, 0.01f, 0.6f);
-    id = a;
+    id = car_a;
     sound_play_car_hit_se(id, intensity);
     effect.pos = posA;
     effect.vel = velA;
-    effect.car_index = a;
+    effect.car_index = car_a;
     mathutil_mtx_copy(matA, effect.mtx);
     effect_car_spawn_sparks(&effect, &upA, 0.3 * intensity, 0.7f);
     posB.x -= dir.x;
@@ -414,7 +414,7 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     posB.z -= dir.z;
     effect.pos = posB;
     effect.vel = velB;
-    effect.car_index = b;
+    effect.car_index = car_b;
     mathutil_mtx_copy(matB, effect.mtx);
     effect_car_spawn_sparks(&effect, &upB, 0.3 * intensity, 0.7f);
     if (intensity <= 0.2f) return;
@@ -422,9 +422,9 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     for (effectType = 1; effectType < 2; effectType++) {
         memset(&effect, 0, sizeof(effect));
         if (effect_car_vec_is_longer(&velA, &velB)) {
-            id = a;
+            id = car_a;
         } else {
-            id = b;
+            id = car_b;
         }
         effect.car_index = id;
         effect.type = ET_CAR_THUNDER01;

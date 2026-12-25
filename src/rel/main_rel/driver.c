@@ -60,7 +60,7 @@ extern void skl_set_mtxA_rot_from_x_axis(Vec3 *dir);
 DriverJointIds driver_joint_ids = {0x00, 0x01, 0x05, 0x07, 0x08, 0x0C, 0x0D, 0x10, 0x12, 0x17};
 
 void driver_load_for_cars(Car *cars, u32 count) {
-    Car *e;
+    Car *car;
     u32 i;
     s32 t;
     s32 j;
@@ -69,22 +69,22 @@ void driver_load_for_cars(Car *cars, u32 count) {
     Vec3 *vec;
 
     for (i = 0; i < count; i++) {
-        e = cars + i;
+        car = cars + i;
         for (t = 0; t < 3; t++) {
-            e->drivers[t] = 0;
+            car->drivers[t] = 0;
         }
     }
 
-    e = cars;
-    for (i = 0; i < count; i++, e++) {
-        c = e->kind;
+    car = cars;
+    for (i = 0; i < count; i++, car++) {
+        c = car->kind;
         if (c < 0) {
             continue;
         }
         if (c == 0x22 || c == 0x27) {
             continue;
         }
-        if (e->flags & 0x100000) {
+        if (car->flags & 0x100000) {
             continue;
         }
         for (j = 0; j < 3; j++) {
@@ -94,10 +94,10 @@ void driver_load_for_cars(Car *cars, u32 count) {
                 v = sels_get_partner_chara_id(c, (j - 1));
             }
             if (v >= 0) {
-                if (!(c >= 0x29 && e->parts != 0)) {
+                if (!(c >= 0x29 && car->parts != 0)) {
                     vec = 0;
                 } else {
-                    s16 k = e->parts[1].index; /* the cockpit */
+                    s16 k = car->parts[1].index; /* the cockpit */
                     if (k >= 0x19 && k <= 0x31) {
                         vec = &driver_cockpit_seat_offsets[k - 0x19];
                     } else {
@@ -106,12 +106,12 @@ void driver_load_for_cars(Car *cars, u32 count) {
                 }
                 if (vec) {
                     Vec3 seat_point;
-                    psvec_add(vec, parts_get_cockpit_point(e->parts), &seat_point);
+                    psvec_add(vec, parts_get_cockpit_point(car->parts), &seat_point);
                     vec = &seat_point;
                 }
-                e->drivers[j] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Driver), "driver.c", 0x9e);
-                if (e->drivers[j] != 0) {
-                    driver_load(c, v, e->drivers[j], e->archive_id, vec);
+                car->drivers[j] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Driver), "driver.c", 0x9e);
+                if (car->drivers[j] != 0) {
+                    driver_load(c, v, car->drivers[j], car->archive_id, vec);
                 }
             }
         }

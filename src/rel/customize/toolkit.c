@@ -47,8 +47,8 @@ void toolkit_rotate_rect_left(u8 *canvas, s16 left, s16 top, s16 right, s16 bott
 void toolkit_rotate_rect_right(u8 *canvas, s16 left, s16 top, s16 right, s16 bottom);
 void toolkit_flood_fill(u8 *canvas, s16 x, s16 y, GXColor color);
 void toolkit_draw_line(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
-void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
+void toolkit_draw_circle(u8 *canvas, s16 center_x, s16 center_y, s16 edge_x, s16 edge_y, GXColor color);
+void toolkit_fill_circle(u8 *canvas, s16 center_x, s16 center_y, s16 edge_x, s16 edge_y, GXColor color);
 
 void toolkit_use_draw(EmblemEditor *editor);
 void toolkit_use_erase(EmblemEditor *editor);
@@ -1177,9 +1177,9 @@ void toolkit_draw_line(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color
 }
 
 /* draws a circle with the pen: centre (x0, y0), through (x1, y1) */
-void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
-    s32 dx = x1 - x0;
-    s32 dy = y1 - y0;
+void toolkit_draw_circle(u8 *canvas, s16 center_x, s16 center_y, s16 edge_x, s16 edge_y, GXColor color) {
+    s32 dx = edge_x - center_x;
+    s32 dy = edge_y - center_y;
     s16 radius;
     f32 scale;
     f32 k;
@@ -1195,10 +1195,10 @@ void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     x_step_error = 1.0f + (2.0f + -4.0f * scale * radius);
     y = 0;
     while (x >= 0) {
-        toolkit_draw_point(canvas, x0 + x, y0 + y, color);
-        toolkit_draw_point(canvas, x0 - x, y0 + y, color);
-        toolkit_draw_point(canvas, x0 + x, y0 - y, color);
-        toolkit_draw_point(canvas, x0 - x, y0 - y, color);
+        toolkit_draw_point(canvas, center_x + x, center_y + y, color);
+        toolkit_draw_point(canvas, center_x - x, center_y + y, color);
+        toolkit_draw_point(canvas, center_x + x, center_y - y, color);
+        toolkit_draw_point(canvas, center_x - x, center_y - y, color);
         if (y_step_error < 0) {
             y++;
             y_step_error = y_step_error + (2.0f + 4.0f * y);
@@ -1217,9 +1217,9 @@ void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
 }
 
 /* fills a circle with the pen: centre (x0, y0), through (x1, y1) */
-void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
-    s32 dx = x1 - x0;
-    s32 dy = y1 - y0;
+void toolkit_fill_circle(u8 *canvas, s16 center_x, s16 center_y, s16 edge_x, s16 edge_y, GXColor color) {
+    s32 dx = edge_x - center_x;
+    s32 dy = edge_y - center_y;
     s16 radius;
     f32 scale;
     f32 k;
@@ -1235,8 +1235,8 @@ void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     x_step_error = 1.0f + (2.0f + -4.0f * scale * radius);
     y = 0;
     while (x >= 0) {
-        toolkit_draw_line(canvas, x0 - x, y0 - y, x0 + x, y0 - y, color);
-        toolkit_draw_line(canvas, x0 - x, y0 + y, x0 + x, y0 + y, color);
+        toolkit_draw_line(canvas, center_x - x, center_y - y, center_x + x, center_y - y, color);
+        toolkit_draw_line(canvas, center_x - x, center_y + y, center_x + x, center_y + y, color);
         if (y_step_error < 0) {
             y++;
             y_step_error = y_step_error + (2.0f + 4.0f * y);

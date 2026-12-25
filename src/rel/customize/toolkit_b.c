@@ -97,7 +97,7 @@ extern f32 mathutil_sin(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
@@ -115,7 +115,7 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scale, f32 icon_scale);
 void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 s32 customize_car_shop_view_callback(void *context);
-void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 value, s16 id, s16 unavailable, s16 level, s16 special, u32 icon, s16 left, s16 right);
+void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16 unavailable, s16 is_new, s16 owned, u32 icon, s16 left, s16 right);
 void customize_draw_selector(s16 x, s16 y, s16 z, s32 image);
 s32 customize_car_select_view_callback(void *context);
 void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavailable, s16 is_new, u32 icon, s16 left, s16 right);
@@ -516,7 +516,7 @@ S16Vec3 customize_emblem_paste_view_angles;
     sels_disp_weight_class(100.0f, 13.0f, alpha, level, 300, 381, 2, callback)
 #endif
 
-void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallback callback, f32 alpha) {
+void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, FontVertexCallback callback, f32 alpha) {
     char text[0x40];
     FontDrawPacket packet;
     FontDrawPacket icon;
@@ -526,7 +526,7 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
     s32 col;
     s32 row;
 
-    if (a == -1 || b == -1 || c == -1) {
+    if (body == -1 || cockpit == -1 || booster == -1) {
         customize_draw_car_spec(id, callback, alpha);
         return;
     }
@@ -548,7 +548,7 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
             font_set_vertex_callback(callback);
         }
         font_set_alpha(alpha);
-        font_printf("%s\n", parts_get_car_name(a, b, c, text, language));
+        font_printf("%s\n", parts_get_car_name(body, cockpit, booster, text, language));
     }
 
 #if VERSION != VERSION_JPN
@@ -564,7 +564,7 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
         font_set_vertex_callback(callback);
     }
     font_set_alpha(alpha);
-    font_printf("%s\n", parts_get_car_name(a, b, c, text, 0));
+    font_printf("%s\n", parts_get_car_name(body, cockpit, booster, text, 0));
 
     font_reset();
     font_enable_shadow();
@@ -582,14 +582,14 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
     font_set_alpha(alpha);
 
     font_set_pos(TOOLKIT_B_NAME_X, 332.0f);
-    font_printf("%s\n", parts_get_grade_name(customize_part_infos[a].grade, text, language));
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[body].grade, text, language));
     font_set_pos(TOOLKIT_B_NAME_X, 345.0f);
-    font_printf("%s\n", parts_get_grade_name(customize_part_infos[c].grade, text, language));
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[booster].grade, text, language));
     font_set_pos(TOOLKIT_B_NAME_X, 358.0f);
-    font_printf("%s\n", parts_get_grade_name(customize_part_infos[b].grade, text, language));
+    font_printf("%s\n", parts_get_grade_name(customize_part_infos[cockpit].grade, text, language));
 
-    weight = parts_get_total_weight(a, b, c);
-    parts_calc_car_parameters(a, b, c, &desc);
+    weight = parts_get_total_weight(body, cockpit, booster);
+    parts_calc_car_parameters(body, cockpit, booster, &desc);
 
     font_reset();
     font_enable_shadow();

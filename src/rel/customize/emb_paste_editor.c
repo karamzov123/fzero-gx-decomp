@@ -128,7 +128,7 @@ typedef struct {
 #include "game/game_main.h"
 
 
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 #include "rel/main_rel/task_manager.h"
 

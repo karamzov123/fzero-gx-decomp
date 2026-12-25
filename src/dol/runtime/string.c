@@ -10,7 +10,7 @@ char *strtok(char *string, const char *delimiters);
 char *strrchr(const char *str, int c);
 char *strchr(const char *str, int c);
 s32 strncmp(const char *s1, const char *s2, size_t n);
-int strcmp(const char *s1, const char *s2);
+int strcmp(const char *lhs_str, const char *rhs_str);
 char *strncat(char *dest, const char *src, size_t n);
 char *strcat(char *dest, const char *src);
 char *strncpy(char *dst, const char *src, size_t n);

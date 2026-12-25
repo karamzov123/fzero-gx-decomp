@@ -5,7 +5,7 @@
 #include "game/main_rel/car_types.h"
 
 /* rel/main_rel/enemy_ctrl_d.c */
-void enemy_ctrl_update_scripted_mode(CarBody *m);
+void enemy_ctrl_update_scripted_mode(CarBody *body);
 void enemy_ctrl_update_formation(CarBody *machine);
 
 #endif

@@ -175,7 +175,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
     s8 old;
     u32 num = 0;
     u32 flag = 0;
-    TaskManager *t;
+    TaskManager *manager;
     GameCamera *item;
     u32 mode;
     f32 f;
@@ -183,7 +183,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
     if (camera_manager == 0) {
         return -1;
     }
-    t = event_get_manager();
+    manager = event_get_manager();
     car_get_count();
     old = camera_manager->type;
     camera_manager->type = type;
@@ -279,7 +279,7 @@ s8 camera_set_type(s8 type, u32 car_index) {
         add_exec_event(camera_manager, event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, live_camera, 0x14));
     }
 
-    event_set_manager(t);
+    event_set_manager(manager);
     return old;
 }
 
@@ -345,20 +345,20 @@ void camera_reset_all_views(void) {
     if (reset) {
         LiveCamera saved;
         LiveCamera *live;
-        LiveCamera *s = &saved;
+        LiveCamera *camera = &saved;
 
         scale = get_aspect_ratio();
         live = live_camera;
         saved = *live;
         live_camera_init(live, 0, 0, scale);
-        live_camera->mode = s->mode;
-        live_camera->type_select = s->type_select;
-        live_camera->shot = s->shot;
-        live_camera->shot_preset = s->shot_preset;
-        live_camera->car_index = s->car_index;
-        live_camera->selected_car_index = s->selected_car_index;
-        live_camera->next_shot = s->next_shot;
-        live_camera->next_shot_preset = s->next_shot_preset;
+        live_camera->mode = camera->mode;
+        live_camera->type_select = camera->type_select;
+        live_camera->shot = camera->shot;
+        live_camera->shot_preset = camera->shot_preset;
+        live_camera->car_index = camera->car_index;
+        live_camera->selected_car_index = camera->selected_car_index;
+        live_camera->next_shot = camera->next_shot;
+        live_camera->next_shot_preset = camera->next_shot_preset;
         live_camera_init_shot(live_camera);
     }
 }

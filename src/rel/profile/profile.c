@@ -4538,7 +4538,7 @@ static inline void profile_free_robs(s16 idx) {
 }
 
 void profile_driver_exit(void) {
-    Car *e;
+    Car *car;
 
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4547,8 +4547,8 @@ void profile_driver_exit(void) {
     }
     profile_free_robs(profile_state.car);
     bitmap_free(profile_car_bitmap_ids[profile_state.car]);
-    e = &profile_machines[profile_state.car];
-    car_free_with_archive((s16)e->archive_id, e);
+    car = &profile_machines[profile_state.car];
+    car_free_with_archive((s16)car->archive_id, car);
 }
 
 #include "game/pad.h"

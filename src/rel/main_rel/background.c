@@ -2058,43 +2058,43 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
     static AvModelArchive **tables[] = {&background_model_archive, NULL};
     s32 n;
     u32 idx;
-    AvModelEntry *e;
+    AvModelEntry *entry;
     AvModelArchive ***p;
     s32 slen;
-    BackgroundNameRule *q;
+    BackgroundNameRule *rule;
     const char *s;
     s32 ok;
-    AvModelArchive *g;
+    AvModelArchive *archive;
     s32 res;
 
     p = tables;
     ok = 1;
     while (*p != 0) {
-        g = **p;
-        if (g == 0) {
+        archive = **p;
+        if (archive == 0) {
             p++;
             continue;
         }
-        e = g->entries;
-        n = g->count;
-        for (; n > 0; n--, e++) {
-            s = e->name;
+        entry = archive->entries;
+        n = archive->count;
+        for (; n > 0; n--, entry++) {
+            s = entry->name;
             slen = strlen(s);
-            q = name_rules;
-            for (idx = 0; q->name != 0; idx++, q++) {
-                switch (q->type) {
+            rule = name_rules;
+            for (idx = 0; rule->name != 0; idx++, rule++) {
+                switch (rule->type) {
                 case 0:
-                    res = mathutil_strn_equal(s, q->name, strlen(q->name));
+                    res = mathutil_strn_equal(s, rule->name, strlen(rule->name));
                     break;
                 case 1:
-                    res = mathutil_str_equal(s, q->name);
+                    res = mathutil_str_equal(s, rule->name);
                     break;
                 case 2: {
-                    s32 len = strlen(q->name);
+                    s32 len = strlen(rule->name);
                     if (len > slen) {
                         res = 0;
                     } else {
-                        res = mathutil_strn_equal(s + (slen - len), q->name, len);
+                        res = mathutil_strn_equal(s + (slen - len), rule->name, len);
                     }
                     break;
                 }
@@ -2103,7 +2103,7 @@ void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelC
                     break;
                 }
                 if (res != 0) {
-                    ok = callback(idx, e);
+                    ok = callback(idx, entry);
                 }
                 if (ok == 0) {
                     break;
@@ -2127,30 +2127,30 @@ void background_for_each_named_object(CourseObject *objects, s32 object_count, B
     s32 count = object_count;
     s32 i;
     s32 result;
-    BackgroundNameRule *r;
+    BackgroundNameRule *rule;
     char *name;
 
     result = 1;
     while (count > 0) {
         name = objects->models->lods->name;
         len = strlen(name);
-        r = rules;
+        rule = rules;
         i = 0;
-        while (r->name != NULL) {
+        while (rule->name != NULL) {
             s32 ok;
-            switch (r->type) {
+            switch (rule->type) {
             case 0:
-                ok = mathutil_strn_equal(name, r->name, strlen(r->name));
+                ok = mathutil_strn_equal(name, rule->name, strlen(rule->name));
                 break;
             case 1:
-                ok = mathutil_str_equal(name, r->name);
+                ok = mathutil_str_equal(name, rule->name);
                 break;
             case 2: {
-                s32 l = strlen(r->name);
+                s32 l = strlen(rule->name);
                 if (l > len) {
                     ok = 0;
                 } else {
-                    ok = mathutil_strn_equal(name + (len - l), r->name, l);
+                    ok = mathutil_strn_equal(name + (len - l), rule->name, l);
                 }
                 break;
             }
@@ -2168,7 +2168,7 @@ void background_for_each_named_object(CourseObject *objects, s32 object_count, B
                 break;
             }
             i++;
-            r++;
+            rule++;
         }
         if (!result) {
             break;

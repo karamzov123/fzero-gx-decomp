@@ -130,7 +130,7 @@ void font_set_vertex_callback_param(f32 value);
 void font_set_skip_draw_setup(u8 value);
 void font_set_clip_enabled(u8 value);
 void font_set_clip_rect(s16 x, s16 y, s16 width, s16 height);
-u32 font_ascii_to_sjis(u32 c);
+u32 font_ascii_to_sjis(u32 code);
 s32 font_parse_char_code(const u8 *value);
 s32 font_parse_tag(u8 *text, FontState *state);
 u32 font_get_char_advance(u32 c, FontState *state, const FontInfo *font);
@@ -959,18 +959,18 @@ void font_set_clip_rect(s16 x, s16 y, s16 width, s16 height) {
     font_state.clip_height = height;
 }
 
-u32 font_ascii_to_sjis(u32 c) {
-    if ((u16)c >= 'A' && (u16)c <= 'Z') {
-        return c + 0x821F;
+u32 font_ascii_to_sjis(u32 code) {
+    if ((u16)code >= 'A' && (u16)code <= 'Z') {
+        return code + 0x821F;
     }
-    if ((u16)c >= 'a' && (u16)c <= 'z') {
-        return c + 0x8220;
+    if ((u16)code >= 'a' && (u16)code <= 'z') {
+        return code + 0x8220;
     }
-    if ((u16)c >= '0' && (u16)c <= '9') {
-        return c + 0x821F;
+    if ((u16)code >= '0' && (u16)code <= '9') {
+        return code + 0x821F;
     }
 
-    switch ((u8)c) {
+    switch ((u8)code) {
     case '!':
         return 0x8149;
     case '"':
@@ -1043,7 +1043,7 @@ u32 font_ascii_to_sjis(u32 c) {
         return 0x8160;
     }
 
-    return c;
+    return code;
 }
 
 s32 font_parse_char_code(const u8 *value) {
@@ -1587,7 +1587,7 @@ static s32 get_tex_id(FontInfo *font, u16 ch) {
 
 /* Draws a string with the current font state. GFZP01 reads the Latin-1 letters 0xA0..0xFF as one byte and draws accented
  * ones as a base letter plus an accent sprite. */
-void font_print(const char *s) {
+void font_print(const char *text) {
     static const FontColor shadow_color = {0, 0, 0, 0};
 #if VERSION == VERSION_PAL
     FontDrawPacket pkt;
@@ -1655,7 +1655,7 @@ void font_print(const char *s) {
 #endif
 
     p = NULL;
-    if (s == NULL && font_null_text_seen[0] == 0) {
+    if (text == NULL && font_null_text_seen[0] == 0) {
         font_null_text_seen[0] = 1;
         return;
     }
@@ -1678,14 +1678,14 @@ void font_print(const char *s) {
     case 0:
         break;
     case 8:
-        state->y -= font_get_height(s) / 2.0f;
+        state->y -= font_get_height(text) / 2.0f;
         break;
     case 0x10:
-        state->y -= font_get_height(s);
+        state->y -= font_get_height(text);
         break;
     }
 
-    for (; *(const u8 *)s != 0; s++) {
+    for (; *(const u8 *)text != 0; text++) {
 #if VERSION == VERSION_PAL
         accent_idx = 0;
         accent = NULL;
@@ -1695,8 +1695,8 @@ void font_print(const char *s) {
         }
         if (first) {
             first = 0;
-            width = font_get_width(s);
-            count = font_get_char_count(s);
+            width = font_get_width(text);
+            count = font_get_char_count(text);
             if ((state->align & 4) && state->width > width) {
                 spacing = (state->width - width) / (count - 1);
             } else {
@@ -1704,19 +1704,19 @@ void font_print(const char *s) {
             }
         }
 #if VERSION == VERSION_PAL
-        c = *(const u8 *)s;
+        c = *(const u8 *)text;
         if (state->flags & 0x20000000) {
             c = font_to_upper(c);
         }
         if (c < 0x80) {
             if ((pkt.flags & 0x400000) && c != '\n' && c != ' ' &&
                 (font_furigana_markup == 0 || (c != '[' && c != ']'))) {
-                c = font_parse_char_code((const u8 *)s);
+                c = font_parse_char_code((const u8 *)text);
                 if (c >= 0x80) {
-                    s += 6;
+                    text += 6;
                 } else {
-                    if (c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
-                        s += (s8)n;
+                    if (c == '/' && (s8)(n = font_parse_tag((u8 *)text, state)) != 0) {
+                        text += (s8)n;
                         pkt.color = state->color;
                         pkt.color_add = state->color_add;
                         continue;
@@ -1725,8 +1725,8 @@ void font_print(const char *s) {
                 }
             }
             if (c < 0x80) {
-                if (c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
-                    s += (s8)n;
+                if (c == '/' && (s8)(n = font_parse_tag((u8 *)text, state)) != 0) {
+                    text += (s8)n;
                     pkt.color = state->color;
                     pkt.color_add = state->color_add;
                     continue;
@@ -1745,14 +1745,14 @@ void font_print(const char *s) {
                 if (font_furigana_markup != 0 && c == '[') {
                     len = 0;
                     do {
-                        s++;
-                        n = font_parse_char_code((const u8 *)s);
+                        text++;
+                        n = font_parse_char_code((const u8 *)text);
                         if ((u16)n >= 0x80) {
-                            mem_util_copy(&buf[len], s, 2);
-                            s++;
+                            mem_util_copy(&buf[len], text, 2);
+                            text++;
                             len += 2;
                         } else if ((u16)n != ']') {
-                            buf[len++] = *s;
+                            buf[len++] = *text;
                         }
                     } while ((u16)n != ']');
                     buf[len] = 0;
@@ -1784,7 +1784,7 @@ void font_print(const char *s) {
                 font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         } else if (c >= 0xA0) {
-            base = font_get_base_code((const u8 *)s, state->font);
+            base = font_get_base_code((const u8 *)text, state->font);
             if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
                 adv = font_get_char_advance(' ', state, font);
                 state->x += font_advance(state, adv);
@@ -1795,7 +1795,7 @@ void font_print(const char *s) {
                 c = font_to_upper(c);
             }
             adv = font_get_char_advance(c, state, font);
-            accent_idx = font_get_accent_index((const u8 *)s);
+            accent_idx = font_get_accent_index((const u8 *)text);
             accent = font_get_accent(c, state->font, accent_idx);
             if (accent == NULL) {
                 accent_idx = 0;
@@ -1805,7 +1805,7 @@ void font_print(const char *s) {
                 font_find_glyph(font, state, &pkt, &c, &adv, &p);
             }
         } else {
-            c = (c << 8) | *(const u8 *)++s;
+            c = (c << 8) | *(const u8 *)++text;
             adv = font_get_char_advance(c, state, font);
             if (c == 0x8140) {
                 state->x += font_advance(state, adv);
@@ -1816,7 +1816,7 @@ void font_print(const char *s) {
             }
         }
 #else
-        ch = *(const u8 *)s;
+        ch = *(const u8 *)text;
         c = ch;
         if ((state->flags & 0x20000000) && (u16)c >= 'a' && (u16)c <= 'z') {
             c = ch - 0x20;
@@ -1824,12 +1824,12 @@ void font_print(const char *s) {
         if ((u16)c < 0x80) {
             if ((pkt.flags & 0x400000) && (u16)c != '\n' && (u16)c != ' ' &&
                 (font_furigana_markup == 0 || ((u16)c != '[' && (u16)c != ']'))) {
-                c = font_parse_char_code((const u8 *)s);
+                c = font_parse_char_code((const u8 *)text);
                 if ((u16)c >= 0x80) {
-                    s += 6;
+                    text += 6;
                 } else {
-                    if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
-                        s += (s8)n;
+                    if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)text, state)) != 0) {
+                        text += (s8)n;
                         pkt.color = state->color;
                         pkt.color_add = state->color_add;
                         continue;
@@ -1838,8 +1838,8 @@ void font_print(const char *s) {
                 }
             }
             if ((u16)c < 0x80) {
-                if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)s, state)) != 0) {
-                    s += (s8)n;
+                if ((u16)c == '/' && (s8)(n = font_parse_tag((u8 *)text, state)) != 0) {
+                    text += (s8)n;
                     pkt.color = state->color;
                     pkt.color_add = state->color_add;
                     continue;
@@ -1858,14 +1858,14 @@ void font_print(const char *s) {
                 if (font_furigana_markup != 0 && (u16)c == '[') {
                     len = 0;
                     do {
-                        s++;
-                        c = font_parse_char_code((const u8 *)s);
+                        text++;
+                        c = font_parse_char_code((const u8 *)text);
                         if ((u16)c >= 0x80) {
-                            mem_util_copy(&buf[len], s, 2);
-                            s++;
+                            mem_util_copy(&buf[len], text, 2);
+                            text++;
                             len += 2;
                         } else if ((u16)c != ']') {
-                            buf[len++] = *s;
+                            buf[len++] = *text;
                         }
                     } while ((u16)c != ']');
                     buf[len] = 0;
@@ -1914,7 +1914,7 @@ void font_print(const char *s) {
             u16 *q;
             s32 i;
 
-            c = (((u16)c << 8) | *(const u8 *)++s) & 0xFFFF;
+            c = (((u16)c << 8) | *(const u8 *)++text) & 0xFFFF;
             if (c == 0x8140) {
                 adv = font_get_char_advance(c, state, font);
                 state->x += font_advance(state, adv);
@@ -2067,10 +2067,10 @@ void font_print(const char *s) {
     case 0:
         break;
     case 8:
-        state->y += font_get_height(s) / 2.0f;
+        state->y += font_get_height(text) / 2.0f;
         break;
     case 0x10:
-        state->y += font_get_height(s);
+        state->y += font_get_height(text);
         break;
     }
 }
@@ -3232,20 +3232,20 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
 /* GFZP01: Latin-1 letters and marks above 0x80 that the word wrap treats like letters. Every character is
  * listed: MWCC merges the consecutive compares into the three range tests, and the 73 compares make the
  * function too long for -inline auto (over 30 front-end statements), which is why retail calls it. */
-s32 font_is_extended_word_char(u8 c) {
-    if (c == 0x99 || c == 0x9F || c == 0xA1 || c == 0xA9 || c == 0xAE || c == 0xB0 ||
-        c == 0xBD || c == 0xBE || c == 0xBF || c == 0xC0 || c == 0xC1 || c == 0xC2 ||
-        c == 0xC3 || c == 0xC4 || c == 0xC5 || c == 0xC6 || c == 0xC7 || c == 0xC8 ||
-        c == 0xC9 || c == 0xCA || c == 0xCB || c == 0xCC || c == 0xCD || c == 0xCE ||
-        c == 0xCF || c == 0xD0 || c == 0xD1 || c == 0xD2 || c == 0xD3 || c == 0xD4 ||
-        c == 0xD5 || c == 0xD6 || c == 0xD8 || c == 0xD9 || c == 0xDA || c == 0xDB ||
-        c == 0xDC || c == 0xDD || c == 0xDE || c == 0xDF || c == 0xE0 || c == 0xE1 ||
-        c == 0xE2 || c == 0xE3 || c == 0xE4 || c == 0xE5 || c == 0xE6 || c == 0xE7 ||
-        c == 0xE8 || c == 0xE9 || c == 0xEA || c == 0xEB || c == 0xEC || c == 0xED ||
-        c == 0xEE || c == 0xEF || c == 0xF0 || c == 0xF1 || c == 0xF2 || c == 0xF3 ||
-        c == 0xF4 || c == 0xF5 || c == 0xF6 || c == 0xF8 || c == 0xF9 || c == 0xFA ||
-        c == 0xFB || c == 0xFC || c == 0xFD || c == 0xFE || c == 0xFF || c == 0xAB ||
-        c == 0xBB) {
+s32 font_is_extended_word_char(u8 code) {
+    if (code == 0x99 || code == 0x9F || code == 0xA1 || code == 0xA9 || code == 0xAE || code == 0xB0 ||
+        code == 0xBD || code == 0xBE || code == 0xBF || code == 0xC0 || code == 0xC1 || code == 0xC2 ||
+        code == 0xC3 || code == 0xC4 || code == 0xC5 || code == 0xC6 || code == 0xC7 || code == 0xC8 ||
+        code == 0xC9 || code == 0xCA || code == 0xCB || code == 0xCC || code == 0xCD || code == 0xCE ||
+        code == 0xCF || code == 0xD0 || code == 0xD1 || code == 0xD2 || code == 0xD3 || code == 0xD4 ||
+        code == 0xD5 || code == 0xD6 || code == 0xD8 || code == 0xD9 || code == 0xDA || code == 0xDB ||
+        code == 0xDC || code == 0xDD || code == 0xDE || code == 0xDF || code == 0xE0 || code == 0xE1 ||
+        code == 0xE2 || code == 0xE3 || code == 0xE4 || code == 0xE5 || code == 0xE6 || code == 0xE7 ||
+        code == 0xE8 || code == 0xE9 || code == 0xEA || code == 0xEB || code == 0xEC || code == 0xED ||
+        code == 0xEE || code == 0xEF || code == 0xF0 || code == 0xF1 || code == 0xF2 || code == 0xF3 ||
+        code == 0xF4 || code == 0xF5 || code == 0xF6 || code == 0xF8 || code == 0xF9 || code == 0xFA ||
+        code == 0xFB || code == 0xFC || code == 0xFD || code == 0xFE || code == 0xFF || code == 0xAB ||
+        code == 0xBB) {
         return 1;
     }
     return 0;

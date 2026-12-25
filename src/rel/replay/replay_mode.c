@@ -103,7 +103,7 @@ void replay_mode_read_replay(void) {
     u32 j;
     u8 cars[4];
     u8 colors[4];
-    MachineEntrant *e;
+    MachineEntrant *entrant;
     u8 *src;
     replay_mode_stream = boot_picture_image_ptr;
     replay_mode_bit_pos = 0;
@@ -145,13 +145,13 @@ void replay_mode_read_replay(void) {
 #endif
             } else {
                 replay_mode_entrants[idx].car = game_grid_slots[i].car;
-                e = &replay_mode_entrants[idx];
-                e->color = 1 << game_grid_slots[i].color;
-                e->balance = game_grid_slots[i].balance;
-                e->part_count = 0;
-                e->emblem_count = 0;
-                e->cleared_byte = 0;
-                e->cleared_lead_byte = 0;
+                entrant = &replay_mode_entrants[idx];
+                entrant->color = 1 << game_grid_slots[i].color;
+                entrant->balance = game_grid_slots[i].balance;
+                entrant->part_count = 0;
+                entrant->emblem_count = 0;
+                entrant->cleared_byte = 0;
+                entrant->cleared_lead_byte = 0;
                 mem_util_set(replay_mode_entrants[i].name, 0x41, 5);
             }
             n++;

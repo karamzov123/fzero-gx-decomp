@@ -1097,7 +1097,7 @@ static void name_entry_set_name_if_empty(void) {
 }
 
 void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-    NameEntryLine *n;
+    NameEntryLine *line;
     u32 i;
 
     NameEntryPage *first_page;
@@ -1128,28 +1128,28 @@ void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager
     }
 #endif
     for (i = 0; i < option_name_entry_work->page_count; i++) {
-        n = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
-        av_copy_memset_lc(n, 0, sizeof(*n));
-        n->page = i;
+        line = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
+        av_copy_memset_lc(line, 0, sizeof(*line));
+        line->page = i;
         switch ((u8)i) {
         case 0:
-            n->y = 0xb2;
-            n->glyph_size = name_entry_glyph_size(0);
+            line->y = 0xb2;
+            line->glyph_size = name_entry_glyph_size(0);
             break;
         case 1:
-            n->y = 0x114;
-            n->glyph_size = name_entry_glyph_size(1);
+            line->y = 0x114;
+            line->glyph_size = name_entry_glyph_size(1);
             break;
         case 2:
-            n->y = 0x139;
-            n->glyph_size = name_entry_glyph_size(2);
+            line->y = 0x139;
+            line->glyph_size = name_entry_glyph_size(2);
             break;
         case 3:
-            n->y = 0x54;
-            n->glyph_size = name_entry_glyph_size(1);
+            line->y = 0x54;
+            line->glyph_size = name_entry_glyph_size(1);
             break;
         }
-        event_set("name_entry_line", (TaskCallback)option_name_entry_line_task, n, 0xb);
+        event_set("name_entry_line", (TaskCallback)option_name_entry_line_task, line, 0xb);
     }
     option_name_entry_work->port = port;
     first_page = option_name_entry_work->pages;

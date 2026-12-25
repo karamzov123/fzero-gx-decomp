@@ -8,7 +8,7 @@
 
 void font_set_vertex_callback(FontVertexCallback callback);
 void sprite_outline_callback(const struct FontDrawPacket *packet, struct FontVertex *vertices);
-void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallback callback, f32 alpha);
+void customize_draw_custom_car_spec(s16 id, s16 body, s16 cockpit, s16 booster, FontVertexCallback callback, f32 alpha);
 void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha);
 void customize_set_scissor(const struct FontDrawPacket *packet, struct FontVertex *vertices);
 void customize_set_slot_scissor(const struct FontDrawPacket *packet, struct FontVertex *vertices);

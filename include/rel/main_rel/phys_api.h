@@ -41,7 +41,7 @@ void phys_set_obj_force(PhysObj *base, void *value);
 void phys_set_obj_accel(PhysObj *base, void *value);
 void phys_set_obj_ang_vel(PhysObj *base, Vec3 *value);
 void phys_set_obj_air_drag(PhysObj *base, f32 value);
-void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
+void phys_test_draw_floor_grid(s16 columns, s16 rows, f32 w, f32 h);
 void phys_test_edit_params(PhysObj *objs, s16 count);
 void phys_init_shadow_view(f32 width, f32 height);
 s32 phys_shadow_volumes_view_callback(void *context);

@@ -13,7 +13,7 @@ void coli_calc_mtxA_on_road(ColiProbe *road, s32 point_only, Vec3 *out, f32 pos,
 void coli_get_road_point(ColiProbe *road, f32 pos, Vec3 *out);
 void coli_calc_road_frames(f32 ratio, s32 index, CurveCache *curve_cache);
 int coli_is_sect_range_joined(int current, int next, int limit);
-int coli_is_sect_range_without_cylinder_change(int a, int b, int c);
+int coli_is_sect_range_without_cylinder_change(int a, int b, int sect_count);
 int coli_is_sect_range_without_split(int a, int b, int c);
 int coli_is_sect_range_without_merge(int a, int b, int c);
 u32 coli_get_trigger_area_flags(void *pos, u32 mask);

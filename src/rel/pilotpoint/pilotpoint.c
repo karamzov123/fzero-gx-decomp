@@ -3618,7 +3618,7 @@ void pilotpoint_machine_get_main(void) {
 extern u8 memcard_get_busy_slots(void);
 extern s32 memcard_get_probe_result(u32);
 extern void memcard_make_file_comment(u32, void *);
-extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
+extern void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
 extern int memcard_has_succeeded(void);
 void pilotpoint_memcard_disp(void *context);
 

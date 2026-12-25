@@ -430,7 +430,7 @@ extern void GXPokeDither(GXBool dither);
 
 extern void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
 
-extern void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
+extern void GXSetScissor(u32 left, u32 top, u32 width, u32 height);
 
 extern void GXSetCullMode(GXCullMode mode);
 
@@ -511,7 +511,7 @@ extern void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
 
 extern void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio);
 
-extern void GXSetTevOp(GXTevStageID id, GXTevMode mode);
+extern void GXSetTevOp(GXTevStageID stage, GXTevMode mode);
 
 extern void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel);
 
@@ -536,7 +536,7 @@ extern GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
 
 extern void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 
-extern void GXSetCurrentMtx(u32 id);
+extern void GXSetCurrentMtx(u32 value);
 
 extern void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
 

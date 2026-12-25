@@ -1724,7 +1724,7 @@ void sel_course_exit(void) {
 
 /* fzgx:begin sel_machine_init */
 void sel_machine_init(void) {
-    RaceSelect *g;
+    RaceSelect *select;
     RaceSelectPlayer *player;
     s16 j;
     s16 i;
@@ -1733,8 +1733,8 @@ void sel_machine_init(void) {
     s64 result;
     count = 4;
     bitmap_free(159);
-    g = &race_select;
-    if (!(g->flags & 0x80000000) && mode_prev_submode != SMD_SEL_CUST_LOAD) {
+    select = &race_select;
+    if (!(select->flags & 0x80000000) && mode_prev_submode != SMD_SEL_CUST_LOAD) {
         sel_load_vehicle_archive(sel_car_models);
     }
     if (mode_prev_submode != SMD_SEL_CUST_LOAD && mode_prev_submode != SMD_SEL_MACHINE) {
@@ -1760,7 +1760,7 @@ void sel_machine_init(void) {
     }
     sel_car_map_col_num = 19;
     sel_car_map_row_num = 6;
-    if (g->flags & 0x40000000) {
+    if (select->flags & 0x40000000) {
         if (sels_use_normal_car_map == 0) {
             sel_car_map_col_num = 19;
             sel_car_map_row_num = 2;
@@ -1788,7 +1788,7 @@ void sel_machine_init(void) {
         sel_rob_lod_mask = table[mode];
     }
     if (mode == 0) {
-        g->flags |= 0x08000000;
+        select->flags |= 0x08000000;
         race_select.players[0].car = -1;
         race_select.players[1].car = -1;
         race_select.players[2].car = -1;
@@ -1798,26 +1798,26 @@ void sel_machine_init(void) {
     } else {
         sel_init_player_cars();
     }
-    if (g->flags & 0x20000000) {
+    if (select->flags & 0x20000000) {
         count = 1;
     }
-    if (!(g->flags & 0x80000000)) {
+    if (!(select->flags & 0x80000000)) {
         if (mode_prev_submode != SMD_SEL_CUST_LOAD) {
             sels_init_views(sel_car_map_view, 1, screen_get_fb_width(), 480);
-            if ((g->flags & 0x40000000) && sels_use_normal_car_map == 0) {
+            if ((select->flags & 0x40000000) && sels_use_normal_car_map == 0) {
                 sels_init_views(sel_car_views, count, screen_get_fb_width(), 480);
-                if (g->flags & 0x1000) {
+                if (select->flags & 0x1000) {
                     sels_init_views(sel_rob_views, count, screen_get_fb_width(), 480);
                 } else {
                     sels_init_views(sel_rob_views, count, screen_get_fb_width() >> 1, 240);
                 }
             } else {
                 sels_init_views(sel_car_views, count, screen_get_fb_width() >> 1, 240);
-                if (!(g->flags & 0x100)) {
+                if (!(select->flags & 0x100)) {
                     sels_init_views(sel_rob_views, count, screen_get_fb_width() >> 1, 240);
                 }
             }
-            if (g->flags & 0x100) {
+            if (select->flags & 0x100) {
                 bitmap_load(160);
             }
         }
@@ -1840,7 +1840,7 @@ void sel_machine_init(void) {
         sound_se_play(0xa9122600);
     }
     race_select.show_button_guide = 1;
-    if (g->flags & 0x40000000) {
+    if (select->flags & 0x40000000) {
         sels_clear_emb_projections();
         sels_clear_emblem_car_models();
         for (i = 4; i < 8; i++) {
@@ -1927,7 +1927,7 @@ void sel_init_custom_car_cells(void) {
     s16 i;
     s16 row;
     s16 col;
-    MachineRecord *e;
+    MachineRecord *record;
 
     for (i = 0x29; i <= 0x30; i++) {
         s16 idx;
@@ -1936,9 +1936,9 @@ void sel_init_custom_car_cells(void) {
                     sel_car_map_row_num, sel_car_map_col_num);
         idx = i - 0x29;
         sel_car_map[row][col].flags |= 0x20000000;
-        e = &sel_custom_car_records[idx];
-        if (e->flags & 0x80000000) {
-            e->entrant.car = i;
+        record = &sel_custom_car_records[idx];
+        if (record->flags & 0x80000000) {
+            record->entrant.car = i;
             sel_car_map[row][col].flags &= ~0x40000000;
         }
     }
@@ -2156,7 +2156,7 @@ void sel_machine_main(void) {
 
 /* fzgx:begin sel_machine_exit */
 void sel_machine_exit(void) {
-    RaceSelect *s;
+    RaceSelect *select;
     s32 offset;
     s16 i;
     s16 n;
@@ -2166,12 +2166,12 @@ void sel_machine_exit(void) {
     if (mode_next_submode == SMD_SEL_CONFIG) {
         s16 *submode;
 
-        s = &race_select;
+        select = &race_select;
         i = 0;
         submode = *(s16 (*)[4])&mode_current_submode;
         offset = 0;
         while (i < 4) {
-            sels_clear_player_state(&s->screen_states[*submode - 0xe].player_states[i]);
+            sels_clear_player_state(&select->screen_states[*submode - 0xe].player_states[i]);
             i++;
         }
     }
@@ -2184,17 +2184,17 @@ void sel_machine_exit(void) {
 
     sel_machine_exit_hook(&race_select);
 
-    s = &race_select;
+    select = &race_select;
 
-    if ((s->flags & 0x80000000) == 0 && mode_next_submode != SMD_SEL_CUST_LOAD) {
+    if ((select->flags & 0x80000000) == 0 && mode_next_submode != SMD_SEL_CUST_LOAD) {
         n = 4;
-        if (s->flags & 0x20000000) {
+        if (select->flags & 0x20000000) {
             n = 1;
         }
         sels_free_views(sel_rob_views, n);
         sels_free_views(sel_car_views, n);
         sels_free_views(sel_car_map_view, 1);
-        if (s->flags & 0x100) {
+        if (select->flags & 0x100) {
             bitmap_free(0xa0);
         }
     }
@@ -2206,14 +2206,14 @@ void sel_machine_exit(void) {
         sels_init_car_color_sets();
     }
 
-    if (s->flags & 0x40000000) {
+    if (select->flags & 0x40000000) {
         if (race_select.players[0].car == CAR_BFALCON) {
             race_select.balance[0] = 0x32;
         }
         sound_counter_set(race_select.balance[0], 0);
     }
 
-    if (s->flags & 0x40000000) {
+    if (select->flags & 0x40000000) {
         sels_free_emb_projections();
         sels_free_emblem_car_models();
     } else {
@@ -3225,15 +3225,15 @@ void sel_config_exit(void) {
     for (i = 0; i < 4; i++) {
         value = race_select.players[i].car;
         if (value < 0 || value > 0x28) {
-            MachineRecord *p = &game_get_machine_records_ptr()[i];
-            flags = p->flags;
+            MachineRecord *record = &game_get_machine_records_ptr()[i];
+            flags = record->flags;
             if ((flags & 0x80000000) == 0)
                 continue;
             if (mode_next_submode == SMD_SEL_MACHINE)
-                p->flags = flags & 0x3fffffff;
-            if ((p->flags & 0x40000000) != 0)
+                record->flags = flags & 0x3fffffff;
+            if ((record->flags & 0x40000000) != 0)
                 continue;
-            value = p->car;
+            value = record->car;
         }
         if (sel_car_color != (s16)(sel_car_color + sel_car_models[value].cv % 4)) {
             av_load_init_archive_textures(sel_car_models[value].lods[sel_config_car_lod].info, sel_car_models[value].tex[sel_car_color % 4]);
@@ -4114,18 +4114,18 @@ void sel_load_vehicle_archive(Car *cars) {
         CarLoadEntry entries[41];
         i = 0;
         {
-            CarLoadEntry *p = entries;
+            CarLoadEntry *entry = entries;
             u32 zero = i;
             u32 one = 1;
 
             while (i < 41) {
-                car_init_load_entry(i, p);
-                p->index = i;
+                car_init_load_entry(i, entry);
+                entry->index = i;
                 i++;
-                p->color_mask = zero;
-                p->color_mask |= one << sel_car_color;
-                p->lod_mask = one << sel_car_lod;
-                p++;
+                entry->color_mask = zero;
+                entry->color_mask |= one << sel_car_color;
+                entry->lod_mask = one << sel_car_lod;
+                entry++;
             }
             sel_vehicle_archive[0] = archive_load("vehicle/vehicle_sel.arc.lz");
             archive_set_enabled(1);
@@ -5111,10 +5111,10 @@ s16 sel_update_car_map(RaceSelect *setup) {
             sels_set_player_decision(i, 0, 1);
             custom = setup->players[i].car - 41;
             if (custom >= 0) {
-                MachineRecord *p = &sel_custom_car_records[custom];
+                MachineRecord *record = &sel_custom_car_records[custom];
 
-                if ((p->flags & 0x80000000) && !(p->flags & 0x40000000)) {
-                    sound_play_car_select_se(p->car);
+                if ((record->flags & 0x80000000) && !(record->flags & 0x40000000)) {
+                    sound_play_car_select_se(record->car);
                 } else {
                     sound_play_car_select_se(setup->players[i].car);
                 }

@@ -366,7 +366,7 @@ MotaKey *motasglist_find_next_key(MotaList *list, s32 slot) {
     MotaGroup *group;
     u16 flags;
     MotaMotion *motion;
-    MotaKeyRange *t;
+    MotaKeyRange *range;
     u8 n;
     MotaKey *keys;
     s32 frame;
@@ -380,7 +380,7 @@ MotaKey *motasglist_find_next_key(MotaList *list, s32 slot) {
     flags = list->flags;
     motion = mota_current_motion(group, flags);
 
-    t = &motion->key_ranges[slot];
+    range = &motion->key_ranges[slot];
     frame = list->skeleton->motion.frame;
     if (list->group >= list->group_count) {
         keys = list->extra_keys;
@@ -388,7 +388,7 @@ MotaKey *motasglist_find_next_key(MotaList *list, s32 slot) {
         keys = list->keys;
     }
 
-    n = t->count;
+    n = range->count;
     if (n != 0 || keys != NULL) {
         if (list->flags & MOTA_FILE) {
             MotaKey *k;
@@ -398,7 +398,7 @@ MotaKey *motasglist_find_next_key(MotaList *list, s32 slot) {
             if (n == 0) {
                 return NULL;
             }
-            base = &keys[t->start];
+            base = &keys[range->start];
             k = base;
             for (j = 0; j < n; j++) {
                 if ((u16)frame < k->frame) {
@@ -411,7 +411,7 @@ MotaKey *motasglist_find_next_key(MotaList *list, s32 slot) {
             }
             return &base[j];
         } else {
-            u16 start = t->start;
+            u16 start = range->start;
             u16 cur;
             MotaKey *k;
             u16 best = 0xFFFF;
@@ -447,7 +447,7 @@ MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot) {
     MotaGroup *group;
     u16 flags;
     MotaMotion *motion;
-    MotaKeyRange *t;
+    MotaKeyRange *range;
     u8 n;
     MotaKey *keys;
     s32 frame;
@@ -461,7 +461,7 @@ MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot) {
     flags = list->flags;
     motion = mota_current_motion(group, flags);
 
-    t = &motion->key_ranges[slot];
+    range = &motion->key_ranges[slot];
     frame = list->skeleton->motion.frame;
     if (list->group >= list->group_count) {
         keys = list->extra_keys;
@@ -469,14 +469,14 @@ MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot) {
         keys = list->keys;
     }
 
-    n = t->count;
+    n = range->count;
     if (n != 0 || keys != NULL) {
         if (list->flags & MOTA_FILE) {
             MotaKey *k;
             MotaKey *base;
             s32 j;
 
-            base = &keys[t->start];
+            base = &keys[range->start];
             k = base;
             for (j = 0; j < n; j++) {
                 if ((u16)frame < k->frame) {
@@ -489,7 +489,7 @@ MotaKey *motasglist_find_cur_key(MotaList *list, s32 slot) {
             }
             return &base[j - 1];
         } else {
-            u16 start = t->start;
+            u16 start = range->start;
             u16 cur;
             MotaKey *k;
             u16 best = 0xFFFF;

@@ -135,7 +135,7 @@ void AhxDecoderFinish(void);
 u32 AhxDecoderInit(const char *version);
 
 /* ahx_synth.c, ahx_synthobj.c, ahx_transform.c */
-void AhxSynthApplyMatrix(f32 *in, f32 *m, f32 *out);
+void AhxSynthApplyMatrix(f32 *in, f32 *matrix, f32 *out);
 int AhxGetTimeStub(void);
 void AhxSynthDestroy(AhxSynth *synth);
 AhxSynth *AhxSynthCreate(AhxSynth *synth, u32 size);

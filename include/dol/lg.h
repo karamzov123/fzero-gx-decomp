@@ -85,7 +85,7 @@ s32 LGOpen(s32 index, LGHandle *out);
 s32 LGClose(LGHandle handle);
 s32 LGRead(LGStatus *out);
 s32 LGDownloadForceEffect(LGHandle handle, u32 *effect_id, const LGForceEffect *params);
-s32 LGUpdateForceEffect(u32 effect_id, const LGForceEffect *params);
+s32 LGUpdateForceEffect(u32 effectId, const LGForceEffect *params);
 s32 LGStartForceEffect(u32 effect_id);
 s32 LGStopForceEffect(u32 effect_id);
 s32 LGDestroyForceEffect(u32 effect_id);

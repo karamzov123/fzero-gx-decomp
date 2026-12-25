@@ -159,7 +159,7 @@ typedef void (*Cb)(const char *, ...);
  * unprototyped, as retail calls them. */
 extern void mathutil_mtxA_project_to_screen_culled();
 extern void mathutil_mtxA_from_mtxB();
-extern void phys_print_info(PhysObj *base, s16 x, s16 y, Cb cb);
+extern void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print);
 
 /* Retail holds the physics tables as separate scalars (phys_pylon_objs .. phys_etank_count: six {object array
  * pointer u32, entry count s16} pairs, then the 0x294-byte phys_shadow object) addressed off one base

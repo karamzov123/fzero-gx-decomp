@@ -440,7 +440,7 @@ void ghost_init(void) {
     ghost_title_exit_count = 0;
 }
 
-void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
+void ghost_load(TaskManager *calc_manager, TaskManager *draw_manager, u8 race_type, u8 course) {
     LoadHandle file1;
     LoadHandle file2;
     char path1[0x100];
@@ -471,11 +471,11 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     }
     ghost_calc_event = 0;
     ghost_disp_event = 0;
-    ghost_calc_event_manager = a;
-    ghost_disp_event_manager = b;
-    event_set_manager(a);
+    ghost_calc_event_manager = calc_manager;
+    ghost_disp_event_manager = draw_manager;
+    event_set_manager(calc_manager);
     ghost_calc_event = event_set("GhostCalc", GhostCalc, 0, 0x1D);
-    event_set_manager(b);
+    event_set_manager(draw_manager);
     ghost_disp_event = event_set("GhostDisp", GhostDisp, 0, 0x1A);
     ghost_too_big_to_save = 0;
     ghost_next_state = -1;
@@ -717,7 +717,7 @@ void ghost_setup_race(s32 is_replay) {
     GhostFrame *recs;
     f32 acc;
     u32 last;
-    MachineRecord *p;
+    MachineRecord *record;
 
     if (ghost_active != 0) {
         if (mode_current == MD_STORY) {
@@ -856,11 +856,11 @@ void ghost_setup_race(s32 is_replay) {
                     ghost_goal_times[slot2] = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
                     ghost_car_numbers[slot2] = ghost_run_car;
                     if (ghost_run_car >= 41 && ghost_run_car < 58) {
-                        p = game_get_machine_records_ptr();
+                        record = game_get_machine_records_ptr();
                         ghost_has_own_parts[slot2] = 1;
-                        ghost_part_ids.parts[slot2][0] = p->parts[0].id;
-                        ghost_part_ids.parts[slot2][1] = p->parts[1].id;
-                        ghost_part_ids.parts[slot2][2] = p->parts[2].id;
+                        ghost_part_ids.parts[slot2][0] = record->parts[0].id;
+                        ghost_part_ids.parts[slot2][1] = record->parts[1].id;
+                        ghost_part_ids.parts[slot2][2] = record->parts[2].id;
                     } else {
                         ghost_has_own_parts[slot2] = 0;
                     }
@@ -1558,7 +1558,7 @@ void ghost_store_selected(void)
     char textC[256];
     RaceSelect *state;
     GhostHeader *rec;
-    GhostData *p;
+    GhostData *ghost;
     u32 i;
     u32 n;
 
@@ -1604,12 +1604,12 @@ void ghost_store_selected(void)
             ghost_car_numbers[n] = rec->car;
             ghost_has_own_parts[n] = rec->has_parts;
             ghost_part_ids.parts[n][2] = rec->booster;
-            p = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x87f));
-            mem_util_set(p, 0, sizeof(GhostData));
-            p->header = *rec;
-            mem_util_copy(p->frames, ghost_list_frames[i], rec->frame_num << 4);
-            ghost_write_aram(0xf24000 + ghost_count * 0x3ec0, p, 0x3ec0);
-            alloc_free_to_heap(__OSCurrHeap, p, "ghost.c", GHOST_LINE(0x895));
+            ghost = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x87f));
+            mem_util_set(ghost, 0, sizeof(GhostData));
+            ghost->header = *rec;
+            mem_util_copy(ghost->frames, ghost_list_frames[i], rec->frame_num << 4);
+            ghost_write_aram(0xf24000 + ghost_count * 0x3ec0, ghost, 0x3ec0);
+            alloc_free_to_heap(__OSCurrHeap, ghost, "ghost.c", GHOST_LINE(0x895));
             ghost_count++;
         }
     }
@@ -2595,14 +2595,14 @@ void ghost_disp_save_request(void) {
     GhostFrame **p;
     u32 i;
     GhostFrame *v;
-    GhostData *h;
+    GhostData *ghost;
     MemcardFileMenu *o;
 
     
     ghost_draw_cars();
-    h = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0xf14));
-    ghost_save_buffer = h;
-    mem_util_copy(&h->header, &ghost_list[0], sizeof(GhostHeader));
+    ghost = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0xf14));
+    ghost_save_buffer = ghost;
+    mem_util_copy(&ghost->header, &ghost_list[0], sizeof(GhostHeader));
     mem_util_copy(ghost_save_buffer->frames, ghost_list_frames[0], sizeof(ghost_save_buffer->frames));
     o = &ghost_file_menu;
     o->buffer = ghost_save_buffer;

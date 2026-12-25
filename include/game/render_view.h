@@ -45,8 +45,8 @@ typedef s32 (*RenderViewCallback)(void *);
 void render_view_init(RenderView *view, u16 width, u16 height);
 void render_view_alloc_image(RenderView *view);
 void render_view_free_image(RenderView *view);
-void render_view_draw_to_image(RenderView *view, RenderViewCallback callback, void *arg);
-void render_view_draw(RenderView *view, RenderViewCallback callback, void *arg);
+void render_view_draw_to_image(RenderView *view, RenderViewCallback callback, void *context);
+void render_view_draw(RenderView *view, RenderViewCallback callback, void *context);
 u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, RenderViewCallback callback, void *arg);
 /* the same setup and release for `count` views */
 void sels_init_views(RenderView *views, s16 count, u32 width, u32 height);

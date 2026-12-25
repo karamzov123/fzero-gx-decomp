@@ -434,7 +434,7 @@ static inline f32 lerp_to_zero(f32 t, f32 max) {
 }
 
 // Respawns a sand cloud at a random point in front of the camera.
-void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
+void bg_san_spawn_sand_cloud(BgSanSandCloud *cloud, u32 index) {
     Vec3 eye;
     Vec3 prev_eye;
     Vec3 target;
@@ -489,15 +489,15 @@ void bg_san_spawn_sand_cloud(BgSanSandCloud *e, u32 index) {
     s = b * (dist * get_perspective_tan()) * centered_randf(r);
     vec3_add_scaled(&pos, &pos, &side, s);
     pos.x += 5.0f;
-    e->pos = pos;
+    cloud->pos = pos;
     k = CLAMP_LOW_FIRST(lerp_to_zero(t, 1.0f), 0.0f, 0.6f);
-    e->color.x = 170.0f * k;
-    e->color.y = 120.0f * k;
-    e->color.z = 32.0f * k;
-    e->size = (90.0f + base) * (0.6f + 0.4f * RAND01());
-    e->angle = rand15();
-    e->angular_speed = 768.0f * centered_randf(rand15());
-    e->fade = 15;
+    cloud->color.x = 170.0f * k;
+    cloud->color.y = 120.0f * k;
+    cloud->color.z = 32.0f * k;
+    cloud->size = (90.0f + base) * (0.6f + 0.4f * RAND01());
+    cloud->angle = rand15();
+    cloud->angular_speed = 768.0f * centered_randf(rand15());
+    cloud->fade = 15;
 }
 
 // Spawns the sand clouds when there is a single view.

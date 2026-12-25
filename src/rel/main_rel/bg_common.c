@@ -1331,7 +1331,7 @@ static inline f32 rain_rand15_to_spread(s32 k) {
     return 2.5f * (k / 32767.0f) - 1.25f;
 }
 
-void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3 *pos,
+void rain_spawn_drop(RainMotion *entry, RainLine *line, GXColor col, GXColor col2, Vec3 *pos,
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
     if ((s32)camera_get_view_count() <= 2) {
@@ -1353,16 +1353,16 @@ void rain_spawn_drop(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, 
         entry->velocity.y = -0.5f;
         entry->velocity.z = 0.0f;
         entry->life = 45.0f - dist;
-        p->start = acc;
+        line->start = acc;
         s = 1.0f - 0.3f * r;
-        p->start_color[0] = col.r * s;
-        p->start_color[1] = col.g * s;
-        p->start_color[2] = col.b * s;
-        p->start_color[3] = col.a;
-        p->end_color[0] = col2.r * s;
-        p->end_color[1] = col2.g * s;
-        p->end_color[2] = col2.b * s;
-        p->start_color[3] = col.a;
+        line->start_color[0] = col.r * s;
+        line->start_color[1] = col.g * s;
+        line->start_color[2] = col.b * s;
+        line->start_color[3] = col.a;
+        line->end_color[0] = col2.r * s;
+        line->end_color[1] = col2.g * s;
+        line->end_color[2] = col2.b * s;
+        line->start_color[3] = col.a;
     }
 }
 
@@ -1448,7 +1448,7 @@ void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     s32 i;
     s32 end;
     RainMotion *entry;
-    RainLine *p;
+    RainLine *line;
     GXColor col;
     GXColor col2;
 
@@ -1468,19 +1468,19 @@ void rain_update_view(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
         dist_test = !camera_is_view_driving(view);
         entry = &rain->motions[start];
         for (i = start; i < end; i++, entry++) {
-            p = &rain->lines[i];
-            psvec_add(p, entry, p);
-            if (entry->life == 0 || test_sphere_in_frustum(p, 5.0f) == 0 ||
-                (dist_test != 0 && mathutil_vec_distance_sq(&p->start, &pos) > 100.0f)) {
+            line = &rain->lines[i];
+            psvec_add(line, entry, line);
+            if (entry->life == 0 || test_sphere_in_frustum(line, 5.0f) == 0 ||
+                (dist_test != 0 && mathutil_vec_distance_sq(&line->start, &pos) > 100.0f)) {
                 col2 = rain->end_color;
                 col = rain->start_color;
-                rain_spawn_drop_inline(entry, p, &col.r, &col2.r, &pos, &up, &dir, &side);
+                rain_spawn_drop_inline(entry, line, &col.r, &col2.r, &pos, &up, &dir, &side);
             } else {
                 entry->life--;
             }
             psvec_scale_add(entry, &delta, -0.5f, &half);
             mathutil_vec_set_len(s, &half, &move);
-            psvec_add(p, &move, &p->end);
+            psvec_add(line, &move, &line->end);
         }
     }
 }

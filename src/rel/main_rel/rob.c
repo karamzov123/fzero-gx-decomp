@@ -2406,7 +2406,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
     Skeleton *lip;
     Skeleton *eye;
     Mtx **out;
-    SkeletonJoint *p;
+    SkeletonJoint *joint;
     f32 *mtx;
     SkeletonJoint *base;
     s32 slot_part;
@@ -2541,14 +2541,14 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
             }
             for (k = 0, o = out; k < node->matrixCount; k++, o++) {
                 if (lip != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 1 && part->joints[k] <= 18) {
-                    p = &lip->joints[part->joints[k]];
+                    joint = &lip->joints[part->joints[k]];
                 } else if (eye != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 28 &&
                            part->joints[k] <= 48) {
-                    p = &eye->joints[part->joints[k]] - 27;
+                    joint = &eye->joints[part->joints[k]] - 27;
                 } else {
-                    p = &skeleton->joints[part->joints[k]];
+                    joint = &skeleton->joints[part->joints[k]];
                 }
-                *o = &p->mtx;
+                *o = &joint->mtx;
             }
         } else if (node->flags & 0xC) {
             av_disp_reset_model_mtxs(node, 0);
@@ -2644,7 +2644,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         Vec3 rb[2] = {{-0.004585f, -0.05806f, -0.072865f}, {-0.004585f, -0.05806f, 0.02932f}};
 
         if (rob->lod == 0 || rob->lod == 1) {
-            p = rob->slots[ROB_BODY].skeleton->joints;
+            joint = rob->slots[ROB_BODY].skeleton->joints;
             nodes2 = rob->models[rob->lod];
             {
                 Vec3 *r;
@@ -2654,7 +2654,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 for (r = ra, prev = rob_wheel_prev_z_pos_x, w = 0, mtx = &mathutilData->mtxA[0][0];
                      w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
-                    mathutil_mtxA_mult_right(p[21].mtx);
+                    mathutil_mtxA_mult_right(joint[21].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
                     mathutil_mtxA_translate(r);
                     mathutil_mtxA_rotate_x(rob_wheel_angle);
@@ -2665,7 +2665,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                     objput_draw_model_immediate(av_load_find_model(nodes2, "SYARIN_R_F"));
                 }
             }
-            p = rob->slots[ROB_BODY].skeleton->joints;
+            joint = rob->slots[ROB_BODY].skeleton->joints;
             {
                 Vec3 *r;
                 f32 *prev;
@@ -2674,7 +2674,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
                 for (r = rb, prev = rob_wheel_prev_z_neg_x, w = 0, mtx = &mathutilData->mtxA[0][0];
                      w < 2; w++, r++, prev++) {
                     mathutil_mtxA_from_mtxB_translate(&rob->pos);
-                    mathutil_mtxA_mult_right(p[26].mtx);
+                    mathutil_mtxA_mult_right(joint[26].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
                     mathutil_mtxA_translate(r);
                     mathutil_mtxA_rotate_x(rob_wheel_angle);

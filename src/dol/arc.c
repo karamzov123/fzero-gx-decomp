@@ -3,7 +3,7 @@
 
 extern s32 tolower(s32);
 
-s32 ARCConvertPathToEntrynum(ARCHandle *handle, u8 *p);
+s32 ARCConvertPathToEntrynum(ARCHandle *handle, u8 *pathPtr);
 BOOL ARCGetCurrentDir(ARCHandle *handle, char *path, u32 maxlen);
 
 s32 ARCInitHandle(ARCHeader *src, ARCHandle *dst) {

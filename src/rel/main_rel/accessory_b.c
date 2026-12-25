@@ -444,7 +444,7 @@ void check_draw_overhead_tags(void) {
     u8 *progress;
     s32 rival_car;
     s32 mode = 1;
-    CarBody *o;
+    CarBody *body;
     f32 val;
     s32 idx;
     u8 is_rival;
@@ -469,11 +469,11 @@ void check_draw_overhead_tags(void) {
         if (mode_current == MD_STORY)
             mode = story_progress.show_rank_tags;
         for (i = 0; i < race.racer_count; i++) {
-            o = car_get_body(i);
-            if (o->flags & 0x8000880)
+            body = car_get_body(i);
+            if (body->flags & 0x8000880)
                 continue;
-            progress = (u8 *)o->progress;
-            if (o->camera_slot != -1 && camera_get_current_view() == o->camera_slot)
+            progress = (u8 *)body->progress;
+            if (body->camera_slot != -1 && camera_get_current_view() == body->camera_slot)
                 continue;
             idx = check_get_car_with_port(i);
             is_rival = i == rival_car;
@@ -481,31 +481,31 @@ void check_draw_overhead_tags(void) {
                 if (idx == -1 && !is_rival)
                     continue;
             }
-            if (o->flags & 0x10000)
+            if (body->flags & 0x10000)
                 continue;
             car_get_ground_normal(i, &ground_normal);
             if (idx != -1) {
                 if (check_show_tag_text[0] != 0) {
                     if (link_get_player_name(idx, player_name) != 0) {
-                        check_draw_marker_tag(o->mtx, &ground_normal, player_name, 0, 0, is_rival, 0, val);
+                        check_draw_marker_tag(body->mtx, &ground_normal, player_name, 0, 0, is_rival, 0, val);
                         continue;
                     }
                 }
-                check_draw_marker_tag(o->mtx, &ground_normal, 0, effect_models->entries[port_tag_models[idx]].model, 0,
+                check_draw_marker_tag(body->mtx, &ground_normal, 0, effect_models->entries[port_tag_models[idx]].model, 0,
                                       is_rival, 0, val);
                 continue;
             }
             if (mode != 0) {
                 u8 lvl = progress[0x115];
                 if (lvl < 3) {
-                    check_draw_marker_tag(o->mtx, &ground_normal, 0, effect_models->entries[rank_tag_models[lvl]].model,
+                    check_draw_marker_tag(body->mtx, &ground_normal, 0, effect_models->entries[rank_tag_models[lvl]].model,
                                           0, is_rival, 0, val);
                     continue;
                 }
             }
             if (!is_rival)
                 continue;
-            check_draw_marker_tag(o->mtx, &ground_normal, 0, 0, 0, is_rival, 0, val);
+            check_draw_marker_tag(body->mtx, &ground_normal, 0, 0, 0, is_rival, 0, val);
         }
         if (ghost_is_shown() != 0) {
             if (mode_current == MD_STORY && story_progress.rival_car == -2) {

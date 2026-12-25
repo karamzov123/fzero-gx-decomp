@@ -2051,18 +2051,18 @@ static inline void sound_track_start(ADXTHandle *h, u8 track) {
     }
 }
 
-void sound_bgm_play(ADXTHandle *h, u8 track) {
-    if (sound_streams_disabled || !h || h == (void *)-1) return;
-    sound_track_volume(h, track, 16.666666f);
-    sound_track_start(h, track);
+void sound_bgm_play(ADXTHandle *adxt, u8 track) {
+    if (sound_streams_disabled || !adxt || adxt == (void *)-1) return;
+    sound_track_volume(adxt, track, 16.666666f);
+    sound_track_start(adxt, track);
     sound_current_track = track;
 }
 
-void sound_bgm_play_new(ADXTHandle *h, s32 track) {
+void sound_bgm_play_new(ADXTHandle *adxt, s32 track) {
     if (sound_streams_disabled || sound_current_track == (u8)track) return;
-    if (!h || h == (void *)-1) return;
-    sound_track_volume(h, track, 10.0f);
-    sound_track_start(h, track);
+    if (!adxt || adxt == (void *)-1) return;
+    sound_track_volume(adxt, track, 10.0f);
+    sound_track_start(adxt, track);
     sound_current_track = track;
 }
 

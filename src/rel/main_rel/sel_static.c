@@ -221,15 +221,15 @@ void sels_exit_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
 
 /* fzgx:begin sels_set_default_part_colors */
 void sels_set_default_part_colors(s16 player, s16 color_set) {
-    MachineRecord *p;
+    MachineRecord *record;
     s16 i;
     s16 j;
     u8 k;
-    p = game_get_machine_records_ptr() + player;
+    record = game_get_machine_records_ptr() + player;
     k = color_set % 4;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            p->parts[i].colors[j] = parts_get_default_color(p->parts[i].id, k + j);
+            record->parts[i].colors[j] = parts_get_default_color(record->parts[i].id, k + j);
         }
     }
 }
@@ -239,16 +239,16 @@ void sels_set_default_part_colors(s16 player, s16 color_set) {
 
 void sels_set_part_color_set(s16 player, s16 color_set)
 {
-    MachineRecord *p;
+    MachineRecord *record;
     s16 i;
     s16 j;
     s16 k;
 
-    p = game_get_machine_records_ptr() + player;
+    record = game_get_machine_records_ptr() + player;
     k = color_set % 4;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 1; j++) {
-            p->parts[i].colors[j] = sels_car_color_sets.colors[player][k][i];
+            record->parts[i].colors[j] = sels_car_color_sets.colors[player][k][i];
         }
     }
 }

@@ -647,7 +647,7 @@ static inline void stage_reset_fog_channel(FogChannel *e) {
 }
 
 void stage_init_fog(void) {
-    FogChannel *e;
+    FogChannel *channel;
     const StageFogPreset *ent;
     s32 i;
 
@@ -659,17 +659,17 @@ void stage_init_fog(void) {
         stage_reset_fog_channel(&stage_course_fog);
     }
 
-    e = &stage_area_fog;
-    stage_reset_fog_channel(e);
+    channel = &stage_area_fog;
+    stage_reset_fog_channel(channel);
     for (ent = stage_fog_presets; ent->background != -1; ent++) {
         if (ent->background == current_background.index) {
-            e->key.enabled = 1;
+            channel->key.enabled = 1;
             stage_area_fog.key.type = ent->type;
-            e->key.start = ent->start;
-            e->key.end = ent->end;
-            e->key.r = ent->r;
-            e->key.g = ent->g;
-            e->key.b = ent->b;
+            channel->key.start = ent->start;
+            channel->key.end = ent->end;
+            channel->key.r = ent->r;
+            channel->key.g = ent->g;
+            channel->key.b = ent->b;
         }
     }
 

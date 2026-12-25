@@ -57,7 +57,7 @@
 
 #include "rel/main_rel/task_manager.h"
 #include "minmax.h"
-extern void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
+extern void car_draw(Car *car, s8 lod, Car *joint_source, s16 is_animated, u8 color, f32 alpha);
 
 void colchg_mode_main(void);
 void colchg_mode_draw(void);
